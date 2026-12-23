@@ -182,7 +182,7 @@ export function AnalysisHome() {
         ) : (
           <ul className="divide-y divide-line">
             {comparisons.map((c, i) => (
-              <BenchmarkRow key={i} comparison={c} />
+              <BenchmarkRow key={i} comparison={c} rated={i === 0 && latest ? { result: latest, context } : null} />
             ))}
           </ul>
         )}

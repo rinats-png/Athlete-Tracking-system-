@@ -521,7 +521,10 @@ test.describe('D-73 Montagsbericht und Bedeutungszeilen', () => {
     const hist = (slug: string, v: number[]) => v.map((x, i) => res(slug, add(TODAY, i === v.length - 1 ? -1 : -200 + 30 * i), x))
     const b = brief({ results: [...hist('run_5k', [1300, 1302, 1298, 1300, 1105]), ...hist('standing_broad_jump', [2, 2.01, 1.99, 2, 2.2])] })
     expect(get(b, 'finding').slug).toBe('run_5k') // 15 % schneller vor 10 % weiter
-    expect(get(brief({ results: hist('run_5k', [1300, 1302, 1298, 1300, 1500]) }), 'noFinding')).toEqual({ results: 1 })
+    // Langsamer über der Schwankung ist ein belegter Rückgang und wird genannt, nicht verneint.
+    const worse = brief({ results: hist('run_5k', [1300, 1302, 1298, 1300, 1500]) })
+    expect(get(worse, 'noFinding')).toBeUndefined()
+    expect(get(worse, 'declined')).toMatchObject({ slug: 'run_5k', unit: '%' })
   })
 
   test('D-73 Wochenfenster nach dem Ortstag', () => {

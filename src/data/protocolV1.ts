@@ -73,7 +73,8 @@ export const PRESET_METHODS: Record<string, { method: MeasurementMethod; since: 
 
 /**
  * Am Original berichtigte Durchführungen: SJFT (Partner 6 m auseinander),
- * SWFT (20 s Pause), Anzuggriff (Ellenbogen gebeugt). Ein Ergebnis dieser
+ * SWFT (20 s Pause), Anzuggriff (Ellenbogen gebeugt), TAAA (Tritte je Intervall
+ * statt eines Punktwerts ohne Rechenregel). Ein Ergebnis dieser
  * Tests gehört nur dann zur berichtigten Anleitung, wenn es diese
  * Protokollversion trägt. Ohne sie wurde nach der alten gemessen: es bleibt
  * erhalten, wird aber weder mit neuen Messungen noch mit Referenzen
@@ -84,6 +85,7 @@ export const REVISED_PROTOCOLS: Record<string, string> = {
   special_judo_fitness_test: '1.1',
   special_wrestling_fitness_test: '1.1',
   gi_grip_hang: '1.1',
+  taaa_test: '1.1',
 }
 
 // Erst mit den Bildschirmen gebraucht: `protocolTexts.ts` (nicht von hier weiterreichen, sonst kommt es mit dem Start).

@@ -3,9 +3,10 @@ import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedBetween } from '@/domain/performanceAssessment'
 import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
-import { comparableResults, type NoVerdictReason } from '@/domain/change'
+import { comparableResults, underSameConditions, type NoVerdictReason } from '@/domain/change'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
+import { changeSituation, countSituations, type ChangeSituation } from '@/domain/changeSituation'
 import { incomparableReason } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 
@@ -44,6 +45,7 @@ export interface ProofChange {
   difference: number
   verdict: ProofVerdict
   reason: NoVerdictReason | null
+  situation: ChangeSituation
 }
 
 export interface AthleteProof {
@@ -56,6 +58,7 @@ export interface AthleteProof {
   gains: number
   drops: number
   withinNoise: number
+  /** Noch kein Urteil: Schwankung unbekannt oder unter anderen Bedingungen gemessen. */
   unknown: number
   changes: ProofChange[]
   /** Grösste belegte Verbesserung, null ohne. */
@@ -82,6 +85,8 @@ export interface CoachProof {
   athletesWithGain: number
   /** Athleten mit mindestens einem belegten Rückgang. */
   athletesWithDrop: number
+  /** Vergleiche insgesamt: belegt besser, belegt schlechter, innerhalb und noch unbekannt. */
+  totalCompared: number
   totalGains: number
   totalDrops: number
   totalWithinNoise: number
@@ -116,8 +121,12 @@ function changesFor(results: StoredResult[], from: number, to: number, context?:
     if (!test || list.length < 2) continue
     // Erste und letzte Messung nur unter demselben Protokoll (`protocolMatch.ts`).
     const latest = list.reduce((a, b) => (b.performedAt > a.performedAt ? b : a))
-    const series = comparableResults(list, slug, undefined, latest)
-    if (series.length < 2) continue
+    const comparable = comparableResults(list, slug, undefined, latest)
+    if (comparable.length < 2) continue
+    // Auch Gerät und Versuchszahl wie bei der letzten Messung, wie im Jahresrückblick.
+    // Ohne zweite solche bleibt der Test als «noch kein Urteil» sichtbar.
+    const same = underSameConditions(comparable, latest)
+    const series = same.length >= 2 ? same : comparable
     const [first, last] = [series[0], series[series.length - 1]]
     // Die Streuung aus der GESAMTEN Historie davor, nicht nur dem Fenster: mehr
     // Messungen, bessere Schätzung — und derselbe Wert wie am Ergebnis.
@@ -132,6 +141,7 @@ function changesFor(results: StoredResult[], from: number, to: number, context?:
       difference: judged.difference,
       verdict: judged.verdict === 'better' ? 'gain' : judged.verdict === 'worse' ? 'drop' : judged.verdict,
       reason: judged.reason,
+      situation: changeSituation(judged),
     })
   }
   return out.sort((a, b) => Math.abs(b.changePercent ?? 0) - Math.abs(a.changePercent ?? 0))
@@ -154,15 +164,16 @@ export function coachProof(
         return r.score != null && t >= from && t <= to
       }).length
       const gains = changes.filter((c) => c.verdict === 'gain')
+      const lagen = countSituations(changes.map((c) => c.situation))
       return {
         athleteId: athlete.id,
         name: names.get(athlete.id) ?? '',
         results,
         testsCompared: changes.length,
         gains: gains.length,
-        drops: changes.filter((c) => c.verdict === 'drop').length,
-        withinNoise: changes.filter((c) => c.verdict === 'within_noise').length,
-        unknown: changes.filter((c) => c.verdict === 'unknown_error').length,
+        drops: lagen.drop,
+        withinNoise: lagen.within,
+        unknown: lagen.unknown + lagen.incomparable,
         changes,
         bestGain: gains[0] ?? null,
       }
@@ -200,6 +211,7 @@ export function coachProof(
     athletesMeasured: perAthlete.filter((a) => a.results > 0).length,
     athletesWithGain: perAthlete.filter((a) => a.gains > 0).length,
     athletesWithDrop: perAthlete.filter((a) => a.drops > 0).length,
+    totalCompared: perAthlete.reduce((s, a) => s + a.testsCompared, 0),
     totalGains: perAthlete.reduce((s, a) => s + a.gains, 0),
     totalDrops: perAthlete.reduce((s, a) => s + a.drops, 0),
     totalWithinNoise: perAthlete.reduce((s, a) => s + a.withinNoise, 0),

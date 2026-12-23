@@ -8,6 +8,7 @@ import { methodSelectable } from '@/domain/methodClass'
 import { MethodClassInfo } from '@/features/shared/MethodClassInfo'
 import { adviceMode } from '@/lib/adviceMode'
 import { cn } from '@/lib/utils'
+import { CLOCK_CAUTIONS } from '@/data/clockFormats'
 
 const chip = (on: boolean) => cn('min-h-11 rounded-pill border px-4 text-[14px]', on ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface')
 const selectable = (f: { klass: Parameters<typeof methodSelectable>[0] }) => methodSelectable(f.klass, adviceMode())
@@ -50,6 +51,7 @@ export function ClockFormats({ preset, planned, onPick }: { preset: string; /** 
           {picked.basis === 'start' && ` ${t('workout.clock.about.start')}`}
         </p>
       ) : !planned && preset in CLOCK_TIMERS && <p className="text-[13px] text-ink-secondary" data-testid="clock-timer-about">{t('workout.clock.about.timer')}</p>}
+      {picked && CLOCK_CAUTIONS.has(picked.id) && <p className="mt-1 text-[13px]" data-testid="clock-format-caution">{t(`workout.clock.caution.${picked.id}`)}</p>}
       {method && <MethodClassInfo key={preset} name={t(`workout.clock.preset.${preset}`)} method={method} planned={planned && !picked} testId="clock-class" className="mt-1" />}
     </div>
   )

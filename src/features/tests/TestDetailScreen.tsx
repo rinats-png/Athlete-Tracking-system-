@@ -1,4 +1,6 @@
+import { testOf } from '@/data/testCatalog'
 import { testTrend } from '@/domain/analytics'
+import { WithoutValueList } from '@/features/shared/WithoutValueList'
 import { comparableResults } from '@/domain/change'
 import { useMemo } from 'react'
 import { ScrollRegion } from '@/components/ui/ScrollRegion'
@@ -17,6 +19,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { describeTest } from '@/domain/testModel'
+import { RuleStatusNote } from '@/features/shared/RuleStatusNote'
 import { rateResult } from '@/domain/rating'
 import { ProcedurePanel } from './ProcedurePanel'
 import { PreparationPanel } from './PreparationPanel'
@@ -68,6 +71,8 @@ export function TestDetailScreen() {
   const latest = history[0] ?? null
   const rating = latest ? rateResult(latest, context) : null
   const comparable = comparableResults(data.results, slug ?? '')
+  // Alte Messungen behalten die Einheit ihrer Fassung.
+  const shownUnit = testOf(test.slug, comparable[0]?.values)?.primaryUnit ?? test.primaryUnit
   const points = comparable.map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
 
   return (
@@ -221,7 +226,9 @@ export function TestDetailScreen() {
         <div className="space-y-4 lg:col-span-2">
           <Panel>
             <PanelHeader title={t('testInfo.standing')} action={rating && <RatingWord level={rating.level} />} />
-            {latest == null ? (
+            {latest == null && data.results.some((r) => r.testSlug === slug && r.score == null) ? (
+              <WithoutValueList results={data.results.filter((r) => r.testSlug === slug)} profile={data.profile} />
+            ) : latest == null ? (
               <p className="px-4 py-4 text-[13px] text-ink-secondary">{t('testDetail.noResults')}</p>
             ) : (
               <div className="px-4 py-4">
@@ -231,6 +238,7 @@ export function TestDetailScreen() {
                 <div className="mt-3">
                   <RatingScale level={rating?.level ?? null} />
                 </div>
+                {rating?.level && <RuleStatusNote result={latest} context={context} />}
                 {rating && !rating.level && (
                   <p className="mt-2 text-[12px] text-ink-secondary">{t(`rating.gap.${rating.gap ?? 'no_reference'}`)}</p>
                 )}
@@ -244,11 +252,11 @@ export function TestDetailScreen() {
 
           {points.length >= 2 && (
             <Panel>
-              <PanelHeader title={t('testInfo.history')} subtitle={test.primaryUnit} />
+              <PanelHeader title={t('testInfo.history')} subtitle={shownUnit} />
               <div className="px-2 py-3">
                 {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
                 <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
-                  <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} line={testTrend(data.results, test.slug).line} />
+                  <TrendChart points={points} unit={shownUnit} locale={locale} label={pick(test.name, locale)} line={testTrend(data.results, test.slug).line} />
                 </div>
                 <ExcludedNote results={history} comparable={comparable} className="px-2 pt-2 text-[11px] text-ink-muted" />
               </div>

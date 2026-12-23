@@ -1,19 +1,21 @@
 import { useTranslation } from 'react-i18next'
 import { reclassification } from '@/domain/meaning'
-import type { RatingContext } from '@/domain/referenceSelection'
+import { rateResult, type RatingContext } from '@/domain/rating'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /**
  * Gedrucktes überlebt den Bildschirm: gilt die Einordnung von damals nicht
- * mehr, steht das auch im Bericht neben dem Wert.
+ * mehr, steht das auch im Bericht neben dem Wert. Ebenso, wenn zu einem
+ * gezeigten Vergleich kein Referenzstand gespeichert ist.
  */
 export function RuleStatusNote({ result, context }: { result: StoredResult; context: RatingContext }) {
   const { t } = useTranslation()
   const status = reclassification(result, context)
-  if (!status) return null
+  const missing = !status && !result.reference && rateResult(result, context).comparison != null
+  if (!status && !missing) return null
   return (
     <span className="block text-[11px] text-ink-muted" data-testid={`rule-status-${result.testSlug}`}>
-      {t(status === 'withdrawn' ? 'rating.ruleWithdrawn' : 'rating.ruleRecalculated')}
+      {t(missing ? 'rating.stateMissing' : status === 'withdrawn' ? 'rating.ruleWithdrawn' : 'rating.ruleRecalculated')}
     </span>
   )
 }

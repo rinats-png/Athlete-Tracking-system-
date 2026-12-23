@@ -1,7 +1,8 @@
 import { useMemo, useRef, useState } from 'react'
 import { metricLabelKey } from '@/domain/metricLabel'
 import { isMetricShown } from '@/domain/retiredMetrics'
-import { isEstimatedMax } from '@/domain/protocolMatch'
+import { isEstimatedMax, variantFixesConditions } from '@/domain/protocolMatch'
+import { lastDistance } from '@/domain/distancePrefill'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check, Info } from 'lucide-react'
@@ -131,12 +132,16 @@ export function TestRunScreen() {
     )
   }, [attempts, selection, attemptContext, invalid])
 
+  // Die Strecke der letzten Messung steht vorbelegt da; wer sie leert, behält sie leer.
+  const fixedDistance = variantFixesConditions({ testSlug: slug, values: values as Record<string, number> })
+  const prefill = 'distanceM' in values || fixedDistance ? null : lastDistance(data.results, slug, values)
+
   const rawValues = useMemo(() => {
     const manual = Object.fromEntries(
-      Object.entries(values).filter(([, v]) => v != null && Number.isFinite(v)),
+      Object.entries(prefill == null ? values : { ...values, distanceM: prefill }).filter(([, v]) => v != null && Number.isFinite(v)),
     ) as Record<string, number>
     return aggregated ? { ...manual, ...aggregated } : manual
-  }, [values, aggregated])
+  }, [values, aggregated, prefill])
 
   // Aus zwei Zwischenzeiten wird die Zeit der Messstrecke (`domain/flyingSplits.ts`).
   const numericValues = useMemo(() => (test ? resolveSplits(test, rawValues).values : rawValues), [test, rawValues])
@@ -403,18 +408,21 @@ export function TestRunScreen() {
                   issues={issuesFor(issues, field.key)}
                 />
               ) : (
+                <div key={field.key}>
                 <NumberField
-                  key={field.key}
                   label={t(`fields.${field.labelKey ?? field.key}`)}
                   unit={field.unit}
-                  value={values[field.key] ?? null}
+                  value={values[field.key] ?? (field.key === 'distanceM' ? prefill : null)}
                   onChange={(v) => setValues((s) => ({ ...s, [field.key]: v }))}
                   min={field.min}
                   max={field.max}
                   step={field.step ?? (field.type === 'integer' ? 1 : 0.1)}
-                  required={field.required}
+                  // Die feste Vorschrift nennt die Strecke schon.
+                  required={field.required && !(fixedDistance && field.key === 'distanceM')}
                   issues={issuesFor(issues, field.key)}
                 />
+                  {field.key === 'distanceM' && prefill != null && <p className="mt-1 text-[12px] text-ink-muted" data-testid="distance-prefilled">{t('tests.fromLast')}</p>}
+                </div>
               ),
             )}
 

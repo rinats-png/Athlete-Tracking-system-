@@ -1,5 +1,5 @@
 import { SERIES_MAX_FLIGHT_S } from '@/domain/entryHints'
-import { distanceNotStated, hasTransitions, incomparableReason } from '@/domain/protocolMatch'
+import { hasTransitions, incomparableReason } from '@/domain/protocolMatch'
 import { isOutdatedProtocol } from '@/domain/protocolRevision'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -12,7 +12,6 @@ export function resultCaveats(result: StoredResult): string[] {
   if (result.testSlug === 'ruffier_dickson_test' && v.hrEnd < v.hrRest) out.push('caveat.ruffierOrder')
   if (result.testSlug === 'drop_jump_rsi' && v.flightTimeMs != null && v.reboundHeightCm != null) out.push('caveat.dropHeight')
   if (result.testSlug === 'bosco_jump_60s' && v.jumpCount > 0 && v.totalFlightTimeS / v.jumpCount >= SERIES_MAX_FLIGHT_S) out.push('caveat.boscoFlight')
-  if (distanceNotStated(result)) out.push('caveat.noDistance')
   if (result.testSlug === 'hyrox_simulation' && !hasTransitions(result)) out.push('caveat.noTransitions')
   return out
 }

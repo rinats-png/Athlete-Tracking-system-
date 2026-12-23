@@ -207,7 +207,8 @@
     "phaseSet": "Série {{n}} sur {{of}}",
     "phaseRest": "Repos",
     "splitTime": "Zone chronométrée d’après les temps intermédiaires : {{time}} s",
-    "splitHint": "Saisis soit le temps de la zone chronométrée, soit les deux temps intermédiaires d’un sprint de 40 m."
+    "splitHint": "Saisis soit le temps de la zone chronométrée, soit les deux temps intermédiaires d’un sprint de 40 m.",
+    "fromLast": "Repris de la dernière mesure, à vérifier."
   },
   "history": {
     "title": "Historique",
@@ -613,15 +614,16 @@
     "brickTotal": "Ici compte le temps total vélo et course. Une fois le temps de vélo déduit, il ne reste pas de temps de course possible : il n’y a donc ni allure ni comparaison. Vérifie les temps.",
     "unverifiable": "Une donnée obligatoire manque, la valeur ne peut donc pas être vérifiée. Elle reste visible mais n’entre dans aucune comparaison.",
     "droppedValues": "Supprimé : {{list}}.",
-    "fvOrder": "Avec plus de charge, la hauteur de saut doit baisser, de plus de 0,5 cm au total. Ainsi, il n’y a pas de profil. Vérifie les charges et les hauteurs.",
-    "fvUncertain": "À partir de deux ou trois charges, le profil n’est qu’une estimation grossière : 1 cm sur une hauteur de saut peut déjà changer fortement la valeur. Aucune erreur de mesure n’est connue pour cette procédure. C’est pourquoi KYDON affiche la valeur sans la comparer.",
-    "fvNarrow": "La charge ajoutée est plus petite que celle proposée dans les consignes. Plus les charges sont proches, plus le profil est incertain.",
+    "fvOrder": "Avec plus de charge, la hauteur de saut doit baisser. Ainsi, il n’y a pas de profil. Vérifie les charges et les hauteurs.",
+    "fvUncertain": "L’erreur de mesure est grande : à partir de deux ou trois charges, le profil n’est qu’une estimation grossière. KYDON ne l’interprète ni ne le compare.",
+    "fvNarrow": "La charge additionnelle de cette mesure ne suffit pas pour un profil. Les hauteurs de saut restent valables.",
     "hrRise": "La fréquence cardiaque après la pause est plus élevée qu’à la fin de l’effort. Les deux valeurs sont-elles inversées ?",
     "noBodyWeight": "Pas de poids de corps enregistré — force relative non calculable",
     "noBenchmarkContext": "Sexe ou âge manquant — aucune comparaison par percentile possible",
     "submaximal": "Règle KYDON, non vérifiée scientifiquement : Avec un RPE inférieur à 8, le test n’a peut-être pas été mené au maximum.",
     "estimatedFromManyReps": "1RM estimé à partir de nombreuses répétitions — dispersion plus large",
-    "runOutside": "Une course de moins de 2 ou de plus de 15 minutes ne compte pas ; sans trois courses valides, il n’y a pas d’erreur d’estimation."
+    "runOutside": "Une course de moins de 2 ou de plus de 15 minutes ne compte pas ; sans trois courses valides, il n’y a pas d’erreur d’estimation.",
+    "fvNoLine": "Ces sauts ne donnent pas de profil force-vitesse. Vérifie les charges et les hauteurs."
   },
   "charts": {
     "unavailable": "Le graphique n'a pas pu être chargé. Les valeurs sont intégralement disponibles dans la vue tableau.",
@@ -764,8 +766,8 @@
       "small_sample": "Le groupe de comparaison ne compte que 30 à 49 personnes. Seule sa valeur centrale est donc affichée, à titre indicatif ; un niveau ou un rang ne serait pas fiable avec si peu de personnes.",
       "field_only": "La comparaison porte uniquement sur des personnes ayant participé à des compétitions, pas sur toutes celles qui s’entraînent. Tu vois donc la comparaison avec les concurrents, mais aucun niveau.",
       "sample_unproven": "Il existe des valeurs de comparaison pour cette mesure, mais le groupe est trop petit ou la source ne prouve pas combien de personnes différentes il comprend. KYDON compare donc ici uniquement avec tes propres valeurs.",
-      "comparison_locked": "Il existe une norme publiée pour ce test, mais son protocole diffère de celui de l'app — une comparaison ne serait pas valable. La valeur reste comparable avec toi-même.",
-      "license_pending": "Il existe une norme publiée pour ce groupe, mais son utilisation n'est pas clarifiée — elle n'est pas affichée. La valeur reste comparable avec toi-même.",
+      "comparison_locked": "Il existe des valeurs de comparaison publiées pour ce test, mais leur protocole diffère de celui de l'app — une comparaison ne serait pas valable. La valeur reste comparable avec toi-même.",
+      "license_pending": "Il existe des valeurs de comparaison publiées pour ce groupe, mais leur utilisation n'est pas clarifiée — elles ne sont pas affichées. La valeur reste comparable avec toi-même.",
       "reference_withdrawn": "L'ancienne valeur de comparaison de ce test a été retirée : la vérification de la source ne l'a pas confirmée pour ce groupe. La valeur reste comparable avec toi-même.",
       "data_doubt": "Il existe des valeurs de comparaison pour ce test, mais les données d’origine de la source soulèvent des doutes qui n’ont pas pu être levés. KYDON compare donc ici uniquement avec tes propres valeurs.",
       "old_protocol": "Mesuré selon une consigne antérieure — aucune évaluation par rapport aux valeurs de référence.",
@@ -779,9 +781,9 @@
       "above_range": "Ta performance dépasse la valeur la plus haute documentée du groupe. La source ne donne pas de rang plus précis, il n'y a donc pas de niveau.",
       "below_range": "Ta performance est en dessous de la valeur la plus basse documentée du groupe. La source ne donne pas de rang plus précis, il n'y a donc pas de niveau.",
       "range_only": "Pour cette valeur, seule une plage est documentée, pas un rang exact. Il n'y a donc pas de niveau.",
-      "missing_condition": "Une condition de ce test manque, par exemple la charge ou la longueur du bassin. Il n’y a donc pas d’évaluation.",
+      "missing_condition": "Une condition de ce test manque, par exemple la charge, la distance ou la longueur du bassin. Il n’y a donc pas d’évaluation.",
       "implausible_value": "Une valeur enregistrée sort de ce que ce test peut mesurer. Elle n'est pas classée — vérifie la saisie.",
-      "age_open": "Pour ton âge, la classe d'âge de la source n'est pas clarifiée. D'ici là, il n'y a pas de comparaison. La valeur reste comparable avec toi-même.",
+      "age_open": "Il existe des valeurs de comparaison, mais la source n'indique pas précisément pour quels âges elles valent. KYDON compare donc ici uniquement avec tes propres valeurs.",
       "protocol_deviation": "Un écart au protocole ou un arrêt est noté pour cette mesure. Les valeurs de comparaison ne valent que pour l'exécution complète.",
       "other_setting": "Les valeurs de comparaison ne valent que pour une consigne précise, par exemple une seule répétition ou un poids de ballon fixe. Ta mesure s'en écarte et reste comparable avec toi-même.",
       "no_variant": "Les valeurs de référence valent pour une exécution précise du test. Cette mesure n’indique pas comment il a été exécuté ; tu peux le compléter en corrigeant la valeur.",
@@ -793,7 +795,8 @@
     "scaleLabel": "Échelle de classement",
     "ruleWithdrawn": "Règle retirée",
     "ruleRecalculated": "Évaluation recalculée",
-    "orientationRange": "{{range}} · orientation seulement"
+    "orientationRange": "{{range}} · orientation seulement",
+    "stateMissing": "Aucun état antérieur des références enregistré"
   },
   "overview": {
     "eyebrow": "Ta performance",
@@ -802,7 +805,7 @@
     "profileTitle": "Profil de performance",
     "profileHint": "0–100 par axe, d'après le percentile par rapport à la référence correspondante. La valeur mesurée elle-même reste visible partout.",
     "axisNoRating": "Aucun classement fiable possible",
-    "axisNoRatingShort": "sans référence",
+    "axisNoRatingShort": "sans évaluation",
     "axisUnmeasured": "pas encore mesuré",
     "strengths": "Tes points forts",
     "unrated": "Axes mesurés sans niveau : {{count}}. Les valeurs de comparaison disponibles ne suffisent pas ; chaque résultat en indique la raison.",
@@ -831,7 +834,8 @@
     "startTests": "Recommandé pour commencer",
     "otherSports": "Autres sports",
     "overdue_one": "{{count}} test dû",
-    "overdue_other": "{{count}} tests dus"
+    "overdue_other": "{{count}} tests dus",
+    "potentialUnvalued": "Mesuré, mais sans valeur. L’historique en donne la raison."
   },
   "diag": {
     "eyebrow": "Diagnostic",
@@ -1020,7 +1024,7 @@
     "developmentHint": "Seul ce qui dépasse ta propre variation est compté.",
     "gain": "Plus grand gain au-delà de ta variation habituelle : {{test}}, {{change}}.",
     "drop": "Plus grand recul au-delà de ta variation habituelle : {{test}}, {{change}}.",
-    "noGain": "Aucun changement cette année ne dépasse ta variation habituelle. Cela ne veut pas dire qu'il ne s'est rien passé — seulement que ces mesures ne peuvent pas l'établir.",
+    "noGain": "Dans aucun des tests évalués, le changement ne dépasse ta variation habituelle. Cela ne veut pas dire qu'il ne s'est rien passé — seulement que ces mesures ne peuvent pas l'établir.",
     "withinNoise": "{{count}} autres tests ont changé, mais dans ta variation habituelle.",
     "generalProfile": "Profil général",
     "card": "Carte à transmettre",
@@ -1028,14 +1032,21 @@
     "cardAlt": "Ta carte de performance en image",
     "cardDownload": "Télécharger la carte",
     "cardFooter": "{{results}} mesures en {{year}}",
-    "cardCaveat": "Moyenne des percentiles des axes sourcés. Pas un avis médical et pas comparable entre sports.",
+    "cardCaveat": "Pas un avis médical et pas comparable entre sports.",
     "cardPrivacy": "L'image est produite sur ton appareil et n'est envoyée nulle part. Ce que tu en fais t'appartient.",
     "cardSentenceGain": "{{test}} : {{change}} — au-delà de ta propre variation.",
     "cardSentenceNone": "Aucun changement au-delà de ta propre variation. Et aucun d'inventé.",
     "cardProven": "au-delà de la variation",
     "cardWithinNoise": "dans la variation",
     "cardProfile": "Profil",
-    "noVerdict": "Pas de conclusion pour {{count}} autres tests : il faut au moins cinq mesures comparables à des jours différents."
+    "noVerdict": "Pas de conclusion pour {{count}} autres tests : il faut au moins cinq mesures comparables à des jours différents.",
+    "cardAxesNote": "Seuls les axes classés ont une longueur.",
+    "cardOpen": "variation encore inconnue",
+    "cardSentenceOpen": "On ne sait pas encore si un changement dépasse ta propre variation.",
+    "notCompared": "Aucune comparaison possible cette année – tests : {{count}}. Il faut deux mesures comparables la même année.",
+    "cardSentenceDrop": "{{test}} : {{change}} — recul au-delà de ta propre variation.",
+    "cardSentenceJudged": "Aucun changement au-delà de ta propre variation dans les tests évalués.",
+    "cardSentenceNoComparison": "Aucune comparaison possible pour l’instant cette année."
   },
   "orb": {
     "alt": "Profil de performance sous forme de figure : valeur {{score}}, d'après {{rated}} axes sur {{total}} avec référence sourcée.",
@@ -1809,7 +1820,7 @@
       "first": {
         "chip": "Diagnostic",
         "title": "Choisir le premier test",
-        "sub": "Après la première mesure, ton niveau s’affiche ici.",
+        "sub": "Après la première mesure avec une valeur, ton état apparaît ici.",
         "go": "Choisir un test"
       }
     },
@@ -2135,7 +2146,9 @@
         "limit0": "Les échantillons étaient surtout masculins et en majorité de moins de 18 ans ; pas de transfert automatique aux femmes, masters ou élites.",
         "limit1": "Aucun effet sur la masse corporelle, grasse ou musculaire.",
         "limit2": "La source ne fixe ni formes de sauts, ni contacts, ni progression : l'entraîneur les choisit.",
-        "title": "Pliométrie dans les sports de combat"
+        "title": "Pliométrie dans les sports de combat",
+        "limit3": "Pour le judo et la lutte, la revue contient une seule étude, avec des garçons de 11 ans en moyenne.",
+        "limit4": "La phase d’entraînement et au moins une année d’entraînement sont fixées par KYDON."
       },
       "power_30_70": {
         "limit0": "Intention de mouvement concentrique maximale. KYDON ne fixe ni les séries ni les répétitions ; la source ne donne pas de fréquence.",
@@ -2187,7 +2200,7 @@
       "plusForAthletes": "Vos athlètes reçoivent Plus sans payer eux-mêmes",
       "reminders": "Dates de retest et fichier calendrier",
       "reportPdf": "Rapport prêt à imprimer",
-      "requirementGap": "Quel axe rapporte le plus à votre discipline",
+      "requirementGap": "Identifie tes points forts et tes possibilités de progression.",
       "runAnalysis": "Courses : import depuis Strava ou Garmin, forme, prévisions",
       "seasonPlan": "Points de contrôle jusqu'à la compétition",
       "sportAnalysis": "Analyse HYROX et sports de combat : ralentissement en course, stations, reprises",

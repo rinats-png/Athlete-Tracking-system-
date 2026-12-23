@@ -21,7 +21,7 @@ test('B2: fehlt eine Pflichteingabe, bleibt die Zahl sichtbar, aber ohne Verglei
 })
 
 test('B3: Sprungprofil ohne gespeichertes Körpergewicht bleibt unangetastet', () => {
-  const r = { ...erg('fv_profile_jump', { pushOffCm: 40, sjHeight1Cm: 40, load2Kg: 40, sjHeight2Cm: 34 }, { pmax_w_per_kg_fv: 25.7 }, 25.7), bodyWeightKg: null }
+  const r = { ...erg('fv_profile_jump', { pushOffCm: 40, sjHeight0Cm: 45, load1Kg: 20, sjHeight1Cm: 40, load2Kg: 40, sjHeight2Cm: 34 }, { pmax_w_per_kg_fv: 25.7 }, 25.7), bodyWeightKg: null }
   expect(underCurrentRules(r)).toBe(r)
 })
 

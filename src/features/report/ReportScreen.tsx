@@ -1,3 +1,4 @@
+import { unvaluedAxis } from '@/domain/uncounted'
 import { MIN_AXES_FOR_SCORE, unratedAxesBlocking } from '@/domain/performanceScore'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { isApproachWatt } from '@/domain/metricContract'
@@ -40,7 +41,7 @@ import { getTest as lookupTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
-import { RuleStatusNote } from '@/features/report/RuleStatusNote'
+import { RuleStatusNote } from '@/features/shared/RuleStatusNote'
 import { localDay } from '@/domain/diary'
 import { plannedRetests } from '@/domain/reminders'
 import { athleteNames } from '@/domain/athleteName'
@@ -298,9 +299,15 @@ export function ReportScreen() {
           />
         </dl>
 
-        {missing.length > 0 && (
+        {missing.some((d) => unvaluedAxis(results, d)) && (
           <p className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
-            {t('report.gaps', { axes: missing.map((d) => t(`dimensions.${d}`)).join(', ') })}
+            {t('analysis.unvaluedNote', { axes: missing.filter((d) => unvaluedAxis(results, d)).map((d) => t(`dimensions.${d}`)).join(', ') })}
+          </p>
+        )}
+
+        {missing.some((d) => !unvaluedAxis(results, d)) && (
+          <p className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
+            {t('report.gaps', { axes: missing.filter((d) => !unvaluedAxis(results, d)).map((d) => t(`dimensions.${d}`)).join(', ') })}
           </p>
         )}
         {notMeasured.length > 0 && (

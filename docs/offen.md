@@ -7,8 +7,40 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+## Stand 23.12. — Betreiberentscheidungen 20, 21, 23, 28, 29, 33 (`cloud/b-texte-pflicht`)
+
+| Offen | Wer |
+|---|---|
+| Sprungprofil: «instabil» heisst jetzt höchstens 1 cm zwischen leichtestem und schwerstem Sprung (je ein Ableseschritt daneben, und die Gerade liegt flach). Das Kriterium folgt aus dem Ableseschritt, nicht aus einem veröffentlichten Messfehler; alte Werte werden beim Anzeigen nicht mehr gezeigt, gespeichert bleiben sie | Abnahme, Wissenschaft |
+| Alte Ergebnisse der fünf Tests mit Last ohne Strecke zählen bis zum Nachtragen in keinem Vergleich mehr (vorher: untereinander) | zur Kenntnis |
+| Gruppentest: die vorbelegte Strecke erscheint erst, wenn die Zeile begonnen ist | Abnahme |
+| Neuer Haftungssatz und Preistext in den sieben Fremdsprachen ohne muttersprachliche Prüfung | später |
+
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
+
+## Stand 23.12., 19:00 — was offen ist ([Bericht](sprint/berichte/2026-12-23_1900.md))
+
+| Offen | Wartet auf |
+|---|---|
+| Stiller Verlust: zwei Geräte senden dasselbe Feld gleichzeitig, eine Antwort geht verloren | Sitzung Architektur (Entwurf), dann Fremdprüfung |
+| Löschschutz (neue Fassung) leert in kurzem Zeitfenster ein Gerät ohne Hinweis | Sitzung Zahlung/Konto |
+| Bestätigter Rückgang verschwindet: Zusatzhinweis einführen? | Betreiber (Nr. 5) |
+| Server soll Gesundheitsangaben ohne Einwilligung abweisen? | Betreiber (Nr. 6) |
+| Altersgrenze für alte Messungen im Gruppenrang? | Betreiber (Nr. 7) |
+| Verbrauch: 15 % übrig oder verbraucht? | Betreiber |
+| «Konto löschen», einfache Serverfunktion einspielen | Betreiber (Bericht, Abschnitt I, Nr. 1) |
+| Methoden 17 und 20: genügt eine KI-Prüfung? | Betreiber (Nr. 2) |
+| Rechtstext Trainerpläne, Freigabe (4) nicht vorauswählen | Betreiber (Nr. 3), danach Rechtsprüfung |
+| Alte App-Fassungen vom Abgleich abweisen | Betreiber (Nr. 4) |
+| Abgleich, Prüfcommit Stufe 1 und Stufe 2, dann 2000 Zufallsläufe und echte lokale Datenbank auf dem Endstand | Sitzung Abgleich, Fremdprüfung, Supabase |
+| Tagesregel (gleichzeitige Änderungen am selben Tag): zurückgestellt, Vorschlag mit Serverteil | Architektur |
+| Rückfallfassung lässt sich nicht sauber ausliefern; alte und neue App in zwei Reitern verlieren Ungesendetes | Entwicklung B; **vor der ersten Auslieferung** |
+| Migration B und neue Fassung der Kontolöschung (Entwurf, nicht freigabereif) | Architektur, Zahlung/Konto |
+| Wochenrückblick und Montagsbrief verneinen einen belegten Rückgang (auch ausgeliefert) | Bewertung A, `cloud/b-veraenderung-lagen` |
+| Powerlifting Peaking und HYROX Performance zurückhalten; acht Pläne behaupten mehr, als sie einhalten | Methoden, danach Fachperson |
+| Widerruf bei mehr als 1000 Freigaben wirkt nicht vollständig; Erinnerungen ab 500 vergangenen Terminen | Supabase, `cloud/b-freigaben-seiten`, `cloud/b-push-menge` |
+| 144 von 162 Tests ohne Fremdvergleich, sie zeigen nur Entwicklung und Ziel | Quellenlage |
 
 ## Stand 23.12. — Stärken und Entwicklungsmöglichkeiten (`cloud/b-staerken`, [Vorgabe](sprint/STAERKEN.md))
 
@@ -42,6 +74,7 @@ Alle 426 Gruppen ab 120 Personen am Original geprüft, nicht abgenommen, kein Pr
 | An der Grenze zweier Viertel beide nennen; Bereiche je Gruppe liegen in `quartilpruefung.json` | Koordination, danach Referenzen und Texte in acht Sprachen |
 | Klimmzüge Männer: gedruckte Quartile 3 und 10 (Aandstad, Tab. 1) fehlen im Bestand | Referenzen |
 | Wingate: Startart steht im Hinweis am Vergleich, aber nicht in der Anleitung; Bremsart und Stufenablauf des Laktattests werden nicht abgefragt | Referenzen |
+
 
 ## Stand 23.12. — Entwicklung und Ziele (`cloud/b-entwicklung`)
 
@@ -103,7 +136,12 @@ Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der G
 | Freigabe an den Trainer bei unklarer Einwilligung: **entschieden 23.12.**, erneute ausdrückliche Zustimmung | mit dem Abgleich |
 | Netzdiagramm, Leistungsprofil, Schwächenanalyse: **entschieden 23.12.**, bleiben und werden weiterentwickelt; fünf getrennte Auswertungsarten für 161 Tests | `cloud/b-bewertung`, `cloud/b-entwicklung`, `cloud/b-profil` |
 | Athletenvergleich und Gruppenbericht schreiben «nicht gemessen», wenn nur die zweite Messung fehlt (`AthleteCompare.tsx`, `GroupReportScreen.tsx`). Bestand schon vor dem Referenzpaket; beide Dateien überarbeitet das Design | `cloud/b-profil` oder Referenzen |
-| `plank_hold`, `strength_10rm`, `multiple_jump_test`, `farmers_carry`: Fremdvergleich ausgeblendet, weil der Ablauf der Quelle abweicht; die App nennt den Grund. Wieder einschalten: je Test eine Zeile in `BINDUNG` (`src/data/referencesBase.ts`) und ein neuer Referenzstand. Anleitung ändern (jeder Formfehler zählt, Suchweg festlegen, drei Sätze)? `farmers_carry`: ausgeblendet lassen, die Quelle misst ihn als letzten von acht Tests (sie nennt ausreichende Erholung, räumt aber mögliche Reihenfolge-Effekte ein). Beim Wiedereinschalten die gelöschten Variantenfälle aus `tests/referenzeinbau.spec.ts` (Stand 87b10c78) zurückholen | Betreiber |
+| `plank_hold`, `strength_10rm`: Vergleich nur in den neuen Varianten mit dem Ablauf der Quelle; `farmers_carry` ohne Fremdvergleich. Fachliche Prüfung steht aus | Wissenschaft 1, Zahlen Referenzdatenbank 2 |
+| `shuttle_5_10_5` (Variante mit Dreipunktstart, Volleyballerinnen) und `cooper_12min` (gezählte Anteile, Finnland 2011): eingebaut am 23.12., Zweitlesung am Original, aber nicht blind. Zahlen und fachliche Eignung sind noch unabhängig zu prüfen | Referenzdatenbank 2, Wissenschaft 1 |
+| Später: Darstellung «Beobachtung aus der Studie, ohne Einordnung» für Gruppen, deren Altersgrenze die Quelle nicht nennt | Koordination |
+| Zehn Vergleichsgruppen ruhen, solange keine Altersspanne belegt ist: neun ohne genannte Grenze, dazu Handball U11 bis U15 ohne Stichtag. Wissenschaft 1 hat geurteilt (`docs/forschung/EINBAU.md`, `docs/forschung/GESETZTE-BEDINGUNGEN.md`) | wieder nutzbar mit neuer Quelle |
+| Kleine Befunde aus der Variantenprüfung, noch offen: Zwei Referenzstände desselben Tages sehen gleich aus (B5), der TAAA-Test zeigt unter 50 Personen keine Streuung (B6), der Cooper-Test fragt die Bahn nicht ab (B7), beim 2,4-km-Lauf nennt die Testbeschreibung nur 2414 m (B8) | Referenzen |
+| N1 behoben: Bei Tests mit eigenem Ablauf je Variante steht offen vor der Kurzanleitung, dass die Variante vor dem Messen zu wählen ist. N2 und N3 der Gegenprüfung sind ebenfalls erledigt. RS-1 behoben: Jedes neue Ergebnis speichert Regel und Referenzstand des gezeigten Vergleichs, auch bei Orientierung und Gruppenmittel. Ein Hinweis kommt nur, wenn sich die eigene Regel geändert hat; fehlt der Nachweis, steht das am Ergebnis. Bericht, Einseiter, Analyse, Verlauf und Testdetails sagen es auch (RS-2, gemeinsamer Baustein `BenchmarkRow` mit Pflichtangabe); am Ergebnis steht immer, nach welchem Stand eingeordnet ist, auch nach einer Bearbeitung. Eine Bearbeitung ohne Änderung an einer Angabe, die in den Vergleich eingeht, behält den alten Nachweis; vor dem ersten geprüften Stand wird keine damalige Einordnung behauptet | Nachprüfung durch die Abnahme |
 | A14-5: Ab dem zweiten Besuch beginnt eine Seite nicht oben, sondern an der alten Rollposition. Behoben auf `cloud/s-design-konto` | Übernahme des Designs |
 | Drei Hinweise bei Beschwerden: Warnung behalten oder als Rat streichen? (`lib.caution.*` «bei Kniebeschwerden …», `lib.methodNote.running`, `runs.finding.volume_jump`) | Betreiber |
 | Ruhetag mit einem Tipp: **entschieden 23.12.**, wird gebaut (Schema 55); Ruhetag, fehlender Tag und Belastung null getrennt | `cloud/b-ruhetag` |
@@ -216,6 +254,7 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | «Nächstes Ziel» aus der Einstufung erscheint nach der Grössenregel bei keinem Test mehr. Karte entfernen oder bis zu passenden Referenzen stehen lassen? Bis zur Antwort bleibt der Code, sichtbar ist nichts | Betreiber (Produkt) |
 | Plateau-Meldung entfernt, HYROX-Station erst nach zwei gleichgerichteten Abweichungen beurteilt: in der empfohlenen Fassung gebaut, Widerspruch möglich | Betreiber (zur Kenntnis) |
 | Einladung: `athlete_invitations` verlangt eine E-Mail-Adresse und erlaubt Trainern direktes Schreiben; vor dem Bau über eine neue Migration lösen (Kriterien E1–E16 in `docs/sprint/ABNAHMEKRITERIEN-NEU.md`) | Cloud, nach Abnahme des Abgleichs |
+| `max_60_60` (Nr. 18, 10 × 1 min so viel wie möglich): Warnhinweis vor dem Start in 8 Sprachen, **keine Sperre** (Auftrag 07, Abschnitt 1). Wortlaut fachlich und von Sprachkundigen ungeprüft. Offen: Sperre wie bei 17? Und derselbe Hinweis bei Tabata, 4 × 30 s und 4 × 4 min? | Betreiber (Sperre), Wissenschaft 1 (Hinweise) |
 ## Sitzung Methoden, Zweig `cloud/s-methoden-4` (22.12. abends)
 
 | Was | Wartet auf |
@@ -433,7 +472,7 @@ Alle 50 Tests der Gruppen A, D und Ziffer 2 sind entschieden, dazu 3 Schwimmtest
 | Reaktive Agilität: Die Anleitung nennt Median und Bestwert, gespeichert wird eine Auswahl, vorbelegt mit dem Bestwert. Der Ablauf ist ein App-Standard ohne Quelle. Vorschlag: nur bei diesem Test den Median vorbelegen, ältere Ergebnisse unverändert lassen und als eigene Reihe führen. Das ändert künftige Werte und ist deshalb nicht gebaut | Koordination |
 | Sprint-Drag-Carry, Wenden, fliegende 20 m: berichtigt auf `cloud/s-referenzen-abnahme`, dazu Bauchlage beim Start, Umkehr mit Fuss und Hand sowie höchstens zwei Wertungsversuche beim 3RM-Kreuzheben. Frühere deutsche Zeiten im Sprint-Drag-Carry können mit Überkreuzen gelaufen sein; Übersetzungen nicht muttersprachlich gegengelesen. Der Anlauf beim fliegenden Sprint ist jetzt eine eigene Angabe | Sitzung Referenzen |
 | Eigene Referenzdatenbank: ob überhaupt, Mindestzahlen, erster Test, Prüfperson und Budget (`docs/forschung/EIGENE-REFERENZDATENBANK.md` §14) | Entscheidung des Nutzers |
-| `taaa_test`: Die Quelle kennt keinen Punktwert. Umstellung auf Tritte je Intervall braucht eine Migration | Entscheidung des Nutzers |
+| `taaa_test`: umgestellt auf Tritte je Intervall, ohne Migration. Ein früher gesetztes Ziel in Punkten bleibt gespeichert, passt aber nicht mehr zur neuen Einheit | nach der Prüfung: Hinweis am Ziel oder Ziel neu setzen lassen |
 | NBA-Combine-Sprungwerte: Artikel CC BY, Nutzungsbedingungen der Datenquelle enger. Werte gesperrt | Entscheidung des Nutzers |
 | T-Test: Pauole 2000 und Negra 2017 sind nicht frei lesbar. Lesinski liegt bis dahin in `zurueckgestellt/` | Entscheidung des Nutzers über die Beschaffung |
 | CMJ mit Armschwung (Spanien): Artikel noch «in Press», vor der Freigabe mit der Endfassung abgleichen | Sitzung Referenzen |
@@ -911,13 +950,26 @@ Millisekunden aus dem Vorrat, der Platzhalter wurde aber erst rund 0,3 s später
 aufgedeckt. «Heute» wird jetzt vor dem ersten Bild geholt. Die Werte der Regression
 für Athleten (643 → 810) liessen sich so nicht nachstellen.
 
+## Lagen einer Veränderung (Zweig `cloud/b-veraenderung-lagen`, 23.12.)
+
+Wochenrückblick, Montagsbrief, Wochenbericht, Jahresrückblick mit Jahreskarte und Trainernachweis verneinten einen belegten Rückgang
+oder nannten Offenes «keine Veränderung» (Regel 7). Gebaut, nicht abgenommen: eine Fachfunktion (`src/domain/changeSituation.ts`) für
+Fortschritt, Rückgang, innerhalb, Schwankung unbekannt und kein Vergleich; die Zahlen gehen überall auf (`tests/veraenderung-lagen.spec.ts`). Offen:
+- Nachprüfung durch die Sitzung Regression: Der Jahresrückblick zeigte nach einem Gerätewechsel eine Zahl und den falschen Grund, und er verschwieg wie der Trainernachweis einen Rückgang, wenn nur die erste Messung unter anderen Bedingungen lief. Beides behoben, mit Prüffällen; die zweite Nachprüfung steht aus.
+- Dieselbe Rechnung (erste gegen letzte Messung) steht noch in Testziel, Ausgangsvergleich und Verlauf. Dort heisst es dann «kein Urteil», obwohl spätere Messungen vergleichbar wären.
+- Der Wochenbericht nennt den belegten Rückgang jedem Empfänger, auch Eltern und Verband. Das ist eine Weitergabe, die der Betreiber kennen soll.
+- Der Text für das Sprachmodell (`supabase/functions/_shared/phrase.ts`) ist geändert, aber nicht ausgeliefert. Bis dahin kann die umformulierte Fassung Offenes noch «innerhalb des Messfehlers» nennen.
+- Die Jahreskarte ist aus 20fe433a übernommen; der übrige Zweig der Gestaltung nicht.
+- Stehen Fortschritt und Rückgang zusammen, wird die Karte im Wochenrückblick am Telefon lang (schmale Spalte): Gestaltung.
+- `tests/abnahme-trainer-formeln.spec.ts` («Belastung: Werte von Hand gerechnet») ist schon auf basis-12 rot (veralteter Sollwert); die Koordination berichtigt ihn im gemeinsamen Stand.
+- Muttersprachliche Prüfung der neuen Sätze.
+
 ## Veränderungen gegen den Zufall (Zweig cloud/b-zufall, 23.12.)
 
 E-1 bis E-8, S-1, S-2, S-3, S-6, «Grösste Verschlechterung» und die Bestätigung durch die nächste Messung sind gebaut
 (`docs/sprint/ENTWICKLUNG-BEHEBUNG.md`). Offen:
 - Nachprüfung der zwei Punkte aus der Gegenprüfung (Regel und Worte zur nächsten Messung, Hinweis «Verlauf fallend»).
 - Die nächste Messung stützt eine Veränderung erst über der ganzen Grenze. Auch echte Veränderungen um 2 Schwankungsbreiten verfehlen das rund jedes zweite Mal; dann steht dort nur, dass die nächste Messung für sich allein nicht in derselben Richtung ausserhalb der üblichen Schwankung liegt, dazu der Verweis auf die Richtung der Messreihe.
-- Klein, aus der Gegenprüfung: Jahresrückblick sagt «keine Veränderung» auch über einem genannten Rückgang.
 - Bestätigung auch in Berichten, Trainernachweis und Jahresrückblick nennen.
 - Das Wort «belegt» für die erste, unbestätigte Meldung: Wortwahl noch nicht entschieden.
 - Die App übersieht viele echte Veränderungen (Tabelle im Bericht); ein festes Vergleichsfenster könnte helfen, ist aber nicht gerechnet.
@@ -968,6 +1020,11 @@ Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NE
 | Mindestens 4 von 7 belegten Tagen für die Energieverfügbarkeit ist eine Festlegung von KYDON, ohne Quelle | Fachprüfung |
 | Rechenwege der Kamera, K-1, K-2, K-3, K-5 (gebaut auf `cloud/b-kamerarechnen-2`): im Mittel höchstens 30 Erkennungen/s, und der Takt selbst senkt sie nicht unter 15 (auf langsamen Geräten können es trotzdem weniger sein, weil die Erkennung Bilder blockiert); lange Verluste nur als Teil der gezählten; 720 nur bei wirklich grösserem Bild; keine Verzögerung am Rand des Suchbereichs. Offen: K-5 mit verrauschten Signalen (Mindestwert der Verstärkung); K-1 am Telefon mit wenig Licht (24 Bilder/s) nachmessen | Sitzung Formelabgleich; Gerät |
 
+## Stand 23.12. — Gegenprüfung Pflichtstrecke und Texte (`cloud/b-texte-pflicht`)
+
+Behoben: Vorbelegung der Strecke nur aus derselben Variante und als solche gekennzeichnet (P-1, P-3); Sprungprofil ohne Wert, wenn ein halber Ableseschritt Pmax um mehr als 5,8 % verschiebt, KYDON-Festlegung nach Lindberg 2021 (P-4, ersetzt die 1-cm-Grenze oben); Haftungssatz, fehlende Vorgabe und Pflichtstern (P-5, P-7).
+Offen: P-2 (Grund «Strecke fehlt» in Gruppen) bei Entwicklung B; P-6 bleibt wie beschrieben: der CSV-Import nimmt an, ohne Strecke zählt es nicht im Vergleich; Einseiter aus P-7 mit R3-2 bei Entwicklung B. Neue Texte ohne muttersprachliche Prüfung.
+
 ## Startpaket: Reserve von 80 KB (Zweig `cloud/b-startpaket`)
 
 Gemessen auf Integration `b56366f4` + `cloud/s-formelpaket` `e75a69f4`: Einstiegspaket 1 536 092 → 1 450 522 B (gz 465 888 → 442 001), Grenze 1 536 000 B unverändert. Nicht unabhängig abgenommen.
@@ -979,3 +1036,23 @@ Gemessen auf Integration `b56366f4` + `cloud/s-formelpaket` `e75a69f4`: Einstieg
 |---|---|
 | Zusammenführung mit dem Abgleich-Zweig: Konflikte in `activeWorkout.ts`, `analytics.ts`, `performanceAssessment.ts`, `reactionTime.ts`, `billing.ts`, `coachStatus.ts` — dessen Änderung an einer verschobenen Funktion gehört in die neue Datei. Dessen Auslagerungen (`motionRecord`, `trainingBlock`, `activityImport` u. a.) sind hier absichtlich nicht nachgebaut und kommen dazu | Koordination |
 | Weitere Reserve ohne Umbau: `KydonFormen` (Design-Zweig), `adaptation`/`setLog` (Methoden-Zweig), `resultView` | nach diesen Paketen |
+
+
+## Stand 23.12. — Gegenprüfung Korrektur 3, kleine Punkte (R3-4 bis R3-7)
+
+Behoben auf `cloud/b-k3-rest`: Zeitraumfilter im Verlauf zeigt nicht vergleichbare Messungen statt «keine Messung»; ein Ergebnis ohne Wert deckt keine Fähigkeit ab; Testseite, «Heute» und Analyse sagen nicht mehr «noch keine Messung»; «Deine Entwicklung» zählt Messungen ohne vergleichbaren Wert getrennt; Prüffall B3 schützt jetzt.
+R3-1 und R3-2 liegen bei Entwicklung B, der Ruhetag-Teil aus R3-3 bei Training (Nr. 30).
+
+## Stand 23.12. — Abnahme-Rest K3-1 (`cloud/b-k3-basis`)
+
+Behoben: Eine gespeicherte Messung ohne verwertbaren Wert lässt die Achse nicht mehr als «nicht gemessen» erscheinen (Übersicht, Analyse, Bericht, Hinweise, Leistung, Einseiter, Schwerpunkte, Gruppenbericht, Diagnostik-Auswertung): «gemessen, ohne Wert», 8 Sprachen. Neue Texte ohne muttersprachliche Prüfung. Offen: unabhängige Abnahme.
+
+## Sprungprofil: Mindestlast (23.12.2026, für die Fachperson)
+
+Kein Pmax, F0 und v0, wenn die schwerste Zusatzlast unter **50 % der Körpermasse minus 2,5 kg** liegt. KYDON-Festlegung ohne Quelle; sie ersetzt die Sperre nach der Ablesung (5,8 %), die bevorzugt zu niedrige Werte durchliess. Zusätzlich ergibt ein Pmax über 100 W/kg keinen Wert (fast gleiche Höhen trotz Last). Herkunft: keine Studie, keine Quelle; gewählt zwischen den gerechneten Profilen (bis rund 40 W/kg) und den Ausreissern (über 200 W/kg). Bitte mitprüfen.
+
+- Rechnung: `scripts/forschung/sprungprofil-mindestlast.mjs`, Ausgabe `docs/forschung/formeln/sprungprofil-mindestlast.txt`; Einordnung in `gegenpruefung-pflichttexte.md`.
+- Einzelwerte streuen auch darüber stark (im mittleren Profil rund 41 % mehr als 10 % daneben). Kein Vergleich, keine Deutung, keine Bestleistung, kein Ziel.
+- Kein Oberflächentext nennt die Schwelle oder fordert zu einer Last auf. Die Testanleitung nennt weiter «z. B. 25 % und 50 % der Körpermasse».
+- **Frage an die Fachperson:** Sind 50 % (und das Beispiel in der Anleitung) für Jugendliche und Ungeübte vertretbar?
+- Gespeicherte Werte bleiben unverändert.

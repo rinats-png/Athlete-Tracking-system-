@@ -96,3 +96,5 @@ export const NAMED_PRESETS: readonly ClockFormat[] = [
 export const clockFormat = (id: string | null | undefined): ClockFormat | null => [...NAMED_PRESETS, ...CLOCK_FORMATS].find((f) => f.id === id) ?? null
 /** Einordnung zu jeder Wahl der Uhr, Format oder neutraler Zeitgeber. */
 export const clockMethod = (id: string | null | undefined): Method | null => clockFormat(id) ?? (id && Object.hasOwn(CLOCK_TIMER_METHODS, id) ? CLOCK_TIMER_METHODS[id] : null)
+/** Formate mit Warnhinweis neben der Beschreibung (`workout.clock.caution`). Ein Hinweis, keine Sperre: Starten bleibt möglich. */
+export const CLOCK_CAUTIONS: ReadonlySet<string> = new Set(['max_60_60'])

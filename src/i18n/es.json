@@ -207,7 +207,8 @@
     "phaseSet": "Serie {{n}} de {{of}}",
     "phaseRest": "Descanso",
     "splitTime": "Tramo cronometrado según los parciales: {{time}} s",
-    "splitHint": "Introduce el tiempo del tramo cronometrado o los dos parciales de un sprint de 40 m."
+    "splitHint": "Introduce el tiempo del tramo cronometrado o los dos parciales de un sprint de 40 m.",
+    "fromLast": "Tomado de la última medición, compruébalo."
   },
   "history": {
     "title": "Historial",
@@ -613,15 +614,16 @@
     "brickTotal": "Aquí cuenta el tiempo total de bici y carrera. Tras restar el tiempo de bici no queda un tiempo de carrera posible, por eso no hay ritmo ni comparación. Revisa los tiempos.",
     "unverifiable": "Falta un dato obligatorio, así que el valor no puede comprobarse. Sigue visible, pero no entra en ninguna comparación.",
     "droppedValues": "Ya no se calcula: {{list}}.",
-    "fvOrder": "Con más carga, la altura del salto debe bajar, en total más de 0,5 cm. Así no hay perfil. Revisa las cargas y las alturas.",
-    "fvUncertain": "Con dos o tres cargas, el perfil es solo una estimación aproximada: 1 cm en una altura de salto ya puede cambiar mucho el valor. No se conoce un error de medida para este procedimiento. Por eso KYDON muestra el valor, pero no lo compara.",
-    "fvNarrow": "La carga añadida es menor que la propuesta en las instrucciones. Cuanto más próximas están las cargas, más incierto es el perfil.",
+    "fvOrder": "Con más carga, la altura del salto debe bajar. Así no hay perfil. Revisa las cargas y las alturas.",
+    "fvUncertain": "El error de medida es grande: con dos o tres cargas, el perfil es solo una estimación aproximada. KYDON no lo interpreta ni lo compara.",
+    "fvNarrow": "La carga adicional de esta medición no basta para un perfil. Las alturas de salto siguen siendo válidas.",
     "hrRise": "La frecuencia cardíaca tras la pausa es más alta que al final del esfuerzo. ¿Están intercambiados los dos valores?",
     "noBodyWeight": "Sin peso corporal registrado — la fuerza relativa no se puede calcular",
     "noBenchmarkContext": "Falta sexo o edad — no es posible la comparación por percentil",
     "submaximal": "Regla de KYDON, sin revisión científica: Con un RPE inferior a 8, quizá el test no se llevó al máximo.",
     "estimatedFromManyReps": "1RM estimado a partir de muchas repeticiones — mayor dispersión",
-    "runOutside": "Una carrera de menos de 2 o más de 15 minutos no cuenta; sin tres carreras válidas no hay error de estimación."
+    "runOutside": "Una carrera de menos de 2 o más de 15 minutos no cuenta; sin tres carreras válidas no hay error de estimación.",
+    "fvNoLine": "Con estos saltos no resulta un perfil fuerza-velocidad. Comprueba las cargas y las alturas."
   },
   "charts": {
     "unavailable": "El gráfico no pudo cargarse. Los valores están completos en la vista de tabla.",
@@ -764,8 +766,8 @@
       "small_sample": "El grupo de comparación tiene solo entre 30 y 49 personas. Por eso se muestra únicamente su valor central como orientación aproximada; un nivel o un rango no serían fiables con tan pocas personas.",
       "field_only": "La comparación es solo con personas que han participado en competiciones, no con todas las que entrenan. Por eso aparece la comparación con el campo de competición, pero ningún nivel.",
       "sample_unproven": "Hay valores de comparación para esta medición, pero el grupo es demasiado pequeño o la fuente no acredita cuántas personas distintas incluye. Por eso KYDON compara aquí solo con tus propios valores.",
-      "comparison_locked": "Existe una norma publicada para este test, pero su protocolo difiere del de la app — una comparación no sería válida. El valor sigue siendo comparable contigo mismo.",
-      "license_pending": "Existe una norma publicada para este grupo, pero su uso no está aclarado — no se muestra. El valor sigue siendo comparable contigo mismo.",
+      "comparison_locked": "Hay valores de comparación publicados para este test, pero su protocolo difiere del de la app — una comparación no sería válida. El valor sigue siendo comparable contigo mismo.",
+      "license_pending": "Hay valores de comparación publicados para este grupo, pero su uso no está aclarado — no se muestran. El valor sigue siendo comparable contigo mismo.",
       "reference_withdrawn": "El valor de comparación anterior de este test se ha retirado: la revisión de la fuente no lo confirmó para este grupo. El valor sigue siendo comparable contigo mismo.",
       "data_doubt": "Existen valores de comparación para este test, pero hay dudas sobre los datos originales de la fuente que no se han podido aclarar. Por eso KYDON compara aquí solo con tus propios valores.",
       "old_protocol": "Medido con unas instrucciones anteriores: sin valoración frente a valores de referencia.",
@@ -779,9 +781,9 @@
       "above_range": "Tu rendimiento está por encima del valor más alto documentado del grupo. La fuente no indica un rango más preciso, por eso no hay nivel.",
       "below_range": "Tu rendimiento está por debajo del valor más bajo documentado del grupo. La fuente no indica un rango más preciso, por eso no hay nivel.",
       "range_only": "Para este valor solo está documentado un intervalo, no un rango exacto. Por eso no hay nivel.",
-      "missing_condition": "Falta una condición de esta prueba, por ejemplo la carga o la longitud de la piscina. Por eso no hay valoración.",
+      "missing_condition": "Falta una condición de esta prueba, por ejemplo la carga, la distancia o la longitud de la piscina. Por eso no hay valoración.",
       "implausible_value": "Un valor guardado queda fuera de lo que este test puede medir. No se valora — revisa la entrada.",
-      "age_open": "Para tu edad no está aclarado a qué categoría de edad de la fuente perteneces. Hasta entonces no hay comparación. El valor sigue siendo comparable contigo mismo.",
+      "age_open": "Hay valores de comparación, pero la fuente no indica exactamente para qué edades valen. Por eso KYDON aquí solo compara con tus propios valores.",
       "protocol_deviation": "En esta medición consta una desviación del protocolo o una interrupción. Los valores de comparación solo valen para la ejecución completa.",
       "other_setting": "Los valores de comparación solo valen para una condición concreta, por ejemplo una sola repetición o un peso de balón fijo. Tu medición difiere y sigue siendo comparable contigo mismo.",
       "no_variant": "Los valores de referencia valen para una ejecución concreta del test. En esta medición no consta cómo se ejecutó; puedes añadirlo al corregir el valor.",
@@ -793,7 +795,8 @@
     "scaleLabel": "Escala de valoración",
     "ruleWithdrawn": "Regla retirada",
     "ruleRecalculated": "Valoración recalculada",
-    "orientationRange": "{{range}} · solo orientación"
+    "orientationRange": "{{range}} · solo orientación",
+    "stateMissing": "Sin estado de referencias anterior guardado"
   },
   "overview": {
     "eyebrow": "Tu rendimiento",
@@ -802,7 +805,7 @@
     "profileTitle": "Perfil de rendimiento",
     "profileHint": "0–100 por eje, a partir del percentil frente a la referencia correspondiente. El valor medido sigue visible en todas partes.",
     "axisNoRating": "No es posible una valoración fiable",
-    "axisNoRatingShort": "sin referencia",
+    "axisNoRatingShort": "sin valoración",
     "axisUnmeasured": "aún sin medir",
     "strengths": "Tus puntos fuertes",
     "unrated": "Ejes medidos sin nivel: {{count}}. Los valores de comparación disponibles no bastan; cada resultado indica el motivo.",
@@ -831,7 +834,8 @@
     "startTests": "Recomendados para empezar",
     "otherSports": "Otros deportes",
     "overdue_one": "{{count}} test pendiente",
-    "overdue_other": "{{count}} tests pendientes"
+    "overdue_other": "{{count}} tests pendientes",
+    "potentialUnvalued": "Medido, pero sin valor. El historial muestra el motivo."
   },
   "diag": {
     "eyebrow": "Diagnóstico",
@@ -1020,7 +1024,7 @@
     "developmentHint": "Solo cuenta lo que supera tu propia variación.",
     "gain": "Mayor mejora por encima de tu variación habitual: {{test}}, {{change}}.",
     "drop": "Mayor descenso por encima de tu variación habitual: {{test}}, {{change}}.",
-    "noGain": "Ningún cambio este año supera tu variación habitual. No significa que no haya pasado nada — solo que estas mediciones no pueden constatarlo.",
+    "noGain": "En ninguno de los tests evaluados el cambio supera tu variación habitual. No significa que no haya pasado nada — solo que estas mediciones no pueden constatarlo.",
     "withinNoise": "{{count}} tests más cambiaron, pero dentro de tu variación habitual.",
     "generalProfile": "Perfil general",
     "card": "Tarjeta para compartir",
@@ -1028,14 +1032,21 @@
     "cardAlt": "Tu tarjeta de rendimiento como imagen",
     "cardDownload": "Descargar tarjeta",
     "cardFooter": "{{results}} mediciones en {{year}}",
-    "cardCaveat": "Media de los percentiles de los ejes con referencia. No es una afirmación médica ni es comparable entre deportes.",
+    "cardCaveat": "No es una afirmación médica ni es comparable entre deportes.",
     "cardPrivacy": "La imagen se genera en tu dispositivo y no se sube a ningún sitio. Lo que hagas con ella depende de ti.",
     "cardSentenceGain": "{{test}}: {{change}} — por encima de tu propia variación.",
     "cardSentenceNone": "Ningún cambio por encima de tu propia variación. Y ninguno inventado.",
     "cardProven": "por encima de la variación",
     "cardWithinNoise": "dentro de la variación",
     "cardProfile": "Perfil",
-    "noVerdict": "Sin conclusión en {{count}} tests más: hacen falta al menos cinco mediciones comparables en días distintos."
+    "noVerdict": "Sin conclusión en {{count}} tests más: hacen falta al menos cinco mediciones comparables en días distintos.",
+    "cardAxesNote": "Solo los ejes clasificados tienen longitud.",
+    "cardOpen": "variación aún desconocida",
+    "cardSentenceOpen": "Aún no se sabe si algún cambio supera tu propia variación.",
+    "notCompared": "No es posible comparar este año – tests: {{count}}. Hacen falta dos mediciones comparables en el mismo año.",
+    "cardSentenceDrop": "{{test}}: {{change}} — descenso por encima de tu propia variación.",
+    "cardSentenceJudged": "Ningún cambio por encima de tu propia variación en los tests evaluados.",
+    "cardSentenceNoComparison": "Este año aún no es posible comparar."
   },
   "orb": {
     "alt": "Perfil de rendimiento como forma: valor {{score}}, de {{rated}} de {{total}} ejes con referencia documentada.",
@@ -1809,7 +1820,7 @@
       "first": {
         "chip": "Diagnóstico",
         "title": "Elegir el primer test",
-        "sub": "Tras la primera medición verás aquí tu estado.",
+        "sub": "Tras la primera medición con valor, aquí verás tu estado.",
         "go": "Elegir test"
       }
     },
@@ -2135,7 +2146,9 @@
         "limit0": "Las muestras eran sobre todo masculinas y mayoritariamente menores de 18 años; sin traslado automático a mujeres, másters o élite.",
         "limit1": "Sin efecto sobre la masa corporal, grasa o muscular.",
         "limit2": "La fuente no fija formas de salto, contactos ni progresión: los elige el entrenador.",
-        "title": "Pliometría en deportes de combate"
+        "title": "Pliometría en deportes de combate",
+        "limit3": "Sobre judo y lucha, la revisión contiene un solo estudio, con niños varones de 11 años de media.",
+        "limit4": "La fase de entrenamiento y al menos un año de entrenamiento los ha fijado KYDON."
       },
       "power_30_70": {
         "limit0": "Intención de movimiento concéntrica máxima. KYDON no fija series ni repeticiones; la fuente no indica frecuencia.",
@@ -2187,7 +2200,7 @@
       "plusForAthletes": "Tus atletas obtienen Plus sin pagar ellos",
       "reminders": "Fechas de repetición y archivo de calendario",
       "reportPdf": "Informe listo para imprimir",
-      "requirementGap": "Qué eje aporta más a tu disciplina",
+      "requirementGap": "Reconoce tus fortalezas y oportunidades de mejora.",
       "runAnalysis": "Carreras: importación de Strava o Garmin, forma, previsiones",
       "seasonPlan": "Puntos de control hasta la competición",
       "sportAnalysis": "Análisis de HYROX y deportes de combate: caída en carrera, estaciones, asaltos",

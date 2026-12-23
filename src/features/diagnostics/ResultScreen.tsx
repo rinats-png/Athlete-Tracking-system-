@@ -31,7 +31,7 @@ import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
 import { metricLabelKey } from '@/domain/metricLabel'
 import { assessQuality } from '@/domain/dataQuality'
 import { formulaFor } from '@/domain/formulaRegistry'
-import { formatDate, formatNumber, formatSigned } from '@/lib/format'
+import { formatDate, formatVersion, formatNumber, formatSigned } from '@/lib/format'
 import { formatReferenceValue, formatDerived, formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
@@ -42,12 +42,17 @@ import { REFERENCE_VERSION } from '@/data/referenceModel'
 import { rankShort } from '@/domain/rankDisplay'
 import { ruleIdOf } from '@/domain/referenceSelection'
 import { formerRatingOf } from '@/domain/referenceHistory'
+import { ARCHIVED_REFERENCES } from '@/data/referencesArchive'
+import { registerLateContent } from '@/i18n/contentRegistry'
 import { pick } from '@/i18n/pick'
 import { isVariantKey } from '@/domain/testVariants'
 import { methodChoicesFor, protocolSpecFor } from '@/data/protocolTexts'
 import { VariantLine } from '@/features/shared/VariantFields'
 import { MethodLine } from '@/features/shared/MethodMark'
 import { isOutdatedProtocol } from '@/domain/protocolRevision'
+
+// Frühere Einordnungen in der Sprache der Person; das Archiv kommt erst mit diesem Bildschirm.
+registerLateContent(ARCHIVED_REFERENCES)
 
 /**
  * Die Ergebnisanalyse (Konzept §15–§18).
@@ -209,18 +214,30 @@ export function ResultScreen() {
           {reclassified && (
             <p className="mx-4 mt-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[12px] leading-relaxed" data-testid="reclassified" data-status={reclassified}>
               {reclassified === 'withdrawn' && <strong className="block font-semibold">{t('rating.ruleWithdrawn')}</strong>}
-              {t(`result.${reclassified}`, { version: formatDate(result.reference?.referenceVersion, locale), current: formatDate(REFERENCE_VERSION, locale) })}
+              {t(`result.${reclassified}`, { version: formatVersion(result.reference?.referenceVersion, REFERENCE_VERSION, locale), current: formatVersion(REFERENCE_VERSION, result.reference?.referenceVersion ?? '', locale) })}
               {former && ` ${t('result.formerGroup', { group: pick(former.comparison.entry.cohortLabel, locale) })}`}
-              {former && (former.level || former.comparison.band) && (
+              {former && (former.level || former.comparison.band || rankShort(former.comparison)) && (
                 <span className="block" data-testid="former-rating">
                   {t('result.formerRating', {
                     rating: [
                       ...(former.level ? [t(`rating.levels.${former.level}`)] : []),
-                      former.comparison.percentile != null ? rankShort(former.comparison) : pick(former.comparison.band?.label, locale),
+                      rankShort(former.comparison) ?? pick(former.comparison.band?.label, locale),
                     ].join(' · '),
                   })}
                 </span>
               )}
+            </p>
+          )}
+          {/* Ohne gespeicherten Nachweis wird nichts nachgetragen, sondern gesagt, dass er fehlt. */}
+          {/* Auch nach einer Bearbeitung lesbar: Sie ordnet nach dem dann geltenden Stand ein. */}
+          {primary && result.reference && !reclassified && (
+            <p className="mx-4 mt-3 text-[12px] leading-relaxed text-ink-muted" data-testid="reference-state">
+              {t('result.stampState', { version: formatDate(result.reference.referenceVersion, locale) })}
+            </p>
+          )}
+          {primary && !result.reference && (
+            <p className="mx-4 mt-3 text-[12px] leading-relaxed text-ink-muted" data-testid="reference-state-missing">
+              {t('result.stampMissing', { current: formatDate(REFERENCE_VERSION, locale) })}
             </p>
           )}
           {primary ? (
@@ -250,7 +267,7 @@ export function ResultScreen() {
           )}
           </div>
           {/* Der Vergleich mit sich selbst trägt auch dort, wo es keine Norm gibt. */}
-          {primary && <DevelopmentBlock results={data.results} result={result} className="border-t border-line px-4 py-4" />}
+          {primary && <DevelopmentBlock results={data.results} result={result} stateShown className="border-t border-line px-4 py-4" />}
         </Panel>
 
         <MeaningPanel result={result} rating={rating} />
@@ -296,7 +313,7 @@ export function ResultScreen() {
             <p className="px-4 pb-2 text-[12px] text-ink-muted">{t('result.benchmarkHint')}</p>
             <ul className="divide-y divide-line">
               {all.map((comparison) => (
-                <BenchmarkRow key={ruleIdOf(comparison.entry)} comparison={comparison} />
+                <BenchmarkRow key={ruleIdOf(comparison.entry)} comparison={comparison} rated={null} />
               ))}
             </ul>
             {!all.some((c) => c.entry.cohort === 'population') && (

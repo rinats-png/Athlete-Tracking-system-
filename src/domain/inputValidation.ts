@@ -1,6 +1,6 @@
 import type { TestDefinition } from '@/data/testCatalog'
 import { entryConflict } from '@/domain/variantCheck'
-import { isEstimatedMax } from '@/domain/protocolMatch'
+import { isEstimatedMax, CONDITION_FIELDS, variantFixesConditions } from '@/domain/protocolMatch'
 import { localDay } from '@/domain/diary'
 import { type ValidationIssue, checkRange, crossIssues } from './validation'
 
@@ -33,7 +33,14 @@ export function validateTestInput(
     const raw = values[field.key]
     const present = raw != null && Number.isFinite(raw)
 
-    if (field.required && !present) {
+    // Die Strecke ist erst seit dem 23.12. Pflicht: die feste Vorschrift des Tragetests nennt sie selbst, und wer
+    // sie an einer alten Messung nie angegeben hat, darf anderes korrigieren, ohne eine zu erfinden.
+    const waived =
+      field.key === 'distanceM' &&
+      !!CONDITION_FIELDS[test.slug]?.includes('loadKg') &&
+      (variantFixesConditions({ testSlug: test.slug, values: values as Record<string, number> }) || (context.stored != null && context.stored.distanceM == null))
+
+    if (field.required && !present && !waived) {
       issues.push({ field: field.key, severity: 'error', messageKey: 'validation.required' })
       continue
     }

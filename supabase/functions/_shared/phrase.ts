@@ -111,7 +111,9 @@ export function buildPrompt(kind: PhraseKind, locale: PhraseLocale, facts: Phras
     'Use only numbers that appear in the facts. Do not invent, compute, round differently or compare numbers.',
     'Give no training advice, no nutrition advice, no diagnosis and no judgement about the person.',
     'Do not name causes. Do not say that something is good or bad; say what the data shows.',
-    'Better or worse may only be stated when a fact says so; otherwise say the change is within measurement error.',
+    'Better or worse may only be stated when a fact says so; never call a test unchanged. Say that a change is within measurement error only for the tests in a withinNoise, verdictNoise or allWithin fact.',
+    'Facts named variationUnknown, noComparison, verdictUnknown or errorUnknown are open questions: say that there is no verdict yet, not that nothing changed.',
+    'State a declined fact plainly and without alarm, next to any progress, and add that repeating the test on another day shows whether it holds. This is the only advice allowed.',
     'Use no lists, no headings, no emojis. At most 90 words.',
   ]
   if (kind === 'draft') rules.push(`Write a short, friendly message from a coach to an athlete about the data situation only. Address the athlete with the exact token ${NAME_TOKEN} and no other name.`)

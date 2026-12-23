@@ -80,6 +80,7 @@ export const AGILITY_TESTS: TestBlueprint[] = [
     primaryUnit: 's',
     fields: [
       { key: 'durationSeconds', type: 'number', unit: 's', required: true, min: 3, max: 15, step: 0.01 },
+      variantField('startForm'),
       ...HR_RPE,
     ],
     protocol: { mode: 'attempts', attempts: 3 },
@@ -379,6 +380,7 @@ export const ENDURANCE_TESTS: TestBlueprint[] = [
     primaryUnit: 's',
     fields: [
       { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: 240, max: 2400 },
+      variantField('runDistance'),
       ...HR_RPE,
     ],
     protocol: { mode: 'stopwatch', targetDistanceM: 2414 },

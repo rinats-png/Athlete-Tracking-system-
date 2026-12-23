@@ -21,6 +21,7 @@ import { TEST_BATTERIES, disciplineBattery } from '@/data/testBatteries'
 import { additionReason } from '@/data/documentCoverage'
 import { SPORT_FILTERS, matchesSportFilter, type SportFilter } from '@/domain/areas'
 import { nextTests } from '@/domain/nextTest'
+import { RuleStatusNote } from '@/features/shared/RuleStatusNote'
 import { rateResult } from '@/domain/rating'
 import { radarProfile } from '@/lib/scoring'
 import { formatDate } from '@/lib/format'
@@ -151,6 +152,7 @@ export function SportScreen() {
                         <span className="block truncate text-[14px] font-medium">{pick(test.name, locale)}</span>
                         <span className="block text-[11px] text-ink-muted">{formatDate(result.performedAt, locale)}</span>
                         <OutdatedMark result={result} />
+                        {rating.level && <RuleStatusNote result={result} context={context} />}
                       </span>
                       <span className="flex shrink-0 items-center gap-3">
                         <RatingWord level={rating.level} />

@@ -1,3 +1,4 @@
+import { unvaluedAxis } from '@/domain/uncounted'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowDown, ArrowRight, ArrowUp, Minus } from 'lucide-react'
@@ -64,7 +65,9 @@ export function AnalysisDeepDive() {
     [axes, data.results, data.assessments, data.profile, coachMaxAge],
   )
   // Achsen, für die KYDON keinen Messwert hat, sind keine versäumte Messung.
-  const unmeasured = balance.unmeasured.filter((id) => !isPendingAxis(id))
+  const open = balance.unmeasured.filter((id) => !isPendingAxis(id))
+  const unmeasured = open.filter((id) => !unvaluedAxis(data.results, id))
+  const unvalued = open.filter((id) => unvaluedAxis(data.results, id))
   const balanceUnrated = unratedAxesBlocking(axes, 2)
   const comparisons = useMemo(() => baselineComparisons(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
   const regression = useMemo(() => largestRegression(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
@@ -135,6 +138,11 @@ export function AnalysisDeepDive() {
                 {t('analysis.unmeasuredNote', {
                   axes: unmeasured.map((d) => axisLabel(d, t, locale)).join(', '),
                 })}
+              </p>
+            )}
+            {unvalued.length > 0 && (
+              <p className="mt-4 border-t border-line pt-3 text-[12px] leading-relaxed text-ink-muted">
+                {t('analysis.unvaluedNote', { axes: unvalued.map((d) => axisLabel(d, t, locale)).join(', ') })}
               </p>
             )}
           </div>

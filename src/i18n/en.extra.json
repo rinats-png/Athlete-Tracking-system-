@@ -32,13 +32,25 @@
       "pull_up_max_reps": "Different procedure: in the source, people pulled up on a beam, not a bar.",
       "vertical_jump_reach": "Procedure not fully known: the source does not state the number of attempts, the scoring or the arm swing.",
       "shuttle_5x5m": "Procedure not fully known: the source does not state how time was taken or how the run started.",
-      "seated_med_ball_throw": "Procedure not fully known: the source states neither the leg position nor the measuring point."
+      "seated_med_ball_throw": "Procedure not fully known: the source states neither the leg position nor the measuring point.",
+      "cooper_12min": "Procedure not fully known: the source says little about the procedure and place of the run.",
+      "standing_broad_jump": "Procedure not fully known: the source does not state the measuring point of the landing.",
+      "shuttle_5_10_5": "Procedure not fully known: the source does not state the height, position or trigger of the light gate.",
+      "row_2000m_time": "Procedure not fully known: the source does not state the damper setting or the number of attempts.",
+      "row_2000m_power": "Procedure not fully known: the source does not state the damper setting or prior fatigue.",
+      "wingate_30s": "Procedure not fully known: the source does not state the start or the riding position.",
+      "inverted_row_max_reps": "Procedure not fully known: the source does not state the pace or the stopping rule.",
+      "bench_press_1rm": "Procedure not fully known: the source does not state whether the bar had to touch the chest and the arms had to be straight.",
+      "taaa_test": "Procedure not fully known: the source does not state whether a kick at the final signal counts.",
+      "squat_jump": "Procedure not fully known: The source does not state whether the best or the average attempt counts."
     },
     "class": {
       "modelled": "Modelled reference: the source calculated these values with a statistical model and did not count them directly from the people measured. They are not a norm.",
       "simulated": "Modelled reference: the source simulated individual values from the means and spreads of other studies and fitted a model to them. They are not a norm."
     },
-    "attempts": "Different number of attempts: {{source}} in the source, {{app}} in the app. On average, more attempts slightly improve the best value."
+    "attempts": "Different number of attempts: {{source}} in the source, {{app}} in the app. On average, more attempts slightly improve the best value.",
+    "deviationAssumed": "KYDON assumes that the procedure otherwise matches that of the app.",
+    "levelAssigned": "Performance level: the source does not use the levels of the app. KYDON assigned its group to “{{levels}}”."
   },
   "observation": {
     "title": "Observations",
@@ -181,7 +193,9 @@
     "scoringNote": "The app classifies a result only where a sourced reference is stored.",
     "figure": "Sketch",
     "imageAlt": "Illustration for the test: {{name}}",
-    "houseRule": "KYDON rule, not scientifically reviewed: KYDON sets warm-up, warm-up sets, rests and retest intervals."
+    "houseRule": "KYDON rule, not scientifically reviewed: KYDON sets warm-up, warm-up sets, rests and retest intervals.",
+    "variantRule": "If you choose a variant with its own procedure when entering the result, that procedure applies instead of these instructions.",
+    "variantFirst": "Some variants of this test have their own procedure. Choose your variant before you measure: its procedure then applies instead of these short instructions."
   },
   "compare": {
     "title": "Athlete comparison",
@@ -206,7 +220,6 @@
       "surface": "The measurements were taken on different surfaces.",
       "equipment": "Different equipment was recorded.",
       "time_of_day": "The measurements were taken at different times of day.",
-      "no_distance": "Distance not stated.",
       "age_spread": "There are {{days}} days between the oldest and the most recent measurement."
     },
     "group": {
@@ -553,7 +566,13 @@
     }
   },
   "change": {
-    "counts": "Tests judged – better: {{better}} of {{count}}, worse: {{worse}} of {{count}}."
+    "counts": "Tests judged – better: {{better}} of {{count}}, worse: {{worse}} of {{count}}.",
+    "within": "No judged test changed beyond the measurement error (judged: {{count}}).",
+    "unknown": "Variation still unknown, so no verdict yet – tests: {{count}}. That takes at least five comparable measurements on different days.",
+    "incomparable": "No comparison possible – tests: {{count}}, for example because it is the first measurement or the conditions were different.",
+    "noResult": "No measurement with a result this week.",
+    "repeat": "Repeating the test on another day helps to clarify whether it lasts: a single drop can also be chance.",
+    "declined": "{{name}}: {{amount}} {{unit}} worse, beyond measurement error (proven from {{limit}} {{unit}})."
   },
   "coachDash": {
     "intro": "One row per athlete, sorted by who needs attention. The list should set the work, not the alphabet.",
@@ -594,7 +613,7 @@
       "pattern": "Pattern of the group",
       "patternBody": "{{open}} of {{covered}} sit below the requirement on “{{axis}}”.",
       "noPattern": "No pattern: no axis where at least {{min}} athletes and half of those rated sit below the requirement.",
-      "noReference": "no reference",
+      "noReference": "not rated",
       "general": "No discipline",
       "athletes_one": "{{count}} athlete",
       "athletes_other": "{{count}} athletes",
@@ -610,7 +629,7 @@
       "gains": "proven gains",
       "drops": "proven drops",
       "withinNoise": "within variation",
-      "unknown": "variation unknown",
+      "unknown": "still unknown",
       "medianGain": "median of gains",
       "perAthlete": "Per athlete",
       "perTest": "Per test",
@@ -618,7 +637,8 @@
       "bestGain": "Largest proven gain",
       "print": "Print proof",
       "caveat": "Proven here means: larger than the athlete's usual variation in this test, estimated from at least four measurements before. That something changed while someone was coached is an observation — not a cause. The drops are listed for the same reason as the gains.",
-      "empty": "Without two measurements of the same test within twelve months there is nothing to prove."
+      "empty": "Without two measurements of the same test within twelve months there is nothing to prove.",
+      "unknownNote": "“Still unknown” means there is no verdict yet, because there are too few comparable measurements or the conditions were different. The four columns add up to the number of comparisons."
     },
     "signals": {
       "availability": "Availability",
@@ -1058,7 +1078,8 @@
       "better": "so far rather better",
       "worse": "so far rather worse",
       "mixed": "no clear picture yet"
-    }
+    },
+    "unvaluedNote": "Not included in the balance because there is no value: {{axes}}."
   },
   "result": {
     "outdatedNote": "Earlier circuit values for the fatigue index were calculated differently and are not counted.",
@@ -1150,7 +1171,9 @@
       "1": "Between the bottom quarter and the second quarter from the bottom. With {{persons}} people, this cannot be stated more precisely.",
       "2": "Between the two middle quarters. With {{persons}} people, this cannot be stated more precisely.",
       "3": "Between the second quarter from the top and the top quarter. With {{persons}} people, this cannot be stated more precisely."
-    }
+    },
+    "stampMissing": "No earlier reference state is saved for this measurement. The comparison follows the current state ({{current}}).",
+    "stampState": "Classified by the reference state of {{version}}."
   },
   "reminders": {
     "eyebrow": "History",
@@ -1818,7 +1841,8 @@
       "sessions_below_band": "At least two sessions with an entry were below the lower limit.",
       "gi_repeated": "At least two sessions with symptoms of 2 or 3 out of 3.",
       "two_weeks_below_band": "Two weeks in a row below the band.",
-      "two_weeks_above_band": "Two weeks in a row above the band."
+      "two_weeks_above_band": "Two weeks in a row above the band.",
+      "axis_unmeasured_unvalued": "This axis has a measurement, but no usable value."
     },
     "rule": {
       "version": "Rule {{rule}}, version {{version}}",
@@ -1828,7 +1852,9 @@
       },
       "measure_missing_axis": {
         "title": "{{subject}} not measured yet",
-        "body": "Without a measurement this axis stays empty in the profile. Missing does not mean weak."
+        "body": "Without a measurement this axis stays empty in the profile. Missing does not mean weak.",
+        "title_unvalued": "{{subject}}: measured, but no value",
+        "body_unvalued": "No value is calculated or compared from the stored measurement. The history shows why."
       },
       "stale_test": {
         "title": "Repeat {{subject}}",
@@ -3122,10 +3148,11 @@
       "age_one": "Test {{count}} day ago",
       "age_other": "Test {{count}} days ago",
       "open": "below the reference midpoint with a high requirement",
-      "personal": "{{percent}} % of your personal best"
+      "personal": "{{percent}} % of your personal best",
+      "unvalued": "measured, no value"
     },
     "status": {
-      "noReference": "no reference",
+      "noReference": "not rated",
       "unmeasured": "no data"
     },
     "cards": {
@@ -3167,8 +3194,7 @@
     "win": {
       "title": "Biggest proven progress",
       "beyond": "above measurement noise (limit {{limit}})",
-      "note": "Compared with your measurements before in the same test.",
-      "none": "No change above measurement noise this week."
+      "note": "Compared with your measurements before in the same test."
     },
     "due": {
       "title": "To review",
@@ -3186,6 +3212,12 @@
       "results": "{{count}} new measurements",
       "ring": "Check-ins",
       "due": "Due"
+    },
+    "drop": {
+      "title": "Biggest proven drop"
+    },
+    "change": {
+      "title": "Change this week"
     }
   },
   "kiosk": {
@@ -3255,7 +3287,7 @@
       "missingTest": "Missing: {{name}}",
       "stale": "{{count}} measurements are out of date.",
       "dimsUnmeasured": "{{count}} dimensions are not measured yet.",
-      "dimsNoReference": "{{count}} dimensions have no reference values.",
+      "dimsNoReference": "{{count}} dimensions are measured but not rated.",
       "nothingMissing": "Nothing is missing.",
       "noRepeats": "No test has a repeat yet.",
       "methodsDiffer": "{{name}}: {{n}} different measurement conditions, the comparison is limited.",
@@ -3280,9 +3312,8 @@
       "text": "Data confidence of your measurements: {{level}}."
     },
     "finding": {
-      "title": "The one finding",
-      "text": "{{name}}: {{amount}} {{unit}} better, beyond measurement error (proven from {{limit}} {{unit}}).",
-      "none": "This week there is no change beyond the measurement error."
+      "title": "Finding of the week",
+      "text": "{{name}}: {{amount}} {{unit}} better, beyond measurement error (proven from {{limit}} {{unit}})."
     },
     "load": {
       "title": "Load",
@@ -4555,8 +4586,8 @@
         "reverse_pyramid": "Reverse pyramid"
       },
       "about": {
-        "gvt_10x10": "Ten sets of ten at the same load, 90 s rest. In two small studies, ten sets brought no more than five.",
-        "volume_5x10": "Five sets of ten at the same load, 90 s rest. This is how the comparison group trained in two small studies.",
+        "gvt_10x10": "Ten sets of ten, 90 s rest. In two small studies, ten sets brought no more than five; there, ten sets were done only for some exercises.",
+        "volume_5x10": "Five sets of ten, as in the comparison group of two small studies. 90 s rest is the setting here; one of the studies gives 60–90 s.",
         "cluster": "Three blocks of 3 × 2, 20 s rest within the block, then the full rest.",
         "rest_pause": "One set, 20 s rest, continue at the same load, once more. You enter the reps.",
         "drop_sets": "One set, then lighter without rest. The load is a suggestion, adjust it.",
@@ -5117,7 +5148,10 @@
       "tapRun": "Run done",
       "runMetres": "Run distance per round (m)",
       "openWork": "Work ends with a tap (sprint)",
-      "sprintMetres": "Distance per sprint (m)"
+      "sprintMetres": "Distance per sprint (m)",
+      "caution": {
+        "max_60_60": "Very hard. Only if you are already used to hard intervals, and only when well warmed up. Not with a fever, an infection or symptoms. With a heart condition, pregnancy or a medical ban on exercise, get medical clearance first. Stop immediately if you feel dizzy or have pain."
+      }
     },
     "punch": {
       "enable": "Count punches (microphone, preview)",
@@ -6849,7 +6883,8 @@
       "no_organisation": "No requirements of an organisation are stored for this test.",
       "needs_five": "From the fifth measurement: comparison with the mean of the four before it."
     },
-    "otherNote": "This shows where you stand compared with this group. It says nothing about your own development."
+    "otherNote": "This shows where you stand compared with this group. It says nothing about your own development.",
+    "uncounted": "Not counted for lack of a comparable value: {{count}}."
   },
   "onboarding": {
     "stepOf": "Step {{step}} of {{total}}",
@@ -7031,7 +7066,8 @@
       "deepen_axis": "{{dimension}} rests on a single measurement. A second value shows whether the first was the rule or the outlier.",
       "improve_data_quality": "{{count}} of {{total}} measurements read only with caveats — usually body weight is missing or the test was possibly not taken to maximum.",
       "address_limiter": "{{test}}: area to develop. Basis: $t(staerken.grundlage.{{grundlage}}). KYDON measures and classifies; what you make of it in training is up to you or your coach.",
-      "address_limiter_entwicklung": "{{test}}: lower than earlier measurements. Repeat the measurement before drawing conclusions."
+      "address_limiter_entwicklung": "{{test}}: lower than earlier measurements. Repeat the measurement before drawing conclusions.",
+      "measure_missing_axis_unvalued": "{{dimension}}: measured, but no value. The history shows why."
     }
   },
   "dashboard": {
@@ -7133,8 +7169,9 @@
     "otherBasisTests": "Not included in the axis value because rated against another group – tests: {{count}}.",
     "noneRated": "No axis has a reference yet, so there is no radar chart.",
     "noneRatedPersonal": "No axis has been measured twice yet, so there is no radar chart.",
-    "measuredUnrated": "Measured but without a reference: {{count}}",
-    "measuredOnce": "Measured only once so far: {{count}}"
+    "measuredUnrated": "Measured but not rated: {{count}}",
+    "measuredOnce": "Measured only once so far: {{count}}",
+    "measured": "{{count}} of {{total}} axes measured"
   },
   "flags": {
     "personal_best": "New personal best",
@@ -7148,7 +7185,7 @@
     "efficiency_gain": "{{change}} more output at {{rpeDelta}} points lower perceived effort",
     "threshold": "A change is only named once it is larger than your own usual variation in this test. That takes at least five comparable measurements. This threshold is a choice made by the app.",
     "regressionTitle": "Largest decline",
-    "regressionNeutral": "A decline is named here just as a improvement is. It can have many causes — daily form, illness, a training block with a different focus.",
+    "regressionNeutral": "A decline is named here just as an improvement is. It can have many causes — daily form, illness, a training block with a different focus.",
     "regressionCompared_one": "Compared: the latest measurement from {{count}} test.",
     "regressionCompared_other": "Compared: the latest measurement from each of {{count}} tests."
   },
@@ -7586,7 +7623,7 @@
     },
     "sweat_rate_l_per_h": {
       "formula": "(body mass before − after + amount drunk) / hours",
-      "note": "Urine and respiratory water are not subtracted. In the source, a mass loss over 2 % is the mark for impaired endurance performance.",
+      "note": "Urine and respiratory water are not subtracted. The source advises losing no more than 2 % of body mass as water during exercise, so that performance does not suffer.",
       "reference": "Sawka et al. (2007), ACSM Position Stand: Exercise and Fluid Replacement"
     },
     "hrv_rmssd_ms": {
@@ -7805,9 +7842,8 @@
   },
   "caveat": {
     "noTransitions": "No transition time: the total contains only runs and stations.",
-    "noDistance": "Distance not stated. Compared only with results where it is also missing; the distances may have been different.",
     "vo2maxIft": "VO2max here is an estimate from data on players around 16 years old. Already at 19.5 years it was on average about 4 ml/kg/min too high; it has not been tested for other age groups.",
-    "pmax": "Pmax comes from extending a straight line. If the jump heights with and without added load are close together, it is strongly overestimated: choose loads that clearly lower the height.",
+    "pmax": "The measurement error is large. Pmax is calculated from a straight line through two or three jumps; KYDON does not interpret the value.",
     "ruffierOrder": "The heart rate after exercise is below the resting heart rate. Please check your entries.",
     "dropHeight": "The jump height is calculated from the flight time; the height you entered does not count.",
     "boscoFlight": "The mean flight time per jump is unrealistically long. Please check the flight time and the number of jumps."
@@ -7815,6 +7851,25 @@
   "variants": {
     "lineRule": {
       "3": "Both feet over the line, indoors"
+    },
+    "stopRule": {
+      "3": "With band, one warning",
+      "4": "Every form fault counts, one correction"
+    },
+    "pressExercise": {
+      "3": "Bench press, set build-up",
+      "4": "Seated front press, set build-up"
+    },
+    "jumpForm": {
+      "3": "5 best jumps, best of 3 rounds"
+    },
+    "runDistance": {
+      "1": "1.5 miles (2414 m)",
+      "2": "2.4 km (2400 m)"
+    },
+    "startForm": {
+      "1": "Other execution",
+      "2": "Three-point start, 30 s rest"
     }
   },
   "quality": {
@@ -7828,7 +7883,11 @@
     "fvPair": "Added load and jump height belong together. With only one of them this jump does not count."
   },
   "metrics": {
-    "peakForceWeakerN": "Force of the weaker side"
+    "peakForceWeakerN": "Force of the weaker side",
+    "taaa_kicks_mean": "Kicks per interval, mean",
+    "taaa_kicks_max": "Kicks, best interval",
+    "taaa_kicks_min": "Kicks, weakest interval",
+    "taaa_fatigue_percent": "Fatigue index (%)"
   },
   "staerken": {
     "grundlage": {
@@ -7873,5 +7932,37 @@
       "vergleich": "standing"
     },
     "abgebrochen": "The latest measurement was aborted."
+  },
+  "variantSteps": {
+    "stopRule": {
+      "3": "First three 20 s planks, mobility work, ten hip raises. Stretch the band 3 cm below the iliac crests. Elbows at 90°, palms flat, feet together. Time starts when the knees leave the floor. First contact with the band: warning. Second: end.",
+      "4": "Elbows under the shoulders, hands and feet together, eyes on the hands. Faults: hips too high or too low, head out of line, shoulders not over the elbows, knees bent. Correct at the first fault while the clock runs. Ends at the second fault, after 10 s without correction, or on giving up."
+    },
+    "pressExercise": {
+      "3": "Warm up for 5 to 10 min. Start with a load you can surely lift 5 to 8 times. Rest about 3 min, then add weight, 5 to 8 sets in all. The heaviest load for 10 clean repetitions counts, not to failure. Any help makes the attempt invalid. Only with a spotter or safety bars.",
+      "4": "Backrest at 75°, bar in front of the face down to just below the chin. Warm up for 5 to 10 min. Start with a load you can surely lift 5 to 8 times. Rest about 3 min, then add weight, 5 to 8 sets in all. The heaviest load for 10 clean repetitions counts, not to failure. Any help makes the attempt invalid. Only with a spotter or safety bars."
+    },
+    "jumpForm": {
+      "3": "Warm up for 15 min, then three maximal single jumps, 4 min rest and one easy practice round. Then three rounds with 90 s rest: one jump to start, which does not count, then ten jumps without a pause, hands on hips, knees and hips stiff. Per round, the mean of the five jumps with the highest index; the best round counts. High load: only when rested and free of complaints."
+    },
+    "lineRule": {
+      "3": "Indoors over 5 m, five lengths. Both feet fully over each line. The comparison uses the faster of two runs."
+    },
+    "runDistance": {
+      "2": "Six full laps in the inside lane of a 400 m track, as fast as possible. Time from the start to the end of the sixth lap."
+    },
+    "startForm": {
+      "2": "Indoors, markers 4.57 m apart. Three-point start, on command run to the right first. Touch every line with the hand. Time with a light gate. Three attempts with 30 s rest, the fastest counts."
+    }
+  },
+  "fields": {
+    "taaaKicks1": "Kicks in interval 1",
+    "taaaKicks2": "Kicks in interval 2",
+    "taaaKicks3": "Kicks in interval 3",
+    "taaaKicks4": "Kicks in interval 4",
+    "taaaKicks5": "Kicks in interval 5",
+    "taaaKicks6": "Kicks in interval 6",
+    "runDistance": "Distance run",
+    "startForm": "Start and rest"
   }
 }

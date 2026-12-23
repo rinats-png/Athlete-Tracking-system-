@@ -43,7 +43,7 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 | 15 | Ältere Einsteiger · Alltagskraft | in der Integration nur teilweise | Freies Training, Übungsdatenbank | Bestand | methodenTeilweise |
 | 16 | Rollstuhlsport · Belastung der oberen Extremität | fehlt, nicht hier geplant | — | — | — |
 | 17 | 10 × 60 s hart mit 60 s locker | in der Integration bedienbar | Rundenuhr | f10a3a7a | methodenDurchfuehrung, uhrFormate (K-034, K-036) |
-| 18 | 10 × 1 min all-out, 1 min Pause | in der Integration bedienbar | Rundenuhr | f10a3a7a | methodenDurchfuehrung, uhrFormate (K-035) |
+| 18 | 10 × 1 min all-out, 1 min Pause | in der Integration bedienbar | Rundenuhr, mit Warnhinweis ohne Sperre | f10a3a7a | methodenDurchfuehrung, uhrFormate (K-035), uhrHinweis |
 | 19 | Sprintintervalle am Ergometer | in der Integration bedienbar | Rundenuhr | f10a3a7a | methodenDurchfuehrung, uhrFormate (30/15 in Blöcken …) |
 | 20 | Wiederholte Kurzsprints | in der Integration bedienbar | Rundenuhr | f10a3a7a | methodenDurchfuehrung, uhrFormate (30/15 in Blöcken …) |
 | 21 | 4 × 4 Minuten | in der Integration bedienbar | Rundenuhr | f10a3a7a | methodenDurchfuehrung, uhrFormate (30/15 in Blöcken …) |

@@ -1,3 +1,5 @@
+import { useAppData } from '@/lib/store/AppDataProvider'
+import { unvaluedAxis } from '@/domain/uncounted'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { GateNotice } from '@/features/billing/Gate'
@@ -40,11 +42,13 @@ export function LeverPanel({
 }) {
   const { t } = useTranslation()
   const locale = useLocale()
+  const { data } = useAppData()
   const billing = useBilling()
   const rows = compact ? gap.ranked.slice(0, 3) : gap.ranked
   // Gemessen, aber ohne Einstufung, ist nicht «noch nicht gemessen».
-  const unrated = gap.unmeasured.filter((r) => r.measurements > 0)
-  const open = gap.unmeasured.filter((r) => r.measurements === 0)
+  const stored = (r: (typeof gap.unmeasured)[number]) => r.measurements > 0 || unvaluedAxis(data.results, r.axisId)
+  const unrated = gap.unmeasured.filter(stored)
+  const open = gap.unmeasured.filter((r) => !stored(r))
   if (!billing.can('requirementGap')) return <GateNotice feature="requirementGap" />
 
   return (

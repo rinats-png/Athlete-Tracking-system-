@@ -2,7 +2,7 @@ import { ratingContextOf } from '@/domain/referenceSelection'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, Sparkles, TrendingUp } from 'lucide-react'
+import { ArrowRight, Sparkles, TrendingDown, TrendingUp } from 'lucide-react'
 import { KydonArc, KydonCurve } from '@/components/kydon/KydonFormen'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -10,14 +10,17 @@ import { InfoNote } from '@/components/ui/InfoNote'
 import { Thumb } from '@/components/ui/PhotoCard'
 import { testThumbImage } from '@/data/testImages'
 import { useLocale } from '@/features/shared/useLocale'
+import { situationText } from '@/features/shared/situationText'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { situationFacts } from '@/domain/changeSituation'
 import { weekReview } from '@/domain/weekReview'
 import { getTest } from '@/data/testCatalog'
 import { formatDate, formatNumber } from '@/lib/format'
 import { formatChange, formatLimit } from '@/lib/resultView'
 import { CoverImage } from '@/components/ui/CoverImage'
 import { pick } from '@/i18n/pick'
+import { cn } from '@/lib/utils'
 
 /**
  * Deine Woche — der Rückblick auf die letzten sieben Tage (Produktdoktrin §19).
@@ -33,7 +36,10 @@ export function WeekReviewScreen() {
   )
   const d = (day: string) => formatDate(`${day}T12:00:00Z`, locale)
   const name = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
-  const win = review.win
+  const proven = [
+    ...(review.win ? [{ kind: 'gain' as const, ...review.win }] : []),
+    ...(review.drop ? [{ kind: 'drop' as const, ...review.drop }] : []),
+  ]
 
   const firstDue = review.overdue[0] ?? null
   const restDue = review.overdue.slice(1, 3)
@@ -77,23 +83,28 @@ export function WeekReviewScreen() {
           </p>
         </section>
 
-        {/* Asymmetrisches Paar (≈ 56 : 44) mit gegenläufigen Konturen: belegter Fortschritt links, Check-ins als Ring rechts. */}
+        {/* Asymmetrisches Paar (≈ 56 : 44) mit gegenläufigen Konturen: belegte Veränderung links, Check-ins als Ring rechts. */}
         <div className="grid grid-cols-[minmax(0,1.28fr)_minmax(0,1fr)] gap-3 lg:col-span-2">
           <section data-testid="week-win" data-light="warm" className="k-glass k-shape-drop relative flex flex-col p-4 pb-3">
-            <p className="flex items-start gap-2 text-[13px] leading-snug text-ink-secondary">
-              <TrendingUp size={20} aria-hidden className="shrink-0 text-[var(--k-signal-note)]" />
-              <span className="min-w-0">{t('week.win.title')}</span>
-            </p>
-            {win ? (
-              <>
-                <p className="mt-2 text-[19px] leading-tight font-semibold text-ink hyphens-auto [overflow-wrap:anywhere]">{name(win.slug)}</p>
-                <p className="mt-1 text-[13.5px] leading-snug text-ink-secondary">{formatChange(win.slug, win.report, locale)} · {t('week.win.beyond', { limit: formatLimit(win.slug, win.report, locale) })}</p>
-                <p className="mt-1 text-[12px] leading-snug text-ink-secondary" data-testid="week-counts">{t('change.counts', { ...review.counts })}</p>
-                <InfoNote text={t('week.win.note')} />
-              </>
-            ) : (
-              <p className="mt-2 text-[14px] leading-snug text-ink">{t('week.win.none')}</p>
-            )}
+            {/* Fortschritt und Rückgang stehen gleich da: sachlich, ohne Warnfarbe. */}
+            {proven.map(({ kind, slug, report }) => (
+              <div key={kind} data-testid={`week-${kind}`} className="mb-3">
+                <p className="flex items-start gap-2 text-[13px] leading-snug text-ink-secondary">
+                  {kind === 'gain' ? <TrendingUp size={20} aria-hidden className="shrink-0 text-[var(--k-signal-note)]" /> : <TrendingDown size={20} aria-hidden className="shrink-0 text-ink-secondary" />}
+                  <span className="min-w-0">{t(kind === 'gain' ? 'week.win.title' : 'week.drop.title')}</span>
+                </p>
+                <p className="mt-2 text-[19px] leading-tight font-semibold text-ink hyphens-auto [overflow-wrap:anywhere]">{name(slug)}</p>
+                <p className="mt-1 text-[13.5px] leading-snug text-ink-secondary">{formatChange(slug, report, locale)} · {t('week.win.beyond', { limit: formatLimit(slug, report, locale) })}</p>
+                {kind === 'drop' && <p className="mt-1 text-[13px] leading-snug text-ink-secondary">{t('change.repeat')}</p>}
+              </div>
+            ))}
+            {proven.length === 0 && <p className="text-[13px] leading-snug text-ink-secondary">{t('week.change.title')}</p>}
+            <div data-testid="week-counts" className={cn('space-y-1 leading-snug', proven.length > 0 ? 'text-[12px] text-ink-secondary' : 'mt-2 text-[14px] text-ink')}>
+              {situationFacts(review.situations).map((f) => (
+                <p key={f.key}>{situationText(f, t, locale)}</p>
+              ))}
+            </div>
+            {proven.length > 0 && <InfoNote text={t('week.win.note')} />}
             <Link to="/verlauf" aria-label={t('athleteToday.changes.all')} className="k-chip mt-auto ml-auto grid size-11 place-items-center rounded-full text-ink"><ArrowRight size={18} aria-hidden /></Link>
           </section>
           <section data-testid="week-activity" data-depth="raised" className="k-glass k-shape-leaf-r flex flex-col items-center px-2 pt-3 pb-3 text-center hyphens-auto [overflow-wrap:anywhere]">

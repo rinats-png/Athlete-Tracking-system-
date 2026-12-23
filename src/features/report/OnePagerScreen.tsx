@@ -1,3 +1,4 @@
+import { unvaluedAxis } from '@/domain/uncounted'
 import { useMemo } from 'react'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { JudgedLimit } from '@/features/shared/JudgedLimit'
@@ -7,7 +8,7 @@ import { ArrowLeft, Printer } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { useLocale } from '@/features/shared/useLocale'
-import { RuleStatusNote } from '@/features/report/RuleStatusNote'
+import { RuleStatusNote } from '@/features/shared/RuleStatusNote'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { radarProfile } from '@/lib/scoring'
@@ -141,7 +142,7 @@ export function OnePagerScreen() {
               {axes.map((axis) => (
                 <tr key={axis.axisId} className="border-b border-line/50">
                   <td className="py-1 pr-2">{axisLabel(axis.axisId, t, locale)}</td>
-                  <td className="readout py-1 pr-2">{axis.hasData ? (axis.score ?? '—') : t(isPendingAxis(axis.axisId) ? 'performance.dimensions.pending' : 'performance.status.unmeasured')}</td>
+                  <td className="readout py-1 pr-2">{axis.hasData ? (axis.score ?? '—') : t(isPendingAxis(axis.axisId) ? 'performance.dimensions.pending' : unvaluedAxis(data.results, axis.axisId) ? 'performance.dimensions.unvalued' : 'performance.status.unmeasured')}</td>
                   <td className="py-1">
                     <span
                       className="coverage-bar align-middle"

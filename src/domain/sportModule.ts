@@ -2,6 +2,7 @@ import { assessQuality } from '@/domain/dataQuality'
 import { criticalSpeedFromRuns, CS_MAX_SECONDS, CS_MIN_SECONDS } from '@/domain/fieldPhysiology'
 import { outdatedMetric } from '@/domain/metricContract'
 import { RUN_DISTANCES, moduleFor, type ModuleMetric, type SportModule } from '@/data/sportModules'
+import { runMeters } from '@/data/testVariants'
 import type { SportCategoryId } from '@/data/sportProfiles'
 import type { StoredResult } from '@/lib/store/localStore'
 import { incomparableReason, sameProtocol } from '@/domain/protocolMatch'
@@ -144,7 +145,7 @@ function fitRuns(results: StoredResult[]): { value: CriticalSpeed | null; outsid
   for (const result of results.filter((r) => assessQuality(r).status !== 'questionable' && !r.protocol?.abortReason)) {
     const spec = RUN_DISTANCES[result.testSlug]
     if (!spec) continue
-    const meters = spec.meters ?? result.values.distanceM
+    const meters = spec.meters != null ? runMeters(result.testSlug, result.values, spec.meters) : result.values.distanceM
     const seconds = spec.secondsFixed ?? result.values.durationSeconds
     if (typeof meters !== 'number' || typeof seconds !== 'number' || meters <= 0) continue
     // Das Modell gilt für maximale Belastungen von 2 bis 15 Minuten (Poole 2016).

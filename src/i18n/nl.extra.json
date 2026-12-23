@@ -32,13 +32,25 @@
       "pull_up_max_reps": "Andere uitvoering: in de bron werd aan een balk opgetrokken, niet aan een stang.",
       "vertical_jump_reach": "Uitvoering niet volledig bekend: de bron vermeldt geen aantal pogingen, beoordeling of armzwaai.",
       "shuttle_5x5m": "Uitvoering niet volledig bekend: de bron vermeldt geen tijdmeting en geen startwijze.",
-      "seated_med_ball_throw": "Uitvoering niet volledig bekend: de bron vermeldt geen beenhouding en geen meetpunt."
+      "seated_med_ball_throw": "Uitvoering niet volledig bekend: de bron vermeldt geen beenhouding en geen meetpunt.",
+      "cooper_12min": "Uitvoering niet volledig bekend: de bron beschrijft verloop en plaats van de loop nauwelijks.",
+      "standing_broad_jump": "Uitvoering niet volledig bekend: de bron vermeldt het meetpunt van de landing niet.",
+      "shuttle_5_10_5": "Uitvoering niet volledig bekend: de bron vermeldt geen hoogte, plaats of activering van de lichtpoort.",
+      "row_2000m_time": "Uitvoering niet volledig bekend: de bron vermeldt geen damperstand en geen aantal pogingen.",
+      "row_2000m_power": "Uitvoering niet volledig bekend: de bron vermeldt geen damperstand en geen eerdere vermoeidheid.",
+      "wingate_30s": "Uitvoering niet volledig bekend: de bron vermeldt geen startwijze en geen zithouding.",
+      "inverted_row_max_reps": "Uitvoering niet volledig bekend: de bron vermeldt geen tempo en geen stopregel.",
+      "bench_press_1rm": "Uitvoering niet volledig bekend: de bron vermeldt niet of de stang de borst moest raken en de armen gestrekt moesten zijn.",
+      "taaa_test": "Uitvoering niet volledig bekend: de bron vermeldt niet of een trap bij het eindsignaal telt.",
+      "squat_jump": "Uitvoering niet volledig bekend: De bron noemt niet of de beste of de gemiddelde poging telt."
     },
     "class": {
       "modelled": "Gemodelleerde referentie: de bron heeft deze waarden met een statistisch model berekend en niet rechtstreeks geteld bij de gemeten personen. Het is geen norm.",
       "simulated": "Gemodelleerde referentie: de bron heeft individuele waarden gesimuleerd uit gemiddelden en spreidingen van andere studies en daarop een model berekend. Het is geen norm."
     },
-    "attempts": "Ander aantal pogingen: {{source}} in de bron, {{app}} in de app. Meer pogingen verbeteren de beste waarde gemiddeld licht."
+    "attempts": "Ander aantal pogingen: {{source}} in de bron, {{app}} in de app. Meer pogingen verbeteren de beste waarde gemiddeld licht.",
+    "deviationAssumed": "KYDON neemt aan dat de uitvoering verder gelijk is aan die van de app.",
+    "levelAssigned": "Niveau: de bron gebruikt de niveaus van de app niet. KYDON heeft de groep ingedeeld bij ‘{{levels}}’."
   },
   "observation": {
     "title": "Observaties",
@@ -181,7 +193,9 @@
     "scoringNote": "De app plaatst een resultaat alleen in context waar een onderbouwde referentie is opgeslagen.",
     "figure": "Schets",
     "imageAlt": "Illustratie bij de test: {{name}}",
-    "houseRule": "KYDON-regel, niet wetenschappelijk getoetst: Warming-up, opwarmsets, pauzes en herhalingsintervallen legt KYDON vast."
+    "houseRule": "KYDON-regel, niet wetenschappelijk getoetst: Warming-up, opwarmsets, pauzes en herhalingsintervallen legt KYDON vast.",
+    "variantRule": "Kies je bij het invoeren een variant met een eigen verloop, dan geldt dat verloop in plaats van deze handleiding.",
+    "variantFirst": "Sommige varianten van deze test hebben een eigen verloop. Kies je variant voordat je meet: dan geldt dat verloop in plaats van deze korte handleiding."
   },
   "compare": {
     "title": "Atletenvergelijking",
@@ -206,7 +220,6 @@
       "surface": "De metingen zijn op verschillende ondergronden gedaan.",
       "equipment": "Er is verschillend materiaal vastgelegd.",
       "time_of_day": "De metingen zijn op verschillende tijdstippen gedaan.",
-      "no_distance": "Afstand niet opgegeven.",
       "age_spread": "Tussen de oudste en de meest recente meting liggen {{days}} dagen."
     },
     "group": {
@@ -553,7 +566,13 @@
     }
   },
   "change": {
-    "counts": "Beoordeelde tests – beter: {{better}} van {{count}}, slechter: {{worse}} van {{count}}."
+    "counts": "Beoordeelde tests – beter: {{better}} van {{count}}, slechter: {{worse}} van {{count}}.",
+    "within": "Geen enkele beoordeelde test is meer veranderd dan de meetfout (beoordeeld: {{count}}).",
+    "unknown": "Variatie nog onbekend, dus nog geen oordeel – tests: {{count}}. Daarvoor zijn minstens vijf vergelijkbare metingen op verschillende dagen nodig.",
+    "incomparable": "Geen vergelijking mogelijk – tests: {{count}}, bijvoorbeeld omdat het de eerste meting is of de omstandigheden anders waren.",
+    "noResult": "Deze week geen meting met resultaat.",
+    "repeat": "De test op een andere dag herhalen helpt om te zien of de daling blijft: één daling kan ook toeval zijn.",
+    "declined": "{{name}}: {{amount}} {{unit}} slechter, boven de meetfout (aangetoond vanaf {{limit}} {{unit}})."
   },
   "coachDash": {
     "intro": "Eén rij per atleet, gesorteerd op wie aandacht nodig heeft. De lijst moet het werk bepalen, niet het alfabet.",
@@ -594,7 +613,7 @@
       "pattern": "Patroon van de groep",
       "patternBody": "{{open}} van {{covered}} zitten op “{{axis}}” onder de eis.",
       "noPattern": "Geen patroon: geen as waarop minstens {{min}} atleten en de helft van de geclassificeerden onder de eis zitten.",
-      "noReference": "geen referentie",
+      "noReference": "zonder beoordeling",
       "general": "Geen discipline",
       "athletes_one": "{{count}} atleet",
       "athletes_other": "{{count}} atleten",
@@ -610,7 +629,7 @@
       "gains": "aangetoonde winsten",
       "drops": "aangetoonde dalingen",
       "withinNoise": "binnen variatie",
-      "unknown": "variatie onbekend",
+      "unknown": "nog onbekend",
       "medianGain": "mediaan van de winsten",
       "perAthlete": "Per atleet",
       "perTest": "Per test",
@@ -618,7 +637,8 @@
       "bestGain": "Grootste aangetoonde winst",
       "print": "Bewijs afdrukken",
       "caveat": "Aangetoond betekent hier: groter dan de gebruikelijke variatie van de atleet in deze test, geschat uit minstens vier metingen ervoor. Dat iets veranderde terwijl iemand werd getraind, is een observatie — geen oorzaak. De dalingen staan er om dezelfde reden als de winsten.",
-      "empty": "Zonder twee metingen van dezelfde test binnen twaalf maanden valt er niets aan te tonen."
+      "empty": "Zonder twee metingen van dezelfde test binnen twaalf maanden valt er niets aan te tonen.",
+      "unknownNote": "‘Nog onbekend’ betekent dat er nog geen oordeel is, omdat er te weinig vergelijkbare metingen zijn of de omstandigheden anders waren. De vier kolommen vormen samen het aantal vergelijkingen."
     },
     "signals": {
       "availability": "Beschikbaarheid",
@@ -1058,7 +1078,8 @@
       "better": "voorlopig eerder beter",
       "worse": "voorlopig eerder slechter",
       "mixed": "nog geen duidelijk beeld"
-    }
+    },
+    "unvaluedNote": "Niet meegeteld in de balans omdat er geen waarde is: {{axes}}."
   },
   "result": {
     "outdatedNote": "Eerdere circuitwaarden voor de vermoeidheidsindex zijn anders berekend en tellen niet mee.",
@@ -1150,7 +1171,9 @@
       "1": "Tussen het onderste kwart en het tweede kwart van onderen. Met {{persons}} personen is dit niet nauwkeuriger te zeggen.",
       "2": "Tussen de twee middelste kwarten. Met {{persons}} personen is dit niet nauwkeuriger te zeggen.",
       "3": "Tussen het tweede kwart van boven en het bovenste kwart. Met {{persons}} personen is dit niet nauwkeuriger te zeggen."
-    }
+    },
+    "stampMissing": "Bij deze meting is geen eerdere referentiestand opgeslagen. De vergelijking volgt de huidige stand ({{current}}).",
+    "stampState": "Beoordeling volgens de referentiestand van {{version}}."
   },
   "reminders": {
     "eyebrow": "Historie",
@@ -1281,7 +1304,7 @@
       "withdraw": "Intrekken",
       "confirm": "Daarmee worden {{count}} gegevens van deze categorie definitief verwijderd. De export vooraf is je enige kopie.",
       "confirmYes": "Intrekken en verwijderen",
-      "local": "Deze gegevens blijven op je apparaat. Ze bereiken de tweede kopie alleen end-to-end versleuteld met jouw zin — zonder die zin verlaat er niets dit apparaat. Je export bevat ze volledig."
+      "local": "Deze gegevens blijven op je apparaat. Ze bereiken de tweede kopie alleen end-to-end versleuteld met jouw wachtzin — zonder die wachtzin verlaat er niets dit apparaat. Je export bevat ze volledig."
     },
     "categories": {
       "lab": "Laboratoriumwaarden",
@@ -1459,17 +1482,17 @@
       "unavailable": "Zonder ingestelde server is er geen tweede kopie. De gegevens blijven op dit apparaat, en je export is de back-up.",
       "signedOut": "Je moet ingelogd zijn.",
       "none": "Nog geen sleutel. Zonder sleutel blijven de gezondheidsgegevens op dit apparaat.",
-      "noneHint": "De sleutel wordt afgeleid van een zin die alleen jij hebt. Hij wordt op je apparaat berekend en bereikt de server nooit — daar staan alleen een salt en een controlewaarde, beide nutteloos zonder de zin.",
+      "noneHint": "De sleutel wordt afgeleid van een wachtzin die alleen jij hebt. Hij wordt op je apparaat berekend en bereikt de server nooit — daar staan alleen een salt en een controlewaarde, beide nutteloos zonder de wachtzin.",
       "generate": "Zin genereren",
-      "phraseLabel": "Jouw zin",
+      "phraseLabel": "Jouw wachtzin",
       "phraseWarn": "Schrijf hem op en bewaar hem buiten dit apparaat. Hij wordt precies één keer getoond: daarna bestaat hij nergens, ook niet bij ons. Exporteer eerst je gegevens — dat is de kopie die van jou is.",
-      "noted": "Ik heb de zin opgeschreven en veilig bewaard.",
+      "noted": "Ik heb de wachtzin opgeschreven en veilig bewaard.",
       "create": "Sleutel aanmaken",
       "locked": "Op de server staat een versleutelde tweede kopie. Dit apparaat heeft de sleutel niet.",
-      "lockedHint": "Typ de zin die je bij het aanmaken hebt genoteerd. Hoofdletters maken niet uit, streepjes ook niet.",
+      "lockedHint": "Typ de wachtzin die je bij het aanmaken hebt genoteerd. Hoofdletters maken niet uit, streepjes ook niet.",
       "phraseInput": "Zin",
       "unlock": "Ontgrendelen",
-      "wrongPhrase": "Die zin hoort niet bij deze kopie.",
+      "wrongPhrase": "Die wachtzin hoort niet bij deze kopie.",
       "unlocked": "Ontgrendeld. Gezondheidsgegevens worden versleuteld gesynchroniseerd.",
       "unlockedHint": "De server ziet een identificatie, een tijdstempel en een blok versleutelde tekst. Geen categorie, geen datum, geen waarde.",
       "syncNow": "Nu synchroniseren",
@@ -1477,9 +1500,9 @@
       "result": "{{pushed}} geüpload, {{pulled}} overgenomen.",
       "unreadable": "{{count}} rijen onleesbaar",
       "lostHint": "Zin kwijt? Zolang dit apparaat de gegevens heeft, is er niets verloren.",
-      "reset": "Nieuwe zin",
-      "resetConfirm": "Er wordt een nieuwe zin gegenereerd, alles op dit apparaat wordt opnieuw versleuteld en de oude kopie wordt vervangen. Gegevens op andere apparaten die je niet meer kunt ontgrendelen, gaan verloren.",
-      "resetYes": "Nieuwe zin genereren",
+      "reset": "Nieuwe wachtzin",
+      "resetConfirm": "Er wordt een nieuwe wachtzin gegenereerd, alles op dit apparaat wordt opnieuw versleuteld en de oude kopie wordt vervangen. Gegevens op andere apparaten die je niet meer kunt ontgrendelen, gaan verloren.",
+      "resetYes": "Nieuwe wachtzin genereren",
       "drop": "Tweede kopie verwijderen",
       "dropConfirm": "De versleutelde tweede kopie wordt volledig van de server verwijderd, samen met salt en controlewaarde. Je gegevens op dit apparaat blijven onaangeroerd.",
       "dropYes": "Van de server verwijderen",
@@ -1507,7 +1530,7 @@
       "right": "Rechts",
       "alt": "{{pose}}, {{date}}",
       "safety": "De app meet niets en vergelijkt niets. Ze legt twee beelden naast elkaar en zegt er geen woord over — geen vetpercentage, geen voortgang in procenten. Wat je ziet, duid je zelf.",
-      "method": "Om twee foto’s vergelijkbaar te maken: dezelfde afstand, hetzelfde licht, dezelfde pose, hetzelfde tijdstip. Je gezicht hoeft er niet op. Foto’s bereiken de tweede kopie alleen versleuteld; zonder de zin blijven ze op dit apparaat.",
+      "method": "Om twee foto’s vergelijkbaar te maken: dezelfde afstand, hetzelfde licht, dezelfde pose, hetzelfde tijdstip. Je gezicht hoeft er niet op. Foto’s bereiken de tweede kopie alleen versleuteld; zonder de wachtzin blijven ze op dit apparaat.",
       "error": {
         "not_an_image": "Dat is geen afbeeldingsbestand.",
         "unreadable": "De afbeelding kon niet worden gelezen.",
@@ -1519,10 +1542,10 @@
       "subtitle": "Per categorie, één voor één, altijd in te trekken.",
       "intro": "Delen is een afschrift van de stand van vandaag, versleuteld voor precies die trainer. Nieuwe items bereiken hem pas als je het ververst.",
       "checking": "Wordt gecontroleerd …",
-      "locked": "Voer eerst je zin in. Zonder die zin kan de app niets versleutelen dat een ander kan openen.",
+      "locked": "Voer eerst je wachtzin in. Zonder die wachtzin kan de app niets versleutelen dat een ander kan openen.",
       "noCoach": "Geen trainersaccount gekoppeld. Delen gaat alleen naar iemand met wie je gekoppeld bent.",
       "noConsent": "Nog geen categorie toegestaan. Je kunt alleen delen wat in je gegevens staat.",
-      "coachHasNoKey": "Deze trainer heeft nog geen sleutel aangemaakt. Hij moet één keer inloggen met zijn zin.",
+      "coachHasNoKey": "Deze trainer heeft nog geen sleutel aangemaakt. Hij moet één keer inloggen met zijn wachtzin.",
       "unnamedCoach": "Trainersaccount zonder naam",
       "give": "Delen",
       "refresh": "Verversen",
@@ -1545,7 +1568,7 @@
       "title": "Met mij gedeeld",
       "intro": "Wat sporters met je hebben gedeeld uit hun gezondheidslaag.",
       "scope": "Cijfers en items precies zoals de sporter ze noteerde. De app deelt niets in, waarschuwt nergens voor en stelt geen diagnose — dat doet een arts.",
-      "locked": "Voer je zin in. De delingen zijn vergrendeld voor jouw sleutel en blijven zonder die zin dicht.",
+      "locked": "Voer je wachtzin in. De delingen zijn vergrendeld voor jouw sleutel en blijven zonder die wachtzin dicht.",
       "empty": "Nog niets gedeeld.",
       "noEntries": "Deze categorie was leeg bij het delen.",
       "unreadable": "Deze deling hoort bij een eerder sleutelpaar en kan niet meer worden geopend. De sporter moet hem opnieuw geven.",
@@ -1818,7 +1841,8 @@
       "sessions_below_band": "Minstens twee sessies met opgave lagen onder de ondergrens.",
       "gi_repeated": "Minstens twee sessies met klachten 2 of 3 van 3.",
       "two_weeks_below_band": "Twee weken op rij onder de band.",
-      "two_weeks_above_band": "Twee weken op rij boven de band."
+      "two_weeks_above_band": "Twee weken op rij boven de band.",
+      "axis_unmeasured_unvalued": "Voor deze as is gemeten, maar zonder bruikbare waarde."
     },
     "rule": {
       "version": "Regel {{rule}}, versie {{version}}",
@@ -1828,7 +1852,9 @@
       },
       "measure_missing_axis": {
         "title": "{{subject}} is nog niet gemeten",
-        "body": "Zonder meting blijft deze as in het profiel leeg. Ontbrekend betekent niet zwak."
+        "body": "Zonder meting blijft deze as in het profiel leeg. Ontbrekend betekent niet zwak.",
+        "title_unvalued": "{{subject}}: gemeten, maar zonder waarde",
+        "body_unvalued": "Uit de opgeslagen meting wordt geen waarde berekend of vergeleken. De geschiedenis toont waarom."
       },
       "stale_test": {
         "title": "{{subject}} herhalen",
@@ -3122,10 +3148,11 @@
       "age_one": "Test {{count}} dag geleden",
       "age_other": "Test {{count}} dagen geleden",
       "open": "onder het midden van de referentie bij een hoge eis",
-      "personal": "{{percent}} % van je persoonlijk record"
+      "personal": "{{percent}} % van je persoonlijk record",
+      "unvalued": "gemeten, zonder waarde"
     },
     "status": {
-      "noReference": "geen referentie",
+      "noReference": "zonder beoordeling",
       "unmeasured": "geen gegevens"
     },
     "cards": {
@@ -3167,8 +3194,7 @@
     "win": {
       "title": "Grootste bewezen vooruitgang",
       "beyond": "boven de meetruis (grens {{limit}})",
-      "note": "Vergeleken met je metingen ervoor in dezelfde test.",
-      "none": "Deze week geen verandering boven de meetruis."
+      "note": "Vergeleken met je metingen ervoor in dezelfde test."
     },
     "due": {
       "title": "Te bekijken",
@@ -3186,6 +3212,12 @@
       "results": "{{count}} nieuwe metingen",
       "ring": "Check-ins",
       "due": "Gepland"
+    },
+    "drop": {
+      "title": "Grootste aangetoonde daling"
+    },
+    "change": {
+      "title": "Verandering van de week"
     }
   },
   "kiosk": {
@@ -3255,7 +3287,7 @@
       "missingTest": "Ontbreekt: {{name}}",
       "stale": "{{count}} metingen zijn verouderd.",
       "dimsUnmeasured": "{{count}} dimensies zijn nog niet gemeten.",
-      "dimsNoReference": "{{count}} dimensies hebben geen referentiewaarden.",
+      "dimsNoReference": "{{count}} dimensies zijn gemeten, maar zonder beoordeling.",
       "nothingMissing": "Er ontbreekt niets.",
       "noRepeats": "Nog geen test heeft een herhaling.",
       "methodsDiffer": "{{name}}: {{n}} verschillende meetomstandigheden, de vergelijking is beperkt.",
@@ -3280,9 +3312,8 @@
       "text": "Betrouwbaarheid van je metingen: {{level}}."
     },
     "finding": {
-      "title": "De ene bevinding",
-      "text": "{{name}}: {{amount}} {{unit}} beter, boven de meetfout (aangetoond vanaf {{limit}} {{unit}}).",
-      "none": "Deze week is er geen verandering boven de meetfout."
+      "title": "Bevinding van de week",
+      "text": "{{name}}: {{amount}} {{unit}} beter, boven de meetfout (aangetoond vanaf {{limit}} {{unit}})."
     },
     "load": {
       "title": "Belasting",
@@ -4555,8 +4586,8 @@
         "reverse_pyramid": "Omgekeerde piramide"
       },
       "about": {
-        "gvt_10x10": "Tien sets van tien met hetzelfde gewicht, 90 s rust. In twee kleine studies leverden tien sets niet meer op dan vijf.",
-        "volume_5x10": "Vijf sets van tien met hetzelfde gewicht, 90 s rust. Zo trainde de vergelijkingsgroep in twee kleine studies.",
+        "gvt_10x10": "Tien sets van tien, 90 s rust. In twee kleine studies leverden tien sets niet meer op dan vijf; tien sets waren er daar alleen bij enkele oefeningen.",
+        "volume_5x10": "Vijf sets van tien, zoals in de vergelijkingsgroep van twee kleine studies. 90 s rust is hier de instelling; een van de studies noemt 60–90 s.",
         "cluster": "Drie blokken van 3 × 2, 20 s rust binnen het blok, daarna de volledige rust.",
         "rest_pause": "Eén set, 20 s rust, verder met hetzelfde gewicht, nog een keer. Jij vult de herhalingen in.",
         "drop_sets": "Eén set, dan lichter verder zonder rust. Het gewicht is een voorstel, pas het aan.",
@@ -5117,7 +5148,10 @@
       "tapRun": "Loop klaar",
       "runMetres": "Loopafstand per ronde (m)",
       "openWork": "Arbeid eindigt met een tik (sprint)",
-      "sprintMetres": "Afstand per sprint (m)"
+      "sprintMetres": "Afstand per sprint (m)",
+      "caution": {
+        "max_60_60": "Erg zwaar. Alleen als je al gewend bent aan zware intervallen, en alleen goed opgewarmd. Niet bij koorts, een infectie of klachten. Bij een hartaandoening, zwangerschap of een medisch sportverbod eerst met een arts overleggen. Stop direct bij duizeligheid of pijn."
+      }
     },
     "punch": {
       "enable": "Stoten tellen (microfoon, preview)",
@@ -6849,7 +6883,8 @@
       "no_organisation": "Voor deze test zijn geen eisen van een organisatie opgeslagen.",
       "needs_five": "Vanaf de vijfde meting: vergelijking met het gemiddelde van de vier daarvoor."
     },
-    "otherNote": "Dit laat zien waar je staat ten opzichte van deze groep. Over je eigen ontwikkeling zegt het niets."
+    "otherNote": "Dit laat zien waar je staat ten opzichte van deze groep. Over je eigen ontwikkeling zegt het niets.",
+    "uncounted": "Niet meegeteld omdat er geen vergelijkbare waarde is: {{count}}."
   },
   "onboarding": {
     "stepOf": "Stap {{step}} van {{total}}",
@@ -7031,7 +7066,8 @@
       "deepen_axis": "{{dimension}} berust op één meting. Een tweede waarde laat zien of de eerste de regel was of de uitschieter.",
       "improve_data_quality": "{{count}} van {{total}} metingen zijn alleen met voorbehoud te lezen — meestal ontbreekt het lichaamsgewicht of is de test misschien niet tot het maximum uitgevoerd.",
       "address_limiter": "{{test}}: ontwikkelpunt. Basis: $t(staerken.grundlage.{{grundlage}}). KYDON meet en plaatst; welke conclusies je voor de training trekt, bepaal jij of je trainer.",
-      "address_limiter_entwicklung": "{{test}}: lager dan eerdere metingen. Herhaal de meting voordat je er iets uit afleidt."
+      "address_limiter_entwicklung": "{{test}}: lager dan eerdere metingen. Herhaal de meting voordat je er iets uit afleidt.",
+      "measure_missing_axis_unvalued": "{{dimension}}: gemeten, maar zonder waarde. De geschiedenis toont waarom."
     }
   },
   "dashboard": {
@@ -7133,8 +7169,9 @@
     "otherBasisTests": "Niet in de aswaarde, omdat ze tegenover een andere groep staan – tests: {{count}}.",
     "noneRated": "Nog geen enkele as heeft een referentie, daarom is er geen radardiagram.",
     "noneRatedPersonal": "Nog geen enkele as is twee keer gemeten, daarom is er geen radardiagram.",
-    "measuredUnrated": "Gemeten, maar zonder referentie: {{count}}",
-    "measuredOnce": "Pas één keer gemeten: {{count}}"
+    "measuredUnrated": "Gemeten, maar zonder beoordeling: {{count}}",
+    "measuredOnce": "Pas één keer gemeten: {{count}}",
+    "measured": "{{count}} van {{total}} assen gemeten"
   },
   "flags": {
     "personal_best": "Nieuw persoonlijk record",
@@ -7586,7 +7623,7 @@
     },
     "sweat_rate_l_per_h": {
       "formula": "(lichaamsmassa vooraf − achteraf + gedronken hoeveelheid) / uren",
-      "note": "Urine en uitgeademd water zijn niet afgetrokken. Een massaverlies boven 2 % geldt in de bron als grens voor verminderde duurprestatie.",
+      "note": "Urine en uitgeademd water zijn niet afgetrokken. De bron raadt aan bij het sporten niet meer dan 2 % van de lichaamsmassa aan water te verliezen, zodat de prestatie niet lijdt.",
       "reference": "Sawka et al. (2007), ACSM Position Stand: Exercise and Fluid Replacement"
     },
     "hrv_rmssd_ms": {
@@ -7805,9 +7842,8 @@
   },
   "caveat": {
     "noTransitions": "Zonder wisseltijd: de totaaltijd bevat alleen loopstukken en stations.",
-    "noDistance": "Afstand niet opgegeven. Er wordt alleen vergeleken met resultaten waarbij die ook ontbreekt; de afstanden kunnen verschillend zijn geweest.",
     "vo2maxIft": "VO2max is hier een schatting uit gegevens van spelers van rond de 16 jaar. Al bij 19,5 jaar lag die gemiddeld ongeveer 4 ml/kg/min te hoog; voor andere leeftijdsgroepen is die niet getoetst.",
-    "pmax": "Pmax komt uit de verlenging van een rechte lijn. Liggen de spronghoogtes met en zonder extra last dicht bij elkaar, dan wordt ze sterk overschat: kies lasten die de hoogte duidelijk verlagen.",
+    "pmax": "De meetfout is groot. Pmax is berekend uit een rechte lijn door twee of drie sprongen; KYDON duidt de waarde niet.",
     "ruffierOrder": "De hartslag na de belasting ligt onder de rusthartslag. Controleer je invoer.",
     "dropHeight": "De spronghoogte is berekend uit de vluchttijd; de ingevoerde hoogte telt niet.",
     "boscoFlight": "De gemiddelde vluchttijd per sprong is onrealistisch lang. Controleer de vluchttijd en het aantal sprongen."
@@ -7815,6 +7851,25 @@
   "variants": {
     "lineRule": {
       "3": "Beide voeten over de lijn, in de zaal"
+    },
+    "stopRule": {
+      "3": "Met band, één waarschuwing",
+      "4": "Elke houdingsfout telt, één correctie"
+    },
+    "pressExercise": {
+      "3": "Bankdrukken, vaste opbouw",
+      "4": "Zittend drukken voor het hoofd, vaste opbouw"
+    },
+    "jumpForm": {
+      "3": "5 beste sprongen, beste van 3 rondes"
+    },
+    "runDistance": {
+      "1": "1,5 mijl (2414 m)",
+      "2": "2,4 km (2400 m)"
+    },
+    "startForm": {
+      "1": "Andere uitvoering",
+      "2": "Driepuntsstart, 30 s pauze"
     }
   },
   "quality": {
@@ -7828,7 +7883,11 @@
     "fvPair": "Extra gewicht en spronghoogte horen bij elkaar. Met maar één van beide telt deze sprong niet."
   },
   "metrics": {
-    "peakForceWeakerN": "Kracht van de zwakste zijde"
+    "peakForceWeakerN": "Kracht van de zwakste zijde",
+    "taaa_kicks_mean": "Trappen per interval, gemiddelde",
+    "taaa_kicks_max": "Trappen, beste interval",
+    "taaa_kicks_min": "Trappen, zwakste interval",
+    "taaa_fatigue_percent": "Vermoeidheidsindex (%)"
   },
   "staerken": {
     "grundlage": {
@@ -7873,5 +7932,37 @@
       "vergleich": "positie"
     },
     "abgebrochen": "De nieuwste meting is afgebroken."
+  },
+  "variantSteps": {
+    "stopRule": {
+      "3": "Vooraf drie keer 20 s plank, mobiliteit, tien heupheffingen. Span de band 3 cm onder de bekkenkammen. Ellebogen 90°, handpalmen plat, voeten samen. De tijd loopt zodra de knieën loskomen. Eerste contact met de band: waarschuwing. Tweede: einde.",
+      "4": "Ellebogen onder de schouders, handen en voeten samen, blik op de handen. Fouten: heup te hoog of te laag, hoofd uit lijn, schouders niet boven de ellebogen, knieën gebogen. Bij de eerste fout corrigeren, de tijd loopt door. Einde bij de tweede fout, na 10 s zonder correctie of bij opgeven."
+    },
+    "pressExercise": {
+      "3": "Warm 5 tot 10 min op. Begin met een gewicht dat zeker 5 tot 8 keer lukt. Rust ongeveer 3 min, dan zwaarder, in totaal 5 tot 8 sets. Het zwaarste gewicht voor 10 nette herhalingen telt, niet tot falen. Hulp maakt de poging ongeldig. Alleen met helper of veiligheidssteunen.",
+      "4": "Rugleuning op 75°, stang voor het gezicht tot net onder de kin. Warm 5 tot 10 min op. Begin met een gewicht dat zeker 5 tot 8 keer lukt. Rust ongeveer 3 min, dan zwaarder, in totaal 5 tot 8 sets. Het zwaarste gewicht voor 10 nette herhalingen telt, niet tot falen. Hulp maakt de poging ongeldig. Alleen met helper of veiligheidssteunen."
+    },
+    "jumpForm": {
+      "3": "15 min warming-up, dan drie maximale losse sprongen, 4 min rust en één rustige proefronde. Daarna drie rondes met 90 s rust: één startsprong die niet telt, dan tien sprongen zonder pauze, handen op de heupen, knieën en heupen stijf. Per ronde het gemiddelde van de vijf sprongen met de hoogste index; de beste ronde telt. Hoge belasting: alleen uitgerust en klachtenvrij."
+    },
+    "lineRule": {
+      "3": "In de zaal over 5 m, vijf banen. Beide voeten helemaal over elke lijn. Vergeleken wordt met de snelste van twee lopen."
+    },
+    "runDistance": {
+      "2": "Zes volledige ronden in de binnenbaan van een 400 m-baan, zo snel mogelijk. Tijd van de start tot het einde van de zesde ronde."
+    },
+    "startForm": {
+      "2": "In de zaal, markeringen 4,57 m uit elkaar. Driepuntsstart, op commando eerst naar rechts. Raak elke lijn met de hand aan. Tijd met een lichtpoort. Drie pogingen met 30 s pauze, de snelste telt."
+    }
+  },
+  "fields": {
+    "taaaKicks1": "Trappen in interval 1",
+    "taaaKicks2": "Trappen in interval 2",
+    "taaaKicks3": "Trappen in interval 3",
+    "taaaKicks4": "Trappen in interval 4",
+    "taaaKicks5": "Trappen in interval 5",
+    "taaaKicks6": "Trappen in interval 6",
+    "runDistance": "Gelopen afstand",
+    "startForm": "Start en pauzes"
   }
 }

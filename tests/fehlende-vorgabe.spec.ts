@@ -5,7 +5,7 @@ import { changeReport, comparableResults } from '../src/domain/change'
 import { assessQuality } from '../src/domain/dataQuality'
 import { comparableTests, compareOnTest } from '../src/domain/groupCompare'
 import { groupStats } from '../src/domain/groupStats'
-import { distanceNotStated, incomparableReason, missingConditions, protocolKey } from '../src/domain/protocolMatch'
+import { incomparableReason, missingConditions, protocolKey } from '../src/domain/protocolMatch'
 import { personalBests } from '../src/domain/historyQuery'
 import { recentChanges } from '../src/domain/performanceView'
 import { goalLooksReversed, goalProgress } from '../src/domain/testGoal'
@@ -37,10 +37,10 @@ const person = (id: string, ...results: StoredResult[]) =>
 
 test.describe('Pflichtvorgabe fehlt', () => {
   const blind = (seconds: number, day: string) => stored('sled_push', { durationSeconds: seconds }, day)
-  const known = (seconds: number, day: string, loadKg = 100) => stored('sled_push', { durationSeconds: seconds, loadKg }, day)
+  const known = (seconds: number, day: string, loadKg = 100) => stored('sled_push', { durationSeconds: seconds, loadKg, distanceM: 20 }, day)
 
-  test('nur Pflichtvorgaben zählen; die Strecke beim Schlitten ist freiwillig', () => {
-    expect(missingConditions(blind(20, '2026-01-10'))).toEqual(['loadKg'])
+  test('nur Pflichtvorgaben zählen; beim Schlitten sind das Last und Strecke', () => {
+    expect(missingConditions(blind(20, '2026-01-10'))).toEqual(['loadKg', 'distanceM'])
     expect(missingConditions(known(20, '2026-01-10'))).toEqual([])
     expect(missingConditions(stored('swim_100m_butterfly', { durationSeconds: 70 }, '2026-01-10'))).toEqual(['poolLengthM'])
     expect(missingConditions(stored('sprint_30m', { durationSeconds: 4.5 }, '2026-01-10'))).toEqual([])
@@ -102,52 +102,25 @@ test('Bildschirm: fehlende Last wird genannt und lässt sich nachtragen', async 
   await expect(page.getByText(/Eine Vorgabe fehlt, zum Beispiel Last/).first()).toBeVisible()
   await page.getByRole('button', { name: 'Wert korrigieren' }).click()
   await page.getByLabel(/Last|Gewicht/).first().fill('102')
+  await page.getByLabel(/Distanz|Strecke/).first().fill('20')
   await page.locator('form').getByRole('button', { name: /speichern/i }).click()
   await expect(page.getByText(/Eine Vorgabe fehlt, zum Beispiel Last/)).toHaveCount(0)
   expect((await saved(page, 'alt-schlitten')).values.loadKg).toBe(102)
-})
-
-test('freiwillige Strecke: ohne Angabe nur untereinander verglichen, nie mit Angabe, und es steht dabei', () => {
-  const sled = (seconds: number, day: string, distanceM?: number) => stored('sled_push', { durationSeconds: seconds, loadKg: 100, ...(distanceM == null ? {} : { distanceM }) }, day)
-  const [a, b, c] = [sled(20, '2026-01-10'), sled(18, '2026-02-10', 20), sled(19, '2026-03-10')]
-  expect(comparableResults([a, b, c], 'sled_push')).toEqual([a, c])
-  expect(comparableResults([a, b], 'sled_push')).toEqual([b])
-  expect([a, b].map(distanceNotStated)).toEqual([true, false])
-  expect(distanceNotStated(stored('sprint_30m', { durationSeconds: 4.5 }, '2026-01-10'))).toBe(false)
-  expect(resultCaveats(a)).toEqual(['caveat.noDistance'])
-  expect(resultCaveats(b)).toEqual([])
-
-  const day = '2026-01-10'
-  const team = [person('a', sled(20, day)), person('b', sled(18, day)), person('c', sled(15, day, 10))]
-  expect(compareOnTest('sled_push', team)).toMatchObject({ covered: 2, otherMethod: 1 })
-  expect(compareOnTest('sled_push', team)!.gaps).toContain('no_distance')
-  expect(groupStats(team, 'sled_push', day)).toMatchObject({ measured: 2, median: 19, noDistance: true })
-  const known = [person('a', sled(20, day, 20)), person('b', sled(18, day, 20))]
-  expect(compareOnTest('sled_push', known)!.gaps).not.toContain('no_distance')
-  expect(groupStats(known, 'sled_push', day).noDistance).toBe(false)
-})
-
-test('Bildschirm: «Strecke nicht angegeben» steht am Ergebnis', async ({ page }) => {
-  await seed(page, [{ ...stored('sled_push', { durationSeconds: 18, loadKg: 102 }, '2026-01-10'), id: 'ohne-strecke' }])
-  await page.goto('/ergebnis/ohne-strecke', { waitUntil: 'domcontentloaded' })
-  await expect(page.getByText(/Strecke nicht angegeben/)).toBeVisible()
 })
 
 test('Tragetest nach fester Vorschrift: Last und Strecke stehen in der Variante, nichts fehlt', () => {
   const carry = (values: Record<string, number>, day = '2026-01-10') => stored('farmers_carry', { durationSeconds: 28, ...values }, day)
   const [fixed, later] = [carry({ carryForm: 1 }), carry({ carryForm: 1 }, '2026-02-10')]
   expect(missingConditions(fixed)).toEqual([])
-  expect(distanceNotStated(fixed)).toBe(false)
   expect(resultCaveats(fixed)).toEqual([])
   expect(comparableResults([fixed, later], 'farmers_carry')).toEqual([fixed, later])
   for (const values of [{}, { carryForm: 2 }] as Record<string, number>[]) {
-    expect(missingConditions(carry(values))).toEqual(['loadKg'])
-    expect(distanceNotStated(carry(values))).toBe(true)
+    expect(missingConditions(carry(values))).toEqual(['loadKg', 'distanceM'])
   }
 })
 
 test('jüngstes Ergebnis ohne Last: die mit Last bleiben in Kurve, Bestwert und Antwort', () => {
-  const sled = (seconds: number, day: string, loadKg?: number) => stored('sled_push', { durationSeconds: seconds, ...(loadKg == null ? {} : { loadKg }) }, day)
+  const sled = (seconds: number, day: string, loadKg?: number) => stored('sled_push', { durationSeconds: seconds, ...(loadKg == null ? {} : { loadKg, distanceM: 20 }) }, day)
   const [a, b, c] = [sled(20, '2026-01-10', 100), sled(18, '2026-02-10', 100), sled(9, '2026-03-10')]
   expect(comparableResults([a, b, c], 'sled_push')).toEqual([a, b])
   expect(personalBests([a, b, c]).find((p) => p.result.testSlug === 'sled_push')).toMatchObject({ result: b, attempts: 2 })
@@ -177,9 +150,9 @@ test('Bildschirm: ein Ergebnis ohne Last heisst nicht Ausgangswert', async ({ pa
 
 test('Sprungprofil: Wert mit Vorbehalt, aber ohne Veränderung, Bestleistung, Ziel, Rang und Urteil', () => {
   const profile = (sjHeight1Cm: number, day: string) => stored('fv_profile_jump', { pushOffCm: 35, sjHeight0Cm: 35, load1Kg: 40, sjHeight1Cm }, day)
-  const series = [25, 25.5, 24.5, 25, 34].map((cm, i) => profile(cm, `2026-0${i + 1}-10`))
+  const series = [25, 25.5, 24.5, 25, 28].map((cm, i) => profile(cm, `2026-0${i + 1}-10`))
   const last = series[4]
-  expect(last.score).toBeGreaterThan(200)
+  expect(last.score).toBeGreaterThan(35)
   expect(assessQuality(last)).toMatchObject({ status: 'questionable' })
   expect(changeReport(series, last)).toMatchObject({ verdict: 'first', changePercent: null, previous: null })
   expect(isPersonalBest(series, last)).toBe(false)
@@ -192,7 +165,7 @@ test('Sprungprofil: Wert mit Vorbehalt, aber ohne Veränderung, Bestleistung, Zi
 
 test('Ziel: nur unvergleichbare Messungen erreichen kein Ziel und gelten nicht als Bezug', () => {
   const brick = stored('brick_bike_run', { durationSeconds: 1500, bikeMinutes: 40, runDistanceM: 5000 }, '2026-01-10')
-  const sled = (seconds: number, day: string, loadKg?: number) => stored('sled_push', { durationSeconds: seconds, ...(loadKg == null ? {} : { loadKg }) }, day)
+  const sled = (seconds: number, day: string, loadKg?: number) => stored('sled_push', { durationSeconds: seconds, ...(loadKg == null ? {} : { loadKg, distanceM: 20 }) }, day)
   const blind = sled(12, '2026-02-10')
   expect(goalProgress([brick], 'brick_bike_run', 2400)).toBeNull()
   expect(goalProgress([blind], 'sled_push', 15)).toBeNull()
@@ -214,9 +187,9 @@ test('Tragetest nach fester Vorschrift: Last und Strecke dürfen fehlen oder das
 
 test('Bildschirm: Sprungprofil zeigt keine Bestleistung und erreicht kein Ziel', async ({ page }) => {
   const profile = (sjHeight1Cm: number, day: string, id: string) => ({ ...stored('fv_profile_jump', { pushOffCm: 35, sjHeight0Cm: 35, load1Kg: 40, sjHeight1Cm }, day), id })
-  await seed(page, [profile(25, '2026-01-10', 'fv-alt'), profile(34, '2026-02-10', 'fv-neu')])
+  await seed(page, [profile(25, '2026-01-10', 'fv-alt'), profile(28, '2026-02-10', 'fv-neu')])
   await page.goto('/ergebnis/fv-neu', { waitUntil: 'domcontentloaded' })
-  await expect(page.getByTestId('development-not-comparable')).toContainText('vergleicht ihn aber nicht')
+  await expect(page.getByTestId('development-not-comparable')).toContainText('deutet und vergleicht es nicht')
   await expect(page.getByText(/Bestleistung|704/)).toHaveCount(0)
 })
 
@@ -231,7 +204,7 @@ test('Bildschirm: der Vorbehalt steht auf jeder Seite, die den Wert zeigt', asyn
     athlete.results = list
     athlete.assessments = [{ id: 't1', title: 'Mai', performedOn: '2026-05-02', status: 'completed', plannedTestSlugs: ['fv_profile_jump'], createdAt: '2026-05-01T09:00:00.000Z', completedAt: '2026-05-02T09:00:00.000Z' }]
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
-  }, [profile(34, '2026-05-02'), profile(25, '2026-05-01')])
+  }, [profile(28, '2026-05-02'), profile(25, '2026-05-01')])
   const paths = ['/', '/uebersicht', '/performance', '/verlauf', '/verlauf/werte', '/diagnostik/t1', '/diagnostik/t1/abschluss', '/tests/fv_profile_jump/details', '/analyse', '/bericht']
   for (const path of paths) {
     await page.goto(path, { waitUntil: 'domcontentloaded' })
@@ -241,7 +214,7 @@ test('Bildschirm: der Vorbehalt steht auf jeder Seite, die den Wert zeigt', asyn
     const text = await main.innerText()
     // Leistung und Analyse zeigen den Wert gar nicht erst.
     const shown = !['/performance', '/analyse'].includes(path)
-    expect.soft(/226,8/.test(text), `${path}: Wert sichtbar`).toBe(shown)
+    expect.soft(/36,1/.test(text), `${path}: Wert sichtbar`).toBe(shown)
     expect.soft(text.includes('Mit Vorbehalt, kein Vergleich'), `${path}: Vorbehalt`).toBe(shown)
     expect.soft(text, path).not.toContain('704')
   }

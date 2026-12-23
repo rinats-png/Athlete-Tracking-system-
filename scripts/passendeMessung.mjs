@@ -24,7 +24,7 @@ export async function ladeModule(namen) {
 export function passendeMessung(selectReferences, e, slug) {
   const r = e.requires ?? {}
   const sport = e.disciplineIds?.[0] ?? null
-  const wert = e.mean ?? e.values?.[Math.floor(e.values.length / 2)] ?? e.bands?.find((b) => b.upTo > 0)?.upTo
+  const wert = e.mean ?? e.median ?? e.values?.[Math.floor(e.values.length / 2)] ?? e.bands?.find((b) => b.upTo > 0)?.upTo
   return selectReferences(slug, { ...r.values, [e.metricKey]: wert }, {
     sex: e.sex === 'all' ? 'female' : e.sex,
     ageYears: Math.floor((e.ageMin + Math.min(e.ageMax, 100)) / 2),

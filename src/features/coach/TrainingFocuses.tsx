@@ -1,3 +1,4 @@
+import { unvaluedAxis } from '@/domain/uncounted'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Plus, Trash2 } from 'lucide-react'
@@ -101,6 +102,7 @@ export function TrainingFocuses({ locale }: { locale: AppLocale }) {
         {adding ? (
           <FocusForm
             axes={ranked}
+            unvalued={(axisId) => unvaluedAxis(data.results, axisId)}
             locale={locale}
             taken={(axisId) => hasOpenFocusFor(focuses, axisId)}
             onCancel={() => setAdding(false)}
@@ -259,12 +261,14 @@ function FocusForm({
   axes,
   locale,
   taken,
+  unvalued,
   onSave,
   onCancel,
 }: {
   axes: { axisId: string; dimension: StoredFocus['dimension']; score: number | null; hasData: boolean }[]
   locale: AppLocale
   taken: (axisId: string) => boolean
+  unvalued: (axisId: string) => boolean
   onSave: (focus: StoredFocus) => void
   onCancel: () => void
 }) {
@@ -308,7 +312,7 @@ function FocusForm({
             <option key={axis.axisId} value={axis.axisId}>
               {axisLabel(axis.axisId, t, locale)}
               {axis.score == null
-                ? ` — ${t(isPendingAxis(axis.axisId) ? 'performance.dimensions.pending' : axis.hasData ? 'performance.status.noReference' : 'focus.unmeasured')}`
+                ? ` — ${t(isPendingAxis(axis.axisId) ? 'performance.dimensions.pending' : axis.hasData ? 'performance.status.noReference' : unvalued(axis.axisId) ? 'performance.dimensions.unvalued' : 'focus.unmeasured')}`
                 : ` — ${formatNumber(axis.score, locale, 0)}`}
             </option>
           ))}

@@ -1,4 +1,5 @@
 import type { MaxAgeSettings } from '@/domain/testMaxAge'
+import { unvaluedAxis } from '@/domain/uncounted'
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { coveredDimensions } from '@/domain/assessment'
@@ -139,7 +140,7 @@ export function recommendations(
       kind: 'measure_missing_axis',
       priority: 1,
       evidence: 'strong',
-      values: {},
+      values: unvaluedAxis(results, dimension) ? { context: 'unvalued' } : {},
       suggestedTestSlugs: testsForDimension(dimension).slice(0, 2),
       dimension,
       emphasis: null,

@@ -1,4 +1,7 @@
 import { EXERCISES, type Muscle } from '@/data/exercises'
+import { namesOf } from '@/data/exerciseSearch'
+import { pick } from '@/i18n/pick'
+import type { AppLocale } from '@/i18n/locales'
 import type { StoredCustomExercise } from '@/lib/store/localStore'
 
 /**
@@ -20,12 +23,12 @@ export interface LibraryEntry {
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss')
 
 /** Katalog und eigene Übungen, gefiltert nach Suchtext und Muskelgruppe. Eigene stehen vor dem Katalog. */
-export function searchLibrary(query: string, customs: StoredCustomExercise[], muscle: Muscle | null, lang: 'de' | 'en', limit = 200): LibraryEntry[] {
+export function searchLibrary(query: string, customs: StoredCustomExercise[], muscle: Muscle | null, lang: AppLocale, limit = 200): LibraryEntry[] {
   const q = fold(query)
   const own: LibraryEntry[] = customs.map((c) => ({ key: null, customId: c.id, name: c.name, muscle: c.muscle }))
-  const catalog: LibraryEntry[] = EXERCISES.map((e) => ({ key: e.key, customId: null, name: e.name[lang], muscle: e.muscle }))
+  const catalog: LibraryEntry[] = EXERCISES.map((e) => ({ key: e.key, customId: null, name: pick(e.name, lang), muscle: e.muscle }))
   return [...own, ...catalog]
-    .filter((e) => (muscle == null || e.muscle === muscle) && (q === '' || fold(e.name).includes(q) || (e.key != null && fold(EXERCISES.find((x) => x.key === e.key)!.name[lang === 'de' ? 'en' : 'de']).includes(q))))
+    .filter((e) => (muscle == null || e.muscle === muscle) && (q === '' || fold(e.name).includes(q) || (e.key != null && namesOf(EXERCISES.find((x) => x.key === e.key)!).some((n) => fold(n).includes(q)))))
     .slice(0, limit)
 }
 
@@ -35,7 +38,7 @@ export function addCustomExercise(list: StoredCustomExercise[], name: string, mu
   const clean = name.trim().replace(/\s+/g, ' ').slice(0, 60)
   if (!clean) return { ok: false, error: 'no_name' }
   const f = fold(clean)
-  if (list.some((c) => fold(c.name) === f) || EXERCISES.some((e) => fold(e.name.de) === f || fold(e.name.en) === f)) return { ok: false, error: 'duplicate' }
+  if (list.some((c) => fold(c.name) === f) || EXERCISES.some((e) => namesOf(e).some((n) => fold(n) === f))) return { ok: false, error: 'duplicate' }
   if (list.length >= MAX_CUSTOM) return { ok: false, error: 'too_many' }
   return { ok: true, list: [...list, { id: newId(), name: clean, muscle }] }
 }
