@@ -57,7 +57,7 @@ export function BenchmarkRow({ comparison }: { comparison: ReferenceComparison }
         : null
   return (
     <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5">
-      <span className="min-w-0">
+      <span className="min-w-0 [overflow-wrap:anywhere]">
         <span className="label-tag">{t(`result.groups.${entry.cohort}`)}</span>
         <span className="block text-[13px]">{pick(entry.cohortLabel, locale)}</span>
         <span className="block text-[11px] text-ink-muted">
@@ -72,7 +72,7 @@ export function BenchmarkRow({ comparison }: { comparison: ReferenceComparison }
         )}
         {readByAi(entry) && <span className="block text-[11px] text-ink-muted" data-testid="read-by-ai">{t('result.readByAi')}</span>}
       </span>
-      <span className="flex items-center gap-3">
+      <span className="flex min-w-0 flex-wrap items-center gap-3">
         {comparison.sdFromMean != null && (
           <span className="text-[12px] text-ink-secondary">{t('result.sdFromMean', { sd: formatNumber(comparison.sdFromMean, locale, 1) })}</span>
         )}
