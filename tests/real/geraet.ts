@@ -38,7 +38,7 @@ export interface Geraet {
   fremd: string[]
 }
 
-export async function geraet(browser: Browser, name: string, options: { uhrMs?: number; serviceWorker?: boolean } = {}): Promise<Geraet> {
+export async function geraet(browser: Browser, name: string, options: { uhrMs?: number; serviceWorker?: boolean; altBaum?: string } = {}): Promise<Geraet> {
   const context = await browser.newContext({ baseURL: APP, ignoreHTTPSErrors: true, serviceWorkers: options.serviceWorker ? 'allow' : 'block', locale: 'de-DE', timezoneId: 'Europe/Berlin', viewport: { width: 412, height: 915 }, reducedMotion: 'reduce', acceptDownloads: true })
   const g: Geraet = { name, context, page: null as unknown as Page, netz: false, stoerungen: [], anfragen: [], fremd: [] }
   await context.route('**/*', async (route) => {
@@ -89,7 +89,7 @@ export async function geraet(browser: Browser, name: string, options: { uhrMs?: 
   // Ein eingerichtetes, leeres Gerät ohne Konto; angemeldet wird über die Oberfläche.
   // Mit einer alten App daneben beginnt jedes Gerät mit einem Bestand, den auch sie kennt; die neue hebt ihn an.
   // REAL_ALT_BAUM: Arbeitsbaum der alten App, dann kommt der leere Bestand aus ihrem eigenen Schema.
-  const altBaum = ALT_BAUM
+  const altBaum = options.altBaum ?? ALT_BAUM
   const leer = altBaum ? ((await import(`${altBaum}/src/lib/store/schema.ts`)) as { emptyData: typeof emptyData }).emptyData() : emptyData()
   const store = { ...leer, ...(process.env.REAL_FASSUNGEN === '1' && !altBaum ? { version: 51 } : {}) }
   store.athletes[0].profile.onboardingCompletedAt = new Date(Date.now() + (options.uhrMs ?? 0)).toISOString()

@@ -1,15 +1,17 @@
 import { expect, test, type Page } from '@playwright/test'
 import { abgleichen, anmelden, bestand, geraet, konflikte, messen, tagebuch, type Geraet } from './geraet'
-import { nachgleichen, speicher } from './handgriffe'
+import { bestandSetzen, nachgleichen, speicher } from './handgriffe'
 import { befund, befunde, gesundheit, neu, offen, schichtAbgleichen, schluesselAnlegen } from './schicht'
 import { APP, dokumente, festhalten, konto, reihen, sql, type Konto } from './stack'
 
 /**
  * Die Rückfallfassung (`cloud/b-rueckfall`): die neue App war ausgeliefert, dann kommt diese ältere, dann wieder die neue.
  * Nichts darf fehlen, weder auf dem Gerät noch auf dem Server. Hinter der Weiche: «alt» ist die Rückfallfassung, «neu» die
- * neue App. REAL_RUECKFALL=1, OHNE REAL_FASSUNGEN. F5 stellt die Weiche für alle um: allein laufen lassen, ein Arbeiter.
+ * neue App. REAL_RUECKFALL=1 und REAL_RUECKFALL_BAUM (ihr Arbeitsbaum), OHNE REAL_FASSUNGEN. F5 stellt die Weiche für alle um: allein laufen lassen, ein Arbeiter.
  */
 test.skip(process.env.REAL_RUECKFALL !== '1', 'REAL_RUECKFALL=1 und die Weiche fehlen')
+/** Ein Gerät, auf dem es nur die Rückfallfassung gab: mit einem Bestand aus ihrem eigenen Schema. */
+const aelteres = { altBaum: process.env.REAL_RUECKFALL_BAUM }
 test.describe.configure({ mode: 'default' })
 test.afterEach(async () => {
   await fetch(`${APP}/__fassung/alt`)
@@ -37,6 +39,8 @@ async function genutzt(browser: Parameters<typeof neu>[0], nr: string, options: 
   if (options.serviceWorker) await fetch(`${APP}/__fassung/neu`)
   else await neueApp(g)
   await anmelden(g, k)
+  // Die Gesundheitsangaben öffnen sich erst mit einem Geburtsdatum.
+  await bestandSetzen(g, { profile: { birthDate: '1990-05-01' } })
   await messen(g, 3000)
   await tagebuch(g, { gewicht: 71 })
   await gesundheit(g)
@@ -76,7 +80,18 @@ async function wiederNeu(g: Geraet, k: Konto, phrase: string) {
   await g.page.goto('/', { waitUntil: 'domcontentloaded' })
   await g.page.waitForTimeout(4_000)
   const gleich = await hier(g)
-  if (await g.page.locator('input[type=password]').count()) await anmelden(g, k)
+  // Ist auch die Anmeldung weg, steht dort die Startseite, vor und nach dem Anmelden.
+  const start = async () => {
+    await g.page.goto('/', { waitUntil: 'domcontentloaded' })
+    const anlegen = g.page.getByRole('button', { name: 'Eigenen Bestand anlegen' })
+    if (await anlegen.waitFor({ timeout: 5_000 }).then(() => true, () => false)) await anlegen.click()
+    await g.page.waitForTimeout(2_000)
+  }
+  await start()
+  if (await g.page.locator('input[type=password]').count()) {
+    await anmelden(g, k)
+    await start()
+  }
   for (let i = 0; i < 2; i++) await nachgleichen(g)
   await schichtAbgleichen(g, phrase)
   return { gleich, hier: await hier(g), oben: { messungen: werteOben(k), tagebuch: reihen(k.id).filter((r) => r.kind === 'diary' && !r.deleted_at).map((r) => r.payload.weightKg), gesund: sql(`select 1 from public.health_entries where owner_id = '${k.id}' and deleted_at is null`).length }, fragen: (await konflikte(g)).length }
@@ -95,17 +110,17 @@ test('F1 angemeldet und mit Ungesendetem: die Rückfallfassung zeigt nur die Mel
   expect(ende).toMatchObject(VOLLSTAENDIG)
 })
 
-for (const was of ['nur der Bestand', 'alles'] as const)
-  test(`F2 im localStorage fehlt ${was}, die Zweitschrift ist da: Meldung, nichts überschrieben, danach ist alles da`, async ({ browser }) => {
+for (const [was, dazwischen] of [['nur der Bestand', true], ['alles', true], ['alles', false]] as const)
+  test(`F2 im localStorage fehlt ${was}, die Zweitschrift ist da${dazwischen ? '' : ' (Gegenprobe: nur die neue App)'}: Meldung, nichts überschrieben, danach ist alles da`, async ({ browser }) => {
     test.setTimeout(400_000)
     const { k, g, phrase } = await genutzt(browser, 'f2')
     await rueckfall(g)
     await g.page.goto('/icon-192.png')
     await g.page.evaluate((alles) => (alles ? localStorage.clear() : localStorage.removeItem('kydon.data.v1')), was === 'alles')
-    const dabei = await rueckfallBenutzen(g, k)
+    const dabei = dazwischen ? await rueckfallBenutzen(g, k) : UNBERUEHRT
     await neueApp(g)
     const ende = await wiederNeu(g, k, phrase)
-    festhalten(`f2-${was === 'alles' ? 'alles' : 'bestand'}`, { dabei, ende })
+    festhalten(`f2-${was === 'alles' ? 'alles' : 'bestand'}${dazwischen ? '' : '-gegenprobe'}`, { dabei, ende })
     expect.soft(dabei).toEqual(UNBERUEHRT)
     expect(ende).toMatchObject({ hier: ALLES, oben: VOLLSTAENDIG.oben })
   })
@@ -136,7 +151,7 @@ test('F3 zwei Reiter, im ersten läuft die neue App weiter, der zweite bekommt d
 test('F4 zwei Reiter, im ersten läuft die ältere Fassung mit altem Bestand, im zweiten startet die neue: der erste überschreibt den neuen Bestand nicht', async ({ browser }) => {
   test.setTimeout(400_000)
   const k = await konto('f4')
-  const g = await neu(browser, 'A')
+  const g = await neu(browser, 'A', aelteres)
   await anmelden(g, k)
   await messen(g, 3000)
   const alt = await hier(g)
@@ -215,7 +230,7 @@ test('F6 ein leeres Gerät mit der Rückfallfassung meldet sich an einem Konto d
   test.setTimeout(400_000)
   const { k, g, phrase } = await genutzt(browser, 'f6')
   const vorher = { werte: werteOben(k), oben: oben(k) }
-  const leer = await neu(browser, 'leeres Gerät')
+  const leer = await neu(browser, 'leeres Gerät', aelteres)
   await anmelden(leer, k)
   await messen(leer, 3300)
   await tagebuch(leer, { gewicht: 80 }, 1)

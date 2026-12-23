@@ -9,7 +9,7 @@ abgeschotteten lokalen Datenbank (Supabase-Postgres 17, ohne Netz), nicht am geh
 > endgültig weg, samt Zweitschrift (gemessen, R1).
 >
 > **Entschieden am 23.12.2026: Es geht nur vorwärts.** Fehler in der neuen App beheben und neu ausliefern; die Datenbank bleibt. Für den Notfall entsteht eine Rückfallfassung der heutigen App
-> (`cloud/b-rueckfall`), die einen neueren Bestand erkennt, nichts schreibt und zum Aktualisieren auffordert. **Bis sie steht und R1 damit grün ist, gibt es für die App keinen Rückweg.**
+> (`cloud/b-rueckfall`), die einen neueren Bestand erkennt, nichts schreibt und zum Aktualisieren auffordert. **Sie ist geprüft und schützt die Daten, ist aber noch nicht auslieferbar:** Ihr Knopf «Neu laden» holt die neue App nicht (siehe Rückweg).
 
 **Ausgangslage, am 23.12.2026 von der Koordination im Katalog des ausgelieferten Systems gelesen:** Diese sechs fehlen, alles davor
 ist da, auch `20261013110000_revoke_truncate_delete`. In dieser Reihenfolge, die Sammeldatei hält sie ein:
@@ -122,7 +122,11 @@ Gemessen am 23.12.2026 (R1, alte App `fcb5f5c8`, neue `1295f6b8`): Die alte App 
 Statt dessen, in dieser Reihenfolge:
 
 1. **Vorwärts:** den Fehler in der neuen App beheben und sie noch einmal ausliefern. Die Datenbank bleibt.
-2. **Nur im Notfall:** die Rückfallfassung `cloud/b-rueckfall`, nie die heutige. Sie ist noch nicht fertig und nicht geprüft.
+2. **Nur im Notfall:** die Rückfallfassung `cloud/b-rueckfall`, nie die heutige. Stand 91799d0c, geprüft am 23.12.2026 mit `tests/real/rueckfall.real.ts`:
+   - **Grün:** neue App mit Ungesendetem und angemeldet, dann die Rückfallfassung, dann wieder die neue: nichts fehlt, weder auf dem Gerät noch im Konto; dazwischen kein Schreibzugriff und keine Anfrage. Ebenso mit geräumtem
+     localStorage, mit zwei Reitern und auf einem leeren Gerät am selben Konto.
+   - **Vor einer Auslieferung zu beheben:** «Neu laden» bringt die neue App nicht, auch nicht nach sechs Versuchen, weil der neue Service Worker wartet. Erst schliessen und neu öffnen hilft. Bis dahin bliebe die Meldung stehen.
+   - **Kleiner Rest:** Steht der Bestand nur noch in der Zweitschrift und braucht die Datenbank des Browsers über drei Sekunden, erscheint statt der Meldung die Startseite. Verloren ging dabei nichts, solange niemand neu einrichtet.
 
 Nur wenn eine Migration selbst stört: `supabase/einspielen/rueckweg.sql`, je Migration ein Block, jüngste zuerst, nur so weit wie nötig.
 Danach gleicht das Schema dem ausgelieferten bis auf das, was absichtlich bleibt:
