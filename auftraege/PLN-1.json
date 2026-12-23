@@ -16,5 +16,9 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:55Z",
  "seit": "2026-12-23T16:55Z",
- "aktiv": "2026-12-23T16:55Z"
+ "aktiv": "2026-12-23T17:16Z",
+ "verdichtungen": 29,
+ "ergebnis": "Beides gebaut und gepusht: Pläne 86e56c8f, Nr. 18 fe84f5e9 (Zweig cloud/b-hinweis-60-60, 0 rot). Prüfer-Vorschlag: Bewertung A. Geschrieben wurden src/domain/withheldPlans.ts, library.ts, planFile.ts, coachRecommend.ts, src/features/library und src/features/plan, nicht planAdvice.ts. Lauf mit 43 Dateien in vier Bauarten noch offen.",
+ "gleich": 0,
+ "commit": "86e56c8f"
 }
