@@ -71,8 +71,6 @@ test('P1: Gibt der Abgleich dem Athleten eine neue Kennung, ziehen Meldung und l
   const reports = await read(page, REPORTS)
   expect(reports.map((r: Any) => [r.id, r.athleteId])).toEqual([['r-mein', id], ['r-fremd', id]])
   expect((await read(page, ACTIVE)).athleteId).toBe(id)
-  // Der Reiter zeigt die alte Kennung, bis jemand weitergeht (`domain/goneAthletes.ts`).
-  await page.getByTestId('gone-next').click()
   await expect(page.getByTestId('report-ask')).toBeVisible()
   await page.goto('/plan/block')
   await page.getByTestId('own-adjust-10').click()
