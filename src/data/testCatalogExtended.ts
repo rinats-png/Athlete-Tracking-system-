@@ -70,8 +70,8 @@ export const EXTENDED_TESTS: TestBlueprint[] = [
       en: 'An estimate of threshold pace in the water, computed from two time trials. Needs neither a laboratory nor lactate sampling.',
     },
     instructions: {
-      de: '400 m maximal schwimmen, ausreichend erholen (mindestens zehn Minuten locker), dann 200 m maximal. Beide vom Abstoss, nicht vom Startsprung. Das Tempo je 100 m ergibt sich aus der Differenz der beiden Zeiten geteilt durch zwei. Bahnlänge festhalten: Kurz- und Langbahn unterscheiden sich um mehrere Sekunden, und ein Wechsel dazwischen sieht aus wie eine Formveränderung.',
-      en: 'Swim 400 m maximally, recover fully (at least ten easy minutes), then 200 m maximally. Both from a push start, not a dive. The pace per 100 m follows from the difference between the two times divided by two. Record the pool length: short and long course differ by several seconds, and switching between them looks like a change in form.',
+      de: '400 m maximal schwimmen, ausreichend erholen (mindestens zehn Minuten locker), dann 200 m maximal. Beide vom Abstoss, nicht vom Startsprung. Das Tempo je 100 m ergibt sich aus der Differenz der beiden Zeiten geteilt durch zwei. Bahnlänge festhalten: Kurz- und Langbahn sind nicht direkt vergleichbar, und ein Wechsel dazwischen sieht aus wie eine Formveränderung.',
+      en: 'Swim 400 m maximally, recover fully (at least ten easy minutes), then 200 m maximally. Both from a push start, not a dive. The pace per 100 m follows from the difference between the two times divided by two. Record the pool length: short and long course are not directly comparable, and switching between them looks like a change in form.',
     },
     equipmentIds: [['pool'], ['stopwatch']],
     equipment: { de: 'Schwimmbahn, Stoppuhr', en: 'Pool lane, stopwatch' },
@@ -157,8 +157,8 @@ export const EXTENDED_TESTS: TestBlueprint[] = [
       en: 'Five 50 m shuttles with changing tasks: sprint, sled drag, lateral run, carry, sprint. The only test in the battery that loads strength and endurance in one run.',
     },
     instructions: {
-      de: 'Auf einer 25-m-Strecke, jede Aufgabe hin und zurück: Sprint · Schlitten mit 41 kg rückwärts ziehen · seitliche Nachstellschritte · zwei Kettlebells zu je 18 kg tragen · Sprint. Ohne Pause zwischen den Abschnitten, Zeit vom Start bis zur letzten Linie. Gewichte und Bodenbelag festhalten: Schlittenreibung auf Kunstrasen und auf Hallenboden kann sich unterscheiden.',
-      en: 'On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction can differ between artificial turf and a gym floor.',
+      de: 'Auf einer 25-m-Strecke, jede Aufgabe hin und zurück: Sprint · Schlitten mit 41 kg rückwärts ziehen · seitliche Nachstellschritte, ohne die Füsse zu kreuzen · zwei Kettlebells zu je 18 kg tragen · Sprint. Ohne Pause zwischen den Abschnitten, Zeit vom Start bis zur letzten Linie. Gewichte und Bodenbelag festhalten: Schlittenreibung auf Kunstrasen und auf Hallenboden kann sich unterscheiden.',
+      en: 'On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle without crossing the feet · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction can differ between artificial turf and a gym floor.',
     },
     equipmentIds: [['measured_course'], ['sled'], ['kettlebell'], ['stopwatch']],
     equipment: {

@@ -18,12 +18,13 @@ import type { ReferenceComparison } from '../src/data/references'
 
 const meanSd = (mean: number, sd: number): ReferenceComparison =>
   ({
-    entry: { method: 'mean_sd', mean, sd } as never,
+    entry: { method: 'mean_sd', mean, sd, source: { n: 500 } } as never,
     percentile: null,
     sdFromMean: null,
     band: null,
     percentOfAnchor: null,
     percentFromMedian: null,
+    shown: null,
   }) as ReferenceComparison
 
 test.describe('Zielwert', () => {
@@ -44,12 +45,13 @@ test.describe('Zielwert', () => {
 
   test('aus einem Band entsteht kein Zielwert', () => {
     const band = {
-      entry: { method: 'bands', bands: [] } as never,
+      entry: { method: 'bands', bands: [], source: { n: 500 } } as never,
       percentile: null,
       sdFromMean: null,
       band: null,
       percentOfAnchor: null,
       percentFromMedian: null,
+      shown: null,
     } as ReferenceComparison
     // Die Quelle nennt eine Klassengrenze, aber keine Verteilung dazwischen.
     expect(targetForNextLevel(band, 'good', 10, 'higher_is_better')).toBeNull()

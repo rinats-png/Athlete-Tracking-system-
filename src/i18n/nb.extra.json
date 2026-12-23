@@ -301,7 +301,7 @@
   "meaning": {
     "title": "Hva betyr dette?",
     "hint": "Beregnet fra målingene dine og, der den finnes, den nevnte sammenligningsgruppen. Ingenting av dette er en medisinsk uttalelse.",
-    "percentile": "Av 100 personer fra gruppen «{{group}}» ville omtrent {{below}} ligget under verdien din og {{above}} over.",
+    "percentile": "Av 100 verdier fra gruppen «{{group}}» ville omtrent {{below}} ligget under verdien din og {{above}} over.",
     "band": "Kilden plasserer denne verdien i båndet «{{band}}», relativt til {{group}}. Det gir ingen persentil.",
     "noReference": "Det finnes ingen publisert sammenligningsgruppe for denne testen. Verdien sier noe om deg sammenlignet med deg selv — og appen påstår ikke mer her.",
     "changeFirst": "Ingen tidligere måling ennå: fra den andre ser du forskjellen, fra den femte også om den er mer enn din vanlige variasjon.",
@@ -320,15 +320,15 @@
       "median": "Gruppemedian: {{median}}",
       "alone": "Ingen andre i troppen har målt denne testen ennå. Fra to målinger vises en sammenligning her."
     },
-    "percentileModel": "Anslag fra gjennomsnitt og spredning: av 100 personer i gruppen «{{group}}» ville omtrent ≈{{below}} ligge under verdien din og ≈{{above}} over.",
+    "percentileModel": "Anslag fra gjennomsnitt og spredning: av 100 verdier i gruppen «{{group}}» ville omtrent ≈{{below}} ligge under verdien din og ≈{{above}} over.",
     "limitSwim": "For at neste måling skal kunne sammenlignes: samme basseng, svømmeart, starttype, tidtaking og tid på døgnet.",
     "changeFirstProtocol": "Ingen tidligere måling under samme betingelser ennå. Målinger med annen metode, protokoll eller belastning viser ikke en endring hos deg, men en annen måling.",
-    "percentileLower": "Av 100 personer fra gruppen «{{group}}» ville omtrent {{above}} ligget over verdien din og {{below}} under. Her er den lavere verdien den beste.",
-    "percentileModelLower": "Anslag fra gjennomsnitt og spredning: av 100 personer i gruppen «{{group}}» ville omtrent ≈{{above}} ligge over verdien din og ≈{{below}} under. Her er den lavere verdien den beste.",
+    "percentileLower": "Av 100 verdier fra gruppen «{{group}}» ville omtrent {{above}} ligget over verdien din og {{below}} under. Her er den lavere verdien den beste.",
+    "percentileModelLower": "Anslag fra gjennomsnitt og spredning: av 100 verdier i gruppen «{{group}}» ville omtrent ≈{{above}} ligge over verdien din og ≈{{below}} under. Her er den lavere verdien den beste.",
     "changeNoBasis": "Denne gangen kan det ikke sies om forskjellen er mer enn din vanlige variasjon. Grunnen står under «Din utvikling»."
   },
   "metricMeaning": {
-    "avg_velocity_m_s": "Gjennomsnittshastighet over distansen. I korte sprinter inneholder den også akselerasjonsfasen.",
+    "avg_velocity_m_s": "Gjennomsnittshastighet over distansen. I korte sprinter fra stående start inneholder den også akselerasjonsfasen.",
     "fatigue_index_percent": "Prestasjonsfallet gjennom draget, i prosent. Det beskriver forløpet i denne ene testen, ikke utmattbarhet generelt.",
     "ftp_watt": "Effekten som kan holdes over lengre tid, estimert fra et 20-minutters drag. Den avhenger av wattmåleren som ble brukt.",
     "grip_asymmetry_percent": "Forskjellen mellom hendene, i prosent. En sideforskjell er en observasjon, ikke en diagnose.",
@@ -346,7 +346,8 @@
     "station_total_s": "De åtte stasjonene samlet, uten løp og overganger.",
     "run_decay_percent": "Hvor mye langsommere løp 7–8 var enn løp 1–2, i prosent. Lavere betyr: tempoet holder gjennom løpet.",
     "total_actions": "Alle aksjoner over rundene samlet.",
-    "round_decay_percent": "Hvor mange færre aksjoner siste runde hadde enn den første, i prosent. Lavere betyr: jevnt helt til slutt."
+    "round_decay_percent": "Hvor mange færre aksjoner siste runde hadde enn den første, i prosent. Lavere betyr: jevnt helt til slutt.",
+    "grip_mean_kg": "Gjennomsnittet av verdiene for den sterkeste og den svakeste hånden. Beregnes bare hvis begge hendene er målt."
   },
   "pricing": {
     "eyebrow": "Profil",
@@ -1070,7 +1071,16 @@
     "rangeAbove": "over persentil {{percentile}}",
     "rangeBelow": "under persentil {{percentile}}",
     "rangeBetween": "mellom persentil {{from}} og {{to}}",
-    "readByAi": "Verdiene er lest to ganger fra kilden av en KI, ennå ikke kontrollert av en fagperson."
+    "nearCenter": "innenfor midtområdet",
+    "centerRange": "{{value}} (95 %-intervall {{from}} til {{to}})",
+    "smallSample": "{{center}} {{value}} · lite utvalg, {{n}} personer",
+    "fieldQuarter": {
+      "1": "Nederste fjerdedel innenfor konkurransefeltet",
+      "2": "Andre fjerdedel nedenfra innenfor konkurransefeltet",
+      "3": "Andre fjerdedel ovenfra innenfor konkurransefeltet",
+      "4": "Øverste fjerdedel innenfor konkurransefeltet"
+    },
+    "readByAi": "Verdiene er lest eller beregnet to ganger fra kilden av en KI, ennå ikke kontrollert av en fagperson."
   },
   "reminders": {
     "eyebrow": "Historikk",
@@ -1132,6 +1142,7 @@
     "anchor": "Anker {{anchor}}",
     "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
+    "nAtLeast": "minst {{n}} personer",
     "nUnknown": "n ukjent",
     "qualityHint": {
       "A": "A – normtabell eller metaanalyse",
