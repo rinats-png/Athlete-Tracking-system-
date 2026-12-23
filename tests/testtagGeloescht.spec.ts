@@ -141,7 +141,8 @@ test('die Hinweiszeile reicht über das Datum: jüngster Entwurf mit Datum, weit
   await go(page, at('d1'))
   await expect(note(page)).toContainText('01. März 2026')
   await expect(note(page)).toContainText('weiterer Entwurf')
-  await note(page).getByRole('button').click()
+  // Neben «dorthin» steht «hierher übernehmen»: hier ist der Weg dorthin gemeint.
+  await note(page).getByRole('button', { name: /^Zu / }).click()
   await expect(page.locator('input[type="date"]')).toHaveValue(EARLIER)
   await expect(page.getByLabel('Mira Kaya')).toHaveValue('44')
   await expect(method(page)).toHaveValue('force_plate')
@@ -155,7 +156,7 @@ test('die Hinweiszeile bleibt, auch wenn anderswo derselbe Wert gesichert ist', 
   await page.getByLabel('Tim Berger').fill('33')
   await save(page).click()
   await expect(note(page)).toContainText('«Halle B»')
-  await note(page).getByRole('button').click()
+  await note(page).getByRole('button', { name: /^Zu / }).click()
   await expect(page.getByLabel('Tim Berger')).toHaveValue('33')
   await expect.poll(() => page.evaluate(() => document.activeElement?.tagName)).toMatch(/INPUT|H2/)
 })

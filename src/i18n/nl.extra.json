@@ -582,7 +582,14 @@
     "lostDiscardAsk": "De openstaande invoer van deze testdag weggooien?",
     "withoutDay": "Zonder testdag",
     "openElsewhereMore_one": "Plus nog {{count}} concept.",
-    "openElsewhereMore_other": "Plus nog {{count}} concepten."
+    "openElsewhereMore_other": "Plus nog {{count}} concepten.",
+    "deletedDay": "verwijderde testdag",
+    "labelled": "{{label}}: {{value}}",
+    "takeHere": "Hierheen overnemen",
+    "takeHereAsk": "Hierheen overnemen: {{values}}.\nApparaat: {{device}}.\nOndergrond: {{surface}}.",
+    "surfaceUnstated": "niet opgegeven",
+    "notInDay": "Niet meer in deze testdag",
+    "notInTeam": "Niet meer in het team"
   },
   "coachDash": {
     "intro": "Eén rij per atleet, gesorteerd op wie aandacht nodig heeft. De lijst moet het werk bepalen, niet het alfabet.",
