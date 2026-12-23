@@ -652,9 +652,9 @@
       "newcomers": "Neuzugänge",
       "newcomersIntro": "Nach einem Termin eingeordnet — nicht nach sechs Monaten Hinschauen.",
       "newcomer": "seit {{days}} Tagen · {{results}} Messungen · {{covered}} von {{total}} Achsen belegt",
-      "lever": "Grösster Hebel gegenüber der Anforderung: {{axis}}",
       "limiter": "Fällt gegenüber den übrigen Achsen ab: {{axis}}",
-      "noNewcomers": "Zurzeit kein Neuzugang — niemand mit erster Messung in den letzten {{days}} Tagen."
+      "noNewcomers": "Zurzeit kein Neuzugang — niemand mit erster Messung in den letzten {{days}} Tagen.",
+      "compared": "Achsen mit Vergleich: {{axes}}"
     },
     "dpa": {
       "missing": "Der Vertrag zur Auftragsverarbeitung ist noch nicht angenommen. Wer Athleten in KYDON führt, braucht ihn (Art. 28 DSGVO).",
@@ -3155,7 +3155,7 @@
     },
     "cards": {
       "strongest": "Größte Stärke",
-      "gap": "Größte messbare Lücke",
+      "gap": "Offen zur Anforderung",
       "change": "Größte Veränderung",
       "next": "Empfohlener nächster Test",
       "none": "Noch nicht ermittelbar.",
@@ -3954,7 +3954,7 @@
       "block": {
         "name": "Entwicklungsblock",
         "why": "Ein befristeter Block aus der Bibliothek, danach neu messen. Noch ist keine Lücke belegt; prüfe, ob der Plan zu deiner Sportart passt.",
-        "whyGap": "Ein befristeter Block, weil deine größte belegte Lücke bei {{dimension}} liegt. Prüfe, ob der Plan zu deiner Sportart passt, und miss danach neu."
+        "whyGap": "Ein befristeter Block, weil eine belegte Lücke bei {{dimension}} liegt. Prüfe, ob der Plan zu deiner Sportart passt, und miss danach neu."
       },
       "external": {
         "name": "Externe Betreuung",
@@ -5470,7 +5470,7 @@
   },
   "coachRec": {
     "title": "KYDON-Coach: passender Plan",
-    "subtitle": "Aus Sportart, Ziel und Phase, größter belegter Lücke, Zeit und Gerät",
+    "subtitle": "Aus Sportart, Ziel und Phase, belegter Lücke, Zeit und Gerät",
     "testsTitle": "Pflichttests des Profils ({{n}})",
     "test": {
       "ok": "vor {{days}} Tagen (höchstens {{max}})",
@@ -5485,7 +5485,7 @@
     "reason": {
       "fit_match": "Für deine Sportart gebaut (Zuordnung des Programm-Katalogs).",
       "fit_supports": "Trainiert eine Fähigkeit, die deine Sportart stark verlangt.",
-      "gap": "Zielt auf deine größte belegte Lücke: {{dimension}} (Einordnung, keine Wirkungsaussage).",
+      "gap": "Zielt auf eine belegte Lücke: {{dimension}} (Einordnung, keine Wirkungsaussage).",
       "phase_event": "Passt zur Phase vor dem Wettkampf (noch {{weeks}} Wochen).",
       "phase_base": "Passt zu einer Aufbau- oder Grundlagenphase (kein Wettkampf in den nächsten 12 Wochen).",
       "phase_other": "Gedacht für eine andere Phase als deine jetzige.",
@@ -7289,11 +7289,9 @@
   },
   "lever": {
     "noReference": "Gemessen, aber ohne passende Vergleichsgruppe:",
-    "whyTop": "Steht oben, weil hier viel verlangt wird und zugleich viel Abstand nach oben ist, mehr als bei den folgenden Achsen.",
     "requirementOf": "{{value}} von 1",
     "requirementSource": "Festlegung von KYDON, ohne Studienquelle",
-    "noneRanked": "Keine Achse deiner Disziplin ist eingeordnet, deshalb gibt es keine Reihenfolge.",
-    "whyOnly": "Die einzige Achse deiner Disziplin mit Einordnung. Eine Reihenfolge gibt es noch nicht."
+    "noneRanked": "Keine Achse deiner Disziplin ist eingeordnet, deshalb gibt es keine Reihenfolge."
   },
   "formulaText": {
     "one_rm_kg": {

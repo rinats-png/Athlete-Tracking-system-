@@ -1134,20 +1134,20 @@
   },
   "lever": {
     "title": "Requirement gap",
-    "intro": "What your discipline demands, next to where you measure, axis by axis.",
+    "intro": "Your discipline's requirement against your measured profile, axis by axis.",
     "requirement": "Requirement",
     "yours": "Where you are",
     "open": "open",
     "evidence_one": "from {{count}} measurement",
     "evidence_other": "from {{count}} measurements",
     "noDiscipline": "Without a chosen discipline there is no requirement to read the profile against. Choose one in your profile.",
-    "tooFew": "As soon as one axis of your discipline has a placement, it appears here.",
+    "tooFew": "As soon as one axis of your discipline is covered, the comparison appears here.",
     "unmeasured": "Not measured yet — the biggest unknown, not a finding:",
     "pending": "KYDON has no measure for this yet:",
     "unweighted": "Metric axes without a requirement level, so not ranked:",
-    "where": "The app shows both side by side. What you train is your decision – with your coach.",
+    "where": "What follows from this is your call — with your coach.",
     "all": "All axes",
-    "method": "Order: first the axes your discipline demands strongly and where your percentile is low. This is a KYDON sorting rule without a study source. “Open” means: demand from {{req}} and percentile below {{score}}.",
+    "method": "The order is that of the profile, not a ranking: percentiles from different comparison groups cannot be ranked against each other. “Open” is a KYDON rule without a study source: demand from {{req}} and percentile below {{score}}.",
     "unrated": "Measured, but without a level:"
   },
   "competition": {
@@ -1738,7 +1738,7 @@
       "sub_previous": "compared with the measurement before"
     },
     "gap": {
-      "title": "Largest measurable gap",
+      "title": "Open against the demand",
       "body": "In your current profile this axis is at percentile {{score}}, with a high requirement for the discipline. A measurable gap is not a cause of competition performance.",
       "none": "In your current profile no axis with a high requirement is below the reference midpoint.",
       "open": "To the performance profile",

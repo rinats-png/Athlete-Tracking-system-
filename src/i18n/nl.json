@@ -1134,20 +1134,20 @@
   },
   "lever": {
     "title": "Eisenkloof",
-    "intro": "Wat je discipline vraagt, naast je gemeten niveau, as voor as.",
+    "intro": "De eis van je discipline tegenover je gemeten profiel, as voor as.",
     "requirement": "Eis",
     "yours": "Jouw niveau",
     "open": "open",
     "evidence_one": "uit {{count}} meting",
     "evidence_other": "uit {{count}} metingen",
     "noDiscipline": "Zonder gekozen discipline is er geen eis om het profiel tegen af te lezen. Kies er een in je profiel.",
-    "tooFew": "Zodra een as van je discipline is ingeschaald, staat die hier.",
+    "tooFew": "Zodra één as van je discipline is gedekt, verschijnt hier de vergelijking.",
     "unmeasured": "Nog niet gemeten — de grootste onbekende, geen bevinding:",
     "pending": "Hiervoor heeft KYDON nog geen meetwaarde:",
     "unweighted": "Metrische assen zonder eisniveau, dus niet gerangschikt:",
-    "where": "De app toont beide naast elkaar. Wat je traint, beslis jij – met je trainer.",
+    "where": "Wat daaruit volgt, is jouw beslissing — met je trainer.",
     "all": "Alle assen",
-    "method": "Volgorde: eerst de assen die de discipline sterk vraagt en waarop je percentiel laag is. Dit is een sorteerregel van KYDON zonder studiebron. ‘Open’ betekent: eis vanaf {{req}} en percentiel onder {{score}}.",
+    "method": "De volgorde is die van het profiel, geen rangorde: percentielen uit verschillende vergelijkingsgroepen kun je niet tegen elkaar rangschikken. ‘Open’ is een regel van KYDON zonder studiebron: eis vanaf {{req}} en percentiel onder {{score}}.",
     "unrated": "Gemeten, maar zonder niveau:"
   },
   "competition": {
@@ -1738,7 +1738,7 @@
       "sub_previous": "vergeleken met de meting ervoor"
     },
     "gap": {
-      "title": "Grootste meetbare kloof",
+      "title": "Open ten opzichte van de eis",
       "body": "In het huidige profiel ligt deze as op percentiel {{score}}, bij een hoge eis van de discipline. Een meetbare kloof is geen oorzaak van de wedstrijdprestatie.",
       "none": "In het huidige profiel ligt geen as met een hoge eis onder het midden van de referentie.",
       "open": "Naar het prestatieprofiel",

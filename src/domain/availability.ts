@@ -3,7 +3,6 @@ import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { readinessScore } from '@/domain/readiness'
 import { radarProfile } from '@/lib/scoring'
 import { limiters } from '@/domain/insights'
-import { requirementGap } from '@/domain/requirementGap'
 import type { StoredAthlete } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
 import { ratingContextOf } from '@/domain/referenceSelection'
@@ -53,8 +52,8 @@ export interface NewcomerSignal {
   axesTotal: number
   /** Gemessene Achsen ohne Einstufung, solange keine eingestuft ist. */
   axesUnrated: number
-  /** Die Achse mit dem grössten Hebel gegenüber der Anforderung, falls einreihbar. */
-  leverAxisId: string | null
+  /** Achsen mit belastbarem Vergleich, in Profilreihenfolge. */
+  comparedAxisIds: string[]
   /** Die Achse, die gegenüber den übrigen abfällt, falls auffällig. */
   limiterAxisId: string | null
 }
@@ -155,7 +154,6 @@ export function newcomerSignals(athletes: StoredAthlete[], asOf: Date = new Date
 
     const disciplineId = athlete.profile.disciplineId
     const axes = radarProfile(athlete.results, 'population', asOf, disciplineId, ratingContextOf(athlete.profile))
-    const gap = requirementGap(axes, disciplineId)
     const limiter = limiters(axes, athlete.results)[0] ?? null
     out.push({
       athleteId: athlete.id,
@@ -166,7 +164,7 @@ export function newcomerSignals(athletes: StoredAthlete[], asOf: Date = new Date
       axesCovered: axes.filter((a) => a.score != null).length,
       axesTotal: axes.length,
       axesUnrated: unratedAxesBlocking(axes, 1),
-      leverAxisId: gap.ranked[0]?.axisId ?? null,
+      comparedAxisIds: axes.filter((a) => a.score != null).map((a) => a.axisId),
       limiterAxisId: limiter?.axisId ?? null,
     })
   }

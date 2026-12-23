@@ -148,7 +148,7 @@ export interface AthleteToday {
   confidence: { level: ConfidenceLevel; score: number }
   coverage: Coverage | null
   changes: RecentChange[]
-  /** Größte messbare Lücke im vorhandenen Profil — nur wenn eine Achse offen ist. */
+  /** Erste offene Achse in Profilreihenfolge, keine Rangfolge. */
   gap: RequirementRow | null
   /** Gemessene Achsen ohne Einstufung, solange keine Achse eingestuft ist: der Grund für leere Karten. */
   unrated: number

@@ -1134,20 +1134,20 @@
   },
   "lever": {
     "title": "Anforderungslücke",
-    "intro": "Was deine Disziplin verlangt, neben deinem gemessenen Stand, Achse für Achse.",
+    "intro": "Die Anforderung deiner Disziplin gegen dein gemessenes Profil, Achse für Achse.",
     "requirement": "Anforderung",
     "yours": "Dein Stand",
     "open": "offen",
     "evidence_one": "aus {{count}} Messung",
     "evidence_other": "aus {{count}} Messungen",
     "noDiscipline": "Ohne gewählte Disziplin gibt es keine Anforderung, gegen die sich das Profil lesen liesse. Wähle sie im Profil.",
-    "tooFew": "Sobald eine Achse deiner Disziplin eingeordnet ist, steht sie hier.",
+    "tooFew": "Sobald eine Achse deiner Disziplin belegt ist, steht hier der Vergleich.",
     "unmeasured": "Noch nicht gemessen — die grösste Unbekannte, kein Befund:",
     "pending": "Dafür hat KYDON noch keinen Messwert:",
     "unweighted": "Kennzahlachsen ohne Anforderungshöhe, deshalb nicht eingereiht:",
-    "where": "Die App zeigt beides nebeneinander. Was du trainierst, entscheidest du – mit deinem Trainer.",
+    "where": "Was daraus folgt, entscheidest du — mit deinem Trainer.",
     "all": "Alle Achsen",
-    "method": "Reihenfolge: zuerst die Achsen, die die Disziplin stark verlangt und bei denen dein Perzentil niedrig ist. Das ist eine Sortierregel von KYDON ohne Studienquelle. «Offen» heisst: Anforderung ab {{req}} und Perzentil unter {{score}}.",
+    "method": "Die Reihenfolge ist die des Profils, keine Rangfolge: Perzentile aus verschiedenen Vergleichsgruppen lassen sich nicht gegeneinander reihen. «Offen» ist eine Regel von KYDON ohne Studienquelle: Anforderung ab {{req}} und Perzentil unter {{score}}.",
     "unrated": "Gemessen, aber ohne Einstufung:"
   },
   "competition": {
@@ -1738,7 +1738,7 @@
       "sub_previous": "verglichen mit der Messung davor"
     },
     "gap": {
-      "title": "Größte messbare Lücke",
+      "title": "Offen zur Anforderung",
       "body": "Im vorhandenen Profil liegt diese Achse beim Perzentil {{score}}, bei hoher Anforderung der Disziplin. Eine messbare Lücke ist keine Ursache für die Wettkampfleistung.",
       "none": "Im vorhandenen Profil liegt keine Achse mit hoher Anforderung unter der Referenzmitte.",
       "open": "Zum Leistungsprofil",

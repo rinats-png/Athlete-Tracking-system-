@@ -50,7 +50,7 @@ export interface PlanInput {
   fixedSessions: FixedSession[]
   /** Höchstdauer einer Einheit in Minuten; `null` = unbegrenzt. */
   maxSessionMinutes: number | null
-  /** Anforderungslücke der Disziplin, größter Hebel zuerst (`requirementGap().ranked`). */
+  /** Anforderungslücke der Disziplin, in Profilreihenfolge (`requirementGap().ranked`). */
   gaps: RequirementRow[]
   /** Ist eine glaubwürdige maximale Herzfrequenz bekannt? Ohne sie keine Pulsziele. */
   hrMaxPlausible: boolean

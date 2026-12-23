@@ -21,10 +21,10 @@ import { pick } from '@/i18n/pick'
  *
  * Je Achse stehen die beiden Ausgangsgrössen NEBENEINANDER: was die Disziplin
  * verlangt (Festlegung von KYDON) und der eigene Stand mit Vergleichsgruppe und
- * Datum. Keine Rangziffer, keine verrechnete Zahl und keine gemeinsame Skala:
- * Die Reihenfolge ist eine Sortierung, kein Messwert.
+ * Datum. Keine Rangziffer, keine verrechnete Zahl und keine gemeinsame Skala;
+ * die Achsen stehen in der festen Reihenfolge des Profils.
  *
- * `compact` zeigt die ersten drei Achsen (Übersicht), sonst alle.
+ * `compact` (Übersicht) lässt Einleitung und Rechenweg weg.
  */
 export function LeverPanel({
   gap,
@@ -40,7 +40,7 @@ export function LeverPanel({
   const { t } = useTranslation()
   const locale = useLocale()
   const billing = useBilling()
-  const rows = compact ? gap.ranked.slice(0, 3) : gap.ranked
+  const rows = gap.ranked
   const unrated = gap.unmeasured.some((r) => !isPendingAxis(r.axisId) && r.measurements > 0)
   if (!billing.can('requirementGap')) return <GateNotice feature="requirementGap" />
 
@@ -53,8 +53,8 @@ export function LeverPanel({
         <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary">{t(unrated ? 'lever.noneRanked' : 'lever.tooFew')}</p>
       ) : (
         <ul className="divide-y divide-line">
-          {rows.map((row, i) => (
-            <LeverRow key={row.axisId} row={row} why={i === 0 ? (gap.ranked.length > 1 ? 'lever.whyTop' : 'lever.whyOnly') : null} />
+          {rows.map((row) => (
+            <LeverRow key={row.axisId} row={row} />
           ))}
         </ul>
       )}
@@ -99,7 +99,7 @@ export function LeverPanel({
   )
 }
 
-function LeverRow({ row, why }: { row: RequirementRow; why: 'lever.whyTop' | 'lever.whyOnly' | null }) {
+function LeverRow({ row }: { row: RequirementRow }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const meaning = pick(axisById(row.axisId)?.meaning, locale)
@@ -114,7 +114,6 @@ function LeverRow({ row, why }: { row: RequirementRow; why: 'lever.whyTop' | 'le
           </span>
         )}
       </p>
-      {why && <p className="mt-1 text-[12px] leading-snug text-ink-secondary" data-testid="lever-why">{t(why)}</p>}
 
       <dl className="mt-2 grid grid-cols-1 gap-x-4 gap-y-2 text-[12px] leading-snug min-[360px]:grid-cols-2">
         <div className="min-w-0">

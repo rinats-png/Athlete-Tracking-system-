@@ -2,17 +2,16 @@ import { expect, test } from '@playwright/test'
 import {
   OPEN_AXIS_MAX_SCORE,
   OPEN_AXIS_MIN_REQUIREMENT,
-  biggestLever,
   requirementGap,
 } from '../src/domain/requirementGap'
 import { disciplineById } from '../src/data/sportProfiles'
 import type { RadarAxis } from '../src/types/domain'
 
 /**
- * Die Anforderungslücke sagt, WO die Zeit hingehört — und nie, was dort zu
- * tun ist. Diese Fälle bewachen, dass die Rangfolge aus Anforderung UND Luft
- * nach oben entsteht, dass Ungemessenes nie als schwach zählt, und dass
- * Kennzahlachsen ohne Gewicht nicht eingereiht werden.
+ * Die Anforderungslücke stellt Anforderung und eigenen Stand nebeneinander —
+ * ohne Rangfolge (P9). Diese Fälle bewachen, dass die Achsen in der festen
+ * Reihenfolge des Profils stehen, dass Ungemessenes nie als schwach zählt, und
+ * dass Kennzahlachsen ohne Gewicht nicht eingereiht werden.
  */
 
 const axis = (axisId: string, score: number | null, testCount = 2): RadarAxis => {
@@ -34,21 +33,14 @@ test.describe('Anforderungslücke', () => {
     expect(gap.ranked).toHaveLength(0)
   })
 
-  test('die Rangfolge folgt Anforderung mal Luft nach oben, nicht dem niedrigsten Wert', () => {
-    // 5 km: Ausdauer 1.0, Kraftausdauer 0.4, Schnellkraft 0.3 — die Achsen
-    // der Disziplin sind Ausdauer, Laufökonomie und Schnellkraft.
+  test('die Achsen stehen in Profilreihenfolge, nicht nach Anforderung oder Perzentil', () => {
     const run = disciplineById('run_5k_discipline')!
-    expect(run.dimensionWeights.endurance).toBe(1)
-    expect(run.dimensionWeights.power).toBe(0.3)
-
-    // Schnellkraft ist der niedrigste Wert — aber die Disziplin verlangt sie
-    // kaum. Die Ausdauer mit höchster Anforderung trägt den grösseren Hebel.
-    const gap = requirementGap([axis('endurance', 55), axis('power', 20)], 'run_5k_discipline')
-    expect(biggestLever(gap)?.axisId).toBe('endurance')
-    const lever = (id: string) => gap.ranked.find((r) => r.axisId === id)!.leverage
-    expect(lever('endurance')).toBeCloseTo(1 * (100 - 55), 1)
-    expect(lever('power')).toBeCloseTo(0.3 * (100 - 20), 1)
-    expect(lever('endurance')).toBeGreaterThan(lever('power')!)
+    for (const [e, p] of [[55, 20], [20, 90]]) {
+      const gap = requirementGap([axis('power', p), axis('endurance', e)], 'run_5k_discipline')
+      const ids = gap.ranked.map((r) => r.axisId)
+      expect(ids).toEqual(run.axisIds.filter((id) => ids.includes(id)))
+      expect(ids).toHaveLength(2)
+    }
   })
 
   test('ungemessene Achsen zählen nicht als schwach, sie stehen als offene Frage', () => {

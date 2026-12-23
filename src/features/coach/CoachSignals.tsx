@@ -77,9 +77,9 @@ export function CoachSignals() {
                     {n.axesUnrated > 0 && (
                       <span className="block text-[12px] text-ink-secondary">{t('overview.unrated', { count: n.axesUnrated })}</span>
                     )}
-                    {n.leverAxisId && (
+                    {n.comparedAxisIds.length > 0 && (
                       <span className="block text-[12px] text-ink-secondary">
-                        {t('coachDash.signals.lever', { axis: axisLabel(n.leverAxisId, t, locale) })}
+                        {t('coachDash.signals.compared', { axes: n.comparedAxisIds.map((id) => axisLabel(id, t, locale)).join(', ') })}
                       </span>
                     )}
                     {n.limiterAxisId && (

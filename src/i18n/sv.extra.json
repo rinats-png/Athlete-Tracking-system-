@@ -652,9 +652,9 @@
       "newcomers": "Nykomlingar",
       "newcomersIntro": "Placerade efter ett tillfälle — inte efter sex månaders observation.",
       "newcomer": "sedan {{days}} dagar · {{results}} mätningar · {{covered}} av {{total}} axlar täckta",
-      "lever": "Största hävstång mot kravet: {{axis}}",
       "limiter": "Ligger efter de övriga axlarna: {{axis}}",
-      "noNewcomers": "Ingen nykomling just nu — ingen med en första mätning de senaste {{days}} dagarna."
+      "noNewcomers": "Ingen nykomling just nu — ingen med en första mätning de senaste {{days}} dagarna.",
+      "compared": "Axlar med jämförelse: {{axes}}"
     },
     "dpa": {
       "missing": "Personuppgiftsbiträdesavtalet är inte godkänt ännu. Den som hanterar idrottare i KYDON behöver det (art. 28 GDPR).",
@@ -3155,7 +3155,7 @@
     },
     "cards": {
       "strongest": "Största styrka",
-      "gap": "Största mätbara lucka",
+      "gap": "Öppet mot kravet",
       "change": "Största förändring",
       "next": "Rekommenderat nästa test",
       "none": "Kan inte fastställas ännu.",
@@ -3954,7 +3954,7 @@
       "block": {
         "name": "Utvecklingsblock",
         "why": "Ett tidsbegränsat block från biblioteket, mät sedan igen. Ingen lucka är belagd än; kontrollera att planen passar din sport.",
-        "whyGap": "Ett tidsbegränsat block, eftersom din största belagda lucka gäller {{dimension}}. Kontrollera att planen passar din sport och mät sedan igen."
+        "whyGap": "Ett tidsbegränsat block eftersom det finns en belagd lucka i {{dimension}}. Kontrollera att planen passar din idrott och mät sedan igen."
       },
       "external": {
         "name": "Extern coachning",
@@ -5470,7 +5470,7 @@
   },
   "coachRec": {
     "title": "KYDON-coach: passande plan",
-    "subtitle": "Utifrån idrott, mål och fas, största uppmätta lucka, tid och utrustning",
+    "subtitle": "Utifrån idrott, mål och fas, belagd lucka, tid och utrustning",
     "testsTitle": "Obligatoriska tester i profilen ({{n}})",
     "test": {
       "ok": "för {{days}} dagar sedan (högst {{max}})",
@@ -5485,7 +5485,7 @@
     "reason": {
       "fit_match": "Byggd för din idrott (programkatalogens tilldelning).",
       "fit_supports": "Tränar en förmåga som din idrott kräver mycket.",
-      "gap": "Riktar sig mot din största uppmätta lucka: {{dimension}} (indelning, inget påstående om effekt).",
+      "gap": "Riktar sig mot en belagd lucka: {{dimension}} (en placering, inget löfte om effekt).",
       "phase_event": "Passar fasen före tävlingen ({{weeks}} veckor kvar).",
       "phase_base": "Passar en uppbyggnads- eller grundfas (ingen tävling de närmaste 12 veckorna).",
       "phase_other": "Avsedd för en annan fas än din nuvarande.",
@@ -7289,11 +7289,9 @@
   },
   "lever": {
     "noReference": "Uppmätt, men utan passande jämförelsegrupp:",
-    "whyTop": "Står först eftersom kravet är högt och utrymmet uppåt stort, mer än på axlarna nedanför.",
     "requirementOf": "{{value}} av 1",
     "requirementSource": "Fastställt av KYDON, utan studiekälla",
-    "noneRanked": "Ingen axel i din disciplin är placerad, därför finns ingen ordning.",
-    "whyOnly": "Den enda placerade axeln i din disciplin. Någon ordning finns inte än."
+    "noneRanked": "Ingen axel i din disciplin är placerad, därför finns ingen ordning."
   },
   "formulaText": {
     "one_rm_kg": {

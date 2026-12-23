@@ -652,9 +652,9 @@
       "newcomers": "Recién llegados",
       "newcomersIntro": "Situados tras una sesión — no tras seis meses de observación.",
       "newcomer": "desde hace {{days}} días · {{results}} mediciones · {{covered}} de {{total}} ejes cubiertos",
-      "lever": "Mayor palanca frente a la exigencia: {{axis}}",
       "limiter": "Se queda atrás respecto a los otros ejes: {{axis}}",
-      "noNewcomers": "Ningún recién llegado ahora — nadie con una primera medición en los últimos {{days}} días."
+      "noNewcomers": "Ningún recién llegado ahora — nadie con una primera medición en los últimos {{days}} días.",
+      "compared": "Ejes con comparación: {{axes}}"
     },
     "dpa": {
       "missing": "El contrato de encargo de tratamiento aún no se ha aceptado. Quien gestione atletas en KYDON lo necesita (art. 28 RGPD).",
@@ -3155,7 +3155,7 @@
     },
     "cards": {
       "strongest": "Mayor fortaleza",
-      "gap": "Mayor brecha medible",
+      "gap": "Abierto frente a la exigencia",
       "change": "Mayor cambio",
       "next": "Próximo test recomendado",
       "none": "Aún no determinable.",
@@ -3954,7 +3954,7 @@
       "block": {
         "name": "Bloque de desarrollo",
         "why": "Un bloque limitado en el tiempo de la biblioteca y después medir de nuevo. Aún no hay ninguna carencia demostrada; comprueba que el plan encaje con tu deporte.",
-        "whyGap": "Un bloque limitado en el tiempo, porque tu mayor carencia demostrada es: {{dimension}}. Comprueba que el plan encaje con tu deporte y mide de nuevo."
+        "whyGap": "Un bloque limitado porque hay una brecha demostrada en {{dimension}}. Comprueba que el plan encaje con tu deporte y vuelve a medir."
       },
       "external": {
         "name": "Asesoramiento externo",
@@ -5470,7 +5470,7 @@
   },
   "coachRec": {
     "title": "Coach KYDON: plan adecuado",
-    "subtitle": "Según deporte, objetivo y fase, mayor brecha medida, tiempo y material",
+    "subtitle": "Según deporte, objetivo y fase, brecha demostrada, tiempo y material",
     "testsTitle": "Tests obligatorios del perfil ({{n}})",
     "test": {
       "ok": "hace {{days}} días (como máximo {{max}})",
@@ -5485,7 +5485,7 @@
     "reason": {
       "fit_match": "Hecho para tu deporte (asignación del catálogo de programas).",
       "fit_supports": "Entrena una capacidad que tu deporte exige mucho.",
-      "gap": "Apunta a tu mayor brecha medida: {{dimension}} (clasificación, no una afirmación de efecto).",
+      "gap": "Apunta a una brecha demostrada: {{dimension}} (una posición, no una promesa de efecto).",
       "phase_event": "Encaja con la fase antes de la competición (quedan {{weeks}} semanas).",
       "phase_base": "Encaja con una fase de base o desarrollo (sin competición en las próximas 12 semanas).",
       "phase_other": "Pensado para otra fase distinta de la actual.",
@@ -7289,11 +7289,9 @@
   },
   "lever": {
     "noReference": "Medido, pero sin grupo de comparación adecuado:",
-    "whyTop": "Va primero porque aquí se exige mucho y queda mucho margen, más que en los ejes siguientes.",
     "requirementOf": "{{value}} de 1",
     "requirementSource": "Fijado por KYDON, sin fuente científica",
-    "noneRanked": "Ningún eje de tu disciplina tiene una posición, por eso no hay orden.",
-    "whyOnly": "El único eje de tu disciplina con una posición. Todavía no hay orden."
+    "noneRanked": "Ningún eje de tu disciplina tiene una posición, por eso no hay orden."
   },
   "formulaText": {
     "one_rm_kg": {

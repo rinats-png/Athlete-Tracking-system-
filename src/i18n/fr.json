@@ -1134,20 +1134,20 @@
   },
   "lever": {
     "title": "Écart à l'exigence",
-    "intro": "Ce que ta discipline exige, à côté de ton niveau mesuré, axe par axe.",
+    "intro": "L'exigence de ta discipline face à ton profil mesuré, axe par axe.",
     "requirement": "Exigence",
     "yours": "Ton niveau",
     "open": "ouvert",
     "evidence_one": "d'après {{count}} mesure",
     "evidence_other": "d'après {{count}} mesures",
     "noDiscipline": "Sans discipline choisie, il n'y a pas d'exigence pour lire le profil. Choisis-en une dans ton profil.",
-    "tooFew": "Dès qu’un axe de ta discipline est situé, il apparaît ici.",
+    "tooFew": "Dès qu'un axe de ta discipline est couvert, la comparaison s'affiche ici.",
     "unmeasured": "Pas encore mesuré — la plus grande inconnue, pas un constat :",
     "pending": "KYDON n'a pas encore de mesure pour cela :",
     "unweighted": "Axes mesurés sans niveau d'exigence, donc non classés :",
-    "where": "L’application montre les deux côte à côte. Ce que tu entraînes, c’est toi qui le décides – avec ton entraîneur.",
+    "where": "Ce que tu en tires est ton affaire — avec ton entraîneur.",
     "all": "Tous les axes",
-    "method": "Ordre : d’abord les axes que la discipline exige fortement et où ton centile est bas. C’est une règle de tri de KYDON sans source scientifique. « Ouvert » signifie : exigence à partir de {{req}} et centile sous {{score}}.",
+    "method": "L’ordre est celui du profil, pas un classement : des centiles issus de groupes différents ne se classent pas entre eux. « Ouvert » est une règle de KYDON sans source scientifique : exigence à partir de {{req}} et centile sous {{score}}.",
     "unrated": "Mesurés, mais sans niveau :"
   },
   "competition": {
@@ -1738,7 +1738,7 @@
       "sub_previous": "comparé à la mesure précédente"
     },
     "gap": {
-      "title": "Plus grand écart mesurable",
+      "title": "Ouvert face à l’exigence",
       "body": "Dans le profil actuel, cet axe est au centile {{score}}, avec une exigence élevée de la discipline. Un écart mesurable n'est pas la cause de la performance en compétition.",
       "none": "Dans le profil actuel, aucun axe à exigence élevée n'est sous le milieu de la référence.",
       "open": "Vers le profil de performance",

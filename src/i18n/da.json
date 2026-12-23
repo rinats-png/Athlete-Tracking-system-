@@ -1134,20 +1134,20 @@
   },
   "lever": {
     "title": "Afstand til kravet",
-    "intro": "Hvad din disciplin kræver, ved siden af dit målte niveau, akse for akse.",
+    "intro": "Din disciplins krav mod din målte profil, akse for akse.",
     "requirement": "Krav",
     "yours": "Dit niveau",
     "open": "åben",
     "evidence_one": "fra {{count}} måling",
     "evidence_other": "fra {{count}} målinger",
     "noDiscipline": "Uden en valgt disciplin er der intet krav at læse profilen mod. Vælg en i din profil.",
-    "tooFew": "Så snart en akse i din disciplin er placeret, står den her.",
+    "tooFew": "Så snart én akse i din disciplin er dækket, vises sammenligningen her.",
     "unmeasured": "Ikke målt endnu — det største ubekendte, ikke et fund:",
     "pending": "KYDON har endnu ingen måleværdi for dette:",
     "unweighted": "Metriske akser uden kravniveau, derfor ikke rangeret:",
-    "where": "Appen viser begge ved siden af hinanden. Hvad du træner, bestemmer du – med din træner.",
+    "where": "Hvad der følger af det, er din beslutning — sammen med din træner.",
     "all": "Alle akser",
-    "method": "Rækkefølge: først de akser, disciplinen kræver meget af, og hvor din percentil er lav. Det er en sorteringsregel fra KYDON uden studiekilde. «Åben» betyder: krav fra {{req}} og percentil under {{score}}.",
+    "method": "Rækkefølgen er profilens, ikke en rangordning: percentiler fra forskellige sammenligningsgrupper kan ikke rangordnes mod hinanden. «Åben» er en regel fra KYDON uden studiekilde: krav fra {{req}} og percentil under {{score}}.",
     "unrated": "Målt, men uden niveau:"
   },
   "competition": {
@@ -1738,7 +1738,7 @@
       "sub_previous": "sammenlignet med målingen før"
     },
     "gap": {
-      "title": "Største målbare hul",
+      "title": "Åben mod kravet",
       "body": "I den nuværende profil ligger denne akse på percentil {{score}}, ved højt krav i disciplinen. Et målbart hul er ingen årsag til konkurrenceresultatet.",
       "none": "I den nuværende profil ligger ingen akse med højt krav under referencens midte.",
       "open": "Til præstationsprofilen",

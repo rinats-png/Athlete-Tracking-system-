@@ -652,9 +652,9 @@
       "newcomers": "Nye",
       "newcomersIntro": "Indplaceret efter én session — ikke efter seks måneders observation.",
       "newcomer": "i {{days}} dage · {{results}} målinger · {{covered}} af {{total}} akser dækket",
-      "lever": "Største løftestang mod kravet: {{axis}}",
       "limiter": "Ligger bag de øvrige akser: {{axis}}",
-      "noNewcomers": "Ingen nye i øjeblikket — ingen med en første måling i de seneste {{days}} dage."
+      "noNewcomers": "Ingen nye i øjeblikket — ingen med en første måling i de seneste {{days}} dage.",
+      "compared": "Akser med sammenligning: {{axes}}"
     },
     "dpa": {
       "missing": "Databehandleraftalen er endnu ikke accepteret. Den, der administrerer atleter i KYDON, har brug for den (art. 28 GDPR).",
@@ -3155,7 +3155,7 @@
     },
     "cards": {
       "strongest": "Største styrke",
-      "gap": "Største målbare hul",
+      "gap": "Åben mod kravet",
       "change": "Største ændring",
       "next": "Anbefalet næste test",
       "none": "Kan ikke fastslås endnu.",
@@ -3954,7 +3954,7 @@
       "block": {
         "name": "Udviklingsblok",
         "why": "En tidsbegrænset blok fra biblioteket, mål derefter igen. Der er endnu ikke påvist et hul; tjek, at planen passer til din sport.",
-        "whyGap": "En tidsbegrænset blok, fordi dit største påviste hul er {{dimension}}. Tjek, at planen passer til din sport, og mål derefter igen."
+        "whyGap": "En tidsbegrænset blok, fordi der er et dokumenteret hul i {{dimension}}. Tjek, om planen passer til din idræt, og mål derefter igen."
       },
       "external": {
         "name": "Ekstern vejledning",
@@ -5470,7 +5470,7 @@
   },
   "coachRec": {
     "title": "KYDON-coach: passende plan",
-    "subtitle": "Ud fra sportsgren, mål og fase, største målte hul, tid og udstyr",
+    "subtitle": "Ud fra idræt, mål og fase, dokumenteret hul, tid og udstyr",
     "testsTitle": "Obligatoriske test i profilen ({{n}})",
     "test": {
       "ok": "for {{days}} dage siden (højst {{max}})",
@@ -5485,7 +5485,7 @@
     "reason": {
       "fit_match": "Bygget til din sportsgren (programkatalogets tildeling).",
       "fit_supports": "Træner en evne, som din sportsgren kræver meget.",
-      "gap": "Sigter mod dit største målte hul: {{dimension}} (indplacering, ikke et løfte om effekt).",
+      "gap": "Sigter mod et dokumenteret hul: {{dimension}} (en placering, intet løfte om effekt).",
       "phase_event": "Passer til fasen før konkurrencen ({{weeks}} uger tilbage).",
       "phase_base": "Passer til en opbygnings- eller grundfase (ingen konkurrence de næste 12 uger).",
       "phase_other": "Beregnet til en anden fase end din nuværende.",
@@ -7289,11 +7289,9 @@
   },
   "lever": {
     "noReference": "Målt, men uden passende sammenligningsgruppe:",
-    "whyTop": "Står øverst, fordi kravet er højt og der samtidig er meget plads opad, mere end på akserne nedenfor.",
     "requirementOf": "{{value}} af 1",
     "requirementSource": "Fastsat af KYDON, uden studiekilde",
-    "noneRanked": "Ingen akse i din disciplin er placeret, derfor er der ingen rækkefølge.",
-    "whyOnly": "Den eneste placerede akse i din disciplin. Der er ingen rækkefølge endnu."
+    "noneRanked": "Ingen akse i din disciplin er placeret, derfor er der ingen rækkefølge."
   },
   "formulaText": {
     "one_rm_kg": {
