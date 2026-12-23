@@ -19,7 +19,8 @@ function sick(): StoredData {
   a.name = 'Ada'
   a.profile = { ...a.profile, birthDate: '1998-04-02', onboardingCompletedAt: AT }
   a.health = { ...grantConsent(a.health, 'lab', AT), labs: [lab] }
-  a.trainingBlocks = [{ completions: [{ pain: true, avgHr: 150, maxHr: 180, rpe: 7 }] }] as unknown as typeof a.trainingBlocks
+  const session = { id: 's1', day: 1, weekFrom: 1, weekTo: 2, kind: 'own', title: 'Einheit', blocks: [], note: '', ruleId: null, ruleVersion: null, primaryIntent: 'AEROBIC_BASE', evidenceStrength: null, evidenceSpecificity: null, plannedDurationMin: 45, highIntensity: false, retestMetric: '', coachModified: false, coachModificationReason: null }
+  a.trainingBlocks = [{ id: 'bf', name: 'Plan', family: 'hybrid', disciplineId: null, phase: 'BUILD', startDay: '2026-12-07', weeks: 2, retestMetrics: [], templateId: null, assignmentId: null, eventDay: null, sessions: [session], completions: [{ sessionId: 's1', day: '2026-12-07', durationMin: 45, rpe: 7, diarySessionId: null, avgHr: 150, maxHr: 180, feedback: null, pain: true, planDay: null, sets: [], swaps: [] }], libraryPlanId: null, libraryVersion: null, planVersion: 1, adjustments: [], moves: [], status: 'active', createdAt: AT, updatedAt: AT }] as unknown as typeof a.trainingBlocks
   return store
 }
 

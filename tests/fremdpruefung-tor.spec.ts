@@ -128,11 +128,12 @@ test('T10 Trainermodus als B: Trainerseiten, Wochenbericht und Suche zeigen nich
     console.log(`A sieht: ${(await funde(first, TRAINERSEITEN)).join(' | ')}`)
   })
   expect(beiA, 'Gegenprobe: A hat einen Check-in').toMatch(/Check-in an 1/)
-  const beiB = await wochenbericht(page)
-  console.log(`B, Wochenbericht: ${beiB.replace(/\n+/g, ' | ')}`)
+  // Für B gibt es hier niemanden, also auch keinen Bericht.
+  await page.goto('/trainer/wochenbericht', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByRole('heading', { name: 'Noch keine Athleten' })).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByTestId('report-body')).toHaveCount(0)
   const gesehen = await funde(page, TRAINERSEITEN)
   console.log(`B sieht: ${gesehen.join(' | ')}`)
-  expect.soft(beiB, 'aus den Check-ins von A').not.toMatch(/Check-in an [1-9]/)
   // Das Suchwort selbst steht im Suchfeld, das ist kein Fund.
   expect(gesehen.filter((f) => !f.startsWith('/suche?q=QKREUZBAND'))).toEqual([])
 })
@@ -155,7 +156,8 @@ test('T3 Athletendatei im Trainermodus: B bekommt den Athleten von A nicht', asy
   await page.goto('/profil', { waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('foreign-store')).toBeVisible({ timeout: 20_000 })
   await expect(page.getByTestId('delete-account')).toBeVisible()
-  await expect(page.getByText('Ada')).toHaveCount(0)
+  // Als Muster, sonst zählt die Sprachauswahl mit («SvenskaDansk»).
+  await expect(page.getByText(/Ada/)).toHaveCount(0)
   const ausgeben = page.getByRole('button', { name: 'Athlet ausgeben' })
   if (!(await ausgeben.count())) return
   const datei = page.waitForEvent('download')
