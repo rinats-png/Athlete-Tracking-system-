@@ -9,7 +9,7 @@ import { customSession, type FreePick } from '../src/domain/freeSession'
 import { exportPlan, importPlan, planFileLosses } from '../src/domain/planFile'
 import { saveAsTemplate } from '../src/domain/planLibrary'
 import { addDays, addExercise, addOwnSession, createOwnBlock, mondayOf, moveOccurrence, occurrences, overrideSession, setRotation, weekChecks } from '../src/domain/trainingBlock'
-import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE } from './helpers'
 
 /**
  * Regressionsfälle zu `docs/sprint/AUDIT-TRAINING.md`, T1–T11: erfasste
@@ -248,6 +248,16 @@ test.describe('T6: Export, Vorlage und Zuweisung verfälschen nichts', () => {
     await clear()
     await page.goto('/plan/eigen', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('plan-import-input').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from(file) })
+    if (PLAN_LIVE) {
+      // Ungeprüfter Bibliotheksplan: im Betrieb weder aus der Datei noch aus der Vorlage (Regel 11).
+      await expect(page.getByTestId('plan-import-error')).toContainText('noch nicht geprüfte')
+      expect(await stored()).toHaveLength(0)
+      await page.goto('/plan/vorlagen', { waitUntil: 'domcontentloaded' })
+      await page.locator('[data-testid^="my-template-use-"]').click()
+      await expect(page.getByTestId('my-templates').getByRole('alert')).toContainText('noch nicht geprüfte')
+      expect(await stored()).toHaveLength(0)
+      return
+    }
     await expect(page.getByTestId('plan-import-report')).toContainText(`${block.sessions.length} aus der Bibliothek`)
     let [back] = await stored()
     expect(back).toMatchObject({ libraryPlanId: p.plan_id, libraryVersion: p.version })

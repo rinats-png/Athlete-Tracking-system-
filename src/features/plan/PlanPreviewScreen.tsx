@@ -51,6 +51,8 @@ export function PlanPreviewScreen() {
   const profile = data.profile
   const family = familyOfDiscipline(profile.disciplineId)
   const [params] = useSearchParams()
+  // Die vorgeschlagene Phase (`?phase=`) geht auf dem Umweg über das Bewertungstor nicht verloren.
+  const query = params.size ? `?${params}` : ''
   const wanted = params.get('phase')
   const [phase, setPhase] = useState<Phase>(PHASES.includes(wanted as Phase) ? (wanted as Phase) : 'BUILD')
   const [available, setAvailable] = useState<number[]>([1, 2, 3, 4, 6])
@@ -84,7 +86,7 @@ export function PlanPreviewScreen() {
   if (mode === 'off' && trainingPlanMode() !== 'off') return <Navigate to="/plan/waehlen" replace />
   if (mode === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
   // Ausserhalb der Entwicklervorschau bleibt ein gesperrtes Tor auch über die Adresse gesperrt.
-  if (mode !== 'preview' && family && !gate.open) return <Navigate to="/plan/pruefung" replace />
+  if (mode !== 'preview' && family && !gate.open) return <Navigate to={`/plan/pruefung${query}`} replace />
   const discipline = disciplineById(profile.disciplineId)
   if (!family || !plan) return <EmptyState title={t('plan.title')} body={discipline ? t('plan.unsupported') : t('plan.noDiscipline')} />
 
