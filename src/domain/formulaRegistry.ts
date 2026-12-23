@@ -178,7 +178,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'provisional',
     formula: 'Durchschnittspuls des stärksten Laufs (höchster VDOT) zwischen 9,5 und 21,5 km; unter 15 km mal 0,98; Zonen bei 85/90/95/100 % davon',
     reference: null,
-    note: 'Ein Schätzwert aus einem Lauf, kein Laktatschwellentest. Zonen sind Anteile dieses Werts, keine individuelle Messung.',
+    note: 'Ein Schätzwert aus einem Lauf, kein Laktatschwellentest. Zonen sind Anteile dieses Werts, keine individuelle Messung. Nur Läufe der letzten 365 Tage (eigene Grenze).',
   },
   {
     metricKey: 'run_pace_same_hr',

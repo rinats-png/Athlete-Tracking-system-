@@ -84,14 +84,15 @@ export interface DailyFuelNeed {
  * Gewicht oder ohne einen einzigen Tagebucheintrag in sieben Tagen — ohne
  * Eintrag ist die Belastung unbekannt, nicht null.
  */
-export function dailyFuelNeed(diary: StoredDiaryEntry[], today: string, weightKg: number | null, minor = false): DailyFuelNeed | null {
+export function dailyFuelNeed(diary: StoredDiaryEntry[], today: string, weightKg: number | null, minor = false, openDay: string = today): DailyFuelNeed | null {
   if (weightKg == null || weightKg <= 0) return null
   const byDay = new Map(diary.map((e) => [e.day, e]))
   let minutes = 0
   let days = 0
   for (let i = 0; i < 7; i++) {
     const e = byDay.get(shift(today, -i))
-    if (!e) continue
+    // Der laufende Tag ohne Einheit ist noch kein Ruhetag.
+    if (!e || (i === 0 && today === openDay && e.sessions.length === 0)) continue
     days++
     minutes += e.sessions.reduce((a, s) => a + s.durationMin, 0)
   }

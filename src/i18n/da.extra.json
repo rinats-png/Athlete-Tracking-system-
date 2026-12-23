@@ -2717,6 +2717,7 @@
         "fitness": "Kondition",
         "fatigue": "Træthed",
         "ramp": "Ændring 7 dage",
+        "asOf": "Status: seneste pas {{date}}. Der regnes ikke videre derefter.",
         "note": "Form = kondition minus træthed (Banister, 42 og 7 dage). Belastning er varighed gange pulsandel i anden.",
         "estimated": "For {{n}} pas uden puls er belastningen anslået."
       },

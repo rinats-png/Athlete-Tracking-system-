@@ -75,7 +75,7 @@ function FuelNeedPanel({ day, weightKg, totals }: { day: string; weightKg: numbe
   const { data, diary } = useAppData()
   // Ohne Geburtsdatum die vorsichtige Fassung (domain/minor.ts).
   const minor = !isKnownAdult(data.profile.birthDate, localDay())
-  const need = useMemo(() => dailyFuelNeed(diary, day, weightKg, minor), [diary, day, weightKg, minor])
+  const need = useMemo(() => dailyFuelNeed(diary, day, weightKg, minor, localDay()), [diary, day, weightKg, minor])
 
   return (
     <Panel className="mb-4" data-testid="fuel-need">

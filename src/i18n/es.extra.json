@@ -2717,6 +2717,7 @@
         "fitness": "Fitness",
         "fatigue": "Fatiga",
         "ramp": "Cambio 7 días",
+        "asOf": "Situación en tu última sesión, {{date}}. No se calcula más allá.",
         "note": "Forma = fitness menos fatiga (Banister, 42 y 7 días). La carga es la duración por la fracción de frecuencia cardiaca al cuadrado.",
         "estimated": "En {{n}} sesiones sin frecuencia cardiaca la carga es una estimación."
       },

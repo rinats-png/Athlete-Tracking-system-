@@ -2717,6 +2717,7 @@
         "fitness": "Fitheid",
         "fatigue": "Vermoeidheid",
         "ramp": "Verschil 7 dagen",
+        "asOf": "Stand bij je laatste training op {{date}}. Daarna wordt niet verder gerekend.",
         "note": "Vorm = fitheid min vermoeidheid (Banister, 42 en 7 dagen). Belasting is duur maal hartslagfractie in het kwadraat.",
         "estimated": "Bij {{n}} sessies zonder hartslag is de belasting geschat."
       },

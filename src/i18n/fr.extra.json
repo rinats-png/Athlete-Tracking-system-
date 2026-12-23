@@ -2717,6 +2717,7 @@
         "fitness": "Fitness",
         "fatigue": "Fatigue",
         "ramp": "Variation 7 jours",
+        "asOf": "État à ta dernière séance, le {{date}}. Rien n’est calculé au-delà.",
         "note": "Forme = fitness moins fatigue (Banister, 42 et 7 jours). La charge est la durée multipliée par la fraction de fréquence cardiaque au carré.",
         "estimated": "Pour {{n}} séances sans fréquence cardiaque, la charge est estimée."
       },

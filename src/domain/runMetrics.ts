@@ -187,10 +187,12 @@ export interface Threshold {
 }
 
 /** Schwellenpuls: Durchschnittspuls des stärksten Laufs (höchster VDOT) zwischen 9,5 und 21,5 km; unter 15 km mal 0,98. */
-export function thresholdHr(acts: StoredActivity[]): Threshold | null {
+export function thresholdHr(acts: StoredActivity[], now: string | null = todayOf(acts)): Threshold | null {
   let best: { a: StoredActivity; v: number } | null = null
   for (const a of acts) {
     if (!isRun(a) || a.avgHr == null || a.distanceM == null || a.distanceM < 9500 || a.distanceM > 21500) continue
+    // Festlegung der App: ältere Läufe beschreiben die heutige Schwelle nicht mehr.
+    if (now != null && diffDays(now, a.day) >= 365) continue
     const v = activityVdot(a)
     if (v != null && (best == null || v > best.v)) best = { a, v }
   }
@@ -644,6 +646,7 @@ export function shoes(acts: StoredActivity[], today: string): ShoeRow[] {
 
 export interface RunMetrics {
   today: string
+  now: string
   restHr: number
   restHrAssumed: boolean
   maxHr: number | null
@@ -671,17 +674,21 @@ export interface RunMetrics {
 
 /** `restHr` fehlt: 50 und als «angenommen» gekennzeichnet. */
 /** `riegelExponent`: Exponent der Gruppe (`riegel.ts`); fehlt er, die Näherung 1,06. */
-export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: number | null; riegelExponent?: number } = {}): RunMetrics | null {
+export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: number | null; riegelExponent?: number; now?: string } = {}): RunMetrics | null {
   const today = todayOf(acts)
   if (!today) return null
+  // `today` ist der Tag der letzten Einheit (bis dahin reichen die Daten),
+  // `now` der wirkliche Tag: Alter und Verfall zählen ab ihm.
+  const now = opts.now != null && opts.now > today ? opts.now : today
   const restHr = opts.restHr ?? 50
-  const thr = thresholdHr(acts)
+  const thr = thresholdHr(acts, now)
   const series = dailySeries(acts, { restHr, thresholdHr: thr?.hr ?? null }, today)
-  const pred = predictions(acts, today, opts.riegelExponent)
+  const pred = predictions(acts, now, opts.riegelExponent)
   const marathon = pred?.list.find((p) => p.key === 'marathon')
   const marathonPace = marathon ? marathon.vdotTime / 42.195 : null
   return {
     today,
+    now,
     restHr,
     restHrAssumed: opts.restHr == null,
     maxHr: maxHeartRate(acts),

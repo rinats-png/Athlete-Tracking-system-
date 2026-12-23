@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
+import { localDay } from '@/domain/diary'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
@@ -39,7 +40,7 @@ export function RunsDashboard({ activities }: { activities: StoredActivity[] }) 
   const { t } = useTranslation()
   const { data } = useAppData()
   const exponent = riegelExponent(riegelGroup(data.profile.sex, ageFromBirthDate(data.profile.birthDate)))
-  const m = useMemo(() => computeRunMetrics(activities, { restHr: data.profile.restingHr ?? null, riegelExponent: exponent }), [activities, data.profile.restingHr, exponent])
+  const m = useMemo(() => computeRunMetrics(activities, { restHr: data.profile.restingHr ?? null, riegelExponent: exponent, now: localDay() }), [activities, data.profile.restingHr, exponent])
   if (!m || m.totals.runs === 0) return null
   return (
     <div data-testid="runs-dashboard">
@@ -173,6 +174,7 @@ function FormPanel({ m }: { m: RunMetrics }) {
         </div>
       </div>
       <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">
+        {m.now > m.today && <span data-testid="form-as-of">{t('runs.dash.form.asOf', { date: formatDate(`${m.today}T12:00:00Z`, locale) })} </span>}
         {t('runs.dash.form.note')} {m.estimatedLoadCount > 0 && t('runs.dash.form.estimated', { n: m.estimatedLoadCount })}
       </p>
     </Panel>

@@ -2717,6 +2717,7 @@
         "fitness": "Kondisjon",
         "fatigue": "Tretthet",
         "ramp": "Endring 7 dager",
+        "asOf": "Status ved siste økt {{date}}. Det regnes ikke videre etter det.",
         "note": "Form = kondisjon minus tretthet (Banister, 42 og 7 dager). Belastning er varighet ganger pulsandel i andre.",
         "estimated": "For {{n}} økter uten puls er belastningen anslått."
       },

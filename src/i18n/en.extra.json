@@ -2717,6 +2717,7 @@
         "fitness": "Fitness",
         "fatigue": "Fatigue",
         "ramp": "7-day change",
+        "asOf": "As of your last session on {{date}}. Nothing is calculated beyond that.",
         "note": "Form = fitness minus fatigue (Banister, 42 and 7 days). Load is duration times heart-rate fraction squared.",
         "estimated": "For {{n}} sessions without heart rate the load is estimated."
       },
