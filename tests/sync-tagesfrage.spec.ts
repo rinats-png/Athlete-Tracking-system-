@@ -124,6 +124,24 @@ for (const kennung of ['hier kleiner', 'dort kleiner'] as const) {
   }
 }
 
+for (const kennung of ['hier kleiner', 'dort kleiner'] as const) {
+  for (const [wann, tue] of Object.entries({
+    'danach widerrufen': (server: KernServer) => server.consentOf(USER, false),
+    'danach widerrufen und neu eingewilligt': (server: KernServer) => (server.consentOf(USER, false), server.consentOf(USER, true)),
+  })) {
+    test(`${kennung}: ein Tag unter zwei Kennungen, ${wann}: jedes Gerät wird fertig`, async () => {
+      const { server, hier, dort } = await doppelt(kennung)
+      tue(server)
+      for (let i = 0; i < 3; i++) for (const d of [hier, dort]) await d.sync()
+      for (const d of [hier, dort]) {
+        expect(await d.sync(), 'sonst versucht er es alle 15 s von neuem, für immer').toMatchObject({ ok: true })
+        expect(eintraege(d).map(({ id, weightKg, steps }) => ({ id, weightKg, steps }))).toEqual([{ id: 'd1', ...WERTE }])
+      }
+      expect(server.series.filter((r) => r.kind === 'diary' && !r.deleted_at).map((r) => r.entry_id)).toEqual(['d1'])
+    })
+  }
+}
+
 for (const { was, liste } of [
   { was: 'ein Tag', liste: 'diary' },
   { was: 'eine Einheit', liste: 'workouts' },
