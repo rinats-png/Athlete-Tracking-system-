@@ -4,7 +4,7 @@ import { clockPrefill, clockRoundsDone } from '../src/domain/clockResult'
 import { totalReps } from '../src/domain/workoutResult'
 import { CLOCK_FORMATS } from '../src/data/clockFormats'
 import { countAction, EMPTY_FIGHT, fightNote, parseFight, sideInRound } from '../src/domain/fightLog'
-import { openDemo } from './helpers'
+import { openDemo, querBlickDannHochkant } from './helpers'
 
 /**
  * Trainingsformate der Rundenuhr: K-034 bis K-036, K-038 bis K-040 des
@@ -171,6 +171,8 @@ test.describe('Oberfläche', () => {
     await expect(page.getByTestId('clock-total')).toContainText('20:10')
     await page.getByTestId('clock-start').click()
     await expect(page.getByTestId('clock-run')).toBeVisible()
+    await querBlickDannHochkant(page, ['clock-pause'])
+    await expect(page.getByTestId('clock-run')).toBeVisible()
     await away(page, 275)
     await expect(page.getByTestId('clock-phase')).toContainText('3')
     await page.getByTestId('clock-pause').click()
@@ -189,6 +191,8 @@ test.describe('Oberfläche', () => {
       await page.getByTestId('clock-more').click()
       await page.getByTestId('clock-preset-for_time').click()
       await page.getByTestId('clock-start').click()
+      await expect(page.getByTestId('clock-run')).toBeVisible()
+      await querBlickDannHochkant(page, ['clock-pause'])
       await away(page, 40)
       for (let i = 0; i < done; i++) await page.getByTestId('clock-tap').click()
       if (done < 3) { await page.getByTestId('clock-pause').click(); await page.getByTestId('clock-finish').click() }
@@ -202,6 +206,8 @@ test.describe('Oberfläche', () => {
   test('Vorzeitig weiter: Runde nicht gezählt, Dauer nicht aufgebläht', async ({ page }) => {
     await page.getByTestId('clock-preset-boxing').click()
     await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await querBlickDannHochkant(page, ['clock-pause'])
     await page.getByTestId('clock-skip').click() // Vorlauf
     await expect(page.getByTestId('clock-run')).toHaveAttribute('data-phase', 'work')
     await page.getByTestId('clock-skip').click() // Runde 1 nach Sekunden beendet
@@ -218,6 +224,8 @@ test.describe('Oberfläche', () => {
     await expect(page.getByTestId('clock-start')).toBeDisabled()
     await page.getByTestId('clock-sides-each').click()
     await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await querBlickDannHochkant(page, ['clock-pause'])
     await page.getByTestId('clock-skip').click()
     for (let i = 0; i < 3; i++) await page.getByTestId('clock-tap').click()
     await expect(page.getByTestId('clock-now')).toContainText('8')
@@ -234,6 +242,8 @@ test.describe('Oberfläche', () => {
   test('EMOM: Haken je Minute, offene Minute steht im Abschluss', async ({ page }) => {
     await page.getByTestId('clock-preset-emom').click()
     await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await querBlickDannHochkant(page, ['clock-pause'])
     await page.getByTestId('clock-skip').click()
     await page.getByTestId('clock-confirm').click()
     await expect(page.getByTestId('clock-confirm')).toBeDisabled()
@@ -255,6 +265,8 @@ test.describe('Oberfläche', () => {
     await page.getByTestId('clock-mass').fill('40')
     await page.getByTestId('clock-count-actions').check()
     await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await querBlickDannHochkant(page, ['clock-pause'])
     await page.getByTestId('clock-skip').click()
     await expect(page.getByTestId('clock-side')).toContainText('links')
     for (let i = 0; i < 3; i++) await page.getByTestId('clock-action').click()
@@ -277,6 +289,8 @@ test.describe('Oberfläche', () => {
     await page.getByTestId('clock-preset-ladder').click()
     await page.getByTestId('clock-sides-total').click()
     await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await querBlickDannHochkant(page, ['clock-pause'])
     await page.getByTestId('clock-skip').click()
     await page.getByTestId('clock-tap').click()
     expect(await fits()).toBe(true)
