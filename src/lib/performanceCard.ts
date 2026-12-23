@@ -37,15 +37,18 @@ export interface CardChange {
   up: boolean
   /** Länge des Balkens; null, wo Prozent nichts bedeuten — dann ohne Balken. */
   percent: number | null
-  proven: boolean
+  /** Null: die übliche Schwankung ist unbekannt, es gibt kein Urteil (Regel 7). */
+  proven: boolean | null
 }
 
 export interface CardContent {
   title: string
   /** Kleine Zeile unter dem Titel — meist das Jahr. */
   subtitle: string
-  score: number | null
+  /** Wie viele Achsen gemessen sind. Kein Gesamtwert: Achsen stehen einzeln. */
   coverage: string
+  /** Namen der gemessenen Achsen: stehen statt des Netzes, solange keine Achse eingestuft ist. */
+  measured?: string[]
   axes: CardAxis[]
   changes: CardChange[]
   /** Ein Satz, der das Jahr zusammenfasst. */
@@ -53,7 +56,7 @@ export interface CardContent {
   footer: string
   caveat: string
   /** Beschriftungen der beiden Spalten unter den Veränderungen. */
-  labels: { proven: string; withinNoise: string; profile: string; changes: string }
+  labels: { proven: string; withinNoise: string; open: string; profile: string; changes: string }
   /** Sprache der Zahlen (Vorzeichen, Dezimalzeichen); ohne Angabe Deutsch. */
   locale?: AppLocale
 }
@@ -113,28 +116,26 @@ export function drawPerformanceCard(canvas: HTMLCanvasElement, content: CardCont
   ctx.font = `700 64px ${DISPLAY}`
   ctx.fillText(fit(ctx, content.title, w - 2 * m), m, m + 96)
 
-  // Die Zahl — und direkt daneben, aus wie vielen Achsen sie stammt.
-  const scoreTop = m + 150
-  if (content.score == null) {
-    ctx.fillStyle = MUTED
-    ctx.font = `400 24px ${BODY}`
-    wrap(ctx, content.coverage, m, scoreTop + 40, w / 2 - m, 30)
-  } else {
-    ctx.fillStyle = ACCENT
-    ctx.font = `700 168px ${MONO}`
-    ctx.fillText(String(content.score), m - 6, scoreTop + 150)
-    ctx.fillStyle = MUTED
-    ctx.font = `400 22px ${BODY}`
-    wrap(ctx, content.coverage, m, scoreTop + 190, w / 2 - m, 28)
-  }
+  // Links die Abdeckung in Worten, rechts die Achsen. Keine Gesamtzahl.
+  const profileTop = m + 150
+  ctx.fillStyle = INK
+  ctx.font = `600 38px ${DISPLAY}`
+  // Ohne eine einzige eingestufte Achse wäre das Netz leer: dann stehen die Namen da.
+  const radar = content.axes.some((a) => a.score != null)
+  wrap(ctx, content.coverage, m, profileTop + (radar ? 110 : 40), radar ? w / 2 - m : w - 2 * m, 50)
 
-  // Radar rechts vom Score.
+  // Radar rechts daneben.
   // Weit genug von der rechten Kante, dass auch eine lange Achsenbeschriftung
   // rechts davon noch in den Rahmen passt.
-  drawRadar(ctx, { cx: w - m - 250, cy: scoreTop + 120, r: 150 }, content.axes)
+  if (radar) drawRadar(ctx, { cx: w - m - 250, cy: profileTop + 120, r: 150 }, content.axes)
+  else if (content.measured?.length) {
+    ctx.fillStyle = INK_SECONDARY
+    ctx.font = `400 26px ${BODY}`
+    wrap(ctx, content.measured.join(' · '), m, profileTop + 92, w - 2 * m, 38, 3)
+  }
 
   // Trennlinie.
-  const changesTop = scoreTop + 330
+  const changesTop = profileTop + (radar ? 330 : 210)
   ctx.strokeStyle = LINE
   ctx.lineWidth = 1
   ctx.beginPath()
@@ -165,8 +166,13 @@ export function drawPerformanceCard(canvas: HTMLCanvasElement, content: CardCont
     // Nullachse in der Mitte des Balkenfeldes; Richtung über Vorzeichen UND Farbe.
     const zero = barX + barW / 2
     const len = (Math.abs(row.percent ?? 0) / maxPercent) * (barW / 2)
-    ctx.fillStyle = row.proven ? (row.up ? GOOD : CRITICAL) : GRID
+    // Gefüllt: über der Schwankung. Grau: innerhalb. Nur Umriss: noch kein Urteil möglich.
+    ctx.fillStyle = row.proven ? (row.up ? GOOD : CRITICAL) : row.proven === null ? SURFACE : GRID
     ctx.fillRect(row.up ? zero : zero - len, y - 16, len, 16)
+    if (row.proven === null && len > 0) {
+      ctx.strokeStyle = MUTED
+      ctx.strokeRect(row.up ? zero : zero - len, y - 16, len, 16)
+    }
     ctx.fillStyle = LINE
     ctx.fillRect(zero, y - 22, 1, 28)
 
@@ -180,20 +186,25 @@ export function drawPerformanceCard(canvas: HTMLCanvasElement, content: CardCont
   if (rows.length > 0) {
     ctx.fillStyle = MUTED
     ctx.font = `400 18px ${BODY}`
-    ctx.fillText(`■ ${content.labels.proven}   ▢ ${content.labels.withinNoise}`, m, y + 4)
+    // Nur was auf der Karte vorkommt, steht in der Legende.
+    const legend = [
+      ...(rows.some((r) => r.proven === true) ? [`■ ${content.labels.proven}`] : []),
+      ...(rows.some((r) => r.proven === false) ? [`▪ ${content.labels.withinNoise}`] : []),
+      ...(rows.some((r) => r.proven === null) ? [`▢ ${content.labels.open}`] : []),
+    ]
+    ctx.fillText(legend.join('   '), m, y + 4)
     y += 40
   }
 
   // Der Satz — als Fläche, Ebene 2.
   const boxTop = Math.max(y + 20, h - 400)
-  const boxH = 140
+  // Drei Zeilen: Fortschritt und Rückgang stehen beide im Satz.
+  const boxH = 168
   ctx.fillStyle = SURFACE
   ctx.strokeStyle = LINE
   roundRect(ctx, m, boxTop, w - 2 * m, boxH, 16)
   ctx.fill()
   ctx.stroke()
-  ctx.fillStyle = ACCENT
-  ctx.fillRect(m, boxTop + 16, 3, boxH - 32)
   ctx.fillStyle = INK
   ctx.font = `500 30px ${BODY}`
   wrap(ctx, content.sentence, m + 32, boxTop + 58, w - 2 * m - 64, 40, 3)

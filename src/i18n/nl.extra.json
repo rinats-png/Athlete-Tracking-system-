@@ -556,7 +556,13 @@
     }
   },
   "change": {
-    "counts": "Beoordeelde tests – beter: {{better}} van {{count}}, slechter: {{worse}} van {{count}}."
+    "counts": "Beoordeelde tests – beter: {{better}} van {{count}}, slechter: {{worse}} van {{count}}.",
+    "within": "Geen enkele beoordeelde test is meer veranderd dan de meetfout (beoordeeld: {{count}}).",
+    "unknown": "Variatie nog onbekend, dus nog geen oordeel – tests: {{count}}. Daarvoor zijn minstens vijf vergelijkbare metingen op verschillende dagen nodig.",
+    "incomparable": "Geen vergelijking mogelijk – tests: {{count}}, bijvoorbeeld omdat het de eerste meting is of de omstandigheden anders waren.",
+    "noResult": "Deze week geen meting met resultaat.",
+    "repeat": "De test op een andere dag herhalen helpt om te zien of de daling blijft: één daling kan ook toeval zijn.",
+    "declined": "{{name}}: {{amount}} {{unit}} slechter, boven de meetfout (aangetoond vanaf {{limit}} {{unit}})."
   },
   "coachDash": {
     "intro": "Eén rij per atleet, gesorteerd op wie aandacht nodig heeft. De lijst moet het werk bepalen, niet het alfabet.",
@@ -613,7 +619,7 @@
       "gains": "aangetoonde winsten",
       "drops": "aangetoonde dalingen",
       "withinNoise": "binnen variatie",
-      "unknown": "variatie onbekend",
+      "unknown": "nog onbekend",
       "medianGain": "mediaan van de winsten",
       "perAthlete": "Per atleet",
       "perTest": "Per test",
@@ -621,7 +627,8 @@
       "bestGain": "Grootste aangetoonde winst",
       "print": "Bewijs afdrukken",
       "caveat": "Aangetoond betekent hier: groter dan de gebruikelijke variatie van de atleet in deze test, geschat uit minstens vier metingen ervoor. Dat iets veranderde terwijl iemand werd getraind, is een observatie — geen oorzaak. De dalingen staan er om dezelfde reden als de winsten.",
-      "empty": "Zonder twee metingen van dezelfde test binnen twaalf maanden valt er niets aan te tonen."
+      "empty": "Zonder twee metingen van dezelfde test binnen twaalf maanden valt er niets aan te tonen.",
+      "unknownNote": "‘Nog onbekend’ betekent dat er nog geen oordeel is, omdat er te weinig vergelijkbare metingen zijn of de omstandigheden anders waren. De vier kolommen vormen samen het aantal vergelijkingen."
     },
     "signals": {
       "availability": "Beschikbaarheid",
@@ -3171,8 +3178,7 @@
     "win": {
       "title": "Grootste bewezen vooruitgang",
       "beyond": "boven de meetruis (grens {{limit}})",
-      "note": "Vergeleken met je metingen ervoor in dezelfde test.",
-      "none": "Deze week geen verandering boven de meetruis."
+      "note": "Vergeleken met je metingen ervoor in dezelfde test."
     },
     "due": {
       "title": "Te bekijken",
@@ -3190,6 +3196,12 @@
       "results": "{{count}} nieuwe metingen",
       "ring": "Check-ins",
       "due": "Gepland"
+    },
+    "drop": {
+      "title": "Grootste aangetoonde daling"
+    },
+    "change": {
+      "title": "Verandering van de week"
     }
   },
   "kiosk": {
@@ -3284,9 +3296,8 @@
       "text": "Betrouwbaarheid van je metingen: {{level}}."
     },
     "finding": {
-      "title": "De ene bevinding",
-      "text": "{{name}}: {{amount}} {{unit}} beter, boven de meetfout (aangetoond vanaf {{limit}} {{unit}}).",
-      "none": "Deze week is er geen verandering boven de meetfout."
+      "title": "Bevinding van de week",
+      "text": "{{name}}: {{amount}} {{unit}} beter, boven de meetfout (aangetoond vanaf {{limit}} {{unit}})."
     },
     "load": {
       "title": "Belasting",
@@ -7145,7 +7156,8 @@
     "noneRated": "Nog geen enkele as heeft een referentie, daarom is er geen radardiagram.",
     "noneRatedPersonal": "Nog geen enkele as is twee keer gemeten, daarom is er geen radardiagram.",
     "measuredUnrated": "Gemeten, maar zonder referentie: {{count}}",
-    "measuredOnce": "Pas één keer gemeten: {{count}}"
+    "measuredOnce": "Pas één keer gemeten: {{count}}",
+    "measured": "{{count}} van {{total}} assen gemeten"
   },
   "flags": {
     "personal_best": "Nieuw persoonlijk record",

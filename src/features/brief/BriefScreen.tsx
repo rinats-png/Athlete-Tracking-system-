@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
+import { situationText } from '@/features/shared/situationText'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { mondayBrief } from '@/domain/mondayBrief'
@@ -31,7 +32,7 @@ export function BriefScreen() {
   const num = (v: unknown, digits = 1) => formatNumber(Number(v), locale, digits)
 
   const form = f('form')!
-  const finding = f('finding')
+  const findings = brief.facts.map((x) => situationText(x, t, locale)).filter((x): x is string => !!x)
   const load = f('load') ?? f('loadNoBaseline')!
   const next = f('nextOverdue') ?? f('nextMissing') ?? f('nextNone')!
   const checkins = f('checkins')!
@@ -48,11 +49,11 @@ export function BriefScreen() {
         </Panel>
         <Panel data-testid="brief-finding">
           <PanelHeader title={t('brief.finding.title')} />
-          <p className="px-4 pb-4 text-[14px]">
-            {finding
-              ? t('brief.finding.text', { name: name(finding.params.slug), amount: num(finding.params.amount), limit: num(finding.params.limit), unit: finding.params.unit })
-              : t('brief.finding.none')}
-          </p>
+          <div className="space-y-2 px-4 pb-4 text-[14px]">
+            {findings.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+          </div>
         </Panel>
         <Panel data-testid="brief-load">
           <PanelHeader title={t('brief.load.title')} />

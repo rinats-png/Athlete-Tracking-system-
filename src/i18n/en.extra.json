@@ -556,7 +556,13 @@
     }
   },
   "change": {
-    "counts": "Tests judged – better: {{better}} of {{count}}, worse: {{worse}} of {{count}}."
+    "counts": "Tests judged – better: {{better}} of {{count}}, worse: {{worse}} of {{count}}.",
+    "within": "No judged test changed beyond the measurement error (judged: {{count}}).",
+    "unknown": "Variation still unknown, so no verdict yet – tests: {{count}}. That takes at least five comparable measurements on different days.",
+    "incomparable": "No comparison possible – tests: {{count}}, for example because it is the first measurement or the conditions were different.",
+    "noResult": "No measurement with a result this week.",
+    "repeat": "Repeating the test on another day helps to clarify whether it lasts: a single drop can also be chance.",
+    "declined": "{{name}}: {{amount}} {{unit}} worse, beyond measurement error (proven from {{limit}} {{unit}})."
   },
   "coachDash": {
     "intro": "One row per athlete, sorted by who needs attention. The list should set the work, not the alphabet.",
@@ -613,7 +619,7 @@
       "gains": "proven gains",
       "drops": "proven drops",
       "withinNoise": "within variation",
-      "unknown": "variation unknown",
+      "unknown": "still unknown",
       "medianGain": "median of gains",
       "perAthlete": "Per athlete",
       "perTest": "Per test",
@@ -621,7 +627,8 @@
       "bestGain": "Largest proven gain",
       "print": "Print proof",
       "caveat": "Proven here means: larger than the athlete's usual variation in this test, estimated from at least four measurements before. That something changed while someone was coached is an observation — not a cause. The drops are listed for the same reason as the gains.",
-      "empty": "Without two measurements of the same test within twelve months there is nothing to prove."
+      "empty": "Without two measurements of the same test within twelve months there is nothing to prove.",
+      "unknownNote": "“Still unknown” means there is no verdict yet, because there are too few comparable measurements or the conditions were different. The four columns add up to the number of comparisons."
     },
     "signals": {
       "availability": "Availability",
@@ -3171,8 +3178,7 @@
     "win": {
       "title": "Biggest proven progress",
       "beyond": "above measurement noise (limit {{limit}})",
-      "note": "Compared with your measurements before in the same test.",
-      "none": "No change above measurement noise this week."
+      "note": "Compared with your measurements before in the same test."
     },
     "due": {
       "title": "To review",
@@ -3190,6 +3196,12 @@
       "results": "{{count}} new measurements",
       "ring": "Check-ins",
       "due": "Due"
+    },
+    "drop": {
+      "title": "Biggest proven drop"
+    },
+    "change": {
+      "title": "Change this week"
     }
   },
   "kiosk": {
@@ -3284,9 +3296,8 @@
       "text": "Data confidence of your measurements: {{level}}."
     },
     "finding": {
-      "title": "The one finding",
-      "text": "{{name}}: {{amount}} {{unit}} better, beyond measurement error (proven from {{limit}} {{unit}}).",
-      "none": "This week there is no change beyond the measurement error."
+      "title": "Finding of the week",
+      "text": "{{name}}: {{amount}} {{unit}} better, beyond measurement error (proven from {{limit}} {{unit}})."
     },
     "load": {
       "title": "Load",
@@ -7145,7 +7156,8 @@
     "noneRated": "No axis has a reference yet, so there is no radar chart.",
     "noneRatedPersonal": "No axis has been measured twice yet, so there is no radar chart.",
     "measuredUnrated": "Measured but without a reference: {{count}}",
-    "measuredOnce": "Measured only once so far: {{count}}"
+    "measuredOnce": "Measured only once so far: {{count}}",
+    "measured": "{{count}} of {{total}} axes measured"
   },
   "flags": {
     "personal_best": "New personal best",

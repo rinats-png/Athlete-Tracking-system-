@@ -140,9 +140,9 @@ test.describe('Wirksamkeitsnachweis mit Kader (C08)', () => {
       await expect(r.getByRole('cell').nth(0), a.name).toHaveText(String(a.testsCompared))
       await expect(r.getByRole('cell').nth(1), a.name).toHaveText(String(a.gains))
     }
-    // Je Test: Griffkraft trägt alle drei Urteile.
+    // Je Test: Griffkraft trägt alle drei Urteile und einen noch offenen Vergleich; die Zeile geht auf.
     const grip = page.getByRole('row').filter({ has: page.getByRole('rowheader', { name: 'Griffkraft', exact: true }) })
-    await expect(grip.getByRole('cell')).toHaveText(['4', '1', '1', '1'])
+    await expect(grip.getByRole('cell')).toHaveText(['4', '1', '1', '1', '1'])
 
     // Die Einschränkung steht dabei: Beobachtung, keine Ursache.
     await expect(page.getByText(/keine Ursache/)).toBeVisible()

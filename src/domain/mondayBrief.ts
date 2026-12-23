@@ -1,6 +1,7 @@
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { changeNumbers, type Fact } from '@/domain/askKydon'
 import { dataConfidence, athleteToday } from '@/domain/performanceView'
+import { situationFacts } from '@/domain/changeSituation'
 import { weekReview } from '@/domain/weekReview'
 import { daysTo, hasTarget, weeksAgainstTarget } from '@/domain/weeklyPlan'
 import type { ReminderSettings } from '@/domain/reminders'
@@ -8,7 +9,7 @@ import type { StoredAthlete } from '@/lib/store/localStore'
 
 /**
  * Der Montagsbrief (Produktdoktrin §19, §31): eine Seite aus festen Fakten —
- * Datenlage, der eine Befund, Belastung der Woche, nächster Schritt.
+ * Datenlage, Befund, Belastung der Woche, nächster Schritt.
  *
  * «Nächster Schritt» heißt hier: welche MESSUNG als Nächstes sinnvoll ist
  * (überfällig, sonst fehlend). Kein Trainingsrat. Der Brief besteht aus
@@ -37,9 +38,10 @@ export function mondayBrief(input: BriefInput, asOf: Date = new Date()): MondayB
 
   if (review.win) {
     facts.push(fact('finding', { slug: review.win.slug, ...changeNumbers(review.win.slug, review.win.report) }))
-  } else {
-    facts.push(fact('noFinding', { results: review.results }))
   }
+  // Ein belegter Rückgang wird genannt, und Offenes heisst offen: nie «keine Veränderung» (Regel 7).
+  if (review.drop) facts.push(fact('declined', { slug: review.drop.slug, ...changeNumbers(review.drop.slug, review.drop.report) }))
+  facts.push(...situationFacts(review.situations))
 
   facts.push(
     review.load.previousWeeklyMean != null

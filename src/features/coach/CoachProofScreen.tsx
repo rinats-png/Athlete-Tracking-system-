@@ -59,12 +59,14 @@ export function CoachProofScreen() {
         <EmptyState title={t('coachDash.proof.title')} body={t('coachDash.proof.empty')} />
       ) : (
         <>
-          <div className="mb-4 grid gap-px bg-line sm:grid-cols-3 lg:grid-cols-6" data-testid="proof-stats">
+          <div className="mb-4 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4" data-testid="proof-stats">
             <Stat label={t('coachDash.proof.measured')} value={String(proof.athletesMeasured)} />
             <Stat label={t('coachDash.proof.withGain')} value={String(proof.athletesWithGain)} tone="good" />
+            <Stat label={t('coachDash.proof.compared')} value={String(proof.totalCompared)} />
             <Stat label={t('coachDash.proof.gains')} value={`${proof.totalGains} / ${judged}`} tone="good" />
             <Stat label={t('coachDash.proof.drops')} value={`${proof.totalDrops} / ${judged}`} tone={proof.totalDrops > 0 ? 'warn' : 'neutral'} />
             <Stat label={t('coachDash.proof.withinNoise')} value={`${proof.totalWithinNoise} / ${judged}`} />
+            <Stat label={t('coachDash.proof.unknown')} value={String(proof.totalUnknown)} />
             <Stat
               label={t('coachDash.proof.medianGain')}
               value={proof.medianGainPercent == null ? '—' : `+${formatNumber(proof.medianGainPercent, locale, 1)} %`}
@@ -75,7 +77,7 @@ export function CoachProofScreen() {
             <Panel>
               <PanelHeader title={t('coachDash.proof.perAthlete')} />
               <ScrollRegion label={t('coachDash.proof.perAthlete')}>
-                <table className="w-full min-w-[680px] text-[13px]">
+                <table className="w-full min-w-[760px] text-[13px]">
                   <thead>
                     <tr className="border-b border-line text-left text-ink-muted">
                       <th scope="col" className="px-3 py-2 font-medium">{t('coachDash.name')}</th>
@@ -83,6 +85,7 @@ export function CoachProofScreen() {
                       <th scope="col" className="px-2 py-2 text-right font-medium">{t('coachDash.proof.gains')}</th>
                       <th scope="col" className="px-2 py-2 text-right font-medium">{t('coachDash.proof.drops')}</th>
                       <th scope="col" className="px-2 py-2 text-right font-medium">{t('coachDash.proof.withinNoise')}</th>
+                      <th scope="col" className="px-2 py-2 text-right font-medium">{t('coachDash.proof.unknown')}</th>
                       <th scope="col" className="px-3 py-2 font-medium">{t('coachDash.proof.bestGain')}</th>
                     </tr>
                   </thead>
@@ -94,6 +97,7 @@ export function CoachProofScreen() {
                         <td className="readout px-2 py-2 text-right tabular-nums text-good">{a.gains}</td>
                         <td className={cn('readout px-2 py-2 text-right tabular-nums', a.drops > 0 && 'text-critical')}>{a.drops}</td>
                         <td className="readout px-2 py-2 text-right tabular-nums text-ink-secondary">{a.withinNoise}</td>
+                        <td className="readout px-2 py-2 text-right tabular-nums text-ink-secondary">{a.unknown}</td>
                         <td className="px-3 py-2 text-[12px] text-ink-secondary">
                           {a.bestGain
                             ? `${pick(getTest(a.bestGain.testSlug)?.shortName, locale) ?? a.bestGain.testSlug} ${formatChange(a.bestGain.testSlug, a.bestGain, locale)}`
@@ -109,7 +113,7 @@ export function CoachProofScreen() {
             <Panel>
               <PanelHeader title={t('coachDash.proof.perTest')} />
               <ScrollRegion label={t('coachDash.proof.perTest')}>
-                <table className="w-full min-w-[440px] text-[13px]">
+                <table className="w-full min-w-[520px] text-[13px]">
                   <thead>
                     <tr className="border-b border-line text-left text-ink-muted">
                       <th scope="col" className="px-3 py-2 font-medium">{t('tests.title')}</th>
@@ -117,16 +121,18 @@ export function CoachProofScreen() {
                       <th scope="col" className="px-2 py-2 text-right font-medium">{t('coachDash.proof.gains')}</th>
                       <th scope="col" className="px-2 py-2 text-right font-medium">{t('coachDash.proof.drops')}</th>
                       <th scope="col" className="px-2 py-2 text-right font-medium">{t('coachDash.proof.withinNoise')}</th>
+                      <th scope="col" className="px-2 py-2 text-right font-medium">{t('coachDash.proof.unknown')}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {proof.tests.map((row) => (
-                      <tr key={row.testSlug} className="border-b border-line last:border-b-0">
+                      <tr key={row.testSlug} className="border-b border-line last:border-b-0" data-testid="proof-test-row">
                         <th scope="row" className="px-3 py-2 text-left font-normal">{pick(getTest(row.testSlug)?.shortName, locale) ?? row.testSlug}</th>
                         <td className="readout px-2 py-2 text-right tabular-nums">{row.compared}</td>
                         <td className="readout px-2 py-2 text-right tabular-nums text-good">{row.gains}</td>
                         <td className={cn('readout px-2 py-2 text-right tabular-nums', row.drops > 0 && 'text-critical')}>{row.drops}</td>
                         <td className="readout px-2 py-2 text-right tabular-nums text-ink-secondary">{row.withinNoise}</td>
+                        <td className="readout px-2 py-2 text-right tabular-nums text-ink-secondary">{row.unknown}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -138,7 +144,7 @@ export function CoachProofScreen() {
       )}
 
       <p className="mt-4 max-w-[70ch] text-[12px] leading-relaxed text-ink-muted">
-        {t('coachDash.proof.caveat')}
+        {t('coachDash.proof.caveat')} {t('coachDash.proof.unknownNote')}
       </p>
     </>
   )
