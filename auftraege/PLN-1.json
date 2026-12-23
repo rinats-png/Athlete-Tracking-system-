@@ -6,7 +6,7 @@
   "src/features/training/"
  ],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "fertig",
  "id": "PLN-1",
  "titel": "Zwei Trainingspläne zurückhalten, Warnhinweis Nr. 18",
  "wer": "Methoden",
@@ -16,9 +16,9 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:55Z",
  "seit": "2026-12-23T16:55Z",
- "aktiv": "2026-12-23T17:16Z",
+ "aktiv": "2026-12-23T17:57Z",
  "verdichtungen": 29,
- "ergebnis": "Beides gebaut und gepusht: Pläne 86e56c8f, Nr. 18 fe84f5e9 (Zweig cloud/b-hinweis-60-60, 0 rot). Prüfer-Vorschlag: Bewertung A. Geschrieben wurden src/domain/withheldPlans.ts, library.ts, planFile.ts, coachRecommend.ts, src/features/library und src/features/plan, nicht planAdvice.ts. Lauf mit 43 Dateien in vier Bauarten noch offen.",
+ "ergebnis": "Fertig zur unabhängigen Prüfung. 43 Dateien, vier Bauarten: Auslieferung 650, Vorschau 652, Plan aus 567, Plan an 622 bestanden. Rot: Plandatei-Fall wegen der Sperre (107cd17b angepasst, in Auslieferung grün, in Vorschau nicht erneut gelaufen); playerTools:147 (Auslieferung) und protein-alter x3 (Plan aus/an) auch auf basis-12 rot; fünf bekannte bei Plan an. Einmal, Plan an: Uhrseite zeigte bis zur Zeitgrenze (10 min) keinen Startknopf (abnahme-methodenklassen:271), allein grün, Ursache offen, evtl. Befund von Wissenschaft 1. Nr. 18: fe84f5e9.",
  "gleich": 0,
- "commit": "86e56c8f"
+ "commit": "107cd17b"
 }
