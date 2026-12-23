@@ -1212,6 +1212,20 @@ Der Zufallslauf des Projekts findet es mit Startwert 23; seine Vorgabe endet bei
 | Neue Fassung neben der ausgelieferten | V1, V2, V4, V5, V6 grün, ebenso die Abweisung alter Fassungen |
 | Prüffälle des Projekts ohne Browser | 705 grün, darin die mit `test.fail` markierten Reste |
 
-**Eingebaute Fehler:** zwölf bekannte und drei eigene, der Lauf ist noch nicht fertig. Das Ergebnis steht im nächsten Abschnitt.
+**Eingebaute Fehler** (`tests/gegenproben/`), je einzeln in `e850eea8` gesetzt. Zufallslauf mit 250 Startwerten ab 9300346 und die Prüffälle
+des Projekts ohne Browser; die Fälle der Fremdprüfung liefen nicht mit.
+
+| Fehler | Zufallslauf | feste Fälle |
+|---|---|---|
+| B, C, D, E, K, L | bemerkt | bemerkt |
+| G, H, I | nein | bemerkt |
+| **A, F, J** | **nein** | **nein** |
+| drei eigene | einer bemerkt | die anderen zwei bemerkt |
+
+Drei der zwölf fallen niemandem auf. Das sind Lücken der Prüffälle, kein Nachweis eines Fehlers der App:
+
+- **J** wiegt am schwersten: Fällt der Schutz weg, darf ein Gerät nach dem Widerruf aus einer offenen Frage alte gesundheitsnahe Angaben wieder ins Konto schreiben.
+- **A:** Fehlt ein Eintrag hier ohne Löschmarke, würde er im Konto gelöscht statt behalten.
+- **F:** Die Behandlung halb gesendeter Läufe entfällt. Ob andere Regeln sie inzwischen abdecken, ist offen.
 
 **Nicht geprüft:** echter Server, echte Geräte, eingefrorenes zweites Fenster, geräumter Browser-Speicher.
