@@ -86,6 +86,13 @@ export function DevelopmentBlock({ results, result, chart = true, className }: {
         </div>
       )}
 
+      {/* Warum der veröffentlichte Messfehler noch kein Urteil trägt. Nur eine Auskunft, keine Aufforderung. */}
+      {a.reliable.literatureMissing.length > 0 && (
+        <p className="mt-2 text-[12px] leading-relaxed text-ink-muted" data-testid="literature-missing">
+          {t('development.literatureMissing', { list: a.reliable.literatureMissing.map((gap) => t(`development.literatureGap.${gap}`)).join(', ') })}
+        </p>
+      )}
+
       {a.best && (
         <dl className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 border-t border-line pt-3 text-[13px]">
           <dt className="text-ink-secondary">{t('development.best')}</dt>

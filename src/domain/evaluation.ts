@@ -15,7 +15,7 @@ import {
 import { gapKey } from '@/domain/meaning'
 import { shownRank } from '@/domain/rankDisplay'
 import type { MaxAgeSettings } from '@/domain/testMaxAge'
-import { goalProgress, type GoalProgress } from '@/domain/testGoal'
+import { goalProgress, goalVariantUnclear, type GoalProgress } from '@/domain/testGoal'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /**
@@ -188,7 +188,9 @@ export interface GoalEvaluation {
   available: true
   basisKey: string
   progress: GoalProgress
-  /** Für ein Netz über mehrere Tests; null, wenn es keinen Weg gibt: erste Messung oder Ziel schon am Anfang erfüllt. */
+  /** Der Test liegt in mehreren Messvarianten vor, das Ziel gilt je Test: «erreicht» nicht melden. */
+  variantUnclear: boolean
+  /** Für ein Netz über mehrere Tests; null, wenn es keinen Weg gibt (erste Messung, Ziel schon am Anfang erfüllt) oder die Variante offen ist. */
   net: GoalNet | null
   /**
    * Liegt der Abstand zum Ziel über der Schwankung einer Messung?
@@ -413,11 +415,12 @@ function goalOf(results: StoredResult[], result: StoredResult, goal: number | un
   if (judged.basis === 'published') limits.push('literature_error')
   // Ohne zweite Messung oder mit schon erfülltem Ziel gibt es keinen Weg, dessen Anteil man nennen könnte.
   const metAtStart = getTest(result.testSlug)?.direction === 'lower_is_better' ? progress.start <= progress.goal : progress.start >= progress.goal
-  const net: GoalNet | null = !earlier.length || metAtStart || progress.percent == null ? null
+  const variantUnclear = goalVariantUnclear(results, result)
+  const net: GoalNet | null = variantUnclear || !earlier.length || metAtStart || progress.percent == null ? null
     : { key: 'goal|own_path_share', percent: progress.reached ? 100 : Math.min(99, progress.percent) }
   return {
     kind: 'goal', available: true, basisKey: `goal|${result.testSlug}|${progress.goal}`,
-    progress, net, certainty, detectable: certainty === 'unknown' ? null : judged.detectable, limits,
+    progress, variantUnclear, net, certainty, detectable: certainty === 'unknown' ? null : judged.detectable, limits,
   }
 }
 

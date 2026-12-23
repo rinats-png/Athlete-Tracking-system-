@@ -1787,6 +1787,7 @@
       "retest": {
         "chip": "Tid for ny test",
         "sub": "Sist målt {{date}} · intervall {{days}} dager",
+        "subDefault": "Sist målt {{date}} · intervall {{days}} dager (KYDONs standardverdi)",
         "go": "Mål på nytt"
       },
       "state": {

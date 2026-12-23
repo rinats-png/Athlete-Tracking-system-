@@ -1787,6 +1787,7 @@
       "retest": {
         "chip": "Retest due",
         "sub": "Last measured on {{date}} · interval {{days}} days",
+        "subDefault": "Last measured on {{date}} · interval {{days}} days (KYDON default)",
         "go": "Measure again"
       },
       "state": {

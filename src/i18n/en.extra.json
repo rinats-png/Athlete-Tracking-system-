@@ -1211,7 +1211,7 @@
     "apply": "Apply",
     "noSuggestion": "A suggestion appears from three measurements on.",
     "dueOn": "due on {{date}}",
-    "default": "Default",
+    "default": "KYDON default",
     "calendar": "Download calendar file",
     "calendarHint": "One all-day event per due re-test, with an alarm three days ahead. Works in any calendar and offline — this is the reliable route.",
     "calendarEmpty": "No re-test is due yet. As soon as a test should be repeated, the file will be ready here.",
@@ -6825,7 +6825,8 @@
     "literature": {
       "burpee_tai_2022": "Value from the literature: 20 women and men competing at national level, 23 years old on average, after familiarisation.",
       "ift_cheng_2025": "Value from the literature: 20 male university football players, 19.5 years old on average (pilot study).",
-      "caution": "A small group: your limit may differ."
+      "caution": "A small group: your limit may differ.",
+      "reach_chiwaridzo_2021": "Value from the literature: 41 male school rugby players (U19), 17.5 years old on average, after familiarisation. Not reviewed by a human expert."
     },
     "noCause": "The measurement does not say why the value changed.",
     "unknown": {
@@ -6858,7 +6859,18 @@
       "no_organisation": "No requirements of an organisation are stored for this test.",
       "needs_five": "From the fifth measurement: comparison with the mean of the four before it."
     },
-    "otherNote": "This shows where you stand compared with this group. It says nothing about your own development."
+    "otherNote": "This shows where you stand compared with this group. It says nothing about your own development.",
+    "literatureMissing": "A published measurement error exists for this test. It does not apply here yet because these details are missing: {{list}}. Once there are enough measurements of your own, your own variation counts.",
+    "literatureGap": {
+      "method": "measurement method",
+      "variant": "execution",
+      "attempts": "number of valid attempts, best one counts",
+      "equipment": "device",
+      "age": "age",
+      "sex": "sex",
+      "level": "performance level",
+      "discipline": "sport"
+    }
   },
   "onboarding": {
     "stepOf": "Step {{step}} of {{total}}",
@@ -7198,7 +7210,7 @@
     "startHint": "Creates a session with these tests. Each test is started individually; progress is kept.",
     "duration": "Estimated duration: {{minutes}} min",
     "notFound": "This battery does not exist.",
-    "doneWithin": "A result from the last {{days}} days counts as measured.",
+    "doneWithin": "A result from the last {{days}} days counts as measured (KYDON default).",
     "summary": "After completion the app creates a summarised evaluation."
   },
   "calendar": {
@@ -7534,7 +7546,11 @@
         "worse": "Since your first measurement the value has worsened by more than your variation.",
         "within_noise": "The change since your first measurement is still within the variation.",
         "unknown_error": "It cannot be said yet whether the change since your first measurement is more than variation."
-      }
+      },
+      "variant": "You have measured this test in different ways. Your goal applies per test, not per way, so KYDON does not report it as reached here.",
+      "almost": "just short",
+      "other_one": "{{count}} measurement of this test recorded differently does not count here.",
+      "other_other": "{{count}} measurements of this test recorded differently do not count here."
     }
   },
   "lever": {

@@ -1787,6 +1787,7 @@
       "retest": {
         "chip": "Hertest nodig",
         "sub": "Laatst gemeten op {{date}} · interval {{days}} dagen",
+        "subDefault": "Laatst gemeten op {{date}} · interval {{days}} dagen (KYDON-standaard)",
         "go": "Opnieuw meten"
       },
       "state": {

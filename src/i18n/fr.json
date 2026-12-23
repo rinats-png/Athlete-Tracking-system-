@@ -1787,6 +1787,7 @@
       "retest": {
         "chip": "Nouveau test à faire",
         "sub": "Dernière mesure le {{date}} · intervalle de {{days}} jours",
+        "subDefault": "Dernière mesure le {{date}} · intervalle de {{days}} jours (réglage par défaut de KYDON)",
         "go": "Refaire la mesure"
       },
       "state": {

@@ -1211,7 +1211,7 @@
     "apply": "Übernehmen",
     "noSuggestion": "Ein Vorschlag entsteht ab drei Messungen.",
     "dueOn": "fällig am {{date}}",
-    "default": "Vorgabe",
+    "default": "KYDON-Vorgabe",
     "calendar": "Kalenderdatei laden",
     "calendarHint": "Ein ganztägiger Termin je fälliger Nachmessung, mit Voralarm drei Tage vorher. Funktioniert in jedem Kalender und offline — das ist der zuverlässige Weg.",
     "calendarEmpty": "Es ist noch keine Nachmessung fällig. Sobald ein Test wiederholt werden soll, steht die Datei hier bereit.",
@@ -6825,7 +6825,8 @@
     "literature": {
       "burpee_tai_2022": "Literaturwert: 20 Athletinnen und Athleten auf nationalem Niveau, im Mittel 23 Jahre alt, nach Eingewöhnung.",
       "ift_cheng_2025": "Literaturwert: 20 männliche Hochschul-Fussballer, im Mittel 19,5 Jahre alt (Pilotstudie).",
-      "caution": "Eine kleine Gruppe: Bei dir kann die Grenze anders liegen."
+      "caution": "Eine kleine Gruppe: Bei dir kann die Grenze anders liegen.",
+      "reach_chiwaridzo_2021": "Literaturwert: 41 männliche Schul-Rugbyspieler (U19), im Mittel 17,5 Jahre alt, nach Eingewöhnung. Von keiner Fachperson geprüft."
     },
     "noCause": "Warum sich der Wert verändert hat, sagt die Messung nicht.",
     "unknown": {
@@ -6858,7 +6859,18 @@
       "no_organisation": "Für diesen Test sind keine Anforderungen einer Organisation hinterlegt.",
       "needs_five": "Ab der fünften Messung: Vergleich mit dem Mittel der vier vorherigen."
     },
-    "otherNote": "Das zeigt, wo du gegenüber dieser Gruppe stehst. Über deine eigene Entwicklung sagt es nichts."
+    "otherNote": "Das zeigt, wo du gegenüber dieser Gruppe stehst. Über deine eigene Entwicklung sagt es nichts.",
+    "literatureMissing": "Für diesen Test gibt es einen veröffentlichten Messfehler. Er gilt hier noch nicht, weil diese Angaben fehlen: {{list}}. Sobald genug eigene Messungen da sind, zählt deine eigene Schwankung.",
+    "literatureGap": {
+      "method": "Messverfahren",
+      "variant": "Ausführung",
+      "attempts": "Zahl der gültigen Versuche, der beste zählt",
+      "equipment": "Gerät",
+      "age": "Alter",
+      "sex": "Geschlecht",
+      "level": "Leistungsniveau",
+      "discipline": "Sportart"
+    }
   },
   "onboarding": {
     "stepOf": "Schritt {{step}} von {{total}}",
@@ -7198,7 +7210,7 @@
     "startHint": "Legt einen Termin mit diesen Tests an. Jeder Test wird einzeln gestartet; der Zwischenstand bleibt erhalten.",
     "duration": "Geschätzte Dauer: {{minutes}} Min.",
     "notFound": "Diese Batterie gibt es nicht.",
-    "doneWithin": "Als gemessen zählt ein Ergebnis aus den letzten {{days}} Tagen.",
+    "doneWithin": "Als gemessen zählt ein Ergebnis aus den letzten {{days}} Tagen (KYDON-Vorgabe).",
     "summary": "Nach Abschluss erstellt die App eine zusammengefasste Auswertung."
   },
   "calendar": {
@@ -7534,7 +7546,11 @@
         "worse": "Seit deiner ersten Messung ist der Wert um mehr als deine Schwankung schlechter geworden.",
         "within_noise": "Die Veränderung seit deiner ersten Messung liegt noch innerhalb der Schwankung.",
         "unknown_error": "Ob die Veränderung seit deiner ersten Messung mehr als Schwankung ist, lässt sich noch nicht sagen."
-      }
+      },
+      "variant": "Du hast diesen Test auf verschiedene Arten gemessen. Dein Ziel gilt je Test, nicht je Art: Deshalb meldet KYDON hier kein «erreicht».",
+      "almost": "knapp nicht erreicht",
+      "other_one": "{{count}} anders erfasste Messung dieses Tests zählt für diesen Stand nicht.",
+      "other_other": "{{count}} anders erfasste Messungen dieses Tests zählen für diesen Stand nicht."
     }
   },
   "lever": {

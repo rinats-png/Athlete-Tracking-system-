@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
-import { goalProgress } from '../src/domain/testGoal'
+import { goalProgress, goalVariantUnclear } from '../src/domain/testGoal'
 import { retestFor, trainingFociOf } from '../src/domain/outlook'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
@@ -154,6 +154,27 @@ test.describe('Zielanzeige: behobene Fehler', () => {
     await expect(page.getByText(/noch 5(,0)?\s?s/)).toBeVisible()
   })
 
+  test('Ziel aus einer anderen Messvariante wird nicht als erreicht gemeldet', async ({ page }) => {
+    // Schwere Last zuerst verfehlt das Ziel, dann erfüllt; dazu eine Messung mit leichter Last.
+    const results = [mk('farmers_carry', 30, 0, { loadKg: 24, distanceM: 20 }), mk('farmers_carry', 80, 1, { loadKg: 40, distanceM: 20 }), mk('farmers_carry', 55, 2, { loadKg: 40, distanceM: 20 })]
+    await zeige(page, results, { farmers_carry: 60 }, 'farmers_carry-2')
+    await expect(page.getByTestId('goal-variant')).toBeVisible()
+    await expect(page.getByTestId('goal-state')).toHaveCount(0)
+    await expect(page.getByTestId('goal-certainty')).toHaveCount(0)
+  })
+
+  test('veröffentlichter Messfehler: die fehlenden Angaben werden genannt', async ({ page }) => {
+    const results = [45, 45, 50].map((v, i) => ({
+      ...mk('vertical_jump_reach', v, i, { jumpHeightCm: v, takeOff: 1 }), attempts: [{ jumpHeightCm: v }, { jumpHeightCm: v }], attemptSelection: 'best' as const,
+      protocol: { version: null, method: 'reach_height', tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
+    }))
+    await zeige(page, results as StoredResult[], { vertical_jump_reach: 60 }, 'vertical_jump_reach-2')
+    const hinweis = page.getByTestId('literature-missing').first()
+    await expect(hinweis).toContainText('Er gilt hier noch nicht, weil diese Angaben fehlen')
+    for (const angabe of ['Gerät', 'Alter', 'Geschlecht', 'Sportart']) await expect(hinweis).toContainText(angabe)
+    await expect(hinweis).not.toContainText('Messverfahren')
+  })
+
   test('lange Zeiten stehen als Minuten und Sekunden', async ({ page }) => {
     await zeige(page, series('plank_hold', [90]), { plank_hold: 120 }, 'plank_hold-0')
     await expect(page.getByText(/2:00/)).toBeVisible()
@@ -168,4 +189,11 @@ test('ein voreingestellter Abstand heisst in jeder Sprache KYDON-Vorgabe', () =>
     for (const text of [texte.assessments.nextSuggested, texte.reminders.intervalsHint]) expect(text, sprache).toContain('KYDON')
     expect(texte.dashboard?.retestHint, sprache).toBeUndefined()
   }
+})
+
+test('verschiedene Messvarianten: die Variante des Ziels ist offen', () => {
+  const gleich = [mk('farmers_carry', 30, 0, { loadKg: 24 }), mk('farmers_carry', 28, 1, { loadKg: 24 })]
+  expect(goalVariantUnclear(gleich, gleich[1])).toBe(false)
+  const gemischt = [...gleich, mk('farmers_carry', 80, 2, { loadKg: 40 })]
+  expect(goalVariantUnclear(gemischt, gemischt[1])).toBe(true)
 })

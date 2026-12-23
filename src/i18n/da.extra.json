@@ -1211,7 +1211,7 @@
     "apply": "Anvend",
     "noSuggestion": "Et forslag vises fra tre målinger.",
     "dueOn": "forfalder den {{date}}",
-    "default": "Standard",
+    "default": "KYDONs standardværdi",
     "calendar": "Download kalenderfil",
     "calendarHint": "Én heldagsbegivenhed pr. forfalden genmåling med alarm tre dage før. Virker i enhver kalender og offline — det er den pålidelige vej.",
     "calendarEmpty": "Ingen gentest forfalder endnu. Så snart en test bør gentages, ligger filen klar her.",
@@ -6825,7 +6825,8 @@
     "literature": {
       "burpee_tai_2022": "Værdi fra litteraturen: 20 kvinder og mænd på nationalt niveau, i gennemsnit 23 år, efter tilvænning.",
       "ift_cheng_2025": "Værdi fra litteraturen: 20 mandlige universitetsfodboldspillere, i gennemsnit 19,5 år (pilotstudie).",
-      "caution": "En lille gruppe: hos dig kan grænsen være en anden."
+      "caution": "En lille gruppe: hos dig kan grænsen være en anden.",
+      "reach_chiwaridzo_2021": "Værdi fra litteraturen: 41 mandlige skolerugbyspillere (U19), i gennemsnit 17,5 år, efter tilvænning. Ikke gennemgået af en fagperson."
     },
     "noCause": "Målingen siger ikke, hvorfor værdien har ændret sig.",
     "unknown": {
@@ -6858,7 +6859,18 @@
       "no_organisation": "Der er ikke gemt krav fra en organisation for denne test.",
       "needs_five": "Fra femte måling: sammenligning med gennemsnittet af de fire forrige."
     },
-    "otherNote": "Det viser, hvor du står i forhold til gruppen. Det siger intet om din egen udvikling."
+    "otherNote": "Det viser, hvor du står i forhold til gruppen. Det siger intet om din egen udvikling.",
+    "literatureMissing": "Der findes en offentliggjort målefejl for denne test. Den gælder endnu ikke her, fordi disse oplysninger mangler: {{list}}. Når der er nok af dine egne målinger, tæller din egen variation.",
+    "literatureGap": {
+      "method": "målemetode",
+      "variant": "udførelse",
+      "attempts": "antal gyldige forsøg, det bedste tæller",
+      "equipment": "udstyr",
+      "age": "alder",
+      "sex": "køn",
+      "level": "niveau",
+      "discipline": "sportsgren"
+    }
   },
   "onboarding": {
     "stepOf": "Trin {{step}} af {{total}}",
@@ -7198,7 +7210,7 @@
     "startHint": "Opretter en session med disse tests. Hver test startes enkeltvis; fremskridt bevares.",
     "duration": "Anslået varighed: {{minutes}} min",
     "notFound": "Dette batteri findes ikke.",
-    "doneWithin": "Et resultat fra de seneste {{days}} dage regnes som målt.",
+    "doneWithin": "Et resultat fra de seneste {{days}} dage regnes som målt (KYDONs standardværdi).",
     "summary": "Efter gennemførelse opretter appen en samlet evaluering."
   },
   "calendar": {
@@ -7534,7 +7546,11 @@
         "worse": "Siden din første måling er værdien forværret med mere end din variation.",
         "within_noise": "Ændringen siden din første måling ligger stadig inden for variationen.",
         "unknown_error": "Det kan endnu ikke siges, om ændringen siden din første måling er mere end variation."
-      }
+      },
+      "variant": "Du har målt denne test på forskellige måder. Dit mål gælder pr. test, ikke pr. måde, så KYDON melder det ikke som nået her.",
+      "almost": "lige netop ikke nået",
+      "other_one": "{{count}} måling af denne test, der er registreret anderledes, tæller ikke her.",
+      "other_other": "{{count}} målinger af denne test, der er registreret anderledes, tæller ikke her."
     }
   },
   "lever": {

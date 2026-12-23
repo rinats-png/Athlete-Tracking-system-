@@ -2,6 +2,7 @@ import { comparableResults, judgeAgainst, type ChangeJudgement } from '@/domain/
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
 import { comparableByProtocol } from '@/domain/protocolRevision'
+import { procedureKeys, roundCount, sameProtocol, statedMethod } from '@/domain/protocolMatch'
 
 /**
  * Der selbst gesetzte Zielwert eines Tests.
@@ -109,6 +110,28 @@ export function goalProgress(
     side: !range || reached ? null : current < range.min ? 'below' : 'above',
     sinceStart: series.length < 2 ? null : judgeAgainst(results, latest, [first]).verdict,
   }
+}
+
+/**
+ * Liegt der Test in nachweislich verschiedenen Ausführungen vor (andere Last,
+ * Strecke, Seite, Variante, Rundenzahl oder ein anderes angegebenes
+ * Messverfahren)? Das Ziel wird je Test gespeichert, nicht je Ausführung; dann
+ * ist offen, für welche es gilt, und «erreicht» wäre unbelegt.
+ *
+ * Nur Angegebenes zählt: Fehlt eine Angabe, ist eine Messung vermerkt oder
+ * abgebrochen, ändert das am Ziel nichts.
+ */
+export function goalVariantUnclear(results: StoredResult[], result: StoredResult): boolean {
+  const all = results.filter(
+    (r) => r.testSlug === result.testSlug && r.score != null && (r.id === result.id || (!r.protocol?.abortReason?.trim() && !r.protocol?.deviation?.trim())),
+  )
+  const differ = (read: (r: StoredResult) => unknown) => new Set(all.map(read).filter((v) => v != null)).size > 1
+  return differ(statedMethod) || differ(roundCount) || procedureKeys(result.testSlug).some((key) => differ((r) => r.values[key]))
+}
+
+/** Messungen dieses Tests, die nicht wie `result` erfasst sind und deshalb für sein Ziel nicht zählen. */
+export function goalOtherCount(results: StoredResult[], result: StoredResult): number {
+  return results.filter((r) => r.testSlug === result.testSlug && r.score != null && r.id !== result.id && !sameProtocol(r, result)).length
 }
 
 /**

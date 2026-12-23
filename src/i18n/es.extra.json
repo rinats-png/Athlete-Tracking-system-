@@ -1211,7 +1211,7 @@
     "apply": "Aplicar",
     "noSuggestion": "Una sugerencia aparece a partir de tres mediciones.",
     "dueOn": "pendiente el {{date}}",
-    "default": "Predeterminado",
+    "default": "valor predeterminado de KYDON",
     "calendar": "Descargar archivo de calendario",
     "calendarHint": "Un evento de día completo por cada retest pendiente, con aviso tres días antes. Funciona en cualquier calendario y sin conexión: es la vía fiable.",
     "calendarEmpty": "Aún no hay retest pendiente. En cuanto un test deba repetirse, el archivo estará listo aquí.",
@@ -6825,7 +6825,8 @@
     "literature": {
       "burpee_tai_2022": "Valor de la literatura: 20 atletas, mujeres y hombres, de nivel nacional, 23 años de media, tras familiarizarse con el test.",
       "ift_cheng_2025": "Valor de la literatura: 20 futbolistas universitarios masculinos, 19,5 años de media (estudio piloto).",
-      "caution": "Un grupo pequeño: en tu caso el límite puede ser otro."
+      "caution": "Un grupo pequeño: en tu caso el límite puede ser otro.",
+      "reach_chiwaridzo_2021": "Valor de la literatura: 41 jugadores masculinos de rugby escolar (U19), 17,5 años de media, tras familiarizarse con el test. No revisado por ningún especialista."
     },
     "noCause": "La medición no dice por qué cambió el valor.",
     "unknown": {
@@ -6858,7 +6859,18 @@
       "no_organisation": "Para este test no hay requisitos de ninguna organización guardados.",
       "needs_five": "A partir de la quinta medición: comparación con la media de las cuatro anteriores."
     },
-    "otherNote": "Esto muestra dónde estás frente a este grupo. No dice nada sobre tu propia evolución."
+    "otherNote": "Esto muestra dónde estás frente a este grupo. No dice nada sobre tu propia evolución.",
+    "literatureMissing": "Para este test existe un error de medición publicado. Aquí todavía no se aplica porque faltan estos datos: {{list}}. En cuanto haya suficientes mediciones tuyas, cuenta tu propia variación.",
+    "literatureGap": {
+      "method": "método de medición",
+      "variant": "ejecución",
+      "attempts": "número de intentos válidos, cuenta el mejor",
+      "equipment": "aparato",
+      "age": "edad",
+      "sex": "sexo",
+      "level": "nivel",
+      "discipline": "deporte"
+    }
   },
   "onboarding": {
     "stepOf": "Paso {{step}} de {{total}}",
@@ -7198,7 +7210,7 @@
     "startHint": "Crea una sesión con estos tests. Cada test se inicia por separado; el progreso se conserva.",
     "duration": "Duración estimada: {{minutes}} min",
     "notFound": "Esta batería no existe.",
-    "doneWithin": "Un resultado de los últimos {{days}} días cuenta como medido.",
+    "doneWithin": "Un resultado de los últimos {{days}} días cuenta como medido (valor predeterminado de KYDON).",
     "summary": "Al completarla, la app crea una valoración resumida."
   },
   "calendar": {
@@ -7534,7 +7546,11 @@
         "worse": "Desde tu primera medición el valor ha empeorado más que tu variación.",
         "within_noise": "El cambio desde tu primera medición sigue dentro de la variación.",
         "unknown_error": "Todavía no se puede saber si el cambio desde tu primera medición supera la variación."
-      }
+      },
+      "variant": "Has medido este test de distintas formas. Tu objetivo vale por test, no por forma: por eso KYDON no lo da aquí por alcanzado.",
+      "almost": "por muy poco no alcanzado",
+      "other_one": "{{count}} medición de este test registrada de otra forma no cuenta aquí.",
+      "other_other": "{{count}} mediciones de este test registradas de otra forma no cuentan aquí."
     }
   },
   "lever": {
