@@ -1,4 +1,4 @@
-import { carryEpoch, dropPendingBackup, isSlot, readSlots, readSnapshot, recoverFromBackup, withSnapshots, youngest, type BackupRecord } from './backup'
+import { KEY, OWN, dropPendingBackup, isRecord, isSlot, readSlots, readSnapshot, recoverFromBackup, withSnapshots, type BackupRecord } from './backup'
 import { STORAGE_KEY, readRaw, type StoredData } from './localStore'
 import { STORAGE_PREFIX } from './migrateStorage'
 import { PARKED_KEY, accountOf, allKeys, parkedSlot } from './place'
@@ -9,7 +9,7 @@ import { ladeDemo } from '@/data/demo'
 import { keepUnsent, setAside } from './unsent'
 import { entriesIn } from '@/domain/unsent'
 import { WORKOUT_KEY } from '@/lib/activeWorkout'
-import { BASE_KEY, EPOCH_KEY, MOVED as DONE, MOVING_KEY, occupant, printOf, readOwnership, renewEpoch } from '@/lib/supabase/syncState'
+import { BASE_KEY, EPOCH_KEY, MOVED as DONE, MOVING_KEY, occupant, printOf, readEpoch, readOwnership, renewEpoch } from '@/lib/supabase/syncState'
 import { holdReserve, setWithReserve, storedUser } from '@/lib/supabase/session'
 
 /**
@@ -216,6 +216,22 @@ function keepAsBackup(keys: Record<string, string>): Promise<boolean> {
   }, false)
 }
 
+/** Die jüngste Zweitschrift unter diesen Ablagen, gleich welcher Fassung. Ohne den alten Schlüssel hat jemand geräumt: dann keine. */
+export function youngest(slots: [IDBValidKey, unknown][]): BackupRecord | undefined {
+  if (!slots.some(([key]) => key === KEY)) return undefined
+  return slots.reduce<BackupRecord | undefined>((best, [key, value]) => (isSlot(key) && isRecord(value) && (!best || value.savedAt > best.savedAt) ? value : best), undefined)
+}
+/**
+ * Mit dem Platzwechsel (`parkedStore.ts`) wechselt der Räumungsstand; der
+ * Bestand ist derselbe geblieben. Die eigene Zweitschrift zieht mit, sonst
+ * gälte sie danach als fremd (`ownStand`).
+ */
+export function carryEpoch(store: IDBObjectStore, before: string | undefined): void {
+  const value = store.get(OWN)
+  value.onsuccess = () => {
+    if (before && isRecord(value.result) && value.result.epoch === before) store.put({ ...value.result, epoch: readEpoch() }, OWN)
+  }
+}
 /** Steht hier etwas, das jemandem gehört? Ein leerer Bestand und reine Beispieldaten nicht. */
 export async function isSomeones(data: StoredData): Promise<boolean> {
   if (isUntouched(data)) return false

@@ -22,14 +22,18 @@ export type Kern = typeof import('./syncKernEingang')
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const ABLAGE = '\0ablage'
+const SCHLUESSEL = '\0schluessel'
 
 /** IndexedDB gibt es hier nicht: die Sicherungen liegen am Fenster des Geräts. */
 const ohneIndexedDb: Plugin = {
   name: 'ablage-im-speicher',
   enforce: 'pre',
-  resolveId: (id) => (/(^|\/)backup$/.test(id) ? ABLAGE : null),
+  resolveId: (id) => (/(^|\/)backup$/.test(id) ? ABLAGE : /(^|\/)healthKeyStore$/.test(id) ? SCHLUESSEL : null),
   load: (id) =>
-    id !== ABLAGE
+    id === SCHLUESSEL
+      ? `export const getHealthKey = async () => window.__schluessel ?? null
+         export const putHealthKey = async () => true`
+      : id !== ABLAGE
       ? null
       : `export const writeSnapshot = async (k, d) => { if (window.__seite?.zu) return new Promise(() => {}); if (window.__voll) return false; window.__ablage.set(k, structuredClone(d)); return true }
          export const readSnapshot = async (k) => window.__ablage.get(k) ?? null
@@ -40,14 +44,13 @@ const ohneIndexedDb: Plugin = {
          export const clearBackupNewer = () => {}
          export const isBackupNewer = async () => false
          export const onBackupNewer = () => () => {}
-         export const getHealthKey = async () => window.__schluessel ?? null
-         export const putHealthKey = async () => true
          export const recoverFromBackup = async () => null
          export const PARKED = 'parked:'
          export const isSlot = (key) => key === 'current'
-         export const youngest = (slots) => slots.find(([, value]) => value?.data)?.[1]
+         export const KEY = 'current'
+         export const OWN = 'current:hier'
+         export const isRecord = (value) => value != null && typeof value === 'object' && 'data' in value
          export const readSlots = (store, take) => { const r = store.get('current'); r.onsuccess = () => take(r.result === undefined ? [] : [['current', r.result]]) }
-         export const carryEpoch = () => {}
          export const clearingOpen = () => false
          export const dropPendingBackup = () => {}
          // Eine Transaktion: erst am Ende gilt, was darin geschrieben wurde.

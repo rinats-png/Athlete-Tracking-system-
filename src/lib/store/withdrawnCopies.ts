@@ -1,9 +1,28 @@
 import { LIST_OF, entryStanding, withdrawalsOf, withoutWithdrawnSince } from '@/domain/healthConsent'
 import { QUARANTINE_KEY } from '@/lib/supabase/syncState'
-import { changeSnapshots } from './backup'
+import { isRecord, isSlot, withSnapshots } from './backup'
 import type { StoredData, StoredHealth } from './localStore'
 import { HEALTH_CATEGORIES, type HealthCategory } from './schema'
 import type { StoredQuarantineEntry } from './quarantine'
+
+/** Alle Ablagen durchgehen, auch die Zweitschriften jeder Fassung; geschrieben wird, was `change` anders zurückgibt. */
+function changeSnapshots(change: (value: unknown) => unknown): Promise<boolean> {
+  return withSnapshots('readwrite', (store, done) => {
+    const keys = store.getAllKeys()
+    keys.onsuccess = () => {
+      for (const key of keys.result) {
+        const value = store.get(key)
+        value.onsuccess = () => {
+          const record = isSlot(key) && isRecord(value.result) ? value.result : null
+          const data = record && change(record.data)
+          const next = !record ? change(value.result) : data === record.data ? record : { ...record, data }
+          if (next !== value.result) store.put(next, key)
+        }
+      }
+      done(true)
+    }
+  }, false)
+}
 
 /**
  * Widerrufenes geht auch aus den Kopien auf dem Gerät: aus dem Stand vor einer

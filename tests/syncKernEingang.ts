@@ -6,6 +6,7 @@ import { keepMemory } from '../src/lib/supabase/healthMemory'
 import { noteHealthChange } from '../src/lib/supabase/retractionQueue'
 import { missingToAsk, noteMissingDropped, splitMissing, type MissingEntry } from '../src/lib/supabase/healthMissing'
 import { wantBack } from '../src/lib/supabase/healthRun'
+export { writeHealthRun } from '../src/lib/supabase/healthRun'
 import { markEntriesGone } from '../src/lib/health/sync'
 
 /**
@@ -13,7 +14,7 @@ import { markEntriesGone } from '../src/lib/health/sync'
  * Kein Prüffall und kein Teil des Baus.
  */
 export { countPending, resolveConflict, syncOnce } from '../src/lib/supabase/sync'
-export { claimStore, markAthleteDeleted, openTabFor, readSyncState, unmarkAthleteDeleted } from '../src/lib/supabase/syncState'
+export { claimStore, leaveDeletions, markAthleteDeleted, openTabFor, readSyncState, unmarkAthleteDeleted } from '../src/lib/supabase/syncState'
 export { aiConsentState, grantAiConsent, retryPendingWithdrawal, withdrawAiConsent } from '../src/lib/aiConsent'
 export * as nebenwege from './ausgehendEingang'
 export { sharePayload } from '../src/lib/health/share'

@@ -1,4 +1,5 @@
 import { NEXT_KEY } from '@/lib/store/nextSyncBase'
+import { parkHealthRun } from './healthRun'
 import { fingerprint } from '@/domain/fingerprint'
 import { LOCAL_AREAS, type DeletionMark } from '@/domain/syncRecords'
 import type { StoredAthlete } from '@/lib/store/localStore'
@@ -431,6 +432,7 @@ export function leaveDeletions(owner: string, athletes: StoredAthlete[]): void {
     return own.length > 0 ? [[a.id, own] as const] : []
   })
   writeLeft(owner, { pool: persons.pool, deleted: persons.deleted, marks: { ...left.marks, ...Object.fromEntries(marks) } })
+  parkHealthRun(owner, athletes)
 }
 /** Der Abgleich gegen `pool` beginnt: wer dort noch zu löschen ist, gilt wieder als gelöscht, ausser jemand holte ihn inzwischen zurück (`here`). */
 export function takeBackDeletions(user: string, pool: string, here: string[]): void {

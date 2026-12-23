@@ -1,4 +1,3 @@
-import type { HealthKeys } from '@/lib/health/crypto'
 import { CURRENT_SCHEMA_VERSION, parseStoredData, type LoadReport } from './schema'
 import { readRaw, STORAGE_KEY, type StoredData } from './localStore'
 import type { AppliedEntry } from '@/domain/restore'
@@ -34,7 +33,7 @@ const STORE = 'snapshots'
  * im localStorage, weil ein CryptoKey dort nicht ablegbar waere — und weil er
  * als `extractable: false` erzeugt wird: benutzbar, aber nicht auslesbar.
  */
-const KEY_STORE = 'healthKeys'
+export const KEY_STORE = 'healthKeys'
 /**
  * So hiess die Zweitschrift bis zum 23.12.2026 in jeder Fassung der App.
  *
@@ -55,27 +54,11 @@ export const OWN = `${KEY}:${CURRENT_SCHEMA_VERSION}`
 const slotVersion = (key: IDBValidKey): number | null => (key === KEY ? 0 : /^current:\d+$/.test(String(key)) ? Number(String(key).slice(KEY.length + 1)) : null)
 export const isSlot = (key: IDBValidKey) => slotVersion(key) !== null
 export const isRecord = (value: unknown): value is BackupRecord => value != null && typeof value === 'object' && 'data' in value
-/** Die jüngste Zweitschrift unter diesen Ablagen, gleich welcher Fassung. Ohne den alten Schlüssel hat jemand geräumt: dann keine. */
-export function youngest(slots: [IDBValidKey, unknown][]): BackupRecord | undefined {
-  if (!slots.some(([key]) => key === KEY)) return undefined
-  return slots.reduce<BackupRecord | undefined>((best, [key, value]) => (isSlot(key) && isRecord(value) && (!best || value.savedAt > best.savedAt) ? value : best), undefined)
-}
 /** Alle laufenden Zweitschriften mit ihren Schlüsseln, in einer offenen Transaktion. */
 export function readSlots(store: IDBObjectStore, take: (slots: [IDBValidKey, unknown][]) => void): void {
   const keys = store.getAllKeys(IDBKeyRange.bound(KEY, `${KEY}:~`))
   const values = store.getAll(IDBKeyRange.bound(KEY, `${KEY}:~`))
   values.onsuccess = () => take(keys.result.map((key, i) => [key, values.result[i] as unknown]))
-}
-/**
- * Mit dem Platzwechsel (`parkedStore.ts`) wechselt der Räumungsstand; der
- * Bestand ist derselbe geblieben. Die eigene Zweitschrift zieht mit, sonst
- * gälte sie danach als fremd ({@link ownStand}).
- */
-export function carryEpoch(store: IDBObjectStore, before: string | undefined): void {
-  const value = store.get(OWN)
-  value.onsuccess = () => {
-    if (before && isRecord(value.result) && value.result.epoch === before) store.put({ ...value.result, epoch: readEpoch() }, OWN)
-  }
 }
 /** Für welche Löschungen `goneCopies.ts` schon lief: Es liest jede Zweitschrift ganz, also nicht bei jedem Buchstaben. */
 let clearedGone = ''
@@ -177,7 +160,7 @@ function available(): boolean {
 }
 
 /** Der einzige Eingang zur Zweitschrift: was noch zu räumen ist, geht zuerst ({@link noteClearing}). */
-async function openDb(): Promise<IDBDatabase | null> {
+export async function openDb(): Promise<IDBDatabase | null> {
   const db = await openNamed(DB_NAME)
   if (!db || !clearingOpen() || (await clearIn(db))) return db
   db.close()
@@ -726,25 +709,6 @@ export function dropSnapshot(key: string): Promise<boolean> {
   }, false)
 }
 
-/** Alle Ablagen durchgehen, auch die Zweitschriften jeder Fassung; geschrieben wird, was `change` anders zurückgibt. */
-export function changeSnapshots(change: (value: unknown) => unknown): Promise<boolean> {
-  return withSnapshots('readwrite', (store, done) => {
-    const keys = store.getAllKeys()
-    keys.onsuccess = () => {
-      for (const key of keys.result) {
-        const value = store.get(key)
-        value.onsuccess = () => {
-          const record = isSlot(key) && isRecord(value.result) ? value.result : null
-          const data = record && change(record.data)
-          const next = !record ? change(value.result) : data === record.data ? record : { ...record, data }
-          if (next !== value.result) store.put(next, key)
-        }
-      }
-      done(true)
-    }
-  }, false)
-}
-
 /** Die laufende Zweitschrift entfernen — nur, wenn es noch die mit diesem Zeitpunkt ist. */
 export function dropBackup(savedAt: string): Promise<boolean> {
   return withSnapshots('readwrite', (store, done) => {
@@ -774,54 +738,4 @@ export async function recoverFromBackup(): Promise<Recovery | null> {
   const { data, report } = parseStoredData(record.data)
   if (!data) return null
   return { data, report, savedAt: record.savedAt, ownership: record.ownership ?? null }
-}
-
-// =============================================================================
-// Schluessel der Gesundheitsschicht
-// =============================================================================
-//
-// Der Schluessel entsteht aus einer Phrase, die der Mensch verwahrt
-// (src/lib/health/crypto.ts). Damit er nicht bei jedem Start neu eingetippt
-// werden muss, liegt er hier — je Konto einer, und beim Abmelden oder
-// Geraeteleeren ist er weg.
-//
-// WAS DAS SCHUETZT UND WAS NICHT: Er ist nicht auslesbar, auch nicht vom
-// eigenen Code. Wer das entsperrte Geraet in die Hand bekommt, kann die
-// Daten trotzdem sehen — dagegen hilft nur die Geraetesperre. Geschuetzt ist
-// der Weg ueber den Server: dort liegt nur Chiffrat.
-
-export async function putHealthKey(userId: string, key: HealthKeys): Promise<boolean> {
-  const db = await openDb()
-  if (!db) return false
-  try {
-    return await new Promise<boolean>((resolve) => {
-      const tx = db.transaction(KEY_STORE, 'readwrite')
-      tx.oncomplete = () => resolve(true)
-      tx.onerror = () => resolve(false)
-      tx.onabort = () => resolve(false)
-      tx.objectStore(KEY_STORE).put(key, userId)
-    })
-  } catch {
-    return false
-  } finally {
-    db.close()
-  }
-}
-
-export async function getHealthKey(userId: string): Promise<HealthKeys | null> {
-  const db = await openDb()
-  if (!db) return null
-  try {
-    return await new Promise<HealthKeys | null>((resolve) => {
-      try {
-        const request = db.transaction(KEY_STORE, 'readonly').objectStore(KEY_STORE).get(userId)
-        request.onsuccess = () => resolve((request.result as HealthKeys | undefined) ?? null)
-        request.onerror = () => resolve(null)
-      } catch {
-        resolve(null)
-      }
-    })
-  } finally {
-    db.close()
-  }
 }

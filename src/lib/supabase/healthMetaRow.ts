@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { checkVerifier, decryptJson, encryptJson, opaqueId, type HealthKeys } from '@/lib/health/crypto'
 import { metaData, metaOf, type HealthMeta } from '@/lib/health/sync'
-import { getHealthKey } from '@/lib/store/backup'
+import { getHealthKey } from '@/lib/store/healthKeyStore'
 import { deviceId } from './device'
 import type { Outgoing } from './outgoing'
 

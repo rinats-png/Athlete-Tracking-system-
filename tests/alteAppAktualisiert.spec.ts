@@ -493,6 +493,40 @@ for (const [weg, wechsel] of Object.entries(WECHSEL)) {
   })
 }
 
+test('im Team läuft auch der Gesundheitsabgleich: das Gelöschte kommt weder dort noch nach der Rückkehr still wieder', async () => {
+  const { server, alt } = await geloescht()
+  const g = await alt.aktualisiert()
+  server.pools[USER] = TRAINER
+  expect((await g.sync()).poolSwitched).toBe(true)
+  // Der leere Anfang heisst auf jedem Gerät «athlete-1», wie die erste Person im eigenen Bestand.
+  await g.syncHealth(key)
+  expect(labs(g)).not.toContain('weg')
+  expect(liegtAufGeraet(g, 'weg')).toBe(false)
+  server.pools[USER] = USER
+  expect((await g.sync()).poolSwitched).toBe(true)
+  g.act(() => storeOf(person('athlete-1', 'Ada')))
+  await ok(g)
+  await gehalten(server, g, ['weg'], ['bleibt'])
+})
+
+test('«Alle Daten löschen» vor dem ersten Abgleich: danach wird trotzdem gefragt; ein neuer Gesundheitsschlüssel verwirft das Gemerkte', async () => {
+  const { server, alt } = await geloescht()
+  const g = await alt.aktualisiert()
+  const gemerkt = () => g.speicher.getItem(`kydon.health.sync.v1:${USER}`)
+  g.k.leaveDeletions(USER, g.data.athletes)
+  expect(gemerkt()).toContain('lab:bleibt')
+  expect(gemerkt()).not.toContain(inhalt('bleibt'))
+  // Geleert hinterlässt keine Löschmarken: das Konto ist nicht leer.
+  g.speicher.setItem('kydon.data.v1', JSON.stringify(storeOf(person('athlete-1', 'Ada'))))
+  await ok(g)
+  expect(gemerkt()).toBeNull()
+  await gehalten(server, g, ['weg'], ['bleibt'])
+  g.k.leaveDeletions(USER, g.data.athletes)
+  expect(gemerkt()).toContain('lab:weg')
+  g.k.writeHealthRun(null)
+  expect(gemerkt()).toBeNull()
+})
+
 // --- A3: Widerruf in der alten App, während das neue Gerät freigab --------------
 
 /** Das alte Gerät widerruft; sein Abgleich bekommt die Einwilligung vom anderen Gerät zurück und meldet den Widerruf nie. */

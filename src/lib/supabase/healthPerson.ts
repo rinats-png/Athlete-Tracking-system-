@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { getHealthKey } from '@/lib/store/backup'
+import { getHealthKey } from '@/lib/store/healthKeyStore'
 import { decryptJson, encryptJson, opaqueId, type HealthKeys } from '@/lib/health/crypto'
 import { asStored, metaData, metaOf, withdrawalsOnly } from '@/lib/health/sync'
 import type { StoredData } from '@/lib/store/localStore'

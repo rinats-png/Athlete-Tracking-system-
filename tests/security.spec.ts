@@ -205,8 +205,11 @@ test.describe('Gerät leeren beim Abmelden', () => {
     // Neustart die Sprache des Browsers hinein. Das ist kein Rückstand des
     // vorherigen Nutzers, sondern eine Eigenschaft des Geräts — und sie
     // enthält nichts über ihn. Alles andere muss weg sein.
-    expect(left.filter((k) => k !== 'kydon.locale'), 'diese Schlüssel haben das Löschen überlebt')
+    // Ebenso der freigehaltene Platz (`holdReserve`): Jeder Start legt ihn neu
+    // an, und darin steht nur Füllung.
+    expect(left.filter((k) => k !== 'kydon.locale' && k !== 'kydon.reserve'), 'diese Schlüssel haben das Löschen überlebt')
       .toEqual([])
+    expect(await page.evaluate(() => localStorage.getItem('kydon.reserve') ?? ''), 'der freigehaltene Platz enthält nichts').toMatch(/^x*$/)
     const locale = await page.evaluate(() => localStorage.getItem('kydon.locale'))
     expect(locale, 'die verbliebene Sprachmarke ist ein reines Sprachkürzel').toMatch(/^[a-z]{2}$/)
   })
