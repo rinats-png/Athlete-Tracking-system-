@@ -1539,6 +1539,11 @@
       "unreadable": "Este compartido pertenece a un par de claves anterior y ya no se puede abrir. El atleta tiene que concederlo de nuevo.",
       "takenAt": "Copia del {{date}}",
       "reload": "Recargar"
+    },
+    "entries": {
+      "title": "Tus registros",
+      "closed": "Siempre puedes verlos, exportarlos y eliminarlos.",
+      "open": "Ver y eliminar días sueltos."
     }
   },
   "peak": {

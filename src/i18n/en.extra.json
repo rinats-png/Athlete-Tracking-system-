@@ -1539,6 +1539,11 @@
       "unreadable": "This share belongs to an earlier key pair and can no longer be opened. The athlete has to grant it again.",
       "takenAt": "Copy from {{date}}",
       "reload": "Reload"
+    },
+    "entries": {
+      "title": "Your entries",
+      "closed": "You can always view, export and delete them.",
+      "open": "View and delete individual days."
     }
   },
   "peak": {

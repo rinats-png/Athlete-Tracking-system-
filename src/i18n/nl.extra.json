@@ -1539,6 +1539,11 @@
       "unreadable": "Deze deling hoort bij een eerder sleutelpaar en kan niet meer worden geopend. De sporter moet hem opnieuw geven.",
       "takenAt": "Afschrift van {{date}}",
       "reload": "Opnieuw laden"
+    },
+    "entries": {
+      "title": "Jouw invoer",
+      "closed": "Je kunt die altijd bekijken, exporteren en verwijderen.",
+      "open": "Losse dagen bekijken en verwijderen."
     }
   },
   "peak": {

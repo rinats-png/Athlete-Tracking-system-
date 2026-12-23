@@ -1539,6 +1539,11 @@
       "unreadable": "Denne delingen hører til et tidligere nøkkelpar og kan ikke lenger åpnes. Utøveren må gi den på nytt.",
       "takenAt": "Avskrift fra {{date}}",
       "reload": "Last inn på nytt"
+    },
+    "entries": {
+      "title": "Dine registreringer",
+      "closed": "Du kan alltid se, eksportere og slette dem.",
+      "open": "Se og slett enkeltdager."
     }
   },
   "peak": {

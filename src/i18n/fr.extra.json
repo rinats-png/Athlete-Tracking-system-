@@ -1539,6 +1539,11 @@
       "unreadable": "Ce partage appartient à une paire de clés antérieure et ne peut plus être ouvert. L’athlète doit le réaccorder.",
       "takenAt": "Copie du {{date}}",
       "reload": "Recharger"
+    },
+    "entries": {
+      "title": "Tes saisies",
+      "closed": "Tu peux toujours les consulter, les exporter et les supprimer.",
+      "open": "Consulter et supprimer des jours isolés."
     }
   },
   "peak": {

@@ -36,6 +36,7 @@ Behoben (Z1, Z2, Z7, Z8, Z10, Z13 der Fremdprüfung und verwandte Wege): Was fü
 |---|---|
 | Damit nach einem Neuladen noch dasteht, wer verschwunden ist, merkt sich das Gerät diese Person bis zu 48 Stunden: Name, Geschlecht, Geburtsdatum und Einwilligung, sonst nichts, je Konto. Kürzer? | Betreiber |
 | Meldet sich das frühere Konto ab und niemand anderes an, zeigt ein zweites offenes Fenster seinen Inhalt weiter, bis sich jemand anmeldet | zur Kenntnis |
+| Ohne die Stufe und unter 18 bleiben die eigenen Gesundheitsangaben und das Peak-Week-Protokoll erreichbar: ansehen, ausgeben, löschen, widerrufen, Freigabe zurückziehen, Zweitschrift nachführen oder löschen (`features/health/OwnHealth.tsx`, Fälle `tests/gesundheitStufe.spec.ts`). Erfassen und Auswerten, Preise und Freischaltung sind unverändert | zur Kenntnis |
 | Schon gespeicherte Zyklusphasen bleiben am Befund, auch ohne Einwilligung für den Zyklus; an den Trainer gehen sie nicht. Löschen? | Betreiber |
 
 ## Stand 22.12., abends — Verschlüsselter Abgleich der Gesundheitsangaben (Zweig `cloud/p0-gesamt`)

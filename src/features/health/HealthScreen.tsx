@@ -17,6 +17,8 @@ import { CyclePanel, SelfImagePanel, SymptomPanel } from './DailyPanels'
 import { MedsPanel } from './MedsPanel'
 import { PhotoPanel } from './PhotoPanel'
 import { SharePanel } from './SharePanel'
+import { EntriesPanel } from './EntriesPanel'
+import { OwnHealth } from './OwnHealth'
 import { EnergyPanel } from './EnergyPanel'
 
 /**
@@ -25,7 +27,7 @@ import { EnergyPanel } from './EnergyPanel'
  * DREI TORE STEHEN VOR DIESEM BILDSCHIRM, und jedes hat einen anderen Grund:
  *
  *   1. DIE STUFE (Elite) — eine Bezahlschranke wie jede andere, gesetzt an
- *      der Route.
+ *      der Route. Was darunter erreichbar bleibt, steht in `OwnHealth.tsx`.
  *   2. DAS ALTER (ab 18) — hier. Die Einwilligung Erziehungsberechtigter in
  *      Art.-9-Daten ist eine Frage, die diese App nicht beantworten muss,
  *      wenn sie sie vermeidet. Im Nachwuchsbereich braucht niemand
@@ -63,9 +65,7 @@ export function HealthScreen() {
             </Button>
           </div>
         </Panel>
-        <div className="mt-4">
-          <SharePanel revokeOnly />
-        </div>
+        <OwnHealth />
         </>
       ) : (
         <div className="space-y-4">
@@ -77,6 +77,7 @@ export function HealthScreen() {
           {hasConsent(health, 'selfImage') && <SelfImagePanel />}
           {hasConsent(health, 'meds') && <MedsPanel />}
           {hasConsent(health, 'photos') && <PhotoPanel />}
+          <EntriesPanel only={['symptoms', 'cycle', 'selfImage']} />
           <EnergyPanel />
           <SharePanel />
           <ImageCard image={AREA_IMAGES.peak}>

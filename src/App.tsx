@@ -226,9 +226,10 @@ const router = createBrowserRouter([
           { path: 'ernaehrung', element: <Gate feature="nutrition">{screen(() => import('@/features/nutrition/NutritionScreen'), 'NutritionScreen')}</Gate> },
           { path: 'fuel', element: <Gate feature="nutrition">{screen(() => import('@/features/fuel/FuelScreen'), 'FuelScreen')}</Gate> },
           // Die Gesundheitsschicht hat drei Tore: die Stufe hier, das Alter im
-          // Bildschirm, die Einwilligung je Kategorie darin (S5, Art. 9).
-          { path: 'gesundheit', element: <Gate feature="health">{screen(() => import('@/features/health/HealthScreen'), 'HealthScreen')}</Gate> },
-          { path: 'peakweek', element: <Gate feature="peakWeek">{screen(() => import('@/features/health/PeakWeekScreen'), 'PeakWeekScreen')}</Gate> },
+          // Bildschirm, die Einwilligung je Kategorie darin (S5, Art. 9). Widerrufen,
+          // entziehen, löschen und ausgeben hängt an keinem davon (`own`).
+          { path: 'gesundheit', element: <Gate feature="health" own={screen(() => import('@/features/health/OwnHealth'), 'OwnHealth')}>{screen(() => import('@/features/health/HealthScreen'), 'HealthScreen')}</Gate> },
+          { path: 'peakweek', element: <Gate feature="peakWeek" own={screen(() => import('@/features/health/PeakWeekScreen'), 'OwnPeakWeeks')}>{screen(() => import('@/features/health/PeakWeekScreen'), 'PeakWeekScreen')}</Gate> },
           { path: 'sportmodul', element: <Gate feature="sportModule">{screen(() => import('@/features/sport/SportModuleScreen'), 'SportModuleScreen')}</Gate> },
           // Die Trainerseite der Gesundheitsschicht. KEINE Bezahlschranke: Der
           // Trainer liest hier nur, was ein Athlet ihm ausdrücklich freigegeben

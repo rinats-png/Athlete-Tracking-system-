@@ -36,7 +36,7 @@ import { HEALTH_CATEGORIES, type HealthCategory } from '@/lib/store/schema'
  *
  * OHNE PHRASE KEINE FREIGABE: sie braucht den privaten Schlüssel dieses
  * Kontos, und der liegt in der Phrase eingewickelt. Der Entzug braucht sie
- * nicht. `revokeOnly`: der Bereich ist gesperrt (Alter), es bleibt der Entzug.
+ * nicht. `revokeOnly`: der Bereich ist zu (Stufe, Alter), es bleibt der Entzug.
  */
 export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
   const { t } = useTranslation()

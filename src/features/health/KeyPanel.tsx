@@ -25,8 +25,11 @@ import { cn } from '@/lib/utils'
  * nichts verloren. «Neue Phrase» verschlüsselt alles neu und ersetzt den
  * Serverstand. Ohne Gerät bleibt nur «Zweitschrift löschen» — ehrlicher als
  * ein Wiederherstellungsversprechen, das niemand einlösen kann.
+ *
+ * `existingOnly`: der Bereich ist zu. Wer schon eine Zweitschrift hat, führt sie
+ * nach, damit Gelöschtes auch dort geht, oder löscht sie; neu entsteht keine.
  */
-export function KeyPanel() {
+export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
   const { t } = useTranslation()
   const { syncTarget, mergeHealthRecords } = useAppData()
   const [state, setState] = useState<KeyState | null>(null)
@@ -42,6 +45,8 @@ export function KeyPanel() {
     void keyState().then(setState)
   }
   useEffect(refresh, [])
+
+  if (existingOnly && state?.state !== 'locked' && state?.state !== 'unlocked') return null
 
   const run = async (fn: () => Promise<void>) => {
     setBusy(true)

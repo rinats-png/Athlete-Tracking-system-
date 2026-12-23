@@ -27,16 +27,20 @@ import { cn } from '@/lib/utils'
  * UND EINE FRAGE: gab es einen Widerruf, von dem eine Einwilligung nichts
  * wusste, kann nur der Mensch sagen, was gilt (`domain/healthConsent.ts`). Bis
  * dahin sind ihre Einträge auf keinem Bildschirm; hier steht, wie viele es sind.
+ *
+ * `withdrawOnly`: der Bereich ist zu (Stufe, Alter). Widerrufen lässt sich, was
+ * erteilt ist, neu erteilen nichts.
  */
-export function ConsentPanel() {
+export function ConsentPanel({ withdrawOnly = false }: { withdrawOnly?: boolean }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { health: shown, store, activeAthleteId, updateHealth } = useAppData()
   const [confirming, setConfirming] = useState<HealthCategory | null>(null)
   // Der Bestand selbst: `shown` lässt weg, wonach hier gefragt wird.
   const health = store.athletes.find((a) => a.id === activeAthleteId)?.health ?? shown
-  const rows = allConsents(health)
+  const rows = allConsents(health).filter((row) => !withdrawOnly || row.state === 'granted' || row.state === 'open' || entryCount(health, row.category) > 0)
   const unclear = new Map(openConsents(health).map((o) => [o.category, o.count]))
+  if (rows.length === 0) return null
   const answer = (category: HealthCategory, keeps: boolean) => updateHealth((h) => answerConsent(h, category, keeps, new Date().toISOString()))
 
   return (
@@ -66,7 +70,7 @@ export function ConsentPanel() {
                       {row.state === 'open' && t('health.consent.open.state')}
                     </p>
                   </div>
-                  {granted ? (
+                  {granted || (withdrawOnly && row.state !== 'open') ? (
                     <Button
                       type="button"
                       variant="outline"

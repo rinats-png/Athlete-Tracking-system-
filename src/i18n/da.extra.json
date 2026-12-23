@@ -1539,6 +1539,11 @@
       "unreadable": "Denne deling hører til et tidligere nøglepar og kan ikke længere åbnes. Atleten skal give den på ny.",
       "takenAt": "Afskrift fra {{date}}",
       "reload": "Genindlæs"
+    },
+    "entries": {
+      "title": "Dine registreringer",
+      "closed": "Du kan altid se, eksportere og slette dem.",
+      "open": "Se og slet enkelte dage."
     }
   },
   "peak": {

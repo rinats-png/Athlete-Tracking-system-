@@ -1539,6 +1539,11 @@
       "unreadable": "Diese Freigabe gehört zu einem früheren Schlüsselpaar und lässt sich nicht mehr öffnen. Der Athlet muss sie neu erteilen.",
       "takenAt": "Abschrift vom {{date}}",
       "reload": "Neu laden"
+    },
+    "entries": {
+      "title": "Deine Einträge",
+      "closed": "Ansehen, ausgeben und löschen kannst du sie immer.",
+      "open": "Einzelne Tage ansehen und löschen."
     }
   },
   "peak": {

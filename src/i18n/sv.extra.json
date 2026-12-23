@@ -1539,6 +1539,11 @@
       "unreadable": "Den här delningen hör till ett tidigare nyckelpar och går inte längre att öppna. Idrottaren måste ge den på nytt.",
       "takenAt": "Avskrift från {{date}}",
       "reload": "Ladda om"
+    },
+    "entries": {
+      "title": "Dina poster",
+      "closed": "Du kan alltid se, exportera och ta bort dem.",
+      "open": "Se och ta bort enskilda dagar."
     }
   },
   "peak": {
