@@ -20,6 +20,8 @@ const year = now.getFullYear()
 const day = iso(year, now.getMonth(), 20)
 const result = (id: string, testSlug: string, values: object, metrics: object, score: number) => ({ id, testSlug, performedAt: `${day}T12:00:00.000Z`, values, metrics, score, bodyWeightKg: 75, ageYears: null, sex: 'male', assessmentId: 't1', attempts: [], attemptSelection: null, protocol: { version: null }, createdAt: `${day}T12:00:00.000Z` })
 const session = (slug: string) => ({ id: 't1', title: null, batterySlug: null, performedOn: day, status: 'completed', plannedTestSlugs: [slug], createdAt: `${day}T08:00:00.000Z` })
+/** Die Vergleichswerte der Griffkraft gelten sitzend; ohne Angabe zur Haltung gibt es keinen Vergleich. */
+const SITZEND = { posture: 1 }
 
 async function put(page: Page, birth: string, results: object[], assessments: object[] = []) {
   await openGuest(page)
@@ -59,7 +61,7 @@ test('Alter in vier Zeitzonen, auch aus einem Zeitstempel', () => {
 })
 
 test('die Referenzgruppe folgt dem Alter am Messtag (29), nicht dem heutigen (30)', () => {
-  const r = { ...result('c', 'grip_strength', { gripKg: 50 }, {}, 50), performedAt: '2026-11-20T12:00:00.000Z', context: { equipment: '' }, protocol: { version: null, invalidAttempts: [] } } as unknown as StoredResult
+  const r = { ...result('c', 'grip_strength', { gripKg: 50, ...SITZEND }, {}, 50), performedAt: '2026-11-20T12:00:00.000Z', context: { equipment: '' }, protocol: { version: null, invalidAttempts: [] } } as unknown as StoredResult
   const picked = selectForResult(r, { sex: 'male', birthDate: '1996-12-01', disciplineIds: [] }).all
   expect(picked.length).toBeGreaterThan(0)
   // Der Cooper-Vergleichswert von damals ist zurückgezogen; die Griffkraft hat heute die Altersgruppen.
@@ -71,9 +73,9 @@ test('die Referenzgruppe folgt dem Alter am Messtag (29), nicht dem heutigen (30
 })
 
 test('Oberfläche: beim Messen 29, heute 30 — keine Seite ordnet in die Gruppe ab 30 ein', async ({ page }) => {
-  await put(page, iso(year - 30, now.getMonth() + 1, 1), [result('c1', 'grip_strength', { gripKg: 50 }, {}, 50)], [session('grip_strength')])
-  // Die Seite nennt keine Altersgruppe, wohl aber das Perzentil: 50 kg sind mit 25–29 Jahren P53, in der Gruppe ab 30 ein anderes.
-  expect(await textOf(page, '/ergebnis/c1')).toContain('Perzentil 53')
+  await put(page, iso(year - 30, now.getMonth() + 1, 1), [result('c1', 'grip_strength', { gripKg: 50, ...SITZEND }, {}, 50)], [session('grip_strength')])
+  // Die Seite nennt keine Altersgruppe, wohl aber deren Median: 49,3 kg mit 25–29 Jahren, 49,7 kg in der Gruppe ab 30.
+  expect(await textOf(page, '/ergebnis/c1')).toContain('Median der Gruppe 49,3 kg')
   for (const route of ['/ergebnis/c1', '/bericht', '/bericht/t1', '/einseiter', '/uebersicht', '/analyse', '/performance', '/verlauf']) {
     const text = await textOf(page, route)
     expect.soft(text, route).not.toMatch(/30–3[49]/)
