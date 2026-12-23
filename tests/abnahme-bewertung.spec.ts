@@ -174,3 +174,8 @@ test('B10: Bereich des Rangs gegen eine eigene Simulation', () => {
     expect(drin / laeufe, `P${p}, n=${n}`).toBeLessThan(0.975)
   }
 })
+
+test('B4, strenge Lesart: Ab 200 Personen steht der Bereich zwischen zwei Marken, kein errechneter Rang', () => {
+  test.fail(true, 'Mangel BW-4 (vorläufig, Betreiber entscheidet): zwischen P50 und P75 rechnet die App P62,5')
+  for (const [name, e] of ARTEN) for (const n of [200, 400]) expect.soft(fremd(mitGruppe(n, 4.7, e))[0].place, `${name} ${n}`).toMatchObject({ percentile: null, range: { from: 50, to: 75 } })
+})
