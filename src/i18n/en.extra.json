@@ -6505,6 +6505,7 @@
         "wrongView": "wrong view",
         "romOutlier": "range of motion differs strongly from the others",
         "tempoOutlier": "duration differs strongly from the others",
+        "ambiguous": "not clear which attempts count – please record again",
         "extra": "more than {{max}} reps, not needed"
       },
       "doneTitle": "Reference recorded: {{name}}",
@@ -6998,6 +6999,7 @@
     "noSportHint": "KYDON then suggests exactly the tests measured for your discipline."
   },
   "historyHome": {
+    "rateRenamed": "The series starts again: for this screen the app now reports {{now}} Hz instead of {{before}} Hz. Earlier measurements are kept but not compared with the new ones.",
     "eyebrow": "History",
     "title": "Development",
     "intro": "Every test over time — absolute and, where meaningful, in percent.",

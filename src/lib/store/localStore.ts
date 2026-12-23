@@ -1,3 +1,4 @@
+import { resultDay } from '@/domain/diary'
 import { OFF_NOTICE } from '@/lib/offNotice'
 import { mergeLegacySettings, readLegacySettings, removeLegacySettings } from './legacySettings'
 import {
@@ -400,7 +401,7 @@ export function upsertBiometric(data: AthleteData, entry: StoredBiometric): Athl
 
 /** Das zum Zeitpunkt gültige Körpergewicht: der jüngste Eintrag davor. */
 export function bodyWeightAt(data: AthleteData, iso: string): number | null {
-  const day = iso.slice(0, 10)
+  const day = resultDay(iso)
   const before = data.biometrics
     .filter((b) => b.bodyWeightKg != null && b.measuredOn <= day)
     .sort((a, b) => (a.measuredOn < b.measuredOn ? 1 : -1))[0]

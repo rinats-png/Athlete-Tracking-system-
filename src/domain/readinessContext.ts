@@ -1,5 +1,5 @@
 import type { StoredDiaryEntry, StoredObservation } from '@/lib/store/localStore'
-import { closedEnd, loadDiary, localDay, toDay, weekLoad } from '@/domain/diary'
+import { closedEnd, loadDiary, localDay, toDay, weekLoad, resultDay } from '@/domain/diary'
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 
 /**
@@ -144,8 +144,7 @@ function observationSeries(observations: StoredObservation[], key: string): Poin
   const byDay = new Map<string, StoredObservation>()
   for (const o of observations) {
     if (o.key !== key) continue
-    // Ortstag: eine Messung um 7 Uhr östlich von Greenwich gehört nicht zum Vortag.
-    const day = localDay(new Date(o.observedAt))
+    const day = resultDay(o.observedAt)
     const current = byDay.get(day)
     if (!current || o.observedAt > current.observedAt) byDay.set(day, o)
   }

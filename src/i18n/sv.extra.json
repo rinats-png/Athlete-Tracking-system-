@@ -6505,6 +6505,7 @@
         "wrongView": "fel vy",
         "romOutlier": "rörelseomfånget avviker kraftigt från de andra",
         "tempoOutlier": "längden avviker kraftigt från de andra",
+        "ambiguous": "oklart vilka försök som gäller – spela in igen",
         "extra": "fler än {{max}} repetitioner, behövs inte"
       },
       "doneTitle": "Referens inspelad: {{name}}",
@@ -6998,6 +6999,7 @@
     "noSportHint": "KYDON föreslår då exakt de tester som mäts för din disciplin."
   },
   "historyHome": {
+    "rateRenamed": "Serien börjar om: för den här skärmen anger appen nu {{now}} Hz i stället för {{before}} Hz. Tidigare mätningar sparas men jämförs inte med de nya.",
     "eyebrow": "Historik",
     "title": "Utveckling",
     "intro": "Varje test över tid — absolut och, där det är meningsfullt, i procent.",

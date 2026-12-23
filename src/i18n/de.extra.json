@@ -6505,6 +6505,7 @@
         "wrongView": "falsche Ansicht",
         "romOutlier": "Bewegungsumfang weicht stark von den übrigen ab",
         "tempoOutlier": "Dauer weicht stark von den übrigen ab",
+        "ambiguous": "nicht eindeutig, welche Versuche gelten – bitte wiederholen",
         "extra": "mehr als {{max}} Wiederholungen, nicht nötig"
       },
       "doneTitle": "Referenz aufgenommen: {{name}}",
@@ -6998,6 +6999,7 @@
     "noSportHint": "Danach schlägt KYDON genau die Tests vor, die für deine Disziplin gemessen werden."
   },
   "historyHome": {
+    "rateRenamed": "Die Reihe beginnt neu: Für diesen Bildschirm meldet die App jetzt {{now}} Hz statt {{before}} Hz. Frühere Messungen bleiben gespeichert, werden aber nicht mit den neuen verglichen.",
     "eyebrow": "Verlauf",
     "title": "Entwicklung",
     "intro": "Jeder Test über die Zeit — absolut und, wo sinnvoll, in Prozent.",

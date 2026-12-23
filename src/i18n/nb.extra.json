@@ -6505,6 +6505,7 @@
         "wrongView": "feil visning",
         "romOutlier": "bevegelsesutslaget avviker mye fra de andre",
         "tempoOutlier": "varigheten avviker mye fra de andre",
+        "ambiguous": "uklart hvilke forsøk som gjelder – ta opp på nytt",
         "extra": "mer enn {{max}} repetisjoner, ikke nødvendig"
       },
       "doneTitle": "Referanse tatt opp: {{name}}",
@@ -6998,6 +6999,7 @@
     "noSportHint": "KYDON foreslår da nøyaktig de testene som måles for din disiplin."
   },
   "historyHome": {
+    "rateRenamed": "Serien begynner på nytt: for denne skjermen oppgir appen nå {{now}} Hz i stedet for {{before}} Hz. Tidligere målinger beholdes, men sammenlignes ikke med de nye.",
     "eyebrow": "Historikk",
     "title": "Utvikling",
     "intro": "Hver test over tid — absolutt og, der det gir mening, i prosent.",

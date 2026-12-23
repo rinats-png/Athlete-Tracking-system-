@@ -2213,6 +2213,7 @@
     "close": "Uppfattat",
     "eyebrow": "Nyheter",
     "items": {
+      "reactionRate": "Reaktionstest: skärmar med 50 eller 75 Hz anges nu rätt (tidigare 48 eller 72 Hz). På sådana enheter börjar jämförelseserien om; tidigare mätningar sparas.",
       "account": "Konto och synkning: KYDON synkar nu av sig själv med ditt konto. Dina data är säkrade på servrar i EU och aktuella på alla dina enheter. Du kan stänga av det i profilen — först ser du vad som då slutar fungera.",
       "design": "Ny design: kort av frostat glas med nivåer, monosiffror för mätvärden och lugnare övergångar — ljust och mörkt.",
       "energy": "Dagbok: nytt fält ”Energi under passet” (1–5) bredvid kost och magbesvär.",

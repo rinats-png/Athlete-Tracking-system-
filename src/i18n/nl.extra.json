@@ -6505,6 +6505,7 @@
         "wrongView": "verkeerd aanzicht",
         "romOutlier": "bewegingsuitslag wijkt sterk af van de andere",
         "tempoOutlier": "duur wijkt sterk af van de andere",
+        "ambiguous": "niet duidelijk welke pogingen gelden – neem opnieuw op",
         "extra": "meer dan {{max}} herhalingen, niet nodig"
       },
       "doneTitle": "Referentie opgenomen: {{name}}",
@@ -6998,6 +6999,7 @@
     "noSportHint": "KYDON stelt dan precies de tests voor die voor jouw discipline gemeten worden."
   },
   "historyHome": {
+    "rateRenamed": "De reeks begint opnieuw: voor dit scherm meldt de app nu {{now}} Hz in plaats van {{before}} Hz. Eerdere metingen blijven bewaard, maar worden niet met de nieuwe vergeleken.",
     "eyebrow": "Historie",
     "title": "Ontwikkeling",
     "intro": "Elke test in de tijd — absoluut en, waar zinvol, in procenten.",
