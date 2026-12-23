@@ -42,6 +42,7 @@ const ActiveWorkoutBar = lazy(() => Promise.all([import('@/features/workout/Acti
 const ForgottenNotice = lazy(() => Promise.all([import('@/features/workout/ForgottenNotice'), loadExtra()]).then(([m]) => m))
 
 // Push ging mit dem Abmelden aus: beim Wiederkommen anbieten, nicht von selbst einschalten.
+const DeletionPending = lazy(() => Promise.all([import('@/features/auth/DeletionPending'), loadExtra()]).then(([m]) => ({ default: m.DeletionPending })))
 const PushOffer = lazy(() => Promise.all([import('@/features/push/PushOffer'), loadExtra()]).then(([m]) => m))
 
 // Timer für überall: nur nachgeladen, wenn er läuft oder geöffnet wird.
@@ -157,6 +158,11 @@ export function AppShell() {
         )}
         {foreign === 'store' ? <ForeignStoreNotice /> : <SyncAttentionNotice attention={syncAttention === 'otherAccount' ? null : syncAttention} />}
         {someoneGone && <GoneNotice />}
+        {mode !== 'demo' && (
+          <Suspense fallback={null}>
+            <DeletionPending />
+          </Suspense>
+        )}
         <PaymentNotice />
         <AdminBar />
         <AnalyticsConsentStrip />

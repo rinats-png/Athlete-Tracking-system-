@@ -7315,6 +7315,7 @@
       "expired": "Länken har gått ut eller har redan använts. Begär en ny via ”Glömt lösenordet?” på inloggningsskärmen.",
       "samePassword": "Det nya lösenordet måste skilja sig från det tidigare."
     },
+    "deletionPending": {"title": "Raderingen slutfördes inte", "kept": "Ditt konto finns kvar. Så långt appen kan se finns dina data kvar på servern, men kontot tar för närvarande inte emot något nytt. Allt på den här enheten finns kvar och du kan fortsätta mäta. Ett abonnemang som avslutades vid raderingen förblir avslutat.", "gone": "Dina data på servern är raderade, bara inloggningen finns kvar. Det som finns på den här enheten är kvar. Radera igen för att ta bort kontot helt, eller fortsätt använda det utan data på servern.", "syncOff": "Automatisk synkronisering är avstängd. Efter «Fortsätt använda kontot» kan du själv slå på den igen i profilen.", "retry": "Radera igen", "resume": "Fortsätt använda kontot", "resumeFailed": "Det gick inte. Kontrollera anslutningen och försök igen.", "unclear": "Inget svar kom. Om det raderades är oklart."},
     "deleteUnclear": {
       "body": "Appen vet inte om ditt konto redan är raderat: serverns svar kom inte fram. Försök igen eller logga in på nytt. Om inget av det fungerar längre finns kontot förmodligen inte kvar. Då kan du ta bort allt som hör till det från den här enheten. Synkroniseringen är avstängd på den här enheten; du kan slå på den igen i profilen.",
       "wipe": "Ta bort kontots data från enheten",

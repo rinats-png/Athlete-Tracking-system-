@@ -190,6 +190,7 @@ export function AccountPanel() {
                     // Konto noch existiert.
                     setBusy(false)
                     setUnclear(unclearDeletion())
+                    void import('@/lib/supabase/accountDeletion').then((m) => m.recheckDeletion())
                     setDeleteError(outcome.reason === 'unclear' ? null : t(`auth.deleteFailed.${outcome.reason}`))
                     return
                   }

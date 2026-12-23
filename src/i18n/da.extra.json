@@ -7315,6 +7315,7 @@
       "expired": "Linket er udløbet eller allerede brugt. Bed om et nyt via »Glemt adgangskode?« på login-skærmen.",
       "samePassword": "Den nye adgangskode skal være forskellig fra den tidligere."
     },
+    "deletionPending": {"title": "Sletningen blev ikke afsluttet", "kept": "Din konto findes stadig. Så vidt appen kan se, ligger dine data stadig på serveren, men kontoen tager ikke imod noget nyt lige nu. Alt på denne enhed bliver liggende, og du kan fortsat måle. Et abonnement, der blev opsagt under sletningen, forbliver opsagt.", "gone": "Dine data på serveren er slettet, kun login findes stadig. Det, der ligger på denne enhed, er her endnu. Slet igen for at fjerne kontoen helt, eller brug den videre uden data på serveren.", "syncOff": "Automatisk synkronisering er slået fra. Efter «Behold kontoen» kan du selv slå den til igen i profilen.", "retry": "Slet igen", "resume": "Behold kontoen", "resumeFailed": "Det lykkedes ikke. Kontrollér forbindelsen, og prøv igen.", "unclear": "Der kom intet svar. Det er uvist, om der blev slettet."},
     "deleteUnclear": {
       "body": "Appen ved ikke, om din konto allerede er slettet: serverens svar nåede ikke frem. Prøv igen, eller log ind på ny. Hvis ingen af delene virker længere, findes kontoen sandsynligvis ikke mere. Så kan du fjerne alt, der hører til den, fra denne enhed. Synkroniseringen er slået fra på denne enhed; du kan slå den til igen i profilen.",
       "wipe": "Fjern kontoens data fra enheden",

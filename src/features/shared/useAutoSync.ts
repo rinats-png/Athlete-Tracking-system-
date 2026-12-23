@@ -77,6 +77,13 @@ export function useAutoSync(): SyncAttention {
   )
 
   useEffect(() => onSyncPreferenceChange(() => setEnabled(syncEnabled())), [])
+  // Nach «Konto weiter nutzen» wieder anlaufen.
+  const [rechecked, setRechecked] = useState(0)
+  useEffect(() => {
+    const again = () => setRechecked((n) => n + 1)
+    window.addEventListener('kydon.deletion.pending', again)
+    return () => window.removeEventListener('kydon.deletion.pending', again)
+  }, [])
 
   const active = enabled && mode !== 'demo' && isSupabaseConfigured() && hasStoredSession()
 
@@ -90,6 +97,9 @@ export function useAutoSync(): SyncAttention {
     try {
       const { deletedElsewhere } = await import('@/lib/supabase/auth')
       if (await deletedElsewhere()) return
+      // Eine abgebrochene Löschung: der Abgleich ruht, bis ein Mensch entschieden hat.
+      const { pendingDeletion } = await import('@/lib/supabase/accountDeletion')
+      if (await pendingDeletion()) return
       const { syncOnce } = await import('@/lib/supabase/sync')
       // Der Bestand wird erst in der Sperre gelesen (syncOnce), nicht hier.
       const report = await syncOnce(syncTarget)
@@ -144,7 +154,7 @@ export function useAutoSync(): SyncAttention {
     if (!active) return
     schedule(first.current ? START_DELAY_MS : AFTER_CHANGE_MS)
     first.current = false
-  }, [active, store, schedule])
+  }, [active, store, schedule, rechecked])
 
   // Netz zurück, oder die App kommt nach einer Weile wieder nach vorn.
   useEffect(() => {

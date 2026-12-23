@@ -7315,6 +7315,7 @@
       "expired": "This link has expired or has already been used. Request a new one via “Forgot your password?” on the sign-in screen.",
       "samePassword": "The new password must differ from the previous one."
     },
+    "deletionPending": {"title": "Deletion not completed", "kept": "Your account still exists. As far as the app can tell, your data is still on the server, but the account does not accept anything new at the moment. Everything on this device stays and you can keep measuring. A subscription ended during deletion stays ended.", "gone": "Your data on the server has been deleted; only the sign-in still exists. What is on this device is still here. Delete again to remove the account completely, or keep using it with nothing on the server.", "syncOff": "Automatic sync is off. After “Keep using account” you can turn it on again yourself in your profile.", "retry": "Delete again", "resume": "Keep using account", "resumeFailed": "That did not work. Check your connection and try again.", "unclear": "No answer arrived. Whether it was deleted is open."},
     "deleteUnclear": {
       "body": "The app does not know whether your account has already been deleted: the server’s answer did not arrive. Try again or sign in again. If neither works any more, the account probably no longer exists. You can then remove everything that belongs to it from this device. Sync is switched off on this device; you can switch it on again in your profile.",
       "wipe": "Remove this account’s data from the device",
