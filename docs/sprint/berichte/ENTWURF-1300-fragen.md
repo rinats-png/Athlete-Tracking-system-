@@ -12,3 +12,7 @@
 10. `kydon.app` einrichten?
 11. Paket «KYDON-Formelvergleich-V2.zip» fehlt.
 12. Zwei Verlagsarbeiten von Hand lesen (Recherche, 10.1016/j.jsams.2026.03.021 und Schwimm-Stufentest).
+13. Methoden 17 und 20 mit Hinweis freigeben, 63 bis zur Fachprüfung zurückhalten? Bis zur Antwort alle drei in der Auslieferung nicht wählbar.
+14. «Lockeres Tempo», «Anforderungslücke», Wochenziel in Kilometern: fallen sie unter Entscheidung 10? Tabelle folgt aus `cloud/b-methoden-regeln`.
+15. Aufbewahrung der Löschvermerke: 30 Tage nur für Gesundheitszeilen gelöschter Personen, erst nach einer Ergänzung überall (`docs/sprint/AUFBEWAHRUNG-90-TAGE.md`, `cloud/s-supabase`); Rechtsprüfung nötig.
+16. Im Produktionsprojekt fehlen nach Aktenlage sieben Migrationen, nicht drei: mit der lesenden Abfrage nachsehen.
