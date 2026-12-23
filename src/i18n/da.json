@@ -1864,6 +1864,9 @@
     "plans": "To træningsplaner kører samtidig. Begge er bevaret — vælg, hvilken der fortsætter.",
     "openPlans": "Til planerne",
     "unsent": "På denne enhed ligger en gemt kopi med poster, der ikke synkroniseres.",
+    "updateRequired": "Denne version af KYDON er for gammel til at synkronisere. Dine poster bliver på denne enhed og kommer på kontoen efter opdateringen. Gem først det, du er ved at indtaste.",
+    "update": "Opdater nu",
+    "updating": "Opdaterer …",
     "storageFull": "Der er for lidt hukommelse på denne enhed til at synkronisere. Intet går tabt her, men nye poster når ikke frem til kontoen. Sikkerhedskopiér dine data i profilen, og frigør plads.",
     "unsentDeleted": "En atlet blev slettet på en anden enhed. Data, der kun fandtes her, er gemt på denne enhed."
   },

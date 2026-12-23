@@ -71,6 +71,28 @@ export function applyPendingUpdate(): boolean {
   return true
 }
 
+/** So lange wartet {@link updateNow} auf das Laden der neuen Fassung und danach auf ihre Übernahme. */
+const INSTALL_WAIT_MS = 30_000
+
+/** Ausdrücklich gewünscht: nach einer neuen Fassung fragen, sie abwarten und neu laden. */
+export async function updateNow(): Promise<void> {
+  try {
+    await registration?.update()
+    const next = registration?.installing
+    if (next?.state === 'installing') {
+      await new Promise<void>((done) => {
+        next.addEventListener('statechange', () => done())
+        window.setTimeout(done, INSTALL_WAIT_MS)
+      })
+    }
+  } catch {
+    /* Ohne Netz: neu laden zeigt die bisherige Fassung, verloren geht nichts. */
+  }
+  if (!applyPendingUpdate()) window.location.reload()
+  // Schiebt der Browser die Übernahme auf, lädt sonst niemand neu.
+  else window.setTimeout(() => window.location.reload(), RELOAD_WINDOW_MS)
+}
+
 export function setupPwaUpdates() {
   // In der Entwicklung und ohne Service Worker gibt es nichts zu registrieren —
   // dann still zurückkehren statt zu werfen.

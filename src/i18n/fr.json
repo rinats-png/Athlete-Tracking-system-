@@ -1864,6 +1864,9 @@
     "plans": "Deux plans d’entraînement sont en cours en même temps. Les deux sont conservés — choisis celui qui continue.",
     "openPlans": "Voir les plans",
     "unsent": "Cet appareil contient une copie avec des entrées qui ne sont pas synchronisées.",
+    "updateRequired": "Cette version de KYDON est trop ancienne pour la synchronisation. Tes entrées restent sur cet appareil et rejoindront ton compte après la mise à jour. Enregistre d’abord ce que tu es en train de saisir.",
+    "update": "Mettre à jour",
+    "updating": "Mise à jour …",
     "storageFull": "Il n’y a pas assez de mémoire sur cet appareil pour synchroniser. Rien n’est perdu ici, mais les nouvelles entrées n’arrivent pas dans ton compte. Sauvegarde tes données dans le profil et libère de l’espace.",
     "unsentDeleted": "Un athlète a été supprimé sur un autre appareil. Les données qui n’existaient qu’ici sont enregistrées sur cet appareil."
   },

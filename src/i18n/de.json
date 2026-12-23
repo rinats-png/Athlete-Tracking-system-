@@ -1864,6 +1864,9 @@
     "plans": "Zwei Trainingspläne laufen gleichzeitig. Beide sind erhalten — wähle, welcher weiterläuft.",
     "openPlans": "Zu den Plänen",
     "unsent": "Auf diesem Gerät liegt eine Sicherung mit Einträgen, die nicht abgeglichen werden.",
+    "updateRequired": "Diese KYDON-Version ist zu alt für den Abgleich. Deine Einträge bleiben auf diesem Gerät und gehen nach dem Aktualisieren ins Konto. Speichere zuerst, was du gerade eingibst.",
+    "update": "Jetzt aktualisieren",
+    "updating": "Wird aktualisiert …",
     "storageFull": "Auf diesem Gerät ist zu wenig Speicher für den Abgleich. Hier geht nichts verloren, aber Neues kommt nicht ins Konto. Sichere deine Daten im Profil und schaffe Platz.",
     "unsentDeleted": "Ein Athlet wurde auf einem anderen Gerät gelöscht. Angaben, die nur hier standen, sind auf diesem Gerät gesichert."
   },

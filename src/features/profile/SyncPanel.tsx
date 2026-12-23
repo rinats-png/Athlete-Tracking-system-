@@ -173,6 +173,7 @@ export function SyncPanel() {
             {report?.reason === 'not_signed_in' && <p className="text-ink-secondary" data-testid="sync-signed-out">{t('sync.signedOut')}</p>}
             {report?.reason === 'unknown' && <p className="text-ink-secondary" data-testid="sync-failed" role="status">{t('sync.failed')}</p>}
             {report?.reason === 'storage_full' && <p className="text-ink-secondary" data-testid="sync-storage-full" role="status">{t('syncAttention.storageFull')}</p>}
+            {report?.reason === 'update_required' && <p className="text-ink-secondary" data-testid="sync-update-required" role="status">{t('syncAttention.updateRequired')}</p>}
             {report?.reason === 'newer_version' && <p className="text-ink-secondary">{t('storage.newerTitle')}</p>}
             {report && report.reason == null && (
               <p className="text-ink-secondary">
