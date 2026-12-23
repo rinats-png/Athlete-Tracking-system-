@@ -128,10 +128,10 @@ export const PROFILE_AXES: Record<string, ProfileAxis> = {
   },
   run_economy: {
     id: 'run_economy',
-    name: { de: 'Laufökonomie (Näherung)', en: 'Run economy (approximation)' },
+    name: { de: 'Laufökonomie', en: 'Run economy' },
     meaning: {
-      de: 'Wie nah an der Schwellenpace ein Rennen gehalten wird. Ersetzt keine Spiroergometrie.',
-      en: 'How close to threshold pace a race is held. Does not replace spiroergometry.',
+      de: 'Sauerstoffverbrauch bei gleichbleibendem Tempo. Braucht eine Spiroergometrie; KYDON misst ihn nicht.',
+      en: 'Oxygen uptake at a steady pace. Needs spiroergometry; KYDON does not measure it.',
     },
     source: { kind: 'metric', metricKey: 'run_economy_score', direction: 'higher_is_better' },
     // Kein Test speichert diese Kennzahl. Die Achse gilt als «noch nicht messbar», bis ein belegter Wert angeschlossen ist.
@@ -157,12 +157,14 @@ export const PROFILE_AXES: Record<string, ProfileAxis> = {
   },
   swim_technique: {
     id: 'swim_technique',
-    name: { de: 'Technikwert Schwimmen', en: 'Swim technique' },
+    name: { de: 'Schwimmtechnik', en: 'Swim technique' },
     meaning: {
-      de: 'Zuglänge im Verhältnis zur Geschwindigkeit. Trennt zwei Schwimmer mit gleicher Ausdauer.',
-      en: 'Stroke length relative to speed. Separates two swimmers with equal endurance.',
+      de: 'Zuglänge und Zugfrequenz bei gleichem Tempo. KYDON bewertet die Technik nicht.',
+      en: 'Stroke length and stroke rate at the same pace. KYDON does not score technique.',
     },
     source: { kind: 'metric', metricKey: 'swim_technique_score', direction: 'higher_is_better' },
+    // Der Punktwert ist ausgeblendet (`retiredMetrics.ts`): Seine Grenzen haben keine Quelle.
+    pending: true,
   },
   load_carriage: {
     id: 'load_carriage',

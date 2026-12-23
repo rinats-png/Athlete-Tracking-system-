@@ -1,3 +1,5 @@
+import { ratingContextOf } from '@/domain/rating'
+import { judgedBetween } from '@/domain/performanceAssessment'
 import { protocolKey } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
 import { lookupPercentile } from '@/domain/benchmark'
@@ -5,7 +7,7 @@ import type { RatingContext } from '@/domain/referenceSelection'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { assessQuality, type QualityPerson } from '@/domain/dataQuality'
 import { coveredDimensions } from '@/domain/assessment'
-import { comparableDevice, comparableResults, daysBetween, hasRatioScale, judgeAgainst, MIN_POINTS_FOR_VERDICT, readingStep, type JudgedComparison } from '@/domain/change'
+import { comparableDevice, comparableResults, daysBetween, hasRatioScale, MIN_POINTS_FOR_VERDICT, readingStep, type JudgedComparison } from '@/domain/change'
 import { localDay } from '@/domain/diary'
 import { studentT975 } from '@/domain/studentT'
 import { sameDevice } from '@/domain/sameDevice'
@@ -204,7 +206,7 @@ export interface BaselineComparison {
  * heute — und ausdrücklich mit dem Zeitraum daneben, denn 4 % in acht Wochen
  * und 4 % in zwei Jahren sind nicht dieselbe Aussage.
  */
-export function baselineComparisons(results: StoredResult[]): BaselineComparison[] {
+export function baselineComparisons(results: StoredResult[], context?: RatingContext): BaselineComparison[] {
   const bySlug = new Map<string, StoredResult[]>()
   for (const result of results) {
     if (result.score == null) continue
@@ -223,7 +225,7 @@ export function baselineComparisons(results: StoredResult[]): BaselineComparison
     if (sorted.length < 2) continue
     const baseline = sorted[0]
     const current = sorted[sorted.length - 1]
-    const judged = judgeAgainst(results, current, [baseline])
+    const judged = judgedBetween(results, current, [baseline], context)
     out.push({
       testSlug,
       baseline,
@@ -284,7 +286,7 @@ export function compareAssessments(
 
       const otherProtocol = !otherDevice && b != null && a != null && protocolKey(a) !== protocolKey(b)
 
-      const judged = test && !otherDevice && !otherProtocol && b?.score != null && a?.score != null ? judgeAgainst(data.results, a, [b]) : null
+      const judged = test && !otherDevice && !otherProtocol && b?.score != null && a?.score != null ? judgedBetween(data.results, a, [b], data.profile && ratingContextOf(data.profile)) : null
 
       return {
         testSlug,
