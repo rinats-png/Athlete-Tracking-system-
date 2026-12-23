@@ -50,7 +50,6 @@
 "i4e5og": "Armene forbliver strakte (træk fra overkroppen), bevægelsen diagonalt gennem midterlinjen, kontrolleret excentrisk fase.",
 "of59y3": "Armdominans (biceps trækker), ingen hofterotation (ren armbevægelse), for tung vægt med sving.",
 "qoitbg": "Primært: obliqui (dynamisk diagonalt), rotatorer i overkroppen. Sekundært: skulder (føring), hofterotatorer, underarme.",
-"1ebhr0m": "Diagonal rotationsstyrke, kinetisk kæde (ben-overkrop-arm), styrkeudholdenhed i overkroppen, sportsspecifikt slag-/kastemønster.",
 "xjvhmp": "Golf (svingdiagonal!), tennis, baseball, kampsport (slag med nedadgående/opadgående bue), håndbold, hockey, atletik (diskos/spyd), roning (supplement).",
 "2gapqf": "Tag en tung håndvægt/kettlebell i én hånd som en kuffert, rejs dig (hinge).",
 "1f9fouv": "Gå oprejst: stabilisér aktivt kropsstammen sidelæns mod den ensidige belastning (anti-lateralfleksion!), skulderbladet pakket.",
@@ -90,14 +89,12 @@
 "2s1g6d": "Primært: rectus abdominis, de skrå mavemuskler (excentrisk mod ekstension). Sekundært: latissimus, serratus, hoftebøjere (kontrolleret excentrisk), skulderbælte.",
 "1djo19d": "Excentrisk anti-ekstensionsstyrke, kobling mellem krop og latissimus, maksimalstyrke i core.",
 "xd7ggn": "Rollout er en avanceret form for anti-ekstensionsarbejde: den belaster mavemusklerne excentrisk med en lang vægtstang. Koblingen mellem overkrop og latissimus svarer biomekanisk til overkroppens overførselsfunktion ved slag, kast og tunge løft (frontsquat, lockout i dødløft). Vores anvisning: først med et sikkert plankegrundlag (60 s+).",
-"p3w0a7": "Kropsstammen skal kunne skabe OG forhindre rotation – Pallof press træner forhindringen (anti-rotation) isoleret og progressivt doserbart. Denne evne bruges til kraftoverførslen ved ensidige aktioner (enarmstræk, kast, slag, retningsskift). Den er en mulig indgang til rotationsstyrketræning: mestr først anti-rotation, belast derefter rotationen (medicinbold).",
 "uurgli": "Dead bug træner præcis løbe-/svømmemønstret: diagonal bevægelse af lemmerne med stiv kropsstamme og neutral lænd. I modsætning til sit-ups forbliver rygsøjlen i neutral position, mens bugvæggen arbejder mod lemmernes vægtstænger – en enkel form for anti-ekstensionstræning til begyndelsen. Den indbyggede vejrtrækningskoordination øver bracing med flydende vejrtrækning.",
 "kn2tah": "Kontralateral ryg-/hoftekoordination, anti-rotationsstabilitet, multifidus-aktivering, øvelse fra McGills \"Big 3\".",
 "x02i52": "Bird dog er en af McGills \"Big 3\"-øvelser: den træner den kontralaterale kobling mellem krop og hofte uden ekstra belastning og den segmentale kontrol af rygsøjlen, der bruges ved ensidige idrætsbelastninger (løb, kast, roning).",
 "1f63r5x": "Maksimal/excentrisk styrke i adduktorerne, kombineret med lateral stivhed i kroppen.",
 "1mo2pek": "Fodbold, håndbold, ishockey, rugby, kampsport (spark, guard), skiløb, atletik (sprint/spring), tennis.",
 "nutqz7": "Landmine er en form for belastet rotationstræning af kroppen i stående: vægtstangen giver stigende modstand til siden med samtidigt krav om anti-fleksion fremad. Den træner overkroppens rotation som kraftproducent OG -overfører i en oprejst, sportstypisk position – broen mellem Pallof press (anti-rotation) og medicinboldkast (eksplosiv rotation). Hos kvindelige håndboldspillere øgede otte ugers rotationstræning i slynger kastehastigheden med omkring 3 % (Dahl & van den Tillaar, J Hum Kinet); landmine blev ikke undersøgt dér.",
-"1sjlgw": "Woodchop træner den diagonale rotationskæde fra benet over overkroppen ud i armene – det fælles bevægelsesmønster i golfsving, tennisforhånd, diskoskast og slagkombinationer. Kabelføringen giver præcis dosering og konstant spænding i begge retninger (løft/hug), hvilket gør øvelsen til et alsidigt redskab til rotationsstyrke. Positionen kan varieres fra stående over knælende til split stance afhængigt af sportsgren.",
 "pgr39q": "Suitcase carry træner anti-lateralfleksionsstyrke i kropsstammen under gang: den ubelastede side skal arbejde maksimalt mod vipningen – en funktion i kropsstammen, der kræves ved løb (bækkenstabilisering), ved ensidig bæring (tactical) og ved al asymmetrisk sportsbelastning. Kombinerer grebsudholdenhed med coretræning i én helkropsøvelse.",
 "1g8tedx": "Stir the pot kombinerer plankens anti-ekstension med ustabil skulderstøtte og roterende forstyrrelsesmomenter – samtidig. Kroppen skal her stabilisere mod konstant skiftende kræfter fra alle retninger. Det er et sluttrin i plankeprogressionen for atleter, hvis idræt belaster kroppen i flere retninger (brydning, roning).",
 "170pfj7": "Progressionen går fra grundlæggende dynamisk mavestyrke (knee raise) til CrossFit-konkurrenceformen (toes-to-bar). Afgørende er bagudvipningen af bækkenet: den aktiverer rectus abdominis i dens anatomiske hovedfunktion (retroversion af bækkenet) i stedet for kun at belaste hoftebøjerne – den hyppigste fejl ved benløft. Hængekomponenten træner samtidig grebsudholdenhed og skulderstabilitet.",
@@ -107,5 +104,8 @@
 "m9otwg": "Løb (kontralateral kontrol af kroppen!), svømning, kampsport, motionsidræt, holdsport, roning, cykling, ungdom.",
 "bteixc": "Universel: løb, roning, holdsport, kampsport, motionsidræt, cykling, vægtløftning (forberedelse til bracing).",
 "16l3si8": "Copenhagen-øvelsen blev populær i fodbold. Den belaster adduktorerne hårdt og med excentrisk fokus – opbyg dosis langsomt.",
-"jlmsz": "Kun armene bevæger sig (ingen rotation i overkroppen), rundet lænd under belastning, for tung bold med sving."
+"jlmsz": "Kun armene bevæger sig (ingen rotation i overkroppen), rundet lænd under belastning, for tung bold med sving.",
+"1kma9cm": "Kroppens midte skal kunne skabe OG forhindre rotation – i Pallof press er opgaven at forhindre den (antirotation). Evnen bruges til at overføre kraft i ensidige handlinger (enarms træk, kast, slag, retningsskift). Det er en mulig indgang til rotationsstyrketræning: først mestre antirotation, derefter belaste rotationen (medicinbold).",
+"8acv97": "Diagonal rotationsstyrke, kinetisk kæde (ben-krop-arm), styrkeudholdenhed i kroppens midte, slag- og kastemønster.",
+"puyhmf": "Woodchop fører en diagonal rotation fra benet gennem kroppens midte ud i armene. Med kablet kan du indstille belastningen, i begge retninger (løft/hug). Stillingen kan varieres fra stående til knælende eller split stance."
 }
