@@ -179,14 +179,29 @@ test('S2 ein Entwurf des anderen Testtags wandert nicht mit', async ({ page }) =
   await go(page, `/trainer/gruppentest?test=sprint_30m&tag=${TODAY}&testtag=d1`)
   const draft = (id: string) => page.evaluate((key) => JSON.parse(sessionStorage.getItem(key) ?? '{}') as Record<string, number>, `kydon.draft.group.sprint_30m|${TODAY}|${id}`)
   const select = (id: string) => page.getByTestId('testday-select').selectOption(id)
+  const method = page.getByTestId('method-field').locator('select')
+  await method.selectOption('light_gate')
   await page.getByLabel('Jonas Weber').fill('5.1')
+  const stays = async () => {
+    expect(await draft('d1')).toEqual({ 'kader-jonas': 5.1 })
+    expect(await draft('d1#meta')).toEqual({ method: 'light_gate', variant: {} })
+    expect(await draft('d2')).toEqual({ 'kader-tim': 3.3 })
+    expect(await draft('d2#meta')).toEqual({ method: 'contact_mat', variant: {} })
+  }
+  const inFields = async () => {
+    await expect(page.getByLabel('Jonas Weber')).toHaveValue(/^5[.,]1$/)
+    await expect(page.getByLabel('Tim Berger')).toHaveValue('')
+    await expect(method).toHaveValue('light_gate')
+  }
   await select('d2')
-  await expect(page.getByLabel('Jonas Weber')).toHaveValue(/^5[.,]1$/)
+  await expect(page.getByLabel('Jonas Weber')).toHaveValue('')
+  await expect(page.getByLabel('Tim Berger')).toHaveValue(/^3[.,]3$/)
+  await stays()
   await select('d1')
-  await expect(page.getByLabel('Jonas Weber')).toHaveValue(/^5[.,]1$/)
-  await expect(page.getByLabel('Tim Berger')).toHaveValue('')
-  expect(await draft('d1')).toEqual({ 'kader-jonas': 5.1 })
-  expect(await draft('d2')).toEqual({ 'kader-tim': 3.3 })
+  await inFields()
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await inFields()
+  await stays()
 })
 
 test.describe('Testtag löschen', () => {

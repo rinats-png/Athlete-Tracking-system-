@@ -535,7 +535,10 @@
     "forRounds_other": "für {{count}} Runden",
     "againDay_one": "{{count}} Person hat an diesem Tag schon einen Wert. Als weiteren Wert speichern",
     "againDay_other": "{{count}} Personen haben an diesem Tag schon einen Wert. Als weitere Werte speichern",
-    "typedValue": "Eingetippt: {{value}}"
+    "typedValue": "Eingetippt: {{value}}",
+    "openElsewhere_one": "In «{{day}}» liegt noch {{count}} ungespeicherte Eingabe.",
+    "openElsewhere_other": "In «{{day}}» liegen noch {{count}} ungespeicherte Eingaben.",
+    "openElsewhereGo": "Zu «{{day}}»"
   },
   "coachDash": {
     "intro": "Eine Zeile je Athlet, sortiert nach Aufmerksamkeitsbedarf. Die Liste soll die Arbeit vorgeben, nicht das Alphabet.",

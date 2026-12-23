@@ -34,6 +34,15 @@ function claim(key: string): void {
 export function readDraft(key: string): Entries {
   try {
     claim(key)
+    return peekDraft(key)
+  } catch {
+    return {}
+  }
+}
+
+/** Nur nachsehen, ohne einen Entwurf ohne Testtag-Kennung an diesen Schlüssel zu binden. */
+export function peekDraft(key: string): Entries {
+  try {
     const raw: unknown = JSON.parse(sessionStorage.getItem(PREFIX + key) ?? '{}')
     if (!raw || typeof raw !== 'object') return {}
     return Object.fromEntries(Object.entries(raw).filter((e): e is [string, number] => typeof e[1] === 'number' && Number.isFinite(e[1])))

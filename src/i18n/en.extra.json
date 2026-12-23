@@ -535,7 +535,10 @@
     "forRounds_other": "for {{count}} rounds",
     "againDay_one": "{{count}} person already has a value on this day. Save as an additional value",
     "againDay_other": "{{count}} people already have a value on this day. Save as additional values",
-    "typedValue": "Typed: {{value}}"
+    "typedValue": "Typed: {{value}}",
+    "openElsewhere_one": "“{{day}}” still has {{count}} unsaved entry.",
+    "openElsewhere_other": "“{{day}}” still has {{count}} unsaved entries.",
+    "openElsewhereGo": "Go to “{{day}}”"
   },
   "coachDash": {
     "intro": "One row per athlete, sorted by who needs attention. The list should set the work, not the alphabet.",

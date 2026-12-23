@@ -535,7 +535,10 @@
     "forRounds_other": "for {{count}} runder",
     "againDay_one": "{{count}} person har allerede en verdi denne dagen. Lagre som en ekstra verdi",
     "againDay_other": "{{count}} personer har allerede en verdi denne dagen. Lagre som ekstra verdier",
-    "typedValue": "Tastet inn: {{value}}"
+    "typedValue": "Tastet inn: {{value}}",
+    "openElsewhere_one": "I «{{day}}» ligger det fortsatt {{count}} inntasting som ikke er lagret.",
+    "openElsewhere_other": "I «{{day}}» ligger det fortsatt {{count}} inntastinger som ikke er lagret.",
+    "openElsewhereGo": "Gå til «{{day}}»"
   },
   "coachDash": {
     "intro": "Én rad per utøver, sortert etter hvem som trenger oppmerksomhet. Listen skal styre arbeidet, ikke alfabetet.",

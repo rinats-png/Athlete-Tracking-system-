@@ -60,13 +60,28 @@ test('Gruppentest: das Messverfahren übersteht das Neuladen mit den Werten', as
     .toEqual(['light_gate'])
 })
 
+/**
+ * Jeder Entwurf bleibt bei seinem Testtag, samt Gerät und Variante: wanderte er
+ * mit, stünde er leicht unter dem falschen Verfahren. Gelöscht wird dabei nichts.
+ */
 test('Gruppentest: der Wechsel des Testtags löscht keine eingetippten Werte', async ({ page }) => {
   const day = (id: string, title: string) => ({ id, title, plannedOn: DAY, testSlugs: ['grip_strength'], athleteIds: ['p-0', 'p-1'], createdAt: `${DAY}T08:00:00.000Z` })
   await seed(page, [day('a', 'Halle A'), day('b', 'Halle B')])
   await go(page, `/trainer/gruppentest?test=grip_strength&tag=${DAY}&testtag=a`)
-  await page.getByLabel('Person 0', { exact: true }).fill('40')
+  const field = page.getByLabel('Person 0', { exact: true })
+  const session = () =>
+    page.evaluate((d) => ['a', 'a#meta', 'b'].map((k) => sessionStorage.getItem(`kydon.draft.group.grip_strength|${d}|${k}`)), DAY)
+  await field.fill('40')
+  const before = await session()
+  expect(JSON.parse(before[0]!)).toEqual({ 'p-0': 40 })
   await page.getByTestId('testday-select').selectOption('b')
-  await expect(page.getByLabel('Person 0', { exact: true })).toHaveValue('40')
+  await expect(field).toHaveValue('')
+  expect(await session()).toEqual([before[0], before[1], null])
+  await page.getByTestId('testday-select').selectOption('a')
+  await expect(field).toHaveValue('40')
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect(field).toHaveValue('40')
+  expect(await session()).toEqual([before[0], before[1], null])
 })
 
 test('Gruppentest: beim Datumswechsel gehört das Messverfahren zu den Werten des Tages', async ({ page }) => {
