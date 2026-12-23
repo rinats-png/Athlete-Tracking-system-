@@ -33,6 +33,7 @@ const GERUEST = `
   create table public.athletes (id uuid primary key, user_id uuid, first_name text, last_name text, birth_date date);
   create table public.coach_athlete_links (coach_id uuid, athlete_id uuid, status text);
   grant usage on schema public, auth to anon, authenticated;
+  grant select on public.athletes, public.coach_athlete_links to authenticated;
   alter default privileges in schema public grant all on tables to anon, authenticated;
 `
 

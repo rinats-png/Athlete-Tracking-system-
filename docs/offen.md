@@ -10,6 +10,16 @@ Stand: 23. Dezember 2026
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
 
+## TRF-1 — Trainerfreigabe (`cloud/b-trainerfreigabe`, gebaut, nicht abgenommen)
+
+| Offen | Wartet auf |
+|---|---|
+| Unabhängige Gegenprüfung; Lauf gegen den echten lokalen Stack (bisher nur Postgres mit Gerüst) | Abnahme |
+| Menschliche Rechtsprüfung des Texts zu den vier Freigaben (de, en; die Erklärung in der App in 8 Sprachen ist maschinell formuliert) | Betreiber |
+| Wie lange der Nachweis (`plan_share_events`) aufbewahrt wird: heute so lange wie die Zuweisung (180 Tage / 30 Tage, Kontolöschung nimmt ihn mit) | Rechtsprüfung |
+| Migration `20261223190000` nicht eingespielt; vor der App einspielen | Freigabe |
+| Migration B (`a_refuse_deleted`) darf den Widerruf nicht blockieren | Sitzung Supabase / Architektur |
+
 ## Stand 23.12., 19:00 — was offen ist ([Bericht](sprint/berichte/2026-12-23_1900.md))
 
 | Offen | Wartet auf |

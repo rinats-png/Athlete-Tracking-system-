@@ -24,6 +24,11 @@ export interface Assignment {
    * `false` auch dann, wenn der Server die Spalte noch nicht kennt.
    */
   shareDetails: boolean
+  /**
+   * «Sätze» steht auf dem Server an, aber ohne eigene Handlung der Person
+   * (Vorauswahl vor Migration 20261223190000). Gilt nicht, wird neu erfragt.
+   */
+  detailsUnclear: boolean
   createdAt: string
   /** Nur beim Athleten gelesen; der Trainer braucht ihn nicht zurück. */
   payload?: unknown
@@ -64,8 +69,10 @@ async function ready(): Promise<Ready> {
 
 const fail = (reason: 'unavailable' | 'not_signed_in' | 'failed'): { ok: false; reason: typeof reason } => ({ ok: false, reason })
 
-type Row = { id: string; athlete_id: string; name: string; status: AssignmentStatus; share_done: boolean; share_results: boolean; share_hr: boolean; share_details?: boolean; created_at: string; payload?: unknown }
-const toAssignment = (r: Row, withPayload: boolean): Assignment => ({ id: r.id, athleteId: r.athlete_id, name: r.name, status: r.status, shareDone: r.share_done, shareResults: r.share_results, shareHr: r.share_hr, shareDetails: r.share_details === true, createdAt: r.created_at, ...(withPayload ? { payload: r.payload } : {}) })
+type Row = { id: string; athlete_id: string; name: string; status: AssignmentStatus; share_done: boolean; share_results: boolean; share_hr: boolean; share_details?: boolean; share_details_confirmed_at?: string | null; created_at: string; payload?: unknown }
+/** `undefined`: der Server kennt die Bestätigung noch nicht, dann bleibt es beim alten Verhalten. */
+const unclear = (r: Row) => r.share_details === true && r.share_details_confirmed_at === null
+const toAssignment = (r: Row, withPayload: boolean): Assignment => ({ id: r.id, athleteId: r.athlete_id, name: r.name, status: r.status, shareDone: r.share_done, shareResults: r.share_results, shareHr: r.share_hr, shareDetails: r.share_details === true && !unclear(r), detailsUnclear: unclear(r), createdAt: r.created_at, ...(withPayload ? { payload: r.payload } : {}) })
 
 const COLUMNS = 'id, athlete_id, name, status, share_done, share_results, share_hr, created_at'
 
@@ -75,7 +82,7 @@ const COLUMNS = 'id, athlete_id, name, status, share_done, share_results, share_
  * ohne sie — sonst fiele die ganze Liste aus.
  */
 async function selectAssignments(supabase: Client, columns: string, filter: (q: any) => any, limit: number): Promise<Row[] | null> {
-  for (const cols of [`${columns}, share_details`, columns]) {
+  for (const cols of [`${columns}, share_details, share_details_confirmed_at`, `${columns}, share_details`, columns]) {
     const { data, error } = await filter(supabase.from('plan_assignments').select(cols)).order('created_at', { ascending: false }).limit(limit)
     if (!error && Array.isArray(data)) return data as Row[]
   }
@@ -102,6 +109,25 @@ export async function setShares(id: string, shares: Shares): Promise<AssignResul
   if (!r.supabase) return fail(r.error)
   const { data, error } = await r.supabase.rpc('set_plan_assignment_share', { p_id: id, p_done: shares.done, p_results: shares.results, p_hr: shares.hr })
   return error ? fail('failed') : { ok: true, value: data === true }
+}
+
+/** Fassung des Erklärtexts zu den Freigaben (offers.basis, offers.detailsNote); bei jeder Textänderung anheben. */
+export const SHARE_TEXT_VERSION = '2026-12-23'
+
+/**
+ * Athlet: alle Freigaben setzen, mit Nachweis. `details: null` = dazu nichts
+ * gesagt, der Stand bleibt. Kennt der Server die Funktion noch nicht, gehen die
+ * beiden alten Aufrufe raus.
+ */
+export async function setAllShares(id: string, shares: Shares, details: boolean | null): Promise<AssignResult<boolean>> {
+  const r = await ready()
+  if (!r.supabase) return fail(r.error)
+  const { data, error } = await r.supabase.rpc('set_plan_shares', { p_id: id, p_done: shares.done, p_results: shares.results, p_hr: shares.hr, p_details: details, p_text: SHARE_TEXT_VERSION })
+  if (!error) return { ok: true, value: data === true }
+  if (error.code !== 'PGRST202') return fail('failed')
+  const base = await setShares(id, shares)
+  if (!base.ok || !base.value || details === null) return base
+  return setDetailsShare(id, shares.done && details)
 }
 
 /**
