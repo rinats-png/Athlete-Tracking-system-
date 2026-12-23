@@ -7700,6 +7700,13 @@
       "goal": "Varje person mot sina egna mål, som andel av vägen. Målen är olika högt satta.",
       "foot_development": "Tillbakagång",
       "foot_goal": "Målet nått"
+    },
+    "first": {
+      "title": "Bara en mätning",
+      "intro": "Utvecklingen syns från den andra likadana mätningen. Redan nu går det att sätta ett mål och en tid.",
+      "offer": "{{test}}: sätt ett mål, planera den andra mätningen",
+      "preset": "Utan eget val räknas upprepningen som förfallen efter {{days}} dagar. Det är KYDONs förval, inget belagt intervall.",
+      "own": "Ditt eget intervall: {{days}} dagar."
     }
   },
   "outlook": {

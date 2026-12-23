@@ -7700,6 +7700,13 @@
       "goal": "Chaque personne par rapport à ses propres objectifs, en part du chemin. Les objectifs n’ont pas la même hauteur.",
       "foot_development": "Recul",
       "foot_goal": "Objectif atteint"
+    },
+    "first": {
+      "title": "Une seule mesure",
+      "intro": "L’évolution apparaît à partir de la deuxième mesure identique. Déjà possible : un objectif et une date.",
+      "offer": "{{test}} : fixer un objectif, planifier la deuxième mesure",
+      "preset": "Sans choix de votre part, la répétition est due après {{days}} jours. C’est le réglage de KYDON, pas un intervalle établi par des études.",
+      "own": "Votre intervalle : {{days}} jours."
     }
   },
   "outlook": {

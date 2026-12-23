@@ -283,6 +283,22 @@ test.describe('ohne Norm nie leer', () => {
     await expect(panel.getByTestId('bezug-test-plank_hold').first()).toContainText('Eine Messung')
     await expect(panel.getByText('erst eine Messung').first()).toBeVisible()
     await expect(panel.locator('a[href="/tests/plank_hold"]').first()).toBeVisible()
+    // Ziel und zweiter Termin direkt hier, nichts vorausgewählt, der Abstand benannt.
+    const erste = panel.getByTestId('bezug-erste-plank_hold')
+    await expect(erste.getByRole('button', { name: 'Ziel setzen' })).toBeVisible()
+    await expect(erste.getByTestId('bezug-abstand')).toContainText('KYDON-Vorgabe')
+    await expect(erste.getByTestId('plan-retest')).toBeVisible()
+    await expect(erste.locator('[aria-pressed="true"]')).toHaveCount(0)
+    const wochen = erste.locator('[data-testid^="retest-weeks-"]')
+    if (await wochen.count()) {
+      await wochen.last().click()
+      await expect(erste.getByTestId('retest-planned')).toBeVisible()
+      await expect(erste.getByTestId('bezug-abstand')).toContainText('Dein eigener Abstand')
+    }
+    await erste.getByRole('button', { name: 'Ziel setzen' }).click()
+    await expect(erste.locator('input').first()).toHaveValue('')
+    await page.setViewportSize({ width: 320, height: 640 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0)
   })
 })
 

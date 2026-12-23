@@ -7700,6 +7700,13 @@
       "goal": "Jede Person gegen ihre eigenen Ziele, als Anteil des Wegs. Die Ziele sind verschieden hoch gesetzt.",
       "foot_development": "Rückschritt",
       "foot_goal": "Ziel erreicht"
+    },
+    "first": {
+      "title": "Erst eine Messung",
+      "intro": "Ab der zweiten gleichen Messung zeigt sich eine Entwicklung. Jetzt schon möglich: ein Ziel und ein Termin.",
+      "offer": "{{test}}: Ziel setzen, zweite Messung planen",
+      "preset": "Ohne eigene Wahl gilt die Wiederholung nach {{days}} Tagen als fällig. Das ist die KYDON-Vorgabe, kein belegter Abstand.",
+      "own": "Dein eigener Abstand: {{days}} Tage."
     }
   },
   "outlook": {

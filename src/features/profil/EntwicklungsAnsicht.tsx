@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { axisLabel, isPendingAxis } from '@/data/profileAxes'
@@ -5,6 +6,11 @@ import { getTest } from '@/data/testCatalog'
 import { axisDevelopment, developmentRows, periodOf, type AxisDevelopment, type DevelopmentRow } from '@/domain/profilBezug'
 import type { RatingContext } from '@/domain/referenceSelection'
 import { useLocale } from '@/features/shared/useLocale'
+import { GoalBlock } from '@/features/shared/GoalBlock'
+import { PlanRetest } from '@/features/history/PlanRetest'
+import { intervalFor, type ReminderSettings } from '@/domain/reminders'
+import { reminderSettingsOf } from '@/features/shared/profileContext'
+import { useAppData } from '@/lib/store/AppDataProvider'
 import { pick } from '@/i18n/pick'
 import { formatDate, type UnitSystem } from '@/lib/format'
 import { formatChange, formatLimit, formatResultValue } from '@/lib/resultView'
@@ -23,6 +29,10 @@ export function EntwicklungsAnsicht({ results, disciplineId, units, context }: {
   const rows = developmentRows(results, disciplineId, context)
   const axes = axisIdsFor(disciplineId).map((axisId) => ({ axisId, ...axisDevelopment(rows, axisId) }))
   const rest = rows.filter((r) => r.axisIds.length === 0)
+  // Jeder Test einmal, auch wenn er auf mehrere Achsen einzahlt.
+  const firsts = rows.filter((r) => r.verdict === 'first')
+  const { data } = useAppData()
+  const reminders = reminderSettingsOf(data.profile)
   const spokes: Spoke[] = axes.map((a) => ({
     id: a.axisId,
     level: LEVEL[a.state],
@@ -48,6 +58,13 @@ export function EntwicklungsAnsicht({ results, disciplineId, units, context }: {
         <BezugsNetz spokes={spokes} rings={[1 / 3, 2 / 3, 1]} label={t('profilBezug.development.chart')} />
         <p className="px-4 text-center text-[12px] text-ink-secondary">{t('profilBezug.development.legend')}</p>
       </div>
+      {firsts.length > 0 && (
+        <div className="mt-3 border-t border-line px-4 pt-3 print:hidden" data-testid="bezug-erste">
+          <p className="label-tag">{t('profilBezug.first.title')}</p>
+          <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">{t('profilBezug.first.intro')}</p>
+          {firsts.map((row) => <FirstMeasurement key={row.testSlug} row={row} settings={reminders} open={firsts.length === 1} />)}
+        </div>
+      )}
       <ol className="mt-2 px-4 pb-3">
         {axes.map((a, i) => (
           <li key={a.axisId} className="border-t border-line py-2 print:py-1" data-testid={`bezug-achse-${a.axisId}`}>
@@ -70,6 +87,28 @@ export function EntwicklungsAnsicht({ results, disciplineId, units, context }: {
         </div>
       )}
     </div>
+  )
+}
+
+/** Was nach der ersten Messung möglich ist: ein Ziel und ein Termin. Nichts ist vorausgewählt. */
+function FirstMeasurement({ row, settings, open }: { row: DevelopmentRow; settings: ReminderSettings; open: boolean }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const [shown, setShown] = useState(open)
+  const name = pick(getTest(row.testSlug)?.name, locale) ?? row.testSlug
+  return (
+    <details open={shown} onToggle={(e) => setShown(e.currentTarget.open)} data-testid={`bezug-erste-${row.testSlug}`}>
+      <summary className="flex min-h-11 cursor-pointer items-center text-[14px] font-medium [overflow-wrap:anywhere]">{t('profilBezug.first.offer', { test: name })}</summary>
+      {shown && (
+        <div className="pb-2">
+          <GoalBlock result={row.current} />
+          <p className="px-4 pt-2 text-[12px] leading-relaxed text-ink-secondary" data-testid="bezug-abstand">
+            {t(settings.reminderIntervalDays[row.testSlug] == null ? 'profilBezug.first.preset' : 'profilBezug.first.own', { days: intervalFor(row.testSlug, settings) })}
+          </p>
+          <PlanRetest slug={row.testSlug} className="mt-2" />
+        </div>
+      )}
+    </details>
   )
 }
 

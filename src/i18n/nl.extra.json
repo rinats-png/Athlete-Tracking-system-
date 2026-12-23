@@ -7700,6 +7700,13 @@
       "goal": "Elke persoon ten opzichte van de eigen doelen, als deel van de weg. De doelen liggen niet even hoog.",
       "foot_development": "Achteruitgang",
       "foot_goal": "Doel bereikt"
+    },
+    "first": {
+      "title": "Nog maar één meting",
+      "intro": "Ontwikkeling is zichtbaar vanaf de tweede gelijke meting. Nu al mogelijk: een doel en een datum.",
+      "offer": "{{test}}: doel instellen, tweede meting plannen",
+      "preset": "Zonder eigen keuze geldt de herhaling na {{days}} dagen als verschuldigd. Dat is de standaard van KYDON, geen onderbouwd interval.",
+      "own": "Je eigen interval: {{days}} dagen."
     }
   },
   "outlook": {
