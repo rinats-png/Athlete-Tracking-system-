@@ -1,0 +1,38 @@
+--- I: Bestätigung durch die nächste Messung (8 Tage davor)
+nichts verändert               gemeldet 4.5% | davon bestätigt 45.3%, nicht 54.7% | bestätigt an allen 2.1% (schlechter 0.9%)
+bleibend +1 SD                 gemeldet 10.1% | davon bestätigt 76.7%, nicht 23.3% | bestätigt an allen 7.8% (schlechter 0.1%)
+bleibend +2 SD                 gemeldet 31.3% | davon bestätigt 91.8%, nicht 8.2% | bestätigt an allen 28.7% (schlechter 0.0%)
+bleibend +3 SD                 gemeldet 58.9% | davon bestätigt 98.1%, nicht 1.9% | bestätigt an allen 57.8% (schlechter 0.0%)
+einmalig +2 SD, dann zurück    gemeldet 30.0% | davon bestätigt 44.9%, nicht 55.1% | bestätigt an allen 13.5% (schlechter 0.0%)
+einmalig +4 SD, dann zurück    gemeldet 81.8% | davon bestätigt 55.1%, nicht 44.9% | bestätigt an allen 45.1% (schlechter 0.0%)
+--- J: am selben Tag wiederholt, nichts verändert (8 Tage davor, Tagesanteil 60 %)
+1× heute: letzte 4.1% | mindestens eine Meldung 4.1% | wiederholt bis «besser» 2.3%
+2× heute: letzte 4.8% | mindestens eine Meldung 7.8% | wiederholt bis «besser» 3.9%
+3× heute: letzte 4.2% | mindestens eine Meldung 9.4% | wiederholt bis «besser» 4.8%
+5× heute: letzte 4.3% | mindestens eine Meldung 12.6% | wiederholt bis «besser» 6.5%
+--- K: bester aus wechselnder Zahl der Versuche, nichts verändert (Versuch streut wie der Tag)
+immer 3              Ergebnis 4.4% der Urteile (ohne Urteil 0.0%) | Trend 4.6% (ohne 0.0%)
+zuletzt 5 statt 2    Ergebnis – der Urteile (ohne Urteil 100.0%) | Trend – (ohne 100.0%)
+halb 2, halb 5       Ergebnis 4.4% der Urteile (ohne Urteil 0.0%) | Trend 5.0% (ohne 0.0%)
+zufällig 1–5         Ergebnis 3.3% der Urteile (ohne Urteil 77.2%) | Trend 4.8% (ohne 93.8%)
+--- L: Wirkung einer Entscheidung auf dem Weg der App, nichts verändert
+kein Wechsel                       grip_strength          gemeldet 0.1% (ohne Urteil 5.1%)
+Gerät neu ab Entscheidung, +3 SD   grip_strength          gemeldet 0.0% (ohne Urteil 100.0%)
+Gerät neu ab Entscheidung, +3 SD   countermovement_jump   gemeldet 0.0% (ohne Urteil 100.0%)
+ungebunden, +3 SD                  cooper_12min           gemeldet 25.7% (ohne Urteil 4.9%)
+grobe Skala, Streuung 0.12 Schritte, 4 davor, 2 danach    gemeldet 0.0%
+grobe Skala, Streuung 0.12 Schritte, 8 davor, 2 danach    gemeldet 0.0%
+grobe Skala, Streuung 0.12 Schritte, 20 davor, 2 danach   gemeldet 0.0%
+grobe Skala, Streuung 0.3 Schritte, 4 davor, 2 danach     gemeldet 12.0%
+grobe Skala, Streuung 0.3 Schritte, 8 davor, 2 danach     gemeldet 7.4%
+grobe Skala, Streuung 0.3 Schritte, 20 davor, 2 danach    gemeldet 2.4%
+grobe Skala, Streuung 0.6 Schritte, 4 davor, 2 danach     gemeldet 7.4%
+grobe Skala, Streuung 0.6 Schritte, 8 davor, 2 danach     gemeldet 1.2%
+grobe Skala, Streuung 0.6 Schritte, 20 davor, 2 danach    gemeldet 0.0%
+--- M: viele Tests, nichts verändert (8 Tage je Test): Hinweise für Trainer und Athlet
+ 1 Tests: «Braucht Aufmerksamkeit» wegen fallendem Verlauf 2.7% | «Grösste Verschlechterung» 1.8%
+ 5 Tests: «Braucht Aufmerksamkeit» wegen fallendem Verlauf 9.7% | «Grösste Verschlechterung» 10.5%
+10 Tests: «Braucht Aufmerksamkeit» wegen fallendem Verlauf 18.2% | «Grösste Verschlechterung» 21.2%
+20 Tests: «Braucht Aufmerksamkeit» wegen fallendem Verlauf 29.5% | «Grösste Verschlechterung» 35.8%
+--- N: bleibende Stufe +2 SD, jede neue Messung beurteilt (8 davor): erkannt spätestens bei Messung 1, 2, 4, 6, 10
+Ergebnis 29.5% / 38.6% / 46.7% / 48.3% / 51.8% | Trend 8.7% / 22.6% / 59.0% / 80.6% / 95.9%

@@ -77,3 +77,50 @@ Kleiner:
 
 Typprüfung und Bau ohne Fehler, sieben Sprachdateien stimmig. Betroffene Prüffälle: 733 bestanden, 5 übersprungen, 4 fehlgeschlagen.
 Die vier (drei in `intro.spec.ts`, einer in `umbau-w3-diagnostikpfad.spec.ts`) lagen an meinem Bau ohne die Schalter und die Platzhalter-Adresse des Prüfbaus. Mit `scripts/cloud/bau.sh` gebaut laufen beide Dateien ohne Fehlschlag: 16 bestanden, 4 übersprungen.
+
+# Nachprüfung `cloud/b-referenzen-2-teil1`, Stand cfd6e5bc
+
+23.12.2026, dieselbe unbeteiligte Sitzung. Der Zweig enthält `cloud/basis-formel`, nicht die Zusatzvarianten.
+
+**Ergebnis: Ja zur Übernahme von Teil 1.** Alle fünf Punkte sind behoben.
+
+| Punkt | Geprüft | Ergebnis |
+|---|---|---|
+| FMS bei Frauen | Beide Originale nennen nur Mittel und Streuung des Alters. Die zwei Einträge sind weg, der Prüffall mit drei Altersangaben zeigt keinen Vergleich | behoben |
+| Modellierte Werte im Bericht | Tabelle zeigt «Modellierte Referenz ohne Stufe», deutsch und englisch | behoben |
+| «≈» und «vorläufige Platzhalter» | Bericht (`report.methodNorms`, `report.disclaimer`) in acht Sprachen; «≈» gibt es nur noch bei Bildwinkel und Wiederholungszeit | behoben |
+| Pratt | «zwischen Perzentil 25 und 50 · nur Orientierung», kein Viertelwort, kein «tatsächlich gemessen» | behoben |
+| Judogi-Klimmzug | kein Fremdvergleich, auch nicht im Bericht | behoben |
+| 5 × 5 m | Vergleich nur bei «in der Halle»; bei der bisherigen Angabe keiner | behoben |
+| Leistungsbildschirm | kein Einzelrang und keine Rangskala mehr im Code | behoben |
+| Tomkinson | «Die Quelle hat Einzelwerte … simuliert … keine Norm» | behoben |
+
+Referenzbestand gegenüber b3a78068: 567 auf 566 Einträge, einer weg (Judogi), 14 geändert (nur die Hallenbedingung). Kein Zahlenwert geändert.
+Prüfläufe: Typprüfung und sieben Sprachdateien ohne Befund. 14 gezielte Prüfdateien: 323 wie erwartet, darunter ein bekannter Mangel. Ein breiterer Lauf wurde an der Zeitgrenze abgebrochen; seine sechs roten Fälle sind bekannte Mängel und auf fec2cdce gleich.
+Nicht gesehen: die übrigen sechs Sprachen am Bildschirm, grosse Bildschirme.
+
+Klein, kein Hindernis:
+
+- Beim Judogi-Klimmzug steht «es gibt eine publizierte Norm, aber ihr Protokoll weicht ab». Die Quelle ist eine Studiengruppe, keine Norm.
+- Die Klimmzugwerte aus Norwegen heissen hier noch «Musterung». «Vorausgewählte Stellungspflichtige» kommt erst mit den Zusatzvarianten.
+
+# Zusatzvarianten, Stand bfc28ac8
+
+**Ergebnis: Zahlen, Zuordnung und Lizenzen stimmen.** Übernahme erst zusammen mit den Korrekturen aus Teil 1, denn bfc28ac8 enthält die Punkte 1 bis 4 noch nicht. Nach dem Zusammenführen kurz nachsehen, `lineRule` 3 kommt aus beiden Zweigen.
+
+Gegenüber b3a78068: 567 auf 596 Einträge, 30 neu, einer weg, 16 geändert. Alle neuen Quellen CC BY.
+
+| Neu | Gegen das Original |
+|---|---|
+| Cooper-Test Korea | 2683,32 ± 499,40 m (53 Männer), 2264,55 ± 367,21 m (51 Frauen): stimmt. Die Berichtigung der Arbeit betrifft nur den Ablauf |
+| Cooper-Test Finnland | Median 2550 m, 1629 Männer: stimmt. Ausgeschlossen waren auch Personen mit BMI ab 35; der Hinweis nennt das nicht |
+| Unterarmstütz mit Band | 162,72 ± 76,88 s, 82 Personen: stimmt |
+| Unterarmstütz, Kinder | 10 Zeilen mit je 19 Perzentilen: ohne Abweichung |
+| 10RM Bankdrücken, 10RM Frontdrücken | 77 und 66 Tabellenwerte: ohne Abweichung |
+| Mehrfachsprung 10/5 | 1,20 ± 0,35 (45) und 0,91 ± 0,32 (46): stimmt |
+| Taekwondo-Test TAAA | aus den Rohdaten nachgerechnet: 39 Personen ab 18, 11,07 ± 1,01: stimmt |
+
+Bildschirm, 19 Fälle deutsch und englisch: Es erscheint nur, was erscheinen darf. Altdaten bleiben ohne den neuen Vergleich, abweichende Versuchszahlen sind genannt.
+Prüffälle der drei Varianten-Commits: 188 bestanden. Sieben Sprachdateien nach Teil 1 stimmig, auf bfc28ac8 nur en, fr und es geprüft.
+
+Klein: Der Hinweis zur Wiederholung beim Unterarmstütz spricht noch von «zwei verschiedenen Tests», es sind jetzt vier Abbruchregeln. 10RM mit 66 kg zeigt «zwischen Perzentil 50 und 70», obwohl die Tabelle P60 mit 65,8 kg kennt.

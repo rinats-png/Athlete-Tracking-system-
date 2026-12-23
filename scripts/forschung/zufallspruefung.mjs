@@ -42,13 +42,14 @@ console.log('--- F: echte Veränderung (erkannt = Zahl)');for(const n of [5,6,8,
 for(const n of [5,8,12,20])lauf(`gleichmässig +2 SD, ${n}`,{tage:n,echt:(i,k)=>2*i/(k-1)});for(const n of [8,12,20])lauf(`Stufe +2 SD ab Mitte, ${n}`,{tage:n,echt:(i,k)=>i>=k/2?2:0})
 for(const n of [5,8,12])lauf(`Sprung 2 SD letzter Tag, ${n}×3`,{tage:n,jeTag:3,echt:(i,k)=>i===k-1?2:0}),lauf(`gleichmässig +2 SD, ${n}×3`,{tage:n,jeTag:3,echt:(i,k)=>2*i/(k-1)});lauf('Sprung 4 SD, 8',{echt:(i,k)=>i===k-1?4:0})
 console.log('--- G: viele Tests zugleich, nichts verändert: Anteil Athleten mit mindestens einer Meldung')
+// Ab cloud/b-zufall gibt es keine Gesamtrichtung mehr; gezählt wird dann die Mehrheit, an der «Braucht Aufmerksamkeit» hängt.
 const S=cat.TEST_CATALOG.filter(t=>!t.deviceBound&&ch.readingStep(t.slug)).map(t=>t.slug)
 for(const k of [1,5,10,20])for(const je of [1,3]){const n=Math.min(N,500);let a=0,b=0,c=0,sum={improving:0,declining:0,stable:0,unclear:0,insufficient:0},ge=0,verg=0
   for(let i=0;i<n;i++){const r=S.slice(0,k).flatMap(slug=>{const st=ch.readingStep(slug);return reihe({tage:8,jeTag:je}).map(x=>({...x,testSlug:slug,score:Math.round((x.score*st/2)/st)*st}))})
     const letzte=S.slice(0,k).map(sl=>r.filter(x=>x.testSlug===sl).at(-1))
     if(letzte.some(l=>['better','worse'].includes(ch.changeReport(r,l).verdict)))a++
     if(S.slice(0,k).some(sl=>['improving','declining'].includes(an.testTrend(r,sl).label)))b++
-    const data={results:r,assessments:[],profile:{}};sum[co.overallTrend(data)]++
+    const data={results:r,assessments:[],profile:{}};if(co.overallTrend)sum[co.overallTrend(data)]++;else{const c=co.trendCounts(data);sum[c.declining>c.improving?'declining':c.improving>c.declining?'improving':'stable']++}
     const bc=an.baselineComparisons(r);if(bc.some(x=>['better','worse'].includes(x.judged.verdict)))c++ }
   console.log(`${k} Tests, ${je}/Tag`.padEnd(22),`Ergebnis ${(a/n*100).toFixed(0)}% | Trend ${(b/n*100).toFixed(0)}% | erste/letzte ${(c/n*100).toFixed(0)}% | Gesamtrichtung steigt/fällt ${((sum.improving+sum.declining)/n*100).toFixed(0)}% | rechnerisch bei 5 %: ${((1-.95**k)*100).toFixed(0)}%`)}
 console.log('--- H: ein Test über die Zeit, jede neue Messung beurteilt (20 Tage): Anteil Meldungen je Urteil')

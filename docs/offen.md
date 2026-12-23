@@ -22,8 +22,9 @@ Stand: 23. Dezember 2026
 | Tests ohne Auswertung: Freie Quellen für 1,5 Meilen und 12-Minuten-Lauf einbauen. **Entschieden 23.12. (Koordination):** 2,4 km wird eine eigene Variante: [luecken-162.md](forschung/luecken-162.md) | Sitzung Referenzen |
 | Erste Messung ohne Aussage bei 139 von 161 Tests: Ziel und zweiten Termin anbieten (an die Sitzung Profil gegeben, 23.12.) | Sitzung Profil |
 | Vergleiche mit abweichendem Ablauf. **Entschieden 23.12. (Koordination):** Er bleibt nur, wenn die App alle Bedingungen der Quelle abfragt. `pull_up_max_reps` bleibt gekennzeichnete Orientierung ohne Viertel, `judogi_chin_up_reps` wird zurückgehalten, `shuttle_5x5m` nur mit bestätigter Halle. Übersicht dazu auf `cloud/b-auswertungsarten` | Sitzung Referenzen |
-| Gegenprüfung `cloud/b-referenzen-2`, erster Teil fertig (b3a78068): Zahlen stimmen, fünf Punkte zu klären: [Bericht](forschung/gegenpruefung-referenzen-2.md) | Sitzung Referenzen |
-| Gegenprüfung der Zusatzvarianten, sobald gepusht | Referenzdatenbank 2 |
+| Gegenprüfung `cloud/b-referenzen-2-teil1` (cfd6e5bc): alle fünf Punkte behoben, Ja zur Übernahme: [Bericht](forschung/gegenpruefung-referenzen-2.md) | Koordination |
+| Zusatzvarianten (bfc28ac8): Zahlen stimmen. Mit Teil 1 zusammenführen, danach kurze Nachprüfung | Sitzung Referenzen |
+| Gegenprüfung `cloud/b-zufall` (57ed391a): Fehlalarme im versprochenen Rahmen. Vor der Übernahme «Braucht Aufmerksamkeit» und das Wort «Bestätigt» klären: [Bericht](forschung/gegenpruefung-zufall.md) | Sitzung Bewertung A |
 | Gi-Griff und Judogi-Klimmzüge: Rechte an 10.12659/AOB.883023 klären | Betreiber (Rechteanfrage) |
 
 ## Stand 23.12., 07:00 — Nachtlauf ([Bericht](sprint/berichte/2026-12-23_0700.md))
