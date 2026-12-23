@@ -8,7 +8,7 @@ import { NumberField } from '@/components/ui/NumberField'
 import { Sheet, SheetText } from '@/components/ui/Sheet'
 import { AREA_IMAGES } from '@/data/visuals'
 import { loadVideoPoseDetector } from '@/lib/pose'
-import { openVideo, readVideoPoses, VIDEO_MAX_SECONDS, type VideoPoses } from '@/lib/videoPose'
+import { DetectionFailed, openVideo, readVideoPoses, VIDEO_MAX_SECONDS, type VideoPoses } from '@/lib/videoPose'
 import { readVideoTiming } from '@/lib/videoMeta'
 import { analyzeGait, GAIT_MIN_FPS, gaitEntry, gaitReport, type GaitReport } from '@/domain/gait'
 import { withGaitProfile } from '@/domain/motionRecord'
@@ -159,7 +159,7 @@ export function RunAnalysisScreen() {
       await work()
     } catch (e) {
       if (ctrl.signal.aborted || (e instanceof DOMException && e.name === 'AbortError')) return
-      setPhase({ step: 'error', reason: 'unreadable' })
+      setPhase({ step: 'error', reason: e instanceof DetectionFailed ? 'model' : 'unreadable' })
     }
   }
 
@@ -277,7 +277,7 @@ export function RunAnalysisScreen() {
 
       {phase.step === 'error' && (
         <RowGroup testId="gait-error">
-          <Row title={t(`gait.error.${phase.reason}`)} sub={t(phase.reason === 'slow_motion' ? 'gait.error.slowHint' : 'gait.error.hint')} />
+          <Row title={t(`gait.error.${phase.reason}`)} sub={phase.reason === 'model' ? undefined : t(phase.reason === 'slow_motion' ? 'gait.error.slowHint' : 'gait.error.hint')} />
           {phase.reason === 'slow_motion' && phase.source && (
             <div className="space-y-3 py-3" data-testid="gait-slow">
               <NumberField label={t('gait.time.captureLabel')} unit={t('gait.time.fpsUnit')} value={captureFps} onChange={setCaptureFps} min={30} max={1000} step={30} />

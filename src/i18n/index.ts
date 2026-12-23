@@ -83,8 +83,6 @@ function once(key: string, run: () => Promise<void>): Promise<void> {
  */
 export async function loadExtra(lng: string = i18n.language ?? 'de'): Promise<void> {
   const lang = toAppLocale(lng)
-  // Englisch ist die Ausweichsprache der übrigen — sein Zusatzteil gehört dazu.
-  if (lang !== 'de' && lang !== 'en') await loadExtra('en')
   if (extraLoaded.has(lang)) return
   await once(`extra:${lang}`, async () => {
     try {
@@ -93,7 +91,8 @@ export async function loadExtra(lng: string = i18n.language ?? 'de'): Promise<vo
       extraLoaded.add(lang)
       rerenderIfCurrent(lang)
     } catch {
-      /* Ohne den Teil bleiben die Schlüssel stehen — lesbar, nur unschön. */
+      // Erst jetzt die Ausweichsprache holen; fehlt auch sie, bleiben die Schlüssel stehen.
+      if (lang !== 'de' && lang !== 'en') await loadExtra('en')
     }
   })
 }
@@ -122,9 +121,8 @@ export async function loadLocale(lng: string): Promise<void> {
     if (extraLoaded.size > 0) await loadExtra('de')
     return
   }
-  // Die Ausweichsprache der übrigen gehört dazu, damit keine Zeile leer bleibt.
-  // Alles wird gleichzeitig angefordert: nacheinander kostet jede Datei beim Start eine Runde.
-  const english = lang !== 'en' && !loaded.has('en') ? loadLocale('en') : null
+  // Die Ausweichsprache wird nur geholt, wenn die eigene nicht ankommt: dass jede
+  // Sprache vollständig ist, sichert `scripts/checkLocale.mjs` in der CI.
   const main = loaded.has(lang)
     ? null
     : once(`main:${lang}`, async () => {
@@ -140,15 +138,15 @@ export async function loadLocale(lng: string): Promise<void> {
           await i18n.changeLanguage(lang)
         }
       } catch {
-        /* Ohne die Datei bleibt die Ausweichsprache stehen — lesbar, nur nicht übersetzt. */
+        // Lesbar, nur nicht übersetzt: lieber englisch als deutsch.
+        if (lang !== 'en') await loadLocale('en')
       }
     })
   await Promise.all([
-    english,
     main,
     loadContent(lang),
     // Der Zusatzteil derselben Sprache gehört dazu, sobald er gebraucht wird.
-    extraLoaded.has('de') || extraLoaded.has('en') ? loadExtra(lang) : Promise.resolve(),
+    extraLoaded.size > 0 ? loadExtra(lang) : Promise.resolve(),
   ])
 }
 
