@@ -8,12 +8,16 @@
   "docs/training/UEBERARBEITUNG-ZWEI-PLAENE.md"
  ],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "fertig",
  "id": "PLN-2",
  "titel": "Zurückgehaltene Pläne (PL Peaking, HYROX Performance) fachlich überarbeiten, Belastung rechnen",
  "wer": "Gruppenrang-GR1",
  "abnahme": "Fachprüfung; bis dahin zurückgehalten",
  "angelegt": "2026-12-23T18:00Z",
  "seit": "2026-12-23T18:00Z",
- "aktiv": "2026-12-23T18:00Z"
+ "aktiv": "2026-12-23T18:15Z",
+ "verdichtungen": 0,
+ "ergebnis": "Fassung 2.1 auf cloud/pln-2 (Basis cloud/b-plaene-zurueckhalten). 10 Dateien 169 grün, 1 übersprungen. Auch geschrieben: Korrekturliste, buildLibrary.mjs, planLoad.ts, Texte. Bleibt zurückgehalten; offen: unabhängige Prüfung und Fachprüfung.",
+ "gleich": 0,
+ "commit": "0dbeffc1"
 }
