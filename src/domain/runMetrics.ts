@@ -657,7 +657,7 @@ export function shoes(acts: StoredActivity[], today: string): ShoeRow[] {
 export interface RunMetrics {
   today: string
   now: string
-  /** Ungeklärte Tage in den letzten 35; 0 auch bei zu kurzem Verlauf. */
+  /** Ungeklärte Tage in den letzten 35, bei kürzerem Verlauf seit der ersten Aktivität. Über 0: keine Form, keine Zunahme. */
   loadGap: number
   /** Davon Tage mit Training nur im Tagebuch. */
   loadGapDiary: number
@@ -709,6 +709,8 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
   const end = active.has(now) ? now : shiftDay(now, -1)
   const unknown = (n: number) => Array.from({ length: n }, (_, i) => shiftDay(end, -i)).filter((d) => !known.has(d)).length
   const loads = series && dailySeries(acts, { restHr, thresholdHr: thr?.hr ?? null }, end)
+  const span = loads ? Array.from({ length: Math.min(35, loads.days.length) }, (_, i) => shiftDay(end, -i)) : []
+  const loadGap = span.filter((d) => !known.has(d)).length
   const first = acts.reduce((m, a) => (a.day < m ? a.day : m), acts[0].day)
   // Umfang: nur mit Einträgen in allen vier Vergleichswochen; unmögliche Läufe zählen nicht.
   const valid = weeklyVolume(acts.filter((a) => !isUnrealisticRun(a)), now)
@@ -728,14 +730,14 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
     series,
     estimatedLoadCount: acts.filter((a) => activityLoad(a, { restHr, thresholdHr: thr?.hr ?? null }).estimated).length,
     // Unter 28 Tagen Verlauf ist der Startwert die Last selbst: keine Form (eigene Grenze).
-    form: series && series.days.length >= FORM_MIN_DAYS
+    form: series && series.days.length >= FORM_MIN_DAYS && loadGap === 0
       ? { value: series.form[series.form.length - 1], word: formWord(series.form[series.form.length - 1]), fitness: series.fitness[series.fitness.length - 1], fatigue: series.fatigue[series.fatigue.length - 1] }
       : null,
-    // Die Zunahme vergleicht geglättete Reihen; eine Lücke steckt auch im Ausgangswert.
-    ramp: loads && loads.days.length >= FORM_MIN_DAYS && unknown(35) === 0 ? ramp(loads) : null,
+    // Ein ungeklärter Tag als Ruhe gerechnet verschiebt Form und Zunahme; dann lieber kein Wert.
+    ramp: loads && loads.days.length >= FORM_MIN_DAYS && loadGap === 0 ? ramp(loads) : null,
     acuteChronic: loads && unknown(35) === 0 ? acuteChronic(loads) : null,
-    loadGap: loads && loads.days.length >= 35 ? unknown(35) : 0,
-    loadGapDiary: loads && loads.days.length >= 35 ? Array.from({ length: 35 }, (_, i) => shiftDay(end, -i)).filter((d) => !logged.has(d) && opts.trainedDays?.has(d)).length : 0,
+    loadGap,
+    loadGapDiary: span.filter((d) => !logged.has(d) && opts.trainedDays?.has(d)).length,
     monotony: loads && unknown(7) === 0 ? monotony(loads) : null,
     weeks: weeklyVolume(acts, now),
     jump: comparable ? volumeJump(valid) : null,

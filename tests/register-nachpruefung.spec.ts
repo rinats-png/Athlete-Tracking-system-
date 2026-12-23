@@ -1,3 +1,4 @@
+import { findFinding } from '../src/domain/runFinding'
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { FORMULA_REGISTRY } from '../src/domain/formulaRegistry'
@@ -108,6 +109,26 @@ test('K1: ein Tagebuchtag mit Training ohne Aktivität ist ungeklärt', () => {
 test('K2: nach langer Lücke keine Zunahme aus sieben Tagen', () => {
   const acts = [...Array.from({ length: 7 }, (_, i) => lauf(tag('2026-12-23', i), 10000, 3000)), lauf(tag('2026-12-23', 37), 10000, 3000)]
   expect(computeRunMetrics(acts, { now: '2026-12-23' })!.ramp).toBeNull()
+})
+
+test('L1: bei ungeklärten Tagen kein Formwert, kein Formwort, kein Befund «stark belastet»', () => {
+  // 30 ungeklärte Tage, dann 14 Lauftage: als Ruhe gerechnet stünde «Du bist stark belastet».
+  const alt = Array.from({ length: 30 }, (_, i) => lauf(tag('2026-12-23', 44 + i), 10000, 3000))
+  const neu = Array.from({ length: 14 }, (_, i) => lauf(tag('2026-12-23', i), 10000, 3000))
+  const m = computeRunMetrics([...alt, ...neu], { now: '2026-12-23' })!
+  expect(m.loadGap).toBeGreaterThan(0)
+  expect(m.form).toBeNull()
+  expect(findFinding(m).kind).not.toBe('overload')
+})
+
+test('L2: auch bei 28 bis 34 Tagen Verlauf zählen offene Tage, mit Grund', () => {
+  const acts = Array.from({ length: 30 }, (_, i) => i).filter((i) => i < 5 || i > 9).map((i) => lauf(tag('2026-12-23', i), 10000, 3000))
+  const m = computeRunMetrics(acts, { now: '2026-12-23' })!
+  expect(m.loadGap).toBe(5)
+  expect(m.form).toBeNull()
+  const voll = computeRunMetrics(Array.from({ length: 30 }, (_, i) => lauf(tag('2026-12-23', i), 10000, 3000)), { now: '2026-12-23' })!
+  expect(voll.form).not.toBeNull()
+  expect(voll.ramp).not.toBeNull()
 })
 
 test('J5: ein abgebrochener Lauf trägt keine Tempo-Reserve', () => {

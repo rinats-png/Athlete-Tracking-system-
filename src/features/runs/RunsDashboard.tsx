@@ -114,11 +114,16 @@ function FormPanel({ m }: { m: RunMetrics }) {
   const locale = useLocale()
   const [months, setMonths] = useState<'3' | '6' | '12'>('6')
   if (!m.series) return null
+  const gap = m.loadGap > 0 && (
+    <span data-testid="form-gap" className="mb-1 block">
+      {t('runs.dash.form.gap', { count: m.loadGap })} {m.loadGapDiary > 0 && <>{t('runs.dash.form.gapDiary', { count: m.loadGapDiary })} </>}<Link to="/tagebuch" className="underline">{t('runs.dash.form.gapLink')}</Link>{' '}
+    </span>
+  )
   if (!m.form)
     return (
       <Panel className="mb-4" data-testid="form-missing">
         <PanelHeader title={t('runs.dash.form.title')} />
-        <p className="px-4 pb-3 text-[12px] leading-relaxed text-ink-muted">{t('runs.dash.form.tooShort')}</p>
+        <p className="px-4 pb-3 text-[12px] leading-relaxed text-ink-muted">{m.series.days.length >= 28 && gap ? gap : t('runs.dash.form.tooShort')}</p>
       </Panel>
     )
   const s = m.series
@@ -134,7 +139,10 @@ function FormPanel({ m }: { m: RunMetrics }) {
   const line = (a: number[]) => a.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ')
   const word = m.form.word
   const wordIdx = ['very_loaded', 'building', 'balanced', 'fresh', 'very_fresh'].indexOf(word)
-  const sign = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${formatNumber(Math.abs(Math.round(n)), locale, 0)}`
+  const sign = (n: number) => {
+    const r = Math.round(n)
+    return `${r > 0 ? '+' : r < 0 ? '−' : ''}${formatNumber(Math.abs(r), locale, 0)}`
+  }
   return (
     <Panel className="mb-4" data-testid="runs-form">
       <PanelHeader title={t('runs.dash.form.title')} note={t('runs.dash.form.sub')} />
@@ -188,11 +196,6 @@ function FormPanel({ m }: { m: RunMetrics }) {
       </div>
       <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">
         {m.now > m.today && <span data-testid="form-as-of">{t('runs.dash.form.asOf', { date: formatDate(`${m.today}T12:00:00Z`, locale) })} </span>}
-        {m.loadGap > 0 && (
-          <span data-testid="form-gap" className="mb-1 block">
-            {t('runs.dash.form.gap', { count: m.loadGap })} {m.loadGapDiary > 0 && <>{t('runs.dash.form.gapDiary', { count: m.loadGapDiary })} </>}<Link to="/tagebuch" className="underline">{t('runs.dash.form.gapLink')}</Link>{' '}
-          </span>
-        )}
         {t('runs.dash.form.note')} {m.estimatedLoadCount > 0 && t('runs.dash.form.estimated', { n: m.estimatedLoadCount })}
       </p>
     </Panel>
