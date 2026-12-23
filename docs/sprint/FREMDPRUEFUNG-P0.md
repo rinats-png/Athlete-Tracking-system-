@@ -1061,3 +1061,33 @@ sichtbar noch da. 9300092 gehört zu Zeile 3 der Reste. Die beiden anderen sind 
 **Übernehmen?** Ja, als Verbesserung: nichts wird schlechter. Zeile 1 und 2 müssen aber in der Resteliste bleiben, mit A1a als Prüffall.
 
 **Nicht geprüft:** echter Server, drei Geräte im eigenen Suchlauf, mehr als drei Schritte, Browser.
+
+## Prüfcommit Stufe 1, `e850eea8`: **Nein**, die Resteliste ist unvollständig und ein stiller Verlust steht nicht darin
+
+Die früheren Funde sind behoben. Nachgebauter Server und echter Browser, kein echter Server: keine Abnahme.
+
+**S1a, hoch, still, nicht in `RESTE-STUFE1.md`: Körperwert weg, wenn die Person anderswo gelöscht wird.**
+Prüffall: `tests/fremdpruefung-person-frage.spec.ts`, am Stand `91d69116` ebenso rot.
+
+1. Gerät A trägt für Bea 74.4 kg als Körperwert ein, Gerät B für denselben Tag 73.9 kg. A fragt richtig, welcher gilt.
+2. Bevor jemand antwortet, wird Bea auf B gelöscht.
+3. A gleicht ab: Bea, die Frage und die 74.4 sind weg. Keine Rückfrage, keine Sicherung, Meldung «abgeglichen».
+
+Die löschende Seite hat die 74.4 nie gesehen. Ohne offene Frage fragt A richtig, beim Tagebuch auch mit offener Frage.
+*Ursache, gelesen:* `untouched` in `sync.ts` vergleicht mit dem gemeinsamen Stand; ein Feld mit offener Frage zählt dort nicht als geändert.
+Der Zufallslauf des Projekts findet es mit Startwert 23; seine Vorgabe endet bei 16.
+
+**Resteliste:** Es fehlen S1a und A1b (Zurücksetzen auf den alten Wert). A1a gehört zu Zeile 1.
+
+| Geprüft | Ergebnis |
+|---|---|
+| Frühere Fälle ohne Browser | 136 von 136 grün, darunter Y2 bis Y9 |
+| Frühere Fälle im Browser | 97 grün, 5 rot, 3 übersprungen; die drei (M5, M6) danach mit zweitem Bau grün. M9 und R1 grün |
+| Rot: vier Fälle zur Kontolöschung (L1, L2, L3, B3) | Nicht Teil dieses Stands. Die Behebung liegt auf `cloud/b-laufmarke-p0`, dort noch zu prüfen |
+| Rot: G1, drei Fenster | Kein Mangel: Die Einheit liegt zuerst in der Zweitschrift und ist nach dem Neuladen da. Der Prüffall ist angepasst |
+| Neue Fassung neben der ausgelieferten | V1, V2, V4, V5, V6 grün, ebenso die Abweisung alter Fassungen |
+| Prüffälle des Projekts ohne Browser | 705 grün, darin die mit `test.fail` markierten Reste |
+
+**Eingebaute Fehler:** zwölf bekannte und drei eigene, der Lauf ist noch nicht fertig. Das Ergebnis steht im nächsten Abschnitt.
+
+**Nicht geprüft:** echter Server, echte Geräte, eingefrorenes zweites Fenster, geräumter Browser-Speicher.

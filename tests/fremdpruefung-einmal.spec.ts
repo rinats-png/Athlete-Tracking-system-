@@ -76,6 +76,9 @@ test('G1 drei Fenster, im ersten scheitert das Speichern: ein anderes sichert di
   await stoss(alle)
   await alle[1].waitForTimeout(3_000)
   console.log(`G1 nach dem Scheitern: läuft ${nachErstem[0]}, Tagebuch ${JSON.stringify(nachErstem[1])}; am Ende läuft ${await active(alle[1]) != null}, Tagebuch ${JSON.stringify(await beas(alle[1]))}, Sicherungen ${JSON.stringify(await copies(alle[1]))}`)
+  // Seit «voller Gerätespeicher» darf sie zuerst nur in der Zweitschrift liegen: dann muss sie nach dem Neuladen da sein.
+  await alle[1].reload({ waitUntil: 'domcontentloaded' })
+  await alle[1].waitForTimeout(5_000)
   expect((await beas(alle[1])).length + (await copies(alle[1])).length).toBe(1)
   expect(await active(alle[1])).toBeNull()
 })
