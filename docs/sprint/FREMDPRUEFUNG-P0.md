@@ -990,3 +990,39 @@ mit Gutschein, Streitfälle und Erstattungen von Abos.
 ## V5/V8: noch nicht nachprüfbar
 
 `cloud/b-nachladen-klein` steht am 23.12. weiter auf `b27c19ad`; eine Behebung liegt dort nicht vor.
+
+## Vorschlag zur Tagesentscheidung, gegengelesen an `e8e65e0b`: Kern trägt, so noch nicht bauen
+
+Eigenes Modell: `tests/gegenlesen-tagesentscheidung.spec.ts` (Aufruf mit `KYDON_TIEFE=9`). Die Zahlen des Vorschlags sind
+nachgerechnet und stimmen: sechs Schritte, drei Geräte fünf, 0 Funde, alle vier Gegenproben schlagen an.
+
+**Der Kern hält auch in meinem Modell:** Vereinigen von `live` und `over`, bis neun Schritte (drei Geräte acht), rund 64 000 Lagen, kein
+Fund. Dabei liest ein Gerät die Zeilen einzeln und entscheidet beim Schreiben nur mit Gelesenem. Im Modell des Vorschlags sieht es beim
+Schreiben in den Server.
+
+**Schwäche des Prüfers:** Er übernimmt die Liste «abgelöst» aus derselben Zeile Code wie die Regel. Löst die Regel das Falsche ab, gilt es
+auch im Buch des Prüfers als gewollt. Und ein Abgleich mitten im Tippen kommt nicht vor.
+
+| Nr. | Schwere | Befund | Nachstellen |
+|---|---|---|---|
+| T1 | hoch | **Regel 3 ist zweideutig, und die Lesart des Modells verliert Werte.** Jemand beginnt zu tippen, der Abgleich holt einen anderen Wert, dann «Fertig»: Abgelöst wird der geholte Wert, den niemand sah. Vier von vier Ausgangslagen. Es muss heissen: abgelöst wird, was beim **Beginn** der Eingabe oder beim Öffnen der Frage zu sehen war. `saveDiaryEntry` bekommt heute nur den neuen Wert; die Kennungen müssen vom Bildschirm mitkommen | T1 |
+| T2 | mittel | «Was nie gesendet war, muss nicht hinein»: Misst man das am bestätigten Senden, kommt nach einer verlorenen Antwort ein abgelöster Wert als Frage zurück. Massgeblich ist der **Versuch**, vermerkt vor dem Absenden; so gerechnet kein Fund | T2 |
+| T3 | hoch | 80, hier 81, in der alten App wieder 80: Das zweite 80 verschwindet ohne Frage. Der Vorschlag nennt die Lücke selbst, hat aber keine Regel dafür. Ohne sie ist der Umbau nicht verlustfrei | T3 |
+| T4 | mittel | Die alte App ändert nur ein anderes Feld und lässt die Listen weg. Ein Gerät erkennt seinen Wert wieder, ein drittes bildet eine abgeleitete Kennung. Danach kommt der abgelöste Wert als Frage zurück | T4 |
+| T5 | mittel | «Fehlt ein Feld, das hier gilt: auch fragen» fragt auch, wenn die alte App eine **eigene** Zeile ohne dieses Feld anlegt. Dort hat niemand etwas geleert. Fragen nur, wenn dieselbe Zeile das Feld vorher hatte | T5 |
+
+**Nur gelesen, nicht gerechnet:**
+
+- Fehlen die Listen eines Felds, kann das alte App, Widerruf oder «nie eingetragen» heissen. Die Zeile braucht ein Kennzeichen des neuen
+  Formats, sonst fragt nach einem Widerruf jedes Gerät nach jedem Feld.
+- Regel 6 widerspricht der App: `saveDiaryEntry` entfernt einen leeren Tag (`isEmptyEntry`, drei Stellen). Bleibt er stehen, dürfen
+  Auswertungen ihn nicht als erfassten Tag zählen. «Leer» gehört nur in Felder, die einen Wert hatten.
+- `sessions` wird als ganze Liste vom Bildschirm geschrieben. «Jede Einheit ein eigenes Feld» braucht deshalb Hinzufügen und Entfernen
+  als eigene Handlungen, sonst gilt T1 auch dort.
+- Eine Sicherung zurückspielen muss neue Einträge anlegen; alte Kennungen wären schon abgelöst.
+
+**Vor dem Bau:** T1 und T2 im Text festlegen, für T3 bis T5 eine Regel entwerfen und die alte App ins Modell nehmen (Schritt 1 des
+Vorschlags), den Prüfer vom Verfahren trennen.
+
+**Nicht geprüft:** alte App in allen Reihenfolgen (T3 bis T5 sind einzelne Abläufe), Widerruf, Einheiten, mehrere Fenster eines Geräts,
+echte Funktionen und echter Server.

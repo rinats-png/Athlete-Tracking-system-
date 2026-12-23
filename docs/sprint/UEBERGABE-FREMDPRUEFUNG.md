@@ -14,6 +14,7 @@
 4. U1 an `e850eea8`: Ja, Rest U1a (Testtag anlegen). Nachprüfen mit `tests/fremdpruefung-kennung.spec.ts`.
 5. Kasse `02971b1f`: Nein (K2, K1, K4; K3, K5 leicht). Nachprüfen mit `tests/fremdpruefung-kasse.spec.ts` und
    `scripts/fremdpruefung/kasse-echt.mjs`.
+6. Vorschlag Tagesentscheidung `e8e65e0b`: Kern trägt, T1 bis T5 vor dem Bau klären. Stufentest-Commit noch nicht genannt.
 
 **Nachstellen:** `tests/fremdpruefung-*.spec.ts`, Aufruf im Kopf jeder Datei. Echter Stapel: `scripts/cloud/zahlung/aufbau.sh` auf
 `ccae8b3d`; Wettlauf: `scripts/fremdpruefung/loeschen-rennen.mjs`.
