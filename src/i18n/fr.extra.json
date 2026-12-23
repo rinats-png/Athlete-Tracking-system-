@@ -1384,6 +1384,7 @@
       "unit": "kcal/kg FFM",
       "basis": "Apport moyen sur {{days}} jours avec repas",
       "missing": "Il manque l'apport, la masse maigre ou la dépense à l'entraînement.",
+      "tooFew": "Trop peu de saisies : {{days}} jours avec repas sur {{window}}, il en faut {{min}}. Aujourd'hui ne compte pas encore.",
       "ffm": "Masse maigre",
       "ffmFrom": "À partir du poids et de la mesure de la masse grasse",
       "ffmMissing": "Inconnue sans mesure de la masse grasse",
@@ -6552,7 +6553,6 @@
     "suitability": "Aptitude",
     "abort": "Quand arrêter",
     "context": "Comparaison",
-    "notStored": "non renseigné",
     "suitabilityNote": "KYDON ne vérifie pas si ce test te convient. Remarque générale, pas un avis médical.",
     "compare": "Comparaison possible avec : {{groups}}",
     "selfNoReference": "Comparaison avec toi-même seulement : aucun groupe de référence n’est enregistré pour ce test.",
@@ -6574,7 +6574,49 @@
     "warningSigns": "Règle KYDON, non vérifiée scientifiquement : Arrête immédiatement en cas de douleur dans la poitrine, d’essoufflement inhabituel, de palpitations ou de sensation de malaise. En cas d’évanouissement ou si cela ne passe pas vite, appelle les secours.",
     "groupWarning": "Règle KYDON, non vérifiée scientifiquement : Toute personne ayant de la fièvre, une infection ou des symptômes ne passe pas de test maximal aujourd’hui. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demander d’abord un avis médical. Arrêter immédiatement en cas de douleur dans la poitrine, d’essoufflement, de palpitations, de vertiges ou de douleur ; appeler les secours en cas d’évanouissement ou si cela ne passe pas vite.",
     "abortNoHealth": "N’indique pas de données de santé, par exemple des symptômes ou des diagnostics.",
-    "notToday": "Règle KYDON, non vérifiée scientifiquement : Ne passe pas le test avec de la fièvre ou une infection. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demande d’abord un avis médical."
+    "notToday": "Règle KYDON, non vérifiée scientifiquement : Ne passe pas le test avec de la fièvre ou une infection. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demande d’abord un avis médical.",
+    "time": {
+      "about": "environ {{time}}",
+      "atLeast": "au moins {{time}}",
+      "noWarmup": "Sans échauffement : les consignes n’en mentionnent pas.",
+      "upTo": "jusqu’à {{time}}",
+      "part": {
+        "warmup": "échauffement {{time}}",
+        "ease": "calme avant le départ {{time}}",
+        "test": "test {{time}}",
+        "pause": "pauses pendant le test {{time}}",
+        "after": "mesure après l’effort {{time}}"
+      },
+      "own": {
+        "distance": "ton temps sur la distance",
+        "workout": "ton temps pour tout le circuit",
+        "hold": "aussi longtemps que tu tiens la position",
+        "holdSides": "aussi longtemps que tu tiens la position, par côté",
+        "reps": "une série jusqu’à ce qu’aucune répétition propre ne passe",
+        "repsSides": "une série par côté jusqu’à ce qu’aucune répétition propre ne passe",
+        "stages": "des paliers jusqu’à ton arrêt",
+        "stageRow": "autant de paliers que le test en demande pour toi",
+        "rounds": "les rounds et pauses de ta compétition"
+      },
+      "extra": {
+        "warmup": "échauffement",
+        "tries": "les essais eux-mêmes",
+        "rest": "récupération entre les deux",
+        "load": "l’effort préalable"
+      },
+      "note": "Indication de KYDON, calculée à partir des consignes de ce test. Installation non comprise."
+    },
+    "fit": {
+      "sports": "Conçu pour : {{sports}}",
+      "experienced": "Réservé aux personnes expérimentées, avec une technique sûre et une parade.",
+      "teamSport": "Vient des sports collectifs.",
+      "lab": "Demande du matériel ou du personnel qu’on ne trouve en général que dans un institut.",
+      "submaximal": "Selon ses consignes, il ne va pas jusqu’à ta limite.",
+      "raceWeek": "Pas dans la semaine avant une compétition.",
+      "otherMax": "Pas le même jour que d’autres tests maximaux.",
+      "otherEndurance": "Pas le même jour que d’autres tests d’endurance.",
+      "hardOrHot": "Pas après des séances dures ni par forte chaleur."
+    }
   },
   "retest": {
     "title": "Planifier un nouveau test",

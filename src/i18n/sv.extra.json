@@ -1384,6 +1384,7 @@
       "unit": "kcal/kg FFM",
       "basis": "Genomsnittligt intag från {{days}} dagar med måltider",
       "missing": "Intag, fettfri massa eller träningsförbrukning saknas.",
+      "tooFew": "För få poster: {{days}} av {{window}} dagar med måltider, {{min}} behövs. Dagen i dag räknas inte än.",
       "ffm": "Fettfri massa",
       "ffmFrom": "Ur vikt och kroppsfettmätning",
       "ffmMissing": "Okänd utan kroppsfettmätning",
@@ -6552,7 +6553,6 @@
     "suitability": "Lämplighet",
     "abort": "När du ska avbryta",
     "context": "Jämförelse",
-    "notStored": "ej angivet",
     "suitabilityNote": "KYDON kontrollerar inte om testet passar dig. Allmän anmärkning, inget medicinskt råd.",
     "compare": "Kan jämföras med: {{groups}}",
     "selfNoReference": "Endast jämförelse med dig själv: ingen jämförelsegrupp finns för det här testet.",
@@ -6574,7 +6574,49 @@
     "warningSigns": "KYDON-regel, inte vetenskapligt granskad: Avbryt direkt vid bröstsmärta, ovanlig andnöd, hjärtklappning eller svimningskänsla. Ring nödnumret vid svimning eller om det inte går över snabbt.",
     "groupWarning": "KYDON-regel, inte vetenskapligt granskad: Den som har feber, infektion eller besvär gör inget maxtest i dag. Vid hjärtsjukdom, graviditet eller läkares träningsförbud: rådgör med läkare först. Avbryt direkt vid bröstsmärta, andnöd, hjärtklappning, yrsel eller smärta; ring nödnumret vid svimning eller om det inte går över snabbt.",
     "abortNoHealth": "Ange inga hälsouppgifter, till exempel besvär eller diagnoser.",
-    "notToday": "KYDON-regel, inte vetenskapligt granskad: Testa inte med feber eller infektion. Vid hjärtsjukdom, under graviditet eller om en läkare har förbjudit dig att träna: rådgör med läkare först."
+    "notToday": "KYDON-regel, inte vetenskapligt granskad: Testa inte med feber eller infektion. Vid hjärtsjukdom, under graviditet eller om en läkare har förbjudit dig att träna: rådgör med läkare först.",
+    "time": {
+      "about": "cirka {{time}}",
+      "atLeast": "minst {{time}}",
+      "noWarmup": "Utan uppvärmning: instruktionerna nämner ingen.",
+      "upTo": "upp till {{time}}",
+      "part": {
+        "warmup": "uppvärmning {{time}}",
+        "ease": "lugnt före start {{time}}",
+        "test": "test {{time}}",
+        "pause": "vilor under testet {{time}}",
+        "after": "eftermätning {{time}}"
+      },
+      "own": {
+        "distance": "din tid över sträckan",
+        "workout": "din tid för hela passet",
+        "hold": "så länge du håller positionen",
+        "holdSides": "så länge du håller positionen, per sida",
+        "reps": "ett set tills ingen ren repetition längre går",
+        "repsSides": "ett set per sida tills ingen ren repetition längre går",
+        "stages": "steg tills du avbryter",
+        "stageRow": "så många steg som testet kräver för dig",
+        "rounds": "ronderna och vilorna från din tävling"
+      },
+      "extra": {
+        "warmup": "uppvärmning",
+        "tries": "själva försöken",
+        "rest": "återhämtning emellan",
+        "load": "belastningen innan"
+      },
+      "note": "Uppgift från KYDON, beräknad från testets instruktioner. Uppställning ingår inte."
+    },
+    "fit": {
+      "sports": "Avsett för: {{sports}}",
+      "experienced": "Bara för erfarna, med säker teknik och passning.",
+      "teamSport": "Kommer från lagidrott.",
+      "lab": "Kräver utrustning eller personal som oftast bara finns på ett institut.",
+      "submaximal": "Går enligt instruktionerna inte till din gräns.",
+      "raceWeek": "Inte veckan före en tävling.",
+      "otherMax": "Inte samma dag som andra maxtester.",
+      "otherEndurance": "Inte samma dag som andra uthållighetstester.",
+      "hardOrHot": "Inte efter hårda pass och inte i värme."
+    }
   },
   "retest": {
     "title": "Planera omtest",

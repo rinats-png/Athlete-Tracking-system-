@@ -1384,6 +1384,7 @@
       "unit": "kcal/kg FFM",
       "basis": "Gem. inname uit {{days}} dagen met maaltijden",
       "missing": "Inname, vetvrije massa of het trainingsverbruik ontbreekt.",
+      "tooFew": "Te weinig invoer: {{days}} van {{window}} dagen met maaltijden, nodig zijn er {{min}}. Vandaag telt nog niet mee.",
       "ffm": "Vetvrije massa",
       "ffmFrom": "Uit gewicht en vetpercentagemeting",
       "ffmMissing": "Zonder vetpercentagemeting niet bekend",
@@ -6552,7 +6553,6 @@
     "suitability": "Geschiktheid",
     "abort": "Wanneer stoppen",
     "context": "Vergelijking",
-    "notStored": "niet vastgelegd",
     "suitabilityNote": "KYDON controleert niet of deze test geschikt voor je is. Algemene opmerking, geen medisch advies.",
     "compare": "Te vergelijken met: {{groups}}",
     "selfNoReference": "Alleen vergelijking met jezelf: voor deze test is geen vergelijkingsgroep vastgelegd.",
@@ -6574,7 +6574,49 @@
     "warningSigns": "KYDON-regel, niet wetenschappelijk getoetst: Stop direct bij pijn op de borst, ongewone kortademigheid, hartkloppingen of het gevoel flauw te vallen. Bel het alarmnummer bij flauwvallen of als het niet snel afneemt.",
     "groupWarning": "KYDON-regel, niet wetenschappelijk getoetst: Wie koorts, een infectie of klachten heeft, doet vandaag geen maximale test. Bij een hartaandoening, zwangerschap of een medisch sportverbod eerst met een arts overleggen. Direct stoppen bij pijn op de borst, kortademigheid, hartkloppingen, duizeligheid of pijn; bel het alarmnummer bij flauwvallen of als het niet snel afneemt.",
     "abortNoHealth": "Vul hier geen gezondheidsgegevens in, zoals klachten of diagnoses.",
-    "notToday": "KYDON-regel, niet wetenschappelijk getoetst: Test niet bij koorts of een infectie. Overleg eerst met een arts bij een hartaandoening, tijdens zwangerschap of als een arts je sporten heeft verboden."
+    "notToday": "KYDON-regel, niet wetenschappelijk getoetst: Test niet bij koorts of een infectie. Overleg eerst met een arts bij een hartaandoening, tijdens zwangerschap of als een arts je sporten heeft verboden.",
+    "time": {
+      "about": "ongeveer {{time}}",
+      "atLeast": "minstens {{time}}",
+      "noWarmup": "Zonder warming-up: de instructies noemen er geen.",
+      "upTo": "tot {{time}}",
+      "part": {
+        "warmup": "warming-up {{time}}",
+        "ease": "rustig voor de start {{time}}",
+        "test": "test {{time}}",
+        "pause": "pauzes in de test {{time}}",
+        "after": "nameting {{time}}"
+      },
+      "own": {
+        "distance": "jouw tijd over de afstand",
+        "workout": "jouw tijd voor de hele workout",
+        "hold": "zolang je de positie vasthoudt",
+        "holdSides": "zolang je de positie vasthoudt, per kant",
+        "reps": "één set tot er geen zuivere herhaling meer lukt",
+        "repsSides": "één set per kant tot er geen zuivere herhaling meer lukt",
+        "stages": "stappen tot je stopt",
+        "stageRow": "zoveel stappen als de test bij jou nodig heeft",
+        "rounds": "de rondes en pauzes van jouw wedstrijd"
+      },
+      "extra": {
+        "warmup": "warming-up",
+        "tries": "de pogingen zelf",
+        "rest": "herstel ertussen",
+        "load": "de belasting vooraf"
+      },
+      "note": "Opgave van KYDON, berekend uit de instructies van deze test. Opbouw niet meegerekend."
+    },
+    "fit": {
+      "sports": "Bedoeld voor: {{sports}}",
+      "experienced": "Alleen voor ervaren sporters, met veilige techniek en iemand die opvangt.",
+      "teamSport": "Komt uit de teamsport.",
+      "lab": "Vraagt apparatuur of personeel dat er meestal alleen in een instituut is.",
+      "submaximal": "Gaat volgens de instructies niet tot je grens.",
+      "raceWeek": "Niet in de week voor een wedstrijd.",
+      "otherMax": "Niet op dezelfde dag als andere maximale tests.",
+      "otherEndurance": "Niet op dezelfde dag als andere duurtests.",
+      "hardOrHot": "Niet na zware trainingen en niet bij hitte."
+    }
   },
   "retest": {
     "title": "Herhaaltest plannen",

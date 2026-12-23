@@ -1,7 +1,7 @@
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 import { ADULT_AGE } from './consent'
 import { coreFoodByKey, type Per100 } from '@/data/foods'
-import { localDay, rollingMean, toDay, window as diaryWindow } from '@/domain/diary'
+import { localDay, rollingMean, shiftDay, toDay, window as diaryWindow } from '@/domain/diary'
 import type { StoredDiaryEntry, StoredMeal, StoredMealItem } from '@/lib/store/localStore'
 
 /**
@@ -112,6 +112,30 @@ export function tdeeFromBmr(bmr: number | null, pal: number): number | null {
   return bmr == null ? null : Math.round(bmr * pal)
 }
 
+export interface MeanIntake {
+  /** Mittlere Zufuhr in kcal; `null` ohne belegten Tag. */
+  mean: number | null
+  /** Belegte Tage: Tage mit mehr als 0 kcal. */
+  days: number
+}
+
+/** Mittlere Zufuhr über `windowDays` Tage bis `endDay`. Ein Tag ohne Energie (nichts oder nur Wasser erfasst) ist kein belegter Tag. */
+export function meanIntake(meals: StoredMeal[], endDay: string, windowDays: number): MeanIntake {
+  const intakes = diaryWindow([], endDay, windowDays).map((w) => dayMacros(meals, w.day).kcal).filter((k) => k > 0)
+  return { mean: intakes.length > 0 ? intakes.reduce((a, b) => a + b, 0) / intakes.length : null, days: intakes.length }
+}
+
+export const EA_INTAKE_WINDOW_DAYS = 7
+/** Mindestens die Hälfte des Fensters, wie beim beobachteten Umsatz (14 von 28 Tagen). Festlegung von KYDON, ohne Quelle. */
+export const EA_INTAKE_MIN_DAYS = 4
+
+/** Zufuhr für die Energieverfügbarkeit: die letzten 7 abgeschlossenen Tage. Der laufende Tag fehlt, weil er noch nicht fertig erfasst ist. */
+export function intakeForEnergyAvailability(meals: StoredMeal[], today: string): MeanIntake & { enough: boolean } {
+  const intake = meanIntake(meals, shiftDay(today, -1), EA_INTAKE_WINDOW_DAYS)
+  const enough = intake.days >= EA_INTAKE_MIN_DAYS
+  return { mean: enough ? intake.mean : null, days: intake.days, enough }
+}
+
 /**
  * Beobachteter Umsatz über die letzten 28 Tage: mittlere Zufuhr an Tagen mit
  * Mahlzeiten, korrigiert um die Gewichtsänderung (7-Tage-Mittel am Ende
@@ -122,15 +146,14 @@ export function tdeeFromBmr(bmr: number | null, pal: number): number | null {
  */
 export function observedTdee(meals: StoredMeal[], diary: StoredDiaryEntry[], endDay = localDay()): { tdee: number; intakeMean: number; weightDelta: number; days: number } | null {
   const days = diaryWindow([], endDay, OBSERVED_WINDOW_DAYS).map((w) => w.day)
-  const intakes = days.map((d) => dayMacros(meals, d).kcal).filter((k) => k > 0)
-  if (intakes.length < OBSERVED_MIN_DAYS) return null
+  const { mean: intakeMean, days: intakeDays } = meanIntake(meals, endDay, OBSERVED_WINDOW_DAYS)
+  if (intakeMean == null || intakeDays < OBSERVED_MIN_DAYS) return null
   const endW = rollingMean(diary, 'weightKg', endDay, 7)
   const startW = rollingMean(diary, 'weightKg', days[6], 7)
   if (endW.mean == null || startW.mean == null || endW.n < 2 || startW.n < 2) return null
-  const intakeMean = intakes.reduce((a, b) => a + b, 0) / intakes.length
   const weightDelta = endW.mean - startW.mean
   const tdee = observedTdeeFormula(intakeMean, weightDelta, OBSERVED_WEIGHT_SPAN_DAYS)
-  return { tdee, intakeMean, weightDelta, days: intakes.length }
+  return { tdee, intakeMean, weightDelta, days: intakeDays }
 }
 
 /** Reine Formelvariante für Prüffälle und für die Anzeige der Herleitung. */
