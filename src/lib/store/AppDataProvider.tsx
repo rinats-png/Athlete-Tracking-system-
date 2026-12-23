@@ -89,6 +89,7 @@ import { dropUnsent, forgetUnsent, setAside } from './unsent'
 import { handOverActiveWorkout, readActiveWorkout, workoutPerson, writeActiveWorkout } from '@/lib/activeWorkout'
 import { loadKeep, useForeignStore, withoutPrivate, type Foreign, type Refused } from './foreignStore'
 import { NOBODY, aimedStore, begunFor, departed, handedBack, shownStore, splitGone, withPerson, type Gone } from '@/domain/goneAthletes'
+import { recallGone, rememberGone } from './goneMemory'
 import type { SyncTarget } from '@/lib/supabase/sync'
 import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
 import { FOCUS_HARD_LIMIT } from '@/domain/trainingFocus'
@@ -556,14 +557,25 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
   const [start] = useState(stored)
   const { foreign, foreignNow, refused, refusedGone, setRefusedGone, refuse, refusing } = useForeignStore(mode, storeRef)
   /** Wer verschwunden ist, während dieser Reiter offen war (`domain/goneAthletes.ts`). */
-  const [gone, setGoneState] = useState<Gone>(NOBODY)
+  const [gone, setGoneState] = useState<Gone>(() => (mode === 'demo' ? NOBODY : recallGone(stored)))
   const goneRef = useRef(gone)
   const setGone = useCallback((next: Gone) => {
     if (next === goneRef.current) return
     // Vorab laden: gebraucht wird es vielleicht erst ohne Netz.
     if (next.people.length > 0) void loadKeep().catch(() => undefined)
+    if (mode !== 'demo') rememberGone(goneRef.current, next)
     goneRef.current = next
     setGoneState(next)
+  }, [mode])
+  useEffect(() => {
+    if (goneRef.current.people.length > 0) void loadKeep().catch(() => undefined)
+  }, [])
+  /** Der leere Platzhalter ist genau einer Person gewichen: die laufende Einheit ist ihre. */
+  const followPlaceholder = useCallback((next: StoredData) => {
+    const { yielded } = goneRef.current
+    const run = yielded != null ? readActiveWorkout() : null
+    const theirs = <T extends { athleteId?: string }>(w: T): T => (w.athleteId === yielded ? { ...w, athleteId: next.activeAthleteId } : w)
+    if (run && (run.athleteId === yielded || run.parent?.athleteId === yielded)) writeActiveWorkout({ ...theirs(run), ...(run.parent ? { parent: theirs(run.parent) } : {}) })
   }, [])
   /** Jemand hat entschieden, für wen es weitergeht. Was noch offen ist, bleibt zuordenbar. */
   const settle = useCallback(() => {
@@ -597,6 +609,9 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
    * Fenster auf das eigene Profil um, mitten in einer Eingabe für jemand anderen.
    */
   const adoptExternal = useCallback((raw: string | null) => {
+    // In einem Fenster des früheren Kontos bleibt stehen, was dort steht: es ist
+    // verdeckt und schreibt nichts, und eine begonnene Eingabe behält ihre Person.
+    if (foreignNow() === 'window') return
     lastRawRef.current = raw
     if (raw == null) {
       // Ein anderer Tab hat alles gelöscht (Zurücksetzen, Gerät leeren):
@@ -623,9 +638,10 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
     const theirs = ownArea.current() ? { ...outcome.data, role: storeRef.current.role } : outcome.data
     const data = theirs.athletes.some((a) => a.id === activeId) ? { ...theirs, activeAthleteId: activeId } : theirs
     setGone(departed(goneRef.current, storeRef.current, data))
+    followPlaceholder(data)
     storeRef.current = data
     setStore(data)
-  }, [setGone])
+  }, [setGone, foreignNow, followPlaceholder])
 
   /**
    * Der Stand, auf dem ein Schreibvorgang aufbaut. Das `storage`-Ereignis
@@ -653,7 +669,7 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
    */
   const aimed = useCallback(() => {
     const now = everyone()
-    if (begunBy === drawnFor.current || begunBy === now.activeAthleteId) return now
+    if (begunBy === drawnFor.current || begunBy === now.activeAthleteId || begunBy === goneRef.current.yielded) return now
     if (now.athletes.some((a) => a.id === begunBy)) return begunFor(now, begunBy)
     // Hier gelöscht, während es noch lief: es wird eine Sicherung, kein Eintrag bei jemand anderem.
     setGone(withPerson(goneRef.current, begunBy))
@@ -743,6 +759,7 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
     if (mode === 'demo' || isUntouched(stored)) return
     claimStore()
     const follow = () => {
+      if (foreignNow() === 'window') return
       // Hat sie den neueren Stand (Quote voll), liess sich hier nicht alles
       // lesen oder ist der Bestand gerade gelöscht worden, darf dieser hier sie
       // nicht ersetzen.
@@ -752,7 +769,11 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
     }
     follow()
     return onSyncStateChange(follow)
-  }, [mode, stored, rejected, latest])
+  }, [mode, stored, rejected, latest, foreignNow])
+  // Das frühere Konto ist wieder da: jetzt gilt, was inzwischen geschrieben wurde.
+  useEffect(() => {
+    if (foreign !== 'window') latest()
+  }, [foreign, latest])
 
   useEffect(() => {
     if (seeding) {
@@ -798,6 +819,7 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
         const { shown } = goneRef.current
         if (shown != null && next.athletes.some((a) => a.id === shown)) next = { ...next, activeAthleteId: shown }
         setGone(departed(goneRef.current, now, next, options.bare))
+        followPlaceholder(next)
       } else {
         // Und in den Bestand kommt niemand über eine Eingabe zurück, der dort
         // gelöscht ist; sie landet aber auch bei niemand anderem.
@@ -853,7 +875,7 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
       if (mode !== 'demo') scheduleBackup(next)
       return true
     },
-    [mode, persist, foreignNow, refuse, setGone],
+    [mode, persist, foreignNow, refuse, setGone, followPlaceholder],
   )
 
   /** Sicht auf den aktiven Athleten eines beliebigen Stands. */

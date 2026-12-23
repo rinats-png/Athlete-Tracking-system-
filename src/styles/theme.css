@@ -490,6 +490,12 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Fenster eines früheren Kontos (features/shared/WindowCover.tsx): alles ausser
+   dem Hinweis ist weg, auch offene Dialoge und der Ausdruck. */
+html[data-covered] body > :not([data-cover]) {
+  display: none !important;
+}
+
 body {
   margin: 0;
   background-color: var(--plane);

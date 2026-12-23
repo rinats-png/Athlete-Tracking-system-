@@ -4885,7 +4885,7 @@
     "unsentUnknown_one": "Auf diesem Gerät lag eine Sicherung vom {{date}} mit einem Eintrag. Zu welchem Konto sie gehört, ist nicht bekannt. Sie wurde deshalb nicht übernommen und wird nicht abgeglichen. Gehört sie dir, speichere sie als Datei und importiere sie im Profil.",
     "unsentUnknown_other": "Auf diesem Gerät lag eine Sicherung vom {{date}} mit {{count}} Einträgen. Zu welchem Konto sie gehört, ist nicht bekannt. Sie wurde deshalb nicht übernommen und wird nicht abgeglichen. Gehört sie dir, speichere sie als Datei und importiere sie im Profil.",
     "foreign": {
-      "window": "In diesem Fenster ist noch das frühere Konto offen, angemeldet ist inzwischen ein anderes. Hier wird nichts mehr in den Bestand gespeichert. Sichere deine Eingabe mit «Speichern», dann lade das Fenster neu.",
+      "window": "In diesem Fenster ist noch das frühere Konto offen, angemeldet ist inzwischen ein anderes. Deshalb ist der Inhalt verdeckt. Eine begonnene Eingabe steht noch dahinter und ist wieder da, sobald sich das frühere Konto anmeldet. Mit «Neu laden» geht sie verloren.",
       "hidden": "Gesundheitsangaben und Befinden aus diesem Bestand zeigt die App nur dem Konto, dem er gehört.",
       "begin": "Eigenen Bestand beginnen",
       "beginHint": "Der bisherige Bestand bleibt dabei als Sicherung für sein Konto auf diesem Gerät.",

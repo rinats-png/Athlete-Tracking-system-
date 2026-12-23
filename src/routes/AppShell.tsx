@@ -92,7 +92,7 @@ export function AppShell() {
   if (kiosk) {
     return (
       <main id="main" className="min-h-dvh">
-        {foreign && <div className="px-4 pt-4"><ForeignStoreNotice /></div>}
+        {foreign === 'store' && <div className="px-4 pt-4"><ForeignStoreNotice /></div>}
         {someoneGone && <div className="px-4 pt-4"><GoneNotice /></div>}
         <Outlet />
       </main>
@@ -141,7 +141,7 @@ export function AppShell() {
             <DataLoadNotice />
           </Suspense>
         )}
-        {foreign ? <ForeignStoreNotice /> : <SyncAttentionNotice attention={syncAttention === 'otherAccount' ? null : syncAttention} />}
+        {foreign === 'store' ? <ForeignStoreNotice /> : <SyncAttentionNotice attention={syncAttention === 'otherAccount' ? null : syncAttention} />}
         {someoneGone && <GoneNotice />}
         <AdminBar />
         <AnalyticsConsentStrip />

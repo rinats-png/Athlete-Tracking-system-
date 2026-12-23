@@ -4885,7 +4885,7 @@
     "unsentUnknown_one": "Cet appareil contenait une copie du {{date}} avec une entrée. On ne sait pas à quel compte elle appartient : elle n’a donc pas été reprise et n’est pas synchronisée. Si elle est à toi, enregistre-la dans un fichier et importe-la dans ton profil.",
     "unsentUnknown_other": "Cet appareil contenait une copie du {{date}} avec {{count}} entrées. On ne sait pas à quel compte elle appartient : elle n’a donc pas été reprise et n’est pas synchronisée. Si elle est à toi, enregistre-la dans un fichier et importe-la dans ton profil.",
     "foreign": {
-      "window": "Cette fenêtre est encore ouverte pour le compte précédent, alors qu’un autre compte est maintenant connecté. Plus rien n’est enregistré dans les données ici. Mets ta saisie en sécurité avec « Enregistrer », puis recharge la fenêtre.",
+      "window": "Cette fenêtre est encore ouverte pour le compte précédent, alors qu’un autre compte est maintenant connecté. Son contenu est donc masqué. Une saisie commencée reste derrière et réapparaît dès que le compte précédent se reconnecte. Elle est perdue si tu touches « Recharger ».",
       "hidden": "Dans ces données, l’app ne montre les informations de santé et de bien-être qu’au compte auquel elles appartiennent.",
       "begin": "Commencer tes propres données",
       "beginHint": "Les données actuelles restent sur cet appareil, dans une copie réservée à leur compte.",

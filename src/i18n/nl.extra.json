@@ -4885,7 +4885,7 @@
     "unsentUnknown_one": "Op dit apparaat stond een kopie van {{date}} met één item. Het is niet bekend bij welk account die hoort. Daarom is de kopie niet overgenomen en wordt die niet gesynchroniseerd. Is die van jou, sla de kopie dan op als bestand en importeer die in je profiel.",
     "unsentUnknown_other": "Op dit apparaat stond een kopie van {{date}} met {{count}} items. Het is niet bekend bij welk account die hoort. Daarom is de kopie niet overgenomen en wordt die niet gesynchroniseerd. Is die van jou, sla de kopie dan op als bestand en importeer die in je profiel.",
     "foreign": {
-      "window": "Dit venster staat nog open voor het vorige account, maar inmiddels is een ander account ingelogd. Hier wordt niets meer in de gegevens opgeslagen. Stel je invoer veilig met ‘Opslaan’ en laad het venster daarna opnieuw.",
+      "window": "Dit venster staat nog open voor het vorige account, maar inmiddels is een ander account ingelogd. Daarom is de inhoud afgedekt. Een begonnen invoer staat er nog achter en komt terug zodra het vorige account inlogt. Die gaat verloren als je op ‘Opnieuw laden’ tikt.",
       "hidden": "Gezondheidsgegevens en gegevens over welbevinden in dit bestand toont de app alleen aan het account waar het bij hoort.",
       "begin": "Eigen gegevens beginnen",
       "beginHint": "De huidige gegevens blijven als kopie voor hun account op dit apparaat staan.",

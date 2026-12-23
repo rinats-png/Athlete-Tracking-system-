@@ -32,9 +32,9 @@ export type Foreign = null | 'store' | 'window'
  * anderes Konto an, standen Laborwerte, Körperbilder und Schmerzmeldungen des
  * ersten offen da. Nur die Ansicht: der Bestand selbst bleibt, wie er ist.
  *
- * NICHT im Fenster, das noch das frühere Konto zeigt (`window`): dort steht
- * vielleicht gerade eine Eingabe offen, die mit dem Bereich verschwände. Der
- * Hinweis bittet, das Fenster neu zu laden; danach gilt der Fall `store`.
+ * Das Fenster, das noch das frühere Konto zeigt (`window`), wird stattdessen ganz
+ * verdeckt (`features/shared/WindowCover.tsx`): dort steht vielleicht gerade eine
+ * Eingabe offen, die mit dem Bereich verschwände.
  */
 export const withoutPrivate = (data: StoredData): StoredData => ({ ...data, athletes: data.athletes.map((a) => stripHealth(athleteWithoutSensitive(a))) })
 
@@ -74,10 +74,14 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
     }
     check()
     // Anmelden und Abmelden geschehen auch in anderen Reitern.
-    window.addEventListener('storage', check)
+    // Und in ein ruhendes Fenster kommt jemand zurück, bevor es davon erfährt.
+    const events = ['storage', 'focus', 'pageshow'] as const
+    for (const e of events) window.addEventListener(e, check)
+    document.addEventListener('visibilitychange', check)
     const off = onSyncStateChange(check)
     return () => {
-      window.removeEventListener('storage', check)
+      for (const e of events) window.removeEventListener(e, check)
+      document.removeEventListener('visibilitychange', check)
       off()
     }
   }, [foreignNow])

@@ -17,8 +17,10 @@ import { ownProfileOf } from './accountAreas'
  * nimmt der Bestand nicht an; es liegt danach als Sicherung da
  * (`lib/store/foreignKeep.ts`).
  *
- * Nur im Arbeitsspeicher: der Bestand, der Abgleich und jeder Export kennen
- * diese Personen nicht mehr. Rein: kein React, kein Speicher.
+ * Der Bestand, der Abgleich und jeder Export kennen diese Personen nicht mehr.
+ * Dass sie fehlen, übersteht aber ein Neuladen (`lib/store/goneMemory.ts`),
+ * sonst stünde derselbe Bildschirm danach ohne ein Wort für jemand anderen da.
+ * Rein: kein React, kein Speicher.
  */
 export interface Gone {
   /** Der zuletzt bekannte Stand, auch derer, die gerade nicht gewählt waren (Gruppentest, Kiosk). */
@@ -34,9 +36,13 @@ export interface Gone {
   unsure: string | null
   /** Für wen zuletzt eine Eingabe abgewiesen wurde. */
   last: string[]
+  /** Der leere Platzhalter, der genau einer Person gewichen ist: was für ihn begonnen wurde, gehört ihr. */
+  yielded: string | null
+  /** Mit dem ganzen Bestand gegangen (anderes Konto, anderes Team): davon hält das Gerät nichts fest. */
+  moved: string[]
 }
 
-export const NOBODY: Gone = { people: [], shown: null, unsure: null, last: [] }
+export const NOBODY: Gone = { people: [], shown: null, unsure: null, last: [], yielded: null, moved: [] }
 
 const has = (store: StoredData, id: string) => store.athletes.some((a) => a.id === id)
 
@@ -57,10 +63,38 @@ export function departed(gone: Gone, before: StoredData, after: StoredData, bare
   const still = (id: string | null) => (id != null && !has(after, id) ? id : null)
   const active = left.find((a) => a.id === before.activeAthleteId)
   const last = gone.last.filter((id) => !has(after, id))
-  if (gone.shown != null || !active) return people.length === 0 ? NOBODY : { people, shown: still(gone.shown), unsure: still(gone.unsure), last }
-  if (!isBlankPlaceholder(active)) return { people, shown: active.id, unsure: null, last }
+  const moved = bare ? people.map((p) => p.id) : gone.moved.filter((id) => !has(after, id))
+  if (gone.shown != null || !active) return people.length === 0 ? NOBODY : { people, shown: still(gone.shown), unsure: still(gone.unsure), last, yielded: gone.yielded, moved }
+  if (!isBlankPlaceholder(active)) return { people, shown: active.id, unsure: null, last, yielded: gone.yielded, moved }
   const clear = after.athletes.length < 2 || (after.role === 'solo' && ownProfileOf(after.athletes) != null)
-  return { people, shown: null, unsure: clear ? null : active.id, last }
+  return { people, shown: null, unsure: clear ? null : active.id, last, yielded: clear ? active.id : gone.yielded, moved }
+}
+
+/** Was davon ein Neuladen übersteht, je Person mit dem Zeitpunkt ihres Verschwindens. */
+export interface GoneNote {
+  shown: string | null
+  people: { since: string; person: StoredAthlete }[]
+}
+/** So lange gilt der Vermerk: über den Testtag und die Nacht danach, nicht länger. */
+export const GONE_NOTE_HOURS = 48
+
+/**
+ * Der Vermerk nach einer Änderung. Mehrere Reiter teilen ihn: wen ein anderer
+ * noch zeigt, nimmt dieser nicht weg, nur wen er selbst gezeigt und mit
+ * «Weiter» verabschiedet hat.
+ */
+export function noteGone(note: GoneNote, before: Gone, after: Gone, now: string): GoneNote {
+  const known = new Map(note.people.map((p) => [p.person.id, p]))
+  for (const p of after.people) if (!known.has(p.id) && !after.moved.includes(p.id) && !isBlankPlaceholder(p)) known.set(p.id, { since: now, person: bareOf(p) })
+  const mine = after.shown != null && known.has(after.shown) ? after.shown : null
+  return { shown: mine ?? (note.shown != null && note.shown === before.shown ? null : note.shown), people: [...known.values()] }
+}
+
+/** Beim Start: wer noch immer fehlt und noch nicht zu lange. */
+export function recalledGone(note: GoneNote, store: StoredData, now: string): Gone {
+  const fresh = (since: string) => Date.parse(now) - Date.parse(since) < GONE_NOTE_HOURS * 3_600_000
+  const people = note.people.filter((p) => fresh(p.since) && !has(store, p.person.id)).map((p) => bareOf(p.person))
+  return people.length === 0 ? NOBODY : { ...NOBODY, people, shown: people.some((p) => p.id === note.shown) ? note.shown : null }
 }
 
 /** Trägt den Bestand, auf dem eine verspätete Eingabe rechnet, und wen er wirklich zeigt. */

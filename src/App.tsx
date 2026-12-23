@@ -3,6 +3,7 @@ import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { applyPendingUpdate } from '@/lib/pwaUpdate'
 import { AppShell } from '@/routes/AppShell'
 import { ForeignStoreNotice } from '@/features/shared/ForeignStore'
+import { WindowCover } from '@/features/shared/WindowCover'
 import { ChunkBoundary, RouteError } from '@/routes/RouteError'
 
 /*
@@ -368,6 +369,7 @@ export default function App() {
       <BillingProvider>
         <RoleFromAccount role={account.role} both={isBoth(account)} />
         <OnboardingGate />
+        <WindowCover />
       </BillingProvider>
     </AppDataProvider>
   )
@@ -413,7 +415,7 @@ function OnboardingGate() {
   // App mit der Meldung, dass sie zu alt ist (DataLoadNotice).
   if (data.profile.onboardingCompletedAt == null && !loadReport.fromNewerVersion) {
     // Der begonnene Einstieg eines anderen Kontos: hier liesse sich nichts speichern.
-    if (foreign) {
+    if (foreign === 'store') {
       return (
         <main className="mx-auto max-w-xl px-5 py-10">
           <ForeignStoreNotice link={false} />
