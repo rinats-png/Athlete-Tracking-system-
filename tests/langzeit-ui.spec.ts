@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { openDemo, openGuest, PLAN_LIVE, PLAN_ON, PLAN_OFF_REASON } from './helpers'
 import { bestand, messen } from './r12-ablauf-helfer'
+import { doddsMitStufe } from './referenceFixture'
 import { occurrences } from '../src/domain/trainingBlock'
 
 /**
@@ -510,6 +511,8 @@ test.describe('Weit nach Blockende', () => {
 test.describe('Berechneter Plan über zwölf Wochen', () => {
   test.skip(!PLAN_ON || PLAN_LIVE, 'braucht den Vorschauschalter (ungeprüfte Regeln)')
   test.describe.configure({ timeout: 300_000 })
+  // Der Service Worker lieferte ab dem zweiten Laden das Paket ohne die im Test gesetzte Stufe.
+  test.use({ serviceWorkers: 'block' })
 
   const SCHWACH: Record<string, string[]> = {
     grip_hang_time: ['durationSeconds'],
@@ -519,14 +522,17 @@ test.describe('Berechneter Plan über zwölf Wochen', () => {
 
   test('Prüftor, Plan, Einheiten bis Blockende, Folgeblock, Wochenbericht des Trainers', async ({ page }) => {
     await page.clock.install({ time: new Date(`${START}T07:00:00+01:00`) })
+    // Im Bestand dient die Griffkraft nur der Orientierung; für den Ablauf trägt sie eine Stufe.
+    const geprueft = await doddsMitStufe(page)
     await openDemo(page)
+    geprueft()
     // Ringer mit offener Lücke, Messungen zehn Tage alt (wie planTorAblauf, mit der Uhr der Seite).
     await page.evaluate((schwach) => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
       const a = data.athletes[0]
       a.profile.disciplineId = 'wrestling'
-      // 17 Jahre, sitzend: ab 18 ist die Griffkraft-Referenz nur noch Orientierung.
-      a.profile.birthDate = '2009-11-01'
+      // 15 Jahre, sitzend: das höchste Alter, für das die Quelle der Griffkraft Werte nennt.
+      a.profile.birthDate = '2011-11-01'
       const latest = Math.max(...a.results.map((r: { performedAt: string }) => Date.parse(r.performedAt)))
       const shift = Date.now() - 10 * 86_400_000 - latest
       for (const r of a.results) {

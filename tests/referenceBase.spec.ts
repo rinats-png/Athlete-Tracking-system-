@@ -48,13 +48,19 @@ test('jede Kennzahl gehört zu einem Test im Katalog', () => {
   for (const [slug, kennzahlen] of Object.entries(KENNZAHLEN)) {
     const eintragImKatalog = getTest(slug)
     expect(eintragImKatalog, slug).toBeTruthy()
-    const bekannt = [eintragImKatalog!.primaryMetric, ...(eintragImKatalog!.derivedMetrics ?? [])]
+    const bekannt = [eintragImKatalog!.primaryMetric, ...(eintragImKatalog!.derivedMetrics ?? []), ...(eintragImKatalog!.referenceMetrics ?? [])]
     for (const key of Object.keys(kennzahlen)) expect(bekannt, `${slug}/${key}`).toContain(key)
   }
 })
 
 test('Zahlen stehen nur unter CC BY, gesperrte Arbeiten nur als Fundstelle', () => {
-  expect(REFERENZBASIS.eintraege.every((e) => e.nutzung.art === 'cc_by')).toBe(true)
+  // Gemeinfrei ist nur eine eigene Auswertung offener Daten oder eine Behördenveröffentlichung der USA mit Adresse; eigene Auswertungen freier Datensätze (CC BY) nennen deren DOI.
+  for (const e of REFERENZBASIS.eintraege) {
+    const eigen = e.herkunft?.fundweise === 'eigene_auswertung'
+    const behoerde = e.nutzung.art === 'gemeinfrei' && /US-Bundesbehörde/.test(e.nutzung.lizenz) && /^https:\/\/www\.cdc\.gov\//.test(e.quelle.url ?? '')
+    expect(eigen || behoerde || e.nutzung.art === 'cc_by', e.id).toBe(true)
+    expect(e.nutzung.art === 'gemeinfrei' || e.quelle.doi || !eigen, e.id).toBeTruthy()
+  }
   const gesperrt = REFERENZBASIS.fundstellen.filter((f) => f.grund !== 'zweitlesung_fehlt')
   expect(gesperrt.length).toBeGreaterThan(0)
   for (const f of REFERENZBASIS.fundstellen) expect(f).not.toHaveProperty('statistik')
@@ -83,8 +89,8 @@ test('Grenzwert und Nachbarwert landen in der richtigen Stufe', () => {
   expect(stufe(META_JUNIOR, 15.93)).toBe('very_poor')
   expect(stufe(META_SENIOR, 15.43)).toBe('poor')
   expect(stufe(META_SENIOR, 15.44)).toBe('very_poor')
-  expect(stufe('swft-totalThrows-male', 19)).toBe('bad')
-  expect(stufe('swft-totalThrows-male', 35)).toBe('superior')
+  expect(stufe('swft-totalThrows-all', 19)).toBe('bad')
+  expect(stufe('swft-totalThrows-all', 35)).toBe('superior')
 })
 
 test('IDs: doppelt, fehlend oder leer', () => {

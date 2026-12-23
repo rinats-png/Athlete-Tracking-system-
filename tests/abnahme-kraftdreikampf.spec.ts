@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { resetState } from './helpers'
 import { emptyData } from '../src/lib/store/schema'
@@ -5,9 +6,19 @@ import type { AppLocale } from '../src/i18n/locales'
 
 /**
  * Unabhängige Abnahme A07 (docs/sprint/ABNAHME-PAKETE.md): Kraftdreikampf-Vergleich in der Oberfläche.
- * Die 159 Zahlen sind ausserhalb dieses Falls gegen Table 3 und 4 des Verlags-PDF abgeglichen.
+ * Seit der Regel der Gruppengrössen (jede Person einmal) gilt OpenPowerlifting statt van den Hoek:
+ * Rang und Viertel innerhalb des Wettkampffelds, keine Stufe.
  */
 const BILDER = process.env.ABNAHME_BILDER
+const GRUPPE = (JSON.parse(readFileSync(new URL('../docs/forschung/referenzdb/werte/openpowerlifting.json', import.meta.url), 'utf-8')) as { gruppen: Record<string, never>[] }).gruppen
+  .find((g: Record<string, any>) => g.test === 'back_squat_1rm' && g.kennzahl === 'last' && g.geschlecht === 'm' && g.alter_von === 30 && g.merkmale.gewichtsklasse === '-83' && g.merkmale.wettkampfart === 'dreikampf' && g.merkmale.doping === 'geprueft')! as Record<string, number>
+/** 180 kg zwischen zwei Stützstellen der Auswertung, geradlinig dazwischen. */
+const RANG = (() => {
+  const p = [5, 10, 25, 50, 75, 90, 95]
+  const i = p.findIndex((x) => GRUPPE[`p${x}`] > 180)
+  const [u, o] = [GRUPPE[`p${p[i - 1]}`], GRUPPE[`p${p[i]}`]]
+  return Math.round(p[i - 1] + ((180 - u) / (o - u)) * (p[i] - p[i - 1]))
+})()
 const SPEICHERN = /speichern|save|enregistrer|guardar|opslaan|gem\b|gem |spara|lagre/i
 const heber = (gewicht: number | null) => {
   const data = emptyData()
@@ -15,6 +26,10 @@ const heber = (gewicht: number | null) => {
   Object.assign(a.profile, { sex: 'male', birthDate: '1996-01-01', disciplineId: 'powerlifting', performanceLevel: 'competitive', onboardingCompletedAt: '2026-01-01T00:00:00.000Z' })
   if (gewicht) a.biometrics = [{ id: 'b1', measuredOn: '2026-01-01', bodyWeightKg: gewicht, createdAt: '2026-01-01T08:00:00.000Z' }] as never
   return JSON.stringify(data)
+}
+/** Rahmen des Versuchs, den die Vergleichsgruppe verlangt. */
+async function wettkampf(page: Page) {
+  for (const feld of ['liftEvent', 'liftGear', 'dopingTested']) await page.getByTestId(`variant-${feld}`).selectOption('1')
 }
 async function messen(page: Page, locale: AppLocale, theme: string, kg: string, reps: string, gewicht: number | null = 80) {
   await resetState(page)
@@ -24,20 +39,21 @@ async function messen(page: Page, locale: AppLocale, theme: string, kg: string, 
   await expect(felder.first()).toBeVisible()
   await felder.nth(0).fill(kg)
   await felder.nth(1).fill(reps)
+  await wettkampf(page)
   await page.getByRole('button', { name: SPEICHERN }).first().click()
   await page.waitForURL('**/ergebnis/**')
 }
 
 for (const [i, locale] of (['de', 'en', 'fr', 'es', 'nl', 'da', 'sv', 'nb'] as AppLocale[]).entries())
-  test(`${locale}: Einer mit 2,25-fachem Körpergewicht wird eingeordnet, 320 px ohne Überlauf`, async ({ page }) => {
+  test(`${locale}: Einer mit 180 kg wird im Wettkampffeld eingeordnet, 320 px ohne Überlauf`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 })
     await messen(page, locale, i % 2 ? 'dark' : 'light', '180', '1')
     const stand = page.getByTestId('result-standing').first()
-    // Zwischen P40 (2,17) und P50 (2,28): 40 + 10 · 0,08 / 0,11 = 47,3.
-    await expect(stand).toContainText('47')
+    // Klasse bis 83 kg, 30 bis 39 Jahre, geprüft: der Wert aus der Auswertung, unabhängig vom Produktcode gerechnet.
+    await expect(stand).toContainText(String(RANG))
     await page.getByTestId('result-sources').first().locator('summary').click()
     const text = await page.getByTestId('result-sources').first().innerText()
-    expect(text).toContain('CC BY 4.0')
+    expect(text).toContain('OpenPowerlifting')
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
     if (BILDER) { await page.waitForTimeout(700); await page.screenshot({ path: `${BILDER}/kdk-${locale}.png`, fullPage: true }) }
   })
@@ -61,9 +77,10 @@ test('ohne Netz nach dem ersten Laden: messen und einordnen', async ({ page, con
   const felder = page.locator('main input[inputmode="decimal"], main input[inputmode="numeric"], main input[type="number"]')
   await felder.nth(0).fill('180')
   await felder.nth(1).fill('1')
+  await wettkampf(page)
   await page.getByRole('button', { name: SPEICHERN }).first().click()
   await page.waitForURL('**/ergebnis/**')
-  await expect(page.getByTestId('result-standing').first()).toContainText('47')
+  await expect(page.getByTestId('result-standing').first()).toContainText(String(RANG))
 })
 
 test('320 px: der grosse Messwert bleibt innerhalb der Karte', async ({ page }) => {
