@@ -54,7 +54,7 @@ Vier weitere Personen, jede auf Deutsch, Englisch und Französisch, Ansicht am T
 | FMS, Frau, 22 Jahre | beide Beobachtungsgruppen, ohne Note | richtig |
 | Trainerbereich: Übersicht, Team, Vergleich, Wochenbericht, Gruppenbericht, Heatmap, Nachweis | keine Perzentile, Viertel oder Stufen aus Referenzen, nur Anteile an der eigenen Bestleistung | richtig |
 
-Englisch und Französisch sagen in den geänderten Texten dasselbe wie Deutsch. Kein Text läuft über den Rand.
+Englisch und Französisch sagen in den geänderten Texten dasselbe wie Deutsch. Kein Text läuft über den Rand. Bei der VO₂max steht auf Englisch und Französisch noch eine Formel mit deutschen Wörtern («Stufe», «ab 18 Jahren konstant 18»); sie ist älter als dieser Zweig.
 Nicht gesehen: Testtag, Gruppentest und Kiosk mit gespeicherten Ergebnissen, die übrigen fünf Sprachen, grosse Bildschirme.
 
 ## Befunde
