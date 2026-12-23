@@ -211,7 +211,11 @@ test.describe('Bea ist gewählt und wird auf einem anderen Gerät gelöscht', ()
       let bilder = 0
       const { play, requestVideoFrameCallback: melde } = HTMLVideoElement.prototype
       HTMLVideoElement.prototype.requestVideoFrameCallback = function (cb) {
-        return melde.call(this, (a, b) => { bilder++; cb(a, b) })
+        return melde.call(this, (a, b) => {
+          bilder++
+          if (bilder < 3) console.log(`[video] Bild ${bilder}: Zeit ${b.mediaTime}, gezeigt ${b.presentedFrames}, Stelle ${this.currentTime}, Dauer ${this.duration}, Ende ${this.ended}, bereit ${this.readyState}`)
+          cb(a, b)
+        })
       }
       HTMLMediaElement.prototype.play = function () {
         const n = ++nr
@@ -219,11 +223,27 @@ test.describe('Bea ist gewählt und wird auf einem anderen Gerät gelöscht', ()
         echt.catch((e: DOMException) => console.log(`[video] play ${n} abgelehnt nach ${bilder} Bildern: ${e.name}: ${e.message}`))
         return echt
       }
+      const { getImageData, drawImage } = CanvasRenderingContext2D.prototype
+      CanvasRenderingContext2D.prototype.getImageData = function (...a: Parameters<typeof getImageData>) {
+        try { return getImageData.apply(this, a) } catch (e) { console.log(`[video] getImageData: ${e}`); throw e }
+      }
+      CanvasRenderingContext2D.prototype.drawImage = function (...a: unknown[]) {
+        try { return (drawImage as (...x: unknown[]) => void).apply(this, a) } catch (e) { console.log(`[video] drawImage: ${e}`); throw e }
+      }
+      const zeit = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'currentTime')!
+      Object.defineProperty(HTMLMediaElement.prototype, 'currentTime', { ...zeit, set(v) { console.log(`[video] springt auf ${v} von ${zeit.get!.call(this)}, Dauer ${(this as HTMLMediaElement).duration}`); zeit.set!.call(this, v) } })
+      const erzeuge = document.createElement.bind(document)
+      document.createElement = ((n: string, o?: ElementCreationOptions) => {
+        const el = erzeuge(n, o)
+        if (n === 'video') for (const art of ['error', 'ended', 'seeked', 'durationchange', 'emptied'])
+          el.addEventListener(art, () => console.log(`[video] Ereignis ${art}: Stelle ${(el as HTMLVideoElement).currentTime}, Dauer ${(el as HTMLVideoElement).duration}, Fehler ${(el as HTMLVideoElement).error?.message ?? '–'}`))
+        return el
+      }) as typeof document.createElement
       new MutationObserver(() => {
         const f = document.querySelector('[data-testid="jump-error"],[data-testid="jump-done"]') as HTMLElement | null
         if (f && !f.dataset.gemeldet) {
           f.dataset.gemeldet = '1'
-          console.log(`[video] Ende ${f.dataset.testid}, ${bilder} Bilder, ${nr} play, früh ${!!document.querySelector('[data-testid="jump-early"]')}`)
+          console.log(`[video] Ende ${f.dataset.testid} «${f.dataset.testid === 'jump-error' ? f.innerText : ''}», ${bilder} Bilder, ${nr} play, früh ${!!document.querySelector('[data-testid="jump-early"]')}`)
         }
       }).observe(document, { childList: true, subtree: true })
     })
