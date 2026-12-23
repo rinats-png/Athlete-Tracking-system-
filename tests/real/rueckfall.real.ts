@@ -148,9 +148,10 @@ test('F3 zwei Reiter, im ersten läuft die neue App weiter, der zweite bekommt d
   expect(ende).toMatchObject({ hier: { ...ALLES, messungen: [3000, 3200, 3300] }, oben: { ...VOLLSTAENDIG.oben, messungen: [3000, 3200, 3300] } })
 })
 
-test('F4 zwei Reiter, im ersten läuft die ältere Fassung mit altem Bestand, im zweiten startet die neue: der erste überschreibt den neuen Bestand nicht', async ({ browser }) => {
+for (const zu of [false, true])
+test(`F4 zwei Reiter, im ersten läuft die ältere Fassung mit altem Bestand, im zweiten startet die neue${zu ? ' und ist schon zu, wenn der erste speichert' : ''}: der erste überschreibt den neuen Bestand nicht`, async ({ browser }) => {
   test.setTimeout(400_000)
-  const k = await konto('f4')
+  const k = await konto(zu ? 'f4z' : 'f4')
   const g = await neu(browser, 'A', aelteres)
   await anmelden(g, k)
   await messen(g, 3000)
@@ -164,16 +165,23 @@ test('F4 zwei Reiter, im ersten läuft die ältere Fassung mit altem Bestand, im
   await zwei.getByRole('button', { name: 'Ergebnis speichern' }).click()
   await expect.poll(async () => (await hier(g))!.messungen).toContain(3200)
   const nachNeu = await hier(g)
+  if (zu) await zwei.close()
   // Der erste Reiter ist noch offen und speichert jetzt mit dem alten Code.
   await g.page.getByRole('button', { name: 'Ergebnis speichern' }).click()
   await g.page.waitForTimeout(3_000)
   const nachAlt = await hier(g)
+  if (zu) await neueApp(g)
+  const naechster = zu ? await g.context.newPage() : zwei
   await g.page.close()
-  g.page = zwei
-  await zwei.goto('/', { waitUntil: 'domcontentloaded' })
-  await zwei.waitForTimeout(4_000)
+  g.page = naechster
+  await naechster.goto('/', { waitUntil: 'domcontentloaded' })
+  await naechster.waitForTimeout(4_000)
   const ende = await hier(g)
-  festhalten('f4', { alt, nachNeu, nachAlt, ende })
+  if (!zu) await neueApp(g)
+  await nachgleichen(g)
+  const imKonto = werteOben(k)
+  festhalten(zu ? 'f4-zu' : 'f4', { alt, nachNeu, nachAlt, ende, imKonto })
+  expect.soft(imKonto, 'im Konto fehlt auch keine').toEqual([3000, 3100, 3200])
   expect(ende!.messungen, 'keine der drei Messungen fehlt').toEqual([3000, 3100, 3200])
 })
 

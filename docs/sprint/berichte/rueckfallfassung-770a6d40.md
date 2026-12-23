@@ -15,3 +15,12 @@ Geprüft: `cloud/b-rueckfall` `770a6d407` gegen die neue App `f3713e50`, nur lok
 - **F4** betrifft den Wechsel von der alten zur neuen App mit zwei offenen Reitern, nicht nur den Rückfall. Zuständig: Abgleichkern. Verloren geht nur, was noch nicht abgeglichen ist. Mit Service Worker wartet eine neue Fassung, bis alle Reiter zu sind; das ist aus dem Code gelesen, nicht gemessen.
 - **F5, Hinweg:** Die Rückfallfassung erschien erst, nachdem die App zweimal geschlossen und neu geöffnet war. Bis dahin läuft die neue App weiter.
 - Nicht geprüft: der Bau mit der echten Adresse und die Auslieferung über den Hoster.
+
+## Nachtrag, 23.12. abends: F4 mit `cloud/p0-kontowechsel` `31562e41`
+
+| Ablauf | Ergebnis |
+|---|---|
+| Neuerer Reiter noch offen, der ältere speichert | behoben, 4 von 4 (dreimal die ausgelieferte Fassung, einmal die Rückfallfassung als ältere): alle drei Messungen auf dem Gerät und im Konto |
+| Neuerer Reiter schon zu, der ältere speichert | **rot**, 4 von 4: Die noch nicht abgeglichene Messung der neuen App fehlt beim nächsten Start, auf dem Gerät und im Konto |
+
+F3 bleibt grün. Der zweite Ablauf ist neu in `tests/real/rueckfall.real.ts`.
