@@ -60,7 +60,7 @@ index 00000000..e49ab965
 +  dropAnnounced()
 +}
 diff --git a/src/lib/supabase/sync.ts b/src/lib/supabase/sync.ts
-index 68cb0f20..aacb2c10 100644
+index 21db01f3..96c658e5 100644
 --- a/src/lib/supabase/sync.ts
 +++ b/src/lib/supabase/sync.ts
 @@ -30,6 +30,7 @@ import { meansSignedOut } from './authError'
@@ -71,7 +71,7 @@ index 68cb0f20..aacb2c10 100644
  import { emptyBase, readSyncBase, writeSyncBase, type SyncBase } from './syncBase'
  import { deviceId } from './device'
  import { NOTHING, healthAfter, healthSeen, type HealthSeen } from './healthKnown'
-@@ -1101,11 +1102,23 @@ class Run {
+@@ -1118,11 +1119,23 @@ class Run {
      const stores = changed || deletions !== stored.deletions || athletes.length !== store.athletes.length
      const sends = documents.length > 0 || tombstones.length > 0 || series.size > 0 || embedded.size > 0
      if ((stores || sends) && !state.halfway) writeSyncState({ ...readSyncState(), halfway: true })
@@ -95,7 +95,7 @@ index 68cb0f20..aacb2c10 100644
          this.target.write(stored)
          throw new StorageFull()
        }
-@@ -1113,22 +1126,13 @@ class Run {
+@@ -1130,22 +1143,13 @@ class Run {
      }
      const written = this.target.read()
  
@@ -137,13 +137,13 @@ index e3b18187..74a1b89e 100644
      /* Ohne Speicher gibt es nichts zu vergessen. */
    }
 diff --git a/tests/syncKern.ts b/tests/syncKern.ts
-index 0e1ad061..d4ca691a 100644
+index 8cb57d90..a6b81b20 100644
 --- a/tests/syncKern.ts
 +++ b/tests/syncKern.ts
-@@ -228,6 +228,8 @@ export class Geraet {
+@@ -240,6 +240,8 @@ export class Geraet {
      }
      speicher.setItem('kydon.auth', JSON.stringify(stubSession(undefined, user)))
-     const k = (await kern())(fenster, eigen, new Speicher(), { onLine: true, language: 'de' }, fetch, undefined, eilig)
+     const k = (await kern())(fenster, eigen, new Speicher(), { onLine: true, language: 'de' }, fetch, undefined, eilig, keinTakt)
 +    // Wie beim Start der App, vor der ersten Eingabe.
 +    if (von) k.settleSyncBase(speicher.getItem('kydon.data.v1'))
      if (!von) speicher.setItem('kydon.data.v1', JSON.stringify(store ?? k.emptyData()))

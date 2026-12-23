@@ -73,5 +73,5 @@ Nicht geprüft: Safari, Firefox, iPhone, echter Stack, ein wirklicher Absturz de
 
 ## Einbau
 
-Der Entwurf passt auf `8c392e6a`, danach passt auch `entwurf-inhaltsbeleg.patch` (A5, A6). Aufwand klein, Risiko klein bis mittel: Er ändert die Reihenfolge im Speicherschritt von `sync.ts`. Nach der Tagesregel neu messen.
+Der Entwurf passt auf den neuen Stand `4af5f4c2`. Dort ist die Lücke ohne ihn weiter rot und mit ihm zu; Zufalls-, Zusammenführungs- und Fangnetzfälle sind grün (94) bis auf die zwei oben genannten. Die 1000 Saaten und der Bildschirmfall liefen nur auf `8c392e6a`. Aufwand klein, Risiko klein bis mittel: Er ändert die Reihenfolge im Speicherschritt von `sync.ts`. Nach der Tagesregel neu messen.
 Die beiden neuen Prüffälle sind auf diesem Zweig als erwartet rot markiert; die Markierung fällt mit dem Einbau.
