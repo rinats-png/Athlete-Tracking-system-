@@ -7,6 +7,18 @@
  "umwelt": [],
  "node": "v22.24.0",
  "playwright": "1.62.1",
- "status": "läuft",
- "am": "2026-12-23T17:56Z"
+ "status": "fertig",
+ "am": "2026-12-23T17:58Z",
+ "rc": 1,
+ "summe": "8 failed, 60 passed",
+ "rot": [
+  "tests/pruefung-beschwerden-31-32.spec.ts:472:3",
+  "tests/pruefung-beschwerden-31-32.spec.ts:480:3",
+  "tests/pruefung-beschwerden-31-32.spec.ts:491:3",
+  "tests/pruefung-beschwerden-31-32.spec.ts:521:3",
+  "tests/schutz-beschwerden.spec.ts:86:1",
+  "tests/schutz-beschwerden.spec.ts:152:3",
+  "tests/schutz-beschwerden.spec.ts:243:3",
+  "tests/schutz-beschwerden.spec.ts:249:3"
+ ]
 }
