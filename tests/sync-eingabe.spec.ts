@@ -268,7 +268,8 @@ test.describe('Laufende Einheit', () => {
     expect([ada.id, ada.diary.length, ada.workouts.length]).toEqual(['ada', 0, 0])
   })
 
-  test('auf einem frischen Gerät begonnen, dann kommt die eine Person: die Einheit ist ihre', async ({ browser }) => {
+  // Nach drei Sekunden sucht die App nach Einheiten, deren Person es nicht mehr gibt.
+  for (const [netz, wartenMs] of [['schnell', 0], ['langsam', 4_000]] as const) test(`auf einem frischen Gerät begonnen, dann kommt ${netz} die eine Person: die Einheit ist ihre`, async ({ browser }) => {
     const server = new FakeServer()
     await syncRun((await device(browser, server, coach((d) => { d.athletes = [d.athletes[1]] }))).page)
     const { page } = await device(browser, server, { ...blankStore(), role: 'coach' })
@@ -276,6 +277,7 @@ test.describe('Laufende Einheit', () => {
     await page.goto('/plan/uhr', { waitUntil: 'domcontentloaded' })
     await clock(page)
     await holding.reached
+    await page.waitForTimeout(wartenMs)
     holding.release()
     await expect.poll(async () => (await storeOf(page)).athletes.map((a) => a.id), { timeout: 20_000 }).toEqual(['bea'])
     await expect.poll(async () => (await active(page))?.athleteId).toBe('bea')
