@@ -2,11 +2,16 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import type { AppMode } from './AppDataProvider'
 import type { StoredData } from './localStore'
 import { DEMO_ATHLETE } from './placeholder'
-import { readEntering } from './unsent'
-import { foreignHere, onSyncStateChange, openTabFor, readSyncOwner } from '@/lib/supabase/syncState'
+import { CURRENT_SCHEMA_VERSION, emptyAthlete, parseStoredData } from './schema'
+import { STORAGE_KEY, isWriteLocked, readRaw, type StoredAthlete } from './localStore'
+import { readEntering, writeEntering, type Entering } from './unsent'
+import { foreignHere, onSyncStateChange, openTabFor, printOf, readSyncOwner, readSyncState } from '@/lib/supabase/syncState'
 import { storedUser } from '@/lib/supabase/session'
 import { stripHealth } from '@/lib/supabase/series'
 import { athleteWithoutSensitive } from '@/domain/sensitiveData'
+import { applyRestore, defaultSelection, planRestore, type RestoreItem } from '@/domain/restore'
+import { mergeConsents, withoutWithdrawn } from '@/domain/healthConsent'
+import { LIST_AREAS, entriesOf, fieldsOf, hashOf, isFieldArea, listOf, markKey, newerMark, valueOf, withList, type DeletionMark, type Entry } from '@/domain/syncRecords'
 
 /**
  * Der Bestand auf diesem Gerät gehört nicht dem Konto, das hier arbeitet:
@@ -48,6 +53,134 @@ export const withoutPrivate = (data: StoredData): StoredData => ({
   }),
 })
 
+/** Zuletzt angelegt oder geändert; '' = der Eintrag sagt es nicht. Beide Reiter lesen dieselbe Uhr. */
+const touched = (e: Entry): string => [e.updatedAt, e.createdAt].reduce<string>((m, v) => (typeof v === 'string' && v > m ? v : m), '')
+
+/** Die Marken beider Reiter. Steht der Eintrag trotz Löschmarke noch da, sagt die Marke danach dasselbe. */
+function joinedMarks(mine: DeletionMark[], theirs: DeletionMark[], alive: (m: DeletionMark) => boolean): DeletionMark[] {
+  const marks = new Map(mine.map((m) => [markKey(m), m]))
+  for (const m of theirs) marks.set(markKey(m), newerMark(marks.get(markKey(m)), m)!)
+  return [...marks.values()].map((m) => (m.gone && alive(m) ? { ...m, n: m.n + 1, gone: false } : m))
+}
+
+/** Hat der andere Reiter das gelöscht, nachdem es hier zuletzt angefasst wurde? */
+function goneBy(theirs: DeletionMark[], mine: DeletionMark[]): (area: string, id: string, entry: Entry) => boolean {
+  const own = new Map(mine.map((m) => [markKey(m), m.n]))
+  const gone = new Map(theirs.filter((m) => m.gone && m.n > (own.get(markKey(m)) ?? 0)).map((m) => [markKey(m), m.at]))
+  return (area, id, entry) => (gone.get(`${area}/${id}`) ?? '') > touched(entry)
+}
+
+/**
+ * Den Stand eines Reiters mit älterer Fassung (`theirs`) in den hiesigen einarbeiten.
+ *
+ * DER FEHLER, DEN DAS BEHEBT: der ältere Reiter kennt nicht, was hier eingetragen
+ * wurde, und schreibt seinen Arbeitsstand darüber. Dieser hier übernahm ihn, und
+ * die Messung war weg.
+ *
+ * Was nur er hat, kommt dazu; was er gelöscht hat, geht; was hier gelöscht oder
+ * widerrufen ist, bleibt es. Steht derselbe Eintrag in zwei Fassungen da, bleibt
+ * die hiesige, und seine kommt in `other` (`null`: gibt es nicht).
+ */
+export function joinOlder(mine: StoredData, theirs: StoredData, at: string): { data: StoredData; other: StoredData | null } {
+  const there = new Map(theirs.athletes.map((a) => [a.id, a]))
+  const left = goneBy(theirs.deletions, mine.deletions)
+  const staying = mine.athletes.filter((a) => !left('person', a.id, { createdAt: a.createdAt }))
+  const consents = new Map(mine.athletes.map((a) => [a.id, mergeConsents(a.health.consents, there.get(a.id)?.health.consents ?? [])]))
+  const clean = (a: StoredAthlete): StoredAthlete => (consents.has(a.id) ? { ...a, health: withoutWithdrawn({ ...a.health, consents: consents.get(a.id)! }) } : a)
+  const base: StoredData = {
+    ...mine,
+    testDays: mine.testDays.filter((d) => !left('testDays', d.id, d as unknown as Entry)),
+    athletes: (staying.length > 0 ? staying : theirs.athletes).map((athlete) => {
+      const goneThere = goneBy(there.get(athlete.id)?.deletions ?? [], athlete.deletions)
+      return LIST_AREAS.reduce((a, area) => {
+        const kept = [...entriesOf(a, area)].filter(([id, e]) => !goneThere(area, id, e)).map(([, e]) => e)
+        return kept.length < listOf(a, area).length ? withList(a, area, kept) : a
+      }, clean(athlete))
+    }),
+  }
+  const theirsNow = { ...theirs, athletes: theirs.athletes.map(clean) }
+  const plan = planRestore(base, theirsNow, { createdAt: null })
+
+  /** Beide haben den Eintrag, und nichts belegt, dass der hiesige der jüngere ist. */
+  const differing = plan.items.filter((i) => i.state === 'changed' && !(touched(i.backup) !== '' && touched(i.mine!) > touched(i.backup)))
+  /** Tage, Körperwerte, Pläne und Profil: Angabe für Angabe. Was nur dort steht, kommt dazu; bei zwei verschiedenen bleibt die hiesige. */
+  const filled = (i: RestoreItem): RestoreItem => {
+    if (!isFieldArea(i.area as never)) return { ...i, result: i.mine! }
+    const area = i.area as Parameters<typeof fieldsOf>[0]
+    return { ...i, result: valueOf(area, new Map([...fieldsOf(area, i.backup), ...fieldsOf(area, i.mine!)]), i.mine!) }
+  }
+  const pending = new Map(differing.map((i) => [i.key, filled(i)]))
+  const selected = new Set([...defaultSelection(plan), ...pending.keys()])
+  const merged = applyRestore(base, theirsNow, { items: plan.items.map((i) => pending.get(i.key) ?? i), fresh: false }, selected, at).data
+  const has = new Set(merged.athletes.map((a) => a.id))
+  const days = new Set(merged.testDays.map((d) => d.id))
+  const data: StoredData = {
+    ...merged,
+    deletions: joinedMarks(mine.deletions, theirs.deletions, (m) => (String(m.area) === 'testDays' ? days.has(m.id) : has.has(m.id))),
+    athletes: merged.athletes.map((a) => {
+      const marks = there.get(a.id)?.deletions
+      return marks ? { ...a, deletions: joinedMarks(a.deletions, marks, (m) => LIST_AREAS.some((area) => area === m.area && entriesOf(a, area).has(m.id))) } : a
+    }),
+  }
+
+  // In die Sicherung kommt nur, was im Bestand nicht ohnehin steht.
+  const lost = differing.filter((i) => {
+    if (!isFieldArea(i.area as never)) return true
+    const area = i.area as Parameters<typeof fieldsOf>[0]
+    const now = fieldsOf(area, pending.get(i.key)!.result)
+    const known = area === 'athlete' || area === 'profile' ? new Set(['consent', 'isSelf', 'onboardingCompletedAt', 'onboardingStep', 'locale']) : new Set<string>()
+    return [...fieldsOf(area, i.backup)].some(([k, v]) => !known.has(k) && hashOf(v) !== hashOf(now.get(k)))
+  })
+  if (lost.length === 0) return { data, other: null }
+  const people = new Map<string, StoredAthlete>()
+  for (const i of lost.filter((x) => x.area !== 'testDays')) {
+    const from = there.get(i.athleteId)!
+    const a = people.get(from.id) ?? { ...emptyAthlete(from.id), name: from.name, isSelf: from.isSelf, createdAt: from.createdAt, health: { ...emptyAthlete(from.id).health, consents: consents.get(from.id) ?? from.health.consents } }
+    const area = LIST_AREAS.find((x) => x === i.area)
+    people.set(from.id, area ? withList(a, area, [...listOf(a, area), i.backup]) : i.area === 'profile' ? { ...a, profile: from.profile } : { ...a, notes: from.notes, cockpit: from.cockpit, nutrition: from.nutrition, coachMaxAge: from.coachMaxAge, diaryFields: from.diaryFields, archived: from.archived })
+  }
+  const athletes = people.size > 0 ? [...people.values()] : [emptyAthlete()]
+  return { data, other: { ...theirs, athletes, deletions: [], testDays: lost.filter((i) => i.area === 'testDays').map((i) => i.backup as unknown as StoredData['testDays'][number]), activeAthleteId: athletes[0].id } }
+}
+
+/** Welche fremden Fassungen dieser Reiter schon gesichert hat: der ältere schreibt sie mit jedem Speichern wieder. */
+const setAsideOnce = new Set<string>()
+
+/**
+ * Hat ein Reiter mit älterer Fassung `raw` geschrieben, steht danach der
+ * zusammengeführte Stand im Speicher — sofort, ohne Umweg: schliesst jemand den
+ * Reiter gleich danach, fehlt nichts. `false`: es war nichts zu tun.
+ */
+function mergeOlder(mine: StoredData, raw: string): boolean {
+  let version: unknown
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(raw)
+    version = (parsed as { version?: unknown }).version
+  } catch {
+    return false
+  }
+  if (typeof version !== 'number' || version >= CURRENT_SCHEMA_VERSION) return false
+  const { data: theirs, report } = parseStoredData(parsed)
+  // Nicht ganz lesbar: der gewöhnliche Weg legt das Abgewiesene beiseite.
+  if (!theirs || report.quarantine.length > 0) return false
+  const at = new Date().toISOString()
+  const { data, other } = joinOlder(mine, theirs, at)
+  const user = readSyncOwner() ?? storedUser()?.id ?? ''
+  const print = other && hashOf(other.athletes.map((a) => ({ ...a, createdAt: '' }))) + hashOf(other.testDays)
+  try {
+    if (other && user && !setAsideOnce.has(print!)) {
+      const entry: Entering = { id: `${at}/${Math.random()}`, copy: { at, user, owner: printOf(readSyncState().pool ?? user) }, more: other, tab: '', since: 0 }
+      writeEntering([...readEntering(), entry])
+      setAsideOnce.add(print!)
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...data, version: CURRENT_SCHEMA_VERSION }))
+    return true
+  } catch {
+    return false
+  }
+}
+
 /** Was aus der letzten abgewiesenen Eingabe wurde: gesichert, nicht gesichert, oder es gab nichts zu sichern. */
 export type Refused = null | 'kept' | 'lost' | 'blocked'
 
@@ -73,6 +206,7 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
     return foreignHere()
   }, [mode, store])
 
+  const running = useRef<Promise<Refused>>(Promise.resolve(null))
   const [foreign, setForeign] = useState<Foreign>(foreignNow)
   const [refused, setRefused] = useState<Refused>(null)
   const [refusedGone, setRefusedGone] = useState<Refused>(null)
@@ -95,12 +229,24 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
       off()
     }
   }, [foreignNow])
+  // Muss vor dem Übernehmen laufen (`adoptExternal`): Dieser Hook meldet sich zuerst an, also ist er zuerst dran.
+  useEffect(() => {
+    if (mode === 'demo') return
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== STORAGE_KEY || event.newValue == null || foreignNow() != null || isWriteLocked()) return
+      // Es gilt, was jetzt dasteht: Das liest auch das Übernehmen gleich danach.
+      const raw = readRaw()
+      if (raw == null || !mergeOlder(store.current, raw)) return
+      if (readEntering().length > 0) running.current = running.current.then(loadKeep).then((m) => m.finishEntered()).then(() => null, () => null)
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [mode, store, foreignNow])
   // Vorab laden: gebraucht wird es vielleicht erst ohne Netz.
   useEffect(() => {
     if (foreign) void loadKeep().catch(() => undefined)
   }, [foreign])
 
-  const running = useRef<Promise<Refused>>(Promise.resolve(null))
   // Neu geladen, bevor die letzte Eingabe in ihrer Sicherung lag: jetzt.
   useEffect(() => {
     if (readEntering().length > 0) running.current = running.current.then(loadKeep).then((m) => m.finishEntered()).then(() => null, () => null)
