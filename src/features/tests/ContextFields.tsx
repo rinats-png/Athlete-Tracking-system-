@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { ValidatedContext } from '@/lib/store/schema'
-import { DecimalInput } from '@/components/ui/DecimalInput'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 
 /**
  * Bedingungen der Messung (§27).
@@ -71,9 +71,13 @@ export function ContextFields({
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
               <span className="label-tag">{t('context.temperature')}</span>
-              <DecimalInput
+              <CheckedNumberInput
+                strict
+                min={-30}
+                max={55}
+                unit="°C"
                 value={value.temperatureC}
-                onValue={(x) => onChange({ temperatureC: x == null ? null : Math.min(55, Math.max(-30, x)) })}
+                onValue={(x) => onChange({ temperatureC: x })}
                 className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
               />
             </label>

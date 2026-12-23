@@ -18,7 +18,6 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { announce, cueCount, cueDone, cueRest, cueWarn, cueWork, setVoiceEnabled, unlockCues, voiceEnabled } from '@/lib/workoutCues'
 import { useLocale } from '@/features/shared/useLocale'
 import { cn } from '@/lib/utils'
-import { DecimalInput } from '@/components/ui/DecimalInput'
 import { readActiveWorkout } from '@/lib/activeWorkout'
 import { useTypedNumbers } from './useTypedNumbers'
 import { useWorkoutSession } from './useWorkoutSession'
@@ -262,7 +261,7 @@ export function ClockScreen() {
   // --- Einstellen ---------------------------------------------------------------
   if (!run.workout) {
     // Leiter: ohne Stufen und ohne Angabe zur Seite wäre die Summe zweideutig.
-    const ready = spec.legs || spec.openWork ? (spec.metres ?? 0) <= 10_000 : spec.kind !== 'ladder' || (spec.sides != null && parseSteps(stepsText).length > 0)
+    const ready = spec.legs || spec.openWork ? Number.isInteger(spec.metres ?? 0) && (spec.metres ?? 0) <= 10_000 : spec.kind !== 'ladder' || (spec.sides != null && parseSteps(stepsText).length > 0)
     const total = clockPhases(spec).reduce((s, p) => s + p.durationS, 0)
     const num = (k: keyof typeof CLOCK_LIMITS, label: string, seconds: boolean) => (
       <label className="block text-[13px]">
@@ -314,7 +313,7 @@ export function ClockScreen() {
           {(spec.legs || (spec.kind === 'intervals' && spec.openWork)) && (
             <label className="block text-[13px]">
               <span className="label-tag">{t(spec.legs ? 'workout.clock.runMetres' : 'workout.clock.sprintMetres')}</span>
-              <DecimalInput value={spec.metres ?? null} onValue={(x) => setSpec((s) => ({ ...s, metres: x == null ? undefined : Math.round(x) }))} min={0} max={10000} step={100} data-testid="clock-metres" className="mt-1.5 block min-h-12 w-full rounded-md border border-line bg-surface px-3 text-[18px]" />
+              <CheckedNumberInput whole value={spec.metres ?? null} onValue={(x) => setSpec((s) => ({ ...s, metres: x ?? undefined }))} min={0} max={10000} step={100} data-testid="clock-metres" className="mt-1.5 block min-h-12 w-full rounded-md border border-line bg-surface px-3 text-[18px]" />
             </label>
           )}
           {isTapped(spec.kind) && !spec.legs && (

@@ -15,7 +15,6 @@ import type { StoredWorkout, StoredWorkoutExercise, StoredWorkoutSet } from '@/l
 import { formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
-import { DecimalInput } from '@/components/ui/DecimalInput'
 import { localDay } from '@/domain/diary'
 import { withoutMotion } from '@/domain/motionRecord'
 import { MAX_SET_REPS } from '@/domain/setLog'
@@ -83,7 +82,8 @@ export function WorkoutEditor({
   // Zeit und Strecke sind ganze Zahlen ab 1; was nicht passt, steht gemeldet im Feld und hält das Speichern auf.
   const countOk = (v: number | null | undefined, max: number) => v == null || (Number.isInteger(v) && v >= 1 && v <= max)
   const countsOk = workout.exercises.every((e) => e.sets.every((s) => s.reps != null || (countOk(s.durationS, 36000) && countOk(s.distanceM, 100000))))
-  const canSave = countsOk && workout.exercises.some((e) => e.sets.some((s) => (s.weightKg != null && s.weightKg > 0) || (s.reps ?? 0) > 0 || (s.durationS ?? 0) > 0 || (s.distanceM ?? 0) > 0))
+  const weightsOk = workout.exercises.every((e) => e.sets.every((s) => !Number.isNaN(s.weightKg)))
+  const canSave = countsOk && weightsOk && workout.exercises.some((e) => e.sets.some((s) => (s.weightKg != null && s.weightKg > 0) || (s.reps ?? 0) > 0 || (s.durationS ?? 0) > 0 || (s.distanceM ?? 0) > 0))
   // Wiederholungen, Zeit oder Strecke: genau eins trägt den Satz.
   const modeOf = (set: StoredWorkoutSet): SetMode => (set.reps != null ? 'reps' : set.durationS != null ? 'time' : 'distance')
   const switchMode = (exId: string, set: StoredWorkoutSet, mode: SetMode) =>
@@ -167,7 +167,7 @@ export function WorkoutEditor({
                     </button>
                     <label className="text-[12px]">
                       <span className="label-tag">kg</span>
-                      <DecimalInput
+                      <CheckedNumberInput
                         aria-label={`${t('training.editor.set')} ${i + 1}: ${t('training.editor.weight')}`}
                         value={set.weightKg}
                         onValue={(x) => patchSet(ex.id, set.id, { weightKg: x == null ? null : Math.min(1000, Math.max(0, x)) })}

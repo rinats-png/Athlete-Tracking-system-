@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronDown } from 'lucide-react'
-import { DecimalInput } from '@/components/ui/DecimalInput'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { CLOCK_FORMATS, clockFormat, clockMethod, CLOCK_TIMERS, type ClockFormatGroup, NAMED_PRESETS } from '@/data/clockFormats'
 import { MASS_LIMITS, type FightSetup } from '@/domain/fightLog'
 import { methodSelectable } from '@/domain/methodClass'
@@ -79,7 +79,7 @@ export function FightFields({ value, onChange }: { value: FightSetup; onChange: 
               {value.opponent && (
                 <label className="flex items-center gap-1.5 text-[14px]">
                   <span className="sr-only">{t('workout.clock.fight.mass')}</span>
-                  <DecimalInput value={value.massKg} onValue={(x) => onChange({ ...value, massKg: x })} min={MASS_LIMITS.min} max={MASS_LIMITS.max} data-testid="clock-mass" className="min-h-11 w-20 rounded-md border border-line bg-surface px-3 text-[16px]" />kg
+                  <CheckedNumberInput strict unit="kg" value={value.massKg} onValue={(x) => onChange({ ...value, massKg: x })} min={MASS_LIMITS.min} max={MASS_LIMITS.max} data-testid="clock-mass" className="min-h-11 w-20 rounded-md border border-line bg-surface px-3 text-[16px]" />kg
                 </label>
               )}
             </div>
