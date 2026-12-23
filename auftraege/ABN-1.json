@@ -12,9 +12,9 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:56Z",
  "seit": "2026-12-23T16:56Z",
- "aktiv": "2026-12-23T17:17Z",
- "verdichtungen": 35,
- "ergebnis": "D-26: Ja, ohne Mängel. Ladezeit gedrosselt br: Startseite mit Bestand 6,6 statt 5,1 s, Anmeldung 6,8 statt 6,5 s (erster Inhalt 6,1 statt 3,4 s). Probelauf: kein Mangel der App. Beleg docs/sprint/ABNAHME-G.md",
+ "aktiv": "2026-12-23T17:18Z",
+ "verdichtungen": 36,
+ "ergebnis": "Ladezeit und Probelauf ausgewertet, docs/sprint/ABNAHME-G.md auf cloud/s-abnahme",
  "gleich": 0,
  "commit": "706d3f82"
 }
