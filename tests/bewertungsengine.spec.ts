@@ -800,8 +800,8 @@ test('unmögliche Werte aus einer Sicherung oder einem Abgleich bekommen keine S
     expect([rateResult(r, kontext).gap, rateResult(r, kontext).level], wo).toEqual(['implausible_value', null])
     expect([lookupPercentile(r, kontext), referenceStampOf(r, kontext)], wo).toEqual([null, null])
   }
-  // Ein möglicher Wert bleibt eingeordnet.
-  expect(rateResult(ergebnis(sjft, { sjft_index: 12 }, { values: { throwsA: 5, throwsB: 10, throwsC: 10, hrEnd: 180, hrAfter1min: 120 } }), judo).level).not.toBeNull()
+  // Ein möglicher Wert bleibt eingeordnet: im Band der Quelle.
+  expect(rateResult(ergebnis(sjft, { sjft_index: 12 }, { values: { throwsA: 5, throwsB: 10, throwsC: 10, hrEnd: 180, hrAfter1min: 120 } }), judo)).toMatchObject({ basis: 'band', gap: 'source_band', comparison: { band: { label: { en: 'Good' } } } })
   zurueck()
 })
 

@@ -233,10 +233,12 @@ export function attemptsAfterEdit(
   const invalid = new Set(previous.protocol.invalidAttempts.map((a) => a.index))
   const next = attempts.map((a) => ({ ...a }))
   const corrected = context != null && (selection === 'best' || selection === 'worst') && changed.every((key) => {
-    const index = attempts.findIndex((a, i) => !invalid.has(i) && a[key] === previous.values[key])
-    // Steht der neue Wert schon da, war wohl ein anderer Versuch der richtige.
-    if (index < 0 || values[key] == null || attempts.some((a, i) => !invalid.has(i) && a[key] === values[key])) return false
-    next[index][key] = values[key]
+    if (previous.values[key] == null || values[key] == null) return false
+    const holding = (value: number) => attempts.flatMap((a, i) => (!invalid.has(i) && a[key] === value ? [i] : []))
+    // Zwei gleiche Versuche oder der neue Wert steht schon da: welcher falsch war, ist offen.
+    const counted = holding(previous.values[key])
+    if (counted.length !== 1 || holding(values[key]).length > 0) return false
+    next[counted[0]][key] = values[key]
     return true
   })
   if (corrected) {

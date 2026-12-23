@@ -4,6 +4,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test } from '@playwright/test'
 import { TEST_CATALOG, getTest } from '../src/data/testCatalog'
+import { localDay } from '../src/domain/diary'
+import { checkEntry } from '../src/domain/flyingSplits'
+import * as limits from '../src/domain/derivedLimits'
 import * as assessment from '../src/domain/assessment'
 import * as validation from '../src/domain/validation'
 import { deriveMetrics, primaryValue } from '../src/lib/metrics/derive'
@@ -33,33 +36,38 @@ test.describe('Tabellenimport: dieselben Grenzen wie das Formular', () => {
     expect(read('Datum;Sprint\n05.01.2999;3,1', 'sprint_20m')).toMatchObject({ rows: [], outside: [{ day: '2999-01-05' }] })
     for (const day of ['2026-13-45', '30.02.2026', '2026-02-30']) expect(parseDay(day), day).toBeNull()
     expect(parseDay('29.02.2024')).toBe('2024-02-29')
+    expect(read(`Datum;Sprint\n${localDay()};3,1`, 'sprint_20m').rows, 'heute zählt').toHaveLength(1)
   })
 
   test('jeder Test: am Rand seiner Eingabefelder nimmt der Import an, was das Formular speichert', () => {
     let checked = 0
     for (const t of TEST_CATALOG) {
       const fields = t.fields.filter((f) => f.type !== 'choice')
-      for (let n = 0; n < 200; n++) {
+      for (let n = 0; n < 400; n++) {
         const values: Record<string, number> = {}
         fields.forEach((f, i) => {
           const high = n === 0 ? false : n === 1 ? true : ((n * 2654435761) >>> (i % 24)) % 2 === 0
           const v = high ? f.max : f.min
           if (v != null) values[f.key] = v
         })
-        if (validation.hasErrors(validation.validateTestInput(t, values, { equipment: 'x' }))) continue
-        const score = primaryValue(t, values, deriveMetrics(t, values, { bodyWeightKg: 80, ageYears: 30, sex: 'male' }))
+        const entry = checkEntry(t, values, { equipment: 'x' })
+        if (validation.hasErrors(entry.issues)) continue
+        const score = primaryValue(t, entry.values, deriveMetrics(t, entry.values, { bodyWeightKg: [20, 80, 400][n % 3], ageYears: 30, sex: 'male' }))
         if (score == null) continue
         checked++
-        expect(validation.resultValueAllowed(t, score), `${t.slug}: ${score} aus ${JSON.stringify(values)}`).toBe(true)
+        expect(limits.resultValueAllowed(t, score), `${t.slug}: ${score} aus ${JSON.stringify(values)}`).toBe(true)
       }
     }
     expect(checked).toBeGreaterThan(5000)
   })
 
   test('berechnete Kennzahlen: Unsinn wird abgelehnt', () => {
-    for (const [slug, value] of [['back_squat_1rm', -100], ['back_squat_1rm', 5000], ['agility_505', 99], ['single_leg_hop', -5]] as const)
-      expect(validation.resultValueAllowed(getTest(slug)!, value), `${slug} ${value}`).toBe(false)
-    expect(validation.resultValueAllowed(getTest('hr_drift_test')!, -2)).toBe(true)
+    for (const [slug, value] of [['back_squat_1rm', -100], ['back_squat_1rm', 5000], ['agility_505', 99], ['agility_505', 0], ['agility_505', 8], ['repeated_sprint_ability', 0], ['weighted_pull_up_1rm', 99999], ['single_leg_hop', -5]] as const)
+      expect(limits.resultValueAllowed(getTest(slug)!, value), `${slug} ${value}`).toBe(false)
+    expect(limits.resultValueAllowed(getTest('hr_drift_test')!, -2)).toBe(true)
+    for (const t of TEST_CATALOG) for (const value of [-1e9, 1e9, Number.NaN]) expect(limits.resultValueAllowed(t, value), `${t.slug} ${value}`).toBe(false)
+    // Genau die Tests ohne eigenes Eingabefeld für den Leistungswert.
+    expect(Object.keys(limits.DERIVED_LIMITS).sort()).toEqual(TEST_CATALOG.filter((t) => !t.fields.some((f) => f.key === t.primaryMetric)).map((t) => t.slug).sort())
   })
 
   test('im Bildschirm: benannt, nicht gespeichert', async ({ page }) => {
@@ -91,6 +99,19 @@ test.describe('Versuche nach einer Korrektur', () => {
   test('ist er nicht mehr der beste, heisst er nicht mehr so; die Versuche bleiben stehen', () => {
     expect(edit(stored([3.4, 2.1, 3.5], 'best', 2.1), 3.45)).toEqual([[3.4, 2.1, 3.5], null])
     expect(edit(stored([3.4, 2.1, 3.5], 'best', 2.1), 3.4)).toEqual([[3.4, 2.1, 3.5], null])
+  })
+  test('zwei gleiche beste Versuche: welcher falsch war, ist offen', () => {
+    expect(edit(stored([3.1, 3.1], 'best', 3.1), 3.0)).toEqual([[3.1, 3.1], null])
+  })
+  test('schlechtester Versuch wird ebenso berichtigt; ohne Versuchstabelle bleibt alles stehen', () => {
+    const r = assessment.attemptsAfterEdit({ ...stored([3.4, 3.9], null, 3.9), attemptSelection: 'worst' }, { durationSeconds: 3.6 })
+    expect(r).toEqual({ attempts: [{ durationSeconds: 3.4 }, { durationSeconds: 3.6 }], attemptSelection: 'worst' })
+    const old = { testSlug: 'critical_power_test', values: { a: 1 }, attempts: [{ a: 1 }], attemptSelection: 'best' as const, protocol: { invalidAttempts: [] } }
+    expect(assessment.attemptsAfterEdit(old, { a: 2 })).toEqual({ attempts: [{ a: 1 }], attemptSelection: null })
+  })
+  test('eine nachgetragene Seite erfindet keinen Versuch', () => {
+    const old = { testSlug: 'agility_505', values: { turnLeftS: 2.5 } as Record<string, number>, attempts: [{ turnLeftS: 2.6 }, { turnLeftS: 2.5 }] as Record<string, number>[], attemptSelection: 'best' as const, protocol: { invalidAttempts: [] } }
+    expect(assessment.attemptsAfterEdit(old, { turnLeftS: 2.5, turnRightS: 2.4 }).attempts).toEqual(old.attempts)
   })
   test('ungültige Versuche zählen nicht und werden nicht berichtigt', () => {
     expect(edit(stored([2.1, 2.1, 3.5], 'best', 2.1, [0]), 3.1)).toEqual([[2.1, 3.1, 3.5], 'best'])
@@ -138,7 +159,7 @@ test('checkLocale meldet einen doppelten Schlüssel; in allen acht Sprachen steh
     try { return { code: 0, out: execFileSync('node', ['scripts/checkLocale.mjs', lang], { cwd, encoding: 'utf-8' }) } }
     catch (e) { return { code: 1, out: String((e as { stdout: string }).stdout) } }
   }
-  for (const lang of ['de', 'en', 'fr', 'es', 'nl', 'da', 'nb', 'sv']) expect(run(process.cwd(), lang).out, lang).not.toContain('doppelt')
+  for (const lang of ['de', 'en', 'fr', 'es', 'nl', 'da', 'nb', 'sv']) expect(run(process.cwd(), lang), lang).toMatchObject({ code: 0, out: expect.not.stringContaining('doppelt') })
   const dir = mkdtempSync(join(tmpdir(), 'kydon-locale-'))
   cpSync('src/i18n', join(dir, 'src/i18n'), { recursive: true })
   cpSync('scripts/checkLocale.mjs', join(dir, 'scripts/checkLocale.mjs'))
