@@ -235,3 +235,23 @@ wurden in einem zweiten Lauf über die drei betroffenen Dateien nachgeholt
 | `sync-konflikte.spec.ts:427` | Last: einzeln 3 von 3 grün |
 
 Neuere Stände von `cloud/integration` sind mit diesem Lauf nicht abgedeckt.
+
+## Ladezeit mit Trainer-Korrektur (200f0b38)
+
+Median aus 5 Kaltstarts je Ziel, gedrosselt wie oben, derselbe Rechner,
+nacheinander gemessen. Werte in ms.
+
+| | e630a69b | 200f0b38 | e6b2735e (Integration) |
+|---|---|---|---|
+| Athlet, Kaltstart | 3050–3130 | 3230–3250 | 3200–3240 |
+| Trainer, Kaltstart | 4010–4060 | 3140–3170 | 4150–4180 |
+| Athlet, /plan nach dem Start | 339 | 335 | 334 |
+| Athlet, /diagnostik nach dem Start | 54 | 51 | 40 |
+| Trainer, /plan nach dem Start | 337 | 329 | 337 |
+| Trainer, /diagnostik nach dem Start | 65 | 51 | 58 |
+| Folgebesuch mit Service Worker, Athlet | 701 | 654 | 711 |
+| Folgebesuch mit Service Worker, Trainer | 777 | 649 | 794 |
+
+Die Korrektur bringt den Trainer-Kaltstart um rund 0,9 s nach vorn; in
+e6b2735e ist sie noch nicht wirksam. Der Athletenstart liegt auf 200f0b38 und
+e6b2735e rund 0,15 s über e630a69b.
