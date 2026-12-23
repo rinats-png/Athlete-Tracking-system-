@@ -55,7 +55,7 @@ export function RestoreSheet({ file, onClose }: { file: ImportOutcome; onClose: 
   const apply = async () => {
     setBusy(true)
     setError(null)
-    const outcome = await restoreBackup(backup, plan, selected, foreign).catch(() => 'no_backup' as const)
+    const outcome = await restoreBackup(backup, plan, selected).catch(() => 'no_backup' as const)
     setBusy(false)
     if (outcome === 'done') onClose(true)
     else setError(`restore.error.${outcome}`)
