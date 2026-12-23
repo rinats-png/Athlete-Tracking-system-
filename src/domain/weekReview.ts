@@ -2,7 +2,7 @@ import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { checkinsOf } from '@/domain/checkin'
 import { type ChangeReport } from '@/domain/change'
-import { loadSum, localDay } from '@/domain/diary'
+import { loadSum, localDay, resultDay } from '@/domain/diary'
 import { overdueTests, type DueTest, type ReminderSettings } from '@/domain/reminders'
 import type { StoredDiaryEntry, StoredResult } from '@/lib/store/localStore'
 
@@ -43,7 +43,7 @@ export function weekReview(
   const priorDays = input.diary.filter((e) => e.day <= priorEnd && e.day > shift(priorEnd, -28)).length
   const previousWeeklyMean = priorDays >= 21 ? Math.round((loadSum(input.diary, priorEnd, 28) / 4) * 10) / 10 : null
 
-  const inWindow = input.results.filter((r) => r.score != null && r.performedAt.slice(0, 10) >= from && r.performedAt.slice(0, 10) <= to)
+  const inWindow = input.results.filter((r) => r.score != null && resultDay(r.performedAt) >= from && resultDay(r.performedAt) <= to)
   const wins = inWindow
     .map((r) => ({ slug: r.testSlug, report: judgedChange(input.results, r, input.context) }))
     .filter((c) => c.report.verdict === 'better')

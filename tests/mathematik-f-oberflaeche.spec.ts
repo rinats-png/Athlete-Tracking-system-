@@ -50,18 +50,26 @@ test.describe('D-86 Zeiteingabe in Minuten und Sekunden', () => {
   })
 
   test('D-86 Anzeige von 119,999 s', async ({ page }) => {
-    test.fail(true, 'Mangel M-D86: Sekunden werden nach der Minutenteilung gerundet, 119,999 s steht als 1:60')
     const f = await open(page, 119.999)
     await expect(f.min).toHaveValue('2', { timeout: 3000 })
     await expect(f.sek).toHaveValue('0', { timeout: 3000 })
   })
 
   test('D-86 negative Minuten sind kein Wert', async ({ page }) => {
-    test.fail(true, 'Mangel M-D86b: −1 min und 70 s werden zu 10 s verrechnet')
     const f = await open(page)
     await f.min.pressSequentially('-1')
     await f.sek.pressSequentially('70')
     await expect(f.save).toBeDisabled({ timeout: 3000 })
+  })
+
+  test('D-86 keine eindeutige Sekundenzahl ergibt keinen Wert aus den Minuten allein', async ({ page }) => {
+    const f = await open(page)
+    await f.min.fill('2')
+    await expect(f.save).toBeEnabled()
+    await f.sek.fill('1.234') // auf Deutsch: Tausenderpunkt oder Komma?
+    await expect(f.save).toBeDisabled({ timeout: 3000 })
+    await expect(f.min).toHaveValue('2')
+    await expect(f.sek).toHaveValue('1.234')
   })
 })
 

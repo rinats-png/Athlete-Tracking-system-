@@ -108,12 +108,13 @@ export function evaluateReference(input: { reps: readonly Rep[]; skipped?: reado
       if (inRep.length && inRep.filter((v) => v.view === input.view).length / inRep.length < L.minViewShare) reject(a, 'wrongView')
     }
   }
-  // Ausreißer gegen den Median der übrigen brauchbaren Versuche (robust bei 3–5 Werten).
+  // Ausreißer gegen den Median der übrigen brauchbaren Versuche, ohne den geprüften (robust bei 3–5 Werten).
   const cand = attempts.filter((a) => a.ok)
   if (cand.length >= L.minReps) {
-    const romMed = median(cand.map((a) => a.romDeg))
-    const totMed = median(cand.map((a) => a.totalS as number))
     for (const a of cand) {
+      const others = cand.filter((x) => x !== a)
+      const romMed = median(others.map((x) => x.romDeg))
+      const totMed = median(others.map((x) => x.totalS as number))
       if (romMed > 0 && Math.abs(a.romDeg - romMed) > L.romDev * romMed) reject(a, 'romOutlier')
       else if (totMed > 0 && Math.abs((a.totalS as number) - totMed) > L.timeDev * totMed) reject(a, 'tempoOutlier')
     }

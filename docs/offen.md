@@ -844,3 +844,17 @@ stimmen neun, sieben haben eine Abweichung, alle gering und nicht behoben
 - **Klären bei M-B53b:** Soll der geprüfte Versuch im Median mitzählen? Kommentar und Code widersprechen sich, je nach Lesart.
 - **Nicht prüfbar ohne Referenzaufnahmen:** wie genau die Bilderkennung an echten Aufnahmen ist (neun Wege).
 - **Nachlesen:** Ablauf des Reaktionstests im Volltext (Deary, Liewald & Nissan 2011).
+
+## Mathematikrest behoben (23.12., Zweig cloud/b-formelrest)
+
+M-B53b, M-C78, M-D54, M-D73, M-D75, M-D86, M-D86b, M-D87, M-D87b behoben, dazu M-C03 (Tag der
+Beobachtung). Tagesangaben aus Zeitpunkten laufen über `resultDay` (`src/domain/diary.ts`),
+Prüffälle in `tests/ortstag.spec.ts`. Nicht abgenommen.
+
+- **M-B53b** nach der Lesart des Auftrags: der Median ohne den geprüften Versuch. Bei drei Versuchen
+  zählt jetzt das Mittel der zwei anderen, es wird eher etwas aussortiert.
+- **M-C78:** Geräte mit 50 oder 75 Hz melden jetzt diese Rate; ältere Messungen tragen 48 oder 72.
+- **Gemeldet, nicht geändert:** Altersklasse der Vergleichsgruppe nimmt das UTC-Jahr
+  (`communityCohort.ts`, nur an Silvester); der Server-Wochenbeginn in
+  `supabase/functions/_shared/push.ts` rechnet in UTC; `compositionChange` (`bodyComposition.ts`)
+  schneidet den UTC-Tag ab, hat aber keinen Aufrufer.

@@ -19,7 +19,7 @@ import { methodChoicesFor } from '@/data/protocolV1'
 import { crossIssues, hasErrors, isDay, valueIssues, type ValidationIssue } from '@/domain/validation'
 import { DurationField } from '@/components/ui/DurationField'
 import { groupStats, MIN_FOR_SPREAD } from '@/domain/groupStats'
-import { kioskSupported } from '@/domain/kiosk'
+import { kioskSupported, doneOnDay } from '@/domain/kiosk'
 import { MaxTestWarning } from '@/features/tests/MaxTestWarning'
 import { formatNumber } from '@/lib/format'
 import type { AppLocale } from '@/i18n/locales'
@@ -108,7 +108,7 @@ export function GroupTestScreen() {
   // Ausgelassene (ohne Wert) gehören nicht in den Nenner der Station.
   const skipped = new Set(dayPlan ? active.filter((a) => stationState(dayPlan, a, slug) === 'skipped').map((a) => a.id) : [])
   const stats = written != null && slug ? groupStats(active.filter((a) => !skipped.has(a.id)), slug, day) : null
-  const recorded = slug && active.some((a) => a.results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day))
+  const recorded = slug && doneOnDay(active, slug, day).size > 0
 
   // Ohne Einwilligung oder über der Stufe wird nicht geschrieben. Dann darf es
   // auch kein Feld geben, dessen Wert beim Speichern still verfällt.

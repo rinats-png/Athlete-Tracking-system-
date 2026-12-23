@@ -1,3 +1,4 @@
+import { resultDay } from '@/domain/diary'
 import { useId, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -48,7 +49,7 @@ export function StationResults({
     <RosterFilter filter={filter} className="mt-2" />
     <ul className="divide-y divide-line border-t border-line" data-testid={`station-results-${testSlug}`}>
       {filter.filtered.slice(0, limit).map((athlete) => {
-        const results = athlete.results.filter((r) => r.testSlug === testSlug && r.performedAt.slice(0, 10) === day)
+        const results = athlete.results.filter((r) => r.testSlug === testSlug && resultDay(r.performedAt) === day)
         const state = testDay ? stationState(testDay, athlete, testSlug) : results.length ? 'measured' : 'open'
         const nameId = `${id}-${athlete.id}`
         return (

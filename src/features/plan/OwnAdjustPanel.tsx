@@ -9,7 +9,7 @@ import { newId, type StoredTrainingBlock } from '@/lib/store/localStore'
 import { blockText, sessionName } from '@/features/plan/planText'
 import { PainUnknownNote, painKnownHere } from '@/features/plan/PainUnknownNote'
 import { cn } from '@/lib/utils'
-import { localDay } from '@/domain/diary'
+import { localDay, resultDay } from '@/domain/diary'
 
 /**
  * «Training anpassen» für eigene und berechnete Pläne (Bereich 9): dieselbe
@@ -137,7 +137,7 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
             <span className="label-tag">{t('adapt.history')}</span>
             <ul className="mt-1 space-y-1 text-[12px] text-ink-secondary">
               {[...block.adjustments].reverse().slice(0, 5).map((a) => (
-                <li key={a.id}>{t('adapt.historyRow', { from: a.fromVersion, to: a.toVersion, pct: a.intentPct > 0 ? `+${a.intentPct}` : a.intentPct, n: a.changes.length, date: a.at.slice(0, 10) })}</li>
+                <li key={a.id}>{t('adapt.historyRow', { from: a.fromVersion, to: a.toVersion, pct: a.intentPct > 0 ? `+${a.intentPct}` : a.intentPct, n: a.changes.length, date: resultDay(a.at) })}</li>
               ))}
             </ul>
             {canRevert(block) && (

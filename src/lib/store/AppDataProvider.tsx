@@ -73,7 +73,7 @@ import { attemptsAfterEdit } from '@/domain/assessment'
 import { crossIssues, hasErrors, valueIssues } from '@/domain/validation'
 import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
 import { isRepeatSave } from '@/domain/kiosk'
-import { isEmptyEntry } from '@/domain/diary'
+import { isEmptyEntry, resultDay } from '@/domain/diary'
 import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { KioskResult } from '@/domain/kiosk'
@@ -1461,7 +1461,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           }
         })
         if (athletes.some((a, i) => a !== source.athletes[i])) {
-          commitStore({ ...source, athletes, testDays: clearSkipped(source.testDays, saved, testSlug, performedAt.slice(0, 10)) })
+          commitStore({ ...source, athletes, testDays: clearSkipped(source.testDays, saved, testSlug, resultDay(performedAt)) })
         }
         return written
       },
@@ -1516,7 +1516,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         }
         commitStore({
           ...source,
-          testDays: clearSkipped(source.testDays, new Set([athleteId]), testSlug, performedAt.slice(0, 10)),
+          testDays: clearSkipped(source.testDays, new Set([athleteId]), testSlug, resultDay(performedAt)),
           athletes: source.athletes.map((a) =>
             a.id === athleteId
               ? { ...a, results: [result, ...a.results].sort((x, y) => y.performedAt.localeCompare(x.performedAt)), audit: [entry, ...a.audit].slice(0, AUDIT_LIMIT) }

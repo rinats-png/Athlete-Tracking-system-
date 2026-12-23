@@ -1,3 +1,4 @@
+import { resultDay } from '@/domain/diary'
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { CONDITION_FIELDS, roundCount, statedMethod } from '@/domain/protocolMatch'
@@ -74,7 +75,7 @@ export function groupStats(
   const test = getTest(testSlug)
   const hits = athletes.flatMap((athlete) => {
     const hit = athlete.results.find(
-      (r) => r.testSlug === testSlug && r.score != null && r.performedAt.slice(0, 10) === performedOn,
+      (r) => r.testSlug === testSlug && r.score != null && resultDay(r.performedAt) === performedOn,
     )
     return hit ? [hit] : []
   })

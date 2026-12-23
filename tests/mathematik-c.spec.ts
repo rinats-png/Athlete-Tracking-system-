@@ -500,7 +500,6 @@ test.describe('Erholung', () => {
   })
 
   test('C-10 Mangel: Messung am Morgen zählt östlich von Greenwich zum Vortag', () => {
-    test.fail(true, 'Mangel M-C03: Tag der Beobachtung aus dem UTC-Text statt Ortstag')
     withTz('Pacific/Auckland', () => {
       const observedAt = '2026-04-14T19:00:00.000Z' // 15. April, 07:00 Ortszeit
       expect(localDay(new Date(observedAt))).toBe('2026-04-15')

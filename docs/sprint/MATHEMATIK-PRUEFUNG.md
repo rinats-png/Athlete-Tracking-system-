@@ -89,6 +89,8 @@ Keine offen. **M-D02** (Laufimport mit Dezimalkomma) ist behoben und auf `71ced1
 
 ## Nachtrag: die letzten 16
 
+Stand 23.12., Zweig cloud/b-formelrest: M-B53b, M-C78, M-D54, M-D73, M-D75, M-D86, M-D86b, M-D87, M-D87b und M-C03 sind behoben, die Markierungen entfernt (nicht abgenommen).
+
 Prüffälle: `tests/mathematik-f.spec.ts` (54, ohne Browser) und `tests/mathematik-f-oberflaeche.spec.ts` (7, Chromium im Telefonformat, ein Arbeiter).
 Alle 61 wie erwartet, darunter 9 als bekannte Abweichung. Hat ein Weg eine Abweichung, zählt hier der ganze Weg als abweichend; alles andere an ihm stimmt.
 

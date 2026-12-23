@@ -166,7 +166,6 @@ test.describe('B-53b Auswahl der Referenzwiederholungen', () => {
   })
 
   test('B-53b Median der übrigen Versuche: der geprüfte Versuch zählt im Median nicht mit', () => {
-    test.fail(true, 'Mangel M-B53b: Median enthält den geprüften Versuch selbst, beschrieben ist der Median der übrigen')
     // 70°, 90°, 100°: übrige zu 70° sind 90° und 100°, Median 95°, Abstand 25° > 23,75° → Ausreißer.
     expect(why(ev([70, 90, 100].map((romDeg, i) => mkRep(i + 1, { romDeg }))))).toEqual(['romOutlier', null, null])
   })
@@ -456,7 +455,6 @@ test.describe('C-78 Reaktionszeit', () => {
     expect(refreshHz([16.7, 16.7, 16.7, 16.7, 2, 100, NaN])).toBeNull()
   })
   test('C-78 Bildwiederholrate: 50 und 75 Hz sind selbst übliche Raten', () => {
-    test.fail(true, 'Mangel M-C78: erste passende statt nächste übliche Rate, 50 Hz wird 48, 75 Hz wird 72')
     expect([hz(50), hz(75)]).toEqual([50, 75])
   })
 })
@@ -498,7 +496,6 @@ test.describe('D-73 Montagsbericht und Bedeutungszeilen', () => {
   })
 
   test('D-73 Wochenfenster nach dem Ortstag', () => {
-    test.fail(true, 'Mangel M-D73: Messungen werden nach dem UTC-Tag, das Fenster nach dem Ortstag bestimmt')
     // New York, Mittwoch 20:30 Uhr: Messung vor einer halben Stunde ist heute, in UTC schon morgen.
     withTz('America/New_York', () => {
       const now = new Date('2026-04-16T00:30:00Z')
@@ -540,12 +537,10 @@ test.describe('D-87 Übungs- und Plankatalog', () => {
     expect([firstNumber('6–8'), firstNumber('AMRAP'), firstNumber(null)]).toEqual([6, null, null])
   })
   test('D-87 zweites Komma in einer Spanne', () => {
-    test.fail(true, 'Mangel M-D87: nur das erste Komma wird als Dezimalzeichen gelesen')
     expect(parsePct1rm('72,5–77,5 % 1RM')).toEqual({ min: 72.5, max: 77.5 })
     expect(parseAmount('2,5–3,5 min')).toEqual({ kind: 'seconds', min: 150, max: 210 })
   })
   test('D-87 Dauer mit Komma im Satz des Players', () => {
-    test.fail(true, 'Mangel M-D87b: «2,5 min» ergibt 120 s statt 150 s')
     expect(plannedDose('2,5 min').durationS).toBe(150)
   })
 
@@ -775,7 +770,6 @@ test.describe('D-54 Signalkern der Laufanalyse', () => {
     expect([gs.valueAt([1, 2], [1, 2], 0.9), gs.valueAt([1, 2], [1, 2], 2.1), gs.valueAt([1, 2], [NaN, 2], 1.5)]).toEqual([NaN, NaN, NaN])
   })
   test('D-54 Zwischenwert genau auf dem ersten Bild', () => {
-    test.fail(true, 'Mangel M-D54: NaN auf dem ersten Bild, auf dem letzten aber der Wert')
     expect(gs.valueAt([1, 2, 4], [10, 20, 40], 1)).toBe(10)
   })
 })
@@ -1093,7 +1087,6 @@ test.describe('D-75 Aufnahme und Gerät', () => {
     expect(jit([0.01, 0.02, 0.03, 0.04])).toBeNull()
   })
   test('D-75 Unruhe der Rumpfpunkte, gerade Anzahl: Median ist das Mittel der beiden mittleren', () => {
-    test.fail(true, 'Mangel M-D75: oberer mittlerer Wert statt Median')
     near(jit([0.01, 0.06, 0.02, 0.05, 0.03, 0.04]), 0.0175, 1e-12)
   })
 
