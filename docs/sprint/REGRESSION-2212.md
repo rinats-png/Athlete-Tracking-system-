@@ -284,3 +284,12 @@ Nach der Behebung: betroffene Coach-, Gruppen- und Tastaturfälle auf phone,
 desktop und Querformat je 22 von 22 grün, Uhr-Fälle quer 146 von 147 (einer
 ein Ladezeitfehler, einzeln grün). Geprüft auf dem Stand mit 676b2643
 eingemischt; ein Gesamtlauf darauf steht aus.
+
+### Nachgeholte Belastungs- und Kamerafälle quer
+
+15 bestanden, 1 rot: `referenceRepsUi:44`, einzeln wieder rot, **Produktfehler,
+behoben.** Am quer gehaltenen Telefon lag «Speichern» im Kalibrierergebnis unter
+dem Bildschirmrand, ohne dass man dorthin rollen konnte; die Kalibrierung liess
+sich nicht sichern. Die Felder für Wiederholungen und Ergebnis rollen jetzt in
+sich (`CalibrationScreen.tsx`). Danach quer und hochkant grün, dazu je 4 Fälle
+aus `biomechCalibrationUi.spec.ts`.
