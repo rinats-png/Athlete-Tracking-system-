@@ -604,6 +604,7 @@
     "unknownTest": "Test niet in catalogus",
     "noScore": "Geen bruikbare waarde",
     "cssOrder": "De 400 m-tijd is minder dan tweemaal de 200 m-tijd. Dan was een van beide afstanden niet maximaal en is er geen drempeltempo.",
+    "storedUnderOldRule": "Berekend volgens een eerdere regel: getoond wordt wat de huidige regel oplevert. Je invoer blijft ongewijzigd.",
     "cssSpread": "De 400 m is erg langzaam in verhouding tot de 200 m. Dan was die waarschijnlijk niet maximaal en is er geen drempeltempo (KYDON-regel, niet wetenschappelijk getoetst).",
     "brickTotal": "Hier telt de totale tijd van fietsen en lopen. Na aftrek van de fietstijd blijft er geen mogelijke looptijd over, dus is er geen looptempo.",
     "fvOrder": "Met meer gewicht moet de spronghoogte dalen. Zo is er geen profiel. Controleer de gewichten en spronghoogtes.",

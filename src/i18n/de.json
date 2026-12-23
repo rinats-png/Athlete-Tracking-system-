@@ -604,6 +604,7 @@
     "unknownTest": "Test nicht im Katalog",
     "noScore": "Kein auswertbarer Wert",
     "cssOrder": "Die 400-m-Zeit liegt unter dem Doppelten der 200-m-Zeit. Dann war eine der beiden Strecken nicht maximal, und es gibt kein Schwellentempo.",
+    "storedUnderOldRule": "Nach einer früheren Regel gerechnet: Angezeigt wird, was die heutige Regel ergibt. Deine Eingaben bleiben unverändert.",
     "cssSpread": "Die 400 m sind im Verhältnis zu den 200 m sehr langsam. Dann waren sie vermutlich nicht maximal, und es gibt kein Schwellentempo (KYDON-Regel, nicht wissenschaftlich geprüft).",
     "brickTotal": "Hier zählt die Gesamtzeit aus Rad und Lauf. Nach Abzug der Radzeit bleibt keine mögliche Laufzeit, deshalb gibt es kein Lauftempo.",
     "fvOrder": "Mit mehr Last muss die Sprunghöhe sinken. So gibt es kein Profil. Prüfe Lasten und Sprunghöhen.",

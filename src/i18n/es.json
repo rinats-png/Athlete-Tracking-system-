@@ -604,6 +604,7 @@
     "unknownTest": "Test fuera del catálogo",
     "noScore": "Sin valor utilizable",
     "cssOrder": "El tiempo de 400 m es menor que el doble del de 200 m. Entonces una de las dos distancias no fue máxima y no hay ritmo umbral.",
+    "storedUnderOldRule": "Calculado con una regla anterior: se muestra lo que da la regla actual. Tus datos introducidos no cambian.",
     "cssSpread": "Los 400 m son muy lentos en relación con los 200 m. Entonces probablemente no fueron máximos y no hay ritmo umbral (regla de KYDON, no validada científicamente).",
     "brickTotal": "Aquí cuenta el tiempo total de bici y carrera. Al restar el tiempo en bici no queda un tiempo de carrera posible, por eso no hay ritmo de carrera.",
     "fvOrder": "Con más carga, la altura del salto debe bajar. Así no hay perfil. Revisa las cargas y las alturas.",

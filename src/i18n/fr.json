@@ -604,6 +604,7 @@
     "unknownTest": "Test absent du catalogue",
     "noScore": "Aucune valeur exploitable",
     "cssOrder": "Le temps sur 400 m est inférieur au double du temps sur 200 m. L’une des deux distances n’a donc pas été nagée au maximum : pas d’allure seuil.",
+    "storedUnderOldRule": "Calculé selon une règle antérieure : s’affiche ce que donne la règle actuelle. Tes saisies restent inchangées.",
     "cssSpread": "Le 400 m est très lent par rapport au 200 m. Il n’a donc probablement pas été nagé au maximum : pas d’allure seuil (règle KYDON, non validée scientifiquement).",
     "brickTotal": "Il s’agit du temps total vélo et course. Une fois le temps à vélo déduit, il ne reste aucun temps de course possible : pas d’allure de course.",
     "fvOrder": "Avec plus de charge, la hauteur de saut doit baisser. Tel quel, il n’y a pas de profil. Vérifie les charges et les hauteurs.",

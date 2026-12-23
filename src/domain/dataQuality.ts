@@ -52,10 +52,12 @@ export function assessQuality(result: StoredResult, person?: QualityPerson): Qua
   const hints = entryHints(result.testSlug, result.values, result.bodyWeightKg)
     .map((hint) => hint.messageKey)
     .filter((key) => key !== 'quality.hrRise' || HR_SCORED.has(test.primaryMetric))
+  // Sicht aus storedRules: nach einer früheren Regel gespeichert.
+  const old = 'formerly' in result ? ['quality.storedUnderOldRule'] : []
   if (result.score == null) {
-    return { status: 'incomplete', reasons: ['quality.noScore', ...hints, ...criticalRunReasons(result)] }
+    return { status: 'incomplete', reasons: ['quality.noScore', ...hints, ...criticalRunReasons(result), ...old] }
   }
-  reasons.push(...hints, ...criticalRunReasons(result))
+  reasons.push(...hints, ...criticalRunReasons(result), ...old)
 
   // Relativkraft ohne Körpergewicht ist schlicht nicht berechenbar.
   if (test.requiresBodyWeight && result.bodyWeightKg == null) {

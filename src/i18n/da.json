@@ -604,6 +604,7 @@
     "unknownTest": "Test ikke i kataloget",
     "noScore": "Ingen brugbar værdi",
     "cssOrder": "Tiden på 400 m er under det dobbelte af tiden på 200 m. Så var en af de to distancer ikke maksimal, og der er intet tærskeltempo.",
+    "storedUnderOldRule": "Beregnet efter en tidligere regel: Der vises, hvad den nuværende regel giver. Dine indtastninger er uændrede.",
     "cssSpread": "400 m er meget langsom i forhold til 200 m. Så var den sandsynligvis ikke maksimal, og der er intet tærskeltempo (KYDON-regel, ikke videnskabeligt valideret).",
     "brickTotal": "Her tæller den samlede tid for cykel og løb. Når cykeltiden trækkes fra, er der ingen mulig løbetid tilbage, og derfor er der intet løbetempo.",
     "fvOrder": "Med mere vægt skal springhøjden falde. Sådan er der ingen profil. Tjek vægte og springhøjder.",

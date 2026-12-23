@@ -604,6 +604,7 @@
     "unknownTest": "Testen finnes ikke i katalogen",
     "noScore": "Ingen brukbar verdi",
     "cssOrder": "Tiden på 400 m er under det dobbelte av tiden på 200 m. Da var en av de to distansene ikke maksimal, og det finnes ikke noe terskeltempo.",
+    "storedUnderOldRule": "Beregnet etter en tidligere regel: Det som vises, er det dagens regel gir. Det du har lagt inn, er uendret.",
     "cssSpread": "400 m er svært langsom i forhold til 200 m. Da var den sannsynligvis ikke maksimal, og det finnes ikke noe terskeltempo (KYDON-regel, ikke vitenskapelig validert).",
     "brickTotal": "Her gjelder den totale tiden for sykkel og løp. Når sykkeltiden trekkes fra, er det ingen mulig løpetid igjen, og derfor finnes det ikke noe løpstempo.",
     "fvOrder": "Med mer vekt må hopphøyden synke. Slik blir det ingen profil. Sjekk vekter og hopphøyder.",

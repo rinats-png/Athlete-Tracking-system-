@@ -604,6 +604,7 @@
     "unknownTest": "Test not in catalogue",
     "noScore": "No usable value",
     "cssOrder": "The 400 m time is less than twice the 200 m time. One of the two swims was then not maximal, and there is no threshold pace.",
+    "storedUnderOldRule": "Calculated under an earlier rule: what is shown is what today’s rule gives. Your entries stay unchanged.",
     "cssSpread": "The 400 m is very slow relative to the 200 m. It was then probably not maximal, and there is no threshold pace (KYDON rule, not scientifically validated).",
     "brickTotal": "This is the total time of bike and run. Once the bike time is subtracted, no possible run time is left, so there is no running pace.",
     "fvOrder": "With more load, jump height must drop. As entered, there is no profile. Check the loads and jump heights.",
