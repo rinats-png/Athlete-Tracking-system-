@@ -95,14 +95,15 @@ diese Sitzung. **«Repariert» heisst erst dann «funktioniert», wenn der Betre
 
 ## A22 Kontogebundene Aufbewahrung (`cloud/p0-kontobindung`, K-043)
 
-Schwerer Mangel K-043-1. Ein nachgebildeter Server genügt nicht für die Abnahme des Abgleichs. Die Trennung auf dem Gerät prüfe ich im Browser.
+Schwerer Mangel K-043-1. Ein nachgebildeter Server genügt nicht für die Abnahme des Abgleichs. Die Trennung auf dem Gerät prüfe ich im Browser. Alle Kriterien ausser K4b gelten in beiden Lesarten.
 
 | Nr. | Kriterium | Nachweis |
 |---|---|---|
 | K1 | Nach dem Abmelden von A ist auf dem Gerät nichts von A zu sehen: abgemeldet, als B, in der Suche, im Bericht, im Export, in Fragen an KYDON, über gespeicherte Adressen und die Zurück-Taste | jede Seite nach eindeutigen Werten von A durchsuchen |
 | K2 | Ungesendete Messungen von A bleiben erhalten und erscheinen nach erneuter Anmeldung von A vollständig, genau einmal, mit richtigem Athleten und Zeitpunkt | ohne Netz messen, abmelden, B, abmelden, A; Bestand Byte für Byte |
 | K3 | B kann nichts davon übernehmen, ändern, löschen oder hochladen, auch nicht über Export, Einlesen, «Gerät leeren» oder Kontolöschung von B | gesamter Netzverkehr und Speicher während der Sitzung von B |
-| K4 | **Geschützt** heisst: Der Inhalt ist für B auch in den Entwicklerwerkzeugen nicht im Klartext lesbar. Ist das technisch nicht erreicht, steht die Grenze offen im Bericht und wird dem Betreiber vorgelegt | localStorage, IndexedDB, Cache und Zweitschrift durchsuchen |
+| K4 | **Lesart 1, Trennung durch die App:** Was von A bleibt, liegt getrennt unter der Kennung von A. Unter B liest, zeigt, ändert und sendet kein Weg der App etwas davon. Der Bericht nennt offen, dass der Inhalt im Browserspeicher lesbar ist | jeder Lesezugriff auf die Ablage im Code; Speicher und Netzverkehr während der Sitzung von B |
+| K4b | **Lesart 2, Verschlüsselung (nur falls der Betreiber sie wählt):** Weder B noch jemand ohne Konto liest den Inhalt in den Entwicklerwerkzeugen. Der Schlüssel liegt nicht daneben. Geht er verloren (neues Passwort, Neuinstallation), steht vorher fest und da, was mit den Messungen geschieht | localStorage, IndexedDB, Cache und Zweitschrift durchsuchen; Passwort ändern, dann als A anmelden |
 | K5 | Die Bindung hängt an der festen Kennung des Kontos, nicht an E-Mail-Adresse oder Name | geänderte Adresse, gleicher Name |
 | K6 | Alle Ablagen sind erfasst: Bestand, Zweitschrift, Quarantäne, laufende Einheit, Tagebuch, Läufe, Gesundheit, Einstellungen des Trainers, Kalenderadresse, Erinnerungen, Push | Liste aller Schlüssel vor und nach dem Wechsel |
 | K7 | Abmelden wegen abgelaufener Sitzung, in einem zweiten Fenster, während des Abgleichs, ohne Netz und bei Absturz mitten im Wegräumen verliert und vermischt nichts | je ein Fall, Abbruch an jeder Stufe |
@@ -121,7 +122,7 @@ Schwerer Mangel K-043-1. Ein nachgebildeter Server genügt nicht für die Abnahm
 | T2 | Drei Zustände bleiben überall verschieden: Ruhetag, nicht dokumentiert, Einheit mit Last null | je Zustand jede Seite, Bericht, Export und Trainersicht |
 | T3 | Wochenlast, Verhältnis, Monotonie, Strain und Bereitschaft: Ruhetag zählt als bekannte Null, «nicht dokumentiert» sperrt den Wert, Einheit ohne RPE bleibt unbekannt | Woche von Hand nachrechnen, dann je einen Tag ändern |
 | T4 | Ruhetag und Einheit am selben Tag widersprechen sich nicht still: Eine spätere Einheit, ein importierter Lauf oder eine fertige Planeinheit hebt ihn auf, erkennbar | vier Reihenfolgen |
-| T5 | Kein Tag wird von selbst zum Ruhetag erklärt, auch nicht bei der Umstellung alter Einträge | alter Bestand mit Eintrag ohne Einheit; Wirkung auf vorhandene Lastwerte nennen |
+| T5 | Kein Tag wird von selbst zum Ruhetag erklärt. Alte Einträge werden nicht umgedeutet und bekommen kein Kennzeichen; je nach Herkunft gelten sie als belegte Null oder als fehlende Angabe, mit Beleg am Code | je Herkunft ein alter Eintrag; Bestand und Lastwerte vor und nach der Umstellung vergleichen |
 | T6 | Migration mit Version +1; alter Bestand unverändert; ältere App-Fassung zerstört das Feld nicht oder wird abgewiesen | vor und zurück, zwei Geräte mit verschiedener Fassung |
 | T7 | Der Tag gilt in Ortszeit, auch um Mitternacht, bei Zeitumstellung und Reise | drei Zeitzonen, 23:59 und 00:01 |
 | T8 | Ein Ruhetag ist keine versäumte Einheit und kein Lob; die Texte raten weder ab noch zu | 8 Sprachen |
@@ -139,7 +140,9 @@ Schwerer Mangel K-043-1. Ein nachgebildeter Server genügt nicht für die Abnahm
 | R7 | Der Schutz sitzt in der Fachlogik, nicht nur im Bildschirm | reine Funktion direkt aufrufen |
 | R8 | Eine Regel gilt erst als geprüft, wenn Quelle, Evidenz, Name der Rolle und Datum der Fachprüfung stehen. Eine KI-Prüfung genügt nicht | Register durchgehen |
 
-## Vor der Prüfung zu klären
+## Geklärt und offen
 
-1. K4: Eine Verschlüsselung auf dem Gerät braucht einen Schlüssel, den B nicht bekommt und A auch ohne Netz hat. Ist das nicht verlangt, muss der Betreiber die schwächere Lesart («nicht sichtbar, nicht verwendbar») bestätigen.
-2. T5: Heute zählt ein Eintrag ohne Einheit nach der ersten Einheit als Ruhetag. Mit eigenem Feld ändert sich entweder diese Regel oder die Bedeutung alter Einträge.
+Nachtrag 23.12., 06:11 UTC, nach Rückmeldung der Koordination und vor jeder Prüfung:
+
+1. K-043: Gebaut wird zuerst Lesart 1. A22 kann ohne K4b höchstens «abnahmefähig in Lesart 1» heissen. Über Lesart 2 entscheidet der Betreiber.
+2. Ruhetag: T5 ist entsprechend angepasst.
