@@ -166,6 +166,7 @@ test('Ablauf: 301 Wiederholungen werden nicht still zu 300', async ({ page }) =>
 
 test('Ablauf: 0 Minuten werden nicht still als 1 Minute gespeichert', async ({ page }) => {
   await freeSession(page)
+  await page.getByTestId('setlog-focus-reps').fill('5')
   await page.getByTestId('setlog-done-set').click()
   await page.getByTestId('setlog-rest-skip').click()
   await page.getByTestId('free-minutes').fill('0')

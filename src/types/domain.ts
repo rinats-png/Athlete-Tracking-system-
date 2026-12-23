@@ -87,8 +87,8 @@ export interface TestSummary {
   /** Beobachtete Veränderung gegenüber der letzten vergleichbaren Messung, ohne Urteil. */
   delta: { difference: number; changePercent: number | null } | null
   isPersonalBest: boolean
-  /** Nach einer früheren Anleitung gemessen. */
-  outdatedProtocol?: boolean
+  /** Kurzvermerk neben dem Wert als Textschlüssel (`resultMark`): frühere Anleitung oder nicht vergleichbar. */
+  mark?: string | null
   rpe: number | null
   /** Abgeleitete Werte, z. B. { one_rm_kg: 165, relative_strength_bw: 1.94 } */
   derived: Record<string, { value: number; unit: string | null }>

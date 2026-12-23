@@ -1,5 +1,7 @@
 import type { TestDefinition, TestField } from '@/data/testCatalog'
 import { localDay } from '@/domain/diary'
+import { entryHints } from '@/domain/entryHints'
+import { isEstimatedMax } from '@/domain/protocolMatch'
 import { entryConflict } from '@/domain/variantCheck'
 
 /**
@@ -66,7 +68,7 @@ export function validateTestInput(
   }
 
   // Testübergreifende Regeln.
-  issues.push(...crossIssues(values))
+  issues.push(...crossIssues(values, test.slug, context.bodyWeightKg))
   if (test.requiresBodyWeight && context.bodyWeightKg == null) {
     issues.push({ field: '*', severity: 'warning', messageKey: 'validation.noBodyWeight' })
   }
@@ -76,7 +78,8 @@ export function validateTestInput(
   if (conflict) issues.push({ field: conflict === 'rsiMismatch' ? 'rsi' : 'loadKg', severity: 'warning', messageKey: `validation.${conflict}` })
 
   const reps = values.reps
-  if (reps != null && reps > REPS_RELIABLE_LIMIT) {
+  // Nur wo aus Last und Wiederholungen ein 1RM gerechnet wird; bei Klimmzügen ist die Zahl das Ergebnis.
+  if (reps != null && reps > REPS_RELIABLE_LIMIT && isEstimatedMax({ testSlug: test.slug, values: { reps } })) {
     issues.push({
       field: 'reps',
       severity: 'warning',
@@ -113,12 +116,13 @@ export function valueIssues(test: TestDefinition, fieldKey: string, value: numbe
 export const isPastDay = (day: string): boolean => isDay(day) && day <= localDay()
 
 /** Regeln über mehrere Felder; gelten im Einzeltest wie im Gruppentest. */
-export function crossIssues(values: Record<string, number | null | undefined>): ValidationIssue[] {
+export function crossIssues(values: Record<string, number | null | undefined>, testSlug = '', bodyWeightKg?: number | null): ValidationIssue[] {
+  const hints = entryHints(testSlug, values, bodyWeightKg).map((hint): ValidationIssue => ({ ...hint, severity: 'warning' }))
   // Eine Sekunde Flug je Sprung hiesse gut 1,2 m Sprunghöhe im Mittel einer ganzen Serie: Ablesefehler.
   const { jumpCount, totalFlightTimeS } = values
   return jumpCount != null && totalFlightTimeS != null && jumpCount > 0 && totalFlightTimeS / jumpCount > 1
-    ? [{ field: 'totalFlightTimeS', severity: 'error', messageKey: 'validation.flightPerJump' }]
-    : []
+    ? [{ field: 'totalFlightTimeS', severity: 'error', messageKey: 'validation.flightPerJump' }, ...hints]
+    : hints
 }
 
 function checkRange(field: TestField, value: number): ValidationIssue[] {

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { openDemo } from './helpers'
+import { openDemo, ADVICE_ON, ADVICE_OFF_REASON } from './helpers'
 import { coachRecommendation, focusDimension, maxAgeFor, requiredTests, type CoachInput } from '../src/domain/coachRecommend'
 import { DEFAULT_TEST_MAX_AGE_DAYS, MAX_REQUIRED_TESTS } from '../src/data/coachSettings'
 import { GATE_MAX_AGE_DAYS, type GateResult } from '../src/domain/planGate'
@@ -17,7 +17,7 @@ const ASOF = new Date('2026-10-27T00:00:00Z')
 const daysAgo = (n: number) => new Date(ASOF.getTime() - n * 86_400_000).toISOString()
 const result = (slug: string, age: number): StoredResult => ({ id: `${slug}-${age}`, testSlug: slug, performedAt: daysAgo(age), score: 10, values: {}, metrics: {} }) as unknown as StoredResult
 const gate = (open: boolean): GateResult => ({ rows: [], requiredTotal: 2, requiredOk: open ? 2 : 1, missing: [], overall: 'MODERATE', level: open ? 'PRESCRIBE' : 'ANALYZE', open })
-const row = (dimension: RequirementRow['dimension'], open = true, measurements = 2): RequirementRow => ({ axisId: String(dimension), dimension, requirement: 0.9, score: 40, open, measurements, evidence: 'weak' })
+const row = (dimension: RequirementRow['dimension'], open = true, measurements = 2): RequirementRow => ({ axisId: String(dimension), dimension, requirement: 0.9, score: 40, open, measurements, measured: true, evidence: 'weak' })
 const gap = (rows: RequirementRow[]): RequirementGap => ({ disciplineId: 'hyrox', ranked: rows, unmeasured: [], unweighted: [], openCount: rows.length })
 
 const hyrox = disciplineById('hyrox')!
@@ -155,6 +155,7 @@ test.describe('KYDON-Coach: Fachlogik', () => {
 
 test.describe('KYDON-Coach: Bildschirm', () => {
   test('nach dem Tor: Pflichttests mit Höchstalter, Begründung, Prüfstatus und Weg zum Plan ohne Übernahme', async ({ page }) => {
+    test.skip(!ADVICE_ON, ADVICE_OFF_REASON)
     await openDemo(page)
     const blocksBefore = await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -184,6 +185,7 @@ test.describe('KYDON-Coach: Bildschirm', () => {
   })
 
   test('Höchstalter einstellen: Standard für alle Tests, je Test überschreiben, zurücksetzen; im Bestand je Athlet', async ({ page }) => {
+    test.skip(!ADVICE_ON, ADVICE_OFF_REASON)
     await openDemo(page)
     await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -243,6 +245,7 @@ test.describe('KYDON-Coach: Bildschirm', () => {
   })
 
   test('mit offenem Tor und frischen Pflichttests: Empfehlung erscheint, Übernehmen erst auf der Planseite', async ({ page }) => {
+    test.skip(!ADVICE_ON, ADVICE_OFF_REASON)
     await openDemo(page)
     await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)

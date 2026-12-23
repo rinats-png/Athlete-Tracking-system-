@@ -98,6 +98,19 @@ export function ResultViews({
   const gap = <p className="rounded-[var(--radius-card)] bg-[var(--k-tone-note)] p-[18px] text-[13px] leading-relaxed text-[var(--k-tone-note-ink)]">{t(gapKey(result.testSlug, rating.gap))}</p>
 
   const compare = view === 'own' ? null : groups[view]
+  // Ohne Vergleichsgruppe steht zuerst, was der Wert für die eigene Entwicklung leistet; der Grund folgt genau einmal.
+  const developmentFirst = !primary && view === 'own'
+  const development = (
+    <Panel className="p-[18px]">
+      <DevelopmentBlock results={results} result={result} chart={false} hideReference={!primary} />
+      <div className="mt-3 -mb-3 border-t border-line">
+        <Disclosure title={t('result.howCompared')} value={<span className="font-semibold text-accent-text">{t('result.details')}</span>}>
+          <p className="text-[13px] leading-relaxed text-ink-secondary">{t('protocol.methodHint')}</p>
+          <ExcludedNote results={results} comparable={series} className="mt-2 text-[12px] text-ink-muted" />
+        </Disclosure>
+      </div>
+    </Panel>
+  )
   return (
     <div ref={root} className="space-y-3" data-testid="result-views">
       <SegmentedControl<View>
@@ -160,6 +173,7 @@ export function ResultViews({
                 <ChevronRight size={18} aria-hidden className="shrink-0 text-ink-muted" />
               </button>
             )}
+            {developmentFirst && development}
             {!primary && (
               <div>
                 <span className="sr-only">{t('result.comparison')}</span>
@@ -228,15 +242,7 @@ export function ResultViews({
       </div>
       {retest}
       {/* Der Vergleich mit sich selbst und der Umschalter «Vergleichen mit»: in jeder Ansicht da. */}
-      <Panel className="p-[18px]">
-        <DevelopmentBlock results={results} result={result} chart={false} />
-        <div className="mt-3 -mb-3 border-t border-line">
-          <Disclosure title={t('result.howCompared')} value={<span className="font-semibold text-accent-text">{t('result.details')}</span>}>
-            <p className="text-[13px] leading-relaxed text-ink-secondary">{t('protocol.methodHint')}</p>
-            <ExcludedNote results={results} comparable={series} className="mt-2 text-[12px] text-ink-muted" />
-          </Disclosure>
-        </div>
-      </Panel>
+      {!developmentFirst && development}
       <MeaningPanel result={result} rating={rating} />
     </div>
   )

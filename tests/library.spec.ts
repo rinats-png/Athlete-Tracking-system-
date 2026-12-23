@@ -9,6 +9,8 @@ import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libr
  * zusammenpassen, ob ein Plan lockerer ist als seine strengste Methode —,
  * prüft dieser Fall bei jedem Bau.
  */
+const PREVIEW = process.env.VITE_TRAINING_PLAN === 'preview'
+const OFF = 'Bildschirm nur mit Trainingsplan; ohne ihn prüft der Fall «ohne Schalter»'
 const dir = new URL('../src/data/library/', import.meta.url)
 const exercises = JSON.parse(readFileSync(new URL('exerciseRegistry.json', dir), 'utf8')) as LibraryExercise[]
 const index = JSON.parse(readFileSync(new URL('programIndex.json', dir), 'utf8')) as ProgramIndex
@@ -18,9 +20,9 @@ const PATTERNS = ['SQUAT_KNEE_DOMINANT', 'HINGE_HIP_EXTENSION', 'HORIZONTAL_PUSH
 const CAUTION = ['knee_load', 'lumbar_trunk_load', 'shoulder_load', 'elbow_grip_load', 'hamstring_high_tension', 'achilles_foot_impact', 'wrist_front_rack_or_overhead', 'high_velocity', 'high_contact_plyometric', 'high_technical_complexity', 'avoid_forced_rom']
 
 test.describe('Übungsdatenbank', () => {
-  test('128 Übungen, eindeutige Kennungen, kontrollierte Vokabulare (Golden Cases Kap. 20)', () => {
-    expect(exercises).toHaveLength(128)
-    expect(new Set(exercises.map((e) => e.id)).size).toBe(128)
+  test('132 Übungen, eindeutige Kennungen, kontrollierte Vokabulare (Golden Cases Kap. 20)', () => {
+    expect(exercises).toHaveLength(132)
+    expect(new Set(exercises.map((e) => e.id)).size).toBe(132)
     for (const e of exercises) {
       expect(e.name.trim(), e.id).not.toBe('')
       expect(e.patterns.length, e.id).toBeGreaterThan(0)
@@ -196,11 +198,24 @@ test('Mengenangaben: Einheit entscheidet über die Grenze', async () => {
 })
 
 test.describe('Übungsdatenbank: Bildschirm', () => {
-  test('128 Übungen, Filter nach Muster und «allein ausführbar», Detail mit Belastungshinweis, Schritten, Ersatz und ungeprüftem Transfer', async ({ page }) => {
+  test('ohne Schalter: die Datenbank ist offen, Programme sagen, dass der Trainingsplan nicht eingeschaltet ist', async ({ page }) => {
+    test.skip(PREVIEW || process.env.VITE_TRAINING_PLAN === 'on', 'nur im Bau ohne Trainingsplan')
+    const { openDemo } = await import('./helpers')
+    await openDemo(page)
+    const off = page.getByText('Der Trainingsplan ist in dieser Fassung nicht eingeschaltet.')
+    await page.goto('/plan/uebungen', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('exdb-list')).toContainText('132')
+    await expect(off).toHaveCount(0)
+    await page.goto('/plan/programme', { waitUntil: 'domcontentloaded' })
+    await expect(off).toBeVisible()
+    await expect(page.getByTestId('program-library')).toHaveCount(0)
+  })
+  test('132 Übungen, Filter nach Muster und «allein ausführbar», Detail mit Belastungshinweis, Schritten, Ersatz und ungeprüftem Transfer', async ({ page }) => {
+    test.skip(!PREVIEW, OFF)
     const { openDemo } = await import('./helpers')
     await openDemo(page)
     await page.goto('/plan/uebungen', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('exdb-list')).toContainText('128')
+    await expect(page.getByTestId('exdb-list')).toContainText('132')
     await page.getByTestId('exdb-pattern-JUMP_PLYOMETRIC').click()
     await expect(page.getByTestId('exdb-item-EX_PLYO_053_DEPTH_JUMP')).toBeVisible()
     await expect(page.getByTestId('exdb-item-EX_STR_BAR_001_KNIEBEUGE')).toHaveCount(0)
@@ -228,11 +243,12 @@ test.describe('Übungsdatenbank: Bildschirm', () => {
     expect(over).toBeLessThanOrEqual(0)
   })
   test('R10.4 Datenbank mobil: Liste beim Öffnen sichtbar, Filter im Glas, aktive Filter entfernbar, Zurücksetzen', async ({ page }) => {
+    test.skip(!PREVIEW, OFF)
     const { openDemo } = await import('./helpers')
     await openDemo(page)
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/plan/uebungen', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('exdb-list')).toContainText('128')
+    await expect(page.getByTestId('exdb-list')).toContainText('132')
     // Mehrere Übungen ganz sichtbar oberhalb der Navigation, ohne zu scrollen.
     const visible = await page.evaluate(() => {
       const bottom = Math.min(document.querySelector('[data-testid="nav-dock"]')?.getBoundingClientRect().top ?? innerHeight, innerHeight)
@@ -307,6 +323,7 @@ test.describe('Programmbibliothek: Übernehmen', () => {
   })
 
   test('Bildschirm: alle Pläne und Vorlagen, Passendes oben, Ziel filtern, jeder Plan startbar, Hintergrund aufklappbar', async ({ page }) => {
+    test.skip(!PREVIEW, OFF)
     const { openDemo } = await import('./helpers')
     const { PLAN_TEMPLATES } = await import('../src/data/planTemplates')
     await openDemo(page)
@@ -340,6 +357,22 @@ test.describe('Programmbibliothek: Übernehmen', () => {
     expect(stored.sessions[0].kind).toBe('library')
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(over).toBeLessThanOrEqual(0)
+  })
+
+  test('Wiederholungstest: keine festen Schwellen und kein Freispruch, das Urteil steht im Verlauf (Regel 7)', async ({ page }) => {
+    test.skip(!PREVIEW, OFF)
+    const { openDemo } = await import('./helpers')
+    test.setTimeout(90_000)
+    await openDemo(page)
+    for (const p of index.plans) {
+      await page.goto(`/plan/programme/${p.plan_id}`, { waitUntil: 'domcontentloaded' })
+      await page.getByTestId('prog-background').locator('summary').first().click()
+      const box = page.getByTestId('prog-retest')
+      await expect(box, p.plan_id).toContainText(p.retest.timing)
+      await expect(box, p.plan_id).not.toContainText(p.retest.decision_rule)
+      await expect(box, p.plan_id).not.toContainText('→')
+      await expect(page.getByTestId('prog-retest-verdict'), p.plan_id).toBeVisible()
+    }
   })
 })
 
@@ -404,7 +437,8 @@ test.describe('Adaptive Anpassung', () => {
   })
 
   test('Bildschirm: Rückmeldung im Player, Anpassung im Block mit Vorschau, Übernehmen erzeugt Version 2, Zurücknehmen Version 3', async ({ page }) => {
-    const { openDemo } = await import('./helpers')
+    test.skip(!PREVIEW, OFF)
+    const { openDemo, ADVICE_ON } = await import('./helpers')
     const block = await mkBlock('PLN_STR_BASE_8W', '2026-01-05')
     await openDemo(page)
     await page.evaluate((b) => {
@@ -414,7 +448,9 @@ test.describe('Adaptive Anpassung', () => {
     }, block)
     await page.goto('/plan/block', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('adjust-panel')).toBeVisible()
-    await expect(page.getByTestId('adjust-review')).toContainText(/Rückmeldungen/)
+    // Der Satz zu den Rückmeldungen gehört zum automatischen Vorschlag; ohne ihn bleibt der eigene Wunsch.
+    if (ADVICE_ON) await expect(page.getByTestId('adjust-review')).toContainText(/Rückmeldungen/)
+    else await expect(page.getByTestId('adjust-suggested')).toHaveCount(0)
     await page.getByTestId('adjust-10').click()
     await expect(page.getByTestId('adjust-changes')).toBeVisible()
     await page.getByTestId('adjust-accept').click()

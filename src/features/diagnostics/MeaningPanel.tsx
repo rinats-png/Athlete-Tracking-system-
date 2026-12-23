@@ -45,7 +45,8 @@ export function MeaningPanel({ result, rating }: { result: StoredResult; rating:
           reminderIntervalDays: profile.reminderIntervalDays,
           results: data.results,
         },
-      }),
+        // Ohne jede Vergleichsgruppe nennt der Ergebnisbildschirm den Grund schon einmal.
+      }).filter((line) => rating.comparison || (line.key !== 'noReference' && line.key !== 'noLevel')),
     [result, rating, data.results, locale, profile],
   )
 

@@ -4,7 +4,7 @@ import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libr
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
 import { canonicalJson, sameDocument } from '../src/domain/fingerprint'
 import { FakeServer } from './syncServer'
-import { openDemo, openGuest, stubAuth } from './helpers'
+import { openDemo, openGuest, PLAN_ON, stubAuth } from './helpers'
 
 /**
  * R11.6 — Offline-Betrieb und Datenintegrität.
@@ -48,6 +48,8 @@ async function libraryBlockForToday() {
     if (!r.ok) throw new Error(r.error)
     block = r.block
   }
+  // Ein Bau ohne Trainingsbereich öffnet nur selbst erstellte Pläne (`isSelfMadeBlock`): dieselben Einheiten als eigene.
+  if (!PLAN_ON) block = { ...block, templateId: null, libraryPlanId: null, sessions: block.sessions.map((s) => ({ ...s, kind: 'own' as const, ruleId: null, ruleVersion: null, blocks: s.blocks.map((p) => (p.type === 'library_exercise' ? { ...p, ruleId: null } : p)) })) }
   return { block, sessionId: o.session.id, planned: o.planned }
 }
 
@@ -141,6 +143,29 @@ test.describe('Laufendes Training', () => {
     expect(a.workouts.length - before.workouts.length).toBe(1)
     const sets = a.workouts.flatMap((w: { exercises: { sets: unknown[] }[] }) => w.exercises.flatMap((e) => e.sets))
     expect(sets.length).toBeGreaterThanOrEqual(1)
+  })
+
+  test('Bau ohne Trainingsbereich: eine begonnene Einheit eines Bibliotheksplans lässt sich sichern, der Plan bleibt', async ({ page }) => {
+    test.skip(PLAN_ON, 'nur ohne Plan-Schalter gesperrt')
+    await openPlayer(page)
+    await logFirstSet(page)
+    // Wie von einer früheren Fassung gespeichert: derselbe Plan stammt aus der Bibliothek.
+    await page.evaluate((key) => {
+      const d = JSON.parse(localStorage.getItem(key) as string)
+      d.athletes[0].trainingBlocks[0].libraryPlanId = 'PLN_STR_BASE_8W'
+      localStorage.setItem(key, JSON.stringify(d))
+    }, DATA)
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('plan-locked')).toBeVisible()
+    const before = await storedAthlete(page)
+    await page.getByTestId('unit-save').click()
+    await expect.poll(async () => (await storedAthlete(page)).workouts.length).toBe(before.workouts.length + 1)
+    const a = await storedAthlete(page)
+    expect(a.trainingBlocks).toEqual(before.trainingBlocks)
+    const known = new Set(before.workouts.map((w: { id: string }) => w.id))
+    expect(a.workouts.find((w: { id: string }) => !known.has(w.id)).exercises.flatMap((e: { sets: unknown[] }) => e.sets)).toHaveLength(1)
+    await page.goto('/training', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('training-list')).toBeVisible()
   })
 
   test('Hintergrund und Rückkehr (visibilitychange) lassen die Einheit stehen', async ({ page }) => {

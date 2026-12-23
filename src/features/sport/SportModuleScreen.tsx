@@ -115,6 +115,7 @@ export function SportModuleScreen() {
                   })
                 : t('sportModule.fromRuns', { n: cs.from.length })}
               {cs.outside > 0 && <> {t('sportModule.runsOutside', { n: cs.outside })}</>}
+              {' '}{t('sportModule.criticalSpeedRuns')}
             </p>
             {domains && (
               <p className="mt-2 text-ink-secondary" data-testid="cs-domains">
@@ -129,6 +130,14 @@ export function SportModuleScreen() {
               {domains && <> · {formulaFor('cs_intensity_domains')?.reference}</>}
             </p>
           </div>
+        </Panel>
+      )}
+
+      {/* Wer den Test selbst gemacht hat, erfährt, warum sein Wert hier nicht steht. */}
+      {!cs && (category === 'running' || category === 'triathlon') && !(csIssue && (csIssue.outside > 0 || csIssue.implausible)) && data.results.some((r) => r.metrics.critical_speed_m_s != null) && (
+        <Panel className="mt-4" data-testid="critical-speed-other">
+          <PanelHeader title={t('sportModule.criticalSpeed')} />
+          <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary">{t('sportModule.criticalSpeedRuns')}</p>
         </Panel>
       )}
 
@@ -165,7 +174,7 @@ export function SportModuleScreen() {
                   {t('fields.flyingRunUp')}: {reserve.from[0].values.flyingRunUp ? t(`variants.flyingRunUp.${reserve.from[0].values.flyingRunUp}`) : t('protocol.methodUnstated')}
                 </p>
                 <p className="mt-1 max-w-[62ch] text-[12px] text-ink-muted">
-                  {formulaFor('speed_reserve_ratio')?.formula} — {formulaFor('speed_reserve_ratio')?.reference}
+                  {t('formulaText.speed_reserve_ratio.formula')} — {formulaFor('speed_reserve_ratio')?.reference}
                 </p>
               </li>
             )}
@@ -182,7 +191,7 @@ export function SportModuleScreen() {
                   })}
                 </p>
                 <p className="mt-1 max-w-[62ch] text-[12px] text-ink-muted">
-                  {formulaFor('eccentric_utilization_ratio')?.formula} — {formulaFor('eccentric_utilization_ratio')?.reference}
+                  {t('formulaText.eccentric_utilization_ratio.formula')} — {formulaFor('eccentric_utilization_ratio')?.reference}
                 </p>
               </li>
             )}
@@ -226,7 +235,10 @@ export function SportModuleScreen() {
     return (
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="min-w-0 basis-48">{name}</span>
-        <span className="readout text-[20px] tabular-nums">{formatNumber(metric.latest, locale, metric.digits)}</span>
+        <span className="readout text-[20px] tabular-nums">
+          {formatNumber(metric.latest, locale, metric.digits)}
+          {/_(percent|pct)$/.test(metric.key) && '\u00a0%'}
+        </span>
         {metric.change != null && metric.previousAt && (
           // Die Differenz mit Vorzeichen. Keine Farbe, kein Pfeil, kein
           // Urteil — ob sie über dem Messfehler liegt, sagt der Verlauf.

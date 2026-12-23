@@ -385,6 +385,13 @@ export async function querBlickDannHochkant(page: Page, querAusgeblendet: string
  */
 export const PLAN_ON = ['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? '')
 export const PLAN_LIVE = process.env.VITE_TRAINING_PLAN === 'on'
+/** Schlägt dieser Bau Training vor? In der Vorschau nur mit `VITE_PLAN_ADVICE=preview` (docs/training/EMPFEHLUNGSWEGE.md). */
+export const ADVICE_ON = PLAN_LIVE || (PLAN_ON && process.env.VITE_PLAN_ADVICE === 'preview')
+/** Fälle zu Empfehlungen überspringen: Bereich an, Empfehlungen aus. Bei ausgeschaltetem Bereich prüfen sie weiter die Sperre. */
+export const SKIP_ADVICE = PLAN_ON && !ADVICE_ON
+/** Sind die experimentellen Vorlagen (Methoden 17, 20, 63) in diesem Bau neu wählbar? */
+export const EXPERIMENTAL_ON = ADVICE_ON && !PLAN_LIVE
+export const ADVICE_OFF_REASON = 'Automatische Empfehlungen in diesem Bau aus'
 export const PLAN_OFF_REASON = 'Trainingsbereich in diesem Bau aus'
 
 /**
@@ -394,4 +401,9 @@ export const PLAN_OFF_REASON = 'Trainingsbereich in diesem Bau aus'
 export async function openDetails(page: Page) {
   await page.locator('main details').first().waitFor()
   await page.$$eval('main details', (nodes) => nodes.forEach((n) => ((n as HTMLDetailsElement).open = true)))
+}
+
+/** Uhr mit 8 × 20 s Arbeit und 10 s Pause stellen: die Vorlage «Tabata», in jedem Bau da. */
+export async function uhr20zu10(page: Page): Promise<void> {
+  await page.getByTestId('clock-preset-tabata').click()
 }

@@ -213,6 +213,11 @@ export function formatMeasurement(
         : // Gemessen wird auf halbe und Zehntelzentimeter: 42,5 cm sind nicht 43 cm.
           { value: formatNumber(value, locale, Number.isInteger(Math.round(value * 10) / 10) ? 0 : 1), unit: 'cm' }
 
+    case 'W/kg':
+    case 'Index':
+      // Eine Stelle auch ab 10: «29 W/kg» neben «29,46» im selben Ergebnis widerspricht sich.
+      return { value: formatNumber(value, locale, value < 10 ? 2 : 1), unit }
+
     default:
       // 19,5 km/h sind nicht 20: wo eine Nachkommastelle da ist, bleibt sie stehen.
       return { value: formatNumber(value, locale, value < 10 ? 2 : Number.isInteger(Math.round(value * 10) / 10) ? 0 : 1), unit }

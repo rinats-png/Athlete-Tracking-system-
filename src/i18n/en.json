@@ -244,7 +244,9 @@
     "attempts_one": "{{count}} measurement",
     "attempts_other": "{{count}} measurements",
     "showAll": "Show all {{count}}",
-    "showFewer": "Show fewer"
+    "showFewer": "Show fewer",
+    "dropped_one": "{{count}} measurement has no value under today’s rule. It is listed with the reason under “My values”.",
+    "dropped_other": "{{count}} measurements have no value under today’s rule. They are listed with the reason under “My values”."
   },
   "fields": {
     "distanceM": "Distance",
@@ -429,7 +431,8 @@
     "dragFactor": "Drag factor (shown on the machine)",
     "split20S": "Time at 20 m",
     "split40S": "Time at 40 m",
-    "flyingRunUp": "Run-up"
+    "flyingRunUp": "Run-up",
+    "brickTotalSeconds": "Total time (bike and run)"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -609,7 +612,18 @@
     "submaximal": "KYDON rule, not scientifically reviewed: With an RPE below 8, the test was possibly not taken to maximum.",
     "estimatedFromManyReps": "1RM estimated from many repetitions — wider spread",
     "csImplausible": "These runs give no plausible value: at least one was probably not maximal (KYDON rule, not scientifically reviewed).",
-    "runOutside": "A run shorter than 2 or longer than 15 minutes does not count; without three valid runs there is no estimation error."
+    "runOutside": "A run shorter than 2 or longer than 15 minutes does not count; without three valid runs there is no estimation error.",
+    "cssOrder": "The 400 m time is less than twice the 200 m time. One of the two swims was then not maximal, and there is no threshold pace.",
+    "storedUnderOldRule": "Calculated under an earlier rule: what is shown is what today’s rule gives. Your entries stay unchanged.",
+    "cssSpread": "The 400 m is very slow relative to the 200 m. It was then probably not maximal, and there is no threshold pace (KYDON rule, not scientifically validated).",
+    "missingCondition": "A test condition is missing, such as load, distance, pool length or bike time. Without it, this result cannot be compared with any other. You can add it under “Correct value”.",
+    "brickTotal": "This is the total time of bike and run. After subtracting the bike time, no possible run time remains, so there is no running pace and no comparison. Check the times.",
+    "unverifiable": "A required entry is missing, so the value cannot be checked. It stays visible but counts in no comparison.",
+    "droppedValues": "Dropped: {{list}}.",
+    "fvOrder": "With more load, jump height must drop, by more than 0.5 cm overall. This gives no profile. Check loads and jump heights.",
+    "fvUncertain": "From two or three loads the profile is only a rough estimate: just 1 cm in one jump height can change the value a lot. No measurement error is known for this procedure. That is why KYDON shows the value but does not compare it.",
+    "fvNarrow": "The added load is smaller than the instructions suggest. The closer the loads are to each other, the less certain the profile.",
+    "hrRise": "Heart rate after the rest is higher than at the end of the effort. Are the two values swapped?"
   },
   "charts": {
     "unavailable": "The chart could not be loaded. The values are fully available in the table view.",
@@ -780,7 +794,8 @@
       "field_only": "The comparison is only with people who entered competitions, not with everyone who trains. It therefore shows the comparison with the competition field, but no level.",
       "sample_unproven": "There are comparison values for this measurement, but the group is too small or the source does not prove how many different people it includes. KYDON therefore compares only with your own values here.",
       "data_doubt": "Comparison values exist for this test, but there are doubts about the underlying data of the source that could not be settled. That is why KYDON compares only with your own values here.",
-      "source_band": "The source uses its own bands. KYDON does not convert them into a level."
+      "source_band": "The source uses its own bands. KYDON does not convert them into a level.",
+      "missing_condition": "A condition of this test is missing, such as load or pool length. That is why there is no rating."
     },
     "basisPercentile": "from percentile {{percentile}} against {{group}}",
     "basisBand": "from the source's band \"{{band}}\", against {{group}}",
@@ -1391,8 +1406,8 @@
       "energy": "Avg energy 7 days",
       "weight": "Avg weight 7 days",
       "load": "Load 7 days",
-      "vs28": "Avg 28 days: {{value}}",
-      "noBase": "no 28-day baseline yet",
+      "vs28": "Avg of the 4 weeks before: {{value}}",
+      "noBase": "no comparison: data is missing in the 4 weeks before",
       "completeness": "{{pct}} % of the last 14 days recorded"
     },
     "signals": {
@@ -1666,7 +1681,8 @@
     "methodHint": "The measurement method changes the value. Only measurements taken the same way are compared; without a method, only with others that have none.",
     "methodChanged": "Last measured differently ({{method}}). This value will not be compared with the earlier ones.",
     "methodUnknown": "Measurement method not stated. Only compared with measurements that also lack it; a difference may also come from the method.",
-    "methodPreset": "Measurement method not confirmed: “{{method}}” was filled in by default at the time. The result therefore counts as having no method stated; you can add it when correcting the value."
+    "methodPreset": "Measurement method not confirmed: “{{method}}” was filled in by default at the time. The result therefore counts as having no method stated; you can add it when correcting the value.",
+    "notComparableShort": "With caveat, no comparison"
   },
   "push": {
     "title": "Push notifications",
@@ -2303,11 +2319,12 @@
       "title": "Look at first"
     },
     "reason": {
-      "declining": "Trend falling across several tests",
       "no_assessment": "No measurement yet",
       "overdue": "Measurement overdue",
       "overdueDays": "Measurement overdue for {{days}} days",
-      "thin_data": "Data still thin"
+      "thin_data": "Data still thin",
+      "declining_one": "Trend falling: {{test}}",
+      "declining_other": "Trend falling in {{count}} tests"
     },
     "status": {
       "athletes_one": "{{count}} athlete",

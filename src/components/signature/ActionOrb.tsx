@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { CalendarCheck, ClipboardList, Dumbbell, Plus, Target, Timer } from 'lucide-react'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { planEnabled } from '@/domain/planMode'
 import { openQuickTimer } from '@/lib/quickTimer'
 import { cn } from '@/lib/utils'
 
@@ -66,7 +65,7 @@ export function ActionOrb() {
   // Trainer: der Testtag stand vorher als eigene Position in der Leiste;
   // seit dem Fünf-Positionen-Dock ist er hier direkt erreichbar.
   const actions = [
-    ...(planEnabled() ? [{ key: 'training', icon: Dumbbell, to: '/plan/start' }] : []),
+    { key: 'training', icon: Dumbbell, to: '/plan/start' },
     { key: 'timer', icon: Timer, to: null },
     ...(role === 'coach' ? [{ key: 'testday', icon: CalendarCheck, to: '/trainer/testtag' }] : []),
     { key: 'test', icon: ClipboardList, to: '/diagnostik' },

@@ -244,7 +244,9 @@
     "attempts_one": "{{count}} måling",
     "attempts_other": "{{count}} målinger",
     "showAll": "Vis alle {{count}}",
-    "showFewer": "Vis færre"
+    "showFewer": "Vis færre",
+    "dropped_one": "{{count}} måling har ingen verdi etter dagens regel. Den står med begrunnelse under «Mine verdier».",
+    "dropped_other": "{{count}} målinger har ingen verdi etter dagens regel. De står med begrunnelse under «Mine verdier»."
   },
   "fields": {
     "distanceM": "Distanse",
@@ -429,7 +431,8 @@
     "dragFactor": "Drag factor (vises på apparatet)",
     "split20S": "Tid ved 20 m",
     "split40S": "Tid ved 40 m",
-    "flyingRunUp": "Tilløp"
+    "flyingRunUp": "Tilløp",
+    "brickTotalSeconds": "Total tid (sykkel og løp)"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -609,7 +612,18 @@
     "submaximal": "KYDON-regel, ikke vitenskapelig vurdert: Ved RPE under 8 ble testen kanskje ikke tatt til maksimum.",
     "estimatedFromManyReps": "1RM estimert fra mange repetisjoner — større spredning",
     "csImplausible": "Disse løpene gir ingen plausibel verdi: minst ett var trolig ikke maksimalt (KYDON-regel, ikke vitenskapelig vurdert).",
-    "runOutside": "Et løp under 2 eller over 15 minutter teller ikke; uten tre gyldige løp finnes det ingen estimeringsfeil."
+    "runOutside": "Et løp under 2 eller over 15 minutter teller ikke; uten tre gyldige løp finnes det ingen estimeringsfeil.",
+    "cssOrder": "Tiden på 400 m er under det dobbelte av tiden på 200 m. Da var en av de to distansene ikke maksimal, og det finnes ikke noe terskeltempo.",
+    "storedUnderOldRule": "Beregnet etter en tidligere regel: Det som vises, er det dagens regel gir. Det du har lagt inn, er uendret.",
+    "cssSpread": "400 m er svært langsom i forhold til 200 m. Da var den sannsynligvis ikke maksimal, og det finnes ikke noe terskeltempo (KYDON-regel, ikke vitenskapelig validert).",
+    "missingCondition": "En testbetingelse mangler, for eksempel belastning, distanse, bassenglengde eller sykkeltid. Uten den kan resultatet ikke sammenlignes med noe annet. Du kan legge den til under «Korriger verdi».",
+    "brickTotal": "Her teller den samlede tiden for sykling og løping. Når sykkeltiden trekkes fra, er det ingen mulig løpetid igjen, derfor er det verken løpetempo eller sammenligning. Sjekk tidene.",
+    "unverifiable": "En påkrevd opplysning mangler, så verdien kan ikke etterprøves. Den er fortsatt synlig, men teller ikke i noen sammenligning.",
+    "droppedValues": "Bortfalt: {{list}}.",
+    "fvOrder": "Med mer belastning må hopphøyden synke, til sammen med mer enn 0,5 cm. Slik blir det ingen profil. Sjekk belastninger og hopphøyder.",
+    "fvUncertain": "Ut fra to eller tre belastninger er profilen bare et grovt anslag: Allerede 1 cm på én hopphøyde kan endre verdien mye. Det er ikke kjent noen målefeil for denne fremgangsmåten. Derfor viser KYDON verdien, men sammenligner den ikke.",
+    "fvNarrow": "Den ekstra vekten er mindre enn foreslått i veiledningen. Jo nærmere vektene ligger hverandre, desto mer usikker er profilen.",
+    "hrRise": "Pulsen etter pausen er høyere enn ved slutten av belastningen. Er de to verdiene byttet om?"
   },
   "charts": {
     "unavailable": "Diagrammet kunne ikke lastes. Verdiene er fullt tilgjengelige i tabellvisningen.",
@@ -780,7 +794,8 @@
       "field_only": "Det sammenlignes bare med personer som har deltatt i konkurranser, ikke med alle som trener. Derfor står sammenligningen med konkurransefeltet her, men ikke noe nivå.",
       "sample_unproven": "Det finnes sammenligningsverdier for denne målingen, men gruppen er for liten, eller kilden dokumenterer ikke hvor mange ulike personer den omfatter. Derfor sammenligner KYDON her bare med dine egne verdier.",
       "data_doubt": "Det finnes sammenligningsverdier for denne testen, men det er tvil om de opprinnelige dataene i kilden som ikke lot seg avklare. Derfor sammenligner KYDON her bare med dine egne verdier.",
-      "source_band": "Kilden bruker sine egne bånd. KYDON regner dem ikke om til et nivå."
+      "source_band": "Kilden bruker sine egne bånd. KYDON regner dem ikke om til et nivå.",
+      "missing_condition": "En betingelse for denne testen mangler, for eksempel belastning eller bassenglengde. Derfor finnes det ingen vurdering."
     },
     "basisPercentile": "fra persentil {{percentile}} mot {{group}}",
     "basisBand": "fra kildens bånd «{{band}}», mot {{group}}",
@@ -1391,8 +1406,8 @@
       "energy": "Snittenergi 7 d",
       "weight": "Snittvekt 7 d",
       "load": "Belastning 7 d",
-      "vs28": "Snitt 28 d: {{value}}",
-      "noBase": "ingen 28-dagersbasis ennå",
+      "vs28": "Snitt av de 4 ukene før: {{value}}",
+      "noBase": "ingen sammenligning: det mangler opplysninger i de 4 ukene før",
       "completeness": "{{pct}} % av de siste 14 dagene registrert"
     },
     "signals": {
@@ -1666,7 +1681,8 @@
     "methodHint": "Målemetoden endrer verdien. Bare det som er målt på samme måte, sammenlignes; uten angivelse bare med målinger uten angivelse.",
     "methodChanged": "Sist målt på en annen måte ({{method}}). Denne verdien sammenlignes ikke med de tidligere.",
     "methodUnknown": "Målemetode ikke oppgitt. Sammenlignes bare med målinger der den også mangler; en forskjell kan også skyldes metoden.",
-    "methodPreset": "Målemetoden er ikke bekreftet: «{{method}}» var forhåndsutfylt den gangen. Resultatet regnes derfor som uten angivelse; du kan legge til metoden når du retter verdien."
+    "methodPreset": "Målemetoden er ikke bekreftet: «{{method}}» var forhåndsutfylt den gangen. Resultatet regnes derfor som uten angivelse; du kan legge til metoden når du retter verdien.",
+    "notComparableShort": "Med forbehold, ingen sammenligning"
   },
   "push": {
     "title": "Push-varsler",
@@ -2303,11 +2319,12 @@
       "title": "Se først"
     },
     "reason": {
-      "declining": "Utvikling faller over flere tester",
       "no_assessment": "Ingen måling ennå",
       "overdue": "Måling forfalt",
       "overdueDays": "Måling forfalt for {{days}} dager siden",
-      "thin_data": "Datagrunnlaget er fortsatt tynt"
+      "thin_data": "Datagrunnlaget er fortsatt tynt",
+      "declining_one": "Utvikling faller: {{test}}",
+      "declining_other": "Utvikling faller i {{count}} tester"
     },
     "status": {
       "athletes_one": "{{count}} utøver",

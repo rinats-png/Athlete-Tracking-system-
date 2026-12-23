@@ -6,11 +6,14 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Row, RowThumb } from '@/components/ui/Row'
 import { barPathSuits } from '@/domain/barPath'
+import { planMode } from '@/domain/planMode'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { resolveByName, substitutes } from '@/domain/library'
 import { exerciseImageUrl } from '@/data/exerciseImages'
 import { useExerciseText, useLibrary } from './useLibrary'
 import { CoachPill, ComplexityDot } from './bits'
+import { methodsForExercise } from '@/domain/builtInMethods'
+import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 import { SafetyNote } from './SafetyNote'
 import { isSafetyKind } from '@/domain/exerciseCaution'
 
@@ -51,6 +54,8 @@ export function ExerciseDetailScreen() {
         {e.coachGate === 'SELF_GUIDED_WITH_CUES' && <span className="rounded-pill border border-line px-3 py-1">{t('lib.coach.SELF_GUIDED_WITH_CUES')}</span>}
       </div>
 
+      <BuiltInMethodNotes ids={methodsForExercise(e.id).map((m) => m.id)} testId="ex-method" open className="mb-4" />
+
       <SafetyNote ids={[e.id]} own={e.caution} testId="ex-safety" className="mb-4" />
 
       {load.length > 0 && (
@@ -62,7 +67,7 @@ export function ExerciseDetailScreen() {
       )}
 
       {/* Langhantelübung mit senkrechtem Hantelweg: Messung aus einem Video (E3). */}
-      {barPathSuits(e) && (
+      {planMode(import.meta.env?.VITE_TRAINING_PLAN) !== 'off' && barPathSuits(e) && (
         <Row to={`/plan/hantelweg?ex=${encodeURIComponent(e.id)}`} testId="ex-bar-path" className="mb-4" lead={<RowThumb><Video aria-hidden /></RowThumb>} title={t('barPath.entry')} sub={t('barPath.entrySub')} />
       )}
 
@@ -76,6 +81,8 @@ export function ExerciseDetailScreen() {
               ))}
             </ol>
             {x.cues && <p className="mt-3 text-[13px]"><span className="label-tag">{t('lib.cues')}</span><br />{x.cues}</p>}
+            {/* Winkel sind Technik, keine Dosis. */}
+            {/\d/.test(`${x.steps.join(' ')} ${x.cues ?? ''} ${x.errors ?? ''}`.replace(/\d[\d–-]*\s*°/g, '')) && <p className="mt-3 text-[12px] text-ink-secondary" data-testid="ex-dose-note">{t('lib.doseNote')}</p>}
             {x.errors && <p className="mt-3 text-[13px]"><span className="label-tag">{t('lib.errors')}</span><br />{x.errors}</p>}
           </div>
         </Panel>

@@ -5,7 +5,9 @@ import { ArrowDown, ArrowUp, ChevronRight, Clock, Flag, Gauge, Target, TrendingU
 import { Disclosure, Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { sessionName } from '@/features/plan/planText'
 import { planMode } from '@/domain/planMode'
-import { catchUpOccurrences, occurrences, openOccurrencesOn } from '@/domain/trainingBlock'
+import { catchUpOccurrences, occurrences, openOccurrencesOn, shownBlock } from '@/domain/trainingBlock'
+import { lockedPlan, openPlan } from '@/domain/selfMadePlan'
+import { PlanLockedNotice } from '@/features/plan/PlanLockedNotice'
 import { sessionThumbImage } from '@/data/visuals'
 import { comparedToText } from '@/features/shared/comparedTo'
 import { useLocale } from '@/features/shared/useLocale'
@@ -20,7 +22,7 @@ import { getTest } from '@/data/testCatalog'
 import { testImageUrl, testThumbImage } from '@/data/testImages'
 import { formatDate } from '@/lib/format'
 import { formatChange, formatResultValue } from '@/lib/resultView'
-import { isOutdatedProtocol } from '@/domain/protocolRevision'
+import { resultMark } from '@/domain/resultCaveats'
 import { diagnosticFocus } from '@/domain/nextTest'
 import { dueTests } from '@/domain/reminders'
 import { assessmentProgress, resultsForAssessment } from '@/domain/assessment'
@@ -51,11 +53,19 @@ const quickFallback = (className: string) => <div className={`${className} h-[10
  * trainieren ist.
  */
 export function AthleteToday() {
-  const { data } = useAppData()
+  const { data, trainingBlocks } = useAppData()
+  const locked = lockedPlan(trainingBlocks.find((b) => b.status === 'active') ?? shownBlock(trainingBlocks), planMode(import.meta.env?.VITE_TRAINING_PLAN))
   if (!data.results.some((r) => r.score != null))
     return (
       <>
-        <OverviewScreen lead={<MeasureCard titleAs="p" />} />
+        <OverviewScreen
+          lead={
+            <>
+              <MeasureCard titleAs="p" />
+              {locked && <div className="mt-3"><PlanLockedNotice block={locked} /></div>}
+            </>
+          }
+        />
         <Suspense fallback={quickFallback('mt-5')}>
           <QuickStarts className="mt-5" />
         </Suspense>
@@ -96,7 +106,7 @@ function MeasureCard({ titleAs }: { titleAs?: 'h2' | 'p' }) {
   } else if (focus.kind === 'state') {
     to = `/ergebnis/${focus.result.id}`
     title = testName(focus.result.testSlug)
-    sub = `${formatResultValue(focus.result, locale)} · ${formatDate(focus.result.performedAt, locale)}${isOutdatedProtocol(focus.result) ? ` · ${t('protocol.outdatedShort')}` : ''}`
+    sub = `${formatResultValue(focus.result, locale)} · ${formatDate(focus.result.performedAt, locale)}${resultMark(focus.result) ? ` · ${t(resultMark(focus.result)!)}` : ''}`
     go = t('athleteToday.measure.state.go')
     slug = focus.result.testSlug
   }
@@ -140,7 +150,10 @@ function TodayWithData() {
 
   // Der Plan des Tages (aktiver Block): heute offen, zuletzt verpasst, als Nächstes.
   const day = localDay()
-  const block = planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off' ? null : trainingBlocks.find((b) => b.status === 'active') ?? null
+  const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
+  const active = trainingBlocks.find((b) => b.status === 'active') ?? null
+  const block = openPlan(active, mode)
+  const locked = lockedPlan(active ?? shownBlock(trainingBlocks), mode)
   const plan = useMemo(() => {
     if (!block) return null
     const open = openOccurrencesOn(block, day)[0] ?? null
@@ -208,7 +221,7 @@ function TodayWithData() {
                 to={`/tests/${r.testSlug}`}
                 lead={<RowThumb image={testThumbImage(r.testSlug)} />}
                 title={testName(r.testSlug)}
-                sub={`${formatResultValue(r, locale)} · ${formatDate(r.performedAt, locale)}${isOutdatedProtocol(r) ? ` · ${t('protocol.outdatedShort')}` : ''}`}
+                sub={`${formatResultValue(r, locale)} · ${formatDate(r.performedAt, locale)}${resultMark(r) ? ` · ${t(resultMark(r)!)}` : ''}`}
               />
             ))}
           </RowGroup>
@@ -285,6 +298,7 @@ function TodayWithData() {
 
         {/* Ab hier Training: die Einheit des Tages als Fokuskarte. */}
         <div data-testid="today-session" className="md:col-span-2">
+          {locked && <PlanLockedNotice block={locked} />}
           {plan?.open ? (
             <TodayFocus
               testId="today-start"

@@ -3,7 +3,7 @@ import { FocusChips } from '@/features/plan/FocusChips'
 import { ageAt } from '@/domain/age'
 import { SupervisionNote } from '@/features/plan/SupervisionNote'
 import { useMemo, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -17,7 +17,10 @@ import { blockText } from '@/features/plan/planText'
 import { DayChips } from '@/features/plan/DayChips'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
 import { familyOfDiscipline, HIGH_INTENSITY_BUDGET, planBlock } from '@/domain/trainingPlan'
+import { weekPlanMethods } from '@/domain/builtInMethods'
+import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 import { planMode } from '@/domain/trainingRules'
+import { adviceMode } from '@/lib/adviceMode'
 import { adoptBlock } from '@/domain/trainingBlock'
 import { newId } from '@/lib/store/localStore'
 import { TRAINING_RULES, TRAINING_SOURCES } from '@/data/trainingRules'
@@ -44,7 +47,8 @@ export function PlanPreviewScreen() {
   const locale = useLocale()
   const { data, saveTrainingBlock, trainingBlocks } = useAppData()
   const navigate = useNavigate()
-  const mode = trainingPlanMode()
+  // Berechnen heisst empfehlen: hängt am eigenen Schalter, nicht an der Vorschau.
+  const mode = adviceMode()
   const profile = data.profile
   const family = familyOfDiscipline(profile.disciplineId)
   const [params] = useSearchParams()
@@ -83,6 +87,7 @@ export function PlanPreviewScreen() {
     [family, phase, profile.trainingAgeYears, profile.birthDate, profile.maxHr, available, hard, gaps, mode],
   )
 
+  if (mode === 'off' && trainingPlanMode() !== 'off') return <Navigate to="/plan/waehlen" replace />
   if (mode === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
   const discipline = disciplineById(profile.disciplineId)
   if (!family || !plan) return <EmptyState title={t('plan.title')} body={discipline ? t('plan.unsupported') : t('plan.noDiscipline')} />
@@ -181,6 +186,7 @@ export function PlanPreviewScreen() {
             })}
           </ul>
         )}
+        <BuiltInMethodNotes ids={weekPlanMethods(plan.sessions.map((s) => s.primaryIntent), { family })} testId="plan-method" className="border-t border-line px-4 py-3 empty:hidden" />
       </Panel>
 
       {plan.notes.length > 0 && (

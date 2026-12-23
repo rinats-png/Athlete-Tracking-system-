@@ -31,6 +31,8 @@ export interface PriorityAthlete {
   reason: AttentionReason
   /** Tage seit dem fälligen Termin, nur bei `overdue`. */
   daysOverdue: number | null
+  /** Die fallenden Tests, nur bei `declining`. */
+  declining?: string[]
 }
 
 export interface TodayMatrix {
@@ -108,7 +110,7 @@ export function coachToday(athletes: StoredAthlete[], testDays: StoredTestDay[],
     .map((r) => {
       const reason = REASON_RANK.find((x) => r.attention.includes(x)) ?? r.attention[0]
       const overdueBy = reason === 'overdue' && r.nextAssessmentOn ? Math.max(0, Math.round(dayNumber(today) - dayNumber(r.nextAssessmentOn))) : null
-      return { id: r.id, name: r.name, reason, daysOverdue: overdueBy, count: r.attention.length }
+      return { id: r.id, name: r.name, reason, daysOverdue: overdueBy, count: r.attention.length, ...(reason === 'declining' && { declining: r.declining }) }
     })
     .sort((a, b) => b.count - a.count || REASON_RANK.indexOf(a.reason) - REASON_RANK.indexOf(b.reason) || a.name.localeCompare(b.name))
     .slice(0, PRIORITY_LIMIT)

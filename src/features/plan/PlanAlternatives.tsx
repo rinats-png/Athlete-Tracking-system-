@@ -12,12 +12,8 @@ export function PlanAlternatives({ mode, gap, several = false }: { mode: PlanMod
   const { t } = useTranslation()
   const items = [
     { key: 'free', to: '/plan/frei', why: t('gate.alt.free.why') },
-    ...(mode === 'off'
-      ? []
-      : [
           { key: 'own', to: '/plan/eigen', why: t('gate.alt.own.why') },
-          { key: 'block', to: '/plan/programme', why: gap ? t('gate.alt.block.whyGap', { dimension: t(`dimensions.${gap}`) }) : t(several ? 'gate.alt.block.whySeveral' : 'gate.alt.block.why') },
-        ]),
+    ...(mode === 'off' ? [] : [{ key: 'block', to: '/plan/programme', why: gap ? t('gate.alt.block.whyGap', { dimension: t(`dimensions.${gap}`) }) : t(several ? 'gate.alt.block.whySeveral' : 'gate.alt.block.why') }]),
     { key: 'external', to: '/bericht', why: t('gate.alt.external.why') },
   ]
   return (

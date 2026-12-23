@@ -1,6 +1,7 @@
-import { PainUnknownNote } from '@/features/plan/PainUnknownNote'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { PainUnknownNote } from '@/features/plan/PainUnknownNote'
+import type { SheetHint } from '@/features/plan/startFlow'
 import { Play, X } from 'lucide-react'
 import { PACE_RULES, PACE_SOURCES, type RiegelGroup } from '@/data/paceRules'
 import { formatMinSec, formatTarget, parseRunTarget, parseTarget, type RunTargetMode, type TargetUnit } from '@/domain/targetPace'
@@ -68,7 +69,7 @@ export function StartSheet({ title, kind, review = null, distanceParts = [], tim
   /** Kraft: je Übung des (ersten) Kraftblocks. */
   parts?: SheetPart[]
   /** Kraft: Progressionshinweis je Position (nur, wo die Regel ihn zeigt). */
-  progression?: Record<number, boolean>
+  progression?: Record<number, SheetHint>
   /** Lauf: Vorbelegung. */
   run?: RunSheetValues
   paceOffers?: PaceOffers
@@ -121,7 +122,7 @@ export function StartSheet({ title, kind, review = null, distanceParts = [], tim
         <div className="flex-1 overflow-y-auto px-4 pb-3">
           <p className="mb-3 text-[12px] text-ink-secondary">{t('startSheet.onlyToday')}</p>
 
-          {progression && Object.values(progression).some(Boolean) && <PainUnknownNote className="mb-3" />}
+          {progression && Object.values(progression).some((h) => h && h !== 'youth') && <PainUnknownNote className="mb-3" />}
 
           {(kind === 'strength' || kind === 'bodyweight' || kind === 'mixed') && (
             <ul className="space-y-3">
@@ -149,7 +150,7 @@ export function StartSheet({ title, kind, review = null, distanceParts = [], tim
                   {invalidOf(p).length > 0 && <p role="alert" className="mt-2 text-[12px] text-warning" data-testid={`start-sheet-invalid-${p.part}`}>{invalidOf(p).join(' ')}</p>}
                   {progression?.[p.part] && (
                     <p className="mt-2 text-[12px] text-accent-text" data-testid={`start-sheet-progression-${p.part}`}>
-                      {t('setlog.progression.title')} · {t('setlog.progression.short')} <span className="text-ink-muted">{t('setlog.progression.source')}</span>
+                      {t(`setlog.${progression[p.part]}.title`)}{progression[p.part] === 'youth' && `. ${t('setlog.youth.why')}`} · {progression[p.part] === 'progression' && `${t('setlog.progression.short')} `}<span className="text-ink-muted">{t(`setlog.${progression[p.part]}.source`)}</span>
                     </p>
                   )}
                 </li>

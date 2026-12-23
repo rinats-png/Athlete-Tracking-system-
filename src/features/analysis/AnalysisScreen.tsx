@@ -21,6 +21,7 @@ import { coverageByDimension } from '@/domain/benchmark'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { flagsFor, largestRegression } from '@/domain/flags'
 import { buildInsights } from '@/domain/insights'
+import { adviceMode } from '@/lib/adviceMode'
 import { radarProfile } from '@/lib/scoring'
 import { axisLabel, isPendingAxis } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
@@ -60,7 +61,7 @@ export function AnalysisDeepDive() {
   const balance = useMemo(() => performanceBalance(axes), [axes])
   const coverage = useMemo(() => coverageByDimension(data.results), [data.results])
   const insights = useMemo(
-    () => buildInsights(axes, data.results, data.assessments, data.profile),
+    () => buildInsights(axes, data.results, data.assessments, data.profile, new Date(), adviceMode()),
     [axes, data.results, data.assessments, data.profile],
   )
   // Achsen, für die KYDON keinen Messwert hat, sind keine versäumte Messung.

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { parseActiveWorkout, type ActiveWorkout } from '@/domain/activeWorkout'
+import { deviceAccount } from '@/lib/deviceAccount'
 
 /**
  * Zwischenstand der laufenden Einheit auf diesem Gerät (`domain/activeWorkout.ts`).
@@ -24,7 +25,7 @@ export function readActiveWorkout(): ActiveWorkout | null {
 
 export function writeActiveWorkout(w: ActiveWorkout | null): void {
   try {
-    if (w) localStorage.setItem(KEY, JSON.stringify(w))
+    if (w) localStorage.setItem(KEY, JSON.stringify({ ...w, user: w.user ?? deviceAccount() ?? undefined }))
     else localStorage.removeItem(KEY)
   } catch {
     // Privater Modus oder voller Speicher: die Einheit läuft weiter, übersteht nur kein Neuladen.

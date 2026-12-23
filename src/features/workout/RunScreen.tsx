@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { planMode } from '@/domain/planMode'
+import { lockedUnitPath } from '@/domain/selfMadePlan'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Flag, Pause, Play, X } from 'lucide-react'
@@ -81,7 +83,7 @@ export function RunScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { data: app, logFreeSession, importActivities } = useAppData()
+  const { data: app, logFreeSession, importActivities, trainingBlocks } = useAppData()
   // Aus dem Player gestartet: Vorgaben der geplanten Einheit, Rückweg, Plantext.
   const [params] = useSearchParams()
   const back = safeBack((readActiveWorkout()?.data as RunData | undefined)?.back ?? params.get('back'))
@@ -183,6 +185,8 @@ export function RunScreen() {
   }
   // Ein zweiter Tipp im selben Moment bucht nicht doppelt.
   const booked = useRef(false)
+  /** Wohin das Ergebnis geht: zurück in den Player, wenn er es annimmt; sonst ins Trainingslog. */
+  const home = back && !lockedUnitPath(back, trainingBlocks, planMode(import.meta.env?.VITE_TRAINING_PLAN)) ? back : null
   const save = (rpe: number, extra?: { result: WorkoutResult; note: string }) => {
     if (booked.current || !run.workout || !data) return
     booked.current = true
@@ -196,13 +200,13 @@ export function RunScreen() {
     const distanceM = extra?.result.distanceM != null ? (extra.result.distanceM >= 10 ? extra.result.distanceM : null) : measuredM
     const result = extra ? { ...extra.result, distanceM } : null
     // Aus dem Player: die Einheit trägt dort die Last — hier kein zweiter Tagebucheintrag.
-    if (!back) logFreeSession({ day, title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : distanceM != null ? { distanceM } : undefined, note: extra?.note })
+    if (!home) logFreeSession({ day, title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : distanceM != null ? { distanceM } : undefined, note: extra?.note })
     if (distanceM != null) {
       importActivities([{ id: `kydon-run-${run.workout.startedAt}`, source: 'other', startedAt, day, hour: new Date(run.workout.startedAt).getHours(), sport: 'run', name: run.workout.title, distanceM, movingS: moving, elapsedS: Math.round((now - run.workout.startedAt) / 1000), avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, elevM: null, gear: null, calories: null, cadence: null }])
     }
     run.clear()
-    if (back) {
-      navigate(back, { state: { fromWorkout: { durationMin, rpe, distanceM, rounds: result?.rounds ?? null, reps: result ? totalReps(result) : null, note: extra?.note.trim(), hr } } })
+    if (home) {
+      navigate(home, { state: { fromWorkout: { durationMin, rpe, distanceM, rounds: result?.rounds ?? null, reps: result ? totalReps(result) : null, note: extra?.note.trim(), hr } } })
       return
     }
     const s: SummaryState = { title: run.workout.title, kind: 'run', durationMin, rpe, hr: hr ? { avg: hr.avg, max: hr.max } : null, summary: null, distanceM, rounds: result?.rounds ?? null, reps: result ? totalReps(result) : null, splits: data.run.splits, back: '/plan' }

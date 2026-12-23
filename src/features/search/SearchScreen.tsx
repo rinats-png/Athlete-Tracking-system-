@@ -1,7 +1,7 @@
 import { useDeferredValue, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronRight, Medal, Search } from 'lucide-react'
+import { ChevronRight, Medal, Search, Timer } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Thumb } from '@/components/ui/PhotoCard'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -15,7 +15,8 @@ import { testThumbImage } from '@/data/testImages'
 import { exerciseThumbImage, goalImage, intentImage } from '@/data/visuals'
 import { INTENT_OF_TEMPLATE, libraryPlanUsable, librarySession } from '@/domain/library'
 import { planMode } from '@/domain/planMode'
-import { exerciseDocs, focusFit, groupHits, planDocs, searchAll, sessionDocs, sportDocs, sportFocusRoles, testDocs, type SearchDoc, type SearchKind } from '@/domain/search'
+import { clockDocs, exerciseDocs, focusFit, groupHits, planDocs, searchAll, sessionDocs, sportDocs, sportFocusRoles, testDocs, type SearchDoc, type SearchKind } from '@/domain/search'
+import { selectableClockIds } from '@/features/workout/ClockFormats'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
@@ -79,20 +80,25 @@ export function SearchScreen() {
     )
   }
 
+  // Ohne Plan-Schalter bleiben die Übungen; Einheiten und Pläne sind gesperrt.
   const planOn = planMode(import.meta.env?.VITE_TRAINING_PLAN) !== 'off'
-  const { exercises, index } = useLibrary(planOn)
+  const { exercises, index } = useLibrary()
   const weeks = useAllPlanWeeks(planOn)
 
   const base = useMemo(() => [...testDocs(TEST_CATALOG, DISCIPLINES), ...sportDocs(DISCIPLINES)], [])
   const library = useMemo(() => {
-    if (!planOn || !index || !exercises) return []
+    if (!exercises) return []
+    if (!planOn) return exerciseDocs(exercises)
+    if (!index) return []
     const w = weeks ?? {}
     // Regel 11: dieselbe Sperre wie in der Bibliothek — kein Treffer auf
     // einen Plan oder eine Einheit, die im aktuellen Modus nicht nutzbar ist.
     const plans = index.plans.filter((p) => libraryPlanUsable(p, index.methodRules, planMode(import.meta.env?.VITE_TRAINING_PLAN)))
     return [...sessionDocs(plans, w, exercises, DISCIPLINES), ...planDocs(plans, w, DISCIPLINES), ...exerciseDocs(exercises)]
   }, [planOn, index, exercises, weeks])
-  const groups = useMemo(() => groupHits(searchAll([...library, ...base], searched, chip ? [chip] : [])), [library, base, searched, chip])
+  // Die Uhr ist in jedem Bau offen; verborgene Vorlagen fehlen auch hier.
+  const clocks = useMemo(() => clockDocs(selectableClockIds().map((id) => ({ id, name: t(`workout.clock.preset.${id}`) }))), [t])
+  const groups = useMemo(() => groupHits(searchAll([...library, ...clocks, ...base], searched, chip ? [chip] : [])), [library, clocks, base, searched, chip])
   const active = query.trim() !== '' || chip != null
   const sessionsLoading = planOn && active && (weeks == null || index == null || exercises == null)
 
@@ -180,6 +186,14 @@ export function SearchScreen() {
           d ? `${pick(SPORT_CATEGORIES.find((c) => c.id === d.categoryId)?.name, locale)} · ${t('search.sportSub', { count: d.tests.filter((x) => x.role === 'core').length })}` : '',
         )
       }
+      case 'clock':
+        return linkRow(
+          `/plan/uhr?format=${doc.id}`,
+          `search-clock-${doc.id}`,
+          <span className="thumb inline-flex items-center justify-center bg-accent-quiet text-accent-text"><Timer size={18} aria-hidden /></span>,
+          name(doc),
+          t('workout.clock.title'),
+        )
       case 'plan': {
         const p = index?.plans.find((x) => x.plan_id === doc.id)
         return linkRow(`/plan/programme/${doc.id}`, `search-plan-${doc.id}`, <Thumb src={goalImage(p?.goal)} />, name(doc), p ? t('prog.metaShort', { weeks: p.weeks, days: p.sessions_per_week }) : '')

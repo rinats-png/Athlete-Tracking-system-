@@ -244,7 +244,9 @@
     "attempts_one": "{{count}} mesure",
     "attempts_other": "{{count}} mesures",
     "showAll": "Tout afficher ({{count}})",
-    "showFewer": "Afficher moins"
+    "showFewer": "Afficher moins",
+    "dropped_one": "{{count}} mesure n’a pas de valeur selon la règle actuelle. Elle figure avec le motif sous « Mes valeurs ».",
+    "dropped_other": "{{count}} mesures n’ont pas de valeur selon la règle actuelle. Elles figurent avec le motif sous « Mes valeurs »."
   },
   "fields": {
     "distanceM": "Distance",
@@ -429,7 +431,8 @@
     "dragFactor": "Drag factor (affiché sur l’appareil)",
     "split20S": "Temps à 20 m",
     "split40S": "Temps à 40 m",
-    "flyingRunUp": "Élan"
+    "flyingRunUp": "Élan",
+    "brickTotalSeconds": "Temps total (vélo et course)"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -609,7 +612,18 @@
     "submaximal": "Règle KYDON, non vérifiée scientifiquement : Avec un RPE inférieur à 8, le test n’a peut-être pas été mené au maximum.",
     "estimatedFromManyReps": "1RM estimé à partir de nombreuses répétitions — dispersion plus large",
     "csImplausible": "Ces courses ne donnent pas de valeur plausible : au moins une n’était sans doute pas maximale (Règle KYDON, non vérifiée scientifiquement).",
-    "runOutside": "Une course de moins de 2 ou de plus de 15 minutes ne compte pas ; sans trois courses valides, il n’y a pas d’erreur d’estimation."
+    "runOutside": "Une course de moins de 2 ou de plus de 15 minutes ne compte pas ; sans trois courses valides, il n’y a pas d’erreur d’estimation.",
+    "cssOrder": "Le temps sur 400 m est inférieur au double du temps sur 200 m. L’une des deux distances n’a donc pas été nagée au maximum : pas d’allure seuil.",
+    "storedUnderOldRule": "Calculé selon une règle antérieure : s’affiche ce que donne la règle actuelle. Tes saisies restent inchangées.",
+    "cssSpread": "Le 400 m est très lent par rapport au 200 m. Il n’a donc probablement pas été nagé au maximum : pas d’allure seuil (règle KYDON, non validée scientifiquement).",
+    "missingCondition": "Une condition du test manque, par exemple la charge, la distance, la longueur du bassin ou le temps de vélo. Sans elle, ce résultat n’est comparable à aucun autre. Tu peux l’ajouter sous « Corriger la valeur ».",
+    "brickTotal": "Ici compte le temps total vélo et course. Une fois le temps de vélo déduit, il ne reste pas de temps de course possible : il n’y a donc ni allure ni comparaison. Vérifie les temps.",
+    "unverifiable": "Une donnée obligatoire manque, la valeur ne peut donc pas être vérifiée. Elle reste visible mais n’entre dans aucune comparaison.",
+    "droppedValues": "Supprimé : {{list}}.",
+    "fvOrder": "Avec plus de charge, la hauteur de saut doit baisser, de plus de 0,5 cm au total. Ainsi, il n’y a pas de profil. Vérifie les charges et les hauteurs.",
+    "fvUncertain": "À partir de deux ou trois charges, le profil n’est qu’une estimation grossière : 1 cm sur une hauteur de saut peut déjà changer fortement la valeur. Aucune erreur de mesure n’est connue pour cette procédure. C’est pourquoi KYDON affiche la valeur sans la comparer.",
+    "fvNarrow": "La charge ajoutée est plus petite que celle proposée dans les consignes. Plus les charges sont proches, plus le profil est incertain.",
+    "hrRise": "La fréquence cardiaque après la pause est plus élevée qu’à la fin de l’effort. Les deux valeurs sont-elles inversées ?"
   },
   "charts": {
     "unavailable": "Le graphique n'a pas pu être chargé. Les valeurs sont intégralement disponibles dans la vue tableau.",
@@ -780,7 +794,8 @@
       "field_only": "La comparaison porte uniquement sur des personnes ayant participé à des compétitions, pas sur toutes celles qui s’entraînent. Tu vois donc la comparaison avec les concurrents, mais aucun niveau.",
       "sample_unproven": "Il existe des valeurs de comparaison pour cette mesure, mais le groupe est trop petit ou la source ne prouve pas combien de personnes différentes il comprend. KYDON compare donc ici uniquement avec tes propres valeurs.",
       "data_doubt": "Il existe des valeurs de comparaison pour ce test, mais les données d’origine de la source soulèvent des doutes qui n’ont pas pu être levés. KYDON compare donc ici uniquement avec tes propres valeurs.",
-      "source_band": "La source utilise ses propres bandes. KYDON ne les convertit pas en niveau."
+      "source_band": "La source utilise ses propres bandes. KYDON ne les convertit pas en niveau.",
+      "missing_condition": "Une condition de ce test manque, par exemple la charge ou la longueur du bassin. Il n’y a donc pas d’évaluation."
     },
     "basisPercentile": "d'après le percentile {{percentile}} par rapport à {{group}}",
     "basisBand": "d'après la bande « {{band}} » de la source, par rapport à {{group}}",
@@ -1391,8 +1406,8 @@
       "energy": "Énergie moyenne 7 j",
       "weight": "Poids moyen 7 j",
       "load": "Charge 7 j",
-      "vs28": "Moy. 28 j : {{value}}",
-      "noBase": "pas encore de base sur 28 jours",
+      "vs28": "Moy. des 4 semaines précédentes : {{value}}",
+      "noBase": "pas de comparaison : des données manquent sur les 4 semaines précédentes",
       "completeness": "{{pct}} % des 14 derniers jours saisis"
     },
     "signals": {
@@ -1666,7 +1681,8 @@
     "methodHint": "La méthode de mesure modifie la valeur. Seules les mesures faites de la même manière sont comparées ; sans indication, uniquement avec d’autres mesures sans indication.",
     "methodChanged": "Dernière mesure faite autrement ({{method}}). Cette valeur ne sera pas comparée aux précédentes.",
     "methodUnknown": "Méthode de mesure non indiquée. Comparaison uniquement avec des mesures où elle manque aussi ; une différence peut également venir de la méthode.",
-    "methodPreset": "Méthode de mesure non confirmée : « {{method}} » était alors préremplie. Le résultat est donc considéré comme sans indication ; tu peux la compléter en corrigeant la valeur."
+    "methodPreset": "Méthode de mesure non confirmée : « {{method}} » était alors préremplie. Le résultat est donc considéré comme sans indication ; tu peux la compléter en corrigeant la valeur.",
+    "notComparableShort": "Avec réserve, sans comparaison"
   },
   "push": {
     "title": "Notifications push",
@@ -2303,11 +2319,12 @@
       "title": "À voir en premier"
     },
     "reason": {
-      "declining": "Évolution en baisse sur plusieurs tests",
       "no_assessment": "Pas encore de mesure",
       "overdue": "Mesure en retard",
       "overdueDays": "Mesure en retard depuis {{days}} jours",
-      "thin_data": "Données encore minces"
+      "thin_data": "Données encore minces",
+      "declining_one": "Évolution en baisse : {{test}}",
+      "declining_other": "Évolution en baisse sur {{count}} tests"
     },
     "status": {
       "athletes_one": "{{count}} athlète",

@@ -22,7 +22,8 @@ import { formatDate, formatNumber } from '@/lib/format'
 import { formatChange, formatResultValue } from '@/lib/resultView'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
-import { comparableByProtocol, isOutdatedProtocol } from '@/domain/protocolRevision'
+import { comparableByProtocol } from '@/domain/protocolRevision'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
 
 /** So viele Messwerte passen auf eine Seite, ohne dass sie zwei wird. */
 const MAX_ROWS = 8
@@ -175,7 +176,7 @@ export function OnePagerScreen() {
                     <td role="cell" className="py-1 pr-2 hyphens-auto max-sm:font-semibold max-sm:[overflow-wrap:anywhere]">{pick(test?.name, locale) ?? result.testSlug}</td>
                     <td role="cell" data-label={t('onePager.value')} className="readout py-1 pr-2 sm:whitespace-nowrap">
                       {formatResultValue(result, locale, data.profile.unitSystem)}
-                      {isOutdatedProtocol(result) && <span className="block text-[11px] text-ink-muted">{t('protocol.outdatedShort')}</span>}
+                      <OutdatedMark result={result} />
                     </td>
                     <td role="cell" data-label={t('onePager.rating')} className="py-1 pr-2">
                       {rating.level ? t(`rating.levels.${rating.level}`) : '—'}

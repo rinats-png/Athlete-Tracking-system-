@@ -12,6 +12,9 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { coachToday, type CoachToday as CoachTodayView, type PriorityAthlete } from '@/domain/coachToday'
 import { axisLabel } from '@/data/profileAxes'
+import { getTest } from '@/data/testCatalog'
+import { pick } from '@/i18n/pick'
+import type { AppLocale } from '@/i18n/locales'
 import { testThumbImage } from '@/data/testImages'
 import { formatDate, formatNumber } from '@/lib/format'
 import { checkinsOf, teamCheckins } from '@/domain/checkin'
@@ -129,7 +132,7 @@ export function CoachToday() {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-[15px] font-semibold [overflow-wrap:anywhere]"><PersonName name={p.name || t('coach.unnamed')} /></span>
-                      <span className="block text-[12px] text-ink-secondary">{reasonText(p, t)}</span>
+                      <span className="block text-[12px] text-ink-secondary">{reasonText(p, t, locale)}</span>
                     </span>
                     <ChevronRight size={18} aria-hidden className="shrink-0 text-ink-muted" />
                   </button>
@@ -231,7 +234,12 @@ export function CoachToday() {
   )
 }
 
-function reasonText(p: PriorityAthlete, t: (k: string, o?: Record<string, unknown>) => string): string {
+function reasonText(p: PriorityAthlete, t: (k: string, o?: Record<string, unknown>) => string, locale: AppLocale): string {
+  // Ein fallender Test wird genannt, mehrere werden gezählt.
+  if (p.declining) {
+    const test = getTest(p.declining[0])
+    return t('coachToday.reason.declining', { count: p.declining.length, test: test ? pick(test.name, locale) : p.declining[0] })
+  }
   if (p.reason === 'overdue' && p.daysOverdue != null && p.daysOverdue > 0) return t('coachToday.reason.overdueDays', { days: p.daysOverdue })
   return t(`coachToday.reason.${p.reason}`)
 }

@@ -1,5 +1,5 @@
 import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
-import { acuteChronic, completeness, dayLoad, loadGaps, restDays, localDay, rollingMean, toDay, weightTrend, window as diaryWindow } from '@/domain/diary'
+import { acuteChronic, completeness, dayLoad, loadGaps, restDays, localDay, rollingMean, toDay, fullLoadMean, loadDiary, weightTrend, window as diaryWindow } from '@/domain/diary'
 import { bestE1rmInWorkout } from '@/domain/training'
 import type { StoredDecision, StoredDiaryEntry, StoredResult, StoredWorkout } from '@/lib/store/localStore'
 
@@ -156,12 +156,15 @@ export function cockpitOverview(diary: StoredDiaryEntry[], today = localDay(), b
     base: rollingMean(diary, field, today, BASELINE_DAYS),
   })
   const load7 = diaryWindow(diary, today, RECENT_DAYS).reduce((s, w) => s + (w.entry ? dayLoad(w.entry) : 0), 0)
-  const load28 = diaryWindow(diary, today, BASELINE_DAYS).reduce((s, w) => s + (w.entry ? dayLoad(w.entry) : 0), 0)
+  // Mittel nur aus ganz bekannten Tagen: ein fehlender Tag ist nicht 0.
+  const trusted = loadDiary(diary, busy)
+  // Wie Belastung, Rückblick und Bereitschaft: nur die Wochen vor der laufenden.
+  const mean = fullLoadMean(trusted, shiftDay(today, -RECENT_DAYS), BASELINE_DAYS)
   return {
     sleep: pair('sleepHours'),
     energy: pair('energy'),
     weight: pair('weightKg'),
-    load: { recent: load7, baseWeekly: load28 / 4 },
+    load: { recent: load7, baseWeekly: mean == null ? null : mean * 7 },
     ratio: acuteChronic(diary, today, busy),
     loadGaps: loadGaps(diary, today, busy),
     restDays: restDays(diary, today, busy).length,
@@ -240,7 +243,7 @@ export function metricSeries(
       .filter((p): p is { day: string; value: number } => p.value != null)
   }
   // Davor gegen danach nur unter einem Protokoll (Verfahren, Last, Strecke …).
-  return comparableResults(results, metric.key).map((r) => ({ day: r.performedAt.slice(0, 10), value: r.score as number }))
+  return comparableResults(results, metric.key).map((r) => ({ day: localDay(new Date(r.performedAt)), value: r.score as number }))
 }
 
 /** Die Wirkung einer Entscheidung: Fenster davor gegen Fenster danach. */

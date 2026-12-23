@@ -27,7 +27,8 @@ export function OutlookPanel({ result }: { result: StoredResult }) {
     () => (result.score == null ? null : assessPerformance(data.results, result, { context: ratingContextOf(data.profile), maxAge: coachMaxAge })),
     [data.results, data.profile, result, coachMaxAge],
   )
-  const foci = planEnabled() ? trainingFociOf(result.testSlug) : []
+  const training = planEnabled()
+  const foci = training ? trainingFociOf(result.testSlug) : []
   if (!a) return null
 
   const { basis, missing } = a.reliable
@@ -48,13 +49,11 @@ export function OutlookPanel({ result }: { result: StoredResult }) {
             <ArrowRight size={15} aria-hidden />
           </Link>
         </div>
-        {retest ? (
+        {retest && (
           <p className="mt-1 text-[13px] leading-relaxed">
-            <span className="font-semibold">{t(retest.due ? 'outlook.retest.due' : 'outlook.retest.from', { date: formatDate(`${retest.dueDay}T12:00:00`, locale) })}</span>{' '}
-            {t('outlook.retest.own', { days: retest.intervalDays })}
+            <span className="font-semibold">{t(retest.own ? 'outlook.retest.own' : 'outlook.retest.preset', { count: retest.intervalDays })}</span>{' '}
+            {retest.dueDay ? t(retest.due ? 'outlook.retest.due' : 'outlook.retest.from', { date: formatDate(`${retest.dueDay}T12:00:00`, locale) }) : t('outlook.retest.off')}
           </p>
-        ) : (
-          <p className="mt-1 text-[13px] leading-relaxed">{t('outlook.retest.none')}</p>
         )}
         <p className="mt-1 text-[13px] leading-relaxed">{t('result.retestBody')}</p>
       </section>
@@ -63,10 +62,11 @@ export function OutlookPanel({ result }: { result: StoredResult }) {
           <h2 className="text-[15px] font-semibold">{t('outlook.reliability.title')}</h2>
           <p className="mt-1 text-ink-secondary">{reliability}</p>
         </section>
-        {foci.length > 0 && (
+        {training && (
           <section className="py-3.5" data-testid="outlook-training">
             <h2 className="text-[15px] font-semibold">{t('outlook.training.title')}</h2>
-            <p className="mt-1 text-ink-secondary">{t('outlook.training.hint')}</p>
+            <p className="mt-1 text-ink-secondary">{t(foci.length ? 'outlook.training.hint' : 'outlook.training.none')}</p>
+            {foci.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-2">
               {foci.map((f) => (
                 <Button key={f} asChild variant="outline" size="sm">
@@ -74,6 +74,7 @@ export function OutlookPanel({ result }: { result: StoredResult }) {
                 </Button>
               ))}
             </div>
+            )}
           </section>
         )}
       </Panel>

@@ -56,6 +56,8 @@ export function clockPrefill(input: ClockSpec, state: ClockState | null, log: Cl
   if (spec.kind === 'emom' && Object.keys(confirmed).length > 0) {
     for (let r = 1; r <= elapsedRounds(spec, state); r++) if (confirmed[r] == null) out.open.push(r)
   }
-  if (spec.metres && rounds > 0) out.distanceM = rounds * spec.metres
+  // Lauf und Station: ein fertiger Lauf zählt, auch wenn seine Station offen blieb.
+  const runs = spec.legs ? Math.ceil(Math.min(spec.rounds * 2, log.taps ?? 0) / 2) : rounds
+  if (spec.metres && runs > 0) out.distanceM = runs * spec.metres
   return out
 }

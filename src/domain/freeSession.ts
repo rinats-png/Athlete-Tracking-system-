@@ -24,6 +24,8 @@ export interface FreePick {
   restS?: number | null
   /** Wechselt sich Satz um Satz mit der Übung davor ab (Supersatz, Kontrast). */
   pair?: boolean
+  /** Gehört zum Aufwärmen: zählt nicht als Arbeitssatz. */
+  warmup?: boolean
 }
 
 export const MAX_FREE_EXERCISES = 12

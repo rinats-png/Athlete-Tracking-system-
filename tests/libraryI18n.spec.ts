@@ -6,7 +6,7 @@ import { auditPlan, resolveByName } from '../src/domain/library'
 import { parseConditioning } from '../src/domain/sessionStart'
 
 /**
- * Übersetzung der Trainingsbibliothek (128 Übungen, 16 Pläne, 37 Regeln):
+ * Übersetzung der Trainingsbibliothek (132 Übungen, 16 Pläne, 37 Regeln):
  * jeder sichtbare Text hat in jeder der acht Sprachen eine Übersetzung,
  * Zahlen und Kennungen bleiben gleich, und was die Fachlogik aus den Texten
  * liest (Varianten-Namen, Mengen, Pausen, Prozent des 1RM), liest sie in
@@ -36,8 +36,8 @@ const table = (lang: string, area: string): LibraryTable => {
 }
 
 test.describe('Bibliothek in acht Sprachen: Tabellen', () => {
-  test('Umfang: 128 Übungen, 16 Pläne, 37 Regeln — und kein Schlüssel doppelt vergeben', () => {
-    expect(exercises).toHaveLength(128)
+  test('Umfang: 132 Übungen, 16 Pläne, 37 Regeln — und kein Schlüssel doppelt vergeben', () => {
+    expect(exercises).toHaveLength(132)
     expect(planIds).toHaveLength(16)
     expect(index.methodRules).toHaveLength(37)
     const all = new Map<string, string>()
@@ -139,6 +139,7 @@ test.describe('Bibliothek in acht Sprachen: Bildschirm', () => {
   })
 
   test('Plandetail auf Englisch: Titel, Einheiten, Regeln englisch', async ({ page }) => {
+    test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'Bibliothekspläne sind ungeprüft und nur in der Vorschau offen (Regel 11)')
     await openEnglish(page)
     const plan = index.plans.find((p) => p.plan_id === 'PLN_RUN5K_BASE_8W')!
     const w1 = weeksOf(plan.plan_id)[0]

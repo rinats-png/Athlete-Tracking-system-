@@ -73,7 +73,7 @@ function FuelNeedPanel({ day, weightKg, totals }: { day: string; weightKg: numbe
   const locale = useLocale()
   const { data, diary } = useAppData()
   const adult = isKnownAdult(data.profile.birthDate, localDay())
-  const need = useMemo(() => dailyFuelNeed(diary, day, weightKg, !adult), [diary, day, weightKg, adult])
+  const need = useMemo(() => dailyFuelNeed(diary, day, weightKg, !adult, localDay()), [diary, day, weightKg, adult])
 
   return (
     <Panel className="mb-4" data-testid="fuel-need">
@@ -513,7 +513,7 @@ function FuelPlanPanel({ day, weightKg }: { day: string; weightKg: number | null
             ) : (
               <p className="text-[12px] text-ink-secondary">{t('fueling.plan.noRapid')}</p>
             )}
-            {after.proteinPerMealG != null && (
+            {adult && after.proteinPerMealG != null && (
               <p className="readout">
                 ≈ {after.proteinPerMealG} g
                 <span className="block font-body text-[12px] text-ink-muted">{t('fueling.plan.proteinMeal')}</span>

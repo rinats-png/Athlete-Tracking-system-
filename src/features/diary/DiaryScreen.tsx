@@ -40,6 +40,7 @@ import { cn } from '@/lib/utils'
 import { DiaryStrip } from './DiaryStrip'
 import { ReadinessContextPanel } from '@/features/readiness/ReadinessContextPanel'
 import { sessionFueling } from '@/domain/fueling'
+import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 
 const SESSION_KINDS: StoredDiarySession['kind'][] = ['strength', 'endurance', 'sport', 'mobility', 'other']
 
@@ -285,6 +286,8 @@ export function DiaryScreen() {
               </span>
             )}
           </div>
+
+          <BuiltInMethodNotes ids={['session_load']} testId="diary-method" className="mt-2" />
 
           {(entry?.sessions.length ?? 0) > 0 && (
             <ul className="mt-2 flex flex-wrap gap-2" aria-label={t('diary.sessions.title')}>
