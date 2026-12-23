@@ -17,7 +17,7 @@ import { disciplineById } from '@/data/sportProfiles'
 import { athleteAtMeasurementAge } from '@/domain/measurementAge'
 import { ageAt, ratingContextOf, referenceStampOf } from '@/domain/referenceSelection'
 import { clearSkipped } from '@/domain/testDay'
-import { diaryKindOf, diaryKindOfSession, planNote, type ActiveWorkout } from '@/domain/activeWorkout'
+import { claimedWorkout, diaryKindOf, diaryKindOfSession, planNote, type ActiveWorkout } from '@/domain/activeWorkout'
 import {
   bodyWeightAt,
   clearData,
@@ -74,8 +74,9 @@ import { crossIssues, hasErrors, valueIssues } from '@/domain/validation'
 import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
 import { isRepeatSave } from '@/domain/kiosk'
 import { isEmptyEntry } from '@/domain/diary'
-import { changeHealth, withoutHeld } from '@/domain/healthConsent'
+import { changeHealth, withdrawalsOf, withoutHeld } from '@/domain/healthConsent'
 import { keepMemory } from '@/lib/supabase/healthMemory'
+import { noteMissingDropped } from '@/lib/supabase/healthMissing'
 import { noteHealthChange } from '@/lib/supabase/retractionQueue'
 import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
@@ -83,14 +84,15 @@ import type { KioskResult } from '@/domain/kiosk'
 import { continueBlock, isRecordedCompletion, planDayFor, putBlock } from '@/domain/trainingBlock'
 import { markDeletions } from '@/domain/syncRecords'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restore'
-import { adoptOwnership, claimStore, forgetSharedState, markAthleteDeleted, onSyncStateChange, ownerPrint, readSyncOwner, releaseStore, storeIsForeign, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
+import { QUARANTINE_KEY, adoptOwnership, claimStore, forgetQuarantine, forgetSharedState, handOverKey, leaveDeletions, markAthleteDeleted, onSyncStateChange, ownerPrint, readSyncOwner, releaseStore, storeIsForeign, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
 import { storedUser } from '@/lib/supabase/session'
 import { dropUnsent, forgetUnsent, setAside } from './unsent'
 import { handOverActiveWorkout, readActiveWorkout, workoutPerson, writeActiveWorkout } from '@/lib/activeWorkout'
 import { loadKeep, useForeignStore, withoutPrivate, type Foreign, type Refused } from './foreignStore'
-import { NOBODY, aimedStore, departed, shownStore, splitGone, withPerson, type Gone } from '@/domain/goneAthletes'
+import { NOBODY, aimedStore, begunFor, decided, departed, handedBack, heirOf, shownStore, splitGone, withPerson, type Gone } from '@/domain/goneAthletes'
+import { recallGone, rememberGone } from './goneMemory'
 import type { SyncTarget } from '@/lib/supabase/sync'
-import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
+import { markEntriesGone, mergeHealth, type IncomingHealth } from '@/lib/health/sync'
 import { FOCUS_HARD_LIMIT } from '@/domain/trainingFocus'
 import { withTracking } from './trackedActions'
 import type {
@@ -168,7 +170,8 @@ export interface AppDataValue {
    * unter dem laufenden Ablauf weg.
    */
   addAthlete: (name: string, options?: { activate?: boolean }) => string
-  addAthletes: (names: string[], disciplineId?: string | null) => number
+  /** Mehrere auf einmal; gibt die Zahl der neuen zurück. `null`: hier liegt der Bestand eines anderen Kontos, es wurde nichts übernommen. */
+  addAthletes: (names: string[], disciplineId?: string | null) => number | null
   renameAthlete: (id: string, name: string) => void
   /**
    * Beobachtungswerte des aktiven Athleten. Sie tragen KEINEN Score und
@@ -205,7 +208,7 @@ export interface AppDataValue {
    * dieselbe Tagebuch-Einheit.
    */
   workouts: StoredWorkout[]
-  saveWorkout: (workout: StoredWorkout, opts?: { rpeNotRecorded?: boolean; origin?: WorkoutOrigin; athleteId?: string }) => void
+  saveWorkout: (workout: StoredWorkout, opts?: { rpeNotRecorded?: boolean; origin?: WorkoutOrigin; athleteId?: string }) => Promise<Refused>
   /** Trainingsblöcke des aktiven Athleten (Training Engine). */
   trainingBlocks: StoredTrainingBlock[]
   /** Eigene Planvorlagen mit Versionen (Trainingsbereich Etappe 12). */
@@ -222,10 +225,10 @@ export interface AppDataValue {
   completePlannedSession: (input: { blockId: string; sessionId: string; day: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; hr?: { avg: number; max: number } | null; feedback?: number | null; pain?: boolean; planDay?: string | null; sets?: SetLogEntry[]; swaps?: StoredPlanCompletion['swaps']; title?: string; substitutions?: { from: string; fromName: string; to: string; toName: string }[]; result?: { rounds?: number | null; reps?: number | null; distanceM?: number | null } | null; note?: string }) => boolean
   /** Freies Training (ohne Termin im Plan): Einheit ins Tagebuch, Sätze ins Trainingslog. Hakt keinen Termin ab. */
   logFreeSession: (input: { day: string; title: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; sets?: SetLogEntry[]; result?: { rounds?: number; reps?: number; distanceM?: number }; note?: string }) => boolean
-  /** Aktivitäten aus einem Import übernehmen; gleiche Kennung bleibt, dieselbe Einheit mit anders gelesenen Zahlen wird ersetzt. Gibt die Zahl neuer zurück. */
-  importActivities: (list: StoredActivity[]) => number
-  /** Einheiten aus Strong/Hevy übernehmen; schon vorhandene (gleiche Kennung) bleiben unberührt. Gibt die Zahl der neuen zurück. */
-  importWorkouts: (list: Omit<StoredWorkout, 'createdAt' | 'updatedAt'>[]) => number
+  /** Aktivitäten aus einem Import übernehmen; gleiche Kennung bleibt, dieselbe Einheit mit anders gelesenen Zahlen wird ersetzt. Gibt die Zahl neuer zurück, `null` wie bei `addAthletes`. */
+  importActivities: (list: StoredActivity[]) => number | null
+  /** Einheiten aus Strong/Hevy übernehmen; schon vorhandene (gleiche Kennung) bleiben unberührt. Gibt die Zahl der neuen zurück, `null` wie bei `addAthletes`. */
+  importWorkouts: (list: Omit<StoredWorkout, 'createdAt' | 'updatedAt'>[]) => number | null
   /** Alle importierten Aktivitäten des aktiven Athleten löschen. */
   clearActivities: () => void
   activities: StoredActivity[]
@@ -292,6 +295,8 @@ export interface AppDataValue {
   deletePeakWeek: (id: string) => void
   /** Verschluesselte Datensaetze vom Server einarbeiten (S5). Gibt zurueck, wie viele wirkten. */
   mergeHealthRecords: (athleteId: string, incoming: IncomingHealth[]) => number
+  /** Was hier fehlt und im Konto noch liegt, endgültig löschen (`supabase/healthMissing.ts`). */
+  dropMissingEntries: (entryIds: string[]) => void
   /** Einwilligung eines Athleten setzen. */
   setConsent: (id: string, consent: StoredAthlete['consent']) => void
   /** Archiviert statt gelöscht — Messwerte gehen nie verloren. */
@@ -519,7 +524,9 @@ export function writeMode(mode: AppMode | null) {
   }
 }
 
-export function AppDataProvider({ mode, children }: { mode: AppMode; children: React.ReactNode }) {
+/** `areaPerWindow`: Trainer- und Athletenbereich wählt jedes Fenster für sich («Beides»), sonst gilt die Rolle auf dem ganzen Gerät. */
+export function AppDataProvider({ mode, areaPerWindow = () => false, children }: { mode: AppMode; areaPerWindow?: () => boolean; children: React.ReactNode }) {
+  const ownArea = useRef(areaPerWindow)
   /**
    * Beim ersten Betreten des Demomodus einmalig befüllen — synchron beim
    * ersten Rendern, nicht nachgeladen. Ein nachgereichter Bestand liesse erst
@@ -554,20 +561,40 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   const [start] = useState(stored)
   const { foreign, foreignNow, refused, refusedGone, setRefusedGone, refuse, refusing } = useForeignStore(mode, storeRef)
   /** Wer verschwunden ist, während dieser Reiter offen war (`domain/goneAthletes.ts`). */
-  const [gone, setGoneState] = useState<Gone>(NOBODY)
+  const [gone, setGoneState] = useState<Gone>(() => (mode === 'demo' ? NOBODY : recallGone(stored)))
   const goneRef = useRef(gone)
   const setGone = useCallback((next: Gone) => {
     if (next === goneRef.current) return
     // Vorab laden: gebraucht wird es vielleicht erst ohne Netz.
     if (next.people.length > 0) void loadKeep().catch(() => undefined)
+    if (mode !== 'demo') rememberGone(goneRef.current, next)
     goneRef.current = next
     setGoneState(next)
+  }, [mode])
+  useEffect(() => {
+    if (goneRef.current.people.length > 0) void loadKeep().catch(() => undefined)
+  }, [])
+  /** Der leere Platzhalter ist jemandem gewichen: die laufende Einheit ist ihre, oder es ist noch offen, wem sie gehört. */
+  const followPlaceholder = useCallback(() => {
+    const { yielded } = goneRef.current
+    const run = yielded ? readActiveWorkout() : null
+    const next = run && claimedWorkout(run, yielded!.from, yielded!.to)
+    if (next !== run) writeActiveWorkout(next)
   }, [])
   /** Jemand hat entschieden, für wen es weitergeht. Was noch offen ist, bleibt zuordenbar. */
   const settle = useCallback(() => {
     setRefusedGone(null)
     if (goneRef.current.people.length > 0) setGone({ ...goneRef.current, shown: null, unsure: null, last: [] })
   }, [setGone, setRefusedGone])
+  /** Dasselbe auf «Weiter»: wer gewählt ist, hat dann jemand nachgesehen. */
+  const goOn = useCallback(() => {
+    const chosen = storeRef.current.activeAthleteId
+    setGone(decided(goneRef.current, chosen))
+    const run = readActiveWorkout()
+    const open = run?.undecided ? run : run?.parent?.undecided ? run.parent : null
+    if (run && open?.athleteId) writeActiveWorkout(claimedWorkout(run, open.athleteId, chosen))
+    settle()
+  }, [setGone, settle])
   /** Ein neuer Bildschirm: was dort steht, ist für die Person begonnen, die er zeigt. */
   const screenOpened = useCallback(() => {
     if (goneRef.current.shown == null) settle()
@@ -590,9 +617,14 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   /**
    * Den von einem anderen Tab geschriebenen Stand übernehmen (R11.6). Der
    * aktive Athlet bleibt der dieses Tabs: eine Messung darf nicht bei der
-   * Person landen, die gerade im anderen Tab ausgewählt ist.
+   * Person landen, die gerade im anderen Tab ausgewählt ist. Mit der Rolle
+   * «Beides» bleibt es auch der Bereich: sonst stellte der Wechsel dort dieses
+   * Fenster auf das eigene Profil um, mitten in einer Eingabe für jemand anderen.
    */
   const adoptExternal = useCallback((raw: string | null) => {
+    // In einem Fenster des früheren Kontos bleibt stehen, was dort steht: es ist
+    // verdeckt und schreibt nichts, und eine begonnene Eingabe behält ihre Person.
+    if (foreignNow() === 'window') return
     lastRawRef.current = raw
     if (raw == null) {
       // Ein anderer Tab hat alles gelöscht (Zurücksetzen, Gerät leeren):
@@ -616,11 +648,13 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     // Tab nicht gelesen hat: lieber der eigene, bekannte Stand.
     if (outcome.absent || outcome.unavailable) return
     const activeId = goneRef.current.shown ?? storeRef.current.activeAthleteId
-    const data = outcome.data.athletes.some((a) => a.id === activeId) ? { ...outcome.data, activeAthleteId: activeId } : outcome.data
+    const theirs = ownArea.current() ? { ...outcome.data, role: storeRef.current.role } : outcome.data
+    const data = theirs.athletes.some((a) => a.id === activeId) ? { ...theirs, activeAthleteId: activeId } : theirs
     setGone(departed(goneRef.current, storeRef.current, data))
+    followPlaceholder()
     storeRef.current = data
     setStore(data)
-  }, [setGone])
+  }, [setGone, foreignNow, followPlaceholder])
 
   /**
    * Der Stand, auf dem ein Schreibvorgang aufbaut. Das `storage`-Ereignis
@@ -632,11 +666,30 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     return storeRef.current
   }, [adoptExternal])
 
-  /** Der Stand, auf dem eine Eingabe rechnet: auch mit denen, die es im Bestand nicht mehr gibt. */
-  const aimed = useCallback(() => {
+  /** Der Stand, auf dem eine Handlung rechnet: auch mit denen, die es im Bestand nicht mehr gibt. */
+  const everyone = useCallback(() => {
     const now = latest()
     return aimedStore(now, goneRef.current)
   }, [latest])
+  /** Wen dieser Reiter gerade zeigt, und wen er zeigte, als eine Handlung ihre Aktionen bekam. */
+  const drawnFor = useRef('')
+  const begunBy = shownStore(open, gone).activeAthleteId
+  /**
+   * Dasselbe für eine Eingabe in die gewählte Person. Wird eine Handlung erst
+   * fertig, nachdem der Reiter schon jemand anderen zeigt, rechnet sie weiter
+   * für die Person, für die sie begonnen hat. Hier, an der einen Stelle vor dem
+   * Schreiben, und nicht an jedem Weg, auf dem die Person wechseln kann.
+   */
+  const aimed = useCallback(() => {
+    const now = everyone()
+    // Was für den leeren Platzhalter begann, gehört der Person, der er gewichen ist.
+    const who = heirOf(goneRef.current, begunBy)
+    if (begunBy === drawnFor.current || who === now.activeAthleteId) return now
+    if (now.athletes.some((a) => a.id === who)) return begunFor(now, who)
+    // Hier gelöscht, während es noch lief: es wird eine Sicherung, kein Eintrag bei jemand anderem.
+    setGone(withPerson(goneRef.current, who))
+    return begunFor(everyone(), who)
+  }, [everyone, begunBy, setGone])
   /** Für wen eine laufende Einheit gespeichert wird: für den, mit dem sie begonnen hat. */
   const traineeOf = useCallback((id: string | undefined): string => {
     if (!id) return aimed().activeAthleteId
@@ -721,6 +774,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     if (mode === 'demo' || isUntouched(stored)) return
     claimStore()
     const follow = () => {
+      if (foreignNow() === 'window') return
       // Hat sie den neueren Stand (Quote voll), liess sich hier nicht alles
       // lesen oder ist der Bestand gerade gelöscht worden, darf dieser hier sie
       // nicht ersetzen.
@@ -730,7 +784,16 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     }
     follow()
     return onSyncStateChange(follow)
-  }, [mode, stored, rejected, latest])
+  }, [mode, stored, rejected, latest, foreignNow])
+  // Was widerrufen ist, geht auch aus den Kopien auf dem Gerät: beim Start und nach jedem weiteren Widerruf.
+  const withdrawn = useMemo(() => stored.athletes.flatMap((a) => withdrawalsOf(a.health).map((w) => `${a.id}/${w}`)).join(), [stored])
+  useEffect(() => {
+    if (mode !== 'demo' && withdrawn) void import('./withdrawnCopies').then((m) => m.clearWithdrawn(storeRef.current))
+  }, [mode, withdrawn])
+  // Das frühere Konto ist wieder da: jetzt gilt, was inzwischen geschrieben wurde.
+  useEffect(() => {
+    if (foreign !== 'window') latest()
+  }, [foreign, latest])
 
   useEffect(() => {
     if (seeding) {
@@ -764,7 +827,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   /** Zählt Schreibvorgänge, damit ein spät fertiger Rückfall keine veraltete Marke setzt. */
   const writeGen = useRef(0)
   const commitStore = useCallback(
-    (next: StoredData, options?: { plain: true; bare?: boolean }): boolean => {
+    (wanted: StoredData, options?: { plain: true; bare?: boolean }): boolean => {
+      let next = handedBack(wanted)
       // Die eine Stelle, an der jeder Schreibweg vorbeikommt: in den Bestand
       // eines anderen Kontos schreibt niemand (`foreignStore.ts`). Der Abgleich
       // prüft selbst, für wen er läuft, und hat nichts zu sichern.
@@ -775,6 +839,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const { shown } = goneRef.current
         if (shown != null && next.athletes.some((a) => a.id === shown)) next = { ...next, activeAthleteId: shown }
         setGone(departed(goneRef.current, now, next, options.bare))
+        followPlaceholder()
       } else {
         // Und in den Bestand kommt niemand über eine Eingabe zurück, der dort
         // gelöscht ist; sie landet aber auch bei niemand anderem.
@@ -830,7 +895,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       if (mode !== 'demo') scheduleBackup(next)
       return true
     },
-    [mode, persist, foreignNow, refuse, setGone],
+    [mode, persist, foreignNow, refuse, setGone, followPlaceholder],
   )
 
   /** Sicht auf den aktiven Athleten eines beliebigen Stands. */
@@ -862,6 +927,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   const shownHealth = useMemo(() => ownHealth && withoutHeld(ownHealth), [ownHealth])
   // Beim Zeichnen, nicht danach: ein Bildschirm kann sofort beim Öffnen eine Einheit beginnen.
   workoutPerson(active.id)
+  drawnFor.current = begunBy
 
   const data: AthleteData = useMemo(
     () => ({
@@ -1026,13 +1092,13 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       mode,
       data,
       role: store.role,
-      setRole: (role) => commitStore({ ...aimed(), role }),
+      setRole: (role) => commitStore({ ...everyone(), role }),
       athletes: athletesView,
       activeAthleteId: active.id,
       switchAthlete: (id) => {
         if (stored.athletes.some((a) => a.id === id)) {
           settle()
-          commitStore({ ...aimed(), activeAthleteId: id })
+          commitStore({ ...everyone(), activeAthleteId: id })
         }
       },
       switchArea: (area) => {
@@ -1061,7 +1127,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         // Der jeweils letzte geschriebene Stand, nicht der zuletzt
         // gerenderte: zwei Athleten kurz hintereinander angelegt, und der
         // erste wäre sonst wieder weg.
-        const source = aimed()
+        const source = everyone()
         const athlete = coachedAthlete(name)
         if (activate) settle()
         // Ein neu angelegter Athlet wird sofort der aktive: alles andere wäre
@@ -1076,14 +1142,14 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       // Mehrfachaufnahme: EIN Schreibvorgang, der aktive Athlet bleibt.
       addAthletes: (names, disciplineId) => {
         if (names.length === 0) return 0
-        const source = aimed()
+        const source = everyone()
         commitStore({ ...source, athletes: [...source.athletes, ...names.map((name) => coachedAthlete(name, disciplineId))] })
-        return names.length
+        return foreignNow() == null ? names.length : null
       },
       renameAthlete: (id, name) =>
         commitStore({
-          ...aimed(),
-          athletes: aimed().athletes.map((a) =>
+          ...everyone(),
+          athletes: everyone().athletes.map((a) =>
             a.id === id ? { ...a, name: name.slice(0, 120) } : a,
           ),
         }),
@@ -1174,7 +1240,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             a.id === who ? { ...a, activities: [...a.activities.filter((x) => !again.has(x.id)), ...fresh].sort((x, y) => x.startedAt.localeCompare(y.startedAt)) } : a,
           ),
         })
-        return fresh.length
+        return accepts(who) ? fresh.length : null
       },
       importWorkouts: (list) => {
         const current = aimed()
@@ -1185,13 +1251,14 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const fresh: StoredWorkout[] = list.filter((w) => !have.has(w.id)).map((w) => ({ ...w, diarySessionId: null, createdAt: now, updatedAt: now }))
         if (fresh.length === 0) return 0
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, workouts: [...a.workouts, ...fresh] } : a)) })
-        return fresh.length
+        return accepts(current.activeAthleteId) ? fresh.length : null
       },
       clearActivities: () => {
         const current = aimed()
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, activities: [] } : a)) })
       },
       saveWorkout: (workout, opts) => {
+        const earlier = refusing.current
         const who = traineeOf(opts?.athleteId ?? opts?.origin?.athleteId)
         const current = aimed()
         const now = new Date().toISOString()
@@ -1228,6 +1295,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             return { ...a, diary, trainingBlocks, workouts: saved.exercises.some((ex) => ex.sets.some((x) => x.motion)) ? compactWorkoutsMotion([...others, saved]) : [...others, saved] }
           }),
         })
+        return refusing.current === earlier ? Promise.resolve(null) : refusing.current
       },
       trainingBlocks: store.athletes.find((a) => a.id === store.activeAthleteId)?.trainingBlocks ?? [],
       planTemplates: store.athletes.find((a) => a.id === store.activeAthleteId)?.planTemplates ?? [],
@@ -1430,6 +1498,13 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           ),
         })
       },
+      dropMissingEntries: (entryIds) => {
+        const current = aimed()
+        const before = current.athletes.find((a) => a.id === current.activeAthleteId)
+        if (!before) return
+        commitStore({ ...current, athletes: current.athletes.map((a) => (a === before ? markEntriesGone(a, entryIds, new Date().toISOString()) : a)) })
+        if (mode !== 'demo' && accepts(before.id)) noteMissingDropped(before.id, entryIds)
+      },
       mergeHealthRecords: (athleteId, incoming) => {
         const current = latest()
         let total = 0
@@ -1487,14 +1562,14 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       setConsent: (id, consent) =>
         commitStore({
-          ...aimed(),
-          athletes: aimed().athletes.map((a) => (a.id === id ? { ...a, consent } : a)),
+          ...everyone(),
+          athletes: everyone().athletes.map((a) => (a.id === id ? { ...a, consent } : a)),
         }),
       archiveAthlete: (id, archived) => {
         const remaining = store.athletes.filter((a) => a.id !== id && !a.archived)
         commitStore({
-          ...aimed(),
-          athletes: aimed().athletes.map((a) => (a.id === id ? { ...a, archived } : a)),
+          ...everyone(),
+          athletes: everyone().athletes.map((a) => (a.id === id ? { ...a, archived } : a)),
           // Wer den aktiven Athleten archiviert, soll nicht auf einem
           // ausgeblendeten Bestand stehen bleiben.
           activeAthleteId:
@@ -1775,10 +1850,11 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         commitStore({ ...current, testDays: current.testDays.filter((d) => d.id !== id) })
       },
       // Vor einem fremden Bestand nur, was dort zu sehen ist; gefragt wird im Augenblick des Ausgebens.
-      exportAthleteJson: (athleteId) => exportAthlete(foreignNow() ? withoutPrivate(aimed()) : aimed(), athleteId),
+      exportAthleteJson: (athleteId) => exportAthlete(foreignNow() ? withoutPrivate(everyone()) : everyone(), athleteId),
       importAthleteJson: (json) => {
         const outcome = importAthlete(json, latest())
-        if (outcome.quarantine.length > 0) void import('./quarantine').then((m) => m.keepInQuarantine(outcome.quarantine))
+        // Vor einem fremden Bestand nichts dazulegen: die Datei gehört nicht zu ihm.
+        if (outcome.quarantine.length > 0 && !foreignNow()) void import('./quarantine').then((m) => m.keepInQuarantine(outcome.quarantine))
         if (outcome.ok && outcome.data) {
           setGone(NOBODY)
           commitStore(outcome.data)
@@ -1800,6 +1876,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           label: data.assessments.find((a) => a.id === id)?.title ?? '',
         }),
       resetAll: () => {
+        const before = storeRef.current.athletes
         const fresh = emptyData()
         setGone(NOBODY)
         storeRef.current = fresh
@@ -1810,10 +1887,11 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         // War es der Bestand eines anderen Kontos, ist das Gerät jetzt frei.
         const owner = readSyncOwner()
         if (owner && storeIsForeign()) {
-          releaseStore()
+          releaseStore(before)
           handOverActiveWorkout(owner, storedUser()?.id ?? null)
-        }
+        } else if (owner) leaveDeletions(owner, before)
         clearData()
+        forgetQuarantine()
         lastRawRef.current = null
         void clearBackup()
         forgetUnsent()
@@ -1824,7 +1902,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       refused,
       gone,
       refusedGone,
-      settle,
+      settle: goOn,
       screenOpened,
       beginOwnStore: async () => {
         // Was noch unterwegs ist, zuerst: eine abgewiesene Eingabe, die Wiederherstellung beim Start.
@@ -1845,9 +1923,11 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         setGone(NOBODY)
         storeRef.current = fresh
         forgetSharedState()
-        releaseStore()
+        releaseStore(before.athletes)
         handOverActiveWorkout(owner, storedUser()?.id ?? null)
         clearData()
+        // Erst jetzt: sie kann gross sein und braucht den frei gewordenen Platz.
+        handOverKey(QUARANTINE_KEY, owner, storedUser()?.id ?? null)
         lastRawRef.current = null
         // Die Zweitschrift des fremden Bestands käme beim nächsten Start zurück; die Sicherungen bleiben.
         dropPendingBackup()
@@ -1882,15 +1962,15 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       athleteNotes: active.notes,
       saveAthleteNotes: (notes) =>
         commitStore({
-          ...aimed(),
-          athletes: aimed().athletes.map((a) =>
+          ...everyone(),
+          athletes: everyone().athletes.map((a) =>
             a.id === active.id ? { ...a, notes: notes.slice(0, 4000) } : a,
           ),
         }),
       audit: active.audit,
       exportJson: () => exportData(foreignNow() ? withoutPrivate(stored) : stored, undefined, ownerPrint()),
       backupDue: backupReminder(stored),
-      markExported: () => commitStore({ ...aimed(), lastExportAt: new Date().toISOString() }),
+      markExported: () => commitStore({ ...everyone(), lastExportAt: new Date().toISOString() }),
       recoveredAt,
       restoreBackup: async (backup, plan, selected) => {
         const at = new Date().toISOString()
@@ -1929,7 +2009,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       storageBlocked,
     }),
-    [mode, data, stored, open, store, gone, refusedGone, settle, screenOpened, setGone, aimed, accepts, traineeOf, athletesView, active.id, active.focuses, shownHealth, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt, foreign, refused, foreignNow, refuse, refusing, latest],
+    [mode, data, stored, open, store, gone, refusedGone, settle, goOn, screenOpened, setGone, everyone, aimed, accepts, traineeOf, athletesView, active.id, active.focuses, shownHealth, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt, foreign, refused, foreignNow, refuse, refusing, latest],
   )
 
   // Die Zählung hängt an den Aktionen, nicht an den Bildschirmen — siehe

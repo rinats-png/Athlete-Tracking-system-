@@ -2898,10 +2898,17 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   // weder dessen übrige Historie noch die der anderen Kunden kosten.
   const rawAthletes: unknown[] = Array.isArray(source.athletes) ? source.athletes : []
   const athletes: ValidatedAthlete[] = []
+  /** Personen, deren Kennung nicht zu lesen war und die eine neue bekommen. */
+  const renamed: string[] = []
 
   for (const [index, raw] of rawAthletes.entries()) {
     const entry: Record<string, unknown> = isPlainObject(raw) ? raw : {}
-    const id = typeof entry.id === 'string' && entry.id ? entry.id : `athlete-${index + 1}`
+    const readable = typeof entry.id === 'string' && entry.id !== ''
+    const id = readable ? (entry.id as string) : `athlete-${index + 1}`
+    if (!readable) {
+      renamed.push(id)
+      reject(report, 'athlete', id, 'id_unreadable', { id: entry.id ?? null })
+    }
     const fields: Record<string, unknown> = { id }
     for (const [key, field] of Object.entries(athleteSchema.shape) as [string, z.ZodTypeAny][]) {
       if (key === 'id' || !(key in entry)) continue
@@ -2927,10 +2934,14 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   // Athlet als eine App, die auf einer weissen Seite stehen bleibt.
   if (athletes.length === 0) athletes.push(emptyAthlete())
 
+  // Passt die gewählte Kennung zu niemandem und war genau eine unlesbar, dann war es
+  // diese Person. Sonst stünde still die erste der Liste da.
   const activeId =
     typeof source.activeAthleteId === 'string' && athletes.some((a) => a.id === source.activeAthleteId)
       ? source.activeAthleteId
-      : athletes[0].id
+      : renamed.length === 1
+        ? renamed[0]
+        : athletes[0].id
 
   // Die übrigen Felder des Bestands (Testtage, Branding, Rolle, Exportdatum)
   // auf dieselbe Weise; fällt eines ganz aus, gilt seine Vorgabe.

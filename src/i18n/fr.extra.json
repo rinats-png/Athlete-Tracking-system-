@@ -1258,12 +1258,14 @@
       "local": "Ces données restent sur ton appareil. Elles ne rejoignent la copie de sécurité que chiffrées de bout en bout avec ta phrase — sans la phrase, rien ne quitte cet appareil. Ton export les contient intégralement.",
       "open": {
         "state": "On ne sait pas s’il est encore valable",
-        "question": "L’application ne sait pas si ce consentement est encore valable : il y a eu un retrait sur un autre appareil, une nouvelle phrase ou des données venant d’un fichier. Tant que tu ne l’as pas dit, rien n’est affiché, transmis ni partagé.",
+        "question": "L’application ne sait pas si ce consentement est encore valable : il y a eu un retrait sur un autre appareil, une nouvelle phrase, des données venant d’un fichier, ou ses entrées manquent sur cet appareil. Tant que tu ne l’as pas dit, rien n’est affiché, transmis ni partagé.",
         "count": "{{category}}, entrées concernées sur cet appareil : {{count}}. « Non » les supprime définitivement.",
         "none": "Il n’y a pas d’entrées correspondantes sur cet appareil.",
         "keep": "Oui, il est valable",
         "drop": "Non, supprimer",
-        "no": "Non"
+        "no": "Non",
+        "missing_one": "Ton compte contient encore {{count}} entrée correspondante qui manque ici. « Non » la supprime définitivement.",
+        "missing_other": "Ton compte contient encore {{count}} entrées correspondantes qui manquent ici. « Non » les supprime définitivement."
       }
     },
     "categories": {
@@ -1506,6 +1508,7 @@
       "noConsent": "Aucune catégorie consentie pour l’instant. Tu ne peux partager que ce qui existe dans tes données.",
       "coachHasNoKey": "Cet entraîneur n’a pas encore créé de clé. Il doit se connecter une fois avec sa phrase.",
       "unnamedCoach": "Compte entraîneur sans nom",
+      "someCoach": "un compte entraîneur",
       "give": "Partager",
       "refresh": "Actualiser",
       "revoke": "Retirer",
@@ -1522,8 +1525,9 @@
         "failed": "Cela n’a pas fonctionné.",
         "changed": "Le consentement pour cette catégorie a changé, peut-être sur un autre appareil. Rien n’a été partagé."
       },
-      "ended": "{{category}} à {{coach}} : l’application a retiré ce partage, car on ne sait pas si le consentement correspondant est encore valable. Tu peux partager à nouveau.",
-      "endedEntry": "{{category}} à {{coach}} : tu as supprimé une entrée. L’application n’a pas pu la retirer seule de la copie et a donc retiré tout le partage. Tu peux partager à nouveau.",
+      "ended": "{{category}} à {{coach}} : l’application a retiré ce partage, car on ne sait pas si le consentement correspondant est encore valable.",
+      "endedEntry": "{{category}} à {{coach}} : tu as supprimé une entrée. L’application n’a pas pu la retirer seule de la copie et a donc retiré tout le partage.",
+      "endedAgain": "Tu peux partager à nouveau.",
       "endedSeen": "Compris",
       "elsewhere": "Autres partages de ce compte",
       "unknownPerson": "Personne absente de cet appareil"
@@ -1539,6 +1543,18 @@
       "unreadable": "Ce partage appartient à une paire de clés antérieure et ne peut plus être ouvert. L’athlète doit le réaccorder.",
       "takenAt": "Copie du {{date}}",
       "reload": "Recharger"
+    },
+    "entries": {
+      "title": "Tes saisies",
+      "closed": "Tu peux toujours les consulter, les exporter et les supprimer.",
+      "open": "Consulter et supprimer des jours isolés."
+    },
+    "missing": {
+      "title_one": "Il manque sur cet appareil {{count}} entrée qui se trouve encore dans ton compte.",
+      "title_other": "Il manque sur cet appareil {{count}} entrées qui se trouvent encore dans ton compte.",
+      "why": "Tu as peut-être supprimé quelque chose ici avant la mise à jour de l’application : la version précédente ne l’a pas signalé à ton compte. Tant que tu n’as pas répondu, tout reste dans ton compte, n’apparaît pas ici et n’est transmis à personne depuis cet appareil. « Supprimer définitivement » vaut pour tous les appareils. En cas de doute : restaure, puis supprime les entrées une par une.",
+      "restore": "Restaurer",
+      "drop": "Supprimer définitivement"
     }
   },
   "peak": {
@@ -2985,7 +3001,8 @@
       "no_time": "sans horodatage, la durée ne peut pas être déterminée",
       "out_of_range": "heure de début peu plausible (avant 2000 ou dans le futur)",
       "unsafe_xml": "contient des déclarations non lues pour des raisons de sécurité"
-    }
+    },
+    "notTaken": "Non repris. L’avis sur cette page indique ce qu’il en est advenu."
   },
   "coachToday": {
     "eyebrow": "Vue de l'équipe",
@@ -4885,7 +4902,7 @@
     "unsentUnknown_one": "Cet appareil contenait une copie du {{date}} avec une entrée. On ne sait pas à quel compte elle appartient : elle n’a donc pas été reprise et n’est pas synchronisée. Si elle est à toi, enregistre-la dans un fichier et importe-la dans ton profil.",
     "unsentUnknown_other": "Cet appareil contenait une copie du {{date}} avec {{count}} entrées. On ne sait pas à quel compte elle appartient : elle n’a donc pas été reprise et n’est pas synchronisée. Si elle est à toi, enregistre-la dans un fichier et importe-la dans ton profil.",
     "foreign": {
-      "window": "Cette fenêtre est encore ouverte pour le compte précédent, alors qu’un autre compte est maintenant connecté. Plus rien n’est enregistré dans les données ici. Mets ta saisie en sécurité avec « Enregistrer », puis recharge la fenêtre.",
+      "window": "Cette fenêtre est encore ouverte pour le compte précédent, alors qu’un autre compte est maintenant connecté. Son contenu est donc masqué. Une saisie commencée reste derrière et réapparaît dès que le compte précédent se reconnecte. Elle est perdue si tu touches « Recharger ».",
       "hidden": "Dans ces données, l’app ne montre les informations de santé et de bien-être qu’au compte auquel elles appartiennent.",
       "begin": "Commencer tes propres données",
       "beginHint": "Les données actuelles restent sur cet appareil, dans une copie réservée à leur compte.",
@@ -4905,7 +4922,8 @@
       "unsure": "Impossible de savoir pour qui était cette saisie. Vérifie qui est sélectionné, touche « Continuer » et saisis-la de nouveau.",
       "blocked": "Aucune modification : cette personne ne fait plus partie de tes données.",
       "next": "Continuer avec {{name}}",
-      "go": "Continuer"
+      "go": "Continuer",
+      "unit": "La séance en cours a commencé avant l’arrivée des données de ton compte sur cet appareil. Vérifie qui est sélectionné et touche « Continuer » : elle appartiendra alors à cette personne."
     },
     "unsentStore": "Le {{date}}, un autre compte a commencé sur cet appareil. Depuis, tes données s’y trouvent dans une copie, entrées : {{count}}. Ce qui était déjà synchronisé revient depuis ton compte. Pour le reste, enregistre la copie dans un fichier et importe-la dans ton profil.",
     "unsentEntered": "Saisi le {{date}}, alors que cet appareil ne pouvait rien enregistrer parce que ses données appartenaient à un autre compte. Entrées : {{count}}. Elles n’existent qu’ici : enregistre-les dans un fichier et importe-les dans tes propres données.",
@@ -4913,7 +4931,10 @@
     "removalOpen": "Ton compte peut encore contenir des données liées à la santé. KYDON les supprime à la prochaine synchronisation et réessaie jusqu’à ce que le serveur le confirme.",
     "removalTeam": "Ton propre compte peut encore contenir des données liées à la santé. KYDON les supprime dès que cet appareil travaille à nouveau avec tes propres données et non avec celles de ton équipe.",
     "unsentDeleted_one": "{{name}} a été supprimé sur un autre appareil et retiré ici le {{date}}. Une entrée n’existait que sur cet appareil. Enregistre-la dans un fichier si tu veux la garder.",
-    "unsentDeleted_other": "{{name}} a été supprimé sur un autre appareil et retiré ici le {{date}}. {{count}} entrées n’existaient que sur cet appareil. Enregistre-les dans un fichier si tu veux les garder."
+    "unsentDeleted_other": "{{name}} a été supprimé sur un autre appareil et retiré ici le {{date}}. {{count}} entrées n’existaient que sur cet appareil. Enregistre-les dans un fichier si tu veux les garder.",
+    "unsentFor": "Pour : {{names}}",
+    "unsentForMore_one": "Pour : {{names}} et une autre personne",
+    "unsentForMore_other": "Pour : {{names}} et {{count}} autres personnes"
   },
   "sensitiveConsent": {
     "title": "Synchroniser les données liées à la santé",
@@ -5357,7 +5378,10 @@
       "close": "Fermer l’avis",
       "note": "Enregistrée automatiquement : terminée après 3 heures sans saisie, durée jusqu’à la dernière saisie.",
       "bodyPlanned": "Prévue pour plus de 3 heures : terminée seulement après la durée prévue plus 1 heure sans saisie et enregistrée dans le journal d’entraînement avec {{min}} min – le temps jusqu’à la durée prévue est supposé, à vérifier. L’effort manque – ajoute-le là-bas, la séance comptera alors dans la charge.",
-      "notePlanned": "Enregistrée automatiquement : prévue {{min}} min, terminée après la durée prévue plus 1 heure sans saisie ; temps jusqu’à la durée prévue supposé – à vérifier."
+      "notePlanned": "Enregistrée automatiquement : prévue {{min}} min, terminée après la durée prévue plus 1 heure sans saisie ; temps jusqu’à la durée prévue supposé – à vérifier.",
+      "emptyTitle": "Séance terminée : {{title}}",
+      "emptyBody": "Il n’y avait encore rien à enregistrer : aucune série et moins d’une minute.",
+      "deleted": "La personne pour laquelle elle a été commencée a été supprimée."
     },
     "say": {
       "restOver": "Fin du repos"
@@ -7441,5 +7465,9 @@
     "note": "Comparaison uniquement avec tes propres mesures. Le test ne dit pas d’où vient un écart.",
     "open_past": "Écart de {{difference}}. On ne sait pas si c’est plus que la forme du jour : il y avait trop peu de mesures comparables avant.",
     "reversed": "En moyenne, lors de tes mesures précédentes, c’était l’autre côté."
+  },
+  "push": {
+    "offer": "Le push est désactivé sur cet appareil depuis que tu t’y es déconnecté. Tu peux aussi l’activer plus tard sous « Rappels ».",
+    "offerLater": "Pas maintenant"
   }
 }

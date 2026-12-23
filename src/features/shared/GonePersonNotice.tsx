@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
+import { useActiveWorkout } from '@/lib/activeWorkout'
 import { useAppData } from '@/lib/store/AppDataProvider'
 
 /**
@@ -13,6 +14,8 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 export function GonePersonNotice() {
   const { t } = useTranslation()
   const { gone, refusedGone, settle, store } = useAppData()
+  const workout = useActiveWorkout()
+  const unit = workout?.undecided === true || workout?.parent?.undecided === true
   const said = useRef<HTMLParagraphElement>(null)
   useEffect(() => {
     // Gespeichert wird oft weit unten auf der Seite: die Antwort muss zu sehen sein.
@@ -31,15 +34,16 @@ export function GonePersonNotice() {
       className="mb-4 space-y-2 rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-[13px] text-ink-secondary"
     >
       {gone.shown && <p>{t('sync.gone.shown', { name: nameOf(gone.shown) || t('sync.gone.unnamed') })}</p>}
+      {unit && <p data-testid="gone-unit">{t('sync.gone.unit')}</p>}
       {refusedGone && (
         <p ref={said} role="alert" className="font-medium text-ink" data-testid="gone-refused" data-kept={refusedGone === 'kept' ? 'yes' : 'no'}>
-          {!gone.shown && `${names.length > 0 ? t('sync.gone.absent', { names: names.join(', ') }) : t('sync.gone.unsure')} `}
+          {!gone.shown && !unit && `${names.length > 0 ? t('sync.gone.absent', { names: names.join(', ') }) : t('sync.gone.unsure')} `}
           {t(refusedGone === 'blocked' ? 'sync.gone.blocked' : `sync.foreign.${refusedGone}`)}
         </p>
       )}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <Button type="button" size="sm" variant="outline" data-testid="gone-next" onClick={settle}>
-          {gone.shown && next ? t('sync.gone.next', { name: next }) : t('sync.gone.go')}
+          {(gone.shown || unit) && next ? t('sync.gone.next', { name: next }) : t('sync.gone.go')}
         </Button>
         {refusedGone === 'kept' && (
           <Link to="/profil#sync" className="inline-flex min-h-11 items-center font-medium text-accent-text underline underline-offset-2">

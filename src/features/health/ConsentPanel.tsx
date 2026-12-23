@@ -9,6 +9,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { allConsents, answerConsent, entryCount, grantConsent, openConsents, withdrawConsent } from '@/domain/health'
 import { HEALTH_CONSENT_VERSION, type HealthCategory } from '@/lib/store/schema'
 import { cn } from '@/lib/utils'
+import { useMissing } from './useMissing'
 
 /**
  * Einwilligung je Kategorie — der Eingang zur Gesundheitsschicht.
@@ -27,16 +28,21 @@ import { cn } from '@/lib/utils'
  * UND EINE FRAGE: gab es einen Widerruf, von dem eine Einwilligung nichts
  * wusste, kann nur der Mensch sagen, was gilt (`domain/healthConsent.ts`). Bis
  * dahin sind ihre Einträge auf keinem Bildschirm; hier steht, wie viele es sind.
+ *
+ * `withdrawOnly`: der Bereich ist zu (Stufe, Alter). Widerrufen lässt sich, was
+ * erteilt ist, neu erteilen nichts.
  */
-export function ConsentPanel() {
+export function ConsentPanel({ withdrawOnly = false }: { withdrawOnly?: boolean }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { health: shown, store, activeAthleteId, updateHealth } = useAppData()
+  const { all: missing } = useMissing()
   const [confirming, setConfirming] = useState<HealthCategory | null>(null)
   // Der Bestand selbst: `shown` lässt weg, wonach hier gefragt wird.
   const health = store.athletes.find((a) => a.id === activeAthleteId)?.health ?? shown
-  const rows = allConsents(health)
+  const rows = allConsents(health).filter((row) => !withdrawOnly || row.state === 'granted' || row.state === 'open' || entryCount(health, row.category) > 0)
   const unclear = new Map(openConsents(health).map((o) => [o.category, o.count]))
+  if (rows.length === 0) return null
   const answer = (category: HealthCategory, keeps: boolean) => updateHealth((h) => answerConsent(h, category, keeps, new Date().toISOString()))
 
   return (
@@ -49,6 +55,7 @@ export function ConsentPanel() {
             const count = entryCount(health, row.category)
             const granted = row.state === 'granted'
             const waiting = unclear.get(row.category)
+            const away = waiting == null ? 0 : missing.filter((m) => m.category === row.category).length
             return (
               <li key={row.category} className="py-3" data-testid={`consent-${row.category}`}>
                 <div className="flex flex-wrap items-start justify-between gap-2">
@@ -66,7 +73,7 @@ export function ConsentPanel() {
                       {row.state === 'open' && t('health.consent.open.state')}
                     </p>
                   </div>
-                  {granted ? (
+                  {granted || (withdrawOnly && row.state !== 'open') ? (
                     <Button
                       type="button"
                       variant="outline"
@@ -89,13 +96,14 @@ export function ConsentPanel() {
                 {waiting != null && (
                   <div className="mt-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed" role="alert" data-testid={`consent-open-${row.category}`}>
                     <p className="max-w-[62ch]">{t('health.consent.open.question')}</p>
-                    <p className="mt-1">{waiting > 0 ? t('health.consent.open.count', { category: t(`health.categories.${row.category}`), count: waiting }) : t('health.consent.open.none')}</p>
+                    {(waiting > 0 || away === 0) && <p className="mt-1">{waiting > 0 ? t('health.consent.open.count', { category: t(`health.categories.${row.category}`), count: waiting }) : t('health.consent.open.none')}</p>}
+                    {away > 0 && <p className="mt-1">{t('health.consent.open.missing', { count: away })}</p>}
                     <div className="mt-2 flex flex-wrap gap-2">
                       <Button type="button" variant="primary" size="sm" data-testid="consent-open-keep" onClick={() => answer(row.category, true)}>
                         {t('health.consent.open.keep')}
                       </Button>
                       <Button type="button" variant="outline" size="sm" data-testid="consent-open-drop" onClick={() => answer(row.category, false)}>
-                        {t(waiting > 0 ? 'health.consent.open.drop' : 'health.consent.open.no')}
+                        {t(waiting + away > 0 ? 'health.consent.open.drop' : 'health.consent.open.no')}
                       </Button>
                     </div>
                   </div>

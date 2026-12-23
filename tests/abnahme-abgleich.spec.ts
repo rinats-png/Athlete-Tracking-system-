@@ -211,7 +211,8 @@ test.describe('Gesundheitsangaben ohne Einwilligung', () => {
     a.diary = [{ id: 'd1', day: '2026-12-10', weightKg: 75, sleepHours: 6.731, sleepQuality: 2, energy: 2, stress: 5, soreness: 4, steps: 9000, adherence: 4, sessions: [{ id: 's1', kind: 'endurance', durationMin: 45, rpe: 6, note: '', giScore: 3, energyFeel: 2 }], note: '', createdAt: AT, updatedAt: AT }] as unknown as StoredAthlete['diary']
     return store
   }
-  const LEAK = /\.731|GEHEIM|"(sleepHours|sleepQuality|energy|stress|soreness|giScore|energyFeel|bodyFatPercent|restingHr)":\d/
+  /** Ein Zeitpunkt mit 731 Millisekunden ist kein Schlafwert. */
+  const LEAK = /\.731(?!\d*Z)|GEHEIM|"(sleepHours|sleepQuality|energy|stress|soreness|giScore|energyFeel|bodyFatPercent|restingHr)":\d/
 
   /** Alles, was das Gerät an irgendeine Adresse des Dienstes schickt. */
   function listen(context: BrowserContext): string[] {

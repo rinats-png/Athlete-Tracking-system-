@@ -4,10 +4,11 @@ import { KeyRound, RefreshCw, ShieldCheck } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { generatePhrase, isCompletePhrase, normalizePhrase } from '@/lib/health/crypto'
+import { generatePhrase, isCompletePhrase, normalizePhrase, type HealthKeys } from '@/lib/health/crypto'
 import { createHealthKey, dropHealthOnServer, keyState, resetHealthKey, syncHealthOnce, unlockHealthKey, type HealthSyncReport, type KeyState } from '@/lib/supabase/healthSync'
 import { retractShares } from '@/lib/supabase/shareRetraction'
 import { cn } from '@/lib/utils'
+import { MissingQuestion } from './MissingQuestion'
 
 /**
  * Schlüssel und Zweitschrift der Gesundheitsschicht.
@@ -25,8 +26,11 @@ import { cn } from '@/lib/utils'
  * nichts verloren. «Neue Phrase» verschlüsselt alles neu und ersetzt den
  * Serverstand. Ohne Gerät bleibt nur «Zweitschrift löschen» — ehrlicher als
  * ein Wiederherstellungsversprechen, das niemand einlösen kann.
+ *
+ * `existingOnly`: der Bereich ist zu. Wer schon eine Zweitschrift hat, führt sie
+ * nach, damit Gelöschtes auch dort geht, oder löscht sie; neu entsteht keine.
  */
-export function KeyPanel() {
+export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
   const { t } = useTranslation()
   const { syncTarget, mergeHealthRecords } = useAppData()
   const [state, setState] = useState<KeyState | null>(null)
@@ -43,12 +47,24 @@ export function KeyPanel() {
   }
   useEffect(refresh, [])
 
+  if (existingOnly && state?.state !== 'locked' && state?.state !== 'unlocked') return null
+
   const run = async (fn: () => Promise<void>) => {
     setBusy(true)
     setError(null)
     await fn()
     setBusy(false)
   }
+
+  const sync = (key: HealthKeys) =>
+    run(async () => {
+      const r = await syncHealthOnce(syncTarget.read, key, mergeHealthRecords)
+      setReport(r)
+      // Was der Abgleich an Freigaben beanstandet, geht gleich mit.
+      void retractShares(syncTarget.read)
+      if (r.reason === 'locked') refresh()
+      else if (!r.ok && r.reason) say(r.reason)
+    })
 
   const say = (reason: string) => setError(reason === 'other_account' ? t('syncAttention.otherAccount') : t(`health.key.${reason === 'wrong_phrase' ? 'wrongPhrase' : reason === 'not_signed_in' ? 'signedOut' : reason === 'unavailable' ? 'unavailable' : 'failed'}`))
 
@@ -147,22 +163,14 @@ export function KeyPanel() {
               {t('health.key.unlocked')}
             </p>
             <p className="text-[12px] text-ink-muted">{t('health.key.unlockedHint')}</p>
+            <MissingQuestion busy={busy} answered={() => void sync(state.key)} />
             <div className="flex flex-wrap gap-2 pt-1">
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 disabled={busy}
-                onClick={() =>
-                  run(async () => {
-                    const r = await syncHealthOnce(syncTarget.read, state.key, mergeHealthRecords)
-                    setReport(r)
-                    // Was der Abgleich an Freigaben beanstandet, geht gleich mit.
-                    void retractShares(syncTarget.read)
-                    if (r.reason === 'locked') refresh()
-                    else if (!r.ok && r.reason) say(r.reason)
-                  })
-                }
+                onClick={() => void sync(state.key)}
               >
                 <RefreshCw size={13} aria-hidden />
                 {busy ? t('health.key.syncing') : t('health.key.syncNow')}

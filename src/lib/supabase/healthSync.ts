@@ -1,16 +1,18 @@
 import { getSupabase, isSupabaseConfigured } from './client'
-import { outgoing } from './outgoing'
+import { outgoing, type Outgoing } from './outgoing'
+import { keyStands } from './healthMetaRow'
 import { clearPeople, gonePeople, scopeOf } from './healthPerson'
 import { keyChange, othersKnow, readMemory, remember, rememberKeyChange } from './healthMemory'
-import { readHealthRun, writeHealthRun, type KnownRow } from './healthRun'
+import { endSeenBefore, leftHere, notePeople, readHealthRun, seenBefore, seenHere, unparkHealthRun, wantedBack, writeHealthRun, type KnownRow } from './healthRun'
+import type { HealthCategory } from '@/lib/store/schema'
 import { noteRetraction } from './retractionQueue'
 import { claimStore, foreignHere, readEpoch, renewEpoch } from './syncState'
 import { storedUser } from './session'
 import { deviceId } from './device'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
-import { doubtUnconfirmed, labelled, mergeConsents, recognised, rewritten, waitsFromFile } from '@/domain/healthConsent'
-import { asStored, deletedEntries, healthRecords, mergeHealth, metaData, metaOf, planHealthPush, recordStanding, restoredEntries, sameMeta, settleMeta, type HealthRecord, type IncomingHealth, type ServerMeta } from '@/lib/health/sync'
+import { doubtMissing, doubtUnconfirmed, labelled, mergeConsents, recognised, rewritten, waitsFromFile } from '@/domain/healthConsent'
+import { asStored, categoryOf, deletedEntries, forServer, healthRecords, lacksGrant, mergeHealth, metaData, metaOf, planHealthPush, recordStanding, restoredEntries, sameMeta, settleMeta, type HealthRecord, type IncomingHealth, type ServerMeta } from '@/lib/health/sync'
 import { purgeWithdrawn, type HealthTable } from '@/lib/health/withdrawn'
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -124,10 +126,10 @@ export async function unlockHealthKey(phrase: string): Promise<KeyOutcome> {
  * Ohne den bisherigen Schlüssel ist es nicht zu lesen. `false`: keine Antwort.
  */
 async function keepConsents(supabase: SupabaseClient, uid: string): Promise<boolean> {
-  const { data: acc, error } = await supabase.from('accounts').select('health_verifier').eq('id', uid).maybeSingle()
-  if (error) return false
   const key = await getHealthKey(uid)
-  const metaId = key && typeof acc?.health_verifier === 'string' && (await checkVerifier(key, acc.health_verifier)) ? await opaqueId(key, 'meta') : null
+  const stands = key && (await keyStands(supabase, uid, key))
+  if (key && stands == null) return false
+  const metaId = key && stands ? await opaqueId(key, 'meta') : null
   if (!key || !metaId) return true
   for (let n = 0; ; ) {
     const { data, error: failed } = await supabase.from('health_entries').select('athlete_id, payload').eq('owner_id', uid).eq('entry_id', metaId).order('athlete_id').range(n, n + PAYLOADS - 1)
@@ -145,6 +147,14 @@ async function confirmHere(uid: string, key: HealthKeys): Promise<void> {
   const metaId = await opaqueId(key, 'meta')
   if (metaId) rememberKeyChange(uid, metaId)
 }
+
+/**
+ * Noch einmal leeren, nachdem der neue Schlüssel gilt: ein Gerät, das gerade
+ * abgleicht, hat vielleicht zwischen dem Leeren und dem Wechsel Zeilen mit dem
+ * alten angelegt. Was danach kommt, räumt es selbst (`insert`). Scheitert es,
+ * gilt der neue Schlüssel trotzdem.
+ */
+const sweepOld = (out: Outgoing) => out.send((supabase) => supabase.from('health_entries').delete().eq('owner_id', out.userId))
 
 /**
  * Eine neue Phrase, wenn die alte verloren ist.
@@ -172,6 +182,7 @@ export async function resetHealthKey(phrase: string): Promise<KeyOutcome> {
   if (wipeError) return { ok: false, reason: 'failed' }
   const { error } = await out.send((supabase) => supabase.from('accounts').update({ health_salt: salt, health_verifier: verifier }).eq('id', out.userId))
   if (error) return { ok: false, reason: 'failed' }
+  await sweepOld(out)
   await putHealthKey(out.userId, key)
   await confirmHere(out.userId, key)
   // Der nächste Abgleich schreibt alles neu: ohne Stand gilt «alles ist neu».
@@ -186,6 +197,7 @@ export async function dropHealthOnServer(): Promise<boolean> {
   const { error } = await out.send((supabase) => supabase.from('health_entries').delete().eq('owner_id', out.userId))
   if (error) return false
   await out.send((supabase) => supabase.from('accounts').update({ health_salt: null, health_verifier: null }).eq('id', out.userId))
+  await sweepOld(out)
   writeHealthRun(null)
   return true
 }
@@ -211,6 +223,7 @@ interface Head {
   entry_id: string
   updated_at: string
   deleted_at: string | null
+  device_id: string
 }
 /** Eine lebende Zeile, geöffnet. */
 interface Opened {
@@ -258,19 +271,22 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
   if (!uid) return fail('not_signed_in')
   if (foreignHere()) return fail('other_account')
   // Auf einem anderen Gerät neu angelegt oder gelöscht: mit dem alten Schlüssel Geschriebenes könnte niemand mehr lesen.
-  const { data: acc } = await supabase.from('accounts').select('health_verifier').eq('id', uid).maybeSingle()
-  if (acc && !(typeof acc.health_verifier === 'string' && (await checkVerifier(key, acc.health_verifier)))) return fail('locked')
+  if ((await keyStands(supabase, uid, key)) === false) return fail('locked')
   claimStore(uid)
   // Abgemeldet oder alles gelöscht, während der Lauf wartet: dann rührt er nichts mehr an.
   const epoch = readEpoch() ?? renewEpoch()
   const holds = () => readEpoch() === epoch && storedUser()?.id === uid
 
   const device = deviceId()
+  unparkHealthRun(uid)
+  notePeople(read().athletes)
   const known = readHealthRun()
   const metaId = await opaqueId(key, 'meta')
   if (!metaId) return fail('failed')
   const report = { pushed: 0, pulled: 0 }
   const unreadable = new Set<string>()
+  /** Während des Laufs hat ein anderes Gerät den Schlüssel gewechselt oder gelöscht. */
+  let locked = false
 
   const scope = scopeOf(supabase, uid, read, holds)
   const table = () => supabase.from('health_entries')
@@ -289,12 +305,30 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
     const { data, error } = await table().update({ ...change, device_id: device }).eq('owner_id', uid).eq('athlete_id', athleteId).eq('entry_id', id).eq('updated_at', seen).select('updated_at')
     return error || !data ? 'failed' : data[0] ? String(data[0].updated_at) : null
   }
-  /** Zeilen anlegen, die es noch nicht gibt. Zurück kommt, welche es wurden. */
+  const keyHolds = async (): Promise<boolean> => {
+    const stands = await keyStands(supabase, uid, key)
+    locked = stands === false
+    return stands === true
+  }
+  /**
+   * Zeilen anlegen, die es noch nicht gibt. Zurück kommt, welche es wurden.
+   *
+   * DER SCHLÜSSEL wird davor und danach geprüft: legt ein anderes Gerät gerade
+   * eine neue Phrase fest, leert es den Server, und was dieser Lauf danach noch
+   * anlegte, könnte niemand mehr lesen. Kommt der Wechsel genau während des
+   * Schreibens, räumt der Lauf seine Zeilen wieder; ihre Kennungen stammen aus
+   * dem alten Schlüssel, also trifft das keine neuen. Nur hier entstehen Zeilen:
+   * alles andere ändert solche, die nach dem Wechsel weg sind.
+   */
   const insert = async (athleteId: string, rows: { entry_id: string; payload: string }[]): Promise<Map<string, string> | null> => {
-    if (!holds()) return null
+    if (!(await keyHolds()) || !holds()) return null
     const { data, error } = await table()
       .upsert(rows.map((row) => ({ owner_id: uid, athlete_id: athleteId, ...row, device_id: device, deleted_at: null })), { onConflict: 'owner_id,athlete_id,entry_id', ignoreDuplicates: true })
       .select('entry_id, updated_at')
+    if (!(await keyHolds())) {
+      if (locked && holds()) await table().delete().eq('owner_id', uid).eq('athlete_id', athleteId).in('entry_id', rows.map((row) => row.entry_id))
+      return null
+    }
     return error || !data ? null : new Map(data.map((row) => [String(row.entry_id), String(row.updated_at)]))
   }
   const open = async (athleteId: string, ids: string[]) => {
@@ -305,7 +339,7 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
   const allHeads = async (): Promise<Map<string, Map<string, Head>> | null> => {
     const out = new Map<string, Map<string, Head>>()
     for (let n = 0; ; ) {
-      const { data, error } = await table().select('athlete_id, entry_id, updated_at, deleted_at').eq('owner_id', uid).order('athlete_id').order('entry_id').range(n, n + HEADS - 1)
+      const { data, error } = await table().select('athlete_id, entry_id, updated_at, deleted_at, device_id').eq('owner_id', uid).order('athlete_id').order('entry_id').range(n, n + HEADS - 1)
       if (error || !data) return null
       if (data.length === 0) return out
       n += data.length
@@ -384,8 +418,9 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
       save()
     }
     // Auch, wenn nur eine zurückgeholte Person noch als gelöscht vermerkt ist.
-    if (!theirs || !asStored(next, theirs) || head?.deleted_at) {
-      const payload = await seal('meta', metaData(next))
+    const shared = forServer(next)
+    if (!theirs || !asStored(shared, theirs) || head?.deleted_at) {
+      const payload = await seal('meta', metaData(shared))
       if (!payload) return 'failed'
       const at = seen ? await rewrite(athleteId, metaId, seen, { payload, deleted_at: null }) : ((await insert(athleteId, [{ entry_id: metaId, payload }])) ?? 'failed')
       if (at === 'failed') return at
@@ -395,7 +430,7 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
       report.pushed += 1
       moved = true
     }
-    known[athleteId] = { rows: known[athleteId]?.rows ?? {}, meta: { ...metaData(next), at: seen! } }
+    known[athleteId] = { rows: known[athleteId]?.rows ?? {}, meta: { ...metaData(shared), at: seen! } }
     remember(athleteId, { ...next, key: metaId }, uid)
     save()
     return moved ? 'again' : 'ok'
@@ -404,6 +439,7 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
   /** Die Einträge eines Athleten. `wrote`: hier wurde etwas geschrieben, das ein Widerruf von anderswo treffen könnte. */
   const exchange = async (athleteId: string, heads: Map<string, Head>): Promise<Step | 'wrote'> => {
     const last = known[athleteId]?.rows ?? {}
+    const wantedAgain = wantedBack(athleteId)
     const ids = new Map<string, string>()
     const idOf = async (entryId: string) => {
       const id = ids.get(entryId) ?? (await opaqueId(key, entryId))
@@ -431,7 +467,7 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
     for (const [id, head] of heads) {
       if (id === metaId) continue
       if (head.deleted_at) noteBuried(id, head.updated_at)
-      else if (last[id]?.at === head.updated_at && here.has(id)) there.set(id, last[id])
+      else if (last[id]?.at === head.updated_at && (here.has(id) || (last[id].held && !wantedAgain.has(id)))) there.set(id, last[id])
       else wanted.push(id)
     }
     const opened: Opened[] = []
@@ -464,14 +500,42 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
     const back = restoredEntries(now)
     const local = new Map(healthRecords(now).map((record) => [record.entryId, record.updatedAt]))
     const incoming: IncomingHealth[] = []
+    // Beim ersten Lauf nach einer älteren Fassung: was hier schon einmal war (`healthRun.ts`). Eine Zeile zählt dazu,
+    // wenn sie von damals ist oder von diesem Gerät. Eine spätere von einem anderen nur im Zweifel: ihr Eintrag ist
+    // älter, oder das Gerät hat auch hochgeladen, was hier unverändert liegt. Dann schickte es wohl alles noch einmal.
+    const since = seenBefore()
+    const repeats = new Set(opened.flatMap(({ id, at, entryId }) => (since != null && at > since && there.get(id)!.mine === local.get(entryId) ? [heads.get(id)!.device_id] : [])))
+    const seen = seenHere(athleteId)
+    const wasHere = ({ id, at, entryId, data }: Opened) => {
+      // Eine Peak Week braucht keine Einwilligung und hinterlässt sonst keine Spur.
+      if (since == null || last[id] || !(seen || categoryOf(entryId) == null)) return false
+      const by = heads.get(id)!.device_id
+      return at <= since || by === device || repeats.has(by) || !(String((data as { updatedAt?: unknown } | null)?.updatedAt ?? '') > since)
+    }
+    const left = leftHere(athleteId)
+    const missing = new Set<HealthCategory>()
     // Gelöscht dort, und hier danach ausdrücklich zurückgeholt: dann gilt das.
     for (const { entryId, at } of buried) if (!((back.get(entryId) ?? '') > at)) incoming.push({ entryId, deleted: true, data: null })
-    for (const { id, at, entryId, data } of opened) {
+    for (const row of opened) {
+      const { id, at, entryId, data } = row
       const gone = marks.get(entryId)
       // Ohne Stand entscheidet der Zeitpunkt der Zeile; im Zweifel bleibt der Eintrag.
-      if (gone && (last[id] ? last[id].mine !== '' : gone > at)) continue
+      if (gone && (last[id] ? last[id].mine !== '' : gone > at || wasHere(row))) continue
+      // Hier fehlt es, und niemand weiss, warum. Unter einem Widerruf räumt es der Schritt unten.
+      if (!local.has(entryId) && !wantedAgain.has(id) && (last[id]?.held || (wasHere(row) && !left.has(entryId)))) {
+        if (recordStanding(now.health, entryId, data) === 'ended') continue
+        there.set(id, { at, mine: '?', held: entryId })
+        const category = categoryOf(entryId)
+        if (!last[id] && category) missing.add(category)
+        continue
+      }
       incoming.push({ entryId, deleted: false, data, wins: last[id] != null && last[id].mine === local.get(entryId) })
     }
+    // Fehlt eine Kategorie ganz, war es vielleicht ein Widerruf, den die ältere Fassung wieder verlor: ihre Einwilligung
+    // ist hier unklar. Wer sie erst seither leer gemacht hat, Eintrag für Eintrag, hat nicht widerrufen.
+    const kept = new Set([...local.keys(), ...marks.keys(), ...incoming.flatMap((row) => (row.deleted ? [] : [row.entryId]))].map(categoryOf))
+    const doubted = doubtMissing(now.health, [...missing].filter((category) => !kept.has(category)), since ?? '')
+    if (doubted !== now.health) incoming.push({ entryId: 'meta', deleted: false, data: { consents: doubted.consents, trainingKcalPerDay: doubted.trainingKcalPerDay } })
     const expected = mergeHealth(now, incoming)
     if (expected.changed > 0) {
       report.pulled += onMerge(athleteId, incoming)
@@ -481,6 +545,11 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
     // --- Schreiben: was der Server nicht so hat wie dieses Gerät. ---
     const own = athlete(athleteId)
     if (!own) return 'ok'
+    const served = new Map(opened.map((row) => [row.entryId, row]))
+    for (const record of healthRecords(own)) {
+      const row = served.get(record.entryId)
+      if (row && lacksGrant(record, row.data)) there.set(row.id, { at: row.at, mine: '?' })
+    }
     const versions = new Map<string, string>()
     const records = healthRecords(own).filter((record) => record.kind !== 'meta' && recordStanding(own.health, record.entryId, record.data) === 'valid')
     for (const { entryId } of records) {
@@ -543,8 +612,8 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
     report.pushed += swept
 
     // Gemerkt wird, was hier und dort gleich steht oder dort gelöscht ist. Alles andere liest der nächste Lauf wieder.
-    const kept = new Set(ids.values())
-    known[athleteId] = { ...known[athleteId], rows: Object.fromEntries([...there].filter(([id, row]) => row.mine === '' || kept.has(id))) }
+    const stored = new Set(ids.values())
+    known[athleteId] = { ...known[athleteId], rows: Object.fromEntries([...there].filter(([id, row]) => row.mine === '' || row.held || stored.has(id))) }
     save()
     return again ? 'again' : wrote > 0 ? 'wrote' : 'ok'
   }
@@ -559,7 +628,7 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
     }
     return athletes.every((id) => {
       const [a, meta] = [athlete(id), known[id]?.meta]
-      return !a || (meta != null && sameMeta(a.health, meta))
+      return !a || (meta != null && sameMeta(forServer(a.health), meta))
     })
   }
 
@@ -595,7 +664,8 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
   for (let i = 0; i < PASSES; i++) {
     const step = await run()
     if (step === 'failed') break
+    if (step === 'ok' && holds()) endSeenBefore()
     if (step === 'ok') return { ok: true, ...report, unreadable: unreadable.size, reason: null }
   }
-  return { ok: false, ...report, unreadable: unreadable.size, reason: 'failed' }
+  return { ok: false, ...report, unreadable: unreadable.size, reason: locked ? 'locked' : 'failed' }
 }

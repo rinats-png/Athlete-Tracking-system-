@@ -244,3 +244,14 @@ test('B12 der Bestand stammt aus einer neueren Fassung und ist hier nicht lesbar
   console.log(`B12 läuft ${a?.athleteId ?? 'nicht mehr'}; Sicherungen ${JSON.stringify((await copies(page)).map((c) => c.who?.names ?? null))}; Hinweis ${/neueren KYDON-Version/.test(await page.evaluate(() => document.body.innerText))}`)
   expect(a?.athleteId).toBe('bea')
 })
+
+test('B13 frisches Gerät, ein Wert ist getippt, das Konto hat niemanden: der Wert steht noch da und wird einmal gespeichert', async ({ browser }) => {
+  const server = new FakeServer()
+  const { page } = await device(browser, server, { ...blankStore(), role: 'coach' })
+  await page.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
+  await page.getByLabel(/^Distanz/).fill('3000')
+  await page.waitForTimeout(6_000)
+  await expect(page.getByLabel(/^Distanz/)).toHaveValue('3000')
+  await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+  await expect.poll(async () => (await storeOf(page)).athletes.map((a) => a.results.map((r) => r.score))).toEqual([[3000]])
+})

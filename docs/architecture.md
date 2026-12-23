@@ -122,7 +122,13 @@ Abhängigkeitsrichtung: `features → domain, data, lib, components`;
   (welchem Konto der Bestand gehört), `kydon.sync.epoch` (Räumungsstand, §5),
   `kydon.unsent.v1` (Verzeichnis der Sicherungen mit Ungesendetem),
   `kydon.workout.active.v1` (laufende Einheit; mit `:<Konto>` die eines Kontos,
-  dessen Bestand gerade nicht hier liegt), `kydon.theme`,
+  dessen Bestand gerade nicht hier liegt), `kydon.quarantine.v1` (Rohwerte, die
+  beim Laden abgewiesen wurden, zum Bestand gehörig wie die laufende Einheit),
+  `kydon.sync.deleted.v1:<Konto>` (gelöschte Personen und Löschmarken der
+  Gesundheitsschicht, solange der Bestand des Kontos nicht hier liegt), `kydon.gone.v1:<Konto>` (wer aus dem
+  Bestand verschwunden ist, §5), `kydon.push.v1` (wer Push hier eingeschaltet
+  hat; mit `kydon.push.leaving.v1` und `kydon.push.left.v1:<Konto>`:
+  `docs/push.md`), `kydon.theme`,
   `kydon.locale`, `kydon.coachStatus.v1` (letzter Zählstand), `kydon.billing.mode`.
   Alte `baseline.*`-Schlüssel werden beim Start umbenannt (`migrateStorage.ts`).
 
@@ -135,6 +141,10 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
 | Dokument | `athlete_documents` | ein JSON je Athlet: Profil, Ergebnisse, Pläne, Notizen | Update nur mit `revision = erwartet` |
 | Serie | `athlete_series` | eine Zeile je Eintrag (Tagebuch, Einheit, Entscheidung, Mahlzeit) | `rpc('push_series')`: je Zeile Vergleich-und-Setze gegen die Revision, Löschen als Grabstein |
 
+- **Die Fassung der App steht auf jeder Anfrage:** `X-Client-Info:
+  kydon-schema/<CURRENT_SCHEMA_VERSION>` (`CLIENT_INFO` in `supabase/client.ts`), sonst nichts über
+  Gerät oder Person. Nur daran kann der Server alte Fassungen später erkennen; abgewiesen wird
+  heute keine. Kein eigener Kopf: der könnte an der Freigabe für fremde Herkunft scheitern.
 - **Reihenfolge sagt der Server, nicht die Geräteuhr.** Jeder Schreibvorgang
   bekommt im Trigger die nächste Revision des Bestands (`sync_revisions`,
   Migration `20261222100000`). Geräte lesen «alles über Revision N».
@@ -178,6 +188,31 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   `kydon.clearing.v1` steht, bevor etwas gelöscht wird, und fällt erst, wenn
   IndexedDB leer ist. Bis dahin liest dort niemand; der nächste Start räumt zu
   Ende (`finishClearing` in `backup.ts`).
+- **Fenster des früheren Kontos** (`features/shared/WindowCover.tsx`): Hat sich in
+  einem anderen Fenster jemand anderes angemeldet, wird der ganze Inhalt verdeckt,
+  auch offene Dialoge. Verdeckt, nicht verworfen: die Bildschirme bleiben stehen
+  und sind wieder da, wenn sich das Konto wieder anmeldet. Bis dahin übernimmt das
+  Fenster auch keinen fremden Bestand.
+- **Eine Eingabe gehört ihrer Person** (`domain/goneAthletes.ts`). Die App wechselt
+  die gewählte Person nie von selbst. Verschwindet sie (anderswo gelöscht), zeigt
+  der Reiter sie weiter, bis jemand weitergeht; was noch für sie eingetragen wird,
+  liegt danach als Sicherung mit ihrem Namen da. Geprüft wird an einer Stelle vor
+  dem Schreiben (`aimed` und `commitStore`), nicht an jedem Weg, auf dem die Person
+  wechseln kann: eine Handlung rechnet für die Person, die gezeigt wurde, als sie
+  begann. Dass jemand fehlt, übersteht ein Neuladen (`kydon.gone.v1:<Konto>`,
+  höchstens 48 Stunden, nie abgeglichen). Eine laufende Einheit trägt ihre Person.
+  Beendet wird sie nur, wenn deren Löschung bekannt ist (Löschmarke) und kein
+  Fenster sie mehr zeigt (`lib/personShown.ts`). Dass die Person im Bestand fehlt,
+  genügt nicht: Auf einem frischen Gerät kommt sie vielleicht erst an, und ein
+  Bestand aus einer neueren Fassung lässt sich nicht lesen. Im Zweifel bleibt die
+  Einheit liegen, und nie endet sie ohne Sicherung oder Hinweis.
+  **Frisches Gerät:** Weicht nur der leere Platzhalter den Personen vom Konto, hat
+  niemand die Person gewechselt. Ein Bildschirm, auf dem schon etwas eingetippt
+  oder angetippt ist, bleibt stehen (`routes/screenKey.ts`); bei jedem echten
+  Wechsel beginnt er neu. Kam eine Person an, gehört ihr, was für den Platzhalter
+  begonnen wurde, auch wenn inzwischen jemand anderes gewählt ist. Kamen mehrere
+  an, wird erst nach «Weiter» gespeichert, für die dann gewählte; eine laufende
+  Einheit trägt bis dahin `undecided` und lässt sich von jeder weiterführen.
 - **Konto löschen ohne klare Antwort** (`supabase/deletionNote.ts`): Ging die
   Antwort verloren, weiss niemand, ob es das Konto noch gibt. Der Vermerk steht
   vor der Anfrage; das Profil bietet dann an, die Daten dieses Kontos vom Gerät
@@ -206,6 +241,16 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   Einwilligungen werden vor den Einträgen geklärt und danach nachgesehen
   (`settleMeta`). Löschen heisst: Inhalt überschreiben und als gelöscht
   vermerken.
+- **Nach dem Aktualisieren von einer Fassung bis Schema 42** (`healthRun.ts`,
+  `healthMissing.ts`): Jene Fassung meldete dem Server weder das Löschen eines
+  einzelnen Eintrags noch jeden Widerruf. Ihr Merkstand, ein Zeitpunkt des
+  Servers, gilt darum noch für den ersten vollständigen Lauf. Was der Server
+  davor schon hatte und hier fehlt, wird nicht geholt, nicht gelöscht und nicht
+  freigegeben, sondern einmal erfragt (`health-missing`). Verglichen werden nur
+  Zeiten des Servers; sagen sie nichts, weil ein anderes Gerät alles noch einmal
+  hochlud, wird gefragt. Fehlt eine Kategorie ganz, gilt auch ihre Einwilligung
+  auf diesem Gerät nicht, bis jemand antwortet; diese Frage kommt zuerst. Ohne
+  Merkstand (frisches Gerät) wird normal geholt.
 - **Kennung je Zusage** (`domain/healthConsent.ts`, dort steht die Regel ganz):
   Ob eine Einwilligung gilt, entscheidet keine Uhr. Jede Zusage hat eine Kennung;
   Einträge und Freigaben tragen die der Zusage, unter der sie entstanden. Ein
@@ -217,6 +262,10 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   angewandt), laufende Freigaben gehen, und das Gesundheitsprofil fragt einmal je
   Kategorie (`consent-open-<kategorie>`). Einwilligungen aus einer Datei oder
   einer zurückgespielten Person sind immer unklar, ausser das Gerät kennt sie.
+  Unklar sind auch die Zusage einer älteren App und ein Widerruf von anderswo,
+  gleich in welcher Reihenfolge die Uhren sie nennen: die ältere App sagt nicht,
+  ob sie von ihm wusste. Lässt sie an einem Eintrag die Kennung weg, schreibt das
+  Gerät, das sie kennt, sie zurück.
   Was ein Gerät über Zusagen und Widerrufe weiss, hält es zusätzlich neben dem
   Bestand fest (`supabase/healthMemory.ts`, je Konto): das übersteht neue Phrase,
   alte Sicherung, gelöschte Person und eine ältere App, die die Zeile ohne die
@@ -279,6 +328,10 @@ Projekt `baseline-diagnostics`, Region `eu-central-1` (Frankfurt).
 | `delete-account` | Kontolöschung; einziger Ort mit Service-Role-Schlüssel | ja |
 | `push` | Web Push: fällige Erinnerungen (Cron), Test, Rundruf, Trainer | ja / Cron-Geheimnis |
 | `track` | Analytics-Eingang ohne IP und User-Agent | ja |
+
+Jede Function, die die App über den Client aufruft, erlaubt in ihrer Antwort auf die
+Voranfrage `authorization, x-client-info, apikey, content-type`; fehlt einer, bricht der Browser
+den Aufruf ab, bevor sie läuft (`tests/anfragekopf.spec.ts` ruft die Handler unmittelbar auf).
 
 Gemeinsamer Code: `_shared/stripe.ts` (ohne SDK, rein und prüfbar),
 `_shared/push.ts`, `_shared/analytics.ts`.

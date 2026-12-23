@@ -1,8 +1,8 @@
 import type { HealthKeys } from '@/lib/health/crypto'
 import { parseStoredData, type LoadReport } from './schema'
-import type { StoredData } from './localStore'
+import { STORAGE_KEY, type StoredData } from './localStore'
 import type { AppliedEntry } from '@/domain/restore'
-import { readOwnership, type Ownership } from '@/lib/supabase/syncState'
+import { readOwnership, readSyncOwner, type Ownership } from '@/lib/supabase/syncState'
 
 /**
  * Zweitschrift des Bestands in IndexedDB.
@@ -208,22 +208,49 @@ export interface BackupRecord {
 }
 
 /**
+ * Ob auf dem Gerät später noch der Bestand liegt, der jetzt da ist.
+ *
+ * DER FEHLER, DEN DAS BEHEBT: ein zweites Fenster legte eben seine Zweitschrift
+ * ab, als hier das Gerät geleert oder das Konto gelöscht wurde. Antwortete
+ * IndexedDB ihm erst danach, lag der gelöschte Bestand wieder da.
+ */
+function sameStore(): () => boolean {
+  const here = () => {
+    try {
+      return localStorage.getItem(STORAGE_KEY) != null
+    } catch {
+      return true
+    }
+  }
+  const had = here()
+  const owner = readSyncOwner()
+  return () => (!had || here()) && (owner == null || readSyncOwner() === owner)
+}
+
+/**
  * Zweitschrift schreiben. Schlägt sie fehl, ist das kein Fehler der Sitzung:
  * der `localStorage` trägt den Stand weiter. Der Rückgabewert sagt nur, ob es
  * geklappt hat.
  */
 export async function writeBackup(data: StoredData, ownership: Ownership | undefined = readOwnership()): Promise<boolean> {
+  const stillHere = sameStore()
   const db = await openDb()
   if (!db) return false
   return new Promise((resolve) => {
     try {
       const tx = db.transaction(STORE, 'readwrite')
       const record: BackupRecord = { savedAt: new Date().toISOString(), data, ownership }
-      tx.objectStore(STORE).put(record, KEY)
+      let written = false
+      const store = tx.objectStore(STORE)
+      // Erst wenn die Transaktion läuft: räumt gerade ein anderes Fenster, kommt sie nach seiner.
+      store.count(KEY).onsuccess = () => {
+        written = stillHere()
+        if (written) store.put(record, KEY)
+      }
       tx.oncomplete = () => {
         db.close()
-        keptOwner = ownerKey(ownership)
-        resolve(true)
+        if (written) keptOwner = ownerKey(ownership)
+        resolve(written)
       }
       tx.onerror = () => {
         db.close()
@@ -496,6 +523,24 @@ export function dropSnapshot(key: string): Promise<boolean> {
   return points('readwrite', (store, done) => {
     store.delete(key)
     done(true)
+  }, false)
+}
+
+/** Alle Ablagen neben der laufenden Zweitschrift durchgehen; geschrieben wird, was `change` anders zurückgibt. */
+export function changeSnapshots(change: (value: unknown) => unknown): Promise<boolean> {
+  return points('readwrite', (store, done) => {
+    const keys = store.getAllKeys()
+    keys.onsuccess = () => {
+      for (const key of keys.result) {
+        if (key === KEY) continue
+        const value = store.get(key)
+        value.onsuccess = () => {
+          const next = change(value.result)
+          if (next !== value.result) store.put(next, key)
+        }
+      }
+      done(true)
+    }
   }, false)
 }
 

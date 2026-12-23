@@ -15,13 +15,24 @@ export interface MetaRow {
   at: string | null
 }
 
+/**
+ * Ob am Konto noch dieser Schlüssel gilt. `null`: keine Antwort. Gewechselt oder
+ * gelöscht wird er vielleicht gerade auf einem anderen Gerät, und mit dem alten
+ * Geschriebenes könnte niemand mehr lesen.
+ */
+export async function keyStands(supabase: SupabaseClient, uid: string, key: HealthKeys): Promise<boolean | null> {
+  const { data, error } = await supabase.from('accounts').select('health_verifier').eq('id', uid).maybeSingle()
+  if (error) return null
+  return !data || (typeof data.health_verifier === 'string' && (await checkVerifier(key, data.health_verifier)))
+}
+
 /** Der Schlüssel dieses Geräts, wenn er noch der des Kontos ist. `null`: keiner. */
 async function usableKey(supabase: SupabaseClient, uid: string): Promise<{ key: HealthKeys; metaId: string } | null | 'failed'> {
   const key = await getHealthKey(uid)
   if (!key) return null
-  const { data, error } = await supabase.from('accounts').select('health_verifier').eq('id', uid).maybeSingle()
-  if (error) return 'failed'
-  if (data && !(typeof data.health_verifier === 'string' && (await checkVerifier(key, data.health_verifier)))) return null
+  const stands = await keyStands(supabase, uid, key)
+  if (stands == null) return 'failed'
+  if (!stands) return null
   const metaId = await opaqueId(key, 'meta')
   return metaId ? { key, metaId } : null
 }
@@ -47,5 +58,10 @@ export async function writeServerMeta(out: Outgoing, athleteId: string, { at }: 
   const { data, error } = await (at
     ? out.send((db) => db.from('health_entries').update(row).eq('owner_id', out.userId).eq('athlete_id', athleteId).eq('entry_id', found.metaId).eq('updated_at', at).select('updated_at'))
     : out.send((db) => db.from('health_entries').upsert({ owner_id: out.userId, athlete_id: athleteId, entry_id: found.metaId, ...row, deleted_at: null }, { onConflict: 'owner_id,athlete_id,entry_id', ignoreDuplicates: true }).select('updated_at')))
+  // Eine neue Zeile, und inzwischen ein neuer Schlüssel: sie geht wieder (wie in `healthSync.ts`).
+  if (!at && (await keyStands(out.supabase, out.userId, found.key)) === false) {
+    await out.send((db) => db.from('health_entries').delete().eq('owner_id', out.userId).eq('athlete_id', athleteId).eq('entry_id', found.metaId))
+    return 'failed'
+  }
   return error || !data ? 'failed' : data.length > 0 ? true : null
 }

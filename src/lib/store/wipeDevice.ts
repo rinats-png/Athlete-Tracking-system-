@@ -3,6 +3,7 @@ import { LEGACY_PREFIX, STORAGE_PREFIX } from './migrateStorage'
 import { ENTERING_KEY, UNSENT_KEY, copiesHere, forgetUnsent, unsentSlot } from './unsent'
 import { readSyncOwner } from '@/lib/supabase/syncState'
 import { AUTH_KEY, storedUser } from '@/lib/supabase/session'
+import { PUSH_LEAVING_KEY, leavePush } from '@/lib/push'
 
 /**
  * Alles löschen, was diese App auf diesem Gerät abgelegt hat.
@@ -61,7 +62,11 @@ const clearSession = (): void => {
   }
 }
 
+/** Was über das Räumen hinaus stehen bleibt: Vermerke, was noch zu Ende zu bringen ist. Sie nennen niemanden. */
+const NOTES = [CLEARING_KEY, PUSH_LEAVING_KEY]
+
 export async function wipeDevice(): Promise<WipeReport> {
+  leavePush()
   const keys: string[] = []
   // Die Zweitschrift in IndexedDB ist der Sinn der Übung: sie überlebt das
   // Leeren des localStorage ausdrücklich. Bliebe sie stehen, käme der
@@ -83,7 +88,7 @@ function clearLocal(keys: string[]): void {
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i)
       // Auch Reste des alten Namens, falls der Umzug sie je übersehen hat.
-      if (key !== CLEARING_KEY && (key?.startsWith(STORAGE_PREFIX) || key?.startsWith(LEGACY_PREFIX))) keys.push(key)
+      if (key && !NOTES.includes(key) && (key.startsWith(STORAGE_PREFIX) || key.startsWith(LEGACY_PREFIX))) keys.push(key)
     }
     for (const key of keys) localStorage.removeItem(key)
   } catch {
@@ -116,13 +121,14 @@ const SESSION_KEYS = [AUTH_KEY, 'kydon.account', 'kydon.billing', 'kydon.coachSt
  * der Anmeldung und dem, was das gelöschte Konto beim Namen nennt.
  */
 export async function wipeAccount(user: string): Promise<void> {
+  leavePush(user)
   const keepStore = storeOfOther(user)
   const others = copiesOfOthers(user)
   const mine = copiesHere().filter((c) => c.user === user)
   const goes = (key: string): boolean => {
     const account = /:([\da-f]{8}-[\da-f-]{27})$/i.exec(key)?.[1]
     if (account) return account === user
-    if (key === UNSENT_KEY || key === ENTERING_KEY || key === CLEARING_KEY) return false
+    if (key === UNSENT_KEY || key === ENTERING_KEY || NOTES.includes(key)) return false
     if (!keepStore || SESSION_KEYS.some((k) => key.startsWith(k))) return true
     // Der Bestand selbst nennt vielleicht das Konto, etwa als Trainer: er bleibt, wie er ist.
     return !key.startsWith(`${STORAGE_PREFIX}data.`) && !key.startsWith(`${STORAGE_PREFIX}sync.`) && (localStorage.getItem(key) ?? '').includes(user)

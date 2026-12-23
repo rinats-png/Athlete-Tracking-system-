@@ -5,7 +5,7 @@ Wird am Ende jeder Antwort in einer Zeile pro Punkt wiederholt und hier
 nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 `docs/entscheidungen.md`.
 
-Stand: 22. Dezember 2026
+Stand: 23. Dezember 2026
 
 ## Stand 22.12., nachts — Fremdprüfung P0 (`docs/sprint/FREMDPRUEFUNG-P0.md`)
 
@@ -13,28 +13,23 @@ Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die l
 
 | Was | Wartet auf |
 |---|---|
-| Mittel: Eine laufende Einheit wird mitten im Training beendet, wenn ein zweites Fenster ihre Person nach einer Löschung nicht mehr kennt oder auf einem frischen Gerät zwei Personen ankommen. Unter einer Minute ohne Satz spurlos (B1, B2) | Entwicklung |
-| Leicht: Ist der Bestand aus einer neueren Fassung, beendet die App die laufende Einheit (B12). Frisches Gerät: Ein getippter Wert ist nach dem ersten Abgleich weg, `tests/sync-zuordnung.spec.ts:359` ist deshalb rot (B3). Ein noch gelesener Plan geht an die zuletzt gewählte Person (B7) | Entwicklung |
-| Mittel: Geht die Uhr eines Geräts mit der älteren App vor, übergeht deren Einwilligung einen späteren Widerruf auf einem neuen Gerät, ohne Nachfrage (N1, Rest von U2) | Entwicklung |
-| Leicht: Geht die Uhr eines neuen Geräts vor und reicht die ältere App seinen Eintrag weiter, fragt ein zweites neues Gerät nach und das erste nicht (N10, Rest von M2) | Entwicklung |
-| `tests/abgleich-felder.spec.ts` ist rot: das neue Feld `rirOver5` einordnen, `strength_plateau` aus der erwarteten Liste nehmen | Entwicklung |
+| Mittel: Nach dem Aktualisieren löscht «Endgültig löschen» auch einen Befund, den ein drittes Gerät mit nachgehender Uhr inzwischen erfasst hat (C2). Vor der ersten Auslieferung lösen | Entwicklung |
+| Mittel, auf `cloud/umbau-fassungswechsel`: Ein überholtes Fenster räumt eine vergessene Einheit ohne Sicherung weg (H2). Behoben, sobald `cloud/p0-gesamt` eingemischt ist; dann nachprüfen | Entwicklung |
+| Leicht, auf `cloud/umbau-fassungswechsel`: Ist «Neu bei KYDON» offen, reagiert im überholten Fenster kein Knopf mehr (H3) | Entwicklung |
+| Breiter Prüflauf auf dem Schlussstand mit eingemischter Integration | Entwicklung |
 | Mittel: Ein offenes Fenster der bisherigen App übernimmt die neue Fassung nicht, auch nicht nach dem Neuladen; erst wenn alle Fenster zu waren (V1). Vor der ersten Auslieferung lösen. Behoben auf `cloud/umbau-fassungswechsel`, noch nicht übernommen | Entwicklung |
 | Leicht: Übernimmt ein Fenster eine neue Fassung, lädt auch das zweite neu, mitten in der Eingabe (V4). Behoben auf `cloud/umbau-fassungswechsel`, noch nicht übernommen | Entwicklung |
-| Mittel, auf `cloud/umbau-fassungswechsel`: Hat eine spätere Fassung den Bestand in einem Fenster angehoben, geht eine Messung verloren, die jemand im anderen Fenster trotz Hinweis speichert (L1). Muss schon in der ersten neuen Fassung behoben sein | Entwicklung |
-| Leicht, auf `cloud/umbau-fassungswechsel`: Nach der Übernahme verwirft das erste Öffnen des Timers eine getippte Eingabe, auch ohne Netz (L2) | Entwicklung |
+| Mittel, auf `cloud/umbau-fassungswechsel`: Hat eine spätere Fassung den Bestand in einem Fenster angehoben, geht eine Messung verloren, die jemand im anderen Fenster trotz Hinweis speichert (L1). Dort behoben, noch nicht übernommen | Entwicklung |
+| Leicht, auf `cloud/umbau-fassungswechsel`: Nach der Übernahme verwirft das erste Öffnen des Timers eine getippte Eingabe, auch ohne Netz (L2). Dort behoben, noch nicht übernommen | Entwicklung |
 | Nach der ersten Auslieferung nicht auf die bisherige App zurückrollen: sie zeigt ein leeres Gerät und kennt keine Schreibsperre (L7) | Betreiber |
 | Wechsel der App-Fassung auf einem echten iPhone und mit installierter App prüfen | Echtprüfung |
 | Ein Widerruf in der ausgelieferten älteren App kann verloren gehen, wenn ein anderes Gerät inzwischen eine Einwilligung geändert hat (M3, heute schon so). Soll die erste neue Fassung offene alte Fenster sofort ablösen? Das Fenster lädt dabei neu, auch mitten in einer Eingabe | Betreiber |
 | Die Migration `20261222150000_health_person_tombstone.sql` in einer echten Datenbank prüfen, bevor sie eingespielt wird (P10 ist nur am nachgestellten Server behoben) | Echtprüfung |
 | Unklare Reihenfolge von Einwilligung und Widerruf: gebaut ist die Nachfrage, bis dahin bleibt alles auf dem Gerät. So lassen? | Betreiber |
 | Kontolöschung vor fremdem Bestand: gebaut ist «behalten, und die Rückfrage sagt es». So lassen? | Betreiber |
-| Mittel: Die Datei der abgewiesenen Einträge gibt dem zweiten Konto Rohwerte des ersten; «Einschränkungen» und Pulszonen bleiben sichtbar (T4, T1) | Entwicklung |
-| Leicht: Die Suche nach Schreibaufrufen ohne Tor übersieht andere Schreibweisen wie `supabase?.from` (T8) | Entwicklung |
 | Das Freitextfeld «Einschränkungen» wird auch ohne Einwilligung in gesundheitsnahe Angaben abgeglichen. Gehört es auf diese Liste? | Betreiber |
-| Mittel: Schreiben mit altem Schlüssel während «Neue Phrase»; Laborwerte bleiben in der Sicherung vor einer Wiederherstellung (W4, W8) | Entwicklung |
 | Die Zyklusphase am Laborbefund fragt die App jetzt nur mit der Einwilligung für den Zyklus ab. So lassen? | Betreiber |
-| Vier Prüffälle nachführen oder klären: `fremdpruefung-loeschen` K6 (ersetzt durch B11), `abnahme-a11y:964` (Mangel ist behoben), `schutz-schmerz:69`, `umbau-maengel:240` | Entwicklung |
-| Mittel und leicht: Löschung nach «Eigenen Bestand beginnen», Importmeldung (FP5, FP10) | Entwicklung |
+| Drei Prüffälle nachführen oder klären: `abnahme-a11y:964` (Mangel ist behoben), `schutz-schmerz:69`, `umbau-maengel:240` | Entwicklung |
 
 ## Stand 22.12., abends — Mehrere Konten an einem Gerät (Zweig `cloud/p0-gesamt`)
 
@@ -53,26 +48,39 @@ Behoben (FP1 bis FP4, FP11 der Fremdprüfung): Meldet sich ein zweites Konto an,
 
 | Was | Wartet auf |
 |---|---|
-| Push am geteilten Gerät: nach dem Abmelden bleibt das Gerät beim ersten Konto angemeldet, dessen Meldungen kommen weiter an, und das zweite Konto kann Push dort nicht einschalten. Beim Abmelden abbestellen? | Betreiber |
+| Push am geteilten Gerät: behoben (`docs/push.md`, «Geteiltes Gerät»). War Push schon vor dieser Fassung eingeschaltet und meldet sich das Konto ab, bevor die neue Fassung einmal mit Netz gelaufen ist, bleibt seine Adresse am Server stehen, bis der Push-Dienst sie als ungültig meldet. Auf dem Gerät kommt trotzdem nichts mehr an | zur Kenntnis |
+| Push am echten Browser nachprüfen: abmelden, zweites Konto einschalten, zurück zum ersten. In den Prüffällen sind Browser und Server nachgebildet | Echtprüfung |
 | «Konto löschen»: Scheitert der Dienst erst beim letzten Schritt (`auth_delete_failed`), sind die Daten schon weg, das Konto besteht aber noch. Die App sagt, dass der Ausgang unklar ist, und bietet den zweiten Versuch und das Räumen des Geräts an. Die Edge Function selbst ist im Teststack nie gelaufen | Echtprüfung |
-| Ein Fenster, das noch unter dem früheren Konto offen steht, zeigt dessen Gesundheitsangaben bis zum Neuladen. Sofort ausblenden hiesse, eine offene Eingabe zu verwerfen | Betreiber |
+
+## Stand 23.12. — Eine Eingabe gehört ihrer Person (Zweig `cloud/p0-gesamt`)
+
+Behoben (Z1, Z2, Z7, Z8, Z10, Z13 der Fremdprüfung und verwandte Wege): Was für jemanden begonnen wurde, wird für diese Person gespeichert oder als Sicherung mit ihrem Namen abgelegt, auch wenn es erst fertig wird, nachdem jemand anderes gewählt ist, auch nach einem Neuladen und auch wenn sie inzwischen gelöscht ist. Mit der Rolle «Beides» stellt ein zweites Fenster das erste nicht mehr um. Ein Fenster, das noch unter dem früheren Konto offen steht, ist verdeckt, sobald sich ein anderes Konto anmeldet; die Eingabe dahinter bleibt. Die Zyklusphase am Laborbefund fragt die App nur mit der Einwilligung für den Zyklus. Aufbau: `docs/architecture.md` §5. Fälle: `tests/sync-eingabe.spec.ts`, `tests/sync-zuordnung.spec.ts`, `tests/fremdpruefung-zuordnung.spec.ts`. Gegen den nachgestellten Server geprüft: **keine Abnahme**.
+
+| Was | Wartet auf |
+|---|---|
+| Damit nach einem Neuladen noch dasteht, wer verschwunden ist, merkt sich das Gerät diese Person bis zu 48 Stunden: Name, Geschlecht, Geburtsdatum und Einwilligung, sonst nichts, je Konto. Kürzer? | Betreiber |
+| Meldet sich das frühere Konto ab und niemand anderes an, zeigt ein zweites offenes Fenster seinen Inhalt weiter, bis sich jemand anmeldet | zur Kenntnis |
+| Ohne die Stufe und unter 18 bleiben die eigenen Gesundheitsangaben und das Peak-Week-Protokoll erreichbar: ansehen, ausgeben, löschen, widerrufen, Freigabe zurückziehen, Zweitschrift nachführen oder löschen (`features/health/OwnHealth.tsx`, Fälle `tests/gesundheitStufe.spec.ts`). Erfassen und Auswerten, Preise und Freischaltung sind unverändert | zur Kenntnis |
+| Vor dem Bestand eines anderen Kontos fehlen jetzt auch die Einschränkungen und der Puls von Einheiten samt Zonen (`foreignStore.ts`, `withoutPrivate`). Offen bleibt: beides geht wie bisher ohne die Einwilligung für gesundheitsbezogene Daten in den Abgleich, weil `athleteWithoutSensitive` es nicht führt. Der Einwilligungstext nennt den Puls von Einheiten, die Einschränkungen nicht | Entscheid Betreiber: Texte und Umfang der Einwilligung |
+| Beginnt ein zweites Konto seinen eigenen Bestand, warten noch nicht abgeglichene Löschungen von Personen und Gesundheitseinträgen auf das erste Konto (`kydon.sync.deleted.v1:<Konto>`, nur Kennung und Zeitpunkt). Kommt es an dieses Gerät zurück, fragt der Abgleich bei Personen nach und räumt die Einträge auf dem Server. Kommt es nur an einem anderen Gerät zurück, weiss dort niemand von der Löschung. Messungen, Tagebuch und Training, ohne Netz gelöscht, kommen vom Server wieder | zur Kenntnis |
+| Schon gespeicherte Zyklusphasen bleiben am Befund, auch ohne Einwilligung für den Zyklus; an den Trainer gehen sie nicht. Löschen? | Betreiber |
 
 ## Stand 22.12., abends — Verschlüsselter Abgleich der Gesundheitsangaben (Zweig `cloud/p0-gesamt`)
 
-Behoben: einzeln Gelöschtes und Widerrufenes ist auf dem Server ohne Inhalt und kommt von keinem Gerät zurück; geschrieben wird nur, was noch so dasteht wie gelesen; die Geräteuhr entscheidet nur noch, wenn zwei Geräte denselben Eintrag geändert haben. Ob eine Einwilligung gilt, entscheidet keine Uhr mehr: jede Zusage hat eine Kennung, ein Widerruf trifft die Zusagen, die das Gerät kannte (W1 bis W3, E1 bis E9, G1 bis G11, P2, P3, P10 der Fremdprüfung; lokaler Bestand Version 54, vorläufig). Aufbau: `docs/architecture.md` §5. Gegen den nachgestellten Server geprüft: **keine Abnahme**.
+Behoben: einzeln Gelöschtes und Widerrufenes ist auf dem Server ohne Inhalt und kommt von keinem Gerät zurück; geschrieben wird nur, was noch so dasteht wie gelesen; die Geräteuhr entscheidet nur noch, wenn zwei Geräte denselben Eintrag geändert haben. Ob eine Einwilligung gilt, entscheidet keine Uhr mehr: jede Zusage hat eine Kennung, ein Widerruf trifft die Zusagen, die das Gerät kannte (W1 bis W3, E1 bis E9, G1 bis G11, P2, P3, P10 der Fremdprüfung; lokaler Bestand Version 53). Aufbau: `docs/architecture.md` §5. Gegen den nachgestellten Server geprüft: **keine Abnahme**.
 
 | Was | Wartet auf |
 |---|---|
 | Fälle G1–G8 am echten Stack nachprüfen (`tests/real/gesundheit.real.ts`) | Echtprüfung |
 | Migration `20261222140000_health_entries_touch_insert.sql` einspielen? Beim Anlegen setzt dann der Server den Zeitpunkt. Die App setzt sie nicht voraus | Betreiber |
 | Migration `20261222150000_health_person_tombstone.sql` einspielen? Mit dem Grabstein eines Athleten vermerkt der Server dann seine Gesundheitszeilen als gelöscht, und ihre Frist von 90 Tagen läuft. Entfernt wird dabei nichts: welche Zeile die Widerrufe trägt, kann der Server nicht wissen. Zweite Sicherung, die App setzt sie nicht voraus; darum steht sie nicht in der Sammeldatei. Reihenfolge: vor oder nach der App, beides geht; `20261222130000_consent_cleared.sql` dagegen gehört vor die App | Betreiber |
-| Ist unklar, ob eine Einwilligung noch gilt (Widerruf und neue Zusage auf zwei Geräten ohne Wissen voneinander, neue Phrase, Stand aus einer Datei, Einträge ohne jede Einwilligungszeile), hält die App die Einträge zurück und fragt im Gesundheitsprofil. Vorsichtige Fassung; soll in einem dieser Fälle etwas ohne Rückfrage gelten? | Betreiber |
+| Ist unklar, ob eine Einwilligung noch gilt (Widerruf und neue Zusage auf zwei Geräten ohne Wissen voneinander, jede neue Einwilligung in einer älteren App nach einem Widerruf auf einem neuen Gerät, neue Phrase, Stand aus einer Datei, Einträge ohne jede Einwilligungszeile), hält die App die Einträge zurück und fragt im Gesundheitsprofil. Vorsichtige Fassung; soll in einem dieser Fälle etwas ohne Rückfrage gelten? | Betreiber |
 | Voll greift der Schutz erst, wenn alle Geräte eines Kontos die neue Fassung haben. Eine ältere App zeigt nach Widerruf und neuer Einwilligung «widerrufen»; widerruft sie und willigt vor dem nächsten Abgleich neu ein, erfahren die anderen Geräte von dem Widerruf nichts. Schreibt sie nach einem Widerruf an den Einwilligungen, gehen die laufenden Freigaben der Kategorie. Geht die Uhr der älteren App nach, sendet sie ihren eigenen Widerruf nie: sie hält den Serverstand für neuer und übernimmt ihn. Das lässt sich nur dort beheben, durch die neue Fassung | Auslieferung |
+| Bestandsgeräte beim Aktualisieren: Was in der früheren Fassung gelöscht oder widerrufen wurde und den Server nie erreichte, kommt nicht mehr still zurück. Die App hält es beim ersten Gesundheitsabgleich zurück und fragt einmal: «Auf diesem Gerät fehlen n Einträge, die im Konto noch liegen.» (Wiederherstellen / Endgültig löschen). Fehlt eine Kategorie ganz, fragt sie zuerst, ob deren Einwilligung noch gilt. Das trifft auch, wer nur den letzten Eintrag einer Kategorie gelöscht hat. Wortlaut in Ordnung? | Betreiber; Fälle A1, A3 am echten Stack |
 | Freigaben von vorher haben keinen Vermerk. Ohne Phrase auf dem Gerät lässt sich nicht nachsehen, ob es einen gibt; sie bleiben, solange dort kein Widerruf bekannt ist | Auslieferung |
 | Gelöschte Personen: die App entfernt ihre Zeilen in `health_entries` jetzt selbst, auch nachträglich; ein Gerät ohne Phrase vermerkt sie nur als gelöscht, dann räumt das nächste mit Phrase oder die Frist von 90 Tagen. Offen bleibt, wer den Grabstein nicht mehr sieht (älter als 90 Tage und auf keinem Gerät vermerkt), wer den Abgleich ausgeschaltet hat und wer die App nicht mehr öffnet | Betreiber |
 | Ein Gerät, das länger als 90 Tage ohne Netz war, bringt Gelöschtes zurück: so lange bleibt der Löschvermerk auf dem Server | Betreiber |
 | Wird ein Eintrag gelöscht, verschwindet er auch aus der Abschrift beim Trainer. Hat der Mensch andere Einträge seit der Freigabe geändert, fehlen auch diese, bis er auffrischt (die alte Fassung hat die App nicht mehr); der Bildschirm sagt, dass sich etwas geändert hat. Freigaben von vorher lassen sich nicht kürzen, sie enden mit der ersten Löschung | zur Kenntnis |
-| Das Gesundheitsprofil liegt hinter der Stufe Elite. Nach einem Wechsel auf eine kleinere Stufe sind Widerruf und Entzug von Freigaben dort nicht mehr erreichbar | Betreiber |
 | Die Zyklusphase am Laborbefund geht nicht mehr mit der Laborfreigabe mit. Freigaben von vorher enthalten sie, bis sie aufgefrischt oder entzogen werden. Gehört sie unter die Einwilligung «Laborwerte» oder «Zyklus»? | Betreiber |
 
 ## Stand 22.12. — Abgleich: Bestand und Widerruf (Zweig `cloud/p0-bestand`)
@@ -83,6 +91,8 @@ Behoben aus `docs/sprint/GEGENPRUEFUNG-ABGLEICH.md`: Nr. 3, 4, 7, 8, 9, 11 und d
 |---|---|
 | 20c und 20d am echten Stack nachprüfen (250 Athleten; Widerruf bis nichts mehr im Konto steht) | Echtprüfung |
 | Migration `20261222130000_consent_cleared.sql` einspielen, **bevor** die App ausgeliefert wird; ohne sie räumt jedes Gerät einmal wie bisher | Betreiber |
+| Vor der Auslieferung fünf Edge Functions mit ausliefern: `delete-account`, `create-checkout`, `billing-portal`, `change-plan`, `phrase`. Bis jetzt erlaubten sie im Browser zwei Köpfe nicht, die die App immer mitschickt (`apikey`, `x-client-info`); danach müsste der Browser den Aufruf abbrechen. Ob «Konto löschen» und Bezahlen heute draussen scheitern, ist nicht gemessen; man sieht es an der Antwort auf die Voranfrage (OPTIONS) oder in der Browserkonsole | Betreiber |
+| Alte Fassungen am Server abweisen? Jede Anfrage trägt ab jetzt die Schemanummer (`X-Client-Info`). Abgewiesen wird nichts; Vorschlag und Grenzen in `ABGLEICH-REGRESSION.md` auf `cloud/s-supabase` | Betreiber |
 | Widerruf eines Trainers, der im Team arbeitet: sein eigenes Konto wird erst geräumt, wenn das Gerät wieder mit dem eigenen Bestand arbeitet. Reicht das (mit Hinweis im Profil), oder soll der Server sofort räumen? | Betreiber |
 | Beispielathleten und quittierte Gesundheitshinweise, die früher schon ins Konto gelangt sind, werden nicht von selbst entfernt (Hinweise: nur durch Widerruf) | Betreiber |
 
@@ -170,7 +180,7 @@ Unbeteiligte Gegenprüfung: Funde zu Satzformen, Uhr und Notizweg behoben; drei 
 | Was | Wartet auf |
 |---|---|
 | Wiedereinstieg nach Verletzung: nur Entwurf und reine Logik (`docs/training/ENTWURF-WIEDEREINSTIEG.md`). Speicherort, Einwilligung, Sichtbarkeit, Einordnung als Medizinprodukt offen | Betreiber, rechtliche Prüfung, Fachperson |
-| Einzeln gelöschte Gesundheitseinträge erreichen den Server nicht: `planHealthPush` bildet dafür nie einen Löschvermerk. Auch der Widerruf einer Kategorie räumt den Server nicht in jedem Fall | Bearbeiter des Abgleichs (P0) |
+| Behoben auf `cloud/p0-gesamt`, nicht abgenommen: einzeln gelöschte Gesundheitseinträge und der Widerruf einer Kategorie räumen den Server | Prüfung am echten Stack |
 | Kampfzeiten Judo, Ringen, BJJ, Taekwondo, Karate, Muay Thai: Verbandsseiten untersagen das Auslesen oder waren nicht prüfbar. Die Uhr startet neutral, die Zeit stellt der Nutzer ein. Zahlen von Hand nachtragen oder Verbände anfragen? | Betreiber |
 | Alle Uhr- und Satzformate sind ungeprüft (nur Lesung durch Modelle) | Fachperson |
 | Freies Training: Ein abgehakter Satz ohne Wiederholungen, Zeit oder Strecke (zum Beispiel nur mit Last) zählt auf dem Bildschirm als erfasst, fehlt danach aber ohne Hinweis im Trainingslog. Vorschlag: Hinweis am Satz, neuer Text in 8 Sprachen | Sitzung Training |

@@ -32,6 +32,11 @@ export function UnsentCopies() {
           ? t('sync.unsentDeleted', { count: c.count, date: formatDate(c.at, locale), name: c.deleted.name || t('coach.unnamed') })
           : t(c.kind === 'store' ? 'sync.unsentStore' : c.kind === 'entered' ? 'sync.unsentEntered' : c.kind === 'gone' ? 'sync.unsentGone' : c.owner ? 'sync.unsent' : 'sync.unsentUnknown', { count: c.count, date: formatDate(c.at, locale) })}
       </p>
+      {!c.deleted && c.who && (
+        <p className="font-medium" data-testid="sync-unsent-who">
+          {c.who.more > 0 ? t('sync.unsentForMore', { names: c.who.names.join(', '), count: c.who.more }) : t('sync.unsentFor', { names: c.who.names.join(', ') })}
+        </p>
+      )}
       {asking === c.at && <p className="font-medium">{t('sync.unsentAsk')}</p>}
       {failed && <p role="alert" className="text-critical">{t('sync.unsentFailed')}</p>}
       <div className="flex flex-wrap gap-2">

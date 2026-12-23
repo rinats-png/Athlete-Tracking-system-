@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { parseActiveWorkout, type ActiveWorkout } from '@/domain/activeWorkout'
-import { readSyncOwner, tabAccount } from '@/lib/supabase/syncState'
+import { handOverKey, readSyncOwner, tabAccount } from '@/lib/supabase/syncState'
 
 /**
  * Zwischenstand der laufenden Einheit auf diesem Gerät (`domain/activeWorkout.ts`).
@@ -32,16 +32,7 @@ function keyNow(): string {
 
 /** Der Bestand von `owner` macht dem von `user` Platz: seine laufende Einheit wartet auf ihn. */
 export function handOverActiveWorkout(owner: string, user: string | null): void {
-  try {
-    const theirs = localStorage.getItem(KEY)
-    if (theirs) localStorage.setItem(`${KEY}:${owner}`, theirs)
-    const mine = user && localStorage.getItem(`${KEY}:${user}`)
-    if (mine) localStorage.setItem(KEY, mine)
-    else localStorage.removeItem(KEY)
-    if (user) localStorage.removeItem(`${KEY}:${user}`)
-  } catch {
-    /* Kein Platz: der Zettel bleibt, wo er ist. */
-  }
+  handOverKey(KEY, owner, user)
   window.dispatchEvent(new Event(EVENT))
 }
 

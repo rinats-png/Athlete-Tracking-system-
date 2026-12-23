@@ -1,5 +1,5 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { screenKeyFor } from '@/routes/screenKey'
+import { useScreenKey } from '@/routes/useScreenKey'
 import { AppHeader } from '@/features/dashboard/AppHeader'
 import { BottomNav, dockItemsFor, dockKeyForPath, headerProfileFor, navItemsFor, navKeyForPath, pathForNavKey } from '@/features/dashboard/BottomNav'
 import { Fragment, lazy, Suspense, useEffect, useState } from 'react'
@@ -11,6 +11,7 @@ import { usePageTracking } from '@/features/shared/usePageTracking'
 import { AnalyticsConsentStrip } from '@/features/shared/AnalyticsConsent'
 import { AdminBar } from '@/features/admin/AdminLink'
 import { usePushDueSync } from '@/features/push/usePushDueSync'
+import { PUSH_CHANGED, pushOffered } from '@/lib/push'
 import { useTrainingReminders } from '@/features/push/useTrainingReminders'
 import { useCalendarFeedRefresh } from '@/features/plan/useCalendarFeedRefresh'
 import { WhatsNewDialog } from '@/features/whatsNew/WhatsNewDialog'
@@ -20,7 +21,7 @@ import { AreaSwitch } from '@/features/dashboard/AreaSwitch'
 import { syncAccountRole } from '@/features/auth/roleSync'
 import { SyncAttentionNotice } from '@/features/shared/SyncAttentionNotice'
 import { ForeignStoreNotice } from '@/features/shared/ForeignStore'
-import { GoneNotice } from '@/features/shared/GoneNotice'
+import { GoneNotice, useGoneNotice } from '@/features/shared/GoneNotice'
 import { useActiveWorkout } from '@/lib/activeWorkout'
 import { useQuickTimer, useQuickTimerOpen } from '@/lib/quickTimer'
 import { useForgottenWorkout } from '@/features/workout/useForgottenWorkout'
@@ -38,6 +39,9 @@ const ActiveWorkoutBar = lazy(() => Promise.all([import('@/features/workout/Acti
 
 // Vergessene Einheit gesichert (3-h-Regel): nur nachgeladen, wenn es etwas zu melden gibt.
 const ForgottenNotice = lazy(() => Promise.all([import('@/features/workout/ForgottenNotice'), loadExtra()]).then(([m]) => m))
+
+// Push ging mit dem Abmelden aus: beim Wiederkommen anbieten, nicht von selbst einschalten.
+const PushOffer = lazy(() => Promise.all([import('@/features/push/PushOffer'), loadExtra()]).then(([m]) => m))
 
 // Timer für überall: nur nachgeladen, wenn er läuft oder geöffnet wird.
 const QuickTimerPanel = lazy(() => Promise.all([import('@/features/workout/QuickTimerPanel'), loadExtra()]).then(([m]) => m))
@@ -70,13 +74,20 @@ export function AppShell() {
     void syncAccountRole()
   }, [])
   usePageTracking(pathname)
-  const { mode, storageBlocked, role, loadReport, foreign, gone, refusedGone, screenOpened, activeAthleteId } = useAppData()
+  const { mode, storageBlocked, role, loadReport, foreign, gone, screenOpened, activeAthleteId } = useAppData()
   useEffect(screenOpened, [pathname, screenOpened])
-  const someoneGone = gone.shown != null || refusedGone != null
+  const screen = useScreenKey(pathname, role, activeAthleteId, gone.yielded?.from ?? null)
+  const someoneGone = useGoneNotice()
   const workout = useActiveWorkout()
   useForgottenWorkout()
   const [autoSaved, setAutoSaved] = useState(() => readAutoSaved() != null)
   useEffect(() => onAutoSavedChange(() => setAutoSaved(readAutoSaved() != null)), [])
+  const [offerPush, setOfferPush] = useState(pushOffered)
+  useEffect(() => {
+    const look = () => setOfferPush(pushOffered())
+    window.addEventListener(PUSH_CHANGED, look)
+    return () => window.removeEventListener(PUSH_CHANGED, look)
+  }, [])
   const timer = useQuickTimer()
   const [timerOpen, setTimerOpen] = useQuickTimerOpen()
   // Auf dem eigenen Bildschirm der Einheit (und in der Zusammenfassung) braucht es die Leiste nicht.
@@ -92,7 +103,7 @@ export function AppShell() {
   if (kiosk) {
     return (
       <main id="main" className="min-h-dvh">
-        {foreign && <div className="px-4 pt-4"><ForeignStoreNotice /></div>}
+        {foreign === 'store' && <div className="px-4 pt-4"><ForeignStoreNotice /></div>}
         {someoneGone && <div className="px-4 pt-4"><GoneNotice /></div>}
         <Outlet />
       </main>
@@ -120,6 +131,8 @@ export function AppShell() {
 
       <main
         id="main"
+        onInputCapture={screen.touch}
+        onClickCapture={screen.touch}
         className={
           // Die fixierte Leiste nimmt keinen Platz im Fluss ein — hier wird er
           // reserviert, damit der letzte Inhalt nicht darunter liegt.
@@ -141,7 +154,7 @@ export function AppShell() {
             <DataLoadNotice />
           </Suspense>
         )}
-        {foreign ? <ForeignStoreNotice /> : <SyncAttentionNotice attention={syncAttention === 'otherAccount' ? null : syncAttention} />}
+        {foreign === 'store' ? <ForeignStoreNotice /> : <SyncAttentionNotice attention={syncAttention === 'otherAccount' ? null : syncAttention} />}
         {someoneGone && <GoneNotice />}
         <AdminBar />
         <AnalyticsConsentStrip />
@@ -150,8 +163,13 @@ export function AppShell() {
             <ForgottenNotice />
           </Suspense>
         )}
+        {offerPush && pathname === '/' && (
+          <Suspense fallback={null}>
+            <PushOffer />
+          </Suspense>
+        )}
         <AreaSwitch show={pathname === '/' || pathname === '/mehr'} />
-        <Fragment key={screenKeyFor(pathname, role, activeAthleteId)}>
+        <Fragment key={screen.key}>
           <Outlet />
         </Fragment>
         {showWorkout && (

@@ -68,6 +68,12 @@ const rowOf = (health: StoredHealth, category: HealthCategory) => health.consent
 
 /** Ob ein Zeitpunkt in dieser Fassung geschrieben ist: mehr als drei Stellen nach der Sekunde. */
 export const isMarked = (at: string): boolean => /\.\d{4,}Z$/.test(at)
+/**
+ * Unter welcher Zusage ein Eintrag entstand, wenn zwei Fassungen es verschieden
+ * sagen; `first` ist die, die sonst gilt. Eine ältere App lässt die Kennung weg,
+ * und eine alte ist vielleicht nur ergänzt (`labelled`): dann gilt die neue.
+ */
+export const grantLabel = (first: string | undefined, other: string | undefined): string | undefined => (first && (isMarked(first) || !other || !isMarked(other)) ? first : (other ?? first))
 /** Millisekunden. Die zusätzlichen Stellen zählen nicht; nicht jeder Browser liest sie gleich. */
 const ms = (at: string): number => Date.parse(at.replace(/(\.\d{3})\d+Z$/, '$1Z'))
 const canonical = (at: string): string => (isMarked(at) || Number.isNaN(ms(at)) ? at : new Date(at).toISOString())
@@ -99,6 +105,12 @@ const unclear = (at: string) => `alt:${at}`
  * einem Widerruf. Für eine Kopie unter anderer Kennung gilt das nicht (`recognised`).
  */
 const fromAFile = (at: string) => `datei:${at}`
+/**
+ * Der Zweifel, weil auf diesem Gerät alles fehlt, was es zu der Zusage schon
+ * einmal hatte (`doubtMissing`). Er gilt nur hier: auf den Server geht er nicht.
+ */
+const missingHere = (since: string) => `fehlt:${since}`
+const onlyHere = (doubt: string): boolean => doubt.startsWith('fehlt:')
 
 // --- Listen --------------------------------------------------------------------
 
@@ -161,12 +173,16 @@ function rowFrom(category: HealthCategory, { grants, withdrawals }: Lists): Heal
   return { category, grantedAt: now?.at ?? null, withdrawnAt, version: now?.version ?? '', ...lists }
 }
 
-/** Die alten Zusagen aus `own`, die `other` nicht kennt, während es von einem Widerruf weiss, nach dessen Uhr sie widerrufen wären: unklar. */
+/**
+ * Die alten Zusagen aus `own`, die `other` nicht kennt, während es von einem Widerruf weiss, den hier niemand kennt:
+ * unklar, gleich in welcher Reihenfolge die beiden Uhren sie nennen. Das kostet eine Nachfrage, wenn jemand nach dem
+ * Widerruf auf dem älteren Gerät neu eingewilligt hat; ob er davon wusste, sagt die ältere App nicht.
+ */
 function strangers(own: Lists, other: Lists): Grant[] {
   const news = other.withdrawals.filter((w) => !own.withdrawals.some((x) => x.at === w.at))
   return own.grants.map((g) => {
-    const late = !isMarked(g.at) && !grantOf(other.grants, g.at) && news.some((w) => order(w.at, g.at) >= 0 && !g.knew.includes(w.at) && !w.grants.some((x) => sameGrant(x, g.at)))
-    return late ? { ...g, doubts: union(g.doubts, [unclear(g.at)]) } : g
+    const strange = !isMarked(g.at) && !grantOf(other.grants, g.at) && news.some((w) => !g.knew.includes(w.at) && !w.grants.some((x) => sameGrant(x, g.at)))
+    return strange ? { ...g, doubts: union(g.doubts, [unclear(g.at)]) } : g
   })
 }
 
@@ -331,6 +347,14 @@ function only(health: StoredHealth, wanted: (s: Standing) => boolean): StoredHea
 }
 /** Die Gesundheitsschicht ohne das, was widerrufen ist. */
 export const withoutWithdrawn = (health: StoredHealth): StoredHealth => only(health, (s) => s !== 'ended')
+/** Alles, was je widerrufen wurde. Leer: niemand hat etwas widerrufen. */
+export const withdrawalsOf = (health: StoredHealth): string[] => health.consents.flatMap((c) => listsOf(c).withdrawals.map((w) => `${c.category}/${w.at}`))
+/** Eine Kopie von früher, gemessen an dem, was inzwischen widerrufen ist. Dasselbe Objekt, wenn nichts wegfällt. */
+export function withoutWithdrawnSince(copy: StoredHealth, now: StoredHealth): StoredHealth {
+  const known = { ...copy, consents: mergeConsents(copy.consents, now.consents) }
+  const left = withoutWithdrawn(known)
+  return left === known ? copy : left
+}
 /** Was gezeigt, gerechnet, gesendet und freigegeben werden darf. */
 export const withoutHeld = (health: StoredHealth): StoredHealth => only(health, (s) => s === 'valid')
 
@@ -495,6 +519,32 @@ export function doubtUnconfirmed(consents: HealthConsent[], confirmed: HealthCon
     return rowFrom(c.category, { ...lists, grants })
   })
 }
+
+/**
+ * Von diesen Kategorien ist hier nichts mehr da, obwohl das Gerät schon etwas
+ * davon hatte. Vielleicht war es ein Widerruf: die Fassungen bis Schema 42
+ * verloren ihn wieder, wenn ein anderes Gerät inzwischen die Einwilligungen neu
+ * geschrieben hatte. Bis jemand antwortet, gelten sie auf diesem Gerät nicht.
+ */
+export function doubtMissing(health: StoredHealth, categories: HealthCategory[], since: string): StoredHealth {
+  const doubt = missingHere(since)
+  let next = health
+  for (const category of categories) {
+    const lists = listsOf(rowOf(health, category))
+    // Schon gefragt, vielleicht auch schon beantwortet.
+    if (lists.grants.some((g) => g.doubts.includes(doubt) || g.knew.includes(doubt))) continue
+    if (!lists.grants.some((g) => standing(lists, g.at) === 'valid')) continue
+    next = replaceRow(next, rowFrom(category, { ...lists, grants: lists.grants.map((g) => (standing(lists, g.at) === 'valid' ? { ...g, doubts: union(g.doubts, [doubt]) } : g)) }))
+  }
+  return next
+}
+/** Was andere Geräte davon wissen sollen: ohne den Zweifel, der nur hier gilt. */
+export const sharedConsents = (consents: HealthConsent[]): HealthConsent[] =>
+  consents.map((c) => {
+    const lists = listsOf(c)
+    if (!lists.grants.some((g) => g.doubts.some(onlyHere))) return c
+    return rowFrom(c.category, { ...lists, grants: lists.grants.map((g) => ({ ...g, doubts: g.doubts.filter((d) => !onlyHere(d)) })) })
+  })
 
 /** Das Gegenstück auf dem Gerät, das den Schlüssel wechselt: was hier gilt, gilt danach ohne Rückfrage. */
 export const confirmGrants = (consents: HealthConsent[], doubt: string): HealthConsent[] =>

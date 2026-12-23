@@ -209,7 +209,12 @@ test('K6 ein Fenster zeigt noch A, angemeldet ist inzwischen B: «Konto löschen
   await context.route('**/functions/v1/delete-account', (r) => { gerufen += 1; return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, body: '{"ok":true}' }) })
   const zwei = await fenster(context, '/impressum')
   await zwei.evaluate((s) => localStorage.setItem('kydon.auth', s), JSON.stringify(stubSession(undefined, USER)))
-  await loeschen(page)
+  // Das Fenster ist inzwischen verdeckt (`WindowCover`), der Knopf steht noch dahinter: was dort ausgelöst wird, zählt genauso.
+  await expect(page.getByTestId('window-cover')).toBeVisible({ timeout: 20_000 })
+  for (const knopf of ['delete-account', 'delete-account-confirm']) {
+    await expect(page.getByTestId(knopf)).toBeHidden()
+    await page.getByTestId(knopf).dispatchEvent('click')
+  }
   await page.waitForTimeout(2_000)
   expect(gerufen).toBe(0)
   expect(vonMir(await liegt(page))).toEqual(['QBESTAND', '4817', 'QMEINE', 'QSCHLUESSEL'])

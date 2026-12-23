@@ -4,6 +4,9 @@ import type { StoredData } from '../src/lib/store/localStore'
 import { parseStoredData, type HealthCategory } from '../src/lib/store/schema'
 import { keepMemory } from '../src/lib/supabase/healthMemory'
 import { noteHealthChange } from '../src/lib/supabase/retractionQueue'
+import { missingToAsk, noteMissingDropped } from '../src/lib/supabase/healthMissing'
+import { wantBack } from '../src/lib/supabase/healthRun'
+import { markEntriesGone } from '../src/lib/health/sync'
 
 /**
  * Was `syncKern.ts` vom Abgleich bündelt: der unveränderte Quelltext der App.
@@ -33,4 +36,17 @@ export function beantworteZusage(athleteId: string, category: HealthCategory, gi
   localStorage.setItem('kydon.data.v1', JSON.stringify(keepMemory(before, markDeletions(before, next))))
   const health = (d: StoredData) => d.athletes.find((a) => a.id === athleteId)!.health
   noteHealthChange(athleteId, health(before), health(next))
+}
+
+const bestand = (): StoredData => parseStoredData(JSON.parse(localStorage.getItem('kydon.data.v1')!)).data!
+/** Wonach «Auf diesem Gerät fehlen n Einträge» fragt. */
+export const fehlende = (athleteId: string): string[] => missingToAsk(bestand().athletes.find((a) => a.id === athleteId)!).map((m) => m.entryId).sort()
+/** Die Antwort darauf, wie die Knöpfe in `MissingQuestion.tsx`. */
+export function beantworteFehlende(athleteId: string, holen: boolean): void {
+  const before = bestand()
+  const ask = missingToAsk(before.athletes.find((a) => a.id === athleteId)!)
+  if (holen) return wantBack(athleteId, ask.map((m) => m.row))
+  const ids = ask.map((m) => m.entryId)
+  localStorage.setItem('kydon.data.v1', JSON.stringify({ ...before, athletes: before.athletes.map((a) => (a.id === athleteId ? markEntriesGone(a, ids, new Date().toISOString()) : a)) }))
+  noteMissingDropped(athleteId, ids)
 }

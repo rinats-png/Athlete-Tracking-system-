@@ -1,11 +1,12 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { getHealthKey } from '@/lib/store/backup'
-import { checkVerifier, decryptJson, encryptJson, opaqueId, type HealthKeys } from '@/lib/health/crypto'
+import { decryptJson, encryptJson, opaqueId, type HealthKeys } from '@/lib/health/crypto'
 import { asStored, metaData, metaOf, withdrawalsOnly } from '@/lib/health/sync'
 import type { StoredData } from '@/lib/store/localStore'
 import { getSupabase } from './client'
 import { deviceId } from './device'
 import { readMemory, remember } from './healthMemory'
+import { keyStands } from './healthMetaRow'
 import { readHealthRun, writeHealthRun } from './healthRun'
 import { mayLeave, type Outgoing } from './outgoing'
 import { storedUser } from './session'
@@ -188,9 +189,8 @@ export async function clearGonePeople(read: () => StoredData): Promise<boolean> 
   const ok = await clearPeople(scope, [...gone], async () => {
     const key = await getHealthKey(uid)
     if (!key) return null
-    const { data, error } = await supabase.from('accounts').select('health_verifier').eq('id', uid).maybeSingle()
-    if (error) return 'failed'
-    return !data || (typeof data.health_verifier === 'string' && (await checkVerifier(key, data.health_verifier))) ? key : null
+    const stands = await keyStands(supabase, uid, key)
+    return stands == null ? 'failed' : stands ? key : null
   })
   if (ok && gone.size === marks.filter((m) => !read().athletes.some((a) => a.id === m.id)).length) cleared = asked
   return ok

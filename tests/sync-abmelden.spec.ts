@@ -514,6 +514,26 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
     expect(JSON.stringify(await copyData(page, TRAINER))).toContain('Eigene Einheit')
   })
 
+  test('was am Bestand von A nicht zu lesen war, geht mit ihm: B bekommt es nicht, A findet es wieder', async ({ browser }) => {
+    const raw = [{ kind: 'health.labs', id: 'a1/l9', reason: 'invalid', raw: { note: 'QROHWERT' }, savedAt: AT, schemaVersion: 1 }]
+    const { server, page, context } = await handedOver(browser, { 'kydon.quarantine.v1': JSON.stringify(raw) })
+    const where = () => page.evaluate(() => Object.keys(localStorage).filter((k) => localStorage.getItem(k)!.includes('QROHWERT')))
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('foreign-begin').click()
+    await expect.poll(async () => JSON.stringify(await storeOf(page)) ?? '').not.toMatch(/Ada|Bea/)
+    expect(await where()).toEqual([`kydon.quarantine.v1:${USER}`])
+    const mine = blankStore()
+    Object.assign(mine.athletes[0], { name: 'Tomke', workouts: [workout('t1', 'Eigene Einheit')] })
+    await setKeys(page, { 'kydon.data.v1': JSON.stringify(mine), 'kydon.mode': 'own' })
+    await settle(page)
+
+    await backToFirst(page, context, server)
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('foreign-begin').click()
+    await expect.poll(async () => JSON.stringify(await storeOf(page)) ?? '').not.toContain('Tomke')
+    expect(await where()).toEqual(['kydon.quarantine.v1'])
+  })
+
   test('lässt sich der Bestand nicht beiseitelegen, bleibt alles stehen, und die Meldung sagt es', async ({ browser }) => {
     const { page, before } = await handedOver(browser)
     await page.goto('/', { waitUntil: 'domcontentloaded' })
@@ -603,12 +623,13 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
     await signOut(page)
     await serverAs(context, server, TRAINER)
     await signIn(page)
-    // Der Wechsel ist im alten Reiter zu sehen, bevor gespeichert wird; die Eingabe steht noch da.
-    await expect.soft(notice(old)).toBeVisible()
+    // Der Wechsel ist im alten Reiter zu sehen, bevor gespeichert wird: er zeigt nichts mehr, die Eingabe steht noch dahinter.
+    await expect(old.getByTestId('window-cover')).toBeVisible()
+    await expect(old.getByRole('button', { name: 'Ergebnis speichern' })).toBeHidden()
     await expect(old.getByLabel(/^Distanz/)).toHaveValue('3100')
-    await old.getByRole('button', { name: 'Ergebnis speichern' }).click()
-    await expect.soft(old.getByTestId('foreign-refused')).toHaveAttribute('data-kept', 'yes')
-    expect.soft(JSON.stringify((await copyData(page, USER)).flatMap((d) => d.athletes.flatMap((a) => a.results.map((r) => r.score))))).toBe('[3100]')
+    // Auch wer dort trotzdem noch etwas auslöst, legt es für A ab.
+    await old.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent?.includes('Ergebnis speichern'))!.click())
+    await expect.poll(async () => JSON.stringify((await copyData(page, USER)).flatMap((d) => d.athletes.flatMap((a) => a.results.map((r) => r.score)))), { timeout: 15_000 }).toBe('[3100]')
 
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('foreign-begin').click()
@@ -617,11 +638,18 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
     Object.assign(mine.athletes[0], { name: 'Tomke' })
     await setKeys(page, { 'kydon.data.v1': JSON.stringify(mine), 'kydon.mode': 'own' })
     await settle(page)
+    await expect(old.getByTestId('window-cover')).toBeVisible()
+
+    // A kommt zurück: das Fenster zeigt wieder, was darin stand, und schreibt weiter nur für A.
+    await signOut(page)
+    await serverAs(context, server, USER)
+    await signIn(page)
+    await expect(old.getByTestId('window-cover')).toHaveCount(0)
+    await expect(notice(old)).toBeVisible()
     await old.getByLabel(/^Distanz/).fill('3105')
     await old.getByRole('button', { name: 'Ergebnis speichern' }).click()
-    await old.waitForTimeout(1_000)
+    await expect.poll(async () => JSON.stringify(await copyData(page, USER)), { timeout: 15_000 }).toContain('3105')
     expect((await storeOf(page)).athletes.flatMap((a) => a.results), 'nichts von A im Bestand von B').toEqual([])
-    expect(JSON.stringify(await copyData(page, USER))).toContain('3105')
     expect(JSON.stringify(rowsOf(server, TRAINER))).not.toMatch(/310[05]/)
   })
 })

@@ -5,6 +5,7 @@ import ts from 'typescript'
 import { grantConsent } from '../src/domain/health'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { stubSession } from './helpers'
+import { schreibaufrufe } from './schreibaufrufe'
 import { Geraet, KernServer } from './syncKern'
 import { AT, FakeServer, TRAINER, USER, device, filledStore, syncRun } from './syncServer'
 
@@ -258,13 +259,8 @@ test('T7 Abgemeldet geöffnet, dann im selben Speicher angemeldet: der Gast wird
 
 /* ---------- Die Suche im Quelltext ---------- */
 
-/** Die Muster aus `ausgehend.spec.ts`, wie sie dort stehen — nicht abgeschrieben. */
-function suche(text: string): string[] {
-  const spec = readFileSync(path.resolve(import.meta.dirname, 'ausgehend.spec.ts'), 'utf-8')
-  const muster = [...spec.matchAll(/^\s*\.\.\.text\.matchAll\(\/(.+)\/g\),$/gm)].map((m) => new RegExp(m[1], 'g'))
-  expect(muster.length, 'die Muster der mitgelieferten Suche').toBeGreaterThan(2)
-  return muster.flatMap((m) => [...text.matchAll(m)].map((x) => x[0]))
-}
+/** Die Suche, mit der `ausgehend.spec.ts` arbeitet — nicht abgeschrieben. */
+const suche = (text: string): string[] => schreibaufrufe(text).map((a) => a.text)
 
 const SCHREIBWEISEN: Record<string, string> = {
   'Vergleichsfall wie im Bestand': "await supabase.from('push_due').upsert(row)",

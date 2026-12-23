@@ -145,8 +145,11 @@ test('zweites Fenster des früheren Kontos: Export und Athletendatei gehen ohne 
   await other.evaluate((s) => localStorage.setItem('kydon.auth', s), JSON.stringify(stubSession(undefined, USER)))
   await expect(page.getByTestId('foreign-store')).toBeVisible({ timeout: 20_000 })
   for (const name of [/export/i, 'Athlet ausgeben']) {
+    // Das Fenster ist verdeckt; was dahinter noch ausgelöst wird, hält dieselbe Grenze ein.
+    const button = page.getByRole('button', { name, includeHidden: true }).first()
+    await expect(button).toBeHidden()
     const file = page.waitForEvent('download')
-    await page.getByRole('button', { name }).first().click()
+    await button.dispatchEvent('click')
     const text = readFileSync(await (await file).path(), 'utf-8')
     expect(text, String(name)).toContain('QBESTAND')
     expect(text, String(name)).not.toContain('4817')

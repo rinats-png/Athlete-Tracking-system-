@@ -1258,12 +1258,14 @@
       "local": "Disse data bliver på din enhed. De når kun frem til andenkopien totalsikret krypteret med din frase — uden frasen forlader intet af det denne enhed. Din eksport indeholder dem fuldstændigt.",
       "open": {
         "state": "Uklart, om det stadig gælder",
-        "question": "Appen ved ikke, om samtykket stadig gælder: der har været en tilbagekaldelse på en anden enhed, en ny frase eller data fra en fil. Indtil du siger til, bliver intet af det vist, overført eller delt.",
+        "question": "Appen ved ikke, om samtykket stadig gælder: der har været en tilbagekaldelse på en anden enhed, en ny frase, data fra en fil, eller posterne mangler på denne enhed. Indtil du siger til, bliver intet af det vist, overført eller delt.",
         "count": "{{category}}, berørte poster på denne enhed: {{count}}. »Nej« sletter dem endeligt.",
         "none": "Der ligger ingen poster om det på denne enhed.",
         "keep": "Ja, det gælder",
         "drop": "Nej, slet",
-        "no": "Nej"
+        "no": "Nej",
+        "missing_one": "Der ligger stadig {{count}} post om det i kontoen, som mangler her. »Nej« sletter den endeligt.",
+        "missing_other": "Der ligger stadig {{count}} poster om det i kontoen, som mangler her. »Nej« sletter dem endeligt."
       }
     },
     "categories": {
@@ -1506,6 +1508,7 @@
       "noConsent": "Ingen kategori samtykket endnu. Du kan kun dele det, der findes i dine data.",
       "coachHasNoKey": "Denne træner har endnu ingen nøgle. Vedkommende skal logge ind én gang med sin frase.",
       "unnamedCoach": "Trænerkonto uden navn",
+      "someCoach": "en trænerkonto",
       "give": "Del",
       "refresh": "Opfrisk",
       "revoke": "Træk tilbage",
@@ -1522,8 +1525,9 @@
         "failed": "Det virkede ikke.",
         "changed": "Samtykket til denne kategori er ændret, måske på en anden enhed. Intet blev delt."
       },
-      "ended": "{{category}} til {{coach}}: appen har trukket delingen tilbage, fordi det er uklart, om samtykket bag den stadig gælder. Du kan dele igen.",
-      "endedEntry": "{{category}} til {{coach}}: du har slettet en post. Appen kunne ikke fjerne den enkeltvis fra afskriften og har derfor trukket hele delingen tilbage. Du kan dele igen.",
+      "ended": "{{category}} til {{coach}}: appen har trukket delingen tilbage, fordi det er uklart, om samtykket bag den stadig gælder.",
+      "endedEntry": "{{category}} til {{coach}}: du har slettet en post. Appen kunne ikke fjerne den enkeltvis fra afskriften og har derfor trukket hele delingen tilbage.",
+      "endedAgain": "Du kan dele igen.",
       "endedSeen": "Forstået",
       "elsewhere": "Andre delinger fra denne konto",
       "unknownPerson": "Personen findes ikke på denne enhed"
@@ -1539,6 +1543,18 @@
       "unreadable": "Denne deling hører til et tidligere nøglepar og kan ikke længere åbnes. Atleten skal give den på ny.",
       "takenAt": "Afskrift fra {{date}}",
       "reload": "Genindlæs"
+    },
+    "entries": {
+      "title": "Dine registreringer",
+      "closed": "Du kan altid se, eksportere og slette dem.",
+      "open": "Se og slet enkelte dage."
+    },
+    "missing": {
+      "title_one": "På denne enhed mangler {{count}} post, som stadig ligger i kontoen.",
+      "title_other": "På denne enhed mangler {{count}} poster, som stadig ligger i kontoen.",
+      "why": "Måske har du slettet noget her, før appen blev opdateret: den tidligere version gav ikke kontoen besked. Indtil du svarer, bliver alt i kontoen, vises ikke her og sendes ikke videre til nogen fra denne enhed. »Slet endeligt« gælder på alle enheder. Er du i tvivl: gendan, og slet derefter posterne én ad gangen.",
+      "restore": "Gendan",
+      "drop": "Slet endeligt"
     }
   },
   "peak": {
@@ -2985,7 +3001,8 @@
       "no_time": "uden tidsstempler, varigheden kan ikke bestemmes",
       "out_of_range": "usandsynligt starttidspunkt (før 2000 eller i fremtiden)",
       "unsafe_xml": "indeholder erklæringer, der af sikkerhedshensyn ikke læses"
-    }
+    },
+    "notTaken": "Ikke importeret. Beskeden på denne side siger, hvad der skete med det."
   },
   "coachToday": {
     "eyebrow": "Holdoversigt",
@@ -4885,7 +4902,7 @@
     "unsentUnknown_one": "På denne enhed lå en gemt kopi fra {{date}} med én post. Det vides ikke, hvilken konto den hører til. Den er derfor ikke overtaget og synkroniseres ikke. Er den din, så gem den som fil og importér den i din profil.",
     "unsentUnknown_other": "På denne enhed lå en gemt kopi fra {{date}} med {{count}} poster. Det vides ikke, hvilken konto den hører til. Den er derfor ikke overtaget og synkroniseres ikke. Er den din, så gem den som fil og importér den i din profil.",
     "foreign": {
-      "window": "Dette vindue er stadig åbent for den tidligere konto, men nu er en anden konto logget ind. Her gemmes der ikke mere i dataene. Sørg for din indtastning med »Gem«, og genindlæs derefter vinduet.",
+      "window": "Dette vindue er stadig åbent for den tidligere konto, men nu er en anden konto logget ind. Derfor er indholdet dækket til. En påbegyndt indtastning ligger stadig bagved og kommer frem igen, så snart den tidligere konto logger ind. Den går tabt, hvis du trykker på »Genindlæs«.",
       "hidden": "Appen viser kun helbredsoplysninger og oplysninger om velbefindende i disse data til den konto, de tilhører.",
       "begin": "Begynd dine egne data",
       "beginHint": "De nuværende data bliver på enheden som en gemt kopi til deres konto.",
@@ -4905,7 +4922,8 @@
       "unsure": "Det kan ikke længere ses, hvem indtastningen var til. Se efter, hvem der er valgt, tryk på »Fortsæt«, og indtast den igen der.",
       "blocked": "Intet ændret: Personen er ikke længere i dine data.",
       "next": "Fortsæt med {{name}}",
-      "go": "Fortsæt"
+      "go": "Fortsæt",
+      "unit": "Den igangværende træning startede, før dataene fra din konto var kommet til denne enhed. Se efter, hvem der er valgt, og tryk på »Fortsæt«: så hører den til den person."
     },
     "unsentStore": "Den {{date}} begyndte en anden konto på denne enhed. Siden da ligger dine data her som en gemt kopi, poster: {{count}}. Det, der allerede var synkroniseret, kommer tilbage fra din konto. For alt andet skal du gemme kopien som fil og importere den i profilen.",
     "unsentEntered": "Indtastet den {{date}}, da enheden ikke kunne gemme noget, fordi dataene hørte til en anden konto. Poster: {{count}}. De findes kun her: Gem dem som fil, og importér dem i dine egne data.",
@@ -4913,7 +4931,10 @@
     "removalOpen": "Der kan stadig ligge helbredsrelaterede oplysninger i din konto. KYDON fjerner dem ved næste synkronisering og prøver igen, indtil serveren bekræfter det.",
     "removalTeam": "Der kan stadig ligge helbredsrelaterede oplysninger i din egen konto. KYDON fjerner dem, så snart denne enhed igen arbejder med dine egne data i stedet for holdets.",
     "unsentDeleted_one": "{{name}} blev slettet på en anden enhed og fjernet her den {{date}}. Én post fandtes kun på denne enhed. Gem den som fil, hvis du vil beholde den.",
-    "unsentDeleted_other": "{{name}} blev slettet på en anden enhed og fjernet her den {{date}}. {{count}} poster fandtes kun på denne enhed. Gem dem som fil, hvis du vil beholde dem."
+    "unsentDeleted_other": "{{name}} blev slettet på en anden enhed og fjernet her den {{date}}. {{count}} poster fandtes kun på denne enhed. Gem dem som fil, hvis du vil beholde dem.",
+    "unsentFor": "Til: {{names}}",
+    "unsentForMore_one": "Til: {{names}} og én person mere",
+    "unsentForMore_other": "Til: {{names}} og {{count}} personer mere"
   },
   "sensitiveConsent": {
     "title": "Synkronisér helbredsrelaterede oplysninger",
@@ -5357,7 +5378,10 @@
       "close": "Luk besked",
       "note": "Gemt automatisk: afsluttet efter 3 timer uden input, tid til sidste input.",
       "bodyPlanned": "Planlagt til mere end 3 timer: først afsluttet efter den planlagte varighed plus 1 time uden input og gemt i træningsloggen med {{min}} min – tiden op til den planlagte varighed er antaget, tjek den. Anstrengelsen mangler – tilføj den der, så tæller træningen med i belastningen.",
-      "notePlanned": "Gemt automatisk: planlagt {{min}} min, afsluttet efter den planlagte varighed plus 1 time uden input; tid op til den planlagte varighed antaget – tjek den."
+      "notePlanned": "Gemt automatisk: planlagt {{min}} min, afsluttet efter den planlagte varighed plus 1 time uden input; tid op til den planlagte varighed antaget – tjek den.",
+      "emptyTitle": "Træning afsluttet: {{title}}",
+      "emptyBody": "Der var endnu intet at gemme: intet sæt og under et minut.",
+      "deleted": "Personen, som træningen blev startet for, er slettet."
     },
     "say": {
       "restOver": "Pausen er slut"
@@ -7441,5 +7465,9 @@
     "note": "Der sammenlignes kun med dine egne målinger. Testen siger ikke, hvor en forskel kommer fra.",
     "open_past": "Forskel {{difference}}. Om det er mere end dagsformen, er åbent: Der var for få sammenlignelige målinger før den.",
     "reversed": "I gennemsnit var det den anden side i dine tidligere målinger."
+  },
+  "push": {
+    "offer": "Push er slået fra på denne enhed, siden du loggede ud her. Du kan også slå det til senere under „Påmindelser“.",
+    "offerLater": "Ikke nu"
   }
 }

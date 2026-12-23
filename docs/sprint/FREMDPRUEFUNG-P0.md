@@ -1,5 +1,7 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
+> **Zweite Runde, gemessen an `a2b83a05` und am Zweig `cloud/umbau-fassungswechsel` @ `aec35a4d`:** Alle offenen Funde an `cloud/p0-gesamt` sind in ihren Prüffällen behoben (B1, B2, B3, B7, B12, FP5, FP10, T1, T4, T8, W4, W8, N1, N10), am Zweig auch L1 und L2. Drei neue Funde: C2 (mittel), H2 (mittel, verschwindet mit dem Einmischen von P0) und H3 (leicht). Ein breiter Lauf auf `a2b83a05` fehlt. Weiter nicht abgenommen. Einzelheiten ganz am Ende.
+
 > **«Eingabe gehört ihrer Person», gemessen an `bea652ef`:** Z1, Z2, Z7, Z8, Z10 und Z13 sind in ihren Prüffällen behoben, damit die letzten beiden schweren Funde. Fünf neue Funde, keiner schwer: Die Suche nach verwaisten Einheiten beendet laufende (B1, B2, B12), dazu zwei leichte Fälle auf dem frischen Gerät (B3, B7). Offen sind 16, dazu L1 und L2 am Zweig für den Fassungswechsel. Weiter nicht abgenommen. Einzelheiten ganz am Ende.
 
 > **Zweig `cloud/umbau-fassungswechsel`, gemessen an `97a2f597`:** V1 und V4 sind dort behoben, die Sofort-Ablösung hält. Zwei neue Funde in Fenstern, in denen nach der Übernahme noch der alte Code läuft (L1 mittel, L2 leicht). L1 vor der ersten Auslieferung beheben. Der Zweig ist nicht übernommen; an `cloud/p0-gesamt` bleiben 17 Funde offen. Weiter nicht abgenommen. Einzelheiten ganz am Ende.
@@ -613,3 +615,34 @@ Alle Prüfdateien des Stands einmal, in Chromium am Telefonformat, ohne B1 bis B
 Nicht vollständig: `r12Belastung` (Dauerbelastung) brach nach 15 Minuten ab, ohne roten Fall bis dahin. `a11y-axe` kam in der Zeit auf 9 von 24 Fällen, alle grün. Die Fälle für den fertigen Auslieferungsbau (`auslieferung*.spec.ts`) haben eine eigene Einstellung und liefen nicht.
 
 **Nicht geprüft:** echter Server, Zeilenschutz, Migrationen in einer Datenbank, iPhone und Safari, installierte App.
+
+## Zweite Runde an `a2b83a05` und `aec35a4d`
+
+### Nachgeprüft
+
+| Stand | Behoben | Läufe |
+|---|---|---|
+| `a2b83a05` | B1, B2, B3, B7, B12 | zweimal |
+| `a2b83a05` | FP5, FP10, T1, T4, T8, W4, W8, N1, N10; dazu Zuordnung, Zusage, Entzug, gelöschte Person | einmal |
+| `aec35a4d` | L1, L2; L3 bis L7 und `fassungswechsel.spec.ts` | zweimal, mit drei echten Bauten |
+
+P0 hat drei unserer Prüffälle geändert (`p0`, `tor`, `loeschen`). Gelesen: Sie prüfen dasselbe, nichts ist abgeschwächt.
+
+Zwei Fälle waren im gemeinsamen Lauf einmal rot und danach dreimal grün: `fremdpruefung-kuerzen` S3 (offline) und `sync-zuordnung:303` (Zeitüberschreitung). Drei Läufe liefen zugleich; vermutlich Last, nicht bewiesen.
+
+### «Nach dem Aktualisieren wird gefragt» (A1): eigene Gegenbeispiele
+
+Prüffälle: `tests/fremdpruefung-aktualisiert.spec.ts`. Gehalten haben: Zwei Geräte antworten verschieden (C1), Abbruch nach der Antwort an den ersten sechs Anfragen (C3), ein anderes Gerät löscht, während gefragt wird (C4), ein drittes Gerät erfasst ohne Netz und lädt später hoch (C5). A3 und der Personenwechsel bei offener Frage sind nicht eigens angegriffen.
+
+**C2, mittel, dreimal gleich:** Die Uhr eines dritten Geräts geht drei Stunden nach. Es erfasst einen Befund, nachdem das alte Gerät zuletzt abgeglichen hat. Das aktualisierte Gerät zählt ihn zu den «fehlenden» Einträgen. Die Frage nennt nur Zahl und Art, und es gibt nur alles oder nichts. **«Endgültig löschen» löscht den neuen Befund mit, auf dem Server und auf dem dritten Gerät.** Geht die Uhr drei Stunden vor, geschieht es nicht. Vorschlag: je Eintrag Datum und Marke zeigen und einzeln wählen lassen, oder nur Zeiten des Servers vergleichen.
+
+### Überholtes Fenster (`aec35a4d`)
+
+Prüffälle: `tests/fremdpruefung-ueberholt.spec.ts`, je dreimal gleich. Sie laufen nur dort, wo es `OutdatedWindow` gibt.
+
+- **H1 hält:** Läuft die Uhr, liegt der Hinweis über ihr, und die Einheit übersteht das Neuladen.
+- **H4 hält, zur Kenntnis:** Im Profil lässt sich weitertippen, gespeichert wird nichts. Das sagt der Hinweis.
+- **H2, mittel:** Liegt eine Einheit seit vier Stunden vergessen da, räumt das überholte Fenster sie weg, obwohl es nichts speichern kann. Sie ist dann ohne Sicherung verloren. Auf `a2b83a05` bleibt sie liegen (zweimal): Die Behebung von B12 deckt den Fall, sobald der Stand eingemischt ist. Danach H2 noch einmal fahren.
+- **H3, leicht:** Ist «Neu bei KYDON» offen, wenn das Fenster überholt wird, tut sein Knopf nichts mehr, und «Neu laden» liegt unerreichbar dahinter. Hinaus führt nur ein Tippen neben das Fenster. Die Rückfrage zum Abgleich im Profil benutzt dieselbe Bauart (gelesen, nicht gemessen). Vorschlag: Knöpfe in einem offenen `<dialog>` freigeben, die nur schliessen, oder solche Fenster beim Überholen schliessen.
+
+**Nicht geprüft:** Fenster ohne steuernden Worker im überholten Zustand, der volle Satz auf beiden Ständen, echter Server, Zeilenschutz, Migrationen, iPhone und Safari, installierte App.

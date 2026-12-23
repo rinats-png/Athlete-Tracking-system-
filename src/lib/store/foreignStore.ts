@@ -32,11 +32,21 @@ export type Foreign = null | 'store' | 'window'
  * anderes Konto an, standen Laborwerte, Körperbilder und Schmerzmeldungen des
  * ersten offen da. Nur die Ansicht: der Bestand selbst bleibt, wie er ist.
  *
- * NICHT im Fenster, das noch das frühere Konto zeigt (`window`): dort steht
- * vielleicht gerade eine Eingabe offen, die mit dem Bereich verschwände. Der
- * Hinweis bittet, das Fenster neu zu laden; danach gilt der Fall `store`.
+ * Das Fenster, das noch das frühere Konto zeigt (`window`), wird stattdessen ganz
+ * verdeckt (`features/shared/WindowCover.tsx`): dort steht vielleicht gerade eine
+ * Eingabe offen, die mit dem Bereich verschwände.
+ *
+ * Zwei Dinge gehen hier zusätzlich, die der Abgleich als Trainingsdaten führt:
+ * die Einschränkungen in eigenen Worten («Kreuzband links») und der Puls samt den
+ * Zonen, die aus ihm entstehen. Wer nicht gemeint ist, soll beides nicht lesen.
  */
-export const withoutPrivate = (data: StoredData): StoredData => ({ ...data, athletes: data.athletes.map((a) => stripHealth(athleteWithoutSensitive(a))) })
+export const withoutPrivate = (data: StoredData): StoredData => ({
+  ...data,
+  athletes: data.athletes.map((athlete) => {
+    const a = stripHealth(athleteWithoutSensitive(athlete))
+    return { ...a, profile: { ...a.profile, constraints: '', maxHr: null }, activities: a.activities.map((x) => ({ ...x, avgHr: null, maxHr: null })) }
+  }),
+})
 
 /** Was aus der letzten abgewiesenen Eingabe wurde: gesichert, nicht gesichert, oder es gab nichts zu sichern. */
 export type Refused = null | 'kept' | 'lost' | 'blocked'
@@ -74,10 +84,14 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
     }
     check()
     // Anmelden und Abmelden geschehen auch in anderen Reitern.
-    window.addEventListener('storage', check)
+    // Und in ein ruhendes Fenster kommt jemand zurück, bevor es davon erfährt.
+    const events = ['storage', 'focus', 'pageshow'] as const
+    for (const e of events) window.addEventListener(e, check)
+    document.addEventListener('visibilitychange', check)
     const off = onSyncStateChange(check)
     return () => {
-      window.removeEventListener('storage', check)
+      for (const e of events) window.removeEventListener(e, check)
+      document.removeEventListener('visibilitychange', check)
       off()
     }
   }, [foreignNow])
@@ -86,10 +100,10 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
     if (foreign) void loadKeep().catch(() => undefined)
   }, [foreign])
 
-  const running = useRef<Promise<void>>(Promise.resolve())
+  const running = useRef<Promise<Refused>>(Promise.resolve(null))
   // Neu geladen, bevor die letzte Eingabe in ihrer Sicherung lag: jetzt.
   useEffect(() => {
-    if (readEntering().length > 0) running.current = running.current.then(loadKeep).then((m) => m.finishEntered()).catch(() => undefined)
+    if (readEntering().length > 0) running.current = running.current.then(loadKeep).then((m) => m.finishEntered()).then(() => null, () => null)
   }, [])
   const refuse = useCallback(
     (before: StoredData, next: StoredData, reason: RefusedFor = 'foreign') => {
@@ -104,7 +118,10 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
         .then(loadKeep)
         .then((m) => m.keepEntered(noted === undefined ? m.noteEntered(openedBy, owner, before, next, reason) : noted))
         .catch(() => 'lost' as const)
-        .then(say)
+        .then((outcome) => {
+          say(outcome)
+          return outcome
+        })
     },
     [foreignNow, openedBy],
   )

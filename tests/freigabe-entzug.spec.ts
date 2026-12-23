@@ -59,7 +59,7 @@ test('ohne Netz vorgemerkt: unter einem anderen Konto geschieht nichts, danach w
   b.k.openTabFor(TRAINER)
   await retract(b)
   // B beginnt seinen eigenen Bestand: As Bestand ist nicht mehr auf dem Gerät, die Vormerkung schon.
-  b.k.releaseStore()
+  b.k.releaseStore([])
   b.speicher.setItem('kydon.data.v1', JSON.stringify(start()))
   b.k.claimStore(TRAINER)
   await retract(b)

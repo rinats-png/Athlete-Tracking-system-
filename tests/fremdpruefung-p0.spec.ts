@@ -147,6 +147,8 @@ test('FP5 «Eigenen Bestand beginnen»: was A ohne Netz gelöscht hat, kommt fü
   store.role = 'coach'
   const { server, page, context } = await handOver(browser, store, {}, async (first) => {
     await first.goto('/profil', { waitUntil: 'domcontentloaded' })
+    // Ohne Netz zum Dienst: die Löschung bleibt auf dem Gerät. Nach dem Wechsel antwortet der Server wieder (`attach`).
+    await first.context().route('**/rest/v1/**', (r) => r.abort())
     await first.getByRole('button', { name: 'Athlet löschen' }).last().click()
     await first.getByRole('button', { name: 'Endgültig löschen', exact: true }).click()
     await expect.poll(async () => (await storeOf(first)).athletes.map((x) => x.id)).toEqual(['athlete-1'])

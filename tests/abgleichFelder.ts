@@ -34,7 +34,7 @@ export const FELDER: Record<string, { geht?: string; nah?: string; bleibt?: stri
   'activities[]': { bleibt: 'id source startedAt day hour sport name distanceM movingS elapsedS avgHr maxHr elevM gear calories cadence' },
   'workouts[]': { geht: 'id day title durationMin rpe diarySessionId note origin createdAt updatedAt' },
   'workouts[].exercises[]': { geht: 'id exerciseKey customName' },
-  'workouts[].exercises[].sets[]': { geht: 'id weightKg reps durationS distanceM rir kind' },
+  'workouts[].exercises[].sets[]': { geht: 'id weightKg reps durationS distanceM rir rirOver5 kind' },
   'workouts[].exercises[].sets[].motion': { geht: 'v id at rule unit algo model stage suit fps noise counted adjust setup order n nt fast slow cmp' },
   'workouts[].exercises[].sets[].motion.dur': { geht: 'mean sd min max' },
   'workouts[].exercises[].sets[].motion.vel': { geht: 'mean sd min max' },

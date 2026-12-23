@@ -90,12 +90,14 @@ export interface AutoSaved {
   sets: number
   /** Lange geplante Einheit ohne Tipp: Zeit bis zur geplanten Dauer angenommen. */
   planned?: boolean
+  /** Es gab nichts zu sichern: kein Satz und weniger als eine Minute. `deleted`: beendet, weil die Person gelöscht wurde. */
+  empty?: 'idle' | 'deleted'
 }
 
 export function readAutoSaved(): AutoSaved | null {
   try {
     const v = JSON.parse(localStorage.getItem(AUTOSAVED_KEY) ?? 'null') as AutoSaved | null
-    return v && typeof v.title === 'string' && typeof v.minutes === 'number' ? { title: v.title.slice(0, 80), minutes: v.minutes, sets: typeof v.sets === 'number' ? v.sets : 0, ...(v.planned === true ? { planned: true } : {}) } : null
+    return v && typeof v.title === 'string' && typeof v.minutes === 'number' ? { title: v.title.slice(0, 80), minutes: v.minutes, sets: typeof v.sets === 'number' ? v.sets : 0, ...(v.planned === true ? { planned: true } : {}), ...(v.empty === 'idle' || v.empty === 'deleted' ? { empty: v.empty } : {}) } : null
   } catch {
     return null
   }
@@ -112,6 +114,13 @@ export function writeAutoSaved(v: AutoSaved | null): void {
 }
 
 export function onAutoSavedChange(fn: () => void): () => void {
+  const storage = (e: StorageEvent) => {
+    if (e.key === AUTOSAVED_KEY) fn()
+  }
   window.addEventListener(EVENT, fn)
-  return () => window.removeEventListener(EVENT, fn)
+  window.addEventListener('storage', storage)
+  return () => {
+    window.removeEventListener(EVENT, fn)
+    window.removeEventListener('storage', storage)
+  }
 }

@@ -1,12 +1,13 @@
-import { getSupabase, isSupabaseConfigured } from './client'
+import { CLIENT_INFO, getSupabase, isSupabaseConfigured, supabaseConfig } from './client'
 import { meansSignedOut } from './authError'
 import { accountExists, accountSeen, noteDeletion, unclearDeletion } from './deletionNote'
 import { mayLeave } from './outgoing'
-import { leaveSession, storedUser } from './session'
+import { leaveSession, storedToken, storedUser } from './session'
 import { noteFailure, noteSuccess, remainingDelayMs } from './throttle'
 import { trackEvent } from '@/lib/analytics'
 import { clearBillingState } from '@/lib/billing'
 import { clearCoachStatus } from '@/lib/coachStatus'
+import { leavePush, pushRowGone } from '@/lib/push'
 
 /**
  * Anmeldung gegen das Projekt.
@@ -183,14 +184,33 @@ export async function signIn(email: string, password: string): Promise<AuthOutco
  * kommt — und schlüge dieser erste Abruf fehl, bliebe es dabei. Der Bestand
  * (Messwerte) bleibt dagegen liegen; das regelt die Besitzermarke des
  * Abgleichs (`kydon.sync.user`), nicht diese Funktion.
+ *
+ * Push endet mit: sonst läse der Nächste an diesem Gerät die Nachrichten des
+ * vorigen Kontos. Darauf gewartet wird nicht (`lib/push.ts`).
  */
 export async function signOut(): Promise<void> {
   trackEvent('logout')
+  leavePushRow(leavePush())
   clearBillingState()
   clearCoachStatus()
   leaveSession()
   const supabase = await getSupabase()
   await supabase?.auth.signOut()
+}
+
+/**
+ * Die Push-Adresse dieses Geräts am Server löschen, nebenher und mit der
+ * Sitzung, die gerade endet: über den Client ginge es nicht mehr, der hat sie
+ * dann schon abgelegt. `keepalive` lässt die Anfrage das Neuladen überstehen.
+ * Kommt sie nicht an, holt es die nächste Anmeldung dieses Kontos nach.
+ */
+function leavePushRow(row: ReturnType<typeof leavePush>): void {
+  const config = supabaseConfig()
+  if (!row || !config || storedUser()?.id !== row.user) return
+  const headers = { ...CLIENT_INFO, apikey: config.publishableKey, authorization: `Bearer ${storedToken() ?? ''}` }
+  void fetch(`${config.url}/rest/v1/push_subscriptions?endpoint=eq.${encodeURIComponent(row.endpoint)}`, { method: 'DELETE', headers, keepalive: true })
+    .then((answer) => answer.ok && pushRowGone(row.user, row.endpoint))
+    .catch(() => undefined)
 }
 
 /**

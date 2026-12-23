@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import { grantConsent } from '../src/domain/health'
 import { stubSession } from './helpers'
+import { schreibaufrufe } from './schreibaufrufe'
 import { Geraet, KernServer, type Kern } from './syncKern'
 import { TRAINER, USER, filledStore } from './syncServer'
 
@@ -174,7 +175,7 @@ test('KI-Einwilligung: je Konto; der wartende Widerruf von A geht erst hinaus, w
   expect(b.k.aiConsentState(), 'die Wahl von A ist nicht die von B').toBe('unset')
   expect(await b.k.grantAiConsent(true)).toBe(true)
   // B beginnt seinen eigenen Bestand; der Widerruf von A bleibt stehen.
-  b.k.releaseStore()
+  b.k.releaseStore([])
   b.k.claimStore(TRAINER)
   await b.k.retryPendingWithdrawal()
   expect(server.geschrieben.map((r) => [r.method, r.body.includes(TRAINER)])).toEqual([['POST', true]])
@@ -200,7 +201,7 @@ test('KI-Einwilligung aus einer älteren Fassung, ohne Konto: sie gehört dem Be
   expect(b.k.aiConsentState()).toBe('unset')
   await b.k.retryPendingWithdrawal()
   expect(server.geschrieben).toEqual([])
-  b.k.releaseStore()
+  b.k.releaseStore([])
   b.k.claimStore(TRAINER)
   expect(b.k.aiConsentState()).toBe('unset')
   await b.k.retryPendingWithdrawal()
@@ -228,7 +229,8 @@ const AUSNAHMEN: Record<string, string> = {
   'lib/supabase/healthSync.ts': 'der verschlüsselte Abgleich prüft seine Bindung selbst (`holds`)',
   'lib/supabase/sensitiveConsent.ts': 'je Konto geführt; geht nur für das Konto hinaus, für das der Server antwortet (`pushPending`)',
   'lib/supabase/accountRole.ts': 'fragt `mayLeave` selbst, wegen der Frist je Anfrage',
-  'lib/supabase/auth.ts': 'Konto löschen: fragt `mayLeave` selbst',
+  'lib/supabase/auth.ts': 'Konto löschen: fragt `mayLeave` selbst; Abmelden: meldet nur das eigene Gerät vom Push ab',
+  'lib/analytics.ts': 'anonyme Zählung, ohne Konto und ohne Inhalte des Bestands',
 }
 const NUR_LESEN = ['my_coaches', 'envelope_public_of', 'coach_shared_checkins', 'coach_plan_moves', 'coach_plan_progress', 'push_my_athletes', 'my_coach_plan_grant', 'my_coach_status', 'is_analytics_admin', 'my_pool_owner']
 /** Auswertung der Betreiber: lesend, Name als Variable. */
@@ -241,22 +243,14 @@ test('jeder Schreibaufruf an den Dienst geht durch das Tor oder steht hier mit G
   const used = new Set<string>()
   let through = 0
   for (const file of files) {
-    const text = readFileSync(path.join(root, file), 'utf-8')
-    const calls = [
-      ...text.matchAll(/\b\w+\s*\.from\(\s*'(\w+)'\s*\)\s*\.(?:insert|upsert|update|delete)\(/g),
-      ...text.matchAll(/\b\w+\s*\.rpc\(\s*'?(\w+)/g),
-      ...text.matchAll(/\b\w+\s*\.functions\s*\.invoke\(\s*'?([\w-]+)/g),
-      // Eine Tabelle in einer Variablen: was damit geschieht, sieht diese Suche nicht.
-      ...text.matchAll(/\b\w+\s*\.from\(\s*'(\w+)'\s*\)(?!\s*\.(?:select|insert|upsert|update|delete)\()/g),
-    ]
-    for (const c of calls) {
-      if (/\.send\(\s*\(\w+\)\s*=>\s*$/.test(text.slice(0, c.index))) {
+    for (const call of schreibaufrufe(readFileSync(path.join(root, file), 'utf-8'), file)) {
+      if (call.imTor) {
         through++
         continue
       }
-      if (NUR_LESEN.includes(c[1]) || LESENDE_DATEIEN.includes(file)) continue
+      if (NUR_LESEN.includes(call.name) || LESENDE_DATEIEN.includes(file)) continue
       if (AUSNAHMEN[file]) used.add(file)
-      else past.push(`${file}: ${c[0]}`)
+      else past.push(`${file}: ${call.text}`)
     }
   }
   expect(past).toEqual([])

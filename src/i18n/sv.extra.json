@@ -1258,12 +1258,14 @@
       "local": "De här uppgifterna stannar på din enhet. De når andrakopian bara totalsträckskrypterade med din fras — utan frasen lämnar ingenting den här enheten. Din export innehåller dem fullständigt.",
       "open": {
         "state": "Oklart om det fortfarande gäller",
-        "question": "Appen vet inte om samtycket fortfarande gäller: det har skett en återkallelse på en annan enhet, en ny fras eller uppgifter från en fil. Tills du säger till visas, överförs och delas inget av det.",
+        "question": "Appen vet inte om samtycket fortfarande gäller: det har skett en återkallelse på en annan enhet, en ny fras, uppgifter från en fil, eller så saknas dess poster på den här enheten. Tills du säger till visas, överförs och delas inget av det.",
         "count": "{{category}}, berörda poster på den här enheten: {{count}}. ”Nej” raderar dem slutgiltigt.",
         "none": "På den här enheten finns inga sådana poster.",
         "keep": "Ja, det gäller",
         "drop": "Nej, radera",
-        "no": "Nej"
+        "no": "Nej",
+        "missing_one": "I kontot finns fortfarande {{count}} sådan post som saknas här. ”Nej” raderar den slutgiltigt.",
+        "missing_other": "I kontot finns fortfarande {{count}} sådana poster som saknas här. ”Nej” raderar dem slutgiltigt."
       }
     },
     "categories": {
@@ -1506,6 +1508,7 @@
       "noConsent": "Ingen kategori samtyckt till ännu. Du kan bara dela det som finns i dina data.",
       "coachHasNoKey": "Den här tränaren har ännu ingen nyckel. Hen måste logga in en gång med sin fras.",
       "unnamedCoach": "Tränarkonto utan namn",
+      "someCoach": "ett tränarkonto",
       "give": "Dela",
       "refresh": "Uppdatera",
       "revoke": "Dra tillbaka",
@@ -1522,8 +1525,9 @@
         "failed": "Det gick inte.",
         "changed": "Samtycket för den här kategorin har ändrats, kanske på en annan enhet. Inget har delats."
       },
-      "ended": "{{category}} till {{coach}}: appen har dragit tillbaka delningen eftersom det är oklart om samtycket bakom den fortfarande gäller. Du kan dela på nytt.",
-      "endedEntry": "{{category}} till {{coach}}: du har raderat en post. Appen kunde inte ta bort den enskilt ur avskriften och har därför dragit tillbaka hela delningen. Du kan dela på nytt.",
+      "ended": "{{category}} till {{coach}}: appen har dragit tillbaka delningen eftersom det är oklart om samtycket bakom den fortfarande gäller.",
+      "endedEntry": "{{category}} till {{coach}}: du har raderat en post. Appen kunde inte ta bort den enskilt ur avskriften och har därför dragit tillbaka hela delningen.",
+      "endedAgain": "Du kan dela på nytt.",
       "endedSeen": "Uppfattat",
       "elsewhere": "Andra delningar från det här kontot",
       "unknownPerson": "Personen finns inte på den här enheten"
@@ -1539,6 +1543,18 @@
       "unreadable": "Den här delningen hör till ett tidigare nyckelpar och går inte längre att öppna. Idrottaren måste ge den på nytt.",
       "takenAt": "Avskrift från {{date}}",
       "reload": "Ladda om"
+    },
+    "entries": {
+      "title": "Dina poster",
+      "closed": "Du kan alltid se, exportera och ta bort dem.",
+      "open": "Se och ta bort enskilda dagar."
+    },
+    "missing": {
+      "title_one": "På den här enheten saknas {{count}} post som fortfarande finns i kontot.",
+      "title_other": "På den här enheten saknas {{count}} poster som fortfarande finns i kontot.",
+      "why": "Du kanske raderade något här innan appen uppdaterades: den tidigare versionen meddelade inte kontot. Tills du svarar ligger allt kvar i kontot, visas inte här och skickas inte vidare till någon från den här enheten. ”Radera slutgiltigt” gäller på alla enheter. Om du är osäker: återställ och radera sedan posterna en i taget.",
+      "restore": "Återställ",
+      "drop": "Radera slutgiltigt"
     }
   },
   "peak": {
@@ -2985,7 +3001,8 @@
       "no_time": "utan tidsstämplar, längden går inte att bestämma",
       "out_of_range": "orimlig starttid (före 2000 eller i framtiden)",
       "unsafe_xml": "innehåller deklarationer som av säkerhetsskäl inte läses"
-    }
+    },
+    "notTaken": "Inte importerat. Meddelandet på den här sidan säger vad som hände med det."
   },
   "coachToday": {
     "eyebrow": "Lagöversikt",
@@ -4885,7 +4902,7 @@
     "unsentUnknown_one": "På den här enheten fanns en sparad kopia från {{date}} med en post. Det är inte känt vilket konto den hör till. Den har därför inte tagits över och synkroniseras inte. Är den din, spara den som fil och importera den i din profil.",
     "unsentUnknown_other": "På den här enheten fanns en sparad kopia från {{date}} med {{count}} poster. Det är inte känt vilket konto den hör till. Den har därför inte tagits över och synkroniseras inte. Är den din, spara den som fil och importera den i din profil.",
     "foreign": {
-      "window": "Det här fönstret är fortfarande öppet för det tidigare kontot, men nu är ett annat konto inloggat. Här sparas inget mer i datan. Säkra det du har skrivit in med ”Spara” och ladda sedan om fönstret.",
+      "window": "Det här fönstret är fortfarande öppet för det tidigare kontot, men nu är ett annat konto inloggat. Därför är innehållet dolt. Något du har börjat skriva in finns kvar bakom och kommer tillbaka så snart det tidigare kontot loggar in. Det går förlorat om du trycker på ”Ladda om”.",
       "hidden": "Appen visar hälsouppgifter och uppgifter om mående i den här datan bara för kontot som den tillhör.",
       "begin": "Börja med egen data",
       "beginHint": "Den nuvarande datan blir kvar på enheten som en sparad kopia för sitt konto.",
@@ -4905,7 +4922,8 @@
       "unsure": "Det går inte längre att se vem det här var för. Kontrollera vem som är vald, tryck på ”Fortsätt” och skriv in det där igen.",
       "blocked": "Inget ändrat: personen finns inte längre i din data.",
       "next": "Fortsätt med {{name}}",
-      "go": "Fortsätt"
+      "go": "Fortsätt",
+      "unit": "Det pågående passet startade innan uppgifterna från ditt konto hade kommit till den här enheten. Kontrollera vem som är vald och tryck på ”Fortsätt”: då hör det till den personen."
     },
     "unsentStore": "Den {{date}} började ett annat konto på den här enheten. Sedan dess finns din data här som en sparad kopia, poster: {{count}}. Det som redan var synkat kommer tillbaka från ditt konto. För allt annat sparar du kopian som fil och importerar den i profilen.",
     "unsentEntered": "Inmatat den {{date}}, när enheten inte kunde spara något eftersom datan hörde till ett annat konto. Poster: {{count}}. De finns bara här: spara dem som fil och importera dem i din egen data.",
@@ -4913,7 +4931,10 @@
     "removalOpen": "I ditt konto kan det fortfarande finnas hälsorelaterade uppgifter. KYDON tar bort dem vid nästa synkronisering och försöker igen tills servern bekräftar det.",
     "removalTeam": "I ditt eget konto kan det fortfarande finnas hälsorelaterade uppgifter. KYDON tar bort dem så snart den här enheten arbetar med dina egna data igen i stället för teamets.",
     "unsentDeleted_one": "{{name}} togs bort på en annan enhet och även här den {{date}}. En post fanns bara på den här enheten. Spara den som fil om du vill behålla den.",
-    "unsentDeleted_other": "{{name}} togs bort på en annan enhet och även här den {{date}}. {{count}} poster fanns bara på den här enheten. Spara dem som fil om du vill behålla dem."
+    "unsentDeleted_other": "{{name}} togs bort på en annan enhet och även här den {{date}}. {{count}} poster fanns bara på den här enheten. Spara dem som fil om du vill behålla dem.",
+    "unsentFor": "För: {{names}}",
+    "unsentForMore_one": "För: {{names}} och en person till",
+    "unsentForMore_other": "För: {{names}} och {{count}} personer till"
   },
   "sensitiveConsent": {
     "title": "Synka hälsorelaterade uppgifter",
@@ -5357,7 +5378,10 @@
       "close": "Stäng meddelandet",
       "note": "Sparat automatiskt: avslutat efter 3 timmar utan inmatning, tid fram till sista inmatningen.",
       "bodyPlanned": "Planerat för mer än 3 timmar: avslutat först efter den planerade tiden plus 1 timme utan inmatning och sparat i träningsloggen med {{min}} min – tiden fram till den planerade längden är antagen, kontrollera den. Ansträngningen saknas – fyll i den där, så räknas passet in i belastningen.",
-      "notePlanned": "Sparat automatiskt: planerat {{min}} min, avslutat efter den planerade tiden plus 1 timme utan inmatning; tid fram till den planerade längden antagen – kontrollera den."
+      "notePlanned": "Sparat automatiskt: planerat {{min}} min, avslutat efter den planerade tiden plus 1 timme utan inmatning; tid fram till den planerade längden antagen – kontrollera den.",
+      "emptyTitle": "Pass avslutat: {{title}}",
+      "emptyBody": "Det fanns inget att spara än: inget set och mindre än en minut.",
+      "deleted": "Personen som passet startades för har raderats."
     },
     "say": {
       "restOver": "Vilan är slut"
@@ -7441,5 +7465,9 @@
     "note": "Jämförs bara med dina egna mätningar. Testet säger inte varifrån en skillnad kommer.",
     "open_past": "Skillnad {{difference}}. Om det är mer än dagsformen är öppet: det fanns för få jämförbara mätningar före den.",
     "reversed": "I genomsnitt var det den andra sidan i dina tidigare mätningar."
+  },
+  "push": {
+    "offer": "Push är av på den här enheten sedan du loggade ut här. Du kan också slå på det senare under ”Påminnelser”.",
+    "offerLater": "Inte nu"
   }
 }

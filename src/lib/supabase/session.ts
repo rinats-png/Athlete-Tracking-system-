@@ -110,6 +110,16 @@ export const sessionStorageAdapter = {
   },
 }
 
+/** Der Zugangsschlüssel der gespeicherten Sitzung — ohne Netz, ungeprüft. */
+export function storedToken(): string | null {
+  try {
+    const token = parse(localStorage.getItem(AUTH_KEY))?.access_token
+    return typeof token === 'string' ? token : null
+  } catch {
+    return null
+  }
+}
+
 /** Der Nutzer aus der gespeicherten Sitzung — ohne Netz, ungeprüft. */
 export function storedUser(): { id: string; email: string } | null {
   try {
