@@ -515,6 +515,9 @@ body {
   transition: color 0.5s ease;
 }
 
+/* Ein Wort, das breiter ist als seine Karte (doppelte Schriftgrösse, 320 px), bricht, statt die Seite zu verschieben. */
+main { overflow-wrap: break-word; }
+
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;

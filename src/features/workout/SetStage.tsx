@@ -138,7 +138,7 @@ export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, 
             ) : (
               <div className="flex items-center gap-2.5">
                 <img {...pictureProps(image, 92)} alt="" decoding="async" className="kt-photo kt-card-img" data-testid="setlog-stage-image" />
-                <div className="grid min-w-0 flex-1 grid-cols-[repeat(auto-fit,minmax(min(100%,2.9rem),1fr))] items-center gap-y-1">
+                <div className="grid min-w-0 flex-1 grid-cols-[repeat(auto-fit,minmax(min(100%,2.9em),1fr))] items-center gap-y-1">
                   <div className="kt-stat">
                     <span className="kt-stat-label"><Repeat size={13} aria-hidden />{goal ? t('tpl.goalLabel') : bigName}</span>
                     <span className="kt-stat-value">{goal ?? (big.value != null ? `${num(big.value)} ${unit(big.field)}`.trim() : '–')}</span>

@@ -316,7 +316,7 @@ export function WorkoutEditor({
       )}
 
       {/* --- Dauer und Anstrengung → Tagebuch --------------------------- */}
-      <div className="grid gap-4 border border-line bg-surface-sunken p-3 sm:grid-cols-2">
+      <div className="grid gap-4 border border-line bg-surface-sunken p-2 sm:grid-cols-2 sm:p-3">
         <RangeField
           label={t('training.editor.duration')}
           value={workout.durationMin ?? 0}

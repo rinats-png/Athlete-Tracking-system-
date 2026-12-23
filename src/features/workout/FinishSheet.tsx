@@ -134,7 +134,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
           <textarea value={note} maxLength={noteMax} rows={2} onChange={(e) => setNote(e.target.value)} placeholder={t('stage.result.note')} data-testid="finish-note" className="block w-full rounded-2xl border border-line bg-surface-raised px-4 py-3 text-[15px]" />
         </label>
         <button type="button" disabled={rpe == null || invalid.length > 0} onClick={() => rpe != null && invalid.length === 0 && onSave(rpe, { result: clampResult(result), note: note.trim() })} data-testid="finish-save" className="k-action mt-4 min-h-14 w-full text-[17px] font-semibold disabled:opacity-45">{t('workout.save')}</button>
-        <div className="mt-2 flex justify-between gap-2">
+        <div className="mt-2 flex flex-wrap justify-between gap-2">
           <button type="button" onClick={onCancel} data-testid="finish-continue" className="min-h-11 px-2 text-[14px] text-ink-secondary">{t('workout.continue')}</button>
           {confirmDiscard ? (
             <button type="button" onClick={onDiscard} data-testid="finish-discard-confirm" className="min-h-11 px-2 text-[14px] font-semibold text-warning">{t('workout.discardConfirm')}</button>

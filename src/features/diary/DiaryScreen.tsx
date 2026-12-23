@@ -465,7 +465,7 @@ export function DiaryScreen() {
       {/* --- Kennzahlen ------------------------------------------------ */}
       <Panel>
         <PanelHeader title={t('diary.stats.title')} note={t('diary.stats.why')} />
-        <div className="grid grid-cols-2 divide-x divide-y divide-line sm:grid-cols-4 sm:divide-y-0">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8em),1fr))] divide-x divide-y divide-line sm:grid-cols-4 sm:divide-y-0">
           <StatTile
             label={t('diary.stats.weight7')}
             value={formatNumber(weight7.mean, locale, 1)}

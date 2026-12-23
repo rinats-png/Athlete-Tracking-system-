@@ -62,7 +62,7 @@ export function LiveHr({ hrMax, target, running, onSummary }: { hrMax: number | 
         ) : (
           <p className="text-[12px] text-ink-secondary" data-testid="hr-unsupported">{t('hr.unsupported')}</p>
         )}
-        <form className="flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); const v = Number(manual); if (plausibleHr(v)) { push(Math.round(v)); setManual('') } else setError(t('hr.implausible')) }}>
+        <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); const v = Number(manual); if (plausibleHr(v)) { push(Math.round(v)); setManual('') } else setError(t('hr.implausible')) }}>
           <label className="text-[13px]">
             <span className="label-tag">{t('hr.manual')}</span>
             <input type="number" inputMode="numeric" value={manual} onChange={(e) => setManual(e.target.value)} data-testid="hr-manual" className="mt-1.5 block min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />

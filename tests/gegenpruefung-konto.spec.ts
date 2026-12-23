@@ -64,3 +64,36 @@ test('Profil: ein unmögliches Gewicht lässt sich nicht speichern, eine halb ge
   await page.waitForTimeout(1500)
   expect(await profil()).toBe(181)
 })
+
+test('Profil: ein Geburtsdatum aus dem Jahr 19 wird gemeldet und nicht gespeichert', async ({ page }) => {
+  await openGuest(page)
+  await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  const feld = page.getByTestId('profile-birth-date')
+  const geboren = () => page.evaluate(() => {
+    const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+    return (d.athletes.find((a: { id: string }) => a.id === d.activeAthleteId) ?? d.athletes[0]).profile.birthDate
+  })
+  await feld.fill('1990-05-05')
+  await expect.poll(geboren).toBe('1990-05-05')
+  await feld.fill('0019-05-05')
+  await expect(feld).toHaveAttribute('aria-invalid', 'true')
+  await page.waitForTimeout(1500)
+  expect(await geboren()).toBe('1990-05-05')
+})
+
+for (const pfad of ['/training', '/profil', '/tagebuch', '/plan/block']) {
+  test(`Doppelte Schrift bei 320 px verschiebt ${pfad} nicht`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 })
+    await openDemo(page)
+    await page.goto(pfad, { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('main h1, main h2').first()).toBeVisible()
+    await page.waitForTimeout(800)
+    // Jede Schrift wirklich verdoppeln: die Schrift steht in px und folgt der Wurzelgrösse nicht.
+    await page.evaluate(() => {
+      const alle = [...document.querySelectorAll<HTMLElement>('body *')].filter((e) => !e.closest('svg'))
+      const px = alle.map((e) => parseFloat(getComputedStyle(e).fontSize))
+      alle.forEach((e, i) => e.style.setProperty('font-size', `${px[i] * 2}px`, 'important'))
+    })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  })
+}

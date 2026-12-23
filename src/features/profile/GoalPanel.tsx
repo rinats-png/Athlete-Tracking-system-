@@ -13,7 +13,7 @@ export function GoalPanel() {
   return (
     <Panel>
       <PanelHeader title={t('profile.goalTitle')} note={t('profile.goalHint')} />
-      <ul className="grid gap-1.5 px-4 py-3 sm:grid-cols-2">
+      <ul className="grid grid-cols-[minmax(0,1fr)] gap-1.5 px-4 py-3 sm:grid-cols-2">
         {GOAL_KEYS.map((key) => {
           const active = goal === key
           return (
@@ -27,7 +27,7 @@ export function GoalPanel() {
                   active ? 'border-accent bg-accent-quiet' : 'border-glass-border bg-surface-raised hover:bg-accent-quiet',
                 )}
               >
-                {t(`onboarding.goal.options.${key}`)}
+                <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{t(`onboarding.goal.options.${key}`)}</span>
                 {active && <Check size={14} className="shrink-0 text-accent-text" aria-hidden />}
               </button>
             </li>

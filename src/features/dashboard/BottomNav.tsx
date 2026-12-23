@@ -227,7 +227,7 @@ export function BottomNav({
       data-visual-inset={visualInset || undefined}
       className={'nav-glass no-print fixed inset-x-0 bottom-0 z-40 [html:has(&)]:scroll-pb-[calc(env(safe-area-inset-bottom)+96px)] lg:[html:has(&)]:scroll-pb-0 pb-[env(safe-area-inset-bottom)] lg:hidden'}
     >
-      <div data-testid="nav-dock" className="mx-auto flex h-[68px] max-w-lg items-center bg-surface">
+      <div data-testid="nav-dock" className="mx-auto flex min-h-[68px] max-w-lg items-center bg-surface">
         <ul className="flex w-full items-center">{items.map(slot)}</ul>
       </div>
     </nav>

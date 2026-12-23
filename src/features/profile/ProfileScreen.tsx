@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils'
 import { lazy, Suspense, useState } from 'react'
 import { AthleteContext } from './AthleteContext'
 import { SportsPanel } from './SportsPanel'
@@ -85,6 +86,40 @@ function SavedNumberField({ value, onSave, min, max, ...rest }: { label: string;
         if (v == null || (v >= min && v <= max)) onSave(v)
       }}
     />
+  )
+}
+
+/**
+ * Geburtsdatum, das erst gespeichert wird, wenn es eines sein kann: beim Tippen
+ * der Jahreszahl steht kurz «0019» im Feld. Ein halb geleertes Feld löscht nichts.
+ */
+function BirthDateField({ value, onSave }: { value: string | null; onSave: (v: string | null) => void }) {
+  const [state, setState] = useState({ seen: value, typed: value ?? '' })
+  if (state.seen !== value) setState({ seen: value, typed: value ?? '' })
+  const min = '1900-01-01'
+  const max = localDay()
+  const wrong = state.typed !== '' && (state.typed < min || state.typed > max)
+  return (
+    <>
+      <input
+        type="date"
+        value={state.typed}
+        min={min}
+        max={max}
+        aria-invalid={wrong || undefined}
+        data-testid="profile-birth-date"
+        onChange={(e) => {
+          const typed = e.target.value
+          setState((x) => ({ ...x, typed }))
+          if (typed === '') {
+            if (!e.target.validity.badInput) onSave(null)
+          }
+          else if (typed >= min && typed <= max) onSave(typed)
+        }}
+        className={cn('mt-1.5 h-12 w-full min-w-0 rounded-[14px] border bg-surface-raised px-3.5 text-[16px]', wrong ? 'border-critical' : 'border-line-strong')}
+      />
+      {wrong && <span role="alert" className="mt-1 block text-[12px] text-critical">{min.slice(0, 4)} – {max.slice(0, 4)}</span>}
+    </>
   )
 }
 
@@ -216,14 +251,7 @@ export function ProfileScreen() {
 
             <label className="block">
               <span className="label-tag">{t('profile.birthDate')}</span>
-              <input
-                type="date"
-                value={data.profile.birthDate ?? ''}
-                max={localDay()}
-                // Ein Geburtstag in der Zukunft ist keiner; `max` hält nur die Auswahl davon ab.
-                onChange={(e) => e.target.value <= localDay() && saveProfile({ birthDate: e.target.value || null })}
-                className="mt-1.5 h-12 w-full min-w-0 rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
-              />
+              <BirthDateField value={data.profile.birthDate ?? null} onSave={(birthDate) => saveProfile({ birthDate })} />
               {age != null && (
                 <span className="mt-1 block text-[12px] text-ink-muted">
                   {age} {t('dashboard.years')}
@@ -335,7 +363,7 @@ export function ProfileScreen() {
 
           <Panel data-testid="competition-settings">
             <PanelHeader title={t('profile.competition.title')} note={t('profile.competition.hint')} />
-            <div className="grid gap-3 px-4 py-4 sm:grid-cols-2">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-3 px-4 py-4 sm:grid-cols-2">
               <label className="block">
                 <span className="label-tag">{t('profile.competition.name')}</span>
                 <input
@@ -378,7 +406,7 @@ export function ProfileScreen() {
 
           <Panel data-testid="weekly-target-settings">
             <PanelHeader title={t('profile.weeklyTarget.title')} note={t('profile.weeklyTarget.hint')} />
-            <div className="grid gap-3 px-4 py-4 sm:grid-cols-2">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-3 px-4 py-4 sm:grid-cols-2">
               <NumberField
                 label={t('profile.weeklyTarget.sessions')}
                 value={data.profile.weeklyTarget.sessions}
@@ -470,7 +498,7 @@ export function ProfileScreen() {
                     setIntro(e.target.checked)
                   }}
                 />
-                <span>
+                <span className="min-w-0 [overflow-wrap:anywhere]">
                   {t('intro.setting')}
                   <span className="mt-1 block text-[13px] leading-snug text-ink-muted">
                     {t('intro.settingHint')}

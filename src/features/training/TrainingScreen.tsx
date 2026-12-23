@@ -221,7 +221,7 @@ export function TrainingScreen() {
         <div className="space-y-4">
           <Panel>
             <PanelHeader title={t('training.week.title')} note={t('training.week.why')} />
-            <div className="grid grid-cols-2 divide-x divide-line">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8em),1fr))] divide-x divide-line">
               <StatTile label={t('training.week.sets')} value={String(weekSets)} />
               <StatTile label={t('training.week.volume')} value={formatNumber(weekVolume, locale, 0)} unit="kg·Wdh" />
             </div>
