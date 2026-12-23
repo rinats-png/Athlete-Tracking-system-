@@ -2,8 +2,8 @@ import { createHash, randomBytes } from 'node:crypto'
 import { expect, test } from '@playwright/test'
 import { abgleichen, anmelden, bestand, entscheiden, konflikte, messen, tagebuch, type Geraet } from './geraet'
 import { bestandSetzen, nachgleichen } from './handgriffe'
-import { befund, einGeraet, gesundheit, neu, neuesGeraet, offen, schichtAbgleichen, schluesselAnlegen, serverLabor } from './schicht'
-import { bEin, bWeg, ENTWURF_B, hatB, neuLesen, sechsNochmal } from './entwurf-b'
+import { befund, einGeraet, gesundheit, neu, neuesGeraet, offen, schichtAbgleichen, schluesselAnlegen, serverLabor, verknuepfen } from './schicht'
+import { bEin, bWeg, ENTWURF_B, hatB, neuLesen, sechsNochmal, TRF, trfEin } from './entwurf-b'
 import { anfrage, APP, ausfuehren, dokumente, festhalten, konto, reihen, rpc, sql, type Konto } from './stack'
 
 /**
@@ -296,10 +296,74 @@ test('B7 mit B: nach dem Löschen gilt keine alte Zusage, Einladung und Kalender
   expect.soft(geraeumt.aboNeu).toBe(403)
   expect.soft(nachMinute).toEqual({ gilt: 404, widerrufen: 404, nachbar: 200 })
   expect.soft(weiter).toEqual([204, 204])
-  expect.soft([danach.gilt.ki_widerruf, danach.gilt.offen, danach.gilt.kalender, danach.gilt.quellen]).toEqual([0, 0, 0, 0])
+  expect.soft(waehrend, 'während der Sperre angenommen').toMatchObject({ termine: [201, 201, 201], ki: 201 })
+  expect.soft(danach.gilt, 'nach dem Weiternutzen gilt auch das nicht').toEqual(leer)
+  expect.soft(danach.widerrufen).toEqual({ ...leer, ki_widerruf: 1 })
   expect.soft([danach.aboNeu, danach.abrufNeu, danach.abrufAlt]).toEqual([201, 200, 404])
   expect.soft(ganzWeg).toEqual([200, false, { ...leer, geraete: 0 }])
 })
+
+test('B7 mit B: nur gesperrt, Daten noch da, dann weiter: die Zusage gilt noch', async () => {
+  stelle(true)
+  const k = await konto('b7s')
+  await anfrage(k.token, 'POST', '/rest/v1/ai_consents', { user_id: k.id, version: '1' })
+  await anfrage(k.token, 'POST', '/rest/v1/sensitive_consents', { user_id: k.id, version: '2026-09-22' })
+  ausfuehren(`select public.begin_account_deletion('${k.id}')`)
+  expect((await rpc(k.token, 'resume_account')).status).toBe(204)
+  expect(sql(`select 1 from public.ai_consents where user_id = '${k.id}' and withdrawn_at is null`).length).toBe(1)
+  expect(sql(`select 1 from public.sensitive_consents where user_id = '${k.id}' and withdrawn_at is null`).length).toBe(1)
+  expect((await rpc(k.token, 'clear_old_grants', { p_user_id: k.id })).status, 'niemand ruft das Räumen selbst').toBe(403)
+})
+
+for (const mitTrf of TRF ? [false, true] : [false])
+  test(`B8 mit B${mitTrf ? ' und TRF-1' : ''}: das Konto des Trainers ist gesperrt, der Athlet nimmt seine Planfreigaben zurück`, async () => {
+    stelle(true)
+    if (mitTrf) trfEin()
+    const trainer = await konto(`b8t${mitTrf ? 'f' : ''}`, 'coach')
+    const k = await konto(`b8a${mitTrf ? 'f' : ''}`)
+    const aid = await verknuepfen(trainer, k)
+    const anbieten = () => rpc(trainer.token, 'offer_plan_assignment', { p_athlete_id: aid, p_name: 'x', p_payload: { format: 'kydon-plan' }, p_consent_attested: true })
+    const annehmen = async () => {
+      const id = (await anbieten()).body as string
+      const ja = (await rpc(k.token, 'respond_plan_assignment', { p_id: id, p_accept: true, p_share_done: true, p_share_results: true, p_share_hr: true })).body
+      const saetze = (await rpc(k.token, 'set_plan_assignment_details', { p_id: id, p_on: true })).body
+      const gemeldet = (await rpc(k.token, 'report_plan_completion', { p_id: id, p_key: 's', p_day: '2026-12-20', p_duration: 50, p_rpe: 6, p_avg: 140, p_max: 170, p_planned: '2026-12-19', p_sets: [{ a: 1 }] })).body
+      return { id, ok: [ja, saetze, gemeldet] }
+    }
+    const zeile = (id: string) => sql(`select share_done, share_results, share_hr, share_details, (select count(*)::int from public.plan_assignment_results where assignment_id = p.id) as gemeldet, (select count(*)::int from public.plan_assignment_results where assignment_id = p.id and sets is not null) as saetze from public.plan_assignments p where id = '${id}'`)[0]
+    const eins = await annehmen()
+    const zwei = await annehmen()
+    const vorher = [zeile(eins.id), zeile(zwei.id)]
+    ausfuehren(`select public.begin_account_deletion('${trainer.id}')`)
+    const antworten = {
+      saetze: await rpc(k.token, 'set_plan_assignment_details', { p_id: eins.id, p_on: false }),
+      nachSaetze: zeile(eins.id),
+      alles: await rpc(k.token, 'set_plan_assignment_share', { p_id: eins.id, p_done: false, p_results: false, p_hr: false }),
+      neu: mitTrf ? await rpc(k.token, 'set_plan_shares', { p_id: zwei.id, p_done: false, p_results: false, p_hr: false, p_details: false, p_text: 'pruef' }) : null,
+      anbieten: (await anbieten()).status,
+      zurueckziehen: (await rpc(trainer.token, 'withdraw_plan_assignment', { p_id: zwei.id })).status,
+    }
+    const danach = [zeile(eins.id), zeile(zwei.id)]
+    const nachweise = mitTrf ? sql(`select share_done, share_details, text_version from public.plan_share_events where assignment_id = '${zwei.id}' order by id desc limit 1`)[0] : null
+    const weiter = [(await rpc(trainer.token, 'resume_account')).status, (await anbieten()).status]
+    ausfuehren(`select public.begin_account_deletion('${trainer.id}'); select public.delete_account_data('${trainer.id}')`)
+    const reste = [sql(`select 1 from public.plan_assignments where coach_id = '${trainer.id}'`).length, mitTrf ? sql(`select 1 from public.plan_share_events where assignment_id in ('${eins.id}', '${zwei.id}')`).length : 0]
+    festhalten(`b8${mitTrf ? '-trf' : ''}`, { eins, zwei, vorher, antworten, danach, nachweise, weiter, reste })
+    const frei = { share_done: true, share_results: true, share_hr: true, share_details: true, gemeldet: 1, saetze: 1 }
+    const zu = { share_done: false, share_results: false, share_hr: false, share_details: false, gemeldet: 0, saetze: 0 }
+    expect(vorher, 'Ausgangslage').toEqual([frei, frei])
+    expect.soft([antworten.saetze, antworten.alles]).toEqual([{ status: 200, body: true }, { status: 200, body: true }])
+    expect.soft(antworten.nachSaetze).toEqual({ ...frei, share_details: false, saetze: 0 })
+    expect.soft(danach[0]).toEqual(zu)
+    expect.soft([antworten.anbieten, antworten.zurueckziehen], 'der gesperrte Trainer schreibt nichts').toEqual([403, 403])
+    if (mitTrf) {
+      expect.soft(antworten.neu).toEqual({ status: 200, body: true })
+      expect.soft(danach[1]).toEqual(zu)
+      expect.soft(nachweise).toEqual({ share_done: false, share_details: false, text_version: 'pruef' })
+    }
+    expect.soft(weiter).toEqual([204, 200])
+    expect.soft(reste).toEqual([0, 0])
+  })
 
 test.describe('B5 delete-account mit dem zusätzlichen Aufruf', () => {
   test.skip(process.env.REAL_EDGE_B !== '1', 'REAL_EDGE_B=1 fehlt: die geänderte Edge Function muss laufen')

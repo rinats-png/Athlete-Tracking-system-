@@ -22,15 +22,22 @@ export function bWeg() {
   if (!hatB()) return
   psql('-c', [
     ...['athlete_documents', 'athlete_series', 'health_entries', 'shared_checkins', 'plan_assignments', 'sync_revisions', 'calendar_feeds'].map((t) => `drop trigger a_refuse_deleted on public.${t};`),
+    'drop trigger a_refuse_deleted_update on public.plan_assignments;',
     'drop trigger accounts_data_deleted on public.accounts; drop trigger profiles_data_deleted on public.profiles;',
   ].join(' '))
   sechsNochmal()
   psql('-c', `
-    drop function public.ensure_account_rows(uuid, jsonb), public.note_data_deleted(), public.my_data_deleted_at();
+    drop function public.ensure_account_rows(uuid, jsonb), public.note_data_deleted(), public.clear_old_grants(uuid), public.my_data_deleted_at();
     drop function public.begin_account_deletion(uuid), public.my_account_deletion(), public.resume_account(), public.refuse_deleted_account(), public.refuse_if_deleted(uuid);
     drop table public.account_deletions;
     drop trigger health_entries_after_person on public.health_entries; drop function public.health_after_person();
     drop trigger z_after_person on public.athlete_series; drop function public.series_after_person();
     drop function public.delete_person(uuid, text, bigint, bigint, jsonb, text)`)
+  neuLesen()
+}
+/** Migration der Trainerfreigabe (TRF-1) über den Bestand. Ohne Rückweg: danach die gesicherte Datenbank zurückholen. */
+export const TRF = process.env.TRF_MIGRATION
+export function trfEin() {
+  psql('-1', '-f', TRF!)
   neuLesen()
 }
