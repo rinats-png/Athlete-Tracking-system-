@@ -1310,7 +1310,8 @@
       "done": "I dag är registrerad.",
       "more": "Registrera mer",
       "open": "Öppna dagboken"
-    }
+    },
+    "newDayBooked": "Ny dag: sparat för {{date}}."
   },
   "training": {
     "eyebrow": "Set, vikt, repetitioner",
@@ -1883,7 +1884,8 @@
     "next": "Nästa",
     "back": "Tillbaka",
     "step": "{{n}} av {{of}}",
-    "done": "Klar"
+    "done": "Klar",
+    "newDay": "En ny dag har börjat. Det sparas för {{date}}."
   },
   "syncAttention": {
     "signedOut": "Din inloggning har gått ut. Du kan fortsätta mäta på den här enheten; synkningen sker först efter en ny inloggning.",

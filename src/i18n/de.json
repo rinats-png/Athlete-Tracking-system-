@@ -1310,7 +1310,8 @@
       "done": "Heute ist erfasst.",
       "more": "Mehr eintragen",
       "open": "Tagebuch öffnen"
-    }
+    },
+    "newDayBooked": "Neuer Tag: für {{date}} eingetragen."
   },
   "training": {
     "eyebrow": "Sätze, Gewicht, Wiederholungen",
@@ -1883,7 +1884,8 @@
     "next": "Weiter",
     "back": "Zurück",
     "step": "{{n}} von {{of}}",
-    "done": "Fertig"
+    "done": "Fertig",
+    "newDay": "Ein neuer Tag hat begonnen. Gespeichert wird für {{date}}."
   },
   "syncAttention": {
     "signedOut": "Deine Anmeldung ist abgelaufen. Gemessen wird weiter auf diesem Gerät, abgeglichen erst nach einer neuen Anmeldung.",

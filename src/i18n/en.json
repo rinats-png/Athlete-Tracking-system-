@@ -1310,7 +1310,8 @@
       "done": "Today is recorded.",
       "more": "Add more",
       "open": "Open diary"
-    }
+    },
+    "newDayBooked": "New day: saved for {{date}}."
   },
   "training": {
     "eyebrow": "Sets, weight, reps",
@@ -1883,7 +1884,8 @@
     "next": "Next",
     "back": "Back",
     "step": "{{n}} of {{of}}",
-    "done": "Done"
+    "done": "Done",
+    "newDay": "A new day has started. This will be saved for {{date}}."
   },
   "syncAttention": {
     "signedOut": "Your sign-in has expired. Measuring continues on this device; syncing resumes after you sign in again.",

@@ -1310,7 +1310,8 @@
       "done": "I dag er registrert.",
       "more": "Registrer mer",
       "open": "Åpne dagboken"
-    }
+    },
+    "newDayBooked": "Ny dag: registrert for {{date}}."
   },
   "training": {
     "eyebrow": "Sett, vekt, repetisjoner",
@@ -1883,7 +1884,8 @@
     "next": "Videre",
     "back": "Tilbake",
     "step": "{{n}} av {{of}}",
-    "done": "Ferdig"
+    "done": "Ferdig",
+    "newDay": "En ny dag har begynt. Det lagres for {{date}}."
   },
   "syncAttention": {
     "signedOut": "Innloggingen din er utløpt. Du kan fortsatt måle på denne enheten; synkronisering skjer først etter ny innlogging.",

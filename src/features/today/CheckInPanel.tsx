@@ -6,6 +6,9 @@ import { cn } from '@/lib/utils'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { checkinsOf, CHECKIN_FIELDS, type CheckinField } from '@/domain/checkin'
 import { entryOn, localDay } from '@/domain/diary'
+import { refreshToday, useToday } from '@/features/shared/useToday'
+import { useLocale } from '@/features/shared/useLocale'
+import { formatDate } from '@/lib/format'
 import { checkinShareEnabled } from '@/lib/checkinShare'
 import { publishCheckins, withdrawCheckins, type ShareResult } from '@/lib/supabase/checkinShare'
 
@@ -24,31 +27,50 @@ import { publishCheckins, withdrawCheckins, type ShareResult } from '@/lib/supab
  */
 export function CheckInPanel({ className, autoOpen = false }: { className?: string; autoOpen?: boolean }) {
   const { t } = useTranslation()
-  const { diary, saveDiaryEntry, shareCheckins, setShareCheckins } = useAppData()
-  const day = localDay()
+  const { activeAthleteId, diary, saveDiaryEntry, shareCheckins, setShareCheckins } = useAppData()
+  const locale = useLocale()
+  const day = useToday()
   const saved = entryOn(diary, day)
-  const [values, setValues] = useState<Record<CheckinField, number | null>>({
-    energy: saved?.energy ?? null,
-    soreness: saved?.soreness ?? null,
-    stress: saved?.stress ?? null,
-  })
+  // Nur das selbst Angetippte: es übersteht den Tageswechsel, und vom Vortag
+  // wandert nichts mit. Alles andere zeigt den Stand des heutigen Eintrags.
+  const [picked, setPicked] = useState<Partial<Record<CheckinField, number>>>({})
+  const values: Record<CheckinField, number | null> = {
+    energy: picked.energy ?? saved?.energy ?? null,
+    soreness: picked.soreness ?? saved?.soreness ?? null,
+    stress: picked.stress ?? saved?.stress ?? null,
+  }
   const [open, setOpen] = useState(autoOpen)
+  // Der Tag, an dem das Blatt geöffnet wurde: weicht er ab, sagt das Blatt, wohin gespeichert wird.
+  const [openedOn, setOpenedOn] = useState(localDay)
   const [step, setStep] = useState(0)
-  const [done, setDone] = useState(false)
+  const [savedOn, setSavedOn] = useState<string | null>(null)
+  const done = savedOn != null
   const [shareNote, setShareNote] = useState<ShareResult | null>(null)
   const any = CHECKIN_FIELDS.some((f) => values[f] != null)
   const savedAny = CHECKIN_FIELDS.some((f) => saved?.[f] != null)
 
   useEffect(() => {
-    // Ein anderer Tag oder ein anderer Athlet: die Anzeige folgt dem Bestand.
-    setValues({ energy: saved?.energy ?? null, soreness: saved?.soreness ?? null, stress: saved?.stress ?? null })
-  }, [saved?.energy, saved?.soreness, saved?.stress, day])
+    // Ein anderer Athlet: nichts Angetipptes mitnehmen.
+    setPicked({})
+  }, [activeAthleteId])
 
   const save = async () => {
-    saveDiaryEntry(day, { energy: values.energy, soreness: values.soreness, stress: values.stress })
-    setDone(true)
+    // Der Tag beim Antippen, nicht der beim Zeichnen.
+    const at = localDay()
+    const now = entryOn(diary, at)
+    const entry = {
+      energy: picked.energy ?? now?.energy ?? null,
+      soreness: picked.soreness ?? now?.soreness ?? null,
+      stress: picked.stress ?? now?.stress ?? null,
+    }
+    refreshToday()
+    // Seit dem Zeichnen ein neuer Tag und nichts Angetipptes für ihn: die Anzeige erneuert sich.
+    if (CHECKIN_FIELDS.every((f) => entry[f] == null)) return
+    saveDiaryEntry(at, entry)
+    setPicked({})
+    setSavedOn(at)
     if (shareCheckins && checkinShareEnabled()) {
-      const list = checkinsOf([...diary.filter((e) => e.day !== day), { day, ...values } as never])
+      const list = checkinsOf([...diary.filter((e) => e.day !== at), { day: at, ...entry } as never])
       setShareNote(await publishCheckins(list))
     }
   }
@@ -71,7 +93,7 @@ export function CheckInPanel({ className, autoOpen = false }: { className?: stri
           <span className="block text-[16px]">{t('checkin.screenTitle')}</span>
           <span className="block truncate text-[13px] text-ink-secondary">{savedAny ? summary : t('checkin.rowSub')}</span>
         </span>
-        <button type="button" onClick={() => { setStep(0); setDone(false); setOpen(true) }} data-testid="checkin-open" className="min-h-11 rounded-pill bg-surface-raised px-4 text-[14px] font-semibold">
+        <button type="button" onClick={() => { setStep(0); setSavedOn(null); setPicked({}); setOpenedOn(localDay()); setOpen(true) }} data-testid="checkin-open" className="min-h-11 rounded-pill bg-surface-raised px-4 text-[14px] font-semibold">
           {savedAny ? t('checkin.edit') : t('checkin.open')}
         </button>
       </div>
@@ -91,7 +113,7 @@ export function CheckInPanel({ className, autoOpen = false }: { className?: stri
                   type="button"
                   role="radio"
                   aria-checked={values[field] === n}
-                  onClick={() => setValues((cur) => ({ ...cur, [field]: n }))}
+                  onClick={() => setPicked((cur) => ({ ...cur, [field]: n }))}
                   className={cn('grid size-14 place-items-center rounded-full text-[19px] font-semibold', values[field] === n ? 'bg-accent text-accent-ink' : 'bg-surface-raised')}
                 >
                   {n}
@@ -100,6 +122,7 @@ export function CheckInPanel({ className, autoOpen = false }: { className?: stri
             </div>
             <div className="mt-1.5 flex justify-between text-[12px] text-ink-secondary"><span>{t('checkin.scale.low')}</span><span>{t('checkin.scale.high')}</span></div>
             <p className="mt-5 text-center text-[12px] text-ink-muted">{t('checkin.note')}</p>
+            {openedOn !== day && <p role="alert" className="mt-2 text-center text-[13px]" data-testid="checkin-new-day">{t('checkin.newDay', { date: formatDate(day, locale) })}</p>}
             <div className="mt-4 flex gap-2">
               {step > 0 && <button type="button" onClick={() => setStep(step - 1)} data-testid="checkin-back" className="min-h-14 rounded-pill bg-surface-raised px-5 text-[15px] font-semibold">{t('checkin.back')}</button>}
               {last ? (
@@ -112,6 +135,7 @@ export function CheckInPanel({ className, autoOpen = false }: { className?: stri
         ) : (
           <div>
             <p role="status" className="text-[15px] text-ink-secondary" data-testid="checkin-saved">{summary || t('checkin.saved')}</p>
+            {openedOn !== savedOn && <p role="status" className="mt-2 text-[13px]" data-testid="checkin-saved-day">{t('diary.newDayBooked', { date: formatDate(savedOn, locale) })}</p>}
             {checkinShareEnabled() && (
               <div className="mt-4 rounded-2xl bg-surface-raised px-4 py-3" data-testid="checkin-share">
                 <label className="flex min-h-11 items-center gap-3 text-[15px]">

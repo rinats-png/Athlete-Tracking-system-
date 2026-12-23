@@ -1310,7 +1310,8 @@
       "done": "Aujourd'hui est saisi.",
       "more": "Saisir plus",
       "open": "Ouvrir le journal"
-    }
+    },
+    "newDayBooked": "Nouveau jour : enregistré pour le {{date}}."
   },
   "training": {
     "eyebrow": "Séries, charge, répétitions",
@@ -1883,7 +1884,8 @@
     "next": "Suivant",
     "back": "Retour",
     "step": "{{n}} sur {{of}}",
-    "done": "Terminé"
+    "done": "Terminé",
+    "newDay": "Un nouveau jour a commencé. L’enregistrement se fera pour le {{date}}."
   },
   "syncAttention": {
     "signedOut": "Ta connexion a expiré. La mesure continue sur cet appareil ; la synchronisation reprend après une nouvelle connexion.",

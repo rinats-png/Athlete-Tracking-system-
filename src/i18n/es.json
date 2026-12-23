@@ -1310,7 +1310,8 @@
       "done": "Hoy ya está registrado.",
       "more": "Registrar más",
       "open": "Abrir diario"
-    }
+    },
+    "newDayBooked": "Nuevo día: registrado para el {{date}}."
   },
   "training": {
     "eyebrow": "Series, peso, repeticiones",
@@ -1883,7 +1884,8 @@
     "next": "Siguiente",
     "back": "Atrás",
     "step": "{{n}} de {{of}}",
-    "done": "Listo"
+    "done": "Listo",
+    "newDay": "Ha empezado un nuevo día. Se guardará para el {{date}}."
   },
   "syncAttention": {
     "signedOut": "Tu sesión ha caducado. Sigues midiendo en este dispositivo; la sincronización se reanuda al iniciar sesión de nuevo.",

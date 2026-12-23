@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowRight } from 'lucide-react'
@@ -8,6 +9,8 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { entryOn, hasCore, localDay } from '@/domain/diary'
 import { refreshToday, useToday } from '@/features/shared/useToday'
 import { RestDayControl } from '@/features/shared/RestDayControl'
+import { useLocale } from '@/features/shared/useLocale'
+import { formatDate } from '@/lib/format'
 
 /**
  * Der heutige Tag, direkt in der Übersicht.
@@ -27,6 +30,19 @@ export function DiaryTodayCard({ className, style }: { className?: string; style
   const today = useToday()
   const entry = entryOn(diary, today)
   const done = entry != null && hasCore(entry)
+  const locale = useLocale()
+  // Der Tag, für den ein Tipp gebucht wurde, während die Karte noch den Vortag zeigte.
+  const [booked, setBooked] = useState<string | null>(null)
+
+  const rate = (v: number | null) => {
+    // Der Tag beim Antippen zählt: nichts auf den Vortag, nichts still verwerfen.
+    const at = localDay()
+    // Die Karte zeigte den Vortag: ein dort gewählter Wert hebt am neuen Tag nichts auf.
+    const next = at !== today && v == null ? (entry?.energy ?? null) : v
+    saveDiaryEntry(at, { energy: next })
+    setBooked(at === today ? null : at)
+    refreshToday()
+  }
 
   return (
     <Panel className={className} style={style} data-testid="diary-today">
@@ -35,11 +51,11 @@ export function DiaryTodayCard({ className, style }: { className?: string; style
         <TapScale
           label={t('diary.fields.energy')}
           value={entry?.energy ?? null}
-          // Nach Mitternacht nicht auf den Vortag schreiben: erst neu zeichnen.
-          onChange={(v) => (localDay() === today ? saveDiaryEntry(today, { energy: v }) : refreshToday())}
+          onChange={rate}
           lowLabel={t('diary.scale.low')}
           highLabel={t('diary.scale.high')}
         />
+        {booked === today && <p className="mt-1 text-[12.5px] text-ink-secondary" role="alert" data-testid="new-day-booked">{t('diary.newDayBooked', { date: formatDate(booked, locale) })}</p>}
         <RestDayControl className="mt-3" />
         <Button asChild variant="outline" size="sm" className="mt-3">
           <Link to="/tagebuch">

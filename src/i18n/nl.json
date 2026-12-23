@@ -1310,7 +1310,8 @@
       "done": "Vandaag is vastgelegd.",
       "more": "Meer invoeren",
       "open": "Dagboek openen"
-    }
+    },
+    "newDayBooked": "Nieuwe dag: genoteerd voor {{date}}."
   },
   "training": {
     "eyebrow": "Sets, gewicht, herhalingen",
@@ -1883,7 +1884,8 @@
     "next": "Verder",
     "back": "Terug",
     "step": "{{n}} van {{of}}",
-    "done": "Klaar"
+    "done": "Klaar",
+    "newDay": "Er is een nieuwe dag begonnen. Dit wordt opgeslagen voor {{date}}."
   },
   "syncAttention": {
     "signedOut": "Je aanmelding is verlopen. Meten gaat door op dit apparaat; synchroniseren pas na opnieuw inloggen.",
