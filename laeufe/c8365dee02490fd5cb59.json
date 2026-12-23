@@ -1,0 +1,15 @@
+{
+ "schluessel": "c8365dee02490fd5cb59",
+ "commit": "9a782573",
+ "baum": "148c60b9a1fe11dd",
+ "projekt": "phone",
+ "tests": "tests/langeEinheit.spec.ts tests/langzeit-ui.spec.ts tests/ownAdaptation.spec.ts",
+ "umwelt": [
+  "VITE_PLAN_ADVICE"
+ ],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "neuWeil": "unabhaengige Nachpruefung WIS-3",
+ "status": "läuft",
+ "am": "2026-12-23T18:12Z"
+}
