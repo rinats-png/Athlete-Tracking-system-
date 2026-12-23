@@ -3498,7 +3498,7 @@
     "goNext": "Suite : bloc suivant",
     "goOn": "Continuer en plein écran",
     "switchLocked": "Des séries sont cochées ou la durée est mesurée : pour changer, terminez d’abord cette séance ou décochez les séries.",
-    "viewedPain": "Une gêne est cochée pour « {{title}} », et cette séance n’est pas encore enregistrée. KYDON ne la reporte pas sur la séance affichée.",
+    "viewedPain": "Une gêne est cochée pour « {{title}} », et cette séance n’est pas encore enregistrée. KYDON ne la reporte pas sur la séance affichée. À l’enregistrement, elle est notée et bloque les augmentations pendant 14 jours.",
     "viewedPainKeep": "Noter quand même la gêne",
     "viewedPainKept": "Notée sans séance, sur cet appareil uniquement. Les augmentations sont bloquées ici pendant 14 jours."
   },
@@ -5217,7 +5217,7 @@
       "unansweredNoPain": "Aucune gêne n’était cochée. Cela ne veut pas dire qu’il n’y en avait pas.",
       "unansweredBody": "L’effort manque depuis plus de 14 jours ; KYDON ne le demandera plus. Tes indications ne sont pas enregistrées dans le plan, et la séance ne compte pas comme sans gêne.",
       "understood": "Compris",
-      "loose": "Une gêne était cochée, mais il n’y a pas de séance enregistrée : KYDON ne l’attribue à aucune séance. Elle est notée sur cet appareil ; les augmentations sont bloquées ici pendant 14 jours.",
+      "loose": "La gêne cochée n’appartient à aucune séance enregistrée, et KYDON ne l’attribue à aucune. Elle est notée sur cet appareil ; les augmentations sont bloquées ici pendant 14 jours.",
       "looseTitle": "Séance consultée terminée : {{title}}"
     },
     "unitSave": {

@@ -10,7 +10,7 @@ import { openGuest } from './helpers'
 /**
  * Unabhängige Prüfung der Betreiberentscheidungen D 31 und D 32 samt P3 bis P5,
  * mit eigenen Fällen (Bericht: docs/training/PRUEFUNG-BESCHWERDEN-31-32.md).
- * Nur nachgebaute lokale Bestände. Die Befunde B1 bis B7 sind behoben, ihre
+ * Nur nachgebaute lokale Bestände. Die Befunde B1 bis B7, B10 und B11 sind behoben, ihre
  * `test.fail`-Markierungen darum entfernt.
  */
 type Any = any // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -428,6 +428,118 @@ test.describe('Sicherung zurückspielen und zurücknehmen', () => {
     if (await confirm.count()) await confirm.click()
     await expect.poll(async () => Object.keys(await people(page))).toEqual([OWN])
     expect(await holder(page)).toEqual([['mein', 'athlete-1', OWN]])
+  })
+})
+
+test.describe('Nachprüfung: Zurückspielen mit mehreren Personen', () => {
+  const OWN = '2026-02-02T08:00:00.000Z'
+  const AT = '2026-03-03T08:00:00.000Z'
+  /** Gefüllte eigene Person, dazu aus einer Sicherung zwei Athleten X und Y. */
+  async function trainer(page: Page) {
+    await seed(page)
+    const s = await read(page, STORE)
+    Object.assign(s.athletes[0], { id: 'athlete-1', createdAt: OWN, name: 'Trainer', isSelf: true })
+    s.activeAthleteId = 'athlete-1'
+    await put(page, STORE, s)
+    const athletes = ['x', 'y'].map((n) => {
+      const b = emptyAthlete(`athlete-${n}`)
+      return { ...b, createdAt: AT, name: `Athlet ${n}`, isSelf: false, profile: { ...b.profile, onboardingCompletedAt: OWN }, trainingBlocks: [plan()] }
+    })
+    const file = { name: 's.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ format: 'KYDON_DATA_EXPORT', schemaVersion: s.version, appVersion: 'x', createdAt: `${day(-1)}T08:00:00.000Z`, data: { ...s, athletes, activeAthleteId: 'athlete-x', testDays: [] } })) }
+    const restore = async () => {
+      await page.goto('/profil')
+      await page.getByLabel('Importieren').setInputFiles(file)
+      await expect(page.getByTestId('restore')).toBeVisible()
+      // Nach dem Zurücknehmen gelten sie als gelöscht und sind nicht vorgewählt.
+      const deleted = page.getByTestId('restore-all-deleted')
+      if (await deleted.count()) await deleted.check()
+      await page.getByTestId('restore-apply').click()
+      await expect(page.getByTestId('restore')).toHaveCount(0)
+    }
+    await restore()
+    return restore
+  }
+  const undo = async (page: Page) => {
+    await page.goto('/profil')
+    await page.getByTestId('restore-undo').click()
+    const confirm = page.getByTestId('restore-undo-confirm')
+    if (await confirm.count()) await confirm.click()
+    await expect.poll(async () => (await read(page, STORE)).athletes.map((a: Any) => a.id)).toEqual(['athlete-1'])
+    await page.waitForTimeout(300)
+  }
+  const fromX = () => report(day(0), { id: 'vonX', athleteId: 'athlete-x', athleteCreatedAt: AT, sessionId: '', blockId: null, ask: false })
+
+  test('Athlet X meldet, Zurückspielen zurückgenommen: die Meldung trifft nicht den Trainer', async ({ page }) => {
+    await trainer(page)
+    await put(page, REPORTS, [fromX()])
+    await undo(page)
+    expect((await read(page, REPORTS)).map((r: Any) => r.athleteId)).toEqual(['athlete-x'])
+    await blocked(page, false)
+  })
+
+  test('Athlet X meldet, zurückgenommen, erneut eingespielt: X ist weiter gesperrt', async ({ page }) => {
+    const restore = await trainer(page)
+    await put(page, REPORTS, [fromX()])
+    await undo(page)
+    await restore()
+    const s = await read(page, STORE)
+    expect(s.athletes.map((a: Any) => a.id)).toContain('athlete-x')
+    await put(page, STORE, { ...s, activeAthleteId: 'athlete-x' })
+    await blocked(page, true)
+  })
+
+  test('Laufende Einheit von X mit Satz, zurückgenommen: sie wird nicht zur Einheit des Trainers', async ({ page }) => {
+    await trainer(page)
+    await put(page, ACTIVE, unit({ id: 'athlete-x', createdAt: AT }, 20, { sets: [{ part: 0, exerciseId: null, name: 'Kreuzheben', set: 1, reps: 5, weightKg: 100, rir: 2 }] }, 's-kraft', 0.01))
+    await undo(page)
+    expect((await read(page, ACTIVE)).athleteId).toBe('athlete-x')
+  })
+})
+
+test.describe('Nachprüfung: Grenze «nur angesehen»', () => {
+  const run = async (page: Page, w: Any) => {
+    await put(page, ACTIVE, w)
+    await home(page)
+    await expect.poll(() => read(page, ACTIVE)).toBeNull()
+    await page.waitForTimeout(300)
+    return [(await athlete(page)).workouts.map((x: Any) => x.durationMin), (await read(page, REPORTS)).map((r: Any) => [r.sessionId, r.ask])]
+  }
+  for (const [s, log, rep] of [[59, [], [['', false]]], [60, [1], [['s-rad', true]]]] as const) {
+    test(`${s} Sekunden mit Haken`, async ({ page }) => {
+      await seed(page)
+      expect(await run(page, unit(await athlete(page), s / 60))).toEqual([log, rep])
+      await blocked(page, true)
+    })
+  }
+  for (const [what, active, tick, log, rep] of [['30 Sekunden, dann Pause; Haken nach 45 Minuten Pause', 0.5, 45, [], [['', false]]], ['45 Minuten, dann Pause; Haken nach 15 Minuten Pause', 45, 60, [45], [['s-rad', true]]]] as const) {
+    test(`${what}: die Pause zählt nicht`, async ({ page }) => {
+      await seed(page)
+      const start = Date.now() - 9 * HOUR
+      expect(await run(page, { ...unit(await athlete(page), 1), startedAt: start, pausedAt: start + active * MIN, lastActiveAt: start + tick * MIN })).toEqual([log, rep])
+    })
+  }
+  test('Vier Stunden geplant, 20 Sekunden angesehen, Haken: keiner Einheit zugeordnet', async ({ page }) => {
+    await seed(page)
+    expect(await run(page, { ...unit(await athlete(page), 20 / 60, {}, 's-rad', 9), plannedMin: 240 })).toEqual([[], [['', false]]])
+  })
+  test('45 Minuten Uhr, Haken, mehrfach gewechselt, beide angekreuzt: jede Meldung genau einmal, die Zeit bleibt im Log', async ({ page }) => {
+    await page.clock.install({ time: new Date(`${day(0)}T08:00:00Z`) })
+    await seed(page)
+    await page.goto(`/plan/heute?s=s-rad&d=${day(0)}`)
+    await page.getByTestId('player-pain').check()
+    await page.clock.setSystemTime(new Date(`${day(0)}T08:45:00Z`))
+    for (const name of ['Krafttag', 'Radtag', 'Krafttag', 'Radtag', 'Krafttag']) {
+      await page.getByRole('group').getByRole('button', { name }).click()
+      await page.waitForTimeout(150)
+    }
+    await page.getByTestId('player-pain').check()
+    await page.waitForTimeout(300)
+    await page.goto('about:blank')
+    await page.clock.setSystemTime(new Date(`${day(0)}T16:00:00Z`))
+    await home(page)
+    await expect.poll(() => read(page, ACTIVE)).toBeNull()
+    expect((await athlete(page)).workouts.map((w: Any) => [w.title, w.durationMin])).toEqual([['Krafttag', 45]])
+    expect((await read(page, REPORTS)).map((r: Any) => r.sessionId)).toEqual(['', 's-kraft'])
   })
 })
 

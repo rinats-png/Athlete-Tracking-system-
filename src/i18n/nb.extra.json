@@ -3498,7 +3498,7 @@
     "goNext": "Videre: neste blokk",
     "goOn": "Fortsett i fullskjerm",
     "switchLocked": "Sett er krysset av eller varigheten målt: avslutt økten først, eller fjern avkryssingene, for å bytte.",
-    "viewedPain": "Det er krysset av for plager på «{{title}}», og den økten er ikke lagret ennå. KYDON overfører dem ikke til økten som vises.",
+    "viewedPain": "Det er krysset av for plager på «{{title}}», og den økten er ikke lagret ennå. KYDON overfører dem ikke til økten som vises. Når du lagrer, noteres de og sperrer økninger i 14 dager.",
     "viewedPainKeep": "Noter plagene likevel",
     "viewedPainKept": "Notert uten økt, bare på denne enheten. Økninger er sperret her i 14 dager."
   },
@@ -5217,7 +5217,7 @@
       "unansweredNoPain": "Ingen plager var krysset av. Det betyr ikke at det ikke var noen.",
       "unansweredBody": "Anstrengelsen har manglet i mer enn 14 dager; KYDON spør ikke igjen. Opplysningene dine er ikke lagret i planen, og økten teller ikke som plagefri.",
       "understood": "Skjønner",
-      "loose": "Det var krysset av for plager, men det finnes ingen lagret økt: KYDON knytter dem ikke til noen økt. De er notert på denne enheten; økninger er sperret her i 14 dager.",
+      "loose": "De avkryssede plagene hører ikke til noen lagret økt, og KYDON knytter dem heller ikke til noen. De er notert på denne enheten; økninger er sperret her i 14 dager.",
       "looseTitle": "Åpnet økt avsluttet: {{title}}"
     },
     "unitSave": {

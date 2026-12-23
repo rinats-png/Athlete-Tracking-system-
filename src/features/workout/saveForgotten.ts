@@ -60,7 +60,10 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
       notice = { title: unit.title, minutes, sets: sets.length, planned, ...(manual ? { manual: true, rated: true } : {}), report: 'done', ...(sets.length === 0 ? { body: 'noSets' as const } : {}) }
       continue
     }
-    const entry = forgottenWorkout(unit, {
+    // Nur angesehen: nichts eingetragen und unter einer Minute wirklich gemessen (die angenommene
+    // Plandauer zählt hier nicht). Dann gehören die Beschwerden zu keiner Einheit, sperren aber.
+    const loose = !manual && !cur.parent && report?.pain === true && person != null && viewedOnly(unit.data) && forgottenElapsedS({ ...unit, plannedMin: undefined }) < 60
+    const entry = loose ? null : forgottenWorkout(unit, {
       rpe: chosen,
       minutes: given(finish?.minutes, 600),
       id: newId(),
@@ -70,8 +73,6 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
       note: i18n.t(manual ? 'workout.unitSave.note' : 'workout.forgotten.note'),
       notePlanned: manual ? undefined : i18n.t('workout.forgotten.notePlanned', { min: unit.plannedMin ?? 0 }),
     })
-    // Nur angesehen: nichts eingetragen und keine Zeit vergangen. Dann gehören die Beschwerden zu keiner Einheit, sperren aber.
-    const loose = !manual && !cur.parent && !entry && report?.pain === true && person != null && viewedOnly(unit.data)
     if (entry) saveWorkout(entry, { rpeNotRecorded: entry.rpe == null, origin: unit, athleteId: unit.athleteId ?? cur.athleteId })
     let kept: AutoSaved['report'] = outcome === 'noted' ? 'noted' : undefined
     if (loose) {

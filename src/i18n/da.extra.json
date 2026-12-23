@@ -3498,7 +3498,7 @@
     "goNext": "Videre: næste blok",
     "goOn": "Fortsæt i fuld skærm",
     "switchLocked": "Sæt er markeret eller varigheden målt: afslut først passet, eller fjern markeringerne, for at skifte.",
-    "viewedPain": "Der er sat kryds ved gener ved «{{title}}», og den træning er ikke gemt endnu. KYDON overfører dem ikke til den viste træning.",
+    "viewedPain": "Der er sat kryds ved gener ved «{{title}}», og den træning er ikke gemt endnu. KYDON overfører dem ikke til den viste træning. Når du gemmer, noteres de og spærrer for øgninger i 14 dage.",
     "viewedPainKeep": "Noter generne alligevel",
     "viewedPainKept": "Noteret uden træning, kun på denne enhed. Øgninger er spærret her i 14 dage."
   },
@@ -5217,7 +5217,7 @@
       "unansweredNoPain": "Der var ikke sat kryds ved gener. Det betyder ikke, at der ingen var.",
       "unansweredBody": "Anstrengelsen har manglet i mere end 14 dage; KYDON spørger ikke igen. Dine oplysninger er ikke gemt i planen, og træningen tæller ikke som genefri.",
       "understood": "Forstået",
-      "loose": "Der var sat kryds ved gener, men der er ingen gemt træning: KYDON knytter dem ikke til nogen træning. De er noteret på denne enhed; øgninger er spærret her i 14 dage.",
+      "loose": "De afkrydsede gener hører ikke til nogen gemt træning, og KYDON knytter dem heller ikke til nogen. De er noteret på denne enhed; øgninger er spærret her i 14 dage.",
       "looseTitle": "Åbnet træning afsluttet: {{title}}"
     },
     "unitSave": {

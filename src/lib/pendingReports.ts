@@ -50,6 +50,19 @@ export function addPendingReport(r: PendingReport): void {
 }
 
 /**
+ * Meldungen und laufende Einheit auf eine andere Person umschreiben; `report`
+ * und `unit` sagen je Eintrag, auf welche.
+ */
+function relocate(report: (r: PendingReport) => Person | undefined, unit: (w: ActiveWorkout) => Person | undefined): void {
+  const follow = <T extends Owned>(x: T, next: Person | undefined): T => (next ? { ...x, athleteId: next.id, ...(x.athleteCreatedAt ? { athleteCreatedAt: next.createdAt } : {}) } : x)
+  const reports = readPendingReports()
+  if (reports.some(report)) writePendingReports(reports.map((r) => follow(r, report(r))))
+  const rename = (w: ActiveWorkout): ActiveWorkout => ({ ...follow(w, unit(w)), ...(w.parent ? { parent: rename(w.parent) } : {}) })
+  const running = readActiveWorkout()
+  if (running && (unit(running) || (running.parent && unit(running.parent)))) writeActiveWorkout(rename(running))
+}
+
+/**
  * Der Abgleich hat Athleten eine neue Kennung gegeben (`renamed`: alt → neu aus
  * `separate` in `lib/supabase/sync.ts`): Meldungen und laufende Einheit ziehen mit.
  *
@@ -60,33 +73,55 @@ export function addPendingReport(r: PendingReport): void {
 export function followRenamedAthletes(before: Person[], after: Person[], renamed: ReadonlyMap<string, string>, ownPool: boolean): void {
   const moved: [Person, Person][] = []
   for (const a of before) {
-    if (after.some((x) => x.id === a.id && x.createdAt === a.createdAt)) continue
+    if (present(after, a)) continue
     const id = renamed.get(a.id) ?? (ownPool ? a.id : undefined)
     const next = after.find((x) => x.id === id)
     if (next) moved.push([a, next])
   }
   const to = (x: Owned) => moved.find(([a]) => samePerson(x, a))?.[1]
-  const follow = <T extends Owned>(x: T): T => {
-    const next = to(x)
-    return next ? { ...x, athleteId: next.id, ...(x.athleteCreatedAt ? { athleteCreatedAt: next.createdAt } : {}) } : x
-  }
-  const reports = readPendingReports()
-  if (reports.some(to)) writePendingReports(reports.map(follow))
-  const rename = (w: ActiveWorkout): ActiveWorkout => ({ ...follow(w), ...(w.parent ? { parent: rename(w.parent) } : {}) })
-  const running = readActiveWorkout()
-  if (running && (to(running) || (running.parent && to(running.parent)))) writeActiveWorkout(rename(running))
+  relocate(to, to)
+}
+
+const present = (list: Person[], a: Person) => list.some((x) => x.id === a.id && x.createdAt === a.createdAt)
+
+/**
+ * Wen beim Zurückspielen eine Person aus der Sicherung ersetzt hat (steht im
+ * Wiederherstellungspunkt). `own`: die neue ist die eigene; `reports`: was
+ * dabei mit wegzog.
+ */
+export type Replaced = { from: Person; to: Person; own: boolean; reports: string[] }
+
+/**
+ * Ersetzt wird nur eine leere oder dieselbe Person. Ihre Nachfolgerin ist die
+ * mit gleicher Kennung, sonst das eigene Profil, sonst die gewählte: im Zweifel
+ * sperren, nie still entsperren.
+ */
+export function replacedBy(before: Person[], after: { athletes: (Person & { isSelf?: boolean })[]; activeAthleteId: string }): Replaced[] {
+  const own = after.athletes.find((a) => a.isSelf) ?? after.athletes.find((a) => a.id === after.activeAthleteId)
+  return before.filter((a) => !present(after.athletes, a)).flatMap((a) => {
+    const to = after.athletes.find((x) => x.id === a.id) ?? own
+    if (!to) return []
+    const reports = readPendingReports().filter((r) => samePerson(r, a)).map((r) => r.id)
+    return [{ from: { id: a.id, createdAt: a.createdAt }, to: { id: to.id, createdAt: to.createdAt }, own: to.id === a.id || to.isSelf === true, reports }]
+  })
+}
+
+export function followRestore(replaced: Replaced[]): void {
+  const to = (x: Owned) => replaced.find((p) => samePerson(x, p.from))?.to
+  relocate(to, to)
 }
 
 /**
- * Zurückspielen und Zurücknehmen: ersetzt wird nur eine leere oder dieselbe
- * Person. Ihre Meldungen gehen auf die neue eigene über (gleiche Kennung, sonst
- * das eigene Profil, sonst die gewählte) — im Zweifel sperren, nie still
- * entsperren. Zurücknehmen ist derselbe Weg in die Gegenrichtung.
+ * Zurücknehmen: nur die gemerkten Paare, und nur wo die alte Person wieder da
+ * und die neue weg ist. Alle anderen Meldungen bleiben, wo sie sind. War die
+ * neue nicht die eigene, kehrt nur zurück, was mit ihr gekommen war.
  */
-export function followRestore(before: Person[], after: { athletes: (Person & { isSelf?: boolean })[]; activeAthleteId: string }): void {
-  const own = after.athletes.find((a) => a.isSelf) ?? after.athletes.find((a) => a.id === after.activeAthleteId)
-  const renamed = new Map(own ? before.filter((a) => !after.athletes.some((x) => x.id === a.id)).map((a) => [a.id, own.id]) : [])
-  followRenamedAthletes(before, after.athletes, renamed, true)
+export function followUndo(replaced: Replaced[], after: Person[]): void {
+  const back = replaced.filter((p) => present(after, p.from) && !present(after, p.to))
+  relocate(
+    (r) => back.find((p) => samePerson(r, p.to) && (p.own || p.reports.includes(r.id)))?.from,
+    (w) => back.find((p) => p.own && samePerson(w, p.to))?.from,
+  )
 }
 
 /**

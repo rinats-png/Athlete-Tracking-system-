@@ -108,7 +108,7 @@ export function progressionBlockers(ctx: {
   }
   if (ctx.session.note === 'reduced' || (!own && active.some(reducedWeek))) out.push('deload')
   const today = dayNum(ctx.today)
-  if (ctx.blocks.some((b) => b.completions.some((c) => c.pain && dayNum(c.day) <= today && today - dayNum(c.day) <= PAIN_LOCK_DAYS))) out.push('pain')
+  if (ctx.blocks.some((b) => b.completions.some((c) => c.pain && today - dayNum(c.day) <= PAIN_LOCK_DAYS))) out.push('pain')
   const days = [today, ...ctx.recent.map((r) => dayNum(r.day))]
   if (days.some((d, i) => i > 0 && days[i - 1] - d > PROGRESSION_MAX_GAP_DAYS)) out.push('pause')
   const down = (b: StoredTrainingBlock) => (reviewFeedback(b, ctx.today).suggestedPct ?? 0) < 0

@@ -3498,7 +3498,7 @@
     "goNext": "Sigue: siguiente bloque",
     "goOn": "Seguir en pantalla completa",
     "switchLocked": "Hay series marcadas o duración medida: para cambiar, termina antes esta sesión o desmarca las series.",
-    "viewedPain": "Hay molestias marcadas en «{{title}}» y esa sesión aún no está guardada. KYDON no las traslada a la sesión mostrada.",
+    "viewedPain": "Hay molestias marcadas en «{{title}}» y esa sesión aún no está guardada. KYDON no las traslada a la sesión mostrada. Al guardar, quedan registradas y bloquean los aumentos durante 14 días.",
     "viewedPainKeep": "Registrar las molestias de todos modos",
     "viewedPainKept": "Registrado sin sesión, solo en este dispositivo. Los aumentos quedan bloqueados aquí durante 14 días."
   },
@@ -5217,7 +5217,7 @@
       "unansweredNoPain": "No había molestias marcadas. Eso no significa que no las hubiera.",
       "unansweredBody": "Falta el esfuerzo desde hace más de 14 días; KYDON ya no lo preguntará. Tus datos no están guardados en el plan y la sesión no cuenta como libre de molestias.",
       "understood": "Entendido",
-      "loose": "Había molestias marcadas, pero no hay ninguna sesión guardada: KYDON no las asigna a ninguna sesión. Quedan registradas en este dispositivo; los aumentos quedan bloqueados aquí durante 14 días.",
+      "loose": "Las molestias marcadas no pertenecen a ninguna sesión guardada, y KYDON no las asigna a ninguna. Quedan registradas en este dispositivo; los aumentos quedan bloqueados aquí durante 14 días.",
       "looseTitle": "Sesión abierta finalizada: {{title}}"
     },
     "unitSave": {

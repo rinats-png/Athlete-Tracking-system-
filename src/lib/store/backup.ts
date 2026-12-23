@@ -303,6 +303,8 @@ export interface RestorePoint {
   at: string
   before: StoredData
   applied: AppliedEntry[]
+  /** Wen wer ersetzt hat: nur diese Paare schreibt das Zurücknehmen um (`lib/pendingReports`). */
+  replaced?: { from: { id: string; createdAt: string }; to: { id: string; createdAt: string }; own: boolean; reports: string[] }[]
 }
 
 const POINT_PREFIX = 'restore:'

@@ -82,7 +82,7 @@ import { samePerson } from '@/domain/activeWorkout'
 import { continueBlock, isRecordedCompletion, planDayFor, putBlock } from '@/domain/trainingBlock'
 import { markDeletions } from '@/domain/syncRecords'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restore'
-import { followRestore, forgetReports } from '@/lib/pendingReports'
+import { followRestore, followUndo, forgetReports, replacedBy } from '@/lib/pendingReports'
 import { adoptOwnership, forgetSharedState, markAthleteDeleted, ownerPrint, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
 import type { SyncTarget } from '@/lib/supabase/sync'
 import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
@@ -1719,7 +1719,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const before = latest()
         const { data: next, applied } = applyRestore(before, backup, plan, selected, at)
         // Erst die Sicherung, dann die Änderung.
-        if (!(await writeRestorePoint({ at, before, applied }))) return 'no_backup'
+        const replaced = replacedBy(before.athletes, next)
+        if (!(await writeRestorePoint({ at, before, applied, replaced }))) return 'no_backup'
         // Während des Sicherns kann der Abgleich gespeichert haben.
         if (latest() !== before) {
           await dropRestorePoint(at)
@@ -1728,7 +1729,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         for (const a of applied) if (a.area === 'person') unmarkAthleteDeleted(a.id)
         if (commitStore(next)) {
           // Gemerkte Beschwerden gehen mit auf die Person, die jetzt hier die eigene ist.
-          followRestore(before.athletes, next)
+          followRestore(replaced)
           return 'done'
         }
         // Kein Platz: der Stand davor bleibt der gültige.
@@ -1743,7 +1744,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const { data: next, undone, kept } = undoRestore(current, point.before, point.applied)
         for (const a of point.applied) if (a.area === 'person' && !next.athletes.some((x) => x.id === a.id) && current.athletes.some((x) => x.id === a.id)) markAthleteDeleted(a.id)
         if (!commitStore(next)) return null
-        followRestore(current.athletes, next)
+        followUndo(point.replaced ?? [], next.athletes)
         await dropRestorePoint(point.at)
         return { undone, kept }
       },

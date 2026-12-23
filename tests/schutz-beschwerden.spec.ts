@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { painRecently } from '../src/domain/adaptation'
+import { progressionBlockers } from '../src/domain/progression'
 import { askState, lockingReports, type PendingReport } from '../src/domain/pendingReport'
 import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
@@ -82,6 +83,11 @@ test.describe('31 Regel: nicht beantwortet ist ein eigener Zustand', () => {
   })
 })
 
+test('B14: auch eine Meldung mit Datum in der Zukunft (Uhr zurück) sperrt die Lasthinweise', () => {
+  const blocks = [{ ...plan(), completions: [{ pain: true, day: day(3) }] } as unknown as StoredTrainingBlock]
+  expect(progressionBlockers({ today: day(0), session: { id: 'frei', note: '' } as never, blocks: blocks.map((b) => ({ ...b, status: 'closed' as const })), recent: [] })).toContain('pain')
+})
+
 test.describe('31 Am Bildschirm', () => {
   test('Nach 14 Tagen: keine Frage mehr, sichtbarer Hinweis, nichts als erledigt oder beschwerdefrei gespeichert', async ({ page }) => {
     await seed(page, () => [report(15)])
@@ -148,6 +154,8 @@ test.describe('32 Beschwerden einer nur angesehenen Einheit', () => {
     const note = page.getByTestId('player-viewed-pain')
     await expect(note).toContainText('Krafttag')
     await expect(note).toContainText('nicht in die gezeigte Einheit')
+    // B13: was beim Speichern geschieht, steht vorher da.
+    await expect(note).toContainText('14 Tage')
     await axe(page, '[data-testid="player-viewed-pain"]')
     const c = await save(page)
     expect([c.sessionId, c.pain]).toEqual(['s-b', false])
@@ -201,7 +209,7 @@ test.describe('32 Sichern über die Adresse der Einheit (der Player startet scho
     await seed(page)
     await put(page, ACTIVE, viewedUnit(await athlete(page)))
     await page.goto('/')
-    await expect(page.getByTestId('forgotten-notice')).toContainText('keiner Einheit')
+    await expect(page.getByTestId('forgotten-notice')).toContainText('gehören zu keiner')
     await expect(page.getByTestId('report-ask')).toHaveCount(0)
     expect((await read(page, REPORTS)).map((r: Any) => [r.sessionId, r.blockId, r.pain, r.ask])).toEqual([['', null, true, false]])
     expect((await athlete(page)).trainingBlocks[0].completions).toEqual([])
@@ -224,6 +232,28 @@ test.describe('32 Sichern über die Adresse der Einheit (der Player startet scho
     await page.goto('/')
     await expect(page.getByTestId('report-ask')).toBeVisible()
     expect((await read(page, REPORTS)).map((r: Any) => r.sessionId)).toEqual(['s-a'])
+  })
+})
+
+test.describe('B12: Hinweis nach dem Sichern widerspricht sich nicht', () => {
+  const drafts = (a: Any, finish: Any) => {
+    const at = Date.now() - 4 * 3_600_000
+    return { v: 1, kind: 'plan', title: 'Zugtag', path: `/plan/heute?s=s-b&d=${day(0)}`, startedAt: at - 45 * 60_000, lastActiveAt: at, pausedAt: null, pausedMs: 0, restEnd: null, athleteId: a.id, athleteCreatedAt: a.createdAt, data: { units: { [`s-a|${day(0)}`]: { logger: null, finish: { rpe: null, minutes: null, feedback: null, pain: true, ...finish } } } } }
+  }
+  test('Gezeigte Einheit gesichert, Haken der verlassenen ohne Einheit: der Satz sagt, wozu die Beschwerden nicht gehören', async ({ page }) => {
+    await seed(page)
+    await put(page, ACTIVE, drafts(await athlete(page), {}))
+    await page.goto('/')
+    await expect(page.getByTestId('forgotten-report')).toContainText('Die angekreuzten Beschwerden gehören zu keiner')
+  })
+  test('Nichts ins Log gesichert: die Überschrift behauptet kein Sichern', async ({ page }) => {
+    await seed(page)
+    const w = drafts(await athlete(page), { minutes: 50 })
+    await put(page, ACTIVE, { ...w, startedAt: w.lastActiveAt - 20_000 })
+    await page.goto('/')
+    const note = page.getByTestId('forgotten-notice')
+    await expect(note).toContainText('Geöffnete Einheit beendet')
+    await expect(note).not.toContainText('gesichert:')
   })
 })
 

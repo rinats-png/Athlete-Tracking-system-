@@ -3498,7 +3498,7 @@
     "goNext": "Verder: volgend blok",
     "goOn": "Verder op volledig scherm",
     "switchLocked": "Sets afgevinkt of duur gemeten: rond deze training eerst af of haal de vinkjes weg om te wisselen.",
-    "viewedPain": "Bij ‘{{title}}’ zijn klachten aangevinkt en die training is nog niet opgeslagen. KYDON neemt ze niet over in de getoonde training.",
+    "viewedPain": "Bij ‘{{title}}’ zijn klachten aangevinkt en die training is nog niet opgeslagen. KYDON neemt ze niet over in de getoonde training. Bij het opslaan worden ze vastgelegd en blokkeren ze verhogingen 14 dagen.",
     "viewedPainKeep": "Klachten toch vastleggen",
     "viewedPainKept": "Vastgelegd zonder training, alleen op dit apparaat. Verhogingen zijn hier 14 dagen geblokkeerd."
   },
@@ -5217,7 +5217,7 @@
       "unansweredNoPain": "Er waren geen klachten aangevinkt. Dat betekent niet dat er geen waren.",
       "unansweredBody": "De inspanning ontbreekt al meer dan 14 dagen; KYDON vraagt er niet meer naar. Je gegevens staan niet in het plan en de training telt niet als klachtenvrij.",
       "understood": "Begrepen",
-      "loose": "Er waren klachten aangevinkt, maar er is geen opgeslagen training: KYDON koppelt ze aan geen enkele training. Ze zijn op dit apparaat vastgelegd; verhogingen zijn hier 14 dagen geblokkeerd.",
+      "loose": "De aangevinkte klachten horen bij geen opgeslagen training, en KYDON koppelt ze ook aan geen enkele. Ze zijn op dit apparaat vastgelegd; verhogingen zijn hier 14 dagen geblokkeerd.",
       "looseTitle": "Geopende training beëindigd: {{title}}"
     },
     "unitSave": {
