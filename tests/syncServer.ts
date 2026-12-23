@@ -194,7 +194,8 @@ export class FakeServer {
           return op === 'eq' ? apart === 0 : op === 'neq' ? apart !== 0 : apart > 0
         }
         if (op === 'eq') return String(row[key]) === arg
-        if (op === 'gt') return typeof row[key] === 'number' ? row[key] > Number(arg) : String(row[key]) > arg
+        // Text vergleicht die Datenbank nach derselben Regel, nach der sie ihn unten ordnet.
+        if (op === 'gt') return typeof row[key] === 'number' ? row[key] > Number(arg) : String(row[key]).localeCompare(arg) > 0
         if (op === 'neq') return String(row[key]) !== arg
         if (op === 'is') return row[key] == null
         if (op === 'in') return arg.slice(1, -1).split(',').map((v) => v.replace(/^"|"$/g, '')).includes(String(row[key]))

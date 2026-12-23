@@ -548,15 +548,15 @@ class Run {
 
   // --- Lesen -------------------------------------------------------------------------
 
+  /**
+   * Alle Köpfe, jede Seite ab der letzten Kennung. Nach der Position gezählt fiele einer aus, wenn der Dienst zwischen
+   * zwei Seiten einen alten Grabstein räumt, und seine Person gälte hier als dort endgültig entfernt.
+   */
   private async heads(): Promise<DocumentHead[]> {
     const all: DocumentHead[] = []
     for (;;) {
-      const { data, error } = await this.supabase
-        .from('athlete_documents')
-        .select(HEAD_COLUMNS)
-        .eq('owner_id', this.uid)
-        .order('athlete_id')
-        .range(all.length, all.length + PAGE - 1)
+      const query = this.supabase.from('athlete_documents').select(HEAD_COLUMNS).eq('owner_id', this.uid)
+      const { data, error } = await (all.length > 0 ? query.gt('athlete_id', all[all.length - 1].athlete_id) : query).order('athlete_id').limit(PAGE)
       if (error || !data) throw new Interrupted()
       const rows = data as DocumentHead[]
       all.push(...rows)
@@ -589,9 +589,13 @@ class Run {
     return seen
   }
 
-  /** Alle Zeilen über `after`, in der Reihenfolge der Revisionen. */
+  /**
+   * Alle Zeilen über `after`, in der Reihenfolge der Revisionen, je Eintrag nur die jüngste. Schreibt ein anderes Gerät
+   * zwischen zwei Seiten eine schon gelesene Zeile, kommt sie weiter hinten noch einmal. Blieben beide, gälte die alte,
+   * und der Lesestand stünde schon hinter der neuen: Dieses Gerät erführe nie davon und überschriebe sie ohne Frage.
+   */
   private async rowsAfter(after: number, athleteIds?: string[]): Promise<SeriesRow[]> {
-    const all: SeriesRow[] = []
+    const all = new Map<string, SeriesRow>()
     let from = after
     for (;;) {
       const query = this.supabase.from('athlete_series').select(SERIES_COLUMNS).eq('owner_id', this.uid).gt('revision', from)
@@ -599,8 +603,12 @@ class Run {
       // Eine Antwort ohne Liste ist keine leere Liste: sonst gälte alles als anderswo gelöscht.
       if (error || !data) throw new Interrupted()
       const rows = data as SeriesRow[]
-      all.push(...rows)
-      if (rows.length < PAGE) return all
+      for (const row of rows) {
+        const key = JSON.stringify([row.athlete_id, row.kind, row.entry_id])
+        all.delete(key)
+        all.set(key, row)
+      }
+      if (rows.length < PAGE) return [...all.values()]
       from = rows[rows.length - 1].revision
     }
   }
