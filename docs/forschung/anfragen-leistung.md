@@ -386,7 +386,7 @@ Dear Colleague,
 countermovement jump and squat jump. Before using it we would like to understand a few points.
 
 1. Were height and body mass measured or self-reported? In the file, women are on average slightly taller and heavier than men, and body mass follows height very closely.
-2. Could the columns for sex, height or body mass have been shifted, sorted or filled in later?
+2. Could the columns for sex, height or body mass have been shifted, sorted or filled in later? Between rows 45 and 131, the height values often repeat in the same order 40 rows further down, while the other columns do not.
 3. For the countermovement jump, were the hands on the hips, and which of the two attempts was recorded?
 4. Which device was used for the Abalakov jump? The article and the protocol file seem to differ.
 5. Records 28 to 53 show much shorter trunk extension times than the others. Was the stopping rule or the tester different?

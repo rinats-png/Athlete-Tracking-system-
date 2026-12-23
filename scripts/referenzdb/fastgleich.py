@@ -122,6 +122,18 @@ def quellen(o):
     yield 'rugby-league-u15-155047', 'beide Dateien', z, sp(z, 'Player_ID', 'Age', 'Career Attainment Level', 'Years from PHV'), None, 'Player_ID'
 
 
+def gedruckt(o):
+    """Beilagen zu Arbeiten, deren gedruckte Werte die App zeigt (alle CC BY 4.0). Liegen unter gedruckt/, geladen aus dem offenen
+    PMC-Bestand https://pmc-oa-opendata.s3.amazonaws.com/. Kjær 2016 ist dieselbe Datei wie bw-sit-and-reach-norwegen oben."""
+    z = blatt(o / 'gedruckt/lesinski/a.xlsx', 'Tabelle1')  # PMC7425964.1/pone.0237423.s001.xlsx
+    z = [{' '.join(k.split()): w for k, w in x.items()} for x in z]
+    anfang = ('standing height [cm]', 'sitting', 'body', 't-test', 'grip strength_r', 'grip strength_l', 'Bourban', 'CMJ', 'DJ [cm]', 'YBT_standing')
+    yield 'lesinski-2020', '', z, sorted({k for x in z for k in x if k.startswith(anfang)}), 'Sex (1=f, 2=m)', None
+    # PMC6238764.1/peerj-06-5937-s001.xlsx; zwei Kopfzeilen, daher nach Spaltennummer: gemessen oder direkt aus den Läufen geschätzt
+    z = [{str(k): w for k, w in x.items()} for x in g.xlsx(o / 'gedruckt/jimenez/a.xlsx')['ALL'] if g.zahl(x.get(20)) is not None]
+    yield 'jimenez-reyes-2018', '', z, ['2', '3', '5', '9', '10', '11', '15', '16', '20'], None, '0'
+
+
 def folgen(o):
     """(Kennung, Teil, Werte) für Dateien mit nur einer Messspalte."""
     with open(o / 'figshare-25139216/Historical 1.5 Mile Field Test Times.csv', encoding='utf-8-sig', errors='replace', newline='') as f:
@@ -130,8 +142,6 @@ def folgen(o):
         s = spss.lesen(z.read('Percentiles-Gender/jumpData.sav'))
     for k in ('FEM.Jump.13_14', 'MAS.Jump.13_14', 'FEM.Jump.15_16', 'MAS.Jump.15_16'):
         yield 'sprung-untrainiert-17298', k, [w for w in s[k] if w is not None]
-
-
     z = blatt(o / 'peerj-10365/peerj-08-10365-s001.xlsx')
     yield 'katalonien-20m-shuttle', 'Stufe', [w for x in z if (w := g.zahl(x.get('Final result in 20m SRT ( stages)'))) is not None]
 
@@ -140,7 +150,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('--ordner', type=Path, default=HIER.parents[2] / 'forschungsdaten')
     o = p.parse_args().ordner
-    for kennung, teil, z, spalten, geschlecht, person in quellen(o):
+    for kennung, teil, z, spalten, geschlecht, person in [*quellen(o), *gedruckt(o)]:
         fehlen = [s for s in spalten if not any(s in x for x in z)]
         if fehlen or len(spalten) < MINDESTENS:
             print(f'{kennung} {teil}: NICHT GEPRÜFT, Spalten {fehlen or spalten}')
