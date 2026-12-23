@@ -1,0 +1,14 @@
+{
+ "schluessel": "6efc10a5d15fc9cd2893",
+ "commit": "64d28f28",
+ "baum": "ee11faa38c6dc65f",
+ "projekt": "phone",
+ "tests": "tests/alteAppAktualisiert.spec.ts tests/fremdpruefung-aktualisiert.spec.ts tests/widerrufKopien.spec.ts tests/zusage.spec.ts tests/freigabe-eintrag.spec.ts tests/freigabe-entzug.spec.ts tests/freigabe-hinweis.spec.ts tests/fremdpruefung-kuerzen.spec.ts tests/fremdpruefung-widerruf.spec.ts tests/geraeumteZeile.spec.ts",
+ "umwelt": [
+  "VITE_TRAINING_PLAN"
+ ],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T17:33Z"
+}
