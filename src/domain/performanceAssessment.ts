@@ -2,7 +2,7 @@ import { getTest } from '@/data/testCatalog'
 import { PUBLISHED_ERRORS, type PublishedError } from '@/data/measurementError'
 import type { ReferenceComparison } from '@/data/references'
 import { type Tendency, type Trend } from '@/domain/analytics'
-import { changeReport, type ChangeReport, earlierComparable, type ChangeJudgement, type ComparisonBase, type ErrorBasis, type NoVerdictReason } from '@/domain/change'
+import { changeReport, type ChangeReport, type Confirmation, earlierComparable, type ChangeJudgement, type ComparisonBase, type ErrorBasis, type JudgeOptions, type NoVerdictReason } from '@/domain/change'
 import { procedureKeys, statedMethod } from '@/domain/protocolMatch'
 import { sameDevice } from '@/domain/reactionTime'
 import { subjectOf, type RatingContext, type RatingGap, type RatingLevel } from '@/domain/referenceSelection'
@@ -88,6 +88,12 @@ export interface PerformanceAssessment {
     /** Fehlende Angaben, ohne die ein vorhandener Literaturwert nicht gelten darf; nur ohne Urteil gefüllt. */
     literatureMissing: LiteratureGap[]
   }
+  /** Ob das Urteil dieser Messung der nächsten standhält; null ohne «besser» oder «schlechter». */
+  confirmation: Confirmation | null
+  /** Was diese Messung aus dem Urteil über die davor macht. */
+  previousConfirmation: 'confirmed' | 'not_confirmed' | null
+  /** Ein Urteil bei gerätegebundenem Test ohne Geräteangabe: ein Wechsel fiele nicht auf. */
+  deviceMissing: boolean
   best: { isBest: boolean; value: number; /** Bisher beste, ohne diese Messung. */ before: number; performedAt: string } | null
   comparisons: ComparisonOption[]
   /** Die vergleichbare Reihe bis zu dieser Messung, für die Kurve. */
@@ -180,8 +186,11 @@ export function judgedChange(results: StoredResult[], result: StoredResult, cont
 
 export function personalJudge(results: StoredResult[], result: StoredResult, context: RatingContext, published?: PublishedError[]) {
   const earlier = result.score == null ? [] : earlierComparable(results, result)
-  return { sem: publishedErrorFor(result, context, earlier, published)?.sem ?? null }
+  return literatureJudge(publishedErrorFor(result, context, earlier, published))
 }
+
+/** Der Literaturwert mit seinen Grenzen: Freiheitsgrade der Stichprobe und längster Abstand der Termine. */
+export const literatureJudge = (e: PublishedError | null): JudgeOptions => (e ? { sem: e.sem, semDf: e.sample - 1, semMaxDays: e.retestDays[1] } : {})
 
 // Erst mit den Bildschirmen gebraucht, steht darum ausserhalb des Startpakets: `performanceAssess.ts`.
 export { COMPARISON_KEYS, missingForLiterature, judgedBetween, assessPerformance } from './performanceAssess'

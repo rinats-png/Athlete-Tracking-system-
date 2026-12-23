@@ -3,8 +3,8 @@ import type { StoredResult } from '@/lib/store/localStore'
 import { incomparableReason, protocolKey, sameProtocol } from '@/domain/protocolMatch'
 import { sameDevice } from '@/domain/reactionTime'
 import { comparableByProtocol } from '@/domain/protocolRevision'
-import { localDay } from '@/domain/diary'
-import { studentT975At } from '@/domain/studentT'
+import { resultDay } from '@/domain/diary'
+import { studentT975, studentT975At } from '@/domain/studentT'
 
 /**
  * Ist eine Veränderung echt — oder Rauschen?
@@ -82,8 +82,10 @@ export type NoVerdictReason =
   | 'too_few'
   /** Zu viele der früheren Messungen vom selben Tag: die Schwankung von Tag zu Tag ist unbekannt. */
   | 'same_day'
-  /** Stark geräteabhängiger Test, angegeben ist ein anderes Gerät. */
+  /** Stark geräteabhängiger Test: anderes Gerät, oder nur bei einer der Messungen ist eines angegeben. */
   | 'equipment'
+  /** Andere Zahl gültiger Versuche: der beste aus fünf liegt auch ohne Fortschritt über dem besten aus zwei. */
+  | 'attempts'
   /** Bisher immer derselbe Wert, und der Ableseschritt ist nicht bekannt. */
   | 'no_scatter'
 
@@ -158,6 +160,28 @@ export function ownScatter(values: number[]): Scatter | null {
   return { sd: Math.sqrt(sum / (2 * (n - 1))), df: (2 * (n - 1) ** 2) / (3 * n - 4) }
 }
 
+/** Standardabweichung um das Mittel. Grösser als {@link ownScatter}, wenn aufeinanderfolgende Werte zusammenhängen. */
+export function plainScatter(values: number[]): Scatter {
+  const mean = meanOf(values)
+  return { sd: Math.sqrt(values.reduce((sum, v) => sum + (v - mean) ** 2, 0) / (values.length - 1)), df: values.length - 1 }
+}
+
+/**
+ * Hängen aufeinanderfolgende Werte belegbar zusammen? Test nach von Neumann:
+ * mittlere quadrierte Folgedifferenz durch Varianz, ohne Zusammenhang im
+ * Mittel 2. Belegt ist er, wenn das Verhältnis auf dem
+ * 95-%-Niveau darunter liegt (Normalnäherung, einseitig 1,645).
+ */
+export function dayToDayLinked(values: number[]): boolean {
+  const n = values.length
+  const { sd } = plainScatter(values)
+  if (n < MIN_POINTS_FOR_ERROR || !(sd > 0)) return false
+  let sum = 0
+  for (let i = 1; i < n; i++) sum += (values[i] - values[i - 1]) ** 2
+  const ratio = sum / (n - 1) / sd ** 2
+  return ratio < 2 - 1.645 * 2 * Math.sqrt((n - 2) / (n ** 2 - 1))
+}
+
 /**
  * Ab welcher Differenz zu einem Mittel aus `baseCount` Messungen ein Wert mehr
  * ist als Schwankung; mit `valueCount` ist auch er ein Mittel. `step` ist der
@@ -184,6 +208,8 @@ export interface JudgeInput {
   step?: number | null
   /** Veröffentlichter Messfehler in der Einheit des Tests; zählt nur ohne eigene Streuung. */
   sem?: number | null
+  /** Freiheitsgrade dieses Werts (Stichprobe − 1): auch er ist nur geschätzt. Ohne Angabe 1,96. */
+  semDf?: number | null
 }
 
 /**
@@ -191,9 +217,9 @@ export interface JudgeInput {
  * oder «schlechter» sagt, kommt hierher: Einzelergebnis, erste gegen letzte
  * Messung, Trainernachweis, Jahresrückblick, Berichte, Trainingssätze.
  */
-export function judgeDifference({ value, base, baseCount, scatter, lower, step = null, sem = null }: JudgeInput): { verdict: ChangeJudgement; basis: ErrorBasis | null; detectable: number | null } {
+export function judgeDifference({ value, base, baseCount, scatter, lower, step = null, sem = null, semDf = null }: JudgeInput): { verdict: ChangeJudgement; basis: ErrorBasis | null; detectable: number | null } {
   const own = detectionLimit(scatter, baseCount, step)
-  const published = scatter == null && sem != null && sem > 0 ? Math.max(1.96 * sem * Math.sqrt(1 + 1 / baseCount), step ?? 0) : null
+  const published = scatter == null && sem != null && sem > 0 ? Math.max((semDf ? studentT975(semDf) : 1.96) * sem * Math.sqrt(1 + 1 / baseCount), step ?? 0) : null
   const detectable = own ?? published
   if (detectable == null) return { verdict: 'unknown_error', basis: null, detectable: null }
   const difference = value - base
@@ -286,6 +312,47 @@ const deviceOf = (r: StoredResult): string | null => {
 }
 
 /**
+ * Steht fest, auf welchem Gerät ein gerätegebundener Test gemessen wurde?
+ * Beratungshinweise und Übersichten für Trainer sprechen nur dann von
+ * besser oder schlechter; am einzelnen Ergebnis steht das Urteil mit Hinweis.
+ */
+export const deviceStated = (r: StoredResult): boolean => (getTest(r.testSlug)?.deviceBound ?? 'none') === 'none' || deviceOf(r) != null
+
+/** Zahl der gültigen Versuche hinter dem Wert; null, wenn keine einzelnen Versuche erfasst sind. */
+const validAttempts = (r: StoredResult): number | null => {
+  if (!r.attempts?.length) return null
+  const invalid = new Set((r.protocol?.invalidAttempts ?? []).map((a) => a.index))
+  return r.attempts.filter((_, i) => !invalid.has(i)).length
+}
+
+/**
+ * Was an der Durchführung zweier vergleichbarer Messungen so verschieden ist,
+ * dass ihr Unterschied kein Urteil trägt. Unbekannt ist nur sich selbst
+ * gleich, wie beim Messverfahren (`protocolMatch.ts`): ein angegebenes gegen
+ * ein nicht angegebenes Gerät ist kein «gleiches Gerät», zwei Messungen ohne
+ * Angabe bleiben vergleichbar.
+ */
+export function conditionConflict(a: StoredResult, b: StoredResult): 'equipment' | 'attempts' | null {
+  const [x, y] = [deviceOf(a), deviceOf(b)]
+  if (getTest(a.testSlug)?.deviceBound === 'high' && (x != null || y != null) && !sameDevice(x, y)) return 'equipment'
+  return validAttempts(a) === validAttempts(b) ? null : 'attempts'
+}
+
+/** Aus einer vergleichbaren Reihe nur, was unter denselben Bedingungen entstand wie `like` ({@link conditionConflict}). */
+export const underSameConditions = (series: StoredResult[], like: StoredResult | undefined): StoredResult[] =>
+  like ? series.filter((r) => conditionConflict(r, like) == null) : series
+
+/** Je Tag die letzte Messung einer zeitlich geordneten Reihe: Wiederholungen an einem Tag sind kein zusätzlicher Beleg. */
+export const lastPerDay = <T,>(series: T[], day: (item: T) => string): T[] => {
+  const byDay = new Map<string, T>()
+  for (const item of series) byDay.set(day(item), item)
+  return [...byDay.values()]
+}
+
+/** {@link lastPerDay} für Ergebnisse. */
+export const dailyResults = (series: StoredResult[]) => lastPerDay(series, dayOf)
+
+/**
  * Das Gerät, auf das sich Vergleich und Messfehler eines gerätegebundenen
  * Tests (`deviceBound: 'critical'`, z. B. Reaktionszeit am Bildschirm)
  * beziehen: das der jüngsten Messung mit Geräteangabe. Andere Tests und
@@ -354,7 +421,7 @@ export function typicalErrorOfSeries(values: number[]): number | null {
 const DAY = 86_400_000
 /** Ganze Tage zwischen zwei Messungen. */
 export const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / DAY)
-const dayOf = (r: StoredResult) => localDay(new Date(r.performedAt))
+const dayOf = (r: StoredResult) => resultDay(r.performedAt)
 /** Früher gemessen; ohne die Messung selbst. */
 const isBefore = (result: StoredResult) => (r: StoredResult) => r.id !== result.id && r.performedAt < result.performedAt
 
@@ -369,16 +436,20 @@ export function earlierComparable(results: StoredResult[], result: StoredResult)
  * Tagen; die Streuung fiele sonst zu klein aus.
  */
 export function onePerDay(earlier: StoredResult[], result: StoredResult): StoredResult[] {
-  const byDay = new Map<string, StoredResult>()
-  for (const r of earlier) byDay.set(dayOf(r), r)
-  byDay.delete(dayOf(result))
-  return [...byDay.values()]
+  return dailyResults(earlier).filter((r) => dayOf(r) !== dayOf(result))
+}
+
+/** Die früheren Messungen unter den Bedingungen von `result`, sobald sie für ein Urteil reichen; sonst alle. */
+function basisFor(earlier: StoredResult[], result: StoredResult): StoredResult[] {
+  const same = underSameConditions(earlier, result)
+  return onePerDay(same, result).length >= MIN_POINTS_FOR_ERROR ? same : earlier
 }
 
 /** Vergleichswert ab der fünften Messung: die vier davor, je Tag eine; sonst, was da ist. */
 export function comparisonWindow(earlier: StoredResult[], result: StoredResult): StoredResult[] {
-  const daily = onePerDay(earlier, result)
-  return (daily.length >= COMPARISON_WINDOW ? daily : earlier).slice(-COMPARISON_WINDOW)
+  const basis = basisFor(earlier, result)
+  const daily = onePerDay(basis, result)
+  return (daily.length >= COMPARISON_WINDOW ? daily : basis).slice(-COMPARISON_WINDOW)
 }
 
 export interface JudgeOptions {
@@ -387,6 +458,9 @@ export interface JudgeOptions {
    * passt. Wer ihn übergibt, muss ihn als Literaturwert kennzeichnen.
    */
   sem?: number | null
+  /** Freiheitsgrade und grösster Terminabstand der Quelle: über längere Zeit schwankt ein Wert stärker. */
+  semDf?: number | null
+  semMaxDays?: number | null
 }
 
 /**
@@ -401,17 +475,17 @@ export function judgeAgainst(results: StoredResult[], result: StoredResult, base
   const mean = meanOf(base.map((r) => r.score as number))
   const ordered = [...base].sort((a, b) => a.performedAt.localeCompare(b.performedAt))
   const earlier = earlierComparable(results, result)
-  const daily = onePerDay(earlier, result)
+  const daily = onePerDay(basisFor(earlier, result), result)
   const scatter = ownScatter(daily.map((r) => r.score as number))
-  const sem = options.sem ?? null
+  const tooOld = options.semMaxDays != null && base.some((r) => daysBetween(r.performedAt, result.performedAt) > options.semMaxDays!)
+  const sem = tooOld ? null : (options.sem ?? null)
 
-  const equipment = (r: StoredResult) => (r.context?.equipment ?? '').trim()
-  const otherEquipment =
-    getTest(slug)?.deviceBound === 'high' && equipment(result) !== '' && base.some((r) => equipment(r) !== '' && !sameDevice(equipment(r), equipment(result)))
+  const conflicts = base.map((r) => conditionConflict(r, result))
+  const conflict = conflicts.find((c) => c === 'equipment') ?? conflicts.find((c) => c != null) ?? null
   const sameDay = base.some((r) => dayOf(r) === dayOf(result)) || (scatter == null && sem == null && earlier.length >= MIN_POINTS_FOR_ERROR)
 
-  const judged = judgeDifference({ value, base: mean, baseCount: base.length, scatter, lower: directionOf(slug) === 'lower_is_better', step: readingStep(slug), sem })
-  const reason: NoVerdictReason | null = otherEquipment ? 'equipment' : sameDay ? 'same_day' : judged.verdict !== 'unknown_error' ? null : scatter ? 'no_scatter' : 'too_few'
+  const judged = judgeDifference({ value, base: mean, baseCount: base.length, scatter, lower: directionOf(slug) === 'lower_is_better', step: readingStep(slug), sem, semDf: options.semDf })
+  const reason: NoVerdictReason | null = conflict ?? (sameDay ? 'same_day' : judged.verdict !== 'unknown_error' ? null : scatter ? 'no_scatter' : 'too_few')
   const percent = directedPercent(slug, mean, value)
   const relative = percent != null
 
@@ -459,6 +533,37 @@ export function changeReport(results: StoredResult[], result: StoredResult, opti
     sincePrevious: { difference: single.difference, changePercent: single.changePercent },
     otherProtocol,
   }
+}
+
+/**
+ * - `pending`: über der üblichen Schwankung, aber noch keine weitere Messung.
+ * - `confirmed`: auch die nächste Messung liegt für sich allein in derselben
+ *   Richtung über der ganzen Grenze der ersten Meldung (Regel 7: Aussagen über
+ *   eine Veränderung nur gegen den Messfehler).
+ * - `not_confirmed`: sie tut es nicht.
+ * Auch von den Meldungen aus reinem Zufall erfüllen das 14 bis 20 %: Die Texte
+ * beschreiben deshalb, wo die nächste Messung liegt, und behaupten keinen Beweis.
+ */
+export type Confirmation = 'pending' | 'confirmed' | 'not_confirmed'
+
+/**
+ * Hält ein «besser» oder «schlechter» der nächsten Messung stand? null ohne
+ * ein solches Urteil. Genommen wird die erste vergleichbare Messung an einem
+ * späteren Tag, wie sie kommt: Wer eine spätere aussuchen dürfte, fände immer
+ * eine passende. Die Streuung stammt nur aus der Zeit vor `result`. Was die
+ * Regel an echten Änderungen übersieht, steht in
+ * docs/sprint/ENTWICKLUNG-BEHEBUNG.md.
+ */
+export function confirmationOf(results: StoredResult[], result: StoredResult, options: JudgeOptions = {}): Confirmation | null {
+  const report = changeReport(results, result, options)
+  if ((report.verdict !== 'better' && report.verdict !== 'worse') || !report.base) return null
+  const next = comparableResults(results, result.testSlug, undefined, result).find(
+    (r) => r.performedAt > result.performedAt && dayOf(r) !== dayOf(result) && conditionConflict(r, result) == null,
+  )
+  if (!next) return 'pending'
+  if (report.basis !== 'own' && options.semMaxDays != null && daysBetween(report.base.from, next.performedAt) > options.semMaxDays) return 'pending'
+  const alone = ((next.score as number) - report.base.value) * Math.sign(report.difference as number)
+  return alone > 0 && beyond(alone, report.detectable as number) ? 'confirmed' : 'not_confirmed'
 }
 
 /** Wie viele Messungen noch fehlen, bis ein Urteil möglich ist — damit die App sagt, was sie braucht. */

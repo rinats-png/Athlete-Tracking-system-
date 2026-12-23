@@ -15,6 +15,26 @@ Stand: 23. Dezember 2026
 Umgesetzt und fachlich gegengeprüft ohne Auflage (Stand 62a28368; Barrierefreiheit dort nicht geprüft), nicht abgenommen: «% des besten Werts» nur mit echtem Nullpunkt und positiven Werten; der Termin der nächsten Messung zählt Kalendertage ab dem Ortstag, überall derselbe Tag. Der Server braucht dafür keine Zeitzone. Testkarte, Wiederholungsplaner, Testbatterie und Testvorschläge rechnen Alter und Fälligkeit mit denselben Funktionen (`daysSince`, `retestDue`); die Tage bis zum Retest kommen überall aus `daysToRetest`.
 
 - [ ] Der Ortstag richtet sich nach der Zeitzone des Geräts beim Lesen. Wer nach der Messung weit reist, kann einen Tag Unterschied sehen; die Zone der Messung ist nicht gespeichert.
+## Persönliche Entwicklung, unabhängige Prüfung (Zweig `cloud/s-quartile`, [Bericht](sprint/ENTWICKLUNG-PRUEFUNG.md))
+
+Das einzelne Urteil hält höchstens 5 % Fehlalarm. Acht Mängel daneben sind mit Prüffällen belegt (`tests/entwicklung-pruefung.spec.ts`), nichts behoben.
+
+| Offen | Wartet auf |
+|---|---|
+| E-1, E-2, E-3, E-5, E-7 (hoch): mehrere Messungen am Tag, Kamerasätze, Wirkung im Cockpit, Gesamtrichtung beim Trainer, Hinweis nach Gerätewechsel | Koordination, Zuweisung |
+| E-4, E-6, E-8: angezeigte Schwankung, Zahl der Versuche, Abstand beim Literaturwert | Koordination, Zuweisung |
+| «Grösste Verschlechterung», «belegt» über viele Tests, «bestätigt» nach zwei Messungen in Folge | Koordination |
+
+## Viertel in Worten, unabhängige Prüfung (Zweig `cloud/s-quartile`, [Bericht](forschung/QUARTILPRUEFUNG.md))
+
+Alle 426 Gruppen ab 120 Personen am Original geprüft, nicht abgenommen, kein Produktcode geändert: 364 zulässig, 4 nur Median, 28 modellierte Referenz, 30 nicht zulässig.
+
+| Offen | Wartet auf |
+|---|---|
+| Abgleich mit der parallel gebauten Einordnung im Code | Koordination |
+| An der Grenze zweier Viertel beide nennen; Bereiche je Gruppe liegen in `quartilpruefung.json` | Koordination, danach Referenzen und Texte in acht Sprachen |
+| Klimmzüge Männer: gedruckte Quartile 3 und 10 (Aandstad, Tab. 1) fehlen im Bestand | Referenzen |
+| Wingate: Startart steht im Hinweis am Vergleich, aber nicht in der Anleitung; Bremsart und Stufenablauf des Laktattests werden nicht abgefragt | Referenzen |
 
 ## Stand 23.12. — Entwicklung und Ziele (`cloud/b-entwicklung`)
 
@@ -884,6 +904,17 @@ Millisekunden aus dem Vorrat, der Platzhalter wurde aber erst rund 0,3 s später
 aufgedeckt. «Heute» wird jetzt vor dem ersten Bild geholt. Die Werte der Regression
 für Athleten (643 → 810) liessen sich so nicht nachstellen.
 
+## Veränderungen gegen den Zufall (Zweig cloud/b-zufall, 23.12.)
+
+E-1 bis E-8, S-1, S-2, S-3, S-6, «Grösste Verschlechterung» und die Bestätigung durch die nächste Messung sind gebaut
+(`docs/sprint/ENTWICKLUNG-BEHEBUNG.md`). Offen:
+- Nachprüfung der zwei Punkte aus der Gegenprüfung (Regel und Worte zur nächsten Messung, Hinweis «Verlauf fallend»).
+- Die nächste Messung stützt eine Veränderung erst über der ganzen Grenze. Auch echte Veränderungen um 2 Schwankungsbreiten verfehlen das rund jedes zweite Mal; dann steht dort, dass es noch offen ist.
+- Klein, aus der Gegenprüfung: Jahresrückblick sagt «keine Veränderung» auch über einem genannten Rückgang.
+- Bestätigung auch in Berichten, Trainernachweis und Jahresrückblick nennen.
+- Das Wort «belegt» für die erste, unbestätigte Meldung: Wortwahl noch nicht entschieden.
+- Die App übersieht viele echte Veränderungen (Tabelle im Bericht); ein festes Vergleichsfenster könnte helfen, ist aber nicht gerechnet.
+
 ## Mathematikprüfung: die letzten 16 Rechenwege (23.12., Zweig cloud/s-formelrest)
 
 Alle 342 Wege sind jetzt nachgerechnet: 299 stimmen, 43 weichen ab. Von den letzten 16
@@ -903,8 +934,6 @@ Prüffälle in `tests/ortstag.spec.ts`. Nicht abgenommen.
 
 - **M-B53b:** Median der übrigen Versuche; verworfen wird je Durchgang nur der grösste Abweichler,
   dann neu gerechnet. Gleichstand zweier Lager: «nicht eindeutig, bitte wiederholen».
-- **Rot seit dem Einmischen von basis-formel, nicht berichtigt:** `mathematik-f.spec.ts` C-73
-  (erwartet noch 1,96 statt Welch).
 - **Offen, andere Sitzung (cloud/b-domainrechnen):** `DurationField` verteilt dreistellige Sekunden
   schon beim Tippen (600 → 60 s).
 - **M-C78:** Geräte mit 50 oder 75 Hz melden jetzt diese Rate; ältere Messungen tragen 48 oder 72.

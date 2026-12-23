@@ -1,11 +1,11 @@
 import type { StoredResult } from '@/lib/store/localStore'
 import { type RatingContext, type RatingGap, selectForResult, type Candidate, ratable } from '@/domain/referenceSelection'
 import { type PublishedError, PUBLISHED_ERRORS } from '@/data/measurementError'
-import { COMPARISON_WINDOW, MIN_POINTS_FOR_VERDICT, judgeAgainst, earlierComparable, changeReport, comparisonWindow, readingStep } from '@/domain/change'
+import { confirmationOf, deviceStated, onePerDay, COMPARISON_WINDOW, MIN_POINTS_FOR_VERDICT, judgeAgainst, earlierComparable, changeReport, comparisonWindow, readingStep } from '@/domain/change'
 import { getTest } from '@/data/testCatalog'
 import { testTrend } from '@/domain/analytics'
 import { resolveMaxAge, EMPTY_MAX_AGE } from '@/domain/testMaxAge'
-import { type ComparisonKey, type LiteratureGap, eligible, literatureGaps, publishedErrorFor, type PerformanceAssessment, type Stage, NO_PERSON, personalJudge, type AssessmentOptions, type ComparisonOption, type UnavailableReason } from './performanceAssessment'
+import { type ComparisonKey, type LiteratureGap, eligible, literatureGaps, publishedErrorFor, type PerformanceAssessment, type Stage, NO_PERSON, literatureJudge, personalJudge, type AssessmentOptions, type ComparisonOption, type UnavailableReason } from './performanceAssessment'
 
 /** Teil von `performanceAssessment.ts`, den der Start nicht braucht. Von dort weitergereicht. */
 
@@ -69,7 +69,7 @@ export function assessPerformance(results: StoredResult[], result: StoredResult,
   const earlier = result.score == null ? [] : earlierComparable(results, result)
   const count = earlier.length + 1
   const literature = publishedErrorFor(result, context, earlier, options.published)
-  const judge = { sem: literature?.sem ?? null }
+  const judge = literatureJudge(literature)
   const report = changeReport(results, result, judge)
   const previous = report.previous
   const series = [...earlier, result]
@@ -100,6 +100,9 @@ export function assessPerformance(results: StoredResult[], result: StoredResult,
       literature: report.basis === 'published' ? literature : null,
       literatureMissing: report.reason === 'too_few' ? missingForLiterature(result, context, earlier, options.published) : [],
     },
+    confirmation: confirmationOf(results, result, judge),
+    previousConfirmation: confirmedBefore(),
+    deviceMissing: decided != null && !deviceStated(result),
     best: best && { isBest, value: isBest ? score : (best.score as number), before: best.score as number, performedAt: isBest ? result.performedAt : best.performedAt },
     comparisons: comparisonsFor(),
     series: result.score == null ? [] : series,
@@ -107,6 +110,13 @@ export function assessPerformance(results: StoredResult[], result: StoredResult,
     conditions: changedConditions(result, previous),
     longGapDays: previous && (report.daysSincePrevious ?? 0) > resolveMaxAge(slug, options.maxAge ?? EMPTY_MAX_AGE).days ? report.daysSincePrevious : null,
     outlier: outlierIn(window, readingStep(slug)),
+  }
+
+  /** Hat DIESE Messung ein Urteil über die davor bestätigt oder nicht? */
+  function confirmedBefore(): PerformanceAssessment['previousConfirmation'] {
+    const before = onePerDay(earlier, result).at(-1)
+    const state = before && confirmationOf(results, before)
+    return state === 'confirmed' || state === 'not_confirmed' ? state : null
   }
 
   function comparisonsFor(): ComparisonOption[] {
