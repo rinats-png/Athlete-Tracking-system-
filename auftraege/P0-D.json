@@ -1,0 +1,20 @@
+{
+ "art": "bau",
+ "prio": 1,
+ "schreibt": [
+  "src/lib/supabase/sensitiveConsent.ts",
+  "src/lib/supabase/healthSync.ts",
+  "src/lib/health/",
+  "src/lib/supabase/sync.ts"
+ ],
+ "haengtAb": [
+  "P0-S1"
+ ],
+ "status": "offen",
+ "id": "P0-D",
+ "titel": "D Gesundheitsdaten und Einwilligungen: Stufe 2 (beide Fassungen, Wächter, navigator.locks)",
+ "abnahme": "12 Gegenproben, Fremdprüfung",
+ "stufe": "A",
+ "ausgang": "0567e080",
+ "angelegt": "2026-12-23T16:55Z"
+}
