@@ -52,7 +52,7 @@ test.describe('Trainermodus', () => {
 
     for (const route of ['/', '/diagnostik', '/verlauf', '/analyse']) {
       await page.goto(route, { waitUntil: 'domcontentloaded' })
-      await expect(page.getByRole('button', { name: /Mara Vogt/ })).toBeVisible()
+      await expect(page.locator('header').getByRole('button', { name: /Mara Vogt/ })).toBeVisible()
     }
   })
 

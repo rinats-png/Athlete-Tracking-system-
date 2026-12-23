@@ -13,6 +13,8 @@ import {
   exclusionOf, metricKeysFor, REQUIREMENT_GAPS, selectForResult, subjectOf,
   type Candidate, type RatingContext, type RatingGap, type RatingLevel, type Selection } from '@/domain/referenceSelection'
 import { gapKey } from '@/domain/meaning'
+import { protocolDeviationKey } from '@/domain/protocolDeviation'
+import { shownRank } from '@/domain/rankDisplay'
 import type { MaxAgeSettings } from '@/domain/testMaxAge'
 import { goalProgress, type GoalProgress } from '@/domain/testGoal'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -39,6 +41,8 @@ import type { StoredResult } from '@/lib/store/localStore'
  * Hier wird nichts neu gerechnet: Vergleich, Veränderung und Ziel kommen aus
  * `referenceSelection.ts`, `performanceAssessment.ts` und `testGoal.ts`.
  */
+
+export { rankInterval } from '@/domain/rankDisplay'
 
 export type EvaluationKind = 'norm' | 'empirical' | 'orientation' | 'development' | 'goal'
 export type ComparisonKind = Extract<EvaluationKind, 'norm' | 'empirical' | 'orientation'>
@@ -94,14 +98,14 @@ export interface EvaluationGroup {
   source: ReferenceEntry['source']
   quality: ReferenceQuality
   protocolNote: ReferenceEntry['protocolNote'] | null
+  /** Textschlüssel der Hinweiszeile zum abweichenden Ablauf. Wo er steht, gehört sie sichtbar neben den Vergleich. */
+  deviationKey: string | null
 }
 
 /** Wo der Wert in der Gruppe liegt. Leer ist, was Quelle oder Gruppengrösse nicht hergeben. */
 export interface EvaluationPlace {
   /**
-   * Nur, wenn der Wert genau auf einer Marke der Quelle liegt. Dazwischen steht
-   * `range`: ob ein gerechneter Rang wie «P62» gezeigt werden darf, entscheidet
-   * noch der Betreiber.
+   * Wann ein Rang und wann nur `range` dasteht, regelt `rankDisplay.ts`.
    */
   percentile: number | null
   /**
@@ -255,20 +259,6 @@ export function comparisonKindsOf(testSlug: string): ComparisonKind[] {
   return (['norm', 'empirical', 'orientation'] as const).filter((k) => found.has(k))
 }
 
-/**
- * 95-%-Bereich eines Rangs bei `persons` Personen (Wilson-Intervall für einen
- * Anteil, in Prozentpunkten). Setzt eine einfache Zufallsstichprobe voraus;
- * mehrere Länder oder Vereine in einer Quelle machen ihn in Wahrheit breiter.
- */
-export function rankInterval(percentile: number, persons: number): [number, number] {
-  const z = 1.96
-  const p = percentile / 100
-  const scale = 1 + (z * z) / persons
-  const middle = (p + (z * z) / (2 * persons)) / scale
-  const half = (z * Math.sqrt((p * (1 - p)) / persons + (z * z) / (4 * persons * persons))) / scale
-  return [Math.max(0, (middle - half) * 100), Math.min(100, (middle + half) * 100)]
-}
-
 /** Welche Sorte Zahl die Auswertung zeigt. Verschiedene Sorten sind nie vergleichbar. */
 function numberKind(c: ReferenceComparison): string {
   const { percentiles, bands, center } = c.shown!
@@ -281,33 +271,32 @@ function numberKind(c: ReferenceComparison): string {
 
 /**
  * Bezugsgrösse eines Fremdvergleichs: Art, Studie, Geschlecht, Alter,
- * Gewichtsklasse, Sorte der Zahl und benannte Gruppe. Der Test steht absichtlich
- * nicht darin: zwei Tests an derselben Gruppe dürfen nebeneinander stehen.
+ * Gewichtsklasse, Sorte der Zahl und benannte Gruppe. Platz und Klasse zweier
+ * Tests in derselben Gruppe dürfen nebeneinander stehen. Bei Abstand, Mitte und
+ * Bezugswert gehört der Test dazu: 5 % beim Sprint und 5 % beim Sprung sind
+ * nicht dasselbe.
  */
-function comparisonKey(kind: ComparisonKind, c: ReferenceComparison): string {
+function comparisonKey(kind: ComparisonKind, c: ReferenceComparison, testSlug: string, metricKey: string): string {
   const { entry } = c
   const weight = entry.requires?.bodyWeightKg
+  const number = numberKind(c)
+  const ownTest = number === 'rank' || number === 'band' ? '' : `${testSlug}.${metricKey}`
   return [
-    kind, numberKind(c), entry.source.study, entry.sex, `${entry.ageMin}-${entry.ageMax}`,
+    kind, number, ownTest, entry.source.study, entry.sex, `${entry.ageMin}-${entry.ageMax}`,
     weight ? `${weight.above ?? ''}-${weight.upTo ?? ''}` : '', basisOf(c).key,
   ].join('|')
 }
 
-function comparisonEvaluation<K extends ComparisonKind>(kind: K, { comparison: c, ruleId, metricKey, level, reasons }: Candidate): ComparisonEvaluation<K> {
+function comparisonEvaluation<K extends ComparisonKind>(kind: K, testSlug: string, { comparison: c, ruleId, metricKey, level, reasons }: Candidate): ComparisonEvaluation<K> {
   const { entry } = c
   const shown = c.shown!
-  // Aus Mittel und Streuung wird kein Rang gezeigt, auch wenn der Vergleich einen gerechnet hätte.
-  const computed = entry.method === 'percentiles' ? (c.percentile ?? c.orientationPercentile ?? null) : null
-  const marks = shown.percentiles.map(({ p }) => p)
-  const percentile = computed != null && marks.includes(computed) ? computed : null
-  const range = computed != null && percentile == null
-    ? { from: Math.max(...marks.filter((p) => p < computed)), to: Math.min(...marks.filter((p) => p > computed)) }
-    : (c.percentileRange ?? null)
+  const { percentile, interval, range } = shownRank(c)
   const limits: EvaluationLimit[] = []
   if (entry.orientationOnly && !entry.fieldRanking) limits.push('protocol_differs')
   if (entry.fieldRanking) limits.push('competition_field')
   if (shown.tier === 'orientation') limits.push('small_sample')
-  if (!shown.percentiles.length && !shown.bands.length) limits.push('center_only')
+  // Unter 50 Personen steht nicht einmal der Abstand da; das sagt schon `small_sample`.
+  else if (!shown.percentiles.length && !shown.bands.length) limits.push('center_only')
   if (shown.tier === 'quartiles' && shown.percentiles.length) limits.push('coarse_rank')
   if (range && (range.from == null || range.to == null) && shown.tier !== 'quartiles') limits.push('outside_range')
   if (entry.quality === 'C' || entry.quality === 'D') limits.push('low_source_quality')
@@ -315,15 +304,15 @@ function comparisonEvaluation<K extends ComparisonKind>(kind: K, { comparison: c
 
   return {
     kind, available: true, ruleId, metricKey,
-    basisKey: comparisonKey(kind, c),
+    basisKey: comparisonKey(kind, c, testSlug, metricKey),
     ownDiscipline: reasons.includes('own_discipline'),
     group: {
       label: entry.cohortLabel, cohort: entry.cohort, persons: shown.persons, tier: shown.tier, sex: entry.sex, ageMin: entry.ageMin, ageMax: entry.ageMax,
-      disciplineIds: entry.disciplineIds ?? [], source: entry.source, quality: entry.quality, protocolNote: entry.protocolNote ?? null,
+      disciplineIds: entry.disciplineIds ?? [], source: entry.source, quality: entry.quality, protocolNote: entry.protocolNote ?? null, deviationKey: protocolDeviationKey(entry),
     },
     place: {
       percentile,
-      percentileInterval: percentile == null ? null : rankInterval(percentile, shown.persons),
+      percentileInterval: interval,
       range,
       quarter: c.quarter ?? null,
       band: c.band,
@@ -443,7 +432,7 @@ export function evaluateResult(results: StoredResult[], result: StoredResult, { 
   const assessment = assessPerformance(results, result, { context, maxAge, published })
   const compared = <K extends ComparisonKind>(kind: K): ComparisonEvaluation<K>[] | Unavailable<K> => {
     const hits = selection.all.filter((c) => kindOfEntry(c.comparison.entry) === kind)
-    return hits.length ? hits.map((c) => comparisonEvaluation(kind, c)) : { kind, available: false, reason: comparisonGap(kind, result, context, selection) }
+    return hits.length ? hits.map((c) => comparisonEvaluation(kind, result.testSlug, c)) : { kind, available: false, reason: comparisonGap(kind, result, context, selection) }
   }
   return {
     norm: compared('norm'),

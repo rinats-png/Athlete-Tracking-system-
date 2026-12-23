@@ -9,7 +9,7 @@ import { RuleStatusNote } from '@/features/report/RuleStatusNote'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { radarProfile } from '@/lib/scoring'
-import { axisLabel } from '@/data/profileAxes'
+import { isPendingAxis, axisLabel } from '@/data/profileAxes'
 import { confidenceScore } from '@/domain/analytics'
 import { changeReport } from '@/domain/change'
 import { rateResult } from '@/domain/rating'
@@ -128,7 +128,7 @@ export function OnePagerScreen() {
               {axes.map((axis) => (
                 <tr key={axis.axisId} className="border-b border-line/50">
                   <td className="py-1 pr-2">{axisLabel(axis.axisId, t, locale)}</td>
-                  <td className="readout py-1 pr-2">{axis.hasData ? (axis.score ?? '—') : t('performance.status.unmeasured')}</td>
+                  <td className="readout py-1 pr-2">{axis.hasData ? (axis.score ?? '—') : t(isPendingAxis(axis.axisId) ? 'performance.dimensions.pending' : 'performance.status.unmeasured')}</td>
                   <td className="py-1">
                     <span
                       className="coverage-bar align-middle"

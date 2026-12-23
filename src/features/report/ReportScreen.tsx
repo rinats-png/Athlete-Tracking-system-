@@ -1,3 +1,4 @@
+import { MIN_AXES_FOR_SCORE, unratedAxesBlocking } from '@/domain/performanceScore'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo } from 'react'
 import { MethodLine } from '@/features/shared/MethodMark'
@@ -117,6 +118,7 @@ export function ReportScreen() {
     [data, assessment, previousAssessment],
   )
   const showInsights = searchParams.get('hinweise') !== 'aus'
+  const unrated = unratedAxesBlocking(axes, MIN_AXES_FOR_SCORE)
 
   // Derselbe Name wie in den Listen (`domain/athleteName.ts`).
   const athlete = athleteNames(athletes).get(activeAthleteId) || t('report.anonymousAthlete')
@@ -458,6 +460,12 @@ export function ReportScreen() {
         </Section>
       )}
 
+      {showInsights && insights.limiters.length === 0 && insights.strengths.length === 0 && unrated > 0 && (
+        <Section no={++sectionNo} title={t('insights.findings')}>
+          <p className="text-[13px] text-ink-secondary" data-testid="report-unrated">{t('overview.unrated', { count: unrated })}</p>
+        </Section>
+      )}
+
       {showInsights && (insights.limiters.length > 0 || insights.strengths.length > 0) && (
         <Section no={++sectionNo} title={t('insights.findings')}>
           <ul className="space-y-1.5 text-[13px]">
@@ -540,7 +548,7 @@ export function ReportScreen() {
 
       {assessment?.readiness && (
         <Section no={++sectionNo} title={t('readiness.title')}>
-          <ReadinessBreakdown readiness={assessment.readiness} dense />
+          <ReadinessBreakdown readiness={assessment.readiness} ageYears={age} dense />
           <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">
             {t('readiness.disclaimer')}
           </p>
@@ -551,7 +559,7 @@ export function ReportScreen() {
         <Section no={++sectionNo} title={t('insights.recommendations')}>
           <ol className="space-y-2 text-[12px]">
             {insights.recommendations.slice(0, 5).map((recommendation, index) => (
-              <li key={`${recommendation.kind}-${index}`}>
+              <li key={`${recommendation.kind}-${index}`} data-testid="report-recommendation" data-kind={recommendation.kind}>
                 <strong className="font-semibold">
                   {t('report.priority', { rank: index + 1 })}
                 </strong>{' '}
@@ -572,6 +580,10 @@ export function ReportScreen() {
                   </span>
                 )}
                 {recommendation.evidence === 'weak' && <span className="block text-ink-muted">{t('insights.evidence.weak')}</span>}
+                {/* Nur hier zusätzlich die Zahl: die übrigen Empfehlungen nennen sie schon im Satz oder im Kennsatz. */}
+                {recommendation.kind === 'retest_stale' && typeof recommendation.values.measurements === 'number' && (
+                  <span className="block text-ink-muted">{t('insights.basedOn', { count: recommendation.values.measurements })}</span>
+                )}
               </li>
             ))}
           </ol>
