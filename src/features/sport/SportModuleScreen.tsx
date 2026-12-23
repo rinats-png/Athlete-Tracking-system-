@@ -160,6 +160,10 @@ export function SportModuleScreen() {
                     mas: formatNumber(reserve.mas * 3.6, locale, 1),
                   })}
                 </p>
+                {/* Nach längerem Anlauf ist das Tempo meist höher; ohne die Angabe sähe das wie Fortschritt aus. */}
+                <p className="mt-1 text-ink-secondary" data-testid="speed-reserve-run-up">
+                  {t('fields.flyingRunUp')}: {reserve.from[0].values.flyingRunUp ? t(`variants.flyingRunUp.${reserve.from[0].values.flyingRunUp}`) : t('protocol.methodUnstated')}
+                </p>
                 <p className="mt-1 max-w-[62ch] text-[12px] text-ink-muted">
                   {formulaFor('speed_reserve_ratio')?.formula} — {formulaFor('speed_reserve_ratio')?.reference}
                 </p>

@@ -215,7 +215,7 @@ export function KioskScreen() {
 
           {!selectedAthlete && roster.length > 0 && variantFieldsOf(slug).length > 0 && (
             <div className="my-3">
-              <VariantFields slug={slug} values={variant} onChange={(key, v) => setVariant((s) => ({ ...s, [key]: v }))} />
+              <VariantFields slug={slug} values={variant} onChange={(changed) => setVariant((s) => ({ ...s, ...changed }))} />
             </div>
           )}
 

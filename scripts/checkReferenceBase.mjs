@@ -8,7 +8,7 @@
  * Ein festgehaltener Stand wird nie überschrieben.
  */
 import { writeFileSync } from 'node:fs'
-import { pruefeReferenzbasis, pruefeZurueckgezogen } from '../src/data/referenceBase/check.ts'
+import { pruefeHerkunft, pruefeReferenzbasis, pruefeZurueckgezogen } from '../src/data/referenceBase/check.ts'
 import { REFERENZBASIS } from '../src/data/referenceBase/index.ts'
 import { pruefeStaende, standVon } from '../src/data/referenceBase/staende.ts'
 import { REFERENZSTAENDE } from '../src/data/referenceBase/staende.generated.ts'
@@ -34,6 +34,7 @@ export const REFERENZSTAENDE: Referenzstand[] = ${JSON.stringify(staende, null, 
 
 const fehler = [
   ...pruefeReferenzbasis(REFERENZBASIS),
+  ...pruefeHerkunft(REFERENCES, REFERENZBASIS),
   ...pruefeZurueckgezogen(WITHDRAWN_REFERENCES, REFERENZBASIS),
   ...pruefeStaende({
     version: REFERENCE_VERSION,

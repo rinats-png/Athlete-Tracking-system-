@@ -4,6 +4,7 @@ import { coachProof } from '../src/domain/coachProof'
 import { groupAxisStats } from '../src/domain/groupCompare'
 import { KADER, openStore, openTrainerDemo, trainerDemo } from './trainerDemo'
 import { openDemo } from './helpers'
+import { doddsMitStufe } from './referenceFixture'
 
 /**
  * Die Gruppenflächen des Trainers MIT DATEN (R11.0: C06–C08, C13, C15).
@@ -29,14 +30,14 @@ async function catchPrint(page: Page) {
 const prints = (page: Page) => page.evaluate(() => (window as unknown as { __prints: number }).__prints)
 
 /**
- * Der Kader als 16-jährige Ringer, sitzend gemessen. Ihre Griffkraft liegt an den Stützstellen
- * von Dodds et al. — der einen geprüften Referenz mit Perzentil, die eine
- * Gruppenachse trägt. Alex über der Mitte, die vier anderen darunter.
+ * Der Kader als 15-jährige Ringer, sitzend gemessen. Ihre Griffkraft liegt am Alterswert
+ * 15 von Dodds et al. Im Bestand ist sie nur Orientierung; `doddsMitStufe` gibt ihr
+ * für den Prüffall eine Stufe, damit eine Gruppenachse etwas zu zeigen hat. Alex über der Mitte, die vier anderen darunter.
  */
 function juniorenRinger() {
   const store = trainerDemo()
   const geburt = new Date()
-  geburt.setUTCFullYear(geburt.getUTCFullYear() - 17)
+  geburt.setUTCFullYear(geburt.getUTCFullYear() - 16)
   geburt.setUTCDate(geburt.getUTCDate() + 60)
   for (const a of store.athletes) {
     a.profile = { ...a.profile, disciplineId: 'wrestling', birthDate: geburt.toISOString().slice(0, 10), sex: 'male' }
@@ -48,6 +49,7 @@ function juniorenRinger() {
 
 test.describe('Gruppen-Heatmap mit Kader (C07)', () => {
   test('vier von fünf unter der Anforderung werden als Muster der Gruppe benannt, mit Nenner', async ({ page }) => {
+    const geprueft = await doddsMitStufe(page)
     await openStore(page, juniorenRinger())
     await page.goto('/trainer/heatmap', { waitUntil: 'domcontentloaded' })
 
@@ -72,6 +74,7 @@ test.describe('Gruppen-Heatmap mit Kader (C07)', () => {
     // Zahlen im Format der Sprache, auch im Methodensatz.
     await expect(page.getByText(/Anforderung der Disziplin ab 0,7 und Perzentil unter 50/)).toBeVisible()
     await expect(page.getByText(/ab 0\.7/)).toHaveCount(0)
+    geprueft()
   })
 
   test('ohne geprüfte Referenz steht «ohne Referenz» da, kein Muster und keine Null', async ({ page }) => {
@@ -90,6 +93,7 @@ test.describe('Gruppen-Heatmap mit Kader (C07)', () => {
   test('ein archivierter Athlet fällt aus Zeilen und Nenner heraus', async ({ page }) => {
     const store = juniorenRinger()
     store.athletes.find((a) => a.id === 'kader-ole')!.archived = true
+    const geprueft = await doddsMitStufe(page)
     await openStore(page, store)
     await page.goto('/trainer/heatmap', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('heatmap-group')).toContainText('4 Athleten')
@@ -98,6 +102,7 @@ test.describe('Gruppen-Heatmap mit Kader (C07)', () => {
     // Drei offene reichen nicht für ein Muster (Mindestzahl vier).
     await expect(page.getByTestId('heatmap-pattern')).toHaveCount(0)
     await expect(page.getByText(/Kein Muster/)).toBeVisible()
+    geprueft()
   })
 })
 
