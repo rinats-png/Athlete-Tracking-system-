@@ -868,3 +868,5 @@ Neu dazu: 320, 360, 375, 390, 412, 430, 768 und 1280 px auf allen Seiten (Athlet
 | PF-1 | mittel | Sprungprofil: Ein Ablesefehler um einen Schritt ändert das Ergebnis von 152 auf 95 W/kg oder löscht es ganz; es gilt trotzdem als stabil | 40 kg Zusatzlast, Höhen 35 und 33,5 cm; `tests/abnahme-pflicht.spec.ts` auf `cloud/s-abnahme-pflicht` |
 
 Firefox und WebKit für den Designstand (A07, A08, A13, A14, Profil ohne Norm), Pflichtangaben und Korrektur 3: Lauf 51356329302 steht aus.
+
+**Nachgeprüft auf `3bb37487`** (Chromium): VA-1 und VA-2 (Videoauswertung) sind in der Integration behoben, 10 von 10. **PW-5** (angefangene Eingabe verschwindet auf einem neuen Gerät) besteht dort weiter.
