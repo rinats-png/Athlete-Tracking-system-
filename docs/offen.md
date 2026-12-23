@@ -24,7 +24,7 @@ Stand: 22. Dezember 2026
 | Freigabe an den Trainer: Bei unklarer Einwilligung endet sie mit dem ersten Abgleich, schon vor der Antwort, und muss erneuert werden. «Endgültig löschen» beendet jede Freigabe aus der alten App. Einverstanden? | Betreiber |
 | Ohne Einstufungen bleiben Netzdiagramm und Rangfolge der Lücken leer. So lassen? | Betreiber (Produkt) |
 | Referenzen, technische Reste: CSV-Import ohne Grenzprüfung; ein alter Versuch bleibt nach einer Korrektur «bester»; Schlüssel `reps` doppelt in 8 Sprachdateien | Sitzung Referenzen |
-| A14-5: Ab dem zweiten Besuch beginnt eine Seite nicht oben, sondern an der alten Rollposition | Entwicklung |
+| A14-5: Ab dem zweiten Besuch beginnt eine Seite nicht oben, sondern an der alten Rollposition. Behoben auf `cloud/s-design-konto` | Übernahme des Designs |
 | Drei Hinweise bei Beschwerden: Warnung behalten oder als Rat streichen? (`lib.caution.*` «bei Kniebeschwerden …», `lib.methodNote.running`, `runs.finding.volume_jump`) | Betreiber |
 | Feld «Ruhetag» mit einem Tipp? (Abschnitt unten; braucht eine Migration) | Betreiber |
 | Hängt die kleine Startdatei `theme-init.js`, startet die App nicht. Abhilfe wäre, sie mit Prüfsumme in die Seite zu schreiben; das ändert die Sicherheitskopfzeile (`public/_headers`) | Betreiber |
