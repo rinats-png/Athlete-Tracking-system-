@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils'
  */
 
 /**
- * Hauptkarte «Nächste Messung» (Vorschau 17B): dunkles Testbild, Kennung,
+ * Hauptkarte «Nächste Messung»: dunkles Testbild, Kennung als Pille,
  * Titel, Angaben und eine Limetten-Taste mit sichtbarer Beschriftung. Fehlt
  * das Bild (offline, noch nie geladen), trägt die dunkle Fläche allein.
  */
@@ -31,21 +31,23 @@ export function MeasureHero({ chip, title, sub, to, go, image, testId, goTestId,
   titleAs?: 'h2' | 'p'
 }) {
   return (
-    <div data-testid={testId} className="measure-hero flex min-h-[220px] flex-col items-start justify-between gap-4 p-5 sm:p-6">
+    <div data-testid={testId} className="measure-hero flex flex-col items-start justify-between gap-6 p-5 sm:p-8">
       {image && <img src={image} alt="" decoding="async" className="measure-hero__img k-testbild" />}
-      <div className="max-w-[32ch] md:max-w-[30rem]">
-        <p className="eyebrow">{chip}</p>
-        <Title className="mt-2 text-[clamp(24px,7.4vw,32px)] leading-[1.12] font-bold tracking-[-0.02em] [overflow-wrap:anywhere] hyphens-auto">{title}</Title>
-        {sub && <p className="mt-1.5 text-[15px] text-[#DCE9DF]">{sub}</p>}
+      <p className="hero-chip">{chip}</p>
+      <div className="hero-copy">
+        <div className="max-w-[32ch] md:max-w-[30rem]">
+          <Title className="text-[clamp(26px,7.4vw,32px)] leading-[1.08] font-bold tracking-[-0.035em] text-balance [overflow-wrap:anywhere] hyphens-auto">{title}</Title>
+          {sub && <p className="mt-1.5 text-[15px] leading-snug text-ink-secondary">{sub}</p>}
+        </div>
+        <Link
+          to={to}
+          data-testid={goTestId}
+          className="k-action mt-4 inline-flex min-h-12 max-w-full items-center gap-2.5 rounded-pill px-5 py-2 text-[15px] leading-tight font-bold"
+        >
+          {go}
+          <ArrowRight size={18} aria-hidden className="shrink-0" />
+        </Link>
       </div>
-      <Link
-        to={to}
-        data-testid={goTestId}
-        className="inline-flex min-h-12 max-w-full items-center gap-2.5 rounded-pill bg-[#B8F694] px-5 py-2 text-[15px] leading-tight font-semibold text-[#13261A] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#B8F694]"
-      >
-        {go}
-        <ArrowRight size={18} aria-hidden className="shrink-0" />
-      </Link>
     </div>
   )
 }

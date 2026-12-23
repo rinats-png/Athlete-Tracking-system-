@@ -48,7 +48,10 @@
   --ink-secondary: #47524B;
   --ink-muted: #59655E;
   /* Kennung über Titeln (Messwert der Vorschau #527161, für AA auf allen Flächen leicht dunkler). */
-  --eyebrow: #4C6A5A;
+  --eyebrow: #146A43;
+  /* Seiten- und Abschnittstitel: sehr dunkles Tannengrün. */
+  --title: #10291D;
+  --avatar-ring: #FFFFFF;
 
   /* Linien. */
   --line: #E1E5DD;
@@ -159,8 +162,8 @@
   --k-shade: rgb(30 55 40 / 0.16);
   --k-veil: rgb(244 244 239 / 0.66);
   --k-photo-base: radial-gradient(75% 95% at 96% 0%, rgb(184 246 148 / 0.16), transparent 62%), linear-gradient(135deg, #173228, #0D1F19 55%, #12261E);
-  --k-sport-hero: linear-gradient(118deg, #FEFEFD 30%, #E9F1EA 68%, #D3E4D8);
-  --k-sport-blend: multiply;
+  /* Dunkle Bildkarte (SportHero, .measure-hero): in beiden Themen gleich. */
+  --k-sport-hero: radial-gradient(90% 100% at 85% 20%, #2A5C47, transparent 70%), linear-gradient(135deg, #17412F, #0C241B);
   --k-veil-top: rgb(244 244 239 / 0.38);
   --k-solid: #FDFDFB;
   --k-cover: rgb(253 254 251 / 0.94);
@@ -194,8 +197,8 @@
   --radius-sm:   12px;
   --radius-md:   16px;
   --radius:      16px;
-  --radius-card: 24px;
-  --radius-hero: 32px;
+  --radius-card: 20px;
+  --radius-hero: 24px;
   --radius-pill: 999px;
 
   /* Schatten: warm getönt, drei Stufen. Jede Stufe ist räumlich gebaut:
@@ -239,7 +242,9 @@
     --ink: #F1F4EF;
     --ink-secondary: #D8E0DA;
     --ink-muted: #ADBAB1;
-    --eyebrow: #A9C9B4;
+    --eyebrow: #A9D9B8;
+  --title: #F1F4EF;
+  --avatar-ring: #5C7F6B;
     --line: #2E3D33;
     --line-strong: #7F9085;
     --grid: #26342B;
@@ -307,8 +312,6 @@
     --k-shade: rgb(0 0 0 / 0.55);
     --k-veil: rgb(12 19 15 / 0.58);
     --k-photo-base: radial-gradient(75% 95% at 96% 0%, rgb(184 246 148 / 0.12), transparent 62%), linear-gradient(135deg, #173228, #0D1F19 55%, #12261E);
-    --k-sport-hero: linear-gradient(118deg, #17211B 30%, #1A3428 75%, #24503D);
-    --k-sport-blend: screen;
     --k-veil-top: rgb(12 19 15 / 0.42);
     --k-solid: #1A251E;
     --k-cover: rgb(20 29 23 / 0.93);
@@ -344,7 +347,9 @@
   --ink: #F1F4EF;
   --ink-secondary: #D8E0DA;
   --ink-muted: #ADBAB1;
-  --eyebrow: #A9C9B4;
+  --eyebrow: #A9D9B8;
+  --title: #F1F4EF;
+  --avatar-ring: #5C7F6B;
   --line: #2E3D33;
   --line-strong: #7F9085;
   --grid: #26342B;
@@ -412,8 +417,6 @@
   --k-shade: rgb(0 0 0 / 0.55);
     --k-veil: rgb(12 19 15 / 0.58);
     --k-photo-base: radial-gradient(75% 95% at 96% 0%, rgb(184 246 148 / 0.12), transparent 62%), linear-gradient(135deg, #173228, #0D1F19 55%, #12261E);
-    --k-sport-hero: linear-gradient(118deg, #17211B 30%, #1A3428 75%, #24503D);
-    --k-sport-blend: screen;
     --k-veil-top: rgb(12 19 15 / 0.42);
   --k-solid: #1A251E;
   --k-cover: rgb(20 29 23 / 0.93);
@@ -494,6 +497,8 @@
   * {
     border-color: var(--line);
   }
+  /* In der Grundebene: Farbklassen am Titel gewinnen weiterhin. */
+  h1 { color: var(--title); }
 }
 
 /* Eingabefelder: Rahmen mit mindestens 3:1 zur Karte (WCAG 1.4.11). Eigene
@@ -565,16 +570,28 @@ main { overflow-wrap: break-word; }
   overflow-wrap: anywhere;
   hyphens: auto;
 }
+/* Kleiner Strich davor: Schmuck als Pseudoelement, für Vorleser leer. */
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  margin-inline-end: 8px;
+  border-radius: 2px;
+  vertical-align: 0.2em;
+  background: currentColor;
+}
+@media (forced-colors: active) { .eyebrow::before { background: CanvasText; } }
 
 /* Auf dunklen Karten ist die Aktionsfläche Limette (in beiden Modi). */
-.deep-card, .measure-hero, .photo-card {
+.deep-card, .measure-hero, .photo-card, .sport-hero {
   --k-action: linear-gradient(142deg, #BEF79C, #B2F08C);
   --k-action-ink: #13261A;
   --k-action-edge: rgb(255 255 255 / 0.4);
 }
 
-/* Dunkelgrüne Wertkarte (Vorschau 17B «Dein Ergebnis»): in beiden Themes dunkel. */
-.deep-card {
+/* Dunkle Karten: Schriftrollen auf Tannengrün, Fokus in Limette. */
+.deep-card, .measure-hero, .sport-hero {
   --eyebrow-ink: var(--k-deep-accent);
   /* Schriftrollen auf dunklem Grund: gemeinsame Bausteine (InfoNote, MetricMeta) bleiben lesbar. */
   --ink: var(--k-deep-ink);
@@ -583,6 +600,11 @@ main { overflow-wrap: break-word; }
   --accent-text: var(--k-deep-accent);
   --warning: #FFD9A0;
   --line: rgb(255 255 255 / 0.16);
+  --title: #FFFFFF;
+  --focus: var(--k-deep-accent);
+}
+/* Dunkelgrüne Wertkarte (Vorschau 17B «Dein Ergebnis»): in beiden Themes dunkel. */
+.deep-card {
   background: var(--k-deep);
   color: var(--k-deep-ink);
   border-radius: var(--radius-card);
@@ -611,8 +633,9 @@ main { overflow-wrap: break-word; }
   --eyebrow-ink: var(--page-eyebrow);
 }
 
-/* Hauptkarte der Übersicht (Vorschau 17B): Testbild rechts, Schleier von
-   links, Schrift immer hell — auch ohne Bild (offline) lesbar. */
+/* Hauptkarte der Übersicht: dieselbe Bildsprache wie .sport-hero — Testbild
+   auf Tannengrün, ruhiger Verlauf unter der Schrift, auch ohne Bild (offline)
+   lesbar. */
 .measure-hero {
   --eyebrow-ink: var(--k-deep-accent);
   position: relative;
@@ -622,6 +645,7 @@ main { overflow-wrap: break-word; }
   background: var(--k-testbild-base);
   border-radius: var(--radius-hero);
   box-shadow: var(--elev-2);
+  min-height: 320px;
 }
 .measure-hero__img {
   position: absolute;
@@ -638,7 +662,7 @@ main { overflow-wrap: break-word; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(100deg, rgb(15 48 37 / 0.92) 22%, rgb(15 48 37 / 0.6) 55%, rgb(15 48 37 / 0));
+  background: linear-gradient(90deg, rgb(10 36 27 / 0.82), rgb(10 36 27 / 0.6) 45%, rgb(10 36 27 / 0) 85%);
   pointer-events: none;
 }
 @media (forced-colors: active) { .measure-hero { border: 1px solid CanvasText; } .measure-hero__img, .measure-hero::before { display: none; } }
@@ -652,22 +676,51 @@ main { overflow-wrap: break-word; }
 .photo-card:has(> .k-testbild)::before { background: linear-gradient(20deg, rgb(15 48 37 / 0.92) 10%, rgb(15 48 37 / 0.45) 55%, rgb(15 48 37 / 0)); }
 @media (forced-colors: active) { .k-testbild { mix-blend-mode: normal; filter: none; } }
 
-/* Helle Hauptkarte mit Sportmotiv (components/ui/SportHero.tsx). */
+/* Dunkle Bildkarte mit Sportmotiv (components/ui/SportHero.tsx). Das Motiv
+   ist auf Schwarz angelegt: negativ multipliziert wird daraus Tannengrün. */
 .sport-hero {
   position: relative; isolation: isolate; overflow: hidden;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
-  min-height: 340px; padding: 22px;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 40px;
+  min-height: 320px; padding: 20px;
   border-radius: var(--radius-hero); box-shadow: var(--elev-2);
   background: var(--k-sport-hero);
+  color: #fff;
 }
 .sport-hero__img {
-  position: absolute; z-index: -1; pointer-events: none;
-  top: 0; right: -9%; height: 100%; width: 74%; object-fit: cover; object-position: 50% 30%;
-  mix-blend-mode: var(--k-sport-blend);
-  -webkit-mask-image: linear-gradient(90deg, transparent 12%, #000 66%); mask-image: linear-gradient(90deg, transparent 12%, #000 66%);
+  position: absolute; z-index: -2; pointer-events: none;
+  top: 0; right: -22%; height: 100%; width: 100%; object-fit: cover; object-position: 50% 58%;
+  mix-blend-mode: screen; filter: brightness(1.25) contrast(1.08);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%); mask-image: linear-gradient(90deg, transparent, #000 35%);
 }
-@media (min-width: 640px) { .sport-hero { min-height: 380px; padding: 34px; } .sport-hero__img { width: 48%; right: 0; } }
-@media (forced-colors: active) { .sport-hero { border: 1px solid CanvasText; } .sport-hero__img { display: none; } }
+.sport-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgb(10 36 27 / 0.55), rgb(10 36 27 / 0.28) 45%, rgb(10 36 27 / 0) 75%);
+}
+/* Schleier, der mit dem Textblock wächst: die Schrift steht auch über dem
+   hellsten Bildteil auf mindestens 0,68 Tannengrün (Kontrast über 4,5:1). */
+.hero-copy { position: relative; align-self: stretch; }
+.hero-copy::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: -56px -20px -20px;
+  background: linear-gradient(rgb(10 36 27 / 0), rgb(10 36 27 / 0.68) 56px, rgb(10 36 27 / 0.86) 80%);
+}
+@media (min-width: 640px) {
+  .sport-hero { min-height: 380px; padding: 32px; }
+  .sport-hero__img { width: 62%; right: 0; object-position: 50% 42%; }
+  /* Breit: der Schleier endet hinter der Textspalte, das Motiv bleibt frei. */
+  .hero-copy::before { inset: -56px -32px -32px; -webkit-mask-image: linear-gradient(90deg, #000 560px, transparent 800px); mask-image: linear-gradient(90deg, #000 560px, transparent 800px); }
+}
+@media (forced-colors: active) { .sport-hero { border: 1px solid CanvasText; } .sport-hero__img, .sport-hero::before, .hero-copy::before { display: none; } }
+
+/* Kennung auf Bildkarten: durchscheinende Pille mit Limettenpunkt. */
+.hero-chip {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+  padding: 6px 14px; border-radius: var(--radius-pill);
+  border: 1px solid rgb(255 255 255 / 0.22); background: rgb(8 28 20 / 0.72);
+  color: #fff; font-size: 13px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; hyphens: auto;
+}
+.hero-chip::before { content: ""; width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--k-deep-accent); }
+@media (forced-colors: active) { .hero-chip { border-color: CanvasText; } .hero-chip::before { background: CanvasText; } }
 
 /* Perzentil-Band (Vorschau 17B «Dein Vergleich»): Verlauf hell → Markengrün,
    der Wert als Ring darauf; die Zahl steht immer als Text daneben. */
@@ -701,12 +754,12 @@ main { overflow-wrap: break-word; }
 
 /* Inter für Überschriften: normale Großschreibung, leicht verdichtet. */
 .font-display { letter-spacing: -0.02em; }
-h1.font-display { letter-spacing: -0.035em; }
+h1.font-display { letter-spacing: -0.04em; }
 h2.font-display { letter-spacing: -0.025em; }
 /* Abschnittstitel der Vorschau: 21 px, fett, eng. */
 /* Zeichen schrumpfen in engen Zeilen nicht mit. */
 :where(svg.lucide) { flex-shrink: 0; }
-.section-title { font-size: 21px; line-height: 1.25; font-weight: 700; letter-spacing: -0.025em; color: var(--ink); hyphens: auto; overflow-wrap: anywhere; }
+.section-title { font-size: 19px; line-height: 1.25; font-weight: 700; letter-spacing: -0.03em; color: var(--title); hyphens: auto; overflow-wrap: anywhere; }
 
 /* --- Flächen und Ebenen -------------------------------------------------
  *
@@ -1412,6 +1465,14 @@ h2.font-display { letter-spacing: -0.025em; }
   background: var(--surface);
   border-top: 1px solid var(--line);
 }
+/* Aktiver Bereich: weiche Pille hinter dem Symbol. */
+.nav-pill { border-radius: var(--radius-pill); }
+[aria-current='page'] > .nav-pill { background: var(--k-tone-ok); color: var(--k-tone-ok-ink); }
+@media (forced-colors: active) { [aria-current='page'] > .nav-pill { outline: 2px solid CanvasText; outline-offset: -2px; } }
+
+/* Runde Tasten der Kopfzeile: helle Fläche auf dem Grund. */
+.header-orb { background: var(--surface-raised); color: var(--ink); box-shadow: var(--elev-1); border: 1px solid transparent; }
+@media (forced-colors: active) { .header-orb { border-color: CanvasText; } }
 @media (prefers-reduced-transparency: reduce) { .nav-glass { background: var(--k-solid); } }
 
 /* ==========================================================================

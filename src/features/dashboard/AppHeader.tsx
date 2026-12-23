@@ -92,16 +92,16 @@ export function AppHeader({
         {/* Tasten und Kürzel in px: die Schrift hier ist es auch, und bei doppelter
             Grundschrift (rem) schöbe die Reihe sonst jede Seite über den Rand. */}
         {/* Grundbreite in rem: umbrochen wird bei grosser Schrift, nicht wegen eines langen Namens. */}
-        <div className="ml-auto flex min-w-0 flex-1 basis-[10rem] items-center justify-end gap-1 sm:gap-2 max-[359px]:gap-0 lg:flex-none">
+        <div className="ml-auto flex min-w-0 flex-1 basis-[10rem] items-center justify-end gap-1.5 sm:gap-2.5 max-[359px]:gap-1 lg:flex-none">
           {/* Suche: Sportart, Test, Training oder Ziel — von jedem Bildschirm aus. */}
           <Link
             to="/suche"
             aria-label={t('search.open')}
             title={t('search.open')}
             data-testid="header-search"
-            className="inline-flex size-[44px] shrink-0 items-center justify-center rounded-pill text-ink-muted transition-colors hover:text-ink"
+            className="header-orb inline-flex size-[44px] shrink-0 items-center justify-center rounded-pill"
           >
-            <Search size={20} aria-hidden />
+            <Search size={21} aria-hidden />
           </Link>
           <AthleteSwitcher />
           {/* Schnellaktionen: auf jeder Breite im Kopf (17B: die Leiste trägt nur die Bereiche). */}
@@ -115,7 +115,7 @@ export function AppHeader({
               data-testid="header-profile"
               className={cn('inline-flex size-[44px] shrink-0 items-center justify-center rounded-pill', profile.inDock && 'max-lg:hidden')}
             >
-              <span aria-hidden className={cn('grid size-[36px] place-items-center rounded-pill bg-[var(--k-deep)] text-[12.5px] font-bold text-[var(--k-deep-ink)]', profile.active && 'ring-2 ring-[var(--focus)] ring-offset-2 ring-offset-[var(--plane)]')}>
+              <span aria-hidden className={cn('grid size-[42px] place-items-center rounded-pill border-2 border-[var(--avatar-ring)] bg-[var(--k-deep)] text-[13px] font-bold text-[var(--k-deep-ink)] shadow-[var(--elev-1)]', profile.active && 'ring-2 ring-[var(--focus)] ring-offset-2 ring-offset-[var(--plane)]')}>
                 {kuerzel || <User size={18} />}
               </span>
             </Link>
