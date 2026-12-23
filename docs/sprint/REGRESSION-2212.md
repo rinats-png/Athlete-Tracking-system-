@@ -331,3 +331,28 @@ Nur nachgestellt (Funktionen mit nachgestellter Datenbank und nachgestelltem Zah
   `r11-bezahlweg` (22/22 gegen den Bau dieses Stands) grün.
 - Rest: Das zweite Abo wird nur beim selben Zahlungskunden gesucht; beim Umhängen der Zeile bleiben
   `scheduled_product`/`scheduled_at` des alten Abos stehen.
+
+## Nachtrag 23.12., spätere Läufe
+
+**Telefon, `cloud/basis-5` 110eb5c4** (ohne a11y-axe, in zwei Hälften):
+
+| Teil | bestanden | ausgelassen | rot | nicht gelaufen |
+|---|---|---|---|---|
+| Hälfte 1 | 2890 | 62 | 1 | 0 |
+| Hälfte 2 | 2914 | 22 | 1 | 15 (lange `r12Belastung`-Fälle, Lauf auf Anweisung beendet) |
+
+- `abnahme-trainer-formeln:63`: überholte Erwartung (Strain 8.820 statt 8.818, seit f5facbee); berichtigt wird sie im Ruhetag-Zweig.
+- `sync-konflikte:335` (G10): Last; einzeln dreimal grün.
+
+**`cloud/basis-12` ef69649f:** a11y-axe 24/24. Desktop `abnahme-ladezeit:64`, `umbau-w3-nav:310`, `r12PerformanceLecks:261` je zweimal grün,
+`abnahme-ladezeit:166` (abgebrochenes Vorab-Laden) zehnmal grün.
+
+**Nicht nachstellbar:** der in Actions rote Fall `abnahme-ladezeit:166`. Auch mit verzögertem Abbruch (0 bis 5 s, Telefon) fordert die App
+die Sprachdatei erneut an und zeigt Französisch. `r12PerformanceLecks:194` und `trainerAlltag:198` waren in den vollen Läufen grün
+(7,8 s bzw. 10–14 s bei 120 s Zeitgrenze; die globale Zeitgrenze ist dort also nicht knapp).
+
+**Zeitzonen:** Die Prüffälle nahmen feste UTC-Uhrzeiten als Ortstag; sie verwenden jetzt Ortszeit (1d7f0a25). App-Fehler:
+`suggestedIntervalDays` zählte 24-Stunden-Blöcke statt Kalendertage; behoben in 0936cf63.
+
+**Offen:** Gegenprüfung `cloud/b-veraenderung-lagen` (8c4d476f): Jahresseite und -karte verschweigen einen belegten Rückgang,
+wenn nur die erste Messung des Jahres andere Bedingungen hatte.
