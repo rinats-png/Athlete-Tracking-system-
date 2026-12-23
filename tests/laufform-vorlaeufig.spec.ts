@@ -43,16 +43,16 @@ test('Anzeige am Tag 84 mit Hinweis, am Tag 85 ohne', async ({ page }) => {
   await expect(page.getByTestId('form-early')).toHaveCount(0)
 })
 
-test('auch der Belastungsbefund, der auf der Form beruht, nennt es; kein Überlauf bei 320 px', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 800 })
-  for (const l of ['de', 'fr', 'sv']) {
+// Je Sprache eine frische Seite: beim Wechsel auf derselben schrieb i18next die vorige Sprache zurück.
+for (const l of ['de', 'fr', 'sv'])
+  test(`auch der Belastungsbefund, der auf der Form beruht, nennt es; kein Überlauf bei 320 px (${l})`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 })
     await mit(page, laeufe(40, 14_400), l)
     await expect(page.locator('[data-testid="runs-finding"][data-kind="overload"]').getByTestId('form-early')).toBeVisible()
     await expect(page.getByTestId('runs-form').getByTestId('form-early')).toContainText('40')
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0)
-  }
-  if (process.env.BILD) await page.getByTestId('runs-form').screenshot({ path: process.env.BILD })
-})
+    if (l === 'de' && process.env.BILD) await page.getByTestId('runs-form').screenshot({ path: process.env.BILD })
+  })
 
 /** 40 Tage; die jüngste abgeschlossene Woche und danach mit doppelter Strecke, Belastung ohne Überlast. */
 const sprung = (tage: number) => {
