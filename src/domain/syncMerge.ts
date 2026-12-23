@@ -108,16 +108,30 @@ export function isShared(area: RecordArea, value: Entry, base: Shared | undefine
  * Diese Funktion ergänzt den gemeinsamen Stand um das Gesendete, dessen Antwort
  * ausblieb — auch dann, wenn inzwischen ein anderes Gerät an demselben Eintrag
  * etwas anderes geändert hat.
+ *
+ * `later`: Dort wurde seit dem gemeinsamen Stand geschrieben. Steht trotzdem das
+ * Alte da, heisst das nicht, dass das Gesendete nie ankam: Jemand kann es gesehen
+ * und bewusst zurückgestellt haben. Beides sieht gleich aus, also ist es offen.
  */
-export function learned(area: RecordArea, theirs: Entry | undefined, base: Shared | undefined, sent: Shared | undefined): Shared | undefined {
+export function learned(area: RecordArea, theirs: Entry | undefined, base: Shared | undefined, sent: Shared | undefined, later = false): Shared | undefined {
   if (sent === undefined || base === OPEN) return base
   // Die eigene Löschung ist angekommen: Was hier wieder steht, ist danach zurückgeholt.
   if (!theirs) return sent === GONE ? GONE : base
-  if (sent === GONE || base === GONE) return base
-  if (!isFieldArea(area) || typeof sent !== 'object') return isShared(area, theirs, sent) ? sent : base
+  if (base === GONE) return base
+  if (sent === GONE) return later && isShared(area, theirs, base) ? OPEN : base
+  if (!isFieldArea(area) || typeof sent !== 'object') return isShared(area, theirs, sent) ? sent : later && isShared(area, theirs, base) ? OPEN : base
   const there = fieldsOf(area, theirs)
-  const out: Record<string, string> = typeof base === 'object' ? { ...base } : {}
+  const old = typeof base === 'object' ? base : {}
+  const out: Record<string, string> = { ...old }
   let changed = false
+  if (later) {
+    for (const key of new Set([...Object.keys(old), ...Object.keys(sent)])) {
+      const now = there.has(key) ? hashOf(there.get(key)) : undefined
+      if (sent[key] === OPEN || old[key] === OPEN || sent[key] === old[key] || now !== old[key]) continue
+      out[key] = OPEN
+      changed = true
+    }
+  }
   for (const [key, hash] of Object.entries(sent)) {
     if (hash === OPEN || out[key] === OPEN || out[key] === hash || !there.has(key) || hashOf(there.get(key)) !== hash) continue
     out[key] = hash
@@ -133,12 +147,12 @@ export function learned(area: RecordArea, theirs: Entry | undefined, base: Share
 }
 
 /** Dasselbe für ein ganzes Dokument, je Datensatz («Bereich/Kennung»). */
-export function learnedDocument(remote: StoredAthlete, base: Record<string, Shared> | undefined, sent: Record<string, Shared>): Record<string, Shared> | undefined {
+export function learnedDocument(remote: StoredAthlete, base: Record<string, Shared> | undefined, sent: Record<string, Shared>, later = false): Record<string, Shared> | undefined {
   const out = { ...base }
   let changed = false
   const look = (area: RecordArea, id: string, theirs: Entry) => {
     const key = `${area}/${id}`
-    const now = learned(area, theirs, base?.[key], sent[key])
+    const now = learned(area, theirs, base?.[key], sent[key], later)
     if (now === undefined || now === base?.[key]) return
     out[key] = now
     changed = true

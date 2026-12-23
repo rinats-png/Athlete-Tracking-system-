@@ -180,7 +180,12 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
           const [{ id }, ...doubles] = list
           if (rows.length + asked.length + doubles.length === 0) continue
           const question = (x: string) => stated.has(`diary/${x}`) || isOpen(base[`diary/${x}`]?.[1])
-          const unread = (x: string) => read.get(x)?.value != null && (read.get(x)!.revision !== base[`diary/${x}`]?.[0] || options.reread === true)
+          // Neu zu lesen heisst: Der gemeinsame Stand kannte womöglich nicht jedes Feld. Verglichen ist die Zeile, sobald er alles kennt.
+          const unread = (x: string) => {
+            const row = read.get(x)
+            const known = base[`diary/${x}`]
+            return row?.value != null && (row.revision !== known?.[0] || (options.reread === true && !isShared('diary', row.value, known[1])))
+          }
           const settled = ({ id: x, value }: { id: string; value: Entry }) => read.get(x)?.value !== null && isShared('diary', value, base[`diary/${x}`]?.[1])
           if (list.some((e) => question(e.id))) {
             if (later(rows)) waiting = true
@@ -268,7 +273,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
       if (!row && !read.has(id) && options.full && before && before[0] <= options.purgedThrough) row = { area, id, revision: before[0], value: null }
 
       // Gesendet, die Antwort ging verloren, und inzwischen hat ein anderes Gerät dieselbe Zeile geändert.
-      if (row) shared = learned(area, row.value ?? undefined, shared, options.sent?.[key])
+      if (row) shared = learned(area, row.value ?? undefined, shared, options.sent?.[key], row.revision !== before?.[0])
       if (row && !before && shared !== undefined) before = [row.revision, shared]
 
       if (!row) {

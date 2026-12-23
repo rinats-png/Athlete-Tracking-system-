@@ -973,7 +973,7 @@ class Run {
         }
         // Selbst gesendet, nur die Antwort ging verloren: gemeinsam ist, was davon dort steht.
         const sent = base.sent[id]?.document
-        if (sent) items = learnedDocument(remote, items, sent)
+        if (sent) items = learnedDocument(remote, items, sent, known !== undefined && known.revision !== content.revision)
         if (known?.revision !== content.revision) this.settle(id)
         const merged = mergeDocuments(mine, remote, items, { trustAbsence: head.schema_version < 51 && items !== undefined })
         let local = adoptRemote(athlete, merged.local, this.withSensitive)
@@ -1023,7 +1023,7 @@ class Run {
         const document = contents.get(id)
         const theirs = document && known && head.revision > upTo! ? readRemote(document.document, head.schema_version) : null
         const documentSeen = known
-          ? head.revision <= upTo! || (theirs !== null && changedInDocument(this.shape(theirs), (sent?.document && learnedDocument(this.shape(theirs), known.items, sent.document)) ?? known.items).length === 0)
+          ? head.revision <= upTo! || (theirs !== null && changedInDocument(this.shape(theirs), (sent?.document && learnedDocument(this.shape(theirs), known.items, sent.document, known.revision !== head.revision)) ?? known.items).length === 0)
           : legacy?.seen[id] === head.updated_at
         const read = new Map(this.readRows(id, rows).rows.map((r) => [`${r.area}/${r.id}`, r]))
         const rowsSeen = rows.every((r) => {

@@ -45,7 +45,7 @@ const ohneIndexedDb: Plugin = {
          export const recoverFromBackup = async () => null`,
 }
 
-type Fabrik = (fenster: unknown, speicher: Storage, sitzung: Storage, navigator: unknown, fetch: unknown, document: undefined, setTimeout: unknown) => Kern
+type Fabrik = (fenster: unknown, speicher: Storage, sitzung: Storage, navigator: unknown, fetch: unknown, document: undefined, setTimeout: unknown, setInterval: unknown) => Kern
 let fabrik: Promise<Fabrik> | null = null
 
 /** Einmal je Prüfprozess bündeln. */
@@ -68,7 +68,7 @@ function kern(): Promise<Fabrik> {
     })
     const first = (Array.isArray(out) ? out[0] : out) as { output: { type: string; code?: string }[] }
     const code = first.output.find((o) => o.type === 'chunk')!.code!
-    return new Function('window', 'localStorage', 'sessionStorage', 'navigator', 'fetch', 'document', 'setTimeout', `${code}\n;return KERN`) as Fabrik
+    return new Function('window', 'localStorage', 'sessionStorage', 'navigator', 'fetch', 'document', 'setTimeout', 'setInterval', `${code}\n;return KERN`) as Fabrik
   })())
 }
 
@@ -139,6 +139,13 @@ export type Fehler = 'offline' | 'lost' | 'stop' | 'stopAfter' | 'stumm' | 'stum
 
 /** Fristen ab einer halben Minute vergehen hier tausendmal so schnell. */
 const eilig = (fn: () => void, ms = 0, ...rest: unknown[]) => setTimeout(fn, ms >= 30_000 ? ms / 1000 : ms, ...rest)
+/**
+ * Die Anmeldung frischt ihren Schlüssel alle 30 s auf, solange die Seite offen ist. Hier hielte dieser Takt jedes Gerät,
+ * das je abgeglichen hat, bis zum Ende des Prüfprozesses im Speicher, je rund 5 MB: nach gut tausend Geräten war er voll.
+ */
+const keinTakt = () => 0
+/** So viele Anfragen stellt kein Lauf, der ein Ende findet: vier Durchgänge, und das Nachlesen nach einem Widerruf. */
+const HOECHSTENS = 400
 /** Hängt, bis jemand abbricht, wie `fetch` ohne Antwort. */
 const haengt = (signal?: AbortSignal | null) =>
   new Promise<never>((_, reject) => signal?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')), { once: true }))
@@ -188,6 +195,9 @@ export class Geraet {
   /** Fehler auf Bestellung: bekommt die laufende Nummer der Anfrage. */
   plan: ((n: number, method: string, url: string) => Fehler | undefined) | null = null
   n = 0
+  /** Die Anfragen des laufenden Abgleichs, und die meisten, die einer je brauchte. */
+  anfragen: string[] = []
+  static meiste = 0
   /** Wartet vor jeder Anfrage: so geschieht dazwischen etwas auf einem anderen Gerät. */
   vor: ((method: string, url: string) => Promise<void> | void) | null = null
   private cache: [string | null, StoredData | null] = [null, null]
@@ -213,6 +223,8 @@ export class Geraet {
     const fetch = async (input: string | { url: string }, init?: RequestInit) => {
       const d = ref.d!
       const url = typeof input === 'string' ? input : input.url
+      d.anfragen.push(`${init?.method ?? 'GET'} ${url.replace(/^https?:\/\/[^/]+/, '').slice(0, 160)}`)
+      if (d.anfragen.length > HOECHSTENS) throw new TypeError('fetch failed')
       if (d.vor && !seite.zu) await d.vor(init?.method ?? 'GET', url)
       const what = d.plan?.(d.n++, init?.method ?? 'GET', url)
       if (what === 'offline') throw new TypeError('fetch failed')
@@ -227,7 +239,7 @@ export class Geraet {
       return answer
     }
     speicher.setItem('kydon.auth', JSON.stringify(stubSession(undefined, user)))
-    const k = (await kern())(fenster, eigen, new Speicher(), { onLine: true, language: 'de' }, fetch, undefined, eilig)
+    const k = (await kern())(fenster, eigen, new Speicher(), { onLine: true, language: 'de' }, fetch, undefined, eilig, keinTakt)
     if (!von) speicher.setItem('kydon.data.v1', JSON.stringify(store ?? k.emptyData()))
     return (ref.d = new Geraet(server, user, speicher, ablage, fenster, k, seite, eigen))
   }
@@ -284,8 +296,13 @@ export class Geraet {
     })
   }
 
-  sync() {
-    return this.k.syncOnce(this.target)
+  /** Ein Lauf. Findet er kein Ende, hört der Fall hier auf und nennt die letzten Anfragen, statt den Speicher zu füllen. */
+  async sync() {
+    this.anfragen = []
+    const report = await this.k.syncOnce(this.target)
+    if (this.anfragen.length > HOECHSTENS) throw new Error(`Der Abgleich kreist: über ${HOECHSTENS} Anfragen in einem Lauf. Zuletzt:\n${this.anfragen.slice(-20).join('\n')}`)
+    Geraet.meiste = Math.max(Geraet.meiste, this.anfragen.length)
+    return report
   }
 
   /** «Eigenen Bestand beginnen» vor dem Bestand eines anderen Kontos, wie `beginOwnStore`. */
