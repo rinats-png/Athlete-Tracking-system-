@@ -2747,7 +2747,7 @@
         "evidenced": "Støttet av dataene dine",
         "hint": "Et hint, ingen diagnose"
       },
-      "findingNote": "Et funn beskriver det som skiller seg tydeligst ut i dataene dine. Det erstatter verken trening eller medisinsk råd. KYDON-regel, ikke vitenskapelig vurdert: KYDON melder et hopp i mengden først fra 30 km i uka og mer enn 30 % økning. Under det kommer ingen advarsel. Det kreves også to fullførte uker med data; det sammenlignes med snittet av opptil fire uker før.",
+      "findingNote": "Et funn beskriver det som skiller seg tydeligst ut i dataene dine. Det erstatter verken trening eller medisinsk råd. KYDON-regel, ikke vitenskapelig vurdert: KYDON melder et hopp i mengden først fra 30 km i uka og mer enn 30 % økning. Under det kommer ingen advarsel. Det kreves også to fullførte uker med data. Det sammenlignes med snittet av de tellende ukene blant de fire før (registrerte løp eller dokumentert hvile); uken rett før må telle.",
       "period": "Periode",
       "sourceNote": "Alle verdier beregnes fra øktene du har importert, på denne enheten.",
       "form": {
@@ -2888,7 +2888,7 @@
       "volume_jump": {
         "lead": "Volumet ditt har",
         "accent": "hoppet",
-        "text": "Forrige uke lå {{pct}} prosent over snittet før: {{km}} km. KYDON-regel, ikke vitenskapelig vurdert: Følg ekstra med på plager etter et slikt hopp."
+        "text": "Forrige uke lå {{pct}} prosent over snittet før: {{km}} km. Sammenligningsuker med registrerte løp eller dokumentert hvile: {{weeks}}. KYDON-regel, ikke vitenskapelig vurdert: Følg ekstra med på plager etter et slikt hopp."
       },
       "hard_too_hard": {
         "lead": "Harde økter ligger",

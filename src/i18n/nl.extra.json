@@ -2747,7 +2747,7 @@
         "evidenced": "Onderbouwd door je gegevens",
         "hint": "Een aanwijzing, geen diagnose"
       },
-      "findingNote": "Een bevinding beschrijft wat het sterkst opvalt in je gegevens. Ze vervangt noch training noch medisch advies. KYDON-regel, niet wetenschappelijk getoetst: KYDON meldt een sprong in omvang pas vanaf 30 km per week en meer dan 30 % toename. Daaronder is er geen waarschuwing. Daarvoor zijn ook twee volledige weken met gegevens nodig; er wordt vergeleken met het gemiddelde van maximaal vier weken daarvoor.",
+      "findingNote": "Een bevinding beschrijft wat het sterkst opvalt in je gegevens. Ze vervangt noch training noch medisch advies. KYDON-regel, niet wetenschappelijk getoetst: KYDON meldt een sprong in omvang pas vanaf 30 km per week en meer dan 30 % toename. Daaronder is er geen waarschuwing. Daarvoor zijn ook twee volledige weken met gegevens nodig. Er wordt vergeleken met het gemiddelde van de meegetelde weken uit de vier ervoor (geregistreerde lopen of vastgelegde rust); de week direct ervoor moet meetellen.",
       "period": "Periode",
       "sourceNote": "Alle waarden worden berekend uit je geïmporteerde sessies op dit apparaat.",
       "form": {
@@ -2888,7 +2888,7 @@
       "volume_jump": {
         "lead": "Je omvang is",
         "accent": "gesprongen",
-        "text": "De laatste week lag {{pct}} procent boven het gemiddelde ervoor: {{km}} km. KYDON-regel, niet wetenschappelijk getoetst: Let na zo’n sprong extra op klachten."
+        "text": "De laatste week lag {{pct}} procent boven het gemiddelde ervoor: {{km}} km. Vergelijkingsweken met geregistreerde lopen of vastgelegde rust: {{weeks}}. KYDON-regel, niet wetenschappelijk getoetst: Let na zo’n sprong extra op klachten."
       },
       "hard_too_hard": {
         "lead": "Zware sessies liggen",
