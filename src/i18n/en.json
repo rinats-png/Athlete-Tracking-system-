@@ -134,7 +134,8 @@
   },
   "units": {
     "percentile": "percentile",
-    "percentOfBest": "% of best"
+    "percentOfBest": "% of best",
+    "au": "AU"
   },
   "storage": {
     "reimportRuns": "Rejected runs: import the original file again under Analysis → Runs. The old entries are kept.",

@@ -321,7 +321,7 @@ export function DiaryScreen() {
                     {s.loadZero ? (
                       <span data-testid="session-load-zero">{t('loadState.zero')}</span>
                     ) : s.rpe == null ? <span data-testid="session-rpe-missing">{t('diary.sessions.rpeNotRecorded')}</span> : `RPE ${s.rpe}`}
-                    {s.rpe != null && <span className="readout ml-2 text-ink-muted">{sessionLoad(s)} AU</span>}
+                    {s.rpe != null && <span className="readout ml-2 text-ink-muted">{sessionLoad(s)} {t('units.au')}</span>}
                     {s.carbsG != null && (
                       <span className="readout ml-2 text-ink-muted" data-testid="session-carbs">
                         {t('fueling.chip.carbs', { perHour: formatNumber(sessionFueling(s, day).perHourShown, locale, Number.isInteger(sessionFueling(s, day).perHourShown) ? 0 : 1) })}
@@ -529,7 +529,7 @@ export function DiaryScreen() {
             label={t('diary.stats.load7')}
             // Ohne einen belegten Tag unbekannt, nicht 0; unter sieben Tagen ausdrücklich eine Teilsumme.
             value={load7 == null ? '—' : formatNumber(load7, locale, 0)}
-            unit="AU"
+            unit={t('units.au')}
             meta={
               (unrated > 0 ? `${t('loadState.unrated', { count: unrated })} ` : '') +
               (knownDays < 7 ? `${t('load.daysKnown', { known: knownDays })} · ` : '') +

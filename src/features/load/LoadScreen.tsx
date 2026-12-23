@@ -85,7 +85,7 @@ function LoadPanels({ summary, gaps, rest }: { summary: LoadSummary; gaps: Retur
           <h2 className="text-[14px] font-medium text-ink-secondary">{t('load.sums.title')}</h2>
           <p className="mt-2 text-[15px] font-medium text-ink">{t('load.sums.days', { days: '7' })}</p>
           <p className="readout text-[40px] leading-none font-semibold text-ink">
-            {n(summary.load7)} <span className="text-[14px] font-normal text-ink-secondary">AU</span>
+            {n(summary.load7)} <span className="text-[14px] font-normal text-ink-secondary">{t('units.au')}</span>
           </p>
           <MetricMeta metric={summary.load7} className="mt-2" />
           {summary.unrated.d7 > 0 && <p className="mt-1 text-[12.5px] text-ink-secondary" data-testid="load-unrated">{t('loadState.unrated', { count: summary.unrated.d7 })}</p>}
@@ -99,7 +99,7 @@ function LoadPanels({ summary, gaps, rest }: { summary: LoadSummary; gaps: Retur
               <p className="flex items-baseline justify-between gap-3">
                 <span className="text-[14px] text-ink-secondary">{t('load.sums.days', { days })}</span>
                 <span className="readout text-[20px] font-semibold text-ink">
-                  {n(metric)} <span className="text-[12px] font-normal text-ink-secondary">AU</span>
+                  {n(metric)} <span className="text-[12px] font-normal text-ink-secondary">{t('units.au')}</span>
                 </span>
               </p>
               <MetricMeta metric={metric} className="mt-1" />
@@ -124,7 +124,7 @@ function LoadPanels({ summary, gaps, rest }: { summary: LoadSummary; gaps: Retur
         <div className="px-4 pb-2 pt-4">
           <div className="flex h-32 items-end gap-1" role="img" aria-label={t('load.weeks.aria')}>
             {summary.weeks.map((w, i) => (
-              <div key={w.end} className="flex h-full flex-1 flex-col justify-end" title={`${formatDate(w.end, locale)} · ${noSum(w) ? '—' : `${formatNumber(w.load, locale, 0)} AU`}`}>
+              <div key={w.end} className="flex h-full flex-1 flex-col justify-end" title={`${formatDate(w.end, locale)} · ${noSum(w) ? '—' : `${formatNumber(w.load, locale, 0)} ${t('units.au')}`}`}>
                 <div
                   data-week={w.end}
                   className={cn(
@@ -155,7 +155,7 @@ function LoadPanels({ summary, gaps, rest }: { summary: LoadSummary; gaps: Retur
             meta={<MetricMeta metric={summary.weeklyChangePct} />}
           />
           <StatTile label={t('load.detail.monotony')} value={n(summary.monotony, 2)} meta={<MetricMeta metric={summary.monotony} />} />
-          <StatTile label={t('load.detail.strain')} value={n(summary.strain)} unit="AU" meta={<MetricMeta metric={summary.strain} />} />
+          <StatTile label={t('load.detail.strain')} value={n(summary.strain)} unit={t('units.au')} meta={<MetricMeta metric={summary.strain} />} />
         </div>
         {gaps.days > 0 && (
           <p className="border-t border-line px-4 py-3 text-[12px] text-ink-secondary" data-testid="load-needs-full-weeks">

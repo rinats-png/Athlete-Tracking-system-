@@ -321,7 +321,7 @@ export function ProfileScreen() {
               />
               <NumberField
                 label={t('profile.weeklyTarget.load')}
-                unit="AU"
+                unit={t('units.au')}
                 value={data.profile.weeklyTarget.loadAU}
                 min={0}
                 max={5000}

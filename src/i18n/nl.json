@@ -134,7 +134,8 @@
   },
   "units": {
     "percentile": "percentiel",
-    "percentOfBest": "% van record"
+    "percentOfBest": "% van record",
+    "au": "AU"
   },
   "storage": {
     "reimportRuns": "Afgewezen runs: importeer het oorspronkelijke bestand opnieuw onder Analyse → Runs. De oude items blijven bewaard.",

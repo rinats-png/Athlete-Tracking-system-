@@ -134,7 +134,8 @@
   },
   "units": {
     "percentile": "Perzentil",
-    "percentOfBest": "% Bestleistung"
+    "percentOfBest": "% Bestleistung",
+    "au": "AU"
   },
   "storage": {
     "reimportRuns": "Abgewiesene Läufe: Importiere die ursprüngliche Datei unter Analyse → Läufe noch einmal. Die alten Einträge bleiben aufbewahrt.",

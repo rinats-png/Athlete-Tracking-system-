@@ -156,7 +156,7 @@ export function TrainingScreen() {
                         <p className="text-[12px] text-ink-muted">
                           {formatDate(`${w.day}T12:00:00Z`, locale)} · {t('training.list.sets', { count: workoutSetCount(w) })} ·{' '}
                           <span className="readout">{formatNumber(workoutVolume(w), locale, 0)}</span> kg·Wdh
-                          {w.durationMin && w.rpe ? ` · ${w.durationMin * w.rpe} AU` : ''}
+                          {w.durationMin && w.rpe ? ` · ${w.durationMin * w.rpe} ${t('units.au')}` : ''}
                         </p>
                       </button>
                       <div className="flex shrink-0 gap-1">

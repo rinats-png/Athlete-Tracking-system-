@@ -70,7 +70,7 @@ export function WeekReviewScreen() {
           </div>
           <p className="mt-1 max-w-[64%] text-[14px] font-medium text-ink">{t('week.load.title')}</p>
           <p className="readout text-[clamp(30px,9vw,38px)] leading-none font-semibold text-ink">
-            {review.load.week == null ? '—' : formatNumber(review.load.week, locale, 0)} <span className="text-[14px] font-normal text-ink-secondary">AU</span>
+            {review.load.week == null ? '—' : formatNumber(review.load.week, locale, 0)} <span className="text-[14px] font-normal text-ink-secondary">{t('units.au')}</span>
           </p>
           {review.loadDays < 7 && <p className="mt-1 max-w-[62%] text-[13.5px] text-ink-secondary" data-testid="week-load-days">{t('load.daysKnown', { known: review.loadDays })}</p>}
           {review.load.unrated > 0 && <p className="mt-1 max-w-[62%] text-[13.5px] text-ink-secondary" data-testid="load-unrated">{t('loadState.unrated', { count: review.load.unrated })}</p>}

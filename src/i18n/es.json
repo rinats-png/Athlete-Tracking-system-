@@ -134,7 +134,8 @@
   },
   "units": {
     "percentile": "percentil",
-    "percentOfBest": "% de la mejor marca"
+    "percentOfBest": "% de la mejor marca",
+    "au": "AU"
   },
   "storage": {
     "reimportRuns": "Carreras rechazadas: vuelve a importar el archivo original en Análisis → Carreras. Las entradas antiguas se conservan.",

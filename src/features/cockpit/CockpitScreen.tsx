@@ -79,7 +79,7 @@ export function CockpitScreen() {
                 t('cockpit.overview.load'),
                 // Ohne einen belegten Tag ist die Last unbekannt, nicht 0; unter sieben Tagen eine Teilsumme.
                 overview.load.recent == null ? '—' : formatNumber(overview.load.recent, locale, 0),
-                'AU',
+                t('units.au'),
                 `${overview.load.unrated > 0 ? `${t('loadState.unrated', { count: overview.load.unrated })} ` : ''}${overview.load.recentDays < 7 ? `${t('load.daysKnown', { known: overview.load.recentDays })} · ` : ''}${overview.load.baseWeekly != null && overview.load.baseWeekly > 0 ? t('cockpit.overview.vs28', { value: formatNumber(overview.load.baseWeekly, locale, 0) }) : t('cockpit.overview.noBase')}`,
               ],
             ] as const

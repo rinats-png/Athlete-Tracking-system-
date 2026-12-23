@@ -110,7 +110,7 @@ function ComponentRow({ c, locale }: { c: ReadinessComponent; locale: ReturnType
   const scale = c.unit === '1–5'
   const value = (v: number | null) =>
     v == null ? '—' : formatNumber(v, locale, scale && Number.isInteger(v) ? 0 : c.digits) + (scale ? '/5' : '')
-  const unit = scale ? '' : c.unit
+  const unit = scale ? '' : c.unit === 'AU' ? t('units.au') : c.unit
   return (
     <li className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-[13px]" data-component={c.key} data-status={c.status}>
       <span>

@@ -153,7 +153,7 @@ export function ObservationScreen() {
           <label className="text-[13px]">
             <span className="label-tag">
               {t('observation.value')}
-              {definition ? ` (${definition.unit})` : ''}
+              {definition ? ` (${definition.unit === 'AU' ? t('units.au') : definition.unit})` : ''}
             </span>
             <input
               type="text"
@@ -279,7 +279,7 @@ export function ObservationScreen() {
                       <div>
                         <p className="text-[14px]">
                           <span className="readout">{formatNumber(entry.value, locale, 1)}</span>
-                          {def ? ` ${def.unit}` : ''}
+                          {def ? ` ${def.unit === 'AU' ? t('units.au') : def.unit}` : ''}
                         </p>
                         <p className="text-[11px] text-ink-muted">
                           {formatDate(entry.observedAt, locale)}

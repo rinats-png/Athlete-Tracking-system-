@@ -134,7 +134,8 @@
   },
   "units": {
     "percentile": "percentil",
-    "percentOfBest": "% av bästa"
+    "percentOfBest": "% av bästa",
+    "au": "AU"
   },
   "storage": {
     "reimportRuns": "Avvisade löppass: importera originalfilen igen under Analys → Löpning. De gamla posterna sparas.",

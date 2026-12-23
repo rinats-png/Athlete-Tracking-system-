@@ -134,7 +134,8 @@
   },
   "units": {
     "percentile": "percentile",
-    "percentOfBest": "% du record"
+    "percentOfBest": "% du record",
+    "au": "UA"
   },
   "storage": {
     "reimportRuns": "Courses rejetées : importez à nouveau le fichier d'origine sous Analyse → Courses. Les anciennes entrées sont conservées.",

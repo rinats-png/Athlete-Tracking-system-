@@ -134,7 +134,8 @@
   },
   "units": {
     "percentile": "persentil",
-    "percentOfBest": "% av beste"
+    "percentOfBest": "% av beste",
+    "au": "AU"
   },
   "storage": {
     "reimportRuns": "Avviste løp: importer den opprinnelige filen på nytt under Analyse → Løp. De gamle postene beholdes.",

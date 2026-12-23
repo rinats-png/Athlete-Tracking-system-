@@ -134,7 +134,8 @@
   },
   "units": {
     "percentile": "percentil",
-    "percentOfBest": "% af bedste"
+    "percentOfBest": "% af bedste",
+    "au": "AU"
   },
   "storage": {
     "reimportRuns": "Afviste løb: importér den oprindelige fil igen under Analyse → Løb. De gamle poster bevares.",
