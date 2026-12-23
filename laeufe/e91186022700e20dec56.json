@@ -1,0 +1,14 @@
+{
+ "schluessel": "e91186022700e20dec56",
+ "commit": "64d28f28",
+ "baum": "ee11faa38c6dc65f",
+ "projekt": "phone",
+ "tests": "tests/abgleich-felder.spec.ts tests/abnahme-personenwechsel.spec.ts tests/abnahme-tageseintraege.spec.ts tests/abnahme-p0-logik.spec.ts tests/persistence.spec.ts tests/consent.spec.ts tests/health.spec.ts tests/health-share.spec.ts tests/diary.spec.ts tests/teams.spec.ts tests/onboarding.spec.ts tests/navigation.spec.ts tests/widerruf.spec.ts tests/kiosk.spec.ts tests/group-test.spec.ts tests/testDay.spec.ts tests/gruppen-ui.spec.ts tests/trainerGruppe.spec.ts tests/fassungswechsel.spec.ts tests/storeSchema48.spec.ts tests/storeSchema49.spec.ts tests/langzeit-ui.spec.ts tests/push.spec.ts tests/pushExtended.spec.ts tests/hinweiseAblauf.spec.ts",
+ "umwelt": [
+  "VITE_TRAINING_PLAN"
+ ],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T18:02Z"
+}
