@@ -9,16 +9,23 @@ import type { ExerciseText, LibraryExercise, PlanWeek, ProgramIndex } from '@/do
  * Erzeugt mit `node scripts/buildLibrary.mjs` aus `content/library/`.
  */
 
+// Ein Fehlschlag bleibt nicht stehen: der nächste Aufruf lädt neu.
 let exercises: Promise<LibraryExercise[]> | null = null
 let index: Promise<ProgramIndex> | null = null
 
 export function loadExercises(): Promise<LibraryExercise[]> {
-  exercises ??= import('./exerciseRegistry.json').then((m) => m.default as unknown as LibraryExercise[])
+  exercises ??= import('./exerciseRegistry.json').then((m) => m.default as unknown as LibraryExercise[]).catch((e: unknown) => {
+    exercises = null
+    throw e
+  })
   return exercises
 }
 
 export function loadProgramIndex(): Promise<ProgramIndex> {
-  index ??= import('./programIndex.json').then((m) => m.default as unknown as ProgramIndex)
+  index ??= import('./programIndex.json').then((m) => m.default as unknown as ProgramIndex).catch((e: unknown) => {
+    index = null
+    throw e
+  })
   return index
 }
 

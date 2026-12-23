@@ -7,6 +7,11 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+## Stand 23.12., mittags — Nachladen nach einem Netzausfall (Zweig `cloud/b-nachladen`)
+
+- Behoben, wartet auf die Fremdprüfung: Kam ein nachgeladener Teil einmal nicht an, blieb er in Chrome 151, Firefox und WebKit bis zum Neuladen gesperrt, auch mit Netz: kein Abgleich, eine widerrufene Freigabe blieb beim Trainer stehen. Messung, Behebung und Liste aller Stellen: [nachladen.md](nachladen.md).
+- Offen: echtes iPhone; der Augenblick zwischen Holen und Laden in WebKit; Teile von Übersicht und «Heute» ohne eigenen Auffang.
+
 ## Stand 23.12., vormittags — Voller Gerätespeicher (Zweig `cloud/kandidat-abgleich`)
 
 - Behoben (M5, M6 der Fremdprüfung), wartet auf deren Nachprüfung: Konnte eine neuere Fassung bei vollem Speicher nur noch in die Zweitschrift schreiben, überschreibt ein Fenster der alten Fassung sie nicht mehr. Es ist gesperrt und bittet um Neuladen. Muss in der ersten Auslieferung stecken: Den Schaden richtet immer die alte Fassung an.

@@ -679,7 +679,10 @@ Moduls, steht dieser Teil in einer eigenen Datei (`motionLimits.ts`,
 `lib/pushDevice.ts`), und der Start bindet nur sie ein. Nachgeladen
 (`import()`) wird, was selten gebraucht wird; es liegt im Vorrat des Service
 Workers und muss auch dann folgenlos ausbleiben können, wenn es einmal nicht
-ankommt (`useShareRetraction`).
+ankommt (`useShareRetraction`). Der Bau holt jede Datei, bevor er sie lädt, sonst
+bliebe ein Fehlschlag bis zum Neuladen (`src/lib/bausteine.ts`). Arbeit, die
+niemand ein zweites Mal anstösst, läuft über `nachladen()` (`src/lib/nachladen.ts`).
+Was an welcher Stelle ausbleibt: [nachladen.md](nachladen.md).
 
 ## 21. Wann anhalten und fragen
 
