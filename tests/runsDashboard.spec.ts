@@ -215,9 +215,19 @@ test('der Tempo-Befund bleibt auch ab 10 Läufen ein Hinweis (schwellen.md: ohne
 })
 
 test('Anzeige: der Wochenvergleich heisst Schnitt, nicht Ziel', async ({ page }) => {
+  // Die Läufe der Datei enden am 6. September: nur in der Woche danach gibt es vier Vorwochen mit Läufen.
+  await page.clock.setFixedTime(new Date('2026-09-09T09:00:00Z'))
   await importCsv(page)
   const week = page.getByTestId('runs-week')
   await expect(week.getByText(/Schnitt der letzten vier Wochen: \d+/)).toBeVisible()
   await expect(week).toContainText('kein Ziel')
   await expect(week).not.toContainText(/Wochenziel|Kilometerziel/)
+})
+
+test('Anzeige: ohne Läufe in den letzten vier Wochen gibt es keinen Schnitt', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-23T09:00:00Z'))
+  await importCsv(page)
+  const week = page.getByTestId('runs-week')
+  await expect(week).toContainText('Noch kein Schnitt aus vier Wochen')
+  await expect(week.getByText(/Schnitt der letzten vier Wochen: \d+/)).toHaveCount(0)
 })
