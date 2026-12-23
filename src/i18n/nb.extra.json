@@ -7319,7 +7319,6 @@
       "basis": "Din siste måling mot din første sammenlignbare. Det gis bare en vurdering når endringen er større enn målefeilen. Ingen sammenligning med andre.",
       "chart": "Nettdiagram: utvikling per akse mot utgangsverdien. Verdiene står i listen nedenfor.",
       "legend": "Innerst: dårligere (−) · midten: innenfor målefeilen (=) eller blandet (±) · ytterst: bedre (+). Skravert: ikke målt. Prikket: ingen vurdering ennå.",
-      "signs": "+ bedre · − dårligere · = innenfor målefeilen · ± blandet · ? ingen vurdering ennå · — ikke målt",
       "single": "Én måling: {{value}}. Utvikling vises fra den andre sammenlignbare målingen.",
       "fromTo": "{{from}} → {{to}}",
       "state": {

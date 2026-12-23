@@ -98,6 +98,7 @@ test.describe('Profil ohne Fremdvergleich', () => {
     await expect(panel.getByTestId('bezug-test-plank_hold').first()).toContainText('Eine Messung')
     await expect(panel.locator('[data-kind="missing"]').first()).toBeAttached()
     await expect(panel).toContainText('nicht gemessen')
+    await expect(panel.getByTestId('bezug-zeitraum').first()).toContainText('2026')
     // Kein Fremdvergleich in dieser Ansicht.
     await expect(panel.getByTestId('bezug-entwicklung')).not.toContainText(/P\d\d|Perzentil/)
   })
@@ -157,9 +158,9 @@ test.describe('Profil ohne Fremdvergleich', () => {
     const view = page.getByTestId('gruppen-bezug')
     await view.getByRole('radio', { name: 'Entwicklung' }).click()
     await expect(view.getByTestId('bezug-basis')).toContainText('eigenen Ausgangswert')
-    await expect(view.locator('tfoot')).toContainText('/ 2')
+    await expect(view.getByTestId('gruppe-fuss')).toContainText('/ 2')
     await view.getByRole('radio', { name: 'Ziele' }).click()
-    await expect(view.locator('tbody')).toContainText('71 %')
+    await expect(view.getByTestId('gruppe-person').first()).toContainText('71 %')
   })
 
   for (const theme of ['light', 'dark']) {
@@ -226,5 +227,20 @@ test.describe('Profil ohne Fremdvergleich', () => {
     await open(page, '/performance')
     await page.getByRole('radio', { name: 'Ziele' }).click()
     await expect(page.getByTestId('bezug-ziel').getByTestId('bezug-ziel-schwankung')).toContainText('kleiner als deine Schwankung')
+  })
+
+  test('doppelte Schrift bei 320 px: nichts rollt quer', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 })
+    await seed(page, { coach: true })
+    for (const [path, testid] of [['/performance', 'bezugs-profil'], ['/trainer/heatmap', 'gruppen-bezug']]) {
+      await open(page, path)
+      await page.addStyleTag({ content: 'html { font-size: 200% !important }' })
+      for (const bezug of ['Entwicklung', 'Ziele']) {
+        await page.getByTestId(testid).getByRole('radio', { name: bezug }).click()
+        await expect(page.getByTestId('bezug-basis')).toBeVisible()
+        const box = await page.getByTestId(testid).evaluate((el) => el.scrollWidth - el.clientWidth)
+        expect(box, `${path} ${bezug}`).toBeLessThanOrEqual(0)
+      }
+    }
   })
 })

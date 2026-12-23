@@ -7319,7 +7319,6 @@
       "basis": "Deine jüngste Messung gegen deine erste vergleichbare. Ein Urteil gibt es nur, wenn die Veränderung grösser ist als der Messfehler. Kein Vergleich mit anderen.",
       "chart": "Netz: Entwicklung je Achse gegen den Ausgangswert. Die Werte stehen in der Liste darunter.",
       "legend": "Innen: schlechter (−) · Mitte: im Messfehler (=) oder uneinheitlich (±) · aussen: besser (+). Schraffiert: nicht gemessen. Gepunktet: noch keine Aussage.",
-      "signs": "+ besser · − schlechter · = im Messfehler · ± uneinheitlich · ? noch keine Aussage · — nicht gemessen",
       "single": "Eine Messung: {{value}}. Ab der zweiten gleichen Messung zeigt sich eine Entwicklung.",
       "fromTo": "{{from}} → {{to}}",
       "state": {

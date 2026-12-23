@@ -15,7 +15,7 @@ export function BezugsBericht() {
     <>
       <section className="report-section mt-7" data-testid="bericht-entwicklung">
         <h2 className="font-display text-[12px] font-semibold">{t('profilBezug.against.development')}</h2>
-        <EntwicklungsAnsicht results={results} disciplineId={profile.disciplineId} units={profile.unitSystem} />
+        <EntwicklungsAnsicht results={results} disciplineId={profile.disciplineId} units={profile.unitSystem} context={ratingContextOf(profile)} />
       </section>
       {Object.keys(profile.testGoals).length > 0 && (
         <section className="report-section mt-7" data-testid="bericht-ziele">

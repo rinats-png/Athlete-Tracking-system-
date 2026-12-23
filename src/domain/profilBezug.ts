@@ -1,8 +1,8 @@
 import { getTest } from '@/data/testCatalog'
 import { axisById } from '@/data/profileAxes'
-import { baselineComparisons } from '@/domain/analytics'
-import { changeReport, type ChangeJudgement, type ChangeReport } from '@/domain/change'
+import { changeReport, earlierComparable, type ChangeJudgement, type ChangeReport } from '@/domain/change'
 import { evaluateResult } from '@/domain/evaluation'
+import type { ComparisonOption } from '@/domain/performanceAssessment'
 import { dueTests, type DueTest, type ReminderSettings } from '@/domain/reminders'
 import type { RatingContext } from '@/domain/referenceSelection'
 import { goalProgress, type GoalProgress } from '@/domain/testGoal'
@@ -13,8 +13,8 @@ import type { StoredResult } from '@/lib/store/localStore'
  * Das Leistungsprofil ohne Fremdvergleich (Betreiberentscheidung 23.12., Abschnitt 2).
  *
  * Diese Datei RECHNET NICHTS SELBST: die Entwicklung gegen den Ausgangswert
- * kommt aus `baselineComparisons`, das Urteil gegen den Messfehler aus
- * `change.ts`, der Zielstand aus `goalProgress`, die Fälligkeit aus
+ * und das Urteil gegen den Messfehler
+ * kommen aus `evaluation.ts`, der Rückschritt aus `change.ts`, der Zielstand aus `goalProgress`, die Fälligkeit aus
  * `dueTests`. Sie ordnet das nur den Profilachsen zu.
  *
  * Drei Bezugsgrössen, nie gemischt:
@@ -42,30 +42,46 @@ export interface DevelopmentRow {
   axisIds: string[]
   /** `first`: erst eine vergleichbare Messung, also kein Ausgangswert zum Gegenüberstellen. */
   verdict: ChangeJudgement | 'first'
-  /** Erste vergleichbare Messung; bei `first` die einzige. */
+  /** Erste vergleichbare Messung; bei `first` die jüngste. */
   baseline: StoredResult
   current: StoredResult
-  comparison: ReturnType<typeof baselineComparisons>[number] | null
+  comparison: ComparisonOption | null
 }
 
 const measuredSlugs = (results: StoredResult[]) => [...new Set(results.filter((r) => r.score != null && getTest(r.testSlug)).map((r) => r.testSlug))]
 
-export function developmentRows(results: StoredResult[], disciplineId: string | null): DevelopmentRow[] {
-  const compared = new Map(baselineComparisons(results).map((c) => [c.testSlug, c]))
+const latestOf = (results: StoredResult[], testSlug: string) =>
+  results.filter((r) => r.testSlug === testSlug && r.score != null).sort((a, b) => a.performedAt.localeCompare(b.performedAt)).at(-1)!
+
+/** Urteil gegen den Ausgangswert aus der gemeinsamen Schnittstelle, damit es überall gleich lautet. */
+export function developmentRows(results: StoredResult[], disciplineId: string | null, context: RatingContext): DevelopmentRow[] {
   return measuredSlugs(results).map((testSlug) => {
-    const comparison = compared.get(testSlug) ?? null
-    const latest = results
-      .filter((r) => r.testSlug === testSlug && r.score != null)
-      .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
+    const latest = latestOf(results, testSlug)
+    const development = evaluateResult(results, latest, { context }).development
+    // Bei zwei Messungen ist die vorige zugleich der Ausgangswert.
+    const options = development.available ? development.assessment.comparisons : []
+    const comparison = options.find((c) => c.key === 'baseline' && c.available)
+      ?? options.find((c) => c.key === 'previous' && c.available) ?? null
+    const baseline = comparison ? earlierComparable(results, latest)[0] : latest
     return {
       testSlug,
       axisIds: axesOfTest(results, testSlug, disciplineId),
-      verdict: comparison ? comparison.judged.verdict : 'first',
-      baseline: comparison?.baseline ?? latest,
-      current: comparison?.current ?? latest,
+      verdict: comparison ? (comparison.verdict ?? 'unknown_error') : 'first',
+      baseline,
+      current: latest,
       comparison,
     }
   })
+}
+
+/** Vom frühesten Ausgangstag bis zur jüngsten Messung: jede Achse hat ihren eigenen Zeitraum. */
+export function periodOf(rows: DevelopmentRow[]): { from: string; to: string } | null {
+  const compared = rows.filter((r) => r.comparison)
+  if (compared.length === 0) return null
+  return {
+    from: compared.map((r) => r.baseline.performedAt).sort()[0],
+    to: compared.map((r) => r.current.performedAt).sort().at(-1)!,
+  }
 }
 
 export interface GoalRow {
@@ -80,7 +96,7 @@ export interface GoalRow {
 
 /** Die Sicherheit des Zielstands aus der gemeinsamen Schnittstelle (`evaluation.ts`); ohne Angaben zur Person bleibt sie offen. */
 function goalWithinNoise(results: StoredResult[], testSlug: string, goal: number, context: RatingContext | undefined): boolean {
-  const latest = results.filter((r) => r.testSlug === testSlug && r.score != null).sort((a, b) => a.performedAt.localeCompare(b.performedAt)).at(-1)
+  const latest = latestOf(results, testSlug) as StoredResult | undefined
   if (!latest || !context) return false
   const evaluation = evaluateResult(results, latest, { context, goal }).goal
   return evaluation.available && evaluation.certainty === 'within_noise'

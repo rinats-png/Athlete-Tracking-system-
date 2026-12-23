@@ -1,10 +1,10 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { ScrollRegion } from '@/components/ui/ScrollRegion'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { axisLabel } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
+import { ratingContextOf } from '@/domain/referenceSelection'
 import { groupHeatmap, type HeatmapGroup } from '@/domain/groupHeatmap'
 import { axisDevelopment, axisGoal, countReached, countWorse, developmentRows, goalRows, type AxisDevelopment } from '@/domain/profilBezug'
 import { useLocale } from '@/features/shared/useLocale'
@@ -59,7 +59,7 @@ function GroupTable({ group, athletes, basis }: { group: HeatmapGroup; athletes:
   const rows = group.athletes.map((member) => {
     const athlete = athletes.find((a) => a.id === member.id)!
     const results = athlete.results.filter((r) => r.score != null)
-    const development = basis === 'development' ? developmentRows(results, group.disciplineId) : []
+    const development = basis === 'development' ? developmentRows(results, group.disciplineId, ratingContextOf(athlete.profile)) : []
     const goals = basis === 'goal' ? goalRows(results, athlete.profile.testGoals, group.disciplineId) : []
     return {
       ...member,
@@ -73,57 +73,42 @@ function GroupTable({ group, athletes, basis }: { group: HeatmapGroup; athletes:
   return (
     <Panel className="mb-4">
       <PanelHeader title={title} subtitle={t('coachDash.heatmap.athletes', { count: group.athletes.length })} />
-      {/* relative: hält die unsichtbaren Vorlesetexte im Rollbereich, sonst wird die Seite breiter. */}
-      <ScrollRegion label={title} className="relative">
-        <table className="w-full min-w-[560px] text-[13px]">
-          <thead>
-            <tr className="border-b border-line text-left text-ink-secondary">
-              <th scope="col" className="px-3 py-2 font-medium">{t('coachDash.name')}</th>
-              {group.columns.map((column) => (
-                <th key={column.axisId} scope="col" className="px-2 py-2 text-center font-medium">{axisLabel(column.axisId, t, locale)}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.id} className="border-b border-line last:border-b-0">
-                <th scope="row" className="px-3 py-2 text-left font-normal">{row.name || t('coach.unnamed')}</th>
-                {row.cells.map((cell, i) => (
-                  <td key={group.columns[i].axisId} className="readout px-2 py-1.5 text-center tabular-nums">
+      {/* Listen statt Tabelle: nichts rollt quer, auch bei 320 px und doppelter Schrift. */}
+      <ul>
+        {rows.map((row) => (
+          <li key={row.id} className="border-t border-line px-4 py-2" data-testid="gruppe-person">
+            <p className="text-[14px] font-medium [overflow-wrap:anywhere]">{row.name || t('coach.unnamed')}</p>
+            <dl className="mt-1 text-[13px]">
+              {row.cells.map((cell, i) => (
+                <div key={group.columns[i].axisId} className="flex flex-wrap justify-between gap-x-3">
+                  <dt className="min-w-0 text-ink-secondary [overflow-wrap:anywhere]">{axisLabel(group.columns[i].axisId, t, locale)}</dt>
+                  <dd className="readout tabular-nums">
                     {cell.state ? (
-                      <>
-                        <span aria-hidden>{SIGN[cell.state]}</span>
-                        <span className="sr-only">{t(`profilBezug.development.state.${cell.state}`)}</span>
-                      </>
-                    ) : cell.percent != null ? `${cell.percent} %` : (
-                      <>
-                        <span aria-hidden>—</span>
-                        <span className="sr-only">{t('profilBezug.goal.noValue')}</span>
-                      </>
-                    )}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-          <tfoot>
-            <tr className="border-t border-line-strong text-ink-secondary">
-              <th scope="row" className="px-3 py-2 text-left font-medium">{t(`profilBezug.group.foot_${basis}`)}</th>
-              {group.columns.map((column, i) => {
-                const count = basis === 'development'
-                  ? countWorse(rows.map((r) => r.cells[i].state!))
-                  : countReached(rows.map((r) => r.cells[i].percent))
-                return (
-                  <td key={column.axisId} className="readout px-2 py-2 text-center text-[12px] tabular-nums">
-                    {count.judged === 0 ? '—' : `${count.hit} / ${count.judged}`}
-                  </td>
-                )
-              })}
-            </tr>
-          </tfoot>
-        </table>
-      </ScrollRegion>
-      {basis === 'development' && <p className="border-t border-line px-4 py-2 text-[12px] text-ink-secondary">{t('profilBezug.development.signs')}</p>}
+                      <><span aria-hidden>{SIGN[cell.state]} </span>{t(`profilBezug.development.state.${cell.state}`)}</>
+                    ) : cell.percent != null ? t('profilBezug.goal.percent', { percent: cell.percent }) : t('profilBezug.goal.noValue')}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
+      <div className="border-t border-line-strong px-4 py-2 text-[13px] text-ink-secondary" data-testid="gruppe-fuss">
+        <p className="font-medium">{t(`profilBezug.group.foot_${basis}`)}</p>
+        <dl>
+          {group.columns.map((column, i) => {
+            const count = basis === 'development'
+              ? countWorse(rows.map((r) => r.cells[i].state!))
+              : countReached(rows.map((r) => r.cells[i].percent))
+            return (
+              <div key={column.axisId} className="flex flex-wrap justify-between gap-x-3">
+                <dt className="min-w-0 [overflow-wrap:anywhere]">{axisLabel(column.axisId, t, locale)}</dt>
+                <dd className="readout tabular-nums">{count.judged === 0 ? '—' : `${count.hit} / ${count.judged}`}</dd>
+              </div>
+            )
+          })}
+        </dl>
+      </div>
     </Panel>
   )
 }

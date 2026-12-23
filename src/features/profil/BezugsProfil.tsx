@@ -45,7 +45,7 @@ export function BezugsProfil({ className }: { className?: string }) {
         />
       </div>
       {bezug === 'development' ? (
-        <EntwicklungsAnsicht results={results} disciplineId={profile.disciplineId} units={profile.unitSystem} />
+        <EntwicklungsAnsicht results={results} disciplineId={profile.disciplineId} units={profile.unitSystem} context={ratingContextOf(profile)} />
       ) : bezug === 'goal' ? (
         <ZielAnsicht results={results} goals={profile.testGoals} disciplineId={profile.disciplineId} context={ratingContextOf(profile)} />
       ) : (

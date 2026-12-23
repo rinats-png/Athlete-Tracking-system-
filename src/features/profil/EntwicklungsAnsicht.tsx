@@ -2,7 +2,8 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { axisLabel } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
-import { axisDevelopment, developmentRows, type AxisDevelopment, type DevelopmentRow } from '@/domain/profilBezug'
+import { axisDevelopment, developmentRows, periodOf, type AxisDevelopment, type DevelopmentRow } from '@/domain/profilBezug'
+import type { RatingContext } from '@/domain/referenceSelection'
 import { useLocale } from '@/features/shared/useLocale'
 import { pick } from '@/i18n/pick'
 import { formatDate, type UnitSystem } from '@/lib/format'
@@ -16,10 +17,10 @@ const LEVEL: Record<AxisDevelopment, number | null> = { worse: 1 / 3, within_noi
 const MARK: Record<AxisDevelopment, string | undefined> = { worse: '−', within_noise: '=', mixed: '±', better: '+', open: undefined, missing: undefined }
 
 /** Das Profil gegen den eigenen Ausgangswert. */
-export function EntwicklungsAnsicht({ results, disciplineId, units }: { results: StoredResult[]; disciplineId: string | null; units: UnitSystem }) {
+export function EntwicklungsAnsicht({ results, disciplineId, units, context }: { results: StoredResult[]; disciplineId: string | null; units: UnitSystem; context: RatingContext }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const rows = developmentRows(results, disciplineId)
+  const rows = developmentRows(results, disciplineId, context)
   const axes = axisIdsFor(disciplineId).map((axisId) => ({ axisId, ...axisDevelopment(rows, axisId) }))
   const rest = rows.filter((r) => r.axisIds.length === 0)
   const spokes: Spoke[] = axes.map((a) => ({
@@ -41,6 +42,7 @@ export function EntwicklungsAnsicht({ results, disciplineId, units }: { results:
               <span className="min-w-0 font-medium [overflow-wrap:anywhere]">{i + 1}. {axisLabel(a.axisId, t, locale)}</span>
               <span className="text-ink-secondary">{t(`profilBezug.development.state.${a.state}`)}</span>
             </p>
+            <Period rows={a.rows} />
             {a.rows.map((row) => <DevelopmentLine key={row.testSlug} row={row} units={units} />)}
           </li>
         ))}
@@ -55,12 +57,18 @@ export function EntwicklungsAnsicht({ results, disciplineId, units }: { results:
   )
 }
 
+function Period({ rows }: { rows: DevelopmentRow[] }) {
+  const locale = useLocale()
+  const period = periodOf(rows)
+  return period && <p className="text-[12px] text-ink-secondary" data-testid="bezug-zeitraum">{formatDate(period.from, locale)} – {formatDate(period.to, locale)}</p>
+}
+
 function DevelopmentLine({ row, units }: { row: DevelopmentRow; units: UnitSystem }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const name = pick(getTest(row.testSlug)?.name, locale) ?? row.testSlug
   const value = (r: StoredResult) => `${formatResultValue(r, locale, units)} (${formatDate(r.performedAt, locale)})`
-  const judged = row.comparison?.judged
+  const judged = row.comparison
   return (
     <div className="mt-1 text-[12px] leading-relaxed text-ink-secondary" data-testid={`bezug-test-${row.testSlug}`}>
       <Link to={`/verlauf/test/${row.testSlug}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">{name}</Link>
@@ -71,9 +79,9 @@ function DevelopmentLine({ row, units }: { row: DevelopmentRow; units: UnitSyste
           <p>{t('profilBezug.development.fromTo', { from: value(row.baseline), to: value(row.current) })}</p>
           <p>
             {formatChange(row.testSlug, judged, locale)} ·{' '}
-            {judged.verdict === 'unknown_error'
+            {row.verdict === 'unknown_error'
               ? t('analysis.noVerdict')
-              : t(judged.verdict === 'within_noise' ? 'analysis.withinNoise' : 'analysis.beyondNoise', { limit: formatLimit(row.testSlug, judged, locale) })}
+              : t(row.verdict === 'within_noise' ? 'analysis.withinNoise' : 'analysis.beyondNoise', { limit: formatLimit(row.testSlug, judged, locale) })}
           </p>
         </>
       )}

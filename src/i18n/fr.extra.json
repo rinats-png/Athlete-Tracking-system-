@@ -7319,7 +7319,6 @@
       "basis": "Votre dernière mesure comparée à votre première mesure comparable. Un avis n’est donné que si l’écart dépasse l’erreur de mesure. Aucune comparaison avec d’autres.",
       "chart": "Toile : évolution par axe par rapport à la valeur de départ. Les valeurs figurent dans la liste ci-dessous.",
       "legend": "Intérieur : moins bon (−) · milieu : dans l’erreur (=) ou mitigé (±) · extérieur : meilleur (+). Hachuré : non mesuré. Pointillé : pas encore d’avis.",
-      "signs": "+ meilleur · − moins bon · = dans l’erreur · ± mitigé · ? pas encore d’avis · — non mesuré",
       "single": "Une mesure : {{value}}. L’évolution apparaît dès la deuxième mesure comparable.",
       "fromTo": "{{from}} → {{to}}",
       "state": {

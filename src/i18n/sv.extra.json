@@ -7319,7 +7319,6 @@
       "basis": "Din senaste mätning mot din första jämförbara. Ett omdöme ges bara när förändringen är större än mätfelet. Ingen jämförelse med andra.",
       "chart": "Nätdiagram: utveckling per axel mot utgångsvärdet. Värdena står i listan nedanför.",
       "legend": "Inre: sämre (−) · mitten: inom mätfelet (=) eller blandat (±) · yttre: bättre (+). Streckat fält: inte mätt. Prickat: inget omdöme ännu.",
-      "signs": "+ bättre · − sämre · = inom mätfelet · ± blandat · ? inget omdöme ännu · — inte mätt",
       "single": "En mätning: {{value}}. Utveckling syns från och med den andra jämförbara mätningen.",
       "fromTo": "{{from}} → {{to}}",
       "state": {

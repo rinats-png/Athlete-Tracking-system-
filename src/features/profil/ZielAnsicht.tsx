@@ -76,7 +76,7 @@ export function GoalLine({ row }: { row: GoalRow }) {
       ) : (
         <p>
           {t('profilBezug.goal.line', { current: num(p.current), goal: num(p.goal), start: num(p.start) })}{' · '}
-          {p.reached ? t('goal.reached') : t('goal.remaining', { amount: formatNumber(p.remaining, locale, Number.isInteger(p.remaining) ? 0 : 2), unit: test?.primaryUnit ?? '' })}
+          {p.metAtStart && p.reached ? t('outlook.goal.metAtStart') : p.reached ? t('goal.reached') : t('goal.remaining', { amount: formatNumber(p.remaining, locale, Number.isInteger(p.remaining) ? 0 : 2), unit: test?.primaryUnit ?? '' })}
           {!p.reached && p.percent != null && ` · ${t('profilBezug.goal.percent', { percent: p.percent })}`}
         </p>
       )}

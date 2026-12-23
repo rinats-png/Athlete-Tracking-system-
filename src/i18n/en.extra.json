@@ -7319,7 +7319,6 @@
       "basis": "Your latest measurement against your first comparable one. A verdict is given only when the change is larger than the measurement error. No comparison with others.",
       "chart": "Web chart: progress per axis against the starting value. Values are listed below.",
       "legend": "Inner: worse (−) · middle: within error (=) or mixed (±) · outer: better (+). Hatched: not measured. Dotted: no verdict yet.",
-      "signs": "+ better · − worse · = within error · ± mixed · ? no verdict yet · — not measured",
       "single": "One measurement: {{value}}. Progress shows from the second comparable measurement.",
       "fromTo": "{{from}} → {{to}}",
       "state": {

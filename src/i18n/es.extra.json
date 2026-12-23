@@ -7319,7 +7319,6 @@
       "basis": "Tu última medición frente a la primera comparable. Solo hay veredicto si el cambio supera el error de medición. Sin comparación con otras personas.",
       "chart": "Gráfico de red: evolución por eje frente al valor de partida. Los valores figuran en la lista de abajo.",
       "legend": "Dentro: peor (−) · en medio: dentro del error (=) o dispar (±) · fuera: mejor (+). Rayado: sin medir. Punteado: aún sin veredicto.",
-      "signs": "+ mejor · − peor · = dentro del error · ± dispar · ? aún sin veredicto · — sin medir",
       "single": "Una medición: {{value}}. La evolución aparece a partir de la segunda medición comparable.",
       "fromTo": "{{from}} → {{to}}",
       "state": {
