@@ -78,15 +78,20 @@ test.describe('Beschwerden auf dem Gerät gehören einem Konto und einem Athlete
     await expect.poll(async () => (await athlete(page)).trainingBlocks[0].completions.map((c: Any) => c.pain)).toEqual([true])
   })
 
-  test('Von Konto A begonnen, unter Konto B automatisch gesichert: die Meldung bleibt bei A', async ({ page }) => {
+  // Seit dem Abgleich je Konto: B sieht die Einheit gar nicht, gesichert wird sie erst wieder bei A.
+  test('Von Konto A begonnen: unter Konto B weder gesichert noch sichtbar, bei A mit der Meldung da', async ({ page }) => {
     await seed(page, [block(false)], { ...stale(), user: '00000000-0000-4000-8000-000000000001' })
     await signIn(page, OTHER)
-    await expect.poll(() => read(page, REPORTS).then((r: Any) => r?.length ?? 0)).toBe(1)
+    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
+    await page.waitForTimeout(1_500)
+    expect(await read(page, REPORTS)).toBeNull()
+    expect((await athlete(page)).workouts).toEqual([])
     await expect(page.getByTestId('report-ask')).toHaveCount(0)
     await expect(page.getByTestId('forgotten-notice')).toHaveCount(0)
     await blocked(page, false)
     await signIn(page)
     await expect(page.getByTestId('report-ask')).toBeVisible()
+    expect((await read(page, `${REPORTS}:${'00000000-0000-4000-8000-000000000001'}`)) ?? (await read(page, REPORTS))).toHaveLength(1)
   })
 
   test('Begonnen wird mit Konto: die laufende Einheit merkt sich, wer sie startete', async ({ page }) => {

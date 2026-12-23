@@ -30,9 +30,32 @@ export function handOverActiveWorkout(owner: string, user: string | null): void 
   window.dispatchEvent(new Event(EVENT))
 }
 
+/**
+ * Der Zettel dieses Kontos. Ein Bestand ohne Besitzer (noch leer) hat nur einen
+ * Platz für alle: was dort ein anderes Konto begann, wartet auf dieses
+ * (`KEY:<Konto>`), statt hier weiterzulaufen oder gesichert zu werden.
+ */
+function ownRaw(): string | null {
+  const key = keyHere(KEY)
+  const me = accountHere()
+  const raw = localStorage.getItem(key)
+  if (!me) return raw
+  const user = raw ? parseActiveWorkout(JSON.parse(raw))?.user : undefined
+  if (user && user !== me) {
+    localStorage.setItem(`${KEY}:${user}`, raw!)
+    localStorage.removeItem(key)
+  } else if (raw) return raw
+  const waiting = key === KEY ? localStorage.getItem(`${KEY}:${me}`) : null
+  if (waiting) {
+    localStorage.setItem(KEY, waiting)
+    localStorage.removeItem(`${KEY}:${me}`)
+  }
+  return waiting
+}
+
 export function readActiveWorkout(): ActiveWorkout | null {
   try {
-    const raw = localStorage.getItem(keyHere(KEY))
+    const raw = ownRaw()
     return raw ? parseActiveWorkout(JSON.parse(raw)) : null
   } catch {
     return null
