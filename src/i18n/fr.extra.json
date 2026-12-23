@@ -570,7 +570,7 @@
       "pattern": "Motif du groupe",
       "patternBody": "{{open}} sur {{covered}} se situent sous l'exigence sur « {{axis}} ».",
       "noPattern": "Aucun motif : aucun axe où au moins {{min}} athlètes et la moitié des classés se situent sous l'exigence.",
-      "noReference": "sans référence",
+      "noReference": "sans évaluation",
       "general": "Sans discipline",
       "athletes_one": "{{count}} athlète",
       "athletes_other": "{{count}} athlètes",
@@ -3088,7 +3088,7 @@
       "personal": "{{percent}} % de ton record personnel"
     },
     "status": {
-      "noReference": "pas de référence",
+      "noReference": "sans évaluation",
       "unmeasured": "pas de données"
     },
     "cards": {
@@ -7043,7 +7043,7 @@
     "otherBasisTests": "Non inclus dans la valeur de l'axe, car situés par rapport à un autre groupe – tests : {{count}}.",
     "noneRated": "Aucun axe n’a encore de référence : pas de diagramme radar.",
     "noneRatedPersonal": "Aucun axe n’a encore été mesuré deux fois : pas de diagramme radar.",
-    "measuredUnrated": "Mesurés, mais sans référence : {{count}}",
+    "measuredUnrated": "Mesurés, mais sans évaluation : {{count}}",
     "measuredOnce": "Mesurés une seule fois : {{count}}"
   },
   "flags": {

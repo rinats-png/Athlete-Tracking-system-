@@ -152,7 +152,7 @@
     }
   },
   "tests": {
-    "fromLast": "Vorbelegt aus der letzten Messung.",
+    "fromLast": "Aus der letzten Messung übernommen, bitte prüfen.",
     "title": "Testkatalog",
     "intro": "Standardisierte Tests mit hinterlegtem Protokoll. Nach der Durchführung werden 1RM, VO2max, Relativkraft und Pace automatisch berechnet.",
     "filter": "Kategorie",
@@ -805,7 +805,7 @@
     "profileTitle": "Performance-Profil",
     "profileHint": "0–100 je Achse, aus dem Perzentil gegenüber der passenden Referenz. Der Messwert selbst bleibt überall sichtbar.",
     "axisNoRating": "Keine zuverlässige Bewertung möglich",
-    "axisNoRatingShort": "keine Referenz",
+    "axisNoRatingShort": "ohne Einstufung",
     "axisUnmeasured": "noch nicht gemessen",
     "strengths": "Deine Stärken",
     "unrated": "Gemessene Achsen ohne Einstufung: {{count}}. Die vorhandenen Vergleichswerte reichen dafür nicht aus; den Grund nennt das jeweilige Ergebnis.",

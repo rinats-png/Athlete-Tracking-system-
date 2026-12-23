@@ -152,7 +152,7 @@
     }
   },
   "tests": {
-    "fromLast": "Prérempli à partir de la dernière mesure.",
+    "fromLast": "Repris de la dernière mesure, à vérifier.",
     "title": "Catalogue de tests",
     "intro": "Des tests standardisés avec le protocole intégré. Après chaque passage, 1RM, VO2max, force relative et allure sont calculés automatiquement.",
     "filter": "Catégorie",
@@ -805,7 +805,7 @@
     "profileTitle": "Profil de performance",
     "profileHint": "0–100 par axe, d'après le percentile par rapport à la référence correspondante. La valeur mesurée elle-même reste visible partout.",
     "axisNoRating": "Aucun classement fiable possible",
-    "axisNoRatingShort": "sans référence",
+    "axisNoRatingShort": "sans évaluation",
     "axisUnmeasured": "pas encore mesuré",
     "strengths": "Tes points forts",
     "unrated": "Axes mesurés sans niveau : {{count}}. Les valeurs de comparaison disponibles ne suffisent pas ; chaque résultat en indique la raison.",

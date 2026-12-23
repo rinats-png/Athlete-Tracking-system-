@@ -152,7 +152,7 @@
     }
   },
   "tests": {
-    "fromLast": "Rellenado a partir de la última medición.",
+    "fromLast": "Tomado de la última medición, compruébalo.",
     "title": "Catálogo de tests",
     "intro": "Tests estandarizados con el protocolo integrado. Tras cada ejecución se calculan automáticamente 1RM, VO2max, fuerza relativa y ritmo.",
     "filter": "Categoría",
@@ -805,7 +805,7 @@
     "profileTitle": "Perfil de rendimiento",
     "profileHint": "0–100 por eje, a partir del percentil frente a la referencia correspondiente. El valor medido sigue visible en todas partes.",
     "axisNoRating": "No es posible una valoración fiable",
-    "axisNoRatingShort": "sin referencia",
+    "axisNoRatingShort": "sin valoración",
     "axisUnmeasured": "aún sin medir",
     "strengths": "Tus puntos fuertes",
     "unrated": "Ejes medidos sin nivel: {{count}}. Los valores de comparación disponibles no bastan; cada resultado indica el motivo.",

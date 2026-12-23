@@ -570,7 +570,7 @@
       "pattern": "Pattern of the group",
       "patternBody": "{{open}} of {{covered}} sit below the requirement on “{{axis}}”.",
       "noPattern": "No pattern: no axis where at least {{min}} athletes and half of those rated sit below the requirement.",
-      "noReference": "no reference",
+      "noReference": "not rated",
       "general": "No discipline",
       "athletes_one": "{{count}} athlete",
       "athletes_other": "{{count}} athletes",
@@ -3088,7 +3088,7 @@
       "personal": "{{percent}} % of your personal best"
     },
     "status": {
-      "noReference": "no reference",
+      "noReference": "not rated",
       "unmeasured": "no data"
     },
     "cards": {
@@ -7043,7 +7043,7 @@
     "otherBasisTests": "Not included in the axis value because rated against another group – tests: {{count}}.",
     "noneRated": "No axis has a reference yet, so there is no radar chart.",
     "noneRatedPersonal": "No axis has been measured twice yet, so there is no radar chart.",
-    "measuredUnrated": "Measured but without a reference: {{count}}",
+    "measuredUnrated": "Measured but not rated: {{count}}",
     "measuredOnce": "Measured only once so far: {{count}}"
   },
   "flags": {

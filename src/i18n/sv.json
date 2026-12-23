@@ -152,7 +152,7 @@
     }
   },
   "tests": {
-    "fromLast": "Ifyllt från den senaste mätningen.",
+    "fromLast": "Hämtat från den senaste mätningen, kontrollera gärna.",
     "title": "Testkatalog",
     "intro": "Standardiserade tester med inbyggt protokoll. Efter varje genomförande beräknas 1RM, VO2max, relativ styrka och tempo automatiskt.",
     "filter": "Kategori",
@@ -805,7 +805,7 @@
     "profileTitle": "Prestationsprofil",
     "profileHint": "0–100 per axel, från percentilen mot matchande referens. Det uppmätta värdet förblir synligt överallt.",
     "axisNoRating": "Ingen tillförlitlig klassning möjlig",
-    "axisNoRatingShort": "ingen referens",
+    "axisNoRatingShort": "utan bedömning",
     "axisUnmeasured": "inte mätt ännu",
     "strengths": "Dina styrkor",
     "unrated": "Mätta axlar utan nivå: {{count}}. De tillgängliga jämförelsevärdena räcker inte till; varje resultat anger skälet.",

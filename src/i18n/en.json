@@ -152,7 +152,7 @@
     }
   },
   "tests": {
-    "fromLast": "Filled in from the last measurement.",
+    "fromLast": "Taken from the last measurement, please check.",
     "title": "Test catalog",
     "intro": "Standardised tests with the protocol built in. After each run, 1RM, VO2max, relative strength and pace are computed automatically.",
     "filter": "Category",
@@ -805,7 +805,7 @@
     "profileTitle": "Performance profile",
     "profileHint": "0–100 per axis, from the percentile against the matching reference. The measured value itself stays visible everywhere.",
     "axisNoRating": "No reliable rating possible",
-    "axisNoRatingShort": "no reference",
+    "axisNoRatingShort": "not rated",
     "axisUnmeasured": "not measured yet",
     "strengths": "Your strengths",
     "unrated": "Measured axes without a level: {{count}}. The available comparison values are not sufficient for one; each result states the reason.",

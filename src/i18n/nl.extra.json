@@ -570,7 +570,7 @@
       "pattern": "Patroon van de groep",
       "patternBody": "{{open}} van {{covered}} zitten op “{{axis}}” onder de eis.",
       "noPattern": "Geen patroon: geen as waarop minstens {{min}} atleten en de helft van de geclassificeerden onder de eis zitten.",
-      "noReference": "geen referentie",
+      "noReference": "zonder beoordeling",
       "general": "Geen discipline",
       "athletes_one": "{{count}} atleet",
       "athletes_other": "{{count}} atleten",
@@ -3088,7 +3088,7 @@
       "personal": "{{percent}} % van je persoonlijk record"
     },
     "status": {
-      "noReference": "geen referentie",
+      "noReference": "zonder beoordeling",
       "unmeasured": "geen gegevens"
     },
     "cards": {
@@ -7043,7 +7043,7 @@
     "otherBasisTests": "Niet in de aswaarde, omdat ze tegenover een andere groep staan – tests: {{count}}.",
     "noneRated": "Nog geen enkele as heeft een referentie, daarom is er geen radardiagram.",
     "noneRatedPersonal": "Nog geen enkele as is twee keer gemeten, daarom is er geen radardiagram.",
-    "measuredUnrated": "Gemeten, maar zonder referentie: {{count}}",
+    "measuredUnrated": "Gemeten, maar zonder beoordeling: {{count}}",
     "measuredOnce": "Pas één keer gemeten: {{count}}"
   },
   "flags": {

@@ -570,7 +570,7 @@
       "pattern": "Muster der Gruppe",
       "patternBody": "{{open}} von {{covered}} liegen auf «{{axis}}» unter der Anforderung.",
       "noPattern": "Kein Muster: keine Achse, auf der mindestens {{min}} Athleten und die Hälfte der Eingeordneten unter der Anforderung liegen.",
-      "noReference": "ohne Referenz",
+      "noReference": "ohne Einstufung",
       "general": "Ohne Disziplin",
       "athletes_one": "{{count}} Athlet",
       "athletes_other": "{{count}} Athleten",
@@ -3088,7 +3088,7 @@
       "personal": "{{percent}} % deiner Bestleistung"
     },
     "status": {
-      "noReference": "keine Referenz",
+      "noReference": "ohne Einstufung",
       "unmeasured": "keine Daten"
     },
     "cards": {
@@ -7043,7 +7043,7 @@
     "otherBasisTests": "Nicht im Achsenwert, weil gegen eine andere Gruppe eingeordnet – Tests: {{count}}.",
     "noneRated": "Noch hat keine Achse eine Referenz – darum gibt es kein Netzdiagramm.",
     "noneRatedPersonal": "Noch ist keine Achse zweimal gemessen – darum gibt es kein Netzdiagramm.",
-    "measuredUnrated": "Gemessen, aber ohne Referenz: {{count}}",
+    "measuredUnrated": "Gemessen, aber ohne Einstufung: {{count}}",
     "measuredOnce": "Gemessen, aber erst einmal: {{count}}"
   },
   "flags": {

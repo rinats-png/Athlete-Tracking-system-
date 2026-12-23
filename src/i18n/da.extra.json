@@ -570,7 +570,7 @@
       "pattern": "Gruppens mønster",
       "patternBody": "{{open}} af {{covered}} ligger under kravet på “{{axis}}”.",
       "noPattern": "Intet mønster: ingen akse, hvor mindst {{min}} atleter og halvdelen af de indplacerede ligger under kravet.",
-      "noReference": "ingen reference",
+      "noReference": "uden vurdering",
       "general": "Ingen disciplin",
       "athletes_one": "{{count}} atlet",
       "athletes_other": "{{count}} atleter",
@@ -3088,7 +3088,7 @@
       "personal": "{{percent}} % af din personlige rekord"
     },
     "status": {
-      "noReference": "ingen reference",
+      "noReference": "uden vurdering",
       "unmeasured": "ingen data"
     },
     "cards": {
@@ -7043,7 +7043,7 @@
     "otherBasisTests": "Indgår ikke i akseværdien, fordi de er vurderet mod en anden gruppe – tests: {{count}}.",
     "noneRated": "Ingen akse har endnu en reference, derfor er der intet radardiagram.",
     "noneRatedPersonal": "Ingen akse er endnu målt to gange, derfor er der intet radardiagram.",
-    "measuredUnrated": "Målt, men uden reference: {{count}}",
+    "measuredUnrated": "Målt, men uden vurdering: {{count}}",
     "measuredOnce": "Kun målt én gang: {{count}}"
   },
   "flags": {

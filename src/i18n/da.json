@@ -152,7 +152,7 @@
     }
   },
   "tests": {
-    "fromLast": "Udfyldt fra den seneste måling.",
+    "fromLast": "Overført fra den seneste måling, tjek venligst.",
     "title": "Testkatalog",
     "intro": "Standardiserede tests med indbygget protokol. Efter hver gennemførelse beregnes 1RM, VO2max, relativ styrke og pace automatisk.",
     "filter": "Kategori",
@@ -805,7 +805,7 @@
     "profileTitle": "Præstationsprofil",
     "profileHint": "0–100 pr. akse, fra percentilen mod den passende reference. Selve måleværdien forbliver synlig overalt.",
     "axisNoRating": "Ingen pålidelig indplacering mulig",
-    "axisNoRatingShort": "ingen reference",
+    "axisNoRatingShort": "uden vurdering",
     "axisUnmeasured": "ikke målt endnu",
     "strengths": "Dine styrker",
     "unrated": "Målte akser uden niveau: {{count}}. De tilgængelige sammenligningsværdier er ikke tilstrækkelige; hvert resultat angiver årsagen.",

@@ -570,7 +570,7 @@
       "pattern": "Patrón del grupo",
       "patternBody": "{{open}} de {{covered}} están por debajo de la exigencia en «{{axis}}».",
       "noPattern": "Sin patrón: ningún eje en el que al menos {{min}} atletas y la mitad de los valorados estén por debajo de la exigencia.",
-      "noReference": "sin referencia",
+      "noReference": "sin valoración",
       "general": "Sin disciplina",
       "athletes_one": "{{count}} atleta",
       "athletes_other": "{{count}} atletas",
@@ -3088,7 +3088,7 @@
       "personal": "{{percent}} % de tu mejor marca"
     },
     "status": {
-      "noReference": "sin referencia",
+      "noReference": "sin valoración",
       "unmeasured": "sin datos"
     },
     "cards": {
@@ -7043,7 +7043,7 @@
     "otherBasisTests": "No incluidos en el valor del eje por referirse a otro grupo – pruebas: {{count}}.",
     "noneRated": "Todavía ningún eje tiene referencia, por eso no hay diagrama radial.",
     "noneRatedPersonal": "Todavía ningún eje se ha medido dos veces, por eso no hay diagrama radial.",
-    "measuredUnrated": "Medidos, pero sin referencia: {{count}}",
+    "measuredUnrated": "Medidos, pero sin valoración: {{count}}",
     "measuredOnce": "Medidos solo una vez: {{count}}"
   },
   "flags": {

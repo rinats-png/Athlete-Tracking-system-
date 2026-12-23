@@ -570,7 +570,7 @@
       "pattern": "Gruppens mönster",
       "patternBody": "{{open}} av {{covered}} ligger under kravet på ”{{axis}}”.",
       "noPattern": "Inget mönster: ingen axel där minst {{min}} atleter och hälften av de klassade ligger under kravet.",
-      "noReference": "ingen referens",
+      "noReference": "utan bedömning",
       "general": "Ingen disciplin",
       "athletes_one": "{{count}} atlet",
       "athletes_other": "{{count}} atleter",
@@ -3088,7 +3088,7 @@
       "personal": "{{percent}} % av ditt personbästa"
     },
     "status": {
-      "noReference": "ingen referens",
+      "noReference": "utan bedömning",
       "unmeasured": "inga data"
     },
     "cards": {
@@ -7043,7 +7043,7 @@
     "otherBasisTests": "Ingår inte i axelvärdet eftersom de jämförs med en annan grupp – tester: {{count}}.",
     "noneRated": "Ingen axel har någon referens ännu, därför visas inget radardiagram.",
     "noneRatedPersonal": "Ingen axel har mätts två gånger ännu, därför visas inget radardiagram.",
-    "measuredUnrated": "Mätta men utan referens: {{count}}",
+    "measuredUnrated": "Mätta men utan bedömning: {{count}}",
     "measuredOnce": "Mätta bara en gång: {{count}}"
   },
   "flags": {

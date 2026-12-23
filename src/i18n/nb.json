@@ -152,7 +152,7 @@
     }
   },
   "tests": {
-    "fromLast": "Fylt ut fra forrige måling.",
+    "fromLast": "Overført fra forrige måling, sjekk gjerne.",
     "title": "Testkatalog",
     "intro": "Standardiserte tester med innebygd protokoll. Etter hver gjennomføring beregnes 1RM, VO2max, relativ styrke og fart automatisk.",
     "filter": "Kategori",
@@ -805,7 +805,7 @@
     "profileTitle": "Prestasjonsprofil",
     "profileHint": "0–100 per akse, fra persentilen mot den passende referansen. Den målte verdien selv er synlig overalt.",
     "axisNoRating": "Ingen pålitelig vurdering mulig",
-    "axisNoRatingShort": "ingen referanse",
+    "axisNoRatingShort": "uten vurdering",
     "axisUnmeasured": "ikke målt ennå",
     "strengths": "Dine styrker",
     "unrated": "Målte akser uten nivå: {{count}}. De tilgjengelige sammenligningsverdiene er ikke tilstrekkelige; hvert resultat oppgir årsaken.",

@@ -152,7 +152,7 @@
     }
   },
   "tests": {
-    "fromLast": "Ingevuld vanuit de vorige meting.",
+    "fromLast": "Overgenomen van de vorige meting, controleer even.",
     "title": "Testcatalogus",
     "intro": "Gestandaardiseerde tests met ingebouwd protocol. Na elke uitvoering worden 1RM, VO2max, relatieve kracht en tempo automatisch berekend.",
     "filter": "Categorie",
@@ -805,7 +805,7 @@
     "profileTitle": "Prestatieprofiel",
     "profileHint": "0–100 per as, uit het percentiel ten opzichte van de passende referentie. De gemeten waarde zelf blijft overal zichtbaar.",
     "axisNoRating": "Geen betrouwbare classificatie mogelijk",
-    "axisNoRatingShort": "geen referentie",
+    "axisNoRatingShort": "zonder beoordeling",
     "axisUnmeasured": "nog niet gemeten",
     "strengths": "Je sterke punten",
     "unrated": "Gemeten assen zonder niveau: {{count}}. De beschikbare vergelijkingswaarden zijn daarvoor niet voldoende; elk resultaat noemt de reden.",
