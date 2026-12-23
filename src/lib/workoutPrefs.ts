@@ -12,8 +12,9 @@
  *
  * Ohne Speicher (privater Modus) gelten die Vorgaben.
  */
+import { TARGETS_KEY } from './personKeys'
+
 const CARD_KEY = 'kydon.workout.startCard'
-const TARGETS_KEY = 'kydon.workout.targets.v1'
 const AUTOSAVED_KEY = 'kydon.workout.autosaved.v1'
 const REST_KEY = 'kydon.workout.restS'
 const EVENT = 'kydon:workout-autosaved'

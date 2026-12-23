@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { restList } from '@/features/shared/loadGapText'
 import { useTranslation } from 'react-i18next'
 import { GateNotice } from '@/features/billing/Gate'
@@ -36,6 +36,7 @@ import {
   toDay,
   weightTrend,
 } from '@/domain/diary'
+import { focusInvalid } from '@/lib/focusUnreadable'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { DiaryStrip } from './DiaryStrip'
@@ -48,6 +49,15 @@ const SESSION_KINDS: StoredDiarySession['kind'][] = ['strength', 'endurance', 's
 function shift(day: string, delta: number): string {
   return toDay(new Date(Date.parse(`${day}T00:00:00Z`) + delta * 86_400_000))
 }
+
+/** Grenzen der Angaben zur Einheit, wie im Bestand (`diarySessionSchema`). */
+const FUEL_LIMITS = { carbsG: [0, 1000, 'g'], fluidMl: [0, 15000, 'ml'], massBeforeKg: [20, 400, 'kg'], massAfterKg: [20, 400, 'kg'] } as const
+
+/** Meldung am Feld, wenn der Wert ausserhalb der Grenzen des Bestands liegt. */
+const outside = (field: string, v: number | null | undefined, min: number, max: number, unit: string) =>
+  v == null || (v >= min && v <= max)
+    ? []
+    : [{ field, severity: 'error' as const, messageKey: v < min ? 'validation.min' : 'validation.max', values: (v < min ? { min, unit } : { max, unit }) as Record<string, string | number> }]
 
 /**
  * Das Tagebuch — Schicht S1 (docs/ausbau.md).
@@ -98,7 +108,7 @@ export function DiaryScreen() {
   // 500 kg im Tagebuch, obwohl das Feld «0 – 24 h» ankündigte — und flossen in
   // die Mittelwerte; das Schema (max 24) lehnt sie beim Abgleich ab.
   const [rejected, setRejected] = useState<Record<string, number>>({})
-  const rangedPatch = (field: 'weightKg' | 'sleepHours', v: number | null, min: number, max: number) => {
+  const rangedPatch = (field: 'weightKg' | 'sleepHours' | 'steps', v: number | null, min: number, max: number) => {
     const key = `${day}:${field}`
     if (v != null && (v < min || v > max)) {
       setRejected((r) => ({ ...r, [key]: v }))
@@ -107,19 +117,18 @@ export function DiaryScreen() {
     setRejected(({ [key]: _gone, ...r }) => r)
     patch({ [field]: v })
   }
-  const rangeIssues = (field: 'weightKg' | 'sleepHours', min: number, max: number, unit: string) => {
-    const v = rejected[`${day}:${field}`]
-    if (v == null) return []
-    return [{
-      field,
-      severity: 'error' as const,
-      messageKey: v < min ? 'validation.min' : 'validation.max',
-      values: (v < min ? { min, unit } : { max, unit }) as Record<string, string | number>,
-    }]
-  }
+  const rangeIssues = (field: 'weightKg' | 'sleepHours' | 'steps', min: number, max: number, unit: string) =>
+    outside(field, rejected[`${day}:${field}`], min, max, unit)
 
+  const sessionForm = useRef<HTMLDivElement>(null)
+  const fuelIssues = (field: keyof typeof FUEL_LIMITS) => {
+    const [min, max, unit] = FUEL_LIMITS[field]
+    return outside(field, fuel[field], min, max, unit)
+  }
   const addSession = () => {
-    if (rpe == null) return
+    if (rpe == null || focusInvalid(sessionForm.current)) return
+    // Zugeklappt sieht man die Meldung nicht: dann aufklappen statt speichern.
+    if (canFuel && (Object.keys(FUEL_LIMITS) as (keyof typeof FUEL_LIMITS)[]).some((f) => fuelIssues(f).length > 0)) return setFuelOpen(true)
     const session: StoredDiarySession = { id: newId(), kind, durationMin, rpe, note: '', ...(canFuel ? fuel : {}) }
     patch({ sessions: [...(entry?.sessions ?? []), session] })
     setAdding(false)
@@ -257,7 +266,8 @@ export function DiaryScreen() {
             <NumberField
               label={t('diary.fields.steps')}
               value={entry?.steps ?? null}
-              onChange={(v) => patch({ steps: v == null ? null : Math.round(v) })}
+              onChange={(v) => rangedPatch('steps', v == null ? null : Math.round(v), 0, 200000)}
+              issues={rangeIssues('steps', 0, 200000, '')}
               min={0}
               max={200000}
               step={100}
@@ -324,7 +334,7 @@ export function DiaryScreen() {
           )}
 
           {adding ? (
-            <div className="mt-3 grid gap-4 border border-line bg-surface-sunken p-3 sm:grid-cols-2">
+            <div ref={sessionForm} className="mt-3 grid gap-4 border border-line bg-surface-sunken p-3 sm:grid-cols-2">
               <SegmentedControl
                 label={t('diary.sessions.kind')}
                 value={kind}
@@ -366,10 +376,10 @@ export function DiaryScreen() {
                   </button>
                   {fuelOpen && (
                     <div className="mt-2 grid gap-3 sm:grid-cols-2">
-                      <NumberField label={t('fueling.form.carbs')} unit="g" value={fuel.carbsG ?? null} onChange={(v) => setFuel((f) => ({ ...f, carbsG: v }))} min={0} max={1000} step={5} />
-                      <NumberField label={t('fueling.form.fluid')} unit="ml" value={fuel.fluidMl ?? null} onChange={(v) => setFuel((f) => ({ ...f, fluidMl: v }))} min={0} max={15000} step={50} />
-                      <NumberField label={t('fueling.form.massBefore')} unit="kg" value={fuel.massBeforeKg ?? null} onChange={(v) => setFuel((f) => ({ ...f, massBeforeKg: v }))} min={20} max={400} step={0.1} />
-                      <NumberField label={t('fueling.form.massAfter')} unit="kg" value={fuel.massAfterKg ?? null} onChange={(v) => setFuel((f) => ({ ...f, massAfterKg: v }))} min={20} max={400} step={0.1} />
+                      <NumberField label={t('fueling.form.carbs')} unit="g" value={fuel.carbsG ?? null} onChange={(v) => setFuel((f) => ({ ...f, carbsG: v }))} issues={fuelIssues('carbsG')} min={0} max={1000} step={5} />
+                      <NumberField label={t('fueling.form.fluid')} unit="ml" value={fuel.fluidMl ?? null} onChange={(v) => setFuel((f) => ({ ...f, fluidMl: v }))} issues={fuelIssues('fluidMl')} min={0} max={15000} step={50} />
+                      <NumberField label={t('fueling.form.massBefore')} unit="kg" value={fuel.massBeforeKg ?? null} onChange={(v) => setFuel((f) => ({ ...f, massBeforeKg: v }))} issues={fuelIssues('massBeforeKg')} min={20} max={400} step={0.1} />
+                      <NumberField label={t('fueling.form.massAfter')} unit="kg" value={fuel.massAfterKg ?? null} onChange={(v) => setFuel((f) => ({ ...f, massAfterKg: v }))} issues={fuelIssues('massAfterKg')} min={20} max={400} step={0.1} />
                       <TapScale
                         label={t('fueling.form.gi')}
                         value={fuel.giScore ?? null}

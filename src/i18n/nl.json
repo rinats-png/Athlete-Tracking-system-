@@ -2364,5 +2364,15 @@
   },
   "testDay": {
     "plural": "Testdagen"
+  },
+  "basis": {
+    "tests_one": "{{count}} test gemeten.",
+    "tests_other": "{{count}} tests gemeten.",
+    "unusable": "{{n}} niet bruikbaar",
+    "otherProcedure": "{{n}} met een andere werkwijze",
+    "noRepeat": "{{n}} zonder herhaling",
+    "stale": "{{n}} te oud",
+    "noScatter": "{{n}} met onbekende schommeling",
+    "noGroup": "{{n}} zonder passende vergelijkingsgroep"
   }
 }

@@ -2364,5 +2364,15 @@
   },
   "testDay": {
     "plural": "Testdager"
+  },
+  "basis": {
+    "tests_one": "{{count}} test målt.",
+    "tests_other": "{{count}} tester målt.",
+    "unusable": "{{n}} kan ikke brukes",
+    "otherProcedure": "{{n}} med en annen framgangsmåte",
+    "noRepeat": "{{n}} uten gjentakelse",
+    "stale": "{{n}} for gamle",
+    "noScatter": "{{n}} med ukjent variasjon",
+    "noGroup": "{{n}} uten passende sammenligningsgruppe"
   }
 }

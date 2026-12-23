@@ -4704,7 +4704,11 @@
       "referenceReps": "Eigen referentieherhalingen"
     },
     "trimmed_one": "Testdagen met meer dan 250 deelnemers zijn ingekort tot 250: {{count}}.",
-    "trimmed_other": "Testdagen met meer dan 250 deelnemers zijn ingekort tot 250: {{count}}."
+    "trimmed_other": "Testdagen met meer dan 250 deelnemers zijn ingekort tot 250: {{count}}.",
+    "repairedEntry": "{{area}}, {{date}}: niet plausibel en verwijderd: {{what}}. Al het andere is behouden.",
+    "repairedDay": "Testdag ‘{{name}}’: de temperatuur {{value}} °C was niet plausibel en is verwijderd. Vul haar opnieuw in; al het andere is behouden.",
+    "repairedResults_one": "{{count}} meting van de testdag: de temperatuur {{value}} °C was niet plausibel en is verwijderd. De meting is behouden.",
+    "repairedResults_other": "{{count}} metingen van de testdag: de temperatuur {{value}} °C was niet plausibel en is verwijderd. De metingen zijn behouden."
   },
   "sync": {
     "title": "Synchronisatie met je account",
@@ -5263,6 +5267,7 @@
       "looseTitle": "Geopende training beëindigd: {{title}}"
     },
     "unitSave": {
+      "unread": "Niet overgenomen, omdat het geen geldig getal is: {{sets}}.",
       "reportNoted": "Je hebt klachten of een terugkoppeling ingevuld. Deze training is in het plan al gedaan; om ze niet te verliezen worden ze daar toegevoegd. Daarvoor is je inspanning nodig.",
       "reportGone": "De geplande training bestaat niet meer. Je gegevens gaan niet verloren, maar blijven alleen op dit apparaat; een aangevinkte klacht blokkeert hier 14 dagen verhogingen.",
       "buttonReport": "Gegevens opslaan en beëindigen",
@@ -7953,14 +7958,6 @@
   "basis": {
     "title": "Databasis",
     "core": "{{measured}} van {{total}} kerntests gemeten in de laatste {{months}} maanden.",
-    "tests_one": "{{count}} test gemeten.",
-    "tests_other": "{{count}} tests gemeten.",
-    "unusable": "{{n}} niet bruikbaar",
-    "otherProcedure": "{{n}} met een andere werkwijze",
-    "noRepeat": "{{n}} zonder herhaling",
-    "stale": "{{n}} te oud",
-    "noScatter": "{{n}} met onbekende schommeling",
-    "noGroup": "{{n}} zonder passende vergelijkingsgroep",
     "rules": "De grenzen (twee verschillende dagen, de recentste meting hoogstens 120 dagen oud, per test aanpasbaar) zijn KYDON-regels zonder wetenschappelijke bron."
   },
   "exclusion": {

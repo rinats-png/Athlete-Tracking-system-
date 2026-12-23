@@ -1,15 +1,17 @@
+import { QUARANTINE_KEY, QUARANTINE_MAX_CHARS, repairKey, writeHeld } from './reviveQuarantine'
 import { CURRENT_SCHEMA_VERSION, type QuarantineEntry } from './schema'
-
-/** Abgewiesene Rohdaten (siehe `keepInQuarantine`). */
-const QUARANTINE_KEY = 'kydon.quarantine.v1'
-/** Mehr als das hält die Quarantäne nicht — sie darf den Bestand nicht verdrängen. */
-const QUARANTINE_MAX_CHARS = 1_500_000
 
 export interface StoredQuarantineEntry extends QuarantineEntry {
   /** Wann der Eintrag abgewiesen wurde. */
   savedAt: string
   /** Die Schemafassung, an der er gescheitert ist. */
   schemaVersion: number
+  /** Geprüft und erledigt: ausgebessert, zurückgeholt oder schon wieder da (`reviveQuarantine.ts`). */
+  settledAt?: string
+  /** Steht ohne die unmögliche Angabe im Bestand; die Meldung bleibt, bis sie bestätigt ist. */
+  repaired?: boolean
+  /** Meldung bestätigt. */
+  seenAt?: string
 }
 
 /**
@@ -46,6 +48,25 @@ export function keepInQuarantine(entries: QuarantineEntry[], now = new Date()): 
   }
 }
 
+/**
+ * Ausgebessertes aus Import, Athletendatei, Zweitschrift und Serverdokument
+ * festhalten: Rohwert und Meldung wie beim eigenen Bestand
+ * (`reviveFromQuarantine`). Die Meldung steht spätestens beim nächsten Start.
+ */
+export function keepRepaired(entries: QuarantineEntry[], now = new Date()): void {
+  const existing = readQuarantine()
+  const seen = new Set(existing.map(repairKey))
+  const at = now.toISOString()
+  const added: StoredQuarantineEntry[] = []
+  for (const entry of entries) {
+    const key = repairKey(entry)
+    if (seen.has(key)) continue
+    seen.add(key)
+    added.push({ ...entry, savedAt: at, schemaVersion: CURRENT_SCHEMA_VERSION, settledAt: at, repaired: true })
+  }
+  if (added.length > 0) writeHeld(existing, added)
+}
+
 export function readQuarantine(): StoredQuarantineEntry[] {
   try {
     const raw = localStorage.getItem(QUARANTINE_KEY)
@@ -53,6 +74,16 @@ export function readQuarantine(): StoredQuarantineEntry[] {
     return Array.isArray(parsed) ? (parsed as StoredQuarantineEntry[]) : []
   } catch {
     return []
+  }
+}
+
+/** Die Meldung über ausgebesserte Einträge ist gelesen. Die Rohwerte bleiben liegen. */
+export function confirmRepaired(now = new Date()): void {
+  try {
+    const at = now.toISOString()
+    localStorage.setItem(QUARANTINE_KEY, JSON.stringify(readQuarantine().map((e) => (e.repaired && !e.seenAt ? { ...e, seenAt: at } : e))))
+  } catch {
+    /* Dann steht die Meldung beim nächsten Start noch einmal da. */
   }
 }
 

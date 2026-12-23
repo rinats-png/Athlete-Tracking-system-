@@ -4704,7 +4704,11 @@
       "referenceReps": "Eigene Referenzwiederholungen"
     },
     "trimmed_one": "Testtage hatten mehr als 250 Teilnehmende und wurden auf 250 gekürzt: {{count}}.",
-    "trimmed_other": "Testtage hatten mehr als 250 Teilnehmende und wurden auf 250 gekürzt: {{count}}."
+    "trimmed_other": "Testtage hatten mehr als 250 Teilnehmende und wurden auf 250 gekürzt: {{count}}.",
+    "repairedEntry": "{{area}}, {{date}}: nicht plausibel und entfernt: {{what}}. Alles andere ist erhalten.",
+    "repairedDay": "Testtag «{{name}}»: Die Temperatur {{value}} °C war nicht plausibel und wurde entfernt. Bitte nachtragen; alles andere ist erhalten.",
+    "repairedResults_one": "{{count}} Messwert vom Testtag: Die Temperatur {{value}} °C war nicht plausibel und wurde entfernt. Der Messwert ist erhalten.",
+    "repairedResults_other": "{{count}} Messwerte vom Testtag: Die Temperatur {{value}} °C war nicht plausibel und wurde entfernt. Die Messwerte sind erhalten."
   },
   "sync": {
     "title": "Abgleich mit dem Konto",
@@ -5263,6 +5267,7 @@
       "looseTitle": "Geöffnete Einheit beendet: {{title}}"
     },
     "unitSave": {
+      "unread": "Nicht übernommen, weil keine gültige Zahl: {{sets}}.",
       "reportNoted": "Du hast Beschwerden oder eine Rückmeldung eingetragen. Der Termin ist im Plan schon erledigt; damit sie nicht verloren gehen, werden sie dort ergänzt. Dafür braucht es die Anstrengung.",
       "reportGone": "Die geplante Einheit gibt es nicht mehr. Deine Angaben zu Beschwerden und Rückmeldung gehen nicht verloren, bleiben aber nur auf diesem Gerät gemerkt; angekreuzte Beschwerden sperren hier 14 Tage lang Steigerungen.",
       "buttonReport": "Angaben sichern und beenden",
@@ -7953,14 +7958,6 @@
   "basis": {
     "title": "Datenlage",
     "core": "{{measured}} von {{total}} Kerntests in den letzten {{months}} Monaten gemessen.",
-    "tests_one": "{{count}} Test gemessen.",
-    "tests_other": "{{count}} Tests gemessen.",
-    "unusable": "{{n}} nicht verwertbar",
-    "otherProcedure": "{{n}} nach anderem Verfahren",
-    "noRepeat": "{{n}} ohne Wiederholung",
-    "stale": "{{n}} zu alt",
-    "noScatter": "{{n}} mit unbekannter Schwankung",
-    "noGroup": "{{n}} ohne passende Vergleichsgruppe",
     "rules": "Die Grenzen (zwei verschiedene Tage, die jüngere Messung höchstens 120 Tage alt, je Test anpassbar) sind KYDON-Regeln ohne wissenschaftliche Quelle."
   },
   "exclusion": {

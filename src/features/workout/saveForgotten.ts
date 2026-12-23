@@ -1,6 +1,6 @@
 import i18n from 'i18next'
 import { forgottenAssumedPlanned, forgottenElapsedS, lastActivity, personAbsent, type ActiveWorkout } from '@/domain/activeWorkout'
-import { forgottenWorkout, reportedFinish, setsOf, viewedOnly } from '@/domain/forgottenWorkout'
+import { forgottenWorkout, reportedFinish, setsOf, unreadSetsOf, viewedOnly } from '@/domain/forgottenWorkout'
 import { looseReport } from '@/domain/pendingReport'
 import { localDay } from '@/domain/diary'
 import { catalogKeyOf } from '@/domain/catalogKey'
@@ -28,6 +28,12 @@ import { bookUnit, unitLog, unitPlan, type Booker } from './bookUnit'
  */
 export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWorkout, opts?: { rpeNotRecorded?: boolean; origin?: Pick<ActiveWorkout, 'kind' | 'path'>; athleteId?: string }) => void, { manual = false, rpe, app }: { manual?: boolean; rpe?: number; app: Booker }): Promise<void> {
   await loadExtra()
+  // Texte nicht angekommen (kein Netz, Neuladen mittendrin): von selbst nichts sichern, sonst stünden
+  // Schlüssel in der Notiz. Die Einheit bleibt liegen, der nächste Durchgang holt es nach. Von Hand
+  // Gesichertes wartet nicht: es kommt ohne den Satz, Unlesbares steht dann nackt da.
+  const texts = i18n.exists('workout.forgotten.note')
+  if (!texts && !manual) return
+  const say = (key: string, o: Record<string, unknown> = {}) => (texts ? i18n.t(key, o) : '')
   // Inzwischen gespeichert oder ersetzt: nichts tun. Von hier bis zum Löschen
   // ohne Warten, damit zwei Auslöser nicht zweimal speichern.
   const cur = readActiveWorkout()
@@ -51,6 +57,9 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
     const report = unit.kind === 'plan' ? reportedFinish(unit.data) : null
     const minutes = given(finish?.minutes, 600) ?? Math.min(600, Math.max(1, Math.round(forgottenElapsedS(unit, now.getTime()) / 60)))
     const sets = setsOf(unit.data)
+    // Abgehakte Sätze, deren Zahl nicht zu lesen war: sie fehlen im Trainingslog, die Notiz nennt sie wörtlich.
+    const unread = unreadSetsOf(unit.data)
+    const noted = (text: string) => (unread.length > 0 ? `${text} ${say('workout.unitSave.unread', { sets: unread.join('; ') }) || unread.join('; ')}`.trim() : text)
     const planned = !manual && forgottenAssumedPlanned(unit, now.getTime())
     // Verlassene Einheiten zuerst: ihre Entwürfe verschwinden mit dieser.
     const person = app.athletes.find((a) => a.id === unitPlan(app, unit).athleteId)
@@ -58,7 +67,7 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
     // Was festgehalten ist, liegt nicht zusätzlich als Haken im Gerät: sonst wäre die nächste Runde vorangekreuzt.
     const consume = () => { if (person) consumePainTicks(unit, person) }
     const leftKept: AutoSaved['report'] = left.length === 0 ? undefined : left.includes('ask') ? 'ask' : 'loose'
-    const outcome = report && chosen != null ? bookUnit(app, unit, { rpe: chosen, minutes }, i18n.t('workout.unitSave.note')) : false
+    const outcome = report && chosen != null ? bookUnit(app, unit, { rpe: chosen, minutes }, noted(say('workout.unitSave.note'))) : false
     if (outcome === 'booked') {
       consume()
       notice = { title: unit.title, minutes, sets: sets.length, planned, ...(manual ? { manual: true, rated: true } : {}), report: 'done', ...(sets.length === 0 ? { body: 'noSets' as const } : {}) }
@@ -71,8 +80,8 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
       now: now.toISOString(),
       newId,
       legacyOf: catalogKeyOf,
-      note: i18n.t(manual ? 'workout.unitSave.note' : 'workout.forgotten.note'),
-      notePlanned: manual ? undefined : i18n.t('workout.forgotten.notePlanned', { min: unit.plannedMin ?? 0 }),
+      note: noted(say(manual ? 'workout.unitSave.note' : 'workout.forgotten.note')),
+      notePlanned: manual ? undefined : noted(say('workout.forgotten.notePlanned', { min: unit.plannedMin ?? 0 })),
     })
     // Nur angesehen: nichts eingetragen und keine Zeit vergangen. Dann gehören die Beschwerden zu keiner Einheit, sperren aber.
     const loose = !manual && !cur.parent && !entry && report?.pain === true && person != null && viewedOnly(unit.data)

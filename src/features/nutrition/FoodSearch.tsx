@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Globe, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
-import { DecimalInput } from '@/components/ui/DecimalInput'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { useLocale } from '@/features/shared/useLocale'
 import { searchCoreFoods, type CoreFood } from '@/data/foods'
 import { foodSource } from '@/data/foodSources'
@@ -150,12 +150,14 @@ export function FoodSearch({ onAdd }: { onAdd: (item: StoredMealItem) => void })
                 {g} g
               </button>
             ))}
-            <DecimalInput
+            <CheckedNumberInput
+              strict
+              unit="g"
               min={1}
               max={5000}
               aria-label={t('nutrition.search.grams')}
               value={entered}
-              onValue={(v) => setGrams(v)}
+              onValue={setGrams}
               className="readout min-h-11 w-24 border border-line bg-surface px-2 text-[16px]"
             />
           </div>

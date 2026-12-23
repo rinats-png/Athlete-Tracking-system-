@@ -79,3 +79,9 @@ export function setsOf(data: unknown): SetLogEntry[] {
   if (!Array.isArray(list)) return []
   return list.filter((s): s is SetLogEntry => !!s && typeof s === 'object' && typeof (s as SetLogEntry).set === 'number' && typeof (s as SetLogEntry).part === 'number' && typeof (s as SetLogEntry).name === 'string').slice(0, MAX_SETS_PER_SESSION)
 }
+
+/** Abgehakte Sätze mit unlesbarer Angabe aus dem Zwischenstand («Kniebeuge 1: 90kg»), kurz genug für die Notiz. */
+export function unreadSetsOf(data: unknown): string[] {
+  const list = (data as { logger?: { unread?: unknown } } | null)?.logger?.unread
+  return Array.isArray(list) ? list.filter((s): s is string => typeof s === 'string').slice(0, 5).map((s) => s.slice(0, 60)) : []
+}

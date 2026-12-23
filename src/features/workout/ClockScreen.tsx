@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { lockedUnitPath } from '@/domain/selfMadePlan'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -17,8 +18,8 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { announce, cueCount, cueDone, cueRest, cueWarn, cueWork, setVoiceEnabled, unlockCues, voiceEnabled } from '@/lib/workoutCues'
 import { useLocale } from '@/features/shared/useLocale'
 import { cn } from '@/lib/utils'
-import { DecimalInput } from '@/components/ui/DecimalInput'
 import { readActiveWorkout } from '@/lib/activeWorkout'
+import { useTypedNumbers } from './useTypedNumbers'
 import { useWorkoutSession } from './useWorkoutSession'
 import { WorkoutConflict } from './WorkoutConflict'
 import { FinishSheet, type ResultField } from './FinishSheet'
@@ -189,7 +190,9 @@ export function ClockScreen() {
     run.start({ spec: normalizeClock({ ...spec, steps }), preset, taps: 0, confirmed: {}, skipped: [], skipMs: 0, seen: 0, punches: [], ...(isFight && hasFight(fight) ? { fight } : {}), actions: [], back } satisfies ClockData)
   }
   const setField = (k: keyof typeof CLOCK_LIMITS, v: number) => setSpec((s) => ({ ...s, [k]: v }))
+  const typed = useTypedNumbers(setField)
   const pick = (p: Preset) => {
+    typed.reset()
     setPreset(p)
     setAnswers(NO_ANSWERS)
     const next = clockFormat(p)?.spec ?? CLOCK_TIMERS[p] ?? CLOCK_TIMERS.rounds
@@ -281,23 +284,23 @@ export function ClockScreen() {
   // --- Einstellen ---------------------------------------------------------------
   if (!run.workout) {
     // Leiter: ohne Stufen und ohne Angabe zur Seite wäre die Summe zweideutig.
-    const ready = spec.legs || spec.openWork ? (spec.metres ?? 0) <= 10_000 : spec.kind !== 'ladder' || (spec.sides != null && parseSteps(stepsText).length > 0)
+    const ready = spec.legs || spec.openWork ? Number.isInteger(spec.metres ?? 0) && (spec.metres ?? 0) <= 10_000 : spec.kind !== 'ladder' || (spec.sides != null && parseSteps(stepsText).length > 0)
     const blocked = startBlock()
     const total = clockPhases(spec).reduce((s, p) => s + p.durationS, 0)
     const num = (k: keyof typeof CLOCK_LIMITS, label: string, seconds: boolean) => (
       <label className="block text-[13px]">
         <span className="label-tag">{label}</span>
-        <input
-          type="number"
-          inputMode="numeric"
+        <CheckedNumberInput
+          whole
+          required
           min={k === 'workS' && spec.kind === 'intervals' ? 2 : CLOCK_LIMITS[k].min}
           max={CLOCK_LIMITS[k].max}
-          value={spec[k] ?? CLOCK_LIMITS[k].min}
-          onChange={(e) => setField(k, Number(e.target.value))}
+          value={typed.shown(k, spec[k] ?? CLOCK_LIMITS[k].min)}
+          onValue={(v) => typed.type(k, v)}
           data-testid={`clock-${k}`}
           className="mt-1.5 block min-h-12 w-full rounded-md border border-line bg-surface px-3 text-[18px]"
         />
-        {seconds && <span className="mt-1 block text-[12px] text-ink-muted">{formatClock(spec[k] ?? 0)}</span>}
+        {seconds && Number.isInteger(typed.shown(k, 0)) && <span className="mt-1 block text-[12px] text-ink-muted">{formatClock(spec[k] ?? 0)}</span>}
       </label>
     )
     return (
@@ -334,7 +337,7 @@ export function ClockScreen() {
           {(spec.legs || (spec.kind === 'intervals' && spec.openWork)) && (
             <label className="block text-[13px]">
               <span className="label-tag">{t(spec.legs ? 'workout.clock.runMetres' : 'workout.clock.sprintMetres')}</span>
-              <DecimalInput value={spec.metres ?? null} onValue={(x) => setSpec((s) => ({ ...s, metres: x == null ? undefined : Math.round(x) }))} min={0} max={10000} step={100} data-testid="clock-metres" className="mt-1.5 block min-h-12 w-full rounded-md border border-line bg-surface px-3 text-[18px]" />
+              <CheckedNumberInput whole value={spec.metres ?? null} onValue={(x) => setSpec((s) => ({ ...s, metres: x ?? undefined }))} min={0} max={10000} step={100} data-testid="clock-metres" className="mt-1.5 block min-h-12 w-full rounded-md border border-line bg-surface px-3 text-[18px]" />
             </label>
           )}
           {isTapped(spec.kind) && !spec.legs && (
@@ -362,7 +365,7 @@ export function ClockScreen() {
         </label>
         {guard && <ClockGuardPanel ref={guardBox} id={guardId} guard={guard} block={blocked} painKnown={painKnownHere()} value={answers} onChange={setAnswers} />}
         <div className="sticky bottom-[calc(var(--bottom-nav-h,0px)+env(safe-area-inset-bottom)+0.75rem)] z-[55] mt-6">
-          <button type="button" onClick={start} disabled={!!run.conflict || !ready || blocked != null} aria-describedby={guard ? guardId : undefined} data-testid="clock-start" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold disabled:opacity-45">
+          <button type="button" onClick={start} disabled={!!run.conflict || !ready || typed.open || blocked != null} aria-describedby={guard ? guardId : undefined} data-testid="clock-start" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold disabled:opacity-45">
             <Play size={20} aria-hidden />{t('workout.start')}
           </button>
         </div>
