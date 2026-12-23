@@ -2,8 +2,9 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { evaluateResult } from '../src/domain/evaluation'
-import { goalProgress } from '../src/domain/testGoal'
+import { goalProgress, goalVariantUnclear } from '../src/domain/testGoal'
 import { APP_LOCALES } from '../src/i18n/locales'
+import { formatGoalValue } from '../src/lib/resultView'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { emptyData } from '../src/lib/store/schema'
 import { resetState } from './helpers'
@@ -77,17 +78,40 @@ test('D4: Nachtrag vor der ersten Messung wird Ausgangspunkt, Löschen macht ihn
 })
 
 test('EN-1 (D3, D5): ein einziger alter Wert ohne Verfahren sperrt «erreicht» nicht für immer', () => {
-  test.fail(true, 'Mangel EN-1: jede je anders erfasste Messung desselben Tests macht das Ziel dauerhaft «unklar»')
   const lauf = { protocol: { method: 'dynamometer' } }
   const rs = [mess(KG, 40, 0), ...[41, 44, 47, 49, 52].map((v, i) => mess(KG, v, 14 + i * 14, lauf))]
   expect(ziel(rs, 50)).toMatchObject({ progress: { reached: true, count: 5 }, variantUnclear: false })
 })
 
 test('EN-1: auch eine vermerkte Abweichung oder ein Abbruch vor Jahren nimmt «erreicht» weg', () => {
-  test.fail(true, 'Mangel EN-1: Vermerk «Wind» oder ein Abbruch zählt als andere Messart')
   for (const protocol of [{ deviation: 'Wind' }, { abortReason: 'Krampf' }]) {
     const rs = [mess(ZEIT, 2.3, 0, { protocol }), ...[2.2, 2.1, 2.05, 1.9].map((v, i) => mess(ZEIT, v, 14 + i * 14))]
     expect(ziel(rs, 2)).toMatchObject({ progress: { reached: true }, variantUnclear: false })
+  }
+})
+
+test('EN-1, Gegenseite: andere Last, Seite oder anderes Verfahren sperrt weiter, egal welche Messung angezeigt wird', () => {
+  const last = (loadKg: number, tag: number, o: Roh = {}) => mess('farmers_carry', 30 - tag / 10, tag, { values: { loadKg, distanceM: 20 }, ...o })
+  const paare: [string, StoredResult, StoredResult][] = [
+    ['Last', last(24, 0), last(40, 14)],
+    ['Strecke', last(24, 0), mess('farmers_carry', 20, 14, { values: { loadKg: 24, distanceM: 40 } })],
+    ['Verfahren', mess(ZEIT, 2, 0, { protocol: { method: 'stopwatch' } }), mess(ZEIT, 1.9, 14, { protocol: { method: 'light_gate' } })],
+    ['geschätztes 1RM', mess('back_squat_1rm', 100, 0, { values: { loadKg: 100, reps: 1 }, protocol: { method: 'direct_1rm' } }), mess('back_squat_1rm', 110, 14, { values: { loadKg: 90, reps: 5 } })],
+  ]
+  for (const [name, a, b] of paare) for (const r of [a, b]) {
+    expect(goalVariantUnclear([a, b], r), name).toBe(true)
+  }
+  const abgebrochen = last(40, 0, { protocol: { abortReason: 'Krampf' } })
+  expect(goalVariantUnclear([abgebrochen, last(24, 14)], last(24, 14))).toBe(false)
+})
+
+test('EN-3: jedes Ziel mit bis zu zwei Nachkommastellen steht genau da, in jedem Test', () => {
+  for (const t of TEST_CATALOG) for (const v of [0.35, 1.05, 7.55, 9.99, 10.01, 42.25, 59.99, 100, 1234.5, 2810.55]) {
+    const text = formatGoalValue(t.slug, v, v, 'en').replace(/,/g, '')
+    const [, min, zahl, einheit] = /^(?:(\d+):)?([\d.]+)\s*(.*)$/.exec(text)!
+    if (einheit.includes(':') || (text.match(/:/g) ?? []).length > 1) continue
+    const wert = (Number(min ?? 0) * 60 + Number(zahl)) / (einheit === 'cm' && t.primaryUnit === 'm' ? 100 : 1)
+    expect(wert, `${t.slug} ${v} → ${text}`).toBeCloseTo(v, 6)
   }
 })
 
@@ -113,7 +137,6 @@ for (const [slug, werte, goal, erwartet, falsch] of [
   ['cooper_12min', [2700, 2800], 2810.5, /2[. ]?810,5/, null],
 ] as const)
   test(`EN-2 (D9): ${slug}, Ziel ${goal} steht wie eingegeben mit richtigem Rest`, async ({ page }) => {
-    if (slug === 'cooper_12min') test.fail(true, goal === 2805 ? 'Mangel EN-2: Rest einer Laufstrecke in Zentimetern («noch 500 cm»)' : 'Mangel EN-3: eigenes Ziel gerundet angezeigt')
     await zeige(page, reihe(slug, [...werte]), { [slug]: goal })
     const text = await block(page).innerText()
     expect(text).toMatch(erwartet)
@@ -121,7 +144,6 @@ for (const [slug, werte, goal, erwartet, falsch] of [
   })
 
 test('EN-3: nicht erreicht heisst nie «noch 0»', async ({ page }) => {
-  test.fail(true, 'Mangel EN-3: «noch 0,0 kg» bei nicht erreichtem Ziel')
   await zeige(page, reihe(KG, [40, 49.96]), { [KG]: 50 })
   const text = await block(page).innerText()
   expect(text).not.toMatch(/noch 0(,0)?\s/)
@@ -139,6 +161,27 @@ for (const [i, locale] of APP_LOCALES.entries())
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
     if (process.env.ABNAHME_BILDER) await page.screenshot({ path: `${process.env.ABNAHME_BILDER}/ziel-${locale}.png`, fullPage: true })
   })
+
+test('EN-1 und EN-3 am Bildschirm: «erreicht» mit Hinweis auf die andere Messung, winziger Rest als Satz, 8 Sprachen', async ({ page }) => {
+  test.setTimeout(150_000)
+  await page.setViewportSize({ width: 320, height: 720 })
+  const lauf = { protocol: { method: 'dynamometer' } }
+  const rs = [mess(KG, 40, 0), ...[41, 44, 47, 49, 52].map((v, i) => mess(KG, v, 14 + i * 14, lauf))]
+  const hinweise = new Set<string>()
+  const knapp = new Set<string>()
+  for (const locale of APP_LOCALES) {
+    await zeige(page, rs, { [KG]: 50 }, { locale })
+    await expect(page.getByTestId('goal-state')).toBeVisible()
+    await expect(page.getByTestId('goal-variant')).toHaveCount(0)
+    hinweise.add(await page.getByTestId('goal-other').innerText())
+    await zeige(page, reihe(KG, [40, 49.996]), { [KG]: 50 }, { locale })
+    knapp.add(await page.getByTestId('goal-state').innerText())
+  }
+  console.log([...hinweise, ...knapp].join(' | '))
+  expect(hinweise.size).toBe(8)
+  for (const satz of [...hinweise, ...knapp]) expect(satz).not.toMatch(/outlook|\{\{/)
+  for (const satz of knapp) expect(satz).not.toMatch(/\d/)
+})
 
 test('Ziel setzen, ändern, entfernen: Dezimalsekunden bleiben, nach Neuladen ohne Netz da', async ({ page, context }) => {
   await zeige(page, reihe('swim_100m', [75, 71.4]), {})
