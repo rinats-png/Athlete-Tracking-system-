@@ -3,12 +3,16 @@
  "prio": 3,
  "schreibt": [],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "fertig",
  "id": "MET-3",
  "titel": "17/20/63: Werkzeug, Studienprotokoll, Empfehlung trennen",
  "wer": "Methoden 2",
  "abnahme": "technische Gegenprüfung",
  "angelegt": "2026-12-23T17:52Z",
  "seit": "2026-12-23T17:52Z",
- "aktiv": "2026-12-23T17:52Z"
+ "aktiv": "2026-12-23T18:42Z",
+ "verdichtungen": 0,
+ "ergebnis": "Drei Ebenen beurteilt, keine App-Änderung; Trennfall 3 grün. Offen für Betreiber: ist eine benannte Studienvorlage freies Werkzeug? docs/training/EBENEN-17-20-63.md auf cloud/s-methoden-ebenen.",
+ "gleich": 0,
+ "commit": "beb6bad3"
 }
