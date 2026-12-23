@@ -185,6 +185,12 @@ test.describe('Fremdprüfung Kasse', () => {
     expect(f.db.map((r) => [r.stripe_subscription_id, r.status])).toEqual([['sub_b', 'active']])
   })
 
+  test('K11: übernimmt die Zeile ein Abo eines anderen Kunden, zieht der Kunde mit: das Portal öffnet den richtigen', async () => {
+    const f = await run('stripe-webhook', { subs: [sub('sub_a', 'canceled'), { ...sub('sub_b', 'active'), customer: 'cus_2' }], rows: [row('sub_a', 'active')], customers: ['cus_1', 'cus_2'] })
+    await ereignis(f.serve, 'customer.subscription.deleted', 'sub_a')
+    expect(f.db.map((r) => [r.stripe_subscription_id, r.stripe_customer_id])).toEqual([['sub_b', 'cus_2']])
+  })
+
   test('K3: geht die Zeile über, bleibt keine Vormerkung des beendeten Abos stehen', async () => {
     const f = await run('stripe-webhook', { subs: [sub('sub_a', 'canceled'), sub('sub_b', 'active')], rows: [{ ...row('sub_a', 'active'), scheduled_product: 'athlete_plus', scheduled_at: '2027-01-01T00:00:00Z' } as Row] })
     await ereignis(f.serve, 'customer.subscription.deleted', 'sub_a')

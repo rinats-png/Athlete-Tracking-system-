@@ -191,7 +191,7 @@ Deno.serve(async (req: Request) => {
       if (!subs) return reply({ error: 'stripe_unavailable' }, 500)
       const next = liveSubscriptions(subs, userId, family, env).find((s) => s.id !== plan.subscriptionId && s.metadata?.product === product && isRunning(subscriptionState(s as unknown as Record<string, unknown>).status))
       if (next) {
-        const { error } = await admin.from('entitlements').update({ ...subscriptionState(next as unknown as Record<string, unknown>).patch, stripe_subscription_id: next.id, scheduled_product: null, scheduled_at: null }).eq('stripe_subscription_id', plan.subscriptionId)
+        const { error } = await admin.from('entitlements').update({ ...subscriptionState(next as unknown as Record<string, unknown>).patch, stripe_subscription_id: next.id, stripe_customer_id: subscriptionState(next as unknown as Record<string, unknown>).customer, scheduled_product: null, scheduled_at: null }).eq('stripe_subscription_id', plan.subscriptionId)
         if (error) return reply({ error: 'write_failed' }, 500)
         return reply({ ok: true, moved: true }, 200)
       }
