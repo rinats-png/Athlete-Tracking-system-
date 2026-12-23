@@ -25,7 +25,7 @@
 
 // @ts-expect-error — Deno-Modulauflösung; diese Datei läuft nicht im Browser-Bau.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { accountMark, isEnded, isMissing, isOurs, stripeDelete, stripeGet, subscriptionsToCancel } from '../_shared/stripe.ts'
+import { accountMark, findCustomers, isEnded, isMissing, isOurs, listFor, stripeDelete, stripeGet, stripePost, subscriptionsToCancel } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno steht nur zur Laufzeit der Edge Function bereit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
@@ -72,6 +72,38 @@ const json = (req: Request, body: unknown, status: number) =>
     status,
     headers: { ...corsFor(req), 'Content-Type': 'application/json' },
   })
+
+type Admin = ReturnType<typeof createClient>
+
+/** Athleten, die mit diesem Konto gelöscht werden: eigene und betreute ohne Konto. */
+async function athleteFolders(admin: Admin, userId: string): Promise<string[]> {
+  const own = await admin.from('athletes').select('id').eq('user_id', userId)
+  const links = await admin.from('coach_athlete_links').select('athlete_id').eq('coach_id', userId)
+  const linked = ((links.data ?? []) as { athlete_id: string }[]).map((l) => l.athlete_id)
+  const managed = linked.length ? await admin.from('athletes').select('id').is('user_id', null).in('id', linked) : null
+  if (own.error || links.error || managed?.error) console.error('delete-account: Athletenordner unvollständig, Berichte von Hand prüfen', userId)
+  return [...((own.data ?? []) as { id: string }[]), ...((managed?.data ?? []) as { id: string }[])].map((a) => a.id)
+}
+
+/**
+ * Berichte, Logo und Profilbild entfernen. Die Datenbank kennt sie nicht, ohne diesen Schritt blieben sie liegen.
+ * Ein Fehler hält die Löschung nicht auf; er steht im Protokoll, mit dem Ordner, den der Betreiber leeren muss.
+ */
+async function removeFiles(admin: Admin, userId: string, athletes: string[]) {
+  const folders: [string, string, string?][] = [['avatars', '', userId], ['branding', userId], ...athletes.map((id): [string, string] => ['reports', id])]
+  for (const [bucket, folder, prefix] of folders) {
+    try {
+      const { data, error } = await admin.storage.from(bucket).list(folder, { limit: 1000, ...(prefix ? { search: prefix } : {}) })
+      if (error) throw new Error(error.message)
+      const paths = ((data ?? []) as { name: string }[]).filter((f) => !prefix || f.name.startsWith(`${prefix}.`)).map((f) => (folder ? `${folder}/${f.name}` : f.name))
+      if (paths.length === 0) continue
+      const gone = await admin.storage.from(bucket).remove(paths)
+      if (gone.error) throw new Error(gone.error.message)
+    } catch (e) {
+      console.error('delete-account: Dateien bitte von Hand entfernen', bucket, folder || userId, e instanceof Error ? e.message : '')
+    }
+  }
+}
 
 // @ts-expect-error — Deno-Laufzeit.
 Deno.serve(async (req: Request) => {
@@ -134,13 +166,12 @@ Deno.serve(async (req: Request) => {
   }
   const rows = entitlementRows ?? []
   const subscriptions = subscriptionsToCancel(rows)
-  const customers = [...new Set(rows.map((r: { stripe_customer_id?: unknown }) => r.stripe_customer_id).filter((c: unknown): c is string => typeof c === 'string' && c !== ''))]
   const stripeKey = env('STRIPE_SECRET_KEY')
   if (subscriptions.length > 0 && !stripeKey) {
     console.error('delete-account: laufendes Abo, aber kein Stripe-Schlüssel')
     return json(req, { error: 'billing_cancel_failed' }, 500)
   }
-  if (stripeKey && (subscriptions.length > 0 || customers.length > 0)) {
+  if (stripeKey) {
     const failed = (what: string, status: number) => {
       console.error(`delete-account: ${what}`, status)
       return json(req, { error: 'billing_cancel_failed' }, 502)
@@ -148,6 +179,19 @@ Deno.serve(async (req: Request) => {
     // Stand je Abo, wie Stripe ihn kennt. Über den Kunden werden auch Abos
     // gefunden, deren Zeile ein neueres derselben Stufe übernommen hat.
     const known = new Map<string, unknown>()
+    // Auch Kunden ohne Zeile: angelegt an der Kasse, Zahlung noch nicht verarbeitet.
+    const found = await findCustomers(userId, stripeKey)
+    if (!found) return failed('Kunden suchen', 502)
+    const customers = [...new Set([...found, ...rows.map((r: { stripe_customer_id?: unknown }) => r.stripe_customer_id).filter((c: unknown): c is string => typeof c === 'string' && c !== '')])]
+    // Offene Kassen zuerst schliessen: danach kann nichts mehr neu bezahlt werden.
+    const open = await listFor('checkout/sessions?status=open', customers, stripeKey)
+    if (!open) return failed('Kassen lesen', 502)
+    for (const session of open) {
+      if (session.metadata?.user_id !== userId) continue
+      const res = await stripePost(`checkout/sessions/${encodeURIComponent(session.id)}/expire`, stripeKey, {})
+      // Eben bezahlt oder abgelaufen: das Abo steht dann gleich in der Liste; sonst beendet es der Webhook.
+      if (!res.ok && !isMissing(res) && res.status >= 500) return failed('Kasse schliessen', res.status)
+    }
     for (const customer of customers) {
       const res = await stripeGet(`subscriptions?customer=${encodeURIComponent(customer as string)}&status=all&limit=100`, stripeKey)
       if (!res.ok && !isMissing(res)) return failed('Abos lesen', res.status)
@@ -185,6 +229,9 @@ Deno.serve(async (req: Request) => {
     }
   } else if (markError) console.error('delete-account: Vermerk', markError.message)
 
+  // Dateien (ZK-3): welche Athleten mitgehen, weiss man nur VOR dem Löschen.
+  const athletes = await athleteFolders(admin, userId)
+
   const { data: removed, error: dataError } = await admin.rpc('delete_account_data', {
     p_user_id: userId,
   })
@@ -192,6 +239,8 @@ Deno.serve(async (req: Request) => {
     console.error('delete-account: Fachdaten', dataError.message)
     return json(req, { error: 'delete_failed' }, 500)
   }
+
+  await removeFiles(admin, userId, athletes)
 
   // Für andere Geräte desselben Kontos: ab jetzt ist der leere Serverstand kein Abgleichsstand mehr. Gelingt
   // der nächste Schritt, ist der Vermerk mit dem Konto weg. `app_metadata` schreibt nur der Server.

@@ -26,7 +26,7 @@
 
 // @ts-expect-error — Deno-Modulauflösung.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { accountMark, isEnded, isMissing, isOurs, mayTakeOverRow, planWebhook, stripeDelete, stripeGet, stripePost, subscriptionState, verifyStripeSignature, type WebhookEvent } from '../_shared/stripe.ts'
+import { accountMark, isEnded, isMissing, isOurs, listFor, liveSubscriptions, mayTakeOverRow, planFamily, planWebhook, stripeDelete, stripeGet, stripePost, subscriptionState, verifyStripeSignature, type WebhookEvent } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno-Laufzeit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
@@ -50,6 +50,27 @@ async function noteOrphan(admin: { rpc: (name: string, args: Record<string, unkn
   const { error } = await admin.rpc('log_security_event', { p_event: 'billing_without_account', p_detail: detail })
   if (error) console.error('stripe-webhook: Protokoll', error.message)
 }
+/**
+ * Zwei laufende Abos derselben Familie (ZK-1): festhalten, damit der Betreiber es klärt. Beendet und erstattet wird
+ * nichts von selbst. Scheitert das Lesen, läuft die Freischaltung trotzdem.
+ */
+async function noteDuplicate(admin: ReturnType<typeof createClient>, subscription: Record<string, unknown>, userId: string | null | undefined, product: string | null | undefined, customer: unknown, secretKey: string) {
+  const family = planFamily(product)
+  if (!family || !userId || isEnded(subscription.status)) return
+  const { data: rows } = await admin.from('entitlements').select('stripe_customer_id').eq('user_id', userId)
+  const customers = [...new Set([customer, ...((rows ?? []) as { stripe_customer_id?: unknown }[]).map((r) => r.stripe_customer_id)].filter((c): c is string => typeof c === 'string' && c !== ''))]
+  const subs = await listFor('subscriptions?status=all', customers, secretKey)
+  if (!subs) return console.error('stripe-webhook: Abos des Kunden nicht lesbar')
+  const ids = liveSubscriptions(subs, userId, family, env).map((s) => s.id).sort()
+  if (ids.length < 2) return
+  const key = ids.join(',')
+  const known = await admin.from('security_events').select('id').eq('event', 'billing_duplicate_subscription').eq('detail->>subscriptions', key).limit(1)
+  if (known.data?.length) return
+  console.error('stripe-webhook: zweites laufendes Abo, bitte klären', key)
+  const { error } = await admin.rpc('log_security_event', { p_event: 'billing_duplicate_subscription', p_detail: { subscriptions: key, customers: customers.join(',') } })
+  if (error) console.error('stripe-webhook: Protokoll', error.message)
+}
+
 const ORPHAN_NOTE = 'KYDON: Konto gelöscht, Erstattung prüfen'
 
 // @ts-expect-error — Deno-Laufzeit.
@@ -153,6 +174,7 @@ Deno.serve(async (req: Request) => {
       patch.scheduled_at = null
     }
   }
+  await noteDuplicate(admin, fresh.body, userId, product, customer, secretKey)
   // Zuerst über die Abo-Kennung; ein Abo, das der Webhook noch nicht kennt
   // (erstes Ereignis nach der Kasse), über die Metadaten.
   const { data: updated, error } = await admin.from('entitlements').update(patch).eq('stripe_subscription_id', plan.subscriptionId).select('id')

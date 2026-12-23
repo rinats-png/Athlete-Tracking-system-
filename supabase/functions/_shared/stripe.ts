@@ -16,7 +16,7 @@ const PRODUCTS: Product[] = ['athlete_plus', 'athlete_pro', 'athlete_elite', 'at
 /** Plan-Kennung der App → Produkt. Termin ist ein Einmalkauf, alles andere ein Abo. */
 export function productOf(plan: unknown, interval: unknown): { product: Product; interval: Interval } | null {
   const map: Record<string, Product> = { plus: 'athlete_plus', pro: 'athlete_pro', elite: 'athlete_elite', termin: 'athlete_termin', coach_start: 'coach_start', coach_team: 'coach_team', coach_pro: 'coach_pro', coach_club: 'coach_club' }
-  if (typeof plan !== 'string' || !(plan in map)) return null
+  if (typeof plan !== 'string' || !Object.hasOwn(map, plan)) return null
   const product = map[plan]
   if (product === 'athlete_termin') return interval === 'once' ? { product, interval: 'once' } : null
   if (interval !== 'yearly' && interval !== 'monthly') return null
@@ -93,11 +93,11 @@ export async function signForTest(rawBody: string, secret: string, t: number): P
 }
 
 /** Ein Aufruf gegen die Stripe-API, form-kodiert wie Stripe es will. */
-export async function stripePost(path: string, secretKey: string, fields: Record<string, string>): Promise<{ ok: boolean; status: number; body: Record<string, unknown> }> {
+export async function stripePost(path: string, secretKey: string, fields: Record<string, string>, headers: Record<string, string> = {}): Promise<{ ok: boolean; status: number; body: Record<string, unknown> }> {
   const body = new URLSearchParams(fields)
-  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
+  const res = await reach(`https://api.stripe.com/v1/${path}`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${secretKey}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+    headers: { Authorization: `Bearer ${secretKey}`, 'Content-Type': 'application/x-www-form-urlencoded', ...headers },
     body,
   })
   const json = (await res.json().catch(() => ({}))) as Record<string, unknown>
@@ -184,6 +184,55 @@ export function isEnded(stripeStatus: unknown): boolean {
 /** «Gibt es bei Stripe nicht» (404, oder 400 bei einem unbekannten Kunden). */
 export function isMissing(res: { status: number; body: Record<string, unknown> }): boolean {
   return res.status === 404 || (res.body.error as { code?: unknown } | undefined)?.code === 'resource_missing'
+}
+
+// =============================================================================
+// Ein Kunde je Konto, eine offene Kasse je Familie, kein zweites Abo (ZK-1)
+// =============================================================================
+
+export type StripeObject = { id: string; status?: unknown; created?: unknown; mode?: unknown; metadata?: { user_id?: unknown; product?: unknown; app?: unknown } }
+
+/** Kunden dieses Kontos bei Stripe. Die Suche hinkt wenige Minuten nach; null = nicht lesbar. */
+export async function findCustomers(userId: string, secretKey: string): Promise<string[] | null> {
+  const query = `metadata['user_id']:'${userId.replace(/[^A-Za-z0-9-]/g, '')}' AND metadata['app']:'${APP_MARK}'`
+  const res = await stripeGet(`customers/search?limit=100&query=${encodeURIComponent(query)}`, secretKey)
+  return res.ok ? ((res.body.data ?? []) as { id: string }[]).map((c) => c.id) : null
+}
+
+/**
+ * Der feste Kunde eines Kontos: der aus einem früheren Kauf, sonst der schon
+ * angelegte, sonst ein neuer. Der Idempotenzschlüssel sorgt dafür, dass zwei
+ * gleichzeitige Aufrufe denselben bekommen, solange die Suche ihn noch nicht kennt.
+ */
+export async function customerFor(userId: string, email: string | undefined, known: readonly unknown[], secretKey: string): Promise<{ all: string[] } | null> {
+  const ids = known.filter((c): c is string => typeof c === 'string' && c.startsWith('cus_'))
+  const found = await findCustomers(userId, secretKey)
+  if (!found) return null
+  const all = [...new Set([...ids, ...found.sort()])]
+  if (all.length > 0) return { all }
+  const res = await stripePost('customers', secretKey, { 'metadata[user_id]': userId, 'metadata[app]': APP_MARK, ...(email ? { email } : {}) }, { 'Idempotency-Key': `kydon-customer-${await accountMark(`${userId} ${email ?? ''}`)}` })
+  return res.ok && typeof res.body.id === 'string' ? { all: [res.body.id] } : null
+}
+
+/** Alle Einträge einer Liste bei diesen Kunden (bis 100 je Kunde); null = nicht lesbar. */
+export async function listFor(path: 'subscriptions?status=all' | 'checkout/sessions?status=open', customers: readonly string[], secretKey: string): Promise<StripeObject[] | null> {
+  const out: StripeObject[] = []
+  for (const customer of customers) {
+    const res = await stripeGet(`${path}&limit=100&customer=${encodeURIComponent(customer)}`, secretKey)
+    if (!res.ok && !isMissing(res)) return null
+    out.push(...((res.body.data ?? []) as StripeObject[]))
+  }
+  return out
+}
+
+/** Die laufenden Abos von KYDON für dieses Konto in dieser Familie — auch unbezahlte und pausierte. */
+export function liveSubscriptions(subs: readonly StripeObject[], userId: string, family: 'athlete' | 'coach', env: (name: string) => string): StripeObject[] {
+  return subs.filter((s) => !isEnded(s.status) && s.metadata?.user_id === userId && planFamily(s.metadata?.product) === family && isOurs(s as unknown as Record<string, unknown>, env))
+}
+
+/** Von mehreren offenen Kassen gilt die jüngste; bei gleicher Sekunde entscheidet die Kennung. */
+export function newestSession(sessions: readonly StripeObject[]): StripeObject | undefined {
+  return [...sessions].sort((a, b) => Number(b.created ?? 0) - Number(a.created ?? 0) || b.id.localeCompare(a.id))[0]
 }
 
 // =============================================================================

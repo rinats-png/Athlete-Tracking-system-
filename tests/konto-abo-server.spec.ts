@@ -35,12 +35,15 @@ async function load(name: string, params: string[]) {
 }
 
 /** Eine Function mit Bestand beim Anbieter und in der Datenbank. */
-async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userGone = false, deletedHere = undefined as boolean | undefined, down = '', offline = false, markFails = false, key = 'sk', authErrors = 0, authGone = false, teamOthers = 0, noTeamTable = false }) {
+async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userGone = false, deletedHere = undefined as boolean | undefined, down = '', offline = false, markFails = false, key = 'sk', authErrors = 0, authGone = false, teamOthers = 0, noTeamTable = false, customers = [] as string[] }) {
   const stripe = new Map(subs.map((s) => [s.id, { ...s }]))
   const calls: string[] = []
   const logged: Record<string, unknown>[] = []
   const state = { deleted: false }
   const flags: unknown[] = []
+  const sessions = new Map<string, { id: string; status: string; created: number; customer: string; metadata: { user_id: string; product: string } }>()
+  const idempotent = new Map<string, string>()
+  const removedFiles: string[] = []
   const fetch = async (input: string, init: { method?: string; body?: unknown } = {}) => {
     const url = new URL(input)
     const method = init.method ?? 'GET'
@@ -49,6 +52,25 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
     const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status })
     if (offline) throw new TypeError('fetch failed')
     if (down && `${method} ${path}`.startsWith(down)) return json({ error: { code: 'x' } }, 500)
+    if (path === 'customers/search') return json({ data: customers.map((id) => ({ id })) })
+    if (path === 'customers') {
+      const key = String(new Headers((init as { headers?: HeadersInit }).headers).get('Idempotency-Key'))
+      if (!idempotent.has(key)) { idempotent.set(key, `cus_neu${idempotent.size + 1}`); }
+      return json({ id: idempotent.get(key) })
+    }
+    if (path === 'checkout/sessions' && method === 'GET') return json({ data: [...sessions.values()].filter((s) => s.status === 'open' && s.customer === url.searchParams.get('customer')) })
+    if (path === 'checkout/sessions') {
+      const f = init.body as URLSearchParams
+      const s = { id: `cs_${sessions.size + 1}`, status: 'open', created: sessions.size + 1, customer: f.get('customer')!, metadata: { user_id: f.get('metadata[user_id]')!, product: f.get('metadata[product]')! } }
+      sessions.set(s.id, s)
+      return json({ id: s.id, url: `https://kasse/${s.id}` })
+    }
+    if (path.startsWith('checkout/sessions/')) {
+      const s = sessions.get(path.split('/')[2])
+      if (!s || s.status !== 'open') return json({ error: { code: 'x' } }, 400)
+      s.status = 'expired'
+      return json(s)
+    }
     if (path === 'subscriptions') return json({ data: [...stripe.values()].filter((s) => s.customer === url.searchParams.get('customer')) })
     if (path.startsWith('payment_intents/')) return json({})
     const found = stripe.get(path.split('/')[1])
@@ -62,12 +84,14 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
     let write: string | null = null
     let single = false
     const chain: Record<string, unknown> = {}
-    for (const m of ['select', 'eq', 'neq', 'limit']) chain[m] = () => chain
+    for (const m of ['select', 'eq', 'neq', 'limit', 'is', 'in', 'not', 'order']) chain[m] = () => chain
     for (const m of ['update', 'upsert', 'delete']) chain[m] = () => { write = m; return chain }
     chain.maybeSingle = () => { single = true; return chain }
     chain.then = (done: (v: unknown) => unknown) => done(
       table === 'teams' ? (noTeamTable ? { data: null, error: { code: 'PGRST205', message: 'fehlt' } } : { data: teamOthers ? { id: 't1' } : null, error: null })
         : table === 'team_members' ? { data: Array.from({ length: teamOthers }, (_, i) => ({ user_id: `m${i}` })), error: null }
+        : table === 'athletes' ? { data: [{ id: 'ath1' }], error: null }
+        : table === 'coach_athlete_links' ? { data: [], error: null }
         : table === 'security_events' ? { data: (name === 'delete-account' ? logged.length > 0 : deletedHere ?? userGone) ? [{ id: 1 }] : [], error: null }
         : write === 'upsert' ? { error: userGone ? foreignKey : null }
         : write ? { data: [], error: null }
@@ -76,6 +100,12 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
   }
   const client = () => ({
     from: query,
+    storage: {
+      from: (bucket: string) => ({
+        list: async (folder: string) => ({ data: bucket === 'avatars' ? [{ name: 'u1.png' }, { name: 'u12.png' }] : [{ name: `${folder}.datei` }], error: null }),
+        remove: async (paths: string[]) => { removedFiles.push(...paths.map((p) => `${bucket}/${p}`)); return { error: null } },
+      }),
+    },
     rpc: async (fn: string, args: Record<string, unknown>) => {
       if (fn === 'log_security_event' && !markFails) logged.push(args)
       if (fn === 'delete_account_data') state.deleted = true
@@ -95,7 +125,7 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
   const make = await load(name, ['Deno', 'fetch', '__client', 'console'])
   make({ env: { get: (k: string) => env[k] }, serve: (h: typeof serve) => { serve = h } }, fetch, client, { ...console, error: () => {} })
   const online = () => { offline = false; down = '' }
-  return { online, stripe, serve: serve!, calls, logged, state, flags, status: () => Object.fromEntries([...stripe].map(([id, s]) => [id, s.status])) }
+  return { online, stripe, serve: serve!, calls, logged, state, flags, sessions, customers, removedFiles, status: () => Object.fromEntries([...stripe].map(([id, s]) => [id, s.status])) }
 }
 
 const remove = (serve: (req: Request) => Promise<Response>) => serve(new Request('http://f/delete-account', { method: 'POST', headers: { Authorization: 'Bearer t' } }))
@@ -288,4 +318,62 @@ test.describe('Stripe gestört beim Löschen', () => {
     expect((await remove(f.serve)).status).toBe(200)
     expect(f.status()).toEqual({ sub_1: 'canceled', sub_2: 'canceled' })
   })
+})
+
+const kasse = (serve: (req: Request) => Promise<Response>, body: unknown) => serve(new Request('http://f/create-checkout', { method: 'POST', headers: { Authorization: 'Bearer t' }, body: JSON.stringify(body) }))
+const plus = { plan: 'plus', interval: 'yearly' }
+const offen = (sessions: Map<string, { id: string; status: string }>) => [...sessions.values()].filter((s) => s.status === 'open').map((s) => s.id)
+
+test.describe('Ein Kunde, eine offene Kasse, kein zweites Abo (ZK-1)', () => {
+  test('die zweite Kasse schliesst die erste, beide für denselben Kunden', async () => {
+    const f = await run('create-checkout', {})
+    expect((await kasse(f.serve, plus)).status).toBe(200)
+    expect((await kasse(f.serve, { plan: 'plus', interval: 'yearly' })).status).toBe(200)
+    expect(offen(f.sessions)).toEqual(['cs_2'])
+    expect(new Set([...f.sessions.values()].map((s) => s.customer)).size).toBe(1)
+  })
+
+  test('zwei gleichzeitige Aufrufe: genau eine Kasse bleibt offen', async () => {
+    const f = await run('create-checkout', {})
+    const both = await Promise.all([kasse(f.serve, plus), kasse(f.serve, plus)])
+    expect(offen(f.sessions)).toHaveLength(1)
+    expect(both.filter((r) => r.status === 200).length).toBeGreaterThanOrEqual(1)
+  })
+
+  test('bezahlt, aber noch ohne Zeile: keine neue Kasse', async () => {
+    const f = await run('create-checkout', { subs: [sub('sub_1', 'active')], customers: ['cus_1'] })
+    const res = await kasse(f.serve, plus)
+    expect([res.status, (await res.json()).error]).toEqual([409, 'already_owned'])
+    expect(f.sessions.size).toBe(0)
+  })
+
+  test('Anbieter lässt sich nicht lesen: keine Kasse', async () => {
+    const f = await run('create-checkout', { down: 'GET' })
+    expect((await kasse(f.serve, plus)).status).toBe(502)
+    expect(f.sessions.size).toBe(0)
+  })
+
+  test('der Webhook hält ein zweites laufendes Abo fest und beendet nichts', async () => {
+    const f = await run('stripe-webhook', { subs: [sub('sub_1', 'active'), sub('sub_2', 'active')] })
+    expect((await hook(f.serve, { mode: 'subscription', subscription: 'sub_2' })).status).toBe(200)
+    expect(f.logged).toEqual([{ p_event: 'billing_duplicate_subscription', p_detail: { subscriptions: 'sub_1,sub_2', customers: 'cus_1' } }])
+    expect(f.status()).toEqual({ sub_1: 'active', sub_2: 'active' })
+  })
+
+  test('Konto löschen: offene Kassen zu, auch ein Kunde ohne Zeile; Dateien weg, fremde bleiben', async () => {
+    const f = await run('delete-account', { subs: [sub('sub_1', 'active')], customers: ['cus_1'] })
+    f.sessions.set('cs_1', { id: 'cs_1', status: 'open', created: 1, customer: 'cus_1', metadata: { user_id: 'u1', product: 'athlete_plus' } })
+    expect((await remove(f.serve)).status).toBe(200)
+    expect([offen(f.sessions), f.status()]).toEqual([[], { sub_1: 'canceled' }])
+    expect(f.removedFiles).toEqual(['avatars/u1.png', 'branding/u1/u1.datei', 'reports/ath1/ath1.datei'])
+  })
+})
+
+test.describe('Ungültige Angaben an der Kasse (ZK-2)', () => {
+  for (const body of [null, 5, { plan: '__proto__', interval: 'yearly' }, { plan: 'constructor', interval: 'yearly' }]) {
+    test(JSON.stringify(body), async () => {
+      const f = await run('create-checkout', {})
+      expect((await kasse(f.serve, body)).status).toBe(400)
+    })
+  }
 })
