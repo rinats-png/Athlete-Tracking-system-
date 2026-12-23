@@ -394,7 +394,7 @@ export function TestRunScreen() {
               field.type === 'duration' ? (
                 <DurationField
                   key={field.key}
-                  label={t(`fields.${field.key}`)}
+                  label={t(`fields.${field.labelKey ?? field.key}`)}
                   value={values[field.key] ?? null}
                   onChange={(v) => setValues((s) => ({ ...s, [field.key]: v }))}
                   required={field.required}
@@ -403,7 +403,7 @@ export function TestRunScreen() {
               ) : (
                 <NumberField
                   key={field.key}
-                  label={t(`fields.${field.key}`)}
+                  label={t(`fields.${field.labelKey ?? field.key}`)}
                   unit={field.unit}
                   value={values[field.key] ?? null}
                   onChange={(v) => setValues((s) => ({ ...s, [field.key]: v }))}

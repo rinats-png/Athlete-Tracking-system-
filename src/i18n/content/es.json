@@ -431,7 +431,7 @@
   "Pool lane, stopwatch, stroke counter": "Calle de piscina, cronómetro, contador de brazadas",
   "Brick test (bike to run)": "Test brick (bici a carrera)",
   "Brick": "Brick",
-  "Run time immediately after a defined bike load. Measures precisely what three separate personal bests do not show — performance under pre-fatigue and across the transition.": "Tiempo de carrera justo después de una carga definida en bici. Mide precisamente lo que tres mejores marcas separadas no muestran — rendimiento bajo fatiga previa y a través de la transición.",
+  "A run immediately after a defined bike load. Enter the total time of bike and run; the app works out the running pace from it. Measures precisely what three separate personal bests do not show — performance under pre-fatigue and across the transition.": "Carrera justo después de una carga definida en bici. Introduce el tiempo total de bici y carrera; la app calcula a partir de él el ritmo de carrera. Mide precisamente lo que tres mejores marcas separadas no muestran — rendimiento bajo fatiga previa y a través de la transición.",
   "A fixed bike load in duration and intensity, then the run without pause. Bike duration, intensity and run distance must match between measurements, otherwise the comparison is worthless.": "Una carga fija en bici en duración e intensidad, luego la carrera sin pausa. Duración e intensidad en bici y distancia de carrera deben coincidir entre mediciones; si no, la comparación no vale nada.",
   "Bike or ergometer, running route": "Bici o ergómetro, ruta de carrera",
   "Special wrestling fitness test": "Special Wrestling Fitness Test",

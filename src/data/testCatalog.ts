@@ -46,6 +46,8 @@ export type FieldType = 'number' | 'integer' | 'duration' | 'rpe' | 'stages' | '
 
 export interface TestField {
   key: string
+  /** Eigene Beschriftung (`fields.<labelKey>`), wo die gemeinsame des Schlüssels missverständlich ist. */
+  labelKey?: string
   type: FieldType
   unit?: string
   required: boolean

@@ -422,7 +422,9 @@ test.describe('Ausdauer', () => {
     for (let i = 0; i < N; i++) {
       const dist = int(3000, 12000)
       near(d('threshold_run_30min', { distanceM: dist }).avg_pace_s_per_km, 1800 / (dist / 1000))
-      const [total, bike, run] = [int(3000, 14000), int(10, 45), int(1000, 21100)]
+      // Mögliche Laufzeiten ab 2:00 min je km; darunter gibt es kein Tempo (E-6, tests/formelabgleich.spec.ts).
+      const [bike, run] = [int(10, 45), int(1000, 21100)]
+      const total = 60 * bike + Math.ceil((run / 1000) * int(121, 600))
       near(d('brick_bike_run', { durationSeconds: total, bikeMinutes: bike, runDistanceM: run }).avg_pace_s_per_km, ((total - 60 * bike) * 1000) / run)
       const [t, dm, gain] = [int(120, 3600), int(200, 8000), int(20, 1500)]
       const up = d('uphill_run_test', { durationSeconds: t, distanceM: dm, elevationGainM: gain })
@@ -727,7 +729,8 @@ test.describe('Kampfsport, Zirkel, Seiten', () => {
       near(hop.hopDistanceCm, Math.min(l, r))
       near(hop.limbSymmetryIndex, 100 - asym, 0.0501)
     }
-    near(d('copenhagen_adductor_hold', { durationLeftS: 0, durationRightS: 0 }).asymmetryPercent, 0)
+    // 0/0 ist nicht bestimmbar; bis 23.12. stand hier fälschlich 0 (E-2).
+    expect('asymmetryPercent' in d('copenhagen_adductor_hold', { durationLeftS: 0, durationRightS: 0 })).toBe(false)
     expect('asymmetryPercent' in d('pistol_squat_test', { repsLeft: 5 })).toBe(false)
   })
 })

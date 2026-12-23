@@ -432,7 +432,7 @@ const EntryRow = memo(function EntryRow({
         <div className="mt-1 grid grid-cols-2 gap-2">
           {fields.map((field, i) => {
             const shared = {
-              label: t(`fields.${field.key}`),
+              label: t(`fields.${field.labelKey ?? field.key}`),
               value: values[i],
               onChange: (next: number | null) => onChange(`${id}|${field.key}`, next),
               issues: issues.filter((x) => x.field === field.key),
@@ -468,10 +468,14 @@ const EntryRow = memo(function EntryRow({
   )
 })
 
-/** Pflichtfelder, wenn der Leitwert errechnet wird; sonst `null` (Leitwert direkt). */
+/**
+ * Pflichtfelder, wenn der Leitwert errechnet wird oder ohne weitere Angaben
+ * nichts bedeutet (Last, Strecke, Radzeit …); sonst `null` (Leitwert direkt).
+ * Ohne diese Angaben gälten zwei verschiedene Lasten als dieselbe Messung.
+ */
 function rawFieldsOf(test: TestDefinition) {
-  if (test.fields.some((f) => f.key === test.primaryMetric)) return null
-  return test.fields.filter((f) => f.required || EITHER[test.slug]?.includes(f.key))
+  const needed = test.fields.filter((f) => f.type !== 'choice' && (f.required || EITHER[test.slug]?.includes(f.key)))
+  return needed.length === 1 && needed[0].key === test.primaryMetric ? null : needed
 }
 
 /** Wahlfelder, von denen eines gebraucht wird, weil sonst kein Leitwert entsteht. */
@@ -488,7 +492,7 @@ function rawIssues(test: TestDefinition, fields: TestDefinition['fields'], value
       values[i] != null ? valueIssues(test, f.key, values[i])
         : f.required || (none && f.key === either[0]) ? [{ field: f.key, severity: 'error' as const, messageKey: 'validation.required' }] : [],
     ),
-    ...crossIssues(got),
+    ...crossIssues(got, test.slug),
   ]
 }
 

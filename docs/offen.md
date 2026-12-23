@@ -771,3 +771,15 @@ Trainer «Heute» gleichzeitig mit dem Startpaket an: Englisch 3,65 → 3,23 s, 
 - Startpaket hat rund 12 KiB Luft. Vorschlag: `referenceBase/*.generated.ts` (rund 175 KiB)
   nachladen, braucht eine asynchrone Bewertung; `demoSeed.ts` (10 KiB) erst im Demo-Modus,
   braucht einen asynchronen Demo-Start. Beides ist nicht umgesetzt.
+
+## Formelabgleich, neun Bereiche (23.12.)
+
+Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NEUN-BEREICHE.md](sprint/FORMELBEFUNDE-NEUN-BEREICHE.md), Zuordnung in [sprint/ZUORDNUNGSMATRIX.md](sprint/ZUORDNUNGSMATRIX.md). **Nicht abgenommen.**
+
+| Offen | Wartet auf |
+|---|---|
+| Gegenprüfung der Behebungen und der Zuordnung Register zu Rechenweg | andere Sitzung |
+| Abgleich mit dem externen Paket (Spalte in der Matrix ist leer) | Paket |
+| Alte Ergebnisse mit falschem Lauftempo (Koppeltest) oder «0 %» bei 0/0: neu berechnen oder stehen lassen? | Betreiber |
+| Alte Gruppenergebnisse ohne Last oder Strecke: weiter untereinander vergleichen oder als «unbekannt» sperren? | Betreiber |
+| Schranke 0,7 bei der Schwimmschwelle und Lasthinweis beim Sprungprofil sind Festlegungen von KYDON | Fachprüfung |

@@ -118,3 +118,41 @@ Quelle: Cole 1999, [10.1056/NEJM199910283411804](https://doi.org/10.1056/NEJM199
 - Wie oft solche Eingaben in echten Beständen vorkommen.
 
 Literaturangaben: Suche und Kurzfassungen über PubMed.
+
+---
+
+# Nachtrag: Behebung (nach der Sicherung der Liste, ohne Kenntnis des externen Pakets)
+
+Die Liste oben ist der gesicherte Stand und bleibt unverändert. Grundlage der Behebung: `cloud/s-korrektur-mathe` (`e2e98d18`) und `cloud/s-korrektur-register`, beide in `cloud/b-formelabgleich` eingemischt.
+Prüffälle: `tests/formelabgleich.spec.ts` und `tests/gruppen-pflichtangaben.spec.ts`. Vor der Behebung waren sie rot, danach grün; Ausnahmen sind Kontrollfälle, die Richtiges festhalten.
+**Nichts davon ist abgenommen.** Die Gegenprüfung durch eine andere Sitzung steht aus.
+
+| Nr. | Behebung |
+|---|---|
+| E-1b | Keine Zahl, wenn CS unter 0,7 des 400-m-Tempos liegt; Grund am Feld und am Ergebnis. 0,7 ist die vorhandene vorläufige KYDON-Schranke des Lauftests, keine Quelle |
+| E-2 | Kein Seitenunterschied bei 0/0 |
+| E-3a | Hinweis und «mit Vorbehalt», wenn die grösste Zusatzlast kleiner ist als in der Anleitung vorgeschlagen (25 % der Körpermasse). Der Wert bleibt stehen, weil die Quellen keine Grenze nennen |
+| E-3b | Kein Profil, wenn mit mehr Last gleich hoch oder höher gesprungen wurde. Bei doppelter Last zählt der beste Sprung, wie in der Anleitung |
+| E-4 | Höchstens 2 angefangene Wiederholungen |
+| E-5a | 1RM-Warnung nur bei Tests, die ein 1RM rechnen; deutscher Text «Über 10» |
+| E-5b | Hinweise stehen jetzt am Feld, ohne Fehlerfarbe und ohne Sperre: beim Erfassen, Korrigieren und im Gruppentest |
+| E-6 | Feld heisst «Gesamtzeit (Rad und Lauf)», Kurztext nennt sie. Bleibt keine mögliche Laufzeit (unter 2:00 min je km), gibt es kein Tempo, einen Hinweis und «mit Vorbehalt». Speichern bleibt möglich |
+| E-7a, E-9 | Hinweis «Sind die beiden Werte vertauscht?» |
+| E-7b | Index mit einer Nachkommastelle |
+| E-8 | Mit und ohne Roxzone sind zwei Reihen, auch in der Gruppe. Läufe, Stationen und Ermüdungsresistenz bleiben eine Reihe. Fehlt die Angabe oder steht 0:00, gilt sie als unbekannt; umgerechnet wird nichts |
+
+Vor dem Einschalten der Feldhinweise (E-5b) durchgesehen: Es gab drei. `carryMismatch` und `rsiMismatch` beschreiben einen Widerspruch zwischen den eingetragenen Zahlen und der gewählten Durchführung und bleiben. `repsUnreliable` war falsch zugeordnet (E-5a).
+
+## Beim Nachholen im Browser gefunden
+
+**E-10 Gruppentest ohne Pflichtangaben · hoch · neu.** Steht der Hauptwert selbst im Formular, fragte der Gruppentest nur ihn ab. Bei 23 Tests fehlten dadurch Pflichtangaben, bei 18 davon solche, die eine Messung erst vergleichbar machen: Last (Schlitten, Tragetest, Marsch, Wall Balls …), Strecke, Bahnlänge, Höhe, Radzeit.
+Folge: Schlitten mit 50 kg und mit 100 kg galten als dieselbe Messung.
+Behoben in `GroupTestScreen.tsx` (`rawFieldsOf`): Alle Pflichtfelder werden abgefragt, unvollständige Zeilen sperren das Speichern wie schon bei errechneten Hauptwerten. Tests mit nur einem Pflichtwert bleiben eine Zeile je Person.
+
+Kiosk: Er bietet keinen der betroffenen Tests an, weil er nur Tests mit einem einzigen Pflichtwert zulässt (`kioskSupported`). Das hält ein Prüffall fest.
+
+## Was offen bleibt
+
+- **Alte Ergebnisse** behalten ihre gespeicherten Zahlen, etwa ein Lauftempo von 1:00 min je km oder «0 %» bei 0/0. Sie werden als «mit Vorbehalt» gezeigt, soweit der Widerspruch an den Eingaben erkennbar ist; bei 0/0 nicht. Eine Neuberechnung wäre eine Änderung am Bestand und braucht eine Entscheidung.
+- **Alte Gruppenergebnisse ohne Last oder Strecke** bleiben untereinander vergleichbar, weil bei allen dieselbe Angabe fehlt.
+- Die Schranke 0,7 (E-1b) und die Schwelle für den Lasthinweis (E-3a) sind nicht wissenschaftlich belegt.

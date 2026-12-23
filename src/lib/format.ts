@@ -203,6 +203,7 @@ export function formatMeasurement(
           { value: formatNumber(value, locale, Number.isInteger(Math.round(value * 10) / 10) ? 0 : 1), unit: 'cm' }
 
     case 'W/kg':
+    case 'Index':
       // Eine Stelle auch ab 10: «29 W/kg» neben «29,46» im selben Ergebnis widerspricht sich.
       return { value: formatNumber(value, locale, value < 10 ? 2 : 1), unit }
 

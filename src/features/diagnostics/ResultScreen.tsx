@@ -371,7 +371,7 @@ function Disclosure({
 function RawData({ result }: { result: StoredResult }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const unitOf = (key: string) => getTest(result.testSlug)?.fields.find((f) => f.key === key)?.unit
+  const fieldOf = (key: string) => getTest(result.testSlug)?.fields.find((f) => f.key === key)
   return (
     <details data-testid="result-raw">
       <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-[13px] text-ink-secondary">
@@ -380,12 +380,12 @@ function RawData({ result }: { result: StoredResult }) {
       <dl className="max-w-sm space-y-1 text-[13px]">
         {Object.entries(result.values).map(([key, raw]) => (
           <div key={key} className="flex justify-between gap-3">
-            <dt className="text-ink-muted">{t(`fields.${key}`)}</dt>
+            <dt className="text-ink-muted">{t(`fields.${fieldOf(key)?.labelKey ?? key}`)}</dt>
             <dd className="readout text-right">
               {isVariantKey(result.testSlug, key)
                 ? t(`variants.${key}.${raw}`)
                 : new Intl.NumberFormat(locale, { maximumFractionDigits: 3 }).format(raw)}
-              {unitOf(key) ? `\u00a0${unitOf(key)}` : ''}
+              {fieldOf(key)?.unit ? `\u00a0${fieldOf(key)?.unit}` : ''}
             </dd>
           </div>
         ))}

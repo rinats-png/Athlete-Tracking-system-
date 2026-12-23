@@ -6,10 +6,11 @@ Erzeugt mit `node scripts/cloud/zuordnungsmatrix.mjs`. Nicht von Hand ändern.
 
 | Zählweise | Anzahl | Was gezählt wird | Quelle |
 |---|---|---|---|
-| Formelregister | 52 | Kennzahlen, für die das Register Formel und Beleg führt | `src/domain/formulaRegistry.ts` |
+| Formelregister | 53 | Kennzahlen, für die das Register Formel und Beleg führt | `src/domain/formulaRegistry.ts` |
 | Rechenwege | 342 | Stellen im Code, an denen gerechnet, geschwellt oder gerundet wird | `docs/sprint/MATHEMATIK-PRUEFUNG.md` |
 | Externe Kennzahlenschlüssel | 100 (laut Auftrag) | noch nicht gelesen; Spalte leer | externes Paket, nicht im Repository |
 
+Der Auftrag nennt 52 Registereinträge; das ist der Stand von `cloud/integration`. Mit `cloud/s-korrektur-register` kommt `swft_index` dazu.
 Ein Registereintrag kann mehrere Rechenwege haben, ein Rechenweg mehrere Registereinträge oder keinen.
 73 der 342 Rechenwege gehören zu mindestens einem Registereintrag, 269 zu keinem (Regeln der App, Anzeige, Zeit- und Bildrechnung, Hilfsrechnungen).
 Die Zuordnung Register zu Rechenweg ist von Hand gesetzt (`WEGE` im Skript) und noch nicht gegengeprüft. Alles Übrige liest das Skript.
@@ -23,6 +24,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | `vo2max_ml_kg_min` | publiziert | B-19, B-20 | `cooper_12min`, `beep_test_20m`, `vo2max_ergospirometry` | |
 | `peak_power_w` | publiziert | B-10a, B-11 | `countermovement_jump`, `squat_jump`, `vertical_jump_reach` | |
 | `sjft_index` | publiziert | B-37 | `special_judo_fitness_test` | |
+| `swft_index` | publiziert | B-37 | `special_wrestling_fitness_test` | |
 | `ftp_watt` | publiziert | B-26a | `ftp_20min` | |
 | `grip_score` | vorläufig | B-45 | – | |
 | `fight_endurance_score` | vorläufig | B-46 | – | |
@@ -216,7 +218,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | B-34c | Zeit aus CS und D′ | `domain/fieldPhysiology.ts:146` | geprüft | – |  |
 | B-35 | Sportmodul: CS ohne Zeitfenster | `domain/sportModule.ts:117` | abweichend M-B35 | `critical_speed_m_s` |  |
 | B-36 | Sportmodul: Gerade durch zwei Läufe | `domain/sportModule.ts:117` | geprüft | `critical_speed_m_s` |  |
-| B-37 | SJFT- und SWFT-Index | `lib/metrics/index.ts:76` | geprüft | `sjft_index` |  |
+| B-37 | SJFT- und SWFT-Index | `lib/metrics/index.ts:76` | geprüft | `sjft_index`, `swft_index` |  |
 | B-38a | Ermüdungsindex Schlag-/Tritttest 60 s | `data/testDeriveShared.ts:22` | geprüft | `fatigue_index_percent` |  |
 | B-38b | Ermüdungsindex und Rate bei langen Wiederholungstests | `data/testDeriveShared.ts:31` | geprüft | `fatigue_index_percent` |  |
 | B-39 | erste 30 s grösser als Gesamtzahl | `data/testDeriveShared.ts:31` | abweichend M-B39 | `fatigue_index_percent` |  |
@@ -421,7 +423,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 
 ## C. Kennzahlen im Testkatalog ohne Registereintrag
 
-Hilfsliste für den Abgleich, keine vierte Zählung der Formeln: 76 Haupt- und abgeleitete Kennzahlen des Katalogs, die das Register nicht führt.
+Hilfsliste für den Abgleich, keine vierte Zählung der Formeln: 75 Haupt- und abgeleitete Kennzahlen des Katalogs, die das Register nicht führt.
 
 | Schlüssel | Tests | Externer Schlüssel |
 |---|---|---|
@@ -481,7 +483,6 @@ Hilfsliste für den Abgleich, keine vierte Zählung der Formeln: 76 Haupt- und a
 | `station_total_s` | `hyrox_simulation` | |
 | `strokes_per_100m` | `swim_100m_backstroke`, `swim_100m_breaststroke`, `swim_100m_butterfly` | |
 | `successfulAttempts` | `opener_simulation` | |
-| `swft_index` | `special_wrestling_fitness_test` | |
 | `taaaScore` | `taaa_test` | |
 | `thresholdPaceS100` | `swim_incremental` | |
 | `thresholdSpeed` | `lactate_step_test`, `vt1_talk_test` | |

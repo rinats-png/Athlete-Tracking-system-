@@ -139,7 +139,7 @@ rechenweg_nr;rechenweg;datei;stand;registereintraege;externe_schluessel
 "B-34c";"Zeit aus CS und D′";"domain/fieldPhysiology.ts:146";"geprüft";"";""
 "B-35";"Sportmodul: CS ohne Zeitfenster";"domain/sportModule.ts:117";"abweichend M-B35";"critical_speed_m_s";""
 "B-36";"Sportmodul: Gerade durch zwei Läufe";"domain/sportModule.ts:117";"geprüft";"critical_speed_m_s";""
-"B-37";"SJFT- und SWFT-Index";"lib/metrics/index.ts:76";"geprüft";"sjft_index";""
+"B-37";"SJFT- und SWFT-Index";"lib/metrics/index.ts:76";"geprüft";"sjft_index swft_index";""
 "B-38a";"Ermüdungsindex Schlag-/Tritttest 60 s";"data/testDeriveShared.ts:22";"geprüft";"fatigue_index_percent";""
 "B-38b";"Ermüdungsindex und Rate bei langen Wiederholungstests";"data/testDeriveShared.ts:31";"geprüft";"fatigue_index_percent";""
 "B-39";"erste 30 s grösser als Gesamtzahl";"data/testDeriveShared.ts:31";"abweichend M-B39";"fatigue_index_percent";""

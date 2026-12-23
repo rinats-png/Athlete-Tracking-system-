@@ -2,6 +2,7 @@ import { isEstimatedMax, sameProtocol } from '@/domain/protocolMatch'
 import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
 import { ageAt } from '@/domain/age'
+import { entryHints } from '@/domain/entryHints'
 import { criticalSpeedFromRuns, CS_MAX_SECONDS, CS_MIN_SECONDS } from '@/domain/fieldPhysiology'
 import { lowEffortIsFine } from '@/domain/testEffort'
 
@@ -27,6 +28,9 @@ export interface QualityAssessment {
 /** Unterhalb dieses RPE gilt ein Maximaltest als nicht ausbelastet. */
 const SUBMAXIMAL_RPE = 8
 
+/** Hauptwerte, die aus dem Puls am Ende und nach der Pause gerechnet sind. */
+const HR_SCORED = new Set(['hrDropBpm', 'sjft_index', 'swft_index', 'dickson_index'])
+
 /** Mindestabweichung vom eigenen Mittel, ab der ein Wert überhaupt auffällt. */
 const RELATIVE_OUTLIER_FLOOR = 0.25
 
@@ -47,10 +51,14 @@ export function assessQuality(result: StoredResult, person?: QualityPerson): Qua
   let status: QualityStatus = 'valid'
 
   if (!test) return { status: 'incomplete', reasons: ['quality.unknownTest'] }
+  // Der Puls zählt nur, wo der Wert daraus gerechnet ist; beim Grappling-Zirkel steht er daneben.
+  const hints = entryHints(result.testSlug, result.values, result.bodyWeightKg)
+    .map((hint) => hint.messageKey)
+    .filter((key) => key !== 'quality.hrRise' || HR_SCORED.has(test.primaryMetric))
   if (result.score == null) {
-    return { status: 'incomplete', reasons: ['quality.noScore', ...criticalRunReasons(result)] }
+    return { status: 'incomplete', reasons: ['quality.noScore', ...hints, ...criticalRunReasons(result)] }
   }
-  reasons.push(...criticalRunReasons(result))
+  reasons.push(...hints, ...criticalRunReasons(result))
 
   // Relativkraft ohne Körpergewicht ist schlicht nicht berechenbar.
   if (test.requiresBodyWeight && result.bodyWeightKg == null) {
@@ -79,13 +87,13 @@ export function assessQuality(result: StoredResult, person?: QualityPerson): Qua
     status = 'questionable'
   }
 
+  if (hints.length > 0) status = 'questionable'
+
   return { status, reasons }
 }
 
 /** Critical-Speed-Test: warum ein Lauf nicht zählt oder kein Wert entsteht. */
 function criticalRunReasons(result: StoredResult): string[] {
-  const { time200S, time400S } = result.values
-  if (result.testSlug === 'swim_css_test' && time400S < 2 * time200S) return ['quality.cssOrder']
   if (result.testSlug !== 'critical_speed_run') return []
   const runs = [1, 2, 3].flatMap((i) => {
     const meters = result.values[`run${i}DistanceM`]

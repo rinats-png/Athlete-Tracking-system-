@@ -66,10 +66,8 @@ const WEGE = {
   speed_reserve_ratio: ['B-18b'],
   eccentric_utilization_ratio: ['B-18a'],
   cs_intensity_domains: ['B-34b'],
-  // Kommt mit cloud/s-korrektur-register dazu; fehlt der Eintrag im Register, wird die Zeile übergangen.
   swft_index: ['B-37'],
 }
-const NUR_AUF_ANDEREM_ZWEIG = ['swft_index']
 
 /** Externe Schlüssel je Rechenweg. Leer, bis der Abgleich gemacht ist. */
 const EXTERN = {}
@@ -109,7 +107,7 @@ if (nrs.size !== paths.length) fail('Doppelte Nummer in MATHEMATIK-PRUEFUNG.md')
 const keys = new Set(registry.map((r) => r.key))
 for (const r of registry) if (!WEGE[r.key]) fail(`Registereintrag ohne Zeile in WEGE: ${r.key}`)
 for (const [k, list] of Object.entries(WEGE)) {
-  if (!keys.has(k) && !NUR_AUF_ANDEREM_ZWEIG.includes(k)) fail(`WEGE nennt einen unbekannten Registereintrag: ${k}`)
+  if (!keys.has(k)) fail(`WEGE nennt einen unbekannten Registereintrag: ${k}`)
   for (const nr of list) if (!nrs.has(nr)) fail(`WEGE nennt einen unbekannten Rechenweg: ${nr}`)
 }
 for (const nr of Object.keys(EXTERN)) if (!nrs.has(nr)) fail(`EXTERN nennt einen unbekannten Rechenweg: ${nr}`)
@@ -133,6 +131,7 @@ Erzeugt mit \`node scripts/cloud/zuordnungsmatrix.mjs\`. Nicht von Hand ändern.
 | Rechenwege | ${paths.length} | Stellen im Code, an denen gerechnet, geschwellt oder gerundet wird | \`docs/sprint/MATHEMATIK-PRUEFUNG.md\` |
 | Externe Kennzahlenschlüssel | 100 (laut Auftrag) | noch nicht gelesen; Spalte leer | externes Paket, nicht im Repository |
 
+Der Auftrag nennt 52 Registereinträge; das ist der Stand von \`cloud/integration\`. Mit \`cloud/s-korrektur-register\` kommt \`swft_index\` dazu.
 Ein Registereintrag kann mehrere Rechenwege haben, ein Rechenweg mehrere Registereinträge oder keinen.
 ${linked} der ${paths.length} Rechenwege gehören zu mindestens einem Registereintrag, ${paths.length - linked} zu keinem (Regeln der App, Anzeige, Zeit- und Bildrechnung, Hilfsrechnungen).
 Die Zuordnung Register zu Rechenweg ist von Hand gesetzt (\`WEGE\` im Skript) und noch nicht gegengeprüft. Alles Übrige liest das Skript.

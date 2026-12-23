@@ -431,7 +431,7 @@
   "Pool lane, stopwatch, stroke counter": "Bassengbane, stoppeklokke, takteller",
   "Brick test (bike to run)": "Brick-test (sykkel til løp)",
   "Brick": "Brick",
-  "Run time immediately after a defined bike load. Measures precisely what three separate personal bests do not show — performance under pre-fatigue and across the transition.": "Løpstid rett etter en definert sykkelbelastning. Måler nøyaktig det tre separate personlige rekorder ikke viser — prestasjon under forutmattelse og gjennom vekslingen.",
+  "A run immediately after a defined bike load. Enter the total time of bike and run; the app works out the running pace from it. Measures precisely what three separate personal bests do not show — performance under pre-fatigue and across the transition.": "Løp rett etter en definert sykkelbelastning. Skriv inn den totale tiden for sykkel og løp; appen regner ut løpstempoet fra den. Måler nøyaktig det tre separate personlige rekorder ikke viser — prestasjon under forutmattelse og gjennom vekslingen.",
   "A fixed bike load in duration and intensity, then the run without pause. Bike duration, intensity and run distance must match between measurements, otherwise the comparison is worthless.": "En fast sykkelbelastning i varighet og intensitet, deretter løpet uten pause. Sykkelvarighet, intensitet og løpsdistanse må stemme mellom målingene, ellers er sammenligningen verdiløs.",
   "Bike or ergometer, running route": "Sykkel eller ergometer, løpeløype",
   "Special wrestling fitness test": "Special Wrestling Fitness Test",

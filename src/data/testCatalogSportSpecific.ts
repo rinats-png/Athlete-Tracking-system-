@@ -1,3 +1,4 @@
+import { brickPace } from '@/domain/entryHints'
 import { RACE_SIM_TESTS } from './testCatalogRaceSim'
 import type { TestBlueprint, TestField } from './testCatalog'
 import type { EquipmentId } from './equipment'
@@ -694,7 +695,7 @@ export const TRIATHLON_TESTS: TestBlueprint[] = [
     primaryMetric: 'durationSeconds',
     primaryUnit: 's',
     fields: [
-      { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: 300, max: 14400 },
+      { key: 'durationSeconds', labelKey: 'brickTotalSeconds', type: 'duration', unit: 's', required: true, min: 300, max: 14400 },
       { key: 'bikeMinutes', type: 'integer', unit: 'min', required: true, min: 10, max: 300 },
       { key: 'runDistanceM', type: 'number', unit: 'm', required: true, min: 1000, max: 21100, step: 100 },
       { key: 'avgHeartRate', type: 'integer', unit: 'bpm', required: false, min: 80, max: 220 },
@@ -705,20 +706,15 @@ export const TRIATHLON_TESTS: TestBlueprint[] = [
     derivedMetrics: ['avg_pace_s_per_km'],
     derive: (values, _ctx, put) => {
       // Die Pace bezieht sich auf den Laufteil, nicht auf die Gesamtzeit.
-      const runSeconds =
-        values.durationSeconds != null && values.bikeMinutes != null
-          ? values.durationSeconds - values.bikeMinutes * 60
-          : null
-      if (runSeconds != null && runSeconds > 0) {
-        put('avg_pace_s_per_km', pacePerKm(runSeconds, values.runDistanceM))
-      }
+      const { durationSeconds, bikeMinutes, runDistanceM } = values
+      if (durationSeconds != null && bikeMinutes != null && runDistanceM != null) put('avg_pace_s_per_km', brickPace(durationSeconds, bikeMinutes, runDistanceM))
     },
     sortOrder: 570,
     name: { de: 'Brick-Test (Rad auf Lauf)', en: 'Brick test (bike to run)' },
     shortName: { de: 'Brick', en: 'Brick' },
     summary: {
-      de: 'Laufzeit unmittelbar nach definierter Radbelastung. Misst genau die Grösse, die drei getrennte Bestzeiten nicht zeigen — die Leistung unter Vorermüdung und über den Wechsel hinweg.',
-      en: 'Run time immediately after a defined bike load. Measures precisely what three separate personal bests do not show — performance under pre-fatigue and across the transition.',
+      de: 'Lauf unmittelbar nach definierter Radbelastung. Eingetragen wird die Gesamtzeit aus Rad und Lauf; das Lauftempo rechnet die App daraus. Misst genau die Grösse, die drei getrennte Bestzeiten nicht zeigen — die Leistung unter Vorermüdung und über den Wechsel hinweg.',
+      en: 'A run immediately after a defined bike load. Enter the total time of bike and run; the app works out the running pace from it. Measures precisely what three separate personal bests do not show — performance under pre-fatigue and across the transition.',
     },
     instructions: {
       de: 'Feste Radbelastung in Dauer und Intensität, dann ohne Pause die Laufstrecke. Raddauer, Intensität und Laufstrecke müssen zwischen zwei Messungen gleich sein, sonst ist der Vergleich wertlos.',

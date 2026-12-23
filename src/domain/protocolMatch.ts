@@ -88,6 +88,14 @@ const versionOf = ({ testSlug, protocol }: WithProtocol): string | null =>
 export const roundCount = ({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): number | null =>
   testSlug === 'combat_rounds' ? [1, 2, 3, 4, 5].filter((n) => values?.[`round${n}Actions`] != null).length : null
 
+/**
+ * HYROX-Simulation: enthält die Gesamtzeit die Wechselzeiten? Mit und ohne sind
+ * es zwei verschiedene Gesamtzeiten. Fehlt die Angabe (oder steht 0 da), ist
+ * unbekannt, ob gewechselt oder nur nicht gestoppt wurde; umgerechnet wird nichts.
+ */
+export const hasTransitions = ({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): boolean =>
+  testSlug === 'hyrox_simulation' && Number(values?.roxzoneSeconds) > 0
+
 /** Alles ausser dem Gerät. Gleicher Schlüssel = gleiches Protokoll. */
 export function protocolKey(result: StoredResult): string {
   const { protocol } = result
@@ -101,6 +109,7 @@ export function protocolKey(result: StoredResult): string {
     ...(CONDITION_FIELDS[result.testSlug] ?? []).map((key) => result.values[key] ?? null),
     // Andere Vorgaben sind eine andere Messung (Regel wie in change.ts). Bei Runden zählen auch Pause und Rundenzahl.
     roundCount(result),
+    hasTransitions(result),
     ...(getTest(result.testSlug)?.fields ?? []).filter((f) => f.type === 'choice' && !VARIANT_NOT_SEPARATING.has(f.key)).map((f) => result.values[f.key] ?? null),
   ])
 }

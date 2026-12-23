@@ -270,20 +270,31 @@ export interface FvProfile {
   slope: number
 }
 
+/**
+ * Die Punkte des Profils, nach Last geordnet, je Last der beste Sprung. Null,
+ * wenn weniger als zwei Lasten bleiben oder ein Sprung mit mehr Last gleich
+ * hoch oder höher war: dann war einer davon nicht maximal oder verlesen.
+ */
+export function jumpProfilePoints<T extends { addedKg: number; jumpHeightCm: number }>(points: T[]): T[] | null {
+  const best = new Map<number, T>()
+  for (const p of points) if (p.jumpHeightCm > (best.get(p.addedKg)?.jumpHeightCm ?? 0)) best.set(p.addedKg, p)
+  const sorted = [...best.values()].sort((a, b) => a.addedKg - b.addedKg)
+  return sorted.length >= 2 && sorted.every((p, i) => i === 0 || p.jumpHeightCm < sorted[i - 1].jumpHeightCm) ? sorted : null
+}
+
 export function samozinoJumpProfile(
   bodyMassKg: number,
   pushOffM: number,
   points: { addedKg: number; jumpHeightCm: number }[],
 ): FvProfile | null {
   if (!finite(bodyMassKg, pushOffM) || bodyMassKg <= 0 || pushOffM <= 0) return null
-  const fv = points
-    .filter((p) => finite(p.addedKg, p.jumpHeightCm) && p.addedKg >= 0 && p.jumpHeightCm > 0)
-    .map((p) => {
-      const h = p.jumpHeightCm / 100
-      const m = bodyMassKg + p.addedKg
-      return { f: m * GRAVITY * (h / pushOffM + 1), v: Math.sqrt((GRAVITY * h) / 2) }
-    })
-  if (fv.length < 2) return null
+  const usable = jumpProfilePoints(points.filter((p) => finite(p.addedKg, p.jumpHeightCm) && p.addedKg >= 0 && p.jumpHeightCm > 0))
+  if (!usable) return null
+  const fv = usable.map((p) => {
+    const h = p.jumpHeightCm / 100
+    const m = bodyMassKg + p.addedKg
+    return { f: m * GRAVITY * (h / pushOffM + 1), v: Math.sqrt((GRAVITY * h) / 2) }
+  })
   const n = fv.length
   const mv = fv.reduce((a, p) => a + p.v, 0) / n
   const mf = fv.reduce((a, p) => a + p.f, 0) / n
