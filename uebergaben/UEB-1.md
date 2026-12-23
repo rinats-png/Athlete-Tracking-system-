@@ -12,7 +12,7 @@ Unabhängiges Gegenlesen fremder Zweige: jede neue oder geänderte Zahl gegen da
 | b-testvorbereitung-2 6ca21889 | Ja |
 | b-quellenwortlaut beb33a74 | Ja. Sprachen gelesen; Volltext-Kennzeichen und Evidenzstufen der Pläne nicht an den Quellen geprüft |
 | b-referenzen-3 a58bb14d | Ja |
-| b-uebungsnamen 03bf92b3 | Ja, mit sieben kleinen Änderungen |
+| b-uebungsnamen 4c2c8dc3 | Ja, alle sieben Änderungen im Text gefunden |
 | b-texte-pflicht bcc6760f | Nein, wird neu geliefert (SPR-1) |
 
 ## Dateien und Commits
@@ -29,7 +29,6 @@ Alles auf cloud/b-lueckenquellen 00419a93, Ordner docs/forschung/:
 ## Offene Fehler
 
 1. b-texte-pflicht: falscher Grund, wenn die Gerade nicht fällt; Text dimsNoReference («keine Vergleichswerte» statt «ohne Einstufung»).
-2. b-uebungsnamen: sieben Namen, Liste im Bericht.
 
 ## Schon geprüfte Wege
 
@@ -45,8 +44,7 @@ Alles auf cloud/b-lueckenquellen 00419a93, Ordner docs/forschung/:
 ## Nächster Schritt
 
 1. b-texte-pflicht nach Neulieferung: nur Zuwachs lesen, Mindestlast und beide Gründe prüfen, dazu a11y-axe und Reflow vollständig.
-2. b-uebungsnamen: prüfen, ob die sieben Änderungen drin sind.
-3. b-belegzuordnung 6ccddaa2 (BEL-1): neue Hinweise zu K2, K6, TS8 und TS19 in acht Sprachen. Von mir NICHT gelesen; noch kein Leseauftrag dafür.
+2. b-belegzuordnung 6ccddaa2 (BEL-1), Bitte von Wissenschaft 2: je Sprache sechs Texte in src/data/library/i18n/<lang>/index.json, von mir NICHT gelesen. Hinweise (evidence_note) zu MR_K6, MR_TS19, MR_TS22, MR_K2, MR_TS8, dazu bei MR_K6 der Abstand der letzten schweren Einheit mit «(KYDON-Festlegung)». Deutsch: src/data/library/programIndex.json. Der spanische Satz zu K8 ist drin.
 
 Wartet auf andere:
 - Betreiber: Lizenzzeile der Handballstudie und Feld «License» auf osf.io/rmbqv von Hand ansehen; Versand der Rechteanfragen freigeben.
