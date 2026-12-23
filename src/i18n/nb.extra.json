@@ -7324,6 +7324,7 @@
       "time": "Måltid",
       "remaining": "{{amount}} igjen",
       "one": "Din utgangsverdi. Framgang mot målet vises ved neste måling.",
+      "close": "Avstanden til målet er mindre enn din variasjon: en gjentakelse kan gi et annet utfall.",
       "metAtStart": "Allerede din første måling oppfylte målet.",
       "since": {
         "better": "Forbedringen siden din første måling er større enn din variasjon.",

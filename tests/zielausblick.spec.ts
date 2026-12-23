@@ -33,8 +33,8 @@ test.describe('Zielerreichung: Randfälle', () => {
 
   test('Zielbereich: Abstand zur näheren Grenze, Grenzen zählen als erreicht', () => {
     const goal = { min: 50, max: 60 }
-    expect(goalProgress(series('grip_strength', [40, 45]), 'grip_strength', goal)).toMatchObject({ remaining: 5, percent: 50, side: 'below', reached: false })
-    expect(goalProgress(series('grip_strength', [40, 65]), 'grip_strength', goal)).toMatchObject({ remaining: 5, side: 'above' })
+    expect(goalProgress(series('grip_strength', [40, 45]), 'grip_strength', goal)).toMatchObject({ goal: 50, range: goal, remaining: 5, percent: 50, side: 'below', reached: false })
+    expect(goalProgress(series('grip_strength', [40, 65]), 'grip_strength', goal)).toMatchObject({ goal: 60, remaining: 5, side: 'above' })
     expect(goalProgress(series('grip_strength', [40, 50]), 'grip_strength', goal)).toMatchObject({ reached: true, percent: 100, side: null })
   })
 
@@ -56,13 +56,13 @@ test.describe('Zielerreichung: Randfälle', () => {
     expect(goalProgress(series('grip_strength', [0, 0]), 'grip_strength', 10)).toMatchObject({ current: 0, start: 0, remaining: 10, percent: 0 })
   })
 
-  test('andere Messvariante zählt nicht mit: gerechnet wird in der des angezeigten Ergebnisses', () => {
+  test('andere Messvariante zählt nicht mit: gerechnet wird in der der jüngsten Messung der Reihe', () => {
     const results = [
       mk('farmers_carry', 20, 0, { loadKg: 24 }),
       mk('farmers_carry', 30, 1, { loadKg: 24 }),
       mk('farmers_carry', 90, 2, { loadKg: 40 }),
     ]
-    expect(goalProgress(results, 'farmers_carry', 100, results[1])).toMatchObject({ current: 30, start: 20, count: 2 })
+    expect(goalProgress(results.slice(0, 2), 'farmers_carry', 100)).toMatchObject({ current: 30, start: 20, count: 2 })
     expect(goalProgress(results, 'farmers_carry', 100)).toMatchObject({ current: 90, count: 1, percent: null })
   })
 

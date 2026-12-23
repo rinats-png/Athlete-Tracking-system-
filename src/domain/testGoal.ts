@@ -23,7 +23,10 @@ import { comparableByProtocol } from '@/domain/protocolRevision'
 export type Goal = number | { min: number; max: number }
 
 export interface GoalProgress {
-  goal: Goal
+  /** Der Zielwert; bei einem Bereich die Grenze, die dem Stand am nächsten liegt. */
+  goal: number
+  /** Der gesetzte Zielbereich; `null` bei einem Einzelziel. */
+  range: { min: number; max: number } | null
   current: number
   /** Die erste vergleichbare Messung — der Ausgangspunkt der Strecke. */
   start: number
@@ -63,20 +66,18 @@ const validGoal = (goal: Goal | undefined): goal is Goal =>
 
 /**
  * Fortschritt auf das Ziel. `null`, wenn kein (gültiges) Ziel gesetzt ist oder
- * es zu diesem Test noch keine Messung gibt. `like`: die Messung, deren
- * Variante und Protokoll gelten (etwa das angezeigte Ergebnis); weggelassen =
- * die jüngste.
+ * es zu diesem Test noch keine Messung gibt. Gerechnet wird in der Variante
+ * der jüngsten Messung der übergebenen Reihe.
  */
 export function goalProgress(
   results: StoredResult[],
   testSlug: string,
   goal: Goal | undefined,
-  like?: StoredResult,
 ): GoalProgress | null {
   const test = getTest(testSlug)
   if (!test || !validGoal(goal)) return null
 
-  const series = comparableResults(results, testSlug, undefined, like)
+  const series = comparableResults(results, testSlug)
   if (series.length === 0) return null
 
   const first = series[0]
@@ -93,8 +94,11 @@ export function goalProgress(
   const percent =
     series.length < 2 || metAtStart ? null : reached ? 100 : Math.max(0, Math.min(100, Math.round(((before - now) / before) * 100)))
 
+  const range = typeof goal === 'number' ? null : goal
+
   return {
-    goal,
+    goal: typeof goal === 'number' ? goal : current < (goal.min + goal.max) / 2 ? goal.min : goal.max,
+    range,
     current,
     start,
     count: series.length,
@@ -102,7 +106,7 @@ export function goalProgress(
     reached,
     metAtStart,
     remaining: round2(now),
-    side: typeof goal === 'number' || reached ? null : current < goal.min ? 'below' : 'above',
+    side: !range || reached ? null : current < range.min ? 'below' : 'above',
     sinceStart: series.length < 2 ? null : judgeAgainst(results, latest, [first]).verdict,
   }
 }

@@ -7324,6 +7324,7 @@
       "time": "Zielzeit",
       "remaining": "noch {{amount}}",
       "one": "Dein Ausgangswert. Einen Fortschritt zum Ziel zeigt erst die nächste Messung.",
+      "close": "Der Abstand zum Ziel ist kleiner als deine Schwankung: Eine Wiederholung könnte anders ausgehen.",
       "metAtStart": "Schon deine erste Messung hat dieses Ziel erfüllt.",
       "since": {
         "better": "Die Verbesserung seit deiner ersten Messung ist grösser als deine Schwankung.",

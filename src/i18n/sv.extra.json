@@ -7324,6 +7324,7 @@
       "time": "Måltid",
       "remaining": "{{amount}} kvar",
       "one": "Ditt utgångsvärde. Framsteg mot målet syns vid nästa mätning.",
+      "close": "Avståndet till målet är mindre än din variation: ett omtest kan ge ett annat utfall.",
       "metAtStart": "Redan din första mätning uppfyllde målet.",
       "since": {
         "better": "Förbättringen sedan din första mätning är större än din variation.",

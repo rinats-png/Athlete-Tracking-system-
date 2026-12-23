@@ -7,7 +7,9 @@ import { DurationField } from '@/components/ui/DurationField'
 import { useLocale } from './useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
-import { goalLooksReversed, goalProgress } from '@/domain/testGoal'
+import { evaluateResult } from '@/domain/evaluation'
+import { goalLooksReversed } from '@/domain/testGoal'
+import { ratingContextOf } from '@/features/shared/profileContext'
 import { formatDifference } from '@/lib/resultView'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -16,21 +18,23 @@ import type { StoredResult } from '@/lib/store/localStore'
  *
  * Der Fortschritt zählt ab der ersten Messung, nicht ab null — sonst stünde
  * bei einer Sprintzeit immer über 90 % und der Balken sagte nichts. Gerechnet
- * wird in der Variante der angezeigten Messung; ob der Weg mehr ist als
- * Schwankung, steht getrennt darunter (`domain/testGoal.ts`).
+ * wird über die gemeinsame Auswertung (`domain/evaluation.ts`): Stand der
+ * angezeigten Messung in ihrer Variante. Darunter getrennt, ob der Weg und der
+ * Abstand mehr sind als Schwankung.
  */
 export function GoalBlock({ result }: { result: StoredResult }) {
   const testSlug = result.testSlug
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, saveProfile } = useAppData()
+  const { data, saveProfile, coachMaxAge } = useAppData()
   const test = getTest(testSlug)
   const goal = data.profile.testGoals[testSlug]
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState<number | null>(goal ?? null)
 
   if (!test) return null
-  const progress = goalProgress(data.results, testSlug, goal, result)
+  const evaluation = evaluateResult(data.results, result, { context: ratingContextOf(data.profile), goal, maxAge: coachMaxAge }).goal
+  const progress = evaluation.available ? evaluation.progress : null
   const shown = (v: number) => formatDifference(testSlug, v, locale, { near: v, signed: false })
   // Zeiten wie beim Erfassen in Minuten und Sekunden.
   const duration = test.fields.find((f) => f.key === test.primaryMetric)?.type === 'duration'
@@ -129,6 +133,7 @@ export function GoalBlock({ result }: { result: StoredResult }) {
             : progress.metAtStart && progress.reached
               ? t('outlook.goal.metAtStart')
               : t(`outlook.goal.since.${progress.sinceStart}`)}
+          {evaluation.available && evaluation.certainty === 'within_noise' && ` ${t('outlook.goal.close')}`}
         </p>
       )}
       <Button variant="ghost" size="sm" className="mt-1 -ml-2" onClick={() => setEditing(true)}>

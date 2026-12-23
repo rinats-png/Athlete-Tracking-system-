@@ -7324,6 +7324,7 @@
       "time": "Temps visé",
       "remaining": "encore {{amount}}",
       "one": "Ta valeur de départ. La progression vers l’objectif apparaît à la prochaine mesure.",
+      "close": "L’écart à l’objectif est inférieur à ta variation : une répétition pourrait donner un autre résultat.",
       "metAtStart": "Ta première mesure atteignait déjà cet objectif.",
       "since": {
         "better": "L’amélioration depuis ta première mesure dépasse ta variation.",

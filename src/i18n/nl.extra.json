@@ -7324,6 +7324,7 @@
       "time": "Streeftijd",
       "remaining": "nog {{amount}}",
       "one": "Je uitgangswaarde. Vooruitgang naar het doel zie je vanaf de volgende meting.",
+      "close": "De afstand tot het doel is kleiner dan je variatie: een herhaling kan anders uitvallen.",
       "metAtStart": "Je eerste meting voldeed al aan dit doel.",
       "since": {
         "better": "De verbetering sinds je eerste meting is groter dan je variatie.",

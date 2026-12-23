@@ -7324,6 +7324,7 @@
       "time": "Target time",
       "remaining": "{{amount}} to go",
       "one": "Your starting value. Progress towards the goal shows from the next measurement.",
+      "close": "The distance to the goal is smaller than your variation: a repeat could turn out differently.",
       "metAtStart": "Your first measurement already met this goal.",
       "since": {
         "better": "The improvement since your first measurement is larger than your variation.",

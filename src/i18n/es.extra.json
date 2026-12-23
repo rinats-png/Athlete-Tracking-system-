@@ -7324,6 +7324,7 @@
       "time": "Tiempo objetivo",
       "remaining": "faltan {{amount}}",
       "one": "Tu valor de partida. El avance hacia el objetivo se verá con la próxima medición.",
+      "close": "La distancia al objetivo es menor que tu variación: una repetición podría salir de otra forma.",
       "metAtStart": "Tu primera medición ya cumplía este objetivo.",
       "since": {
         "better": "La mejora desde tu primera medición supera tu variación.",
