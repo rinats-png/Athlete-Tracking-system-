@@ -135,6 +135,26 @@ test('trägt das Gerät inzwischen einen anderen Bestand, endet die Freigabe, un
   expect(again.k.nebenwege.endedShares()).toEqual([{ athleteId: 'athlete-1', category: 'lab', coachId: TRAINER, why: 'entry' }])
 })
 
+/** Unter derselben Kennung steht jetzt ein leerer Anfang, wie nach dem Wechsel in ein Team. */
+const leererAnfang = (g: Geraet) => g.edit('athlete-1', () => ({ health: person('athlete-1', '').health, deletions: [] }))
+
+test('unter derselben Kennung steht inzwischen ein leerer Anfang ohne Einwilligung: die Freigabe endet, und die App sagt warum', async () => {
+  const { server, a } = await shared()
+  remove(a, 'l1')
+  leererAnfang(a)
+  expect(await look(a)).toBe(true)
+  expect(server.shares).toEqual([])
+  expect(a.k.nebenwege.endedShares()).toEqual([{ athleteId: 'athlete-1', category: 'lab', coachId: TRAINER, why: 'entry' }])
+})
+
+test('ein leerer Anfang, aber hier wurde nichts gelöscht: die Freigabe bleibt, wie sie ist', async () => {
+  const { server, a, was } = await shared()
+  leererAnfang(a)
+  await look(a)
+  expect(await read(server)).toEqual(was)
+  expect(a.k.nebenwege.endedShares()).toEqual([])
+})
+
 test('auf einem anderen Gerät gelöscht, das die Freigabe nicht erteilt hat', async () => {
   const { server, a, was } = await shared()
   const b = ownTab(await Geraet.neu(server, storeOf(person('athlete-1', 'Ada'))))

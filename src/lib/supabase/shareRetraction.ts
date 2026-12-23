@@ -1,6 +1,6 @@
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import type { HealthCategory } from '@/lib/store/schema'
-import { LIST_OF, grantsStanding, mergeConsents, wasEverWithdrawn } from '@/domain/healthConsent'
+import { LIST_OF, grantsStanding, hasConsent, mergeConsents, wasEverWithdrawn } from '@/domain/healthConsent'
 import { entryMark, isWithdrawal, mayRun, mergeNotes, type ShareNote } from '@/lib/health/shareNotes'
 import { hashOf } from '@/domain/syncRecords'
 import { sha256Hex } from './calendarFeed'
@@ -34,7 +34,7 @@ import { placeCopy } from './shareCopy'
  * GEKÜRZT WIRD, NICHT AUFGEFRISCHT: in die neue Abschrift kommt nur, was schon in
  * der alten stand, in derselben Fassung und unter demselben Datum. Neues oder
  * Geändertes gibt der Mensch frei, nie die App. Lässt sich nicht kürzen (fremder
- * Bestand, kein Schlüssel des Trainers, unbekannter Inhalt), endet die Freigabe,
+ * oder leerer Bestand, kein Schlüssel des Trainers, unbekannter Inhalt), endet die Freigabe,
  * und das Gesundheitsprofil sagt es.
  *
  * Die Phrase braucht es dafür nicht, und der ausgeschaltete Abgleich hält es
@@ -141,8 +141,12 @@ async function retract(store: () => Store): Promise<boolean> {
     // Wie die Person jetzt dasteht: seit dem Nachsehen kann noch etwas gelöscht worden sein.
     const athlete = own() ? store().athletes.find((a) => a.id === share.athlete_id) : undefined
     if (!athlete || !at) return 'end'
-    if (!from.ok || from.userId !== userId) return 'open'
     const category = share.category as HealthCategory
+    // Hier gelöscht, und jetzt steht unter dieser Kennung jemand ohne Einwilligung (der leere Anfang in einem Team): der
+    // Bestand von damals kommt vielleicht nie zurück, und bis dahin läse der Trainer weiter. Ohne Vormerkung fehlt die
+    // Einwilligung diesem Gerät vielleicht nur noch: dann wartet es.
+    if (!hasConsent(athlete.health, category) && readRetractions(userId).some((p) => p.athleteId === athlete.id && p.category === category)) return 'end'
+    if (!from.ok || from.userId !== userId) return 'open'
     const outcome = await placeCopy(
       from,
       athlete.health,
