@@ -1,8 +1,10 @@
 import { expect, test } from '@playwright/test'
 import { readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { loadContentRoots } from '../src/i18n/contentRegistry'
+import { ARCHIVED_REFERENCES } from '../src/data/referencesArchive'
+import { augmentContent, loadContentRoots, registerLateContent } from '../src/i18n/contentRegistry'
 import { APP_LOCALES } from '../src/i18n/locales'
+import { PLAN_OFF_REASON, PLAN_ON, openGuest } from './helpers'
 
 /**
  * Steht jede Datei mit zweisprachigen Texten im Verzeichnis `contentRegistry.ts`?
@@ -12,10 +14,8 @@ import { APP_LOCALES } from '../src/i18n/locales'
  * von `pricing.ts` und `protocolV1.ts` in eigene Dateien wanderten (31 Texte).
  */
 
-/** Dateien, die mit Absicht oder als bekannte Lücke fehlen. Neue nur mit Grund. */
+/** Dateien, die mit Absicht fehlen. Neue nur mit Grund. */
 const AUSNAHMEN: Record<string, string> = {
-  'src/data/exercises.ts': 'bekannte Lücke: Übungsnamen nur deutsch und englisch',
-  'src/data/referencesArchive.ts': 'bekannte Lücke: frühere Einordnungen nur deutsch und englisch',
   'src/data/referencesBase.ts': 'nur `PROTOKOLLHINWEIS` für Gruppen, die an keine Referenz gebunden sind',
   'src/data/referenceBase/texte.ts': 'gezeigt wird nur, was `referencesBase.ts` an eine Referenz bindet; das erreicht das Verzeichnis',
 }
@@ -23,6 +23,9 @@ const AUSNAHMEN: Record<string, string> = {
 const wurzel = fileURLToPath(new URL('../', import.meta.url))
 const dateien = (dir: string): string[] =>
   readdirSync(wurzel + dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? dateien(`${dir}/${e.name}`) : /\.tsx?$/.test(e.name) ? [`${dir}/${e.name}`] : []))
+
+/** Das Verzeichnis und was erst mit seinem Bildschirm kommt (`registerLateContent`). */
+const alleInhalte = async () => [...(await loadContentRoots()), ARCHIVED_REFERENCES]
 
 type Paar = { de: string; en: string }
 /** Alle `{ de, en }`-Objekte unter `node`, wie `augmentContent` sie findet. */
@@ -37,7 +40,7 @@ function paare(node: unknown, found = new Set<Paar>(), seen = new WeakSet<object
 
 test('jeder zweisprachige Text einer Datendatei wird vom Verzeichnis erreicht', async () => {
   test.setTimeout(120_000)
-  const erreicht = paare(await loadContentRoots())
+  const erreicht = paare(await alleInhalte())
   const fehlt: Record<string, string[]> = {}
   let geprueft = 0
   for (const datei of [...dateien('src/data'), ...dateien('src/domain')]) {
@@ -58,9 +61,46 @@ test('jeder zweisprachige Text einer Datendatei wird vom Verzeichnis erreicht', 
 })
 
 test('was das Verzeichnis erreicht, hat in jeder Sprache eine Übersetzung', async () => {
-  const texte = [...new Set([...paare(await loadContentRoots())].map((p) => p.en))]
+  const texte = [...new Set([...paare(await alleInhalte())].map((p) => p.en))]
   for (const lang of APP_LOCALES.filter((l) => l !== 'de' && l !== 'en')) {
     const tabelle = JSON.parse(readFileSync(`${wurzel}src/i18n/content/${lang}.json`, 'utf8')) as Record<string, string>
     expect.soft(texte.filter((en) => !tabelle[en]), lang).toEqual([])
+  }
+})
+
+test('Übungsnamen und Archiv: übersetzt, je Sprache eindeutig', async () => {
+  const { EXERCISES } = await import('../src/data/exercises')
+  for (const lang of ['fr', 'es', 'nl', 'sv', 'da', 'nb']) {
+    const tabelle = JSON.parse(readFileSync(`${wurzel}src/i18n/content/${lang}.json`, 'utf8')) as Record<string, string>
+    expect([...paare(ARCHIVED_REFERENCES)].map((p) => p.en).filter((en) => !tabelle[en]), lang).toEqual([])
+    const namen = EXERCISES.map((e) => tabelle[e.name.en])
+    expect(EXERCISES.filter((_, i) => !namen[i]).map((e) => e.key), lang).toEqual([])
+    expect(new Set(namen).size, `${lang}: zwei Übungen mit demselben Namen`).toBe(namen.length)
+  }
+})
+
+test('spät geladene Inhalte: übersetzt, ob die Sprache vorher oder nachher kommt', async () => {
+  // Eigene Sprache und eigener Text: Die Kataloge teilt sich dieser Prüflauf mit anderen Dateien.
+  const text = 'only in this test case'
+  const root = { note: { de: 'nur in diesem Prüffall', en: text } as Record<string, string> }
+  await augmentContent('x1', { [text]: 'eins' })
+  registerLateContent(root)
+  await augmentContent('x2', { [text]: 'zwei' })
+  expect(root.note).toMatchObject({ x1: 'eins', x2: 'zwei' })
+})
+
+test('das Archiv gehört nicht zu den Inhalten, die jeder Start lädt', () => {
+  expect(readFileSync(`${wurzel}src/i18n/contentRegistry.ts`, 'utf8')).not.toContain('referencesArchive')
+})
+
+test('Bildschirm: Übungssuche in jeder Sprache', async ({ page }) => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
+  await openGuest(page)
+  for (const [lang, suche, name] of [['fr', 'fentes', 'Fentes'], ['es', 'zancadas', 'Zancadas'], ['nl', 'ausfall', 'Lunges'], ['sv', 'utfallssteg', 'Utfallssteg'], ['da', 'lunges', 'Lunges'], ['nb', 'utfall', 'Utfall']]) {
+    await page.evaluate((l) => localStorage.setItem('kydon.locale', l), lang)
+    await page.goto('/plan/uebungen', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('exercise-library').getByRole('radio').nth(1).click()
+    await page.getByTestId('exlib-search').fill(suche)
+    await expect(page.getByTestId('exlib-item-lunge')).toContainText(name)
   }
 })
