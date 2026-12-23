@@ -5,9 +5,11 @@ import { TEST_CATALOG } from '../src/data/testCatalog'
 import { REFERENCES } from '../src/data/references'
 import type { ReferenceEntry } from '../src/data/referenceModel'
 import { COMPARISON_LIMITS, comparisonKindsOf, comparisonLimitKey, evaluateResult, evaluationGapKey, kindOfEntry, rankInterval, UNDEFINED_MEASURE, type ComparisonEvaluation, type EvaluationOptions } from '../src/domain/evaluation'
+import { PROTOCOL_DEVIATIONS, protocolDeviationKey } from '../src/domain/protocolDeviation'
 import { shownRank } from '../src/domain/rankDisplay'
 import type { RatingContext } from '../src/domain/referenceSelection'
 import type { StoredResult } from '../src/lib/store/localStore'
+import { openGuest } from './helpers'
 import { withReference } from './referenceFixture'
 
 /**
@@ -326,6 +328,7 @@ test.describe('Bestand', () => {
         ...COMPARISON_LIMITS.map((l) => comparisonLimitKey(l)!),
         ...(['no_norm', 'no_dataset', 'first', 'no_goal', 'undefined_measure', 'no_reference', 'license_pending'] as const).map((g) => evaluationGapKey(LEER, g)),
         'evaluation.rank', 'evaluation.rankNote',
+        ...Object.keys(PROTOCOL_DEVIATIONS).map((slug) => `evaluation.deviation.${slug}`),
       ]
       for (const k of keys) expect(typeof text(k), `${lang}: ${k}`).toBe('string')
       for (const v of ['{{rank}}', '{{from}}', '{{to}}']) expect(text('evaluation.rank'), lang).toContain(v)
@@ -333,8 +336,35 @@ test.describe('Bestand', () => {
     expect(comparisonLimitKey('within_noise')).toBeNull()
   })
 
+  test('abweichender Ablauf: Hinweis an jedem Eintrag der fünf Tests, an keinem anderen, und nicht für eine andere Quelle', () => {
+    for (const slug of Object.keys(PROTOCOL_DEVIATIONS)) expect(REFERENCES.some((e) => e.testSlug === slug), slug).toBe(true)
+    for (const e of REFERENCES) expect(protocolDeviationKey(e), e.id).toBe(e.testSlug in PROTOCOL_DEVIATIONS ? `evaluation.deviation.${e.testSlug}` : null)
+    expect(protocolDeviationKey({ testSlug: 'pull_up_max_reps', source: quelle(500) })).toBeNull()
+  })
+
   test('die Übersicht je Test passt zum Code (npm run status:auswertungen -- --stand)', () => {
     const aus = execFileSync('node', ['scripts/auswertungsarten.mjs', '--pruefen'], { encoding: 'utf8' })
     expect(aus).toContain(`Tests: ${TEST_CATALOG.length}`)
   })
+})
+
+test('Oberfläche: der abweichende Ablauf steht sichtbar am Vergleich, auch auf Dänisch', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate(() => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    Object.assign(store.athletes[0].profile, { sex: 'male', birthDate: '2007-01-01' })
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+  })
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto('/tests/pull_up_max_reps')
+  await page.getByTestId('variant-pullGrip').selectOption('1')
+  await page.locator('main input[inputmode="decimal"], main input[inputmode="numeric"], main input[type="number"]').first().fill('9')
+  await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+  await page.waitForURL('**/ergebnis/**')
+  const hinweis = page.getByTestId('protocol-deviation').filter({ visible: true }).first()
+  await expect(hinweis).toContainText('an einem Balken gezogen')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  await page.evaluate(() => localStorage.setItem('kydon.locale', 'da'))
+  await page.reload()
+  await expect(hinweis).toContainText('ikke i en stang')
 })
