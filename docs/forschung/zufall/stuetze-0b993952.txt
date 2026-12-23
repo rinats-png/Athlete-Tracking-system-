@@ -28,3 +28,5 @@ Ohne Code der App:
 8 davor, bleibend 3 SD     Meldungen  58.0 % | gestützt  72.2 %
 bleibend 2 SD: Meldungen 3493, davon «nicht gestützt» 59 %; davon mit Trendwort «besser» daneben 42 %; Reihen mit mindestens einem solchen Fall bis zur 6. Messung 14 %
 bleibend 3 SD: Meldungen 5592, davon «nicht gestützt» 42 %; davon mit Trendwort «besser» daneben 59 %; Reihen mit mindestens einem solchen Fall bis zur 6. Messung 23 %
+
+Grosser Lauf ohne Code der App, 4 Mio. Reihen, nichts verändert: gestützt 20.7 % (4 davor), 13.0 % (8 davor)

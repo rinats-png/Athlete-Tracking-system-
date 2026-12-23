@@ -1,0 +1,8 @@
+4 davor, nichts verändert   Satz erscheint   1232-mal; falsch gegen dieselbe Grenze 10.6 %; daneben eigenes Urteil «besser/schlechter» 5.2 %
+4 davor, Ausreisser 4 SD    Satz erscheint  20807-mal; falsch gegen dieselbe Grenze 3.2 %; daneben eigenes Urteil «besser/schlechter» 0.2 %
+4 davor, bleibend 2 SD      Satz erscheint   3273-mal; falsch gegen dieselbe Grenze 0.4 %; daneben eigenes Urteil «besser/schlechter» 0.2 %
+4 davor, +2 SD, dann −2 SD  Satz erscheint   7458-mal; falsch gegen dieselbe Grenze 44.0 %; daneben eigenes Urteil «besser/schlechter» 18.2 %
+8 davor, nichts verändert   Satz erscheint   1617-mal; falsch gegen dieselbe Grenze 5.1 %; daneben eigenes Urteil «besser/schlechter» 5.1 %
+8 davor, Ausreisser 4 SD    Satz erscheint  31539-mal; falsch gegen dieselbe Grenze 2.7 %; daneben eigenes Urteil «besser/schlechter» 2.3 %
+8 davor, bleibend 2 SD      Satz erscheint   5978-mal; falsch gegen dieselbe Grenze 0.1 %; daneben eigenes Urteil «besser/schlechter» 0.1 %
+8 davor, +2 SD, dann −2 SD  Satz erscheint  12273-mal; falsch gegen dieselbe Grenze 39.7 %; daneben eigenes Urteil «besser/schlechter» 39.8 %

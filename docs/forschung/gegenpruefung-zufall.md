@@ -135,7 +135,7 @@ Skript `scripts/forschung/zufall-erkennung.mjs`, Ausgabe `zufall/erkennung-f777d
 
 | Lage (4 / 8 Messungen davor) | Bericht der Sitzung | mit der App | ohne Code der App |
 |---|---|---|---|
-| nichts verändert | 20 / 14 % | 21 / 12 % | 20 / 12 % |
+| nichts verändert | 20 / 14 % | 21 / 12 % | 20 / 12 % (grosser Lauf: 21 / 13 %) |
 | Ausreisser, 4 Schwankungsbreiten | 4 / 3 % | 3 / 3 % | 4 / 3 % |
 | bleibend 2 | 54 / 52 % | 55 / 53 % | 55 / 52 % |
 | bleibend 3 | 69 / 73 % | 69 / 73 % | 70 / 72 % |
@@ -148,7 +148,7 @@ Auch die Tabelle «spätestens bei der 2. und 6. Messung» stimmt auf höchstens
    - am Ergebnis: «Die nächste Messung liegt für sich allein nicht ausserhalb deiner üblichen Schwankung. Mehr sagt die Richtung der ganzen Messreihe.»
    - an der nächsten Messung: «Die Messung davor lag ausserhalb deiner üblichen Schwankung, diese für sich allein nicht. Mehr sagt die Richtung der ganzen Messreihe.»
 2. **Klein:** Der Satz bei «gestützt» beschreibt noch die alte Regel («deutlich auf derselben Seite, und zusammen …»). Falsch ist er nicht. Genauer: «Auch die nächste Messung liegt für sich allein ausserhalb deiner üblichen Schwankung, in derselben Richtung.»
-3. **Klein, Bericht und Kommentar:** 12 statt 14 % bei acht Messungen davor. Unter «noch offen» steht weiter «7 bis 12 %» beim Cockpit; das ist überholt (höchstens 0,2 %).
+3. **Klein, Bericht und Kommentar:** 13 statt 14 % bei acht Messungen davor. Unter «noch offen» steht weiter «7 bis 12 %» beim Cockpit; das ist überholt (höchstens 0,2 %).
 
 ## Übrige Punkte aus c7d8b159
 
@@ -161,3 +161,13 @@ Auch die Tabelle «spätestens bei der 2. und 6. Messung» stimmt auf höchstens
 Typprüfung ohne Fehler, sieben Sprachdateien stimmig, 271 Prüffälle aus neun Dateien bestanden, acht Beispielreihen am Bildschirm. Keine Baudateien im Zweig. Nicht geprüft: die ganze Suite.
 
 Nachtrag: Der erste Vorschlag endete mit «Ob sich etwas verändert hat, bleibt offen». Das hätte neben «Richtung der Messreihe: besser» wieder widersprochen und ist ersetzt. Stand 2a3c67ef enthält noch einen Zwischenwortlaut mit demselben Mangel.
+
+# Zuwachs bis fb560d77
+
+23.12.2026, KI-Prüfung, nur der Unterschied zu 0b993952. **Nach einer letzten Textänderung übernehmbar.**
+
+- **Zahl berichtigt:** 21 / 13 % ist richtig. Ein grosser Lauf mit 4 Millionen Reihen ergibt 20,7 / 13,0 %; die 12 % oben waren Rechenrauschen.
+- **Verweis auf die Richtung der Messreihe:** erscheint nur, wo sie angezeigt wird, und widerspricht dem Trendwort nicht mehr.
+- **Mangel, aus meinem eigenen Vorschlag:** Liegt die nächste Messung weit in der **Gegenrichtung**, ist der Satz falsch. Beispiel 2500, 2520, 2480, 2500, 2600, 2300 m: Oben steht «Schlechter, mehr als die übliche Schwankung», unten «Die Messung davor lag ausserhalb deiner üblichen Schwankung, diese für sich allein nicht». Ohne echte Veränderung betrifft das 5 bis 11 % der Fälle, in denen der Satz erscheint, bei einem Wechsel von +2 auf −2 Schwankungsbreiten rund 40 %.
+- **Behebung nur im Text:** «… für sich allein nicht **in derselben Richtung** …». Das ist immer wahr. Wortlaut für acht Sprachen an die Sitzung Bewertung A gegeben.
+- Typprüfung ohne Fehler, 108 Prüffälle aus sechs Dateien bestanden, vier Beispielreihen am Bildschirm.
