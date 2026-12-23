@@ -94,14 +94,17 @@ export function SensitiveConsentSetting() {
   const { mode, role, syncTarget } = useAppData()
   const [record, setRecord] = useState(readSensitiveConsent)
   const [removal, setRemoval] = useState(removalOpen)
-  const [asking, setAsking] = useState(false)
+  // Galt eine Zusage von hier nicht, steht die Frage gleich wieder da.
+  const [asking, setAsking] = useState(() => readSensitiveConsent().overruled === true)
   const [age, setAge] = useState(false)
   const [busy, setBusy] = useState(false)
   useEffect(
     () =>
       onSensitiveConsentChange(() => {
-        setRecord(readSensitiveConsent())
+        const now = readSensitiveConsent()
+        setRecord(now)
         setRemoval(removalOpen())
+        if (now.overruled) setAsking(true)
       }),
     [],
   )
@@ -122,7 +125,7 @@ export function SensitiveConsentSetting() {
     // Ist der Abgleich ausgeschaltet, bleibt er es: dann gilt die Wahl beim Wiedereinschalten.
     if (syncEnabled()) await syncOnce(syncTarget).catch(() => null)
     setBusy(false)
-    setAsking(false)
+    setAsking(readSensitiveConsent().overruled === true)
     setAge(false)
   }
 
@@ -132,6 +135,7 @@ export function SensitiveConsentSetting() {
       <p className="mt-1 text-ink-muted" data-testid="sensitive-setting-state" data-state={record.state}>
         {t(`sensitiveConsent.state.${record.state}`)}
       </p>
+      {record.overruled && !busy && <p className="mt-1" role="status" data-testid="sensitive-overruled">{t('sync.consentOverruled')}</p>}
       {record.pending && <p className="mt-1 text-ink-muted">{t('sensitiveConsent.pending')}</p>}
       {removal && !busy && <p className="mt-1 text-ink-muted" data-testid="sensitive-removal">{t(removal === 'team' ? 'sync.removalTeam' : 'sync.removalOpen')}</p>}
       {record.state === 'granted' ? (

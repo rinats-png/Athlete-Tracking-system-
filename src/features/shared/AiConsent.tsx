@@ -21,14 +21,18 @@ export function AiConsentPanel({ onDone }: { onDone: (granted: boolean) => void 
   const [age, setAge] = useState(false)
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [overruled, setOverruled] = useState(false)
   const points = ['what', 'notSent', 'who', 'label', 'voluntary'] as const
 
   const accept = async () => {
     setBusy(true)
     setFailed(false)
+    setOverruled(false)
     const ok = await grantAiConsent(age)
     setBusy(false)
-    if (ok) onDone(true)
+    if (ok === true) onDone(true)
+    // Dort war widerrufen, und das wusste hier niemand: sagen und noch einmal fragen.
+    else if (ok === 'withdrawn') setOverruled(true)
     else setFailed(true)
   }
 
@@ -56,6 +60,7 @@ export function AiConsentPanel({ onDone }: { onDone: (granted: boolean) => void 
           {t('aiConsent.decline')}
         </Button>
       </div>
+      {overruled && <p role="alert" className="mt-2 text-ink-secondary" data-testid="ai-consent-overruled">{t('sync.consentOverruled')}</p>}
       {failed && <p role="alert" className="mt-2 text-critical" data-testid="ai-consent-failed">{t('aiConsent.failed')}</p>}
     </div>
   )

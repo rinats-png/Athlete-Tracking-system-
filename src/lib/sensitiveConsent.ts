@@ -34,6 +34,13 @@ export interface SensitiveConsentRecord {
   /** Bei einer Wahl aus der Registrierung: für welches Konto sie gilt. */
   email: string | null
   at: string | null
+  /**
+   * Die Widerrufe, von denen dieses Gerät wusste, als gewählt wurde, wie sie auf dem Server stehen (`withdrawn_at`).
+   * Nur sie löst eine Zusage ab, die erst später dort ankommt; jeder andere gilt. Fehlt es, war keiner bekannt.
+   */
+  knew?: string[]
+  /** Eine Zusage von hier galt nicht: dort war widerrufen, und das wusste hier niemand. Der Mensch erfährt es und wählt neu. */
+  overruled?: boolean
 }
 
 const EVENT = 'kydon:sensitive-consent'
@@ -49,8 +56,8 @@ function parse(raw: string | null): SensitiveConsentRecord {
   if (!raw) return UNSET
   const v = JSON.parse(raw) as Partial<SensitiveConsentRecord> & { version?: string }
   const kind: SensitiveConsentKind = v.kind === 'coach' ? 'coach' : 'self'
-  const base = { kind, pending: v.pending === true, ageConfirmed: v.ageConfirmed === true, email: typeof v.email === 'string' ? v.email : null, at: typeof v.at === 'string' ? v.at : null }
-  if (v.state === 'withdrawn') return { ...base, state: 'withdrawn' }
+  const base = { kind, pending: v.pending === true, ageConfirmed: v.ageConfirmed === true, email: typeof v.email === 'string' ? v.email : null, at: typeof v.at === 'string' ? v.at : null, ...(Array.isArray(v.knew) ? { knew: v.knew.filter((x) => typeof x === 'string') } : {}) }
+  if (v.state === 'withdrawn') return { ...base, state: 'withdrawn', ...(v.overruled === true ? { overruled: true } : {}) }
   // Eine Einwilligung zu einer älteren Fassung gilt nicht mehr.
   if (v.state === 'granted' && v.version === SENSITIVE_CONSENT_VERSION) return { ...base, state: 'granted' }
   return UNSET
@@ -113,6 +120,9 @@ export function chooseSensitiveConsent(choice: {
 }): SensitiveConsentRecord {
   adoptOldConsent()
   const granted = choice.granted && choice.ageConfirmed
+  // Aus der Registrierung weiss die Wahl von nichts: Wer ein Konto anlegt, sieht nicht, was darin schon steht.
+  const before = choice.email ? UNSET : readSensitiveConsent()
+  const knew = [...(before.pending ? (before.knew ?? []) : []), ...(before.state === 'withdrawn' && before.at ? [before.at] : [])].slice(-20)
   const record: SensitiveConsentRecord = {
     state: granted ? 'granted' : 'withdrawn',
     kind: choice.kind,
@@ -120,6 +130,7 @@ export function chooseSensitiveConsent(choice: {
     ageConfirmed: granted,
     email: choice.email?.trim().toLowerCase() || null,
     at: new Date().toISOString(),
+    ...(knew.length > 0 ? { knew } : {}),
   }
   writeSensitiveConsent(record, record.email ? null : (storedUser()?.id ?? readSyncOwner()))
   return record

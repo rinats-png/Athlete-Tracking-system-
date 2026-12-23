@@ -1,3 +1,4 @@
+import type { RatingContext } from '@/domain/referenceSelection'
 import { blockReport, uniqueCompletions, type BlockReport } from '@/domain/trainingBlock'
 import type { StoredResult, StoredTrainingBlock } from '@/lib/store/localStore'
 
@@ -35,9 +36,9 @@ export interface Development {
 
 export const DEVELOPMENT_WEEKS = 12
 
-export function developmentOf(blocks: StoredTrainingBlock[], results: StoredResult[], today: string): Development {
+export function developmentOf(blocks: StoredTrainingBlock[], results: StoredResult[], today: string, context?: RatingContext): Development {
   const list = [...blocks].sort((a, b) => b.startDay.localeCompare(a.startDay)).map((block) => {
-    const report = blockReport(block, results, today)
+    const report = blockReport(block, results, today, context)
     return { block, report, measured: report.metrics.filter((m) => m.status === 'measured').length, open: report.metrics.filter((m) => m.status === 'open').length }
   })
   const thisMonday = mondayOf(today)

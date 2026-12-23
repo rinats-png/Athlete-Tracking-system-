@@ -474,6 +474,8 @@
     "run_economy_score": "Loopeconomie (benadering)",
     "css_speed_m_s": "Kritische zwemsnelheid",
     "css_pace_s_100m": "CSS-tempo per 100 m",
+    "thresholdPaceS100": "Drempeltempo per 100 m",
+    "strokeLengthM": "Slaglengte",
     "total_time_s": "Totale tijd",
     "run_total_s": "Looptijd totaal",
     "station_total_s": "Stationtijd totaal",
@@ -525,7 +527,6 @@
     "race_station_change": "Kleinste verandering per station",
     "press10RmKg": "Press 10RM",
     "rsi": "Reactieve krachtindex (RSI)",
-    "reps": "Herhalingen",
     "durationSeconds": "Tijd",
     "peakForceN": "Piekkracht",
     "reboundHeightCm": "Spronghoogte",
@@ -746,6 +747,7 @@
       "no_reference": "Voor deze test bestaat geen robuuste referentie. De waarde blijft vergelijkbaar met jezelf.",
       "anchor_only": "De bron noemt slechts één ankerwaarde, geen verdeling — dat toont een afstand, geen niveau.",
       "median_only": "De bron noemt alleen de groepsmediaan, geen spreiding — dat toont een afstand, geen niveau.",
+      "source_band": "De bron gebruikt eigen banden. KYDON zet die niet om in een niveau.",
       "orientation_only": "Het protocol of de groep van de bron past niet precies bij je meting. De vergelijking staat er daarom alleen ter oriëntatie, met een opmerking over het verschil — een niveau volgt daar niet uit.",
       "small_sample": "De vergelijkingsgroep telt maar 30 tot 49 personen. Daarom zie je alleen de middelste waarde als grove oriëntatie; een niveau of rang zou met zo weinig personen niet betrouwbaar zijn.",
       "field_only": "Er wordt alleen vergeleken met mensen die aan wedstrijden hebben meegedaan, niet met iedereen die traint. Daarom staat hier de vergelijking met het wedstrijdveld, maar geen niveau.",
@@ -791,6 +793,7 @@
     "axisNoRatingShort": "geen referentie",
     "axisUnmeasured": "nog niet gemeten",
     "strengths": "Je sterke punten",
+    "unrated": "Gemeten assen zonder niveau: {{count}}. De beschikbare vergelijkingswaarden zijn daarvoor niet voldoende; elk resultaat noemt de reden.",
     "noStrengths": "Sterke punten vereisen minstens drie gemeten assen.",
     "potential": "Grootste potentieel",
     "potentialBody": "De diagnostiek tot nu toe toont hier de meeste ruimte voor verbetering.",
@@ -806,7 +809,7 @@
     "why": "Waarom?",
     "reasons": {
       "never_measured": "Deze test ontbreekt nog in het profiel.",
-      "overdue": "De laatste meting is ouder dan het ingestelde interval.",
+      "overdue": "De laatste meting is ouder dan het interval: jouw instelling, anders de KYDON-standaard.",
       "feeds_weak_axis": "De test voedt de as met de grootste openstaande informatiebehoefte.",
       "questionable_last": "Het laatste resultaat staat met voorbehoud.",
       "reference": "Er is een referentie voor jou — de waarde kan worden geclassificeerd.",
@@ -984,6 +987,7 @@
     "step3Hint": "Pas hierna wordt iets weggeschreven.",
     "willImport": "{{count}} waarden worden geïmporteerd.",
     "willSkip": "{{count}} rijen worden weggelaten — meestal ontbreekt de datum of bevat de rij geen getal.",
+    "outside": "Niet overgenomen omdat de waarde buiten de grenzen van de test valt of de datum in de toekomst ligt: {{count}}",
     "needDate": "Zonder datumkolom kan niets worden geïmporteerd: een meting zonder tijdstip heeft geen historie.",
     "day": "Datum",
     "value": "Waarde",
@@ -1134,6 +1138,7 @@
     "evidence_one": "uit {{count}} meting",
     "evidence_other": "uit {{count}} metingen",
     "noDiscipline": "Zonder gekozen discipline is er geen eis om het profiel tegen af te lezen. Kies er een in je profiel.",
+    "unrated": "Gemeten, maar zonder niveau:",
     "tooFew": "Zodra één as van je discipline is gedekt, toont dit waar de tijd thuishoort.",
     "unmeasured": "Nog niet gemeten — de grootste onbekende, geen bevinding:",
     "pending": "Hiervoor heeft KYDON nog geen meetwaarde:",
@@ -1733,6 +1738,7 @@
       "title": "Grootste meetbare kloof",
       "body": "In het huidige profiel ligt deze as op percentiel {{score}}, bij een hoge eis van de discipline. Een meetbare kloof is geen oorzaak van de wedstrijdprestatie.",
       "none": "In het huidige profiel ligt geen as met een hoge eis onder het midden van de referentie.",
+      "unknown": "Nog niet te bepalen.",
       "open": "Naar het prestatieprofiel"
     },
     "session": {
@@ -1784,6 +1790,7 @@
       "retest": {
         "chip": "Hertest nodig",
         "sub": "Laatst gemeten op {{date}} · interval {{days}} dagen",
+        "subDefault": "Laatst gemeten op {{date}} · interval {{days}} dagen (KYDON-standaard)",
         "go": "Opnieuw meten"
       },
       "state": {

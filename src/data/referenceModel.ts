@@ -184,6 +184,13 @@ export interface ReferenceEntry {
    */
   fieldRanking?: boolean
   /**
+   * Die Quelle erhebt selbst den Anspruch einer Norm für genau diese Gruppe und dieses
+   * Protokoll, und das ist fachlich geprüft. Viele Personen allein genügen nicht: ohne
+   * dieses Kennzeichen ist eine Verteilung ein empirischer Vergleich ohne Stufe
+   * (`src/domain/evaluation.ts`). Zurzeit trägt es kein Eintrag.
+   */
+  normative?: boolean
+  /**
    * Belegte Untergrenze der Personenzahl, wo `source.n` fehlt oder etwas
    * anderes zählt als Personen. Sie entscheidet, was gezeigt werden darf
    * (`domain/groupSize.ts`); die Begründung steht in `referencesBase.ts`.
@@ -294,8 +301,11 @@ export interface WithdrawnReference {
  *                     Personenzahl; Kraftdreikampf aus OpenPowerlifting statt van den Hoek et al.
  *                     (docs/forschung/EINBAU.md, docs/forschung/GRUPPENGROESSEN.md).
  *                     T21:00 bis T23:00 waren Zwischenstände auf Arbeitszweigen und wurden nie ausgeliefert.
+ *   2026-12-23T07:45  Unterarmstütz, Bankdrücken 10RM, 10/5-Sprungtest und Farmer’s Carry ohne Fremdvergleich: der Ablauf der
+ *                     Quelle weicht ab, bis zur Entscheidung des Betreibers. T07:30 war ein Zwischenstand auf
+ *                     einem Arbeitszweig und wurde nie ausgeliefert.
  */
-export const REFERENCE_VERSION = '2026-12-22T23:30'
+export const REFERENCE_VERSION = '2026-12-23T07:45'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const

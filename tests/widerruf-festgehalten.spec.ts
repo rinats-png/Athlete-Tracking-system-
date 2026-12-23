@@ -178,6 +178,7 @@ const more: Change = (x) => ({
 })
 
 test('noch nicht Gesendetes: der Lauf bricht an irgendeiner Anfrage ab, dann wird widerrufen', async () => {
+  const asked: string[] = []
   const run = async (n: number, how: 'offline' | 'lost' | 'stopAfter') => {
     const { server, a, b } = await pair(FULL)
     b.edit('athlete-1', more)
@@ -197,12 +198,24 @@ test('noch nicht Gesendetes: der Lauf bricht an irgendeiner Anfrage ab, dann wir
     for (const d of [next, a, next, a]) await d.sync()
     clean(server, `Anfrage ${n}, ${how}`)
     expect(next.athlete('athlete-1')!.diary.map((e) => e.sleepHours).sort(), 'auf dem Gerät bleibt es').toEqual([5, 6])
-    expect((server.documents[0].document as StoredAthlete).profile.heightCm, 'das Übrige kommt an').toBe(181)
+    // Das Dokument ging gar nicht hinaus, und A hat es seither geschrieben: Ob das Gesendete je ankam und drüben
+    // zurückgestellt wurde, ist nicht zu unterscheiden (`sync-rueckkehr.spec.ts`). Dann wird gefragt, genau danach.
+    const height = () => (server.documents[0].document as StoredAthlete).profile.heightCm
+    if (height() !== 181) {
+      asked.push(`${n} ${how}`)
+      expect(next.conflicts.map((c) => [c.area, c.fields]), `Anfrage ${n}, ${how}`).toEqual([['profile', ['heightCm']]])
+      await next.decide(next.conflicts[0], 'mine')
+      for (const d of [next, a, next]) await d.sync()
+      clean(server, `Anfrage ${n}, ${how}, beantwortet`)
+    }
+    expect(height(), 'das Übrige kommt an').toBe(181)
     return count
   }
   const all = await run(-1, 'offline')
   expect(all).toBeGreaterThan(4)
   for (let n = 0; n < all; n++) for (const how of ['offline', 'lost', 'stopAfter'] as const) await run(n, how)
+  expect(asked, 'gefragt wird nur, wo das Schreiben des Dokuments selbst nicht hinausging').toHaveLength(1)
+  expect(asked[0]).toContain('offline')
 })
 
 for (const beiseite of [false, true]) {

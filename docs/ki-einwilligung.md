@@ -79,7 +79,7 @@ Englisch.
 | unmissverständlich, aktiv | Art. 4 Nr. 11 DSGVO | Tipp auf «Einwilligen», nichts vorausgewählt |
 | vor der Verarbeitung | Art. 6 Abs. 1 lit. a DSGVO | Client sendet ohne Einwilligung nichts; **Server prüft zusätzlich** (`ai_consents`) |
 | nachweisbar | Art. 7 Abs. 1 DSGVO | Tabelle `ai_consents`: Fassung, Zeitpunkt, Altersbestätigung, Widerruf (RLS: nur eigene Zeile) |
-| widerrufbar, so leicht wie erteilt | Art. 7 Abs. 3 DSGVO | ein Knopf im Profil; auf dem Gerät sofort wirksam; Server wird nachgetragen, wenn offline |
+| widerrufbar, so leicht wie erteilt | Art. 7 Abs. 3 DSGVO | ein Knopf im Profil; auf dem Gerät sofort wirksam; Server wird nachgetragen, wenn offline; eine spätere Zusage überschreibt keinen Widerruf, von dem das Gerät nichts wusste, sie wird noch einmal gefragt |
 | Mindestalter | Art. 8 DSGVO (Deutschland: 16) | Selbstbestätigung «mindestens 16»; Server verlangt `age_confirmed` |
 | neue Fassung → neu fragen | Art. 7 DSGVO | `AI_CONSENT_VERSION`; der Server lehnt eine ältere Fassung ab |
 | Drittlandübermittlung | Art. 44 ff., Art. 46 Abs. 2 lit. c DSGVO | Standardvertragsklauseln im AV-Vertrag des Anbieters (siehe Prüfpunkte) |

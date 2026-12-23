@@ -1,4 +1,32 @@
 {
+  "evaluation": {
+    "gap": {
+      "no_norm": "Det finnes ingen kontrollert norm for denne testen.",
+      "no_dataset": "Det finnes ikke noe egnet datasett for denne testen.",
+      "first": "Dette er din første sammenlignbare måling. Utviklingen vises fra og med neste.",
+      "no_goal": "Du har ikke satt et mål for denne testen.",
+      "undefined_measure": "Testen fastsetter ikke hva verdien teller. To resultater kan derfor ikke sammenlignes sikkert."
+    },
+    "limit": {
+      "protocol_differs": "Protokollen eller gruppen i kilden avviker fra målingen din.",
+      "small_sample": "Liten gruppe med bare 30 til 49 personer. Midten av gruppen er bare til orientering, uten avstand og uten rang.",
+      "center_only": "For denne gruppen er bare avstanden til midten dokumentert, ikke en rang.",
+      "coarse_rank": "Ved denne gruppestørrelsen er bare fjerdedelen dokumentert, ikke en nøyaktig rang.",
+      "outside_range": "Verdien din ligger utenfor de dokumenterte verdiene. En nøyaktig rang er ikke dokumentert.",
+      "competition_field": "Det sammenlignes bare med personer som har deltatt i konkurranser.",
+      "low_source_quality": "Kilden er bare begrenset pålitelig for en sammenligning.",
+      "machine_read": "Verdiene er lest maskinelt fra kilden og er ennå ikke kontrollert av et menneske."
+    },
+    "deviation": {
+      "pull_up_max_reps": "Annen utførelse: i kilden ble det trukket opp i en bjelke, ikke i en stang.",
+      "vertical_jump_reach": "Utførelsen er ikke fullt kjent: kilden oppgir ikke antall forsøk, hvordan resultatet ble regnet eller armsving.",
+      "judogi_chin_up_reps": "Annen utførelse: kilden teller ved størst bøyning i albuen, appen først når haken er over grepshøyden.",
+      "shuttle_5x5m": "Utførelsen er ikke fullt kjent: kilden oppgir verken tidtaking eller start.",
+      "seated_med_ball_throw": "Annen utførelse: kilden bruker det beste av to forsøk, appen det beste av tre. Den oppgir verken beinstilling eller målepunkt."
+    },
+    "rank": "Rang omtrent {{rank}} av 100, mulig er {{from}} til {{to}}",
+    "rankNote": "Intervallet tar bare hensyn til antall personer i gruppen, ikke til variasjonen i målingen din."
+  },
   "observation": {
     "title": "Observasjoner",
     "intro": "Tall som ikke er prestasjon: restitusjon, miljø, sensorer, kropp, screening. De registreres og vises over tid — men vurderes aldri og telles aldri inn i prestasjonsprofilen.",
@@ -852,7 +880,7 @@
     },
     "nextDate": "Neste økt",
     "nextFixed": "Satt av deg. Dette overstyrer appens forslag overalt der neste økt vises.",
-    "nextSuggested": "Appens forslag basert på vanlig intervall. Så snart du velger en dato, gjelder ditt valg.",
+    "nextSuggested": "Appens forslag etter KYDONs standardverdi. Så snart du velger en dato, gjelder ditt valg.",
     "suggested": "Foreslått",
     "fromDocument": "fra kildelisten",
     "addedForDiscipline": "lagt til",
@@ -1094,13 +1122,13 @@
     "overdueEmpty": "Ingenting er forfalt.",
     "overdueLine": "{{test}} er ikke testet på {{weeks}} uker.",
     "intervals": "Retestintervaller",
-    "intervalsHint": "Intervall i dager per test. Uten verdi gjelder standarden på {{days}} dager.",
+    "intervalsHint": "Intervall i dager per test. Uten angivelse gjelder KYDONs standardverdi på {{days}} dager.",
     "interval": "Intervall",
     "suggest": "Forslag fra historikken din: {{days}} dager",
     "apply": "Bruk",
     "noSuggestion": "Et forslag vises fra tre målinger.",
     "dueOn": "forfaller {{date}}",
-    "default": "Standard",
+    "default": "KYDONs standardverdi",
     "calendar": "Last ned kalenderfil",
     "calendarHint": "Én heldagsavtale per forfalt ny måling, med varsel tre dager før. Fungerer i alle kalendere og uten nett — det er den pålitelige veien.",
     "calendarEmpty": "Ingen retest er forfalt ennå. Så snart en test bør gjentas, ligger filen klar her.",
@@ -1779,6 +1807,7 @@
       "quality_flags_recent": "{{count}} av {{total}} målinger de siste 60 dagene har et forbehold.",
       "pr_beyond_noise": "Den nye bestenoteringen ligger utenfor målevariasjonen din.",
       "pr_within_noise": "Den nye bestenoteringen ligger fortsatt innenfor målevariasjonen din.",
+      "pr_noise_unknown": "Om den nye bestenoteringen ligger utenfor målevariasjonen, vet man ennå ikke.",
       "two_declines_beyond_noise": "De to siste målingene ligger lenger under ditt tidligere nivå enn målevariasjonen din forklarer.",
       "week_above_own_level_atLeast": "Denne uken ligger minst {{pct}} % over din vanlige uke.",
       "week_above_own_level": "Denne uken ligger {{pct}} % over din vanlige uke.",
@@ -4713,6 +4742,7 @@
     "unsentEntered": "Skrevet inn {{date}}, da enheten ikke kunne lagre noe fordi dataene tilhørte en annen konto. Oppføringer: {{count}}. De finnes bare her: Lagre dem som fil, og importer dem i dine egne data.",
     "unsentGone": "Skrevet inn {{date}} for en person som ikke lenger var i dataene dine. Oppføringer: {{count}}. De finnes bare her: Lagre dem som fil, og importer dem i profilen hvis du vil beholde dem.",
     "removalOpen": "Det kan fortsatt ligge helserelaterte opplysninger i kontoen din. KYDON fjerner dem ved neste synkronisering og prøver igjen til serveren bekrefter det.",
+    "consentOverruled": "Samtykket ditt fra denne enheten gjelder ikke: det var i mellomtiden trukket tilbake i kontoen din. Opplysningene blir på denne enheten. Vil du samtykke, gjør det på nytt her.",
     "removalTeam": "Det kan fortsatt ligge helserelaterte opplysninger i din egen konto. KYDON fjerner dem så snart denne enheten igjen arbeider med dine egne data i stedet for teamets.",
     "unsentDeleted_one": "{{name}} ble slettet på en annen enhet og fjernet her {{date}}. Én oppføring fantes bare på denne enheten. Lagre den som fil hvis du vil beholde den.",
     "unsentDeleted_other": "{{name}} ble slettet på en annen enhet og fjernet her {{date}}. {{count}} oppføringer fantes bare på denne enheten. Lagre dem som fil hvis du vil beholde dem.",
@@ -6626,12 +6656,24 @@
     "action": "Pauser og anstrengelsesmål kan også mangle. Årsaken var en tidligere feil ved lagring. Ingenting er slettet. Opprett planen på nytt fra biblioteket."
   },
   "development": {
+    "literatureMissing": "Det finnes en publisert målefeil for denne testen. Den gjelder ikke her ennå, fordi disse opplysningene mangler: {{list}}. Når det finnes nok egne målinger, teller din egen variasjon.",
+    "literatureGap": {
+      "method": "målemetode",
+      "variant": "utførelse",
+      "attempts": "antall gyldige forsøk, det beste teller",
+      "equipment": "utstyr",
+      "age": "alder",
+      "sex": "kjønn",
+      "level": "nivå",
+      "discipline": "idrett"
+    },
     "title": "Din utvikling",
     "count_one": "{{count}} sammenlignbar måling.",
     "count_other": "{{count}} sammenlignbare målinger.",
     "otherProtocol": "Ikke talt med, fordi de er målt på en annen måte: {{count}}.",
     "first": "Dette er startverdien din: {{value}} den {{date}}. Med den sammenligner du alt du måler senere under de samme forholdene.",
-    "retest": "Forslag: mål igjen etter omtrent {{days}} dager. Samme metode, samme utstyr, omtrent samme tid på dagen.",
+    "retest": "Mål igjen senere: samme metode, samme utstyr, omtrent samme tid på dagen.",
+    "retestOwn": "Ditt intervall: {{days}} dager. Mål da igjen: samme metode, samme utstyr, omtrent samme tid på dagen.",
     "compareWith": "Sammenlign med",
     "option": {
       "previous": "Siste måling",
@@ -6883,7 +6925,7 @@
     "overdue": "forfalt",
     "nextBasis": {
       "last_assessment": "{{days}} dager etter din siste fullførte testøkt. Intervallet er en standard i denne appen, ikke en anvisning fra litteraturen.",
-      "last_result": "{{days}} dager etter din siste måling — det finnes ingen fullført testøkt ennå.",
+      "last_result": "{{days}} dager etter din siste måling — det finnes ingen fullført testøkt ennå. Intervallet er KYDONs standardverdi.",
       "none": "Ikke noe grunnlag for et forslag ennå.",
       "planned": "Satt av deg."
     },
@@ -6902,7 +6944,6 @@
   "dashboard": {
     "greeting": "Prestasjonsprofil",
     "lastAssessment": "Siste testøkt",
-    "nextDue": "Neste testøkt anbefalt",
     "testsLogged": "Registrerte tester",
     "strongest": "Sterkeste akse",
     "weakest": "Største gap",
@@ -6919,7 +6960,6 @@
     "demoNotice": "Demodata — ingen økt tilkoblet ennå.",
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tester",
-    "retestHint": "Anbefalt intervall: 4 måneder",
     "keyData": "Nøkkeltall",
     "strongestIs": "Sterkeste akse: {{dimension}}",
     "anonymousAthlete": "Utøver",
@@ -7051,7 +7091,7 @@
     "startHint": "Oppretter en økt med disse testene. Hver test startes enkeltvis; framdriften beholdes.",
     "duration": "Estimert varighet: {{minutes}} min",
     "notFound": "Dette batteriet finnes ikke.",
-    "doneWithin": "Et resultat fra de siste {{days}} dagene regnes som målt.",
+    "doneWithin": "Et resultat fra de siste {{days}} dagene regnes som målt (KYDONs standardverdi).",
     "summary": "Etter fullføring lager appen en samlet vurdering."
   },
   "calendar": {
@@ -7310,6 +7350,46 @@
     "critical_speed_m_s": {
       "formula": "Stigningen til linjen distanse = CS · tid + D′ over minst to maksimale løp på 2–15 min hver, den nyeste per distanse, høyst 90 dager før det nyeste løpet; i 3-minutterstesten: gjennomsnittsfarten de siste 30 s",
       "note": "Gyldighet: estimeringsfeil mot tredemøllen 0,14 m/s (Galbraith 2014), ikke en målefeil mellom testdager. CS ligger i snitt rundt 8 % over MLSS (Nixon et al. 2021) og er ikke det samme. Løp under 2 min eller over 15 min teller ikke, og heller ikke løp som vurderes som ikke maksimale. Ut fra to løp er det en tilnærming; estimeringsfeilen er ikke beregnet. Ligger resultatet under 70 % av farten i det lengste løpet, finnes det ingen verdi (grense satt av KYDON, foreløpig). D′ er skjæringspunktet for samme linje. Gjentakbarhet ifølge Galbraith: CV 0,4 % (10 løpere)."
+    }
+  },
+  "outlook": {
+    "title": "Slik går du videre",
+    "retest": {
+      "title": "Når du bør teste igjen",
+      "from": "Fra {{date}}.",
+      "due": "Forfalt siden {{date}}.",
+      "own": "{{days}} dager etter din siste måling, ditt eget intervall.",
+      "none": "Det finnes ikke noe dokumentert intervall for denne testen. Bestem selv når du vil måle igjen.",
+      "change": "Velg intervall"
+    },
+    "training": {
+      "title": "Tren på egen hånd",
+      "hint": "Ingen treningsanbefaling: KYDON utleder verken øvelser eller belastning av et testresultat. Her finner du innhold om det testen måler; du velger og stiller inn selv.",
+      "search": "Vis {{focus}}"
+    },
+    "reliability": {
+      "title": "Hvor sikkert er det",
+      "own": "Om noe har endret seg, vurderes mot din egen variasjon fra {{count}} tidligere målinger.",
+      "published": "Om noe har endret seg, vurderes mot en publisert målefeil, ikke din egen variasjon.",
+      "missing": "En enkelt verdi er et øyeblikksbilde. Sammenlignbare målinger som mangler før en endring kan vurderes: {{count}}.",
+      "none": "Det finnes ennå ikke grunnlag for å vurdere en endring."
+    },
+    "goal": {
+      "time": "Måltid",
+      "remaining": "{{amount}} igjen",
+      "one": "Din utgangsverdi. Framgang mot målet vises ved neste måling.",
+      "close": "Avstanden til målet er mindre enn din variasjon: en gjentakelse kan gi et annet utfall.",
+      "variant": "Du har utført denne testen på ulike måter, for eksempel med annen belastning, distanse eller målemetode. Målet gjelder testen som helhet, så KYDON merker det ikke som nådd.",
+      "almost": "så vidt ikke nådd",
+      "other_one": "{{count}} måling av denne testen som er registrert annerledes, teller ikke her.",
+      "other_other": "{{count}} målinger av denne testen som er registrert annerledes, teller ikke her.",
+      "metAtStart": "Allerede din første måling oppfylte målet.",
+      "since": {
+        "better": "Forbedringen siden din første måling er større enn din variasjon.",
+        "worse": "Siden din første måling har verdien blitt dårligere med mer enn din variasjon.",
+        "within_noise": "Endringen siden din første måling ligger fortsatt innenfor variasjonen.",
+        "unknown_error": "Det kan ennå ikke sies om endringen siden din første måling er mer enn variasjon."
+      }
     }
   },
   "competition": {

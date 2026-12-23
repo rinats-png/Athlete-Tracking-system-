@@ -64,7 +64,8 @@ async function signIn(page: Page) {
 async function settled(page: Page) {
   await expect.poll(async () => {
     const now = await local(page)
-    return now['kydon.moving.v1'] === undefined && (await page.getByTestId('settling').count()) === 0
+    // Solange das Tor noch steht, hat der Wechsel nicht einmal begonnen.
+    return now['kydon.moving.v1'] === undefined && (await page.getByLabel('Passwort').count()) === 0 && (await page.getByTestId('settling').count()) === 0
   }, { timeout: 20_000 }).toBe(true)
 }
 
@@ -169,7 +170,7 @@ test('Abmelden ganz ohne Netz: es geht, und nach dem Anmelden ist alles da, ohne
   await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
   await context.setOffline(true)
   await page.getByTestId('sign-out-go').click()
-  await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.account.v1')), { timeout: 20_000 }).toBeNull()
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.account.v1')).catch(() => 'lädt'), { timeout: 20_000 }).toBeNull()
   await context.setOffline(false)
   await dataAgain(context)
   await page.goto('/', { waitUntil: 'domcontentloaded' })

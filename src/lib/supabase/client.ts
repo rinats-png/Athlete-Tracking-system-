@@ -115,13 +115,62 @@ let refusals = 0
 /** Wie oft der Server diese Fassung seit dem Laden der Seite abgewiesen hat. */
 export const versionRefusals = () => refusals
 
+/**
+ * So lange darf es still sein: bis zur Antwort und zwischen zwei Stücken davon.
+ *
+ * DER FEHLER, DEN DAS BEHEBT: `fetch` kennt keine Frist. Kam auf eine Anfrage weder
+ * Antwort noch Fehler (Funkloch, eingeschlafene Leitung), endete der Abgleich nie, und
+ * bis zum Neuladen begann auch keiner mehr: es läuft immer nur einer.
+ *
+ * Gemessen wird Stille, nicht Dauer: Eine langsame Leitung, auf der etwas ankommt,
+ * bricht nicht ab. Beim Hochladen ist nichts zu sehen; dafür gibt es Zeit nach Grösse
+ * (10 Zeichen je Millisekunde). Was abgebrochen wurde, kann angekommen sein: Der Abgleich
+ * behandelt es wie jede verlorene Antwort. Ohne Frist bleiben die Serverfunktionen,
+ * hinter denen andere Dienste stehen.
+ */
+const SILENCE_MS = 60_000
+const UPLOAD_PER_MS = 10
+const LIMITED = /\/(rest|auth)\/v1\//
+
+const urlOf = (input: RequestInfo | URL): string => (typeof input === 'string' ? input : input instanceof URL ? input.href : input.url)
+
+async function fetchWithin(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  if (!LIMITED.test(urlOf(input))) return fetch(input, init)
+  const limit = new AbortController()
+  const stop = () => limit.abort()
+  if (init?.signal?.aborted) stop()
+  init?.signal?.addEventListener('abort', stop, { once: true })
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const quiet = (ms = SILENCE_MS) => {
+    clearTimeout(timer)
+    timer = setTimeout(stop, ms)
+  }
+  try {
+    quiet(SILENCE_MS + (typeof init?.body === 'string' ? init.body.length / UPLOAD_PER_MS : 0))
+    const answer = await fetch(input, { ...init, signal: limit.signal })
+    if (!answer.body || answer.status === 204) return answer
+    // Hier zu Ende lesen: Auch eine Antwort, die mitten im Text verstummt, muss ein Ende haben.
+    const parts: BlobPart[] = []
+    for (const reader = answer.body.getReader(); ; ) {
+      quiet()
+      const { done, value } = await reader.read()
+      if (done) break
+      parts.push(value)
+    }
+    return new Response(new Blob(parts), { status: answer.status, statusText: answer.statusText, headers: answer.headers })
+  } finally {
+    clearTimeout(timer)
+    init?.signal?.removeEventListener('abort', stop)
+  }
+}
+
 const watchedFetch: typeof fetch = async (input, init) => {
-  const answer = await fetch(input, init)
+  const answer = await fetchWithin(input, init)
   if (answer.status !== TOO_OLD) return answer
   refusals += 1
   // Beim Erneuern der Anmeldung hielte der Client die Abweisung für eine ungültige
   // Anmeldung und meldete den Menschen ab. 503 heisst für ihn: später noch einmal.
-  return answer.url.includes('/auth/v1/') ? new Response(answer.body, { status: 503, headers: answer.headers }) : answer
+  return urlOf(input).includes('/auth/v1/') ? new Response(answer.body, { status: 503, headers: answer.headers }) : answer
 }
 
 let client: SupabaseClient | null = null
