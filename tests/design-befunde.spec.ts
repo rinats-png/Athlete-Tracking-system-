@@ -55,10 +55,11 @@ test('Älteres Ergebnis: die Wertkarte zeigt keine späteren Messungen', async (
   await expect(card(page)).not.toContainText('02. März 2026')
 })
 
-test('Urteil aus Literaturwert: am Ergebnis genannt, im Verlauf nur die eigene Schwankung', async ({ page }) => {
+// Seit der Integration gilt kein veröffentlichter Messfehler für den 30-15 IFT: Ausführung der Quelle wird nicht erfasst (measurementError.ts).
+test('Kein Literaturwert ohne erfasstes Verfahren: Ergebnis und Verlauf sagen beide «noch unbekannt»', async ({ page }) => {
   await open(page, '/ergebnis/ift_30_15-2', series('ift_30_15', [18, 18, 19.5]), { birthDate: '2006-06-01', disciplineId: 'football' })
-  await expect(card(page)).toContainText('Literaturwert')
-  await expect(card(page)).not.toContainText('noch unbekannt')
+  await expect(card(page)).toContainText('noch unbekannt')
+  await expect(card(page)).not.toContainText('Literaturwert')
   await page.goto('/verlauf')
   const deep = page.getByTestId('history-trend').locator('.deep-card')
   await expect(deep).toContainText('noch unbekannt')
