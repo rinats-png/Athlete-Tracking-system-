@@ -46,7 +46,7 @@ Das ist unverändert und bei 5 % Fehlalarm nicht wesentlich besser möglich. «S
 
 ## Bildschirm
 
-Zwölf Verläufe deutsch, zehn davon auch englisch: noch nicht bestätigt, bestätigt, nicht bestätigt, Ausreisser, anderes Gerät, Gerät fehlt, andere Versuchszahl, zu wenige Messungen, fallender Verlauf. Ausser den Befunden 2 und 4 stimmt jeder Text mit der Rechnung überein. «Dein Jahr» zeigt «besser: 0 von 2, schlechter: 1 von 2».
+Zwölf Verläufe deutsch, neun davon auch englisch: noch nicht bestätigt, bestätigt, nicht bestätigt, Ausreisser, anderes Gerät, Gerät fehlt, andere Versuchszahl, zu wenige Messungen, fallender Verlauf. Ausser den Befunden 2 und 4 stimmt jeder Text mit der Rechnung überein. «Dein Jahr» zeigt «besser: 0 von 2, schlechter: 1 von 2».
 Nicht gesehen: die Trainerübersicht mit mehreren Athleten, dort nur gerechnet und über die Prüffälle; die übrigen sechs Sprachen.
 
 ## Prüfläufe
