@@ -89,6 +89,19 @@ const NACH_GROESSE: ArchivedReference[] = (
   ] as const
 ).flatMap(([from, entries]) => entries.map((entry) => ({ from, until: GRUPPENGROESSE, entry })))
 
+/** Cooper, Finnland: Der Hinweis nannte den Ausschluss ab BMI 35 nicht. */
+const COOPER_BMI: ArchivedReference[] = frueherAngebunden(['cooper_finnland']).map((entry) => ({
+  from: '2026-12-23T15:30',
+  until: '2026-12-23T16:30',
+  entry: {
+    ...entry,
+    protocolNote: {
+      de: entry.protocolNote!.de.replace(' oder einen BMI ab 35 hatte', ''),
+      en: entry.protocolNote!.en.replace(' or with a BMI of 35 or more', ''),
+    },
+  },
+}))
+
 /** Seither ohne Fremdvergleich, weil der Ablauf der Quelle abweicht (`BINDUNG`: 'gesperrt'). */
 const ABLAUF: ArchivedReference[] = [
   ...frueherAngebunden(['plank_kanada', 'bank10rm_studenten'], 'orientierung'),
@@ -121,6 +134,16 @@ const HINWEISE: ArchivedReference[] = [
   })),
 ].map((entry) => ({ from: '2026-12-22T23:30', until: '2026-12-23T16:00', entry }))
 
+/** Seither ohne Fremdvergleich, weil die Quelle eine Altersgrenze nicht nennt (`alterAngenommen`). */
+const ALTER_OFFEN: ArchivedReference[] = [
+  ...frueherAngebunden(['wingate_fussball_erw']).map((entry) => ({ from: '2026-12-23T16:00', entry })),
+  ...frueherAngebunden(['lauf24_singapur', 'sprung105_drei_durchgaenge']).map((entry) => ({ from: '2026-12-23T15:30', entry })),
+  ...[
+    ...frueherAngebunden(['fv_ergometer_marathon', 'fv_ergometer_fussball', 'laktat_dmax_kader', 'laktat4_fussball', 'klimmzug1rm_polizei', 'bronco_super_rugby', 'sj2_fussball', 'sj2_handball']),
+    ...frueherAngebunden(['rudern_regatta']).filter((entry) => entry.ageMin === 19),
+  ].map((entry) => ({ from: '2026-12-22T23:30', entry })),
+].map((x) => ({ ...x, until: '2026-12-23T16:30' }))
+
 /**
  * Frühere Fassungen von Referenzregeln, damit eine gespeicherte Einordnung mit
  * dem Stand nachrechenbar bleibt, nach dem sie entstanden ist.
@@ -142,6 +165,8 @@ export const ARCHIVED_REFERENCES: ArchivedReference[] = [
   ...KLIMMZUG_NAME,
   ...BEDINGUNG,
   ...HINWEISE,
+  ...ALTER_OFFEN,
+  ...COOPER_BMI,
   ...DODDS_FRUEHER.map(ohneHaltung),
   ...DODDS_FRUEHER.map((entry): ArchivedReference => ({ from: GRIFFKRAFT_HALTUNG, until: GRIFFKRAFT_BIS, entry })),
   ...frueherAngebunden(['international_bevoelkerung']).flatMap(tomkinson),

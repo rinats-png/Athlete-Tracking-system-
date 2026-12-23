@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { REFERENZBASIS } from '../src/data/referenceBase/index'
 import { REFERENCES, WITHHELD_REFERENCES, type ReferenceEntry } from '../src/data/references'
-import { readByAi } from '../src/data/referencesBase'
+import { alterAngenommen, readByAi } from '../src/data/referencesBase'
 import { referenceAt } from '../src/data/referencesArchive'
 import { possibleReferences, profileWouldHelp } from '../src/features/tests/preparation'
 import { selectReferences, type RatingGap, type SubjectContext } from '../src/domain/referenceSelection'
@@ -324,16 +324,13 @@ test.describe('Gruppe C: Sprung und Wurf', () => {
     ])
   })
 
-  test('Squat Jump: 2 Sekunden, optisch, je Sportart eine Gruppe; Meter der Quelle in Zentimeter', () => {
+  test('Squat Jump: Altersspanne je Sportart nicht genannt, deshalb kein Vergleich; die alte Fassung bleibt nachrechenbar', () => {
     const optisch = { method: 'optical_system', protocolVersion: '1.0' } as const
-    const sel = selectReferences('squat_jump', { jumpHeightCm: 38.5, holdSeconds: 2 }, person('handball', 'elite', 24, optisch))
-    expect([sel.all.map((c) => c.ruleId), sel.all[0].comparison.smallSample, sel.all[0].comparison.percentFromMean, sel.gap]).toEqual([['sj2-jimenez-handball-male'], { kind: 'mean', value: 35 }, null, 'small_sample'])
-    expect(befund('squat_jump', { jumpHeightCm: 33, holdSeconds: 2 }, person('football', 'competitive', 24, optisch))).toEqual(['sj2-jimenez-football-male'])
-    keinVergleich('squat_jump', { jumpHeightCm: 38.5 }, [
-      ['3 Sekunden', person('handball', 'elite', 24, optisch), 'other_variant', { holdSeconds: 3 }],
-      ['anderes Niveau', person('handball', 'competitive', 30, optisch), 'other_group', { holdSeconds: 2 }],
-      ['Kontaktmatte', person('handball', 'elite', 30, { ...optisch, method: 'contact_mat' }), 'other_method', { holdSeconds: 2 }],
-    ])
+    for (const [sportart, niveau] of [['handball', 'elite'], ['football', 'competitive']] as const) {
+      const sel = selectReferences('squat_jump', { jumpHeightCm: 38.5, holdSeconds: 2 }, person(sportart, niveau, 24, optisch))
+      expect([sel.all, sel.gap], sportart).toEqual([[], 'age_open'])
+    }
+    expect(referenceAt('sj2-jimenez-handball-male', '2026-12-23T16:00', REFERENCES)?.mean).toBe(35)
   })
 
   test('Medizinballwurf: 2 kg, Basketball 13 bis 15', () => {
@@ -359,7 +356,8 @@ test.describe('Gruppe C: Ausdauer und Zeiten', () => {
     expect(regel('rudern-podstawski-male-15-16').mean).toBe(450.6)
     expect(befund('row_2000m', werte, s(16, 'competitive'))).toEqual(['rudern-podstawski-male-15-16'])
     expect(befund('row_2000m', werte, s(17, 'elite'))).toEqual(['rudern-suszter-male-16-18'])
-    expect(befund('row_2000m', werte, s(25, 'elite'))).toEqual(['rudern-suszter-male-ab19'])
+    // Ab 19 nennt die Quelle keine obere Grenze.
+    expect(selectReferences('row_2000m', werte, s(25, 'elite'))).toMatchObject({ all: [], gap: 'age_open' })
     expect(selectReferences('row_2000m', werte, s(25, 'elite', frau)).all).toEqual([])
     expect(selectReferences('row_2000m', werte, s(17, 'recreational')).all).toEqual([])
   })
@@ -391,7 +389,7 @@ test.describe('Gruppe C: Ausdauer und Zeiten', () => {
     const s = (alter: number, niveau: PerformanceLevel = 'competitive', sport = 'football') => person(sport, niveau, alter)
     const werte = { avgPowerW: 600, brakeLoad: 75 }
     expect([15, 20, 21, 22, 39, 40].map((a) => selectReferences('wingate_30s', werte, s(a)).all.map((c) => c.ruleId)[0] ?? null)).toEqual([
-      'wingate-nikolaidis-male-15', 'wingate-nikolaidis-male-20', null, 'wingate-nikolaidis-male-ab22', 'wingate-nikolaidis-male-ab22', null,
+      'wingate-nikolaidis-male-15', 'wingate-nikolaidis-male-20', null, null, null, null,
     ])
     for (const [was, w, wer] of [['9 %', { ...werte, brakeLoad: 90 }, s(15)], ['Radsport', werte, s(15, 'competitive', 'road_cycling')], ['Freizeit', werte, s(25, 'recreational')]] as const) {
       expect(selectReferences('wingate_30s', w, wer).all, was).toEqual([])
@@ -575,6 +573,12 @@ test.describe('Feste Messvarianten', () => {
       const treffer = (werte: Record<string, number | undefined>, s: SubjectContext) =>
         selectReferences(f.slug, Object.fromEntries(Object.entries(werte).filter(([, v]) => v != null)) as Record<string, number>, s)
       const sel = treffer(f.werte, f.s)
+      if (alterAngenommen(REFERENZBASIS.eintraege.find((x) => x.id === f.id)!)) {
+        // Die Quelle nennt eine Altersgrenze nicht: Grund statt Vergleich, die alte Fassung bleibt nachrechenbar.
+        expect([sel.all, sel.gap, REFERENCES.some((x) => x.id === f.id)]).toEqual([[], 'age_open', false])
+        expect(referenceAt(f.id, '2026-12-23T16:00', REFERENCES)?.testSlug).toBe(f.slug)
+        return
+      }
       const c = sel.all.find((x) => x.ruleId === f.id)?.comparison
       expect(c, 'die passende Messung bekommt den Vergleich').toBeTruthy()
       expect([sel.primary, c!.percentile, c!.band]).toEqual([null, null, null])
@@ -608,16 +612,16 @@ test.describe('Feste Messvarianten', () => {
   })
 
   test('Zeiten: weniger ist besser, die Reihe läuft von langsam nach schnell', () => {
-    for (const e of eintraege('bronco-')) {
+    // Die Bronco-Gruppen stehen nur noch im Archiv: jede mit mindestens 30 Personen, bei Frauen nur die dritte Reihe.
+    const bronco = REFERENZBASIS.eintraege.flatMap((e) => (e.id.startsWith('bronco-') ? (referenceAt(e.id, '2026-12-23T16:00', REFERENCES) ?? []) : []))
+    expect(bronco.length).toBe(7)
+    for (const e of bronco) {
       const w = e.values!
       expect(w.every((x, i) => i === 0 || x < w[i - 1]), e.id).toBe(true)
+      expect(e.source.n!, e.id).toBeGreaterThanOrEqual(30)
     }
+    expect(bronco.filter((e) => e.sex === 'female').map((e) => e.id)).toEqual(['bronco-weakley-female-back-row'])
     for (const slug of ['bronco_shuttle_1200m', 'shuttle_5x5m', 'farmers_carry']) expect(getTest(slug)!.direction, slug).toBe('lower_is_better')
-  })
-
-  test('Jede Bronco-Gruppe hat mindestens 30 Personen; bei Frauen nur die dritte Reihe', () => {
-    for (const e of eintraege('bronco-')) expect(e.source.n!, e.id).toBeGreaterThanOrEqual(30)
-    expect(eintraege('bronco-').filter((e) => e.sex === 'female').map((e) => e.id)).toEqual(['bronco-weakley-female-back-row'])
   })
 
   test('Alte Messungen ohne Angabe bekommen keinen geratenen Vergleich', () => {
@@ -641,7 +645,7 @@ test('Unterarmstütz, 10RM, 10/5-Sprungtest und Farmer’s Carry: kein Fremdverg
   ]
   for (const [id, slug, werte, s] of faelle) {
     const sel = selectReferences(slug, werte, s)
-    expect([sel.all, sel.gap], slug).toEqual([[], slug === 'farmers_carry' ? 'comparison_locked' : 'other_variant'])
+    expect([sel.all, sel.gap], slug).toEqual([[], ({ farmers_carry: 'comparison_locked', multiple_jump_test: 'age_open' } as Record<string, string>)[slug] ?? 'other_variant'])
     expect(REFERENCES.some((e) => e.id === id), id).toBe(false)
     expect(referenceAt(id, '2026-12-22T23:30', REFERENCES)?.testSlug, id).toBe(slug)
   }
@@ -654,17 +658,17 @@ test('Zusatzvarianten: Vergleich nur mit dem Ablauf der Quelle, nie eine Stufe',
     ['plank-band-erwachsene', 'plank_hold', { durationSeconds: 150, stopRule: 3 }, person(null, null, 30)],
     ['bank10rm-gefuehrt-male-bis150lb', 'strength_10rm', { squat10RmKg: 80, press10RmKg: 55, total10RmKg: 135, pressExercise: 3 }, person(null, null, 20, { bodyWeightKg: 65 })],
     ['front10rm-gefuehrt-male-bis150lb', 'strength_10rm', { squat10RmKg: 80, press10RmKg: 40, total10RmKg: 120, pressExercise: 4 }, person(null, null, 20, { bodyWeightKg: 65 })],
-    ['sprung105-drei-male', 'multiple_jump_test', { meanJumpHeightCm: 30, meanContactTimeMs: 200, rsi: 1.3, jumpForm: 3 }, person(null, null, 30, { method: 'optical_system' })],
   ]
   for (const [id, slug, werte, s] of faelle) {
     const sel = selectReferences(slug, werte, s)
     expect(sel.all.map((x) => x.ruleId), id).toEqual([id])
-    const [key, form] = Object.entries(werte).find(([k]) => ['stopRule', 'pressExercise', 'jumpForm'].includes(k))!
+    const [key, form] = Object.entries(werte).find(([k]) => ['stopRule', 'pressExercise'].includes(k))!
     expect(selectReferences(slug, { ...werte, [key]: form === 4 ? 3 : 1 }, s).all.map((x) => x.ruleId), `${id}, andere Variante`).not.toContain(id)
     expect(selectReferences(slug, { ...werte, [key]: undefined as unknown as number }, s).all, `${id}, ohne Angabe`).toEqual([])
   }
-  // Anderes Gerät als in der Quelle, zu kleine Gewichtsklassen: kein Vergleich.
-  expect(selectReferences('multiple_jump_test', { rsi: 1.3, meanJumpHeightCm: 30, meanContactTimeMs: 200, jumpForm: 3 }, person(null, null, 30, { method: 'contact_mat' })).all).toEqual([])
+  // 10/5-Sprungtest: Die Quelle nennt keine obere Altersgrenze.
+  expect(selectReferences('multiple_jump_test', { rsi: 1.3, meanJumpHeightCm: 30, meanContactTimeMs: 200, jumpForm: 3 }, person(null, null, 30, { method: 'optical_system' }))).toMatchObject({ all: [], gap: 'age_open' })
+  // Zu kleine Gewichtsklassen: kein Vergleich.
   expect(selectReferences('strength_10rm', { press10RmKg: 90, pressExercise: 3 }, person(null, null, 20, { bodyWeightKg: 130 })).all).toEqual([])
   expect(selectReferences('strength_10rm', { press10RmKg: 40, pressExercise: 4 }, person(null, null, 20, { bodyWeightKg: 55 })).all).toEqual([])
 })
@@ -692,10 +696,17 @@ test('Cooper-Test Finnland 2011: nur die gezählten Grenzen, dazwischen kein Ran
   expect(platz('cooper_12min', { distanceM: 3200 }, id)).toEqual(['>P80', 0, null])
 })
 
-test('2,4 km: die Fünftel laufen von langsam nach schnell, ohne Viertel und ohne Rang dazwischen', () => {
-  const bei = (durationSeconds: number) => platz('run_1_5_mile', { durationSeconds, runDistance: 2 }, 'lauf24-singapur-male')
-  expect([560, 610, 660, 700, 800].map((s) => bei(s)[0])).toEqual(['>P80', 'P60–P80', 'P40–P60', 'P20–P40', '<P20'])
-  expect(bei(610).slice(1)).toEqual([0, null])
+test('Kein Vergleich mit einer angenommenen Altersgrenze; der Grund steht in der Auswahl', () => {
+  const basis = new Map(REFERENZBASIS.eintraege.map((e) => [e.id, e]))
+  const offen = REFERENZBASIS.eintraege.filter(alterAngenommen)
+  expect(offen.length).toBeGreaterThan(20)
+  for (const e of offen) expect(REFERENCES.some((x) => x.id === e.id), e.id).toBe(false)
+  // Was sichtbar ist, nennt keine von KYDON gesetzte Grenze, auch nicht im Hinweis am Vergleich.
+  for (const e of REFERENCES) {
+    expect(basis.get(e.id!)?.alter.annahme ?? '', e.id).not.toMatch(/Annahme|gesetzt/)
+    expect(e.protocolNote?.de ?? '', e.id).not.toMatch(/Annahme von KYDON/)
+  }
+  expect(selectReferences('run_1_5_mile', { durationSeconds: 650, runDistance: 2 }, person(null, null, 20))).toMatchObject({ all: [], gap: 'age_open' })
 })
 
 test('2,4 km: Pace und Laufmodell rechnen mit 2400 m, ohne Angabe weiter mit 2414 m', () => {

@@ -155,7 +155,7 @@ export type ExclusionReason =
  *                       dem niedrigsten belegten Wert der Gruppe
  *   range_only          belegt ist nur ein Bereich, kein Rang (gesperrte Stützstelle)
  *   implausible_value   der gespeicherte Wert kann kein Messwert sein
- *   age_open            die Altersgrenze der Quelle ist für dieses Alter ungeklärt
+ *   age_open            die Quelle nennt eine Altersgrenze ihrer Gruppe nicht
  *   comparison_locked   belegte Norm, Fremdvergleich gesperrt (Protokoll weicht ab)
  *   missing_condition   eine Pflichtvorgabe fehlt (Last, Bahnlänge …)
  *   old_protocol        nach einer früheren Anleitung gemessen (protocolRevision.ts)

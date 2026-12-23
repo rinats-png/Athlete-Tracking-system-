@@ -290,7 +290,7 @@ Die Angaben liegen in den Messwerten, eine Schemaänderung ist dafür nicht nöt
 - **Bronco:** gelesen ist das frei lizenzierte Autorenmanuskript, nicht die Verlagsfassung. Weitere Frauenpositionen haben unter 30 Personen oder nur Modellwerte, die die Messwerte verfehlen.
 - **Farmers Carry:** Die Quelle misst 274 Personen, 269 davon haben einen Wert: 238 Männer und 31 Frauen. Für die Grössenregel macht das keinen Unterschied. Last und Strecke prüft die App nicht gegen die gewählte Variante.
 - **10RM:** Zwei Tabellen der Quelle weichen je Klasse um höchstens zwei Personen ab; eingetragen ist die kleinere Zahl. Männer in derselben Klasse werden mit dem Körpergewicht am Messtag zugeordnet.
-- **Altersgrenzen** nennt nicht jede Quelle. Wo KYDON eine gesetzt hat (Farmers Carry, Sprungtest, Klimmzug, Bronco), steht das im Hinweis.
+- **Altersgrenzen** nennt nicht jede Quelle. Wo KYDON eine gesetzt hatte, gibt es seit dem 23.12. keinen Vergleich mehr (letzter Abschnitt).
 - **NCHS:** Der Server des Herausgebers wies den direkten Abruf ab; gelesen wurde dieselbe öffentliche Datei über einen anderen Abruf. Weitere Abrufe dort unterbleiben.
 
 **Zurückgestellt**
@@ -442,6 +442,26 @@ Der Ablauf der Quelle ist je eine eigene Variante. Bestehende Varianten und Altd
 - **Farmers Carry:** kein Fremdvergleich.
 - **Klimmzug an der Stange:** bleibt Orientierung, nur Obergriff; am Vergleich steht, dass die Quelle an einem Balken gemessen hat.
 - **5-10-5:** eigene Variante mit Dreipunktstart, zuerst nach rechts, 30 s Pause und Lichtschranke (10.3390/children8090748, Tabelle 2, ohne Knieschoner; Volleyballerinnen, 12 bis 20 Jahre, n = 84, 5,96 ± 0,35 s). Nur Mittel und Streuung, keine Handzeiten.
-- **2,4 km:** nie aus 2414 m umgerechnet und umgekehrt. Pace und Laufmodell rechnen bei dieser Variante mit 2400 m. Die Quelle nennt für den Lauf keine Altersgrenzen (Mittel 20,7, SD 1,8); 18–24 Jahre ist eine Annahme von KYDON.
+- **2,4 km:** nie aus 2414 m umgerechnet und umgekehrt. Pace und Laufmodell rechnen bei dieser Variante mit 2400 m. Die Quelle nennt für den Lauf keine Altersgrenzen (Mittel 20,7, SD 1,8); 18–24 Jahre war eine Annahme von KYDON; der Vergleich ruht deshalb, die Variante bleibt.
 - **Cooper Finnland 2011:** Die Prozente sind aus den gedruckten Personenzahlen gerechnet (20,6 / 80,5 / 97,0 %) und auf ganze gerundet. Die dritte Grenze (3100 m) steht im Bestand, erscheint aber nicht: Gezeigt wird höchstens bis P95. Die Wertungen der Quelle («poor» bis «excellent») sind nicht übernommen. Das Alter 18–21 folgt aus den Jahrgängen.
 - Beide Tabellen wurden ein zweites Mal am Original gelesen (PubMed Central), aber nicht blind: Die Werte der ersten Lesung waren bekannt.
+
+## Kein Vergleich mit angenommener Altersgrenze, 23.12. (Stand 2026-12-23T16:30)
+
+Nennt die Quelle eine Altersgrenze nicht, vergleicht die App nicht. Messung, Variante und eigener Verlauf bleiben, der Grund steht am Ergebnis, die alten Fassungen stehen im Archiv. Neue Einträge mit `alter.annahme` sind von selbst gesperrt.
+
+| Gruppe | Bisherige Spanne | Was die Quelle nennt |
+|---|---|---|
+| `lauf24_singapur` | 18–24 | Mittel 20,7 ± 1,8 |
+| `fv_ergometer_marathon`, `fv_ergometer_fussball` | 22–58, 18–35 | Mittel und Streuung |
+| `laktat_dmax_kader` | ab 13 | keine untere Grenze |
+| `laktat4_fussball` | bis 35 | über 18 |
+| `klimmzug1rm_polizei` | gesetzt | kein Alter |
+| `sprung105_drei_durchgaenge` | bis 60 | ab 18 |
+| `bronco_super_rugby` | 18–35 | Mittel je Position |
+| `sj2_fussball`, `sj2_handball` | 16–34 | Spanne nur für alle Männer der Studie, nicht je Sportart |
+| `wingate_fussball_erw` | 22–39 | keine obere Grenze |
+| `rudern_regatta`, nur Männer ab 19 | 19–39 | keine obere Grenze |
+
+- **Kein Vergleich war es schon vorher** bei `cmj_valencia` und `sj4_valencia` (Studierende, 18–24 gesetzt): zurückgehalten wegen Zweifeln an den Daten.
+- **Bleiben, fachlich zu prüfen:** `sprung_handball` (Klassen U11 bis U15, als 9–10, 11–12, 13–14 gelesen; die Arbeit nennt 9 bis 15 Jahre), `vo2_laufband` (70+ endet bei 90, der Obergrenze der Stichprobe), `cooper_finnland_anteile` (18–21 aus den Jahrgängen 1990–1992 bei Messung 2011).

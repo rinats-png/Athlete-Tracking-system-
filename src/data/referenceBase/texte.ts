@@ -353,8 +353,8 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
   cooper_finnland: {
     name: { de: 'Junge Männer im Wehrdienst, Finnland', en: 'Young men in military service, Finland' },
     hinweis: {
-      de: 'Jahrgang 1981, gemessen in den ersten Wochen des Wehrdienstes, im Mittel 19,5 Jahre. Wer unter 1200 m blieb, ist nicht dabei; der Median liegt deshalb eher zu hoch. Den Ablauf beschreibt die Quelle kaum.',
-      en: 'Born in 1981, measured in the first weeks of military service, 19.5 years on average. Anyone below 1200 m is excluded, so the median tends to be too high. The source says little about the procedure.',
+      de: 'Jahrgang 1981, gemessen in den ersten Wochen des Wehrdienstes, im Mittel 19,5 Jahre. Wer unter 1200 m blieb oder einen BMI ab 35 hatte, ist nicht dabei; der Median liegt deshalb eher zu hoch. Den Ablauf beschreibt die Quelle kaum.',
+      en: 'Born in 1981, measured in the first weeks of military service, 19.5 years on average. Anyone below 1200 m or with a BMI of 35 or more is excluded, so the median tends to be too high. The source says little about the procedure.',
     },
   },
   cooper_finnland_anteile: {

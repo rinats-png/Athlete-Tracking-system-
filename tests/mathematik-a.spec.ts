@@ -1294,6 +1294,9 @@ const OWN_DIRECTION: Record<string, 'higher_is_better' | 'lower_is_better'> = {
   'farmers_carry|durationSeconds': 'lower_is_better',
   'shuttle_5x5m|durationSeconds': 'lower_is_better',
   't_test_agility|durationSeconds': 'lower_is_better',
+  'shuttle_5_10_5|durationSeconds': 'lower_is_better',
+  'cooper_12min|distanceM': 'higher_is_better',
+  'taaa_test|taaa_kicks_mean': 'higher_is_better',
 }
 function ownDirection(e: ReferenceEntry) {
   const d = OWN_DIRECTION[`${e.testSlug}|${e.metricKey}`]
@@ -1347,9 +1350,12 @@ test.describe('Referenzen', () => {
       expect(directionOf(e.testSlug, e.metricKey), e.id).toBe(want)
       if (e.direction) expect(e.direction, e.id).toBe(want)
     }
-    // Seit dem 23.12.2026 ohne Vergleich, weil Quelle und Anleitung nicht zusammenpassen: genau diese vier.
+    // Seit dem 23.12.2026 ohne Vergleich, weil der Ablauf nicht passt oder die Quelle eine Altersgrenze nicht nennt: genau diese neun.
     const used = new Set(REFERENCES.map((e) => `${e.testSlug}|${e.metricKey}`))
-    expect(Object.keys(OWN_DIRECTION).filter((k) => !used.has(k)).sort()).toEqual(['farmers_carry|durationSeconds', 'multiple_jump_test|rsi', 'plank_hold|durationSeconds', 'strength_10rm|press10RmKg'])
+    expect(Object.keys(OWN_DIRECTION).filter((k) => !used.has(k)).sort()).toEqual([
+      'bronco_shuttle_1200m|durationSeconds', 'farmers_carry|durationSeconds', 'fv_profile_ergometer|pmaxW', 'judogi_chin_up_reps|reps', 'lactate_step_test|thresholdSpeed',
+      'multiple_jump_test|rsi', 'squat_jump|jumpHeightCm', 'weighted_pull_up_1rm|total_load_bw', 'weighted_pull_up_1rm|total_load_kg',
+    ])
   })
 
   test('A-60 Perzentil aus Stützstellen, alle Einträge', () => {
@@ -1567,7 +1573,9 @@ test.describe('Referenzen', () => {
   test('A-68 Gründe ohne Stufe, gesperrte Normen, Varianten, Nachschlagen', () => {
     const person = { sex: 'male' as const, ageYears: 30, disciplineIds: [] }
     expect(selectReferences('plank_hold', {}, person).gap).toBe('no_value')
-    expect(selectReferences('plank_hold', { durationSeconds: 60 }, person).gap).toBe('no_reference')
+    // Ohne Abbruchregel passt keine der Varianten; ausserhalb jeder Altersspanne gibt es gar keine Referenz.
+    expect(selectReferences('plank_hold', { durationSeconds: 60 }, person).gap).toBe('no_variant')
+    expect(selectReferences('plank_hold', { durationSeconds: 60 }, { ...person, ageYears: 90 }).gap).toBe('no_reference')
     const none = { sex: null, birthDate: null, disciplineIds: [] }
     expect(selectForResult(res('plank_hold', 1000, 1), none).gap).toBe('implausible_value')
     expect(lookupPercentile(res('plank_hold', 60, 1))).toBeNull()

@@ -114,7 +114,7 @@ test('04: Pratt ist Orientierung mit belegtem Bereich, ohne Viertelwort: Die Que
 })
 
 test('05: modellierte Werte sind eine eigene Art, nie Norm, nie empirisch, nie mit Viertel', () => {
-  const gruppen = ['gb_bevoelkerung', 'international_bevoelkerung', 'vo2_fahrrad', 'bronco_super_rugby', 'plank_formfehler']
+  const gruppen = ['gb_bevoelkerung', 'international_bevoelkerung', 'vo2_fahrrad', 'plank_formfehler']
   for (const g of gruppen) for (const e of von(g)) {
     expect(kindOfEntry(e), e.id).toBe('modelled')
     // Auch ein Kennzeichen «Norm» der Quelle ändert daran nichts.
@@ -136,7 +136,7 @@ test('05: modellierte Werte sind eine eigene Art, nie Norm, nie empirisch, nie m
 
 test('25: andere Versuchszahl steht an jeder betroffenen Quelle und nur dort', () => {
   const mit = new Set(REFERENCES.filter((e) => attemptsDiffer(e)).map((e) => gruppeVon.get(e.id!)))
-  expect([...mit].sort()).toEqual(['bjj_sprung', 'cmj_matte', 'griff_stehend_irland', 'medball_basketball', 'shuttle55_quebec', 'sj2_fussball', 'sj2_handball', 'sprung_fussball', 'ttest_taekwondo'])
+  expect([...mit].sort()).toEqual(['bjj_sprung', 'cmj_matte', 'griff_stehend_irland', 'medball_basketball', 'shuttle55_quebec', 'sprung_fussball', 'ttest_taekwondo'])
   expect(attemptsDiffer(von('griff_stehend_irland')[0])).toEqual({ source: '2', app: 3 })
   // Wer im Protokollhinweis zwei Versuche nennt, darf hier nicht fehlen.
   for (const e of REFERENCES) if (/zwei (Versuchen?|Sprüngen|Läufen)/.test(e.protocolNote?.de ?? '')) expect(attemptsDiffer(e), e.id).not.toBeNull()

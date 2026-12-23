@@ -398,9 +398,21 @@ function nurMedianMitFuenf(e: ReferenceEntry | null): ReferenceEntry | null {
   return { ...rest, method: 'median', median: values[percentileAnchors!.indexOf(50)] } as ReferenceEntry
 }
 
+/**
+ * Gruppen, deren Vermerk zum Alter keine gesetzte Grenze ist, sondern sagt, wie eine gedruckte zu lesen ist:
+ * Altersklassen U11 bis U15 einer Arbeit über 9- bis 15-Jährige; «70+» bei einer Stichprobe von 20 bis 90 Jahren.
+ */
+const ALTER_GELESEN = new Set(['sprung_handball', 'vo2_laufband'])
+
+/**
+ * Nennt die Quelle eine Altersgrenze nicht (`alter.annahme`), gibt es keinen Fremdvergleich: Eine angenommene Spanne
+ * vergliche Menschen, die sie vielleicht nie untersucht hat. Neue Vermerke sperren von selbst.
+ */
+export const alterAngenommen = (e: Pick<ReferenzEintrag, 'alter' | 'gruppe'>): boolean => e.alter.annahme != null && !ALTER_GELESEN.has(e.gruppe.id)
+
 /** Die angebundenen Einträge, unabhängig von der Reihenfolge in der Basis. */
 export function referencesFromBase(eintraege: readonly ReferenzEintrag[]): ReferenceEntry[] {
-  return eintraege.map((e) => nurMedianMitFuenf(alsReferenz(e))).filter((e): e is ReferenceEntry => e != null && shownOf(e) != null).sort(nachId)
+  return eintraege.filter((e) => !alterAngenommen(e)).map((e) => nurMedianMitFuenf(alsReferenz(e))).filter((e): e is ReferenceEntry => e != null && shownOf(e) != null).sort(nachId)
 }
 
 /** Dieselben Einträge mit einer früheren Bindung und ohne Prüfung der Gruppengrösse; nur für das Archiv. */
@@ -415,13 +427,16 @@ export function frueherAngebunden(gruppen: readonly string[], bindung?: Bindung,
 
 /** Warum eine Zeile nicht vergleichen darf; `null`, wenn sie darf oder noch niemand entschieden hat. */
 function sperrgrund(e: ReferenzEintrag): WithheldReference['reason'] | null {
+  // Dieselbe Quelle wie die Variante mit ihrem Ablauf: das offene Alter gilt für jede Ausführung, der Ablauf nicht.
+  if (e.gruppe.id === 'sprung105_freizeit') return 'age'
   if (BINDUNG[e.gruppe.id] === 'gesperrt') return 'protocol'
   if (BINDUNG[e.gruppe.id] === 'rechte_offen' || e.nutzung.status === 'gesperrt') return 'license'
   if (e.nutzung.status === 'zurueckgezogen') return 'review'
   if (BINDUNG[e.gruppe.id] === 'mehrfach') return 'sample'
   if (BINDUNG[e.gruppe.id] === 'datenzweifel') return 'data_doubt'
   const eintrag = alsReferenz(e)
-  return eintrag && !shownOf(eintrag) ? 'sample' : null
+  if (eintrag && !shownOf(eintrag)) return 'sample'
+  return eintrag && alterAngenommen(e) ? 'age' : null
 }
 
 /** Gesperrte und zu kleine Gruppen der Basis als Norm ohne Werte. */
