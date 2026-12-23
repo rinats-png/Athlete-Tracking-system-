@@ -179,7 +179,6 @@
       "surface": "Les mesures ont été prises sur des surfaces différentes.",
       "equipment": "Du matériel différent a été noté.",
       "time_of_day": "Les mesures ont été prises à des moments différents de la journée.",
-      "no_distance": "Distance non indiquée.",
       "age_spread": "Il y a {{days}} jours entre la mesure la plus ancienne et la plus récente."
     },
     "group": {
@@ -861,7 +860,7 @@
     "summaryGaps": "Non mesurés : {{axes}}. Ces axes manquent au profil de cette session.",
     "stillOpen": "Encore ouverts : {{tests}}",
     "partOf": "Fait partie du bilan « {{title}} »",
-    "disclaimer": "KYDON n'est pas un diagnostic médical. Les valeurs décrivent une performance sportive et ne sont ni un diagnostic ni une recommandation de traitement. Les valeurs de référence enregistrées sont des repères provisoires et n'ont pas encore été confrontées à un échantillon normatif publié.",
+    "disclaimer": "KYDON n'est pas un diagnostic médical. Les valeurs décrivent une performance sportive et ne sont ni un diagnostic ni une recommandation de traitement. Les valeurs de référence proviennent de sources ou de jeux de données publiés. Elles ne valent que pour le groupe et le protocole de test étudiés et constituent une base de comparaison, non une limite physiologique. En l'absence de source adaptée, aucune comparaison à une norme n'est faite.",
     "status": {
       "planned": "Planifié",
       "in_progress": "En cours",
@@ -7506,7 +7505,6 @@
     "criticalSpeedRuns": "Ici seuls comptent 1,5 mile, 2 miles, 5 km et Cooper. Le test de vitesse critique et le test de 3 minutes affichent leur propre valeur dans le test."
   },
   "caveat": {
-    "noDistance": "Distance non indiquée. La comparaison ne porte que sur des résultats où elle manque aussi ; les distances ont pu être différentes.",
     "vo2maxIft": "La VO2max est ici une estimation à partir de données de joueurs d’environ 16 ans. Dès 19,5 ans, elle était en moyenne trop élevée d’environ 4 ml/kg/min ; elle n’est pas vérifiée pour d’autres tranches d’âge.",
     "pmax": "La Pmax vient du prolongement d’une droite. Si les hauteurs de saut avec et sans charge additionnelle sont proches, elle est fortement surestimée : choisis des charges qui réduisent nettement la hauteur.",
     "ruffierOrder": "La fréquence cardiaque après l’effort est inférieure à celle de repos. Vérifie les saisies.",

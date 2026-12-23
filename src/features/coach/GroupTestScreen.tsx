@@ -1,4 +1,6 @@
 import { useAthleteNames } from './useAthleteNames'
+import { variantFixesConditions } from '@/domain/protocolMatch'
+import { lastDistance } from '@/domain/distancePrefill'
 import { teamRoster } from '@/domain/athleteName'
 import { memo, useCallback, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
@@ -131,19 +133,27 @@ export function GroupTestScreen() {
   }
 
   // Errechneter Leitwert (1RM, W/kg, Index …): erfasst werden die Rohwerte wie im Einzeltest.
-  const rawFields = test ? rawFieldsOf(test) : null
+  const rawFields = test ? rawFieldsOf(test, variant) : null
+  // Die Strecke der letzten Messung steht vorbelegt da, sobald die Zeile begonnen ist: vorher begänne sie jede Zeile.
+  const cells = (id: string): (number | null)[] => {
+    const typed = (rawFields ?? []).map((f) => entries[`${id}|${f.key}`] ?? null)
+    if (!rawFields || typed.every((v) => v == null) || `${id}|distanceM` in entries) return typed
+    const last = lastDistance(active.find((a) => a.id === id)?.results ?? [], slug)
+    return rawFields.map((f, i) => (f.key === 'distanceM' ? last : typed[i]))
+  }
   const entryOf = (id: string): Record<string, number> | null => {
     if (!test) return null
     if (!rawFields) return entries[id] == null ? null : { [test.primaryMetric]: entries[id] as number }
-    if (hasErrors(rawIssues(test, rawFields, rawFields.map((f) => entries[`${id}|${f.key}`] ?? null)))) return null
-    const got = rawFields.flatMap((f) => (entries[`${id}|${f.key}`] == null ? [] : [[f.key, entries[`${id}|${f.key}`] as number]]))
+    const values = cells(id)
+    if (hasErrors(rawIssues(test, rawFields, values))) return null
+    const got = rawFields.flatMap((f, i) => (values[i] == null ? [] : [[f.key, values[i] as number]]))
     return got.length > 0 ? Object.fromEntries(got) : null
   }
   const started = (id: string) => (rawFields ? rawFields.some((f) => entries[`${id}|${f.key}`] != null) : entries[id] != null)
   const filled = active.filter((a) => !locked.has(a.id) && entryOf(a.id) != null).length
 
   const issuesOf = (athleteId: string) =>
-    !test ? [] : rawFields ? rawIssues(test, rawFields, rawFields.map((f) => entries[`${athleteId}|${f.key}`] ?? null)) : valueIssues(test, test.primaryMetric, entries[athleteId])
+    !test ? [] : rawFields ? rawIssues(test, rawFields, cells(athleteId)) : valueIssues(test, test.primaryMetric, entries[athleteId])
   const implausible = active.some((a) => !locked.has(a.id) && hasErrors(issuesOf(a.id)))
   // Ein Feld mit Fehler sperrt das Speichern — dann darf der Filter es nicht verstecken.
   const inFilter = new Set(filter.filtered.map((a) => a.id))
@@ -290,7 +300,8 @@ export function GroupTestScreen() {
                 name={nameOf(athlete.id)}
                 test={test}
                 value={entries[athlete.id] ?? null}
-                raw={rawFields ? JSON.stringify(rawFields.map((f) => entries[`${athlete.id}|${f.key}`] ?? null)) : undefined}
+                raw={rawFields ? JSON.stringify(cells(athlete.id)) : undefined}
+                variant={variant}
                 skipped={skipped.has(athlete.id)}
                 locked={locked.has(athlete.id) ? consentStatus(athlete) : null}
                 onChange={setEntry}
@@ -334,7 +345,6 @@ export function GroupTestScreen() {
                 value={t('group.ofTotal', { measured: stats.measured, total: stats.total })}
               />
               {stats.otherMethod > 0 && <Row label={t(slug === 'combat_rounds' ? 'group.otherRounds' : 'group.otherMethod')} value={String(stats.otherMethod)} />}
-              {stats.noDistance && <p className="text-[11px] text-ink-muted" data-testid="group-no-distance">{t('caveat.noDistance')}</p>}
               {skipped.size > 0 && <Row label={t('testDay.skippedState')} value={String(skipped.size)} />}
             </dl>
             <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">{t('group.caveat')}</p>
@@ -371,6 +381,7 @@ const EntryRow = memo(function EntryRow({
   test,
   value,
   raw,
+  variant,
   skipped,
   locked,
   onChange,
@@ -381,6 +392,7 @@ const EntryRow = memo(function EntryRow({
   value: number | null
   /** Rohwerte dieser Person als JSON-Liste (Text, damit `memo` greift). */
   raw?: string
+  variant: Record<string, number | null>
   skipped: boolean
   /** Gesperrt (Einwilligung oder Stufe): statt des Felds der Grund und der Weg. */
   locked: ConsentStatus | null
@@ -414,7 +426,7 @@ const EntryRow = memo(function EntryRow({
       </li>
     )
   }
-  const fields = raw != null ? rawFieldsOf(test) : null
+  const fields = raw != null ? rawFieldsOf(test, variant) : null
   if (fields) {
     const values = JSON.parse(raw as string) as (number | null)[]
     const all = rawIssues(test, fields, values)
@@ -474,8 +486,10 @@ const EntryRow = memo(function EntryRow({
  * nichts bedeutet (Last, Strecke, Radzeit …); sonst `null` (Leitwert direkt).
  * Ohne diese Angaben gälten zwei verschiedene Lasten als dieselbe Messung.
  */
-function rawFieldsOf(test: TestDefinition) {
-  const needed = test.fields.filter((f) => f.type !== 'choice' && (f.required || EITHER[test.slug]?.includes(f.key)))
+function rawFieldsOf(test: TestDefinition, variant: Record<string, number | null>) {
+  // Die feste Vorschrift des Tragetests nennt die Strecke schon.
+  const fixed = variantFixesConditions({ testSlug: test.slug, values: variant as Record<string, number> })
+  const needed = test.fields.filter((f) => f.type !== 'choice' && (f.required || EITHER[test.slug]?.includes(f.key)) && !(fixed && f.key === 'distanceM'))
   return needed.length === 1 && needed[0].key === test.primaryMetric ? null : needed
 }
 

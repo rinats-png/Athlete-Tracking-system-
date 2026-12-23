@@ -64,9 +64,9 @@ test.describe('Zielerreichung: Randfälle', () => {
 
   test('andere Messvariante zählt nicht mit: gerechnet wird in der der jüngsten Messung der Reihe', () => {
     const results = [
-      mk('farmers_carry', 20, 0, { loadKg: 24 }),
-      mk('farmers_carry', 30, 1, { loadKg: 24 }),
-      mk('farmers_carry', 90, 2, { loadKg: 40 }),
+      mk('farmers_carry', 20, 0, { loadKg: 24, distanceM: 40 }),
+      mk('farmers_carry', 30, 1, { loadKg: 24, distanceM: 40 }),
+      mk('farmers_carry', 90, 2, { loadKg: 40, distanceM: 40 }),
     ]
     expect(goalProgress(results.slice(0, 2), 'farmers_carry', 100)).toMatchObject({ current: 30, start: 20, count: 2 })
     expect(goalProgress(results, 'farmers_carry', 100)).toMatchObject({ current: 90, count: 1, percent: null })
@@ -83,7 +83,7 @@ test.describe('Wie es weitergeht: Fachlogik', () => {
   const settings = { remindersEnabled: false, reminderIntervalDays: {} as Record<string, number> }
 
   test('Termin zählt ab der jüngsten Messung derselben Variante, nur mit eigenem Abstand', () => {
-    const results = [mk('farmers_carry', 20, 0, { loadKg: 24 }), mk('farmers_carry', 90, 1, { loadKg: 40 })]
+    const results = [mk('farmers_carry', 20, 0, { loadKg: 24, distanceM: 40 }), mk('farmers_carry', 90, 1, { loadKg: 40, distanceM: 40 })]
     // Ohne eigene Angabe wird kein Abstand genannt: keiner ist belegt.
     expect(retestFor(results, results[0], settings)).toBeNull()
     const own = { ...settings, reminderIntervalDays: { farmers_carry: 7 } }
@@ -180,8 +180,8 @@ test('ein voreingestellter Abstand heisst in jeder Sprache KYDON-Vorgabe', () =>
 })
 
 test('verschiedene Messvarianten: die Variante des Ziels ist offen', () => {
-  const gleich = [mk('farmers_carry', 30, 0, { loadKg: 24 }), mk('farmers_carry', 28, 1, { loadKg: 24 })]
+  const gleich = [mk('farmers_carry', 30, 0, { loadKg: 24, distanceM: 40 }), mk('farmers_carry', 28, 1, { loadKg: 24, distanceM: 40 })]
   expect(goalVariantUnclear(gleich, gleich[1])).toBe(false)
-  const gemischt = [...gleich, mk('farmers_carry', 80, 2, { loadKg: 40 })]
+  const gemischt = [...gleich, mk('farmers_carry', 80, 2, { loadKg: 40, distanceM: 40 })]
   expect(goalVariantUnclear(gemischt, gemischt[1])).toBe(true)
 })

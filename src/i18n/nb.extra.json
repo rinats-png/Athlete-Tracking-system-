@@ -179,7 +179,6 @@
       "surface": "Målingene ble tatt på ulike underlag.",
       "equipment": "Ulikt utstyr er registrert.",
       "time_of_day": "Målingene ble tatt til ulike tider på dagen.",
-      "no_distance": "Distanse ikke oppgitt.",
       "age_spread": "Det er {{days}} dager mellom eldste og nyeste måling."
     },
     "group": {
@@ -861,7 +860,7 @@
     "summaryGaps": "Ikke målt: {{axes}}. Disse aksene mangler i profilen for denne økten.",
     "stillOpen": "Fortsatt åpent: {{tests}}",
     "partOf": "Del av testøkten «{{title}}»",
-    "disclaimer": "KYDON er ingen medisinsk diagnostikk. Verdiene beskriver idrettslig prestasjon og er verken en diagnose eller en behandlingsanbefaling. De lagrede referanseverdiene er foreløpige plassholdere og er ennå ikke avstemt mot et publisert normutvalg.",
+    "disclaimer": "KYDON er ingen medisinsk diagnostikk. Verdiene beskriver idrettslig prestasjon og er verken en diagnose eller en behandlingsanbefaling. Referanseverdiene kommer fra publiserte kilder eller datasett. De gjelder bare for gruppen og testgjennomføringen som ble undersøkt der, og er et sammenligningsgrunnlag, ikke en fysiologisk grenseverdi. Der det ikke finnes en passende kilde, gjøres det ingen normsammenligning.",
     "status": {
       "planned": "Planlagt",
       "in_progress": "Pågår",
@@ -7506,7 +7505,6 @@
     "criticalSpeedRuns": "Her teller bare 1,5 mile, 2 miles, 5 km og Cooper. Critical speed-testen og 3-minutterstesten viser sin egen verdi ved testen."
   },
   "caveat": {
-    "noDistance": "Distanse ikke oppgitt. Det sammenlignes bare med resultater der den også mangler; distansene kan ha vært ulike.",
     "vo2maxIft": "VO2max er her et anslag fra data om spillere rundt 16 år. Allerede ved 19,5 år lå det i snitt rundt 4 ml/kg/min for høyt; for andre aldersgrupper er det ikke prøvd.",
     "pmax": "Pmax kommer fra forlengelsen av en rett linje. Ligger hopphøydene med og uten tilleggslast nær hverandre, blir den kraftig overvurdert: Velg laster som senker høyden tydelig.",
     "ruffierOrder": "Pulsen etter belastningen ligger under hvilepulsen. Sjekk inntastingene.",

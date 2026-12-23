@@ -179,7 +179,6 @@
       "surface": "The measurements were taken on different surfaces.",
       "equipment": "Different equipment was recorded.",
       "time_of_day": "The measurements were taken at different times of day.",
-      "no_distance": "Distance not stated.",
       "age_spread": "There are {{days}} days between the oldest and the most recent measurement."
     },
     "group": {
@@ -861,7 +860,7 @@
     "summaryGaps": "Not measured: {{axes}}. These axes are missing from this session's profile.",
     "stillOpen": "Still open: {{tests}}",
     "partOf": "Part of the assessment “{{title}}”",
-    "disclaimer": "KYDON is not medical diagnostics. The values describe athletic performance and are neither a diagnosis nor a treatment recommendation. The stored reference values are provisional placeholders and have not yet been reconciled against a published normative sample.",
+    "disclaimer": "KYDON is not medical diagnostics. The values describe athletic performance and are neither a diagnosis nor a treatment recommendation. The reference values come from published sources or datasets. They apply only to the group and test procedure studied there and are a basis for comparison, not a physiological limit. Where no suitable source exists, there is no norm comparison.",
     "status": {
       "planned": "Planned",
       "in_progress": "In progress",
@@ -7506,7 +7505,6 @@
     "criticalSpeedRuns": "Only 1.5 miles, 2 miles, 5 km and Cooper count here. The critical speed test and the 3-minute test show their own value with the test."
   },
   "caveat": {
-    "noDistance": "Distance not stated. Compared only with results where it is also missing; the distances may have been different.",
     "vo2maxIft": "VO2max here is an estimate from data on players around 16 years old. Already at 19.5 years it was on average about 4 ml/kg/min too high; it has not been tested for other age groups.",
     "pmax": "Pmax comes from extending a straight line. If the jump heights with and without added load are close together, it is strongly overestimated: choose loads that clearly lower the height.",
     "ruffierOrder": "The heart rate after exercise is below the resting heart rate. Please check your entries.",

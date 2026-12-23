@@ -289,7 +289,7 @@ const loadedTask = (
   fields: [
     { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: minS, max: maxS },
     { key: 'loadKg', type: 'number', unit: 'kg', required: true, min: 5, max: 300, step: 2.5 },
-    { key: 'distanceM', type: 'number', unit: 'm', required: false, min: 5, max: maxM, step: 1 },
+    { key: 'distanceM', type: 'number', unit: 'm', required: true, min: 5, max: maxM, step: 1 },
     ...variants,
     ...HR_RPE,
   ],

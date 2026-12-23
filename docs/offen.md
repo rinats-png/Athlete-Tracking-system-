@@ -7,6 +7,15 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+## Stand 23.12. — Betreiberentscheidungen 20, 21, 23, 28, 29, 33 (`cloud/b-texte-pflicht`)
+
+| Offen | Wer |
+|---|---|
+| Sprungprofil: «instabil» heisst jetzt höchstens 1 cm zwischen leichtestem und schwerstem Sprung (je ein Ableseschritt daneben, und die Gerade liegt flach). Das Kriterium folgt aus dem Ableseschritt, nicht aus einem veröffentlichten Messfehler; alte Werte werden beim Anzeigen nicht mehr gezeigt, gespeichert bleiben sie | Abnahme, Wissenschaft |
+| Alte Ergebnisse der fünf Tests mit Last ohne Strecke zählen bis zum Nachtragen in keinem Vergleich mehr (vorher: untereinander) | zur Kenntnis |
+| Gruppentest: die vorbelegte Strecke erscheint erst, wenn die Zeile begonnen ist | Abnahme |
+| Neuer Haftungssatz und Preistext in den sieben Fremdsprachen ohne muttersprachliche Prüfung | später |
+
 ## Stand 23.12. — Entwicklung und Ziele (`cloud/b-entwicklung`)
 
 Nach jedem Ergebnis: Ziel (Zeiten in Minuten und Sekunden, Stand in der Messvariante, getrennt davon die Aussage gegen die Schwankung), Wiederholungstermin, Verweise auf selbst einstellbares Training (keine Empfehlung) und worauf ein Urteil sich stützt. Nutzt `domain/evaluation.ts` aus `cloud/b-bewertung`. Nicht abgenommen.

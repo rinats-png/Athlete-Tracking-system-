@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { isMetricShown } from '@/domain/retiredMetrics'
-import { isEstimatedMax } from '@/domain/protocolMatch'
+import { isEstimatedMax, variantFixesConditions } from '@/domain/protocolMatch'
+import { lastDistance } from '@/domain/distancePrefill'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check, Info } from 'lucide-react'
@@ -129,12 +130,15 @@ export function TestRunScreen() {
     )
   }, [attempts, selection, attemptContext, invalid])
 
+  // Die Strecke der letzten Messung steht vorbelegt da; wer sie leert, behält sie leer.
+  const prefill = 'distanceM' in values || variantFixesConditions({ testSlug: slug, values: values as Record<string, number> }) ? null : lastDistance(data.results, slug)
+
   const rawValues = useMemo(() => {
     const manual = Object.fromEntries(
-      Object.entries(values).filter(([, v]) => v != null && Number.isFinite(v)),
+      Object.entries(prefill == null ? values : { ...values, distanceM: prefill }).filter(([, v]) => v != null && Number.isFinite(v)),
     ) as Record<string, number>
     return aggregated ? { ...manual, ...aggregated } : manual
-  }, [values, aggregated])
+  }, [values, aggregated, prefill])
 
   // Aus zwei Zwischenzeiten wird die Zeit der Messstrecke (`domain/flyingSplits.ts`).
   const numericValues = useMemo(() => (test ? resolveSplits(test, rawValues).values : rawValues), [test, rawValues])
@@ -405,7 +409,7 @@ export function TestRunScreen() {
                   key={field.key}
                   label={t(`fields.${field.labelKey ?? field.key}`)}
                   unit={field.unit}
-                  value={values[field.key] ?? null}
+                  value={values[field.key] ?? (field.key === 'distanceM' ? prefill : null)}
                   onChange={(v) => setValues((s) => ({ ...s, [field.key]: v }))}
                   min={field.min}
                   max={field.max}

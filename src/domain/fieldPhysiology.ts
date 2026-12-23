@@ -274,14 +274,16 @@ export interface FvProfile {
  * Die Punkte des Profils, nach Last geordnet, je Last der beste Sprung. Null,
  * wenn weniger als zwei Lasten bleiben, ein Sprung mit mehr Last gleich hoch
  * oder höher war (nicht maximal oder verlesen) oder sich erster und letzter
- * Sprung nur um den Ableseschritt unterscheiden: der entsteht schon durch Runden.
+ * Sprung um höchstens zwei Ableseschritte unterscheiden: je ein Schritt daneben
+ * an beiden Höhen, und die Gerade liegt flach — v0 und Pmax wachsen dann ohne
+ * Grenze (Betreiberentscheidung 28: mathematisch instabil, nicht deuten).
  */
 export const JUMP_HEIGHT_STEP_CM = 0.5
 export function jumpProfilePoints<T extends { addedKg: number; jumpHeightCm: number }>(points: T[]): T[] | null {
   const best = new Map<number, T>()
   for (const p of points) if (p.jumpHeightCm > (best.get(p.addedKg)?.jumpHeightCm ?? 0)) best.set(p.addedKg, p)
   const sorted = [...best.values()].sort((a, b) => a.addedKg - b.addedKg)
-  return sorted.length >= 2 && sorted.every((p, i) => i === 0 || p.jumpHeightCm < sorted[i - 1].jumpHeightCm) && sorted[0].jumpHeightCm - sorted[sorted.length - 1].jumpHeightCm > JUMP_HEIGHT_STEP_CM
+  return sorted.length >= 2 && sorted.every((p, i) => i === 0 || p.jumpHeightCm < sorted[i - 1].jumpHeightCm) && sorted[0].jumpHeightCm - sorted[sorted.length - 1].jumpHeightCm > 2 * JUMP_HEIGHT_STEP_CM
     ? sorted
     : null
 }

@@ -100,7 +100,7 @@ test.describe('E-3 Kraft-Geschwindigkeits-Profil', () => {
   })
 
   test('5 kg Zusatzlast: Hinweis und «mit Vorbehalt» statt stillem Wert', () => {
-    const values = jump({ load1Kg: 5, sjHeight1Cm: 34 })
+    const values = jump({ load1Kg: 5, sjHeight1Cm: 33.5 })
     expect(hints('fv_profile_jump', values)).toEqual(['warning:load1Kg:quality.fvNarrow'])
     const quality = assessQuality(stored('fv_profile_jump', values, '2026-10-01'))
     expect(quality.status).toBe('questionable')
@@ -275,8 +275,10 @@ test('Sprungprofil: kleiner Höhenunterschied ist nie belastbar, innerhalb des A
   const at = (v: Record<string, number>) => deriveMetrics(getTest('fv_profile_jump')!, v, { bodyWeightKg: 80, ageYears: 30, sex: 'male' }).pmax_w_per_kg_fv
   expect(getTest('fv_profile_jump')!.fields.find((f) => f.key === 'sjHeight0Cm')!.step).toBe(JUMP_HEIGHT_STEP_CM)
   expect(at(values(20, 34.5))).toBeUndefined()
-  expect(at(values(40, 34))).toBeCloseTo(226.8, 0)
-  for (const v of [values(40, 34), values(40, 25)]) {
+  // Seit Betreiberentscheidung 28: auch zwei Ableseschritte (1 cm) ergeben keinen Wert.
+  expect(at(values(40, 34))).toBeUndefined()
+  expect(at(values(40, 33.5))).toBeCloseTo(151.9, 0)
+  for (const v of [values(40, 33.5), values(40, 25)]) {
     const quality = assessQuality({ testSlug: 'fv_profile_jump', values: v, metrics: {}, score: at(v), bodyWeightKg: 80, ageYears: 30, sex: 'male', performedAt: '2026-01-10T10:00:00.000Z' } as never)
     expect(quality.status).toBe('questionable')
     expect(quality.reasons).toContain('quality.fvUncertain')
