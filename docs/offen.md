@@ -760,6 +760,7 @@ Integriert in `research/kydon-marktanalyse-m1` (gepusht, Stand 710e765): M1 Pake
 | RTMPose-L: Prüfsumme nicht im Katalog; echter Lauf mit `--mit-gross` bricht ab | Betreiber |
 | Echtgerät (Pixel 10 Pro XL, ThinkPad P15): physische Messung, Checkliste `docs/r13/pixel-messpaket-checkliste.md` | extern, nicht simuliert |
 | Impressum-Betreiberfelder leer; Art.-9-Frage; Dritte im Bild; Modellrechte | Betreiber / Juristen |
+| Montagsbrief-Meldung (`push.ts`, `weekly`): `weekStartUtc` sperrt nur Doppelsendungen und rechnet richtig. Falsch ist der Sendezeitpunkt für Zeitzonen westlich von UTC−7: Cron `0 7 * * 1` meldet z. B. in Anchorage (UTC−9) am **Sonntag** um 22 Uhr «Deine Montagsübersicht». Behebung braucht eine Zeitzone je Gerät (Schema) oder eine spätere Uhrzeit per Migration; nicht gebaut, kein Deployment | Betreiber |
 
 ## Stand 21.12. — Gesundheitsbereich (D02) und Termin-Pass (D04)
 
