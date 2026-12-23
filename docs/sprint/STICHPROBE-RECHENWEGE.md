@@ -75,6 +75,8 @@ Nicht unabhängig gerechnet: die Muster der Heatmap an echten Gruppen (A-53, am 
 | S-8 | Ja | letzter Blocktag 0, sonst Tage bis dahin, auch über die Umstellung (37) |
 | S-11 | Ja | Oberflächenfall gelesen und gelaufen; im alten Bau rot |
 
-Läufe: 80 Prüffälle grün. Im alten Bau sind die fünf Oberflächenfälle rot. Der Prüffall zur Testkarte war in `4179f0b6` rot, weil der Person Alter und Geschlecht fehlten; in `680f4ddf` ist das berichtigt.
+Auf `62a28368` (nachgeführt auf `cloud/basis-4`) wiederholt: 15 000 Fälle, 0 Abweichungen, 190 Prüffälle grün. Der Vorschlag der nächsten Messung lief dort nur über die vorhandenen Prüffälle.
+
+Läufe an `edb3302d`: 80 Prüffälle grün. Im alten Bau sind die fünf Oberflächenfälle rot. Der Prüffall zur Testkarte war in `4179f0b6` rot, weil der Person Alter und Geschlecht fehlten; in `680f4ddf` ist das berichtigt.
 
 Nebenbei: Fehlen Alter oder Geschlecht, zeigt die Testkarte «Mit Vorbehalt» und nie «Wieder fällig». Das war schon vorher so.

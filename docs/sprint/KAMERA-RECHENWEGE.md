@@ -1,6 +1,6 @@
 # Rechenwege der Kamera (`src/lib/camera`)
 
-Stand 23.12.2026, geprüft an `cloud/b-formeltexte` mit erzeugten Daten und von Hand gerechneten Sollwerten. Am Code wurde nichts geändert. **Nicht abgenommen**: Ohne echte Aufnahmen und Geräte zeigt das nur, dass die Formeln tun, was sie beschreiben, nicht wie gut die Erkennung misst.
+Stand 23.12.2026, geprüft an `cloud/b-formeltexte` mit erzeugten Daten und von Hand gerechneten Sollwerten. Behoben danach auf `cloud/b-kamerarechnen-2`: K-1, K-2, K-3 und K-5; K-4 war mit `cloud/b-formelrest` schon behoben. Die Gegenprüfung steht aus. **Nicht abgenommen**: Ohne echte Aufnahmen und Geräte zeigt das nur, dass die Formeln tun, was sie beschreiben, nicht wie gut die Erkennung misst.
 
 ## Befunde
 
@@ -11,7 +11,7 @@ Stand 23.12.2026, geprüft an `cloud/b-formeltexte` mit erzeugten Daten und von 
 | schnelles Gerät (10 ms) | 24 | 25 | 28 | 30 | **35** | **40** | **44** | 25 | 30 |
 | sehr langsames Gerät (200 ms) | **12** | **12,5** | **14** | 15 | 17,5 | **13,3** | **14,7** | 16,7 | 15 |
 
-Ursache ist der Spielraum von einem halben Bildabstand. Folge für die Zählung: vermutlich keine, die Lücke von 83 ms liegt unter den 240 ms, die der Zähler überbrückt. Die Zahlen für das langsame Gerät nehmen an, dass die Kamera weiter gleichmässig Bilder liefert. Vorschlag: Beschreibung berichtigen («etwa») oder die Grenzen am tatsächlichen Abstand prüfen.
+Ursache ist der Spielraum von einem halben Bildabstand. Folge für die Zählung: vermutlich keine, die Lücke von 83 ms liegt unter den 240 ms, die der Zähler überbrückt. Die Zahlen für das langsame Gerät nehmen an, dass die Kamera weiter gleichmässig Bilder liefert. Behoben: Im Mittel sind es höchstens 30 je Sekunde. Fiele die Rate durch Auslassen unter 15, wird nicht ausgelassen (44 Bilder/s: 14,7, auf ein Zehntel Bildabstand genau). Folge: Ein langsames Gerät erkennt bei 24 Bildern/s jetzt jedes Bild und wird dabei mehr belastet; das gehört am Telefon bei wenig Licht nachgemessen.
 
 **K-2, lange Verluste ohne Verlust (leicht; `telemetry.ts`; nur Prüfmodus).** Fehlt die Person schon beim Start des Zählens, zählt das als langer Verlust, aber nicht als Verlust. In einer Folge mit einer Startlücke, einer kurzen und zwei langen Lücken stehen 3 Verluste, davon 3 lang; richtig sind 2 von 3 (oder 3 von 4). Mit nur einer Startlücke stünde «0, davon 1 lang». Die verlorene Zeit stimmt (2,0 s).
 
