@@ -1124,7 +1124,7 @@
   },
   "lever": {
     "title": "Kravgap",
-    "intro": "Var åtta veckor ger mest: din disciplins krav mot din uppmätta profil, axel för axel.",
+    "intro": "Din disciplins krav mot din uppmätta profil, axel för axel.",
     "requirement": "Krav",
     "yours": "Du",
     "open": "öppet",
@@ -1132,11 +1132,11 @@
     "evidence_one": "från {{count}} mätning",
     "evidence_other": "från {{count}} mätningar",
     "noDiscipline": "Utan vald disciplin finns inget krav att läsa profilen mot. Välj en i din profil.",
-    "tooFew": "Så snart en axel i din disciplin är täckt visar detta var tiden hör hemma.",
+    "tooFew": "Så snart en axel i din disciplin är täckt visas jämförelsen här.",
     "unmeasured": "Inte mätt ännu — den största okända, inget fynd:",
     "pending": "KYDON har ännu inget mätvärde för detta:",
     "unweighted": "Mätta axlar utan kravnivå, alltså inte rangordnade:",
-    "where": "Appen säger var tiden hör hemma. Vad som ska göras där avgör du — med din tränare.",
+    "where": "Vad som följer av det avgör du — med din tränare.",
     "all": "Hela rangordningen",
     "method": "Hävstång = disciplinens kravnivå (0–1, ett standardvärde i appen, inget litteraturvärde) × utrymme (100 − percentil). ”Öppet” betyder: krav från {{req}} och percentil under {{score}}."
   },

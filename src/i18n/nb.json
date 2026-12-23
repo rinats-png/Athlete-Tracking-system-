@@ -1124,7 +1124,7 @@
   },
   "lever": {
     "title": "Kravgap",
-    "intro": "Der åtte uker gir mest: kravet i disiplinen din mot din målte profil, akse for akse.",
+    "intro": "Kravet i disiplinen din mot din målte profil, akse for akse.",
     "requirement": "Krav",
     "yours": "Du",
     "open": "åpent",
@@ -1132,11 +1132,11 @@
     "evidence_one": "fra {{count}} måling",
     "evidence_other": "fra {{count}} målinger",
     "noDiscipline": "Uten valgt disiplin finnes det ikke noe krav å lese profilen mot. Velg én i profilen din.",
-    "tooFew": "Så snart én akse i disiplinen din er dekket, viser dette hvor tiden hører hjemme.",
+    "tooFew": "Så snart én akse i disiplinen din er dekket, vises sammenligningen her.",
     "unmeasured": "Ikke målt ennå — den største ukjente, ikke et funn:",
     "pending": "KYDON har ennå ingen måleverdi for dette:",
     "unweighted": "Metriske akser uten kravnivå, derfor ikke rangert:",
-    "where": "Appen sier hvor tiden hører hjemme. Hva du gjør der, er ditt valg — sammen med treneren din.",
+    "where": "Hva som følger av det, er ditt valg — sammen med treneren din.",
     "all": "Full rangering",
     "method": "Hevstang = disiplinens kravnivå (0–1, en standard i denne appen, ikke en litteraturverdi) × handlingsrom (100 − persentil). «Åpent» betyr: krav fra {{req}} og persentil under {{score}}."
   },

@@ -80,8 +80,9 @@ test.describe('Anforderungslücke und Wettkampf auf der Übersicht', () => {
     // Judo hat seit dem Rückzug unbelegter Referenzen kein Perzentil mehr: keine Rangfolge, sondern der Grund.
     await expect(lever.getByText(/Sobald eine Achse deiner Disziplin belegt ist/)).toBeVisible()
     await expect(lever.getByText(/Hebel \d+/)).toHaveCount(0)
-    // Die App sagt WO, nicht WAS.
-    await expect(lever.getByText(/Was dort zu tun ist, entscheidest du/)).toBeVisible()
+    // Ein Vergleich, kein Versprechen über die Wirkung von Training.
+    await expect(lever.getByText(/acht Wochen|wo die Zeit hingehört/)).toHaveCount(0)
+    await expect(lever.getByText(/Was daraus folgt, entscheidest du/)).toBeVisible()
 
     const competition = page.getByTestId('competition-panel')
     await expect(competition.getByText('Landesmeisterschaft')).toBeVisible()
@@ -101,7 +102,7 @@ test.describe('Anforderungslücke und Wettkampf auf der Übersicht', () => {
     await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
     const lever = page.getByTestId('lever-panel')
     await expect(lever.getByText(/Hebel \d+/).first()).toBeVisible()
-    await expect(lever.getByText(/Was dort zu tun ist, entscheidest du/)).toBeVisible()
+    await expect(lever.getByText(/Was daraus folgt, entscheidest du/)).toBeVisible()
   })
 
   test('die Analyse zeigt die ganze Rangfolge samt Rechenweg', async ({ page }) => {
@@ -110,6 +111,7 @@ test.describe('Anforderungslücke und Wettkampf auf der Übersicht', () => {
     const lever = page.getByTestId('lever-panel')
     await expect(lever.getByText(/Anforderungshöhe der Disziplin/)).toBeVisible()
     await expect(lever.getByText(/Voreinstellung dieser App/)).toBeVisible()
+    await expect(lever.getByText(/acht Wochen|wo die Zeit hingehört/)).toHaveCount(0)
   })
 
   test('ohne Wettkampf führt die Fläche ins Profil, und ein Datum dort macht den Rahmen', async ({ page }) => {

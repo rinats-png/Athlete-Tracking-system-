@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { formulaFor } from '../src/domain/formulaRegistry'
-import { openDemo } from './helpers'
+import { openDemo, EXPERIMENTAL_ON } from './helpers'
 import { computeRunMetrics, shiftDay } from '../src/domain/runMetrics'
 import { findFinding, findInsights } from '../src/domain/runFinding'
 import type { StoredActivity } from '../src/lib/store/localStore'
@@ -128,6 +128,12 @@ test('Anzeige: Befund, Form, Jahr, Woche, Prognose, Daten und Annahmen erscheine
   await expect(page.getByTestId('pred-outlook')).toBeVisible()
   const outlook = await page.getByTestId('pred-outlook').innerText()
   expect(outlook).not.toMatch(/\d\s?%/)
+})
+
+test('Anzeige: «Lockeres Tempo» nur mit dem Empfehlungsschalter, die Prognose bleibt', async ({ page }) => {
+  await importCsv(page)
+  await expect(page.getByTestId('pred-half')).toBeVisible()
+  await expect(page.getByTestId('runs-pred').getByText(/Lockeres Tempo/)).toHaveCount(EXPERIMENTAL_ON ? 1 : 0)
 })
 
 test('Anzeige: kein horizontales Überlaufen, hell und dunkel', async ({ page }) => {

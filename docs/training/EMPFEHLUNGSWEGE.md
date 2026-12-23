@@ -31,8 +31,8 @@ Die Auslieferung setzt `VITE_TRAINING_PLAN=preview` (`netlify.toml`). Dieser Sch
 | Planvorlage anpassen: Dosis aus der Regel, Auswahl der Plätze nach Alter, Trainingsjahren und Sportart | Generatorregeln (`trainingRules.ts`) | aus; der Platz wird eine eigene Einheit ohne Zahlen, die der Mensch füllt |
 | Methoden 17, 20 und 63 als benannte Vorlage | Studienvorlagen, Klasse «experimentell» | nicht neu wählbar, bis der Betreiber je Nummer entscheidet; Laufendes und Gespeichertes bleibt bedienbar |
 | Entscheidungsregel zum Wiederholungstest auf der Planseite («> 2,5 kg → Split-Plan», «Wettkampf freigegeben») | `programIndex.json`, Schwellen ohne Messfehler | in **jedem** Bau nicht mehr angezeigt; das Urteil steht im Verlauf des Tests. Ausgelöst hat sie nie etwas; der Text bleibt in den Daten |
-| Vorschlag aus Rückmeldungen, den Plan anzupassen (Trainer und Athlet) | Grenzen der 37, Schwellen in `adaptation.ts` | **offen**, Umstellung in der Sitzung Wissenschaft 1; der Prüffall dazu ist bis dahin rot |
-| «Schwerpunkt» in Auswertung und Bericht | `insights.ts` | **offen**, ebenda |
+| Vorschlag aus Rückmeldungen, den Plan anzupassen (Trainer und Athlet) | Grenzen der 37, Schwellen in `adaptation.ts` | aus (umgestellt durch Wissenschaft 1) |
+| «Schwerpunkt» in Auswertung und Bericht | `insights.ts` | aus (ebenda) |
 
 Absichtlich **nicht** abgeschaltet: der Hinweis «Technik vor Last» unter 18 Jahren. Er bremst nur und schlägt keine Last vor.
 
@@ -54,14 +54,14 @@ Absichtlich **nicht** abgeschaltet: der Hinweis «Technik vor Last» unter 18 Ja
 
 ## Weitere persönliche Aussagen, nicht aus den 37 Regeln
 
-Die Gegenprüfung fand drei Stellen, die unabhängig vom Trainingsbereich etwas Persönliches zum Training sagen. Sie sind **unverändert sichtbar**; der Betreiber entscheidet.
+Die Gegenprüfung fand drei Stellen, die unabhängig vom Trainingsbereich etwas Persönliches zum Training sagen. Die Koordination hat die Empfehlungen am 23. Dezember aus Regel 11 und Entscheidung 08 Nr. 10 abgeleitet und beauftragt; der Betreiber erhält sie zur Kenntnis.
 
-| Stelle | Regel dahinter | Quelle | Aus Eingaben der Person? | Empfehlung |
+| Stelle | Regel dahinter | Quelle | Aus Eingaben der Person? | Stand |
 |---|---|---|---|---|
-| «Lockeres Tempo: … bis … pro km» (Rennprognose, `runMetrics.ts`) | VDOT des stärksten Laufs ab 3 km in 150 Tagen, davon 62 bis 70 % als Tempo | Formel: Daniels & Gilbert 1979, Daniels 2014. Für 62 und 70 % nennt der Code **keine** Quelle | ja, aus den eigenen Läufen | **ausblenden**, bis die Anteile belegt und geprüft sind; es ist eine Trainingsvorgabe. Die Rennprognose bleibt |
-| «Anforderungslücke», «Wo acht Wochen am meisten bringen» (`requirementGap.ts`, `LeverPanel.tsx`) | Anforderung der Disziplin × (100 − Perzentil), danach Rangfolge | Anforderung: **keine**, Voreinstellung der App, so an der Fläche benannt. Perzentil: Referenzen der Tests. Für «acht Wochen» keine Quelle | ja, aus Tests und gewählter Disziplin | Vergleich **behalten**; den Satz zu acht Wochen und «wo die Zeit hingehört» **streichen**, er verspricht eine Wirkung |
-| Wochenziel in Kilometern (`derivedWeeklyGoal`) | Mittel der letzten vier abgeschlossenen Wochen | keine nötig, reine Rechnung; als **Ziel** nicht belegt | ja, aus den eigenen Läufen | Zahl **behalten**, umbenennen in «Schnitt der letzten vier Wochen» |
+| «Lockeres Tempo: … bis … pro km» (Rennprognose, `runMetrics.ts`) | VDOT des stärksten Laufs ab 3 km in 150 Tagen, davon 62 bis 70 % als Tempo | Formel: Daniels & Gilbert 1979, Daniels 2014. Für 62 und 70 % nennt der Code **keine** Quelle | ja, aus den eigenen Läufen | in der Auslieferung **aus** (`VITE_PLAN_ADVICE`), bis die Anteile belegt und geprüft sind; Quelle offen. Die Rennprognose bleibt |
+| «Anforderungslücke», «Wo acht Wochen am meisten bringen» (`requirementGap.ts`, `LeverPanel.tsx`) | Anforderung der Disziplin × (100 − Perzentil), danach Rangfolge | Anforderung: **keine**, Voreinstellung der App, so an der Fläche benannt. Perzentil: Referenzen der Tests. Für «acht Wochen» keine Quelle | ja, aus Tests und gewählter Disziplin | Vergleich bleibt; die Sätze zu acht Wochen und «wo die Zeit hingehört» sind **gestrichen** (8 Sprachen). **Offen:** Rang und «Hebel»-Zahl sind womöglich eine künstliche Punktzahl; Abgleich mit der Sitzung Profil läuft. Der Preistext nennt die Funktion weiter «Welche Achse für deine Disziplin am meisten bringt» (nur nach Rückfrage zu ändern) |
+| Wochenziel in Kilometern (`derivedWeeklyGoal`) | Mittel der letzten vier abgeschlossenen Wochen | keine nötig, reine Rechnung; als **Ziel** nicht belegt | ja, aus den eigenen Läufen | **offen:** umbenennen in «Schnitt der letzten vier Wochen», sobald die Sitzung Korrekturen ihre Änderung an der Rechnung gepusht hat |
 
 ## Nachweis
 
-`tests/empfehlungenAus.spec.ts` und ein Fall in `tests/doppelteProgression.spec.ts`, je im Bau wie die Auslieferung und im Prüfbau. Die Bildschirmfälle waren vor der jeweiligen Änderung rot. Im Security Gate baut ein eigener Auftrag («Bau wie die Auslieferung») mit `VITE_PLAN_ADVICE=off` und fährt diese Fälle; auf den Teilzweigen `cloud/*` läuft er wie die übrigen Browserfälle nicht. Er ist im Ablauf eingetragen, aber noch nie auf GitHub gelaufen, und er wird **rot** sein, bis der Vorschlag aus Rückmeldungen umgestellt ist.
+`tests/empfehlungenAus.spec.ts` und ein Fall in `tests/doppelteProgression.spec.ts`, je im Bau wie die Auslieferung und im Prüfbau. Die Bildschirmfälle waren vor der jeweiligen Änderung rot. Im Security Gate baut ein eigener Auftrag («Bau wie die Auslieferung») mit `VITE_PLAN_ADVICE=off` und fährt diese Fälle; auf den Teilzweigen `cloud/*` läuft er wie die übrigen Browserfälle nicht. Er ist im Ablauf eingetragen, aber noch nie auf GitHub gelaufen.

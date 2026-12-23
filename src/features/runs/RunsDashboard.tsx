@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { adviceMode } from '@/lib/adviceMode'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { computeRunMetrics, raceOutlook, shiftDay, weekStart, zoneBounds, type RaceKey, type RunMetrics } from '@/domain/runMetrics'
@@ -345,7 +346,8 @@ function PredictionPanel({ m }: { m: RunMetrics }) {
             <b className="readout text-[20px] font-light">{clock(x.low)}{x.low !== x.high ? `–${clock(x.high)}` : ''}</b>
           </div>
         ))}
-        {m.easyPace && <p className="mt-1 text-[12px] text-ink-secondary">{t('runs.dash.pred.easy', { fast: pace(m.easyPace.fast), slow: pace(m.easyPace.slow) })}</p>}
+        {/* Trainingsvorgabe; für die Anteile 62 und 70 % fehlt eine Quelle: nur mit dem Empfehlungsschalter. */}
+        {adviceMode() === 'preview' && m.easyPace && <p className="mt-1 text-[12px] text-ink-secondary" data-testid="pred-easy">{t('runs.dash.pred.easy', { fast: pace(m.easyPace.fast), slow: pace(m.easyPace.slow) })}</p>}
       </div>
       <div className="border-t border-line px-4 py-3">
         <Label>{t('runs.dash.pred.target')}</Label>
