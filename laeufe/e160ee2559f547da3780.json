@@ -7,6 +7,12 @@
  "umwelt": [],
  "node": "v22.24.0",
  "playwright": "1.62.1",
- "status": "läuft",
- "am": "2026-12-23T17:44Z"
+ "status": "fertig",
+ "am": "2026-12-23T17:45Z",
+ "rc": 1,
+ "summe": "2 failed, 1 skipped, 38 passed",
+ "rot": [
+  "tests/kunstzahlen.spec.ts:117:1",
+  "tests/r12-ablauf-trainer.spec.ts:32:3"
+ ]
 }
