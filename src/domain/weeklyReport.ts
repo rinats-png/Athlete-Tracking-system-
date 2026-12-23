@@ -49,6 +49,6 @@ export function weeklyReport(input: BriefInput & { trainingBlocks?: StoredTraini
     }
   }
   const { athlete } = input
-  const days = recipient === 'association' ? null : countTrainingDays(athlete.diary, brief.to, 7, today, busyDays(athlete.activities, athlete.workouts))
+  const days = recipient === 'association' ? null : countTrainingDays(athlete.diary, brief.to, 7, busyDays(athlete.activities, athlete.workouts))
   return { ...brief, facts: facts.filter((f) => !HIDDEN[recipient].includes(f.key)), recipient, days }
 }

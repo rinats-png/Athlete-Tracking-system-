@@ -1956,7 +1956,7 @@
     "disclaimer": "Alle invoer bestaat uit zelfbeoordelingen op één dag, geen metingen. Gereedheid is het ongewogen gemiddelde van de beantwoorde vragen — een weging was niet te verantwoorden. KYDON leidt hieruit geen trainingsvrijgave en geen gezondheidsoordeel af."
   },
   "load": {
-    "gaps": "In {{weeks}} van de laatste 4 weken ontbreken gegevens (ontbrekende dagen: {{days}}; laatst {{list}}). Een rustdag zet je in het dagboek met één tik, ook achteraf; een invoer zonder sessie na de eerste sessie telt ook als 0.",
+    "gaps": "In {{weeks}} van de laatste 4 weken ontbreken gegevens (ontbrekende dagen: {{days}}; laatst {{list}}). Een dag zonder sessie telt alleen als nul als rustdag: één tik in het dagboek, ook achteraf. Was er training of activiteit, voer dan de sessie in.",
     "gapsShort": "Gegevens ontbreken in {{weeks}} van 4 weken",
     "spikeUnchecked": "Een zware week is daarom niet uit te sluiten.",
     "restDays": "Als rustdag geteld (laatste {{weeks}} weken): {{list}}",
@@ -2094,9 +2094,9 @@
     },
     "need": {
       "title": "Behoefte naar belasting",
-      "level": "Belastingsniveau {{level}}: gemiddeld {{minutes}} min training per vastgelegde dag ({{days}} van 7 dagen vastgelegd).",
+      "level": "Belastingsniveau {{level}}: gemiddeld {{minutes}} min training per vastgelegde dag (sessie of rustdag: {{days}} van 7 dagen).",
       "noWeight": "Zonder lichaamsmassa geen bereik — voer je gewicht in het dagboek in.",
-      "noDiary": "Zonder dagboekinvoer in de laatste zeven dagen is de belasting onbekend.",
+      "noDiary": "Zonder sessie of rustdag in de laatste zeven dagen is de belasting onbekend.",
       "eaten": "Vandaag gegeten: {{value}} g",
       "adults": "De eiwitband geldt voor volwassenen; de geboortedatum ontbreekt.",
       "source": "Bereiken per kg lichaamsmassa volgens Thomas, Erdman & Burke (2016, ACSM-standpunt) en Burke et al. (2011); eiwit: Morton et al. (2018): koolhydraten 3–5 / 5–7 / 6–10 / 8–12 g/kg per niveau, eiwit 1,6–2,2 g/kg. Het niveau uit de trainingsminuten is een keuze van KYDON. Een maatstaf, geen doel — wat je eet, bepaal je zelf.",
@@ -3182,7 +3182,7 @@
     "load": {
       "title": "Belasting",
       "compare": "Gemiddelde van de vier weken ervoor: {{mean}} AU per week.",
-      "noBaseline": "Voor een vergelijking moeten deze week en de vier weken ervoor volledig zijn: per dag een invoer, zonder training telt die als rustdag.",
+      "noBaseline": "Voor een vergelijking moeten deze week en de vier weken ervoor volledig zijn: elke dag een sessie of een rustdag.",
       "note": "Sessiebelasting volgens Foster (duur maal inspanning). Een beschrijving, geen corridor."
     },
     "activity": {
@@ -3351,7 +3351,7 @@
     }
   },
   "weeklyReport": {
-    "days": "Dagen van de week: training {{trained}}, rustdag {{rest}}, zonder sessie {{noSession}}, niets vastgelegd {{undocumented}}.",
+    "days": "Dagen van de week: training {{trained}}, rustdag {{rest}}, niets vastgelegd {{undocumented}}.",
     "eyebrow": "Weekrapport",
     "title": "Weekrapport",
     "intro": "Op basis van de gegevens van de week. Jij controleert, voegt een zin toe en geeft het zelf door; KYDON verstuurt niets.",
@@ -7443,7 +7443,7 @@
       "note": "De berekening zelf is gebruikelijk in de sprintliteratuur, maar eerste tegenover laatste set is slecht herhaalbaar (Glaister et al. 2004, bij sprints); wat als opvallende terugval geldt, is hier vastgesteld en vraagt referentiewaarden per sport."
     },
     "load_spike": {
-      "formula": "Weekbelasting (sRPE, 7 dagen) meer dan 30 % boven de gemiddelde weekbelasting van de weken ervoor (laatste vier, minstens twee daarvan). Alleen weken waarin alle zeven dagen bekend zijn, worden vergeleken (een rustdag is een invoer zonder training; geen invoer en trainingen zonder RPE zijn onbekend). Is de huidige dag nog open, dan eindigt de week gisteren. Ontbreken er gegevens in de huidige week maar zijn alle vier de weken ervoor volledig, dan wordt het alleen gemeld als de ingevoerde trainingen op zich al meer dan 30 % hoger liggen («minstens»). Een invoer zonder training telt pas vanaf de eerste training als rustdag en nooit op dagen met training of activiteit",
+      "formula": "Weekbelasting (sRPE, 7 dagen) meer dan 30 % boven de gemiddelde weekbelasting van de weken ervoor (laatste vier, minstens twee daarvan). Alleen weken waarin alle zeven dagen bekend zijn, worden vergeleken (een rustdag telt alleen als die uitdrukkelijk is ingesteld; geen invoer en trainingen zonder RPE zijn onbekend). Is de huidige dag nog open, dan eindigt de week gisteren. Ontbreken er gegevens in de huidige week maar zijn alle vier de weken ervoor volledig, dan wordt het alleen gemeld als de ingevoerde trainingen op zich al meer dan 30 % hoger liggen («minstens»). Een dag zonder sessie telt alleen als uitdrukkelijk ingestelde rustdag zonder training of activiteit",
       "note": "De sessiebelasting zelf is gepubliceerd (Foster 1998/2001). De drempel van 30 % is een vaststelling van deze app voor de hint «bekijk je belasting», geen grens voor blessurerisico — zo’n grens is niet aangetoond."
     },
     "durability_retention_pct": {
@@ -7456,16 +7456,16 @@
     },
     "load_monotony": {
       "reference": "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115",
-      "formula": "Sessiebelasting = duur (min) × sessie-RPE; monotonie = gemiddelde van de dagbelastingen / standaarddeviatie over 7 dagen (alle zeven dagen, anders geen waarde); strain = weekbelasting × monotonie. Een invoer zonder training telt pas vanaf de eerste training als rustdag en nooit op dagen met training of activiteit",
-      "note": "Het dagboek vraagt alle zeven dagen met invoer en volledige RPE: een ontbrekende dag is geen rustdag, een rustdag is een invoer zonder training. De loopanalyse gebruikt de op hartslag gebaseerde belasting; ook daar is een dag zonder activiteit alleen een rustdag als die zo in het dagboek staat. KYDON-regel, niet wetenschappelijk getoetst: variëren de dagen minder dan 5 % van het gemiddelde, dan is er geen waarde. Standaarddeviatie met n; de bron legt dat niet vast. Foster noemt geen algemene grenzen, alleen individueel herkenbare."
+      "formula": "Sessiebelasting = duur (min) × sessie-RPE; monotonie = gemiddelde van de dagbelastingen / standaarddeviatie over 7 dagen (alle zeven dagen, anders geen waarde); strain = weekbelasting × monotonie. Een dag zonder sessie telt alleen als uitdrukkelijk ingestelde rustdag zonder training of activiteit",
+      "note": "Het dagboek vraagt alle zeven dagen met invoer en volledige RPE: een ontbrekende dag is geen rustdag, een rustdag telt alleen als die uitdrukkelijk is ingesteld. De loopanalyse gebruikt de op hartslag gebaseerde belasting; ook daar is een dag zonder activiteit alleen een rustdag als die zo in het dagboek staat. KYDON-regel, niet wetenschappelijk getoetst: variëren de dagen minder dan 5 % van het gemiddelde, dan is er geen waarde. Standaarddeviatie met n; de bron legt dat niet vast. Foster noemt geen algemene grenzen, alleen individueel herkenbare."
     },
     "acute_chronic_ratio": {
       "reference": "Kritiek: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
-      "formula": "Dagboek: gemiddelde van de laatste 7 dagen / gemiddelde van de laatste 28 dagen (gekoppeld), alleen als alle 28 dagen bekend zijn (een rustdag is een invoer zonder training; geen invoer of een training zonder RPE is onbekend); is de huidige dag nog open, dan eindigt het venster gisteren. Lopen: belasting van de laatste 7 dagen / weekgemiddelde van de 28 dagen ervoor (ontkoppeld), vanaf 35 dagen inclusief de eerste activiteit, en alleen als alle 35 dagen bekend zijn (een activiteit of een in het dagboek ingevoerde rustdag; hoogstens de huidige dag is open). Een invoer zonder training telt pas vanaf de eerste training als rustdag en nooit op dagen met training of activiteit",
+      "formula": "Dagboek: gemiddelde van de laatste 7 dagen / gemiddelde van de laatste 28 dagen (gekoppeld), alleen als alle 28 dagen bekend zijn (een rustdag telt alleen als die uitdrukkelijk is ingesteld; geen invoer of een training zonder RPE is onbekend); is de huidige dag nog open, dan eindigt het venster gisteren. Lopen: belasting van de laatste 7 dagen / weekgemiddelde van de 28 dagen ervoor (ontkoppeld), vanaf 35 dagen inclusief de eerste activiteit, en alleen als alle 35 dagen bekend zijn (een activiteit of een in het dagboek ingevoerde rustdag; hoogstens de huidige dag is open). Een dag zonder sessie telt alleen als uitdrukkelijk ingestelde rustdag zonder training of activiteit",
       "note": "Alleen beschrijvend, zonder bandbreedte en zonder stoplicht. Impellizzeri et al. (2020): geen bewijs dat sturen op het quotiënt blessures voorkomt; de gekoppelde vorm levert schijncorrelaties op (Lolli 2019). De twee versies in het product zijn niet hetzelfde getal."
     },
     "readiness_band": {
-      "formula": "Laatste waarde tegenover mediaan en MAD × 1,4826 van de laatste 28 dagen; erbuiten vanaf |z| > 1; vanaf zeven waarden, de laatste hoogstens 2 dagen oud; de spreiding heeft per grootheid een ondergrens; weekbelasting tegenover de voortschrijdende weeksommen van dag 7 tot 34 terug. Een invoer zonder training telt pas vanaf de eerste training als rustdag en nooit op dagen met training of activiteit. Alleen volledig bekende weken tellen; een lopende dag die nog open is, wordt weggelaten",
+      "formula": "Laatste waarde tegenover mediaan en MAD × 1,4826 van de laatste 28 dagen; erbuiten vanaf |z| > 1; vanaf zeven waarden, de laatste hoogstens 2 dagen oud; de spreiding heeft per grootheid een ondergrens; weekbelasting tegenover de voortschrijdende weeksommen van dag 7 tot 34 terug. Een dag zonder sessie telt alleen als uitdrukkelijk ingestelde rustdag zonder training of activiteit. Alleen volledig bekende weken tellen; een lopende dag die nog open is, wordt weggelaten",
       "note": "De robuuste maat is statistische standaard; |z| > 1 en de vensterlengte zijn vaststellingen van deze app. Voor HRV raadt de literatuur het gelogaritmeerde RMSSD en een voortschrijdend 7-daags gemiddelde aan in plaats van de losse waarde (Plews et al. 2012, 2013); een versie daarnaar zou dichter bij de literatuur liggen, maar evenmin gevalideerd zijn."
     },
     "critical_speed_m_s": {

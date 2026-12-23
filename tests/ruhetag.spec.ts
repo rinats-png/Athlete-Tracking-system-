@@ -45,16 +45,51 @@ test('heute als Ruhetag erklärt: der Tag ist abgeschlossen', () => {
 
 test('Training am selben Tag hebt den Ruhetag auf; Aktivität ohne Einheit bleibt unbekannt', () => {
   const beides = eintrag(tag(1), { restDay: true, sessions: [einheit] })
-  expect(trainingDayState([beides], tag(1), HEUTE)).toBe('restOverridden')
+  expect(trainingDayState([beides], tag(1))).toBe('restOverridden')
   expect(knownDayLoad(loadDiary([beides])[0])).toBe(300)
   const nur = eintrag(tag(1), { restDay: true })
-  expect(trainingDayState([nur], tag(1), HEUTE, new Set([tag(1)]))).toBe('restOverridden')
+  expect(trainingDayState([nur], tag(1), new Set([tag(1)]))).toBe('restOverridden')
   expect([...documentedRestDays([nur], new Set([tag(1)]))]).toEqual([])
 })
 
 test('die Zustände eines Tages sind unterscheidbar', () => {
   const d = [eintrag(tag(3), { sessions: [einheit] }), eintrag(tag(2), { sleepHours: 7 }), eintrag(tag(1), { restDay: true }), eintrag(HEUTE, { sleepHours: 7 })]
-  expect([3, 2, 1, 0, 9].map((i) => trainingDayState(d, tag(i), HEUTE))).toEqual(['trained', 'noSession', 'rest', 'undocumented', 'undocumented'])
+  expect([3, 2, 1, 0, 9].map((i) => trainingDayState(d, tag(i)))).toEqual(['trained', 'undocumented', 'rest', 'undocumented', 'undocumented'])
+})
+
+/*
+ * Das Tagebuch hat nie nach «kein Training» gefragt: ein alter Eintrag ohne
+ * Einheit ist deshalb eine fehlende Angabe, keine Null und kein Ruhetag.
+ */
+test('ein alter Eintrag ohne Einheit ist weder Ruhetag noch Null', () => {
+  const alt = [eintrag(tag(2), { sessions: [einheit] }), eintrag(tag(1), { sleepHours: 7 })]
+  expect([...documentedRestDays(alt)]).toEqual([])
+  expect(loadDiary(alt).map((e) => e.day)).toEqual([tag(2)])
+  expect(restDays(alt, HEUTE)).toEqual([])
+  const wochen = Array.from({ length: 28 }, (_, i) => eintrag(tag(i + 1), i % 2 === 0 ? { sessions: [einheit] } : { sleepHours: 7 }))
+  expect(acuteChronic(wochen, HEUTE)).toBeNull()
+  expect(dailyFuelNeed([eintrag(tag(1), { sleepHours: 7 })], HEUTE, 70)).toBeNull()
+})
+
+test('Verpflegung: Ruhetag neben einer Aktivität ohne Einheit ist keine Null', () => {
+  const d = [eintrag(tag(1), { restDay: true })]
+  expect(dailyFuelNeed(d, HEUTE, 70)!.minutesPerDay).toBe(0)
+  expect(dailyFuelNeed(d, HEUTE, 70, false, new Set([tag(1)]))).toBeNull()
+})
+
+test('Ruhetag und Training in jeder Reihenfolge: das Training hebt ihn auf', () => {
+  const erst = eintrag(tag(1), { restDay: true })
+  // Spätere Einheit (auch die fertige Planeinheit ist eine), Einheit vor dem Ruhetag, importierter Lauf davor oder danach.
+  expect(trainingDayState([{ ...erst, sessions: [einheit] }], tag(1))).toBe('restOverridden')
+  expect(trainingDayState([{ ...eintrag(tag(1), { sessions: [einheit] }), restDay: true }], tag(1))).toBe('restOverridden')
+  expect(trainingDayState([erst], tag(1), new Set([tag(1)]))).toBe('restOverridden')
+})
+
+test('eine ältere Fassung ohne das Feld nimmt den Ruhetag beim Zusammenführen nicht mit', () => {
+  const base = eintrag(tag(1), { restDay: true, sleepHours: 7 })
+  const alt = eintrag(tag(1), { sleepHours: 8 })
+  const v = zusammen(base, alt, base)
+  expect((v.local as unknown as StoredDiaryEntry).restDay).toBe(true)
 })
 
 test('Bestand 53 wird auf 55 gehoben, ohne einen Ruhetag zu erfinden', () => {
@@ -78,7 +113,7 @@ test('Konflikt: Ruhetag hier, Training dort — beides bleibt, sichtbar als aufg
   for (const seite of [v.local, v.server] as unknown as StoredDiaryEntry[]) {
     expect(seite.restDay).toBe(true)
     expect(seite.sessions).toHaveLength(1)
-    expect(trainingDayState([seite], tag(1), HEUTE)).toBe('restOverridden')
+    expect(trainingDayState([seite], tag(1))).toBe('restOverridden')
   }
 })
 

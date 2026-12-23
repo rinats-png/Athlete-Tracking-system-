@@ -1956,7 +1956,7 @@
     "disclaimer": "Alle indtastninger er selvvurderinger på én dag, ikke målinger. Parathed er det uvægtede gennemsnit af de besvarede spørgsmål — en vægtning kunne ikke begrundes. KYDON udleder hverken træningsfrigivelse eller helbredsvurdering af dette."
   },
   "load": {
-    "gaps": "Der mangler data i {{weeks}} af de sidste 4 uger (manglende dage: {{days}}; senest {{list}}). En hviledag sætter du i dagbogen med ét tryk, også bagefter; en post uden pas efter det første pas tæller også som 0.",
+    "gaps": "Der mangler data i {{weeks}} af de sidste 4 uger (manglende dage: {{days}}; senest {{list}}). En dag uden pas tæller kun som nul som hviledag: ét tryk i dagbogen, også bagefter. Har der været træning eller aktivitet, så indtast passet.",
     "gapsShort": "Oplysninger mangler i {{weeks}} af 4 uger",
     "spikeUnchecked": "En høj uge kan derfor ikke udelukkes.",
     "restDays": "Regnet som hviledage (sidste {{weeks}} uger): {{list}}",
@@ -2094,9 +2094,9 @@
     },
     "need": {
       "title": "Behov efter belastning",
-      "level": "Belastningstrin {{level}}: i gennemsnit {{minutes}} min træning pr. registreret dag ({{days}} af 7 dage registreret).",
+      "level": "Belastningsniveau {{level}}: i gennemsnit {{minutes}} min. træning pr. dokumenteret dag (pas eller hviledag: {{days}} af 7 dage).",
       "noWeight": "Uden kropsmasse intet spænd — registrer din vægt i dagbogen.",
-      "noDiary": "Uden dagbogsindtastning i de sidste syv dage er belastningen ukendt.",
+      "noDiary": "Uden pas eller hviledag de seneste syv dage er belastningen ukendt.",
       "eaten": "Spist i dag: {{value}} g",
       "adults": "Proteinintervallet gælder voksne; fødselsdatoen mangler.",
       "source": "Spænd pr. kg kropsmasse efter Thomas, Erdman & Burke (2016, ACSM-positionspapir) og Burke et al. (2011); protein: Morton et al. (2018): kulhydrater 3–5 / 5–7 / 6–10 / 8–12 g/kg efter trin, protein 1,6–2,2 g/kg. Trinnet ud fra træningsminutterne er fastsat af KYDON. En målestok, ikke et mål — hvad du spiser, afgør du.",
@@ -3182,7 +3182,7 @@
     "load": {
       "title": "Belastning",
       "compare": "Gennemsnit af de fire uger før: {{mean}} AU pr. uge.",
-      "noBaseline": "En sammenligning kræver, at denne uge og de fire uger før er fuldstændige: en registrering pr. dag, uden pas tæller den som hviledag.",
+      "noBaseline": "En sammenligning kræver, at denne uge og de fire foregående er fuldstændige: hver dag et pas eller en hviledag.",
       "note": "Pasbelastning efter Foster (varighed gange anstrengelse). En beskrivelse, ikke en korridor."
     },
     "activity": {
@@ -3351,7 +3351,7 @@
     }
   },
   "weeklyReport": {
-    "days": "Ugens dage: træning {{trained}}, hviledag {{rest}}, uden pas {{noSession}}, intet noteret {{undocumented}}.",
+    "days": "Ugens dage: træning {{trained}}, hviledag {{rest}}, intet noteret {{undocumented}}.",
     "eyebrow": "Ugerapport",
     "title": "Ugerapport",
     "intro": "Fra ugens data. Du gennemgår, tilføjer en sætning og giver den selv videre; KYDON sender intet.",
@@ -7443,7 +7443,7 @@
       "note": "Selve beregningen er almindelig i sprintlitteraturen, men første mod sidste sæt kan dårligt gentages (Glaister et al. 2004, på sprint); hvad der tæller som et påfaldende fald, er fastsat her og kræver referenceværdier pr. idrætsgren."
     },
     "load_spike": {
-      "formula": "Ugebelastning (sRPE, 7 dage) mere end 30 % over den gennemsnitlige ugebelastning i de foregående uger (de sidste fire, mindst to af dem). Kun uger, hvor alle syv dage er kendt, sammenlignes (en hviledag er en registrering uden træningspas; ingen registrering og pas uden RPE er ukendte). Er den aktuelle dag stadig åben, slutter ugen i går. Mangler der oplysninger i den aktuelle uge, men er alle fire foregående uger fuldstændige, gives der kun besked, når de registrerede pas alene allerede ligger mere end 30 % over («mindst»). En registrering uden træningspas tæller først som hviledag fra det første pas og aldrig på dage med træning eller aktivitet",
+      "formula": "Ugebelastning (sRPE, 7 dage) mere end 30 % over den gennemsnitlige ugebelastning i de foregående uger (de sidste fire, mindst to af dem). Kun uger, hvor alle syv dage er kendt, sammenlignes (en hviledag tæller kun, når den er sat udtrykkeligt; ingen registrering og pas uden RPE er ukendte). Er den aktuelle dag stadig åben, slutter ugen i går. Mangler der oplysninger i den aktuelle uge, men er alle fire foregående uger fuldstændige, gives der kun besked, når de registrerede pas alene allerede ligger mere end 30 % over («mindst»). En dag uden pas tæller kun som udtrykkeligt sat hviledag uden træning eller aktivitet",
       "note": "Selve pasbelastningen er publiceret (Foster 1998/2001). Tærsklen på 30 % er appens egen fastsættelse for rådet «se på belastningen», ikke en grænse for skadesrisiko — en sådan er ikke påvist."
     },
     "durability_retention_pct": {
@@ -7456,16 +7456,16 @@
     },
     "load_monotony": {
       "reference": "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115",
-      "formula": "Pasbelastning = varighed (min) × pas-RPE; monotoni = gennemsnit af dagsbelastningerne / standardafvigelse over 7 dage (alle syv dage, ellers ingen værdi); strain = ugebelastning × monotoni. En registrering uden træningspas tæller først som hviledag fra det første pas og aldrig på dage med træning eller aktivitet",
-      "note": "Dagbogen kræver alle syv dage med registrering og fuldstændig RPE: en manglende dag er ikke en hviledag, en hviledag er en registrering uden træningspas. Løbeanalysen bruger pulsbaseret belastning; også dér er en dag uden aktivitet kun en hviledag, hvis den står som sådan i dagbogen. KYDON-regel, ikke videnskabeligt efterprøvet: varierer dagene mindre end 5 % af gennemsnittet, er der ingen værdi. Standardafvigelse med n; kilden fastlægger det ikke. Foster angiver ingen generelle grænser, kun individuelt genkendelige."
+      "formula": "Pasbelastning = varighed (min) × pas-RPE; monotoni = gennemsnit af dagsbelastningerne / standardafvigelse over 7 dage (alle syv dage, ellers ingen værdi); strain = ugebelastning × monotoni. En dag uden pas tæller kun som udtrykkeligt sat hviledag uden træning eller aktivitet",
+      "note": "Dagbogen kræver alle syv dage med registrering og fuldstændig RPE: en manglende dag er ikke en hviledag, en hviledag tæller kun, når den er sat udtrykkeligt. Løbeanalysen bruger pulsbaseret belastning; også dér er en dag uden aktivitet kun en hviledag, hvis den står som sådan i dagbogen. KYDON-regel, ikke videnskabeligt efterprøvet: varierer dagene mindre end 5 % af gennemsnittet, er der ingen værdi. Standardafvigelse med n; kilden fastlægger det ikke. Foster angiver ingen generelle grænser, kun individuelt genkendelige."
     },
     "acute_chronic_ratio": {
       "reference": "Kritik af metoden: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
-      "formula": "Dagbog: gennemsnit af de sidste 7 dage / gennemsnit af de sidste 28 dage (koblet), kun når alle 28 dage er kendt (en hviledag er en registrering uden træningspas; ingen registrering eller et pas uden RPE er ukendt); er den aktuelle dag stadig åben, slutter vinduet i går. Løb: belastningen i de sidste 7 dage / ugegennemsnittet for de 28 dage før (afkoblet), fra 35 dage inklusive den første aktivitet, og kun når alle 35 dage er kendt (aktivitet eller en hviledag indført i dagbogen; højst den aktuelle dag er åben). En registrering uden træningspas tæller først som hviledag fra det første pas og aldrig på dage med træning eller aktivitet",
+      "formula": "Dagbog: gennemsnit af de sidste 7 dage / gennemsnit af de sidste 28 dage (koblet), kun når alle 28 dage er kendt (en hviledag tæller kun, når den er sat udtrykkeligt; ingen registrering eller et pas uden RPE er ukendt); er den aktuelle dag stadig åben, slutter vinduet i går. Løb: belastningen i de sidste 7 dage / ugegennemsnittet for de 28 dage før (afkoblet), fra 35 dage inklusive den første aktivitet, og kun når alle 35 dage er kendt (aktivitet eller en hviledag indført i dagbogen; højst den aktuelle dag er åben). En dag uden pas tæller kun som udtrykkeligt sat hviledag uden træning eller aktivitet",
       "note": "Kun beskrivende, uden korridor og uden trafiklys. Impellizzeri et al. (2020): intet belæg for, at styring af kvotienten forebygger skader; den koblede form skaber skinkorrelationer (Lolli 2019). De to udgaver i produktet er ikke det samme tal."
     },
     "readiness_band": {
-      "formula": "Seneste værdi mod median og MAD × 1,4826 for de sidste 28 dage; udenfor fra |z| > 1; fra syv værdier, den seneste højst 2 dage gammel; spredningen har en nedre grænse pr. størrelse; ugebelastning mod de glidende ugesummer for dag 7 til 34 tilbage. En registrering uden træningspas tæller først som hviledag fra det første pas og aldrig på dage med træning eller aktivitet. Kun helt kendte uger tæller; en igangværende dag, der stadig er åben, udelades",
+      "formula": "Seneste værdi mod median og MAD × 1,4826 for de sidste 28 dage; udenfor fra |z| > 1; fra syv værdier, den seneste højst 2 dage gammel; spredningen har en nedre grænse pr. størrelse; ugebelastning mod de glidende ugesummer for dag 7 til 34 tilbage. En dag uden pas tæller kun som udtrykkeligt sat hviledag uden træning eller aktivitet. Kun helt kendte uger tæller; en igangværende dag, der stadig er åben, udelades",
       "note": "Den robuste skala er statistisk standard; |z| > 1 og vindueslængden er appens egne fastsættelser. For HRV anbefaler litteraturen logaritmeret RMSSD og et glidende 7-dages gennemsnit i stedet for enkeltværdien (Plews et al. 2012, 2013); en udgave efter det ville ligge tættere på litteraturen, men heller ikke være valideret."
     },
     "critical_speed_m_s": {

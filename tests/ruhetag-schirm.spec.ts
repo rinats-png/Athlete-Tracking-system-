@@ -56,5 +56,28 @@ test('Wochenbericht des Trainers trennt Ruhetag von nichts Dokumentiertem', asyn
     localStorage.setItem('kydon.data.v1', JSON.stringify(s))
   })
   await page.goto('/trainer/wochenbericht', { waitUntil: 'domcontentloaded' })
-  await expect(page.getByTestId('weekly-report')).toContainText('Training 0, Ruhetag 1, ohne Einheit 0, nichts dokumentiert 6')
+  await expect(page.getByTestId('weekly-report')).toContainText('Training 0, Ruhetag 1, nichts dokumentiert 6')
+})
+
+test('ein alter Eintrag ohne Einheit heisst nirgends Ruhetag', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const a = s.athletes.find((x: { id: string }) => x.id === s.activeAthleteId)
+    const tag = (i: number) => {
+      const d = new Date()
+      d.setDate(d.getDate() - i)
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+    }
+    const at = new Date().toISOString()
+    a.diary = [
+      { id: 'u', day: tag(2), sessions: [{ id: 's', kind: 'strength', durationMin: 60, rpe: 5, note: '' }], note: '', createdAt: at, updatedAt: at },
+      { id: 'o', day: tag(1), sleepHours: 7, sessions: [], note: '', createdAt: at, updatedAt: at },
+    ]
+    localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+  })
+  await page.goto('/tagebuch', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('load-rest-days')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Vortag' }).click()
+  await expect(page.getByTestId('day-state')).toHaveText('Noch nichts zum Training dokumentiert – zählt nicht als 0.')
 })

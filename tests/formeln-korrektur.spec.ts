@@ -37,7 +37,7 @@ test('Verpflegung: das Abzeichen nennt die schwächere Nähe (Nr. 14)', () => {
 // --- Gegenprüfung 1 ----------------------------------------------------------
 
 const DAY = (i: number) => new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10)
-const tag = (i: number, rpe: number | null | 'ruhe' = 5) => ({ day: DAY(i), sessions: rpe === 'ruhe' ? [] : [{ id: `d${i}`, durationMin: 60, rpe }] }) as never
+const tag = (i: number, rpe: number | null | 'ruhe' = 5) => ({ day: DAY(i), sessions: rpe === 'ruhe' ? [] : [{ id: `d${i}`, durationMin: 60, rpe }], restDay: rpe === 'ruhe' }) as never
 const reihe = (from: number, to: number, f: (i: number) => never | null = (i) => tag(i)) => Array.from({ length: to - from + 1 }, (_, k) => f(from + k)).filter((x) => x != null) as never[]
 
 test('S1: unbekannte Tage zählen im Belastungsverhältnis nicht als 0', () => {
@@ -46,7 +46,7 @@ test('S1: unbekannte Tage zählen im Belastungsverhältnis nicht als 0', () => {
   // Ältere 21 Tage ohne RPE, oder die letzte Woche ohne RPE: kein Wert.
   expect(acuteChronic(reihe(0, 27, (i) => tag(i, i <= 20 ? null : 5)), DAY(27))).toBeNull()
   expect(acuteChronic(reihe(0, 27, (i) => tag(i, i > 20 ? null : 5)), DAY(27))).toBeNull()
-  // Ein eingetragener Tag ohne Einheit ist ein Ruhetag und zählt 0.
+  // Ein ausdrücklich gesetzter Ruhetag zählt 0.
   expect(acuteChronic(reihe(0, 28, (i) => tag(i, i > 24 ? 'ruhe' : 5)), DAY(28))!).toBeLessThan(0.7)
 })
 
@@ -103,7 +103,7 @@ test('N1: fehlende Tage werden weder als 0 noch als Durchschnitt gerechnet', () 
   expect(band(heute, 34).status).not.toBe('above')
   // Heute nur ein Check-in ohne Einheit, gestern war ein Trainingstag: auch offen.
   const checkin = fuenf(28)
-  expect(acuteChronic([...checkin.slice(0, 28), tag(28, 'ruhe')] as never[], DAY(28))).toBeCloseTo(1, 6)
+  expect(acuteChronic([...checkin.slice(0, 28), { day: DAY(28), sessions: [] }] as never[], DAY(28))).toBeCloseTo(1, 6)
   // Zwei Ruhetage fehlen: kein Vergleich.
   const luecke = fuenf(34, [33, 34])
   const s = loadSummary(luecke, DAY(34))
@@ -170,9 +170,9 @@ test('M4: die zehn Registertexte gibt es in acht Sprachen mit denselben Zahlen',
 test('Lücken: fehlende Tage und betroffene Wochen werden gezählt', () => {
   const heute = '2026-12-22'
   const tage = Array.from({ length: 28 }, (_, n) => new Date(Date.parse(heute) - n * 86_400_000).toISOString().slice(0, 10))
-  const eintrag = (day: string) => ({ day, sessions: [] }) as unknown as StoredDiaryEntry
+  const eintrag = (day: string) => ({ day, sessions: [], restDay: true }) as unknown as StoredDiaryEntry
   const eintragMit = (day: string) => ({ day, sessions: [{ durationMin: 60, rpe: 5 }] }) as unknown as StoredDiaryEntry
-  // Einheit heute und am ältesten Tag: ab dort zählen Einträge ohne Einheit als Ruhetag.
+  // Einheit heute und am ältesten Tag, dazwischen lauter gesetzte Ruhetage.
   const alle = tage.map((d, n) => (n === 0 || n === 27 ? eintragMit(d) : eintrag(d)))
   expect(loadGaps(alle, heute)).toMatchObject({ weeks: 0, days: 0 })
   expect(loadGaps(alle.filter((_, n) => n !== 3 && n !== 4 && n !== 20), heute)).toMatchObject({ weeks: 2, days: 3, missing: [tage[3], tage[4], tage[20]] })
@@ -184,8 +184,8 @@ const HEUTE = '2026-12-22'
 const vorTagen = (n: number) => new Date(Date.parse(HEUTE) - n * 86_400_000).toISOString().slice(0, 10)
 /** n Tage zurück: fünf Einheiten zu 300, zwei Ruhetage je Woche. */
 const woche = (n: number) =>
-  ({ day: vorTagen(n), sessions: n % 7 === 5 || n % 7 === 6 ? [] : [{ durationMin: 60, rpe: 5 }], sleepHours: 7, energy: null, stress: null, soreness: null }) as unknown as StoredDiaryEntry
-const nurSchlaf = (n: number) => ({ ...woche(n), sessions: [] }) as unknown as StoredDiaryEntry
+  ({ day: vorTagen(n), sessions: n % 7 === 5 || n % 7 === 6 ? [] : [{ durationMin: 60, rpe: 5 }], restDay: n % 7 === 5 || n % 7 === 6, sleepHours: 7, energy: null, stress: null, soreness: null }) as unknown as StoredDiaryEntry
+const nurSchlaf = (n: number) => ({ ...woche(n), sessions: [], restDay: undefined }) as unknown as StoredDiaryEntry
 
 test('N3: ein Check-in am Morgen setzt die Wochenlast nicht «darunter»', () => {
   const bisGestern = Array.from({ length: 45 }, (_, i) => woche(i + 1))
@@ -194,7 +194,7 @@ test('N3: ein Check-in am Morgen setzt die Wochenlast nicht «darunter»', () =>
   expect(last.status).not.toBe('below')
 })
 
-test('N4: Einträge vor der ersten Einheit sind keine Ruhetage', () => {
+test('N4: Einträge ohne Einheit und ohne Erklärung sind keine Ruhetage', () => {
   const tagebuch = [...Array.from({ length: 21 }, (_, i) => nurSchlaf(i + 7)), ...Array.from({ length: 7 }, (_, i) => woche(i))]
   expect(acuteChronic(tagebuch, HEUTE)).toBeNull()
 })
@@ -267,7 +267,7 @@ test('Sprung: Lücke in beiden Zeiträumen meldet nichts', () => {
 test('H2 und Registertexte: 90 Tage vor dem jüngsten Lauf; Regel zum Ruhetag bei Nr. 11, 29, 30, 34', () => {
   const de = JSON.parse(readFileSync('src/i18n/de.extra.json', 'utf8')).formulaText
   expect(de.critical_speed_m_s.formula).toContain('höchstens 90 Tage vor dem jüngsten Lauf')
-  for (const key of ['load_spike', 'load_monotony', 'acute_chronic_ratio', 'readiness_band']) expect(formulaFor(key)!.formula, key).toContain('erst ab der ersten Einheit')
+  for (const key of ['load_spike', 'load_monotony', 'acute_chronic_ratio', 'readiness_band']) expect(formulaFor(key)!.formula, key).toContain('nur als ausdrücklich gesetzter Ruhetag')
 })
 
 test('H3: Sprungtexte in acht Sprachen tragen die Bedingung; Strain nennt bei gleicher Last keine fehlende Angabe', () => {

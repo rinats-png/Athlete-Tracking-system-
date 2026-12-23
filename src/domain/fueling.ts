@@ -75,29 +75,29 @@ export interface DailyFuelNeed {
   carbsG: [number, number]
   /** Null unter 18: die Spanne stammt aus Daten Erwachsener. */
   proteinG: [number, number] | null
-  /** Tage mit Tagebucheintrag in den letzten sieben. */
+  /** Tage mit Einheit oder erklärtem Ruhetag in den letzten sieben. */
   daysWithEntry: number
 }
 
 /**
  * Tagesspanne aus Körpermasse und mittlerer Trainingsdauer. Null ohne
- * Gewicht oder ohne einen einzigen Tagebucheintrag in sieben Tagen — ohne
- * Eintrag ist die Belastung unbekannt, nicht null.
+ * Gewicht oder ohne eine einzige Einheit oder einen Ruhetag in sieben Tagen —
+ * ohne Angabe ist die Belastung unbekannt, nicht null.
  */
-export function dailyFuelNeed(diary: StoredDiaryEntry[], today: string, weightKg: number | null, minor = false, openDay: string = today): DailyFuelNeed | null {
+export function dailyFuelNeed(diary: StoredDiaryEntry[], today: string, weightKg: number | null, minor = false, busy: ReadonlySet<string> = new Set()): DailyFuelNeed | null {
   if (weightKg == null || weightKg <= 0) return null
   const byDay = new Map(diary.map((e) => [e.day, e]))
   let minutes = 0
   let days = 0
   for (let i = 0; i < 7; i++) {
     const e = byDay.get(shift(today, -i))
-    // Der laufende Tag ohne Einheit ist noch kein Ruhetag.
-    if (!e || (i === 0 && today === openDay && e.sessions.length === 0 && e.restDay !== true)) continue
+    // Ohne Einheit zählt ein Tag nur als erklärter Ruhetag ohne Aktivität; sonst fehlt die Angabe.
+    if (!e || (e.sessions.length === 0 && (e.restDay !== true || busy.has(e.day)))) continue
     days++
     minutes += e.sessions.reduce((a, s) => a + s.durationMin, 0)
   }
   if (days === 0) return null
-  // Mittel über die Tage MIT Eintrag: ein nicht erfasster Tag ist kein Ruhetag (§89).
+  // Mittel über die belegten Tage: ein nicht erfasster Tag ist kein Ruhetag (§89).
   const minutesPerDay = minutes / days
   const level = loadLevel(minutesPerDay)
   const [cLo, cHi] = CARB_BANDS[level]

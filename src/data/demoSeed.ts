@@ -92,6 +92,8 @@ function demoDiary(): StoredDiaryEntry[] {
       steps: null,
       adherence: null,
       sessions: p.sess.map((x, j) => ({ id: `demo-sess-${day}-${j}`, kind: x.k, durationMin: x.d, rpe: x.r, note: '' })),
+      // Im Demobestand sind die Tage ohne Einheit ausdrücklich Ruhetage; Tag −6 bleibt als Lücke.
+      restDay: p.sess.length === 0,
       note: '',
       createdAt: iso,
       updatedAt: iso,

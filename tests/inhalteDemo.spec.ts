@@ -36,8 +36,8 @@ test.describe('Wochenrückblick mit Demodaten (H03)', () => {
 
     const load = page.getByTestId('week-load')
     await expect(load).toContainText('2.725 AU')
-    // Vier Wochen Tagebuch fehlen (die Demo hat 13 Einträge): kein Vergleich, keine Wertung.
-    await expect(load).toContainText('Für einen Vergleich fehlen vier Wochen Tagebuch.')
+    // Die Demo hat nur 13 Einträge, die vier Vorwochen sind unvollständig: kein Vergleich, keine Wertung.
+    await expect(load).toContainText('Für einen Vergleich müssen diese Woche und die vier Wochen davor vollständig sein')
 
     const activity = page.getByTestId('week-activity')
     await expect(activity).toContainText('7/7')
@@ -84,7 +84,7 @@ test.describe('Montagsbrief mit Demodaten (H04)', () => {
     await expect(page.getByTestId('brief-form')).toContainText('Datenlage deiner Messungen: hoch.')
     await expect(page.getByTestId('brief-finding')).toContainText('In dieser Woche gibt es keine Veränderung')
     const load = page.getByTestId('brief-load')
-    await expect(load).toContainText('Diese Woche 2.725 AU. Für einen Vergleich fehlen vier Wochen Tagebuch.')
+    await expect(load).toContainText('Diese Woche 2.725 AU. Für einen Vergleich fehlen Angaben im Tagebuch.')
     await expect(load).toContainText('Check-in an 7 Tagen.')
     // Der Demowettkampf liegt 70 Tage voraus.
     await expect(page.getByTestId('brief-plan')).toContainText('Noch 70 Tage bis «Landesmeisterschaft».')

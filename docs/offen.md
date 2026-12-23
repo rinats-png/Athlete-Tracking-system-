@@ -7,6 +7,20 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+## Stand 23.12. — Ruhetag mit einem Fingertipp (Zweig `cloud/b-ruhetag`)
+
+Gebaut (Betreiberentscheidung Nr. 5, Kriterien A23): Ruhetag in Übersicht und Tagebuch setzen und zurücknehmen, auch für frühere Tage; Training am selben Tag hebt ihn sichtbar auf; der Wochenbericht trennt Training, Ruhetag und «nichts dokumentiert». Feld `restDay`, Schema 55. **Nicht abgenommen.**
+
+Befund zu alten Einträgen: Ein Tagebucheintrag ohne Einheit zählte bisher als Ruhetag (`loadDiary` in `src/domain/diary.ts`, ebenso `dailyFuelNeed` in `src/domain/fueling.ts`). Das Tagebuch hat dabei nie nach «kein Training» gefragt (`src/features/diary/DiaryScreen.tsx`: nur «Einheit hinzufügen»). Solche Einträge gelten deshalb jetzt als **fehlende Angabe**, nicht als Null. Folge: Bei vorhandenen Beständen fehlen Belastungsverhältnis, Monotonie, Strain und Wochenvergleich, bis die Ruhetage angetippt sind. `origin/main` kannte die alte Regel nicht (dort zählt jede Summe ohne Lückenprüfung), sie lag nur auf den Cloud-Zweigen.
+
+| Was | Wartet auf |
+|---|---|
+| Alte Ruhetage nachtragen geht Tag für Tag. Soll es eine Sammelbestätigung geben («diese Tage waren ohne Training»)? | Betreiber |
+| «Einheit mit Last null» lässt sich nicht erfassen: Dauer ab 1 Minute, RPE 1–10 oder nicht erfasst. Ist ein solcher Zustand gewollt? | Betreiber |
+| Verbundene Trainer (geteilte Check-ins) sehen nur Energie, Muskelkater, Stress, keinen Ruhetag. Dafür bräuchte es Servermigration und neuen Freigabetext | Betreiber |
+| Schema 54 (Rolle «Beides») beim Zusammenführen: Stufe 53→54 davorsetzen und die Ruhetag-Stufe auf 54→55 ändern, sonst läuft nur eine von beiden | Koordination |
+| Eine ältere App-Fassung kennt das Feld nicht und lässt es beim Schreiben weg; ein neueres Gerät behält es und schreibt es zurück. Abweisen alter Fassungen ist Entscheidung Nr. 3 | Zweig zur Entscheidung Nr. 3 |
+
 ## Stand 22.12., abends — Mehrere Konten an einem Gerät (Zweig `cloud/p0-gesamt`)
 
 Behoben nach der zweiten Gegenprüfung: Einwilligung und Widerruf gehören dem Konto, das sie gewählt hat; ein Widerruf gilt erst als geräumt, wenn der Vermerk ihn getroffen hat; ein unbekannter gemeinsamer Stand wird nicht mehr als halber gespeichert; Sicherungen verdrängen einander nicht; Beispieldaten ersetzen weder einen Bestand mit Zielen, Schwellen oder Höchstalter noch nach einer Räumung die Zweitschrift. In einen fremden Bestand schreibt niemand mehr (`docs/architecture.md` §5). Fälle: `tests/sync-einwilligung.spec.ts`, `tests/sync-bestand.spec.ts`, `tests/sync-abmelden.spec.ts`. Nur gegen den nachgestellten Server geprüft: **keine Abnahme**.

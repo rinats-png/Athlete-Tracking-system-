@@ -1189,7 +1189,6 @@
       "state": {
         "rest": "Día de descanso: cuenta como 0.",
         "restOverridden": "Descanso anulado: hay entrenamiento registrado ese día y es el que cuenta.",
-        "noSession": "Sin entrenamiento anotado: se calcula como 0.",
         "undocumented": "Aún no hay nada anotado sobre el entrenamiento: no cuenta como 0.",
         "activity": "Entrenamiento registrado sin sesión en el diario: carga desconocida."
       }

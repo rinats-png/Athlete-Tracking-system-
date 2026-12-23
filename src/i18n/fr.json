@@ -1189,7 +1189,6 @@
       "state": {
         "rest": "Jour de repos – compte pour 0.",
         "restOverridden": "Jour de repos annulé : un entraînement est enregistré ce jour-là, c’est lui qui compte.",
-        "noSession": "Aucun entraînement saisi – compté comme 0.",
         "undocumented": "Rien n’est encore noté sur l’entraînement – ne compte pas pour 0.",
         "activity": "Entraînement enregistré sans séance au journal – charge inconnue."
       }

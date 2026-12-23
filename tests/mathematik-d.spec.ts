@@ -595,7 +595,7 @@ test('D-18 Signale: 7 gegen 28 Tage, Datenlücken (mit Zeitumstellung und Zeitzo
 
 test('D-19 Übersicht, Wirkungsbericht, Fenster um die Entscheidung', () => {
   const r = rng(119)
-  const diary = Array.from({ length: 40 }, (_, i) => entry(add(TODAY, -i), { sleepHours: 7, weightKg: 80, sessions: i % 3 === 0 ? [sess(int(r, 20, 90), int(r, 1, 10))] : [] }))
+  const diary = Array.from({ length: 40 }, (_, i) => entry(add(TODAY, -i), { sleepHours: 7, weightKg: 80, restDay: i % 3 !== 0, sessions: i % 3 === 0 ? [sess(int(r, 20, 90), int(r, 1, 10))] : [] }))
   const load = (e: unknown) => sum((e as { sessions: { durationMin: number; rpe: number }[] }).sessions.map((s) => s.durationMin * s.rpe))
   const o = cockpitOverview(diary, TODAY)
   near(o.load.recent, sum(diary.slice(0, 7).map(load)), 1e-9)

@@ -1189,7 +1189,6 @@
       "state": {
         "rest": "Rest day – counts as 0.",
         "restOverridden": "Rest day overridden: training is recorded for this day, the training counts.",
-        "noSession": "No training entered – counted as 0.",
         "undocumented": "Nothing documented about training yet – does not count as 0.",
         "activity": "Training recorded without a diary session – load unknown."
       }

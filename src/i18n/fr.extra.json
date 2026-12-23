@@ -1956,7 +1956,7 @@
     "disclaimer": "Toutes les entrées sont des auto-évaluations d'un jour donné, pas des mesures. La disponibilité est la moyenne non pondérée des questions répondues — une pondération ne pourrait pas être justifiée. KYDON n'en tire ni feu vert pour l'entraînement ni évaluation de santé."
   },
   "load": {
-    "gaps": "Des données manquent dans {{weeks}} des 4 dernières semaines (jours manquants : {{days}} ; dernièrement {{list}}). Un jour de repos se note dans le journal d’un seul geste, même après coup ; une entrée sans séance après la première séance compte aussi pour 0.",
+    "gaps": "Des données manquent dans {{weeks}} des 4 dernières semaines (jours manquants : {{days}} ; dernièrement {{list}}). Un jour sans séance ne compte pour zéro que comme jour de repos : un geste dans le journal, même après coup. En cas d’entraînement ou d’activité, saisis la séance.",
     "gapsShort": "Données manquantes : {{weeks}} semaines sur 4",
     "spikeUnchecked": "Une semaine chargée ne peut donc pas être exclue.",
     "restDays": "Comptés comme jours de repos ({{weeks}} dernières semaines) : {{list}}",
@@ -2094,9 +2094,9 @@
     },
     "need": {
       "title": "Besoin selon la charge",
-      "level": "Niveau de charge {{level}} : en moyenne {{minutes}} min d'entraînement par jour renseigné ({{days}} jours sur 7 renseignés).",
+      "level": "Niveau de charge {{level}} : en moyenne {{minutes}} min d’entraînement par jour documenté (séance ou repos : {{days}} jours sur 7).",
       "noWeight": "Sans masse corporelle, pas de fourchette — le poids se saisit dans le journal.",
-      "noDiary": "Sans entrée de journal au cours des sept derniers jours, la charge est inconnue.",
+      "noDiary": "Sans séance ni jour de repos ces sept derniers jours, la charge est inconnue.",
       "eaten": "Mangé aujourd'hui : {{value}} g",
       "adults": "La fourchette de protéines vaut pour les adultes ; la date de naissance manque.",
       "source": "Fourchettes par kg de masse corporelle selon Thomas, Erdman & Burke (2016, prise de position de l'ACSM) et Burke et al. (2011) ; protéines : Morton et al. (2018) : glucides 3–5 / 5–7 / 6–10 / 8–12 g/kg selon le niveau, protéines 1,6–2,2 g/kg. Le niveau déduit des minutes d'entraînement est une convention de KYDON. Un repère, pas un objectif — ce que tu manges, c'est toi qui le décides.",
@@ -3182,7 +3182,7 @@
     "load": {
       "title": "Charge",
       "compare": "Moyenne des quatre semaines précédentes : {{mean}} UA par semaine.",
-      "noBaseline": "Une comparaison demande que cette semaine et les quatre précédentes soient complètes : une saisie par jour, sans séance elle compte comme repos.",
+      "noBaseline": "Pour comparer, cette semaine et les quatre précédentes doivent être complètes : chaque jour une séance ou un jour de repos.",
       "note": "Charge de séance selon Foster (durée fois effort). Une description, pas un couloir."
     },
     "activity": {
@@ -3351,7 +3351,7 @@
     }
   },
   "weeklyReport": {
-    "days": "Jours de la semaine : entraînement {{trained}}, repos {{rest}}, sans séance {{noSession}}, rien de noté {{undocumented}}.",
+    "days": "Jours de la semaine : entraînement {{trained}}, repos {{rest}}, rien de noté {{undocumented}}.",
     "eyebrow": "Rapport hebdomadaire",
     "title": "Rapport hebdomadaire",
     "intro": "À partir des données de la semaine. Tu le relis, ajoutes une phrase et le transmets toi-même ; KYDON n'envoie rien.",
@@ -7443,7 +7443,7 @@
       "note": "Le calcul lui-même est courant dans la littérature sur le sprint, mais première contre dernière série se répète mal (Glaister et al. 2004, sur des sprints) ; ce qui compte comme une baisse marquante est fixé ici et demande des valeurs de référence par sport."
     },
     "load_spike": {
-      "formula": "Charge hebdomadaire (sRPE, 7 jours) supérieure de plus de 30 % à la charge hebdomadaire moyenne des semaines précédentes (les quatre dernières, au moins deux d’entre elles). Seules les semaines dont les sept jours sont connus sont comparées (un jour de repos est une saisie sans séance ; l’absence de saisie et les séances sans RPE sont inconnues). Si le jour en cours est encore ouvert, la semaine se termine hier. S’il manque des données dans la semaine en cours alors que les quatre semaines précédentes sont complètes, le signalement n’a lieu que si les séances saisies dépassent à elles seules de plus de 30 % («au moins»). Une saisie sans séance ne compte comme jour de repos qu’à partir de la première séance, et jamais les jours avec entraînement ou activité",
+      "formula": "Charge hebdomadaire (sRPE, 7 jours) supérieure de plus de 30 % à la charge hebdomadaire moyenne des semaines précédentes (les quatre dernières, au moins deux d’entre elles). Seules les semaines dont les sept jours sont connus sont comparées (un jour de repos ne compte que s’il est indiqué expressément ; l’absence de saisie et les séances sans RPE sont inconnues). Si le jour en cours est encore ouvert, la semaine se termine hier. S’il manque des données dans la semaine en cours alors que les quatre semaines précédentes sont complètes, le signalement n’a lieu que si les séances saisies dépassent à elles seules de plus de 30 % («au moins»). Un jour sans séance ne compte que comme jour de repos indiqué expressément, sans entraînement ni activité",
       "note": "La charge de séance elle-même est publiée (Foster 1998/2001). Le seuil de 30 % est fixé par cette application pour le conseil «regarder la charge» ; ce n’est pas une limite de risque de blessure, et aucune n’est établie."
     },
     "durability_retention_pct": {
@@ -7456,16 +7456,16 @@
     },
     "load_monotony": {
       "reference": "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115",
-      "formula": "Charge de séance = durée (min) × RPE de séance ; monotonie = moyenne des charges quotidiennes / écart type sur 7 jours (les sept jours, sinon aucune valeur) ; strain = charge hebdomadaire × monotonie. Une saisie sans séance ne compte comme jour de repos qu’à partir de la première séance, et jamais les jours avec entraînement ou activité",
-      "note": "Le journal exige les sept jours avec saisie et RPE complet : un jour manquant n’est pas un jour de repos, un jour de repos est une saisie sans séance. L’analyse de course utilise la charge fondée sur la fréquence cardiaque  ; là aussi, un jour sans activité n’est un jour de repos que s’il figure comme tel dans le journal. Règle KYDON, non vérifiée scientifiquement : si les jours varient de moins de 5 % de la moyenne, il n’y a aucune valeur. Écart type avec n ; la source ne le précise pas. Foster ne donne aucune limite générale, seulement des limites reconnaissables individuellement."
+      "formula": "Charge de séance = durée (min) × RPE de séance ; monotonie = moyenne des charges quotidiennes / écart type sur 7 jours (les sept jours, sinon aucune valeur) ; strain = charge hebdomadaire × monotonie. Un jour sans séance ne compte que comme jour de repos indiqué expressément, sans entraînement ni activité",
+      "note": "Le journal exige les sept jours avec saisie et RPE complet : un jour manquant n’est pas un jour de repos, un jour de repos ne compte que s’il est indiqué expressément. L’analyse de course utilise la charge fondée sur la fréquence cardiaque  ; là aussi, un jour sans activité n’est un jour de repos que s’il figure comme tel dans le journal. Règle KYDON, non vérifiée scientifiquement : si les jours varient de moins de 5 % de la moyenne, il n’y a aucune valeur. Écart type avec n ; la source ne le précise pas. Foster ne donne aucune limite générale, seulement des limites reconnaissables individuellement."
     },
     "acute_chronic_ratio": {
       "reference": "Critique: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
-      "formula": "Journal : moyenne des 7 derniers jours / moyenne des 28 derniers jours (couplé), seulement si les 28 jours sont connus (un jour de repos est une saisie sans séance ; l’absence de saisie ou une séance sans RPE est inconnue) ; si le jour en cours est encore ouvert, la fenêtre se termine hier. Courses : charge des 7 derniers jours / moyenne hebdomadaire des 28 jours précédents (découplé), à partir de 35 jours, première activité comprise, et seulement si les 35 jours sont connus (une activité ou un jour de repos saisi dans le journal ; au plus le jour en cours est ouvert). Une saisie sans séance ne compte comme jour de repos qu’à partir de la première séance, et jamais les jours avec entraînement ou activité",
+      "formula": "Journal : moyenne des 7 derniers jours / moyenne des 28 derniers jours (couplé), seulement si les 28 jours sont connus (un jour de repos ne compte que s’il est indiqué expressément ; l’absence de saisie ou une séance sans RPE est inconnue) ; si le jour en cours est encore ouvert, la fenêtre se termine hier. Courses : charge des 7 derniers jours / moyenne hebdomadaire des 28 jours précédents (découplé), à partir de 35 jours, première activité comprise, et seulement si les 35 jours sont connus (une activité ou un jour de repos saisi dans le journal ; au plus le jour en cours est ouvert). Un jour sans séance ne compte que comme jour de repos indiqué expressément, sans entraînement ni activité",
       "note": "Seulement descriptif, sans couloir et sans feu tricolore. Impellizzeri et al. (2020) : aucune preuve que piloter le quotient évite des blessures ; la forme couplée produit des corrélations artificielles (Lolli 2019). Les deux versions du produit ne sont pas le même nombre."
     },
     "readiness_band": {
-      "formula": "Dernière valeur contre médiane et MAD × 1,4826 des 28 derniers jours ; en dehors à partir de |z| > 1 ; à partir de sept valeurs, la dernière datant de 2 jours au plus ; la dispersion a une limite inférieure par grandeur ; charge hebdomadaire contre les sommes hebdomadaires glissantes des jours 7 à 34 en arrière. Une saisie sans séance ne compte comme jour de repos qu’à partir de la première séance, et jamais les jours avec entraînement ou activité. Seules les semaines entièrement connues comptent ; le jour en cours encore ouvert est omis",
+      "formula": "Dernière valeur contre médiane et MAD × 1,4826 des 28 derniers jours ; en dehors à partir de |z| > 1 ; à partir de sept valeurs, la dernière datant de 2 jours au plus ; la dispersion a une limite inférieure par grandeur ; charge hebdomadaire contre les sommes hebdomadaires glissantes des jours 7 à 34 en arrière. Un jour sans séance ne compte que comme jour de repos indiqué expressément, sans entraînement ni activité. Seules les semaines entièrement connues comptent ; le jour en cours encore ouvert est omis",
       "note": "L’échelle robuste est un standard statistique ; |z| > 1 et la longueur de la fenêtre sont fixés par cette application. Pour la VFC, la littérature recommande le RMSSD logarithmé et une moyenne glissante sur 7 jours au lieu de la valeur isolée (Plews et al. 2012, 2013) ; une version ainsi conçue serait plus proche de la littérature, sans être validée non plus."
     },
     "critical_speed_m_s": {

@@ -16,7 +16,7 @@ import { contextNotes, feelByBand, gutProfile, planFuel, sweatProfile, tournamen
 import { pick } from '@/i18n/pick'
 import { isKnownAdult } from '@/domain/minor'
 import { ageAt } from '@/domain/age'
-import { localDay } from '@/domain/diary'
+import { localDay, busyDays } from '@/domain/diary'
 import { bandPosition, dailyFuelNeed, FAST_LOSS_PCT_WEEK, latestSessionGain, recentFueling, weeklyWeightRate, type IntraBand } from '@/domain/fueling'
 import type { Macros } from '@/domain/nutrition'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
@@ -72,10 +72,10 @@ function Range({ lo, hi, value, unit }: { lo: number; hi: number; value: number;
 function FuelNeedPanel({ day, weightKg, totals }: { day: string; weightKg: number | null; totals: Macros }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, diary } = useAppData()
+  const { data, diary, activities, workouts } = useAppData()
   // Ohne Geburtsdatum die vorsichtige Fassung (domain/minor.ts).
   const minor = !isKnownAdult(data.profile.birthDate, localDay())
-  const need = useMemo(() => dailyFuelNeed(diary, day, weightKg, minor, localDay()), [diary, day, weightKg, minor])
+  const need = useMemo(() => dailyFuelNeed(diary, day, weightKg, minor, busyDays(activities, workouts)), [diary, day, weightKg, minor, activities, workouts])
 
   return (
     <Panel className="mb-4" data-testid="fuel-need">
