@@ -1,111 +1,146 @@
-# Einspielen der Zahlungs- und Kontofunktionen (nur Betreiber)
+# Einspielen der Kontolöschung und der Zahlungsfunktionen (nur Betreiber)
 
 Erst nach deiner Freigabe und nach der unabhängigen Gegenprüfung. Befund: [zahlung-konto.md](zahlung-konto.md).
 Die Befehle sind gegen die Hilfe der CLI 3.8.0 geschrieben, **am gehosteten Projekt aber nicht ausprobiert**.
 
-## Welcher Stand
+**Stand zum Einspielen:** Zweig `cloud/b-funktionen-einspielen`, Commit `514f25d9`. Das ist `main` plus
+`delete-account`, `create-checkout`, `billing-portal`, `change-plan`, `stripe-webhook` und `_shared/stripe.ts`
+in den Fassungen des Abgleichs (byte-gleich mit `df2e758e`). Keine App, keine Migration.
 
-`df2e758e` (auf `cloud/p0-gesamt`). Er enthält die Kopfzeilen und behebt die Fehler bei Doppelkauf,
-verspäteten Ereignissen, verzögerter Zahlung und Löschen mit Abo. Er braucht **keine neue Migration**.
+| Stufe | Was | Wann |
+|---|---|---|
+| 1 | nur `delete-account` | sofort möglich |
+| 2 | die vier Zahlungsfunktionen, danach `VITE_BILLING=on` | erst, wenn der Abgleich samt seinen Migrationen und seiner App eingespielt ist |
 
-Nicht empfohlen: `cloud/b-funktionen-kopfzeilen` (nur die Kopfzeilen auf `main`). Damit würde «Konto löschen»
-wieder erreichbar, beendet aber kein Abo. Vertretbar nur, wenn es in Stripe und in der Tabelle
-`entitlements` sicher kein einziges Abo gibt.
+`phrase` und `push` bleiben unberührt.
 
-`phrase` (nicht eingerichtet) und `push` (in Ordnung) bleiben unberührt. Keine Migrationen, keine App.
-
-## Vorbereiten
+## Vorbereiten (einmal)
 
 ```bash
-git fetch origin cloud/p0-gesamt
-git worktree add ../kydon-einspielen df2e758e
+git fetch origin cloud/b-funktionen-einspielen
+git worktree add ../kydon-einspielen 514f25d9
 cd ../kydon-einspielen
 npx supabase@3.8.0 login
 npx supabase@3.8.0 link --project-ref <PROJEKT-REF>
-npx supabase@3.8.0 functions list      # Stand und Version je Funktion notieren
+npx supabase@3.8.0 functions list      # Stand, Version und «Verify JWT» je Funktion notieren
 npx supabase@3.8.0 secrets list        # zeigt Namen, keine Werte
 ```
 
-Im Dashboard je Funktion notieren, ob «Verify JWT» an ist (`stripe-webhook`: muss aus sein).
-
-Gebraucht werden `STRIPE_SECRET_KEY` (neu auch für den Webhook, und zum Löschen mit Abo),
-`STRIPE_WEBHOOK_SECRET` und die `STRIPE_PRICE_…`. Ohne Stripe-Einrichtung geht «Konto löschen» trotzdem,
-solange kein Abo besteht.
-
-## Sicherung für den Rückweg (vor dem ersten Einspielen)
+Sicherung für den Rückweg:
 
 ```bash
 mkdir ../kydon-vorher && cd ../kydon-vorher
 npx supabase@3.8.0 init
 npx supabase@3.8.0 link --project-ref <PROJEKT-REF>
 for f in delete-account create-checkout billing-portal change-plan stripe-webhook; do npx supabase@3.8.0 functions download $f; done
-ls -R supabase/functions               # auch _shared/stripe.ts muss dabei sein
+ls -R supabase/functions               # je Funktion die index.ts, dazu _shared, wo sie benutzt wird
 cd ../kydon-einspielen
 ```
 
-Fehlt eine Datei oder ist eine Funktion gar nicht vorhanden (`functions list`), vermerken. Ohne vollständige
-Sicherung nicht weitermachen.
+Fehlt etwas oder gibt es eine Funktion nicht (`functions list`), vermerken. Ohne Sicherung der Funktion, die
+du überschreibst, nicht weitermachen.
 
-## Einspielen, in dieser Reihenfolge
+## Stufe 1: nur «Konto löschen»
 
-Zuerst, was Ereignisse verarbeitet und Abos beendet; erst danach, was Käufe beginnt.
+### Vorher nachsehen (SQL-Editor, nur lesend)
 
-```bash
-npx supabase@3.8.0 functions deploy stripe-webhook --no-verify-jwt
-npx supabase@3.8.0 functions deploy delete-account
-npx supabase@3.8.0 functions deploy create-checkout
-npx supabase@3.8.0 functions deploy billing-portal
-npx supabase@3.8.0 functions deploy change-plan
+```sql
+select to_regprocedure('public.delete_account_data(uuid)') as loeschfunktion;   -- nicht leer
+select status, count(*) from public.entitlements where stripe_subscription_id is not null group by status;
 ```
 
-War «Verify JWT» bei einer der vier unteren aus, auch dort `--no-verify-jwt` (die Funktionen prüfen das Token selbst).
+Die zweite Abfrage zeigt, ob es schon Abos gibt. Zusätzlich im Stripe-Dashboard nachsehen, falls Stripe je
+eingerichtet war.
 
-Nur wenn Stripe eingerichtet ist: beim Webhook müssen diese Ereignisse gewählt sein:
-`checkout.session.completed`, `checkout.session.async_payment_succeeded`,
-`checkout.session.async_payment_failed`, `customer.subscription.updated`, `customer.subscription.deleted`.
+### Welche Fassung, und was bei Abos geschieht
 
-## Prüfen, ohne etwas zu verändern
+Eingespielt wird die Fassung aus `514f25d9`.
+
+| Lage | Fassung des Abgleichs (empfohlen) | `main` mit Kopfzeilen allein |
+|---|---|---|
+| Kein Abo | löscht | löscht |
+| Abo `active`, `trialing`, `past_due` | beendet es sofort, ohne anteilige Erstattung, dann löschen | löscht, **das Abo bucht weiter** |
+| Abo vorhanden, `STRIPE_SECRET_KEY` fehlt | bricht ab, nichts gelöscht | löscht, das Abo bucht weiter |
+| Abo `unpaid`, `paused`, `incomplete` | löscht, das Abo bleibt bei Stripe: von Hand beenden | ebenso |
+
+Gibt es laut Abfrage Abos, muss vorher `STRIPE_SECRET_KEY` gesetzt sein. Gibt es keine, braucht Stufe 1
+**kein** Geheimnis. Lokal gegen die Datenbank aus den Migrationen von `main` ohne Schlüssel belegt: ohne Abo
+200 und Konto weg, mit Abo 500 `billing_cancel_failed` und Konto noch da.
+
+### Einspielen
+
+```bash
+npx supabase@3.8.0 functions deploy delete-account
+```
+
+War «Verify JWT» vorher aus, `--no-verify-jwt` anhängen (die Funktion prüft das Token selbst).
+
+### Prüfen, ohne ein Konto zu löschen
 
 ```bash
 B=https://<PROJEKT-REF>.supabase.co/functions/v1
 O=https://baseline-diagnostics.netlify.app
-for f in delete-account create-checkout billing-portal change-plan; do
-  echo "== $f"
-  curl -si -X OPTIONS $B/$f -H "Origin: $O" -H 'Access-Control-Request-Method: POST' | grep -iE '^HTTP|access-control-allow'
-  curl -s -w ' %{http_code}\n' -X POST $B/$f -H "Origin: $O"
-done
-curl -s -w ' %{http_code}\n' -X POST $B/stripe-webhook
+curl -si -X OPTIONS $B/delete-account -H "Origin: $O" -H 'Access-Control-Request-Method: POST' | grep -iE '^HTTP|access-control-allow'
+curl -s -w ' %{http_code}\n' -X POST $B/delete-account -H "Origin: $O"
 ```
 
 Erwartet: Voranfrage 200 mit `authorization, x-client-info, apikey, content-type` und dem Ursprung der App;
-ohne Anmeldung 401; der Webhook ohne Unterschrift 400 `bad_signature` (500 `server_misconfigured` heisst:
-ein Geheimnis fehlt).
-
-Im Browser auf der App, **abgemeldet**, in der Konsole:
+ohne Anmeldung 401. Dazu im Browser auf der App, **abgemeldet**, in der Konsole:
 
 ```js
 await fetch('https://<PROJEKT-REF>.supabase.co/functions/v1/delete-account',
   { method: 'POST', headers: { apikey: 'x', 'x-client-info': 'pruefung' } }).then(r => r.status)
 ```
 
-Eine Zahl (401) heisst: Der Browser lässt die Anfrage durch. «TypeError: Failed to fetch» heisst: noch blockiert.
-Ohne Anmeldung kann dabei nichts gelöscht werden. Kein echtes Konto zum Probelöschen benutzen.
+401 heisst: Der Browser lässt die Anfrage durch. «TypeError: Failed to fetch» heisst: noch blockiert.
+Kein echtes Konto zum Probelöschen benutzen.
 
-## Zurück
-
-Je Funktion aus der Sicherung neu einspielen, in umgekehrter Reihenfolge:
+### Zurück
 
 ```bash
-cd ../kydon-vorher
-npx supabase@3.8.0 functions deploy change-plan
-# billing-portal, create-checkout, delete-account ebenso
-npx supabase@3.8.0 functions deploy stripe-webhook --no-verify-jwt
+cd ../kydon-vorher && npx supabase@3.8.0 functions deploy delete-account
 ```
 
-Die alten Stände blockieren den Browser wieder. Die Datenbank bleibt unberührt, also ist nichts zurückzurollen;
-bereits gelöschte Konten und beendete Abos bleiben gelöscht und beendet.
+Der alte Stand blockiert den Browser wieder. Gelöschte Konten und beendete Abos bleiben so.
 
-## Danach
+### Was die heute ausgelieferte App mit den Antworten macht
 
-`VITE_BILLING=on` erst, wenn alles oben geprüft ist **und** eine App-Fassung mit der neuen Fehleranzeige
-ausgeliefert ist.
+| Antwort | Anzeige | Stimmt sie? |
+|---|---|---|
+| 200 | Konto gelöscht | ja |
+| 401 | Sitzung abgelaufen, neu anmelden | ja |
+| 500/502 `billing_cancel_failed` | Löschen fehlgeschlagen, nichts entfernt | ja |
+| 500 `delete_failed` | dieselbe | ja; war schon ein Abo beendet, bleibt es beendet |
+| 500 `auth_delete_failed` | dieselbe | **nein**, die Daten sind weg. So schon auf `main`; erst die App des Abgleichs sagt «unklar» |
+
+Von den vier Funktionen kann ein Nutzer in der ausgelieferten App heute nur `delete-account` anstossen
+(Profil, angemeldet). Kaufen, «Abo verwalten» und Tarifwechsel sind ausgeblendet, weil der Bau ohne
+`VITE_BILLING` ist; nur wer den Speichereintrag `kydon.billing.mode` von Hand setzt, sieht sie.
+
+## Stufe 2: Bezahlen
+
+Voraussetzungen: Die Migrationen und die App des Abgleichs sind eingespielt (deren Anleitung), Stripe ist
+eingerichtet. Die vier Funktionen selbst brauchen keine neue Migration. Ist der Stand des Abgleichs bis
+dahin weiter als `df2e758e`, zuerst `git diff 514f25d9 <neuer Stand> -- supabase/functions` ansehen.
+
+Secrets (nur Namen): `STRIPE_SECRET_KEY` (auch für den Webhook), `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_…`
+je angebotener Stufe.
+
+Beim Webhook in Stripe wählen: `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
+`checkout.session.async_payment_failed`, `customer.subscription.updated`, `customer.subscription.deleted`.
+
+Reihenfolge: zuerst, was Ereignisse verarbeitet; dann, was Käufe beginnt.
+
+```bash
+npx supabase@3.8.0 functions deploy stripe-webhook --no-verify-jwt
+npx supabase@3.8.0 functions deploy create-checkout
+npx supabase@3.8.0 functions deploy billing-portal
+npx supabase@3.8.0 functions deploy change-plan
+```
+
+Prüfen: Voranfrage und 401 wie in Stufe 1 für `create-checkout`, `billing-portal`, `change-plan`; der
+Webhook ohne Unterschrift (`curl -s -w ' %{http_code}\n' -X POST $B/stripe-webhook`) antwortet 400
+`bad_signature` (500 `server_misconfigured` heisst: ein Geheimnis fehlt). Erst danach `VITE_BILLING=on`.
+
+Zurück: zuerst `VITE_BILLING` wieder weg, dann aus `../kydon-vorher` in umgekehrter Reihenfolge einspielen
+(`stripe-webhook` mit `--no-verify-jwt`).

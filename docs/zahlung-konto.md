@@ -74,3 +74,17 @@ nichts entfernt», und das ist dann falsch. Behoben erst mit der nächsten App-A
 | 5 | Teaminhaber: Die Rückfrage sagt nicht, dass das Team endet und die Mitglieder den Teambestand verlieren | Betreiber / Entwicklung |
 | 6 | `kydon.app` führt nicht zur App: HTTPS bricht am Server ab, HTTP liefert eine Standardseite des Domainanbieters | Betreiber |
 | 7 | Ausgeliefert ist der Bau ohne `VITE_BILLING`: Kaufen, Verwalten und Wechseln sind in der Oberfläche aus. Praktisch gestört ist «Konto löschen» | Betreiber (zur Kenntnis) |
+
+## Was der Nutzer während einer offenen Lastschrift (SEPA) sieht
+
+Gemessen am Bau von `main` mit eingeschaltetem Bezahlweg, Rücksprung `/preise?checkout=success` ohne
+Freischaltung (als Gast; die Zeile «Zum Kaufen musst du angemeldet sein» entfällt mit Konto):
+«Danke. Die Freischaltung kommt in den nächsten Sekunden vom Server — falls nicht, einmal ‹Stand prüfen›.»
+und darunter «Deine Stufe: kostenlos».
+
+- Einmalkauf (beide Fassungen) und Abo (Fassung des Abgleichs): Das kann Tage so bleiben, «in den nächsten
+  Sekunden» stimmt dann nicht. Die App des Abgleichs hat denselben Text.
+- Abo mit `main`: sofort freigeschaltet, obwohl noch nichts bezahlt ist.
+
+Vorschlag vor `VITE_BILLING=on`: ein Text für «Zahlung läuft noch» in allen 8 Sprachen. Nicht geändert.
+Betrifft nur, wer Lastschrift bei Stripe zulässt.
