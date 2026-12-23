@@ -9,12 +9,12 @@ Die Auslieferung setzt `VITE_TRAINING_PLAN=preview` (`netlify.toml`). Dieser Sch
 
 | `VITE_TRAINING_PLAN` | `VITE_PLAN_ADVICE` | Trainingsbereich | Automatische Empfehlungen aus ungeprüften Regeln |
 |---|---|---|---|
-| `preview` | fehlt oder anderer Wert (**Auslieferung**) | an | **aus** |
+| `preview` | `off`, fehlt oder anderer Wert (**Auslieferung**) | an | **aus** |
 | `preview` | `preview` (Prüfbau) | an | an, als ungeprüft gekennzeichnet |
 | `on` | beliebig | an | nur aus fachlich geprüften Regeln; derzeit gibt es keine |
 | `off` oder fehlt | beliebig | gesperrt | aus |
 
-- Aus ist die Vorgabe: Wird der Schalter vergessen, erscheint nichts. Ein Prüffall liest `netlify.toml` und wird rot, sobald der Schalter dort ausserhalb eines Kommentars steht. Eine Einstellung in der Oberfläche von Netlify sieht er nicht; dort ist vor einer Auslieferung von Hand nachzusehen.
+- Aus ist die Vorgabe: Wird der Schalter vergessen, erscheint nichts. Ein Prüffall liest `netlify.toml` und wird rot, sobald der Schalter dort anders als genau einmal auf `off` steht (`.env.example` ebenso). Eine Einstellung in der Oberfläche von Netlify sieht er nicht; dort ist vor einer Auslieferung von Hand nachzusehen.
 - `scripts/cloud/bau.sh` baut für Prüfungen mit `preview`; wie die Auslieferung baut `VITE_PLAN_ADVICE=off scripts/cloud/bau.sh <ausgabe>`.
 - Regel im Code: `adviceModeOf` (`src/domain/planMode.ts`), gelesen in `src/lib/adviceMode.ts`. Kein neues Schema, keine Änderung an gespeicherten Daten.
 

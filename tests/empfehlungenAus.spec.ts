@@ -55,7 +55,11 @@ test('Schalter: Vorschau allein empfiehlt nichts, auch wenn die Variable fehlt',
 test('die Auslieferung schaltet automatische Empfehlungen nicht ein', () => {
   const toml = readFileSync(new URL('../netlify.toml', import.meta.url), 'utf8')
   // Jede Nennung ausserhalb eines Kommentars, gleich in welcher Schreibweise.
-  expect(toml.replace(/^\s*#.*$/gm, '')).not.toContain('VITE_PLAN_ADVICE')
+  for (const text of [toml, readFileSync('.env.example', 'utf-8')]) {
+    const ohne = text.replace(/^\s*#.*$/gm, '')
+    expect(ohne.match(/VITE_PLAN_ADVICE/g)).toHaveLength(1)
+    expect(ohne).toMatch(/^\s*VITE_PLAN_ADVICE\s*=\s*"?off"?\s*$/m)
+  }
 })
 
 test.describe('Bau wie die Auslieferung: Vorschau ohne automatische Empfehlungen', () => {
