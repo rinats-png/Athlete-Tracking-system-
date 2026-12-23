@@ -1,0 +1,140 @@
+{
+  "zweck": "Fachliche Zuordnungen, die sich aus dem Code nicht ablesen lassen. Alles Übrige rechnet scripts/auswertungsarten.mjs. Jede Angabe stützt sich auf teststatus.json, die Anleitung des Tests oder docs/offen.md.",
+  "empirisch_moeglich": {
+    "swim_50m": "Wettkampfergebnisse vorhanden; die Rechte an der Ergebnisdatenbank sind offen",
+    "swim_100m": "Wettkampfergebnisse vorhanden; die Rechte an der Ergebnisdatenbank sind offen",
+    "swim_400m": "Wettkampfergebnisse vorhanden; die Rechte an der Ergebnisdatenbank sind offen",
+    "swim_100m_backstroke": "Wettkampfergebnisse vorhanden; die Rechte an der Ergebnisdatenbank sind offen",
+    "swim_100m_breaststroke": "Wettkampfergebnisse vorhanden; die Rechte an der Ergebnisdatenbank sind offen",
+    "swim_100m_butterfly": "Wettkampfergebnisse vorhanden; die Rechte an der Ergebnisdatenbank sind offen",
+    "clean_and_jerk_1rm": "WM-Ergebnisse vorhanden; bräuchte die Variante «Wettkampfergebnis», und die Gewichtsklassen der Quelle gelten nicht mehr",
+    "snatch_1rm": "WM-Ergebnisse vorhanden; bräuchte die Variante «Wettkampfergebnis», und die Gewichtsklassen der Quelle gelten nicht mehr",
+    "approach_vertical_jump": "Perzentile aus dem NBA Draft Combine (n = 1048); die Nutzungsbedingungen der Datenquelle sind enger als die Lizenz des Artikels",
+    "hyrox_simulation": "Rennergebnisse vorhanden; bräuchte die Variante «offizielles Rennen», eine Simulation ist eine andere Messung"
+  },
+  "norm_moeglich": {
+    "run_2_mile": "Gemeinfreie Perzentile des US-Heeres (1988); gemessen nach Liegestützen und Sit-ups, daher nur als benannte Variante",
+    "run_5min_mas": "Normarbeit bekannt (Samardzija 1988, Masterarbeit ohne DOI; Perzentile, Hochschulalter), Volltext nicht abrufbar, offene Lizenz fehlt",
+    "run_3min_all_out": "Zwei Normarbeiten bekannt, nur als Abstract gelesen"
+  },
+  "eigenvergleich_bedingt": {
+    "marathon_finish_time": "Strecke, Höhenprofil und Wetter wechseln von Rennen zu Rennen",
+    "triathlon_sprint_time": "Strecke, Höhenprofil und Wetter wechseln von Rennen zu Rennen",
+    "triathlon_olympic_time": "Strecke, Höhenprofil und Wetter wechseln von Rennen zu Rennen",
+    "hyrox_simulation": "Nur bei gleichem Aufbau und gleichen Lasten; ein Rennen ist keine Wiederholung der Simulation",
+    "hyrox_half_sim": "Nur bei gleichem Aufbau und gleichen Lasten",
+    "combat_rounds": "Nur bei gleicher Aktion; sie ist frei wählbar",
+    "fatigue_circuit_4x30s": "Nur bei gleicher Technik; sie ist frei wählbar",
+    "strength_10rm": "Nur bei gleicher Kniebeuge- und Drückvariante; beide sind frei wählbar",
+    "special_judo_fitness_test": "Nur mit gleichen Wurfpartnern (Anleitung)",
+    "special_wrestling_fitness_test": "Nur mit gleichem Partnergewicht (Anleitung)",
+    "whole_body_isometric_force": "Der Test legt weder Position noch Gelenkwinkel noch Gerät fest",
+    "force_velocity_jump_profile": "Der Test legt weder Laststufen noch Sprungform fest",
+    "pencak_silat_agility": "Der Test beschreibt keinen Parcours; nur auf demselben Aufbau",
+    "ksat_karate": "Der Test nennt weder Schlag- und Trittfolge noch Stufen; nur bei gleichem Ablauf",
+    "opener_simulation": "Nur vier mögliche Werte (0 bis 3): eine Veränderung lässt sich kaum von Zufall trennen"
+  },
+  "eigenvergleich_nein": {
+    "taaa_test": "Der Punktwert hat in der Quelle keine Rechenregel. Zwei Ergebnisse sind nicht nachweislich dieselbe Grösse (Umstellung auf Tritte je Intervall offen, docs/offen.md)"
+  },
+  "fremdvergleich_nein": {
+    "combat_rounds": "Kein Vergleich mit anderen möglich, solange der Test so offen ist: die Aktion ist frei wählbar",
+    "fatigue_circuit_4x30s": "Kein Vergleich mit anderen möglich, solange der Test so offen ist: die Technik ist frei wählbar",
+    "whole_body_isometric_force": "Kein Vergleich mit anderen möglich, solange der Test so offen ist: Position, Gelenkwinkel und Gerät sind nicht festgelegt",
+    "force_velocity_jump_profile": "Kein Vergleich mit anderen möglich, solange der Test so offen ist: Laststufen und Sprungform sind nicht festgelegt",
+    "pencak_silat_agility": "Kein Vergleich mit anderen möglich, solange der Test so offen ist: kein Parcours beschrieben"
+  },
+  "orientierung_nein": {
+    "cooper_12min": "Freie Werte gibt es nur für 6 und 9 Minuten bei Kindern (BEDARF-98.md, Rang 33)",
+    "threshold_run_30min": "Keine Normen für die 30-min-Distanz gefunden (BEDARF-98.md, Rang 50)",
+    "ksat_karate": "Nur sechs Personen veröffentlicht, gezeigt wird erst ab 30 (BEDARF-98.md, Rang 85)",
+    "straight_punches_30s": "Nur zwölf Personen veröffentlicht, gezeigt wird erst ab 30; dazu eigene Vorgaben für Sack und Handschuhe",
+    "taikt_kick_test": "Nur 22 Personen veröffentlicht, gezeigt wird erst ab 30 (BEDARF-98.md, Rang 86)",
+    "marathon_finish_time": "Entschieden: Wettkampfergebnis, kein Testwert (BEDARF-98.md, Rang 62)",
+    "hr_recovery_60s": "Für die Intervallbelastung der App gibt es keine Referenzwerte. Freie Mittelwerte nur nach dem Bruce-Laufbandtest, ohne Personenzahl der Teilgruppe",
+    "fencing_endurance_test": "Für die App-Fassung ohne Stufen passt keine Quelle. Werte deutscher Kaderfechter (Ulmer Fassung) stehen nicht unter freier Lizenz, die polnische Fassung nennt den Signaltakt nicht. Neu prüfen, sobald die App ein Stufenprotokoll festlegt",
+    "jjapt": "Grösste veröffentlichte Gruppe 25 Personen, gezeigt wird erst ab 30; dazu anderes Protokoll (5 × 1 min)",
+    "special_wrestling_fitness_test": "Grösste veröffentlichte Gruppe 26 Personen, gezeigt wird erst ab 30; alle mit Puppe gemessen",
+    "ift_30_15": "Gelesene freie Quellen nennen keine zeigbaren Werte. Die Metaanalyse zum Frauenfussball (10.1007/s40279-025-02251-0) nennt für diesen Test keine Personenzahl und enthält drei zurückgezogene Studien, deshalb nur Fundstelle (zweitlesung/entscheide.md)",
+    "single_leg_hop": "Nur 22 Frauen und 20 Männer, gezeigt wird erst ab 30; die Quelle wertet das Mittel statt der Bestweite",
+    "fv_profile_jump": "Die Quelle bildet das Profil aus fünf bis acht Zusatzlasten, die App nutzt höchstens zwei",
+    "repeated_sprint_ability": "Keine freien Vergleichswerte für 6 × 30 m mit 20 s Pause gefunden",
+    "beep_test_20m": "Ablauf passt, aber die Quelle nennt keine Personenzahl je Altersjahr und Geschlecht",
+    "yo_yo_ir1": "Personenzahl je Studie fehlt, Mehrfachzählung nicht auszuschliessen",
+    "flying_sprint_20m": "Alle vier gelesenen Quellen scheiden aus: nicht nach Geschlecht getrennt, nur Modellwerte, widersprüchliche Zeiten oder Gruppen unter 30",
+    "trunk_extension_endurance": "Die Quelle beschreibt den Ablauf nicht, nur drei von acht Gruppen haben mindestens 30 Personen",
+    "fran": "Selbst gemeldete Zeiten, Personenzahl je Workout fehlt, andere Last bei den Frauen",
+    "grace": "Selbst gemeldete Zeiten, Personenzahl je Workout fehlt",
+    "row_30s_power": "Lizenzangaben widersprechen sich; die Spitze ist dort das Mittel der fünf stärksten Schläge",
+    "row_1000m": "Nur 16 Männer und 12 Frauen, gezeigt wird erst ab 30; dazu unmögliche Wattwerte",
+    "critical_speed_run": "Smyth 2020 (10.1249/mss.0000000000002412) schätzt aus Trainingsdaten und steht unter CC BY-NC-ND; Follador 2020 (10.1080/02640414.2020.1847504) und Barbosa 2025 (10.1016/j.jbmt.2024.12.027) sind nur als Kurzfassung lesbar",
+    "run_3min_all_out": "Nur Kurzfassungen lesbar, keine offene Lizenz",
+    "run_5min_mas": "Berthon 1997 (10.1007/s004210050153) ist nur als Kurzfassung lesbar, Samardzija 1988 (Masterarbeit ohne DOI) nicht abrufbar; beide ohne offene Lizenz",
+    "overhead_press_1rm": "Nur Kurzfassung lesbar, keine offene Lizenz"
+  },
+  "orientierung_bedarf": {
+    "Ablauf der App an die Quelle angleichen": [
+      "plank_hold",
+      "strength_10rm",
+      "multiple_jump_test"
+    ],
+    "Entscheid des Betreibers: Genügt ein Hinweis auf die Abweichung?": [
+      "farmers_carry",
+      "pull_up_max_reps",
+      "vertical_jump_reach",
+      "judogi_chin_up_reps",
+      "shuttle_5x5m",
+      "seated_med_ball_throw"
+    ],
+    "Variante oder Angabe in der App festlegen": [
+      "sprint_10m",
+      "sprint_20m",
+      "sprint_30m",
+      "hand_release_push_up",
+      "sprint_drag_carry",
+      "run_2_mile",
+      "deadlift_3rm_aft",
+      "side_plank_endurance",
+      "ckcuest",
+      "isometric_mid_thigh_pull",
+      "shuttle_4x10m",
+      "taaa_test",
+      "illinois_agility",
+      "mcgill_flexor_endurance"
+    ],
+    "Auskunft: Die Quelle lässt eine nötige Angabe offen": [
+      "shuttle_5_10_5",
+      "special_judo_fitness_test"
+    ],
+    "Nutzungsrechte klären": [
+      "gi_grip_hang",
+      "judogi_chin_up_hold",
+      "row_500m",
+      "dips_max_reps"
+    ],
+    "Volltext beschaffen und lesen": [
+      "trunk_peak_torque",
+      "bosco_jump_60s"
+    ],
+    "Rohdaten prüfen": [
+      "run_1000m"
+    ]
+  },
+  "orientierung_ablauf": {
+    "plank_hold": "Die Quelle zählt jeden Formfehler, die App nur das Absinken der Hüfte. Der Betreiber entscheidet über die Anleitung, bis dahin kein Vergleich",
+    "strength_10rm": "Die App legt nicht fest, wie man sich an das Gewicht herantastet. Der Betreiber entscheidet über die Anleitung, bis dahin kein Vergleich",
+    "multiple_jump_test": "Die Quelle wertet den besten von drei Durchgängen, die App einen. Der Betreiber entscheidet über die Anleitung, bis dahin kein Vergleich",
+    "farmers_carry": "In der Quelle der letzte von acht Tests, unter anderem nach einem Lauf bis zum Abbruch. Der Betreiber entscheidet, die Gegenlesung empfiehlt: kein Vergleich",
+    "pull_up_max_reps": "In der Quelle an einem Balken gezogen. Der Betreiber entscheidet, ob ein sichtbarer Hinweis genügt",
+    "vertical_jump_reach": "Die Quelle nennt weder Versuchszahl noch Wertung. Der Betreiber entscheidet, ob ein sichtbarer Hinweis genügt",
+    "judogi_chin_up_reps": "Die Quelle zählt bei grösster Beugung im Ellbogen, die App mit dem Kinn über der Griffhöhe. Der Betreiber entscheidet, ob ein sichtbarer Hinweis genügt",
+    "shuttle_5x5m": "Die Quelle beschreibt die Zeitnahme nicht. Der Betreiber entscheidet, ob ein sichtbarer Hinweis genügt",
+    "seated_med_ball_throw": "Die Quelle beschreibt die Beinhaltung nicht. Der Betreiber entscheidet, ob ein sichtbarer Hinweis genügt",
+    "illinois_agility": "237 Männer einer US-Feuerwehr, Stoppuhr ab der ersten Bewegung; die App legt den Zeitstart nicht fest. Nur als eigene Variante und nur für Männer",
+    "mcgill_flexor_endurance": "51 Frauen in den Rohdaten; die Füsse waren laut Abbildung frei, in der App sind sie fixiert. Nur als eigene Variante",
+    "shuttle_5_10_5": "Nutzbar wären nur 80 Jungen aus dem Eishockey; der Frauenwert gehört zu einer Teilgruppe und bleibt draussen. Den Linienabstand schreibt die Quelle nicht aus"
+  },
+  "orientierung_vorbehalt": {
+    "inverted_row_max_reps": "Von der Gegenprüfung nicht bestätigt: nur die Kurzfassung war zugänglich"
+  }
+}

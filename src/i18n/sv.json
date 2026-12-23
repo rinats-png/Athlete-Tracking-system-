@@ -472,6 +472,8 @@
     "run_economy_score": "Löpekonomi (approximation)",
     "css_speed_m_s": "Kritisk simhastighet",
     "css_pace_s_100m": "CSS-tempo per 100 m",
+    "thresholdPaceS100": "Tröskeltempo per 100 m",
+    "strokeLengthM": "Simtagslängd",
     "total_time_s": "Total tid",
     "run_total_s": "Löptid totalt",
     "station_total_s": "Stationstid totalt",
@@ -523,7 +525,6 @@
     "race_station_change": "Minsta förändring per station",
     "press10RmKg": "Press 10RM",
     "rsi": "Reaktivt styrkeindex (RSI)",
-    "reps": "Repetitioner",
     "durationSeconds": "Tid",
     "peakForceN": "Toppkraft",
     "reboundHeightCm": "Hopphöjd",
@@ -744,6 +745,7 @@
       "no_reference": "Det finns ingen robust referens för det här testet. Värdet förblir jämförbart med dig själv.",
       "anchor_only": "Källan anger bara ett enda ankarvärde, ingen fördelning — det visar ett avstånd, inte en nivå.",
       "median_only": "Källan anger bara gruppens median, ingen spridning — det visar ett avstånd, inte en nivå.",
+      "source_band": "Källan använder egna band. KYDON räknar inte om dem till en nivå.",
       "orientation_only": "Källans protokoll eller grupp stämmer inte exakt med din mätning. Jämförelsen visas därför bara som orientering, med en anmärkning om skillnaden — någon nivå ger den inte.",
       "small_sample": "Jämförelsegruppen har bara 30 till 49 personer. Därför visas bara gruppens mittvärde som grov orientering; en nivå eller en rang vore inte tillförlitlig med så få personer.",
       "field_only": "Jämförelsen gäller bara personer som har deltagit i tävlingar, inte alla som tränar. Därför visas jämförelsen med tävlingsfältet, men ingen nivå.",
@@ -789,6 +791,7 @@
     "axisNoRatingShort": "ingen referens",
     "axisUnmeasured": "inte mätt ännu",
     "strengths": "Dina styrkor",
+    "unrated": "Mätta axlar utan nivå: {{count}}. De tillgängliga jämförelsevärdena räcker inte till; varje resultat anger skälet.",
     "noStrengths": "Styrkor kräver minst tre mätta axlar.",
     "potential": "Största potential",
     "potentialBody": "Diagnostiken hittills visar störst utrymme för förbättring här.",
@@ -804,7 +807,7 @@
     "why": "Varför?",
     "reasons": {
       "never_measured": "Det här testet saknas fortfarande i profilen.",
-      "overdue": "Senaste mätningen är äldre än det satta intervallet.",
+      "overdue": "Den senaste mätningen är äldre än intervallet: din inställning, annars KYDON:s standardvärde.",
       "feeds_weak_axis": "Testet matar axeln med det största öppna informationsbehovet.",
       "questionable_last": "Senaste resultatet står med förbehåll.",
       "reference": "Det finns en referens för dig — värdet kan klassas.",
@@ -982,6 +985,7 @@
     "step3Hint": "Först efter detta skrivs något.",
     "willImport": "{{count}} värden importeras.",
     "willSkip": "{{count}} rader utelämnas — oftast saknas datum eller så innehåller raden inget tal.",
+    "outside": "Överförs inte eftersom värdet ligger utanför testets gränser eller datumet ligger i framtiden: {{count}}",
     "needDate": "Utan datumkolumn kan inget importeras: en mätning utan tidpunkt har ingen historik.",
     "day": "Datum",
     "value": "Värde",
@@ -1132,6 +1136,7 @@
     "evidence_one": "från {{count}} mätning",
     "evidence_other": "från {{count}} mätningar",
     "noDiscipline": "Utan vald disciplin finns inget krav att läsa profilen mot. Välj en i din profil.",
+    "unrated": "Mätta, men utan nivå:",
     "tooFew": "Så snart en axel i din disciplin är täckt visas jämförelsen här.",
     "unmeasured": "Inte mätt ännu — den största okända, inget fynd:",
     "pending": "KYDON har ännu inget mätvärde för detta:",
@@ -1731,6 +1736,7 @@
       "title": "Största mätbara lucka",
       "body": "I den nuvarande profilen ligger den här axeln på percentil {{score}}, vid högt krav i disciplinen. En mätbar lucka är ingen orsak till tävlingsprestationen.",
       "none": "I den nuvarande profilen ligger ingen axel med högt krav under referensens mitt.",
+      "unknown": "Kan inte fastställas ännu.",
       "open": "Till prestationsprofilen"
     },
     "session": {
@@ -1782,6 +1788,7 @@
       "retest": {
         "chip": "Dags för omtest",
         "sub": "Senast mätt {{date}} · intervall {{days}} dagar",
+        "subDefault": "Senast mätt {{date}} · intervall {{days}} dagar (KYDON:s standardvärde)",
         "go": "Mät igen"
       },
       "state": {

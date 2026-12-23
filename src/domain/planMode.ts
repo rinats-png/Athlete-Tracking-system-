@@ -12,6 +12,9 @@ export function planMode(flag: string | undefined): PlanMode {
   return 'off'
 }
 
+/** Ist der Trainingsbereich in diesem Bau sichtbar? Sagt nichts über Empfehlungen, dafür `lib/adviceMode.ts`. */
+export const planEnabled = (): boolean => planMode(import.meta.env?.VITE_TRAINING_PLAN) !== 'off'
+
 /** Ungeprüftes nur in der Vorschau (CLAUDE.md, Regel 11); fachlich Geprüftes auch im Betrieb. */
 export const statusVisible = (status: 'unreviewed' | 'reviewed', mode: PlanMode): boolean => mode === 'preview' || (mode === 'live' && status === 'reviewed')
 

@@ -472,6 +472,8 @@
     "run_economy_score": "Løbeøkonomi (tilnærmelse)",
     "css_speed_m_s": "Kritisk svømmehastighed",
     "css_pace_s_100m": "CSS-tempo pr. 100 m",
+    "thresholdPaceS100": "Tærskelpace pr. 100 m",
+    "strokeLengthM": "Taglængde",
     "total_time_s": "Samlet tid",
     "run_total_s": "Løbetid i alt",
     "station_total_s": "Stationstid i alt",
@@ -523,7 +525,6 @@
     "race_station_change": "Mindste ændring pr. station",
     "press10RmKg": "Pres 10RM",
     "rsi": "Reaktivstyrkeindeks (RSI)",
-    "reps": "Gentagelser",
     "durationSeconds": "Tid",
     "peakForceN": "Spidskraft",
     "reboundHeightCm": "Springhøjde",
@@ -744,6 +745,7 @@
       "no_reference": "Der findes ingen robust reference for denne test. Værdien forbliver sammenlignelig med dig selv.",
       "anchor_only": "Kilden angiver kun et enkelt ankerpunkt, ingen fordeling — det viser en afstand, ikke et niveau.",
       "median_only": "Kilden angiver kun gruppens median, ingen spredning — det viser en afstand, ikke et niveau.",
+      "source_band": "Kilden bruger sine egne bånd. KYDON omregner dem ikke til et niveau.",
       "orientation_only": "Kildens protokol eller gruppe passer ikke helt til din måling. Sammenligningen vises derfor kun til orientering, med en bemærkning om forskellen — den giver ikke et niveau.",
       "small_sample": "Sammenligningsgruppen har kun 30 til 49 personer. Derfor vises kun gruppens midterste værdi som grov orientering; et niveau eller en rang ville ikke være pålidelig med så få personer.",
       "field_only": "Der sammenlignes kun med personer, som har deltaget i konkurrencer, ikke med alle, der træner. Derfor står her sammenligningen med konkurrencefeltet, men intet niveau.",
@@ -789,6 +791,7 @@
     "axisNoRatingShort": "ingen reference",
     "axisUnmeasured": "ikke målt endnu",
     "strengths": "Dine styrker",
+    "unrated": "Målte akser uden niveau: {{count}}. De tilgængelige sammenligningsværdier er ikke tilstrækkelige; hvert resultat angiver årsagen.",
     "noStrengths": "Styrker kræver mindst tre målte akser.",
     "potential": "Største potentiale",
     "potentialBody": "Diagnostikken indtil nu viser det største forbedringsrum her.",
@@ -804,7 +807,7 @@
     "why": "Hvorfor?",
     "reasons": {
       "never_measured": "Denne test mangler stadig i profilen.",
-      "overdue": "Den seneste måling er ældre end det fastsatte interval.",
+      "overdue": "Den seneste måling er ældre end intervallet: din indstilling, ellers KYDONs standardværdi.",
       "feeds_weak_axis": "Testen bidrager til den akse med det største åbne informationsbehov.",
       "questionable_last": "Det seneste resultat står med forbehold.",
       "reference": "Der findes en reference for dig — værdien kan indplaceres.",
@@ -982,6 +985,7 @@
     "step3Hint": "Først efter dette skrives noget.",
     "willImport": "{{count}} værdier importeres.",
     "willSkip": "{{count}} rækker udelades — som regel mangler datoen, eller rækken indeholder intet tal.",
+    "outside": "Ikke overført, fordi værdien ligger uden for testens grænser, eller datoen ligger i fremtiden: {{count}}",
     "needDate": "Uden datokolonne kan intet importeres: en måling uden tidspunkt har ingen historik.",
     "day": "Dato",
     "value": "Værdi",
@@ -1132,6 +1136,7 @@
     "evidence_one": "fra {{count}} måling",
     "evidence_other": "fra {{count}} målinger",
     "noDiscipline": "Uden en valgt disciplin er der intet krav at læse profilen mod. Vælg en i din profil.",
+    "unrated": "Målt, men uden niveau:",
     "tooFew": "Så snart én akse i din disciplin er dækket, vises sammenligningen her.",
     "unmeasured": "Ikke målt endnu — det største ubekendte, ikke et fund:",
     "pending": "KYDON har endnu ingen måleværdi for dette:",
@@ -1731,6 +1736,7 @@
       "title": "Største målbare hul",
       "body": "I den nuværende profil ligger denne akse på percentil {{score}}, ved højt krav i disciplinen. Et målbart hul er ingen årsag til konkurrenceresultatet.",
       "none": "I den nuværende profil ligger ingen akse med højt krav under referencens midte.",
+      "unknown": "Kan ikke fastslås endnu.",
       "open": "Til præstationsprofilen"
     },
     "session": {
@@ -1782,6 +1788,7 @@
       "retest": {
         "chip": "Gentest er forfalden",
         "sub": "Sidst målt {{date}} · interval {{days}} dage",
+        "subDefault": "Sidst målt {{date}} · interval {{days}} dage (KYDONs standardværdi)",
         "go": "Mål igen"
       },
       "state": {

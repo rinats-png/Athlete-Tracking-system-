@@ -25,10 +25,10 @@ Quellen und Fehler: [QUELLENPRUEFUNG-METHODEN.md](QUELLENPRUEFUNG-METHODEN.md).
 | 14 | Zielgruppen | Nachwuchs · Technik vor Last | teilweise | Altersgrenzen und Schutzregeln, keine eigene Technikstufe | bleibt |
 | 15 | Zielgruppen | Ältere Einsteiger · Alltagskraft | teilweise | Übungen und Tests vorhanden, kein eigener Einstieg | bleibt: Der gelesene Konsens ([Izquierdo 2021](https://doi.org/10.1007/s12603-021-1665-8), Abstract) verlangt eine einzeln angepasste und überwachte Dosis; eine feste Einstiegseinheit wäre eine Dosierung ohne Beleg |
 | 16 | Zielgruppen | Rollstuhlsport · Belastung der oberen Extremität | fehlt | Keine Übungen und keine Lastzählung für den Rollstuhl | fachlich offen |
-| 17 | Intervalle | 10 × 60 s hart mit 60 s locker | teilweise | Freie Intervalle; Auslaufen zählte nicht als eigene Phase | **Uhr: «10 × 60/60 kontrolliert»** (Nachtrag 23.12.2026: nur in der Vorschau wählbar, `clockFormats.ts:46`, `methodSelectable`) |
+| 17 | Intervalle | 10 × 60 s hart mit 60 s locker | teilweise | Freie Intervalle; Auslaufen zählte nicht als eigene Phase | **Uhr: «10 × 60/60 kontrolliert»** (Nachtrag 23.12.2026: nur mit `VITE_PLAN_ADVICE=preview` wählbar, in der Auslieferung nicht, `clockFormats.ts:46`, `methodSelectable`) |
 | 18 | Intervalle | 10 × 1 min all-out, 1 min Pause | teilweise | Gleiche Zeiten möglich, aber nicht von Nr. 17 zu unterscheiden | **Uhr: «10 × 60/60 so viel wie möglich», ohne Quelle gekennzeichnet** |
 | 19 | Intervalle | Sprintintervalle am Ergometer | teilweise | Nur von Hand einstellbar | **Uhr: «4 × 30 s / 4 min» mit Auslaufen** |
-| 20 | Intervalle | Wiederholte Kurzsprints | fehlt | Kein Startintervall mit Strecke, kein Eintrag, wie viele Sprints fertig sind | **Uhr: «6 × 30 m / 20 s», jeder Sprint wird angetippt** (Nachtrag 23.12.2026: nur in der Vorschau wählbar, `clockFormats.ts:53`; «angetippt» belegt: `openWork` in `clockFormats.ts`, Knopf `clock-confirm` je Runde in `ClockScreen.tsx`) |
+| 20 | Intervalle | Wiederholte Kurzsprints | fehlt | Kein Startintervall mit Strecke, kein Eintrag, wie viele Sprints fertig sind | **Uhr: «6 × 30 m / 20 s», jeder Sprint wird angetippt** (Nachtrag 23.12.2026: nur mit `VITE_PLAN_ADVICE=preview` wählbar, in der Auslieferung nicht, `clockFormats.ts:53`; «angetippt» belegt: `openWork` in `clockFormats.ts`, Knopf `clock-confirm` je Runde in `ClockScreen.tsx`) |
 | 21 | Intervalle | 4 × 4 Minuten | teilweise | Nur von Hand; 4 × 4 auch als Regel im Plan | **Uhr: «4 × 4 min»** |
 | 22 | Intervalle | Rad · 30/15 in Blöcken | fehlt | Keine Serien mit Serienpause | **Uhr: «30/15», Runden und Blöcke frei** |
 | 23 | Intervalle | 20/10 und Tabata | vorhanden | Tabata 8 × 20/10 | — |
@@ -71,7 +71,7 @@ Quellen und Fehler: [QUELLENPRUEFUNG-METHODEN.md](QUELLENPRUEFUNG-METHODEN.md).
 | 60 | Kampfsport | Judo · Technikspezifische Wurfeingänge | teilweise | Uchi-komi-Tests vorhanden | **Seite, Puppe mit Masse, Aktionen je Runde** |
 | 61 | Kampfsport | Ringen · Rumpfkontrolle in der Grundstellung | teilweise | Rumpfübungen vorhanden | **Runden mit Partner oder Puppe** |
 | 62 | Kampfsport | Ringen · Stabilität beim Richtungswechsel | teilweise | Übungen für Richtungswechsel | **Runden mit Partner oder Puppe** |
-| 63 | Kampfsport | Taekwondo · Wiederholte Bandal-Chagi | fehlt | Keine Uhr für 10 × 6/10 in Sätzen | **Uhr: «Kurze Trittserien» 3 × 10 × 6/10** (Nachtrag 23.12.2026: nur in der Vorschau wählbar, `clockFormats.ts:68`) |
+| 63 | Kampfsport | Taekwondo · Wiederholte Bandal-Chagi | fehlt | Keine Uhr für 10 × 6/10 in Sätzen | **Uhr: «Kurze Trittserien» 3 × 10 × 6/10** (Nachtrag 23.12.2026: nur mit `VITE_PLAN_ADVICE=preview` wählbar, in der Auslieferung nicht, `clockFormats.ts:68`) |
 | 64 | Kampfsport | Taekwondo · Aktive Hüftbeweglichkeit | teilweise | Beinschwingen, 90/90; aktiv und passiv nicht unterschieden | **Aktiv und passiv getrennt, Hinweis je Sportart** |
 | 65 | Kampfsport | BJJ · Guard halten oder passieren | teilweise | BJJ-Runden | **Position als Seite, Aktionen je Runde** |
 | 66 | Kampfsport | BJJ · Griffwechsel im Gi | teilweise | Runden, Griffkrafttests | **Aktionen je Runde** |

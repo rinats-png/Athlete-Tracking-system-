@@ -69,6 +69,7 @@ import { completionResultFields } from '@/domain/workoutResult'
 import { applySubstitution } from '@/domain/adaptation'
 import { catalogKeyOf } from '@/domain/catalogKey'
 import { diarySessionAfterSave } from '@/domain/workoutDiary'
+import { attemptsAfterEdit } from '@/domain/assessment'
 import { crossIssues, hasErrors, valueIssues } from '@/domain/validation'
 import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
 import { isRepeatSave } from '@/domain/kiosk'
@@ -1585,6 +1586,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const metrics = deriveMetrics(test, values, context)
         const next: StoredResult = {
           ...previous,
+          ...attemptsAfterEdit(previous, values),
           performedAt,
           values,
           metrics,

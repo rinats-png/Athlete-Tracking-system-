@@ -1,3 +1,4 @@
+import { ratingContextOf } from '@/domain/referenceSelection'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -49,7 +50,7 @@ export function BlockScreen() {
   const [error, setError] = useState<string | null>(null)
 
   const checks = useMemo(() => (block ? weekChecks(block, today) : []), [block, today])
-  const report = useMemo(() => (block ? blockReport(block, data.results, today) : null), [block, data.results, today])
+  const report = useMemo(() => (block ? blockReport(block, data.results, today, ratingContextOf(data.profile)) : null), [block, data.results, today, data.profile])
 
   // Ohne Plan-Schalter: nur selbst erstellte Pläne, ohne KYDON-Vorschläge und ohne Wege auf Gesperrtes.
   const off = trainingPlanMode() === 'off'
