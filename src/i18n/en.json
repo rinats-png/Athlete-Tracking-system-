@@ -2298,7 +2298,8 @@
       "title": "Look at first"
     },
     "reason": {
-      "declining": "Trend falling across several tests",
+      "declining_one": "Trend falling: {{test}}",
+      "declining_other": "Trend falling in {{count}} tests",
       "no_assessment": "No measurement yet",
       "overdue": "Measurement overdue",
       "overdueDays": "Measurement overdue for {{days}} days",

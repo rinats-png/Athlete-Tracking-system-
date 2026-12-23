@@ -2298,7 +2298,8 @@
       "title": "À voir en premier"
     },
     "reason": {
-      "declining": "Évolution en baisse sur plusieurs tests",
+      "declining_one": "Évolution en baisse : {{test}}",
+      "declining_other": "Évolution en baisse sur {{count}} tests",
       "no_assessment": "Pas encore de mesure",
       "overdue": "Mesure en retard",
       "overdueDays": "Mesure en retard depuis {{days}} jours",

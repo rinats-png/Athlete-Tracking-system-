@@ -4,7 +4,7 @@ import { openDemo } from './helpers'
 import { bucketOf, coachToday, weekOf } from '../src/domain/coachToday'
 import { emptyData } from '../src/lib/store/schema'
 import { COACH_NAV_ITEMS, NAV_ITEMS, navItemsFor, navKeyForPath } from '../src/features/dashboard/BottomNav'
-import type { StoredAthlete, StoredTestDay } from '../src/lib/store/localStore'
+import type { StoredAthlete, StoredResult, StoredTestDay } from '../src/lib/store/localStore'
 
 /** Etappe 1 des Umbaus nach der Produktdoktrin: Trainer-Navigation und Heute-Seite. */
 
@@ -82,6 +82,59 @@ test.describe('Navigation nach Rolle', () => {
     expect(navKeyForPath('/datenschutz', 'coach')).toBe('coachMore')
     expect(navKeyForPath('/fuel', 'solo')).toBe('athleteMore')
   })
+})
+
+/**
+ * TG-1: «Verlauf fällt über mehrere Tests» stand auch da, wenn nur ein Test
+ * fiel. Aussage und Zahl müssen zusammenpassen; gezählt werden nur Tests,
+ * deren Verlauf ausserhalb des Messfehlers fällt.
+ */
+const series = (testSlug: string, scores: number[]): StoredResult[] =>
+  scores.map((score, i) => {
+    const performedAt = `2026-0${i + 4}-02T09:00:00.000Z`
+    return {
+      id: `${testSlug}-${i}`, testSlug, performedAt, createdAt: performedAt, values: {}, metrics: {}, score, bodyWeightKg: 82, ageYears: 30, sex: 'male',
+      assessmentId: null, attempts: [], attemptSelection: null, context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' },
+    } as unknown as StoredResult
+  })
+const FALLS_SQUAT = series('back_squat_1rm', [172, 166, 161, 154, 149])
+const FALLS_BENCH = series('bench_press_1rm', [120, 115, 111, 106, 101])
+/** Liegt am Ende tiefer als am Anfang, aber innerhalb der eigenen Schwankung. */
+const NOISY_COOPER = series('cooper_12min', [3000, 2900, 3020, 2890, 2980])
+
+test.describe('fallender Verlauf: Aussage und Zahl (TG-1)', () => {
+  const first = (results: StoredResult[]) => coachToday([athlete('a', { results })], [], asOf).priority[0]
+
+  test('ein fallender Test wird genannt', () => {
+    expect(first([...FALLS_SQUAT, ...NOISY_COOPER])).toMatchObject({ reason: 'declining', declining: ['back_squat_1rm'] })
+  })
+
+  test('zwei fallende Tests werden gezählt', () => {
+    expect(first([...FALLS_SQUAT, ...FALLS_BENCH, ...NOISY_COOPER])).toMatchObject({ reason: 'declining', declining: ['back_squat_1rm', 'bench_press_1rm'] })
+  })
+
+  test('fällt kein Test ausserhalb des Messfehlers, gibt es keine solche Aussage', () => {
+    const p = first(NOISY_COOPER)
+    expect(p.reason).not.toBe('declining')
+    expect(p.declining).toBeUndefined()
+  })
+
+  for (const [wann, results, text] of [
+    ['einem', [...FALLS_SQUAT, ...NOISY_COOPER], /^Verlauf fällt: .*[Kk]niebeuge/],
+    ['zwei', [...FALLS_SQUAT, ...FALLS_BENCH], /^Verlauf fällt in 2 Tests$/],
+  ] as const) {
+    test(`Bildschirm: bei ${wann} fallenden Test(s) stimmt der Satz`, async ({ page }) => {
+      await openDemo(page)
+      await page.evaluate((rs) => {
+        const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+        store.athletes = [{ ...store.athletes[0], results: rs, assessments: [] }]
+        store.role = 'coach'
+        localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+      }, results)
+      await page.reload({ waitUntil: 'domcontentloaded' })
+      await expect(page.getByTestId('today-priority').getByText(text)).toBeVisible()
+    })
+  }
 })
 
 async function asCoach(page: import('@playwright/test').Page) {

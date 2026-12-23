@@ -2298,7 +2298,8 @@
       "title": "Titta först"
     },
     "reason": {
-      "declining": "Utveckling sjunker över flera tester",
+      "declining_one": "Utveckling sjunker: {{test}}",
+      "declining_other": "Utveckling sjunker i {{count}} tester",
       "no_assessment": "Ingen mätning ännu",
       "overdue": "Mätning försenad",
       "overdueDays": "Mätning försenad i {{days}} dagar",
