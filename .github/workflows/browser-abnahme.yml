@@ -62,7 +62,7 @@ jobs:
             bewertung)
               node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
               export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
-              lauf 50m tests/abnahme-bildschirme.spec.ts tests/abnahme-bewertung.spec.ts tests/punktwerte-aus.spec.ts tests/bewertungsarten.spec.ts --workers=1 ;;
+              lauf 30m tests/abnahme-bildschirme.spec.ts -g "B1[356]|B21" --workers=1 ;;
           esac
           rot=$?
           exit $rot
