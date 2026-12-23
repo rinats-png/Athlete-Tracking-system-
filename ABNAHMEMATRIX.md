@@ -1,4 +1,4 @@
-# ABNAHMEMATRIX (Abschnitt 7 und die Zeilen D2, D3, D5, E1, F3, F6, F7, G1, G3, G4: Stand 23.12.2026, 14:45 UTC; übrige Zeilen: Stand 22.12.2026, 18:00; Einzelbefunde je Paket: `docs/sprint/ABNAHME-PAKETE.md` auf `cloud/s-abnahme`)
+# ABNAHMEMATRIX (Abschnitt 7 und die Zeilen D2, D3, D5, E1, F3, F6, F7, G1, G3, G4: Stand 23.12.2026, 14:35 UTC; übrige Zeilen: Stand 22.12.2026, 18:00; Einzelbefunde je Paket: `docs/sprint/ABNAHME-PAKETE.md` auf `cloud/s-abnahme`)
 
 Statuswerte, getrennt gehalten: **erledigt** (integriert und nachgewiesen), **teilweise**, **blockiert** (externe Voraussetzung fehlt), **ungeprüft**, **offen**.
 **Abgenommen ist bisher nichts.** Die Spalte «Abnahme» wird erst «ja», wenn die unabhängige Prüfung nach Abschnitt G des Masterauftrags vorliegt
@@ -76,7 +76,7 @@ Belege: Quelltext und Prüffälle in diesem Repository, Prüfberichte in [docs/a
 Eine Zeile wird nur mit Belegpfad (Commit, Prüfdatei, Berichtstelle) umgestellt. «Abnahme: ja» braucht die Prüfung durch eine Instanz,
 die den Code nicht selbst geschrieben hat; KI-Prüfungen werden als solche gekennzeichnet, eine menschliche Fachabnahme wird nicht behauptet.
 
-## 7. Stand je Arbeitspaket (23.12.2026, 14:45 UTC)
+## 7. Stand je Arbeitspaket (23.12.2026, 14:35 UTC)
 
 Von der Sitzung «Unabhängige Abnahme», die nichts davon gebaut hat. KI-Prüfung, keine menschliche Abnahme. Einzelbelege: [docs/sprint/ABNAHME-PAKETE.md](docs/sprint/ABNAHME-PAKETE.md).
 **Abgenommen ist kein Paket.** «Commit» ist der Stand, an dem zuletzt geprüft wurde; `3bb37487` ist `cloud/integration`.

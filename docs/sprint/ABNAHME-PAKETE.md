@@ -831,7 +831,7 @@ Eigene Fälle: `tests/abnahme-regeln.spec.ts` auf `cloud/s-abnahme-regeln`. Kern
 
 **Zahlen (25 Pakete):** abgenommen 0; abnahmefähig 10; offen mit Mangel 8 (A07, A08, A13, A14, A18, A20, A23, A24); wartet auf den Abgleich 1 (A19); extern blockiert 2 (A12, A17); nicht geprüft 4 (A15, A16, A21, A22).
 
-## Stand 23.12., 14:45 UTC: A18 und A24 abnahmefähig, A15 und A20 geprüft, A01 bis A11 wiederholt
+## Stand 23.12., 14:35 UTC: A18 und A24 abnahmefähig, A15 und A20 geprüft, A01 bis A11 wiederholt
 
 **A01 bis A11 auf `cloud/integration` `3bb37487` wiederholt** (Chromium, 20 Prüfdateien samt A07, A08, A13): 372 von 372 wie erwartet, davon 10 bekannte Mängel als erwartet rot
 (A07-1, A08-4, A08-12, A13-2, A13-4, K-043-1, K-050-3 mit zwei Fällen, TF-1, TF-2). Kein Rückschritt gegenüber den früheren Ständen.
