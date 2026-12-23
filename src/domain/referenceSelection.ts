@@ -543,7 +543,4 @@ export function referenceStampOf(
   return rule ? { ruleId: rule.ruleId, referenceVersion: REFERENCE_VERSION } : null
 }
 
-// --- Gespeicherte Regelkennungen ---------------------------------------------
-// Liegt samt Archiv in `referenceHistory.ts`: der Start braucht keine früheren Fassungen.
-
-export { formerRatingOf, referenceStampStatus, ruleById, type ReferenceStampStatus } from './referenceHistory'
+// Gespeicherte Regelkennungen und frühere Fassungen: `referenceHistory.ts` (nicht von hier weiterreichen, sonst kommt das Archiv mit dem Start).
