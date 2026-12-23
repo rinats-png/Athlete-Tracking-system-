@@ -38,6 +38,8 @@ const geholt = new Map<string, Promise<void>>()
  */
 const ABSCHIED_MS = 5_000
 const AUGENBLICK_MS = 200
+/** So lange darf eine Datei stillstehen. Eine langsame Leitung liefert weiter und ist nicht gemeint. */
+const STILLE_MS = 30_000
 let abschied = -Infinity
 if (typeof window !== 'undefined') {
   const geht = () => { abschied = performance.now() }
@@ -63,15 +65,49 @@ function einmal(adresse: string, holen: () => Promise<void>): Promise<void> {
   return neu
 }
 
+const istSkript = (antwort: Response) => /javascript/.test(antwort.headers.get('content-type') ?? '')
+
+/**
+ * Die Startseite an Stelle des Skripts bliebe liegen: im Browser ein Jahr (`_headers`),
+ * im Vorrat des Service Workers bis zur nächsten Fassung, denn er prüft den Inhalt nicht.
+ * Darum an beiden vorbei holen und, was stimmt, in den Vorrat zurücklegen.
+ */
+async function frisch(adresse: string, signal: AbortSignal): Promise<Response> {
+  const vorrat: Cache[] = []
+  if ('caches' in window)
+    for (const name of await caches.keys()) {
+      const c = await caches.open(name)
+      if (await c.delete(adresse)) vorrat.push(c)
+    }
+  const antwort = await fetch(adresse, { cache: 'reload', signal })
+  if (antwort.ok && istSkript(antwort)) for (const c of vorrat) await c.put(adresse, antwort.clone())
+  return antwort
+}
+
 async function skript(adresse: string): Promise<void> {
   // Das Startpaket läuft schon.
   if (document.querySelector(`script[src="${adresse}"]`)) return
-  const antwort = await fetch(adresse).catch(() => null)
-  // Fehlt die Datei nach einer Auslieferung, antwortet der Server mit der Startseite.
-  if (!antwort?.ok || !/javascript/.test(antwort.headers.get('content-type') ?? '')) throw fehler(adresse)
-  await antwort.arrayBuffer().catch(() => {
+  // Eine hängende Leitung meldet nie einen Fehler: ohne Grenze gäbe es keinen zweiten Versuch.
+  const halt = new AbortController()
+  let uhr: number | undefined
+  const lebt = () => {
+    clearTimeout(uhr)
+    uhr = window.setTimeout(() => halt.abort(), STILLE_MS)
+  }
+  lebt()
+  try {
+    let antwort = await fetch(adresse, { signal: halt.signal })
+    // Fehlt die Datei nach einer Auslieferung, antwortet der Server mit der Startseite.
+    if (antwort.ok && !istSkript(antwort)) antwort = await frisch(adresse, halt.signal)
+    if (!antwort.ok || !istSkript(antwort)) throw fehler(adresse)
+    const leser = antwort.body?.getReader()
+    do lebt()
+    while (leser && !(await leser.read()).done)
+  } catch {
     throw fehler(adresse)
-  })
+  } finally {
+    clearTimeout(uhr)
+  }
 }
 
 function stil(adresse: string): Promise<void> {
