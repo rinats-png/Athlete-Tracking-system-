@@ -194,3 +194,23 @@ Vollständiger Durchlauf `desktop`, 2 Worker, 1,8 h: **4996 bestanden, 9 rot, 63
 Gegenprüfung nach den Korrekturen (Stand cloud/integration 6f391d64, neuer Prüfbau): die fünf betroffenen
 Prüfdateien bzw. Fälle auf `desktop` und `tablet` je 42 bestanden, auf `phone` 41 bestanden und 1 ausgelassen,
 0 rot. Kein Gesamtlauf auf diesem Stand; `tablet` und `phone-landscape` sind als Gesamtlauf nicht gelaufen.
+
+## Nachmessung der Ladezeit (Stand 27db9475)
+
+Gleiche Methode wie oben, alle drei Stände neu auf derselben Maschine, Median aus 5 Runden, Millisekunden.
+Trainer: Bestand `trainerDemo()`. Folgebesuch: Service Worker zugelassen, neue Seite im selben Kontext.
+
+| | vor Aufteilung (94cd7fa1) | vor Korrektur (6f391d64) | neu (27db9475) |
+|---|---|---|---|
+| Athlet kalt, Start | 3094 | 4969 | 3058 |
+| Athlet, /plan | 735 | 853 | 336 |
+| Athlet, /diagnostik | 53 | 390 | 42 |
+| Trainer kalt, Start | 3060 | 4701 | 4704 |
+| Trainer, /plan | 744 | 1092 | 338 |
+| Trainer, /diagnostik | 54 | 426 | 58 |
+| Athlet, Folgebesuch | 643 | 879 | 810 |
+| Trainer, Folgebesuch | 544 | 840 | 871 |
+
+Befunde: Der Kaltstart der Athleten ist behoben. Der Kaltstart der Trainer ist es nicht; `COACH_TODAY`
+wird in `src/App.tsx` weiter nachgeladen (naheliegende Ursache, nicht einzeln belegt). Folgebesuche sind
+noch langsamer als vor der Aufteilung.
