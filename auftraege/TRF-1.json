@@ -3,12 +3,13 @@
  "prio": 2,
  "schreibt": [],
  "haengtAb": [],
- "status": "Übergabe",
+ "status": "in Arbeit",
  "id": "TRF-1",
  "titel": "Trainerfreigabe: vier Einwilligungen, nichts vorausgewählt, Nachweis, Rechtstext",
- "wer": "Korrekturen",
+ "wer": "Bau TRF-1",
  "abnahme": "Gegenprüfung, menschliche Rechtsprüfung offen",
  "angelegt": "2026-12-23T17:52Z",
- "seit": "2026-12-23T17:52Z",
- "aktiv": "2026-12-23T17:54Z"
+ "seit": "2026-12-23T17:55Z",
+ "aktiv": "2026-12-23T17:55Z",
+ "uebergaben": 1
 }
