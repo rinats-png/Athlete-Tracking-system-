@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { applyReaction, RETURN_TASKS, taskState, type ReturnPlan } from '../src/domain/returnToTraining'
-import { openGuest, EXPERIMENTAL_ON } from './helpers'
+import { openGuest, EXPERIMENTAL_ON, querBlickDannHochkant } from './helpers'
 
 /**
  * Unabhängige Abnahme der K-Fälle, die auf `eebf016d` neu eine Funktion haben: eigene Zahlen,
@@ -28,7 +28,11 @@ async function setup(page: Page, preset: string, fields: Record<string, string> 
   await button.click()
   for (const [k, v] of Object.entries(fields)) await page.getByTestId(`clock-${k}`).fill(v)
 }
-const start = (page: Page) => page.getByTestId('clock-start').click()
+async function start(page: Page) {
+  await page.getByTestId('clock-start').click()
+  await expect(page.getByTestId('clock-run')).toBeVisible()
+  await querBlickDannHochkant(page, ['clock-pause'])
+}
 
 async function finish(page: Page) {
   if (await page.getByTestId('clock-pause').isVisible()) await page.getByTestId('clock-pause').click()
