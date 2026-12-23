@@ -21,7 +21,7 @@ import {
   type SeriesArea,
 } from '@/domain/syncRecords'
 import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, isOpen, isShared, learnedDocument, mergeDocuments, settleShared, sharedDocument, sharedOf, standing, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
-import { takeDay } from '@/domain/syncDay'
+import { answerDay, settledDay, takeDay } from '@/domain/syncDay'
 import { KIND_OF, markPending, reconcileSeries, type ReadRow, type SeriesBase, type SeriesPush } from '@/domain/syncSeries'
 import { onlyHere, unsentKeys, unsentOnly } from '@/domain/unsent'
 import { nextActive } from '@/domain/goneAthletes'
@@ -518,6 +518,13 @@ class Run {
     if (!sent.document && Object.keys(sent.series ?? {}).length === 0) delete this.base.sent[id]
   }
 
+  /** Vor dem Senden festgehalten: Bleibt die Antwort aus, sagt der nächste Vergleich, was davon ankam. */
+  private underway(id: string, p: SeriesPush): void {
+    if (p.value && p.shared == null) return
+    const sent = ((this.base.sent[id] ??= {}).series ??= {})
+    sent[`${p.area}/${p.id}`] = p.value ? p.shared! : GONE
+  }
+
   /** Abgebrochen: Was gar nicht mehr hinausging, kann drüben niemand gesehen haben. Unterwegs ist nur, was gesendet wurde. */
   private recall(plan: PushPlan): void {
     for (const d of plan.documents) if (!this.tried.has(d.id)) this.settle(d.id)
@@ -643,7 +650,9 @@ class Run {
       const own = planned.athletes.find((a) => a.id === id)
       // Hier gelöscht und noch nicht dort: jede Zeile zählt, nicht nur die neuen. Sonst wäre, wonach der letzte Lauf
       // fragte, in diesem schon «gesehen», und der Athlet ginge, ohne dass jemand geantwortet hat.
-      if (!full && (!known || known.confirmed != null || id in waiting || this.rereads(id))) history.push(id)
+      // Steht eine Frage zu einem Tag offen, zählt jede seiner Zeilen (`syncDay.ts`).
+      const asked = base.conflicts.some((c) => c.athleteId === id && c.area === 'diary')
+      if (!full && (!known || known.confirmed != null || id in waiting || asked || this.rereads(id))) history.push(id)
       if (head.deleted_at || head.schema_version > CURRENT_SCHEMA_VERSION) continue
       const open = base.conflicts.some((c) => c.athleteId === id)
       if (!own || !known || known.revision !== head.revision || open || this.rereads(id) || known.mine !== fingerprint(this.documentOf(own))) wanted.push(id)
@@ -832,7 +841,7 @@ class Run {
       }
       const plan = reconcileSeries(shaped, compared, known, previous, { full, purgedThrough, revive: options.revive, held: read.held, reread: options.reread, unsure: this.unsure, halfway: state.halfway, sent: base.sent[raw.id]?.series })
       // Dort steht eine neuere Fassung, und sie ist verglichen: ob das Gesendete ankam, ist geklärt.
-      for (const row of read.rows) if (row.revision !== known[`${row.area}/${row.id}`]?.[0]) this.settle(raw.id, `${row.area}/${row.id}`)
+      for (const row of read.rows) if (row.revision !== known[`${row.area}/${row.id}`]?.[0] && !plan.left.has(`${row.area}/${row.id}`)) this.settle(raw.id, `${row.area}/${row.id}`)
       base.series[raw.id] = { ...plan.base, ...resting }
       if (this.rule === 'strip') {
         // Räumen: jede Zeile, an der dort noch etwas Zurückgehaltenes steht — auch, wenn sich sonst nichts geändert hat.
@@ -1135,8 +1144,8 @@ class Run {
     for (const id of Object.keys(base.sent)) if (!base.documents[id] && !kept.some((a) => a.id === id)) delete base.sent[id]
     for (const d of documents) (base.sent[d.id] ??= {}).document = d.items
     for (const [id, pushes] of series) {
-      const sent = ((base.sent[id] ??= {}).series ??= {})
-      for (const p of pushes) if (!p.value || p.shared != null) sent[`${p.area}/${p.id}`] = p.value ? p.shared! : GONE
+      // Was auf eine andere Zeile wartet, ist noch nicht unterwegs (`pushSeries`).
+      for (const p of pushes) if (!p.after) this.underway(id, p)
     }
     this.readTo = input.delta.reduce((max, r) => Math.max(max, r.revision), Math.max(input.revision, base.cursor ?? 0))
     if (partial) base.cursor = null
@@ -1316,7 +1325,9 @@ class Run {
     const { base, supabase, uid } = this
     let clean = true
     const known = (base.series[athleteId] ??= {})
-    for (const batch of batches(this.rule === 'hold' ? await this.withHidden(athleteId, pushes, embedded) : pushes)) {
+    const prepared = this.rule === 'hold' ? await this.withHidden(athleteId, pushes, embedded) : pushes
+    const confirmed = new Set<string>()
+    const send = async (batch: SeriesPush[]): Promise<void> => {
       this.check()
       for (const p of batch) this.tried.add(`${athleteId}/${p.area}/${p.id}`)
       const { data, error } = await supabase.rpc('push_series', {
@@ -1342,8 +1353,13 @@ class Run {
           if (!p.value && answer.status === 'same' && answer.revision != null && answer.revision !== p.expected) {
             clean = false
             base.cursor = null
-          } else if (p.shared == null || answer.revision == null) delete known[key]
-          else known[key] = [Number(answer.revision), p.shared]
+            // Inzwischen hier zurückgeholt: Gelöscht ist es dort, und damit ist dieses Löschen erledigt.
+            if (this.stands(athleteId, p)) delete known[key]
+          } else {
+            confirmed.add(key)
+            if (p.shared == null || answer.revision == null) delete known[key]
+            else known[key] = [Number(answer.revision), p.shared]
+          }
           // Eine offene Frage hält fest, was dort steht. Das ist ab jetzt dies: Verglichen mit der Fassung von vorher, fehlte
           // darin, was eben dazukam — und mit der Antwort ginge es dort wieder weg, als hätte es jemand geleert.
           const { theirs } = p
@@ -1355,11 +1371,33 @@ class Run {
         // Liegt die fremde Zeile schon hinter dem Lesestand, käme sie nicht noch einmal.
         if (answer.status === 'gone' || (answer.revision != null && base.cursor != null && answer.revision <= base.cursor)) base.cursor = null
       })
+      for (const p of batch) {
+        const key = `${p.area}/${p.id}`
+        if (p.value && confirmed.has(key) && known[key] && pushes.every((q) => q.with !== key || confirmed.has(`${q.area}/${q.id}`))) known[key] = [known[key][0], settledDay(known[key][1])]
+      }
       // Ohne gemeinsamen Stand (`sweep` vor dem ersten Vergleich) nichts festhalten: ein halber gälte dem
       // Lauf danach als ganzer, und was hier gelöscht wurde, käme ohne Frage zurück.
       if (!this.unsure) this.save()
     }
+    for (const batch of batches(prepared.filter((p) => !p.after))) await send(batch)
+    // Eine umgelegte Zeile geht erst, wenn die bleibende bestätigt ist.
+    const waiting = pushes.filter((p) => p.after)
+    if (waiting.length === 0) return clean
+    const ready = prepared.filter((p) => p.after && confirmed.has(p.after))
+    if (ready.length < waiting.length) clean = false
+    if (ready.length === 0) return clean
+    if (!this.unsure) {
+      for (const p of ready) this.underway(athleteId, p)
+      this.save()
+    }
+    for (const batch of batches(ready)) await send(batch)
     return clean
+  }
+
+  /** Steht der Eintrag hier (wieder)? */
+  private stands(athleteId: string, p: SeriesPush): boolean {
+    const athlete = this.target.read().athletes.find((a) => a.id === athleteId)
+    return athlete !== undefined && entriesOf(athlete, p.area).has(p.id)
   }
 
   /**
@@ -1574,7 +1612,8 @@ function batches(pushes: SeriesPush[]): SeriesPush[][] {
   let chars = 0
   for (const p of pushes) {
     const size = p.value ? canonicalJson(p.value).length : 100
-    if (out.length === 0 || out[out.length - 1].length >= PUSH_ROWS || chars + size > PUSH_CHARS) {
+    // Was mit einer Zeile gehen muss, folgt ihr unmittelbar und bleibt in ihrer Anfrage.
+    if (out.length === 0 || (!p.with && (out[out.length - 1].length >= PUSH_ROWS || chars + size > PUSH_CHARS))) {
       out.push([])
       chars = 0
     }
@@ -1685,7 +1724,8 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
     const series = (base.series[c.athleteId] ??= {})
     const known = series[key]
     // Steht unter dieser Kennung dort nichts, kam die Fassung unter einer anderen (`syncSeries.ts`): geschrieben wird diese erst noch.
-    if (!c.theirs) series[key] = [known?.[0] ?? c.revision ?? 0, GONE]
+    if (c.rows) answerDay(series, c)
+    else if (!c.theirs) series[key] = [known?.[0] ?? c.revision ?? 0, GONE]
     else if (known && known[1] !== GONE) series[key] = [known[0], standing(c.area, known[1], c.theirs)!]
   } else {
     const document = base.documents[c.athleteId]

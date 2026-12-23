@@ -52,10 +52,12 @@ interface Ereignis {
   geraet: number
   kannte: number[]
 }
-export interface Welt { zeilen: Zeile[]; rev: number; geraete: [Geraet, Geraet]; buch: Ereignis[]; naechster: number }
+export interface Welt { zeilen: Zeile[]; rev: number; geraete: [Geraet, Geraet]; buch: Ereignis[]; naechster: number; taten: number[] }
 
 const leer = (): Geraet => ({ diary: [], marks: [], base: {}, conflicts: [], sent: {}, cursor: null, halfway: false, lauf: null, fertig: true, geloescht: null, angelegt: 0, sah: [], las: {} })
-export const neueWelt = (): Welt => ({ zeilen: [], rev: 0, geraete: [leer(), leer()], buch: [], naechster: 60 })
+export const neueWelt = (): Welt => ({ zeilen: [], rev: 0, geraete: [leer(), leer()], buch: [], naechster: 60, taten: [] })
+/** Wer etwas eingetragen, geändert, geleert oder gelöscht hat, auch einen leeren Tag. */
+const beteiligt = (w: Welt) => [...new Set([...w.taten, ...w.buch.map((e) => e.geraet)])].sort()
 export const kopie = (w: Welt): Welt => JSON.parse(JSON.stringify(w)) as Welt
 
 const wertVon = (e: Entry | null | undefined, f: Feld): number | null => (e?.[f] as number | null | undefined) ?? null
@@ -73,6 +75,7 @@ function handgriff(w: Welt, i: number, tue: (g: Geraet) => void) {
   const vorher = FELDER.map((f) => zeigt(g, f))
   tue(g)
   const kannte = [...g.sah].sort((a, b) => a - b)
+  if (!w.taten.includes(i)) w.taten.push(i)
   FELDER.forEach((feld, n) => {
     if (zeigt(g, feld) !== vorher[n]) w.buch.push({ feld, wert: zeigt(g, feld), geraet: i, kannte })
   })
@@ -319,7 +322,7 @@ export function gestalt(w: Welt): string {
   w.buch.forEach((_, n) => lebt[n] && nr.set(n, nr.size))
   const nrn = (o: number[]) => o.flatMap((k) => nr.get(k) ?? []).sort((a, b) => a - b).join('.')
   teile.push(w.buch.flatMap((x, n) => (lebt[n] ? [`${x.feld[0]}${v(x.wert)}${x.geraet}:${nrn(x.kannte)}`] : [])).join(' '))
-  teile.push(w.geraete.map((g) => `${nrn(g.sah)};${eintraege(g.las).map(([k, o]) => k + nrn(o)).join()}`).join('/'), nachId(w.zeilen).map((z) => nrn(z.kannte)).join('/'), [...new Set(w.buch.map((x) => x.geraet))].sort().join(''))
+  teile.push(w.geraete.map((g) => `${nrn(g.sah)};${eintraege(g.las).map(([k, o]) => k + nrn(o)).join()}`).join('/'), nachId(w.zeilen).map((z) => nrn(z.kannte)).join('/'), beteiligt(w).join(''))
   return teile.join('\n')
 }
 
@@ -382,7 +385,7 @@ function geprueft(w: Welt, zeig?: Zeig): string | null {
   const fragt = w.geraete.some((g) => g.conflicts.length > 0)
   const weg = verloren(w, strittig)
   if (weg) return weg
-  if (fragt) return new Set(w.buch.map((e) => e.geraet)).size < 2 ? 'fragt, obwohl nur ein Gerät etwas geändert hat' : null
+  if (fragt) return beteiligt(w).length < 2 ? 'fragt, obwohl nur ein Gerät etwas geändert hat' : null
   if (w.geraete.some((g) => !g.fertig)) return 'wird nie fertig, obwohl nichts offen ist'
   const zeilen = lebende(w)
   if (zeilen.length > 1) return `zwei Zeilen bleiben stehen: ${zeilen.map((z) => z.id).join()}`

@@ -164,6 +164,8 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
         const [first, ...doubles] = entries.sort((p, q) => (p.id < q.id ? -1 : 1))
         // Neu hier oder dort, und zu diesem Tag kann eine Zeile gehören, die diesmal nicht dabei ist.
         const strange = deletedUnread && (rows.some((r) => r.value && base[`diary/${r.id}`] === undefined) || entries.some((e) => base[`diary/${e.id}`] === undefined && !read.has(e.id)))
+          // Hier zurückgeholt, und wie der Tag dort gelöscht wurde, ist nicht mehr bekannt.
+          || entries.some((e) => base[`diary/${e.id}`] === undefined && !read.has(e.id) && marks.get(`diary/${e.id}`)?.gone === false)
         const special = rows.some((r) => {
           const known = base[`diary/${r.id}`]?.[1]
           // Eine offene Frage, oder hier gelöscht und dort geändert: Was dieses Gerät je Feld kannte, geht nur hier nicht verloren.

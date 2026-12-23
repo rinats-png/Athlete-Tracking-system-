@@ -180,6 +180,12 @@ test.describe('Zeitreihen', () => {
   const row = (e: { id: string }, revision: number, area: ReadRow['area'] = 'diary'): ReadRow => ({ area, id: e.id, revision, value: e as unknown as Entry })
   const run = (own: StoredAthlete, rows: ReadRow[], base: SeriesBase = {}, full = false) => reconcileSeries(own, rows, base, [], { full, purgedThrough: 0 })
 
+  /** Ein Tag unter zwei Kennungen braucht alle seine Zeilen: War das Lesen nicht vollständig, bleibt alles, wie es ist, und es wird neu gelesen. */
+  const ganz = (own: StoredAthlete, rows: ReadRow[], base: SeriesBase) => {
+    const plan = run(own, rows, base)
+    expect({ incomplete: plan.incomplete, pushes: plan.pushes, conflicts: plan.conflicts, diary: plan.local.diary, base: plan.base }).toEqual({ incomplete: true, pushes: [], conflicts: [], diary: own.diary, base })
+  }
+
   test('Neues geht hoch, Unverändertes nicht, Gelöschtes als Löschung', () => {
     const first = run(one({ diary: [diary('d1', '2026-12-01', { weightKg: 80 })] }), [], {}, true)
     expect(first.pushes).toMatchObject([{ id: 'd1', expected: null }])
@@ -192,11 +198,12 @@ test.describe('Zeitreihen', () => {
     const mine = diary('x2', '2026-12-01', { weightKg: 80, note: 'gemeinsam' })
     const base = { 'diary/x2': [7, run(one({ diary: [mine] }), [], {}, true).pushes[0].shared!] } as SeriesBase
     const merged: ReadRow[] = [row(diary('x1', '2026-12-01', { weightKg: 81, note: 'gemeinsam' }), 9), { area: 'diary', id: 'x2', revision: 10, value: null }]
-    const plan = run(one({ diary: [mine] }), merged, base)
+    ganz(one({ diary: [mine] }), merged, base)
+    const plan = run(one({ diary: [mine] }), merged, base, true)
     expect(plan.conflicts).toEqual([])
     expect(plan.local.diary.map((e) => [e.id, e.weightKg, e.note])).toEqual([['x1', 81, 'gemeinsam']])
     // Hat dieses Gerät seither selbst geändert, entscheidet weiter ein Mensch.
-    expect(run(one({ diary: [{ ...mine, weightKg: 82 }] }), merged, base).conflicts).toMatchObject([{ id: 'x1', fields: ['weightKg'] }])
+    expect(run(one({ diary: [{ ...mine, weightKg: 82 }] }), merged, base, true).conflicts).toMatchObject([{ id: 'x1', fields: ['weightKg'] }])
     // Ist der Grabstein der alten Kennung schon abgeräumt, gilt dasselbe.
     expect(reconcileSeries(one({ diary: [mine] }), merged.slice(0, 1), base, [], { full: true, purgedThrough: 8 }).conflicts).toEqual([])
   })
@@ -204,7 +211,9 @@ test.describe('Zeitreihen', () => {
   test('derselbe Tag unter zwei Kennungen, beide stehen noch da: was nur hier steht, gilt nicht als dort gelöscht', () => {
     const mine = diary('x2', '2026-12-01', { weightKg: 80 })
     const base = { 'diary/x2': [7, run(one({ diary: [mine] }), [], {}, true).pushes[0].shared!] } as SeriesBase
-    const plan = run(one({ diary: [mine] }), [row(diary('x1', '2026-12-01', { steps: 9000 }), 9)], base)
+    const other = row(diary('x1', '2026-12-01', { steps: 9000 }), 9)
+    ganz(one({ diary: [mine] }), [other], base)
+    const plan = run(one({ diary: [mine] }), [other, row(mine, 7)], base, true)
     expect(plan.conflicts).toEqual([])
     expect(plan.local.diary.map((e) => [e.id, e.weightKg, e.steps])).toEqual([['x1', 80, 9000]])
   })

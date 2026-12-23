@@ -113,7 +113,8 @@ export function reconcileDay(input: {
     // Danach hier neu eingetragen oder zurückgeholt ist kein Rest des Gelöschten: Das geht hinauf.
     const removed = known(mine.id) || (base.get(mine.id) === undefined && !input.revived && dead.some((r) => r.id === mine.id))
     const at = dead.find((r) => r.id === mine.id)?.revision ?? null
-    if (!removed) return { ...plan, pushes: [{ area: 'diary', id: mine.id, value: mine.value, expected: at, shared: Object.fromEntries(here) }] }
+    // Festgehalten ist, welche Löschung hier überschrieben wird: Steht danach eine spätere dort, galt sie dem Gesendeten.
+    if (!removed) return { ...plan, base: at === null ? {} : { [key(mine.id)]: [at, GONE] }, pushes: [{ area: 'diary', id: mine.id, value: mine.value, expected: at, shared: Object.fromEntries(here) }] }
     const agreed = [...fields].every((f) => {
       const marks = dead.flatMap((r) => had(r.id, f) ?? []).filter((w) => !w.outdated)
       const said = new Set(marks.map((w) => (w.open ? OPEN : w.hash)))
@@ -129,7 +130,7 @@ export function reconcileDay(input: {
   const keep = alive[0]
   const deletedHere = !mine && (rows.some((r) => known(r.id)) || alive.some((r) => doubt.has(r.id)))
   /** Der Eintrag selbst stand schon in Frage («dort gelöscht»), und inzwischen lebt der Tag unter anderer Kennung. */
-  const wasGone = dead.some((r) => base.get(r.id) === OPEN)
+  const wasGone = (f: string, m: string) => dead.some((r) => base.get(r.id) === OPEN || had(r.id, f)?.replaced.includes(m))
   const outside = (f: string) => {
     /** Was dieses Gerät von diesem Feld kennt: gültig oder hier ersetzt, überholt, offen. */
     const plain = new Set<string>()
@@ -201,7 +202,7 @@ export function reconcileDay(input: {
         }
       }
     }
-    if (wasGone && m && value === m && open.size === 0 && !live.has(m)) open.set(keep.id, '')
+    if (m && value === m && open.size === 0 && !live.has(m) && wasGone(f, m)) open.set(keep.id, '')
     return { value, open, own: own && value === m, changed: own }
   }
 
@@ -402,7 +403,7 @@ export function learnedDay(theirs: Entry | null, base: Shared | undefined, sent:
     const now = there?.has(f) ? hashOf(there.get(f)) : ''
     // Dort gelöscht: Ob der Löschende das Gesendete vor sich hatte oder das davor, weiss niemand.
     if (!there) {
-      if (base === undefined) continue
+      if (!later) continue
       out[f] = withReplaced('', [said(old[f]), said(s)])
     } else if (now === said(s)) {
       if (s === undefined) delete out[f]

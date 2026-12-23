@@ -605,12 +605,12 @@ for (const vorher of ['beide neu', 'dort ersetzt, hier geändert'] as const) {
         await b.sync()
         b.edit('athlete-1', () => ({ diary: [dayOf('d2', 87)] }))
         await b.sync()
-        // Die Kennung hier ist die kleinere und bleibt.
+        // Es bleibt die Kennung, die im Konto lebt, auch wenn die hiesige kleiner ist: Die ist dort noch nie angekommen oder schon gelöscht.
         a.edit('athlete-1', () => ({ diary: [dayOf('d1', 82)] }))
         a.plan = (_n, _method, url) => (url.includes('push_series') ? 'offline' : undefined)
         await a.sync()
         a.plan = null
-        expect(a.conflicts).toMatchObject([{ area: 'diary', id: 'd1', fields: ['weightKg'] }])
+        expect(a.conflicts).toMatchObject([{ area: 'diary', id: 'd2', fields: ['weightKg'] }])
         if (erst === 'abgeglichen, dann geantwortet') {
           await a.sync()
           expect(a.conflicts).toHaveLength(1)
@@ -620,8 +620,8 @@ for (const vorher of ['beide neu', 'dort ersetzt, hier geändert'] as const) {
         expect(await a.decide(a.conflicts[0], choice)).toBe(true)
         for (const d of [a, b, a]) expect(await d.sync()).toMatchObject({ ok: true, conflicts: [] })
         const kg = choice === 'mine' ? 82 : 87
-        for (const d of [a, b]) expect(d.athlete('athlete-1')!.diary.map((e) => [e.id, e.weightKg])).toEqual([['d1', kg]])
-        expect(server.series.filter((r) => r.kind === 'diary' && !r.deleted_at).map((r) => [r.entry_id, (r.payload as { weightKg: number }).weightKg])).toEqual([['d1', kg]])
+        for (const d of [a, b]) expect(d.athlete('athlete-1')!.diary.map((e) => [e.id, e.weightKg])).toEqual([['d2', kg]])
+        expect(server.series.filter((r) => r.kind === 'diary' && !r.deleted_at).map((r) => [r.entry_id, (r.payload as { weightKg: number }).weightKg])).toEqual([['d2', kg]])
       })
     }
   }

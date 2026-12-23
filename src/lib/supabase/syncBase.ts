@@ -45,6 +45,8 @@ export interface SyncBase {
    * Vergleich damit, was davon angekommen ist (`learned` in `syncMerge.ts`).
    */
   sent: Record<string, Sent>
+  /** Seit die Tagesregel gilt (`syncDay.ts`). Fehlt es, liest der nächste Lauf einmal alles: Alte Doppeltage fielen sonst nie auf. */
+  days?: true
 }
 /** Dokument («Bereich/Kennung») und Zeilen eines Athleten. */
 export interface Sent {
@@ -52,7 +54,7 @@ export interface Sent {
   series?: Record<string, Shared>
 }
 
-export const emptyBase = (pool: string): SyncBase => ({ pool, schema: CURRENT_SCHEMA_VERSION, cursor: null, documents: {}, series: {}, conflicts: [], sent: {} })
+export const emptyBase = (pool: string): SyncBase => ({ pool, schema: CURRENT_SCHEMA_VERSION, cursor: null, documents: {}, series: {}, conflicts: [], sent: {}, days: true })
 
 export function readSyncBase(): SyncBase | null {
   try {
@@ -63,12 +65,13 @@ export function readSyncBase(): SyncBase | null {
     return {
       pool: v.pool,
       schema: typeof v.schema === 'number' ? v.schema : 0,
-      cursor: typeof v.cursor === 'number' ? v.cursor : null,
+      cursor: typeof v.cursor === 'number' && v.days === true ? v.cursor : null,
       // Ältere Stände sagen es nicht: dann gilt, wie dieses Gerät zuletzt abgeglichen hat.
       documents: Object.fromEntries(Object.entries(v.documents).map(([id, d]) => [id, { ...d, sensitive: d.sensitive ?? readSensitiveMode() === 'with' }])),
       series: v.series,
       conflicts: Array.isArray(v.conflicts) ? v.conflicts : [],
       sent: v.sent && typeof v.sent === 'object' ? v.sent : {},
+      days: true,
     }
   } catch {
     return null
