@@ -100,7 +100,7 @@ export function ReadinessForm({
               onChange={(e) => setDraft((d) => ({ ...d, [key]: Number(e.target.value) }))}
               className="mt-1.5 h-11 w-full accent-[var(--accent)]"
             />
-            <p className="text-[11px] text-ink-muted">{t(`readiness.scale.${key}`)}</p>
+            <p className="text-[12px] text-ink-muted">{t(`readiness.scale.${key}`)}</p>
           </div>
         ))}
 

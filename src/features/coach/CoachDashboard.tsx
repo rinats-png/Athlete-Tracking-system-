@@ -168,8 +168,8 @@ function Row({
         >
           <PersonName name={row.name || t('coach.unnamed')} />
         </button>
-        {sport && <span className="block text-[11px] text-ink-secondary">{sport}</span>}
-        <span className="block text-[11px] text-ink-muted">
+        {sport && <span className="block text-[12px] text-ink-secondary">{sport}</span>}
+        <span className="block text-[12px] text-ink-muted">
           {t('coachDash.results', { count: row.resultCount })}
         </span>
       </th>
@@ -177,7 +177,7 @@ function Row({
         <span className="readout tabular-nums">
           {row.overall == null ? '—' : Math.round(row.overall)}
         </span>
-        <span className="block text-[11px] text-ink-muted">
+        <span className="block text-[12px] text-ink-muted">
           {t('dashboard.overallNote', { confidence: row.confidence })}
         </span>
       </td>

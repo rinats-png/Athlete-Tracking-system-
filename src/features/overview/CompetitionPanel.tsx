@@ -80,7 +80,7 @@ export function CompetitionPanel({
           <CheckpointRow key={checkpoint.kind} checkpoint={checkpoint} isNext={plan.next?.kind === checkpoint.kind} />
         ))}
       </ol>
-      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('competition.houseRule')}</p>
+      <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted">{t('competition.houseRule')}</p>
 
       <div className="border-t border-line px-4 py-3">
         <span className="label-tag">{t('competition.projection')}</span>

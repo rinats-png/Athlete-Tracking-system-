@@ -131,7 +131,7 @@ export function WeeklyReportScreen() {
           ))}
           {note.trim() && <li data-testid="report-note-text">{note.trim()}</li>}
         </ul>
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t(`weeklyReport.scope.${recipient}`)}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t(`weeklyReport.scope.${recipient}`)}</p>
       </Panel>
 
       <div className="mt-4 space-y-3 print:hidden">
@@ -151,7 +151,7 @@ export function WeeklyReportScreen() {
             {t('weeklyReport.print')}
           </Button>
         </div>
-        {!checked && <p className="text-[11px] text-ink-muted">{t('weeklyReport.needsCheck')}</p>}
+        {!checked && <p className="text-[12px] text-ink-muted">{t('weeklyReport.needsCheck')}</p>}
       </div>
     </div>
   )

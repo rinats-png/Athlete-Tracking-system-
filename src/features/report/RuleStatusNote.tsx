@@ -12,7 +12,7 @@ export function RuleStatusNote({ result, context }: { result: StoredResult; cont
   const status = reclassification(result, context)
   if (!status) return null
   return (
-    <span className="block text-[11px] text-ink-muted" data-testid={`rule-status-${result.testSlug}`}>
+    <span className="block text-[12px] print:text-[11px] text-ink-muted" data-testid={`rule-status-${result.testSlug}`}>
       {t(status === 'withdrawn' ? 'rating.ruleWithdrawn' : 'rating.ruleRecalculated')}
     </span>
   )

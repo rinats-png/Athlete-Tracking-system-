@@ -93,7 +93,7 @@ export function AthleteSwitcher() {
                     )}
                   />
                   <span className="min-w-0 flex-1 py-1.5 [overflow-wrap:anywhere]"><PersonName name={label(athlete)} /></span>
-                  <span className="shrink-0 text-[11px] text-ink-muted tabular-nums">
+                  <span className="shrink-0 text-[12px] text-ink-muted tabular-nums">
                     {athlete.results.length}
                   </span>
                 </button>

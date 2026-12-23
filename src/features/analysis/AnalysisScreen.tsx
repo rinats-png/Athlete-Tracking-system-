@@ -195,21 +195,21 @@ export function AnalysisDeepDive() {
                     <tr key={row.testSlug} className="border-b border-line last:border-b-0">
                       <th scope="row" className="px-4 py-2.5 text-left font-normal">
                         {pick(test?.name, locale) ?? row.testSlug}
-                        <span className="block text-[11px] text-ink-muted">
+                        <span className="block text-[12px] text-ink-muted">
                           {t('analysis.overDays', { count: row.daysBetween })}
                         </span>
                         <DirectionNote slug={row.testSlug} />
                       </th>
                       <td className="readout px-4 py-2.5 tabular-nums text-ink-secondary">
                         {formatResultValue(row.baseline, locale, data.profile.unitSystem)}
-                        <span className="block text-[11px] text-ink-muted">
+                        <span className="block text-[12px] text-ink-muted">
                           {formatDate(row.baseline.performedAt, locale)}
                         </span>
                         <OutdatedMark result={row.baseline} />
                       </td>
                       <td className="readout px-4 py-2.5 tabular-nums">
                         {formatResultValue(row.current, locale, data.profile.unitSystem)}
-                        <span className="block text-[11px] text-ink-muted">
+                        <span className="block text-[12px] text-ink-muted">
                           {formatDate(row.current.performedAt, locale)}
                         </span>
                         <OutdatedMark result={row.current} />
@@ -220,7 +220,7 @@ export function AnalysisDeepDive() {
                             wenn die Veränderung über dem Messfehler liegt;
                             ohne bekannten Messfehler «keine Aussage» (Regel 7). */}
                         <JudgedChange slug={row.testSlug} judged={row.judged} testId={`analysis-noise-${row.testSlug}`} />
-                        {row.device && <span className="mt-0.5 block text-[11px] text-ink-muted" data-testid={`analysis-device-${row.testSlug}`}>{t('analysis.deviceOnly', { device: row.device })}</span>}
+                        {row.device && <span className="mt-0.5 block text-[12px] text-ink-muted" data-testid={`analysis-device-${row.testSlug}`}>{t('analysis.deviceOnly', { device: row.device })}</span>}
                       </td>
                       <td className="px-4 py-2.5">
                         <TrendBadge trend={trend} />
@@ -363,7 +363,7 @@ function JudgedChange({ slug, judged, testId }: { slug: string; judged: JudgedCo
         <Icon size={13} strokeWidth={2.4} aria-hidden />
         {formatChange(slug, judged, locale)}
       </span>
-      <span className="mt-0.5 block text-[11px] text-ink-muted" data-testid={testId}>
+      <span className="mt-0.5 block text-[12px] text-ink-muted" data-testid={testId}>
         {verdict === 'unknown_error' ? t('analysis.noVerdict') : t(verdict === 'within_noise' ? 'analysis.withinNoise' : 'analysis.beyondNoise', { limit: formatLimit(slug, judged, locale) })}
       </span>
     </>

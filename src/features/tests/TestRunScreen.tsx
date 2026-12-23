@@ -537,7 +537,7 @@ function TestRun() {
                 className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
               />
               {dayIssues.length > 0 && (
-                <span id="messdatum-fehler" role="alert" className="mt-1 block text-[11px] text-critical">
+                <span id="messdatum-fehler" role="alert" className="mt-1 block text-[12px] text-critical">
                   {dayIssues.map((issue) => t(issue.messageKey, issue.values)).join(' · ')}
                 </span>
               )}
@@ -642,7 +642,7 @@ function TestRun() {
                           {formulaFor(key)?.source === 'provisional' ? (
                             <span
                               title={t('tests.provisionalHint')}
-                              className="ml-1.5 align-middle text-[10px] tracking-wide text-ink-muted"
+                              className="ml-1.5 align-middle text-[12px] tracking-wide text-ink-muted"
                             >
                               {t('tests.provisional')}
                             </span>
@@ -729,7 +729,7 @@ function TestRun() {
               {saved && !storageBlocked ? t('tests.saved') : t('tests.save')}
             </Button>
             {saved && storageBlocked && (
-              <p role="alert" data-testid="entry-unsaved" className="border-l-2 border-critical bg-critical/10 px-3 py-2 text-[13px] text-ink-secondary">
+              <p role="alert" data-testid="entry-unsaved" className="rounded-[12px] bg-critical/10 px-3 py-2 text-[13px] text-ink-secondary">
                 {t('storage.blocked')}
               </p>
             )}

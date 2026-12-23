@@ -319,7 +319,7 @@ export function HrvMeasureScreen() {
               </div>
             </div>
           )}
-          <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('hrv.method')}</p>
+          <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted">{t('hrv.method')}</p>
         </Panel>
       )}
 
@@ -332,16 +332,16 @@ export function HrvMeasureScreen() {
                 <span className="block">
                   {s.id === 'watch' ? t('hrv.straps.watch') : s.name}
                 </span>
-                <span className="block text-[11px] text-ink-muted">{t(`hrv.strapNote.${s.note}`)}</span>
+                <span className="block text-[12px] text-ink-muted">{t(`hrv.strapNote.${s.note}`)}</span>
               </span>
-              <span className={cn('rounded-pill border px-2 py-0.5 text-[11px]', s.rr ? 'border-accent/60' : 'border-line text-ink-muted')}>
+              <span className={cn('rounded-pill border px-2 py-0.5 text-[12px]', s.rr ? 'border-accent/60' : 'border-line text-ink-muted')}>
                 {s.rr ? t('hrv.straps.hrv') : t('hrv.straps.hrOnly')}
               </span>
             </li>
           ))}
         </ul>
-        <p className="border-t border-line px-[18px] py-2 text-[11px] leading-relaxed text-ink-muted">{t('hrv.straps.unchecked')}</p>
-        <p className="border-t border-line px-[18px] py-2 text-[11px] leading-relaxed text-ink-muted">{t('hrv.straps.browsers')}</p>
+        <p className="border-t border-line px-[18px] py-2 text-[12px] leading-relaxed text-ink-muted">{t('hrv.straps.unchecked')}</p>
+        <p className="border-t border-line px-[18px] py-2 text-[12px] leading-relaxed text-ink-muted">{t('hrv.straps.browsers')}</p>
       </Fold>
 
       <p className="mb-6 max-w-[62ch] text-[12px] leading-relaxed text-ink-muted">{t('hrv.noAdvice')}</p>

@@ -56,17 +56,17 @@ export function PerformanceJourney({
               />
               <span
                 className={cn(
-                  'mt-2 block text-[11px] leading-snug tracking-[0.06em]',
+                  'mt-2 block text-[12px] leading-snug tracking-[0.06em]',
                   now ? 'font-semibold text-ink' : 'text-ink-muted',
                 )}
               >
                 {t(`journey.kind.${node.kind}`)}
               </span>
-              <span className="mt-0.5 block text-[11px] text-ink-muted">
+              <span className="mt-0.5 block text-[12px] text-ink-muted">
                 {formatDate(node.on, locale)}
               </span>
               {test && (
-                <span className="readout mt-0.5 block text-[11px] text-accent-text">
+                <span className="readout mt-0.5 block text-[12px] text-accent-text">
                   {pick(test.shortName, locale)}
                   {node.value != null && ` · ${Object.values(formatMeasurement(node.value, test.primaryUnit, locale)).filter(Boolean).join('\u00a0')}`}
                 </span>

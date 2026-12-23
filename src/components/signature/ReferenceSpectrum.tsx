@@ -138,7 +138,7 @@ export function ReferenceSpectrum({
             <span
               className={cn(
                 'readout mt-1 block',
-                mark.own ? 'text-[11px] font-semibold text-accent-text' : 'text-[10px] text-ink-secondary',
+                mark.own ? 'text-[12px] font-semibold text-accent-text' : 'text-[12px] text-ink-secondary',
               )}
             >
               {formatNumber(mark.value, locale, digits)}

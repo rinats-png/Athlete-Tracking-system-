@@ -96,7 +96,7 @@ export function CalendarScreen() {
             ))}
           </div>
         ))}
-        <p className="flex gap-4 px-4 py-2 text-[11px] text-ink-muted">
+        <p className="flex gap-4 px-4 py-2 text-[12px] text-ink-muted">
           <span><span className="mr-1 inline-block size-1.5 rounded-full bg-[var(--series-1)]" aria-hidden />{t('calendar.legendResult')}</span>
           <span><span className="mr-1 inline-block size-1.5 rounded-full bg-warning" aria-hidden />{t('calendar.legendDue')}</span>
         </p>
@@ -121,7 +121,7 @@ export function CalendarScreen() {
                 <li key={slug}>
                   <Link to={`/tests/${slug}`} className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-accent-quiet">
                     <span className="text-[14px]">{pick(getTest(slug)?.name, locale) ?? slug}</span>
-                    <span className="label-tag text-warning">{t('calendar.due')}</span>
+                    <span className="label-tag !text-warning">{t('calendar.due')}</span>
                   </Link>
                 </li>
               ))}

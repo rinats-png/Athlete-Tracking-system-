@@ -108,7 +108,7 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
                   <th key={column.axisId} scope="col" className="px-2 py-2 text-center font-medium">
                     <span className="block">{axisLabel(column.axisId, t, locale)}</span>
                     {column.requirement != null && (
-                      <span className="readout block text-[11px] tabular-nums text-ink-muted">
+                      <span className="readout block text-[12px] tabular-nums text-ink-muted">
                         {t('lever.requirement')} {formatNumber(column.requirement, locale, 1)}
                       </span>
                     )}
@@ -127,7 +127,7 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
                     return (
                       <td key={column.axisId} className="px-2 py-1.5 text-center">
                         {c?.score == null ? (
-                          <span className="text-[11px] text-ink-muted">{c?.measured ? t('coachDash.heatmap.noReference') : '—'}</span>
+                          <span className="text-[12px] text-ink-muted">{c?.measured ? t('coachDash.heatmap.noReference') : '—'}</span>
                         ) : (
                           <span
                             className={cn(

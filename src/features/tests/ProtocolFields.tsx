@@ -63,7 +63,7 @@ export function ProtocolFields({
         </label>
       )}
       {!ask && note && (
-        <p className="border-l-2 border-line px-3 text-[12px] leading-snug text-ink-secondary">
+        <p className="rounded-[12px] bg-surface-sunken px-3 py-2 text-[12px] leading-snug text-ink-secondary">
           {pick(note, locale)}
         </p>
       )}
@@ -102,7 +102,7 @@ export function ProtocolFields({
           onChange={(e) => onChange({ abortReason: e.target.value })}
           className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
         />
-        <span className="mt-1 block text-[11px] text-ink-muted" data-testid="abort-no-health">
+        <span className="mt-1 block text-[12px] text-ink-muted" data-testid="abort-no-health">
           {t('prep.abortNoHealth')}
         </span>
       </label>

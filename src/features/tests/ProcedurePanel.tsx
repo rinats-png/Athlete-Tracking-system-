@@ -150,7 +150,7 @@ function ProcedureBody({ test }: { test: TestDefinition }) {
   return (
     <>
       <ProcedureContent procedure={procedure} image={{ id: test.slug, name: pick(test.name, locale) }} />
-      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted" data-testid="procedure-house-rule">
+      <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted" data-testid="procedure-house-rule">
         {t('procedure.houseRule')}
       </p>
     </>
@@ -195,7 +195,7 @@ export function ProcedureContent({ procedure, image }: { procedure: TestProcedur
         )}
       </dl>
       {procedure.origin && (
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">
           {t('procedure.origin', { origin: procedure.origin })}
         </p>
       )}
@@ -228,7 +228,7 @@ function Block({
             </li>
           ))}
         </ul>
-        {note && <p className="mt-2 text-[11px] text-ink-muted">{note}</p>}
+        {note && <p className="mt-2 text-[12px] text-ink-muted">{note}</p>}
       </dd>
     </div>
   )

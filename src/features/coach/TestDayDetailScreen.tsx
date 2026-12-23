@@ -458,10 +458,10 @@ export function TestDayDetailScreen() {
                   <th key={i} className="label-tag px-3 py-2 font-semibold">
                     {t('testDay.group', { n: i + 1 })}
                     {group.length > NAMES_OPEN && !showNames && (
-                      <span className="no-print mt-0.5 block text-[11px] font-normal text-ink-muted">{t('coach.filter.people', { count: group.length })}</span>
+                      <span className="no-print mt-0.5 block text-[12px] font-normal text-ink-muted">{t('coach.filter.people', { count: group.length })}</span>
                     )}
                     {/* Im Druck stehen die Namen immer: das Blatt sagt, wer wo anfängt. */}
-                    <span className={`mt-0.5 text-[11px] font-normal text-ink-muted ${group.length > NAMES_OPEN && !showNames ? 'hidden print:block' : 'block'}`}>
+                    <span className={`mt-0.5 text-[12px] font-normal text-ink-muted ${group.length > NAMES_OPEN && !showNames ? 'hidden print:block' : 'block'}`}>
                       {group.length > 0 ? <PersonNames names={group.map(nameOf)} /> : '—'}
                     </span>
                   </th>
@@ -475,7 +475,7 @@ export function TestDayDetailScreen() {
                   <tr key={round} className="border-b border-line/60">
                     <td className="px-3 py-2">
                       <span className="readout">{round}</span>
-                      <span className="ml-2 text-[11px] text-ink-muted" data-testid={`round-window-${round}`}>
+                      <span className="ml-2 text-[12px] text-ink-muted" data-testid={`round-window-${round}`}>
                         {(() => {
                           const w = roundWindow(day, round)
                           return w ? t('testDay.window', { start: w.start, end: w.end }) : t('testDay.fromMinute', { minutes: roundIndex * (day.stationMinutes + (day.breakMinutes ?? 0)) })
@@ -664,7 +664,7 @@ function StationSheet({
 
   return (
     <section className="break-after-page px-2 py-4" data-testid="station-sheet">
-      <p className="readout text-[11px] font-medium">
+      <p className="readout text-[12px] font-medium">
         {day.title || t('testDay.title')} · {day.plannedOn}
       </p>
       <h2 className="font-display mt-1 text-[22px] font-semibold">
@@ -672,7 +672,7 @@ function StationSheet({
       </h2>
       <p className="mt-1 text-[12px]">{pick(test.equipment, locale)}</p>
 
-      <dl className="mt-3 border-t border-line pt-2 text-[11px] leading-relaxed">
+      <dl className="mt-3 border-t border-line pt-2 text-[12px] leading-relaxed">
         {procedure.attempts && (
           <>
             <dt className="font-semibold">{t('procedure.attempts')}</dt>
@@ -686,7 +686,7 @@ function StationSheet({
         {needsEffortConfirmation(test) && <dd className="mt-1 font-semibold">{t('prep.groupWarning')}</dd>}
         {heatSensitive(test) && <dd className="font-semibold">{t('prep.heat')}</dd>}
       </dl>
-      <p className="mt-1 text-[10px]">{t('procedure.houseRule')}</p>
+      <p className="mt-1 text-[12px]">{t('procedure.houseRule')}</p>
 
       <table className="mt-4 w-full border-collapse text-[12px]">
         <thead>

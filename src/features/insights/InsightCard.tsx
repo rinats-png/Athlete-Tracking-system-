@@ -41,17 +41,20 @@ export function InsightCard({
   if (insight.ruleId === 'decision_review_due' && typeof insight.values.reviewOn === 'string' && insight.values.reviewOn) {
     values.reviewOn = formatDate(`${insight.values.reviewOn}T12:00:00Z`, locale)
   }
-  const tone =
-    insight.severity === 'review' ? 'border-l-warning' : insight.severity === 'warning' ? 'border-l-critical' : 'border-l-transparent'
+  // Die Dringlichkeit steht als Wort da; Farbe und Punkt verstärken sie nur.
+  const tone = insight.severity === 'review' ? '!text-warning' : insight.severity === 'warning' ? '!text-critical' : ''
 
   return (
-    <li className={cn('border-l-2 px-4 py-3', tone)} data-testid="insight" data-rule={insight.ruleId}>
+    <li className="px-4 py-3" data-testid="insight" data-rule={insight.ruleId}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="text-[14px] font-medium">
           {t(`hints.rule.${insight.ruleId}.title`, { ...values, subject })}
           {insight.state === 'new' && <span className="ml-2 align-middle text-[12px] font-medium text-accent-text">{t('hints.new')}</span>}
         </p>
-        <span className="label-tag">{t(`hints.severity.${insight.severity}`)}</span>
+        <span className={cn('label-tag inline-flex items-center gap-1.5', tone)}>
+          {tone && <i aria-hidden className="size-2 shrink-0 rounded-pill bg-current" />}
+          {t(`hints.severity.${insight.severity}`)}
+        </span>
       </div>
       <p className="mt-1 max-w-[62ch] text-[13px] leading-relaxed text-ink-secondary">{t(`hints.rule.${insight.ruleId}.body`, { ...values, subject })}</p>
       {!compact && (

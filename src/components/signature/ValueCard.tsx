@@ -46,7 +46,7 @@ export function ValueCard({
       {delta && (
         <span
           className={cn(
-            'readout mt-1 block text-[10px]',
+            'readout mt-1 block text-[12px]',
             deltaTone === 'up' && 'text-accent-text',
             // Kein Rot: sachlich in der neutralen Farbe der Palette.
             deltaTone === 'down' && 'text-ink-muted',

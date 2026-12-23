@@ -213,7 +213,7 @@ export function ResultScreen() {
                         {t([metricLabelKey(result.testSlug, key), `fields.${key}`])}
                         {outdatedMetric(result, key) && <span className="ml-1 text-[12px] text-warning">{t('result.outdatedMetric')}</span>}
                         {formulaFor(key)?.source === 'provisional' && (
-                          <span className="ml-1 text-[11px]">{t('tests.provisional')}</span>
+                          <span className="ml-1 text-[12px]">{t('tests.provisional')}</span>
                         )}
                       </dt>
                       <dd className="readout text-right">
@@ -271,7 +271,7 @@ export function ResultScreen() {
                   : `${t('rating.none')} ${t(gapKey(result.testSlug, rating.gap))}`}
                 {rating.level && primary && isModelPercentile(primary) && ` ${t('result.modelPercentile')}.`}
               </p>
-              {rating.level && rating.basis !== 'band' && <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('rating.caveat')}</p>}
+              {rating.level && rating.basis !== 'band' && <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">{t('rating.caveat')}</p>}
             </div>
           </Disclosure>
         </Panel>}
@@ -511,7 +511,7 @@ function PhotoBlock({
               <Trash2 size={14} aria-hidden />
               {t('result.photoRemove')}
             </Button>
-            <span className="text-[11px] text-ink-muted">
+            <span className="text-[12px] text-ink-muted">
               {t('result.photoAdded', { date: formatDate(photo.addedAt, locale) })}
             </span>
           </div>
@@ -532,7 +532,7 @@ function PhotoBlock({
           />
         </label>
       )}
-      <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('result.photoHint')}</p>
+      <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">{t('result.photoHint')}</p>
       {error && (
         <p role="alert" className="mt-1 text-[12px] text-critical">
           {t(`result.photoError.${error}`)}

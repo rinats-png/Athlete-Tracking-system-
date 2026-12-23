@@ -171,7 +171,7 @@ export function RemindersScreen() {
               return (
                 <li key={d.slug} className="px-4 py-3">
                   <p className="text-[14px] font-medium">{pick(getTest(d.slug)?.name, locale) ?? d.slug}</p>
-                  <p className="text-[11px] text-ink-muted">{t('reminders.dueOn', { date: formatDate(d.dueOn, locale) })}</p>
+                  <p className="text-[12px] text-ink-muted">{t('reminders.dueOn', { date: formatDate(d.dueOn, locale) })}</p>
                   <div className="mt-2 flex flex-wrap items-end gap-2">
                     <NumberField
                       label={`${t('reminders.interval')} (${own == null ? t('reminders.default') : ''})`}
@@ -188,7 +188,7 @@ export function RemindersScreen() {
                         {t('reminders.suggest', { days: suggestion })} · {t('reminders.apply')}
                       </Button>
                     ) : (
-                      <span className="pb-3 text-[11px] text-ink-muted">{t('reminders.noSuggestion')}</span>
+                      <span className="pb-3 text-[12px] text-ink-muted">{t('reminders.noSuggestion')}</span>
                     )}
                   </div>
                 </li>

@@ -104,10 +104,10 @@ function FuelNeedPanel({ day, weightKg, totals }: { day: string; weightKg: numbe
             {need.proteinG ? (
               <>
                 <Range lo={need.proteinG[0]} hi={need.proteinG[1]} value={totals.protein} unit="g" />
-                <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">{t('fueling.need.proteinRule')}</p>
+                <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">{t('fueling.need.proteinRule')}</p>
               </>
             ) : (
-              <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">{t('fueling.need.proteinMinor')}</p>
+              <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">{t('fueling.need.proteinMinor')}</p>
             )}
           </div>
         </div>
@@ -131,7 +131,7 @@ function bandText(t: (k: string, o?: Record<string, unknown>) => string, band: I
 function BandBasis({ basis }: { basis: IntraBasis }) {
   const { t } = useTranslation()
   return (
-    <span className="block text-[11px] leading-relaxed text-ink-muted" data-testid="fuel-band-basis">
+    <span className="block text-[12px] leading-relaxed text-ink-muted" data-testid="fuel-band-basis">
       {t('fueling.plan.basis')}
       {basis.kydonFloor && ` ${t('fueling.plan.kydonFloor')}`}
     </span>
@@ -322,10 +322,10 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
                   {rangeText(PROTEIN_BAND, locale, 1)} <span className="text-[13px] font-normal text-ink-secondary">g/kg</span>
                 </p>
                 {need?.proteinG && <p className="readout text-[14px] text-ink-secondary">{rangeText(need.proteinG, locale)} g</p>}
-                <p className="mt-1 text-[11px] leading-snug text-ink-muted">{t('fueling.need.proteinRule')}</p>
+                <p className="mt-1 text-[12px] leading-snug text-ink-muted">{t('fueling.need.proteinRule')}</p>
               </>
             ) : (
-              <p className="mt-1 text-[11px] leading-snug text-ink-muted">{t('fueling.need.proteinMinor')}</p>
+              <p className="mt-1 text-[12px] leading-snug text-ink-muted">{t('fueling.need.proteinMinor')}</p>
             )}
           </div>
         </div>

@@ -372,7 +372,7 @@ export function AssessmentCreateScreen() {
                     <span className="text-[14px] font-semibold">
                       {pick(battery.name, locale)}
                       {battery.slug === suggested?.slug ? (
-                        <span className="ml-2 align-middle text-[10px] font-medium tracking-wide text-accent">
+                        <span className="ml-2 align-middle text-[12px] font-medium tracking-wide text-accent">
                           {t('assessments.suggested')}
                         </span>
                       ) : null}
@@ -380,7 +380,7 @@ export function AssessmentCreateScreen() {
                     <span className="text-[12px] leading-snug text-ink-secondary">
                       {pick(battery.description, locale) ?? rationale(battery.slug.replace(/^discipline:/, ''))}
                     </span>
-                    <span className="mt-1 flex items-center gap-1 text-[11px] text-ink-muted">
+                    <span className="mt-1 flex items-center gap-1 text-[12px] text-ink-muted">
                       <Clock size={12} aria-hidden />
                       {t('assessments.minutes', { count: battery.durationMinutes })} ·{' '}
                       {t('assessments.testCount', { count: battery.testSlugs.length })} ·{' '}
@@ -462,7 +462,7 @@ export function AssessmentCreateScreen() {
                   onChange={(e) => setPerformedOn(e.target.value)}
                   className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
                 />
-                {!isDay(performedOn) && <span role="alert" className="mt-1 block text-[11px] text-critical">{t('validation.date')}</span>}
+                {!isDay(performedOn) && <span role="alert" className="mt-1 block text-[12px] text-critical">{t('validation.date')}</span>}
               </label>
               <label className="block">
                 <span className="label-tag">{t('assessments.titleField')}</span>

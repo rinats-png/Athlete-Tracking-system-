@@ -20,7 +20,7 @@ export function WithoutValueList({ results, profile, className }: { results: Sto
           <Link to={`/ergebnis/${r.id}`} className="block min-h-11 text-[13px]">
             {pick(getTest(r.testSlug)?.name, locale) ?? r.testSlug} · {formatDate(r.performedAt, locale)} · —
           </Link>
-          <p className="text-[11px] text-warning">{assessQuality(r, profile).reasons.map((k) => t(k)).join(' ')}</p>
+          <p className="text-[12px] text-warning">{assessQuality(r, profile).reasons.map((k) => t(k)).join(' ')}</p>
         </li>
       ))}
     </ul>

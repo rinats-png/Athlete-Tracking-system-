@@ -333,7 +333,7 @@ export function RadarProfile({
             })}
           </svg>
 
-          <p className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1 px-4 text-[11px] text-ink-muted">
+          <p className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1 px-4 text-[12px] text-ink-muted">
             {disciplineLabel && (
               <span>
                 <span aria-hidden className="mr-1 inline-block h-2 w-px align-middle bg-ink" />

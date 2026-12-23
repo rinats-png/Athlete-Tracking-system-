@@ -71,7 +71,7 @@ export function StationResults({
     <div className="@container">
       <RosterFilter filter={filter} className="mt-2" />
       <div className={cn('mt-2', TABLE)}>
-        <div aria-hidden className={cn('hidden border-b border-line px-3 pb-2 text-[11px] font-bold tracking-[0.04em] text-ink-muted uppercase @[40rem]:grid', ROW)}>
+        <div aria-hidden className={cn('hidden border-b border-line px-3 pb-2 text-[12px] font-bold tracking-[0.04em] text-ink-muted uppercase @[40rem]:grid', ROW)}>
           <span>{t('testDay.colPerson')}</span>
           <span>{t('testDay.colValue')}</span>
           <span>{t('testDay.colStatus')}</span>

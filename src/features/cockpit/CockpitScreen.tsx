@@ -137,7 +137,7 @@ export function CockpitScreen() {
             ))}
           </ul>
         )}
-        <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('cockpit.signals.noAdvice')}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted">{t('cockpit.signals.noAdvice')}</p>
       </Panel>
 
       {/* --- Formular ------------------------------------------------------ */}

@@ -208,7 +208,7 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                     </Button>
                   </div>
 
-                  <p className="mt-1 text-[11px] text-ink-muted">
+                  <p className="mt-1 text-[12px] text-ink-muted">
                     {t('coach.meta', {
                       results: athlete.results.length,
                       assessments: athlete.assessments.length,
@@ -255,7 +255,7 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
               <p className="mt-1 text-[12px] leading-relaxed text-ink-secondary">
                 {t('coach.handoverHint')}
               </p>
-              <p className="mt-1 text-[11px] text-ink-muted">{t('coach.handoverAdded')}</p>
+              <p className="mt-1 text-[12px] text-ink-muted">{t('coach.handoverAdded')}</p>
               <label className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 border border-line px-3 text-[13px]">
                 <Download size={13} aria-hidden />
                 {t('coach.handoverImport')}

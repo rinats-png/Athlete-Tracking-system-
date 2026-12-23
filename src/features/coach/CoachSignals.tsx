@@ -44,7 +44,7 @@ export function CoachSignals() {
                       baseline: s.baseline,
                       drop: s.drop,
                     })}
-                    <span className="block text-[11px] text-ink-muted">{formatDate(s.latestOn, locale)}</span>
+                    <span className="block text-[12px] text-ink-muted">{formatDate(s.latestOn, locale)}</span>
                   </span>
                 </button>
               </li>

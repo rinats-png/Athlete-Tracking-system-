@@ -111,7 +111,7 @@ function LeverRow({ row }: { row: RequirementRow }) {
       <p className="flex flex-wrap items-baseline gap-x-2">
         <span className="min-w-0 text-[14px] font-medium [overflow-wrap:anywhere]">{axisLabel(row.axisId, t, locale)}</span>
         {row.open && (
-          <span className="label-tag text-warning" data-testid="lever-open">
+          <span className="label-tag !text-warning" data-testid="lever-open">
             {t('lever.open')}
           </span>
         )}

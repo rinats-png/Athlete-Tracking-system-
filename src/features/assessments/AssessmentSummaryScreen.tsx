@@ -125,7 +125,7 @@ export function AssessmentSummaryScreen() {
                       <th role="rowheader" scope="row" className="py-2.5 pr-2 pl-[18px] text-left font-normal max-sm:p-0 max-sm:text-[15px] max-sm:font-semibold">
                         {pick(test?.name, locale) ?? result.testSlug}
                         {result.attemptSelection && (
-                          <span className="ml-1.5 text-[11px] text-ink-muted">
+                          <span className="ml-1.5 text-[12px] text-ink-muted">
                             ({t(`assessments.attempt.${result.attemptSelection}`)})
                           </span>
                         )}
@@ -141,7 +141,7 @@ export function AssessmentSummaryScreen() {
                       >
                         {candidate?.comparison.percentile != null && rankShort(candidate.comparison) ? rankShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
                         {candidate && (
-                          <span className="block text-[11px] text-ink-muted">
+                          <span className="block text-[12px] text-ink-muted">
                             {pick(candidate.comparison.entry.cohortLabel, locale)}
                             {isModelPercentile(candidate.comparison) && ` · ${t('result.modelPercentile')}`}
                           </span>

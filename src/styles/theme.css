@@ -550,10 +550,10 @@ main { overflow-wrap: break-word; }
 /* Kennung über dem Seitentitel und über Wertkarten (Vorschau 17B):
    gesperrte Versalien, leise grün. */
 .eyebrow {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.5;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--eyebrow-ink, var(--eyebrow));
   overflow-wrap: anywhere;

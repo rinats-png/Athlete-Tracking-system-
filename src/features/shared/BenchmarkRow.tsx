@@ -115,17 +115,17 @@ export function BenchmarkRow({ comparison }: { comparison: ReferenceComparison }
         <span className="block text-[13px]">{pick(entry.cohortLabel, locale)}</span>
         {center && <span className="block text-[12px] text-ink-secondary">{center}</span>}
         <DeviationNote entry={entry} />
-        <span className="block text-[11px] text-ink-muted">
+        <span className="block text-[12px] text-ink-muted">
           {t('result.quality', { quality: entry.quality })} · {entry.source.study} · {personsText(entry, t)}
           {isModelPercentile(comparison) && ` · ${t('result.modelPercentile')}`}
         </span>
         {/* Was die Quelle anders macht, steht immer beim Vergleich, nicht erst im Aufklappteil. */}
         {entry.protocolNote && (
-          <span className="block text-[11px] text-ink-secondary" data-testid="orientation-note">
+          <span className="block text-[12px] text-ink-secondary" data-testid="orientation-note">
             {t('result.protocolNote', { note: pick(entry.protocolNote, locale) })}
           </span>
         )}
-        {readByAi(entry) && <span className="block text-[11px] text-ink-muted" data-testid="read-by-ai">{t('result.readByAi')}</span>}
+        {readByAi(entry) && <span className="block text-[12px] text-ink-muted" data-testid="read-by-ai">{t('result.readByAi')}</span>}
       </span>
       <span className="flex min-w-0 flex-wrap items-center gap-3">
         {comparison.sdFromMean != null && (

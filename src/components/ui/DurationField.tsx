@@ -88,7 +88,7 @@ export function DurationField({
         />
       </div>
       {errors.length > 0 && (
-        <p role="alert" className="mt-1 text-[11px] text-critical">
+        <p role="alert" className="mt-1 text-[12px] text-critical">
           {errors.map((issue) => t(issue.messageKey, issue.values)).join(' · ')}
         </p>
       )}

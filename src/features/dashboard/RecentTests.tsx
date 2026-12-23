@@ -48,7 +48,7 @@ export function RecentTests({
                       </span>
                     )}
                   </div>
-                  <span className="text-[11px] text-ink-muted">
+                  <span className="text-[12px] text-ink-muted">
                     {t(`dimensions.${test.dimension}`)}
                     {test.mark && ` · ${t(test.mark)}`}
                     {derived && (
@@ -67,7 +67,7 @@ export function RecentTests({
                 <td className="readout py-2.5 pr-3 text-right whitespace-nowrap">
                   {measurement.value}
                   {measurement.unit && (
-                    <span className="ml-1 text-[11px] text-ink-muted">{measurement.unit}</span>
+                    <span className="ml-1 text-[12px] text-ink-muted">{measurement.unit}</span>
                   )}
                 </td>
                 {/* Ohne Farbe und Pfeil: ob das mehr ist als Schwankung, steht am Ergebnis. */}

@@ -153,7 +153,7 @@ export function OnePagerScreen() {
                       }
                       aria-hidden
                     />
-                    <span className="ml-2 text-[11px] text-ink-muted">
+                    <span className="ml-2 text-[12px] text-ink-muted">
                       {axis.hasData ? axis.testCount : 0}
                     </span>
                   </td>
@@ -192,7 +192,7 @@ export function OnePagerScreen() {
                     </td>
                     <td role="cell" data-label={t('onePager.rating')} className="py-1 pr-2">
                       {rating.level ? t(`rating.levels.${rating.level}`) : '—'}
-                      <span className="block text-[11px] text-ink-muted hyphens-auto [overflow-wrap:anywhere]" data-testid={`onepager-group-${result.testSlug}`}>
+                      <span className="block text-[12px] text-ink-muted hyphens-auto [overflow-wrap:anywhere]" data-testid={`onepager-group-${result.testSlug}`}>
                         {rating.comparison ? pick(rating.comparison.entry.cohortLabel, locale) : t('report.selfOnly')}
                       </span>
                       <RuleStatusNote result={result} context={context} />
@@ -224,8 +224,8 @@ export function OnePagerScreen() {
 
         {/* --- Was das hier nicht ist ------------------------------------- */}
         <footer className="mt-4 border-t border-line pt-2">
-          <p className="text-[10px] leading-relaxed text-ink-muted">{t('onePager.disclaimer')}</p>
-          <p className="mt-1 text-[10px] text-ink-muted">
+          <p className="text-[12px] leading-relaxed text-ink-muted">{t('onePager.disclaimer')}</p>
+          <p className="mt-1 text-[12px] text-ink-muted">
             {t('onePager.generated', { date: formatDate(new Date().toISOString(), locale) })}
           </p>
         </footer>

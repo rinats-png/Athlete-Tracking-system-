@@ -384,8 +384,8 @@ export function KioskScreen() {
                       >
                         <span className="min-w-0 flex-1 py-1 [overflow-wrap:anywhere]"><PersonName name={nameOf(a.id)} /></span>
                         {isDone && <Check size={20} aria-hidden className="text-accent-text" />}
-                        {isBlocked && <span className="text-[11px] text-ink-muted">{t('kiosk.blocked')}</span>}
-                        {skipped.has(a.id) && <span className="text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
+                        {isBlocked && <span className="text-[12px] text-ink-muted">{t('kiosk.blocked')}</span>}
+                        {skipped.has(a.id) && <span className="text-[12px] text-ink-muted">{t('testDay.skippedState')}</span>}
                       </button>
                     </li>
                   )
@@ -485,7 +485,7 @@ export function KioskScreen() {
         </>
       )}
 
-      <p className="mt-auto pt-6 text-[11px] text-ink-muted">{t('kiosk.offline')}</p>
+      <p className="mt-auto pt-6 text-[12px] text-ink-muted">{t('kiosk.offline')}</p>
     </div>
   )
 }

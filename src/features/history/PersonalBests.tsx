@@ -62,7 +62,7 @@ export function PersonalBests({
                 <span className="readout font-display text-[19px] leading-tight font-semibold tabular-nums">
                   {formatResultValue(best.result, locale, data.profile.unitSystem)}
                 </span>
-                <span className={cn('text-[11px]', stale ? 'text-warning' : 'text-ink-muted')}>
+                <span className={cn('text-[12px]', stale ? 'text-warning' : 'text-ink-muted')}>
                   {formatDate(best.result.performedAt, locale)}
                   {stale && ` · ${t('history.staleBest')}`}
                   {` · ${t('history.attempts', { count: best.attempts })}`}

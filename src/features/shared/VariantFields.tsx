@@ -72,12 +72,12 @@ export function VariantFields({
       })}
       <p className="text-[12px] leading-snug text-ink-muted">{t('variants.hint')}</p>
       {changed && (
-        <p className="border-l-2 border-line px-3 text-[12px] leading-snug text-ink-secondary" data-testid="variant-changed">
+        <p className="rounded-[12px] bg-surface-sunken px-3 py-2 text-[12px] leading-snug text-ink-secondary" data-testid="variant-changed">
           {t('variants.changed')}
         </p>
       )}
       {firstStated && (
-        <p className="border-l-2 border-line px-3 text-[12px] leading-snug text-ink-secondary" data-testid="variant-first-stated">
+        <p className="rounded-[12px] bg-surface-sunken px-3 py-2 text-[12px] leading-snug text-ink-secondary" data-testid="variant-first-stated">
           {t('variants.firstStated')}
         </p>
       )}

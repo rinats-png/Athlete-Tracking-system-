@@ -107,10 +107,10 @@ export function LabPanel() {
             {series.map((p, i) => (
               <circle key={p.id} cx={x(i)} cy={y(p.value)} r="3.5" className="fill-accent" />
             ))}
-            <text x="4" y="82" className="fill-ink-muted text-[9px]">
+            <text x="4" y="82" className="fill-ink-muted text-[12px]">
               {formatDate(series[0].day, locale)}
             </text>
-            <text x="300" y="82" className="fill-ink-muted text-[9px]">
+            <text x="300" y="82" className="fill-ink-muted text-[12px]">
               {formatDate(series[series.length - 1].day, locale)}
             </text>
           </svg>

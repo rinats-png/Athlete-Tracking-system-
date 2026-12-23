@@ -152,7 +152,7 @@ export function AssessmentDetailScreen() {
                     )}
                     <span className="min-w-0 flex-1">
                       <span className="block text-[15px] leading-snug font-semibold hyphens-auto [overflow-wrap:anywhere]">{pick(test.name, locale)}</span>
-                      <span className="block text-[11px] text-ink-muted">
+                      <span className="block text-[12px] text-ink-muted">
                         {t(`dimensions.${test.dimension}`)}
                         {progress.additional.includes(slug) && ` · ${t('assessments.unplanned')}`}
                       </span>

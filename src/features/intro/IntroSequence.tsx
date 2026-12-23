@@ -277,7 +277,7 @@ function Callout({
         }}
       />
       <span className={cn('flex flex-col gap-0.5', side === 'left' && 'items-end text-right')}>
-        <span className="text-[11px] whitespace-nowrap text-ink-muted sm:text-[12.5px]">
+        <span className="text-[12px] whitespace-nowrap text-ink-muted">
           {callout.label}
         </span>
         <span className="readout text-[15px] leading-none font-semibold whitespace-nowrap text-accent-text sm:text-[19px]">

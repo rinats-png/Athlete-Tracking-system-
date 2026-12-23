@@ -144,7 +144,7 @@ export function SportScreen() {
                     <Link to={`/ergebnis/${result.id}`} className="flex min-h-14 items-center justify-between gap-3 px-4 py-2.5 hover:bg-accent-quiet">
                       <span className="min-w-0">
                         <span className="block text-[15px] leading-snug font-semibold [overflow-wrap:anywhere]">{pick(test.name, locale)}</span>
-                        <span className="block text-[11px] text-ink-muted">{formatDate(result.performedAt, locale)}</span>
+                        <span className="block text-[12px] text-ink-muted">{formatDate(result.performedAt, locale)}</span>
                         <OutdatedMark result={result} />
                       </span>
                       <span className="flex shrink-0 items-center gap-3">

@@ -295,7 +295,7 @@ function CheckinsCard() {
           </ul>
         )}
       </div>
-      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('coachToday.checkins.note')}</p>
+      <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted">{t('coachToday.checkins.note')}</p>
     </Panel>
   )
 }

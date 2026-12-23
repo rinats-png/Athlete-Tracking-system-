@@ -191,12 +191,12 @@ export function HistoryHome() {
               <div>
                 <dt className="label-tag">{t('historyHome.first')}</dt>
                 <dd className="readout mt-0.5">{first ? fmt(first.value) : '—'}</dd>
-                <dd className="text-[11px] text-ink-muted">{first ? formatDate(first.performedAt, locale) : ''}</dd>
+                <dd className="text-[12px] text-ink-muted">{first ? formatDate(first.performedAt, locale) : ''}</dd>
               </div>
               <div>
                 <dt className="label-tag">{t('historyHome.latest')}</dt>
                 <dd className="readout mt-0.5">{last ? fmt(last.value) : '—'}</dd>
-                <dd className="text-[11px] text-ink-muted">{last ? formatDate(last.performedAt, locale) : ''}</dd>
+                <dd className="text-[12px] text-ink-muted">{last ? formatDate(last.performedAt, locale) : ''}</dd>
               </div>
               <div>
                 <dt className="label-tag">{t('historyHome.change')}</dt>
@@ -211,7 +211,7 @@ export function HistoryHome() {
                   {improved ? t(`historyHome.${improved}`) : t('historyHome.insufficient')}
                 </dd>
                 {improved && (
-                  <dd className="text-[11px] text-ink-muted" data-testid="history-error">
+                  <dd className="text-[12px] text-ink-muted" data-testid="history-error">
                     {judged?.detectable == null || !test ? t(judged?.reason === 'too_few' ? 'historyHome.errorUnknown' : 'historyHome.noBasis') : t('historyHome.errorBasis', { limit: formatLimit(test.slug, judged, locale, data.profile.unitSystem) })}
                   </dd>
                 )}

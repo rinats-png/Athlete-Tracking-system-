@@ -50,11 +50,11 @@ export function MethodField({
       </label>
       <p className="mt-1.5 text-[12px] leading-snug text-ink-muted">{t('protocol.methodHint')}</p>
       {value != null && before != null && before !== value && (
-        <p className="mt-1.5 border-l-2 border-line px-3 text-[12px] leading-snug text-ink-secondary" data-testid="method-changed">
+        <p className="mt-1.5 rounded-[12px] bg-surface-sunken px-3 py-2 text-[12px] leading-snug text-ink-secondary" data-testid="method-changed">
           {t('protocol.methodChanged', { method: t(`protocol.methods.${before}`) })}
         </p>
       )}
-      {note && <p className="mt-1.5 border-l-2 border-line px-3 text-[12px] leading-snug text-ink-secondary">{pick(note, locale)}</p>}
+      {note && <p className="mt-1.5 rounded-[12px] bg-surface-sunken px-3 py-2 text-[12px] leading-snug text-ink-secondary">{pick(note, locale)}</p>}
     </div>
   )
 }

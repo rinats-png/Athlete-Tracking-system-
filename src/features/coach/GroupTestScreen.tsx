@@ -342,7 +342,7 @@ export function GroupTestScreen() {
                     setAgain(false)
                   }}
                 />
-                {!isDay(day) && <span role="alert" className="mt-1 block text-[11px] text-critical">{t('validation.date')}</span>}
+                {!isDay(day) && <span role="alert" className="mt-1 block text-[12px] text-critical">{t('validation.date')}</span>}
               </label>
               {!lost && (dayPlans.length > 1 || (dayPlans.length === 1 && !dayPlan)) && (
                 <TestDaySelect days={dayPlans} value={dayPlan?.id ?? NO_DAY} onChange={switchTestDay} />
@@ -589,7 +589,7 @@ const EntryRow = memo(function EntryRow({
       <li className="py-2 [contain-intrinsic-size:auto_160px] [content-visibility:auto]" data-testid={`group-row-${id}`}>
         <span className="block text-[15px] font-semibold [overflow-wrap:anywhere]">
           <PersonName name={name} />
-          {skipped && <span className="ml-2 text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
+          {skipped && <span className="ml-2 text-[12px] text-ink-muted">{t('testDay.skippedState')}</span>}
           {measured && <span className="block text-[12px] font-normal text-ink-secondary">{t('group.measuredValue', { value: measured })}</span>}
         </span>
         <span data-testid={`group-open-${id}`} className="block min-h-4 text-[12px] leading-4 text-critical">
@@ -619,7 +619,7 @@ const EntryRow = memo(function EntryRow({
     <li className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 [contain-intrinsic-size:auto_60px] [content-visibility:auto]">
       <span className="w-2/5 min-w-0 text-[15px] font-semibold [overflow-wrap:anywhere]">
         <PersonName name={name} />
- {skipped && <span className="block text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
+ {skipped && <span className="block text-[12px] text-ink-muted">{t('testDay.skippedState')}</span>}
         {note && <span className="block text-[12px] font-semibold text-ink-secondary" data-testid="group-stray">{note}</span>}
         {measured && <span className="block text-[12px] font-normal text-ink-secondary">{t('group.measuredValue', { value: measured })}</span>}
         {measured && value != null && !measured.split(' · ').includes(formatResultValue({ testSlug: test.slug, score: value } as StoredResult, locale)) && (

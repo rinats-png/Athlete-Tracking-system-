@@ -181,7 +181,7 @@ export function ObservationScreen() {
               onChange={(e) => setObservedAt(e.target.value)}
               className="mt-1 min-h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
             />
-            {!isDay(observedAt) && <span role="alert" className="mt-1 block text-[11px] text-critical">{t('validation.date')}</span>}
+            {!isDay(observedAt) && <span role="alert" className="mt-1 block text-[12px] text-critical">{t('validation.date')}</span>}
           </label>
 
           <label className="text-[13px]">
@@ -297,7 +297,7 @@ export function ObservationScreen() {
                             </>
                           )}
                         </p>
-                        <p className="text-[11px] text-ink-muted">
+                        <p className="text-[12px] text-ink-muted">
                           {formatDate(entry.observedAt, locale)}
                           {entry.device ? ` · ${entry.device}` : ''}
                           {entry.note ? ` · ${entry.note}` : ''}

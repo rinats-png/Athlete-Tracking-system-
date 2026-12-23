@@ -121,7 +121,7 @@ export function AppHeader({
             </Link>
           )}
           <span
-            className="hidden rounded-pill border border-line px-2.5 py-1 text-[11.5px] font-medium text-ink-secondary xl:inline-block"
+            className="hidden rounded-pill border border-line px-2.5 py-1 text-[12px] font-medium text-ink-secondary xl:inline-block"
             title={t(mode === 'demo' ? 'badges.demoHint' : 'badges.ownHint')}
           >
             {t(mode === 'demo' ? 'badges.demo' : 'badges.own')}

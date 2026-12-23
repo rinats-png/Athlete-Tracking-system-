@@ -195,7 +195,7 @@ export function TestDetailScreen() {
                 <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
                   <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} showFit />
                 </div>
-                <ExcludedNote results={history} comparable={comparable} className="px-2 pt-2 text-[11px] text-ink-muted" />
+                <ExcludedNote results={history} comparable={comparable} className="px-2 pt-2 text-[12px] text-ink-muted" />
               </div>
               <Button asChild variant="ghost" size="sm" className="m-2">
                 <Link to={`/verlauf/test/${test.slug}`}>{t('result.toHistory')}</Link>
@@ -356,15 +356,15 @@ function ReferenceRow({ entry }: { entry: ReferenceEntry }) {
       <td className="px-3 py-2">
         {values}
         <DeviationNote entry={entry} />
-        {entry.protocolNote && <span className="mt-1 block text-[11px] text-ink-muted">{pick(entry.protocolNote, locale)}</span>}
+        {entry.protocolNote && <span className="mt-1 block text-[12px] text-ink-muted">{pick(entry.protocolNote, locale)}</span>}
       </td>
       <td className="px-3 py-2" title={t(`testInfo.qualityHint.${entry.quality}`)}>
         <span className="label-tag text-ink">{entry.quality}</span>
       </td>
       <td className="px-3 py-2 text-ink-secondary">
         {entry.source.study}
-        <span className="block text-[11px] text-ink-muted">{personsText(entry, t)}</span>
-        {readByAi(entry) && <span className="block text-[11px] text-ink-muted">{t('result.readByAi')}</span>}
+        <span className="block text-[12px] text-ink-muted">{personsText(entry, t)}</span>
+        {readByAi(entry) && <span className="block text-[12px] text-ink-muted">{t('result.readByAi')}</span>}
       </td>
     </tr>
   )

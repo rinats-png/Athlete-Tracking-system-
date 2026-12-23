@@ -135,7 +135,7 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
             />
             <FieldHints id={`edit-${field.key}-hint`} hints={issuesFor(issues, field.key).filter((i) => i.severity === 'warning')} />
             {issuesFor(issues, field.key).filter((i) => i.severity === 'error').map((issue) => (
-              <span key={issue.messageKey} role="alert" className="mt-1 block text-[11px] text-critical">
+              <span key={issue.messageKey} role="alert" className="mt-1 block text-[12px] text-critical">
                 {t(issue.messageKey, issue.values)}
               </span>
             ))}
@@ -152,7 +152,7 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
             aria-invalid={issuesFor(issues, 'performedOn').length > 0 || undefined}
           />
           {issuesFor(issues, 'performedOn').map((issue) => (
-            <span key={issue.messageKey} role="alert" className="mt-1 block text-[11px] text-critical">
+            <span key={issue.messageKey} role="alert" className="mt-1 block text-[12px] text-critical">
               {t(issue.messageKey, issue.values)}
             </span>
           ))}
