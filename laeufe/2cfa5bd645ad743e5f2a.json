@@ -7,6 +7,9 @@
  "umwelt": [],
  "node": "v22.24.0",
  "playwright": "1.62.1",
- "status": "läuft",
- "am": "2026-12-23T17:32Z"
+ "status": "fertig",
+ "am": "2026-12-23T17:36Z",
+ "rc": 0,
+ "summe": "4 skipped, 245 passed",
+ "rot": []
 }
