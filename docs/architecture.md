@@ -264,6 +264,9 @@ Gemeinsamer Code: `_shared/stripe.ts` (ohne SDK, rein und prüfbar),
 - **CI** (`.github/workflows/security-gate.yml`) bei jedem Push, jedem PR und
   wöchentlich: `npm ci` → `tsc` → Sprachprüfung → Richtlinien → `npm audit` →
   Bau → Geheimnissuche → Playwright (desktop, phone). CI liefert nicht aus.
+  Die Browserfälle laufen gegen den Prüfbau aus `scripts/cloud/bau.sh`
+  (Platzhalter-Server, Vorschauschalter); nur die Fälle für den Bau ohne
+  Trainingsbereich laufen zusätzlich gegen den Bau mit Vorgabeschaltern.
 
 ## 13. Auslieferung
 
