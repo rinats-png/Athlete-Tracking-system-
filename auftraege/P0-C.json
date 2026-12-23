@@ -10,15 +10,15 @@
  "haengtAb": [
   "P0-S1"
  ],
- "status": "Übergabe",
+ "status": "in Arbeit",
  "id": "P0-C",
  "titel": "C Kontowechsel und Offline-Daten (zwei Reiter, Kontosicht)",
  "abnahme": "Fälle je Lage grün, Fremdprüfung",
  "stufe": "B",
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:55Z",
- "wer": "Entwicklung B",
- "uebergaben": 0,
- "seit": "2026-12-23T17:23Z",
- "aktiv": "2026-12-23T17:38Z"
+ "wer": "P0-C Nachfolge",
+ "uebergaben": 1,
+ "seit": "2026-12-23T17:39Z",
+ "aktiv": "2026-12-23T17:39Z"
 }
