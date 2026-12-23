@@ -3,12 +3,13 @@
  "prio": 2,
  "schreibt": [
   "src/features/plan/useLockBlocks.ts",
+  "src/features/plan/painTick.ts",
+  "src/features/plan/SessionPlayerScreen.tsx",
   "src/features/workout/ClockScreen.tsx",
   "src/data/clockFormats.ts",
   "tests/uhrStartsperre.spec.ts",
-  "src/lib/activeWorkout.ts",
-  "src/domain/activeWorkout.ts",
-  "src/features/plan/SessionPlayerScreen.tsx"
+  "tests/abnahme-training.spec.ts",
+  "tests/trainingAudit.spec.ts"
  ],
  "haengtAb": [],
  "status": "Übergabe",
