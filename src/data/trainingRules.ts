@@ -183,7 +183,7 @@ export const TRAINING_RULES: EvidenceRule[] = [
   },
   {
     id: 'plyo_combat',
-    version: '1.0.0',
+    version: '1.0.1',
     title: 'Plyometrie im Kampfsport',
     intent: 'PLYOMETRIC',
     targetAdaptation: ['jump', 'power', 'change_of_direction'],
@@ -197,14 +197,16 @@ export const TRAINING_RULES: EvidenceRule[] = [
       // GRADE «niedrig bis moderat»: hier die niedrigere Stufe.
       strength: 'LOW',
       // Die Meta-Analyse umfasst Taekwondo, Silat, Ringen, Judo, Fechten und Karate; Boxen, Kickboxen und BJJ kommen nicht vor.
+      // Judo und Ringen: nur eine Studie mit Jungen, im Mittel 11 Jahre (Chaouachi 2014). Das trägt kein «direkt».
       specificity: { combat_grappling: 'RELATED', combat_striking: 'RELATED' },
-      specificityByDiscipline: { judo: 'DIRECT', wrestling: 'DIRECT' },
       evidenceTypes: ['meta_analysis'],
       sourceIds: ['combat_plyo_2023'],
       limitations: [
         'Die Stichproben waren überwiegend männlich und mehrheitlich unter 18 Jahre alt; keine automatische Übertragung auf Frauen, Masters oder Elite.',
         'Kein Effekt auf Körper-, Fett- oder Muskelmasse.',
         'Sprungformen, Anzahl der Kontakte und Aufbau legt die Quelle nicht fest: sie wählt der Trainer.',
+        'Zu Judo und Ringen enthält die Übersicht eine Studie, mit Jungen von im Mittel 11 Jahren.',
+        'Trainingsphase und mindestens ein Trainingsjahr hat KYDON festgelegt.',
       ],
     },
     safety: { contraindicationTags: [], requiresCoachApproval: true, forbiddenForAutoPrescription: false },
