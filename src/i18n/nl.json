@@ -2053,7 +2053,10 @@
     "unnamed": "Naamloos"
   },
   "coachDash": {
-    "title": "Trainersgedeelte"
+    "title": "Trainersgedeelte",
+    "emptyBody": "Tik in het trainersgedeelte op “Atleet toevoegen”. Een naam is genoeg.",
+    "emptyTitle": "Nog geen atleten",
+    "name": "Naam"
   },
   "lib": {
     "minutes": "{{n}} min",
@@ -2211,5 +2214,130 @@
       "tournament": "Toernooidagplanner voor vechtsport: eten en vocht tussen de gevechten."
     },
     "title": "Nieuw bij KYDON:"
+  },
+  "aiConsent": {
+    "accept": "Toestemming geven en formuleren",
+    "age": "Ik ben minstens 16 jaar oud.",
+    "decline": "Niet nu",
+    "failed": "De toestemming kon niet worden opgeslagen. Daarvoor zijn een verbinding en een account nodig. Er is niets verstuurd.",
+    "grantButton": "Toestemming geven …",
+    "more": "Meer in de privacyverklaring",
+    "point": {
+      "label": "Teksten van het taalmodel zijn als zodanig gemarkeerd. Het model herformuleert alleen: het beoordeelt niets, stelt geen diagnose en neemt geen trainingsbeslissing.",
+      "notSent": "Wat niet wordt verstuurd: je naam, je e-mailadres, notities, dagboek- en andere vrije tekst, gegevens uit de gezondheidslaag en kenmerken van je account.",
+      "voluntary": "Vrijwillig: zonder toestemming werkt KYDON volledig – de antwoorden verschijnen dan als vaste teksten. De rechtsgrond is je toestemming (art. 6, lid 1, onder a AVG).",
+      "what": "Wat wordt verstuurd: alleen de feiten van dit antwoord – vaste trefwoorden en getallen, zoals „verandering +3,2 %, drempel 2,8 %”. Het taalmodel formuleert er een tekst van. KYDON controleert elk getal en toont anders het vaste antwoord.",
+      "who": "Ontvanger: Anthropic (taalmodel Claude) als verwerker. De verwerking kan in de Verenigde Staten plaatsvinden; de doorgifte berust op standaardcontractbepalingen. De aanbieder gebruikt de gegevens niet om zijn modellen te trainen. KYDON bewaart geen feiten en geen tekst – alleen hoe vaak je de functie deze maand gebruikte, en deze toestemming."
+    },
+    "settingTitle": "Teksten van het taalmodel",
+    "state": {
+      "granted": "Toestemming gegeven. Op verzoek worden feiten naar Anthropic gestuurd om te formuleren.",
+      "unset": "Geen toestemming. Er wordt niets verstuurd.",
+      "withdrawn": "Ingetrokken. Er wordt niets meer verstuurd."
+    },
+    "title": "Toestemming: teksten laten formuleren door een taalmodel",
+    "withdraw": "Je kunt je toestemming altijd intrekken in je profiel onder „Gegevens”, met werking voor de toekomst.",
+    "withdrawButton": "Toestemming intrekken",
+    "withdrawnLocal": "Op dit apparaat geldt de intrekking meteen. De server ontvangt haar zodra er verbinding is."
+  },
+  "coachToday": {
+    "actions": {
+      "report": "Groepsrapport",
+      "review": "Atleten bekijken",
+      "testDay": "Testdag plannen",
+      "title": "Snel naar"
+    },
+    "checkins": {
+      "count": "{{done}} van {{total}} atleten",
+      "dev": {
+        "energy": "Energie lager dan in de 28 dagen ervoor",
+        "soreness": "Spierpijn hoger dan in de 28 dagen ervoor",
+        "stress": "Stress hoger dan in de 28 dagen ervoor"
+      },
+      "none": "Nog geen check-ins deze week.",
+      "noneFlagged": "Niemand wijkt af van de eigen basislijn.",
+      "note": "Beschrijft alleen de afwijking van de eigen basislijn van de atleet (laatste 3 dagen tegen de 28 dagen ervoor). Zelfinschatting, geen meting, geen oorzaak.",
+      "title": "Check-ins deze week",
+      "values": "Gem. {{recent}} in plaats van {{baseline}}"
+    },
+    "copilot": {
+      "copied": "Gekopieerd",
+      "copy": "Kopiëren",
+      "draft": {
+        "declining": "Hoi {{name}}, ik zie een dalend verloop in je laatste metingen. Laten we de gegevens samen bekijken.",
+        "no_assessment": "Hoi {{name}}, er is nog geen meting van je. Wanneer past een eerste sessie?",
+        "overdue": "Hoi {{name}}, je volgende meting is al {{days}} dagen aan de beurt. Past een afspraak deze week?",
+        "thin_data": "Hoi {{name}}, voor een betrouwbare beoordeling ontbreken nog metingen. Zullen we een sessie plannen?"
+      },
+      "draftsTitle": "Berichtconcepten",
+      "noName": "Atleet",
+      "none": "Geen concepten nodig.",
+      "priority_one": "Eerst naar {{count}} atleet kijken.",
+      "priority_other": "Eerst naar {{count}} atleten kijken.",
+      "status": "{{current}} actueel, {{review}} te controleren, {{overdue}} te laat, van {{total}} atleten.",
+      "sub": "KYDON schrijft concepten, jij verstuurt ze zelf.",
+      "testDay": "Volgende testdag: {{title}} op {{on}} met {{athletes}} atleten.",
+      "title": "Samenvatting en concepten"
+    },
+    "eyebrow": "Teamoverzicht",
+    "matrix": {
+      "noData": "geen gegevens",
+      "open": "Heatmap openen",
+      "sub": "Percentiel per as, donkerder betekent hoger",
+      "title": "Team-heatmap"
+    },
+    "pattern": {
+      "body": "Bij {{open}} van {{covered}} atleten ligt «{{axis}}» onder de eis van de discipline. Dat is een waarneming over de groep, geen oorzaak.",
+      "none": "Geen patroon: geen as waarop minstens 4 atleten en de helft van de ingedeelden onder de eis liggen.",
+      "title": "Patroon in het team"
+    },
+    "priority": {
+      "all": "Alle atleten",
+      "flagged_one": "{{count}} gemarkeerd",
+      "flagged_other": "{{count}} gemarkeerd",
+      "none": "Deze week heeft niemand een controle van de gegevens nodig.",
+      "title": "Eerst bekijken"
+    },
+    "reason": {
+      "declining": "Verloop daalt over meerdere tests",
+      "no_assessment": "Nog geen meting",
+      "overdue": "Meting achterstallig",
+      "overdueDays": "Meting {{days}} dagen achterstallig",
+      "thin_data": "Gegevens nog dun"
+    },
+    "status": {
+      "athletes_one": "{{count}} atleet",
+      "athletes_other": "{{count}} atleten",
+      "current": "Actueel",
+      "note": "De drie groepen beschrijven alleen de gegevens: wanneer voor het laatst gemeten is en of een verloop of de gegevensbasis bekeken moet worden. Ze zijn geen oordeel over een persoon.",
+      "overdue": "Achterstallig",
+      "review": "Te bekijken",
+      "title": "Teamstatus"
+    },
+    "testDay": {
+      "body": "{{athletes}} atleten · {{stations}} stations",
+      "none": "Geen testdag gepland.",
+      "open": "Testdag openen",
+      "title": "Volgende testdag"
+    },
+    "title": "Vandaag",
+    "week": "Week {{from}} tot {{to}}"
+  },
+  "phrase": {
+    "button": "Als tekst formuleren",
+    "note": "Geformuleerd door een taalmodel. Alle cijfers komen uit de feiten en zijn gecontroleerd.",
+    "reason": {
+      "disabled": "Herformuleren staat niet aan.",
+      "failed": "Dat is niet gelukt. Het vaste antwoord blijft.",
+      "limit_reached": "De 30 herformuleringen van deze maand zijn op. Het vaste antwoord blijft.",
+      "no_consent": "Zonder je toestemming wordt niets naar het taalmodel gestuurd. Het vaste antwoord blijft.",
+      "not_entitled": "Herformuleren hoort bij Pro. Het vaste antwoord blijft.",
+      "rejected": "De tekst haalde de cijfercontrole niet en wordt niet getoond. Het vaste antwoord blijft.",
+      "unavailable": "Hiervoor zijn een account en verbinding nodig. Het vaste antwoord blijft."
+    },
+    "usage": "{{used}} van {{limit}} keer deze maand."
+  },
+  "testDay": {
+    "plural": "Testdagen"
   }
 }

@@ -2053,7 +2053,10 @@
     "unnamed": "Ohne Namen"
   },
   "coachDash": {
-    "title": "Trainerbereich"
+    "title": "Trainerbereich",
+    "emptyBody": "Tippe im Trainerbereich auf «Athlet hinzufügen». Ein Name genügt.",
+    "emptyTitle": "Noch keine Athleten",
+    "name": "Name"
   },
   "lib": {
     "minutes": "{{n}} min",
@@ -2211,5 +2214,130 @@
       "tournament": "Turniertag-Planer für Kampfsport: Verpflegung und Flüssigkeit zwischen den Kämpfen."
     },
     "title": "Neu bei KYDON:"
+  },
+  "aiConsent": {
+    "accept": "Einwilligen und formulieren",
+    "age": "Ich bin mindestens 16 Jahre alt.",
+    "decline": "Nicht jetzt",
+    "failed": "Die Einwilligung konnte nicht gespeichert werden. Dafür braucht es eine Verbindung und ein Konto. Es wurde nichts gesendet.",
+    "grantButton": "Einwilligen …",
+    "more": "Mehr in der Datenschutzerklärung",
+    "point": {
+      "label": "Texte des Sprachmodells sind als solche gekennzeichnet. Das Modell formuliert nur um: Es bewertet nichts, stellt keine Diagnose und trifft keine Trainingsentscheidung.",
+      "notSent": "Was nicht gesendet wird: dein Name, deine E-Mail-Adresse, Notizen, Tagebuch- und andere Freitexte, Daten der Gesundheitsschicht und Kennungen deines Kontos.",
+      "voluntary": "Freiwillig: Ohne Einwilligung funktioniert KYDON vollständig – die Antworten erscheinen dann als feste Texte. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).",
+      "what": "Was gesendet wird: nur die Fakten dieser Antwort – feste Kennwörter und Zahlen, etwa „Veränderung +3,2 %, Schwelle 2,8 %“. Das Sprachmodell formuliert daraus einen Text. KYDON prüft jede Zahl darin und zeigt sonst die feste Antwort.",
+      "who": "Empfänger: Anthropic (Sprachmodell Claude) als Auftragsverarbeiter. Die Verarbeitung kann in den USA stattfinden; die Übermittlung stützt sich auf Standardvertragsklauseln. Der Anbieter nutzt die Daten nicht zum Training seiner Modelle. KYDON speichert weder Fakten noch Text – nur, wie oft du die Funktion im Monat genutzt hast, und diese Einwilligung."
+    },
+    "settingTitle": "Texte vom Sprachmodell",
+    "state": {
+      "granted": "Eingewilligt. Auf Tipp werden Fakten zum Formulieren an Anthropic gesendet.",
+      "unset": "Nicht eingewilligt. Es wird nichts gesendet.",
+      "withdrawn": "Widerrufen. Es wird nichts mehr gesendet."
+    },
+    "title": "Einwilligung: Texte von einem Sprachmodell formulieren lassen",
+    "withdraw": "Du kannst die Einwilligung jederzeit im Profil unter „Daten“ widerrufen, mit Wirkung für die Zukunft.",
+    "withdrawButton": "Einwilligung widerrufen",
+    "withdrawnLocal": "Auf diesem Gerät gilt der Widerruf sofort. Der Server bekommt ihn, sobald eine Verbindung besteht."
+  },
+  "coachToday": {
+    "actions": {
+      "report": "Gruppenbericht",
+      "review": "Athleten prüfen",
+      "testDay": "Testtag planen",
+      "title": "Schnellzugriff"
+    },
+    "checkins": {
+      "count": "{{done}} von {{total}} Athleten",
+      "dev": {
+        "energy": "Energie niedriger als in den 28 Tagen davor",
+        "soreness": "Muskelkater höher als in den 28 Tagen davor",
+        "stress": "Stress höher als in den 28 Tagen davor"
+      },
+      "none": "Noch keine Check-ins diese Woche.",
+      "noneFlagged": "Niemand weicht von der eigenen Baseline ab.",
+      "note": "Beschreibt nur die Abweichung von der eigenen Baseline des Athleten (letzte 3 Tage gegen die 28 Tage davor). Selbsteinschätzung, keine Messung, keine Ursache.",
+      "title": "Check-ins diese Woche",
+      "values": "Ø {{recent}} statt {{baseline}}"
+    },
+    "copilot": {
+      "copied": "Kopiert",
+      "copy": "Kopieren",
+      "draft": {
+        "declining": "Hallo {{name}}, in deinen letzten Messungen sehe ich einen fallenden Verlauf. Lass uns die Daten gemeinsam ansehen.",
+        "no_assessment": "Hallo {{name}}, es gibt noch keine Messung von dir. Wann passt ein erster Termin?",
+        "overdue": "Hallo {{name}}, deine nächste Messung ist seit {{days}} Tagen fällig. Passt dir ein Termin diese Woche?",
+        "thin_data": "Hallo {{name}}, für eine verlässliche Einordnung fehlen noch Messungen. Wollen wir einen Termin planen?"
+      },
+      "draftsTitle": "Nachrichtenentwürfe",
+      "noName": "Athlet",
+      "none": "Keine Entwürfe nötig.",
+      "priority_one": "{{count}} Athlet zuerst ansehen.",
+      "priority_other": "{{count}} Athleten zuerst ansehen.",
+      "status": "{{current}} aktuell, {{review}} zu prüfen, {{overdue}} überfällig, von {{total}} Athleten.",
+      "sub": "KYDON schreibt Entwürfe, du schickst sie selbst ab.",
+      "testDay": "Nächster Testtag: {{title}} am {{on}} mit {{athletes}} Athleten.",
+      "title": "Zusammenfassung und Entwürfe"
+    },
+    "eyebrow": "Team-Übersicht",
+    "matrix": {
+      "noData": "keine Daten",
+      "open": "Zur Heatmap",
+      "sub": "Perzentil je Achse, dunkler heißt höher",
+      "title": "Team-Heatmap"
+    },
+    "pattern": {
+      "body": "Bei {{open}} von {{covered}} Athleten liegt «{{axis}}» unter der Anforderung der Disziplin. Das ist eine Beobachtung über die Gruppe, keine Ursache.",
+      "none": "Kein Muster: keine Achse, auf der mindestens 4 Athleten und die Hälfte der Eingeordneten unter der Anforderung liegen.",
+      "title": "Muster im Team"
+    },
+    "priority": {
+      "all": "Alle Athleten",
+      "flagged_one": "{{count}} markiert",
+      "flagged_other": "{{count}} markiert",
+      "none": "Diese Woche braucht niemand eine Prüfung der Daten.",
+      "title": "Zuerst ansehen"
+    },
+    "reason": {
+      "declining": "Verlauf fällt über mehrere Tests",
+      "no_assessment": "Noch keine Messung",
+      "overdue": "Messung überfällig",
+      "overdueDays": "Messung seit {{days}} Tagen überfällig",
+      "thin_data": "Datenlage noch dünn"
+    },
+    "status": {
+      "athletes_one": "{{count}} Athlet",
+      "athletes_other": "{{count}} Athleten",
+      "current": "Aktuell",
+      "note": "Die drei Gruppen beschreiben nur die Daten: wann zuletzt gemessen wurde und ob ein Verlauf oder die Datenlage zu prüfen ist. Sie sind kein Urteil über eine Person.",
+      "overdue": "Überfällig",
+      "review": "Zu prüfen",
+      "title": "Teamstatus"
+    },
+    "testDay": {
+      "body": "{{athletes}} Athleten · {{stations}} Stationen",
+      "none": "Kein Testtag geplant.",
+      "open": "Testtag öffnen",
+      "title": "Nächster Testtag"
+    },
+    "title": "Heute",
+    "week": "Woche {{from}} bis {{to}}"
+  },
+  "phrase": {
+    "button": "Als Text formulieren",
+    "note": "Von einem Sprachmodell formuliert. Alle Zahlen stammen aus den Fakten und wurden geprüft.",
+    "reason": {
+      "disabled": "Die Umformulierung ist nicht eingeschaltet.",
+      "failed": "Das hat nicht geklappt. Die feste Antwort bleibt.",
+      "limit_reached": "Die 30 Umformulierungen dieses Monats sind aufgebraucht. Die feste Antwort bleibt.",
+      "no_consent": "Ohne deine Einwilligung wird nichts an das Sprachmodell gesendet. Die feste Antwort bleibt.",
+      "not_entitled": "Die Umformulierung gehört zu Pro. Die feste Antwort bleibt.",
+      "rejected": "Der Text hat die Zahlenprüfung nicht bestanden und wird nicht gezeigt. Die feste Antwort bleibt.",
+      "unavailable": "Dafür braucht es ein Konto und eine Verbindung. Die feste Antwort bleibt."
+    },
+    "usage": "{{used}} von {{limit}} Aufrufen in diesem Monat."
+  },
+  "testDay": {
+    "plural": "Testtage"
   }
 }
