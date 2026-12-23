@@ -7,7 +7,7 @@ Bildschirme angesehen. Code wurde nicht geändert.
 ## Ergebnis in Kürze
 
 - Die Zählung stimmt: 54 Registereinträge, 342 Rechenwege, 100 Schlüssel, nichts doppelt.
-- In den 37 nachgerechneten Schlüsseln habe ich **keinen Rechenfehler** gefunden.
+- In den 37 Schlüsseln habe ich **keinen Rechenfehler** gefunden (Rechenwege am Code gelesen, Auffälligkeiten mit Zahlenbeispiel belegt).
 - Ein Befund ist am Stand `7ff878b9` überholt (`total10RmKg`).
 - Die Liste der Rechenwege ist gegenüber dem heutigen Code unvollständig.
 
