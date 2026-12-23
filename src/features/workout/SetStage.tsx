@@ -33,7 +33,9 @@ type Field = 'weightKg' | 'reps' | 'durationS' | 'distanceM' | 'rir' | 'rpe'
  * Keine Kürzung mit Auslassungspunkten: Namen umbrechen auf höchstens zwei
  * Zeilen, der volle Name steht im `title`.
  */
-export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, kindLabel, image, big, small, step, last, nextName, nextImage = null, elapsedS, onValue, onDone, onClose }: {
+export function SetStage({ safety = null, name, order, ofParts, setN, setOf, doneSets, target, kindLabel, image, big, small, step, last, nextName, nextImage = null, elapsedS, onValue, onDone, onClose }: {
+  /** Kurzschilder der Sicherheitshinweise; der volle Text steht in der Karte. */
+  safety?: string | null
   name: string
   order: number
   ofParts: number
@@ -88,6 +90,7 @@ export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, 
             <span>{t('workout.focus.exercise', { n: order, of: ofParts })}</span>
             {elapsedS != null && <><span aria-hidden>·</span><StageTotal seconds={elapsedS} testId="setlog-stage-elapsed" compact /></>}
           </p>
+          {safety && <aside aria-label={t('lib.safetyTitle')} className="mt-0.5 text-[12px] leading-tight text-warning" data-testid="setlog-stage-safety">⚠ {safety}</aside>}
         </div>
         <LockButton onLock={() => setLocked(true)} />
       </div>

@@ -48,7 +48,7 @@ als Daten in `src/data`. Was es schon gibt und erweitert wird:
   Sollwerte.
 - **Arbeitsbereiche** (Spezifikation §0.2): Tagesbedarf nach Belastung, Aufladen
   bei Ereignissen über 90 min (10–12 g/kg über 36–48 h, ohne Entleerungsphase),
-  vor dem Ereignis 1–4 g/kg, während 30–60 g/h ab etwa 1 h, bis etwa 90 g/h
+  vor dem Ereignis 1–4 g/kg, während 30–60 g/h ab 75 min (45–75 min kleine Mengen), bis etwa 90 g/h
   über 2,5 h, 90–120 g/h nur nach Magen-Darm-Training und nie als Standard,
   schnelle Wiederauffüllung 1,0–1,2 g/kg/h bei unter 8 h Erholung, Vor-
   Flüssigkeit 5–10 ml/kg, Nach-Flüssigkeit 125–150 % des gemessenen Defizits.
@@ -143,11 +143,15 @@ Markennamen, keine Dosierungsanweisung, keine Rangliste nach Ziel.
   Absicherung durch `tests/fuelGate.spec.ts`. Nicht geändert: die Pro-Beschreibung auf
   der Preisseite (nennt weiter «Ernährung»); ein Hinweis auf Fuel dort wäre eine
   Preisseiten-Änderung und braucht Ihre Freigabe.
+- **Nachtrag (Schutzregeln, Vorschläge Nr. 16 und 162):** Die Kampf-, Fecht- und
+  Teamspannen sind als «niedrig, übertragen» geführt und sichtbar als KYDON-Regel
+  gekennzeichnet; das Abzeichen ist nie näher als die Regel selbst. Die Proteinspanne
+  trägt einen sichtbaren Hinweis und fehlt unter 18 Jahren oder ohne Geburtsdatum.
+  Offen beim Betreiber: eigene Spannen behalten (Nr. 16), 1,6–2,2 oder 1,4–2,0 g/kg (Nr. 162).
 - Morton et al. (2018) ist eine Meta-Analyse zu **Krafttraining**. Für Ausdauer
-  ist 1,6–2,2 g/kg damit übertragen; das Abzeichen zeigt «Übertragen» nur, wenn die
-  Regel so gekennzeichnet ist — für die Proteinspanne fehlt noch ein eigenes
-  Evidenzobjekt (ACSM 2016 nennt 1,2–2,0 für Ausdauer). Entscheidung 5 gilt, die
-  Kennzeichnung ist offen.
+  ist 1,6–2,2 g/kg damit übertragen. Das sagt der sichtbare Hinweissatz (Nachtrag
+  oben); ein eigenes Evidenzobjekt mit Abzeichen hat die Proteinspanne nicht
+  (ACSM 2016 nennt 1,2–2,0 für Ausdauer).
 
 - Quelle der Protein-Spanne 1,6–2,2: Morton et al. (2018, Meta-Analyse,
   PMID 28698222) belegt 1,6 als Plateau; die Obergrenze 2,2 ist der obere Rand

@@ -54,15 +54,18 @@ const wieder = (page: Page) => page.evaluate(() => { (window as unknown as Fenst
 async function sprung(page: Page, datei: Buffer) {
   await page.getByTestId('jump-choose-input').setInputFiles({ name: 'sprung.webm', mimeType: 'video/webm', buffer: datei })
   await page.getByRole('radio', { name: '×4' }).click({ timeout: 30_000 })
+  const beginn = Date.now()
   await page.getByTestId('jump-analyze').click()
-  await expect(page.getByTestId('jump-done').or(page.getByTestId('jump-error'))).toBeVisible({ timeout: 90_000 })
+  // Rund 450 Bilder nacheinander: Firefox und WebKit brauchen dafür auf den Läufern Minuten.
+  await expect(page.getByTestId('jump-done').or(page.getByTestId('jump-error'))).toBeVisible({ timeout: 400_000 })
+  console.log(`[${test.info().project.name}] gelesen in ${Math.round((Date.now() - beginn) / 1000)} s`)
 }
 
 for (const [name, bild] of [['im Flug', Math.round((AB + AUF) / 2)], ['kurz nach der Landung', AUF + 4]] as const)
   test(`Sprung, Erkennung fällt ${name} aus: kein halber Sprung, von Hand weiter, zweites Video wieder erkannt`, async ({ page }) => {
     test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'Bereich nur im Vorschaubau sichtbar (VITE_TRAINING_PLAN=preview)')
     test.fail(true, 'Mangel VA-2: behoben auf cloud/umbau-videostart 3920dc94, noch nicht in cloud/integration')
-    test.setTimeout(240_000)
+    test.setTimeout(1_300_000)
     const datei = video()
     await vorbereiten(page, bild)
     await page.goto('/plan/sprung', { waitUntil: 'domcontentloaded' })
