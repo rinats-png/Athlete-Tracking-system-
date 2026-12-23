@@ -14,8 +14,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stand: [mit]
-        browser: [phone, firefox, webkit]
+        stand: ['169c0b96', '795759bc', 'ce0cedd7']
+        browser: [webkit]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,21 +26,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium firefox webkit
-      - name: Ausgangsstand der App, Prüffälle bleiben
-        if: matrix.stand == 'ohne'
-        run: git checkout 169c0b96 -- src scripts/vorab.ts vite.config.ts
+      - run: git checkout ${{ matrix.stand }} -- src scripts/vorab.ts vite.config.ts
       - run: scripts/cloud/bau.sh "$PWD/dist"
-      - run: npx playwright test tests/widerrufKopien.spec.ts tests/geraet-raeumen.spec.ts --project=${{ matrix.browser }} --workers=2 --retries=0 --trace off --repeat-each=30 -g "klares Nein|Laborwerte|ohne Widerruf"
-        env:
-          KYDON_DIST: ${{ github.workspace }}/dist
-          KYDON_ALLE_BROWSER: '1'
-      - if: always()
-        run: npx playwright test tests/nachladen-vorrat.spec.ts tests/nachladen.spec.ts tests/spaetes-schreiben.spec.ts tests/widerrufKopien.spec.ts tests/geraet-raeumen.spec.ts --project=${{ matrix.browser }} --workers=2 --retries=0 --trace off
-        env:
-          KYDON_DIST: ${{ github.workspace }}/dist
-          KYDON_ALLE_BROWSER: '1'
-      - if: always()
-        run: npx playwright test tests/abnahme-ladezeit.spec.ts --project=${{ matrix.browser }} --workers=2 --retries=0 --trace off --repeat-each=40 -g "fehlt oder nennt"
+      - run: npx playwright test tests/abnahme-ladezeit.spec.ts --project=webkit --workers=2 --retries=0 --trace off --repeat-each=100 -g "fehlt oder nennt"
         env:
           KYDON_DIST: ${{ github.workspace }}/dist
           KYDON_ALLE_BROWSER: '1'
