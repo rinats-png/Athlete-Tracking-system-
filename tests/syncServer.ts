@@ -186,6 +186,13 @@ export class FakeServer {
     const matches = (row: Row) =>
       (own ? row.owner_id === user || (table === this.shares && method === 'GET' && row.coach_id === user) : row.owner_id === undefined || this.mayUse(user, row.owner_id)) &&
       filters.every(([key, value]) => {
+        // Nur die Form, die die App schickt: `(and(a.gt."x"),and(a.eq."x",b.gt."y"))`.
+        if (key === 'or') return [...value.matchAll(/and\(((?:[^()"]|"(?:[^"\\]|\\.)*")*)\)/g)].some(([, all]) =>
+          [...all.matchAll(/(\w+)\.(eq|gt)\."((?:[^"\\]|\\.)*)"/g)].every(([, k, op, raw]) => {
+            const c = String(row[k]).localeCompare(raw.replace(/\\(.)/g, '$1'))
+            return op === 'eq' ? c === 0 : c > 0
+          }),
+        )
         const [op, ...rest] = value.split('.')
         const arg = rest.join('.')
         const there = row[key]

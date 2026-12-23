@@ -5,6 +5,7 @@ import { readMemory } from './healthMemory'
 import { dismissEnded, removedSoFar, retractionPending } from './retractionQueue'
 import { storedUser } from './session'
 import { placeCopy } from './shareCopy'
+import { WITH_PAYLOAD, allShares } from './sharePages'
 import type { HealthKeys } from '@/lib/health/crypto'
 import {
   generateEnvelopeKeys,
@@ -168,11 +169,11 @@ export async function ownShares(): Promise<OwnShare[]> {
   if (!uid) return []
   const supabase = await getSupabase()
   if (!supabase) return []
-  const { data, error } = await supabase.from('health_shares').select('coach_id, athlete_id, category, envelope, updated_at').eq('owner_id', uid)
-  if (error || !Array.isArray(data)) return []
+  const { rows, complete } = await allShares<{ coach_id: string; athlete_id: string; category: string; envelope: string; updated_at: string }>(supabase, 'owner_id', uid, 'coach_id, athlete_id, category, envelope, updated_at')
+  if (!complete) return []
   const memory = readMemory(uid)
   return Promise.all(
-    data.map(async (r: { coach_id: string; athlete_id: string; category: string; envelope: string; updated_at: string }) => {
+    rows.map(async (r) => {
       const e = await sha256Hex(r.envelope)
       return { coachId: r.coach_id, athleteId: r.athlete_id, category: r.category as HealthCategory, updatedAt: r.updated_at, note: memory[r.athlete_id]?.shares.find((n) => n.e === e) }
     }),
@@ -200,11 +201,11 @@ export async function receivedShares(privateKey: CryptoKey): Promise<ReceivedSha
   if (!uid) return []
   const supabase = await getSupabase()
   if (!supabase) return []
-  const { data, error } = await supabase.from('health_shares').select('owner_id, athlete_id, category, envelope, payload, updated_at').eq('coach_id', uid)
-  if (error || !Array.isArray(data)) return []
+  const { rows, complete } = await allShares<{ owner_id: string; athlete_id: string; category: string; envelope: string; payload: string; updated_at: string }>(supabase, 'coach_id', uid, 'owner_id, athlete_id, category, envelope, payload, updated_at', WITH_PAYLOAD)
+  if (!complete) return []
 
   const out: ReceivedShare[] = []
-  for (const row of data as { owner_id: string; athlete_id: string; category: string; envelope: string; payload: string; updated_at: string }[]) {
+  for (const row of rows) {
     const shareKey = await openSealedKey(privateKey, row.envelope)
     const plain = shareKey ? await openPayload(shareKey, row.payload) : null
     out.push({

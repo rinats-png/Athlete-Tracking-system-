@@ -10,6 +10,7 @@ import { mayLeave, outgoing } from './outgoing'
 import { noteEnded, readRetractions, removedSoFar, withdrawalsOf, writeRetractions } from './retractionQueue'
 import { storedUser } from './session'
 import { placeCopy } from './shareCopy'
+import { allShares } from './sharePages'
 
 /**
  * Freigaben an Trainer zurückziehen, wenn die Einwilligung dahinter weg ist, und
@@ -77,8 +78,7 @@ async function retract(store: () => Store): Promise<boolean> {
   if (asked.length === 0 && !(own() && withdrawalsOf(store()) !== '')) return true
   const out = await outgoing('account')
   if (!out.ok || out.userId !== userId) return false
-  const { data, error } = await out.supabase.from('health_shares').select('coach_id, athlete_id, category, envelope, updated_at').eq('owner_id', userId)
-  if (error || !Array.isArray(data)) return false
+  const { rows, complete } = await allShares<ShareHead>(out.supabase, 'owner_id', userId, 'coach_id, athlete_id, category, envelope, updated_at')
 
   /** Je Person höchstens einmal nachsehen. `failed`: keine Antwort. */
   const looked = new Map<string, Awaited<ReturnType<typeof readServerMeta>>>()
@@ -149,7 +149,7 @@ async function retract(store: () => Store): Promise<boolean> {
 
   let done = true
   const open = new Set<string>()
-  for (const share of data as ShareHead[]) {
+  for (const share of rows) {
     let verdict = await judge(share)
     if (verdict === 'stays') continue
     let settled = false
@@ -170,6 +170,8 @@ async function retract(store: () => Store): Promise<boolean> {
     done = false
     open.add(`${share.athlete_id}/${share.category}`)
   }
+  // Was gelesen ist, ist behandelt. Eine Freigabe, die fehlt, kann noch laufen: alles bleibt vorgemerkt.
+  if (!complete) return false
   // Erledigt ist, was beim Lesen der Freigaben schon vorgemerkt war und wovon nichts offen blieb.
   const before = new Set(asked.map((p) => JSON.stringify(p)))
   writeRetractions(userId, readRetractions(userId).filter((p) => open.has(`${p.athleteId}/${p.category}`) || !before.has(JSON.stringify(p))))
