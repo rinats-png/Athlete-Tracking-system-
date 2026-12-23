@@ -17,6 +17,9 @@ const expect = base.configure({ timeout: 30_000 })
 
 test.beforeEach(() => { test.setTimeout(400_000) })
 
+/** 7,5 h Schlaf als Wert. Der blosse Text «7.5» steht zufällig auch in Zeitstempeln wie «…:07.552Z». */
+const SCHLAF = /[:[,]"?7\.5\b/
+
 const T = (min: number) => new Date(Date.now() + min * 60_000).toISOString()
 const day0 = new Date().toLocaleDateString('sv')
 const diary = (id: string, patch: object, at = AT) => ({ id, day: day0, weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: AT, updatedAt: at, ...patch }) as unknown as StoredAthlete['diary'][number]
@@ -191,7 +194,7 @@ test.describe('Derselbe Tag auf zwei Geräten', () => {
     await syncRun(b)
     await syncRun(a)
     expect((await athlete(a)).diary[0]).toMatchObject({ weightKg: 81, sleepHours: 7.5, stress: 3 })
-    expect(JSON.stringify(server.live('diary')[0].payload)).not.toContain('7.5')
+    expect(JSON.stringify(server.live('diary')[0].payload)).not.toMatch(SCHLAF)
   })
 
   test('G5 zwei Ergänzungen am selben Tageseintrag: beide bleiben, ohne Frage', async ({ browser }) => {
