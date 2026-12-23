@@ -7745,6 +7745,10 @@
     },
     "lineRule": {
       "3": "Beide voeten over de lijn, in de zaal"
+    },
+    "runDistance": {
+      "1": "1,5 mijl (2414 m)",
+      "2": "2,4 km (2400 m)"
     }
   },
   "variantSteps": {
@@ -7761,6 +7765,9 @@
     },
     "lineRule": {
       "3": "In de zaal over 5 m, vijf banen. Beide voeten helemaal over elke lijn. Vergeleken wordt met de snelste van twee lopen."
+    },
+    "runDistance": {
+      "2": "Zes volledige ronden in de binnenbaan van een 400 m-baan, zo snel mogelijk. Tijd van de start tot het einde van de zesde ronde."
     }
   },
   "fields": {
@@ -7769,7 +7776,8 @@
     "taaaKicks3": "Trappen in interval 3",
     "taaaKicks4": "Trappen in interval 4",
     "taaaKicks5": "Trappen in interval 5",
-    "taaaKicks6": "Trappen in interval 6"
+    "taaaKicks6": "Trappen in interval 6",
+    "runDistance": "Gelopen afstand"
   },
   "metrics": {
     "taaa_kicks_mean": "Trappen per interval, gemiddelde",

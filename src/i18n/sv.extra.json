@@ -7745,6 +7745,10 @@
     },
     "lineRule": {
       "3": "Båda fötterna över linjen, inomhus"
+    },
+    "runDistance": {
+      "1": "1,5 miles (2414 m)",
+      "2": "2,4 km (2400 m)"
     }
   },
   "variantSteps": {
@@ -7761,6 +7765,9 @@
     },
     "lineRule": {
       "3": "Inomhus över 5 m, fem längder. Båda fötterna helt över varje linje. Jämförelsen gäller det snabbaste av två lopp."
+    },
+    "runDistance": {
+      "2": "Sex hela varv på innerbanan på en 400 m-bana, så snabbt som möjligt. Tid från start till slutet av sjätte varvet."
     }
   },
   "fields": {
@@ -7769,7 +7776,8 @@
     "taaaKicks3": "Sparkar i intervall 3",
     "taaaKicks4": "Sparkar i intervall 4",
     "taaaKicks5": "Sparkar i intervall 5",
-    "taaaKicks6": "Sparkar i intervall 6"
+    "taaaKicks6": "Sparkar i intervall 6",
+    "runDistance": "Löpt sträcka"
   },
   "metrics": {
     "taaa_kicks_mean": "Sparkar per intervall, medel",

@@ -7745,6 +7745,10 @@
     },
     "lineRule": {
       "3": "Ambos pies tras la línea, en sala"
+    },
+    "runDistance": {
+      "1": "1,5 millas (2414 m)",
+      "2": "2,4 km (2400 m)"
     }
   },
   "variantSteps": {
@@ -7761,6 +7765,9 @@
     },
     "lineRule": {
       "3": "En sala sobre 5 m, cinco tramos. Ambos pies por completo tras cada línea. Se compara con la más rápida de dos carreras."
+    },
+    "runDistance": {
+      "2": "Seis vueltas completas por la calle interior de una pista de 400 m, lo más rápido posible. Tiempo desde la salida hasta el final de la sexta vuelta."
     }
   },
   "fields": {
@@ -7769,7 +7776,8 @@
     "taaaKicks3": "Patadas en el intervalo 3",
     "taaaKicks4": "Patadas en el intervalo 4",
     "taaaKicks5": "Patadas en el intervalo 5",
-    "taaaKicks6": "Patadas en el intervalo 6"
+    "taaaKicks6": "Patadas en el intervalo 6",
+    "runDistance": "Distancia recorrida"
   },
   "metrics": {
     "taaa_kicks_mean": "Patadas por intervalo, media",

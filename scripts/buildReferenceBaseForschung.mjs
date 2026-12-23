@@ -25,7 +25,7 @@ const lies = (pfad) => readFileSync(new URL(`docs/forschung/${pfad}`, wurzel), '
 const json = (name) => JSON.parse(lies(`zweitlesung/${name}.json`))
 const DATUM = '2026-12-22'
 /** Fassung dieser Übernahme; bei jeder Änderung des Bestands erhöhen. */
-const VERSION = 'forschung.13'
+const VERSION = 'forschung.14'
 
 const sicher = (bedingung, text) => {
   if (!bedingung) throw new Error(text)
@@ -998,7 +998,7 @@ const QUELLEN = [
   klimmzug, sprungReichhoehe, liegestuetzGestreckt, liegestuetzKnie, lauf1000, rudern, squatJump, beepTest, medizinball, sprungFussball, crossfit, plank, wingate, griffStehend,
   sportstudierende, taekwondoTTest, jiuJitsu,
   bronco, shuttle55, klimmzugModifiziert, bankdruecken10, carry, sprung105, klimmzugZusatz, laktat, fvErgometer,
-  plankBand, taaa, cooper,
+  plankBand, taaa, cooper, cooperAnteile, lauf24,
   ...(SCHWIMMEN_FREIGEGEBEN ? [schwimmen] : []),
 ]
 
@@ -1440,6 +1440,49 @@ function cooper() {
       fund: { tabelle: 'Table 1', zeile: '12MR score', spalte: 'Median' },
     }),
   ]
+}
+
+/** Cooper-Test Finnland 2011: gezählte Anteile unter 2200, 2800 und über 3099 m; die Wertungen der Quelle werden nicht übernommen. */
+function cooperAnteile() {
+  const erst = (schluessel) => zusatz()({ test: 'cooper_12min', geschlecht: 'm', schluessel, statistik: 'anzahl' })
+  const blind = variante('cooper_12min')
+  const klassen = ['unter 2200', '2200-2799', '2800-3099', 'ueber 3099'].map((k) => beide(`Cooper 2011 ${k}`, erst(k).wert, blind('m', k, 'anzahl').wert))
+  const n = klassen.reduce((a, b) => a + b, 0)
+  sicher(n === 10808, `Cooper 2011: Summe ${n}`)
+  // Anteil unterhalb der Grenze, auf ganze Prozent gerundet: 20,6 / 80,5 / 97,0.
+  const bis = (i) => Math.round((klassen.slice(0, i).reduce((a, b) => a + b, 0) / n) * 100)
+  return [eintrag({
+    id: 'cooper-finnland-2011-male', gruppe: 'cooper_finnland_anteile', test: 'cooper_12min', kennzahl: 'distanceM', einheit: 'm', kohorte: 'population', qualitaet: 'C',
+    messverfahren: 'Zwölf-Minuten-Lauf zu Beginn des Wehrdienstes', land: 'Finnland', bereich: 'Männer im Wehrdienst, Januar und Juli 2011',
+    alter: { min: 18, max: 21, angabeQuelle: 'Jahrgänge 1990 bis 1992, im Mittel 19,6 Jahre' }, geschlecht: 'male',
+    statistik: perzentile('Gezählte Anteile unterhalb der drei Grenzen der Quelle, auf ganze Prozent gerundet', [[bis(1), 2200], [bis(2), 2800], [bis(3), 3100]]),
+    n, nBedeutung: 'Personen mit Laufergebnis', herkunft: EIGENE_RECHNUNG,
+    punkt: 'welle2/zusatzvarianten.csv; blindlesung/varianten.csv',
+    ...beleg({ kurz: 'Huttunen et al.', band: 'Odontology 111:192–200', jahr: 2023, doi: '10.1007/s10266-022-00717-5', titel: 'The association between dental caries and physical activity, physical fitness, and background factors among Finnish male conscripts' }),
+    fund: { tabelle: 'Table 3', zeile: 'Total (n)', spalte: 'Cooper' },
+  })]
+}
+
+/** 2,4 km Singapur: gezählte Grenzen der Fünftel. Rang als Leistung: das schnellste Fünftel endet bei P80. */
+function lauf24() {
+  const erst = (schluessel) => zusatz()({ test: 'run_1_5_mile', geschlecht: 'm', schluessel, statistik: 'obergrenze' })
+  const blind = variante('run_1_5_mile')
+  const stufen = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5'].map((q) => {
+    const [e, b] = [erst(q), blind('m', q, 'obergrenze')]
+    return { grenze: beide(`2,4 km ${q}`, e.wert, b.wert), n: beide(`2,4 km ${q} n`, e.n, b.n) }
+  })
+  const n = stufen.reduce((a, x) => a + x.n, 0)
+  sicher(n === 212631, `2,4 km: Summe ${n}`)
+  return [eintrag({
+    id: 'lauf24-singapur-male', gruppe: 'lauf24_singapur', test: 'run_1_5_mile', kennzahl: 'durationSeconds', einheit: 's', richtung: 'lower_is_better', kohorte: 'population', qualitaet: 'C',
+    vorgaben: { runDistance: 2 }, messverfahren: '2,4 km als sechs Runden auf der 400-m-Bahn, so schnell wie möglich', land: 'Singapur', bereich: 'Männliche Wehrpflichtige, 1998 bis 2015',
+    alter: { min: 18, max: 24, angabeQuelle: 'beim Lauf im Mittel 20,7 Jahre, SD 1,8', annahme: 'Die Quelle nennt für den Lauf keine Altersgrenzen; 18 bis 24 ist eine Annahme von KYDON.' }, geschlecht: 'male',
+    statistik: perzentile('Gezählte Grenzen der Fünftel; Perzentil als Leistungsrang, die schnellste Zeit steht oben', [3, 2, 1, 0].map((i) => [80 - i * 20, stufen[i].grenze])),
+    n, nBedeutung: 'Personen, je der erste gespeicherte Lauf',
+    punkt: 'welle2/zusatzvarianten.csv; blindlesung/varianten.csv',
+    ...beleg({ kurz: 'Gorny et al.', band: 'Front Public Health 11:1076065', jahr: 2023, doi: '10.3389/fpubh.2023.1076065', titel: 'Cardiorespiratory fitness, body mass index, cardiovascular disease, and mortality in young men: A cohort study' }),
+    fund: { tabelle: 'Table 1', zeile: 'Run-time in s, Range', spalte: 'Q1–Q5' },
+  })]
 }
 
 // --- Schreiben -------------------------------------------------------------------

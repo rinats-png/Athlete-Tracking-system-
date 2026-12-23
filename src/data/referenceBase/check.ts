@@ -104,6 +104,7 @@ export const KENNZAHLEN: Record<
   ...Object.fromEntries(
     ([
       ['run_1000m', 130, 900],
+      ['run_1_5_mile', 360, 2400],
       ['fran', 90, 1800],
       ['grace', 60, 1800],
       ['swim_50m', 15, 120],

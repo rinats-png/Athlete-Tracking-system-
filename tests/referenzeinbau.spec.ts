@@ -8,6 +8,9 @@ import { referenceAt } from '../src/data/referencesArchive'
 import { possibleReferences, profileWouldHelp } from '../src/features/tests/preparation'
 import { selectReferences, type RatingGap, type SubjectContext } from '../src/domain/referenceSelection'
 import { getTest } from '../src/data/testCatalog'
+import { deriveMetrics } from '../src/lib/metrics/derive'
+import { timeTrialOf } from '../src/domain/targetPace'
+import { rankShort, shownRank } from '../src/domain/rankDisplay'
 import { entryConflict } from '../src/domain/variantCheck'
 import { hasErrors, validateTestInput } from '../src/domain/validation'
 import type { PerformanceLevel } from '../src/types/domain'
@@ -557,6 +560,10 @@ test.describe('Feste Messvarianten', () => {
       id: 'fv-ergometer-marathon-female', slug: 'fv_profile_ergometer', werte: { pmaxW: 500, fvForm: 1 }, s: sport('marathon', 'recreational', 40, { sex: 'female' }), mitte: 507, klein: true,
       nicht: [['Mann', {}, { sex: 'male' }], ['59 Jahre', {}, { ageYears: 59 }], ['Vereinsniveau', {}, haupt('marathon', 'competitive')]],
     },
+    {
+      id: 'lauf24-singapur-male', slug: 'run_1_5_mile', werte: { durationSeconds: 650, runDistance: 2 }, s: person(null, null, 20), mitte: 643, klein: false,
+      nicht: [['1,5 Meilen', { runDistance: 1 }], ['Strecke fehlt', { runDistance: undefined }], ['17 Jahre', {}, { ageYears: 17 }], ['25 Jahre', {}, { ageYears: 25 }], ['Frau', {}, { sex: 'female' }]],
+    },
   ]
 
   for (const f of FAELLE) {
@@ -658,12 +665,41 @@ test('Zusatzvarianten: Vergleich nur mit dem Ablauf der Quelle, nie eine Stufe',
   expect(selectReferences('strength_10rm', { press10RmKg: 40, pressExercise: 4 }, person(null, null, 20, { bodyWeightKg: 55 })).all).toEqual([])
 })
 
-test('Cooper-Test: Mittel aus Korea und Median aus Finnland, nur zur Orientierung', () => {
+test('Cooper-Test: Mittel aus Korea, Median und gezählte Anteile aus Finnland, nur zur Orientierung', () => {
   const ids = (alter: number, sex: 'male' | 'female') => selectReferences('cooper_12min', { distanceM: 2500 }, person(null, null, alter, { sex })).all.map((x) => x.ruleId).sort()
-  expect(ids(20, 'male')).toEqual(['cooper-finnland-male'])
+  expect(ids(20, 'male')).toEqual(['cooper-finnland-2011-male', 'cooper-finnland-male'])
   expect(ids(24, 'male')).toEqual(['cooper-finnland-male', 'cooper-korea-male'])
   expect(ids(40, 'female')).toEqual(['cooper-korea-female'])
   expect(ids(60, 'male')).toEqual([])
+})
+
+/** Bereich, wie er am Ergebnis steht, und ob daneben ein Viertel oder ein errechneter Rang steht. */
+const platz = (slug: string, werte: Record<string, number>, id: string) => {
+  const c = selectReferences(slug, werte, person(null, null, 20)).all.find((x) => x.ruleId === id)!.comparison
+  return [rankShort(c), shownRank(c).quarters.length, c.percentile]
+}
+
+test('Cooper-Test Finnland 2011: nur die gezählten Grenzen, dazwischen kein Rang', () => {
+  const id = 'cooper-finnland-2011-male'
+  expect(platz('cooper_12min', { distanceM: 2000 }, id)).toEqual(['<P21', 0, null])
+  expect(platz('cooper_12min', { distanceM: 2300 }, id)).toEqual(['P21–P80', 0, null])
+  expect(platz('cooper_12min', { distanceM: 2750 }, id)).toEqual(['P21–P80', 0, null])
+  // P97 stünde jenseits von P95 und bleibt nach der Gruppengrössenregel weg.
+  expect(platz('cooper_12min', { distanceM: 3200 }, id)).toEqual(['>P80', 0, null])
+})
+
+test('2,4 km: die Fünftel laufen von langsam nach schnell, ohne Viertel und ohne Rang dazwischen', () => {
+  const bei = (durationSeconds: number) => platz('run_1_5_mile', { durationSeconds, runDistance: 2 }, 'lauf24-singapur-male')
+  expect([560, 610, 660, 700, 800].map((s) => bei(s)[0])).toEqual(['>P80', 'P60–P80', 'P40–P60', 'P20–P40', '<P20'])
+  expect(bei(610).slice(1)).toEqual([0, null])
+})
+
+test('2,4 km: Pace und Laufmodell rechnen mit 2400 m, ohne Angabe weiter mit 2414 m', () => {
+  const pace = (werte: Record<string, number>) => deriveMetrics(getTest('run_1_5_mile')!, { durationSeconds: 600, ...werte }, { bodyWeightKg: 70, ageYears: 20, sex: 'male' }).avg_pace_s_per_km
+  expect(pace({ runDistance: 2 })).toBeCloseTo(250, 1)
+  for (const werte of [{}, { runDistance: 1 }] as Record<string, number>[]) expect(pace(werte)).toBeCloseTo(600 / 2.414, 1)
+  const strecke = (werte: Record<string, number>) => timeTrialOf({ testSlug: 'run_1_5_mile', performedAt: '2026-01-01T00:00:00.000Z', values: { durationSeconds: 600, ...werte } })?.distanceM
+  expect([strecke({ runDistance: 2 }), strecke({ runDistance: 1 }), strecke({})]).toEqual([2400, 2414, 2414])
 })
 
 test('Ergebnis 10RM: kein Vergleich mit anderen, dafür der Grund', async ({ page }) => {

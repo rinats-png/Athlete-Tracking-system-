@@ -7745,6 +7745,10 @@
     },
     "lineRule": {
       "3": "Les deux pieds au-delà de la ligne, en salle"
+    },
+    "runDistance": {
+      "1": "1,5 mile (2414 m)",
+      "2": "2,4 km (2400 m)"
     }
   },
   "variantSteps": {
@@ -7761,6 +7765,9 @@
     },
     "lineRule": {
       "3": "En salle sur 5 m, cinq longueurs. Les deux pieds entièrement au-delà de chaque ligne. La comparaison porte sur le plus rapide de deux passages."
+    },
+    "runDistance": {
+      "2": "Six tours complets au couloir intérieur d’une piste de 400 m, le plus vite possible. Temps du départ à la fin du sixième tour."
     }
   },
   "fields": {
@@ -7769,7 +7776,8 @@
     "taaaKicks3": "Coups de pied, intervalle 3",
     "taaaKicks4": "Coups de pied, intervalle 4",
     "taaaKicks5": "Coups de pied, intervalle 5",
-    "taaaKicks6": "Coups de pied, intervalle 6"
+    "taaaKicks6": "Coups de pied, intervalle 6",
+    "runDistance": "Distance courue"
   },
   "metrics": {
     "taaa_kicks_mean": "Coups de pied par intervalle, moyenne",

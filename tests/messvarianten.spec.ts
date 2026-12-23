@@ -71,6 +71,7 @@ const WECHSEL: [string, string, Record<string, number>, Record<string, number>][
   ['fv_profile_ergometer', 'pmaxW', { fvForm: 1 }, { fvForm: 2 }],
   ['lactate_step_test', 'thresholdSpeed', { lactateForm: 1 }, { lactateForm: 2 }],
   ['flying_sprint_20m', 'durationSeconds', { flyingRunUp: 1 }, { flyingRunUp: 2 }],
+  ['run_1_5_mile', 'durationSeconds', { runDistance: 1 }, { runDistance: 2 }],
 ]
 
 /** Pflichtangaben, ohne die ein Ergebnis als unbekannt gilt und gar nicht verglichen wird. */
@@ -93,7 +94,7 @@ test.describe('Fachlogik', () => {
         expect(hasErrors(valueIssues(t, f.key, c))).toBe(false)
       }
       expect(hasErrors(valueIssues(t, f.key, 9))).toBe(true)
-      expect(Object.keys(de.fields)).toContain(f.key)
+      expect([...Object.keys(de.fields), ...Object.keys(extra.fields)]).toContain(f.key)
     }
     // Neuere Varianten stehen im nachgeladenen Zusatzwörterbuch; doppelt steht keine da.
     const namen = (d: unknown, key: string) => Object.keys((d as Record<string, object | undefined>)[key] ?? {})

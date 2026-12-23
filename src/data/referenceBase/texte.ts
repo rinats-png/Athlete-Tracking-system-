@@ -357,6 +357,20 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
       en: 'Born in 1981, measured in the first weeks of military service, 19.5 years on average. Anyone below 1200 m is excluded, so the median tends to be too high. The source says little about the procedure.',
     },
   },
+  cooper_finnland_anteile: {
+    name: { de: 'Männer zu Beginn des Wehrdienstes, Finnland 2011', en: 'Men at the start of military service, Finland 2011' },
+    hinweis: {
+      de: 'Jahrgänge 1990 bis 1992. Die Quelle zählt, wie viele unter 2200 und unter 2800 m blieben; die Prozente hat KYDON daraus gerechnet, dazwischen ist nichts bekannt. Von 13 564 Männern fehlt bei 2756 das Laufergebnis. Den Ablauf beschreibt die Quelle kaum.',
+      en: 'Born 1990 to 1992. The source counts how many stayed below 2200 and below 2800 m; KYDON calculated the percentages from this, nothing is known in between. Of 13,564 men, 2,756 have no run result. The source says little about the procedure.',
+    },
+  },
+  lauf24_singapur: {
+    name: { de: 'Wehrpflichtige Männer in Singapur, 2,4 km', en: 'Male conscripts in Singapore, 2.4 km' },
+    hinweis: {
+      de: 'Erster gespeicherter Lauf je Person, im Mittel mit 20,7 Jahren, als Teil einer Testreihe. Die Quelle nennt nur die Grenzen der fünf gleich grossen Gruppen. Rund zwei Drittel der Männer fielen heraus, meist wegen fehlender Daten.',
+      en: 'First recorded run per person, aged 20.7 years on average, as part of a test series. The source only gives the limits of the five equally sized groups. About two thirds of the men were excluded, mostly because of missing data.',
+    },
+  },
   bank10rm_studenten: {
     name: { de: 'Studenten in den USA im Kraftkurs, gleiche Gewichtsklasse', en: 'Students in the USA on a strength course, same weight class' },
     hinweis: {

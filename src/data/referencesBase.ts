@@ -153,6 +153,9 @@ export const BINDUNG: Record<string, Bindung> = {
   // Lee et al. 2025: Strecke auf der Bahn, nicht die der Uhr. Nikolakaros et al. 2017: Strecken unter 1200 m fehlen.
   cooper_korea: 'mittelwert',
   cooper_finnland: 'orientierung',
+  // Huttunen et al. 2023: nur drei gezählte Grenzen. Gorny et al. 2023: Grenzen der Fünftel, nur bei 2,4 km.
+  cooper_finnland_anteile: 'orientierung',
+  lauf24_singapur: 'orientierung',
   // Talaber et al. 2022: eine einzige Einheit, Alter nicht genannt.
   klimmzug1rm_polizei: 'mittelwert',
   // Schwesig et al. 2019: Laufband, 4 mmol/l, dritte und vierte Liga.

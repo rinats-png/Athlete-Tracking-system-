@@ -7745,6 +7745,10 @@
     },
     "lineRule": {
       "3": "Both feet over the line, indoors"
+    },
+    "runDistance": {
+      "1": "1.5 miles (2414 m)",
+      "2": "2.4 km (2400 m)"
     }
   },
   "variantSteps": {
@@ -7761,6 +7765,9 @@
     },
     "lineRule": {
       "3": "Indoors over 5 m, five lengths. Both feet fully over each line. The comparison uses the faster of two runs."
+    },
+    "runDistance": {
+      "2": "Six full laps in the inside lane of a 400 m track, as fast as possible. Time from the start to the end of the sixth lap."
     }
   },
   "fields": {
@@ -7769,7 +7776,8 @@
     "taaaKicks3": "Kicks in interval 3",
     "taaaKicks4": "Kicks in interval 4",
     "taaaKicks5": "Kicks in interval 5",
-    "taaaKicks6": "Kicks in interval 6"
+    "taaaKicks6": "Kicks in interval 6",
+    "runDistance": "Distance run"
   },
   "metrics": {
     "taaa_kicks_mean": "Kicks per interval, mean",

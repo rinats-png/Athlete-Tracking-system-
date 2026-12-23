@@ -379,6 +379,7 @@ export const ENDURANCE_TESTS: TestBlueprint[] = [
     primaryUnit: 's',
     fields: [
       { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: 240, max: 2400 },
+      variantField('runDistance'),
       ...HR_RPE,
     ],
     protocol: { mode: 'stopwatch', targetDistanceM: 2414 },

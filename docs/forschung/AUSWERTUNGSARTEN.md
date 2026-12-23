@@ -1,6 +1,6 @@
 # Auswertungsarten je Test
 
-Erzeugt mit `npm run status:auswertungen -- --stand`. Nicht von Hand ändern. Referenzstand 2026-12-23T14:00. Bedeutung und Regeln: `docs/BEWERTUNGSARCHITEKTUR.md`.
+Erzeugt mit `npm run status:auswertungen -- --stand`. Nicht von Hand ändern. Referenzstand 2026-12-23T15:00. Bedeutung und Regeln: `docs/BEWERTUNGSARCHITEKTUR.md`.
 
 - **ja**: Die App kann die Auswertung heute für mindestens eine passende Person zeigen. Es heisst nicht, dass jede Person sie bekommt.
 - **bedingt**: Quelle oder Nutzen vorhanden, eine benannte Bedingung ist offen. Bei Entwicklung und Ziel heisst es: nur aussagekräftig, wenn die Bedingung bei jeder Messung gleich ist.
@@ -19,14 +19,14 @@ Ein Test kann mehrere Arten tragen; die Spalten ergeben zusammen nicht 161.
 
 | Auswertungsart | ja | bedingt | nein | unzulässig |
 |---|---|---|---|---|
-| Norm | 0 | 15 | 142 | 5 |
+| Norm | 0 | 17 | 140 | 5 |
 | Empirisch | 4 | 10 | 143 | 5 |
-| Orientierung | 19 | 27 | 111 | 5 |
+| Orientierung | 20 | 27 | 110 | 5 |
 | Modelliert | 4 | 0 | 153 | 5 |
 | Entwicklung | 90 | 72 | 0 | 0 |
 | Ziel | 90 | 72 | 0 | 0 |
 
-Keine sinnvolle Auswertung: **0** von 162 Tests. Heute nur Entwicklung und Ziel, kein Fremdvergleich: 138.
+Keine sinnvolle Auswertung: **0** von 162 Tests. Heute nur Entwicklung und Ziel, kein Fremdvergleich: 137.
 
 ## Was für die bedingten Orientierungen fehlt
 
@@ -48,7 +48,7 @@ Keine.
 
 | Test | Norm | Empirisch | Orientierung | Modelliert | Entwicklung | Ziel |
 |---|---|---|---|---|---|---|
-| Cooper-Test (12 Minuten) (`cooper_12min`) | nein | nein | ja | nein | ja | ja |
+| Cooper-Test (12 Minuten) (`cooper_12min`) | bedingt | nein | ja | nein | ja | ja |
 | 20 m Shuttle Run (Beep-Test) (`beep_test_20m`) | bedingt | nein | nein | nein | ja | ja |
 | 2000 m Rudern (`row_2000m`) | nein | nein | ja | nein | ja | ja |
 | Kniebeuge (Back Squat) 1RM (`back_squat_1rm`) | nein | ja | nein | nein | ja | ja |
@@ -75,7 +75,7 @@ Keine.
 | Umsetzen (Clean) (`clean_1rm`) | nein | nein | nein | nein | ja | ja |
 | Klimmzüge maximal (`pull_up_max_reps`) | bedingt | nein | ja | nein | ja | ja |
 | Klimmzug mit Zusatzgewicht (`weighted_pull_up_1rm`) | nein | nein | ja | nein | ja | ja |
-| 1,5 Meilen Lauf (2414 m) (`run_1_5_mile`) | nein | nein | nein | nein | ja | ja |
+| 1,5 Meilen Lauf (2414 m) (`run_1_5_mile`) | bedingt | nein | ja | nein | ja | ja |
 | 5 km Lauf (`run_5k`) | nein | nein | nein | nein | ja | ja |
 | Fran (21-15-9) (`fran`) | nein | nein | nein | nein | ja | ja |
 | Grace (30 Clean & Jerks) (`grace`) | nein | nein | nein | nein | ja | ja |
@@ -217,7 +217,7 @@ Entwicklung und Ziel haben dieselbe Bedingung und stehen deshalb in einer Spalte
 
 | Test | Norm | Empirisch | Orientierung | Modelliert | Entwicklung und Ziel |
 |---|---|---|---|---|---|
-| `cooper_12min` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 51 bis 1629 Personen je Gruppe [10.3389/fpubh.2017.00206, 10.3390/healthcare13070722] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
+| `cooper_12min` | bedingt: Verteilung vorhanden, als Orientierung gebunden; für eine Norm müssten Protokoll und Gruppe zur Quelle passen [10.1007/s10266-022-00717-5] | nein: Kein geeigneter Datensatz im Bestand | ja: Platz zwischen den Marken der Quelle, ohne Stufe, 51 bis 10808 Personen je Gruppe [10.1007/s10266-022-00717-5, 10.3389/fpubh.2017.00206, 10.3390/healthcare13070722] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `beep_test_20m` | bedingt: Verteilung vorhanden, gesperrt: Personenzahl zu klein oder nicht belegt [10.3389/fpsyg.2021.627834] | nein: Kein geeigneter Datensatz im Bestand | nein: Ablauf passt, aber die Quelle nennt keine Personenzahl je Altersjahr und Geschlecht [10.3389/fpsyg.2021.627834] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `row_2000m` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 36 bis 75 Personen je Gruppe [10.3390/ijerph19138115, 10.3390/jfmk11010039] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `back_squat_1rm` | nein: Keine geprüfte Norm im Bestand | ja: Einordnung im Wettkampffeld, so fein wie die Gruppengrösse zulässt, 32 bis 67609 Personen je Gruppe [openpowerlifting.org] | nein: Nur Wettkampfdaten, siehe empirischer Vergleich [10.1016/j.jsams.2024.07.005] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
@@ -244,7 +244,7 @@ Entwicklung und Ziel haben dieselbe Bedingung und stehen deshalb in einer Spalte
 | `clean_1rm` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Für den vollen Clean keine Norm gefunden [10.13189/saj.2025.130125] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `pull_up_max_reps` | bedingt: Verteilung vorhanden, als Orientierung gebunden; für eine Norm müssten Protokoll und Gruppe zur Quelle passen [10.1007/s00421-021-04784-4] | nein: Kein geeigneter Datensatz im Bestand | ja: Platz zwischen den Marken der Quelle, ohne Stufe, 11927 bis 18847 Personen je Gruppe [10.1007/s00421-021-04784-4] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `weighted_pull_up_1rm` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 47 Personen [10.1186/s13102-022-00502-5] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
-| `run_1_5_mile` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Kein nutzbarer Fremdvergleich [10.7759/cureus.63391] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
+| `run_1_5_mile` | bedingt: Verteilung vorhanden, als Orientierung gebunden; für eine Norm müssten Protokoll und Gruppe zur Quelle passen [10.3389/fpubh.2023.1076065] | nein: Kein geeigneter Datensatz im Bestand | ja: Platz zwischen den Marken der Quelle, ohne Stufe, 212631 Personen [10.3389/fpubh.2023.1076065] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `run_5k` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Keine Vergleichswerte zum Zeitlauf der App über 5 km. Die zwei freien Verteilungen beruhen auf Selbstauskunft (Rennzeiten bzw. bestes Tempo) und sind kein Fremdvergleich [10.1186/s13102-016-0052-y] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `fran` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Selbst gemeldete Zeiten, Personenzahl je Workout fehlt, andere Last bei den Frauen [10.1186/s40798-018-0156-x] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `grace` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Selbst gemeldete Zeiten, Personenzahl je Workout fehlt [10.1186/s40798-018-0156-x] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |

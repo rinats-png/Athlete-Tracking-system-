@@ -1,5 +1,5 @@
 [
-  {"test": "cooper_12min", "status": "variante_moeglich", "quelle": "10.1371/journal.pone.0142393", "grund": "Für den 12-min-Lauf selbst liegt keine frei lizenzierte Norm vor", "stand": "2026-12-22"},
+  {"test": "cooper_12min", "status": "nicht_ausreichend_geprueft", "quelle": "10.1007/s10266-022-00717-5", "grund": "Quelle geprüft und eingebaut; gilt nur, falls die Bindung in der App wieder entfällt", "stand": "2026-12-23"},
   {"test": "beep_test_20m", "status": "nicht_ausreichend_geprueft", "quelle": "10.3389/fpsyg.2021.627834", "grund": "Quelle geprüft; sie nennt keine Personenzahl je Lebensjahr, deshalb kein Vergleich", "stand": "2026-12-22"},
   {"test": "row_2000m", "status": "nicht_ausreichend_geprueft", "quelle": "10.3390/ijerph19138115", "grund": "Quelle geprüft und eingebaut; gilt nur, falls die Bindung in der App wieder entfällt", "stand": "2026-12-22"},
   {"test": "back_squat_1rm", "status": "nicht_ausreichend_geprueft", "quelle": "10.1016/j.jsams.2024.07.005", "grund": "Quelle geprüft und eingebaut; gilt nur, falls die Bindung in der App wieder entfällt", "stand": "2026-12-22"},
@@ -26,7 +26,7 @@
   {"test": "clean_1rm", "status": "protokoll_abweichend", "quelle": "10.13189/saj.2025.130125", "grund": "Für den vollen Clean keine Norm gefunden", "stand": "2026-12-22"},
   {"test": "pull_up_max_reps", "status": "nicht_ausreichend_geprueft", "quelle": "10.1007/s00421-021-04784-4", "grund": "Quelle geprüft und eingebaut; gilt nur, falls die Bindung in der App wieder entfällt", "stand": "2026-12-22"},
   {"test": "weighted_pull_up_1rm", "status": "variante_moeglich", "quelle": "10.1186/s13102-022-00502-5", "grund": "Eine freie Quelle: australische Spezialpolizei (47 Männer), direktes 1RM als Gesamtlast und je Körpermasse", "stand": "2026-12-22"},
-  {"test": "run_1_5_mile", "status": "protokoll_abweichend", "quelle": "10.7759/cureus.63391", "grund": "Kein nutzbarer Fremdvergleich", "stand": "2026-12-22"},
+  {"test": "run_1_5_mile", "status": "variante_moeglich", "quelle": "10.3389/fpubh.2023.1076065", "grund": "Eingebaut als eigene Variante 2,4 km; für 2414 m gibt es keinen nutzbaren Fremdvergleich", "stand": "2026-12-23"},
   {"test": "run_5k", "status": "protokoll_abweichend", "quelle": "10.1186/s13102-016-0052-y", "grund": "Keine Vergleichswerte zum Zeitlauf der App über 5 km. Die zwei freien Verteilungen beruhen auf Selbstauskunft (Rennzeiten bzw. bestes Tempo) und sind kein Fremdvergleich", "stand": "2026-12-22"},
   {"test": "fran", "status": "nicht_ausreichend_geprueft", "quelle": "10.1186/s40798-018-0156-x", "grund": "Quelle geprüft; sie nennt keine Personenzahl je Workout, deshalb kein Vergleich", "stand": "2026-12-22"},
   {"test": "grace", "status": "nicht_ausreichend_geprueft", "quelle": "10.1186/s40798-018-0156-x", "grund": "Quelle geprüft; sie nennt keine Personenzahl je Workout, deshalb kein Vergleich", "stand": "2026-12-22"},

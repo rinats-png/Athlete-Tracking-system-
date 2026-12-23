@@ -421,6 +421,8 @@ Der Ablauf der Quelle ist je eine eigene Variante. Bestehende Varianten und Altd
 | Mehrfachsprung 10/5, bester von drei Durchgängen | Freizeitsportler, optisches Gitter | je Geschlecht | Mittel und Streuung |
 | TAAA, Tritte je Intervall | 10.1371/journal.pone.0264910 | Taekwondo, Männer ab 18, n = 39 | Mittel und Streuung |
 | Cooper-Test | 10.3390/healthcare13070722 (mit Berichtigung), 10.3389/fpubh.2017.00206 | Südkorea 23–54 Jahre; Finnland, junge Männer, n = 1629 | Mittel; Median |
+| Cooper-Test, gezählte Anteile | 10.1007/s10266-022-00717-5, Tabelle 3 | Finnland 2011, Männer der Jahrgänge 1990–1992, n = 10 808 | Bereiche unter P21, P21–P80, über P80 |
+| 1,5-Meilen-Lauf, Variante 2,4 km | 10.3389/fpubh.2023.1076065, Tabelle 1 | Singapur, wehrpflichtige Männer, n = 212 631 | Bereiche zwischen P20, P40, P60 und P80 |
 
 - **TAAA:** Sechs Trittzahlen sind Pflicht, das Ergebnis ist ihr Mittel. Alte Punktwerte behalten Zahl und Einheit, gelten als frühere Anleitung und tragen weder Entwicklung noch Ziel. Es braucht keine Migration: Die früheren Felder stehen in `FORMER_DEFINITION` (`src/data/testCatalog.ts`), gelesen wird über `testOf`. Ein altes Ziel in Punkten bleibt gespeichert.
 - **Klimmzug, Norwegen:** Die Gruppe heisst jetzt «vorausgewählt»; «bis zur Erschöpfung» ist gestrichen, das steht nicht in der Quelle.
@@ -428,3 +430,6 @@ Der Ablauf der Quelle ist je eine eigene Variante. Bestehende Varianten und Altd
 - **Judogi-Klimmzug:** zurückgehalten. Die Quelle zählt bei grösster Ellbogenbeugung, die App mit dem Kinn über der Griffhöhe.
 - **5 × 5 m:** Vergleich nur mit der neuen Variante «beide Füsse über die Linie, in der Halle». Messungen ohne diese Angabe bekommen keinen Vergleich.
 - **Klimmzug an der Stange:** bleibt Orientierung, nur Obergriff; am Vergleich steht, dass die Quelle an einem Balken gemessen hat.
+- **2,4 km:** nie aus 2414 m umgerechnet und umgekehrt. Pace und Laufmodell rechnen bei dieser Variante mit 2400 m. Die Quelle nennt für den Lauf keine Altersgrenzen (Mittel 20,7, SD 1,8); 18–24 Jahre ist eine Annahme von KYDON.
+- **Cooper Finnland 2011:** Die Prozente sind aus den gedruckten Personenzahlen gerechnet (20,6 / 80,5 / 97,0 %) und auf ganze gerundet. Die dritte Grenze (3100 m) steht im Bestand, erscheint aber nicht: Gezeigt wird höchstens bis P95. Die Wertungen der Quelle («poor» bis «excellent») sind nicht übernommen. Das Alter 18–21 folgt aus den Jahrgängen.
+- Beide Tabellen wurden ein zweites Mal am Original gelesen (PubMed Central), aber nicht blind: Die Werte der ersten Lesung waren bekannt.

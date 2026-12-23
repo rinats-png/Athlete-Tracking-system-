@@ -7745,6 +7745,10 @@
     },
     "lineRule": {
       "3": "Begge føttene over linjen, innendørs"
+    },
+    "runDistance": {
+      "1": "1,5 miles (2414 m)",
+      "2": "2,4 km (2400 m)"
     }
   },
   "variantSteps": {
@@ -7761,6 +7765,9 @@
     },
     "lineRule": {
       "3": "Innendørs over 5 m, fem lengder. Begge føttene helt over hver linje. Det sammenlignes med det raskeste av to løp."
+    },
+    "runDistance": {
+      "2": "Seks hele runder i indre bane på en 400 m-bane, så fort som mulig. Tid fra start til slutten av sjette runde."
     }
   },
   "fields": {
@@ -7769,7 +7776,8 @@
     "taaaKicks3": "Spark i intervall 3",
     "taaaKicks4": "Spark i intervall 4",
     "taaaKicks5": "Spark i intervall 5",
-    "taaaKicks6": "Spark i intervall 6"
+    "taaaKicks6": "Spark i intervall 6",
+    "runDistance": "Løpt distanse"
   },
   "metrics": {
     "taaa_kicks_mean": "Spark per intervall, snitt",

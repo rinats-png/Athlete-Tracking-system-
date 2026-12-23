@@ -7745,6 +7745,10 @@
     },
     "lineRule": {
       "3": "Beide Füsse über die Linie, in der Halle"
+    },
+    "runDistance": {
+      "1": "1,5 Meilen (2414 m)",
+      "2": "2,4 km (2400 m)"
     }
   },
   "variantSteps": {
@@ -7761,6 +7765,9 @@
     },
     "lineRule": {
       "3": "In der Halle auf 5 m, fünf Strecken. An jeder Linie beide Füsse ganz darüber. Verglichen wird mit dem schnelleren von zwei Läufen."
+    },
+    "runDistance": {
+      "2": "Sechs volle Runden auf der Innenbahn einer 400-m-Bahn, so schnell wie möglich. Zeit vom Start bis zum Ende der sechsten Runde."
     }
   },
   "fields": {
@@ -7769,7 +7776,8 @@
     "taaaKicks3": "Tritte im Intervall 3",
     "taaaKicks4": "Tritte im Intervall 4",
     "taaaKicks5": "Tritte im Intervall 5",
-    "taaaKicks6": "Tritte im Intervall 6"
+    "taaaKicks6": "Tritte im Intervall 6",
+    "runDistance": "Gelaufene Strecke"
   },
   "metrics": {
     "taaa_kicks_mean": "Tritte je Intervall, Mittel",

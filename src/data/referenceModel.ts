@@ -306,8 +306,9 @@ export interface WithdrawnReference {
  *                     einem Arbeitszweig und wurde nie ausgeliefert.
  *   2026-12-23T14:00  Zusatzvarianten mit dem Ablauf der Quelle (Unterarmstütz, 10RM, 10/5-Sprungtest), TAAA-Test je
  *                     Intervall, Cooper-Test; Klimmzug: Gruppe als vorausgewählt benannt (docs/forschung/EINBAU.md).
+ *   2026-12-23T15:00  2,4 km als Variante des 1,5-Meilen-Laufs (Singapur); Cooper-Test: gezählte Anteile (Finnland 2011).
  */
-export const REFERENCE_VERSION = '2026-12-23T14:00'
+export const REFERENCE_VERSION = '2026-12-23T15:00'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const

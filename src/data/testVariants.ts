@@ -64,9 +64,22 @@ export const VARIANT_CODES = {
   lactateForm: { 1: 'treadmill_4_mmol', 2: 'treadmill_mod_dmax', 3: 'other' },
   /** Anlauf vor der fliegenden 20-m-Messstrecke, aus dem Stand; 20 m ist auch der Abschnitt 20–40 m eines 40-m-Sprints */
   flyingRunUp: { 1: 'standing_20_m', 2: 'standing_30_m', 3: 'other' },
+  /** Gelaufene Strecke im 1,5-Meilen-Lauf: 2414 m wie in der Anleitung oder 2,4 km als sechs Bahnrunden (10.3389/fpubh.2023.1076065); nie ineinander umgerechnet */
+  runDistance: { 1: '1_5_miles_2414_m', 2: '2_4_km_2400_m' },
 } as const satisfies Record<string, Record<number, string>>
 
 export type VariantKey = keyof typeof VARIANT_CODES
+
+/** Strecke, wo eine Variante eine andere hat als die Anleitung. Ohne Angabe gilt die Anleitung. */
+const VARIANT_DISTANCE_M: Partial<Record<string, { key: VariantKey; meters: Record<number, number> }>> = {
+  run_1_5_mile: { key: 'runDistance', meters: { 2: 2400 } },
+}
+
+/** Die gelaufene Strecke eines Tests mit fester Strecke; `standard` ist die der Anleitung. */
+export function runMeters(slug: string, values: Record<string, number>, standard: number): number {
+  const variant = VARIANT_DISTANCE_M[slug]
+  return (variant && variant.meters[values[variant.key]]) ?? standard
+}
 
 /** Angaben, die nur zu bestimmten Antworten einer anderen gehören. Sonst werden sie weder gefragt noch gespeichert. */
 export const VARIANT_ONLY_WITH: Partial<Record<string, { key: VariantKey; values: readonly number[] }>> = {

@@ -1,22 +1,22 @@
 # Status je Test: wissenschaftlicher Fremdvergleich
 
-Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-23T14:00.
+Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-23T15:00.
 
 | Status | Tests |
 |---|---|
-| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 26 |
+| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 27 |
 | zusätzliche Testvariante möglich | 22 |
 | Quelle gefunden, aber nicht ausreichend geprüft | 21 |
-| Quelle vorhanden, Protokoll abweichend | 59 |
+| Quelle vorhanden, Protokoll abweichend | 58 |
 | Nutzungsstatus ungeklärt | 14 |
 | keine Quelle gefunden | 20 |
 | **Summe** | **162** |
 
-Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 0 dieser Tests gibt es eine Stufe, bei 9 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 17 nur den Abstand zum Gruppenmittel.
+Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 0 dieser Tests gibt es eine Stufe, bei 11 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 16 nur den Abstand zum Gruppenmittel.
 
 | Test | Status | Quelle (DOI) | Grund oder Umfang | Zusätzlich nur Angabe |
 |---|---|---|---|---|
-| `cooper_12min` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fpubh.2017.00206, 10.3390/healthcare13070722 | Nur Gruppenmittel für m 18–24 J.; m+w 23–54 J. | – |
+| `cooper_12min` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s10266-022-00717-5, 10.3389/fpubh.2017.00206, 10.3390/healthcare13070722 | Nur Orientierung für m 18–21 J.; m 18–24 J.; m+w 23–54 J. | – |
 | `row_2000m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/ijerph19138115, 10.3390/jfmk11010039 | Nur Gruppenmittel für m+w 15–18 J. (rowing); m 16–39 J. (rowing) | – |
 | `back_squat_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | openpowerlifting.org | Nur Orientierung für m+w 20–79 J. (powerlifting) | – |
 | `deadlift_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | openpowerlifting.org | Nur Orientierung für m+w 20–79 J. (powerlifting) | – |
@@ -28,6 +28,7 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `vertical_jump_reach` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s13102-016-0059-4 | Nur Gruppenmittel für m+w 30–64 J. | – |
 | `pull_up_max_reps` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-021-04784-4 | Nur Orientierung für m+w 17–21 J. | – |
 | `weighted_pull_up_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s13102-022-00502-5 | Nur Gruppenmittel für m 21–50 J. (special_forces) | – |
+| `run_1_5_mile` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fpubh.2023.1076065 | Nur Orientierung für m 18–24 J. | – |
 | `grip_strength` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s11357-021-00410-5, 10.1371/journal.pone.0113637, 10.1016/j.jshs.2024.101014 | Nur Orientierung für m+w 18–79 J.; m+w genau 5, 10, 15 J.; m+w 25–79 J. | – |
 | `plank_hold` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/app15052722, 10.1186/s12889-018-5891-x | Nur Orientierung für m/w 18–62 J.; m+w 8–12 J. | – |
 | `wingate_30s` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fphys.2018.01619 | Nur Orientierung für m 12–39 J. (football) | – |
@@ -89,7 +90,6 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `sprint_40yd` | Quelle vorhanden, Protokoll abweichend | 10.3390/sports4030041 | Freie Werte zum 36,58-m-Sprint stammen aus dem Football mit Drei-Punkt-Start; die App verlangt den Start aus dem Stand. Eine freie Norm mit stehendem Start wurde auch in der Gegensuche nicht gefunden. | – |
 | `repeated_jump_15s` | Quelle vorhanden, Protokoll abweichend | 10.24310/JPEHMjpehm.v1i2.6394 | Freie Perzentile der Sprunghöhe im 15-s-Test gibt es nur für spanische Skirennkinder von 11 bis 14 Jahren (8 Mädchen, 20 Jungen). Handhaltung und Bildung der Sprunghöhe sind nicht angegeben | – |
 | `clean_1rm` | Quelle vorhanden, Protokoll abweichend | 10.13189/saj.2025.130125 | Für den vollen Clean keine Norm gefunden | – |
-| `run_1_5_mile` | Quelle vorhanden, Protokoll abweichend | 10.7759/cureus.63391 | Kein nutzbarer Fremdvergleich | – |
 | `run_5k` | Quelle vorhanden, Protokoll abweichend | 10.1186/s13102-016-0052-y | Keine Vergleichswerte zum Zeitlauf der App über 5 km. Die zwei freien Verteilungen beruhen auf Selbstauskunft (Rennzeiten bzw. bestes Tempo) und sind kein Fremdvergleich | – |
 | `murph` | Quelle vorhanden, Protokoll abweichend | 10.3390/sports8070092 | Die Westenfrage ist geklärt: In Carreker und Grosicki (2020, CC BY, Volltext) lief der Murph ohne Weste | – |
 | `grip_hang_time` | Quelle vorhanden, Protokoll abweichend | 10.3390/jfmk11040400 | Keine Streckhang-Normen für Erwachsene. Vorhandenes ist gedeckelt und geschlechtsgemischt, klein oder in Wahrheit ein Beugehang | – |
