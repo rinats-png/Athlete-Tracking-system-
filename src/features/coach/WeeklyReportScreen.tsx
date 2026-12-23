@@ -1,3 +1,5 @@
+import { RosterFilter } from './RosterFilter'
+import { useRosterFilter } from './useRosterFilter'
 import { codeFirst } from './nameCode'
 import { basisLineOfFacts } from '@/features/shared/basisLine'
 import { useAthleteNames } from './useAthleteNames'
@@ -30,6 +32,7 @@ export function WeeklyReportScreen() {
   const { athletes } = useAppData()
   const active = teamRoster(athletes)
   const nameOf = useAthleteNames()
+  const filter = useRosterFilter(active, nameOf)
   const [id, setId] = useState<string | null>(null)
   const [recipient, setRecipient] = useState<Recipient>('athlete')
   const [note, setNote] = useState('')
@@ -95,10 +98,11 @@ export function WeeklyReportScreen() {
     <div data-testid="weekly-report">
       <ScreenHeader eyebrow={t('weeklyReport.eyebrow')} title={t('weeklyReport.title')} intro={t('weeklyReport.intro')} />
       <div className="mb-4 flex flex-wrap items-end gap-3 print:hidden">
+        <RosterFilter filter={filter} className="w-full" />
         <label className="max-w-full min-w-0 text-[13px]">
           <span className="label-tag">{t('weeklyReport.athlete')}</span>
           <select data-testid="report-athlete" value={athlete.id} onChange={(e) => { setId(e.target.value); setChecked(false); setCopied(false) }} className="mt-1.5 block min-h-11 max-w-full rounded-[14px] border border-line bg-surface px-3 text-[16px]">
-            {active.map((a) => (
+            {active.filter((a) => a.id === athlete.id || filter.filtered.includes(a)).map((a) => (
               <option key={a.id} value={a.id}>
                 {codeFirst(nameOf(a.id))}
               </option>

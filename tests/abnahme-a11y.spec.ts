@@ -448,7 +448,6 @@ test('Namen, Überschriften, Titel und Diagramme auf allen Routen', async ({ pag
 })
 
 test('Seitentitel beschreibt die Seite (WCAG 2.4.2)', async ({ page }) => {
-  test.fail(true, 'Mangel A14-4: alle Routen tragen denselben document.title')
   await openStore(page, athlet().store)
   const titel = new Set<string>()
   for (const r of ['/tests', '/profil', '/verlauf', '/mehr']) {
@@ -766,7 +765,6 @@ test('Dialoge: Tastatur, Fokusfalle, Escape, Rückkehr, axe im offenen Zustand',
 })
 
 test('Dialog «Wissenschaftliche Grundlage»: Fokus gefangen und nach Escape zurück', async ({ page }) => {
-  test.fail(true, 'Mangel A14-1: EvidenceDrawer lässt Tab hinaus und gibt nach Escape den Fokus nicht zurück')
   const a = athlet()
   a.store.athletes[0].profile.disciplineId = 'marathon'
   await openStore(page, a.store)
@@ -855,7 +853,6 @@ test('Fokus nach Seitenwechsel per Tastatur', async ({ page }) => {
 })
 
 test('Nach Seitenwechsel steht der Fokus nicht im Nichts und der Wechsel wird angekündigt', async ({ page }) => {
-  test.fail(true, 'Mangel A14-2: nach einem Seitenwechsel bleibt der Fokus auf dem Dock bzw. fällt auf body; keine Ankündigung')
   await openStore(page, athlet().store)
   await lade(page, '/tests')
   const link = page.locator('main a[href^="/tests/"]').first()
@@ -1001,14 +998,12 @@ async function athletenwahl(page: Page) {
 }
 
 test('Athletenwahl: Escape schliesst die Liste', async ({ page }) => {
-  test.fail(true, 'Mangel A14-3a: die Liste der Athletenwahl reagiert nicht auf Escape')
   await athletenwahl(page)
   await page.keyboard.press('Escape')
   await expect(page.getByRole('listbox')).toBeHidden({ timeout: 2000 })
 })
 
 test('Athletenwahl: gültige ARIA-Struktur im offenen Zustand', async ({ page }) => {
-  test.fail(true, 'Mangel A14-3b: listbox mit li als Kindern, option ohne listbox-Elternteil (axe critical)')
   await athletenwahl(page)
   const f: Fund[] = []
   await axeLauf(page, 'athletenwahl', 'dark', f, {})
@@ -1107,7 +1102,6 @@ test('Tabelle im Abschluss lässt sich mit der Tastatur rollen', async ({ page }
 })
 
 test('Neuigkeiten-Fenster: Liste mit der Tastatur rollbar', async ({ page }) => {
-  test.fail(true, 'Mangel A14-12: rollbare Liste ohne tabindex (axe serious)')
   await openStore(page, athlet().store)
   await page.evaluate(() => localStorage.setItem('kydon.whatsnew.seen', '2000-01-01'))
   await page.reload()

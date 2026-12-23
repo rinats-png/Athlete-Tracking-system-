@@ -24,6 +24,7 @@ import { useForgottenWorkout } from '@/features/workout/useForgottenWorkout'
 import { onAutoSavedChange, readAutoSaved } from '@/lib/workoutPrefs'
 import { onPendingReportsChange, ownPendingReports } from '@/lib/pendingReports'
 import { lokalerMessbetrieb, sitzungsaktualisierungAn } from '@/lib/supabase/client'
+import { useFokusNachSeitenwechsel } from './useFokusNachSeitenwechsel'
 
 // Nur nachgeladen, wenn beim Laden etwas zu melden war — das Startpaket
 // bleibt so unter seiner Grenze (tests/loading.spec.ts).
@@ -68,6 +69,7 @@ export function AppShell() {
     shownPath.current = pathname
     if (navigation !== 'POP' && !hash) window.scrollTo(0, 0)
   }, [pathname, hash, navigation])
+  useFokusNachSeitenwechsel(pathname, hash)
   // Auf der Prüfseite ruht die Sitzungsaktualisierung (lokaler Messbetrieb, siehe client.ts).
   useEffect(() => {
     sitzungsaktualisierungAn(!lokalerMessbetrieb())

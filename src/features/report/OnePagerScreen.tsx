@@ -111,7 +111,7 @@ export function OnePagerScreen() {
           <p className="text-[12px] font-medium text-ink-muted">
             KYDON · {t('onePager.title')}
           </p>
-          <h1 className="report-name font-display mt-1 text-[30px] leading-none font-semibold">{name}</h1>
+          <h1 data-title={t('onePager.title')} className="report-name font-display mt-1 text-[30px] leading-none font-semibold">{name}</h1>
           <dl className="mt-2 grid grid-cols-2 gap-x-6 gap-y-1 text-[12px] sm:grid-cols-3">
             <Fact label={t('onePager.date')} value={formatDate(new Date().toISOString(), locale)} />
             <Fact label={t('onePager.discipline')} value={pick(discipline?.name, locale) ?? '—'} />

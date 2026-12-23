@@ -83,7 +83,7 @@ export function CoachToday() {
     <div data-testid="coach-today">
       <header className="mb-4">
         <p className="eyebrow">{data.branding.organisation || t('coachToday.area')} / {date}</p>
-        <h1 className="mt-1 font-display text-[32px] leading-[1.12] font-bold tracking-[-0.035em] [overflow-wrap:anywhere] hyphens-auto sm:text-[40px]">{t('coachToday.heading')}</h1>
+        <h1 data-title={t('coachToday.title')} className="mt-1 font-display text-[32px] leading-[1.12] font-bold tracking-[-0.035em] [overflow-wrap:anywhere] hyphens-auto sm:text-[40px]">{t('coachToday.heading')}</h1>
       </header>
 
       <div className="grid grid-cols-1 gap-4 [overflow-wrap:anywhere] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start lg:gap-6">

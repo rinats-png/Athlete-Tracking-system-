@@ -355,7 +355,6 @@ test('Gleiche und fast gleiche Namen sind in jeder Liste unterscheidbar', async 
 })
 
 test('Namen, die nur in Leerzeichen oder Unicode-Form abweichen, sehen nicht identisch aus', async ({ page }) => {
-  test.fail(true, 'Mangel A13-2: «Max  Muster» (zwei Leerzeichen) und zerlegtes «ü» erscheinen ohne Kennung genau wie ein anderer Eintrag')
   const namen = ['Max Muster', 'Max  Muster', 'Max Müller', 'Max Müller'.normalize('NFD')]
   await openStore(page, bestand(4, { namen: (i) => namen[i] }))
   await geh(page, '/trainer/gruppentest?test=grip_strength')
@@ -460,7 +459,6 @@ test('Suche und Sportartfilter: welche Personenlisten haben sie, und filtern sie
 })
 
 test('Auch Heatmap, Nachweis und CSV-Zielperson bieten Suche und Sportartfilter', async ({ page }) => {
-  test.fail(true, 'Mangel A13-4: diese Listen mit bis zu 250 Personen haben weder Suche noch Sportartfilter')
   const basis = bestand(30)
   team(basis).forEach((a, i) => (a.results = [messung('grip_strength', { gripKg: 30 + i }, 30, `g1-${i}`), messung('grip_strength', { gripKg: 31 + i }, 60, `g2-${i}`)]))
   await openStore(page, basis)
@@ -499,9 +497,9 @@ test('CSV-Import mit Vorschau geht an die gewählte von zwei gleichnamigen Perso
   await geh(page, '/profil/import')
   // Die Kennung darf vor oder hinter dem Namen stehen; der Eintrag muss eindeutig sein.
   const [, name, kennung] = /^(.*) (#[A-Z0-9]+)$/s.exec(namen.get(b.id)!)!
-  const eintrag = (await page.locator('main select').first().locator('option').allTextContents()).filter((o) => o.includes(name) && o.includes(kennung))
+  const eintrag = (await page.getByTestId('import-target').locator('option').allTextContents()).filter((o) => o.includes(name) && o.includes(kennung))
   expect(eintrag).toHaveLength(1)
-  await page.locator('main select').first().selectOption({ label: eintrag[0] })
+  await page.getByTestId('import-target').selectOption({ label: eintrag[0] })
   await page.setInputFiles('input[type="file"]', { name: 'werte.csv', mimeType: 'text/csv', buffer: Buffer.from('Datum;Griffkraft (Handdynamometer)\n01.05.2026;52,5\n') })
   await expect(page.getByText(/1 Wert/).first()).toBeVisible()
   expect((await lies(page)).athletes.flatMap((a) => a.results).filter((r) => r.values.gripKg === 52.5)).toHaveLength(0)

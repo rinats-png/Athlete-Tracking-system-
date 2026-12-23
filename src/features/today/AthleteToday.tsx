@@ -117,7 +117,7 @@ function Header() {
   return (
     <header className="mb-5 pt-1">
       <p className="eyebrow">{date}{discipline && ` · ${pick(discipline.name, locale)}`}</p>
-      <h1 className="mt-1.5 font-display text-[32px] leading-[1.12] font-bold [overflow-wrap:anywhere] sm:text-[40px]">{t(`athleteToday.greeting.${greeting}`, { name: name ? `, ${name}` : '' })}</h1>
+      <h1 data-title={t('nav.athleteToday')} className="mt-1.5 font-display text-[32px] leading-[1.12] font-bold [overflow-wrap:anywhere] sm:text-[40px]">{t(`athleteToday.greeting.${greeting}`, { name: name ? `, ${name}` : '' })}</h1>
     </header>
   )
 }

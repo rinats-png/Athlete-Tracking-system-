@@ -5,7 +5,10 @@ import { useBilling } from '@/features/billing/BillingProvider'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { consentStatus } from '@/domain/consent'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { teamRoster } from '@/domain/athleteName'
 import { useAthleteNames } from './useAthleteNames'
+import { RosterFilter } from './RosterFilter'
+import { useRosterFilter } from './useRosterFilter'
 
 /** Ob für die aktive Person gerade nichts erfasst werden darf (wie beim Einzeltest). */
 export function useImportBlocked(): boolean {
@@ -25,9 +28,11 @@ export function ImportTarget() {
   const billing = useBilling()
   const nameOf = useAthleteNames()
   const active = athletes.find((a) => a.id === activeAthleteId)
+  const filter = useRosterFilter(teamRoster(athletes), nameOf)
   if (role !== 'coach' || !active) return null
   return (
     <Panel className="mb-4 px-4 py-3">
+      <RosterFilter filter={filter} className="mb-2" />
       <label className="block">
         <span className="label-tag">{t('coach.importTarget')}</span>
         <select
@@ -37,7 +42,7 @@ export function ImportTarget() {
           data-testid="import-target"
         >
           {athletes
-            .filter((a) => !a.archived || a.id === active.id)
+            .filter((a) => a.id === active.id || (filter.active ? filter.filtered.includes(a) : !a.archived))
             .map((a) => (
               <option key={a.id} value={a.id}>{codeFirst(nameOf(a.id))}</option>
             ))}

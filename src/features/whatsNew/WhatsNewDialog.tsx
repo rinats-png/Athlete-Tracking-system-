@@ -70,7 +70,7 @@ export function WhatsNewDialog() {
           {t('whatsNew.title')}
         </h2>
       </div>
-      <ul className="max-h-[55vh] space-y-2.5 overflow-y-auto px-[22px] pb-4 text-[15px] leading-relaxed text-ink-secondary" data-testid="whats-new-list">
+      <ul tabIndex={0} aria-labelledby="whats-new-title" className="max-h-[55vh] space-y-2.5 overflow-y-auto px-[22px] pb-4 text-[15px] leading-relaxed text-ink-secondary" data-testid="whats-new-list">
         {items.map((key) => (
           <li key={key} className="flex gap-2.5">
             <span aria-hidden className="mt-[9px] h-1.5 w-1.5 flex-none rounded-full bg-accent" />
