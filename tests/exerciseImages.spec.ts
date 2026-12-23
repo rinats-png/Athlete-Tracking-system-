@@ -82,9 +82,9 @@ test('Bildattribute: nur freigestellte Bilder bekommen Breitenreihe und data-cut
   expect(p.srcSet).toBe(CUTOUT_WIDTHS.map((w) => `/uebungen/back_squat-${w}.webp?v=${CUTOUT_VERSION} ${w}w`).join(', '))
 })
 
-/* R8: eine Bildauflösung für alle 128 Datenbankübungen und die 72 alten Schlüssel. */
+/* R8: eine Bildauflösung für alle Datenbankübungen und die 72 alten Schlüssel. */
 test('jede Datenbankübung hat genau einen kanonischen Bildschlüssel, ohne Doppel', () => {
-  expect(REGISTRY.length).toBe(128)
+  expect(REGISTRY.length).toBe(132)
   const seen = new Map<string, string>()
   for (const id of REGISTRY) {
     const key = exerciseImageKey(id)
@@ -178,8 +178,13 @@ test('17B Übersichten: Testlisten zeigen das eigene Testbild, sonst Freisteller
  *  Hop) sind seit R11.1 eingebaut (design/redesign/r11/kostenprotokoll.md). */
 const R11_NACHGEHOLT = ['EX_STR_BAR_013_PENDLAY_RUDERN', 'EX_CORE_112_COPENHAGEN_ADDUKTION', 'EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE']
 
-test('R11.1 Bildzuordnung: alle 128 Übungen mit Freisteller und allen Breiten', () => {
-  expect(REGISTRY.length).toBe(128)
+/** Eigene Übungen der Methoden 71, 82 und 83: noch ohne Bild, sie zeigen das
+ *  neutrale Ersatzbild (Bildauftrag in docs/bildauftrag.md). Kommt ein Bild
+ *  dazu, wird dieser Fall rot und der Eintrag hier gestrichen. */
+const OHNE_BILD = ['EX_BW_129_RINGSTUTZ_HALTEN', 'EX_MOB_130_HURDEN_SCHWUNGBEIN', 'EX_MOB_131_HURDEN_NACHZIEHBEIN', 'EX_MOB_132_AKTIVE_ARABESQUE']
+
+test('R11.1 Bildzuordnung: alle 128 gelieferten Übungen mit Freisteller und allen Breiten', () => {
+  expect(REGISTRY.length).toBe(132)
   const ohne: string[] = []
   for (const id of REGISTRY) {
     const url = exerciseCutoutUrl(id)
@@ -190,6 +195,7 @@ test('R11.1 Bildzuordnung: alle 128 Übungen mit Freisteller und allen Breiten',
     expect(exerciseThumbUrl(id), id).toBe(url)
     expect(exerciseThumbUrl(id), id).not.toBe(NEUTRAL_IMAGE)
   }
-  expect(ohne).toEqual([])
+  expect(ohne).toEqual(OHNE_BILD)
+  for (const id of OHNE_BILD) expect(exerciseThumbUrl(id), id).toBe(NEUTRAL_IMAGE)
   for (const id of R11_NACHGEHOLT) expect(EXERCISE_CUTOUT_KEYS.has(id)).toBe(true)
 })

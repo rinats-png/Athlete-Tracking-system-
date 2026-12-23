@@ -62,8 +62,8 @@ function numbers(text: string, lang: string): string {
 
 /* ---------------- Daten über alle Tests ---------------- */
 
-test('alle 161 Tests: Zweck, Material, Anleitung und Abbruchhinweise sind gefüllt', () => {
-  expect(TEST_CATALOG.length).toBe(161)
+test('alle 162 Tests: Zweck, Material, Anleitung und Abbruchhinweise sind gefüllt', () => {
+  expect(TEST_CATALOG.length).toBe(162)
   const missing: string[] = []
   for (const t of TEST_CATALOG) {
     const p = procedureFor(t).procedure

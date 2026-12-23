@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { applyAdjustment, INTENT_STEPS, reviewFeedback, canRevert, revertLast, SESSION_PART, type IntentPct } from '@/domain/adaptation'
+import { applyAdjustment, INTENT_STEPS, reviewFeedback, shownReview, canRevert, revertLast, SESSION_PART, type IntentPct } from '@/domain/adaptation'
 import { cleanBounds, ownPositions, proposeOwnAdjustment, type OwnBounds, type OwnField } from '@/domain/ownAdaptation'
 import { TRAINING_RULES } from '@/data/trainingRules'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -10,6 +10,9 @@ import { blockText, sessionName } from '@/features/plan/planText'
 import { PainUnknownNote, painKnownHere } from '@/features/plan/PainUnknownNote'
 import { cn } from '@/lib/utils'
 import { localDay, resultDay } from '@/domain/diary'
+import { isMinor } from '@/domain/minor'
+import { adviceMode } from '@/lib/adviceMode'
+import { useLockBlocks } from '@/features/plan/useLockBlocks'
 
 /**
  * «Training anpassen» für eigene und berechnete Pläne (Bereich 9): dieselbe
@@ -19,16 +22,19 @@ import { localDay, resultDay } from '@/domain/diary'
  */
 export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
   const { t } = useTranslation()
-  const { trainingBlocks, saveTrainingBlock, saveOwnBounds } = useAppData()
+  const { data, trainingBlocks, saveTrainingBlock, saveOwnBounds } = useAppData()
+  // Für die Sperren: samt noch nicht gespeicherter Beschwerden.
+  const lockBlocks = useLockBlocks()
   const today = localDay()
-  const review = useMemo(() => reviewFeedback(block, today, painKnownHere(), trainingBlocks), [block, today, trainingBlocks])
+  // Ausserhalb der Vorschau weder Steigerungs- noch Entlastungsvorschlag; der eigene Wunsch bleibt.
+  const review = useMemo(() => shownReview(reviewFeedback(lockBlocks.find((b) => b.id === block.id) ?? block, today, painKnownHere(), lockBlocks, isMinor(data.profile.birthDate, today)), adviceMode()), [block, today, trainingBlocks, lockBlocks, data.profile.birthDate])
   // Eigene Grenzen liegen ab Schema 48 am Block (`ownBounds`). Hier lokal
   // gehalten, damit eine halb eingetippte Spanne nicht verschwindet; gespeichert
   // wird bereinigt (`cleanBounds` in `saveOwnBounds`).
   const [bounds, setBounds] = useState<OwnBounds>(() => cleanBounds(block.ownBounds ?? {}))
   const [pct, setPct] = useState<IntentPct | null>(null)
   const [source, setSource] = useState<'feedback' | 'manual'>('manual')
-  const proposal = useMemo(() => (pct != null ? proposeOwnAdjustment(block, pct, { today, bounds, rules: TRAINING_RULES, blocks: trainingBlocks }) : null), [pct, block, today, bounds, trainingBlocks])
+  const proposal = useMemo(() => (pct != null ? proposeOwnAdjustment(block, pct, { today, bounds, rules: TRAINING_RULES, blocks: lockBlocks }) : null), [pct, block, today, bounds, lockBlocks])
   const positions = useMemo(() => ownPositions(block, today), [block, today])
 
   const label = (sessionId: string, part: number) => {
@@ -59,8 +65,8 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
       <div className="space-y-3 px-4 pb-4">
         <p className="rounded-md border border-line bg-surface-sunken px-3 py-2 text-[12px] text-ink-secondary" data-testid="own-adjust-mark">{t('ownAdapt.mark')}</p>
         <PainUnknownNote />
-        <p className="text-[13px] text-ink-secondary" data-testid="own-adjust-review">{t(`adapt.review.${review.reason}`, { n: review.feedbackCount })}</p>
-        {review.suggestedPct != null && (
+        {review && <p className="text-[13px] text-ink-secondary" data-testid="own-adjust-review">{t(`adapt.review.${review.reason}`, { n: review.feedbackCount })}</p>}
+        {review?.suggestedPct != null && (
           <button type="button" onClick={() => { setPct(review.suggestedPct!); setSource('feedback') }} data-testid="own-adjust-suggested" className="min-h-11 rounded-pill border border-accent px-4 text-[13px] text-accent-text">
             {t('adapt.useSuggestion', { pct: review.suggestedPct > 0 ? `+${review.suggestedPct}` : review.suggestedPct })}
           </button>

@@ -1,5 +1,6 @@
 import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedChange } from '@/domain/performanceAssessment'
+import { latestComparable } from '@/domain/protocolMatch'
 import { type ChangeReport } from '@/domain/change'
 import { testsForDimension } from '@/domain/insights'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -101,6 +102,6 @@ export function focusOutcome(focus: ValidatedFocus, results: StoredResult[], con
   const after = results
     .filter((r) => slugs.has(r.testSlug) && r.score != null && r.performedAt > focus.createdAt)
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
-  const latest = after.at(-1) ?? null
+  const latest = latestComparable(after) ?? null
   return { result: latest, change: latest ? judgedChange(results, latest, context) : null }
 }

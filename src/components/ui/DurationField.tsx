@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ValidationIssue } from '@/domain/validation'
 import { DecimalInput } from './DecimalInput'
+import { FieldHints } from './FieldHints'
 
 /** Sekunden auf die Felder verteilen. Erst runden, dann teilen: 119,999 s sind 2:00, nie 1:60. */
 function split(value: number | null): { value: number | null; minutes: string; seconds: number | null; badSeconds: boolean } {
@@ -34,6 +35,7 @@ export function DurationField({
   const id = useId()
   const { t } = useTranslation()
   const errors = issues.filter((issue) => issue.severity === 'error')
+  const hints = issues.filter((issue) => issue.severity === 'warning')
   const [state, setState] = useState(() => split(value))
 
   // Von aussen gesetzte Werte (z. B. Zurücksetzen) in die Felder spiegeln.
@@ -64,6 +66,7 @@ export function DurationField({
           type="number"
           inputMode="numeric"
           placeholder="min"
+          aria-describedby={hints.length > 0 ? `${id}-hint` : undefined}
           value={minutes}
           min={0}
           aria-invalid={Number(minutes) < 0 || undefined}
@@ -83,6 +86,7 @@ export function DurationField({
           {errors.map((issue) => t(issue.messageKey, issue.values)).join(' · ')}
         </p>
       )}
+      <FieldHints id={`${id}-hint`} hints={hints} />
     </div>
   )
 }

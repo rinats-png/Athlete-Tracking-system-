@@ -1,3 +1,4 @@
+import { assessQuality } from '@/domain/dataQuality'
 import { resultDay } from '@/domain/diary'
 import type { StoredResult } from '@/lib/store/localStore'
 import { statedMethod } from '@/domain/protocolMatch'
@@ -28,7 +29,8 @@ const DAY = 86_400_000
 function latest(results: StoredResult[], slug: string): StoredResult | null {
   let best: StoredResult | null = null
   for (const r of results) {
-    if (r.testSlug !== slug) continue
+    // Wie bei der kritischen Geschwindigkeit: abgebrochene und fragliche Läufe tragen nichts.
+    if (r.testSlug !== slug || r.protocol?.abortReason || assessQuality(r).status === 'questionable') continue
     if (!best || r.performedAt > best.performedAt) best = r
   }
   return best

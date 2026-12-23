@@ -6,6 +6,7 @@ import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { planMode } from '@/domain/planMode'
+import { adviceMode } from '@/lib/adviceMode'
 import { exerciseThumbUrl } from '@/data/exerciseImages'
 import { cn } from '@/lib/utils'
 
@@ -22,7 +23,8 @@ const WAYS: { key: string; image: string; to: string | null }[] = [
 export function PlanWayScreen() {
   const { t } = useTranslation()
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
-  const [first, ...rest] = WAYS
+  const computes = adviceMode() !== 'off'
+  const [first, ...rest] = computes ? WAYS : WAYS.filter((w) => w.key !== 'computed')
   const status = (w: (typeof WAYS)[number]) => t(w.to ? 'planWay.available' : 'planWay.soon')
   // Der erste Weg (fertige Pläne) ist der Blickfang als breite Fotofläche;
   // die übrigen stehen ruhig als Zeilen mit kleinem Motiv darunter.
@@ -39,7 +41,7 @@ export function PlanWayScreen() {
   )
   return (
     <div data-testid="plan-way">
-      <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('planWay.title')} intro={t('planWay.intro')} />
+      <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('planWay.title')} intro={computes ? t('planWay.intro') : undefined} />
       {first.to ? (
         <Link to={first.to} data-testid={`way-${first.key}`} className="block rounded-[var(--radius-card)]">{hero}</Link>
       ) : (

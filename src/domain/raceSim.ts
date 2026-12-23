@@ -1,8 +1,8 @@
 import { HYROX_STATIONS, type HyroxStation } from '@/data/testCatalogRaceSim'
-import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
+import { detectionLimit, ownScatter } from '@/domain/change'
 import { assessQuality } from '@/domain/dataQuality'
 import { localDay, resultDay } from '@/domain/diary'
-import { durabilityPoints, durabilitySeries, DURABILITY_MIN_BASELINE, type DurabilitySource } from '@/domain/durability'
+import { comparableSims, durabilityPoints, durabilitySeries, DURABILITY_MIN_BASELINE, type DurabilitySource } from '@/domain/durability'
 import type { InsightRule, RuleHit } from '@/domain/insightEngine'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -92,7 +92,7 @@ function hyroxValues(r: StoredResult): { runs: number[]; stations: number[]; rox
 
 /** Die jüngste vollständige Simulation, gegen die vergleichbaren davor (gleiche Vorgaben, nicht fraglich). */
 export function hyroxBreakdown(results: StoredResult[]): HyroxBreakdown | null {
-  const sims = comparableResults(results, 'hyrox_simulation')
+  const sims = comparableSims(results)
     .map((r) => ({ r, v: hyroxValues(r) }))
     .filter((x): x is { r: StoredResult; v: NonNullable<ReturnType<typeof hyroxValues>> } => x.v != null)
   const last = sims.at(-1)

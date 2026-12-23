@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemo, EXPERIMENTAL_ON } from './helpers'
 import { readFileSync, readdirSync } from 'node:fs'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import { TEST_CATALOG } from '../src/data/testCatalog'
@@ -131,14 +131,41 @@ test.describe('Suche: Fachlogik', () => {
 /**
  * Die Einheiten der Bibliothek erscheinen nur, wenn der Bau den
  * Trainingsbereich zeigt (`VITE_TRAINING_PLAN=preview`, wie in der
- * Auslieferung). Ohne Schalter findet die Suche Tests und Sportarten und
+ * Auslieferung). Ohne Schalter findet die Suche Tests, Sportarten und Übungen und
  * zeigt keine Einheiten — auch das wird geprüft.
  */
 const PLAN_ON = ['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? '')
 
+/** Einheiten aus ungeprüften Plänen zeigt nur die Vorschau (Regel 11), der Bau `on` nicht. */
+const PREVIEW = process.env.VITE_TRAINING_PLAN === 'preview'
+
 test.describe('Suche: Bildschirm', () => {
+  test('Uhrformate stehen in jedem Bau in der Suche und öffnen die Uhr mit diesem Format', async ({ page }) => {
+    await openDemo(page)
+    await page.goto('/suche?q=4x4', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('search-clock-four_by_four').click()
+    await expect(page).toHaveURL(/\/plan\/uhr\?format=four_by_four/)
+    await expect(page.getByTestId('clock-format-about')).toBeVisible()
+    await expect(page.getByTestId('clock-class')).toBeVisible()
+    await page.goto('/suche?q=EMOM', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('search-clock-emom')).toBeVisible()
+    if (!PREVIEW) await expect(page.getByTestId('search-group-session')).toHaveCount(0)
+  })
+
+  test('verborgene Studienvorlagen: ausserhalb der Vorschau weder in der Suche noch über die Adresse', async ({ page }) => {
+    await openDemo(page)
+    await page.goto('/suche?q=60%2F60', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('search-clock-max_60_60')).toBeVisible()
+    await expect(page.getByTestId('search-clock-steady_60_60')).toHaveCount(EXPERIMENTAL_ON ? 1 : 0)
+    for (const id of ['steady_60_60', 'sprints_30m', 'kick_bursts']) {
+      await page.goto(`/plan/uhr?format=${id}`, { waitUntil: 'domcontentloaded' })
+      await expect(page.getByTestId('clock-class')).toBeVisible()
+      await expect(page.getByTestId('clock-format-about')).toHaveCount(EXPERIMENTAL_ON ? 1 : 0)
+    }
+  })
+
   test('Lupe in der Kopfzeile → «norwegian 4x4» → Training starten', async ({ page }) => {
-    test.skip(!PLAN_ON, 'Trainingsbereich in diesem Bau aus')
+    test.skip(!PREVIEW, 'Katalogeinheiten sind ungeprüft und nur in der Vorschau startbar')
     await openDemo(page)
     await page.getByTestId('header-search').click()
     await expect(page).toHaveURL(/\/suche/)
@@ -157,7 +184,7 @@ test.describe('Suche: Bildschirm', () => {
     await page.getByTestId('search-focus-vo2max').click()
     await expect(page).toHaveURL(/ziel=vo2max/)
     await expect(page.getByTestId('search-focus-vo2max')).toHaveAttribute('aria-pressed', 'true')
-    if (PLAN_ON) await expect(page.getByTestId('search-group-session')).toContainText('Norwegian 4×4')
+    if (PREVIEW) await expect(page.getByTestId('search-group-session')).toContainText('Norwegian 4×4')
     else await expect(page.getByTestId('search-group-session')).toHaveCount(0)
     await expect(page.getByTestId('search-test-vo2max_ergospirometry')).toBeVisible()
     await expect(page.getByTestId('search-test-back_squat_1rm')).toHaveCount(0)
@@ -185,7 +212,7 @@ test.describe('Suche: Bildschirm', () => {
     await expect(page.getByTestId('search-input')).toBeVisible()
   })
 
-  test('Ohne Trainingsbereich: Tests und Sportarten ja, Einheiten nein', async ({ page }) => {
+  test('Ohne Plan-Schalter: Tests, Sportarten und Übungen ja, Einheiten nein', async ({ page }) => {
     test.skip(PLAN_ON, 'nur im Bau ohne Trainingsbereich')
     await openDemo(page)
     await page.goto('/suche?q=Cooper', { waitUntil: 'domcontentloaded' })
@@ -193,5 +220,8 @@ test.describe('Suche: Bildschirm', () => {
     await page.getByTestId('search-input').fill('norwegian 4x4')
     await expect(page.getByTestId('search-group-session')).toHaveCount(0)
     await expect(page.getByTestId('search-none')).toBeVisible()
+    await page.getByTestId('search-input').fill('Kniebeuge')
+    await expect(page.getByTestId('search-group-exercise')).toBeVisible()
+    await expect(page.getByTestId('search-group-plan')).toHaveCount(0)
   })
 })

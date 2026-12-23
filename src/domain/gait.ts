@@ -25,6 +25,7 @@
  * Rein: kein React, kein Netz, kein Speicher. Keine Wertung «gut/schlecht»;
  * ein Vergleich zwischen zwei Messungen ginge nur über `domain/change.ts`.
  */
+import { studentT975 } from '@/domain/studentT'
 import {
   fillGaps,
   hampel,
@@ -1018,7 +1019,7 @@ export function gaitReport(
     else if (!Number.isFinite(band.contactMean95Ms)) contactTime = { shown: false, reason: 'no_band' }
     else {
       const sd = std(ct, 1)
-      const stat = (1.96 * sd) / Math.sqrt(ct.length)
+      const stat = (studentT975(ct.length - 1) * sd) / Math.sqrt(ct.length)
       // Untergrenze: ein Bildintervall (wirksam). Was zwischen zwei Bildern
       // geschah, hat keine Kamera gesehen (R12.10).
       contactTime = { shown: true, valueMs: 1000 * mean(ct), bandMs: Math.max(Math.hypot(band.contactMean95Ms, 1000 * stat), 1000 / fps), n: ct.length }
@@ -1038,7 +1039,7 @@ export function gaitReport(
     else {
       const m = mean(ang)
       const sd = std(ang, 1)
-      const b = Math.hypot(band.strikeMean95, Number.isFinite(sd) ? (1.96 * sd) / Math.sqrt(ang.length) : 0)
+      const b = Math.hypot(band.strikeMean95, Number.isFinite(sd) ? (studentT975(ang.length - 1) * sd) / Math.sqrt(ang.length) : 0)
       const lo = strikeClass(m - b) as StrikeClass
       const hi = strikeClass(m + b) as StrikeClass
       footStrike = { shown: true, angle: m, band: b, stepBand: band.strikeStep95, n: ang.length, cls: lo === hi ? lo : null, between: lo === hi ? null : [lo, hi] }

@@ -105,7 +105,7 @@ test.describe('Lange Einheit: App', () => {
     const monday = new Date(Date.parse(`${today}T00:00:00Z`) - (wd - 1) * 86_400_000).toISOString().slice(0, 10)
     await page.evaluate(({ monday, wd }) => {
       const now = new Date().toISOString()
-      const session = { id: 'lang', day: wd, weekFrom: 1, weekTo: null, kind: 'open', title: 'Rad lang', note: '', ruleId: null, ruleVersion: null, primaryIntent: 'AEROBIC_BASE', evidenceStrength: null, evidenceSpecificity: null, plannedDurationMin: 240, highIntensity: false, blocks: [], retestMetric: '', coachModified: false, coachModificationReason: null, removed: false }
+      const session = { id: 'lang', day: wd, weekFrom: 1, weekTo: null, kind: 'own', title: 'Rad lang', note: '', ruleId: null, ruleVersion: null, primaryIntent: 'AEROBIC_BASE', evidenceStrength: null, evidenceSpecificity: null, plannedDurationMin: 240, highIntensity: false, blocks: [], retestMetric: '', coachModified: false, coachModificationReason: null, removed: false }
       const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
       d.athletes[0].trainingBlocks = [{ id: 'bl', name: 'Lang', family: 'hybrid', disciplineId: null, phase: 'BUILD', startDay: monday, weeks: 1, retestMetrics: [], templateId: null, assignmentId: null, eventDay: null, sessions: [session], completions: [], libraryPlanId: null, libraryVersion: null, planVersion: 1, adjustments: [], moves: [], status: 'active', createdAt: now, updatedAt: now }]
       localStorage.setItem('kydon.data.v1', JSON.stringify(d))
