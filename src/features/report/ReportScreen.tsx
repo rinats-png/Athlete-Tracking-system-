@@ -30,6 +30,7 @@ import { rankShort } from '@/domain/rankDisplay'
 import { getTest } from '@/data/testCatalog'
 import type { JudgedComparison } from '@/domain/change'
 import { formatDate, formatNumber } from '@/lib/format'
+import { heldText } from '@/features/shared/situationText'
 import { axisLabel } from '@/data/profileAxes'
 import { activeFocuses, focusOutcome } from '@/domain/trainingFocus'
 import { formatChange, formatResultValue } from '@/lib/resultView'
@@ -470,6 +471,7 @@ export function ReportScreen() {
                         {verdictNote(row.judged)} ({t('analysis.overDays', { count: row.daysBetween })})
                       </span>
                       <JudgedLimit result={row.current} judged={row.judged} />
+                      {row.held && <span className="block text-[11px]">{heldText(row.testSlug, row.held, t, locale)}</span>}
                     </td>
                     <td role="cell" data-label={t('analysis.trendAll')}>
                       {trend.label === 'insufficient'

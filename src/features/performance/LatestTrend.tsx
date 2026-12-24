@@ -11,6 +11,7 @@ import { scatterOf } from '@/domain/scatter'
 import { scatterLine } from '@/features/shared/scatterLine'
 import { getTest, testOf } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
+import { heldText } from '@/features/shared/situationText'
 import { BigValue } from '@/features/shared/TestHead'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { useLocale } from '@/features/shared/useLocale'
@@ -87,6 +88,7 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
         {report ? t(`performance.trend.${verdict ?? 'unknown_error'}`, { against }) : t('performance.trend.first')}
         {report && (verdict || scatter!.basis) && ` ${scatterLine(t, locale, scatter!, last, units)}.`}
       </p>
+      {report?.held && <p className="mt-1 px-1 text-[15px] leading-relaxed text-ink-secondary" data-testid="perf-trend-held">{heldText(test.slug, report.held, t, locale)}</p>}
       {previous && <p className="mt-1 px-1 text-[13px] text-ink-muted tabular-nums">{formatDate(previous.performedAt, locale)} → {formatDate(last.performedAt, locale)}</p>}
     </div>
   )

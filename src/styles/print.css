@@ -211,6 +211,20 @@
   tr {
     break-inside: avoid;
   }
+
+  /* Bericht auf Papier: engere Zeilen und Abstände, Schriftgrössen wie gehabt.
+     Sechs Tests passen so auch in der längsten Sprache auf fünf Seiten. */
+  .report-section.report-section {
+    margin-top: 0.9rem;
+  }
+  .report-section,
+  .report-section * {
+    line-height: 1.25 !important;
+  }
+  .report-section li {
+    margin-top: 2px;
+    padding-block: 2px;
+  }
   thead {
     display: table-header-group;
   }

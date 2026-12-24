@@ -36,6 +36,7 @@ export type Measure = { klass: null; status: 'unreviewed' | 'reviewed'; sources:
 /**
  * Was neu wählbar ist. An den Empfehlungsschalter (`adviceMode`) gebunden sind nur die
  * experimentellen Studienvorlagen; alles andere gibt es in jedem Bau. Gespeichertes und
- * laufende Einheiten fragen hier nicht.
+ * laufende Einheiten fragen hier nicht. `released`: der Betreiber hat genau diese Vorlage
+ * zum Selbstwählen geöffnet; das ist keine fachliche Freigabe und ändert die Klasse nicht.
  */
-export const methodSelectable = (klass: MethodClass, mode: PlanMode): boolean => klass !== 'experimental' || mode === 'preview'
+export const methodSelectable = (klass: MethodClass, mode: PlanMode, released = false): boolean => klass !== 'experimental' || released || mode === 'preview'

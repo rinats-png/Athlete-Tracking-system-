@@ -415,7 +415,8 @@
     "changeNoBasis": "Esta vez no se puede decir si la diferencia supera tu variación habitual. El motivo está en «Tu evolución».",
     "rankBetween": "En el grupo «{{group}}», entre {{from}} y {{to}} de cada 100 personas rinden menos que tú.",
     "rankAbove": "En el grupo «{{group}}», al menos {{from}} de cada 100 personas rinden menos que tú. La fuente no precisa más.",
-    "rankBelow": "En el grupo «{{group}}», como máximo {{to}} de cada 100 personas rinden menos que tú. La fuente no precisa más."
+    "rankBelow": "En el grupo «{{group}}», como máximo {{to}} de cada 100 personas rinden menos que tú. La fuente no precisa más.",
+    "changeNoiseHeld": "{{change}} de diferencia con tus mediciones anteriores. Solo más de {{limit}} superaría tu variación habitual."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Velocidad media sobre la distancia. En sprints cortos con salida parada incluye también la fase de aceleración.",
@@ -627,7 +628,14 @@
     "incomparable": "No es posible comparar – tests: {{count}}, por ejemplo porque es la primera medición o las condiciones eran distintas.",
     "noResult": "Esta semana no hay ninguna medición con resultado.",
     "repeat": "Repetir el test otro día ayuda a aclarar si se mantiene: un descenso aislado también puede ser casualidad.",
-    "declined": "{{name}}: {{amount}} {{unit}} peor, por encima del error de medición (demostrado a partir de {{limit}} {{unit}})."
+    "declined": "{{name}}: {{amount}} {{unit}} peor, por encima del error de medición (demostrado a partir de {{limit}} {{unit}}).",
+    "held": {
+      "above": "Del {{from}} al {{to}}, cada medición comparable (la última de cada día) estuvo claramente por encima de la media de las {{n}} mediciones anteriores al {{from}}.",
+      "below": "Del {{from}} al {{to}}, cada medición comparable (la última de cada día) estuvo claramente por debajo de la media de las {{n}} mediciones anteriores al {{from}}.",
+      "aboveLower": "Del {{from}} al {{to}}, cada medición comparable (la última de cada día) estuvo claramente por encima de la media de las {{n}} mediciones anteriores al {{from}}. En este test, un valor más bajo es mejor.",
+      "belowLower": "Del {{from}} al {{to}}, cada medición comparable (la última de cada día) estuvo claramente por debajo de la media de las {{n}} mediciones anteriores al {{from}}. En este test, un valor más bajo es mejor."
+    },
+    "otherWithin": "Otros tests evaluados: ningún cambio por encima del error de medición ({{count}})."
   },
   "coachDash": {
     "intro": "Una fila por atleta, ordenada por quién necesita atención. La lista debe marcar el trabajo, no el alfabeto.",
@@ -3600,13 +3608,14 @@
       "title": "Informe del bloque",
       "count": "{{done}} de {{planned}} sesiones planificadas completadas",
       "noMetrics": "Este bloque no tiene medición al final.",
-      "note": "El informe pone plan y medición lado a lado. No dice si el plan causó un cambio."
+      "note": "El informe pone plan y medición lado a lado. No dice si el plan causó un cambio.",
+      "noiseHeld": "Cambio del {{change}}, dentro del error de medición (demostrado a partir del {{limit}})."
     },
     "close": "Cerrar bloque",
     "next": {
       "title": "Siguiente bloque",
       "phase": "Se propone «{{phase}}» como fase del siguiente bloque. Puedes cambiarla.",
-      "unproven": "En estas pruebas no está demostrada una mejora por encima del error de medición: {{tests}}.",
+      "unproven": "En estas pruebas no está demostrada una mejora por encima del error de medición en este bloque: {{tests}}.",
       "missing": "Faltan estas mediciones del final del bloque: {{tests}}.",
       "note": "Qué lagunas siguen abiertas resulta de las nuevas mediciones al planificar. El informe no propone contenidos de entrenamiento.",
       "button": "Planificar el siguiente bloque"
@@ -3643,7 +3652,10 @@
     "startNote": "Después vuelves aquí; la sesión se registra aquí, una sola vez.",
     "goNext": "Sigue: siguiente bloque",
     "goOn": "Seguir en pantalla completa",
-    "switchLocked": "Hay series marcadas o duración medida: para cambiar, termina antes esta sesión o desmarca las series."
+    "switchLocked": "Hay series marcadas o duración medida: para cambiar, termina antes esta sesión o desmarca las series.",
+    "viewedPain": "Hay molestias marcadas en «{{title}}» y esa sesión aún no está guardada. KYDON no las traslada a la sesión mostrada.",
+    "viewedPainKeep": "Registrar las molestias de todos modos",
+    "viewedPainKept": "Registrado sin sesión, solo en este dispositivo. Los aumentos quedan bloqueados aquí durante 14 días."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4137,8 +4149,12 @@
     "sharesSub": "Lo que el entrenador puede ver de este plan.",
     "minor": "Eres menor de 18 años. Acepta el plan solo si tus padres están de acuerdo; tu entrenador lo aclara con ellos. No puedes compartir tu pulso.",
     "shareDetails": "Cambios y series: tu entrenador ve cuándo mueves una sesión (día, hora) y las series que registras",
-    "detailsNote": "Activado por defecto junto con «Hecho». Desactivarlo detiene los envíos futuros y borra lo que tu entrenador ya veía.",
-    "detailsFailed": "El plan se ha aceptado, pero «Cambios y series» no se pudo desactivar. Desactívalo en el plan en cuanto vuelvas a tener conexión.",
+    "detailsNote": "Desactivado hasta que lo actives tú. Desactivarlo detiene los envíos futuros y borra lo que tu entrenador ya veía.",
+    "basis": "Cada casilla es un consentimiento independiente (art. 6, apdo. 1, letra a) del RGPD; para el pulso, art. 9, apdo. 2, letra a)). Puedes aceptar el plan sin marcar nada. Tu elección se guarda como prueba con la hora y la versión de este texto.",
+    "unclear": "«Cambios y series» antes venía marcado. Mientras no respondas, tu entrenador no ve nada de ello y no se añade nada nuevo. ¿Quieres compartirlo?",
+    "unclearYes": "Sí, compartir",
+    "unclearNo": "No, borrar lo enviado",
+    "detailsFailed": "El plan se ha aceptado, pero no se pudo guardar del todo lo que compartes. Revísalo en el plan en cuanto vuelvas a tener conexión.",
     "emptyUnits_one": "{{count}} sesión llegaría vacía porque su regla no se aplica a ti o aún no está revisada. Comprueba tu deporte y tus años de entrenamiento en el perfil o pide otro plan.",
     "emptyUnits_other": "{{count}} sesiones llegarían vacías porque sus reglas no se aplican a ti o aún no están revisadas. Comprueba tu deporte y tus años de entrenamiento en el perfil o pide otro plan."
   },
@@ -4964,7 +4980,8 @@
       "title": "Ya está en curso: {{title}}",
       "body": "Sigue allí — o descártalo y empieza de nuevo aquí.",
       "continue": "Seguir allí",
-      "replace": "Descartar y empezar aquí"
+      "replace": "Descartar y empezar aquí",
+      "absent": "Pertenece a una persona que ahora mismo no está aquí. «Descartar y empezar aquí» borra sus series y datos, también las molestias marcadas."
     },
     "focus": {
       "exercise": "Ejercicio {{n}} de {{of}}",
@@ -5192,12 +5209,12 @@
         "combat": "Deportes de combate"
       },
       "about": {
-        "steady_60_60": "Todos los intervalos al mismo ritmo. El estudio se hizo en bicicleta.",
+        "steady_60_60": "Experimental, sin revisión experta. Estudiado en 12 hombres sanos y activos de 18 a 28 años, en bicicleta y con supervisión. No se ha estudiado en otras personas. Solo en bicicleta o ergómetro. Antes pedalea suave unos 10 minutos. Pedalea fuerte, pero de modo que aguantes igual todos los intervalos, y sigue muy suave en la pausa. ¿Es nuevo para ti? Empieza con menos intervalos.",
         "max_60_60": "Lo máximo posible en cada intervalo. Distinto del 60/60 constante.",
         "four_by_four": "Cuatro intervalos largos con tres minutos suaves entre ellos. Estos tiempos aparecen en estudios.",
         "sit_30_240": "Cuatro sprints con pausas largas. Muy duro, calienta bien antes. Estos tiempos aparecen en estudios.",
         "blocks_30_15": "Esfuerzo corto, descanso más corto. 30/15 y tres minutos entre bloques aparecen en estudios. Las rondas y los bloques son nuestro valor inicial.",
-        "sprints_30m": "Toca después de cada sprint y empieza la pausa. El tiempo máximo por sprint es nuestro valor inicial.",
+        "sprints_30m": "Experimental, sin revisión experta. Estudiado casi solo en deportistas entrenados de deportes de equipo. No se ha estudiado en personas no entrenadas. Solo si ya entrenas sprints. Antes calienta a fondo, con varias carreras cada vez más rápidas. Suelo llano y con agarre, y más de 10 metros para frenar tras la meta. Sal alternando desde cada lado. Deja el móvil o que toque otra persona: toca después de cada sprint y empieza la pausa. Puedes alargarla. El tiempo máximo por sprint es nuestro valor inicial.",
         "for_time": "El reloj avanza hasta marcar todas las rondas.",
         "ladder": "Un ejercicio, las repeticiones suben y bajan.",
         "box_bursts": "Cinco segundos de golpes rápidos al saco, quince segundos suaves.",
@@ -5274,7 +5291,23 @@
       "tapRun": "Carrera terminada",
       "runMetres": "Distancia de carrera por ronda (m)",
       "openWork": "El esfuerzo termina con un toque (sprint)",
-      "sprintMetres": "Distancia por sprint (m)"
+      "sprintMetres": "Distancia por sprint (m)",
+      "guard": {
+        "alsoPain": "Para también de inmediato si sientes mareo o dolor.",
+        "notToday": "No con fiebre, infección o molestias. Con enfermedad cardíaca, embarazo o prohibición médica de hacer deporte, consulta antes con un médico. Todo esto vale para la persona que entrena; KYDON solo comprueba el perfil elegido.",
+        "ask": "¿Has tenido molestias en los últimos 14 días? Sin tu consentimiento para datos de salud, KYDON no lo sabe. Tu respuesta no se guarda.",
+        "confirm": {
+          "steady": "He calentado y no tengo molestias.",
+          "sprint": "He calentado, no tengo molestias y entreno sprints con regularidad."
+        },
+        "block": {
+          "birthDate": "Esta plantilla solo arranca si tu perfil muestra una edad de 18 años o más. Introduce tu fecha de nacimiento. Regla de KYDON, sin revisión científica.",
+          "minor": "Esta plantilla solo está disponible a partir de los 18 años. Regla de KYDON, sin revisión científica.",
+          "pain": "Bloqueado: hubo molestias en los últimos 14 días. Regla de KYDON, sin revisión científica. Tampoco después dice KYDON si ya puedes volver a exigirte.",
+          "ask": "Responde primero a la pregunta.",
+          "confirm": "Confirma primero y podrás empezar."
+        }
+      }
     },
     "punch": {
       "enable": "Contar golpes (micrófono, vista previa)",
@@ -5381,7 +5414,14 @@
       "noSets": "Finalizada sin series marcadas; en el diario constan {{min}} min.",
       "askTitle": "Falta el esfuerzo: {{title}} del {{day}}",
       "askBody": "Has anotado una molestia o una valoración en esta sesión. Con el esfuerzo percibido se guardan en el plan.",
-      "later": "Más tarde"
+      "later": "Más tarde",
+      "unansweredTitle": "Sin respuesta: {{title}} del {{day}}",
+      "unansweredPain": "Habías marcado molestias. El bloqueo de los aumentos duró 14 días desde ese día y ha terminado. Si las molestias persisten, consúltalo con un médico.",
+      "unansweredNoPain": "No había molestias marcadas. Eso no significa que no las hubiera.",
+      "unansweredBody": "Falta el esfuerzo desde hace más de 14 días; KYDON ya no lo preguntará. Tus datos no están guardados en el plan y la sesión no cuenta como libre de molestias.",
+      "understood": "Entendido",
+      "loose": "Había molestias marcadas, pero no hay ninguna sesión guardada: KYDON no las asigna a ninguna sesión. Quedan registradas en este dispositivo; los aumentos quedan bloqueados aquí durante 14 días.",
+      "looseTitle": "Sesión abierta finalizada: {{title}}"
     },
     "unitSave": {
       "unread": "No incluido porque no es un número válido: {{sets}}.",
@@ -7568,7 +7608,7 @@
       "studied": "Esta forma aparece en al menos un estudio que hemos leído. Eso no dice si funciona.",
       "practice": "Un método del deporte o de un reglamento, o de composición propia; en ese caso el origen dice «nuestro valor inicial». Con ello no se afirma que funcione.",
       "configurable": "Una herramienta neutra con valores iniciales. La aplicación no impone ningún método, tú lo ajustas todo.",
-      "experimental": "Una plantilla basada en un estudio, sin revisión experta. Por eso el operador la retiene hasta que se revise."
+      "experimental": "Una plantilla basada en un estudio, sin revisión experta. El operador decide en cada caso si puedes elegirla tú."
     },
     "origin": {
       "study": "de la fuente",
@@ -8296,5 +8336,8 @@
       "vergleich": "posición"
     },
     "abgebrochen": "La última medición se interrumpió."
+  },
+  "year": {
+    "noGainHeld": "En comparación con la primera medición del año, ningún test evaluado muestra un cambio superior a tu variación habitual."
   }
 }

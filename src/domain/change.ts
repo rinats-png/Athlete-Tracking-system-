@@ -567,6 +567,60 @@ export function confirmationOf(results: StoredResult[], result: StoredResult, op
   return alone > 0 && beyond(alone, report.detectable as number) ? 'confirmed' : 'not_confirmed'
 }
 
+/** Eine frühere Meldung, die bis zur beurteilten Messung anhält. */
+export interface HeldChange {
+  /** Zeitpunkt der Messung, die gemeldet wurde. */
+  since: string
+  /** Zeitpunkt der Messung, bis zu der gerechnet wurde. Danach kann es neuere geben, darum steht dieses Ende immer im Satz. */
+  until: string
+  /** Vergleichswert dieser Meldung: das Mittel der `count` Messungen davor. */
+  base: ComparisonBase
+  verdict: 'better' | 'worse'
+  /** Die Werte liegen über dem Vergleichswert. Bei «weniger ist besser» heisst das schlechter. */
+  above: boolean
+}
+
+/**
+ * «Veränderung hält an»: eine Angabe NEBEN dem Urteil, kein eigenes Urteil.
+ * Nach einem Sprung hebt der neue Wert Vergleichswert und Streuung an, und
+ * das Urteil heisst bei der nächsten gleichen Messung «innerhalb». Die Angabe
+ * sagt dann, dass die Messungen weiter dort liegen.
+ *
+ * Eine der vier Messungen vor `result` (je Tag eine, gleiche Bedingungen) war
+ * nach der EIGENEN Streuung besser oder schlechter, und jede seither, `result`
+ * eingeschlossen, liegt für sich allein in derselben Richtung über der Grenze
+ * jener Meldung. Zeigt das heutige Urteil in die Gegenrichtung, entfällt sie.
+ *
+ * KYDON-Regel ohne wissenschaftliche Quelle, mit Zufallszahlen geprüft
+ * (docs/sprint/GESTUETZTE-VERAENDERUNG-GEGENPRUEFUNG.md). Sie sagt nichts über
+ * den Vergleich mit der ersten Messung und zählt dort nicht mit. Ihr Fehlen
+ * heisst nicht «keine Veränderung».
+ */
+export function heldChange(results: StoredResult[], result: StoredResult): HeldChange | null {
+  if (result.score == null || !getTest(result.testSlug)) return null
+  // Je Tag gilt die letzte Messung. Gibt es an diesem Tag eine spätere, trägt nur sie die Angabe.
+  const like = underSameConditions(comparableResults(results, result.testSlug, undefined, result), result)
+  if (like.some((r) => r.performedAt > result.performedAt && dayOf(r) === dayOf(result))) return null
+  const before = onePerDay(underSameConditions(earlierComparable(results, result), result), result).slice(-COMPARISON_WINDOW)
+  for (let i = before.length - 1; i >= 0; i--) {
+    const { verdict, basis, base, difference, detectable } = changeReport(results, before[i])
+    if ((verdict !== 'better' && verdict !== 'worse') || basis !== 'own' || !base || difference == null || detectable == null) continue
+    const above = difference > 0
+    const holds = [...before.slice(i + 1), result].every((r) => {
+      const alone = (r.score as number) - base.value
+      return alone > 0 === above && beyond(alone, detectable)
+    })
+    if (!holds) continue
+    const today = changeReport(results, result).verdict
+    return today === (verdict === 'better' ? 'worse' : 'better') ? null : { since: before[i].performedAt, until: result.performedAt, base, verdict, above }
+  }
+  return null
+}
+
+/** Textschlüssel der Angabe. Bei «weniger ist besser» sagt der Satz dazu, was die Seite bedeutet. */
+export const heldKey = (testSlug: string, held: Pick<HeldChange, 'above'>): string =>
+  `change.held.${held.above ? 'above' : 'below'}${directionOf(testSlug) === 'lower_is_better' ? 'Lower' : ''}`
+
 /** Wie viele Messungen noch fehlen, bis ein Urteil möglich ist — damit die App sagt, was sie braucht. */
 export function missingForError(results: StoredResult[], testSlug: string, device?: string | null, like?: StoredResult): number {
   return Math.max(0, MIN_POINTS_FOR_VERDICT - comparableResults(results, testSlug, device, like).length)

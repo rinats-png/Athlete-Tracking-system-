@@ -847,6 +847,37 @@ test.describe('A10 F.7', () => {
     })
 })
 
+/* ---------- Über Mitternacht ---------- */
+
+test.describe('A10 laufende Einheit über Mitternacht', () => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
+  test.use({ timezoneId: 'UTC' })
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('kydon.workout.startCard', 'on'))
+  })
+  for (const uhr of ['12:00', '23:50'])
+    for (const neuladen of [true, false])
+      test(`Start ${uhr}, 15 Minuten später${neuladen ? ' neu geladen' : ' ohne Neuladen'}: Satz-Log bleibt und wird gesichert`, async ({ page }) => {
+        await page.clock.install({ time: new Date(`${today()}T${uhr}:00Z`) })
+        await page.clock.resume()
+        await seed(page, { blocks: [todayBlock({ id: 's-a', title: 'Einheit A', picks: [pick(SQUAT)] })] })
+        await go(page, '/plan/heute')
+        await page.getByTestId('setlog-0-0-weightKg').fill('100')
+        await page.getByTestId('setlog-tick-0-0').click()
+        await expect(page.getByTestId('setlog-count')).toContainText('1')
+        await page.clock.fastForward('15:00')
+        if (neuladen) await page.reload({ waitUntil: 'domcontentloaded' })
+        await expect(page.getByTestId('setlog-count')).toContainText('1')
+        await expect(page.getByTestId('setlog-0-0-weightKg')).toHaveValue('100')
+        await page.getByTestId('player-rpe-6').click()
+        await page.getByTestId('player-done').click()
+        await expect(page).toHaveURL(/\/plan\/fertig/)
+        const a = await athlete(page)
+        expect(a.workouts[0].exercises[0].sets[0]).toMatchObject({ weightKg: 100 })
+        expect(a.trainingBlocks[0].completions).toHaveLength(1)
+      })
+})
+
 /* ---------- Darstellung, Sprachen, ohne Netz ---------- */
 
 test.describe('A10 Oberflächenbedingungen', () => {

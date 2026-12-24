@@ -1,5 +1,5 @@
 import { getTest } from '@/data/testCatalog'
-import { comparableDevice, comparableResults, dailyResults, hasRatioScale, MIN_POINTS_FOR_VERDICT, readingStep, underSameConditions, type JudgedComparison } from '@/domain/change'
+import { comparableDevice, comparableResults, dailyResults, hasRatioScale, MIN_POINTS_FOR_VERDICT, readingStep, underSameConditions, type JudgedComparison, type HeldChange } from '@/domain/change'
 import { studentT975, studentTTwoSided } from '@/domain/studentT'
 import type { TrendPoint } from '@/types/domain'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -197,6 +197,8 @@ export interface BaselineComparison {
   changePercent: number | null
   /** Urteil und Schwelle (change.ts). */
   judged: JudgedComparison
+  /** Eine Meldung, die bis zur letzten Messung anhält; keine Aussage über den Anfang. */
+  held: HeldChange | null
   daysBetween: number
   /** Gerätegebundener Test: nur Messungen auf diesem Gerät (change.ts); sonst null. */
   device: string | null

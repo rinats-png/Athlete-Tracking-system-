@@ -15,7 +15,7 @@ const ZONED = /T.*(Z|[+-]\d{2}:?\d{2})$/
 const NOON_SHIFT_MS = 1.75 * 3_600_000
 
 /** Kalendertag aus `YYYY-MM-DD`; null, wenn es ihn nicht gibt. */
-function calendarDay(text: string): [number, number, number] | null {
+export function calendarDay(text: string): [number, number, number] | null {
   const match = DAY.exec(text)
   if (!match) return null
   const [year, month, day] = [Number(match[1]), Number(match[2]), Number(match[3])]

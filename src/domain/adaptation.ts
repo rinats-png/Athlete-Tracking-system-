@@ -41,9 +41,12 @@ export interface FeedbackReview {
 const DAY_MS = 86_400_000
 const dayNum = (d: string) => Date.parse(`${d}T00:00:00Z`) / DAY_MS
 
+/** So viele Tage sperrt eine Meldung. Danach schliesst auch die offene Nachfrage dazu (`askState`). */
+export const PAIN_LOCK_DAYS = 14
+
 /** Schmerz in den letzten 14 Tagen, gleich in welchem Block er gemeldet wurde. */
 export const painRecently = (blocks: StoredTrainingBlock[], today: string): boolean =>
-  blocks.some((b) => b.completions.some((c) => c.pain && dayNum(today) - dayNum(c.day) <= 14))
+  blocks.some((b) => b.completions.some((c) => c.pain && dayNum(today) - dayNum(c.day) <= PAIN_LOCK_DAYS))
 
 /**
  * `painKnown`: false, wenn Schmerzmarken anderer Geräte hier nicht ankommen
@@ -57,7 +60,7 @@ export const painRecently = (blocks: StoredTrainingBlock[], today: string): bool
  */
 // Stufen, 3 Tage, 2 Rückmeldungen, 14 Tage, Mittel 2 und 4: Festlegungen von KYDON ohne Studienbeleg.
 export function reviewFeedback(block: StoredTrainingBlock, today: string, painKnown = true, blocks: StoredTrainingBlock[] = [block], minor = false): FeedbackReview {
-  const recent = block.completions.filter((c) => dayNum(today) - dayNum(c.day) <= 14 && dayNum(c.day) <= dayNum(today))
+  const recent = block.completions.filter((c) => dayNum(today) - dayNum(c.day) <= PAIN_LOCK_DAYS && dayNum(c.day) <= dayNum(today))
   const rated = recent.filter((c) => c.feedback != null)
   const mean = rated.length ? rated.reduce((a, c) => a + (c.feedback ?? 3), 0) / rated.length : null
   const base = { feedbackCount: rated.length, mean }

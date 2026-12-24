@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { lockedUnitPath } from '@/domain/selfMadePlan'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
@@ -29,6 +29,11 @@ import { PunchCounter } from './PunchCounter'
 import { ClockFormats, clockPresetIds, FightFields, selectableClockIds } from './ClockFormats'
 import type { SummaryState } from './WorkoutSummaryScreen'
 import { localDay } from '@/domain/diary'
+import { painRecently } from '@/domain/adaptation'
+import { clockStartBlock } from '@/domain/clockGuard'
+import { painKnownHere } from '@/features/plan/PainUnknownNote'
+import { useLockBlocks } from '@/features/plan/useLockBlocks'
+import { ClockGuardPanel, NO_ANSWERS } from './ClockGuardPanel'
 
 /**
  * Rundenuhr (Mockup «Rundenuhr im Querformat lesbar»): ein Motor für Runden,
@@ -97,7 +102,7 @@ export function ClockScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { logFreeSession, trainingBlocks } = useAppData()
+  const { logFreeSession, trainingBlocks, data: profileData } = useAppData()
   // Aus dem Player gestartet: Intervalle der geplanten Einheit, Rückweg, Plantext.
   const [params] = useSearchParams()
   const back = safeBack((readActiveWorkout()?.data as ClockData | undefined)?.back ?? params.get('back'))
@@ -170,7 +175,24 @@ export function ClockScreen() {
   })
 
   const isFight = spec.kind === 'rounds' || clockFormat(preset)?.group === 'combat'
+  // Startsperre einzelner Vorlagen: sitzt hier, weil auch `go=1` und «Einheit ersetzen» direkt starten.
+  const guard = clockFormat(preset)?.guard ?? null
+  const lockBlocks = useLockBlocks()
+  const [answers, setAnswers] = useState(NO_ANSWERS)
+  const guardBox = useRef<HTMLDivElement>(null)
+  const guardId = useId()
+  const startBlock = () => {
+    const today = localDay()
+    return clockStartBlock(guard, { birthDate: profileData.profile.birthDate, today, painRecent: painRecently(lockBlocks, today), painKnown: painKnownHere(), ...answers })
+  }
   const start = () => {
+    if (startBlock()) {
+      guardBox.current?.scrollIntoView({ block: 'center' })
+      guardBox.current?.focus({ preventScroll: true })
+      return
+    }
+    // Vor jedem Start neu bestätigen.
+    setAnswers(NO_ANSWERS)
     unlockCues(locale)
     const steps = isTapped(spec.kind) && stepsText.trim() ? parseSteps(stepsText) : spec.steps
     run.start({ spec: normalizeClock({ ...spec, steps }), preset, taps: 0, confirmed: {}, skipped: [], skipMs: 0, seen: 0, punches: [], ...(isFight && hasFight(fight) ? { fight } : {}), actions: [], back } satisfies ClockData)
@@ -180,6 +202,7 @@ export function ClockScreen() {
   const pick = (p: Preset) => {
     typed.reset()
     setPreset(p)
+    setAnswers(NO_ANSWERS)
     const next = clockFormat(p)?.spec ?? CLOCK_TIMERS[p] ?? CLOCK_TIMERS.rounds
     setSpec(next)
     setStepsText(next.steps?.join(', ') ?? '')
@@ -273,6 +296,7 @@ export function ClockScreen() {
   if (!run.workout) {
     // Leiter: ohne Stufen und ohne Angabe zur Seite wäre die Summe zweideutig.
     const ready = spec.legs || spec.openWork ? Number.isInteger(spec.metres ?? 0) && (spec.metres ?? 0) <= 10_000 : spec.kind !== 'ladder' || (spec.sides != null && parseSteps(stepsText).length > 0)
+    const blocked = startBlock()
     const total = clockPhases(spec).reduce((s, p) => s + p.durationS, 0)
     const num = (k: keyof typeof CLOCK_LIMITS, label: string, seconds: boolean) => (
       <label className="flex min-w-0 flex-col text-[13px]">
@@ -307,13 +331,14 @@ export function ClockScreen() {
           ))}
         </div>
         <ClockFormats preset={preset} planned={fromPlan && preset === 'intervals'} onPick={pick} />
+        {guard && <ClockGuardPanel ref={guardBox} id={guardId} guard={guard} block={blocked} painKnown={painKnownHere()} value={answers} onChange={setAnswers} />}
         {/* Gesamtdauer und Start stehen über den Feldern: nichts klebt, nichts wird verdeckt. */}
         <div className="deep-card mt-4 p-5" style={{ background: 'var(--k-sport-hero)' }}>
           <p className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1" data-testid="clock-total">
             <span className="text-[14px] text-ink-secondary">{t(countsUp(spec) ? 'stage.totalMaxLabel' : 'stage.totalLabel')}</span>
             <span className="k-value text-[44px] leading-none whitespace-nowrap tabular-nums">{formatClock(total)}</span>
           </p>
-          <button type="button" onClick={start} disabled={!!run.conflict || !ready || typed.open} data-testid="clock-start" className="k-action mt-4 flex min-h-14 w-full items-center justify-center gap-2 text-[18px] font-semibold disabled:opacity-45">
+          <button type="button" onClick={start} disabled={!!run.conflict || !ready || typed.open || blocked != null} aria-describedby={guard ? guardId : undefined} data-testid="clock-start" className="k-action mt-4 flex min-h-14 w-full items-center justify-center gap-2 text-[18px] font-semibold disabled:opacity-45">
             <Play size={20} aria-hidden />{t('workout.start')}
           </button>
           {(!ready || typed.open) && <p className="mt-2 text-center text-[13px] text-ink-secondary">{t('stage.completeBelow')}</p>}
@@ -371,6 +396,7 @@ export function ClockScreen() {
 
   // --- Läuft (Vollbild, Ansatz A) ---------------------------------------------------
   const paused = run.workout.pausedAt != null
+  const resting = state?.phase != null && !state.done && state.phase.kind !== 'work'
   const phaseLabel = !state || state.done ? t('workout.clock.done') : state.phase?.kind === 'prep' ? t('workout.clock.prep') : state.phase?.kind === 'rest' ? t('workout.clock.restPhase') : state.phase?.kind === 'cooldown' ? t('workout.clock.cooldownPhase') : active?.kind === 'amrap' ? t('workout.clock.amrapLabel') : active && isTapped(active.kind) ? run.workout.title : t('workout.clock.round', { n: state.round })
   const total = active ? totalRounds(active) : 0
   const roundsDone = active ? clockRoundsDone(active, state, taps, log) : 0
@@ -417,7 +443,10 @@ export function ClockScreen() {
       <StageBackdrop image={clockImage(data?.preset)} phase={paused ? null : phaseOf(state)} />
       {/* Kopf (A5/A6): ✕, Gesamtzeit oben mittig, Sperre. Ton und Stimme stellt man vor dem Start bzw. unter Mehr → Einstellungen. */}
       <StageHeader onClose="/plan" closeLabel={t('workout.minimize')} elapsedS={elapsed} totalTestId="clock-elapsed" onLock={() => setLocked(true)} />
-      <div className={cn('my-auto flex shrink-0 flex-col pt-2', STAGE_COL)}>
+      <div className={cn('my-auto flex shrink-0 flex-col pt-2', STAGE_COL, clockFormat(data?.preset)?.guard && (resting || paused) && 'kt-guarded')}>
+        {/* Abbruchzeichen bleiben die ganze Uhr über stehen: kein Sprung der Tasten zwischen Runde und Pause.
+            Im niedrigen Querformat ist nur in Pause und Vorlauf Platz dafür. */}
+        {clockFormat(data?.preset)?.guard && !state?.done && <p className={cn('mb-1 shrink-0 text-[12.5px] leading-snug text-ink-secondary', !(resting || paused) && LAND_HIDE)} data-testid="clock-run-stop">{t('prep.warningSigns')} {t('workout.clock.guard.alsoPain')}</p>}
         <p className="eyebrow">
           {t('stage.kicker')} / {restPhase ? <span data-testid="clock-phase">{phaseLabel}</span> : t(`stage.ph.${kind}`)}
         </p>
@@ -427,7 +456,7 @@ export function ClockScreen() {
             {' '}<span>{t('stage.ofRounds', { total })}</span>
           </> : <span data-testid="clock-phase">{phaseLabel}</span>}
         </h2>
-        <p className={cn('mt-1 line-clamp-2 text-[13px] leading-snug text-ink-secondary hyphens-auto [overflow-wrap:break-word]', paused && '[@media(max-height:600px)]:hidden', LAND_HIDE)} title={headline}>{headline}</p>
+        <p className={cn('mt-1 line-clamp-2 text-[13px] leading-snug text-ink-secondary hyphens-auto [overflow-wrap:break-word]', clockFormat(data?.preset)?.guard && 'shrink-0', paused && '[@media(max-height:600px)]:hidden', LAND_HIDE)} title={headline}>{headline}</p>
         {/* Einordnung der laufenden Methode: während der Uhr nur der Name (höchstens sechs Bedienelemente), in Pause und am Ende mit Quellen. */}
         {method && (paused || state?.done
           ? <MethodClassInfo name={t(`workout.clock.preset.${data?.preset}`)} method={method} planned={data?.preset === 'intervals' && (fromPlan || !!back)} testId="clock-run-class" className={cn('shrink-0', LAND_HIDE)} />

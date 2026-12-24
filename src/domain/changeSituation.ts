@@ -1,5 +1,6 @@
 import type { Fact } from '@/domain/askKydon'
-import type { ChangeVerdict, NoVerdictReason } from '@/domain/change'
+import type { ChangeVerdict, HeldChange, NoVerdictReason } from '@/domain/change'
+import { resultDay } from '@/domain/diary'
 
 /**
  * Die Lagen einer Veränderung, an EINER Stelle für Wochenrückblick,
@@ -65,11 +66,25 @@ export function situationHeadline(c: SituationCounts): SituationHeadline {
   return c.unknown > 0 ? 'open' : 'no_comparison'
 }
 
-/** Die Lagen als Fakten für Brief und Wochenrückblick; ihre Zahlen ergeben zusammen `total`. */
-export function situationFacts(c: SituationCounts): Fact[] {
-  const out: Fact[] = []
+/** Ein Test, bei dem eine frühere Meldung anhält, mit der Lage seiner jüngsten Messung. */
+export interface HeldTest {
+  slug: string
+  held: HeldChange
+  situation: ChangeSituation
+}
+
+/** «Veränderung hält an» als Fakt: Test, Zeitraum, Zahl der Vergleichsmessungen und Seite, kein Urteil. */
+export const heldFact = (slug: string, held: HeldChange): Fact => ({ key: held.above ? 'heldAbove' : 'heldBelow', params: { slug, firstDay: resultDay(held.since), lastDay: resultDay(held.until), points: held.base.count } })
+
+/**
+ * Die Lagen als Fakten für Brief und Wochenrückblick. Tests mit anhaltender Veränderung stehen einzeln da und
+ * nicht unter «kein Test hat sich verändert».
+ */
+export function situationFacts(c: SituationCounts, heldTests: readonly HeldTest[] = []): Fact[] {
+  const out: Fact[] = heldTests.map((h) => heldFact(h.slug, h.held))
+  const within = c.within - heldTests.filter((h) => h.situation === 'within').length
   if (c.gain + c.drop > 0) out.push({ key: 'changedOf', params: { better: c.gain, worse: c.drop, count: c.judged } })
-  else if (c.within > 0) out.push({ key: 'allWithin', params: { count: c.within } })
+  else if (within > 0) out.push({ key: within < c.within ? 'otherWithin' : 'allWithin', params: { count: within } })
   if (c.unknown > 0) out.push({ key: 'variationUnknown', params: { count: c.unknown } })
   if (c.incomparable > 0) out.push({ key: 'noComparison', params: { count: c.incomparable } })
   if (c.total === 0) out.push({ key: 'noFinding', params: { results: 0 } })

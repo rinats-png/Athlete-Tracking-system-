@@ -1,4 +1,4 @@
-import { goalVariantUnclear } from '@/domain/testGoal'
+import { goalVariantUnclear, notAborted } from '@/domain/testGoal'
 import { getTest } from '@/data/testCatalog'
 import { MIN_TREND_POINTS } from '@/domain/analytics'
 import { comparableResults, dailyResults, MIN_POINTS_FOR_ERROR, readingStep, underSameConditions } from '@/domain/change'
@@ -156,7 +156,7 @@ export function projectForm(
 ): FormProjection {
   const test = getTest(testSlug)
   // Wie im Trend: je Tag eine Messung, nur unter den Bedingungen der jüngsten.
-  const daily = dailyResults(comparableResults(results, testSlug))
+  const daily = dailyResults(comparableResults(results.filter(notAborted), testSlug))
   const series = underSameConditions(daily, daily.at(-1))
   const points = series.length
   if (!test) return empty(testSlug, 'too_few', points)
@@ -261,7 +261,7 @@ export function projectableTests(
   return slugs
     .map((slug) => {
       // Ein Ziel je Test sagt bei mehreren Messvarianten nicht, für welche es gilt.
-      const own = results.filter((r) => r.testSlug === slug && r.score != null)
+      const own = results.filter((r) => r.testSlug === slug && r.score != null && notAborted(r))
       const unclear = own.some((r) => goalVariantUnclear(own, r))
       return projectForm(results, slug, targetDay, unclear ? null : goals[slug], asOf)
     })

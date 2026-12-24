@@ -26,3 +26,19 @@ Aussage: kein «grösster Hebel» je Neuzugang, nur «verglichene Achsen»
 Stärkenlisten in der Analyse doppelt ist.
 
 Umfang ermitteln: `git diff origin/cloud/integration...cloud/design-stand -- src/domain`
+
+## Mitgeführte Zweige, die in der Integration noch fehlen
+
+Der Designstand enthält gegenüber der Integration nicht nur Gestaltung:
+
+- `cloud/b-bedienung`, `cloud/b-profil`, `cloud/abnahme-marken`: unter anderem
+  das Verhalten bei vollem Gerätespeicher in
+  `src/lib/store/AppDataProvider.tsx` (ungesicherte Ergebnisse). Das ist
+  Speicherlogik und braucht eine eigene Prüfung.
+- `cloud/b-staerken`, `cloud/s-staerken-faelle`: Stärken-Analyse, in
+  Gegenprüfung, Rechenzeit dort noch bemängelt.
+- Sieben Dateien `tests/abnahme-*` weichen darum von der Integration ab
+  (a11y, a11yFormulare, gruppen, kraftdreikampf, messverfahren, richtung,
+  methodenklassen). Die Änderungen stammen aus den genannten Zweigen.
+
+Umfang ermitteln: `git diff origin/cloud/integration..cloud/design-stand -- src/lib/store src/domain`.

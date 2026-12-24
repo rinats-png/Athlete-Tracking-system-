@@ -407,3 +407,19 @@ export async function openDetails(page: Page) {
 export async function uhr20zu10(page: Page): Promise<void> {
   await page.getByTestId('clock-preset-tabata').click()
 }
+
+/** Belegtes Alter ab 18: ohne das startet keine Uhrvorlage mit Startsperre (17, 20). Danach neu laden. */
+export const erwachsen = (page: Page, birthDate: string | null = '1990-05-01') => page.evaluate((b) => {
+  const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+  s.athletes.find((a: { id: string }) => a.id === s.activeAthleteId).profile.birthDate = b
+  localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+}, birthDate)
+
+/** Beantwortet und bestätigt die Startsperre, falls die gewählte Vorlage eine hat. */
+export async function uhrBestaetigen(page: Page) {
+  await page.getByTestId('clock-start').waitFor()
+  if (!(await page.getByTestId('clock-guard').isVisible())) return
+  const no = page.getByTestId('clock-guard-pain-no')
+  if (await no.isVisible()) await no.click()
+  await page.getByTestId('clock-guard-confirm').check()
+}

@@ -9,6 +9,7 @@ import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { answer, askableTests, QUESTIONS, type Fact, type QuestionKey } from '@/domain/askKydon'
 import { getTest } from '@/data/testCatalog'
+import { situationText } from '@/features/shared/situationText'
 import { pick } from '@/i18n/pick'
 import { formatDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
@@ -47,6 +48,7 @@ export function AskScreen() {
     if (typeof p.slug === 'string') p.name = name(p.slug)
     let key = `ask.fact.${f.key}`
     if (f.key === 'verdict' || f.key === 'changed') key = `ask.fact.${f.key}_${String(p.verdict)}`
+    if (f.key === 'heldAbove' || f.key === 'heldBelow') return situationText(f, t, locale)!
     if (f.key === 'changedOf') return t('change.counts', p)
     if (f.key === 'basis') return basisLineOfFacts(t, p)
     return t(key, p)

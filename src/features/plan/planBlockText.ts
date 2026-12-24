@@ -43,6 +43,7 @@ export function verdictLine(m: MetricReport, finished: boolean, t: TFunction, lo
   const params = { change: formatChange(slug, r, locale as never, { signed: false }), limit: formatLimit(slug, r, locale as never) }
   if (r.verdict === 'better') return t('block.report.better', params)
   if (r.verdict === 'worse') return t('block.report.worse', params)
-  if (r.verdict === 'within_noise') return t('block.report.noise', params)
+  // «Nicht belegt» widerspräche dem Satz daneben, wenn eine frühere Meldung anhält.
+  if (r.verdict === 'within_noise') return t(r.held ? 'block.report.noiseHeld' : 'block.report.noise', params)
   return t('block.report.unknown')
 }

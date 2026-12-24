@@ -8,7 +8,7 @@ import { useLocale } from './useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { evaluateResult } from '@/domain/evaluation'
-import { goalLooksReversed, goalOtherCount } from '@/domain/testGoal'
+import { goalLooksReversed, goalOtherCount, notAborted } from '@/domain/testGoal'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { formatGoalValue } from '@/lib/resultView'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -132,7 +132,8 @@ export function GoalBlock({ result }: { result: StoredResult }) {
           </p>
         </>
       )}
-      {others > 0 && (
+      {/* Ein Abbruch hat keinen Stand, für den etwas «nicht zählt». */}
+      {others > 0 && notAborted(result) && (
         <p className="mt-1 text-[12px] leading-relaxed text-ink-muted" data-testid="goal-other">
           {t('outlook.goal.other', { count: others })}
         </p>

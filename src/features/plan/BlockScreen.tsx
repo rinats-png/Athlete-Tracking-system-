@@ -26,6 +26,7 @@ import { NoPlanOff } from '@/features/plan/NoPlanOff'
 import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { formatDate } from '@/lib/format'
+import { heldText } from '@/features/shared/situationText'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
@@ -237,6 +238,7 @@ export function BlockScreen() {
             <li key={m.metric} className="border-t border-line py-2 first:border-t-0" data-testid={`block-metric-${m.metric}`}>
               <p className="font-medium">{testName(m.metric)}</p>
               <p className="text-ink-secondary">{verdictText(m)}</p>
+              {m.report?.held && <p className="text-ink-secondary" data-testid="block-held">{heldText(m.metric, m.report.held, t, locale)}</p>}
             </li>
           ))}
         </ul>
