@@ -8,7 +8,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AsStored } from '@/domain/measurementAge'
-import { ArrowLeft, ArrowRight, Camera, FileText, Play, Trash2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Camera, ChevronDown, FileText, Play, Trash2 } from 'lucide-react'
 import { Panel } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -25,7 +25,7 @@ import { rateResult } from '@/domain/rating'
 import { SideBlock } from '@/features/diagnostics/SideBlock'
 import { GroupStandingPanel } from './MeaningPanel'
 import { ResultViews } from './ResultViews'
-import { gapKey, nextStep, paceFigure, reclassification } from '@/domain/meaning'
+import { gapKey, nextStep, reclassification } from '@/domain/meaning'
 import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
 import { assessPerformance } from '@/domain/performanceAssessment'
 import { metricLabelKey } from '@/domain/metricLabel'
@@ -36,7 +36,9 @@ import { formatDate, formatVersion, formatNumber, formatSigned } from '@/lib/for
 import { formatReferenceValue, formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
-import { OutlookPanel } from './OutlookPanel'
+import { OutlookPanel, OutlookReliability } from './OutlookPanel'
+import { MeaningPanel } from './MeaningPanel'
+import { splitTitle } from './splitTitle'
 import type { ReferenceComparison } from '@/data/references'
 import { readByAi } from '@/data/referencesBase'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
@@ -109,7 +111,7 @@ export function ResultScreen() {
   const all = [...(primary ? [primary] : []), ...rating.alternatives]
   const nextTest = next ? getTest(next.slug) : null
   const value = (key: string) => result.metrics[key] ?? result.values[key] ?? null
-  const pace = paceFigure(result)
+  const [title, titleNote] = splitTitle(pick(test.name, locale))
   const reclassified = reclassification(result, context)
   // Die damalige Einordnung wird genannt, solange ihre Fassung noch im Bestand oder Archiv steht.
   const formerRating = reclassified ? formerRatingOf(result) : null
@@ -120,13 +122,54 @@ export function ResultScreen() {
       <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
         <Link to={`/tests/${test.slug}/details`}>
           <ArrowLeft size={14} aria-hidden />
-          {pick(test.name, locale)}
+          {title}
         </Link>
       </Button>
-      <ScreenHeader eyebrow={`${t('nav.short.athletePerformance')} / ${t(`categories.${test.category}`)} · ${t('result.measuredOn', { date: formatDate(result.performedAt, locale) })}`} title={pick(test.name, locale)} />
+      <ScreenHeader eyebrow={`${t('nav.short.athletePerformance')} / ${t(`categories.${test.category}`)} · ${t('result.measuredOn', { date: formatDate(result.performedAt, locale) })}`} title={title} className={titleNote ? 'mb-1' : undefined} />
+      {/* Klammerzusatz (Gerät, Dauer) als Unterzeile; die Klammer steht nie allein in einer Zeile. */}
+      {titleNote && <p className="mb-5 text-[17px] leading-snug font-semibold text-ink-secondary sm:text-[19px]" data-testid="result-title-note">{titleNote}</p>}
 
       <ResultViews
-        retest={<OutlookPanel result={result} />}
+        sides={<SideBlock results={data.results} result={result} />}
+        standing={
+          <>
+            {primary && (
+              <Panel>
+                <FoldSection title={t('rating.title')} aside={rating.level && <RatingWord level={rating.level} />} open>
+                  <div className="px-4 pb-4">
+                    {rating.level && rating.basis !== 'band' && <RatingScale level={rating.level} />}
+                    <p className="mt-3 text-[12px] leading-relaxed text-ink-secondary">
+                      {rating.level && primary?.percentile != null
+                        ? t('rating.basisPercentile', {
+                            percentile: rankShort(primary) ?? '—',
+                            group: pick(primary.entry.cohortLabel, locale),
+                          })
+                        : rating.basis === 'band' && primary
+                          ? `${t('rating.basisBand', { band: pick(primary.band?.label, locale) ?? '', group: pick(primary.entry.cohortLabel, locale) })}. ${t('rating.gap.source_band')}`
+                          : `${t('rating.none')} ${t(gapKey(result.testSlug, rating.gap))}`}
+                      {rating.level && primary && isModelPercentile(primary) && ` ${t('result.modelPercentile')}.`}
+                    </p>
+                    {rating.level && rating.basis !== 'band' && <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">{t('rating.caveat')}</p>}
+                  </div>
+                </FoldSection>
+              </Panel>
+            )}
+            <GroupStandingPanel result={result} />
+          </>
+        }
+        side={
+          <>
+            <Panel className="[&>div]:border-t-0">
+              <GoalBlock key={result.testSlug} result={result} />
+            </Panel>
+            <TargetPanel
+              test={test}
+              rating={rating}
+              ownValue={rating.metricKey && value(rating.metricKey) != null ? value(rating.metricKey)! : (result.score ?? null)}
+            />
+            <OutlookPanel result={result} />
+          </>
+        }
         result={result}
         results={data.results}
         rating={rating}
@@ -200,52 +243,73 @@ export function ResultScreen() {
         )}
       />
 
-      <div className="mt-3 grid gap-3 lg:grid-cols-2">
-        {/* Alles zur Messung selbst: steht in jeder Ansicht da. */}
-        <Panel className="min-w-0 py-1 lg:col-span-2">
-          <div className="px-[18px] py-3">
-            <h2 className="text-[17px] font-bold">{t('result.measurement')}</h2>
-            {/* Was gemessen wurde: derselbe Satz wie auf der Testseite. */}
-            <MetricMeaning
-              description={pick(test.summary, locale) ?? ''}
-              metricKey={rating.metricKey ?? test.derivedMetrics.find((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null) ?? test.primaryMetric}
-            />
-            {pace && (
-              <p className="mt-2 text-[16px] font-medium" data-testid="result-pace">
-                {t('result.pace', { pace: pace.pace, unit: pace.unit })}
-              </p>
-            )}
-            {rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null && (
-              <p className="mt-2 text-[13px] text-ink-secondary">
-                {t([metricLabelKey(result.testSlug, rating.metricKey), `fields.${rating.metricKey}`])}: <span className="readout">{formatMetric(test, rating.metricKey, value(rating.metricKey)!, locale)}</span>
-              </p>
-            )}
-            {test.derivedMetrics.some((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null) && (
-              <dl className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 border-t border-line pt-3 text-[13px]">
-                {test.derivedMetrics
-                  .filter((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null)
-                  .map((key) => (
-                    <div key={key} className="contents">
-                      <dt className="min-w-0 text-ink-muted hyphens-auto [overflow-wrap:anywhere]">
-                        {t([metricLabelKey(result.testSlug, key), `fields.${key}`])}
-                        {outdatedMetric(result, key) && <span className="ml-1 text-[12px] text-warning">{t('result.outdatedMetric')}</span>}
-                        {formulaFor(key)?.source === 'provisional' && (
-                          <span className="ml-1 text-[12px]">{t('tests.provisional')}</span>
-                        )}
-                      </dt>
-                      <dd className="readout text-right">
-                        {formatMetric(test, key, result.metrics[key], locale)}
-                      </dd>
-                    </div>
-                  ))}
-              </dl>
-            )}
-            <SideBlock results={data.results} result={result} />
-            {result.notes && <p className="mt-3 text-[13px] text-ink-secondary">{t('result.note')}: {result.notes}</p>}
-            {!isOutdatedProtocol(result) && <ProtocolLine result={result} documented={protocolSpecFor(result.testSlug) != null} />}
-            <ContextLine context={result.context} />
-          </div>
-          <GoalBlock key={result.testSlug} result={result} />
+      {/* Nachschlagen, zugeklappt: Messung, Genauigkeit, Quellen. */}
+      <div className="mt-6 space-y-3">
+        <Panel className="min-w-0">
+          <FoldSection title={t('result.how')} testId="result-how" open>
+            <div className="px-[18px] pb-3">
+              {/* Was gemessen wurde: derselbe Satz wie auf der Testseite. */}
+              <MetricMeaning
+                description={pick(test.summary, locale) ?? ''}
+                metricKey={rating.metricKey ?? test.derivedMetrics.find((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null) ?? test.primaryMetric}
+              />
+              {rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null && (
+                <p className="mt-2 text-[13px] text-ink-secondary">
+                  {t([metricLabelKey(result.testSlug, rating.metricKey), `fields.${rating.metricKey}`])}: <span className="readout">{formatMetric(test, rating.metricKey, value(rating.metricKey)!, locale)}</span>
+                </p>
+              )}
+              {test.derivedMetrics.some((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null) && (
+                <dl className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 border-t border-line pt-3 text-[13px]">
+                  {test.derivedMetrics
+                    .filter((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null)
+                    .map((key) => (
+                      <div key={key} className="contents">
+                        <dt className="min-w-0 text-ink-muted hyphens-auto [overflow-wrap:anywhere]">
+                          {t([metricLabelKey(result.testSlug, key), `fields.${key}`])}
+                          {outdatedMetric(result, key) && <span className="ml-1 text-[12px] text-warning">{t('result.outdatedMetric')}</span>}
+                          {formulaFor(key)?.source === 'provisional' && (
+                            <span className="ml-1 text-[12px]">{t('tests.provisional')}</span>
+                          )}
+                        </dt>
+                        <dd className="readout text-right">
+                          {formatMetric(test, key, result.metrics[key], locale)}
+                        </dd>
+                      </div>
+                    ))}
+                </dl>
+              )}
+              {result.notes && <p className="mt-3 text-[13px] text-ink-secondary">{t('result.note')}: {result.notes}</p>}
+              {!isOutdatedProtocol(result) && <ProtocolLine result={result} documented={protocolSpecFor(result.testSlug) != null} />}
+              <ContextLine context={result.context} />
+            </div>
+          </FoldSection>
+        </Panel>
+
+        <Panel className="min-w-0">
+          <FoldSection title={t('result.accuracy')} testId="result-accuracy">
+            <OutlookReliability result={result} />
+            <MeaningPanel result={result} rating={rating} />
+          </FoldSection>
+        </Panel>
+
+        {all.length > 0 && (
+          <Panel className="min-w-0">
+            <FoldSection title={t('result.sourcesTitle')} testId="result-benchmarks" open={all.some((c) => c.entry.orientationOnly)}>
+              <h3 className="px-4 text-[14px] font-semibold">{t('result.benchmark')}</h3>
+              <p className="px-4 pt-1 pb-2 text-[12px] text-ink-muted">{t('result.benchmarkHint')}</p>
+              <ul className="divide-y divide-line">
+                {all.map((comparison) => (
+                  <BenchmarkRow key={ruleIdOf(comparison.entry)} comparison={comparison} rated={null} />
+                ))}
+              </ul>
+              {!all.some((c) => c.entry.cohort === 'population') && (
+                <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('result.noSociety')}</p>
+              )}
+            </FoldSection>
+          </Panel>
+        )}
+
+        <Panel className="min-w-0 [&>div:first-child]:border-t-0">
           <PhotoBlock
             photo={result.photo}
             onChange={(dataUrl) => setResultPhoto(result.id, dataUrl)}
@@ -256,56 +320,6 @@ export function ResultScreen() {
             <EditResultPanel result={result} />
           </div>
         </Panel>
-
-        <TargetPanel
-          test={test}
-          rating={rating}
-          ownValue={
-            rating.metricKey && value(rating.metricKey) != null
-              ? value(rating.metricKey)!
-              : (result.score ?? null)
-          }
-        />
-        <GroupStandingPanel result={result} />
-
-        {/*
-          Stufe, Benchmark und Quellen sind Nachschlagewerk und zugeklappt. Ohne
-          jede passende Gruppe entfallen sie: den Grund nennen der
-          Referenzvergleich und die Bedeutung, eine leere Skala sagt nichts.
-        */}
-        {primary && <Panel className="lg:col-span-2">
-          <Disclosure title={t('rating.title')} aside={<RatingWord level={rating.level} />} open>
-            <div className="px-4 pb-4">
-              {rating.level && rating.basis !== 'band' && <RatingScale level={rating.level} />}
-              <p className="mt-3 text-[12px] leading-relaxed text-ink-secondary">
-                {rating.level && primary?.percentile != null
-                    ? t('rating.basisPercentile', {
-                        percentile: rankShort(primary) ?? '—',
-                        group: pick(primary.entry.cohortLabel, locale),
-                      })
-                  : rating.basis === 'band' && primary
-                    ? `${t('rating.basisBand', { band: pick(primary.band?.label, locale) ?? '', group: pick(primary.entry.cohortLabel, locale) })}. ${t('rating.gap.source_band')}`
-                  : `${t('rating.none')} ${t(gapKey(result.testSlug, rating.gap))}`}
-                {rating.level && primary && isModelPercentile(primary) && ` ${t('result.modelPercentile')}.`}
-              </p>
-              {rating.level && rating.basis !== 'band' && <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">{t('rating.caveat')}</p>}
-            </div>
-          </Disclosure>
-        </Panel>}
-
-        {all.length > 0 && <Panel className="lg:col-span-2">
-          <Disclosure title={t('result.benchmark')} open={all.some((c) => c.entry.orientationOnly)}>
-            <p className="px-4 pb-2 text-[12px] text-ink-muted">{t('result.benchmarkHint')}</p>
-              <ul className="divide-y divide-line">
-                {all.map((comparison) => (
-                  <BenchmarkRow key={ruleIdOf(comparison.entry)} comparison={comparison} rated={null} />
-                ))}
-              </ul>
-            {!all.some((c) => c.entry.cohort === 'population') && (
-              <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('result.noSociety')}</p>
-            )}
-          </Disclosure>
-        </Panel>}
       </div>
 
       {/* Aktionsleiste: eine Haupttaste, alles Weitere leise darunter. */}
@@ -342,24 +356,26 @@ export function ResultScreen() {
   )
 }
 
-/** Aufklappbarer Abschnitt ohne eigenes Skript: Überschrift immer sichtbar. */
-function Disclosure({
+/** Aufklappbarer Abschnitt ohne eigenes Skript: Überschrift immer sichtbar, Inhalt bleibt auffindbar. */
+function FoldSection({
   title,
   aside,
   open,
+  testId,
   children,
 }: {
   title: string
   aside?: React.ReactNode
   open?: boolean
+  testId?: string
   children: React.ReactNode
 }) {
   return (
-    <details open={open}>
-      <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2">
-        <h2 className="min-w-0 flex-1 text-[14px] font-semibold">{title}</h2>
+    <details open={open} className="group/fold" data-testid={testId}>
+      <summary className="flex min-h-14 cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 px-[18px] py-2">
+        <h2 className="min-w-0 flex-1 text-[16px] font-bold">{title}</h2>
         {aside}
-        <span aria-hidden className="text-ink-muted">▾</span>
+        <ChevronDown size={18} aria-hidden className="shrink-0 text-ink-muted group-open/fold:rotate-180" />
       </summary>
       {children}
     </details>

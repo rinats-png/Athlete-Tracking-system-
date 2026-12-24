@@ -48,7 +48,7 @@ export function TargetPanel({
   const withUnit = (m: { value: string; unit: string }) => `${m.value}${m.unit ? ` ${m.unit}` : ''}`
 
   return (
-    <Panel className="lg:col-span-2">
+    <Panel>
       <PanelHeader title={t('result.target')} subtitle={t('result.targetHint')} />
       <p className="px-4 py-3 text-[13px] leading-relaxed">
         {t(tooSmall ? 'result.targetLineClose' : direction === 'lower_is_better' ? 'result.targetLineLower' : 'result.targetLine', {

@@ -43,6 +43,7 @@ export function TrendChart({
   line = null,
   errorPercent = null,
   errorAbsolute = null,
+  emphasizeLast = false,
 }: {
   points: TrendPoint[]
   unit: string
@@ -55,6 +56,8 @@ export function TrendChart({
   errorPercent?: number | null
   /** Dieselbe Schwankung in der Einheit des Tests, wo Prozent nichts bedeuten. */
   errorAbsolute?: number | null
+  /** Jüngster Punkt grösser und leuchtend. */
+  emphasizeLast?: boolean
 }) {
   const { t } = useTranslation()
   const hatch = useHatchId()
@@ -205,7 +208,7 @@ export function TrendChart({
         {sorted.map((p, i) => (
           <g key={p.performedAt + i}>
             <title>{`${formatDate(p.performedAt, locale)}: ${formatValue(p.value)} ${unit === 's' ? '' : unit}`}</title>
-            {(!band || i === last) && <circle cx={x(i)} cy={y(p.value)} r={band ? 4.5 : dense ? 2.5 : 4.5} fill="var(--series-1)" stroke="var(--surface-raised)" strokeWidth={dense && !band ? 1 : 2} />}
+            {(!band || i === last) && <circle cx={x(i)} cy={y(p.value)} r={emphasizeLast && i === last ? 6 : band ? 4.5 : dense ? 2.5 : 4.5} style={emphasizeLast && i === last ? { filter: 'drop-shadow(0 0 6px var(--series-1))' } : undefined} fill="var(--series-1)" stroke="var(--surface-raised)" strokeWidth={dense && !band ? 1 : 2} />}
             {dated.has(i) && (
               <text
                 x={x(i)}

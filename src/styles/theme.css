@@ -874,6 +874,15 @@ h2.font-display { letter-spacing: -0.025em; }
   animation-delay: var(--rise-delay, 0ms);
 }
 
+/* Ruhige Rückmeldung am Messergebnis (erste Messung, Bestwert, Ziel,
+   bestätigter Fortschritt): einmal, 300 ms. */
+@keyframes k-feier {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.k-feier { animation: k-feier 300ms var(--ease-out) 150ms backwards; transform-origin: left center; }
+@media (prefers-reduced-motion: reduce) { .k-feier { animation: none; } }
+
 /* Das Referenzspektrum: die Achse zeichnet sich, dann erscheinen die Marken.
    Die Reihenfolge ist die Aussage — erst der Massstab, dann die Werte
    darauf. Alles gleichzeitig einzublenden hiesse, dass die Marken ohne den

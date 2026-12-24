@@ -39,7 +39,7 @@ test.describe('Gastmodus', () => {
 
     // 4. Die Auswertung steht — mit dem Wert
     await expect(page.getByText('Kniebeuge (Back Squat) 1RM').first()).toBeVisible()
-    await expect(page.getByText('Dein Wert')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Dein Ergebnis' })).toBeVisible()
 
     // 5. Und in der Übersicht entsteht ein Profil
     await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })

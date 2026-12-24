@@ -211,6 +211,8 @@ test('M5: der Text nennt die Nachweisgrenze mit Einheit, wie der Block darunter;
   for (const locale of LOCALES) for (const key of ['changeNoise', 'changeBetter', 'changeWorse']) expect(extra(locale).meaning[key], locale).toMatch(/\{\{change\}\}[^]*\{\{limit\}\}/)
   await seed(page, all)
   await open(page, last)
+  // Auftrag 13: «Was bedeutet das?» steht unter «Wie genau ist das Ergebnis?».
+  await page.getByTestId('result-accuracy').locator('summary').first().click()
   await expect(page.getByText(/Unterschied zu deinen Messungen davor\. Erst mehr als/)).toBeVisible()
   await expect(page.getByTestId('development-comparison')).toContainText(String(params!.limit))
 })
