@@ -42,9 +42,28 @@ function combined(area: RestoreArea, mine: Entry, backup: Entry): Entry {
   return differs ? { ...valueOf(area, fields, mine), ...(area === 'diary' || area === 'biometrics' || area === 'trainingBlocks' ? { id: mine.id } : {}) } : mine
 }
 
+/**
+ * Kennungen werden neu vergeben, Personenkennungen nie: Wo beide eine tragen, entscheidet sie. Wer hier unter einer anderen
+ * Kennung steht, wird mit sich selbst verglichen; steht unter seiner jemand anderes, kommt er als eigene Person dazu.
+ * Ein zweites Mal angewandt ändert sich nichts.
+ */
+export function byPerson(current: StoredData, backup: StoredData): StoredData {
+  const here = new Map(current.athletes.filter((a) => !isEmpty(a)).map((a) => [a.id, a]))
+  const taken = new Set(backup.athletes.map((a) => a.id))
+  const renamed = new Map<string, string>()
+  for (const { id, uid } of backup.athletes) {
+    if (!uid || here.get(id)?.uid === uid) continue
+    const there = [...here.values()].find((a) => a.uid === uid)?.id ?? (here.get(id)?.uid ? uid : undefined)
+    if (there === undefined || taken.has(there)) continue
+    taken.add(there)
+    renamed.set(id, there)
+  }
+  return renamedIn(backup, renamed, (id) => here.has(id))
+}
+
 export function planRestore(
   current: StoredData,
-  backup: StoredData,
+  file: StoredData,
   options: {
     /** Zeitpunkt der Sicherung; `null` bei alten Dateien ohne Angabe. */
     createdAt: string | null
@@ -54,6 +73,7 @@ export function planRestore(
     deletedAthletes?: ReadonlySet<string>
   },
 ): RestorePlan {
+  const backup = byPerson(current, file)
   const items: RestoreItem[] = []
   const known = new Map(current.athletes.filter((a) => !isBlankPlaceholder(a)).map((a) => [a.id, a]))
   const goneTop = new Set(current.deletions.filter((m) => m.gone).map(markKey))
@@ -112,12 +132,17 @@ export function planRestore(
 export function separatePersons(current: StoredData, backup: StoredData, newId: () => string): StoredData {
   const here = new Map(current.athletes.filter((a) => !isEmpty(a)).map((a) => [a.id, a]))
   const renamed = new Map(backup.athletes.filter((a) => !sameHere(a, here.get(a.id) ?? a)).map((a) => [a.id, newId()]))
+  return renamedIn(backup, renamed)
+}
+
+/** `known`: Unter der neuen Kennung steht sie hier schon; dann bleibt auch, ob sie der Inhaber selbst ist. */
+function renamedIn(backup: StoredData, renamed: ReadonlyMap<string, string>, known: (id: string) => boolean = () => false): StoredData {
   if (renamed.size === 0) return backup
   const of = (id: string) => renamed.get(id) ?? id
   return {
     ...backup,
     activeAthleteId: of(backup.activeAthleteId),
-    athletes: backup.athletes.map((a) => ({ ...a, id: of(a.id), isSelf: renamed.has(a.id) ? false : a.isSelf })),
+    athletes: backup.athletes.map((a) => ({ ...a, id: of(a.id), isSelf: renamed.has(a.id) && !known(of(a.id)) ? false : a.isSelf })),
     testDays: backup.testDays.map((d) => ({ ...d, athleteIds: d.athleteIds.map(of), absentIds: d.absentIds.map(of), skipped: d.skipped.map((x) => ({ ...x, athleteId: of(x.athleteId) })) })),
   }
 }

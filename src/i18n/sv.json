@@ -1903,6 +1903,7 @@
     "older": "Äldre app",
     "olderBody": "Ändringen kom från en enhet med en äldre app. Den gäller inte i kontot ännu: bestäm om den ska användas.",
     "olderGone": "Posten finns inte längre här, men en enhet med en äldre app har ändrat den. ”Min version” låter den vara raderad, ”den andra versionen” hämtar tillbaka den med ändringen.",
+    "olderPartly": "Till den här versionen hör hälsorelaterade uppgifter. Utan ditt samtycke visar KYDON dem inte här, och ”den andra versionen” tar inte med dem. Vill du se dem, tillåt först synkronisering av dem i profilen under ”Data”.",
     "olderUnknown": "Hör detta till den här personen? Posten kom från en enhet med en äldre app och finns inte i kontot. Den kan ha tillhört någon som har raderats här. ”Den andra versionen” lägger till den, ”min version” förkastar den.",
     "ownerOnly": "”{{name}}” är borttagen på den här enheten men finns kvar i laget: bara lagets ägare kan ta bort personen för gott. Allt annat fortsätter att synkroniseras.",
     "bringBack": "Hämta tillbaka hit"

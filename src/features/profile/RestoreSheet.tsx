@@ -10,7 +10,7 @@ import { newId, type StoredAthlete, type ImportOutcome } from '@/lib/store/local
 import type { QuarantineEntry } from '@/lib/store/schema'
 import { ownerPrint, readSyncState } from '@/lib/supabase/syncState'
 import { readSyncBase } from '@/lib/supabase/syncBase'
-import { defaultSelection, entryCount, planRestore, restoreKey, separatePersons, type RestoreArea, type RestoreItem, type RestoreState } from '@/domain/restore'
+import { byPerson, defaultSelection, entryCount, planRestore, restoreKey, separatePersons, type RestoreArea, type RestoreItem, type RestoreState } from '@/domain/restore'
 
 const ORDER: RestoreState[] = ['new', 'changed', 'conflict', 'deleted', 'same']
 const STEP = 50
@@ -26,7 +26,7 @@ export function RestoreSheet({ file, onClose }: { file: ImportOutcome; onClose: 
   const own = ownerPrint()
   const foreign = file.owner != null && own != null && file.owner !== own
   // Einmal beim Öffnen: neue Kennungen dürfen sich danach nicht mehr ändern.
-  const [backup] = useState(() => (foreign ? separatePersons(store, file.data!, newId) : file.data!))
+  const [backup] = useState(() => byPerson(store, foreign ? separatePersons(store, file.data!, newId) : file.data!))
   const plan = useMemo(() => {
     const open = new Set((readSyncBase()?.conflicts ?? []).map((c) => restoreKey(c.athleteId, c.area, c.id)))
     return planRestore(store, backup, { createdAt: file.createdAt, open, deletedAthletes: new Set(Object.keys(readSyncState().deleted)) })

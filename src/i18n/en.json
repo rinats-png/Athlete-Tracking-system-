@@ -1903,6 +1903,7 @@
     "older": "Older app",
     "olderBody": "This change came from a device with an older app. It does not apply in your account yet: decide whether to use it.",
     "olderGone": "The entry no longer exists here, but a device with an older app changed it. “My version” keeps it deleted, “the other version” brings it back with that change.",
+    "olderPartly": "This version includes health-related details. Without your consent KYDON does not show them here, and “the other version” does not carry them over. To see them, first allow syncing them in your profile under “Data”.",
     "olderUnknown": "Does this belong to this person? The entry came from a device with an older app, and your account does not have it. It may have belonged to someone who was deleted here. “The other version” adds it, “my version” discards it.",
     "ownerOnly": "“{{name}}” is deleted on this device but still in the team: only the team owner can delete this person for good. Everything else keeps syncing.",
     "bringBack": "Bring back to this device"

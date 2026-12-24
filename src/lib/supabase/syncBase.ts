@@ -53,6 +53,8 @@ export interface SyncBase {
   sent: Record<string, Sent>
   /** Aufgehobene Eingaben, über die hier entschieden ist und deren Vermerk noch zu löschen ist. */
   settling: Settling
+  /** Aufgehobenes, nach dem hier noch nicht gefragt ist, weil zu demselben Eintrag schon etwas offen steht: für den Export. */
+  waiting: OlderEntry[]
   /** Im Team gelöschte Personen, die nur der Inhaber endgültig löschen kann: Kennung → Name. */
   ownerOnly: Record<string, string>
 }
@@ -62,7 +64,7 @@ export interface Sent {
   series?: Record<string, Shared>
 }
 
-export const emptyBase = (pool: string): SyncBase => ({ pool, schema: CURRENT_SCHEMA_VERSION, cursor: null, documents: {}, series: {}, conflicts: [], sent: {}, settling: {}, ownerOnly: {} })
+export const emptyBase = (pool: string): SyncBase => ({ pool, schema: CURRENT_SCHEMA_VERSION, cursor: null, documents: {}, series: {}, conflicts: [], sent: {}, settling: {}, waiting: [], ownerOnly: {} })
 
 export function readSyncBase(): SyncBase | null {
   try {
@@ -80,6 +82,7 @@ export function readSyncBase(): SyncBase | null {
       conflicts: Array.isArray(v.conflicts) ? v.conflicts : [],
       sent: v.sent && typeof v.sent === 'object' ? v.sent : {},
       settling: v.settling && typeof v.settling === 'object' ? v.settling : {},
+      waiting: Array.isArray(v.waiting) ? v.waiting : [],
       ownerOnly: v.ownerOnly && typeof v.ownerOnly === 'object' ? v.ownerOnly : {},
     }
   } catch {
@@ -87,8 +90,11 @@ export function readSyncBase(): SyncBase | null {
   }
 }
 
-/** Aufgehobene Eingaben älterer Apps, nach denen hier gefragt ist: für den Export. */
-export const olderEntries = (): OlderEntry[] => (readSyncBase()?.conflicts ?? []).flatMap((c) => (c.held && c.area !== 'person' ? [{ athleteId: c.athleteId, area: c.area, id: c.id, entry: c.theirs }] : []))
+/** Aufgehobene Eingaben älterer Apps, über die hier noch niemand entschieden hat: für den Export. */
+export function olderEntries(): OlderEntry[] {
+  const base = readSyncBase()
+  return [...(base?.conflicts ?? []).flatMap((c) => (c.held && c.area !== 'person' ? [{ athleteId: c.athleteId, area: c.area, id: c.id, entry: c.theirs }] : [])), ...(base?.waiting ?? [])]
+}
 
 /** Gibt zurück, ob gespeichert wurde. Ohne gespeicherten Stand darf nicht geschrieben werden. */
 export function writeSyncBase(base: SyncBase): boolean {

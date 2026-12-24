@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import type { Born } from '@/domain/birth'
+import { birthsIn, type Born } from '@/domain/birth'
 import { newId, type StoredAthlete } from '@/lib/store/localStore'
 import { FIRST, standing, teamPool } from './healthRowId'
 import { claimUid, lacksUid, uidOf } from './personUid'
@@ -34,14 +34,14 @@ export async function findSelf(supabase: SupabaseClient, uid: string, read: () =
   const { self, selfUid, selfNobody } = readSyncState()
   if (self && read().athletes.some((a) => a.id === self)) return 'ok'
   const before = standing()
-  const found = await look(supabase, uid, pool, selfUid, selfNobody)
+  const found = await look(supabase, uid, pool, selfUid, selfNobody, self === '')
   if (storedUser()?.id !== uid || standing() !== before || found === 'failed') return 'failed'
   const next = found === 'unsure' ? { self: null, selfUid } : found
   if (next.self !== self || next.selfUid !== selfUid) writeSyncState({ ...readSyncState(), ...next })
   return found === 'unsure' ? 'unsure' : 'ok'
 }
 
-async function look(supabase: SupabaseClient, me: string, pool: string, known: string | null, nobody: boolean): Promise<{ self: string; selfUid: string | null } | 'failed' | 'unsure'> {
+async function look(supabase: SupabaseClient, me: string, pool: string, known: string | null, nobody: boolean, settled: boolean): Promise<{ self: string; selfUid: string | null } | 'failed' | 'unsure'> {
   const own = await uidOf(supabase, me, FIRST)
   if (!own.ok && own.why === 'failed') return 'failed'
   const selfUid = known ?? (own.ok && !own.gone ? own.value : null)
@@ -60,16 +60,19 @@ async function look(supabase: SupabaseClient, me: string, pool: string, known: s
   // Ohne Kennung im eigenen Konto: Ein anderes Gerät kann sie mitgenommen haben, ehe dieses sie dort eintrug (`rootSelf`).
   if (!own.value) return 'unsure'
   // Wer unter derselben Kennung auch im eigenen Konto steht, ist jemand anderes: Zufällige Kennungen gibt es nur einmal.
-  const unclear = await supabase.from('athlete_documents').select('athlete_id').eq('owner_id', pool).is('person_uid', null).is('deleted_at', null).limit(500)
+  const unclear = await supabase.from('athlete_documents').select('athlete_id, createdAt:document->createdAt, origins:document->origins').eq('owner_id', pool).is('person_uid', null).is('deleted_at', null).limit(500)
   if (unclear.error || !unclear.data) return 'failed'
-  const ids = unclear.data.map((row) => String(row.athlete_id)).filter((id) => id !== FIRST)
+  // Stand schon fest, dass sie nicht mitkam, und legt eine ältere App dort seither jemanden an: Wer keinen Anlagezeitpunkt mit ihr
+  // gemeinsam hat, ist jemand anderes, und die Frage geht nicht wieder auf. Ohne das ruhte jeder Widerruf für das ganze Team.
+  const rows = unclear.data.filter((row) => !(settled && own.births.length > 0 && birthsIn(row).length > 0 && !birthsIn(row).some((at) => own.births.includes(at))))
+  const ids = rows.map((row) => String(row.athlete_id)).filter((id) => id !== FIRST)
   let others = new Set<string>()
   for (let i = 0; i < ids.length; i += 50) {
     const mine = await supabase.from('athlete_documents').select('athlete_id').eq('owner_id', me).in('athlete_id', ids.slice(i, i + 50))
     if (mine.error || !mine.data) return 'failed'
     others = new Set([...others, ...mine.data.map((row) => String(row.athlete_id))])
   }
-  return unclear.data.some((row) => !others.has(String(row.athlete_id))) ? 'unsure' : { self: '', selfUid }
+  return rows.some((row) => !others.has(String(row.athlete_id))) ? 'unsure' : { self: '', selfUid }
 }
 
 /** Ruht der Gesundheitsabgleich, weil im Team offen ist, wer die eigene Person ist? Der Bildschirm fragt dann. */

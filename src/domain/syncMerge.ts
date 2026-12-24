@@ -72,6 +72,8 @@ export interface Conflict {
   seen?: Record<string, string[]>
   /** Die dortige Fassung kommt von einer älteren App und liegt neben der Zeile (`heldEntries.ts`): die Vermerke, nach denen hier gefragt ist. */
   held?: string[]
+  /** Zu ihr gehören gesundheitsnahe Angaben, die dieses Gerät ohne Einwilligung nicht zeigt. */
+  partly?: true
   /** Ganze Athleten: Diese Person war nie im Konto; dort steht unter ihrer Kennung der Grabstein einer, die es war. */
   stranger?: true
 }
@@ -597,7 +599,7 @@ export function canKeepBoth(c: Conflict, mine: Entry | undefined): boolean {
  * entscheiden zwei Geräte gleich, entsteht dieselbe Kopie, nicht zwei. Ein Plan
  * kommt pausiert dazu — es läuft nie unbemerkt ein zweiter.
  */
-export function copyOf(c: Conflict): Entry {
+export function copyOf(c: Pick<Conflict, 'area' | 'id' | 'theirs'>): Entry {
   const theirs = c.theirs!
   const id = `${c.id.slice(0, 50)}~${hashOf(theirs).split('-').slice(1).join('')}`
   if (c.area === 'trainingBlocks') return { ...theirs, id, status: theirs.status === 'active' ? 'paused' : theirs.status, assignmentId: null }

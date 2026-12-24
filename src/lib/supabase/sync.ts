@@ -27,7 +27,7 @@ import {
 } from '@/domain/syncRecords'
 import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, holdsDisputed, isOpen, isShared, learnedDocument, mergeDocuments, settleShared, sharedAsFarAsKnown, sharedDocument, sharedOf, standing, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
 import { KIND_OF, markPending, reconcileSeries, type ReadRow, type SeriesBase, type SeriesPush } from '@/domain/syncSeries'
-import { askHeld, heldArea, heldIsDone, heldKey, settledBy, takeHeldDay, type HeldEntry } from '@/domain/heldEntries'
+import { askHeld, heldArea, heldIsDone, heldKey, settledBy, keepDay, takeHeldDay, type HeldEntry } from '@/domain/heldEntries'
 import { answerDay, dayStamp, hiddenLists, reconcileDays, unsentDays, visibleQuestion, withHiddenLists } from '@/domain/syncDays'
 import { LISTS, disputed, isSensitiveKey, listsHash, listsOfRow, only, union, type DayLists } from '@/domain/syncDay'
 import { onlyHere, unsentKeys, unsentOnly } from '@/domain/unsent'
@@ -1074,7 +1074,8 @@ class Run {
       conflicts.push(...days.conflicts, ...previous.filter((c) => c.athleteId === raw.id && c.area === 'diary' && (days.incomplete || heldDays.has(String(c.day)))))
       this.seriesPulled += days.pulled
 
-      const plan = reconcileSeries(this.shape(own), read.rows, days.base, previous, { full, purgedThrough, revive: options.revive, held: read.held, reread: options.reread, unsure: this.unsure, halfway: state.halfway, sent: base.sent[raw.id]?.series })
+      const answered = Object.fromEntries(Object.values(base.settling).flatMap((x) => (x.athleteId === raw.id && x.answered ? [[x.answered.key, x.answered]] : [])))
+      const plan = reconcileSeries(this.shape(own), read.rows, days.base, previous, { full, purgedThrough, revive: options.revive, held: read.held, reread: options.reread, unsure: this.unsure, halfway: state.halfway, sent: base.sent[raw.id]?.series, answered })
       plan.pushes.unshift(...days.pushes)
       // Dort steht eine neuere Fassung, und sie ist verglichen: ob das Gesendete ankam, ist geklärt.
       for (const row of read.rows) if (row.revision !== known[`${row.area}/${row.id}`]?.[0]) this.settle(raw.id, `${row.area}/${row.id}`)
@@ -1103,6 +1104,8 @@ class Run {
 
     /** Die Personenkennung für eine neue Zeile. Trägt schon jemand anderes in diesem Bestand dieselbe (kopiert, zurückgespielt), bleibt offen, wer sie hat: Dann geht sie ohne hoch. */
     const uidFor = ({ id, uid }: StoredAthlete): string | null => {
+      // Ohne die Spalte vergibt der Server keine Kennung: Eine von hier sähe später aus wie die eines anderen.
+      if (this.withoutUid) return null
       if (!uid) return newId()
       const taken = [...heads.values()].some((h) => h.athlete_id !== id && !h.deleted_at && h.person_uid === uid) || documents.some((d) => d.id !== id && d.uid === uid)
       return taken ? null : uid
@@ -1412,10 +1415,14 @@ class Run {
     athletes.push(...kept.filter((k) => !store.athletes.some((a) => a.id === k.id)))
     // Ein Bestand ohne Athleten ist nicht darstellbar: dann ein leerer.
     if (athletes.length === 0) athletes = [emptyAthlete()]
-    const waiting = askHeld(athletes, this.readHeld(input.aside), conflicts, base.settling, blocked)
+    const aside = this.readHeld(input.aside)
+    const waiting = askHeld(athletes, aside, conflicts, base.settling, blocked)
     conflicts.push(...waiting.conflicts)
     for (const row of waiting.same) base.settling[row.id] = { athleteId: row.athleteId, key: heldKey(row) }
-    for (const id of Object.keys(base.settling)) if (!input.aside.some((r) => r.id === id)) delete base.settling[id]
+    // Hat ein anderes Gerät den Vermerk schon erledigt, gilt die Antwort hier, bis sie im Konto steht (`push`).
+    for (const id of Object.keys(base.settling)) if (!input.aside.some((r) => r.id === id) && !athletes.some((a) => a.id === base.settling[id].athleteId)) delete base.settling[id]
+    const asked = new Set([...Object.keys(base.settling), ...conflicts.flatMap((c) => c.held ?? [])])
+    base.waiting = aside.filter((r) => !asked.has(r.id)).map((r) => ({ athleteId: r.athleteId, area: r.area, id: r.entryId, entry: r.value }))
     for (const id of Object.keys(base.ownerOnly)) if (!(id in pending) || conflicts.some((c) => c.area === 'person' && c.id === id)) delete base.ownerOnly[id]
     const stores = changed || deletions !== stored.deletions || athletes.length !== store.athletes.length
     const sends = documents.length > 0 || tombstones.length > 0 || series.size > 0 || embedded.size > 0
@@ -1455,7 +1462,7 @@ class Run {
     if (!fits) {
       dropAnnounced()
       // Reicht der Platz nur ohne den Vermerk, was unterwegs ist, dann ohne: auch er hilft nur.
-      fits = writeSyncBase(base) || writeSyncBase({ ...base, sent: {} })
+      fits = writeSyncBase(base) || writeSyncBase({ ...base, sent: {}, waiting: [] })
     }
     if (!fits) {
       // Und umgekehrt: ohne gemeinsamen Stand gälte das Geholte als hier entstanden.
@@ -1488,21 +1495,34 @@ class Run {
     const renamed = (this.renamed = new Map<string, string>())
     // Schon einmal mitgenommen: Dann heisst sie wieder wie damals und steht nicht zweimal da.
     const again = contents.get(this.earlier) && !store.athletes.some((a) => a.id === this.earlier) ? this.earlier : ''
+    /** Ein anderes Gerät war schneller und hat sie unter einer anderen Kennung eingetragen: belegt nur durch dieselbe Personenkennung. */
+    const elsewhere = (a: StoredAthlete): string | undefined => {
+      const there = a.uid ? [...heads.values()].find((h) => h.athlete_id !== a.id && !h.deleted_at && h.person_uid === a.uid)?.athlete_id : undefined
+      return there === undefined || store.athletes.some((x) => x.id === there) || [...renamed.values()].includes(there) ? undefined : there
+    }
     for (const a of store.athletes) {
       const head = heads.get(a.id)
-      if (!head || this.base.documents[a.id] || legacy?.seen[a.id] !== undefined || isBlankPlaceholder(a)) continue
+      if (this.base.documents[a.id] || legacy?.seen[a.id] !== undefined || isBlankPlaceholder(a)) continue
       if (store.deletions.some((m) => m.area === 'person' && m.id === a.id)) continue
-      // Wer nie abgeglichen war und eine andere Personenkennung trägt, steht nicht unter dieser. Im eigenen Konto gilt eine lebende Zeile als dieselbe Person.
+      if (!head) {
+        const there = elsewhere(a)
+        if (there) renamed.set(a.id, there)
+        continue
+      }
+      // Wer eine andere Personenkennung trägt, steht nicht unter dieser: Dieses Gerät kann seinen gemeinsamen Stand verloren haben, und die Kennung ist
+      // neu vergeben. Trägt die Zeile keine, trennen im eigenen Konto die Anlagezeitpunkte nur, wer dort schon einmal stand. Alle anderen gelten dort als dieselbe Person.
       const other = head.deleted_at
         ? a.createdAt > head.deleted_at || isSomeoneElse(a, head.person_uid, [])
-        : this.uid !== this.me && (bornAnew(a, head, contents.get(a.id)) || (carried && a.id === FIRST && (!a.uid || a.uid !== head.person_uid)))
-      if (other) renamed.set(a.id, (a.id === FIRST && again) || newId())
+        : this.uid !== this.me
+          ? bornAnew(a, head, contents.get(a.id)) || (carried && a.id === FIRST && (!a.uid || a.uid !== head.person_uid))
+          : a.uid !== undefined && head.person_uid !== undefined && isSomeoneElse(a, head.person_uid, birthsIn(contents.get(a.id)?.document))
+      if (other) renamed.set(a.id, elsewhere(a) ?? ((a.id === FIRST && again) || newId()))
     }
     if (renamed.size === 0) return store
     // Vor dem Bestand festgehalten: Unter ihrer alten Kennung steht hier gleich jemand anderes.
     const { self } = readSyncState()
-    const own = renamed.get(FIRST)
-    if (own && this.uid !== this.me && self && (self === FIRST || !store.athletes.some((a) => a.id === self))) writeSyncState({ ...readSyncState(), self: own })
+    const own = (self && renamed.get(self)) || (store.athletes.some((a) => a.id === self) ? undefined : renamed.get(FIRST))
+    if (own && this.uid !== this.me && self) writeSyncState({ ...readSyncState(), self: own })
     const of = (id: string) => renamed.get(id) ?? id
     return {
       ...store,
@@ -1908,18 +1928,19 @@ class Run {
     return { rows: out, held }
   }
 
-  /** Aufgehobene Eingaben prüfen wie jede Zeile. Was sich nicht lesen oder hier nicht ganz zeigen lässt, bleibt liegen. */
+  /** Aufgehobene Eingaben prüfen wie jede Zeile. Was sich nicht lesen lässt, bleibt liegen; was hier nicht ganz zu zeigen ist, sagt es (`partly`). */
   private readHeld(rows: HeldRow[]): HeldEntry[] {
     return rows.flatMap((r) => {
       const area = heldArea(r.kind)
       if (!area) return []
       const { athlete } = readAthlete({ id: r.athlete_id, profile: {}, createdAt: new Date(0).toISOString(), [area]: [r.payload] }, HELD_VERSION)
       const value = athlete && entriesOf(athlete, area).get(r.entry_id)
-      if (!value || canonicalJson(this.shapeEntry(area, value)) !== canonicalJson(value)) {
+      if (!value) {
         this.unreadable = true
         return []
       }
-      return [{ id: r.id, athleteId: r.athlete_id, area, entryId: r.entry_id, value }]
+      const shown = this.shapeEntry(area, value)
+      return [{ id: r.id, athleteId: r.athlete_id, area, entryId: r.entry_id, value: shown, ...(canonicalJson(shown) === canonicalJson(value) ? {} : { partly: true as const }) }]
     })
   }
 
@@ -2202,10 +2223,10 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
   const mine = mineOf(store, c)
   if (choice === 'both' && !canKeepBoth(c, mine)) return false
   // Im Tagebuch löst die Antwort ab, was beim Fragen zu sehen war; der gemeinsame Stand bleibt, wie er ist.
-  if (c.area === 'diary' && c.day && !(c.held && choice === 'mine')) {
-    const answered = c.held ? takeHeldDay(athlete, c, newId(), at) : answerDay(athlete, c, choice, newId(), at)
+  if (c.area === 'diary' && c.day) {
+    const answered = c.held ? (choice === 'mine' ? keepDay : takeHeldDay)(athlete, c, newId(), at) : answerDay(athlete, c, choice, newId(), at)
     if (!answered || (!parseAthlete(answered) && parseAthlete(athlete))) return false
-    if (c.held) Object.assign(base.settling, settledBy(c, choice))
+    if (c.held) Object.assign(base.settling, settledBy(c, choice, answered === athlete ? undefined : mine))
     return finish({ ...store, athletes: store.athletes.map((a, i) => (i === index ? answered : a)) })
   }
   const key = `${c.area}/${c.id}`
@@ -2213,13 +2234,9 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
 
   // Eine aufgehobene Eingabe steht neben der Zeile: Der gemeinsame Stand bleibt, und der Vermerk geht erst nach der Antwort.
   if (c.held) {
-    if (choice === 'mine') {
-      Object.assign(base.settling, settledBy(c, choice))
-      return finish(null)
-    }
-    // Eine eigene Kennung: Sonst sähe die Fassung für ein drittes Gerät aus wie eine alte.
-    c.theirs = restamp(c.area, c.theirs!, [], stampId(newId)())
-    Object.assign(base.settling, settledBy(c, choice))
+    // Eine eigene Kennung, auch für das Behaltene (unten): Sonst sähe die Fassung für ein drittes Gerät aus wie eine alte.
+    if (choice !== 'mine') c.theirs = restamp(c.area, c.theirs!, [], stampId(newId)())
+    Object.assign(base.settling, settledBy(c, choice, mine))
   }
   // Der gemeinsame Stand: die dortige Fassung ist gesehen.
   else if (isSeries) {
@@ -2258,7 +2275,6 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
 
   if (choice === 'both') {
     if (c.area === 'athlete') put(enterFields('athlete', mine, { ...mine, notes: [mine?.notes, c.theirs?.notes].filter(Boolean).join('\n\n').slice(0, 4000) }, stampId(newId)))
-    else if (c.held) put(mine, copyOf(c))
     else put(mine && restamp(c.area, mine, c.fields, stampId(newId)()), copyOf(c))
   } else if (choice === 'theirs') {
     // Was hier zurückgehalten wird, hat die dortige Fassung nicht: es bleibt.

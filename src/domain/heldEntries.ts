@@ -23,10 +23,16 @@ export interface HeldEntry {
   area: SeriesArea
   entryId: string
   value: Entry
+  /** Es gehören gesundheitsnahe Angaben dazu, die dieses Gerät ohne Einwilligung nicht zeigt. Gefragt wird nach dem Rest, und die Frage sagt es. */
+  partly?: true
 }
 
-/** Entschieden, aber noch nicht zurückgeschrieben: je Vermerk der Eintrag, der dafür erst im Konto stehen muss (`null`: keiner). */
-export type Settling = Record<string, { athleteId: string; key: string | null }>
+/**
+ * Entschieden, aber noch nicht zurückgeschrieben: je Vermerk der Eintrag, der dafür erst im Konto stehen muss (`null`: keiner).
+ * `answered`: der Eintrag, nach dem gefragt war, und die Fingerabdrücke beider Fassungen. Antwortet ein anderes Gerät auf
+ * dieselbe Frage anders, ist keine der beiden Antworten die richtige: Dann bleiben beide Fassungen (`syncSeries.ts`).
+ */
+export type Settling = Record<string, { athleteId: string; key: string | null; answered?: { key: string; kept: string; held: string } }>
 
 const areaOf = Object.fromEntries(SERIES_AREAS.map((area) => [KIND_OF[area], area])) as Record<SeriesKind, SeriesArea>
 export const heldArea = (kind: string): SeriesArea | undefined => areaOf[kind as SeriesKind]
@@ -49,31 +55,35 @@ export function askHeld(athletes: StoredAthlete[], rows: HeldEntry[], open: Conf
     if (day !== undefined) {
       const [here, there] = [dayFields((today ?? {}) as Entry), dayFields(row.value)]
       const fields = [...there.keys()].filter((key) => hashOf(here.get(key)) !== hashOf(there.get(key))).sort()
-      if (fields.length === 0) {
+      if (fields.length === 0 && !row.partly) {
         same.push(row)
         continue
       }
       asked.add(conflictKey(question))
       const like = { ...((today as Entry | undefined) ?? row.value), id: question.id, sessions: [...((today?.sessions ?? []) as Entry[]), ...((row.value.sessions ?? []) as Entry[])] }
-      conflicts.push({ ...question, fields, theirs: dayEntry(new Map([...here, ...there]), like), mineGone: false, markN: 0, revision: null, day, seen: {}, held: [row.id] })
+      conflicts.push({ ...question, fields, theirs: dayEntry(new Map([...here, ...there]), like), mineGone: false, markN: 0, revision: null, day, seen: {}, held: [row.id], ...(row.partly ? { partly: true as const } : {}) })
       continue
     }
     const mine = entriesOf(athlete, row.area).get(row.entryId)
-    if (mine && hashOf(mine) === hashOf(row.value)) {
+    if (mine && !row.partly && hashOf(mine) === hashOf(row.value)) {
       same.push(row)
       continue
     }
     asked.add(conflictKey(question))
-    conflicts.push({ ...question, fields: [], theirs: row.value, mineGone: !mine, markN: 0, revision: null, held: [row.id] })
+    conflicts.push({ ...question, fields: [], theirs: row.value, mineGone: !mine, markN: 0, revision: null, held: [row.id], ...(row.partly ? { partly: true as const } : {}) })
   }
   return { conflicts, same }
 }
 
 /** Was nach der Antwort erst im Konto stehen muss, ehe der Vermerk geht. */
-export function settledBy(c: Conflict, choice: Choice): Settling {
-  const entry = choice === 'mine' ? null : c.area === 'diary' ? c.day! : choice === 'both' ? String(copyOf(c).id) : c.id
-  return Object.fromEntries((c.held ?? []).map((id) => [id, { athleteId: c.athleteId, key: entry === null ? null : `${c.area}/${entry}` }]))
+export function settledBy(c: Conflict, choice: Choice, mine: Entry | undefined): Settling {
+  const entry = choice === 'mine' && !mine ? null : c.area === 'diary' ? c.day! : choice === 'both' ? String(copyOf(c).id) : c.id
+  const answered = mine && c.theirs && c.area !== 'diary' ? { key: `${c.area}/${c.id}`, kept: hashOf(mine), held: hashOf(c.theirs) } : undefined
+  return Object.fromEntries((c.held ?? []).map((id) => [id, { athleteId: c.athleteId, key: entry === null ? null : `${c.area}/${entry}`, ...(answered ? { answered } : {}) }]))
 }
+
+/** Einen Tag behalten, wie er hier steht: als eigene Eingabe. Sonst löste ihn still ab, wer auf einem anderen Gerät anders antwortet. */
+export const keepDay = (athlete: StoredAthlete, c: Conflict, id: string, at: string): StoredAthlete | null => (athlete.tage?.[c.day!] ? answerDay(athlete, c, 'mine', id, at) : athlete)
 
 /** Einen aufgehobenen Tag übernehmen: seine Angaben, und was hier sonst an dem Tag steht, bleibt. */
 export const takeHeldDay = (athlete: StoredAthlete, c: Conflict, id: string, at: string): StoredAthlete | null =>
@@ -85,8 +95,9 @@ export const heldKey = (row: HeldEntry): string => `${row.area}/${row.area === '
 
 /** Ob die Antwort im Konto angekommen ist: Der Eintrag steht dort so wie hier, oder er ist seither auf beiden Seiten gelöscht. */
 export function heldIsDone(settled: Settling[string], athletes: StoredAthlete[], base: Record<string, SeriesBase>, open: Conflict[]): boolean {
-  const { athleteId, key } = settled
+  const { athleteId, key, answered } = settled
   if (key === null) return true
+  if (answered && answered.key !== key && !heldIsDone({ athleteId, key: answered.key }, athletes, base, open)) return false
   const athlete = athletes.find((a) => a.id === athleteId)
   if (!athlete || open.some((c) => c.athleteId === athleteId && (c.area === 'person' || `${c.area}/${c.id}` === key))) return false
   const [area, ...id] = key.split('/')
