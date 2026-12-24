@@ -18,23 +18,30 @@ const ITEMS = [
 
 export default QuickStarts
 
-export function QuickStarts({ className = '' }: { className?: string }) {
+/** `tiles` (Bereich «Entwickeln»): zwei Spalten mit Zeichen neben dem Wort statt fünf kleiner Felder. */
+export function QuickStarts({ className = '', tiles = false }: { className?: string; tiles?: boolean }) {
   const { t } = useTranslation()
+  const tile = tiles
+    ? 'flex h-full min-h-[68px] w-full items-center gap-3 panel !rounded-[18px] px-3 py-2.5 text-left text-[15px] leading-tight font-semibold hyphens-auto [overflow-wrap:anywhere] max-[359px]:flex-col max-[359px]:items-start max-[359px]:gap-1.5'
+    : 'flex min-h-[76px] w-full flex-col items-center justify-center gap-1.5 panel !rounded-[18px] px-1 py-2.5 text-center text-[12px] leading-tight font-semibold hyphens-auto [overflow-wrap:anywhere]'
+  const mark = (Icon: typeof Timer) => tiles
+    ? <span className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-accent-quiet text-accent-text"><Icon size={22} aria-hidden /></span>
+    : <Icon size={20} aria-hidden className="text-accent-text" />
   return (
     <section aria-label={t('quickStart.title')} className={className} data-testid="quick-starts">
       <p className="section-title mb-2.5">{t('quickStart.title')}</p>
-      <ul className="grid grid-cols-5 gap-2 max-[359px]:grid-cols-6 max-[359px]:[&>li]:col-span-2 max-[359px]:[&>li:nth-child(n+4)]:col-span-3">
+      <ul className={tiles ? 'grid grid-cols-2 gap-2 [&>li:last-child]:col-span-2' : 'grid grid-cols-5 gap-2 max-[359px]:grid-cols-6 max-[359px]:[&>li]:col-span-2 max-[359px]:[&>li:nth-child(n+4)]:col-span-3'}>
         {ITEMS.map(({ key, to, icon: Icon }) => (
           <li key={key}>
-            <Link to={to} data-testid={`quick-${key}`} className="flex min-h-[76px] flex-col items-center justify-center gap-1.5 panel !rounded-[18px] px-1 py-2.5 text-center text-[12px] leading-tight font-semibold hyphens-auto [overflow-wrap:anywhere]">
-              <Icon size={20} aria-hidden className="text-accent-text" />
+            <Link to={to} data-testid={`quick-${key}`} className={tile}>
+              {mark(Icon)}
               {t(`quickStart.${key}`)}
             </Link>
           </li>
         ))}
         <li>
-          <button type="button" onClick={openQuickTimer} data-testid="quick-timer" className="flex min-h-[76px] w-full flex-col items-center justify-center gap-1.5 panel !rounded-[18px] px-1 py-2.5 text-center text-[12px] leading-tight font-semibold hyphens-auto [overflow-wrap:anywhere]">
-            <Hourglass size={20} aria-hidden className="text-accent-text" />
+          <button type="button" onClick={openQuickTimer} data-testid="quick-timer" className={tile}>
+            {mark(Hourglass)}
             {t('quickStart.timer')}
           </button>
         </li>

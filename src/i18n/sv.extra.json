@@ -4414,7 +4414,8 @@
     },
     "doseNote": "Tider, sträckor och repetitioner i beskrivningen är vårt eget förslag, ingen belagd dos. Ännu inte fackgranskat.",
     "safetyTitle": "Säkerhetsanvisning",
-    "safetyRule": "KYDON-regel, inte vetenskapligt granskad."
+    "safetyRule": "KYDON-regel, inte vetenskapligt granskad.",
+    "loadShort": "Belastar: {{list}}"
   },
   "fuelPlan": {
     "title": "Planerat idag",
@@ -4799,7 +4800,10 @@
     "restN": "{{s}} s vila",
     "pair": "Växla med övningen före",
     "warmupAdd": "Börja med en uppvärmning i rörelse",
-    "warmupAbout": "Övningar i rörelse, ett set av varje utan vila, ensidiga per sida. De räknas som uppvärmning, inte som arbetsset. Urvalet och repetitionerna är vårt eget förslag."
+    "warmupAbout": "Övningar i rörelse, ett set av varje utan vila, ensidiga per sida. De räknas som uppvärmning, inte som arbetsset. Urvalet och repetitionerna är vårt eget förslag.",
+    "recent": "Senast tränat",
+    "allLog": "Träningslogg",
+    "count": "Övningar: {{n}}"
   },
   "storage": {
     "newerTitle": "Nyare KYDON-version upptäckt",

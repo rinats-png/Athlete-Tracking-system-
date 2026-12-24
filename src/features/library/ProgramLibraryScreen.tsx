@@ -1,4 +1,5 @@
-import { Thumb } from '@/components/ui/PhotoCard'
+import { RowThumb } from '@/components/ui/Row'
+import { ReviewMark } from '@/features/plan/ReviewMark'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -7,7 +8,7 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { withheldReason } from '@/domain/withheldPlans'
 import { planMode } from '@/domain/planMode'
-import { FIT_ORDER, GOAL_OF_FAMILY, libraryPlanUsable, planFit, type PlanFit } from '@/domain/library'
+import { FIT_ORDER, GOAL_OF_FAMILY, libraryPlanUsable, planFit, planReviewed, type PlanFit } from '@/domain/library'
 import { PLAN_TEMPLATES } from '@/data/planTemplates'
 import { goalImage } from '@/data/visuals'
 import { cn } from '@/lib/utils'
@@ -28,6 +29,9 @@ interface Item {
   meta: string
   goal: string
   fit: PlanFit | null
+  /** Nur Bibliothekspläne: Voraussetzung und Prüfstand. */
+  needs?: string
+  unreviewed?: boolean
 }
 
 export function ProgramLibraryScreen() {
@@ -48,6 +52,8 @@ export function ProgramLibraryScreen() {
       meta: `${t('prog.metaShort', { weeks: p.weeks, days: p.sessions_per_week })} · ${t(`prog.levels.${p.levelClass}`)}`,
       goal: p.goal,
       fit: planFit(p.goal, discipline),
+      needs: p.prerequisites,
+      unreviewed: !planReviewed(p, index.methodRules),
     }))
     const tpl: Item[] = PLAN_TEMPLATES.map((x) => ({
       key: `tpl-${x.id}`,
@@ -80,17 +86,23 @@ export function ProgramLibraryScreen() {
       </div>
       <p className="mb-2 text-[12px] text-ink-muted" data-testid="prog-count">{t('prog.count', { n: shown.length })}</p>
       {hidden && <p className="mb-3 text-[13px] text-ink-secondary" data-testid="prog-hidden">{t('planOff.programsHidden')}</p>}
-      <ul className="divide-y divide-line border-y border-line">
+      <ul className="grid gap-3 lg:grid-cols-2">
         {shown.map((i) => (
           <li key={i.key}>
-            <Link to={i.to} data-testid={`prog-${i.key}`} className="flex min-h-16 items-center gap-3 py-3">
-              <Thumb src={goalImage(i.goal)} />
-              <div className="min-w-0 flex-1">
-                <p className="font-display text-[16px] leading-tight font-semibold">{i.title}</p>
-                <p className="mt-0.5 text-[12px] text-ink-secondary">{i.meta}</p>
+            <Link to={i.to} data-testid={`prog-${i.key}`} className={cn('flex h-full flex-col gap-2 p-[18px]', i === shown[0] && i.fit === 'match' ? 'deep-card' : 'panel')}>
+              <span className="flex items-start gap-3.5">
+                <span className="grid w-[57px] shrink-0 place-items-center [--cutout-glow:radial-gradient(closest-side,light-dark(transparent,rgb(255_255_255/0.34)),light-dark(transparent,rgb(255_255_255/0.14))_72%,transparent)] min-[360px]:w-[66px]"><RowThumb image={goalImage(i.goal)} /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[17px] leading-tight font-bold tracking-[-0.015em] hyphens-auto [overflow-wrap:anywhere]">{i.title}</span>
+                  <span className="mt-1 block text-[13px] leading-snug text-ink-secondary">{i.meta}</span>
+                </span>
+                <ChevronRight size={18} aria-hidden className="mt-1 shrink-0 text-ink-muted" />
+              </span>
+              {i.needs && <span className="line-clamp-2 text-[13px] leading-snug text-ink-secondary"><span className="font-semibold text-ink">{t('prog.prerequisites')}:</span> {i.needs}</span>}
+              <span className="flex flex-wrap items-center gap-x-3 gap-y-1 empty:hidden">
                 <FitTag fit={i.fit} sport={sport} testId={`prog-fit-${i.key}`} />
-              </div>
-              <ChevronRight size={18} aria-hidden className="text-ink-muted" />
+                {i.unreviewed && <ReviewMark state="unreviewed" testId={`prog-unreviewed-${i.key}`} />}
+              </span>
             </Link>
           </li>
         ))}

@@ -4414,7 +4414,8 @@
     },
     "doseNote": "Times, distances and repetitions in the description are our own suggestion, not a proven dose. Not yet reviewed by an expert.",
     "safetyTitle": "Safety note",
-    "safetyRule": "KYDON rule, not scientifically reviewed."
+    "safetyRule": "KYDON rule, not scientifically reviewed.",
+    "loadShort": "Load on: {{list}}"
   },
   "fuelPlan": {
     "title": "Planned today",
@@ -4799,7 +4800,10 @@
     "restN": "{{s}} s rest",
     "pair": "Alternate with the exercise before",
     "warmupAdd": "Put a moving warm-up first",
-    "warmupAbout": "Moving exercises, one set each without rest, one-sided ones per side. They count as warm-up, not as working sets. The selection and repetitions are our own suggestion."
+    "warmupAbout": "Moving exercises, one set each without rest, one-sided ones per side. They count as warm-up, not as working sets. The selection and repetitions are our own suggestion.",
+    "recent": "Recently trained",
+    "allLog": "Training log",
+    "count": "Exercises: {{n}}"
   },
   "storage": {
     "newerTitle": "Newer KYDON version detected",

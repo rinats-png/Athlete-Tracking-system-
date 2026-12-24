@@ -4414,7 +4414,8 @@
     },
     "doseNote": "Zeiten, Strecken und Wiederholungen in der Beschreibung sind unsere Vorgabe, keine belegte Dosis. Fachlich noch nicht geprüft.",
     "safetyTitle": "Sicherheitshinweis",
-    "safetyRule": "KYDON-Regel, nicht wissenschaftlich geprüft."
+    "safetyRule": "KYDON-Regel, nicht wissenschaftlich geprüft.",
+    "loadShort": "Belastung: {{list}}"
   },
   "fuelPlan": {
     "title": "Heute geplant",
@@ -4799,7 +4800,10 @@
     "restN": "{{s}} s Pause",
     "pair": "Mit der Übung davor abwechseln",
     "warmupAdd": "Bewegtes Aufwärmen voranstellen",
-    "warmupAbout": "Bewegte Übungen, je ein Satz ohne Pause, einseitige je Seite. Sie zählen als Aufwärmen, nicht als Arbeitssätze. Auswahl und Wiederholungen sind unsere Vorgabe."
+    "warmupAbout": "Bewegte Übungen, je ein Satz ohne Pause, einseitige je Seite. Sie zählen als Aufwärmen, nicht als Arbeitssätze. Auswahl und Wiederholungen sind unsere Vorgabe.",
+    "recent": "Zuletzt trainiert",
+    "allLog": "Trainingslog",
+    "count": "Übungen: {{n}}"
   },
   "storage": {
     "newerTitle": "Neuere KYDON-Version erkannt",

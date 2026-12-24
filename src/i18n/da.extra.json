@@ -4414,7 +4414,8 @@
     },
     "doseNote": "Tider, distancer og gentagelser i beskrivelsen er vores eget forslag, ikke en dokumenteret dosis. Endnu ikke fagligt gennemgået.",
     "safetyTitle": "Sikkerhedsanvisning",
-    "safetyRule": "KYDON-regel, ikke videnskabeligt efterprøvet."
+    "safetyRule": "KYDON-regel, ikke videnskabeligt efterprøvet.",
+    "loadShort": "Belaster: {{list}}"
   },
   "fuelPlan": {
     "title": "Planlagt i dag",
@@ -4799,7 +4800,10 @@
     "restN": "{{s}} s pause",
     "pair": "Skift med øvelsen før",
     "warmupAdd": "Start med en opvarmning i bevægelse",
-    "warmupAbout": "Øvelser i bevægelse, ét sæt af hver uden pause, ensidige pr. side. De tæller som opvarmning, ikke som arbejdssæt. Udvalget og gentagelserne er vores eget forslag."
+    "warmupAbout": "Øvelser i bevægelse, ét sæt af hver uden pause, ensidige pr. side. De tæller som opvarmning, ikke som arbejdssæt. Udvalget og gentagelserne er vores eget forslag.",
+    "recent": "Senest trænet",
+    "allLog": "Træningslog",
+    "count": "Øvelser: {{n}}"
   },
   "storage": {
     "newerTitle": "Nyere KYDON-version fundet",

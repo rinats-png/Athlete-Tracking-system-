@@ -39,6 +39,11 @@ import { isMinor } from '@/domain/minor'
 import { MAX_SETS_PER_EXERCISE } from '@/domain/setLog'
 import { useLockBlocks } from '@/features/plan/useLockBlocks'
 import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
+import { useLocale } from '@/features/shared/useLocale'
+import { TrainingHero } from '@/features/plan/TrainingHero'
+import { exerciseByKey } from '@/data/exercises'
+import { pick } from '@/i18n/pick'
 
 /**
  * Freies Training: Einheiten ohne Termin im Plan (`domain/freeSession.ts`).
@@ -268,6 +273,31 @@ export function FreeBuildScreen() {
   )
 }
 
+/** Ohne gewählte Einheit: eine Karte mit einer Taste, darunter die letzten eingetragenen Einheiten (nur lesen). */
+function FreeEmpty() {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const { workouts } = useAppData()
+  const recent = [...workouts].sort((a, b) => b.day.localeCompare(a.day) || b.createdAt.localeCompare(a.createdAt)).slice(0, 3)
+  return (
+    <div data-testid="free-empty" className="pt-2 lg:max-w-[720px]">
+      <TrainingHero titleAs="h1" chip={t('quickStart.freeLabel')} title={t('free.eyebrow')} sub={t('free.lost')} to="/plan/start" go={t('start.title')} />
+      {recent.length > 0 && (
+        <RowGroup flat className="mt-6" testId="free-recent" title={t('free.recent')} action={<Link to="/training" className="inline-flex min-h-11 items-center text-[14px] font-semibold text-accent-text">{t('free.allLog')}</Link>}>
+          {recent.map((w) => (
+            <Row
+              key={w.id}
+              lead={<span className="grid w-[57px] shrink-0 place-items-center [--cutout-glow:radial-gradient(closest-side,light-dark(transparent,rgb(255_255_255/0.34)),light-dark(transparent,rgb(255_255_255/0.14))_72%,transparent)] min-[360px]:w-[66px]"><RowThumb image={w.exercises.map((x) => exerciseThumbImage(x.exerciseKey)).find(Boolean)} /></span>}
+              title={w.title || w.exercises.slice(0, 2).map((e) => pick(exerciseByKey(e.exerciseKey)?.name, locale) ?? e.customName).filter(Boolean).join(' · ') || t('training.untitled')}
+              sub={`${new Date(`${w.day}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' })} · ${t('free.count', { n: w.exercises.length })}`}
+            />
+          ))}
+        </RowGroup>
+      )}
+    </div>
+  )
+}
+
 /** Je Athlet neu aufgebaut: abgehakte Sätze im Bildschirm gehen nie zum nächsten mit. */
 export function FreePlayerScreen() {
   const { activeAthleteId } = useAppData()
@@ -298,7 +328,7 @@ function FreePlayer() {
   const [card] = useState(startWithCard)
   const run = useWorkoutSession({ kind: 'free', title: session ? sessionName(session, t) : '', path: session ? '/plan/frei' : null, unit: session?.id, data: session ? { session, warmParts } : undefined })
 
-  if (!session) return <EmptyState title={t('free.eyebrow')} body={t('free.lost')} action={<Link to="/plan/start" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('start.title')}</Link>} />
+  if (!session) return <FreeEmpty />
 
   // Eingetragen geht vor gemessen. Ohne beides wird keine Dauer erfunden.
   const durationMin = minutes ?? (run.workout ? measuredMinutes(run.workout, run.now) : null)

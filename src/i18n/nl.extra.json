@@ -4414,7 +4414,8 @@
     },
     "doseNote": "Tijden, afstanden en herhalingen in de beschrijving zijn ons eigen voorstel, geen bewezen dosis. Nog niet inhoudelijk gecontroleerd.",
     "safetyTitle": "Veiligheidsaanwijzing",
-    "safetyRule": "KYDON-regel, niet wetenschappelijk getoetst."
+    "safetyRule": "KYDON-regel, niet wetenschappelijk getoetst.",
+    "loadShort": "Belast: {{list}}"
   },
   "fuelPlan": {
     "title": "Vandaag gepland",
@@ -4799,7 +4800,10 @@
     "restN": "{{s}} s rust",
     "pair": "Afwisselen met de vorige oefening",
     "warmupAdd": "Begin met een bewegende warming-up",
-    "warmupAbout": "Bewegende oefeningen, elk één set zonder rust, eenzijdige per kant. Ze tellen als warming-up, niet als werksets. De keuze en de herhalingen zijn ons eigen voorstel."
+    "warmupAbout": "Bewegende oefeningen, elk één set zonder rust, eenzijdige per kant. Ze tellen als warming-up, niet als werksets. De keuze en de herhalingen zijn ons eigen voorstel.",
+    "recent": "Recent getraind",
+    "allLog": "Trainingslog",
+    "count": "Oefeningen: {{n}}"
   },
   "storage": {
     "newerTitle": "Nieuwere KYDON-versie gevonden",
