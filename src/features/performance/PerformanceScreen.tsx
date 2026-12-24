@@ -153,7 +153,7 @@ export function PerformanceScreen() {
         <Schwerpunkte fold />
 
         <div className="min-w-0 space-y-4">
-          <Fold testId="perf-basis" title={t('performance.basis.title')} sub={<span data-testid="perf-confidence">{t('performance.confidence', { line: basisLine(t, today.basis) })}</span>}>
+          <Fold testId="perf-basis" defaultOpen={results.every((r) => r.score == null)} title={t('performance.basis.title')} sub={<span data-testid="perf-confidence">{t('performance.confidence', { line: basisLine(t, today.basis) })}</span>}>
             <dl className="px-4 pb-3 text-[14px]">
               {today.coverage && (
                 <Row label={t('performance.basis.coverage')} value={t('athleteToday.coverage', { measured: today.coverage.measured, total: today.coverage.total })} testId="perf-coverage" />

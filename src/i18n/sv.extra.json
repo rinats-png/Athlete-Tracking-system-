@@ -3275,7 +3275,8 @@
       "worse": "Förändringen ({{against}}) är större än mätvariationen: sämre.",
       "within_noise": "Förändringen ({{against}}) ligger inom mätvariationen.",
       "first": "Från och med den andra likadana mätningen ser du din utveckling här.",
-      "firstConditions": "Tidigare mätningar gjordes under andra förhållanden. Från nästa likadana mätning ser du din utveckling här."
+      "firstConditions": "Tidigare mätningar gjordes under andra förhållanden. Från nästa likadana mätning ser du din utveckling här.",
+      "unknown_error": "Mätvariationen är ännu okänd, därför inget omdöme än."
     }
   },
   "week": {

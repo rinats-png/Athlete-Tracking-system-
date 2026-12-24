@@ -3275,7 +3275,8 @@
       "worse": "Ændringen ({{against}}) er større end måleusikkerheden: dårligere.",
       "within_noise": "Ændringen ({{against}}) ligger inden for måleusikkerheden.",
       "first": "Fra den anden ens måling ser du din udvikling her.",
-      "firstConditions": "Tidligere målinger blev taget under andre forhold. Fra næste ens måling ser du din udvikling her."
+      "firstConditions": "Tidligere målinger blev taget under andre forhold. Fra næste ens måling ser du din udvikling her.",
+      "unknown_error": "Måleusikkerheden er endnu ukendt, derfor ingen vurdering endnu."
     }
   },
   "week": {

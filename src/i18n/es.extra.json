@@ -3275,7 +3275,8 @@
       "worse": "El cambio ({{against}}) supera la variación de medición: peor.",
       "within_noise": "El cambio ({{against}}) está dentro de la variación de medición.",
       "first": "A partir de la segunda medición idéntica verás aquí tu evolución.",
-      "firstConditions": "Las mediciones anteriores se hicieron en otras condiciones. A partir de la próxima medición igual verás aquí tu evolución."
+      "firstConditions": "Las mediciones anteriores se hicieron en otras condiciones. A partir de la próxima medición igual verás aquí tu evolución.",
+      "unknown_error": "La variación de medición aún se desconoce, así que todavía no hay valoración."
     }
   },
   "week": {

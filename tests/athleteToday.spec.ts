@@ -41,6 +41,13 @@ test.describe('Fachlogik', () => {
     expect(one).not.toHaveProperty('score')
   })
 
+  test('Datenlage: eine heute erfasste Messung (12:00 Uhr) zählt schon am Vormittag, eine von morgen nicht', () => {
+    const person = { sex: null, birthDate: null, disciplineIds: [] }
+    const noon = { ...result('grip_strength', '2026-10-07', 60), performedAt: new Date('2026-10-07T12:00:00').toISOString() }
+    expect(basisSummary(null, [noon], person, new Date('2026-10-07T03:00:00')).measured).toBe(1)
+    expect(basisSummary(null, [noon], person, new Date('2026-10-06T23:00:00')).measured).toBe(0)
+  })
+
   test('Assessment Coverage ist eine Anzahl der Kerntests, keine Prozentzahl', () => {
     const discipline = disciplineById('judo')!
     const core = coreSlugs(discipline)

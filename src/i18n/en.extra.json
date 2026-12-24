@@ -3275,7 +3275,8 @@
       "worse": "The change ({{against}}) is larger than the measurement variation: worse.",
       "within_noise": "The change ({{against}}) is within the measurement variation.",
       "first": "From the second identical measurement on, your development appears here.",
-      "firstConditions": "Earlier measurements were taken under other conditions. From the next matching measurement on, you will see your development here."
+      "firstConditions": "Earlier measurements were taken under other conditions. From the next matching measurement on, you will see your development here.",
+      "unknown_error": "The measurement variation is still unknown, so there is no verdict yet."
     }
   },
   "week": {

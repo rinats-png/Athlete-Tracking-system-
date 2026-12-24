@@ -3275,7 +3275,8 @@
       "worse": "L'évolution ({{against}}) dépasse la variation de mesure : c'est moins bien.",
       "within_noise": "L'évolution ({{against}}) reste dans la variation de mesure.",
       "first": "Dès la deuxième mesure identique, ton évolution apparaît ici.",
-      "firstConditions": "Les mesures précédentes ont été prises dans d’autres conditions. Dès la prochaine mesure identique, tu verras ici ton évolution."
+      "firstConditions": "Les mesures précédentes ont été prises dans d’autres conditions. Dès la prochaine mesure identique, tu verras ici ton évolution.",
+      "unknown_error": "La variation de mesure est encore inconnue, donc pas encore de jugement."
     }
   },
   "week": {

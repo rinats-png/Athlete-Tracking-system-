@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { ChartNoAxesCombined } from 'lucide-react'
 import { ChangePill } from '@/components/charts/ChangePill'
 import { DeepTrend } from '@/components/charts/DeepTrend'
-import { comparableResults, MIN_POINTS_FOR_VERDICT } from '@/domain/change'
+import { comparableResults } from '@/domain/change'
 import { standingOf } from '@/domain/coreStatement'
 import { incomparableReason } from '@/domain/protocolMatch'
 import { scatterOf } from '@/domain/scatter'
@@ -92,7 +92,10 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
           ? notComparable ? t(notComparable) : t(`performance.trend.${standing === 'firstConditions' ? 'firstConditions' : 'first'}`)
           : verdict
             ? t(`performance.trend.${verdict}`, { against })
-            : t(`development.unknown.${report.reason ?? 'too_few'}`, { count: Math.max(1, MIN_POINTS_FOR_VERDICT - report.points) })}
+            // Gerät, Versuche, derselbe Tag: der Grund selbst; sonst ist es die noch unbekannte Messschwankung.
+            : report.reason === 'equipment' || report.reason === 'attempts' || report.reason === 'same_day'
+              ? t(`development.unknown.${report.reason}`)
+              : t('performance.trend.unknown_error')}
         {report && (verdict || scatter!.basis) && ` ${scatterLine(t, locale, scatter!, last, units)}.`}
       </p>
       {previous && <p className="mt-1 px-1 text-[13px] text-ink-muted tabular-nums">{formatDate(previous.performedAt, locale)} → {formatDate(last.performedAt, locale)}</p>}

@@ -3275,7 +3275,8 @@
       "worse": "Endringen ({{against}}) er større enn målevariasjonen: dårligere.",
       "within_noise": "Endringen ({{against}}) ligger innenfor målevariasjonen.",
       "first": "Fra den andre like målingen ser du utviklingen din her.",
-      "firstConditions": "Tidligere målinger ble tatt under andre forhold. Fra neste like måling ser du utviklingen din her."
+      "firstConditions": "Tidligere målinger ble tatt under andre forhold. Fra neste like måling ser du utviklingen din her.",
+      "unknown_error": "Målevariasjonen er ennå ukjent, derfor ingen vurdering ennå."
     }
   },
   "week": {

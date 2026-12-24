@@ -3275,7 +3275,8 @@
       "worse": "Die Veränderung ({{against}}) ist grösser als die Messschwankung: schlechter.",
       "within_noise": "Die Veränderung ({{against}}) liegt innerhalb der Messschwankung.",
       "first": "Ab der zweiten gleichen Messung siehst du hier deine Entwicklung.",
-      "firstConditions": "Frühere Messungen entstanden unter anderen Bedingungen. Ab der nächsten gleichen Messung siehst du hier deine Entwicklung."
+      "firstConditions": "Frühere Messungen entstanden unter anderen Bedingungen. Ab der nächsten gleichen Messung siehst du hier deine Entwicklung.",
+      "unknown_error": "Die Messschwankung ist noch unbekannt, darum noch kein Urteil."
     }
   },
   "week": {
