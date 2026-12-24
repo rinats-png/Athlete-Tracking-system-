@@ -460,8 +460,10 @@ test('13 Benutzerwechsel ohne Räumen: nichts wandert ins andere Konto', async (
   const nachAbmelden = dbWerte(eins.id)
   await anmelden(g, zwei)
   await g.page.goto('/', { waitUntil: 'domcontentloaded' })
-  await expect(g.page.getByTestId('sync-attention')).toHaveAttribute('data-kind', 'otherAccount', { timeout: 20_000 })
   await ruhe(g)
+  // Der Bestand des ersten wartet auf seinem Platz (K-043): das zweite sieht ihn nicht.
+  await expect(g.page.getByTestId('foreign-store')).toHaveCount(0)
+  expect(JSON.stringify(await bestand(g)) ?? '', 'im Bestand des zweiten').not.toMatch(/3000|3333/)
   const dazwischen = { konto1: dbWerte(eins.id), konto2: dokumente(zwei.id).length + reihen(zwei.id).length }
   await abmelden(g)
   await anmelden(g, eins)

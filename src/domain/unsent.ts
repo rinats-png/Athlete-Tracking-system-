@@ -174,6 +174,13 @@ export function withEntered(kept: StoredData, more: StoredData): StoredData {
       }
       athletes[at] = withList(athletes[at], area, list)
     }
+    // Name, Notiz, Profil: Angabe für Angabe die neuere. Was `more` nicht führt, steht dort als Leerwert und zählt nicht.
+    const blank = emptyAthlete(athlete.id)
+    const newer = (area: 'athlete' | 'profile', of: (a: StoredAthlete) => Entry): Entry => {
+      const empty = fieldsOf(area, of(blank))
+      return valueOf(area, new Map([...fieldsOf(area, of(athletes[at])), ...[...fieldsOf(area, of(athlete))].filter(([k, v]) => hashOf(v) !== hashOf(empty.get(k)))]), of(athletes[at]))
+    }
+    athletes[at] = { ...athletes[at], ...newer('athlete', (a) => a as unknown as Entry), profile: newer('profile', (a) => a.profile as unknown as Entry) } as StoredAthlete
   }
   const testDays = [...kept.testDays.filter((d) => !more.testDays.some((m) => m.id === d.id)), ...more.testDays]
   return { ...kept, athletes, testDays, activeAthleteId: athletes[0].id }

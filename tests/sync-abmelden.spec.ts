@@ -1,10 +1,9 @@
-import { readFileSync } from 'node:fs'
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
-import { emptyData } from '../src/lib/store/schema'
+import { CURRENT_SCHEMA_VERSION, emptyData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { DELETIONS_KEEP, markDeletions, packMarks, type DeletionMark } from '../src/domain/syncRecords'
 import { stubSession } from './helpers'
-import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeElsewhere, changeHere, device, doc, filledStore, ids, seriesRow, syncRun, syncState, withResult, workout } from './syncServer'
+import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeElsewhere, changeHere, device, doc, filledStore, freimachen, ids, leaveAnyway, seriesRow, syncRun, syncState, versperren, withResult, workout, settled } from './syncServer'
 
 /**
  * Wem der Bestand auf dem Gerät gehört, was schon gemeinsam war und was noch
@@ -58,7 +57,7 @@ async function settle(page: Page, path = '/') {
 async function signOut(page: Page) {
   await page.goto('/profil', { waitUntil: 'domcontentloaded' })
   await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
-  await expect(page.getByLabel('E-Mail')).toBeVisible({ timeout: 20_000 })
+  await leaveAnyway(page)
 }
 
 /** Anmelden; wer es ist, sagt der Server am Kontext. */
@@ -69,6 +68,7 @@ async function signIn(page: Page) {
   await page.getByRole('button', { name: 'Anmelden' }).click()
   // Erst mit der Kontoangabe ist die Anmeldung fertig; ein Seitenwechsel davor führt zurück zur Anmeldung.
   await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.auth') != null && localStorage.getItem('kydon.account.v1') != null), { timeout: 20_000 }).toBe(true)
+  await settled(page)
   await page.waitForTimeout(500)
 }
 
@@ -115,19 +115,19 @@ async function evict(page: Page) {
 interface BackupShape { savedAt: string; data: StoredData; ownership?: { user: string | null; pool: string | null; lastSyncedAt: string | null } }
 
 /** Die laufende Zweitschrift lesen oder — mit `record` — ersetzen. */
-const backup = (page: Page, record: BackupShape | null): Promise<BackupShape | null> =>
-  page.evaluate((record) => new Promise<BackupShape | null>((resolve, reject) => {
+const backup = (page: Page, record: BackupShape | null, schluessel = `current:${CURRENT_SCHEMA_VERSION}`): Promise<BackupShape | null> =>
+  page.evaluate(([record, schluessel]) => new Promise<BackupShape | null>((resolve, reject) => {
     const open = indexedDB.open('kydon', 2)
     open.onupgradeneeded = () => { for (const n of ['snapshots', 'healthKeys']) if (!open.result.objectStoreNames.contains(n)) open.result.createObjectStore(n) }
     open.onerror = () => reject(open.error)
     open.onsuccess = () => {
       const tx = open.result.transaction('snapshots', 'readwrite')
       const store = tx.objectStore('snapshots')
-      if (record) store.put(record, 'current')
-      const value = store.get('current')
+      if (record) store.put(record, schluessel)
+      const value = store.get(schluessel)
       tx.oncomplete = () => { open.result.close(); resolve((value.result as BackupShape | undefined) ?? null) }
     }
-  }), record)
+  }), [record, schluessel] as const)
 const putBackup = (page: Page, record: BackupShape) => backup(page, record)
 const readBackup = (page: Page) => backup(page, null)
 
@@ -303,7 +303,7 @@ test.describe('Mitten im Abgleich geleert', () => {
     expect.soft(left).not.toContain('Bea')
     expect.soft(left).not.toContain('Einheit')
     expect.soft(await first.evaluate(() => [localStorage.getItem('kydon.sync.base.v1'), localStorage.getItem('kydon.sync.user')])).toEqual([null, null])
-    expect(JSON.stringify(await snapshot(first, 'current')) ?? '', 'auch nicht in der Zweitschrift').not.toContain('Bea')
+    expect(JSON.stringify(await snapshot(first, `current:${CURRENT_SCHEMA_VERSION}`)) ?? '', 'auch nicht in der Zweitschrift').not.toContain('Bea')
     expect(live(server)).toEqual(['b-w1', 'w1', 'w2', 'w9'])
   })
 
@@ -341,6 +341,7 @@ test.describe('Ein anderes Konto am selben Gerät', () => {
     await deleteLastAthlete(page)
     await changeHere(page, (a) => ({ workouts: [...a.workouts.filter((w) => w.id !== 'w1'), workout('w3', 'Ungesendet')], deletions: [...a.deletions, mark('workouts', 'w1')] }))
     const before = JSON.stringify(rowsOf(server, USER))
+    await versperren(page)
     await signOut(page)
 
     await serverAs(context, server, TRAINER)
@@ -348,7 +349,7 @@ test.describe('Ein anderes Konto am selben Gerät', () => {
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('sync-attention')).toHaveAttribute('data-kind', 'otherAccount', { timeout: 20_000 })
     await page.waitForTimeout(3_000)
-    await expect.soft(page.getByTestId('sync-panel')).toContainText('gehört zu einem anderen Konto')
+    await expect.soft(page.getByTestId('sync-panel')).toContainText('noch der Bestand eines anderen Kontos')
     await expect.soft(page.getByTestId('conflict'), 'fremde Konflikte stehen nicht zur Wahl').toHaveCount(0)
     expect(rowsOf(server, TRAINER), 'nichts im Konto des anderen').toEqual([])
     expect(JSON.stringify(rowsOf(server, USER)), 'nichts am Konto des ersten').toBe(before)
@@ -371,6 +372,7 @@ test.describe('Ein anderes Konto am selben Gerät', () => {
     const { page, context } = await device(browser, server, twoAthletes(), { 'kydon.sync.enabled': 'off' })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     await page.waitForTimeout(1_000)
+    await versperren(page)
     await signOut(page)
     await serverAs(context, server, TRAINER)
     await signIn(page)
@@ -391,6 +393,8 @@ test.describe('Ein anderes Konto am selben Gerät', () => {
     await signOut(page)
     await serverAs(context, server, TRAINER)
     await signIn(page)
+    // B wählt seinen eigenen Bestand; davor gibt es kein Profil.
+    await setKeys(page, { 'kydon.data.v1': JSON.stringify(blankStore()), 'kydon.mode': 'own' })
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await clearAll(page)
     const mine = blankStore()
@@ -400,24 +404,47 @@ test.describe('Ein anderes Konto am selben Gerät', () => {
     expect(JSON.stringify(rowsOf(server, USER))).toBe(before)
     expect(server.series.filter((r) => r.owner_id === TRAINER).map((r) => r.entry_id)).toEqual(['t1'])
     expect(JSON.stringify(rowsOf(server, TRAINER))).not.toMatch(/Ada|Bea/)
+    expect((await parkedOf(page, USER))?.athletes.map((a) => a.name), 'was hier für das erste wartet, bleibt').toEqual(['Ada', 'Bea'])
   })
 })
 
 // =============================================================================
 
-/** Bestand von A, abgeglichen; abgemeldet; danach ist B am selben Gerät angemeldet. */
+/** Was auf dem Platz eines Kontos wartet (`src/lib/store/place.ts`). */
+const parkedOf = async (page: Page, user: string): Promise<StoredData | null> => {
+  const place = (await snapshot(page, `parked:${user}`)) as { keys: Record<string, string> } | null
+  return place && JSON.parse(place.keys['kydon.data.v1'])
+}
+
+/**
+ * Bestand von A, abgeglichen; abgemeldet; danach ist B am selben Gerät angemeldet. Der Bestand von A liess
+ * sich dabei nicht beiseitelegen und liegt noch da, bis {@link begin}.
+ */
 async function handedOver(browser: Browser, extra: Record<string, string> = {}) {
   const server = new FakeServer()
   server.pools = ownPools()
   const { page, context } = await device(browser, server, twoAthletes(), extra)
   await syncRun(page)
+  await versperren(page)
   await signOut(page)
   await serverAs(context, server, TRAINER)
   await signIn(page)
   return { server, page, context, before: await storeOf(page), account: JSON.stringify(rowsOf(server, USER)) }
 }
 
-/** Zurück zu A am selben Gerät, und ein ganzer Abgleich. */
+/** Jetzt geht es: B macht sich Platz. */
+async function begin(page: Page) {
+  // Erst wenn der Start es vergeblich versucht hat: sonst räumt er selbst auf, und den Knopf gibt es nie.
+  await expect(page.getByTestId('foreign-begin')).toBeVisible({ timeout: 20_000 })
+  await freimachen(page)
+  // Danach lädt die App neu: bis dahin ist die Seite noch die alte.
+  const fresh = page.waitForEvent('domcontentloaded')
+  await page.getByTestId('foreign-begin').click()
+  await fresh
+  await expect.poll(async () => JSON.stringify(await storeOf(page).catch(() => 'Ada')) ?? '').not.toMatch(/Ada|Bea/)
+}
+
+/** Zurück zu A am selben Gerät. */
 async function backToFirst(page: Page, context: BrowserContext, server: FakeServer) {
   await signOut(page)
   await serverAs(context, server, USER)
@@ -437,7 +464,7 @@ async function measure(page: Page, metres: string) {
 
 const notice = (page: Page) => page.getByTestId('foreign-store')
 
-test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
+test.describe('Fremder Bestand: weder ansehen noch schreiben', () => {
   test('die Messung von B geht nicht in den Bestand und nicht ins Konto von A; sie liegt als Sicherung für B da', async ({ browser }) => {
     const { server, page, context, before, account } = await handedOver(browser)
     await page.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
@@ -473,8 +500,9 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await page.getByLabel('Grösse').first().fill('201')
     await page.getByLabel('Grösse').first().blur()
-    await page.getByRole('button', { name: 'Athlet löschen' }).last().click()
-    await page.getByRole('button', { name: 'Endgültig löschen', exact: true }).click()
+    // Die Athleten von A sind nicht zu sehen, also auch nicht zu löschen.
+    await expect(page.getByRole('button', { name: 'Athlet löschen' })).toHaveCount(0)
+    expect.soft(await page.locator('body').innerText()).not.toMatch(/Ada|Bea/)
     await page.goto('/plan/programme/PLN_RUN5K_BASE_8W', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('prog-adopt-button').click()
     await page.waitForTimeout(1_000)
@@ -493,10 +521,8 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
   test('«Eigenen Bestand beginnen»: A liegt vollständig beiseite, B beginnt leer; kommt A zurück, ist alles da', async ({ browser }) => {
     const { server, page, context, before } = await handedOver(browser)
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await page.getByTestId('foreign-begin').click()
-    await expect.poll(async () => JSON.stringify(await storeOf(page)) ?? '').not.toMatch(/Ada|Bea/)
-    const aside = await copyData(page, USER)
-    expect(aside.map((d) => d.athletes)).toEqual([before.athletes])
+    await begin(page)
+    expect((await parkedOf(page, USER))!.athletes).toEqual(before.athletes)
     // B legt los und gleicht ab: nur B in B.
     const mine = blankStore()
     Object.assign(mine.athletes[0], { name: 'Tomke', workouts: [workout('t1', 'Eigene Einheit')] })
@@ -507,12 +533,11 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
 
     await backToFirst(page, context, server)
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('sync-unsent')).toHaveCount(1)
-    await expect(notice(page)).toBeVisible()
-    await page.getByTestId('foreign-begin').click()
-    await expect.poll(() => copiesOf(page, TRAINER).then((c) => c.length)).toBe(1)
-    expect((await copiesOf(page, USER)).length, 'die Sicherung von A wird nicht verdrängt').toBe(1)
-    expect(JSON.stringify(await copyData(page, TRAINER))).toContain('Eigene Einheit')
+    await expect(notice(page), 'der eigene Bestand ist wieder da, niemand muss etwas einspielen').toHaveCount(0)
+    expect((await storeOf(page)).athletes).toEqual(before.athletes)
+    expect(JSON.stringify(await parkedOf(page, TRAINER))).toContain('Eigene Einheit')
+    await settle(page)
+    expect((await storeOf(page)).athletes.map((a) => a.name)).toEqual(['Ada', 'Bea'])
   })
 
   test('was am Bestand von A nicht zu lesen war, geht mit ihm: B bekommt es nicht, A findet es wieder', async ({ browser }) => {
@@ -523,9 +548,9 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
     // Ein angefangener Gruppentest von A wartet ebenso auf A.
     const draft = `kydon.draft.group.${USER}|cmj|2026-12-23`
     await page.evaluate((k) => sessionStorage.setItem(k, '{"a1":41}'), draft)
-    await page.getByTestId('foreign-begin').click()
-    await expect.poll(async () => JSON.stringify(await storeOf(page)) ?? '').not.toMatch(/Ada|Bea/)
-    expect(await where()).toEqual([`kydon.quarantine.v1:${USER}`])
+    await begin(page)
+    expect(await where()).toEqual([])
+    expect(JSON.stringify(await snapshot(page, `parked:${USER}`))).toContain('QROHWERT')
     expect(await page.evaluate((k) => sessionStorage.getItem(k), draft)).toBe('{"a1":41}')
     const mine = blankStore()
     Object.assign(mine.athletes[0], { name: 'Tomke', workouts: [workout('t1', 'Eigene Einheit')] })
@@ -534,8 +559,7 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
 
     await backToFirst(page, context, server)
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await page.getByTestId('foreign-begin').click()
-    await expect.poll(async () => JSON.stringify(await storeOf(page)) ?? '').not.toContain('Tomke')
+    expect(JSON.stringify(await storeOf(page))).not.toContain('Tomke')
     expect(await where()).toEqual(['kydon.quarantine.v1'])
   })
 
@@ -552,13 +576,15 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
     expect((await storeOf(page)).athletes).toEqual(before.athletes)
     expect(await page.evaluate(() => localStorage.getItem('kydon.sync.user'))).toBe(USER)
     expect(await copiesOf(page, USER)).toEqual([])
-    // Auch der Eintrag dazu (localStorage voll) zählt: ohne ihn fände niemand die Sicherung.
+    // Auch der Vermerk dazu (localStorage voll) zählt: ohne ihn wüsste nach einem Abbruch niemand, dass etwas zu Ende zu bringen ist.
+    await freimachen(page)
+    await page.evaluate(() => localStorage.setItem('versperrt', '1'))
     await page.reload({ waitUntil: 'domcontentloaded' })
     await expect(notice(page)).toBeVisible()
     await page.evaluate(() => {
       const set = Storage.prototype.setItem
       Storage.prototype.setItem = function (key: string, value: string) {
-        if (key === 'kydon.unsent.v1') throw new DOMException('voll', 'QuotaExceededError')
+        if (key === 'kydon.moving.v1') throw new DOMException('voll', 'QuotaExceededError')
         return set.call(this, key, value)
       }
     })
@@ -575,9 +601,8 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
     await page.getByLabel(/^Distanz/).fill('2900')
     await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
     await expect(page.getByTestId('foreign-refused')).toHaveAttribute('data-kept', 'yes')
-    await page.getByTestId('foreign-begin').click()
-    await expect.poll(async () => JSON.stringify(await storeOf(page)) ?? '').not.toMatch(/Ada|Bea/)
-    expect((await copyData(page, USER)).map((d) => d.athletes)).toEqual([before.athletes])
+    await begin(page)
+    expect((await parkedOf(page, USER))!.athletes).toEqual(before.athletes)
     expect(JSON.stringify(await copyData(page, TRAINER))).toContain('2900')
   })
 
@@ -600,8 +625,7 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
     await expect(notice(page)).toBeVisible()
     await page.waitForTimeout(2_000)
     expect.soft(await copiesOf(page, TRAINER), 'nicht für B gesichert').toEqual([])
-    await page.getByTestId('foreign-begin').click()
-    await expect.poll(async () => JSON.stringify(await storeOf(page)) ?? '').not.toMatch(/Ada|Bea/)
+    await begin(page)
     const mine = blankStore()
     Object.assign(mine.athletes[0], { name: 'Tomke' })
     await setKeys(page, { 'kydon.data.v1': JSON.stringify(mine), 'kydon.mode': 'own' })
@@ -610,10 +634,9 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
 
     await backToFirst(page, context, server)
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect(notice(page)).toBeVisible()
-    // Vergessen ist sie immer noch: die App sichert sie jetzt, und zwar für A.
-    await expect.poll(async () => JSON.stringify(await copyData(page, USER)), { timeout: 15_000 }).toContain('"durationMin":30')
-    expect(JSON.stringify((await storeOf(page)).athletes)).not.toContain('"durationMin":30')
+    // Vergessen ist sie immer noch: die App speichert sie jetzt, und zwar bei A.
+    await expect.poll(async () => JSON.stringify((await storeOf(page)).athletes), { timeout: 15_000 }).toContain('"durationMin":30')
+    expect(JSON.stringify(await parkedOf(page, TRAINER))).not.toContain('"durationMin":30')
   })
 
   test('zweiter Reiter, unter A geöffnet: wechselt das Konto mitten in der Messung, bleibt sie A zugeordnet — auch wenn B inzwischen neu begonnen hat', async ({ browser }) => {
@@ -637,8 +660,7 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
     await expect.poll(async () => JSON.stringify((await copyData(page, USER)).flatMap((d) => d.athletes.flatMap((a) => a.results.map((r) => r.score)))), { timeout: 15_000 }).toBe('[3100]')
 
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await page.getByTestId('foreign-begin').click()
-    await expect.poll(async () => JSON.stringify(await storeOf(page)) ?? '').not.toMatch(/Ada|Bea/)
+    expect(JSON.stringify(await storeOf(page)) ?? '').not.toMatch(/Ada|Bea/)
     const mine = blankStore()
     Object.assign(mine.athletes[0], { name: 'Tomke' })
     await setKeys(page, { 'kydon.data.v1': JSON.stringify(mine), 'kydon.mode': 'own' })
@@ -650,11 +672,11 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
     await serverAs(context, server, USER)
     await signIn(page)
     await expect(old.getByTestId('window-cover')).toHaveCount(0)
-    await expect(notice(old)).toBeVisible()
+    await expect(notice(old)).toHaveCount(0)
     await old.getByLabel(/^Distanz/).fill('3105')
     await old.getByRole('button', { name: 'Ergebnis speichern' }).click()
-    await expect.poll(async () => JSON.stringify(await copyData(page, USER)), { timeout: 15_000 }).toContain('3105')
-    expect((await storeOf(page)).athletes.flatMap((a) => a.results), 'nichts von A im Bestand von B').toEqual([])
+    await expect.poll(async () => JSON.stringify((await storeOf(page)).athletes.map((a) => [a.name, a.results.map((r) => r.score)])), { timeout: 15_000 }).toContain('3105')
+    expect((await parkedOf(page, TRAINER))!.athletes.flatMap((a) => a.results), 'nichts von A im Bestand von B').toEqual([])
     expect(JSON.stringify(rowsOf(server, TRAINER))).not.toMatch(/310[05]/)
   })
 })
@@ -667,25 +689,35 @@ test.describe('Der Browser hat den Gerätespeicher geräumt', () => {
     server.pools = ownPools()
     const { page } = await device(browser, server, emptyData(), {}, TRAINER)
     await page.goto('/third-party-notices.txt', { waitUntil: 'domcontentloaded' })
-    // Wie sie Fassungen vor der Besitzermarke ablegten.
-    await putBackup(page, { savedAt: '2026-12-20T10:00:00.000Z', data: twoAthletes() })
+    // Wie sie Fassungen vor der Besitzermarke ablegten: unter dem alten Schlüssel.
+    await backup(page, { savedAt: '2026-12-20T10:00:00.000Z', data: twoAthletes() }, 'current')
     await page.evaluate(() => localStorage.removeItem('kydon.data.v1'))
     await page.goto('/', { waitUntil: 'domcontentloaded' })
+    // Niemand weiss, wem sie gehört: also fragt die App (`src/lib/store/unowned.ts`), und bis zur Antwort geht nichts hinaus.
+    await expect(page.getByTestId('owner-question')).toBeVisible({ timeout: 20_000 })
     await page.waitForTimeout(8_000)
-    expect(JSON.stringify(rowsOf(server, TRAINER)), 'im Konto des Nächsten').not.toMatch(/Ada|Bea|Einheit/)
-    expect(JSON.stringify(await storeOf(page)) ?? '').not.toContain('Bea')
-    // Noch einmal starten, solange nichts gespeichert ist: es bleibt bei einer Sicherung.
+    const nirgends = async () => {
+      expect(JSON.stringify(rowsOf(server, TRAINER)), 'im Konto des Nächsten').not.toMatch(/Ada|Bea|Einheit/)
+      expect(JSON.stringify(await storeOf(page)) ?? '').not.toContain('Bea')
+      expect(await page.locator('body').innerText()).not.toMatch(/Ada|Bea/)
+    }
+    await nirgends()
+    // Noch einmal starten, ohne geantwortet zu haben, dann «Nein»: sie liegt genau einmal beiseite.
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await page.waitForTimeout(1_500)
-    await setKeys(page, { 'kydon.data.v1': JSON.stringify(blankStore()) })
-    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
-    const row = page.getByTestId('sync-unsent')
-    await expect(row).toHaveCount(1)
-    await expect(row).toContainText('welchem Konto')
-    const [download] = await Promise.all([page.waitForEvent('download'), row.getByTestId('sync-unsent-save').click()])
-    const file = JSON.parse(readFileSync((await download.path())!, 'utf8')) as { data: StoredData; owner?: string }
-    expect(file.data.athletes.map((a) => a.name)).toEqual(['Ada', 'Bea'])
-    expect(file.owner, 'kein erfundener Besitzer').toBeUndefined()
+    await page.getByTestId('owner-no').click()
+    await expect(page.getByTestId('owner-question')).toHaveCount(0, { timeout: 20_000 })
+    await page.waitForTimeout(3_000)
+    await nirgends()
+    const beiseite = await page.evaluate(async () => {
+      const db = await new Promise<IDBDatabase>((done) => { const r = indexedDB.open('kydon'); r.onsuccess = () => done(r.result) })
+      const store = db.transaction('snapshots').objectStore('snapshots')
+      const [keys, values] = await Promise.all([store.getAllKeys(), store.getAll()].map((r) => new Promise<unknown[]>((done) => { r.onsuccess = () => done(r.result) })))
+      db.close()
+      return keys.flatMap((k, i) => (/"name":"Bea"/.test(JSON.stringify(values[i])) ? [[String(k), JSON.stringify(values[i])]] : []))
+    })
+    expect(beiseite.map(([k]) => k.split(':')[0])).toEqual(['parked'])
+    expect(beiseite[0][1]).toContain('"name":"Ada"')
+    expect(beiseite[0][1], 'kein erfundener Besitzer').not.toContain(TRAINER)
   })
 
   test('danach die Demo: der eigene Bestand kommt zurück, und die Zweitschrift behält ihn', async ({ browser }) => {
@@ -709,15 +741,18 @@ test.describe('Der Browser hat den Gerätespeicher geräumt', () => {
   })
 
   test('ein anderes Konto wählt danach die Demo: es bekommt Beispieldaten, der Bestand des ersten liegt für dieses beiseite', async ({ browser }) => {
-    const { page, before } = await handedOver(browser)
+    const { server, page, context, before } = await handedOver(browser)
     expect(JSON.stringify(await readBackup(page))).toContain('Bea')
     await evict(page)
     await setKeys(page, { 'kydon.mode': 'demo' })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect.poll(() => copiesOf(page, USER).then((c) => c.length), { timeout: 20_000 }).toBe(1)
-    expect((await copyData(page, USER))[0].athletes.map((a) => a.id)).toEqual(before.athletes.map((a) => a.id))
-    expect((await storeOf(page)).athletes.map((a) => a.id)).toContain('demo-athlete')
+    await expect.poll(async () => (await storeOf(page))?.athletes.map((a) => a.id), { timeout: 20_000 }).toContain('demo-athlete')
     expect(JSON.stringify(await storeOf(page))).not.toMatch(/Ada|Bea/)
+    expect(JSON.stringify(await readBackup(page)) ?? '').not.toMatch(/Ada|Bea/)
+    // Kommt das erste zurück, ist sein Bestand wieder da. Mit dem Gerätespeicher ging auch seine Wahl: die trifft es noch einmal.
+    await backToFirst(page, context, server)
+    await page.getByRole('button', { name: 'Eigenen Bestand anlegen' }).click()
+    await expect.poll(async () => (await storeOf(page))?.athletes.map((a) => a.id), { timeout: 20_000 }).toEqual(before.athletes.map((a) => a.id))
   })
 
   test('nach dem Abgleich kennt die Zweitschrift ihren Besitzer, auch wenn sich danach nichts mehr ändert', async ({ browser }) => {

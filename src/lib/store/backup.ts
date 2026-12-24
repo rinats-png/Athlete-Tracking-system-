@@ -1,9 +1,9 @@
-import type { HealthKeys } from '@/lib/health/crypto'
 import { CURRENT_SCHEMA_VERSION, parseStoredData, type LoadReport } from './schema'
 import { readRaw, STORAGE_KEY, type StoredData } from './localStore'
 import type { AppliedEntry } from '@/domain/restore'
 import { fingerprint } from '@/domain/fingerprint'
-import { readOwnership, readSyncOwner, type Ownership } from '@/lib/supabase/syncState'
+import { goneKey } from '@/domain/goneKey'
+import { foreignHere, readEpoch, readOwnership, readSyncOwner, renewEpoch, type Ownership } from '@/lib/supabase/syncState'
 
 /**
  * Zweitschrift des Bestands in IndexedDB.
@@ -33,8 +33,37 @@ const STORE = 'snapshots'
  * im localStorage, weil ein CryptoKey dort nicht ablegbar waere — und weil er
  * als `extractable: false` erzeugt wird: benutzbar, aber nicht auslesbar.
  */
-const KEY_STORE = 'healthKeys'
-const KEY = 'current'
+export const KEY_STORE = 'healthKeys'
+/**
+ * So hiess die Zweitschrift bis zum 23.12.2026 in jeder Fassung der App.
+ *
+ * DER FEHLER, DEN DAS BEHEBT: Lief in einem zweiten Fenster noch eine ältere
+ * Fassung, schrieb sie ihren Arbeitsstand über `localStorage` UND Zweitschrift.
+ * War das neuere Fenster schon zu, stand eine Messung von dort nirgends mehr.
+ * Jetzt hat jede Bestandsfassung ihre eigene ({@link OWN}); die unter dem alten
+ * Schlüssel wird weiter gelesen.
+ *
+ * Der alte Schlüssel ist ausserdem das Zeichen, dass niemand geräumt hat: Eine
+ * ältere Fassung löscht beim Leeren des Geräts nur ihn. Fehlt er, gilt keine der
+ * übrigen. Darum legt {@link writeBackup} dort einen leeren Platzhalter ab, den
+ * ältere Fassungen übergehen.
+ */
+export const KEY = 'current'
+export const OWN = `${KEY}:${CURRENT_SCHEMA_VERSION}`
+/** Die Bestandsfassung einer Zweitschrift; `null`: etwas anderes. */
+const slotVersion = (key: IDBValidKey): number | null => (key === KEY ? 0 : /^current:\d+$/.test(String(key)) ? Number(String(key).slice(KEY.length + 1)) : null)
+export const isSlot = (key: IDBValidKey) => slotVersion(key) !== null
+export const isRecord = (value: unknown): value is BackupRecord => value != null && typeof value === 'object' && 'data' in value
+/** Alle laufenden Zweitschriften mit ihren Schlüsseln, in einer offenen Transaktion. */
+export function readSlots(store: IDBObjectStore, take: (slots: [IDBValidKey, unknown][]) => void): void {
+  const keys = store.getAllKeys(IDBKeyRange.bound(KEY, `${KEY}:~`))
+  const values = store.getAll(IDBKeyRange.bound(KEY, `${KEY}:~`))
+  values.onsuccess = () => take(keys.result.map((key, i) => [key, values.result[i] as unknown]))
+}
+/** Für welche Löschungen `goneCopies.ts` schon lief: Es liest jede Zweitschrift ganz, also nicht bei jedem Buchstaben. */
+let clearedGone = ''
+/** Was für ein Konto wartet, das gerade nicht hier arbeitet; dahinter seine Kennung (`place.ts`). */
+export const PARKED = 'parked:'
 
 /**
  * Was hier noch zu räumen ist.
@@ -50,6 +79,8 @@ export interface Clearing {
   only?: string[]
   /** Alle bis auf diese. */
   except?: string[]
+  /** Dabei bleibt, was für andere Konten wartet (`place.ts`): nur der Platz dieses Kontos geht. */
+  places?: string
   /** Dazu die Gesundheitsschlüssel: alle, oder der eines Kontos. */
   keys?: true | string
 }
@@ -98,10 +129,15 @@ async function clearIn(db: IDBDatabase): Promise<boolean> {
       all.onsuccess = () => {
         // Erst hier gelesen: hat ein anderes Fenster schon geräumt, steht vielleicht Neues da.
         list = readClearings()
-        for (const { only, except, keys } of list) {
-          for (const key of all.result) if (only ? only.includes(String(key)) : except && !except.includes(String(key))) store.delete(key)
+        for (const { only, except, places, keys } of list) {
+          const goes = (slot: string) => (only ? only.includes(slot) : except && !except.includes(slot) && !(places != null && slot.startsWith(PARKED) && slot !== PARKED + places))
+          for (const key of all.result) if (goes(String(key))) store.delete(key)
           if (keys === true) tx.objectStore(KEY_STORE).clear()
-          else if (keys) tx.objectStore(KEY_STORE).delete(keys)
+          else if (keys) {
+            tx.objectStore(KEY_STORE).delete(keys)
+            // Ein gelöschtes Konto hinterlässt keine Zweitschrift, auch keine aus einer älteren Fassung, die niemanden nennt.
+            dropSlots(store, (record, key) => (record.ownership?.user ? record.ownership.user === keys : key !== OWN))
+          }
         }
       }
     } catch {
@@ -124,7 +160,7 @@ function available(): boolean {
 }
 
 /** Der einzige Eingang zur Zweitschrift: was noch zu räumen ist, geht zuerst ({@link noteClearing}). */
-async function openDb(): Promise<IDBDatabase | null> {
+export async function openDb(): Promise<IDBDatabase | null> {
   const db = await openNamed(DB_NAME)
   if (!db || !clearingOpen() || (await clearIn(db))) return db
   db.close()
@@ -153,19 +189,71 @@ function openNamed(name: string): Promise<IDBDatabase | null> {
   })
 }
 
+/** Zweitschriften entfernen, auf die `goes` zutrifft. */
+function dropSlots(store: IDBObjectStore, goes: (record: BackupRecord, key: IDBValidKey) => boolean): void {
+  const keys = store.getAllKeys()
+  keys.onsuccess = () => {
+    for (const key of keys.result.filter(isSlot)) {
+      const value = store.get(key)
+      value.onsuccess = () => {
+        if (!isRecord(value.result) || !goes(value.result, key)) return
+        // Der Platzhalter bleibt: Die übrigen gelten weiter.
+        if (key === KEY) store.put({}, KEY)
+        else store.delete(key)
+      }
+    }
+  }
+}
+
+/** Die jüngste Zweitschrift, die diese Fassung lesen kann. */
 function readRecord(db: IDBDatabase): Promise<BackupRecord | null> {
   return new Promise((resolve) => {
     try {
-      const request = db.transaction(STORE, 'readonly').objectStore(STORE).get(KEY)
-      request.onsuccess = () => {
-        const value = request.result as BackupRecord | undefined
-        resolve(value && typeof value === 'object' && 'data' in value ? value : null)
+      let latest: BackupRecord | null = null
+      const tx = db.transaction(STORE, 'readonly')
+      const store = tx.objectStore(STORE)
+      const keys = store.getAllKeys()
+      keys.onsuccess = () => {
+        if (!keys.result.includes(KEY)) return
+        for (const key of keys.result) {
+          const version = slotVersion(key)
+          if (version === null || version > CURRENT_SCHEMA_VERSION) continue
+          const value = store.get(key)
+          value.onsuccess = () => {
+            if (isRecord(value.result) && (!latest || value.result.savedAt > latest.savedAt)) latest = value.result
+          }
+        }
       }
-      request.onerror = () => resolve(null)
+      tx.oncomplete = () => resolve(latest)
+      tx.onerror = () => resolve(null)
+      tx.onabort = () => resolve(null)
     } catch {
       resolve(null)
     }
   })
+}
+
+/**
+ * Der letzte Stand, den diese Fassung hier gespeichert hat — für den Start,
+ * wenn im `localStorage` der einer älteren steht. `null`, wenn er nicht
+ * nachweislich zum selben Bestand desselben Kontos gehört: Der Räumungsstand
+ * (`readEpoch`) wechselt, sobald jemand den Bestand ersetzt oder das Gerät leert.
+ */
+export async function ownStand(): Promise<StoredData | null> {
+  const owner = readSyncOwner()
+  const epoch = readEpoch()
+  if (!owner || !epoch) return null
+  const record = await withSnapshots<BackupRecord | null>('readonly', (store, done) => {
+    const sign = store.getKey(KEY)
+    sign.onsuccess = () => {
+      if (sign.result === undefined) return
+      const value = store.get(OWN)
+      value.onsuccess = () => done(isRecord(value.result) ? value.result : null)
+    }
+  }, null)
+  const pool = readOwnership().pool
+  if (!record || record.epoch !== epoch || record.ownership?.user !== owner || (pool != null && record.ownership.pool != null && record.ownership.pool !== pool)) return null
+  return parseStoredData(record.data).data
 }
 
 function deleteDatabase(name: string): Promise<void> {
@@ -206,6 +294,8 @@ export interface BackupRecord {
   data: StoredData
   /** Fehlt in Zweitschriften von vor dem 22.12.2026. */
   ownership?: Ownership
+  /** Der Räumungsstand, unter dem er entstand ({@link ownStand}). */
+  epoch?: string | null
 }
 
 /**
@@ -213,19 +303,25 @@ export interface BackupRecord {
  *
  * DER FEHLER, DEN DAS BEHEBT: ein zweites Fenster legte eben seine Zweitschrift
  * ab, als hier das Gerät geleert oder das Konto gelöscht wurde. Antwortete
- * IndexedDB ihm erst danach, lag der gelöschte Bestand wieder da.
+ * IndexedDB ihm erst danach, lag der gelöschte Bestand wieder da. Ebenso, wenn
+ * es erst danach anfing: Sein zurückgehaltener Stand kann vor der Nachricht
+ * dran sein, dass geräumt wurde. Darum zählt, ob dieses Fenster hier je einen
+ * Bestand gesehen hat, nicht nur, ob beim Anfangen einer da war.
  */
-function sameStore(): () => boolean {
-  const here = () => {
-    try {
-      return localStorage.getItem(STORAGE_KEY) != null
-    } catch {
-      return true
-    }
+const storeHere = (): boolean => {
+  try {
+    return localStorage.getItem(STORAGE_KEY) != null
+  } catch {
+    return true
   }
-  const had = here()
+}
+let seenStore = storeHere()
+function sameStore(): () => boolean {
+  const here = storeHere
+  const had = (seenStore ||= here())
   const owner = readSyncOwner()
-  return () => (!had || here()) && (owner == null || readSyncOwner() === owner)
+  // Wechselt hier gerade das Konto, liegt der Bestand schon auf seinem Platz (`parkedStore.ts`).
+  return () => foreignHere() !== 'window' && (!had || here()) && (owner == null || readSyncOwner() === owner)
 }
 
 /**
@@ -241,13 +337,16 @@ function sameStore(): () => boolean {
 export async function writeBackup(data: StoredData, how: { ownership?: Ownership; over?: string | null; known?: string; yielding?: true } = {}): Promise<boolean> {
   const ownership = 'ownership' in how ? how.ownership : readOwnership()
   const { over, known } = how
+  const gone = `${ownerKey(ownership)}/${goneKey(data)}`
   const stillHere = sameStore()
+  // Nur, wo ein Bestand mit Besitzer liegt: Auf einem eben geleerten Gerät entsteht nichts Neues.
+  const epoch = readEpoch() ?? (readRaw() != null && readSyncOwner() != null ? renewEpoch() : null)
   const db = await openDb()
   if (!db) return false
   return new Promise((resolve) => {
     try {
       const tx = db.transaction(STORE, 'readwrite')
-      const record: BackupRecord = { savedAt: new Date().toISOString(), data, ownership }
+      const record: BackupRecord = { savedAt: new Date().toISOString(), data, ownership, epoch }
       const store = tx.objectStore(STORE)
       let written = false
       const note = store.get(OVERTAKEN)
@@ -265,12 +364,27 @@ export async function writeBackup(data: StoredData, how: { ownership?: Ownership
           if (before !== undefined && before.text === fingerprint(readRaw()) && (how.yielding || before.id !== known)) return
           store.delete(OVERTAKEN)
         }
-        store.put(record, KEY)
+        store.put(record, OWN)
+        const sign = store.getKey(KEY)
+        sign.onsuccess = () => {
+          if (sign.result !== undefined) return
+          // Eine ältere Fassung hat geräumt: Was von früher noch daneben liegt, geht jetzt auch.
+          dropSlots(store, (_, key) => key !== OWN)
+          store.put({}, KEY)
+        }
+        // Gehört das Gerät jetzt einem anderen Bestand, geht, was vom vorigen noch unter älteren Schlüsseln steht.
+        if (ownership?.user && ownerKey(ownership) !== keptOwner) {
+          dropSlots(store, (r, key) => key !== OWN && r.ownership?.user != null && (r.ownership.user !== ownership.user || (r.ownership.pool != null && ownership.pool != null && r.ownership.pool !== ownership.pool)))
+        }
         written = true
       }
       tx.oncomplete = () => {
         db.close()
-        if (written) keptOwner = ownerKey(ownership)
+        if (written) {
+          keptOwner = ownerKey(ownership)
+          // Danach, in eigener Transaktion: nachgeladen, weil es beim Start niemand braucht.
+          if (gone !== clearedGone) void import('./goneCopies').then((m) => m.clearGone(data, stillHere)).then((ok) => { if (ok) clearedGone = gone }, () => undefined)
+        }
         resolve(written)
       }
       tx.onerror = () => {
@@ -484,12 +598,12 @@ export async function readBackup(): Promise<BackupRecord | null> {
   return migrateLegacyBackup()
 }
 
-/** Alles, auch die Sicherungen vor einer Wiederherstellung. */
-export function clearBackup(): Promise<void> {
+/** Alles dieses Kontos, auch die Sicherungen vor einer Wiederherstellung. `except`: die Ablagen anderer. */
+export function clearBackup(user: string | null, except: string[]): Promise<void> {
   // Ein noch ausstehender Stand darf das Löschen nicht überleben.
   dropPendingBackup()
   clearBackupNewer()
-  noteClearing({ except: [] })
+  noteClearing({ except, places: user ?? '' })
   return finishClearing()
 }
 
@@ -507,7 +621,8 @@ export interface RestorePoint {
 const POINT_PREFIX = 'restore:'
 const POINTS_KEEP = 3
 
-async function points<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore, done: (value: T) => void) => void, failed: T): Promise<T> {
+/** `failed`: ohne IndexedDB, oder die Transaktion kam nicht zustande. */
+export async function withSnapshots<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore, done: (value: T) => void) => void, failed: T): Promise<T> {
   const db = await openDb()
   if (!db) return failed
   try {
@@ -529,7 +644,7 @@ async function points<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore,
 const isPoint = (key: IDBValidKey) => String(key).startsWith(POINT_PREFIX)
 
 export function writeRestorePoint(point: RestorePoint): Promise<boolean> {
-  return points('readwrite', (store, done) => {
+  return withSnapshots('readwrite', (store, done) => {
     store.put(point, POINT_PREFIX + point.at)
     const keys = store.getAllKeys()
     keys.onsuccess = () => {
@@ -541,7 +656,7 @@ export function writeRestorePoint(point: RestorePoint): Promise<boolean> {
 
 /** Die jüngste Sicherung vor einer Wiederherstellung. */
 export function lastRestorePoint(): Promise<RestorePoint | null> {
-  return points<RestorePoint | null>('readonly', (store, done) => {
+  return withSnapshots<RestorePoint | null>('readonly', (store, done) => {
     const keys = store.getAllKeys()
     keys.onsuccess = () => {
       const last = keys.result.filter(isPoint).sort().pop()
@@ -553,14 +668,14 @@ export function lastRestorePoint(): Promise<RestorePoint | null> {
 }
 
 export function dropRestorePoint(at: string): Promise<boolean> {
-  return points('readwrite', (store, done) => {
+  return withSnapshots('readwrite', (store, done) => {
     store.delete(POINT_PREFIX + at)
     done(true)
   }, false)
 }
 
 export function clearRestorePoints(): Promise<boolean> {
-  return points('readwrite', (store, done) => {
+  return withSnapshots('readwrite', (store, done) => {
     const keys = store.getAllKeys()
     keys.onsuccess = () => {
       for (const key of keys.result.filter(isPoint)) store.delete(key)
@@ -572,52 +687,33 @@ export function clearRestorePoints(): Promise<boolean> {
 // Einzelne Ablagen unter eigenem Schlüssel (`unsent.ts`). Sie überdauern einen
 // Bestandswechsel und gehen mit «alles löschen» und dem Räumen des Geräts.
 export function writeSnapshot(key: string, value: unknown): Promise<boolean> {
-  return points('readwrite', (store, done) => {
+  return withSnapshots('readwrite', (store, done) => {
     store.put(value, key)
     done(true)
   }, false)
 }
 
 export function readSnapshot<T>(key: string): Promise<T | null> {
-  return points<T | null>('readonly', (store, done) => {
+  return withSnapshots<T | null>('readonly', (store, done) => {
     const value = store.get(key)
     value.onsuccess = () => done((value.result as T | undefined) ?? null)
   }, null)
 }
 
 export function dropSnapshot(key: string): Promise<boolean> {
-  return points('readwrite', (store, done) => {
+  return withSnapshots('readwrite', (store, done) => {
+    // «Die Zweitschrift» meint die jeder Fassung.
+    if (key === KEY) store.delete(IDBKeyRange.bound(`${KEY}:`, `${KEY}:~`))
     store.delete(key)
     done(true)
   }, false)
 }
 
-/** Alle Ablagen neben der laufenden Zweitschrift durchgehen; geschrieben wird, was `change` anders zurückgibt. */
-export function changeSnapshots(change: (value: unknown) => unknown): Promise<boolean> {
-  return points('readwrite', (store, done) => {
-    const keys = store.getAllKeys()
-    keys.onsuccess = () => {
-      for (const key of keys.result) {
-        if (key === KEY) continue
-        const value = store.get(key)
-        value.onsuccess = () => {
-          const next = change(value.result)
-          if (next !== value.result) store.put(next, key)
-        }
-      }
-      done(true)
-    }
-  }, false)
-}
-
 /** Die laufende Zweitschrift entfernen — nur, wenn es noch die mit diesem Zeitpunkt ist. */
 export function dropBackup(savedAt: string): Promise<boolean> {
-  return points('readwrite', (store, done) => {
-    const value = store.get(KEY)
-    value.onsuccess = () => {
-      if ((value.result as BackupRecord | undefined)?.savedAt === savedAt) store.delete(KEY)
-      done(true)
-    }
+  return withSnapshots('readwrite', (store, done) => {
+    dropSlots(store, (record) => record.savedAt === savedAt)
+    done(true)
   }, false)
 }
 
@@ -642,54 +738,4 @@ export async function recoverFromBackup(): Promise<Recovery | null> {
   const { data, report } = parseStoredData(record.data)
   if (!data) return null
   return { data, report, savedAt: record.savedAt, ownership: record.ownership ?? null }
-}
-
-// =============================================================================
-// Schluessel der Gesundheitsschicht
-// =============================================================================
-//
-// Der Schluessel entsteht aus einer Phrase, die der Mensch verwahrt
-// (src/lib/health/crypto.ts). Damit er nicht bei jedem Start neu eingetippt
-// werden muss, liegt er hier — je Konto einer, und beim Abmelden oder
-// Geraeteleeren ist er weg.
-//
-// WAS DAS SCHUETZT UND WAS NICHT: Er ist nicht auslesbar, auch nicht vom
-// eigenen Code. Wer das entsperrte Geraet in die Hand bekommt, kann die
-// Daten trotzdem sehen — dagegen hilft nur die Geraetesperre. Geschuetzt ist
-// der Weg ueber den Server: dort liegt nur Chiffrat.
-
-export async function putHealthKey(userId: string, key: HealthKeys): Promise<boolean> {
-  const db = await openDb()
-  if (!db) return false
-  try {
-    return await new Promise<boolean>((resolve) => {
-      const tx = db.transaction(KEY_STORE, 'readwrite')
-      tx.oncomplete = () => resolve(true)
-      tx.onerror = () => resolve(false)
-      tx.onabort = () => resolve(false)
-      tx.objectStore(KEY_STORE).put(key, userId)
-    })
-  } catch {
-    return false
-  } finally {
-    db.close()
-  }
-}
-
-export async function getHealthKey(userId: string): Promise<HealthKeys | null> {
-  const db = await openDb()
-  if (!db) return null
-  try {
-    return await new Promise<HealthKeys | null>((resolve) => {
-      try {
-        const request = db.transaction(KEY_STORE, 'readonly').objectStore(KEY_STORE).get(userId)
-        request.onsuccess = () => resolve((request.result as HealthKeys | undefined) ?? null)
-        request.onerror = () => resolve(null)
-      } catch {
-        resolve(null)
-      }
-    })
-  } finally {
-    db.close()
-  }
 }

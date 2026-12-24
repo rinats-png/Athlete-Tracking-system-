@@ -5,10 +5,10 @@ import type { RefusedFor } from './foreignStore'
 import { keepUnsent, readEntering, readUnsent, unsentData, writeEntering, type Entering, type UnsentCopy } from './unsent'
 
 /**
- * Sichern, was mit einem fremden Bestand auf dem Gerät zu tun hat
- * (`foreignStore.ts`): abgewiesene Eingaben und den Bestand selbst. Ebenso, was
- * jemand für eine Person einträgt, die es hier nicht mehr gibt
- * (`domain/goneAthletes.ts`). Nachgeladen, sobald es so weit sein könnte.
+ * Eingaben sichern, die ein fremder Bestand auf dem Gerät nicht annimmt
+ * (`foreignStore.ts`). Ebenso, was jemand für eine Person einträgt, die es hier
+ * nicht mehr gibt (`domain/goneAthletes.ts`). Nachgeladen, sobald es so weit
+ * sein könnte.
  */
 
 /** Welche Sicherung dieser Reiter führt und wer er ist — auch nach dem Neuladen dieselbe. */
@@ -53,7 +53,7 @@ export async function keepEntered(entry: Entering | null): Promise<'kept' | 'los
   const mine = kept?.copy.at === copy.at ? kept : null
   const earlier = mine?.data ?? (await unsentData(copy.at))
   const data = earlier ? withEntered(earlier, more) : more
-  const saved = copy.user !== '' && (await keepUnsent({ ...copy, count: entriesIn(data) }, data))
+  const saved = copy.user !== '' && (await keepUnsent({ ...copy, count: Math.max(1, entriesIn(data)) }, data))
   kept = { copy, data, saved: saved || (mine?.saved ?? false) }
   if (underway === copy) underway = null
   if (!saved) return 'lost'
@@ -70,10 +70,4 @@ export async function finishEntered(): Promise<void> {
   const due = (e: Entering) => e.tab === tab || Date.now() - e.since > PATIENCE
   for (const entry of readEntering().filter(due)) await keepEntered(entry)
   if (readEntering().some((e) => e.tab !== tab)) setTimeout(() => void finishEntered(), PATIENCE + 1_000)
-}
-
-/** Den ganzen Bestand für sein Konto beiseitelegen; der Zeitpunkt der Sicherung, `null`: nicht gesichert. */
-export async function keepStore(owner: string, data: StoredData): Promise<string | null> {
-  const at = new Date().toISOString()
-  return (await keepUnsent({ at, count: entriesIn(data), user: owner, owner: printOf(readSyncState().pool ?? owner), kind: 'store' }, data)) ? at : null
 }

@@ -1,8 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { grantConsent } from '../src/domain/health'
+import { CURRENT_SCHEMA_VERSION } from '../src/lib/store/schema'
 import { stubSession } from './helpers'
-import { AT, FakeServer, TRAINER, USER, device, filledStore } from './syncServer'
+import { AT, FakeServer, TRAINER, USER, device, filledStore, versperren, blankStore } from './syncServer'
 
 /**
  * Ein Konto löschen auf einem Gerät, an dem mehrere arbeiten
@@ -22,7 +23,8 @@ const accountKeys = (id: string) => ({
   [`kydon.health.retract.v1:${id}`]: JSON.stringify([{ athleteId: 'x', category: 'lab' }]),
 })
 
-async function open(browser: Parameters<Parameters<typeof test>[2]>[0]['browser'], storeOwner: string, copies: ReturnType<typeof copy>[]) {
+/** `imWeg`: Der Bestand des anderen Kontos liess sich nicht beiseitelegen (`lib/store/place.ts`) und liegt offen da. */
+async function open(browser: Parameters<Parameters<typeof test>[2]>[0]['browser'], storeOwner: string, copies: ReturnType<typeof copy>[], imWeg = true) {
   const server = new FakeServer()
   server.pools = { [USER]: USER, [TRAINER]: TRAINER }
   const store = filledStore()
@@ -36,11 +38,13 @@ async function open(browser: Parameters<Parameters<typeof test>[2]>[0]['browser'
   const { page, context } = await device(browser, server, store, {
     'kydon.sync.user': storeOwner,
     'kydon.sync.enabled': 'false',
+    ...(imWeg ? { versperrt: '1' } : {}),
     'kydon.unsent.v1': JSON.stringify(copies),
     'kydon.calendarFeed.v1': JSON.stringify({ titles: 'neutral', active: { userId: TRAINER, token: 'geheim', fingerprint: null, uploadedAt: 0 } }),
     ...accountKeys(USER),
     ...accountKeys(TRAINER),
   }, TRAINER)
+  await versperren(page)
   // Das Räumen leert auch die Marke des Prüfgeräts (`device`): ohne sie legte der Prüfaufbau den Bestand neu an.
   await context.addInitScript(() => {
     const clear = Storage.prototype.clear
@@ -54,9 +58,20 @@ async function open(browser: Parameters<Parameters<typeof test>[2]>[0]['browser'
     r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, body: '{"ok":true}' }),
   )
   await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  if (!imWeg) {
+    // Das angemeldete Konto steht nach dem Wechsel im Einstieg: es wählt seinen eigenen Bestand.
+    await expect(page.getByRole('button', { name: 'Eigenen Bestand anlegen' })).toBeVisible({ timeout: 20_000 })
+    await page.evaluate((own) => { localStorage.setItem('kydon.data.v1', own); localStorage.setItem('kydon.mode', 'own') }, JSON.stringify(blankStore()))
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  }
   await expect(page.getByTestId('delete-account')).toBeVisible({ timeout: 20_000 })
   await idb(page, 'write', [
+    // Den Bestand eines anderen liest die App nicht, also schreibt sie auch keine Zweitschrift von ihm: hier liegt schon eine.
+    ...(imWeg && storeOwner !== TRAINER ? [['snapshots', `current:${CURRENT_SCHEMA_VERSION}`, { savedAt: AT, data: store, ownership: { user: storeOwner, pool: storeOwner, lastSyncedAt: null } }] as const] : []),
     ...copies.map((c) => ['snapshots', `unsent:${c.at}`, { text: `Sicherung ${c.at}` }] as const),
+    // Zweitschriften früherer Fassungen: eine nennt das Konto, eine niemanden.
+    ['snapshots', 'current:52', { savedAt: AT, data: { notes: 'QALT' }, ownership: { user: TRAINER, pool: TRAINER, lastSyncedAt: null } }],
+    ['snapshots', 'current', { savedAt: AT, data: { notes: 'QALT' } }],
     ['snapshots', 'restore:2026-12-01', { text: 'vor einer Wiederherstellung' }],
     ['healthKeys', USER, 'schluessel'],
     ['healthKeys', TRAINER, 'schluessel'],
@@ -80,6 +95,15 @@ const idb = (page: Page, what: 'write' | 'read', rows: Row[] = []) =>
     return out.sort()
   }, { what, rows: rows as [string, string, unknown][] })
 
+/** Der Inhalt aller Ablagen als Text. */
+const inhalt = (page: Page) =>
+  page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((done) => { const r = indexedDB.open('kydon'); r.onsuccess = () => done(r.result) })
+    const all = await new Promise<unknown[]>((done) => { const r = db.transaction('snapshots').objectStore('snapshots').getAll(); r.onsuccess = () => done(r.result) })
+    db.close()
+    return JSON.stringify(all)
+  })
+
 async function remove(page: Page) {
   await page.getByTestId('delete-account').click()
   const asked = await page.getByRole('alertdialog').innerText()
@@ -102,11 +126,36 @@ test('vor dem Bestand eines anderen Kontos: es geht nur, was dem gelöschten geh
   for (const key of ['kydon.auth', 'kydon.account.v1']) expect(left[key], key).toBeUndefined()
   expect(Object.entries(left).filter(([k, v]) => `${k}${v}`.includes(TRAINER)).map(([k]) => k)).toEqual([])
   const db = await idb(page, 'read')
-  expect(db).toContain('snapshots/current')
+  expect(db).toContain(`snapshots/current:${CURRENT_SCHEMA_VERSION}`)
+  expect(db).not.toContain('snapshots/current:52')
+  expect(await inhalt(page)).not.toContain('QALT')
   expect(db).toContain('snapshots/unsent:2026-12-03T08:00:00.000Z')
   expect(db).toContain(`healthKeys/${USER}`)
   expect(db).not.toContain('snapshots/unsent:2026-12-02T08:00:00.000Z')
   expect(db).not.toContain(`healthKeys/${TRAINER}`)
+})
+
+test('der Bestand des anderen Kontos wartet auf seinem Platz: er bleibt dort vollständig, vom gelöschten nichts', async ({ browser }) => {
+  const { page } = await open(browser, USER, [copy(TRAINER, '2026-12-02T08:00:00.000Z'), copy(USER, '2026-12-03T08:00:00.000Z')], false)
+  await expect(page.getByTestId('foreign-store')).toHaveCount(0)
+  expect(await remove(page)).toContain('anderen Kontos')
+  const left = await keysOf(page)
+  expect(JSON.stringify(left)).not.toContain('QBESTAND')
+  expect((JSON.parse(left['kydon.unsent.v1']) as { user: string }[]).map((c) => c.user)).toEqual([USER])
+  for (const key of Object.keys(accountKeys(USER))) expect(left[key], key).toBeTruthy()
+  expect(Object.entries(left).filter(([k, v]) => `${k}${v}`.includes(TRAINER)).map(([k]) => k)).toEqual([])
+  const db = await idb(page, 'read')
+  expect(db.filter((k) => k.includes(TRAINER) || k.includes('2026-12-02'))).toEqual([])
+  expect(db).toEqual(expect.arrayContaining([`healthKeys/${USER}`, 'snapshots/unsent:2026-12-03T08:00:00.000Z', `snapshots/parked:${USER}`]))
+  const place = await page.evaluate(async (key) => {
+    const db = await new Promise<IDBDatabase>((done) => { const r = indexedDB.open('kydon'); r.onsuccess = () => done(r.result) })
+    const got = await new Promise<{ keys: Record<string, string> }>((done) => { const r = db.transaction('snapshots').objectStore('snapshots').get(key); r.onsuccess = () => done(r.result) })
+    db.close()
+    return got.keys
+  }, `parked:${USER}`)
+  expect(place['kydon.data.v1']).toContain('QBESTAND')
+  expect(place['kydon.data.v1']).toContain('4817')
+  expect(place['kydon.sync.user']).toBe(USER)
 })
 
 test('der Bestand ist der eigene: er geht mit allem; die Sicherung eines anderen Kontos bleibt', async ({ browser }) => {
@@ -117,7 +166,8 @@ test('der Bestand ist der eigene: er geht mit allem; die Sicherung eines anderen
   expect(Object.entries(left).filter(([k, v]) => `${k}${v}`.includes(TRAINER)).map(([k]) => k)).toEqual([])
   expect((JSON.parse(left['kydon.unsent.v1']) as { user: string }[]).map((c) => c.user)).toEqual([USER])
   for (const key of Object.keys(accountKeys(USER))) expect(left[key], key).toBeTruthy()
-  const db = (await idb(page, 'read')).filter((k) => k !== 'snapshots/current')
+  const db = (await idb(page, 'read')).filter((k) => !k.startsWith('snapshots/current'))
+  expect(await inhalt(page)).not.toContain('QALT')
   expect(db).toEqual([`healthKeys/${USER}`, 'snapshots/unsent:2026-12-03T08:00:00.000Z'])
 })
 
@@ -137,7 +187,7 @@ test('«Abmelden und Gerät leeren» vor fremdem Bestand sagt vorher, dass er mi
   await expect(page.getByRole('alertdialog')).toContainText('anderen Kontos')
 })
 
-test('zweites Fenster des früheren Kontos: Export und Athletendatei gehen ohne Gesundheitsangaben hinaus', async ({ browser }) => {
+test('zweites Fenster des früheren Kontos: Export und Athletendatei tragen nichts aus seinem Bestand hinaus', async ({ browser }) => {
   const { page, context } = await open(browser, TRAINER, [])
   // In einem anderen Fenster meldet sich jemand anderes an.
   const other = await context.newPage()
@@ -148,10 +198,10 @@ test('zweites Fenster des früheren Kontos: Export und Athletendatei gehen ohne 
     // Das Fenster ist verdeckt; was dahinter noch ausgelöst wird, hält dieselbe Grenze ein.
     const button = page.getByRole('button', { name, includeHidden: true }).first()
     await expect(button).toBeHidden()
-    const file = page.waitForEvent('download')
+    const file = page.waitForEvent('download', { timeout: 5_000 }).catch(() => null)
     await button.dispatchEvent('click')
-    const text = readFileSync(await (await file).path(), 'utf-8')
-    expect(text, String(name)).toContain('QBESTAND')
-    expect(text, String(name)).not.toContain('4817')
+    const got = await file
+    const text = got ? readFileSync(await got.path(), 'utf-8') : ''
+    expect(text, String(name)).not.toMatch(/QBESTAND|4817/)
   }
 })

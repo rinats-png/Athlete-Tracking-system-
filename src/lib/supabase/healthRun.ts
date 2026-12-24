@@ -1,6 +1,9 @@
 import { categoryOf, healthRecords, type ServerMeta } from '@/lib/health/sync'
 import type { StoredAthlete } from '@/lib/store/localStore'
 import type { HealthCategory } from '@/lib/store/schema'
+import { isElsewhere, localId, rowId, teamPool } from './healthRowId'
+import { readSyncState } from './syncState'
+import { setWithReserve, storedUser } from './session'
 
 const STATE_KEY = 'kydon.health.sync.v1'
 const CHANGED = 'kydon-health-run'
@@ -66,23 +69,36 @@ interface HealthState {
   drop?: Record<string, Record<string, string>>
   /** Solange `since` gilt: von wem hier damals Gesundheitsangaben lagen. Wer erst seither kam, dem fehlt nichts. */
   seen?: string[]
-  /** Solange `since` gilt, je Person, was hier lag, als ihr Bestand das Gerät verliess: das fehlt nicht. */
+  /** Solange `since` gilt, je Person, was hier lag, als sie zuletzt das Gerät verliess: das fehlt nicht. */
   had?: Record<string, string[]>
+  /** In welchem Team dieser Stand entstand; fehlt es, im eigenen Bestand. Die erste Person ist dort jemand anderes, ausser {@link SyncState.self} nennt sie. */
+  pool?: string
+  self?: string
 }
 
-function read(key = STATE_KEY): HealthState {
+function read(): HealthState {
   try {
-    const state = JSON.parse(localStorage.getItem(key) ?? 'null') as (Partial<HealthState> & { at?: unknown }) | null
-    if (state?.athletes) return { ...state, athletes: state.athletes }
+    const state = JSON.parse(localStorage.getItem(STATE_KEY) ?? 'null') as (Partial<HealthState> & { at?: unknown }) | null
+    if (state?.athletes) return asHere({ ...state, athletes: state.athletes })
     return { athletes: {}, ...(typeof state?.at === 'string' ? { since: state.at } : {}) }
   } catch {
     return { athletes: {} }
   }
 }
-function write(state: HealthState | null, key = STATE_KEY): void {
+const stand = () => ({ pool: teamPool() ?? undefined, self: (teamPool() && readSyncState().self) || undefined })
+/** Der Bestand wechselte: Wer hier als erste Person steht, ist vielleicht nicht mehr dieselbe, und die eigene heisst vielleicht anders. */
+function asHere(state: HealthState): HealthState {
+  const now = stand()
+  if (state.pool === now.pool && state.self === now.self) return state
+  const { athletes, back, drop, had, seen, pool = null, self = null, ...others } = state
+  const here = (id: string) => localId(rowId(id, pool, self))
+  const rest = <T,>(map: Record<string, T>): Record<string, T> => Object.fromEntries(Object.entries(map).flatMap(([id, x]) => (isElsewhere(here(id)) ? [] : [[here(id), x] as const])))
+  return { ...others, ...now, athletes: rest(athletes), ...(back && { back: rest(back) }), ...(drop && { drop: rest(drop) }), ...(had && { had: rest(had) }), ...(seen && { seen: seen.map(here).filter((id) => !isElsewhere(id)) }) }
+}
+function write(state: HealthState | null): void {
   try {
-    if (state == null) localStorage.removeItem(key)
-    else localStorage.setItem(key, JSON.stringify(state))
+    if (state == null) localStorage.removeItem(STATE_KEY)
+    else localStorage.setItem(STATE_KEY, JSON.stringify({ ...state, ...stand() }))
   } catch {
     /* Ohne Speicher gilt der Stand für diese Sitzung. */
   }
@@ -91,7 +107,11 @@ function write(state: HealthState | null, key = STATE_KEY): void {
 
 export const readHealthRun = (): HealthRun => read().athletes
 export function writeHealthRun(run: HealthRun | null): void {
-  if (run == null) return write(null)
+  if (run == null) {
+    // Neuer Schlüssel oder dort alles gelöscht: auch das Weggelegte gilt nicht mehr.
+    writeParked(storedUser()?.id ?? '', {})
+    return write(null)
+  }
   const { back = {}, drop = {}, ...state } = read()
   // Was inzwischen da ist oder dort gelöscht wurde, ist weder zu holen noch zu löschen.
   const held = (id: string, row: string) => run[id]?.rows[row]?.held != null
@@ -119,6 +139,75 @@ export const leftHere = (athleteId: string): ReadonlySet<string> => new Set(read
 export function endSeenBefore(): void {
   const { since, seen: _s, had: _h, ...state } = read()
   if (since != null) write(state)
+}
+
+// --- Der Bestand verlässt das Gerät, das Konto bleibt -----------------------------
+
+/** Je Person, was beim Verlassen noch offen war ({@link HealthState}). Ohne den Tag eines Eintrags: ihn bringt der nächste Lauf wieder mit. */
+interface Parked {
+  rows: Record<string, KnownRow>
+  back?: string[]
+  drop?: Record<string, string>
+  since?: string
+  seen?: boolean
+  had?: string[]
+}
+function readParked(user: string): Record<string, Parked> {
+  try {
+    return (JSON.parse(localStorage.getItem(`${STATE_KEY}:${user}`) ?? 'null') as Record<string, Parked> | null) ?? {}
+  } catch {
+    return {}
+  }
+}
+function writeParked(user: string, parked: Record<string, Parked>): void {
+  try {
+    if (Object.keys(parked).length === 0) localStorage.removeItem(`${STATE_KEY}:${user}`)
+    else setWithReserve(`${STATE_KEY}:${user}`, JSON.stringify(parked))
+  } catch {
+    /* Kein Platz: dann fragt nach der Rückkehr niemand. */
+  }
+}
+
+/**
+ * Der Bestand von `user` macht einem anderen Platz, im selben Konto: ein Wechsel
+ * ins Team, «Alle Daten löschen». Beim Kontowechsel geht dieser Stand mit dem Bestand.
+ *
+ * DER FEHLER, DEN DAS BEHEBT: Nach der Rückkehr war vergessen, wonach hier
+ * gefragt war, und der nächste Lauf holte in der alten App Gelöschtes still wieder.
+ */
+export function parkHealthRun(user: string, leaving: StoredAthlete[]): void {
+  unparkHealthRun(user, leaving.map((a) => a.id))
+  notePeople(leaving)
+  const { athletes, since, seen, back, drop, had } = read()
+  const parked = readParked(user)
+  for (const a of leaving) {
+    const rows = Object.fromEntries(Object.entries(athletes[a.id]?.rows ?? {}).flatMap(([row, { day: _, ...known }]) => (known.held ? [[row, known] as const] : [])))
+    if (since == null && Object.keys(rows).length === 0) continue
+    const here = healthRecords(a).flatMap((r) => (r.kind === 'meta' ? [] : [r.entryId]))
+    parked[rowId(a.id)] = { rows, back: back?.[a.id], drop: drop?.[a.id], ...(since == null ? {} : { since, seen: seen?.includes(a.id), had: [...new Set([...(had?.[a.id] ?? []), ...here])] }) }
+  }
+  writeParked(user, parked)
+  write(null)
+}
+/** Diese Personen sind wieder hier: ihre offenen Fragen gelten wieder. Wer noch fehlt, wartet weiter. */
+export function unparkHealthRun(user: string, here: string[]): void {
+  const parked = readParked(user)
+  const back = here.filter((id) => parked[rowId(id)])
+  if (back.length === 0) return
+  const state = read()
+  for (const id of back) {
+    const p = parked[rowId(id)]
+    delete parked[rowId(id)]
+    state.athletes[id] = { ...(state.athletes[id] ?? { meta: null }), rows: { ...p.rows, ...state.athletes[id]?.rows } }
+    if (p.back) state.back = { ...state.back, [id]: [...new Set([...p.back, ...(state.back?.[id] ?? [])])] }
+    if (p.drop) state.drop = { ...state.drop, [id]: { ...p.drop, ...state.drop?.[id] } }
+    if (p.since == null) continue
+    state.since ??= p.since
+    state.seen = [...(state.seen ?? []), ...(p.seen ? [id] : [])]
+    state.had = { ...state.had, [id]: p.had ?? [] }
+  }
+  write(state)
+  writeParked(user, parked)
 }
 
 // --- Was hier fehlt ------------------------------------------------------------
@@ -176,40 +265,4 @@ export function onHealthRun(changed: () => void): () => void {
     window.removeEventListener(CHANGED, changed)
     window.removeEventListener('storage', changed)
   }
-}
-
-// --- Wechsel des Bestands ------------------------------------------------------
-
-const both = (a: Record<string, string[]> = {}, b: Record<string, string[]> = {}): Record<string, string[]> =>
-  Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((id) => [id, [...new Set([...(a[id] ?? []), ...(b[id] ?? [])])]]))
-
-/**
- * Der Bestand von `owner` verlässt das Gerät. Was je Zeile gemerkt ist, galt für
- * ihn: sonst fehlte dem nächsten alles Ältere. Offene Fragen warten auf ihr Konto,
- * ohne den Tag des Eintrags: der gehört nicht auf das Gerät eines anderen.
- */
-export function parkHealthRun(owner: string | null, leaving: StoredAthlete[]): void {
-  if (owner) unparkHealthRun(owner)
-  notePeople(leaving)
-  const { athletes, since, seen, back, drop, had } = read()
-  const held = Object.entries(athletes).flatMap(([id, { rows }]) => {
-    const open = Object.entries(rows).flatMap(([row, { day: _, ...known }]) => (known.held ? [[row, known] as const] : []))
-    return open.length > 0 ? [[id, { meta: null, rows: Object.fromEntries(open) }] as const] : []
-  })
-  const here = Object.fromEntries(leaving.map((a) => [a.id, healthRecords(a).flatMap((record) => (record.kind === 'meta' ? [] : [record.entryId]))]))
-  if (owner && (since != null || held.length > 0)) write({ athletes: Object.fromEntries(held), ...(since != null ? { since, seen, had: both(had, here) } : {}), ...(back ? { back } : {}), ...(drop ? { drop } : {}) }, `${STATE_KEY}:${owner}`)
-  write(null)
-}
-/** Das Konto ist zurück: seine offenen Fragen gelten wieder. */
-export function unparkHealthRun(user: string): void {
-  const key = `${STATE_KEY}:${user}`
-  const parked = read(key)
-  if (parked.since == null && Object.keys(parked.athletes).length === 0) return
-  const now = read()
-  const athletes = { ...now.athletes }
-  for (const [id, { rows }] of Object.entries(parked.athletes)) athletes[id] = { ...(athletes[id] ?? { meta: null }), rows: { ...rows, ...athletes[id]?.rows } }
-  const since = now.since ?? parked.since
-  const seen = parked.seen && [...new Set([...parked.seen, ...(now.seen ?? [])])]
-  write({ ...now, athletes, ...(since != null ? { since, ...(seen ? { seen } : {}), had: both(parked.had, now.had) } : {}), back: both(parked.back, now.back), drop: { ...parked.drop, ...now.drop } })
-  write(null, key)
 }

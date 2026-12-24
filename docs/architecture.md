@@ -184,25 +184,45 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   nach dem Abmelden. Ein anderes Konto übernimmt, entscheidet und löscht hier
   nichts still. Die Zweitschrift trägt dieselben Angaben; ohne bekannten
   Besitzer wird sie als Sicherung beiseitegelegt (`setAside` in `unsent.ts`).
-- **Fremder Bestand** (`store/foreignStore.ts`): Gehört der Bestand einem anderen
-  Konto als dem angemeldeten, lässt er sich ansehen, aber nicht ändern.
-  `commitStore` ist die eine Stelle, die das durchsetzt. Der Hinweis steht über
-  jedem Bildschirm, also vor der Messung. Eine trotzdem gemachte Eingabe geht
-  nicht verloren: sie liegt als Sicherung für das Konto da, unter dem der Reiter
-  geöffnet wurde (`foreignKeep.ts`). Bis sie dort liegt, steht sie in
-  `kydon.unsent.entering.v1`, auch über ein Neuladen hinweg. «Eigenen Bestand beginnen» sichert zuerst
-  den fremden Bestand für sein Konto und gibt danach den Speicher frei.
-  Gesundheitsangaben und Gesundheitsnahes zeigt der Hinweisfall nicht
-  (`withoutPrivate`); im Bestand selbst bleiben sie. Dasselbe gilt für jede
-  Datei, die das zweite Konto daraus ausgibt. Löscht es sein eigenes Konto, geht
-  von diesem Gerät nur, was ihm gehört (`wipeAccount` in `store/wipeDevice.ts`);
-  `wipeDevice` räumt weiter alles und sagt vorher, dass Fremdes mitgeht.
+- **Jedes Konto hat seinen Platz** (`store/place.ts`, `store/parkedStore.ts`): Im
+  Gerätespeicher liegt immer der Bestand dessen, der hier arbeitet. Meldet sich
+  ein anderes Konto an, kommt der vorige als Ganzes auf den Platz seines Kontos
+  (`parked:<Konto>` in IndexedDB), und der des neuen rückt nach: Bestand,
+  Herkunft, gemeinsamer Stand, laufende Einheit, Abgewiesenes, Zweitschrift,
+  Einstellungen. Beiseite geht jeder Schlüssel, der nicht in `STAYS` steht; ein
+  neuer gehört also von selbst zum Konto. Gewechselt wird, bevor die App den
+  Bestand zum ersten Mal liest (`App.tsx`), und nur, wenn wirklich jemand
+  anderes kommt. Ein abgebrochener Wechsel läuft beim nächsten Start zu Ende
+  (`kydon.moving.v1`). Kommt das erste Konto zurück, ist alles wie vorher, und
+  Ungesendetes geht hinaus. Verschlüsselt ist der Platz nicht: die App zeigt und
+  sendet ihn unter keinem anderen Konto, mehr verspricht er nicht.
+- **Bestand ohne Konto** (`store/unowned.ts`, `features/auth/OwnerQuestion.tsx`):
+  Die bis Dezember 2026 ausgelieferte Fassung vermerkte keinen Besitzer. Steht
+  beim Start niemand angemeldet und nennt der Bestand kein Konto, bekommt er
+  statt eines Kontos eine eigene Kennung (`isUnowned`) und gilt damit überall als
+  fremd. Nach der Anmeldung fragt die App, vor dem ersten Lesen: «Ja» übernimmt
+  ihn (hat das Konto hier schon einen eigenen, kommt er als Sicherung dazu),
+  «Nein» legt ihn unter seiner Kennung beiseite, gelöscht wird nichts. Gefragt
+  wird nach jeder neuen Anmeldung wieder, auch nach einem falschen «Nein». Leere
+  Bestände und reine Beispieldaten sind keine Frage wert. Wer angemeldet bleibt,
+  behält seinen Bestand ohne Frage.
+- **Fremder Bestand** (`store/foreignStore.ts`): Ging der Wechsel nicht (kein
+  IndexedDB, kein Platz), liegt der fremde Bestand noch da. `loadData` gibt ihn
+  nicht heraus, `commitStore` schreibt nicht hinein. Der Hinweis steht über
+  jedem Bildschirm, also vor der Messung, und bietet den Wechsel noch einmal an.
+  Eine trotzdem gemachte Eingabe geht nicht verloren: sie liegt als Sicherung
+  für das Konto da, unter dem der Reiter geöffnet wurde (`foreignKeep.ts`). Bis
+  sie dort liegt, steht sie in `kydon.unsent.entering.v1`, auch über ein
+  Neuladen hinweg. Löscht jemand sein eigenes Konto, geht von diesem Gerät nur,
+  was ihm gehört (`wipeAccount` in `store/wipeDevice.ts`); `wipeDevice` räumt
+  weiter alles und sagt vorher, dass Fremdes mitgeht.
   Geräumt wird in einem Zug, der einen Abbruch übersteht: der Vermerk
   `kydon.clearing.v1` steht, bevor etwas gelöscht wird, und fällt erst, wenn
   IndexedDB leer ist. Bis dahin liest dort niemand; der nächste Start räumt zu
   Ende (`finishClearing` in `backup.ts`).
 - **Fenster des früheren Kontos** (`features/shared/WindowCover.tsx`): Hat sich in
-  einem anderen Fenster jemand anderes angemeldet, wird der ganze Inhalt verdeckt,
+  einem anderen Fenster jemand anderes angemeldet oder das Konto abgemeldet
+  (`signedOut` in `session.ts`), wird der ganze Inhalt verdeckt,
   auch offene Dialoge. Verdeckt, nicht verworfen: die Bildschirme bleiben stehen
   und sind wieder da, wenn sich das Konto wieder anmeldet. Bis dahin übernimmt das
   Fenster auch keinen fremden Bestand.
@@ -418,7 +438,8 @@ Gemeinsamer Code: `_shared/stripe.ts` (ohne SDK, rein und prüfbar),
 - CSP `default-src 'self'`, `connect-src` nur Supabase und Open Food Facts,
   `frame-ancestors 'none'`, HSTS, COOP/CORP (`public/_headers`).
 - Der öffentliche Supabase-Schlüssel steht bewusst im Build; Schutz über RLS.
-- Abmelden lässt den Bestand und seine Herkunft auf dem Gerät (§5); «Abmelden
+- Abmelden lässt den Bestand und seine Herkunft auf dem Gerät (§5) und sagt
+  vorher, was noch nicht gesendet ist (`SignOutStep.tsx`); «Abmelden
   und Gerät leeren» räumt beides; Kontolöschung serverseitig; sicherheitsrelevante
   Ereignisse in `security_events` mit Aufbewahrungsfrist.
 - `npm run security`: Typen, Richtlinienprüfung, Geheimnissuche, `npm audit`.
@@ -593,7 +614,7 @@ useAutoSync (AppShell): Start +2 s, Änderung +12 s, Netz zurück, Rückkehr nac
   — aus bei Demo, ohne Anmeldung oder wenn kydon.sync.enabled = 'off'
 SyncPanel „Jetzt abgleichen“ (von Hand, derselbe Weg)
   →  syncOnce()
-  →  Besitzermarke kydon.sync.user: fremdes Konto auf dem Gerät? dann nichts schreiben
+  →  Besitzermarke kydon.sync.user: Bestand eines anderen Kontos? dann nichts schreiben
   →  jede Anfrage hat eine Frist: 60 s Stille, dann gilt sie als verloren
      (`fetchWithin`, lib/supabase/client.ts), und der nächste Lauf holt es nach
   →  an Konto, Bestand und Räumungsstand binden; ändert sich davon etwas, endet

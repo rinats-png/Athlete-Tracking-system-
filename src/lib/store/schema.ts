@@ -24,7 +24,7 @@ import { MAX_SETS_PER_EXERCISE, MAX_SETS_PER_SESSION } from '@/domain/setLog'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 56
+export const CURRENT_SCHEMA_VERSION = 57
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -1940,6 +1940,8 @@ const athleteSchema = z.object({
   /** Löschmarken der Einträge dieses Athleten (ab Version 51). */
   deletions: deletionsSchema.default([]),
   createdAt: isoDate,
+  /** Weitere Anlagezeitpunkte derselben Person aus zusammengeführten Geräten (ab Version 57, `domain/birth.ts`). Fehlt, solange es nur einen gibt. */
+  origins: z.array(isoDate).optional(),
 })
 
 export const storedDataSchema = z.object({
@@ -2789,6 +2791,13 @@ export const MIGRATIONS: Migration[] = [
     to: 56,
     describe: 'Eine Kennung je Messergebnis, Einheit, Termin und allem Übrigen, das als Ganzes verglichen wird. Bestehendes trägt keine und bleibt, wie es ist (domain/entryStamps.ts)',
     run: (data: any) => ({ ...data, version: 56 }),
+  },
+  {
+    from: 56,
+    to: 57,
+    describe: 'Eine Person behält alle Anlagezeitpunkte ihrer zusammengeführten Geräte (domain/birth.ts)',
+    // Das Feld ist optional; bestehende Personen haben den einen, den sie tragen.
+    run: (data: any) => ({ ...data, version: 57 }),
   },
 ]
 

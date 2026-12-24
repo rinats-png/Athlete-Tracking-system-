@@ -1,9 +1,10 @@
 import { NEXT_KEY } from '@/lib/store/nextSyncBase'
+import { parkHealthRun } from './healthRun'
+import { rowId } from './healthRowId'
 import { fingerprint } from '@/domain/fingerprint'
 import { LOCAL_AREAS, type DeletionMark } from '@/domain/syncRecords'
 import type { StoredAthlete } from '@/lib/store/localStore'
-import { parkHealthRun } from './healthRun'
-import { setWithReserve, storedUser } from './session'
+import { setWithReserve, signedOut, storedUser } from './session'
 
 /**
  * Abgleichsstand auf dem Gerät (`kydon.sync.v1`). Ohne Netz und ohne
@@ -35,6 +36,13 @@ export interface SyncState {
    * statt ihn als neuen Eintrag eines anderen Geräts zurückzuholen.
    */
   halfway: boolean
+  /**
+   * Im Bestand eines Teams: wer dort die eigene erste Person ist, weil der Bestand mitgenommen wurde (`healthRowId.ts`).
+   * `''`: niemand, `null`: nicht sicher bekannt, dann ruht der Gesundheitsabgleich (`healthSelf.ts`).
+   */
+  self: string | null
+  /** Dazu: alle bekannten Zeitpunkte, zu denen sie angelegt wurde. Daran ist sie zu erkennen (`domain/birth.ts`). */
+  born: string[] | null
 }
 
 export interface LegacyState {
@@ -49,7 +57,7 @@ export interface LegacyState {
   deletedEntries: { athlete_id: string; kind: 'diary' | 'workout' | 'decision' | 'meal'; entry_id: string; at: string }[]
 }
 
-export const EMPTY: SyncState = { lastSyncedAt: null, conflicts: [], pool: null, deleted: {}, legacy: null, halfway: false }
+export const EMPTY: SyncState = { lastSyncedAt: null, conflicts: [], pool: null, deleted: {}, legacy: null, halfway: false, self: null, born: null }
 
 const strings = (v: unknown): Record<string, string> =>
   typeof v === 'object' && v ? (Object.fromEntries(Object.entries(v).filter(([, x]) => typeof x === 'string')) as Record<string, string>) : {}
@@ -69,6 +77,12 @@ function legacyOf(parsed: Record<string, unknown>): LegacyState | null {
   }
 }
 
+/** Bis 24.12. stand hier ein einzelner Zeitpunkt. */
+function birthsIn(value: unknown): string[] | null {
+  const list = (Array.isArray(value) ? value : [value]).filter((v): v is string => typeof v === 'string' && v !== '')
+  return list.length > 0 ? list : null
+}
+
 export function readSyncState(): SyncState {
   try {
     const raw = localStorage.getItem(STATE_KEY)
@@ -81,6 +95,8 @@ export function readSyncState(): SyncState {
       deleted: strings(parsed.deleted),
       legacy: legacyOf(parsed),
       halfway: parsed.halfway === true,
+      self: text(parsed.self),
+      born: birthsIn(parsed.born),
     }
   } catch {
     return EMPTY
@@ -136,7 +152,7 @@ export function forgetSharedState(): void {
  * einem anderen Tab —, dass sein gemeinsamer Stand nicht mehr zum Bestand
  * passt: ein leerer Bestand sähe für ihn aus wie lauter gelöschte Angaben.
  */
-const EPOCH_KEY = 'kydon.sync.epoch'
+export const EPOCH_KEY = 'kydon.sync.epoch'
 
 export function readEpoch(): string | null {
   try {
@@ -188,11 +204,11 @@ export function unmarkAthleteDeleted(athleteId: string): void {
  * werden muss (`deleted`). Vergässe das Abmelden ihn, hielte der nächste
  * Abgleich den Teambestand für den eigenen und Gelöschtes für neu.
  */
-const OWNER_KEY = 'kydon.sync.user'
+export const OWNER_KEY = 'kydon.sync.user'
 
 export function readSyncOwner(): string | null {
   try {
-    return localStorage.getItem(OWNER_KEY)
+    return localStorage.getItem(OWNER_KEY) ?? unnoted
   } catch {
     return null
   }
@@ -215,12 +231,34 @@ export function writeSyncOwner(userId: string): void {
 }
 
 /**
+ * Kennungen für einen Bestand, der kein Konto nennt (`store/unowned.ts`). Sie
+ * stehen, wo sonst das Konto steht: So gilt er überall schon als der eines
+ * anderen und wird weder gezeigt noch gesendet, bis jemand geantwortet hat. Je
+ * Bestand eine eigene, damit zwei davon nebeneinander liegen können. Die Form
+ * ist die eines Kontos (`accountOf`), die Versionsziffer 0 hat aber keines.
+ */
+const UNOWNED = 'ffffffff-ffff-0000-0000-'
+export const isUnowned = (id: string | null | undefined): boolean => id?.startsWith(UNOWNED) ?? false
+export const newUnowned = (): string => UNOWNED + Math.random().toString(16).slice(2, 14).padEnd(12, '0')
+/** Passt sie nicht mehr auf das Gerät, gilt sie bis zum Neuladen. Dann passt auch keine Anmeldung darauf, und der nächste Start vermerkt von neuem. */
+let unnoted: string | null = null
+export function noteUnownedAs(id: string): void {
+  writeSyncOwner(id)
+  if (readSyncOwner() == null) unnoted = id
+}
+/** Nur eine solche Kennung: Den Besitzer eines Kontos nimmt niemand weg. */
+export function releaseUnowned(): void {
+  unnoted = null
+  if (isUnowned(readSyncOwner())) localStorage.removeItem(OWNER_KEY)
+}
+
+/**
  * Der Bestand gehört dem, der ihn anlegt — nicht erst dem, der ihn als Erster
  * abgleicht. Ohne Besitzer und nur für das Konto, das hier angemeldet ist.
  * `true`: er war noch ohne.
  */
 export function claimStore(userId: string | undefined = storedUser()?.id): boolean {
-  if (!userId || readSyncOwner() != null || storedUser()?.id !== userId) return false
+  if (!userId || readSyncOwner() != null || storedUser()?.id !== userId || foreignHere() != null) return false
   writeSyncOwner(userId)
   // Von hier an ist die Herkunft bekannt. Ein Besitzer ohne Bestand heisst: eine
   // ältere Fassung hat sie beim Abmelden vergessen (`sync.ts`).
@@ -229,30 +267,78 @@ export function claimStore(userId: string | undefined = storedUser()?.id): boole
   return true
 }
 
+/** Wer sich die Beispieldaten ansieht: Sie haben sonst keinen Besitzer, und was darin jemand einträgt, liest der Nächste nicht. */
+const DEMO_KEY = 'kydon.demo.user.v1'
+export function noteDemo(): void {
+  const user = storedUser()?.id
+  try {
+    if (user && occupant() == null) setWithReserve(DEMO_KEY, user)
+  } catch {
+    /* Dann gehören die Beispieldaten niemandem und weichen dem nächsten Konto. */
+  }
+}
+
+/** Wem gehört, was gerade im Gerätespeicher liegt? */
+export function occupant(): string | null {
+  try {
+    return readSyncOwner() ?? localStorage.getItem(DEMO_KEY)
+  } catch {
+    return null
+  }
+}
+
 /** Angemeldet ist ein anderes Konto als das, dem der Bestand gehört. */
 export function storeIsForeign(): boolean {
-  const owner = readSyncOwner()
+  const here = occupant()
   const user = storedUser()
-  return owner != null && user != null && owner !== user.id
+  return here != null && user != null && here !== user.id
+}
+
+/** Ein Wechsel des Platzes ist begonnen und vielleicht nicht zu Ende (`store/parkedStore.ts`). */
+export const MOVING_KEY = 'kydon.moving.v1'
+/** Der Gerätespeicher ist fertig; nur der Eintrag in IndexedDB steht vielleicht noch. */
+export const MOVED = 'done'
+/**
+ * Mitten im Wechsel steht im Gerätespeicher nichts Ganzes: schon geräumt, noch
+ * nicht eingeräumt, vielleicht ohne Besitzer. Liegt der Bestand des Angemeldeten
+ * dabei ganz da, brach der Wechsel vorher ab oder ist so gut wie fertig: das
+ * sperrt niemanden aus, auch wenn IndexedDB ihn gerade nicht zu Ende bringt.
+ */
+function midMove(): boolean {
+  try {
+    const moving = localStorage.getItem(MOVING_KEY)
+    if (moving == null || moving === MOVED) return false
+    return occupant() !== storedUser()?.id || localStorage.getItem('kydon.data.v1') == null
+  } catch {
+    return false
+  }
 }
 
 let openedBy: string | null = null
+let openedOwn = false
 /** Das Konto, unter dem dieser Reiter geöffnet wurde. Was er zeigt und im Arbeitsspeicher hält, gehört jenem. */
 export const tabAccount = (): string | null => openedBy
 /** Einmal beim Start (`store/foreignStore.ts`). */
 export function openTabFor(user: string | null): void {
   openedBy = user
+  openedOwn = user != null && !storeIsForeign() && !midMove()
 }
 
 /**
  * Wem gehört, was dieser Reiter gerade zeigt? `null`: dem angemeldeten Konto
- * (oder noch niemandem). `window`: in einem anderen Reiter hat sich seither
- * jemand anderes angemeldet. `store`: der Bestand gehört einem anderen Konto.
+ * (oder noch niemandem). `window`: in einem anderen Reiter hat sich sein Konto
+ * abgemeldet oder ein anderes angemeldet. Hat nur der Dienst die Sitzung beendet,
+ * arbeitet noch derselbe Mensch hier. `store`: der Bestand gehört einem anderen Konto.
+ *
+ * Kommt das Konto dieses Reiters zurück, ist sein Bestand noch nicht wieder da:
+ * Erst liegt der andere hier, dann räumt der Wechsel um. Der Reiter bleibt so
+ * lange verdeckt. DER FEHLER, DEN DAS BEHEBT: er deckte mit der Anmeldung auf,
+ * übernahm den halben Stand, und eine begonnene Eingabe war weg.
  */
 export function foreignHere(): 'window' | 'store' | null {
   const user = storedUser()?.id
-  if (user && openedBy && user !== openedBy) return 'window'
-  return storeIsForeign() ? 'store' : null
+  if (openedBy && (user ? user !== openedBy : signedOut())) return 'window'
+  return storeIsForeign() || midMove() ? (openedOwn ? 'window' : 'store') : null
 }
 
 /**
@@ -303,29 +389,12 @@ export function adoptOldAiConsent(): void {
   }
 }
 
-/**
- * Was neben dem Bestand liegt und zu ihm gehört, steht unter seinem Schlüssel
- * ohne Konto. Macht der Bestand von `owner` dem von `user` Platz, wartet es mit
- * der Kennung am Ende, und was `user` hier schon hat, rückt nach.
- */
-export function handOverKey(key: string, owner: string, user: string | null): void {
-  try {
-    const theirs = localStorage.getItem(key)
-    if (theirs) localStorage.setItem(`${key}:${owner}`, theirs)
-    const mine = user && localStorage.getItem(`${key}:${user}`)
-    if (mine) localStorage.setItem(key, mine)
-    else localStorage.removeItem(key)
-    if (user) localStorage.removeItem(`${key}:${user}`)
-  } catch {
-    /* Kein Platz: es bleibt, wo es ist. */
-  }
-}
 /** Abgewiesene Rohdaten (`store/quarantine.ts`). */
 export const QUARANTINE_KEY = 'kydon.quarantine.v1'
-/** «Alle Daten löschen»: auch, was für andere Konten wartet, wie bei den Sicherungen. */
+/** «Alle Daten löschen». */
 export function forgetQuarantine(): void {
   try {
-    for (const key of Object.keys(localStorage)) if (key.startsWith(QUARANTINE_KEY)) localStorage.removeItem(key)
+    localStorage.removeItem(QUARANTINE_KEY)
   } catch {
     /* Nichts zu löschen. */
   }
@@ -351,7 +420,7 @@ interface Left {
   marks: Record<string, DeletionMark[]>
 }
 const isLocalMark = (m: DeletionMark): boolean => (LOCAL_AREAS as readonly string[]).includes(m.area) && typeof m.id === 'string' && typeof m.at === 'string' && Number.isInteger(m.n) && typeof m.gone === 'boolean'
-function readLeft(user: string): Left {
+export function readLeft(user: string): Left {
   try {
     const left = JSON.parse(localStorage.getItem(`${LEFT_KEY}:${user}`) ?? '{}') as Record<string, unknown> | null
     const marks = Object.entries((left?.marks ?? {}) as Record<string, DeletionMark[]>).map(([id, list]) => [id, list.filter(isLocalMark)] as const)
@@ -360,7 +429,7 @@ function readLeft(user: string): Left {
     return { pool: null, deleted: {}, marks: {} }
   }
 }
-function writeLeft(user: string, left: Left): void {
+export function writeLeft(user: string, left: Left): void {
   const key = `${LEFT_KEY}:${user}`
   try {
     if (Object.keys(left.deleted).length + Object.keys(left.marks).length === 0) localStorage.removeItem(key)
@@ -369,62 +438,24 @@ function writeLeft(user: string, left: Left): void {
     /* Kein Platz: dann kommt es zurück und lässt sich noch einmal löschen. */
   }
 }
-/** Der Bestand von `owner` verlässt dieses Gerät, oder es wird geleert. */
+/** Der Bestand von `owner` macht auf diesem Gerät einem anderen Platz («Alle Daten löschen», ein Wechsel ins Team). */
 export function leaveDeletions(owner: string, athletes: StoredAthlete[]): void {
   const state = readSyncState()
   const left = readLeft(owner)
   const persons = Object.keys(state.deleted).length === 0 ? left : { pool: state.pool, deleted: { ...(left.pool === state.pool ? left.deleted : {}), ...state.deleted } }
-  const marks = athletes.flatMap((a) => {
-    const own = a.deletions.filter(isLocalMark)
-    return own.length > 0 ? [[a.id, own] as const] : []
+  writeLeft(owner, { pool: persons.pool, deleted: persons.deleted, marks: withMarks(left.marks, athletes) })
+  parkHealthRun(owner, athletes)
+}
+/** Unter der Kennung im Konto: Dieselbe Person heisst im Team vielleicht anders. */
+export function withMarks(marks: Left['marks'], athletes: StoredAthlete[]): Left['marks'] {
+  const own = athletes.flatMap((a): [string, DeletionMark[]][] => {
+    const here = a.deletions.filter(isLocalMark)
+    const row = rowId(a.id)
+    const waiting = (marks[row] ?? []).filter((m) => !here.some((x) => x.area === m.area && x.id === m.id))
+    return here.length > 0 ? [[row, [...waiting, ...here]]] : []
   })
-  writeLeft(owner, { pool: persons.pool, deleted: persons.deleted, marks: { ...left.marks, ...Object.fromEntries(marks) } })
+  return { ...marks, ...Object.fromEntries(own) }
 }
-/** Der Abgleich gegen `pool` beginnt: wer dort noch zu löschen ist, gilt wieder als gelöscht, ausser jemand holte ihn inzwischen zurück (`here`). */
-export function takeBackDeletions(user: string, pool: string, here: string[]): void {
-  const left = readLeft(user)
-  if ((left.pool ?? user) !== pool || Object.keys(left.deleted).length === 0) return
-  const state = readSyncState()
-  writeSyncState({ ...state, deleted: { ...Object.fromEntries(Object.entries(left.deleted).filter(([id]) => !here.includes(id))), ...state.deleted } })
-  writeLeft(user, { ...left, deleted: {} })
-}
-/** Die gemerkten Löschmarken einer Person, die eben wieder auf dieses Gerät kommt. */
-export const leftMarks = (user: string, athleteId: string): DeletionMark[] => readLeft(user).marks[athleteId] ?? []
-/** Sie stehen wieder im Bestand. */
-export function dropLeftMarks(user: string, here: string[]): void {
-  const left = readLeft(user)
-  const marks = Object.fromEntries(Object.entries(left.marks).filter(([id]) => !here.includes(id)))
-  if (Object.keys(marks).length < Object.keys(left.marks).length) writeLeft(user, { ...left, marks })
-}
-
-/** Der Bestand eines anderen Kontos ist von diesem Gerät gelöscht: es gehört keinem mehr. */
-export function releaseStore(athletes: StoredAthlete[]): void {
-  adoptOldConsent()
-  adoptOldAiConsent()
-  const owner = readSyncOwner()
-  if (owner) leaveDeletions(owner, athletes)
-  try {
-    // Mit dem Bestand geht, was das Gerät über die Einwilligung seines Kontos wusste; der Server weiss es auch.
-    // Nur ein Widerruf, den er noch nicht hat, bleibt: er geht hinaus, sobald sich das Konto wieder anmeldet.
-    localStorage.removeItem(SENSITIVE_MODE_KEY)
-    parkHealthRun(owner, athletes)
-    if (owner) {
-      const choice = JSON.parse(localStorage.getItem(consentKey(owner)) ?? 'null') as { state?: unknown; pending?: unknown } | null
-      if (choice?.state !== 'withdrawn' || choice.pending !== true) localStorage.removeItem(consentKey(owner))
-      const ai = JSON.parse(localStorage.getItem(aiConsentKey(owner)) ?? 'null') as { state?: unknown; serverPending?: unknown } | null
-      if (ai?.state !== 'withdrawn' || ai.serverPending !== true) localStorage.removeItem(aiConsentKey(owner))
-    }
-  } catch {
-    /* Unlesbar: der Eintrag gilt ohnehin nur für sein Konto. */
-  }
-  try {
-    localStorage.removeItem(OWNER_KEY)
-  } catch {
-    /* Nichts freizugeben. */
-  }
-  writeSyncState(EMPTY)
-}
-
 /** Wem ein Bestand gehört — reist mit der Zweitschrift, die eine Räumung des Gerätespeichers überlebt. */
 export interface Ownership {
   /** Konto; `null`, wenn beim Speichern niemand angemeldet war. */

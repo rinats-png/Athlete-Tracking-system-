@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { hashOf } from '@/domain/syncRecords'
 import { readMemory } from './healthMemory'
+import { rowId } from './healthRowId'
 import { readHealthRun } from './healthRun'
 
 /**
@@ -34,19 +35,16 @@ export async function healthSeen(supabase: SupabaseClient, uid: string, athleteI
   const rows: HealthSeen['rows'] = []
   let upTo = ''
   let n = 0
+  // Jede Seite beginnt hinter der letzten Zeile: nach Position gelesen fiele eine aus, wenn dazwischen eine geht.
+  let last: string | null = null
   for (;;) {
-    const { data, error } = await supabase
-      .from('health_entries')
-      .select('entry_id, updated_at')
-      .eq('owner_id', uid)
-      .eq('athlete_id', athleteId)
-      .is('deleted_at', null)
-      .order('entry_id')
-      .range(n, n + PAGE - 1)
+    const query = supabase.from('health_entries').select('entry_id, updated_at').eq('owner_id', uid).eq('athlete_id', rowId(athleteId)).is('deleted_at', null)
+    const { data, error }: { data: { entry_id: string; updated_at: string }[] | null; error: unknown } = await (last == null ? query : query.gt('entry_id', last)).order('entry_id').limit(PAGE)
     if (error || !data) return null
     if (data.length === 0) break
     n += data.length
-    for (const row of data as { entry_id: string; updated_at: string }[]) {
+    last = data[data.length - 1].entry_id
+    for (const row of data) {
       rows.push({ id: row.entry_id, at: row.updated_at })
       if (row.updated_at > upTo) upTo = row.updated_at
       // Die Zeile mit den Einwilligungen schreibt jeder Abgleich nach: sie ist keine Angabe, die jemand vermissen wird.

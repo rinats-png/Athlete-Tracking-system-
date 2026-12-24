@@ -115,7 +115,12 @@ export async function abmelden(g: Geraet): Promise<void> {
   g.netz = true
   await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
   await g.page.getByRole('button', { name: 'Abmelden', exact: true }).click()
-  await expect(g.page.locator('input[type=password]')).toBeVisible({ timeout: 20_000 })
+  // Ist noch etwas nicht gesendet, sagt das die Rückfrage; es bleibt für dieses Konto auf dem Gerät.
+  const trotzdem = g.page.getByTestId('sign-out-go')
+  const maske = g.page.locator('input[type=password]')
+  await expect(trotzdem.or(maske).first()).toBeVisible({ timeout: 20_000 })
+  if (await trotzdem.isVisible()) await trotzdem.click()
+  await expect(maske).toBeVisible({ timeout: 20_000 })
 }
 
 /** Ruhe auf der Leitung: seit `ms` keine Anfrage mehr. `false` nach `max`. */

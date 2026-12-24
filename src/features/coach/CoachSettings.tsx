@@ -183,8 +183,8 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                     <Button
                       variant="ghost"
                       size="sm"
-                      onClick={() => {
-                        const json = exportAthleteJson(athlete.id)
+                      onClick={async () => {
+                        const json = await exportAthleteJson(athlete.id)
                         if (json)
                           downloadFile(
                             `kydon-athlet-${athlete.id.slice(0, 8)}.json`,
@@ -259,7 +259,7 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                     if (!file) return
                     setHandoverTooBig(importFileTooBig(file.size))
                     if (importFileTooBig(file.size)) return setHandover(null)
-                    const outcome = importAthleteJson(await file.text())
+                    const outcome = await importAthleteJson(await file.text())
                     setHandover(outcome)
                   }}
                 />

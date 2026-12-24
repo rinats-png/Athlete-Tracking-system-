@@ -271,17 +271,21 @@ export class FakeServer {
       filters.every(([key, value]) => {
         const [op, ...rest] = value.split('.')
         const arg = rest.join('.')
-        const there = row[key]
+        // `spalte->>feld`: ein Feld in einer JSON-Spalte, als Text.
+        const [column, field] = key.split(/->>?/)
+        const there = field ? (row[column] as Row | null)?.[field] : row[key]
         if (isTime(key, there) && ['eq', 'neq', 'gt'].includes(op)) {
           const apart = micros(there) - micros(arg)
           return op === 'eq' ? apart === 0 : op === 'neq' ? apart !== 0 : apart > 0
         }
-        if (op === 'eq') return String(row[key]) === arg
+        if (op === 'eq') return String(there) === arg
         // Text vergleicht die Datenbank nach derselben Regel, nach der sie ihn unten ordnet.
         if (op === 'gt') return typeof row[key] === 'number' ? row[key] > Number(arg) : String(row[key]).localeCompare(arg) > 0
         if (op === 'neq') return String(row[key]) !== arg
         if (op === 'is') return row[key] == null
         if (op === 'in') return arg.slice(1, -1).split(',').map((v) => v.replace(/^"|"$/g, '')).includes(String(row[key]))
+        // jsonb @> für eine Liste von Texten; fehlt das Feld, trifft es nicht.
+        if (op === 'cs') return Array.isArray(there) && (JSON.parse(arg) as unknown[]).every((v) => (there as unknown[]).includes(v))
         throw new Error(`Filter ${op} nicht nachgebildet`)
       })
     const single = (req.headers()['accept'] ?? '').includes('pgrst.object')
@@ -307,7 +311,10 @@ export class FakeServer {
       }
       const offset = Number(url.searchParams.get('offset') ?? 0)
       const limit = Math.min(Number(url.searchParams.get('limit') ?? this.maxRows), this.maxRows)
-      return answer(rows.slice(offset, offset + limit))
+      // `name:spalte->feld`: ein Feld aus einer JSON-Spalte unter eigenem Namen.
+      const named = (url.searchParams.get('select') ?? '').split(',').map((c) => /^\s*(\w+):(\w+)->(\w+)$/.exec(c)?.slice(1) ?? []).filter((c) => c.length > 0)
+      rows = rows.slice(offset, offset + limit)
+      return answer(named.length === 0 ? rows : rows.map((row) => ({ ...row, ...Object.fromEntries(named.map(([name, column, field]) => [name, (row[column] as Row | null)?.[field] ?? null])) })))
     }
 
     if (method === 'DELETE') {
@@ -475,6 +482,50 @@ export async function changeHere(page: Page, patch: (a: StoredAthlete) => Partia
     localStorage.setItem('kydon.data.v1', JSON.stringify(d))
   }, next)
 }
+
+/** Abmelden über die Oberfläche, auch wenn dabei etwas zurückbleibt. */
+export async function leaveAccount(page: Page) {
+  await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
+  await leaveAnyway(page)
+}
+/** Nach dem Knopf «Abmelden»: die Rückfrage bestätigen, falls eine kommt. */
+export async function leaveAnyway(page: Page) {
+  const go = page.getByTestId('sign-out-go')
+  const gate = page.getByLabel('E-Mail')
+  await expect(go.or(gate).first()).toBeVisible({ timeout: 20_000 })
+  if (await go.isVisible()) await go.click()
+  await expect(gate).toBeVisible({ timeout: 20_000 })
+}
+
+/** Der Platz des angemeldeten Kontos ist eingeräumt. */
+export async function settled(page: Page) {
+  await expect.poll(async () => {
+    const moving = await page.evaluate(() => localStorage.getItem('kydon.moving.v1'))
+    // Solange das Tor noch steht, hat der Wechsel nicht einmal begonnen.
+    return moving == null && (await page.getByLabel('Passwort').count()) === 0 && (await page.getByTestId('settling').count()) === 0
+  }, { timeout: 20_000 }).toBe(true)
+}
+
+/**
+ * Auf diesem Gerät lässt sich kein Bestand beiseitelegen, bis `freimachen` kommt: Der von A liegt B im Weg
+ * (`src/lib/store/place.ts`), wie es ohne Platz in IndexedDB ist.
+ */
+export async function versperren(page: Page) {
+  const lock = () => {
+    const put = IDBObjectStore.prototype.put
+    IDBObjectStore.prototype.put = function (value: unknown, key?: IDBValidKey) {
+      if (localStorage.getItem('versperrt') && String(key).startsWith('parked:')) throw new DOMException('voll', 'QuotaExceededError')
+      return put.call(this, value, key)
+    }
+  }
+  await page.context().addInitScript(lock)
+  // Vor dem ersten Öffnen gehört `versperrt: '1'` zu den Angaben des Geräts (`device`).
+  if (page.url() === 'about:blank') return
+  await page.evaluate(lock)
+  await page.evaluate(() => localStorage.setItem('versperrt', '1'))
+}
+export const freimachen = (page: Page) => page.evaluate(() => localStorage.removeItem('versperrt'))
 
 /** Eine Exportdatei im Profil einlesen: es öffnet sich die Vorschau, geändert ist noch nichts. */
 export async function openRestore(page: Page, data: StoredData, extra: Record<string, unknown> = {}) {

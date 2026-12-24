@@ -1,5 +1,6 @@
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
+import { birthsOf, samePerson } from './birth'
 import { withdrawnLists } from './healthConsent'
 import { LIST_AREAS, entriesOf, fieldsOf, hashOf, isFieldArea, listOf, markKey, twinKey, valueOf, type Entry, type FieldArea } from './syncRecords'
 import { KEPT, isEmpty, type RestoreArea, type RestoreItem, type RestorePlan } from '@/domain/restoreApply'
@@ -109,8 +110,8 @@ export function planRestore(
  * Profil genügt: auch das ist schon ein Mensch.
  */
 export function separatePersons(current: StoredData, backup: StoredData, newId: () => string): StoredData {
-  const here = new Map(current.athletes.filter((a) => !isEmpty(a)).map((a) => [a.id, a.createdAt]))
-  const renamed = new Map(backup.athletes.filter((a) => here.has(a.id) && here.get(a.id) !== a.createdAt).map((a) => [a.id, newId()]))
+  const here = new Map(current.athletes.filter((a) => !isEmpty(a)).map((a) => [a.id, birthsOf(a)]))
+  const renamed = new Map(backup.athletes.filter((a) => !samePerson(a, here.get(a.id) ?? birthsOf(a))).map((a) => [a.id, newId()]))
   if (renamed.size === 0) return backup
   const of = (id: string) => renamed.get(id) ?? id
   return {

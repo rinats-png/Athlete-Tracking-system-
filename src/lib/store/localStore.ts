@@ -5,6 +5,7 @@ import { resultDay } from '@/domain/diary'
 import { OFF_NOTICE } from '@/lib/offNotice'
 import { GROUP_DRAFT_PREFIX, TARGETS_KEY } from '@/lib/personKeys'
 import { reviveFromQuarantine } from './reviveQuarantine'
+import { storeIsForeign } from '@/lib/supabase/syncState'
 import { mergeLegacySettings, readLegacySettings, removeLegacySettings } from './legacySettings'
 import {
   CURRENT_SCHEMA_VERSION,
@@ -167,6 +168,8 @@ export interface LoadResult {
  */
 export function loadData(): LoadResult {
   writeLocked = false
+  // Der Bestand eines anderen Kontos, der sich nicht beiseitelegen liess (`place.ts`): er wird gar nicht erst gelesen.
+  if (storeIsForeign()) return { data: emptyData(), report: emptyReport(), unavailable: false, absent: false, locked: false }
   let raw: string | null
   try {
     raw = localStorage.getItem(STORAGE_KEY)
@@ -261,7 +264,7 @@ export const storedText = (data: StoredData): string => JSON.stringify({ ...data
 
 export function saveData(data: StoredData): boolean {
   // Ein Bestand aus einer neueren Fassung wird nicht überschrieben (s. o.).
-  if (writeLocked) return false
+  if (writeLocked || storeIsForeign()) return false
   try {
     localStorage.setItem(STORAGE_KEY, storedText(data))
     return true

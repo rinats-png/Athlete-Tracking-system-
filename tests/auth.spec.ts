@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { plansForRole, planBelongsToRole } from '../src/features/auth/account'
 import { COACH_TIERS, TERMIN_PASS_IM_VERKAUF, verkaufsPlaene } from '../src/data/pricing'
 import { openColdStart, stubAuth } from './helpers'
+import { leaveAnyway } from './syncServer'
 
 /**
  * Warten, bis die Punkte den Umriss erreicht haben und der Inhalt steht.
@@ -187,6 +188,7 @@ test.describe('Abmelden', () => {
     // geteilte Geräte. Ohne die genaue Übereinstimmung träfe die Suche beide,
     // und ausgerechnet dieser Fall prüft, dass der Bestand bleibt.
     await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
+    await leaveAnyway(page)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('KYDON')
 
     const konto = await page.evaluate(() => localStorage.getItem('kydon.account.v1'))

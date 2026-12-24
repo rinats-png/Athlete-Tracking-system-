@@ -550,7 +550,7 @@ test.describe('Zwei Tabs', () => {
           const open = indexedDB.open('kydon')
           open.onsuccess = () => {
             try {
-              const get = open.result.transaction('snapshots', 'readonly').objectStore('snapshots').get('current')
+              const get = open.result.transaction('snapshots', 'readonly').objectStore('snapshots').get(IDBKeyRange.bound('current:', 'current:~'))
               get.onsuccess = () => resolve(JSON.stringify(get.result ?? null))
               get.onerror = () => resolve('')
             } catch {

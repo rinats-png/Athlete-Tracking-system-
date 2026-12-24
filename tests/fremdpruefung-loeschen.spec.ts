@@ -1,7 +1,7 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
 import { grantConsent } from '../src/domain/health'
 import { stubSession } from './helpers'
-import { AT, FakeServer, TRAINER, USER, device, filledStore } from './syncServer'
+import { AT, FakeServer, TRAINER, USER, blankStore, device, filledStore, settled } from './syncServer'
 
 /**
  * Fremdprüfung zu T5 (`wipeAccount`, `lib/store/wipeDevice.ts`): Konto löschen,
@@ -38,6 +38,17 @@ async function open(browser: Browser, owner: string, sync = false) {
       if (session) sessionStorage.setItem('geraet', '1')
     }
   })
+  if (owner !== TRAINER) {
+    // Der Bestand des anderen wartet auf seinem Platz (`place.ts`); TRAINER hat hier seinen eigenen begonnen.
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await settled(page)
+    await expect.poll(() => page.evaluate((user) => localStorage.getItem(`kydon.parked.v1:${user}`), owner)).not.toBeNull()
+    await page.evaluate(([own, me]) => {
+      localStorage.setItem('kydon.data.v1', own)
+      localStorage.setItem('kydon.sync.user', me)
+      localStorage.setItem('kydon.mode', 'own')
+    }, [JSON.stringify(blankStore()), TRAINER])
+  }
   await profil(page)
   await page.evaluate(async ({ rows }) => {
     const db = await new Promise<IDBDatabase>((done) => { const r = indexedDB.open('kydon'); r.onsuccess = () => done(r.result) })
@@ -87,6 +98,7 @@ for (const [owner, name] of [[TRAINER, 'der eigene Bestand'], [USER, 'der Bestan
     await page.waitForTimeout(4_000)
     const text = await liegt(page)
     expect(text, 'das andere Konto behält seine Sicherung').toContain('QANDERE')
+    if (owner !== TRAINER) expect(text, 'und seinen Bestand').toContain('QBESTAND')
     expect(vonMir(text, owner === TRAINER ? undefined : ['QMEINE', 'QSCHLUESSEL'])).toEqual([])
   })
 }
