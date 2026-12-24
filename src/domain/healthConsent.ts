@@ -89,7 +89,7 @@ function after(at: string, past: (string | null | undefined)[]): string {
   const last = newest(past.filter((t): t is string => t != null))
   return last == null || ms(at) > ms(last) ? new Date(ms(at)).toISOString() : new Date(ms(last) + 1 + Math.floor(Math.random() * 500)).toISOString()
 }
-/** Die Kennung einer neuen Zusage: ihr Zeitpunkt und zufällige Stellen. Die erste ist null, damit niemand aufrundet. */
+/** Die Kennung einer neuen Zusage oder einer nachgestellten Fassung: ihr Zeitpunkt und zufällige Stellen. Die erste ist null, damit niemand aufrundet. */
 const grantId = (at: string): string => at.replace('Z', `0${String(1 + Math.floor(Math.random() * 99_999)).padStart(5, '0')}Z`)
 
 /**
@@ -454,7 +454,7 @@ export function answerConsent(health: StoredHealth, category: HealthCategory, ke
     })
     const row = rowFrom(category, { ...lists, grants: [...lists.grants.filter((g) => !open.includes(g.at)), ...settled, fresh] })
     // Erfasst unter einer widerrufenen Zusage: der Eintrag wechselt sie, und das ist eine Änderung, die andere Geräte erfahren.
-    const moved = (e: Entry): Entry => (asked.includes(e) && !open.includes(idOf(e.grant ?? '')) ? { ...e, grant: fresh.at, updatedAt: after(at, [e.updatedAt]) } : e)
+    const moved = (e: Entry): Entry => (asked.includes(e) && !open.includes(idOf(e.grant ?? '')) ? { ...e, grant: fresh.at, updatedAt: grantId(after(at, [e.updatedAt])) } : e)
     return withList(replaceRow(before, row), category, list.map(moved))
   }
   const withdrawal: Withdrawal = { at: after(at, past), grants: union(open, labelsIn(asked)) }
@@ -465,12 +465,14 @@ export function answerConsent(health: StoredHealth, category: HealthCategory, ke
 /**
  * Eine geänderte Fassung trägt immer eine spätere Zeit als die, die sie ersetzt, auch wenn die Uhr des Geräts steht oder
  * zurückgestellt wurde. Der Abgleich erkennt eine Fassung an ihrer Zeit: Bei gleicher hielte er die neue für die alte (H2).
+ * Die zufälligen Stellen halten zwei Geräte auseinander, die dieselbe Fassung ersetzen: Mit «eine Millisekunde später»
+ * trugen beide dieselbe Zeit, und eine der zwei Fassungen ging still verloren (GZ-1).
  */
 function later<T extends { updatedAt?: string }>(entry: T, before: T | undefined): T {
   if (!before || entry === before || !entry.updatedAt || !before.updatedAt || entry.updatedAt > before.updatedAt) return entry
   const { updatedAt: _a, ...now } = entry
   const { updatedAt: _b, ...then } = before
-  return hashOf(now) === hashOf(then) ? entry : { ...entry, updatedAt: new Date(Date.parse(before.updatedAt) + 1).toISOString() }
+  return hashOf(now) === hashOf(then) ? entry : { ...entry, updatedAt: grantId(after(before.updatedAt, [before.updatedAt])) }
 }
 
 /**
