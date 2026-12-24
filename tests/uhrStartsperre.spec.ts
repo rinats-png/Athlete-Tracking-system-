@@ -206,7 +206,7 @@ test.describe('Oberfläche', () => {
       expect(g.y + g.height, `${l} ${id}`).toBeLessThanOrEqual(s.y + 1)
       await page.getByTestId('clock-start').click()
       await expect(page.getByTestId('clock-run-stop')).toBeVisible()
-      expect((await page.locator('[data-testid=clock-run] > p[title]').boundingBox())!.height, `${l} ${id}`).toBeGreaterThan(15)
+      expect((await page.locator('[data-testid=clock-run] p[title]').boundingBox())!.height, `${l} ${id}`).toBeGreaterThan(15)
       await expect(page.getByTestId('clock-time')).toBeInViewport()
       await expect(page.getByTestId('clock-pause')).toBeInViewport()
     }
