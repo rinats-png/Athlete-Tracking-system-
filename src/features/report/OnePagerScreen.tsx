@@ -1,3 +1,4 @@
+import { SportHero } from '@/components/ui/SportHero'
 import { unvaluedAxis } from '@/domain/uncounted'
 import { useMemo } from 'react'
 import { judgedChange } from '@/domain/performanceAssessment'
@@ -96,6 +97,9 @@ export function OnePagerScreen() {
 
   return (
     <>
+      <div className="no-print mb-3">
+        <SportHero testId="onepager-hero" disciplineId={data.profile.disciplineId} categoryId={data.profile.sportCategoryId} chip={t('onePager.title')} title={name} titleAs="p" sub={pick(discipline?.name, locale)} />
+      </div>
       <div className="no-print mb-3 flex flex-wrap items-center gap-2">
         <BackLink />
         <Button variant="primary" size="sm" onClick={() => window.print()}>
