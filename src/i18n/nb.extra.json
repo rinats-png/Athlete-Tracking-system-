@@ -734,7 +734,8 @@
       "missing": "Databehandleravtalen er ikke godtatt ennå. Den som håndterer utøvere i KYDON trenger den (art. 28 GDPR).",
       "outdated": "Databehandleravtalen har en ny versjon.",
       "open": "Les og godta avtalen"
-    }
+    },
+    "tools": "Verktøy"
   },
   "coach": {
     "title": "Utøvere du trener",

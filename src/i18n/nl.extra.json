@@ -734,7 +734,8 @@
       "missing": "De verwerkersovereenkomst is nog niet aanvaard. Wie atleten in KYDON beheert, heeft haar nodig (art. 28 AVG).",
       "outdated": "De verwerkersovereenkomst heeft een nieuwe versie.",
       "open": "Overeenkomst lezen en aanvaarden"
-    }
+    },
+    "tools": "Hulpmiddelen"
   },
   "coach": {
     "title": "Atleten die je traint",

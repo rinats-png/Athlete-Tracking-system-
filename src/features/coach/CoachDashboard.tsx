@@ -69,8 +69,9 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
   }
 
   return (
-    <>
-      <div className="mb-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div className="flex flex-col gap-3">
+      {/* Am Telefon steht die Liste vor den Kennzahlen: die Personen sollen ohne Wischen sichtbar sein. */}
+      <div className="order-1 grid grid-cols-2 gap-3 sm:order-none lg:grid-cols-4">
         <Stat label={t('coachDash.athletes')} value={summary.athletes} />
         <Stat label={t('coachDash.thisMonth')} value={summary.assessmentsThisMonth} />
         <Stat
@@ -135,10 +136,10 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
         </div>
       </Panel>
 
-      <p className="mt-4 max-w-[70ch] text-[12px] leading-relaxed text-ink-muted">
+      <p className="order-2 mt-1 max-w-[70ch] text-[12px] leading-relaxed text-ink-muted sm:order-none">
         {t('coachDash.method')}
       </p>
-    </>
+    </div>
   )
 }
 

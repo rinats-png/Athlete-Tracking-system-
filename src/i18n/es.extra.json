@@ -734,7 +734,8 @@
       "missing": "El contrato de encargo de tratamiento aún no se ha aceptado. Quien gestione atletas en KYDON lo necesita (art. 28 RGPD).",
       "outdated": "El contrato de encargo de tratamiento tiene una nueva versión.",
       "open": "Leer y aceptar el contrato"
-    }
+    },
+    "tools": "Herramientas"
   },
   "coach": {
     "title": "Atletas que entrenas",

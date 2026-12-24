@@ -734,7 +734,8 @@
       "missing": "The data processing agreement has not been accepted yet. Anyone managing athletes in KYDON needs it (Art. 28 GDPR).",
       "outdated": "The data processing agreement has a new version.",
       "open": "Read and accept the agreement"
-    }
+    },
+    "tools": "Tools"
   },
   "coach": {
     "title": "Athletes you coach",

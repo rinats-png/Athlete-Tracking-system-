@@ -734,7 +734,8 @@
       "missing": "Le contrat de sous-traitance n'a pas encore été accepté. Toute personne gérant des athlètes dans KYDON en a besoin (art. 28 RGPD).",
       "outdated": "Le contrat de sous-traitance a une nouvelle version.",
       "open": "Lire et accepter le contrat"
-    }
+    },
+    "tools": "Outils"
   },
   "coach": {
     "title": "Athlètes que tu entraînes",

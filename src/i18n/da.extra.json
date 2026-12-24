@@ -734,7 +734,8 @@
       "missing": "Databehandleraftalen er endnu ikke accepteret. Den, der administrerer atleter i KYDON, har brug for den (art. 28 GDPR).",
       "outdated": "Databehandleraftalen har en ny version.",
       "open": "Læs og accepter aftalen"
-    }
+    },
+    "tools": "Værktøjer"
   },
   "coach": {
     "title": "Atleter, du træner",

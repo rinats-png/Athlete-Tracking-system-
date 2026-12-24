@@ -734,7 +734,8 @@
       "missing": "Personuppgiftsbiträdesavtalet är inte godkänt ännu. Den som hanterar idrottare i KYDON behöver det (art. 28 GDPR).",
       "outdated": "Personuppgiftsbiträdesavtalet har en ny version.",
       "open": "Läs och godkänn avtalet"
-    }
+    },
+    "tools": "Verktyg"
   },
   "coach": {
     "title": "Atleter du tränar",

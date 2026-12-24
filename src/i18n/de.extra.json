@@ -734,7 +734,8 @@
       "missing": "Der Vertrag zur Auftragsverarbeitung ist noch nicht angenommen. Wer Athleten in KYDON führt, braucht ihn (Art. 28 DSGVO).",
       "outdated": "Der Vertrag zur Auftragsverarbeitung hat eine neue Fassung.",
       "open": "Vertrag lesen und annehmen"
-    }
+    },
+    "tools": "Werkzeuge"
   },
   "coach": {
     "title": "Betreute Athleten",
