@@ -59,6 +59,13 @@ auf ein neues Gerät zurück. Von Hand hilft nur «Zweitschrift löschen» (entf
 
 ## Prüfungen
 
-Grün: `npm run lint`, `checkLocale` (7 Sprachen), Regel- und Geheimnisprüfung, `tests/sofortkorrektur.spec.ts` (6).
-Die volle Telefon-Suite und der Vergleich mit `main` stehen noch aus. `npm audit` meldet Funde in unveränderten
-Abhängigkeiten, dadurch ist `npm run security` rot.
+Keine Selbstabnahme.
+
+- Telefonprofil gegen den Produktionsbau: **1625 grün, 0 rot, 7 übersprungen**, darunter
+  `tests/sofortkorrektur.spec.ts` (6). Bauschalter wie in `.env.example`, als Server eine Platzhalter-Adresse.
+  Ohne Schalter sind 70 Fälle rot, auf `main` dieselben.
+- `npm run lint`, `checkLocale` (7 Sprachen), Regel- und Geheimnisprüfung: ohne Befund.
+- `npm run security` ist **rot**: `npm audit` meldet Funde in Abhängigkeiten, die dieser Zweig nicht ändert.
+- Nicht geprüft: Tablet, Quer- und Desktopprofil, Safari, Firefox, Handy-Tastaturen, echter Supabase-Stapel.
+  Die neuen Texte hat niemand muttersprachlich gelesen. Nicht jedes umgestellte Feld hat einen eigenen
+  Komma-Prüffall.
