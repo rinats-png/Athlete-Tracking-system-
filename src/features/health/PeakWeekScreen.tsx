@@ -1,8 +1,10 @@
+import { reminderSettingsOf } from '@/features/shared/profileContext'
+import { monthCalendar } from '@/domain/calendar'
 import { SportHero } from '@/components/ui/SportHero'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, Plus, Trash2 } from 'lucide-react'
+import { ArrowLeft, Plus, Trash2, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
@@ -49,6 +51,10 @@ function PeakWeeks() {
   const [openId, setOpenId] = useState<string | null>(peakWeeks[0]?.id ?? null)
   const [creating, setCreating] = useState(false)
   const sorted = [...peakWeeks].sort((a, b) => b.eventDate.localeCompare(a.eventDate))
+  const [picked, setPicked] = useState(localDay())
+  const [monthShift, setMonthShift] = useState(0)
+  const monthStart = new Date(new Date().getFullYear(), new Date().getMonth() + monthShift, 1)
+  const month = monthCalendar(monthStart.getFullYear(), monthStart.getMonth() + 1, [], [], reminderSettingsOf(data.profile))
   const open = sorted.find((w) => w.id === openId) ?? null
   // Schutzregel (KYDON, nicht wissenschaftlich geprüft): Neues nur ab 18; Vorhandenes bleibt lesbar und löschbar.
   const adult = ageAllows(data.profile.birthDate)
@@ -85,6 +91,35 @@ function PeakWeeks() {
       {adult && sorted.length === 0 && (
         <SportHero className="mb-4" testId="peak-hero" disciplineId={data.profile.disciplineId} categoryId={data.profile.sportCategoryId} chip={t('peak.eyebrow')} title={t('peak.heroTitle')} sub={t('peak.heroSub')} />
       )}
+      {adult && (
+        <section className="panel mb-4 p-3" data-testid="peak-month">
+          <div className="flex items-center justify-between">
+            <Button variant="ghost" size="icon" aria-label={t('calendar.prevMonth')} onClick={() => setMonthShift(monthShift - 1)}><ChevronLeft size={18} aria-hidden /></Button>
+            <h2 className="text-[15px] font-bold">{new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(monthStart)}</h2>
+            <Button variant="ghost" size="icon" aria-label={t('calendar.nextMonth')} onClick={() => setMonthShift(monthShift + 1)}><ChevronRight size={18} aria-hidden /></Button>
+          </div>
+          {month.weeks.map((week) => (
+            <div key={week[0].date} className="grid grid-cols-7">
+              {week.map((d) =>
+                d.inMonth ? (
+                  <button
+                    key={d.date}
+                    type="button"
+                    disabled={d.date < localDay()}
+                    aria-label={formatDate(`${d.date}T12:00:00Z`, locale)}
+                    onClick={() => { setPicked(d.date); setOpenId(null); setCreating(true) }}
+                    className={`min-h-11 rounded-full text-[13px] disabled:opacity-55 ${sorted.some((w) => w.eventDate === d.date) ? 'bg-accent text-accent-ink font-bold' : d.date === localDay() ? 'bg-accent-quiet font-bold' : ''}`}
+                  >
+                    {Number(d.date.slice(8))}
+                  </button>
+                ) : (
+                  <span key={d.date} />
+                ),
+              )}
+            </div>
+          ))}
+        </section>
+      )}
 
       <Panel className="mb-4">
         <PanelHeader
@@ -100,7 +135,7 @@ function PeakWeeks() {
           }
         />
         <div className="px-4 py-3">
-          {adult && creating && <NewWeek onCreate={create} onCancel={() => setCreating(false)} />}
+          {adult && creating && <NewWeek key={picked} date={picked} onCreate={create} onCancel={() => setCreating(false)} />}
           {sorted.length === 0 && !creating && <p className="text-[13px] text-ink-secondary">{t('peak.empty')}</p>}
           <ul className="divide-y divide-line">
             {sorted.map((w) => {
@@ -138,10 +173,10 @@ function PeakWeeks() {
   )
 }
 
-function NewWeek({ onCreate, onCancel }: { onCreate: (name: string, eventDate: string) => void; onCancel: () => void }) {
+function NewWeek({ date, onCreate, onCancel }: { date: string; onCreate: (name: string, eventDate: string) => void; onCancel: () => void }) {
   const { t } = useTranslation()
   const [name, setName] = useState('')
-  const [eventDate, setEventDate] = useState(localDay())
+  const [eventDate, setEventDate] = useState(date)
   return (
     <div className="mb-3 border border-dashed border-line-strong p-3" data-testid="peak-form">
       <div className="grid gap-3 sm:grid-cols-2">
