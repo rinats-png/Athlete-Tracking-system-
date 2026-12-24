@@ -384,7 +384,8 @@
     "noData": "Voor deze atleet bestaan nog geen metingen.",
     "disclaimer": "KYDON is geen medische diagnostiek. Dit rapport stelt geen diagnose, geeft geen therapeutisch advies en beoordeelt geen klinische toestand. Referentiewaarden zijn een vergelijkingsbasis, geen fysiologische grens; waar geen gepubliceerde referentie bestaat, zegt de rij dat.",
     "generated": "Aangemaakt op {{date}} met KYDON",
-    "valueOfBest": "% van je beste"
+    "valueOfBest": "% van je beste",
+    "noChangeConditions": "Eerste meting onder deze omstandigheden; eerdere zijn anders gedaan."
   },
   "meaning": {
     "title": "Wat betekent dit?",
@@ -1257,7 +1258,9 @@
       "unknown": "Of er iets is veranderd, is nog niet te zeggen.",
       "conditions": "Anders gemeten dan eerder, daarom geen oordeel.",
       "notComparable": "Deze meting wordt met geen andere vergeleken.",
-      "bestBetter": "Je beste waarde tot nu toe – en meetbaar beter dan je vergelijkingswaarde."
+      "bestBetter": "Je beste waarde tot nu toe – en meetbaar beter dan je vergelijkingswaarde.",
+      "conditions_equipment": "Ander of ontbrekend toestel dan eerder, daarom geen oordeel.",
+      "conditions_attempts": "Ander aantal pogingen dan eerder, daarom geen oordeel."
     }
   },
   "reminders": {
@@ -3264,14 +3267,15 @@
       "title": "Je testwaarden",
       "diff": "{{amount}} sinds de vorige meting",
       "first": "Eerste meting",
-      "notComparable": "Niet vergelijkbaar met eerdere metingen"
+      "notComparable": "Niet vergelijkbaar met eerdere metingen",
+      "firstConditions": "Eerste onder deze omstandigheden"
     },
     "trend": {
       "better": "De verandering ({{against}}) is groter dan de meetspreiding: beter.",
       "worse": "De verandering ({{against}}) is groter dan de meetspreiding: slechter.",
       "within_noise": "De verandering ({{against}}) valt binnen de meetspreiding.",
-      "unknown_error": "De meetspreiding is nog onbekend, dus nog geen oordeel.",
-      "first": "Vanaf de tweede gelijke meting zie je hier je ontwikkeling."
+      "first": "Vanaf de tweede gelijke meting zie je hier je ontwikkeling.",
+      "firstConditions": "Eerdere metingen zijn onder andere omstandigheden gedaan. Vanaf de volgende gelijke meting zie je hier je ontwikkeling."
     }
   },
   "week": {
@@ -7326,7 +7330,9 @@
     "regressionTitle": "Grootste achteruitgang",
     "regressionNeutral": "Een achteruitgang wordt hier net zo benoemd als een verbetering. Ze kan veel oorzaken hebben — dagvorm, ziekte, een trainingsblok met een ander accent.",
     "regressionCompared_one": "Vergeleken: de laatste meting van {{count}} test.",
-    "regressionCompared_other": "Vergeleken: telkens de laatste meting van {{count}} tests."
+    "regressionCompared_other": "Vergeleken: telkens de laatste meting van {{count}} tests.",
+    "firstConditions": "Eerste meting onder deze omstandigheden",
+    "notComparable": "Niet vergelijkbaar"
   },
   "analysisHome": {
     "eyebrow": "Analyse",
@@ -8152,7 +8158,9 @@
       },
       "start": "Nog geen meting. De eerste test laat zien waar je staat, een tweede gelijke test laat je ontwikkeling zien.",
       "measure": "Een test meten",
-      "repeat": "{{test}} op dezelfde manier herhalen"
+      "repeat": "{{test}} op dezelfde manier herhalen",
+      "conditions": "{{value}}. Eerdere metingen zijn anders gedaan; met de volgende gelijke meting wordt een ontwikkeling zichtbaar.",
+      "notComparable": "{{value}}. Deze meting wordt met geen andere vergeleken."
     },
     "goal": {
       "basis": "Hoe ver je van je eerste meting bent richting het doel dat je hebt gesteld. Bij meerdere doelen op een as telt het verste.",
@@ -8213,33 +8221,6 @@
     "title": "Databasis",
     "core": "{{measured}} van {{total}} kerntests gemeten in de laatste {{months}} maanden.",
     "rules": "De grenzen (twee verschillende dagen, de recentste meting hoogstens 120 dagen oud, per test aanpasbaar) zijn KYDON-regels zonder wetenschappelijke bron."
-  },
-  "shelf": {
-    "sportMeasured": "{{n}} van {{of}} tests gemeten",
-    "seeTests": "Tests bekijken",
-    "entry": "Om te beginnen",
-    "withWhat": "Waarmee kun je testen?",
-    "abilities": "Per vaardigheid",
-    "measuredCount_one": "{{count}} al gemeten",
-    "measuredCount_other": "{{count}} al gemeten",
-    "filter": "Filters",
-    "clear": "Filters wissen",
-    "apply": "Tests tonen",
-    "remove": "Filter ‘{{name}}’ verwijderen",
-    "matches": "Passende tests",
-    "none": "Geen test past bij alle gekozen filters.",
-    "showAll": "Hele catalogus tonen ({{count}} tests)",
-    "quick": {
-      "sport": "Voor mijn sport",
-      "due": "Toe aan herhaling",
-      "done": "Al gedaan",
-      "short": "Binnen 10 minuten",
-      "noGear": "Zonder materiaal",
-      "weights": "Gewichten en stang",
-      "erg": "Ergometer of loopband",
-      "track": "Parcours of baan",
-      "partner": "Met partner"
-    }
   },
   "staerken": {
     "grundlage": {

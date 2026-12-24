@@ -31,7 +31,8 @@ export interface CoachCopilot {
 export function coachCopilot(today: CoachToday): CoachCopilot {
   const summary: SummaryFact[] = [
     { key: 'status', params: { current: today.status.current, review: today.status.review, overdue: today.status.overdue, total: today.status.total } },
-    { key: 'priority', params: { count: today.priority.length } },
+    // Alle Markierten, nicht nur die höchstens drei gezeigten.
+    { key: 'priority', params: { count: today.status.total - today.status.current } },
   ]
   if (today.testDay) summary.push({ key: 'testDay', params: { title: today.testDay.title, on: today.testDay.plannedOn, athletes: today.testDay.athletes } })
   const drafts = today.priority.map<DraftSpec>((p) => ({

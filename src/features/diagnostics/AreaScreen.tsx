@@ -49,7 +49,7 @@ export function AreaScreen() {
           {t('diag.eyebrow')}
         </Link>
       </Button>
-      <ScreenHeader eyebrow={t('diag.eyebrow')} title={t(`diag.areaTitle.${key}`)} intro={t('diag.areaIntro')} />
+      <ScreenHeader eyebrow={t('diag.eyebrow')} title={t(`diag.areaTitle.${key}`)} intro={`${t(`diag.areaHints.${key}`)} ${t('diag.areaIntro')}`} />
 
       {main && (
         <section className="mb-7">

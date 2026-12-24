@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { NEUTRAL_IMAGE, pictureProps } from '@/data/exerciseImages'
 import { useTranslation } from 'react-i18next'
 import { Umbruch } from '@/components/ui/Umbruch'
@@ -18,6 +19,7 @@ export function ScreenHeader({
   eyebrow,
   title,
   intro,
+  introLink,
   action,
   art,
   image,
@@ -26,6 +28,8 @@ export function ScreenHeader({
   eyebrow: string
   title: string
   intro?: string
+  /** Weg weiter, unter der Einleitung im selben Blatt. */
+  introLink?: { to: string; label: string }
   action?: React.ReactNode
   /** Ein Bild links vom Text — die Sportart als Motiv. */
   art?: React.ReactNode
@@ -66,6 +70,7 @@ export function ScreenHeader({
         <Sheet open={open} onClose={() => setOpen(false)} title={title} testId="info-sheet">
           <SheetText>
             <p>{intro}</p>
+            {introLink && <Link to={introLink.to} onClick={() => setOpen(false)} className="mt-2 inline-flex min-h-11 items-center font-semibold text-accent-text" data-testid="header-info-link">{introLink.label}</Link>}
           </SheetText>
         </Sheet>
       )}

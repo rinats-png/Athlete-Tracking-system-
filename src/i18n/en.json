@@ -877,7 +877,13 @@
     "testCount_other": "{{count}} tests",
     "openSport": "Open sport",
     "search": "Search test, sport or goal",
-    "measured": "{{n}} of {{of}} measured"
+    "measured": "{{n}} of {{of}} measured",
+    "areaHints": {
+      "strength": "Relevant strength tests.",
+      "endurance": "Relevant endurance tests.",
+      "power": "Relevant power and jump tests.",
+      "speed": "Relevant sprint and speed tests."
+    }
   },
   "sport": {
     "eyebrow": "Sport",
@@ -1855,7 +1861,8 @@
       "no_scatter": "No verdict yet: always the same value so far",
       "open": "No verdict possible yet",
       "line": "Trend of {{count}} measurements",
-      "all": "All results"
+      "all": "All results",
+      "baselineConditions": "Baseline under these conditions"
     },
     "dataTitle": "Your measurements so far",
     "coverageIn": "Core tests · {{sport}}"
@@ -2401,5 +2408,32 @@
     "stale": "{{n}} too old",
     "noScatter": "{{n}} with unknown variation",
     "noGroup": "{{n}} without a matching comparison group"
+  },
+  "shelf": {
+    "sportMeasured": "{{n}} of {{of}} tests measured",
+    "seeTests": "View tests",
+    "entry": "Good places to start",
+    "withWhat": "What can you test with?",
+    "abilities": "By ability",
+    "measuredCount_one": "{{count}} already measured",
+    "measuredCount_other": "{{count}} already measured",
+    "filter": "Filters",
+    "clear": "Reset filters",
+    "apply": "Show tests",
+    "remove": "Remove filter “{{name}}”",
+    "matches": "Matching tests",
+    "none": "No test matches all selected filters.",
+    "showAll": "Show the full catalogue ({{count}} tests)",
+    "quick": {
+      "sport": "For my sport",
+      "due": "Due for a repeat",
+      "done": "Already done",
+      "short": "Under 10 minutes",
+      "noGear": "No equipment",
+      "weights": "Weights and bars",
+      "erg": "Ergometer or treadmill",
+      "track": "Course or track",
+      "partner": "With a partner"
+    }
   }
 }

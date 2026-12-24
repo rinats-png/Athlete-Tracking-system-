@@ -877,7 +877,13 @@
     "testCount_other": "{{count}} tests",
     "openSport": "Åbn sport",
     "search": "Søg test, sport eller mål",
-    "measured": "{{n}} af {{of}} målt"
+    "measured": "{{n}} af {{of}} målt",
+    "areaHints": {
+      "strength": "Relevante styrketests.",
+      "endurance": "Relevante udholdenhedstests.",
+      "power": "Relevante power- og springtests.",
+      "speed": "Relevante sprint- og hurtighedstests."
+    }
   },
   "sport": {
     "eyebrow": "Sport",
@@ -1855,7 +1861,8 @@
       "no_scatter": "Ingen vurdering endnu: altid samme værdi indtil nu",
       "open": "Ingen vurdering mulig endnu",
       "line": "Forløb over {{count}} målinger",
-      "all": "Alle værdier"
+      "all": "Alle værdier",
+      "baselineConditions": "Udgangsværdi under disse forhold"
     },
     "dataTitle": "Dine målinger indtil nu",
     "coverageIn": "Kernetests · {{sport}}"
@@ -2401,5 +2408,32 @@
     "stale": "{{n}} for gamle",
     "noScatter": "{{n}} med ukendt udsving",
     "noGroup": "{{n}} uden passende sammenligningsgruppe"
+  },
+  "shelf": {
+    "sportMeasured": "{{n}} af {{of}} test målt",
+    "seeTests": "Se test",
+    "entry": "Et godt sted at starte",
+    "withWhat": "Hvad kan du teste med?",
+    "abilities": "Efter evne",
+    "measuredCount_one": "{{count}} allerede målt",
+    "measuredCount_other": "{{count}} allerede målt",
+    "filter": "Filtre",
+    "clear": "Nulstil filtre",
+    "apply": "Vis test",
+    "remove": "Fjern filteret »{{name}}«",
+    "matches": "Passende test",
+    "none": "Ingen test passer til alle de valgte filtre.",
+    "showAll": "Vis hele kataloget ({{count}} test)",
+    "quick": {
+      "sport": "Til min sportsgren",
+      "due": "Klar til gentagelse",
+      "done": "Allerede lavet",
+      "short": "Under 10 minutter",
+      "noGear": "Uden udstyr",
+      "weights": "Vægte og stang",
+      "erg": "Ergometer eller løbebånd",
+      "track": "Rute eller bane",
+      "partner": "Med makker"
+    }
   }
 }

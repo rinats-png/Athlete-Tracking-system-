@@ -170,7 +170,7 @@ const router = createBrowserRouter([
         errorElement: <RouteError />,
         children: [
           { index: true, element: <HomeRoute /> },
-          { path: 'diagnostik', element: screen(() => import('@/features/diagnostics/DiagnosticsHub'), 'DiagnosticsHub') },
+          { path: 'diagnostik', element: screen(() => import('@/features/diagnostics/DiagnosticsHub'), 'DiagnosticsHub', () => Promise.resolve()) },
           { path: 'diagnostik/bereich/:area', element: screen(() => import('@/features/diagnostics/AreaScreen'), 'AreaScreen') },
           { path: 'diagnostik/termine', element: screen(() => import('@/features/assessments/AssessmentListScreen'), 'AssessmentListScreen') },
           { path: 'sport/:id', element: screen(() => import('@/features/diagnostics/SportScreen'), 'SportScreen') },

@@ -129,6 +129,11 @@ export function TrendChart({
 
   // Daten unter der Achse nur, wo sie nebeneinander passen; erstes und letztes immer.
   const last = sorted.length - 1
+  // Schmal (etwa bei doppelter Schrift): Kurzform, und reicht auch die nicht, stehen die zwei Daten versetzt.
+  const room = W - PAD_L - PAD_R
+  const short = last > 0 && room < 2 * DATE_W
+  const staggered = last > 0 && room < DATE_W + 16
+  const dateText = (at: string) => (short ? new Date(at).toLocaleDateString(locale, { month: '2-digit', year: '2-digit' }) : formatDate(at, locale))
   const dated = new Set([0, last])
   let right = x(0) + DATE_W
   for (let i = 1; i < last; i++) {
@@ -143,7 +148,7 @@ export function TrendChart({
         viewBox={`0 0 ${W} ${H}`}
         width={W}
         height={H}
-        className="block"
+        className="block overflow-visible"
         role="img"
         aria-label={label}
       >
@@ -212,7 +217,7 @@ export function TrendChart({
             {dated.has(i) && (
               <text
                 x={x(i)}
-                y={H - 8}
+                y={staggered && i === last ? H + 3 : H - 8}
                 // Am Rand bündig, sonst mittig: das letzte Datum lief sonst
                 // über die Kante hinaus und wurde abgeschnitten.
                 textAnchor={i === 0 ? 'start' : i === sorted.length - 1 ? 'end' : 'middle'}
@@ -220,7 +225,7 @@ export function TrendChart({
                 fontSize={9}
                 fill="var(--ink-muted)"
               >
-                {formatDate(p.performedAt, locale)}
+                {dateText(p.performedAt)}
               </text>
             )}
           </g>

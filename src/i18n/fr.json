@@ -877,7 +877,13 @@
     "testCount_other": "{{count}} tests",
     "openSport": "Ouvrir le sport",
     "search": "Chercher un test, un sport ou un objectif",
-    "measured": "{{n}} sur {{of}} mesurés"
+    "measured": "{{n}} sur {{of}} mesurés",
+    "areaHints": {
+      "strength": "Tests de force pertinents.",
+      "endurance": "Tests d'endurance pertinents.",
+      "power": "Tests de puissance et de saut pertinents.",
+      "speed": "Tests de sprint et de vitesse pertinents."
+    }
   },
   "sport": {
     "eyebrow": "Sport",
@@ -1855,7 +1861,8 @@
       "no_scatter": "Pas encore d’avis : toujours la même valeur jusqu’ici",
       "open": "Pas encore d’avis possible",
       "line": "Courbe de {{count}} mesures",
-      "all": "Toutes les valeurs"
+      "all": "Toutes les valeurs",
+      "baselineConditions": "Valeur de départ dans ces conditions"
     },
     "dataTitle": "Tes mesures à ce jour",
     "coverageIn": "Tests clés · {{sport}}"
@@ -2401,5 +2408,32 @@
     "stale": "{{n}} trop anciens",
     "noScatter": "{{n}} à variation inconnue",
     "noGroup": "{{n}} sans groupe de comparaison adapté"
+  },
+  "shelf": {
+    "sportMeasured": "{{n}} tests mesurés sur {{of}}",
+    "seeTests": "Voir les tests",
+    "entry": "Pour commencer",
+    "withWhat": "Avec quoi peux-tu te tester ?",
+    "abilities": "Par capacité",
+    "measuredCount_one": "{{count}} déjà mesuré",
+    "measuredCount_other": "{{count}} déjà mesurés",
+    "filter": "Filtres",
+    "clear": "Réinitialiser les filtres",
+    "apply": "Afficher les tests",
+    "remove": "Retirer le filtre « {{name}} »",
+    "matches": "Tests correspondants",
+    "none": "Aucun test ne correspond à tous les filtres choisis.",
+    "showAll": "Afficher tout le catalogue ({{count}} tests)",
+    "quick": {
+      "sport": "Pour mon sport",
+      "due": "À refaire",
+      "done": "Déjà fait",
+      "short": "Moins de 10 minutes",
+      "noGear": "Sans matériel",
+      "weights": "Haltères et barre",
+      "erg": "Ergomètre ou tapis",
+      "track": "Parcours ou piste",
+      "partner": "Avec partenaire"
+    }
   }
 }

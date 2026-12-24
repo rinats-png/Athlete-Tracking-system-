@@ -384,7 +384,8 @@
     "noData": "Aún no existen mediciones de este atleta.",
     "disclaimer": "KYDON no es diagnóstico médico. Este informe no hace ningún diagnóstico, no da ninguna recomendación terapéutica y no valora ningún estado clínico. Los valores de referencia son una base de comparación, no un límite fisiológico; donde no existe referencia publicada, la fila lo indica.",
     "generated": "Creado el {{date}} con KYDON",
-    "valueOfBest": "% de la mejor marca"
+    "valueOfBest": "% de la mejor marca",
+    "noChangeConditions": "Primera medición en estas condiciones; las anteriores se hicieron de otra forma."
   },
   "meaning": {
     "title": "¿Qué significa esto?",
@@ -1257,7 +1258,9 @@
       "unknown": "Todavía no se puede decir si algo ha cambiado.",
       "conditions": "Medido de otra forma que antes, por eso no hay valoración.",
       "notComparable": "Esta medición no se compara con ninguna otra.",
-      "bestBetter": "Tu mejor valor hasta ahora y, de forma medible, mejor que tu valor de comparación."
+      "bestBetter": "Tu mejor valor hasta ahora y, de forma medible, mejor que tu valor de comparación.",
+      "conditions_equipment": "Aparato distinto o sin indicar respecto a antes, por eso no hay valoración.",
+      "conditions_attempts": "Número de intentos distinto al anterior, por eso no hay valoración."
     }
   },
   "reminders": {
@@ -3264,14 +3267,15 @@
       "title": "Tus valores de test",
       "diff": "{{amount}} desde la última medición",
       "first": "Primera medición",
-      "notComparable": "No comparable con mediciones anteriores"
+      "notComparable": "No comparable con mediciones anteriores",
+      "firstConditions": "Primera en estas condiciones"
     },
     "trend": {
       "better": "El cambio ({{against}}) supera la variación de medición: mejor.",
       "worse": "El cambio ({{against}}) supera la variación de medición: peor.",
       "within_noise": "El cambio ({{against}}) está dentro de la variación de medición.",
-      "unknown_error": "La variación de medición aún se desconoce, así que todavía no hay valoración.",
-      "first": "A partir de la segunda medición idéntica verás aquí tu evolución."
+      "first": "A partir de la segunda medición idéntica verás aquí tu evolución.",
+      "firstConditions": "Las mediciones anteriores se hicieron en otras condiciones. A partir de la próxima medición igual verás aquí tu evolución."
     }
   },
   "week": {
@@ -7326,7 +7330,9 @@
     "regressionTitle": "Mayor descenso",
     "regressionNeutral": "Un descenso se nombra aquí igual que una mejora. Puede tener muchas causas — forma del día, enfermedad, un bloque de entrenamiento con otro enfoque.",
     "regressionCompared_one": "Comparado: la última medición de {{count}} test.",
-    "regressionCompared_other": "Comparado: la última medición de cada uno de {{count}} tests."
+    "regressionCompared_other": "Comparado: la última medición de cada uno de {{count}} tests.",
+    "firstConditions": "Primera medición en estas condiciones",
+    "notComparable": "No comparable"
   },
   "analysisHome": {
     "eyebrow": "Análisis",
@@ -8152,7 +8158,9 @@
       },
       "start": "Aún no hay mediciones. La primera prueba muestra tu punto de partida; una segunda igual muestra tu evolución.",
       "measure": "Medir una prueba",
-      "repeat": "Repetir {{test}} de la misma forma"
+      "repeat": "Repetir {{test}} de la misma forma",
+      "conditions": "{{value}}. Las mediciones anteriores se hicieron de otra forma; la próxima medición igual mostrará una evolución.",
+      "notComparable": "{{value}}. Esta medición no se compara con ninguna otra."
     },
     "goal": {
       "basis": "Cuánto has avanzado desde tu primera medición hacia el objetivo que fijaste. Con varios objetivos en un eje, cuenta el más lejano.",
@@ -8213,33 +8221,6 @@
     "title": "Base de datos",
     "core": "{{measured}} de {{total}} pruebas principales medidas en los últimos {{months}} meses.",
     "rules": "Los límites (dos días distintos, la medición más reciente de 120 días como máximo, ajustable por prueba) son reglas de KYDON sin fuente científica."
-  },
-  "shelf": {
-    "sportMeasured": "{{n}} de {{of}} tests medidos",
-    "seeTests": "Ver los tests",
-    "entry": "Para empezar",
-    "withWhat": "¿Con qué puedes medirte?",
-    "abilities": "Por capacidad",
-    "measuredCount_one": "{{count}} ya medido",
-    "measuredCount_other": "{{count}} ya medidos",
-    "filter": "Filtros",
-    "clear": "Restablecer filtros",
-    "apply": "Ver tests",
-    "remove": "Quitar el filtro «{{name}}»",
-    "matches": "Tests que coinciden",
-    "none": "Ningún test cumple todos los filtros elegidos.",
-    "showAll": "Ver el catálogo completo ({{count}} tests)",
-    "quick": {
-      "sport": "Para mi deporte",
-      "due": "Toca repetir",
-      "done": "Ya hechos",
-      "short": "Menos de 10 minutos",
-      "noGear": "Sin material",
-      "weights": "Pesas y barra",
-      "erg": "Ergómetro o cinta",
-      "track": "Recorrido o pista",
-      "partner": "Con compañero"
-    }
   },
   "staerken": {
     "grundlage": {

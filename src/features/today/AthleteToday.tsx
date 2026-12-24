@@ -18,7 +18,7 @@ import { StartCard } from './StartCard'
 import { openGoal, startFocus, type StartFocus } from '@/domain/startFocus'
 import type { StoredResult } from '@/lib/store/localStore'
 import { CheckInPanel } from './CheckInPanel'
-import { athleteToday } from '@/domain/performanceView'
+import { athleteToday, recentChanges } from '@/domain/performanceView'
 import { basisGaps } from '@/features/shared/basisLine'
 import { axisLabel } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
@@ -28,7 +28,6 @@ import { formatResultValue } from '@/lib/resultView'
 import { dueTests } from '@/domain/reminders'
 import { ratingContextOf, reminderSettingsOf } from '@/features/shared/profileContext'
 import { pick } from '@/i18n/pick'
-import { loadExtra } from '@/i18n'
 import { weekMinutes, weekStrip } from '@/domain/weekStrip'
 import { TodayFocus, TodayWeek } from './TodayHero'
 import { localDay } from '@/domain/diary'
@@ -38,8 +37,8 @@ import { localDay } from '@/domain/diary'
 const ReviewChip = lazy(() => import('@/features/plan/ReviewMark').then((m) => ({ default: m.ReviewChip })))
 // Die vier Schnellstarts ebenso; der Platzhalter hält ihre Höhe, damit nichts springt.
 const QuickStarts = lazy(() => import('./QuickStarts'))
-// Der erste Besuch braucht Anleitungsangaben (Zeitbedarf samt Texten): nachgeladen.
-const FirstVisit = lazy(() => Promise.all([import('./FirstVisit'), loadExtra()]).then(([m]) => m))
+// Der erste Besuch braucht Anleitungsangaben (Zeitbedarf): nachgeladen; deren Texte folgen, sobald da.
+const FirstVisit = lazy(() => import('./FirstVisit'))
 const quickFallback = (className: string) => <div className={`${className} h-[106px]`} aria-hidden />
 
 /**
@@ -141,8 +140,11 @@ function TodayWithData({ today, focus, plan, block, locked, day }: {
   const goal = focus.kind === 'goal' ? null : openGoal({ results: data.results, goals: data.profile.testGoals, context: ratingContextOf(data.profile) })
   const singles = useMemo(() => {
     const newest = [...data.results].filter((r) => r.score != null && getTest(r.testSlug)).sort((a, b) => b.performedAt.localeCompare(a.performedAt))
-    return newest.filter((r, i) => newest.findIndex((x) => x.testSlug === r.testSlug) === i).slice(0, 3)
-  }, [data.results])
+    const latest = newest.filter((r, i) => newest.findIndex((x) => x.testSlug === r.testSlug) === i)
+    // Die drei neuesten; dazu jede belegte Veränderung an einem älteren Test.
+    const proven = new Set(recentChanges(data.results, Infinity, ratingContextOf(data.profile)).filter((c) => c.report.verdict === 'better' || c.report.verdict === 'worse').map((c) => c.result.id))
+    return latest.filter((r, i) => i < 3 || proven.has(r.id))
+  }, [data.results, data.profile])
   const shortDay = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', timeZone: 'UTC' })
   const strip = useMemo(() => weekStrip(day, block ? occurrences(block, day).map((o) => ({ date: o.date, done: o.done })) : null, workouts.map((w) => w.day)), [block, day, workouts])
   const minutes = useMemo(() => weekMinutes(day, workouts), [day, workouts])

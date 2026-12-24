@@ -1,3 +1,4 @@
+import { standingOf } from '@/domain/coreStatement'
 import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { getTest } from '@/data/testCatalog'
@@ -95,7 +96,9 @@ export function flagsFor(result: StoredResult, history: StoredResult[], person?:
   }
 
   if (earlier.length === 0) {
-    flags.push({ kind: 'insufficient_data', values: {} })
+    // Welcher Satz dazu passt, sagt dieselbe Quelle wie überall.
+    const standing = standingOf(history, result)
+    flags.push({ kind: 'insufficient_data', values: standing && standing !== 'first' ? { [standing]: 1 } : {} })
   }
 
   const rpe = result.values.rpe

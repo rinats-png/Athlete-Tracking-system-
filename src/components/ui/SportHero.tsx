@@ -34,7 +34,7 @@ export function SportHero({ disciplineId, categoryId, chip, title, titleAs: Titl
       <p className="hero-chip">{chip}</p>
       <div className="hero-copy">
         <div className="sm:max-w-[26rem]">
-          <Title className="text-[clamp(26px,7.4vw,32px)] leading-[1.08] font-bold tracking-[-0.035em] text-balance hyphens-auto [overflow-wrap:anywhere] lg:text-[40px]">{title}</Title>
+          <Title className="text-[clamp(26px,7.4vw,32px)] leading-[1.08] font-bold tracking-[-0.035em] text-balance hyphens-auto [hyphenate-limit-chars:12] [overflow-wrap:anywhere] lg:text-[40px]">{title}</Title>
           {sub && <p className="mt-1.5 text-[15px] leading-snug text-ink-secondary">{sub}</p>}
           {children}
         </div>

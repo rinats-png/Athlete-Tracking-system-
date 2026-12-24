@@ -384,7 +384,8 @@
     "noData": "Der findes ingen målinger for denne atlet endnu.",
     "disclaimer": "KYDON er ikke medicinsk diagnostik. Denne rapport stiller ingen diagnose, giver ingen behandlingsanbefaling og vurderer ingen klinisk tilstand. Referenceværdier er et sammenligningsgrundlag, ikke en fysiologisk grænse; hvor der ikke findes en publiceret reference, siger rækken det.",
     "generated": "Oprettet den {{date}} med KYDON",
-    "valueOfBest": "% af personlig rekord"
+    "valueOfBest": "% af personlig rekord",
+    "noChangeConditions": "Første måling under disse forhold; tidligere blev taget anderledes."
   },
   "meaning": {
     "title": "Hvad betyder dette?",
@@ -1257,7 +1258,9 @@
       "unknown": "Det kan endnu ikke siges, om noget har ændret sig.",
       "conditions": "Målt anderledes end før, derfor ingen vurdering.",
       "notComparable": "Denne måling sammenlignes ikke med andre.",
-      "bestBetter": "Din bedste værdi indtil nu – og målbart bedre end din sammenligningsværdi."
+      "bestBetter": "Din bedste værdi indtil nu – og målbart bedre end din sammenligningsværdi.",
+      "conditions_equipment": "Andet eller manglende udstyr end før, derfor ingen vurdering.",
+      "conditions_attempts": "Et andet antal forsøg end før, derfor ingen vurdering."
     }
   },
   "reminders": {
@@ -3264,14 +3267,15 @@
       "title": "Dine testværdier",
       "diff": "{{amount}} siden sidste måling",
       "first": "Første måling",
-      "notComparable": "Kan ikke sammenlignes med tidligere målinger"
+      "notComparable": "Kan ikke sammenlignes med tidligere målinger",
+      "firstConditions": "Første under disse forhold"
     },
     "trend": {
       "better": "Ændringen ({{against}}) er større end måleusikkerheden: bedre.",
       "worse": "Ændringen ({{against}}) er større end måleusikkerheden: dårligere.",
       "within_noise": "Ændringen ({{against}}) ligger inden for måleusikkerheden.",
-      "unknown_error": "Måleusikkerheden er endnu ukendt, derfor ingen vurdering endnu.",
-      "first": "Fra den anden ens måling ser du din udvikling her."
+      "first": "Fra den anden ens måling ser du din udvikling her.",
+      "firstConditions": "Tidligere målinger blev taget under andre forhold. Fra næste ens måling ser du din udvikling her."
     }
   },
   "week": {
@@ -7326,7 +7330,9 @@
     "regressionTitle": "Største tilbagegang",
     "regressionNeutral": "En tilbagegang nævnes her på samme måde som en fremgang. Den kan have mange årsager — dagsform, sygdom, en træningsblok med et andet fokus.",
     "regressionCompared_one": "Sammenlignet: den seneste måling fra {{count}} test.",
-    "regressionCompared_other": "Sammenlignet: den seneste måling fra hver af {{count}} tests."
+    "regressionCompared_other": "Sammenlignet: den seneste måling fra hver af {{count}} tests.",
+    "firstConditions": "Første måling under disse forhold",
+    "notComparable": "Ikke sammenlignelig"
   },
   "analysisHome": {
     "eyebrow": "Analyse",
@@ -8152,7 +8158,9 @@
       },
       "start": "Ingen måling endnu. Den første test viser, hvor du står, en anden ens test viser din udvikling.",
       "measure": "Mål en test",
-      "repeat": "Gentag {{test}} på samme måde"
+      "repeat": "Gentag {{test}} på samme måde",
+      "conditions": "{{value}}. Tidligere målinger blev taget anderledes; med næste ens måling viser der sig en udvikling.",
+      "notComparable": "{{value}}. Denne måling sammenlignes ikke med nogen anden."
     },
     "goal": {
       "basis": "Hvor langt du er nået fra din første måling mod det mål, du har sat. Ved flere mål på en akse tæller det fjerneste.",
@@ -8213,33 +8221,6 @@
     "title": "Datagrundlag",
     "core": "{{measured}} af {{total}} kernetest målt i de seneste {{months}} måneder.",
     "rules": "Grænserne (to forskellige dage, den nyeste måling højst 120 dage gammel, kan justeres pr. test) er KYDON-regler uden videnskabelig kilde."
-  },
-  "shelf": {
-    "sportMeasured": "{{n}} af {{of}} test målt",
-    "seeTests": "Se test",
-    "entry": "Et godt sted at starte",
-    "withWhat": "Hvad kan du teste med?",
-    "abilities": "Efter evne",
-    "measuredCount_one": "{{count}} allerede målt",
-    "measuredCount_other": "{{count}} allerede målt",
-    "filter": "Filtre",
-    "clear": "Nulstil filtre",
-    "apply": "Vis test",
-    "remove": "Fjern filteret »{{name}}«",
-    "matches": "Passende test",
-    "none": "Ingen test passer til alle de valgte filtre.",
-    "showAll": "Vis hele kataloget ({{count}} test)",
-    "quick": {
-      "sport": "Til min sportsgren",
-      "due": "Klar til gentagelse",
-      "done": "Allerede lavet",
-      "short": "Under 10 minutter",
-      "noGear": "Uden udstyr",
-      "weights": "Vægte og stang",
-      "erg": "Ergometer eller løbebånd",
-      "track": "Rute eller bane",
-      "partner": "Med makker"
-    }
   },
   "staerken": {
     "grundlage": {

@@ -33,10 +33,6 @@ export function OutlookPanel({ result }: { result: StoredResult }) {
       <section className="rounded-[var(--radius-card)] bg-[var(--k-tone-ok)] p-[18px] text-[var(--k-tone-ok-ink)]" data-testid="outlook-retest">
         <div className="flex flex-wrap items-center justify-between gap-x-3">
           <h2 className="text-[17px] font-bold">{t('result.retestTitle')}</h2>
-          <Link to={`/verlauf/erinnerungen?test=${result.testSlug}`} className="-my-2 inline-flex min-h-11 items-center gap-1 text-[14px] font-semibold text-accent-text">
-            {t('result.planRetest')}
-            <ArrowRight size={15} aria-hidden />
-          </Link>
         </div>
         {retest && (
           <p className="mt-1 text-[13px] leading-relaxed">
@@ -46,6 +42,12 @@ export function OutlookPanel({ result }: { result: StoredResult }) {
         )}
         <p className="mt-1 text-[13px] leading-relaxed" data-testid="development-retest">{t('development.retest')}</p>
         <p className="mt-1 text-[13px] leading-relaxed">{t('result.retestBody')}</p>
+        <Button asChild variant="primary" size="md" className="mt-3 h-auto min-h-12 w-full py-2 text-center whitespace-normal">
+          <Link to={`/verlauf/erinnerungen?test=${result.testSlug}`} data-testid="outlook-plan">
+            {t('result.planRetest')}
+            <ArrowRight size={15} aria-hidden />
+          </Link>
+        </Button>
       </section>
       {training && (
         <Panel className="p-[18px] text-[13px] leading-relaxed">
@@ -68,8 +70,8 @@ export function OutlookPanel({ result }: { result: StoredResult }) {
   )
 }
 
-/** Worauf sich eine Aussage zur Veränderung stützt: steht unter «Wie genau ist das Ergebnis?». */
-export function OutlookReliability({ result }: { result: StoredResult }) {
+/** Worauf sich eine Aussage zur Veränderung stützt, in einem Satz; null ohne Wert. */
+export function useReliabilityText(result: StoredResult): string | null {
   const { t } = useTranslation()
   const { data, coachMaxAge } = useAppData()
   const a = useMemo(
@@ -77,13 +79,18 @@ export function OutlookReliability({ result }: { result: StoredResult }) {
     [data.results, data.profile, result, coachMaxAge],
   )
   if (!a) return null
-
   const { basis, missing } = a.reliable
-  const reliability =
-    basis === 'own' ? t('outlook.reliability.own', { count: a.count - 1 })
+  return basis === 'own' ? t('outlook.reliability.own', { count: a.count - 1 })
     : basis === 'published' ? t('outlook.reliability.published')
     : missing > 0 ? t('outlook.reliability.missing', { count: missing })
     : t('outlook.reliability.none')
+}
+
+/** Dieselbe Aussage mit Überschrift: steht unter «Wie genau ist das Ergebnis?». */
+export function OutlookReliability({ result }: { result: StoredResult }) {
+  const { t } = useTranslation()
+  const reliability = useReliabilityText(result)
+  if (!reliability) return null
 
   return (
     <section className="px-4 pb-3 text-[13px] leading-relaxed" data-testid="outlook-reliability">

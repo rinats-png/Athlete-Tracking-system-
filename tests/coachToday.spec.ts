@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { openDemo } from './helpers'
 import { bucketOf, coachToday, weekOf } from '../src/domain/coachToday'
+import { coachCopilot } from '../src/domain/coachCopilot'
 import { emptyData } from '../src/lib/store/schema'
 import { COACH_NAV_ITEMS, NAV_ITEMS, navItemsFor, navKeyForPath } from '../src/features/dashboard/BottomNav'
 import type { StoredAthlete, StoredResult, StoredTestDay } from '../src/lib/store/localStore'
@@ -49,6 +50,11 @@ test.describe('Fachlogik', () => {
     expect(r.priority.every((p) => p.reason === 'no_assessment')).toBe(true)
     expect(r.matrix).toBeNull()
     expect(r.testDay).toBeNull()
+  })
+
+  test('die Zusammenfassung nennt alle Markierten, nicht nur die drei gezeigten', () => {
+    const r = coachToday(['a', 'b', 'c', 'd', 'e'].map((id) => athlete(id)), [], asOf)
+    expect(coachCopilot(r).summary.find((f) => f.key === 'priority')?.params.count).toBe(5)
   })
 
   test('archivierte Athleten zählen nicht mit', () => {

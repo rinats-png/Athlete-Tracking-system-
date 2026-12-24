@@ -384,7 +384,8 @@
     "noData": "No measurements exist for this athlete yet.",
     "disclaimer": "KYDON is not medical diagnostics. This report makes no diagnosis, gives no therapeutic recommendation and assesses no clinical condition. Reference values are a basis for comparison, not a physiological limit; where no published reference exists, the row says so.",
     "generated": "Created on {{date}} with KYDON",
-    "valueOfBest": "% of personal best"
+    "valueOfBest": "% of personal best",
+    "noChangeConditions": "First measurement under these conditions; earlier ones were taken differently."
   },
   "meaning": {
     "title": "What does this mean?",
@@ -1257,7 +1258,9 @@
       "unknown": "It is not yet possible to say whether anything has changed.",
       "conditions": "Measured differently than before, so no verdict.",
       "notComparable": "This measurement is not compared with any other.",
-      "bestBetter": "Your best value so far – and measurably better than your reference value."
+      "bestBetter": "Your best value so far – and measurably better than your reference value.",
+      "conditions_equipment": "Different or missing equipment than before, so no verdict.",
+      "conditions_attempts": "A different number of attempts than before, so no verdict."
     }
   },
   "reminders": {
@@ -3264,14 +3267,15 @@
       "title": "Your test values",
       "diff": "{{amount}} since last measurement",
       "first": "First measurement",
-      "notComparable": "Not comparable with earlier measurements"
+      "notComparable": "Not comparable with earlier measurements",
+      "firstConditions": "First under these conditions"
     },
     "trend": {
       "better": "The change ({{against}}) is larger than the measurement variation: better.",
       "worse": "The change ({{against}}) is larger than the measurement variation: worse.",
       "within_noise": "The change ({{against}}) is within the measurement variation.",
-      "unknown_error": "The measurement variation is still unknown, so there is no verdict yet.",
-      "first": "From the second identical measurement on, your development appears here."
+      "first": "From the second identical measurement on, your development appears here.",
+      "firstConditions": "Earlier measurements were taken under other conditions. From the next matching measurement on, you will see your development here."
     }
   },
   "week": {
@@ -7326,7 +7330,9 @@
     "regressionTitle": "Largest decline",
     "regressionNeutral": "A decline is named here just as an improvement is. It can have many causes — daily form, illness, a training block with a different focus.",
     "regressionCompared_one": "Compared: the latest measurement from {{count}} test.",
-    "regressionCompared_other": "Compared: the latest measurement from each of {{count}} tests."
+    "regressionCompared_other": "Compared: the latest measurement from each of {{count}} tests.",
+    "firstConditions": "First measurement under these conditions",
+    "notComparable": "Not comparable"
   },
   "analysisHome": {
     "eyebrow": "Analysis",
@@ -8152,7 +8158,9 @@
       },
       "start": "No measurement yet. Your first test shows where you stand, a second identical one shows your development.",
       "measure": "Measure a test",
-      "repeat": "Repeat {{test}} the same way"
+      "repeat": "Repeat {{test}} the same way",
+      "conditions": "{{value}}. Earlier measurements were taken differently; the next matching one shows a development.",
+      "notComparable": "{{value}}. This measurement is not compared with any other."
     },
     "goal": {
       "basis": "How far you have come from your first measurement towards the goal you set. With several goals on one axis, the furthest one counts.",
@@ -8213,33 +8221,6 @@
     "title": "Data basis",
     "core": "{{measured}} of {{total}} core tests measured in the last {{months}} months.",
     "rules": "The limits (two different days, the newer measurement at most 120 days old, adjustable per test) are KYDON rules without a scientific source."
-  },
-  "shelf": {
-    "sportMeasured": "{{n}} of {{of}} tests measured",
-    "seeTests": "View tests",
-    "entry": "Good places to start",
-    "withWhat": "What can you test with?",
-    "abilities": "By ability",
-    "measuredCount_one": "{{count}} already measured",
-    "measuredCount_other": "{{count}} already measured",
-    "filter": "Filters",
-    "clear": "Reset filters",
-    "apply": "Show tests",
-    "remove": "Remove filter “{{name}}”",
-    "matches": "Matching tests",
-    "none": "No test matches all selected filters.",
-    "showAll": "Show the full catalogue ({{count}} tests)",
-    "quick": {
-      "sport": "For my sport",
-      "due": "Due for a repeat",
-      "done": "Already done",
-      "short": "Under 10 minutes",
-      "noGear": "No equipment",
-      "weights": "Weights and bars",
-      "erg": "Ergometer or treadmill",
-      "track": "Course or track",
-      "partner": "With a partner"
-    }
   },
   "staerken": {
     "grundlage": {

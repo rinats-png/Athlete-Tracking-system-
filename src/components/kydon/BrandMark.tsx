@@ -53,7 +53,7 @@ export function BrandMark({ size = 30, className, label = true, eng = false }: {
   const hoehe = Math.round(size * 0.87)
   return (
     <span className={cn('inline-flex shrink-0 items-center gap-[7px]', className)} data-marke="17b">
-      <svg width={hoehe * SIGNET.verhaeltnis} height={hoehe} viewBox={SIGNET.viewBox} aria-hidden focusable="false" className="shrink-0">
+      <svg width={hoehe * SIGNET.verhaeltnis} height={hoehe} viewBox={SIGNET.viewBox} aria-hidden focusable="false" className="shrink-0 overflow-visible">
         <Zeichnung marke={SIGNET} />
       </svg>
       {label && (

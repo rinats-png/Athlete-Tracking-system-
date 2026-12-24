@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { loadExtra } from '@/i18n'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { SportHero } from '@/components/ui/SportHero'
@@ -17,7 +19,8 @@ import { pick } from '@/i18n/pick'
 /** Zeitbedarf aus der Anleitung des Tests, samt Aufwärmhinweis; ohne Angabe dort entfällt er. */
 function duration(slug: string, t: TFunction): string | null {
   const time = timeNeeded(slug)
-  if (!time) return null
+  // Die Texte liegen im Zusatzteil: bis er da ist, entfällt die Zeile.
+  if (!time || !t('prep.time.noWarmup', { defaultValue: '' })) return null
   return [timeSummary(time, t), time.noWarmup ? t('prep.time.noWarmup') : ''].filter(Boolean).join(' · ') || null
 }
 
@@ -30,6 +33,7 @@ export default function FirstVisit() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data } = useAppData()
+  useEffect(() => void loadExtra(), [])
   const profile = data.profile
   const discipline = disciplineById(profile.disciplineId)
   const starts = buildDiagnosticProfile({ disciplineId: profile.disciplineId, sex: profile.sex, birthDate: profile.birthDate, results: data.results })

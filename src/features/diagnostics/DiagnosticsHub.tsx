@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { CalendarDays, ArrowUpRight, Dumbbell, Gauge, HeartPulse, ListChecks, MapPin, PackageOpen, Plus, Search, SlidersHorizontal, Users, Zap, Bike } from 'lucide-react'
@@ -23,6 +23,7 @@ import { UNIVERSAL_TEST_SLUGS } from '@/domain/diagnosticProfile'
 import { GEAR_FILTERS, matchesQuick } from '@/domain/testFilter'
 import { formatDate } from '@/lib/format'
 import { pick } from '@/i18n/pick'
+import { loadExtra } from '@/i18n'
 
 const AREA_ICONS: Record<Area, typeof Dumbbell> = {
   strength: Dumbbell,
@@ -61,6 +62,8 @@ export function DiagnosticsHub() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data } = useAppData()
+  // Die Seite steht ohne den Zusatzteil des Wörterbuchs; er bringt nur die Zeitangaben nach.
+  useEffect(() => void loadExtra(), [])
   const main = disciplineById(data.profile.disciplineId)
   const sports = disciplineIdsOf(data.profile)
     .map((id) => disciplineById(id))
@@ -115,7 +118,13 @@ export function DiagnosticsHub() {
 
   return (
     <>
-      <ScreenHeader eyebrow={t('diag.eyebrow')} title={t('diag.title')} className="[&_h1]:text-[clamp(24px,7vw,40px)]" />
+      <ScreenHeader
+        eyebrow={t('diag.eyebrow')}
+        title={t('diag.title')}
+        intro={t('diag.intro', { count: TEST_CATALOG.length })}
+        introLink={{ to: '/tests', label: t('tests.catalog') }}
+        className="[&_h1]:text-[clamp(24px,7vw,40px)]"
+      />
 
       {/* Ein Feld: Tippen sucht, das Symbol rechts führt zu den Filtern. */}
       <div className="mb-4 flex min-h-[52px] items-center rounded-pill border border-line bg-surface shadow-[var(--elev-1)]">
@@ -153,6 +162,8 @@ export function DiagnosticsHub() {
                   <Link to={`/diagnostik/bereich/${area}`} data-testid={`diag-area-${area}`} className="block rounded-[var(--radius-card)]">
                     <PhotoCard image={image} className="!flex !min-h-[8.25rem] flex-col justify-end !p-3">
                       <span className="text-[min(1em,6.5vw)] leading-tight font-bold [overflow-wrap:anywhere]">{name}</span>
+                      {/* Der Hinweis je Fähigkeit wird vorgelesen, ohne den Namen der Kachel zu verlängern. */}
+                      <span id={`area-hint-${area}`} hidden>{t(`diag.areaHints.${area}`)}</span>
                       <ArrowUpRight size={20} aria-hidden className="absolute top-3 right-3" />
                     </PhotoCard>
                   </Link>

@@ -10,6 +10,7 @@ import { ratingContextOf } from '@/features/shared/profileContext'
 import { TestHead } from '@/features/shared/TestHead'
 import { comparableResults, MIN_POINTS_FOR_VERDICT } from '@/domain/change'
 import { recentChanges, type RecentChange } from '@/domain/performanceView'
+import { standingOf } from '@/domain/coreStatement'
 import type { StoredResult } from '@/lib/store/localStore'
 import { formatDate } from '@/lib/format'
 import { formatChange } from '@/lib/resultView'
@@ -68,8 +69,10 @@ function TestRow({ result, change }: { result: StoredResult; change: RecentChang
   const Icon = v === 'better' ? ArrowUp : v === 'worse' ? ArrowDown : null
   const tone = v === 'better' ? 'text-accent-text' : v === 'worse' ? 'text-critical' : 'text-ink'
   const values = comparableResults(data.results, slug, undefined, result).slice(-LINE_POINTS).map((r) => r.score as number)
+  // Ohne Urteil: dieselbe Stellung wie auf der Ergebnisseite; «nicht vergleichbar» steht schon beim Datum.
+  const standing = report ? null : standingOf(data.results, result)
   const reason = !report
-    ? t('athleteToday.development.baseline')
+    ? standing === 'first' ? t('athleteToday.development.baseline') : standing === 'firstConditions' ? t('athleteToday.development.baselineConditions') : null
     : v === 'better' || v === 'worse' || v === 'within_noise'
       ? t(`athleteToday.development.${v}`)
       : report.reason === 'too_few'
@@ -88,7 +91,7 @@ function TestRow({ result, change }: { result: StoredResult; change: RecentChang
               </span>
               {' '}
               <span className="text-ink-secondary" data-testid={`change-base-${slug}`}>{comparedToText(t, report)}</span>
-              {' · '}
+              {reason && ' · '}
             </>
           )}
           <span className={v === 'better' || v === 'worse' ? tone : 'text-ink-secondary'}>{reason}</span>

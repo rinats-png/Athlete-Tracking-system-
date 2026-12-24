@@ -12,9 +12,11 @@ export function durationLabel(slug: string, t: TFunction): string | null {
   const { lo, hi, unit } = time.total
   // Kommt noch etwas dazu, ist die Summe nur die Untergrenze.
   const open = time.own != null || time.extra.length > 0 || time.atLeast || time.noWarmup
-  if (lo == null) return open ? null : t('prep.time.upTo', { time: `${hi} ${unit}` })
-  if (open) return t('prep.time.atLeast', { time: `${lo} ${unit}` })
-  return t('prep.time.about', { time: `${lo === hi ? hi : `${lo}–${hi}`} ${unit}` })
+  // Die Texte liegen im Zusatzteil: fehlt er noch, steht nichts da statt eines Schlüssels.
+  const say = (key: string, time: string) => t(key, { time, defaultValue: '' }) || null
+  if (lo == null) return open ? null : say('prep.time.upTo', `${hi} ${unit}`)
+  if (open) return say('prep.time.atLeast', `${lo} ${unit}`)
+  return say('prep.time.about', `${lo === hi ? hi : `${lo}–${hi}`} ${unit}`)
 }
 
 /** Ausrüstung eines Tests in Worten: «oder» mit Schrägstrich, «und» mit Komma. */
