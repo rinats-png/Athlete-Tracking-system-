@@ -147,6 +147,8 @@ const bild = motivFuer({ bewegung: 'cooper_12min', ansicht: 'held' }) // oder sp
 
 - `art: 'freisteller'` ganz zeigen (`contain`, wie `CoverImage`); `platzhalter` ist Schmuck.
 - Schrift auf Bildkarten immer auf dunklem Verlauf, auch ohne Motiv lesbar.
+- `PhotoHero` / `PhotoTile` (Designsystem): `image={bild.art === 'platzhalter' ? null : bild.src}` – die Karte trägt dann
+  selbst. Bedarf an das Designsystem: `srcSet`, `sizes` und `alt` durchreichen (heute `CoverImage` ohne beides).
 - Motive unter `public/motive/` sind aus dem Vorab-Zwischenspeicher ausgenommen und werden beim ersten Ansehen
   für offline gespeichert.
 
