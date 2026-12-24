@@ -7,6 +7,16 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 24. Dezember 2026
 
+## Stand 24.12. — Serverschutz vor alten Apps (`cloud/serverschutz-alte-apps`)
+
+Migrationsentwurf, nicht eingespielt, nicht abgenommen. Ausführlich in [sprint/SERVERSCHUTZ.md](sprint/SERVERSCHUTZ.md).
+
+| Offen | Wer |
+|---|---|
+| Unabhängige Prüfung; offene Messungen (SRV-1 mit echten Apps, Gesundheitsschicht, Team, Gleichzeitigkeit) | Prüfung |
+| Stufe B erst nach Auslieferung einer App mit Kopf `kydon-schema/<n>` einspielen | Betreiber, Entwicklung |
+| Messung 4: nach der Aktualisierung ersetzte das Gewicht des alten Geräts den neueren Wert ohne Frage (Ursache vermutet, nicht geprüft) | Prüfung |
+
 ## Stand 24.12., 07:00
 
 Ausführlich in [sprint/berichte/2026-12-24_0700.md](sprint/berichte/2026-12-24_0700.md).
