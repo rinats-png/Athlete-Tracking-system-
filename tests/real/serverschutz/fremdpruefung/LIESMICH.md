@@ -14,6 +14,7 @@ Voraussetzung: Stapel aus `../stapel.sh`, `stapel.env` geladen, warten bis Postg
   `stapel.sh` und die vier Migrationen dafür vom Zweig `cloud/serverschutz-alte-apps` nehmen, die übrigen vier aus
   `cloud/p0-a5-koerperwerte`.
 - Stand `4414968d`: `node --experimental-strip-types --test dritte-nachpruefung.mjs`, gleiche Lesart und Voraussetzungen.
+- Stand `e5a03944`: `node --test sechste-pruefung.mjs`, rot (S…) heisst Befund. Auf `main` mit `20261224125000` ebenfalls `SSZ_STAND=main`.
 - Stand `b6c4185a`: `node --test fuenfte-pruefung.mjs`, rot (F…) heisst Befund. Mit SRV-1 `SSZ_SRV1=1`, auf dem Schema von `main` mit
   `20261224130000` allein `SSZ_STAND=main`. Braucht `stapel.sh` aus diesem Stand (`SSZ_PREFIX`).
 - Stand `3653db6f`: `node --experimental-strip-types --test vierte-pruefung.mjs`, gleiche Lesart. Der Lasttest läuft nur mit `SSZ_LAST=1` und

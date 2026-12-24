@@ -1,6 +1,48 @@
 # Fremdprüfung: Serverschutz vor alten Apps
 
-**Neuester Stand: fünfte Prüfung von `b6c4185a`, gleich hier. Die früheren Prüfungen stehen unverändert darunter.**
+**Neuester Stand: sechste Prüfung von `e5a03944`, gleich hier. Die früheren Prüfungen stehen unverändert darunter.**
+
+## Sechste Prüfung vom 24.12.2026, Stand `e5a03944`
+
+Nur geprüft, nichts behoben. Lokaler Stapel ohne Netz nach aussen, ohne und mit SRV-1, dazu `…125000` allein und `…125000` mit `…130000` auf dem Schema von `main`.
+Fälle: `fremdpruefung/sechste-pruefung.mjs` (S = Befund, L = gehalten). Abläufe der ausgelieferten App sind mit ihren Aufrufen nachgestellt und am Quelltext
+gelesen, die App selbst lief **nicht**.
+
+**Urteil: F1 bis F6 und F8 sind behoben, wie gemeldet, auch F2. Zwingend vor dem Einspielen bleibt eine Kleinigkeit mit grosser Wirkung (S1).** Das ist keine Abnahme.
+
+### Zwingend vor dem Einspielen von `20261224125000`
+
+- **S1 · hoch · neu: Die Namensregel bricht den Abgleich der ausgelieferten App.** Das Namensfeld in der Trainerverwaltung (`CoachSettings.tsx`) speichert jeden
+  Tastendruck und erlaubt ein leeres Feld. Leert ein Trainer im Team den Namen, bekommt er 403 `owner_only`. `sync.ts` hört beim ersten Fehler eines Dokuments ganz auf:
+  Solange der Name leer ist, gleicht dieses Gerät weitere Dokumente und **alle** Trainingszeilen nicht mehr ab, auch die anderer Personen.
+  Kleinster Weg: die Bedingung zum Namen weglassen. Sie schützt ohnehin nicht, siehe S2.
+
+### Trainer ändert Inhalte und vermerkt alle Trainingszeilen: Funktion oder Lücke?
+
+- **Einzelnes Ändern und Löschen ist gewollt.** Der gemeinsame Bestand ist dafür da, die ausgelieferte App arbeitet so.
+- **Dass es endgültig ist, ist eine Lücke gegen Entscheidung 6 (S3 · mittel bis hoch).** Mit `…150000` ist der Inhalt im selben Augenblick weg (0 von 3 Zeilen), vorher blieb er
+  90 Tage. Setzt der Trainer ein altes `deleted_at`, entfernt schon das nächste Räumen die Zeilen ganz; das geht auch auf `main`. Der Inhaber erfährt davon nichts.
+- **S2 · mittel.** Dasselbe beim Dokument: `{"name":"x","y":1}` geht durch (200). Die Sperre gegen Ausleeren hält nur ein Versehen auf, keine Absicht.
+- **Vorschlag:** `deleted_at` setzt der Server. Löscht oder überschreibt ein Trainer, bleibt der alte Inhalt befristet und nur für den Inhaber wiederherstellbar, getrennt vom
+  Vermerk (Entscheidung 4). Ob und wie lange, **entscheidet der Betreiber**. Bis dahin nicht schreiben, endgültig löschen könne nur der Inhaber.
+  Für das Einspielen von `…125000` ist das kein Hindernis; vor `…150000` sollte es entschieden sein.
+
+### Gehalten
+
+- `…125000` allein auf `main`: läuft, zweimal, Rückbau sauber. Anlegen, Vergleichen und Setzen, Einfügen, Ersetzen und Vermerken gehen für Inhaber und Trainer weiter (L1).
+- Kein Umhängen über Ersetzen, Dokumentform oder Personenkennung; Löschen durch den Trainer trifft nichts (L2).
+- Löschstatus: in acht Tabellen, mit alter und neuer App, dieselbe Antwort wie bei jedem Konto (L3).
+- Geleerte Gesundheitsvermerke stören die ausgelieferte App im Alltag nicht: Laut Quelltext setzt sie selbst nie einen, weil die Bedingung dafür nie zutrifft.
+
+| Lauf | `main` + …125000 + …130000 | ohne SRV-1 | mit SRV-1 |
+|---|---|---|---|
+| fünfte Prüfung, unverändert | 7 von 7 | 17 von 17 | 18 von 18 |
+| `entscheidungen.mjs` | 8 von 8 | 19 von 19 | 20 von 20 |
+| `pruefung.mjs`, `konto-funktion.mjs` | – | 25 und 6, alle grün | nicht gelaufen |
+| sechste Prüfung, rot | S1, S2, S3 | S1, S2, S3 | S1, S2, S3 |
+
+Rückbau und Wiedereinspielen: gleicher Fingerabdruck. L2 war zuerst rot, weil der Fall die erste Vergabe der Personenkennung für eine Änderung hielt; berichtigt und ohne SRV-1
+wiederholt, mit SRV-1 nicht. Die zweite bis vierte Prüfung liefen auf diesem Stand nicht erneut.
 
 ## Fünfte Prüfung vom 24.12.2026, Stand `b6c4185a`
 

@@ -1,6 +1,6 @@
 // Betreiberentscheidungen vom 24.12.2026, 13:00, am Stapel: Löschen und Widerruf, Löschvermerke, Löschen im Team, Kontolöschung, Korrekturweg.
 //   set -a; . <ordner>/stapel.env; node --test tests/real/serverschutz/entscheidungen.mjs
-// SSZ_STAND=main: Stapel nur mit den Migrationen der ausgelieferten App (bis 20261005110000) und 20261224130000; dann laufen nur die Fälle G….
+// SSZ_STAND=main: Stapel nur mit den Migrationen der ausgelieferten App (bis 20261005110000), 20261224125000 und …130000; dann laufen nur die Fälle G… und R1 bis R3.
 import { execFileSync, spawn } from 'node:child_process'
 import { createHmac, randomUUID } from 'node:crypto'
 import { test } from 'node:test'
@@ -150,7 +150,9 @@ test('G9: Trainer im Team: weder Person noch Trainingszeile lässt sich umhänge
   const wo = `?owner_id=eq.${chef.id}&athlete_id=eq.p`; const nein = async (k, tab, body, hint) => { const r = await rest(k, 'PATCH', `${tab}${wo}`, { body }); assert.deepEqual([r.status, r.data?.hint], [403, hint], JSON.stringify(body)) }
   for (const k of [t, chef]) for (const [tab, body] of [['athlete_documents', { athlete_id: 'q' }], ['athlete_series', { athlete_id: 'q' }], ['athlete_series', { entry_id: 'z' }], ['athlete_series', { kind: 'diary' }]]) await nein(k, tab, body, 'person_stays')
   for (const tab of ['athlete_documents', 'athlete_series']) await nein(t, tab, { owner_id: t.id }, 'person_stays')
-  for (const document of [{}, { id: 'p' }, { ...voller, name: ' ' }, { id: 'p', name: 'Probe', createdAt: voller.createdAt }]) await nein(t, 'athlete_documents', { document }, 'owner_only')
+  for (const document of [{}, { id: 'p' }, { name: 'x', y: 1 }, { id: 'p', name: 'Probe', createdAt: voller.createdAt }]) await nein(t, 'athlete_documents', { document }, 'owner_only')
+  // Berichtigt nach der sechsten Prüfung (S1): Ein leerer Name ist erlaubt, vorher stand er hier unter den Abweisungen.
+  assert.equal(okay(await rest(t, 'PATCH', `athlete_documents${wo}`, { body: { document: { ...voller, name: ' ' } } })).length, 1)
   assert.equal(okay(await rest(t, 'POST', 'athlete_documents?on_conflict=owner_id,athlete_id', { app: 'neu', prefer: UPSERT, body: { owner_id: chef.id, athlete_id: 'p', schema_version: 58, document: { ...voller, assessments: [] }, device_id: 't' } }))[0].document.assessments.length, 0)
   okay(await reihe(chef, 'p', 'w', { n: 2 })); assert.equal(sql(`select count(*) from public.athlete_documents where owner_id='${t.id}'`), '0')
 })
@@ -291,4 +293,89 @@ test('P3: zwei Konten nehmen denselben Code zugleich an, während das alte Gerä
     assert.equal(sql(`select count(*) from public.athlete_documents where owner_id in ('${a.id}','${b.id}','${c.id}') and deleted_at is null`), '1')
     assert.equal(sql(`select count(*) from public.athlete_series where owner_id='${a.id}' and deleted_at is null`), '0')
   }
+})
+
+// --- R: Was ein Trainer löscht, holt nur der Inhaber zurück (Entscheidung 6), auch auf dem Stand der ausgelieferten App ----------
+const imTeam = async (document = { id: 'p', name: 'Probe', createdAt: vor(5), sport: 'run', assessments: [{ id: 'a', kg: 1, note: 'x' }, { id: 'b', kg: 2 }] }) => {
+  const chef = await konto(); const t = await konto(); teilen(chef, t); okay(await rest(chef, 'POST', 'athlete_documents', { body: { owner_id: chef.id, athlete_id: 'p', schema_version: 42, document, device_id: 'd' } }))
+  return { chef, t, wo: `?owner_id=eq.${chef.id}&athlete_id=eq.p` }
+}
+const inhalte = (k) => sql(`select entry_id||'|'||(deleted_at is null)||'|'||for_owner||'|'||payload from public.athlete_series where owner_id='${k.id}' order by 1`).split('\n').filter(Boolean)
+const holen = async (k, name = 'restore_trainer_deleted', mehr = {}) => okay(await rpc(k, name, { p_athlete_id: 'p', ...mehr }))
+const teile = (k) => Number(sql(`select count(*) from public.athlete_kept where owner_id='${k.id}'`))
+const dokument = (k) => JSON.parse(sql(`select document from public.athlete_documents where owner_id='${k.id}' and athlete_id='p'`))
+
+test('R1: Trainer löscht Trainingszeilen, auch rück- und vordatiert: Zeitpunkt vom Server, Inhalt bleibt für den Inhaber; nur er holt zurück oder löscht endgültig', async () => {
+  const { chef, t, wo } = await imTeam(); for (const id of ['a', 'b', 'c', 'd']) okay(await reihe(chef, 'p', id, { id, n: 1 }))
+  const weg = async (k, id, wann) => okay(await rest(k, 'PATCH', `athlete_series${wo}&entry_id=eq.${id}`, { body: { deleted_at: wann } }))[0].deleted_at
+  for (const [id, wann] of [['a', vor(400)], ['b', vor(-400)]]) { const erst = await weg(t, id, wann); assert.ok(Math.abs(Date.now() - Date.parse(erst)) < 60000, erst); await pause(20); assert.equal(await weg(t, id, vor(300)), erst) }
+  okay(await rest(t, 'PATCH', `athlete_series${wo}&entry_id=eq.c`, { body: { deleted_at: vor(0), payload: {}, for_owner: false } }))  // Löschen mit Leeren in einem
+  assert.ok(Math.abs(Date.now() - Date.parse(await weg(chef, 'd', vor(400)))) < 60000)
+  assert.deepEqual(inhalte(chef).slice(0, 3), ['a', 'b', 'c'].map((i) => `${i}|false|true|{"n": 1, "id": "${i}"}`)); assert.equal(inhalte(chef)[3].split('|')[2], 'false')
+  sql('select public.purge_expired()'); assert.equal(inhalte(chef).length, 4)
+  for (const name of ['restore_trainer_deleted', 'finalize_trainer_deleted']) { const r = await holen(t, name); assert.equal((r.rows ?? 0) + (r.parts ?? 0), 0) }
+  assert.equal(inhalte(chef).filter((z) => z.includes('|false|true|')).length, 3)
+  assert.deepEqual(await holen(chef, 'finalize_trainer_deleted', { p_rows: [{ kind: 'workout', entry_id: 'c' }] }), { status: 'ok', rows: 1, parts: 0 }); assert.ok(inhalte(chef).includes('c|false|false|{}'))
+  assert.deepEqual(await holen(chef, undefined, { p_rows: [{ kind: 'workout', entry_id: 'a' }] }), { status: 'ok', rows: 1, parts: 0 })
+  assert.deepEqual(await holen(chef), { status: 'ok', rows: 1, parts: 0 })
+  assert.deepEqual(inhalte(chef).slice(0, 3), ['a|true|false|{"n": 1, "id": "a"}', 'b|true|false|{"n": 1, "id": "b"}', 'c|false|false|{}']); assert.equal(inhalte(chef)[3].split('|')[1], 'false')  // eigenes Löschen bleibt
+  assert.deepEqual([...new Set(sql(`select device_id from public.athlete_series where owner_id='${chef.id}' and deleted_at is null`).split('\n'))], [''])
+})
+
+test('R2: Trainer leert das Dokument mit einem Platzhalter oder leert eine Zeile: nur der Inhaber sieht das Verlorene und holt es zurück, Neueres bleibt; was er selbst löscht, fällt auch dort', async () => {
+  const { chef, t, wo } = await imTeam(); const alt = dokument(chef); okay(await reihe(chef, 'p', 'w', { id: 'w', n: 1, sets: [1, 2] }))
+  const setze = async (k, document) => okay(await rest(k, 'PATCH', `athlete_documents${wo}`, { body: { document } }))
+  await setze(t, { id: 'p', name: '', createdAt: alt.createdAt, y: 1, assessments: [{ id: 'a' }] }); okay(await rest(t, 'PATCH', `athlete_series${wo}`, { body: { payload: { id: 'w', n: 2 } } }))
+  assert.equal(teile(chef), 2); assert.equal(okay(await rest(t, 'GET', 'athlete_kept')).length, 0); assert.equal(okay(await rest(chef, 'GET', 'athlete_kept')).length, 2)
+  await rest(t, 'DELETE', `athlete_kept?owner_id=eq.${chef.id}`); for (const m of ['POST', 'PATCH']) assert.ok((await rest(chef, m, m === 'POST' ? 'athlete_kept' : `athlete_kept?owner_id=eq.${chef.id}`, { body: { owner_id: chef.id, athlete_id: 'p', lost: {} } })).status >= 400); assert.equal(teile(chef), 2)
+  await setze(chef, { ...dokument(chef), name: 'Neuer', assessments: [{ id: 'a', kg: 9 }, { id: 'c', kg: 3 }] })
+  assert.deepEqual(await holen(chef), { status: 'ok', rows: 0, parts: 2 }); assert.equal(teile(chef), 0)
+  assert.deepEqual(dokument(chef), { ...alt, y: 1, name: 'Neuer', assessments: [{ id: 'a', kg: 9, note: 'x' }, { id: 'c', kg: 3 }, { id: 'b', kg: 2 }] }); assert.deepEqual(JSON.parse(inhalte(chef)[0].split('|')[3]), { id: 'w', n: 2, sets: [1, 2] })
+  // Der Inhaber löscht selbst: nichts wird aufgehoben, und schon Aufgehobenes dazu fällt.
+  await setze(t, { ...dokument(chef), assessments: [{ id: 'a' }, { id: 'c', kg: 3 }, { id: 'b', kg: 2 }] }); assert.equal(teile(chef), 1); await setze(chef, { ...dokument(chef), assessments: [{ id: 'c', kg: 3 }] }); assert.equal(teile(chef), 0)
+  okay(await rest(t, 'PATCH', `athlete_series${wo}`, { body: { payload: { id: 'w' } } })); assert.equal(teile(chef), 1); okay(await rest(chef, 'PATCH', `athlete_series${wo}`, { body: { deleted_at: vor(0) } })); assert.equal(teile(chef), 0)
+})
+
+test('R3: 90 Tage und nicht länger: nach 91 holt niemand mehr etwas zurück, der Räumlauf entfernt es; nach 89 geht es noch', async () => {
+  const { chef, t, wo } = await imTeam(); for (const id of ['a', 'b']) okay(await reihe(chef, 'p', id, { id, n: 1 }))
+  okay(await rest(t, 'PATCH', `athlete_series${wo}`, { body: { deleted_at: vor(0) } })); okay(await rest(t, 'PATCH', `athlete_documents${wo}`, { body: { document: { ...dokument(chef), sport: '' } } }))
+  sql(`update public.athlete_series set deleted_at = now() - (case entry_id when 'a' then 89 else 91 end) * interval '1 day' where owner_id='${chef.id}'; update public.athlete_kept set kept_at = now() - interval '91 days' where owner_id='${chef.id}'`)
+  assert.equal(okay(await rest(chef, 'GET', 'athlete_kept')).length, 0); assert.deepEqual(await holen(chef), { status: 'ok', rows: 1, parts: 0 })
+  sql('select public.purge_expired(); select public.purge_kept()'); assert.deepEqual(inhalte(chef), ['a|true|false|{"n": 1, "id": "a"}']); assert.equal(teile(chef), 0)
+})
+
+test('R4: Datenschutz: Person löschen, Konto löschen und Widerruf leeren sofort auch, was für den Inhaber aufgehoben ist', voll, async () => {
+  const vorbereiten = async () => {
+    const x = await imTeam({ id: 'p', name: 'Probe', createdAt: vor(5), sport: 'run', profile: { restingHr: 50 } })
+    for (const [id, art, inhalt] of [['w', 'workout', { id: 'w', n: 1 }], ['t', 'diary', { id: 't', sleepHours: 7, mood: 'gut', sessions: [] }], ['u', 'diary', { id: 'u', sleepHours: 8, mood: 'ok', sessions: [] }]]) okay(await reihe(x.chef, 'p', id, inhalt, { kind: art }))
+    okay(await rpc(x.t, 'push_series', { p_owner: x.chef.id, p_rows: ['w', 't'].map((id) => ({ athlete_id: 'p', kind: id === 'w' ? 'workout' : 'diary', entry_id: id, day: '2026-01-05', deleted: true, device_id: 't', schema_version: 60, expected: Number(sql(`select revision from public.athlete_series where owner_id='${x.chef.id}' and entry_id='${id}'`)) })) }, 'neu'))
+    okay(await rest(x.t, 'PATCH', `athlete_documents${x.wo}`, { app: 'neu', body: { document: { ...dokument(x.chef), sport: null, profile: {} } } }))
+    assert.deepEqual([inhalte(x.chef).filter((z) => z.includes('|false|true|')).length, teile(x.chef)], [2, 1]); return x
+  }
+  const a = await vorbereiten(); assert.equal((await personWeg(a.chef, a.chef, 'p')).status, 'ok'); assert.ok(inhalte(a.chef).every((z) => z.endsWith('|false|false|{}'))); assert.equal(teile(a.chef), 0); assert.equal((await holen(a.chef)).status, 'gone')
+  const b = await vorbereiten(); okay(await rpc(dienst, 'delete_account_data', { p_user_id: b.chef.id })); assert.equal(teile(b.chef) + inhalte(b.chef).length, 0)
+  const c = await vorbereiten(); sql(`insert into public.sensitive_consents (user_id, version, age_confirmed) values ('${c.chef.id}', '2026-10-13', true)`); assert.ok(okay(await rpc(c.chef, 'my_sensitive_state')).kept > 0)
+  sql(`update public.sensitive_consents set withdrawn_at = now() where user_id='${c.chef.id}'`)
+  const rest1 = sql(`select (select string_agg(payload::text, '') from public.athlete_series where owner_id='${c.chef.id}' and for_owner)||(select string_agg(lost::text, '') from public.athlete_kept where owner_id='${c.chef.id}')`)
+  assert.ok(!/sleepHours|restingHr/.test(rest1), rest1); assert.ok(/mood/.test(rest1) && /sport/.test(rest1), rest1); assert.equal(okay(await rpc(c.chef, 'my_sensitive_state')).kept, 0)
+  okay(await rest(c.t, 'PATCH', `athlete_series${c.wo}&entry_id=eq.u`, { app: 'neu', body: { deleted_at: vor(0), device_id: 'neu9' } })); assert.equal(okay(await rpc(c.chef, 'my_sensitive_state')).kept, 0)  // auch danach nicht
+  assert.equal((await holen(c.chef)).status, 'ok'); assert.equal(teile(c.chef), 0); assert.equal(dokument(c.chef).sport, 'run'); assert.ok(inhalte(c.chef).find((z) => z.startsWith('t|true|false|') && z.includes('mood')))
+})
+
+test('R5: Trainer löscht, Inhaber holt zurück und löscht endgültig, alles zugleich, 15 Durchgänge: keine Verklemmung, nichts bleibt halb', voll, async () => {
+  const { chef, t, wo } = await imTeam(); for (let n = 0; n < 15; n++) {
+    okay(await reihe(chef, 'p', 'w', { id: 'w', n, sets: [1] })); okay(await rest(chef, 'PATCH', `athlete_documents${wo}`, { app: 'neu', body: { document: { ...dokument(chef), sport: `s${n}` } } }))
+    const r = await Promise.all([rest(t, 'PATCH', `athlete_series${wo}`, { app: 'neu', body: { deleted_at: vor(0) } }), rest(t, 'PATCH', `athlete_documents${wo}`, { app: 'neu', body: { document: { ...dokument(chef), sport: '' } } }), rpc(chef, 'restore_trainer_deleted', { p_athlete_id: 'p' }), rpc(chef, n % 3 ? 'restore_trainer_deleted' : 'finalize_trainer_deleted', { p_athlete_id: 'p' })])
+    r.forEach(okay); sql('select public.purge_kept()')
+  }
+  assert.ok(inhalte(chef).every((z) => !z.includes('|true|true|')))
+})
+
+test('R6: Tagebuch mit Feldlisten: eine normale Änderung des Trainers hebt keine Buchführung auf, ein geleertes Feld kommt zurück, auch wenn eine alte App den ganzen Tag löscht', voll, async () => {
+  const { chef, t, wo } = await imTeam(); const tag = () => JSON.parse(inhalte(chef)[0].split('|')[3]); const setze = async (app, body) => okay(await rest(t, 'PATCH', `athlete_series${wo}`, { app, body: { device_id: 't', ...body } }))
+  okay(await reihe(chef, 'p', 'w', { id: 'w', mood: 'gut', note: 'lang', sessions: [{ id: 's', rpe: 5 }] }, { kind: 'diary' })); assert.ok(tag().felder)
+  await setze('alt', { payload: { id: 'w', mood: 'ok', note: 'lang', sessions: [{ id: 's', rpe: 6 }] } }); assert.equal(teile(chef), 0)
+  await setze('alt', { payload: { id: 'w', mood: 'ok', sessions: [] } }); assert.equal(sql(`select lost - 'updatedAt' from public.athlete_kept where owner_id='${chef.id}'`), '{"note": "lang", "sessions": [{"id": "s", "rpe": 6}]}')
+  assert.equal((await holen(chef)).parts, 1); assert.deepEqual([tag().mood, tag().note, tag().sessions[0].rpe], ['ok', 'lang', 6]); assert.ok(JSON.stringify(tag().felder).includes('lang'))
+  await setze('alt', { deleted_at: vor(400) }); await holen(chef); assert.deepEqual([tag().mood, tag().note, tag().sessions[0].rpe, inhalte(chef)[0].split('|')[1]], ['ok', 'lang', 6, 'true'])
 })

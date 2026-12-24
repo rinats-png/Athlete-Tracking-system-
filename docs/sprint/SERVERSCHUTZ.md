@@ -6,7 +6,7 @@ Zweig `cloud/serverschutz-alte-apps`, von `cloud/integration` (Schema 52) abgezw
 
 Die vierte Prüfung (`cloud/abnahme-serverschutz`, `01f0eb78`, Stand `3653db6f`) bestätigt D1 bis D6 und nennt E1 bis E7. E4 und E5
 sind behoben, für E6 gibt es einen Weg. Die fünfte Prüfung (`d32099a0`, Stand `b6c4185a`) hat mit **Nein** geurteilt; F1 bis F6 und F8 sind
-danach bearbeitet, siehe «Nach der fünften Prüfung». Diese Änderungen sind **noch nicht** unabhängig geprüft.
+danach bearbeitet und in der sechsten bestätigt. Neuester Stand: «Nach der sechsten Prüfung».
 
 Drei Regeln, die mehrere Befundklassen erledigen:
 
@@ -17,11 +17,63 @@ Drei Regeln, die mehrere Befundklassen erledigen:
 3. **Eine Person hält keine andere auf.** Abgewiesen wird nur das Einfügen eines Personendokuments: Ein Fehler gilt der alten App
    dort als Konflikt dieser einen Person.
 
+## Nach der sechsten Prüfung
+
+Die sechste Prüfung (`29da7a98`, Stand `e5a03944`) bestätigt F1 bis F6, F8 und F2 und nennt S1 bis S3. Behoben, **noch nicht** unabhängig geprüft:
+
+| Befund | Was jetzt gilt |
+|---|---|
+| S1 | Ein leeres Namensfeld ist erlaubt; der Abgleich der ausgelieferten App bricht daran nicht mehr ab |
+| S2 | Abgewiesen wird ein Dokument eines Trainers, dem Kennung oder Namensfeld ganz fehlt oder dem nur Kennung, Name und Anlagedatum bleiben. Jeder andere Platzhalter geht durch, aber das Verlorene liegt 90 Tage in `athlete_kept`, lesbar nur für den Inhaber |
+| S3 | `deleted_at` einer Trainingszeile setzt der Server, für alle; ein zweites Löschen verschiebt nichts. Löscht ein Trainer, behält der Vermerk seinen Inhalt (`for_owner`) bis zur bestehenden Frist |
+
+**Neue Schnittstelle**, mit `…125000`, auch auf dem Stand von `main`; nur für den Inhaber, immer für den eigenen Bestand:
+
+```ts
+// Ganze Zeilen, die ein Trainer gelöscht hat, und Teile aus Dokument oder Zeile (kind '' = Dokument)
+supabase.from('athlete_series').select('athlete_id, kind, entry_id, day, payload, deleted_at').eq('owner_id', uid).eq('for_owner', true)
+supabase.from('athlete_kept').select('id, athlete_id, kind, entry_id, lost, kept_at')
+// p_rows: [{ kind, entry_id }], p_parts: [athlete_kept.id]; beide weglassen = alles zu dieser Person
+await supabase.rpc('restore_trainer_deleted', { p_athlete_id, p_rows, p_parts })   // { status: 'ok', rows, parts } oder { status: 'gone' }: Person gelöscht
+await supabase.rpc('finalize_trainer_deleted', { p_athlete_id, p_rows, p_parts })  // sofort und endgültig, { status: 'ok', rows, parts }
+```
+
+- Zurückholen überschreibt nichts, was inzwischen dort steht. Teile einer noch gelöschten Zeile bleiben liegen: erst die Zeile zurückholen.
+- **Vermerke können jetzt Inhalt tragen** (`for_owner`). Apps werten `payload` gelöschter Zeilen wie bisher nicht aus. Ein Trainer im Team kann ihn bis zur Frist lesen, wie vorher die Zeile.
+- `my_sensitive_state` nennt zusätzlich `kept`. «Entfernt» erst sagen, wenn alle **vier** Zahlen 0 sind.
+- Den Bildschirm dafür braucht die Teamverwaltung noch; bis dahin gibt es nur die Aufrufe, und der Inhaber wird nicht benachrichtigt.
+
+**Sofort inhaltsleer** ist, was der Inhaber selbst löscht (Person, Konto, Zeile, Eintrag im Dokument), samt allem, was dazu aufgehoben war. Beim Widerruf gesundheitsnaher
+Angaben fallen sie auch aus dem Aufgehobenen, und kommen nicht mehr hinein. Mit `…125000` allein auf `main` behält der Vermerk einer vom Inhaber gelöschten Zeile ihren
+Inhalt bis zu 90 Tage, wie heute; das endet mit `…150000`.
+
+**Aufbewahrung:** 90 Tage ab dem Löschen, nicht länger. Aus dem **Dokument** Entferntes war bisher sofort weg; dass es jetzt so lange liegt, folgt aus Entscheidung 6 und
+gehört in die Datenschutzerklärung. Aufgehoben wird nur das Verlorene, keine Kopie des Dokuments.
+
+**Bleibt offen:** Ersetzt ein Trainer einen Wert durch einen anderen, ist der alte weg. Offene Eingaben alter Geräte (`athlete_series_held`) kann er weiter verwerfen.
+Vermerke von vor `…125000` sagen nicht, wer gelöscht hat; `…150000` leert sie. Zieht eine Person um (`accept_person`), zieht Aufgehobenes nicht mit: vorher zurückholen.
+
+**Gemessen** am lokalen Stapel ohne Netz nach aussen:
+
+| Lauf | `main` + …125000 + …130000 | ohne SRV-1 | mit SRV-1 |
+|---|---|---|---|
+| sechste Prüfung, unverändert | 5 von 5 | 7 von 7 | 7 von 7 |
+| fünfte Prüfung, unverändert | 7 von 7 | 17 von 17 | 18 von 18 |
+| `entscheidungen.mjs` (neu R1 bis R6) | 11 von 11 | 25 von 25 | 26 von 26 |
+| `pruefung.mjs` | – | 25 von 25 | 25 von 25 |
+| zweite, dritte Prüfung | – | 13 von 14 (B6), 9 von 9 ¹ | 14 von 15 (B6), 11 von 11 |
+| vierte Prüfung | – | 9 von 14, rot E1, E2, E3, E6, E7 wie bisher ¹ | nicht gelaufen |
+| `konto-funktion.mjs`, echte Apps | – | 6 von 6, 38 von 39 (N2) | – |
+
+¹ Vor der letzten kleinen Änderung an `…125000` (fehlendes Namensfeld wird abgewiesen), danach ohne SRV-1 nicht erneut.
+Rückbau und Wiedereinspielen: gleicher Fingerabdruck, nichts übrig (172 Funktionen, 109 Auslöser, 53 Tabellen, 107 Regeln).
+Ein eigener Fall ist berichtigt: `G9` erwartete für den leeren Namen eine Abweisung, jetzt das Durchgehen; dazu kam ein Platzhalterfall.
+
 ## Nach der fünften Prüfung
 
 | Befund | Was jetzt gilt |
 |---|---|
-| F1 | Neue Datei `20261224125000_person_stays.sql`, **auch allein auf dem Stand der ausgelieferten App einspielbar**: `owner_id`, `athlete_id` (Reihen auch `kind`, `entry_id`) ändert niemand direkt; ein Trainer leert kein Dokument |
+| F1 | Neue Datei `20261224125000_person_stays.sql`, **auch allein auf dem Stand der ausgelieferten App einspielbar**: `owner_id`, `athlete_id` (Reihen auch `kind`, `entry_id`) ändert niemand direkt; ein Trainer leert kein Dokument (Fassung nach der sechsten Prüfung: oben) |
 | F3 | Der Widerruf nimmt Kennung und Zeitpunkt ausdrücklich gelöschter Einträge nach `health_erased` mit, `allow_health` stellt die Vermerke zurück. In `health_entries` bleibt während des Widerrufs nichts. Gilt auch für `withdraw_health_consent` aus SRV-1. Die frühere Empfehlung unten ist berichtigt |
 | F4, F5 | Jeder Gesundheitsvermerk ist leer und bleibt es, ausser der Kennung aus `delete_health_entries` und der einen Zeile mit `keep`. Bestehende werden beim Einspielen geleert. Die Frist lässt sich nicht nachträglich verlängern |
 | F6 | `accept_person` verlangt bei gesundheitsnahen Angaben eine gültige Zusage im Zielkonto, mit und ohne eingeschaltete Regel |
@@ -39,18 +91,17 @@ Drei Regeln, die mehrere Befundklassen erledigen:
   können dann nicht mehr lesen, welcher Eintrag gemeint war, und zählen ihn als unlesbar. Das trifft auch Vermerke, die die ausgelieferte App selbst setzt.
 - `reopen_health_entries` vor jedem Neuerfassen eines gelöschten Eintrags, auch in der neuen App. `my_health_state` nennt zusätzlich `markers`.
 
-**Bleibt offen:** Ein Trainer, der schreiben darf, kann weiter einzelne Inhalte ändern oder entfernen und alle Trainingszeilen als gelöscht vermerken.
-Löscht das Zielkonto sich nach dem Annehmen, gibt es die Person nirgends mehr (F7): Das gehört in den Text vor dem Annehmen. Nach 90 Tagen bringt ein altes
+**Bleibt offen:** Löscht das Zielkonto sich nach dem Annehmen, gibt es die Person nirgends mehr (F7): Das gehört in den Text vor dem Annehmen. Nach 90 Tagen bringt ein altes
 Gerät Gelöschtes zurück. Löscht die App alle Zeilen direkt (neue Phrase), bleibt kein Vermerk.
 
 ## Entscheidungen vom 24.12., 13:00: Löschen, Widerruf, Korrektur, Team, Konto
 
 | Datei | Inhalt |
 |---|---|
-| `20261224125000_person_stays.sql` | **(2, 6)** Niemand hängt eine Person oder Zeile um, kein Trainer leert sie. **Läuft auch allein auf dem Stand der ausgelieferten App** |
+| `20261224125000_person_stays.sql` | **(2, 6)** Niemand hängt eine Person oder Zeile um; was ein Trainer löscht, holt der Inhaber 90 Tage lang zurück (`athlete_kept`, `for_owner`). **Läuft auch allein auf dem Stand der ausgelieferten App** |
 | `20261224130000_health_delete_withdraw.sql` | **(3)** Löschen und Widerruf der verschlüsselten Gesundheitsschicht, je mit Nachweis. **Läuft auch allein auf dem Stand der ausgelieferten App** |
 | `20261224140000_account_deletion_guard.sql` | Löschschutz (B3 der Migration B), «Konto weiter nutzen», Kontolöschung ohne `40P01` |
-| `20261224150000_empty_tombstones.sql` | **(4)** Vermerke ohne Inhalt, Frist an einer Stelle (`tombstone_days`, weiter 90 Tage), neuer Räumlauf, `my_sensitive_state` |
+| `20261224150000_empty_tombstones.sql` | **(4)** Vermerke ohne Inhalt (ausser `for_owner`), Frist an einer Stelle (`tombstone_days`, weiter 90 Tage), neuer Räumlauf, `my_sensitive_state` |
 | `20261224160000_person_move.sql` | **(2)** Person im falschen Konto: anbieten, ansehen, annehmen |
 | `20261223210000_delete_person.sql` | **(6)** Endgültig löschen im Team nur durch den Inhaber, auf jedem Weg |
 | `supabase/functions/delete-account` | Erst die Daten, dann das Abo, zuletzt das Anmeldekonto |
@@ -116,7 +167,7 @@ Zusätzlich zu oben, mit Kopf `kydon-schema/<n>`:
 | Aufruf | Antwort, und was die App tut |
 |---|---|
 | Hochladen nach Widerruf | `403`, `hint: 'consent_withdrawn'`: Widerruf übernehmen, nicht wiederholen |
-| `my_sensitive_state()` | `{ withdrawn_at, cleared, documents, series, held }`: was nach dem Widerruf gesundheitsnaher Angaben im **eigenen** Bestand noch steht. «Entfernt» erst sagen, wenn alle drei Zahlen 0 sind |
+| `my_sensitive_state()` | `{ withdrawn_at, cleared, documents, series, held, kept }`: was nach dem Widerruf gesundheitsnaher Angaben im **eigenen** Bestand noch steht. «Entfernt» erst sagen, wenn alle vier Zahlen 0 sind |
 | `delete_person(…)` | neu `owner_only`: Knopf nur dem Inhaber in der Teamverwaltung zeigen. Direktes PATCH: `403`, `hint: 'owner_only'`. In `p_health` die Zeile `meta` mit `keep: true` kennzeichnen; alle anderen leert der Server immer |
 | Zeile mit `payload: 'v1.'` | ein geleerter Vermerk, kein Schaden: nicht als «unlesbar» zählen; kommt die Person zurück, neu schreiben |
 | `my_account_deletion()`, `my_data_deleted_at()`, `resume_account()` | wie in `docs/sync/EINSPIELREIHENFOLGE.md`, Abschnitt 2 (`cloud/s-architektur`) |
@@ -132,7 +183,7 @@ dazu jeder Fall, der nach gescheitertem Abo `billing_cancel_failed` erwartet. `s
 
 ### Grenzen, und was der Betreiber entscheiden müsste
 
-- **Aufbewahrungsfrist** bleibt 90 Tage. Ändern heisst: `tombstone_days`, dazu die 89 Tage in `…230000` und die 90 Tage in `lock_health_alone` (zweimal).
+- **Aufbewahrungsfrist** bleibt 90 Tage. Ändern heisst: `tombstone_days`, die 90 Tage in `…125000`, dazu die 89 Tage in `…230000` und die 90 Tage in `lock_health_alone` (zweimal).
 - **Nachweis des Widerrufs** (`health_withdrawals`: Personenkennung und zwei Zeitpunkte) hat keine Frist, er fällt mit dem Konto. Das ist
   keine Verlängerung bestehender Daten, aber eine neue Angabe: rechtlich prüfen.
 - **Abgleich ausschalten** löscht am Server weiterhin nichts. Sagt die Datenschutzerklärung etwas anderes, ist sie falsch oder es braucht
@@ -177,8 +228,8 @@ B3 aus Migration B (Sperre beim Löschen des Kontos) steht jetzt in `20261224140
    Bis dahin gehen Gesundheitszeilen alter Apps auch nach einem Widerruf durch (F6).
 
 7. `20261223240000_person_uid`, dann `20261224125000`, `…130000`, `…140000`, `…150000`, `…160000`. Sie gehen mit und ohne SRV-1.
-   `…125000` und `…130000` dürfen **vor allem anderen** allein eingespielt werden (Sofortkorrektur) und später noch einmal laufen. `…130000` gehört spätestens unmittelbar nach `…210000`: Es leert die Vermerke. `…150000` und
-   `…160000` brauchen Stufe B.
+   `…125000` und `…130000` dürfen **vor allem anderen** allein eingespielt werden (Sofortkorrektur) und später noch einmal laufen. `…130000` gehört spätestens unmittelbar nach `…210000`: Es leert die Vermerke. `…150000` braucht
+   `…125000`; `…150000` und `…160000` brauchen Stufe B.
    `supabase/einspielen/offene_migrationen.sql` endet bei `20261222130000` und enthält dieses Paket nicht.
 8. Die Function `delete-account` danach. Sie läuft auch ohne `…140000`, dann ohne Löschschutz.
 

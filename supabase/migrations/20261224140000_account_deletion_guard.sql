@@ -307,6 +307,7 @@ begin
      or session_id in (select distinct session_id from public.analytics_events where user_id = p_user_id and session_id is not null);
   get diagnostics v_analytics = row_count;
 
+  if to_regclass('public.athlete_kept') is not null then delete from public.athlete_kept where owner_id = p_user_id; end if;  -- 20261224125000
   delete from public.athlete_documents where owner_id = p_user_id;
   get diagnostics v_docs = row_count;
 
