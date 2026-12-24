@@ -56,7 +56,8 @@
   "src/lib/store/trackedActions.ts",
   "tests/fremdpruefung-nachloeschung.spec.ts",
   "src/lib/supabase/healthKnown.ts",
-  "src/lib/supabase/healthMemory.ts"
+  "src/lib/supabase/healthMemory.ts",
+  "src/lib/supabase/healthMissing.ts"
  ],
  "haengtAb": [
   "P0-S1"
