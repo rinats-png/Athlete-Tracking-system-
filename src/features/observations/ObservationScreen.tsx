@@ -276,6 +276,19 @@ export function ObservationScreen() {
         </div>
       </Panel>
 
+      <RowGroup className="mb-4" title={t('observation.more')} testId="observation-more">
+        {ACTIVE_OBSERVATIONS.filter((o) => o.key !== key).slice(0, 3).map((o) => (
+          <Row
+            key={o.key}
+            onClick={() => {
+              setKey(o.key)
+              document.querySelector('[data-testid="observation-focus"]')?.scrollIntoView({ block: 'center' })
+            }}
+            title={t(`observation.keys.${o.key}`)}
+          />
+        ))}
+      </RowGroup>
+
       {observations.length === 0 ? (
         <Panel>
           <p className="px-4 py-4 text-[13px] text-ink-secondary">{t('observation.empty')}</p>
