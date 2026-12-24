@@ -3474,8 +3474,9 @@
     "block": "Bloque de entrenamiento: semana {{week}} de {{weeks}}, {{done}} de {{planned}} sesiones de esta semana completadas."
   },
   "plan": {
+    "frequency": {"label": "Sesiones por semana para {{dimension}}: las fijas tú", "pick": "Elígelo tú (la regla sugiere {{n}})"},
     "basis": {
-      "note": "Base: comparación de grupo (orientación). Sin carga personal prescrita.",
+      "note": "Sin carga personal prescrita.",
       "noDose": "Sin series, carga ni pulso personales y sin progresión automática: KYDON no deduce ninguna carga de una comparación de grupo. Las cifras del nombre del método describen el método estudiado.",
       "line": "Base: {{art}} — {{group}}",
       "norm": "Norma revisada",
@@ -3572,6 +3573,7 @@
       "title": "No planificado"
     },
     "skip": {
+      "frequency_open": "Elige cuántas sesiones por semana quieres.",
       "data_thin": "muy pocas mediciones: medir de nuevo primero",
       "no_rule": "ninguna regla adecuada",
       "hr_max_unknown": "sin objetivos de pulso si no se conoce la frecuencia máxima",
@@ -5774,6 +5776,7 @@
     "noRuleRange": "{{n}} posiciones de reglas se mantienen porque su regla no da rango (ninguna dosis sin regla)."
   },
   "coachRec": {
+    "ownChoice": "Este plan de la biblioteca trae sus propias series y cargas, de su fuente. KYDON no las deduce de tu comparación: seguirlo es decisión tuya.",
     "title": "Coach KYDON: plan adecuado",
     "subtitle": "A partir del deporte, el objetivo y la fase, tu prioridad, el tiempo y el material",
     "testsTitle": "Tests obligatorios del perfil ({{n}})",

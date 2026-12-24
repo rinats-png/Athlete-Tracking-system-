@@ -24,7 +24,7 @@ import { readGear } from '@/features/plan/gear'
 import type { ComparisonBasis } from '@/domain/comparisonBasis'
 import type { RequirementRow } from '@/domain/requirementGap'
 import { formatDate } from '@/lib/format'
-import { familyOfDiscipline, HIGH_INTENSITY_BUDGET, planBlock } from '@/domain/trainingPlan'
+import { DEFAULT_FREQUENCY, familyOfDiscipline, HIGH_INTENSITY_BUDGET, planBlock } from '@/domain/trainingPlan'
 import { weekPlanMethods } from '@/domain/builtInMethods'
 import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 import { planMode } from '@/domain/trainingRules'
@@ -70,9 +70,10 @@ export function PlanPreviewScreen() {
   const gap = useMemo(() => requirementGapOf(data.results, profile.disciplineId, ratingContextOf(profile), new Date(), coachMaxAge), [data.results, profile, coachMaxAge])
   // Bei mehreren offenen Achsen wählt der Mensch; die Reihenfolge seiner Wahl gilt im Block.
   const [chosen, setChosen] = useState<PerformanceDimension[]>([])
-  const open = useMemo(() => openDimensions(gap), [gap])
+  const open = useMemo(() => openDimensions(gap, mode), [gap, mode])
   // Vorgewählt ist nur eine einzige offene Achse aus geprüfter Norm; eine Orientierung wählt der Mensch.
-  const auto = focusDimension(gap)
+  const auto = focusDimension(gap, null, mode)
+  const [frequency, setFrequency] = useState<Partial<Record<PerformanceDimension, number>>>({})
   const gaps = useMemo(() => {
     const wahl = chosen.length > 0 ? chosen : auto ? [auto] : []
     const picked = wahl.flatMap((d) => gap.ranked.filter((r) => imBlick(r) && r.dimension === d))
@@ -96,9 +97,10 @@ export function PlanPreviewScreen() {
             readyAxes: new Set(gate.rows.filter((r) => r.status === 'ok').map((r) => r.axisId)),
             hrMaxPlausible: profile.maxHr != null,
             mode,
+            orientationFrequency: frequency,
           })
         : null,
-    [family, phase, profile.trainingAgeYears, profile.birthDate, profile.maxHr, available, hard, gaps, gate, mode],
+    [family, phase, profile.trainingAgeYears, profile.birthDate, profile.maxHr, available, hard, gaps, gate, mode, frequency],
   )
 
   const factors = planFactors({
@@ -164,6 +166,22 @@ export function PlanPreviewScreen() {
             {t('lever.orientation')}: {gap.ranked.filter((r) => r.orientation).map((r) => axisLabel(r.axisId, t, locale)).join(', ')}
           </p>
         )}
+        {mode === 'preview' && chosen.filter((d) => gap.ranked.some((r) => r.dimension === d && r.orientation)).map((d) => {
+          const ruleId = plan.sessions.find((s) => s.dimension === d)?.ruleId ?? plan.skipped.find((s) => s.dimension === d)?.ruleId
+          const rule = TRAINING_RULES.find((r) => r.id === ruleId)
+          if (!rule) return null
+          return (
+            <label key={d} className="block px-4 pb-3 text-[13px]">
+              <span className="label-tag">{t('plan.frequency.label', { dimension: t(`dimensions.${d}`) })}</span>
+              <select data-testid={`plan-frequency-${d}`} value={frequency[d] ?? ''} onChange={(e) => setFrequency((f) => ({ ...f, [d]: e.target.value === '' ? undefined : Number(e.target.value) }))} className="mt-1.5 block min-h-11 max-w-full rounded-md border border-line bg-surface px-3 text-[16px]">
+                <option value="">{t('plan.frequency.pick', { n: rule.prescription.frequencyPerWeek?.[0] ?? DEFAULT_FREQUENCY })}</option>
+                {[1, 2, 3].map((n) => (
+                  <option key={n} value={n}>{n}</option>
+                ))}
+              </select>
+            </label>
+          )
+        })}
         {plan.sessions.length === 0 ? (
           <p className="px-4 pb-4 text-[14px] text-ink-secondary" data-testid="plan-none">
             {open.length > 0 && !auto && chosen.length === 0 ? t('plan.focus.first') : t('plan.sessions.none')}
@@ -275,7 +293,11 @@ export function PlanPreviewScreen() {
             disabled={plan.sessions.length === 0}
             onClick={() => {
               const now = new Date().toISOString()
-              saveTrainingBlock(adoptBlock(plan, { id: newId(), family, disciplineId: profile.disciplineId, phase, startDay: localDay(), now, orientationNote: t('plan.basis.note') }))
+              saveTrainingBlock(adoptBlock(plan, { id: newId(), family, disciplineId: profile.disciplineId, phase, startDay: localDay(), now, orientationNote: (s) => {
+                const basis = gap.ranked.find((r) => r.dimension === s.dimension)?.basis as ComparisonBasis | null | undefined
+                const line = basis?.art ? `${t('plan.basis.line', { art: t(`plan.basis.${basis.art}`), group: pick(basis.label, locale) ?? '' })}. ` : ''
+                return `${t('plan.basis.note')} ${line}`.trim()
+              } }))
               navigate('/plan/block')
             }}
             className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45"

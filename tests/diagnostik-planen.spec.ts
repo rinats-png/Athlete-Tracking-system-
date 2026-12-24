@@ -34,7 +34,9 @@ test('eine offene Achse aus geprüfter Norm behält die Vorgabe der Regel', () =
 test('eine einzelne Orientierung wird nicht vorgewählt', () => {
   const gap = { disciplineId: 'wrestling', ranked: [row({})], unmeasured: [], unweighted: [], openCount: 0 } as RequirementGap
   expect(focusDimension(gap)).toBeNull()
-  expect(focusDimension(gap, 'max_strength')).toBe('max_strength')
+  expect(focusDimension(gap, 'max_strength', 'preview')).toBe('max_strength')
+  // Ausserhalb der Vorschau ist auch die eigene Wahl keine Planungsgrundlage.
+  expect(focusDimension(gap, 'max_strength', 'live')).toBeNull()
 })
 
 test('Faktoren: berücksichtigt, nur erfasst und fehlend sind getrennt', () => {
@@ -42,4 +44,11 @@ test('Faktoren: berücksichtigt, nur erfasst und fehlend sind getrennt', () => {
   expect(f.used).toEqual(['sport', 'age', 'days'])
   expect(f.noted).toEqual(['level', 'load', 'complaints'])
   expect(f.missing).toEqual(['trainingAge', 'time', 'goal', 'equipment', 'competition'])
+})
+
+test('bei Orientierung setzt der Mensch die Einheiten je Woche; die Regel schlägt nur vor', () => {
+  const offen = planBlock({ ...input([row({})]), orientationFrequency: {} })
+  expect(offen.sessions).toEqual([])
+  expect(offen.skipped).toMatchObject([{ reason: 'frequency_open', ruleId: 'max_strength_80' }])
+  expect(planBlock({ ...input([row({})]), orientationFrequency: { max_strength: 3 } }).sessions).toHaveLength(3)
 })

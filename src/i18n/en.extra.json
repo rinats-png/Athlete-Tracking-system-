@@ -3474,8 +3474,9 @@
     "block": "Training block: week {{week}} of {{weeks}}, {{done}} of {{planned}} sessions of this week completed."
   },
   "plan": {
+    "frequency": {"label": "Sessions per week for {{dimension}} — you set them", "pick": "Choose yourself (rule suggests {{n}})"},
     "basis": {
-      "note": "Basis: group comparison (orientation). No personal load prescription.",
+      "note": "No personal load prescription.",
       "noDose": "No personal sets, load or heart-rate target and no automatic progression: KYDON derives no load from a group comparison. Numbers in the method name describe the studied method.",
       "line": "Basis: {{art}} — {{group}}",
       "norm": "Reviewed norm",
@@ -3572,6 +3573,7 @@
       "title": "Not planned"
     },
     "skip": {
+      "frequency_open": "Choose how many sessions per week you want.",
       "data_thin": "too few measurements: measure again first",
       "no_rule": "no suitable rule",
       "hr_max_unknown": "no heart-rate targets without a known maximum heart rate",
@@ -5774,6 +5776,7 @@
     "noRuleRange": "{{n}} items from rules stay because their rule gives no range for them (no dose without a rule)."
   },
   "coachRec": {
+    "ownChoice": "This library plan comes with its own sets and loads from its source. KYDON does not derive them from your comparison: taking it is your own choice.",
     "title": "KYDON coach: matching plan",
     "subtitle": "From sport, goal and phase, your focus, time and equipment",
     "testsTitle": "Required tests of the profile ({{n}})",

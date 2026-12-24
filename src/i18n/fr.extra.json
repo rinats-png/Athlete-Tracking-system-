@@ -3474,8 +3474,9 @@
     "block": "Bloc d'entraînement : semaine {{week}} sur {{weeks}}, {{done}} séances sur {{planned}} de cette semaine terminées."
   },
   "plan": {
+    "frequency": {"label": "Séances par semaine pour {{dimension}} — c’est toi qui fixes", "pick": "À choisir (la règle propose {{n}})"},
     "basis": {
-      "note": "Base : comparaison de groupe (repère). Sans charge personnelle prescrite.",
+      "note": "Sans charge personnelle prescrite.",
       "noDose": "Pas de séries, de charge ni de fréquence cardiaque personnelles, et aucune progression automatique : KYDON ne déduit aucune charge d’une comparaison de groupe. Les chiffres du nom de la méthode décrivent la méthode étudiée.",
       "line": "Base : {{art}} — {{group}}",
       "norm": "Norme vérifiée",
@@ -3572,6 +3573,7 @@
       "title": "Non planifié"
     },
     "skip": {
+      "frequency_open": "Choisis combien de séances par semaine tu veux.",
       "data_thin": "trop peu de mesures : mesurer d'abord à nouveau",
       "no_rule": "aucune règle adaptée",
       "hr_max_unknown": "pas d'objectifs de fréquence cardiaque sans fréquence maximale connue",
@@ -5774,6 +5776,7 @@
     "noRuleRange": "{{n}} positions issues de règles restent, car leur règle n’indique pas de plage (pas de dose sans règle)."
   },
   "coachRec": {
+    "ownChoice": "Ce plan de la bibliothèque a ses propres séries et charges, issues de sa source. KYDON ne les déduit pas de ta comparaison : le suivre est ton choix.",
     "title": "Coach KYDON : plan adapté",
     "subtitle": "À partir du sport, de l’objectif et de la phase, de ta priorité, du temps et du matériel",
     "testsTitle": "Tests obligatoires du profil ({{n}})",

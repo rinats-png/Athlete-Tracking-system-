@@ -3474,8 +3474,9 @@
     "block": "Träningsblock: vecka {{week}} av {{weeks}}, {{done}} av {{planned}} pass den här veckan avslutade."
   },
   "plan": {
+    "frequency": {"label": "Pass per vecka för {{dimension}} — du bestämmer", "pick": "Välj själv (regeln föreslår {{n}})"},
     "basis": {
-      "note": "Grund: gruppjämförelse (orientering). Utan personlig belastning.",
+      "note": "Utan personlig belastning.",
       "noDose": "Inga personliga set, ingen belastning eller pulsgräns och ingen automatisk stegring: KYDON härleder ingen belastning ur en gruppjämförelse. Siffror i metodens namn beskriver den studerade metoden.",
       "line": "Grund: {{art}} — {{group}}",
       "norm": "Granskad norm",
@@ -3572,6 +3573,7 @@
       "title": "Inte planerat"
     },
     "skip": {
+      "frequency_open": "Välj hur många pass per vecka du vill ha.",
       "data_thin": "för få mätningar: mät om först",
       "no_rule": "ingen passande regel",
       "hr_max_unknown": "inga pulsmål utan känd maxpuls",
@@ -5774,6 +5776,7 @@
     "noRuleRange": "{{n}} positioner från regler blir kvar eftersom regeln inte anger något intervall (ingen dos utan regel)."
   },
   "coachRec": {
+    "ownChoice": "Biblioteksplanen har egna set och belastningar från sin källa. KYDON härleder dem inte ur din jämförelse: att följa den är ditt eget val.",
     "title": "KYDON-coach: passande plan",
     "subtitle": "Utifrån idrott, mål och fas, ditt fokus, tid och utrustning",
     "testsTitle": "Obligatoriska tester i profilen ({{n}})",

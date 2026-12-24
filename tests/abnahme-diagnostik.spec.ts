@@ -130,9 +130,8 @@ const orientierteZeile = { axisId: 'max_strength', dimension: 'max_strength', re
 const planEingabe = (mode: PlanInput['mode']): PlanInput => ({ family: 'combat_grappling', disciplineId: 'wrestling', phase: 'BUILD', trainingAgeYears: 4, ageYears: 25, availableDays: [1, 3, 5], fixedSessions: [], maxSessionMinutes: null, gaps: [orientierteZeile], hrMaxPlausible: true, mode })
 
 test('P1: ausserhalb der Vorschau entsteht auch mit geprüfter Regel nichts aus Orientierung', () => {
-  test.fail()
   const vorher = TRAINING_RULES.map((r) => r.review)
-  TRAINING_RULES.forEach((r) => { r.review = { state: 'reviewed', reviewedBy: 'erfunden', reviewedAt: '2026-01-01' } as typeof r.review })
+  TRAINING_RULES.forEach((r) => { r.review = { state: 'reviewed', reviewedBy: 'erfunden', reviewedAt: '2026-01-01' } as unknown as typeof r.review })
   try {
     expect(planBlock(planEingabe('live')).sessions).toEqual([])
   } finally {
@@ -151,7 +150,6 @@ test('Orientierungsplan: Export und Import bringen keine Dosis zurück', () => {
 
 test('P2: auch der übernommene Block nennt die Grundlage', async ({ page }) => {
   test.skip(process.env.VITE_PLAN_ADVICE !== 'preview', 'braucht den Vorschaubau')
-  test.fail()
   const block = adoptBlock(planBlock(planEingabe('preview')), { id: 'b', family: 'combat_grappling', disciplineId: 'wrestling', phase: 'BUILD', startDay: '2026-12-21', now: '2026-12-21T10:00:00.000Z', orientationNote: 'Grundlage: Gruppenvergleich (Orientierung).' })
   await openDemo(page)
   await page.evaluate((b) => {

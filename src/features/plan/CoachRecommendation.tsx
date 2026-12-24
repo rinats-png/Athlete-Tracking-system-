@@ -34,8 +34,8 @@ export function CoachRecommendation({ discipline, gate, gap, mode, focus, onFocu
   const [maxAgeOpen, setMaxAgeOpen] = useState(false)
   const changeMaxAge = (next: MaxAgeSettings) => saveCoachMaxAge(next)
   // Bei mehreren offenen Achsen wählt der Mensch; die Wahl gilt nur auf diesem Bildschirm.
-  const open = useMemo(() => openDimensions(gap), [gap])
-  const orientiert = gap.ranked.filter((r) => r.orientation && r.dimension != null)
+  const open = useMemo(() => openDimensions(gap, mode), [gap, mode])
+  const orientiert = mode === 'preview' ? gap.ranked.filter((r) => r.orientation && r.dimension != null) : []
 
   const result = useMemo(() => {
     if (!index) return null
@@ -73,6 +73,9 @@ export function CoachRecommendation({ discipline, gate, gap, mode, focus, onFocu
           <ul className="mt-1 list-disc pl-5 text-[13px]" data-testid="coach-reasons">
             {rec.reasons.map((r, i) => <li key={i} data-code={r.code}>{reasonText(r)}</li>)}
           </ul>
+          {rec.reasons.some((r) => r.code === 'gap_orientation') && (
+            <p className="mt-2 text-[12px] text-ink-secondary" data-testid="coach-own-choice">{t('coachRec.ownChoice')}</p>
+          )}
           {rec.warnings.length > 0 && (
             <>
               <p className="mt-2 label-tag">{t('coachRec.notFitting')}</p>
@@ -117,7 +120,7 @@ export function CoachRecommendation({ discipline, gate, gap, mode, focus, onFocu
           {t('lever.orientation')}: {orientiert.map((r) => t(`dimensions.${r.dimension}`)).join(', ')}
         </p>
       )}
-      {(open.length > 1 || (open.length === 1 && !focusDimension(gap))) && (
+      {(open.length > 1 || (open.length === 1 && !focusDimension(gap, null, mode))) && (
         <div className="border-t border-line px-4 py-3">
           <FocusChips options={open} value={focus ? [focus] : []} onToggle={(d) => onFocus(focus === d ? null : d)} />
         </div>

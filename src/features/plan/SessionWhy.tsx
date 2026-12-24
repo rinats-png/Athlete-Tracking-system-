@@ -45,7 +45,12 @@ export function SessionWhy({ session, block }: { session: StoredPlannedSession; 
         {tpl && <p>{t('why.template', { name: t(`tpl.t.${tpl.id}.name`) })}</p>}
         {rule ? (
           <>
-            <p>{t('why.rule', { rule: t(`plan.rules.${rule.id}.title`), version: session.ruleVersion ?? rule.version })}</p>
+            {session.blocks.length === 0 ? (
+              // Ohne Vorgabe stammt auch keine Dosierung aus der Regel.
+              <p data-testid={`why-nodose-${session.id}`}>{t('plan.basis.noDose')}</p>
+            ) : (
+              <p>{t('why.rule', { rule: t(`plan.rules.${rule.id}.title`), version: session.ruleVersion ?? rule.version })}</p>
+            )}
             <p className="flex flex-wrap gap-1.5 text-[12px]">
               {session.evidenceStrength && <span className="rounded-pill border border-line px-2.5 py-0.5">{t('plan.evidence.strength', { level: t(`plan.strength.${session.evidenceStrength}`) })}</span>}
               {session.evidenceSpecificity && <span className="rounded-pill border border-line px-2.5 py-0.5">{t('plan.evidence.specificity', { level: t(`plan.specificity.${session.evidenceSpecificity}`) })}</span>}

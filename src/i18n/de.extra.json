@@ -3474,8 +3474,9 @@
     "block": "Trainingsblock: Woche {{week}} von {{weeks}}, {{done}} von {{planned}} Einheiten dieser Woche abgeschlossen."
   },
   "plan": {
+    "frequency": {"label": "Einheiten je Woche für {{dimension}} — du setzt sie", "pick": "Selbst wählen (Vorschlag der Regel: {{n}})"},
     "basis": {
-      "note": "Grundlage: Gruppenvergleich (Orientierung). Ohne persönliche Belastungsvorgabe.",
+      "note": "Ohne persönliche Belastungsvorgabe.",
       "noDose": "Keine persönliche Satz-, Last- oder Pulsvorgabe und keine automatische Steigerung: Aus einem Gruppenvergleich leitet KYDON keine Belastung ab. Zahlen im Methodennamen beschreiben die Studienmethode.",
       "line": "Grundlage: {{art}} — {{group}}",
       "norm": "Geprüfte Norm",
@@ -3572,6 +3573,7 @@
       "title": "Nicht geplant"
     },
     "skip": {
+      "frequency_open": "Wähle, wie viele Einheiten je Woche du willst.",
       "data_thin": "zu wenige Messungen: erst erneut messen",
       "no_rule": "keine passende Regel",
       "hr_max_unknown": "keine Pulsziele ohne bekannte maximale Herzfrequenz",
@@ -5774,6 +5776,7 @@
     "noRuleRange": "{{n}} Positionen aus Regeln bleiben, weil ihre Regel dafür keine Spanne nennt (keine Dosis ohne Regel)."
   },
   "coachRec": {
+    "ownChoice": "Dieser Bibliotheksplan bringt eigene Sätze und Lasten aus seiner Quelle mit. KYDON leitet sie nicht aus deinem Vergleich ab: Ihn zu nehmen ist deine eigene Wahl.",
     "title": "KYDON-Coach: passender Plan",
     "subtitle": "Aus Sportart, Ziel und Phase, deinem Schwerpunkt, Zeit und Gerät",
     "testsTitle": "Pflichttests des Profils ({{n}})",

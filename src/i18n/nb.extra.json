@@ -3474,8 +3474,9 @@
     "block": "Treningsblokk: uke {{week}} av {{weeks}}, {{done}} av {{planned}} økter denne uken fullført."
   },
   "plan": {
+    "frequency": {"label": "Økter per uke for {{dimension}} — du bestemmer", "pick": "Velg selv (regelen foreslår {{n}})"},
     "basis": {
-      "note": "Grunnlag: gruppesammenligning (orientering). Uten personlig belastning.",
+      "note": "Uten personlig belastning.",
       "noDose": "Ingen personlige sett, belastning eller pulsmål og ingen automatisk økning: KYDON utleder ingen belastning av en gruppesammenligning. Tall i metodenavnet beskriver den undersøkte metoden.",
       "line": "Grunnlag: {{art}} — {{group}}",
       "norm": "Vurdert norm",
@@ -3572,6 +3573,7 @@
       "title": "Ikke planlagt"
     },
     "skip": {
+      "frequency_open": "Velg hvor mange økter per uke du vil ha.",
       "data_thin": "for få målinger: mål på nytt først",
       "no_rule": "ingen passende regel",
       "hr_max_unknown": "ingen pulsmål uten kjent makspuls",
@@ -5774,6 +5776,7 @@
     "noRuleRange": "{{n}} posisjoner fra regler blir, fordi regelen ikke oppgir noe intervall (ingen dose uten regel)."
   },
   "coachRec": {
+    "ownChoice": "Denne bibliotekplanen har egne sett og belastninger fra sin kilde. KYDON utleder dem ikke av sammenligningen din: å følge den er ditt eget valg.",
     "title": "KYDON-coach: passende plan",
     "subtitle": "Ut fra idrett, mål og fase, ditt tyngdepunkt, tid og utstyr",
     "testsTitle": "Obligatoriske tester i profilen ({{n}})",

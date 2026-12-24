@@ -3474,8 +3474,9 @@
     "block": "Trainingsblok: week {{week}} van {{weeks}}, {{done}} van {{planned}} trainingen van deze week afgerond."
   },
   "plan": {
+    "frequency": {"label": "Sessies per week voor {{dimension}} — jij bepaalt ze", "pick": "Zelf kiezen (de regel stelt {{n}} voor)"},
     "basis": {
-      "note": "Basis: groepsvergelijking (oriëntatie). Zonder persoonlijke belasting.",
+      "note": "Zonder persoonlijke belasting.",
       "noDose": "Geen persoonlijke sets, belasting of hartslagdoel en geen automatische opbouw: KYDON leidt uit een groepsvergelijking geen belasting af. Getallen in de naam van de methode beschrijven de onderzochte methode.",
       "line": "Basis: {{art}} — {{group}}",
       "norm": "Getoetste norm",
@@ -3572,6 +3573,7 @@
       "title": "Niet gepland"
     },
     "skip": {
+      "frequency_open": "Kies hoeveel sessies per week je wilt.",
       "data_thin": "te weinig metingen: eerst opnieuw meten",
       "no_rule": "geen passende regel",
       "hr_max_unknown": "geen hartslagdoelen zonder bekende maximale hartslag",
@@ -5774,6 +5776,7 @@
     "noRuleRange": "{{n}} posities uit regels blijven, omdat hun regel er geen bereik voor noemt (geen dosis zonder regel)."
   },
   "coachRec": {
+    "ownChoice": "Dit bibliotheekplan heeft eigen sets en belastingen uit zijn bron. KYDON leidt die niet af uit jouw vergelijking: het volgen is je eigen keuze.",
     "title": "KYDON-coach: passend plan",
     "subtitle": "Uit sport, doel en fase, je zwaartepunt, tijd en materiaal",
     "testsTitle": "Verplichte tests van het profiel ({{n}})",

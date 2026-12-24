@@ -77,7 +77,11 @@ function naechsterMontag(): string {
 const dateDe = (iso: string) => new Intl.DateTimeFormat('de-DE', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`))
 
 /** Eine Orientierung wählt der Mensch selbst: erst danach entsteht ein Vorschlag. */
-const waehleMaxkraft = (page: Page) => page.getByTestId('focus-chips').getByRole('button', { name: 'Maxkraft' }).click()
+const waehleMaxkraft = async (page: Page, jeWoche = '2') => {
+  await page.getByTestId('focus-chips').getByRole('button', { name: 'Maxkraft' }).click()
+  // Die Häufigkeit ist nur ein Vorschlag der Regel; gesetzt wird sie hier.
+  await page.getByTestId('plan-frequency-max_strength').selectOption(jeWoche)
+}
 
 test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
   test.skip(!PLAN_ON, PLAN_OFF_REASON)
@@ -156,6 +160,9 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
     await expect(page.getByTestId('plan-block')).toContainText(`Der Block beginnt am ${dateDe(start)}.`)
     await expect(page.locator('[data-testid^="block-session-max_strength_80-d"]')).toHaveCount(2)
     await expect(page.getByTestId('block-report')).toContainText('0 von 12 geplanten Einheiten abgeschlossen')
+    // Der Block nennt die Grundlage und behauptet keine Dosierung aus der Regel.
+    await expect(page.locator('[data-testid^="block-basis-"]').first()).toContainText('Modellierte Referenz')
+    await expect(page.getByRole('main')).not.toContainText('Die Dosierung stammt aus der Regel')
     await expect(page.getByTestId('block-metric-deadlift_1rm')).toContainText('Die Messung am Blockende steht noch aus.')
 
     // Der Block steht so im Bestand, wie er übernommen wurde.
@@ -165,7 +172,7 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
     expect(blocks[0].sessions.map((s: { day: number; ruleId: string }) => [s.day, s.ruleId])).toEqual([[1, 'max_strength_80'], [2, 'max_strength_80']])
     for (const s of blocks[0].sessions as { blocks: unknown[]; note: string }[]) {
       expect(s.blocks).toEqual([])
-      expect(s.note).toContain('Gruppenvergleich')
+      expect(s.note).toContain('Modellierte Referenz')
     }
 
     // Ein zweiter Besuch der Planseite bietet den Weg zum laufenden Block an.
@@ -196,7 +203,8 @@ test.describe('Gesperrtes Tor: nur neue Berechnungen', () => {
     await ringerMitLuecke(page, { aktuell: true })
     await nurEinTag(page)
     await page.goto('/plan/neu', { waitUntil: 'domcontentloaded' })
-    await waehleMaxkraft(page)
+    // Zu wenige Messungen: es gibt noch keine Regel, also auch keine Häufigkeit zu setzen.
+    await page.getByTestId('focus-chips').getByRole('button', { name: 'Maxkraft' }).click()
     await expect(page.getByTestId('plan-skipped')).toContainText('Maxkraft: zu wenige Messungen')
     await expect(page.locator('[data-testid^="plan-session-"]')).toHaveCount(0)
     await expect(page.getByTestId('plan-adopt-button')).toBeDisabled()
