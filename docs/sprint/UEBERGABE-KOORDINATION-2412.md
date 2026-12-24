@@ -80,3 +80,17 @@ Verdichtungen Übergabe. Fortschrittswache bleibt pausiert. ast-grep brauchbar, 
 - Design-Leitung hat eine eigene Erinnerung (06:52 UTC).
 Berichte: deutsch, kurz; in Dateien ohne Modellnamen und Verbrauchszahlen, im Chat mit beidem; PushNotification.
 Verbrauch je Sitzung über `get_session` (`usage.cost_usd`, rechnerisch); Wochenprozent nicht auslesbar.
+
+## Übernahme (24.12., ca. 06:00 UTC)
+Neue Koordination: `session_01CYuuHi9uoLNgZL5VZnQQVm`, Berichtsaufgabe `trig_01E1TdtSdFKSKz2qXypESNAp`.
+Nachtrag: Fremdprüfung 5 zu `p0-kontowechsel ccabc333`: **Nein** (TW-j, TW-i; `83579e3d`). An P0-A5 zugeteilt,
+samt Zusammenführen mit dem Kern (nach dessen offenen Punkten).
+
+| Neu vergeben | Sitzung | Zweig |
+|---|---|---|
+| Sofortkorrektur (Einwilligung im Team, Kommazahlen) | `session_01CYuuHhnEZCeyXS653RrCcA` | `cloud/sofortkorrektur` |
+| Architekturprüfung Abgleich, nur lesend | `session_01CYuuHfGFDbaJuv8DMgfJcQ` | `cloud/architekturpruefung-abgleich` |
+
+An Design-Leitung: Entscheidungen 5 und 6, acht Vergleiche bis 12:30 Europe/Berlin.
+Noch nicht vergeben: Serverschutz gegen alte Clients (nach der Architekturprüfung), Nachprüfung der vorgemerkten
+Löschung (mit der nächsten unabhängigen Prüfung), unabhängige Prüfung der Sofortkorrektur.
