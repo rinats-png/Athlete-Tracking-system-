@@ -9,3 +9,7 @@ Voraussetzung: Stapel aus `../stapel.sh`, `stapel.env` geladen, warten bis Postg
   (Stand `152d0c98`, braucht `20261223230000`).
 - Echte Apps: Variablen wie im Kopf von `../echte-app.mjs`. Zuerst `node api.mjs` im Hintergrund, dann
   `node messung4.mjs ohne,druck`, `node n1-trainingszeile.mjs`, `node n2-wiederaufbau.mjs` oder `node n3-gleiche-kennung.mjs`.
+- Stand `a86dfa0d`: `node --experimental-strip-types --test zweite-nachpruefung.mjs` (hier **urteilen** die Fälle: rot = Befund;
+  mit SRV-1 im Stapel `SSZ_SRV1=1`) und `migrationen.sh <arbeitsordner>` (Rückbau und Reihenfolge, verändert den Stapel).
+  `stapel.sh` und die vier Migrationen dafür vom Zweig `cloud/serverschutz-alte-apps` nehmen, die übrigen vier aus
+  `cloud/p0-a5-koerperwerte`.

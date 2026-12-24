@@ -1,6 +1,112 @@
 # Fremdprüfung: Serverschutz vor alten Apps
 
-**Neuester Stand: Nachprüfung von `152d0c98`, gleich hier. Die erste Prüfung von `4e57a368` steht unverändert darunter.**
+**Neuester Stand: zweite Nachprüfung von `a86dfa0d`, gleich hier. Die früheren Prüfungen stehen unverändert darunter.**
+
+## Zweite Nachprüfung vom 24.12.2026, Stand `a86dfa0d`
+
+Nur geprüft, nichts behoben. Lokaler Stapel aus `stapel.sh` dieses Standes, Netz nach aussen gesperrt, Zeitpläne nach aussen: 0.
+Alles über PostgREST und SQL. Die echten Apps liefen **nicht**; für B5 und B6 lief die echte Abgleichsregel der alten App
+(`series.ts`, `fcb5f5c8`), der Rahmen um sie herum ist nachgebaut.
+
+| Frage | Urteil |
+|---|---|
+| Gesamtpaket abnahmereif? | **Nein** |
+| `athlete_series_held`: Leserechte | **Ja.** Inhaber und Coach im Team lesen und löschen; verbundene, entfernte und fremde Konten sehen nichts, `anon` 401; schreiben kann niemand |
+| Kein Schluss aus Rückgaben | **Nein** (B1, B2). Der Weg führt über die Auslöser von Stufe C und B3, nicht über die neue Tabelle |
+| Entscheidung, Wiederholung, zwei Geräte | Zwei Geräte **ja**. Wiederholtes Senden nach «Behalten» **nein** (B5) |
+| Gemischte 200er-Pakete | **Ja**, auch wiederholt |
+| Kontolöschung räumt Aufgehobenes | **Ja**, nur das eigene |
+| Widerruf räumt Aufgehobenes | **Nur teilweise** (B4, B7, B11) |
+| Stufe C trifft die richtigen Personen | Grenze am Anlagedatum **ja**; daneben zwei Lücken (B8, B9) |
+| Migrationen | Doppelt ausführbar und in umgekehrter Folge vollständig rückbaubar; einzeln zurückgebaut brechen sie anderes (B12) |
+
+**Vor der Abnahme nötig:** B1, B2, B3 und B11. B5 vor dem Bau der Konfliktfrage in der App. B8 und B9 beheben oder als
+Grenze entscheiden.
+
+### Hoch
+
+**B1 · Ein fremdes Konto erkennt Zustände eines fremden Bestands (neu durch Stufe C).** Wer die Kennung des Kontos kennt,
+schickt ein Einfügen ohne Kopf mit fremder `owner_id`:
+
+| Bestand des anderen | Dokument (Anlagedatum alt) | Training | Gesundheitszeile |
+|---|---|---|---|
+| nie etwas geräumt | 403 | 403 | 403 |
+| geräumt, Person hat **kein** Dokument | **409** | **201, leer** | **201, leer** |
+| geräumt, Person hat ein Dokument | 403 | 403 | 403 |
+
+Erkennbar ist damit, ob dort schon etwas geräumt wurde und welche Personenkennungen es gibt. Geschrieben wird nichts.
+**Ursache:** Auslöser vor dem Einfügen laufen vor der Zeilenregel und haben hier erhöhte Rechte. Ohne die Auslöser von Stufe C
+kommt überall 403. **Kleinster Weg:** in `stale_without_document` zuerst `can_use_pool(p_owner)` verlangen.
+
+**B2 · Derselbe Weg verrät einen Widerruf zur Gesundheitsschicht (nur mit SRV-1).** Fremde Gesundheitszeile: Person mit
+Widerruf **201**, Person ohne **403**. Ursache in `stale_health_skip` (Stufe B), gleicher Weg.
+
+**B3 · `delete_person` löscht, obwohl gerade eine Eingabe des alten Geräts ankommt (neu durch A3).** Das alte Gerät hat eine
+geschützte Zeile geschrieben, die Anfrage ist noch nicht festgeschrieben. `delete_person` wartet und antwortet dann **`ok`**; der
+Vermerk ist mitgelöscht. Ohne A3 antwortet dieselbe Folge `conflict`, `series`. Das verletzt Betreiberentscheidung 4.
+**Ursache:** Der übersprungene Schreibvorgang nimmt den Zähler nicht mehr. `delete_person` sieht den Vermerk beim Nachsehen noch
+nicht, wartet erst beim Löschen, und `z_drop_held` räumt ihn dann weg.
+Das Fenster ist die Dauer einer Anfrage (im Prüffall auf zwei Sekunden gedehnt). **Möglicher Weg, nicht geprüft:** beim Aufheben
+dieselbe Zählersperre nehmen, dabei die Sperrfolge beachten.
+
+### Mittel
+
+- **B11 · Widerruf vor Stufe B bleibt in Aufgehobenem ohne Wirkung.** Die vorgesehene Reihenfolge hat eine Zeit mit Stufe A und ohne
+  Stufe B. Widerruft dort jemand, bleibt `sleep_below_baseline` stehen; das spätere Einspielen von Stufe B räumt nicht nach.
+- **B4 · Widerruf während des Schreibens.** Das alte Gerät schreibt eine Entscheidung mit Schlafanlass, der Widerruf wird vorher
+  fertig: Der Anlass steht danach dauerhaft in `athlete_series_held`. Gleiches Fenster wie bei B3.
+- **B5 · «Behalten» hält nicht.** Das alte Gerät sendet dieselbe Eingabe bei jedem Abgleich wieder, solange keine Zeile am Server
+  jünger ist als sie. Drei Abgleiche, dreimal entschieden, dreimal dieselbe Frage. Kein Verlust, aber die Frage endet erst mit der
+  nächsten anderen Änderung, und so lange antwortet auch `delete_person` mit `held`.
+- **B8 · Training einer geräumten Person taucht bei einer anderen Person auf.** `athlete-1` ist gelöscht und geräumt, darunter gibt es
+  eine neue Person. Ein altes Gerät mit der alten Person meldet beim Dokument einen Konflikt, schickt die Trainingszeilen aber
+  trotzdem: Sie stehen danach lebend bei der neuen Person. Stufe C prüft nur, ob es ein Dokument gibt. Kein Rückschritt, aber
+  nicht als Grenze genannt.
+- **B9 · Gesundheitszeilen entfallen mit Erfolgsmeldung.** Die alte App lädt eine Person ohne Namen, Training und Messwerte nicht
+  hoch (`placeholder.ts` sieht nicht auf die Gesundheitsschicht), ihre Gesundheitszeilen aber schon. In einem Bestand mit
+  Geräumtem antwortet der Server **201** und speichert **nichts**; ohne Stufe C speichert er. Der Entwurf sagt, die Person sei
+  gemeldet: Hier meldet sie niemand. Auf dem Gerät bleiben die Daten.
+- **B12 · Rückbau einzelner Dateien bricht anderes.** Nur Stufe A zurückgebaut: **Der Widerruf der Einwilligung scheitert**, ebenso
+  `delete_person` (Tabelle fehlt). Nur Stufe B zurückgebaut: Jedes neue Dokument und jede neue Trainingszeile scheitert. Der Rückbau
+  meldet dabei keinen Fehler. Die Folge C, B, Löschen, A steht nirgends; sie gehört in jede Datei oder als Abbruch an ihren Anfang.
+
+### Gering
+
+- **B7 · Eingaben eines Trainers werden mitbereinigt.** Der Auslöser am Widerruf läuft bei jeder späteren Änderung der Zeile erneut, auch
+  wenn die App nur `cleared_withdrawal` setzt. Eine danach aufgehobene Entscheidung eines Trainers mit eigener Einwilligung
+  verliert dann Anlass und Metrik. `20261222130000` wollte genau das vermeiden.
+- **B10 · N4 besteht ohne Kopf weiter.** `push_series` antwortet `ok`, Revision `null`, gespeichert ist nichts. Betrifft nur eine App
+  mit `push_series` und ohne Kopf, heute `cloud/integration`.
+- **B6 · Grenze der alten App, nicht des Servers.** Ändert die neue App eine Zeile, bevor das alte Gerät seine ältere Eingabe sendet,
+  ersetzt die alte App sie beim Holen auf dem Gerät. Der Server sieht sie nie. Der Satz im Entwurf, sie liege «dann nur noch im
+  Konto», stimmt für diese Folge nicht.
+
+### Migrationsnummern
+
+- Gegenüber `cloud/integration` (`e47f0f66`): **keine** doppelte Nummer.
+- Über alle Zweige: `20261223100000` gibt es **zweimal**, `series_day_lists` (Voraussetzung für Stufe B) und `personal_profile` auf
+  `cloud/s-supabase-rolle`. Vor dem Zusammenführen umnummerieren.
+- Der Zweig allein lässt sich nicht durchgehend einspielen: `…220000` bricht ab, weil `series_day_lists` dort fehlt. Vermerkt und gewollt.
+- `…190000` liegt schon auf `cloud/integration`; die vier Dateien aus `p0-a5` tragen kleinere Nummern und kämen danach.
+
+### Was hielt
+
+- Mitgelieferte Prüfung: 19 bestanden, 0 Fehler, 1 übersprungen, je einmal ohne und mit SRV-1.
+- Eigene Fälle ohne SRV-1: 5 gehalten, 9 rot, 1 übersprungen, zweimal gleich. Mit SRV-1: 5 gehalten, 10 rot.
+  B11 und B12 stehen in `migrationen.sh`.
+- Zehn Durchgänge mit zwei Geräten: Übernehmen verschiedener Fassungen ergibt einmal `ok`, einmal `conflict`, der andere Vermerk bleibt;
+  wiederholtes Übernehmen ergibt `same`; Übernehmen gegen Behalten ergibt das Übernommene.
+- Gemischtes Paket: 200 Zeilen mit geschützter, unveränderter, wiederbelebter, geräumter und gelöschter Sorte, zweimal gesendet.
+- Anlagedatum: 88,9 Tage angenommen, 89,1 Tage abgewiesen; fehlend, leer oder Zahl abgewiesen; reines Datum und Zeitzone richtig.
+- Rückbau C, B, Löschen, A: danach gleich viele Funktionen, Auslöser, Tabellen und Regeln wie ohne die vier Dateien (91, 36, 45, 100).
+
+### Nicht geprüft
+
+Echte Apps an diesem Stand (die 38 von 39 sind Angabe des Entwurfs); Punkt 2 aus «Was die App tun muss»; gehosteter Dienst;
+Last; Gesundheitsschicht mit Passphrase; `npm run lint` und `npm run security`; WebKit und Firefox. B3 und B4 mit gedehnter,
+nicht mit echter Anfragedauer.
+
+---
 
 ## Nachprüfung vom 24.12.2026, Stand `152d0c98`
 
