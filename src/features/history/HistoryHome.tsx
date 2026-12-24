@@ -29,7 +29,7 @@ import { rateRenamed, sameDevice } from '@/domain/reactionTime'
 import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
 import { chartScale, formatDate, formatMeasurement } from '@/lib/format'
 import { heldText } from '@/features/shared/situationText'
-import { formatChange, formatDifference, formatLimit, isFineDistance } from '@/lib/resultView'
+import { formatChange, formatDifference, formatLimit, isFineDistance, formatResultValue } from '@/lib/resultView'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
@@ -193,6 +193,19 @@ export function HistoryHome() {
             </>
           )}
         </div>
+        )}
+        {shown.length > 0 && (
+          <RowGroup title={t('history.count', { count: shown.length })} testId="history-measurements">
+            {[...shown].reverse().slice(0, 3).map((r, i) => (
+              <Row
+                key={r.id}
+                to={`/ergebnis/${r.id}`}
+                lead={<span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-accent-quiet text-[13px] font-bold text-accent-text">{String(shown.length - i).padStart(2, '0')}</span>}
+                title={formatDate(r.performedAt, locale)}
+                value={<span className="readout font-semibold whitespace-nowrap">{formatResultValue(r, locale, data.profile.unitSystem)}</span>}
+              />
+            ))}
+          </RowGroup>
         )}
         {points.length > 0 && (
           <Panel className="p-[18px]">
