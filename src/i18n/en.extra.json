@@ -3474,9 +3474,39 @@
     "block": "Training block: week {{week}} of {{weeks}}, {{done}} of {{planned}} sessions of this week completed."
   },
   "plan": {
+    "basis": {
+      "note": "Basis: group comparison (orientation). No personal load prescription.",
+      "noDose": "No personal sets, load or heart-rate target and no automatic progression: KYDON derives no load from a group comparison. Numbers in the method name describe the studied method.",
+      "line": "Basis: {{art}} — {{group}}",
+      "norm": "Reviewed norm",
+      "empirical": "Empirical group comparison (orientation)",
+      "orientation": "Group comparison (orientation)",
+      "modelled": "Modelled reference (orientation)",
+      "own_one": "Your own development, separately: {{count}} measurement, latest {{date}}.",
+      "own_other": "Your own development, separately: {{count}} measurements, latest {{date}}."
+    },
+    "factors": {
+      "title": "What goes into this proposal",
+      "used": "Taken into account",
+      "noted": "Recorded but not factored in – please check yourself",
+      "missing": "Not recorded",
+      "name": {
+        "sport": "sport",
+        "age": "age",
+        "trainingAge": "training age",
+        "days": "training days",
+        "time": "time per session",
+        "level": "performance level",
+        "goal": "personal goal",
+        "load": "recent load",
+        "equipment": "equipment",
+        "complaints": "complaints and limitations",
+        "competition": "competition plan"
+      }
+    },
     "eyebrow": "Plan",
     "title": "Training plan (preview)",
-    "intro": "A suggestion from stored, evidence-based rules for your gaps. The coach has the final say.",
+    "intro": "A proposal from stored, sourced rules for your focus. The coach has the last word.",
     "preview": "Preview: the rules have not yet been reviewed by a qualified person and are marked as unreviewed.",
     "off": "The training plan is not switched on in this version.",
     "noDiscipline": "Choose your discipline in the profile so KYDON can look for rules for your gaps.",
@@ -4076,7 +4106,7 @@
         "why": "A time-limited block from the library, then measure again. No gap is established yet; check that the plan fits your sport.",
         "whyGap": "A time-limited block because there is an evidenced gap in {{dimension}}. Check whether the plan suits your sport, then measure again.",
         "whyOrientation": "A time-limited block for {{dimension}}: a measured value, orientation from group comparison. Check whether the plan suits your sport, then measure again.",
-        "whySeveral": "A time-limited block, then measure again. Several axes are open: check whether the plan matches your focus."
+        "whySeveral": "A time-limited block, then measure again. Several axes are up for choice: check whether the plan suits your focus."
       },
       "external": {
         "name": "Outside coaching",
@@ -5745,7 +5775,7 @@
   },
   "coachRec": {
     "title": "KYDON coach: matching plan",
-    "subtitle": "From sport, goal and phase, evidenced gap, time and equipment",
+    "subtitle": "From sport, goal and phase, your focus, time and equipment",
     "testsTitle": "Required tests of the profile ({{n}})",
     "test": {
       "ok": "{{days}} days ago (at most {{max}})",
