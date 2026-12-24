@@ -28,6 +28,7 @@ import { localDay } from '@/domain/diary'
 import { weekPlanMethods } from '@/domain/builtInMethods'
 import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 import type { Intent, SportFamily } from '@/domain/trainingTypes'
+import { useLocale } from '@/features/shared/useLocale'
 
 /**
  * Plankalender: die Einheiten des Blocks mit echtem Datum — Woche, Monat, Phase.
@@ -88,6 +89,35 @@ function Card({ o, picked, missed, onPick }: { o: Occurrence; picked: boolean; m
   )
 }
 
+/** Der Monat auch ohne Plan: nur zum Ansehen, heute markiert. */
+function EmptyMonth() {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const today = todayStr()
+  const [first, setFirst] = useState(`${today.slice(0, 7)}-01`)
+  const date = new Date(`${first}T00:00:00Z`)
+  const shift = (n: number) => setFirst(new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + n, 1)).toISOString().slice(0, 10))
+  const lead = (date.getUTCDay() + 6) % 7
+  const days = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate()
+  return (
+    <div className="panel mb-3 px-2 py-2" data-testid="cal-empty-month">
+      <div className="flex items-center justify-between">
+        <button type="button" aria-label={t('cal.prevMonth')} onClick={() => shift(-1)} className="inline-flex min-h-11 min-w-11 items-center justify-center"><ChevronLeft size={20} aria-hidden /></button>
+        <h2 className="text-center text-[16px] font-semibold">{date.toLocaleDateString(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' })}</h2>
+        <button type="button" aria-label={t('cal.nextMonth')} onClick={() => shift(1)} className="inline-flex min-h-11 min-w-11 items-center justify-center"><ChevronRight size={20} aria-hidden /></button>
+      </div>
+      <div className="grid grid-cols-7 gap-y-1 pb-1 text-center text-[13px] tabular-nums">
+        {[1, 2, 3, 4, 5, 6, 7].map((d) => <span key={d} className="text-[12px] text-ink-secondary">{t(`plan.day.${d}`)}</span>)}
+        {Array.from({ length: lead }, (_, i) => <span key={`l${i}`} />)}
+        {Array.from({ length: days }, (_, i) => {
+          const day = `${first.slice(0, 8)}${String(i + 1).padStart(2, '0')}`
+          return <span key={day} aria-current={day === today ? 'date' : undefined} className={cn('mx-auto grid size-8 place-items-center rounded-pill', day === today && 'bg-accent font-semibold text-accent-ink')}>{i + 1}</span>
+        })}
+      </div>
+    </div>
+  )
+}
+
 export function PlanCalendarScreen() {
   const { t } = useTranslation()
   const { trainingBlocks, saveTrainingBlock: saveLocal, testDays, data } = useAppData()
@@ -115,7 +145,7 @@ export function PlanCalendarScreen() {
   const locked = lockedPlan(block ?? shownBlock(trainingBlocks), mode)
   if (locked) return <PlanLockedPage title={t('cal.title')} block={locked} />
   if (mode === 'off' && !block) return <NoPlanOff title={t('cal.title')} stored={trainingBlocks.length > 0} />
-  if (!block) return <EmptyScreen eyebrow={t('planHub.eyebrow')} title={t('cal.title')} body={t('cal.noBlock')} to="/plan/waehlen" go={t('planHub.empty.cta')} />
+  if (!block) return <EmptyScreen eyebrow={t('planHub.eyebrow')} title={t('cal.title')} body={t('cal.noBlock')} to="/plan/waehlen" go={t('planHub.empty.cta')} top={<EmptyMonth />} />
 
   const end = blockEndDay(block)
   const shown = anchor ?? (today < block.startDay ? block.startDay : today > end ? end : today)
