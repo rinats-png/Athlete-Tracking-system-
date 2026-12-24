@@ -131,8 +131,11 @@ export interface SyncReport {
    *
    * `update_required`: der Server nimmt von dieser App-Fassung nichts mehr an.
    * Hier bleibt alles vorgemerkt und geht nach dem Aktualisieren hinaus.
+   *
+   * `held`: ein anderes Fenster hält den Abgleich seit über einer Minute. Hier
+   * wurde nichts gesendet und nichts geholt.
    */
-  reason: null | 'update_required' | 'offline' | 'not_signed_in' | 'newer_version' | 'other_account' | 'unreadable' | 'storage_full' | 'unknown'
+  reason: null | 'held' | 'update_required' | 'offline' | 'not_signed_in' | 'newer_version' | 'other_account' | 'unreadable' | 'storage_full' | 'unknown'
   /** Der Bestand hat gewechselt (Team beigetreten oder verlassen). */
   poolSwitched?: boolean
 }
@@ -231,10 +234,12 @@ const fail = (reason: SyncReport['reason']): SyncReport => ({ ok: false, pushed:
  *
  * Immer nur EIN Abgleich zugleich, über alle Tabs dieses Geräts
  * (`navigator.locks`, R11.6): zwei gleichzeitige Läufe teilen sich den
- * gemeinsamen Stand im Gerätespeicher.
+ * gemeinsamen Stand im Gerätespeicher. Kommt der andere nicht voran (vom
+ * Browser eingefroren), endet das Warten mit `held`; an der Sperre vorbei
+ * geht nichts.
  */
 export async function syncOnce(target: SyncTarget): Promise<SyncReport> {
-  return withSyncLock(() => asRun(async () => {
+  return withSyncLock(() => asRun(async (): Promise<SyncReport> => {
     // Wer auf die Sperre gewartet hat, während gelöscht wurde, findet den Abgleich ausgeschaltet vor.
     if (!syncEnabled()) return fail('unknown')
     const client = await getSupabase()
@@ -248,14 +253,37 @@ export async function syncOnce(target: SyncTarget): Promise<SyncReport> {
     // Eine Abweisung sieht an ihrer Stelle aus wie ein Serverfehler oder eine abgelaufene Anmeldung.
     const hidden = report.reason == null || report.reason === 'unknown' || report.reason === 'offline' || report.reason === 'not_signed_in'
     return hidden && versionRefusals() > before ? { ...report, ok: false, reason: 'update_required' } : report
-  }))
+  })).catch((error: unknown) => {
+    if (error instanceof SyncHeld) return fail('held')
+    throw error
+  })
 }
 
-/** Sperre für Abgleich, Entscheidungen und den Beitritt zu einem Team; ohne `navigator.locks` (alte Browser) ungesperrt wie bisher. */
+/** Ein anderes Fenster hält die Sperre und gibt sie nicht frei. Ausgeführt wurde nichts. */
+export class SyncHeld extends Error {}
+
+/** So lange wartet ein Lauf auf ein anderes Fenster. */
+const HELD_AFTER_MS = 60_000
+
+/**
+ * Sperre für Abgleich, Entscheidungen und den Beitritt zu einem Team; ohne `navigator.locks` (alte Browser) ungesperrt wie bisher.
+ * Nach {@link HELD_AFTER_MS} ohne Sperre: {@link SyncHeld}. Wer sie einmal hat, wird nicht mehr unterbrochen.
+ */
 export function withSyncLock<T>(run: () => Promise<T>): Promise<T> {
   const locks = lockManager()
   if (!locks?.request) return run()
-  return locks.request('kydon-sync', () => run()) as Promise<T>
+  const waiting = new AbortController()
+  let entered = false
+  const timer = setTimeout(() => waiting.abort(), HELD_AFTER_MS)
+  const locked = locks.request('kydon-sync', { signal: waiting.signal }, () => {
+    entered = true
+    clearTimeout(timer)
+    return run()
+  }) as Promise<T>
+  return locked.catch((error: unknown) => {
+    clearTimeout(timer)
+    throw entered || !waiting.signal.aborted ? error : new SyncHeld()
+  })
 }
 
 /**
@@ -1830,7 +1858,7 @@ export function mineOf(store: StoredData, c: Conflict): Entry | undefined {
  * Geschrieben wird hier nur auf dem Gerät; hoch geht das Ergebnis mit dem
  * nächsten Abgleich, wieder nur gegen den Stand, der hier entschieden wurde.
  * Kommt bis dahin eine weitere fremde Änderung, fragt er noch einmal. Ohne
- * Netz möglich.
+ * Netz möglich. `false`: nicht entschieden. Wirft {@link SyncHeld}.
  */
 export async function resolveConflict(target: SyncTarget, conflict: Pick<Conflict, 'athleteId' | 'area' | 'id'>, choice: Choice): Promise<boolean> {
   return withSyncLock(() => asRun(async () => decideConflict(target, conflict, choice)))

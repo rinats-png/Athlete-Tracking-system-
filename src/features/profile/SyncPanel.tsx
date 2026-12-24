@@ -7,7 +7,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { formatDate } from '@/lib/format'
 import { isSupabaseConfigured } from '@/lib/supabase/client'
 import { currentUser } from '@/lib/supabase/auth'
-import { countPending, onSyncStateChange, readConflicts, readSyncState, resolveConflict, syncOnce, type SyncReport } from '@/lib/supabase/sync'
+import { countPending, onSyncStateChange, readConflicts, readSyncState, resolveConflict, SyncHeld, syncOnce, type SyncReport } from '@/lib/supabase/sync'
 import type { Choice, Conflict } from '@/domain/syncMerge'
 import { UnsentCopies } from './UnsentCopies'
 import { ConflictList } from './ConflictList'
@@ -17,6 +17,8 @@ import { storedUser } from '@/lib/supabase/session'
 import { onSyncPreferenceChange, setSyncEnabled, syncEnabled, syncPausedAt } from '@/lib/supabase/syncPreference'
 import { storeIsForeign } from '@/lib/supabase/syncState'
 import { onSensitiveConsentChange, removalOpen } from '@/lib/sensitiveConsent'
+
+const NOTHING_DONE = { ok: false, pushed: 0, pulled: 0, seriesPushed: 0, seriesPulled: 0, conflicts: [] }
 
 /**
  * Der Abgleich mit dem Konto.
@@ -113,7 +115,7 @@ export function SyncPanel() {
     try {
       outcome = await syncOnce(syncTarget)
     } catch {
-      outcome = { ok: false, pushed: 0, pulled: 0, seriesPushed: 0, seriesPulled: 0, conflicts: [], reason: 'unknown' }
+      outcome = { ...NOTHING_DONE, reason: 'unknown' }
     } finally {
       setBusy(false)
     }
@@ -123,7 +125,10 @@ export function SyncPanel() {
 
   const resolve = async (c: Conflict, choice: Choice) => {
     setBusy(true)
-    const done = await resolveConflict(syncTarget, c, choice).catch(() => false)
+    const done = await resolveConflict(syncTarget, c, choice).catch((error: unknown) => {
+      if (error instanceof SyncHeld) setReport({ ...NOTHING_DONE, reason: 'held' })
+      return false
+    })
     setConflicts(readConflicts())
     if (done) await run()
     else setBusy(false)
@@ -180,6 +185,7 @@ export function SyncPanel() {
             {report?.reason === 'unreadable' && <p className="text-ink-secondary" data-testid="sync-unreadable">{t('syncAttention.unreadable')}</p>}
             {report?.reason === 'not_signed_in' && <p className="text-ink-secondary" data-testid="sync-signed-out">{t('sync.signedOut')}</p>}
             {report?.reason === 'unknown' && <p className="text-ink-secondary" data-testid="sync-failed" role="status">{t('sync.failed')}</p>}
+            {report?.reason === 'held' && <p className="text-ink-secondary" data-testid="sync-held" role="status">{t('syncAttention.held')}</p>}
             {report?.reason === 'storage_full' && <p className="text-ink-secondary" data-testid="sync-storage-full" role="status">{t('syncAttention.storageFull')}</p>}
             {report?.reason === 'update_required' && <p className="text-ink-secondary" data-testid="sync-update-required" role="status">{t('syncAttention.updateRequired')}</p>}
             {report?.reason === 'newer_version' && <p className="text-ink-secondary">{t('storage.newerTitle')}</p>}

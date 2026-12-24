@@ -2,14 +2,13 @@ import { expect, test } from '@playwright/test'
 import { FakeServer, device, filledStore, syncRun, syncState } from './syncServer'
 
 /**
- * Bekannter Rest, Stufe 2: `withSyncLock` wartet ohne Frist auf `navigator.locks`. Hält ein anderes Fenster die Sperre und
- * kommt nicht weiter (vom Browser eingefroren), wartet jeder Abgleich hier für immer. Festgelegt: Nach einer Frist sagt der
+ * `withSyncLock` wartete ohne Frist auf `navigator.locks`. Hielt ein anderes Fenster die Sperre und kam nicht weiter
+ * (vom Browser eingefroren), wartete jeder Abgleich hier für immer. Jetzt: Nach einer Frist sagt der
  * Status es ehrlich, übertragen wird nichts an der Sperre vorbei, und später wird es von selbst noch einmal versucht.
  *
  * Die Uhr ist gestellt (`page.clock`): Die Frist muss über `setTimeout` laufen, `AbortSignal.timeout` sähe sie nicht.
  */
 test('ein anderes Fenster hält den Abgleich und kommt nicht weiter: dieses sagt es, statt endlos zu warten', async ({ browser }) => {
-  test.fail()
   test.setTimeout(90_000)
   const server = new FakeServer()
   const { page, context } = await device(browser, server, filledStore())
@@ -30,4 +29,10 @@ test('ein anderes Fenster hält den Abgleich und kommt nicht weiter: dieses sagt
   await expect(page.getByTestId('sync-status')).not.toHaveAttribute('data-state', 'working')
   expect((await syncState(page)).lastSyncedAt, 'kein «abgeglichen»').toBe(last)
   expect(server.writes.length, 'nichts an der Sperre vorbei').toBe(writes)
+
+  // Das andere Fenster ist zu: Es geht von selbst weiter, ohne dass jemand tippt.
+  await held.close()
+  await page.clock.fastForward('20:00')
+  await expect.poll(async () => (await syncState(page)).lastSyncedAt, { timeout: 20_000 }).not.toBe(last)
+  await expect(page.getByTestId('sync-attention')).toHaveCount(0)
 })

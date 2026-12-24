@@ -1898,6 +1898,7 @@
     "update": "Opdater nu",
     "updating": "Opdaterer …",
     "storageFull": "Der er for lidt hukommelse på denne enhed til at synkronisere. Intet går tabt her, men nye poster når ikke frem til kontoen. Sikkerhedskopiér dine data i profilen, og frigør plads.",
+    "held": "Et andet KYDON-vindue holder synkroniseringen tilbage. Intet går tabt her, men nye poster når ikke frem til kontoen. Luk de andre KYDON-vinduer og faner. Der prøves automatisk igen.",
     "unsentDeleted": "En atlet blev slettet på en anden enhed. Data, der kun fandtes her, er gemt på denne enhed."
   },
   "quickStart": {

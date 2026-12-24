@@ -24,7 +24,7 @@ import { onSyncStateChange, readSyncState, storeIsForeign } from '@/lib/supabase
  * Zurück kommt, was der Mensch wissen muss — und nur das. Ein fehlendes Netz
  * ist kein Hinweis wert, es ist der Normalfall in der Halle.
  */
-export type SyncAttention = null | 'signedOut' | 'conflict' | 'otherAccount' | 'unreadable' | 'newerVersion' | 'updateRequired' | 'storageFull' | 'plans' | 'unsent' | 'unsentDeleted'
+export type SyncAttention = null | 'signedOut' | 'conflict' | 'otherAccount' | 'unreadable' | 'newerVersion' | 'updateRequired' | 'storageFull' | 'held' | 'plans' | 'unsent' | 'unsentDeleted'
 
 /** Was zuletzt gesichert wurde: ein gewechselter Bestand oder ein anderswo gelöschter Athlet. */
 function unsentKind(): 'unsent' | 'unsentDeleted' | null {
@@ -61,7 +61,7 @@ export function useAutoSync(): SyncAttention {
   const first = useRef(true)
   const failures = useRef(0)
 
-  /** Der letzte vollständige Abgleich, als der Speicher nicht reichte. */
+  /** Der letzte vollständige Abgleich, als der Speicher nicht reichte oder ein anderes Fenster ihn hielt. */
   const fullSince = useRef<string | null>(null)
 
   // Ein Konflikt entsteht oder löst sich auch im Profil (SyncPanel) und in anderen Läufen;
@@ -70,7 +70,7 @@ export function useAutoSync(): SyncAttention {
     () =>
       onSyncStateChange(() => {
         const { conflicts, lastSyncedAt } = readSyncState()
-        setAttention((now) => (now == null || now === 'conflict' || (now === 'storageFull' && lastSyncedAt !== fullSince.current) ? (conflicts.length > 0 ? 'conflict' : null) : now))
+        setAttention((now) => (now == null || now === 'conflict' || ((now === 'storageFull' || now === 'held') && lastSyncedAt !== fullSince.current) ? (conflicts.length > 0 ? 'conflict' : null) : now))
       }),
     [],
   )
@@ -112,12 +112,12 @@ export function useAutoSync(): SyncAttention {
       // genau dann muss der Hinweis erscheinen.
       else if (report.reason == null) setAttention(report.conflicts.length > 0 ? 'conflict' : null)
       // offline / unknown: still weiterarbeiten, von selbst noch einmal. Ein voller
-      // Speicher löst sich nicht von selbst: das muss jemand wissen.
+      // Speicher löst sich nicht von selbst, ein eingefrorenes Fenster auch nicht: das muss jemand wissen.
       else {
         failed = true
-        if (report.reason === 'storage_full') {
+        if (report.reason === 'storage_full' || report.reason === 'held') {
           fullSince.current = readSyncState().lastSyncedAt
-          setAttention('storageFull')
+          setAttention(report.reason === 'held' ? 'held' : 'storageFull')
         }
       }
     } catch {

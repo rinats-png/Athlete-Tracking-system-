@@ -1898,6 +1898,7 @@
     "update": "Oppdater nå",
     "updating": "Oppdaterer …",
     "storageFull": "Det er for lite minne på denne enheten til å synkronisere. Ingenting går tapt her, men nye oppføringer når ikke kontoen. Sikkerhetskopier dataene dine i profilen, og frigjør plass.",
+    "held": "Et annet KYDON-vindu holder synkroniseringen tilbake. Ingenting går tapt her, men nye oppføringer når ikke kontoen. Lukk de andre KYDON-vinduene og fanene. Det prøves automatisk på nytt.",
     "unsentDeleted": "En utøver ble slettet på en annen enhet. Data som bare fantes her, er lagret på denne enheten."
   },
   "quickStart": {

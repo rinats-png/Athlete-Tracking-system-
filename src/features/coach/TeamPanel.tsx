@@ -24,7 +24,7 @@ import {
   type TeamError,
   type TeamInvite,
 } from '@/lib/coachStatus'
-import { syncOnce, withSyncLock } from '@/lib/supabase/sync'
+import { SyncHeld, syncOnce, withSyncLock } from '@/lib/supabase/sync'
 import { onSyncPreferenceChange, setSyncEnabled, syncEnabled } from '@/lib/supabase/syncPreference'
 import { deletionOpen } from '@/lib/supabase/deletionNote'
 import { storedUser } from '@/lib/supabase/session'
@@ -88,12 +88,12 @@ function useAfterTeamChange() {
   }
 }
 
-function ErrorLine({ error }: { error: TeamError | null }) {
+function ErrorLine({ error }: { error: TeamError | 'held' | null }) {
   const { t } = useTranslation()
   if (!error) return null
   return (
     <p role="alert" className="text-[12px] text-warning">
-      {t(`team.error.${error}`)}
+      {t(error === 'held' ? 'syncAttention.held' : `team.error.${error}`)}
     </p>
   )
 }
@@ -156,7 +156,7 @@ export function JoinTeam({ initialCode = '' }: { initialCode?: string }) {
   const [carry, setCarry] = useState<'carry' | 'keep' | null>(null)
   const both = useBoth()
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<TeamError | null>(null)
+  const [error, setError] = useState<TeamError | 'held' | null>(null)
   const [joined, setJoined] = useState<string | null>(null)
   const own = athletes.filter((a) => !isBlankPlaceholder(a)).length
   const token = tokenFromInput(code)
@@ -210,6 +210,10 @@ export function JoinTeam({ initialCode = '' }: { initialCode?: string }) {
             const answer = await acceptTeamInvite(token)
             if (!answer.ok) clearCarryChoice()
             return answer
+          }).catch((error: unknown) => {
+            // Ein anderes Fenster hält den Abgleich: beigetreten ist noch niemand.
+            if (error instanceof SyncHeld) return { ok: false as const, reason: 'held' as const }
+            throw error
           })
           if (!r.ok) {
             setError(r.reason)

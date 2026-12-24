@@ -1898,6 +1898,7 @@
     "update": "Mettre à jour",
     "updating": "Mise à jour …",
     "storageFull": "Il n’y a pas assez de mémoire sur cet appareil pour synchroniser. Rien n’est perdu ici, mais les nouvelles entrées n’arrivent pas dans ton compte. Sauvegarde tes données dans le profil et libère de l’espace.",
+    "held": "Une autre fenêtre de KYDON bloque la synchronisation. Rien n’est perdu ici, mais les nouvelles entrées n’arrivent pas dans ton compte. Ferme les autres fenêtres et onglets de KYDON. Un nouvel essai se fera automatiquement.",
     "unsentDeleted": "Un athlète a été supprimé sur un autre appareil. Les données qui n’existaient qu’ici sont enregistrées sur cet appareil."
   },
   "quickStart": {

@@ -1898,6 +1898,7 @@
     "update": "Jetzt aktualisieren",
     "updating": "Wird aktualisiert …",
     "storageFull": "Auf diesem Gerät ist zu wenig Speicher für den Abgleich. Hier geht nichts verloren, aber Neues kommt nicht ins Konto. Sichere deine Daten im Profil und schaffe Platz.",
+    "held": "Ein anderes Fenster von KYDON hält den Abgleich an. Hier geht nichts verloren, aber Neues kommt nicht ins Konto. Schliesse die anderen Fenster und Tabs von KYDON. Es wird von selbst erneut versucht.",
     "unsentDeleted": "Ein Athlet wurde auf einem anderen Gerät gelöscht. Angaben, die nur hier standen, sind auf diesem Gerät gesichert."
   },
   "quickStart": {
