@@ -19,8 +19,10 @@ import { cn } from '@/lib/utils'
  *      Bildschirm dahinter erscheint gar nicht erst — eine gesperrte
  *      Eingabemaske wäre eine Einladung, die Einwilligung als Formalie zu
  *      behandeln.
- *   2. DER WIDERRUF LÖSCHT SOFORT. Er sagt vorher, wie viele Einträge
- *      verschwinden, und danach sind sie weg. Nicht ausgeblendet: weg.
+ *   2. DER WIDERRUF LÖSCHT SOFORT, ABER NUR HIER. Er sagt vorher, wie viele
+ *      Einträge auf diesem Gerät verschwinden. Verschlüsselte Zeilen auf dem
+ *      Server löscht er nicht (docs/sprint/SOFORTKORREKTUR.md §3); die Texte
+ *      dürfen deshalb nie bloss «gelöscht» sagen.
  *   3. DIE FASSUNG ZÄHLT MIT. Ändert sich der Text, gilt die alte Zustimmung
  *      nicht weiter — die App fragt erneut.
  */

@@ -1132,15 +1132,15 @@
     "consent": {
       "title": "Samtykke",
       "subtitle": "Versjon {{version}}",
-      "intro": "For hver kategori enkeltvis, ikke samlet. Uten hake finnes ikke kategorien — ikke nedtonet. Du kan trekke tilbake hvert enkelt samtykke; tilbaketrekkingen sletter oppføringene i denne kategorien umiddelbart.",
+      "intro": "For hver kategori enkeltvis, ikke samlet. Uten hake finnes ikke kategorien — ikke nedtonet. Du kan trekke tilbake hvert enkelt samtykke; tilbaketrekkingen sletter oppføringene i denne kategorien på denne enheten umiddelbart. Det som allerede ligger i andrekopien på serveren, blir der til du sletter andrekopien.",
       "granted": "Gitt {{date}}",
       "missing": "Ikke gitt",
-      "withdrawn": "Trukket tilbake — oppføringene ble slettet",
+      "withdrawn": "Trukket tilbake. Det som allerede ligger i andrekopien på serveren, blir der til du sletter andrekopien.",
       "outdated": "Teksten er endret. Samtykk på nytt.",
       "grant": "Samtykk",
       "withdraw": "Trekk tilbake",
-      "confirm": "Dermed slettes {{count}} oppføringer i denne kategorien endelig. Eksporten på forhånd er din eneste kopi.",
-      "confirmYes": "Trekk tilbake og slett",
+      "confirm": "Dermed slettes {{count}} oppføringer i denne kategorien på denne enheten. Det som allerede ligger i andrekopien på serveren, blir der kryptert til du velger «Slett andrekopien». Tilgang gitt til trenere fjerner du separat. Vil du beholde oppføringene, eksporter dem først.",
+      "confirmYes": "Trekk tilbake og slett her",
       "local": "Disse dataene blir på enheten din. De når andrekopien bare ende-til-ende-kryptert med frasen din — uten frasen forlater ingenting av det denne enheten. Eksporten din inneholder dem fullstendig."
     },
     "categories": {

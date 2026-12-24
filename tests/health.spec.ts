@@ -296,7 +296,7 @@ test.describe('Im Bildschirm', () => {
 
     await page.getByTestId('consent-lab').getByRole('button', { name: 'Widerrufen' }).click()
     await expect(page.getByRole('alert')).toContainText('1')
-    await page.getByRole('button', { name: 'Widerrufen und löschen' }).click()
+    await page.getByRole('button', { name: 'Widerrufen und hier löschen' }).click()
     await expect(page.getByTestId('lab-panel')).toHaveCount(0)
     await page.reload({ waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('lab-panel')).toHaveCount(0)
@@ -350,7 +350,7 @@ test.describe('Im Bildschirm', () => {
 
     // Und der Widerruf nimmt den Abschnitt wieder mit.
     await page.getByTestId('consent-photos').getByRole('button', { name: 'Widerrufen' }).click()
-    await page.getByRole('button', { name: 'Widerrufen und löschen' }).click()
+    await page.getByRole('button', { name: 'Widerrufen und hier löschen' }).click()
     await expect(page.getByTestId('photo-panel')).toHaveCount(0)
   })
 

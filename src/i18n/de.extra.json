@@ -1132,15 +1132,15 @@
     "consent": {
       "title": "Einwilligung",
       "subtitle": "Fassung {{version}}",
-      "intro": "Für jede Kategorie einzeln, nicht pauschal. Ohne Haken ist die Kategorie nicht da — nicht ausgegraut. Du kannst jede einzeln widerrufen; der Widerruf löscht die Einträge dieser Kategorie sofort.",
+      "intro": "Für jede Kategorie einzeln, nicht pauschal. Ohne Haken ist die Kategorie nicht da — nicht ausgegraut. Du kannst jede einzeln widerrufen; der Widerruf löscht die Einträge dieser Kategorie auf diesem Gerät sofort. Was schon in der Zweitschrift auf dem Server liegt, bleibt dort, bis du die Zweitschrift löschst.",
       "granted": "Erteilt am {{date}}",
       "missing": "Nicht erteilt",
-      "withdrawn": "Widerrufen — die Einträge wurden gelöscht",
+      "withdrawn": "Widerrufen. Was davon schon in der Zweitschrift auf dem Server liegt, bleibt dort, bis du die Zweitschrift löschst.",
       "outdated": "Der Text hat sich geändert. Bitte erneut einwilligen.",
       "grant": "Einwilligen",
       "withdraw": "Widerrufen",
-      "confirm": "Damit werden {{count}} Einträge dieser Kategorie endgültig gelöscht. Der Export vorher ist deine einzige Kopie.",
-      "confirmYes": "Widerrufen und löschen",
+      "confirm": "Damit werden {{count}} Einträge dieser Kategorie auf diesem Gerät gelöscht. Was schon in der Zweitschrift auf dem Server liegt, bleibt dort verschlüsselt, bis du «Zweitschrift löschen» wählst. Freigaben an Trainer entziehst du einzeln. Willst du die Einträge behalten, exportiere sie vorher.",
+      "confirmYes": "Widerrufen und hier löschen",
       "local": "Diese Daten bleiben auf deinem Gerät. In die Zweitschrift gehen sie nur Ende-zu-Ende-verschlüsselt mit deiner Phrase — ohne Phrase verlässt nichts davon dieses Gerät. Dein Export enthält sie vollständig."
     },
     "categories": {

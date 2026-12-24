@@ -1132,15 +1132,15 @@
     "consent": {
       "title": "Samtykke",
       "subtitle": "Version {{version}}",
-      "intro": "For hver kategori enkeltvis, aldrig samlet. Uden flueben er kategorien der ikke — den er ikke nedtonet. Du kan tilbagekalde hver enkelt; tilbagekaldelsen sletter kategoriens poster med det samme.",
+      "intro": "For hver kategori enkeltvis, aldrig samlet. Uden flueben er kategorien der ikke — den er ikke nedtonet. Du kan tilbagekalde hver enkelt; tilbagekaldelsen sletter kategoriens poster på denne enhed med det samme. Det, der allerede ligger i andenkopien på serveren, bliver der, indtil du sletter andenkopien.",
       "granted": "Givet den {{date}}",
       "missing": "Ikke givet",
-      "withdrawn": "Tilbagekaldt — posterne blev slettet",
+      "withdrawn": "Tilbagekaldt. Det, der allerede ligger i andenkopien på serveren, bliver der, indtil du sletter andenkopien.",
       "outdated": "Teksten er ændret. Samtyk venligst igen.",
       "grant": "Samtyk",
       "withdraw": "Tilbagekald",
-      "confirm": "Dermed slettes {{count}} poster i denne kategori endeligt. Eksporten forinden er din eneste kopi.",
-      "confirmYes": "Tilbagekald og slet",
+      "confirm": "Dermed slettes {{count}} poster i denne kategori på denne enhed. Det, der allerede ligger i andenkopien på serveren, bliver der krypteret, indtil du vælger »Slet andenkopien«. Adgang givet til trænere fjerner du særskilt. Vil du beholde posterne, så eksportér dem først.",
+      "confirmYes": "Tilbagekald og slet her",
       "local": "Disse data bliver på din enhed. De når kun frem til andenkopien totalsikret krypteret med din frase — uden frasen forlader intet af det denne enhed. Din eksport indeholder dem fuldstændigt."
     },
     "categories": {

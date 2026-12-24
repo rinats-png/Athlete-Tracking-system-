@@ -317,6 +317,31 @@ test.describe('Behebung: Einwilligung', () => {
     expect(mergeConsents(stand, [])).toBe(stand)
   })
 
+  test('falsche Uhr: die bewusste neue Erteilung gilt, ein Widerruf ohne deren Kenntnis geht nicht verloren', () => {
+    const now = Date.parse(AT)
+    const verbinde = (...staende: any[][]) => staende.reduce((x, y) => mergeConsents(x, y, now))
+    const gilt = (c: any[]) => c.length === 1 && c[0].withdrawnAt == null
+    const start = grantConsent(emptyData().athletes[0].health, 'lab', T(-10))
+    // Gerät 1 geht ein Jahr vor und widerruft; Gerät 2 erteilt danach neu, zur richtigen Zeit.
+    const eins = withdrawConsent(start, 'lab', T(525_600))
+    const zwei = grantConsent({ ...start, consents: mergeConsents(start.consents, eins.consents, now) }, 'lab', T(0))
+    for (const c of [verbinde(eins.consents, zwei.consents), verbinde(zwei.consents, eins.consents)]) expect(gilt(c)).toBe(true)
+    // Gerät 3 kannte weder das eine noch das andere und widerruft.
+    const drei = withdrawConsent(start, 'lab', T(0))
+    for (const c of [verbinde(zwei.consents, drei.consents), verbinde(drei.consents, zwei.consents)]) {
+      expect(gilt(c)).toBe(false)
+      expect(c[0].withdrawnAt).toBe(T(0)) // der wirkliche Zeitpunkt bleibt stehen
+      // Auf Dauer, auch wenn die Zeit die falsche Uhr einholt, und gegen jeden der alten Stände.
+      for (const alt of [zwei, eins, start]) for (const m of [mergeConsents(alt.consents, c, now * 2), mergeConsents(c, alt.consents, now * 2)]) expect(gilt(m)).toBe(false)
+      // Und eine erneute Erteilung gilt wieder.
+      const wieder = grantConsent({ ...start, consents: c }, 'lab', T(1))
+      expect(gilt(verbinde(c, wieder.consents))).toBe(true)
+    }
+    // Mit richtigen Uhren bleibt der wirkliche Zeitpunkt.
+    const normal = grantConsent(withdrawConsent(start, 'lab', T(-5)), 'lab', T(0))
+    expect(normal.consents[0].grantedAt).toBe(T(0))
+  })
+
   /** Ein Gerät mit eigenem Speicher und eigenem Bestand, wie die App ihn einarbeitet. */
   async function geraet(name: string, key: CryptoKey | any) {
     const { mergeHealth } = await import('../src/lib/health/sync')

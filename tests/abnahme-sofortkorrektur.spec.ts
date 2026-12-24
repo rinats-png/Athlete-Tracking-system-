@@ -304,7 +304,11 @@ test.describe('In der App', () => {
     await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.quarantine.v1') ?? '')).toContain('s-a')
     await page.goto('/gesundheit', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('consent-symptoms').getByRole('button', { name: 'Widerrufen' }).click()
-    await page.getByRole('button', { name: 'Widerrufen und löschen' }).click()
+    // Auf dem Server wird nichts gelöscht: Beide Texte müssen das sagen.
+    await expect(page.getByTestId('consent-symptoms').getByRole('alert')).toContainText(/auf diesem Gerät gelöscht.*auf dem Server liegt, bleibt/)
+    await page.getByRole('button', { name: 'Widerrufen und hier löschen' }).click()
+    await expect(page.getByTestId('consent-symptoms')).toContainText('auf dem Server liegt, bleibt dort')
+    await expect(page.getByTestId('consent-symptoms')).not.toContainText('wurden gelöscht')
     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].health.consents[0].withdrawnAt)).not.toBeNull()
     expect(await page.evaluate(() => localStorage.getItem('kydon.quarantine.v1') ?? '')).not.toContain('s-a')
   })
@@ -565,7 +569,7 @@ test('geteiltes Gerät in der App: B sieht, dass nichts übertragen wird; A best
   await hinweis.getByRole('button', { name: 'Ja, das sind meine Daten' }).click()
   await expect(hinweis).toHaveCount(0)
   await abmelden()
-  geschrieben.length = 0
+  expect(geschrieben).toEqual([]) // Das Bestätigen selbst überträgt nichts.
   await anmelden('b')
   await expect(hinweis).toContainText('gehören zu einem anderen Konto')
   await expect(hinweis.getByRole('button')).toHaveCount(0)

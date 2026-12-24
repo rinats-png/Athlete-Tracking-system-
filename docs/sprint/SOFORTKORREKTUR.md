@@ -47,9 +47,19 @@ Ablauf in der App geht über Export und Import.
 | N7 | behoben | Ein abgelehnter Import stellt die Ablage auf den Stand davor zurück. |
 | N8 | behoben | Bei einem Bestand aus neuerer Fassung ändert das Anmelden keinen Vermerk. |
 
-**Rest zu N1:** Verglichen werden Gerätezeiten. Geht die Uhr eines Geräts vor und erteilt es **nach** dem Widerruf neu,
-gilt die Erteilung; eine **ältere** Erteilung mit vorgehender Uhr kann einen Widerruf auf einem anderen Gerät nur
-übertreffen, wenn dieses sie noch nicht kannte. Die Löschung auf dem Server (Abschnitt 3) ist unverändert offen.
+## 0b. Nach der dritten Prüfung (`1b7743fb`)
+
+- **R3 behoben:** Eine neue Einwilligung liegt nie vor der letzten bekannten Handlung (`grantConsent`). Sie gilt damit
+  auch nach einem Widerruf mit vorgehender Uhr. Nur dann steht am Vermerk eine Zeit in der Zukunft.
+- **R2 weitgehend behoben:** Eine Erteilung, die über eine Minute in der Zukunft liegt, schlägt einen Widerruf nur, wenn sie
+  erkennbar auf ihn antwortet. Sonst gilt der Widerruf, und zwar dauerhaft und auf allen Geräten.
+- **Rest von R2:** Das Gerät mit der falschen Uhr gleicht erst ab, wenn die Zeit seine Uhr eingeholt hat. Dann sieht die
+  Erteilung echt aus und gilt. Sicher wäre nur ein Vermerk, welchen Widerruf eine Erteilung kannte; das verlangt ein neues Feld
+  im Schema.
+- **R1, Text behoben, Löschung offen:** Die App sagt beim Widerruf in allen 8 Sprachen, dass nur auf diesem Gerät gelöscht wird
+  und die Zweitschrift auf dem Server bleibt, bis man sie löscht. Die **Rechtstexte** sind nicht geändert: Die
+  Datenschutzerklärung nennt das Löschen der Angaben als Weg des Widerrufs. Das braucht eine Entscheidung und rechtliche Prüfung.
+- **Weiter offen:** R4, R5 und die Frage zu N2 stehen in `tests/drittpruefung-sofortkorrektur.spec.ts` als `test.fail`; R6 siehe N4.
 
 ## 1. Wem der Bestand gehört
 
@@ -60,7 +70,7 @@ Geprüft wird vor dem ersten Zugriff auf eine Tabelle.
 - **Zu bestätigen:** Der Bestand war belegt der eigene, aber ein anderes Konto war seither hier; oder dieses Konto hat ihn
   eben eingelesen. Nichts geht hinaus, bis der Mensch bestätigt. Das ist eine Selbstauskunft, kein Nachweis.
 - **Unbekannt:** kein Vermerk. Nichts geht hinaus, kein Knopf; der Hinweis nennt die Namen und den Weg (1a).
-- **Fremd:** Nichts geht hinaus, nichts wird ersetzt, kein Knopf umgeht es.
+- **Fremd:** Nichts geht hinaus, nichts wird ersetzt, kein Knopf. Export und Einlesen umgehen es mit Absicht (R4).
 - **Team-Rest:** wie fremd. Damit ist auch die früher gemeldete Lücke zu, dass der Dokumentenabgleich nach Abmelden
   und Austritt den Team-Bestand ins eigene Konto lud.
 
@@ -136,12 +146,11 @@ auf ein neues Gerät zurück. Von Hand hilft nur «Zweitschrift löschen» (entf
 
 Keine Selbstabnahme; eine erneute unabhängige Prüfung steht aus.
 
-- Ganze Telefonreihe gegen den Produktionsbau, `--trace off`: Exitcode 0, **1672 bestanden, 0 rot,
-  7 übersprungen**. Der Lauf davor hatte einen roten Fall (Gesundheitsabgleich ohne Person); er ist im Code behoben,
-  danach lief die ganze Reihe neu. Darin `health-photos.spec.ts:68` und `trainingFocus.spec.ts:171`, beide unverändert.
+- Ganze Telefonreihe gegen den Produktionsbau, `--trace off`: Exitcode 0, **1687 bestanden, 0 rot,
+  7 übersprungen**; drei der bestandenen Fälle sind als `test.fail` markierte offene Reste (R4, R5, N2). Darin `health-photos.spec.ts:68` und `trainingFocus.spec.ts:171`, beide unverändert.
 - `scripts/cloud/bau.sh` fehlt hier und wurde nur benutzt, nicht eingecheckt. Server: Platzhalter-Adresse, nachgestellt.
 - `npm run lint`, `checkLocale` (7 Sprachen gegen Deutsch): ohne Befund.
 - `npm run security` ist **rot**: `npm audit` meldet Funde in Abhängigkeiten, die dieser Zweig nicht ändert.
-- Das Startpaket misst 1099 KB bei einer Grenze von 1100 KB: Es ist praktisch voll.
+- Das Startpaket misst 1099,5 KB bei einer Grenze von 1100 KB: Es ist praktisch voll.
 - Nicht geprüft: Tablet, Quer- und Desktopprofil, Safari, Firefox, Handy-Tastaturen, echter Supabase-Stapel.
   Die neuen Texte hat niemand muttersprachlich gelesen.
