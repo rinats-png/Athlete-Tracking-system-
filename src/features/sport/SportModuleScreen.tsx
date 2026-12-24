@@ -1,3 +1,4 @@
+import { SportHero } from '@/components/ui/SportHero'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -82,11 +83,22 @@ export function SportModuleScreen() {
         {t('sportModule.scope')}
       </p>
 
+      <SportHero
+        className="mb-4"
+        testId="sport-module-hero"
+        disciplineId={data.profile.disciplineId}
+        categoryId={category}
+        chip={t('sportModule.eyebrow')}
+        title={t('sportModule.coverage', { measured: readout.measured, total: readout.metrics.length })}
+      />
+
       <Panel data-testid="sport-module">
         <PanelHeader
           title={t('sportModule.figures')}
-          subtitle={t('sportModule.coverage', { measured: readout.measured, total: readout.metrics.length })}
         />
+        <div className="mx-4 h-1.5 overflow-hidden rounded-pill bg-surface-sunken" aria-hidden>
+          <div className="h-full bg-[var(--k-green)]" style={{ width: `${(readout.measured / Math.max(1, readout.metrics.length)) * 100}%` }} />
+        </div>
         <div className="px-4 py-3">
           <ul className="divide-y divide-line">
             {readout.metrics.map((metric) => (

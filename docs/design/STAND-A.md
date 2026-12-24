@@ -35,3 +35,4 @@ Nur Chromium, Demobestand. Referenzen liegen privat.
 | 026 Montagsbrief | umgesetzt (Wertkarte); Listen «demnächst messen» nicht als Zeilen |
 | 074 Cockpit | umgesetzt (Wertkarte), Kacheln als Zeilen belassen |
 | 078 Peak Week | umgesetzt (Titelkarte); Kalender der Referenz offen |
+| 079 Sportmodul | umgesetzt (Titelkarte, Fortschritt); Trennung vorhanden/offen als Liste offen |
