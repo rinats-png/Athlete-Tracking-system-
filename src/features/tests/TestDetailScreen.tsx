@@ -198,10 +198,26 @@ export function TestDetailScreen() {
           <section className="order-2" data-testid="test-need">
             <h2 className="section-title">{t('testDetail.needHead')}</h2>
             {/* Ruhige Zeilen direkt auf dem Grund; der Zweck folgt dem Greifbaren. */}
-            <div className="mt-2 border-t border-line [&_dl]:flex [&_dl]:flex-col [&_dl>div]:!border-0 [&_dl>div]:!border-b [&_dl>div]:!border-solid [&_dl>div]:!border-line [&_dl>div]:px-0 [&_[data-field=purpose]]:order-last">
+            <div className="panel mt-2 px-4 [&_dl]:flex [&_dl]:flex-col [&_dl>div]:!border-0 [&_dl>div]:!border-b [&_dl>div]:!border-solid [&_dl>div:last-child]:!border-b-0 [&_dl>div]:!border-line [&_dl>div]:px-0 [&_[data-field=purpose]]:order-last">
               <PreparationPanel test={test} part="short" inGuide={inGuide} />
             </div>
           </section>
+
+          <Button
+            variant="primary"
+            size="md"
+            className="order-2 w-full"
+            onClick={() => {
+              const guide = document.querySelector<HTMLDetailsElement>('[data-testid="test-guide"]')
+              if (!guide) return
+              guide.open = true
+              guide.scrollIntoView({ block: 'start' })
+              guide.querySelector('summary')?.focus({ preventScroll: true })
+            }}
+          >
+            {t('testDetail.openGuide')}
+            <ArrowRight size={16} aria-hidden />
+          </Button>
 
           <section className="order-4 flex flex-col gap-3" data-testid="test-last">
             <h2 className="section-title -mb-1">{t('testDetail.lastHead')}</h2>
