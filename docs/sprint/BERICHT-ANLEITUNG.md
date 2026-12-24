@@ -37,3 +37,9 @@ Ab den Betreiberentscheidungen vom 23.12. (docs/masterauftraege/08-BETREIBERENTS
 wissenschaftlicher Normierung, empirischem Vergleich, Orientierungsvergleich, persönlicher Entwicklung, Zielerreichung und ohne sinnvolle
 Auswertung; Ergebnis des externen Formelvergleichs mit neuen und übereinstimmenden Befunden; tatsächlich integrierte Korrekturen; Status der
 Zahlungs- und Kontofunktionen; Fortschritt der Bewertungsarchitektur. Ein Test kann mehrere Auswertungsarten haben, die Zahlen nicht addieren.
+
+**Designabschnitt** (verbindlich seit 24.12., Abschnitt «Bericht» in [../design/AUFTRAG-17B.md](../design/AUFTRAG-17B.md)), in jedem Bericht
+um 07:00, 13:00 und 19:00 Uhr: Ansichten gesamt · nach Originalvorlage umgesetzt · unabhängig geprüft · zurückgewiesen · integriert ·
+abgenommen · Bewertung der acht Referenzansichten · offene Bildmotive · offene Abweichungen · aktive interne Aufträge · Durchsatz ·
+voraussichtliche Fertigstellung. Der Verbrauch steht nur im Chat, nicht in der Datei. Vergleichstafeln als Dateien an den Betreiber, dazu
+ein mobil nutzbares HTML und ein PDF, je unter 10 MB.
