@@ -695,9 +695,27 @@
     "guideOpen": "Ouvrir",
     "guideHint": "Consignes, comparaison et déroulement.",
     "prepareStart": "Préparer le départ",
-    "needHead": "Ce qu’il te faut",
+    "needHead": "Préparation",
     "lastHead": "Ta dernière valeur",
-    "historyFold": "Évolution et analyse"
+    "historyFold": "Évolution et analyse",
+    "fieldTest": "Test de terrain",
+    "total": "Au total",
+    "lastDistance": "Dernière distance",
+    "track": "Parcours",
+    "schedule": "Horaire",
+    "warmup": "Échauffement et installation",
+    "safetyAndSteps": "Sécurité et déroulement",
+    "noteHeat": "Reporter en cas de forte chaleur.",
+    "noteSpotter": "Nécessite une deuxième personne pour assurer.",
+    "noteRead": "Lis les consignes de sécurité et d’arrêt avant de commencer.",
+    "question": {
+      "distance": "Jusqu’où iras-tu ?",
+      "time": "Quelle est ta vitesse ?",
+      "hold": "Combien de temps tiens-tu ?",
+      "weight": "Quelle charge peux-tu soulever ?",
+      "reps": "Combien de répétitions réussis-tu ?",
+      "height": "À quelle hauteur sautes-tu ?"
+    }
   },
   "emphasis": {
     "title": "Priorité",

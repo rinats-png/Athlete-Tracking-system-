@@ -695,9 +695,27 @@
     "guideOpen": "Abrir",
     "guideHint": "Instrucciones, comparación y procedimiento.",
     "prepareStart": "Preparar inicio",
-    "needHead": "Lo que necesitas",
+    "needHead": "Preparación",
     "lastHead": "Tu último valor",
-    "historyFold": "Evolución y análisis"
+    "historyFold": "Evolución y análisis",
+    "fieldTest": "Prueba de campo",
+    "total": "En total",
+    "lastDistance": "Última distancia",
+    "track": "Recorrido",
+    "schedule": "Horario",
+    "warmup": "Calentamiento y montaje",
+    "safetyAndSteps": "Seguridad y desarrollo",
+    "noteHeat": "Con mucho calor, aplázala.",
+    "noteSpotter": "Necesita una segunda persona de apoyo.",
+    "noteRead": "Lee las indicaciones de seguridad y de interrupción antes de empezar.",
+    "question": {
+      "distance": "¿Hasta dónde llegas?",
+      "time": "¿Qué tan rápido eres?",
+      "hold": "¿Cuánto tiempo aguantas?",
+      "weight": "¿Cuánto peso puedes levantar?",
+      "reps": "¿Cuántas repeticiones logras?",
+      "height": "¿Qué altura saltas?"
+    }
   },
   "emphasis": {
     "title": "Énfasis",

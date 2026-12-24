@@ -695,9 +695,27 @@
     "guideOpen": "Åpne",
     "guideHint": "Veiledning, sammenligning og gjennomføring.",
     "prepareStart": "Forbered start",
-    "needHead": "Dette trenger du",
+    "needHead": "Forberedelse",
     "lastHead": "Din siste verdi",
-    "historyFold": "Utvikling og analyse"
+    "historyFold": "Utvikling og analyse",
+    "fieldTest": "Felttest",
+    "total": "Totalt",
+    "lastDistance": "Siste distanse",
+    "track": "Bane",
+    "schedule": "Tidsplan",
+    "warmup": "Oppvarming og oppsett",
+    "safetyAndSteps": "Sikkerhet og gjennomføring",
+    "noteHeat": "Utsett ved sterk varme.",
+    "noteSpotter": "Krever en ekstra person som sikring.",
+    "noteRead": "Les sikkerhets- og avbruddsanvisningene før start.",
+    "question": {
+      "distance": "Hvor langt kommer du?",
+      "time": "Hvor rask er du?",
+      "hold": "Hvor lenge holder du?",
+      "weight": "Hvor mye vekt klarer du?",
+      "reps": "Hvor mange repetisjoner klarer du?",
+      "height": "Hvor høyt hopper du?"
+    }
   },
   "emphasis": {
     "title": "Vektlegging",

@@ -2,11 +2,11 @@ import { testOf } from '@/data/testCatalog'
 import { testTrend } from '@/domain/analytics'
 import { WithoutValueList } from '@/features/shared/WithoutValueList'
 import { comparableResults } from '@/domain/change'
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { ScrollRegion } from '@/components/ui/ScrollRegion'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowDownRight, ArrowRight, Info, MapPin, Package, Plus, ShieldCheck, Target, Timer, UserCheck } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ChangePill } from '@/components/charts/ChangePill'
 import { Umbruch } from '@/components/ui/Umbruch'
@@ -14,11 +14,10 @@ import { Button } from '@/components/ui/Button'
 import { TrendChart } from '@/components/charts/TrendChart'
 import { splitTitle } from '@/features/diagnostics/splitTitle'
 import { assessPerformance } from '@/domain/performanceAssessment'
-import { CoverImage } from '@/components/ui/CoverImage'
-import { NEUTRAL_IMAGE } from '@/data/exerciseImages'
 import { localDay } from '@/domain/diary'
 import { Fold } from './Fold'
 import { heatSensitive, matchingReferences, needsEffortConfirmation } from './preparation'
+import { heroQuestion, onTrack, usesSpotter } from './detailSummary'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { GoalBlock } from '@/features/shared/GoalBlock'
@@ -30,11 +29,10 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { describeTest } from '@/domain/testModel'
 import { RuleStatusNote } from '@/features/shared/RuleStatusNote'
 import { rateResult } from '@/domain/rating'
-import { ProcedurePanel, ProcedureSteps, SafetyNotice, useOpenSteps } from './ProcedurePanel'
+import { ProcedurePanel, ProcedurePrepare, ProcedureSteps, SafetyNotice, useOpenSteps } from './ProcedurePanel'
 import { timeNeeded } from '@/domain/testPreparation'
-import { timeSummary } from './timeText'
+import { showSpan } from './timeText'
 import { ownSummary, PreparationPanel } from './PreparationPanel'
-import { testImageUrl } from '@/data/testImages'
 import { formatDate, formatNumber } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { centerLabel, centerText, DeviationNote, personsText } from '@/features/shared/BenchmarkRow'
@@ -70,6 +68,7 @@ export function TestDetailScreen() {
 
   const [guide, setGuide] = useState<{ slug: string; open: boolean } | null>(null)
   const openSteps = useOpenSteps(model?.test)
+  const safetyRef = useRef<HTMLHeadingElement>(null)
   if (!model) {
     return (
       <Panel className="p-6">
@@ -103,11 +102,9 @@ export function TestDetailScreen() {
   const category = t(`categories.${test.category}`)
   const dimension = t(`dimensions.${test.dimension}`)
   // Kennung «Bereich / Ort», nie zweimal dasselbe Wort.
-  const eyebrow = [category, !category.split(' / ').includes(dimension) ? dimension : null, test.setting === 'lab' ? t('tests.labSetting') : null]
+  const eyebrow = [category, !category.split(' / ').includes(dimension) ? dimension : null, test.setting === 'lab' ? t('tests.labSetting') : t('testDetail.fieldTest')]
     .filter(Boolean)
     .join(' / ')
-  const image = testImageUrl(test.slug)
-  const hasImage = image != null && image !== NEUTRAL_IMAGE
 
   const urgent = needsEffortConfirmation(test) || heatSensitive(test)
   // Vor der ersten Messung steht die Anleitung offen. Wiederholt sie Sätze der
@@ -117,65 +114,134 @@ export function TestDetailScreen() {
   const inGuide = guide?.slug === test.slug ? guide.open : latest == null
 
   const [name, note] = splitTitle(pick(test.name, locale))
-  // In der Pille nur eine Dauer, die für sich stimmt: ohne «+ Aufwärmen», «+ deine Zeit».
-  // Die ganze Angabe samt Herkunft steht unter «Das brauchst du».
   const time = timeNeeded(test.slug)
-  const clock = time?.total && !time.own && time.extra.length === 0 ? timeSummary(time, t) : null
+  // Testdauer (in der Bildkarte) und Gesamtdauer (in der Kachel) sind zweierlei.
+  const testSpan = time?.parts.find((p) => p.key === 'test')?.span
+  const chip = testSpan ? t('prep.time.part.test', { time: showSpan(testSpan, t) }) : category
+  // Ein Klammerzusatz, der nur die Dauer nennt, steht in der Bildkarte; vorgelesen wird er weiter mit dem Titel.
+  const noteInHero = note != null && testSpan != null && /\d/.test(note)
+  const question = heroQuestion(test)
+  const total = time?.total
+  const spotter = usesSpotter(test)
+  const goToSafety = () => {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    safetyRef.current?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
+    safetyRef.current?.focus({ preventScroll: true })
+  }
   // Differenz zur letzten vergleichbaren Messung, ohne Urteil.
   const previous = latest ? assessPerformance(data.results, latest, { context, maxAge: coachMaxAge }).previous : null
   const withoutValue = latest == null && data.results.some((r) => r.testSlug === slug && r.score == null)
 
   return (
     <>
-      <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
-        <Link to="/diagnostik">
-          <ArrowLeft size={14} aria-hidden />
-          {t('diag.eyebrow')}
-        </Link>
-      </Button>
       <header className="mb-4">
         <span className="eyebrow">{eyebrow}</span>
         <h1 className="mt-1 hyphens-auto [overflow-wrap:anywhere] font-display text-[clamp(28px,7.7vw,40px)] leading-[1.1] font-bold">
           <Umbruch text={name} />
-          {/* Klammerzusatz (Gerät, Dauer) als Unterzeile, wie auf der Ergebnisseite. */}
-          {note && <>{' '}<span className="mt-1 block text-[17px] leading-snug font-semibold tracking-normal text-ink-secondary sm:text-[19px]">{note}</span></>}
+          {note && <>{' '}<span className={noteInHero ? 'sr-only' : 'mt-1 block text-[17px] leading-snug font-semibold tracking-normal text-ink-secondary sm:text-[19px]'}>{note}</span></>}
         </h1>
       </header>
 
-      {/* Schmal in der Reihenfolge der Fragen (`order`), breit links der Weg zum
-          Start, rechts Material, Stand und Belege. */}
-      <div className="flex flex-col gap-6 lg:grid lg:grid-cols-2 lg:items-start [&_section]:min-w-0" data-testid="preparation">
-        <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">
-          <div className="order-1 flex min-w-0 flex-col gap-3">
-            {/* Die Hinweise vor der Taste: bei Belastung das Dringende, sonst alles. */}
-            <SafetyNotice test={test} part={urgent ? 'urgent' : undefined} field={!urgent} inGuide={inGuide} />
+      <div className="flex flex-col gap-6 [&_section]:min-w-0" data-testid="preparation">
+        <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[1.2fr_1fr] lg:items-start lg:gap-[22px]">
+          <div className="flex min-w-0 flex-col gap-2.5">
+            {/* Kein Motiv, bis Herkunft und Rechte eines Fotos geklärt sind (Bildregister): ruhige Fläche. */}
+            <button type="button" onClick={goToSafety} className="measure-hero flex min-h-[156px] w-full flex-col items-start justify-between gap-4 rounded-[23px] p-[18px] text-left lg:min-h-[230px] lg:p-[27px]" data-testid="test-detail-hero">
+              <span className="flex w-full items-start justify-between gap-3">
+                <span className="hero-chip">{chip}</span>
+                <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-[rgb(17_35_25/0.6)]"><ArrowDownRight size={17} /></span>
+              </span>
+              <span className="block max-w-[390px] text-[clamp(22px,6.4vw,26px)] leading-[1.08] font-bold tracking-[-0.035em] text-balance hyphens-auto [overflow-wrap:anywhere] lg:text-[35px]">
+                {question ? t(`testDetail.question.${question}`) : measured}
+              </span>
+            </button>
 
-            <div className="measure-hero flex flex-col items-start justify-between gap-6 p-[18px] sm:p-6 before:!bg-[linear-gradient(90deg,rgb(10_36_27/0.88),rgb(10_36_27/0.68)_55%,rgb(10_36_27/0.12))]" data-testid={hasImage ? 'test-detail-hero' : undefined}>
-              {/* Motiv nach rechts gerückt und aufgehellt: links steht die Schrift. */}
-              {hasImage && <CoverImage src={image} className="measure-hero__img !left-[18%] !w-[82%] !object-center !brightness-150 [mask-image:linear-gradient(90deg,transparent,#000_45%)]" lazy={false} />}
-              <p className="hero-chip">{clock ?? t('testDetail.measuredHead')}</p>
-              <div className="w-full">
-                <div className="max-w-[30rem] [text-shadow:0_0_8px_rgb(10_36_27),0_0_16px_rgb(10_36_27)]" data-testid="test-measured">
-                  {clock && <p className="text-[13px] font-semibold text-ink-secondary">{t('testDetail.measuredHead')}</p>}
-                  <h2 className="text-[clamp(26px,7.4vw,32px)] leading-[1.08] font-bold tracking-[-0.035em] text-balance hyphens-auto [overflow-wrap:anywhere]">{measured}</h2>
-                  {ownSummary(test, locale) && <p className="mt-1.5 text-[14px] leading-snug text-ink-secondary">{ownSummary(test, locale)}</p>}
-                </div>
-                <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
-                  <Link to={`/tests/${test.slug}`} className="k-action inline-flex min-h-[46px] max-w-full items-center gap-2.5 rounded-pill px-5 py-2 text-[15px] leading-tight font-bold">
-                    {t('testDetail.prepareStart')}
-                    <ArrowRight size={18} aria-hidden className="shrink-0" />
-                  </Link>
-                  <Link to={`/tests/${test.slug}#ergebnis-erfassen`} className="inline-flex min-h-11 items-center text-[15px] font-semibold text-ink-secondary underline-offset-4 hover:underline">
-                    {t('prep.enterExisting')}
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {urgent && <SafetyNotice test={test} part="rest" field inGuide={inGuide} />}
+            <dl className="flex flex-wrap items-stretch gap-2.5" data-testid="test-facts">
+              {total && (
+                <Stat label={t('testDetail.total')}>
+                  <span className="readout text-[25px] leading-none font-bold">{total.lo == null || total.lo === total.hi ? total.hi : `${total.lo}–${total.hi}`}</span>{' '}
+                  <span className="text-[16px]">{total.unit}</span>
+                  {(total.lo == null || time?.atLeast || time?.own || time?.extra.length) ? (
+                    <span className="mt-1 block text-[12px] leading-snug text-ink-secondary">
+                      {[total.lo == null ? t('prep.time.upTo', { time: showSpan(total, t) }) : null, time.atLeast ? t('prep.time.atLeast', { time: showSpan(total, t) }) : null, time.own ? `+ ${t(`prep.time.own.${time.own}`)}` : null, ...time.extra.map((key) => `+ ${t(`prep.time.extra.${key}`)}`)].filter(Boolean).join(' ')}
+                    </span>
+                  ) : null}
+                </Stat>
+              )}
+              <Stat label={t(test.primaryMetric === 'distanceM' ? 'testDetail.lastDistance' : 'testDetail.latest')}>
+                {latest ? (
+                  <Link to={`/ergebnis/${latest.id}`} className="readout inline-flex min-h-11 min-w-11 items-center text-[25px] leading-none font-bold [overflow-wrap:anywhere]">{formatResultValue(latest, locale, data.profile.unitSystem)}</Link>
+                ) : (
+                  <span className="readout inline-flex min-h-11 items-center text-[25px] leading-none font-bold">–</span>
+                )}
+              </Stat>
+            </dl>
           </div>
 
-          <div className="order-3 flex min-w-0 flex-col gap-4">
+          <div className="flex min-w-0 flex-col gap-3">
+            <section data-testid="test-need">
+              <h2 className="section-title">{t('testDetail.needHead')}</h2>
+              <div className="panel mt-2 px-[15px] py-0.5">
+                <PreparationPanel
+                  test={test}
+                  part="short"
+                  inGuide={inGuide}
+                  rows={{
+                    only: ['material', 'duration'],
+                    icons: { material: onTrack(test) ? <MapPin size={20} /> : <Package size={20} />, duration: <Timer size={20} /> },
+                    labels: { material: onTrack(test) ? t('testDetail.track') : undefined, duration: t('testDetail.schedule') },
+                  }}
+                />
+              </div>
+            </section>
+            <p className="flex gap-2.5 rounded-[23px] bg-[var(--k-tone-note)] p-[17px] text-[13px] leading-relaxed text-[color:var(--k-tone-note-ink)]" data-testid="prep-note">
+              <Info size={18} aria-hidden className="mt-px shrink-0" />
+              <span className="min-w-0 hyphens-auto">
+                {[heatSensitive(test) ? t('testDetail.noteHeat') : null, spotter ? t('testDetail.noteSpotter') : null, t('testDetail.noteRead')].filter(Boolean).join(' ')}
+              </span>
+            </p>
+            <Button type="button" className="min-h-[49px] w-full rounded-pill text-[14px] font-bold whitespace-normal" onClick={goToSafety}>
+              {t('testDetail.safetyAndSteps')}
+              <ShieldCheck size={18} aria-hidden />
+            </Button>
+            <Link to={`/tests/${test.slug}#ergebnis-erfassen`} className="inline-flex min-h-[49px] w-full items-center justify-center gap-2.5 rounded-pill bg-accent-quiet px-4 py-2 text-center text-[14px] font-bold text-accent-text">
+              {t('prep.enterExisting')}
+              <Plus size={18} aria-hidden className="shrink-0" />
+            </Link>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[1.2fr_1fr] lg:items-start lg:gap-[22px]">
+          <div className="flex min-w-0 flex-col gap-4">
+            {/* Alle Sicherheits- und Abbruchhinweise, offen und gegliedert, vor dem Start. */}
+            <section>
+              <h2 ref={safetyRef} tabIndex={-1} className="section-title scroll-mt-4">{t('testDetail.safetyAndSteps')}</h2>
+              <div className="mt-2 flex flex-col [&>*+*]:rounded-t-none [&>*:has(+*)]:rounded-b-none [&>*+*]:border-t [&>*+*]:border-[color:color-mix(in_srgb,var(--k-tone-note-ink)_25%,transparent)]">
+                {urgent && <SafetyNotice test={test} part="urgent" inGuide={inGuide} />}
+                <SafetyNotice test={test} part={urgent ? 'rest' : undefined} field inGuide={inGuide} />
+              </div>
+            </section>
+
+            <div className="panel px-[15px] py-0.5">
+              <PreparationPanel
+                test={test}
+                part="short"
+                inGuide={inGuide}
+                rows={{
+                  only: ['purpose', 'suitability'],
+                  icons: { purpose: <Target size={20} />, suitability: <UserCheck size={20} /> },
+                  labels: { purpose: t('testDetail.measuredHead') },
+                  purposeHead: <span className="block text-[17px] leading-snug font-bold text-ink">{measured}</span>,
+                  purposeTail: ownSummary(test, locale) && <span className="block">{ownSummary(test, locale)}</span>,
+                }}
+              />
+            </div>
+
+            {procedureFor(test).procedure.prepare.length > 0 && (
+              <Fold title={t('testDetail.warmup')} testId="test-warmup">
+                <ProcedurePrepare test={test} />
+              </Fold>
+            )}
             {steps && <ProcedureSteps test={test} steps={steps} />}
             <Fold
               title={t('testDetail.guide')}
@@ -188,22 +254,20 @@ export function TestDetailScreen() {
             >
               <PreparationPanel test={test} part="more" inGuide={inGuide} />
               <div className="border-t border-line">
-                <ProcedurePanel test={test} bare stepsAbove={steps != null} />
+                <ProcedurePanel test={test} bare stepsAbove={steps != null} prepareAbove />
               </div>
             </Fold>
+
+            <Button asChild className="min-h-[49px] w-full rounded-pill text-[15px] font-bold whitespace-normal">
+              <Link to={`/tests/${test.slug}`}>
+                {t('testDetail.prepareStart')}
+                <ArrowRight size={18} aria-hidden />
+              </Link>
+            </Button>
           </div>
-        </div>
 
-        <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">
-          <section className="order-2" data-testid="test-need">
-            <h2 className="section-title">{t('testDetail.needHead')}</h2>
-            {/* Ruhige Zeilen direkt auf dem Grund; der Zweck folgt dem Greifbaren. */}
-            <div className="mt-2 border-t border-line [&_dl]:flex [&_dl]:flex-col [&_dl>div]:!border-0 [&_dl>div]:!border-b [&_dl>div]:!border-solid [&_dl>div]:!border-line [&_dl>div]:px-0 [&_[data-field=purpose]]:order-last">
-              <PreparationPanel test={test} part="short" inGuide={inGuide} />
-            </div>
-          </section>
-
-          <section className="order-4 flex flex-col gap-3" data-testid="test-last">
+          <div className="flex min-w-0 flex-col gap-6">
+          <section className="flex flex-col gap-3" data-testid="test-last">
             <h2 className="section-title -mb-1">{t('testDetail.lastHead')}</h2>
             {withoutValue ? (
               <Panel>
@@ -268,7 +332,7 @@ export function TestDetailScreen() {
             )}
           </section>
 
-          <div className="order-5 flex min-w-0 flex-col gap-3">
+          <div className="flex min-w-0 flex-col gap-3">
           <Fold title={t('testInfo.protocol')} testId="test-protocol">
             <dl className="grid grid-cols-2 gap-x-4 gap-y-2 px-[18px] py-3 text-[13px] sm:grid-cols-3">
               <Fact label={t('testInfo.unit')} value={test.primaryUnit} />
@@ -375,6 +439,7 @@ export function TestDetailScreen() {
             )}
           </Fold>
           </div>
+          </div>
         </div>
       </div>
     </>
@@ -389,6 +454,15 @@ function repeats(steps: string[], instructions = ''): boolean {
     const sentence = s.trim().replace(/[.!?]$/, '')
     return sentence.length >= 25 && instructions.includes(sentence)
   }))
+}
+
+function Stat({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="min-w-0 flex-[1_1_8rem] rounded-[23px] bg-accent-quiet px-[17px] py-3.5">
+      <dt className="text-[13px] leading-snug text-ink-secondary hyphens-auto">{label}</dt>
+      <dd className="mt-1.5 min-w-0 [overflow-wrap:anywhere]">{children}</dd>
+    </div>
+  )
 }
 
 function Fact({ label, value }: { label: string; value: string }) {
