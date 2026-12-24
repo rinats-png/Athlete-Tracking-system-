@@ -1,4 +1,4 @@
-# Übergabe P0-C (Stand 23.12.2026, Zweig cloud/p0-kontowechsel, 3e44215c)
+# Übergabe P0-C (Stand 24.12.2026, Zweig cloud/p0-kontowechsel, 44650b0b)
 
 ## Fertig, nicht abgenommen
 - BR-a, BR-b, BR-c der Fremdprüfung (4030ccb5): `place.ts` noteUnowned(account), `demoStore.ts`, `unowned.ts` backupAnswers (6 s). `sync-besitz:473` angeglichen.
@@ -7,9 +7,9 @@
   2. fremdpruefung-loeschen K1/K5: der Aufbau legt TRAINER einen eigenen Bestand an; der des anderen wartet auf seinem Platz (K1 prüft das zusätzlich).
   3. sync-eingabe 164: verdeckt bleibt, bis der eigene Bestand wieder da ist; danach steht die Eingabe noch da und geht zu Bea.
   4. security 179: `kydon.reserve` ist Füllung, jeder Start legt sie neu an; der Fall prüft, dass nur Füllung darin steht.
-- Z1, Z2, Z3a der Zweitschrift (0a6da064).
+- Z1, Z2, Z3a der Zweitschrift (0a6da064), ZN-a bis ZN-d (44650b0b): `foreignStore.ts` keptOf mit `seen`, noteCopy(grow), leerer Anfang mit neuer Kennung; `domain/unsent.ts` withEntered nimmt Name, Notiz, Profil. `exportAthleteJson`/`importAthleteJson` sind jetzt wartend (Startpaket).
 
-## Geprüft (Bau dist-14)
+## Geprüft (Bau dist-14, betroffene erneut auf dist-15)
 Kein roter Fall in den letzten Läufen von: alteApp, besitzer-rueckfrage, fremdpruefung-besitzer, -zweitschrift, -loeschen, kontobindung, fassungswechsel, konto-loeschen, geraet-raeumen, raeumen, sync-abmelden, sync-besitz, zwei-reiter*, backup, geloescht-zweitschriften, platzReserve, loading, security, sync-eingabe, widerrufKopien, health*, gesundheit*, sync-gesundheit, sync-einwilligung.
 Kein voller Lauf aller Prüffälle. Kein echter Server, nur der nachgestellte.
 
