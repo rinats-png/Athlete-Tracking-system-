@@ -1,3 +1,7 @@
+import { formatResultValue, isFineDistance } from '@/lib/resultView'
+import { chartScale } from '@/lib/format'
+import { comparableResults } from '@/domain/change'
+import { DeepChart } from '@/components/charts/DeepChart'
 import { latestStand } from '@/domain/protocolMatch'
 import { levelText } from '@/features/shared/levelText'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
@@ -94,6 +98,8 @@ export function AnalysisHome() {
     <>
       <ScreenHeader eyebrow={t('analysisHome.eyebrow')} title={t('analysisHome.title')} intro={t('analysisHome.intro')} />
       <AnalysisTabs active="profile" />
+
+      <CourseCard />
 
       {/* Ein Blickfang: die Entwicklungsmöglichkeiten. Darunter Stärken und Empfehlung. */}
       <section className="panel mb-3 pt-[18px] pb-2" data-testid="analysis-potential">
@@ -208,6 +214,40 @@ export function AnalysisHome() {
       <h2 className="section-title mt-8">{t('analysisHome.deepDive')}</h2>
       <AnalysisDeepDive />
     </>
+  )
+}
+
+/** Verlauf des am öftesten gemessenen Tests: nur vergleichbare Messungen, ohne Urteil (das steht am Ergebnis). */
+function CourseCard() {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const { data } = useAppData()
+  const series = useMemo(() => {
+    const slugs = [...new Set(data.results.filter((r) => r.score != null && getTest(r.testSlug)).map((r) => r.testSlug))]
+    return slugs
+      .map((slug) => {
+        const latest = latestStand(data.results.filter((r) => r.testSlug === slug && r.score != null))
+        return latest ? comparableResults(data.results, slug, undefined, latest) : []
+      })
+      .sort((a, b) => b.length - a.length)[0]
+  }, [data.results])
+  if (!series || series.length < 2) return null
+  const last = series[series.length - 1]
+  const test = getTest(last.testSlug)!
+  const scale = chartScale(test.primaryUnit, data.profile.unitSystem, last.score ?? 0, isFineDistance(test.slug))
+  return (
+    <Link to={`/ergebnis/${last.id}`} className="deep-card mb-3 block p-5" data-testid="analysis-course">
+      <h2 className="eyebrow">{pick(test.name, locale)}</h2>
+      <p className="readout mt-2 text-[40px] leading-none font-bold tracking-[-0.03em]">{formatResultValue(last, locale, data.profile.unitSystem)}</p>
+      <DeepChart
+        points={series.map((r) => ({ performedAt: r.performedAt, value: (r.score as number) * scale.factor, testSlug: r.testSlug, protocol: r.protocol }))}
+        unit={scale.unit}
+        locale={locale}
+        label={t('development.chart', { test: pick(test.name, locale) })}
+        height={150}
+        emphasizeLast
+      />
+    </Link>
   )
 }
 
