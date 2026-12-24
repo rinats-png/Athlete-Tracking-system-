@@ -1,4 +1,4 @@
-# Übergabe Fremdprüfung (24.12., 02:15 UTC)
+# Übergabe Fremdprüfung (24.12., 01:50 UTC)
 
 **Ziel:** Fehler finden, nicht bestätigen. Keine Behebung; Push nur auf `cloud/abnahme-abgleich`. Bericht: `FREMDPRUEFUNG-P0.md`.
 
