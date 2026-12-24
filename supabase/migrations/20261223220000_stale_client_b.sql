@@ -242,7 +242,7 @@ create trigger a_stale_withdrawal before update on public.ai_consents for each r
   when (old.withdrawn_at is not null and new.withdrawn_at is null) execute function public.stale_consent_skip();
 
 -- RÜCKBAU, ohne Datenverlust. Folge: …230000, …220000, …210000, …200000; die erste Anweisung erzwingt sie. In EINER Transaktion ausführen.
---   do $$ begin if to_regprocedure('public.stale_without_document(uuid, text)') is not null then raise exception 'Zuerst 20261223230000 zurückbauen'; end if; end $$;
+--   do $$ begin if to_regprocedure('public.stale_series_insert()') is not null then raise exception 'Zuerst 20261223230000 zurückbauen'; end if; end $$;
 --   drop trigger a_stale_health on public.athlete_documents;  drop trigger a_stale_health on public.athlete_series;
 --   drop trigger a_stale_health on public.health_entries;     drop trigger a_stale_health on public.health_shares;
 --   drop trigger a_stale_withdrawal on public.sensitive_consents;  drop trigger a_stale_withdrawal on public.ai_consents;

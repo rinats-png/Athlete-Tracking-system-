@@ -11,7 +11,7 @@
 -- NICHT HIER: B3 (Löschschutz nach der Kontolöschung). Er gehört zum Aufruf in `delete-account` und zu einem
 -- Bildschirm in der App, beides nicht Teil dieses Auftrags.
 --
--- SPERREN, immer in dieser Folge: Dokument · Zähler · Gesundheitszeilen.
+-- SPERREN, immer in dieser Folge: Zähler · Dokument · Gesundheitszeilen (siehe …200000).
 -- Keine neue Tabelle, keine Änderung an Tabellenrechten oder Zeilenregeln. Zweimal ausführbar.
 -- =============================================================================
 
@@ -65,10 +65,10 @@ begin
   if p_expected is null or p_seen is null then
     raise exception 'Revision und Lesestand sind Pflicht' using errcode = '22004';
   end if;
+  perform public.lock_sync_revision(p_owner);  -- prüft can_use_pool; der Zähler immer zuerst
   select * into v_doc from public.athlete_documents d
    where d.owner_id = p_owner and d.athlete_id = p_athlete_id for update;
   v_found := found;
-  perform public.lock_sync_revision(p_owner);  -- prüft can_use_pool
   if not v_found then return jsonb_build_object('status', 'gone'); end if;
   if v_doc.deleted_at is not null then
     return jsonb_build_object('status', 'same', 'revision', v_doc.revision);

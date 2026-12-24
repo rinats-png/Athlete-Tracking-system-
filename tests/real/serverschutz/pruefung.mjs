@@ -2,9 +2,10 @@
 //   bash tests/real/serverschutz/stapel.sh <ordner>   und dann   set -a; . <ordner>/stapel.env; node --test tests/real/serverschutz/pruefung.mjs
 // Ohne «.test» im Namen: Der normale Playwright-Lauf lädt sonst die Datei (testDir ./tests) und startet die Fälle ohne Stapel.
 // SSZ_SRV1=1, wenn zusätzlich die drei SRV-1-Migrationen eingespielt sind (nur dann gibt es `health_layer_consents`).
-import { execFileSync } from 'node:child_process'
+import { execFile, execFileSync } from 'node:child_process'
 import { createHmac, randomUUID } from 'node:crypto'
 import { test } from 'node:test'
+import { promisify } from 'node:util'
 import assert from 'node:assert/strict'
 
 const { SSZ_REST: REST, SSZ_AUTH: AUTH, SSZ_JWT: SECRET } = process.env
@@ -400,19 +401,17 @@ test('C: Geräumtes legt die alte App nicht neu an und erfährt es; neue Persone
   const einfuegen = (id, document, app = 'alt') => rest(k, 'POST', 'athlete_documents', { body: doc(k, id, app === 'alt' ? 42 : 56, document), app })
   assert.equal((await einfuegen('athlete-1', { name: 'alt', createdAt: vor(200) })).status, 409)
   await reihe(k, [zeile(k, 'athlete-1', 'workout', 'w1', { n: 1 }), zeile(k, 'bleibt', 'workout', 'w2', { n: 2 })])
-  // Gesundheitszeilen ohne Person werden nicht mit Erfolg verschluckt: Das Paket scheitert ganz und sichtbar.
-  const paket = await rest(k, 'POST', 'health_entries?on_conflict=owner_id,athlete_id,entry_id', { body: [gesund(k, 'bleibt', 'h2'), gesund(k, 'athlete-1', 'h1')], prefer: UPSERT })
-  assert.equal(paket.status, 409)
-  assert.equal(sql(`select count(*) from public.health_entries where owner_id='${k.id}'`), '0')
-  await akte(k, [gesund(k, 'bleibt', 'h2')])
+  // Gesundheitszeilen kommen an: Verschlucken wäre still, Abweisen hielte die übrigen Personen auf.
+  await akte(k, [gesund(k, 'athlete-1', 'h1'), gesund(k, 'bleibt', 'h2')])
   assert.equal(sql(`select string_agg(entry_id, ',') from public.athlete_series where owner_id='${k.id}'`), 'w2')
-  assert.equal(sql(`select string_agg(entry_id, ',') from public.health_entries where owner_id='${k.id}'`), 'h2')
+  assert.equal(sql(`select string_agg(entry_id, ',' order by entry_id) from public.health_entries where owner_id='${k.id}'`), 'h1,h2')
   // Vorhandene Dokumente alter Personen bleiben für die alte App schreibbar.
   assert.equal((await einfuegenErsetzen(k, 'bleibt', 56, { name: 'y', createdAt: vor(300) })).length, 1)
   // Eine andere, neue Person unter derselben Kennung.
   okay(await einfuegen('athlete-1', { name: 'Neu', createdAt: vor(0) }))
   await reihe(k, [zeile(k, 'athlete-1', 'workout', 'w9', { n: 9, createdAt: vor(0) }), zeile(k, 'athlete-1', 'workout', 'w1', { n: 1, createdAt: vor(150), updatedAt: vor(0) })])
   assert.equal(inhalt(k, 'w1'), '', 'die Zeile ist älter als diese Person')
+  assert.deepEqual((await offene(k)).map((h) => [h.entry_id, h.payload.n]), [['w1', 1]])
   await reihe(k, [zeile(k, 'athlete-1', 'workout', 'w9', { n: 10 })])
   assert.equal((await lesen(k, 'athlete-1')).document.name, 'Neu')
   assert.equal(inhalt(k, 'w9'), '10|t')
@@ -472,4 +471,70 @@ test('Fremde und Trainer erfahren aus dem Einfügen nichts: gleiche Antwort mit 
     assert.ok(alle.flat().every(([status]) => status === 403), JSON.stringify(alle))
     assert.deepEqual([alle[1], alle[2]], [alle[0], alle[0]])
   }
+})
+
+test('C3: Zweifelhaftes von athlete-1 wird aufgehoben, übernommen oder verworfen und fragt danach nicht wieder; andere Kennungen nie', async () => {
+  const vor = (tage) => new Date(Date.now() - tage * 86400000).toISOString()
+  const k = await konto()
+  await anlegen(k, 'athlete-1', 56, {})
+  assert.equal((await loeschen(k, k.id, 'athlete-1')).status, 'ok')
+  sql(`update public.athlete_documents set deleted_at = now() - interval '91 days' where owner_id='${k.id}'; select public.purge_expired()`)
+  for (const id of ['athlete-1', 'zufall']) await anlegen(k, id, 56, { createdAt: vor(3) })
+  const alte = (athlete, id, kind = 'workout', extra = {}) => zeile(k, athlete, kind, id, { id, createdAt: vor(5), updatedAt: vor(5), ...extra })
+  const paket = [alte('athlete-1', 'a'), alte('athlete-1', 'b'), alte('zufall', 'c'), alte('athlete-1', 't', 'diary', { day: '2026-01-05', sleepHours: 5, sessions: [{ id: 's', giScore: 2 }] })]
+  assert.equal((await reihe(k, paket)).length, 1)
+  let o = await offene(k)
+  assert.deepEqual(o.map((h) => h.entry_id).sort(), ['a', 'b', 't'])
+  assert.equal((await loeschen(k, k.id, 'athlete-1')).why, 'held')
+  // Der Widerruf räumt auch im aufgehobenen Tagebuchtag.
+  await widerrufen(k)
+  o = await offene(k)
+  const tag = o.find((h) => h.entry_id === 't').payload
+  assert.deepEqual([tag.sleepHours, tag.sessions], [null, [{ id: 's' }]])
+  // Übernehmen: eine neue Zeile. Verwerfen: den Vermerk löschen. Danach dieselbe Sendung noch einmal.
+  const a = o.find((h) => h.entry_id === 'a')
+  assert.equal((await hochladen(k, [neueZeile('athlete-1', 'a', a.payload)]))[0].status, 'ok')
+  for (const id of ['b', 't']) await entschieden(k, o.find((h) => h.entry_id === id).id)
+  await reihe(k, paket)
+  assert.deepEqual(await offene(k), [])
+  assert.equal(sql(`select string_agg(entry_id, ',' order by entry_id) from public.athlete_series where owner_id='${k.id}' and deleted_at is null`), 'a,c')
+})
+
+test('Sperrfolge: jeder Schreibweg wartet auf den Zähler, bevor er eine Zeile sperrt', async () => {
+  const k = await konto()
+  await anlegen(k, 'p', 56, {})
+  await hochladen(k, [neueZeile('p', 'w1', { n: 'neu' })])
+  await reihe(k, [zeile(k, 'p', 'workout', 'w1', { n: 'alt' })])
+  okay(await rest(k, 'POST', 'sensitive_consents', { app: 'neu', body: { user_id: k.id, version: '2026-10-13', age_confirmed: true } }))
+  const jetzt = new Date().toISOString()
+  // Eine Sitzung hält den Zähler zwei Sekunden und fasst dann alles an, was ein anderer Weg zu früh gesperrt hätte.
+  const halten = promisify(execFile)('docker', ['exec', 'ssz_db', 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-c',
+    `begin; select 1 from public.sync_revisions where owner_id='${k.id}' for update; select pg_sleep(2);
+     select 1 from public.athlete_documents where owner_id='${k.id}' for update nowait; select 1 from public.athlete_series where owner_id='${k.id}' for update nowait;
+     select 1 from public.athlete_series_held where owner_id='${k.id}' for update nowait; select 1 from public.sensitive_consents where user_id='${k.id}' for update nowait; commit;`])
+  await new Promise((r) => setTimeout(r, 700))
+  const [, ...antworten] = await Promise.all([
+    halten,
+    rest(k, 'PATCH', `athlete_documents?athlete_id=eq.p`, { body: { device_id: 'x' } }),
+    rest(k, 'PATCH', `athlete_series?entry_id=eq.w1`, { body: { device_id: 'x' } }),
+    rest(k, 'DELETE', 'athlete_series_held?entry_id=eq.w1', { app: 'neu' }),
+    rest(k, 'PATCH', `sensitive_consents?user_id=eq.${k.id}`, { body: { withdrawn_at: jetzt }, app: 'neu' }),
+    rest(k, 'POST', 'rpc/delete_person', { app: 'neu', body: { p_owner: k.id, p_athlete_id: 'p', p_expected: 0, p_seen: 0, p_health: null, p_device: 'x' } }),
+  ])
+  assert.deepEqual(antworten.map((r) => r.status), [200, 200, 200, 200, 200])
+})
+
+test('Sperrfolge beim Räumen: auch `purge_expired` wartet auf den Zähler, bevor es Zeilen sperrt', async () => {
+  const k = await konto()
+  await anlegen(k, 'p', 56, {})
+  await hochladen(k, [neueZeile('p', 'w1', { n: 'neu' })])
+  await reihe(k, [zeile(k, 'p', 'workout', 'w1', { n: 'alt' })])
+  sql(`update public.athlete_series set deleted_at = now() - interval '91 days' where owner_id='${k.id}'`)
+  assert.equal((await offene(k)).length, 1)
+  const psql = (text) => promisify(execFile)('docker', ['exec', 'ssz_db', 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-c', text])
+  const halten = psql(`begin; select 1 from public.sync_revisions where owner_id='${k.id}' for update; select pg_sleep(2);
+    select 1 from public.athlete_series where owner_id='${k.id}' for update nowait; select 1 from public.athlete_series_held where owner_id='${k.id}' for update nowait; commit;`)
+  await new Promise((r) => setTimeout(r, 700))
+  await Promise.all([halten, psql('select public.purge_expired()')])
+  assert.equal((await offene(k)).length, 0)
 })

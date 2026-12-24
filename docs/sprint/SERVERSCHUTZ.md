@@ -4,12 +4,17 @@ Auftrag: Betreiberentscheidung 3 vom 24.12.
 Zweig `cloud/serverschutz-alte-apps`, von `cloud/integration` (Schema 52) abgezweigt.
 **Migrationsentwurf.** Nichts ist produktiv eingespielt, nichts ist abgenommen.
 
-Die zweite Nachprüfung (`cloud/abnahme-serverschutz`, `7dff8718`, Stand `a86dfa0d`) hat mit **Nein** geurteilt. Danach sind
-B1 bis B5 und B7 bis B12 bearbeitet, B6 ist eine Grenze der alten App. Diese Änderungen sind **noch nicht** unabhängig geprüft.
+Die dritte Nachprüfung (`cloud/abnahme-serverschutz`, `b8dea2a8`, Stand `4414968d`) hat mit **Nein** geurteilt. Danach sind
+D1 bis D6 bearbeitet; B6 aus der zweiten bleibt eine Grenze der alten App. Diese Änderungen sind **noch nicht** unabhängig geprüft.
 
-Grundsatz: eine Zeile überspringen oder bereinigen, nicht abweisen. Ein abgewiesener Stapel würde bei der alten App
-den ganzen Abgleich anhalten. Zwei Ausnahmen in `…230000`, weil die alte App «keine Zeile» dort als Erfolg liest: das Einfügen eines
-Personendokuments (ein Fehler gilt ihr als Konflikt dieser einen Person) und Gesundheitszeilen zu einer Person ohne Dokument.
+Drei Regeln, die mehrere Befundklassen erledigen:
+
+1. **Nichts fällt still weg.** Sicheres wird geschrieben, Unsicheres gemeldet oder aufgehoben. Aus einem Datum folgt nie ein Verwerfen.
+2. **Eine Sperrfolge für alle Wege:** Zähler des Bestands, dann Einwilligung oder Dokument, dann einzelne Zeilen. Direkte
+   Anweisungen nehmen den Zähler im Auslöser `a0_lock_pool`, `push_series` und `delete_person` als Erstes selbst, das Räumen nach
+   90 Tagen ebenso.
+3. **Eine Person hält keine andere auf.** Abgewiesen wird nur das Einfügen eines Personendokuments: Ein Fehler gilt der alten App
+   dort als Konflikt dieser einen Person.
 
 ## Was gebaut ist
 
@@ -18,8 +23,9 @@ Personendokuments (ein Fehler gilt ihr als Konflikt dieser einen Person) und Ges
 | `supabase/migrations/20261223200000_stale_client_a.sql` | **Stufe A.** Eine Änderung am Sportlerdokument entfällt, wenn sie aus einem älteren Schema kommt oder einen Grabstein wieder mit Inhalt füllt. Eine Trainings-, Entscheidungs- oder Mahlzeitenzeile einer neueren App wird auf dem direkten Tabellenweg nicht überschrieben. **Neu (N1):** Die Eingabe des alten Geräts bleibt in `athlete_series_held` stehen, bis jemand entscheidet. Ein Widerruf räumt Anlass und Metrik auch dort, ohne Stufe B |
 | `supabase/migrations/20261223210000_delete_person.sql` | **Migration B, SQL-Seite:** `delete_person`, `series_after_person`, `health_after_person`. Den Aufruf in der App baut P0-A5. Neu (F2): `person_health_unseen` sieht im Team auch die Gesundheitszeilen des Inhabers und antwortet nur mit ja oder nein. Neu: `conflict`, `held`, solange zu der Person etwas unentschieden ist |
 | `supabase/migrations/20261223220000_stale_client_b.sql` | **Stufe B.** Für Schreiber ohne Kopf `kydon-schema/<n>`: neue sensible Werte entfallen aus Dokument und Reihen; nach einem Widerruf entfällt das Hochladen der Gesundheitsschicht; ein zurückgezogenes Ja wird nicht wiederbelebt. |
-| `supabase/migrations/20261223230000_purged_person.sql` | **Stufe C, ersetzt den Merker (N2 bis N4).** Speichert nichts. Eine alte App kann eine geräumte Person nicht unbemerkt neu anlegen: Ist die Person vor mehr als 89 Tagen angelegt, wurde im Bestand schon etwas geräumt und fehlt ihr Dokument, wird das Einfügen abgewiesen, und die alte App meldet «Abweichender Stand» |
+| `supabase/migrations/20261223230000_purged_person.sql` | **Stufe C.** Eine alte App kann eine geräumte Person nicht unbemerkt neu anlegen: Ist die Person vor mehr als 89 Tagen angelegt, wurde im Bestand schon eine Person geräumt und fehlt ihr Dokument, wird das Einfügen abgewiesen, und die alte App meldet «Abweichender Stand». **Neu (D3, D4):** Trainingszeilen lebender Personen werden geschrieben; nur bei der wiederverwendbaren Kennung `athlete-1` wird Zweifelhaftes aufgehoben. **Neu (D5):** keine Regel mehr für Gesundheitszeilen |
 
+Neue Spalten an `sync_revisions`: `person_purged` und `default_purged`, zwei Ja-Nein-Werte je Bestand ohne Kennung und Zeitpunkt.
 Neue Tabellen, beide mit RLS: `athlete_series_held` (lesen und löschen darf, wer im Bestand arbeiten darf; schreiben kann nur
 der Auslöser) und `athlete_series_settled` (Prüfwerte entschiedener Eingaben, kein Inhalt, kein Zugriff für Nutzer). `deleted_persons` gibt es nicht mehr. Jede Datei trägt am Ende ihren Rückbau; der von `…200000` entfernt
 auch offene Eingaben, vorher also nachsehen.
@@ -59,6 +65,10 @@ brechen sonst ab und lassen alles stehen; `…210000` hängt an keiner anderen.
   Wer dasselbe neu eingibt, wird wieder gefragt.
 - **Gleichzeitig:** Aufheben, `delete_person` und Widerruf nehmen dieselbe Sperre. Eine Löschung, die auf eine laufende Eingabe
   trifft, antwortet `conflict`, `held`.
+- **Ohne bestehende Zeile:** Zweifelhafte Trainingszeilen von `athlete-1` (Stufe C) liegen hier, ohne dass es im Konto eine Zeile
+  dazu gibt. Sie enden mit der Entscheidung, der Person oder dem Konto.
+- **Widerruf:** räumt Anlass und Metrik von Entscheidungen, jetzt auch die Angaben im Tagebuch, und danach fragt dieselbe Sendung
+  nach «Behalten» nicht noch einmal (D2).
 - Kein Vermerk entsteht, wenn das alte Gerät nichts geändert hat, nur Felder nicht kennt oder die Zeile wiederbelebt.
 
 ## Was die App tun muss (nicht gebaut, `src/**` gehört einem anderen Paket)
@@ -69,6 +79,7 @@ brechen sonst ab und lassen alles stehen; `…210000` hängt an keiner anderen.
   device_id, held_at`, nach `held_at`), nicht nur neue. Fehlt die Tabelle (404), weiter wie bisher.
 - Je Vermerk eine Konfliktfrage im bestehenden Weg. `payload` vorher durch dieselbe Prüfung wie eine Zeile schicken
   (Schema 42).
+- Es kann eine Zeile fehlen, gegen die der Vermerk steht. Dann lautet die Frage: «Gehört das zu dieser Person?»
 - **Übernehmen:** `push_series` mit der gewählten Fassung und der bekannten Revision; erst nach `ok` oder `same` den Vermerk
   löschen. **Behalten:** nur löschen. Immer nach `id` löschen, nie nach Eintrag: Es kann ein weiterer dazugekommen sein.
 - `delete_person`: Antwort `conflict` mit `why: 'held'` behandeln wie die übrigen: erst fragen, dann erneut.
@@ -93,8 +104,8 @@ In einem Wegwerf-Bau gemessen: Es entsteht nichts, die Frage steht offen, die Pe
 Nichts davon ist eingebaut; der Entwurf verlängert die Aufbewahrung gelöschter Personen nicht.
 
 - **Leere Personen-Grabsteine länger als 90 Tage behalten** (Kennung und Zeitpunkt, kein Inhalt), etwa bis keine alte App mehr
-  zugelassen ist. Damit wäre die Erkennung sicher statt aus dem Anlagedatum erschlossen. Ohne diese Entscheidung bleibt es
-  bei Stufe C.
+  zugelassen ist. Damit wäre die Erkennung sicher statt aus dem Anlagedatum erschlossen, und auch Gesundheitszeilen einer
+  geräumten Person liessen sich zuordnen. Ohne diese Entscheidung bleibt es bei Stufe C.
 - **Eine Frist für unentschiedene Eingaben.** Heute keine. Jede Frist verwirft am Ende etwas ungefragt.
 
 ## Gemessen (lokaler Stapel, Netz nach aussen gesperrt, je ein Lauf)
@@ -104,9 +115,11 @@ Stapel: Datenbank, Anmeldedienst und PostgREST in einem internen Docker-Netz. Ze
 | Lauf | Ergebnis |
 |---|---|
 | Unveränderter Stand `152d0c98`, echte Apps, Abschnitte 7 bis 9 | 5 von 10: N1, N2 und N3 nachgestellt |
-| Stapelprüfung (`pruefung.mjs`) ohne SRV-1, zweimal auf frischem Stapel | je 22 bestanden, 0 Fehler, 1 übersprungen (nur mit SRV-1) |
-| Stapelprüfung mit SRV-1 darüber | 22 bestanden, 0 Fehler, 1 übersprungen (nur ohne SRV-1) |
-| Fälle der zweiten Nachprüfung, unverändert übernommen (`fremdpruefung/`) | ohne SRV-1 13 von 14, mit SRV-1 14 von 15; rot nur B6 |
+| Stapelprüfung (`pruefung.mjs`), zweimal ohne SRV-1, dreimal mit SRV-1 | je 25 bestanden, 0 Fehler, 1 übersprungen (gilt nur für den anderen Aufbau) |
+| Fälle der zweiten Nachprüfung, unverändert (`fremdpruefung/`), gleiche Läufe | ohne SRV-1 13 von 14, mit SRV-1 14 von 15; rot nur B6 |
+| Fälle der dritten Nachprüfung, unverändert, gleiche Läufe | ohne SRV-1 9 von 9, mit SRV-1 11 von 11; keine Verklemmung im Protokoll der Datenbank |
+| Dieselben Fälle am Stand `4414968d` mit SRV-1 | 3 von 11: D1a, D1b, D2, D3, D4, D5, D6a, D6b nachgestellt, 4 Verklemmungen im Protokoll |
+| Räumen nach 90 Tagen vor der Sperrfolge | Der neue Fall war rot: `purge_expired` sperrte Zeilen vor dem Zähler |
 | `fremdpruefung/migrationen.sh` | Rückbau vollständig (91, 36, 45, 100); falsche Folge bricht ab, Widerruf, `delete_person` und neue Daten gehen weiter |
 | Gegenprobe am Stand `a86dfa0d`: Zeilenschutz, Stufe C und Räumen nach Widerruf entfernt | 6 Fälle rot, seither nicht wiederholt |
 | Echte Apps (`echte-app.mjs`, alte App `fcb5f5c8` und `p0-a5` `52fe778a`, ohne SRV-1) | 38 von 39; offen nur N2 nach der Aktualisierung |
@@ -151,12 +164,17 @@ Die fünf Messungen aus der Architekturprüfung:
   einer alten App abgewiesen, wenn im Bestand schon etwas geräumt wurde: sichtbar, bis zur Aktualisierung. Eine falsch
   gehende Geräteuhr beim Anlegen kann die Erkennung umgehen.
 - Trainingszeilen einer abgewiesenen Person entfallen; gemeldet ist die Person, nicht jede Zeile.
-- **Gesundheitszeilen zu einer Person ohne Dokument** werden abgewiesen, wenn im Bestand schon etwas geräumt wurde. Der
-  Gesundheitsabgleich der alten App hält dann an dieser Person an, auch für die folgenden, bis das Dokument da ist oder die App
-  aktualisiert wird. Dokumente und Training laufen weiter.
-- **Wiederverwendete Kennung:** Trainingszeilen, die älter sind als die neue Person, werden übersprungen (Anlagedatum). Das trifft
-  auch eine echte ältere Zeile, wenn ein altes Gerät sie erstmals schickt. Gesundheitszeilen sind verschlüsselt und tragen kein
-  Datum: Die einer geräumten Person können weiter unter der neuen Person gleicher Kennung ankommen.
+- **Gesundheitszeilen einer geräumten Person können wieder ankommen**, verschlüsselt, auch ohne Dokument oder unter einer neuen
+  Person mit der Kennung `athlete-1`. Der Server kann sie nicht zuordnen; abweisen hielte alle folgenden Personen auf,
+  verschlucken wäre still. Fragen kann nur die App oder ein länger behaltener Grabstein (Betreiberentscheidung).
+- **Wiederverwendete Kennung `athlete-1`:** Aufgehoben wird, was älter ist als die neue Person oder kein Datum trägt. Geht die Uhr
+  des alten Geräts vor, kann eine Zeile der geräumten Person bei der neuen landen. Andere Kennungen sind zufällig und werden
+  nicht geprüft.
+- **Beim ersten Einspielen** ist unbekannt, was früher geräumt wurde. Bestände mit irgendeiner Räumung gelten darum als betroffen:
+  höchstens eine Frage zu viel.
+- **Löschen eines Kontos** folgt der Sperrfolge nicht. Trifft es auf ein gleichzeitiges Schreiben, kann eine der beiden
+  Anfragen scheitern und muss wiederholt werden. Nicht gemessen.
+- Alle direkten Schreibanfragen eines Bestands laufen jetzt nacheinander, auch die im Team. Die Wirkung unter Last ist nicht gemessen.
 - **Eingabe, die der Server nie sieht (B6):** Ändert die neue App eine Zeile, bevor das alte Gerät seine ältere Eingabe sendet,
   ersetzt die alte App sie beim Holen auf dem Gerät. Das kann kein Server verhindern. Hat das alte Gerät zuerst gesendet, liegt
   die Eingabe im Konto, auch wenn das Gerät danach den neueren Stand zeigt.
@@ -188,7 +206,7 @@ D=<leerer Ordner ausserhalb des Repos>; mkdir -p $D/mig   # alle Migrationen sam
 tests/real/serverschutz/stapel.sh $D
 set -a; . $D/stapel.env; set +a
 node --test tests/real/serverschutz/pruefung.mjs     # mit SRV-1 im Stapel: SSZ_SRV1=1
-node --experimental-strip-types --test tests/real/serverschutz/fremdpruefung/zweite-nachpruefung.mjs
+node --experimental-strip-types --test tests/real/serverschutz/fremdpruefung/zweite-nachpruefung.mjs   # ebenso dritte-nachpruefung.mjs
 tests/real/serverschutz/fremdpruefung/migrationen.sh $D   # verändert den Stapel
 ```
 
