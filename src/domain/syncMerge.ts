@@ -70,6 +70,8 @@ export interface Conflict {
   /** Tagebuch: der Tag, und welche Einträge beim Fragen zu sehen waren, je Feld (`syncDays.ts`). */
   day?: string
   seen?: Record<string, string[]>
+  /** Die dortige Fassung kommt von einer älteren App und liegt neben der Zeile (`heldEntries.ts`): die Vermerke, nach denen hier gefragt ist. */
+  held?: string[]
 }
 
 export const conflictKey = (c: Pick<Conflict, 'athleteId' | 'area' | 'id'>): string => `${c.athleteId}/${c.area}/${c.id}`

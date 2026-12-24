@@ -321,10 +321,19 @@ export interface ExportEnvelope {
   owner?: string
   /** Die eigene Sicherung enthält auch, was die App zurückhält. Hier steht, was das ist; der Import fragt selbst nach. */
   consentUnclear?: ({ note: 'Einwilligung ungeklärt'; athleteId: string } & HeldEntries)[]
+  /** Änderungen einer älteren App, die im Konto noch auf eine Entscheidung warten. Der Import übergeht sie. */
+  olderApp?: OlderEntry[]
   data: StoredData
 }
+export interface OlderEntry {
+  athleteId: string
+  area: string
+  id: string
+  entry: unknown
+}
 
-export function exportData(data: StoredData, appVersion = __APP_VERSION__, owner: string | null = null): string {
+/** `older`: Eingaben älterer Apps, über die noch niemand entschieden hat (`domain/heldEntries.ts`). Sie stehen in keinem Bestand. */
+export function exportData(data: StoredData, appVersion = __APP_VERSION__, owner: string | null = null, older: OlderEntry[] = []): string {
   const unclear = data.athletes.flatMap((a) => heldEntries(a.health).map((held) => ({ note: 'Einwilligung ungeklärt' as const, athleteId: a.id, ...held })))
   const envelope: ExportEnvelope = {
     format: EXPORT_FORMAT,
@@ -333,6 +342,7 @@ export function exportData(data: StoredData, appVersion = __APP_VERSION__, owner
     createdAt: new Date().toISOString(),
     ...(owner ? { owner } : {}),
     ...(unclear.length > 0 ? { consentUnclear: unclear } : {}),
+    ...(older.length > 0 ? { olderApp: older } : {}),
     data,
   }
   // Namensnennung nach ODbL §4.3, sobald eine Mahlzeit einen Wert aus Open

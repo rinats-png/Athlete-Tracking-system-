@@ -1492,6 +1492,7 @@
       "phraseInput": "Phrase",
       "unlock": "Déverrouiller",
       "wrongPhrase": "Cette phrase ne correspond pas à cette copie.",
+      "personWaits": "Pour au moins une personne, ton compte n’accepte pas de données de santé, car cette personne n’y existe pas. Rien n’est perdu sur cet appareil. Les autres personnes sont synchronisées.",
       "selfUnknown": "Dans l'équipe, impossible de savoir avec certitude quelle fiche est la tienne. La synchronisation de tes données de santé est donc en pause : rien n'est envoyé, récupéré ni supprimé, et les retraits de consentement attendent aussi. Rien n'est perdu sur cet appareil. KYDON vérifie à nouveau à chaque synchronisation.",
       "unlocked": "Déverrouillé. Les données de santé sont synchronisées chiffrées.",
       "unlockedHint": "Le serveur voit un identifiant, un horodatage et un bloc chiffré. Aucune catégorie, aucune date, aucune valeur.",

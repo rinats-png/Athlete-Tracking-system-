@@ -1492,6 +1492,7 @@
       "phraseInput": "Zin",
       "unlock": "Ontgrendelen",
       "wrongPhrase": "Die wachtzin hoort niet bij deze kopie.",
+      "personWaits": "Voor minstens één persoon neemt je account geen gezondheidsgegevens aan, omdat die persoon daar niet bestaat. Op dit apparaat is niets verloren. De andere personen zijn gesynchroniseerd.",
       "selfUnknown": "In het team is niet zeker welke vermelding van jou is. Daarom staat de synchronisatie van je gezondheidsgegevens stil: er wordt niets verzonden, opgehaald of verwijderd, en ook ingetrokken toestemmingen wachten. Op dit apparaat is niets verloren. KYDON kijkt bij elke synchronisatie opnieuw.",
       "unlocked": "Ontgrendeld. Gezondheidsgegevens worden versleuteld gesynchroniseerd.",
       "unlockedHint": "De server ziet een identificatie, een tijdstempel en een blok versleutelde tekst. Geen categorie, geen datum, geen waarde.",

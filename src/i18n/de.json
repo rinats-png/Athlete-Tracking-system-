@@ -1899,7 +1899,12 @@
     "updating": "Wird aktualisiert …",
     "storageFull": "Auf diesem Gerät ist zu wenig Speicher für den Abgleich. Hier geht nichts verloren, aber Neues kommt nicht ins Konto. Sichere deine Daten im Profil und schaffe Platz.",
     "held": "Ein anderes Fenster von KYDON hält den Abgleich an. Hier geht nichts verloren, aber Neues kommt nicht ins Konto. Schliesse die anderen Fenster und Tabs von KYDON. Es wird von selbst erneut versucht.",
-    "unsentDeleted": "Ein Athlet wurde auf einem anderen Gerät gelöscht. Angaben, die nur hier standen, sind auf diesem Gerät gesichert."
+    "unsentDeleted": "Ein Athlet wurde auf einem anderen Gerät gelöscht. Angaben, die nur hier standen, sind auf diesem Gerät gesichert.",
+    "older": "Ältere App",
+    "olderBody": "Diese Änderung kam von einem Gerät mit einer älteren App. Im Konto gilt sie noch nicht: Entscheide, ob sie übernommen wird.",
+    "olderGone": "Hier gibt es den Eintrag nicht mehr, ein Gerät mit einer älteren App hat ihn noch geändert. «Meine Version» lässt ihn gelöscht, «Andere Version» holt ihn mit dieser Änderung zurück.",
+    "ownerOnly": "«{{name}}» ist auf diesem Gerät gelöscht, im Team aber noch da: Endgültig löschen kann diese Person nur der Inhaber des Teams. Alles andere gleicht weiter ab.",
+    "bringBack": "Hierher zurückholen"
   },
   "quickStart": {
     "title": "Sofort los — ohne Plan",

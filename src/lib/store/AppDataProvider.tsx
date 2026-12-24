@@ -88,6 +88,7 @@ import { markDeletions } from '@/domain/syncRecords'
 import { trackDays } from '@/domain/trackDays'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restoreApply'
 import { adoptOwnership, claimStore, foreignHere, forgetQuarantine, forgetSharedState, leaveDeletions, markAthleteDeleted, noteDemo, onSyncStateChange, ownerPrint, readSyncOwner, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
+import { olderEntries } from '@/lib/supabase/syncBase'
 import { storedUser } from '@/lib/supabase/session'
 import { copiesOfOthers, dropUnsent, forgetUnsent, readUnsent, setAside, slotsOf } from './unsent'
 import { readActiveWorkout, workoutPerson, writeActiveWorkout } from '@/lib/activeWorkout'
@@ -2074,7 +2075,7 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
           ),
         }),
       audit: active.audit,
-      exportJson: () => exportData(foreignHere() === 'window' ? emptyData() : stored, undefined, ownerPrint()),
+      exportJson: () => exportData(foreignHere() === 'window' ? emptyData() : stored, undefined, ownerPrint(), foreignHere() ? [] : olderEntries()),
       backupDue: backupReminder(stored),
       markExported: () => commitStore({ ...everyone(), lastExportAt: new Date().toISOString() }),
       recoveredAt,

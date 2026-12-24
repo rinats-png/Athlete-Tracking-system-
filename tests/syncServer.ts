@@ -76,6 +76,15 @@ export class FakeServer {
   personRpc = !process.env.KYDON_OHNE_B
   /** Als wäre Stufe A des Serverschutzes eingespielt: Ein Dokument mit kleinerer Schemanummer als der gespeicherten wird still übergangen. */
   skipsStale = false
+  /** Ebenso Stufe A: Was eine alte App an eine Zeile der neuen schreibt, wird daneben aufgehoben (`athlete_series_held`). `false`: Die Tabelle fehlt. */
+  holdsStale = false
+  held: Row[] = []
+  /** Prüfwerte entschiedener Eingaben. Kein Gerät kann sie lesen. */
+  settled = new Set<string>()
+  /** Als wäre Stufe C eingespielt und der Schreiber gälte als alt: Gesundheitszeilen zu einer Person ohne Dokument werden abgewiesen. */
+  healthNeedsDocument = false
+  /** Ebenso für neue Dokumente: Personen, die der Server für geräumt hält. */
+  readonly purgedPeople = new Set<string>()
   /** Höchstens so viele Zeilen je Antwort, wie beim echten Dienst. */
   maxRows = 1000
   /** Längere Adressen lehnt der Dienst ab — gemessen am lokalen Stack: 200 Kennungen gehen, 250 nicht. */
@@ -130,6 +139,20 @@ export class FakeServer {
     return row
   }
 
+  /**
+   * Stufe A für Zeilen (`stale_series_guard`): Die alte App schreibt an `push_series` vorbei. Trifft sie eine Zeile der neuen,
+   * bleibt diese stehen und die Eingabe liegt daneben. `true`: übergangen.
+   */
+  private holdsBack(row: Row, incoming: Row): boolean {
+    if (!this.holdsStale || row.kind === 'diary' || !Number(row.schema_version) || row.deleted_at || incoming.deleted_at) return false
+    const content = (r: Row) => canonicalJson({ ...(r.payload as Row), updatedAt: null, day: r.day })
+    if (content(row) === content(incoming)) return true
+    const print = canonicalJson([row.owner_id, row.athlete_id, row.kind, row.entry_id, incoming.day, incoming.payload])
+    if (this.settled.has(print) || this.held.some((h) => h.print === print)) return true
+    this.held.push({ id: `00000000-0000-4000-9000-${String(this.held.length + this.settled.size + 1).padStart(12, '0')}`, owner_id: row.owner_id, athlete_id: row.athlete_id, kind: row.kind, entry_id: row.entry_id, day: incoming.day, payload: JSON.parse(JSON.stringify(incoming.payload)), device_id: incoming.device_id ?? '', held_at: this.now(), print })
+    return true
+  }
+
   /** Das Räumen ist vermerkt: Reste, die nur noch in den Listen stehen, gehen (`series_clear_lists`). */
   private clearRest(consent: Row) {
     if (!this.dayLists || consent.withdrawn_at == null || consent.cleared_withdrawal == null || micros(String(consent.withdrawn_at)) !== micros(String(consent.cleared_withdrawal))) return
@@ -160,12 +183,13 @@ export class FakeServer {
   /** Der Auslöser `athlete_document_tombstone`: ein Grabstein leert Dokument und Zeitreihen. */
   private emptied(row: Row) {
     row.document = {}
+    this.held = this.held.filter((h) => h.owner_id !== row.owner_id || h.athlete_id !== row.athlete_id)
     if (this.clearsHealth) for (const r of this.health) if (r.owner_id === row.owner_id && r.athlete_id === row.athlete_id && !r.deleted_at) this.stamp(Object.assign(r, { deleted_at: row.deleted_at }))
     for (const r of this.series.filter((r) => r.athlete_id === row.athlete_id)) this.stamp(Object.assign(r, { deleted_at: r.deleted_at ?? row.deleted_at, payload: {} }))
   }
 
   /** Wie `delete_person` im SQL-Entwurf: Dokument, Zeitreihen und Gesundheitszeilen in einem Zug geprüft. */
-  private deletePerson(b: { p_owner: string; p_athlete_id: string; p_expected: number; p_seen: number; p_health: { id: string; at: string }[] | null; p_device: string }, user: string): Row {
+  private deletePerson(b: { p_owner: string; p_athlete_id: string; p_expected: number; p_seen: number; p_health: { id: string; at: string }[] | null; p_device: string }): Row {
     const of = (r: Row) => r.owner_id === b.p_owner && r.athlete_id === b.p_athlete_id
     const doc = this.documents.find(of)
     if (!doc) return { status: 'gone' }
@@ -173,8 +197,9 @@ export class FakeServer {
     const conflict = (why: string) => ({ status: 'conflict', why, revision: doc.revision })
     if (doc.revision !== b.p_expected) return conflict('document')
     if (this.series.some((r) => of(r) && !r.deleted_at && Number(r.revision) > b.p_seen)) return conflict('series')
-    // Zeilenschutz: nur die eigenen Gesundheitszeilen sind zu sehen.
-    if (this.health.some((h) => of(h) && h.owner_id === user && !h.deleted_at && !(b.p_health ?? []).some((k) => k.id === h.entry_id && micros(k.at) === micros(String(h.updated_at))))) return conflict('health')
+    if (this.held.some(of)) return conflict('held')
+    // Mit erhöhten Rechten geprüft (`person_health_unseen`): Im Team zählen auch die Zeilen des Inhabers, die der Löschende nicht sieht.
+    if (this.health.some((h) => of(h) && !h.deleted_at && !(b.p_health ?? []).some((k) => k.id === h.entry_id && micros(k.at) === micros(String(h.updated_at))))) return conflict('health')
     this.stamp(Object.assign(doc, { deleted_at: this.now(), device_id: b.p_device }))
     this.writes.push(`document/${doc.athlete_id} gelöscht`)
     this.emptied(doc)
@@ -199,6 +224,8 @@ export class FakeServer {
       if (r.expected !== row.revision) return { status: 'conflict', revision: row.revision }
       this.writeSeries(row, { payload: deleted ? {} : r.payload, device_id: r.device_id, schema_version: r.schema_version, deleted_at: deleted ? this.now() : null, ...(deleted ? {} : { day: r.day }) }, user)
       this.writes.push(`${r.kind}/${r.entry_id}${deleted ? ' gelöscht' : ''}`)
+      // Derselbe Inhalt steht jetzt in der Zeile: nichts mehr zu entscheiden (`settle_held_series`).
+      if (!deleted) this.held = this.held.filter((h) => !(h.athlete_id === r.athlete_id && h.kind === r.kind && h.entry_id === r.entry_id && h.day === r.day && canonicalJson({ ...(h.payload as Row), updatedAt: null }) === canonicalJson({ ...(r.payload as Row), updatedAt: null })))
       return { status: 'ok', revision: row.revision }
     })
   }
@@ -257,10 +284,11 @@ export class FakeServer {
       const body = req.postDataJSON() as Parameters<FakeServer['deletePerson']>[0]
       if (body.p_expected == null || body.p_seen == null) return json(400, { code: '22004', message: 'Revision und Lesestand sind Pflicht' })
       if (!this.mayUse(user, body.p_owner)) return json(403, { code: '42501', message: 'nicht dein Bestand' })
-      const answer = this.deletePerson(body, user)
+      const answer = this.deletePerson(body)
       return fault === 'lost' ? route.abort('connectionreset') : json(200, answer)
     }
-    const table: Row[] | null = path.endsWith('/rest/v1/sync_revisions') ? [...new Set([user, this.pools[user] ?? this.poolOwner])].map((owner) => ({ owner_id: owner, revision: this.revision, purged_through: this.purgedThrough })) : path.endsWith('/rest/v1/athlete_documents') ? this.documents : path.endsWith('/rest/v1/athlete_series') ? this.series : path.endsWith('/rest/v1/sensitive_consents') ? this.consent : path.endsWith('/rest/v1/ai_consents') ? this.aiConsent : path.endsWith('/rest/v1/health_entries') ? this.health : path.endsWith('/rest/v1/health_shares') ? this.shares : null
+    if (path.endsWith('/rest/v1/athlete_series_held') && !this.holdsStale) return json(404, { code: 'PGRST205', message: "Could not find the table 'public.athlete_series_held' in the schema cache" })
+    const table: Row[] | null = path.endsWith('/rest/v1/athlete_series_held') ? this.held : path.endsWith('/rest/v1/sync_revisions') ? [...new Set([user, this.pools[user] ?? this.poolOwner])].map((owner) => ({ owner_id: owner, revision: this.revision, purged_through: this.purgedThrough })) : path.endsWith('/rest/v1/athlete_documents') ? this.documents : path.endsWith('/rest/v1/athlete_series') ? this.series : path.endsWith('/rest/v1/sensitive_consents') ? this.consent : path.endsWith('/rest/v1/ai_consents') ? this.aiConsent : path.endsWith('/rest/v1/health_entries') ? this.health : path.endsWith('/rest/v1/health_shares') ? this.shares : null
     if (!table) return path.includes('/rest/v1/') ? json(200, []) : route.abort()
 
     const filters = [...url.searchParams].filter(([k]) => !['select', 'order', 'limit', 'offset', 'on_conflict', 'columns'].includes(k))
@@ -320,6 +348,7 @@ export class FakeServer {
     if (method === 'DELETE') {
       const rows = table.filter(matches)
       for (const row of rows) table.splice(table.indexOf(row), 1)
+      if (table === this.held) for (const row of rows) this.settled.add(String(row.print))
       return answer(rows)
     }
     const body = req.postDataJSON() as Row | Row[]
@@ -343,10 +372,13 @@ export class FakeServer {
       const written: Row[] = []
       for (const incoming of Array.isArray(body) ? body : [body]) {
         if (own ? incoming.owner_id !== user : incoming.owner_id !== undefined && !this.mayUse(user, incoming.owner_id)) return json(403, { code: '42501', message: 'new row violates row-level security policy' })
+        if (table === this.health && this.healthNeedsDocument && !this.documents.some((d) => d.owner_id === incoming.owner_id && d.athlete_id === incoming.athlete_id)) return json(409, { code: 'PT409', message: 'Zu dieser Person gibt es hier kein Dokument' })
+        if (table === this.documents && this.purgedPeople.has(String(incoming.athlete_id))) return json(409, { code: 'PT409', message: 'Diese Person wurde hier endgültig gelöscht' })
         const found = table.find((r) => conflict.every((k) => r[k] === incoming[k]))
         if (found && !url.searchParams.get('on_conflict')) return json(409, { code: '23505', message: 'duplicate key' })
         // `on conflict do nothing`: die vorhandene Zeile bleibt, und in der Antwort fehlt sie.
         if (found && (req.headers()['prefer'] ?? '').includes('ignore-duplicates')) continue
+        if (found && table === this.series && this.holdsBack(found, incoming)) continue
         const row = found ?? { deleted_at: null }
         if (table === this.series) this.writeSeries(row, JSON.parse(JSON.stringify(incoming)) as Row, user, { fresh: !found, upsert: true })
         else this.stamp(Object.assign(row, JSON.parse(JSON.stringify(incoming))))

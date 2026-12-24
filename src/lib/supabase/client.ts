@@ -266,3 +266,6 @@ export function resetSupabaseClient(): void {
   client = null
   pending = null
 }
+
+/** Der Server weist ab, was zu einer dort geräumten Person kommt (Serverschutz, Stufe C). */
+export const REFUSED = 'PT409'

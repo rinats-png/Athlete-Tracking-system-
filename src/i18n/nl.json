@@ -1899,7 +1899,12 @@
     "updating": "Wordt bijgewerkt …",
     "storageFull": "Er is te weinig opslagruimte op dit apparaat om te synchroniseren. Hier gaat niets verloren, maar nieuwe items komen niet in je account. Maak in je profiel een back-up van je gegevens en maak ruimte vrij.",
     "held": "Een ander venster van KYDON houdt het synchroniseren op. Hier gaat niets verloren, maar nieuwe items komen niet in je account. Sluit de andere vensters en tabbladen van KYDON. Het wordt vanzelf opnieuw geprobeerd.",
-    "unsentDeleted": "Een atleet is op een ander apparaat verwijderd. Gegevens die alleen hier stonden, zijn op dit apparaat bewaard."
+    "unsentDeleted": "Een atleet is op een ander apparaat verwijderd. Gegevens die alleen hier stonden, zijn op dit apparaat bewaard.",
+    "older": "Oudere app",
+    "olderBody": "Deze wijziging komt van een apparaat met een oudere app. In je account geldt ze nog niet: beslis of ze wordt overgenomen.",
+    "olderGone": "Het item bestaat hier niet meer, maar een apparaat met een oudere app heeft het gewijzigd. ‘Mijn versie’ laat het verwijderd, ‘andere versie’ haalt het met deze wijziging terug.",
+    "ownerOnly": "‘{{name}}’ is op dit apparaat verwijderd, maar staat nog in het team: alleen de eigenaar van het team kan deze persoon definitief verwijderen. Al het andere wordt verder gesynchroniseerd.",
+    "bringBack": "Terughalen naar dit apparaat"
   },
   "quickStart": {
     "title": "Meteen beginnen — zonder plan",

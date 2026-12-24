@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { syncEnabled } from './syncPreference'
 import { deletionStamp, heedServerDeletion } from './serverDeletion'
-import { asRun, getSupabase, runStopped, versionRefusals } from './client'
+import { REFUSED, asRun, getSupabase, runStopped, versionRefusals } from './client'
 import { CURRENT_SCHEMA_VERSION, emptyAthlete, parseAthlete, parseDayLists } from '@/lib/store/schema'
 import { readAthlete } from '@/lib/store/readAthlete'
 import { followRenamedAthletes } from '@/lib/pendingReports'
@@ -27,6 +27,7 @@ import {
 } from '@/domain/syncRecords'
 import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, holdsDisputed, isOpen, isShared, learnedDocument, mergeDocuments, settleShared, sharedAsFarAsKnown, sharedDocument, sharedOf, standing, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
 import { KIND_OF, markPending, reconcileSeries, type ReadRow, type SeriesBase, type SeriesPush } from '@/domain/syncSeries'
+import { askHeld, heldArea, heldIsDone, settledBy, type HeldEntry } from '@/domain/heldEntries'
 import { answerDay, dayStamp, hiddenLists, reconcileDays, unsentDays, visibleQuestion, withHiddenLists } from '@/domain/syncDays'
 import { LISTS, disputed, isSensitiveKey, listsHash, listsOfRow, only, union, type DayLists } from '@/domain/syncDay'
 import { onlyHere, unsentKeys, unsentOnly } from '@/domain/unsent'
@@ -179,6 +180,19 @@ interface SeriesRow {
   updated_at: string
   deleted_at: string | null
 }
+
+/** Eine aufgehobene Eingabe (`domain/heldEntries.ts`). */
+interface HeldRow {
+  id: string
+  athlete_id: string
+  kind: string
+  entry_id: string
+  day: string
+  payload: unknown
+  held_at: string
+}
+/** Mit dieser Bestandsfassung schrieb die App, deren Eingaben der Server aufhebt. */
+const HELD_VERSION = 42
 
 /**
  * Zeilen je Anfrage. Der Dienst kappt jede Antwort still (Vorgabe 1000 Zeilen);
@@ -517,7 +531,7 @@ interface DocumentPush {
 
 interface PushPlan {
   documents: DocumentPush[]
-  tombstones: { id: string; at: string; expected: number; health?: string }[]
+  tombstones: { id: string; at: string; expected: number; health?: string; held: string[]; name: string }[]
   series: Map<string, SeriesPush[]>
   /** Alte Dokumente mit Zeitreihen darin, deren zurückgehaltene Angaben noch in ihre Zeilen müssen. */
   embedded: Map<string, StoredAthlete>
@@ -565,6 +579,10 @@ class Run {
   private withoutDeletePerson = false
   /** Kennungen, die `separate` in diesem Lauf neu vergeben hat (alt → neu). */
   private renamed = new Map<string, string>()
+  /** Neue Personen, die der Server in diesem Lauf nicht annahm: in diesem Lauf nicht noch einmal versuchen. */
+  private readonly refused = new Set<string>()
+  /** Die Tabelle der aufgehobenen Eingaben gibt es dort nicht. */
+  private withoutHeld = false
 
   constructor(
     private readonly supabase: SupabaseClient,
@@ -697,6 +715,34 @@ class Run {
   }
 
   /**
+   * Alle aufgehobenen Eingaben des Bestands, die ältesten zuerst, jede Seite ab der letzten Kennung. Bei jedem Abgleich
+   * alle, nicht nur neue: Solange niemand entschieden hat, bleibt die Frage. Kennt der Server die Tabelle nicht, gibt es keine.
+   */
+  private async heldRows(athleteId?: string): Promise<HeldRow[]> {
+    const all: HeldRow[] = []
+    while (!this.withoutHeld) {
+      let query = this.supabase.from('athlete_series_held').select('id, athlete_id, kind, entry_id, day, payload, held_at').eq('owner_id', this.uid)
+      if (athleteId !== undefined) query = query.eq('athlete_id', athleteId)
+      const { data, error, status } = await (all.length > 0 ? query.gt('id', all[all.length - 1].id) : query).order('id').limit(PAGE)
+      if (error && (status === 404 || error.code === 'PGRST205' || error.code === '42P01')) this.withoutHeld = true
+      else if (error || !data) throw new Interrupted()
+      else {
+        all.push(...(data as HeldRow[]))
+        if (data.length < PAGE) break
+      }
+    }
+    return all.sort((a, b) => (a.held_at < b.held_at ? -1 : a.held_at > b.held_at ? 1 : 0))
+  }
+
+  private async dropHeld(ids: string[]): Promise<void> {
+    for (const group of idGroups(ids, 50)) {
+      this.check()
+      const { error } = await this.supabase.from('athlete_series_held').delete().eq('owner_id', this.uid).in('id', group)
+      if (error) throw new Interrupted()
+    }
+  }
+
+  /**
    * Alle Zeilen über `after`, in der Reihenfolge der Revisionen, je Eintrag nur die jüngste. Schreibt ein anderes Gerät
    * zwischen zwei Seiten eine schon gelesene Zeile, kommt sie weiter hinten noch einmal. Blieben beide, gälte die alte,
    * und der Lesestand stünde schon hinter der neuen: Dieses Gerät erführe nie davon und überschriebe sie ohne Frage.
@@ -813,8 +859,10 @@ class Run {
       health.set(id, await this.healthOf(id))
     }
 
+    const aside = await this.heldRows()
+
     this.check()
-    const plan = this.reconcile({ health, heads, contents, delta, past, history: new Set(history), full, purgedThrough, revision, legacy })
+    const plan = this.reconcile({ aside, health, heads, contents, delta, past, history: new Set(history), full, purgedThrough, revision, legacy })
     const saved = await this.keepLeaving(plan.leaving)
     let clean: boolean
     try {
@@ -868,6 +916,7 @@ class Run {
    * hier gelesen wird, ist der Stand, auf dem geschrieben wird.
    */
   private reconcile(input: {
+    aside: HeldRow[]
     health: Map<string, HealthSeen>
     heads: Map<string, DocumentHead>
     contents: Map<string, DocumentRow>
@@ -907,6 +956,8 @@ class Run {
     // Eine offene Frage hält die dortige Fassung fest, wie sie beim Fragen war. Gilt die Einwilligung inzwischen
     // nicht mehr, darf dieses Gerät ihre gesundheitsnahen Angaben nicht noch einmal ins Konto schreiben.
     const previous = base.conflicts.flatMap((c) => {
+      // Nach Aufgehobenem wird jedes Mal neu gefragt: Die Zeile daneben steht für sich.
+      if (c.held && c.area !== 'person') return []
       if (c.area === 'diary' && c.day) return visibleQuestion(c, store.athletes.find((x) => x.id === c.athleteId)?.diary.find((e) => e.day === c.day), this.visible) ?? []
       return [c.theirs && hides(c.area) ? { ...c, theirs: this.shapeEntry(c.area, c.theirs) } : c]
     })
@@ -914,6 +965,9 @@ class Run {
     /** Nicht alles Gelesene ist eingearbeitet: das nächste Mal wieder von Anfang an lesen. */
     let partial = false
     let changed = store !== stored
+
+    /** Zeilen, die diese Fassung nicht lesen kann: zu ihnen fragt hier auch niemand nach Aufgehobenem. */
+    const blocked = new Set<string>()
 
     const rowsOf = (id: string) => {
       const list = input.history.has(id) ? input.past : input.delta
@@ -924,6 +978,7 @@ class Run {
     const withSeries = (raw: StoredAthlete, options: { first: boolean; revive?: boolean; reread?: boolean; embedded?: StoredAthlete | null }): StoredAthlete => {
       const { rows, full } = rowsOf(raw.id)
       const read = this.readRows(raw.id, rows)
+      for (const key of read.held) blocked.add(`${raw.id}/${key}`)
       let known: SeriesBase = base.series[raw.id] ?? {}
       let own = raw
       if (legacy && options.first) {
@@ -1069,7 +1124,7 @@ class Run {
 
       if (goneThere) {
         const mark = deletions.find((m) => m.area === 'person' && m.id === id)
-        if (mark && !mark.gone && !known) {
+        if (mark && !mark.gone && !known && !this.refused.has(id)) {
           // Ausdrücklich zurückgeholt.
           base.series[id] = {}
           const next = withSeries(athlete, { first: false, revive: true })
@@ -1233,11 +1288,13 @@ class Run {
         })
         const health = input.health.get(id) ?? NOTHING
         const healthKnown = health.unknown === '' || health.unknown === known?.confirmedHealth
-        if (documentSeen && rowsSeen && healthKnown) tombstones.push({ id, at: pending[id], expected: head.revision, health: known?.confirmedHealth })
-        else {
-          const name = (contents.get(id)?.document as { name?: unknown } | undefined)?.name
-          conflicts.push({ athleteId: id, area: 'person', id, fields: [], theirs: { id, name: typeof name === 'string' ? name : '' }, mineGone: true, markN: 0, revision: Math.max(head.revision, ...rows.map((r) => r.revision)), health: health.unknown })
-        }
+        // Mit der Person gingen auch die aufgehobenen Eingaben: nur, wenn jemand davon weiss.
+        const aside = input.aside.filter((r) => r.athlete_id === id).map((r) => r.id)
+        const answered = aside.filter((held) => known?.confirmedHeld?.includes(held) || base.settling[held])
+        const given = (contents.get(id)?.document as { name?: unknown } | undefined)?.name
+        const name = typeof given === 'string' ? given : ''
+        if (documentSeen && rowsSeen && healthKnown && answered.length === aside.length) tombstones.push({ id, at: pending[id], expected: head.revision, health: known?.confirmedHealth, held: answered, name })
+        else conflicts.push({ athleteId: id, area: 'person', id, fields: [], theirs: { id, name }, mineGone: true, markN: 0, revision: Math.max(head.revision, ...rows.map((r) => r.revision)), health: health.unknown, ...(aside.length > 0 ? { held: aside } : {}) })
         continue
       }
       if (head.deleted_at) {
@@ -1297,6 +1354,11 @@ class Run {
     athletes.push(...kept.filter((k) => !store.athletes.some((a) => a.id === k.id)))
     // Ein Bestand ohne Athleten ist nicht darstellbar: dann ein leerer.
     if (athletes.length === 0) athletes = [emptyAthlete()]
+    const waiting = askHeld(athletes, this.readHeld(input.aside), conflicts, base.settling, blocked)
+    conflicts.push(...waiting.conflicts)
+    for (const row of waiting.same) base.settling[row.id] = { athleteId: row.athleteId, key: `${row.area}/${row.entryId}` }
+    for (const id of Object.keys(base.settling)) if (!input.aside.some((r) => r.id === id)) delete base.settling[id]
+    for (const id of Object.keys(base.ownerOnly)) if (!(id in pending) || conflicts.some((c) => c.area === 'person' && c.id === id)) delete base.ownerOnly[id]
     const stores = changed || deletions !== stored.deletions || athletes.length !== store.athletes.length
     const sends = documents.length > 0 || tombstones.length > 0 || series.size > 0 || embedded.size > 0
     if ((stores || sends) && !state.halfway) writeSyncState({ ...readSyncState(), halfway: true })
@@ -1397,11 +1459,17 @@ class Run {
    * nur dem Dokument: Was zwischen dem letzten Nachsehen und dem Löschen ankam, ging mit. Kennt der Server die Funktion
    * noch nicht, bleibt es dabei. `direct`: ohne sie, für eine abgewiesene App-Fassung (`entombUnread`).
    */
-  private async entomb(id: string, at: string, expected: number, health: HealthSeen, direct = false): Promise<boolean> {
+  private async entomb({ id, at, expected, held, name }: PushPlan['tombstones'][number], health: HealthSeen, direct = false): Promise<boolean> {
     const { base } = this
     this.check()
     const by = deletedBy(this.device, this.readTo, health.upTo)
-    let done = direct || !Number.isFinite(this.readTo) ? null : await this.deletePerson(id, expected, health, by)
+    let done = direct || !Number.isFinite(this.readTo) ? null : await this.deletePerson(id, expected, health, by, held)
+    if (done === 'owner') {
+      // Kein Fehler und nichts, was dieses Gerät noch tun könnte: Die Löschung bleibt vorgemerkt, alles andere geht weiter.
+      base.ownerOnly[id] = name
+      this.save()
+      return true
+    }
     if (done == null) {
       this.check()
       const { data, error } = await this.supabase
@@ -1425,8 +1493,11 @@ class Run {
     return true
   }
 
-  /** `null`: der Server kennt die Funktion noch nicht. */
-  private async deletePerson(id: string, expected: number, health: HealthSeen, by: string): Promise<boolean | null> {
+  /**
+   * `null`: der Server kennt die Funktion noch nicht. `owner`: Im Team hat der Inhaber Gesundheitsangaben zu dieser Person.
+   * Zu sehen sind sie hier nicht, also kann sie auch niemand hier bestätigen; endgültig löschen kann nur er.
+   */
+  private async deletePerson(id: string, expected: number, health: HealthSeen, by: string, held: string[], again = true): Promise<boolean | null | 'owner'> {
     if (this.withoutDeletePerson) return null
     // Gesundheitszeilen hängen am eigenen Konto: Im Bestand eines Teams sind die des Inhabers hier nicht zu sehen.
     const known = this.uid === this.me ? health.rows : []
@@ -1437,7 +1508,15 @@ class Run {
     }
     if (error) throw new Interrupted()
     // Alles andere («conflict», «gone», «same») klärt der nächste Durchgang: Er liest neu und fragt, wo es nötig ist.
-    return (data as { status?: unknown } | null)?.status === 'ok'
+    const { status, why } = (data ?? {}) as { status?: unknown; why?: unknown }
+    if (status === 'conflict' && why === 'health' && this.uid !== this.me) return 'owner'
+    // Nach allem, was dort aufgehoben ist, wurde gefragt: Dann geht es mit der Person. Kam etwas dazu, fragt der nächste Durchgang.
+    if (status === 'conflict' && why === 'held' && again && held.length > 0) {
+      if ((await this.heldRows(id)).some((r) => !held.includes(r.id))) return false
+      await this.dropHeld(held)
+      return this.deletePerson(id, expected, health, by, held, false)
+    }
+    return status === 'ok'
   }
 
   /**
@@ -1463,7 +1542,8 @@ class Run {
     for (const [id, at] of waiting) {
       const known = base.documents[id]
       const health = await this.healthOf(id)
-      if (health.unknown === '' || health.unknown === known.confirmedHealth) await this.entomb(id, at, known.revision, health, true)
+      if ((await this.heldRows(id)).some((r) => !known.confirmedHeld?.includes(r.id) && !base.settling[r.id])) continue
+      if (health.unknown === '' || health.unknown === known.confirmedHealth) await this.entomb({ id, at, expected: known.revision, held: [], name: '' }, health, true)
     }
   }
 
@@ -1482,7 +1562,7 @@ class Run {
         clean = false
         continue
       }
-      if (!(await this.entomb(t.id, t.at, t.expected, health))) clean = false
+      if (!(await this.entomb(t, health))) clean = false
     }
 
     // Zeitreihen aus einem alten Dokument zuerst in ihre Zeilen: das neue trägt sie nicht mehr.
@@ -1505,8 +1585,12 @@ class Run {
           : await table.update(payload).eq('owner_id', uid).eq('athlete_id', d.id).eq('revision', d.expected).select('revision').maybeSingle()
       // Ein Doppelschlüssel heisst: ein anderes Gerät war schneller. Jeder
       // andere Fehler (Netz, Server) ist ein Abbruch.
-      if (error && (error as { code?: string }).code !== '23505') throw new Interrupted()
+      const { code } = (error ?? {}) as { code?: string }
+      if (error && code !== '23505' && code !== REFUSED) throw new Interrupted()
       this.settle(d.id)
+      // Der Server hält sie für geräumt: Das entscheidet ein Mensch, die anderen Personen gleichen weiter ab.
+      if (code === REFUSED) this.refused.add(d.id)
+      if (code === REFUSED && !base.conflicts.some((c) => c.area === 'person' && c.id === d.id)) base.conflicts.push({ athleteId: d.id, area: 'person', id: d.id, fields: [], theirs: null, mineGone: false, markN: 0, revision: null })
       if (error || !data) {
         clean = false
         missed.add(d.id)
@@ -1525,6 +1609,14 @@ class Run {
         continue
       }
       if (!(await this.pushSeries(athleteId, pushes))) clean = false
+    }
+    // Zuletzt, und je Vermerk erst, wenn die Antwort im Konto steht: Bis dahin ist er die einzige Ablage der anderen Fassung.
+    const { athletes } = this.target.read()
+    const done = Object.keys(base.settling).filter((id) => heldIsDone(base.settling[id], athletes, base.series, base.conflicts))
+    if (done.length > 0) {
+      await this.dropHeld(done)
+      for (const id of done) delete base.settling[id]
+      this.save()
     }
     return clean
   }
@@ -1745,6 +1837,21 @@ class Run {
       }
     }
     return { rows: out, held }
+  }
+
+  /** Aufgehobene Eingaben prüfen wie jede Zeile. Was sich nicht lesen oder hier nicht ganz zeigen lässt, bleibt liegen. */
+  private readHeld(rows: HeldRow[]): HeldEntry[] {
+    return rows.flatMap((r) => {
+      const area = heldArea(r.kind)
+      if (!area) return []
+      const { athlete } = readAthlete({ id: r.athlete_id, profile: {}, createdAt: new Date(0).toISOString(), [area]: [r.payload] }, HELD_VERSION)
+      const value = athlete && entriesOf(athlete, area).get(r.entry_id)
+      if (!value || canonicalJson(this.shapeEntry(area, value)) !== canonicalJson(value)) {
+        this.unreadable = true
+        return []
+      }
+      return [{ id: r.id, athleteId: r.athlete_id, area, entryId: r.entry_id, value }]
+    })
   }
 
   private shapeEntry(area: SeriesArea, value: Entry): Entry {
@@ -1990,7 +2097,7 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
 
   if (c.area === 'person') {
     if (c.mineGone) {
-      if (choice === 'mine') base.documents[c.id] = { ...base.documents[c.id], revision: c.revision ?? 0, mine: '', items: {}, confirmed: c.revision ?? 0, confirmedHealth: c.health }
+      if (choice === 'mine') base.documents[c.id] = { ...base.documents[c.id], revision: c.revision ?? 0, mine: '', items: {}, confirmed: c.revision ?? 0, confirmedHealth: c.health, confirmedHeld: c.held }
       else {
         const { [c.id]: _back, ...deleted } = readSyncState().deleted
         writeSyncState({ ...readSyncState(), deleted })
@@ -2025,8 +2132,18 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
   const key = `${c.area}/${c.id}`
   const isSeries = (SERIES_AREAS as readonly string[]).includes(c.area)
 
+  // Eine aufgehobene Eingabe steht neben der Zeile: Der gemeinsame Stand bleibt, und der Vermerk geht erst nach der Antwort.
+  if (c.held) {
+    if (choice === 'mine') {
+      Object.assign(base.settling, settledBy(c, choice))
+      return finish(null)
+    }
+    // Eine eigene Kennung: Sonst sähe die Fassung für ein drittes Gerät aus wie eine alte.
+    c.theirs = restamp(c.area, c.theirs!, [], stampId(newId)())
+    Object.assign(base.settling, settledBy(c, choice))
+  }
   // Der gemeinsame Stand: die dortige Fassung ist gesehen.
-  if (isSeries) {
+  else if (isSeries) {
     const series = (base.series[c.athleteId] ??= {})
     const known = series[key]
     // Steht unter dieser Kennung dort nichts, kam die Fassung unter einer anderen (`syncSeries.ts`): geschrieben wird diese erst noch.
@@ -2062,6 +2179,7 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
 
   if (choice === 'both') {
     if (c.area === 'athlete') put(enterFields('athlete', mine, { ...mine, notes: [mine?.notes, c.theirs?.notes].filter(Boolean).join('\n\n').slice(0, 4000) }, stampId(newId)))
+    else if (c.held) put(mine, copyOf(c))
     else put(mine && restamp(c.area, mine, c.fields, stampId(newId)()), copyOf(c))
   } else if (choice === 'theirs') {
     // Was hier zurückgehalten wird, hat die dortige Fassung nicht: es bleibt.
@@ -2077,4 +2195,26 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
   // Eine Antwort, nach der niemand den Athleten mehr lesen könnte, gilt nicht: die Frage bleibt stehen.
   if (next !== athlete && !parseAthlete(next) && parseAthlete(athlete)) return false
   return finish({ ...store, athletes: store.athletes.map((a, i) => (i === index ? next : a)) })
+}
+
+/** Im Team gelöschte Personen, zu denen der Inhaber Gesundheitsangaben hat: Endgültig löschen kann nur er. */
+export function waitingForOwner(): { id: string; name: string }[] {
+  if (storeIsForeign()) return []
+  const { deleted } = readSyncState()
+  return Object.entries(readSyncBase()?.ownerOnly ?? {}).flatMap(([id, name]) => (id in deleted ? [{ id, name }] : []))
+}
+
+/** Eine solche Löschung zurücknehmen: Der nächste Abgleich holt die Person wieder. `false`: nicht geschehen. Wirft {@link SyncHeld}. */
+export async function takeBackDeletion(id: string): Promise<boolean> {
+  return withSyncLock(() => asRun(async () => {
+    const base = readSyncBase()
+    const { [id]: waiting, ...deleted } = readSyncState().deleted
+    if (isWriteLocked() || storeIsForeign() || !base || waiting === undefined) return false
+    delete base.documents[id]
+    delete base.series[id]
+    delete base.ownerOnly[id]
+    if (!writeSyncBase(base)) return false
+    writeSyncState({ ...readSyncState(), deleted })
+    return true
+  }))
 }

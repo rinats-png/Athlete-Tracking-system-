@@ -1,6 +1,8 @@
+import type { OlderEntry } from '@/lib/store/localStore'
 import { CURRENT_SCHEMA_VERSION } from '@/lib/store/schema'
 import type { Conflict, Shared } from '@/domain/syncMerge'
 import type { SeriesBase } from '@/domain/syncSeries'
+import type { Settling } from '@/domain/heldEntries'
 import { readSensitiveMode } from '@/lib/sensitiveConsent'
 import { BASE_KEY } from './syncState'
 
@@ -25,6 +27,8 @@ export interface DocumentBase {
   confirmed?: number
   /** Dasselbe für die verschlüsselten Einträge, die dieses Gerät nicht kannte (`healthKnown.ts`). */
   confirmedHealth?: string
+  /** Dasselbe für Eingaben älterer Apps, die der Server aufgehoben hat (`heldEntries.ts`). */
+  confirmedHeld?: string[]
   /** Ob die Fingerabdrücke dieses Athleten (auch seiner Zeitreihen) gesundheitsnahe Angaben enthalten. */
   sensitive?: boolean
   /** Dort war der Athlet gelöscht, und hier blieb er stehen (Frage oder Sicherung). Seine Zeilen sind seither nicht eingearbeitet, der Lesestand ging aber weiter. */
@@ -47,6 +51,10 @@ export interface SyncBase {
    * Vergleich damit, was davon angekommen ist (`learned` in `syncMerge.ts`).
    */
   sent: Record<string, Sent>
+  /** Aufgehobene Eingaben, über die hier entschieden ist und deren Vermerk noch zu löschen ist. */
+  settling: Settling
+  /** Im Team gelöschte Personen, die nur der Inhaber endgültig löschen kann: Kennung → Name. */
+  ownerOnly: Record<string, string>
 }
 /** Dokument («Bereich/Kennung») und Zeilen eines Athleten. */
 export interface Sent {
@@ -54,7 +62,7 @@ export interface Sent {
   series?: Record<string, Shared>
 }
 
-export const emptyBase = (pool: string): SyncBase => ({ pool, schema: CURRENT_SCHEMA_VERSION, cursor: null, documents: {}, series: {}, conflicts: [], sent: {} })
+export const emptyBase = (pool: string): SyncBase => ({ pool, schema: CURRENT_SCHEMA_VERSION, cursor: null, documents: {}, series: {}, conflicts: [], sent: {}, settling: {}, ownerOnly: {} })
 
 export function readSyncBase(): SyncBase | null {
   try {
@@ -71,11 +79,16 @@ export function readSyncBase(): SyncBase | null {
       series: v.series,
       conflicts: Array.isArray(v.conflicts) ? v.conflicts : [],
       sent: v.sent && typeof v.sent === 'object' ? v.sent : {},
+      settling: v.settling && typeof v.settling === 'object' ? v.settling : {},
+      ownerOnly: v.ownerOnly && typeof v.ownerOnly === 'object' ? v.ownerOnly : {},
     }
   } catch {
     return null
   }
 }
+
+/** Aufgehobene Eingaben älterer Apps, nach denen hier gefragt ist: für den Export. */
+export const olderEntries = (): OlderEntry[] => (readSyncBase()?.conflicts ?? []).flatMap((c) => (c.held && c.area !== 'person' ? [{ athleteId: c.athleteId, area: c.area, id: c.id, entry: c.theirs }] : []))
 
 /** Gibt zurück, ob gespeichert wurde. Ohne gespeicherten Stand darf nicht geschrieben werden. */
 export function writeSyncBase(base: SyncBase): boolean {

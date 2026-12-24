@@ -1899,7 +1899,12 @@
     "updating": "Actualizando …",
     "storageFull": "No hay suficiente memoria en este dispositivo para sincronizar. Aquí no se pierde nada, pero lo nuevo no llega a tu cuenta. Guarda una copia de tus datos en el perfil y libera espacio.",
     "held": "Otra ventana de KYDON está deteniendo la sincronización. Aquí no se pierde nada, pero lo nuevo no llega a tu cuenta. Cierra las demás ventanas y pestañas de KYDON. Se volverá a intentar automáticamente.",
-    "unsentDeleted": "Se eliminó un atleta en otro dispositivo. Los datos que solo estaban aquí están guardados en este dispositivo."
+    "unsentDeleted": "Se eliminó un atleta en otro dispositivo. Los datos que solo estaban aquí están guardados en este dispositivo.",
+    "older": "App anterior",
+    "olderBody": "Este cambio viene de un dispositivo con una versión anterior de la app. Todavía no se aplica en tu cuenta: decide si se adopta.",
+    "olderGone": "La entrada ya no existe aquí, pero un dispositivo con una versión anterior de la app la modificó. «Mi versión» la deja eliminada; «la otra versión» la recupera con ese cambio.",
+    "ownerOnly": "«{{name}}» está eliminado en este dispositivo, pero sigue en el equipo: solo el propietario del equipo puede eliminar definitivamente a esta persona. Todo lo demás se sigue sincronizando.",
+    "bringBack": "Recuperar en este dispositivo"
   },
   "quickStart": {
     "title": "Empieza ya — sin plan",

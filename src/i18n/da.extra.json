@@ -1492,6 +1492,7 @@
       "phraseInput": "Frase",
       "unlock": "Lås op",
       "wrongPhrase": "Frasen passer ikke til denne kopi.",
+      "personWaits": "For mindst én person tager kontoen ikke imod helbredsdata, fordi personen ikke findes der. Intet er tabt på denne enhed. De øvrige personer er synkroniseret.",
       "selfUnknown": "I teamet er det ikke sikkert, hvilken post der er din. Derfor er synkroniseringen af dine helbredsdata sat på pause: Intet sendes, hentes eller slettes, og tilbagetrukne samtykker venter også. Intet er tabt på denne enhed. KYDON ser efter igen ved hver synkronisering.",
       "unlocked": "Låst op. Helbredsdata synkroniseres krypteret.",
       "unlockedHint": "Serveren ser en identifikator, et tidsstempel og en blok krypteret tekst. Ingen kategori, ingen dato, ingen værdi.",

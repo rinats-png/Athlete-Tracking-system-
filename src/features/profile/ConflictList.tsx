@@ -23,20 +23,22 @@ export function ConflictList({ conflicts, busy, onChoose }: { conflicts: Conflic
         const { title } = describeRecord(c.area, (mine ?? c.theirs)!, t, locale)
         const deleted = !mine || c.mineGone || !c.theirs
         const { rows, more } = deleted ? { rows: [], more: false } : differences(c.area, mine, c.theirs, t, locale)
+        const older = c.held !== undefined && c.area !== 'person'
         const name = several && c.area !== 'person' ? store.athletes.find((a) => a.id === c.athleteId)?.name : null
         return (
           <li key={conflictKey(c)} className="rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-3" data-testid="conflict" data-area={c.area}>
             <p className="label-tag">{[areaLabel(c.area, t), name].filter(Boolean).join(' · ')}</p>
             <p className="font-medium">{title}</p>
+            {older && !c.mineGone && <p className="mt-1 text-ink-secondary" data-testid="conflict-older">{t('syncAttention.olderBody')}</p>}
             {deleted ? (
-              <p className="mt-1">{t(c.mineGone || !mine ? 'sync.deletedHere' : 'sync.deletedThere')}</p>
+              <p className="mt-1">{t(older ? 'syncAttention.olderGone' : c.mineGone || !mine ? 'sync.deletedHere' : 'sync.deletedThere')}</p>
             ) : (
               <table className="mt-2 w-full table-fixed text-left text-[13px]">
                 <thead>
                   <tr className="text-ink-muted">
                     <th scope="col" className="w-[30%] py-1 pr-2 font-normal"><span className="sr-only">{t('sync.detail')}</span></th>
                     <th scope="col" className="py-1 pr-2 font-medium">{t('sync.mine')}</th>
-                    <th scope="col" className="py-1 font-medium">{t('sync.theirs')}</th>
+                    <th scope="col" className="py-1 font-medium">{t(older ? 'syncAttention.older' : 'sync.theirs')}</th>
                   </tr>
                 </thead>
                 <tbody>

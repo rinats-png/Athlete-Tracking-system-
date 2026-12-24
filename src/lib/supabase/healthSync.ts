@@ -1,4 +1,4 @@
-import { getSupabase, isSupabaseConfigured, versionRefusals } from './client'
+import { REFUSED, getSupabase, isSupabaseConfigured, versionRefusals } from './client'
 import { outgoing, type Outgoing } from './outgoing'
 import { halfDeleted } from './deletionNote'
 import { keyStands } from './healthMetaRow'
@@ -234,8 +234,9 @@ export interface HealthSyncReport {
    * `other_account`: der Bestand auf diesem Gerät gehört zu einem anderen Konto — wie beim Abgleich (`sync.ts`).
    * `locked`: am Konto gilt inzwischen ein anderer Schlüssel oder keiner.
    * `update_required`: der Server nimmt von dieser App-Fassung nichts mehr an.
+   * `person_waits`: zu einer Person nimmt das Konto nichts an, weil es sie dort nicht gibt. Alle anderen sind abgeglichen.
    */
-  reason: null | 'unavailable' | 'not_signed_in' | 'locked' | 'failed' | 'other_account' | 'update_required' | 'self_unknown'
+  reason: null | 'unavailable' | 'not_signed_in' | 'locked' | 'failed' | 'other_account' | 'update_required' | 'self_unknown' | 'person_waits'
 }
 
 const keptHere = (): number => readUnsent().filter(isVersionCopy).length
@@ -329,6 +330,8 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
   let locked = false
   /** Eine andere Fassung liess sich nicht sichern. Überschrieben ist nichts, abgeglichen aber auch nicht. */
   let stuck = false
+  /** Personen, zu denen der Server nichts annimmt, solange ihr Dokument dort fehlt (409). Hier bleibt alles, wie es ist. */
+  const refusedPeople = new Set<string>()
 
   const scope = scopeOf(supabase, uid, read, holds)
   const table = () => supabase.from('health_entries')
@@ -373,6 +376,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       if (locked && holds()) await table().delete().eq('owner_id', uid).eq('athlete_id', rowId(athleteId)).in('entry_id', rows.map((row) => row.entry_id))
       return null
     }
+    if (error?.code === REFUSED) refusedPeople.add(athleteId)
     return error || !data ? null : new Map(data.map((row) => [String(row.entry_id), String(row.updated_at)]))
   }
   const open = async (athleteId: string, ids: string[]) => {
@@ -848,8 +852,18 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     if (!gone) return 'failed'
     const athletes = here.filter((id) => !gone.has(id))
     let again = false
+    refusedPeople.clear()
+    /** Eine abgewiesene Person hält die übrigen nicht auf. Was dieser Lauf über sie gelernt hätte, gilt nicht. */
+    const each = async (id: string, work: typeof settle | typeof exchange) => {
+      const before = structuredClone(known[id])
+      const step = await work(id, heads.get(id) ?? new Map())
+      if (!refusedPeople.has(id)) return step
+      if (before) known[id] = before
+      else delete known[id]
+      return 'ok'
+    }
     for (const id of athletes) {
-      const step = await settle(id, heads.get(id) ?? new Map())
+      const step = await each(id, settle)
       if (step === 'failed') return step
       again ||= step === 'again'
     }
@@ -857,13 +871,14 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     if (again) return 'again'
     const written: string[] = []
     for (const id of athletes) {
-      const step = await exchange(id, heads.get(id) ?? new Map())
+      if (refusedPeople.has(id)) continue
+      const step = await each(id, exchange)
       if (step === 'failed') return step
       again ||= step === 'again'
       if (step === 'wrote') written.push(id)
     }
     if (again) return 'again'
-    const calm = await unchanged(athletes, written)
+    const calm = await unchanged(athletes.filter((id) => !refusedPeople.has(id)), written)
     if (!calm) return calm == null ? 'failed' : 'again'
     return (await clearPeople(scope, [...gone], async () => key)) ? 'ok' : 'failed'
   }
@@ -877,6 +892,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       await tidyCopies()
     }
     if (step === 'ok' && stuck) break
+    if (step === 'ok' && refusedPeople.size > 0) return { ok: false, ...report, unreadable: unreadable.size, kept: keptHere(), reason: 'person_waits' }
     if (step === 'ok') return { ok: true, ...report, unreadable: unreadable.size, kept: keptHere(), reason: null }
   }
   return { ok: false, ...report, unreadable: unreadable.size, kept: keptHere(), reason: locked ? 'locked' : 'failed' }

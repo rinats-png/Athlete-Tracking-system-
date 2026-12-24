@@ -1899,7 +1899,12 @@
     "updating": "Updating …",
     "storageFull": "There is too little storage on this device to sync. Nothing is lost here, but new entries do not reach your account. Back up your data in your profile and free up space.",
     "held": "Another KYDON window is holding up syncing. Nothing is lost here, but new entries do not reach your account. Close the other KYDON windows and tabs. It will be tried again automatically.",
-    "unsentDeleted": "An athlete was deleted on another device. Data that existed only here is saved on this device."
+    "unsentDeleted": "An athlete was deleted on another device. Data that existed only here is saved on this device.",
+    "older": "Older app",
+    "olderBody": "This change came from a device with an older app. It does not apply in your account yet: decide whether to use it.",
+    "olderGone": "The entry no longer exists here, but a device with an older app changed it. “My version” keeps it deleted, “the other version” brings it back with that change.",
+    "ownerOnly": "“{{name}}” is deleted on this device but still in the team: only the team owner can delete this person for good. Everything else keeps syncing.",
+    "bringBack": "Bring back to this device"
   },
   "quickStart": {
     "title": "Go now — no plan needed",

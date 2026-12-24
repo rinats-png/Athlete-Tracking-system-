@@ -7,7 +7,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { formatDate } from '@/lib/format'
 import { isSupabaseConfigured } from '@/lib/supabase/client'
 import { currentUser } from '@/lib/supabase/auth'
-import { countPending, onSyncStateChange, readConflicts, readSyncState, resolveConflict, SyncHeld, syncOnce, type SyncReport } from '@/lib/supabase/sync'
+import { countPending, onSyncStateChange, readConflicts, readSyncState, resolveConflict, SyncHeld, syncOnce, takeBackDeletion, waitingForOwner, type SyncReport } from '@/lib/supabase/sync'
 import type { Choice, Conflict } from '@/domain/syncMerge'
 import { UnsentCopies } from './UnsentCopies'
 import { ConflictList } from './ConflictList'
@@ -49,6 +49,7 @@ export function SyncPanel() {
   const [report, setReport] = useState<SyncReport | null>(null)
   const [state, setState] = useState(readSyncState)
   const [conflicts, setConflicts] = useState(readConflicts)
+  const [ownerOnly, setOwnerOnly] = useState(waitingForOwner)
   const [online, setOnline] = useState(() => navigator.onLine)
   const pending = useMemo(() => countPending(store), [store, state])
   const [removal, setRemoval] = useState(removalOpen)
@@ -71,6 +72,7 @@ export function SyncPanel() {
       onSyncStateChange(() => {
         setState(readSyncState())
         setConflicts(readConflicts())
+        setOwnerOnly(waitingForOwner())
         setRemoval(removalOpen())
       }),
     [],
@@ -132,6 +134,16 @@ export function SyncPanel() {
       return false
     })
     setConflicts(readConflicts())
+    if (done) await run()
+    else setBusy(false)
+  }
+
+  const bringBack = async (id: string) => {
+    setBusy(true)
+    const done = await takeBackDeletion(id).catch((error: unknown) => {
+      if (error instanceof SyncHeld) setReport({ ...NOTHING_DONE, reason: 'held' })
+      return false
+    })
     if (done) await run()
     else setBusy(false)
   }
@@ -203,6 +215,15 @@ export function SyncPanel() {
                 <ConflictList conflicts={conflicts} busy={busy} onChoose={(c, choice) => void resolve(c, choice)} />
               </>
             )}
+
+            {ownerOnly.map(({ id, name }) => (
+              <div key={id} className="space-y-2 rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2" data-testid="sync-owner-only">
+                <p className="text-ink-secondary">{t('syncAttention.ownerOnly', { name: name || '—' })}</p>
+                <Button type="button" size="sm" variant="outline" disabled={busy || signedIn === false} onClick={() => void bringBack(id)}>
+                  {t('syncAttention.bringBack')}
+                </Button>
+              </div>
+            ))}
 
             <div className="flex flex-wrap gap-2">
               <Button type="button" size="sm" variant="outline" disabled={busy || signedIn === false} onClick={run}>

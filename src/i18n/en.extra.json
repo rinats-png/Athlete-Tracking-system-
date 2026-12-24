@@ -1492,6 +1492,7 @@
       "phraseInput": "Phrase",
       "unlock": "Unlock",
       "wrongPhrase": "That phrase does not match this copy.",
+      "personWaits": "For at least one person, your account does not accept health data because the person does not exist there. Nothing is lost on this device. Everyone else is synced.",
       "selfUnknown": "In the team it is not certain which entry is yours. The sync of your health data is therefore paused: nothing is sent, fetched or deleted, and withdrawals of consent wait too. Nothing is lost on this device. KYDON checks again with every sync.",
       "unlocked": "Unlocked. Health data is synchronised encrypted.",
       "unlockedHint": "The server sees an identifier, a timestamp and a block of ciphertext. No category, no date, no value.",
