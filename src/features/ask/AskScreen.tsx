@@ -4,7 +4,6 @@ import { basisLineOfFacts } from '@/features/shared/basisLine'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
@@ -78,23 +77,24 @@ export function AskScreen() {
         </div>
       )}
 
-      <Panel data-testid="ask-answer">
-        <PanelHeader title={t(`ask.q.${question}`)} />
-        <ul className="space-y-2 px-4 pb-3 text-[14px] leading-relaxed">
-          {result.facts.map((f, i) => (
-            <li key={`${f.key}-${i}`}>{text(f)}</li>
-          ))}
-        </ul>
-        {!result.empty && <PhraseButton kind="answer" facts={result.facts} />}
-        {result.link && (
-          <p className="px-4 pb-3">
-            <Link to={result.link} className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">
+      <div data-testid="ask-answer">
+        <h2 className="ml-auto w-fit max-w-[90%] rounded-[18px] bg-surface-sunken px-4 py-2.5 text-[14px] font-semibold">{t(`ask.q.${question}`)}</h2>
+        <section className="deep-card mt-2 p-5">
+          <ul className="space-y-2 text-[15px] leading-relaxed">
+            {result.facts.map((f, i) => (
+              <li key={`${f.key}-${i}`}>{text(f)}</li>
+            ))}
+          </ul>
+          {result.link && (
+            <Link to={result.link} className="k-action mt-3 inline-flex min-h-11 items-center gap-2 rounded-pill px-5 text-[14px] font-bold">
               {t('ask.details')}
+              <ChevronRight size={16} aria-hidden />
             </Link>
-          </p>
-        )}
-        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('ask.note')}</p>
-      </Panel>
+          )}
+        </section>
+        {!result.empty && <PhraseButton kind="answer" facts={result.facts} />}
+        <p className="mt-2 px-1 text-[12px] text-ink-muted">{t('ask.note')}</p>
+      </div>
 
       <RowGroup className="mt-5" title={t('ask.more')}>
         <div role="group" aria-label={t('ask.title')} className="divide-y divide-line">
