@@ -7,6 +7,36 @@ Stand: 23. Dezember 2026. Für die nächste Sitzung, die als einzige am Abgleich
 | `cloud/p0-a2` (`34e9f059`) | Migration ohne den Fund TR1 | von der Fremdprüfung am lokalen Stapel nachgeprüft: TR1 behoben, kein bekannter Mangel der Migration mehr |
 | `cloud/p0-a2-einbau` | darüber die Tagesregel in der App, Schema 54 | eingebaut und geprüft, siehe unten; Fremdprüfung steht aus; **nicht ausliefern** |
 
+## Stand 24.12.: Übergabe an die nächste Sitzung
+
+**Keine Abnahme.** Bekannte offene Fälle mit stillem Verlust im neuen Stand: keiner. Die ausgelieferte App neben der neuen verliert weiter (Startwerte 43, 59, 109), das ist nur dort zu beheben.
+
+| Zweig | Inhalt |
+|---|---|
+| `cloud/p0-a2-einbau` | Abgleichkern mit Tagesregel, L1d und H2 |
+| `cloud/p0-a2-integration` | derselbe Stand, zusammengeführt mit `cloud/integration` (`b0883ca1`). Vorschlag für die Integration, nicht dorthin übertragen |
+| `cloud/p0-a2-stapelfaelle` | angepasste Fälle für den echten Stapel, von `cloud/s-supabase` aus. `tag-abbruch` verlangt beide Werte in der Liste des Tages (10 von 10 ohne Migration B) |
+
+### Geprüft auf `cloud/p0-a2-integration` (Stand `5de3852d`)
+
+| Prüfung | Ergebnis |
+|---|---|
+| Typen, `npm run security`, Sprachdateien | sauber; 4 mässige Hinweise von npm |
+| Prüfdateien des Abgleichs ohne Browser | 850 von 850 wie erwartet (am Merge `5c5aa7d5`; die Nachbesserung danach betrifft nur Rohdaten und Entwürfe) |
+| Prüfdateien des Abgleichs mit Browser | 401 von 401 |
+| Zufallsläufe ab 960000 | 900 von 900 |
+| Zufallsläufe ab 940000 (Kern vor L1d) | 898 von 900; 940616 und 940619 sind Fehlalarme der Prüfung, berichtigt |
+| Alle übrigen Bereiche | läuft (521 Dateien), noch kein Ergebnis |
+
+### Darin nicht unabhängig geprüft
+
+- **Kasse und Kontolöschung** aus `cloud/b-laufmarke-p0`: `create-checkout`, `change-plan`, `stripe-webhook`, `delete-account`, `_shared/stripe.ts`, Löschschutz in der App, KL-1 (abgebrochene Löschung). Die Serverfunktionen liefen am Stapel nicht.
+- **L1d, H2** und die Änderung am Prüfer (`getippt.ts`, `sync-zufall.spec.ts`).
+- **Von Hand gelöste Konflikte**, zuerst ansehen: vergessene Einheit (`saveForgotten.ts`, `useForgottenWorkout.ts`, `SaveUnitButton.tsx`, `activeWorkout.ts`), `AppDataProvider.tsx` (Beschwerden, Löschen, Zurückspielen), Abgewiesenes (`quarantine.ts`, `reviveQuarantine.ts`), Kontoprüfung vor dem Senden in `billingCheckout.ts` und `teamActions.ts`.
+- **Angepasste Stapelfälle** (12, 20c, 20d, Y6, `tag-abbruch`). Der zusammengeführte Stand selbst lief nie am echten Stapel.
+
+Beim Zusammenführen entstanden und behoben: «Eigenen Bestand beginnen» löschte die abgewiesenen Rohdaten und angefangenen Gruppentests des anderen Kontos (`sync-abmelden`). Bewusst entschieden: Eine Einheit ohne Anlagezeitpunkt, deren Person es nicht gibt, wird eine Sicherung statt ein Eintrag beim gewählten Athleten; in der Integration war es umgekehrt (`langzeit-ui`, `pruefung-beschwerden-31-32`).
+
 ## Stand 23.12., nachts: Aufträge 2 bis 5 behoben
 
 Dieser Abschnitt geht den älteren unten vor. **Keine Abnahme.** Jeder Fall war zuerst rot.
