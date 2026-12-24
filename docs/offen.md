@@ -13,9 +13,11 @@ Migrationsentwurf, nicht eingespielt, nicht abgenommen. Ausführlich in [sprint/
 
 | Offen | Wer |
 |---|---|
-| Unabhängige Prüfung; offene Messungen (SRV-1 mit echten Apps, Gesundheitsschicht, Team, Gleichzeitigkeit) | Prüfung |
+| Fremdprüfung sagte Nein; F2–F4 nachgebessert, erneute unabhängige Prüfung offen | Prüfung |
+| F1: nach «Diesen Bestand hochladen» und Aktualisierung geht der neuere Wert ohne Frage verloren (Fehler der neuen App) | Entwicklung (P0-A5) |
+| Löschmerker `20261223230000`: Kennungen über 90 Tage hinaus behalten, ja oder nein? Danach Rechtstexte prüfen | Betreiber |
+| Offene Messungen: SRV-1 mit echten Apps, Gesundheitsschicht, Gleichzeitigkeit | Prüfung |
 | Stufe B erst nach Auslieferung einer App mit Kopf `kydon-schema/<n>` einspielen | Betreiber, Entwicklung |
-| Messung 4: nach der Aktualisierung ersetzte das Gewicht des alten Geräts den neueren Wert ohne Frage (Ursache vermutet, nicht geprüft) | Prüfung |
 
 ## Stand 24.12., 07:00
 

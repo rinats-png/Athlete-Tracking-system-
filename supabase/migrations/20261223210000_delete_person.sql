@@ -1,7 +1,7 @@
 -- =============================================================================
 -- Migration B, SQL-Seite ohne Löschschutz: Person löschen, und späte Zeilen beleben sie nicht wieder
 --
--- ENTWURF. Nicht eingespielt. B1 und B2 wortgleich aus docs/sync/entwurf-migration.sql (cloud/s-architektur).
+-- ENTWURF. Nicht eingespielt. B1 und B2 aus docs/sync/entwurf-migration.sql (cloud/s-architektur), B1 um die Prüfung im Team ergänzt.
 --
 --   B1  delete_person: Löschen einer Person samt Prüfung ihrer Trainings- und Gesundheitszeilen.
 --       Den Aufruf in der App baut ein anderes Paket.
@@ -12,7 +12,7 @@
 -- Bildschirm in der App, beides nicht Teil dieses Auftrags.
 --
 -- SPERREN, immer in dieser Folge: Dokument · Zähler · Gesundheitszeilen.
--- Keine neue Tabelle, keine Änderung an Rechten oder Zeilenregeln. Zweimal ausführbar.
+-- Keine neue Tabelle, keine Änderung an Tabellenrechten oder Zeilenregeln. Zweimal ausführbar.
 -- =============================================================================
 
 do $$
@@ -24,6 +24,28 @@ end;
 $$;
 
 -- B1 --------------------------------------------------------------------------
+-- Gibt es eine lebende Gesundheitszeile, die der Aufrufer nicht kennt? Nur ja oder nein, kein Inhalt.
+-- Erhöhte Rechte, weil `health_select_own` sie im Team verbirgt; der Zugriff auf den Bestand wird zuerst geprüft.
+create or replace function public.person_health_unseen(p_owner uuid, p_athlete_id text, p_health jsonb)
+returns boolean
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  if public.can_use_pool(p_owner) is not true then
+    raise exception 'kein Zugriff auf diesen Bestand' using errcode = '42501';
+  end if;
+  -- Erst sperren, dann in einer eigenen Anweisung vergleichen: so zählt der Stand nach dem Warten.
+  perform 1 from public.health_entries h where h.owner_id = p_owner and h.athlete_id = p_athlete_id
+    order by h.entry_id for update;
+  return exists (select 1 from public.health_entries h where h.owner_id = p_owner and h.athlete_id = p_athlete_id
+              and h.deleted_at is null and not exists (
+                select 1 from jsonb_to_recordset(coalesce(p_health, '[]'::jsonb)) as k(id text, at timestamptz)
+                 where k.id = h.entry_id and k.at = h.updated_at));
+end;
+$$;
+revoke execute on function public.person_health_unseen(uuid, text, jsonb) from public, anon;
+grant execute on function public.person_health_unseen(uuid, text, jsonb) to authenticated;
+
 -- p_seen:   Lesestand, auf dem die Löschung beruht.
 -- p_health: die dem Gerät bekannten lebenden Gesundheitszeilen, [{"id": …, "at": updated_at}];
 --           null = dieses Gerät hat sie nie abgeglichen. Dann verhindert jede lebende Zeile die Löschung.
@@ -56,13 +78,8 @@ begin
               and s.deleted_at is null and s.revision > p_seen) then
     return jsonb_build_object('status', 'conflict', 'why', 'series', 'revision', v_doc.revision);
   end if;
-  -- Erst sperren, dann in einer eigenen Anweisung vergleichen: so zählt der Stand nach dem Warten.
-  perform 1 from public.health_entries h where h.owner_id = p_owner and h.athlete_id = p_athlete_id
-    order by h.entry_id for update;
-  if exists (select 1 from public.health_entries h where h.owner_id = p_owner and h.athlete_id = p_athlete_id
-              and h.deleted_at is null and not exists (
-                select 1 from jsonb_to_recordset(coalesce(p_health, '[]'::jsonb)) as k(id text, at timestamptz)
-                 where k.id = h.entry_id and k.at = h.updated_at)) then
+  -- Die Gesundheitszeilen sieht nur der Inhaber; wer im Team löscht, sähe keine. Darum eine Hilfsfunktion.
+  if public.person_health_unseen(p_owner, p_athlete_id, p_health) then
     return jsonb_build_object('status', 'conflict', 'why', 'health', 'revision', v_doc.revision);
   end if;
   update public.athlete_documents d set deleted_at = clock_timestamp(), device_id = p_device
@@ -130,3 +147,4 @@ create trigger z_after_person before insert or update on public.athlete_series
 --   drop trigger health_entries_after_person on public.health_entries;  drop function public.health_after_person();
 --   drop trigger z_after_person on public.athlete_series;              drop function public.series_after_person();
 --   drop function public.delete_person(uuid, text, bigint, bigint, jsonb, text);
+--   drop function public.person_health_unseen(uuid, text, jsonb);

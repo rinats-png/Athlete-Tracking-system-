@@ -230,6 +230,50 @@ const serverDoc = (k, id) => JSON.parse(sql(`select json_build_object('schema', 
   await neu.context.close()
 }
 
+// --- 6: eine Trainingszeile der neuen App, auf dem alten Gerät geändert; danach die Aktualisierung --------------------
+// «beide»: Die neue App ändert die Zeile noch einmal, nachdem das alte Gerät sie geholt hat.
+for (const beide of [false, true]) {
+  const k = await konto()
+  const alt = await geraet(k, ALT)
+  await aendern(alt, koerper)
+  await abgleichen(alt)
+  const neu = await geraet(k, NEU)
+  await abgleichen(neu)
+  const id = (await bestand(neu)).athletes[0].id
+  const titel = async (g) => (await bestand(g)).athletes.find((a) => a.id === id).workouts.map((w) => w.title)
+  const server = () => sql(`select string_agg(payload->>'title', ',') from public.athlete_series where owner_id='${k.id}' and kind='workout' and deleted_at is null`)
+  await aendern(neu, (a) => { a.workouts = [{ id: 'w1', day: '2026-01-05', title: 'von der neuen App', exercises: [], durationMin: 30, note: '', diarySessionId: '', createdAt: jetzt(), updatedAt: jetzt() }] })
+  await abgleichen(neu)
+  pruefe('6 die neue App legt die Zeile an', server(), 'von der neuen App')
+  wurzel = ALT
+  await abgleichen(alt)
+  pruefe('6 die alte App bekommt die Zeile', await titel(alt), ['von der neuen App'])
+  const erwartet = beide ? 'danach neuer' : 'von der neuen App'
+  if (beide) {
+    wurzel = NEU
+    await aendern(neu, (a) => { Object.assign(a.workouts[0], { title: erwartet, updatedAt: jetzt() }) })
+    await abgleichen(neu)
+    wurzel = ALT
+  }
+  await aendern(alt, (a) => { Object.assign(a.workouts[0], { title: 'auf dem alten Gerät geändert', updatedAt: jetzt() }) })
+  await abgleichen(alt)
+  pruefe('6 der Server behält die Zeile der neuen App', server(), erwartet)
+  pruefe('6 die alte App behält ihre Änderung auf dem Gerät', await titel(alt), ['auf dem alten Gerät geändert'])
+  wurzel = NEU
+  await alt.page.goto('/')
+  await alt.page.waitForTimeout(3000)
+  await abgleichen(alt)
+  await alt.page.waitForTimeout(5000)
+  await abgleichen(alt)
+  const offen = await alt.page.evaluate(() => (JSON.parse(localStorage.getItem('kydon.sync.base.v1') ?? '{"conflicts":[]}').conflicts ?? []).map((c) => `${c.area}:${(c.fields ?? []).join('+')}`))
+  const ende = { geraet: await titel(alt), server: server(), offen }
+  console.log(`      6 nach der Aktualisierung (beide=${beide}):`, JSON.stringify(ende))
+  pruefe('6 die Änderung vom alten Gerät ist nach der Aktualisierung noch da (Gerät oder Konto)', [...ende.geraet, ende.server].includes('auf dem alten Gerät geändert'), true)
+  if (beide) pruefe('6 der neuere Wert geht nicht ohne Frage verloren', ende.server === erwartet || ende.offen.length > 0, true)
+  await alt.context.close()
+  await neu.context.close()
+}
+
 console.log(`${ergebnisse.filter(Boolean).length} von ${ergebnisse.length} erfüllt`)
 await browser.close()
 process.exit(ergebnisse.every(Boolean) ? 0 : 1)

@@ -230,3 +230,79 @@ test('S3: ohne SRV-1 gibt es keinen Nachweis, Gesundheitszeilen gehen durch', { 
   await akte(k, [gesund(k, 'p', 'h1')])
   assert.equal(sql(`select count(*) from public.health_entries where owner_id='${k.id}'`), '1')
 })
+
+// --- Nach der Fremdprüfung: Trainingszeilen, Löschen im Team, Räumen nach 90 Tagen ----------------------------------
+const hochladen = async (k, rows, owner = k.id) => okay(await rest(k, 'POST', 'rpc/push_series', { body: { p_owner: owner, p_rows: rows }, app: 'neu' }))
+const neueZeile = (athlete, id, payload, expected = null) => ({ athlete_id: athlete, kind: 'workout', entry_id: id, day: '2026-01-05', payload, device_id: 'neu', schema_version: 56, expected, deleted: false })
+const inhalt = (k, id) => sql(`select payload->>'n', deleted_at is null from public.athlete_series where owner_id='${k.id}' and entry_id='${id}'`)
+
+test('A3: eine Trainingszeile der neuen App überschreibt die alte nicht; eigene Zeilen und Löschen gehen weiter', async () => {
+  const k = await konto()
+  await anlegen(k, 'p', 56, {})
+  await hochladen(k, [neueZeile('p', 'w1', { n: 'neu', extra: 1 })])
+  await reihe(k, [zeile(k, 'p', 'workout', 'a1', { n: 'alt' })])
+  const rows = [zeile(k, 'p', 'workout', 'w1', { n: 'alt' }), zeile(k, 'p', 'workout', 'a1', { n: 'alt2' })]
+  await reihe(k, rows)
+  assert.equal(inhalt(k, 'w1'), 'neu|t')
+  assert.equal(inhalt(k, 'a1'), 'alt2|t')
+  // Die neue App ändert ihre Zeile weiterhin.
+  const rev = Number(sql(`select revision from public.athlete_series where owner_id='${k.id}' and entry_id='w1'`))
+  assert.equal((await hochladen(k, [neueZeile('p', 'w1', { n: 'neu2' }, rev)]))[0].status, 'ok')
+  okay(await rest(k, 'PATCH', `athlete_series?owner_id=eq.${k.id}&entry_id=eq.w1`, { body: { deleted_at: new Date().toISOString(), device_id: 'd1' } }))
+  assert.equal(inhalt(k, 'w1'), 'neu2|f')
+})
+
+async function team() {
+  const inhaber = await konto()
+  const trainer = await konto()
+  sql(`insert into public.entitlements (user_id, product, status) values ('${inhaber.id}', 'coach_team', 'active')`)
+  sql(`with t as (insert into public.teams (owner_id) values ('${inhaber.id}') returning id) insert into public.team_members (team_id, user_id, role) select id, '${trainer.id}', 'coach' from t`)
+  return { inhaber, trainer }
+}
+const loeschen = async (k, owner, athlete, health = null) => {
+  const stand = Number(sql(`select revision from public.athlete_documents where owner_id='${owner}' and athlete_id='${athlete}'`))
+  const seen = Number(sql(`select revision from public.sync_revisions where owner_id='${owner}'`))
+  return okay(await rest(k, 'POST', 'rpc/delete_person', { body: { p_owner: owner, p_athlete_id: athlete, p_expected: stand, p_seen: seen, p_health: health, p_device: 'd9' }, app: 'neu' }))
+}
+
+test('Team: eine Gesundheitszeile des Inhabers hält auch die Löschung durch den Trainer offen; Fremde erfahren nichts', async () => {
+  const { inhaber, trainer } = await team()
+  await anlegen(inhaber, 'p', 56, {})
+  await anlegen(inhaber, 'q', 56, {})
+  await akte(inhaber, [gesund(inhaber, 'p', 'h1')])
+  const antwort = await loeschen(trainer, inhaber.id, 'p')
+  assert.equal(antwort.status, 'conflict')
+  assert.equal(antwort.why, 'health')
+  assert.equal(sql(`select deleted_at is null from public.athlete_documents where owner_id='${inhaber.id}' and athlete_id='p'`), 't')
+  assert.equal((await loeschen(trainer, inhaber.id, 'q')).status, 'ok')
+  const fremd = await konto()
+  for (const id of ['p', 'gibtsnicht']) {
+    const r = await rest(fremd, 'POST', 'rpc/person_health_unseen', { body: { p_owner: inhaber.id, p_athlete_id: id, p_health: null }, app: 'neu' })
+    assert.equal(r.status, 403)
+  }
+})
+
+test('C: nach dem Räumen der Grabsteine legt die alte App Gelöschtes nicht neu an; die neue darf zurückholen', async () => {
+  const k = await konto()
+  await anlegen(k, 'p', 56, { name: 'x' })
+  await anlegen(k, 'bleibt', 56, {})
+  assert.equal((await loeschen(k, k.id, 'p')).status, 'ok')
+  sql(`update public.athlete_documents set deleted_at = now() - interval '91 days' where owner_id='${k.id}' and athlete_id='p'`)
+  sql('select public.purge_expired()')
+  assert.equal(sql(`select count(*) from public.athlete_documents where owner_id='${k.id}' and athlete_id='p'`), '0')
+  assert.equal(sql(`select count(*) from public.deleted_persons where owner_id='${k.id}'`), '1')
+  assert.deepEqual(await einfuegenErsetzen(k, 'p', 42, { name: 'alt' }), [])
+  await reihe(k, [zeile(k, 'p', 'workout', 'w1', { n: 1 }), zeile(k, 'bleibt', 'workout', 'w2', { n: 2 })])
+  await akte(k, [gesund(k, 'p', 'h1')])
+  assert.equal(sql(`select string_agg(entry_id, ',') from public.athlete_series where owner_id='${k.id}'`), 'w2')
+  assert.equal(sql(`select count(*) from public.health_entries where owner_id='${k.id}'`), '0')
+  assert.equal((await einfuegenErsetzen(k, 'p', 56, { name: 'zurück' }, 'neu')).length, 1)
+  await reihe(k, [zeile(k, 'p', 'workout', 'w1', { n: 1 })])
+  assert.equal(sql(`select count(*) from public.athlete_series where owner_id='${k.id}'`), '2')
+  // Der Merker ist für Nutzer nicht lesbar und verschwindet mit dem Konto.
+  assert.ok((await rest(k, 'GET', 'deleted_persons', {})).status >= 400)
+  assert.equal((await loeschen(k, k.id, 'p')).status, 'ok')
+  sql(`delete from public.athlete_documents where owner_id='${k.id}' and athlete_id='p'`)
+  sql(`delete from auth.users where id='${k.id}'`)
+  assert.equal(sql(`select count(*) from public.deleted_persons where owner_id='${k.id}'`), '0')
+})
