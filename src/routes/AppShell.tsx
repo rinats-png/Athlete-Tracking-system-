@@ -135,8 +135,8 @@ export function AppShell() {
           // reserviert, damit der letzte Inhalt nicht darunter liegt.
           // Seitliche sichere Bereiche: im Querformat liegen sonst die ersten
           // Zeichen jeder Zeile unter der abgerundeten Ecke.
-          'mx-auto w-full max-w-6xl flex-1 pt-2 pb-5 lg:pt-5 ' +
-          'pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] ' +
+          'mx-auto w-full max-w-6xl flex-1 pt-[13px] pb-5 lg:pt-[25px] ' +
+          'pl-[max(var(--k-gutter),env(safe-area-inset-left))] pr-[max(var(--k-gutter),env(safe-area-inset-right))] ' +
           'sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] ' +
           'pb-[calc(var(--bottom-nav-h)+env(safe-area-inset-bottom)+1.5rem)] lg:pb-8'
         }
