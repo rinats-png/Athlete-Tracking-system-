@@ -1,0 +1,232 @@
+// Serverschutz vor alten Apps: Messung über PostgREST mit RLS und allen Auslösern zusammen.
+//   bash tests/real/serverschutz/stapel.sh <ordner>   und dann   set -a; . <ordner>/stapel.env; node --test tests/real/serverschutz/
+// SSZ_SRV1=1, wenn zusätzlich die drei SRV-1-Migrationen eingespielt sind (nur dann gibt es `health_layer_consents`).
+import { execFileSync } from 'node:child_process'
+import { createHmac, randomUUID } from 'node:crypto'
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+
+const { SSZ_REST: REST, SSZ_AUTH: AUTH, SSZ_JWT: SECRET } = process.env
+const SRV1 = process.env.SSZ_SRV1 === '1'
+const b64 = (v) => Buffer.from(JSON.stringify(v)).toString('base64url')
+const jwt = (claims) => {
+  const head = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ exp: Math.floor(Date.now() / 1000) + 3600, ...claims })}`
+  return `${head}.${createHmac('sha256', SECRET).update(head).digest('base64url')}`
+}
+const sql = (q) => execFileSync('docker', ['exec', '-i', 'ssz_db', 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-Atq'], { input: q }).toString().trim()
+
+async function konto() {
+  const res = await fetch(`${AUTH}/signup`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: `${randomUUID()}@example.invalid`, password: randomUUID(), data: { display_name: 'Probe' } }) })
+  const body = await res.json()
+  assert.ok(body.access_token, JSON.stringify(body))
+  return { id: body.user.id, token: body.access_token }
+}
+/** `alt`: wie die ausgelieferte App (Kopf der Bibliothek). `neu`: mit dem Kopf `kydon-schema/<n>`. */
+async function rest(k, method, path, { body, app = 'alt', prefer = 'return=representation' } = {}) {
+  const res = await fetch(`${REST}/${path}`, {
+    method,
+    headers: { apikey: jwt({ role: 'anon' }), authorization: `Bearer ${k.token}`, 'content-type': 'application/json', prefer, 'x-client-info': app === 'alt' ? 'supabase-js-web/2.0.0' : 'kydon-schema/56' },
+    body: body && JSON.stringify(body),
+  })
+  const text = await res.text()
+  return { status: res.status, data: text ? JSON.parse(text) : null }
+}
+const okay = (r) => { assert.ok(r.status < 300, `${r.status} ${JSON.stringify(r.data)}`); return r.data }
+
+const UPSERT = 'resolution=merge-duplicates,return=representation'
+const doc = (k, id, version, document, extra = {}) => ({ owner_id: k.id, athlete_id: id, schema_version: version, document, device_id: extra.device ?? 'd1', ...(extra.deleted_at === undefined ? {} : { deleted_at: extra.deleted_at }) })
+const anlegen = async (k, id, version, document, app = 'neu') => okay(await rest(k, 'POST', 'athlete_documents', { body: doc(k, id, version, document), app }))[0]
+/** «Mein Stand gilt»: ändern gegen den gelesenen Zeitpunkt, wie die alte App. */
+const meinStand = async (k, id, version, document, app = 'alt') => {
+  const at = (await lesen(k, id)).updated_at
+  return okay(await rest(k, 'PATCH', `athlete_documents?athlete_id=eq.${id}&owner_id=eq.${k.id}&updated_at=eq.${encodeURIComponent(at)}`, { body: doc(k, id, version, document), app }))
+}
+const einfuegenErsetzen = async (k, id, version, document, app = 'alt') => okay(await rest(k, 'POST', 'athlete_documents?on_conflict=owner_id,athlete_id', { body: doc(k, id, version, document), app, prefer: UPSERT }))
+const lesen = async (k, id) => okay(await rest(k, 'GET', `athlete_documents?owner_id=eq.${k.id}&athlete_id=eq.${id}`, { app: 'neu' }))[0]
+const zaehler = (k) => sql(`select revision from public.sync_revisions where owner_id = '${k.id}'`)
+
+const widerrufen = async (k, table = 'sensitive_consents') => sql(`insert into public.${table} (user_id, version, age_confirmed, withdrawn_at) values ('${k.id}', '2026-10-13', true, now() - interval '1 minute')`)
+
+const koerper = (over = {}) => ({
+  profile: { restingHr: 48, heightCm: 180 },
+  biometrics: [{ id: 'b1', measuredOn: '2026-01-01', bodyWeightKg: 80, bodyFatPercent: 14, restingHr: 48 }],
+  assessments: [{ id: 'a1', readiness: { score: 3 } }],
+  observations: [{ id: 'o1', key: 'sleep_h', value: 7 }, { id: 'o2', key: 'jump_cm', value: 40 }],
+  insightState: [{ key: 'k1', ruleId: 'sleep_deviation' }],
+  trainingBlocks: [{ id: 't1', completions: [{ sessionId: 's1', day: '2026-01-02', planDay: null, avgHr: 140, maxHr: 170, pain: true }] }],
+  ...over,
+})
+const neueWerte = {
+  profile: { restingHr: 55, heightCm: 181 },
+  biometrics: [{ id: 'b1', measuredOn: '2026-01-01', bodyWeightKg: 81, bodyFatPercent: 20, restingHr: 48 }, { id: 'b2', measuredOn: '2026-02-01', bodyWeightKg: 82, bodyFatPercent: 21, restingHr: 60 }],
+  assessments: [{ id: 'a1', readiness: { score: 1 } }, { id: 'a2', readiness: { score: 2 } }],
+  observations: [{ id: 'o1', key: 'sleep_h', value: 4 }, { id: 'o2', key: 'jump_cm', value: 41 }, { id: 'o3', key: 'doms', value: 2 }],
+  insightState: [{ key: 'k1', ruleId: 'sleep_deviation' }, { key: 'k2', ruleId: 'hrv_deviation' }, { key: 'k3', ruleId: 'plateau' }],
+  trainingBlocks: [{ id: 't1', completions: [{ sessionId: 's1', day: '2026-01-02', planDay: null, avgHr: 150, maxHr: 170, pain: true }, { sessionId: 's2', day: '2026-01-03', planDay: null, avgHr: 130, maxHr: 160, pain: true }] }],
+}
+/** Erwartet: Leistung neu, gesundheitsnah nur, was schon dort stand (geändert: der alte Wert). */
+const bereinigt = {
+  profile: { restingHr: 48, heightCm: 181 },
+  biometrics: [{ id: 'b1', measuredOn: '2026-01-01', bodyWeightKg: 81, bodyFatPercent: 14, restingHr: 48 }, { id: 'b2', measuredOn: '2026-02-01', bodyWeightKg: 82, bodyFatPercent: null, restingHr: null }],
+  assessments: [{ id: 'a1', readiness: { score: 3 } }, { id: 'a2', readiness: null }],
+  observations: [{ id: 'o1', key: 'sleep_h', value: 7 }, { id: 'o2', key: 'jump_cm', value: 41 }],
+  insightState: [{ key: 'k1', ruleId: 'sleep_deviation' }, { key: 'k3', ruleId: 'plateau' }],
+  trainingBlocks: [{ id: 't1', completions: [{ sessionId: 's1', day: '2026-01-02', planDay: null, avgHr: 140, maxHr: 170, pain: true }, { sessionId: 's2', day: '2026-01-03', planDay: null, avgHr: null, maxHr: null, pain: false }] }],
+}
+
+// --- Stufe A -----------------------------------------------------------------
+test('A1: Schema 42 auf 56 ändert nichts, weder als Ändern noch als Einfügen mit Ersetzen, auch nicht den Zähler', async () => {
+  const k = await konto()
+  await anlegen(k, 'p', 56, { name: 'neu' })
+  const vorher = [await lesen(k, 'p'), zaehler(k)]
+  assert.deepEqual(await meinStand(k, 'p', 42, { name: 'alt' }), [])
+  assert.deepEqual([await lesen(k, 'p'), zaehler(k)], vorher)
+  assert.deepEqual(await einfuegenErsetzen(k, 'p', 42, { name: 'alt' }), [])
+  assert.deepEqual(await lesen(k, 'p'), vorher[0])
+  // Auf ein Dokument mit 42 geht es weiter durch.
+  await anlegen(k, 'q', 42, { name: 'alt' }, 'alt')
+  assert.equal((await meinStand(k, 'q', 42, { name: 'alt2' }))[0].document.name, 'alt2')
+})
+
+test('A2: kein Inhalt unter dem Grabstein; ausdrückliches Zurückholen bleibt frei', async () => {
+  const k = await konto()
+  await anlegen(k, 'p', 42, { name: 'x' }, 'alt')
+  okay(await rest(k, 'PATCH', `athlete_documents?athlete_id=eq.p`, { body: { deleted_at: new Date().toISOString() }, app: 'neu' }))
+  assert.deepEqual(await meinStand(k, 'p', 42, { name: 'wieder' }), [])
+  assert.deepEqual(await einfuegenErsetzen(k, 'p', 42, { name: 'wieder' }), [])
+  assert.deepEqual((await lesen(k, 'p')).document, {})
+  const zurueck = okay(await rest(k, 'PATCH', `athlete_documents?athlete_id=eq.p`, { body: doc(k, 'p', 42, { name: 'zurück' }, { deleted_at: null }), app: 'neu' }))[0]
+  assert.deepEqual([zurueck.deleted_at, zurueck.document.name], [null, 'zurück'])
+})
+
+// --- Migration B (SQL-Seite) ---------------------------------------------------
+const zeile = (k, athlete, kind, id, payload) => ({ owner_id: k.id, athlete_id: athlete, kind, entry_id: id, day: '2026-01-05', payload, device_id: 'd1', deleted_at: null })
+const reihe = async (k, rows, app = 'alt') => okay(await rest(k, 'POST', 'athlete_series?on_conflict=owner_id,athlete_id,kind,entry_id', { body: rows, app, prefer: UPSERT }))
+const gesund = (k, athlete, id) => ({ owner_id: k.id, athlete_id: athlete, entry_id: id, payload: 'v1.abc.def', device_id: 'd1', deleted_at: null })
+const akte = async (k, rows, app = 'alt') => okay(await rest(k, 'POST', 'health_entries?on_conflict=owner_id,athlete_id,entry_id', { body: rows, app, prefer: UPSERT }))
+
+test('B: Paket mit 200 Zeilen, darunter eine zu einer gelöschten Person: 199 leben, die eine ist Grabstein', async () => {
+  const k = await konto()
+  await anlegen(k, 'weg', 42, {}, 'alt')
+  await anlegen(k, 'da', 42, {}, 'alt')
+  okay(await rest(k, 'PATCH', `athlete_documents?athlete_id=eq.weg`, { body: { deleted_at: new Date().toISOString() }, app: 'neu' }))
+  const rows = Array.from({ length: 200 }, (_, i) => zeile(k, i === 77 ? 'weg' : 'da', 'workout', `w${i}`, { n: i }))
+  for (let lauf = 0; lauf < 2; lauf++) {
+    await reihe(k, rows)
+    assert.equal(sql(`select count(*) from public.athlete_series where owner_id='${k.id}' and deleted_at is null`), '199')
+    assert.equal(sql(`select deleted_at is not null, payload from public.athlete_series where owner_id='${k.id}' and athlete_id='weg'`), 't|{}')
+  }
+  await akte(k, [gesund(k, 'da', 'h1'), gesund(k, 'weg', 'h2')])
+  await akte(k, [gesund(k, 'da', 'h1'), gesund(k, 'weg', 'h2')])
+  assert.equal(sql(`select string_agg(athlete_id || ':' || (deleted_at is null), ',' order by athlete_id) from public.health_entries where owner_id='${k.id}'`), 'da:true,weg:false')
+})
+
+test('B: delete_person meldet unbekannte Zeilen als Konflikt und löscht sonst', async () => {
+  const k = await konto()
+  const d = await anlegen(k, 'p', 56, { name: 'x' })
+  await akte(k, [gesund(k, 'p', 'h1')], 'neu')
+  const at = sql(`select to_json(updated_at)#>>'{}' from public.health_entries where owner_id='${k.id}'`)
+  const ruf = async (extra) => okay(await rest(k, 'POST', 'rpc/delete_person', { app: 'neu', body: { p_owner: k.id, p_athlete_id: 'p', p_expected: d.revision, p_seen: d.revision, p_health: null, p_device: 'd1', ...extra } }))
+  assert.equal((await ruf({})).why, 'health')
+  assert.equal((await ruf({ p_expected: d.revision - 1 })).why, 'document')
+  assert.equal((await ruf({ p_health: [{ id: 'h1', at }] })).status, 'ok')
+  assert.equal(sql(`select deleted_at is not null from public.health_entries where owner_id='${k.id}'`), 't')
+  const fremd = await konto()
+  const r = await rest(fremd, 'POST', 'rpc/delete_person', { app: 'neu', body: { p_owner: k.id, p_athlete_id: 'p', p_expected: 1, p_seen: 1, p_health: null, p_device: 'x' } })
+  assert.equal(r.status, 403, 'fremder Bestand')
+})
+
+// --- Stufe B -----------------------------------------------------------------
+test('S1: nach Widerruf kommen keine neuen gesundheitsnahen Angaben, Ändern und Einfügen mit Ersetzen gleich', async () => {
+  for (const weg of [meinStand, einfuegenErsetzen]) {
+    const k = await konto()
+    await anlegen(k, 'p', 42, koerper(), 'alt')
+    await widerrufen(k)
+    await weg(k, 'p', 42, neueWerte)
+    assert.deepEqual((await lesen(k, 'p')).document, bereinigt, weg.name)
+  }
+})
+
+test('S1: nach dem Räumen (nichts mehr dort) schreibt die alte App nichts davon zurück; neue Person ebenso', async () => {
+  const k = await konto()
+  await anlegen(k, 'p', 42, { profile: { restingHr: null }, biometrics: [], observations: [] }, 'alt')
+  await widerrufen(k)
+  await meinStand(k, 'p', 42, neueWerte)
+  await anlegen(k, 'q', 42, neueWerte, 'alt')
+  for (const id of ['p', 'q']) {
+    const d = (await lesen(k, id)).document
+    assert.equal(d.profile.restingHr, null)
+    assert.ok(d.biometrics.every((b) => b.bodyFatPercent === null && b.restingHr === null))
+    assert.deepEqual(d.observations.map((o) => o.key), ['jump_cm'])
+    assert.deepEqual(d.insightState.map((s) => s.ruleId), ['plateau'])
+    assert.ok(d.trainingBlocks[0].completions.every((c) => c.avgHr === null && c.pain === false))
+  }
+})
+
+test('Gegenprobe: ohne Widerruf und mit dem Kopf der neuen App bleibt alles, wie geschickt', async () => {
+  const ohne = await konto()
+  await anlegen(ohne, 'p', 42, koerper(), 'alt')
+  await meinStand(ohne, 'p', 42, neueWerte)
+  assert.deepEqual((await lesen(ohne, 'p')).document, neueWerte)
+  const neu = await konto()
+  await anlegen(neu, 'p', 56, koerper())
+  await widerrufen(neu)
+  await meinStand(neu, 'p', 56, neueWerte, 'neu')
+  assert.deepEqual((await lesen(neu, 'p')).document, neueWerte)
+})
+
+test('S2: Entscheidung behält Anlass und Metrik nicht neu; 200 Zeilen kommen an', async () => {
+  const k = await konto()
+  await widerrufen(k)
+  const e = (trigger, metric) => ({ trigger, metric, decision: 'x' })
+  await anlegen(k, 'p', 42, {}, 'alt')
+  const rows = Array.from({ length: 200 }, (_, i) => zeile(k, 'p', 'decision', `e${i}`, i === 5 ? e('sleep_below_baseline', { kind: 'diary', key: 'stress' }) : e('plateau', { kind: 'test', key: 'cmj' })))
+  for (let lauf = 0; lauf < 2; lauf++) {
+    await reihe(k, rows)
+    assert.equal(sql(`select count(*) from public.athlete_series where owner_id='${k.id}'`), '200')
+    assert.equal(sql(`select payload->>'trigger', payload->'metric' from public.athlete_series where owner_id='${k.id}' and entry_id='e5'`), 'other|null')
+    assert.equal(sql(`select count(*) from public.athlete_series where owner_id='${k.id}' and payload->>'trigger'='plateau' and payload->'metric'->>'key'='cmj'`), '199')
+  }
+})
+
+test('S2b: Tagebuch nach Widerruf (series_day_lists, vorhanden): keine neuen Schlafangaben', async () => {
+  const k = await konto()
+  await widerrufen(k)
+  await anlegen(k, 'p', 42, {}, 'alt')
+  await reihe(k, [zeile(k, 'p', 'diary', 't1', { id: 't1', day: '2026-01-05', sleepHours: 5, weightKg: 80, sessions: [] })])
+  assert.equal(sql(`select payload->>'sleepHours' is null, payload->>'weightKg' from public.athlete_series where owner_id='${k.id}'`), 't|80')
+})
+
+test('S4: alter Schreiber hebt keinen Widerruf auf, der neue schon', async () => {
+  for (const table of ['sensitive_consents', 'ai_consents']) {
+    const k = await konto()
+    await widerrufen(k, table)
+    const jetzt = new Date().toISOString()
+    assert.deepEqual(okay(await rest(k, 'PATCH', `${table}?user_id=eq.${k.id}`, { body: { withdrawn_at: null, granted_at: jetzt } })), [])
+    const upsert = await rest(k, 'POST', `${table}?on_conflict=user_id`, { body: { user_id: k.id, version: '2026-10-13', age_confirmed: true, granted_at: jetzt, withdrawn_at: null }, prefer: UPSERT })
+    if (!SRV1) assert.deepEqual(okay(upsert), [])
+    assert.equal(sql(`select withdrawn_at is not null from public.${table} where user_id='${k.id}'`), 't')
+    assert.equal(okay(await rest(k, 'PATCH', `${table}?user_id=eq.${k.id}`, { body: { withdrawn_at: null, granted_at: jetzt }, app: 'neu' })).length, 1)
+  }
+})
+
+test('S3: Gesundheitszeilen und Abschrift einer Person mit widerrufener Zweitschrift werden übersprungen, der Rest kommt an', { skip: !SRV1 }, async () => {
+  const k = await konto()
+  await anlegen(k, 'nein', 42, {}, 'alt')
+  await anlegen(k, 'ja', 42, {}, 'alt')
+  sql(`insert into public.health_layer_consents (owner_id, athlete_id, ended_at, ended_by) values ('${k.id}','nein', now(), 'withdrawn')`)
+  const rows = Array.from({ length: 200 }, (_, i) => gesund(k, i === 9 ? 'nein' : 'ja', `h${i}`))
+  await akte(k, rows)
+  await akte(k, rows)
+  assert.equal(sql(`select count(*) from public.health_entries where owner_id='${k.id}'`), '199')
+  // Die neue App wird hier nicht übersprungen (für sie gilt die Regel aus SRV-1, hier aus).
+  await akte(k, [gesund(k, 'nein', 'n1')], 'neu')
+  assert.equal(sql(`select count(*) from public.health_entries where owner_id='${k.id}' and athlete_id='nein'`), '1')
+})
+
+test('S3: ohne SRV-1 gibt es keinen Nachweis, Gesundheitszeilen gehen durch', { skip: SRV1 }, async () => {
+  const k = await konto()
+  await akte(k, [gesund(k, 'p', 'h1')])
+  await akte(k, [gesund(k, 'p', 'h1')])
+  assert.equal(sql(`select count(*) from public.health_entries where owner_id='${k.id}'`), '1')
+})
