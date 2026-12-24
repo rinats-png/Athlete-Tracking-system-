@@ -27,6 +27,20 @@ Die Testseite zeigt neben der Entwicklung nun auch das eigene Ziel (wie am Ergeb
 
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
+## Stand 24.12., 04:00 UTC — Design nach Referenz (`cloud/design-stand`)
+
+Acht vorrangige Ansichten gebaut, noch keine in der Integration. Je Ansicht: [Verzeichnis](design/ANSICHTEN-106.md).
+
+| Offen | Wartet auf |
+|---|---|
+| Start, Leistungsprofil und Satzerfassung haben die unabhängige Prüfung nicht bestanden; Behebung auf `cloud/design-behebung-1` und `-2` | Design, danach Nachprüfung durch Nichterbauer |
+| Testvorbereitung noch nicht unabhängig geprüft | Prüfsitzung |
+| Firefox, WebKit, echte Geräte und Vorlesesoftware ungeprüft | Abnahme |
+| Referenzbilder ausser den sechs gesehenen fehlen in der Cloud (Archiv zu gross für den Zugriff) | Betreiber |
+| Herkunft der Sportmotive, Kennzeichnung erzeugter Bilder und Szenenfotos ([Bildliste](design/BILDPRODUKTION-13.md)) | Betreiber |
+| Vier Fälle in `abnahme-ladezeit` erwarten die alte Startüberschrift | Nichterbauer, nach der Nachprüfung |
+| Fachänderungen und mitgeführte Zweige im Designstand ([Liste](design/FACHAENDERUNGEN-DESIGNZWEIG.md)) | Fachliche Gegenprüfung |
+
 ## Stand 23.12. abends — Design gesamt (`cloud/s-design-basis12`)
 
 | Offen | Wartet auf |
