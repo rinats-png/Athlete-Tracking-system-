@@ -24,7 +24,7 @@ import { MAX_SETS_PER_EXERCISE, MAX_SETS_PER_SESSION } from '@/domain/setLog'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 55
+export const CURRENT_SCHEMA_VERSION = 56
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -85,6 +85,8 @@ export const GOAL_KEYS = goalKeySchema.options
  * entstand. Unlesbares kostet nur die Kennungen, nie den Datensatz.
  */
 const stampsSchema = z.record(z.string().max(200), z.string().max(400)).optional().catch(undefined)
+/** Dasselbe für einen Datensatz, der als Ganzes verglichen wird: eine einzige Kennung (ab Version 56). */
+const stampSchema = z.string().max(400).optional().catch(undefined)
 
 const profileSchema = z.object({
   eintrag: stampsSchema,
@@ -338,6 +340,7 @@ const readinessSchema = z.object({
 export const MAX_PHOTO_CHARS = 340_000
 
 const resultSchema = z.object({
+  eintrag: stampSchema,
   id: z.string().min(1),
   testSlug: z.string().min(1),
   performedAt: isoDate,
@@ -389,6 +392,7 @@ const resultSchema = z.object({
 })
 
 const assessmentSchema = z.object({
+  eintrag: stampSchema,
   id: z.string().min(1),
   title: z.string().max(120).nullable().default(null),
   batterySlug: z.string().nullable().default(null),
@@ -489,6 +493,7 @@ const auditSchema = z.object({
  * Selbstauskunft, und Punkte oder Serien wären künstliche Gamification.
  */
 const trainingFocusSchema = z.object({
+  eintrag: stampSchema,
   id: z.string().min(1),
   /**
    * Profilachse, auf die sich der Befund bezieht. Kennung aus
@@ -573,6 +578,7 @@ const testDaySchema = z.object({
  * davon — läge er im selben Topf, würde er früher oder später mitgerechnet.
  */
 const observationSchema = z.object({
+  eintrag: stampSchema,
   id: z.string().min(1),
   /** Kennung aus `src/data/observations.ts`. */
   key: z.string().min(1).max(60),
@@ -903,6 +909,7 @@ const workoutExerciseSchema = z.object({
  * Session-Last im Tagebuch — an genau einer Stelle, nicht an zweien.
  */
 const workoutSchema = z.object({
+  eintrag: stampSchema,
   id: z.string().min(1),
   day: dayString,
   title: z.string().max(60).default(''),
@@ -1085,6 +1092,7 @@ const planAdjustmentSchema = z.object({
  */
 /** Eigene Übung der Übungsbibliothek (Trainingsbereich Etappe 15): Name und Muskelgruppe vom Menschen. */
 const customExerciseSchema = z.object({
+  eintrag: stampSchema,
   id: z.string().min(1).max(80),
   name: z.string().min(1).max(60),
   muscle: z.enum(['legs', 'glutes', 'calves', 'back', 'lower_back', 'chest', 'shoulders', 'neck', 'biceps', 'triceps', 'core', 'full_body', 'cardio']).nullable().default(null),
@@ -1096,6 +1104,7 @@ const planTemplateVersionSchema = z.object({
   content: z.string().min(2).max(60_000),
 })
 const planTemplateSchema = z.object({
+  eintrag: stampSchema,
   id: z.string().min(1).max(80),
   name: z.string().min(1).max(60),
   weeks: z.number().int().min(1).max(26),
@@ -1209,6 +1218,7 @@ const decisionMetricSchema = z.object({
 })
 
 const decisionSchema = z.object({
+  eintrag: stampSchema,
   id: z.string().min(1),
   decidedOn: dayString,
   trigger: z.enum(DECISION_TRIGGERS).default('other'),
@@ -1262,6 +1272,7 @@ const mealItemSchema = z.object({
 })
 
 const mealSchema = z.object({
+  eintrag: stampSchema,
   id: z.string().min(1),
   day: dayString,
   /** Pre/Intra/Post: an Einheiten gebunden, wie im Client-Tracker v4. */
@@ -1730,6 +1741,7 @@ const jumpSummarySchema = z.object({
   warnings: z.array(z.string().max(40)).max(20).default([]),
 })
 const motionEntryBase = {
+  eintrag: stampSchema,
   id: z.string().min(1),
   /** Zeitpunkt der Auswertung. */
   measuredAt: isoDate,
@@ -1754,6 +1766,7 @@ const motionEntrySchema = z.discriminatedUnion('kind', [
 const calibrationTable = <T extends z.ZodTypeAny>(value: T) =>
   z.record(z.string().max(60), value).refine((o) => Object.keys(o).length <= CALIBRATION_KEYS_MAX, { message: `höchstens ${CALIBRATION_KEYS_MAX} Einträge` })
 const calibrationSchema = z.object({
+  eintrag: stampSchema,
   v: z.literal(1),
   id: z.string().min(1).max(60),
   createdAt: isoDate,
@@ -1778,6 +1791,7 @@ const calibrationSchema = z.object({
  */
 const referenceStatSchema = z.object({ mean: finite, u: finite.min(0) })
 const referenceRepsSchema = z.object({
+  eintrag: stampSchema,
   v: z.literal(1),
   id: z.string().min(1).max(60),
   createdAt: isoDate,
@@ -2769,6 +2783,12 @@ export const MIGRATIONS: Migration[] = [
     to: 55,
     describe: 'Kennung je Eintrag an Körperwerten, Profil, Athlet und Plänen. Bestehendes trägt keine und bleibt, wie es ist (domain/entryStamps.ts)',
     run: (data: any) => ({ ...data, version: 55 }),
+  },
+  {
+    from: 55,
+    to: 56,
+    describe: 'Eine Kennung je Messergebnis, Einheit, Termin und allem Übrigen, das als Ganzes verglichen wird. Bestehendes trägt keine und bleibt, wie es ist (domain/entryStamps.ts)',
+    run: (data: any) => ({ ...data, version: 56 }),
   },
 ]
 

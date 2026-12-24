@@ -29,11 +29,14 @@ export function withPrivateDiary(e: Diary, from: Diary): Diary {
   }
 }
 
+/** Mit dem Zurückgehaltenen blieb die Kennung des ganzen Datensatzes hier (`sensitiveData.ts`): Mit ihm kommt sie wieder. */
+const stampFrom = (d: { eintrag?: string }, from: { eintrag?: string }) => (!d.eintrag && from.eintrag ? { eintrag: from.eintrag } : {})
+
 /** Eine Entscheidung mit dem gesundheitsnahen Anlass und Messwert aus `from`, wo sie selbst keinen nennt. */
 export function withPrivateDecision(d: Decision, from: Decision): Decision {
   const trigger = d.trigger === 'other' && SENSITIVE_DECISION_TRIGGERS.includes(from.trigger)
   const metric = d.metric == null && sensitiveMetric(from.metric)
-  return trigger || metric ? { ...d, ...(trigger ? { trigger: from.trigger } : {}), ...(metric ? { metric: from.metric } : {}) } : d
+  return trigger || metric ? { ...d, ...(trigger ? { trigger: from.trigger } : {}), ...(metric ? { metric: from.metric } : {}), ...stampFrom(d, from) } : d
 }
 
 /** Merkstände gesundheitsnaher Hinweise bleiben, wo sie stehen; die Reihenfolge ist die von `mergeDocuments`. */
@@ -103,7 +106,10 @@ export function adoptRemote(own: StoredAthlete, remote: StoredAthlete, withSensi
     tage: own.tage,
     profile: keepStamps('profile', { ...remote.profile, restingHr: remote.profile.restingHr ?? own.profile.restingHr }, remote.profile, own.profile, SENSITIVE_PROFILE),
     biometrics: hidden.length === 0 ? measured : [...measured, ...hidden].sort((a, b) => b.measuredOn.localeCompare(a.measuredOn)),
-    assessments: remote.assessments.map((a) => ({ ...a, readiness: a.readiness ?? assessments.get(a.id)?.readiness ?? null })),
+    assessments: remote.assessments.map((a) => {
+      const mine = assessments.get(a.id)
+      return !a.readiness && mine?.readiness ? { ...a, readiness: mine.readiness, ...stampFrom(a, mine) } : a
+    }),
     observations: weave(own.observations, remote.observations),
     insightState: withPrivateInsights(remote.insightState, own.insightState),
     decisions: remote.decisions.map((d) => {

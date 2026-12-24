@@ -1,5 +1,5 @@
 import type { StoredAthlete, StoredDecision, StoredDiaryEntry } from '@/lib/store/localStore'
-import { dropStamps } from './entryStamps'
+import { dropStamps, withStamp } from './entryStamps'
 import { isSensitiveKey, only } from './syncDay'
 import { fieldsOf, type Entry } from './syncRecords'
 
@@ -75,10 +75,13 @@ export const sensitiveInsight = (state: { ruleId: string }): boolean => SENSITIV
 export const sensitiveMetric = (metric: StoredDecision['metric']): boolean => metric?.kind === 'diary' && (SENSITIVE_DIARY_FIELDS as readonly string[]).includes(metric.key)
 
 /** Eine Entscheidung ohne gesundheitsnahen Anlass und ohne die Tagesangabe, an der sie sich misst. */
+const unstamped = <T extends object>(value: T): T => withStamp(value as Entry, undefined) as T
+
 export function decisionWithoutSensitive(d: StoredDecision): StoredDecision {
   const trigger = SENSITIVE_DECISION_TRIGGERS.includes(d.trigger)
   const metric = sensitiveMetric(d.metric)
-  return trigger || metric ? { ...d, ...(trigger ? { trigger: 'other' as const } : {}), ...(metric ? { metric: null } : {}) } : d
+  // Seine Kennung bleibt auch hier: Sonst schriebe jede Änderung am Zurückgehaltenen ins Konto.
+  return trigger || metric ? unstamped({ ...d, ...(trigger ? { trigger: 'other' as const } : {}), ...(metric ? { metric: null } : {}) }) : d
 }
 
 /** Die gesundheitsnahen Felder eines Körperwerts und des Profils. */
@@ -101,7 +104,7 @@ export function athleteWithoutSensitive(athlete: StoredAthlete): StoredAthlete {
     // Auch ihre Kennungen bleiben hier.
     profile: dropStamps('profile', { ...athlete.profile, restingHr: null }, athlete.profile, SENSITIVE_PROFILE),
     biometrics: athlete.biometrics.map((b) => dropStamps('biometrics', { ...b, bodyFatPercent: null, restingHr: null }, b, SENSITIVE_BIOMETRICS)).filter((b) => !showsNothing('biometrics', b)),
-    assessments: athlete.assessments.map((a) => ({ ...a, readiness: null })),
+    assessments: athlete.assessments.map((a) => (a.readiness ? unstamped({ ...a, readiness: null }) : a)),
     observations: athlete.observations.filter((o) => !sensitive.has(o.key)),
     diary: athlete.diary.map(diaryWithoutSensitive),
     tage: athlete.tage && Object.fromEntries(Object.entries(athlete.tage).map(([day, lists]) => [day, only(lists, (key) => !isSensitiveKey(key))])),

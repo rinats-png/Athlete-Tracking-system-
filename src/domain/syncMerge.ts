@@ -1,5 +1,5 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
-import { joinStamps, printsOf, stampsOf, withStamps } from './entryStamps'
+import { joinStamps, matches, printOf, printsOf, sameButStamp, stampOf, stampsOf, withStamp, withStamps } from './entryStamps'
 import { emptyAthlete, parseAthlete } from '@/lib/store/schema'
 import {
   DELETIONS_KEEP,
@@ -85,7 +85,7 @@ export interface Verdict {
 export function sharedOf(area: RecordArea, value: Entry, open: string[] = []): Shared {
   // Steht der ganze Datensatz in Frage, gilt auch kein einzelnes Feld als gemeinsam: sonst überschriebe, wer hier neu
   // einträgt, was dort steht, ohne dass jemand gefragt wird.
-  if (!isFieldArea(area) || open.includes(OPEN)) return open.length > 0 ? OPEN : hashOf(value)
+  if (!isFieldArea(area) || open.includes(OPEN)) return open.length > 0 ? OPEN : printOf(value)
   const out: Record<string, string> = {}
   for (const [key, print] of printsOf(area, value)) out[key] = print
   for (const key of open) out[key] = OPEN
@@ -98,7 +98,7 @@ export function sharedOf(area: RecordArea, value: Entry, open: string[] = []): S
  * dazugekommen. Umgekehrt gilt das nicht: Was nur hier steht, kann dort jemand geleert haben.
  */
 export function sharedAsFarAsKnown(area: RecordArea, mine: Entry, theirs: Entry, added: boolean): Shared {
-  if (!isFieldArea(area)) return hashOf(mine) === hashOf(theirs) ? hashOf(theirs) : OPEN
+  if (!isFieldArea(area)) return hashOf(mine) === hashOf(theirs) ? printOf(theirs) : OPEN
   const here = printsOf(area, mine)
   const there = printsOf(area, theirs)
   const out: Record<string, string> = {}
@@ -112,7 +112,7 @@ export function sharedAsFarAsKnown(area: RecordArea, mine: Entry, theirs: Entry,
 /** Ob `value` noch der gemeinsame Stand ist. */
 export function isShared(area: RecordArea, value: Entry, base: Shared | undefined): boolean {
   if (base === undefined || base === OPEN || base === GONE) return false
-  if (typeof base === 'string') return !isFieldArea(area) && hashOf(value) === base
+  if (typeof base === 'string') return !isFieldArea(area) && matches(value, base)
   if (!isFieldArea(area)) return false
   const prints = printsOf(area, value)
   const keys = Object.keys(base)
@@ -320,11 +320,17 @@ export function decide(
 ): Verdict {
   if (mine && theirs) {
     if (isFieldArea(area)) return mergeFields(area, mine, theirs, typeof base === 'object' ? base : undefined, base === OPEN)
-    const mh = hashOf(mine)
-    const th = hashOf(theirs)
-    if (mh === th) return { local: mine, server: theirs, conflict: null }
-    if (mh === base) return { local: theirs, server: theirs, conflict: null }
-    if (th === base) return { local: mine, server: mine, conflict: null }
+    const here = isShared(area, mine, base)
+    const there = isShared(area, theirs, base)
+    if (printOf(mine) === printOf(theirs)) return { local: mine, server: theirs, conflict: null }
+    if (hashOf(mine) === hashOf(theirs)) {
+      // Derselbe Inhalt, verschieden eingetragen: wie bei den Feldern (`mergeFields`).
+      const [ms, ts] = [stampOf(mine), stampOf(theirs)]
+      const stamp = ms && ts && here ? ts : ms && ts && there ? ms : joinStamps(ms, ts)
+      return { local: withStamp(mine, stamp), server: withStamp(theirs, stamp), conflict: null }
+    }
+    if (here) return { local: theirs, server: theirs, conflict: null }
+    if (there) return { local: mine, server: mine, conflict: null }
     return { local: mine, server: theirs, conflict: { fields: [], theirs, mineGone: false } }
   }
   if (mine) {
@@ -333,7 +339,9 @@ export function decide(
     // War die Löschung selbst der gemeinsame Stand, steht der Eintrag hier, WEIL ihn danach jemand zurückgeholt hat.
     const goneThere = (tm?.gone === true && (mm == null || mm.gone || (base !== undefined && base !== GONE) || tm.n > mm.n)) || (trustAbsence && base !== undefined)
     if (!goneThere) return { local: mine, server: mine, conflict: null }
-    if (isShared(area, mine, base) || isEmptyDay(area, mine)) return { local: undefined, server: undefined, conflict: null }
+    // Hier geändert und zurückgestellt, bevor es jemand erfuhr: Es steht noch da, was der Löschende kannte.
+    const asKnown = !isFieldArea(area) && typeof base === 'string' && sameButStamp(mine, base)
+    if (asKnown || isShared(area, mine, base) || isEmptyDay(area, mine)) return { local: undefined, server: undefined, conflict: null }
     return { local: mine, server: undefined, conflict: { fields: [], theirs: null, mineGone: false } }
   }
   if (theirs) {

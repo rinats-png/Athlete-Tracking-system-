@@ -17,7 +17,7 @@ die Regeln. Wer eine davon brechen müsste, hält an und fragt (Abschnitt 21).
 │  features/*  ──►  domain/* (reine Logik)  ◄──  data/* (Kataloge)  │
 │       │                                                           │
 │       ▼                                                           │
-│  lib/store  ── localStorage `kydon.data.v1` (zod, Schema v55)     │
+│  lib/store  ── localStorage `kydon.data.v1` (zod, Schema v56)     │
 │       │                                                           │
 │  lib/supabase/sync ──────────────┐   Service Worker (Workbox)     │
 └──────────────────────────────────┼────────────────────────────────┘

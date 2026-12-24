@@ -16,7 +16,6 @@ import {
   LOCAL_AREAS,
   SERIES_AREAS,
   entriesOf,
-  isFieldArea,
   listOf,
   remark,
   withList,
@@ -1927,7 +1926,7 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
 
   if (choice === 'both') {
     if (c.area === 'athlete') put(enterFields('athlete', mine, { ...mine, notes: [mine?.notes, c.theirs?.notes].filter(Boolean).join('\n\n').slice(0, 4000) }, stampId(newId)))
-    else put(mine, copyOf(c))
+    else put(mine && restamp(c.area, mine, c.fields, stampId(newId)()), copyOf(c))
   } else if (choice === 'theirs') {
     // Was hier zurückgehalten wird, hat die dortige Fassung nicht: es bleibt.
     put(takeTheirs(c, mine))
@@ -1935,7 +1934,7 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
     else if (c.mineGone) mark(false)
     if (!base.documents[c.athleteId]?.sensitive) next = adoptRemote(athlete, next, false)
   } else {
-    if (mine && c.area !== 'diary' && isFieldArea(c.area)) put(restamp(c.area, mine, c.fields, stampId(newId)()))
+    if (mine && c.area !== 'diary') put(restamp(c.area, mine, c.fields, stampId(newId)()))
     if (!c.theirs) mark(false)
   }
 

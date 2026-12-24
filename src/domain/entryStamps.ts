@@ -1,5 +1,5 @@
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
-import { STAMPS, entriesOf, fieldsOf, hashOf, withList, type Entry, type FieldArea } from './syncRecords'
+import { DOC_AREAS, SERIES_AREAS, STAMPS, entriesOf, fieldsOf, hashOf, isFieldArea, withList, type Entry, type FieldArea, type RecordArea } from './syncRecords'
 
 /**
  * Welcher Eintrag an einem Feld gilt: seine Kennung (ab Version 55).
@@ -15,11 +15,17 @@ import { STAMPS, entriesOf, fieldsOf, hashOf, withList, type Entry, type FieldAr
  * Ein genanntes Feld ohne Wert ist bewusst geleert. Tragen zwei Seiten unabhängig denselben Wert ein, gelten beide
  * Kennungen nebeneinander (`a+b`): Wer nur eine davon kannte, wird gefragt.
  *
+ * Was als Ganzes verglichen wird (Messergebnis, Einheit, Termin, Mahlzeit …), trägt unter demselben Namen eine einzige
+ * Kennung für den ganzen Datensatz (ab Version 56). Ohne Einwilligung reist sie mit: Sie sagt, DASS jemand den Datensatz
+ * änderte, nicht was.
+ *
  * Rein: kein Speicher, kein Netz. Neue Kennungen gibt der Aufrufer.
  */
 const REST = ''
 /** Bereiche, deren Felder Kennungen tragen. */
 const STAMPED = ['biometrics', 'trainingBlocks'] as const
+/** Bereiche, deren Datensätze als Ganzes eine tragen. */
+const WHOLE = [...DOC_AREAS, ...SERIES_AREAS].filter((area) => !isFieldArea(area))
 type Stamps = Map<string, string>
 
 /** Die Kennung je Feld; Felder ohne Kennung fehlen. */
@@ -59,6 +65,26 @@ export function printsOf(area: FieldArea, value: Entry): Map<string, string> {
   for (const [key, id] of stampsOf(area, value, fields)) out.set(key, `${out.get(key) ?? ''}@${id}`)
   return out
 }
+
+// --- Als Ganzes verglichen ---
+
+export const stampOf = (value: Entry): string | undefined => (typeof value[STAMPS] === 'string' ? value[STAMPS] : undefined) || undefined
+
+/** Fingerabdruck eines ganzen Datensatzes: Inhalt und Kennung. Ohne Kennung ist es der Inhalt allein, wie vor Version 56. */
+export const printOf = (value: Entry): string => (stampOf(value) ? `${hashOf(value)}@${stampOf(value)}` : hashOf(value))
+
+/** Ob der Datensatz so ist, wie der gemeinsame Stand sagt. Fehlt ihm die Kennung (zurückgehalten, `sensitiveData.ts`), entscheidet der Inhalt. */
+export const matches = (value: Entry, print: string): boolean => printOf(value) === print || (!stampOf(value) && sameButStamp(value, print))
+export const sameButStamp = (value: Entry, print: string): boolean => print !== '' && hashOf(value) === print.split('@')[0]
+
+export function withStamp(value: Entry, stamp: string | undefined): Entry {
+  if (stampOf(value) === stamp) return value
+  const { [STAMPS]: _old, ...bare } = value
+  return stamp ? { ...bare, [STAMPS]: stamp } : bare
+}
+
+/** Eine Eingabe am ganzen Datensatz. Unverändertes behält die Kennung, die es hatte. */
+const enterWhole = (was: Entry | undefined, is: Entry, id: () => string): Entry => withStamp(is, was && hashOf(was) === hashOf(is) ? stampOf(was) : id())
 
 /** Beide Seiten tragen denselben Wert: beide Einträge gelten. */
 export const joinStamps = (a: string | undefined, b: string | undefined): string | undefined => (!a || !b || a === b ? a || b : [...new Set([...a.split('+'), ...b.split('+')])].sort().join('+'))
@@ -105,7 +131,8 @@ export function enterFields(area: FieldArea, was: Entry | undefined, is: Entry, 
  * Eine Antwort «meine Fassung» ist selbst ein Eintrag: Trüge sie die alte Kennung, sähe sie für ein drittes Gerät, das
  * dazwischen nichts mitbekam, aus wie «nichts geändert» (Startwert 970043). `fields` leer: der ganze Datensatz.
  */
-export function restamp(area: FieldArea, value: Entry, fields: readonly string[], id: string): Entry {
+export function restamp(area: RecordArea, value: Entry, fields: readonly string[], id: string): Entry {
+  if (!isFieldArea(area)) return withStamp(value, id)
   const stamps = stampsOf(area, value)
   for (const key of fields.length > 0 ? fields : fieldsOf(area, value).keys()) stamps.set(key, id)
   return withStamps(area, value, stamps)
@@ -128,12 +155,12 @@ export function stampEntries(before: StoredData, after: StoredData, newId: () =>
       const profile = enterFields('profile', old.profile as unknown as Entry, athlete.profile as unknown as Entry, id) as unknown as StoredAthlete['profile']
       if (profile !== next.profile) next = { ...next, profile }
     }
-    for (const area of STAMPED) {
+    for (const area of [...STAMPED, ...WHOLE]) {
       if (old[area] === athlete[area]) continue
       const was = entriesOf(old, area)
       let any = false
       const list = [...entriesOf(athlete, area)].map(([key, entry]) => {
-        const stamped = was.get(key) === entry ? entry : enterFields(area, was.get(key), entry, id)
+        const stamped = was.get(key) === entry ? entry : isFieldArea(area) ? enterFields(area, was.get(key), entry, id) : enterWhole(was.get(key), entry, id)
         any ||= stamped !== entry
         return stamped
       })
