@@ -22,7 +22,7 @@ import { readActiveWorkout } from '@/lib/activeWorkout'
 import { useTypedNumbers } from './useTypedNumbers'
 import { useWorkoutSession } from './useWorkoutSession'
 import { WorkoutConflict } from './WorkoutConflict'
-import { FinishSheet, type ResultField } from './FinishSheet'
+import { FinishSheet, type SheetDraft, type ResultField } from './FinishSheet'
 import { HoldButton, LAND_HIDE, LockLayer, Segments, STAGE_SCENE, STAGE_COL, StageBackdrop, type StagePhase, StageChip, StageHeader, StagePortal } from './Stage'
 import { ClockDial, type DialMode } from './ClockDial'
 import { PunchCounter } from './PunchCounter'
@@ -133,6 +133,7 @@ export function ClockScreen() {
   const prev = useRef<ClockState | null>(null)
   const [voice, setVoice] = useState(voiceEnabled)
   const [finishing, setFinishing] = useState(false)
+  const sheetDraft = useRef<SheetDraft | null>(null)
   const [locked, setLocked] = useState(false)
 
   // Phasen, die niemand gesehen hat (gesperrt, andere App): im Abschluss nachfragen statt behaupten.
@@ -547,6 +548,7 @@ export function ClockScreen() {
           noteMax={Math.max(20, Math.min(150, NOTE_ROOM - (back ? 80 : run.workout.title.length) - (autoNote ? autoNote.length + 3 : 0) - 3))}
           onSave={save}
           onDiscard={() => { run.clear(); navigate(back ?? '/plan') }}
+          keep={sheetDraft}
           onCancel={() => setFinishing(false)}
         />
       )}

@@ -7,6 +7,7 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { PhotoCard } from '@/components/ui/PhotoCard'
 import { goalImage } from '@/data/visuals'
 import { libraryPlanUsable, materializePlan, nextMonday, planFit } from '@/domain/library'
+import { readableIds } from '@/domain/readableIds'
 import { withheldReason } from '@/domain/withheldPlans'
 import { planMode } from '@/domain/planMode'
 import { fuelNoteFor } from '@/domain/minor'
@@ -120,7 +121,7 @@ export function ProgramDetailScreen() {
                         <SafetyTags id={it.exercise_id} />
                       </li>
                     ) : (
-                      <li key={j} className="text-ink-secondary">{[it.description, it.duration_min != null ? t('lib.minutes', { n: it.duration_min }) : null, it.distance, it.zone].filter(Boolean).join(' · ')}</li>
+                      <li key={j} className="text-ink-secondary">{[readableIds(it.description, exercises), it.duration_min != null ? t('lib.minutes', { n: it.duration_min }) : null, it.distance, it.zone].filter(Boolean).join(' · ')}</li>
                     ),
                   )}
                 </ul>

@@ -39,6 +39,7 @@ Acht vorrangige Ansichten und der Trainingsbereich gebaut, noch keine in der Int
 | Testvorbereitung noch nicht unabhängig geprüft | Prüfsitzung (läuft) |
 | Trainingsansichten gebaut, Prüfung wegen Kontingent zurückgestellt | Kontingent |
 | Acht Diagnostik-Ansichten als Rohbau auf `cloud/design-diagnostik-2`, ungesehen und ungeprüft; bei «Tests auswählen» könnte die klebende Karte Eingaben verdecken | Kontingent |
+| Nachprüfung 2: N1, N2, N3, V1, V2, Vorlagenmarke behoben (`cloud/design-behebung-4`); N4 und V3 offen | Nachprüfung durch Nichterbauer; Design |
 | Vorschau, Block, Vorlagen und Programme zeigen Übungen teils noch mit Kennung statt Namen | Design |
 | Firefox, WebKit, echte Geräte und Vorlesesoftware ungeprüft | Abnahme |
 | Referenzbilder ausser den sechs gesehenen fehlen in der Cloud (Archiv zu gross für den Zugriff) | Betreiber |
