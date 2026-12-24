@@ -87,6 +87,8 @@ Breiten: eine Spalte bis 759 px, ab 1024 px echte Spalten. Geprüft wird von 320
 | `Tabs` | `SegmentedControl.tsx` | Reiter mit eigener Tafel (Entwicklung, Ziele, Vergleich) |
 | `SegmentedControl` | `SegmentedControl.tsx` | Darstellung derselben Daten wechseln |
 | `ProgressCard`, `ProgressBar`, `StatusMeter` | `Progress.tsx` | Kerntests 5 / 6; Messstand mit drei Zählern in EINER Karte |
+| `NumberField`, `DurationField` | gleichnamig | Messwerteingabe mit Prüfung, Gestalt wie `FieldCard` |
+| `TrendChart` (`compareWith`) | `charts/TrendChart.tsx` | Verlauf; markiert das verglichene Punktepaar samt Datum |
 | `Button` | `Button.tsx` | `primary`, `secondary` (= `outline`), `danger`, `ghost` |
 | `ActionArea` | `ActionArea.tsx` | Aktionsfläche im Fluss, `before` für Pflichthinweise |
 | `TextFieldCard`, `SelectFieldCard`, `FieldCard`, `SearchField` | `FieldCard.tsx` | Felder; `before`/`after` für Minus und Plus |

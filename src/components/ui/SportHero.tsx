@@ -17,9 +17,10 @@ export function SportHero({ disciplineId, categoryId, chip, title, titleAs: Titl
   /** `p`, wenn die Karte vor der H1 der Seite steht. */
   titleAs?: 'h2' | 'p'
   sub?: ReactNode
-  to: string
+  /** Ohne Ziel (etwa im Vorbereitungskopf) bleibt die Karte ohne Taste. */
+  to?: string
   /** Sichtbare Beschriftung der Taste. */
-  go: string
+  go?: string
   /** Zweite Möglichkeit als Textlink. */
   second?: { to: string; label: string }
   children?: ReactNode
@@ -34,17 +35,21 @@ export function SportHero({ disciplineId, categoryId, chip, title, titleAs: Titl
       <p className="hero-chip">{chip}</p>
       <div className="hero-copy">
         <div className="sm:max-w-[26rem]">
-          <Title className="text-[clamp(26px,7.4vw,32px)] leading-[1.08] font-bold tracking-[-0.035em] text-balance hyphens-auto [hyphenate-limit-chars:12] [overflow-wrap:anywhere] lg:text-[40px]">{title}</Title>
-          {sub && <p className="mt-1.5 text-[15px] leading-snug text-ink-secondary">{sub}</p>}
+          <Title className="k-h1 text-balance hyphens-auto [hyphenate-limit-chars:12] [overflow-wrap:anywhere]">{title}</Title>
+          {sub && <p className="k-text mt-[7px]">{sub}</p>}
           {children}
         </div>
-        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
-          <Link to={to} data-testid={goTestId} className="k-action inline-flex min-h-[46px] max-w-full items-center gap-2.5 rounded-pill px-5 py-2 text-[15px] leading-tight font-bold">
-            {go}
-            <ArrowRight size={18} aria-hidden className="shrink-0" />
-          </Link>
-          {second && <Link to={second.to} className="inline-flex min-h-11 items-center text-[15px] font-semibold text-ink-secondary underline-offset-4 hover:underline">{second.label}</Link>}
-        </div>
+        {(to || second) && (
+          <div className="mt-[11px] flex flex-wrap items-center gap-x-4 gap-y-1">
+            {to && go && (
+              <Link to={to} data-testid={goTestId} className="k-action inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-pill px-[15px] py-2 text-[13px] leading-tight font-[690]">
+                {go}
+                <ArrowRight size={18} aria-hidden className="shrink-0" />
+              </Link>
+            )}
+            {second && <Link to={second.to} className="inline-flex min-h-11 items-center text-[13px] font-[640] text-ink-secondary underline-offset-4 hover:underline">{second.label}</Link>}
+          </div>
+        )}
       </div>
     </div>
   )
