@@ -1693,7 +1693,7 @@ Kein Mangel: Ein nur geöffnetes, leeres zweites Gerät verschiebt den Zeitpunkt
 | `gesundheit-zufall`, Saaten 70082, 80187, 80228, 80296 | grün, vorher still verloren |
 | `gesundheit-zufall`, neue Saaten: «alle Geräte» 300 ab 300001, «Widerruf» und «nur ein Gerät» je 120 ab 310001 | ohne Befund |
 | `fremdpruefung-zufall` Y1, 700 Läufe ab 300001 | ohne Befund |
-| `fremdpruefung-kennung` (neu): drei Geräte setzen Gewicht, Körpergrösse und Notiz ständig auf Bekanntes zurück, je 400 Läufe ab 1000 | nichts Ungesehenes still überschrieben |
+| `fremdpruefung-zuruecksetzen` (neu): drei Geräte setzen Gewicht, Körpergrösse und Notiz ständig auf Bekanntes zurück, je 400 Läufe ab 1000 | nichts Ungesehenes still überschrieben |
 | `sync-kennung`, `bekannte-reste`, Zurückspielen, zwei Fenster, `security` | grün |
 
 | Nr. | Schwere | Offen |
