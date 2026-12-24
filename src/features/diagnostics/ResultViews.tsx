@@ -154,7 +154,7 @@ export function ResultViews({
         {core && (
           <p key={result.id} className={`mt-4 flex items-start gap-2 text-[17px] leading-snug font-semibold text-balance ${core.celebrate ? 'k-feier' : ''}`} data-testid="result-core" data-key={core.key}>
             {core.celebrate && <Sparkles size={18} aria-hidden className="mt-[2px] shrink-0 text-[var(--k-deep-accent)]" />}
-            <span className="min-w-0">{t(`result.core.${core.key}`)}</span>
+            <span className="min-w-0">{t(`result.core.${core.key}`, core.key === 'conditions' ? { context: a.reliable.reason ?? undefined } : undefined)}</span>
           </p>
         )}
         {view === 'own' && past.length >= 2 && (

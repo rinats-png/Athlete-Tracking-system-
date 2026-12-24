@@ -36,7 +36,7 @@ import { formatDate, formatVersion, formatNumber, formatSigned } from '@/lib/for
 import { formatReferenceValue, formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
-import { OutlookPanel, OutlookReliability } from './OutlookPanel'
+import { OutlookPanel, OutlookReliability, useReliabilityText } from './OutlookPanel'
 import { MeaningPanel } from './MeaningPanel'
 import { splitTitle } from './splitTitle'
 import type { ReferenceComparison } from '@/data/references'
@@ -286,7 +286,7 @@ export function ResultScreen() {
         </Panel>
 
         <Panel className="min-w-0">
-          <FoldSection title={t('result.accuracy')} testId="result-accuracy">
+          <FoldSection title={t('result.accuracy')} sub={<Reliability result={result} />} testId="result-accuracy">
             <OutlookReliability result={result} />
             <MeaningPanel result={result} rating={rating} />
           </FoldSection>
@@ -325,7 +325,7 @@ export function ResultScreen() {
       {/* Aktionsleiste: eine Haupttaste, alles Weitere leise darunter. */}
       <div className="mt-5 space-y-2" data-testid="result-actions">
         {nextTest && (
-          <Button asChild variant="primary" size="md" className="h-auto min-h-12 w-full py-2 text-center whitespace-normal sm:w-auto">
+          <Button asChild variant="outline" size="md" className="h-auto min-h-12 w-full py-2 text-center whitespace-normal sm:w-auto">
             <Link to={`/tests/${nextTest.slug}`}>
               <span className="min-w-0">{t('result.next')}: {pick(nextTest.name, locale)}</span>
               <ArrowRight size={15} aria-hidden />
@@ -356,16 +356,23 @@ export function ResultScreen() {
   )
 }
 
+function Reliability({ result }: { result: StoredResult }) {
+  return <>{useReliabilityText(result)}</>
+}
+
 /** Aufklappbarer Abschnitt ohne eigenes Skript: Überschrift immer sichtbar, Inhalt bleibt auffindbar. */
 function FoldSection({
   title,
   aside,
+  sub,
   open,
   testId,
   children,
 }: {
   title: string
   aside?: React.ReactNode
+  /** Die Kernaussage, solange der Abschnitt zu ist. */
+  sub?: React.ReactNode
   open?: boolean
   testId?: string
   children: React.ReactNode
@@ -373,7 +380,10 @@ function FoldSection({
   return (
     <details open={open} className="group/fold" data-testid={testId}>
       <summary className="flex min-h-14 cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 px-[18px] py-2">
-        <h2 className="min-w-0 flex-1 text-[16px] font-bold">{title}</h2>
+        <span className="min-w-0 flex-1">
+          <h2 className="text-[16px] font-bold">{title}</h2>
+          {sub && <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary group-open/fold:hidden" data-testid="fold-sub">{sub}</span>}
+        </span>
         {aside}
         <ChevronDown size={18} aria-hidden className="shrink-0 text-ink-muted group-open/fold:rotate-180" />
       </summary>
@@ -550,7 +560,7 @@ function PhotoBlock({
           </div>
         </div>
       ) : (
-        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[13px] text-ink-secondary">
+        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill text-[13px] text-ink-secondary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--focus)]">
           <Camera size={16} aria-hidden />
           <span>{busy ? t('result.photoWorking') : t('result.photoAdd')}</span>
           <input

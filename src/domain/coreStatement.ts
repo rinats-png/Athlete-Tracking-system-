@@ -1,4 +1,5 @@
 import { onePerDay, earlierComparable, type ChangeJudgement } from '@/domain/change'
+import { incomparableReason } from '@/domain/protocolMatch'
 import { judgedChange, type PerformanceAssessment } from '@/domain/performanceAssessment'
 import type { RatingContext } from '@/domain/referenceSelection'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -12,7 +13,8 @@ import type { StoredResult } from '@/lib/store/localStore'
  * Richtung des Tests: bei «weniger ist besser» ist ein gesunkener Wert besser.
  *
  * Rangfolge: nicht vergleichbar, erste Messung, Ziel erreicht, bestätigte
- * Veränderung, Bestwert, belegtes Urteil, zu klein, unbekannt.
+ * Veränderung, andere Bedingungen (Gerät, Versuche), Bestwert, belegtes
+ * Urteil, zu klein, unbekannt.
  */
 export type CoreKey =
   | 'first'
@@ -33,8 +35,29 @@ export type CoreKey =
   | 'conditions'
   | 'notComparable'
 
-/** Nur bei diesen Lagen gibt es die ruhige Rückmeldung. */
-const CELEBRATED: ReadonlySet<CoreKey> = new Set<CoreKey>(['first', 'firstConditions', 'goal', 'confirmedBetter', 'bestBetter', 'best'])
+/** Die Stellung einer Messung ohne vergleichbare frühere. */
+export type Standing =
+  /** Die erste Messung dieses Tests überhaupt. */
+  | 'first'
+  /** Erste unter diesen Bedingungen; frühere wurden anders gemessen. */
+  | 'firstConditions'
+  /** Wird mit keiner anderen verglichen: kein Ausgangswert. */
+  | 'notComparable'
+
+/**
+ * Die EINE Quelle für den Satz zur Stellung einer Messung (Start,
+ * Leistungsprofil, Testwerte, Analyse, Bericht). null: es gibt eine
+ * vergleichbare frühere Messung.
+ */
+export function standingOf(results: StoredResult[], result: StoredResult): Standing | null {
+  if (incomparableReason(result)) return 'notComparable'
+  if (earlierComparable(results, result).length > 0) return null
+  const earlier = results.some((r) => r.testSlug === result.testSlug && r.score != null && r.id !== result.id && r.performedAt < result.performedAt)
+  return earlier ? 'firstConditions' : 'first'
+}
+
+/** Nur bei diesen Lagen gibt es die ruhige Rückmeldung: erste Messung, Ziel oder belegtes Urteil, nie ein blosser Bestwert. */
+const CELEBRATED: ReadonlySet<CoreKey> = new Set<CoreKey>(['first', 'firstConditions', 'goal', 'confirmedBetter', 'bestBetter'])
 
 export interface CoreInput {
   assessment: Pick<PerformanceAssessment, 'stage' | 'otherProtocol' | 'confirmation' | 'previousConfirmation' | 'best'> & {
@@ -62,11 +85,13 @@ export function coreStatement({ assessment: a, goalReached, previousVerdict, not
       if (previousVerdict === 'better' && verdict !== 'worse') return 'confirmedBetter'
       if (previousVerdict === 'worse' && verdict !== 'better') return 'confirmedWorse'
     }
+    // Anderes Gerät oder andere Versuchszahl geht vor «bester Wert».
+    if (reason === 'equipment' || reason === 'attempts') return 'conditions'
     if (a.best?.isBest && verdict === 'better') return 'bestBetter'
     if (a.best?.isBest && verdict !== 'worse') return a.best.value === a.best.before ? 'bestTie' : 'best'
     if (verdict === 'better' || verdict === 'worse') return verdict
     if (verdict === 'within_noise') return 'noise'
-    return reason === 'equipment' || reason === 'attempts' ? 'conditions' : 'unknown'
+    return 'unknown'
   }
 }
 

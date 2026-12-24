@@ -13,6 +13,7 @@ import type { StoredResult } from '@/lib/store/localStore'
 import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { resultMark } from '@/domain/resultCaveats'
+import { incomparableReason } from '@/domain/protocolMatch'
 import { pick } from '@/i18n/pick'
 import { BigValue } from '@/features/shared/TestHead'
 
@@ -60,14 +61,19 @@ export function StartCard({ focus, nextSlug }: Props) {
     chip = t('athleteToday.measure.retest.chip')
     title = testName(slug)
     const last = data.results.filter((r) => r.testSlug === slug && r.score != null).sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
-    sub = t('athleteToday.start.lastValue', { value: formatResultValue(last, locale, units), date: formatDate(lastPerformedAt, locale) })
+    // Ein Wert unter Vorbehalt steht nicht allein auf der Hauptkarte.
+    sub = resultMark(last)
+      ? t('athleteToday.start.comeback.sub', { date: formatDate(lastPerformedAt, locale) })
+      : t('athleteToday.start.lastValue', { value: formatResultValue(last, locale, units), date: formatDate(lastPerformedAt, locale) })
     to = `/tests/${slug}`
     go = t('athleteToday.measure.retest.go')
     children = interval(slug, intervalDays)
   } else if (focus.kind === 'baseline') {
     const { result, due } = focus
     const next = !due && nextSlug && nextSlug !== result.testSlug ? nextSlug : null
-    chip = t('athleteToday.start.baseline.chip')
+    // Nie vergleichbar: kein Ausgangswert.
+    const fixed = incomparableReason(result) != null
+    chip = t(fixed ? 'athleteToday.measure.state.chip' : 'athleteToday.start.baseline.chip')
     title = t('athleteToday.start.baseline.title')
     to = next ? `/tests/${next}` : `/tests/${result.testSlug}`
     go = next ? t('athleteToday.start.baseline.next') : t('athleteToday.measure.retest.go')
@@ -79,7 +85,7 @@ export function StartCard({ focus, nextSlug }: Props) {
         </Link>
         <p className="text-[15px] font-semibold">{testName(result.testSlug)}</p>
         <p className="text-[13px] text-ink-secondary">{formatDate(result.performedAt, locale)}{resultMark(result) ? ` · ${t(resultMark(result)!)}` : ''}</p>
-        {note(next ? `${t('athleteToday.start.baseline.nextName', { name: testName(next) })}` : t('athleteToday.start.baseline.note'))}
+        {next ? note(t('athleteToday.start.baseline.nextName', { name: testName(next) })) : !fixed && note(t('athleteToday.start.baseline.note'))}
         {due && interval(due.slug, due.intervalDays)}
       </>
     )

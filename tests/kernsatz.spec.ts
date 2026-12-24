@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { coreStatement, previousVerdictOf, type CoreInput } from '../src/domain/coreStatement'
+import { coreStatement, previousVerdictOf, standingOf, type CoreInput } from '../src/domain/coreStatement'
 import { assessPerformance } from '../src/domain/performanceAssessment'
 import type { StoredResult } from '../src/lib/store/localStore'
 
@@ -24,7 +24,8 @@ const CASES: [string, ReturnType<typeof run>, string, boolean][] = [
   ['bestätigt schlechter', run({ confirmation: 'confirmed', reliable: { verdict: 'worse', reason: null } }), 'confirmedWorse', false],
   ['bestätigt die davor', run({ previousConfirmation: 'confirmed' }, { previousVerdict: 'better' }), 'confirmedBetter', true],
   ['Bestätigung nie gegen das eigene Urteil', run({ previousConfirmation: 'confirmed', reliable: { verdict: 'worse', reason: null } }, { previousVerdict: 'better' }), 'worse', false],
-  ['Bestwert', run({ best: isBest }), 'best', true],
+  ['Bestwert', run({ best: isBest }), 'best', false],
+  ['andere Versuchszahl geht vor Bestwert', run({ best: isBest, reliable: { verdict: null, reason: 'attempts' } }), 'conditions', false],
   ['Bestwert und belegt besser', run({ best: isBest, reliable: { verdict: 'better', reason: null } }), 'bestBetter', true],
   ['Bestwert eingestellt', run({ best: { ...isBest, before: 52 } }), 'bestTie', false],
   ['Ziel erreicht', run({ best: isBest }, { goalReached: true }), 'goal', true],
@@ -53,4 +54,13 @@ test('Kernsatz: bei «weniger ist besser» ist eine kürzere Sprintzeit besser',
 
 test('Kernsatz: die zweite Messung behauptet kein Urteil', () => {
   expect(sentence('countermovement_jump', [40, 39])).toBe('unknown')
+})
+
+test('Stellung: wirklich erste, erste unter diesen Bedingungen, nie vergleichbar', () => {
+  const sprint = series('sprint_10m', [1.85, 1.8, 1.7]).map((r, i) => ({ ...r, protocol: { method: i < 2 ? 'hand' : 'timing_gates' } }) as StoredResult)
+  expect(standingOf(sprint, sprint[0])).toBe('first')
+  expect(standingOf(sprint, sprint[1])).toBeNull()
+  expect(standingOf(sprint, sprint[2])).toBe('firstConditions')
+  const fv = series('fv_profile_jump', [29, 30])
+  expect(standingOf(fv, fv[1])).toBe('notComparable')
 })

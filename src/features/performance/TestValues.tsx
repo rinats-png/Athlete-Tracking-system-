@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { comparableResults } from '@/domain/change'
+import { standingOf } from '@/domain/coreStatement'
 import { resultMark } from '@/domain/resultCaveats'
 import { getTest } from '@/data/testCatalog'
 import { TestHead } from '@/features/shared/TestHead'
@@ -26,7 +27,7 @@ export function TestValues({ results, without }: { results: StoredResult[]; with
       .map((r) => {
         const series = comparableResults(results, r.testSlug, undefined, r)
         const at = series.findIndex((x) => x.id === r.id)
-        return { result: r, previous: at > 0 ? series[at - 1] : null, older: results.some((x) => x.testSlug === r.testSlug && x.score != null && x.performedAt < r.performedAt) }
+        return { result: r, previous: at > 0 ? series[at - 1] : null, standing: standingOf(results, r) }
       })
   }, [results, without])
   if (rows.length === 0) return null
@@ -37,7 +38,7 @@ export function TestValues({ results, without }: { results: StoredResult[]; with
         <Link to="/verlauf" className="inline-flex min-h-11 items-center text-[14px] font-semibold text-accent-text">{t('performance.links.history')}</Link>
       </div>
       <ul className="panel divide-y divide-line px-4">
-        {rows.map(({ result, previous, older }) => (
+        {rows.map(({ result, previous, standing }) => (
           <li key={result.id}>
             <Link to={`/verlauf/test/${result.testSlug}`} className="block min-w-0 py-3.5">
               <TestHead
@@ -46,7 +47,8 @@ export function TestValues({ results, without }: { results: StoredResult[]; with
                 sub={[
                   previous
                     ? t('performance.values.diff', { amount: formatDifference(result.testSlug, (result.score as number) - (previous.score as number), locale, { near: previous.score as number, units }) })
-                    : t(older ? 'performance.values.notComparable' : 'performance.values.first'),
+                    // «Nicht vergleichbar» sagt schon der Vermerk dahinter.
+                    : standing && standing !== 'notComparable' ? t(`performance.values.${standing}`) : null,
                   resultMark(result) ? t(resultMark(result)!) : null,
                 ].filter(Boolean).join(' · ')}
               />

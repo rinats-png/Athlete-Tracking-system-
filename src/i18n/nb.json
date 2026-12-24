@@ -880,7 +880,13 @@
     "testCount_other": "{{count}} tester",
     "openSport": "Åpne idrett",
     "search": "Søk test, idrett eller mål",
-    "measured": "{{n}} av {{of}} målt"
+    "measured": "{{n}} av {{of}} målt",
+    "areaHints": {
+      "strength": "Relevante styrketester.",
+      "endurance": "Relevante utholdenhetstester.",
+      "power": "Relevante power- og hopptester.",
+      "speed": "Relevante sprint- og hurtighetstester."
+    }
   },
   "sport": {
     "eyebrow": "Idrett",
@@ -1858,7 +1864,8 @@
       "no_scatter": "Ingen vurdering ennå: alltid samme verdi hittil",
       "open": "Ingen vurdering mulig ennå",
       "line": "Forløp over {{count}} målinger",
-      "all": "Alle verdier"
+      "all": "Alle verdier",
+      "baselineConditions": "Utgangsverdi under disse forholdene"
     },
     "dataTitle": "Målingene dine hittil",
     "coverageIn": "Kjernetester · {{sport}}"
@@ -2404,5 +2411,32 @@
     "stale": "{{n}} for gamle",
     "noScatter": "{{n}} med ukjent variasjon",
     "noGroup": "{{n}} uten passende sammenligningsgruppe"
+  },
+  "shelf": {
+    "sportMeasured": "{{n}} av {{of}} tester målt",
+    "seeTests": "Se testene",
+    "entry": "Et godt sted å starte",
+    "withWhat": "Hva kan du teste med?",
+    "abilities": "Etter evne",
+    "measuredCount_one": "{{count}} allerede målt",
+    "measuredCount_other": "{{count}} allerede målt",
+    "filter": "Filtre",
+    "clear": "Nullstill filtre",
+    "apply": "Vis tester",
+    "remove": "Fjern filteret «{{name}}»",
+    "matches": "Passende tester",
+    "none": "Ingen test passer til alle valgte filtre.",
+    "showAll": "Vis hele katalogen ({{count}} tester)",
+    "quick": {
+      "sport": "For idretten min",
+      "due": "Klar for gjentakelse",
+      "done": "Allerede gjort",
+      "short": "Under 10 minutter",
+      "noGear": "Uten utstyr",
+      "weights": "Vekter og stang",
+      "erg": "Ergometer eller tredemølle",
+      "track": "Løype eller bane",
+      "partner": "Med partner"
+    }
   }
 }

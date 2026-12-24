@@ -73,6 +73,13 @@ export function TestCatalogScreen() {
   // 1024 px stehen die Filter ohnehin daneben.
   const [sheet, setSheet] = useState(() => searchParams.has('filtern') && !wide)
   const [showAll, setShowAll] = useState(false)
+  // Verbraucht: «Zurück» und Neuladen öffnen das Blatt nicht wieder.
+  useEffect(() => {
+    if (!searchParams.has('filtern')) return
+    const params = new URLSearchParams(searchParams)
+    params.delete('filtern')
+    setSearchParams(params, { replace: true })
+  }, [searchParams, setSearchParams])
   // Die Kurzfilter stehen in der Adresse: die Kacheln der Diagnostik führen
   // direkt dorthin, und «Zurück» zeigt dieselbe Auswahl.
   const param = searchParams.get('filter')

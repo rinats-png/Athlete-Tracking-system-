@@ -61,7 +61,7 @@ export function FlagList({ slug, flags, report, className }: { slug: string; fla
         const key =
           flag.kind === 'personal_best' && flag.values.previous != null
             ? 'flags.personal_best_change'
-            : `flags.${flag.kind}`
+            : flag.values.firstConditions ? 'flags.firstConditions' : flag.values.notComparable ? 'flags.notComparable' : `flags.${flag.kind}`
         return (
           <li
             key={flag.kind}

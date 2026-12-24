@@ -880,7 +880,13 @@
     "testCount_other": "{{count}} Tests",
     "openSport": "Sport öffnen",
     "search": "Test, Sportart oder Ziel suchen",
-    "measured": "{{n}} von {{of}} gemessen"
+    "measured": "{{n}} von {{of}} gemessen",
+    "areaHints": {
+      "strength": "Relevante Krafttests.",
+      "endurance": "Relevante Ausdauertests.",
+      "power": "Relevante Power- und Sprungtests.",
+      "speed": "Relevante Sprint- und Speedtests."
+    }
   },
   "sport": {
     "eyebrow": "Sportart",
@@ -1858,7 +1864,8 @@
       "no_scatter": "Noch kein Urteil: bisher immer derselbe Wert",
       "open": "Noch kein Urteil möglich",
       "line": "Verlauf aus {{count}} Messungen",
-      "all": "Alle Werte"
+      "all": "Alle Werte",
+      "baselineConditions": "Ausgangswert unter diesen Bedingungen"
     },
     "dataTitle": "Deine bisherigen Messungen",
     "coverageIn": "Kerntests · {{sport}}"
@@ -2404,5 +2411,32 @@
     "stale": "{{n}} zu alt",
     "noScatter": "{{n}} mit unbekannter Schwankung",
     "noGroup": "{{n}} ohne passende Vergleichsgruppe"
+  },
+  "shelf": {
+    "sportMeasured": "{{n}} von {{of}} Tests gemessen",
+    "seeTests": "Tests ansehen",
+    "entry": "Zum Einstieg",
+    "withWhat": "Womit kannst du testen?",
+    "abilities": "Nach Fähigkeit",
+    "measuredCount_one": "{{count}} schon gemessen",
+    "measuredCount_other": "{{count}} schon gemessen",
+    "filter": "Filter",
+    "clear": "Filter zurücksetzen",
+    "apply": "Tests anzeigen",
+    "remove": "Filter «{{name}}» entfernen",
+    "matches": "Passende Tests",
+    "none": "Kein Test passt zu allen gewählten Filtern.",
+    "showAll": "Ganzen Katalog zeigen ({{count}} Tests)",
+    "quick": {
+      "sport": "Für meine Sportart",
+      "due": "Wiederholung fällig",
+      "done": "Schon gemacht",
+      "short": "Unter 10 Minuten",
+      "noGear": "Ohne Geräte",
+      "weights": "Mit Hantel und Stange",
+      "erg": "Ergometer und Laufband",
+      "track": "Strecke oder Bahn",
+      "partner": "Mit Partner"
+    }
   }
 }

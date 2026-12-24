@@ -1,3 +1,4 @@
+import { standingOf } from '@/domain/coreStatement'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { axisLabel, isPendingAxis } from '@/data/profileAxes'
@@ -34,7 +35,8 @@ export function EntwicklungsAnsicht({ results, disciplineId, units, context }: {
   const axes = axisIdsFor(disciplineId).map((axisId) => ({ axisId, ...axisDevelopment(rows, axisId) }))
   const rest = rows.filter((r) => r.axisIds.length === 0)
   // Jeder Test einmal, auch wenn er auf mehrere Achsen einzahlt.
-  const firsts = rows.filter((r) => r.verdict === 'first')
+  // Nur wirklich erste Messungen; anders oder nie vergleichbare sagen das an ihrer Zeile.
+  const firsts = rows.filter((r) => r.verdict === 'first' && standingOf(results, r.current) === 'first')
   const { data } = useAppData()
   const reminders = reminderSettingsOf(data.profile)
   const spokes: Spoke[] = axes.map((a) => ({
@@ -78,7 +80,7 @@ export function EntwicklungsAnsicht({ results, disciplineId, units, context }: {
               state={isPendingAxis(a.axisId) ? t('performance.dimensions.pending') : t(`profilBezug.development.state.${a.state}`, { better: a.better, worse: a.worse, total: a.total })}
             />
             <Period rows={a.rows} />
-            {a.rows.map((row) => <DevelopmentLine key={row.testSlug} row={row} units={units} />)}
+            {a.rows.map((row) => <DevelopmentLine key={row.testSlug} row={row} units={units} results={results} />)}
             {/* Der nächste Schritt zum ersten Urteil, nur wo noch keines steht. */}
             {(a.state === 'few' || a.state === 'open') && <NextStep to={`/tests/${a.rows[0].testSlug}`} label={t('profilBezug.development.repeat', { test: pick(getTest(a.rows[0].testSlug)?.name, locale) ?? a.rows[0].testSlug })} />}
             {a.state === 'missing' && !isPendingAxis(a.axisId) && <NextStep to="/diagnostik" label={t('profilBezug.development.measure')} />}
@@ -88,7 +90,7 @@ export function EntwicklungsAnsicht({ results, disciplineId, units, context }: {
       {rest.length > 0 && (
         <div className="border-t border-line px-4 py-2">
           <p className="label-tag">{t('profilBezug.noAxis')}</p>
-          {rest.map((row) => <DevelopmentLine key={row.testSlug} row={row} units={units} />)}
+          {rest.map((row) => <DevelopmentLine key={row.testSlug} row={row} units={units} results={results} />)}
         </div>
       )}
     </div>
@@ -127,17 +129,18 @@ function Period({ rows }: { rows: DevelopmentRow[] }) {
   return period && <p className="text-[12px] text-ink-secondary" data-testid="bezug-zeitraum">{formatDate(period.from, locale)} – {formatDate(period.to, locale)}</p>
 }
 
-function DevelopmentLine({ row, units }: { row: DevelopmentRow; units: UnitSystem }) {
+function DevelopmentLine({ row, units, results }: { row: DevelopmentRow; units: UnitSystem; results: StoredResult[] }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const name = pick(getTest(row.testSlug)?.name, locale) ?? row.testSlug
   const value = (r: StoredResult) => `${formatResultValue(r, locale, units)} (${formatDate(r.performedAt, locale)})`
   const judged = row.comparison?.judged
+  const standing = judged == null ? standingOf(results, row.current) : null
   return (
     <div className="text-[13px] leading-relaxed text-ink-secondary" data-testid={`bezug-test-${row.testSlug}`}>
       <TestLink slug={row.testSlug} name={name} />
       {judged == null ? (
-        <p>{t('profilBezug.development.single', { value: value(row.current) })}</p>
+        <p>{t(standing === 'firstConditions' ? 'profilBezug.development.conditions' : standing === 'notComparable' ? 'profilBezug.development.notComparable' : 'profilBezug.development.single', { value: value(row.current) })}</p>
       ) : (
         <>
           <p>{t('profilBezug.development.fromTo', { from: value(row.baseline), to: value(row.current) })}</p>

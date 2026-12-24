@@ -204,7 +204,7 @@ export function OnePagerScreen() {
                       {unusable
                         ? t('protocol.notComparableShort')
                         : change.verdict === 'first'
-                        ? t('onePager.noChange')
+                        ? t(change.otherProtocol > 0 ? 'onePager.noChangeConditions' : 'onePager.noChange')
                         : `${formatChange(result.testSlug, change, locale)} ${comparedToText(t, change)} · ${t(`athleteToday.changes.verdict.${change.verdict}`)}`}
                       {!unusable && change.held && <span className="block text-[11px]">{heldText(result.testSlug, change.held, t, locale)}</span>}
                       {!unusable && change.verdict !== 'first' && <JudgedLimit result={result} judged={change} short />}

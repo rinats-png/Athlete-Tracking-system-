@@ -880,7 +880,13 @@
     "testCount_other": "{{count}} tests",
     "openSport": "Sport openen",
     "search": "Zoek test, sport of doel",
-    "measured": "{{n}} van {{of}} gemeten"
+    "measured": "{{n}} van {{of}} gemeten",
+    "areaHints": {
+      "strength": "Relevante krachttests.",
+      "endurance": "Relevante uithoudingstests.",
+      "power": "Relevante power- en sprongtests.",
+      "speed": "Relevante sprint- en snelheidstests."
+    }
   },
   "sport": {
     "eyebrow": "Sport",
@@ -1858,7 +1864,8 @@
       "no_scatter": "Nog geen oordeel: tot nu toe steeds dezelfde waarde",
       "open": "Nog geen oordeel mogelijk",
       "line": "Verloop van {{count}} metingen",
-      "all": "Alle waarden"
+      "all": "Alle waarden",
+      "baselineConditions": "Uitgangswaarde onder deze omstandigheden"
     },
     "dataTitle": "Je metingen tot nu toe",
     "coverageIn": "Kerntests · {{sport}}"
@@ -2404,5 +2411,32 @@
     "stale": "{{n}} te oud",
     "noScatter": "{{n}} met onbekende schommeling",
     "noGroup": "{{n}} zonder passende vergelijkingsgroep"
+  },
+  "shelf": {
+    "sportMeasured": "{{n}} van {{of}} tests gemeten",
+    "seeTests": "Tests bekijken",
+    "entry": "Om te beginnen",
+    "withWhat": "Waarmee kun je testen?",
+    "abilities": "Per vaardigheid",
+    "measuredCount_one": "{{count}} al gemeten",
+    "measuredCount_other": "{{count}} al gemeten",
+    "filter": "Filters",
+    "clear": "Filters wissen",
+    "apply": "Tests tonen",
+    "remove": "Filter ‘{{name}}’ verwijderen",
+    "matches": "Passende tests",
+    "none": "Geen test past bij alle gekozen filters.",
+    "showAll": "Hele catalogus tonen ({{count}} tests)",
+    "quick": {
+      "sport": "Voor mijn sport",
+      "due": "Toe aan herhaling",
+      "done": "Al gedaan",
+      "short": "Binnen 10 minuten",
+      "noGear": "Zonder materiaal",
+      "weights": "Gewichten en stang",
+      "erg": "Ergometer of loopband",
+      "track": "Parcours of baan",
+      "partner": "Met partner"
+    }
   }
 }

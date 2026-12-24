@@ -880,7 +880,13 @@
     "testCount_other": "{{count}} tests",
     "openSport": "Abrir deporte",
     "search": "Buscar test, deporte u objetivo",
-    "measured": "{{n}} de {{of}} medidos"
+    "measured": "{{n}} de {{of}} medidos",
+    "areaHints": {
+      "strength": "Tests de fuerza relevantes.",
+      "endurance": "Tests de resistencia relevantes.",
+      "power": "Tests de potencia y salto relevantes.",
+      "speed": "Tests de sprint y velocidad relevantes."
+    }
   },
   "sport": {
     "eyebrow": "Deporte",
@@ -1858,7 +1864,8 @@
       "no_scatter": "Aún sin valoración: siempre el mismo valor hasta ahora",
       "open": "Aún no se puede valorar",
       "line": "Curva de {{count}} mediciones",
-      "all": "Todos los valores"
+      "all": "Todos los valores",
+      "baselineConditions": "Valor de partida en estas condiciones"
     },
     "dataTitle": "Tus mediciones hasta ahora",
     "coverageIn": "Tests principales · {{sport}}"
@@ -2404,5 +2411,32 @@
     "stale": "{{n}} demasiado antiguas",
     "noScatter": "{{n}} con variación desconocida",
     "noGroup": "{{n}} sin grupo de comparación adecuado"
+  },
+  "shelf": {
+    "sportMeasured": "{{n}} de {{of}} tests medidos",
+    "seeTests": "Ver los tests",
+    "entry": "Para empezar",
+    "withWhat": "¿Con qué puedes medirte?",
+    "abilities": "Por capacidad",
+    "measuredCount_one": "{{count}} ya medido",
+    "measuredCount_other": "{{count}} ya medidos",
+    "filter": "Filtros",
+    "clear": "Restablecer filtros",
+    "apply": "Ver tests",
+    "remove": "Quitar el filtro «{{name}}»",
+    "matches": "Tests que coinciden",
+    "none": "Ningún test cumple todos los filtros elegidos.",
+    "showAll": "Ver el catálogo completo ({{count}} tests)",
+    "quick": {
+      "sport": "Para mi deporte",
+      "due": "Toca repetir",
+      "done": "Ya hechos",
+      "short": "Menos de 10 minutos",
+      "noGear": "Sin material",
+      "weights": "Pesas y barra",
+      "erg": "Ergómetro o cinta",
+      "track": "Recorrido o pista",
+      "partner": "Con compañero"
+    }
   }
 }

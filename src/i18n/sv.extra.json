@@ -384,7 +384,8 @@
     "noData": "Inga mätningar finns för den här atleten ännu.",
     "disclaimer": "KYDON är ingen medicinsk diagnostik. Rapporten ställer ingen diagnos, ger ingen terapeutisk rekommendation och bedömer inget kliniskt tillstånd. Referensvärden är en jämförelsegrund, inte en fysiologisk gräns; där ingen publicerad referens finns anger raden det.",
     "generated": "Skapad {{date}} med KYDON",
-    "valueOfBest": "% av personbästa"
+    "valueOfBest": "% av personbästa",
+    "noChangeConditions": "Första mätningen under dessa förhållanden; tidigare gjordes annorlunda."
   },
   "meaning": {
     "title": "Vad betyder det här?",
@@ -1265,7 +1266,9 @@
       "unknown": "Det går ännu inte att säga om något har förändrats.",
       "conditions": "Mätt på ett annat sätt än förut, därför ingen bedömning.",
       "notComparable": "Den här mätningen jämförs inte med någon annan.",
-      "bestBetter": "Ditt bästa värde hittills – och mätbart bättre än ditt jämförelsevärde."
+      "bestBetter": "Ditt bästa värde hittills – och mätbart bättre än ditt jämförelsevärde.",
+      "conditions_equipment": "Annan eller saknad utrustning än tidigare, därför ingen bedömning.",
+      "conditions_attempts": "Ett annat antal försök än tidigare, därför ingen bedömning."
     }
   },
   "reminders": {
@@ -3272,14 +3275,16 @@
       "title": "Dina testvärden",
       "diff": "{{amount}} sedan förra mätningen",
       "first": "Första mätningen",
-      "notComparable": "Kan inte jämföras med tidigare mätningar"
+      "notComparable": "Kan inte jämföras med tidigare mätningar",
+      "firstConditions": "Första under dessa förhållanden"
     },
     "trend": {
       "better": "Förändringen ({{against}}) är större än mätvariationen: bättre.",
       "worse": "Förändringen ({{against}}) är större än mätvariationen: sämre.",
       "within_noise": "Förändringen ({{against}}) ligger inom mätvariationen.",
-      "unknown_error": "Mätvariationen är ännu okänd, därför inget omdöme än.",
-      "first": "Från och med den andra likadana mätningen ser du din utveckling här."
+      "first": "Från och med den andra likadana mätningen ser du din utveckling här.",
+      "firstConditions": "Tidigare mätningar gjordes under andra förhållanden. Från nästa likadana mätning ser du din utveckling här.",
+      "unknown_error": "Mätvariationen är ännu okänd, därför inget omdöme än."
     }
   },
   "week": {
@@ -7378,7 +7383,9 @@
     "regressionTitle": "Största nedgång",
     "regressionNeutral": "En nedgång namnges här precis som en förbättring. Den kan ha många orsaker — dagsform, sjukdom, ett träningsblock med annat fokus.",
     "regressionCompared_one": "Jämfört: den senaste mätningen från {{count}} test.",
-    "regressionCompared_other": "Jämfört: den senaste mätningen från vart och ett av {{count}} tester."
+    "regressionCompared_other": "Jämfört: den senaste mätningen från vart och ett av {{count}} tester.",
+    "firstConditions": "Första mätningen under dessa förhållanden",
+    "notComparable": "Inte jämförbar"
   },
   "analysisHome": {
     "eyebrow": "Analys",
@@ -8204,7 +8211,9 @@
       },
       "start": "Ingen mätning ännu. Första testet visar var du står, ett andra likadant visar din utveckling.",
       "measure": "Mät ett test",
-      "repeat": "Gör om {{test}} på samma sätt"
+      "repeat": "Gör om {{test}} på samma sätt",
+      "conditions": "{{value}}. Tidigare mätningar gjordes annorlunda; med nästa likadana mätning syns en utveckling.",
+      "notComparable": "{{value}}. Den här mätningen jämförs inte med någon annan."
     },
     "goal": {
       "basis": "Hur långt du kommit från din första mätning mot målet du satt. Vid flera mål på en axel räknas det mest avlägsna.",
@@ -8265,33 +8274,6 @@
     "title": "Dataunderlag",
     "core": "{{measured}} av {{total}} kärntester mätta de senaste {{months}} månaderna.",
     "rules": "Gränserna (två olika dagar, senaste mätningen högst 120 dagar gammal, justerbar per test) är KYDON-regler utan vetenskaplig källa."
-  },
-  "shelf": {
-    "sportMeasured": "{{n}} av {{of}} tester mätta",
-    "seeTests": "Se testerna",
-    "entry": "Bra att börja med",
-    "withWhat": "Vad kan du testa med?",
-    "abilities": "Efter förmåga",
-    "measuredCount_one": "{{count}} redan mätt",
-    "measuredCount_other": "{{count}} redan mätta",
-    "filter": "Filter",
-    "clear": "Återställ filter",
-    "apply": "Visa tester",
-    "remove": "Ta bort filtret ”{{name}}”",
-    "matches": "Passande tester",
-    "none": "Inget test passar alla valda filter.",
-    "showAll": "Visa hela katalogen ({{count}} tester)",
-    "quick": {
-      "sport": "För min idrott",
-      "due": "Dags att upprepa",
-      "done": "Redan gjorda",
-      "short": "Under 10 minuter",
-      "noGear": "Utan utrustning",
-      "weights": "Vikter och stång",
-      "erg": "Ergometer eller löpband",
-      "track": "Sträcka eller bana",
-      "partner": "Med partner"
-    }
   },
   "staerken": {
     "grundlage": {

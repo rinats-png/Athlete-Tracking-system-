@@ -7,6 +7,8 @@ import { ChartNoAxesCombined } from 'lucide-react'
 import { ChangePill } from '@/components/charts/ChangePill'
 import { DeepTrend } from '@/components/charts/DeepTrend'
 import { comparableResults } from '@/domain/change'
+import { standingOf } from '@/domain/coreStatement'
+import { incomparableReason } from '@/domain/protocolMatch'
 import { scatterOf } from '@/domain/scatter'
 import { scatterLine } from '@/features/shared/scatterLine'
 import { getTest, testOf } from '@/data/testCatalog'
@@ -59,6 +61,8 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
   const { test, last, previous, series, report, scatter } = view
   const verdict = report && (report.verdict === 'better' || report.verdict === 'worse' || report.verdict === 'within_noise') ? report.verdict : null
   const name = pick(test.name, locale) ?? test.slug
+  const standing = previous ? null : standingOf(results, last)
+  const notComparable = incomparableReason(last)
   const against = report && (report.comparedTo === 'average' ? t('result.vsAverage', { count: report.base!.count }) : t('result.vsPrevious'))
 
   return (
@@ -72,8 +76,8 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
           <BigValue result={last} className="text-[48px] tracking-[-0.03em] max-[359px]:text-[40px] sm:text-[52px]" />
           {previous ? (
             <ChangePill deep slug={test.slug} diff={(last.score as number) - (previous.score as number)} near={previous.score as number} locale={locale} units={units} reference={t('result.refPrevious')} testId="perf-trend-diff" />
-          ) : (
-            <span className="ml-auto rounded-pill bg-white/10 px-3 py-1 text-[13px] font-semibold text-[var(--k-deep-accent)]">{t('performance.values.first')}</span>
+          ) : standing && standing !== 'notComparable' && (
+            <span className="ml-auto rounded-pill bg-white/10 px-3 py-1 text-[13px] font-semibold text-[var(--k-deep-accent)]">{t(`performance.values.${standing}`)}</span>
           )}
         </span>
         <OutdatedMark result={last} className="mt-2 text-[var(--k-deep-soft)]" />
@@ -85,7 +89,14 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
       </Link>
       <p className="mt-3 px-1 text-[15px] leading-relaxed text-ink-secondary">
         {t(`testDetail.${test.direction}`)}.{' '}
-        {report ? t(`performance.trend.${verdict ?? 'unknown_error'}`, { against }) : t('performance.trend.first')}
+        {!report
+          ? notComparable ? t(notComparable) : t(`performance.trend.${standing === 'firstConditions' ? 'firstConditions' : 'first'}`)
+          : verdict
+            ? t(`performance.trend.${verdict}`, { against })
+            // Gerät, Versuche, derselbe Tag: der Grund selbst; sonst ist es die noch unbekannte Messschwankung.
+            : report.reason === 'equipment' || report.reason === 'attempts' || report.reason === 'same_day'
+              ? t(`development.unknown.${report.reason}`)
+              : t('performance.trend.unknown_error')}
         {report && (verdict || scatter!.basis) && ` ${scatterLine(t, locale, scatter!, last, units)}.`}
       </p>
       {report?.held && <p className="mt-1 px-1 text-[15px] leading-relaxed text-ink-secondary" data-testid="perf-trend-held">{heldText(test.slug, report.held, t, locale)}</p>}

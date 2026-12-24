@@ -112,7 +112,7 @@ test.describe('Anforderungslücke und Wettkampf auf der Übersicht', () => {
     await expect(lever.getByText(/Was daraus folgt, entscheidest du/)).toBeVisible()
     // Dieselbe Regel auf jeder Ansicht, die den Stand der Achse nennt.
     // Ein Bereich («zwischen Perzentil 10 und 25», «P50–P75») ist erlaubt, ein einzelner Rang nicht.
-    for (const path of ['/', '/performance', '/analyse']) {
+    for (const path of ['/', '/performance?ansicht=vergleich', '/analyse']) {
       await page.goto(path, { waitUntil: 'domcontentloaded' })
       const main = page.getByRole('main')
       await expect(main.getByText(/Schwach|Durchschnitt|Sehr gut|Elite/).first(), path).toBeVisible()
