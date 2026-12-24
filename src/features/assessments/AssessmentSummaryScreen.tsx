@@ -2,7 +2,8 @@ import { unvaluedAxis } from '@/domain/uncounted'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { localDay } from '@/domain/diary'
-import { ArrowLeft, FileText, TriangleAlert } from 'lucide-react'
+import { ArrowLeft, TriangleAlert } from 'lucide-react'
+import { TrainingHero } from '@/features/plan/TrainingHero'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -70,34 +71,30 @@ export function AssessmentSummaryScreen() {
         </Link>
       </Button>
 
-      <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div>
+      <header className="mb-4">
         <span className="eyebrow block">{t('assessments.summary')}</span>
         <h1 className="font-display text-[32px] leading-[1.12] font-bold hyphens-auto [overflow-wrap:anywhere] sm:text-[40px]">
           {assessment.title ?? formatDate(assessment.performedOn, locale)}
         </h1>
-        <p className="mt-1.5 text-[14px] text-ink-secondary">
-          {formatDate(assessment.performedOn, locale)} ·{' '}
-          {t('assessments.testCount', { count: results.length })} ·{' '}
-          {t('assessments.axisCount', { count: covered.length })}
-        </p>
-        </div>
-        <Button asChild variant="outline" size="md">
-          <Link to={`/bericht/${assessment.id}`}>
-            <FileText size={15} aria-hidden />
-            {t('report.open')}
-          </Link>
-        </Button>
       </header>
 
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-5 [&>*]:min-w-0">
+        <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
+          <TrainingHero
+            chip={formatDate(assessment.performedOn, locale)}
+            title={`${t('assessments.testCount', { count: results.length })} · ${t('assessments.axisCount', { count: covered.length })}`}
+            to={results.length > 0 ? `/bericht/${assessment.id}` : `/diagnostik/${assessment.id}`}
+            go={results.length > 0 ? t('report.open') : t('assessments.measure')}
+          />
+
       {missing.some((d) => unvaluedAxis(results, d)) && (
-        <p className="mb-4 rounded-[var(--radius-card)] bg-[var(--k-tone-note)] px-[18px] py-3 text-[13px] leading-snug text-[color:var(--k-tone-note-ink)]">
+        <p className="rounded-[var(--radius-card)] bg-[var(--k-tone-note)] px-[18px] py-3 text-[13px] leading-snug text-[color:var(--k-tone-note-ink)]">
           {t('analysis.unvaluedNote', { axes: missing.filter((d) => unvaluedAxis(results, d)).map((d) => t(`dimensions.${d}`)).join(', ') })}
         </p>
       )}
 
       {missing.some((d) => !unvaluedAxis(results, d)) && (
-        <p className="mb-4 flex gap-2 rounded-[var(--radius-card)] bg-[var(--k-tone-note)] px-[18px] py-3 text-[13px] leading-snug text-[color:var(--k-tone-note-ink)]">
+        <p className="flex gap-2 rounded-[var(--radius-card)] bg-[var(--k-tone-note)] px-[18px] py-3 text-[13px] leading-snug text-[color:var(--k-tone-note-ink)]">
           <TriangleAlert size={15} className="mt-px shrink-0" aria-hidden />
           <span>
             {t('assessments.summaryGaps', {
@@ -107,6 +104,53 @@ export function AssessmentSummaryScreen() {
         </p>
       )}
 
+      {/* §32: der nächste Termin wird festgelegt, nicht nur vorgeschlagen.
+          Der Vorschlag der App ist eine Voreinstellung, die Planung des
+          Athleten ist eine Entscheidung. */}
+      <Panel>
+        <PanelHeader title={t('insights.nextAssessment')} />
+        <div className="flex flex-wrap items-end gap-3 px-4 py-4">
+          <label className="block">
+            <span className="label-tag block">{t('assessments.nextDate')}</span>
+            <input
+              type="date"
+              min={localDay()}
+              aria-invalid={nextIsPast || undefined}
+              aria-describedby={nextIsPast ? 'termin-vergangen' : undefined}
+              value={
+                assessment.nextAssessmentOn ??
+                nextAssessment(data.assessments, data.results).date ??
+                ''
+              }
+              onChange={(e) =>
+                saveAssessment({ ...assessment, nextAssessmentOn: e.target.value || null })
+              }
+              className="mt-1.5 block h-11 field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
+            />
+          </label>
+          <p className="max-w-[46ch] flex-1 text-[12px] leading-relaxed text-ink-muted">
+            {assessment.nextAssessmentOn || nextAssessment(data.assessments, data.results).basis === 'planned'
+              ? t('assessments.nextFixed')
+              : t('assessments.nextSuggested')}
+          </p>
+          {nextIsPast && (
+            <p id="termin-vergangen" role="alert" className="w-full text-[13px] text-critical">
+              {t('assessments.nextPast')}
+            </p>
+          )}
+        </div>
+      </Panel>
+
+      {progress.open.length > 0 && (
+        <p className="px-1 text-[13px] text-ink-muted">
+          {t('assessments.stillOpen', {
+            tests: progress.open.map((s) => pick(getTest(s)?.name, locale) ?? s).join(', '),
+          })}
+        </p>
+      )}
+        </div>
+
+        <div className="min-w-0 lg:col-span-3">
       <Panel>
         <PanelHeader title={t('assessments.results')} note={t('assessments.resultsHint')} />
         {results.length === 0 ? (
@@ -176,51 +220,8 @@ export function AssessmentSummaryScreen() {
           </ScrollRegion>
         )}
       </Panel>
-
-      {/* §32: der nächste Termin wird festgelegt, nicht nur vorgeschlagen.
-          Der Vorschlag der App ist eine Voreinstellung, die Planung des
-          Athleten ist eine Entscheidung. */}
-      <Panel className="mt-4">
-        <PanelHeader title={t('insights.nextAssessment')} />
-        <div className="flex flex-wrap items-end gap-3 px-4 py-4">
-          <label className="block">
-            <span className="label-tag block">{t('assessments.nextDate')}</span>
-            <input
-              type="date"
-              min={localDay()}
-              aria-invalid={nextIsPast || undefined}
-              aria-describedby={nextIsPast ? 'termin-vergangen' : undefined}
-              value={
-                assessment.nextAssessmentOn ??
-                nextAssessment(data.assessments, data.results).date ??
-                ''
-              }
-              onChange={(e) =>
-                saveAssessment({ ...assessment, nextAssessmentOn: e.target.value || null })
-              }
-              className="mt-1.5 block h-11 field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
-            />
-          </label>
-          <p className="max-w-[46ch] flex-1 text-[12px] leading-relaxed text-ink-muted">
-            {assessment.nextAssessmentOn || nextAssessment(data.assessments, data.results).basis === 'planned'
-              ? t('assessments.nextFixed')
-              : t('assessments.nextSuggested')}
-          </p>
-          {nextIsPast && (
-            <p id="termin-vergangen" role="alert" className="w-full text-[13px] text-critical">
-              {t('assessments.nextPast')}
-            </p>
-          )}
         </div>
-      </Panel>
-
-      {progress.open.length > 0 && (
-        <p className="mt-4 text-[13px] text-ink-muted">
-          {t('assessments.stillOpen', {
-            tests: progress.open.map((s) => pick(getTest(s)?.name, locale) ?? s).join(', '),
-          })}
-        </p>
-      )}
+      </div>
 
       <p className="mt-6 max-w-[70ch] border-t border-line pt-4 text-[12px] leading-relaxed text-ink-muted">
         {t('assessments.disclaimer')}

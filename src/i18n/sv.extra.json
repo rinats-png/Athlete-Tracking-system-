@@ -972,6 +972,7 @@
     "plan": "Testplan",
     "planHint": "Starta varje test för sig. Delvisa framsteg behålls.",
     "progress": "Framsteg",
+    "continue": "Fortsätt mäta",
     "measure": "Mät",
     "addTest": "Lägg till ett test",
     "unplanned": "oplanerat",

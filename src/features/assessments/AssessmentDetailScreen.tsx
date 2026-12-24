@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check, CircleCheck, Circle, Play, Trash2 } from 'lucide-react'
+import { HeroProgress, TrainingHero } from '@/features/plan/TrainingHero'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ReadinessForm } from './ReadinessForm'
 import { readinessScore } from '@/domain/readiness'
@@ -71,6 +72,21 @@ export function AssessmentDetailScreen() {
     saveAssessment({ ...assessment, status: 'in_progress', completedAt: null })
 
   const rows = [...progress.planned, ...progress.additional]
+  const completed = assessment.status === 'completed'
+  const next = completed ? undefined : progress.open.map(getTest).find((test) => test != null)
+  const doneText = t('assessments.testsDone', {
+    done: progress.completed.length + progress.additional.length,
+    planned: progress.planned.length,
+  })
+  // Eine Hauptaktion: nächste Messung, sonst abschliessen, danach die Auswertung.
+  const action = completed
+    ? { to: `/diagnostik/${assessment.id}/abschluss`, go: t('assessments.showSummary') }
+    : next
+      ? { to: `/tests/${next.slug}?diagnostik=${assessment.id}`, go: t('assessments.measure') }
+      : results.length > 0
+        ? { onGo: finish, go: t('assessments.finish') }
+        : { to: `/tests?diagnostik=${assessment.id}`, go: t('assessments.addTest') }
+  const finishInHero = !completed && !next && results.length > 0
 
   return (
     <>
@@ -88,55 +104,22 @@ export function AssessmentDetailScreen() {
         </h1>
       </header>
 
-      {/* Fortschritt als Balken: die einzige Zahl, die während des Termins
-          laufend gebraucht wird. */}
-      <Panel className="mb-4 p-[18px]">
-        <p className="text-[14px] font-semibold">
-          {formatDate(assessment.performedOn, locale)} ·{' '}
-          <span className="text-accent-text">
-            {t('assessments.testsDone', {
-              done: progress.completed.length + progress.additional.length,
-              planned: progress.planned.length,
-            })}
-          </span>
-        </p>
-        <div
-          role="progressbar"
-          aria-valuenow={progress.percent}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-label={t('assessments.progress')}
-          className="mt-3 h-2 w-full overflow-hidden rounded-pill bg-[var(--k-progress-track)]"
-        >
-          <div className="h-full rounded-pill bg-[var(--k-progress)] transition-[width]" style={{ width: `${progress.percent}%` }} />
-        </div>
-      </Panel>
+      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-5 lg:items-start">
+        <div className="contents lg:col-span-3 lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
+          <div className="order-1 min-w-0">
+            <TrainingHero
+              testId="assessment-hero"
+              chip={formatDate(assessment.performedOn, locale)}
+              title={doneText}
+              sub={next ? pick(next.name, locale) : undefined}
+              {...action}
+            >
+              <HeroProgress done={progress.percent} total={100} label={t('assessments.progress')} />
+            </TrainingHero>
+          </div>
 
-      {/* Selbsteinschätzung vor dem Testen. Sie steht vor dem Testplan,
-          weil sie danach nicht mehr ehrlich erhebbar ist — wer schon
-          gemessen hat, weiss, wie der Tag gelaufen ist. */}
-      {readinessOpen ? (
-        <div className="mb-4">
-          <ReadinessForm
-            value={assessment.readiness}
-            onSave={(readiness) => {
-              saveAssessment({ ...assessment, readiness })
-              setReadinessOpen(false)
-            }}
-            onSkip={() => setReadinessOpen(false)}
-          />
-        </div>
-      ) : (
-        <ReadinessSummary
-          readiness={assessment.readiness}
-          ageYears={ageAt(data.profile.birthDate, assessment.performedOn)}
-          onOpen={() => setReadinessOpen(true)}
-        />
-      )}
-
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-        <Panel className="md:col-span-2 lg:col-span-3">
-          <PanelHeader title={t('assessments.plan')} note={t('assessments.planHint')} />
+          <Panel className="order-3">
+            <PanelHeader title={t('assessments.plan')} note={t('assessments.planHint')} />
           <ul>
             {rows.map((slug) => {
               const test = getTest(slug)
@@ -181,11 +164,34 @@ export function AssessmentDetailScreen() {
             </Button>
           </div>
         </Panel>
+        </div>
 
-        <div className="space-y-4 lg:col-span-2">
-          <Panel>
+        <div className="contents lg:col-span-2 lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
+      {/* Selbsteinschätzung vor dem Testen. Sie steht vor dem Testplan,
+          weil sie danach nicht mehr ehrlich erhebbar ist — wer schon
+          gemessen hat, weiss, wie der Tag gelaufen ist. */}
+          <div className="order-2 min-w-0">
+            {readinessOpen ? (
+              <ReadinessForm
+                value={assessment.readiness}
+                onSave={(readiness) => {
+                  saveAssessment({ ...assessment, readiness })
+                  setReadinessOpen(false)
+                }}
+                onSkip={() => setReadinessOpen(false)}
+              />
+            ) : (
+              <ReadinessSummary
+                readiness={assessment.readiness}
+                ageYears={ageAt(data.profile.birthDate, assessment.performedOn)}
+                onOpen={() => setReadinessOpen(true)}
+              />
+            )}
+          </div>
+
+          <Panel className="order-4">
             <PanelHeader title={t('assessments.coverage')} />
-            <ul className="space-y-1.5 px-4 py-4">
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-x-3 gap-y-1.5 px-4 pt-1 pb-4">
               {[...covered, ...missing].map((dimension) => (
                 <li key={dimension} className="flex items-center gap-2 text-[13px]">
                   <span
@@ -203,17 +209,12 @@ export function AssessmentDetailScreen() {
             </ul>
           </Panel>
 
-          <Panel>
+          <Panel className="order-5">
             <PanelHeader title={t('assessments.finishTitle')} />
             <div className="space-y-3 px-4 py-4">
-              {assessment.status === 'completed' ? (
+              {completed ? (
                 <>
                   <p className="text-[13px] text-ink-secondary">{t('assessments.finishedHint')}</p>
-                  <Button asChild variant="primary" size="md" className="w-full">
-                    <Link to={`/diagnostik/${assessment.id}/abschluss`}>
-                      {t('assessments.showSummary')}
-                    </Link>
-                  </Button>
                   <Button variant="ghost" size="sm" className="w-full" onClick={reopen}>
                     {t('assessments.reopen')}
                   </Button>
@@ -225,17 +226,20 @@ export function AssessmentDetailScreen() {
                       ? t('assessments.finishEarly', { count: progress.open.length })
                       : t('assessments.finishReady')}
                   </p>
-                  <Button
-                    variant="primary"
-                    size="md"
-                    className="w-full"
-                    disabled={results.length === 0}
-                    aria-describedby={results.length === 0 ? 'abschluss-grund' : undefined}
-                    onClick={finish}
-                  >
-                    <Check size={15} strokeWidth={2.5} aria-hidden />
-                    {t('assessments.finish')}
-                  </Button>
+                  {/* Vorzeitig abschliessen bleibt möglich, als leise Taste. */}
+                  {!finishInHero && (
+                    <Button
+                      variant="outline"
+                      size="md"
+                      className="w-full"
+                      disabled={results.length === 0}
+                      aria-describedby={results.length === 0 ? 'abschluss-grund' : undefined}
+                      onClick={finish}
+                    >
+                      <Check size={15} strokeWidth={2.5} aria-hidden />
+                      {t('assessments.finish')}
+                    </Button>
+                  )}
                   {results.length === 0 && (
                     <p id="abschluss-grund" className="text-[13px] text-ink-secondary">
                       {t('assessments.finishNeedsResult')}
@@ -300,7 +304,7 @@ function ReadinessSummary({
   const score = readinessScore(readiness)
 
   return (
-    <div className="panel mb-4 px-[18px] py-3" data-testid="readiness-summary">
+    <div className="panel px-[18px] py-3" data-testid="readiness-summary">
       <div className="flex flex-wrap items-center gap-3">
         <span className="label-tag">{t('readiness.title')}</span>
         {score.score == null && <span className="text-[13px] text-ink-secondary">{t('readiness.notRecorded')}</span>}

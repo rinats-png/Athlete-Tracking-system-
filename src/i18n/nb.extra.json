@@ -972,6 +972,7 @@
     "plan": "Testplan",
     "planHint": "Start hver test enkeltvis. Delvis framdrift beholdes.",
     "progress": "Framdrift",
+    "continue": "Mål videre",
     "measure": "Mål",
     "addTest": "Legg til en test",
     "unplanned": "ikke planlagt",

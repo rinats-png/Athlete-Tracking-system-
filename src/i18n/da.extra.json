@@ -972,6 +972,7 @@
     "plan": "Testplan",
     "planHint": "Start hver test enkeltvis. Delvist fremskridt bevares.",
     "progress": "Fremskridt",
+    "continue": "Mål videre",
     "measure": "Mål",
     "addTest": "Tilføj endnu en test",
     "unplanned": "ikke planlagt",

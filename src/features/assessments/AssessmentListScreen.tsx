@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { CalendarPlus, CircleDashed, CircleCheck, CirclePause } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
-import { EmptyState } from '@/components/ui/EmptyState'
+import { CircleDashed, CircleCheck, CirclePause } from 'lucide-react'
+import { HERO_SECOND, HeroProgress, TrainingHero } from '@/features/plan/TrainingHero'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { assessmentProgress, resultsForAssessment } from '@/domain/assessment'
 import { formatDate } from '@/lib/format'
@@ -11,7 +10,6 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { Row, RowGroup } from '@/components/ui/Row'
 import { TestThumb } from '@/features/shared/TestRows'
 import { getTest } from '@/data/testCatalog'
-import { AREA_IMAGES } from '@/data/visuals'
 
 /**
  * Übersicht aller Diagnostiken.
@@ -29,36 +27,43 @@ export function AssessmentListScreen() {
     b.performedOn.localeCompare(a.performedOn),
   )
 
+  // Die jüngste offene Diagnostik geht vor: dort fehlen noch Messungen.
+  const open = assessments.find((a) => a.status === 'in_progress')
+  const openProgress = open ? assessmentProgress(open, resultsForAssessment(data, open.id)) : null
+
   return (
     <>
       <ScreenHeader
         eyebrow={t('assessments.count', { count: assessments.length })}
         title={t('assessments.title')}
         intro={t('assessments.intro')}
-        image={AREA_IMAGES.testDay}
-        action={
-          <Button asChild variant="primary" size="md">
-            <Link to="/diagnostik/neu">
-              <CalendarPlus size={15} aria-hidden />
-              {t('assessments.new')}
-            </Link>
-          </Button>
-        }
       />
 
-      {assessments.length === 0 ? (
-        <EmptyState
-          title={t('assessments.emptyTitle')}
-          body={t('assessments.emptyBody')}
-          action={
-            <Button asChild variant="primary" size="md">
-              <Link to="/diagnostik/neu">{t('assessments.new')}</Link>
-            </Button>
-          }
-        />
-      ) : (
-        <RowGroup flat title={t('assessments.all')}>
-          {assessments.map((assessment) => {
+      <div className="grid grid-cols-1 items-start gap-x-8 gap-y-6 lg:grid-cols-2 [&>*]:min-w-0">
+        {open && openProgress ? (
+          <TrainingHero
+            chip={t('assessments.status.in_progress')}
+            title={open.title ?? formatDate(open.performedOn, locale)}
+            sub={t('assessments.testsDone', { done: openProgress.completed.length + openProgress.additional.length, planned: openProgress.planned.length })}
+            to={`/diagnostik/${open.id}`}
+            go={t('assessments.continue')}
+            second={<Link to="/diagnostik/neu" className={HERO_SECOND}>{t('assessments.new')}</Link>}
+          >
+            <HeroProgress done={openProgress.percent} total={100} label={t('assessments.progress')} />
+          </TrainingHero>
+        ) : (
+          <TrainingHero
+            chip={t('assessments.plan')}
+            title={assessments.length === 0 ? t('assessments.emptyTitle') : t('assessments.newTitle')}
+            sub={assessments.length === 0 ? t('assessments.emptyBody') : undefined}
+            to="/diagnostik/neu"
+            go={t('assessments.new')}
+          />
+        )}
+
+        {assessments.length > 0 && (
+          <RowGroup title={t('assessments.all')}>
+            {assessments.map((assessment) => {
             const results = resultsForAssessment(data, assessment.id)
             const progress = assessmentProgress(assessment, results)
             const slug = assessment.plannedTestSlugs[0] ?? results[0]?.testSlug
@@ -86,8 +91,9 @@ export function AssessmentListScreen() {
               />
             )
           })}
-        </RowGroup>
-      )}
+          </RowGroup>
+        )}
+      </div>
     </>
   )
 }

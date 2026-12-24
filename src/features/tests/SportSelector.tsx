@@ -2,6 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, Search } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { HERO_SECOND, TrainingHero } from '@/features/plan/TrainingHero'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { SPORT_CATEGORIES, DISCIPLINES, disciplineById, coreSlugs } from '@/data/sportProfiles'
 import { cn } from '@/lib/utils'
@@ -31,7 +32,7 @@ import { searchSports } from '@/domain/search'
  * einen Ort für diese Angabe; nur der Weg dorthin ist jetzt der, den die
  * Leute tatsächlich gehen.
  */
-export function SportSelector({ compact = false, progress }: { compact?: boolean; progress?: ReactNode }) {
+export function SportSelector({ progress }: { progress?: ReactNode }) {
   const { t } = useTranslation()
   const { data, saveProfile } = useAppData()
   const lang = useLocale()
@@ -92,23 +93,16 @@ export function SportSelector({ compact = false, progress }: { compact?: boolean
 
   if (selected && !open) {
     return (
-      <div
-        className={cn(
-          'panel flex flex-wrap items-center justify-between gap-3 px-[18px] py-3',
-          compact && 'py-2.5',
-        )}
+      <TrainingHero
+        chip={t('tests.yourSport')}
+        title={pick(selected.name, lang)}
+        sport={selected.id}
+        to={`/sport/${selected.id}`}
+        go={t('shelf.seeTests')}
+        second={<button type="button" onClick={() => setOpen(true)} className={HERO_SECOND}>{t('tests.changeSport')}</button>}
       >
-        <div className="min-w-0">
-          <span className="label-tag">{t('tests.yourSport')}</span>
-          <p className="mt-0.5 text-[17px] leading-tight font-bold">
-            {pick(selected.name, lang)}
-          </p>
-        </div>
-        <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
-          {t('tests.changeSport')}
-        </Button>
         {progress}
-      </div>
+      </TrainingHero>
     )
   }
 

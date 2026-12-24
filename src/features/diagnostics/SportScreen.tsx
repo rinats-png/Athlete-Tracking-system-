@@ -3,16 +3,14 @@ import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, ChevronRight } from 'lucide-react'
+import { HERO_SECOND, HeroProgress, TrainingHero } from '@/features/plan/TrainingHero'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { CoverImage } from '@/components/ui/CoverImage'
 import { Row, RowGroup } from '@/components/ui/Row'
 import { MoreList } from '@/features/shared/TestRows'
-import { testImageUrl } from '@/data/testImages'
-import { NEUTRAL_IMAGE } from '@/data/exerciseImages'
 import { TestCard } from '@/features/shared/TestCard'
 import { RatingWord } from '@/features/shared/RatingScale'
 import { useLocale } from '@/features/shared/useLocale'
@@ -32,6 +30,9 @@ import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { pick } from '@/i18n/pick'
+
+/** Weisse Karte mit Testzeilen. */
+const CARD = 'panel px-4 [&_article:last-child]:border-b-0'
 
 /**
  * Die Sport-Detailseite (Konzept §9): aktueller Stand, empfohlene Tests,
@@ -76,7 +77,6 @@ export function SportScreen() {
   }
 
   const isMain = data.profile.disciplineId === sport.id
-  const image = sport.tests.map((entry) => testImageUrl(entry.slug)).find((src) => src && src !== NEUTRAL_IMAGE)
   const standing = coreSlugs(sport)
     .map((slug) => data.results.find((r) => r.testSlug === slug && r.score != null))
     .filter((r): r is NonNullable<typeof r> => r != null)
@@ -89,6 +89,10 @@ export function SportScreen() {
     ...[disciplineBattery(sport.id)].filter((b): b is NonNullable<typeof b> => b != null),
     ...TEST_BATTERIES.filter((b) => b.disciplineIds?.includes(sport.id)),
   ]
+  const lead = recommended[0]
+  const leadTest = getTest(lead?.slug ?? sport.tests[0]?.slug ?? '')
+  const core = coreSlugs(sport)
+  const measuredText = t('look.tests.measured', { measured: standing.length, total: core.length })
 
   return (
     <>
@@ -124,13 +128,25 @@ export function SportScreen() {
         }
       />
 
-      {image && (
-        <div className="photo-card photo-card--plain mb-4 aspect-[350/173] w-full lg:aspect-[350/90]">
-          <CoverImage src={image} className="photo-card__img" lazy={false} />
-        </div>
-      )}
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2 [&>*]:min-w-0">
+        <div className="flex min-w-0 flex-col gap-4">
+          {leadTest && (
+            <TrainingHero
+              testId="sport-hero"
+              sport={sport.id}
+              chip={t(lead ? 'nextTest.eyebrow' : 'shelf.entry')}
+              title={pick(leadTest.name, locale)}
+              sub={core.length > 0 ? measuredText : undefined}
+              to={`/tests/${leadTest.slug}`}
+              go={t('testDetail.prepareStart')}
+              second={<Link to={`/tests/${leadTest.slug}/details`} className={HERO_SECOND}>{t('testDetail.open')}</Link>}
+            >
+              {core.length > 0 && <HeroProgress done={standing.length} total={core.length} label={measuredText} />}
+              {/* Warum dieser Test: die Gründe des Vorschlags, kein Satz zweimal. */}
+              {lead && <p className="mt-2 text-[13px] leading-snug text-ink-secondary">{lead.reasons.slice(0, 2).map((r) => t(`overview.reasons.${r}`)).join(' ')}</p>}
+            </TrainingHero>
+          )}
 
-      <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
         <Panel>
           <PanelHeader title={t('sport.standing')} />
           {standing.length === 0 ? (
@@ -161,6 +177,27 @@ export function SportScreen() {
             </ul>
           )}
         </Panel>
+        </div>
+
+        <div className="flex min-w-0 flex-col gap-4">
+          {recommended.length > 1 && (
+            <section>
+              <h2 className="section-title mt-2 lg:mt-0">{t('sport.recommended')}</h2>
+              <p className="mt-0.5 mb-3 text-[13px] text-ink-secondary">{t('sport.recommendedHint')}</p>
+              <div className={CARD}>
+                {recommended.slice(1).map((suggestion) => (
+                  <TestCard
+                    key={suggestion.slug}
+                    slug={suggestion.slug}
+                    results={data.results}
+                    context={context}
+                    reminders={reminders}
+                    reason={suggestion.reasons.slice(0, 2).map((r) => t(`overview.reasons.${r}`)).join(' ')}
+                  />
+                ))}
+              </div>
+            </section>
+          )}
 
         <Panel>
           <PanelHeader title={t('sport.profileTitle', { sport: pick(sport.name, locale) })} note={t('overview.profileHint')} />
@@ -170,24 +207,8 @@ export function SportScreen() {
           </div>
           <OutdatedNote results={data.results} />
         </Panel>
-      </div>
-
-      <section className="mt-7">
-        <h2 className="section-title">{t('sport.recommended')}</h2>
-        <p className="mt-0.5 text-[13px] text-ink-secondary">{t('sport.recommendedHint')}</p>
-        <div className="grid grid-cols-1 gap-x-8 md:grid-cols-2">
-          {recommended.map((suggestion) => (
-            <TestCard
-              key={suggestion.slug}
-              slug={suggestion.slug}
-              results={data.results}
-              context={context}
-              reminders={reminders}
-              reason={suggestion.reasons.slice(0, 2).map((r) => t(`overview.reasons.${r}`)).join(' ')}
-            />
-          ))}
         </div>
-      </section>
+      </div>
 
       <section className="mt-7">
         <h2 className="section-title mb-3">{t('sport.allTests', { sport: pick(sport.name, locale) })}</h2>
@@ -198,7 +219,7 @@ export function SportScreen() {
           className="rail-fade flex-nowrap overflow-x-auto sm:w-full"
           options={SPORT_FILTERS.map((key) => ({ value: key, label: t(`sport.filters.${key}`) }))}
         />
-        <MoreList
+        <div className={`${CARD} mt-3`}><MoreList
           key={filter}
           grid
           items={allTests}
@@ -213,11 +234,11 @@ export function SportScreen() {
               reason={pick(additionReason(sport.id, test.slug), locale)}
             />
           )}
-        />
+        /></div>
       </section>
 
       {batteries.length > 0 && (
-        <RowGroup flat className="mt-7" title={t('sport.batteries', { sport: pick(sport.name, locale) })}>
+        <RowGroup className="mt-7" title={t('sport.batteries', { sport: pick(sport.name, locale) })}>
           {batteries.map((battery) => (
             <Row
               key={battery.slug}

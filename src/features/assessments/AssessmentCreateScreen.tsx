@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, Check, Clock, TriangleAlert } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Clock, TriangleAlert } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { splitLead } from '@/features/tests/preparation'
@@ -242,8 +242,10 @@ export function AssessmentCreateScreen() {
 
       <ScreenHeader eyebrow={t('diag.eyebrow')} title={t('assessments.newTitle')} intro={t('assessments.newIntro')} />
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-        <div className="min-w-0 space-y-4 md:col-span-2 lg:col-span-3">
+      {/* Schmal steht die Startkarte unten und klebt über der Leiste: Die
+          Auswahl und die Taste sind immer zusammen zu sehen. */}
+      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-5">
+        <div className="min-w-0 space-y-4 lg:col-span-3 [&_input]:scroll-mb-64">
           {discipline ? (
             <>
               <Panel>
@@ -393,67 +395,29 @@ export function AssessmentCreateScreen() {
           </Panel>
         </div>
 
-        <div className="min-w-0 space-y-4 lg:col-span-2">
-          {/* Umfang des Termins. Der Satz darunter sagt, was zusätzliche Tests
-              bewirken — und was sie nicht bewirken: eine breitere Grundlage
-              macht die EINORDNUNG belastbarer, nicht die einzelne Messung
-              genauer. Der Unterschied ist wichtig, sonst verspricht die App
-              Präzision, die kein Test liefert. */}
-          <Panel>
-            <PanelHeader title={t('assessments.scope')} />
-            <div className="flex items-baseline gap-4 px-4 pt-3">
-              <span>
-                <span className="readout font-display text-[30px] leading-none font-semibold">
-                  {selected.length}
-                </span>
-                <span className="ml-1.5 text-[12px] text-ink-muted">
-                  {t('assessments.testsWord')}
-                </span>
-              </span>
-              <span>
-                <span className="readout font-display text-[30px] leading-none font-semibold">
-                  {covered.size}
-                  <span className="text-[16px] text-ink-muted">/{PERFORMANCE_DIMENSIONS.length}</span>
-                </span>
-                <span className="ml-1.5 text-[12px] text-ink-muted">
-                  {t('assessments.axesWord')}
-                </span>
-              </span>
-            </div>
-            <p className="px-4 py-3 text-[12px] leading-relaxed text-ink-secondary">
-              {t('assessments.scopeHint')}
+        <div className="contents lg:col-span-2 lg:block">
+          <div className="contents lg:sticky lg:top-[88px] lg:flex lg:flex-col lg:gap-4">
+          <div className="deep-card sticky bottom-[calc(env(safe-area-inset-bottom)+76px)] z-20 order-last p-4 lg:static lg:order-none lg:p-[22px] [@media(max-height:560px)]:static" data-testid="assessment-scope">
+            <p className="hero-chip">{t('assessments.scope')}</p>
+            <p className="mt-2.5 flex flex-wrap items-baseline gap-x-4 gap-y-0.5 text-[13px] text-ink-secondary">
+              <span><span className="readout text-[26px] leading-none font-bold text-ink">{selected.length}</span> {t('assessments.testsWord')}</span>
+              <span><span className="readout text-[26px] leading-none font-bold text-ink">{covered.size}<span className="text-[15px] text-ink-secondary">/{PERFORMANCE_DIMENSIONS.length}</span></span> {t('assessments.axesWord')}</span>
+              <span>{t('assessments.minutes', { count: estimatedMinutes })}</span>
             </p>
-          </Panel>
-
-          <Panel>
-            <PanelHeader title={t('assessments.coverage')} />
-            <ul className="space-y-1.5 px-4 py-4">
-              {PERFORMANCE_DIMENSIONS.map((dimension) => (
-                <li key={dimension} className="flex items-center gap-2 text-[13px]">
-                  <span
-                    aria-hidden
-                    className={cn(
-                      'inline-block h-2 w-2 shrink-0 rounded-full',
-                      covered.has(dimension) ? 'bg-accent' : 'bg-line',
-                    )}
-                  />
-                  <span className={covered.has(dimension) ? '' : 'text-ink-muted'}>
-                    {t(`dimensions.${dimension}`)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            {missing.length > 0 && (
-              <p className="flex gap-2 border-t border-line bg-warning/10 px-4 py-3 text-[12px] leading-snug text-ink-secondary">
-                <TriangleAlert size={14} className="mt-px shrink-0" aria-hidden />
-                <span>{t('assessments.missingAxes', { count: missing.length })}</span>
-              </p>
-            )}
-          </Panel>
+            <button
+              type="button"
+              disabled={selected.length === 0 || !isDay(performedOn)}
+              onClick={start}
+              className="k-action mt-3 inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-pill px-6 py-2 text-[15px] leading-tight font-bold disabled:opacity-50"
+            >
+              {t('assessments.start')}
+              <ArrowRight size={18} aria-hidden className="shrink-0" />
+            </button>
+          </div>
 
           <Panel>
             <PanelHeader title={t('assessments.details')} />
-            <div className="space-y-4 px-4 py-4">
+            <div className="grid gap-4 px-4 py-4 sm:grid-cols-2 lg:grid-cols-1">
               <label className="block">
                 <span className="label-tag">{t('assessments.date')}</span>
                 <input
@@ -475,21 +439,37 @@ export function AssessmentCreateScreen() {
                   className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
                 />
               </label>
-              <p className="text-[12px] text-ink-muted">
-                {t('assessments.estimate', { count: estimatedMinutes })}
-              </p>
-              <Button
-                variant="primary"
-                size="lg"
-                className="min-h-[52px] w-full"
-                disabled={selected.length === 0 || !isDay(performedOn)}
-                onClick={start}
-              >
-                <Check size={15} strokeWidth={2.5} aria-hidden />
-                {t('assessments.start')}
-              </Button>
             </div>
           </Panel>
+
+          <Panel>
+            <PanelHeader title={t('assessments.coverage')} />
+            <ul className="space-y-1.5 px-4 py-4">
+              {PERFORMANCE_DIMENSIONS.map((dimension) => (
+                <li key={dimension} className="flex items-center gap-2 text-[13px]">
+                  <span
+                    aria-hidden
+                    className={cn(
+                      'inline-block h-2 w-2 shrink-0 rounded-full',
+                      covered.has(dimension) ? 'bg-accent' : 'bg-line',
+                    )}
+                  />
+                  <span className={covered.has(dimension) ? '' : 'text-ink-muted'}>
+                    {t(`dimensions.${dimension}`)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-secondary">{t('assessments.scopeHint')}</p>
+            {missing.length > 0 && (
+              <p className="flex gap-2 border-t border-line bg-warning/10 px-4 py-3 text-[12px] leading-snug text-ink-secondary">
+                <TriangleAlert size={14} className="mt-px shrink-0" aria-hidden />
+                <span>{t('assessments.missingAxes', { count: missing.length })}</span>
+              </p>
+            )}
+          </Panel>
+
+          </div>
         </div>
       </div>
     </>

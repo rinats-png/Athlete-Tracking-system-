@@ -972,6 +972,7 @@
     "plan": "Testplan",
     "planHint": "Start elke test apart. Gedeeltelijke voortgang blijft bewaard.",
     "progress": "Voortgang",
+    "continue": "Verder meten",
     "measure": "Meten",
     "addTest": "Nog een test toevoegen",
     "unplanned": "ongepland",
