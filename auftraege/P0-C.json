@@ -60,7 +60,8 @@
   "src/lib/supabase/healthMissing.ts",
   "src/lib/supabase/healthShare.ts",
   "src/lib/supabase/shareCopy.ts",
-  "src/lib/supabase/shareRetraction.ts"
+  "src/lib/supabase/shareRetraction.ts",
+  "src/features/health/MissingQuestion.tsx"
  ],
  "haengtAb": [
   "P0-S1"
@@ -75,7 +76,7 @@
  "wer": "P0-C Nachfolge",
  "uebergaben": 1,
  "seit": "2026-12-23T17:39Z",
- "aktiv": "2026-12-24T00:05Z",
+ "aktiv": "2026-12-24T00:26Z",
  "verdichtungen": 6,
  "ergebnis": "ZN-a bis ZN-d bearbeitet; wartet auf Fremdprüfung",
  "gleich": 0,
