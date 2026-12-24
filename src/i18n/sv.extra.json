@@ -5597,7 +5597,31 @@
       "more": "{{field}} mer",
       "invalid": "{{field}}: endast heltal från {{min}} till {{max}}.",
       "invalidDistance": "{{field}}: endast {{min}} till {{max}} km."
-    }
+    },
+    "kicker": "Timer",
+    "ofRounds": "av {{total}}",
+    "remaining": "Kvar",
+    "elapsed": "Tid",
+    "unitMin": "Minuter",
+    "unitSec": "Sekunder",
+    "next": "Sedan · {{phase}}",
+    "lastPhase": "Sista fasen",
+    "ph": {
+      "prep": "Förberedelse",
+      "work": "Arbete",
+      "rest": "Vila",
+      "cooldown": "Nedvarvning",
+      "done": "Klart",
+      "end": "Slut"
+    },
+    "pause": "Pausa",
+    "resume": "Fortsätt",
+    "plus10Short": "+10 sek",
+    "holdClock": "Håll in för att avsluta",
+    "holdHint": "Utan att hålla in: Retur-tangenten eller skärmläsaren öppnar avslutet, där du kan avbryta.",
+    "totalLabel": "Total tid",
+    "totalMaxLabel": "Tar högst",
+    "completeBelow": "Fyll först i uppgifterna nedan."
   },
   "ownAdapt": {
     "mark": "Egna gränser, ingen granskad regel. Stegen ±10/20/30 är en ändringsönskan från produktkonceptet, inte en studieregel. Pass från en regel stannar inom dess intervall; egna pass inom de gränser du sätter – annars högst ±30 % kring det ursprungligen planerade värdet (tak utan regel).",

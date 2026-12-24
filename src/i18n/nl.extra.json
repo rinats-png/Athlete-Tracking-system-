@@ -5597,7 +5597,31 @@
       "more": "{{field}} meer",
       "invalid": "{{field}}: alleen hele getallen van {{min}} tot {{max}}.",
       "invalidDistance": "{{field}}: alleen {{min}} tot {{max}} km."
-    }
+    },
+    "kicker": "Timer",
+    "ofRounds": "van {{total}}",
+    "remaining": "Nog",
+    "elapsed": "Tijd",
+    "unitMin": "Minuten",
+    "unitSec": "Seconden",
+    "next": "Daarna · {{phase}}",
+    "lastPhase": "Laatste fase",
+    "ph": {
+      "prep": "Voorbereiding",
+      "work": "Arbeid",
+      "rest": "Rust",
+      "cooldown": "Uitlopen",
+      "done": "Klaar",
+      "end": "Einde"
+    },
+    "pause": "Pauzeren",
+    "resume": "Hervatten",
+    "plus10Short": "+10 sec.",
+    "holdClock": "Vasthouden om te stoppen",
+    "holdHint": "Zonder vasthouden: de Enter-toets of de schermlezer opent de afronding, waar je kunt annuleren.",
+    "totalLabel": "Totale duur",
+    "totalMaxLabel": "Duurt hoogstens",
+    "completeBelow": "Vul eerst de gegevens hieronder in."
   },
   "ownAdapt": {
     "mark": "Eigen grenzen, geen gecontroleerde regel. De stappen ±10/20/30 zijn een wijzigingswens uit het productconcept, geen studieregel. Sessies uit een regel blijven binnen het bereik ervan; eigen sessies binnen de grenzen die jij vastlegt – anders hooguit ±30% rond de oorspronkelijk geplande waarde (begrenzing zonder regel).",

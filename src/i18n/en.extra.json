@@ -5597,7 +5597,31 @@
       "more": "{{field}} more",
       "invalid": "{{field}}: whole numbers from {{min}} to {{max}} only.",
       "invalidDistance": "{{field}}: {{min}} to {{max}} km only."
-    }
+    },
+    "kicker": "Timer",
+    "ofRounds": "of {{total}}",
+    "remaining": "Left",
+    "elapsed": "Time",
+    "unitMin": "Minutes",
+    "unitSec": "Seconds",
+    "next": "Next · {{phase}}",
+    "lastPhase": "Last phase",
+    "ph": {
+      "prep": "Get ready",
+      "work": "Work",
+      "rest": "Rest",
+      "cooldown": "Cool-down",
+      "done": "Finished",
+      "end": "End"
+    },
+    "pause": "Pause",
+    "resume": "Resume",
+    "plus10Short": "+10 sec",
+    "holdClock": "Hold to finish",
+    "holdHint": "Without holding: the Enter key or your screen reader opens the summary, where you can cancel.",
+    "totalLabel": "Total duration",
+    "totalMaxLabel": "Takes at most",
+    "completeBelow": "Complete the details below first."
   },
   "ownAdapt": {
     "mark": "Your own limits, not a reviewed rule. The ±10/20/30 steps are a change request from the product concept, not a study rule. Sessions from a rule stay within its range; your own sessions within the limits you set – otherwise at most ±30% around the originally planned value (cap without a rule).",

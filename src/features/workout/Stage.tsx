@@ -91,11 +91,13 @@ export const LAND_BIG = '[@media(orientation:landscape)_and_(max-height:540px)]:
  * Fortschrittsbalken füllt sich. Mit Tastatur oder Vorlesehilfe (Klick ohne
  * Zeiger) löst er sofort aus — dort gibt es keinen Fehltipp mit Schweiß.
  */
-export function HoldButton({ onDone, children, className, testId, ms = 900, fillClass = 'bg-[color-mix(in_oklab,var(--ink)_14%,transparent)]' }: {
+export function HoldButton({ onDone, children, className, testId, describedBy, ms = 900, fillClass = 'bg-[color-mix(in_oklab,var(--ink)_14%,transparent)]' }: {
   onDone: () => void
   children: ReactNode
   className?: string
   testId?: string
+  /** Kennung eines Hinweises für Vorleser (Weg ohne Halten). */
+  describedBy?: string
   ms?: number
   fillClass?: string
 }) {
@@ -122,6 +124,7 @@ export function HoldButton({ onDone, children, className, testId, ms = 900, fill
     <button
       type="button"
       data-testid={testId}
+      aria-describedby={describedBy}
       onPointerDown={(e) => {
         e.currentTarget.setPointerCapture?.(e.pointerId)
         startAt.current = performance.now()
@@ -197,7 +200,7 @@ export function StageTotal({ seconds, testId = 'stage-total', compact = false }:
     </span>
   )
   return (
-    <p data-testid={testId} className="kt-pill readout inline-flex h-10 min-w-[5.5rem] items-center justify-center gap-1 rounded-pill px-3.5 text-[20px] leading-none font-semibold tabular-nums text-ink">
+    <p data-testid={testId} className="kt-pill readout inline-flex h-10 min-w-[min(5.5rem,100%)] items-center justify-center gap-1 rounded-pill px-[min(0.875rem,4vw)] text-[20px] leading-none font-semibold tabular-nums text-ink">
       <span className="sr-only">{t('stage.total')} </span>
       {formatClock(seconds)}
     </p>
@@ -208,7 +211,7 @@ export function StageTotal({ seconds, testId = 'stage-total', compact = false }:
 export function StageHeader({ onClose, closeLabel, closeTestId, elapsedS, onLock, totalTestId }: { onClose: (() => void) | string; closeLabel: string; closeTestId?: string; elapsedS: number | null; onLock: () => void; totalTestId?: string }) {
   const cls = STAGE_ICON
   return (
-    <div className={cn('relative z-10 grid shrink-0 grid-cols-[2.75rem_1fr_2.75rem] items-center gap-2', STAGE_COL)}>
+    <div className={cn('relative z-10 grid shrink-0 grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2', STAGE_COL)}>
       {typeof onClose === 'string' ? (
         <Link to={onClose} aria-label={closeLabel} data-testid={closeTestId} className={cls}><X size={20} aria-hidden /></Link>
       ) : (
