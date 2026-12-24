@@ -8334,5 +8334,10 @@
   },
   "year": {
     "noGainHeld": "Sammenlignet med årets første måling viser ingen vurdert test en endring utover din vanlige variasjon."
+  },
+  "history": {
+    "valuesTitle": "Dine målinger",
+    "filter": "Filtre",
+    "quick": "Hurtigvalg"
   }
 }

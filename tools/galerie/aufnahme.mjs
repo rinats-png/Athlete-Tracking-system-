@@ -59,6 +59,34 @@ const ANSICHTEN = [
   { id: 'heatmap', titel: 'Gruppen-Heatmap', bestand: 'trainer', pfad: () => '/trainer/heatmap' },
   { id: 'testtag', titel: 'Testtag', bestand: 'trainer', pfad: () => '/trainer/testtag' },
   { id: 'einstellungen', titel: 'Profil und Einstellungen', pfad: () => '/profil' },
+  // Weitere Athletenansichten (Nummern aus ANSICHTEN-106).
+  { id: '003', titel: 'Krafttests', pfad: () => '/diagnostik/bereich/strength' },
+  { id: '004', titel: 'Termine', pfad: () => '/diagnostik/termine' },
+  { id: '005', titel: 'Sportprofil', pfad: () => '/sport/judo' },
+  { id: '006', titel: 'Testreihe', pfad: () => '/batterie/judo_performance_check' },
+  { id: '008', titel: 'Tests auswählen', pfad: () => '/diagnostik/neu' },
+  { id: '011', titel: 'Katalog', pfad: () => '/tests' },
+  { id: '012', titel: 'Messen', pfad: () => '/tests/grip_strength' },
+  { id: '014', titel: 'Testverlauf', pfad: () => '/verlauf' },
+  { id: '015', titel: 'Verlauf je Test', pfad: () => '/verlauf/test/countermovement_jump' },
+  { id: '016', titel: 'Messwerte', pfad: () => '/verlauf/werte' },
+  { id: '017', titel: 'Kalender', pfad: () => '/verlauf/kalender' },
+  { id: '018', titel: 'Erinnerungen', pfad: () => '/verlauf/erinnerungen' },
+  { id: '019', titel: 'Entwicklung', pfad: () => '/analyse' },
+  { id: '021', titel: 'Jahr', pfad: () => '/analyse/jahr' },
+  { id: '022', titel: 'Vergleichen', pfad: () => '/community' },
+  { id: '025', titel: 'Fragen', pfad: () => '/fragen' },
+  { id: '026', titel: 'Montagsbrief', pfad: () => '/brief' },
+  { id: '054', titel: 'Woche', pfad: () => '/woche' },
+  { id: '055', titel: 'Check-in', pfad: () => '/checkin' },
+  { id: '057', titel: 'Athletenübersicht', pfad: () => '/uebersicht' },
+  { id: '058', titel: 'Mehr', pfad: () => '/mehr' },
+  { id: '068', titel: 'Bericht', pfad: () => '/bericht' },
+  { id: '071', titel: 'Tagebuch', pfad: () => '/tagebuch' },
+  { id: '082', titel: 'Einseiter', pfad: () => '/einseiter' },
+  { id: '086', titel: 'Hinweise', pfad: () => '/hinweise' },
+  { id: '087', titel: 'Profil', pfad: () => '/profil' },
+  { id: '090', titel: 'CSV', pfad: () => '/profil/import' },
 ]
 
 /** Angemeldet mit erfundenem Konto, Abgleich und Hinweise aus (wie tests/helpers.ts). */
@@ -116,6 +144,7 @@ function kennungen() {
   return { ergebnis: rs.filter((r) => r.testSlug === slug).sort((a, b) => zeit(b) - zeit(a))[0]?.id }
 }
 
+if (await fetch(base).then(() => true, () => false)) { console.error(`Port ${port} ist belegt`); process.exit(1) }
 const server = spawn('npx', ['vite', 'preview', '--outDir', dist, '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { stdio: 'ignore', detached: true })
 const stop = () => { try { process.kill(-server.pid) } catch { /* schon beendet */ } }
 process.on('exit', stop)

@@ -8334,5 +8334,10 @@
   },
   "year": {
     "noGainHeld": "Compared with the first measurement of the year, no judged test shows a change beyond your usual variation."
+  },
+  "history": {
+    "valuesTitle": "Your results",
+    "filter": "Filters",
+    "quick": "Quick filter"
   }
 }

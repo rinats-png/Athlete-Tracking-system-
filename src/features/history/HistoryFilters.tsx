@@ -1,6 +1,9 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { RotateCcw, Search } from 'lucide-react'
+import { RotateCcw, Search, SlidersHorizontal } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { cn } from '@/lib/utils'
 import { EMPTY_QUERY, searchWorthwhile, type HistoryQuery } from '@/domain/historyQuery'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import type { StoredAssessment } from '@/lib/store/localStore'
@@ -28,34 +31,63 @@ export function HistoryFilters({
   onChange,
   assessments,
   resultCount,
+  categories = [],
 }: {
   query: HistoryQuery
   onChange: (patch: Partial<HistoryQuery>) => void
   assessments: StoredAssessment[]
   resultCount: number
+  /** Schnellwahl unter dem Suchfeld. */
+  categories?: TestCategory[]
 }) {
   const { t } = useTranslation()
   const dirty = JSON.stringify(query) !== JSON.stringify(EMPTY_QUERY)
 
+  const [open, setOpen] = useState(false)
+  const quick = query.category === 'all' || categories.includes(query.category)
+
   return (
-    <div className="panel mb-4 p-[18px]">
-      <div className="grid grid-cols-2 items-end gap-3 sm:flex sm:flex-wrap">
+    <div className="mb-4">
+      <div className="flex items-center gap-2 rounded-[var(--radius-md)] bg-surface pr-1 pl-4 shadow-elev-1">
         {searchWorthwhile() && (
-          <label className="col-span-2 min-w-0 sm:min-w-[180px] sm:flex-1">
-            <span className="label-tag flex items-center gap-1">
-              <Search size={12} aria-hidden />
-              {t('history.search')}
-            </span>
+          <label className="flex min-w-0 flex-1 items-center gap-2">
+            <Search size={18} aria-hidden className="shrink-0 text-ink-muted" />
+            <span className="sr-only">{t('history.search')}</span>
             <input
               type="search"
               value={query.search}
               placeholder={t('history.searchPlaceholder')}
               onChange={(e) => onChange({ search: e.target.value })}
-              className="mt-1.5 h-11 w-full rounded-[var(--radius-md)] border border-line bg-surface-sunken px-3 text-[16px]"
+              className="h-13 w-full min-w-0 bg-transparent text-[16px]"
             />
           </label>
         )}
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls="history-filter-panel"
+          aria-label={t('history.filter')}
+          onClick={() => setOpen((o) => !o)}
+          data-testid="history-filter-toggle"
+          className={cn('relative ml-auto grid size-12 shrink-0 place-items-center rounded-pill', open ? 'bg-accent-quiet text-accent-text' : 'text-ink-secondary')}
+        >
+          <SlidersHorizontal size={19} aria-hidden />
+          {dirty && <i aria-hidden className="absolute top-2 right-2 size-2 rounded-full bg-accent-text" />}
+        </button>
+      </div>
 
+      {categories.length > 0 && quick && (
+        <SegmentedControl
+          className="mt-3"
+          label={t('history.quick')}
+          value={query.category}
+          onChange={(category) => onChange({ category })}
+          options={[{ value: 'all' as HistoryQuery['category'], label: t('tests.all') }, ...categories.map((c) => ({ value: c as HistoryQuery['category'], label: t(`categories.${c}`) }))]}
+        />
+      )}
+
+      <div id="history-filter-panel" hidden={!open} className="panel mt-3 p-[18px]">
+      <div className="grid grid-cols-2 items-end gap-3 sm:flex sm:flex-wrap">
         <label className="min-w-0 sm:min-w-[150px]">
           <span className="label-tag">{t('history.category')}</span>
           <select
@@ -149,7 +181,9 @@ export function HistoryFilters({
         )}
       </div>
 
-      <p className="mt-2 text-[12px] text-ink-muted">
+      </div>
+
+      <p className={cn('mt-2 px-1 text-[13px] text-ink-muted', !dirty && 'sr-only')}>
         {t('history.matching', { count: resultCount })}
         {(query.sort === 'best' || query.sort === 'worst') && ` · ${t('history.sortNote')}`}
       </p>

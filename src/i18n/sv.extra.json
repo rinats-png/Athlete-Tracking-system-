@@ -8334,5 +8334,10 @@
   },
   "year": {
     "noGainHeld": "Jämfört med årets första mätning visar inget bedömt test en förändring utöver din vanliga variation."
+  },
+  "history": {
+    "valuesTitle": "Dina mätvärden",
+    "filter": "Filter",
+    "quick": "Snabbval"
   }
 }

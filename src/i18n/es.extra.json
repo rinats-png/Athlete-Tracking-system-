@@ -8334,5 +8334,10 @@
   },
   "year": {
     "noGainHeld": "En comparación con la primera medición del año, ningún test evaluado muestra un cambio superior a tu variación habitual."
+  },
+  "history": {
+    "valuesTitle": "Tus mediciones",
+    "filter": "Filtros",
+    "quick": "Selección rápida"
   }
 }

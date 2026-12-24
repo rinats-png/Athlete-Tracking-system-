@@ -8334,5 +8334,10 @@
   },
   "year": {
     "noGainHeld": "Gegenüber der ersten Messung des Jahres liegt bei keinem beurteilten Test eine Veränderung über deiner üblichen Schwankung."
+  },
+  "history": {
+    "valuesTitle": "Deine Messwerte",
+    "filter": "Filter",
+    "quick": "Schnellwahl"
   }
 }

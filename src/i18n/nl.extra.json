@@ -8334,5 +8334,10 @@
   },
   "year": {
     "noGainHeld": "Vergeleken met de eerste meting van het jaar laat geen beoordeelde test een verandering zien die groter is dan je gebruikelijke variatie."
+  },
+  "history": {
+    "valuesTitle": "Je meetwaarden",
+    "filter": "Filters",
+    "quick": "Snelkeuze"
   }
 }
