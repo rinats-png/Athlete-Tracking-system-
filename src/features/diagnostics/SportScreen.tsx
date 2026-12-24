@@ -1,3 +1,4 @@
+import { testThumbImage } from '@/data/testImages'
 import { latestStand } from '@/domain/protocolMatch'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo, useState } from 'react'
@@ -10,7 +11,7 @@ import { Button } from '@/components/ui/Button'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { Row, RowGroup } from '@/components/ui/Row'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { MoreList } from '@/features/shared/TestRows'
 import { TestCard } from '@/features/shared/TestCard'
 import { RatingWord } from '@/features/shared/RatingScale'
@@ -160,8 +161,9 @@ export function SportScreen() {
                 return (
                   <li key={result.id}>
                     <Link to={`/ergebnis/${result.id}`} className="flex min-h-14 items-center justify-between gap-3 px-4 py-2.5 hover:bg-accent-quiet">
-                      <span className="min-w-0">
-                        <span className="block text-[15px] leading-snug font-semibold [overflow-wrap:anywhere]">{pick(test.name, locale)}</span>
+                      <span aria-hidden className="flex shrink-0"><RowThumb image={testThumbImage(test.slug)} /></span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[15px] leading-snug font-semibold hyphens-auto [overflow-wrap:anywhere]">{pick(test.name, locale)}</span>
                         <span className="block text-[12px] text-ink-muted">{formatDate(result.performedAt, locale)}</span>
                         <OutdatedMark result={result} />
                         {rating.level && <RuleStatusNote result={result} context={context} />}
