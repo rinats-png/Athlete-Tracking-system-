@@ -59,7 +59,7 @@
  "haengtAb": [
   "P0-S1"
  ],
- "status": "Übergabe",
+ "status": "",
  "id": "P0-C",
  "titel": "C Kontowechsel und Offline-Daten (zwei Reiter, Kontosicht)",
  "abnahme": "Fälle je Lage grün, Fremdprüfung",
@@ -70,8 +70,8 @@
  "uebergaben": 1,
  "seit": "2026-12-23T17:39Z",
  "aktiv": "2026-12-24T00:01Z",
- "verdichtungen": 5,
- "ergebnis": "BR-a/b/c und die sechs geerbten roten Fälle behoben oder angeglichen; wartet auf Fremdprüfung",
+ "verdichtungen": 6,
+ "ergebnis": "ZN-a bis ZN-d bearbeitet; wartet auf Fremdprüfung",
  "gleich": 0,
- "commit": "3e44215c"
+ "commit": "44650b0b"
 }
