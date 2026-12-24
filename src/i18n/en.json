@@ -692,7 +692,10 @@
     "guide": "Instructions",
     "guideOpen": "Open",
     "guideHint": "Instructions, comparison and procedure.",
-    "prepareStart": "Prepare to start"
+    "prepareStart": "Prepare to start",
+    "needHead": "What you need",
+    "lastHead": "Your latest value",
+    "historyFold": "History and analysis"
   },
   "emphasis": {
     "title": "Emphasis",

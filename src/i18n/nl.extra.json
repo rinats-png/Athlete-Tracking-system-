@@ -4603,8 +4603,7 @@
     "invalid": "{{field}}: alleen {{min}} tot {{max}}. Er is niets gewijzigd, de set staat nog open.",
     "missing": "Er ontbreekt een waarde ({{field}}). De set staat nog open en telt pas mee als je die invult.",
     "title": "Setlog",
-    "count": "Sets vastgelegd: {{n}}",
-    "note": "Vink een set af als hij gedaan is. Vooraf ingevulde getallen tellen pas met een vinkje.",
+    "note": "Gestippeld is gepland, gevuld is bevestigd. Hier kun je aanvullen en afvinken.",
     "rest": "Rust",
     "restSkip": "Overslaan",
     "last": "Vorige keer ({{day}}): {{sets}}",
@@ -4714,6 +4713,19 @@
       "exercise": "Maximaal {{max}} sets per oefening.",
       "delete": "Wil je een set toevoegen, verwijder er dan eerst een.",
       "session": "Maximaal {{max}} sets per training. Begin een nieuwe training voor meer sets."
+    },
+    "confirm": "Set bevestigen",
+    "today": "Vandaag vastgelegd",
+    "ofTotal": "van {{n}}",
+    "prefilled": "De getallen zijn vooraf ingevuld. De set telt pas als jij hem bevestigt.",
+    "all": "Alle sets",
+    "fl": {
+      "weightKg": "Gewicht in kg",
+      "reps": "Herhalingen",
+      "rir": "Reserve (RIR)",
+      "rpe": "Inspanning (RPE)",
+      "durationS": "Duur in s",
+      "distanceM": "Afstand in m"
     }
   },
   "fit": {

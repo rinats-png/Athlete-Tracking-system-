@@ -4603,8 +4603,7 @@
     "invalid": "{{field}}: nur {{min}} bis {{max}}. Nichts wurde geändert, der Satz ist noch offen.",
     "missing": "Eine Angabe fehlt ({{field}}). Der Satz ist noch offen und zählt erst damit.",
     "title": "Satz-Log",
-    "count": "Sätze erfasst: {{n}}",
-    "note": "Haken setzen, wenn der Satz gemacht ist. Vorbefüllte Zahlen zählen erst mit Haken.",
+    "note": "Gestrichelt ist Vorgabe, gefüllt ist bestätigt. Hier kannst du nachtragen und abhaken.",
     "rest": "Pause",
     "restSkip": "Überspringen",
     "last": "Letztes Mal ({{day}}): {{sets}}",
@@ -4714,6 +4713,19 @@
       "exercise": "Höchstens {{max}} Sätze je Übung.",
       "delete": "Für einen neuen Satz lösche zuerst einen.",
       "session": "Höchstens {{max}} Sätze je Training. Beginne für weitere Sätze ein neues Training."
+    },
+    "confirm": "Satz bestätigen",
+    "today": "Heute erfasst",
+    "ofTotal": "von {{n}}",
+    "prefilled": "Die Zahlen sind vorbelegt. Erst mit deiner Bestätigung zählt der Satz.",
+    "all": "Alle Sätze",
+    "fl": {
+      "weightKg": "Gewicht in kg",
+      "reps": "Wiederholungen",
+      "rir": "Reserve (RIR)",
+      "rpe": "Anstrengung (RPE)",
+      "durationS": "Dauer in Sek.",
+      "distanceM": "Strecke in m"
     }
   },
   "fit": {

@@ -4603,8 +4603,7 @@
     "invalid": "{{field}} : uniquement de {{min}} à {{max}}. Rien n’a été modifié, la série reste ouverte.",
     "missing": "Il manque une donnée ({{field}}). La série reste ouverte et ne compte qu’avec elle.",
     "title": "Journal des séries",
-    "count": "Séries saisies : {{n}}",
-    "note": "Cochez une série une fois réalisée. Les valeurs préremplies ne comptent qu’une fois cochées.",
+    "note": "En pointillé : prévu ; rempli : validé. Tu peux compléter et cocher ici.",
     "rest": "Récupération",
     "restSkip": "Passer",
     "last": "La dernière fois ({{day}}) : {{sets}}",
@@ -4714,6 +4713,19 @@
       "exercise": "{{max}} séries au maximum par exercice.",
       "delete": "Pour ajouter une série, supprime-en une d’abord.",
       "session": "{{max}} séries au maximum par séance. Commence une nouvelle séance pour les séries suivantes."
+    },
+    "confirm": "Valider la série",
+    "today": "Saisi aujourd’hui",
+    "ofTotal": "sur {{n}}",
+    "prefilled": "Les chiffres sont préremplis. La série ne compte qu’après ta validation.",
+    "all": "Toutes les séries",
+    "fl": {
+      "weightKg": "Charge en kg",
+      "reps": "Répétitions",
+      "rir": "Réserve (RIR)",
+      "rpe": "Effort (RPE)",
+      "durationS": "Durée en s",
+      "distanceM": "Distance en m"
     }
   },
   "fit": {

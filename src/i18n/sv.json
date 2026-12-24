@@ -692,7 +692,10 @@
     "guide": "Instruktion",
     "guideOpen": "Öppna",
     "guideHint": "Instruktion, jämförelse och genomförande.",
-    "prepareStart": "Förbered start"
+    "prepareStart": "Förbered start",
+    "needHead": "Det här behöver du",
+    "lastHead": "Ditt senaste värde",
+    "historyFold": "Utveckling och analys"
   },
   "emphasis": {
     "title": "Tyngdpunkt",

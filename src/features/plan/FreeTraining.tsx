@@ -6,6 +6,7 @@ import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Thumb } from '@/components/ui/PhotoCard'
+import { Umbruch } from '@/components/ui/Umbruch'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { readActiveWorkout } from '@/lib/activeWorkout'
@@ -17,7 +18,7 @@ import { diaryKindOfSession } from '@/domain/activeWorkout'
 import { canStartCustom, customSession, MAX_FREE_EXERCISES, removePick, wholeRepsInput, type FreePick } from '@/domain/freeSession'
 import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
-import { AREA_IMAGES, exerciseThumbImage, goalImage, sessionImage } from '@/data/visuals'
+import { exerciseThumbImage, goalImage } from '@/data/visuals'
 import { useLibrary, usePlanWeeks } from '@/features/library/useLibrary'
 import { UnreviewedBanner } from '@/features/library/bits'
 import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
@@ -32,7 +33,6 @@ import { catalogKeyOf } from '@/domain/catalogKey'
 import { blockText, sessionName, sessionSource } from '@/features/plan/planText'
 import { focusUnreadable, UNREAD_SET } from '@/lib/focusUnreadable'
 import { cn } from '@/lib/utils'
-import { CoverImage } from '@/components/ui/CoverImage'
 import { REST_CHOICES, startWithCard } from '@/lib/workoutPrefs'
 import { localDay } from '@/domain/diary'
 import { isMinor } from '@/domain/minor'
@@ -319,26 +319,26 @@ function FreePlayer() {
   }
 
   return (
-    <div data-testid="free-player" className="pb-8">
-      <div className="relative -mx-4 h-[220px] overflow-hidden sm:-mx-6 sm:rounded-t-2xl">
-        <CoverImage src={session.blocks.length ? sessionImage(session) : AREA_IMAGES.training} lazy={false} className="size-full object-cover" />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, var(--plane) 4%, color-mix(in oklab, var(--plane) 38%, transparent) 58%, color-mix(in oklab, var(--plane) 12%, transparent))' }} />
-        <Link to="/plan/start" aria-label={t('look.player.close')} className="absolute top-3 left-4 inline-flex size-11 items-center justify-center rounded-pill border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)] sm:left-6">
-          <X size={20} aria-hidden />
-        </Link>
-      </div>
-      <header className="relative -mt-16 mb-4">
-        {run.workout && <p className="label-tag mb-1 !text-accent-text" data-testid="player-elapsed">{t('workout.running', { time: formatClock(run.elapsedS) })}</p>}
-        <span className="label-tag">{t('free.eyebrow')} · {sessionSource(session, t)}</span>
-        <h1 className="mt-1 font-display text-[36px] leading-none font-semibold">{sessionName(session, t)}</h1>
-        <p className="mt-2 text-[12px] text-ink-secondary">{t('free.noSlot')}</p>
-      </header>
+    <div data-testid="free-player" className="pt-2 pb-8">
       {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace({ session, warmParts })} onSaved={() => run.replace({ session, warmParts })} />}
-      <Panel className="mb-4">
-        <div className="px-4 py-4">
+      <div className="mb-6">
           {session.blocks.map((b, i) => (b.type === 'library_exercise' || b.type === 'strength' || b.type === 'exercise' ? null : <p key={i} className="text-[14px]">{blockText(b, t)}</p>))}
           <SetLogger
             elapsedS={run.workout ? run.elapsedS : null}
+            kopf={(uebung) => (
+              <header className="mb-4 flex items-start justify-between gap-3 [@media(max-height:700px)]:mb-2">
+                <div className="min-w-0">
+                  <p className="eyebrow">
+                    {sessionName(session, t) === t('free.defaultTitle') ? t('free.eyebrow') : sessionName(session, t)}
+                    {run.workout && <span className="tabular-nums" data-testid="player-elapsed">{` / ${formatClock(run.elapsedS)}`}</span>}
+                  </p>
+                  <h1 className="mt-1 font-display text-[clamp(24px,7.2vw,36px)] leading-[1.1] [@media(max-height:500px)]:text-[24px] font-bold hyphens-auto [overflow-wrap:anywhere]"><Umbruch text={uebung ?? sessionName(session, t)} /></h1>
+                </div>
+                <Link to="/plan/start" aria-label={t('look.player.close')} className="inline-flex size-[48px] shrink-0 items-center justify-center rounded-pill border border-line bg-surface text-ink shadow-[var(--elev-1)]">
+                  <X size={20} aria-hidden />
+                </Link>
+              </header>
+            )}
             session={session}
             exercises={exercises}
             planSubs={{}}
@@ -357,11 +357,12 @@ function FreePlayer() {
               if (run.workout) run.setData({ session, warmParts, logger: next.logger, sets: next.sets })
             }}
           />
-        </div>
-      </Panel>
-      <Panel data-testid="free-finish">
-        <PanelHeader title={t('player.finish')} />
-        <div className="space-y-3 px-4 pb-4">
+      </div>
+      {/* Zweitrangig: die Haupttaste dieses Bildschirms gehört dem Satz. */}
+      <section data-testid="free-finish" className="border-t border-line pt-4 lg:max-w-[560px]">
+        <h2 className="section-title">{t('player.finish')}</h2>
+        <p className="mt-1 text-[13px] text-ink-secondary">{sessionName(session, t)} · {sessionSource(session, t)}. {t('free.noSlot')}</p>
+        <div className="mt-3 space-y-3">
           <label className="block text-[13px]">
             <span className="label-tag">{t('player.minutes')}</span>
             <CheckedNumberInput whole report={false} min={1} max={600} value={minutes} placeholder={run.workout ? String(measuredMinutes(run.workout, run.now)) : undefined} onValue={setMinutes} data-testid="free-minutes" aria-invalid={minutesProblem === 'player.minutesInvalid' || undefined} className="mt-1.5 min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />
@@ -377,11 +378,11 @@ function FreePlayer() {
               ))}
             </div>
           </div>
-          <button type="button" data-testid="free-save" disabled={rpe == null || minutesProblem != null} onClick={save} className="k-action min-h-11 px-6 text-[13px] font-semibold disabled:opacity-45">
+          <button type="button" data-testid="free-save" disabled={rpe == null || minutesProblem != null} onClick={save} className="min-h-14 w-full rounded-pill bg-[var(--segment-track)] px-6 text-[15px] font-bold text-ink disabled:opacity-45">
             {t('free.save')}
           </button>
         </div>
-      </Panel>
+      </section>
     </div>
   )
 }
