@@ -1,3 +1,6 @@
+import { testThumbImage } from '@/data/testImages'
+import { Bell } from 'lucide-react'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { SportHero } from '@/components/ui/SportHero'
 import { useEffect, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -30,7 +33,7 @@ export function InsightsScreen() {
   const { run, act } = useInsightRun()
   const { role, data } = useAppData()
   const locale = useLocale()
-  const due = useMemo(() => overdueTests(data.results, reminderSettingsOf(data.profile))[0], [data.results, data.profile])
+  const [due, ...rest] = useMemo(() => overdueTests(data.results, reminderSettingsOf(data.profile)), [data.results, data.profile])
 
   // Einmal je Aufruf: alles, was neu angezeigt wird, gilt als gesehen.
   const marked = useRef(false)
@@ -63,6 +66,15 @@ export function InsightsScreen() {
           go={t('result.planRetest')}
           to={`/verlauf/erinnerungen?test=${due.slug}`}
         />
+      )}
+
+      {rest.length > 0 && (
+        <RowGroup className="mb-4" title={t('reminders.more')} testId="hints-more">
+          {rest.slice(0, 2).map((d) => (
+            <Row key={d.slug} to={`/verlauf/erinnerungen?test=${d.slug}`} lead={<RowThumb image={testThumbImage(d.slug)} />} title={pick(getTest(d.slug)?.name, locale) ?? d.slug} sub={t('hints.dueSince', { count: d.overdueDays })} />
+          ))}
+          <Row to="/verlauf/erinnerungen" lead={<RowThumb><Bell aria-hidden /></RowThumb>} title={t('hints.manage')} />
+        </RowGroup>
       )}
 
       {run.active.length === 0 ? (
