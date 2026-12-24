@@ -123,31 +123,36 @@ test('Gegenprobe: derselbe Tag zugleich, ohne Störung: beide Werte kommen in di
 })
 
 /**
- * Offen, bis die Körperwerte die Tagesregel haben (Startwert 970043): Das Konto geht von 14 % Fett über leer zurück auf 14,
- * während ein drittes Gerät ohne Netz von 14 auf 15 ändert. Verglichen werden nur Werte, darum sieht es dort «nichts
- * geändert» und überschreibt die neu eingetragene 14 ohne Frage. Im Tagebuch hat jeder Eintrag eine Kennung, dort wird gefragt.
+ * Offen (Startwert 970043, docs/sync/AUFTRAG-KOERPERWERTE.md): Das Konto geht von einem Wert über leer zurück auf
+ * denselben, während ein drittes Gerät ihn ohne Netz ändert. Ausserhalb des Tagebuchs werden nur Werte verglichen, darum
+ * sieht es dort «nichts geändert» und überschreibt das neu Eingetragene ohne Frage. Im Tagebuch hat jeder Eintrag eine
+ * Kennung, dort wird gefragt.
  */
-for (const art of ['biometrics', 'diary'] as const)
-  test(`Wert geleert und gleich wieder eingetragen, daneben geändert (${art}): es wird gefragt`, async () => {
-    test.fail(art === 'biometrics')
-    const [alt, neu] = art === 'diary' ? [70, 75] : [14, 15]
+const ARTEN = {
+  diary: { offen: false, alt: 70, neu: 75, setze: (_: Person, w: unknown) => ({ diary: [{ ...tag('d', 0), weightKg: w, sleepHours: 7 }] }), liest: (x: Person) => x.diary[0]?.weightKg },
+  biometrics: { offen: true, alt: 14, neu: 15, setze: (_: Person, w: unknown) => ({ biometrics: [{ id: 'b', measuredOn: DAY, bodyWeightKg: 70, bodyFatPercent: w, restingHr: null, createdAt: NOW }] }), liest: (x: Person) => x.biometrics.find((y) => y.measuredOn === DAY)?.bodyFatPercent },
+  profile: { offen: true, alt: 180, neu: 181, setze: (x: Person, w: unknown) => ({ profile: { ...x.profile, heightCm: w } }), liest: (x: Person) => x.profile.heightCm },
+}
+type Person = NonNullable<ReturnType<Geraet['athlete']>>
+for (const [name, art] of Object.entries(ARTEN))
+  test(`Wert geleert und gleich wieder eingetragen, daneben geändert (${name}): es wird gefragt`, async () => {
+    test.fail(art.offen)
     const server = new KernServer()
     server.consentOf(USER, true)
+    const setze = (g: Geraet, w: unknown) => g.edit('athlete-1', (x) => art.setze(x as Person, w) as never)
+    const liest = (g: Geraet) => art.liest(g.athlete('athlete-1')!)
     const a = await Geraet.neu(server, filledStore())
-    const setze = (g: Geraet, wert: number | null) =>
-      g.edit('athlete-1', () => (art === 'diary' ? { diary: [{ ...tag('d', 0), weightKg: wert, sleepHours: 7 }] } : { biometrics: [{ id: 'b', measuredOn: DAY, bodyWeightKg: 70, bodyFatPercent: wert, restingHr: null, createdAt: NOW }] }) as never)
-    const liest = (g: Geraet) => { const x = g.athlete('athlete-1')!; return art === 'diary' ? x.diary[0]?.weightKg : x.biometrics.find((y) => y.measuredOn === DAY)?.bodyFatPercent }
-    setze(a, alt)
+    setze(a, art.alt)
     await a.sync()
     const [b, c] = [await Geraet.neu(server), await Geraet.neu(server)]
     for (const g of [b, c]) await g.sync()
-    expect([liest(b), liest(c)]).toEqual([alt, alt])
-    setze(c, neu)
+    expect([liest(b), liest(c)]).toEqual([art.alt, art.alt])
+    setze(c, art.neu)
     setze(a, null)
     await a.sync()
     await b.sync()
     expect(liest(b)).toBeNull()
-    setze(b, alt)
+    setze(b, art.alt)
     await b.sync()
     for (const g of [c, b, a, c]) await g.sync()
     expect([a, b, c].some((g) => g.conflicts.length > 0), `im Konto steht ${liest(a)}`).toBe(true)

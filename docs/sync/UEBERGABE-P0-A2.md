@@ -9,7 +9,7 @@ Stand: 23. Dezember 2026. Für die nächste Sitzung, die als einzige am Abgleich
 
 ## Stand 24.12., früh: zweite Zusammenführung (`cloud/p0-a2-integration-2`)
 
-Geht dem nächsten Abschnitt vor. **Keine Abnahme, nicht in `cloud/integration` übertragen.** Enthalten: `cloud/integration` (`cc842b33`), Abgleichkern, Kasse `97fee6d5` (INT-1), Kontolöschung KL-1 `4fb61e28` (INT-2). INT-3 ist damit behoben: `account_deleted` entsteht erst nach der zweiten Teamprüfung.
+Geht dem nächsten Abschnitt vor. **Keine Abnahme, nicht in `cloud/integration` übertragen.** Enthalten: `cloud/integration` (`e4392c29`), Abgleichkern, Kasse `97fee6d5` (INT-1), Kontolöschung KL-1 `4fb61e28` (INT-2). INT-3 ist damit behoben: `account_deleted` entsteht erst nach der zweiten Teamprüfung.
 
 **Nicht enthalten:** `ce5b3a10` (Abosuche über die Konto-Kennung), weil es nicht nachgeprüft ist. Keine Migration wurde eingespielt, auch nicht die neue zu den getrennten Freigaben.
 
@@ -23,9 +23,9 @@ Geht dem nächsten Abschnitt vor. **Keine Abnahme, nicht in `cloud/integration` 
 | Zufallsläufe ab 970000 | 899 von 900, **970043 ist ein echter stiller Verlust**, siehe unten |
 | Alle übrigen Bereiche | läuft |
 
-**Offener stiller Verlust (970043): Körperwerte.** Körperfett 14 % steht im Konto. Gerät A leert ihn, Gerät B trägt 14 neu ein, Gerät C hat ohne Netz 14 auf 15 geändert. C überschreibt die neue 14 ohne Frage: Bei Körperwerten werden nur Werte verglichen, und das Konto sieht für C unverändert aus. Im Tagebuch hat jeder Eintrag eine Kennung, dort wird gefragt. Fester Fall mit Gegenprobe: `bekannte-reste` («gleich wieder eingetragen»), als erwarteter Fehler. Behebung: Tagesregel auch für Körperwerte (Schemaänderung, eigener Schritt). **Bis dahin kein Abschluss von P0-A2.**
+**Offener stiller Verlust (970043): Körperwerte, und ebenso das Profil (Fall mit der Körpergrösse).** Körperfett 14 % steht im Konto. Gerät A leert ihn, Gerät B trägt 14 neu ein, Gerät C hat ohne Netz 14 auf 15 geändert. C überschreibt die neue 14 ohne Frage: Bei Körperwerten werden nur Werte verglichen, und das Konto sieht für C unverändert aus. Im Tagebuch hat jeder Eintrag eine Kennung, dort wird gefragt. Fester Fall mit Gegenprobe: `bekannte-reste` («gleich wieder eingetragen»), als erwarteter Fehler. Behebung: Tagesregel auch für Körperwerte, Auftrag dazu: [AUFTRAG-KOERPERWERTE.md](AUFTRAG-KOERPERWERTE.md). Nicht begonnen; die Verdichtungen dieser Sitzung reichten dafür nicht. **Bis dahin kein Abschluss von P0-A2.**
 
-**Auf `cc842b33` schon rot, nicht von hier:** `profile-context:252` (Abdeckung in Prozent) und `r12-ablauf-messen-auswerten:98` («Datenlage: 0 Tests»). Bitte dort klären.
+Die Zahlen oben stammen vom Stand mit `cc842b33`. Danach kam nur `e4392c29` dazu (Stärken-Analyse, Messungen am Kalendertag), ohne Konflikt und ohne Änderung am Kern. Die beiden dort roten Fälle `profile-context:252` und `r12-ablauf-messen-auswerten:98` sind damit behoben.
 
 **Der frühere Stand `5de3852d` war nicht so sauber, wie der Abschnitt unten sagt.** Seine Restkette hatte 17 rote Fälle (6582 grün), darunter `sync-besitz`, `abnahme-abgleich` und `r11-integritaet`, die in der Liste «401 von 401» fehlten. Ursache waren die Prüffälle, nicht der Kern: Die Testhilfe las die Listen je Tag gepackt aus dem Gerätespeicher und gab sie so an `trackDays`; die App packt sie beim Laden aus. Der Kern blieb unverändert. Angepasst sind auch Erwartungen, die der neue Stand bewusst ändert: Platzhalter `kydon.reserve`, Löschfrage an den eigenen Dienst, Widerruf mit Listen, Rückfrage vor «Konto besteht noch», Einheit von B über dem Bestand von A.
 
