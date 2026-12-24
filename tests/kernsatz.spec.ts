@@ -29,6 +29,8 @@ const CASES: [string, ReturnType<typeof run>, string, boolean][] = [
   ['Bestwert und belegt besser', run({ best: isBest, reliable: { verdict: 'better', reason: null } }), 'bestBetter', true],
   ['Bestwert eingestellt', run({ best: { ...isBest, before: 52 } }), 'bestTie', false],
   ['Ziel erreicht', run({ best: isBest }, { goalReached: true }), 'goal', true],
+  ['Ziel nur knapp, innerhalb der Schwankung', run({}, { goalReached: true, goalClose: true }), 'goalClose', false],
+  ['zwei schwächere Messungen gehen vor dem Ziel', run({ confirmation: 'confirmed', reliable: { verdict: 'worse', reason: null } }, { goalReached: true }), 'confirmedWorse', false],
 ]
 
 for (const [name, got, key, celebrate] of CASES) {

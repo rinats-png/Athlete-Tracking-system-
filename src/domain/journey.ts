@@ -1,3 +1,4 @@
+import { notAborted } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
 import { localDay, resultDay } from '@/domain/diary'
@@ -38,7 +39,7 @@ export function journey(
   now = new Date(),
 ): JourneyNode[] {
   const scored = results
-    .filter((r) => r.score != null)
+    .filter((r) => r.score != null && notAborted(r))
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
   if (scored.length === 0) return []
 

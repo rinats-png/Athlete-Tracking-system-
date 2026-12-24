@@ -77,3 +77,10 @@ test('offenes Ziel; ein erreichtes zählt nicht', () => {
 test('sonst der aktuelle Stand: die jüngste Messung', () => {
   expect(focus()).toMatchObject({ kind: 'state', result: { id: 'b' } })
 })
+
+test('abgebrochen: nie Ausgangswert oder Stand; nur Abbrüche führen zur Wiederholung', () => {
+  const ab = (r: StoredResult) => ({ ...r, protocol: { abortReason: 'Sturz' } }) as unknown as StoredResult
+  expect(focus({ results: [ab(two[1])] })).toMatchObject({ kind: 'repeat', result: { id: 'b' } })
+  expect(focus({ results: [two[0], ab(two[1])] })).toMatchObject({ kind: 'baseline', result: { id: 'a' } })
+  expect(focus({ results: [...two, ab(result('c', 'grip_strength', 1, 9))] })).toMatchObject({ kind: 'state', result: { id: 'b' } })
+})

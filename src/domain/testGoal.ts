@@ -5,7 +5,7 @@ import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
 import { incomparableReason } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
-import { procedureKeys, roundCount, sameProtocol, statedMethod } from '@/domain/protocolMatch'
+import { notAborted, procedureKeys, roundCount, sameProtocol, statedMethod } from '@/domain/protocolMatch'
 import { comparedVariant } from '@/domain/testVariants'
 
 /**
@@ -134,8 +134,7 @@ export function goalVariantUnclear(results: StoredResult[], result: StoredResult
   return differ(statedMethod) || differ(roundCount) || procedureKeys(result.testSlug).some((key) => differ((r) => comparedVariant(r.values, key)))
 }
 
-/** Ein abgebrochener Versuch ist kein Stand: er erfüllt nichts und ersetzt nichts. */
-export const notAborted = (r: StoredResult): boolean => !r.protocol?.abortReason?.trim()
+export { notAborted }
 
 /** Messungen dieses Tests, die nicht wie `result` erfasst sind und deshalb für sein Ziel nicht zählen. */
 export function goalOtherCount(results: StoredResult[], result: StoredResult): number {

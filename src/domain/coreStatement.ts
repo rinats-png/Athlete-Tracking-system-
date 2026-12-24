@@ -1,5 +1,5 @@
 import { onePerDay, earlierComparable, type ChangeJudgement } from '@/domain/change'
-import { incomparableReason } from '@/domain/protocolMatch'
+import { incomparableReason, notAborted } from '@/domain/protocolMatch'
 import { judgedChange, type PerformanceAssessment } from '@/domain/performanceAssessment'
 import type { RatingContext } from '@/domain/referenceSelection'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -12,8 +12,8 @@ import type { StoredResult } from '@/lib/store/localStore'
  * Satzschlüssel `result.core.<key>`. «Besser» und «schlechter» meinen die
  * Richtung des Tests: bei «weniger ist besser» ist ein gesunkener Wert besser.
  *
- * Rangfolge: nicht vergleichbar, erste Messung, Ziel erreicht, bestätigte
- * Veränderung, andere Bedingungen (Gerät, Versuche), Bestwert, belegtes
+ * Rangfolge: nicht vergleichbar, erste Messung, Ziel erstmals erreicht (nicht,
+ * solange zwei Messungen schwächer lagen), bestätigte Veränderung, andere Bedingungen (Gerät, Versuche), Bestwert, belegtes
  * Urteil, zu klein, unbekannt.
  */
 export type CoreKey =
@@ -21,6 +21,8 @@ export type CoreKey =
   /** Erste Messung unter diesen Bedingungen; frühere entstanden anders. */
   | 'firstConditions'
   | 'goal'
+  /** Ziel erreicht, aber der Abstand ist kleiner als die Messschwankung. */
+  | 'goalClose'
   | 'confirmedBetter'
   | 'confirmedWorse'
   /** Bisher bester Wert und belegt besser. */
@@ -52,7 +54,7 @@ export type Standing =
 export function standingOf(results: StoredResult[], result: StoredResult): Standing | null {
   if (incomparableReason(result)) return 'notComparable'
   if (earlierComparable(results, result).length > 0) return null
-  const earlier = results.some((r) => r.testSlug === result.testSlug && r.score != null && r.id !== result.id && r.performedAt < result.performedAt)
+  const earlier = results.some((r) => r.testSlug === result.testSlug && r.score != null && r.id !== result.id && notAborted(r) && r.performedAt < result.performedAt)
   return earlier ? 'firstConditions' : 'first'
 }
 
@@ -63,22 +65,25 @@ export interface CoreInput {
   assessment: Pick<PerformanceAssessment, 'stage' | 'otherProtocol' | 'confirmation' | 'previousConfirmation' | 'best'> & {
     reliable: Pick<PerformanceAssessment['reliable'], 'verdict' | 'reason'>
   }
-  /** Ziel neu erreicht: nicht schon beim Ausgangswert erfüllt, Variante eindeutig. */
+  /** Ziel erstmals erreicht: keine frühere Messung erfüllte es, Variante eindeutig. */
   goalReached: boolean
+  /** Der Abstand zum Ziel liegt innerhalb der Messschwankung. */
+  goalClose?: boolean
   /** Urteil der Messung davor; zählt nur, wenn diese sie bestätigt. */
   previousVerdict: ChangeJudgement | null
   notComparable: boolean
 }
 
-export function coreStatement({ assessment: a, goalReached, previousVerdict, notComparable }: CoreInput): { key: CoreKey; celebrate: boolean } {
+export function coreStatement({ assessment: a, goalReached, previousVerdict, goalClose, notComparable }: CoreInput): { key: CoreKey; celebrate: boolean } {
   const key = keyOf()
   return { key, celebrate: CELEBRATED.has(key) }
 
   function keyOf(): CoreKey {
     if (notComparable) return 'notComparable'
     if (a.stage === 'first') return a.otherProtocol > 0 ? 'firstConditions' : 'first'
-    if (goalReached) return 'goal'
     const { verdict, reason } = a.reliable
+    const weaker = (a.confirmation === 'confirmed' && verdict === 'worse') || (a.previousConfirmation === 'confirmed' && previousVerdict === 'worse' && verdict !== 'better')
+    if (goalReached && !weaker) return goalClose ? 'goalClose' : 'goal'
     if (a.confirmation === 'confirmed' && (verdict === 'better' || verdict === 'worse')) return verdict === 'better' ? 'confirmedBetter' : 'confirmedWorse'
     if (a.previousConfirmation === 'confirmed') {
       // Nie gegen das eigene Urteil dieser Messung.

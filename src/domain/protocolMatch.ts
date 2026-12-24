@@ -133,16 +133,23 @@ export function missingConditions({ testSlug, values }: Pick<StoredResult, 'test
   return keys.filter((key) => required.has(key) && values?.[key] == null)
 }
 
+/** Ein abgebrochener Versuch ist kein Stand: er erfüllt nichts und ersetzt nichts. */
+export const notAborted = (r: Partial<Pick<StoredResult, 'protocol'>>): boolean => !r.protocol?.abortReason?.trim()
+
+/** Aus Messungen, neueste zuerst: die jüngste nicht abgebrochene; gibt es nur Abbrüche, der jüngste (mit Vermerk zu zeigen). */
+export const latestStand = <T extends Partial<Pick<StoredResult, 'protocol'>>>(newestFirst: T[]): T | undefined => newestFirst.find(notAborted) ?? newestFirst[0]
+
 /**
  * Warum ein Ergebnis mit keinem anderen verglichen wird, als Textschlüssel:
- * eine Pflichtvorgabe fehlt, die Eingaben widersprechen sich (Gesamtzeit im
+ * der Versuch wurde abgebrochen, eine Pflichtvorgabe fehlt, die Eingaben widersprechen sich (Gesamtzeit im
  * Koppeltest, Lücke in den Runden, Wingate-Leistungen, Höhenmeter), oder
  * es ist ein Sprungprofil: Kein veröffentlichter Messfehler passt zu zwei oder
  * drei Lasten (docs/forschung/messfehler), und schon 1 cm ändert den Wert stark.
  * Es bleibt mit Vorbehalt sichtbar, aber ohne Veränderung, Bestleistung, Ziel,
  * Rang und Urteil. Jede Stelle fragt hier, keine entscheidet selbst.
  */
-export function incomparableReason(result: Pick<StoredResult, 'testSlug' | 'values'>): 'quality.missingCondition' | 'quality.brickTotal' | 'quality.unverifiable' | 'quality.fvUncertain' | 'quality.exerciseUnknown' | NonNullable<ReturnType<typeof impossibleEntry>>['messageKey'] | null {
+export function incomparableReason(result: Pick<StoredResult, 'testSlug' | 'values'> & Partial<Pick<StoredResult, 'protocol'>>): 'quality.aborted' | 'quality.missingCondition' | 'quality.brickTotal' | 'quality.unverifiable' | 'quality.fvUncertain' | 'quality.exerciseUnknown' | NonNullable<ReturnType<typeof impossibleEntry>>['messageKey'] | null {
+  if (!notAborted(result)) return 'quality.aborted'
   if (missingConditions(result).length > 0) return 'quality.missingCondition'
   if (unverifiable(result)) return 'quality.unverifiable'
   const { durationSeconds, bikeMinutes, runDistanceM } = result.values ?? {}

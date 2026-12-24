@@ -1,3 +1,4 @@
+import { latestStand } from '@/domain/protocolMatch'
 import { useRef } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -56,7 +57,7 @@ export function BatteryScreen() {
 
   const reminders = reminderSettingsOf(data.profile)
   const rows = battery.testSlugs.map((testSlug) => {
-    const latest = data.results.find((r) => r.testSlug === testSlug && r.score != null) ?? null
+    const latest = latestStand(data.results.filter((r) => r.testSlug === testSlug && r.score != null)) ?? null
     const done = latest != null && !retestDue(latest, reminders)
     return { testSlug, latest, done }
   })

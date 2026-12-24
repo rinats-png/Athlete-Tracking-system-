@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react'
+import { goalProgress } from '@/domain/testGoal'
 import { useTranslation } from 'react-i18next'
 import { ChevronRight, Sparkles } from 'lucide-react'
 import { Panel } from '@/components/ui/Panel'
@@ -13,10 +14,10 @@ import { DeviationNote, standingText } from '@/features/shared/BenchmarkRow'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
-import { comparableResults } from '@/domain/change'
+import { comparableResults, earlierComparable } from '@/domain/change'
 import { coreStatement, previousVerdictOf } from '@/domain/coreStatement'
 import { evaluateResult } from '@/domain/evaluation'
-import { incomparableReason } from '@/domain/protocolMatch'
+import { incomparableReason, notAborted } from '@/domain/protocolMatch'
 import { paceFigure } from '@/domain/meaning'
 import { testThumbImage } from '@/data/testImages'
 import { splitTitle } from './splitTitle'
@@ -104,7 +105,10 @@ export function ResultViews({
     const goal = evaluateResult(results, result, { context, goal: profile.testGoals[result.testSlug], maxAge: coachMaxAge }).goal
     return coreStatement({
       assessment: a,
-      goalReached: goal.available && goal.progress.reached && !goal.progress.metAtStart && !goal.variantUnclear,
+      // Gefeiert wird nur das erste Erreichen: nicht, wenn eine frühere Messung das Ziel schon erfüllte.
+      goalReached: goal.available && goal.progress.reached && !goal.progress.metAtStart && !goal.variantUnclear &&
+        !earlierComparable(results, result).some((r) => goalProgress([r], result.testSlug, profile.testGoals[result.testSlug])?.reached),
+      goalClose: goal.available && goal.certainty === 'within_noise',
       previousVerdict: previousVerdictOf(results, result, a, context),
       notComparable: incomparableReason(result) != null,
     })
@@ -154,7 +158,7 @@ export function ResultViews({
         {core && (
           <p key={result.id} className={`mt-4 flex items-start gap-2 text-[17px] leading-snug font-semibold text-balance ${core.celebrate ? 'k-feier' : ''}`} data-testid="result-core" data-key={core.key}>
             {core.celebrate && <Sparkles size={18} aria-hidden className="mt-[2px] shrink-0 text-[var(--k-deep-accent)]" />}
-            <span className="min-w-0">{t(`result.core.${core.key}`, core.key === 'conditions' ? { context: a.reliable.reason ?? undefined } : undefined)}</span>
+            <span className="min-w-0">{t(`result.core.${core.key}`, core.key === 'conditions' ? { context: a.reliable.reason ?? undefined } : core.key === 'notComparable' && !notAborted(result) ? { context: 'aborted' } : undefined)}</span>
           </p>
         )}
         {view === 'own' && past.length >= 2 && (

@@ -1,3 +1,4 @@
+import { notAborted } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
 import { UNIVERSAL_TEST_SLUGS } from '@/domain/diagnosticProfile'
 import type { PerformanceDimension } from '@/types/domain'
@@ -49,7 +50,7 @@ export function introScenes(
   locale: AppLocale,
   formatValue: (result: StoredResult) => string,
 ): IntroScene[] {
-  const measured = results.filter((r) => r.score != null)
+  const measured = results.filter((r) => r.score != null && notAborted(r))
 
   /** Der jüngste Wert je Test, damit keine zwei Callouts dasselbe zeigen. */
   const latestPerTest = new Map<string, StoredResult>()

@@ -1,3 +1,4 @@
+import { latestStand } from '@/domain/protocolMatch'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -23,6 +24,8 @@ export function TestValues({ results, without }: { results: StoredResult[]; with
     const newest = [...results].filter((r) => r.score != null && getTest(r.testSlug) && r.testSlug !== without).sort((a, b) => b.performedAt.localeCompare(a.performedAt))
     return newest
       .filter((r, i) => newest.findIndex((x) => x.testSlug === r.testSlug) === i)
+      .map((r) => latestStand(newest.filter((x) => x.testSlug === r.testSlug))!)
+      .sort((a, b) => b.performedAt.localeCompare(a.performedAt))
       .slice(0, SHOWN)
       .map((r) => {
         const series = comparableResults(results, r.testSlug, undefined, r)

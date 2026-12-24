@@ -1675,7 +1675,8 @@
     "methodHint": "De meetmethode verandert de waarde. Alleen wat op dezelfde manier is gemeten, wordt vergeleken; zonder opgave alleen met metingen zonder opgave.",
     "methodChanged": "Vorige keer anders gemeten ({{method}}). Deze waarde wordt niet met de eerdere vergeleken.",
     "methodUnknown": "Meetmethode niet opgegeven. Er wordt alleen vergeleken met metingen waarbij die ook ontbreekt; een verschil kan ook door de methode komen.",
-    "methodPreset": "Meetmethode niet bevestigd: ‘{{method}}’ was destijds vooraf ingevuld. Het resultaat geldt daarom als zonder opgave; je kunt de methode aanvullen bij het corrigeren van de waarde."
+    "methodPreset": "Meetmethode niet bevestigd: ‘{{method}}’ was destijds vooraf ingevuld. Het resultaat geldt daarom als zonder opgave; je kunt de methode aanvullen bij het corrigeren van de waarde.",
+    "abortedShort": "Afgebroken"
   },
   "push": {
     "title": "Pushmeldingen",
@@ -1848,7 +1849,12 @@
         "go": "Eerste test starten",
         "all": "Alle tests"
       },
-      "lastValue": "Laatst {{value}} op {{date}}"
+      "lastValue": "Laatst {{value}} op {{date}}",
+      "aborted": {
+        "chip": "Meting afgebroken",
+        "title": "Nog geen geldige waarde.",
+        "note": "Herhaal de test. Alleen een volledige meting telt als uitgangswaarde."
+      }
     },
     "development": {
       "title": "Je laatste tests",

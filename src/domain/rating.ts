@@ -1,3 +1,4 @@
+import { notAborted } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
 import type { ReferenceComparison } from '@/data/references'
 import { selectForResult, type RatingContext, type RatingGap, type RatingLevel } from '@/domain/referenceSelection'
@@ -89,7 +90,7 @@ export function latestRating(
   context: RatingContext,
 ): Rating | null {
   const latest = results
-    .filter((r) => r.testSlug === testSlug && r.score != null)
+    .filter((r) => r.testSlug === testSlug && r.score != null && notAborted(r))
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
   return latest ? rateResult(latest, context) : null
 }

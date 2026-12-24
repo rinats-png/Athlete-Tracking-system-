@@ -1675,7 +1675,8 @@
     "methodHint": "The measurement method changes the value. Only measurements taken the same way are compared; without a method, only with others that have none.",
     "methodChanged": "Last measured differently ({{method}}). This value will not be compared with the earlier ones.",
     "methodUnknown": "Measurement method not stated. Only compared with measurements that also lack it; a difference may also come from the method.",
-    "methodPreset": "Measurement method not confirmed: “{{method}}” was filled in by default at the time. The result therefore counts as having no method stated; you can add it when correcting the value."
+    "methodPreset": "Measurement method not confirmed: “{{method}}” was filled in by default at the time. The result therefore counts as having no method stated; you can add it when correcting the value.",
+    "abortedShort": "Aborted"
   },
   "push": {
     "title": "Push notifications",
@@ -1848,7 +1849,12 @@
         "go": "Start the first test",
         "all": "All tests"
       },
-      "lastValue": "Last {{value}} on {{date}}"
+      "lastValue": "Last {{value}} on {{date}}",
+      "aborted": {
+        "chip": "Measurement aborted",
+        "title": "No valid value yet.",
+        "note": "Repeat the test. Only a completed measurement counts as your baseline."
+      }
     },
     "development": {
       "title": "Your latest tests",

@@ -1268,7 +1268,9 @@
       "notComparable": "Cette mesure n’est comparée à aucune autre.",
       "bestBetter": "Ta meilleure valeur jusqu’ici, et mesurablement mieux que ta valeur de comparaison.",
       "conditions_equipment": "Matériel différent ou manquant par rapport à avant, donc pas de jugement.",
-      "conditions_attempts": "Nombre d’essais différent d’avant, donc pas de jugement."
+      "conditions_attempts": "Nombre d’essais différent d’avant, donc pas de jugement.",
+      "notComparable_aborted": "Mesure interrompue : ce n’est pas une valeur de départ et elle n’est comparée à aucune autre. Refais le test.",
+      "goalClose": "Objectif atteint, mais de justesse : l’écart reste dans la variation de mesure."
     }
   },
   "reminders": {
@@ -3252,7 +3254,7 @@
     "cards": {
       "strongest": "Plus grande force",
       "gap": "Ouvert face à l’exigence",
-      "change": "Plus grande évolution",
+      "change": "Dernier changement établi",
       "next": "Prochain test recommandé",
       "none": "Pas encore déterminable.",
       "gapNote": "« {{level}} » dans le profil actuel",

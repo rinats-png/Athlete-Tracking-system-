@@ -1,3 +1,4 @@
+import { latestStand } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
 import { axisById, isPendingAxis } from '@/data/profileAxes'
 import { baselineComparisons } from '@/domain/analytics'
@@ -55,8 +56,9 @@ const defined = (results: StoredResult[]) => results.filter((r) => !isUndefinedM
 const measuredSlugs = (results: StoredResult[]) =>
   [...new Set(results.filter((r) => r.score != null && getTest(r.testSlug)).map((r) => r.testSlug))]
 
+/** Die jüngste Messung, die nicht abgebrochen wurde (`latestStand`). */
 const latestOf = (results: StoredResult[], testSlug: string) =>
-  results.filter((r) => r.testSlug === testSlug && r.score != null).sort((a, b) => a.performedAt.localeCompare(b.performedAt)).at(-1)!
+  latestStand(results.filter((r) => r.testSlug === testSlug && r.score != null).sort((a, b) => b.performedAt.localeCompare(a.performedAt)))!
 
 /**
  * Das Urteil gegen den Ausgangswert steht in `development.net` (`evaluation.ts`);
@@ -149,16 +151,28 @@ export function axisDevelopment(rows: DevelopmentRow[], axisId: string): { state
 }
 
 /**
- * Der Zielstand einer Achse: bei mehreren Zielen das am weitesten entfernte,
+ * Der Zielstand einer Achse: bei mehreren Zielen das am weitesten offene,
  * damit ein erreichtes Ziel ein offenes nicht verdeckt. `percent` null heisst:
- * kein Ziel, keine Messung dazu oder Ausgangswert gleich Ziel.
+ * kein Ziel, keine Messung dazu oder kein berechenbarer Anteil. `open`: ein
+ * Ziel der Achse ist nicht erreicht oder noch ohne Messung.
  */
-export function axisGoal(rows: GoalRow[], axisId: string): { percent: number | null; lead: GoalRow | null; rows: GoalRow[] } {
+export function axisGoal(rows: GoalRow[], axisId: string): { percent: number | null; open: boolean; lead: GoalRow | null; rows: GoalRow[] } {
   const own = rows.filter((r) => r.axisIds.includes(axisId))
-  const lead = own
-    .filter((r) => r.progress?.percent != null)
-    .sort((a, b) => a.progress!.percent! - b.progress!.percent!)[0] ?? null
-  return { percent: lead?.progress?.percent ?? null, lead, rows: own }
+  const open = own.filter((r) => !r.progress?.reached)
+  const pool = open.length > 0 ? open : own
+  // Unter den offenen zählt der kleinste Anteil; ohne berechenbaren Anteil wird keiner erfunden.
+  const lead = [...pool].sort((a, b) => (a.progress?.percent ?? 101) - (b.progress?.percent ?? 101))[0] ?? null
+  return { percent: lead?.progress?.percent ?? null, open: open.length > 0, lead, rows: own }
+}
+
+/**
+ * «Grösste Stärke» nur nach derselben Regel wie die Stärkenliste (`staerken.ts`,
+ * dort entsteht aus einem Vergleich erst bei geprüfter Norm im oberen Viertel
+ * eine Stärke): die Achse braucht einen Test mit dieser Aussage.
+ */
+export function provenStrength<T extends { axisId: string }>(strongest: T | null, staerken: { grundlage: string; testSlug?: string }[], results: StoredResult[], disciplineId: string | null): T | null {
+  if (!strongest) return null
+  return staerken.some((a) => a.grundlage === 'vergleich' && axesOfTest(results, a.testSlug!, disciplineId).includes(strongest.axisId)) ? strongest : null
 }
 
 export interface Regression {
@@ -193,9 +207,7 @@ export function focusWithoutComparison(
   const usable = defined(results)
   const regressions = measuredSlugs(usable)
     .map((testSlug) => {
-      const result = usable
-        .filter((r) => r.testSlug === testSlug && r.score != null)
-        .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
+      const result = latestOf(usable, testSlug)
       return { testSlug, result, report: changeReport(usable, result) }
     })
     .filter((r) => r.report.verdict === 'worse')
@@ -226,8 +238,8 @@ export function countWorse(states: AxisDevelopment[]): GroupCount {
   return { judged: judged.length, hit: judged.filter((s) => s === 'worse' || s === 'mixed').length }
 }
 
-/** Spaltenfuss der Gruppenansicht, Ziele: erreicht ist eine Achse, wenn auch ihr fernstes Ziel erreicht ist. */
-export function countReached(percents: (number | null)[]): GroupCount {
-  const judged = percents.filter((p): p is number => p != null)
-  return { judged: judged.length, hit: judged.filter((p) => p >= 100).length }
+/** Spaltenfuss der Gruppenansicht, Ziele: erreicht ist eine Achse, wenn auch ihr fernstes Ziel erreicht ist. Ein offenes ohne Anteil zählt als nicht erreicht. */
+export function countReached(cells: { percent: number | null; open: boolean }[]): GroupCount {
+  const judged = cells.filter((c) => c.open || c.percent != null)
+  return { judged: judged.length, hit: judged.filter((c) => !c.open && c.percent! >= 100).length }
 }
