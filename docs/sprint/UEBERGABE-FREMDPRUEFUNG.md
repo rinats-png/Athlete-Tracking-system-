@@ -1,4 +1,4 @@
-# Übergabe Fremdprüfung (24.12., 01:40 UTC)
+# Übergabe Fremdprüfung (24.12., 02:15 UTC)
 
 **Ziel:** Fehler finden, nicht bestätigen. Keine Behebung; Push nur auf `cloud/abnahme-abgleich`. Bericht: `FREMDPRUEFUNG-P0.md`.
 
@@ -9,19 +9,19 @@
 | Stufe 1 | `e850eea8`, dann `e0bb0b35` | Nein | «setzt zurück» (`fremdpruefung-tag-zugleich`), S1a (`fremdpruefung-person-frage`), Zeile 3 der Resteliste |
 | Tagesregel, Migration | `34e9f059` | TR1 behoben, kein bekannter Mangel | auf echtem Stapel nur mit einem Konto geprüft (`fremdpruefung-tagesregel-echt`) |
 | Tagesregel, Einbau (Abgleichkern) | `a044ecf4d`, zusammengeführt `5de3852d8` | Ja, kein offener Verlustfall in den Läufen | Prüfhilfe `changeHere` (`sync-besitz:117`, `:139` rot); leicht: ZP, ZL |
-| Zweitschrift | `0a6da064` | Nein, Z1 und Z2 behoben | ZN-a, ZN-b mittel und still, ZN-c, ZN-d leicht (`fremdpruefung-nachloeschung`) |
+| Zweitschrift | `44650b0b` | Ja, ZN-a bis ZN-d behoben | keine |
 | Nachladen | `330f12f5` | Ja, V9 behoben | leicht: V9a (HTML mit 200), V9b (Stil) (`fremdpruefung-startpaket`) |
 | Kasse | `97fee6d5` | K6 behoben | echter Anbieter ungeprüft (`scripts/fremdpruefung/kasse-echt.mjs`) |
 | Löschschutz | `a1a482ff` | Nein | L1c (`fremdpruefung-loeschen-echt`) |
 | P0-B2 | `5de3852d8` | L1c und L1d behoben | Löschfunktion selbst lief nicht mit |
-| Rückfrage ohne Besitzer, Kontowechsel | `4030ccb5`, `3e44215c` | Ja mit Rest, BR-a bis BR-c behoben | TW-a mittel, alt (`fremdpruefung-teamwechsel` TW6); `freigabe-eintrag:139` rot und bekannt |
+| Rückfrage ohne Besitzer, Kontowechsel | `8b12445a` | Nein | TW-c schwer, neu (`fremdpruefung-teambestand` NW2, NW3, NW7) |
 | Kontolöschung KL-1 | `4fb61e28` | Ja mit Rest | KL-g und KL-h (`scripts/fremdpruefung/kl1-echt.mjs` E16, E15), KL-j wackelnder Prüffall |
 | Gesundheit | `a044ecf4d` | H1 und H2 behoben, nur im Nachbau | echter Stapel (`fremdpruefung-gesundheit-*`) |
 | SRV-1, App-Teil | `0b8a24213` | Ja | `alte-app.real.ts` A3 anzupassen |
 | Trainerfreigabe TRF-1 | `53094dfef` | Ja, TRF-a behoben | Rechtstext, `npm run security` |
 | Kennung | `e850eea8` | Ja mit Rest | U1a, U1b (`fremdpruefung-kennung`) |
 
-**Noch offen:** neue Stände für Zweitschrift (ZN-a, ZN-b), KL-1, Stufe 1 und Kennung; jeder wird von der Koordination gemeldet.
+**Noch offen:** neue Stände für Kontowechsel (TW-c), KL-1, Stufe 1 und Kennung; jeder wird von der Koordination gemeldet.
 SRV-1 prüft die Supabase-Sitzung, nicht doppeln.
 
 **KL-1 nachstellen:** `aufbau.sh` auf `ccae8b3d` mit Stand `4fb61e28`; dessen `anbieter.mjs` beenden und `kl1-anbieter.mjs` starten (kennt

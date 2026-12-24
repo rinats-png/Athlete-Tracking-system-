@@ -1551,3 +1551,28 @@ Dazu an `64360b4f` 800 Läufe mit verschärfter Regel (Saaten 63000000, 63100000
 Gesendet wird nur der berührte Haken, der Server ergänzt den Rest aus seinem Stand. Im vollen Schema des lokalen Stapels: Puls aus und danach «Sätze» aus vom alten Bildschirm lässt den Puls aus; Einschalten ohne
 «erledigt» wirkt nicht; «erledigt» aus nimmt alles mit; der Nachweis nennt nur, wozu sich jemand geäussert hat. Auch mit dem Entwurf von Migration B. `fremdpruefung-trf1`, `trainerfreigabe`, Zuweisung, Kalender und Recht
 mit gebauter App 74 von 74, 8 Sprachen ohne Befund. **Nicht geprüft:** Rechtstext durch einen Menschen, `npm run security`.
+
+## Kontowechsel `cloud/p0-kontowechsel` @ `44650b0b` (ZN-a bis ZN-d): Ja. @ `8b12445a` (TW-a): Nein, neuer Fund TW-c
+
+**ZN-a bis ZN-d** sind behoben: `fremdpruefung-nachloeschung` und `geloescht-zweitschriften` grün, die Erwartungen unverändert. Die neuen Grenzen (eine Sicherung kann auch ohne Änderung entstehen) stehen in `docs/offen.md`.
+
+**TW-a** ist behoben, solange der eigene Bestand beim Beitritt zurückbleibt: `health-team`, TW6 und die eigenen Lagen NW4, NW5 grün. `freigabe-eintrag:139`: Die Anpassung ist zulässig; die Freigabe endet weiter, nur der Hinweis
+erscheint erst wieder bei der eigenen Person.
+
+| Nr. | Schwere | Mangel | Nachstellen |
+|---|---|---|---|
+| TW-c | **schwer, still, Art. 9, neu durch `8b12445a`** | Wer seinen Bestand beim Beitritt **mitnimmt** (`kydon.team.carry`), ist im Team selbst «athlete-1». `rowId` hält ihn trotzdem für jemand anderes. Sein Widerruf im Team trifft die alten Zeilen nicht: Die Befunde bleiben auf dem Server, eine laufende Freigabe an die Trainerin läuft weiter, und nach der Rückkehr sind Befunde **und Einwilligung** wieder da. Ein im Team gelöschter Befund kommt ebenso zurück. Mit und ohne eigene erste Person im Team | `fremdpruefung-teambestand` NW2, NW3, NW7: fünf rot; an `44650b0b` alle fünf grün |
+
+Ansatz: Nicht der Bestand entscheidet, ob «athlete-1» jemand anderes ist, sondern ob er mitgenommen wurde.
+
+**Trifft TW-a auch die ausgelieferte Fassung `main` (`fcb5f5c8d`)?** Nachgestellt mit dem echten Code aus `main` und nachgebautem Server:
+
+- Löschen und Widerruf der ersten Person des Teams löschen **keine** eigenen Gesundheitszeilen. Der Grund ist selbst ein Fehler: Geholt wird nur, was jünger ist als der letzte Abgleich, als gelöscht gilt nur, was
+  älter ist. Damit trägt die ausgelieferte Fassung **nie** eine Löschung oder einen Widerruf zum Server.
+- **Ja** beim Einwilligungsstand: Schon ein Gesundheitsabgleich im Team (von Hand, unter «Gesundheit») überschreibt die eigene Einwilligung auf dem Server mit dem Stand der dortigen ersten Person, also leer oder widerrufen.
+- Beim Umstieg auf die neue Fassung bleiben die Befunde in beiden Lagen erhalten (NW6). Nach einem Widerruf im Team steht die eigene Einwilligung danach als widerrufen da.
+
+Mit gebauter App (`8b12445a`): Freigabe, zwei Reiter, Rückfrage, Kontobindung, Zweitschrift, Teams und Startpaket 151 grün, 5 übersprungen. Typ- und Sprachprüfung ohne Befund. **Nicht geprüft:** echter Stapel, `npm run security`.
+
+**Angepasste Stapelfälle** (`cloud/p0-a2-stapelfaelle`): Y6 gelesen und gelaufen. Dass nur noch C antwortet, ist richtig, denn nach der Tagesregel steht die Frage auf jedem Gerät. Bei «server» lässt der Fall offen, welcher der beiden
+anderen Werte gilt; das ist vertretbar, weil alle drei Geräte denselben zeigen müssen.
