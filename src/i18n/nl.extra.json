@@ -1722,7 +1722,9 @@
       "show": "Wedstrijddag",
       "post": "Na de wedstrijd"
     },
-    "age": "KYDON-regel, niet wetenschappelijk getoetst: Peak week is er pas vanaf 18 jaar. Zonder geboortedatum blijft het onderdeel dicht. Bestaande invoer blijft leesbaar en verwijderbaar."
+    "age": "KYDON-regel, niet wetenschappelijk getoetst: Peak week is er pas vanaf 18 jaar. Zonder geboortedatum blijft het onderdeel dicht. Bestaande invoer blijft leesbaar en verwijderbaar.",
+    "heroTitle": "Leg je datum vast",
+    "heroSub": "Volg de dagen tot je wedstrijd."
   },
   "coachPlan": {
     "title": "Je niveau: {{tier}}",
@@ -2224,7 +2226,8 @@
       "decayUp": "Laatste t.o.v. eerste ronde: +{{pct}} % · {{date}}",
       "aria": "Acties per ronde als balken",
       "method": "KYDON-regel, niet wetenschappelijk getoetst: Het rondeverval vergelijkt de laatste ronde met de eerste, vanaf drie rondes. Een oordeel is er vanaf zes metingen op verschillende dagen met dezelfde instellingen en alleen als de twee meest recente naar dezelfde kant afwijken, meer dan je gebruikelijke schommeling."
-    }
+    },
+    "first": "Eerste simulatie"
   },
   "fueling": {
     "chip": {
@@ -8190,7 +8193,9 @@
       "several": "Open: {{axes}}. Jij kiest de focus."
     }
   },
-  "overview": {},
+  "overview": {
+    "again": "Opnieuw meten"
+  },
   "profilBezug": {
     "title": "Prestatieprofiel",
     "choose": "Referentie",

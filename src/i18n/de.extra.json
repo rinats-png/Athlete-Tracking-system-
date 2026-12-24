@@ -1722,7 +1722,9 @@
       "show": "Show Day",
       "post": "Post-Contest"
     },
-    "age": "KYDON-Regel, nicht wissenschaftlich geprüft: Peak Week gibt es erst ab 18 Jahren. Ohne Geburtsdatum bleibt der Bereich zu. Bestehende Einträge bleiben lesbar und löschbar."
+    "age": "KYDON-Regel, nicht wissenschaftlich geprüft: Peak Week gibt es erst ab 18 Jahren. Ohne Geburtsdatum bleibt der Bereich zu. Bestehende Einträge bleiben lesbar und löschbar.",
+    "heroTitle": "Deinen Termin festlegen",
+    "heroSub": "Verfolge die Tage bis zum Wettkampf."
   },
   "coachPlan": {
     "title": "Deine Stufe: {{tier}}",
@@ -2224,7 +2226,8 @@
       "decayUp": "Letzte gegen erste Runde: +{{pct}} % · {{date}}",
       "aria": "Aktionen je Runde als Balken",
       "method": "KYDON-Regel, nicht wissenschaftlich geprüft: Der Rundenabfall vergleicht die letzte Runde mit der ersten, ab drei Runden. Ein Urteil gibt es ab sechs Messungen an verschiedenen Tagen mit gleichen Vorgaben und nur, wenn die beiden jüngsten auf derselben Seite abweichen, um mehr als deine übliche Schwankung."
-    }
+    },
+    "first": "Erste Simulation"
   },
   "fueling": {
     "chip": {
@@ -8190,7 +8193,9 @@
       "several": "Offen sind: {{axes}}. Den Schwerpunkt wählst du."
     }
   },
-  "overview": {},
+  "overview": {
+    "again": "Erneut messen"
+  },
   "profilBezug": {
     "title": "Leistungsprofil",
     "choose": "Bezugsgrösse",

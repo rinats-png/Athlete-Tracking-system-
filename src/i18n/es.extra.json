@@ -1722,7 +1722,9 @@
       "show": "Día del evento",
       "post": "Post-competición"
     },
-    "age": "Regla de KYDON, sin revisión científica: La Peak Week solo está disponible a partir de los 18 años. Sin fecha de nacimiento, la sección permanece cerrada. Las entradas existentes se pueden leer y borrar."
+    "age": "Regla de KYDON, sin revisión científica: La Peak Week solo está disponible a partir de los 18 años. Sin fecha de nacimiento, la sección permanece cerrada. Las entradas existentes se pueden leer y borrar.",
+    "heroTitle": "Fija tu fecha",
+    "heroSub": "Sigue los días hasta la competición."
   },
   "coachPlan": {
     "title": "Tu nivel: {{tier}}",
@@ -2224,7 +2226,8 @@
       "decayUp": "Último frente al primer asalto: +{{pct}} % · {{date}}",
       "aria": "Acciones por asalto en barras",
       "method": "Regla de KYDON, sin revisión científica: La caída por asaltos compara el último asalto con el primero, a partir de tres asaltos. Hay veredicto a partir de seis mediciones en días distintos con las mismas condiciones y solo si las dos más recientes se desvían hacia el mismo lado más que tu variación habitual."
-    }
+    },
+    "first": "Primera simulación"
   },
   "fueling": {
     "chip": {
@@ -8190,7 +8193,9 @@
       "several": "Abiertos: {{axes}}. La prioridad la eliges tú."
     }
   },
-  "overview": {},
+  "overview": {
+    "again": "Volver a medir"
+  },
   "profilBezug": {
     "title": "Perfil de rendimiento",
     "choose": "Referencia",

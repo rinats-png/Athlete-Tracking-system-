@@ -1722,7 +1722,9 @@
       "show": "Tävlingsdag",
       "post": "Efter tävling"
     },
-    "age": "KYDON-regel, inte vetenskapligt granskad: Peak week finns först från 18 år. Utan födelsedatum förblir området stängt. Befintliga poster kan fortfarande läsas och raderas."
+    "age": "KYDON-regel, inte vetenskapligt granskad: Peak week finns först från 18 år. Utan födelsedatum förblir området stängt. Befintliga poster kan fortfarande läsas och raderas.",
+    "heroTitle": "Bestäm ditt datum",
+    "heroSub": "Följ dagarna fram till tävlingen."
   },
   "coachPlan": {
     "title": "Din nivå: {{tier}}",
@@ -2224,7 +2226,8 @@
       "decayUp": "Sista mot första ronden: +{{pct}} % · {{date}}",
       "aria": "Aktioner per rond som staplar",
       "method": "KYDON-regel, inte vetenskapligt granskad: Tappet över ronderna jämför sista ronden med den första, från tre ronder. En bedömning ges från sex mätningar på olika dagar med samma förutsättningar och bara om de två senaste avviker åt samma håll, mer än din vanliga variation."
-    }
+    },
+    "first": "Första simuleringen"
   },
   "fueling": {
     "chip": {
@@ -8190,7 +8193,9 @@
       "several": "Öppna: {{axes}}. Du väljer fokus."
     }
   },
-  "overview": {},
+  "overview": {
+    "again": "Mät igen"
+  },
   "profilBezug": {
     "title": "Prestationsprofil",
     "choose": "Referens",

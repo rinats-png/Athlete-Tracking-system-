@@ -1722,7 +1722,9 @@
       "show": "Show day",
       "post": "Post-contest"
     },
-    "age": "KYDON rule, not scientifically reviewed: Peak week is only available from age 18. Without a date of birth the area stays closed. Existing entries can still be read and deleted."
+    "age": "KYDON rule, not scientifically reviewed: Peak week is only available from age 18. Without a date of birth the area stays closed. Existing entries can still be read and deleted.",
+    "heroTitle": "Set your date",
+    "heroSub": "Track the days until your competition."
   },
   "coachPlan": {
     "title": "Your tier: {{tier}}",
@@ -2224,7 +2226,8 @@
       "decayUp": "Last against first round: +{{pct}} % · {{date}}",
       "aria": "Actions per round as bars",
       "method": "KYDON rule, not scientifically reviewed: Round decay compares the last round with the first, from three rounds on. A verdict is given from six measurements on different days with the same settings, and only if the two latest deviate in the same direction by more than your usual variation."
-    }
+    },
+    "first": "First simulation"
   },
   "fueling": {
     "chip": {
@@ -8190,7 +8193,9 @@
       "several": "Open: {{axes}}. You choose the focus."
     }
   },
-  "overview": {},
+  "overview": {
+    "again": "Measure again"
+  },
   "profilBezug": {
     "title": "Performance profile",
     "choose": "Reference",

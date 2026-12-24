@@ -1722,7 +1722,9 @@
       "show": "Jour J",
       "post": "Après compétition"
     },
-    "age": "Règle KYDON, non vérifiée scientifiquement : La peak week n’est disponible qu’à partir de 18 ans. Sans date de naissance, la section reste fermée. Les entrées existantes restent lisibles et supprimables."
+    "age": "Règle KYDON, non vérifiée scientifiquement : La peak week n’est disponible qu’à partir de 18 ans. Sans date de naissance, la section reste fermée. Les entrées existantes restent lisibles et supprimables.",
+    "heroTitle": "Fixer votre date",
+    "heroSub": "Suivez les jours jusqu’à la compétition."
   },
   "coachPlan": {
     "title": "Ton palier : {{tier}}",
@@ -2224,7 +2226,8 @@
       "decayUp": "Dernière reprise par rapport à la première : +{{pct}} % · {{date}}",
       "aria": "Actions par reprise en barres",
       "method": "Règle KYDON, non vérifiée scientifiquement : la baisse sur les reprises compare la dernière reprise à la première, à partir de trois reprises. Un verdict est donné à partir de six mesures prises à des jours différents, réalisées dans les mêmes conditions et seulement si les deux plus récentes s’écartent du même côté de plus que ta variation habituelle."
-    }
+    },
+    "first": "Première simulation"
   },
   "fueling": {
     "chip": {
@@ -8190,7 +8193,9 @@
       "several": "Ouverts : {{axes}}. C’est toi qui choisis la priorité."
     }
   },
-  "overview": {},
+  "overview": {
+    "again": "Mesurer à nouveau"
+  },
   "profilBezug": {
     "title": "Profil de performance",
     "choose": "Référence",

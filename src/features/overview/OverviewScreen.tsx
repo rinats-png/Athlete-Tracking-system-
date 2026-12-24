@@ -1,3 +1,4 @@
+import { SportHero } from '@/components/ui/SportHero'
 import { levelText } from '@/features/shared/levelText'
 import { lazy, Suspense, useMemo } from 'react'
 import { Link } from 'react-router-dom'
@@ -135,7 +136,7 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
 
   /** Eigene Werte mit der vergleichbaren Messung davor. Ohne belegte Achse stehen sie an erster Stelle. */
   const recent = (
-    <Panel data-testid="overview-recent" className={ratedAxes.length > 0 ? undefined : 'rise mb-4'}>
+    <Panel data-testid="overview-recent" className="rise mb-4">
       <PanelHeader
         title={t('overview.recent')}
         action={
@@ -152,8 +153,9 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
           const previous = changeReport(data.results, result).previous
           return (
             <li key={result.id}>
-              <Link to={`/ergebnis/${result.id}`} className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-accent-quiet">
-                <span className="min-w-0">
+              <Link to={`/ergebnis/${result.id}`} className="flex items-center gap-3 px-4 py-2.5 hover:bg-accent-quiet">
+                <RowThumb image={testThumbImage(result.testSlug)} />
+                <span className="min-w-0 flex-1">
                   <span className="block text-[14px] leading-snug font-medium [overflow-wrap:anywhere]">{pick(test.name, locale)}</span>
                   <span className="block text-[12px] text-ink-muted">
                   {formatDate(result.performedAt, locale)}
@@ -185,18 +187,21 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
             />
           )
         }
-        action={
-          nextTest && (
-            <Button asChild variant="primary">
-              <Link to={`/tests/${nextTest.slug}`}>
-                <Play size={14} strokeWidth={2.5} aria-hidden />
-                {t('overview.testNow')}
-              </Link>
-            </Button>
-          )
-        }
       />
       {lead && <div className="mb-7">{lead}</div>}
+
+      {nextTest && (
+        <SportHero
+          className="mb-4"
+          testId="overview-hero"
+          disciplineId={discipline?.id ?? null}
+          categoryId={discipline?.categoryId ?? null}
+          chip={pick(nextTest.name, locale)}
+          title={t('overview.again')}
+          go={t('overview.testNow')}
+          to={`/tests/${nextTest.slug}`}
+        />
+      )}
 
       {overdue.length > 0 && (
         <Link to="/verlauf/erinnerungen" className="mb-4 flex min-h-12 items-center justify-between gap-3 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-4 py-2 text-[13px]">
@@ -205,7 +210,7 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
         </Link>
       )}
 
-      {ratedAxes.length === 0 && recent}
+      {recent}
 
       {/*
        * Leistungsprofil: nur belegte Achsen bekommen eine Länge, unbelegte sind
@@ -292,8 +297,6 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
           <DiaryTodayCard />
           <BetweenTestsPanel observations={observations} />
         </div>
-
-        {ratedAxes.length > 0 && recent}
       </div>
     </>
   )
