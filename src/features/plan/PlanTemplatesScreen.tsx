@@ -27,6 +27,8 @@ import { FitTag, useMySport } from '@/features/library/bits'
 import { localDay } from '@/domain/diary'
 import { weekPlanMethods } from '@/domain/builtInMethods'
 import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
+import { PhotoCard } from '@/components/ui/PhotoCard'
+import { testThumbImage } from '@/data/testImages'
 
 /**
  * Planbibliothek, Plan-Detail und «Plan anpassen» (Trainingsbereich Etappe 2).
@@ -38,6 +40,8 @@ import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
  */
 const GOALS = ['all', 'base', 'strength', 'power', 'event'] as const
 const today = () => localDay()
+/** Motiv je Sportfamilie (vorhandene Testbilder); nur Schmuck. */
+const TEMPLATE_IMAGE: Record<PlanTemplate['family'], string> = { grappling: 'grappling_circuit_5min', striking: 'punch_test_60s', hybrid: 'murph', hyrox: 'row_1000m', strength: 'back_squat_1rm', endurance: 'run_5k' } as Record<PlanTemplate['family'], string>
 
 function Off() {
   const { t } = useTranslation()
@@ -132,6 +136,10 @@ export function PlanTemplateDetailScreen() {
   return (
     <div data-testid="plan-template">
       <ScreenHeader eyebrow={t('tpl.libraryTitle')} title={t(`tpl.t.${tpl.id}.name`)} intro={t(`tpl.t.${tpl.id}.sum`)} />
+      <PhotoCard image={testThumbImage(TEMPLATE_IMAGE[tpl.family])} className="mb-3 min-h-[140px] justify-end p-4">
+        <span className="text-[20px] leading-tight font-bold">{t(`tpl.family.${tpl.family}`)}</span>
+        <span className="text-[13px] opacity-85">{t('tpl.weeksTotal', { n: tpl.weeks })}</span>
+      </PhotoCard>
       <div className="mb-4 flex flex-wrap gap-2">
         <ReviewMark state="unreviewed" />
         <Chip>{t('tpl.weeksTotal', { n: tpl.weeks })}</Chip>
@@ -144,7 +152,7 @@ export function PlanTemplateDetailScreen() {
         <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('tpl.structureNote')}</p>
       </Panel>
       <BuiltInMethodNotes ids={weekPlanMethods(tpl.slots.map((s) => s.intent), tpl)} testId="tpl-method" className="mb-4" />
-      <Link to={`/plan/vorlagen/${tpl.id}/anpassen`} data-testid="tpl-fit-link" className="k-action inline-flex min-h-11 items-center px-5 text-[13px] font-semibold">
+      <Link to={`/plan/vorlagen/${tpl.id}/anpassen`} data-testid="tpl-fit-link" className="k-action flex min-h-[52px] w-full items-center justify-center px-5 text-center text-[15px] font-semibold">
         {t('tpl.fit.cta')}
       </Link>
     </div>
