@@ -578,6 +578,19 @@ await abschnitt('10', 'Nach der fünften Prüfung: Rückfrage beantworten, Lösc
   pruefe('keine Seitenfehler', [...eins.fehler, ...zwei.fehler, ...nie.fehler], [])
 })
 
+await abschnitt('11', 'Der letzte Eintrag eines namenlosen Athleten gelöscht', async () => {
+  for (const alt of ALT ? [false, true] : [false]) {
+    const a = await konto('A')
+    const eins = await geraet({ alt })
+    await anmelden(eins, a)
+    await aendern(eins, (p) => { p.profile.onboardingCompletedAt = jetzt(); p.profile.firstName = 'Person A'; p.biometrics = [{ id: 'b1', measuredOn: '2026-12-01', bodyWeightKg: 80, createdAt: jetzt() }] })
+    await abgleichen(eins)
+    await aendern(eins, (p) => { p.biometrics = [] })
+    await abgleichen(eins)
+    befund(`${alt ? 'ausgeliefert' : 'neu'}: gelöscht bleibt hier gelöscht`, [zeilen('athlete_documents', a), (await bestand(eins)).athletes[0].biometrics.length], [1, 0])
+  }
+})
+
 await browser.close()
 statisch.close()
 vermittler.close()

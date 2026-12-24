@@ -1,5 +1,26 @@
 # Fremdprüfung der Sofortkorrektur
 
+## Sechste Prüfung: `1c11c7fd` (Z1 bis Z4 und das neu Hinzugekommene)
+
+**Urteil: technisch kein Hindernis mehr für die Auslieferung.** Z1 bis Z4 sind behoben. Offen bleibt die Entscheidung zu N2.
+
+- **Gemeinsames Gerät:** Löscht A und meldet sich ab, holt B nichts von A, und Bs Einträge gehen in Bs Konto. Was A nach dem Löschen neu einträgt, bekommt B nicht.
+- **«Athleten vom Server holen»:** ersetzt nie einen Athleten mit Namen oder Messwerten und holt bei fremdem Bestand nichts. Vorher mischt sich nichts.
+- **Nachholen:** nur aus dem eigenen Konto. Ein Widerruf auf dem anderen Gerät sperrt es, es geschieht einmal, und kein Eintrag wird dabei neu hinausgeschrieben.
+
+**Rest, kein Hindernis.**
+
+| Nr. | Schwere | Befund | Gegenüber `main` |
+|---|---|---|---|
+| Y1 | mittel | Löscht jemand ohne Athletennamen (allein trägt man nur den Vornamen im Profil ein) den **letzten** Eintrag, kommt er mit «Jetzt abgleichen» zurück: Der geleerte Athlet gilt als leerer Platzhalter. Auch am echten Stapel. Abhilfe: Ist der Athlet «gesehen» und stimmt `createdAt` mit dem Serverdokument überein, ist es derselbe und kein Platzhalter. Sollte bald folgen. | neu |
+| Y2 | niedrig | Verschwindet As Sitzung ohne Abmelden, bleibt der Stand gegen A nach dem Löschen stehen. Meldet sich B an, löscht und trägt neu ein, ersetzt der erste Abgleich Bs Einträge durch einen leeren Bestand. Ohne Anmeldung Eingetragenes gälte als As. Abhilfe: Beim Vermerken nach dem Löschen den alten Stand mit verwerfen, wenn er zu einem anderen Konto gehört. | aus dem Code gleich |
+| R1, W3 | bekannt | Einzeln gelöschte Gesundheitseinträge kommen nach dem Leeren zurück; der Text beim Löschen sagt es jetzt. Neu einwilligen am Gerät mit vorgehender Uhr. | wie zuvor |
+
+**Lauf.** Prüffälle: 152 in neun Dateien erfüllt, darin 8 `test.fail` (`tests/sechstpruefung-sofortkorrektur.spec.ts` neu, dort Y1 und Y2). Echter
+lokaler Stapel, selbst gebaut: Abschnitte 1, 5, 6, 8, 9, 10 mit 23 von 23, W1, W2, Z1, Z2 behoben; neuer Abschnitt 11 zeigt Y1, die ausgelieferte App
+besteht ihn. `npm run lint` ohne Befund. Z3, Z4 und Y2 nur nachgestellt. Abschnitte 2, 3, 4, 7 und die ganze Telefonreihe nicht wiederholt.
+
+
 ## Fünfte Prüfung: `a2808b60` (W1, W2, Hinweis «fremd»)
 
 **Urteil: noch nicht ausliefern.** W1 und W2 sind behoben, auch am echten lokalen Stapel. Das neue Zurücksetzen bei «Alle Daten
