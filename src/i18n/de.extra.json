@@ -1523,7 +1523,11 @@
       "dropYes": "Vom Server löschen",
       "failed": "Das hat nicht geklappt. Versuch es noch einmal.",
       "kept_one": "Noch nicht alles abgeglichen: Zu einer Sicherung fehlt deine Entscheidung (Profil, Abgleich)",
-      "kept_other": "Noch nicht alles abgeglichen: Zu {{count}} Sicherungen fehlt deine Entscheidung (Profil, Abgleich)"
+      "kept_other": "Noch nicht alles abgeglichen: Zu {{count}} Sicherungen fehlt deine Entscheidung (Profil, Abgleich)",
+      "withdrawn": "Zweitschrift widerrufen am {{date}}. Der Server nimmt seither von keinem Gerät etwas an. Deine Daten auf diesem Gerät bleiben.",
+      "withdrawnEmpty": "Vom Server bestätigt: Dort liegt nichts mehr davon.",
+      "withdrawnLeft": "Am Server liegen noch Einträge oder Freigaben: {{count}}",
+      "allow": "Wieder einwilligen und Zweitschrift erlauben"
     },
     "poses": {
       "frontRelaxed": "Vorne, entspannt",
@@ -4920,7 +4924,9 @@
     "grant": "Ausdrücklich einwilligen",
     "grantCoach": "Bestätigen und abgleichen",
     "withdrawButton": "Einwilligung widerrufen",
-    "cancel": "Abbrechen"
+    "cancel": "Abbrechen",
+    "proofEmpty": "Vom Server bestätigt: In deinem Bestand steht davon nichts mehr.",
+    "proofLeft": "Noch am Server: {{count}}. Der nächste Abgleich entfernt es."
   },
   "workout": {
     "running": "Läuft · {{time}}",
@@ -8204,5 +8210,36 @@
   "push": {
     "offer": "Push ist auf diesem Gerät aus, seit du dich hier abgemeldet hast. Einschalten kannst du es auch später unter «Erinnerungen».",
     "offerLater": "Nicht jetzt"
+  },
+  "personMove": {
+    "title": "Person im falschen Konto",
+    "intro": "Eine Person zieht nur um, wenn beide Konten zustimmen. Zusammengeführt wird nie, und das neue Konto kann sie auf demselben Weg zurückgeben.",
+    "offerTitle": "Aus diesem Konto abgeben",
+    "pick": "Person wählen",
+    "health": "Gesundheitsangaben ziehen nicht mit. Nach dem Umzug verschwindet die Person von den Geräten dieses Kontos: Exportiere vorher, was du behalten willst.",
+    "dropHealth": "Die Gesundheitsangaben dieser Person am Server dabei löschen. Ohne diesen Haken hält der Umzug an, solange dort welche liegen.",
+    "offer": "Code erstellen",
+    "codeHint": "Gib den Code nur dem richtigen Konto. Er gilt einmal, bis {{date}}. Bis zur Annahme ändert sich nichts.",
+    "cancel": "Angebot zurückziehen",
+    "acceptTitle": "In dieses Konto übernehmen",
+    "code": "Code aus dem anderen Konto",
+    "look": "Ansehen",
+    "found": "«{{name}}», Trainingseinträge: {{count}}. Übernimm die Person nur, wenn sie in dieses Konto gehört.",
+    "accept": "In dieses Konto übernehmen",
+    "done": "«{{name}}» gehört jetzt zu diesem Konto.",
+    "problem": {
+      "sync": "Erst muss der Abgleich ohne offene Punkte durchlaufen. Es ist nichts geändert.",
+      "gone": "Diese Person steht nicht mehr dort. Es ist nichts geändert.",
+      "code": "Der Code ist falsch, abgelaufen oder verbraucht.",
+      "same": "Das ist dein eigenes Angebot. Der Code gehört ins andere Konto.",
+      "team": "Du arbeitest im Bestand eines Teams. Übernehmen kann eine Person nur, wer im eigenen Bestand arbeitet.",
+      "person": "Dieselbe Person steht hier schon. Es wird nichts zusammengeführt: Entscheide zuerst, welcher Eintrag gilt.",
+      "health": "Im anderen Konto liegen noch Gesundheitsangaben zu dieser Person. Dort muss jemand entscheiden, ob sie gelöscht werden.",
+      "held": "Im anderen Konto ist zu dieser Person noch etwas unentschieden. Das muss dort zuerst geklärt werden.",
+      "consent": "Zu dieser Person gehören gesundheitsnahe Angaben, und für dieses Konto hast du die Einwilligung widerrufen. Es ist nichts geändert.",
+      "place": "Hier war kein freier Platz. Versuch es noch einmal.",
+      "unavailable": "Der Server bietet diesen Weg noch nicht an. Es ist nichts geändert.",
+      "failed": "Keine klare Antwort vom Server. Gleiche ab und sieh nach, bevor du es noch einmal versuchst."
+    }
   }
 }

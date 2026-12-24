@@ -20,8 +20,8 @@ export interface HealthSeen {
   upTo: string
   /** Fingerabdruck der Zeilen, die dieses Gerät nicht oder nicht so kennt; `''` = keine. */
   unknown: string
-  /** Alle lebenden Zeilen dieser Antwort. `delete_person` löscht nur, wenn beim Löschen genau diese dastehen. */
-  rows: { id: string; at: string }[]
+  /** Alle lebenden Zeilen dieser Antwort; `keep`: die mit den Einwilligungen, alle anderen leert der Server sofort. `delete_person` löscht nur, wenn beim Löschen genau diese dastehen. */
+  rows: { id: string; at: string; keep?: true }[]
 }
 export const NOTHING: HealthSeen = { upTo: '', unknown: '', rows: [] }
 
@@ -45,7 +45,7 @@ export async function healthSeen(supabase: SupabaseClient, uid: string, athleteI
     n += data.length
     last = data[data.length - 1].entry_id
     for (const row of data) {
-      rows.push({ id: row.entry_id, at: row.updated_at })
+      rows.push({ id: row.entry_id, at: row.updated_at, ...(row.entry_id === metaId ? { keep: true } : {}) })
       if (row.updated_at > upTo) upTo = row.updated_at
       // Die Zeile mit den Einwilligungen schreibt jeder Abgleich nach: sie ist keine Angabe, die jemand vermissen wird.
       if (row.entry_id !== metaId && row.updated_at !== known?.meta?.at && known?.rows[row.entry_id]?.at !== row.updated_at) unknown.push(`${row.entry_id}@${row.updated_at}`)

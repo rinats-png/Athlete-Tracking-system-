@@ -44,15 +44,17 @@ import { localDay } from '@/domain/diary'
 import type { ImportOutcome } from '@/lib/store/localStore'
 import { LoadablePart } from '@/features/shared/LoadablePart'
 import { RestoreUndo } from './RestoreUndo'
+import { hasStoredSession } from '@/lib/supabase/session'
 import type { QuarantineEntry } from '@/lib/store/schema'
 
 const RepairedNotice = lazy(() => import('@/features/dashboard/RepairedNotice').then((m) => ({ default: m.RepairedNotice })))
+const PersonMovePanel = lazy(() => import('./PersonMovePanel').then((m) => ({ default: m.PersonMovePanel })))
 const RestoreSheet = lazy(() => import('./RestoreSheet').then((m) => ({ default: m.RestoreSheet })))
 
 export function ProfileScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, saveProfile, saveBiometric, resetAll, exportJson, backupDue, markExported, recoveredAt, athletes, activeAthleteId } =
+  const { mode, data, saveProfile, saveBiometric, resetAll, exportJson, backupDue, markExported, recoveredAt, athletes, activeAthleteId } =
     useAppData()
   // Beim Trainer steht der Name auch dann im Kopf, wenn nur die Athletenliste ihn kennt.
   const athleteName = athletes.find((a) => a.id === activeAthleteId)?.name.trim()
@@ -565,6 +567,7 @@ export function ProfileScreen() {
           <AccountPanel />
 
           <SyncPanel />
+          {mode !== 'demo' && hasStoredSession() && <LoadablePart><PersonMovePanel /></LoadablePart>}
 
           <CoachSettings locale={locale} />
 

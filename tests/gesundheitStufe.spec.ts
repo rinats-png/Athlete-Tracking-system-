@@ -229,8 +229,9 @@ test('im Team ohne Personenkennung: Der Bildschirm fragt, schlägt nichts vor, u
   await frage.getByRole('button', { name: 'Antwort speichern' }).click()
   await expect(frage).toHaveCount(0, { timeout: 20_000 })
   await expect(key.getByTestId('health-self-unknown')).toHaveCount(0)
+  // Entscheidung 2 vom 24.12.: Die Antwort gilt am Gerät und lässt sich berichtigen. Sie schreibt niemandem eine Kennung fest.
+  expect(await page.evaluate(() => (JSON.parse(localStorage.getItem('kydon.sync.v1')!) as { self: string }).self)).toBe('n1')
+  await expect(key.getByRole('button', { name: 'Das stimmt nicht' })).toBeVisible()
   const kennung = (owner: string, id: string) => server.documents.find((d) => d.owner_id === owner && d.athlete_id === id)!.person_uid
-  expect(kennung(TRAINER, 'n1')).toBeTruthy()
-  expect(kennung(TRAINER, 'n1')).toBe(kennung(USER, eigene.athlete_id as string))
-  expect(kennung(TRAINER, 'n2')).toBeNull()
+  expect([kennung(TRAINER, 'n1'), kennung(TRAINER, 'n2'), kennung(USER, eigene.athlete_id as string)]).toEqual([null, null, null])
 })

@@ -174,6 +174,9 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   tragen keine: Dann ruht der Gesundheitsabgleich im Team, und `SelfQuestion` fragt. Die Antwort steht nur auf dem Gerät,
   schreibt keine Kennung und lässt sich bestreiten (`disputeSelf`); bis zur neuen Antwort ruht er wieder. Im eigenen Konto gilt eine
   lebende Zeile mit derselben Bestandskennung weiter als dieselbe Person. Fehlt die Spalte, gleicht die App ohne sie ab.
+- **Widerruf der Zweitschrift** (`supabase/healthWithdrawal.ts`): Der Server führt ihn (`my_health_state`). Gilt einer, liest und schreibt der
+  Gesundheitsabgleich nichts, und am Gerät bleibt alles: Fehlende Zeilen heissen dann nicht «gelöscht». Wieder erlaubt wird nur ausdrücklich.
+- **Umzug zwischen Konten** (`supabase/personMove.ts`): anbieten, ansehen, annehmen. Der Server bewegt oder lässt alles; die App führt nie zusammen.
 - **Aufgehobenes** (`domain/heldEntries.ts`, `athlete_series_held`): Was eine ältere App an einer neueren Zeile ändern
   wollte oder was der Server keiner Person sicher zuordnen kann, liest jeder Lauf und fragt je Eintrag. Der Vermerk
   geht erst, wenn die Antwort im Konto steht. `athlete_series_settled` ist für Nutzer gesperrt; der Server führt sie selbst.

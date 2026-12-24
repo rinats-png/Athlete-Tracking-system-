@@ -80,6 +80,16 @@ test('Abo nicht beendet: die Meldung nennt das Abo, alles bleibt', async ({ brow
   expect(await athletes(page)).toBe(1)
 })
 
+test('Daten gelöscht, Abo danach nicht beendet (`cancel_failed`): die Meldung nennt beides', async ({ browser }) => {
+  const { page, context } = await setUp(browser)
+  await answer(context, 502, 'auth_delete_failed', undefined, { billing: 'cancel_failed', data_deleted: true })
+  await profile(page)
+  await remove(page)
+  await expect(alert(page)).toContainText('Nur zum Teil gelöscht')
+  await expect(alert(page)).toContainText('Abo')
+  expect(await athletes(page)).toBe(1)
+})
+
 test('gelöscht, aber das Fenster ging vor dem Räumen zu: der nächste Start räumt', async ({ browser }) => {
   const { page } = await setUp(browser)
   await page.evaluate((user) => localStorage.setItem('kydon.account.deleting.v1', JSON.stringify({ user, at: Date.now(), done: true })), USER)

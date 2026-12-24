@@ -1523,7 +1523,11 @@
       "dropYes": "Slet fra serveren",
       "failed": "Det lykkedes ikke. Prøv igen.",
       "kept_one": "Ikke alt er synkroniseret endnu: én kopi venter på din beslutning (Profil, Synkronisering)",
-      "kept_other": "Ikke alt er synkroniseret endnu: {{count}} kopier venter på din beslutning (Profil, Synkronisering)"
+      "kept_other": "Ikke alt er synkroniseret endnu: {{count}} kopier venter på din beslutning (Profil, Synkronisering)",
+      "withdrawn": "Serverkopien trukket tilbage {{date}}. Siden da tager serveren ikke imod noget fra nogen enhed. Dine data på denne enhed bliver.",
+      "withdrawnEmpty": "Bekræftet af serveren: der ligger intet tilbage.",
+      "withdrawnLeft": "Poster eller delinger tilbage på serveren: {{count}}",
+      "allow": "Giv samtykke igen og tillad serverkopien"
     },
     "poses": {
       "frontRelaxed": "Forfra, afslappet",
@@ -4920,7 +4924,9 @@
     "grant": "Giv udtrykkeligt samtykke",
     "grantCoach": "Bekræft og synkronisér",
     "withdrawButton": "Træk samtykke tilbage",
-    "cancel": "Annuller"
+    "cancel": "Annuller",
+    "proofEmpty": "Bekræftet af serveren: intet af det er tilbage i dine data.",
+    "proofLeft": "Stadig på serveren: {{count}}. Næste synkronisering fjerner det."
   },
   "workout": {
     "running": "I gang · {{time}}",
@@ -8204,5 +8210,36 @@
   "push": {
     "offer": "Push er slået fra på denne enhed, siden du loggede ud her. Du kan også slå det til senere under „Påmindelser“.",
     "offerLater": "Ikke nu"
+  },
+  "personMove": {
+    "title": "Person på den forkerte konto",
+    "intro": "En person flyttes kun, hvis begge konti er enige. Der flettes aldrig, og den nye konto kan give personen tilbage på samme måde.",
+    "offerTitle": "Afgiv fra denne konto",
+    "pick": "Vælg person",
+    "health": "Helbredsoplysninger flytter ikke med. Efter flytningen forsvinder personen fra denne kontos enheder: eksportér først det, du vil beholde.",
+    "dropHealth": "Slet samtidig personens helbredsoplysninger på serveren. Uden dette flueben stopper flytningen, så længe der ligger nogen.",
+    "offer": "Opret kode",
+    "codeHint": "Giv kun koden til den rigtige konto. Den virker én gang, indtil {{date}}. Intet ændres, før den accepteres.",
+    "cancel": "Træk tilbuddet tilbage",
+    "acceptTitle": "Overtag til denne konto",
+    "code": "Kode fra den anden konto",
+    "look": "Se",
+    "found": "»{{name}}«, træningsposter: {{count}}. Overtag kun personen, hvis vedkommende hører til denne konto.",
+    "accept": "Overtag til denne konto",
+    "done": "»{{name}}« hører nu til denne konto.",
+    "problem": {
+      "sync": "Synkroniseringen skal først gennemføres uden åbne punkter. Intet er ændret.",
+      "gone": "Personen er der ikke længere. Intet er ændret.",
+      "code": "Koden er forkert, udløbet eller allerede brugt.",
+      "same": "Det er dit eget tilbud. Koden hører til i den anden konto.",
+      "team": "Du arbejder i et teams data. Kun den, der arbejder i egne data, kan overtage en person.",
+      "person": "Samme person findes allerede her. Intet flettes: afgør først, hvilken post der gælder.",
+      "health": "Den anden konto har stadig helbredsoplysninger om personen. Nogen dér skal afgøre, om de skal slettes.",
+      "held": "I den anden konto er noget om personen stadig uafgjort. Det skal først afklares dér.",
+      "consent": "Personen har helbredsrelaterede oplysninger, og du har trukket samtykket tilbage for denne konto. Intet er ændret.",
+      "place": "Der var ingen ledig plads her. Prøv igen.",
+      "unavailable": "Serveren tilbyder ikke dette endnu. Intet er ændret.",
+      "failed": "Intet klart svar fra serveren. Synkronisér og kontrollér, før du prøver igen."
+    }
   }
 }

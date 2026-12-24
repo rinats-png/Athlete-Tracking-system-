@@ -1548,7 +1548,7 @@ class Run {
     const { base } = this
     this.check()
     const by = deletedBy(this.device, this.readTo, health.upTo)
-    // Im Team löscht eine Person nur der Inhaber, in der Teamverwaltung. Der Server muss das auch selbst durchsetzen.
+    // Im Team löscht eine Person nur der Inhaber, in der Teamverwaltung. Der Server setzt das auch selbst durch (`owner_only`).
     let done = this.uid !== this.me ? 'owner' as const : direct || !Number.isFinite(this.readTo) ? null : await this.deletePerson(id, expected, health, by, held)
     if (done === 'owner') {
       // Kein Fehler und nichts, was dieses Gerät noch tun könnte: Die Löschung bleibt vorgemerkt, alles andere geht weiter.
@@ -1595,7 +1595,7 @@ class Run {
     if (error) throw new Interrupted()
     // Alles andere («conflict», «gone», «same») klärt der nächste Durchgang: Er liest neu und fragt, wo es nötig ist.
     const { status, why } = (data ?? {}) as { status?: unknown; why?: unknown }
-    if (status === 'conflict' && why === 'health' && this.uid !== this.me) return 'owner'
+    if (status === 'owner_only' || (status === 'conflict' && why === 'health' && this.uid !== this.me)) return 'owner'
     // Nach allem, was dort aufgehoben ist, wurde gefragt: Dann geht es mit der Person. Kam etwas dazu, fragt der nächste Durchgang.
     if (status === 'conflict' && why === 'held' && again && held.length > 0) {
       if ((await this.heldRows(id)).some((r) => !held.includes(r.id))) return false

@@ -1,10 +1,11 @@
 import { REFUSED, getSupabase, isSupabaseConfigured, versionRefusals } from './client'
-import { outgoing, type Outgoing } from './outgoing'
+import { outgoing, through, type Outgoing } from './outgoing'
 import { halfDeleted } from './deletionNote'
 import { keyStands } from './healthMetaRow'
 import { clearPeople, gonePeople, scopeOf } from './healthPerson'
 import { localId, rowId, standing } from './healthRowId'
 import { findSelf } from './healthSelf'
+import { EMPTIED, eraseWithdrawn, healthProof, refusedByWithdrawal, withdrawHealth } from './healthWithdrawal'
 import { keyChange, othersKnow, readMemory, remember, rememberKeyChange } from './healthMemory'
 import { changedSinceDrop, endSeenBefore, leftHere, notePeople, readHealthRun, seenBefore, seenHere, unparkHealthRun, wantedBack, writeHealthRun, type KnownRow } from './healthRun'
 import type { HealthCategory } from '@/lib/store/schema'
@@ -197,10 +198,14 @@ export async function resetHealthKey(phrase: string): Promise<KeyOutcome> {
   return { ok: true, key }
 }
 
-/** Alle verschlüsselten Zeilen auf dem Server löschen — ohne Phrase möglich. */
+/**
+ * Die Zweitschrift widerrufen: alle verschlüsselten Zeilen auf dem Server löschen — ohne Phrase möglich. Führt der Server
+ * den Widerruf (`healthWithdrawal.ts`), nimmt er danach von keinem Gerät mehr etwas an; sonst wird nur gelöscht.
+ */
 export async function dropHealthOnServer(): Promise<boolean> {
   const out = await outgoing('account')
   if (!out.ok || !(await keepConsents(out.supabase, out.userId))) return false
+  if ((await withdrawHealth(out)) === false) return false
   const { error } = await out.send((supabase) => supabase.from('health_entries').delete().eq('owner_id', out.userId))
   if (error) return false
   await out.send((supabase) => supabase.from('accounts').update({ health_salt: null, health_verifier: null }).eq('id', out.userId))
@@ -234,9 +239,10 @@ export interface HealthSyncReport {
    * `other_account`: der Bestand auf diesem Gerät gehört zu einem anderen Konto — wie beim Abgleich (`sync.ts`).
    * `locked`: am Konto gilt inzwischen ein anderer Schlüssel oder keiner.
    * `update_required`: der Server nimmt von dieser App-Fassung nichts mehr an.
+   * `withdrawn`: die Zweitschrift ist widerrufen, für das Konto oder eine Person. Dafür geht nichts hinaus und nichts herein.
    * `person_waits`: zu einer Person nimmt das Konto nichts an, weil es sie dort nicht gibt. Alle anderen sind abgeglichen.
    */
-  reason: null | 'unavailable' | 'not_signed_in' | 'locked' | 'failed' | 'other_account' | 'update_required' | 'self_unknown' | 'person_waits'
+  reason: null | 'unavailable' | 'not_signed_in' | 'locked' | 'failed' | 'other_account' | 'update_required' | 'self_unknown' | 'person_waits' | 'withdrawn'
 }
 
 const keptHere = (): number => readUnsent().filter(isVersionCopy).length
@@ -309,6 +315,11 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
   if (await halfDeleted(supabase, auth.user)) return fail('failed')
   // Auf einem anderen Gerät neu angelegt oder gelöscht: mit dem alten Schlüssel Geschriebenes könnte niemand mehr lesen.
   if ((await keyStands(supabase, uid, key)) === false) return fail('locked')
+  // Fehlen dort Zeilen, weil jemand widerrufen hat, hat sie niemand «dort gelöscht»: Hier bleibt alles, und es geht nichts hinaus.
+  const gate = { send: through('store', supabase, uid) }
+  const proof = await healthProof(gate)
+  if (proof === 'failed') return fail('failed')
+  if (proof?.at && read().athletes.every((a) => proof.of(a.id))) return fail('withdrawn')
   claimStore(uid)
   // Abgemeldet oder alles gelöscht, während der Lauf wartet: dann rührt er nichts mehr an.
   const epoch = readEpoch() ?? renewEpoch()
@@ -328,6 +339,8 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
   const unreadable = new Set<string>()
   /** Während des Laufs hat ein anderes Gerät den Schlüssel gewechselt oder gelöscht. */
   let locked = false
+  /** Ein Widerruf kam während des Laufs: Der Server weist ab. */
+  let withdrawn = false
   /** Eine andere Fassung liess sich nicht sichern. Überschrieben ist nichts, abgeglichen aber auch nicht. */
   let stuck = false
   /** Personen, zu denen der Server nichts annimmt, solange ihr Dokument dort fehlt (409). Hier bleibt alles, wie es ist. */
@@ -348,6 +361,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
   const rewrite = async (athleteId: string, id: string, seen: string, change: { payload?: string; deleted_at?: null }): Promise<string | null | 'failed'> => {
     if (!holds()) return 'failed'
     const { data, error } = await table().update({ ...change, device_id: device }).eq('owner_id', uid).eq('athlete_id', rowId(athleteId)).eq('entry_id', id).eq('updated_at', seen).select('updated_at')
+    withdrawn ||= refusedByWithdrawal(error)
     return error || !data ? 'failed' : data[0] ? String(data[0].updated_at) : null
   }
   const keyHolds = async (): Promise<boolean> => {
@@ -376,6 +390,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       if (locked && holds()) await table().delete().eq('owner_id', uid).eq('athlete_id', rowId(athleteId)).in('entry_id', rows.map((row) => row.entry_id))
       return null
     }
+    withdrawn ||= refusedByWithdrawal(error)
     if (error?.code === REFUSED) refusedPeople.add(athleteId)
     return error || !data ? null : new Map(data.map((row) => [String(row.entry_id), String(row.updated_at)]))
   }
@@ -443,6 +458,10 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     if (head?.deleted_at) {
       // Eine zurückgeholte Person. Was ein Gerät ohne Phrase mit ihr zusammen als gelöscht vermerkt hat, lebt wieder.
       if (!holds()) return 'failed'
+      // Was der Server davon schon geleert hat, geht ganz: Als Vermerk hiesse es «gelöscht», und es ginge auch hier.
+      const { data: empty, error: stuckThere } = await table().delete().eq('owner_id', uid).eq('athlete_id', rowId(athleteId)).eq('deleted_at', head.deleted_at).eq('payload', EMPTIED).neq('entry_id', metaId).select('entry_id')
+      if (stuckThere || !empty) return 'failed'
+      for (const row of empty) delete known[athleteId]?.rows[String(row.entry_id)]
       const { data, error } = await table().update({ deleted_at: null, device_id: device }).eq('owner_id', uid).eq('athlete_id', rowId(athleteId)).eq('deleted_at', head.deleted_at).neq('entry_id', metaId).select('entry_id')
       if (error || !data) return 'failed'
     }
@@ -456,7 +475,9 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       seen = rows[0].at
       const meta = metaOf(((await decryptJson(key, rows[0].payload)) as { d?: unknown } | null)?.d)
       // Beschädigt: was hier steht, ersetzt es.
-      if (!meta) unreadable.add(`${athleteId}/${metaId}`)
+      if (!meta) {
+        if (rows[0].payload !== EMPTIED) unreadable.add(`${athleteId}/${metaId}`)
+      }
       else theirs = { ...meta, at: seen }
     }
     const mine = athlete(athleteId)
@@ -803,6 +824,11 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       bury: async (_, id, payload, seenOnly) => {
         if (!holds()) return false
         const row = there.get(id)
+        if (!seenOnly && !row?.held) {
+          const erased = await eraseWithdrawn(gate, athleteId, id, payload)
+          if (erased) there.set(id, { at: '', mine: '' })
+          if (erased != null) return erased
+        }
         const change = table().update({ payload, deleted_at: new Date().toISOString(), device_id: device }).eq('owner_id', uid).eq('athlete_id', rowId(athleteId)).eq('entry_id', id)
         // Gelöscht wird die Fassung, die dieses Gerät gelesen hat oder nach der gefragt war: der Server vergleicht.
         const { data, error } = await (row && (seenOnly || (row.held && !changedSinceDrop(athleteId)(id, row.at))) ? change.eq('updated_at', row.at) : change).select('updated_at')
@@ -850,7 +876,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     const people = [...new Set([...here, ...heads.keys()])]
     const gone = await gonePeople(scope, people)
     if (!gone) return 'failed'
-    const athletes = here.filter((id) => !gone.has(id))
+    const athletes = here.filter((id) => !gone.has(id) && !proof?.of(id))
     let again = false
     refusedPeople.clear()
     /** Eine abgewiesene Person hält die übrigen nicht auf. Was dieser Lauf über sie gelernt hätte, gilt nicht. */
@@ -893,7 +919,8 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     }
     if (step === 'ok' && stuck) break
     if (step === 'ok' && refusedPeople.size > 0) return { ok: false, ...report, unreadable: unreadable.size, kept: keptHere(), reason: 'person_waits' }
+    if (step === 'ok' && read().athletes.some((a) => proof?.of(a.id))) return { ok: false, ...report, unreadable: unreadable.size, kept: keptHere(), reason: 'withdrawn' }
     if (step === 'ok') return { ok: true, ...report, unreadable: unreadable.size, kept: keptHere(), reason: null }
   }
-  return { ok: false, ...report, unreadable: unreadable.size, kept: keptHere(), reason: locked ? 'locked' : 'failed' }
+  return { ok: false, ...report, unreadable: unreadable.size, kept: keptHere(), reason: locked ? 'locked' : withdrawn ? 'withdrawn' : 'failed' }
 }

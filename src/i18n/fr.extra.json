@@ -1523,7 +1523,11 @@
       "dropYes": "Supprimer du serveur",
       "failed": "Cela n'a pas fonctionné. Réessaie.",
       "kept_one": "Synchronisation incomplète : une copie attend ta décision (Profil, Synchronisation)",
-      "kept_other": "Synchronisation incomplète : {{count}} copies attendent ta décision (Profil, Synchronisation)"
+      "kept_other": "Synchronisation incomplète : {{count}} copies attendent ta décision (Profil, Synchronisation)",
+      "withdrawn": "Copie sur le serveur révoquée le {{date}}. Depuis, le serveur n’accepte plus rien d’aucun appareil. Vos données sur cet appareil restent.",
+      "withdrawnEmpty": "Confirmé par le serveur : il n’y reste rien.",
+      "withdrawnLeft": "Entrées ou partages encore sur le serveur : {{count}}",
+      "allow": "Consentir à nouveau et autoriser la copie"
     },
     "poses": {
       "frontRelaxed": "Face, détendu",
@@ -4920,7 +4924,9 @@
     "grant": "Consentir explicitement",
     "grantCoach": "Confirmer et synchroniser",
     "withdrawButton": "Retirer le consentement",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "proofEmpty": "Confirmé par le serveur : il n’en reste rien dans vos données.",
+    "proofLeft": "Encore sur le serveur : {{count}}. La prochaine synchronisation les retire."
   },
   "workout": {
     "running": "En cours · {{time}}",
@@ -8204,5 +8210,36 @@
   "push": {
     "offer": "Le push est désactivé sur cet appareil depuis que tu t’y es déconnecté. Tu peux aussi l’activer plus tard sous « Rappels ».",
     "offerLater": "Pas maintenant"
+  },
+  "personMove": {
+    "title": "Personne dans le mauvais compte",
+    "intro": "Une personne ne change de compte que si les deux comptes sont d’accord. Rien n’est jamais fusionné, et le nouveau compte peut la rendre de la même façon.",
+    "offerTitle": "Céder depuis ce compte",
+    "pick": "Choisir une personne",
+    "health": "Les données de santé ne suivent pas. Après le transfert, la personne disparaît des appareils de ce compte : exportez d’abord ce que vous voulez garder.",
+    "dropHealth": "Supprimer en même temps les données de santé de cette personne sur le serveur. Sans cette case, le transfert s’arrête tant qu’il y en a.",
+    "offer": "Créer un code",
+    "codeHint": "Ne donnez ce code qu’au bon compte. Il sert une fois, jusqu’au {{date}}. Rien ne change avant l’acceptation.",
+    "cancel": "Retirer l’offre",
+    "acceptTitle": "Reprendre dans ce compte",
+    "code": "Code de l’autre compte",
+    "look": "Voir",
+    "found": "« {{name}} », entrées d’entraînement : {{count}}. Ne reprenez la personne que si elle relève de ce compte.",
+    "accept": "Reprendre dans ce compte",
+    "done": "« {{name}} » relève maintenant de ce compte.",
+    "problem": {
+      "sync": "La synchronisation doit d’abord aboutir sans point ouvert. Rien n’a été modifié.",
+      "gone": "Cette personne n’y est plus. Rien n’a été modifié.",
+      "code": "Le code est faux, expiré ou déjà utilisé.",
+      "same": "C’est votre propre offre. Le code est destiné à l’autre compte.",
+      "team": "Vous travaillez dans les données d’une équipe. Seul un compte travaillant dans ses propres données peut reprendre une personne.",
+      "person": "La même personne est déjà ici. Rien n’est fusionné : décidez d’abord quelle fiche vaut.",
+      "health": "L’autre compte contient encore des données de santé de cette personne. Quelqu’un doit y décider de leur suppression.",
+      "held": "Dans l’autre compte, un point concernant cette personne reste à décider. Il faut d’abord le régler là-bas.",
+      "consent": "Cette personne a des données liées à la santé, et vous avez révoqué le consentement pour ce compte. Rien n’a été modifié.",
+      "place": "Aucune place libre ici. Réessayez.",
+      "unavailable": "Le serveur ne propose pas encore cette fonction. Rien n’a été modifié.",
+      "failed": "Pas de réponse claire du serveur. Synchronisez et vérifiez avant de réessayer."
+    }
   }
 }

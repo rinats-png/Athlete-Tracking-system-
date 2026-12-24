@@ -1523,7 +1523,11 @@
       "dropYes": "Delete from server",
       "failed": "That did not work. Please try again.",
       "kept_one": "Not fully synced yet: one saved copy needs your decision (Profile, Sync)",
-      "kept_other": "Not fully synced yet: {{count}} saved copies need your decision (Profile, Sync)"
+      "kept_other": "Not fully synced yet: {{count}} saved copies need your decision (Profile, Sync)",
+      "withdrawn": "Server copy withdrawn on {{date}}. Since then the server accepts nothing from any device. Your data on this device stays.",
+      "withdrawnEmpty": "Confirmed by the server: none of it is stored there any more.",
+      "withdrawnLeft": "Entries or shares still on the server: {{count}}",
+      "allow": "Consent again and allow the server copy"
     },
     "poses": {
       "frontRelaxed": "Front, relaxed",
@@ -4920,7 +4924,9 @@
     "grant": "Explicitly consent",
     "grantCoach": "Confirm and sync",
     "withdrawButton": "Withdraw consent",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "proofEmpty": "Confirmed by the server: none of it is left in your data.",
+    "proofLeft": "Still on the server: {{count}}. The next sync removes it."
   },
   "workout": {
     "running": "Running · {{time}}",
@@ -8204,5 +8210,36 @@
   "push": {
     "offer": "Push has been off on this device since you signed out here. You can also turn it on later under “Reminders”.",
     "offerLater": "Not now"
+  },
+  "personMove": {
+    "title": "Person in the wrong account",
+    "intro": "A person moves only if both accounts agree. Nothing is ever merged, and the new account can return the person the same way.",
+    "offerTitle": "Hand over from this account",
+    "pick": "Choose a person",
+    "health": "Health details do not move. After the move the person disappears from this account’s devices: export what you want to keep first.",
+    "dropHealth": "Delete this person’s health details on the server in the process. Without this tick the move stops while any are stored there.",
+    "offer": "Create code",
+    "codeHint": "Give this code only to the right account. It works once, until {{date}}. Nothing changes until it is accepted.",
+    "cancel": "Withdraw offer",
+    "acceptTitle": "Take into this account",
+    "code": "Code from the other account",
+    "look": "Preview",
+    "found": "“{{name}}”, training entries: {{count}}. Only take the person if they belong in this account.",
+    "accept": "Take into this account",
+    "done": "“{{name}}” now belongs to this account.",
+    "problem": {
+      "sync": "Sync must first finish with nothing open. Nothing was changed.",
+      "gone": "This person is no longer there. Nothing was changed.",
+      "code": "The code is wrong, expired or already used.",
+      "same": "This is your own offer. The code belongs in the other account.",
+      "team": "You are working in a team’s data. Only someone working in their own data can take a person.",
+      "person": "The same person is already here. Nothing is merged: first decide which entry counts.",
+      "health": "The other account still holds health details for this person. Someone there must decide whether to delete them.",
+      "held": "Something about this person is still undecided in the other account. It must be settled there first.",
+      "consent": "This person’s data includes health-related details, and you withdrew consent for this account. Nothing was changed.",
+      "place": "There was no free place here. Try again.",
+      "unavailable": "The server does not offer this yet. Nothing was changed.",
+      "failed": "No clear answer from the server. Sync and check before you try again."
+    }
   }
 }

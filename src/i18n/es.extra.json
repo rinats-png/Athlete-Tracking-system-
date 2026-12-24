@@ -1523,7 +1523,11 @@
       "dropYes": "Eliminar del servidor",
       "failed": "No ha funcionado. Inténtalo de nuevo.",
       "kept_one": "Aún no está todo sincronizado: una copia espera tu decisión (Perfil, Sincronización)",
-      "kept_other": "Aún no está todo sincronizado: {{count}} copias esperan tu decisión (Perfil, Sincronización)"
+      "kept_other": "Aún no está todo sincronizado: {{count}} copias esperan tu decisión (Perfil, Sincronización)",
+      "withdrawn": "Copia del servidor revocada el {{date}}. Desde entonces el servidor no acepta nada de ningún dispositivo. Tus datos en este dispositivo se conservan.",
+      "withdrawnEmpty": "Confirmado por el servidor: allí ya no queda nada.",
+      "withdrawnLeft": "Entradas o permisos aún en el servidor: {{count}}",
+      "allow": "Consentir de nuevo y permitir la copia"
     },
     "poses": {
       "frontRelaxed": "Frente, relajado",
@@ -4920,7 +4924,9 @@
     "grant": "Consentir expresamente",
     "grantCoach": "Confirmar y sincronizar",
     "withdrawButton": "Retirar el consentimiento",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "proofEmpty": "Confirmado por el servidor: no queda nada de ello en tus datos.",
+    "proofLeft": "Aún en el servidor: {{count}}. La próxima sincronización lo elimina."
   },
   "workout": {
     "running": "En curso · {{time}}",
@@ -8204,5 +8210,36 @@
   "push": {
     "offer": "El push está desactivado en este dispositivo desde que cerraste la sesión aquí. También puedes activarlo más tarde en «Recordatorios».",
     "offerLater": "Ahora no"
+  },
+  "personMove": {
+    "title": "Persona en la cuenta equivocada",
+    "intro": "Una persona solo cambia de cuenta si ambas cuentas están de acuerdo. Nunca se fusiona nada, y la nueva cuenta puede devolverla del mismo modo.",
+    "offerTitle": "Entregar desde esta cuenta",
+    "pick": "Elegir persona",
+    "health": "Los datos de salud no se trasladan. Tras el cambio, la persona desaparece de los dispositivos de esta cuenta: exporta antes lo que quieras conservar.",
+    "dropHealth": "Eliminar a la vez los datos de salud de esta persona en el servidor. Sin esta casilla, el cambio se detiene mientras haya alguno.",
+    "offer": "Crear código",
+    "codeHint": "Da este código solo a la cuenta correcta. Vale una vez, hasta el {{date}}. Nada cambia hasta que se acepte.",
+    "cancel": "Retirar la oferta",
+    "acceptTitle": "Recibir en esta cuenta",
+    "code": "Código de la otra cuenta",
+    "look": "Ver",
+    "found": "«{{name}}», entradas de entrenamiento: {{count}}. Recibe a la persona solo si pertenece a esta cuenta.",
+    "accept": "Recibir en esta cuenta",
+    "done": "«{{name}}» pertenece ahora a esta cuenta.",
+    "problem": {
+      "sync": "Primero la sincronización debe terminar sin asuntos pendientes. No se ha cambiado nada.",
+      "gone": "Esta persona ya no está allí. No se ha cambiado nada.",
+      "code": "El código es incorrecto, ha caducado o ya se usó.",
+      "same": "Es tu propia oferta. El código es para la otra cuenta.",
+      "team": "Trabajas en los datos de un equipo. Solo quien trabaja en sus propios datos puede recibir a una persona.",
+      "person": "La misma persona ya está aquí. No se fusiona nada: decide primero qué ficha vale.",
+      "health": "La otra cuenta aún tiene datos de salud de esta persona. Allí alguien debe decidir si se eliminan.",
+      "held": "En la otra cuenta queda algo sin decidir sobre esta persona. Primero hay que resolverlo allí.",
+      "consent": "Esta persona tiene datos relacionados con la salud y revocaste el consentimiento para esta cuenta. No se ha cambiado nada.",
+      "place": "No había sitio libre aquí. Inténtalo de nuevo.",
+      "unavailable": "El servidor aún no ofrece esta función. No se ha cambiado nada.",
+      "failed": "Sin respuesta clara del servidor. Sincroniza y comprueba antes de volver a intentarlo."
+    }
   }
 }

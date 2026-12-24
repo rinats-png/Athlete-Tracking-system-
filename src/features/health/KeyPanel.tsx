@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { generatePhrase, isCompletePhrase, normalizePhrase, type HealthKeys } from '@/lib/health/crypto'
 import { createHealthKey, dropHealthOnServer, keyState, resetHealthKey, syncHealthOnce, unlockHealthKey, type HealthSyncReport, type KeyState } from '@/lib/supabase/healthSync'
+import { allowHealth, readHealthProof, type HealthProof } from '@/lib/supabase/healthWithdrawal'
 import { selfUnknown } from '@/lib/supabase/healthSelf'
 import { retractShares } from '@/lib/supabase/shareRetraction'
 import { cn } from '@/lib/utils'
@@ -33,7 +34,7 @@ import { SelfQuestion, SelfStands } from './SelfQuestion'
  * nach, damit Gelöschtes auch dort geht, oder löscht sie; neu entsteht keine.
  */
 export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { syncTarget, mergeHealthRecords, activeAthleteId } = useAppData()
   const [state, setState] = useState<KeyState | null>(null)
   const [phrase, setPhrase] = useState<string | null>(null)
@@ -42,14 +43,17 @@ export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [report, setReport] = useState<HealthSyncReport | null>(null)
+  const [proof, setProof] = useState<HealthProof | null>(null)
   const [asking, setAsking] = useState<'reset' | 'drop' | null>(null)
 
   const refresh = () => {
     void keyState().then(setState)
+    void readHealthProof().then(setProof).catch(() => setProof(null))
   }
   useEffect(refresh, [])
 
-  if (existingOnly && state?.state !== 'locked' && state?.state !== 'unlocked') return null
+  const withdrawn = proof?.at ?? null
+  if (existingOnly && !withdrawn && state?.state !== 'locked' && state?.state !== 'unlocked') return null
 
   const run = async (fn: () => Promise<void>) => {
     setBusy(true)
@@ -64,7 +68,7 @@ export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
       setReport(r)
       // Was der Abgleich an Freigaben beanstandet, geht gleich mit.
       void retractShares(syncTarget.read)
-      if (r.reason === 'locked') refresh()
+      if (r.reason === 'locked' || r.reason === 'withdrawn') refresh()
       // Dass er ruht, steht schon da.
       else if (!r.ok && r.reason && r.reason !== 'self_unknown') say(r.reason)
     })
@@ -79,7 +83,31 @@ export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
         {state?.state === 'unavailable' && <p className="text-ink-secondary">{t('health.key.unavailable')}</p>}
         {state?.state === 'not_signed_in' && <p className="text-ink-secondary">{t('health.key.signedOut')}</p>}
 
-        {state?.state === 'none' && (
+        {withdrawn && proof && (
+          <div role="status" className="space-y-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]" data-testid="health-withdrawn">
+            <p>{t('health.key.withdrawn', { date: new Date(withdrawn).toLocaleString(i18n.language) })}</p>
+            <p>{proof.live + proof.shares === 0 ? t('health.key.withdrawnEmpty') : t('health.key.withdrawnLeft', { count: proof.live + proof.shares })}</p>
+            {!existingOnly && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={busy}
+                onClick={() => run(async () => {
+                  if (await allowHealth(withdrawn)) refresh()
+                  else {
+                    refresh()
+                    say('failed')
+                  }
+                })}
+              >
+                {t('health.key.allow')}
+              </Button>
+            )}
+          </div>
+        )}
+
+        {state?.state === 'none' && !withdrawn && (
           <>
             <p className="text-ink-secondary">{t('health.key.none')}</p>
             <p className="text-[12px] text-ink-muted">{t('health.key.noneHint')}</p>
@@ -180,7 +208,7 @@ export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
                 type="button"
                 variant="outline"
                 size="sm"
-                disabled={busy}
+                disabled={busy || withdrawn != null}
                 onClick={() => void sync(state.key)}
               >
                 <RefreshCw size={13} aria-hidden />

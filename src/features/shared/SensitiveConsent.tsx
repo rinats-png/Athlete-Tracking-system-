@@ -108,6 +108,14 @@ export function SensitiveConsentSetting() {
       }),
     [],
   )
+  const [left, setLeft] = useState<number | null>(null)
+  const check = mode !== 'demo' && record.state === 'withdrawn' && !record.pending && !busy
+  useEffect(() => {
+    let stale = false
+    setLeft(null)
+    if (check) void import('@/lib/supabase/sensitiveConsent').then((m) => m.sensitiveLeft()).then((n) => !stale && setLeft(n)).catch(() => null)
+    return () => void (stale = true)
+  }, [check])
   // Die Demo gleicht nie ab — hier gibt es nichts einzuwilligen.
   if (mode === 'demo') return null
 
@@ -138,6 +146,7 @@ export function SensitiveConsentSetting() {
       {record.overruled && !busy && <p className="mt-1" role="status" data-testid="sensitive-overruled">{t('sync.consentOverruled')}</p>}
       {record.pending && <p className="mt-1 text-ink-muted">{t('sensitiveConsent.pending')}</p>}
       {removal && !busy && <p className="mt-1 text-ink-muted" data-testid="sensitive-removal">{t(removal === 'team' ? 'sync.removalTeam' : 'sync.removalOpen')}</p>}
+      {check && left != null && <p className="mt-1 text-ink-muted" data-testid="sensitive-proof">{left === 0 ? t('sensitiveConsent.proofEmpty') : t('sensitiveConsent.proofLeft', { count: left })}</p>}
       {record.state === 'granted' ? (
         <Button type="button" variant="outline" size="sm" className="mt-2" disabled={busy} data-testid="sensitive-withdraw" onClick={() => void change(false)}>
           {t('sensitiveConsent.withdrawButton')}

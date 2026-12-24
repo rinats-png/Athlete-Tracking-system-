@@ -1523,7 +1523,11 @@
       "dropYes": "Van de server verwijderen",
       "failed": "Dat is niet gelukt. Probeer het opnieuw.",
       "kept_one": "Nog niet alles gesynchroniseerd: één kopie wacht op je beslissing (Profiel, Synchronisatie)",
-      "kept_other": "Nog niet alles gesynchroniseerd: {{count}} kopieën wachten op je beslissing (Profiel, Synchronisatie)"
+      "kept_other": "Nog niet alles gesynchroniseerd: {{count}} kopieën wachten op je beslissing (Profiel, Synchronisatie)",
+      "withdrawn": "Serverkopie ingetrokken op {{date}}. Sindsdien neemt de server van geen enkel apparaat iets aan. Je gegevens op dit apparaat blijven.",
+      "withdrawnEmpty": "Bevestigd door de server: daar staat er niets meer van.",
+      "withdrawnLeft": "Nog items of delingen op de server: {{count}}",
+      "allow": "Opnieuw toestemmen en serverkopie toestaan"
     },
     "poses": {
       "frontRelaxed": "Voorkant, ontspannen",
@@ -4920,7 +4924,9 @@
     "grant": "Uitdrukkelijk toestemming geven",
     "grantCoach": "Bevestigen en synchroniseren",
     "withdrawButton": "Toestemming intrekken",
-    "cancel": "Annuleren"
+    "cancel": "Annuleren",
+    "proofEmpty": "Bevestigd door de server: er staat niets meer van in je gegevens.",
+    "proofLeft": "Nog op de server: {{count}}. De volgende synchronisatie verwijdert het."
   },
   "workout": {
     "running": "Loopt · {{time}}",
@@ -8204,5 +8210,36 @@
   "push": {
     "offer": "Push staat uit op dit apparaat sinds je je hier hebt afgemeld. Je kunt het later ook inschakelen onder „Herinneringen”.",
     "offerLater": "Niet nu"
+  },
+  "personMove": {
+    "title": "Persoon in het verkeerde account",
+    "intro": "Een persoon verhuist alleen als beide accounts akkoord gaan. Er wordt nooit samengevoegd, en het nieuwe account kan de persoon op dezelfde manier teruggeven.",
+    "offerTitle": "Overdragen vanuit dit account",
+    "pick": "Persoon kiezen",
+    "health": "Gezondheidsgegevens verhuizen niet mee. Daarna verdwijnt de persoon van de apparaten van dit account: exporteer eerst wat je wilt bewaren.",
+    "dropHealth": "Verwijder daarbij de gezondheidsgegevens van deze persoon op de server. Zonder dit vinkje stopt de verhuizing zolang die er staan.",
+    "offer": "Code maken",
+    "codeHint": "Geef deze code alleen aan het juiste account. Hij werkt één keer, tot {{date}}. Tot de aanname verandert er niets.",
+    "cancel": "Aanbod intrekken",
+    "acceptTitle": "In dit account overnemen",
+    "code": "Code uit het andere account",
+    "look": "Bekijken",
+    "found": "“{{name}}”, trainingsitems: {{count}}. Neem de persoon alleen over als die in dit account hoort.",
+    "accept": "In dit account overnemen",
+    "done": "“{{name}}” hoort nu bij dit account.",
+    "problem": {
+      "sync": "Eerst moet de synchronisatie zonder open punten klaar zijn. Er is niets gewijzigd.",
+      "gone": "Deze persoon staat daar niet meer. Er is niets gewijzigd.",
+      "code": "De code is onjuist, verlopen of al gebruikt.",
+      "same": "Dit is je eigen aanbod. De code hoort in het andere account.",
+      "team": "Je werkt in de gegevens van een team. Alleen wie in eigen gegevens werkt, kan een persoon overnemen.",
+      "person": "Dezelfde persoon staat hier al. Er wordt niets samengevoegd: beslis eerst welk item geldt.",
+      "health": "In het andere account staan nog gezondheidsgegevens van deze persoon. Daar moet iemand beslissen of ze worden verwijderd.",
+      "held": "In het andere account is over deze persoon nog iets niet beslist. Dat moet daar eerst worden opgelost.",
+      "consent": "Bij deze persoon horen gezondheidsgerelateerde gegevens, en voor dit account heb je de toestemming ingetrokken. Er is niets gewijzigd.",
+      "place": "Hier was geen vrije plaats. Probeer het opnieuw.",
+      "unavailable": "De server biedt dit nog niet aan. Er is niets gewijzigd.",
+      "failed": "Geen duidelijk antwoord van de server. Synchroniseer en kijk na voordat je het opnieuw probeert."
+    }
   }
 }

@@ -1523,7 +1523,11 @@
       "dropYes": "Radera från servern",
       "failed": "Det gick inte. Försök igen.",
       "kept_one": "Allt är inte synkroniserat än: en kopia väntar på ditt beslut (Profil, Synkronisering)",
-      "kept_other": "Allt är inte synkroniserat än: {{count}} kopior väntar på ditt beslut (Profil, Synkronisering)"
+      "kept_other": "Allt är inte synkroniserat än: {{count}} kopior väntar på ditt beslut (Profil, Synkronisering)",
+      "withdrawn": "Serverkopian återkallad {{date}}. Sedan dess tar servern inte emot något från någon enhet. Dina data på den här enheten finns kvar.",
+      "withdrawnEmpty": "Bekräftat av servern: där finns inget kvar.",
+      "withdrawnLeft": "Poster eller delningar kvar på servern: {{count}}",
+      "allow": "Samtyck igen och tillåt serverkopian"
     },
     "poses": {
       "frontRelaxed": "Framifrån, avslappnad",
@@ -4920,7 +4924,9 @@
     "grant": "Samtyck uttryckligen",
     "grantCoach": "Bekräfta och synka",
     "withdrawButton": "Återkalla samtycke",
-    "cancel": "Avbryt"
+    "cancel": "Avbryt",
+    "proofEmpty": "Bekräftat av servern: inget av det finns kvar i dina data.",
+    "proofLeft": "Kvar på servern: {{count}}. Nästa synkronisering tar bort det."
   },
   "workout": {
     "running": "Pågår · {{time}}",
@@ -8204,5 +8210,36 @@
   "push": {
     "offer": "Push är av på den här enheten sedan du loggade ut här. Du kan också slå på det senare under ”Påminnelser”.",
     "offerLater": "Inte nu"
+  },
+  "personMove": {
+    "title": "Person i fel konto",
+    "intro": "En person flyttas bara om båda kontona godkänner det. Inget slås någonsin ihop, och det nya kontot kan lämna tillbaka personen på samma sätt.",
+    "offerTitle": "Lämna från det här kontot",
+    "pick": "Välj person",
+    "health": "Hälsouppgifter följer inte med. Efter flytten försvinner personen från det här kontots enheter: exportera först det du vill behålla.",
+    "dropHealth": "Radera samtidigt personens hälsouppgifter på servern. Utan den här bocken stoppas flytten så länge det finns några där.",
+    "offer": "Skapa kod",
+    "codeHint": "Ge koden bara till rätt konto. Den gäller en gång, till {{date}}. Inget ändras förrän den godkänns.",
+    "cancel": "Dra tillbaka erbjudandet",
+    "acceptTitle": "Ta emot i det här kontot",
+    "code": "Kod från det andra kontot",
+    "look": "Visa",
+    "found": "”{{name}}”, träningsposter: {{count}}. Ta bara emot personen om den hör till det här kontot.",
+    "accept": "Ta emot i det här kontot",
+    "done": "”{{name}}” hör nu till det här kontot.",
+    "problem": {
+      "sync": "Synkroniseringen måste först bli klar utan öppna punkter. Inget har ändrats.",
+      "gone": "Personen finns inte längre där. Inget har ändrats.",
+      "code": "Koden är fel, har gått ut eller är redan använd.",
+      "same": "Det är ditt eget erbjudande. Koden hör hemma i det andra kontot.",
+      "team": "Du arbetar i ett teams data. Bara den som arbetar i egna data kan ta emot en person.",
+      "person": "Samma person finns redan här. Inget slås ihop: bestäm först vilken post som gäller.",
+      "health": "Det andra kontot har fortfarande hälsouppgifter om personen. Någon där måste avgöra om de ska raderas.",
+      "held": "I det andra kontot är något om personen fortfarande obeslutat. Det måste redas ut där först.",
+      "consent": "Personen har hälsorelaterade uppgifter, och du har återkallat samtycket för det här kontot. Inget har ändrats.",
+      "place": "Det fanns ingen ledig plats här. Försök igen.",
+      "unavailable": "Servern erbjuder inte detta ännu. Inget har ändrats.",
+      "failed": "Inget tydligt svar från servern. Synkronisera och kontrollera innan du försöker igen."
+    }
   }
 }

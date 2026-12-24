@@ -1523,7 +1523,11 @@
       "dropYes": "Slett fra serveren",
       "failed": "Det gikk ikke. Prøv igjen.",
       "kept_one": "Ikke alt er synkronisert ennå: én kopi venter på avgjørelsen din (Profil, Synkronisering)",
-      "kept_other": "Ikke alt er synkronisert ennå: {{count}} kopier venter på avgjørelsen din (Profil, Synkronisering)"
+      "kept_other": "Ikke alt er synkronisert ennå: {{count}} kopier venter på avgjørelsen din (Profil, Synkronisering)",
+      "withdrawn": "Serverkopien trukket tilbake {{date}}. Siden da tar serveren ikke imot noe fra noen enhet. Dataene dine på denne enheten blir.",
+      "withdrawnEmpty": "Bekreftet av serveren: der ligger det ingenting igjen.",
+      "withdrawnLeft": "Oppføringer eller delinger igjen på serveren: {{count}}",
+      "allow": "Samtykk igjen og tillat serverkopien"
     },
     "poses": {
       "frontRelaxed": "Forfra, avslappet",
@@ -4920,7 +4924,9 @@
     "grant": "Gi uttrykkelig samtykke",
     "grantCoach": "Bekreft og synkroniser",
     "withdrawButton": "Trekk tilbake samtykke",
-    "cancel": "Avbryt"
+    "cancel": "Avbryt",
+    "proofEmpty": "Bekreftet av serveren: ingenting av det er igjen i dataene dine.",
+    "proofLeft": "Fortsatt på serveren: {{count}}. Neste synkronisering fjerner det."
   },
   "workout": {
     "running": "Pågår · {{time}}",
@@ -8204,5 +8210,36 @@
   "push": {
     "offer": "Push har vært av på denne enheten siden du logget ut her. Du kan også slå det på senere under «Påminnelser».",
     "offerLater": "Ikke nå"
+  },
+  "personMove": {
+    "title": "Person i feil konto",
+    "intro": "En person flyttes bare hvis begge kontoene er enige. Ingenting slås sammen, og den nye kontoen kan gi personen tilbake på samme måte.",
+    "offerTitle": "Gi fra denne kontoen",
+    "pick": "Velg person",
+    "health": "Helseopplysninger flyttes ikke med. Etter flyttingen forsvinner personen fra enhetene til denne kontoen: eksporter først det du vil beholde.",
+    "dropHealth": "Slett samtidig personens helseopplysninger på serveren. Uten denne haken stopper flyttingen så lenge det ligger noen der.",
+    "offer": "Lag kode",
+    "codeHint": "Gi koden bare til riktig konto. Den virker én gang, til {{date}}. Ingenting endres før den godtas.",
+    "cancel": "Trekk tilbake tilbudet",
+    "acceptTitle": "Ta inn i denne kontoen",
+    "code": "Kode fra den andre kontoen",
+    "look": "Se",
+    "found": "«{{name}}», treningsoppføringer: {{count}}. Ta bare inn personen hvis vedkommende hører til denne kontoen.",
+    "accept": "Ta inn i denne kontoen",
+    "done": "«{{name}}» hører nå til denne kontoen.",
+    "problem": {
+      "sync": "Synkroniseringen må først fullføres uten åpne punkter. Ingenting er endret.",
+      "gone": "Personen er ikke der lenger. Ingenting er endret.",
+      "code": "Koden er feil, utløpt eller allerede brukt.",
+      "same": "Dette er ditt eget tilbud. Koden hører til i den andre kontoen.",
+      "team": "Du arbeider i dataene til et team. Bare den som arbeider i egne data, kan ta inn en person.",
+      "person": "Samme person finnes allerede her. Ingenting slås sammen: avgjør først hvilken oppføring som gjelder.",
+      "health": "Den andre kontoen har fortsatt helseopplysninger om personen. Noen der må avgjøre om de skal slettes.",
+      "held": "I den andre kontoen er noe om personen fortsatt uavklart. Det må avklares der først.",
+      "consent": "Personen har helserelaterte opplysninger, og du har trukket tilbake samtykket for denne kontoen. Ingenting er endret.",
+      "place": "Det var ingen ledig plass her. Prøv igjen.",
+      "unavailable": "Serveren tilbyr ikke dette ennå. Ingenting er endret.",
+      "failed": "Ikke noe klart svar fra serveren. Synkroniser og kontroller før du prøver igjen."
+    }
   }
 }
