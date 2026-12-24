@@ -76,7 +76,7 @@ import { isRepeatSave } from '@/domain/kiosk'
 import { isEmptyEntry } from '@/domain/diary'
 import { changeHealth, withdrawalsOf, withoutHeld } from '@/domain/healthConsent'
 import { keepMemory } from '@/lib/supabase/healthMemory'
-import { noteMissingDropped, type MissingEntry } from '@/lib/supabase/healthMissing'
+import type { MissingEntry, noteMissingDropped } from '@/lib/supabase/healthMissing'
 import { noteHealthChange } from '@/lib/supabase/retractionQueue'
 import { cleanBounds, type OwnBounds } from '@/domain/ownBounds'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
@@ -297,7 +297,8 @@ export interface AppDataValue {
   /** Verschluesselte Datensaetze vom Server einarbeiten (S5). Gibt zurueck, wie viele wirkten. */
   mergeHealthRecords: (athleteId: string, incoming: IncomingHealth[]) => number
   /** Was hier fehlt und im Konto noch liegt, endgültig löschen (`supabase/healthMissing.ts`). */
-  dropMissingEntries: (entries: MissingEntry[]) => void
+  /** `note`: `noteMissingDropped`, vom Bildschirm mitgegeben, damit es nicht im Startpaket liegt. */
+  dropMissingEntries: (entries: MissingEntry[], note: typeof noteMissingDropped) => void
   /** Einwilligung eines Athleten setzen. */
   setConsent: (id: string, consent: StoredAthlete['consent']) => void
   /** Archiviert statt gelöscht — Messwerte gehen nie verloren. */
@@ -1585,11 +1586,11 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
           ),
         })
       },
-      dropMissingEntries: (entries) => {
+      dropMissingEntries: (entries, note) => {
         const current = aimed()
         const before = current.athletes.find((a) => a.id === current.activeAthleteId)
         if (!before) return
-        if (mode !== 'demo' && accepts(before.id)) noteMissingDropped(before.id, entries)
+        if (mode !== 'demo' && accepts(before.id)) note(before.id, entries)
         commitStore({ ...current, athletes: current.athletes.map((a) => (a === before ? markEntriesGone(a, entries.map((m) => m.entryId), new Date().toISOString()) : a)) })
       },
       mergeHealthRecords: (athleteId, incoming) => {

@@ -3,6 +3,7 @@ import { checkVerifier, decryptJson, encryptJson, opaqueId, type HealthKeys } fr
 import { metaData, metaOf, type HealthMeta } from '@/lib/health/sync'
 import { getHealthKey } from '@/lib/store/healthKeyStore'
 import { deviceId } from './device'
+import { rowId } from './healthRowId'
 import type { Outgoing } from './outgoing'
 
 /**
@@ -41,7 +42,7 @@ async function usableKey(supabase: SupabaseClient, uid: string): Promise<{ key: 
 export async function readServerMeta(supabase: SupabaseClient, uid: string, athleteId: string): Promise<MetaRow | null | 'failed'> {
   const found = await usableKey(supabase, uid)
   if (!found || found === 'failed') return found
-  const { data, error } = await supabase.from('health_entries').select('payload, updated_at').eq('owner_id', uid).eq('athlete_id', athleteId).eq('entry_id', found.metaId)
+  const { data, error } = await supabase.from('health_entries').select('payload, updated_at').eq('owner_id', uid).eq('athlete_id', rowId(athleteId)).eq('entry_id', found.metaId)
   if (error || !data) return 'failed'
   if (!data[0]) return { meta: { consents: [], trainingKcalPerDay: null }, at: null }
   const meta = metaOf(((await decryptJson(found.key, String(data[0].payload))) as { d?: unknown } | null)?.d)
@@ -56,11 +57,11 @@ export async function writeServerMeta(out: Outgoing, athleteId: string, { at }: 
   if (!payload) return 'failed'
   const row = { payload, device_id: deviceId() }
   const { data, error } = await (at
-    ? out.send((db) => db.from('health_entries').update(row).eq('owner_id', out.userId).eq('athlete_id', athleteId).eq('entry_id', found.metaId).eq('updated_at', at).select('updated_at'))
-    : out.send((db) => db.from('health_entries').upsert({ owner_id: out.userId, athlete_id: athleteId, entry_id: found.metaId, ...row, deleted_at: null }, { onConflict: 'owner_id,athlete_id,entry_id', ignoreDuplicates: true }).select('updated_at')))
+    ? out.send((db) => db.from('health_entries').update(row).eq('owner_id', out.userId).eq('athlete_id', rowId(athleteId)).eq('entry_id', found.metaId).eq('updated_at', at).select('updated_at'))
+    : out.send((db) => db.from('health_entries').upsert({ owner_id: out.userId, athlete_id: rowId(athleteId), entry_id: found.metaId, ...row, deleted_at: null }, { onConflict: 'owner_id,athlete_id,entry_id', ignoreDuplicates: true }).select('updated_at')))
   // Eine neue Zeile, und inzwischen ein neuer Schlüssel: sie geht wieder (wie in `healthSync.ts`).
   if (!at && (await keyStands(out.supabase, out.userId, found.key)) === false) {
-    await out.send((db) => db.from('health_entries').delete().eq('owner_id', out.userId).eq('athlete_id', athleteId).eq('entry_id', found.metaId))
+    await out.send((db) => db.from('health_entries').delete().eq('owner_id', out.userId).eq('athlete_id', rowId(athleteId)).eq('entry_id', found.metaId))
     return 'failed'
   }
   return error || !data ? 'failed' : data.length > 0 ? true : null

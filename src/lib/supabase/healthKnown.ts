@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { hashOf } from '@/domain/syncRecords'
 import { readMemory } from './healthMemory'
+import { rowId } from './healthRowId'
 import { readHealthRun } from './healthRun'
 
 /**
@@ -34,7 +35,7 @@ export async function healthSeen(supabase: SupabaseClient, uid: string, athleteI
   // Jede Seite beginnt hinter der letzten Zeile: nach Position gelesen fiele eine aus, wenn dazwischen eine geht.
   let last: string | null = null
   for (;;) {
-    const query = supabase.from('health_entries').select('entry_id, updated_at').eq('owner_id', uid).eq('athlete_id', athleteId).is('deleted_at', null)
+    const query = supabase.from('health_entries').select('entry_id, updated_at').eq('owner_id', uid).eq('athlete_id', rowId(athleteId)).is('deleted_at', null)
     const { data, error }: { data: { entry_id: string; updated_at: string }[] | null; error: unknown } = await (last == null ? query : query.gt('entry_id', last)).order('entry_id').limit(PAGE)
     if (error || !data) return null
     if (data.length === 0) break

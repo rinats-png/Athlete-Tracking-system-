@@ -1,5 +1,6 @@
 import { NEXT_KEY } from '@/lib/store/nextSyncBase'
 import { parkHealthRun } from './healthRun'
+import { isTeamFirst } from './healthRowId'
 import { fingerprint } from '@/domain/fingerprint'
 import { LOCAL_AREAS, type DeletionMark } from '@/domain/syncRecords'
 import type { StoredAthlete } from '@/lib/store/localStore'
@@ -442,12 +443,12 @@ export function takeBackDeletions(user: string, pool: string, here: string[]): v
   writeSyncState({ ...state, deleted: { ...Object.fromEntries(Object.entries(left.deleted).filter(([id]) => !here.includes(id))), ...state.deleted } })
   writeLeft(user, { ...left, deleted: {} })
 }
-/** Die gemerkten Löschmarken einer Person, die eben wieder auf dieses Gerät kommt. */
-export const leftMarks = (user: string, athleteId: string): DeletionMark[] => readLeft(user).marks[athleteId] ?? []
+/** Die gemerkten Löschmarken einer Person, die eben wieder auf dieses Gerät kommt. Die erste Person eines Teams ist jemand anderes. */
+export const leftMarks = (user: string, athleteId: string): DeletionMark[] => (isTeamFirst(athleteId) ? [] : (readLeft(user).marks[athleteId] ?? []))
 /** Sie stehen wieder im Bestand. */
 export function dropLeftMarks(user: string, here: string[]): void {
   const left = readLeft(user)
-  const marks = Object.fromEntries(Object.entries(left.marks).filter(([id]) => !here.includes(id)))
+  const marks = Object.fromEntries(Object.entries(left.marks).filter(([id]) => !here.includes(id) || isTeamFirst(id)))
   if (Object.keys(marks).length < Object.keys(left.marks).length) writeLeft(user, { ...left, marks })
 }
 

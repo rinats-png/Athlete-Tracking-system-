@@ -7,6 +7,7 @@ import type { HealthCategory } from '@/lib/store/schema'
 import { sha256Hex } from './calendarFeed'
 import { readMemory, remember } from './healthMemory'
 import { readServerMeta, writeServerMeta } from './healthMetaRow'
+import { rowId } from './healthRowId'
 import { lostEntries } from './healthRun'
 import type { Outgoing } from './outgoing'
 import { noteRemoval, noteRetraction, removedSince, removedSoFar, retractionCount } from './retractionQueue'
@@ -78,7 +79,7 @@ export async function placeCopy(out: Outgoing, health: StoredHealth, copy: Copy,
       out,
       health,
       { ...copy, over: note.e, since: now },
-      (row) => out.send((db) => db.from('health_shares').update(row).eq('owner_id', uid).eq('coach_id', coachId).eq('athlete_id', athleteId).eq('category', category).eq('updated_at', mine).select('updated_at')),
+      (row) => out.send((db) => db.from('health_shares').update(row).eq('owner_id', uid).eq('coach_id', coachId).eq('athlete_id', rowId(athleteId)).eq('category', category).eq('updated_at', mine).select('updated_at')),
       (entry) => keep(entry) && !has(entry),
     )
     // Steht dort inzwischen eine andere, ist diese weg.
@@ -90,7 +91,7 @@ export async function placeCopy(out: Outgoing, health: StoredHealth, copy: Copy,
     }
   }
   const { error: left } = await out.send((db) =>
-    db.from('health_shares').delete().eq('owner_id', uid).eq('coach_id', coachId).eq('athlete_id', athleteId).eq('category', category).eq('updated_at', data[0].updated_at),
+    db.from('health_shares').delete().eq('owner_id', uid).eq('coach_id', coachId).eq('athlete_id', rowId(athleteId)).eq('category', category).eq('updated_at', data[0].updated_at),
   )
   if (left) noteRetraction(athleteId, category, [note.e])
   return 'changed'

@@ -142,9 +142,14 @@ test('trägt das Gerät inzwischen einen anderen Bestand, endet die Freigabe, un
   // Der Bestand des Teams ersetzt den eigenen.
   server.pools[USER] = TRAINER
   expect((await a.sync()).poolSwitched).toBe(true)
-  expect(a.athlete('athlete-1')).toBeUndefined()
+  // Dort liegt unter derselben Kennung der leere Anfang: jemand anderes (`healthRowId.ts`).
+  expect(a.athlete('athlete-1')!.name).toBe('')
   expect(await look(a)).toBe(true)
   expect(server.shares).toEqual([])
+  // Der Hinweis gehört zu Ada, nicht zur ersten Person des Teams: Er steht da, sobald ihr Bestand wieder hier ist.
+  expect(a.k.nebenwege.endedShares().map((e) => e.athleteId)).not.toContain('athlete-1')
+  server.pools[USER] = USER
+  expect((await a.sync()).poolSwitched).toBe(true)
   expect(a.k.nebenwege.endedShares()).toEqual([{ athleteId: 'athlete-1', category: 'lab', coachId: TRAINER, why: 'entry' }])
 })
 

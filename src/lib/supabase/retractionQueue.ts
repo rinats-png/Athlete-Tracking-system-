@@ -2,6 +2,7 @@ import { LIST_OF, newWithdrawals, removedEntries, wasEverWithdrawn } from '@/dom
 import type { StoredData, StoredHealth } from '@/lib/store/localStore'
 import type { HealthCategory } from '@/lib/store/schema'
 import { isWithdrawal, type Retraction } from '@/lib/health/shareNotes'
+import { rowId } from './healthRowId'
 import { mayLeave } from './outgoing'
 import { setWithReserve, storedUser } from './session'
 
@@ -31,7 +32,7 @@ const same = (a: Pair, b: Pair) => a.athleteId === b.athleteId && a.category ===
 function readList<T extends Pair>(key: string, userId: string): T[] {
   try {
     const list = JSON.parse(localStorage.getItem(`${key}:${userId}`) ?? '[]') as unknown
-    return Array.isArray(list) ? (list as Partial<T>[]).filter((p): p is T => typeof p?.athleteId === 'string' && typeof p.category === 'string') : []
+    return Array.isArray(list) ? (list as Partial<T>[]).filter((p): p is T => typeof p?.athleteId === 'string' && typeof p.category === 'string').map((p) => ({ ...p, athleteId: rowId(p.athleteId) })) : []
   } catch {
     return []
   }
@@ -39,7 +40,7 @@ function readList<T extends Pair>(key: string, userId: string): T[] {
 function writeList(key: string, userId: string, list: Pair[]): void {
   try {
     if (list.length === 0) localStorage.removeItem(`${key}:${userId}`)
-    else setWithReserve(`${key}:${userId}`, JSON.stringify(list))
+    else setWithReserve(`${key}:${userId}`, JSON.stringify(list.map((p) => ({ ...p, athleteId: rowId(p.athleteId) }))))
   } catch {
     /* Kein Platz: der Vergleich mit dem Bestand holt es nach. */
   }

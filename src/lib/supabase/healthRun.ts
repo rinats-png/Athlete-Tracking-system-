@@ -1,6 +1,7 @@
 import { categoryOf, healthRecords, type ServerMeta } from '@/lib/health/sync'
 import type { StoredAthlete } from '@/lib/store/localStore'
 import type { HealthCategory } from '@/lib/store/schema'
+import { FIRST, teamPool } from './healthRowId'
 import { setWithReserve, storedUser } from './session'
 
 const STATE_KEY = 'kydon.health.sync.v1'
@@ -69,21 +70,28 @@ interface HealthState {
   seen?: string[]
   /** Solange `since` gilt, je Person, was hier lag, als sie zuletzt das Gerät verliess: das fehlt nicht. */
   had?: Record<string, string[]>
+  /** In welchem Team dieser Stand entstand; fehlt es, im eigenen Bestand. Die erste Person ist dort jemand anderes. */
+  pool?: string
 }
 
 function read(): HealthState {
   try {
     const state = JSON.parse(localStorage.getItem(STATE_KEY) ?? 'null') as (Partial<HealthState> & { at?: unknown }) | null
-    if (state?.athletes) return { ...state, athletes: state.athletes }
+    if (state?.athletes) return state.pool === (teamPool() ?? undefined) ? { ...state, athletes: state.athletes } : withoutFirst({ ...state, athletes: state.athletes })
     return { athletes: {}, ...(typeof state?.at === 'string' ? { since: state.at } : {}) }
   } catch {
     return { athletes: {} }
   }
 }
+/** Der Bestand wechselte: Wer hier als erste Person steht, ist nicht mehr dieselbe. */
+function withoutFirst({ athletes, back, drop, had, seen, ...state }: HealthState): HealthState {
+  const rest = <T,>(map: Record<string, T>): Record<string, T> => Object.fromEntries(Object.entries(map).filter(([id]) => id !== FIRST))
+  return { ...state, athletes: rest(athletes), ...(back && { back: rest(back) }), ...(drop && { drop: rest(drop) }), ...(had && { had: rest(had) }), ...(seen && { seen: seen.filter((id) => id !== FIRST) }) }
+}
 function write(state: HealthState | null): void {
   try {
     if (state == null) localStorage.removeItem(STATE_KEY)
-    else localStorage.setItem(STATE_KEY, JSON.stringify(state))
+    else localStorage.setItem(STATE_KEY, JSON.stringify({ ...state, pool: teamPool() ?? undefined }))
   } catch {
     /* Ohne Speicher gilt der Stand für diese Sitzung. */
   }

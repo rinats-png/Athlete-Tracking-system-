@@ -1,6 +1,7 @@
 import type { StoredData, StoredHealth } from '@/lib/store/localStore'
 import { confirmGrants, mergeConsents, recognised, sameConsents, waitsFromFile, withoutWithdrawn } from '@/domain/healthConsent'
 import { mergeNotes, sameNotes, type ShareNote } from '@/lib/health/shareNotes'
+import { rowId } from './healthRowId'
 import { mayLeave } from './outgoing'
 import { storedUser } from './session'
 
@@ -25,16 +26,19 @@ export interface HealthMemory {
 }
 export type HealthMemories = Record<string, HealthMemory>
 
+/** Unter den Kennungen dieses Bestands (`healthRowId.ts`). */
+const renamed = (memories: HealthMemories): HealthMemories => Object.fromEntries(Object.entries(memories).map(([id, m]) => [rowId(id), m]))
+
 export function readMemory(userId = storedUser()?.id): HealthMemories {
   try {
-    return (JSON.parse((userId && localStorage.getItem(keyOf(userId))) || '{}') as HealthMemories | null) ?? {}
+    return renamed((JSON.parse((userId && localStorage.getItem(keyOf(userId))) || '{}') as HealthMemories | null) ?? {})
   } catch {
     return {}
   }
 }
 function write(userId: string, memories: HealthMemories): void {
   try {
-    localStorage.setItem(keyOf(userId), JSON.stringify(memories))
+    localStorage.setItem(keyOf(userId), JSON.stringify(renamed(memories)))
   } catch {
     /* Kein Platz: der Bestand und der Server tragen dasselbe. */
   }

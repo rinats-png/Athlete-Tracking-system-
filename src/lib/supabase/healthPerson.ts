@@ -7,6 +7,7 @@ import { getSupabase } from './client'
 import { deviceId } from './device'
 import { readMemory, remember } from './healthMemory'
 import { keyStands } from './healthMetaRow'
+import { rowId } from './healthRowId'
 import { readHealthRun, writeHealthRun } from './healthRun'
 import { mayLeave, type Outgoing } from './outgoing'
 import { storedUser } from './session'
@@ -91,13 +92,13 @@ export async function clearPeople(scope: Scope, ids: string[], unlock: () => Pro
 
   /** Ohne Schlüssel: alles vermerken, nichts entfernen. */
   const bury = async (id: string): Promise<boolean> => {
-    const { error } = await scope.send((db) => db.from('health_entries').update({ deleted_at: new Date().toISOString(), device_id: deviceId() }).eq('owner_id', uid).eq('athlete_id', id).is('deleted_at', null))
+    const { error } = await scope.send((db) => db.from('health_entries').update({ deleted_at: new Date().toISOString(), device_id: deviceId() }).eq('owner_id', uid).eq('athlete_id', rowId(id)).is('deleted_at', null))
     return !error && holds()
   }
 
   const clear = async (id: string): Promise<boolean> => {
     if (!key || !metaId) return bury(id)
-    const { data, error } = await supabase.from('health_entries').select('payload, updated_at, deleted_at').eq('owner_id', uid).eq('athlete_id', id).eq('entry_id', metaId)
+    const { data, error } = await supabase.from('health_entries').select('payload, updated_at, deleted_at').eq('owner_id', uid).eq('athlete_id', rowId(id)).eq('entry_id', metaId)
     if (error || !data) return false
     const row = data[0] as { payload: string; updated_at: string; deleted_at: string | null } | undefined
     const there = row ? metaOf(((await decryptJson(key, row.payload)) as { d?: unknown } | null)?.d) : null
@@ -110,23 +111,23 @@ export async function clearPeople(scope: Scope, ids: string[], unlock: () => Pro
       const buried = { payload, deleted_at: row?.deleted_at ?? new Date().toISOString(), device_id: deviceId() }
       const entry_id = metaId
       const wrote = row
-        ? await scope.send((db) => db.from('health_entries').update(buried).eq('owner_id', uid).eq('athlete_id', id).eq('entry_id', entry_id).eq('updated_at', row.updated_at).select('updated_at'))
+        ? await scope.send((db) => db.from('health_entries').update(buried).eq('owner_id', uid).eq('athlete_id', rowId(id)).eq('entry_id', entry_id).eq('updated_at', row.updated_at).select('updated_at'))
         : await scope.send((db) =>
-            db.from('health_entries').upsert({ owner_id: uid, athlete_id: id, entry_id, ...buried }, { onConflict: 'owner_id,athlete_id,entry_id', ignoreDuplicates: true }).select('updated_at'),
+            db.from('health_entries').upsert({ owner_id: uid, athlete_id: rowId(id), entry_id, ...buried }, { onConflict: 'owner_id,athlete_id,entry_id', ignoreDuplicates: true }).select('updated_at'),
           )
       if (wrote.error || !wrote.data?.[0]) return false
       at = String(wrote.data[0].updated_at)
     }
-    const { error: failed } = await scope.send((db) => db.from('health_entries').delete().eq('owner_id', uid).eq('athlete_id', id).is('deleted_at', null))
+    const { error: failed } = await scope.send((db) => db.from('health_entries').delete().eq('owner_id', uid).eq('athlete_id', rowId(id)).is('deleted_at', null))
     if (failed) return false
     if (row?.deleted_at) {
       const { deleted_at, updated_at } = row
       const entry_id = metaId
       // Mit ihr zusammen als gelöscht vermerkt, ohne dass ihr Inhalt geleert wurde (`bury`).
-      const { error: left } = await scope.send((db) => db.from('health_entries').delete().eq('owner_id', uid).eq('athlete_id', id).eq('deleted_at', deleted_at).neq('entry_id', entry_id))
+      const { error: left } = await scope.send((db) => db.from('health_entries').delete().eq('owner_id', uid).eq('athlete_id', rowId(id)).eq('deleted_at', deleted_at).neq('entry_id', entry_id))
       if (left) return false
       // Nichts festzuhalten: dann geht auch sie.
-      if (!keep && (await scope.send((db) => db.from('health_entries').delete().eq('owner_id', uid).eq('athlete_id', id).eq('entry_id', entry_id).eq('updated_at', updated_at))).error) return false
+      if (!keep && (await scope.send((db) => db.from('health_entries').delete().eq('owner_id', uid).eq('athlete_id', rowId(id)).eq('entry_id', entry_id).eq('updated_at', updated_at))).error) return false
     }
     if (!holds()) return false
     // Was hier als gelöscht bekannt war, bleibt gemerkt: bringt eine Sicherung es zurück, war das Absicht.
@@ -140,9 +141,9 @@ export async function clearPeople(scope: Scope, ids: string[], unlock: () => Pro
   for (let left = absent.length; ; left--) {
     const open = new Set<string>()
     for (const group of groups(absent)) {
-      const { data, error } = await supabase.from('health_entries').select('athlete_id').eq('owner_id', uid).is('deleted_at', null).in('athlete_id', group)
+      const { data, error } = await supabase.from('health_entries').select('athlete_id').eq('owner_id', uid).is('deleted_at', null).in('athlete_id', group.map(rowId))
       if (error || !data) return false
-      for (const row of data) open.add(String(row.athlete_id))
+      for (const row of data) open.add(rowId(String(row.athlete_id)))
     }
     if (key === undefined) {
       const found = await unlock()
@@ -154,9 +155,9 @@ export async function clearPeople(scope: Scope, ids: string[], unlock: () => Pro
       const run = readHealthRun()
       const buried = new Map<string, string>()
       for (const group of groups(absent)) {
-        const { data, error } = await supabase.from('health_entries').select('athlete_id, updated_at').eq('owner_id', uid).eq('entry_id', metaId).in('athlete_id', group)
+        const { data, error } = await supabase.from('health_entries').select('athlete_id, updated_at').eq('owner_id', uid).eq('entry_id', metaId).in('athlete_id', group.map(rowId))
         if (error || !data) return false
-        for (const row of data) buried.set(String(row.athlete_id), String(row.updated_at))
+        for (const row of data) buried.set(rowId(String(row.athlete_id)), String(row.updated_at))
       }
       // Eine Zeile, die nicht dieses Gerät so hinterliess, oder ein Widerruf, dessen Zeile jemand anders entfernt hat.
       for (const id of absent) if (buried.has(id) ? run[id]?.meta?.at !== buried.get(id) : run[id]?.gone !== true && (run[id] || readMemory(uid)[id])) open.add(id)

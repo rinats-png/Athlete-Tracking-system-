@@ -2,6 +2,7 @@ import { getSupabase, isSupabaseConfigured } from './client'
 import { outgoing } from './outgoing'
 import { sha256Hex } from './calendarFeed'
 import { readMemory } from './healthMemory'
+import { rowId } from './healthRowId'
 import { dismissEnded, removedSoFar, retractionPending } from './retractionQueue'
 import { storedUser } from './session'
 import { placeCopy } from './shareCopy'
@@ -127,11 +128,11 @@ export async function shareCategory(
   if (!out.ok) return { ok: false, reason: out.reason === 'foreign' ? 'failed' : out.reason }
   // Ein Entzug, der noch aussteht, träfe auch die neue Freigabe.
   if (retractionPending(athleteId, category)) return { ok: false, reason: 'failed' }
-  const { data: running, error } = await out.supabase.from('health_shares').select('envelope').eq('owner_id', out.userId).eq('coach_id', coachId).eq('athlete_id', athleteId).eq('category', category).maybeSingle()
+  const { data: running, error } = await out.supabase.from('health_shares').select('envelope').eq('owner_id', out.userId).eq('coach_id', coachId).eq('athlete_id', rowId(athleteId)).eq('category', category).maybeSingle()
   if (error) return { ok: false, reason: 'failed' }
   const over = running ? await sha256Hex(String(running.envelope)) : undefined
   const outcome = await placeCopy(out, health, { athleteId, category, coachId, takenAt: new Date().toISOString(), over, since }, (row) =>
-    out.send((db) => db.from('health_shares').upsert({ owner_id: out.userId, coach_id: coachId, athlete_id: athleteId, category, ...row }, { onConflict: 'owner_id,coach_id,athlete_id,category' }).select('updated_at')),
+    out.send((db) => db.from('health_shares').upsert({ owner_id: out.userId, coach_id: coachId, athlete_id: rowId(athleteId), category, ...row }, { onConflict: 'owner_id,coach_id,athlete_id,category' }).select('updated_at')),
   )
   if (outcome !== 'ok') return { ok: false, reason: outcome === 'overtaken' ? 'failed' : outcome }
   dismissEnded(athleteId, category, coachId)
@@ -148,7 +149,7 @@ export async function revokeShare(athleteId: string, category: HealthCategory, c
   const out = await outgoing('account')
   if (!out.ok) return false
   const { error } = await out.send((db) =>
-    db.from('health_shares').delete().eq('owner_id', out.userId).eq('coach_id', coachId).eq('athlete_id', athleteId).eq('category', category),
+    db.from('health_shares').delete().eq('owner_id', out.userId).eq('coach_id', coachId).eq('athlete_id', rowId(athleteId)).eq('category', category),
   )
   return !error
 }
@@ -174,7 +175,8 @@ export async function ownShares(): Promise<OwnShare[]> {
   return Promise.all(
     data.map(async (r: { coach_id: string; athlete_id: string; category: string; envelope: string; updated_at: string }) => {
       const e = await sha256Hex(r.envelope)
-      return { coachId: r.coach_id, athleteId: r.athlete_id, category: r.category as HealthCategory, updatedAt: r.updated_at, note: memory[r.athlete_id]?.shares.find((n) => n.e === e) }
+      const athleteId = rowId(r.athlete_id)
+      return { coachId: r.coach_id, athleteId, category: r.category as HealthCategory, updatedAt: r.updated_at, note: memory[athleteId]?.shares.find((n) => n.e === e) }
     }),
   )
 }
