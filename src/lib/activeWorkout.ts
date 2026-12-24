@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { parseActiveWorkout, type ActiveWorkout } from '@/domain/activeWorkout'
 import { handOverKey, readSyncOwner, tabAccount } from '@/lib/supabase/syncState'
+import { deviceAccount } from '@/lib/deviceAccount'
 
 /**
  * Zwischenstand der laufenden Einheit auf diesem Gerät (`domain/activeWorkout.ts`).
@@ -47,7 +48,7 @@ export function readActiveWorkout(): ActiveWorkout | null {
 
 export function writeActiveWorkout(w: ActiveWorkout | null): void {
   try {
-    if (w) localStorage.setItem(keyNow(), JSON.stringify({ ...w, athleteId: w.athleteId ?? w.parent?.athleteId ?? person ?? undefined }))
+    if (w) localStorage.setItem(keyNow(), JSON.stringify({ ...w, athleteId: w.athleteId ?? w.parent?.athleteId ?? person ?? undefined, user: w.user ?? deviceAccount() ?? undefined }))
     else localStorage.removeItem(keyNow())
   } catch {
     // Privater Modus oder voller Speicher: die Einheit läuft weiter, übersteht nur kein Neuladen.

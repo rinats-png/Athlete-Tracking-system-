@@ -1,3 +1,4 @@
+import { unvaluedAxis } from '@/domain/uncounted'
 import { useMemo } from 'react'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { JudgedLimit } from '@/features/shared/JudgedLimit'
@@ -7,21 +8,28 @@ import { ArrowLeft, Printer } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { useLocale } from '@/features/shared/useLocale'
-import { RuleStatusNote } from '@/features/report/RuleStatusNote'
+import { RuleStatusNote } from '@/features/shared/RuleStatusNote'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { radarProfile } from '@/lib/scoring'
 import { isPendingAxis, axisLabel } from '@/data/profileAxes'
-import { confidenceScore } from '@/domain/analytics'
+import { basisSummary } from '@/domain/performanceView'
+import { basisLine } from '@/features/shared/basisLine'
 import { rateResult } from '@/domain/rating'
 import { athleteNames } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { formatDate } from '@/lib/format'
+import { heldText } from '@/features/shared/situationText'
 import { formatChange, formatResultValue } from '@/lib/resultView'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
-import { comparableByProtocol, isOutdatedProtocol } from '@/domain/protocolRevision'
+import { comparableByProtocol } from '@/domain/protocolRevision'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
+import { ExclusionLines } from '@/features/shared/ExclusionLines'
+import { WithoutValueList } from '@/features/shared/WithoutValueList'
+import { latestComparable } from '@/domain/protocolMatch'
+import { nothingExcluded, unusableReason } from '@/domain/resultCoverage'
 
 /** So viele Messwerte passen auf eine Seite, ohne dass sie zwei wird. */
 const MAX_ROWS = 8
@@ -42,7 +50,7 @@ const MAX_ROWS = 8
 export function OnePagerScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, athletes, activeAthleteId } = useAppData()
+  const { data, coachMaxAge, athletes, activeAthleteId } = useAppData()
 
   const context = ratingContextOf(data.profile)
   const discipline = data.profile.disciplineId ? disciplineById(data.profile.disciplineId) : null
@@ -51,22 +59,29 @@ export function OnePagerScreen() {
     () => radarProfile(comparableByProtocol(data.results), 'personal_best', new Date(), data.profile.disciplineId, ratingContextOf(data.profile)),
     [data.results, data.profile],
   )
-  const confidence = useMemo(() => confidenceScore(data.results, new Date(), data.profile), [data.results, data.profile])
+  const basis = useMemo(() => basisSummary(data.profile.disciplineId, data.results, ratingContextOf(data.profile), new Date(), coachMaxAge), [data.results, data.profile, coachMaxAge])
 
   /** Die jüngste Messung je Test — nicht die beste: der Einseiter ist ein Stand. */
   const latest = useMemo(() => {
-    const byTest = new Map<string, StoredResult>()
-    for (const result of data.results) {
+    const byTest = new Map<string, StoredResult[]>()
+    for (const result of [...data.results].sort((a, b) => a.performedAt.localeCompare(b.performedAt))) {
       if (result.score == null) continue
-      const current = byTest.get(result.testSlug)
-      if (!current || result.performedAt > current.performedAt) byTest.set(result.testSlug, result)
+      byTest.set(result.testSlug, [...(byTest.get(result.testSlug) ?? []), result])
     }
+    // Eine nicht vergleichbare Messung verdrängt die gültige ältere nicht.
     return [...byTest.values()]
+      .map((series) => latestComparable(series)!)
       .sort((a, b) => b.performedAt.localeCompare(a.performedAt))
       .slice(0, MAX_ROWS)
   }, [data.results])
 
-  if (latest.length === 0) {
+  const excluded = nothingExcluded()
+  for (const result of data.results) {
+    const reason = unusableReason(result)
+    if (reason) excluded[reason]++
+  }
+
+  if (data.results.length === 0) {
     return (
       <>
         <BackLink />
@@ -109,8 +124,8 @@ export function OnePagerScreen() {
           {t('onePager.summaryLine', {
             measured: covered,
             planned: axes.length,
-            confidence: confidence.score,
-          })}
+          })}{' '}
+          {basisLine(t, basis)}
         </p>
 
         {/* --- Profil ----------------------------------------------------- */}
@@ -129,7 +144,7 @@ export function OnePagerScreen() {
               {axes.map((axis) => (
                 <tr key={axis.axisId} className="border-b border-line/50">
                   <td className="py-1 pr-2">{axisLabel(axis.axisId, t, locale)}</td>
-                  <td className="readout py-1 pr-2">{axis.hasData ? (axis.score ?? '—') : t(isPendingAxis(axis.axisId) ? 'performance.dimensions.pending' : 'performance.status.unmeasured')}</td>
+                  <td className="readout py-1 pr-2">{axis.hasData ? (axis.score ?? '—') : t(isPendingAxis(axis.axisId) ? 'performance.dimensions.pending' : unvaluedAxis(data.results, axis.axisId) ? 'performance.dimensions.unvalued' : 'performance.status.unmeasured')}</td>
                   <td className="py-1">
                     <span
                       className="coverage-bar align-middle"
@@ -167,12 +182,13 @@ export function OnePagerScreen() {
                 const test = getTest(result.testSlug)
                 const rating = rateResult(result, context)
                 const change = judgedChange(data.results, result, context)
+                const unusable = unusableReason(result) != null
                 return (
                   <tr key={result.id} className="border-b border-line/50">
                     <td className="py-1 pr-2">{pick(test?.name, locale) ?? result.testSlug}</td>
                     <td className="readout py-1 pr-2">
                       {formatResultValue(result, locale, data.profile.unitSystem)}
-                      {isOutdatedProtocol(result) && <span className="block text-[11px] text-ink-muted">{t('protocol.outdatedShort')}</span>}
+                      <OutdatedMark result={result} />
                     </td>
                     <td className="py-1 pr-2">
                       {rating.level ? t(`rating.levels.${rating.level}`) : '—'}
@@ -182,10 +198,13 @@ export function OnePagerScreen() {
                       <RuleStatusNote result={result} context={context} />
                     </td>
                     <td className="py-1 text-ink-secondary">
-                      {change.verdict === 'first'
+                      {unusable
+                        ? t('protocol.notComparableShort')
+                        : change.verdict === 'first'
                         ? t('onePager.noChange')
                         : `${formatChange(result.testSlug, change, locale)} · ${t(`athleteToday.changes.verdict.${change.verdict}`)}`}
-                      {change.verdict !== 'first' && <JudgedLimit result={result} judged={change} />}
+                      {!unusable && change.held && <span className="block text-[11px]">{heldText(result.testSlug, change.held, t, locale)}</span>}
+                      {!unusable && change.verdict !== 'first' && <JudgedLimit result={result} judged={change} />}
                     </td>
                   </tr>
                 )
@@ -194,6 +213,14 @@ export function OnePagerScreen() {
           </table>
           </div>
         </section>
+
+        {excluded.noValue + excluded.incomparable > 0 && (
+          <section className="mt-4" data-testid="onepager-excluded">
+            <h2 className="label-tag">{t('exclusion.title')}</h2>
+            <ExclusionLines excluded={excluded} />
+            <WithoutValueList results={data.results} profile={data.profile} />
+          </section>
+        )}
 
         {/* --- Was das hier nicht ist ------------------------------------- */}
         <footer className="mt-4 border-t border-line pt-2">

@@ -1,7 +1,10 @@
 import { ownValues } from '@/domain/goneAthletes'
+import { focusUnreadable } from '@/lib/focusUnreadable'
 import { useAthleteNames } from './useAthleteNames'
+import { variantFixesConditions } from '@/domain/protocolMatch'
+import { lastDistance } from '@/domain/distancePrefill'
 import { teamRoster } from '@/domain/athleteName'
-import { memo, useCallback, useEffect, useMemo, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useState, type FocusEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check } from 'lucide-react'
@@ -16,11 +19,13 @@ import { consentStatus, type ConsentStatus } from '@/domain/consent'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
-import { methodChoicesFor } from '@/data/protocolV1'
-import { crossIssues, hasErrors, isDay, valueIssues, type ValidationIssue } from '@/domain/validation'
+import { methodChoicesFor } from '@/data/protocolTexts'
+import { crossIssues, hasErrors, valueIssues, type ValidationIssue } from '@/domain/validation'
+import { isDay } from '@/domain/inputValidation'
 import { DurationField } from '@/components/ui/DurationField'
 import { groupStats, MIN_FOR_SPREAD } from '@/domain/groupStats'
-import { kioskSupported } from '@/domain/kiosk'
+import { ExclusionLines } from '@/features/shared/ExclusionLines'
+import { kioskSupported, doneOnDay } from '@/domain/kiosk'
 import { MaxTestWarning } from '@/features/tests/MaxTestWarning'
 import { formatNumber } from '@/lib/format'
 import type { AppLocale } from '@/i18n/locales'
@@ -32,7 +37,8 @@ import { stationState, testDayFor, testDaysFor } from '@/domain/testDay'
 import { TestDaySelect } from './TestDaySelect'
 import { StationResults } from './StationResults'
 import { VariantFields } from '@/features/shared/VariantFields'
-import { variantFieldsOf, variantValues } from '@/domain/testVariants'
+import { variantFieldsOf } from '@/domain/testVariants'
+import { variantValues } from '@/domain/testVariantEntry'
 import { MethodField } from '@/features/shared/MethodField'
 import { RosterFilter } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
@@ -107,6 +113,9 @@ export function GroupTestScreen() {
     setVariantState(next)
     writeMeta(draftKey, { method, variant: next })
   }
+  /** Personen mit unlesbarem Text im Feld («55kg»): nach aussen gilt es als leer, ausgefiltert wäre der Text still weg. */
+  const [unread, setUnread] = useState<ReadonlySet<string>>(new Set())
+  const markUnread = useCallback((id: string, on: boolean) => setUnread((s) => (s.has(id) === on ? s : new Set(on ? [...s, id] : [...s].filter((x) => x !== id)))), [])
   const [written, setWritten] = useState<number | null>(null)
   const [showValues, setShowValues] = useState(false)
 
@@ -140,7 +149,7 @@ export function GroupTestScreen() {
   // Ausgelassene (ohne Wert) gehören nicht in den Nenner der Station.
   const skipped = new Set(dayPlan ? active.filter((a) => stationState(dayPlan, a, slug) === 'skipped').map((a) => a.id) : [])
   const stats = written != null && slug ? groupStats(active.filter((a) => !skipped.has(a.id)), slug, day) : null
-  const recorded = slug && active.some((a) => a.results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day))
+  const recorded = slug && doneOnDay(active, slug, day).size > 0
 
   // Ohne Einwilligung oder über der Stufe wird nicht geschrieben. Dann darf es
   // auch kein Feld geben, dessen Wert beim Speichern still verfällt.
@@ -163,25 +172,35 @@ export function GroupTestScreen() {
   }
 
   // Errechneter Leitwert (1RM, W/kg, Index …): erfasst werden die Rohwerte wie im Einzeltest.
-  const rawFields = test ? rawFieldsOf(test) : null
+  const rawFields = test ? rawFieldsOf(test, variant) : null
+  // Die Strecke der letzten Messung steht vorbelegt da, sobald die Zeile begonnen ist: vorher begänne sie jede Zeile.
+  const lastFor = (id: string) => lastDistance(active.find((a) => a.id === id)?.results ?? [], slug, variant)
+  const cells = (id: string): (number | null)[] => {
+    const typed = (rawFields ?? []).map((f) => entries[`${id}|${f.key}`] ?? null)
+    if (!rawFields || typed.every((v) => v == null) || `${id}|distanceM` in entries) return typed
+    const last = lastFor(id)
+    return rawFields.map((f, i) => (f.key === 'distanceM' ? last : typed[i]))
+  }
   const entryOf = (id: string): Record<string, number> | null => {
     if (!test) return null
     if (!rawFields) return entries[id] == null ? null : { [test.primaryMetric]: entries[id] as number }
-    if (hasErrors(rawIssues(test, rawFields, rawFields.map((f) => entries[`${id}|${f.key}`] ?? null)))) return null
-    const got = rawFields.flatMap((f) => (entries[`${id}|${f.key}`] == null ? [] : [[f.key, entries[`${id}|${f.key}`] as number]]))
+    const values = cells(id)
+    if (hasErrors(rawIssues(test, rawFields, values))) return null
+    const got = rawFields.flatMap((f, i) => (values[i] == null ? [] : [[f.key, values[i] as number]]))
     return got.length > 0 ? Object.fromEntries(got) : null
   }
   const started = (id: string) => (rawFields ? rawFields.some((f) => entries[`${id}|${f.key}`] != null) : entries[id] != null)
   const filled = active.filter((a) => !locked.has(a.id) && entryOf(a.id) != null).length
 
   const issuesOf = (athleteId: string) =>
-    !test ? [] : rawFields ? rawIssues(test, rawFields, rawFields.map((f) => entries[`${athleteId}|${f.key}`] ?? null)) : valueIssues(test, test.primaryMetric, entries[athleteId])
+    !test ? [] : rawFields ? rawIssues(test, rawFields, cells(athleteId)) : valueIssues(test, test.primaryMetric, entries[athleteId])
   const implausible = active.some((a) => !locked.has(a.id) && hasErrors(issuesOf(a.id)))
   // Ein Feld mit Fehler sperrt das Speichern — dann darf der Filter es nicht verstecken.
   const inFilter = new Set(filter.filtered.map((a) => a.id))
-  const rows = active.filter((a) => inFilter.has(a.id) || (!locked.has(a.id) && hasErrors(issuesOf(a.id))))
+  const rows = active.filter((a) => inFilter.has(a.id) || (!locked.has(a.id) && (unread.has(a.id) || hasErrors(issuesOf(a.id)))))
 
   const save = () => {
+    if (focusUnreadable()) return
     if (!test || implausible || !isDay(day)) return
     const performedAt = new Date(`${day}T12:00:00`).toISOString()
     // Die Werte stehen je Personen-ID — die Aktion schreibt sie in EINEM Vorgang.
@@ -323,10 +342,13 @@ export function GroupTestScreen() {
                 name={nameOf(athlete.id)}
                 test={test}
                 value={entries[athlete.id] ?? null}
-                raw={rawFields ? JSON.stringify(rawFields.map((f) => entries[`${athlete.id}|${f.key}`] ?? null)) : undefined}
+                raw={rawFields ? JSON.stringify(cells(athlete.id)) : undefined}
+                variant={variant}
+                prefilled={rawFields?.some((f) => f.key === 'distanceM') === true && !(`${athlete.id}|distanceM` in entries) && lastFor(athlete.id) != null}
                 skipped={skipped.has(athlete.id)}
                 locked={locked.has(athlete.id) ? consentStatus(athlete) : null}
                 onChange={setEntry}
+                onUnread={markUnread}
               />
             ))}
           </ul>
@@ -367,10 +389,12 @@ export function GroupTestScreen() {
                 value={t('group.ofTotal', { measured: stats.measured, total: stats.total })}
               />
               {stats.otherMethod > 0 && <Row label={t(slug === 'combat_rounds' ? 'group.otherRounds' : 'group.otherMethod')} value={String(stats.otherMethod)} />}
+              <ExclusionLines excluded={stats.excluded} reasons={['noValue', 'incomparable', 'outdated']} />
               {skipped.size > 0 && <Row label={t('testDay.skippedState')} value={String(skipped.size)} />}
             </dl>
             <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">{t('group.caveat')}</p>
-            <Button variant="outline" size="sm" className="mt-3" onClick={() => setWritten(null)}>
+            {/* Ein Doppeltipp auf «Speichern» trifft quer diesen Knopf: der zweite Tipp zählt nicht. */}
+            <Button variant="outline" size="sm" className="mt-3" onClick={(e) => { if (e.detail < 2) setWritten(null) }}>
               {t('group.nextStation')}
             </Button>
           </div>
@@ -403,9 +427,12 @@ const EntryRow = memo(function EntryRow({
   test,
   value,
   raw,
+  variant,
+  prefilled,
   skipped,
   locked,
   onChange,
+  onUnread,
 }: {
   id: string
   name: string
@@ -413,14 +440,20 @@ const EntryRow = memo(function EntryRow({
   value: number | null
   /** Rohwerte dieser Person als JSON-Liste (Text, damit `memo` greift). */
   raw?: string
+  variant: Record<string, number | null>
+  /** Die Strecke stammt aus der letzten Messung, nicht aus dieser Eingabe. */
+  prefilled?: boolean
   skipped: boolean
   /** Gesperrt (Einwilligung oder Stufe): statt des Felds der Grund und der Weg. */
   locked: ConsentStatus | null
   onChange: (id: string, value: number | null) => void
+  /** Beim Verlassen eines Felds: steht in der Zeile noch Unlesbares? */
+  onUnread: (id: string, on: boolean) => void
 }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { switchAthlete } = useAppData()
+  const left = (e: FocusEvent<HTMLLIElement>) => onUnread(id, e.currentTarget.querySelector('[data-unreadable]') != null)
   if (locked) {
     return (
       <li className="flex items-center gap-3 px-4 py-2" data-testid={`group-locked-${id}`}>
@@ -446,7 +479,7 @@ const EntryRow = memo(function EntryRow({
       </li>
     )
   }
-  const fields = raw != null ? rawFieldsOf(test) : null
+  const fields = raw != null ? rawFieldsOf(test, variant) : null
   if (fields) {
     const values = JSON.parse(raw as string) as (number | null)[]
     const all = rawIssues(test, fields, values)
@@ -454,7 +487,7 @@ const EntryRow = memo(function EntryRow({
     const missing = all.filter((x) => x.messageKey === 'validation.required').length
     const issues = all.filter((x) => x.messageKey !== 'validation.required')
     return (
-      <li className="px-4 py-2 [contain-intrinsic-size:auto_160px] [content-visibility:auto]" data-testid={`group-row-${id}`}>
+      <li onBlur={left} className="px-4 py-2 [contain-intrinsic-size:auto_160px] [content-visibility:auto]" data-testid={`group-row-${id}`}>
         <span className="block [overflow-wrap:anywhere] text-[14px]">
           {name}
           {skipped && <span className="ml-2 text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
@@ -465,7 +498,7 @@ const EntryRow = memo(function EntryRow({
         <div className="mt-1 grid grid-cols-2 gap-2">
           {fields.map((field, i) => {
             const shared = {
-              label: t(`fields.${field.key}`),
+              label: t(`fields.${field.labelKey ?? field.key}`),
               value: values[i],
               onChange: (next: number | null) => onChange(`${id}|${field.key}`, next),
               issues: issues.filter((x) => x.field === field.key),
@@ -473,7 +506,10 @@ const EntryRow = memo(function EntryRow({
             return field.type === 'duration' ? (
               <DurationField key={field.key} {...shared} />
             ) : (
-              <NumberField key={field.key} {...shared} unit={field.unit} step={field.step ?? (field.type === 'integer' ? 1 : 0.1)} />
+              <div key={field.key}>
+                <NumberField {...shared} unit={field.unit} step={field.step ?? (field.type === 'integer' ? 1 : 0.1)} />
+                {prefilled && field.key === 'distanceM' && values[i] != null && <p className="mt-1 text-[12px] text-ink-muted">{t('tests.fromLast')}</p>}
+              </div>
             )
           })}
         </div>
@@ -482,7 +518,7 @@ const EntryRow = memo(function EntryRow({
   }
   return (
     // Zeilen ausserhalb des Bildschirms rechnet der Browser nicht bei jedem Tastendruck neu aus.
-    <li className="flex items-center gap-3 px-4 py-2 [contain-intrinsic-size:auto_92px] [content-visibility:auto]">
+    <li onBlur={left} className="flex items-center gap-3 px-4 py-2 [contain-intrinsic-size:auto_92px] [content-visibility:auto]">
       <span className="w-2/5 min-w-0 [overflow-wrap:anywhere] text-[14px]">
         {name}
         {skipped && <span className="block text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
@@ -501,10 +537,16 @@ const EntryRow = memo(function EntryRow({
   )
 })
 
-/** Pflichtfelder, wenn der Leitwert errechnet wird; sonst `null` (Leitwert direkt). */
-function rawFieldsOf(test: TestDefinition) {
-  if (test.fields.some((f) => f.key === test.primaryMetric)) return null
-  return test.fields.filter((f) => f.required || EITHER[test.slug]?.includes(f.key))
+/**
+ * Pflichtfelder, wenn der Leitwert errechnet wird oder ohne weitere Angaben
+ * nichts bedeutet (Last, Strecke, Radzeit …); sonst `null` (Leitwert direkt).
+ * Ohne diese Angaben gälten zwei verschiedene Lasten als dieselbe Messung.
+ */
+function rawFieldsOf(test: TestDefinition, variant: Record<string, number | null>) {
+  // Die feste Vorschrift des Tragetests nennt die Strecke schon.
+  const fixed = variantFixesConditions({ testSlug: test.slug, values: variant as Record<string, number> })
+  const needed = test.fields.filter((f) => f.type !== 'choice' && (f.required || EITHER[test.slug]?.includes(f.key)) && !(fixed && f.key === 'distanceM'))
+  return needed.length === 1 && needed[0].key === test.primaryMetric ? null : needed
 }
 
 /** Wahlfelder, von denen eines gebraucht wird, weil sonst kein Leitwert entsteht. */
@@ -521,7 +563,7 @@ function rawIssues(test: TestDefinition, fields: TestDefinition['fields'], value
       values[i] != null ? valueIssues(test, f.key, values[i])
         : f.required || (none && f.key === either[0]) ? [{ field: f.key, severity: 'error' as const, messageKey: 'validation.required' }] : [],
     ),
-    ...crossIssues(got),
+    ...crossIssues(got, test.slug),
   ]
 }
 

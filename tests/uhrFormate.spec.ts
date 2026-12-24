@@ -1,10 +1,10 @@
 import { expect, test, type Page } from '@playwright/test'
-import { clockAt, clockCues, clockPhases, CLOCK_PRESETS, normalizeClock, plannedRestS, plannedWorkS, tapProgress, type ClockSpec } from '../src/domain/workoutClock'
+import { clockAt, clockCues, clockPhases, CLOCK_PRESETS, legTimes, normalizeClock, plannedRestS, plannedWorkS, tapProgress, type ClockSpec } from '../src/domain/workoutClock'
 import { clockPrefill, clockRoundsDone } from '../src/domain/clockResult'
 import { totalReps } from '../src/domain/workoutResult'
-import { CLOCK_FORMATS } from '../src/data/clockFormats'
+import { clockFormat, CLOCK_FORMATS } from '../src/data/clockFormats'
 import { countAction, EMPTY_FIGHT, fightNote, parseFight, sideInRound } from '../src/domain/fightLog'
-import { openDemo } from './helpers'
+import { openDemo, openGuest, EXPERIMENTAL_ON, querBlickDannHochkant, uhrBestaetigen } from './helpers'
 
 /**
  * Trainingsformate der Rundenuhr: K-034 bis K-036, K-038 bis K-040 des
@@ -39,9 +39,9 @@ test.describe('Fachlogik', () => {
     const steady = CLOCK_FORMATS.find((f) => f.id === 'steady_60_60')!
     const max = CLOCK_FORMATS.find((f) => f.id === 'max_60_60')!
     expect(max.spec).toMatchObject({ workS: steady.spec.workS, restS: steady.spec.restS, rounds: steady.spec.rounds })
-    expect(steady.source).toBeTruthy()
+    expect(steady.sources.length).toBeGreaterThan(0)
     // Das maximale Format ist nicht belegt: keine Quelle, und sie wird auch nicht geborgt.
-    expect(max.source).toBeNull()
+    expect(max.sources).toEqual([])
     expect(max.evidence).toBe('NONE')
     for (const f of CLOCK_FORMATS) expect(f.status).toBe('unreviewed')
   })
@@ -131,7 +131,7 @@ test.describe('Fachlogik', () => {
     expect(fightNote(EMPTY_FIGHT, [], words)).toBe('')
     for (const id of ['boxing_olympic', 'kickboxing']) expect(CLOCK_FORMATS.find((f) => f.id === id)?.basis, id).toBe('rules')
     // Verband untersagt das Auslesen oder ist nicht prüfbar: neutrale Vorgabe, keine Fundstelle in der App.
-    for (const id of ['judo', 'wrestling', 'bjj', 'muay_thai', 'taekwondo', 'karate']) expect(CLOCK_FORMATS.find((f) => f.id === id), id).toMatchObject({ basis: 'own', source: null, spec: { rounds: 3, workS: 180, restS: 60 } })
+    for (const id of ['judo', 'wrestling', 'bjj', 'muay_thai', 'taekwondo', 'karate']) expect(CLOCK_FORMATS.find((f) => f.id === id), id).toMatchObject({ basis: 'own', sources: [], spec: { rounds: 3, workS: 180, restS: 60 } })
     expect(CLOCK_PRESETS.mma).toMatchObject({ rounds: 3, workS: 300 })
   })
 
@@ -164,12 +164,21 @@ test.describe('Oberfläche', () => {
   })
 
   test('Weitere Formate: 10 × 60/60 mit Auslaufen, Rückkehr nach Sperre fragt nach den Runden', async ({ page }) => {
-    await page.getByTestId('clock-more').click()
-    await page.getByTestId('clock-preset-steady_60_60').click()
+    // Vorlage 17 gibt es nur in der Vorschau; sonst dieselben Zahlen von Hand im freien Zeitgeber.
+    if (EXPERIMENTAL_ON) {
+      await page.getByTestId('clock-more').click()
+      await page.getByTestId('clock-preset-steady_60_60').click()
+    } else {
+      await page.getByTestId('clock-preset-intervals').click()
+      for (const k of ['workS', 'restS']) await page.getByTestId(`clock-${k}`).fill('60')
+    }
     await expect(page.getByTestId('clock-total')).toContainText('19:10')
     await page.getByTestId('clock-cooldownS').fill('60')
     await expect(page.getByTestId('clock-total')).toContainText('20:10')
+    await uhrBestaetigen(page)
     await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await querBlickDannHochkant(page, ['clock-pause'])
     await expect(page.getByTestId('clock-run')).toBeVisible()
     await away(page, 275)
     await expect(page.getByTestId('clock-phase')).toContainText('3')
@@ -189,6 +198,8 @@ test.describe('Oberfläche', () => {
       await page.getByTestId('clock-more').click()
       await page.getByTestId('clock-preset-for_time').click()
       await page.getByTestId('clock-start').click()
+      await expect(page.getByTestId('clock-run')).toBeVisible()
+      await querBlickDannHochkant(page, ['clock-pause'])
       await away(page, 40)
       for (let i = 0; i < done; i++) await page.getByTestId('clock-tap').click()
       if (done < 3) { await page.getByTestId('clock-pause').click(); await page.getByTestId('clock-finish').click() }
@@ -202,6 +213,8 @@ test.describe('Oberfläche', () => {
   test('Vorzeitig weiter: Runde nicht gezählt, Dauer nicht aufgebläht', async ({ page }) => {
     await page.getByTestId('clock-preset-boxing').click()
     await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await querBlickDannHochkant(page, ['clock-pause'])
     await page.getByTestId('clock-skip').click() // Vorlauf
     await expect(page.getByTestId('clock-run')).toHaveAttribute('data-phase', 'work')
     await page.getByTestId('clock-skip').click() // Runde 1 nach Sekunden beendet
@@ -218,6 +231,8 @@ test.describe('Oberfläche', () => {
     await expect(page.getByTestId('clock-start')).toBeDisabled()
     await page.getByTestId('clock-sides-each').click()
     await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await querBlickDannHochkant(page, ['clock-pause'])
     await page.getByTestId('clock-skip').click()
     for (let i = 0; i < 3; i++) await page.getByTestId('clock-tap').click()
     await expect(page.getByTestId('clock-now')).toContainText('8')
@@ -234,6 +249,8 @@ test.describe('Oberfläche', () => {
   test('EMOM: Haken je Minute, offene Minute steht im Abschluss', async ({ page }) => {
     await page.getByTestId('clock-preset-emom').click()
     await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await querBlickDannHochkant(page, ['clock-pause'])
     await page.getByTestId('clock-skip').click()
     await page.getByTestId('clock-confirm').click()
     await expect(page.getByTestId('clock-confirm')).toBeDisabled()
@@ -255,6 +272,8 @@ test.describe('Oberfläche', () => {
     await page.getByTestId('clock-mass').fill('40')
     await page.getByTestId('clock-count-actions').check()
     await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await querBlickDannHochkant(page, ['clock-pause'])
     await page.getByTestId('clock-skip').click()
     await expect(page.getByTestId('clock-side')).toContainText('links')
     for (let i = 0; i < 3; i++) await page.getByTestId('clock-action').click()
@@ -277,11 +296,65 @@ test.describe('Oberfläche', () => {
     await page.getByTestId('clock-preset-ladder').click()
     await page.getByTestId('clock-sides-total').click()
     await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await querBlickDannHochkant(page, ['clock-pause'])
     await page.getByTestId('clock-skip').click()
     await page.getByTestId('clock-tap').click()
     expect(await fits()).toBe(true)
     await expect(page.getByTestId('clock-tap')).toBeInViewport()
     await expect(page.getByTestId('clock-finish-hold')).toBeInViewport()
     await page.screenshot({ path: test.info().outputPath('leiter-320.png') })
+  })
+})
+
+test.describe('Nr. 29 Lauf und Station im Wechsel', () => {
+  test('Abschnittszeiten, Runden und Strecke aus den Tipps', () => {
+    const spec = clockFormat('run_station')!.spec
+    // Vorlauf 10 s: Lauf 120 s, Station 60 s, Lauf 130 s.
+    expect(legTimes([130, 190, 320], 10)).toEqual({ run: [120, 130], station: [60] })
+    expect(legTimes([], 10)).toEqual({ run: [], station: [] })
+    expect(tapProgress(spec, 3)).toMatchObject({ rounds: 1, station: 1, finished: false, reps: null })
+    expect(tapProgress(spec, 6).finished).toBe(true)
+    // Zwei Läufe sind fertig, erst eine Runde.
+    expect(clockPrefill(spec, null, { taps: 3 })).toMatchObject({ rounds: 1, distanceM: 800, repsPerRound: null })
+    // Nur «auf Zeit» kennt den Wechsel.
+    expect(normalizeClock({ ...spec, kind: 'amrap' })).not.toHaveProperty('legs')
+  })
+
+  test('Bildschirm: Lauf und Station antippen, Zeiten getrennt im Tagebuch', async ({ page }) => {
+    await openGuest(page)
+    await page.goto('/plan/uhr')
+    await page.getByTestId('clock-more').click()
+    await page.getByTestId('clock-preset-run_station').click()
+    await expect(page.getByTestId('clock-steps')).toHaveCount(0)
+    await page.getByTestId('clock-rounds').fill('1')
+    // Zu weit wird nicht still gekürzt.
+    await page.getByTestId('clock-metres').fill('20000')
+    await expect(page.getByTestId('clock-start')).toBeDisabled()
+    await page.getByTestId('clock-metres').fill('500')
+    await page.getByTestId('clock-start').click()
+    await page.getByTestId('clock-skip').click()
+    const tap = page.getByTestId('clock-tap').or(page.getByTestId('clock-amrap-round'))
+    await expect(tap).toHaveText('Lauf fertig')
+    await tap.click()
+    await expect(tap).toHaveText('Station fertig')
+    // Zurückgenommen gehört auch die Zeit nicht mehr dazu.
+    await page.getByTestId('clock-untap').click()
+    await expect(tap).toHaveText('Lauf fertig')
+    await tap.click()
+    await tap.click()
+    await expect(page.getByTestId('finish-rounds')).toHaveValue('1')
+    await expect(page.getByTestId('finish-distanceM')).toHaveValue('0,5')
+    await page.getByTestId('finish-note').fill('Rudern')
+    await page.getByTestId('finish-rpe-7').click()
+    await page.getByTestId('finish-save').click()
+    await expect(page).toHaveURL(/fertig/)
+    const s = await page.evaluate(() => {
+      const raw = Object.values(localStorage).map((v) => { try { return JSON.parse(v) } catch { return null } }).find((v) => Array.isArray(v?.athletes))
+      return raw.athletes.find((a: { id: string }) => a.id === raw.activeAthleteId).diary.flatMap((e: { sessions: unknown[] }) => e.sessions)
+    })
+    expect(s).toHaveLength(1)
+    expect(s[0].note).toMatch(/Lauf 0:0\d · Station 0:0\d · Zeit 0:0\d · Rudern/)
+    expect(s[0].distanceM).toBe(500)
   })
 })

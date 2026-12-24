@@ -1,3 +1,4 @@
+import { basisLine, thinKey } from '@/features/shared/basisLine'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
@@ -35,14 +36,14 @@ const PAGE = 50
  */
 export function CoachDashboard({ locale }: { locale: AppLocale }) {
   const { t } = useTranslation()
-  const { athletes, activeAthleteId, switchAthlete } = useAppData()
+  const { athletes, coachMaxAge, activeAthleteId, switchAthlete } = useAppData()
   const navigate = useNavigate()
   const [onlyAttention, setOnlyAttention] = useState(false)
 
   const [limit, setLimit] = useState(PAGE)
 
   const rows = useMemo(() => {
-    const all = athleteRows(athletes)
+    const all = athleteRows(athletes, new Date(), coachMaxAge)
     return [...all].sort((a, b) => {
       if (b.attention.length !== a.attention.length) return b.attention.length - a.attention.length
       return a.name.localeCompare(b.name)
@@ -74,7 +75,7 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
           value={summary.needsAttention}
           tone={summary.needsAttention > 0 ? 'warn' : 'neutral'}
         />
-        <Stat label={t('coachDash.improving')} value={summary.improving} tone="good" />
+        <Stat label={t('coachDash.testsImproving')} value={`${summary.improvingTests} / ${summary.judgedTests}`} />
       </div>
 
       <Panel>
@@ -153,8 +154,7 @@ function Row({
   onSelect: () => void
 }) {
   const { t } = useTranslation()
-  const TrendIcon =
-    row.trend === 'improving' ? ArrowUp : row.trend === 'declining' ? ArrowDown : Minus
+  const { improving, declining, judged, open } = row.trend
 
   return (
     <tr className={cn('border-b border-line last:border-b-0', active && 'bg-accent/8')}>
@@ -176,23 +176,31 @@ function Row({
           {row.overall == null ? '—' : Math.round(row.overall)}
         </span>
         <span className="block text-[11px] text-ink-muted">
-          {t('dashboard.overallNote', { confidence: row.confidence })}
+          {basisLine(t, row.basis)}
         </span>
       </td>
       <td className="px-4 py-2.5">
         {/* Richtung über Symbol UND Text — nie über Farbe allein. */}
-        <span
-          className={cn(
-            'inline-flex items-center gap-1',
-            row.trend === 'improving' && 'text-accent-text',
-            row.trend === 'declining' && 'text-critical',
+        <div className="space-y-0.5" data-testid="coach-trend">
+          {improving > 0 && (
+            <span className="flex items-center gap-1 text-accent-text">
+              <ArrowUp size={13} strokeWidth={2.4} aria-hidden />
+              {t('coachDash.trendBetter', { n: improving, count: judged })}
+            </span>
           )}
-        >
-          <TrendIcon size={13} strokeWidth={2.4} aria-hidden />
-          {row.trend === 'insufficient'
-            ? t('coachDash.tooFew')
-            : t(`analysis.trendLabel.${row.trend}`)}
-        </span>
+          {declining > 0 && (
+            <span className="flex items-center gap-1 text-critical">
+              <ArrowDown size={13} strokeWidth={2.4} aria-hidden />
+              {t('coachDash.trendWorse', { n: declining, count: judged })}
+            </span>
+          )}
+          {improving + declining === 0 && (
+            <span className="flex items-center gap-1">
+              <Minus size={13} strokeWidth={2.4} aria-hidden />
+              {judged > 0 ? t('coachDash.trendNone', { count: judged }) : t(open > 0 ? 'analysis.trendLabel.unclear' : 'coachDash.tooFew')}
+            </span>
+          )}
+        </div>
       </td>
       <td className="px-4 py-2.5">
         {row.primaryLimiter ? t(`dimensions.${row.primaryLimiter}`) : '—'}
@@ -219,7 +227,7 @@ function Row({
             {row.attention.map((reason) => (
               <li key={reason} className="flex items-start gap-1.5 text-[12px] text-warning">
                 <TriangleAlert size={12} className="mt-0.5 shrink-0" aria-hidden />
-                {t(`coachDash.reason.${reason}`)}
+                {reason === 'thin_data' && row.basis.thinGap ? t(thinKey(row.basis.thinGap, row.basis.sport)) : t(`coachDash.reason.${reason}`)}
               </li>
             ))}
           </ul>
@@ -235,8 +243,8 @@ function Stat({
   tone = 'neutral',
 }: {
   label: string
-  value: number
-  tone?: 'neutral' | 'good' | 'warn'
+  value: number | string
+  tone?: 'neutral' | 'warn'
 }) {
   return (
     <div className="bg-plane px-4 py-3">
@@ -244,8 +252,7 @@ function Stat({
       <p
         className={cn(
           'readout mt-1 font-display text-[26px] leading-none font-semibold tabular-nums',
-          tone === 'good' && 'text-accent-text',
-          tone === 'warn' && value > 0 && 'text-warning',
+          tone === 'warn' && 'text-warning',
         )}
       >
         {value}

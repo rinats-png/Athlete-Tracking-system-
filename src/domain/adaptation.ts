@@ -2,6 +2,7 @@ import type { MethodRule } from '@/domain/libraryTypes'
 import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
 import type { ValidatedPlanAdjustment } from '@/lib/store/schema'
 import { blockWeek } from '@/domain/blockDays'
+import { suggestsFromFeedback, type PlanMode } from '@/domain/planMode'
 
 /**
  * Adaptive Schwierigkeit für Bibliothekspläne (Gesamtmaster v3 §11, Programm-
@@ -30,7 +31,7 @@ export const INTENT_STEPS: IntentPct[] = [-30, -20, -10, 10, 20, 30]
 export interface FeedbackReview {
   /** Frühester Review: ≥ 3 Tage seit Start und ≥ 2 Rückmeldungen in den letzten 14 Tagen. */
   eligible: boolean
-  reason: 'too_early' | 'too_few' | 'fits' | 'too_easy' | 'too_easy_held' | 'too_hard' | 'pain'
+  reason: 'too_early' | 'too_few' | 'fits' | 'too_easy' | 'easy_minor' | 'too_easy_held' | 'too_hard' | 'too_hard_held' | 'pain' | 'pain_held'
   /** Vorgeschlagene Rücknahme; `null`, wenn es nichts vorzuschlagen gibt. */
   suggestedPct: IntentPct | null
   feedbackCount: number
@@ -40,30 +41,50 @@ export interface FeedbackReview {
 const DAY_MS = 86_400_000
 const dayNum = (d: string) => Date.parse(`${d}T00:00:00Z`) / DAY_MS
 
+/** So viele Tage sperrt eine Meldung. Danach schliesst auch die offene Nachfrage dazu (`askState`). */
+export const PAIN_LOCK_DAYS = 14
+
 /** Schmerz in den letzten 14 Tagen, gleich in welchem Block er gemeldet wurde. */
 export const painRecently = (blocks: StoredTrainingBlock[], today: string): boolean =>
-  blocks.some((b) => b.completions.some((c) => c.pain && dayNum(today) - dayNum(c.day) <= 14))
+  blocks.some((b) => b.completions.some((c) => c.pain && dayNum(today) - dayNum(c.day) <= PAIN_LOCK_DAYS))
 
 /**
  * `painKnown`: false, wenn Schmerzmarken anderer Geräte hier nicht ankommen
  * (ohne Einwilligung). `pain: false` heisst dann «unbekannt», nicht «kein
  * Schmerz», und es wird keine Steigerung vorgeschlagen (KYDON-Regel, nicht
  * wissenschaftlich geprüft).
+ * Ob die Oberfläche die Richtung zeigen darf, entscheidet `shownReview`.
+ *
+ * Unter 18 (`minor`) schlägt die App nie eine Steigerung vor: darüber entscheidet
+ * die Fachperson vor Ort.
  */
 // Stufen, 3 Tage, 2 Rückmeldungen, 14 Tage, Mittel 2 und 4: Festlegungen von KYDON ohne Studienbeleg.
-export function reviewFeedback(block: StoredTrainingBlock, today: string, painKnown = true, blocks: StoredTrainingBlock[] = [block]): FeedbackReview {
-  const recent = block.completions.filter((c) => dayNum(today) - dayNum(c.day) <= 14 && dayNum(c.day) <= dayNum(today))
+export function reviewFeedback(block: StoredTrainingBlock, today: string, painKnown = true, blocks: StoredTrainingBlock[] = [block], minor = false): FeedbackReview {
+  const recent = block.completions.filter((c) => dayNum(today) - dayNum(c.day) <= PAIN_LOCK_DAYS && dayNum(c.day) <= dayNum(today))
   const rated = recent.filter((c) => c.feedback != null)
   const mean = rated.length ? rated.reduce((a, c) => a + (c.feedback ?? 3), 0) / rated.length : null
   const base = { feedbackCount: rated.length, mean }
   if (dayNum(today) - dayNum(block.startDay) < 3) return { ...base, eligible: false, reason: 'too_early', suggestedPct: null }
   if (recent.some((c) => c.pain) || painRecently(blocks, today)) return { ...base, eligible: true, reason: 'pain', suggestedPct: -10 }
   if (rated.length < 2 || mean == null) return { ...base, eligible: false, reason: 'too_few', suggestedPct: null }
+  if (mean <= 2 && minor) return { ...base, eligible: true, reason: 'easy_minor', suggestedPct: null }
   if (mean <= 2 && !painKnown) return { ...base, eligible: true, reason: 'too_easy_held', suggestedPct: null }
   // Kein automatischer Vorschlag zu mehr Belastung ohne Quelle (CLAUDE.md, Regel 11).
   if (mean <= 2) return { ...base, eligible: true, reason: 'too_easy', suggestedPct: null }
   if (mean >= 4) return { ...base, eligible: true, reason: 'too_hard', suggestedPct: -10 }
   return { ...base, eligible: true, reason: 'fits', suggestedPct: null }
+}
+
+/**
+ * Was der Bau von der Auswertung zeigt. Ausserhalb der Vorschau schlägt die App
+ * aus Rückmeldungen nichts vor (`suggestsFromFeedback`): keine Richtung, nur
+ * die eigene Angabe und bei Schmerz die Sperre. `null`: nichts zu sagen.
+ */
+export function shownReview(r: FeedbackReview, mode: PlanMode): FeedbackReview | null {
+  if (suggestsFromFeedback(mode)) return r
+  const held = { pain: 'pain_held', too_hard: 'too_hard_held', too_easy: 'too_easy_held', too_easy_held: 'too_easy_held', easy_minor: 'easy_minor' } as const
+  const reason = held[r.reason as keyof typeof held]
+  return reason ? { ...r, reason, suggestedPct: null } : null
 }
 
 export type Change = ValidatedPlanAdjustment['changes'][number]

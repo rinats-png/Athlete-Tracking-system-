@@ -135,7 +135,7 @@ test.describe('Verlauf nur bei gleichem Protokoll', () => {
     const data = { results: [...series.slice(0, 4), a, b] } as Parameters<typeof compareAssessments>[0]
     expect(compareAssessments(data, 'x', 'y')[0]).toMatchObject({ otherProtocol: true, otherDevice: false, judged: null })
     expect(yearReview(series, [], 2026).changes).toEqual([])
-    const facts = answer('whyUnchanged', { athlete: { results: series }, testSlug: 'sprint_10m' } as unknown as Parameters<typeof answer>[1]).facts
+    const facts = answer('whyUnchanged', { athlete: { results: series, profile: {} }, testSlug: 'sprint_10m' } as unknown as Parameters<typeof answer>[1]).facts
     expect(facts).toEqual([{ key: 'otherProtocol', params: { n: 5 } }])
   })
 

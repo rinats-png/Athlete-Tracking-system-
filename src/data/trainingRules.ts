@@ -65,7 +65,8 @@ export const TRAINING_RULES: EvidenceRule[] = [
       blockDurationWeeks: [6, 8],
     },
     evidence: {
-      strength: 'HIGH',
+      // Eine einzige Studie (Helgerud 2007): nicht höher als «niedrig», wie bei der Uhr.
+      strength: 'LOW',
       specificity: { hybrid: 'EXTRAPOLATED', combat_striking: 'EXTRAPOLATED', combat_grappling: 'EXTRAPOLATED' },
       evidenceTypes: ['rct'],
       sourceIds: ['helgerud_2007'],
@@ -95,7 +96,7 @@ export const TRAINING_RULES: EvidenceRule[] = [
       sets: [3, 3],
       repetitions: [6, 6],
       distanceM: [30, 30],
-      // Pause: die Studienlage nennt «höchstens 60 Sekunden»; eine genauere Pause legt sie nicht fest.
+      // Pause: eingeschlossen waren Versuche mit höchstens 60 Sekunden; am häufigsten waren 20 Sekunden (Thurlow 2023), eine Empfehlung ist das nicht.
       recoverySeconds: [0, 60],
       blockDurationWeeks: [6, 6],
     },
@@ -182,7 +183,7 @@ export const TRAINING_RULES: EvidenceRule[] = [
   },
   {
     id: 'plyo_combat',
-    version: '1.0.0',
+    version: '1.0.1',
     title: 'Plyometrie im Kampfsport',
     intent: 'PLYOMETRIC',
     targetAdaptation: ['jump', 'power', 'change_of_direction'],
@@ -196,14 +197,16 @@ export const TRAINING_RULES: EvidenceRule[] = [
       // GRADE «niedrig bis moderat»: hier die niedrigere Stufe.
       strength: 'LOW',
       // Die Meta-Analyse umfasst Taekwondo, Silat, Ringen, Judo, Fechten und Karate; Boxen, Kickboxen und BJJ kommen nicht vor.
+      // Judo und Ringen: nur eine Studie mit Jungen, im Mittel 11 Jahre (Chaouachi 2014). Das trägt kein «direkt».
       specificity: { combat_grappling: 'RELATED', combat_striking: 'RELATED' },
-      specificityByDiscipline: { judo: 'DIRECT', wrestling: 'DIRECT' },
       evidenceTypes: ['meta_analysis'],
       sourceIds: ['combat_plyo_2023'],
       limitations: [
         'Die Stichproben waren überwiegend männlich und mehrheitlich unter 18 Jahre alt; keine automatische Übertragung auf Frauen, Masters oder Elite.',
         'Kein Effekt auf Körper-, Fett- oder Muskelmasse.',
         'Sprungformen, Anzahl der Kontakte und Aufbau legt die Quelle nicht fest: sie wählt der Trainer.',
+        'Zu Judo und Ringen enthält die Übersicht eine Studie, mit Jungen von im Mittel 11 Jahren.',
+        'Trainingsphase und mindestens ein Trainingsjahr hat KYDON festgelegt.',
       ],
     },
     safety: { contraindicationTags: [], requiresCoachApproval: true, forbiddenForAutoPrescription: false },

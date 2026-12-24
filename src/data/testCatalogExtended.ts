@@ -1,3 +1,4 @@
+import { swimCssIssue } from '@/domain/entryHints'
 import type { TestBlueprint } from './testCatalog'
 
 /**
@@ -57,8 +58,9 @@ export const EXTENDED_TESTS: TestBlueprint[] = [
       const pace = (t400 - t200) / 2
       // Eine 400er-Zeit unter dem Doppelten der 200er-Zeit ist physikalisch
       // möglich (Wende, Start), aber dann misst der Test nichts: die
-      // Rechnung setzt voraus, dass die längere Strecke langsamer war.
-      if (pace <= 0) return
+      // Rechnung setzt voraus, dass die längere Strecke langsamer war. Ist sie
+      // sehr viel langsamer, war sie nicht maximal.
+      if (pace <= 0 || swimCssIssue(t400, t200)) return
       put('css_pace_s_100m', pace)
       put('css_speed_m_s', 100 / pace)
     },
@@ -153,8 +155,8 @@ export const EXTENDED_TESTS: TestBlueprint[] = [
     name: { de: 'Sprint-Drag-Carry', en: 'Sprint-drag-carry' },
     shortName: { de: 'SDC', en: 'SDC' },
     summary: {
-      de: 'Fünf Pendelstrecken über je 50 m mit wechselnder Aufgabe: Sprint, Schlittenziehen, seitliches Laufen, Tragen, Sprint. Der einzige Test der Batterie, der Kraft und Ausdauer im selben Durchgang belastet.',
-      en: 'Five 50 m shuttles with changing tasks: sprint, sled drag, lateral run, carry, sprint. The only test in the battery that loads strength and endurance in one run.',
+      de: 'Fünf Pendelstrecken über je 50 m mit wechselnder Aufgabe: Sprint, Schlittenziehen, seitliches Laufen, Tragen, Sprint.',
+      en: 'Five 50 m shuttles with changing tasks: sprint, sled drag, lateral run, carry, sprint.',
     },
     instructions: {
       de: 'Auf einer 25-m-Strecke, jede Aufgabe hin und zurück: Sprint · Schlitten mit 41 kg rückwärts ziehen · seitliche Nachstellschritte, ohne die Füsse zu kreuzen · zwei Kettlebells zu je 18 kg tragen · Sprint. Ohne Pause zwischen den Abschnitten, Zeit vom Start bis zur letzten Linie. Gewichte und Bodenbelag festhalten: Schlittenreibung auf Kunstrasen und auf Hallenboden kann sich unterscheiden.',
@@ -187,8 +189,8 @@ export const EXTENDED_TESTS: TestBlueprint[] = [
     name: { de: '2-Meilen-Lauf', en: 'Two-mile run' },
     shortName: { de: '2 Meilen', en: '2 miles' },
     summary: {
-      de: 'Die Laufdisziplin des US Army Fitness Test über 3,22 km. Kürzer als der 1,5-Meilen-Lauf ist sie nicht — sie ist die Distanz, für die die offiziellen Punktetabellen gelten.',
-      en: 'The running event of the US Army Fitness Test over 3.22 km. It is not shorter than the 1.5 mile run — it is the distance the official scoring tables apply to.',
+      de: 'Die Laufdisziplin des US Army Fitness Test über 3,22 km. Für diese Distanz gelten die offiziellen Punktetabellen.',
+      en: 'The running event of the US Army Fitness Test over 3.22 km. The official scoring tables apply to this distance.',
     },
     instructions: {
       de: 'Nach lockerem Einlaufen 3,22 km (zwei Meilen) so schnell wie möglich, auf ebener Strecke oder Bahn. Strecke und Untergrund festhalten und immer dieselbe Strecke nutzen — ein anderes Höhenprofil verändert die Zeit.',

@@ -9,7 +9,7 @@ import { cockpitOverview, cockpitSignals, decisionEffect, effectReport, metricSe
 import { mondayBrief } from '../src/domain/mondayBrief'
 import { daysTo, hasTarget, weeksAgainstTarget } from '../src/domain/weeklyPlan'
 import { availabilitySignals, newcomerSignals } from '../src/domain/availability'
-import { assessmentCoverage, dataConfidence, dimensionRows, recentChanges } from '../src/domain/performanceView'
+import { assessmentCoverage, basisSummary, dimensionRows, recentChanges } from '../src/domain/performanceView'
 import { meaningLines, paceFigure } from '../src/domain/meaning'
 import { limiters, nextAssessment, recommendations, strengths, testsForDimension } from '../src/domain/insights'
 import { dueTests, overdueTests, planRetest, suggestedIntervalDays } from '../src/domain/reminders'
@@ -449,7 +449,6 @@ test('D-12 RPE → RIR (Zourdos 2016: RIR = 10 − RPE, ganze und 8,5er Stufen)'
 })
 
 test('D-13 RPE 9,5 heisst 0 Wiederholungen in Reserve (M-D03)', () => {
-  test.fail(true, 'Mangel M-D03: RPE 9,5 wird als RIR 1 gespeichert')
   // Zourdos et al. 2016: 9,5 = «keine weitere Wiederholung, aber mehr Last wäre möglich»; 9 = 1 Wiederholung.
   expect(rirOf('9.5')).toBe(0)
 })
@@ -599,7 +598,7 @@ test('D-19 Übersicht, Wirkungsbericht, Fenster um die Entscheidung', () => {
   const load = (e: unknown) => sum((e as { sessions: { durationMin: number; rpe: number }[] }).sessions.map((s) => s.durationMin * s.rpe))
   const o = cockpitOverview(diary, TODAY)
   near(o.load.recent, sum(diary.slice(0, 7).map(load)), 1e-9)
-  near(o.load.baseWeekly, sum(diary.slice(0, 28).map(load)) / 4, 1e-9)
+  near(o.load.baseWeekly, sum(diary.slice(7, 35).map(load)) / 4, 1e-9)
   for (let n = 0; n < 200; n++) {
     const before = Array.from({ length: int(r, 4, 12) }, () => int(r, 50, 150))
     const after = Array.from({ length: int(r, 2, 8) }, () => int(r, 50, 150))
@@ -608,12 +607,18 @@ test('D-19 Übersicht, Wirkungsbericht, Fenster um die Entscheidung', () => {
     near(rep.before!.mean, avg(before))
     near(rep.after!.mean, avg(after))
     near(rep.changePercent, ((avg(after) - avg(before)) / Math.abs(avg(before))) * 100)
-    near(rep.typicalErrorPercent, r2((s / avg(before)) * 100), 1e-9)
+    // Die grössere aus Folgedifferenzen und Standardabweichung.
+    const plain = Math.sqrt(sum(before.map((x) => (x - avg(before)) ** 2)) / (before.length - 1))
+    near(rep.typicalErrorPercent, r2((Math.max(s, plain) / avg(before)) * 100), 1e-9)
     // Urteil: ausserhalb der Grenzfälle dicht an der Schwelle eindeutig
     const t = tQ((2 * (before.length - 1) ** 2) / (3 * before.length - 4))
-    const limit = t * s * Math.SQRT2
+    const limit = Math.max(t * s, tQ(before.length - 1) * plain) * Math.SQRT2
+    // von Neumann: Folgedifferenzen auffällig klein gegen die Varianz, einseitig 95 %.
+    const n = before.length
+    const linked = (2 * s ** 2) / plain ** 2 < 2 - 3.29 * Math.sqrt((n - 2) / (n ** 2 - 1))
     const d = Math.abs(avg(after) - avg(before))
-    if (Math.abs(d - limit) > 0.02 * limit) expect(rep.verdict).toBe(d <= limit ? 'within_noise' : avg(after) > avg(before) ? 'above_noise_up' : 'above_noise_down')
+    if (linked) expect(rep.verdict).toBe('observed')
+    else if (Math.abs(d - limit) > 0.02 * limit) expect(rep.verdict).toBe(d <= limit ? 'within_noise' : avg(after) > avg(before) ? 'above_noise_up' : 'above_noise_down')
   }
   expect(effectReport([1, 2, 3], [1, 2]).verdict).toBe('insufficient')
   expect(effectReport([1, 2, 3, 4], [1]).verdict).toBe('insufficient')
@@ -666,8 +671,12 @@ const result = (slug: string, day: string, score: number | null = 100, o: Record
   ({ id: `${slug}-${day}`, testSlug: slug, performedAt: `${day}T12:00:00.000Z`, createdAt: `${day}T12:00:00.000Z`, values: {}, metrics: {}, score, protocol: null, context: null, note: '', attempts: [], ...o }) as never
 const profile = (o: Record<string, unknown> = {}) => ({ sex: 'male', birthDate: '1995-01-01', weeklyTarget: { sessions: null, loadAU: null }, reminderIntervalDays: {}, remindersEnabled: true, disciplineId: null, additionalDisciplineIds: [], goalKey: null, competition: null, ...o })
 
+/** Ortszeit statt UTC: D-20, D-25 und D-26 zählen Kalendertage, der Tag muss in jeder Zeitzone derselbe sein. */
+const mittags = (day: string) => new Date(`${day}T12:00:00`).toISOString()
+const amOrtstag = (slug: string, day: string) => result(slug, day, 100, { performedAt: mittags(day), createdAt: mittags(day) })
+
 test('D-20 Montagsbericht: Wettkampf-Countdown, nächste Messung, leerer Befund', () => {
-  const asOf = new Date('2026-04-15T12:00:00Z')
+  const asOf = new Date('2026-04-15T12:00:00')
   for (const days of [0, 1, 40, 200]) {
     const b = mondayBrief({ athlete: { profile: profile({ competition: { name: 'W', on: add(TODAY, days) } }), results: [], workouts: [], diary: [] } as never, reminders: { remindersEnabled: true, reminderIntervalDays: {} } }, asOf)
     const all = JSON.stringify(b)
@@ -675,7 +684,7 @@ test('D-20 Montagsbericht: Wettkampf-Countdown, nächste Messung, leerer Befund'
   }
   const past = mondayBrief({ athlete: { profile: profile({ competition: { name: 'W', on: add(TODAY, -1) } }), results: [], workouts: [], diary: [] } as never, reminders: { remindersEnabled: true, reminderIntervalDays: {} } }, asOf)
   expect(JSON.stringify(past)).not.toContain('countdown')
-  const due = mondayBrief({ athlete: { profile: profile(), results: [result('standing_broad_jump', add(TODAY, -50))], workouts: [], diary: [] } as never, reminders: { remindersEnabled: true, reminderIntervalDays: {} } }, asOf)
+  const due = mondayBrief({ athlete: { profile: profile(), results: [amOrtstag('standing_broad_jump', add(TODAY, -50))], workouts: [], diary: [] } as never, reminders: { remindersEnabled: true, reminderIntervalDays: {} } }, asOf)
   // 50 Tage seit der Messung, Intervall 42 Tage: 8 Tage überfällig
   expect(JSON.stringify(due)).toMatch(/nextOverdue.*?"days":8\b/)
   const none = mondayBrief({ athlete: { profile: profile(), results: [], workouts: [], diary: [] } as never, reminders: { remindersEnabled: true, reminderIntervalDays: {} } }, asOf)
@@ -748,12 +757,13 @@ test('D-23 Abdeckung, Dimensionszeilen, jüngste Veränderungen, Stufen', () => 
     asOf,
   )
   expect(rows.map((x) => [x.status, x.ageDays, x.open])).toEqual([['referenced', 10, true], ['noReference', 0, false], ['unmeasured', null, false]])
-  expect(dataConfidence([], asOf)).toEqual({ level: 'INSUFFICIENT', score: 0 })
-  expect(dataConfidence([result('standing_broad_jump', TODAY, null)], asOf).level).toBe('INSUFFICIENT')
+  const nobody = { sex: null, birthDate: null, disciplineIds: [] }
+  expect(basisSummary(null, [], nobody, asOf).measured).toBe(0)
+  expect(basisSummary(null, [result('standing_broad_jump', TODAY, null)], nobody, asOf).measured).toBe(0)
   for (const n of [1, 2, 6]) {
     const res = Array.from({ length: n }, (_, i) => result(['standing_broad_jump', 'sprint_10m', 'run_5k', 'plank_hold', 'grip_strength', 'cooper_12min'][i], add(TODAY, -i * 3)))
-    const c = dataConfidence(res, asOf, profile() as never)
-    expect(c.level).toBe(c.score >= 70 ? 'HIGH' : c.score >= 40 ? 'MODERATE' : 'LOW')
+    const b = basisSummary(null, res, nobody, asOf)
+    expect([b.measured, b.counts.noRepeat]).toEqual([n, n])
   }
   expect(assessmentCoverage(null, [], asOf)).toBeNull()
   const probe = assessmentCoverage('powerlifting', [], asOf)!
@@ -787,7 +797,8 @@ test('D-24 Tempo und Perzentil von 100', () => {
   }
   expect(paceFigure(result('run_5k', TODAY, 1, { metrics: { avg_pace_s_per_km: 0 } }))).toBeNull()
   expect(paceFigure(result('swim_400m', TODAY))).toBeNull()
-  for (const [p, own] of [[0, 1], [0.4, 1], [50.5, 51], [99.6, 99], [100, 99]]) {
+  // Entscheidung 02: Aus einem gerechneten Rang wird nie ein Satz, auch nicht an den Enden.
+  for (const p of [0, 0.4, 50.5, 99.6, 100]) {
     const lines = meaningLines({
       result: result('standing_broad_jump', TODAY, 200),
       rating: { comparison: { percentile: p, entry: { cohortLabel: { de: 'G', en: 'G' }, direction: 'higher_is_better', method: 'x' } } } as never,
@@ -795,13 +806,13 @@ test('D-24 Tempo und Perzentil von 100', () => {
       locale: 'de',
       nextInput: { disciplineId: null, additionalDisciplineIds: [], goalKey: null, sex: 'male', birthDate: '1995-01-01', reminderIntervalDays: {}, results: [] } as never,
     })
-    expect([lines[0].params!.below, lines[0].params!.above], `P${p}`).toEqual([own, 100 - own])
+    expect(lines.filter((l) => /percentile|rank/i.test(l.key)), `P${p}`).toEqual([])
   }
 })
 
 test('D-25 Begrenzer, Stärken, nächster Termin, Empfehlungen', () => {
   const r = rng(125)
-  const asOf = new Date('2026-04-15T12:00:00Z')
+  const asOf = new Date('2026-04-15T12:00:00')
   for (let n = 0; n < 200; n++) {
     const axes = Array.from({ length: int(r, 2, 8) }, (_, i) => ({ axisId: `x${i}`, dimension: null, score: int(r, 0, 1000) / 10, testCount: int(r, 1, 4) }))
     const own = axes.map((a) => ({ id: a.axisId, gap: r1(a.score - (sum(axes.map((b) => b.score)) - a.score) / (axes.length - 1)), m: a.testCount }))
@@ -822,9 +833,9 @@ test('D-25 Begrenzer, Stärken, nächster Termin, Empfehlungen', () => {
     expect([a.date, a.overdue, a.basis]).toEqual([add(day, interval), add(day, interval) < TODAY, 'last_assessment'])
   }
   expect(nextAssessment([], [], asOf).basis).toBe('none')
-  expect(nextAssessment([], [result('plank_hold', '2026-01-15')], asOf)).toMatchObject({ date: add('2026-01-15', 90), basis: 'last_result', overdue: false })
-  expect(nextAssessment([], [result('plank_hold', '2026-01-14')], asOf).overdue).toBe(true)
-  const rec = recommendations([], [result('standing_broad_jump', add(TODAY, -120)), result('sprint_10m', add(TODAY, -119))], { sex: null, birthDate: null }, asOf)
+  expect(nextAssessment([], [amOrtstag('plank_hold', '2026-01-15')], asOf)).toMatchObject({ date: add('2026-01-15', 90), basis: 'last_result', overdue: false })
+  expect(nextAssessment([], [amOrtstag('plank_hold', '2026-01-14')], asOf).overdue).toBe(true)
+  const rec = recommendations([], [amOrtstag('standing_broad_jump', add(TODAY, -120)), amOrtstag('sprint_10m', add(TODAY, -119))], { sex: null, birthDate: null }, asOf)
   expect(rec[0].kind).toBe('add_profile_data')
   expect(rec.filter((x) => x.kind === 'retest_stale').map((x) => x.values.days)).toEqual([120])
   expect(rec.map((x) => x.priority)).toEqual([...rec.map((x) => x.priority)].sort((a, b) => a - b))
@@ -840,19 +851,19 @@ test('D-26 Erinnerungen: Fälligkeit, Überfälligkeit, Intervallvorschlag', () 
   for (let n = 0; n < 200; n++) {
     const last = add('2025-01-01', int(r, 0, 400))
     const interval = int(r, 1, 730)
-    const res = [result('plank_hold', add(last, -20)), result('plank_hold', last)]
+    const res = [amOrtstag('plank_hold', add(last, -20)), amOrtstag('plank_hold', last)]
     const now = add(last, int(r, 0, 800))
-    const d = dueTests(res, { remindersEnabled: true, reminderIntervalDays: { plank_hold: interval } }, new Date(`${now}T12:00:00Z`))
+    const d = dueTests(res, { remindersEnabled: true, reminderIntervalDays: { plank_hold: interval } }, new Date(`${now}T12:00:00`))
     expect(d).toHaveLength(1)
     expect([d[0].dueOn, d[0].overdueDays]).toEqual([add(last, interval), jdn(now) - jdn(last) - interval])
-    expect(overdueTests(res, { remindersEnabled: true, reminderIntervalDays: { plank_hold: interval } }, new Date(`${now}T12:00:00Z`)).length).toBe(jdn(now) - jdn(last) >= interval ? 1 : 0)
-    expect(overdueTests(res, { ...settings, remindersEnabled: false }, new Date(`${now}T12:00:00Z`))).toEqual([])
+    expect(overdueTests(res, { remindersEnabled: true, reminderIntervalDays: { plank_hold: interval } }, new Date(`${now}T12:00:00`)).length).toBe(jdn(now) - jdn(last) >= interval ? 1 : 0)
+    expect(overdueTests(res, { ...settings, remindersEnabled: false }, new Date(`${now}T12:00:00`))).toEqual([])
   }
   for (let n = 0; n < 200; n++) {
     let day = '2024-01-01'
     const days = [day]
     for (let i = 0; i < int(r, 0, 8); i++) days.push((day = add(day, int(r, 1, 400))))
-    const res = days.map((d) => result('plank_hold', d))
+    const res = days.map((d) => amOrtstag('plank_hold', d))
     const gaps = days.slice(1).map((d, i) => jdn(d) - jdn(days[i]))
     const own = days.length < 3 ? null : Math.round(Math.min(180, Math.max(14, med(gaps))))
     expect(suggestedIntervalDays(res, 'plank_hold')).toBe(own)
@@ -1061,9 +1072,9 @@ test('D-34 Jahreskarte: Balkenlänge und -richtung, Radarpunkte', async () => {
   if (!had) (globalThis as Record<string, unknown>).Path2D = class {}
   const r = rng(134)
   for (let n = 0; n < 40; n++) {
-    const changes = Array.from({ length: int(r, 1, 8) }, () => ({ label: 'L', change: 'c', up: r() > 0.5, percent: r() < 0.15 ? null : int(r, -300, 300) / 10, proven: r() > 0.3 }))
+    const changes = Array.from({ length: int(r, 1, 8) }, () => ({ label: 'L', change: 'c', up: r() > 0.5, percent: r() < 0.15 ? null : int(r, -300, 300) / 10, proven: r() < 0.2 ? null : r() > 0.3 }))
     const axes = Array.from({ length: int(r, 3, 7) }, () => ({ label: 'A', score: r() < 0.2 ? null : int(r, 0, 100) }))
-    const content: CardContent = { title: 't', subtitle: 's', score: 63, coverage: 'c', axes, changes, sentence: 'x', footer: 'f', caveat: 'v', labels: { proven: 'p', withinNoise: 'w', profile: 'pr', changes: 'ch' } }
+    const content: CardContent = { title: 't', subtitle: 's', coverage: 'c', axes, changes, sentence: 'x', footer: 'f', caveat: 'v', labels: { proven: 'p', withinNoise: 'w', open: 'o', profile: 'pr', changes: 'ch' } }
     const f = fakeCanvas()
     drawPerformanceCard(f.canvas, content)
     const rows = changes.slice(0, 6)
@@ -1088,7 +1099,9 @@ test('D-34 Jahreskarte: Balkenlänge und -richtung, Radarpunkte', async () => {
       near(points[i].x, p.x, 1e-6)
       near(points[i].y, p.y, 1e-6)
     })
-    expect(f.texts).toContain('63')
+    // Kein Gesamtwert auf der Karte.
+    expect(f.texts).toContain('c')
+    expect(f.texts.filter((x) => /^\d+$/.test(x))).toEqual([])
   }
   if (!had) delete (globalThis as Record<string, unknown>).Path2D
 })
@@ -1488,7 +1501,6 @@ test('D-45 Satz verdichten: Mittel, SD, Streuung in Prozent, Spannweiten', () =>
 })
 
 test('D-46 Band «± x» bei 2 bis 3 Wiederholungen ist zu eng (M-D05)', () => {
-  test.fail(true, 'Mangel M-D05: Band mit 1,96 statt t-Wert bei n = 3')
   const roms = [80, 84, 88]
   const m = fromCounterSummary(summaryOf(roms) as never, extras)
   const got = metricOf(m, 'rom')!
@@ -1497,7 +1509,6 @@ test('D-46 Band «± x» bei 2 bis 3 Wiederholungen ist zu eng (M-D05)', () => {
 })
 
 test('D-47 Änderung des Bewegungsumfangs: Urteil bei 3 gegen 3 Wiederholungen (M-D06)', () => {
-  test.fail(true, 'Mangel M-D06: romCh mit 1,96 meldet «über der Schwankung»')
   const m = fromCounterSummary(summaryOf([80, 82, 84, 84, 86, 88]) as never, extras)
   near(m.romCh!.d, 4, 1e-9)
   // Welch: t(4) · √(2²/3 + 2²/3) = 2,776 · 1,633 = 4,53 > 4
@@ -1516,7 +1527,6 @@ test('D-48 Seitenunterschied: Differenz und Vorzeichen', () => {
 })
 
 test('D-49 Seitenunterschied bei je 2 Wiederholungen (M-D07)', () => {
-  test.fail(true, 'Mangel M-D07: Seitenunterschied 4 bei n = 2 als echt gemeldet')
   // Welch df = 2: 4,303 · √(1 + 1) = 6,09 > 4
   expect(tQ(2) * Math.sqrt(2)).toBeGreaterThan(4)
   expect(sides()[0].beyond).toBe(false)

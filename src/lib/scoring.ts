@@ -3,7 +3,7 @@ import { isMetricShown } from '@/domain/retiredMetrics'
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { directionOf } from '@/data/metricDirection'
 import { basisOf } from '@/domain/comparisonBasis'
-import { protocolKey, sameProtocol } from '@/domain/protocolMatch'
+import { incomparableReason, protocolKey, sameProtocol } from '@/domain/protocolMatch'
 import { selectForResult, type RatingContext } from '@/domain/referenceSelection'
 import { GENERAL_AXIS_IDS, axisById } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
@@ -62,6 +62,26 @@ const bestKey = (m: Measurement) => {
   return [m.testSlug, m.axisId, m.metricKey, device, protocolKey(m.result)].join('|')
 }
 
+/** Trägt dieser Test grundsätzlich etwas zur Achse bei? */
+export function touchesAxis(slug: string, axisId: string): boolean {
+  const test = getTest(slug)
+  if (!test) return false
+  if (axisId in test.dimensionMetrics) return true
+  const source = axisById(axisId)?.source
+  return source?.kind === 'metric' && (source.metricKey === test.primaryMetric || test.derivedMetrics.includes(source.metricKey) || test.fields.some((f) => f.key === source.metricKey))
+}
+
+/** Liefert dieses Ergebnis den Wert, an dem die Achse hängt? */
+export function carriesAxis(result: StoredResult, axisId: string): boolean {
+  const test = getTest(result.testSlug)
+  if (!test) return false
+  const axis = axisById(axisId)
+  const metricKey = axis?.source.kind === 'metric' ? axis.source.metricKey : (test.dimensionMetrics as Record<string, string>)[axisId]
+  if (!metricKey || outdatedMetric(result, metricKey)) return false
+  const value = { ...result.values, ...result.metrics }[metricKey]
+  return value != null && Number.isFinite(value)
+}
+
 /**
  * Löst je Ergebnis alle Achsen auf, auf die es einzahlt.
  *
@@ -80,7 +100,8 @@ function toMeasurements(results: StoredResult[], axisIds: string[]): Measurement
 
   for (const result of results) {
     const test = getTest(result.testSlug)
-    if (!test) continue
+    // Unbekannte Last oder Bahnlänge: der Wert trägt keine Achse.
+    if (!test || incomparableReason(result) != null) continue
     const source = { ...result.values, ...result.metrics }
     const common = {
       testSlug: test.slug,
@@ -118,6 +139,12 @@ function toMeasurements(results: StoredResult[], axisIds: string[]): Measurement
   return out
 }
 
+/** Achse, deren Kennzahl nicht eingeordnet wird: gemessen oder nicht, sie bekommt keine Zahl. */
+export function isUnratedAxis(axisId: string): boolean {
+  const source = axisById(axisId)?.source
+  return source?.kind === 'metric' && !isMetricShown(source.metricKey)
+}
+
 export function radarProfile(
   results: StoredResult[],
   mode: ScoreMode,
@@ -134,6 +161,8 @@ export function radarProfile(
   const axisIds = axisIdsFor(disciplineId)
   const cutoff = new Date(asOf)
   cutoff.setMonth(cutoff.getMonth() - RADAR_WINDOW_MONTHS)
+  // Gibt es den Tag im Zielmonat nicht (31. August → Februar), gilt dessen letzter Tag.
+  if (cutoff.getDate() !== asOf.getDate()) cutoff.setDate(0)
 
   const all = toMeasurements(results, axisIds).filter((m) => new Date(m.performedAt) <= asOf)
 
@@ -204,6 +233,9 @@ export function radarProfile(
       }
     }
 
+    // Punktwerte ohne Quelle zählen als gemessen, aber nicht als Zahl.
+    if (!isMetricShown(m.metricKey)) score = null
+
     const entry = byAxis.get(m.axisId) ?? { scores: [], latest: m.performedAt, measured: 0 }
     entry.measured += 1
     if (new Date(m.performedAt) > new Date(entry.latest)) entry.latest = m.performedAt
@@ -270,7 +302,7 @@ function leadingFirst(a: AxisScore, b: AxisScore): number {
  */
 export function isPersonalBest(results: StoredResult[], result: StoredResult): boolean {
   const test = getTest(result.testSlug)
-  if (!test || result.score == null) return false
+  if (!test || result.score == null || incomparableReason(result) != null) return false
   const others = results.filter(
     (r) => r.testSlug === result.testSlug && r.id !== result.id && r.score != null,
   )

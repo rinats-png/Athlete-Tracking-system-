@@ -260,7 +260,7 @@ export function stairPowerWatts(bodyMassKg: number, heightM: number, seconds: nu
  * F(v): F0 = Achsenabschnitt, v0 = −F0/Sfv, Pmax = F0·v0/4 — in N/kg und
  * W/kg relativ zur Körpermasse.
  *
- * Der Messfehler ist gross (Sfv CV 14–30 %, Lindberg 2021); die Werte sind
+ * Steigung und v0 streuen stark (Sfv CV 14–30 %), Pmax mit fünf Lasten um 4–6 % (Lindberg 2021); die Werte sind
  * für den Verlauf eines Athleten gedacht, nicht als Diagnose.
  */
 export interface FvProfile {
@@ -270,20 +270,68 @@ export interface FvProfile {
   slope: number
 }
 
+/**
+ * Die Punkte des Profils, nach Last geordnet, je Last der beste Sprung. Null,
+ * wenn weniger als zwei Lasten bleiben oder ein Sprung mit mehr Last gleich
+ * hoch oder höher war (nicht maximal oder verlesen). Ob die Lasten reichen, prüft
+ * {@link samozinoJumpProfile} (Betreiberentscheidung 28).
+ */
+export function jumpProfilePoints<T extends { addedKg: number; jumpHeightCm: number }>(points: T[]): T[] | null {
+  const best = new Map<number, T>()
+  for (const p of points) if (p.jumpHeightCm > (best.get(p.addedKg)?.jumpHeightCm ?? 0)) best.set(p.addedKg, p)
+  const sorted = [...best.values()].sort((a, b) => a.addedKg - b.addedKg)
+  return sorted.length >= 2 && sorted.every((p, i) => i === 0 || p.jumpHeightCm < sorted[i - 1].jumpHeightCm)
+    ? sorted
+    : null
+}
+
+/**
+ * Kleinste schwerste Zusatzlast für ein Profil: die halbe Körpermasse, mit
+ * 2,5 kg Spielraum für übliche Scheiben. KYDON-Festlegung, hergeleitet aus
+ * einer eigenen Rechnung mit den Fehlern der Sprunghöhe nach Lindberg 2021
+ * (docs/forschung/formeln/sprungprofil-mindestlast.txt). Gesperrt wird nach der
+ * Versuchsanlage, nicht nach dem Ergebnis: eine Sperre nach dem Ergebnis lässt
+ * bevorzugt zu niedrige Werte durch. Die Zahl steht in keinem Oberflächentext —
+ * niemand soll zu einer Last aufgefordert werden.
+ */
+export const JUMP_MIN_LOAD_SHARE = 0.5
+export const JUMP_LOAD_SLACK_KG = 2.5
+
+export function jumpLoadTooLight(bodyMassKg: number, points: { addedKg: number }[]): boolean {
+  return Math.max(0, ...points.map((p) => p.addedKg)) < JUMP_MIN_LOAD_SHARE * bodyMassKg - JUMP_LOAD_SLACK_KG
+}
+
 export function samozinoJumpProfile(
   bodyMassKg: number,
   pushOffM: number,
   points: { addedKg: number; jumpHeightCm: number }[],
 ): FvProfile | null {
+  return jumpLoadTooLight(bodyMassKg, points) ? null : jumpProfileLine(bodyMassKg, pushOffM, points)
+}
+
+/**
+ * Über diesem Pmax ist das Ergebnis kein Messwert: fast gleiche Sprunghöhen trotz
+ * Zusatzlast lassen die Rechnung beliebig wachsen. KYDON-Festlegung ohne Studie
+ * und ohne Quelle: gewählt mit grossem Abstand zwischen den gerechneten Profilen
+ * der Mindestlast-Simulation (bis rund 40 W/kg) und den Ausreissern bei fast
+ * gleichen Höhen (über 200 W/kg). Eine Fachperson soll sie prüfen.
+ */
+export const JUMP_PMAX_LIMIT_W_PER_KG = 100
+
+/** Die Gerade selbst, ohne die Frage, ob die Lasten sie tragen. */
+export function jumpProfileLine(
+  bodyMassKg: number,
+  pushOffM: number,
+  points: { addedKg: number; jumpHeightCm: number }[],
+): FvProfile | null {
   if (!finite(bodyMassKg, pushOffM) || bodyMassKg <= 0 || pushOffM <= 0) return null
-  const fv = points
-    .filter((p) => finite(p.addedKg, p.jumpHeightCm) && p.addedKg >= 0 && p.jumpHeightCm > 0)
-    .map((p) => {
-      const h = p.jumpHeightCm / 100
-      const m = bodyMassKg + p.addedKg
-      return { f: m * GRAVITY * (h / pushOffM + 1), v: Math.sqrt((GRAVITY * h) / 2) }
-    })
-  if (fv.length < 2) return null
+  const usable = jumpProfilePoints(points.filter((p) => finite(p.addedKg, p.jumpHeightCm) && p.addedKg >= 0 && p.jumpHeightCm > 0))
+  if (!usable) return null
+  const fv = usable.map((p) => {
+    const h = p.jumpHeightCm / 100
+    const m = bodyMassKg + p.addedKg
+    return { f: m * GRAVITY * (h / pushOffM + 1), v: Math.sqrt((GRAVITY * h) / 2) }
+  })
   const n = fv.length
   const mv = fv.reduce((a, p) => a + p.v, 0) / n
   const mf = fv.reduce((a, p) => a + p.f, 0) / n
@@ -293,6 +341,7 @@ export function samozinoJumpProfile(
   const f0 = mf - slope * mv
   if (!(slope < 0) || !(f0 > 0)) return null
   const v0 = -f0 / slope
+  if ((f0 * v0) / 4 / bodyMassKg > JUMP_PMAX_LIMIT_W_PER_KG) return null
   return {
     f0NPerKg: f0 / bodyMassKg,
     v0Ms: v0,
@@ -309,7 +358,7 @@ export function samozinoJumpProfile(
  *
  * Nur die Indizes: Klassengrenzen sind in der Primärliteratur nicht
  * auffindbar, und der Zusammenhang mit der Ausdauerleistungsfähigkeit ist
- * schwach (r = −0,40, Sartor et al. 2016).
+ * schwach (r = −0,40 für den Dickson-Index, Sartor et al. 2016).
  */
 export function ruffierIndices(p0: number, p1: number, p2: number): { ruffier: number; dickson: number } | null {
   if (!finite(p0, p1, p2) || p0 <= 0 || p1 <= 0 || p2 <= 0) return null

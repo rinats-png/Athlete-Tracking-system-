@@ -1,7 +1,7 @@
 import { coreSlugs, type Discipline } from '@/data/sportProfiles'
 import { MAX_REQUIRED_TESTS } from '@/data/coachSettings'
 import { EMPTY_MAX_AGE, resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
-import { DIMS_OF_GOAL, FIT_ORDER, hasGear, planFit, planReviewed, type PlanFit } from '@/domain/library'
+import { DIMS_OF_GOAL, FIT_ORDER, hasGear, heldRules, libraryPlanUsable, planFit, planReviewed, ruleReviewed, type PlanFit } from '@/domain/library'
 import type { LibraryExercise, MethodRule, PlanHead, PlanWeek } from '@/domain/libraryTypes'
 import type { GateResult } from '@/domain/planGate'
 import type { RequirementGap } from '@/domain/requirementGap'
@@ -196,6 +196,7 @@ export function coachRecommendation(input: CoachInput): CoachResult {
 
   const candidates: (PlanRecommendation & { penalty: number })[] = []
   for (const plan of input.plans) {
+    if (heldRules(plan, input.rules).length > 0) continue
     const fit = planFit(plan.goal, input.discipline)
     if (fit == null || fit === 'other') continue
     const reasons: Reason[] = [{ code: fit === 'match' ? 'fit_match' : 'fit_supports', params: { goal: plan.goal } }]
@@ -221,12 +222,12 @@ export function coachRecommendation(input: CoachInput): CoachResult {
       if (beginnerPlan) reasons.push({ code: 'level_beginner', params: {} })
       else warnings.push({ code: 'level_high', params: {} })
     }
-    const unreviewedRules = plan.method_rule_ids.filter((id) => input.rules.find((r) => r.rule_id === id)?.review_status !== 'REVIEWED').length
+    const unreviewedRules = plan.method_rule_ids.filter((id) => !ruleReviewed(input.rules.find((r) => r.rule_id === id))).length
     candidates.push({ plan, fit, reasons, warnings, trainsGap, reviewed: planReviewed(plan, input.rules), unreviewedRules, totalRules: plan.method_rule_ids.length, penalty: warnings.reduce((n, w) => n + (w.code === 'phase_other' ? 2 : 1), 0) })
   }
   if (candidates.length === 0) return { ...base, status: 'no_plan' }
-  // Regel 11: ungeprüfte Pläne nur hinter dem Vorschauschalter.
-  const shown = input.mode === 'preview' ? candidates : candidates.filter((c) => c.reviewed)
+  // Regel 11: ungeprüfte Pläne nur hinter dem Vorschauschalter, zurückgehaltene nie. Dieselbe Sperre wie in der Bibliothek.
+  const shown = candidates.filter((c) => libraryPlanUsable(c.plan, input.rules, input.mode))
   if (shown.length === 0) return { ...base, status: 'unreviewed_hidden' }
   // Ein Plan für Fortgeschrittene steht unter einem Jahr Trainingsalter nie an erster Stelle.
   const tooHigh = (c: PlanRecommendation) => c.warnings.some((w) => w.code === 'level_high')

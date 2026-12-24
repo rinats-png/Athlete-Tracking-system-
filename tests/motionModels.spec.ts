@@ -408,8 +408,8 @@ test.describe('Bewegungsmodelle: Eignung aller Übungen der Bibliothek', () => {
         unsuitable++
       }
     }
-    expect(registry).toHaveLength(128)
-    expect(unsuitable).toBe(86)
+    expect(registry).toHaveLength(132)
+    expect(unsuitable).toBe(90)
     // Die neun bis R11 generisch gezählten Übungen ohne eigenes Modell, je mit Grund.
     expect(Object.keys(NOT_COUNTED)).toHaveLength(9)
     for (const id of Object.keys(NOT_COUNTED)) {

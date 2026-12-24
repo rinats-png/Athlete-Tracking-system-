@@ -27,6 +27,7 @@ import { useActiveWorkout } from '@/lib/activeWorkout'
 import { useQuickTimer, useQuickTimerOpen } from '@/lib/quickTimer'
 import { useForgottenWorkout } from '@/features/workout/useForgottenWorkout'
 import { onAutoSavedChange, readAutoSaved } from '@/lib/workoutPrefs'
+import { onPendingReportsChange, ownPendingReports } from '@/lib/pendingReports'
 import { lokalerMessbetrieb, sitzungsaktualisierungAn } from '@/lib/supabase/client'
 import { LoadablePart } from '@/features/shared/LoadablePart'
 
@@ -58,6 +59,9 @@ const QuickTimerPanel = lazy(() => Promise.all([import('@/features/workout/Quick
  * nicht aus lokalem Zustand: nach einem Reload oder einem Deep Link stimmt er
  * deshalb sofort.
  */
+/** Mit Frage oder Hinweis. Ein bestätigter Hinweis zählt wieder, solange die Meldung frisch ist (Uhr richtiggestellt). */
+const askable = (r: { ask: boolean; noticed?: boolean; day: string }) => r.ask && (!r.noticed || Date.now() - Date.parse(r.day) < 16 * 86_400_000)
+
 export function AppShell() {
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -91,6 +95,8 @@ export function AppShell() {
     window.addEventListener(PUSH_CHANGED, look)
     return () => window.removeEventListener(PUSH_CHANGED, look)
   }, [])
+  const [pendingAsk, setPendingAsk] = useState(() => ownPendingReports().some(askable))
+  useEffect(() => onPendingReportsChange(() => setPendingAsk(ownPendingReports().some(askable))), [])
   const timer = useQuickTimer()
   const [timerOpen, setTimerOpen] = useQuickTimerOpen()
   // Auf dem eigenen Bildschirm der Einheit (und in der Zusammenfassung) braucht es die Leiste nicht.
@@ -152,7 +158,7 @@ export function AppShell() {
             {t('storage.blocked')}
           </p>
         )}
-        {(loadReport.migratedFrom != null || (loadReport.fromNewerVersion && !overtaken) || loadReport.rejected.length > 0) && (
+        {(loadReport.migratedFrom != null || (loadReport.fromNewerVersion && !overtaken) || loadReport.rejected.length > 0 || loadReport.repaired.length > 0) && (
           <LoadablePart>
             <DataLoadNotice />
           </LoadablePart>
@@ -167,7 +173,7 @@ export function AppShell() {
         <PaymentNotice />
         <AdminBar />
         <AnalyticsConsentStrip />
-        {autoSaved && (
+        {(autoSaved || pendingAsk) && (
           <LoadablePart>
             <ForgottenNotice />
           </LoadablePart>

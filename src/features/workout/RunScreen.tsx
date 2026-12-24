@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
+import { planMode } from '@/domain/planMode'
+import { lockedUnitPath } from '@/domain/selfMadePlan'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Flag, Pause, Play, X } from 'lucide-react'
@@ -18,6 +21,7 @@ import { formatNumber } from '@/lib/format'
 import { LiveHr } from '@/features/plan/LiveHr'
 import { useLocale } from '@/features/shared/useLocale'
 import { cn } from '@/lib/utils'
+import { useTypedNumbers } from './useTypedNumbers'
 import { useWorkoutSession } from './useWorkoutSession'
 import { WorkoutConflict } from './WorkoutConflict'
 import { FinishSheet } from './FinishSheet'
@@ -81,7 +85,7 @@ export function RunScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { data: app, logFreeSession, importActivities } = useAppData()
+  const { data: app, logFreeSession, importActivities, trainingBlocks } = useAppData()
   // Aus dem Player gestartet: Vorgaben der geplanten Einheit, Rückweg, Plantext.
   const [params] = useSearchParams()
   const back = safeBack((readActiveWorkout()?.data as RunData | undefined)?.back ?? params.get('back'))
@@ -93,6 +97,7 @@ export function RunScreen() {
     workM: Number(params.get('workM')) > 0 ? Number(params.get('workM')) : 400,
     restS: Number(params.get('restS')) > 0 ? Number(params.get('restS')) : 90,
   }))
+  const typed = useTypedNumbers((k: keyof RunIntervalSpec, v) => setSpec((s) => ({ ...s, [k]: v })))
   const title = mode === 'intervals' ? t('workout.run.intervalsTitle', { reps: spec.reps, m: spec.workM }) : t('workout.run.freeTitle')
   const run = useWorkoutSession({ kind: 'run', title, path: PATH, autoStart: false, parentPath: back })
   const data = (run.workout?.data as RunData | null) ?? null
@@ -181,6 +186,8 @@ export function RunScreen() {
     if (data) run.setData({ ...data, run: { ...data.run, last: null } })
     run.resume()
   }
+  /** Wohin das Ergebnis geht: zurück in den Player, wenn er es annimmt; sonst ins Trainingslog. */
+  const home = back && !lockedUnitPath(back, trainingBlocks, planMode(import.meta.env?.VITE_TRAINING_PLAN)) ? back : null
   const save = (rpe: number, extra?: { result: WorkoutResult; note: string }) => {
     if (!run.workout || !data) return
     const now = Date.now()
@@ -193,16 +200,16 @@ export function RunScreen() {
     const distanceM = extra?.result.distanceM != null ? (extra.result.distanceM >= 10 ? extra.result.distanceM : null) : measuredM
     const result = extra ? { ...extra.result, distanceM } : null
     // Aus dem Player: die Einheit trägt dort die Last — hier kein zweiter Tagebucheintrag.
-    if (!back && !logFreeSession({ day, title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : distanceM != null ? { distanceM } : undefined, note: extra?.note })) return
+    if (!home && !logFreeSession({ day, title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : distanceM != null ? { distanceM } : undefined, note: extra?.note })) return
     if (distanceM != null) {
       importActivities([{ id: `kydon-run-${run.workout.startedAt}`, source: 'other', startedAt, day, hour: new Date(run.workout.startedAt).getHours(), sport: 'run', name: run.workout.title, distanceM, movingS: moving, elapsedS: Math.round((now - run.workout.startedAt) / 1000), avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, elevM: null, gear: null, calories: null, cadence: null }])
     }
     run.clear()
-    if (back) {
-      navigate(back, { state: { fromWorkout: { durationMin, rpe, distanceM, rounds: result?.rounds ?? null, reps: result ? totalReps(result) : null, note: extra?.note.trim(), hr } } })
+    if (home) {
+      navigate(home, { state: { fromWorkout: { durationMin, rpe, distanceM, rounds: result?.rounds ?? null, reps: result ? totalReps(result) : null, note: extra?.note.trim(), hr } } })
       return
     }
-    const s: SummaryState = { title: run.workout.title, kind: 'run', durationMin, rpe, hr: hr ? { avg: hr.avg, max: hr.max } : null, summary: null, distanceM, rounds: result?.rounds ?? null, reps: result ? totalReps(result) : null, splits: data.run.splits, back: '/plan' }
+    const s: SummaryState = { title: run.workout.title, kind: 'run', durationMin, movingS: moving, rpe, hr: hr ? { avg: hr.avg, max: hr.max } : null, summary: null, distanceM, rounds: result?.rounds ?? null, reps: result ? totalReps(result) : null, splits: data.run.splits, back: '/plan' }
     navigate('/plan/fertig', { state: s })
   }
 
@@ -222,7 +229,7 @@ export function RunScreen() {
     const field = (k: keyof RunIntervalSpec, label: string) => (
       <label className="block text-[13px]">
         <span className="label-tag">{label}</span>
-        <input type="number" inputMode="numeric" min={RUN_LIMITS[k].min} max={RUN_LIMITS[k].max} value={spec[k]} onChange={(e) => setSpec((s) => ({ ...s, [k]: Number(e.target.value) }))} data-testid={`run-${k}`} className="mt-1.5 block min-h-12 w-full rounded-md border border-line bg-surface px-3 text-[18px]" />
+        <CheckedNumberInput whole required min={RUN_LIMITS[k].min} max={RUN_LIMITS[k].max} value={typed.shown(k, spec[k])} onValue={(v) => typed.type(k, v)} data-testid={`run-${k}`} className="mt-1.5 block min-h-12 w-full rounded-md border border-line bg-surface px-3 text-[18px]" />
       </label>
     )
     return (
@@ -252,7 +259,7 @@ export function RunScreen() {
           {t('workout.voice')}
         </label>
         <div className="sticky bottom-[calc(var(--bottom-nav-h,0px)+env(safe-area-inset-bottom)+0.75rem)] z-[55] mt-6">
-          <button type="button" onClick={start} disabled={!!run.conflict} data-testid="run-start" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold disabled:opacity-45">
+          <button type="button" onClick={start} disabled={!!run.conflict || (mode === 'intervals' && typed.open)} data-testid="run-start" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold disabled:opacity-45">
             <Play size={20} aria-hidden />{t('workout.start')}
           </button>
         </div>

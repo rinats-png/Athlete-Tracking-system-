@@ -123,7 +123,7 @@ export interface TelemetrySummary {
   trackingLosses: number
   /** Davon länger als die Glättung überbrückt (> `longLossS`). */
   longTrackingLosses: number
-  /** Summe der Zeit ohne nötige Gelenke beim Zählen (s). */
+  /** Summe der Zeit ohne nötige Gelenke beim Zählen (s), auch wenn sie schon beim Start fehlten. */
   lostS: number
   joints: Partial<Record<BodyPoint, JointVisibility>>
   /** Mittlere Sichtbarkeit über die nötigen Gelenke (besser sichtbare Seite). */
@@ -333,6 +333,8 @@ export function createTelemetry(opts: TelemetryOptions = {}): CameraTelemetry {
   let longLosses = 0
   let lostS = 0
   let lostSince: number | null = null
+  /** Ging der offenen Lücke ein sichtbares Bild voraus? Sonst zählt sie nur als Zeit, nicht als Verlust. */
+  let lossCounted = false
   let tracked: boolean | null = null
   let setupStart: number | null = null
   let countStart: number | null = null
@@ -364,7 +366,7 @@ export function createTelemetry(opts: TelemetryOptions = {}): CameraTelemetry {
     if (lostSince == null) return
     const d = Math.max(0, (t - lostSince) / 1000)
     lostS += d
-    if (d > LONG_LOSS_S) longLosses++
+    if (lossCounted && d > LONG_LOSS_S) longLosses++
     lostSince = null
   }
   const closeStageClock = (t: number | null) => {
@@ -413,8 +415,12 @@ export function createTelemetry(opts: TelemetryOptions = {}): CameraTelemetry {
         if (tracked === true && !isTracked) {
           losses++
           lostSince = f.t
+          lossCounted = true
         } else if (tracked === false && isTracked) closeLoss(f.t)
-        else if (tracked == null && !isTracked) lostSince = f.t
+        else if (tracked == null && !isTracked) {
+          lostSince = f.t
+          lossCounted = false
+        }
         tracked = isTracked
       }
       recent.push([f.t, f.procMs, f.latencyMs ?? NaN, f.presented ?? NaN, lm ? 1 : 0])
@@ -524,7 +530,7 @@ export function createTelemetry(opts: TelemetryOptions = {}): CameraTelemetry {
         poseShare: frames > 0 ? poseFrames / frames : null,
         trackedShare: frames > 0 ? trackedFrames / frames : null,
         trackingLosses: losses,
-        longTrackingLosses: longLosses + (openLoss > LONG_LOSS_S ? 1 : 0),
+        longTrackingLosses: longLosses + (lossCounted && openLoss > LONG_LOSS_S ? 1 : 0),
         lostS: lostS + openLoss,
         joints: jointOut,
         meanVisibility: visN > 0 ? visSum / visN : null,

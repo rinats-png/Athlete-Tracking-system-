@@ -12,10 +12,10 @@ export type UnitSystem = 'metric' | 'imperial'
  * Formatierer die Zeitzone beim Anlegen festhält.
  */
 const DATE_FORMATS = new Map<string, Intl.DateTimeFormat>()
-function dayFormat(locale: AppLocale): Intl.DateTimeFormat {
-  const key = `${locale}|${new Date().getTimezoneOffset()}`
+function dayFormat(locale: AppLocale, utc = false): Intl.DateTimeFormat {
+  const key = `${locale}|${utc ? 'UTC' : new Date().getTimezoneOffset()}`
   let format = DATE_FORMATS.get(key)
-  if (!format) DATE_FORMATS.set(key, (format = new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short', year: 'numeric' })))
+  if (!format) DATE_FORMATS.set(key, (format = new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short', year: 'numeric', timeZone: utc ? 'UTC' : undefined })))
   return format
 }
 
@@ -125,7 +125,20 @@ export function formatSigned(value: number | null | undefined, locale: AppLocale
 
 export function formatDate(iso: string | null | undefined, locale: AppLocale): string {
   if (!iso) return '—'
-  return dayFormat(locale).format(new Date(iso))
+  return dayFormat(locale, CALENDAR_DAY.test(iso)).format(new Date(iso))
+}
+
+/**
+ * Eine Tagesangabe («2026-01-15», auch als 12 Uhr UTC geschrieben) bezeichnet den Tag
+ * selbst, keinen Zeitpunkt: in Ortszeit stünde ab UTC+12 der Folgetag da.
+ */
+const CALENDAR_DAY = /^\d{4}-\d{2}-\d{2}(T12:00(:00(\.000)?)?Z)?$/
+
+/** Referenzstand; tragen zwei verschiedene Stände denselben Tag, steht die Uhrzeit dabei. */
+export function formatVersion(version: string | null | undefined, other: string, locale: AppLocale): string {
+  const day = formatDate(version, locale)
+  if (!version || version === other || version.slice(0, 10) !== other.slice(0, 10) || !version.includes('T')) return day
+  return `${day}, ${new Date(version).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}`
 }
 
 /** "vor 3 Monaten" — im Diagnostikkontext die wichtigere Zeitangabe. */
@@ -202,8 +215,14 @@ export function formatMeasurement(
         : // Gemessen wird auf halbe und Zehntelzentimeter: 42,5 cm sind nicht 43 cm.
           { value: formatNumber(value, locale, Number.isInteger(Math.round(value * 10) / 10) ? 0 : 1), unit: 'cm' }
 
+    case 'W/kg':
+    case 'Index':
+      // Eine Stelle auch ab 10: «29 W/kg» neben «29,46» im selben Ergebnis widerspricht sich.
+      return { value: formatNumber(value, locale, value < 10 ? 2 : 1), unit }
+
     default:
-      return { value: formatNumber(value, locale, value < 10 ? 2 : 0), unit }
+      // Gemessene Nachkommastellen bleiben, sonst stünde oben «12» und darunter «12,26».
+      return { value: value < 10 ? formatNumber(value, locale, 2) : formatAmount(value, locale), unit }
   }
 }
 

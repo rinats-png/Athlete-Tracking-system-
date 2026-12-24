@@ -1,3 +1,5 @@
+import type { GapKind } from '@/domain/testGaps'
+import type { MaxAgeSettings } from '@/domain/testMaxAge'
 import { athleteRows, type AthleteRow, type AttentionReason } from '@/domain/coach'
 import { patternKnown, unratedColumns, groupHeatmap, type HeatmapCell, type HeatmapColumn } from '@/domain/groupHeatmap'
 import type { StoredAthlete, StoredTestDay } from '@/lib/store/localStore'
@@ -31,6 +33,12 @@ export interface PriorityAthlete {
   reason: AttentionReason
   /** Tage seit dem fälligen Termin, nur bei `overdue`. */
   daysOverdue: number | null
+  /** Die fallenden Tests, nur bei `declining`. */
+  declining?: string[]
+  /** Die häufigste Lücke, nur bei `thin_data`. */
+  gap?: GapKind
+  /** Athlet ohne Sportart: der Text spricht dann von Tests, nicht von Kerntests. */
+  noSport?: boolean
 }
 
 export interface TodayMatrix {
@@ -97,8 +105,8 @@ export const PRIORITY_LIMIT = 3
 export const MATRIX_ATHLETES = 5
 export const MATRIX_AXES = 4
 
-export function coachToday(athletes: StoredAthlete[], testDays: StoredTestDay[], asOf: Date = new Date()): CoachToday {
-  const rows = athleteRows(athletes, asOf)
+export function coachToday(athletes: StoredAthlete[], testDays: StoredTestDay[], asOf: Date = new Date(), maxAge?: MaxAgeSettings): CoachToday {
+  const rows = athleteRows(athletes, asOf, maxAge)
   const status: TeamStatus = { current: 0, review: 0, overdue: 0, total: rows.length }
   for (const row of rows) status[bucketOf(row)]++
 
@@ -108,7 +116,7 @@ export function coachToday(athletes: StoredAthlete[], testDays: StoredTestDay[],
     .map((r) => {
       const reason = REASON_RANK.find((x) => r.attention.includes(x)) ?? r.attention[0]
       const overdueBy = reason === 'overdue' && r.nextAssessmentOn ? Math.max(0, Math.round(dayNumber(today) - dayNumber(r.nextAssessmentOn))) : null
-      return { id: r.id, name: r.name, reason, daysOverdue: overdueBy, count: r.attention.length }
+      return { id: r.id, name: r.name, reason, daysOverdue: overdueBy, count: r.attention.length, ...(reason === 'declining' && { declining: r.declining }), ...(reason === 'thin_data' && r.basis.thinGap && { gap: r.basis.thinGap, noSport: !r.basis.sport }) }
     })
     .sort((a, b) => b.count - a.count || REASON_RANK.indexOf(a.reason) - REASON_RANK.indexOf(b.reason) || a.name.localeCompare(b.name))
     .slice(0, PRIORITY_LIMIT)

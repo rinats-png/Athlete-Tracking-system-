@@ -1,11 +1,11 @@
 import { unratedAxesBlocking } from '@/domain/performanceScore'
 import { athleteNames, teamRoster } from '@/domain/athleteName'
-import { readinessScore } from '@/domain/readiness'
+import { answeredKey, readinessScore } from '@/domain/readiness'
 import { radarProfile } from '@/lib/scoring'
 import { limiters } from '@/domain/insights'
 import { requirementGap } from '@/domain/requirementGap'
 import type { StoredAthlete } from '@/lib/store/localStore'
-import { localDay } from '@/domain/diary'
+import { localDay, resultDay } from '@/domain/diary'
 import { ratingContextOf } from '@/domain/referenceSelection'
 
 /**
@@ -31,7 +31,7 @@ export interface AvailabilitySignal {
   athleteId: string
   name: string
   status: AvailabilityStatus
-  /** Der jüngste Wert, 0–100. */
+  /** Der jüngste Wert, 0–100. Nur für Reihenfolge und Signal; keine Anzeige. */
   latest: number | null
   /** Median der Werte davor. */
   baseline: number | null
@@ -77,11 +77,13 @@ export function availabilitySignals(athletes: StoredAthlete[]): AvailabilitySign
   const names = athleteNames(athletes)
   return teamRoster(athletes)
     .map((athlete): AvailabilitySignal => {
-      const scored = athlete.assessments
+      const answered = athlete.assessments
         .filter((a) => a.readiness != null)
         .sort((a, b) => a.performedOn.localeCompare(b.performedOn))
-        .map((a) => ({ on: a.performedOn, score: readinessScore(a.readiness).score }))
-        .filter((e): e is { on: string; score: number } => e.score != null)
+        .map((a) => ({ on: a.performedOn, score: readinessScore(a.readiness).score, key: answeredKey(a.readiness) }))
+        .filter((e): e is { on: string; score: number; key: string } => e.score != null)
+      // Nur Termine mit denselben beantworteten Fragen wie der jüngste (KYDON-Regel).
+      const scored = answered.filter((e) => e.key === answered[answered.length - 1].key)
       const name = names.get(athlete.id) ?? ''
       if (scored.length < AVAILABILITY_MIN_POINTS) {
         return {
@@ -120,7 +122,7 @@ export function availabilitySignals(athletes: StoredAthlete[]): AvailabilitySign
 
 /**
  * «Heute» als Ortstag des Geräts (R11.5). Der Tag der ersten Messung kommt
- * aus `performedAt` — dort Mittag Ortszeit, sein UTC-Datum ist der Ortstag.
+ * ebenso als Ortstag aus `performedAt` (`resultDay`).
  */
 function toDayString(at: Date): string {
   return localDay(at)
@@ -150,7 +152,7 @@ export function newcomerSignals(athletes: StoredAthlete[], asOf: Date = new Date
     // solange man zur falschen Zeit hinschaut.
     //
     // Gemeint war immer der Kalendertag: heute gemessen heisst 0 Tage.
-    const daysSinceFirst = daysBetween(firstAt.slice(0, 10), toDayString(asOf))
+    const daysSinceFirst = daysBetween(resultDay(firstAt), toDayString(asOf))
     if (daysSinceFirst < 0 || daysSinceFirst > NEWCOMER_DAYS) continue
 
     const disciplineId = athlete.profile.disciplineId
@@ -160,7 +162,7 @@ export function newcomerSignals(athletes: StoredAthlete[], asOf: Date = new Date
     out.push({
       athleteId: athlete.id,
       name: names.get(athlete.id) ?? '',
-      firstOn: firstAt.slice(0, 10),
+      firstOn: resultDay(firstAt),
       daysSinceFirst,
       results: scored.length,
       axesCovered: axes.filter((a) => a.score != null).length,

@@ -124,7 +124,7 @@ export function groupHeatmap(athletes: StoredAthlete[], asOf: Date = new Date())
         covered,
         openCount,
         openShare,
-        pattern: openCount >= PATTERN_MIN_ATHLETES && openShare != null && openShare >= PATTERN_MIN_SHARE,
+        pattern: openCount >= PATTERN_MIN_ATHLETES && covered > 0 && openCount / covered >= PATTERN_MIN_SHARE,
       }
     })
 

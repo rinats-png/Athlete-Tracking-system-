@@ -307,20 +307,32 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
   },
   {
     slug: 'taaa_test',
-    primaryMetric: 'taaaScore',
-    primaryUnit: "Punkte",
+    primaryMetric: 'taaa_kicks_mean',
+    primaryUnit: "Kicks",
     fields: [
-      { key: 'taaaScore', type: 'number', unit: "Punkte", required: true, min: 0, max: 1000, step: 1 },
+      // Gültige Tritte je Intervall (10.1371/journal.pone.0264910); alte Punktwerte: `FORMER_DEFINITION` in testCatalog.ts.
+      ...[1, 2, 3, 4, 5, 6].map((n) => ({ key: `taaaKicks${n}`, type: 'integer' as const, unit: "Kicks", required: true, min: 0, max: 60 })),
       { key: 'hrDifference', type: 'integer', unit: "bpm", required: false, min: 0, max: 120 },
     ],
     protocol: { mode: 'attempts', attempts: 1 },
     requiresBodyWeight: false,
-    derivedMetrics: [],
+    derivedMetrics: ['taaa_kicks_mean', 'taaa_kicks_max', 'taaa_kicks_min', 'taaa_fatigue_percent'],
+    // Nur mit allen sechs Intervallen: Ein fehlendes ist nicht null Tritte.
+    derive: (values, _ctx, put) => {
+      const kicks = [1, 2, 3, 4, 5, 6].map((n) => values[`taaaKicks${n}`])
+      if (!kicks.every(Number.isFinite)) return
+      const total = kicks.reduce((sum, k) => sum + k, 0)
+      const [max, min] = [Math.max(...kicks), Math.min(...kicks)]
+      put('taaa_kicks_mean', total / 6)
+      put('taaa_kicks_max', max)
+      put('taaa_kicks_min', min)
+      if (total > 0) put('taaa_fatigue_percent', ((max - min) / total) * 100)
+    },
     sortOrder: 724,
     name: { de: "TAAA-Test (Taekwondo)", en: "TAAA test (taekwondo)" },
     shortName: { de: "TAAA", en: "TAAA" },
     summary: { de: "Kombinierter aerober, anaerober und Agility-Test mit Shuttles und Roundhouse-Kicks.", en: "Combined aerobic, anaerobic and agility test with shuttles and roundhouse kicks." },
-    instructions: { de: "Zwischen zwei 4 m entfernten Linien shutteln. Innerhalb jedes 20-s-Arbeitsintervalls die definierte Shuttle-/Kick-Sequenz durchführen. Roundhouse-Kicks beidbeinig gemäß Vorgabe.", en: "Shuttle between two lines 4 m apart. Within each 20-s work interval, perform the defined shuttle/kick sequence. Roundhouse kicks with both legs as specified." },
+    instructions: { de: "Zwischen zwei 4 m entfernten Linien shutteln. In jedem 20-s-Intervall an jeder Linie ein Halbkreistritt mit jedem Bein. Gezählt werden die gültigen Tritte je Intervall.", en: "Shuttle between two lines 4 m apart. In each 20 s interval, one roundhouse kick with each leg at every line. The valid kicks per interval are counted." },
     equipmentIds: [['measured_course'], ['kick_target'], ['audio_protocol'], ['heart_rate_monitor']],
     equipment: { de: "Vermessene Strecke mit zwei Linien im Abstand von 4 m, Kickziel, Audio-Protokoll, Pulsmesser", en: "Measured course with two lines 4 m apart, kick target, audio protocol, heart rate monitor" },
   },
@@ -588,7 +600,7 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
     sortOrder: 738,
     name: { de: "Einbeinsprung auf Weite", en: "Single-leg hop for distance" },
     shortName: { de: "Einbeinsprung", en: "Single-leg hop" },
-    summary: { de: "Unilaterale horizontale Explosivkraft und funktionelle Symmetrie.", en: "Unilateral horizontal explosive strength and functional symmetry." },
+    summary: { de: "Unilaterale horizontale Explosivkraft und Seitenunterschied der Sprungweite.", en: "Unilateral horizontal explosive strength and the side difference in jump distance." },
     instructions: { de: "Auf einem Bein hinter Linie stehen. Maximal vorwärts springen. Auf demselben Bein stabil landen und Position halten.", en: "Stand on one leg behind the line. Jump forward maximally. Land stably on the same leg and hold the position." },
     equipmentIds: [['tape_measure']],
     equipment: { de: "Massband, ebene Fläche", en: "Tape measure, level ground" },
@@ -651,7 +663,7 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
     sortOrder: 741,
     name: { de: "1000-m-Lauf", en: "1000 m run" },
     shortName: { de: "1000 m", en: "1000 m" },
-    summary: { de: "Allgemeine aerobe Laufleistung in Ruderjugend-Testbatterien.", en: "General aerobic running performance in youth rowing test batteries." },
+    summary: { de: "Zeitlauf über 1000 m.", en: "A 1000 m time trial." },
     instructions: { de: "1.000 m maximal laufen. Zeit erfassen.", en: "Run 1,000 m at maximal effort. Record the time." },
     equipmentIds: [['track', 'measured_course'], ['stopwatch']],
     equipment: { de: "Laufbahn oder vermessene Strecke, Stoppuhr", en: "Running track or measured course, stopwatch" },
@@ -742,7 +754,7 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
     sortOrder: 753,
     name: { de: "Liegestütz-Berührungstest (CKCUEST)", en: "Closed kinetic chain upper extremity stability test (CKCUEST)" },
     shortName: { de: "CKCUEST", en: "CKCUEST" },
-    summary: { de: "Geschlossene kinetische Kette: Schulterstabilität, Schnelligkeit und Oberkörperkontrolle.", en: "Closed kinetic chain: shoulder stability, speed and upper-body control." },
+    summary: { de: "Geschlossene kinetische Kette: Zahl der Berührungen im Stütz.", en: "Closed kinetic chain: number of touches in the support position." },
     instructions: { de: "Liegestützposition mit Händen auf den Markierungen. Auf Start abwechselnd mit einer Hand die gegenüberliegende Markierung berühren. 15 s lang maximal viele gültige Berührungen.", en: "Assume the push-up position with hands on the markers. On start, alternately touch the opposite marker with one hand. Maximum number of valid touches in 15 s." },
     equipmentIds: [['mat'], ['cones'], ['stopwatch']],
     equipment: { de: "Matte, Markierungen im Abstand von 91,4 cm, Stoppuhr", en: "Mat, markers 91.4 cm apart, stopwatch" },
@@ -792,7 +804,7 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
     sortOrder: 755,
     name: { de: "Exzentrische Adduktorenkraft", en: "Eccentric adductor strength" },
     shortName: { de: "Adduktoren exz.", en: "Adductors ecc." },
-    summary: { de: "Exzentrische Adduktorenkraft, relevant für Leistungsverfolgung und Leistenfunktion.", en: "Eccentric adductor strength, relevant for performance tracking and groin function." },
+    summary: { de: "Exzentrische Adduktorenkraft.", en: "Eccentric adductor strength." },
     instructions: { de: "Standardisierte Seitenlage/Rückenlage gemäß gewähltem Protokoll. Dynamometer an definierter Stelle ansetzen. Maximale Adduktion gegen zunehmenden externen Druck halten.", en: "Standardised side-lying/supine position according to the chosen protocol. Apply the dynamometer at a defined point. Hold maximal adduction against increasing external pressure." },
     equipmentIds: [['force_sensor']],
     equipment: { de: "Handheld-Dynamometer oder fixiertes Kraftsystem", en: "Handheld dynamometer or fixed force system" },

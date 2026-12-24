@@ -107,7 +107,7 @@ export const FUEL_SOURCES: Record<string, FuelSource> = {
   reale2017: {
     id: 'reale2017',
     citation: 'Reale, Slater & Burke (2017). Acute-weight-loss strategies for combat sports and applications to Olympic success. Int J Sports Physiol Perform 12(2):142–151',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/28316263/',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/27347784/',
   },
   mountjoy2023: {
     id: 'mountjoy2023',
@@ -117,7 +117,7 @@ export const FUEL_SOURCES: Record<string, FuelSource> = {
   costa2017: {
     id: 'costa2017',
     citation: 'Costa et al. (2017). Systematic review: exercise-induced gastrointestinal syndrome — implications for health and intestinal disease. Aliment Pharmacol Ther 46(3):246–265',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/28177715/',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/28589631/',
   },
 }
 
@@ -274,7 +274,7 @@ export const FUEL_RULES: FuelRule[] = [
     intra: 'between_bouts',
     carbLoad: null,
     tournament: true,
-    evidence: ev('low', ['thomas2016'], 'extrapolation', 'related_sport'),
+    evidence: ev('low', ['thomas2016'], 'extrapolation', 'general_athlete', '1.0.1'),
   },
   // --- Teamsport (Stufe 4)
   {
@@ -329,6 +329,6 @@ export const FUEL_RULES: FuelRule[] = [
     carbsPerKg: [3, 7],
     intra: 'breaks',
     carbLoad: null,
-    evidence: ev('low', ['thomas2016'], 'extrapolation', 'related_sport'),
+    evidence: ev('low', ['thomas2016'], 'extrapolation', 'general_athlete', '1.0.1'),
   },
 ]

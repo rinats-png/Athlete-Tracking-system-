@@ -111,13 +111,16 @@ test.describe('SJFT nach Altersklasse', () => {
 })
 
 test.describe('Klassifikationen für vorhandene Tests', () => {
-  test('die Cooper-Stufen sind zurückgezogen — die Distanz bleibt ohne Fremdvergleich', () => {
+  test('die Cooper-Stufen sind zurückgezogen — neue Gruppen geben nur Mittel oder Orientierung, keine Stufe', () => {
     for (const age of [25, 45]) {
-      expect(compareToReferences('cooper_12min', 'distanceM', 2200, 'higher_is_better', 'male', age, null)).toEqual([])
+      const gruppen = compareToReferences('cooper_12min', 'distanceM', 2200, 'higher_is_better', 'male', age, null)
+      expect(gruppen.map((g) => g.entry.id)).toEqual(['cooper-korea-male'])
+      expect(gruppen[0].band).toBeNull()
     }
+    expect(compareToReferences('cooper_12min', 'distanceM', 2200, 'higher_is_better', 'male', 60, null)).toEqual([])
     const rating = rateResult(result('cooper_12min', { distanceM: 2200 }), context([]))
     expect(rating.level).toBeNull()
-    expect(rating.gap).toBe('reference_withdrawn')
+    expect(rating.gap).toBe('mean_only')
   })
 
   test('der SWFT hat keinen Fremdvergleich — die Quelle wirft auf eine Puppe', () => {

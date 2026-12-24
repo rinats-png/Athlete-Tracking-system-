@@ -1,3 +1,4 @@
+import { rankShort } from '../src/domain/rankDisplay'
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { pruefeReferenzbasis } from '../src/data/referenceBase/check'
@@ -12,10 +13,8 @@ import { ARCHIVED_REFERENCES, referenceAt } from '../src/data/referencesArchive'
 import { referencesFromBase, withheldFromBase } from '../src/data/referencesBase'
 import { WITHDRAWN_REFERENCES } from '../src/data/referencesWithdrawn'
 import { directionOf } from '../src/data/metricDirection'
-import {
-  formerRatingOf, ratingContextOf, referenceStampOf, selectReferences, subjectOf,
-  type MainSport, type SubjectContext,
-} from '../src/domain/referenceSelection'
+import { ratingContextOf, referenceStampOf, selectReferences, subjectOf, type MainSport, type SubjectContext } from '../src/domain/referenceSelection'
+import { formerRatingOf } from '../src/domain/referenceHistory'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { mitStufe, withReference } from './referenceFixture'
 
@@ -63,7 +62,9 @@ test.describe('Pflichtfelder', () => {
 
   test('jeder Eintrag trägt Kategorien, die zu seinen Merkmalen passen', () => {
     const je = (kohorte: string) => new Set(REFERENZBASIS.eintraege.filter((e) => e.gruppe.kohorte === kohorte).map((e) => e.kategorien.join()))
-    expect([...je('population')]).toEqual(['R3'])
+    // R2 nur, wo die Quelle Männer und Frauen zusammen ausweist.
+    expect([...je('population')].sort()).toEqual(['R2', 'R3'])
+    expect(REFERENZBASIS.eintraege.filter((e) => e.kategorien.includes('R2')).every((e) => e.geschlecht === 'all')).toBe(true)
     expect([...je('athlete')].sort()).toEqual(['R4', 'R4,R5', 'R4,R6'])
     const m = { kohorte: 'population', alter: false, geschlecht: false, niveau: false, position: false } as const
     expect(kategorienAus(m)).toEqual(['R1'])
@@ -277,7 +278,7 @@ function gespeichert(over: Partial<StoredResult> = {}): StoredResult {
 const KIND = { sex: 'male' as const, birthDate: null, disciplineIds: [] }
 const REGEL = 'grip-dodds-male-10'
 /** Ein gedachter früherer Stand, an dem die Regel anders aussah. */
-const FRUEHER = '2026-12-01'
+const FRUEHER = REFERENZSTAENDE[0].version
 
 /** Tauscht die aktive Fassung der Regel (null = zurückgezogen) und legt die bisherige ins Archiv. */
 function nachAenderung<T>(neu: ((e: ReferenceEntry) => ReferenceEntry) | null, run: () => T): T {
@@ -343,7 +344,7 @@ test.describe('Bauprüfung der Referenzstände', () => {
     pruefeStaende({ version: REFERENCE_VERSION, aktiv: REFERENCES, staende: REFERENZSTAENDE, archiv: ARCHIVED_REFERENCES, zurueckgezogen: WITHDRAWN_REFERENCES, ...over }).join('\n')
   const NEU = '2099-01-01'
   /** Eine Regel ohne frühere Fassung im Archiv. */
-  const STANDREGEL = GROSS
+  const STANDREGEL = REFERENCES.find((e) => ruleIdOf(e) === e.id && !ARCHIVED_REFERENCES.some((a) => a.entry.id === e.id))!.id!
   const alt = REFERENCES.find((e) => e.id === STANDREGEL)!
   const geaendert = REFERENCES.map((e) => (e === alt ? { ...e, ageMax: 11 } : e))
   const entfernt = REFERENCES.filter((e) => e !== alt)
@@ -396,6 +397,7 @@ test('Ergebnisansicht nennt die damalige Einordnung neben der heutigen', async (
   } as StoredResult
   const damals = formerRatingOf(r)!
   expect(damals.level).not.toBeNull()
+  expect(rankShort(damals.comparison)).toMatch(/^P\d+–P\d+$/)
   const data = emptyData()
   Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '2016-01-10' })
   data.athletes[0].results = [r]
@@ -405,5 +407,5 @@ test('Ergebnisansicht nennt die damalige Einordnung neben der heutigen', async (
     localStorage.setItem('kydon.mode', 'guest')
   }, data)
   await page.goto('/ergebnis/r1', { waitUntil: 'domcontentloaded' })
-  await expect(page.getByTestId('former-rating')).toContainText(`P${Math.round(damals.comparison.percentile!)}`)
+  await expect(page.getByTestId('former-rating')).toContainText(rankShort(damals.comparison)!)
 })

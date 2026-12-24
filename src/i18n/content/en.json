@@ -411,6 +411,10 @@
     "en": "Swim technique",
     "de": "Schwimmtechnik"
   },
+  "Stroke length times speed (stroke index). Separates two swimmers with equal endurance.": {
+    "en": "Stroke length times speed (stroke index). Separates two swimmers with equal endurance.",
+    "de": "Zuglänge mal Geschwindigkeit (Stroke Index). Trennt zwei Schwimmer mit gleicher Ausdauer."
+  },
   "Stroke length and stroke rate at the same pace. KYDON does not score technique.": {
     "en": "Stroke length and stroke rate at the same pace. KYDON does not score technique.",
     "de": "Zuglänge und Zugfrequenz bei gleichem Tempo. KYDON bewertet die Technik nicht."
@@ -1091,9 +1095,9 @@
     "en": "Illinois",
     "de": "Illinois"
   },
-  "Standardised agility course of 10 × 5 m including a slalom. The faster of two runs counts.": {
-    "en": "Standardised agility course of 10 × 5 m including a slalom. The faster of two runs counts.",
-    "de": "Standardisierter Wendigkeitsparcours über 10 × 5 m mit Slalom. Der schnellere von zwei Läufen zählt."
+  "Standardised agility course on a 10 × 5 m area including a slalom. The faster of two runs counts.": {
+    "en": "Standardised agility course on a 10 × 5 m area including a slalom. The faster of two runs counts.",
+    "de": "Standardisierter Wendigkeitsparcours auf einer Fläche von 10 × 5 m mit Slalom. Der schnellere von zwei Läufen zählt."
   },
   "Start lying prone. Time to hundredths. Two attempts with full recovery.": {
     "en": "Start lying prone. Time to hundredths. Two attempts with full recovery.",
@@ -1203,9 +1207,9 @@
     "en": "CMJ",
     "de": "CMJ"
   },
-  "Vertical jump with a countermovement. Uses the stretch-shortening cycle and therefore exceeds the squat jump.": {
-    "en": "Vertical jump with a countermovement. Uses the stretch-shortening cycle and therefore exceeds the squat jump.",
-    "de": "Vertikalsprung mit Ausholbewegung. Nutzt den Dehnungs-Verkürzungs-Zyklus und liegt deshalb über dem Squat Jump."
+  "Vertical jump with a countermovement.": {
+    "en": "Vertical jump with a countermovement.",
+    "de": "Vertikalsprung mit Ausholbewegung."
   },
   "From standing, dip quickly and jump maximally without pausing. Hands on hips so arm swing does not distort the result. Land on both feet.": {
     "en": "From standing, dip quickly and jump maximally without pausing. Hands on hips so arm swing does not distort the result. Land on both feet.",
@@ -1223,9 +1227,9 @@
     "en": "SJ",
     "de": "SJ"
   },
-  "Vertical jump from a held squat, without a countermovement. The gap to the CMJ shows how well the stretch-shortening cycle is used.": {
-    "en": "Vertical jump from a held squat, without a countermovement. The gap to the CMJ shows how well the stretch-shortening cycle is used.",
-    "de": "Vertikalsprung aus gehaltener Hocke, ohne Ausholbewegung. Die Differenz zum CMJ zeigt, wie gut der Dehnungs-Verkürzungs-Zyklus genutzt wird."
+  "Vertical jump from a held squat, without a countermovement.": {
+    "en": "Vertical jump from a held squat, without a countermovement.",
+    "de": "Vertikalsprung aus gehaltener Hocke, ohne Ausholbewegung."
   },
   "Hold a squat position still for two, three or four seconds, then jump maximally with no dip. Always use the same hold time and state it. Any countermovement invalidates the attempt.": {
     "en": "Hold a squat position still for two, three or four seconds, then jump maximally with no dip. Always use the same hold time and state it. Any countermovement invalidates the attempt.",
@@ -1503,9 +1507,9 @@
     "en": "Plank",
     "de": "Unterarmstütz"
   },
-  "Isometric trunk endurance. In combat sports, trail and endurance disciplines the quantity that efficiency over duration depends on.": {
-    "en": "Isometric trunk endurance. In combat sports, trail and endurance disciplines the quantity that efficiency over duration depends on.",
-    "de": "Isometrische Rumpfausdauer. In Kampfsport, Trail und Ausdauerdisziplinen die Grösse, an der der Wirkungsgrad über die Dauer hängt."
+  "Isometric trunk endurance.": {
+    "en": "Isometric trunk endurance.",
+    "de": "Isometrische Rumpfausdauer."
   },
   "Forearms and toes, body in one line. Timed to the first visible drop of the hips, not to failure. If one correction is allowed and the clock stops only at the second drop, state this under “Stopping rule”.": {
     "en": "Forearms and toes, body in one line. Timed to the first visible drop of the hips, not to failure. If one correction is allowed and the clock stops only at the second drop, state this under “Stopping rule”.",
@@ -1535,9 +1539,9 @@
     "en": "Sled Push",
     "de": "Sled Push"
   },
-  "Pushing a loaded sled. Purely concentric leg work with no eccentric component, hence little soreness and frequently testable.": {
-    "en": "Pushing a loaded sled. Purely concentric leg work with no eccentric component, hence little soreness and frequently testable.",
-    "de": "Schieben eines beladenen Schlittens. Reine konzentrische Beinarbeit ohne exzentrischen Anteil, dadurch wenig muskelkatererzeugend und häufig testbar."
+  "Pushing a loaded sled. Purely concentric leg work with no eccentric component.": {
+    "en": "Pushing a loaded sled. Purely concentric leg work with no eccentric component.",
+    "de": "Schieben eines beladenen Schlittens. Reine konzentrische Beinarbeit ohne exzentrischen Anteil."
   },
   "Sled, plates, measured distance": {
     "en": "Sled, plates, measured distance",
@@ -1583,9 +1587,9 @@
     "en": "Marsch",
     "de": "Marsch"
   },
-  "Walking or running with pack load over long distance. The combination of added load and duration separates the military profile from any sporting one.": {
-    "en": "Walking or running with pack load over long distance. The combination of added load and duration separates the military profile from any sporting one.",
-    "de": "Gehen oder Laufen mit Rucksacklast über lange Distanz. Die Kombination aus Zusatzlast und Dauer unterscheidet das militärische Profil von jedem Sportprofil."
+  "Walking or running with pack load over long distance.": {
+    "en": "Walking or running with pack load over long distance.",
+    "de": "Gehen oder Laufen mit Rucksacklast über lange Distanz."
   },
   "A fixed route with fixed load, as fast as possible. Load, distance and elevation must match between measurements.": {
     "en": "A fixed route with fixed load, as fast as possible. Load, distance and elevation must match between measurements.",
@@ -1723,9 +1727,9 @@
     "en": "Lactate test",
     "de": "Laktattest"
   },
-  "A step test with lactate sampling. Separates threshold from maximal oxygen uptake — no field test does that. Requires equipment and supervision.": {
-    "en": "A step test with lactate sampling. Separates threshold from maximal oxygen uptake — no field test does that. Requires equipment and supervision.",
-    "de": "Stufentest mit Laktatmessung. Trennt die Schwelle von der maximalen Sauerstoffaufnahme — das leistet kein Feldtest. Braucht Messgerät und Betreuung."
+  "A step test with lactate sampling to determine the threshold. Requires equipment and supervision.": {
+    "en": "A step test with lactate sampling to determine the threshold. Requires equipment and supervision.",
+    "de": "Stufentest mit Laktatmessung zur Bestimmung der Schwelle. Braucht Messgerät und Betreuung."
   },
   "Steps of 3–5 minutes with a fixed increment, blood sample at the end of each step. Recorded here is the outcome of the analysis: speed at threshold. Note step length and threshold model — without them two tests are not comparable.": {
     "en": "Steps of 3–5 minutes with a fixed increment, blood sample at the end of each step. Recorded here is the outcome of the analysis: speed at threshold. Note step length and threshold model — without them two tests are not comparable.",
@@ -1743,9 +1747,9 @@
     "en": "100 m",
     "de": "100 m"
   },
-  "A short distance with a high anaerobic share. Separates swimmers of equal aerobic base through start and turn technique.": {
-    "en": "A short distance with a high anaerobic share. Separates swimmers of equal aerobic base through start and turn technique.",
-    "de": "Kurzdistanz mit hohem anaeroben Anteil. Trennt Schwimmer mit gleicher Grundlagenausdauer über Antritt und Wendetechnik."
+  "A short distance with a high anaerobic share.": {
+    "en": "A short distance with a high anaerobic share.",
+    "de": "Kurzdistanz mit hohem anaeroben Anteil."
   },
   "Freestyle from a dive start, maximal effort. State the pool length: short and long course are not directly comparable.": {
     "en": "Freestyle from a dive start, maximal effort. State the pool length: short and long course are not directly comparable.",
@@ -1795,9 +1799,9 @@
     "en": "Brick",
     "de": "Brick"
   },
-  "Run time immediately after a defined bike load. Measures precisely what three separate personal bests do not show — performance under pre-fatigue and across the transition.": {
-    "en": "Run time immediately after a defined bike load. Measures precisely what three separate personal bests do not show — performance under pre-fatigue and across the transition.",
-    "de": "Laufzeit unmittelbar nach definierter Radbelastung. Misst genau die Grösse, die drei getrennte Bestzeiten nicht zeigen — die Leistung unter Vorermüdung und über den Wechsel hinweg."
+  "A run immediately after a defined bike load. Enter the total time of bike and run; the app works out the running pace from it. Measures precisely what three separate personal bests do not show — performance under pre-fatigue and across the transition.": {
+    "en": "A run immediately after a defined bike load. Enter the total time of bike and run; the app works out the running pace from it. Measures precisely what three separate personal bests do not show — performance under pre-fatigue and across the transition.",
+    "de": "Lauf unmittelbar nach definierter Radbelastung. Eingetragen wird die Gesamtzeit aus Rad und Lauf; das Lauftempo rechnet die App daraus. Misst genau die Grösse, die drei getrennte Bestzeiten nicht zeigen — die Leistung unter Vorermüdung und über den Wechsel hinweg."
   },
   "A fixed bike load in duration and intensity, then the run without pause. Bike duration, intensity and run distance must match between measurements, otherwise the comparison is worthless.": {
     "en": "A fixed bike load in duration and intensity, then the run without pause. Bike duration, intensity and run distance must match between measurements, otherwise the comparison is worthless.",
@@ -1915,9 +1919,9 @@
     "en": "Grappling 5′",
     "de": "Grappling 5′"
   },
-  "A fixed circuit of throw, position change and stand-up, five minutes straight. Standardises what the document calls \"combined circuits\".": {
-    "en": "A fixed circuit of throw, position change and stand-up, five minutes straight. Standardises what the document calls \"combined circuits\".",
-    "de": "Fester Zirkel aus Wurf, Positionswechsel und Aufstehen, fünf Minuten am Stück. Standardisiert das, was das Dokument als «kombinierte Zirkel» beschreibt."
+  "A fixed circuit of throw, position change and stand-up, five minutes straight.": {
+    "en": "A fixed circuit of throw, position change and stand-up, five minutes straight.",
+    "de": "Fester Zirkel aus Wurf, Positionswechsel und Aufstehen, fünf Minuten am Stück."
   },
   "One round: one throw or takedown, one complete position change on the ground, one stand-up. As many complete rounds as possible in five minutes. Keep partner, throw and position constant across sessions — the circuit compares against yourself, not against other athletes.": {
     "en": "One round: one throw or takedown, one complete position change on the ground, one stand-up. As many complete rounds as possible in five minutes. Keep partner, throw and position constant across sessions — the circuit compares against yourself, not against other athletes.",
@@ -1971,9 +1975,9 @@
     "en": "Skipping",
     "de": "Seilspringen"
   },
-  "Ankle stiffness and rhythm over a full round. In boxing it is part of the warm-up, so it is measurable without extra effort.": {
-    "en": "Ankle stiffness and rhythm over a full round. In boxing it is part of the warm-up, so it is measurable without extra effort.",
-    "de": "Fussgelenkssteifigkeit und Rhythmus über eine volle Runde. Im Boxen Teil des Aufwärmens und deshalb ohne Zusatzaufwand messbar."
+  "Rope skipping over a full round; the jumps are counted. In boxing it is part of the warm-up, so it is measurable without extra effort.": {
+    "en": "Rope skipping over a full round; the jumps are counted. In boxing it is part of the warm-up, so it is measurable without extra effort.",
+    "de": "Seilsprünge über eine volle Runde; gezählt werden die Sprünge. Im Boxen Teil des Aufwärmens und deshalb ohne Zusatzaufwand messbar."
   },
   "Skipping rope, level floor": {
     "en": "Skipping rope, level floor",
@@ -2175,9 +2179,9 @@
     "en": "SDC",
     "de": "SDC"
   },
-  "Five 50 m shuttles with changing tasks: sprint, sled drag, lateral run, carry, sprint. The only test in the battery that loads strength and endurance in one run.": {
-    "en": "Five 50 m shuttles with changing tasks: sprint, sled drag, lateral run, carry, sprint. The only test in the battery that loads strength and endurance in one run.",
-    "de": "Fünf Pendelstrecken über je 50 m mit wechselnder Aufgabe: Sprint, Schlittenziehen, seitliches Laufen, Tragen, Sprint. Der einzige Test der Batterie, der Kraft und Ausdauer im selben Durchgang belastet."
+  "Five 50 m shuttles with changing tasks: sprint, sled drag, lateral run, carry, sprint.": {
+    "en": "Five 50 m shuttles with changing tasks: sprint, sled drag, lateral run, carry, sprint.",
+    "de": "Fünf Pendelstrecken über je 50 m mit wechselnder Aufgabe: Sprint, Schlittenziehen, seitliches Laufen, Tragen, Sprint."
   },
   "On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle without crossing the feet · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction can differ between artificial turf and a gym floor.": {
     "en": "On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle without crossing the feet · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction can differ between artificial turf and a gym floor.",
@@ -2195,9 +2199,9 @@
     "en": "2 miles",
     "de": "2 Meilen"
   },
-  "The running event of the US Army Fitness Test over 3.22 km. It is not shorter than the 1.5 mile run — it is the distance the official scoring tables apply to.": {
-    "en": "The running event of the US Army Fitness Test over 3.22 km. It is not shorter than the 1.5 mile run — it is the distance the official scoring tables apply to.",
-    "de": "Die Laufdisziplin des US Army Fitness Test über 3,22 km. Kürzer als der 1,5-Meilen-Lauf ist sie nicht — sie ist die Distanz, für die die offiziellen Punktetabellen gelten."
+  "The running event of the US Army Fitness Test over 3.22 km. The official scoring tables apply to this distance.": {
+    "en": "The running event of the US Army Fitness Test over 3.22 km. The official scoring tables apply to this distance.",
+    "de": "Die Laufdisziplin des US Army Fitness Test über 3,22 km. Für diese Distanz gelten die offiziellen Punktetabellen."
   },
   "Track or measured course, stopwatch": {
     "en": "Track or measured course, stopwatch",
@@ -2482,10 +2486,6 @@
   "Combined aerobic, anaerobic and agility test with shuttles and roundhouse kicks.": {
     "en": "Combined aerobic, anaerobic and agility test with shuttles and roundhouse kicks.",
     "de": "Kombinierter aerober, anaerober und Agility-Test mit Shuttles und Roundhouse-Kicks."
-  },
-  "Shuttle between two lines 4 m apart. Within each 20-s work interval, perform the defined shuttle/kick sequence. Roundhouse kicks with both legs as specified.": {
-    "en": "Shuttle between two lines 4 m apart. Within each 20-s work interval, perform the defined shuttle/kick sequence. Roundhouse kicks with both legs as specified.",
-    "de": "Zwischen zwei 4 m entfernten Linien shutteln. Innerhalb jedes 20-s-Arbeitsintervalls die definierte Shuttle-/Kick-Sequenz durchführen. Roundhouse-Kicks beidbeinig gemäß Vorgabe."
   },
   "Measured course with two lines 4 m apart, kick target, audio protocol, heart rate monitor": {
     "en": "Measured course with two lines 4 m apart, kick target, audio protocol, heart rate monitor",
@@ -3015,9 +3015,9 @@
     "en": "Stop immediately on pain in the lower back.",
     "de": "Bei Schmerz im unteren Rücken sofort abbrechen."
   },
-  "Apply the same stop rule: at the first drop, or after one correction — those are two different tests.": {
-    "en": "Apply the same stop rule: at the first drop, or after one correction — those are two different tests.",
-    "de": "Dieselbe Abbruchregel anwenden: einmal beim ersten Absinken, einmal nach einer Korrektur — das sind zwei verschiedene Tests."
+  "Apply the same stop rule every time. Each stop rule is its own test.": {
+    "en": "Apply the same stop rule every time. Each stop rule is its own test.",
+    "de": "Jedes Mal dieselbe Abbruchregel anwenden. Jede Abbruchregel ist ein eigener Test."
   },
   "Keep the surface and foot spacing the same.": {
     "en": "Keep the surface and foot spacing the same.",
@@ -3875,53 +3875,9 @@
     "en": "Kicks per interval, total kicks, fatigue index %. The source describes technical level differences, not a universal cutoff table.",
     "de": "Kicks je Intervall, Gesamt-Kicks, Fatigue Index %. Quelle beschreibt technische Niveauunterschiede, keine universelle Cutoff-Tabelle."
   },
-  "4-m shuttle course, two lines, kick target, audio/timer, HR measurement.": {
-    "en": "4-m shuttle course, two lines, kick target, audio/timer, HR measurement.",
-    "de": "4-m-Shuttle-Strecke, zwei Linien, Kickziel, Audio/Timer, HF-Messung."
-  },
-  "Shuttle between two lines 4 m apart.": {
-    "en": "Shuttle between two lines 4 m apart.",
-    "de": "Zwischen zwei 4 m entfernten Linien shutteln."
-  },
-  "Within each 20-s work interval, perform the defined shuttle/kick sequence.": {
-    "en": "Within each 20-s work interval, perform the defined shuttle/kick sequence.",
-    "de": "Innerhalb jedes 20-s-Arbeitsintervalls die definierte Shuttle-/Kick-Sequenz durchführen."
-  },
-  "Roundhouse kicks with both legs as specified.": {
-    "en": "Roundhouse kicks with both legs as specified.",
-    "de": "Roundhouse-Kicks beidbeinig gemäß Vorgabe."
-  },
-  "After 20 s, exactly 10 s rest.": {
-    "en": "After 20 s, exactly 10 s rest.",
-    "de": "Nach 20 s exakt 10 s Pause."
-  },
-  "Complete a total of 6 work intervals.": {
-    "en": "Complete a total of 6 work intervals.",
-    "de": "Insgesamt 6 Arbeitsintervalle absolvieren."
-  },
-  "Record HR difference and BMI for the protocol-specific VO2 estimate.": {
-    "en": "Record HR difference and BMI for the protocol-specific VO2 estimate.",
-    "de": "HF-Differenz und BMI für die protokollspezifische VO2-Schätzung erfassen."
-  },
   "6 × 20 s work; 10 s rest.": {
     "en": "6 × 20 s work; 10 s rest.",
     "de": "6 × 20 s Arbeit; 10 s Pause."
-  },
-  "4 m shuttle.": {
-    "en": "4 m shuttle.",
-    "de": "4 m Shuttle."
-  },
-  "Wrong shuttle path, skipped kicks, time structure violated.": {
-    "en": "Wrong shuttle path, skipped kicks, time structure violated.",
-    "de": "Falscher Shuttleweg, ausgelassene Kicks, Zeitstruktur verletzt."
-  },
-  "App adopts the 6×20-s structure with 10-s rests described in the source; identical kick/shuttle sequence.": {
-    "en": "App adopts the 6×20-s structure with 10-s rests described in the source; identical kick/shuttle sequence.",
-    "de": "App übernimmt die in der Quelle beschriebene 6×20-s-Struktur mit 10-s-Pausen; identische Kick-/Shuttlefolge."
-  },
-  "TAAA score and protocol-specific VO2 estimate; do not equate with direct cardiopulmonary exercise testing (spiroergometry).": {
-    "en": "TAAA score and protocol-specific VO2 estimate; do not equate with direct cardiopulmonary exercise testing (spiroergometry).",
-    "de": "TAAA Score und protokollspezifische VO2-Schätzung; nicht mit direkter Spiroergometrie gleichsetzen."
   },
   "Fencing strip/marked course, audio/step protocol, complete standardized equipment.": {
     "en": "Fencing strip/marked course, audio/step protocol, complete standardized equipment.",
@@ -4699,9 +4655,9 @@
     "en": "Single-leg hop",
     "de": "Einbeinsprung"
   },
-  "Unilateral horizontal explosive strength and functional symmetry.": {
-    "en": "Unilateral horizontal explosive strength and functional symmetry.",
-    "de": "Unilaterale horizontale Explosivkraft und funktionelle Symmetrie."
+  "Unilateral horizontal explosive strength and the side difference in jump distance.": {
+    "en": "Unilateral horizontal explosive strength and the side difference in jump distance.",
+    "de": "Unilaterale horizontale Explosivkraft und Seitenunterschied der Sprungweite."
   },
   "Stand on one leg behind the line. Jump forward maximally. Land stably on the same leg and hold the position.": {
     "en": "Stand on one leg behind the line. Jump forward maximally. Land stably on the same leg and hold the position.",
@@ -4751,9 +4707,9 @@
     "en": "1000 m",
     "de": "1000 m"
   },
-  "General aerobic running performance in youth rowing test batteries.": {
-    "en": "General aerobic running performance in youth rowing test batteries.",
-    "de": "Allgemeine aerobe Laufleistung in Ruderjugend-Testbatterien."
+  "A 1000 m time trial.": {
+    "en": "A 1000 m time trial.",
+    "de": "Zeitlauf über 1000 m."
   },
   "Run 1,000 m at maximal effort. Record the time.": {
     "en": "Run 1,000 m at maximal effort. Record the time.",
@@ -5759,9 +5715,9 @@
     "en": "CKCUEST",
     "de": "CKCUEST"
   },
-  "Closed kinetic chain: shoulder stability, speed and upper-body control.": {
-    "en": "Closed kinetic chain: shoulder stability, speed and upper-body control.",
-    "de": "Geschlossene kinetische Kette: Schulterstabilität, Schnelligkeit und Oberkörperkontrolle."
+  "Closed kinetic chain: number of touches in the support position.": {
+    "en": "Closed kinetic chain: number of touches in the support position.",
+    "de": "Geschlossene kinetische Kette: Zahl der Berührungen im Stütz."
   },
   "Assume the push-up position with hands on the markers. On start, alternately touch the opposite marker with one hand. Maximum number of valid touches in 15 s.": {
     "en": "Assume the push-up position with hands on the markers. On start, alternately touch the opposite marker with one hand. Maximum number of valid touches in 15 s.",
@@ -5799,9 +5755,9 @@
     "en": "Adductors ecc.",
     "de": "Adduktoren exz."
   },
-  "Eccentric adductor strength, relevant for performance tracking and groin function.": {
-    "en": "Eccentric adductor strength, relevant for performance tracking and groin function.",
-    "de": "Exzentrische Adduktorenkraft, relevant für Leistungsverfolgung und Leistenfunktion."
+  "Eccentric adductor strength.": {
+    "en": "Eccentric adductor strength.",
+    "de": "Exzentrische Adduktorenkraft."
   },
   "Standardised side-lying/supine position according to the chosen protocol. Apply the dynamometer at a defined point. Hold maximal adduction against increasing external pressure.": {
     "en": "Standardised side-lying/supine position according to the chosen protocol. Apply the dynamometer at a defined point. Hold maximal adduction against increasing external pressure.",
@@ -7359,9 +7315,9 @@
     "en": "Critical speed",
     "de": "Critical Speed"
   },
-  "Critical speed from two or three maximal runs of 2 to 15 minutes each. The speed that can be sustained for a long time, and the reserve above it.": {
-    "en": "Critical speed from two or three maximal runs of 2 to 15 minutes each. The speed that can be sustained for a long time, and the reserve above it.",
-    "de": "Kritische Geschwindigkeit aus zwei oder drei maximalen Läufen von je 2 bis 15 Minuten. Die Geschwindigkeit, die sich lange halten lässt, und die Reserve darüber."
+  "Critical speed from two or three maximal runs of 2 to 15 minutes each. An estimate from a calculation model, plus the reserve above it.": {
+    "en": "Critical speed from two or three maximal runs of 2 to 15 minutes each. An estimate from a calculation model, plus the reserve above it.",
+    "de": "Kritische Geschwindigkeit aus zwei oder drei maximalen Läufen von je 2 bis 15 Minuten. Ein Schätzwert aus einem Rechenmodell, dazu die Reserve darüber."
   },
   "Two or three maximal runs of different length on the track, e.g. 1200, 2400 and 3600 m, with at least 30 minutes of rest in between. Each run must last between 2 and 15 minutes; shorter or longer runs do not count. Enter distance and time for each run.": {
     "en": "Two or three maximal runs of different length on the track, e.g. 1200, 2400 and 3600 m, with at least 30 minutes of rest in between. Each run must last between 2 and 15 minutes; shorter or longer runs do not count. Enter distance and time for each run.",
@@ -7735,9 +7691,9 @@
     "en": "FV profile jump",
     "de": "FV-Profil Sprung"
   },
-  "Squat jumps without and with added load. From them, after Samozino, theoretical maximal force (F0), maximal velocity (v0) and power (Pmax). The measurement error is large — for tracking, not as a diagnosis.": {
-    "en": "Squat jumps without and with added load. From them, after Samozino, theoretical maximal force (F0), maximal velocity (v0) and power (Pmax). The measurement error is large — for tracking, not as a diagnosis.",
-    "de": "Squat Jumps ohne und mit Zusatzlast. Daraus nach Samozino die theoretische Maximalkraft (F0), Maximalgeschwindigkeit (v0) und Leistung (Pmax). Der Messfehler ist gross — für den Verlauf, nicht als Diagnose."
+  "Squat jumps without and with added load. From them, after Samozino, theoretical maximal force (F0), maximal velocity (v0) and power (Pmax). The measurement error is large — not a diagnosis.": {
+    "en": "Squat jumps without and with added load. From them, after Samozino, theoretical maximal force (F0), maximal velocity (v0) and power (Pmax). The measurement error is large — not a diagnosis.",
+    "de": "Squat Jumps ohne und mit Zusatzlast. Daraus nach Samozino die theoretische Maximalkraft (F0), Maximalgeschwindigkeit (v0) und Leistung (Pmax). Der Messfehler ist gross — keine Diagnose."
   },
   "Measure the push-off distance once: extended leg length (hip to toe) minus hip-to-floor distance in the 90° squat. Then squat jumps from 90° without a countermovement: unloaded and with one or two added loads (e.g. 25 % and 50 % of body mass). Enter the best of two jumps per load.": {
     "en": "Measure the push-off distance once: extended leg length (hip to toe) minus hip-to-floor distance in the 90° squat. Then squat jumps from 90° without a countermovement: unloaded and with one or two added loads (e.g. 25 % and 50 % of body mass). Enter the best of two jumps per load.",
@@ -8082,6 +8038,10 @@
   "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low.": {
     "en": "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low.",
     "de": "Auf dem Laufband bis zur Ausbelastung gemessen. Die App prüft nicht, ob du ausbelastet warst; ein zu früher Abbruch ergibt einen zu niedrigen Wert."
+  },
+  "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low. The source does not state how ages above 70 are distributed.": {
+    "en": "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low. The source does not state how ages above 70 are distributed.",
+    "de": "Auf dem Laufband bis zur Ausbelastung gemessen. Die App prüft nicht, ob du ausbelastet warst; ein zu früher Abbruch ergibt einen zu niedrigen Wert. Wie sich das Alter oberhalb von 70 Jahren verteilt, nennt die Quelle nicht."
   },
   "Men's basketball, professional level": {
     "en": "Men's basketball, professional level",
@@ -8547,6 +8507,10 @@
     "en": "Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, age given only as a range of 16 to 34 years; therefore only the distance to the average. Two attempts in the source, three in the app.",
     "de": "Etwa 2 Sekunden in der Hocke gehalten, Hände an den Hüften, optisch gemessen. Ob der beste oder der mittlere Versuch zählt, nennt die Quelle nicht. Kleine Gruppe, Alter nur als Spanne von 16 bis 34 Jahren; deshalb nur der Abstand zum Mittel. In der Quelle zwei Versuche, in der App drei."
   },
+  "Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, the source gives the age (16 to 34 years) only for all sports together, compared from 18; therefore only the distance to the average. Two attempts in the source, three in the app.": {
+    "en": "Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, the source gives the age (16 to 34 years) only for all sports together, compared from 18; therefore only the distance to the average. Two attempts in the source, three in the app.",
+    "de": "Etwa 2 Sekunden in der Hocke gehalten, Hände an den Hüften, optisch gemessen. Ob der beste oder der mittlere Versuch zählt, nennt die Quelle nicht. Kleine Gruppe. Das Alter (16 bis 34 Jahre) nennt die Quelle nur für alle Sportarten zusammen, verglichen wird ab 18; deshalb nur der Abstand zum Mittel. In der Quelle zwei Versuche, in der App drei."
+  },
   "The source counts only completed levels; the app rounds your level down for this. Schoolchildren from one region, not a random sample. The percentile is therefore for orientation only.": {
     "en": "The source counts only completed levels; the app rounds your level down for this. Schoolchildren from one region, not a random sample. The percentile is therefore for orientation only.",
     "de": "Die Quelle zählt nur ganz gelaufene Stufen; die App rundet deine Stufe dafür ab. Schulkinder aus einer Region, keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung."
@@ -8591,6 +8555,10 @@
     "en": "Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only. The app uses a flying start and does not ask for the type of brake; on a bike braked differently the comparison does not apply.",
     "de": "Mittlere Leistung über 30 Sekunden mit einer Bremslast von 7,5 % des Körpergewichts, auf einem mechanisch gebremsten Rad. Start und Sitzhaltung nennt die Quelle nicht. Spieler aus einer Region; das Perzentil dient deshalb nur zur Orientierung. Die App startet fliegend und fragt die Bremsart nicht ab; auf einem anders gebremsten Rad gilt der Vergleich nicht."
   },
+  "Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only. The app does not specify the start and does not ask for the type of brake; on a bike braked differently the comparison does not apply.": {
+    "en": "Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only. The app does not specify the start and does not ask for the type of brake; on a bike braked differently the comparison does not apply.",
+    "de": "Mittlere Leistung über 30 Sekunden mit einer Bremslast von 7,5 % des Körpergewichts, auf einem mechanisch gebremsten Rad. Start und Sitzhaltung nennt die Quelle nicht. Spieler aus einer Region; das Perzentil dient deshalb nur zur Orientierung. Die App legt den Start nicht fest und fragt die Bremsart nicht ab; auf einem anders gebremsten Rad gilt der Vergleich nicht."
+  },
   "Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts, in the app three. Not a random sample. The percentile is therefore for orientation only.": {
     "en": "Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts, in the app three. Not a random sample. The percentile is therefore for orientation only.",
     "de": "Stehend, Mittel aus dem besten Wert jeder Hand. In der Quelle hängt der Arm gestreckt herab und jede Hand hat zwei Versuche, in der App drei. Keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung."
@@ -8623,9 +8591,17 @@
     "en": "Men's handball, international level: squat jump",
     "de": "Handball Männer, internationales Niveau: Squat Jump"
   },
+  "Men's handball, international level: squat jump (age: range across all sports)": {
+    "en": "Men's handball, international level: squat jump (age: range across all sports)",
+    "de": "Handball Männer, internationales Niveau: Squat Jump (Alter: Spanne aller Sportarten)"
+  },
   "Men's football, semi-professional: squat jump": {
     "en": "Men's football, semi-professional: squat jump",
     "de": "Fussball Männer, halbprofessionell: Squat Jump"
+  },
+  "Men's football, semi-professional: squat jump (age: range across all sports)": {
+    "en": "Men's football, semi-professional: squat jump (age: range across all sports)",
+    "de": "Fussball Männer, halbprofessionell: Squat Jump (Alter: Spanne aller Sportarten)"
   },
   "Schoolchildren in Galicia, Spain": {
     "en": "Schoolchildren in Galicia, Spain",
@@ -9075,6 +9051,10 @@
     "en": "Close to threshold over the whole distance.",
     "de": "Nahe an der Schwelle über die volle Distanz."
   },
+  "A 10 km time trial.": {
+    "en": "A 10 km time trial.",
+    "de": "Zeitlauf über 10 km."
+  },
   "21.1 km, a little more than twice 10 km. A 10 km time predicts the half marathon time only roughly.": {
     "en": "21.1 km, a little more than twice 10 km. A 10 km time predicts the half marathon time only roughly.",
     "de": "21,1 km, gut doppelt so lang wie 10 km. Die 10-km-Zeit sagt die Halbmarathonzeit nur ungefähr voraus."
@@ -9315,9 +9295,9 @@
     "en": "505 change of direction (each leg)",
     "de": "505-Richtungswechsel (je Bein)"
   },
-  "One sprint with a single 180° turn, once off the left leg and once off the right. Shows how fast you brake, turn and accelerate again.": {
-    "en": "One sprint with a single 180° turn, once off the left leg and once off the right. Shows how fast you brake, turn and accelerate again.",
-    "de": "Ein Sprint mit einer Wende um 180°, einmal über das linke und einmal über das rechte Bein. Zeigt, wie schnell du abbremst, drehst und wieder antrittst."
+  "One sprint with a single 180° turn, once off the left leg and once off the right. The time includes the straight sprint, braking, turning and accelerating.": {
+    "en": "One sprint with a single 180° turn, once off the left leg and once off the right. The time includes the straight sprint, braking, turning and accelerating.",
+    "de": "Ein Sprint mit einer Wende um 180°, einmal über das linke und einmal über das rechte Bein. Die Zeit enthält den geraden Sprint, das Abbremsen, Drehen und Antreten."
   },
   "Sprint 15 m straight ahead, turn 180° and sprint back. The clock runs from the 10 m mark until you cross that mark again: 5 m out, 5 m back. “Left” means you brake and turn on the left leg. Two attempts per leg.": {
     "en": "Sprint 15 m straight ahead, turn 180° and sprint back. The clock runs from the 10 m mark until you cross that mark again: 5 m out, 5 m back. “Left” means you brake and turn on the left leg. Two attempts per leg.",
@@ -9978,5 +9958,517 @@
   "Change of direction measured separately for each leg; the straight sprint does not show turns. Our own assignment, without a norm.": {
     "en": "Change of direction measured separately for each leg; the straight sprint does not show turns. Our own assignment, without a norm.",
     "de": "Richtungswechsel je Bein getrennt gemessen; der Sprint geradeaus zeigt Wenden nicht. Eigene Zuordnung, ohne Norm."
+  },
+  "Straight punches 30 s": {
+    "en": "Straight punches 30 s",
+    "de": "Gerade Schläge 30 s"
+  },
+  "Maximum straight punches in 30 seconds. A test of its own, not the first half of the 60-second test. There are no comparison values, only your own trend.": {
+    "en": "Maximum straight punches in 30 seconds. A test of its own, not the first half of the 60-second test. There are no comparison values, only your own trend.",
+    "de": "Maximale Zahl gerader Schläge in 30 Sekunden. Ein eigener Test, nicht die erste Hälfte des 60-Sekunden-Tests. Vergleichswerte gibt es nicht, nur den eigenen Verlauf."
+  },
+  "30 seconds of straight punches on the heavy bag, left and right alternating, as many as possible with full execution. Hooks, uppercuts and half punches do not count. Record bag weight and gloves in the note. What is counted is the number, not the force: this test does not measure striking power.": {
+    "en": "30 seconds of straight punches on the heavy bag, left and right alternating, as many as possible with full execution. Hooks, uppercuts and half punches do not count. Record bag weight and gloves in the note. What is counted is the number, not the force: this test does not measure striking power.",
+    "de": "30 Sekunden gerade Schläge am Sandsack, links und rechts im Wechsel, so viele wie möglich bei voller Ausführung. Haken, Aufwärtshaken und halbe Schläge zählen nicht. Sackgewicht und Handschuhe in der Notiz festhalten. Gezählt wird die Zahl, nicht die Härte: Schlagkraft misst dieser Test nicht."
+  },
+  "Warm up, then punch loosely on the bag and find your distance.": {
+    "en": "Warm up, then punch loosely on the bag and find your distance.",
+    "de": "Aufwärmen, danach locker am Sack schlagen und die eigene Distanz finden."
+  },
+  "The full 30 seconds were completed and only straight punches that land on the bag were counted.": {
+    "en": "The full 30 seconds were completed and only straight punches that land on the bag were counted.",
+    "de": "Die vollen 30 Sekunden wurden durchgehalten, und gezählt wurden nur gerade Schläge, die den Sack treffen."
+  },
+  "Stop on pain in the hand, wrist or shoulder, or on dizziness. An aborted attempt is not recorded.": {
+    "en": "Stop on pain in the hand, wrist or shoulder, or on dizziness. An aborted attempt is not recorded.",
+    "de": "Bei Schmerz in Hand, Handgelenk oder Schulter und bei Schwindel abbrechen. Ein abgebrochener Versuch wird nicht eingetragen."
+  },
+  "Keep the bag, bag weight, gloves, distance and way of counting the same.": {
+    "en": "Keep the bag, bag weight, gloves, distance and way of counting the same.",
+    "de": "Sack, Sackgewicht, Handschuhe, Distanz und Zählweise gleich halten."
+  },
+  "Let someone else count or film the attempt and count in slow motion.": {
+    "en": "Let someone else count or film the attempt and count in slow motion.",
+    "de": "Eine zweite Person zählen lassen oder den Versuch filmen und in Zeitlupe zählen."
+  },
+  "Number of straight punches in one short all-out effort.": {
+    "en": "Number of straight punches in one short all-out effort.",
+    "de": "Zahl gerader Schläge in einem kurzen Durchgang mit vollem Einsatz."
+  },
+  "Straight punches in 30 s; more is better. Compare only with your own results under the same conditions.": {
+    "en": "Straight punches in 30 s; more is better. Compare only with your own results under the same conditions.",
+    "de": "Gerade Schläge in 30 s; mehr ist besser. Nur mit eigenen Ergebnissen unter gleichen Bedingungen vergleichen."
+  },
+  "Punch count in one short, all-out bout; no comparison values, only your own progress.": {
+    "en": "Punch count in one short, all-out bout; no comparison values, only your own progress.",
+    "de": "Schlagzahl in einem kurzen, vollen Durchgang; ohne Vergleichswerte, nur der eigene Verlauf."
+  },
+  "Back squat (barbell)": {
+    "en": "Back squat (barbell)",
+    "de": "Kniebeuge (Langhantel)"
+  },
+  "Front squat": {
+    "en": "Front squat",
+    "de": "Frontkniebeuge"
+  },
+  "Hack squat": {
+    "en": "Hack squat",
+    "de": "Hackenschmidt-Kniebeuge"
+  },
+  "Leg press": {
+    "en": "Leg press",
+    "de": "Beinpresse"
+  },
+  "Bulgarian split squat": {
+    "en": "Bulgarian split squat",
+    "de": "Bulgarian Split Squat"
+  },
+  "Lunges": {
+    "en": "Lunges",
+    "de": "Ausfallschritte"
+  },
+  "Leg extension": {
+    "en": "Leg extension",
+    "de": "Beinstrecker"
+  },
+  "Lying leg curl": {
+    "en": "Lying leg curl",
+    "de": "Beinbeuger liegend"
+  },
+  "Seated leg curl": {
+    "en": "Seated leg curl",
+    "de": "Beinbeuger sitzend"
+  },
+  "Romanian deadlift": {
+    "en": "Romanian deadlift",
+    "de": "Rumänisches Kreuzheben"
+  },
+  "Conventional deadlift": {
+    "en": "Conventional deadlift",
+    "de": "Kreuzheben konventionell"
+  },
+  "Sumo deadlift": {
+    "en": "Sumo deadlift",
+    "de": "Sumo-Kreuzheben"
+  },
+  "Adductor machine": {
+    "en": "Adductor machine",
+    "de": "Adduktoren-Maschine"
+  },
+  "Box jumps": {
+    "en": "Box jumps",
+    "de": "Box Jumps"
+  },
+  "Hip thrust": {
+    "en": "Hip thrust",
+    "de": "Hip Thrust"
+  },
+  "Glute bridge": {
+    "en": "Glute bridge",
+    "de": "Glute Bridge"
+  },
+  "Abductor machine": {
+    "en": "Abductor machine",
+    "de": "Abduktoren-Maschine"
+  },
+  "Standing calf raise": {
+    "en": "Standing calf raise",
+    "de": "Wadenheben stehend"
+  },
+  "Seated calf raise": {
+    "en": "Seated calf raise",
+    "de": "Wadenheben sitzend"
+  },
+  "Bench press (barbell)": {
+    "en": "Bench press (barbell)",
+    "de": "Bankdrücken (Langhantel)"
+  },
+  "Incline bench press (barbell)": {
+    "en": "Incline bench press (barbell)",
+    "de": "Schrägbankdrücken (Langhantel)"
+  },
+  "Dumbbell bench press": {
+    "en": "Dumbbell bench press",
+    "de": "Kurzhantel-Bankdrücken"
+  },
+  "Dumbbell incline press": {
+    "en": "Dumbbell incline press",
+    "de": "Kurzhantel-Schrägbankdrücken"
+  },
+  "Chest press machine": {
+    "en": "Chest press machine",
+    "de": "Brustpresse Maschine"
+  },
+  "Cable fly": {
+    "en": "Cable fly",
+    "de": "Fliegende (Kabel)"
+  },
+  "Pec deck": {
+    "en": "Pec deck",
+    "de": "Butterfly"
+  },
+  "Push-ups": {
+    "en": "Push-ups",
+    "de": "Liegestütze"
+  },
+  "Lat pulldown (wide)": {
+    "en": "Lat pulldown (wide)",
+    "de": "Latzug breit"
+  },
+  "Lat pulldown (close)": {
+    "en": "Lat pulldown (close)",
+    "de": "Latzug eng"
+  },
+  "Barbell row": {
+    "en": "Barbell row",
+    "de": "Langhantelrudern"
+  },
+  "One-arm dumbbell row": {
+    "en": "One-arm dumbbell row",
+    "de": "Kurzhantelrudern einarmig"
+  },
+  "Seated cable row": {
+    "en": "Seated cable row",
+    "de": "Kabelrudern sitzend"
+  },
+  "T-bar row": {
+    "en": "T-bar row",
+    "de": "T-Bar-Rudern"
+  },
+  "Chest-supported row": {
+    "en": "Chest-supported row",
+    "de": "Rudermaschine (Chest Supported)"
+  },
+  "Cable pullover": {
+    "en": "Cable pullover",
+    "de": "Überzüge (Kabel)"
+  },
+  "Back extensions": {
+    "en": "Back extensions",
+    "de": "Hyperextensions"
+  },
+  "Face pulls": {
+    "en": "Face pulls",
+    "de": "Face Pulls"
+  },
+  "Overhead press (barbell)": {
+    "en": "Overhead press (barbell)",
+    "de": "Schulterdrücken (Langhantel)"
+  },
+  "Dumbbell shoulder press": {
+    "en": "Dumbbell shoulder press",
+    "de": "Schulterdrücken (Kurzhantel)"
+  },
+  "Shoulder press machine": {
+    "en": "Shoulder press machine",
+    "de": "Schulterpresse Maschine"
+  },
+  "Lateral raise (dumbbell)": {
+    "en": "Lateral raise (dumbbell)",
+    "de": "Seitheben (Kurzhantel)"
+  },
+  "Cable lateral raise": {
+    "en": "Cable lateral raise",
+    "de": "Seitheben (Kabel)"
+  },
+  "Reverse fly": {
+    "en": "Reverse fly",
+    "de": "Reverse Flys"
+  },
+  "Front raise": {
+    "en": "Front raise",
+    "de": "Frontheben"
+  },
+  "Arnold press": {
+    "en": "Arnold press",
+    "de": "Arnold Press"
+  },
+  "Shrugs": {
+    "en": "Shrugs",
+    "de": "Shrugs"
+  },
+  "Barbell curl": {
+    "en": "Barbell curl",
+    "de": "Bizepscurls (Langhantel)"
+  },
+  "Dumbbell curl": {
+    "en": "Dumbbell curl",
+    "de": "Bizepscurls (Kurzhantel)"
+  },
+  "Hammer curl": {
+    "en": "Hammer curl",
+    "de": "Hammercurls"
+  },
+  "Preacher curl": {
+    "en": "Preacher curl",
+    "de": "Scottcurls"
+  },
+  "Cable curl": {
+    "en": "Cable curl",
+    "de": "Kabelcurls"
+  },
+  "Concentration curl": {
+    "en": "Concentration curl",
+    "de": "Konzentrationscurls"
+  },
+  "Triceps pushdown": {
+    "en": "Triceps pushdown",
+    "de": "Trizepsdrücken (Kabel)"
+  },
+  "Overhead triceps extension": {
+    "en": "Overhead triceps extension",
+    "de": "Overhead-Trizepsdrücken"
+  },
+  "Skull crusher": {
+    "en": "Skull crusher",
+    "de": "Skullcrusher"
+  },
+  "Close-grip bench press": {
+    "en": "Close-grip bench press",
+    "de": "Enges Bankdrücken"
+  },
+  "Triceps kickback": {
+    "en": "Triceps kickback",
+    "de": "Trizeps-Kickbacks"
+  },
+  "Crunches": {
+    "en": "Crunches",
+    "de": "Crunches"
+  },
+  "Hanging leg raise": {
+    "en": "Hanging leg raise",
+    "de": "Beinheben hängend"
+  },
+  "Cable crunch": {
+    "en": "Cable crunch",
+    "de": "Kabel-Crunches"
+  },
+  "Russian twist": {
+    "en": "Russian twist",
+    "de": "Russian Twist"
+  },
+  "Ab wheel rollout": {
+    "en": "Ab wheel rollout",
+    "de": "Ab-Wheel Rollout"
+  },
+  "Farmer's walk": {
+    "en": "Farmer's walk",
+    "de": "Farmers Walk"
+  },
+  "Kettlebell swing": {
+    "en": "Kettlebell swing",
+    "de": "Kettlebell Swing"
+  },
+  "Power clean": {
+    "en": "Power clean",
+    "de": "Umsetzen (Power Clean)"
+  },
+  "Stair climber": {
+    "en": "Stair climber",
+    "de": "Stepper"
+  },
+  "Bike ergometer": {
+    "en": "Bike ergometer",
+    "de": "Fahrrad-Ergometer"
+  },
+  "UK population, reference age ±2.5 years": {
+    "en": "UK population, reference age ±2.5 years",
+    "de": "Bevölkerung Grossbritannien, Stützstelle ±2,5 Jahre"
+  },
+  "Below age 16 the source measured seated and counts the best value of both hands; shown here is the right hand.": {
+    "en": "Below age 16 the source measured seated and counts the best value of both hands; shown here is the right hand.",
+    "de": "Die Quelle hat unter 16 Jahren sitzend gemessen und zählt den besten Wert beider Hände; hier steht die rechte Hand."
+  },
+  "At this age the source mixes seated and standing measurements and different devices. The comparison is therefore for orientation only.": {
+    "en": "At this age the source mixes seated and standing measurements and different devices. The comparison is therefore for orientation only.",
+    "de": "Die Quelle mischt in diesem Alter sitzend und stehend Gemessenes und verschiedene Geräte. Der Vergleich ist deshalb nur eine Orientierung."
+  },
+  "Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.": {
+    "en": "Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.",
+    "de": "Gilt für das Bezugsprotokoll im Messverfahren (sitzend, hydraulisches Dynamometer). Die Anleitung der App misst stehend; Werte sind nur eingeschränkt vergleichbar."
+  },
+  "Judo, male seniors — meta-analysis, index": {
+    "en": "Judo, male seniors — meta-analysis, index",
+    "de": "Judo, männliche Senioren — Metaanalyse, Index"
+  },
+  "Judo, male seniors — meta-analysis, throws": {
+    "en": "Judo, male seniors — meta-analysis, throws",
+    "de": "Judo, männliche Senioren — Metaanalyse, Würfe"
+  },
+  "Judo, male juniors (U21) — meta-analysis, index": {
+    "en": "Judo, male juniors (U21) — meta-analysis, index",
+    "de": "Judo, männliche Junioren (U21) — Metaanalyse, Index"
+  },
+  "Judo, male juniors (U21) — meta-analysis, throws": {
+    "en": "Judo, male juniors (U21) — meta-analysis, throws",
+    "de": "Judo, männliche Junioren (U21) — Metaanalyse, Würfe"
+  },
+  "Students in the USA, bench press worked up in sets, same weight class": {
+    "en": "Students in the USA, bench press worked up in sets, same weight class",
+    "de": "Studenten in den USA, Bankdrücken mit Herantasten, gleiche Gewichtsklasse"
+  },
+  "Men at one university at the start of a strength course. The source tested five exercises in random order, without a squat; the app also measures a squat and does not ask about the order. Does not apply to the test total.": {
+    "en": "Men at one university at the start of a strength course. The source tested five exercises in random order, without a squat; the app also measures a squat and does not ask about the order. Does not apply to the test total.",
+    "de": "Männer einer Hochschule, zu Beginn eines Kraftkurses. In der Quelle fünf Übungen in zufälliger Reihenfolge, ohne Kniebeuge; die App misst zusätzlich eine Kniebeuge und fragt die Reihenfolge nicht ab. Gilt nicht für die Summe des Tests."
+  },
+  "Young men in military service, Finland": {
+    "en": "Young men in military service, Finland",
+    "de": "Junge Männer im Wehrdienst, Finnland"
+  },
+  "Born in 1981, measured in the first weeks of military service, 19.5 years on average. Anyone below 1200 m is excluded, so the median tends to be too high. The source says little about the procedure.": {
+    "en": "Born in 1981, measured in the first weeks of military service, 19.5 years on average. Anyone below 1200 m is excluded, so the median tends to be too high. The source says little about the procedure.",
+    "de": "Jahrgang 1981, gemessen in den ersten Wochen des Wehrdienstes, im Mittel 19,5 Jahre. Wer unter 1200 m blieb, ist nicht dabei; der Median liegt deshalb eher zu hoch. Den Ablauf beschreibt die Quelle kaum."
+  },
+  "Born in 1981, measured in the first weeks of military service, 19.5 years on average. Anyone below 1200 m or with a BMI of 35 or more is excluded, so the median tends to be too high. The source says little about the procedure.": {
+    "en": "Born in 1981, measured in the first weeks of military service, 19.5 years on average. Anyone below 1200 m or with a BMI of 35 or more is excluded, so the median tends to be too high. The source says little about the procedure.",
+    "de": "Jahrgang 1981, gemessen in den ersten Wochen des Wehrdienstes, im Mittel 19,5 Jahre. Wer unter 1200 m blieb oder einen BMI ab 35 hatte, ist nicht dabei; der Median liegt deshalb eher zu hoch. Den Ablauf beschreibt die Quelle kaum."
+  },
+  "Healthy adults in South Korea, same sex": {
+    "en": "Healthy adults in South Korea, same sex",
+    "de": "Gesunde Erwachsene in Südkorea, gleiches Geschlecht"
+  },
+  "On a 400 m track after 10 min of easy running. Ages 23 to 54, 35 on average. No random sample.": {
+    "en": "On a 400 m track after 10 min of easy running. Ages 23 to 54, 35 on average. No random sample.",
+    "de": "Auf der 400-m-Bahn nach 10 min lockerem Einlaufen. Alter 23 bis 54 Jahre, im Mittel 35. Keine Zufallsauswahl."
+  },
+  "Students in the USA, seated front press, same weight class": {
+    "en": "Students in the USA, seated front press, same weight class",
+    "de": "Studenten in den USA, Frontdrücken im Sitzen, gleiche Gewichtsklasse"
+  },
+  "Preselected conscripts in Norway, 17 to 21 years": {
+    "en": "Preselected conscripts in Norway, 17 to 21 years",
+    "de": "Vorausgewählte Stellungspflichtige in Norwegen, 17 bis 21 Jahre"
+  },
+  "Adults in Spain, men and women together": {
+    "en": "Adults in Spain, men and women together",
+    "de": "Erwachsene in Spanien, Männer und Frauen zusammen"
+  },
+  "Both sexes mixed, mostly young (28 years on average), very wide spread. Values from the second session, one week after the first. Preceded by three 20 s planks, mobility work and ten hip raises.": {
+    "en": "Both sexes mixed, mostly young (28 years on average), very wide spread. Values from the second session, one week after the first. Preceded by three 20 s planks, mobility work and ten hip raises.",
+    "de": "Geschlechter gemischt, überwiegend jung (im Mittel 28 Jahre), sehr grosse Streuung. Werte der zweiten Sitzung, eine Woche nach der ersten. Vorher dreimal 20 s Unterarmstütz, Mobilisation und zehn Beckenheber."
+  },
+  "Children in Canada, same year of age, every form fault counts": {
+    "en": "Children in Canada, same year of age, every form fault counts",
+    "de": "Kinder aus Kanada, gleiches Lebensjahr, jeder Formfehler zählt"
+  },
+  "Eleven sites, no random sample. The percentiles come from a model. Which faults count is set out in the test manual; its 2017 edition was read, while testing followed the edition before.": {
+    "en": "Eleven sites, no random sample. The percentiles come from a model. Which faults count is set out in the test manual; its 2017 edition was read, while testing followed the edition before.",
+    "de": "Elf Standorte, keine Zufallsauswahl. Die Perzentile stammen aus einem Modell. Welche Formfehler zählen, steht im Handbuch zum Test; gelesen wurde dessen Ausgabe von 2017, gemessen wurde nach der Ausgabe davor."
+  },
+  "Recreationally active adults, best of three rounds, same sex": {
+    "en": "Recreationally active adults, best of three rounds, same sex",
+    "de": "Freizeitaktive Erwachsene, bester von drei Durchgängen, gleiches Geschlecht"
+  },
+  "More than four hours of training a week, 37 years on average. Measured with an optical grid; the source did not compare other devices. It gives no upper age limit; 60 is an assumption by KYDON.": {
+    "en": "More than four hours of training a week, 37 years on average. Measured with an optical grid; the source did not compare other devices. It gives no upper age limit; 60 is an assumption by KYDON.",
+    "de": "Mehr als vier Stunden Training je Woche, im Mittel 37 Jahre. Mit einem optischen Gitter gemessen; andere Geräte hat die Quelle nicht verglichen. Ohne obere Altersgrenze in der Quelle; 60 ist eine Annahme von KYDON."
+  },
+  "Taekwondo, men with a red or black belt from Iran": {
+    "en": "Taekwondo, men with a red or black belt from Iran",
+    "de": "Taekwondo, Männer mit Rot- oder Schwarzgurt aus dem Iran"
+  },
+  "At least three years of training. Calculated by KYDON from the individual values of the source, without the 17-year-olds. The source does not say whether a kick at the final signal still counts.": {
+    "en": "At least three years of training. Calculated by KYDON from the individual values of the source, without the 17-year-olds. The source does not say whether a kick at the final signal still counts.",
+    "de": "Mindestens drei Jahre Training. Von KYDON aus den Einzelwerten der Quelle gerechnet, ohne die 17-Jährigen. Ob ein Tritt beim Schlusssignal noch zählt, sagt die Quelle nicht."
+  },
+  "Shuttle between two lines 4 m apart. In each 20 s interval, one roundhouse kick with each leg at every line. The valid kicks per interval are counted.": {
+    "en": "Shuttle between two lines 4 m apart. In each 20 s interval, one roundhouse kick with each leg at every line. The valid kicks per interval are counted.",
+    "de": "Zwischen zwei 4 m entfernten Linien shutteln. In jedem 20-s-Intervall an jeder Linie ein Halbkreistritt mit jedem Bein. Gezählt werden die gültigen Tritte je Intervall."
+  },
+  "Warm up, then a few practice kicks, so it is clear which kick counts as valid.": {
+    "en": "Warm up, then a few practice kicks, so it is clear which kick counts as valid.",
+    "de": "Aufwärmen, dann einige Probetritte: So steht fest, welcher Tritt als gültig zählt."
+  },
+  "Kick from behind the line, with the instep, between navel and nipples, with the usual impact.": {
+    "en": "Kick from behind the line, with the instep, between navel and nipples, with the usual impact.",
+    "de": "Tritt hinter der Linie, mit dem Spann, zwischen Nabel und Brustwarzen, mit üblicher Trefferwucht."
+  },
+  "A second person judges and counts.": {
+    "en": "A second person judges and counts.",
+    "de": "Eine zweite Person beurteilt und zählt."
+  },
+  "Repeated kicks with changes of direction in taekwondo: how many valid kicks per interval?": {
+    "en": "Repeated kicks with changes of direction in taekwondo: how many valid kicks per interval?",
+    "de": "Wiederholte Tritte mit Richtungswechsel im Taekwondo: Wie viele gültige Tritte gelingen je Intervall?"
+  },
+  "Two lines 4 m apart, a kick target at each, timer with a signal.": {
+    "en": "Two lines 4 m apart, a kick target at each, timer with a signal.",
+    "de": "Zwei Linien im Abstand von 4 m, an jeder ein Kickziel, Timer mit Signal."
+  },
+  "Sprint from the start to the first line.": {
+    "en": "Sprint from the start to the first line.",
+    "de": "Vom Start zur ersten Linie sprinten."
+  },
+  "Right roundhouse kick, half turn, left roundhouse kick.": {
+    "en": "Right roundhouse kick, half turn, left roundhouse kick.",
+    "de": "Halbkreistritt rechts, halbe Drehung, Halbkreistritt links."
+  },
+  "Sprint to the other line, do the same there, and so on.": {
+    "en": "Sprint to the other line, do the same there, and so on.",
+    "de": "Zur anderen Linie sprinten, dort dasselbe, und so weiter."
+  },
+  "After 20 s, exactly 10 s rest at the start.": {
+    "en": "After 20 s, exactly 10 s rest at the start.",
+    "de": "Nach 20 s genau 10 s Pause am Start."
+  },
+  "Six intervals; enter the valid kicks of each interval separately.": {
+    "en": "Six intervals; enter the valid kicks of each interval separately.",
+    "de": "Sechs Intervalle; die gültigen Tritte jedes Intervalls einzeln eintragen."
+  },
+  "4 m between the lines.": {
+    "en": "4 m between the lines.",
+    "de": "4 m zwischen den Linien."
+  },
+  "Pain, dizziness or nausea. A skipped interval makes the test invalid.": {
+    "en": "Pain, dizziness or nausea. A skipped interval makes the test invalid.",
+    "de": "Schmerz, Schwindel oder Übelkeit. Ein ausgelassenes Intervall macht den Test ungültig."
+  },
+  "Same distance, same target, same counter. A kick at the final signal is always counted the same way, or never.": {
+    "en": "Same distance, same target, same counter. A kick at the final signal is always counted the same way, or never.",
+    "de": "Gleicher Abstand, gleiches Ziel und gleiche Zählperson. Der Tritt beim Schlusssignal wird immer gleich gezählt oder nie."
+  },
+  "Mean of the six intervals, plus best and weakest interval and the fatigue index: their difference divided by all kicks. Earlier point scores are kept and not converted.": {
+    "en": "Mean of the six intervals, plus best and weakest interval and the fatigue index: their difference divided by all kicks. Earlier point scores are kept and not converted.",
+    "de": "Mittel der sechs Intervalle; dazu bestes und schwächstes Intervall und Ermüdungsindex: Unterschied geteilt durch alle Tritte. Frühere Punktwerte bleiben erhalten und werden nicht umgerechnet."
+  },
+  "Men at the start of military service, Finland 2011": {
+    "en": "Men at the start of military service, Finland 2011",
+    "de": "Männer zu Beginn des Wehrdienstes, Finnland 2011"
+  },
+  "Born 1990 to 1992. The source counts how many stayed below 2200 and below 2800 m; KYDON calculated the percentages from this, nothing is known in between. Of 13,564 men, 2,756 have no run result. The source says little about the procedure.": {
+    "en": "Born 1990 to 1992. The source counts how many stayed below 2200 and below 2800 m; KYDON calculated the percentages from this, nothing is known in between. Of 13,564 men, 2,756 have no run result. The source says little about the procedure.",
+    "de": "Jahrgänge 1990 bis 1992. Die Quelle zählt, wie viele unter 2200 und unter 2800 m blieben; die Prozente hat KYDON daraus gerechnet, dazwischen ist nichts bekannt. Von 13 564 Männern fehlt bei 2756 das Laufergebnis. Den Ablauf beschreibt die Quelle kaum."
+  },
+  "Male conscripts in Singapore, 2.4 km": {
+    "en": "Male conscripts in Singapore, 2.4 km",
+    "de": "Wehrpflichtige Männer in Singapur, 2,4 km"
+  },
+  "First recorded run per person, aged 20.7 years on average, as part of a test series. The source only gives the limits of the five equally sized groups. About two thirds of the men were excluded, mostly because of missing data.": {
+    "en": "First recorded run per person, aged 20.7 years on average, as part of a test series. The source only gives the limits of the five equally sized groups. About two thirds of the men were excluded, mostly because of missing data.",
+    "de": "Erster gespeicherter Lauf je Person, im Mittel mit 20,7 Jahren, als Teil einer Testreihe. Die Quelle nennt nur die Grenzen der fünf gleich grossen Gruppen. Rund zwei Drittel der Männer fielen heraus, meist wegen fehlender Daten."
+  },
+  "Female volleyball players of one club, 15 years on average": {
+    "en": "Female volleyball players of one club, 15 years on average",
+    "de": "Volleyballerinnen eines Vereins, im Mittel 15 Jahre"
+  },
+  "Measured with a light gate. The source does not state its height, position or trigger. The players were 12 to 20 years old, 15 on average. Only a few were under 13 or adults. The test series also included jumps, sprints and a T-test; the source does not state the order.": {
+    "en": "Measured with a light gate. The source does not state its height, position or trigger. The players were 12 to 20 years old, 15 on average. Only a few were under 13 or adults. The test series also included jumps, sprints and a T-test; the source does not state the order.",
+    "de": "Mit der Lichtschranke gemessen. Deren Höhe, Ort und Auslösung nennt die Quelle nicht. Die Spielerinnen waren 12 bis 20 Jahre alt, im Mittel 15. Nur einzelne waren unter 13 oder volljährig. Zur Testreihe gehörten auch Sprünge, Sprint und T-Test; die Reihenfolge nennt die Quelle nicht."
+  },
+  "Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only the bench press is fresher. Does not apply to the test total.": {
+    "en": "Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only the bench press is fresher. Does not apply to the test total.",
+    "de": "Männer einer Hochschule, zu Beginn eines Kraftkurses. In der Quelle fünf Übungen in zufälliger Reihenfolge; wer nur Bankdrücken testet, ist frischer. Gilt nicht für die Summe des Tests."
+  },
+  "Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only this exercise is fresher. Does not apply to the test total.": {
+    "en": "Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only this exercise is fresher. Does not apply to the test total.",
+    "de": "Männer einer Hochschule, zu Beginn eines Kraftkurses. In der Quelle fünf Übungen in zufälliger Reihenfolge; wer nur diese Übung testet, ist frischer. Gilt nicht für die Summe des Tests."
+  },
+  "Measured with a light gate. The source does not state its height, position or trigger. The players were 15 years old on average. The test series also included jumps, sprints and a T-test; the source does not state the order.": {
+    "en": "Measured with a light gate. The source does not state its height, position or trigger. The players were 15 years old on average. The test series also included jumps, sprints and a T-test; the source does not state the order.",
+    "de": "Mit der Lichtschranke gemessen. Deren Höhe, Ort und Auslösung nennt die Quelle nicht. Im Mittel waren die Spielerinnen 15 Jahre alt. Zur Testreihe gehörten auch Sprünge, Sprint und T-Test; die Reihenfolge nennt die Quelle nicht."
+  },
+  "Female volleyball players of one club, 12 to 20 years": {
+    "en": "Female volleyball players of one club, 12 to 20 years",
+    "de": "Volleyballerinnen eines Vereins, 12 bis 20 Jahre"
   }
 }

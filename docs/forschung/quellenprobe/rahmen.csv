@@ -1,0 +1,315 @@
+rahmen_nr;ort;schluessel;quelle;link
+0;Übungstext;EX_BW_034_LIEGESTUTZ;Calatayud et al., J Strength Cond Res;https://doi.org/10.1519/JSC.0000000000000589
+1;Übungstext;EX_BW_034_LIEGESTUTZ;Kotarsky et al., J Strength Cond Res;https://doi.org/10.1519/JSC.0000000000002345
+2;Übungstext;EX_BW_035_KLIMMZUG;Youdas et al., J Strength Cond Res;https://doi.org/10.1519/JSC.0b013e3181f1598c
+3;Übungstext;EX_BW_035_KLIMMZUG;Dickie et al., J Electromyogr Kinesiol;https://doi.org/10.1016/j.jelekin.2016.11.004
+4;Übungstext;EX_BW_035_KLIMMZUG;Robinson et al., zitiert in MTI;https://mtntactical.com/knowledge/minimizing-injury-risk-with-load-carriage-in-tactical-athletes-through-strength-and-conditioning-a-critical-review-of-the-literature/
+5;Übungstext;EX_BW_036_CHIN_UP;Youdas et al.;https://doi.org/10.1519/JSC.0b013e3181f1598c
+6;Übungstext;EX_BW_049_SEITSTUTZ;Rodríguez-Perea et al., Biol Sport;https://pmc.ncbi.nlm.nih.gov/articles/PMC10588579/
+7;Übungstext;EX_COND_124_SANDBAG_CARRY_SANDBAG_TO_SHO;Orr et al., IJERPH;https://www.mdpi.com/1660-4601/18/8/4010
+8;Übungstext;EX_CORE_107_UNTERARMSTUTZ;Rodríguez-Perea et al., Biol Sport;https://pmc.ncbi.nlm.nih.gov/articles/PMC10588579/
+9;Übungstext;EX_CORE_113_LANDMINE_ROTATION;Dahl & van den Tillaar, J Hum Kinet;https://doi.org/10.2478/hukin-2021-0024
+10;Übungstext;EX_KB_078_KETTLEBELL_SWING;Farrar et al., J Strength Cond Res / PubMed;https://pubmed.ncbi.nlm.nih.gov/20300022/
+11;Übungstext;EX_KB_078_KETTLEBELL_SWING;Falatic et al., J Strength Cond Res;https://doi.org/10.1519/JSC.0000000000000845
+12;Übungstext;EX_KB_079_KETTLEBELL_SNATCH;Falatic et al., J Strength Cond Res;https://doi.org/10.1519/JSC.0000000000000845
+13;Übungstext;EX_KB_085_FARMERS_WALK;Orr et al., IJERPH;https://www.mdpi.com/1660-4601/18/8/4010
+14;Übungstext;EX_MOB_097_WORLD_S_GREATEST_STRETCH;Behm et al., Appl Physiol Nutr Metab;https://doi.org/10.1139/apnm-2015-0235
+15;Übungstext;EX_MOB_098_TIEFE_HOCKEN_HALTEPOSITION;Konrad et al., J Sport Health Sci;https://doi.org/10.1016/j.jshs.2023.06.002
+16;Übungstext;EX_MOB_102_COUCH_STRETCH;Konrad et al., J Sport Health Sci;https://doi.org/10.1016/j.jshs.2023.06.002
+17;Übungstext;EX_OLY_068_REIEN;Hackett et al., Br J Sports Med;https://doi.org/10.1136/bjsports-2015-094951
+18;Übungstext;EX_OLY_068_REIEN;Crenshaw et al., Int J Sports Med;https://doi.org/10.1055/a-2161-4867
+19;Übungstext;EX_PLYO_053_DEPTH_JUMP;Denadai et al., Sports Med;https://doi.org/10.1007/s40279-016-0604-z
+20;Übungstext;EX_PLYO_057_HURDEN_HOPS;Markovic & Mikulic, Sports Med;https://doi.org/10.2165/11318370-000000000-00000
+21;Übungstext;EX_PLYO_063_MEDIZINBALL_ROTATIONSWURF_SE;Dahl & van den Tillaar, J Hum Kinet;https://doi.org/10.2478/hukin-2021-0024
+22;Übungstext;EX_PLYO_064_SEILSPRINGEN;García-Pinillos et al., Int J Sports Physiol Perform;https://doi.org/10.1123/ijspp.2019-0529
+23;Übungstext;EX_PLYO_066_SPRINT_START_BESCHLEUNIGUNG_;Alcaraz et al., Sports Med;https://doi.org/10.1007/s40279-018-0947-8
+24;Übungstext;EX_PLYO_066_SPRINT_START_BESCHLEUNIGUNG_;Li et al., Front Physiol;https://doi.org/10.3389/fphys.2025.1711992
+25;Übungstext;EX_SPD_087_MAXIMAL_SPRINTS;Li et al., Front Physiol;https://doi.org/10.3389/fphys.2025.1711992
+26;Übungstext;EX_SPD_090_5_10_5_SHUTTLE_RUN;Li et al., Front Physiol;https://doi.org/10.3389/fphys.2025.1711992
+27;Übungstext;EX_SPD_091_REAKTIVE_AGILITAT;Carvajal-Espinoza et al., J Sci Sport Exerc;https://doi.org/10.1007/s42978-025-00333-z
+28;Übungstext;EX_SPD_091_REAKTIVE_AGILITAT;JSSM Multi-Level-Meta;https://www.jssm.org/reviewjssm-25-84.xml.xml
+29;Übungstext;EX_STR_ACC_022_BEINPRESSE;Llanos-Lagos et al., Eur J Appl Physiol;https://doi.org/10.1007/s00421-025-05883-2
+30;Übungstext;EX_STR_ACC_027_LATZUG_ZUR_BRUST;Jin et al., Front Physiol;https://doi.org/10.3389/fphys.2024.1406518
+31;Übungstext;EX_STR_BAR_001_KNIEBEUGE;Seitz et al., Sports Med;https://doi.org/10.1007/s40279-014-0227-1
+32;Übungstext;EX_STR_BAR_001_KNIEBEUGE;Eihara et al., Sports Med Open;https://doi.org/10.1186/s40798-022-00511-1
+33;Übungstext;EX_STR_BAR_001_KNIEBEUGE;Llanos-Lagos et al., Eur J Appl Physiol;https://doi.org/10.1007/s00421-025-05883-2
+34;Übungstext;EX_STR_BAR_003_KREUZHEBEN;Thiele et al., J Sports Sci;https://doi.org/10.1080/02640414.2020.1745502
+35;Übungstext;EX_STR_BAR_003_KREUZHEBEN;Orr et al., IJERPH;https://www.mdpi.com/1660-4601/18/8/4010
+36;Übungstext;EX_STR_BAR_004_RUMANISCHES_KREUZHEBEN;Eihara et al., Sports Med Open;https://doi.org/10.1186/s40798-022-00511-1
+37;Übungstext;EX_STR_BAR_004_RUMANISCHES_KREUZHEBEN;Denadai et al., Sports Med;https://doi.org/10.1007/s40279-016-0604-z
+38;Übungstext;EX_STR_BAR_005_BANKDRUCKEN;Calatayud et al., J Strength Cond Res;https://doi.org/10.1519/JSC.0000000000000589
+39;Übungstext;EX_STR_BAR_005_BANKDRUCKEN;Kikuchi & Nakazato, J Exerc Sci Fit;https://doi.org/10.1016/j.jesf.2017.06.003
+40;Übungstext;EX_STR_BAR_008_POWER_CLEAN;Hackett et al., Br J Sports Med;https://doi.org/10.1136/bjsports-2015-094951
+41;Übungstext;EX_STR_BAR_008_POWER_CLEAN;Crenshaw et al., Int J Sports Med;https://doi.org/10.1055/a-2161-4867
+42;Planregel;vo2_4x4;Helgerud J, Høydal K, Wang E, et al. (2007). Aerobic high-intensity intervals improve VO₂max more than moderate training. Med Sci Sports Exerc 39(4):665-71.;https://doi.org/10.1249/mss.0b013e3180304570
+43;Planregel;rst_30m;Thurlow F, et al. (2024). Effects of Repeated-Sprint Training on Physical Fitness and Physiological Adaptation in Athletes. Sports Med.;https://doi.org/10.1007/s40279-023-01959-1
+44;Planregel;max_strength_80;Currier BS, et al. (2026). ACSM Position Stand: Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults. Med Sci Sports Exerc.;https://doi.org/10.1249/MSS.0000000000003897
+45;Planregel;max_strength_80;Cid-Calfucura I, et al. (2023). Effects of Strength Training on Physical Fitness of Olympic Combat Sports Athletes. Int J Environ Res Public Health.;https://doi.org/10.3390/ijerph20043516
+46;Planregel;max_strength_80;Llanos-Lagos C, et al. (2025). Heavy strength training effects on physiological determinants of endurance cyclist performance. Eur J Appl Physiol.;https://doi.org/10.1007/s00421-025-05883-2
+47;Planregel;power_30_70;Currier BS, et al. (2026). ACSM Position Stand: Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults. Med Sci Sports Exerc.;https://doi.org/10.1249/MSS.0000000000003897
+48;Planregel;power_30_70;Cid-Calfucura I, et al. (2023). Effects of Strength Training on Physical Fitness of Olympic Combat Sports Athletes. Int J Environ Res Public Health.;https://doi.org/10.3390/ijerph20043516
+49;Planregel;plyo_combat;Ojeda-Aravena A, et al. (2023). Plyometric-Jump Training on Physical Fitness of Combat Sport Athletes. Sports (Basel).;https://doi.org/10.3390/sports11020033
+50;Methode;gvt_10x10;Amirthalingam 2017;https://pubmed.ncbi.nlm.nih.gov/27941492/
+51;Methode;gvt_10x10;Hackett 2018;https://doi.org/10.3390/sports6010007
+52;Methode;volume_5x10;Amirthalingam 2017;https://pubmed.ncbi.nlm.nih.gov/27941492/
+53;Methode;volume_5x10;Hackett 2018;https://doi.org/10.3390/sports6010007
+54;Methode;cluster;Davies 2021;https://pubmed.ncbi.nlm.nih.gov/33475986/
+55;Methode;rest_pause;Tsartsapakis 2026;https://pubmed.ncbi.nlm.nih.gov/41718208/
+56;Methode;drop_sets;Sødal 2023;https://pubmed.ncbi.nlm.nih.gov/37523092/
+57;Methode;pyramid;Cardozo 2023;https://pubmed.ncbi.nlm.nih.gov/37330772/
+58;Methode;reverse_pyramid;Cardozo 2023;https://pubmed.ncbi.nlm.nih.gov/37330772/
+59;Methode;superset;Zhang 2025;https://doi.org/10.1007/s40279-025-02176-8
+60;Methode;contrast;Thapa 2024;https://doi.org/10.1186/s40798-024-00771-z
+61;Methode;steady_60_60;Mao 2022;https://pubmed.ncbi.nlm.nih.gov/36160857/
+62;Methode;four_by_four;Helgerud 2007;https://pubmed.ncbi.nlm.nih.gov/17414804/
+63;Methode;sit_30_240;Hazell 2010;https://pubmed.ncbi.nlm.nih.gov/20424855/
+64;Methode;sit_30_240;Hazell 2014;https://pubmed.ncbi.nlm.nih.gov/25350032/
+65;Methode;blocks_30_15;Rønnestad 2020;https://doi.org/10.1111/sms.13627
+66;Methode;sprints_30m;Thurlow 2023;https://pubmed.ncbi.nlm.nih.gov/37222864/
+67;Methode;for_time;Smith 2025;https://doi.org/10.3389/fphys.2024.1511961
+68;Methode;for_time;Barba-Ruíz 2024;https://doi.org/10.3389/fphys.2024.1358191
+69;Methode;run_station;Brandt 2025;https://doi.org/10.3389/fphys.2025.1519240
+70;Methode;boxing_olympic;World Boxing, 2024;https://boksing.no/media/vzifckvx/world-boxing-competition-rules-feb-2024-v3-9-clean.pdf
+71;Methode;kickboxing;WAKO 2022;https://www.wako.sport/_files/ugd/6445bf_4945eef1b6a649b7bf055956396dace0.pdf
+72;Methode;box_bursts;Kamandulis 2018;https://doi.org/10.1519/JSC.0000000000002056
+73;Methode;kick_bursts;Ouergui 2020;https://pubmed.ncbi.nlm.nih.gov/32585907/
+74;Methode;tabata;Tabata 1996;https://pubmed.ncbi.nlm.nih.gov/8897392/
+75;Methode;tabata;Tabata 1997;https://doi.org/10.1097/00005768-199703000-00015
+76;Methode;double_progression;Larsen 2021;https://doi.org/10.7717/peerj.10663
+77;Methode;double_progression;Plotkin 2022;https://doi.org/10.7717/peerj.14142
+78;Methode;isometric;Oranchuk 2019;https://doi.org/10.1111/sms.13375
+79;Methode;running_strength;Llanos-Lagos 2024;https://doi.org/10.1007/s40279-023-01978-y
+80;Methode;concurrent;Schumann 2022;https://doi.org/10.1007/s40279-021-01587-7
+81;Methode;taper;Wang 2023;https://doi.org/10.1371/journal.pone.0282838
+82;Methode;session_load;Haddad 2017;https://doi.org/10.3389/fnins.2017.00612
+83;Methode;warmup;Behm 2016;https://doi.org/10.1139/apnm-2015-0235
+84;Methode;anti_rotation;Saeterbakken 2022;https://doi.org/10.1007/s40279-021-01637-0
+85;Methode;nordic;van Dyk 2019;https://doi.org/10.1136/bjsports-2018-100045
+86;Methode;nordic;Al Attar 2017;https://doi.org/10.1007/s40279-016-0638-2
+87;Methode;nordic;Impellizzeri 2021;https://doi.org/10.1016/j.jclinepi.2021.09.007
+88;Methode;ankle_squat;Konrad 2024;https://doi.org/10.1016/j.jshs.2023.06.002
+89;Methode;ring_support;Kozin 2021;https://pubmed.ncbi.nlm.nih.gov/34846050/
+90;Methode;adductor_levers;Harøy 2019;https://doi.org/10.1136/bjsports-2017-098937
+91;Methode;adductor_levers;Polglass 2019;https://doi.org/10.1136/bmjsem-2019-000570
+92;Methode;warmup;Behm 2016;https://pubmed.ncbi.nlm.nih.gov/26642915/
+93;Methode;handball;Andersson 2017;https://pubmed.ncbi.nlm.nih.gov/27313171/
+94;Methode;handball;Achenbach 2022;https://pubmed.ncbi.nlm.nih.gov/35342642/
+95;Methode;wrestling;Dehnou 2020;https://pubmed.ncbi.nlm.nih.gov/31524140/
+96;Methode;running;Leppänen 2024;https://pubmed.ncbi.nlm.nih.gov/38724071/
+97;Methode;emom;Smith 2025;https://doi.org/10.3389/fphys.2024.1511961
+98;Methode;amrap;Barba-Ruíz 2024;https://doi.org/10.3389/fphys.2024.1358191
+99;Messfehler;burpee_tai_2022;Tai et al. 2022, Int J Environ Res Public Health;10.3390/ijerph19105928
+100;Messfehler;ift_cheng_2025;Cheng et al. 2025, Front Physiol;10.3389/fphys.2025.1668250
+101;Vergleichswert;bench_press_1rm;Wąsacz et al. (2026), J Clin Med, https://doi.org/10.3390/jcm15135176, © the authors, CC BY 4.0;
+102;Vergleichswert;judogi_chin_up_reps;Wąsacz et al. (2026), J Clin Med, https://doi.org/10.3390/jcm15135176, © the authors, CC BY 4.0;
+103;Vergleichswert;standing_broad_jump;Wąsacz et al. (2026), J Clin Med, https://doi.org/10.3390/jcm15135176, © the authors, CC BY 4.0;
+104;Vergleichswert;bronco_shuttle_1200m;Weakley et al. (2026), J Strength Cond Res, Autorenmanuskript (Manchester Metropolitan University), https://doi.org/10.1519/jsc.0000000000005381, © The Author(s), CC BY 4.0;
+105;Vergleichswert;countermovement_jump;Koivunen et al. (2026), Scand J Med Sci Sports 36(6):e70322, https://doi.org/10.1111/sms.70322, © The Author(s), CC BY 4.0;
+106;Vergleichswert;countermovement_jump;Lesinski et al. (2020), PLoS One 15(8):e0237423, https://doi.org/10.1371/journal.pone.0237423, © Lesinski et al., CC BY 4.0;
+107;Vergleichswert;fv_profile_ergometer;Nikolaidis & Knechtle (2021), Front Psychol 12:729247, https://doi.org/10.3389/fpsyg.2021.729247, © The Author(s), CC BY 4.0;
+108;Vergleichswert;fv_profile_ergometer;Nikolaidis et al. (2018), Front Physiol 9:1563, https://doi.org/10.3389/fphys.2018.01563, © The Author(s), CC BY 4.0;
+109;Vergleichswert;grip_strength;Pratt, De Vito, Narici, Segurado et al. (2021), GeroScience 43:2533–2546, https://doi.org/10.1007/s11357-021-00410-5, © The Author(s), CC BY 4.0;
+110;Vergleichswert;grip_strength;Dodds et al., Grip Strength across the Life Course (2014), https://doi.org/10.1371/journal.pone.0113637, CC BY 4.0;
+111;Vergleichswert;grip_strength;Tomkinson et al., International norms for adult handgrip strength, J Sport Health Sci (2025), https://doi.org/10.1016/j.jshs.2024.101014, CC BY 4.0;
+112;Vergleichswert;pull_up_max_reps;Aandstad (2021), Eur J Appl Physiol 121:3189–3200, https://doi.org/10.1007/s00421-021-04784-4, © The Author(s), CC BY 4.0;
+113;Vergleichswert;weighted_pull_up_1rm;Talaber et al. (2022), BMC Sports Sci Med Rehabil 14:111, https://doi.org/10.1186/s13102-022-00502-5, © The Author(s), CC BY 4.0;
+114;Vergleichswert;inverted_row_max_reps;National Center for Health Statistics (2013), NCHS Data Brief 139, https://www.cdc.gov/nchs/data/databriefs/db139.pdf, gemeinfrei;
+115;Vergleichswert;lactate_step_test;Ji et al. (2022), Eur J Appl Physiol 123:573, https://doi.org/10.1007/s00421-022-05084-1, © The Author(s), CC BY 4.0;
+116;Vergleichswert;lactate_step_test;Schwesig et al. (2019), Front Physiol 10:886, https://doi.org/10.3389/fphys.2019.00886, © The Author(s), CC BY 4.0;
+117;Vergleichswert;modified_push_up_test;Kjær et al. (2016), BMC Sports Sci Med Rehabil 8:37, https://doi.org/10.1186/s13102-016-0059-4, © The Author(s), CC BY 4.0;
+118;Vergleichswert;seated_med_ball_throw;Ramos et al. (2021), Front Sports Act Living 3:629453, https://doi.org/10.3389/fspor.2021.629453, © The Author(s), CC BY 4.0;
+119;Vergleichswert;back_squat_1rm;OpenPowerlifting, https://www.openpowerlifting.org, 2026-12-19;
+120;Vergleichswert;bench_press_1rm;OpenPowerlifting, https://www.openpowerlifting.org, 2026-12-19;
+121;Vergleichswert;deadlift_1rm;OpenPowerlifting, https://www.openpowerlifting.org, 2026-12-19;
+122;Vergleichswert;vertical_jump_reach;Kjær et al. (2016), BMC Sports Sci Med Rehabil 8:37, https://doi.org/10.1186/s13102-016-0059-4, © The Author(s), CC BY 4.0;
+123;Vergleichswert;row_2000m;Podstawski et al. (2022), Int J Environ Res Public Health 19:8115, https://doi.org/10.3390/ijerph19138115, © The Author(s), CC BY 4.0;
+124;Vergleichswert;row_2000m;Suszter et al. (2026), J Funct Morphol Kinesiol 11:39, https://doi.org/10.3390/jfmk11010039, © The Author(s), CC BY 4.0;
+125;Vergleichswert;shuttle_5x5m;Allisse et al. (2025), Int J Environ Res Public Health 22:417, https://doi.org/10.3390/ijerph22030417, © The Author(s), CC BY 4.0;
+126;Vergleichswert;squat_jump;Jiménez-Reyes et al. (2018), PeerJ 6:e5937, https://doi.org/10.7717/peerj.5937, © The Author(s), CC BY 4.0;
+127;Vergleichswert;standing_broad_jump;Krichen et al. (2026), J Funct Morphol Kinesiol 11(3):250, https://doi.org/10.3390/jfmk11030250, © the authors, CC BY 4.0;
+128;Vergleichswert;standing_broad_jump;Nowak et al. (2025), Front Physiol 15:1502694, https://doi.org/10.3389/fphys.2024.1502694, © The Author(s), CC BY 4.0;
+129;Vergleichswert;t_test_agility;Taati et al. (2022), PLoS One 17(3):e0264910, https://doi.org/10.1371/journal.pone.0264910, © The Author(s), CC BY 4.0;
+130;Vergleichswert;vo2max_ergospirometry;Houtkamp et al. (2026), Eur J Appl Physiol 126:1067, https://doi.org/10.1007/s00421-025-05978-w, © The Author(s), CC BY 4.0;
+131;Vergleichswert;vo2max_ergospirometry;Loe et al. (2013), PLoS One 8(5):e64319, https://doi.org/10.1371/journal.pone.0064319, Korrektur 2013 (https://doi.org/10.1371/annotation/e3115a8e-ca9d-4d33-87ef-f355f07db28e), CC BY 4.0;
+132;Vergleichswert;wingate_30s;Nikolaidis et al. (2018), Front Physiol 9:1619, https://doi.org/10.3389/fphys.2018.01619, © The Author(s), CC BY 4.0;
+133;Lückenhinweis;['beep_test_20m'];Tomkinson et al. 2017, Br J Sports Med 51(21):1545–1554 — internationale 20-m-Shuttle-Run-Normen, n = 1.142.026;10.1136/bjsports-2016-095987
+134;Lückenhinweis;['sprint_10m', 'sprint_20m', 'sprint_30m', 'sprint_40yd'];Ruf et al. 2024, Pediatr Exerc Sci 36(4):192–200 — Sprintzentile nach chronologischem und skelettalem Alter;10.1123/pes.2023-0186
+135;Lückenhinweis;['back_squat_1rm', 'bench_press_1rm', 'deadlift_1rm'];van den Hoek et al. 2024, J Sci Med Sport 27:734 — Perzentile aus Wettkampfeinträgen im Kraftdreikampf ohne Ausrüstung;10.1016/j.jsams.2024.07.005
+136;Formel;one_rm_kg;Epley (1985);
+137;Formel;one_rm_kg;Gültigkeitsgrenze: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592;
+138;Formel;vo2max_ml_kg_min;Cooper (1968), JAMA 203(3):201–204;
+139;Formel;vo2max_ml_kg_min;Léger, Mercier, Gadoury & Lambert (1988), J Sports Sci 6(2):93–101;
+140;Formel;peak_power_w;Sayers et al. (1999);
+141;Formel;sjft_index;Sterkowicz (1995), nach Sterkowicz-Przybycień, Fukuda & Franchini (2019), Sports 7(8):194, doi:10.3390/sports7080194;
+142;Formel;swft_index;Aufbau wie der SJFT;
+143;Formel;swft_index;Protokoll: Marković et al. (2022), PMC9465761;
+144;Formel;ftp_watt;Allen & Coggan — Trainingsmethodik mit Leistungsmessung;
+145;Formel;ftp_watt;Prüfung: Borszcz et al. (2018), Int J Sports Med 39(10):737–742;
+146;Formel;fuel_carbs_g_per_kg;Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement;
+147;Formel;fuel_carbs_g_per_kg;Burke et al. (2011);
+148;Formel;fuel_carbs_g_per_kg;Morton et al. (2018) für Protein;
+149;Formel;run_vdot;Daniels & Gilbert (1979), Oxygen Power;
+150;Formel;run_vdot;Daniels (2014), Daniels' Running Formula;
+151;Formel;run_vdot;Wiedergabe der Gleichungen: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028;
+152;Formel;run_race_riegel;Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), Tabelle 1 (wiedergegeben bei Drake 2022, bioRxiv 10.1101/2022.08.31.506028);
+153;Formel;run_form_banister;Banister et al. (1975), A systems model of training for athletic performance;
+154;Formel;run_form_banister;Grenzen: Hellard et al. (2006), J Sports Sci 24(5):509–520;
+155;Formel;intra_carbs_g_per_h;Thomas et al. (2016);
+156;Formel;intra_carbs_g_per_h;Jeukendrup (2014);
+157;Formel;sweat_rate_l_per_h;Sawka et al. (2007), ACSM Position Stand: Exercise and Fluid Replacement;
+158;Formel;hrv_rmssd_ms;Task Force of the ESC and NASPE (1996);
+159;Formel;hrv_rmssd_ms;Plews et al. (2013);
+160;Formel;sinclair_points;Tabellen der Alberta Weightlifting Association und BC Weightlifting (Zweitquellen;
+161;Formel;sinclair_points;IWF-Dokument nicht eingesehen);
+162;Formel;avg_power_w;Concept2, Umrechnung Pace in Watt (Herstellerangabe);
+163;Formel;typical_error_percent;Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15;
+164;Formel;load_monotony;Foster (1998), Med Sci Sports Exerc 30(7):1164–1168;
+165;Formel;load_monotony;Foster et al. (2001), J Strength Cond Res 15(1):109–115;
+166;Formel;acute_chronic_ratio;Kritik: Lolli et al. (2019), Br J Sports Med 53(15):921–922;
+167;Formel;acute_chronic_ratio;Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913;
+168;Formel;run_taper_projection;Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365;
+169;Formel;lactate_threshold_4mmol;Heck, Mader, Hess et al. (1985), Justification of the 4-mmol/l lactate threshold, Int J Sports Med 6(3):117–130;
+170;Formel;critical_speed_m_s;Monod & Scherrer (1965);
+171;Formel;critical_speed_m_s;Galbraith et al. (2014);
+172;Formel;critical_speed_m_s;Pettitt, Jamnick & Clark (2012);
+173;Formel;d_prime_m;Monod & Scherrer (1965);
+174;Formel;d_prime_m;Pettitt, Jamnick & Clark (2012);
+175;Formel;d_prime_m;Galbraith et al. (2014);
+176;Formel;d_prime_m;Busso et al. (2024);
+177;Formel;cs_see_m;Galbraith et al. (2014);
+178;Formel;css_pace_s_100m;Scott et al. (2024), J Hum Kinet, doi:10.5114/jhk/170882;
+179;Formel;mas_kmh;Dabonneville et al. (2003);
+180;Formel;mas_kmh;Berthon et al. (1997a, 1997b);
+181;Formel;vo2max_ift_ml_kg_min;Buchheit (2008);
+182;Formel;vo2max_ift_ml_kg_min;Prüfung der Gültigkeit: Cheng et al. (2025);
+183;Formel;ruffier_index;Ruffier (1950);
+184;Formel;dickson_index;Dickson (1950);
+185;Formel;dickson_index;Sartor et al. (2016);
+186;Formel;stair_power_w;Margaria, Aghemo & Rovelli (1966);
+187;Formel;stair_power_w;Kalamen (1968);
+188;Formel;stair_power_w;Huskey et al. (1989);
+189;Formel;rsi_m_s;Young (1995);
+190;Formel;rsi_m_s;Bosco, Luhtanen & Komi (1983);
+191;Formel;rsi_m_s;Markwick et al. (2015);
+192;Formel;bosco_power_w_per_kg;Bosco, Luhtanen & Komi (1983);
+193;Formel;pmax_w_per_kg_fv;Samozino et al. (2008, 2014);
+194;Formel;speed_reserve_ratio;Sandford et al. (2019, 2021);
+195;Formel;eccentric_utilization_ratio;McGuigan et al. (2006);
+196;Formel;cs_intensity_domains;Hunter et al. (2024);
+197;Formel;cs_intensity_domains;Poole et al. (2016);
+198;Programmregel;MR_K4;Buchheit & Laursen 2013, Sports Med 43:313–338 (Part I);10.1007/s40279-013-0029-x
+199;Programmregel;MR_K6;Bosquet et al. 2007, Med Sci Sports Exerc 39(8):1358–1365 (Meta);10.1249/mss.0b013e31806010e0
+200;Programmregel;MR_K6;Wang, Wang, Gao & Zhong 2023, PLOS ONE 18(5):e0282838 (Meta Tapering);10.1371/journal.pone.0282838
+201;Programmregel;MR_H1;Feito et al. 2018, Sports (Basel) 6(3):76;10.3390/sports6030076
+202;Programmregel;MR_H1;Villarroel López & Juárez Santos-García 2025, J Funct Morphol Kinesiol 10(4):365;10.3390/jfmk10040365
+203;Programmregel;MR_H2;Robineau et al. 2016, J Strength Cond Res 30(3):672–683;10.1519/JSC.0000000000000798
+204;Programmregel;MR_H2;Eddens et al. 2018, Sports Med 48(1):177–188;10.1007/s40279-017-0784-1
+205;Programmregel;MR_H2;Held et al. 2026, Sports Med 56(6):1489–1512;10.1007/s40279-026-02401-y
+206;Programmregel;MR_H4;Garber et al. 2011, Med Sci Sports Exerc 43(7):1334–1359;10.1249/MSS.0b013e318213fefb
+207;Programmregel;MR_L1;Seiler 2010, Int J Sports Physiol Perform 5(3):276–291 (TID Best Practice);10.1123/ijspp.5.3.276
+208;Programmregel;MR_L2;Seiler 2010, Int J Sports Physiol Perform 5(3):276–291 (TID Best Practice);10.1123/ijspp.5.3.276
+209;Programmregel;MR_L3;Helgerud et al. 2007, Med Sci Sports Exerc 39(4):665–671;10.1249/mss.0b013e3180304570
+210;Programmregel;MR_L3;Buchheit & Laursen 2013, Sports Med 43:313–338 (Part I);10.1007/s40279-013-0029-x
+211;Programmregel;MR_L6;Rønnestad & Mujika 2014, Scand J Med Sci Sports 24(4):603–612 (Review Krafttraining für Läufer/Radfahrer);10.1111/sms.12104
+212;Programmregel;MR_L7;Bosquet et al. 2007, Med Sci Sports Exerc 39(8):1358–1365 (Meta);10.1249/mss.0b013e31806010e0
+213;Programmregel;MR_L7;Wang, Wang, Gao & Zhong 2023, PLOS ONE 18(5):e0282838 (Meta Tapering);10.1371/journal.pone.0282838
+214;Programmregel;MR_TS1;Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung);10.1080/02701367.2004.10609174
+215;Programmregel;MR_TS1;Moesgaard et al. 2022, Sports Med 52(7):1647–1666;10.1007/s40279-021-01636-1
+216;Programmregel;MR_TS2;Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung);10.1080/02701367.2004.10609174
+217;Programmregel;MR_TS2;Issurin 2010, Sports Med 40(3):189–206;10.2165/11319770-000000000-00000
+218;Programmregel;MR_TS2;Issurin 2016, Sports Med 46(3):329–338;10.1007/s40279-015-0425-5
+219;Programmregel;MR_TS3;Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung);10.1080/02701367.2004.10609174
+220;Programmregel;MR_TS3;Moesgaard et al. 2022, Sports Med 52(7):1647–1666;10.1007/s40279-021-01636-1
+221;Programmregel;MR_TS7;Buchheit & Laursen 2013, Sports Med 43:313–338 (Part I);10.1007/s40279-013-0029-x
+222;Programmregel;MR_TS8;Rhea et al. 2003, Med Sci Sports Exerc 35:456–464 (Meta Dosis-Wirkung Kraft);10.1249/01.MSS.0000053727.63505.D4
+223;Programmregel;MR_TS8;Ralston et al. 2017, Sports Med 47(12):2585–2601 (Meta Satzvolumen/Kraft);10.1007/s40279-017-0762-7
+224;Programmregel;MR_TS9;Pareja-Blanco et al. 2017, Scand J Med Sci Sports 27(7):724–735;10.1111/sms.12678
+225;Programmregel;MR_TS9;Jukic et al. 2023, Sports Med 53(1):177–214;10.1007/s40279-022-01754-4
+226;Programmregel;MR_TS11;ACSM 2009, Med Sci Sports Exerc 41(3):687–708;10.1249/MSS.0b013e3181915670
+227;Programmregel;MR_TS13;Sødal et al. 2023, Sports Med Open 9:66;10.1186/s40798-023-00620-5
+228;Programmregel;MR_TS13;Angleri et al. 2017, Eur J Appl Physiol 117(2):359–369;10.1007/s00421-016-3529-1
+229;Programmregel;MR_TS14;Prestes et al. 2019, J Strength Cond Res 33 Suppl 1:S113–S121;10.1519/JSC.0000000000001923
+230;Programmregel;MR_TS15;Zhang et al. 2025, Sports Med 55(4):953–975;10.1007/s40279-025-02176-8
+231;Programmregel;MR_TS16;Angleri et al. 2017, Eur J Appl Physiol 117(2):359–369;10.1007/s00421-016-3529-1
+232;Programmregel;MR_TS19;Schoenfeld, Ogborn & Krieger 2017, J Sports Sci 35(11):1073–1082 (Meta);10.1080/02640414.2016.1210197
+233;Programmregel;MR_TS19;Grgic et al. 2018, Sports Med 48(5):1207–1220 (Meta Frequenz/Kraft);10.1007/s40279-018-0872-x
+234;Programmregel;MR_TS21;Scott et al. 2016, Sports Med 46(5):687–698 (RPE-Monitoring);10.1007/s40279-015-0454-0
+235;Programmregel;MR_TS21;Helms et al. 2018, Front Physiol 9:247;10.3389/fphys.2018.00247
+236;Programmregel;MR_TS21;Zourdos et al. 2016, J Strength Cond Res 30(1):267–275;10.1519/JSC.0000000000001049
+237;Programmregel;MR_TS22;Stöggl & Sperlich 2014, Front Physiol 5:33;10.3389/fphys.2014.00033
+238;Programmregel;MR_TS22;Silva Oliveira et al. 2024, Sports Med 54(8):2071–2095 (Systematic Review/Meta);10.1007/s40279-024-02034-z
+239;Programmregel;MR_TS23;Helgerud et al. 2007, Med Sci Sports Exerc 39(4):665–671;10.1249/mss.0b013e3180304570
+240;Programmregel;MR_TS27;Garber et al. 2011, Med Sci Sports Exerc 43(7):1334–1359;10.1249/MSS.0b013e318213fefb
+241;Programmregel;MR_TS27;Konrad et al. 2024, J Sport Health Sci 13(2):186–194;10.1016/j.jshs.2023.06.002
+242;Programmregel;MR_TS28;Saeterbakken et al. 2022, Sports Med 52(7):1599–1622;10.1007/s40279-021-01637-0
+243;Programmregel;MR_TS29;Hirshkowitz et al. 2015, Sleep Health 1(1):40–43;10.1016/j.sleh.2014.12.010
+244;Programmregel;MR_TS29;Morton et al. 2018, Br J Sports Med 52(6):376–384;10.1136/bjsports-2017-097608
+245;Programmregel;MR_TS26;Spiering et al. 2021, J Strength Cond Res 35(5):1449–1458;10.1519/JSC.0000000000003964
+246;Programmregel;MR_K1;Buchheit & Laursen 2013, Sports Med 43:313–338 (Part I);10.1007/s40279-013-0029-x
+247;Programmregel;MR_K1;Helgerud et al. 2007, Med Sci Sports Exerc 39(4):665–671;10.1249/mss.0b013e3180304570
+248;Programmregel;MR_K2;Rhea et al. 2003, Med Sci Sports Exerc 35:456–464 (Meta Dosis-Wirkung Kraft);10.1249/01.MSS.0000053727.63505.D4
+249;Programmregel;MR_K2;Ralston et al. 2017, Sports Med 47(12):2585–2601 (Meta Satzvolumen/Kraft);10.1007/s40279-017-0762-7
+250;Programmregel;MR_K3;Ojeda-Aravena et al. 2023, Sports (Basel) 11(2):33;10.3390/sports11020033
+251;Programmregel;MR_K5;Seiler 2010, Int J Sports Physiol Perform 5(3):276–291 (TID Best Practice);10.1123/ijspp.5.3.276
+252;Programmregel;MR_K8;Robineau et al. 2016, J Strength Cond Res 30(3):672–683;10.1519/JSC.0000000000000798
+253;Programmregel;MR_K8;Eddens et al. 2018, Sports Med 48(1):177–188;10.1007/s40279-017-0784-1
+254;Programmregel;MR_K8;Held et al. 2026, Sports Med 56(6):1489–1512;10.1007/s40279-026-02401-y
+255;Ernährungsregel;run_short;Thomas, Erdman & Burke (2016). ACSM/AND/DC Joint Position Statement: Nutrition and Athletic Performance. Med Sci Sports Exerc 48(3):543–568;https://pubmed.ncbi.nlm.nih.gov/26891166/
+256;Ernährungsregel;run_short;Burke et al. (2011). Carbohydrates for training and competition. J Sports Sci 29 Suppl 1:S17–S27;
+257;Ernährungsregel;run_long;Thomas, Erdman & Burke (2016). ACSM/AND/DC Joint Position Statement: Nutrition and Athletic Performance. Med Sci Sports Exerc 48(3):543–568;https://pubmed.ncbi.nlm.nih.gov/26891166/
+258;Ernährungsregel;run_long;Jeukendrup (2014). A step towards personalized sports nutrition: carbohydrate intake during exercise. Sports Med 44 Suppl 1:S25–S33;
+259;Ernährungsregel;run_long;Hew-Butler et al. (2015). Statement of the Third International Exercise-Associated Hyponatremia Consensus Development Conference. Clin J Sport Med 25(4):303–320;https://doi.org/10.1097/JSM.0000000000000221
+260;Ernährungsregel;run_long;Costa et al. (2017). Systematic review: exercise-induced gastrointestinal syndrome — implications for health and intestinal disease. Aliment Pharmacol Ther 46(3):246–265;https://pubmed.ncbi.nlm.nih.gov/28177715/
+261;Ernährungsregel;cycling;Thomas, Erdman & Burke (2016). ACSM/AND/DC Joint Position Statement: Nutrition and Athletic Performance. Med Sci Sports Exerc 48(3):543–568;https://pubmed.ncbi.nlm.nih.gov/26891166/
+262;Ernährungsregel;cycling;Jeukendrup (2014). A step towards personalized sports nutrition: carbohydrate intake during exercise. Sports Med 44 Suppl 1:S25–S33;
+263;Ernährungsregel;cycling;Costa et al. (2017). Systematic review: exercise-induced gastrointestinal syndrome — implications for health and intestinal disease. Aliment Pharmacol Ther 46(3):246–265;https://pubmed.ncbi.nlm.nih.gov/28177715/
+264;Ernährungsregel;swimming;Thomas, Erdman & Burke (2016). ACSM/AND/DC Joint Position Statement: Nutrition and Athletic Performance. Med Sci Sports Exerc 48(3):543–568;https://pubmed.ncbi.nlm.nih.gov/26891166/
+265;Ernährungsregel;swimming;Burke et al. (2011). Carbohydrates for training and competition. J Sports Sci 29 Suppl 1:S17–S27;
+266;Ernährungsregel;triathlon_short;Thomas, Erdman & Burke (2016). ACSM/AND/DC Joint Position Statement: Nutrition and Athletic Performance. Med Sci Sports Exerc 48(3):543–568;https://pubmed.ncbi.nlm.nih.gov/26891166/
+267;Ernährungsregel;triathlon_short;Jeukendrup (2014). A step towards personalized sports nutrition: carbohydrate intake during exercise. Sports Med 44 Suppl 1:S25–S33;
+268;Ernährungsregel;triathlon_long;Thomas, Erdman & Burke (2016). ACSM/AND/DC Joint Position Statement: Nutrition and Athletic Performance. Med Sci Sports Exerc 48(3):543–568;https://pubmed.ncbi.nlm.nih.gov/26891166/
+269;Ernährungsregel;triathlon_long;Jeukendrup (2014). A step towards personalized sports nutrition: carbohydrate intake during exercise. Sports Med 44 Suppl 1:S25–S33;
+270;Ernährungsregel;triathlon_long;Hew-Butler et al. (2015). Statement of the Third International Exercise-Associated Hyponatremia Consensus Development Conference. Clin J Sport Med 25(4):303–320;https://doi.org/10.1097/JSM.0000000000000221
+271;Ernährungsregel;triathlon_long;Costa et al. (2017). Systematic review: exercise-induced gastrointestinal syndrome — implications for health and intestinal disease. Aliment Pharmacol Ther 46(3):246–265;https://pubmed.ncbi.nlm.nih.gov/28177715/
+272;Ernährungsregel;rowing;Thomas, Erdman & Burke (2016). ACSM/AND/DC Joint Position Statement: Nutrition and Athletic Performance. Med Sci Sports Exerc 48(3):543–568;https://pubmed.ncbi.nlm.nih.gov/26891166/
+273;Ernährungsregel;rowing;Burke et al. (2011). Carbohydrates for training and competition. J Sports Sci 29 Suppl 1:S17–S27;
+274;Ernährungsregel;combat_weight;Ricci et al. (2025). International Society of Sports Nutrition position stand: nutrition and weight cut strategies for mixed martial arts and other combat sports. J Int Soc Sports Nutr 22;https://pubmed.ncbi.nlm.nih.gov/40059405/
+275;Ernährungsregel;combat_weight;Reale, Slater & Burke (2017). Acute-weight-loss strategies for combat sports and applications to Olympic success. Int J Sports Physiol Perform 12(2):142–151;https://pubmed.ncbi.nlm.nih.gov/28316263/
+276;Ernährungsregel;combat_weight;Thomas, Erdman & Burke (2016). ACSM/AND/DC Joint Position Statement: Nutrition and Athletic Performance. Med Sci Sports Exerc 48(3):543–568;https://pubmed.ncbi.nlm.nih.gov/26891166/
+277;Ernährungsregel;combat_extrapolated;Ricci et al. (2025). International Society of Sports Nutrition position stand: nutrition and weight cut strategies for mixed martial arts and other combat sports. J Int Soc Sports Nutr 22;https://pubmed.ncbi.nlm.nih.gov/40059405/
+278;Ernährungsregel;combat_extrapolated;Thomas, Erdman & Burke (2016). ACSM/AND/DC Joint Position Statement: Nutrition and Athletic Performance. Med Sci Sports Exerc 48(3):543–568;https://pubmed.ncbi.nlm.nih.gov/26891166/
+279;Ernährungsregel;karate;Ricci et al. (2025). International Society of Sports Nutrition position stand: nutrition and weight cut strategies for mixed martial arts and other combat sports. J Int Soc Sports Nutr 22;https://pubmed.ncbi.nlm.nih.gov/40059405/
+280;Ernährungsregel;karate;Thomas, Erdman & Burke (2016). ACSM/AND/DC Joint Position Statement: Nutrition and Athletic Performance. Med Sci Sports Exerc 48(3):543–568;https://pubmed.ncbi.nlm.nih.gov/26891166/
+281;Ernährungsregel;fencing;Thomas, Erdman & Burke (2016). ACSM/AND/DC Joint Position Statement: Nutrition and Athletic Performance. Med Sci Sports Exerc 48(3):543–568;https://pubmed.ncbi.nlm.nih.gov/26891166/
+282;Ernährungsregel;football;Thomas, Erdman & Burke (2016). ACSM/AND/DC Joint Position Statement: Nutrition and Athletic Performance. Med Sci Sports Exerc 48(3):543–568;https://pubmed.ncbi.nlm.nih.gov/26891166/
+283;Ernährungsregel;football;Jeukendrup (2014). A step towards personalized sports nutrition: carbohydrate intake during exercise. Sports Med 44 Suppl 1:S25–S33;
+284;Ernährungsregel;team_court;Thomas, Erdman & Burke (2016). ACSM/AND/DC Joint Position Statement: Nutrition and Athletic Performance. Med Sci Sports Exerc 48(3):543–568;https://pubmed.ncbi.nlm.nih.gov/26891166/
+285;Ernährungsregel;rugby;Thomas, Erdman & Burke (2016). ACSM/AND/DC Joint Position Statement: Nutrition and Athletic Performance. Med Sci Sports Exerc 48(3):543–568;https://pubmed.ncbi.nlm.nih.gov/26891166/
+286;Ernährungsregel;volleyball;Thomas, Erdman & Burke (2016). ACSM/AND/DC Joint Position Statement: Nutrition and Athletic Performance. Med Sci Sports Exerc 48(3):543–568;https://pubmed.ncbi.nlm.nih.gov/26891166/
+287;Ernährungsregel;cricket;Thomas, Erdman & Burke (2016). ACSM/AND/DC Joint Position Statement: Nutrition and Athletic Performance. Med Sci Sports Exerc 48(3):543–568;https://pubmed.ncbi.nlm.nih.gov/26891166/
+288;Fliesstext;nutrition.reference.formula;Jeor 1990;
+289;Fliesstext;nutrition.reference.formula;O’Neill u. a. 2023;
+290;Fliesstext;fueling.need.source;Burke et al. (2011;
+291;Fliesstext;fueling.need.source;Thomas, Erdman & Burke (2016;
+292;Fliesstext;fueling.need.proteinSource;Jäger u. a. 2017;
+293;Fliesstext;fueling.need.proteinSource;Morton et al. (2018;
+294;Fliesstext;fueling.sessions.source;Jeukendrup (2014;
+295;Fliesstext;fueling.sessions.source;Sawka et al. (2007;
+296;Fliesstext;fueling.sessions.source;Thomas et al. (2016;
+297;Fliesstext;fueling.rule.scope;REDs 2023;
+298;Fliesstext;fueling.plan.basis;Thomas, Erdman & Burke 2016;
+299;Fliesstext;fueling.profile.source;Costa et al. (2017;
+300;Fliesstext;fueling.profile.source;Sawka et al. (2007;
+301;Fliesstext;hrv.method;Force (1996;
+302;Fliesstext;hrv.method;Plews et al. 2013;
+303;Fliesstext;gait.how.chain;Altman & Davis 2012;
+304;Fliesstext;gait.how.chain;Zeni 2008;
+305;Fliesstext;gait.how.sources;Altman AR, Davis IS (2012;
+306;Fliesstext;gait.how.sources;Zeni JA et al. (2008;
+307;Fliesstext;runs.dash.pred.note;Vickers & Vertosick 2016;
+308;Fliesstext;setlog.progression.source;Haff & Triplett 2016;
+309;Fliesstext;setlog.double.source;Larsen u. a. 2021;
+310;Fliesstext;setlog.double.source;Plotkin u. a. 2022;
+311;Fliesstext;setlog.youth.source;Chaabene u. a. 2025;
+312;Fliesstext;jump.result.formula;Bosco u. a. 1983;
+313;Fliesstext;jump.warn.landing_flexed;Linthorne 2001;

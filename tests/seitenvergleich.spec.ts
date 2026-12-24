@@ -73,12 +73,13 @@ test.describe('505 je Bein: Rechnung', () => {
     expect(judge(other)).toMatchObject({ verdict: 'open', missing: 4 })
   })
 
-  test('ein anderes Gerät zählt nicht als eigene Schwankung, eine fehlende Angabe schon', () => {
+  test('ein anderes Gerät und eine fehlende Angabe zählen nicht als eigene Schwankung, ganz ohne Angaben wird verglichen', () => {
     const on = (equipment: string) => ({ context: { surface: '', temperatureC: null, timeOfDay: null, equipment, trainingStatus: '' } })
     const device = (last: string) => judge(runs([...EVEN, [2.6, 2.4]], 7, (i) => on(i < 4 ? 'Lichtschranke A' : last)))
     expect(device('Lichtschranke B')).toMatchObject({ verdict: 'open', missing: 4 })
     expect(device('Lichtschranke A').verdict).toBe('left_slower')
-    expect(device('').verdict).toBe('left_slower')
+    expect(device('')).toMatchObject({ verdict: 'open', missing: 4 })
+    expect(judge(runs([...EVEN, [2.6, 2.4]], 7, () => on(''))).verdict).toBe('left_slower')
   })
 
   test('war früher die andere Seite langsamer, wird das gesagt', () => {

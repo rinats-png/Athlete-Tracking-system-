@@ -79,7 +79,7 @@ export function CockpitScreen() {
                 t('cockpit.overview.load'),
                 formatNumber(overview.load.recent, locale, 0),
                 'AU',
-                overview.load.baseWeekly > 0 ? t('cockpit.overview.vs28', { value: formatNumber(overview.load.baseWeekly, locale, 0) }) : t('cockpit.overview.noBase'),
+                overview.load.baseWeekly != null && overview.load.baseWeekly > 0 ? t('cockpit.overview.vs28', { value: formatNumber(overview.load.baseWeekly, locale, 0) }) : t('cockpit.overview.noBase'),
               ],
             ] as const
           ).map(([label, value, unit, meta]) => (
@@ -199,7 +199,7 @@ export function CockpitScreen() {
                                 before: formatNumber(effect.before!.mean, locale, 1),
                                 after: formatNumber(effect.after!.mean, locale, 1),
                                 pct: formatNumber(Math.abs(effect.changePercent ?? 0), locale, 1),
-                                noise: formatNumber(effect.typicalErrorPercent ?? 0, locale, 1),
+                                noise: formatNumber(effect.detectablePercent ?? 0, locale, 1),
                               })}
                         </p>
                       )}

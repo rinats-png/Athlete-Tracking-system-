@@ -1,7 +1,7 @@
 import { shownNote } from '@/domain/activeWorkout'
 import type { TFunction } from 'i18next'
 import { exerciseByKey } from '@/data/exercises'
-import { getTest } from '@/data/testCatalog'
+import { testOf } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { hashOf, type Entry } from '@/domain/syncRecords'
 import type { RestoreArea } from '@/domain/restore'
@@ -46,7 +46,7 @@ export function describeRecord(area: RestoreArea, entry: Entry, t: TFunction, lo
 
   switch (area) {
     case 'results': {
-      const test = getTest(String(e.testSlug))
+      const test = testOf(String(e.testSlug), e.values as Record<string, number> | undefined)
       put('date', e.performedAt)
       for (const [key, value] of Object.entries((e.values ?? {}) as Record<string, number>)) put(key, value, t(`fields.${key}`, { defaultValue: key }))
       put('score', e.score == null ? null : `${formatAmount(Number(e.score), locale)}${test?.primaryUnit ? ` ${test.primaryUnit}` : ''}`)
@@ -107,7 +107,7 @@ export function describeRecord(area: RestoreArea, entry: Entry, t: TFunction, lo
       put('sessionsPerWeek', e.sessionsPerWeek)
       put('competition', e.competition ? join((e.competition as Entry).name, date((e.competition as Entry).on)) : null)
       for (const [key, label] of [['testGoals', 'goal.title'], ['reminderIntervalDays', 'reminders.interval']] as const)
-        for (const [slug, own] of Object.entries((e[key] ?? {}) as Record<string, number>)) put(`${key}:${slug}`, own, join(t(label), pick(getTest(slug)?.name, locale) ?? slug))
+        for (const [slug, own] of Object.entries((e[key] ?? {}) as Record<string, number>)) put(`${key}:${slug}`, own, join(t(label), pick(testOf(slug, undefined)?.name, locale) ?? slug))
       return { title: areaLabel(area, t), lines }
     case 'athlete':
       put('name', e.name)

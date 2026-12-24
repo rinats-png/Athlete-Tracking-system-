@@ -5,21 +5,25 @@ import { ArrowDown, ArrowUp, ChevronRight, Clock, Flag, Gauge, Target, TrendingU
 import { Disclosure, Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { sessionName } from '@/features/plan/planText'
 import { planMode } from '@/domain/planMode'
-import { catchUpOccurrences, occurrences, openOccurrencesOn } from '@/domain/blockDays'
+import { catchUpOccurrences, occurrences, openOccurrencesOn, shownBlock } from '@/domain/blockDays'
+import { lockedPlan, openPlan } from '@/domain/selfMadePlan'
+import { PlanLockedNotice } from '@/features/plan/PlanLockedNotice'
 import { sessionThumbImage } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { OverviewScreen } from '@/features/overview/OverviewScreen'
 import { CheckInPanel } from './CheckInPanel'
-import { athleteToday, type ConfidenceLevel } from '@/domain/performanceView'
+import { athleteToday } from '@/domain/performanceView'
+import { basisGaps } from '@/features/shared/basisLine'
 import { axisLabel } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
 import { getTest } from '@/data/testCatalog'
 import { testImageUrl, testThumbImage } from '@/data/testImages'
 import { formatDate } from '@/lib/format'
+import { heldText } from '@/features/shared/situationText'
 import { formatChange, formatResultValue } from '@/lib/resultView'
-import { isOutdatedProtocol } from '@/domain/protocolRevision'
+import { resultMark } from '@/domain/resultCaveats'
 import { diagnosticFocus } from '@/domain/nextTest'
 import { dueTests } from '@/domain/reminders'
 import { assessmentProgress, resultsForAssessment } from '@/domain/assessment'
@@ -50,13 +54,15 @@ const quickFallback = (className: string) => <div className={`${className} h-[10
  * trainieren ist.
  */
 export function AthleteToday() {
-  const { data } = useAppData()
+  const { data, trainingBlocks } = useAppData()
+  const locked = lockedPlan(trainingBlocks.find((b) => b.status === 'active') ?? shownBlock(trainingBlocks), planMode(import.meta.env?.VITE_TRAINING_PLAN))
   if (!data.results.some((r) => r.score != null))
     return (
       <>
         {/* Vor der H1 der Übersicht: der Kartentitel ist hier keine Überschrift. */}
         <div className="mb-5">
           <MeasureCard titleAs="p" />
+          {locked && <div className="mt-3"><PlanLockedNotice block={locked} /></div>}
         </div>
         <OverviewScreen />
         <Suspense fallback={quickFallback('mt-5')}>
@@ -99,7 +105,7 @@ function MeasureCard({ titleAs }: { titleAs?: 'h2' | 'p' }) {
   } else if (focus.kind === 'state') {
     to = `/ergebnis/${focus.result.id}`
     title = testName(focus.result.testSlug)
-    sub = `${formatResultValue(focus.result, locale)} · ${formatDate(focus.result.performedAt, locale)}${isOutdatedProtocol(focus.result) ? ` · ${t('protocol.outdatedShort')}` : ''}`
+    sub = `${formatResultValue(focus.result, locale)} · ${formatDate(focus.result.performedAt, locale)}${resultMark(focus.result) ? ` · ${t(resultMark(focus.result)!)}` : ''}`
     go = t('athleteToday.measure.state.go')
     slug = focus.result.testSlug
   }
@@ -121,15 +127,12 @@ function MeasureCard({ titleAs }: { titleAs?: 'h2' | 'p' }) {
   )
 }
 
-export function confidenceTone(level: ConfidenceLevel): string {
-  return level === 'HIGH' ? 'text-accent-text' : level === 'MODERATE' ? 'text-ink' : 'text-ink-secondary'
-}
 
 function TodayWithData() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, workouts, trainingBlocks } = useAppData()
-  const today = useMemo(() => athleteToday({ profile: data.profile, results: data.results, workouts }), [data.profile, data.results, workouts])
+  const { data, coachMaxAge, workouts, trainingBlocks } = useAppData()
+  const today = useMemo(() => athleteToday({ profile: data.profile, results: data.results, workouts }, new Date(), coachMaxAge), [data.profile, data.results, workouts, coachMaxAge])
   const discipline = disciplineById(data.profile.disciplineId)
   const hour = new Date().getHours()
   const greeting = hour < 11 ? 'morning' : hour < 18 ? 'day' : 'evening'
@@ -143,7 +146,10 @@ function TodayWithData() {
 
   // Der Plan des Tages (aktiver Block): heute offen, zuletzt verpasst, als Nächstes.
   const day = localDay()
-  const block = planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off' ? null : trainingBlocks.find((b) => b.status === 'active') ?? null
+  const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
+  const active = trainingBlocks.find((b) => b.status === 'active') ?? null
+  const block = openPlan(active, mode)
+  const locked = lockedPlan(active ?? shownBlock(trainingBlocks), mode)
   const plan = useMemo(() => {
     if (!block) return null
     const open = openOccurrencesOn(block, day)[0] ?? null
@@ -211,14 +217,14 @@ function TodayWithData() {
                 to={`/tests/${r.testSlug}`}
                 lead={<RowThumb image={testThumbImage(r.testSlug)} />}
                 title={testName(r.testSlug)}
-                sub={`${formatResultValue(r, locale)} · ${formatDate(r.performedAt, locale)}${isOutdatedProtocol(r) ? ` · ${t('protocol.outdatedShort')}` : ''}`}
+                sub={`${formatResultValue(r, locale)} · ${formatDate(r.performedAt, locale)}${resultMark(r) ? ` · ${t(resultMark(r)!)}` : ''}`}
               />
             ))}
           </RowGroup>
         )}
 
         <div className="panel min-w-0 divide-y divide-line px-4">
-          <Row testId="today-confidence" to="/performance" lead={<RowThumb><Gauge aria-hidden /></RowThumb>} title={t('athleteToday.confidenceLabel')} value={<span className={cn('font-semibold', confidenceTone(today.confidence.level))}>{t(`performance.level.${today.confidence.level}`)}</span>} />
+          <Row testId="today-confidence" to="/performance" lead={<RowThumb><Gauge aria-hidden /></RowThumb>} title={t('athleteToday.confidenceLabel')} sub={basisGaps(t, today.basis.counts) || undefined} value={today.basis.sport ? t('athleteToday.coverage', { measured: today.basis.measured, total: today.basis.total }) : t('basis.tests', { count: today.basis.measured })} />
           <Row testId="today-event" to="/profil" lead={<RowThumb><Flag aria-hidden /></RowThumb>} title={eventLabel} value={today.event ? t('athleteToday.event.daysShort', { count: today.event.daysLeft }) : undefined} />
           <Row testId="today-minutes" to="/training" lead={<RowThumb><Clock aria-hidden /></RowThumb>} title={t('athleteToday.hero.activeMinutes')} value={minutes != null ? `${minutes}` : '–'} />
         </div>
@@ -256,6 +262,7 @@ function TodayWithData() {
                   }
                 >
                   <p className="text-[14px] text-ink-secondary">{t(`athleteToday.changes.verdict.${v}`)} · {t(`athleteToday.changes.sub_${c.report.comparedTo}`)}</p>
+                  {c.report.held && <p className="mt-1 text-[14px] text-ink-secondary">{heldText(c.slug, c.report.held, t, locale)}</p>}
                   <DirectionNote slug={c.slug} />
                   <Link to="/verlauf" className="mt-2 inline-flex min-h-11 items-center rounded-pill bg-surface-raised px-4 text-[14px] font-semibold">{t('athleteToday.changes.all')}</Link>
                 </Disclosure>
@@ -288,6 +295,7 @@ function TodayWithData() {
 
         {/* Ab hier Training: die Einheit des Tages als Fokuskarte. */}
         <div data-testid="today-session" className="md:col-span-2">
+          {locked && <PlanLockedNotice block={locked} />}
           {plan?.open ? (
             <TodayFocus
               testId="today-start"

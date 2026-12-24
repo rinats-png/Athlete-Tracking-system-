@@ -1,16 +1,20 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { toAppLocale } from '@/i18n/locales'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
 import { planMode } from '@/domain/planMode'
+import { lockedPlan } from '@/domain/selfMadePlan'
+import { PlanLockedPage } from '@/features/plan/PlanLockedPage'
 import { familyOfDiscipline } from '@/domain/trainingPlan'
-import { INTENTS, type Phase } from '@/domain/trainingTypes'
+import { INTENTS, type Intent, type Phase } from '@/domain/trainingTypes'
 import { addExercise, addOwnSession, copyWeek, createOwnBlock, deleteOwnSession, duplicateSession, removeExercise, setRotation, type EditResult, type ExerciseResult } from '@/domain/trainingBlock'
 import { supersetGroups, toggleSupersetWithPrevious, type SupersetResult } from '@/domain/superset'
+import { PairMethodNotes } from '@/features/plan/PairMethodNotes'
 import { blockText, sessionName, sessionSource } from '@/features/plan/planText'
 import { searchLibrary } from '@/domain/exerciseLibrary'
 import { exerciseThumbUrl, pictureProps } from '@/data/exerciseImages'
@@ -18,6 +22,8 @@ import type { ImportReport } from '@/domain/planFile'
 import { PlanExportButton, PlanImportButton, SaveTemplateButton } from '@/features/plan/PlanFileTools'
 import { cn } from '@/lib/utils'
 import { localDay } from '@/domain/diary'
+import { weekPlanMethods } from '@/domain/builtInMethods'
+import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
 import { safetyIdOfBlock } from '@/domain/exerciseCaution'
 
@@ -39,12 +45,11 @@ function Exercises({ block, session, onResult }: { block: import('@/lib/store/lo
   const { t, i18n } = useTranslation()
   const [query, setQuery] = useState('')
   const [picked, setPicked] = useState<{ key: string | null; name: string } | null>(null)
-  const [sets, setSets] = useState('3')
-  const [reps, setReps] = useState('')
+  const [sets, setSets] = useState<number | null>(3)
+  const [reps, setReps] = useState<number | null>(null)
   const [load, setLoad] = useState('')
-  const de = i18n.language.startsWith('de')
   const { customExercises } = useAppData()
-  const hits = query.trim() ? searchLibrary(query, customExercises, null, de ? 'de' : 'en', 5) : []
+  const hits = query.trim() ? searchLibrary(query, customExercises, null, toAppLocale(i18n.language), 5) : []
   const now = () => new Date().toISOString()
   const groups = supersetGroups(session.blocks)
   const linkable = (i: number) => i > 0 && ['exercise', 'library_exercise'].includes(session.blocks[i].type) && ['exercise', 'library_exercise'].includes(session.blocks[i - 1].type)
@@ -67,6 +72,7 @@ function Exercises({ block, session, onResult }: { block: import('@/lib/store/lo
           </span>
         </div>
       ))}
+      {groups.size > 0 && <PairMethodNotes testId={`own-pair-notes-${session.id}`} className="mb-3" />}
       <label className="block text-[13px]">
         <span className="label-tag">{t('own.ex.search')}</span>
         <input value={picked ? picked.name : query} onChange={(e) => { setPicked(null); setQuery(e.target.value) }} data-testid={`own-ex-search-${session.id}`} className={field} />
@@ -91,10 +97,10 @@ function Exercises({ block, session, onResult }: { block: import('@/lib/store/lo
       )}
       {picked && (
         <div className="mt-2 grid grid-cols-3 gap-3">
-          <label className="block text-[13px]"><span className="label-tag">{t('own.ex.sets')}</span><input type="number" min={1} max={20} value={sets} onChange={(e) => setSets(e.target.value)} data-testid={`own-ex-sets-${session.id}`} className={field} /></label>
-          <label className="block text-[13px]"><span className="label-tag">{t('own.ex.reps')}</span><input type="number" min={1} max={100} value={reps} onChange={(e) => setReps(e.target.value)} data-testid={`own-ex-reps-${session.id}`} className={field} /></label>
+          <label className="block text-[13px]"><span className="label-tag">{t('own.ex.sets')}</span><CheckedNumberInput whole required min={1} max={20} value={sets} onValue={setSets} data-testid={`own-ex-sets-${session.id}`} className={field} /></label>
+          <label className="block text-[13px]"><span className="label-tag">{t('own.ex.reps')}</span><CheckedNumberInput whole min={1} max={100} value={reps} onValue={setReps} data-testid={`own-ex-reps-${session.id}`} className={field} /></label>
           <label className="block text-[13px]"><span className="label-tag">{t('own.ex.load')}</span><input value={load} maxLength={30} onChange={(e) => setLoad(e.target.value)} data-testid={`own-ex-load-${session.id}`} className={field} /></label>
-          <button type="button" data-testid={`own-ex-add-${session.id}`} onClick={() => { onResult(addExercise(block, session.id, { exerciseKey: picked.key, name: picked.name, sets: Number(sets), reps: reps ? Number(reps) : null, load }, now())); setPicked(null); setQuery(''); setReps(''); setLoad('') }} className="k-action col-span-3 min-h-11 px-5 text-[13px] font-semibold">{t('own.ex.add')}</button>
+          <button type="button" data-testid={`own-ex-add-${session.id}`} onClick={() => { onResult(addExercise(block, session.id, { exerciseKey: picked.key, name: picked.name, sets: sets ?? 0, reps, load }, now())); setPicked(null); setQuery(''); setReps(null); setLoad('') }} className="k-action col-span-3 min-h-11 px-5 text-[13px] font-semibold">{t('own.ex.add')}</button>
         </div>
       )}
     </div>
@@ -102,28 +108,31 @@ function Exercises({ block, session, onResult }: { block: import('@/lib/store/lo
 }
 
 const today = () => localDay()
+const isWhole = (v: number | null): v is number => Number.isInteger(v)
 
 export function OwnPlanScreen() {
   const { t } = useTranslation()
   const { data, trainingBlocks, saveTrainingBlock } = useAppData()
   const block = trainingBlocks.find((b) => b.status === 'active') ?? null
   const [name, setName] = useState('')
-  const [weeks, setWeeks] = useState(6)
+  const [weeks, setWeeks] = useState<number | null>(6)
   const [phase, setPhase] = useState<Phase>('BUILD')
   const [start, setStart] = useState(today())
   const [intent, setIntent] = useState<string>('MAX_STRENGTH')
   const [title, setTitle] = useState('')
   const [day, setDay] = useState(1)
-  const [from, setFrom] = useState(1)
+  const [from, setFrom] = useState<number | null>(1)
   const [to, setTo] = useState<number | null>(null)
-  const [minutes, setMinutes] = useState('')
+  const [minutes, setMinutes] = useState<number | null>(null)
   const [note, setNote] = useState('')
-  const [copyFrom, setCopyFrom] = useState(1)
-  const [copyTo, setCopyTo] = useState(2)
+  const [copyFrom, setCopyFrom] = useState<number | null>(1)
+  const [copyTo, setCopyTo] = useState<number | null>(2)
   const [message, setMessage] = useState<string | null>(null)
   const [imported, setImported] = useState<ImportReport | null>(null)
 
-  if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
+  const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
+  const locked = lockedPlan(block, mode)
+  if (locked) return <PlanLockedPage title={t('own.title')} block={locked} onPause={() => saveTrainingBlock({ ...locked, status: 'paused' })} />
 
   const apply = (r: EditResult | ExerciseResult | SupersetResult) => {
     if (!r.ok) return setMessage(t(`own.err.${r.error}`))
@@ -138,12 +147,12 @@ export function OwnPlanScreen() {
         <Panel>
           <div className="space-y-4 px-4 py-4">
             <label className="block text-[13px]"><span className="label-tag">{t('own.name')}</span><input value={name} maxLength={60} onChange={(e) => setName(e.target.value)} data-testid="own-name" className={field} /></label>
-            <label className="block text-[13px]"><span className="label-tag">{t('own.weeks')}</span><input type="number" min={1} max={26} value={weeks} onChange={(e) => setWeeks(Number(e.target.value))} data-testid="own-weeks" className={field} /></label>
+            <label className="block text-[13px]"><span className="label-tag">{t('own.weeks')}</span><CheckedNumberInput whole required min={1} max={26} value={weeks} onValue={setWeeks} data-testid="own-weeks" className={field} /></label>
             <label className="block text-[13px]"><span className="label-tag">{t('plan.phase.label')}</span>
               <select value={phase} onChange={(e) => setPhase(e.target.value as Phase)} data-testid="own-phase" className={field}>{PHASES.map((p) => <option key={p} value={p}>{t(`plan.phase.${p}`)}</option>)}</select>
             </label>
             <label className="block text-[13px]"><span className="label-tag">{t('tpl.fit.start')}</span><input type="date" value={start} onChange={(e) => setStart(e.target.value)} data-testid="own-start" className={field} /></label>
-            <button type="button" data-testid="own-create-button" disabled={!name.trim()} onClick={() => saveTrainingBlock(createOwnBlock({ id: newId(), name, family: familyOfDiscipline(data.profile.disciplineId), disciplineId: data.profile.disciplineId, phase, weeks, startDay: start, now: new Date().toISOString() }))} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">
+            <button type="button" data-testid="own-create-button" disabled={!name.trim() || !isWhole(weeks)} onClick={() => isWhole(weeks) && saveTrainingBlock(createOwnBlock({ id: newId(), name, family: familyOfDiscipline(data.profile.disciplineId), disciplineId: data.profile.disciplineId, phase, weeks, startDay: start, now: new Date().toISOString() }))} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">
               {t('own.create')}
             </button>
           </div>
@@ -186,12 +195,12 @@ export function OwnPlanScreen() {
             <label className="block text-[13px]"><span className="label-tag">{block.rotation ? t('own.slotLabel') : t('own.day')}</span>
               <select value={day} onChange={(e) => setDay(Number(e.target.value))} data-testid="own-day" className={field}>{[1, 2, 3, 4, 5, 6, 7].map((n) => <option key={n} value={n}>{slot(n)}</option>)}</select>
             </label>
-            <label className="block text-[13px]"><span className="label-tag">{t('own.fromWeek')}</span><input type="number" min={1} max={block.weeks} value={from} onChange={(e) => setFrom(Number(e.target.value))} data-testid="own-from" className={field} /></label>
-            <label className="block text-[13px]"><span className="label-tag">{t('own.toWeek')}</span><input type="number" min={1} max={block.weeks} value={to ?? ''} placeholder={String(block.weeks)} onChange={(e) => setTo(e.target.value === '' ? null : Number(e.target.value))} data-testid="own-to" className={field} /></label>
+            <label className="block text-[13px]"><span className="label-tag">{t('own.fromWeek')}</span><CheckedNumberInput whole required min={1} max={block.weeks} value={from} onValue={setFrom} data-testid="own-from" className={field} /></label>
+            <label className="block text-[13px]"><span className="label-tag">{t('own.toWeek')}</span><CheckedNumberInput whole min={1} max={block.weeks} value={to} placeholder={String(block.weeks)} onValue={setTo} data-testid="own-to" className={field} /></label>
           </div>
-          <label className="block text-[13px]"><span className="label-tag">{t('own.minutes')}</span><input type="number" min={1} max={600} value={minutes} onChange={(e) => setMinutes(e.target.value)} data-testid="own-minutes" className={field} /></label>
+          <label className="block text-[13px]"><span className="label-tag">{t('own.minutes')}</span><CheckedNumberInput whole min={1} max={600} value={minutes} onValue={setMinutes} data-testid="own-minutes" className={field} /></label>
           <label className="block text-[13px]"><span className="label-tag">{t('own.noteLabel')}</span><input value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} data-testid="own-note" className={field} /></label>
-          <button type="button" data-testid="own-add-button" onClick={() => apply(addOwnSession(block, { id: newId(), day, intent, title, note, minutes: minutes ? Number(minutes) : null, weekFrom: from, weekTo: to, highIntensity: false }, now()))} className="k-action min-h-11 px-5 text-[13px] font-semibold">
+          <button type="button" data-testid="own-add-button" disabled={[from ?? 1, to ?? 1, minutes ?? 1].some((v) => !isWhole(v))} onClick={() => apply(addOwnSession(block, { id: newId(), day, intent, title, note, minutes, weekFrom: from ?? 0, weekTo: to, highIntensity: false }, now()))} className="k-action min-h-11 px-5 text-[13px] font-semibold">
             {t('own.add')}
           </button>
         </div>
@@ -227,14 +236,16 @@ export function OwnPlanScreen() {
             ))}
           </ul>
         )}
+        {/* Einordnung einmal unter der Liste, nicht je Einheit (Nr. 31, 34, 46). */}
+        <BuiltInMethodNotes ids={weekPlanMethods(sorted.map((s) => s.primaryIntent as Intent))} testId="own-method" className="border-t border-line px-4 py-3 empty:hidden" />
       </Panel>
 
       <Panel className="mb-4" data-testid="own-copyweek">
         <PanelHeader title={t('own.copyWeek')} />
         <div className="flex flex-wrap items-end gap-3 px-4 pb-4">
-          <label className="text-[13px]"><span className="label-tag">{t('own.copyFrom')}</span><input type="number" min={1} max={block.weeks} value={copyFrom} onChange={(e) => setCopyFrom(Number(e.target.value))} data-testid="own-copy-from" className={cn(field, 'w-24')} /></label>
-          <label className="text-[13px]"><span className="label-tag">{t('own.copyTo')}</span><input type="number" min={1} max={block.weeks} value={copyTo} onChange={(e) => setCopyTo(Number(e.target.value))} data-testid="own-copy-to" className={cn(field, 'w-24')} /></label>
-          <button type="button" data-testid="own-copy-button" disabled={copyFrom === copyTo || copyFrom < 1 || copyTo < 1 || copyFrom > block.weeks || copyTo > block.weeks} onClick={() => { const r = copyWeek(block, copyFrom, copyTo, newId, now()); if (r.copied > 0) saveTrainingBlock(r.block); setMessage(t('own.copied', { copied: r.copied, skipped: r.skipped })) }} className="min-h-11 rounded-pill border border-accent px-5 text-[13px] font-semibold text-accent-text disabled:opacity-45">
+          <label className="text-[13px]"><span className="label-tag">{t('own.copyFrom')}</span><CheckedNumberInput whole required min={1} max={block.weeks} value={copyFrom} onValue={setCopyFrom} data-testid="own-copy-from" className={cn(field, 'w-24')} /></label>
+          <label className="text-[13px]"><span className="label-tag">{t('own.copyTo')}</span><CheckedNumberInput whole required min={1} max={block.weeks} value={copyTo} onValue={setCopyTo} data-testid="own-copy-to" className={cn(field, 'w-24')} /></label>
+          <button type="button" data-testid="own-copy-button" disabled={!isWhole(copyFrom) || !isWhole(copyTo) || copyFrom === copyTo || copyFrom < 1 || copyTo < 1 || copyFrom > block.weeks || copyTo > block.weeks} onClick={() => { if (!isWhole(copyFrom) || !isWhole(copyTo)) return; const r = copyWeek(block, copyFrom, copyTo, newId, now()); if (r.copied > 0) saveTrainingBlock(r.block); setMessage(t('own.copied', { copied: r.copied, skipped: r.skipped })) }} className="min-h-11 rounded-pill border border-accent px-5 text-[13px] font-semibold text-accent-text disabled:opacity-45">
             {t('own.copy')}
           </button>
         </div>
@@ -242,7 +253,7 @@ export function OwnPlanScreen() {
       <div className="flex flex-wrap items-center gap-4">
         <Link to="/plan/kalender" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('cal.link')}</Link>
         <PlanExportButton block={block} />
-        <SaveTemplateButton block={block} />
+        {mode !== 'off' && <SaveTemplateButton block={block} />}
       </div>
     </div>
   )

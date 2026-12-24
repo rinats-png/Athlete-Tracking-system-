@@ -1,13 +1,14 @@
-import { PainUnknownNote } from '@/features/plan/PainUnknownNote'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
+import { PainUnknownNote } from '@/features/plan/PainUnknownNote'
+import type { SheetHint } from '@/features/plan/startFlow'
 import { Play, X } from 'lucide-react'
 import { PACE_RULES, PACE_SOURCES, type RiegelGroup } from '@/data/paceRules'
 import { formatMinSec, formatTarget, parseRunTarget, parseTarget, type RunTargetMode, type TargetUnit } from '@/domain/targetPace'
 import type { SheetPart, StartKind } from '@/domain/trainingStart'
 import { cn } from '@/lib/utils'
 import { invalidSetFields, SET_LIMITS } from '@/domain/setLog'
-import { DecimalInput } from '@/components/ui/DecimalInput'
 
 /**
  * Einstellungsblatt vor dem Start (docs/training-starten.md, A3): höchstens
@@ -60,7 +61,7 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
   /** Kraft: je Übung des (ersten) Kraftblocks. */
   parts?: SheetPart[]
   /** Kraft: Progressionshinweis je Position (nur, wo die Regel ihn zeigt). */
-  progression?: Record<number, boolean>
+  progression?: Record<number, SheetHint>
   /** Lauf: Vorbelegung. */
   run?: RunSheetValues
   paceOffers?: PaceOffers
@@ -77,14 +78,14 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
   const go = useRef<HTMLButtonElement>(null)
   useEffect(() => go.current?.focus(), [])
 
-  const setPart = (i: number, k: 'weightKg' | 'reps' | 'sets', v: string) =>
-    setList((l) => l.map((p, n) => (n === i ? { ...p, [k]: v === '' ? (k === 'sets' ? 0 : null) : Number(v) } : p)))
+  const setPart = (i: number, k: 'weightKg' | 'reps' | 'sets', v: number | null) =>
+    setList((l) => l.map((p, n) => (n === i ? { ...p, [k]: k === 'sets' ? (v ?? 0) : v } : p)))
   // Nichts wird still begrenzt: ungültige Werte bleiben stehen und sperren den Start.
   const invalidOf = (p: SheetPart) => [
     ...invalidSetFields({ weightKg: p.weightKg, reps: p.reps }).map((f) => t('setlog.invalid', { field: t(`setlog.f.${f}`), min: SET_LIMITS[f].min, max: SET_LIMITS[f].max })),
     ...(Number.isInteger(p.sets) && p.sets >= 1 && p.sets <= 20 ? [] : [t('setlog.invalid', { field: t('startSheet.sets'), min: 1, max: 20 })]),
   ]
-  const blocked = list.some((p) => invalidOf(p).length > 0)
+  const blocked = list.some((p) => invalidOf(p).length > 0) || (kind === 'run_intervals' && rv != null && [rv.reps, rv.workM, rv.restS].some((v) => v != null && !Number.isInteger(v)))
 
   const start = () => {
     if (blocked) return
@@ -111,7 +112,7 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
         <div className="flex-1 overflow-y-auto px-4 pb-3">
           <p className="mb-3 text-[12px] text-ink-secondary">{t('startSheet.onlyToday')}</p>
 
-          {progression && Object.values(progression).some(Boolean) && <PainUnknownNote className="mb-3" />}
+          {progression && Object.values(progression).some((h) => h && h !== 'youth') && <PainUnknownNote className="mb-3" />}
 
           {(kind === 'strength' || kind === 'bodyweight' || kind === 'mixed') && (
             <ul className="space-y-3">
@@ -122,22 +123,22 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
                     {p.load && (
                       <label className="text-[12px]">
                         <span className="label-tag">{t('setlog.f.weightKg')}</span>
-                        <DecimalInput value={p.weightKg} onValue={(x) => setPart(i, 'weightKg', x == null ? '' : String(x))} data-testid={`start-sheet-weight-${p.part}`} className={input} />
+                        <CheckedNumberInput report={false} value={p.weightKg} onValue={(x) => setPart(i, 'weightKg', x)} data-testid={`start-sheet-weight-${p.part}`} className={input} />
                       </label>
                     )}
                     <label className="text-[12px]">
                       <span className="label-tag">{t('setlog.f.reps')}</span>
-                      <input type="number" inputMode="numeric" min={0} max={SET_LIMITS.reps.max} value={p.reps ?? ''} onChange={(e) => setPart(i, 'reps', e.target.value)} data-testid={`start-sheet-reps-${p.part}`} className={input} />
+                      <CheckedNumberInput whole report={false} min={0} max={SET_LIMITS.reps.max} value={p.reps} onValue={(v) => setPart(i, 'reps', v)} data-testid={`start-sheet-reps-${p.part}`} className={input} />
                     </label>
                     <label className="text-[12px]">
                       <span className="label-tag">{t('startSheet.sets')}</span>
-                      <input type="number" inputMode="numeric" min={1} max={20} value={p.sets || ''} onChange={(e) => setPart(i, 'sets', e.target.value)} data-testid={`start-sheet-sets-${p.part}`} className={input} />
+                      <CheckedNumberInput whole report={false} min={1} max={20} value={p.sets === 0 ? null : p.sets} onValue={(v) => setPart(i, 'sets', v)} data-testid={`start-sheet-sets-${p.part}`} className={input} />
                     </label>
                   </div>
                   {invalidOf(p).length > 0 && <p role="alert" className="mt-2 text-[12px] text-warning" data-testid={`start-sheet-invalid-${p.part}`}>{invalidOf(p).join(' ')}</p>}
                   {progression?.[p.part] && (
                     <p className="mt-2 text-[12px] text-accent-text" data-testid={`start-sheet-progression-${p.part}`}>
-                      {t('setlog.progression.title')} · {t('setlog.progression.short')} <span className="text-ink-muted">{t('setlog.progression.source')}</span>
+                      {t(`setlog.${progression[p.part]}.title`)}{progression[p.part] === 'youth' && `. ${t('setlog.youth.why')}`} · {progression[p.part] === 'progression' && `${t('setlog.progression.short')} `}<span className="text-ink-muted">{t(`setlog.${progression[p.part]}.source`)}</span>
                     </p>
                   )}
                 </li>
@@ -152,7 +153,7 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
                   {([['reps', 'workout.run.reps'], ['workM', 'workout.run.workM'], ['restS', 'startSheet.restS']] as const).map(([k, label]) => (
                     <label key={k} className="text-[12px]">
                       <span className="label-tag">{t(label)}</span>
-                      <input type="number" inputMode="numeric" min={0} value={rv[k] ?? ''} onChange={(e) => setRv({ ...rv, [k]: e.target.value === '' ? null : Number(e.target.value) })} data-testid={`start-sheet-${k}`} className={input} />
+                      <CheckedNumberInput whole min={0} value={rv[k]} onValue={(v) => setRv({ ...rv, [k]: v })} data-testid={`start-sheet-${k}`} className={input} />
                     </label>
                   ))}
                 </div>

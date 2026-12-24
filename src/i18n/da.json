@@ -4,13 +4,13 @@
     "tagline": "Præstationsdiagnostik",
     "fullName": "KYDON – Performance Diagnostics",
     "routeError": {
-      "part": "Denne del kunne ikke indlæses. Dine indtastninger bliver stående. Gem dem først, og genindlæs derefter.",
       "title": "Dette område kan ikke åbnes lige nu",
       "chunk": "En del af appen kunne ikke indlæses, typisk efter en ny version. Genindlæs løser det. Dine gemte data bevares.",
       "offline": "Dette område findes endnu ikke på enheden og kræver forbindelse én gang. Måling og alle områder, du allerede har åbnet, virker fortsat.",
       "generic": "Der opstod en fejl her. Dine gemte data bevares.",
       "reload": "Genindlæs",
-      "home": "Til forsiden"
+      "home": "Til forsiden",
+      "part": "Denne del kunne ikke indlæses. Dine indtastninger bliver stående. Gem dem først, og genindlæs derefter."
     }
   },
   "nav": {
@@ -138,7 +138,6 @@
     "percentOfBest": "% af bedste"
   },
   "storage": {
-    "overtaken": "En nyere KYDON-version kører allerede i et andet vindue. I dette vindue gemmes der ikke mere. Notér det, der stadig er åbent her, og genindlæs derefter.",
     "reimportRuns": "Afviste løb: importér den oprindelige fil igen under Analyse → Løb. De gamle poster bevares.",
     "blocked": "Enhedens lager er fuldt eller utilgængeligt (privat tilstand). Nye indtastninger er ikke sikkert gemt — eksportér dine data nu.",
     "migrated": "Dine data stammer fra en ældre version (version {{from}}) og er blevet overført. Intet er gået tabt.",
@@ -151,9 +150,11 @@
       "biometric": "Biometrisk post",
       "profile": "Profil",
       "file": "Fil"
-    }
+    },
+    "overtaken": "En nyere KYDON-version kører allerede i et andet vindue. I dette vindue gemmes der ikke mere. Notér det, der stadig er åbent her, og genindlæs derefter."
   },
   "tests": {
+    "fromLast": "Overført fra den seneste måling, tjek venligst.",
     "title": "Testkatalog",
     "intro": "Standardiserede tests med indbygget protokol. Efter hver gennemførelse beregnes 1RM, VO2max, relativ styrke og pace automatisk.",
     "filter": "Kategori",
@@ -220,6 +221,8 @@
     "chooseTest": "Vælg test",
     "manage": "Administrer poster",
     "manageHint": "Slet enkelte resultater",
+    "dropped_one": "{{count}} måling har ingen værdi efter den nuværende regel. Den står med begrundelse under «Mine værdier».",
+    "dropped_other": "{{count}} målinger har ingen værdi efter den nuværende regel. De står med begrundelse under «Mine værdier».",
     "deleteResult": "Slet {{test}}",
     "search": "Søg",
     "searchPlaceholder": "Testnavn eller note",
@@ -281,6 +284,7 @@
     "thresholdPaceS100": "Tærskelpace pr. 100 m",
     "strokeRate": "Tagfrekvens",
     "strokeLengthM": "Taglængde",
+    "brickTotalSeconds": "Samlet tid (cykel og løb)",
     "bikeMinutes": "Cykeltid",
     "runDistanceM": "Løbedistance",
     "repsSet1": "Sæt 1",
@@ -452,7 +456,7 @@
     "avg_pace_s_per_km": "Pace pr. km",
     "sjft_index": "SJFT-indeks",
     "totalThrows": "Kast i alt",
-    "grip_relative": "Gribestyrke pr. kropsvægt",
+    "grip_relative": "Højre hånds gribestyrke pr. kropsvægt",
     "grip_asymmetry_percent": "Gribeasymmetri",
     "grip_mean_kg": "Gribestyrke, gennemsnit af begge hænder",
     "load_relative": "Belastning pr. kropsvægt",
@@ -467,7 +471,7 @@
     "vertical_speed_m_per_h": "Vertikal hastighed",
     "grade_percent": "Stigning",
     "hr_drift_percent": "Pulsdrift",
-    "efficiency_w_per_bpm": "Watt pr. hjerteslag",
+    "efficiency_w_per_bpm": "Målwatt pr. puls (W pr. slag/min)",
     "strokes_per_100m": "Tag pr. 100 m",
     "grip_score": "Grebsscore",
     "fight_endurance_score": "Kampudholdenhed",
@@ -533,7 +537,7 @@
     "hopDistanceCm": "Hoplængde, svagere side (cm)",
     "limbSymmetryIndex": "Svagere side i % af den stærkere",
     "meanSprintTimeS": "Gennemsnitlig sprinttid (s)",
-    "rsaDecrementPercent": "Præstationsfald over sprintene (%)",
+    "rsaDecrementPercent": "Alle sprinters afstand til den bedste tid (%)",
     "total5RmKg": "Sum af de tre 5RM (kg)",
     "hrDropBpm": "Pulsfald (bpm)",
     "total3RmKg": "Sum af de tre 3RM (kg)",
@@ -605,6 +609,18 @@
     "outlier": "Outlier",
     "unknownTest": "Test ikke i kataloget",
     "noScore": "Ingen brugbar værdi",
+    "cssOrder": "Tiden på 400 m er under det dobbelte af tiden på 200 m. Så var en af de to distancer ikke maksimal, og der er intet tærskeltempo.",
+    "storedUnderOldRule": "Beregnet efter en tidligere regel: Der vises, hvad den nuværende regel giver. Dine indtastninger er uændrede.",
+    "cssSpread": "400 m er meget langsom i forhold til 200 m. Så var den sandsynligvis ikke maksimal, og der er intet tærskeltempo (KYDON-regel, ikke videnskabeligt valideret).",
+    "missingCondition": "En testbetingelse mangler, for eksempel belastning, distance, bassinlængde eller cykeltid. Uden den kan resultatet ikke sammenlignes med noget andet. Du kan tilføje den under »Ret værdi«.",
+    "brickTotal": "Her tæller den samlede tid for cykling og løb. Når cykeltiden trækkes fra, er der ingen mulig løbetid tilbage, derfor er der hverken løbetempo eller sammenligning. Tjek tiderne.",
+    "unverifiable": "En påkrævet oplysning mangler, så værdien kan ikke efterprøves. Den forbliver synlig, men tæller ikke i nogen sammenligning.",
+    "droppedValues": "Bortfaldet: {{list}}.",
+    "fvNoLine": "Disse spring giver ingen kraft-hastigheds-profil. Tjek belastninger og springhøjder.",
+    "fvOrder": "Med mere belastning skal springhøjden falde. Sådan er der ingen profil. Tjek belastninger og springhøjder.",
+    "fvUncertain": "Målefejlen er stor: Ud fra to eller tre belastninger er profilen kun et groft skøn. KYDON tolker og sammenligner den ikke.",
+    "fvNarrow": "Den ekstra belastning i denne måling er ikke nok til en profil. Springhøjderne er stadig gyldige.",
+    "hrRise": "Pulsen efter pausen er højere end ved slutningen af belastningen. Er de to værdier byttet om?",
     "noBodyWeight": "Ingen kropsvægt registreret — relativ styrke kan ikke beregnes",
     "noBenchmarkContext": "Køn eller alder mangler — ingen percentilsammenligning mulig",
     "submaximal": "KYDON-regel, ikke videnskabeligt efterprøvet: Ved RPE under 8 blev testen måske ikke ført til maksimum.",
@@ -617,9 +633,11 @@
   },
   "coverage": {
     "title": "Testdækning",
-    "overall": "{{percent}} % på tværs af alle akser",
     "axisLabel": "Testdækning {{axis}}",
-    "explain": "Referencen er antallet af tests i kataloget, der bidrager til hver akse. En samlet værdi på 82 ved 40 % dækning er et andet udsagn end samme værdi ved 100 % — den hviler på mindre."
+    "explain": "Referencen er antallet af tests i kataloget, der bidrager til hver akse.",
+    "core": "{{measured}} af {{total}} kernetest for sportsgrenen målt i de seneste {{months}} måneder",
+    "tests_one": "{{count}} test målt",
+    "tests_other": "{{count}} test målt"
   },
   "benchmark": {
     "band": "Præstationsbånd",
@@ -752,8 +770,8 @@
       "small_sample": "Sammenligningsgruppen har kun 30 til 49 personer. Derfor vises kun gruppens midterste værdi som grov orientering; et niveau eller en rang ville ikke være pålidelig med så få personer.",
       "field_only": "Der sammenlignes kun med personer, som har deltaget i konkurrencer, ikke med alle, der træner. Derfor står her sammenligningen med konkurrencefeltet, men intet niveau.",
       "sample_unproven": "Der findes sammenligningsværdier for denne måling, men gruppen er for lille, eller kilden dokumenterer ikke, hvor mange forskellige personer den omfatter. Derfor sammenligner KYDON her kun med dine egne værdier.",
-      "comparison_locked": "Der findes en publiceret norm for denne test, men dens protokol afviger fra appens — en sammenligning ville ikke være gyldig. Værdien forbliver sammenlignelig med dig selv.",
-      "license_pending": "Der findes en publiceret norm for denne gruppe, men brugen er ikke afklaret — den vises ikke. Værdien forbliver sammenlignelig med dig selv.",
+      "comparison_locked": "Der findes publicerede sammenligningsværdier for denne test, men deres protokol afviger fra appens — en sammenligning ville ikke være gyldig. Værdien forbliver sammenlignelig med dig selv.",
+      "license_pending": "Der findes publicerede sammenligningsværdier for denne gruppe, men brugen er ikke afklaret — de vises ikke. Værdien forbliver sammenlignelig med dig selv.",
       "reference_withdrawn": "Den tidligere sammenligningsværdi for denne test er trukket tilbage: gennemgangen af kilden bekræftede den ikke for denne gruppe. Værdien forbliver sammenlignelig med dig selv.",
       "data_doubt": "Der findes sammenligningsværdier for denne test, men der er tvivl om kildens oprindelige data, som ikke kunne afklares. Derfor sammenligner KYDON her kun med dine egne værdier.",
       "old_protocol": "Målt efter en tidligere instruktion — ingen vurdering mod referenceværdier.",
@@ -767,20 +785,21 @@
       "above_range": "Din præstation ligger over gruppens højeste dokumenterede værdi. Kilden angiver ingen mere præcis rang, derfor er der ikke noget niveau.",
       "below_range": "Din præstation ligger under gruppens laveste dokumenterede værdi. Kilden angiver ingen mere præcis rang, derfor er der ikke noget niveau.",
       "range_only": "For denne værdi er kun et område dokumenteret, ikke en nøjagtig rang. Derfor er der ikke noget niveau.",
+      "missing_condition": "En betingelse for denne test mangler, for eksempel belastning, distance eller bassinlængde. Derfor er der ingen vurdering.",
       "implausible_value": "En gemt værdi ligger uden for det, denne test kan måle. Den bliver ikke vurderet — kontrollér indtastningen.",
-      "age_open": "For din alder er det ikke afklaret, hvilken aldersklasse i kilden du hører til. Indtil da er der ingen sammenligning. Værdien forbliver sammenlignelig med dig selv.",
+      "age_open": "Der findes sammenligningsværdier, men kilden angiver ikke præcist, hvilken alder de gælder for. Derfor sammenligner KYDON her kun med dine egne værdier.",
       "protocol_deviation": "Der er noteret en afvigelse fra protokollen eller en afbrydelse for denne måling. Sammenligningsværdierne gælder kun for den fulde udførelse.",
       "other_setting": "Sammenligningsværdierne gælder kun for en bestemt betingelse, for eksempel en enkelt gentagelse eller en fast boldvægt. Din måling afviger og forbliver sammenlignelig med dig selv.",
       "no_variant": "Referenceværdierne gælder for en bestemt udførelse af testen. Ved denne måling er det ikke noteret, hvordan den blev udført; du kan tilføje det ved at rette værdien.",
       "other_variant": "Referenceværdierne gælder for en anden udførelse af testen end din måling. Værdien kan stadig sammenlignes med dig selv."
     },
-    "basisPercentile": "fra percentil {{percentile}} mod {{group}}",
+    "basisPercentile": "fra {{percentile}} mod {{group}}",
     "basisBand": "fra kildens bånd \"{{band}}\", mod {{group}}",
     "caveat": "Niveauerne ligger ved −1, 0, +1 og +2 standardafvigelser i en normalfordeling. De er fastsat, ikke udledt af data, og en referenceværdi er et sammenligningsgrundlag, ikke en fysiologisk grænse.",
     "scaleLabel": "Skala for indplacering",
-    "orientationPercentile": "Percentil {{percentile}} · kun til orientering",
     "ruleWithdrawn": "Reglen er trukket tilbage",
     "ruleRecalculated": "Vurderingen er beregnet igen",
+    "stateMissing": "Ingen tidligere referencestand gemt",
     "orientationRange": "{{range}} · kun til orientering"
   },
   "overview": {
@@ -790,14 +809,14 @@
     "profileTitle": "Præstationsprofil",
     "profileHint": "0–100 pr. akse, fra percentilen mod den passende reference. Selve måleværdien forbliver synlig overalt.",
     "axisNoRating": "Ingen pålidelig indplacering mulig",
-    "axisNoRatingShort": "ingen reference",
+    "axisNoRatingShort": "uden vurdering",
     "axisUnmeasured": "ikke målt endnu",
     "strengths": "Dine styrker",
     "unrated": "Målte akser uden niveau: {{count}}. De tilgængelige sammenligningsværdier er ikke tilstrækkelige; hvert resultat angiver årsagen.",
     "noStrengths": "Styrker kræver mindst tre målte akser.",
     "potential": "Største potentiale",
     "potentialBody": "Diagnostikken indtil nu viser det største forbedringsrum her.",
-    "potentialUnmeasured": "Ingen måling her endnu — det største gab i profilen.",
+    "potentialUnmeasured": "Her mangler der endnu enhver måling med en værdi — det største hul i profilen.",
     "openAnalysis": "Åbn analyse",
     "nextTest": "Næste anbefalede test",
     "lastResult": "Seneste resultat",
@@ -823,7 +842,8 @@
     "startTests": "Anbefalet at starte med",
     "otherSports": "Yderligere sportsgrene",
     "overdue_one": "{{count}} test forfalden",
-    "overdue_other": "{{count}} tests forfaldne"
+    "overdue_other": "{{count}} tests forfaldne",
+    "potentialUnvalued": "Målt, men uden værdi. Historikken viser hvorfor."
   },
   "diag": {
     "eyebrow": "Diagnostik",
@@ -988,6 +1008,7 @@
     "willImport": "{{count}} værdier importeres.",
     "willSkip": "{{count}} rækker udelades — som regel mangler datoen, eller rækken indeholder intet tal.",
     "outside": "Ikke overført, fordi værdien ligger uden for testens grænser, eller datoen ligger i fremtiden: {{count}}",
+    "unclear": "Ikke overført: {{count}}. Målet for {{tests}} er defineret på ny, og filen siger ikke, hvilket der menes. Indtast disse værdier i hånden.",
     "needDate": "Uden datokolonne kan intet importeres: en måling uden tidspunkt har ingen historik.",
     "day": "Dato",
     "value": "Værdi",
@@ -1012,7 +1033,7 @@
     "developmentHint": "Kun det, der overstiger din egen variation, tælles.",
     "gain": "Største fremgang ud over din sædvanlige variation: {{test}}, {{change}}.",
     "drop": "Største tilbagegang ud over din sædvanlige variation: {{test}}, {{change}}.",
-    "noGain": "Ingen ændring i år overstiger din sædvanlige variation. Det betyder ikke, at intet skete — kun at disse målinger ikke kan fastslå det.",
+    "noGain": "I ingen af de vurderede tests overstiger ændringen din sædvanlige variation. Det betyder ikke, at intet skete — kun at disse målinger ikke kan fastslå det.",
     "withinNoise": "{{count}} yderligere tests ændrede sig, men inden for din sædvanlige variation.",
     "generalProfile": "Generel profil",
     "card": "Kort til videregivelse",
@@ -1020,14 +1041,21 @@
     "cardAlt": "Dit præstationskort som billede",
     "cardDownload": "Download kort",
     "cardFooter": "{{results}} målinger i {{year}}",
-    "cardCaveat": "Gennemsnit af percentilerne for de kildebelagte akser. Ikke en medicinsk udtalelse og ikke sammenlignelig på tværs af sportsgrene.",
+    "cardCaveat": "Ikke en medicinsk udtalelse og ikke sammenlignelig på tværs af sportsgrene.",
     "cardPrivacy": "Billedet dannes på din enhed og uploades ingen steder. Hvad du gør med det, er op til dig.",
     "cardSentenceGain": "{{test}}: {{change}} — ud over din egen variation.",
     "cardSentenceNone": "Ingen ændring ud over din egen variation. Og ingen opfundet.",
     "cardProven": "ud over variationen",
     "cardWithinNoise": "inden for variation",
     "cardProfile": "Profil",
-    "noVerdict": "Intet udsagn for {{count}} yderligere tests: det kræver mindst fem sammenlignelige målinger på forskellige dage."
+    "noVerdict": "Intet udsagn for {{count}} yderligere tests: det kræver mindst fem sammenlignelige målinger på forskellige dage.",
+    "cardAxesNote": "Kun vurderede akser har en længde.",
+    "cardOpen": "variation endnu ukendt",
+    "cardSentenceOpen": "Om en ændring overstiger din egen variation, er endnu åbent.",
+    "notCompared": "Ingen sammenligning mulig i år – tests: {{count}}. Det kræver to sammenlignelige målinger i samme år.",
+    "cardSentenceDrop": "{{test}}: {{change}} — tilbagegang ud over din egen variation.",
+    "cardSentenceJudged": "Ingen ændring ud over din egen variation i de vurderede tests.",
+    "cardSentenceNoComparison": "I år er der endnu ingen sammenligning mulig."
   },
   "orb": {
     "alt": "Præstationsprofil som form: værdi {{score}}, fra {{rated}} af {{total}} akser med kildebelagt reference.",
@@ -1130,7 +1158,7 @@
   },
   "lever": {
     "title": "Afstand til kravet",
-    "intro": "Hvor otte uger giver mest: din disciplins krav mod din målte profil, akse for akse.",
+    "intro": "Din disciplins krav mod din målte profil, akse for akse.",
     "requirement": "Krav",
     "yours": "Dig",
     "open": "åben",
@@ -1139,11 +1167,11 @@
     "evidence_other": "fra {{count}} målinger",
     "noDiscipline": "Uden en valgt disciplin er der intet krav at læse profilen mod. Vælg en i din profil.",
     "unrated": "Målt, men uden niveau:",
-    "tooFew": "Så snart én akse i din disciplin er dækket, viser dette, hvor tiden hører hjemme.",
+    "tooFew": "Så snart én akse i din disciplin er dækket, vises sammenligningen her.",
     "unmeasured": "Ikke målt endnu — det største ubekendte, ikke et fund:",
     "pending": "KYDON har endnu ingen måleværdi for dette:",
     "unweighted": "Metriske akser uden kravniveau, derfor ikke rangeret:",
-    "where": "Appen siger, hvor tiden hører hjemme. Hvad du gør der, er din beslutning — sammen med din træner.",
+    "where": "Hvad der følger af det, er din beslutning — sammen med din træner.",
     "all": "Fuld rangering",
     "method": "Løftestang = disciplinens kravniveau (0–1, en standard i denne app, ikke en litteraturværdi) × råderum (100 − percentil). “Åben” betyder: krav fra {{req}} og percentil under {{score}}."
   },
@@ -1388,8 +1416,8 @@
       "energy": "Gns. energi 7 d",
       "weight": "Gns. vægt 7 d",
       "load": "Belastning 7 d",
-      "vs28": "Gns. 28 d: {{value}}",
-      "noBase": "endnu ingen 28-dages basis",
+      "vs28": "Gns. af de 4 uger før: {{value}}",
+      "noBase": "ingen sammenligning: der mangler oplysninger i de 4 uger før",
       "completeness": "{{pct}} % af de sidste 14 dage registreret"
     },
     "signals": {
@@ -1554,9 +1582,6 @@
     }
   },
   "billing": {
-    "paymentFailed": "Din seneste betaling mislykkedes. Tjek din betalingsmetode.",
-    "paymentGraceUntil": "Dit abonnementsniveau bevares indtil {{date}}.",
-    "paymentPaused": "Niveauet er sat på pause, indtil betalingen lykkes. Dine data bevares.",
     "partOf": "Del af {{plan}}",
     "unlock": "Lås op",
     "allPlans": "Alle niveauer",
@@ -1582,7 +1607,10 @@
     "offline": "Ingen forbindelse. Køb kræver netværk.",
     "refresh": "Tjek status",
     "stripeNote": "Betalingen foregår hos Stripe; KYDON ser aldrig kortoplysninger. Abonnementer kan opsiges når som helst og løber til udgangen af den betalte periode.",
-    "current": "nuværende"
+    "current": "nuværende",
+    "paymentFailed": "Din seneste betaling mislykkedes. Tjek din betalingsmetode.",
+    "paymentGraceUntil": "Dit abonnementsniveau bevares indtil {{date}}.",
+    "paymentPaused": "Niveauet er sat på pause, indtil betalingen lykkes. Dine data bevares."
   },
   "sportModule": {
     "eyebrow": "Sportmodul",
@@ -1661,6 +1689,7 @@
     },
     "outdated": "Målt efter en tidligere instruktion; udførelsen af denne test er siden blevet rettet. Værdien bevares, men sammenlignes ikke med nyere målinger eller referenceværdier.",
     "outdatedShort": "Tidligere instruktion",
+    "notComparableShort": "Med forbehold, ingen sammenligning",
     "excluded": "Ældre målinger efter en tidligere instruktion mangler i denne sammenligning: de kan ikke sammenlignes med de nye.",
     "methodUnstated": "Ikke angivet",
     "methodHint": "Målemetoden ændrer værdien. Kun det, der er målt på samme måde, sammenlignes; uden angivelse kun med målinger uden angivelse.",
@@ -1803,7 +1832,7 @@
       "first": {
         "chip": "Diagnostik",
         "title": "Vælg din første test",
-        "sub": "Efter den første måling ser du din status her.",
+        "sub": "Efter den første måling med en værdi ser du din status her.",
         "go": "Vælg test"
       }
     },
@@ -1818,13 +1847,7 @@
     }
   },
   "performance": {
-    "confidence": "Datapålidelighed: {{level}}",
-    "level": {
-      "HIGH": "høj",
-      "MODERATE": "middel",
-      "LOW": "lav",
-      "INSUFFICIENT": "utilstrækkelig"
-    },
+    "confidence": "Datagrundlag: {{line}}",
     "linksTitle": "Mere"
   },
   "checkin": {
@@ -2094,7 +2117,7 @@
       "ACCELERATION": "Acceleration",
       "AEROBIC_BASE": "Grundkondition",
       "AGILITY_COD": "Smidighed og retningsskift",
-      "COMBAT_ROUNDS": "Kampsrunder",
+      "COMBAT_ROUNDS": "Kamprunder",
       "COMPROMISED_RUNNING": "Løb under træthed",
       "FIGHT_SIMULATION": "Kampsimulering",
       "GPP": "Generel grundtræning",
@@ -2134,6 +2157,8 @@
         "limit0": "Stikprøverne var for det meste mandlige og for det meste under 18 år; ingen automatisk overførsel til kvinder, masters eller elite.",
         "limit1": "Ingen effekt på krops-, fedt- eller muskelmasse.",
         "limit2": "Kilden fastlægger ikke springformer, kontakter eller opbygning: træneren vælger dem.",
+        "limit3": "Om judo og brydning indeholder oversigten ét studie med drenge på 11 år i gennemsnit.",
+        "limit4": "Træningsfasen og mindst ét træningsår har KYDON fastlagt.",
         "title": "Pliometri i kampsport"
       },
       "power_30_70": {
@@ -2186,7 +2211,7 @@
       "plusForAthletes": "Dine atleter får Plus uden selv at betale",
       "reminders": "Gentestdatoer og kalenderfil",
       "reportPdf": "Printklar rapport",
-      "requirementGap": "Hvilken akse der giver din disciplin mest",
+      "requirementGap": "Kend dine styrker og udviklingsmuligheder.",
       "runAnalysis": "Løb: import fra Strava eller Garmin, form, prognoser",
       "seasonPlan": "Kontrolpunkter frem til konkurrencen",
       "sportAnalysis": "HYROX- og kampsportsanalyse: løbefald, stationer, runder",
@@ -2208,6 +2233,7 @@
     "close": "Forstået",
     "eyebrow": "Nyheder",
     "items": {
+      "reactionRate": "Reaktionstest: skærme med 50 eller 75 Hz angives nu korrekt (før 48 eller 72 Hz). På sådanne enheder begynder sammenligningsserien forfra; tidligere målinger gemmes.",
       "account": "Konto og synkronisering: KYDON synkroniserer nu af sig selv med din konto. Dine data er sikret på servere i EU og opdateret på alle dine enheder. Du kan slå det fra i profilen — først ser du, hvad der så ikke længere virker.",
       "design": "Nyt design: kort af matteret glas med niveauer, monotal til måleværdier og roligere overgange — lyst og mørkt.",
       "energy": "Dagbog: nyt felt »Energi under træningen« (1–5) ved siden af kost og mavegener.",
@@ -2297,7 +2323,8 @@
     "pattern": {
       "body": "For {{open}} af {{covered}} atleter ligger «{{axis}}» under disciplinens krav. Det er en iagttagelse om gruppen, ikke en årsag.",
       "none": "Intet mønster: ingen akse, hvor mindst 4 atleter og halvdelen af de vurderede ligger under kravet.",
-      "title": "Mønster på holdet"
+      "title": "Mønster på holdet",
+      "unknown": "Kan ikke fastslås endnu."
     },
     "priority": {
       "all": "Alle atleter",
@@ -2307,11 +2334,11 @@
       "title": "Se først"
     },
     "reason": {
-      "declining": "Forløb falder over flere tests",
+      "declining_one": "Forløb falder: {{test}}",
+      "declining_other": "Forløb falder i {{count}} tests",
       "no_assessment": "Ingen måling endnu",
       "overdue": "Måling overskredet",
-      "overdueDays": "Måling overskredet med {{days}} dage",
-      "thin_data": "Datagrundlaget er stadig tyndt"
+      "overdueDays": "Måling overskredet med {{days}} dage"
     },
     "status": {
       "athletes_one": "{{count}} atlet",
@@ -2347,5 +2374,15 @@
   },
   "testDay": {
     "plural": "Testdage"
+  },
+  "basis": {
+    "tests_one": "{{count}} test målt.",
+    "tests_other": "{{count}} test målt.",
+    "unusable": "{{n}} kan ikke bruges",
+    "otherProcedure": "{{n}} med en anden fremgangsmåde",
+    "noRepeat": "{{n}} uden gentagelse",
+    "stale": "{{n}} for gamle",
+    "noScatter": "{{n}} med ukendt udsving",
+    "noGroup": "{{n}} uden passende sammenligningsgruppe"
   }
 }

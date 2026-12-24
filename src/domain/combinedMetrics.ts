@@ -1,3 +1,5 @@
+import { assessQuality } from '@/domain/dataQuality'
+import { resultDay } from '@/domain/diary'
 import type { StoredResult } from '@/lib/store/localStore'
 import { statedMethod } from '@/domain/protocolMatch'
 import { eccentricUtilizationRatio, speedReserve } from './fieldPhysiology'
@@ -27,7 +29,8 @@ const DAY = 86_400_000
 function latest(results: StoredResult[], slug: string): StoredResult | null {
   let best: StoredResult | null = null
   for (const r of results) {
-    if (r.testSlug !== slug) continue
+    // Wie bei der kritischen Geschwindigkeit: abgebrochene und fragliche Läufe tragen nichts.
+    if (r.testSlug !== slug || r.protocol?.abortReason || assessQuality(r).status === 'questionable') continue
     if (!best || r.performedAt > best.performedAt) best = r
   }
   return best
@@ -75,12 +78,26 @@ export interface EurReadout {
   performedAt: string
 }
 
-/** CMJ/SJ-Verhältnis aus Sprüngen desselben Tages. */
-export function eurReadout(results: StoredResult[]): EurReadout | null {
+/** Die jüngsten Sprünge beider Arten, wenn sie vom selben Tag sind. */
+function sameDayJumps(results: StoredResult[]): [StoredResult, StoredResult] | null {
   const cmj = latest(results, 'countermovement_jump')
   const sj = latest(results, 'squat_jump')
-  if (!cmj || !sj || cmj.performedAt.slice(0, 10) !== sj.performedAt.slice(0, 10)) return null
-  if (statedMethod(cmj) !== statedMethod(sj)) return null
+  if (!cmj || !sj || resultDay(cmj.performedAt) !== resultDay(sj.performedAt)) return null
+  return [cmj, sj]
+}
+
+/** Beide Sprünge da, aber bei einem fehlt das Messverfahren: die Ansicht sagt, warum kein Verhältnis steht. */
+export function eurMethodMissing(results: StoredResult[]): boolean {
+  return sameDayJumps(results)?.some((r) => statedMethod(r) == null) ?? false
+}
+
+/** CMJ/SJ-Verhältnis aus Sprüngen desselben Tages mit demselben angegebenen Messverfahren. */
+export function eurReadout(results: StoredResult[]): EurReadout | null {
+  const pair = sameDayJumps(results)
+  if (!pair) return null
+  const [cmj, sj] = pair
+  const method = statedMethod(cmj)
+  if (method == null || method !== statedMethod(sj)) return null
   const cmjCm = metricOf(cmj, 'jumpHeightCm')
   const sjCm = metricOf(sj, 'jumpHeightCm')
   if (cmjCm == null || sjCm == null) return null

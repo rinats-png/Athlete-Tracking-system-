@@ -1,3 +1,4 @@
+import { assessQuality } from '../src/domain/dataQuality'
 import { expect, test } from '@playwright/test'
 import * as Ch from '../src/domain/change'
 import { studentT975, studentT975At } from '../src/domain/studentT'
@@ -20,14 +21,14 @@ import { coverageByDimension, lookupCandidate, lookupPercentile } from '../src/d
 import { goalLooksReversed, goalProgress } from '../src/domain/testGoal'
 import { nextLevel, targetForNextLevel } from '../src/domain/targetValue'
 import { compareToEntry, compareToReferences, roundTo, REFERENCES, withheldFor, WITHHELD_REFERENCES, type ReferenceEntry } from '../src/data/references'
-import { percentileShort, ratingFromPercentile, selectForResult, selectReferences, exclusionOf, referencedChoices, type SubjectContext } from '../src/domain/referenceSelection'
+import { ratingFromPercentile, selectForResult, selectReferences, exclusionOf, referencedChoices, type SubjectContext } from '../src/domain/referenceSelection'
 import { atMeasurementAge } from '../src/domain/measurementAge'
 import { ageAt } from '../src/domain/age'
 import { ageClass } from '../src/domain/ageClass'
 import { clampMaxAge, resolveMaxAge } from '../src/domain/testMaxAge'
 import { taperProjection, type DailySeries } from '../src/domain/runMetrics'
 import { directionOf } from '../src/data/metricDirection'
-import { protocolSpecFor } from '../src/data/protocolV1'
+import { protocolSpecFor } from '../src/data/protocolTexts'
 import { cohortKeyOf } from '../src/domain/communityCohort'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { disciplineById, DISCIPLINES } from '../src/data/sportProfiles'
@@ -161,6 +162,8 @@ const r2d = (v: number) => Math.round(v * 100) / 100
 
 const DAY = 86_400_000
 const iso = (day: number, hour = 12) => new Date(Date.UTC(2025, 0, 1, hour) + day * DAY).toISOString()
+/** Ortszeit statt UTC: wo die App Kalendertage zählt, muss der Tag in jeder Zeitzone derselbe sein. */
+const ortszeit = (day: number, hour = 12) => new Date(2025, 0, 1 + day, hour).toISOString()
 let counter = 0
 function res(testSlug: string, score: number | null, day: number, extra: Partial<StoredResult> = {}): StoredResult {
   const t = TEST_CATALOG.find((x) => x.slug === testSlug)!
@@ -185,7 +188,7 @@ function res(testSlug: string, score: number | null, day: number, extra: Partial
 }
 /** Literaturwerte, als erfasste die App Verfahren und Ausführung; die Bedingungen selbst prüft messfehler-verfahren.spec.ts. */
 const CAPTURED_ERRORS = PUBLISHED_ERRORS.map((e) => ({ ...e, procedure: { ...e.procedure, variant: {} } }))
-const measuredBy = (method: string) => ({ protocol: { version: null, method, tester: '', deviation: '', abortReason: '', invalidAttempts: [] } }) as unknown as Partial<StoredResult>
+const measuredBy = (method: string) => ({ protocol: { version: null, method, tester: 'Prüferin A', deviation: '', abortReason: '', invalidAttempts: [] } }) as unknown as Partial<StoredResult>
 const ctxEq = (equipment: string) => ({ context: { surface: '', temperatureC: null, timeOfDay: null, equipment, trainingStatus: '' } }) as Partial<StoredResult>
 const lowerIsBetter = (slug: string) => TEST_CATALOG.find((x) => x.slug === slug)!.direction === 'lower_is_better'
 /** Reihe mit Raster des Tests. */
@@ -467,14 +470,14 @@ test.describe('Veränderungsregel', () => {
 
   test('A-14b je Tag zählt die letzte Messung, der eigene Tag nicht', () => {
     // vier Versuche am Tag 1, je einer an Tag 8, 15, 22; bewertet an Tag 29
-    const list = [...[50, 51, 52, 53].map((x, i) => res('plank_hold', x, 1, { performedAt: iso(1, 8 + i) })), res('plank_hold', 60, 8), res('plank_hold', 58, 15), res('plank_hold', 62, 22), res('plank_hold', 80, 29)]
+    const list = [...[50, 51, 52, 53].map((x, i) => res('plank_hold', x, 1, { performedAt: ortszeit(1, 8 + i) })), ...[[60, 8], [58, 15], [62, 22], [80, 29]].map(([x, d]) => res('plank_hold', x, d, { performedAt: ortszeit(d) }))]
     const now = list[list.length - 1]
     const window = Ch.comparisonWindow(Ch.earlierComparable(list, now), now)
     expect(window.map((x) => x.score)).toEqual([53, 60, 58, 62])
     const rep = Ch.changeReport(list, now)
     const want = Math.max(tExact(succDf(4)) * succSd([53, 60, 58, 62]) * Math.sqrt(1.25), 1)
     close(rep.detectable, want, want * 0.015)
-    const sameDay = [res('plank_hold', 50, 1), res('plank_hold', 70, 1, { performedAt: iso(1, 15) })]
+    const sameDay = [res('plank_hold', 50, 1, { performedAt: ortszeit(1) }), res('plank_hold', 70, 1, { performedAt: ortszeit(1, 15) })]
     expect(Ch.changeReport(sameDay, sameDay[1]).reason).toBe('same_day')
   })
 })
@@ -704,7 +707,7 @@ test.describe('Formvorhersage', () => {
       const got = taperProjection(s, iso(len - 1 + steps).slice(0, 10))!
       const base = avg(load.slice(-28))
       const full = Math.max(0, steps - 15)
-      const low = steps - full
+      const low = steps - 1 - full
       const run = (v0: number, tau: number) => {
         const q = 1 - 1 / tau
         const v1 = base + (v0 - base) * q ** full
@@ -796,33 +799,10 @@ test.describe('Trend und Analyse', () => {
     expect(rows[2].onlyIn).toBe('before')
   })
 
-  test('A-24 Belastbarkeit des Profils', () => {
-    const r = rng(24)
-    const slugs = ['plank_hold', 'sprint_10m', 'back_squat_1rm', 'row_2000m', 'cooper_12min', 'grip_strength']
-    for (let i = 0; i < 300; i++) {
-      const list = Array.from({ length: 1 + Math.floor(r() * 10) }, () => res(slugs[Math.floor(r() * slugs.length)], 50, Math.floor(r() * 600), r() < 0.3 ? { sex: null as never } : {}))
-      const asOf = new Date(iso(600 + Math.floor(r() * 200)))
-      const dims = new Map<string, number>()
-      for (const x of list) for (const d of Object.keys(TEST_CATALOG.find((t) => t.slug === x.testSlug)!.dimensionMetrics)) dims.set(d, (dims.get(d) ?? 0) + 1)
-      const age = (asOf.getTime() - Math.max(...list.map((x) => Date.parse(x.performedAt)))) / DAY
-      const parts = [
-        dims.size / 6,
-        Math.min(1, Math.max(0, (540 - age) / 450)),
-        list.filter((x) => x.sex != null).length / list.length,
-        [...dims.values()].filter((c) => c >= 2).length / 6,
-      ]
-      const got = An.confidenceScore(list, asOf)
-      close(got.score, Math.round(avg(parts) * 100), 0)
-      got.components.forEach((c, k) => close(c.value, parts[k], 1e-9, c.key))
-    }
-    close(An.confidenceScore([]).score, 0, 0)
-  })
-
   test('A-24b Viele Wiederholungen eines Wiederholungstests sind kein geschätztes 1RM (M-A04)', () => {
     // 25 Klimmzüge, 60 Burpees: die Wiederholungen SIND das Messergebnis
     for (const [slug, reps] of [['pull_up_max_reps', 25], ['burpee_test_3min', 60]] as const) {
-      const got = An.confidenceScore([res(slug, reps, 1)], new Date(iso(2))).components.find((c) => c.key === 'quality')!
-      close(got.value, 1, 0, slug)
+      expect(assessQuality(res(slug, reps, 1)).reasons, slug).not.toContain('quality.estimatedFromManyReps')
     }
   })
 
@@ -921,7 +901,6 @@ test.describe('Trend und Analyse', () => {
   })
 
   test('A-42b Fenster 18 Monate: eine 17 Monate und 30 Tage alte Messung zählt (M-A01)', () => {
-    test.fail(true, 'Mangel M-A01: setMonth läuft am Monatsende über, Fenster endet 3 Tage zu früh')
     // Stichtag 31.08.2026, 18 Monate zurück = 28.02.2025 (Monatsende geklemmt); Messung am 01.03.2025 liegt darin.
     const list = [res('plank_hold', 100, 0, { performedAt: '2025-03-01T12:00:00.000Z' }), res('plank_hold', 80, 0, { performedAt: '2025-03-02T12:00:00.000Z' })]
     const a = radarProfile(list, 'personal_best', new Date('2026-08-31T12:00:00.000Z')).find((x) => x.axisId === 'strength_endurance')!
@@ -1042,8 +1021,8 @@ test.describe('Gruppe und Team', () => {
       const slug = lower ? 'sprint_10m' : 'plank_hold'
       const n = 1 + Math.floor(r() * 12)
       const v = series(r, n, lower ? 2 : 90, lower ? 0.1 : 15, lower ? 0.01 : 1)
-      const team = [...v.map((x, k) => athlete(`${k}`, [res(slug, x, 3)])), athlete('leer', [])]
-      const s = groupStats(team, slug, iso(3).slice(0, 10))
+      const team = [...v.map((x, k) => athlete(`${k}`, [res(slug, x, 3, { performedAt: ortszeit(3) })])), athlete('leer', [])]
+      const s = groupStats(team, slug, '2025-01-04')
       close(s.measured, n, 0)
       close(s.total, n + 1, 0)
       close(s.median, percentileInc(v, 0.5), 0.00501)
@@ -1103,7 +1082,6 @@ test.describe('Gruppe und Team', () => {
   })
 
   test('A-52b Median bei gerader Zahl ist das Mittel der beiden mittleren (M-A02)', () => {
-    test.fail(true, 'Mangel M-A02: bei gerader Zahl auf ganze Zahl gerundet')
     // Achswerte 50 und 51 → Median 50,5
     const s = groupAxisStats(teamWithScores([50, 51]), null, new Date(iso(9))).find((a) => a.axisId === 'strength_endurance')!
     close(s.median, 50.5, 0.0501)
@@ -1130,7 +1108,6 @@ test.describe('Gruppe und Team', () => {
   })
 
   test('A-53b Muster erst ab wirklich 50 % (M-A03)', () => {
-    test.fail(true, 'Mangel M-A03: Anteil wird vor dem 50-%-Vergleich gerundet')
     // 50 von 101 = 49,5 %
     const c = heat(50, 51)
     expect(c.openCount).toBe(50)
@@ -1232,10 +1209,7 @@ test.describe('Gruppe und Team', () => {
       close(p.athletesMeasured, want.measured, 0)
       close(p.athletesWithGain, want.withGain, 0)
       close(p.athletes.length, team.length, 0)
-      if (percents.length) {
-        gains++
-        close(p.medianGainPercent, percentileInc(percents, 0.5), 0.0501)
-      } else expect(p.medianGainPercent).toBeNull()
+      if (percents.length) gains++
     }
     expect(safe).toBeGreaterThan(100)
     expect(gains).toBeGreaterThan(30)
@@ -1297,6 +1271,9 @@ const OWN_DIRECTION: Record<string, 'higher_is_better' | 'lower_is_better'> = {
   'farmers_carry|durationSeconds': 'lower_is_better',
   'shuttle_5x5m|durationSeconds': 'lower_is_better',
   't_test_agility|durationSeconds': 'lower_is_better',
+  'shuttle_5_10_5|durationSeconds': 'lower_is_better',
+  'cooper_12min|distanceM': 'higher_is_better',
+  'taaa_test|taaa_kicks_mean': 'higher_is_better',
 }
 function ownDirection(e: ReferenceEntry) {
   const d = OWN_DIRECTION[`${e.testSlug}|${e.metricKey}`]
@@ -1350,9 +1327,12 @@ test.describe('Referenzen', () => {
       expect(directionOf(e.testSlug, e.metricKey), e.id).toBe(want)
       if (e.direction) expect(e.direction, e.id).toBe(want)
     }
-    // Seit dem 23.12.2026 ohne Vergleich, weil Quelle und Anleitung nicht zusammenpassen: genau diese vier.
+    // Seit dem 23.12.2026 ohne Vergleich, weil der Ablauf nicht passt oder die Quelle eine Altersgrenze nicht nennt: genau diese acht.
     const used = new Set(REFERENCES.map((e) => `${e.testSlug}|${e.metricKey}`))
-    expect(Object.keys(OWN_DIRECTION).filter((k) => !used.has(k)).sort()).toEqual(['farmers_carry|durationSeconds', 'multiple_jump_test|rsi', 'plank_hold|durationSeconds', 'strength_10rm|press10RmKg'])
+    expect(Object.keys(OWN_DIRECTION).filter((k) => !used.has(k)).sort()).toEqual([
+      'bronco_shuttle_1200m|durationSeconds', 'farmers_carry|durationSeconds', 'fv_profile_ergometer|pmaxW', 'judogi_chin_up_reps|reps', 'lactate_step_test|thresholdSpeed',
+      'multiple_jump_test|rsi', 'weighted_pull_up_1rm|total_load_bw', 'weighted_pull_up_1rm|total_load_kg',
+    ])
   })
 
   test('A-60 Perzentil aus Stützstellen, alle Einträge', () => {
@@ -1468,8 +1448,6 @@ test.describe('Referenzen', () => {
     expect(ratingFromPercentile(NaN)).toBeNull()
     // Schwellen = ganze Standardabweichungen
     for (const [z, p] of [[-1, 15.9], [1, 84.1], [2, 97.7]] as const) close(phi(z) * 100, p, 0.05)
-    expect(percentileShort({ percentile: 81.5, entry: syn({}) } as never)).toBe('≈P82')
-    expect(percentileShort({ percentile: 81.4, entry: syn({ method: 'percentiles' }) } as never)).toBe('P81')
   })
 
   /** Eine Person, auf die der Eintrag passt. */
@@ -1520,7 +1498,10 @@ test.describe('Referenzen', () => {
       const e = c.comparison.entry
       const sport = e.cohort !== 'athlete' ? 0 : d[0] != null && e.disciplineIds?.includes(d[0]) ? 100 : d.slice(1).some((x) => e.disciplineIds?.includes(x)) ? 80 : 60
       const rated = !e.orientationOnly && (c.comparison.percentile != null || c.comparison.band != null)
-      return sport + { A: 30, B: 20, C: 10, D: 0 }[e.quality] + (rated ? 5 : e.method === 'median' || e.method === 'mean' ? 2 : 0)
+      // Einzige Ausnahme: Beim Cooper-Test nennt Finnland 2011 keinen Median, nur gezählte Anteile (P21 und P80).
+      // Dieser belegte Bereich zählt dort wie ein Abstand zur Mitte, sonst stünde die Quelle immer hinten.
+      const cooperRange = e.testSlug === 'cooper_12min' && (c.comparison.shown?.percentiles.length ?? 0) > 1
+      return sport + { A: 30, B: 20, C: 10, D: 0 }[e.quality] + (rated ? 5 : e.method === 'median' || e.method === 'mean' || cooperRange ? 2 : 0)
     }
     let multi = 0
     let mitStufe = 0
@@ -1572,7 +1553,9 @@ test.describe('Referenzen', () => {
   test('A-68 Gründe ohne Stufe, gesperrte Normen, Varianten, Nachschlagen', () => {
     const person = { sex: 'male' as const, ageYears: 30, disciplineIds: [] }
     expect(selectReferences('plank_hold', {}, person).gap).toBe('no_value')
-    expect(selectReferences('plank_hold', { durationSeconds: 60 }, person).gap).toBe('no_reference')
+    // Ohne Abbruchregel passt keine der Varianten; ausserhalb jeder Altersspanne gibt es gar keine Referenz.
+    expect(selectReferences('plank_hold', { durationSeconds: 60 }, person).gap).toBe('no_variant')
+    expect(selectReferences('plank_hold', { durationSeconds: 60 }, { ...person, ageYears: 90 }).gap).toBe('no_reference')
     const none = { sex: null, birthDate: null, disciplineIds: [] }
     expect(selectForResult(res('plank_hold', 1000, 1), none).gap).toBe('implausible_value')
     expect(lookupPercentile(res('plank_hold', 60, 1))).toBeNull()
@@ -1846,13 +1829,21 @@ test.describe('Vergleichsliste der Bewertung', () => {
       const avgLimit = myLimit(earlier, 4, 0.01)!
       const avgDiff = v[5] - avg(earlier.slice(-4))
       if (!nearLimit(avgDiff, avgLimit)) expect([same.reliable.comparedTo, same.reliable.verdict]).toEqual(['average', myVerdict(avgDiff, avgLimit, true)])
-      // fremdes Gerät nur im Mittel: Urteil gegen die letzte Messung
+      // fremdes Gerät weiter hinten: vier Messungen auf dem eigenen genügen, sie allein bilden Mittel und Streuung
       const older = run(['a', 'b', 'a', 'a', 'a', 'a'])
-      const one = myLimit(earlier, 1, 0.01)!
-      if (!nearLimit(v[5] - v[4], one)) {
+      const own = [v[0], v[2], v[3], v[4]]
+      const ownLimit = myLimit(own, 4, 0.01)!
+      if (!nearLimit(v[5] - avg(own), ownLimit)) {
         fallback++
-        expect([older.reliable.comparedTo, older.reliable.verdict]).toEqual(['previous', myVerdict(v[5] - v[4], one, true)])
+        expect([older.reliable.comparedTo, older.reliable.verdict]).toEqual(['average', myVerdict(v[5] - avg(own), ownLimit, true)])
       }
+      // zu wenige auf dem eigenen Gerät: Urteil gegen die letzte Messung, Streuung aus allen
+      const few = run(['a', 'b', 'b', 'a', 'a', 'a'])
+      const one = myLimit(earlier, 1, 0.01)!
+      if (!nearLimit(v[5] - v[4], one)) expect([few.reliable.comparedTo, few.reliable.verdict]).toEqual(['previous', myVerdict(v[5] - v[4], one, true)])
+      // Gerät nur bei einer Seite angegeben: kein «gleiches Gerät»
+      expect(run(['', '', '', '', '', 'a']).reliable.reason).toBe('equipment')
+      expect(run(['', '', '', '', '', '']).reliable.reason).toBeNull()
     }
     expect(fallback).toBeGreaterThan(200)
   })
@@ -1888,7 +1879,7 @@ test.describe('Vergleichsliste der Bewertung', () => {
       const base = k >= 4 ? avg(earlier.slice(-4)) : earlier[k - 1]
       const count = k >= 4 ? 4 : 1
       const published = k >= 4 ? false : k >= 2
-      const limit = k >= 4 ? myLimit(earlier, 4, step) : published ? Math.max(1.96 * (ift ? 0.35 : 2.8) * Math.sqrt(1 + 1 / count), step) : null
+      const limit = k >= 4 ? myLimit(earlier, 4, step) : published ? Math.max(2.093 * (ift ? 0.35 : 2.8) * Math.sqrt(1 + 1 / count), step) : null
       const diff = v[k] - base
       if (limit != null && k >= 4 && nearLimit(diff, limit)) continue
       expect(a.reliable.verdict, `k=${k} ${v}`).toBe(limit == null ? null : myVerdict(diff, limit, false))

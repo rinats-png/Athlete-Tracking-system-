@@ -1,4 +1,4 @@
-import type { ActiveWorkout } from '@/domain/activeWorkout'
+import { samePerson, type ActiveWorkout } from '@/domain/activeWorkout'
 import { isOwnProfile } from '@/domain/athleteName'
 import { useBoth } from '@/features/auth/useBoth'
 import { useAthleteNames } from '@/features/coach/useAthleteNames'
@@ -12,7 +12,7 @@ export function useOtherAthlete(w: ActiveWorkout) {
   const { activeAthleteId, athletes, role, switchAthlete, switchArea } = useAppData()
   const both = useBoth()
   const nameOf = useAthleteNames()
-  const target = w.athleteId != null && w.athleteId !== activeAthleteId ? athletes.find((a) => a.id === w.athleteId) : undefined
+  const target = w.athleteId != null && w.athleteId !== activeAthleteId ? athletes.find((a) => samePerson(w, a)) : undefined
   const other = target?.id ?? null
   return {
     title: other ? `${nameOf(other)} · ${w.title}` : w.title,

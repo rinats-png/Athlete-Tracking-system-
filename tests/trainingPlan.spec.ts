@@ -15,6 +15,7 @@ const row = (dimension: PerformanceDimension, open: boolean, measurements: numbe
   leverage: 50,
   open,
   measurements,
+  measured: true,
   evidence: measurements >= 3 ? 'strong' : measurements === 2 ? 'moderate' : 'weak',
 })
 
@@ -124,7 +125,7 @@ test.describe('Planbauer', () => {
   })
 })
 
-import { readDict, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE } from './helpers'
+import { readDict, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE, SKIP_ADVICE, ADVICE_OFF_REASON } from './helpers'
 import { openDemo } from './helpers'
 
 test.describe('Texte der Regeln in allen Sprachen', () => {
@@ -142,6 +143,7 @@ test.describe('Texte der Regeln in allen Sprachen', () => {
 test.describe('Bildschirm Plan (Vorschau)', () => {
   test('Judo mit Demodaten: Vorschau-Hinweis, Einheiten mit Beleg, Messung am Blockende', async ({ page }) => {
     test.skip(!PLAN_ON, PLAN_OFF_REASON)
+    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
     await openDemo(page)
     await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -174,6 +176,7 @@ test.describe('Bildschirm Plan (Vorschau)', () => {
 
   test('Disziplin ohne Pilotregeln: ehrlicher Hinweis statt Plan', async ({ page }) => {
     test.skip(!PLAN_ON, PLAN_OFF_REASON)
+    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
     await openDemo(page)
     await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -240,6 +243,7 @@ test.describe('Pilot Hybrid (Etappe 9d)', () => {
 
 test('Bildschirm Plan: HYROX zeigt Hinweise zur Studienlage mit Quellen', async ({ page }) => {
   test.skip(!PLAN_ON, PLAN_OFF_REASON)
+  test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
   await openDemo(page)
   await page.evaluate(() => {
     const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -289,7 +293,7 @@ test.describe('Pilot Striking (Etappe 9e)', () => {
     expect(plan.notes).toEqual([{ key: 'combat_scope', sourceIds: [] }])
   })
 
-  test('Spezifität je Disziplin: Boxen und Judo direkt bei Kraft, Kickboxen und Ringen nur verwandt; Plyometrie direkt für Ringen und Judo', () => {
+  test('Spezifität je Disziplin: Boxen und Judo direkt bei Kraft, Kickboxen und Ringen nur verwandt; Plyometrie für keine Disziplin direkt', () => {
     const strength = TRAINING_RULES.find((r) => r.id === 'max_strength_80')!
     const plyo = TRAINING_RULES.find((r) => r.id === 'plyo_combat')!
     expect(specificityFor(strength, 'combat_striking', 'boxing')).toBe('DIRECT')
@@ -297,7 +301,8 @@ test.describe('Pilot Striking (Etappe 9e)', () => {
     expect(specificityFor(strength, 'combat_grappling', 'judo')).toBe('DIRECT')
     expect(specificityFor(strength, 'combat_grappling', 'wrestling')).toBe('RELATED')
     expect(specificityFor(strength, 'combat_grappling', 'bjj')).toBe('RELATED')
-    expect(specificityFor(plyo, 'combat_grappling', 'wrestling')).toBe('DIRECT')
+    expect(specificityFor(plyo, 'combat_grappling', 'wrestling')).toBe('RELATED')
+    expect(specificityFor(plyo, 'combat_grappling', 'judo')).toBe('RELATED')
     expect(specificityFor(plyo, 'combat_striking', 'boxing')).toBe('RELATED')
     // Ohne Disziplin zählt die Familie; ohne Eintrag nie DIRECT.
     expect(specificityFor(strength, 'hybrid')).toBe('GENERAL')

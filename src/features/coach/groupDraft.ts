@@ -1,3 +1,4 @@
+import { GROUP_DRAFT_PREFIX } from '@/lib/personKeys'
 import { tabAccount } from '@/lib/supabase/syncState'
 
 /**
@@ -14,7 +15,7 @@ import { tabAccount } from '@/lib/supabase/syncState'
  */
 type Entries = Record<string, number | null>
 
-const PREFIX = 'kydon.draft.group.'
+const PREFIX = GROUP_DRAFT_PREFIX
 const slot = (key: string) => `${PREFIX}${tabAccount() ?? ''}|${key}`
 
 /** Bis zur Fassung davor stand kein Konto dabei. Wer mitten am Testtag die neue lädt, findet seine Werte wieder; danach ist der alte Platz leer. */

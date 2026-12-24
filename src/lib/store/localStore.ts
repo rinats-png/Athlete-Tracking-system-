@@ -1,7 +1,11 @@
 import { settleSyncBase } from './nextSyncBase'
 import { heldEntries, type HeldEntries } from '@/domain/healthConsent'
 import { packAthletes } from '@/domain/dayPack'
+import { resultDay } from '@/domain/diary'
 import { OFF_NOTICE } from '@/lib/offNotice'
+import { GROUP_DRAFT_PREFIX, TARGETS_KEY } from '@/lib/personKeys'
+import { QUARANTINE_KEY } from '@/lib/supabase/syncState'
+import { reviveFromQuarantine } from './reviveQuarantine'
 import { mergeLegacySettings, readLegacySettings, removeLegacySettings } from './legacySettings'
 import {
   CURRENT_SCHEMA_VERSION,
@@ -199,7 +203,10 @@ export function loadData(): LoadResult {
   // Neuere Fassung: nicht «abwesend» — sonst spränge die (ältere)
   // Zweitschrift ein und das nächste Speichern überschriebe den Bestand.
   writeLocked = report.fromNewerVersion
-  if (data && !writeLocked) data = adoptLegacySettings(data)
+  if (data && !writeLocked) {
+    data = adoptLegacySettings(data)
+    data = reviveFromQuarantine(data, report, saveData)
+  }
   return {
     data: data ?? emptyData(),
     report,
@@ -238,7 +245,7 @@ function quarantineLater(entries: QuarantineEntry[]): void {
 }
 
 function emptyReport(): LoadReport {
-  return { migratedFrom: null, fromNewerVersion: false, rejected: [], quarantine: [] }
+  return { migratedFrom: null, fromNewerVersion: false, rejected: [], quarantine: [], repaired: [] }
 }
 
 /** Der gespeicherte Text, wie er jetzt dasteht — zum Erkennen fremder Schreibvorgänge. */
@@ -272,6 +279,11 @@ export function clearData(): void {
   writeLocked = false
   try {
     localStorage.removeItem(STORAGE_KEY)
+    // Auch Abgewiesenes: es sind dieselben Messwerte, und die nächste Person heisst wieder «athlete-1».
+    localStorage.removeItem(QUARANTINE_KEY)
+    // Zielwerte der letzten Einheiten und angefangene Gruppentests hängen ebenfalls an der Person.
+    localStorage.removeItem(TARGETS_KEY)
+    for (const k of Object.keys(sessionStorage)) if (k.startsWith(GROUP_DRAFT_PREFIX)) sessionStorage.removeItem(k)
   } catch {
     /* Der Speicher war ohnehin nicht verfügbar. */
   }
@@ -417,7 +429,7 @@ export function upsertBiometric(data: AthleteData, entry: StoredBiometric): Athl
 
 /** Das zum Zeitpunkt gültige Körpergewicht: der jüngste Eintrag davor. */
 export function bodyWeightAt(data: AthleteData, iso: string): number | null {
-  const day = iso.slice(0, 10)
+  const day = resultDay(iso)
   const before = data.biometrics
     .filter((b) => b.bodyWeightKg != null && b.measuredOn <= day)
     .sort((a, b) => (a.measuredOn < b.measuredOn ? 1 : -1))[0]

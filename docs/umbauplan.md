@@ -51,7 +51,7 @@ Jede neue Funktion besteht die Prüfung aus Doktrin §50.
 - **Schema 30:** `shareCheckins` je Athlet, Vorgabe aus (Migration 29 → 30).
 - **Trainer** (`CoachToday`, Karte «Check-ins diese Woche»): wer hat sich gemeldet, wer weicht von der EIGENEN Baseline ab (letzte 3 Tage gegen die 28 davor, ab einem Skalenpunkt, mindestens 7 Werte in der Baseline). Eine Beschreibung, keine Ursache und kein Urteil. Die Schwelle ist eine offene Produktentscheidung (`DEVIATION_POINTS`).
 - **Teilen mit dem Trainer:** Schalter «Meinem Trainer zeigen» (aus), nur mit Bau-Schalter `VITE_CHECKIN_SHARE=on`. Serverseitig `supabase/migrations/20261004100000_shared_checkins.sql`: Tabelle mit RLS (nur Eigentümer), Lesen für Trainer nur über `coach_shared_checkins()` bei aktiver Verknüpfung, Aufbewahrung 90 Tage, Kontolöschung räumt ab. **Nicht ausgerollt, Datenschutztext nur als Entwurf** (`docs/checkin-datenschutz.md`).
-- **Wochenrückblick** (`/woche`, `domain/weekReview.ts`): Belastung neben dem Mittel der vier Wochen davor, Check-in-Tage, neue Messungen, größter belegter Fortschritt (über der Messschwankung), überfällige Tests. Keine Streaks, keine Abzeichen.
+- **Wochenrückblick** (`/woche`, `domain/weekReview.ts`): Belastung neben dem Mittel der vier Wochen davor, Check-in-Tage, neue Messungen, größter belegter Fortschritt und Rückgang (über der Messschwankung), offene Vergleiche mit Zahl, überfällige Tests. Keine Streaks, keine Abzeichen.
 - **Noch nicht:** der Montagsbrief als Push. Er braucht ein neues Push-Thema und eine Änderung der Edge Function `push`, das liegt bei dir zum Ausrollen. Bis dahin ist der Rückblick in der App erreichbar (Heute → «Deine Woche ansehen», Mehr).
 
 ## Etappe 4: was gebaut ist

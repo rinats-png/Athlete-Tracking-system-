@@ -1,9 +1,12 @@
+import { unvaluedAxis } from '@/domain/uncounted'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowDown, ArrowRight, ArrowUp, Minus } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { ConfidencePanel } from './ConfidencePanel'
+import { BasisPanel } from './BasisPanel'
+import { basisSummary } from '@/domain/performanceView'
 import { CoveragePanel } from './CoveragePanel'
+import { coverageLine } from '@/features/shared/coverageLine'
 import { MIN_AXES_FOR_SCORE, unratedAxesBlocking } from '@/domain/performanceScore'
 import { InsightsPanel } from './InsightsPanel'
 import { FlagList } from './FlagList'
@@ -11,7 +14,6 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import {
   baselineComparisons,
   compareAssessments,
-  confidenceScore,
   latestComparablePair,
   performanceBalance,
   testTrend,
@@ -20,10 +22,12 @@ import {
 import { coverageByDimension } from '@/domain/benchmark'
 import { flagsFor, largestRegression } from '@/domain/flags'
 import { buildInsights } from '@/domain/insights'
+import { adviceMode } from '@/lib/adviceMode'
 import { radarProfile } from '@/lib/scoring'
 import { axisLabel, isPendingAxis } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { formatDate, formatNumber } from '@/lib/format'
+import { heldText } from '@/features/shared/situationText'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { formatChange, formatLimit, formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
@@ -49,9 +53,9 @@ import { ratingContextOf } from '@/domain/referenceSelection'
 export function AnalysisDeepDive() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data } = useAppData()
+  const { data, coachMaxAge } = useAppData()
 
-  const confidence = useMemo(() => confidenceScore(data.results, new Date(), data.profile), [data.results, data.profile])
+  const basis = useMemo(() => basisSummary(data.profile.disciplineId, data.results, ratingContextOf(data.profile), new Date(), coachMaxAge), [data.results, data.profile, coachMaxAge])
   const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), data.profile.disciplineId, ratingContextOf(data.profile)), [
     data.results,
     data.profile,
@@ -59,11 +63,13 @@ export function AnalysisDeepDive() {
   const balance = useMemo(() => performanceBalance(axes), [axes])
   const coverage = useMemo(() => coverageByDimension(data.results), [data.results])
   const insights = useMemo(
-    () => buildInsights(axes, data.results, data.assessments, data.profile),
+    () => buildInsights(axes, data.results, data.assessments, data.profile, new Date(), adviceMode()),
     [axes, data.results, data.assessments, data.profile],
   )
   // Achsen, für die KYDON keinen Messwert hat, sind keine versäumte Messung.
-  const unmeasured = balance.unmeasured.filter((id) => !isPendingAxis(id))
+  const open = balance.unmeasured.filter((id) => !isPendingAxis(id))
+  const unmeasured = open.filter((id) => !unvaluedAxis(data.results, id))
+  const unvalued = open.filter((id) => unvaluedAxis(data.results, id))
   const balanceUnrated = unratedAxesBlocking(axes, 2)
   const comparisons = useMemo(() => baselineComparisons(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
   const regression = useMemo(() => largestRegression(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
@@ -87,8 +93,8 @@ export function AnalysisDeepDive() {
   return (
     <>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <ConfidencePanel confidence={confidence} />
-        <CoveragePanel coverage={coverage} />
+        <BasisPanel basis={basis} />
+        <CoveragePanel coverage={coverage} headline={coverageLine(t, data.profile.disciplineId, data.results)} />
 
         <Panel>
           <PanelHeader title={t('analysis.balance')} note={t('analysis.balanceHint')} />
@@ -136,6 +142,11 @@ export function AnalysisDeepDive() {
                 })}
               </p>
             )}
+            {unvalued.length > 0 && (
+              <p className="mt-4 border-t border-line pt-3 text-[12px] leading-relaxed text-ink-muted">
+                {t('analysis.unvaluedNote', { axes: unvalued.map((d) => axisLabel(d, t, locale)).join(', ') })}
+              </p>
+            )}
           </div>
         </Panel>
       </div>
@@ -157,7 +168,7 @@ export function AnalysisDeepDive() {
             </span>
           </p>
           <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
-            {t('flags.regressionNeutral')} {t('flags.threshold')}
+            {t('flags.regressionCompared', { count: regression.compared })} {t('flags.regressionNeutral')} {t('flags.threshold')}
           </p>
         </div>
       )}
@@ -215,6 +226,7 @@ export function AnalysisDeepDive() {
                             wenn die Veränderung über dem Messfehler liegt;
                             ohne bekannten Messfehler «keine Aussage» (Regel 7). */}
                         <JudgedChange slug={row.testSlug} judged={row.judged} testId={`analysis-noise-${row.testSlug}`} />
+                        {row.held && <span className="mt-0.5 block text-[11px] text-ink-secondary" data-testid={`analysis-held-${row.testSlug}`}>{heldText(row.testSlug, row.held, t, locale)}</span>}
                         {row.device && <span className="mt-0.5 block text-[11px] text-ink-muted" data-testid={`analysis-device-${row.testSlug}`}>{t('analysis.deviceOnly', { device: row.device })}</span>}
                       </td>
                       <td className="px-4 py-2.5">

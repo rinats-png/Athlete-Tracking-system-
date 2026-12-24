@@ -1,3 +1,4 @@
+import { withheldReason } from '@/domain/withheldPlans'
 import { ROM_KIND, type RomKind } from '@/data/mobility'
 import type {
   Autonomy,
@@ -10,6 +11,7 @@ import type {
   ProgramIndex,
   SessionTemplate,
 } from '@/domain/libraryTypes'
+import { calendarDay } from '@/domain/age'
 import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
 import { SEED_TEST_TO_SLUG } from '@/data/library/testMap'
 
@@ -38,9 +40,12 @@ export interface Amount {
  * Der Seed trägt Strecke und Zeit teils im Wiederholungsfeld (v4: 12 Fälle);
  * die Einheit entscheidet, gegen welche Grenze geprüft wird.
  */
+/** Dezimalkomma → Punkt, an jeder Stelle: «72,5–77,5» hat zwei. */
+const decimalPoint = (s: string) => s.replace(/(\d),(?=\d)/g, '$1.')
+
 export function parseAmount(raw: string | number | null | undefined): Amount | null {
   if (raw == null) return null
-  const s = String(raw).replace(',', '.').trim()
+  const s = decimalPoint(String(raw)).trim()
   const m = s.match(/^(\d+(?:\.\d+)?)\s*(?:[–-]\s*(\d+(?:\.\d+)?))?\s*(.*)$/)
   if (!m) return null
   const a = Number(m[1])
@@ -105,7 +110,7 @@ export interface DoseFinding {
 /** «70 % 1RM», «72,5 % 1RM», «Opener (≈92 % 1RM)» → 70; «60–65 %» ohne 1RM-Angabe zählt nicht. */
 export function parsePct1rm(raw: string | null | undefined): { min: number; max: number } | null {
   if (!raw || !/1\s*RM|NRM/i.test(raw) && !/rm\b/i.test(raw)) return null
-  const m = raw.replace(',', '.').match(/(\d+(?:\.\d+)?)\s*(?:[–-]\s*(\d+(?:\.\d+)?))?\s*%/)
+  const m = decimalPoint(raw).match(/(\d+(?:\.\d+)?)\s*(?:[–-]\s*(\d+(?:\.\d+)?))?\s*%/)
   if (!m) return null
   const a = Number(m[1])
   return { min: a, max: m[2] != null ? Number(m[2]) : a }
@@ -283,17 +288,21 @@ export function auditPlan(plan: PlanHead, weeks: PlanWeek[], index: ProgramIndex
 }
 
 /**
+ * Geprüft ist eine Regel nur mit Studienquelle, Rolle der prüfenden Person und
+ * gültigem Tag; fehlt etwas davon, gilt sie als ungeprüft.
+ */
+export const ruleReviewed = (rule: MethodRule | undefined): boolean =>
+  rule?.review_status === 'REVIEWED' && (rule.evidence_refs?.length ?? 0) > 0 && !!rule.reviewed_role?.trim() && calendarDay(rule.reviewed_on ?? '') != null
+
+/**
  * Ein Plan gilt erst als geprüft, wenn ALLE seine Regeln fachlich geprüft
- * sind UND eine Studienquelle tragen (Regel 11: keine Trainingsregel ohne
+ * sind (`ruleReviewed`) UND eine Studienquelle tragen (Regel 11: keine Trainingsregel ohne
  * Quelle). Ein Plan ohne Regeln ist nicht «geprüft», sondern unbelegt —
  * bis R11 ergab `every` auf der leeren Liste hier `true`.
  */
 export function planReviewed(plan: PlanHead, rules: MethodRule[]): boolean {
   if (plan.method_rule_ids.length === 0) return false
-  return plan.method_rule_ids.every((id) => {
-    const rule = rules.find((r) => r.rule_id === id)
-    return rule?.review_status === 'REVIEWED' && (rule.evidence_refs?.length ?? 0) > 0
-  })
+  return plan.method_rule_ids.every((id) => ruleReviewed(rules.find((r) => r.rule_id === id)))
 }
 
 /**
@@ -305,14 +314,21 @@ export function libraryBlockReviewed(plan: PlanHead, libraryVersion: string | nu
   return libraryVersion === plan.version && planReviewed(plan, rules)
 }
 
+/** Regeln des Plans, die wegen eines fachlichen Einwands zurückgehalten sind (`review_hold`). */
+export const heldRules = (plan: PlanHead, rules: MethodRule[]): string[] => plan.method_rule_ids.filter((id) => rules.some((r) => r.rule_id === id && r.review_hold))
+
 /**
  * Darf ein Bibliotheksplan in diesem Bau gezeigt und übernommen werden?
  * Vorschau: jeder (als ungeprüft gekennzeichnet). Ohne Vorschauschalter
  * (`live`): nur geprüfte Pläne — dieselbe Regel wie `ruleUsable` für das
  * Regelregister (Produktdoktrin Nachtrag 1, Punkt 4). Aus: keiner.
+ * Ein Plan mit zurückgehaltener Regel fehlt in jedem Bau. Ein schon laufender
+ * Block bleibt bedienbar: er hängt nicht an dieser Sperre.
+ *
+ * Zurückgehaltene Pläne (`withheldPlans.ts`): in keinem Bau.
  */
 export function libraryPlanUsable(plan: PlanHead, rules: MethodRule[], mode: 'off' | 'preview' | 'live'): boolean {
-  if (mode === 'off') return false
+  if (mode === 'off' || heldRules(plan, rules).length > 0 || withheldReason(plan.plan_id)) return false
   return mode === 'preview' || planReviewed(plan, rules)
 }
 
@@ -536,9 +552,11 @@ export function plannedDose(text: string | null | undefined): { reps: number | n
   const none = { reps: null, durationS: null, distanceM: null }
   // «AMRAP−2»: so viele wie möglich minus zwei. Die 2 ist keine Wiederholungszahl.
   if (n == null || !text || /amrap/i.test(text)) return none
-  if (/\d\s*min\b/i.test(text)) return { ...none, durationS: n * 60 }
-  if (/\d\s*(s|sek|sec)\b/i.test(text)) return { ...none, durationS: n }
-  if (/\d\s*m\b/i.test(text)) return { ...none, distanceM: n }
+  // Zeit und Strecke dürfen Kommazahlen sein («2,5 min»); Wiederholungen bleiben ganze Zahlen.
+  const exact = Number(decimalPoint(text).match(/\d+(\.\d+)?/)![0])
+  if (/\d\s*min\b/i.test(text)) return { ...none, durationS: Math.round(exact * 60) }
+  if (/\d\s*(s|sek|sec)\b/i.test(text)) return { ...none, durationS: exact }
+  if (/\d\s*m\b/i.test(text)) return { ...none, distanceM: exact }
   return { ...none, reps: n }
 }
 

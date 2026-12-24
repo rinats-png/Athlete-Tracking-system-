@@ -6,6 +6,7 @@ import { REFERENCE_LIMITS, REFERENCE_MAX } from '@/domain/referenceRecord'
 import { mislabelledEnduranceIds } from '@/domain/activeWorkout'
 import { MERGE_ROOM } from '@/domain/listLimit'
 import { unpackAthletes } from '@/domain/dayPack'
+import { MAX_SETS_PER_EXERCISE, MAX_SETS_PER_SESSION } from '@/domain/setLog'
 
 /**
  * Schema, Validierung und Migration des lokalen Bestands.
@@ -33,6 +34,8 @@ const unitSystemSchema = z.enum(['metric', 'imperial'])
 
 /** Endliche Zahl. Verhindert NaN und Infinity aus manipulierten Dateien. */
 const finite = z.number().finite()
+/** Temperatur am Testort in °C. */
+const temperatureSchema = finite.min(-30).max(55)
 
 const isoDate = z
   .string()
@@ -267,7 +270,7 @@ const contextSchema = z.object({
   /** Untergrund, Halle/Bahn/Rasen — freier Text, weil die Vielfalt gross ist. */
   surface: z.string().max(60).default(''),
   /** Temperatur in Grad Celsius. */
-  temperatureC: finite.min(-30).max(55).nullable().default(null),
+  temperatureC: temperatureSchema.nullable().default(null),
   /** Tageszeit als HH:MM. */
   timeOfDay: z
     .string()
@@ -546,7 +549,7 @@ const testDaySchema = z.object({
   conditions: z
     .object({
       surface: z.string().max(60).default(''),
-      temperatureC: finite.min(-30).max(55).nullable().default(null),
+      temperatureC: temperatureSchema.nullable().default(null),
       equipment: z.string().max(80).default(''),
     })
     .default(() => ({ surface: '', temperatureC: null, equipment: '' })),
@@ -881,7 +884,7 @@ const workoutExerciseSchema = z.object({
   /** Kennung aus `data/exercises.ts` oder 'custom' für eine freie Übung. */
   exerciseKey: z.string().min(1).max(60),
   customName: z.string().max(80).default(''),
-  sets: z.array(workoutSetSchema).max(20).default([]),
+  sets: z.array(workoutSetSchema).max(MAX_SETS_PER_EXERCISE).default([]),
 })
 
 /**
@@ -1002,7 +1005,7 @@ const planSetLogSchema = z.object({
   part: z.number().int().min(0).max(11),
   exerciseId: z.string().max(60).nullable(),
   name: z.string().min(1).max(120),
-  set: z.number().int().min(1).max(20),
+  set: z.number().int().min(1).max(MAX_SETS_PER_EXERCISE),
   reps: z.number().int().min(0).max(300).nullable().default(null),
   weightKg: finite.min(0).max(1000).nullable().default(null),
   rir: z.number().int().min(0).max(10).nullable().default(null),
@@ -1036,7 +1039,7 @@ const planCompletionSchema = z.object({
    */
   planDay: dayString.nullable().default(null),
   /** Satz-Log: was je Satz wirklich war. Leere Felder heißen «nicht erfasst», nie 0. */
-  sets: z.array(planSetLogSchema).max(160).default([]),
+  sets: z.array(planSetLogSchema).max(MAX_SETS_PER_SESSION).default([]),
   /** Übungen, die in dieser Einheit ersetzt wurden (nur heute). */
   swaps: z.array(planSwapSchema).max(12).default([]),
   /**
@@ -2792,13 +2795,24 @@ export interface LoadReport {
    * kostet: nach einer Korrektur lassen sie sich wieder einlesen.
    */
   quarantine: QuarantineEntry[]
+  /**
+   * Übernommen, aber ohne einen unmöglichen Nebenwert (`repairSideValues`),
+   * mit dem ursprünglichen Rohwert. Der Eintrag selbst ist vollständig lesbar
+   * und zählt deshalb nicht als abgewiesen.
+   */
+  repaired: QuarantineEntry[]
 }
+
+/** Begründung ausgebesserter Einträge. */
+export const REPAIRED = 'side_value_removed'
 
 export interface QuarantineEntry {
   kind: string
   id: string
   reason: string
   raw: unknown
+  /** Nur bei Ausgebessertem: die geleerten Angaben, etwa `sessions.0.fluidMl`. */
+  removed?: string[]
 }
 
 export interface ParseOutcome {
@@ -2806,7 +2820,7 @@ export interface ParseOutcome {
   report: LoadReport
 }
 
-const emptyReport = (): LoadReport => ({ migratedFrom: null, fromNewerVersion: false, rejected: [], quarantine: [] })
+const emptyReport = (): LoadReport => ({ migratedFrom: null, fromNewerVersion: false, rejected: [], quarantine: [], repaired: [] })
 
 /**
  * Einen einzelnen Athleten aus fremder Quelle pruefen — etwa ein Dokument vom
@@ -2912,9 +2926,15 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   // allein weg, statt das ganze Training mitzunehmen.
   working = quarantineSetMotion(working, report)
   quarantineOverfullDays(working, report)
-
   // Erst das Ganze versuchen; scheitert es, Datensatz für Datensatz retten.
-  const whole = storedDataSchema.safeParse(working)
+  let whole = storedDataSchema.safeParse(working)
+  if (!whole.success) {
+    const repaired = repairSideValues(working, report)
+    if (repaired !== working) {
+      working = repaired
+      whole = storedDataSchema.safeParse(working)
+    }
+  }
   if (whole.success) return { data: whole.data, report }
 
   // Ab hier: Bereich für Bereich retten. Jedes Feld des Bestands und jedes
@@ -3008,6 +3028,80 @@ function quarantineOverfullDays(working: any, report: LoadReport): void {
       reject(report, 'testDays', entryId(day, index), 'participants_trimmed', day)
     }
   }
+}
+
+/**
+ * Freiwillige Nebenwerte je Liste, die ein Eintrag entbehren kann. Alles andere
+ * (Messwert, Dauer, Datum) wird nicht geleert: ein halbes Ergebnis wäre
+ * schlimmer als ein fehlendes (siehe `salvage`).
+ */
+const SIDE_VALUES: Record<string, { schema: z.ZodTypeAny; paths: readonly string[] }> = {
+  testDays: { schema: testDaySchema, paths: ['conditions.temperatureC'] },
+  results: { schema: resultSchema, paths: ['context.temperatureC'] },
+  diary: { schema: diaryEntrySchema, paths: ['weightKg', 'sleepHours', 'steps', 'sessions.*.carbsG', 'sessions.*.fluidMl', 'sessions.*.massBeforeKg', 'sessions.*.massAfterKg'] },
+  peakWeeks: { schema: peakWeekSchema, paths: ['days.*.weightKg', 'days.*.posingMin'] },
+  'health.labs': { schema: labEntrySchema, paths: ['refLow', 'refHigh'] },
+  activities: { schema: activitySchema, paths: ['elevM', 'calories', 'cadence'] },
+}
+
+export const isSideValue = (kind: string, path: string): boolean => SIDE_VALUES[kind]?.paths.includes(path.replace(/\.\d+\./g, '.*.')) ?? false
+
+/** Kopie mit `null` an der Stelle `path`. */
+function cleared(value: unknown, path: readonly PropertyKey[]): unknown {
+  if (path.length === 0) return null
+  const [key, ...rest] = path
+  if (Array.isArray(value)) return value.map((v, i) => (i === key ? cleared(v, rest) : v))
+  return isPlainObject(value) ? { ...value, [key]: cleared(value[String(key)], rest) } : value
+}
+
+/**
+ * Ein unmöglicher Nebenwert kostet nicht mehr den ganzen Eintrag.
+ *
+ * Das frühere Zahlenfeld las «21.5» je nach Browser als 215. Mit 215 °C fielen
+ * beim nächsten Laden der Testtag weg und jedes Ergebnis, das seine Bedingungen
+ * übernommen hatte, samt Messwert; mit zwei Millionen Schritten der ganze
+ * Tagebuchtag. Die Angabe wird hier leer, der Rohwert steht im Bericht. Nur,
+ * wenn der Eintrag sonst gültig ist.
+ */
+function repairSideValues(working: any, report: LoadReport): any {
+  if (!isPlainObject(working)) return working
+  const repair = (list: unknown, kind: string, owner: string): unknown => {
+    if (!Array.isArray(list)) return list
+    const { schema } = SIDE_VALUES[kind]
+    let hit = false
+    const next = list.map((entry: unknown, index) => {
+      const parsed = schema.safeParse(entry)
+      if (parsed.success) return entry
+      const paths = parsed.error.issues.map((issue) => issue.path)
+      if (!paths.every((path) => isSideValue(kind, path.join('.')))) return entry
+      const fixed = paths.reduce((e: unknown, path) => cleared(e, path), entry)
+      if (!schema.safeParse(fixed).success) return entry
+      hit = true
+      report.repaired.push({ kind, id: `${owner}/${entryId(entry, index)}`, reason: REPAIRED, raw: entry, removed: paths.map((path) => path.join('.')) })
+      return fixed
+    })
+    return hit ? next : list
+  }
+  const testDays = repair(working.testDays, 'testDays', '-')
+  let touched = testDays !== working.testDays
+  const athletes = !Array.isArray(working.athletes)
+    ? working.athletes
+    : working.athletes.map((athlete: unknown, index) => {
+        if (!isPlainObject(athlete)) return athlete
+        const owner = typeof athlete.id === 'string' && athlete.id ? athlete.id : `athlete-${index + 1}`
+        let next = athlete
+        for (const kind of ['results', 'diary', 'peakWeeks', 'activities']) {
+          const list = repair(athlete[kind], kind, owner)
+          if (list !== athlete[kind]) next = { ...next, [kind]: list }
+        }
+        if (isPlainObject(athlete.health)) {
+          const labs = repair(athlete.health.labs, 'health.labs', owner)
+          if (labs !== athlete.health.labs) next = { ...next, health: { ...athlete.health, labs } }
+        }
+        if (next !== athlete) touched = true
+        return next
+      })
+  return touched ? { ...working, testDays, athletes } : working
 }
 
 /**

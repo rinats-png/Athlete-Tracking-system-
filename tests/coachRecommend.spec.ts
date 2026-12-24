@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { openDemo } from './helpers'
+import { openDemo, ADVICE_ON, ADVICE_OFF_REASON } from './helpers'
 import { coachRecommendation, largestGap, maxAgeFor, requiredTests, type CoachInput } from '../src/domain/coachRecommend'
 import { DEFAULT_TEST_MAX_AGE_DAYS, MAX_REQUIRED_TESTS } from '../src/data/coachSettings'
 import { GATE_MAX_AGE_DAYS, type GateResult } from '../src/domain/planGate'
@@ -16,8 +16,8 @@ const index = JSON.parse(readFileSync(new URL('../src/data/library/programIndex.
 const ASOF = new Date('2026-10-27T00:00:00Z')
 const daysAgo = (n: number) => new Date(ASOF.getTime() - n * 86_400_000).toISOString()
 const result = (slug: string, age: number): StoredResult => ({ id: `${slug}-${age}`, testSlug: slug, performedAt: daysAgo(age), score: 10, values: {}, metrics: {} }) as unknown as StoredResult
-const gate = (open: boolean): GateResult => ({ rows: [], requiredTotal: 2, requiredOk: open ? 2 : 1, missing: [], overall: 'MODERATE', level: open ? 'PRESCRIBE' : 'ANALYZE', open })
-const row = (dimension: RequirementRow['dimension'], leverage: number, open = true, measurements = 2): RequirementRow => ({ axisId: String(dimension), dimension, requirement: 0.9, score: 40, leverage, open, measurements, evidence: 'weak' })
+const gate = (open: boolean): GateResult => ({ rows: [], requiredTotal: 2, requiredOk: open ? 2 : 1, missing: [], level: open ? 'PRESCRIBE' : 'ANALYZE', open })
+const row = (dimension: RequirementRow['dimension'], leverage: number, open = true, measurements = 2): RequirementRow => ({ axisId: String(dimension), dimension, requirement: 0.9, score: 40, leverage, open, measurements, measured: true, evidence: 'weak' })
 const gap = (rows: RequirementRow[]): RequirementGap => ({ disciplineId: 'hyrox', ranked: rows, unmeasured: [], unweighted: [], openCount: rows.length })
 
 const hyrox = disciplineById('hyrox')!
@@ -87,6 +87,9 @@ test.describe('KYDON-Coach: Fachlogik', () => {
     expect(coachRecommendation(base({ results: [...fresh.slice(1), result(coreSlugs(hyrox)[0], 200)] })).status).toBe('tests_missing')
   })
 
+  // Der echte Plan ist zurückgehalten; die Auswahlregel prüft eine Kopie unter anderer Kennung.
+  const withSpecific = index.plans.map((p) => (p.plan_id === 'PLN_HYROX_PERF_12W' ? { ...p, plan_id: 'ZZ_HYROX_PERF' } : p))
+
   test('HYROX ohne Wettkampf: Grundlagenplan der Sportart, mit Begründung und Prüfstatus', () => {
     const r = coachRecommendation(base())
     expect(r.status).toBe('ready')
@@ -101,15 +104,15 @@ test.describe('KYDON-Coach: Fachlogik', () => {
 
   test('Wettkampf in 10 Wochen: Plan der spezifischen Phase; zu lange Pläne werden zurückgestellt', () => {
     const comp = new Date(ASOF.getTime() + 70 * 86_400_000).toISOString().slice(0, 10)
-    const r = coachRecommendation(base({ competitionDay: comp }))
-    expect(r.best!.plan.plan_id).toBe('PLN_HYROX_PERF_12W')
+    const r = coachRecommendation(base({ competitionDay: comp, plans: withSpecific }))
+    expect(r.best!.plan.plan_id).toBe('ZZ_HYROX_PERF')
     expect(r.best!.warnings.map((w) => w.code)).toContain('too_long')
     expect(r.best!.reasons.map((w) => w.code)).toContain('phase_event')
   })
 
   test('Zeit und Trainingsalter: weniger Einheiten und Einsteiger zählen; was nicht passt, steht als Hinweis', () => {
-    const r = coachRecommendation(base({ sessionsPerWeek: 3, trainingAgeYears: 0.5 }))
-    const perf = [r.best!, ...r.alternatives].find((x) => x.plan.plan_id === 'PLN_HYROX_PERF_12W')
+    const r = coachRecommendation(base({ sessionsPerWeek: 3, trainingAgeYears: 0.5, plans: withSpecific }))
+    const perf = [r.best!, ...r.alternatives].find((x) => x.plan.plan_id === 'ZZ_HYROX_PERF')
     if (perf) expect(perf.warnings.map((w) => w.code)).toEqual(expect.arrayContaining(['time_over', 'level_high']))
     expect(r.best!.warnings.map((w) => w.code)).not.toContain('level_high')
   })
@@ -117,7 +120,7 @@ test.describe('KYDON-Coach: Fachlogik', () => {
   test('Regel 11: ohne Vorschauschalter keine ungeprüften Pläne', () => {
     expect(coachRecommendation(base({ mode: 'live' })).status).toBe('unreviewed_hidden')
     expect(coachRecommendation(base({ mode: 'off' })).status).toBe('unreviewed_hidden')
-    // Geprüft heisst seit R11.4: Prüfstatus UND Quelle (`planReviewed`).
+    // Geprüft heisst seit R11.4: Prüfstatus UND Quelle (`ruleReviewed`), dazu Rolle und Tag.
     // Ohne Quelle bleibt ein Plan auch mit REVIEWED verborgen.
     const reviewedNoSource: MethodRule[] = index.methodRules.map((m) => ({ ...m, review_status: 'REVIEWED', evidence_refs: [] }))
     expect(coachRecommendation(base({ mode: 'live', rules: reviewedNoSource })).status).toBe('unreviewed_hidden')
@@ -125,6 +128,8 @@ test.describe('KYDON-Coach: Fachlogik', () => {
       ...m,
       review_status: 'REVIEWED',
       evidence_refs: m.evidence_refs?.length ? m.evidence_refs : [{ doi: '10.0000/prueffall', cite: 'Prüffall', fulltext_checked: false }],
+      reviewed_role: 'Sportwissenschaft',
+      reviewed_on: '2026-12-01',
     }))
     const r = coachRecommendation(base({ mode: 'live', rules: reviewed }))
     expect(r.status).toBe('ready')
@@ -151,6 +156,7 @@ test.describe('KYDON-Coach: Fachlogik', () => {
 
 test.describe('KYDON-Coach: Bildschirm', () => {
   test('nach dem Tor: Pflichttests mit Höchstalter, Begründung, Prüfstatus und Weg zum Plan ohne Übernahme', async ({ page }) => {
+    test.skip(!ADVICE_ON, ADVICE_OFF_REASON)
     await openDemo(page)
     const blocksBefore = await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -180,6 +186,7 @@ test.describe('KYDON-Coach: Bildschirm', () => {
   })
 
   test('Höchstalter einstellen: Standard für alle Tests, je Test überschreiben, zurücksetzen; im Bestand je Athlet', async ({ page }) => {
+    test.skip(!ADVICE_ON, ADVICE_OFF_REASON)
     await openDemo(page)
     await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -239,6 +246,7 @@ test.describe('KYDON-Coach: Bildschirm', () => {
   })
 
   test('mit offenem Tor und frischen Pflichttests: Empfehlung erscheint, Übernehmen erst auf der Planseite', async ({ page }) => {
+    test.skip(!ADVICE_ON, ADVICE_OFF_REASON)
     await openDemo(page)
     await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)

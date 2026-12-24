@@ -7,12 +7,15 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { getTest } from '@/data/testCatalog'
 import { gapKey } from '@/domain/meaning'
 import { assessPerformance, type ComparisonKey, type ComparisonOption, type PerformanceAssessment } from '@/domain/performanceAssessment'
+import { incomparableReason } from '@/domain/protocolMatch'
+import { uncountedBefore } from '@/domain/uncounted'
 import { BenchmarkRow } from '@/features/shared/BenchmarkRow'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { useLocale } from '@/features/shared/useLocale'
 import { pick } from '@/i18n/pick'
 import { formatDate } from '@/lib/format'
+import { heldText } from '@/features/shared/situationText'
 import { formatChange, formatDifference, formatLimit, formatResultValue } from '@/lib/resultView'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -27,7 +30,7 @@ const TONE = { better: 'text-good', worse: 'text-critical', within_noise: 'text-
  * wohin die Reihe zeigt und wo der Wert gegenüber anderen steht — vier
  * getrennte Aussagen.
  */
-export function DevelopmentBlock({ results, result, chart = true, className }: { results: StoredResult[]; result: StoredResult; /** Kurve ab der dritten Messung; aus, wo schon eine steht. */ chart?: boolean; className?: string }) {
+export function DevelopmentBlock({ results, result, chart = true, hideReference = false, stateShown = false, className }: { results: StoredResult[]; result: StoredResult; /** Kurve ab der dritten Messung; aus, wo schon eine steht. */ chart?: boolean; /** Ohne jede Vergleichsgruppe steht der Grund schon daneben. */ hideReference?: boolean; /** Der Hinweis auf den Referenzstand steht schon daneben. */ stateShown?: boolean; className?: string }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data, coachMaxAge } = useAppData()
@@ -35,10 +38,22 @@ export function DevelopmentBlock({ results, result, chart = true, className }: {
   const [picked, setPicked] = useState<ComparisonKey | null>(null)
   if (result.score == null) return null
 
+  const notComparable = incomparableReason(result)
+  if (notComparable) {
+    return (
+      <section className={className} data-testid="development" data-stage="none" aria-label={t('development.title')}>
+        <h3 className="label-tag">{t('development.title')}</h3>
+        <p className="mt-2 text-[13px] leading-relaxed" data-testid="development-not-comparable">{t(notComparable)}</p>
+      </section>
+    )
+  }
+
+  const uncounted = uncountedBefore(results, result)
+  const otherShown = a.otherProtocol - uncounted.ranked
   const slug = result.testSlug
   const test = getTest(slug)
   const offered = a.comparisons.filter((c) => c.available)
-  const missing = a.comparisons.filter((c) => !c.available)
+  const missing = a.comparisons.filter((c) => !c.available && !(hideReference && c.reason === 'no_reference'))
   const main = a.reliable.comparedTo
   const selected = offered.find((c) => c.key === picked) ?? offered.find((c) => c.key === main) ?? offered[0] ?? null
   const dated = (value: number, at: string) => `${formatDifference(slug, value, locale, { near: value, signed: false })} · ${formatDate(at, locale)}`
@@ -48,22 +63,25 @@ export function DevelopmentBlock({ results, result, chart = true, className }: {
       <h3 className="label-tag">{t('development.title')}</h3>
       <p className="mt-0.5 text-[12px] text-ink-muted" data-testid="development-count">
         {t('development.count', { count: a.count })}
-        {a.otherProtocol > 0 && ` ${t('development.otherProtocol', { count: a.otherProtocol })}`}
+        {otherShown > 0 && ` ${t('development.otherProtocol', { count: otherShown })}`}
+        {uncounted.total > 0 && ` ${t('development.uncounted', { count: uncounted.total })}`}
       </p>
 
       {a.stage === 'first' && (
         <div className="mt-2 space-y-1.5 text-[13px] leading-relaxed">
           <p data-testid="development-baseline">{t('development.first', { value: formatResultValue(result, locale), date: formatDate(result.performedAt, locale) })}</p>
-          <p className="text-ink-secondary" data-testid="development-retest">
-            {data.profile.reminderIntervalDays[slug] == null
-              ? t('development.retest')
-              : t('development.retestOwn', { days: data.profile.reminderIntervalDays[slug] })}{' '}
-            <Link to={`/verlauf/erinnerungen?test=${slug}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">
-              {t('result.planRetest')}
-            </Link>
-          </p>
         </div>
       )}
+
+      {/* Wann wieder messen gehört zu jeder Messung, nicht nur zur ersten. */}
+      <p className="mt-2 text-[13px] leading-relaxed text-ink-secondary" data-testid="development-retest">
+        {data.profile.reminderIntervalDays[slug] == null
+          ? t('development.retest')
+          : t('development.retestOwn', { days: data.profile.reminderIntervalDays[slug] })}{' '}
+        <Link to={`/verlauf/erinnerungen?test=${slug}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">
+          {t('result.planRetest')}
+        </Link>
+      </p>
 
       {offered.length > 1 && (
         <div className="mt-3">
@@ -80,7 +98,7 @@ export function DevelopmentBlock({ results, result, chart = true, className }: {
 
       {selected && (
         <div className="mt-3" aria-live="polite" data-testid="development-comparison" data-key={selected.key} data-verdict={selected.verdict ?? 'none'}>
-          {selected.personal ? <OwnComparison a={a} option={selected} result={result} /> : <OtherComparison option={selected} />}
+          {selected.personal ? <OwnComparison a={a} option={selected} result={result} /> : <OtherComparison option={selected} rated={stateShown ? null : { result, context: ratingContextOf(data.profile) }} />}
         </div>
       )}
 
@@ -116,12 +134,19 @@ export function DevelopmentBlock({ results, result, chart = true, className }: {
             locale={locale}
             label={t('development.chart', { test: pick(test.name, locale) })}
             height={170}
-            showFit={a.stage === 'established'}
+            line={a.stage === 'established' ? a.trend.line : null}
           />
         </div>
       )}
 
       <Notes a={a} slug={slug} />
+
+      {a.tendency && (
+        <details className="mt-2 text-[12px] text-ink-secondary" data-testid="development-detection">
+          <summary className="flex min-h-11 cursor-pointer items-center">{t('development.detection.title')}</summary>
+          <p className="pb-1 leading-relaxed">{t('development.detection.body')}</p>
+        </details>
+      )}
 
       {missing.length > 0 && (
         <details className="mt-2 text-[12px] text-ink-secondary" data-testid="development-missing">
@@ -186,6 +211,13 @@ function OwnComparison({ a, option, result }: { a: PerformanceAssessment; option
                 : t('development.limit.own', { limit, count: a.count - 1 })}
             {(verdict === 'better' || verdict === 'worse') && ` ${t('development.noCause')}`}
           </p>
+          {a.confirmation && key === a.reliable.comparedTo && (
+            <p className="mt-1 text-[13px] leading-relaxed text-ink" data-testid="development-confirmation" data-state={a.confirmation}>
+              {t(`development.confirmation.${a.confirmation}`)}
+              {/* Nur wo unten eine Richtung steht. */}
+              {a.confirmation === 'not_confirmed' && a.tendency && a.best && ` ${t('development.confirmation.seeDirection')}`}
+            </p>
+          )}
           {literature && (
             <p className="mt-1 text-[12px] leading-relaxed text-ink-muted" data-testid="development-literature">
               {t(`development.literature.${literature.id}`)}{' '}
@@ -195,7 +227,13 @@ function OwnComparison({ a, option, result }: { a: PerformanceAssessment; option
               . {t('development.literature.caution')}
             </p>
           )}
-          {verdict === 'within_noise' && (
+          {a.held && (
+            <p className="mt-1 text-[13px] leading-relaxed text-ink" data-testid="development-held">
+              {heldText(slug, a.held, t, locale)}
+            </p>
+          )}
+          {/* «Eine Zahl, die morgen anders aussieht» stimmt nicht, wenn die Veränderung anhält. */}
+          {verdict === 'within_noise' && !a.held && (
             <p className="mt-1 text-[12px] leading-relaxed text-ink-muted" data-testid="noise-advantage">
               {t('change.noiseAdvantage')}
             </p>
@@ -215,12 +253,12 @@ function OwnComparison({ a, option, result }: { a: PerformanceAssessment; option
 }
 
 /** Vergleich mit anderen: sagt, wo der Wert steht — nichts über die eigene Entwicklung. */
-function OtherComparison({ option }: { option: ComparisonOption }) {
+function OtherComparison({ option, rated }: { option: ComparisonOption; rated: Parameters<typeof BenchmarkRow>[0]['rated'] }) {
   const { t } = useTranslation()
   return (
     <>
       <ul className="-mx-4">
-        <BenchmarkRow comparison={option.reference!} />
+        <BenchmarkRow comparison={option.reference!} rated={rated} />
       </ul>
       <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">{t('development.otherNote')}</p>
     </>
@@ -235,6 +273,9 @@ function Notes({ a, slug }: { a: PerformanceAssessment; slug: string }) {
   const label = { surface: 'context.surface', equipment: 'context.equipment', timeOfDay: 'context.timeOfDay', trainingStatus: 'context.trainingStatus', temperatureC: 'context.temperature' } as const
   const notes = [
     (a.stage === 'second' || a.stage === 'early') && { id: 'few', text: t('development.few', { count: a.count }) },
+    // «Hält an» steht oben beim Urteil und sagt dasselbe mit Datum.
+    a.previousConfirmation != null && !(a.held && a.previousConfirmation === 'confirmed') && { id: 'confirmation', text: [t(`development.previousConfirmation.${a.previousConfirmation}`), a.previousConfirmation === 'not_confirmed' && a.tendency && a.best && t('development.confirmation.seeDirection')].filter(Boolean).join(' ') },
+    a.deviceMissing && { id: 'device', text: t('development.deviceMissing') },
     a.longGapDays != null && { id: 'gap', text: t('development.longGap', { days: a.longGapDays }) },
     a.conditions.length > 0 && {
       id: 'conditions',

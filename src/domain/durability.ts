@@ -1,6 +1,6 @@
-import { localDay } from '@/domain/diary'
+import { resultDay } from '@/domain/diary'
 import { assessQuality } from '@/domain/dataQuality'
-import { comparableResults, judgeDifference, ownScatter } from '@/domain/change'
+import { comparableResults, judgeDifference, ownScatter, underSameConditions } from '@/domain/change'
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 import type { InsightRule, RuleHit } from '@/domain/insightEngine'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -109,7 +109,7 @@ const stepPp = (fresh: number, fatigued: number, freshStep = 1, fatiguedStep = 1
 
 function point(r: StoredResult, fresh: number | null, fatigued: number | null, unit: string, source: DurabilitySource, freshStep = 1, fatiguedStep = 1): DurabilityPoint | null {
   if (fresh == null || fatigued == null || fresh <= 0 || fatigued < 0) return null
-  return { source, resultId: r.id, day: localDay(new Date(r.performedAt)), retentionPct: round1((fatigued / fresh) * 100), fresh, fatigued, unit, stepPp: stepPp(fresh, fatigued, freshStep, fatiguedStep) }
+  return { source, resultId: r.id, day: resultDay(r.performedAt), retentionPct: round1((fatigued / fresh) * 100), fresh, fatigued, unit, stepPp: stepPp(fresh, fatigued, freshStep, fatiguedStep) }
 }
 
 /** Frische 5-km-Pace in s/km aus einem Ergebnis. */
@@ -120,12 +120,27 @@ function freshPace(r: StoredResult): number | null {
   return d == null ? null : d / 5
 }
 
+/**
+ * Vergleichbare HYROX-Simulationen für Läufe und Stationen. Ob die Wechselzeiten
+ * erfasst sind, trennt nur die Gesamtzeit, nicht die einzelnen Abschnitte.
+ */
+export function comparableSims(results: StoredResult[]): StoredResult[] {
+  const byId = new Map(results.map((r) => [r.id, r]))
+  return comparableResults(
+    results.map((r) => (r.testSlug === 'hyrox_simulation' ? { ...r, values: { ...r.values, roxzoneSeconds: 0 } } : r)),
+    'hyrox_simulation',
+  ).map((r) => byId.get(r.id)!)
+}
+
 /** Ein Punkt je gültigem Ergebnis der sechs Quellen, älteste zuerst. */
 export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
   // Ein Satz mit niedriger Anstrengung (RPE) ist kein Erhalt unter Ermüdung.
   const sound = results.filter((r) => assessQuality(r).status !== 'questionable')
-  // Je Quelle nur, was unter den Vorgaben der jüngsten Messung entstand.
-  const valid = DURABILITY_SOURCES.flatMap((slug) => comparableResults(sound, slug)).sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+  // Je Quelle nur, was unter den Vorgaben und auf dem Gerät der jüngsten Messung entstand.
+  const valid = DURABILITY_SOURCES.flatMap((slug) => {
+    const series = slug === 'hyrox_simulation' ? comparableSims(sound) : comparableResults(sound, slug)
+    return underSameConditions(series, series.at(-1))
+  }).sort((a, b) => a.performedAt.localeCompare(b.performedAt))
   // Die frische Pace nicht nach Vorgaben filtern: eine Notiz am jüngsten Lauf nähme sonst alle früheren mit.
   const fives = sound.filter((r) => r.testSlug === 'run_5k' && !r.protocol?.abortReason).sort((a, b) => a.performedAt.localeCompare(b.performedAt))
   const out: DurabilityPoint[] = []
@@ -152,7 +167,7 @@ export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
           const e = (early[0]! + early[1]!) / 2
           const l = (late[0]! + late[1]!) / 2
           // Zeit: kleiner ist schneller — Erhalt ist frisch / ermüdet.
-          if (e > 0 && l > 0) p = { source: r.testSlug, resultId: r.id, day: localDay(new Date(r.performedAt)), retentionPct: round1((e / l) * 100), fresh: e, fatigued: l, unit: 's_per_run', stepPp: stepPp(l, e) }
+          if (e > 0 && l > 0) p = { source: r.testSlug, resultId: r.id, day: resultDay(r.performedAt), retentionPct: round1((e / l) * 100), fresh: e, fatigued: l, unit: 's_per_run', stepPp: stepPp(l, e) }
         }
         break
       }
@@ -172,7 +187,7 @@ export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
         const fp = fresh && v.runDistanceM === 5000 ? freshPace(fresh) : null
         // Pace: kleiner ist schneller — Erhalt ist frisch / ermüdet.
         if (fp != null && brickPace != null && brickPace > 0) {
-          p = { source: r.testSlug, resultId: r.id, day: localDay(new Date(r.performedAt)), retentionPct: round1((fp / brickPace) * 100), fresh: fp, fatigued: brickPace, unit: 's_per_km', freshResultId: fresh!.id, stepPp: stepPp(brickPace, fp) }
+          p = { source: r.testSlug, resultId: r.id, day: resultDay(r.performedAt), retentionPct: round1((fp / brickPace) * 100), fresh: fp, fatigued: brickPace, unit: 's_per_km', freshResultId: fresh!.id, stepPp: stepPp(brickPace, fp) }
         }
         break
       }

@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { TEST_CATALOG, getTest, type TestDefinition } from '../src/data/testCatalog'
 import { procedureFor } from '../src/data/testProcedure'
+import { suitabilityOf, timeNeeded } from '../src/domain/testPreparation'
 import { openGuest, readDict } from './helpers'
 import { netz } from './ohneNetz'
 
@@ -21,6 +22,12 @@ const SAMPLE = [
   'beep_test_20m', 'ftp_20min', 'hyrox_simulation', 'strength_5rm', 'swim_css_test', 'yo_yo_ir1',
   'taaa_test', 'reaction_simple_tap', 'cindy_20min_amrap',
 ]
+
+/** Hat eine Variante einen eigenen Ablauf, steht der Hinweis dazu offen vor der Kurzanleitung. */
+function variantRule(slug: string, lang: string): string {
+  const dict = readDict(lang)
+  return getTest(slug)!.fields.some((f) => f.choices?.some((c) => dict.variantSteps?.[f.key]?.[c])) ? dict.procedure.variantFirst : ''
+}
 
 type Pair = { de: string; en: string }
 
@@ -62,8 +69,8 @@ function numbers(text: string, lang: string): string {
 
 /* ---------------- Daten über alle Tests ---------------- */
 
-test('alle 161 Tests: Zweck, Material, Anleitung und Abbruchhinweise sind gefüllt', () => {
-  expect(TEST_CATALOG.length).toBe(161)
+test('alle 162 Tests: Zweck, Material, Anleitung und Abbruchhinweise sind gefüllt', () => {
+  expect(TEST_CATALOG.length).toBe(162)
   const missing: string[] = []
   for (const t of TEST_CATALOG) {
     const p = procedureFor(t).procedure
@@ -75,12 +82,22 @@ test('alle 161 Tests: Zweck, Material, Anleitung und Abbruchhinweise sind gefül
   expect(missing).toEqual([])
 })
 
-test('Mangel A08-4: jeder Test nennt vor dem Start eine Dauer', () => {
-  test.fail(true, 'Mangel A08-4: bei 108 von 160 Tests steht unter «Dauer» «nicht hinterlegt»')
-  const without = TEST_CATALOG.filter(
-    (t) => t.protocol.durationSeconds == null && !procedureFor(t).procedure.timeSpec?.de,
-  ).map((t) => t.slug)
-  expect(without).toEqual([])
+/** Alle deutschen Texte der Anleitung eines Tests, so wie die Person sie liest. */
+const anleitung = (t: TestDefinition, dazu: unknown[] = []) => JSON.stringify([...dazu, procedureFor(t).procedure, t.instructions, t.protocol], (k, v) => (['en', 'fr', 'es', 'nl', 'da', 'sv', 'nb'].includes(k) ? undefined : v))
+// Auch ausgeschrieben: «zehn Minuten locker», «nach einer Minute».
+const ZEIT = /(\d\s?(s|sek|min|h)\b)|((\d|ein|einer|zwei|drei|vier|fünf|zehn|fünfzehn|zwanzig|dreissig)\s?(Sekunden?|Minuten?|Stunden?)\b)/i
+
+test('A08-4: Wo die Anleitung eine Zeit nennt, steht vor dem Start eine Dauer', () => {
+  // Regel seit dem 23. Dezember: Dauer nur aus dem eigenen Protokoll, sonst keine Zeile. Geprüft an der
+  // Anleitung selbst, nicht an der Liste, aus der die Angabe gebaut ist.
+  const ohne = TEST_CATALOG.filter((t) => !timeNeeded(t.slug) && !procedureFor(t).procedure.timeSpec?.de)
+  expect(ohne.length).toBeGreaterThan(0)
+  expect(ohne.filter((t) => ZEIT.test(anleitung(t))).map((t) => t.slug).sort()).toEqual([
+    'modified_push_up_test', // «in 40 Sekunden oder ohne Zeitgrenze»: keine bestimmte Dauer
+    'peak_punch_force', // nur die Pause zwischen den Schlägen
+  ])
+  // Umgekehrt: Steht nirgends eine Zeit, auch nicht im Namen, darf keine Minutenzahl dastehen.
+  expect(TEST_CATALOG.filter((t) => timeNeeded(t.slug)?.total && !ZEIT.test(anleitung(t, [t.name, t.summary]))).map((t) => t.slug)).toEqual([])
 })
 
 test('Uhr: jede Zeit, mit der die Uhr läuft, steht auch im Text; Phasen ergeben die Gesamtzeit', () => {
@@ -216,25 +233,35 @@ test('Detail- und Durchführungsseite: sieben Angaben bei 18 Tests verschiedener
       await open(page, path)
       for (const field of FIELDS) {
         const value = page.getByTestId('preparation').locator(`[data-field="${field}"] dd`)
+        // Gibt die Anleitung keine Zeit her, fehlt die Zeile (Auftrag vom 23. Dezember).
+        if (field === 'duration' && !timeNeeded(slug) && !procedureFor(getTest(slug)!).procedure.timeSpec) {
+          await expect(value, path).toHaveCount(0)
+          continue
+        }
+        if (field === 'suitability' && !suitabilityOf(getTest(slug)!)) {
+          await expect(value, path).toHaveCount(0)
+          continue
+        }
         await expect(value, `${path} ${field}`).toBeVisible()
         expect((await value.innerText()).trim().length, `${path} ${field}`).toBeGreaterThan(2)
       }
       await expect(page.getByTestId('preparation').locator('[data-field="instructions"] dd'), path)
-        .toHaveText(getTest(slug)!.instructions.de)
+        .toHaveText(variantRule(slug, 'de') + getTest(slug)!.instructions.de)
     }
   }
 })
 
-test('Eignung: sie steht bei mindestens einem der 18 Tests da', async ({ page }) => {
-  test.fail(true, 'Mangel A08-12: «Eignung» ist bei jedem Test fest «nicht hinterlegt»')
+test('A08-12: Eignung steht da, wo die Beschreibung sie hergibt, sonst keine leere Zeile', async ({ page }) => {
   test.setTimeout(120_000)
   await start(page)
-  const texts: string[] = []
-  for (const slug of SAMPLE.slice(0, 6)) {
+  for (const slug of ['special_judo_fitness_test', 'wingate_30s', 'strength_3rm', 'vt1_talk_test']) {
     await open(page, `/tests/${slug}/details`)
-    texts.push(await page.getByTestId('preparation').locator('[data-field="suitability"] dd').innerText())
+    const value = page.getByTestId('preparation').locator('[data-field="suitability"] dd')
+    await expect(value, slug).toBeVisible()
+    await expect(value, slug).not.toContainText('nicht hinterlegt')
   }
-  expect(texts.filter((t) => !t.startsWith('nicht hinterlegt')).length).toBeGreaterThan(0)
+  await open(page, '/tests/cooper_12min/details')
+  await expect(page.getByTestId('preparation').locator('[data-field="suitability"]')).toHaveCount(0)
 })
 
 test('Maximaltest: Uhr erst nach Bestätigung; vorhandenes Ergebnis mit Datum und Methode erfassbar', async ({ page }) => {
@@ -284,7 +311,7 @@ for (const lang of ALL) {
       const expected = lang === 'de' ? getTest(slug)!.instructions.de
         : lang === 'en' ? getTest(slug)!.instructions.en
         : content(lang)[getTest(slug)!.instructions.en]
-      await expect(page.getByTestId('preparation').locator('[data-field="instructions"] dd')).toHaveText(expected)
+      await expect(page.getByTestId('preparation').locator('[data-field="instructions"] dd')).toHaveText(variantRule(slug, lang) + expected)
       const text = await page.locator('main').innerText()
       expect(text, slug).not.toMatch(/\b(prep|procedure|testInfo)\.[a-zA-Z]+/)
       if (lang !== 'de')

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openGuest, PLAN_ON, PLAN_OFF_REASON } from './helpers'
+import { openGuest, PLAN_ON, PLAN_OFF_REASON, querBlickDannHochkant } from './helpers'
 
 /**
  * Methoden, die als vorhanden zählen (docs/training/METHODENSTAND.md): ein
@@ -43,6 +43,8 @@ test('Nr. 23 Tabata: durchgeführt und im Tagebuch', async ({ page }) => {
   await page.goto('/plan/uhr')
   await page.getByTestId('clock-preset-tabata').click()
   await page.getByTestId('clock-start').click()
+  await expect(page.getByTestId('clock-run')).toBeVisible()
+  await querBlickDannHochkant(page, ['clock-pause'])
   await page.getByTestId('clock-pause').click()
   await page.getByTestId('clock-finish').click()
   await page.getByTestId('finish-rounds').fill('8')

@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { applyAdjustment, INTENT_STEPS, reviewFeedback, canRevert, revertLast, SESSION_PART, type IntentPct } from '@/domain/adaptation'
+import { applyAdjustment, INTENT_STEPS, reviewFeedback, shownReview, canRevert, revertLast, SESSION_PART, type IntentPct } from '@/domain/adaptation'
 import { cleanBounds, ownPositions, proposeOwnAdjustment, type OwnBounds, type OwnField } from '@/domain/ownAdaptation'
 import { TRAINING_RULES } from '@/data/trainingRules'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -9,7 +10,12 @@ import { newId, type StoredTrainingBlock } from '@/lib/store/localStore'
 import { blockText, sessionName } from '@/features/plan/planText'
 import { PainUnknownNote, painKnownHere } from '@/features/plan/PainUnknownNote'
 import { cn } from '@/lib/utils'
-import { localDay } from '@/domain/diary'
+import { localDay, resultDay } from '@/domain/diary'
+import { isMinor } from '@/domain/minor'
+import { adviceMode } from '@/lib/adviceMode'
+import { useLockBlocks } from '@/features/plan/useLockBlocks'
+
+const finiteOrNull = (v: number | undefined) => (v != null && Number.isFinite(v) ? v : null)
 
 /**
  * «Training anpassen» für eigene und berechnete Pläne (Bereich 9): dieselbe
@@ -19,16 +25,19 @@ import { localDay } from '@/domain/diary'
  */
 export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
   const { t } = useTranslation()
-  const { trainingBlocks, saveTrainingBlock, saveOwnBounds } = useAppData()
+  const { data, trainingBlocks, saveTrainingBlock, saveOwnBounds } = useAppData()
+  // Für die Sperren: samt noch nicht gespeicherter Beschwerden.
+  const lockBlocks = useLockBlocks()
   const today = localDay()
-  const review = useMemo(() => reviewFeedback(block, today, painKnownHere(), trainingBlocks), [block, today, trainingBlocks])
+  // Ausserhalb der Vorschau weder Steigerungs- noch Entlastungsvorschlag; der eigene Wunsch bleibt.
+  const review = useMemo(() => shownReview(reviewFeedback(lockBlocks.find((b) => b.id === block.id) ?? block, today, painKnownHere(), lockBlocks, isMinor(data.profile.birthDate, today)), adviceMode()), [block, today, trainingBlocks, lockBlocks, data.profile.birthDate])
   // Eigene Grenzen liegen ab Schema 48 am Block (`ownBounds`). Hier lokal
   // gehalten, damit eine halb eingetippte Spanne nicht verschwindet; gespeichert
   // wird bereinigt (`cleanBounds` in `saveOwnBounds`).
   const [bounds, setBounds] = useState<OwnBounds>(() => cleanBounds(block.ownBounds ?? {}))
   const [pct, setPct] = useState<IntentPct | null>(null)
   const [source, setSource] = useState<'feedback' | 'manual'>('manual')
-  const proposal = useMemo(() => (pct != null ? proposeOwnAdjustment(block, pct, { today, bounds, rules: TRAINING_RULES, blocks: trainingBlocks }) : null), [pct, block, today, bounds, trainingBlocks])
+  const proposal = useMemo(() => (pct != null ? proposeOwnAdjustment(block, pct, { today, bounds, rules: TRAINING_RULES, blocks: lockBlocks }) : null), [pct, block, today, bounds, lockBlocks])
   const positions = useMemo(() => ownPositions(block, today), [block, today])
 
   const label = (sessionId: string, part: number) => {
@@ -37,10 +46,10 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
     const p = part === SESSION_PART ? null : s.blocks[part]
     return `${sessionName(s, t)}${p ? ` · ${p.type === 'exercise' ? p.name : blockText(p, t)}` : ''}`
   }
-  const setBound = (key: string, field: OwnField, i: 0 | 1, raw: string) => {
+  const setBound = (key: string, field: OwnField, i: 0 | 1, value: number | null) => {
     const next: OwnBounds = { ...bounds, [key]: { ...(bounds[key] ?? {}) } }
     const cur = next[key][field] ?? [Number.NaN, Number.NaN]
-    const v = raw === '' ? Number.NaN : Number(raw)
+    const v = value ?? Number.NaN
     const r: [number, number] = i === 0 ? [v, cur[1]] : [cur[0], v]
     if (Number.isNaN(r[0]) && Number.isNaN(r[1])) delete next[key][field]
     else next[key][field] = r
@@ -59,8 +68,8 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
       <div className="space-y-3 px-4 pb-4">
         <p className="rounded-md border border-line bg-surface-sunken px-3 py-2 text-[12px] text-ink-secondary" data-testid="own-adjust-mark">{t('ownAdapt.mark')}</p>
         <PainUnknownNote />
-        <p className="text-[13px] text-ink-secondary" data-testid="own-adjust-review">{t(`adapt.review.${review.reason}`, { n: review.feedbackCount })}</p>
-        {review.suggestedPct != null && (
+        {review && <p className="text-[13px] text-ink-secondary" data-testid="own-adjust-review">{t(`adapt.review.${review.reason}`, { n: review.feedbackCount })}</p>}
+        {review?.suggestedPct != null && (
           <button type="button" onClick={() => { setPct(review.suggestedPct!); setSource('feedback') }} data-testid="own-adjust-suggested" className="min-h-11 rounded-pill border border-accent px-4 text-[13px] text-accent-text">
             {t('adapt.useSuggestion', { pct: review.suggestedPct > 0 ? `+${review.suggestedPct}` : review.suggestedPct })}
           </button>
@@ -89,10 +98,10 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
                     <div key={f.field} className="mt-1 flex flex-wrap items-center gap-2 text-[12px]">
                       <span className="w-28 text-ink-secondary">{t(`adapt.field.${f.field}`)} ({f.value})</span>
                       <label className="flex items-center gap-1">{t('ownAdapt.min')}
-                        <input type="number" inputMode="numeric" min={1} className="min-h-11 w-16 rounded-md border border-line bg-surface px-2 text-[16px]" data-testid={`own-bound-${pos.key}-${f.field}-min`} value={Number.isFinite(bounds[pos.key]?.[f.field]?.[0]) ? String(bounds[pos.key]?.[f.field]?.[0]) : ''} onChange={(e) => setBound(pos.key, f.field, 0, e.target.value)} />
+                        <CheckedNumberInput whole strict min={1} className="min-h-11 w-16 rounded-md border border-line bg-surface px-2 text-[16px]" data-testid={`own-bound-${pos.key}-${f.field}-min`} value={finiteOrNull(bounds[pos.key]?.[f.field]?.[0])} onValue={(v) => setBound(pos.key, f.field, 0, v)} />
                       </label>
                       <label className="flex items-center gap-1">{t('ownAdapt.max')}
-                        <input type="number" inputMode="numeric" min={1} className="min-h-11 w-16 rounded-md border border-line bg-surface px-2 text-[16px]" data-testid={`own-bound-${pos.key}-${f.field}-max`} value={Number.isFinite(bounds[pos.key]?.[f.field]?.[1]) ? String(bounds[pos.key]?.[f.field]?.[1]) : ''} onChange={(e) => setBound(pos.key, f.field, 1, e.target.value)} />
+                        <CheckedNumberInput whole strict min={1} className="min-h-11 w-16 rounded-md border border-line bg-surface px-2 text-[16px]" data-testid={`own-bound-${pos.key}-${f.field}-max`} value={finiteOrNull(bounds[pos.key]?.[f.field]?.[1])} onValue={(v) => setBound(pos.key, f.field, 1, v)} />
                       </label>
                     </div>
                   ))}
@@ -137,7 +146,7 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
             <span className="label-tag">{t('adapt.history')}</span>
             <ul className="mt-1 space-y-1 text-[12px] text-ink-secondary">
               {[...block.adjustments].reverse().slice(0, 5).map((a) => (
-                <li key={a.id}>{t('adapt.historyRow', { from: a.fromVersion, to: a.toVersion, pct: a.intentPct > 0 ? `+${a.intentPct}` : a.intentPct, n: a.changes.length, date: a.at.slice(0, 10) })}</li>
+                <li key={a.id}>{t('adapt.historyRow', { from: a.fromVersion, to: a.toVersion, pct: a.intentPct > 0 ? `+${a.intentPct}` : a.intentPct, n: a.changes.length, date: resultDay(a.at) })}</li>
               ))}
             </ul>
             {canRevert(block) && (

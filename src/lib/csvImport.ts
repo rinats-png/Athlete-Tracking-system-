@@ -1,8 +1,9 @@
 import { stripGuards } from '@/lib/export/csv'
-import { parseVariants } from '@/domain/testVariants'
+import { parseVariants } from '@/domain/testVariantEntry'
 import { resultValueAllowed } from '@/domain/derivedLimits'
-import { isPastDay } from '@/domain/validation'
-import { TEST_CATALOG, getTest } from '@/data/testCatalog'
+import { isPastDay } from '@/domain/inputValidation'
+import { decimalOfCells, readCell } from '@/domain/numberText'
+import { TEST_CATALOG, getTest, hasFormerDefinition, isFormerMeasure, testOf } from '@/data/testCatalog'
 import { MEASUREMENT_METHODS } from '@/data/protocolV1'
 
 /**
@@ -96,22 +97,8 @@ export function parseCsv(text: string): CsvTable | null {
   return { headers, rows, delimiter }
 }
 
-/**
- * Eine Zahl aus einer Tabellenzelle.
- *
- * «12,5» und «12.5» sind beide gültig — deutsche und englische Schreibweise
- * kommen in denselben Exporten vor. Ein Tausenderpunkt in «1.234,5» wird
- * daran erkannt, dass ein Komma folgt.
- */
-export function parseNumber(raw: string): number | null {
-  const text = raw.trim().replace(/\s/g, '')
-  if (text === '') return null
-  const normalised = text.includes(',')
-    ? text.replace(/\./g, '').replace(',', '.')
-    : text
-  const value = Number(normalised)
-  return Number.isFinite(value) ? value : null
-}
+/** Eine Zahl aus einer Tabellenzelle, deutsch oder englisch geschrieben (`domain/numberText.ts`). */
+export { readCell as parseNumber }
 
 /**
  * Ein Datum aus einer Tabellenzelle. Akzeptiert ISO und die im DACH-Raum
@@ -191,6 +178,10 @@ export interface ImportRow {
   note?: string
   /** Nur Langformat: das Messverfahren, wie die Datei es nennt. */
   method?: string
+  /** Nur Langformat: die frühere Kennzahl, wenn die Datei nach ihr erfasst ist (`isFormerMeasure`). */
+  metric?: string
+  /** Nur Langformat: die Kennzahl, wie die Datei sie nennt. */
+  stated?: string
   /** Nur Langformat: die Messvarianten (`measurement_variant`). */
   variants?: Record<string, number>
 }
@@ -201,6 +192,8 @@ export interface CsvPreview {
   skipped: { line: number; reason: 'no_date' | 'no_value' | 'unknown_test' }[]
   /** Lesbare Werte, die das Formular auch nicht annähme: Wert ausserhalb der Grenzen, Tag in der Zukunft. */
   outside: ImportRow[]
+  /** Test mit neu bestimmter Kennzahl, und die Datei sagt nicht, welche gemeint ist: nichts wird geraten. */
+  unclear: ImportRow[]
 }
 
 /**
@@ -221,8 +214,17 @@ export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview 
   const rows: ImportRow[] = []
   const skipped: CsvPreview['skipped'] = []
   const outside: ImportRow[] = []
+  const unclear: ImportRow[] = []
+  const numeric = roles.flatMap((r, i) => (r.kind === 'test' || r.kind === 'value' ? [i] : []))
+  const decimal = decimalOfCells(table.rows.flatMap((cells) => numeric.map((i) => cells[i] ?? '')), table.delimiter)
   const take = (row: ImportRow) => {
-    const test = getTest(row.testSlug)
+    // Ein alter Wert bleibt in seiner früheren Einheit und gilt in deren Grenzen.
+    const test = testOf(row.testSlug, row.metric ? { [row.metric]: row.value } : null)
+    // Alte Punktwerte und neue Kennzahl überschneiden sich im Zahlenbereich.
+    if (hasFormerDefinition(row.testSlug) && !row.metric && row.stated !== getTest(row.testSlug)?.primaryMetric) {
+      unclear.push(row)
+      return
+    }
     const ok = test != null && isPastDay(row.day) && resultValueAllowed(test, row.value)
     ;(ok ? rows : outside).push(row)
   }
@@ -239,13 +241,15 @@ export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview 
     const extra = note ? { note } : {}
     if (long) {
       const testSlug = (cells[slugIndex] ?? '').trim()
-      const value = parseNumber(cells[valueIndex] ?? '')
+      const value = readCell(cells[valueIndex] ?? '', decimal)
       if (!getTest(testSlug)) skipped.push({ line, reason: 'unknown_test' })
       else if (value != null) {
         const method = cells[header('measurement_method')] ?? ''
         const known = (MEASUREMENT_METHODS as readonly string[]).includes(method)
         const variants = parseVariants(testSlug, cells[header('measurement_variant')] ?? '')
-        take({ line, day, testSlug, value, ...extra, ...(known ? { method } : {}), ...(Object.keys(variants).length ? { variants } : {}) })
+        const metric = cells[header('primary_metric')] ?? ''
+        const former = isFormerMeasure(testSlug, { [metric]: value })
+        take({ line, day, testSlug, value, ...extra, ...(former ? { metric } : { stated: metric }), ...(known ? { method } : {}), ...(Object.keys(variants).length ? { variants } : {}) })
         taken++
       }
     }
@@ -255,7 +259,7 @@ export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview 
         skipped.push({ line, reason: 'unknown_test' })
         return
       }
-      const value = parseNumber(cells[column] ?? '')
+      const value = readCell(cells[column] ?? '', decimal)
       if (value == null) return
       take({ line, day, testSlug: role.slug, value, ...extra })
       taken++
@@ -265,5 +269,5 @@ export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview 
     }
   })
 
-  return { rows, skipped, outside }
+  return { rows, skipped, outside, unclear }
 }

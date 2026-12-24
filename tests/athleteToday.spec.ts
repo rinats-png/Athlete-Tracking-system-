@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { openDemo } from './helpers'
-import { assessmentCoverage, athleteToday, dataConfidence, dimensionRows, recentChanges } from '../src/domain/performanceView'
+import { assessmentCoverage, athleteToday, basisSummary, dimensionRows, recentChanges } from '../src/domain/performanceView'
 import { emptyData } from '../src/lib/store/schema'
 import { NAV_ITEMS, navKeyForPath } from '../src/features/dashboard/BottomNav'
 import { disciplineById, coreSlugs } from '../src/data/sportProfiles'
@@ -31,11 +31,14 @@ const result = (slug: string, day: string, score: number): StoredResult =>
   }) as StoredResult
 
 test.describe('Fachlogik', () => {
-  test('Data Confidence: ohne bewertete Messung unzureichend, sonst drei Stufen', () => {
-    expect(dataConfidence([], asOf)).toEqual({ level: 'INSUFFICIENT', score: 0 })
-    const one = dataConfidence([result('grip_strength', '2026-10-01', 60)], asOf)
-    expect(['LOW', 'MODERATE', 'HIGH']).toContain(one.level)
-    expect(one.score).toBeGreaterThan(0)
+  test('Datenlage: zählbare Angaben über die Kerntests, keine Stufe', () => {
+    const person = { sex: null, birthDate: null, disciplineIds: [] }
+    expect(basisSummary('judo', [], person, asOf)).toMatchObject({ sport: true, measured: 0, thinGap: 'unmeasured' })
+    const one = basisSummary(null, [result('grip_strength', '2026-10-01', 60)], person, asOf)
+    expect(one).toMatchObject({ sport: false, measured: 1, total: 1, thinGap: 'noRepeat' })
+    expect(one.counts.noRepeat).toBe(1)
+    expect(one).not.toHaveProperty('level')
+    expect(one).not.toHaveProperty('score')
   })
 
   test('Assessment Coverage ist eine Anzahl der Kerntests, keine Prozentzahl', () => {
@@ -64,7 +67,7 @@ test.describe('Fachlogik', () => {
     expect(t.hasData).toBe(false)
     expect(t.gap).toBeNull()
     expect(t.event).toBeNull()
-    expect(t.confidence.level).toBe('INSUFFICIENT')
+    expect(t.basis.measured).toBe(0)
   })
 
   test('Dimensionen: gemessen ohne Referenz ist etwas anderes als nicht gemessen', () => {
@@ -108,9 +111,7 @@ test('Bildschirm: Heute zeigt Veränderung, Lücke und nächsten Test; ohne Rohs
   // Telefon und Tablet: die Leiste nach Vorlage 17B, ab lg die Kopfzeile.
   // Die Schnellaktionen stehen auf jeder Breite in der Kopfzeile.
   const wide = (page.viewportSize()?.width ?? 0) >= 1024
-  const plan = ['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? '')
-  const tabs = ['Übersicht', 'Messen', 'Leistungsprofil', ...(plan ? ['Entwickeln'] : [])]
-  const labels = [...tabs, ...(wide ? ['Mehr'] : plan ? [] : ['Profil'])]
+  const labels = ['Übersicht', 'Messen', 'Leistungsprofil', 'Entwickeln', ...(wide ? ['Mehr'] : [])]
   for (const label of labels) await expect(nav.getByRole('button', { name: label, exact: true })).toBeVisible()
   await expect(page.getByRole('banner').getByRole('button', { name: 'Schnellaktionen öffnen' })).toBeVisible()
 })

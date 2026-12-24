@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { referencedChoices, type SubjectContext } from '@/domain/referenceSelection'
-import { askedVariantFields, statedVariants, variantChange, variantFieldsOf } from '@/domain/testVariants'
+import { variantFieldsOf } from '@/domain/testVariants'
+import { askedVariantFields, statedVariants, variantChange } from '@/domain/testVariantEntry'
 import { VARIANT_NOT_SEPARATING } from '@/data/testVariants'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -32,7 +33,7 @@ export function VariantFields({
    */
   person?: SubjectContext
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const fields = variantFieldsOf(slug)
   if (fields.length === 0) return null
   const before = new Map(last ? statedVariants(last).map((v) => [v.key, v.value]) : [])
@@ -65,6 +66,11 @@ export function VariantFields({
             {suggested.length > 0 && !suggested.includes(values[key] ?? NaN) && (
               <span className="mt-1.5 block text-[12px] leading-snug text-ink-secondary" data-testid={`variant-suggestion-${key}`}>
                 {t('variants.suggestion', { variant: suggested.map((c) => t(`variants.${key}.${c}`)).join(', ') })}
+              </span>
+            )}
+            {values[key] != null && i18n.exists(`variantSteps.${key}.${values[key]}`) && (
+              <span className="mt-1.5 block text-[12px] leading-snug text-ink-secondary" data-testid={`variant-steps-${key}`}>
+                {t(`variantSteps.${key}.${values[key]}`)}
               </span>
             )}
           </label>

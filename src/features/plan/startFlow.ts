@@ -1,20 +1,21 @@
 import type { TFunction } from 'i18next'
+import { ageAt } from '@/domain/age'
 import type { LibraryExercise } from '@/domain/libraryTypes'
 import { setFieldsFor } from '@/domain/library'
 import { lastSetsAnywhere } from '@/domain/setLog'
 import type { StartSuggestion } from '@/domain/sessionStart'
 import { isSetPart, strengthSheet, type SheetPart, type StartPlan } from '@/domain/trainingStart'
 import { distanceFromPlan, paceFromTest, restKindFromPlan, targetFromPlan, timeTrialOf, UNIT_OF_SPORT, type TargetUnit } from '@/domain/targetPace'
-import { PROGRESSION_RULES } from '@/data/progressionRules'
+import { DOUBLE_PROGRESSION, PROGRESSION_RULES, YOUTH_TECHNIQUE_FIRST } from '@/data/progressionRules'
 import { PACE_RULES } from '@/data/paceRules'
 import { catalogKeyOf, exerciseIdOfKey } from '@/domain/catalogKey'
 import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
 import type { AppLocale } from '@/i18n/locales'
 import { planMode } from '@/domain/planMode'
+import { adviceMode } from '@/lib/adviceMode'
 import { riegelExponent, riegelGroup } from '@/domain/riegel'
-import { ageFromBirthDate } from '@/lib/format'
-import { progressionBlockers, progressionVisible, recentLastSets, suggestsIncrease, targetRepsOf } from '@/domain/progression'
+import { loadHint, type LoadHint } from '@/domain/progression'
 import type { StoredPlannedSession, StoredResult, StoredTrainingBlock, StoredWorkout } from '@/lib/store/localStore'
 import { readTargets } from '@/lib/workoutPrefs'
 import { blockText } from './planText'
@@ -73,17 +74,27 @@ export function sheetParts(session: StoredPlannedSession, plan: StartPlan, ctx: 
   )
 }
 
-/** Progressionshinweis je Position (nur, wo die Regel in diesem Bau gilt und spricht). */
-export function sheetProgression(session: StoredPlannedSession, parts: SheetPart[], blocks: StoredTrainingBlock[], today: string): Record<number, boolean> {
-  const rule = PROGRESSION_RULES[0]
-  const out: Record<number, boolean> = {}
-  if (!progressionVisible(rule, planMode(import.meta.env?.VITE_TRAINING_PLAN))) return out
+export type SheetHint = 'double' | 'progression' | 'youth'
+
+/**
+ * Der Hinweis zur Last nach den Regeln dieses Baus (`data/progressionRules.ts`).
+ * Steigerungen sind Empfehlungen (`adviceMode`); «Technik vor Last» unter 18
+ * bremst nur und hängt darum nicht an deren Schalter.
+ */
+export const loadHintOf = (ctx: Omit<Parameters<typeof loadHint>[0], 'mode' | 'rules'>): LoadHint | null =>
+  loadHint({ ...ctx, mode: ctx.minor ? planMode(import.meta.env?.VITE_TRAINING_PLAN) : adviceMode(), rules: { twoForTwo: PROGRESSION_RULES[0], double: DOUBLE_PROGRESSION, youth: YOUTH_TECHNIQUE_FIRST } })
+
+/** Je Position der Hinweis, wenn eine Regel für mehr Last spricht, unter 18 «Technik vor Last»; der Zwischenstand steht erst im Satz-Log. */
+export function sheetProgression(session: StoredPlannedSession, parts: SheetPart[], ctx: { byId: Map<string, LibraryExercise> | null; blocks: StoredTrainingBlock[]; workouts: StoredWorkout[]; today: string; minor: boolean }): Record<number, SheetHint> {
+  const out: Record<number, SheetHint> = {}
   for (const sp of parts) {
     const p = session.blocks[sp.part]
     if (p.type !== 'library_exercise' || !sp.load) continue
-    const recent = recentLastSets(p.exerciseId, blocks, rule.consecutiveSessions)
-    // Kein Hinweis in der Entlastungswoche, bei Schmerz, nach einer Pause oder gegen eine Rücknahme (R11.5).
-    out[sp.part] = suggestsIncrease(rule, recent, targetRepsOf(p.reps)) && progressionBlockers({ today, session, blocks, recent }).length === 0
+    const ex = ctx.byId?.get(p.exerciseId)
+    const hint = loadHintOf({ exerciseId: p.exerciseId, planned: { reps: p.reps, sets: p.sets }, hasReserve: ex != null && setFieldsFor(ex.parameters).includes('rir'), lastDay: lastSetsAnywhere(p.exerciseId, p.name, ctx.blocks, ctx.workouts, catalogKeyOf)?.day ?? null, minor: ctx.minor, today: ctx.today, session, blocks: ctx.blocks })
+    if (hint?.kind === 'two_for_two') out[sp.part] = 'progression'
+    else if (hint?.kind === 'youth') out[sp.part] = 'youth'
+    else if (hint?.kind === 'double' && hint.state === 'raise') out[sp.part] = 'double'
   }
   return out
 }
@@ -106,8 +117,8 @@ export function paceOffers(s: StartSuggestion & { kind: 'run_intervals' | 'run_f
   const last = readTargets(targetKey('run', s.planText))
   const targetM = s.kind === 'run_intervals' ? s.workM : distanceFromPlan(s.planText)
   const trials = results.map(timeTrialOf).filter((x) => x != null)
-  const group = riegelGroup(profile?.sex, ageFromBirthDate(profile?.birthDate ?? null, new Date(`${today}T12:00:00Z`)))
-  const fromTest = paceFromTest(trials, targetM, PACE_RULES[0], planMode(import.meta.env?.VITE_TRAINING_PLAN), today, riegelExponent(group))
+  const group = riegelGroup(profile?.sex, ageAt(profile?.birthDate ?? null, today))
+  const fromTest = paceFromTest(trials, targetM, PACE_RULES[0], adviceMode(), today, riegelExponent(group))
   const test = fromTest ? { paceSPerKm: fromTest.paceSPerKm, day: fromTest.trial.day, group, exponent: fromTest.exponent, testName: (() => { const def = getTest(fromTest.trial.testSlug); return def ? pick(def.name, locale) : fromTest.trial.testSlug })() } : null
   return { plan: targetFromPlan('pace_km', s.planText), last: last?.mode === 0 ? (last.value ?? null) : null, test }
 }

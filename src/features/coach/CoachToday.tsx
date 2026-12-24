@@ -1,4 +1,5 @@
 import { athleteNames, teamRoster } from '@/domain/athleteName'
+import { thinKey } from '@/features/shared/basisLine'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -10,6 +11,9 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { coachToday, type CoachToday as CoachTodayView, type PriorityAthlete } from '@/domain/coachToday'
 import { axisLabel } from '@/data/profileAxes'
+import { getTest } from '@/data/testCatalog'
+import { pick } from '@/i18n/pick'
+import type { AppLocale } from '@/i18n/locales'
 import { testThumbImage } from '@/data/testImages'
 import { formatDate, formatNumber } from '@/lib/format'
 import { checkinsOf, teamCheckins } from '@/domain/checkin'
@@ -35,8 +39,8 @@ export function CoachToday() {
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { athletes, testDays, data, switchAthlete } = useAppData()
-  const today = useMemo(() => coachToday(athletes, testDays), [athletes, testDays])
+  const { athletes, coachMaxAge, testDays, data, switchAthlete } = useAppData()
+  const today = useMemo(() => coachToday(athletes, testDays, new Date(), coachMaxAge), [athletes, testDays, coachMaxAge])
   const { status } = today
   const sportName = useSportName()
   // Bei gemischten Gruppen gilt Matrix und Muster nur für eine Sportart — sagen, für welche.
@@ -141,7 +145,7 @@ export function CoachToday() {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[14px] font-medium">{p.name || t('coach.unnamed')}</span>
-                      <span className="block text-[12px] text-ink-secondary">{reasonText(p, t)}</span>
+                      <span className="block text-[12px] text-ink-secondary">{reasonText(p, t, locale)}</span>
                     </span>
                     <ChevronRight size={18} aria-hidden className="shrink-0 text-ink-muted" />
                   </button>
@@ -221,7 +225,7 @@ export function CoachToday() {
                 })}
               </p>
             ) : (
-              <p className="mt-1 text-[14px] leading-relaxed text-ink-secondary">{today.patternKnown ? t('coachToday.pattern.none') : today.patternUnrated > 0 ? t('overview.unrated', { count: today.patternUnrated }) : t('performance.cards.none')}</p>
+              <p className="mt-1 text-[14px] leading-relaxed text-ink-secondary">{today.patternKnown ? t('coachToday.pattern.none') : today.patternUnrated > 0 ? t('overview.unrated', { count: today.patternUnrated }) : t('coachToday.pattern.unknown')}</p>
             )}
           </div>
         </section>
@@ -253,8 +257,14 @@ export function CoachToday() {
   )
 }
 
-function reasonText(p: PriorityAthlete, t: (k: string, o?: Record<string, unknown>) => string): string {
+function reasonText(p: PriorityAthlete, t: (k: string, o?: Record<string, unknown>) => string, locale: AppLocale): string {
+  // Ein fallender Test wird genannt, mehrere werden gezählt.
+  if (p.declining) {
+    const test = getTest(p.declining[0])
+    return t('coachToday.reason.declining', { count: p.declining.length, test: test ? pick(test.name, locale) : p.declining[0] })
+  }
   if (p.reason === 'overdue' && p.daysOverdue != null && p.daysOverdue > 0) return t('coachToday.reason.overdueDays', { days: p.daysOverdue })
+  if (p.gap) return t(thinKey(p.gap, !p.noSport))
   return t(`coachToday.reason.${p.reason}`)
 }
 

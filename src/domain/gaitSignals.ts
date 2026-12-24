@@ -311,6 +311,8 @@ export function localMaxima(t: ArrayLike<number>, y: ArrayLike<number>, minGap: 
 
 /** Linearer Wert von y zum Zeitpunkt tq (zwischen zwei Bildern). */
 export function valueAt(t: ArrayLike<number>, y: ArrayLike<number>, tq: number): number {
+  // Genau auf dem ersten Bild gibt es kein Bild davor, wohl aber den Wert.
+  if (t.length && tq === t[0]) return finite(y[0]) ? y[0] : NaN
   const j = searchsorted(t, tq)
   if (j <= 0 || j >= t.length) return NaN
   const a = y[j - 1]

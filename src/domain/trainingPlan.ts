@@ -52,6 +52,11 @@ export interface PlanInput {
   maxSessionMinutes: number | null
   /** Anforderungslücke der Disziplin, größter Hebel zuerst (`requirementGap().ranked`). */
   gaps: RequirementRow[]
+  /**
+   * Bereiche, die das Bewertungstor als ausreichend gemessen führt
+   * (`assessmentGate`). Fehlt die Angabe, zählt nur die Zahl der Messungen.
+   */
+  readyAxes?: ReadonlySet<string>
   /** Ist eine glaubwürdige maximale Herzfrequenz bekannt? Ohne sie keine Pulsziele. */
   hrMaxPlausible: boolean
   mode: PlanMode
@@ -158,7 +163,7 @@ export function planBlock(input: PlanInput): BlockPlan {
       skipped.push({ dimension, reason: 'not_open', ruleId: null })
       continue
     }
-    if (gap.measurements < MIN_MEASUREMENTS) {
+    if (input.readyAxes ? !input.readyAxes.has(gap.axisId) : gap.measurements < MIN_MEASUREMENTS) {
       skipped.push({ dimension, reason: 'data_thin', ruleId: null })
       continue
     }

@@ -59,12 +59,25 @@ export function ProcedureDetails({ test }: { test: TestDefinition }) {
   )
 }
 
+/** Hat eine Variante dieses Tests einen eigenen Ablauf, der von der Anleitung abweicht? */
+export function useVariantSteps(test: TestDefinition): boolean {
+  const { i18n } = useTranslation()
+  return test.fields.some((f) => f.choices?.some((c) => i18n.exists(`variantSteps.${f.key}.${c}`)))
+}
+
 function ProcedureBody({ test }: { test: TestDefinition }) {
   const { procedure } = procedureFor(test)
   const locale = useLocale()
   const { t } = useTranslation()
+  const ownSteps = useVariantSteps(test)
   return (
     <>
+      {/* Der Ablauf einer Variante steht am Feld (`VariantFields`) und weicht von der Anleitung ab. */}
+      {ownSteps && (
+        <p className="border-t border-line px-4 py-3 text-[13px] leading-relaxed text-ink" data-testid="procedure-variant-rule">
+          {t('procedure.variantRule')}
+        </p>
+      )}
       <ProcedureContent procedure={procedure} image={{ id: test.slug, name: pick(test.name, locale) }} />
       <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted" data-testid="procedure-house-rule">
         {t('procedure.houseRule')}

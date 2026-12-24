@@ -304,8 +304,21 @@ export interface WithdrawnReference {
  *   2026-12-23T07:45  Unterarmstütz, Bankdrücken 10RM, 10/5-Sprungtest und Farmer’s Carry ohne Fremdvergleich: der Ablauf der
  *                     Quelle weicht ab, bis zur Entscheidung des Betreibers. T07:30 war ein Zwischenstand auf
  *                     einem Arbeitszweig und wurde nie ausgeliefert.
+ *   2026-12-23T13:30  Judogi-Klimmzug ohne Fremdvergleich (die Quelle zählt anders); 5 × 5 m nur mit bestätigter Halle.
+ *   2026-12-23T15:30  Zusatzvarianten mit dem Ablauf der Quelle (Unterarmstütz, 10RM, 10/5-Sprungtest, 5-10-5, 2,4 km), TAAA-Test je
+ *                     Intervall, Cooper-Test; Klimmzug: Gruppe als vorausgewählt benannt (docs/forschung/EINBAU.md).
+ *                     T14:00 und T15:00 waren Zwischenstände auf einem Arbeitszweig und wurden nie ausgeliefert.
+ *   2026-12-23T16:00  Griffkraft mit 5 Jahren nur noch mit Median; Hinweis beim Wingate-Test berichtigt.
+ *   2026-12-23T16:30  Kein Fremdvergleich mehr, wo die Quelle eine Altersgrenze nicht nennt (docs/forschung/EINBAU.md).
+ *   2026-12-23T17:00  Belegte Bereiche zählen in der Reihenfolge so viel wie ein Abstand zur Mitte (Cooper-Test: Finnland 2011 zuerst).
+ *   2026-12-23T17:30  Wo KYDON Ablauf oder Leistungsniveau gesetzt hat: nur Orientierung, mit sichtbarem Satz am Vergleich.
+ *   2026-12-23T18:00  Handball-Sprung U11 bis U15 ohne Fremdvergleich (kein Stichtag); Name und Hinweise bei 5-10-5, 10RM und VO2max 70+.
+ *                     Reihenfolge aus T17:00 gilt nur noch beim Cooper-Test; T17:00 und T17:30 waren Zwischenstände auf einem
+ *                     Arbeitszweig und wurden nie ausgeliefert.
+ *   2026-12-23T18:30  Squat Jump (Handball, Fussball) wieder als Orientierung, nur 18 bis 34 Jahre, als «Spanne aller Sportarten» benannt.
+ *   2026-12-23T19:00  Wingate, Erwachsene wieder frei: Die Quelle nennt 22 bis 39 Jahre, am Original gegengelesen.
  */
-export const REFERENCE_VERSION = '2026-12-23T07:45'
+export const REFERENCE_VERSION = '2026-12-23T19:00'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const

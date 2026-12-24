@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { openDemo, profileEntry } from './helpers'
+import { openDemo, PLAN_LIVE, PLAN_OFF_REASON, PLAN_ON, profileEntry } from './helpers'
 import { assignedSessionId, exportPlan, importPlan } from '../src/domain/planFile'
 import { createOwnBlock, addOwnSession } from '../src/domain/trainingBlock'
 import { isMinor } from '../src/domain/minor'
@@ -111,6 +111,7 @@ const noBlock = (page: Page) =>
   })
 
 test.describe('Zuweisung: Athlet', () => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
 
   test('Angebot: alle Freigaben aus, Puls und Dauer nur mit «erledigt»; Annehmen legt den Block mit Zuweisung an und meldet die Wahl', async ({ page }) => {
     const calls = await signedIn(page, { offers: [offerRow()] })
@@ -186,6 +187,7 @@ test.describe('Zuweisung: Athlet', () => {
 })
 
 test.describe('Zuweisung: Trainer', () => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
   test('Plan an verbundenen Athleten mit Konto senden; die Nutzlast ist die Struktur, ohne Evidenz', async ({ page }) => {
     const calls = await signedIn(page, { links: [{ athlete_id: 'ath-1', athletes: { first_name: 'Liam', last_name: 'K', user_id: 'u1' } }, { athlete_id: 'ath-2', athletes: { first_name: 'Ohne', last_name: 'Konto', user_id: null } }] })
     await openDemo(page)
@@ -217,7 +219,7 @@ test.describe('Zuweisung: Trainer', () => {
     const dir = new URL('../src/data/library/', import.meta.url)
     const read = <T,>(f: string) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')) as T
     const index = read<ProgramIndex>('programIndex.json')
-    const plan = index.plans.find((p) => p.plan_id === 'PLN_HYROX_PERF_12W')!
+    const plan = index.plans.find((p) => p.plan_id === 'PLN_HYROX_BASE_8W')!
     const block = materializePlan(plan, read<PlanWeek[]>(`plans/${plan.plan_id}.json`), index, read<LibraryExercise[]>('exerciseRegistry.json'), { id: 'x', startDay: '2026-10-05', now: '2026-10-05T08:00:00.000Z', disciplineId: null })
     const vorgaben = (b: StoredTrainingBlock) => b.sessions.map((s) => ({ day: s.day, week: s.weekFrom, kind: s.kind, title: s.title, note: s.note, ruleId: s.ruleId, minutes: s.plannedDurationMin, blocks: s.blocks }))
     const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0].trainingBlocks as StoredTrainingBlock[])
@@ -244,6 +246,13 @@ test.describe('Zuweisung: Trainer', () => {
     await noBlock(page)
     await page.goto('/plan', { waitUntil: 'domcontentloaded' })
     await page.getByTestId(`offer-open-${AID}`).click()
+    if (PLAN_LIVE) {
+      // Regel 11: ohne Vorschau ist der ungeprüfte Bibliotheksplan nicht annehmbar, das Angebot bleibt stehen.
+      await page.getByTestId(`offer-accept-${AID}`).click()
+      await expect(page.getByTestId(`offer-${AID}`)).toBeVisible()
+      expect(await stored()).toEqual([])
+      return
+    }
     // Regel 11: vor der Annahme steht da, dass der Plan fachlich ungeprüft ist.
     await expect(page.getByTestId('offer-unreviewed')).toBeVisible()
     await page.getByTestId(`offer-accept-${AID}`).click()
@@ -252,6 +261,36 @@ test.describe('Zuweisung: Trainer', () => {
     expect(back).toMatchObject({ assignmentId: AID, libraryPlanId: plan.plan_id, libraryVersion: plan.version })
     expect(vorgaben(back)).toEqual(vorgaben(block))
     expect(back.sessions.map((s) => s.id)).toEqual(block.sessions.map((_, i) => `11111111-${i}`))
+  })
+
+  test('Zurückgehaltener Plan: weder zuweisen noch annehmen, das Angebot bleibt stehen', async ({ page }) => {
+    const dir = new URL('../src/data/library/', import.meta.url)
+    const read = <T,>(f: string) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')) as T
+    const index = read<ProgramIndex>('programIndex.json')
+    const plan = index.plans.find((p) => p.plan_id === 'PLN_PL_PEAK_8W')!
+    const block = materializePlan(plan, read<PlanWeek[]>(`plans/${plan.plan_id}.json`), index, read<LibraryExercise[]>('exerciseRegistry.json'), { id: 'x', startDay: '2026-10-05', now: '2026-10-05T08:00:00.000Z', disciplineId: null })
+    const handlers: { links: unknown[]; offers: unknown[] } = { links: [{ athlete_id: 'ath-1', athletes: { first_name: 'Liam', last_name: 'K', user_id: 'u1' } }], offers: [offerRow({ payload: JSON.parse(exportPlan(block)) })] }
+    const calls = await signedIn(page, handlers)
+    await openDemo(page)
+    await page.evaluate((b) => {
+      const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      d.athletes[0].trainingBlocks = [b]
+      localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+    }, block as unknown)
+    await page.goto('/plan/zuweisen', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('assign-athlete-ath-1').click()
+    await page.getByTestId('assign-consent').check()
+    await expect(page.getByTestId('assign-withheld')).toContainText('14 Tage')
+    await expect(page.getByTestId('assign-send')).toBeDisabled()
+
+    await noBlock(page)
+    await page.goto('/plan', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId(`offer-open-${AID}`).click()
+    await page.getByTestId(`offer-accept-${AID}`).click()
+    await expect(page.getByRole('main')).toContainText('Dieser Plan ist zurückgehalten, bis eine Fachperson ihn geprüft hat.')
+    await expect(page.getByTestId(`offer-${AID}`)).toBeVisible()
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0].trainingBlocks)).toEqual([])
+    expect(calls.filter((c) => c.url.includes('/rpc/offer_plan_assignment'))).toEqual([])
   })
 
   test('Zuweisungen mit Status und offenen Freigaben; Fortschritt nur, wenn «erledigt» freigegeben ist', async ({ page }) => {
@@ -271,6 +310,7 @@ test.describe('Zuweisung: Trainer', () => {
 })
 
 test.describe('Trainer: Plan-Tab', () => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
   test('mit Trainingsbereich erreicht der Trainer den Plan über Profil → Mehr, und der Hub verlinkt auf das Zuweisen', async ({ page }) => {
     test.skip((page.viewportSize()?.width ?? 0) >= 1024, 'der Weg Profil → Mehr gehört zur Leiste; ab lg steht Training direkt in der Kopfzeile')
     await signedIn(page, {})
@@ -322,6 +362,7 @@ test.describe('Zuweisung: Minderjährige und Vertrag', () => {
     expect(isMinor('kaputt', '2026-10-05')).toBe(false)
   })
   test('Athlet unter 18: Puls nicht freigebbar, Hinweis auf die Zustimmung der Eltern', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await signedIn(page, { offers: [offerRow()] })
     await openDemo(page)
     await page.evaluate(() => {

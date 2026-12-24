@@ -1,3 +1,4 @@
+import { unvaluedAxis } from '@/domain/uncounted'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -115,7 +116,7 @@ export function AnalysisHome() {
           <div className="relative">
             <p className="mt-1.5 text-[27px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink hyphens-auto [overflow-wrap:anywhere]">{axisLabel(potential.axisId, t, locale)}</p>
             <p className="mt-1.5 max-w-[34ch] text-[14px] leading-snug text-ink-secondary">
-              {'hasData' in potential && !potential.hasData ? t('overview.potentialUnmeasured') : t('overview.potentialBody')}
+              {'hasData' in potential && !potential.hasData ? t(unvaluedAxis(data.results, potential.axisId) ? 'overview.potentialUnvalued' : 'overview.potentialUnmeasured') : t('overview.potentialBody')}
             </p>
           </div>
         ) : (
@@ -193,7 +194,7 @@ export function AnalysisHome() {
         ) : (
           <ul className="divide-y divide-line">
             {comparisons.map((c, i) => (
-              <BenchmarkRow key={i} comparison={c} />
+              <BenchmarkRow key={i} comparison={c} rated={i === 0 && latest ? { result: latest, context } : null} />
             ))}
           </ul>
         )}

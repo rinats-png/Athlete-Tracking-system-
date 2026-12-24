@@ -89,11 +89,124 @@ const NACH_GROESSE: ArchivedReference[] = (
   ] as const
 ).flatMap(([from, entries]) => entries.map((entry) => ({ from, until: GRUPPENGROESSE, entry })))
 
+/** Cooper, Finnland: Der Hinweis nannte den Ausschluss ab BMI 35 nicht. */
+const COOPER_BMI: ArchivedReference[] = frueherAngebunden(['cooper_finnland']).map((entry) => ({
+  from: '2026-12-23T15:30',
+  until: '2026-12-23T16:30',
+  entry: {
+    ...entry,
+    protocolNote: {
+      de: entry.protocolNote!.de.replace(' oder einen BMI ab 35 hatte', ''),
+      en: entry.protocolNote!.en.replace(' or with a BMI of 35 or more', ''),
+    },
+  },
+}))
+
 /** Seither ohne Fremdvergleich, weil der Ablauf der Quelle abweicht (`BINDUNG`: 'gesperrt'). */
 const ABLAUF: ArchivedReference[] = [
   ...frueherAngebunden(['plank_kanada', 'bank10rm_studenten'], 'orientierung'),
   ...frueherAngebunden(['sprung105_freizeit', 'carry_feuerwehr'], 'mittelwert'),
 ].map((entry) => ({ from: '2026-12-22T23:30', until: '2026-12-23T07:45', entry }))
+
+/** Klimmzug (Aandstad 2021): bis dahin nannte der Name die Auswahl vor dem Test nicht. Die Werte sind dieselben. */
+const KLIMMZUG_NAME: ArchivedReference[] = frueherAngebunden(['klimmzug_norwegen']).map((entry) => ({
+  from: '2026-12-22T23:30',
+  until: '2026-12-23T15:30',
+  entry: { ...entry, cohortLabel: { de: 'Musterung in Norwegen, 17 bis 21 Jahre', en: 'Conscription testing in Norway, 17 to 21 years' } },
+}))
+
+/** Seither nur mit bestätigter Halle (`lineRule` 3) oder ganz ohne Vergleich, weil die Quelle anders zählt. */
+const BEDINGUNG: ArchivedReference[] = [
+  ...frueherAngebunden(['shuttle55_quebec'], 'mittelwert').map((entry) => ({ ...entry, requires: { ...entry.requires, values: { lineRule: 1 } } })),
+  ...frueherAngebunden(['bjj_judogi'], 'mittelwert'),
+].map((entry) => ({ from: '2026-12-22T23:30', until: '2026-12-23T13:30', entry }))
+
+/** Griffkraft mit 5 Jahren: seither nur der Median. Wingate: Der Hinweis nannte einen fliegenden Start, den die App nicht vorgibt. */
+const HINWEISE: ArchivedReference[] = [
+  // Mit 5 Jahren zählt die Quelle bis zu zwei Messungen je Kind; sicher ist die Hälfte (`referencesBase.ts`).
+  ...frueherAngebunden(['gb_bevoelkerung']).filter((entry) => entry.ageMin === 5).map((entry) => ({ ...entry, persons: Math.floor(entry.source.n! / 2) })),
+  ...frueherAngebunden(['wingate_fussball_jung', 'wingate_fussball_erw']).map((entry) => ({
+    ...entry,
+    protocolNote: {
+      de: entry.protocolNote!.de.replace('legt den Start nicht fest', 'startet fliegend'),
+      en: entry.protocolNote!.en.replace('does not specify the start', 'uses a flying start'),
+    },
+  })),
+].map((entry) => ({ from: '2026-12-22T23:30', until: '2026-12-23T16:00', entry }))
+
+/** Squat Jump: bis T16:30 ab 16 Jahren und ohne den Vermerk, dass die Spanne für alle Sportarten gilt. */
+function squatJumpVorher(entry: ReferenceEntry): ReferenceEntry {
+  return {
+    ...entry,
+    ageMin: 16,
+    cohortLabel: { de: entry.cohortLabel.de.replace(' (Alter: Spanne aller Sportarten)', ''), en: entry.cohortLabel.en.replace(' (age: range across all sports)', '') },
+    protocolNote: {
+      de: entry.protocolNote!.de.replace('Kleine Gruppe. Das Alter (16 bis 34 Jahre) nennt die Quelle nur für alle Sportarten zusammen, verglichen wird ab 18;', 'Kleine Gruppe, Alter nur als Spanne von 16 bis 34 Jahren;'),
+      en: entry.protocolNote!.en.replace('the source gives the age (16 to 34 years) only for all sports together, compared from 18;', 'age given only as a range of 16 to 34 years;'),
+    },
+  }
+}
+
+/** Seither ohne Fremdvergleich, weil die Quelle eine Altersgrenze nicht nennt (`alterAngenommen`). */
+const ALTER_OFFEN: ArchivedReference[] = [
+  ...frueherAngebunden(['wingate_fussball_erw']).map((entry) => ({ from: '2026-12-23T16:00', entry })),
+  ...frueherAngebunden(['lauf24_singapur', 'sprung105_drei_durchgaenge']).map((entry) => ({ from: '2026-12-23T15:30', entry })),
+  ...[
+    ...frueherAngebunden(['fv_ergometer_marathon', 'fv_ergometer_fussball', 'laktat_dmax_kader', 'laktat4_fussball', 'klimmzug1rm_polizei', 'bronco_super_rugby']),
+    ...frueherAngebunden(['sj2_fussball', 'sj2_handball'], 'mittelwert').map(squatJumpVorher),
+    ...frueherAngebunden(['rudern_regatta'], 'mittelwert').filter((entry) => entry.ageMin === 19),
+  ].map((entry) => ({ from: '2026-12-22T23:30', entry })),
+].map((x) => ({ ...x, until: '2026-12-23T16:30' }))
+
+/** Der Name nannte bis T18:00 die Spanne statt des Mittels, der Hinweis nicht, wie wenige an den Rändern lagen. */
+function volleyballVorher(entry: ReferenceEntry): ReferenceEntry {
+  return {
+    ...entry,
+    cohortLabel: { de: 'Volleyballerinnen eines Vereins, 12 bis 20 Jahre', en: 'Female volleyball players of one club, 12 to 20 years' },
+    protocolNote: {
+      de: entry.protocolNote!.de.replace('Die Spielerinnen waren 12 bis 20 Jahre alt, im Mittel 15. Nur einzelne waren unter 13 oder volljährig.', 'Im Mittel waren die Spielerinnen 15 Jahre alt.'),
+      en: entry.protocolNote!.en.replace('The players were 12 to 20 years old, 15 on average. Only a few were under 13 or adults.', 'The players were 15 years old on average.'),
+    },
+  }
+}
+
+/** 10RM: Der Hinweis nannte bis T18:00 die Kniebeuge nicht und sprach von «frischer», was mit ihr nie zutrifft. */
+function zehnRmVorher(entry: ReferenceEntry, uebung: { de: string; en: string }): ReferenceEntry {
+  return {
+    ...entry,
+    protocolNote: {
+      de: entry.protocolNote!.de.replace('Reihenfolge, ohne Kniebeuge; die App misst zusätzlich eine Kniebeuge und fragt die Reihenfolge nicht ab.', `Reihenfolge; wer nur ${uebung.de} testet, ist frischer.`),
+      en: entry.protocolNote!.en.replace('order, without a squat; the app also measures a squat and does not ask about the order.', `order; anyone testing only ${uebung.en} is fresher.`),
+    },
+  }
+}
+
+/** Handball: seither ohne Fremdvergleich, die Quelle nennt keinen Stichtag der Altersklassen. Sonst nur Name und Hinweis. */
+const VARIANTEN_PRUEFUNG: ArchivedReference[] = [
+  ...frueherAngebunden(['sprung_handball']).map((entry) => ({ from: '2026-12-22T18:00', entry })),
+  ...frueherAngebunden(['vo2_laufband_70']).map((entry) => ({
+    from: '2026-12-22T15:00',
+    entry: {
+      ...entry,
+      protocolNote: {
+        de: entry.protocolNote!.de.replace(' Wie sich das Alter oberhalb von 70 Jahren verteilt, nennt die Quelle nicht.', ''),
+        en: entry.protocolNote!.en.replace(' The source does not state how ages above 70 are distributed.', ''),
+      },
+    },
+  })),
+  ...frueherAngebunden(['bank10rm_gefuehrt']).map((entry) => ({ from: '2026-12-23T15:30', entry: zehnRmVorher(entry, { de: 'Bankdrücken', en: 'the bench press' }) })),
+  ...frueherAngebunden(['front10rm_gefuehrt']).map((entry) => ({ from: '2026-12-23T15:30', entry: zehnRmVorher(entry, { de: 'diese Übung', en: 'this exercise' }) })),
+  ...frueherAngebunden(['shuttle5105_volleyball']).map((entry) => ({ from: '2026-12-23T17:30', entry: volleyballVorher(entry) })),
+].map((x) => ({ ...x, until: '2026-12-23T18:00' }))
+
+/** Seither ausdrücklich nur zur Orientierung, weil KYDON den Ablauf oder das Leistungsniveau gesetzt hat; vorher als Abstand zum Mittel. */
+const GESETZT: ArchivedReference[] = [
+  ...frueherAngebunden(['reichhoehe_norwegen', 'rudern_ungarn', 'bjj_sprung', 'bjj_bank', 'klimmzugband_usa'], 'mittelwert').map((entry) => ({ from: '2026-12-22T23:30', entry })),
+  ...frueherAngebunden(['rudern_regatta'], 'mittelwert').filter((entry) => entry.ageMin !== 19).map((entry) => ({ from: '2026-12-22T23:30', entry })),
+  ...frueherAngebunden(['shuttle55_quebec'], 'mittelwert').map((entry) => ({ from: '2026-12-23T13:30', entry })),
+  ...frueherAngebunden(['shuttle5105_volleyball'], 'mittelwert').map((entry) => ({ from: '2026-12-23T15:30', entry: volleyballVorher(entry) })),
+  ...frueherAngebunden(['taaa_taekwondo'], 'mittelwert').map((entry) => ({ from: '2026-12-23T15:30', entry })),
+].map((x) => ({ ...x, until: '2026-12-23T17:30' }))
 
 /**
  * Frühere Fassungen von Referenzregeln, damit eine gespeicherte Einordnung mit
@@ -113,6 +226,12 @@ const ABLAUF: ArchivedReference[] = [
 export const ARCHIVED_REFERENCES: ArchivedReference[] = [
   ...NACH_GROESSE,
   ...ABLAUF,
+  ...KLIMMZUG_NAME,
+  ...BEDINGUNG,
+  ...HINWEISE,
+  ...ALTER_OFFEN,
+  ...COOPER_BMI,
+  ...GESETZT, ...VARIANTEN_PRUEFUNG,
   ...DODDS_FRUEHER.map(ohneHaltung),
   ...DODDS_FRUEHER.map((entry): ArchivedReference => ({ from: GRIFFKRAFT_HALTUNG, until: GRIFFKRAFT_BIS, entry })),
   ...frueherAngebunden(['international_bevoelkerung']).flatMap(tomkinson),

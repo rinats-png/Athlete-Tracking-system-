@@ -9,7 +9,7 @@ import { groupStats } from '../src/domain/groupStats'
 import { personalBests } from '../src/domain/historyQuery'
 import { sameProtocol } from '../src/domain/protocolMatch'
 import { referencedChoices, selectReferences, type SubjectContext } from '../src/domain/referenceSelection'
-import { statedVariants, variantExport, variantValues } from '../src/domain/testVariants'
+import { statedVariants, variantExport, variantValues } from '../src/domain/testVariantEntry'
 import { gripScore } from '../src/domain/sportScores'
 import { hasErrors, valueIssues } from '../src/domain/validation'
 import { deriveMetrics } from '../src/lib/metrics/derive'
@@ -17,6 +17,7 @@ import { isPersonalBest } from '../src/lib/scoring'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { emptyData, parseStoredData } from '../src/lib/store/schema'
 import de from '../src/i18n/de.json' with { type: 'json' }
+import extra from '../src/i18n/de.extra.json' with { type: 'json' }
 import { mitStufe } from './referenceFixture'
 import { openGuest } from './helpers'
 
@@ -43,6 +44,11 @@ const WECHSEL: [string, string, Record<string, number>, Record<string, number>][
   ['weighted_pull_up_1rm', 'addedLoadKg', { pullGrip: 1 }, { pullGrip: 3 }],
   ['modified_push_up_test', 'reps', { pushUpForm: 1 }, { pushUpForm: 3 }],
   ['plank_hold', 'durationSeconds', { stopRule: 1 }, { stopRule: 2 }],
+  ['plank_hold', 'durationSeconds', { stopRule: 2 }, { stopRule: 4 }],
+  ['plank_hold', 'durationSeconds', { stopRule: 3 }, { stopRule: 4 }],
+  ['strength_10rm', 'total10RmKg', { pressExercise: 1 }, { pressExercise: 3 }],
+  ['strength_10rm', 'total10RmKg', { pressExercise: 3 }, { pressExercise: 4 }],
+  ['multiple_jump_test', 'meanJumpHeightCm', { jumpForm: 2 }, { jumpForm: 3 }],
   ['wingate_30s', 'avgPowerW', { brakeLoad: 75 }, { brakeLoad: 90 }],
   ['swim_50m', 'durationSeconds', { raceTime: 1, poolLengthM: 25 }, { raceTime: 2, poolLengthM: 25 }],
   ['swim_100m', 'durationSeconds', { raceTime: 1, poolLengthM: 25 }, { raceTime: 1, poolLengthM: 50 }],
@@ -57,14 +63,26 @@ const WECHSEL: [string, string, Record<string, number>, Record<string, number>][
   ['grace', 'durationSeconds', { workoutLoad: 1 }, { workoutLoad: 2 }],
   ['bronco_shuttle_1200m', 'durationSeconds', { broncoForm: 1 }, { broncoForm: 2 }],
   ['shuttle_5x5m', 'durationSeconds', { lineRule: 1 }, { lineRule: 2 }],
+  ['shuttle_5x5m', 'durationSeconds', { lineRule: 1 }, { lineRule: 3 }],
   ['inverted_row_max_reps', 'reps', { rowForm: 1 }, { rowForm: 2 }],
-  ['strength_10rm', 'total10RmKg', { pressExercise: 1 }, { pressExercise: 2 }],
+  ['strength_10rm', 'total10RmKg', { squatExercise: 1 }, { squatExercise: 2 }],
   ['farmers_carry', 'durationSeconds', { carryForm: 1 }, { carryForm: 2 }],
   ['multiple_jump_test', 'meanJumpHeightCm', { jumpForm: 1 }, { jumpForm: 2 }],
   ['fv_profile_ergometer', 'pmaxW', { fvForm: 1 }, { fvForm: 2 }],
   ['lactate_step_test', 'thresholdSpeed', { lactateForm: 1 }, { lactateForm: 2 }],
   ['flying_sprint_20m', 'durationSeconds', { flyingRunUp: 1 }, { flyingRunUp: 2 }],
+  ['run_1_5_mile', 'durationSeconds', { runDistance: 1 }, { runDistance: 2 }],
+  ['shuttle_5_10_5', 'durationSeconds', { startForm: 1 }, { startForm: 2 }],
 ]
+
+/** Pflichtangaben, ohne die ein Ergebnis als unbekannt gilt und gar nicht verglichen wird. */
+const PFLICHT: Record<string, Record<string, number>> = {
+  swim_100m_backstroke: { poolLengthM: 25 },
+  swim_100m_breaststroke: { poolLengthM: 25 },
+  swim_100m_butterfly: { poolLengthM: 25 },
+  farmers_carry: { loadKg: 60 },
+  strength_10rm: { squatExercise: 1, pressExercise: 1 },
+}
 
 test.describe('Fachlogik', () => {
   test('jede Variante hat Namen, ist freiwillig und erlaubt nur bekannte Werte', () => {
@@ -78,17 +96,22 @@ test.describe('Fachlogik', () => {
         expect(hasErrors(valueIssues(t, f.key, c))).toBe(false)
       }
       expect(hasErrors(valueIssues(t, f.key, 9))).toBe(true)
-      expect(Object.keys(de.fields)).toContain(f.key)
+      // Feldname und Auswahlwerte dürfen im Nachladeteil stehen: jeder Bildschirm mit Feldern lädt ihn.
+      expect([...Object.keys(de.fields), ...Object.keys(extra.fields)]).toContain(f.key)
     }
+    // Neuere Varianten stehen im nachgeladenen Zusatzwörterbuch; doppelt steht keine da.
+    const namen = (d: unknown, key: string) => Object.keys((d as Record<string, object | undefined>)[key] ?? {})
     for (const [key, codes] of Object.entries(VARIANT_CODES))
-      expect(Object.keys((de.variants as unknown as Record<string, object>)[key])).toEqual(Object.keys(codes))
+      expect([...namen(de.variants, key), ...namen(extra.variants, key)].sort(), key).toEqual(Object.keys(codes).sort())
+    // Was nur im Zusatzwörterbuch steht, legt einen ganzen Ablauf fest: Er steht unter der Auswahl.
+    for (const key of ['stopRule', 'pressExercise', 'jumpForm', 'lineRule']) expect(namen(extra.variantSteps, key), key).toEqual(namen(extra.variants, key))
   })
 
   for (const [slug, metric, a, b] of WECHSEL) {
-    test(`${slug}: andere Variante ist weder Veränderung noch Bestwert, dieselbe schon`, () => {
-      const old = result('a', slug, '2026-01-01', 40, { [metric]: 40, ...a })
-      const next = result('b', slug, '2026-02-01', 50, { [metric]: 50, ...b })
-      const again = result('c', slug, '2026-03-01', 45, { [metric]: 45, ...a })
+    test(`${slug} ${JSON.stringify(a)}/${JSON.stringify(b)}: andere Variante ist weder Veränderung noch Bestwert, dieselbe schon`, () => {
+      const old = result('a', slug, '2026-01-01', 40, { [metric]: 40, ...PFLICHT[slug], ...a })
+      const next = result('b', slug, '2026-02-01', 50, { [metric]: 50, ...PFLICHT[slug], ...b })
+      const again = result('c', slug, '2026-03-01', 45, { [metric]: 45, ...PFLICHT[slug], ...a })
       expect(sameProtocol(old, next)).toBe(false)
       expect(sameProtocol(old, again)).toBe(true)
       expect(changeReport([old, next], next)).toMatchObject({ verdict: 'first', otherProtocol: 1, previous: null })

@@ -1,6 +1,6 @@
 import { expect, firefox, test, webkit, type Page } from '@playwright/test'
 import { existsSync, readFileSync } from 'node:fs'
-import { openColdStart, openDemo, openGuest, readDict, stubAuth } from './helpers'
+import { openColdStart, openDemo, openGuest, readDict, stubAuth, SKIP_ADVICE, ADVICE_OFF_REASON } from './helpers'
 import { coachRecommendation, type CoachInput } from '../src/domain/coachRecommend'
 import { planFit } from '../src/domain/library'
 import { formatDate } from '../src/lib/format'
@@ -151,7 +151,7 @@ test.describe('Abnahme 2: keine Kampfsportvorlage für Kraftdreikampf', () => {
     const results = coreSlugs(powerlifting).map((slug) => ({ id: slug, testSlug: slug, performedAt: new Date(Date.now() - 10 * DAY).toISOString(), score: 100, values: {}, metrics: {} }) as unknown as StoredResult)
     const input: CoachInput = {
       discipline: powerlifting,
-      gate: { rows: [], requiredTotal: 2, requiredOk: 2, missing: [], overall: 'MODERATE', level: 'PRESCRIBE', open: true },
+      gate: { rows: [], requiredTotal: 2, requiredOk: 2, missing: [], level: 'PRESCRIBE', open: true },
       gap: { disciplineId: 'powerlifting', ranked: [], unmeasured: [], unweighted: [], openCount: 0 },
       results, plans: index.plans, rules: index.methodRules, mode: 'preview', asOf: new Date(),
     }
@@ -163,12 +163,14 @@ test.describe('Abnahme 2: keine Kampfsportvorlage für Kraftdreikampf', () => {
   })
 
   test('Planseite: Alternativen mit Begründung, kein Kampfsportplan', async ({ page }) => {
+    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
     await seed(page, 'powerlifting', coreSlugs(powerlifting).map((testSlug) => ({ testSlug, ago: 5, score: 150, metrics: { one_rm_kg: 150 } })))
     await page.goto('/plan/pruefung', { waitUntil: 'domcontentloaded' })
     const box = page.getByTestId('plan-alternatives')
     await expect(box.locator('a[href="/plan/frei"]')).toContainText(DE.gate.alt.free.why)
     await expect(box.locator('a[href="/bericht"]')).toContainText(DE.gate.alt.external.why)
-    for (const href of ['/plan/eigen', '/plan/programme']) await expect(box.locator(`a[href="${href}"]`)).toHaveCount(MODE === 'off' ? 0 : 1)
+    await expect(box.locator('a[href="/plan/eigen"]')).toHaveCount(1)
+    await expect(box.locator('a[href="/plan/programme"]')).toHaveCount(MODE === 'off' ? 0 : 1)
     await expect(page.locator('a[href*="PLN_COMBAT"]')).toHaveCount(0)
     if (MODE !== 'off') await expect(page.getByTestId('gate-no-compute')).toContainText('Kraftdreikampf')
     await page.setViewportSize({ width: 320, height: 800 })
@@ -177,6 +179,7 @@ test.describe('Abnahme 2: keine Kampfsportvorlage für Kraftdreikampf', () => {
 
   test('Sportart ohne Plan: «kein passender Plan» statt Ersatzprogramm', async ({ page }) => {
     test.skip(MODE === 'off', 'ohne Planschalter gibt es keine Planaussage')
+    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
     await seed(page, 'marathon', [])
     await page.goto('/plan/pruefung', { waitUntil: 'domcontentloaded' })
     await expect(page.getByText(/noch keinen passenden berechneten Plan/)).toBeVisible()

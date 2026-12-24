@@ -1,3 +1,6 @@
+import { RuleStatusNote } from '@/features/shared/RuleStatusNote'
+import type { RatingContext } from '@/domain/referenceSelection'
+import type { StoredResult } from '@/lib/store/localStore'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { RatingWord } from './RatingScale'
@@ -10,20 +13,17 @@ import type { ReferenceComparison } from '@/data/references'
 import { readByAi } from '@/data/referencesBase'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
-import { protocolDeviationKey } from '@/domain/protocolDeviation'
-
-/** Perzentile über 99 werden nicht als «100» gezeigt: das Perzentil ist geklemmt, nicht gemessen. */
-export function percentileLabel(percentile: number, locale: AppLocale): string {
-  return percentile >= 99.5 ? '>99' : formatNumber(percentile, locale, 0)
-}
+import { attemptsDiffer, protocolAssumed, protocolDeviationKey } from '@/domain/protocolDeviation'
+import { shownRank } from '@/domain/rankDisplay'
+import { isModelled, isSimulated } from '@/domain/referenceClass'
 
 /** «Median der Gruppe» oder «Mittel», je nachdem, was die Quelle nennt. */
 export const centerLabel = (kind: 'median' | 'mean', t: TFunction): string =>
   kind === 'median' ? t('result.groupMedian') : t('result.groupMean', { group: '' }).trim()
 
-/** Wo der Wert in der Gruppe liegt, in einer Angabe: Perzentil (≈ bei Modell), Bereich, Band oder Abstand. */
+/** Wo der Wert in der Gruppe liegt, in einer Angabe: Viertel, belegter Bereich, Band oder Abstand. */
 export function standingText(comparison: ReferenceComparison, t: TFunction, locale: AppLocale): string {
-  const { percentile, percentileRange: range, band, percentFromMedian, percentFromMean, percentOfAnchor, smallSample, quarter, nearCenter } = comparison
+  const { band, percentFromMedian, percentFromMean, percentOfAnchor, smallSample, nearCenter } = comparison
   if (smallSample) {
     const text = t('result.smallSample', {
       center: centerLabel(smallSample.kind, t),
@@ -39,28 +39,27 @@ export function standingText(comparison: ReferenceComparison, t: TFunction, loca
       : percentFromMean != null
         ? t('result.percentFromMean', { percent: formatSigned(percentFromMean, locale, 0) })
         : null
-  const rangeText = !range
+  // Nie ein einzelner Rang: nur Marken der Quelle und die Bereiche dazwischen.
+  const { range, quarters } = shownRank(comparison)
+  const place = !range
     ? null
     : range.to == null
       ? t('result.rangeAbove', { percentile: range.from })
       : range.from == null
         ? t('result.rangeBelow', { percentile: range.to })
         : t('result.rangeBetween', { from: range.from, to: range.to })
+  if (quarters.length) {
+    const words = quarters.length === 2
+      ? t(`result.quarterEdge.${quarters[0]}`, { persons: comparison.shown!.persons })
+      : t(`result.fieldQuarter.${quarters[0]}`)
+    // Bis 199 Personen ist das Viertel selbst der belegte Bereich.
+    return comparison.shown?.tier === 'quartiles' || quarters.length === 2 ? words : `${words} · ${place}`
+  }
   if (comparison.entry.orientationOnly) {
-    const orientation = comparison.orientationPercentile
-    if (quarter != null) {
-      const place = t(`result.fieldQuarter.${quarter}`)
-      return orientation == null ? place : `${place} · ${t('result.percentile', { percentile: percentileLabel(orientation, locale) })}`
-    }
-    if (rangeText) return t('rating.orientationRange', { range: rangeText })
-    if (orientation == null) return distance == null ? '—' : t('rating.orientationRange', { range: distance })
-    return t('rating.orientationPercentile', { percentile: percentileLabel(orientation, locale) })
+    const text = place ?? distance
+    return text == null ? '—' : t(isModelled(comparison.entry) ? 'result.modelledRange' : 'rating.orientationRange', { range: text })
   }
-  if (percentile != null) {
-    const text = percentile >= 99.5 ? t('result.percentileTop') : t('result.percentile', { percentile: percentileLabel(percentile, locale) })
-    return isModelPercentile(comparison) ? `≈ ${text}` : text
-  }
-  if (rangeText) return rangeText
+  if (place) return place
   if (band) return pick(band.label, locale)
   if (distance) return distance
   if (percentOfAnchor != null) return t('result.percentOfAnchor', { percent: formatNumber(percentOfAnchor, locale, 0) })
@@ -89,20 +88,35 @@ export const personsText = (entry: ReferenceComparison['entry'], t: TFunction): 
       ? t('testInfo.n', { n: entry.source.n })
       : t('testInfo.nUnknown')
 
-/** Eine Zeile, welche Einzelheit im Ablauf der Quelle abweicht. Steht sichtbar am Vergleich, nie nur im Aufklappteil. */
+/** Was jeder Vergleich offen sagen muss: Art der Werte, abweichender oder angenommener Ablauf, zugeordnetes Leistungsniveau, andere Zahl an Versuchen. Nie nur im Aufklappteil. */
 export function DeviationNote({ entry }: { entry: ReferenceComparison['entry'] }) {
   const { t } = useTranslation()
   const key = protocolDeviationKey(entry)
-  return key && <span className="mt-1 block text-[12px] text-ink" data-testid="protocol-deviation">{t(key)}</span>
+  const attempts = attemptsDiffer(entry)
+  const levels = entry.requires?.performanceLevels
+  const kind = isSimulated(entry) ? 'simulated' : isModelled(entry) ? 'modelled' : null
+  return (
+    <>
+      {kind && <span className="mt-1 block text-[12px] text-ink" data-testid="reference-class" data-class={kind}>{t(`evaluation.class.${kind}`)}</span>}
+      {key && <span className="mt-1 block text-[12px] text-ink" data-testid="protocol-deviation">{t(key)}{protocolAssumed(entry) && ` ${t('evaluation.deviationAssumed')}`}</span>}
+      {levels && <span className="mt-1 block text-[12px] text-ink" data-testid="level-assigned">{t('evaluation.levelAssigned', { levels: levels.map((l) => t(`profile.level.${l}`)).join(' / ') })}</span>}
+      {attempts && <span className="mt-1 block text-[12px] text-ink" data-testid="attempts-deviation">{t('evaluation.attempts', attempts)}</span>}
+    </>
+  )
 }
 
-/** Eine Referenzgruppe mit dem eigenen Ergebnis darin (Konzept §17, §18). */
-export function BenchmarkRow({ comparison }: { comparison: ReferenceComparison }) {
+/**
+ * Eine Referenzgruppe mit dem eigenen Ergebnis darin (Konzept §17, §18).
+ *
+ * `rated` ist Pflicht, damit keine Stelle den Hinweis auf den Referenzstand
+ * vergisst: das eingeordnete Ergebnis, oder `null`, wenn er schon danebensteht.
+ */
+export function BenchmarkRow({ comparison, rated }: { comparison: ReferenceComparison; rated: { result: StoredResult; context: RatingContext } | null }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { entry } = comparison
   const center = centerLine(comparison, t, locale)
-  // Nur zur Orientierung: Perzentil ja, Stufe nein. Ein Band der Quelle ist keine Stufe.
+  // Nur zur Orientierung: Platz ja, Stufe nein. Ein Band der Quelle ist keine Stufe.
   const level = entry.orientationOnly ? null : ratingFromPercentile(comparison.percentile)
   return (
     <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5">
@@ -122,6 +136,7 @@ export function BenchmarkRow({ comparison }: { comparison: ReferenceComparison }
           </span>
         )}
         {readByAi(entry) && <span className="block text-[11px] text-ink-muted" data-testid="read-by-ai">{t('result.readByAi')}</span>}
+        {rated && <RuleStatusNote result={rated.result} context={rated.context} />}
       </span>
       <span className="flex items-center gap-3">
         {comparison.sdFromMean != null && (

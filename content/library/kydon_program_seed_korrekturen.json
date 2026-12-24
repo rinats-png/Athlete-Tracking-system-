@@ -1,6 +1,6 @@
 {
   "beschreibung": "Fachliche Korrekturen am Programm-Seed v4.1 (R12.15, docs/r12/sportwissenschaft.md, Prüfbögen in docs/r12/abnahmemappe/). Die Rohquelle bleibt unverändert. Jede Korrektur nennt den erwarteten alten Wert (from); passt er nicht, bricht scripts/buildLibrary.mjs ab. Der Prüfstatus (review_status) und die Kennungen sind nicht änderbar: eine Freigabe trägt nur ein Mensch ein (Regel 11). Alle Quellen sind an PubMed bzw. Crossref geprüft (Titel, Autoren, Jahr, Zeitschrift, DOI), aber nur auf Abstract-Ebene gelesen (fulltext_checked: false).",
-  "stand": "2026-12-20",
+  "stand": "2026-12-23",
   "corrections": [
     {
       "nr": 1,
@@ -42,7 +42,7 @@
         {
           "doi": "10.1249/mss.0b013e3180304570",
           "cite": "Helgerud et al. 2007, Med Sci Sports Exerc 39(4):665–671",
-          "fulltext_checked": true
+          "fulltext_checked": false
         },
         {
           "doi": "10.1007/s40279-013-0029-x",
@@ -97,7 +97,7 @@
         {
           "doi": "10.1249/mss.0b013e3180304570",
           "cite": "Helgerud et al. 2007, Med Sci Sports Exerc 39(4):665–671",
-          "fulltext_checked": true
+          "fulltext_checked": false
         }
       ],
       "grund": "DOI-Tippfehler: 10.1007/s40279-013-0029-y existiert nicht (doi.org 404, Crossref 404). Buchheit & Laursen 2013 Part I ist 10.1007/s40279-013-0029-x (PMID 23539308, Sports Med 43(5):313–338). Der Link im Plandetail führte ins Leere."
@@ -122,12 +122,12 @@
         {
           "doi": "10.3389/fphys.2014.00033",
           "cite": "Stöggl & Sperlich 2014, Front Physiol 5:33",
-          "fulltext_checked": true
+          "fulltext_checked": false
         },
         {
           "doi": "10.1007/s40279-024-02034-z",
           "cite": "Silva Oliveira et al. 2024, Sports Med 54(8):2071–2095 (Systematic Review/Meta)",
-          "fulltext_checked": true
+          "fulltext_checked": false
         }
       ],
       "grund": "Erstautor laut PubMed (PMID 38717713) und Crossref: Silva Oliveira P. Fundstelle ergänzt. Die Angabe «Volltext geprüft» stammt aus dem Seed und ist hier nicht nachprüfbar (Abnahmemappe)."
@@ -147,7 +147,7 @@
         {
           "doi": "10.1080/02701367.2004.10609174",
           "cite": "Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung)",
-          "fulltext_checked": true
+          "fulltext_checked": false
         },
         {
           "doi": "10.2165/11319770-000000000-00000",
@@ -195,7 +195,7 @@
         {
           "doi": "10.1007/s40279-017-0784-1",
           "cite": "Eddens et al. 2018, Sports Med 48(1):177–188",
-          "fulltext_checked": false
+          "fulltext_checked": true
         },
         {
           "doi": "10.1007/s40279-026-02401-y",
@@ -388,7 +388,7 @@
         {
           "doi": "10.3390/sports11020033",
           "cite": "Ojeda-Aravena et al. 2023, Sports (Basel) 11(2):33",
-          "fulltext_checked": false
+          "fulltext_checked": true
         }
       ],
       "grund": "Bisher ohne Studienquelle (R11.4, E2). Plyometrie im Kampfsport (Meta-Analyse, Ojeda-Aravena 2023): 4–12 Wochen, 2–3 Einheiten/Woche, überwiegend männlich und unter 18. Die Regel nennt 1–2 Einheiten/Woche (Abnahmemappe). Prüfstatus bleibt DRAFT_UNREVIEWED."
@@ -407,7 +407,7 @@
         {
           "doi": "10.1007/s40279-017-0784-1",
           "cite": "Eddens et al. 2018, Sports Med 48(1):177–188",
-          "fulltext_checked": false
+          "fulltext_checked": true
         },
         {
           "doi": "10.1007/s40279-026-02401-y",
@@ -456,7 +456,7 @@
         {
           "doi": "10.1080/02701367.2004.10609174",
           "cite": "Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung)",
-          "fulltext_checked": true
+          "fulltext_checked": false
         },
         {
           "doi": "10.1007/s40279-021-01636-1",
@@ -481,7 +481,7 @@
         {
           "doi": "10.1080/02701367.2004.10609174",
           "cite": "Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung)",
-          "fulltext_checked": true
+          "fulltext_checked": false
         },
         {
           "doi": "10.1007/s40279-021-01636-1",
@@ -511,7 +511,7 @@
         {
           "doi": "10.3389/fphys.2018.00247",
           "cite": "Helms et al. 2018, Front Physiol 9:247",
-          "fulltext_checked": false
+          "fulltext_checked": true
         },
         {
           "doi": "10.1519/JSC.0000000000001049",
@@ -708,6 +708,18 @@
     {"nr": 42, "test_id": "TEST_10RM_DIRECT", "field": "measurement_error_note", "from": "Ermüdungslage ~5 % (Regel 7).", "to": "Ermüdungslage (Regel 7).", "grund": "Die Messfehlerzahl hat keine Quelle (Regel 6, docs/forschung/zweitlesung/reliabilitaet.md); entfernt, kein Ersatzwert."},
     {"nr": 43, "rule_id": "MR_H4", "field": "notes", "from": "GPP-Gesundheitsgrundgerüst: allgemeine Trainingswissenschaft/Leitlinien.", "to": "GPP-Grundgerüst: allgemeine Trainingswissenschaft/Leitlinien.", "grund": "Keine medizinische Aussage (Produktdoktrin): kein Gesundheits- oder Entlastungsversprechen."},
     {"nr": 44, "rule_id": "MR_K5", "field": "quality_cutoff", "from": "Modalitätsneutral zur Gelenkentlastung; kein Ausdauer-Volumen", "to": "Modalitätsneutral; kein Ausdauer-Volumen", "grund": "Keine medizinische Aussage (Produktdoktrin): kein Gesundheits- oder Entlastungsversprechen."},
-    {"nr": 45, "plan_id": "PLN_COMBAT_STRIKING_COND_8W", "field": "conflict_guard_notes", "from": ["Hartes Sparring und HIIT nicht am selben Tag (K8: ≥ 6 h Abstand).", "Bei Hand-/Handgelenksbeschwerden: Bankdrücken → Kurzhantel-Neutralgriff.", "HIIT-Einheit entfällt in Wettkampfwoche; Basis läuft weiter."], "to": ["Hartes Sparring und HIIT nicht am selben Tag (K8: ≥ 6 h Abstand).", "HIIT-Einheit entfällt in Wettkampfwoche; Basis läuft weiter."], "grund": "Keine medizinische Aussage (Produktdoktrin): Rat bei Beschwerden gestrichen; der Hinweis wurde nirgends angezeigt."}
-  ]
+    {"nr": 45, "plan_id": "PLN_COMBAT_STRIKING_COND_8W", "field": "conflict_guard_notes", "from": ["Hartes Sparring und HIIT nicht am selben Tag (K8: ≥ 6 h Abstand).", "Bei Hand-/Handgelenksbeschwerden: Bankdrücken → Kurzhantel-Neutralgriff.", "HIIT-Einheit entfällt in Wettkampfwoche; Basis läuft weiter."], "to": ["Hartes Sparring und HIIT nicht am selben Tag (K8: ≥ 6 h Abstand).", "HIIT-Einheit entfällt in Wettkampfwoche; Basis läuft weiter."], "grund": "Keine medizinische Aussage (Produktdoktrin): Rat bei Beschwerden gestrichen; der Hinweis wurde nirgends angezeigt."},
+    {"nr": 46, "rule_id": "MR_TS1", "field": "evidence_note", "from": null, "to": "Geplanter Wechsel von Umfang und Intensität steigerte die Maximalkraft in einer Metaanalyse bei gleichem Gesamtumfang etwas stärker als gleichbleibendes Training, die Muskelmasse nicht. Die wellenförmige Form schnitt besser ab als die lineare; das zeigte sich bei Trainierten, nicht bei Untrainierten (Moesgaard 2022). Lastbereiche, Sätze, Pausen und Steigerungen hat KYDON festgelegt.", "grund": "Quellenprobe 23.12.2026 (docs/training-engine-pruefung.md): Der Hinweis sagt, was die Quellen zeigen und was KYDON festgelegt hat. Keine Dosis geändert."},
+    {"nr": 47, "rule_id": "MR_TS21", "field": "evidence_note", "from": null, "to": "21 trainierte Männer in zwei Gruppen, 8 Wochen: Die Last nach Anstrengungsgefühl zu wählen brachte ähnliche Kraftzuwächse wie feste Prozentwerte (Helms 2018). Geprüft ist die Skala mit Wiederholungen in Reserve an der Kniebeuge (Zourdos 2016). Den Deckel 7–8 hat KYDON festgelegt.", "grund": "Quellenprobe 23.12.2026 (docs/training-engine-pruefung.md): Der Hinweis sagt, was die Quellen zeigen und was KYDON festgelegt hat. Keine Dosis geändert."},
+    {"nr": 48, "rule_id": "MR_TS23", "field": "evidence_note", "from": null, "to": "In der Studie trainierten 40 mässig trainierte Männer in vier Gruppen dreimal je Woche über 8 Wochen; 4 × 4 min bei 90–95 % der maximalen Herzfrequenz steigerten die VO2max stärker als ruhiges Laufen (Helgerud 2007). KYDON plant ein- bis zweimal je Woche. Ob das gleich viel bringt, hat die Studie nicht geprüft.", "grund": "Quellenprobe 23.12.2026 (docs/training-engine-pruefung.md): Der Hinweis sagt, was die Quellen zeigen und was KYDON festgelegt hat. Keine Dosis geändert."},
+    {"nr": 49, "rule_id": "MR_K5", "field": "evidence_note", "from": "Aerobe Basis gut belegt (Seiler 2010); kampfsportspezifische Dosierung übertragen → RELATED. v4.1 von DIRECT heruntergestuft.", "to": "Leistungsstarke Ausdauersportler trainieren überwiegend locker (Seiler 2010). Auf Kampfsport ist das übertragen: Intensität, Dauer, Häufigkeit und Wochenzahl hat KYDON festgelegt.", "grund": "Quellenprobe 23.12.2026 (docs/training-engine-pruefung.md): Der Hinweis sagt, was die Quellen zeigen und was KYDON festgelegt hat. Keine Dosis geändert."},
+    {"nr": 50, "rule_id": "MR_K8", "field": "evidence_note", "from": "Concurrent-Integration: Abstandsregeln aus Praxis und allgemeiner Concurrent-Literatur.", "to": "58 Amateur-Rugbyspieler in fünf Gruppen, 7 Wochen: Mit 6 oder 24 h zwischen Kraft und Ausdauer stieg die Maximalkraft in Bankdrücken und halber Kniebeuge stärker als ohne Pause. Die maximale Sauerstoffaufnahme stieg in allen drei Gruppen, mit 24 h am stärksten (Robineau 2016). Kraft vor Ausdauer in derselben Einheit brachte in einer Metaanalyse mehr dynamische Beinkraft, aber keinen Unterschied bei statischer Kraft, Muskelmasse, Ausdauer und Körperfett (Eddens 2018). Eine neuere Übersicht fand keinen gesicherten Einfluss der Reihenfolge, nannte aber eine Tendenz für Kraft zuerst (Held 2026). Die Wochenzahl hat KYDON festgelegt.", "grund": "Quellenprobe 23.12.2026 (docs/training-engine-pruefung.md): Der Hinweis sagt, was die Quellen zeigen und was KYDON festgelegt hat. Keine Dosis geändert."},
+    {"nr": 51, "rule_id": "MR_TS21", "field": "quality_cutoff", "from": "RPE-Deckel des Plans gilt vor %-Vorgabe", "to": "RPE-Deckel des Plans gilt vor der %-Vorgabe (KYDON-Festlegung)", "grund": "Quellenprobe 23.12.2026 (docs/training-engine-pruefung.md): Festlegung von KYDON als solche benannt."},
+    {"nr": 52, "rule_id": "MR_TS23", "field": "quality_cutoff", "from": "HF in Minute 2–4 prüfen; max. 1–2×/Woche", "to": "HF in Minute 2–4 prüfen; max. 1–2×/Woche (KYDON-Festlegung)", "grund": "Quellenprobe 23.12.2026 (docs/training-engine-pruefung.md): Festlegung von KYDON als solche benannt."},
+    {"nr": 53, "rule_id": "MR_TS21", "field": "evidence_default", "from": "DIRECT", "to": "RELATED", "grund": "Quellenprobe 23.12.2026 (docs/training-engine-pruefung.md): «Direkt» trug nicht: Die Studien prüften trainierte Personen an einzelnen Übungen, nicht den Deckel und seinen Vorrang."},
+    {"nr": 54, "rule_id": "MR_TS23", "field": "evidence_default", "from": "DIRECT", "to": "RELATED", "grund": "Fachprüfung durch eine zweite Sitzung, 23.12.2026 (KI-Lesung): Helgerud 2007 prüfte 40 mässig trainierte Männer in vier Gruppen, dreimal je Woche; KYDON plant ein- bis zweimal."},
+    {"nr": 55, "rule_id": "MR_TS2", "field": "evidence_note", "from": null, "to": "Issurin beschreibt das Blockmodell in zwei Übersichten (2010, 2016); Metaanalysen sind das nicht. Vorteile gegenüber herkömmlichem Training nennt er 2016 vor allem für Blockfolgen mit mehreren Zielen, auch im Kraft- und Schnellkrafttraining. Dass jeder Block genau einen Schwerpunkt hat, hat KYDON festgelegt.", "grund": "Fachprüfung durch eine zweite Sitzung, 23.12.2026 (KI-Lesung): Zwei Übersichten desselben Autors, keine Metaanalysen; ein Schwerpunkt je Block ist Festlegung von KYDON. Keine Dosis geändert."},
+    {"nr": 56, "rule_id": "MR_TS2", "field": "quality_cutoff", "from": "Ein Fokus pro Block", "to": "Ein Fokus pro Block (KYDON-Festlegung)", "grund": "Fachprüfung durch eine zweite Sitzung, 23.12.2026 (KI-Lesung): Festlegung von KYDON als solche benannt."}
+  ],
+  "holds": []
 }

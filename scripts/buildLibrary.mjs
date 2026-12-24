@@ -6,7 +6,7 @@
  *   node scripts/buildLibrary.mjs
  *
  * Ausgabe in `src/data/library/`:
- *   exerciseRegistry.json  — 128 Übungen (Liste: Muster, Gerät, Komplexität …)
+ *   exerciseRegistry.json  — 132 Übungen (128 geliefert, 4 eigene) (Liste: Muster, Gerät, Komplexität …)
  *   exerciseTexts/<KAT>.json — Ausführung in Schritten, Muskeln, Transfer,
  *                            Quellen aus dem Fließtext als Liste
  *   programIndex.json      — Regeln, Vorlagen, Intents, Tests, Planköpfe
@@ -23,7 +23,11 @@ const root = new URL('..', import.meta.url).pathname
 const src = join(root, 'content/library')
 const out = join(root, 'src/data/library')
 
-const registry = JSON.parse(readFileSync(join(src, 'kydon_exercise_registry_128_v1_1.json'), 'utf8'))
+const registry = [
+  ...JSON.parse(readFileSync(join(src, 'kydon_exercise_registry_128_v1_1.json'), 'utf8')),
+  // Eigene Übungen, die in der Lieferung fehlen; die Rohquelle bleibt unverändert.
+  ...JSON.parse(readFileSync(join(src, 'kydon_exercise_registry_ergaenzungen.json'), 'utf8')).exercises,
+]
 const seed = JSON.parse(readFileSync(join(src, 'kydon_program_seed_v4_1.json'), 'utf8'))
 
 /**
@@ -57,7 +61,8 @@ for (const c of corrections) {
  * Prüfstatus und Kennung sind gesperrt: «geprüft» trägt nur ein Mensch ein
  * (Regel 11), nie eine Korrekturliste.
  */
-const seedCorrections = JSON.parse(readFileSync(join(src, 'kydon_program_seed_korrekturen.json'), 'utf8')).corrections
+const seedFixes = JSON.parse(readFileSync(join(src, 'kydon_program_seed_korrekturen.json'), 'utf8'))
+const seedCorrections = seedFixes.corrections
 for (const c of seedCorrections) {
   // Ziel: eine Methodenregel (`rule_id`) oder ein Test des Katalogs (`test_id`,
   // R12.15 M1) oder ein Plan (`plan_id`). Für Tests sind nur die
@@ -68,9 +73,51 @@ for (const c of seedCorrections) {
   const id = c.plan_id ?? c.test_id ?? c.rule_id
   if (!r) throw new Error(`Seed-Korrektur ${c.nr}: ${isPlan ? 'Plan' : isTest ? 'Test' : 'Regel'} ${id} fehlt`)
   const allowed = isPlan ? c.field === 'conflict_guard_notes' : isTest ? ['typical_error', 'measurement_error_note'].includes(c.field) : !['rule_id', 'method_id', 'review_status'].includes(c.field)
+  // `evidence_note` fehlt in der Rohquelle bei manchen Regeln; dann steht `from: null`.
+  if (!(c.field in r) && c.field === 'evidence_note' && !isPlan && !isTest) r.evidence_note = null
   if (!allowed || !(c.field in r)) throw new Error(`Seed-Korrektur ${c.nr}: Feld ${c.field} unzulässig`)
   if (JSON.stringify(r[c.field]) !== JSON.stringify(c.from)) throw new Error(`Seed-Korrektur ${c.nr} ${id}.${c.field}: alter Wert passt nicht`)
   r[c.field] = c.to
+}
+
+/**
+ * Zurückgehaltene Regeln (`holds`): ein fachlicher Einwand steht aus. Kein Bau
+ * bietet einen Plan mit so einer Regel an (`libraryPlanUsable`), auch nicht die
+ * Vorschau. Aufheben kann das nur die Fachprüfung, zusammen mit dem Prüfstatus.
+ */
+for (const h of seedFixes.holds) {
+  const r = seed.method_rules.find((x) => x.rule_id === h.rule_id)
+  if (!r || !h.since || !h.reason) throw new Error(`Zurückhaltung ${h.rule_id}: Regel, Datum oder Grund fehlt`)
+  r.review_hold = { since: h.since, reason: h.reason }
+}
+
+/**
+ * Spezifität je Methode im Plan: es gilt die schwächere Stufe aus Regel und
+ * Plan. Die Rohquelle nennt sie ein zweites Mal je Plan und wich an gut 30
+ * Stellen ab; meist war der Plan stärker, an vier Stellen zu Recht schwächer.
+ */
+const LEVELS = ['DIRECT', 'RELATED', 'GENERAL', 'EXTRAPOLATED']
+const weaker = (a, b) => (LEVELS.indexOf(a) >= LEVELS.indexOf(b) ? a : b)
+const levelOf = new Map(seed.method_rules.map((r) => [r.method_id, r.evidence_default]))
+for (const p of seed.plans) {
+  for (const m of Object.keys(p.evidence)) {
+    if (!levelOf.has(m)) throw new Error(`Plan ${p.plan_id}: Methode ${m} ohne Regel`)
+    if (!LEVELS.includes(p.evidence[m])) throw new Error(`Plan ${p.plan_id}: Stufe ${p.evidence[m]} unbekannt`)
+    p.evidence[m] = weaker(p.evidence[m], levelOf.get(m))
+  }
+}
+
+/**
+ * «Volltext gelesen» gilt nur, wo die Quellenprüfung es belegt; die Angabe der
+ * Rohquelle war nicht nachvollziehbar. Fehlt eine Quelle in der Prüfung, bricht der Bau ab.
+ */
+const audit = JSON.parse(readFileSync(join(root, 'docs/training-engine-pruefung.json'), 'utf8')).regeln
+for (const r of seed.method_rules) {
+  for (const ref of r.evidence_refs ?? []) {
+    const q = audit.find((a) => a.id === r.rule_id)?.quellen.find((x) => x.doi === ref.doi)
+    if (!q) throw new Error(`Quellenprüfung: ${r.rule_id} ${ref.doi} fehlt`)
+    ref.fulltext_checked = q.fulltext_geprueft
+  }
 }
 
 const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g

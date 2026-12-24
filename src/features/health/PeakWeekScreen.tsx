@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Plus, Trash2 } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { TapScale } from '@/components/ui/TapScale'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { AREA_IMAGES } from '@/data/visuals'
@@ -14,6 +15,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { ageAllows, hasConsent, peakSummary, photosOfDay } from '@/domain/health'
 import { PEAK_STAGES } from '@/lib/store/schema'
 import type { StoredPeakDay, StoredPeakWeek } from '@/lib/store/localStore'
+import { focusInvalid } from '@/lib/focusUnreadable'
 import { cn } from '@/lib/utils'
 import { localDay } from '@/domain/diary'
 
@@ -281,20 +283,20 @@ function DayPhotos({ day }: { day: string }) {
 function DayForm({ week, onSave, onDone }: { week: StoredPeakWeek; onSave: (day: StoredPeakDay) => void; onDone: () => void }) {
   const { t } = useTranslation()
   const [day, setDay] = useState(localDay)
-  const [input, setInput] = useState<{ stage?: (typeof PEAK_STAGES)[number]; weight?: string; look?: number | null; gi?: number | null; posing?: string; note?: string }>({})
+  const [input, setInput] = useState<{ stage?: (typeof PEAK_STAGES)[number]; weight?: number | null; look?: number | null; gi?: number | null; posing?: number | null; note?: string }>({})
   const existing = week.days.find((d) => d.day === day)
   const stage = input.stage ?? existing?.stage ?? 'peak'
-  const weight = input.weight ?? String(existing?.weightKg ?? '')
+  const weight = input.weight !== undefined ? input.weight : (existing?.weightKg ?? null)
   const look = input.look !== undefined ? input.look : (existing?.lookIndex ?? null)
   const gi = input.gi !== undefined ? input.gi : (existing?.giComfort ?? null)
-  const posing = input.posing ?? String(existing?.posingMin ?? '')
+  const posing = input.posing !== undefined ? input.posing : (existing?.posingMin ?? null)
   const note = input.note ?? existing?.note ?? ''
   const set = (patch: typeof input) => setInput((cur) => ({ ...cur, ...patch }))
 
-  const num = (s: string) => (s.trim() === '' ? null : Number(s.replace(',', '.')))
+  const form = useRef<HTMLDivElement>(null)
 
   return (
-    <div className="mb-3 border border-dashed border-line-strong p-3" data-testid="peak-day-form">
+    <div ref={form} className="mb-3 border border-dashed border-line-strong p-3" data-testid="peak-day-form">
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block text-[13px]">
           <span className="label-tag">{t('health.day')}</span>
@@ -302,11 +304,11 @@ function DayForm({ week, onSave, onDone }: { week: StoredPeakWeek; onSave: (day:
         </label>
         <label className="block text-[13px]">
           <span className="label-tag">{t('peak.weight')}</span>
-          <input inputMode="decimal" value={weight} onChange={(e) => set({ weight: e.target.value })} className="readout mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <CheckedNumberInput key={day} strict unit="kg" min={20} max={400} value={weight} onValue={(x) => set({ weight: x })} className="readout mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
         </label>
         <label className="block text-[13px]">
           <span className="label-tag">{t('peak.posing')}</span>
-          <input inputMode="numeric" value={posing} onChange={(e) => set({ posing: e.target.value })} className="readout mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <CheckedNumberInput key={day} strict whole unit="min" min={0} max={600} value={posing} onValue={(x) => set({ posing: x })} className="readout mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
         </label>
       </div>
       <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t('peak.stage')}>
@@ -336,15 +338,16 @@ function DayForm({ week, onSave, onDone }: { week: StoredPeakWeek; onSave: (day:
           size="sm"
           disabled={!day}
           onClick={() => {
+            if (focusInvalid(form.current)) return
             const at = new Date().toISOString()
             onSave({
               id: existing?.id ?? newId(),
               day,
               stage,
-              weightKg: num(weight),
+              weightKg: weight,
               lookIndex: look,
               giComfort: gi,
-              posingMin: posing.trim() === '' ? null : Math.round(Number(posing)),
+              posingMin: posing,
               note: note.trim().slice(0, 400),
               createdAt: existing?.createdAt ?? at,
               updatedAt: at,

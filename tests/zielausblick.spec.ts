@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 import { goalProgress, goalVariantUnclear } from '../src/domain/testGoal'
 import { retestFor, trainingFociOf } from '../src/domain/outlook'
 import type { StoredResult } from '../src/lib/store/localStore'
-import { openGuest } from './helpers'
+import { openGuest, PLAN_ON } from './helpers'
 import type { Page } from '@playwright/test'
 
 /** Zielerreichung und «Wie es weitergeht»: die Randfälle. */
@@ -20,7 +20,8 @@ function mk(slug: string, score: number | null, i: number, values: Record<string
     photo: null, createdAt: at,
   } as StoredResult
 }
-const series = (slug: string, values: number[]) => values.map((v, i) => mk(slug, v, i))
+// Der Tragetest braucht Last und Strecke, um vergleichbar zu sein.
+const series = (slug: string, values: number[]) => values.map((v, i) => mk(slug, v, i, slug === 'farmers_carry' ? { loadKg: 24, distanceM: 40 } : {}))
 
 test.describe('Zielerreichung: Randfälle', () => {
   test('100 % steht nur da, wenn das Ziel erreicht ist', () => {
@@ -64,9 +65,9 @@ test.describe('Zielerreichung: Randfälle', () => {
 
   test('andere Messvariante zählt nicht mit: gerechnet wird in der der jüngsten Messung der Reihe', () => {
     const results = [
-      mk('farmers_carry', 20, 0, { loadKg: 24 }),
-      mk('farmers_carry', 30, 1, { loadKg: 24 }),
-      mk('farmers_carry', 90, 2, { loadKg: 40 }),
+      mk('farmers_carry', 20, 0, { loadKg: 24, distanceM: 40 }),
+      mk('farmers_carry', 30, 1, { loadKg: 24, distanceM: 40 }),
+      mk('farmers_carry', 90, 2, { loadKg: 40, distanceM: 40 }),
     ]
     expect(goalProgress(results.slice(0, 2), 'farmers_carry', 100)).toMatchObject({ current: 30, start: 20, count: 2 })
     expect(goalProgress(results, 'farmers_carry', 100)).toMatchObject({ current: 90, count: 1, percent: null })
@@ -82,13 +83,26 @@ test.describe('Zielerreichung: Randfälle', () => {
 test.describe('Wie es weitergeht: Fachlogik', () => {
   const settings = { remindersEnabled: false, reminderIntervalDays: {} as Record<string, number> }
 
-  test('Termin zählt ab der jüngsten Messung derselben Variante, nur mit eigenem Abstand', () => {
-    const results = [mk('farmers_carry', 20, 0, { loadKg: 24 }), mk('farmers_carry', 90, 1, { loadKg: 40 })]
-    // Ohne eigene Angabe wird kein Abstand genannt: keiner ist belegt.
-    expect(retestFor(results, results[0], settings)).toBeNull()
-    const own = { ...settings, reminderIntervalDays: { farmers_carry: 7 } }
-    expect(retestFor(results, results[0], own, new Date(START))).toEqual({ dueDay: '2026-01-12', intervalDays: 7, due: false })
-    expect(retestFor(results, results[0], own, new Date('2026-03-01T10:00:00Z'))).toMatchObject({ due: true })
+  test('Abstand und Termin sind die der Erinnerung; ausgeschaltet ohne Datum', () => {
+    const results = [mk('farmers_carry', 20, 0, { loadKg: 24, distanceM: 40 })]
+    expect(retestFor(results, results[0], settings, new Date(START))).toEqual({ intervalDays: 42, own: false, dueDay: null, due: false })
+    const on = { remindersEnabled: true, reminderIntervalDays: {} }
+    expect(retestFor(results, results[0], on, new Date(START))).toEqual({ intervalDays: 42, own: false, dueDay: '2026-02-16', due: false })
+    const own = { remindersEnabled: true, reminderIntervalDays: { farmers_carry: 7 } }
+    expect(retestFor(results, results[0], own, new Date('2026-03-01T10:00:00Z'))).toEqual({ intervalDays: 7, own: true, dueDay: '2026-01-12', due: true })
+  })
+
+  test('der Termin ist der örtliche Kalendertag, nicht der der Weltzeit', () => {
+    const vorher = process.env.TZ
+    process.env.TZ = 'America/New_York'
+    try {
+      // 1. Juli, 21 Uhr in New York.
+      const r = { ...mk('farmers_carry', 20, 0, { loadKg: 24 }), performedAt: '2026-07-02T01:00:00.000Z' }
+      expect(retestFor([r], r, { remindersEnabled: true, reminderIntervalDays: {} })!.dueDay).toBe('2026-08-12')
+    } finally {
+      if (vorher === undefined) delete process.env.TZ
+      else process.env.TZ = vorher
+    }
   })
 
   test('ohne Wert kein Termin; Themen nur aus den Fähigkeiten des Tests', () => {
@@ -112,12 +126,18 @@ test.describe('Wie es weitergeht: Bildschirm', () => {
     await page.goto('/ergebnis/plank_hold-0', { waitUntil: 'domcontentloaded' })
 
     const outlook = page.getByTestId('outlook')
-    await expect(outlook.getByTestId('outlook-retest')).toContainText('kein Abstand belegt')
+    await expect(outlook.getByTestId('outlook-retest')).toContainText('KYDON-Vorgabe: alle 42 Tage – nicht wissenschaftlich belegt')
+    await expect(outlook.getByTestId('outlook-retest')).toContainText('Die Erinnerung ist ausgeschaltet')
     await expect(outlook.getByTestId('outlook-reliability')).toContainText('Momentaufnahme')
-    await expect(outlook.getByTestId('outlook-training')).toContainText('Keine Trainingsempfehlung')
-    await outlook.locator('[data-testid^="outlook-focus-"]').first().click()
-    await expect(page.getByTestId('search-screen')).toBeVisible()
-    await page.goBack()
+    if (PLAN_ON) {
+      await expect(outlook.getByTestId('outlook-training')).toContainText('Keine Trainingsempfehlung')
+      await outlook.locator('[data-testid^="outlook-focus-"]').first().click()
+      await expect(page.getByTestId('search-screen')).toBeVisible()
+      await page.goBack()
+    } else {
+      // Ohne Trainingsbereich führt kein Weg dorthin.
+      await expect(outlook.getByTestId('outlook-training')).toHaveCount(0)
+    }
 
     await page.getByRole('button', { name: 'Ziel setzen' }).click()
     await page.getByPlaceholder('min').fill('2')
@@ -163,6 +183,22 @@ test.describe('Zielanzeige: behobene Fehler', () => {
     await expect(page.getByTestId('goal-certainty')).toHaveCount(0)
   })
 
+  test('was gemessen wurde steht am Ergebnis; ohne passende Trainingsinhalte sagt der Abschnitt das', async ({ page }) => {
+    await zeige(page, series('reaction_simple_tap', [250]), { reaction_simple_tap: 200 }, 'reaction_simple_tap-0')
+    await expect(page.getByTestId('result-measures')).not.toBeEmpty()
+    await expect(page.getByTestId('outlook-training')).toContainText('keine Trainingsinhalte')
+    await expect(page.getByTestId('outlook-training').getByRole('link')).toHaveCount(0)
+  })
+
+  test('ohne jede Vergleichsgruppe: Erklärung da, keine leere Stufenskala, Absage höchstens einmal', async ({ page }) => {
+    await zeige(page, [40, 41].map((v, i) => mk('farmers_carry', v, i, { loadKg: 24, distanceM: 40 })), { farmers_carry: 60 }, 'farmers_carry-1')
+    await expect(page.getByTestId('result-measures')).toContainText('Was diese Kennzahl ist', { ignoreCase: true })
+    await expect(page.getByTestId('development-retest')).toBeVisible()
+    const text = await page.locator('main').innerText()
+    expect(text).not.toMatch(/Schwach\s+Durchschnitt/)
+    expect((text.match(/keine belastbare Referenz|keine publizierte Vergleichsgruppe|Keine belastbare Gesellschaftsreferenz/g) ?? []).length).toBeLessThanOrEqual(1)
+  })
+
   test('lange Zeiten stehen als Minuten und Sekunden', async ({ page }) => {
     await zeige(page, series('plank_hold', [90]), { plank_hold: 120 }, 'plank_hold-0')
     await expect(page.getByText(/2:00/)).toBeVisible()
@@ -180,8 +216,8 @@ test('ein voreingestellter Abstand heisst in jeder Sprache KYDON-Vorgabe', () =>
 })
 
 test('verschiedene Messvarianten: die Variante des Ziels ist offen', () => {
-  const gleich = [mk('farmers_carry', 30, 0, { loadKg: 24 }), mk('farmers_carry', 28, 1, { loadKg: 24 })]
+  const gleich = [mk('farmers_carry', 30, 0, { loadKg: 24, distanceM: 40 }), mk('farmers_carry', 28, 1, { loadKg: 24, distanceM: 40 })]
   expect(goalVariantUnclear(gleich, gleich[1])).toBe(false)
-  const gemischt = [...gleich, mk('farmers_carry', 80, 2, { loadKg: 40 })]
+  const gemischt = [...gleich, mk('farmers_carry', 80, 2, { loadKg: 40, distanceM: 40 })]
   expect(goalVariantUnclear(gemischt, gemischt[1])).toBe(true)
 })

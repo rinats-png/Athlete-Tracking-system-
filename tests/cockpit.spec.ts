@@ -87,7 +87,7 @@ test.describe('Wirkung — Mittel danach gegen Mittel davor, gegen die Schwankun
 
   test('eine Entscheidung mit Messgrösse bekommt ihre Fenster aus dem Tagebuch', () => {
     const diary: StoredDiaryEntry[] = []
-    for (let i = -20; i <= 10; i++) diary.push(entry(day(i), { sleepHours: i < 0 ? 7 : 8 }))
+    for (let i = -20; i <= 10; i++) diary.push(entry(day(i), { sleepHours: i < 0 ? 7 + 0.1 * ((i * i) % 3) : 8 }))
     const d: StoredDecision = {
       id: 'd1', decidedOn: '2026-03-31', trigger: 'sleep_below_baseline', area: 'recovery', observation: '', decision: 'Bildschirm ab 22 Uhr aus',
       rationale: '', expected: '', reviewOn: '2026-04-28', actual: '', status: 'open', metric: { kind: 'diary', key: 'sleepHours' },
@@ -96,8 +96,10 @@ test.describe('Wirkung — Mittel danach gegen Mittel davor, gegen die Schwankun
     const r = decisionEffect(d, diary, [], [], '2026-04-10')
     expect(r?.before?.n).toBe(20)
     expect(r?.after?.n).toBe(11)
-    // Davor exakt konstant → Streuung 0 → jede Änderung liegt darüber.
     expect(r?.verdict).toBe('above_noise_up')
+    // Davor exakt konstant: Schwankung unbekannt, also kein Urteil.
+    const flat = diary.map((e) => (e.day < '2026-03-31' ? { ...e, sleepHours: 7 } : e))
+    expect(decisionEffect(d, flat, [], [], '2026-04-10')?.verdict).toBe('no_scatter')
     // Ohne Messgrösse gibt es keine Rechnung — und das ist erlaubt.
     expect(decisionEffect({ ...d, metric: null }, diary, [], [])).toBeNull()
   })

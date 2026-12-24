@@ -16,7 +16,7 @@ import {
 import { deriveMetrics } from '../src/lib/metrics/derive'
 import { getTest } from '../src/data/testCatalog'
 import { bestE1rmInWorkout, blockCompare, e1rm, e1rmReliable, E1RM_RELIABLE_MAX_REPS, exerciseSummary } from '../src/domain/training'
-import { REPS_RELIABLE_LIMIT } from '../src/domain/validation'
+import { REPS_RELIABLE_LIMIT } from '../src/domain/inputValidation'
 import { DETECTION_FACTOR, typicalErrorPercent } from '../src/domain/change'
 import { loadSummary } from '../src/domain/load'
 import { rmssd } from '../src/domain/hrv'
@@ -264,7 +264,7 @@ test.describe('Übergreifende Steuerung', () => {
 
 test.describe('Regel 11: Trainingsregeln nur mit Quelle und Prüfung ohne Vorschau', () => {
   const rule = (id: string, reviewed: boolean, refs: number): MethodRule =>
-    ({ rule_id: id, review_status: reviewed ? 'REVIEWED' : 'DRAFT_UNREVIEWED', evidence_refs: Array.from({ length: refs }, () => ({ doi: '10.1000/x', cite: 'x', fulltext_checked: true })) }) as unknown as MethodRule
+    ({ rule_id: id, review_status: reviewed ? 'REVIEWED' : 'DRAFT_UNREVIEWED', evidence_refs: Array.from({ length: refs }, () => ({ doi: '10.1000/x', cite: 'x', fulltext_checked: true })), ...(reviewed ? { reviewed_role: 'Sportwissenschaft', reviewed_on: '2026-12-01' } : {}) }) as unknown as MethodRule
   const plan = (ids: string[]): PlanHead => ({ plan_id: 'P', method_rule_ids: ids }) as unknown as PlanHead
 
   test('Regression: ein Plan ohne Regeln gilt nicht als geprüft', () => {
@@ -277,6 +277,14 @@ test.describe('Regel 11: Trainingsregeln nur mit Quelle und Prüfung ohne Vorsch
     expect(planReviewed(plan(['A', 'B']), rules)).toBe(false)
     expect(planReviewed(plan(['A', 'C']), rules)).toBe(false)
     expect(planReviewed(plan(['A', 'X']), rules)).toBe(false)
+  })
+
+  test('MR-1: ohne Rolle oder ohne gültigen Tag gilt die Regel als ungeprüft', () => {
+    for (const part of [{ reviewed_role: undefined }, { reviewed_role: null }, { reviewed_role: '  ' }, { reviewed_on: undefined }, { reviewed_on: '' }, { reviewed_on: '2026-02-30' }, { reviewed_on: 'gestern' }]) {
+      const rules = [{ ...rule('A', true, 1), ...part }]
+      expect(planReviewed(plan(['A']), rules), JSON.stringify(part)).toBe(false)
+      expect(libraryPlanUsable(plan(['A']), rules, 'live'), JSON.stringify(part)).toBe(false)
+    }
   })
 
   test('Regression: ohne Vorschauschalter nur geprüfte Bibliothekspläne', () => {

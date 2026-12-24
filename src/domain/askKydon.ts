@@ -1,14 +1,16 @@
+import { resultDay } from '@/domain/diary'
 import { ratingContextOf } from '@/domain/rating'
-import { judgedChange } from '@/domain/performanceAssessment'
-import { confidenceScore } from '@/domain/analytics'
+import { judgedChange, type JudgedChange } from '@/domain/performanceAssessment'
+import { heldFact } from '@/domain/changeSituation'
 import { comparableResults, type ChangeReport } from '@/domain/change'
 import { overdueTests, type ReminderSettings } from '@/domain/reminders'
-import { athleteToday, dataConfidence, recentChanges, type ConfidenceLevel } from '@/domain/performanceView'
+import { changeCounts, athleteToday, basisFacts, basisSummary, recentChanges } from '@/domain/performanceView'
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
+import { latestComparable } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { statedMethod } from '@/domain/protocolMatch'
-import { variantKeyOf } from '@/domain/testVariants'
+import { variantKeyOf } from '@/domain/testVariantEntry'
 import { isPendingAxis } from '@/data/profileAxes'
 
 /**
@@ -65,7 +67,7 @@ export interface AskInput {
 }
 
 const fact = (key: string, params: Record<string, FactValue> = {}): Fact => ({ key, params })
-const day = (iso: string) => iso.slice(0, 10)
+const day = resultDay
 
 /** Tests, zu denen es mindestens eine bewertete Messung gibt — die Auswahl für Fragen mit Test. */
 export function askableTests(results: StoredResult[]): string[] {
@@ -88,7 +90,7 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       if (!slug || s.length === 0) return base([fact('noMeasurements')], '/tests', true)
       const test = getTest(slug)
       const unit = test?.primaryUnit ?? ''
-      const last = s[s.length - 1]
+      const last = latestComparable(s)!
       // Verglichen wird nur unter dem Protokoll der jüngsten Messung.
       const same = comparableResults(results, slug, undefined, last)
       const first = same[0]
@@ -97,15 +99,17 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       if (same.length === 1) return base([...facts, fact('single', { value: last.score as number, unit, day: day(last.performedAt) }), fact('otherProtocol', { n: s.length - 1 })], `/verlauf/test/${slug}`)
       const rep = judgedChange(results, last, ratingContextOf(athlete.profile))
       facts.push(fact('firstLast', { first: first.score as number, last: last.score as number, unit, firstDay: day(first.performedAt), lastDay: day(last.performedAt) }))
-      facts.push(...verdictFacts(slug, rep))
+      facts.push(...verdictFacts(slug, rep), ...heldFacts(slug, rep))
       if (s.length > same.length) facts.push(fact('otherProtocol', { n: s.length - same.length }))
       return base(facts, `/verlauf/test/${slug}`)
     }
     case 'changed': {
-      const proven = recentChanges(results, 10, ratingContextOf(athlete.profile)).filter((c) => c.report.verdict === 'better' || c.report.verdict === 'worse')
-      if (proven.length === 0) return base([fact('noneProven')], '/verlauf', true)
+      const all = recentChanges(results, Infinity, ratingContextOf(athlete.profile))
+      const proven = all.filter((c) => c.report.verdict === 'better' || c.report.verdict === 'worse').slice(0, 10)
+      const held = all.flatMap((c) => heldFacts(c.slug, c.report)).slice(0, 10)
+      if (proven.length === 0) return held.length > 0 ? base(held, '/verlauf') : base([fact('noneProven')], '/verlauf', true)
       return base(
-        proven.map((c) => fact('changed', { slug: c.slug, verdict: c.report.verdict, ...changeNumbers(c.slug, c.report) })),
+        [fact('changedOf', changeCounts(all)), ...proven.map((c) => fact('changed', { slug: c.slug, verdict: c.report.verdict, ...changeNumbers(c.slug, c.report) })), ...held],
         '/verlauf',
       )
     }
@@ -118,7 +122,7 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
     case 'whyUnchanged': {
       const s = slug ? series(results, slug) : []
       if (!slug || s.length === 0) return base([fact('noMeasurements')], '/tests', true)
-      const last = s[s.length - 1]
+      const last = latestComparable(s)!
       const rep = judgedChange(results, last, ratingContextOf(athlete.profile))
       if (rep.verdict === 'first') return base([rep.otherProtocol > 0 ? fact('otherProtocol', { n: rep.otherProtocol }) : fact('first')], `/verlauf/test/${slug}`)
       if (rep.verdict === 'unknown_error') return base([fact('errorUnknown', { points: rep.points }), fact('change', changeNumbers(slug, rep))], `/verlauf/test/${slug}`)
@@ -126,6 +130,7 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
         return base(
           [
             fact('withinNoise', { points: rep.points, ...changeNumbers(slug, rep) }),
+            ...heldFacts(slug, rep),
           ],
           `/verlauf/test/${slug}`,
         )
@@ -163,10 +168,8 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       return base(differing, '/verlauf')
     }
     case 'confidence': {
-      const conf = dataConfidence(results, asOf, athlete.profile)
-      const facts: Fact[] = [fact('level', { level: conf.level as ConfidenceLevel, score: Math.round(conf.score) })]
-      if (conf.level !== 'INSUFFICIENT') for (const c of confidenceScore(results, asOf, athlete.profile).components) facts.push(fact('component', { name: c.key, value: Math.round(c.value * 100) }))
-      return base(facts, '/performance', conf.level === 'INSUFFICIENT')
+      const basis = basisSummary(athlete.profile.disciplineId, results, ratingContextOf(athlete.profile), asOf)
+      return base([fact('basis', basisFacts(basis))], '/performance', basis.measured === 0)
     }
   }
 }
@@ -181,6 +184,8 @@ export function changeNumbers(slug: string, report: ChangeReport): { amount: num
   const r2 = (n: number | null) => Math.round(Math.abs(n ?? 0) * 100) / 100
   return { amount: r2(report.difference), limit: r2(report.detectable), unit: getTest(slug)?.primaryUnit ?? '' }
 }
+
+const heldFacts = (slug: string, { held }: JudgedChange): Fact[] => (held ? [heldFact(slug, held)] : [])
 
 function verdictFacts(slug: string, report: ChangeReport): Fact[] {
   const { verdict } = report

@@ -1,7 +1,8 @@
-import { isEstimatedMax, sameProtocol } from '@/domain/protocolMatch'
+import { isEstimatedMax, incomparableReason, sameProtocol } from '@/domain/protocolMatch'
 import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
 import { ageAt } from '@/domain/age'
+import { entryHints } from '@/domain/entryHints'
 import { criticalSpeedFromRuns, CS_MAX_SECONDS, CS_MIN_SECONDS } from '@/domain/fieldPhysiology'
 import { lowEffortIsFine, SUBMAXIMAL_RPE } from '@/domain/testEffort'
 
@@ -24,6 +25,9 @@ export interface QualityAssessment {
   reasons: string[]
 }
 
+/** Hauptwerte, die aus dem Puls am Ende und nach der Pause gerechnet sind. */
+const HR_SCORED = new Set(['hrDropBpm', 'sjft_index', 'swft_index', 'dickson_index'])
+
 /** Mindestabweichung vom eigenen Mittel, ab der ein Wert überhaupt auffällt. */
 const RELATIVE_OUTLIER_FLOOR = 0.25
 
@@ -44,10 +48,23 @@ export function assessQuality(result: StoredResult, person?: QualityPerson): Qua
   let status: QualityStatus = 'valid'
 
   if (!test) return { status: 'incomplete', reasons: ['quality.unknownTest'] }
+  // Der Puls zählt nur, wo der Wert daraus gerechnet ist; beim Grappling-Zirkel steht er daneben.
+  const hints = entryHints(result.testSlug, result.values, result.bodyWeightKg)
+    .map((hint) => hint.messageKey)
+    .filter((key) => key !== 'quality.hrRise' || HR_SCORED.has(test.primaryMetric))
+  // Sicht aus storedRules: nach einer früheren Regel gespeichert.
+  const old = 'formerly' in result ? ['quality.storedUnderOldRule'] : []
   if (result.score == null) {
-    return { status: 'incomplete', reasons: ['quality.noScore', ...criticalRunReasons(result)] }
+    return { status: 'incomplete', reasons: ['quality.noScore', ...hints, ...criticalRunReasons(result), ...old] }
   }
-  reasons.push(...criticalRunReasons(result))
+  reasons.push(...hints, ...criticalRunReasons(result), ...old)
+
+  // Mit nichts vergleichbar: fehlende Vorgabe (nachtragbar unter «Wert korrigieren»), nicht nachprüfbar, unmögliche Zeit oder Sprungprofil.
+  const incomparable = incomparableReason(result)
+  if (incomparable) {
+    if (!reasons.includes(incomparable)) reasons.push(incomparable)
+    status = incomparable === 'quality.missingCondition' || incomparable === 'quality.unverifiable' || incomparable === 'quality.exerciseUnknown' ? 'incomplete' : 'questionable'
+  }
 
   // Relativkraft ohne Körpergewicht ist schlicht nicht berechenbar.
   if (test.requiresBodyWeight && result.bodyWeightKg == null) {
@@ -76,6 +93,8 @@ export function assessQuality(result: StoredResult, person?: QualityPerson): Qua
     status = 'questionable'
   }
 
+  if (hints.length > 0) status = 'questionable'
+
   return { status, reasons }
 }
 
@@ -94,7 +113,7 @@ function criticalRunReasons(result: StoredResult): string[] {
 }
 
 /** Tests, die per Protokoll bis zur Ausbelastung gehen. */
-function isMaximalTest(slug: string): boolean {
+export function isMaximalTest(slug: string): boolean {
   const test = getTest(slug)
   if (!test || lowEffortIsFine(slug)) return false
   return test.category === 'max_strength' || test.protocol.mode === 'attempts' || test.category === 'endurance'

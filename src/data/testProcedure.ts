@@ -19,7 +19,7 @@
  */
 
 import type { ProtocolMode, TestDefinition } from './testCatalog'
-import { protocolSpecFor } from './protocolV1'
+import { protocolSpecFor } from './protocolTexts'
 import { LIBRARY_PROCEDURES, isCompleteProcedure } from './testProcedureLibrary'
 
 import type { Localized } from '@/i18n/pick'
@@ -935,8 +935,8 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
     ],
     standardise: [
       bi(
-        'Dieselbe Abbruchregel anwenden: einmal beim ersten Absinken, einmal nach einer Korrektur — das sind zwei verschiedene Tests.',
-        'Apply the same stop rule: at the first drop, or after one correction — those are two different tests.',
+        'Jedes Mal dieselbe Abbruchregel anwenden. Jede Abbruchregel ist ein eigener Test.',
+        'Apply the same stop rule every time. Each stop rule is its own test.',
       ),
       bi(
         'Unterlage und Fussabstand gleich halten.',

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON, querBlickDannHochkant, SKIP_ADVICE, ADVICE_OFF_REASON, PLAN_LIVE } from './helpers'
 import { planBlock, type PlanInput } from '../src/domain/trainingPlan'
 import { adoptBlock, blockEndDay, blockReport, blockWeek, mondayOnOrAfter, openSessionsOn, overrideSession, weekChecks, weekdayOf } from '../src/domain/trainingBlock'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
@@ -8,7 +8,7 @@ import type { StoredResult } from '../src/lib/store/localStore'
 
 /** Etappe 10: Trainingsblock, Coach Override, Wochenprüfung, Block-Bericht, Player. */
 
-const row = (dimension: RequirementRow['dimension'], measurements: number): RequirementRow => ({ axisId: String(dimension), dimension, requirement: 0.9, score: 30, leverage: 50, open: true, measurements, evidence: 'strong' })
+const row = (dimension: RequirementRow['dimension'], measurements: number): RequirementRow => ({ axisId: String(dimension), dimension, requirement: 0.9, score: 30, leverage: 50, open: true, measurements, measured: true, evidence: 'strong' })
 const input: PlanInput = { family: 'combat_grappling', phase: 'BUILD', trainingAgeYears: 5, availableDays: [1, 2, 3, 4, 6], fixedSessions: [{ day: 5, kind: 'hard_rounds' }], maxSessionMinutes: null, gaps: [row('endurance', 3), row('power', 2)], hrMaxPlausible: true, mode: 'preview' }
 const NOW = '2026-10-04T09:00:00.000Z'
 const mk = () => adoptBlock(planBlock(input), { id: 'b1', family: 'combat_grappling', disciplineId: 'judo', phase: 'BUILD', startDay: '2026-10-04', now: NOW })
@@ -156,6 +156,7 @@ test.describe('Block: Bildschirme', () => {
 
   test('Block zu Ende: nächste Phase vorgeschlagen, Plan öffnet damit; abgeschlossen bleibt zur Ansicht', async ({ page }) => {
     test.skip(!PLAN_ON, PLAN_OFF_REASON)
+    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
     await prepare(page)
     await page.evaluate((list) => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -171,8 +172,14 @@ test.describe('Block: Bildschirme', () => {
     await expect(page.getByTestId('block-next')).toBeVisible()
     await expect(page.getByTestId('block-next-missing')).toBeVisible()
     await page.getByTestId('block-next-plan').click()
-    await expect(page).toHaveURL(/\/plan\/neu\?phase=SPECIFIC/)
-    await expect(page.getByTestId('plan-phase')).toHaveValue('SPECIFIC')
+    if (PLAN_LIVE) {
+      // Im Betrieb bleibt das Bewertungstor gesperrt; die vorgeschlagene Phase geht dabei nicht verloren.
+      await expect(page).toHaveURL(/\/plan\/pruefung\?phase=SPECIFIC$/)
+      await expect(page.getByTestId('gate-closed')).toBeVisible()
+    } else {
+      await expect(page).toHaveURL(/\/plan\/neu\?phase=SPECIFIC/)
+      await expect(page.getByTestId('plan-phase')).toHaveValue('SPECIFIC')
+    }
     await page.goto('/plan/block', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('block-close').click()
     await expect(page.getByTestId('block-closed')).toBeVisible()
@@ -206,6 +213,7 @@ test.describe('Block: Bildschirme', () => {
     await page.getByTestId('player-toggle').click()
     // Start öffnet die Intervalle im Vollbild (Ansatz A).
     await expect(page.getByTestId('player-stage')).toBeVisible()
+    await querBlickDannHochkant(page, ['player-toggle'])
     await expect.poll(async () => (await page.getByTestId('player-clock').innerText())).not.toBe('4:00')
     await page.getByTestId('player-toggle').click()
     await page.getByTestId('player-stage-close').click()

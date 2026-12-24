@@ -1,5 +1,9 @@
+import { unvaluedAxis } from '@/domain/uncounted'
+import { basisSummary } from '@/domain/performanceView'
+import { basisLine } from '@/features/shared/basisLine'
 import { MIN_AXES_FOR_SCORE, unratedAxesBlocking } from '@/domain/performanceScore'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
+import { isApproachWatt } from '@/domain/metricContract'
 import { JudgedLimit } from '@/features/shared/JudgedLimit'
 import { useMemo } from 'react'
 import { MethodLine } from '@/features/shared/MethodMark'
@@ -12,15 +16,19 @@ import { coreSlugs, disciplineById } from '@/data/sportProfiles'
 import { FORMULA_REGISTRY } from '@/domain/formulaRegistry'
 import { isMetricShown } from '@/domain/retiredMetrics'
 import { resultsForAssessment, coveredDimensions, missingDimensions } from '@/domain/assessment'
-import { baselineComparisons, confidenceScore, testTrend } from '@/domain/analytics'
+import { baselineComparisons, testTrend } from '@/domain/analytics'
 import { buildInsights } from '@/domain/insights'
+import { adviceMode } from '@/lib/adviceMode'
 import { assessQuality } from '@/domain/dataQuality'
 import { radarProfile } from '@/lib/scoring'
 import { ageAt } from '@/domain/age'
-import { isModelPercentile, percentileShort, selectForResult } from '@/domain/referenceSelection'
+import { isModelled } from '@/domain/referenceClass'
+import { isModelPercentile, selectForResult } from '@/domain/referenceSelection'
+import { rankShort } from '@/domain/rankDisplay'
 import { getTest } from '@/data/testCatalog'
 import type { JudgedComparison } from '@/domain/change'
 import { formatDate, formatNumber } from '@/lib/format'
+import { heldText } from '@/features/shared/situationText'
 import { axisLabel } from '@/data/profileAxes'
 import { activeFocuses, focusOutcome } from '@/domain/trainingFocus'
 import { formatChange, formatResultValue } from '@/lib/resultView'
@@ -30,18 +38,19 @@ import { RadarProfile } from '@/components/charts/RadarProfile'
 import { SportArt } from '@/components/signature/SportArt'
 import { compareAssessments } from '@/domain/analytics'
 import { coverageByDimension } from '@/domain/benchmark'
+import { coverageLine } from '@/features/shared/coverageLine'
 import { ReadinessBreakdown } from '@/features/assessments/ReadinessBreakdown'
 import { getTest as lookupTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
-import { RuleStatusNote } from '@/features/report/RuleStatusNote'
+import { RuleStatusNote } from '@/features/shared/RuleStatusNote'
 import { localDay } from '@/domain/diary'
 import { plannedRetests } from '@/domain/reminders'
 import { athleteNames } from '@/domain/athleteName'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { ratingContextOf } from '@/domain/referenceSelection'
-import { isOutdatedProtocol } from '@/domain/protocolRevision'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
 
 /**
  * Diagnostikbericht.
@@ -56,11 +65,14 @@ import { isOutdatedProtocol } from '@/domain/protocolRevision'
  * Der Bericht ist ausdrücklich kein Marketingdokument: er nennt seine
  * Lücken, die Belegstärke jeder Aussage und die Herkunft der Referenzwerte.
  */
+/** Gründe, die erklären, warum eine Zeile keinen oder keinen vergleichbaren Wert hat. */
+const WHY_NO_VALUE = new Set(['quality.noScore', 'quality.storedUnderOldRule', 'quality.unverifiable', 'quality.brickTotal', 'quality.missingCondition', 'quality.rsiNoHeight'])
+
 export function ReportScreen() {
   const { id } = useParams()
   const { t, i18n } = useTranslation()
   const locale = useLocale()
-  const { data, athleteNotes, focuses, athletes, activeAthleteId } = useAppData()
+  const { data, coachMaxAge, athleteNotes, focuses, athletes, activeAthleteId } = useAppData()
   const verdictNote = (j: JudgedComparison) => t(`athleteToday.changes.verdict.${j.verdict}`)
   // Anforderungskontur der Disziplin, sofern eine gewählt ist.
   const discipline = disciplineById(data.profile.disciplineId ?? '')
@@ -78,18 +90,19 @@ export function ReportScreen() {
     data.profile,
   ])
   const insights = useMemo(
-    () => buildInsights(axes, data.results, data.assessments, data.profile),
+    () => buildInsights(axes, data.results, data.assessments, data.profile, new Date(), adviceMode()),
     [axes, data.results, data.assessments, data.profile],
   )
   const openFocuses = useMemo(() => activeFocuses(focuses), [focuses])
-  const confidence = useMemo(() => confidenceScore(data.results, new Date(), data.profile), [data.results, data.profile])
+  const basis = useMemo(() => basisSummary(data.profile.disciplineId, data.results, ratingContextOf(data.profile), new Date(), coachMaxAge), [data.results, data.profile, coachMaxAge])
   const comparisons = useMemo(() => baselineComparisons(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
 
   const covered = coveredDimensions(results)
   const missing = missingDimensions(results)
   const coverage = useMemo(() => coverageByDimension(data.results), [data.results])
   const usedFormulas = useMemo(() => {
-    const keys = new Set(results.flatMap((r) => Object.keys(r.metrics ?? {})))
+    // Wattwerte, die ein Test nicht (mehr) führt, stehen nirgends; dann auch keine Formel.
+    const keys = new Set(results.flatMap((r) => Object.keys(r.metrics ?? {}).filter((k) => !k.startsWith('peak_power_w') || (!isApproachWatt(r, k) && getTest(r.testSlug)?.derivedMetrics.includes(k)))))
     return FORMULA_REGISTRY.filter((f) => keys.has(f.metricKey) && isMetricShown(f.metricKey))
   }, [results])
 
@@ -269,8 +282,8 @@ export function ReportScreen() {
               label={t('report.axesCovered')}
               value={`${covered.length} / ${PERFORMANCE_DIMENSIONS.length}`}
             />
-            <CoverField label={t('analysis.confidence')} value={`${confidence.score} / 100`} />
           </dl>
+          <p className="mt-3 text-[13px]" data-testid="report-basis">{basisLine(t, basis)}</p>
         </div>
       </section>
 
@@ -281,16 +294,22 @@ export function ReportScreen() {
             label={t('report.axesCovered')}
             value={`${covered.length} / ${PERFORMANCE_DIMENSIONS.length}`}
           />
-          <Figure label={t('analysis.confidence')} value={`${confidence.score} / 100`} />
           <Figure
             label={t('insights.nextAssessment')}
             value={nextDate ? formatDate(nextDate, locale) : '—'}
           />
         </dl>
+        <p className="mt-2 text-[13px]">{basisLine(t, basis)}</p>
 
-        {missing.length > 0 && (
+        {missing.some((d) => unvaluedAxis(results, d)) && (
           <p className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
-            {t('report.gaps', { axes: missing.map((d) => t(`dimensions.${d}`)).join(', ') })}
+            {t('analysis.unvaluedNote', { axes: missing.filter((d) => unvaluedAxis(results, d)).map((d) => t(`dimensions.${d}`)).join(', ') })}
+          </p>
+        )}
+
+        {missing.some((d) => !unvaluedAxis(results, d)) && (
+          <p className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
+            {t('report.gaps', { axes: missing.filter((d) => !unvaluedAxis(results, d)).map((d) => t(`dimensions.${d}`)).join(', ') })}
           </p>
         )}
         {notMeasured.length > 0 && (
@@ -319,13 +338,13 @@ export function ReportScreen() {
       </Section>
 
       <Section no={++sectionNo} title={t('coverage.title')}>
+        <p className="mb-2 text-[13px]">{coverageLine(t, data.profile.disciplineId, data.results)}</p>
         <div tabIndex={0} className="overflow-x-auto print:overflow-visible">
         <table className="report-table text-[12px]">
           <thead>
             <tr>
               <th scope="col">{t('table.dimension')}</th>
               <th scope="col">{t('coverage.title')}</th>
-              <th scope="col" aria-hidden />
               <th scope="col">{t('report.testsMeasured')}</th>
             </tr>
           </thead>
@@ -335,7 +354,6 @@ export function ReportScreen() {
                 <th scope="row" className="text-left font-normal">
                   {t(`dimensions.${entry.dimension}`)}
                 </th>
-                <td className="num">{entry.percent} %</td>
                 <td>
                   {/* Dieselben zwei Zeichen wie in den Diagrammen: Streifen
                       für das Belegte, Schraffur für das Fehlende. */}
@@ -389,18 +407,21 @@ export function ReportScreen() {
                   </td>
                   <td className="num">
                     {formatResultValue(result, locale, data.profile.unitSystem)}
-                    {isOutdatedProtocol(result) && <span className="block text-[11px] text-ink-muted">{t('protocol.outdatedShort')}</span>}
+                    <OutdatedMark result={result} />
                   </td>
                   <td className="num" data-rule={reference?.ruleId}>
-                    {candidate?.comparison.percentile != null ? percentileShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
+                    {candidate?.comparison.percentile != null && rankShort(candidate.comparison) ? rankShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
                     <span className="block text-[11px] text-ink-muted" data-testid={`report-group-${result.testSlug}`}>
                       {reference ? pick(reference.comparison.entry.cohortLabel, locale) : t('report.selfOnly')}
-                      {reference && !candidate && ` · ${t('report.anchorOnly')}`}
+                      {reference && !candidate && ` · ${t(isModelled(reference.comparison.entry) ? 'report.modelledOnly' : 'report.anchorOnly')}`}
                       {candidate && isModelPercentile(candidate.comparison) && ` · ${t('result.modelPercentile')}`}
                     </span>
                     <RuleStatusNote result={result} context={ratingContextOf(data.profile)} />
                   </td>
-                  <td>{t(`quality.status.${quality.status}`)}</td>
+                  <td>
+                    {t(`quality.status.${quality.status}`)}
+                    {quality.reasons.filter((r) => WHY_NO_VALUE.has(r)).map((r) => <span key={r} className="block text-[11px] text-ink-muted">{t(r)}</span>)}
+                  </td>
                 </tr>
               )
             })}
@@ -445,6 +466,7 @@ export function ReportScreen() {
                         {verdictNote(row.judged)} ({t('analysis.overDays', { count: row.daysBetween })})
                       </span>
                       <JudgedLimit result={row.current} judged={row.judged} />
+                      {row.held && <span className="block text-[11px]">{heldText(row.testSlug, row.held, t, locale)}</span>}
                     </td>
                     <td>
                       {trend.label === 'insufficient'
@@ -681,7 +703,7 @@ export function ReportScreen() {
 
       <Section no={++sectionNo} title={t('report.method')}>
         <ul className="space-y-1 text-[11px] leading-relaxed text-ink-secondary">
-          <li>{t('report.methodConfidence')}</li>
+          <li>{t('basis.rules')}</li>
           <li>{t('report.methodNorms')}</li>
           <li>{t('report.methodDerived')}</li>
         </ul>

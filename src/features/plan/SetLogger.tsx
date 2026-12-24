@@ -1,14 +1,14 @@
-import { PainUnknownNote } from '@/features/plan/PainUnknownNote'
 import { defaultRestS } from '@/lib/workoutPrefs'
 import { lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
 import { fieldsForDose, plannedDose, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
 import { readGear, writeGear } from '@/features/plan/gear'
-import { invalidSetFields, lastSetsAnywhere, previousSet, rowsAfterSwap, rowsWithFields, SET_LIMITS, type LoggedExercise, type SetLogEntry } from '@/domain/setLog'
+import { brokenSet, invalidSetFields, lastSetsAnywhere, MAX_SETS_PER_EXERCISE, MAX_SETS_PER_SESSION, maxRowsFor, missingCount, previousSet, reopenUncounted, rowsAfterSwap, rowsWithFields, SET_LIMITS, withUnreadable, withValue, type LoggedExercise, type SetLogEntry } from '@/domain/setLog'
 import { motionHistory, type MotionSetSummaryV1 } from '@/domain/motionRecord'
 import type { LibraryExercise } from '@/domain/libraryTypes'
 import type { StoredPlannedSession, StoredTrainingBlock, StoredWorkout } from '@/lib/store/localStore'
+import { focusUnreadable } from '@/lib/focusUnreadable'
 import { ComplexityDot } from '@/features/library/bits'
 import { blockText } from '@/features/plan/planText'
 import { cn } from '@/lib/utils'
@@ -20,19 +20,23 @@ import { RestRing } from '@/features/workout/RestRing'
 import { SetStage } from '@/features/workout/SetStage'
 import { announce, cueCount, cueDone } from '@/lib/workoutCues'
 import { BAR_WEIGHTS_KG, plateLine, plateLoad } from '@/domain/plates'
-import { PROGRESSION_RULES } from '@/data/progressionRules'
-import { progressionBlockers, progressionVisible, recentLastSets, suggestsIncrease, targetRepsOf } from '@/domain/progression'
-import { localDay } from '@/domain/diary'
+import { loadHintOf } from '@/features/plan/startFlow'
 import { safetyCautions } from '@/domain/exerciseCaution'
 import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
 import { planMode } from '@/domain/planMode'
-import { applyFormat, carryFormat, clearFormat, copyRow } from '@/domain/setFormats'
+import { adviceMode } from '@/lib/adviceMode'
+import { localDay } from '@/domain/diary'
+import { applyFormat, carryFormat, clearFormat, copyRow, formatShortfall, withoutLoadSuggestions } from '@/domain/setFormats'
+import { setFormat, type SetFormat } from '@/data/setFormats'
 import { RepTotalLine, SetFormatPicker } from '@/features/plan/SetFormatPicker'
+import { LoadHintCard } from '@/features/plan/LoadHintCard'
 import { nextPart, restAfter, supersetGroups } from '@/domain/superset'
 import { formatAmount, formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
 import { DecimalInput } from '@/components/ui/DecimalInput'
 import { LoadablePart } from '@/features/shared/LoadablePart'
+import { methodsForExercise } from '@/domain/builtInMethods'
+import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 
 // Die Kameraerkennung (MediaPipe) wird erst geladen, wenn jemand sie öffnet.
 const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
@@ -65,6 +69,8 @@ const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
  * PROGRESSION (nur Vorschau, solange ungeprüft): Spricht die 2-für-2-Regel
  * (`data/progressionRules.ts`) für eine höhere Last, steht das als Hinweis
  * mit Bedingung und Quelle im Fokus — ohne Betrag, ohne die Zahl zu ändern.
+ * Bei einer Spanne («6–8») gilt zuerst die doppelte Progression, unter 18 nur
+ * «Technik vor Last»; `loadHint` wählt genau einen Hinweis.
  *
  * SATZFORMEN (`domain/setFormats.ts`): 10 × 10, Cluster, Reduktion und andere
  * ordnen die offenen Sätze einer Übung; gezählt wird nur das Eingetragene.
@@ -103,6 +109,12 @@ export interface Row {
   kind?: 'warmup' | 'drop'
   /** Von Hand geändert: dann übernimmt die Zeile nichts vom vorigen Satz. */
   edited?: boolean
+  /** War abgehakt, bis die Wiederholungszahl gelöscht wurde (`withValue`). */
+  lapsed?: boolean
+  /** Unlesbares wörtlich, je Feld. */
+  text?: Partial<Record<SetField, string>>
+  /** Haken versucht, aber die Zählangabe fehlt: der Hinweis steht an der Zeile. */
+  short?: boolean
   /** Bewegungsdaten, wenn die Kamera den Satz gezählt hat (R12.9); wird nicht mitkopiert. */
   motion?: MotionSetSummaryV1
   /** Vor einem Tausch erledigt: die Übung, mit der der Satz gemacht wurde. */
@@ -112,6 +124,8 @@ export interface Row {
   goal?: number | null
   restS?: number
   share?: number
+  /** Satzform nach dem Erledigen gelöst (nur Zwischenstand, nie im Bestand). */
+  released?: boolean
 }
 
 /** Werte des Einstellungsblatts je Position (nur für diese Einheit). */
@@ -135,6 +149,8 @@ export interface SetLoggerState {
   restTotal: number
   /** Vollbild (Ansatz A) statt Karte (Ansatz C); übersteht Neuladen. */
   stage?: boolean
+  /** Abgehakte Sätze mit Ungültigem («Kniebeuge 1: 90kg»): stehen in der Notiz, wenn die Einheit ohne diesen Bildschirm gesichert wird. */
+  unread?: string[]
 }
 
 /** Die zwei Felder, die der Fokus gross zeigt (das dritte bleibt in der Liste). */
@@ -152,7 +168,7 @@ const restOf = (p: Part) => (p.type === 'library_exercise' ? p.restS : null)
 
 function seed(p: Part, fields: SetField[], last: SetLogEntry[] | undefined, override?: SetOverrides[number]): Row[] {
   const dose = plannedDose(plannedReps(p))
-  const rows = Array.from({ length: Math.min(20, override?.sets ?? plannedSets(p)) }, (_, i) => {
+  const rows = Array.from({ length: Math.min(MAX_SETS_PER_EXERCISE, override?.sets ?? plannedSets(p)) }, (_, i) => {
     const prev = previousSet(last, i)
     const values: Row['values'] = {}
     for (const f of fields) {
@@ -178,18 +194,20 @@ function applyOverride(rows: Row[], o: SetOverrides[number]): Row[] {
     return { ...r, values }
   })
   if (o.sets != null) {
-    const want = Math.min(20, Math.max(1, o.sets))
+    const want = Math.min(MAX_SETS_PER_EXERCISE, Math.max(1, o.sets))
     while (list.length < want) list = [...list, { done: false, values: { ...(list[list.length - 1]?.values ?? {}) } }]
     // Kürzen nur um offene Zeilen am Ende — erledigte Sätze bleiben.
-    while (list.length > want && !list[list.length - 1].done) list = list.slice(0, -1)
+    while (list.length > want && !list[list.length - 1].done && !list[list.length - 1].lapsed) list = list.slice(0, -1)
   }
   return list
 }
 
 /** Schritt der ±-Knöpfe im Fokus. */
+/** Unlesbarer Text («90kg») steht als NaN im Satz: er ist ungültig, nicht leer. Das Feld behält seinen Text. */
+const readable = (v: number | null | undefined): number | null => (v == null || Number.isNaN(v) ? null : v)
 const STEP: Record<SetField, number> = { weightKg: 2.5, reps: 1, rir: 1, rpe: 0.5, durationS: 5, distanceM: 10 }
 
-export function SetLogger({ session, exercises, planSubs, blocks, workouts = [], onChange, canKeep = true, initial = null, autoCamera = false, elapsedS = null, startStage = false, overrides = null, stageRequest = 0 }: {
+export function SetLogger({ session, exercises, planSubs, blocks, workouts = [], onChange, canKeep = true, initial = null, autoCamera = false, elapsedS = null, startStage = false, overrides = null, stageRequest = 0, minor = false, warmParts }: {
   session: StoredPlannedSession
   /** Trainingslog, für «letztes Mal» auch aus freiem Training. */
   workouts?: StoredWorkout[]
@@ -210,12 +228,16 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   initial?: SetLoggerState | null
   /** Kamera gleich öffnen (Schnellstart «Kamera»). */
   autoCamera?: boolean
+  /** Unter 18: statt eines Steigerungshinweises «Technik vor Last»; in der Vorschau geht das Vollbild nicht von selbst auf, dort stünde der Satz nicht. */
+  minor?: boolean
+  /** Positionen, deren Sätze als Aufwärmsätze beginnen (bewegtes Aufwärmen im freien Training). */
+  warmParts?: number[]
   /** Laufzeit der Einheit (oben in Vollbild und Pause). */
   elapsedS?: number | null
 }) {
   const { t } = useTranslation()
   const [swaps, setSwaps] = useState<Swap[]>(initial?.swaps ?? [])
-  const [rows, setRows] = useState<Record<number, Row[]>>(initial?.rows ?? {})
+  const [rows, setRows] = useState<Record<number, Row[]>>(() => Object.fromEntries(Object.entries(reopenUncounted(initial?.rows ?? {})).map(([i, list]) => [i, withUnreadable(withoutLoadSuggestions(list, adviceMode()))])))
   const [picking, setPicking] = useState<number | null>(null)
   const [gear, setGearState] = useState<string[]>(readGear)
   const setGear = (next: string[]) => {
@@ -226,11 +248,15 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   const [restTotal, setRestTotal] = useState(initial?.restTotal ?? 0)
   const [now, setNow] = useState(() => Date.now())
   const [camera, setCamera] = useState(autoCamera)
-  const [stage, setStage] = useState(initial?.stage ?? startStage)
+  /** Der im Fokus bearbeitete Satz: bleibt dort, bis er abgeschlossen ist, auch wenn der Haken schon wieder steht. */
+  const [pin, setPin] = useState<{ i: number; n: number } | null>(null)
+  const [stage, setStage] = useState(initial?.stage ?? (startStage && !(minor && planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'preview')))
   const swipeX = useRef<number | null>(null)
   const [menu, setMenu] = useState<{ i: number; n: number } | null>(null)
   const [undo, setUndo] = useState<{ i: number; n: number; row: Row } | null>(null)
   const [barKg, setBarKg] = useState(readBar)
+  /** Satzform, die zuletzt nicht ganz gepasst hat (je Übung nur der Hinweis, kein Stand). */
+  const [tooLong, setTooLong] = useState<{ i: number; id: SetFormat['id'] } | null>(null)
   const locale = useLocale()
   // Gewichte im Format der Sprache (102,5 statt 102.5); ganze Zahlen ohne Nachkommastellen.
   const kg = (v: number) => formatAmount(v, locale)
@@ -238,15 +264,17 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
 
   const byId = useMemo(() => new Map((exercises ?? []).map((e) => [e.id, e])), [exercises])
   const groups = useMemo(() => supersetGroups(session.blocks), [session.blocks])
-  /** Offene und erledigte Sätze je Position, für Abwechseln und Pause im Supersatz. */
+  /** Offene Sätze und erledigte Arbeitssätze je Position, für Abwechseln und Pause im Supersatz. Aufwärmsätze verschieben die Runden nicht. */
   const counts = (r: Record<number, Row[]>) => {
     const open: Record<number, number> = {}
     const done: Record<number, number> = {}
+    const warm: Record<number, boolean> = {}
     for (const [k, list] of Object.entries(r)) {
       open[Number(k)] = list.filter((x) => !x.done).length
-      done[Number(k)] = list.filter((x) => x.done).length
+      done[Number(k)] = list.filter((x) => x.done && x.kind !== 'warmup').length
+      warm[Number(k)] = list.find((x) => !x.done)?.kind === 'warmup'
     }
-    return { open, done }
+    return { open, done, warm }
   }
   const parts = session.blocks.map((p, i) => ({ p, i })).filter(({ p }) => loggable(p))
 
@@ -280,7 +308,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       const next: Record<number, Row[]> = {}
       for (const { p, i } of parts) {
         const now = ex[i]
-        const fresh = seed(p, fieldsOf(i, p), lastOf(now.id, now.name)?.sets, overrides?.[i])
+        const seeded = seed(p, fieldsOf(i, p), lastOf(now.id, now.name)?.sets, overrides?.[i])
+        const fresh = warmParts?.includes(i) ? seeded.map((r) => ({ ...r, kind: 'warmup' as const })) : seeded
         const was = before?.[i]
         if (!was || !old[i]) next[i] = fresh
         else if (was.id !== now.id) next[i] = rowsAfterSwap(old[i], was, now, fresh)
@@ -304,7 +333,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         sets.push({ part: i, exerciseId: done.id, name: done.name.slice(0, 120) || '—', set: n + 1, reps: r.values.reps ?? null, weightKg: r.values.weightKg ?? null, rir: r.values.rir ?? null, rpe: r.values.rpe ?? null, durationS: r.values.durationS ?? null, distanceM: r.values.distanceM ?? null, ...(r.kind ? { kind: r.kind } : {}), ...(r.motion ? { motion: r.motion } : {}) })
       })
     }
-    onChange({ sets, swaps, logger: { rows, swaps, restEnd, restTotal, stage } })
+    const unread = parts.flatMap(({ p, i }) => (rows[i] ?? []).flatMap((r, n) => (brokenSet(r) ? [`${current(i, p).name} ${n + 1}: ${invalidSetFields(r.values).map((f) => r.text?.[f] ?? String(r.values[f])).join(', ')}`] : [])))
+    onChange({ sets, swaps, logger: { rows, swaps, restEnd, restTotal, stage, ...(unread.length > 0 ? { unread } : {}) } })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rows, swaps, restEnd, restTotal, stage])
 
@@ -355,41 +385,77 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
 
   if (parts.length === 0) return null
 
+  const countFields = (i: number): SetField[] => {
+    const part = parts.find((x) => x.i === i)
+    return part ? fieldsOf(i, part.p) : []
+  }
+  /** Hinweis am Satz, dem die Zählangabe fehlt: nach dem Haken, nicht schon vorher. */
+  const missingText = (i: number, n: number): string | null => {
+    const row = rows[i]?.[n]
+    if (!row || row.was || !(row.lapsed || row.short) || invalidSetFields(row.values).length > 0) return null
+    const need = missingCount(countFields(i), row.values)
+    return need.length > 0 ? t('setlog.missing', { field: need.map((f) => t(`setlog.f.${f}`)).join(' / ') }) : null
+  }
+
   // Eingaben bleiben stehen, wie sie getippt wurden. Ungültiges wird nicht
   // begrenzt: der Satz gilt dann nicht als erledigt, und die Zeile sagt warum.
-  const setValue = (i: number, n: number, f: SetField, v: string) =>
+  const setValue = (i: number, n: number, f: SetField, v: string, inList = false, raw?: string) => {
+    setPin(inList ? null : { i, n })
     setRows((r) => ({
       ...r,
-      [i]: r[i].map((row, k) => {
-        if (k !== n) return row
-        const values = { ...row.values, [f]: v === '' ? null : Number(v) }
-        return { ...row, edited: true, values, done: row.done && invalidSetFields(values).length === 0 }
-      }),
+      [i]: r[i].map((row, k) => (k === n ? withValue(row, countFields(i), f, v === '' ? null : Number(v), raw) : row)),
     }))
+  }
+  /** Plus und Minus rechnen nicht mit Ungültigem («90kg», 1500 kg): still gekappt würden aus 1500 abgehakte 1000 kg. */
+  const stepFocus = (f: SetField, next: () => string) => {
+    if (!focus) return
+    if (invalidSetFields(rows[focus.i]?.[focus.n]?.values ?? {}).includes(f)) {
+      // Das Vollbild hat kein Textfeld: zurück zur Karte, dort steht der Text.
+      setStage(false)
+      document.querySelector<HTMLInputElement>(`[data-testid="setlog-focus-${f}"]`)?.focus()
+      return
+    }
+    setValue(focus.i, focus.n, f, next())
+  }
   const invalidText = (values: Row['values']) => invalidSetFields(values).map((f) => t('setlog.invalid', { field: t(`setlog.f.${f}`), min: SET_LIMITS[f].min, max: SET_LIMITS[f].max })).join(' ')
   /**
    * Haken setzen oder lösen. Die Pause startet nur aus dem Fokus («Satz
    * fertig»): die Liste ist zum Nachtragen da, und wer nachträgt, will keinen
-   * Ring vor den übrigen Zeilen.
+   * Ring vor den übrigen Zeilen. `counted`: von der Kamera gezählt, steht erst
+   * nach dem nächsten Rendern in `rows`.
    */
-  const tick = (i: number, n: number, p: Part, startRest = false) => {
-    const was = rows[i]?.[n]?.done
+  const tick = (i: number, n: number, p: Part, startRest = false, counted?: number) => {
+    // «Satz fertig» am festgehaltenen, schon wieder abgehakten Satz schliesst ihn ab, statt ihn auszuhaken.
+    const was = rows[i]?.[n]?.done && !startRest
+    // Unlesbarer Text im Feld (rot markiert) kommt als «leer» an: nicht abhaken, sondern hinspringen.
+    const bad = !was && document.querySelector<HTMLInputElement>(`:is([data-testid^="setlog-${i}-${n}-"], [data-testid^="setlog-focus-"])[data-number-state="invalid"]`)
+    if (bad) {
+      setStage(false)
+      bad.focus()
+      return
+    }
     // Mit ungültiger Eingabe wird nichts abgehakt; die Meldung steht in der Karte.
     if (!was && invalidSetFields(rows[i]?.[n]?.values ?? {}).length > 0) {
       setStage(false)
       return
     }
-    // Unlesbarer Text im Feld (rot markiert) kommt als «leer» an: nicht abhaken, sondern hinspringen.
-    const bad = !was && document.querySelector<HTMLInputElement>(`:is([data-testid^="setlog-${i}-${n}-"], [data-testid^="setlog-focus-"])[data-number-state="invalid"]`)
-    if (bad) {
-      bad.focus()
+    // Ohne Wiederholungen, Zeit oder Strecke käme der Satz nicht ins Trainingslog: er bleibt offen und sagt, was fehlt.
+    if (!was && missingCount(fieldsOf(i, p), { ...rows[i]?.[n]?.values, ...(counted != null ? { reps: counted } : {}) }).length > 0) {
+      setStage(false)
+      setRows((r) => ({ ...r, [i]: r[i].map((row, k) => (k === n ? { ...row, short: true } : row)) }))
       return
     }
-    const next = { ...rows, [i]: rows[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row)) }
+    // Mehr erledigte Sätze nimmt das Protokoll nicht an: offen lassen, der Hinweis steht über der Liste.
+    if (!was && !rows[i]?.[n]?.done && Object.values(rows).flat().filter((r) => r.done).length >= MAX_SETS_PER_SESSION) {
+      setStage(false)
+      return
+    }
+    setPin(null)
+    const next = { ...rows, [i]: rows[i].map((row, k) => (k === n ? { ...row, done: !was, lapsed: undefined } : row)) }
     // Erledigt: die offenen Folgesätze übernehmen Gewicht und Wdh dieses Satzes (A7).
     setRows((r) => {
       if (!r[i][n].done && invalidSetFields(r[i][n].values).length > 0) return r
-      const list = r[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row))
+      const list = r[i].map((row, k) => (k === n ? { ...row, done: !was, lapsed: undefined } : row))
       return { ...r, [i]: was ? list : carryFormat(list, n) }
     })
     const rest = rows[i]?.[n]?.restS ?? restOf(p) ?? defaultRestS()
@@ -406,30 +472,37 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   }
   const addSet = (i: number) => setRows((r) => {
     const list = r[i] ?? []
-    if (list.length >= 20) return r
+    if (list.length >= maxRowsFor(r, i)) return r
     const last = list[list.length - 1]
-    return { ...r, [i]: [...list, { done: false, values: { ...(last?.values ?? {}) } }] }
+    // Aufwärmsatz nur im Aufwärmteil, und nur, wenn davor keiner auf Arbeitssatz gestellt ist: sonst fehlte er still im Volumen.
+    const warm = warmParts?.includes(i) && (!last || last.kind === 'warmup')
+    return { ...r, [i]: [...list, { done: false, values: Object.fromEntries(Object.entries(last?.values ?? {}).map(([f, v]) => [f, readable(v)])), ...(warm ? { kind: 'warmup' as const } : {}) }] }
   })
   const setKind = (i: number, n: number, kind: Row['kind']) =>
     setRows((r) => ({ ...r, [i]: r[i].map((row, k) => (k === n ? { ...row, kind } : row)) }))
   /** Satz kopieren: dieselben Zahlen, offen, direkt darunter. */
-  const copySet = (i: number, n: number) =>
+  const copySet = (i: number, n: number) => {
+    setPin(null)
     setRows((r) => {
       const list = r[i] ?? []
-      if (list.length >= 20) return r
+      if (list.length >= maxRowsFor(r, i)) return r
       return { ...r, [i]: [...list.slice(0, n + 1), copyRow(list[n]), ...list.slice(n + 1)] }
     })
+  }
   const deleteSet = (i: number, n: number) => {
     const row = rows[i]?.[n]
     if (!row) return
+    setPin(null)
     setRows((r) => ({ ...r, [i]: r[i].filter((_, k) => k !== n) }))
     setUndo({ i, n, row })
     setMenu(null)
   }
   const restoreSet = () => {
     if (!undo) return
+    setPin(null)
     setRows((r) => {
       const list = r[undo.i] ?? []
+      if (list.length >= maxRowsFor(r, undo.i)) return r
       return { ...r, [undo.i]: [...list.slice(0, undo.n), undo.row, ...list.slice(undo.n)] }
     })
     setUndo(null)
@@ -443,22 +516,43 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       /* ohne Speicher gilt die Wahl bis zum Neuladen */
     }
   }
+  /** Ein abgehakter Satz, der gerade nicht zählt (Ungültiges, Wiederholungen leer), fiele bei Tausch oder Satzform samt Gewicht weg: erst berichtigen. */
+  const heldBack = (i: number) => {
+    const n = (rows[i] ?? []).findIndex((r) => r.lapsed)
+    if (n < 0) return false
+    const { values } = rows[i][n]
+    const f = invalidSetFields(values)[0] ?? missingCount(countFields(i), values)[0]
+    return f != null && focusUnreadable(`[data-testid="setlog-${i}-${n}-${f}"]`)
+  }
   const pick = (i: number, p: Part, e: LibraryExercise) => {
-    if (p.type !== 'library_exercise') return
+    if (p.type !== 'library_exercise' || heldBack(i)) return
+    setPin(null)
     setSwaps((s) => [...s.filter((x) => x.part !== i), ...(e.id === p.exerciseId ? [] : [{ part: i, from: p.exerciseId, fromName: p.name, to: e.id, toName: e.name, keep: false }])])
     setPicking(null)
   }
   const restLeft = restEnd != null ? Math.max(0, Math.ceil((restEnd - now) / 1000)) : 0
   const doneCount = Object.values(rows).flat().filter((r) => r.done).length
+  const rowCount = Object.values(rows).flat().length
+  const full = (i: number) => (rows[i] ?? []).length >= maxRowsFor(rows, i)
+  const pickFormat = (i: number, f: SetFormat | null) => {
+    if (heldBack(i)) return
+    setPin(null)
+    const list = rows[i] ?? []
+    const max = maxRowsFor(rows, i)
+    setTooLong(f && formatShortfall(list, f.id, f.steps, max) ? { i, id: f.id } : null)
+    setRows((r) => ({ ...r, [i]: f ? applyFormat(r[i] ?? [], f.id, f.steps, max) : clearFormat(r[i] ?? []) }))
+  }
 
   // Der nächste offene Satz: erste Übung mit offenem Satz, dort der erste offene.
   const focus = (() => {
     const c = counts(rows)
-    const target = nextPart(parts.map(({ i }) => i), groups, c.open, c.done)
+    const held = pin && rows[pin.i]?.[pin.n]
+    const pinned = held && !held.was && (held.done || held.lapsed) ? pin : null
+    const target = pinned ? pinned.i : nextPart(parts.map(({ i }) => i), groups, c.open, c.done, c.warm)
     for (const [k, { p, i }] of parts.entries()) {
       if (i !== target) continue
       const list = rows[i] ?? []
-      const n = list.findIndex((r) => !r.done)
+      const n = pinned ? pinned.n : list.findIndex((r) => !r.done)
       if (n < 0) continue
       const c = current(i, p)
       const fields = focusFields(fieldsOf(i, p))
@@ -481,25 +575,23 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         image: exerciseStageImage(c.id ?? (p.type === 'strength' || p.type === 'exercise' ? p.exerciseKey : null)),
         target: [list[n].fmt ? list[n].goal : reps, p.type === 'library_exercise' && p.rpe != null ? `RPE ${p.rpe}` : null].filter(Boolean).join(' · ') || null,
         targetReps: list[n].fmt ? (list[n].goal ?? null) : plannedDose(reps).reps,
-        weightKg: values.weightKg ?? null,
-        summary: [values.weightKg != null ? `${kg(values.weightKg)} kg` : null, values.reps != null ? `× ${values.reps}` : null].filter(Boolean).join(' '),
+        weightKg: readable(values.weightKg),
+        summary: [readable(values.weightKg) != null ? `${kg(values.weightKg!)} kg` : null, readable(values.reps) != null ? `× ${values.reps}` : null].filter(Boolean).join(' '),
         last: lastSet ? t('workout.focus.last', { value: [lastSet.weightKg != null ? `${kg(lastSet.weightKg)} kg` : '', lastSet.reps != null ? `× ${lastSet.reps}` : '', lastSet.durationS != null ? `${lastSet.durationS} s` : ''].filter(Boolean).join(' ') }) : null,
         countable: fieldsOf(i, p).includes('reps') ? cameraRuleFor(c.id, ex?.patterns) : null,
         barbell: fieldsOf(i, p).includes('weightKg') && (ex?.equipment ?? []).includes('eq_barbell'),
         // Nur für den ersten Satz der Übung: der Hinweis gilt der Einheit, nicht jedem Satz.
-        progression: (() => {
-          const rule = PROGRESSION_RULES[0]
-          const target = targetRepsOf(reps)
-          if (n !== 0 || list[n].fmt || !c.id || p.type !== 'library_exercise' || !fieldsOf(i, p).includes('weightKg') || !progressionVisible(rule, planMode(import.meta.env?.VITE_TRAINING_PLAN))) return null
-          const recent = recentLastSets(c.id, blocks, rule.consecutiveSessions)
-          // Kein Hinweis in der Entlastungswoche, bei Schmerz, nach einer Pause oder gegen eine Rücknahme (R11.5).
-          return suggestsIncrease(rule, recent, target) && progressionBlockers({ today: localDay(), session, blocks, recent }).length === 0 ? { rule, target: target as number, recent } : null
-        })(),
+        progression: n === 0 && !warmParts?.includes(i) && !list[n].fmt && c.id && p.type === 'library_exercise' && fieldsOf(i, p).includes('weightKg')
+          ? loadHintOf({ exerciseId: c.id, planned: { reps, sets: p.sets }, hasReserve: fieldsOf(i, p).includes('rir'), lastDay: last?.day ?? null, minor, today: localDay(), session, blocks })
+          : null,
         kind: list[n].kind,
-        doneInPart: list.filter((r) => r.done).length,
+        doneInPart: list.filter((r, x) => r.done && x !== n).length,
         // Die nächste Übung mit offenen Sätzen (für «Als Nächstes» im Vollbild), mit ihrem Bild (A7).
         ...(() => {
-          const after = [...parts.slice(k + 1), ...parts.slice(0, k)].find(({ i: j }) => (rows[j] ?? []).some((r) => !r.done))
+          // Im Supersatz ist der Partner dran, nicht die nächste in der Liste.
+          const ahead = groups.has(i) ? counts({ ...rows, [i]: list.map((r, x) => (x === n ? { ...r, done: true } : r)) }) : null
+          const partner = ahead ? nextPart(parts.map((x) => x.i), groups, ahead.open, ahead.done, ahead.warm) : null
+          const after = parts.find((x) => partner != null && partner !== i && x.i === partner) ?? [...parts.slice(k + 1), ...parts.slice(0, k)].find(({ i: j }) => (rows[j] ?? []).some((r) => !r.done))
           if (!after) return { nextName: null, nextImage: null }
           const nc = current(after.i, after.p)
           return { nextName: nc.name, nextImage: exerciseStageImage(nc.id ?? (after.p.type === 'strength' || after.p.type === 'exercise' ? after.p.exerciseKey : null)) }
@@ -518,6 +610,9 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         <span className="text-[12px] text-ink-secondary" data-testid="setlog-count">{t('setlog.count', { n: doneCount })}</span>
       </div>
       <p className="mb-3 text-[12px] text-ink-secondary">{t('setlog.note')}</p>
+      {(rowCount > MAX_SETS_PER_SESSION || doneCount >= MAX_SETS_PER_SESSION) && (
+        <p role="alert" className="mb-3 text-[13px] text-warning" data-testid="setlog-max-session">{t('setlog.max.session', { max: MAX_SETS_PER_SESSION })}</p>
+      )}
       <SafetyNote ids={parts.map(({ p, i }) => current(i, p).id)} className="mb-3" />
       {focus ? (
         <div
@@ -558,7 +653,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
           </div>
           <div className={cn('mt-3 grid gap-3', focus.fields.length > 1 ? 'grid-cols-2' : 'grid-cols-1')}>
             {focus.fields.map((f) => {
-              const v = rows[focus.i]?.[focus.n]?.values[f] ?? null
+              const v = readable(rows[focus.i]?.[focus.n]?.values[f])
               const step = STEP[f]
               return (
                 <div key={f} className="@container text-center">
@@ -568,9 +663,9 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                       sich als «1». Unter 14rem steht der Wert deshalb über den Knöpfen,
                       und die Schrift folgt der Spaltenbreite (28–40 px), damit «102,5» passt. */}
                   <div className="flex flex-wrap items-center justify-between gap-x-1 gap-y-1.5 rounded-xl bg-plane p-1.5 @max-[14rem]:p-1">
-                    <button type="button" aria-label={t('workout.focus.less', { field: t(`setlog.f.${f}`) })} onClick={() => setValue(focus.i, focus.n, f, String(Math.max(SET_LIMITS[f].min, (v ?? 0) - step)))} data-testid={`setlog-focus-minus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line @max-[14rem]:w-auto @max-[14rem]:flex-1"><Minus size={18} aria-hidden /></button>
-                    <DecimalInput value={v} step={STEP[f]} min={SET_LIMITS[f].min} max={SET_LIMITS[f].max} onValue={(x) => setValue(focus.i, focus.n, f, x == null ? '' : String(x))} aria-label={`${focus.name} ${t('setlog.set')} ${focus.n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-focus-${f}`} className="readout w-full min-w-0 flex-1 @max-[14rem]:order-first @max-[14rem]:basis-full [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent text-center font-display text-[clamp(28px,calc((100cqi_-_12px)/2.7),40px)] leading-none font-semibold outline-none" />
-                    <button type="button" aria-label={t('workout.focus.more', { field: t(`setlog.f.${f}`) })} onClick={() => setValue(focus.i, focus.n, f, String(Math.min(SET_LIMITS[f].max, (v ?? 0) + step)))} data-testid={`setlog-focus-plus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line @max-[14rem]:w-auto @max-[14rem]:flex-1"><Plus size={18} aria-hidden /></button>
+                    <button type="button" aria-label={t('workout.focus.less', { field: t(`setlog.f.${f}`) })} onClick={() => stepFocus(f, () => String(Math.max(SET_LIMITS[f].min, (v ?? 0) - step)))} data-testid={`setlog-focus-minus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line @max-[14rem]:w-auto @max-[14rem]:flex-1"><Minus size={18} aria-hidden /></button>
+                    <DecimalInput draft={rows[focus.i]?.[focus.n]?.text?.[f]} value={v} step={STEP[f]} min={SET_LIMITS[f].min} max={SET_LIMITS[f].max} onValue={(x, unreadable, raw) => setValue(focus.i, focus.n, f, unreadable ? 'NaN' : x == null ? '' : String(x), false, raw)} aria-label={`${focus.name} ${t('setlog.set')} ${focus.n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-focus-${f}`} className="readout w-full min-w-0 flex-1 @max-[14rem]:order-first @max-[14rem]:basis-full [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent text-center font-display text-[clamp(28px,calc((100cqi_-_12px)/2.7),40px)] leading-none font-semibold outline-none" />
+                    <button type="button" aria-label={t('workout.focus.more', { field: t(`setlog.f.${f}`) })} onClick={() => stepFocus(f, () => String(Math.min(SET_LIMITS[f].max, (v ?? 0) + step)))} data-testid={`setlog-focus-plus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line @max-[14rem]:w-auto @max-[14rem]:flex-1"><Plus size={18} aria-hidden /></button>
                   </div>
                 </div>
               )
@@ -579,9 +674,10 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
           {invalidSetFields(rows[focus.i]?.[focus.n]?.values ?? {}).length > 0 && (
             <p role="alert" className="mt-2.5 text-[13px] text-warning" data-testid="setlog-focus-invalid">{invalidText(rows[focus.i]?.[focus.n]?.values ?? {})}</p>
           )}
+          {missingText(focus.i, focus.n) && <p role="alert" className="mt-2.5 text-[13px] text-warning" data-testid="setlog-focus-missing">{missingText(focus.i, focus.n)}</p>}
           {focus.barbell && (() => {
             const kg = rows[focus.i]?.[focus.n]?.values.weightKg ?? null
-            if (kg == null || kg <= 0) return null
+            if (kg == null || !(kg > 0)) return null
             const load = plateLoad(kg, barKg)
             const fmt = (v: number) => formatNumber(v, locale, v % 1 === 0 ? 0 : 2)
             return (
@@ -595,16 +691,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
             )
           })()}
           {focus.last && <p className="mt-2.5 text-[13px] text-ink-secondary">{focus.last}</p>}
-          {focus.progression && (
-            <div className="mt-3 rounded-xl border border-accent/50 bg-accent-quiet px-3 py-2 text-[13px]" data-testid="setlog-progression">
-              <p className="font-semibold">{t('setlog.progression.title')}</p>
-              <p className="mt-0.5 text-ink-secondary">
-                {t('setlog.progression.why', { n: focus.progression.rule.consecutiveSessions, over: focus.progression.rule.repsOverTarget, target: focus.progression.target, reps: focus.progression.recent.map((r) => r.reps).join(' · ') })}
-              </p>
-              <PainUnknownNote className="mt-1" />
-              <p className="mt-1 text-[11px] text-ink-muted">{t('setlog.progression.source')}</p>
-            </div>
-          )}
+          {focus.progression && <LoadHintCard hint={focus.progression} />}
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" onClick={() => setStage(true)} data-testid="setlog-stage-open" className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-4 text-[13px]"><Maximize2 size={15} aria-hidden />{t('stage.fullscreen')}</button>
             {focus.countable && (
@@ -642,14 +729,14 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
             target={focus.target}
             kindLabel={focus.kind ? t(`setlog.kind.${focus.kind}`) : null}
             image={focus.image}
-            big={{ field: bigField, value: values[bigField] ?? null }}
-            small={smallField ? { field: smallField, value: values[smallField] ?? null } : null}
+            big={{ field: bigField, value: readable(values[bigField]), raw: rows[focus.i]?.[focus.n]?.text?.[bigField] }}
+            small={smallField ? { field: smallField, value: readable(values[smallField]), raw: rows[focus.i]?.[focus.n]?.text?.[smallField] } : null}
             step={STEP}
             last={focus.last}
             nextName={focus.nextName}
             nextImage={focus.nextImage}
             elapsedS={elapsedS}
-            onValue={(f, v) => setValue(focus.i, focus.n, f, String(Math.min(SET_LIMITS[f].max, Math.max(SET_LIMITS[f].min, v))))}
+            onValue={(f, v) => stepFocus(f, () => String(Math.min(SET_LIMITS[f].max, Math.max(SET_LIMITS[f].min, v))))}
             onDone={() => tick(focus.i, focus.n, focus.p, true)}
             onClose={() => setStage(false)}
           />
@@ -673,11 +760,12 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
               setValue(focus.i, focus.n, 'reps', String(reps))
               setRows((r) => ({ ...r, [focus.i]: r[focus.i].map((row, k) => (k === focus.n ? { ...row, motion: motion ?? undefined } : row)) }))
               setCamera(false)
-              tick(focus.i, focus.n, focus.p, true)
+              tick(focus.i, focus.n, focus.p, true, reps)
             }}
           />
         </LoadablePart>
       )}
+      {(warmParts?.length ?? 0) > 0 && <BuiltInMethodNotes ids={['warmup']} testId="setlog-method" className="mb-3" />}
       <ol className="space-y-3">
         {parts.map(({ p, i }) => {
           const c = current(i, p)
@@ -709,6 +797,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                   </button>
                 )}
               </div>
+
+              {c.id && <BuiltInMethodNotes ids={methodsForExercise(c.id).map((m) => m.id)} testId={`setlog-method-${i}`} className="mt-2" />}
 
               {picking === i && (
                 <div className="mt-2 rounded-md bg-surface-raised p-2" data-testid={`setlog-options-${i}`}>
@@ -783,7 +873,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                       </td>
                       {fields.map((f) => (
                         <td key={f} className="py-1 pr-1.5">
-                          <DecimalInput value={r.values[f]} step={STEP[f]} min={SET_LIMITS[f].min} max={SET_LIMITS[f].max} onValue={(x) => setValue(i, n, f, x == null ? '' : String(x))} aria-label={`${t('setlog.set')} ${n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-${i}-${n}-${f}`} className="min-h-11 w-full min-w-0 rounded-md border border-line bg-surface px-2 text-[16px]" />
+                          <DecimalInput data-ticked={(brokenSet(r) && invalidSetFields(r.values).includes(f)) || undefined} draft={r.text?.[f]} value={readable(r.values[f])} step={STEP[f]} min={SET_LIMITS[f].min} max={SET_LIMITS[f].max} onValue={(x, unreadable, raw) => setValue(i, n, f, unreadable ? 'NaN' : x == null ? '' : String(x), true, raw)} aria-label={`${t('setlog.set')} ${n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-${i}-${n}-${f}`} className="min-h-11 w-full min-w-0 rounded-md border border-line bg-surface px-2 text-[16px]" />
                         </td>
                       ))}
                       <td className="py-1 text-right">
@@ -797,6 +887,11 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                         <td colSpan={fields.length + 2} className="pb-1 text-[12px] text-warning" data-testid={`setlog-invalid-${i}-${n}`}>{invalidText(r.values)}</td>
                       </tr>
                     ) : null,
+                    missingText(i, n) ? (
+                      <tr key={`${n}-missing`}>
+                        <td colSpan={fields.length + 2} className="pb-1 text-[12px] text-warning" data-testid={`setlog-missing-${i}-${n}`}><p role={focus?.i === i && focus.n === n ? undefined : 'alert'}>{missingText(i, n)}</p></td>
+                      </tr>
+                    ) : null,
                     menu?.i === i && menu.n === n ? (
                       <tr key={`${n}-menu`}>
                         <td colSpan={fields.length + 2} className="pb-2">
@@ -808,7 +903,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                                 </button>
                               ))}
                             </div>
-                            <button type="button" onClick={() => { copySet(i, n); setMenu(null) }} disabled={(rows[i] ?? []).length >= 20} data-testid={`setlog-copy-${i}-${n}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-3 text-[12px] disabled:opacity-45"><Copy size={13} aria-hidden />{t('setlog.copy')}</button>
+                            <button type="button" onClick={() => { copySet(i, n); setMenu(null) }} disabled={full(i)} data-testid={`setlog-copy-${i}-${n}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-3 text-[12px] disabled:opacity-45"><Copy size={13} aria-hidden />{t('setlog.copy')}</button>
                             <button type="button" onClick={() => deleteSet(i, n)} data-testid={`setlog-delete-${i}-${n}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-3 text-[12px]"><Trash2 size={13} aria-hidden />{t('setlog.delete')}</button>
                           </div>
                         </td>
@@ -817,16 +912,30 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                   ])}
                 </tbody>
               </table>
-              <button type="button" onClick={() => addSet(i)} data-testid={`setlog-add-${i}`} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-[13px] text-accent-text"><Plus size={14} aria-hidden />{t('setlog.add')}</button>
+              <button type="button" onClick={() => addSet(i)} disabled={full(i)} data-testid={`setlog-add-${i}`} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-[13px] text-accent-text disabled:opacity-45"><Plus size={14} aria-hidden />{t('setlog.add')}</button>
+              {full(i) && (
+                <p className="text-[12px] text-ink-secondary" data-testid={`setlog-max-${i}`}>
+                  {(rows[i] ?? []).length >= MAX_SETS_PER_EXERCISE ? t('setlog.max.exercise', { max: MAX_SETS_PER_EXERCISE }) : t('setlog.max.session', { max: MAX_SETS_PER_SESSION })} {t('setlog.max.delete')}
+                </p>
+              )}
               <RepTotalLine index={i} rows={(rows[i] ?? []).filter((r) => !r.was)} goal={plannedDose(plannedReps(p)).reps} />
               {/* Im Supersatz ordnet schon das Abwechseln die Sätze. */}
               {fields.includes('reps') && !groups.get(i) && (
-                <SetFormatPicker index={i} rows={rows[i] ?? []} onPick={(f) => setRows((r) => ({ ...r, [i]: f ? applyFormat(r[i] ?? [], f.id, f.steps) : clearFormat(r[i] ?? []) }))} />
+                <SetFormatPicker index={i} rows={rows[i] ?? []} onPick={(f) => pickFormat(i, f)} />
               )}
+              {tooLong?.i === i && (() => {
+                // Aus dem jetzigen Stand gerechnet: passt die Form inzwischen, verschwindet der Hinweis.
+                const short = formatShortfall(rows[i] ?? [], tooLong.id, setFormat(tooLong.id)!.steps, maxRowsFor(rows, i))
+                return short && (
+                  <p role="alert" className="mt-1 text-[13px] text-warning" data-testid={`setfmt-toolong-${i}`}>
+                    {t('setlog.format.tooLong', { name: t(`setlog.format.name.${tooLong.id}`), need: short.need, free: short.free })}
+                  </p>
+                )
+              })()}
               {undo?.i === i && (
                 <p className="mt-1 flex items-center gap-3 text-[13px]" role="status" data-testid={`setlog-undo-${i}`}>
                   {t('setlog.deleted', { n: undo.n + 1 })}
-                  <button type="button" onClick={restoreSet} className="min-h-11 font-semibold text-accent-text underline underline-offset-2">{t('setlog.undo')}</button>
+                  <button type="button" onClick={restoreSet} disabled={full(i)} className="min-h-11 font-semibold text-accent-text underline underline-offset-2 disabled:opacity-45">{t('setlog.undo')}</button>
                 </p>
               )}
             </li>

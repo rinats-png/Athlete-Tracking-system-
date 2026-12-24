@@ -63,7 +63,7 @@ const haupt = (page: Page) => page.locator('main')
 test('Belastung: Werte von Hand gerechnet; der Wechsel ohne Neuladen lässt keine Zahl der ersten Person stehen', async ({ page }) => {
   await team(page)
   await page.goto('/belastung')
-  for (const wert of ['3.600', '9.000', '+100', '2,45', '8.820']) await expect(haupt(page)).toContainText(wert)
+  for (const wert of ['3.600', '9.000', '+100', '2,45', '8.818']) await expect(haupt(page)).toContainText(wert)
   await expect(page.getByTestId('load-spike')).toContainText('100 %')
   await expect(page.getByTestId('load-needs-full-weeks')).toHaveCount(0)
   await wechsle(page, 'Berta')
@@ -71,7 +71,7 @@ test('Belastung: Werte von Hand gerechnet; der Wechsel ohne Neuladen lässt kein
   await expect(page.getByTestId('load-spike')).toHaveCount(0)
   await expect(page.getByTestId('load-rest-days')).toHaveCount(0)
   await expect(page.getByTestId('load-needs-full-weeks')).toContainText('fehlende Tage: 25')
-  for (const wert of ['3.600', '9.000', '2,45', '8.820']) await expect(haupt(page)).not.toContainText(wert)
+  for (const wert of ['3.600', '9.000', '2,45', '8.818']) await expect(haupt(page)).not.toContainText(wert)
   await wechsle(page, 'Carl')
   await expect(haupt(page)).toContainText('Noch keine Einheiten im Tagebuch')
   await expect(haupt(page)).not.toContainText('675')
@@ -108,7 +108,6 @@ test('Sportmodul: kritische Geschwindigkeit 3,57 m/s; alter Zirkelwert ohne Zahl
 })
 
 test('Sportmodul: der Test hinter der Zahl trägt seinen Namen, nicht seine Kennung', async ({ page }) => {
-  test.fail(true, 'Mangel TF-1: unter der Zahl steht «fatigue_circuit_4x30s» statt «Ermüdungszirkel 4 × 30 s», in allen Sprachen')
   await team(page)
   await page.goto('/sportmodul')
   await wechsle(page, 'Dora')
@@ -117,7 +116,6 @@ test('Sportmodul: der Test hinter der Zahl trägt seinen Namen, nicht seine Kenn
 })
 
 test('Wochenbericht: kein Vergleich mit lückenhaften Vorwochen, wie auf «Belastung»', async ({ page }) => {
-  test.fail(true, 'Mangel TF-2: Der Bericht vergleicht mit dem Vierwochenmittel ab 21 erfassten Tagen und zählt fehlende Tage als 0')
   await team(page)
   await page.goto('/belastung')
   await wechsle(page, 'Emil')

@@ -4,6 +4,7 @@ import { deletionStamp, heedServerDeletion } from './serverDeletion'
 import { asRun, getSupabase, runStopped, versionRefusals } from './client'
 import { CURRENT_SCHEMA_VERSION, emptyAthlete, parseAthlete, parseDayLists } from '@/lib/store/schema'
 import { readAthlete } from '@/lib/store/readAthlete'
+import { followRenamedAthletes } from '@/lib/pendingReports'
 import { isWriteLocked, newId, type StoredAthlete, type StoredData } from '@/lib/store/localStore'
 import { isBlankPlaceholder, isDemoOnly, isFreshSetup } from '@/lib/store/placeholder'
 import { canonicalJson, fingerprint, sameDocument } from '@/domain/fingerprint'
@@ -506,6 +507,8 @@ class Run {
   /** Bis zu dieser Revision ist in diesem Lauf alles gelesen. */
   private readTo = Infinity
   private readonly withSensitive: boolean
+  /** Kennungen, die `separate` in diesem Lauf neu vergeben hat (alt → neu). */
+  private renamed = new Map<string, string>()
 
   constructor(
     private readonly supabase: SupabaseClient,
@@ -1256,6 +1259,7 @@ class Run {
     if (stores) dropAnnounced()
     this.unsure = false
     writeSyncState({ ...readSyncState(), pool: this.uid, deleted: { ...adopted, ...stillPending(readSyncState().deleted, state.deleted, pending) }, conflicts: this.counts().conflicts, halfway: sends })
+    followRenamedAthletes(stored.athletes, written.athletes, this.renamed, this.uid === this.me)
     return { documents, tombstones, series, embedded, leaving, repeat }
   }
 
@@ -1268,7 +1272,7 @@ class Run {
    * Sonst flössen die Messwerte zweier Menschen zusammen.
    */
   private separate(store: StoredData, heads: Map<string, DocumentHead>, contents: Map<string, DocumentRow>, legacy: LegacyState | null): StoredData {
-    const renamed = new Map<string, string>()
+    const renamed = (this.renamed = new Map<string, string>())
     for (const a of store.athletes) {
       const head = heads.get(a.id)
       if (!head || this.base.documents[a.id] || legacy?.seen[a.id] !== undefined || isBlankPlaceholder(a)) continue

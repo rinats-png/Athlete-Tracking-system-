@@ -208,7 +208,7 @@ Quellen eine dritte (`zweitlesung/`). Jede übernommene Zelle ist in allen vorha
 | Rudern 2000 m | Podstawski 2022 (Zeit, Verein, 15–18 J.), Suszter 2026 (Watt, Elite, Männer) | Einheit Dezimalminuten, Dämpfer und Vorermüdung offen | in Sekunden umgerechnet; Verfahren Ergometer-Anzeige; Niveau verlangt; ab 19 bis 39 angenommen | Mittelwert |
 | Schwimmen 50, 100, 400 m Freistil, 100 m Rücken, Brust, Schmetterling | Born 2022, Europa, 10–26 J. | Bahnlänge; Wettkampf oder Test | Vorgaben 25-m-Bahn und Wettkampfzeit; nur Querschnitt; Quelle nutzt Jahresbestzeiten | **Gesperrt**, bis der Betreiber über die Rechte an der Ergebnisdatenbank entschieden hat (`rechte_offen` in `referencesBase.ts`); danach Orientierung |
 | Unterarmstütz | Tremblay 2018 (CAPL), Kanada, 8–12 J. | Abbruchregel | Vorgabe «eine Korrektur erlaubt» | Orientierung |
-| Wingate 30 s | Nikolaidis 2018, Fussball, Griechenland, Männer | Bremslast | Vorgabe 7,5 %; Bremsart im Hinweis, die App fragt sie nicht ab; 21 J. (28 Personen) fehlt; ab 22 bis 39 angenommen | Orientierung |
+| Wingate 30 s | Nikolaidis 2018, Fussball, Griechenland, Männer | Bremslast | Vorgabe 7,5 %; Bremsart im Hinweis, die App fragt sie nicht ab; 21 J. (28 Personen) fehlt; 22 bis 39 laut Zusammenfassung und Schluss der Quelle | Orientierung |
 | Griffkraft stehend, Arm gestreckt | Pratt 2021 (GenoFit), Irland, 18–79 J. | Haltung; Kennzahl | eigene Haltung «Stehend, Arm gestreckt»; neue Kennzahl «Mittel beider Hände» | Orientierung |
 
 Schwimmen gilt für die vier Beckendisziplinen, nicht für Freiwasser oder Triathlon. Ob die Quelle das Alter nach Jahrgang zählt, nennt sie nicht (Hinweis am Vergleich).
@@ -288,16 +288,16 @@ Die Angaben liegen in den Messwerten, eine Schemaänderung ist dafür nicht nöt
 **Grenzen**
 
 - **Bronco:** gelesen ist das frei lizenzierte Autorenmanuskript, nicht die Verlagsfassung. Weitere Frauenpositionen haben unter 30 Personen oder nur Modellwerte, die die Messwerte verfehlen.
-- **Farmers Carry:** Der Tabellenkopf nennt 274 Männer, nachgerechnet haben 269 einen Wert. Für die Grössenregel macht das keinen Unterschied. Last und Strecke prüft die App nicht gegen die gewählte Variante.
+- **Farmers Carry:** Die Quelle misst 274 Personen, 269 davon haben einen Wert: 238 Männer und 31 Frauen. Für die Grössenregel macht das keinen Unterschied. Last und Strecke prüft die App nicht gegen die gewählte Variante.
 - **10RM:** Zwei Tabellen der Quelle weichen je Klasse um höchstens zwei Personen ab; eingetragen ist die kleinere Zahl. Männer in derselben Klasse werden mit dem Körpergewicht am Messtag zugeordnet.
-- **Altersgrenzen** nennt nicht jede Quelle. Wo KYDON eine gesetzt hat (Farmers Carry, Sprungtest, Klimmzug, Bronco), steht das im Hinweis.
+- **Altersgrenzen** nennt nicht jede Quelle. Wo KYDON eine gesetzt hatte, gibt es seit dem 23.12. keinen Vergleich mehr (letzter Abschnitt).
 - **NCHS:** Der Server des Herausgebers wies den direkten Abruf ab; gelesen wurde dieselbe öffentliche Datei über einen anderen Abruf. Weitere Abrufe dort unterbleiben.
 
 **Zurückgestellt**
 
 - `fv_profile_jump`: Die Quelle braucht mindestens fünf Zusatzlasten, die App ein bis zwei; eine Tabelle ist in sich fehlerhaft.
 - `run_1000m`: gesperrt, siehe oben.
-- `taaa_test`: Die Quelle zählt Tritte, die App «Punkte» ohne Definition. Das Ersetzen der Hauptkennzahl ist eine Schemaänderung und braucht vorher eine fachliche Festlegung.
+- `taaa_test`: inzwischen umgestellt, siehe «Zusatzvarianten, 23.12.».
 - `reactive_agility`: nur Vorschlag, siehe `offen.md`.
 
 ## Bestehende Vergleiche berichtigt
@@ -408,3 +408,60 @@ auf dem Ergometer, 10RM, Marathon u. a.) stehen je Test in [TESTSTATUS.md](TESTS
 - Mehrere Sportarten in einer Gruppe: nur als Orientierung und mit verlangtem Niveau, sonst schlägt `tests/references.spec.ts` an.
 - `tests/umbau-sperren.spec.ts` und `tests/bewertungsengine.spec.ts` erfassen neue Einträge selbst; nicht abschwächen.
 - Kiosk und Gruppenaufnahme speichern keine Protokollfassung. Vergleiche, die eine Fassung verlangen, erscheinen dort nicht.
+
+## Mängel der Gegenprüfung, 23.12.2026 (`docs/forschung/gegenpruefung-referenzen-2.md` auf `cloud/b-lueckenquellen`)
+
+- **Judogi-Klimmzug:** zurückgehalten. Die Quelle zählt bei grösster Ellbogenbeugung, die App mit dem Kinn über der Griffhöhe.
+- **5 × 5 m:** Vergleich nur mit der neuen Variante «beide Füsse über die Linie, in der Halle». Messungen ohne diese Angabe bekommen keinen Vergleich.
+- **Griffkraft stehend (Pratt):** ohne Viertelwort, wieder Orientierung mit belegtem Bereich. Der Methodenteil nennt das LMS-Modell für die Kurven und sagt nicht, wie Tabelle 2 entstand.
+- **FMS:** Vergleichswerte für Frauen entfernt, beide Quellen nennen keine Altersspanne.
+- **Tomkinson:** Am Vergleich steht jetzt, dass die Einzelwerte simuliert sind.
+
+## Hinweise, 23.12. (aus der Quartilprüfung auf `cloud/s-quartile`)
+
+- **Griffkraft mit 5 Jahren (Dodds):** nur noch der Median. Die Quelle druckt ganze Kilogramm; P25, P50 und P75 liegen je 1 kg auseinander.
+- **Wingate:** Der Hinweis sagte, die App starte fliegend. Die Anleitung legt keinen Start fest; der Hinweis sagt das jetzt.
+
+## Zusatzvarianten, 23.12. (Entscheide 17, 22 und 25 des Betreibers)
+
+Der Ablauf der Quelle ist je eine eigene Variante. Bestehende Varianten und Altdaten bleiben, wie sie sind, und werden nie umgeordnet. Jeder Wert steht in zwei getrennten Lesungen (`welle2/`, `blindlesung/varianten.csv`). Nirgends eine Stufe, eine Note oder ein Viertelwort.
+
+| Test und Variante | Quelle | Gruppe | Anzeige |
+|---|---|---|---|
+| Unterarmstütz, Formfehler nach Handbuch | Tremblay, Kinder in Kanada | 8–12 Jahre, je Geschlecht | modellierte Perzentile |
+| Unterarmstütz mit Band als Höhenmarke | 10.3390/app15052722 | Erwachsene, n = 82, nur die gedruckte Gesamtzeile | Mittel und Streuung |
+| 10RM Bankdrücken und Frontdrücken, geführter Suchweg | Piper, Tabelle 7 (Vortest) | Männer 18–25 je Gewichtsklasse, nur ab 50 Personen | Median |
+| Mehrfachsprung 10/5, bester von drei Durchgängen | Freizeitsportler, optisches Gitter | je Geschlecht | Mittel und Streuung |
+| TAAA, Tritte je Intervall | 10.1371/journal.pone.0264910 | Taekwondo, Männer ab 18, n = 39 | Mittel und Streuung |
+| Cooper-Test | 10.3390/healthcare13070722 (mit Berichtigung), 10.3389/fpubh.2017.00206 | Südkorea 23–54 Jahre; Finnland, junge Männer, n = 1629 | Mittel; Median |
+| Cooper-Test, gezählte Anteile | 10.1007/s10266-022-00717-5, Tabelle 3 | Finnland 2011, Männer der Jahrgänge 1990–1992, n = 10 808 | Bereiche unter P21, P21–P80, über P80 |
+| 1,5-Meilen-Lauf, Variante 2,4 km | 10.3389/fpubh.2023.1076065, Tabelle 1 | Singapur, wehrpflichtige Männer, n = 212 631 | Bereiche zwischen P20, P40, P60 und P80 |
+
+- **TAAA:** Sechs Trittzahlen sind Pflicht, das Ergebnis ist ihr Mittel. Alte Punktwerte behalten Zahl und Einheit, gelten als frühere Anleitung und tragen weder Entwicklung noch Ziel. Es braucht keine Migration: Die früheren Felder stehen in `FORMER_DEFINITION` (`src/data/testCatalog.ts`), gelesen wird über `testOf`. Ein altes Ziel in Punkten bleibt gespeichert.
+- **Klimmzug, Norwegen:** Die Gruppe heisst jetzt «vorausgewählt»; «bis zur Erschöpfung» ist gestrichen, das steht nicht in der Quelle.
+- **Farmers Carry:** kein Fremdvergleich.
+- **Klimmzug an der Stange:** bleibt Orientierung, nur Obergriff; am Vergleich steht, dass die Quelle an einem Balken gemessen hat.
+- **5-10-5:** eigene Variante mit Dreipunktstart, zuerst nach rechts, 30 s Pause und Lichtschranke (10.3390/children8090748, Tabelle 2, ohne Knieschoner; Volleyballerinnen, 12 bis 20 Jahre, n = 84, 5,96 ± 0,35 s). Nur Mittel und Streuung, keine Handzeiten.
+- **2,4 km:** nie aus 2414 m umgerechnet und umgekehrt. Pace und Laufmodell rechnen bei dieser Variante mit 2400 m. Die Quelle nennt für den Lauf keine Altersgrenzen (Mittel 20,7, SD 1,8); 18–24 Jahre war eine Annahme von KYDON; der Vergleich ruht deshalb, die Variante bleibt.
+- **Cooper Finnland 2011:** Die Prozente sind aus den gedruckten Personenzahlen gerechnet (20,6 / 80,5 / 97,0 %) und auf ganze gerundet. Die dritte Grenze (3100 m) steht im Bestand, erscheint aber nicht: Gezeigt wird höchstens bis P95. Die Wertungen der Quelle («poor» bis «excellent») sind nicht übernommen. Das Alter 18–21 folgt aus den Jahrgängen.
+- Beide Tabellen wurden ein zweites Mal am Original gelesen (PubMed Central), aber nicht blind: Die Werte der ersten Lesung waren bekannt.
+
+## Kein Vergleich mit angenommener Altersgrenze, 23.12. (Stand 2026-12-23T16:30)
+
+Nennt die Quelle eine Altersgrenze nicht, vergleicht die App nicht. Messung, Variante und eigener Verlauf bleiben, der Grund steht am Ergebnis, die alten Fassungen stehen im Archiv. Neue Einträge mit `alter.annahme` sind von selbst gesperrt.
+
+| Gruppe | Bisherige Spanne | Was die Quelle nennt |
+|---|---|---|
+| `lauf24_singapur` | 18–24 | Mittel 20,7 ± 1,8 |
+| `fv_ergometer_marathon`, `fv_ergometer_fussball` | 22–58, 18–35 | Mittel und Streuung |
+| `laktat_dmax_kader` | ab 13 | keine untere Grenze |
+| `laktat4_fussball` | bis 35 | über 18 |
+| `klimmzug1rm_polizei` | gesetzt | kein Alter |
+| `sprung105_drei_durchgaenge` | bis 60 | ab 18 |
+| `bronco_super_rugby` | 18–35 | Mittel je Position |
+| `sj2_fussball`, `sj2_handball` | 16–34 | Spanne nur für alle Männer der Studie, nicht je Sportart (seit T18:30 wieder als Orientierung, 18–34) |
+| `wingate_fussball_erw` | 22–39 | 22–39 (seit T19:00 wieder frei, Berichtigung) |
+| `rudern_regatta`, nur Männer ab 19 | 19–39 | keine obere Grenze |
+
+- **Kein Vergleich war es schon vorher** bei `cmj_valencia` und `sj4_valencia` (Studierende, 18–24 gesetzt): zurückgehalten wegen Zweifeln an den Daten.
+- **Nach der Prüfung durch Wissenschaft 1 (Stand T18:00):** `sprung_handball` ruht, weil die Quelle keinen Stichtag nennt. `vo2_laufband_70` und `cooper_finnland_anteile` bleiben, als «abgeleitet» gekennzeichnet.

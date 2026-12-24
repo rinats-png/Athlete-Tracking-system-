@@ -3,8 +3,10 @@ import { judgedBetween } from '@/domain/performanceAssessment'
 import { comparableResults, type ChangeJudgement } from '@/domain/change'
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
+import { incomparableReason } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { procedureKeys, roundCount, sameProtocol, statedMethod } from '@/domain/protocolMatch'
+import { comparedVariant } from '@/domain/testVariants'
 
 /**
  * Der selbst gesetzte Zielwert eines Tests.
@@ -68,9 +70,8 @@ const validGoal = (goal: Goal | undefined): goal is Goal =>
   (typeof goal === 'number' ? Number.isFinite(goal) : Number.isFinite(goal.min) && Number.isFinite(goal.max) && goal.min <= goal.max)
 
 /**
- * Fortschritt auf das Ziel. `null`, wenn kein (gültiges) Ziel gesetzt ist oder
- * es zu diesem Test noch keine Messung gibt. Gerechnet wird in der Variante
- * der jüngsten Messung der übergebenen Reihe.
+ * Fortschritt auf das Ziel. `null`, wenn kein Ziel gesetzt ist oder es zu
+ * diesem Test noch keine vergleichbare Messung gibt.
  */
 export function goalProgress(
   results: StoredResult[],
@@ -81,7 +82,7 @@ export function goalProgress(
   const test = getTest(testSlug)
   if (!test || !validGoal(goal)) return null
 
-  const series = comparableResults(results, testSlug)
+  const series = comparableResults(results, testSlug).filter((r) => incomparableReason(r) == null)
   if (series.length === 0) return null
 
   const first = series[0]
@@ -129,7 +130,7 @@ export function goalVariantUnclear(results: StoredResult[], result: StoredResult
     (r) => r.testSlug === result.testSlug && r.score != null && (r.id === result.id || (!r.protocol?.abortReason?.trim() && !r.protocol?.deviation?.trim())),
   )
   const differ = (read: (r: StoredResult) => unknown) => new Set(all.map(read).filter((v) => v != null)).size > 1
-  return differ(statedMethod) || differ(roundCount) || procedureKeys(result.testSlug).some((key) => differ((r) => r.values[key]))
+  return differ(statedMethod) || differ(roundCount) || procedureKeys(result.testSlug).some((key) => differ((r) => comparedVariant(r.values, key)))
 }
 
 /** Messungen dieses Tests, die nicht wie `result` erfasst sind und deshalb für sein Ziel nicht zählen. */
@@ -152,7 +153,7 @@ export function goalLooksReversed(
 ): boolean {
   const test = getTest(testSlug)
   const latest = comparableByProtocol(results)
-    .filter((r) => r.testSlug === testSlug && r.score != null)
+    .filter((r) => r.testSlug === testSlug && r.score != null && incomparableReason(r) == null)
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
   if (!test || !latest || latest.score == null) return false
   return test.direction === 'lower_is_better' ? goal > latest.score : goal < latest.score

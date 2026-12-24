@@ -8,9 +8,7 @@ import { readBackup } from '@/lib/store/backup'
 import { exportQuarantine } from '@/lib/store/quarantine'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { localDay } from '@/domain/diary'
-
-/** So viele abgewiesene Einträge werden einzeln genannt, der Rest gezählt. */
-const LISTED = 5
+import { areaName, LISTED, RepairedNotice, useRepaired } from './RepairedNotice'
 
 /**
  * Meldung über den Zustand des geladenen Bestands.
@@ -46,14 +44,12 @@ export function DataLoadNotice() {
     }
   }, [hasRejects])
 
-  if (!loadReport.migratedFrom && !loadReport.fromNewerVersion && !hasRejects) return null
+  const [confirmed, setConfirmed] = useState(false)
+  const hasRepaired = useRepaired(loadReport.repaired).any && !confirmed
 
-  const critical = loadReport.fromNewerVersion || hasRejects
-  // Der Bereich ist das erste Glied der Art: «health.labs» gehört zu «health».
-  const area = (kind: string) => {
-    const head = kind.split('.')[0]
-    return t(`storage.kind.${head}`, { defaultValue: t('storage.kind.other') })
-  }
+  if (!loadReport.migratedFrom && !loadReport.fromNewerVersion && !hasRejects && !hasRepaired) return null
+
+  const critical = loadReport.fromNewerVersion || hasRejects || hasRepaired
 
   return (
     <div
@@ -76,14 +72,16 @@ export function DataLoadNotice() {
           </Button>
         </div>
       )}
+      {hasRepaired && <RepairedNotice entries={loadReport.repaired} onConfirm={() => setConfirmed(true)} />}
       {hasRejects && (
         <div data-testid="rejected-notice">
           {trimmed > 0 && <p>{t('storage.trimmed', { count: trimmed })}</p>}
           {missing.length > 0 && <p>{t('storage.rejected', { count: missing.length })}</p>}
           <ul className="mt-1 list-disc pl-4">
             {missing.slice(0, LISTED).map((entry, i) => (
-              <li key={`${entry.kind}-${entry.id}-${i}`}>
-                {area(entry.kind)} · {entry.id} · {entry.reason}
+              // Die Meldung der Datenprüfung ist englisch und technisch; sie steht in der Quarantänedatei.
+              <li key={`${entry.kind}-${entry.id}-${i}`} className="break-all">
+                {areaName(entry.kind, t)} · {entry.id}
               </li>
             ))}
           </ul>

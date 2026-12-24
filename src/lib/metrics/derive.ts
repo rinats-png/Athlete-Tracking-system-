@@ -1,5 +1,6 @@
 import type { TestDefinition } from '@/data/testCatalog'
 import type { DeriveContext } from '@/data/testDerive'
+import { runMeters } from '@/data/testVariants'
 import { isMetricShown } from '@/domain/retiredMetrics'
 import {
   estimateOneRepMax,
@@ -54,7 +55,7 @@ export function deriveMetrics(
     test.derivedMetrics.includes('avg_pace_s_per_km') &&
     test.protocol.targetDistanceM != null
   ) {
-    put('avg_pace_s_per_km', pacePerKm(values.durationSeconds, test.protocol.targetDistanceM))
+    put('avg_pace_s_per_km', pacePerKm(values.durationSeconds, runMeters(test.slug, values, test.protocol.targetDistanceM)))
   }
 
   // Leistung je Körpergewicht, wo eine Leistung gemessen wurde.
@@ -70,8 +71,10 @@ export function deriveMetrics(
     put('load_relative', values.loadKg / ctx.bodyWeightKg)
   }
 
-  // Sprungtests: geschätzte Spitzenleistung nach Sayers.
-  if (values.jumpHeightCm != null && ctx.bodyWeightKg != null) {
+  // Sprungtests: geschätzte Spitzenleistung nach Sayers — nur, wo der Test sie
+  // führt. Die Quelle beschreibt keinen Anlauf; der Anlaufsprung bekommt keinen Wert.
+  // Reichhöhe mit Anlaufschritt (takeOff 2) ebenfalls nicht.
+  if (test.derivedMetrics.includes('peak_power_w') && values.takeOff !== 2 && values.jumpHeightCm != null && ctx.bodyWeightKg != null) {
     const watts = peakPowerSayers(values.jumpHeightCm, ctx.bodyWeightKg)
     put('peak_power_w', watts)
     if (watts != null) put('peak_power_w_per_kg', watts / ctx.bodyWeightKg)

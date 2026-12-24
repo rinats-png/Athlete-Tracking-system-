@@ -68,7 +68,9 @@ for (const rolle of ['Athlet', 'Trainer'] as const)
         await lauschen(page)
         await page.route(/\/assets\/\w\w(\.extra)?-[^/]*\.js$/, async (r) => { await new Promise((f) => setTimeout(f, r.request().url().includes('extra') ? 2500 : 300)); await r.continue() })
         await page.goto('/', { waitUntil: 'domcontentloaded' })
-        const leiste = page.locator('nav').last().getByRole('button')
+        // Telefon und Tablet: Leiste unten. Ab 1024 px: dieselben Ziele in der Kopfzeile.
+        const breit = (page.viewportSize()?.width ?? 0) >= 1024
+        const leiste = (breit ? page.locator('header nav') : page.locator('nav').last()).getByRole('button')
         await expect(leiste.first()).toBeVisible()
         const n = await leiste.count()
         expect(n).toBeGreaterThan(3)
@@ -168,6 +170,42 @@ test.describe('vorab.js', () => {
     await page.route(/\/assets\/fr-[^/]*\.js$/, (r) => (n++ === 0 ? r.abort() : r.continue()))
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     await expect(page.locator('main h1').first()).toHaveText(/Aperçu|Vue|ensemble/)
+  })
+  for (const ms of [300, 2_000])
+  test(`ist der erste Abruf der Sprachdatei noch unterwegs, wenn die App sie braucht, und bricht nach ${ms} ms ab, kommt die Sprache trotzdem`, async ({ page }) => {
+    await openGuest(page)
+    await sprache(page, 'fr')
+    const gesehen = new Set<string>()
+    await page.route(/\/assets\/fr-[^/]*\.js$/, async (r) => {
+      if (gesehen.has(r.request().url())) return r.continue()
+      gesehen.add(r.request().url())
+      await new Promise((f) => setTimeout(f, ms))
+      await r.abort()
+    })
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('main h1').first()).toHaveText(/Aperçu|Vue|ensemble/, { timeout: 10_000 })
+    expect(gesehen.size).toBeGreaterThan(0)
+  })
+  test('reisst auf einem ausgelasteten Gerät das Wörterbuch ab, kommt die Sprache trotzdem gleich', async ({ page }) => {
+    // Dort läuft die App vor `vorab.js`: ihr eigener Abruf ist der erste. Und der Zusatzteil lässt
+    // auf sich warten, dessen Ankunft sonst nebenbei einen neuen Versuch anstösst.
+    await openGuest(page)
+    await page.route(/\/assets\/fr\.extra-[^/]*\.js$/, () => {})
+    await sprache(page, 'fr')
+    await page.route('**/vorab.js', (r) => r.fulfill({ contentType: 'text/javascript', body: '' }))
+    let abgerissen = 0
+    await page.route(/\/assets\/fr-[^/]*\.js$/, async (r) => {
+      const antwort = await r.fetch()
+      if (abgerissen > 0 || !(await antwort.text()).includes('Aperçu')) return r.fulfill({ response: antwort })
+      abgerissen++
+      // Der erste Versuch läuft noch, wenn die Inhalte ankommen: sie stossen ebenfalls keinen neuen an.
+      await new Promise((f) => setTimeout(f, 1500))
+      await r.abort()
+    })
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('main h1').first()).toBeVisible({ timeout: 10_000 })
+    await expect(page.locator('main h1').first()).toHaveText(/Aperçu|Vue|ensemble/)
+    expect(abgerissen).toBe(1)
   })
   test('antwortet vorab.js nicht, startet die App trotzdem', async ({ page }) => {
     await openGuest(page)

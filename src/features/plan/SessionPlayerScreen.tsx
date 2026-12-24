@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { InfoNote } from '@/components/ui/InfoNote'
@@ -9,7 +10,11 @@ import { Maximize2, Pause as PauseIcon, Play, SkipForward, Timer, X } from 'luci
 import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, StageBackdrop, StageHeader, StagePortal } from '@/features/workout/Stage'
 import { KydonArc } from '@/components/kydon/KydonFormen'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { findOpenOccurrence, openOccurrencesOn, planDayFor, type Occurrence } from '@/domain/trainingBlock'
+import { findOpenOccurrence, openOccurrencesOn, planDayFor, shownBlock, type Occurrence } from '@/domain/trainingBlock'
+import { WithheldPlanNote } from '@/features/plan/WithheldPlanNote'
+import { lockedPlan, openPlan } from '@/domain/selfMadePlan'
+import { PlanLockedPage } from '@/features/plan/PlanLockedPage'
+import { NoPlanOff } from '@/features/plan/NoPlanOff'
 import { syncAssignedCompletions } from '@/lib/assignSync'
 import { LiveHr } from '@/features/plan/LiveHr'
 import type { HrSummary } from '@/domain/liveHr'
@@ -17,11 +22,14 @@ import { SessionWhy } from '@/features/plan/SessionWhy'
 import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
 import { blockText, diaryKindOf, sessionName, sessionSource } from '@/features/plan/planText'
 import { trainingPlanMode } from '@/features/plan/PlanPreviewScreen'
+import { focusUnreadable, UNREAD_SET } from '@/lib/focusUnreadable'
 import { cn } from '@/lib/utils'
 import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
 import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
 import { useWorkoutSession } from '@/features/workout/useWorkoutSession'
 import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
+import { SaveUnitButton } from '@/features/workout/SaveUnitButton'
+import { useOtherAthlete } from '@/features/workout/useOtherAthlete'
 import { measuredMinutes, validMinutes, type ActiveWorkout } from '@/domain/activeWorkout'
 import { useActiveWorkout } from '@/lib/activeWorkout'
 import { formatClock } from '@/domain/workoutClock'
@@ -43,6 +51,16 @@ import { useLocale } from '@/features/shared/useLocale'
 import { CoverImage } from '@/components/ui/CoverImage'
 import { cyclicDefaults, paceOffers, runDefaults, sessionHasLoad, sheetParts, sheetProgression, startHref, targetKey } from '@/features/plan/startFlow'
 import { localDay } from '@/domain/diary'
+import { isMinor } from '@/domain/minor'
+import { useLockBlocks } from '@/features/plan/useLockBlocks'
+import { ViewedPainNote } from '@/features/plan/ViewedPainNote'
+import { looseReport, realDraft, viewedPain } from '@/domain/pendingReport'
+import { keepLeftPain } from '@/features/workout/keepLeftPain'
+import { newId } from '@/lib/store/localStore'
+import { deviceAccount } from '@/lib/deviceAccount'
+import { onPendingReportsChange, ownPendingReports, readPendingReports, writePendingReports } from '@/lib/pendingReports'
+import { draftHasPain, hasPainTick, setPainTick, untickPain } from '@/features/plan/painTick'
+import type { TickUnit } from '@/domain/pendingReport'
 
 /**
  * Session Player: führt durch die Einheit des Tages. Läuft ohne Netz. Für
@@ -107,6 +125,19 @@ function heldBlock(blocks: StoredTrainingBlock[], active: StoredTrainingBlock | 
   return null
 }
 
+function UnfinishedUnit({ unit }: { unit: ActiveWorkout }) {
+  const { t } = useTranslation()
+  const owner = useOtherAthlete(unit)
+  return (
+    <Panel className="mb-4" data-testid="unit-unfinished">
+      <div className="space-y-2 px-4 py-4">
+        <p className="text-[14px] font-semibold break-words">{t('workout.conflict.title', { title: owner.title })}</p>
+        <SaveUnitButton unit={unit} why={t('workout.unitSave.why')} />
+      </div>
+    </Panel>
+  )
+}
+
 /** Je Athlet neu aufgebaut: abgehakte Sätze im Bildschirm gehen nie zum nächsten mit. */
 export function SessionPlayerScreen() {
   const { activeAthleteId } = useAppData()
@@ -116,15 +147,20 @@ export function SessionPlayerScreen() {
 function SessionPlayer() {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { data, trainingBlocks, completePlannedSession, workouts } = useAppData()
+  const { data, trainingBlocks, completePlannedSession, workouts, athletes, activeAthleteId } = useAppData()
+  // Für die Sperren: samt noch nicht gespeicherter Beschwerden.
+  const lockBlocks = useLockBlocks()
   const locale = useLocale()
   const activeBlock = trainingBlocks.find((b) => b.status === 'active') ?? null
   const today = localDay()
+  const minor = isMinor(data.profile.birthDate, today)
   // Gewählt über die Startauswahl oder den Kalender: auch eine Einheit eines anderen Tages.
   const [params, setParams] = useSearchParams()
   // Läuft die verlangte Einheit noch, während ihr Plan schon abgelöst ist (neuer Block übernommen), wird sie dort beendet.
   const heldUnit = useActiveWorkout()
-  const block = heldBlock(trainingBlocks, activeBlock, heldUnit?.parent ?? heldUnit, params.get('s'), params.get('d')) ?? activeBlock
+  const chosen = heldBlock(trainingBlocks, activeBlock, heldUnit?.parent ?? heldUnit, params.get('s'), params.get('d')) ?? activeBlock
+  // Gesperrter Plan (`off`): er zählt hier nicht, damit keine Einheit von selbst startet.
+  const block = openPlan(chosen, trainingPlanMode())
   const wanted = block && params.get('s') && params.get('d') ? findOpenOccurrence(block, params.get('s') as string, params.get('d') as string) : null
   const keyOf = (o: { session: StoredPlannedSession; planned: string }) => `${o.session.id}|${o.planned}`
   // Kennung des Satz-Logs: in der Rotation wandert das Datum, die Einheit bleibt dieselbe.
@@ -145,6 +181,7 @@ function SessionPlayer() {
   // Stand je Einheit für den Wechsel hin und zurück.
   const units = useRef(new Map<string, { logger: SetLoggerState | null; finish: FinishDraft }>())
   const loggerNow = useRef<SetLoggerState | null>(null)
+  const [painKept, setPainKept] = useState(false)
   const path = session && occurrence ? `/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrence.planned}` : null
   // «Training starten» (Heute, Training) mit `auto=1`: Art der Einheit, Blatt, Vollbild (domain/trainingStart).
   const auto = params.get('auto') === '1'
@@ -191,7 +228,29 @@ function SessionPlayer() {
   const priorHr = session?.id === restored.current.session ? restored.current.hr : null
   const hr = mergeHr(priorHr, liveHr)
   const [feedback, setFeedback] = useState<number | null>(() => restoreFinish.current?.feedback ?? null)
-  const [pain, setPain] = useState(() => restoreFinish.current?.pain ?? false)
+  // Der Haken «Beschwerden» kommt aus dem Gerät, nicht aus diesem Bildschirm (`painTick.ts`).
+  const [reports, setReports] = useState(ownPendingReports)
+  useEffect(() => onPendingReportsChange(() => setReports(ownPendingReports())), [])
+  const tickAthlete = athletes.find((a) => a.id === activeAthleteId)
+  const active = useActiveWorkout()
+  const tickOf = (key: string): TickUnit | null => {
+    const [sessionId, planned] = key.split('|')
+    const weekday = block?.sessions.find((s) => s.id === sessionId)?.day
+    return block && weekday != null ? { blockId: block.id, sessionId, weekday, rotation: block.rotation === true, planned: planned ?? null } : null
+  }
+  const shownTick = occurrence ? tickOf(unitKey(occurrence)) : null
+  const pain = tickAthlete != null && shownTick != null && (hasPainTick(reports, tickAthlete, shownTick) || draftHasPain(active, tickAthlete, shownTick))
+  const tick = (key: string, on: boolean) => {
+    const unit = tickOf(key)
+    if (unit && tickAthlete) (on ? setPainTick : untickPain)(tickAthlete, unit)
+  }
+  // Ein Zwischenstand von vorher trägt den Haken nur in sich: einmal ablegen, vor dem ersten Schreiben unten.
+  useEffect(() => {
+    if (!occurrence) return
+    if (finishDraftOf(saved?.finish)?.pain) tick(unitKey(occurrence), true)
+    for (const [key, u] of units.current) if (u.finish.pain) tick(key, true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   // Vollbild der Intervalle (Ansatz A): öffnet beim Start, ✕ führt zurück in die Einheit.
   const [stage, setStage] = useState(false)
   const [locked, setLocked] = useState(false)
@@ -298,7 +357,12 @@ function SessionPlayer() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liveHr])
 
-  if (trainingPlanMode() === 'off' || !block) return <EmptyState title={t('player.title')} body={t('player.noBlock')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
+  const lockedStored = lockedPlan(chosen ?? shownBlock(trainingBlocks), trainingPlanMode())
+  // Begonnene Einheit, die hier niemand mehr öffnen kann: sichern und beenden.
+  const unfinished = heldUnit?.kind === 'plan' && trainingPlanMode() === 'off' ? <UnfinishedUnit unit={heldUnit} /> : null
+  if (lockedStored) return <PlanLockedPage title={t('player.title')} block={lockedStored}>{unfinished}</PlanLockedPage>
+  if (trainingPlanMode() === 'off' && !block) return <>{<NoPlanOff title={t('player.title')} stored={trainingBlocks.length > 0} />}{unfinished}</>
+  if (!block) return <EmptyState title={t('player.title')} body={t('player.noBlock')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
   if (!session || !occurrence) return <EmptyState title={t('player.title')} body={t('player.none')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
 
   const toggle = (openStage = true) => {
@@ -341,7 +405,6 @@ function SessionPlayer() {
     setRpe(finish.rpe)
     setMinutes(finish.minutes)
     setFeedback(finish.feedback)
-    setPain(finish.pain)
     setLog({ sets: [], swaps: [] })
     setOpenSets(null)
     setOverrides(null)
@@ -356,11 +419,27 @@ function SessionPlayer() {
     setRemaining(steps[0]?.seconds ?? 0)
     setHr(null)
   }
+  // Beschwerden verlassener Einheiten: nie der gezeigten zugeordnet. Ohne Dauer auf Wunsch gleich ohne Einheit festgehalten.
+  const viewed = viewedPain(units.current, unitKey(occurrence))
+  const unbegun = viewed.filter((key) => !realDraft(units.current.get(key)!.finish))
+  const keepViewedPain = () => {
+    const athlete = athletes.find((a) => a.id === activeAthleteId)
+    if (!athlete) return
+    writePendingReports([...readPendingReports(), looseReport(newId(), athlete, heldUnit?.user ?? deviceAccount(), today)])
+    for (const key of unbegun) {
+      const u = units.current.get(key)
+      if (u) units.current.set(key, { ...u, finish: { ...u.finish, pain: false } })
+      tick(key, false)
+    }
+    run.mergeData({ units: Object.fromEntries(units.current) })
+    setPainKept(true)
+  }
   const back = `/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrence.planned}`
   const starts = startSuggestions(session)
   // Die Einheit im Player gibt den Platz frei, solange noch kein Satz erfasst ist — sonst fragt der Lauf, was gelten soll.
   const leave = () => {
-    if (log.sets.length === 0) run.clear()
+    // Angaben zu Beschwerden verschwinden nicht mit dem Platz: dann ruht die Einheit unter Lauf oder Uhr.
+    if (log.sets.length === 0 && !pain && feedback == null && viewed.length === 0) run.clear()
   }
   /**
    * Training starten (A1–A4): Blatt, wo es nützt, sonst gleich das Vollbild
@@ -436,7 +515,7 @@ function SessionPlayer() {
 
   // Nach dem Speichern rückt die nächste Einheit nach: ein zweiter Tipp trüge sonst sie ein.
   const done = () => {
-    if (booked.current || rpe == null || durationMin == null || minutesProblem) return
+    if (booked.current || rpe == null || durationMin == null || minutesProblem || focusUnreadable(UNREAD_SET)) return
     booked.current = true
     const summary = summarizeSession(log.sets, workouts, catalogKeyOf)
     const planDay = planDayFor(block, occurrence.planned, today)
@@ -464,7 +543,12 @@ function SessionPlayer() {
     if (!accepted) return
     // Zugewiesener Block: Fortschritt nachmelden (best effort, ohne Netz geht es später).
     if (block.assignmentId) void syncAssignedCompletions({ ...block, completions: [...block.completions, { sessionId: session.id, day: today, durationMin, rpe, diarySessionId: null, avgHr: pulse?.avg ?? null, maxHr: pulse?.max ?? null, feedback, pain, planDay, sets: log.sets, swaps }] })
+    const athlete = athletes.find((a) => a.id === activeAthleteId)
+    if (athlete && path) keepLeftPain({ units: Object.fromEntries(units.current) }, path, athlete, heldUnit?.user ?? deviceAccount(), today, t)
     run.clear()
+    // Die Angabe steht jetzt an der Erledigung oder als eigene Meldung.
+    tick(unitKey(occurrence), false)
+    for (const [key, u] of units.current) if (u.finish.pain) tick(key, false)
     const state: SummaryState = { title: sessionName(session, t), kind: 'strength', durationMin, rpe, hr: pulse ? { avg: pulse.avg, max: pulse.max } : null, summary, distanceM: null, rounds: null, back: '/plan/block' }
     navigate('/plan/fertig', { state })
   }
@@ -486,7 +570,8 @@ function SessionPlayer() {
         <span className="mt-2 block"><ReviewMark state={review} testId="player-unreviewed" /></span>
         <InfoNote text={t('player.intro')} />
       </header>
-      {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace()} />}
+      <WithheldPlanNote planId={block.libraryPlanId} className="mb-4" />
+      {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace()} onSaved={() => run.replace()} />}
       {open.length > 1 && (
         <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('player.pick')}>
           {open.map((o) => (
@@ -497,6 +582,14 @@ function SessionPlayer() {
           {switchLocked && <p className="w-full text-[12px] text-ink-secondary" data-testid="player-switch-locked">{t('player.switchLocked')}</p>}
         </div>
       )}
+      <ViewedPainNote
+        titles={viewed.map((key) => {
+          const s = block.sessions.find((x) => x.id === key.split('|')[0])
+          return s ? sessionName(s, t) : ''
+        })}
+        kept={painKept}
+        onKeep={unbegun.length ? keepViewedPain : undefined}
+      />
       <Panel className="mb-4" data-testid="player-start">
         <div className="space-y-2 px-4 py-4">
           {/* A1: genau ein Hauptknopf. Die übrigen Wege stehen klein darunter. */}
@@ -533,7 +626,8 @@ function SessionPlayer() {
             session={session}
             exercises={exercises}
             planSubs={planSubs}
-            blocks={trainingBlocks}
+            minor={minor}
+            blocks={lockBlocks}
             workouts={workouts}
             initial={initial}
             overrides={overrides}
@@ -616,7 +710,7 @@ function SessionPlayer() {
             title={sessionName(session, t)}
             kind={plan.kind}
             parts={parts}
-            progression={parts ? sheetProgression(session, parts, trainingBlocks, today) : undefined}
+            progression={parts ? sheetProgression(session, parts, { byId, blocks: lockBlocks, workouts, today, minor }) : undefined}
             run={isRun ? runDefaults(sug) : undefined}
             paceOffers={isRun ? paceOffers(sug, data.results, locale, today, data.profile) : undefined}
             cyclic={plan.kind === 'cyclic' ? (cyclicDefaults(session, plan) ?? undefined) : undefined}
@@ -644,7 +738,7 @@ function SessionPlayer() {
         <div className="space-y-3 px-4 pb-4">
           <label className="block text-[13px]">
             <span className="label-tag">{t('player.minutes')}</span>
-            <input type="number" inputMode="numeric" min={1} max={600} value={minutes ?? ''} placeholder={run.workout ? String(measuredMinutes(run.workout, run.now)) : undefined} onChange={(e) => setMinutes(e.target.value === '' ? null : Number(e.target.value))} data-testid="player-minutes" aria-invalid={minutesProblem === 'player.minutesInvalid' || undefined} className="mt-1.5 min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />
+            <CheckedNumberInput whole report={false} min={1} max={600} value={minutes} placeholder={run.workout ? String(measuredMinutes(run.workout, run.now)) : undefined} onValue={setMinutes} data-testid="player-minutes" aria-invalid={minutesProblem === 'player.minutesInvalid' || undefined} className="mt-1.5 min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />
           </label>
           {minutesProblem && <p role="alert" className="text-[13px] text-warning" data-testid="player-minutes-problem">{t(minutesProblem)}</p>}
           <div role="radiogroup" aria-label={t('player.rpe')}>
@@ -669,7 +763,7 @@ function SessionPlayer() {
             </div>
           </div>
           <label className="flex min-h-11 items-center gap-3 text-[14px]">
-            <input type="checkbox" checked={pain} onChange={(e) => setPain(e.target.checked)} data-testid="player-pain" className="size-5" />
+            <input type="checkbox" checked={pain} onChange={(e) => tick(unitKey(occurrence), e.target.checked)} data-testid="player-pain" className="size-5" />
             {t('adapt.pain')}
           </label>
           <button type="button" data-testid="player-done" disabled={rpe == null} onClick={done} className="k-action min-h-11 px-6 text-[13px] font-semibold disabled:opacity-45">

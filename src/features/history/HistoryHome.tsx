@@ -1,3 +1,5 @@
+import { testTrend } from '@/domain/analytics'
+import { incomparableReason } from '@/domain/protocolMatch'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { judgedBetween } from '@/domain/performanceAssessment'
 import { useMemo, useState } from 'react'
@@ -13,17 +15,20 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { Thumb } from '@/components/ui/PhotoCard'
 import { testThumbImage } from '@/data/testImages'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
+import { WithoutValueList } from '@/features/shared/WithoutValueList'
 import { useLocale } from '@/features/shared/useLocale'
 import { PlanRetest } from './PlanRetest'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { getTest } from '@/data/testCatalog'
+import { getTest, testOf } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
-import { comparableDevice, comparableResults } from '@/domain/change'
+import { comparableDevice, comparableResults, heldChange } from '@/domain/change'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { sameDevice } from '@/domain/sameDevice'
+import { rateRenamed } from '@/domain/reactionTime'
 import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
 import { formatDate, formatMeasurement } from '@/lib/format'
+import { heldText } from '@/features/shared/situationText'
 import { formatChange, formatDifference, formatLimit } from '@/lib/resultView'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
@@ -69,7 +74,6 @@ export function HistoryHome() {
   }, [data.results])
 
   const activeSlug = selected ?? measured[0]?.slug ?? null
-  const test = activeSlug ? getTest(activeSlug) : null
   const device = activeSlug ? comparableDevice(data.results, activeSlug) : null
   const shown = useMemo(() => {
     if (!activeSlug) return []
@@ -77,12 +81,30 @@ export function HistoryHome() {
     const cutoff = days == null ? 0 : Date.now() - days * 86_400_000
     return comparableResults(data.results, activeSlug, device).filter((r) => new Date(r.performedAt).getTime() >= cutoff)
   }, [data.results, activeSlug, range, device])
-  const points = useMemo(() => shown.map((r) => ({ performedAt: r.performedAt, value: r.score as number, testSlug: r.testSlug, protocol: r.protocol })), [shown])
+  // Die Einheit der gezeigten Messungen; alte und neue Fassung stehen nie zusammen in einer Kurve.
+  const test = activeSlug ? testOf(activeSlug, shown[0]?.values) : null
+  const points = useMemo(() => shown.map((r) => ({ performedAt: r.performedAt, value: r.score as number, testSlug: r.testSlug, protocol: r.protocol, values: r.values })), [shown])
+  const line = useMemo(() => (activeSlug ? testTrend(shown, activeSlug).line : null), [shown, activeSlug])
   // Andere Geräte nennt schon der Gerätehinweis; hier zählt nur, was am selben Gerät anders gemessen ist.
   const onDevice = device ? data.results.filter((r) => sameDevice(r.context?.equipment, device)) : data.results
   const comparable = activeSlug ? comparableResults(data.results, activeSlug, device) : []
+  const rate = device ? rateRenamed(device, data.results.filter((r) => r.testSlug === activeSlug).map((r) => r.context?.equipment)) : null
+  // «Keine Messung» nur, wenn im Zeitraum auch keine ohne Wert oder ohne Vergleich liegt.
+  const unrankedInRange = data.results.filter(
+    (r) => r.testSlug === activeSlug && (r.score == null || incomparableReason(r) != null) && (RANGE_DAYS[range] == null || Date.parse(r.performedAt) >= Date.now() - RANGE_DAYS[range]! * 86_400_000),
+  )
 
   if (measured.length === 0) {
+    // Ergebnisse ohne Wert sind trotzdem da: zeigen statt «Noch kein Verlauf».
+    if (data.results.length > 0)
+      return (
+        <>
+          <ScreenHeader eyebrow={t('historyHome.eyebrow')} title={t('historyHome.title')} intro={t('historyHome.intro')} />
+          <Panel>
+            <WithoutValueList results={data.results} profile={data.profile} />
+          </Panel>
+        </>
+      )
     return <EmptyState title={t('historyHome.emptyTitle')} body={t('historyHome.emptyBody')} />
   }
 
@@ -90,6 +112,7 @@ export function HistoryHome() {
   const last = points[points.length - 1] ?? null
   // Erste gegen letzte Messung im Zeitraum, geurteilt nach der einen Regel aus change.ts.
   const judged = shown.length >= 2 ? judgedBetween(data.results, shown[shown.length - 1], [shown[0]], ratingContextOf(data.profile)) : null
+  const held = judged ? heldChange(data.results, shown[shown.length - 1]) : null
   const change = judged && test ? formatChange(test.slug, judged, locale) : null
   const improved =
     judged == null ? null : judged.verdict === 'better' ? 'improved' : judged.verdict === 'worse' ? 'declined' : judged.verdict === 'within_noise' ? 'withinNoise' : 'noVerdict'
@@ -152,7 +175,9 @@ export function HistoryHome() {
             options={RANGES.map((key) => ({ value: key, label: t(`historyHome.range.${key}`) }))}
           />
         </div>
-        {points.length === 0 ? (
+        {points.length === 0 && unrankedInRange.length > 0 ? (
+          <WithoutValueList results={unrankedInRange} profile={data.profile} unranked />
+        ) : points.length === 0 ? (
           <p className="px-4 py-6 text-[13px] text-ink-secondary">{t('historyHome.noneInRange')}</p>
         ) : (
           <>
@@ -165,13 +190,14 @@ export function HistoryHome() {
                 {change ?? (last ? fmt(last.value) : '—')}
               </p>
               <p className="mt-1 text-[13px] text-ink-muted">{change && `${t('change.firstToLast')} · `}{t(`historyHome.range.${range}`)}</p>
+              {test && held && <p className="mt-1 text-[13px] text-ink-secondary" data-testid="history-held">{heldText(test.slug, held, t, locale)}</p>}
               {test && <DirectionNote slug={test.slug} />}
               {last && <OutdatedMark result={last} className="mt-1" />}
             </div>
             {test && (
               // Die Kurve trägt die Datenfarbe (Reihe 1), nicht die Aktionsfarbe.
               <div className="px-2 py-3" style={{ ['--accent' as string]: 'var(--series-1)' }}>
-                <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} height={220} showFit />
+                <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} height={220} line={line} />
               </div>
             )}
             <dl className="grid grid-cols-2 gap-x-4 gap-y-2 border-t border-line px-4 py-3 text-[13px] sm:grid-cols-4">
@@ -210,9 +236,20 @@ export function HistoryHome() {
                 {t('historyHome.deviceOnly', { device })}
               </p>
             )}
+            {rate && (
+              <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted" data-testid="history-rate">
+                {t('historyHome.rateRenamed', rate)}
+              </p>
+            )}
           </>
         )}
       </Panel>
+
+      {data.results.some((r) => r.score == null) && (
+        <Panel className="mt-4">
+          <WithoutValueList results={data.results} profile={data.profile} />
+        </Panel>
+      )}
 
       {/* Die jüngste Messung im Einzelnen: jeder Vergleich, umschaltbar. Die Kurve steht schon darüber. */}
       {comparable.length > 0 && (

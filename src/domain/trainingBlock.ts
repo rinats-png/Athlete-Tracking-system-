@@ -1,6 +1,6 @@
+import { resultDay } from '@/domain/diary'
 import type { RatingContext } from '@/domain/referenceSelection'
-import { judgedChange } from '@/domain/performanceAssessment'
-import { type ChangeReport } from '@/domain/change'
+import { judgedChange, type JudgedChange } from '@/domain/performanceAssessment'
 import type { BlockPlan } from '@/domain/trainingPlan'
 import type { SportFamily, Phase } from '@/domain/trainingTypes'
 import type { StoredPlanCompletion, StoredPlannedSession, StoredResult, StoredTrainingBlock } from '@/lib/store/localStore'
@@ -27,6 +27,9 @@ export const mondayOnOrAfter = (day: string): string => {
 
 /** Felder, die erst mit Schema 41/42 kamen (Bibliothekspläne, Versionen, verschobene Termine); für Blöcke anderer Herkunft leer. */
 export const BLOCK_V41_DEFAULTS: Pick<StoredTrainingBlock, 'libraryPlanId' | 'libraryVersion' | 'planVersion' | 'adjustments' | 'moves'> = { libraryPlanId: null, libraryVersion: null, planVersion: 1, adjustments: [], moves: [] }
+
+/** Tage bis zum letzten Blocktag, dem Tag des Retests; negativ = vorbei. */
+export const daysToRetest = (b: Pick<StoredTrainingBlock, 'startDay' | 'weeks'>, today: string): number => dayNum(blockEndDay(b)) - dayNum(today)
 
 export function adoptBlock(plan: BlockPlan, ctx: { id: string; family: SportFamily; disciplineId: string | null; phase: Phase; startDay: string; now: string }): StoredTrainingBlock {
   return {
@@ -272,7 +275,7 @@ export function uniqueCompletions(block: Pick<StoredTrainingBlock, 'completions'
 export interface MetricReport {
   metric: string
   status: 'open' | 'measured'
-  report: ChangeReport | null
+  report: JudgedChange | null
 }
 export interface BlockReport {
   planned: number
@@ -296,16 +299,11 @@ export function blockReport(block: StoredTrainingBlock, results: StoredResult[],
   const finished = block.status === 'closed' || blockWeek(block, today) === 'after'
   const metrics = block.retestMetrics.map<MetricReport>((metric) => {
     const final = results
-      .filter((r) => r.testSlug === metric && r.score != null && dayNum(r.performedAt.slice(0, 10)) >= from && dayNum(r.performedAt.slice(0, 10)) <= to)
+      .filter((r) => r.testSlug === metric && r.score != null && dayNum(resultDay(r.performedAt)) >= from && dayNum(resultDay(r.performedAt)) <= to)
       .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
     return final ? { metric, status: 'measured', report: judgedChange(results, final, context) } : { metric, status: 'open', report: null }
   })
   return { planned, done, metrics, finished }
-}
-
-/** Der Block, der gezeigt wird: der aktive, sonst der zuletzt geänderte. */
-export function shownBlock(blocks: StoredTrainingBlock[]): StoredTrainingBlock | null {
-  return blocks.find((b) => b.status === 'active') ?? [...blocks].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0] ?? null
 }
 
 /** Reihenfolge der Phasen für den nächsten Block. Der Taper hängt an einem Wettkampftermin und wird nicht vorgeschlagen. */
@@ -313,7 +311,7 @@ const NEXT_PHASE: Record<Phase, Phase> = { GPP: 'BUILD', BUILD: 'SPECIFIC', SPEC
 
 export interface NextBlockSuggestion {
   phase: Phase
-  /** Messungen, die den Block nicht belegt verändert haben oder noch fehlen: bleiben als offene Lücke. */
+  /** Messungen ohne belegte Verbesserung. Hält eine Verbesserung an, die im Block begann, steht der Test nicht hier. */
   unproven: string[]
   missing: string[]
 }
@@ -324,9 +322,11 @@ export interface NextBlockSuggestion {
  * Retests nichts belegt haben oder fehlen, und die nächste Phase als Vorschlag.
  */
 export function nextBlockSuggestion(block: StoredTrainingBlock, report: BlockReport): NextBlockSuggestion {
+  // Eine Verbesserung von vor dem Block sagt nichts über den Block.
+  const heldInBlock = (held: JudgedChange['held']) => held?.verdict === 'better' && resultDay(held.since) >= block.startDay
   return {
     phase: NEXT_PHASE[block.phase],
-    unproven: report.metrics.filter((m) => m.status === 'measured' && m.report && m.report.verdict !== 'better').map((m) => m.metric),
+    unproven: report.metrics.filter((m) => m.status === 'measured' && m.report && m.report.verdict !== 'better' && !heldInBlock(m.report.held)).map((m) => m.metric),
     missing: report.metrics.filter((m) => m.status === 'open').map((m) => m.metric),
   }
 }

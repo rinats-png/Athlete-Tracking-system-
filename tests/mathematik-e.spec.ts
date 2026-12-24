@@ -82,8 +82,12 @@ test('E-03 Satzform anwenden: Erledigtes bleibt, Rest der Form, höchstens 20 S�
     ]
     const out = applyFormat(rows, f.id, f.steps)
     const rest = f.steps.slice(did % f.steps.length)
-    const expectedLen = Math.min(20, warm + did + rest.length)
-    expect(out.length, `${f.id} ${did}`).toBe(expectedLen)
+    // Ganz oder gar nicht: passt der Rest der Form nicht unter 20 Zeilen, bleibt alles stehen.
+    if (warm + did + rest.length > 20) {
+      expect(out, `${f.id} ${did}`).toBe(rows)
+      continue
+    }
+    expect(out.length, `${f.id} ${did}`).toBe(warm + did + rest.length)
     out.slice(0, warm + did).forEach((row, i) => expect(row).toBe(rows[i]))
     out.slice(warm + did).forEach((row, i) => {
       const s = rest[i]
@@ -200,7 +204,6 @@ test('E-06 Reihenfolge und Pause im Supersatz gegen eigenen Rundenlauf', () => {
 })
 
 test('E-22 Supersatz nach dem Lösen der mittleren Übung (M-E02)', () => {
-  test.fail(true, 'Mangel M-E02: getrennter Supersatz schiebt die Zwischenübung ohne Pause in die letzte Runde')
   // drei verbundene Übungen, die mittlere gelöst: 0 und 2 bleiben ein Paar (A, –, A), je 3 Sätze
   const res = toggleSupersetWithPrevious(blockOf(['A', 'A', 'A']), 's', 1, 'now')
   expect(res.ok).toBe(true)
@@ -236,7 +239,6 @@ test('E-07 Verbinden und Lösen', () => {
 })
 
 test('E-08 Verbinden nach oben behält den Partner darunter (M-E01)', () => {
-  test.fail(true, 'Mangel M-E01: Verbinden löst den bestehenden Supersatz mit der Übung darunter')
   // Übungen 1 und 2 sind verbunden; Übung 1 wird zusätzlich mit Übung 0 verbunden
   const res = toggleSupersetWithPrevious(blockOf([undefined, 'A', 'A']), 's', 1, 'now')
   expect(res.ok).toBe(true)
@@ -479,9 +481,10 @@ test('E-17 Uhrformate: Zahlen und Gesamtzeit (docs/training)', () => {
   }
   expect([clockFormat('sprints_30m')!.spec.metres, clockFormat('sprints_30m')!.spec.openWork]).toEqual([30, true])
   expect(clockFormat('for_time')!.spec).toMatchObject({ kind: 'forTime', workS: 1200, rounds: 3 })
+  expect(clockFormat('run_station')!.spec).toMatchObject({ kind: 'forTime', workS: 1800, rounds: 3, legs: true, metres: 400 })
   expect(clockFormat('ladder')!.spec.steps).toEqual([2, 4, 6, 8, 6, 4, 2])
-  expect(CLOCK_FORMATS.map((f) => f.id).sort()).toEqual([...Object.keys(own), 'for_time', 'ladder'].sort())
-  for (const f of CLOCK_FORMATS) if (!f.source) expect(f.evidence, f.id).toBe('NONE')
+  expect(CLOCK_FORMATS.map((f) => f.id).sort()).toEqual([...Object.keys(own), 'for_time', 'run_station', 'ladder'].sort())
+  for (const f of CLOCK_FORMATS) if (f.sources.every((s) => s.background)) expect(f.evidence, f.id).toBe('NONE')
 })
 
 // --- Beweglichkeit, laufende Einheit, Kalender, Kleinteile -------------------------

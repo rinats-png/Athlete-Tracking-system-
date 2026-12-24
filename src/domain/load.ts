@@ -123,11 +123,12 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
     if (known != null) dayLoads.push(known)
   }
   let monotonyValue: number | null = null
+  let monotonyExact: number | null = null
   if (dayLoads.length === 7) {
     const mean = dayLoads.reduce((s, x) => s + x, 0) / 7
     const sd = Math.sqrt(dayLoads.reduce((s, x) => s + (x - mean) ** 2, 0) / 7)
-    const value = monotonyFrom(mean, sd)
-    monotonyValue = value == null ? null : Math.round(value * 100) / 100
+    monotonyExact = monotonyFrom(mean, sd)
+    monotonyValue = monotonyExact == null ? null : Math.round(monotonyExact * 100) / 100
   }
   const monoSpec = { algorithm: 'foster_monotony', algorithmVersion: '1.0.0', minSample: 7, targetSample: 7 }
   const monotony = buildMetric(
@@ -139,7 +140,8 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
   const strain = buildMetric(
     { ...monoSpec, key: 'load_strain', unit: 'AU' },
     {
-      value: monotonyValue == null || week == null ? null : Math.round(week * monotonyValue),
+      // Aus der ungerundeten Monotonie; gerundet wird erst das Ergebnis.
+      value: monotonyExact == null || week == null ? null : Math.round(week * monotonyExact),
       sampleSize: dayLoads.length,
       period: { from: shift(end, -6), to: end },
       warnings: ['self_report'],

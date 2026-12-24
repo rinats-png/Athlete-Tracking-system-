@@ -1,4 +1,6 @@
+import { resultDay } from '@/domain/diary'
 import { PACE_TESTS, type PaceRule } from '@/data/paceRules'
+import { runMeters } from '@/data/testVariants'
 import type { PlanMode } from './planMode'
 import type { CyclicSport } from './trainingStart'
 
@@ -126,10 +128,10 @@ export interface TimeTrial {
 export function timeTrialOf(result: { testSlug: string; performedAt: string; values: Record<string, number> }): TimeTrial | null {
   const def = PACE_TESTS[result.testSlug]
   if (!def) return null
-  const distanceM = def.distanceM ?? result.values.distanceM
+  const distanceM = def.distanceM != null ? runMeters(result.testSlug, result.values, def.distanceM) : result.values.distanceM
   const seconds = def.seconds ?? result.values.durationSeconds
   if (!(distanceM > 0) || !(seconds > 0)) return null
-  return { testSlug: result.testSlug, day: result.performedAt.slice(0, 10), distanceM, seconds }
+  return { testSlug: result.testSlug, day: resultDay(result.performedAt), distanceM, seconds }
 }
 
 /** Ist die Ableitung in diesem Bau sichtbar? Ungeprüft nur in der Vorschau. */

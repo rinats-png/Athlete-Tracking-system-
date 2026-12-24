@@ -11,11 +11,9 @@ import { getTest, TEST_CATALOG } from '../src/data/testCatalog'
 import { lookupPercentile } from '../src/domain/benchmark'
 import { revisedVersionOf } from '../src/domain/protocolRevision'
 import { rateResult } from '../src/domain/rating'
-import {
-  formerRatingOf, metricKeysFor, RATING_LEVELS, RATING_THRESHOLDS, ratingFromPercentile, referenceStampOf,
-  referenceStampStatus, ruleById, selectForResult, selectReferences,
-  type RatingContext, type RatingGap, type Selection, type SubjectContext,
-} from '../src/domain/referenceSelection'
+import { cites } from '../src/domain/referenceClass'
+import { metricKeysFor, RATING_LEVELS, RATING_THRESHOLDS, ratingFromPercentile, referenceStampOf, selectForResult, selectReferences, type RatingContext, type RatingGap, type Selection, type SubjectContext } from '../src/domain/referenceSelection'
+import { formerRatingOf, referenceStampStatus, ruleById } from '../src/domain/referenceHistory'
 import { targetForNextLevel } from '../src/domain/targetValue'
 import { describeTest } from '../src/domain/testModel'
 import type { StoredResult } from '../src/lib/store/localStore'
@@ -375,7 +373,7 @@ test('jeder Eintrag: Eintragswerte ergeben genau ihr Perzentil, daneben nie extr
         const mitte = e.values![alle.indexOf(50)]
         for (const x of [...e.values!, 0, 1e9]) {
           const c = compareToEntry(e, x, richtung)
-          const rang = [c.percentile, c.orientationPercentile, c.percentileRange, c.band, c.quarter].every((y) => y == null)
+          const rang = [c.percentile, c.orientationPercentile, c.percentileRange, c.band].every((y) => y == null)
           pruefe(rang, () => `${id}: ${n} Personen, trotzdem ein Rang bei ${x}`)
           pruefe(n >= 50 || (c.smallSample?.value === mitte && c.percentFromMedian == null), () => `${id}: kleine Stichprobe zeigt mehr als den Median`)
         }
@@ -390,11 +388,10 @@ test('jeder Eintrag: Eintragswerte ergeben genau ihr Perzentil, daneben nie extr
         const steigend = richtung !== 'lower_is_better'
         const soll = (x: number) => werte.filter((w) => (steigend ? x >= w : x <= w)).length
         for (const x of [...werte, ...werte.map((w) => w + 0.01), ...werte.map((w) => w - 0.01), 0, 1e9]) {
-          const { p, percentileRange: b, quarter } = von(x)
+          const { p, percentileRange: b } = von(x)
           const v = soll(x) + 1
           pruefe(p == null, () => `${id}: ${n} Personen, trotzdem P${p}`)
           pruefe(JSON.stringify(b) === JSON.stringify({ from: v === 1 ? null : (v - 1) * 25, to: v === 4 ? null : v * 25 }), () => `${id}: ${x} nennt ${JSON.stringify(b)} statt Viertel ${v}`)
-          pruefe((quarter ?? null) === (e.fieldRanking ? v : null), () => `${id}: ${x} Viertel ${quarter} statt ${v}`)
         }
         continue
       }
@@ -688,13 +685,16 @@ test('gesperrte und zurückgezogene Werte erscheinen nirgends', () => {
 
   // Die Zahlen einer nicht vergleichenden Zeile der Basis stehen an keinem Eintrag.
   const zahlen = (e: ReferenceEntry) => JSON.stringify(e.values ?? e.bands?.map((b) => b.upTo) ?? e.median ?? null)
+  // Ausnahme: dieselbe Quelle, seither nur in der Variante mit ihrem Ablauf. Ohne die Variante bleibt sie gesperrt.
+  const alsVariante = (z: { quelle: { doi: string | null } }, e: ReferenceEntry) =>
+    z.quelle.doi != null && cites(e, z.quelle.doi) && Object.keys(e.requires?.values ?? {}).length > 0
   for (const z of REFERENZBASIS.eintraege) {
     if (z.nutzung.status === 'freigegeben' && BINDUNG[z.gruppe.id] && !['gesperrt', 'rechte_offen', 'mehrfach', 'datenzweifel'].includes(BINDUNG[z.gruppe.id])) continue
     const st = z.statistik
     const eigen = JSON.stringify(st.art === 'perzentile' ? st.werte.map((x) => x.wert) : st.art === 'stufen' ? st.stufen.map((x) => x.bis) : st.median)
     pruefe(!aktiv.has(z.id) && ruleById(z.id) == null, () => `${z.id}: gesperrte Zeile ist aktiv`)
     for (const e of REFERENCES) {
-      pruefe(e.testSlug !== z.testSlug || e.metricKey !== z.metricKey || zahlen(e) !== eigen, () => `${z.id}: Werte stehen in ${ruleIdOf(e)}`)
+      pruefe(e.testSlug !== z.testSlug || e.metricKey !== z.metricKey || zahlen(e) !== eigen || alsVariante(z, e), () => `${z.id}: Werte stehen in ${ruleIdOf(e)}`)
     }
     const r = stempel(z.testSlug, z.id, z.metricKey)
     pruefe(formerRatingOf(r) == null, () => `${z.id}: nachrechenbar`)
@@ -738,11 +738,11 @@ test('jeder Eintrag: Bewertung, Perzentil, Stempel und Archiv sagen dasselbe wie
       pruefe(rating.level === (sel.primary?.level ?? null) && rating.gap === sel.gap, () => `${wo()}: rateResult weicht ab`)
       pruefe(lookupPercentile(r, kontext) === (sel.primary?.comparison.percentile ?? null), () => `${wo()}: lookupPercentile weicht ab`)
       const stempel = referenceStampOf(r, kontext)
-      pruefe((stempel?.ruleId ?? null) === (sel.primary?.ruleId ?? null), () => `${wo()}: Stempel weicht ab`)
+      pruefe((stempel?.ruleId ?? null) === ((sel.primary ?? sel.all[0])?.ruleId ?? null), () => `${wo()}: Stempel weicht ab`)
       if (stempel) {
         const mit = { ...r, reference: stempel }
         pruefe(referenceStampStatus(mit, kontext) === 'current', () => `${wo()}: Stempel nicht «current»`)
-        pruefe(formerRatingOf(mit)?.level === sel.primary!.level, () => `${wo()}: frühere Einordnung weicht ab`)
+        pruefe((formerRatingOf(mit)?.level ?? null) === (sel.primary?.level ?? null), () => `${wo()}: frühere Einordnung weicht ab`)
       }
     }
   }

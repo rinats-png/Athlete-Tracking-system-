@@ -7,9 +7,10 @@ import { compareToReferences, REFERENCES, roundTo, WITHHELD_REFERENCES } from '.
 import { BASIS_REFERENCES, BINDUNG, PROTOKOLLHINWEIS, referencesFromBase } from '../src/data/referencesBase'
 import { lookupCandidate } from '../src/domain/benchmark'
 import { rateResult } from '../src/domain/rating'
-import {
-  referenceStampOf, referenceStampStatus, ruleById, ruleIdOf, selectReferences, type RatingContext, type SubjectContext,
-} from '../src/domain/referenceSelection'
+import { referenceStampAfterEdit, referenceStampOf, ruleIdOf, selectReferences, type RatingContext, type SubjectContext } from '../src/domain/referenceSelection'
+import { formerRatingOf, REFERENCES_CHECKED_SINCE, referenceStampStatus, ruleById } from '../src/domain/referenceHistory'
+import { ARCHIVED_REFERENCES } from '../src/data/referencesArchive'
+import { REFERENZSTAENDE } from '../src/data/referenceBase/staende.generated'
 import { resultsToCsv } from '../src/lib/export/csv'
 import { radarProfile } from '../src/lib/scoring'
 import { emptyData } from '../src/lib/store/schema'
@@ -105,6 +106,12 @@ test.describe('Bindung der Referenzbasis', () => {
     const dodds10 = BASIS_REFERENCES.find((e) => e.id === 'grip-dodds-male-10')!
     expect([dodds10.ageMin, dodds10.ageAnchor, dodds10.ageMax]).toEqual([10, 10, 10])
     expect(dodds10.percentileAnchors).toEqual([10, 25, 50, 75, 90])
+    // Mit 5 Jahren druckt die Quelle 7, 8 und 9 kg für P25, P50 und P75: gerundet zu grob für Bereiche.
+    for (const sex of ['male', 'female']) {
+      const mitFuenf = BASIS_REFERENCES.find((e) => e.id === `grip-dodds-${sex}-5`)!
+      expect(mitFuenf.method, sex).toBe('median')
+      expect(mitFuenf.values, sex).toBeUndefined()
+    }
   })
 
   test('die Namensnennung (CC BY) steht an jedem Basiseintrag', () => {
@@ -167,7 +174,7 @@ test('SJFT: Grenzwert und Nachbarwert je Stufe (Junioren und Senioren)', () => {
 
 // --- Einordnung, Orientierung, Sperre ------------------------------------------
 
-test('Kind: Dodds nur Orientierung — keine Stufe, kein Radar, kein Stempel; der Hinweis nennt das eine Alter', () => {
+test('Kind: Dodds nur Orientierung — keine Stufe, kein Radar; der Stempel hält den gezeigten Vergleich fest; der Hinweis nennt das eine Alter', () => {
   const context = ctx([], { birthDate: '2016-01-10' })
   const r = result('grip_strength', { gripKg: 18.5, posture: 1 }, { ageYears: 10 })
   const rating = rateResult(r, context)
@@ -177,9 +184,10 @@ test('Kind: Dodds nur Orientierung — keine Stufe, kein Radar, kein Stempel; de
   expect(rating.comparison?.orientationPercentile).toBeCloseTo(62.5, 5)
   expect(rating.comparison?.entry.protocolNote?.de).toContain('deutlich zu günstig')
   expect(lookupCandidate(r, context)).toBeNull()
-  expect(referenceStampOf(r, context)).toBeNull()
+  expect(referenceStampOf(r, context)).toEqual({ ruleId: 'grip-dodds-male-10', referenceVersion: REFERENCE_VERSION })
   expect(radarScores(r, context)).toEqual([])
-  expect(csvOf([r])).not.toContain('grip-dodds')
+  // Wie am Ergebnis: Vergleich mit seiner Art, mit dem belegten Bereich statt eines Rangs (VG-2).
+  expect(csvOf([r])).toMatch(/,P50–P75,orientation modelled,[^\n]*,grip-dodds-male-10,/)
 })
 
 /**
@@ -206,7 +214,7 @@ test('Bestand: seit der Regel der Gruppengrössen trägt keine Gruppe eine Stufe
   expect(REFERENCES.filter((e) => !e.orientationOnly && !['mean', 'median'].includes(e.method)).map(ruleIdOf)).toEqual([])
 })
 
-test('Erwachsener: Tomkinson nur Orientierung — keine Stufe, kein Radar, kein Bericht, kein Stempel', () => {
+test('Erwachsener: Tomkinson nur Orientierung — keine Stufe, kein Radar, aber ein Stempel', () => {
   const context = ctx([], { birthDate: '1980-01-01' })
   const r = result('grip_strength', { gripKg: 50, posture: 1 }, { ageYears: 46 })
   const rating = rateResult(r, context)
@@ -216,9 +224,9 @@ test('Erwachsener: Tomkinson nur Orientierung — keine Stufe, kein Radar, kein 
   expect(rating.comparison?.percentile).toBeNull()
   expect(rating.comparison?.orientationPercentile).toBeGreaterThan(0)
   expect(lookupCandidate(r, context)).toBeNull()
-  expect(referenceStampOf(r, context)).toBeNull()
+  expect(referenceStampOf(r, context)).toEqual({ ruleId: 'grip-intl-male-45-49', referenceVersion: REFERENCE_VERSION })
   expect(radarScores(r, context)).toEqual([])
-  expect(csvOf([r])).not.toContain('grip-intl')
+  expect(csvOf([r])).toMatch(/,P50–P70,orientation modelled,[^\n]*,grip-intl-male-45-49,/)
 })
 
 test('Griffkraft bis 17: stehend oder ohne Angabe gemessen gibt es keinen Vergleich mit Sitzend-Daten', () => {
@@ -339,7 +347,7 @@ test('die neuen Texte stehen in allen 8 Sprachen', () => {
     for (const gap of ['orientation_only', 'comparison_locked', 'license_pending', 'reference_withdrawn', 'small_sample', 'field_only', 'sample_unproven']) {
       expect(dict.rating.gap[gap]?.length ?? 0, `${lang} ${gap}`).toBeGreaterThan(40)
     }
-    expect(dict.rating.orientationPercentile, lang).toContain('{{percentile}}')
+    expect(dict.rating.orientationRange, lang).toContain('{{range}}')
     expect(dict.rating.ruleWithdrawn?.length ?? 0, lang).toBeGreaterThan(5)
   }
 })
@@ -364,7 +372,184 @@ test('Ergebnis Griffkraft Erwachsener: Orientierung mit Protokollhinweis, keine 
   await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
   await page.waitForURL('**/ergebnis/**')
 
-  await expect(page.getByText(/· nur Orientierung$/).first()).toBeVisible()
+  await expect(page.getByText(/· modellierte Referenz$/).first()).toBeVisible()
   await expect(page.getByTestId('orientation-note').first()).toContainText('sitzend, hydraulisches Dynamometer')
   await expect(page.getByText(/Vergleich steht deshalb nur zur Orientierung/).first()).toBeVisible()
+})
+
+// --- RS-1: Nachweis zu jedem gezeigten Vergleich ---------------------------------
+
+test('RS-1: gestempelt wird genau der Vergleich, der am Bildschirm steht, für jede Vergleichsgruppe', () => {
+  let gezeigt = 0
+  for (const e of REFERENCES) {
+    const slug = e.testSlug === '*' ? 'grip_strength' : e.testSlug
+    const alter = e.ageMin ?? 30
+    const wert = e.median ?? e.mean ?? e.values?.[Math.floor(e.values.length / 2)]
+    if (wert == null) continue
+    const sex = e.sex === 'female' ? 'female' : 'male'
+    const r = result(slug, { [e.metricKey]: wert }, { ageYears: alter, sex, values: e.requires?.values ?? {} })
+    const context = ctx([...(e.disciplineIds ?? [])], { sex })
+    const lead = rateResult(r, context).comparison
+    expect(referenceStampOf(r, context), ruleIdOf(e)).toEqual(lead ? { ruleId: ruleIdOf(lead.entry), referenceVersion: REFERENCE_VERSION } : null)
+    if (lead) gezeigt++
+  }
+  expect(gezeigt).toBeGreaterThan(20)
+})
+
+test('RS-1: ein neuer Stand meldet sich nur, wenn sich die eigene Regel geändert hat', () => {
+  const context = ctx([], { birthDate: '1980-01-01' })
+  const r = result('grip_strength', { gripKg: 50, posture: 1 }, { ageYears: 46 })
+  const stamp = referenceStampOf(r, context)!
+  const bei = (referenceVersion: string) => referenceStampStatus({ ...r, reference: { ...stamp, referenceVersion } }, context)
+  expect(REFERENCES_CHECKED_SINCE).toBe(REFERENZSTAENDE[0].version)
+  // Dieselbe Fassung wie heute, nur unter einem früheren Stand gespeichert: nichts neu berechnet.
+  const gleich = REFERENZSTAENDE.filter((s) => s.regeln[stamp.ruleId] === REFERENZSTAENDE.at(-1)!.regeln[stamp.ruleId])
+  expect(gleich.length).toBeGreaterThan(1)
+  for (const s of gleich) expect(bei(s.version), s.version).toBe('current')
+  // Vor den geprüften Ständen oder aus einer neueren App: nicht belegbar, also ein Hinweis.
+  for (const v of ['2025-01-01', '2026-12-22', '2099-01-01']) expect(bei(v), v).toBe('recalculated')
+  // Eine geänderte Fassung meldet sich weiter.
+  const alt = ARCHIVED_REFERENCES.find(({ entry }) => entry.testSlug === 'back_squat_1rm')!
+  const heute = REFERENCES.find((e) => ruleIdOf(e) === ruleIdOf(alt.entry))
+  const k = result('back_squat_1rm', {}, { reference: { ruleId: ruleIdOf(alt.entry), referenceVersion: alt.from } })
+  expect(referenceStampStatus(k, context)).toBe(heute ? 'recalculated' : 'withdrawn')
+})
+
+test('RS-1: am Ergebnis steht, wenn kein früherer Referenzstand gespeichert ist; ein geänderter nennt den damaligen Vergleich', async ({ page }) => {
+  const { resetState } = await import('./helpers')
+  const over = { ageYears: 46, context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' }, photo: null, values: { gripKg: 50, posture: 1 } } as Partial<StoredResult>
+  const ohne = result('grip_strength', {}, { ...over, score: 50 })
+  const stamp = referenceStampOf(ohne, ctx([], { birthDate: '1980-01-01' }))!
+  const alles = [
+    { ...ohne, id: 'ohne' },
+    { ...ohne, id: 'heute', reference: stamp },
+    // Damals mit 41 Jahren eingeordnet, etwa vor der Korrektur des Geburtsdatums.
+    { ...ohne, id: 'damals', reference: { ruleId: 'grip-intl-male-40-44', referenceVersion: REFERENCE_VERSION } },
+    { ...ohne, id: 'gleicherTag', reference: { ruleId: 'grip-intl-male-40-44', referenceVersion: '2026-12-23T18:00' } },
+  ]
+  const data = emptyData()
+  Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '1980-01-01' })
+  data.athletes[0].results = alles.map((r) => ({ ...r, protocol: { version: revisedVersionOf('grip_strength'), method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] } })) as never
+  await resetState(page)
+  await page.evaluate((store) => {
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+    localStorage.setItem('kydon.mode', 'guest')
+    localStorage.setItem('kydon.locale', 'de')
+  }, data)
+  const fehlt = page.getByTestId('reference-state-missing')
+  await page.goto('/ergebnis/ohne', { waitUntil: 'domcontentloaded' })
+  await expect(fehlt).toContainText('kein früherer Referenzstand gespeichert')
+  await expect(page.getByTestId('reclassified')).toHaveCount(0)
+  await page.goto('/ergebnis/heute', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('result-standing').first()).toBeVisible()
+  await expect(fehlt).toHaveCount(0)
+  // Auch ein bearbeitetes altes Ergebnis trägt den heutigen Stand: Welcher gilt, steht immer da.
+  await expect(page.getByTestId('reference-state')).toContainText('Einordnung nach Referenzstand vom 23. Dez')
+  await expect(page.getByTestId('reclassified')).toHaveCount(0)
+  await page.goto('/ergebnis/damals', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('reclassified')).toContainText('Damals verglichen mit')
+  await expect(page.getByTestId('former-rating')).toContainText(/P\d+/)
+  await expect(page.getByTestId('reference-state')).toHaveCount(0)
+  // Zwei Stände vom selben Tag: Erst die Uhrzeit unterscheidet sie.
+  await page.goto('/ergebnis/gleicherTag', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('reclassified')).toContainText('18:00')
+  await expect(page.getByTestId('reclassified')).toContainText('19:00')
+  // Ansehen trägt nichts nach.
+  const danach = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].results)
+  expect(danach.find((r: { id: string }) => r.id === 'ohne').reference ?? null).toBeNull()
+})
+
+test('RS-1: Bericht, Einseiter und Analyse sagen es ebenfalls, wenn der Referenzstand fehlt; Bearbeiten nennt danach den heutigen', async ({ page }) => {
+  const { resetState } = await import('./helpers')
+  const ohne = result('grip_strength', {}, {
+    id: 'ohne', score: 50, ageYears: 46, values: { gripKg: 50, posture: 1 }, context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' }, photo: null,
+    protocol: { version: revisedVersionOf('grip_strength'), method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
+  } as Partial<StoredResult>)
+  // Ohne Vergleich gibt es auch keinen fehlenden Nachweis zu melden.
+  const klettern = { ...ohne, id: 'seil', testSlug: 'rope_climb', values: { reps: 4, heightM: 5 }, score: 4 }
+  const data = emptyData()
+  Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '1980-01-01' })
+  data.athletes[0].results = [ohne, klettern] as never
+  await resetState(page)
+  await page.evaluate((store) => {
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+    localStorage.setItem('kydon.mode', 'guest')
+    localStorage.setItem('kydon.locale', 'de')
+  }, data)
+  const satz = 'Kein früherer Referenzstand gespeichert'
+  for (const pfad of ['/bericht', '/einseiter', '/analyse', '/verlauf', '/verlauf/test/grip_strength', '/tests/grip_strength/details']) {
+    await page.goto(pfad, { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('rule-status-grip_strength').first(), pfad).toHaveText(satz)
+    await expect(page.getByTestId('rule-status-rope_climb'), pfad).toHaveCount(0)
+  }
+  await page.goto('/ergebnis/ohne', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Wert korrigieren' }).click()
+  await page.getByLabel(/^Griffkraft/).first().fill('51')
+  await page.getByRole('button', { name: 'Korrektur speichern' }).click()
+  await expect(page.getByTestId('reference-state')).toContainText('Einordnung nach Referenzstand vom')
+  await expect(page.getByTestId('reference-state-missing')).toHaveCount(0)
+})
+
+test('RS-1: ohne archivierte Fassung wird vor den geprüften Ständen keine damalige Einordnung behauptet', () => {
+  const r = result('grip_strength', { gripKg: 50, posture: 1 }, { ageYears: 46 })
+  const bei = (ruleId: string, referenceVersion: string) => formerRatingOf({ ...r, reference: { ruleId, referenceVersion } })
+  const regel = 'grip-intl-male-45-49'
+  const frueheste = ARCHIVED_REFERENCES.filter((a) => ruleIdOf(a.entry) === regel).map((a) => a.from).sort()[0] ?? REFERENCES_CHECKED_SINCE
+  expect(bei(regel, '2025-01-01')).toBeNull()
+  expect(bei(regel, '2099-01-01')).toBeNull()
+  expect(bei(regel, frueheste)).not.toBeNull()
+  expect(bei(regel, REFERENCE_VERSION)).not.toBeNull()
+})
+
+test('RS-1: Bearbeiten behält den alten Nachweis, solange nichts Einordnendes ändert', async ({ page }) => {
+  const { resetState } = await import('./helpers')
+  const damals = { ruleId: 'grip-intl-male-40-44', referenceVersion: REFERENCE_VERSION }
+  const basis = result('grip_strength', {}, {
+    score: 50, ageYears: 46, bodyWeightKg: null, values: { gripKg: 50, posture: 1 }, context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' }, photo: null,
+    protocol: { version: revisedVersionOf('grip_strength'), method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
+  } as Partial<StoredResult>)
+  const data = emptyData()
+  Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '1980-01-01' })
+  data.athletes[0].results = [{ ...basis, id: 'alt', reference: damals }, { ...basis, id: 'ohne' }] as never
+  await resetState(page)
+  await page.evaluate((store) => {
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+    localStorage.setItem('kydon.mode', 'guest')
+    localStorage.setItem('kydon.locale', 'de')
+  }, data)
+  const nachweis = (id: string) => page.evaluate((i) => {
+    const r = JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].results.find((x: { id: string }) => x.id === i)
+    return { reference: r.reference ?? null, deriveVersion: r.deriveVersion ?? null, gripKg: r.values.gripKg }
+  }, id)
+  const speichern = async (id: string, wert?: string) => {
+    await page.goto(`/ergebnis/${id}`, { waitUntil: 'domcontentloaded' })
+    await page.getByRole('button', { name: 'Wert korrigieren' }).click()
+    if (wert) await page.getByLabel(/^Griffkraft/).first().fill(wert)
+    await page.getByRole('button', { name: 'Korrektur speichern' }).click()
+    // Der Vermerk der Rechenfassung zeigt, dass wirklich gespeichert wurde.
+    await expect.poll(async () => (await nachweis(id)).deriveVersion).not.toBeNull()
+  }
+  await speichern('alt')
+  expect((await nachweis('alt')).reference).toEqual(damals)
+  await expect(page.getByTestId('reclassified')).toContainText('Damals verglichen mit')
+  await speichern('ohne')
+  expect((await nachweis('ohne')).reference).toBeNull()
+  await speichern('alt', '51')
+  await expect.poll(async () => (await nachweis('alt')).gripKg).toBe(51)
+  expect((await nachweis('alt')).reference).toEqual({ ruleId: 'grip-intl-male-45-49', referenceVersion: REFERENCE_VERSION })
+})
+
+test('RS-1: jede Angabe, die in den Vergleich eingeht, erneuert den Nachweis; alles andere nicht', () => {
+  const context = ctx([], { birthDate: '1980-01-01' })
+  const alt = result('grip_strength', { gripKg: 50 }, { ageYears: 46, bodyWeightKg: 80, values: { gripKg: 50, posture: 1 }, reference: { ruleId: 'grip-intl-male-40-44', referenceVersion: REFERENCE_VERSION } })
+  const nach = (over: Partial<StoredResult>) => referenceStampAfterEdit(alt, { ...alt, ...over }, context)
+  const protokoll = (over: object) => ({ protocol: { ...alt.protocol, ...over } as StoredResult['protocol'] })
+  const neu = { ruleId: 'grip-intl-male-45-49', referenceVersion: REFERENCE_VERSION }
+  for (const gleich of [{}, { notes: 'müde' }, { deriveVersion: 'x' }, { values: { posture: 1, gripKg: 50 } }]) expect(nach(gleich), JSON.stringify(gleich)).toEqual(alt.reference)
+  for (const anders of [
+    { values: { gripKg: 51, posture: 1 }, metrics: { gripKg: 51 } }, { performedAt: '2026-05-02T09:00:00.000Z' }, { bodyWeightKg: 81 },
+  ]) expect(nach(anders), JSON.stringify(anders)).toEqual(neu)
+  for (const anders of [{ sex: 'female' as const }, { ageYears: 30 }, { values: { gripKg: 50, posture: 2 } }, protokoll({ method: 'x' }), protokoll({ version: 'alt' }), protokoll({ deviation: 'anders gesessen' }), protokoll({ abortReason: 'Schmerz' })]) {
+    expect(nach(anders), JSON.stringify(anders)).not.toEqual(alt.reference)
+  }
 })

@@ -1,3 +1,4 @@
+import { basisLineOfFacts } from '@/features/shared/basisLine'
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
@@ -7,6 +8,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { AREA_IMAGES } from '@/data/visuals'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { useLocale } from '@/features/shared/useLocale'
+import { situationText } from '@/features/shared/situationText'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { RECIPIENTS, weeklyReport, type Recipient } from '@/domain/weeklyReport'
@@ -37,7 +39,7 @@ export function WeeklyReportScreen() {
   const athlete = active.find((a) => a.id === id) ?? active[0] ?? null
 
   const report = useMemo(
-    () => (athlete ? weeklyReport({ athlete: { profile: athlete.profile, results: athlete.results, workouts: athlete.workouts, diary: athlete.diary }, trainingBlocks: athlete.trainingBlocks, reminders: reminderSettingsOf(athlete.profile) }, recipient) : null),
+    () => (athlete ? weeklyReport({ athlete: { profile: athlete.profile, results: athlete.results, workouts: athlete.workouts, diary: athlete.diary, activities: athlete.activities }, trainingBlocks: athlete.trainingBlocks, reminders: reminderSettingsOf(athlete.profile) }, recipient) : null),
     [athlete, recipient],
   )
   if (!athlete || !report) return <EmptyState title={t('coachDash.emptyTitle')} body={t('coachDash.emptyBody')} />
@@ -52,11 +54,7 @@ export function WeeklyReportScreen() {
     const p = f.params
     switch (f.key) {
       case 'form':
-        return t('brief.form.text', { level: t(`performance.level.${String(p.level)}`) })
-      case 'finding':
-        return t('brief.finding.text', { name: name(p.slug), amount: num(p.amount), limit: num(p.limit), unit: p.unit })
-      case 'noFinding':
-        return t('brief.finding.none')
+        return t('brief.form.text', { line: basisLineOfFacts(t, p) })
       case 'load':
         return t('brief.load.compare', { week: num(p.week, 0), mean: num(p.mean, 0) })
       case 'loadNoBaseline':
@@ -80,7 +78,7 @@ export function WeeklyReportScreen() {
       case 'nextNone':
         return t('brief.next.none')
       default:
-        return null
+        return situationText(f, t, locale)
     }
   }
   const lines = report.facts.map(line).filter((x): x is string => !!x)

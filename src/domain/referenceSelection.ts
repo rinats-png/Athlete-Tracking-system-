@@ -1,10 +1,9 @@
 import { getTest, type TestDefinition } from '@/data/testCatalog'
-import { isEstimatedMax } from '@/domain/protocolMatch'
+import { isEstimatedMax, missingConditions } from '@/domain/protocolMatch'
 import { ageAt } from '@/domain/age'
-import { compareToEntry, REFERENCES, WITHHELD_REFERENCES, withheldFor, type ReferenceComparison } from '@/data/references'
+import { compareToEntry, REFERENCES, withheldFor, type ReferenceComparison } from '@/data/references'
 import { directionOf } from '@/data/metricDirection'
 import { REFERENCE_VERSION, ruleIdOf, type ReferenceEntry, type WithheldReference } from '@/data/referenceModel'
-import { referenceAt } from '@/data/referencesArchive'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { PerformanceLevel, ScoringDirection, Sex } from '@/types/domain'
 import { isOutdatedProtocol } from '@/domain/protocolRevision'
@@ -39,11 +38,6 @@ export function ratingFromPercentile(percentile: number | null): RatingLevel | n
 /** Aus Mittelwert und Streuung gerechnet (Normalverteilung angenommen), nicht publiziert. */
 export function isModelPercentile(comparison: ReferenceComparison): boolean {
   return comparison.percentile != null && comparison.entry.method === 'mean_sd'
-}
-
-/** «P82», bei einer Modellschätzung «≈P82». */
-export function percentileShort(comparison: ReferenceComparison): string {
-  return `${isModelPercentile(comparison) ? '≈' : ''}P${Math.round(comparison.percentile!)}`
 }
 
 // --- Person ------------------------------------------------------------------
@@ -161,8 +155,9 @@ export type ExclusionReason =
  *                       dem niedrigsten belegten Wert der Gruppe
  *   range_only          belegt ist nur ein Bereich, kein Rang (gesperrte Stützstelle)
  *   implausible_value   der gespeicherte Wert kann kein Messwert sein
- *   age_open            die Altersgrenze der Quelle ist für dieses Alter ungeklärt
+ *   age_open            die Quelle nennt eine Altersgrenze ihrer Gruppe nicht
  *   comparison_locked   belegte Norm, Fremdvergleich gesperrt (Protokoll weicht ab)
+ *   missing_condition   eine Pflichtvorgabe fehlt (Last, Bahnlänge …)
  *   old_protocol        nach einer früheren Anleitung gemessen (protocolRevision.ts)
  *   license_pending     belegte Norm, Nutzung nicht geklärt (etwa CC BY-NC)
  *   data_doubt       an den Ausgangsdaten der Quelle besteht ein begründeter Zweifel
@@ -178,7 +173,7 @@ export type ExclusionReason =
 export type RatingGap =
   | 'no_value' | 'no_sex' | 'no_age' | 'no_reference' | 'anchor_only' | 'median_only' | 'mean_only'
   | 'above_range' | 'below_range' | 'range_only' | 'implausible_value' | 'age_open'
-  | 'source_band' | 'orientation_only' | 'small_sample' | 'field_only' | 'sample_unproven' | 'comparison_locked' | 'license_pending' | 'old_protocol' | 'reference_withdrawn' | 'data_doubt'
+  | 'source_band' | 'orientation_only' | 'small_sample' | 'field_only' | 'sample_unproven' | 'comparison_locked' | 'license_pending' | 'old_protocol' | 'reference_withdrawn' | 'data_doubt' | 'missing_condition'
   | 'no_level' | 'no_position' | 'no_weight_class' | 'no_method' | 'other_method' | 'other_group'
   | 'protocol_deviation' | 'other_setting' | 'no_variant' | 'other_variant'
 
@@ -218,7 +213,7 @@ export const REQUIREMENT_GAPS: [ExclusionReason, RatingGap][] = [
 function gapOfComparison({ entry, percentileRange, shown }: ReferenceComparison): RatingGap {
   if (shown?.tier === 'orientation') return 'small_sample'
   if (entry.fieldRanking) return 'field_only'
-  if (entry.orientationOnly) return 'orientation_only'
+  if (entry.orientationOnly && entry.method !== 'mean') return 'orientation_only'
   if (percentileRange) return percentileRange.to == null ? 'above_range' : percentileRange.from == null ? 'below_range' : 'range_only'
   return shown?.center?.kind === 'median' ? 'median_only' : shown?.center ? 'mean_only' : 'anchor_only'
 }
@@ -270,6 +265,8 @@ function rank(c: ReferenceComparison, disciplineIds: string[]): number {
   score += { A: 30, B: 20, C: 10, D: 0 }[entry.quality]
   if (ratable(c)) score += 5
   else if (c.percentFromMedian != null || c.percentFromMean != null || c.nearCenter) score += 2
+  // Nur Cooper-Test: Dort zählt ein belegter Bereich so viel wie ein Abstand zur Mitte. Bei den Kraftübungen rückte sonst die Relativkraft vor die eigene Klasse.
+  else if (entry.testSlug === 'cooper_12min' && (c.shown?.percentiles?.length ?? 0) > 1) score += 2
   return score
 }
 
@@ -384,12 +381,12 @@ export function referencedChoices(testSlug: string, key: string, person?: Subjec
     return !reason || reason.endsWith('_unknown')
   }
   const wanted = REFERENCES.flatMap((e) =>
-    e.testSlug === testSlug && !e.orientationOnly && e.requires?.values?.[key] != null && fits(e) ? [e.requires.values[key]] : [],
+    e.testSlug === testSlug && (!e.orientationOnly || e.method === 'mean') && e.requires?.values?.[key] != null && fits(e) ? [e.requires.values[key]] : [],
   )
   return [...new Set(wanted)]
 }
 
-function candidateOf(comparison: ReferenceComparison, metricKey: string, direction: ScoringDirection, reasons: SelectionReason[]): Candidate {
+export function candidateOf(comparison: ReferenceComparison, metricKey: string, direction: ScoringDirection, reasons: SelectionReason[]): Candidate {
   const { entry } = comparison
   return {
     ruleId: ruleIdOf(entry),
@@ -524,6 +521,7 @@ function isImplausible(result: StoredResult): boolean {
 export function selectForResult(result: StoredResult, context: RatingContext, metricKeys?: string[]): Selection {
   // Anders durchgeführt als die Referenzen: keine Einordnung, kein Perzentil.
   if (isOutdatedProtocol(result)) return { primary: null, percentile: null, all: [], excluded: {}, gap: 'old_protocol' }
+  if (missingConditions(result).length > 0) return { primary: null, percentile: null, all: [], excluded: {}, gap: 'missing_condition' }
   if (isImplausible(result)) return { primary: null, percentile: null, all: [], excluded: {}, gap: 'implausible_value' }
   return selectReferences(
     result.testSlug,
@@ -533,65 +531,32 @@ export function selectForResult(result: StoredResult, context: RatingContext, me
   )
 }
 
-/** Was ein neues Ergebnis als Nachweis seiner Einordnung mitspeichern kann. */
+/**
+ * Der Nachweis zum Vergleich, der am Ergebnis steht (dieselbe Wahl wie in
+ * `rateResult`): auch Orientierung und Gruppenmittel, nicht nur eine Stufe. Die
+ * Art des Vergleichs folgt aus Regel und Stand (`referenceAt`).
+ */
 export function referenceStampOf(
   result: StoredResult,
   context: RatingContext,
 ): { ruleId: string; referenceVersion: string } | null {
-  const rule = selectForResult(result, context).primary
+  const selection = selectForResult(result, context)
+  const rule = selection.primary ?? selection.all[0]
   return rule ? { ruleId: rule.ruleId, referenceVersion: REFERENCE_VERSION } : null
 }
 
-// --- Gespeicherte Regelkennungen ---------------------------------------------
-
-const BY_RULE_ID = new Map<string, ReferenceEntry>()
-for (const entry of REFERENCES) BY_RULE_ID.set(ruleIdOf(entry), entry)
-
-/** Der Eintrag zu einer gespeicherten Regelkennung — null, wenn es ihn nicht mehr gibt. */
-export function ruleById(ruleId: string): ReferenceEntry | null {
-  return BY_RULE_ID.get(ruleId) ?? null
-}
-
 /**
- * Die Einordnung, wie sie beim Speichern galt — mit der damaligen Fassung der
- * Regel aus dem Archiv, nicht mit der heutigen Auswahl. Die Regel legt Gruppe,
- * Werte und Kennzahl fest; ein seither geändertes Profil spielt keine Rolle.
- *
- * null: kein Nachweis gespeichert, oder die Fassung steht nicht mehr mit
- * Werten im Bestand (`referencesArchive.ts`). Dann wird nichts geraten.
+ * Der Nachweis nach einer Bearbeitung. Bleibt alles gleich, wonach eingeordnet
+ * wird, bleibt auch der alte Nachweis — oder sein Fehlen: Eine Notiz oder ein
+ * Speichern ohne Änderung ist keine neue Einordnung. Verglichen wird alles aus
+ * `subjectOf`, dazu Werte, Variante und Messtag.
  */
-export function formerRatingOf(result: StoredResult): Candidate | null {
-  const stamp = result.reference
-  if (!stamp || typeof stamp.ruleId !== 'string' || typeof stamp.referenceVersion !== 'string') return null
-  // Trägt die Gruppe heute keinen Fremdvergleich mehr (zu klein, Personen mehrfach), wird auch der frühere nicht wiederholt.
-  if (WITHHELD_REFERENCES.some((w) => w.reason === 'sample' && w.basisId === stamp.ruleId)) return null
-  const entry = referenceAt(stamp.ruleId, stamp.referenceVersion, REFERENCES)
-  const value = entry ? (result.metrics[entry.metricKey] ?? result.values[entry.metricKey]) : undefined
-  if (!entry || value == null || !Number.isFinite(value)) return null
-  const direction = directionOf(result.testSlug, entry.metricKey)
-  // Wie viele Personen die Gruppe zählt, ist oft erst später belegt worden; die Regel der Gruppengrössen gilt auch rückwirkend.
-  const persons = REFERENCES.find((e) => ruleIdOf(e) === stamp.ruleId)?.persons ?? entry.persons ?? entry.source.n
-  const comparison = compareToEntry(persons == null ? entry : { ...entry, persons }, value, direction)
-  return comparison.shown ? candidateOf(comparison, entry.metricKey, direction, []) : null
+export function referenceStampAfterEdit(previous: StoredResult, next: StoredResult, context: RatingContext): StoredResult['reference'] {
+  const basis = (r: StoredResult) => {
+    const all: Record<string, number> = { ...r.values, ...r.metrics }
+    return JSON.stringify([Object.keys(all).sort().map((k) => [k, all[k]]), r.performedAt, r.ageYears ?? null, r.sex ?? null, subjectOf(r, context)])
+  }
+  return basis(previous) === basis(next) ? previous.reference : (referenceStampOf(next, context) ?? undefined)
 }
 
-/**
- * Wie die gespeicherte Einordnung zur heutigen steht.
- *
- *   current       dieselbe Regel, derselbe Referenzstand
- *   recalculated  heute gilt eine andere Regel oder ein anderer Stand
- *   withdrawn     die gespeicherte Regel gibt es nicht mehr («Regel zurückgezogen»)
- *   null          kein Nachweis gespeichert (ältere Ergebnisse)
- *
- * Wirft nie: eine unbekannte oder verstümmelte Kennung ist «zurückgezogen»,
- * kein Fehler — das Ergebnis selbst bleibt gültig und wird neu eingeordnet.
- */
-export type ReferenceStampStatus = 'current' | 'recalculated' | 'withdrawn' | null
-
-export function referenceStampStatus(result: StoredResult, context: RatingContext): ReferenceStampStatus {
-  const stamp = result.reference
-  if (!stamp || typeof stamp.ruleId !== 'string') return null
-  if (!BY_RULE_ID.has(stamp.ruleId)) return 'withdrawn'
-  const now = referenceStampOf(result, context)
-  return now && now.ruleId === stamp.ruleId && now.referenceVersion === stamp.referenceVersion ? 'current' : 'recalculated'
-}
+// Gespeicherte Regelkennungen und frühere Fassungen: `referenceHistory.ts` (nicht von hier weiterreichen, sonst kommt das Archiv mit dem Start).

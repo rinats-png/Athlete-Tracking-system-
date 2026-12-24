@@ -1,8 +1,9 @@
-import { MEASUREMENT_METHODS, protocolSpecFor, type MeasurementMethod } from '@/data/protocolV1'
+import { MEASUREMENT_METHODS, type MeasurementMethod } from '@/data/protocolV1'
+import { protocolSpecFor } from '@/data/protocolTexts'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { ScoringDirection } from '@/types/domain'
 import { ageClass, type AgeClass } from './ageClass'
-import { statedMethod } from './protocolMatch'
+import { incomparableReason, statedMethod } from './protocolMatch'
 import { ADULT_AGE } from './consent'
 import { atMeasurementAge } from './measurementAge'
 
@@ -93,7 +94,7 @@ export function cohortContribution(
   const spec = protocolSpecFor(result.testSlug)
   if (!spec) return { ok: false, reason: 'not_standardized' }
   const version = result.protocol?.version ?? null
-  if (!version) return { ok: false, reason: 'protocol_unknown' }
+  if (!version || incomparableReason(result) != null) return { ok: false, reason: 'protocol_unknown' }
   const method = statedMethod(result)
   if (!isMethod(method) || !spec.methods.includes(method)) return { ok: false, reason: 'method_unknown' }
   if ((result.protocol?.deviation ?? '').trim() || (result.protocol?.abortReason ?? '').trim()) {
@@ -106,7 +107,7 @@ export function cohortContribution(
   const band = ageClass(seen.ageYears)
   if (seen.ageYears == null || !band) return { ok: false, reason: 'age_unknown' }
   if (seen.ageYears < ADULT_AGE) return { ok: false, reason: 'minor' }
-  const year = new Date(result.performedAt).getUTCFullYear()
+  const year = new Date(result.performedAt).getFullYear()
   if (!Number.isFinite(year)) return { ok: false, reason: 'no_value' }
   return {
     ok: true,

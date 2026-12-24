@@ -1,6 +1,8 @@
+import type { MaxAgeSettings } from '@/domain/testMaxAge'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { changeNumbers, type Fact } from '@/domain/askKydon'
-import { dataConfidence, athleteToday } from '@/domain/performanceView'
+import { basisFacts, basisSummary, athleteToday } from '@/domain/performanceView'
+import { situationFacts } from '@/domain/changeSituation'
 import { weekReview } from '@/domain/weekReview'
 import { daysTo, hasTarget, weeksAgainstTarget } from '@/domain/weeklyPlan'
 import type { ReminderSettings } from '@/domain/reminders'
@@ -8,7 +10,7 @@ import type { StoredAthlete } from '@/lib/store/localStore'
 
 /**
  * Der Montagsbrief (Produktdoktrin §19, §31): eine Seite aus festen Fakten —
- * Datenlage, der eine Befund, Belastung der Woche, nächster Schritt.
+ * Datenlage, Befund, Belastung der Woche, nächster Schritt.
  *
  * «Nächster Schritt» heißt hier: welche MESSUNG als Nächstes sinnvoll ist
  * (überfällig, sonst fehlend). Kein Trainingsrat. Der Brief besteht aus
@@ -17,8 +19,9 @@ import type { StoredAthlete } from '@/lib/store/localStore'
  */
 
 export interface BriefInput {
-  athlete: Pick<StoredAthlete, 'profile' | 'results' | 'workouts' | 'diary'>
+  athlete: Pick<StoredAthlete, 'profile' | 'results' | 'workouts' | 'diary'> & Partial<Pick<StoredAthlete, 'activities'>>
   reminders: ReminderSettings
+  maxAge?: MaxAgeSettings
 }
 
 export interface MondayBrief {
@@ -31,15 +34,16 @@ const fact = (key: string, params: Fact['params'] = {}): Fact => ({ key, params 
 
 export function mondayBrief(input: BriefInput, asOf: Date = new Date()): MondayBrief {
   const { athlete, reminders } = input
-  const review = weekReview({ diary: athlete.diary, results: athlete.results, reminders, context: ratingContextOf(athlete.profile) }, asOf)
-  const conf = dataConfidence(athlete.results, asOf, athlete.profile)
-  const facts: Fact[] = [fact('form', { level: conf.level, score: Math.round(conf.score) })]
+  const review = weekReview({ diary: athlete.diary, results: athlete.results, reminders, activities: athlete.activities, workouts: athlete.workouts, context: ratingContextOf(athlete.profile) }, asOf)
+  const basis = basisSummary(athlete.profile.disciplineId, athlete.results, ratingContextOf(athlete.profile), asOf, input.maxAge)
+  const facts: Fact[] = [fact('form', basisFacts(basis))]
 
   if (review.win) {
     facts.push(fact('finding', { slug: review.win.slug, ...changeNumbers(review.win.slug, review.win.report) }))
-  } else {
-    facts.push(fact('noFinding', { results: review.results }))
   }
+  // Ein belegter Rückgang wird genannt, und Offenes heisst offen: nie «keine Veränderung» (Regel 7).
+  if (review.drop) facts.push(fact('declined', { slug: review.drop.slug, ...changeNumbers(review.drop.slug, review.drop.report) }))
+  facts.push(...situationFacts(review.situations, review.held))
 
   facts.push(
     review.load.previousWeeklyMean != null

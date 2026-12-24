@@ -11,9 +11,10 @@ import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { metricLabelKey } from '@/domain/metricLabel'
 import { CRITICAL_SPEED_SOURCE, criticalSpeed, criticalSpeedIssue, moduleReadout, type MetricReadout } from '@/domain/sportModule'
 import type { SportCategoryId } from '@/data/sportProfiles'
-import { eurReadout, speedReserveReadout } from '@/domain/combinedMetrics'
+import { eurMethodMissing, eurReadout, speedReserveReadout } from '@/domain/combinedMetrics'
 import { csIntensityDomains } from '@/domain/fieldPhysiology'
 import { formulaFor } from '@/domain/formulaRegistry'
 
@@ -51,6 +52,7 @@ export function SportModuleScreen() {
   const csIssue = category === 'running' || category === 'triathlon' ? criticalSpeedIssue(data.results) : null
   const reserve = useMemo(() => speedReserveReadout(data.results), [data.results])
   const eur = useMemo(() => eurReadout(data.results), [data.results])
+  const eurNoMethod = useMemo(() => eurMethodMissing(data.results), [data.results])
   const domains = cs ? csIntensityDomains(cs.speed) : null
 
   if (!readout) {
@@ -113,6 +115,7 @@ export function SportModuleScreen() {
                   })
                 : t('sportModule.fromRuns', { n: cs.from.length })}
               {cs.outside > 0 && <> {t('sportModule.runsOutside', { n: cs.outside })}</>}
+              {' '}{t('sportModule.criticalSpeedRuns')}
             </p>
             {domains && (
               <p className="mt-2 text-ink-secondary" data-testid="cs-domains">
@@ -130,6 +133,14 @@ export function SportModuleScreen() {
         </Panel>
       )}
 
+      {/* Wer den Test selbst gemacht hat, erfährt, warum sein Wert hier nicht steht. */}
+      {!cs && (category === 'running' || category === 'triathlon') && !(csIssue && (csIssue.outside > 0 || csIssue.implausible)) && data.results.some((r) => r.metrics.critical_speed_m_s != null) && (
+        <Panel className="mt-4" data-testid="critical-speed-other">
+          <PanelHeader title={t('sportModule.criticalSpeed')} />
+          <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary">{t('sportModule.criticalSpeedRuns')}</p>
+        </Panel>
+      )}
+
       {!cs && csIssue && (csIssue.outside > 0 || csIssue.implausible) && (
         <Panel className="mt-4" data-testid="critical-speed-issue">
           <PanelHeader title={t('sportModule.criticalSpeed')} />
@@ -140,7 +151,7 @@ export function SportModuleScreen() {
         </Panel>
       )}
 
-      {(reserve || eur) && (
+      {(reserve || eur || eurNoMethod) && (
         <Panel className="mt-4" data-testid="combined-metrics">
           <PanelHeader title={t('sportModule.combined')} note={t('sportModule.combinedSub')} />
           <ul className="divide-y divide-line px-4 text-[13px] leading-relaxed">
@@ -163,9 +174,12 @@ export function SportModuleScreen() {
                   {t('fields.flyingRunUp')}: {reserve.from[0].values.flyingRunUp ? t(`variants.flyingRunUp.${reserve.from[0].values.flyingRunUp}`) : t('protocol.methodUnstated')}
                 </p>
                 <p className="mt-1 max-w-[62ch] text-[12px] text-ink-muted">
-                  {formulaFor('speed_reserve_ratio')?.formula} — {formulaFor('speed_reserve_ratio')?.reference}
+                  {t('formulaText.speed_reserve_ratio.formula')} — {formulaFor('speed_reserve_ratio')?.reference}
                 </p>
               </li>
+            )}
+            {eurNoMethod && (
+              <li className="py-3 text-ink-secondary" data-testid="eur-no-method">{t('sportModule.eurNoMethod')}</li>
             )}
             {eur && (
               <li className="py-3" data-testid="eur">
@@ -180,7 +194,7 @@ export function SportModuleScreen() {
                   })}
                 </p>
                 <p className="mt-1 max-w-[62ch] text-[12px] text-ink-muted">
-                  {formulaFor('eccentric_utilization_ratio')?.formula} — {formulaFor('eccentric_utilization_ratio')?.reference}
+                  {t('formulaText.eccentric_utilization_ratio.formula')} — {formulaFor('eccentric_utilization_ratio')?.reference}
                 </p>
               </li>
             )}
@@ -204,7 +218,7 @@ export function SportModuleScreen() {
   )
 
   function Figure({ metric }: { metric: MetricReadout }) {
-    const name = t(`metrics.${metric.key}`, { defaultValue: metric.key })
+    const name = t(metricLabelKey(metric.fromTest ?? '', metric.key), { defaultValue: metric.key })
 
     if (metric.latest == null) {
       return (
@@ -224,7 +238,10 @@ export function SportModuleScreen() {
     return (
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="min-w-[12rem]">{name}</span>
-        <span className="readout text-[20px] tabular-nums">{formatNumber(metric.latest, locale, metric.digits)}</span>
+        <span className="readout text-[20px] tabular-nums">
+          {formatNumber(metric.latest, locale, metric.digits)}
+          {/_(percent|pct)$/.test(metric.key) && ' %'}
+        </span>
         {metric.change != null && metric.previousAt && (
           // Die Differenz mit Vorzeichen. Keine Farbe, kein Pfeil, kein
           // Urteil — ob sie über dem Messfehler liegt, sagt der Verlauf.
@@ -236,7 +253,7 @@ export function SportModuleScreen() {
         {metric.latestAt && (
           <span className="text-[12px] text-ink-muted">
             {formatDate(metric.latestAt, locale)}
-            {metric.fromTest ? ` · ${t(`tests.${metric.fromTest}.name`, { defaultValue: metric.fromTest })}` : ''}
+            {metric.fromTest ? ` · ${testName(metric.fromTest)}` : ''}
           </span>
         )}
       </div>

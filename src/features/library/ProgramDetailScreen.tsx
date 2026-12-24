@@ -7,6 +7,7 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { PhotoCard } from '@/components/ui/PhotoCard'
 import { goalImage } from '@/data/visuals'
 import { libraryPlanUsable, materializePlan, nextMonday, planFit } from '@/domain/library'
+import { withheldReason } from '@/domain/withheldPlans'
 import { planMode } from '@/domain/planMode'
 import { fuelNoteFor } from '@/domain/minor'
 import type { MethodRule } from '@/domain/libraryTypes'
@@ -53,9 +54,12 @@ export function ProgramDetailScreen() {
   const names = useMemo(() => new Map((exercises ?? []).map((e) => [e.id, e.name])), [exercises])
 
   if (!index || weeks === undefined || !exercises) return <p className="text-[14px] text-ink-secondary" data-testid="lib-loading">{t('lib.loading')}</p>
+  const withheld = withheldReason(plan?.plan_id)
+  if (plan && withheld) return <EmptyState title={plan.title} body={`${t('prog.withheld.body')} ${t(`prog.withheld.why.${withheld}`)}`} />
   // Ohne Vorschauschalter nur geprüfte Pläne (Regel 11) — auch über den direkten Link.
   if (!plan || !weeks || !libraryPlanUsable(plan, index.methodRules, planMode(import.meta.env?.VITE_TRAINING_PLAN))) {
-    return <EmptyState title={t('lib.notFound')} body={t('lib.notFoundBody')} />
+    // Vorhanden, aber ungeprüft: nicht eingeschaltet statt «gibt es nicht».
+    return plan && weeks ? <EmptyState title={plan.title} body={t('planOff.programLocked')} /> : <EmptyState title={t('lib.notFound')} body={t('lib.notFoundBody')} />
   }
 
   const tests = plan.retest.test_ids.map((tid) => index.tests.find((x) => x.test_id === tid)).filter((x): x is NonNullable<typeof x> => !!x)
@@ -162,7 +166,9 @@ export function ProgramDetailScreen() {
       <Panel className="mt-4" data-testid="prog-retest">
         <PanelHeader title={t('prog.retest')} />
         <div className="space-y-2 px-4 pb-4 text-[14px]">
-          <p className="text-ink-secondary">{plan.retest.timing} · {plan.retest.decision_rule}</p>
+          {/* `decision_rule` bleibt weg: feste Schwellen ohne Messfehler (Regel 7) und Freigaben wie «Wettkampf freigegeben». */}
+          <p className="text-ink-secondary">{plan.retest.timing}</p>
+          <p className="text-ink-secondary" data-testid="prog-retest-verdict">{t('sportModule.toHistory')}</p>
           {tests.map((x) => (
             <div key={x.test_id} className="rounded-md bg-surface-sunken px-3 py-2">
               <p className="font-semibold">{SEED_TEST_TO_SLUG[x.test_id] ? <Link to={`/tests/${SEED_TEST_TO_SLUG[x.test_id]}/details`} className="text-accent-text underline underline-offset-2" data-testid={`prog-test-${x.test_id}`}>{x.name}</Link> : x.name}</p>

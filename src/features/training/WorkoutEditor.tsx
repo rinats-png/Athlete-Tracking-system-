@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Copy, Minus, Plus, Trash2 } from 'lucide-react'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { Button } from '@/components/ui/Button'
 import { TapScale } from '@/components/ui/TapScale'
 import { RangeField } from '@/components/ui/RangeField'
@@ -14,10 +15,10 @@ import type { StoredWorkout, StoredWorkoutExercise, StoredWorkoutSet } from '@/l
 import { formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
-import { DecimalInput } from '@/components/ui/DecimalInput'
 import { localDay } from '@/domain/diary'
 import { withoutMotion } from '@/domain/motionRecord'
 import { MAX_SET_REPS } from '@/domain/setLog'
+import { MAX_SETS_PER_EXERCISE } from '@/domain/setLog'
 
 /**
  * Eine Einheit erfassen — ohne Tabelle.
@@ -34,6 +35,8 @@ import { MAX_SET_REPS } from '@/domain/setLog'
  * Was hier NICHT steht: Vorgaben. Kein «3 × 8», kein «nächste Woche +2,5
  * kg». Der Editor hält fest, was war (§81).
  */
+const emptyAsNull = (v: number | null | undefined) => (v === 0 ? null : v)
+
 type SetMode = 'reps' | 'time' | 'distance'
 
 export function WorkoutEditor({
@@ -76,7 +79,11 @@ export function WorkoutEditor({
   const removeSet = (exId: string, setId: string) =>
     updateExercise(exId, (e) => ({ ...e, sets: e.sets.filter((s) => s.id !== setId) }))
 
-  const canSave = workout.exercises.some((e) => e.sets.some((s) => (s.weightKg != null && s.weightKg > 0) || (s.reps ?? 0) > 0 || (s.durationS ?? 0) > 0 || (s.distanceM ?? 0) > 0))
+  // Zeit und Strecke sind ganze Zahlen ab 1; was nicht passt, steht gemeldet im Feld und hält das Speichern auf.
+  const countOk = (v: number | null | undefined, max: number) => v == null || (Number.isInteger(v) && v >= 1 && v <= max)
+  const countsOk = workout.exercises.every((e) => e.sets.every((s) => s.reps != null || (countOk(s.durationS, 36000) && countOk(s.distanceM, 100000))))
+  const weightsOk = workout.exercises.every((e) => e.sets.every((s) => s.weightKg == null || (s.weightKg >= 0 && s.weightKg <= 1000)))
+  const canSave = countsOk && weightsOk && workout.exercises.some((e) => e.sets.some((s) => (s.weightKg != null && s.weightKg > 0) || (s.reps ?? 0) > 0 || (s.durationS ?? 0) > 0 || (s.distanceM ?? 0) > 0))
   // Wiederholungen, Zeit oder Strecke: genau eins trägt den Satz.
   const modeOf = (set: StoredWorkoutSet): SetMode => (set.reps != null ? 'reps' : set.durationS != null ? 'time' : 'distance')
   const switchMode = (exId: string, set: StoredWorkoutSet, mode: SetMode) =>
@@ -160,10 +167,14 @@ export function WorkoutEditor({
                     </button>
                     <label className="text-[12px]">
                       <span className="label-tag">kg</span>
-                      <DecimalInput
+                      <CheckedNumberInput
                         aria-label={`${t('training.editor.set')} ${i + 1}: ${t('training.editor.weight')}`}
+                        limits
+                        min={0}
+                        max={1000}
+                        unit="kg"
                         value={set.weightKg}
-                        onValue={(x) => patchSet(ex.id, set.id, { weightKg: x == null ? null : Math.min(1000, Math.max(0, x)) })}
+                        onValue={(x) => patchSet(ex.id, set.id, { weightKg: x })}
                         className="readout mt-1 min-h-11 w-full border border-line bg-surface px-2 text-[16px]"
                       />
                     </label>
@@ -198,18 +209,17 @@ export function WorkoutEditor({
                         </button>
                       </div>
                       ) : (
-                        <input
-                          type="number"
-                          inputMode="numeric"
+                        <CheckedNumberInput
+                          whole
+                          required
+                          limits
                           min={1}
                           max={modeOf(set) === 'time' ? 36000 : 100000}
                           aria-label={`${t('training.editor.set')} ${i + 1}: ${t(modeOf(set) === 'time' ? 'training.editor.seconds' : 'training.editor.meters')}`}
                           data-testid={`set-${modeOf(set)}`}
-                          value={(modeOf(set) === 'time' ? set.durationS : set.distanceM) ?? ''}
-                          onChange={(e) => {
-                            const v = Math.max(1, Math.round(Number(e.target.value) || 1))
-                            patchSet(ex.id, set.id, modeOf(set) === 'time' ? { durationS: Math.min(36000, v) } : { distanceM: Math.min(100000, v) })
-                          }}
+                          // Leer steht im Entwurf als 0, damit der Satz auf Zeit oder Strecke bleibt; gespeichert wird 0 nicht.
+                          value={emptyAsNull(modeOf(set) === 'time' ? set.durationS : set.distanceM)}
+                          onValue={(v) => patchSet(ex.id, set.id, modeOf(set) === 'time' ? { durationS: v ?? 0 } : { distanceM: v ?? 0 })}
                           className="readout mt-1 min-h-11 w-full border border-line bg-surface px-2 text-[16px]"
                         />
                       )}
@@ -251,14 +261,15 @@ export function WorkoutEditor({
               })}
             </ol>
             <div className="flex flex-wrap gap-2 border-t border-line px-3 py-2">
-              <Button variant="outline" size="sm" onClick={() => addSet(ex, true)} disabled={ex.sets.length >= 20}>
+              <Button variant="outline" size="sm" onClick={() => addSet(ex, true)} disabled={ex.sets.length >= MAX_SETS_PER_EXERCISE}>
                 <Copy size={13} aria-hidden />
                 {t('training.editor.repeatSet')}
               </Button>
-              <Button variant="ghost" size="sm" onClick={() => addSet(ex, false)} disabled={ex.sets.length >= 20}>
+              <Button variant="ghost" size="sm" onClick={() => addSet(ex, false)} disabled={ex.sets.length >= MAX_SETS_PER_EXERCISE}>
                 <Plus size={13} aria-hidden />
                 {t('training.editor.newSet')}
               </Button>
+              {ex.sets.length >= MAX_SETS_PER_EXERCISE && <p className="basis-full text-[12px] text-ink-secondary" data-testid="editor-sets-max">{t('setlog.max.exercise', { max: MAX_SETS_PER_EXERCISE })}</p>}
             </div>
           </section>
         )

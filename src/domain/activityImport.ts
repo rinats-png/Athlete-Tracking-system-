@@ -1,3 +1,4 @@
+import { GROUPED, markOf, type DecimalMark } from '@/domain/numberText'
 import { parseCsv, type CsvTable } from '@/lib/csvImport'
 
 export { replacedActivities } from '@/domain/activityReplace'
@@ -69,7 +70,7 @@ export interface ImportReport {
   implausible: number
 }
 
-export type DecimalMark = ',' | '.'
+export type { DecimalMark }
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-zäöüß0-9]/g, '')
 
@@ -89,21 +90,6 @@ const ROLE_NAMES: Record<ColumnRoleKey, string[]> = {
 }
 
 const clean = (raw: string) => raw.trim().replace(/\s/g, '').replace(/[^\d.,\-−]/g, '').replace('−', '-')
-/** «5,125» oder «1.500»: kann Dezimalzahl oder Tausendertrennung sein. Eine führende Null ist nie ein Tausender. */
-const GROUPED = /^-?[1-9]\d{0,2}[.,]\d{3}$/
-
-/** Was ein einzelner Wert über das Dezimalzeichen verrät. */
-function markOf(text: string): DecimalMark | null {
-  const comma = text.lastIndexOf(',')
-  const dot = text.lastIndexOf('.')
-  if (comma >= 0 && dot >= 0) return comma > dot ? ',' : '.'
-  const mark: DecimalMark | null = comma >= 0 ? ',' : dot >= 0 ? '.' : null
-  if (mark == null || GROUPED.test(text)) return null
-  // «1.234.567»: das wiederholte Zeichen trennt Tausender.
-  if (text.indexOf(mark) !== text.lastIndexOf(mark)) return mark === ',' ? '.' : ','
-  return mark
-}
-
 /** Das Dezimalzeichen vieler Werte; `null`, wenn keiner es verrät oder sie sich widersprechen. */
 function detectDecimal(values: (string | undefined)[]): DecimalMark | null {
   const marks = new Set(values.map((v) => (v == null ? null : markOf(clean(v)))).filter((m) => m != null))
@@ -329,6 +315,12 @@ export function parseActivityExport(text: string, timeZone: string, chosen?: Dec
     if (maxHr != null && (maxHr < 60 || maxHr > 230)) maxHr = null
     let cadence = firstValue(row, 'cadence', num)
     if (cadence != null && cadence > 0 && (sport === 'run' || sport === 'trail') && cadence < 120) cadence *= 2
+    // Dieselben Grenzen wie im Bestand: ein unmöglicher Nebenwert fällt weg, nicht die Einheit.
+    if (cadence != null && cadence > 300) cadence = null
+    let elev = firstValue(row, 'elev', num)
+    if (elev != null && (elev < -500 || elev > 20_000)) elev = null
+    let calories = firstValue(row, 'calories', num)
+    if (calories != null && (calories < 0 || calories > 50_000)) calories = null
     const startedAt = new Date(utc).toISOString()
     const elapsed = firstValue(row, 'elapsed', dur)
     const moving = firstValue(row, 'moving', dur)
@@ -345,9 +337,9 @@ export function parseActivityExport(text: string, timeZone: string, chosen?: Dec
       elapsedS: elapsed != null && elapsed > 0 ? Math.round(elapsed) : null,
       avgHr: hr != null ? Math.round(hr) : null,
       maxHr: maxHr != null ? Math.round(maxHr) : null,
-      elevM: firstValue(row, 'elev', num),
+      elevM: elev,
       gear: (cell(row, firstOf('gear')) ?? '').trim().slice(0, 80) || null,
-      calories: firstValue(row, 'calories', num),
+      calories,
       cadence: cadence != null && cadence > 0 ? Math.round(cadence) : null,
     }
     out.set(a.id, a)

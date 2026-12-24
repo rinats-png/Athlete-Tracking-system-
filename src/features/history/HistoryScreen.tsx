@@ -1,3 +1,4 @@
+import { testTrend } from '@/domain/analytics'
 import { comparableResults } from '@/domain/change'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -13,14 +14,15 @@ import { toSummaries } from '@/lib/resultView'
 import { HistoryFilters } from './HistoryFilters'
 import { PersonalBests } from './PersonalBests'
 import { EMPTY_QUERY, queryHistory, type HistoryQuery } from '@/domain/historyQuery'
-import { getTest } from '@/data/testCatalog'
+import { getTest, testOf } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { VariantMark } from '@/features/shared/VariantFields'
 import { MethodMark } from '@/features/shared/MethodMark'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
+import { WithoutValueList } from '@/features/shared/WithoutValueList'
 import { useLocale } from '@/features/shared/useLocale'
-import { isOutdatedProtocol } from '@/domain/protocolRevision'
+import { resultMark } from '@/domain/resultCaveats'
 
 export function HistoryScreen() {
   const { t } = useTranslation()
@@ -46,13 +48,12 @@ export function HistoryScreen() {
   }, [data.results])
 
   const activeSlug = selectedSlug ?? trendable[0]?.slug ?? null
-  const activeTest = activeSlug ? getTest(activeSlug) : null
+  const comparable = useMemo(() => (activeSlug ? comparableResults(data.results, activeSlug) : []), [data.results, activeSlug])
+  const activeTest = activeSlug ? testOf(activeSlug, comparable[0]?.values) : null
 
-  const points = useMemo(() => {
-    if (!activeSlug) return []
-    // Eine Kurve verbindet nur Messungen unter demselben Protokoll.
-    return comparableResults(data.results, activeSlug).map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
-  }, [data.results, activeSlug])
+  // Eine Kurve verbindet nur Messungen unter demselben Protokoll.
+  const points = useMemo(() => comparable.map((r) => ({ performedAt: r.performedAt, value: r.score as number })), [comparable])
+  const line = useMemo(() => (activeSlug ? testTrend(data.results, activeSlug).line : null), [data.results, activeSlug])
 
   if (data.results.length === 0) {
     return <EmptyState title={t('history.emptyTitle')} body={t('history.emptyBody')} />
@@ -117,7 +118,7 @@ export function HistoryScreen() {
               {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
               <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
                 <TrendChart
-              showFit
+                  line={line}
                   points={points}
                   unit={activeTest.primaryUnit}
                   locale={locale}
@@ -125,7 +126,7 @@ export function HistoryScreen() {
                   height={220}
                 />
               </div>
-              <ExcludedNote results={data.results} comparable={comparableResults(data.results, activeSlug ?? '')} className="px-2 pt-2 text-[11px] text-ink-muted" />
+              <ExcludedNote results={data.results} comparable={comparable} className="px-2 pt-2 text-[11px] text-ink-muted" />
             </div>
           </Panel>
         )}
@@ -133,6 +134,7 @@ export function HistoryScreen() {
         <Panel className="lg:col-span-5">
           <PanelHeader title={t('history.allResults')} />
           <RecentTests tests={summaries} locale={locale} />
+          <WithoutValueList results={filtered} profile={data.profile} className="border-t border-line" />
         </Panel>
 
         <Panel className="lg:col-span-5">
@@ -146,7 +148,7 @@ export function HistoryScreen() {
                     <p className="truncate text-[13px]">{pick(test?.name, locale) ?? result.testSlug}</p>
                     <p className="text-[11px] text-ink-muted">
                       {formatDate(result.performedAt, locale)}
-                      {isOutdatedProtocol(result) && ` · ${t('protocol.outdatedShort')}`}
+                      {resultMark(result) && ` · ${t(resultMark(result)!)}`}
                       <MethodMark result={result} />
                       <VariantMark result={result} />
                     </p>

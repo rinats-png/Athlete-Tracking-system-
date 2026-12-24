@@ -6,9 +6,10 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowDownRight, ArrowRight, ArrowUpRight, ChevronRight } from 'lucide-react'
 import { comparableResults } from '@/domain/change'
-import { getTest } from '@/data/testCatalog'
+import { testOf } from '@/data/testCatalog'
 import { formatDate, formatMeasurement, formatNumber } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
+import { heldText } from '@/features/shared/situationText'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { useLocale } from '@/features/shared/useLocale'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -36,7 +37,7 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
       const series = comparableResults(results, candidate.testSlug)
       if (series.length < 2) continue
       const last = series[series.length - 1]
-      const test = getTest(last.testSlug)
+      const test = testOf(last.testSlug, last.values)
       if (!test) continue
       return { test, last, previous: series[series.length - 2], series: series.slice(-6), report: judgedChange(results, last, ratingContextOf(profile)) }
     }
@@ -83,7 +84,10 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
         <span>{month(last.performedAt)}</span>
       </span>
       <span className="mt-3 flex items-end justify-between gap-3 border-t pt-3 text-[13px] leading-snug text-[var(--k-deep-soft)]" style={{ borderColor: 'rgb(255 255 255 / 0.16)' }}>
-        <span>{formatDate(previous.performedAt, locale)} → {formatDate(last.performedAt, locale)} · {t(`athleteToday.changes.verdict.${report.verdict}`)}</span>
+        <span>
+          {formatDate(previous.performedAt, locale)} → {formatDate(last.performedAt, locale)} · {t(`athleteToday.changes.verdict.${report.verdict}`)}
+          {report.held && <span className="mt-1 block" data-testid="perf-trend-held">{heldText(test.slug, report.held, t, locale)}</span>}
+        </span>
         <ChevronRight size={18} aria-hidden className="shrink-0" />
       </span>
     </Link>

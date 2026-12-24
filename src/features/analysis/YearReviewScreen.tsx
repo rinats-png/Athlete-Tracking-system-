@@ -12,11 +12,13 @@ import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { axisLabel } from '@/data/profileAxes'
 import { radarProfile } from '@/lib/scoring'
-import { performanceScore } from '@/domain/performanceScore'
+import { situationHeadline } from '@/domain/changeSituation'
+import { heldText } from '@/features/shared/situationText'
 import { yearOf, yearReview } from '@/domain/yearReview'
 import { CARD_HEIGHT, CARD_WIDTH, drawPerformanceCard } from '@/lib/performanceCard'
 import { formatChange } from '@/lib/resultView'
 import { pick } from '@/i18n/pick'
+import { cn } from '@/lib/utils'
 import { ratingContextOf } from '@/domain/referenceSelection'
 
 /**
@@ -26,6 +28,14 @@ import { ratingContextOf } from '@/domain/referenceSelection'
  * Genau deshalb ist sie beim Zählen streng: ein «grösster Fortschritt», der
  * aus einer Tagesschwankung stammt, stünde als Bild in einem Gruppenchat.
  */
+const CARD_SENTENCE = {
+  all_within: 'year.cardSentenceNone',
+  judged_within: 'year.cardSentenceJudged',
+  open: 'year.cardSentenceOpen',
+  no_comparison: 'year.cardSentenceNoComparison',
+  no_result: 'year.cardSentenceNoComparison',
+} as const
+
 export function YearReviewScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
@@ -48,10 +58,13 @@ export function YearReviewScreen() {
     [data.results, data.assessments, year, data.profile],
   )
   const axes = useMemo(
-    () => radarProfile(data.results, 'population', new Date(`${year}-12-31T23:59:59Z`), data.profile.disciplineId, ratingContextOf(data.profile)),
+    // Nur Messungen dieses Jahres: «4 von 5 Achsen gemessen» steht unter der Jahreszahl.
+    () => radarProfile(data.results.filter((r) => yearOf(r.performedAt) === year), 'population', new Date(`${year}-12-31T23:59:59Z`), data.profile.disciplineId, ratingContextOf(data.profile)),
     [data.results, year, data.profile],
   )
-  const score = performanceScore(axes)
+  const headline = situationHeadline(review.situations)
+  const heldChanges = review.changes.flatMap((c) => (c.held ? [{ slug: c.testSlug, held: c.held }] : []))
+  const named = ({ slug, held }: (typeof heldChanges)[number]) => `${pick(getTest(slug)?.name, locale) ?? slug}: ${heldText(slug, held, t, locale)}`
   const sport = data.profile.disciplineId ? disciplineById(data.profile.disciplineId) : null
 
   /**
@@ -63,39 +76,38 @@ export function YearReviewScreen() {
   const paint = useCallback(() => {
     const canvas = canvasRef.current
     if (!canvas) return false
-    const gain = review.biggestGain
-    const sentence = gain
-      ? t('year.cardSentenceGain', {
-          test: pick(getTest(gain.testSlug)?.shortName, locale) ?? gain.testSlug,
-          change: formatChange(gain.testSlug, gain, locale),
-        })
-      : t('year.cardSentenceNone')
+    // Fortschritt und Rückgang stehen beide im Satz; «keine Veränderung» nur, wo alle Tests beurteilt sind (Regel 7).
+    const belegt = ([['year.cardSentenceGain', review.biggestGain], ['year.cardSentenceDrop', review.biggestDrop]] as const).flatMap(([key, c]) =>
+      c ? [t(key, { test: pick(getTest(c.testSlug)?.shortName, locale) ?? c.testSlug, change: formatChange(c.testSlug, c, locale) })] : [],
+    )
+    const sentence = headline === 'changed' ? belegt.join(' ') : heldChanges[0] ? named(heldChanges[0]) : t(CARD_SENTENCE[headline])
     drawPerformanceCard(canvas, {
       locale,
       title: pick(sport?.name, locale) ?? t('year.generalProfile'),
       subtitle: String(review.year),
-      score: score.value,
-      coverage: `${t('score.coverage', { rated: score.ratedAxes, total: score.totalAxes })}${score.provisional ? ` · ${t('score.provisional')}` : ''}`,
+      coverage: t('radar.measured', { count: axes.filter((a) => a.hasData).length, total: axes.length }),
+      measured: axes.filter((a) => a.hasData).map((a) => axisLabel(a.axisId, t, locale)),
       axes: axes.map((axis) => ({ label: axisLabel(axis.axisId, t, locale), score: axis.score })),
       changes: review.changes.slice(0, 6).map((change) => ({
         label: pick(getTest(change.testSlug)?.shortName, locale) ?? change.testSlug,
         percent: change.changePercent,
         change: formatChange(change.testSlug, change, locale),
         up: change.up,
-        proven: change.proven === true,
+        proven: change.proven,
       })),
       sentence,
       footer: t('year.cardFooter', { results: review.results, year: review.year }),
-      caveat: t('year.cardCaveat'),
+      caveat: [...(axes.some((a) => a.score != null) ? [t('year.cardAxesNote')] : []), t('year.cardCaveat')].join(' '),
       labels: {
         proven: t('year.cardProven'),
         withinNoise: t('year.cardWithinNoise'),
+        open: t('year.cardOpen'),
         profile: t('year.cardProfile'),
         changes: t('year.development'),
       },
     })
     return true
-  }, [axes, locale, review, score, sport, t])
+  }, [axes, headline, locale, review, sport, t])
 
   useEffect(() => {
     paint()
@@ -160,31 +172,39 @@ export function YearReviewScreen() {
 
         <Panel>
           <PanelHeader title={t('year.development')} note={t('year.developmentHint')} />
-          <div className="px-4 py-4 text-[14px] leading-relaxed">
-            {review.biggestGain ? (
+          <div className="px-4 py-4 text-[14px] leading-relaxed" data-testid="year-development">
+            {review.biggestGain && (
               <p className="text-good">
                 {t('year.gain', {
                   test: pick(getTest(review.biggestGain.testSlug)?.name, locale),
                   change: formatChange(review.biggestGain.testSlug, review.biggestGain, locale),
                 })}
               </p>
-            ) : (
-              <p className="text-ink-secondary">{t('year.noGain')}</p>
+            )}
+            {headline !== 'changed' && (
+              <p className="text-ink-secondary">
+                {t(headline === 'all_within' || headline === 'judged_within' ? (heldChanges.length > 0 ? 'year.noGainHeld' : 'year.noGain') : CARD_SENTENCE[headline])}
+              </p>
             )}
             {review.biggestDrop && (
-              <p className="mt-2 text-critical">
+              <p className={cn('text-ink', review.biggestGain && 'mt-2')}>
                 {t('year.drop', {
                   test: pick(getTest(review.biggestDrop.testSlug)?.name, locale),
                   change: formatChange(review.biggestDrop.testSlug, review.biggestDrop, locale),
-                })}
+                })}{' '}
+                {t('change.repeat')}
               </p>
             )}
-            {review.changes.some((c) => c.proven === false) && (
-              <p className="mt-2 text-[13px] text-ink-muted">
-                {t('year.withinNoise', {
-                  count: review.changes.filter((c) => c.proven === false).length,
-                })}
+            {heldChanges.map((h) => (
+              <p key={h.slug} className="mt-2 text-ink" data-testid="year-held">{named(h)}</p>
+            ))}
+            {review.situations.judged > 0 && (
+              <p className="mt-2 text-[13px] text-ink-secondary" data-testid="year-counts">
+                {t('change.counts', { better: review.situations.gain, worse: review.situations.drop, count: review.situations.judged })}
               </p>
+            )}
+            {review.situations.within > 0 && (
+              <p className="mt-2 text-[13px] text-ink-muted">{t('year.withinNoise', { count: review.situations.within })}</p>
             )}
             {/* Ohne bekannten Messfehler kein Urteil (Regel 7) — gesagt, nicht verschwiegen. */}
             {review.changes.some((c) => c.proven === null) && (
@@ -192,6 +212,11 @@ export function YearReviewScreen() {
                 {t('year.noVerdict', {
                   count: review.changes.filter((c) => c.proven === null).length,
                 })}
+              </p>
+            )}
+            {review.testsUsed > review.changes.length && (
+              <p className="mt-2 text-[13px] text-ink-muted" data-testid="year-not-compared">
+                {t('year.notCompared', { count: review.testsUsed - review.changes.length })}
               </p>
             )}
           </div>

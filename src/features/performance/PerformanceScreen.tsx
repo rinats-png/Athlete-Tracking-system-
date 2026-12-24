@@ -2,7 +2,6 @@ import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { ShieldCheck } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { Row as UiRow, RowGroup } from '@/components/ui/Row'
@@ -11,17 +10,17 @@ import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { LatestTrend } from './LatestTrend'
 import { useLocale } from '@/features/shared/useLocale'
-import { confidenceTone } from '@/features/today/AthleteToday'
+import { basisLine } from '@/features/shared/basisLine'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { athleteToday } from '@/domain/performanceView'
 import { radarProfile } from '@/lib/scoring'
 import { axisLabel, isPendingAxis } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
+import { heldText } from '@/features/shared/situationText'
 import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
-import { cn } from '@/lib/utils'
 import type { AxisBasis, ScoreMode } from '@/types/domain'
-import { ratingContextOf } from '@/domain/referenceSelection'
+import { ratingContextOf, ratingFromPercentile } from '@/domain/referenceSelection'
 import { formatNumber } from '@/lib/format'
 
 /**
@@ -35,12 +34,13 @@ import { formatNumber } from '@/lib/format'
 export function PerformanceScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, workouts } = useAppData()
+  const { data, coachMaxAge, workouts } = useAppData()
   const { profile, results } = data
-  const today = useMemo(() => athleteToday({ profile, results, workouts }), [profile, results, workouts])
+  const today = useMemo(() => athleteToday({ profile, results, workouts }, new Date(), coachMaxAge), [profile, results, workouts, coachMaxAge])
   const [mode, setMode] = useState<ScoreMode>('population')
   const axes = useMemo(() => radarProfile(results.filter((r) => r.score != null), mode, new Date(), profile.disciplineId, ratingContextOf(profile)), [results, profile, mode])
-  const percentile = (score: number | null, basis: AxisBasis | null) => `${basis?.evidence === 'model' ? '≈' : ''}P${Math.round(score ?? 0)}`
+  // Nie ein einzelner Rang (Entscheid 02): nur die Stufe, die aus ihm folgt.
+  const levelText = (score: number | null) => (score == null ? '–' : t(`rating.levels.${ratingFromPercentile(score)}`))
   const groupOf = (basis: AxisBasis | null) => (basis ? pick(basis.label, locale) : null)
   const gapBasis = today.dimensions.find((d) => d.axisId === today.gap?.axisId)?.basis ?? null
   const discipline = disciplineById(profile.disciplineId)
@@ -64,14 +64,8 @@ export function PerformanceScreen() {
         <Panel float data-testid="perf-basis">
           <PanelHeader
             title={t('performance.basis.title')}
-            className="flex-wrap"
-            action={
-              <span className={cn('inline-flex items-center gap-1.5 rounded-pill bg-accent-quiet px-3 py-1 text-[12px] font-medium', confidenceTone(today.confidence.level))} data-testid="perf-confidence">
-                <ShieldCheck size={14} aria-hidden />
-                {t('performance.confidence', { level: t(`performance.level.${today.confidence.level}`) })}
-              </span>
-            }
           />
+          <p className="px-4 pb-2 text-[13px]" data-testid="perf-confidence">{t('performance.confidence', { line: basisLine(t, today.basis) })}</p>
           <dl className="px-4 pb-3 text-[14px]">
             {today.coverage && (
               <Row label={t('performance.basis.coverage')} value={t('athleteToday.coverage', { measured: today.coverage.measured, total: today.coverage.total })} testId="perf-coverage" />
@@ -122,27 +116,20 @@ export function PerformanceScreen() {
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <span className="min-w-0 text-[15px] font-medium hyphens-auto [overflow-wrap:anywhere]">{axisLabel(d.axisId, t, locale)}</span>
                   {d.status === 'referenced' ? (
-                    <span className="readout text-[18px]">{percentile(d.score, d.basis)}</span>
+                    <span className="readout text-[18px]">{levelText(d.score)}</span>
                   ) : (
                     <span className="rounded-md bg-surface-raised px-2 py-0.5 text-[12px] text-ink-secondary">
                       {t(`performance.status.${d.status}`)}
                     </span>
                   )}
                 </div>
-                {d.status === 'referenced' ? (
-                  <div className="percentile-track mt-3" aria-hidden>
-                    <i className="percentile-track__mark" style={{ left: `${Math.max(0, Math.min(100, d.score ?? 0))}%` }} />
-                  </div>
-                ) : (
+                {d.status !== 'referenced' && (
                   <div className="mt-3 h-[9px] rounded-pill" aria-hidden style={{ background: 'repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 6px)' }} />
                 )}
-                {d.status === 'referenced' && (
-                  <div aria-hidden className="mt-2 flex justify-between text-[11px] text-ink-muted tabular-nums">
-                    {[0, 25, 50, 75, 100].map((n) => <span key={n}>{n}</span>)}
-                  </div>
-                )}
                 <p className="mt-1 text-[12px] text-ink-muted">
-                  {d.status === 'unmeasured'
+                  {d.status === 'unvalued'
+                    ? t('performance.dimensions.unvalued')
+                    : d.status === 'unmeasured'
                     ? t(isPendingAxis(d.axisId) ? 'performance.dimensions.pending' : 'performance.dimensions.unmeasured')
                     : [
                         d.status === 'noReference' ? t('performance.dimensions.noReference') : (groupOf(d.basis) ?? t('performance.dimensions.reference')),
@@ -163,7 +150,7 @@ export function PerformanceScreen() {
             {best ? (
               <>
                 <p className="font-display text-[22px] leading-tight font-semibold">{axisLabel(best.axisId, t, locale)}</p>
-                <p className="text-[12px] text-ink-secondary">{[percentile(best.score, best.basis), groupOf(best.basis)].filter(Boolean).join(' · ')}</p>
+                <p className="text-[12px] text-ink-secondary">{[levelText(best.score), groupOf(best.basis)].filter(Boolean).join(' · ')}</p>
               </>
             ) : (
               <p className="text-[13px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('performance.cards.none')}</p>
@@ -185,7 +172,14 @@ export function PerformanceScreen() {
               <>
                 <p className="font-display text-[22px] leading-tight font-semibold">{pick(getTest(change.slug)?.name, locale) ?? change.slug}</p>
                 <p className="text-[12px] text-ink-secondary">{t(`athleteToday.changes.verdict.${change.report.verdict}`)}</p>
+                <p className="text-[12px] text-ink-muted" data-testid="perf-change-counts">{t('change.counts', { ...today.changeCounts })}</p>
                 <Link to={`/verlauf/test/${change.slug}`} className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('performance.links.history')}</Link>
+              </>
+            ) : today.held?.report.held ? (
+              <>
+                <p className="font-display text-[22px] leading-tight font-semibold">{pick(getTest(today.held.slug)?.name, locale) ?? today.held.slug}</p>
+                <p className="text-[12px] text-ink-secondary">{heldText(today.held.slug, today.held.report.held, t, locale)}</p>
+                <Link to={`/verlauf/test/${today.held.slug}`} className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('performance.links.history')}</Link>
               </>
             ) : (
               <p className="text-[13px] text-ink-secondary">{t('performance.cards.changeNone')}</p>

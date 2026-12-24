@@ -1,3 +1,4 @@
+import { resultDay } from '@/domain/diary'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
@@ -35,7 +36,7 @@ export function UnsentCopies() {
   const save = async (c: UnsentCopy) => {
     const data = await unsentData(c.at)
     setFailed(data == null)
-    if (data) downloadFile(`kydon-ungesendet-${c.at.slice(0, 10)}.json`, exportData(data, undefined, c.owner), 'application/json')
+    if (data) downloadFile(`kydon-ungesendet-${resultDay(c.at)}.json`, exportData(data, undefined, c.owner), 'application/json')
   }
 
   return copies.map((c) => (

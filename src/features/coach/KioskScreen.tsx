@@ -1,3 +1,4 @@
+import { focusUnreadable } from '@/lib/focusUnreadable'
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
@@ -11,7 +12,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { consentStatus } from '@/domain/consent'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
-import { isDay } from '@/domain/validation'
+import { isDay } from '@/domain/inputValidation'
 import { attemptIssues, bestInputIndex, doneOnDay, kioskResult, kioskSupported, MAX_ATTEMPTS, nextOpen, type AttemptInput } from '@/domain/kiosk'
 import { formatNumber } from '@/lib/format'
 import { stationState, testDayFor, testDaysFor, withSkipped } from '@/domain/testDay'
@@ -21,9 +22,10 @@ import { useRosterFilter } from './useRosterFilter'
 import { matchesRoster } from '@/domain/rosterFilter'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
-import { methodChoicesFor } from '@/data/protocolV1'
+import { methodChoicesFor } from '@/data/protocolTexts'
 import { VariantFields, VariantMark } from '@/features/shared/VariantFields'
-import { variantFieldsOf, variantValues } from '@/domain/testVariants'
+import { variantFieldsOf } from '@/domain/testVariants'
+import { variantValues } from '@/domain/testVariantEntry'
 import { MethodField } from '@/features/shared/MethodField'
 import { testImageUrl } from '@/data/testImages'
 import { MaxTestWarning } from '@/features/tests/MaxTestWarning'
@@ -113,6 +115,7 @@ export function KioskScreen() {
   }
 
   const save = () => {
+    if (focusUnreadable()) return
     if (!test || !selectedAthlete || !preview) return
     const performedAt = new Date(`${day}T12:00:00`).toISOString()
     const measured = { ...preview, values: { ...preview.values, ...variantValues(slug, variant) } }
@@ -225,11 +228,12 @@ export function KioskScreen() {
           )}
 
           {/* Die Liste bleibt auch nach dem letzten Wert: so ist ein bewusster Neuversuch möglich. */}
+          {/* Nach «Speichern» steht sie, wo eben der Knopf war: der zweite Tipp eines Doppeltipps (detail ≥ 2) wählt niemanden. */}
           {!selectedAthlete && roster.length > 0 && (
             <>
               <RosterFilter filter={filter} className="mb-3" />
               {hasNext && (
-              <Button variant="primary" size="lg" className="mb-3 min-h-16 w-full text-[18px]" onClick={() => { const n = nextOpen(callable(), new Set([...done, ...skipped]), null); if (n) pick1(n) }} data-testid="kiosk-next-open">
+              <Button variant="primary" size="lg" className="mb-3 min-h-16 w-full text-[18px]" onClick={(e) => { const n = nextOpen(callable(), new Set([...done, ...skipped]), null); if (n && e.detail < 2) pick1(n) }} data-testid="kiosk-next-open">
                 {t('kiosk.nextOpen')}
                 <ChevronRight size={20} aria-hidden />
               </Button>
@@ -243,7 +247,7 @@ export function KioskScreen() {
                       <button
                         type="button"
                         disabled={isBlocked}
-                        onClick={() => pick1(a.id)}
+                        onClick={(e) => { if (e.detail < 2) pick1(a.id) }}
                         data-testid={`kiosk-athlete-${a.id}`}
                         className={cn('flex min-h-16 w-full items-center gap-3 rounded-lg border px-4 text-left text-[17px]', isDone ? 'border-accent bg-accent-quiet' : 'border-line bg-surface', isBlocked && 'opacity-50')}
                       >

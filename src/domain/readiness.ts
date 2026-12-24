@@ -148,3 +148,12 @@ export function readinessParts(readiness: ValidatedReadiness | null, ageYears: n
   }
   return parts
 }
+
+/**
+ * Welche Fragen beantwortet sind, als Schlüssel. Zwei Termine sind nur
+ * vergleichbar, wenn er gleich ist: sonst misst die Differenz die Auswahl der
+ * Fragen mit, nicht die Antworten.
+ */
+export function answeredKey(readiness: ValidatedReadiness | null): string {
+  return readinessParts(readiness).map((p) => p.key).sort().join('+')
+}

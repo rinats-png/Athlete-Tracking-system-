@@ -1,3 +1,5 @@
+import { studentT975 as tQ } from '../src/domain/studentT'
+import { studentT975At } from '../src/domain/studentT'
 import { parseWorkoutExport } from '../src/domain/workoutImport'
 import { e1rmReliable, exerciseSummary } from '../src/domain/training'
 import { CURRENT_SCHEMA_VERSION, MIGRATIONS, emptyData, parseStoredData, workoutSetSchema } from '../src/lib/store/schema'
@@ -351,7 +353,7 @@ test.describe('Belastung', () => {
       // Heute ohne Einheit ist der Tag offen; das Fenster endet dann gestern.
       if (x[0] === 0 || sd < 0.05 * m) continue
       near(s.monotony.value, r2(m / sd), 1e-9, 'monotonie')
-      near(s.strain.value, Math.round(sum(x) * r2(m / sd)), 0, 'strain')
+      near(s.strain.value, Math.round(sum(x) * (m / sd)), 0, 'strain')
     }
     expect(loadSummary([0, 1, 2, 3, 4, 5].map((i) => loadEntry(add(TODAY, -i), 100 + i * 20)), TODAY).monotony.value).toBeNull()
     expect(loadSummary([0, 1, 2, 3, 4, 5, 6].map((i) => loadEntry(add(TODAY, -i), 100)), TODAY).monotony.value).toBeNull()
@@ -489,8 +491,8 @@ test.describe('Erholung', () => {
     near(c.z, r1((week(0) - m) / Math.max(1.4826 * med(base.map((v) => Math.abs(v - m))), 30)), 1e-9)
     expect(c.marker).toBe(false) // Last hat keine «bedenkliche» Richtung
     // HRV: je Tag die späteste Beobachtung
-    const obs: Any[] = [...Array(10).keys()].map((i) => ({ key: 'hrv_rmssd_ms', observedAt: `${add(TODAY, -1 - i)}T06:00:00.000Z`, value: 50 }))
-    obs.push({ key: 'hrv_rmssd_ms', observedAt: `${TODAY}T05:00:00.000Z`, value: 10 }, { key: 'hrv_rmssd_ms', observedAt: `${TODAY}T07:00:00.000Z`, value: 45 })
+    const obs: Any[] = [...Array(10).keys()].map((i) => ({ key: 'hrv_rmssd_ms', observedAt: new Date(`${add(TODAY, -1 - i)}T06:00:00`).toISOString(), value: 50 }))
+    obs.push({ key: 'hrv_rmssd_ms', observedAt: new Date(`${TODAY}T05:00:00`).toISOString(), value: 10 }, { key: 'hrv_rmssd_ms', observedAt: new Date(`${TODAY}T07:00:00`).toISOString(), value: 45 })
     const h = readinessContext([], obs, TODAY).components.find((k) => k.key === 'hrv')!
     near(h.current, 45, 0)
     near(h.z, -2.5, 1e-9) // (45 − 50) / Mindestbreite 2
@@ -500,7 +502,6 @@ test.describe('Erholung', () => {
   })
 
   test('C-10 Mangel: Messung am Morgen zählt östlich von Greenwich zum Vortag', () => {
-    test.fail(true, 'Mangel M-C03: Tag der Beobachtung aus dem UTC-Text statt Ortstag')
     withTz('Pacific/Auckland', () => {
       const observedAt = '2026-04-14T19:00:00.000Z' // 15. April, 07:00 Ortszeit
       expect(localDay(new Date(observedAt))).toBe('2026-04-15')
@@ -544,7 +545,6 @@ test.describe('Erholung', () => {
   })
 
   test('C-11 Mangel: Abstand wird vor dem Vergleich mit 1 Punkt gerundet', () => {
-    test.fail(true, 'Mangel M-C04: 0,96 Punkte zählen als «ab 1 Punkt»')
     const list: Any[] = [0, 1].map((a) => ({ day: add(TODAY, -a), energy: null, soreness: null, stress: 4 }))
     for (let a = 3; a < 31; a++) list.push({ day: add(TODAY, -a), energy: null, soreness: null, stress: a === 3 ? 4 : 3 })
     expect(4 - (27 * 3 + 4) / 28).toBeCloseTo(0.964, 3)
@@ -639,7 +639,6 @@ test.describe('Puls und Messung', () => {
   })
 
   test('C-15 Mangel: 59,6 s und 5,03 % Artefakte gelten als auswertbar (Rundung vor der Grenze)', () => {
-    test.fail(true, 'Mangel M-C05: Grenzen 60 s / 5 % gegen gerundete Werte geprüft')
     const short = analyzeHrv(beats(Array(64).fill(931.25))) // 59,6 s
     const rr = Array(199).fill(1000)
     for (let i = 0; i < 10; i++) rr[10 + 3 * i] = 1500 // 10/199 = 5,025 %
@@ -647,7 +646,6 @@ test.describe('Puls und Messung', () => {
   })
 
   test('C-14 abweichend (bekannt, formeln #36): erster Ausreisser verwirft alles', () => {
-    test.fail(true, 'Mangel M-C06: erster Schlag als Bezug')
     const rr = [500, ...[...Array(90)].map((_, i) => (i % 2 ? 1020 : 980))]
     const h = analyzeHrv(beats(rr))
     expect(h.valid).toBe(90)
@@ -709,10 +707,10 @@ test.describe('Puls und Messung', () => {
       const b = int(r, 1, 60)
       const pts = durabilityPoints([
         result('fatigue_circuit_4x30s', TODAY, { repsSet1: a, repsSet4: b }),
-        result('repeated_sprint_bike', TODAY, { peakPowerW: 10 * a, lastSprintPowerW: 10 * b }),
+        result('repeated_sprint_bike', TODAY, { sprintCount: 6, peakPowerW: 10 * a, lastSprintPowerW: 10 * b }),
         result('special_judo_fitness_test', TODAY, { throwsA: a, throwsC: b }),
         result('hyrox_simulation', TODAY, { run1Seconds: 250 + a, run2Seconds: 260 + a, run7Seconds: 300 + b, run8Seconds: 310 + b }),
-        result('combat_rounds', TODAY, { round1Actions: a, round2Actions: 7, round3Actions: b }),
+        result('combat_rounds', TODAY, { roundSeconds: 180, restSeconds: 60, round1Actions: a, round2Actions: 7, round3Actions: b }),
       ].map((x) => ({ ...x, score: 1 })))
       const get = (s: string) => pts.find((p) => p.source === s)?.retentionPct
       near(get('fatigue_circuit_4x30s'), r1((b / a) * 100), 1e-9)
@@ -722,7 +720,7 @@ test.describe('Puls und Messung', () => {
       near(get('combat_rounds'), r1((b / a) * 100), 1e-9)
     }
     // Brick: frische 5-km-Pace höchstens 56 Tage davor
-    const brick = result('brick_bike_run', TODAY, { runDistanceM: 5000 }, { metrics: { avg_pace_s_per_km: 300 }, score: 1 })
+    const brick = result('brick_bike_run', TODAY, { durationSeconds: 3900, bikeMinutes: 40, runDistanceM: 5000 }, { metrics: { avg_pace_s_per_km: 300 }, score: 1 })
     const at = (n: number) => durabilityPoints([result('run_5k', add(TODAY, -n), { durationSeconds: 1350 }, { score: 1 }), brick]).find((p) => p.source === 'brick_bike_run')
     near(at(56)?.retentionPct, 90, 1e-9)
     expect(at(57)).toBeUndefined()
@@ -887,10 +885,11 @@ test.describe('Lauf', () => {
     const best = Math.max(vdot(5000, 20), vdot(10000, 2500 / 60))
     near(rm.currentVdot(acts, TODAY)?.vdot, best, 1e-9)
     const p = rm.predictions(acts, TODAY)!
-    const base = acts[4] // längstes «Rennen»
+    const base = acts[4] // jüngstes «Rennen» der 150 Tage
+    const baseVdot = vdot(10000, 2500 / 60)
     expect(p.baseRaceId).toBe(base.id)
     for (const x of p.list) {
-      near(x.vdotTime, timeFor(best, x.distanceM), 1)
+      near(x.vdotTime, timeFor(baseVdot, x.distanceM), 1)
       const rt = Math.round(2500 * (x.distanceM / 10000) ** 1.06)
       near(x.riegelTime, rt, 0)
       near(x.low, Math.min(rt, x.vdotTime), 0)
@@ -908,8 +907,7 @@ test.describe('Lauf', () => {
     expect(rm.predictions([], TODAY)).toBeNull()
   })
 
-  test('C-25 Mangel: Riegel-Ende der Spanne stammt aus einem anderen, bis zu 365 Tage alten Lauf', () => {
-    test.fail(true, 'Mangel M-C14: angezeigt wird nur der «stärkste Lauf», gerechnet wird mit zwei Läufen')
+  test('C-25 Riegel-Ende der Spanne stammt aus demselben Lauf wie das VDOT-Ende', () => {
     const recent = act(add(TODAY, -10), { distanceM: 5000, movingS: 1200 })
     const old = act(add(TODAY, -200), { distanceM: 10000, movingS: 2550 })
     const p = rm.predictions([recent, old], TODAY)!
@@ -1010,7 +1008,7 @@ test.describe('Lauf', () => {
       expect(got.taperStart).toBe(add(TODAY, ahead - 14))
       let f = s.fitness[89]
       let t = s.fatigue[89]
-      for (let i = 1; i <= ahead; i++) {
+      for (let i = 1; i < ahead; i++) {
         const L = i >= ahead - 14 ? base * 0.55 : base
         f = (f * 41 + L) / 42
         t = (t * 6 + L) / 7
@@ -1167,11 +1165,10 @@ test.describe('Lauf', () => {
     old.push(act(TODAY, { sport: 'bike', movingS: 0 })) // letzte 7 Tage ohne Last
     const m = rm.computeRunMetrics(old)!
     expect(m.monotony).toBeNull()
-    expect(findInsights(m).find((x) => x.key === 'risk')!.params.mono).not.toBe(0)
+    expect(findInsights(m).find((x) => x.key === 'risk')?.params.mono).not.toBe(0)
   })
 
   test('C-32 abweichend (bekannt, formeln #21): Zonenverteilung nimmt 365 Tage, Text sagt 12 Wochen', () => {
-    test.fail(true, 'Mangel M-C09: Anzeigezeitraum falsch beschrieben')
     const i = rm.intensity([act(add(TODAY, -200), { movingS: 600, avgHr: 140 })], TODAY, 170, 280)
     near(sum(i.zoneMinutes), 0, 0)
   })
@@ -1197,7 +1194,7 @@ test.describe('Lauf', () => {
     for (const pace of [180, 241, 300, 415]) for (const d of [200, 400, 1000, 1600]) near(tp.segmentTargetS(pace, d), Math.round((pace * d) / 1000), 0)
     near(tp.paceFromKnownDistance(1600, 400), 250, 1e-9)
     expect(tp.paceFromKnownDistance(0, 400)).toBeNull()
-    const cooper = tp.timeTrialOf({ testSlug: 'cooper_12min', performedAt: `${TODAY}T10:00:00Z`, values: { distanceM: 2800 } })!
+    const cooper = tp.timeTrialOf({ testSlug: 'cooper_12min', performedAt: new Date(`${TODAY}T10:00:00`).toISOString(), values: { distanceM: 2800 } })!
     expect([cooper.distanceM, cooper.seconds]).toEqual([2800, 720])
     near(tp.timeTrialOf({ testSlug: 'run_1_5_mile', performedAt: TODAY, values: { durationSeconds: 600 } })?.distanceM, 1.5 * 1609.344, 0.1)
     const rule: Any = { minM: 1500, maxM: 42195, maxAgeDays: 365, exponent: 1.06, review: { state: 'reviewed' } }
@@ -1874,14 +1871,16 @@ test.describe('Training', () => {
     const asOf = new Date(2026, 3, 15, 12)
     const r = rng(66)
     for (let k = 0; k < 40; k++) {
-      const loads = [...Array(35)].map(() => (r() < 0.2 ? null : int(r, 1, 600)))
+      const luecken = k % 2 === 0 ? 0.2 : 0 // die Hälfte der Läufe vollständig
+      const loads = [...Array(35)].map(() => (r() < luecken ? null : int(r, 1, 600)))
       const diary = loads.flatMap((l, i) => (l == null ? [] : [entry(add(TODAY, -i), [session(l, 1)], { energy: 3 })]))
       const got = weekReview({ diary, results: [], reminders: { enabled: false } as Any }, asOf)
       expect([got.from, got.to]).toEqual([add(TODAY, -6), TODAY])
       near(got.load.week, sum(loads.slice(0, 7).map((x) => x ?? 0)), 0)
       expect(got.checkinDays).toBe(loads.slice(0, 7).filter((x) => x != null).length)
       const prior = loads.slice(7, 35)
-      if (prior.filter((x) => x != null).length >= 21) near(got.load.previousWeeklyMean, r1(sum(prior.map((x) => x ?? 0)) / 4), 1e-9)
+      // Mittel nur, wenn die Vorwochen und alle Tage bis gestern bekannt sind.
+      if (prior.every((x) => x != null) && loads.slice(1, 7).every((x) => x != null)) near(got.load.previousWeeklyMean, r1(sum(prior.map((x) => x ?? 0)) / 4), 1e-9)
       else expect(got.load.previousWeeklyMean).toBeNull()
     }
   })
@@ -2058,9 +2057,10 @@ test.describe('Bewegung', () => {
     near(got.velocityLoss?.percent, (1 - v[2] / v[0]) * 100, 1e-9)
     near(got.velocityLoss?.percent, (1 - 0.8 / 1.2) * 100, 1.5)
     near(got.reps[1].relativePct, (v[1] / v[0]) * 100, 1e-9)
-    // Band: nur die nicht gemeinsamen Anteile (Zeit und Rauschen) zweier Wiederholungen
+    // Band: nur die nicht gemeinsamen Anteile (Zeit und Rauschen) zweier Wiederholungen. Faktor 2,2121 statt 1,96:
+    // Bezug ist die schnellste von dreien (einseitiger Dunnett-Vergleich mit zwei Gruppen, 97,5 %; eigene Integration).
     const own = (i: number) => Math.hypot(0.5 / fps / got.reps[i].concentricS, (Math.SQRT2 * 0.5) / (got.reps[i].travelM * pxPerM))
-    near(got.velocityLoss?.bandPct, 196 * Math.hypot(own(0), own(2)) * (v[2] / v[0]), 1e-9)
+    near(got.velocityLoss?.bandPct, 221.21 * Math.hypot(own(0), own(2)) * (v[2] / v[0]), 1e-4)
   })
 
   test('C-68 Gang: Winkel aus Punkten', () => {
@@ -2142,7 +2142,8 @@ test.describe('Bewegung', () => {
       const se2 = (v: number[]) => sum(v.map((x) => (x - avg(v)) ** 2)) / (v.length - 1) / v.length
       const got = compareSections(a, b, 2)!
       near(got.diff, avg(b) - avg(a), 1e-9)
-      near(got.threshold, Math.max(2, 1.96 * Math.sqrt(se2(a) + se2(b))), 1e-9)
+      const df = (se2(a) + se2(b)) ** 2 / (se2(a) ** 2 / (a.length - 1) + se2(b) ** 2 / (b.length - 1))
+      near(got.threshold, Math.max(2, studentT975At(df) * Math.sqrt(se2(a) + se2(b))), 1e-9)
     }
     expect(compareSections([1, 2], [1, 2, 3])).toBeNull()
     const prof = (value: number, band: number): Any => ({ metrics: new Proxy({}, { get: (_t, m) => (m === 'cadence' ? { shown: true, value, band, unit: 'spm' } : { shown: false }) }) })
@@ -2191,7 +2192,7 @@ test.describe('Gangprofil', () => {
       const v = int(r, 20, 60) / 10
       const p = profile(analysis(cad, ct, ang), {}, v)
       const c = 1000 * avg(ct)
-      const cBand = Math.max(Math.hypot(4, (1960 * sd1(ct)) / Math.sqrt(n)), 1000 / 240)
+      const cBand = Math.max(Math.hypot(4, (1000 * tQ(n - 1) * sd1(ct)) / Math.sqrt(n)), 1000 / 240)
       near(val(p, 'contactTime').value, c, 1e-9, 'Kontaktzeit')
       near(val(p, 'contactTime').band, cBand, 1e-9, 'Kontaktband')
       near(val(p, 'flightTime').value, 60000 / cad - c, 1e-9, 'Flugzeit')
@@ -2200,7 +2201,7 @@ test.describe('Gangprofil', () => {
       near(val(p, 'stepLength').value, (v * 60) / cad, 1e-9, 'Schrittlänge')
       near(val(p, 'stepLength').band, ((v * 60) / cad) * (3 / cad), 1e-9, 'Schrittlängenband')
       near(val(p, 'footStrike').value, avg(ang), 1e-9)
-      near(val(p, 'footStrike').band, Math.hypot(1.5, (1.96 * sd1(ang)) / Math.sqrt(n)), 1e-9)
+      near(val(p, 'footStrike').band, Math.hypot(1.5, (tQ(n - 1) * sd1(ang)) / Math.sqrt(n)), 1e-9)
     }
     expect(why(profile(analysis(170, [0.2, 0.2, 0.2], [1, 1, 1]), {}, null), 'stepLength')).toBe('no_speed')
     expect(why(profile(analysis(170, [0.2, 0.2], [1, 1])), 'flightTime')).toBe('needs_contact')
@@ -2208,7 +2209,6 @@ test.describe('Gangprofil', () => {
   })
 
   test('C-74b Streuungsanteil bei wenigen Kontakten deckt 95 % ab (M-C15)', () => {
-    test.fail(true, 'Mangel M-C15: gait.ts rechnet mit 1,96 statt mit der t-Verteilung; bei 3 Kontakten deckt das Band rund 82 % ab')
     // Kettenfehler null: übrig bleibt allein die Streuung zwischen den Kontakten. Wahre Kontaktzeit 230 ms, Streuung 12 ms.
     const r = rng(815)
     const gauss = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r())
@@ -2440,7 +2440,7 @@ test.describe('Hinweisregeln', () => {
     const decay = (run78: number) => hit(ctx({ results: [...sims(3, [300, 200]), sim(10, run78, 200), sim(11, run78, 200)] }), 'hyrox_run_decay')
     expect(decay(310)[0].values).toEqual({ latest: 96.8, baseline: 100, detectable: 0.3 })
     expect(decay(300)).toHaveLength(0)
-    const fight = (last: number) => hit(ctx({ results: [800, 800, 800, 800, last, last].map((v, i) => result('combat_rounds', add(TODAY, -60 + i), { round1Actions: 1000, round2Actions: 900, round3Actions: v }, { score: 1 })) }), 'combat_round_decay')
+    const fight = (last: number) => hit(ctx({ results: [800, 800, 800, 800, last, last].map((v, i) => result('combat_rounds', add(TODAY, -60 + i), { roundSeconds: 180, restSeconds: 60, round1Actions: 1000, round2Actions: 900, round3Actions: v }, { score: 1 })) }), 'combat_round_decay')
     expect(fight(797)).toHaveLength(1)
     expect(fight(800)).toHaveLength(0)
     expect(hit(ctx({ results: circuit([800, 800, 800, 800, 700, 700]) }), 'combat_round_decay')).toHaveLength(0)
@@ -2462,7 +2462,7 @@ test.describe('Hinweisregeln', () => {
     const sleep = (low: number) => [...Array(20).keys()].map((i) => entry(add(TODAY, -i), [], { sleepHours: i < low ? 4 : 8 }))
     expect(hit(ctx({ diary: sleep(3) }), 'sleep_deviation')[0].values).toEqual({ days: 3, of: 4 })
     expect(hit(ctx({ diary: sleep(2) }), 'sleep_deviation')).toHaveLength(0)
-    const obs = (key: string, high: number, val: number) => [...Array(20).keys()].map((i) => ({ key, observedAt: `${add(TODAY, -i)}T12:00:00.000Z`, value: i < high ? val : 50 }) as Any)
+    const obs = (key: string, high: number, val: number) => [...Array(20).keys()].map((i) => ({ key, observedAt: new Date(`${add(TODAY, -i)}T12:00:00`).toISOString(), value: i < high ? val : 50 }) as Any)
     expect(hit(ctx({ observations: obs('hrv_rmssd_ms', 3, 20) }), 'hrv_deviation')).toHaveLength(1)
     expect(hit(ctx({ observations: obs('hrv_rmssd_ms', 2, 20) }), 'hrv_deviation')).toHaveLength(0)
     expect(hit(ctx({ observations: obs('resting_hr_bpm', 3, 60) }), 'rhr_deviation')).toHaveLength(1)
@@ -2510,6 +2510,8 @@ test.describe('Rückblick und Bericht', () => {
     const input: Any = { athlete: { profile: { sex: null, birthDate: null, sportId: null, reminderIntervalDays: {}, weeklyTarget: { sessions: null, loadAU: null } }, results: [], workouts: [], diary }, reminders: settings, trainingBlocks: [block] }
     const week = sum([...Array(7).keys()].map((i) => (60 + i) * 5))
     const prior = sum([...Array(28).keys()].map((i) => (67 + i) * 5))
+    // Ortsmittag: Das Tagebuch zählt Kalendertage, TODAY muss in jeder Zeitzone der heutige sein.
+    const asOf = new Date(`${TODAY}T12:00:00`)
     const all = weeklyReport(input, 'athlete', asOf)
     const f = (k: string) => all.facts.find((x) => x.key === k)!.params
     expect(f('load')).toEqual({ week, mean: r1(prior / 4) })

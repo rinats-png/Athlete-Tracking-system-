@@ -204,3 +204,8 @@ export function putBlock(blocks: StoredTrainingBlock[], block: StoredTrainingBlo
 
 /** Tag plus/minus `n` Tage. */
 export const addDays = (day: string, n: number): string => dayStr(dayNum(day) + n)
+
+/** Der Block, der gezeigt wird: der aktive, sonst der zuletzt geänderte. */
+export function shownBlock(blocks: StoredTrainingBlock[]): StoredTrainingBlock | null {
+  return blocks.find((b) => b.status === 'active') ?? [...blocks].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0] ?? null
+}

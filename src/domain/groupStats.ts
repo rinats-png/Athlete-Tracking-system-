@@ -1,8 +1,10 @@
+import { resultDay } from '@/domain/diary'
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
-import { CONDITION_FIELDS, roundCount, statedMethod } from '@/domain/protocolMatch'
-import { variantKeyOf } from '@/domain/testVariants'
+import { conditionValues, hasTransitions, incomparableReason, roundCount, statedMethod } from '@/domain/protocolMatch'
+import { variantKeyOf } from '@/domain/testVariantEntry'
 import { comparableByProtocol } from '@/domain/protocolRevision'
+import { nothingExcluded, unusableReason, type Excluded } from '@/domain/resultCoverage'
 
 /**
  * Was eine Gruppe an einer Station gemessen hat.
@@ -26,6 +28,8 @@ export interface GroupStats {
   measured: number
   /** Werte mit anderem oder ohne angegebenes Messverfahren — nicht eingerechnet. */
   otherMethod: number
+  /** Alle Athleten, deren Messung an diesem Tag nicht einfliesst, nach Grund. */
+  excluded: Excluded
   /** Rundenzahl, für die Median und Werte gelten (Kampfsport-Runden); sonst null. */
   rounds: number | null
   /** Zahl der Athleten in der Gruppe insgesamt. */
@@ -48,17 +52,19 @@ function quantile(sorted: number[], p: number): number {
 
 /** Messverfahren, Messvariante und Vorgaben (Last, Strecke, Rundenzahl); gleicher Text = gemeinsam auswertbar, leer = nichts angegeben. */
 export const methodKey = (hit: StoredResult): string =>
-  [statedMethod(hit) ?? '', variantKeyOf(hit), (CONDITION_FIELDS[hit.testSlug] ?? []).map((key) => hit.values?.[key] ?? '').join('/'), String(roundCount(hit) ?? '')]
+  [statedMethod(hit) ?? '', variantKeyOf(hit), conditionValues(hit).map((v) => v ?? '').join('/'), String(roundCount(hit) ?? ''), hasTransitions(hit) ? 'roxzone' : '']
     .filter((part) => part.replaceAll('/', '') !== '')
     .join('|')
 
 /**
  * Handzeiten und Lichtschranke oder sitzend und stehend an einer Station
  * ergeben keinen gemeinsamen Median. Es zählt das häufigste Verfahren; bei Gleichstand ein angegebenes.
+ * Ergebnisse ohne Pflichtvorgabe zählen nie mit.
  */
 export function leadingMethod(hits: StoredResult[]): StoredResult[] {
   const groups = new Map<string, StoredResult[]>()
   for (const hit of hits) {
+    if (incomparableReason(hit) != null) continue
     const key = methodKey(hit)
     groups.set(key, [...(groups.get(key) ?? []), hit])
   }
@@ -72,10 +78,12 @@ export function groupStats(
   performedOn: string,
 ): GroupStats {
   const test = getTest(testSlug)
+  let noValue = 0
   const hits = athletes.flatMap((athlete) => {
-    const hit = athlete.results.find(
-      (r) => r.testSlug === testSlug && r.score != null && r.performedAt.slice(0, 10) === performedOn,
-    )
+    const onDay = athlete.results.filter((r) => r.testSlug === testSlug && resultDay(r.performedAt) === performedOn)
+    // Ein verwendbarer Versuch geht vor einem, der nicht zählt.
+    const hit = onDay.find((r) => unusableReason(r) == null) ?? onDay.find((r) => r.score != null)
+    if (!hit && onDay.length > 0) noValue++
     return hit ? [hit] : []
   })
   // Am selben Tag nach zwei Anleitungen gemessen (älterer App-Stand): nicht mischen.
@@ -83,10 +91,19 @@ export function groupStats(
   const leading = leadingMethod(sameInstruction)
   const values = leading.map((hit) => hit.score as number)
 
+  const excluded: Excluded = {
+    ...nothingExcluded(),
+    noValue,
+    incomparable: sameInstruction.filter((r) => incomparableReason(r) != null).length,
+    outdated: hits.length - sameInstruction.length,
+  }
+  excluded.method = sameInstruction.length - values.length - excluded.incomparable
+
   const empty: GroupStats = {
     testSlug,
     measured: values.length,
-    otherMethod: sameInstruction.length - values.length,
+    otherMethod: excluded.method,
+    excluded,
     rounds: leading.length > 0 ? roundCount(leading[0]) : null,
     total: athletes.length,
     median: null,

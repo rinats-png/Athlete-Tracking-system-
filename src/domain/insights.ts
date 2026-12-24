@@ -1,13 +1,15 @@
+import { unvaluedAxis } from '@/domain/uncounted'
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { coveredDimensions } from '@/domain/assessment'
 import { assessQuality } from '@/domain/dataQuality'
-import { confidenceScore, testTrend } from '@/domain/analytics'
+import { testTrend } from '@/domain/analytics'
 import { axesByBasis } from '@/domain/comparisonBasis'
 import type { PerformanceDimension, RadarAxis } from '@/types/domain'
+import { suggestsFromFeedback, type PlanMode } from '@/domain/planMode'
 import { emphasisConfidence, emphasisFor, type Emphasis } from '@/domain/emphasis'
 import type { StoredAssessment, StoredResult } from '@/lib/store/localStore'
-import { localDay } from '@/domain/diary'
+import { daysSince, localDay, resultDay, shiftDay } from '@/domain/diary'
 
 /**
  * Ableitungen aus dem Profil.
@@ -172,6 +174,8 @@ export function recommendations(
   results: StoredResult[],
   profile: { sex: string | null; birthDate: string | null },
   asOf: Date = new Date(),
+  /** Der Schwerpunkt ist eine ungeprüfte Trainingsempfehlung: nur in der Vorschau (Regel 11). */
+  mode: PlanMode = 'off',
 ): Recommendation[] {
   const out: Recommendation[] = []
   const scored = results.filter((r) => r.score != null)
@@ -198,7 +202,7 @@ export function recommendations(
       kind: 'measure_missing_axis',
       priority: 1,
       evidence: 'strong',
-      values: {},
+      values: unvaluedAxis(results, dimension) ? { context: 'unvalued' } : {},
       suggestedTestSlugs: testsForDimension(dimension).slice(0, 2),
       dimension,
       emphasis: null,
@@ -215,9 +219,7 @@ export function recommendations(
     }
   }
   for (const [testSlug, result] of latestPerTest) {
-    const ageDays = Math.round(
-      (asOf.getTime() - new Date(result.performedAt).getTime()) / 86_400_000,
-    )
+    const ageDays = daysSince(result.performedAt, asOf)
     if (ageDays < RETEST_AFTER_DAYS) continue
     out.push({
       kind: 'retest_stale',
@@ -282,7 +284,7 @@ export function recommendations(
       dimension: limiter.dimension,
       // Nur hier: der Schwerpunkt gehört zur inhaltlichen Beobachtung, nicht
       // zu den Hinweisen auf die Datenlage.
-      emphasis: limiter.dimension ? emphasisFor(limiter.dimension) : null,
+      emphasis: suggestsFromFeedback(mode) && limiter.dimension ? emphasisFor(limiter.dimension) : null,
       emphasisConfidence: emphasisConfidence(limiter.evidence),
     })
   }
@@ -368,7 +370,7 @@ export function nextAssessment(
     .filter((r) => r.score != null)
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
 
-  const anchor = lastCompleted?.performedOn ?? lastResult?.performedAt?.slice(0, 10) ?? null
+  const anchor = lastCompleted?.performedOn ?? (lastResult ? resultDay(lastResult.performedAt) : null)
   const basis: NextAssessmentSuggestion['basis'] = lastCompleted
     ? 'last_assessment'
     : lastResult
@@ -377,9 +379,7 @@ export function nextAssessment(
 
   if (!anchor) return { date: null, intervalDays, basis: 'none', overdue: false }
 
-  const date = new Date(`${anchor}T12:00:00.000Z`)
-  date.setUTCDate(date.getUTCDate() + intervalDays)
-  const iso = date.toISOString().slice(0, 10)
+  const iso = shiftDay(anchor, intervalDays)
 
   return { date: iso, intervalDays, basis, overdue: iso < today }
 }
@@ -391,7 +391,6 @@ export interface InsightReport {
   strengths: AxisFinding[]
   recommendations: Recommendation[]
   next: NextAssessmentSuggestion
-  confidence: ReturnType<typeof confidenceScore>
 }
 
 export function buildInsights(
@@ -400,12 +399,12 @@ export function buildInsights(
   assessments: StoredAssessment[],
   profile: { sex: string | null; birthDate: string | null },
   asOf: Date = new Date(),
+  mode: PlanMode = 'off',
 ): InsightReport {
   return {
     limiters: limiters(axes, results),
     strengths: strengths(axes, results),
-    recommendations: recommendations(axes, results, profile, asOf),
+    recommendations: recommendations(axes, results, profile, asOf, mode),
     next: nextAssessment(assessments, results, asOf),
-    confidence: confidenceScore(results, asOf, profile),
   }
 }

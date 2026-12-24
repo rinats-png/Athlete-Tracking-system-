@@ -65,7 +65,7 @@ export function PlanOffersPanel() {
     }
     // Erst prüfen, ob der Plan lesbar ist: angenommen wird nichts, was die App nicht öffnen kann.
     const imported = await read(JSON.stringify(a.payload ?? null), a.id)
-    if (!imported.ok) return setMessage(['newer', 'library', 'unreviewed'].includes(imported.error) ? t(`file.err.${imported.error}`) : t('offers.unreadable'))
+    if (!imported.ok) return setMessage(['newer', 'library', 'unreviewed', 'withheld'].includes(imported.error) ? t(`file.err.${imported.error}`) : t('offers.unreadable'))
     // Regeln, die für diese Person nicht gelten, kämen als leere Einheiten an (Regel 11).
     if (imported.report.unknownRules > 0) return setMessage(t('offers.emptyUnits', { count: imported.report.unknownRules }))
     const block = { ...imported.block, name: a.name || imported.block.name }

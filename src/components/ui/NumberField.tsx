@@ -1,8 +1,11 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
 import type { ValidationIssue } from '@/domain/validation'
+import { toAppLocale } from '@/i18n/locales'
+import { formatInputNumber } from '@/lib/format'
 import { DecimalInput } from './DecimalInput'
+import { FieldHints } from './FieldHints'
 
 /**
  * Zahleneingabe für Messwerte.
@@ -37,9 +40,13 @@ export function NumberField({
   className?: string
 }) {
   const id = useId()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  // Unlesbares («100kg», «1'5») gilt nach aussen als leer und muss deshalb hier sichtbar gemeldet werden.
+  const [unreadable, setUnreadable] = useState(false)
+  const unclear = unreadable && value == null
   const errorId = `${id}-error`
   const errors = issues.filter((issue) => issue.severity === 'error')
+  const hints = issues.filter((issue) => issue.severity === 'warning')
 
   return (
     <div className={className}>
@@ -50,7 +57,7 @@ export function NumberField({
       <div
         className={cn(
           'mt-1.5 flex items-center border bg-surface-sunken focus-within:border-accent',
-          errors.length > 0 ? 'border-critical' : 'border-line',
+          errors.length > 0 || unclear ? 'border-critical' : 'border-line',
         )}
       >
         <DecimalInput
@@ -60,9 +67,12 @@ export function NumberField({
           max={max}
           step={step}
           required={required}
-          aria-invalid={errors.length > 0 || undefined}
-          aria-describedby={errors.length > 0 ? errorId : undefined}
-          onValue={onChange}
+          aria-invalid={errors.length > 0 || unclear || undefined}
+          aria-describedby={[(errors.length > 0 || unclear) && errorId, hints.length > 0 && `${id}-hint`].filter(Boolean).join(' ') || undefined}
+          onValue={(v, invalid) => {
+            setUnreadable(invalid === true)
+            onChange(v)
+          }}
           className={cn(
             'readout h-11 w-full bg-transparent px-3 text-[16px] outline-none',
             // 16 px verhindert den Auto-Zoom von iOS Safari beim Fokus.
@@ -70,11 +80,13 @@ export function NumberField({
         />
         {unit && <span className="px-3 text-[12px] text-ink-muted">{unit}</span>}
       </div>
-      {errors.length > 0 ? (
+      {errors.length > 0 || unclear ? (
         // role="alert" statt stiller roter Rahmen: Farbe allein erreicht
         // niemanden, der die Seite vorgelesen bekommt.
         <p id={errorId} role="alert" className="mt-1 text-[11px] text-critical">
-          {errors.map((issue) => t(issue.messageKey, issue.values)).join(' · ')}
+          {unclear
+            ? t('validation.notANumber', { example: formatInputNumber(7.5, toAppLocale(i18n.resolvedLanguage)) })
+            : errors.map((issue) => t(issue.messageKey, issue.values)).join(' · ')}
         </p>
       ) : (
         (min != null || max != null) && (
@@ -83,6 +95,7 @@ export function NumberField({
           </p>
         )
       )}
+      <FieldHints id={`${id}-hint`} hints={hints} />
     </div>
   )
 }

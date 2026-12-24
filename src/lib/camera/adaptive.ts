@@ -4,14 +4,19 @@ import type { Spread } from '@/lib/camera/telemetry'
  * Adaptive Leistung der Kameraerkennung (R12.5). Rein, ohne Kamera prüfbar.
  *
  * 1. **Takt (`createRateGate`)**: entscheidet je Kamerabild, ob erkannt wird.
- *    - Höchstens `maxFps` Erkennungen je Sekunde: Eine 60-Bilder-Kamera wird
- *      wie eine 30er behandelt. Der Zähler ist auf etwa 30 Bilder/s ausgelegt
+ *    - Im Mittel höchstens `maxFps` Erkennungen je Sekunde: Eine 60-Bilder-Kamera
+ *      wird wie eine 30er behandelt, bei 40 Bildern/s fällt jedes vierte weg. Der Zähler ist auf etwa 30 Bilder/s ausgelegt
  *      und geprüft; doppelt so viele Erkennungen kosten Akku und Wärme, ohne
  *      dass die zeitbasierte Glättung mehr daraus macht.
  *    - Frisst die Erkennung den Hauptfaden (gleitendes Mittel der Rechenzeit
  *      über `maxLoad` × Bildabstand), wird jedes zweite (dritte …) Bild
- *      ausgelassen — aber nie unter `minFps`. 15 Bilder/s lassen Lücken von
+ *      ausgelassen — aber nie unter `minFps`, sofern die Kamera so viele liefert
+ *      (auf ein Zehntel Bildabstand genau). 24 Bilder/s ergäben halbiert nur
+ *      12, dort wird deshalb nichts ausgelassen. 15 Bilder/s lassen Lücken von
  *      67 ms, weit unter dem, was der Zähler überbrückt (`MAX_TIMED_GAP_S`).
+ *      Das gilt nur für den Takt: Blockiert die Erkennung den Hauptfaden länger
+ *      als einen Bildabstand, fallen Bilder schon vorher weg, und es werden auf
+ *      langsamen Geräten auch weniger als `minFps` (bei 80 ms etwa 12).
  *    Auf schnellen Geräten greift nur die Obergrenze; Erkennung je Kamerabild
  *    wie bisher.
  * 2. **Konfiguration (`chooseConfig`)**: aus einem kurzen Leistungstest auf
@@ -55,6 +60,8 @@ export function createRateGate(opts: Partial<typeof RATE_DEFAULTS> = {}): RateGa
   let interval: number | null = null
   let lastT: number | null = null
   let lastProcessed: number | null = null
+  /** Ab hier erlaubt die Obergrenze die nächste Erkennung; läuft mit, damit das Mittel stimmt. */
+  let capDue = 0
   let loadSkips = 0
   let capSkips = 0
   const target = () => {
@@ -70,15 +77,22 @@ export function createRateGate(opts: Partial<typeof RATE_DEFAULTS> = {}): RateGa
         if (d > 0 && d < 500) interval = interval == null ? d : interval * 0.9 + d * 0.1
       }
       lastT = t
+      const cap = 1000 / maxFps
       if (lastProcessed == null || interval == null || t < lastProcessed) {
         lastProcessed = t
+        capDue = t + cap
         return true
       }
       const want = target()
       // Auf Kamerabilder gerastert: ein halbes Bild Spielraum, sonst fiele bei
       // 30 Bildern/s und Obergrenze 30 jedes zweite Bild durch Messrauschen.
-      if (t - lastProcessed + interval / 2 >= want) {
+      const slack = interval / 2
+      const since = t - lastProcessed
+      // Das nächste Bild käme für die Untergrenze zu spät.
+      const lastCall = since + interval > 1000 / minFps + interval / 10
+      if (t + slack >= capDue && (since + slack >= want || lastCall)) {
         lastProcessed = t
+        capDue = Math.max(capDue, t - cap) + cap
         return true
       }
       if (ema != null && ema / maxLoad > 1000 / maxFps && ema / maxLoad > interval) loadSkips++
@@ -171,6 +185,9 @@ export interface ConfigChoice {
   reasons: ChoiceReason[]
 }
 
+/** Hat die Kamera wirklich mehr Bildpunkte geliefert? Kann sie 720 nicht, misst der Durchgang noch einmal dasselbe Bild. */
+const sharper = (a: BenchResult, b: BenchResult) => (a.width ?? 0) * (a.height ?? 0) > (b.width ?? 0) * (b.height ?? 0)
+
 /** Wählt aus den Messungen. Ohne brauchbare Messung: Standard (lite, GPU, 480). */
 export function chooseConfig(results: readonly BenchResult[]): ConfigChoice {
   const reasons: ChoiceReason[] = []
@@ -195,7 +212,7 @@ export function chooseConfig(results: readonly BenchResult[]): ConfigChoice {
   }
   let resolution: BenchResolution = 480
   const hd = results.find((r) => r.resolution === 720 && r.model === best.model && r.delegate === best.delegate && !r.error)
-  if (hd && isRealtime(hd) && clearlyBetter(hd, best)) {
+  if (hd && isRealtime(hd) && sharper(hd, best) && clearlyBetter(hd, best)) {
     resolution = 720
     reasons.push('hdBetter')
   }
@@ -223,5 +240,6 @@ export function torsoJitter(frames: readonly ({ x: number; y: number; visibility
   }
   if (steps.length < 5) return null
   steps.sort((x, y) => x - y)
-  return steps[Math.floor(steps.length / 2)]
+  const m = steps.length >> 1
+  return steps.length % 2 ? steps[m] : (steps[m - 1] + steps[m]) / 2
 }

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { pauseWorkout, resumeWorkout, startWorkout, touchWorkout, validPlannedMin, workoutElapsedS, type ActiveWorkout, type WorkoutKind } from '@/domain/activeWorkout'
+import { continuedBy, pauseWorkout, resumeWorkout, startWorkout, touchWorkout, validPlannedMin, workoutElapsedS, type ActiveWorkout, type WorkoutKind } from '@/domain/activeWorkout'
+import { keepDraftTicks } from '@/features/plan/painTick'
 import { readActiveWorkout, useActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
 import { useWakeLock } from '@/lib/useWakeLock'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -27,9 +28,9 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
   const { path, unit, parentPath } = input
   // Trainer: derselbe Plan bei zwei Athleten hat dieselbe Adresse — die Einheit gehört nur einem.
   // Gibt es die Person nicht mehr, führt sie niemand anderes weiter: sie wird gesichert (`useForgottenWorkout`).
-  // Auf einem frischen Gerät begonnen, und dann kamen mehrere Personen an: sie läuft weiter, auch wenn noch offen ist, für wen.
-  const { activeAthleteId: athleteId } = useAppData()
-  const sameAthlete = useCallback((w: ActiveWorkout) => w.athleteId == null || w.athleteId === athleteId || w.undecided === true, [athleteId])
+  const { activeAthleteId: athleteId, athletes } = useAppData()
+  const sameAthlete = useCallback((w: ActiveWorkout) => continuedBy(w, athleteId, athletes), [athleteId, athletes])
+  const athleteCreatedAt = athletes.find((a) => a.id === athleteId)?.createdAt
   const owns = useCallback((w: ActiveWorkout) => {
     if (path == null || w.path !== path || !sameAthlete(w)) return false
     const other = (w.data as { session?: { id?: unknown } } | null)?.session?.id
@@ -43,11 +44,16 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
   const parked = mine == null && active?.parent && owns(active.parent) ? active.parent : null
   const begin = (data: unknown): ActiveWorkout | null => {
     if (input.path == null) return null
-    const fresh = startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data, plannedMin: input.plannedMin, athleteId })
+    const fresh = startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data, plannedMin: input.plannedMin, athleteId, athleteCreatedAt })
     const cur = readActiveWorkout()
     // Eine schon ruhende Einheit bleibt ruhen, auch wenn die darüber ersetzt wird: sonst gingen ihre Sätze verloren.
     const parent = cur && (isParent(cur) ? cur : (cur.parent ?? null))
     return parent ? { ...fresh, parent: { ...parent, parent: undefined } } : fresh
+  }
+  /** Den Zwischenstand ersetzen; angekreuzte Beschwerden gehen dabei nicht mit. */
+  const put = (next: ActiveWorkout) => {
+    keepDraftTicks(readActiveWorkout(), next, athletes, athleteId)
+    writeActiveWorkout(next)
   }
   const started = useRef(false)
 
@@ -58,8 +64,8 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
     if (started.current || input.path == null || input.autoStart === false) return
     started.current = true
     if (readActiveWorkout()) return
-    writeActiveWorkout(startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data: input.data, plannedMin: input.plannedMin, athleteId }))
-  }, [input.kind, input.title, input.path, input.data, input.autoStart, input.plannedMin, athleteId])
+    writeActiveWorkout(startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data: input.data, plannedMin: input.plannedMin, athleteId, athleteCreatedAt }))
+  }, [input.kind, input.title, input.path, input.data, input.autoStart, input.plannedMin, athleteId, athleteCreatedAt])
 
   // Geplante Dauer nachtragen (Zwischenstand von vorher oder Plan erst später geladen) — keine Aktivität.
   const plannedMin = validPlannedMin(input.plannedMin) ? input.plannedMin : undefined
@@ -116,7 +122,7 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
     now,
     start: (data?: unknown) => {
       const next = begin(data ?? undefined)
-      if (next) writeActiveWorkout(next)
+      if (next) put(next)
     },
     /**
      * Die eigene laufende Einheit auf eine andere umhängen (Wechsel im Player,
@@ -147,7 +153,7 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
     replace: (data?: unknown) => {
       // Ruht die eigene Einheit unter Lauf oder Uhr, kommt sie mit ihrem Stand zurück statt leer neu.
       const next = parked ? touchWorkout(parked, Date.now()) : begin(data)
-      if (next) writeActiveWorkout(next)
+      if (next) put(next)
     },
   }
 }
