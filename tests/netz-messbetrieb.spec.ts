@@ -58,7 +58,10 @@ test.describe('Lokaler Messbetrieb: keine Anfragen nach außen auf der Prüfseit
       const anfragen = fremdeAnfragen(page)
       if (f.o.konto) {
         await page.goto('/', { waitUntil: 'domcontentloaded' })
-        await page.getByRole('button', { name: /Demo ansehen/ }).click({ timeout: 30_000 })
+        const demo = page.getByRole('button', { name: /Demo ansehen/ })
+        await demo.click({ timeout: 30_000 })
+        // Der Demo-Modus gilt erst, wenn der Beispielsatz nachgeladen ist: erst dann weiterspringen.
+        await demo.waitFor({ state: 'detached' })
         await page.goto('/profil', { waitUntil: 'domcontentloaded' })
         await page.getByTestId('profile-devicecheck').waitFor({ timeout: 30_000 })
         // Das Profil lädt noch seine eigenen Anfragen; die fallen nicht in die Messung.
