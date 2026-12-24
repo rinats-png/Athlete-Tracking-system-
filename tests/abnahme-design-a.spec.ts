@@ -132,11 +132,10 @@ test('Unbekannte Kennungen: Seite statt Absturz', async ({ page }) => {
 })
 
 /*
- * Befunde dieser Prüfung. `test.fail`: der Fall beschreibt das Soll und ist heute rot;
- * wird der Befund behoben, meldet Playwright das, und die Zeile `test.fail` entfällt.
+ * Befunde dieser Prüfung. Jeder Fall beschreibt das Soll;
+ * die vier Befunde sind behoben, die Fälle laufen als gewöhnliche Prüfungen.
  */
 test('Befund: Peak Week lädt bei gesperrtem Bereich nicht zum Terminfestlegen ein', async ({ page }) => {
-  test.fail()
   await openGuest(page)
   await oeffne(page, '/peakweek')
   await expect(page.locator('main')).toContainText('bleibt der Bereich zu')
@@ -144,14 +143,12 @@ test('Befund: Peak Week lädt bei gesperrtem Bereich nicht zum Terminfestlegen e
 })
 
 test('Befund: Sportanalyse schickt eine Judoperson nicht zur HYROX-Simulation', async ({ page }) => {
-  test.fail()
   await openDemo(page)
   await oeffne(page, '/sportanalyse')
   await expect(page.getByTestId('analysis-hero').getByRole('link')).not.toHaveAttribute('href', '/tests/hyrox_simulation')
 })
 
 test('Befund: «Eintrag hinzufügen» im Kalender öffnet den gewählten Tag', async ({ page }) => {
-  test.fail()
   await openDemo(page)
   await page.clock.setFixedTime(new Date('2026-12-23T09:30:00+01:00'))
   await oeffne(page, '/verlauf/kalender')
@@ -162,7 +159,6 @@ test('Befund: «Eintrag hinzufügen» im Kalender öffnet den gewählten Tag', a
 })
 
 test('Befund: ohne jeden Eintrag keine grosse Last «0 AU» als Messwert', async ({ page }) => {
-  test.fail()
   await openGuest(page)
   for (const [pfad, id] of [['/cockpit', 'cockpit-load'], ['/brief', 'brief-load']] as const) {
     await oeffne(page, pfad)
