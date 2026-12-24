@@ -325,7 +325,13 @@
     "valueExists": "A value now exists: {{value}}",
     "saveAgain": "Save as an additional value",
     "deleteConfirm": "Delete this test day? The measurements stay with the athletes.",
-    "deleteLoses": "Unsaved entries will be lost: {{values}}"
+    "deleteLoses": "Unsaved entries will be lost: {{values}}",
+    "steps": {
+      "title": "How it works",
+      "day": "Set the day",
+      "people": "Choose athletes",
+      "stations": "Set up stations"
+    }
   },
   "consent": {
     "title": "Consent",
@@ -4789,7 +4795,8 @@
     "build": "Build your own",
     "buildSub": "Pick exercises, set the sets, go",
     "countsFor": "Planned for {{date}} – counts for that date.",
-    "doNow": "Do it now"
+    "doNow": "Do it now",
+    "quick": "Quick start"
   },
   "free": {
     "eyebrow": "Free training",

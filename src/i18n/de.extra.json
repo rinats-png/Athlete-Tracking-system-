@@ -325,7 +325,13 @@
     "valueExists": "Inzwischen liegt ein Wert vor: {{value}}",
     "saveAgain": "Als weiteren Wert speichern",
     "deleteConfirm": "Testtag löschen? Die Messwerte bleiben bei den Athleten.",
-    "deleteLoses": "Nicht gespeicherte Eingaben gehen verloren: {{values}}"
+    "deleteLoses": "Nicht gespeicherte Eingaben gehen verloren: {{values}}",
+    "steps": {
+      "title": "So geht’s",
+      "day": "Tag festlegen",
+      "people": "Athleten auswählen",
+      "stations": "Stationen einrichten"
+    }
   },
   "consent": {
     "title": "Einwilligung",
@@ -4789,7 +4795,8 @@
     "build": "Selbst zusammenstellen",
     "buildSub": "Übungen wählen, Sätze festlegen, loslegen",
     "countsFor": "Geplant für {{date}} – zählt für diesen Termin.",
-    "doNow": "Jetzt durchführen"
+    "doNow": "Jetzt durchführen",
+    "quick": "Schnell starten"
   },
   "free": {
     "eyebrow": "Freies Training",

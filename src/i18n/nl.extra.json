@@ -325,7 +325,13 @@
     "valueExists": "Er is intussen al een waarde: {{value}}",
     "saveAgain": "Als extra waarde opslaan",
     "deleteConfirm": "Deze testdag verwijderen? De metingen blijven bij de atleten.",
-    "deleteLoses": "Niet opgeslagen invoer gaat verloren: {{values}}"
+    "deleteLoses": "Niet opgeslagen invoer gaat verloren: {{values}}",
+    "steps": {
+      "title": "Zo werkt het",
+      "day": "Dag vastleggen",
+      "people": "Atleten kiezen",
+      "stations": "Stations inrichten"
+    }
   },
   "consent": {
     "title": "Toestemming",
@@ -4789,7 +4795,8 @@
     "build": "Zelf samenstellen",
     "buildSub": "Oefeningen kiezen, sets vastleggen, beginnen",
     "countsFor": "Gepland voor {{date}} – telt voor die datum.",
-    "doNow": "Nu doen"
+    "doNow": "Nu doen",
+    "quick": "Snel starten"
   },
   "free": {
     "eyebrow": "Vrije training",

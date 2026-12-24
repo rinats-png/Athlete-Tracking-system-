@@ -10,6 +10,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { RowThumb } from '@/components/ui/Row'
+import { PhotoCard } from '@/components/ui/PhotoCard'
 import { testThumbImage } from '@/data/testImages'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
@@ -284,17 +285,25 @@ export function TestDayScreen() {
 
       {testDays.length === 0 ? (
         !open && (
-          <EmptyState
-            heading="h2"
-            title={t('testDay.emptyTitle')}
-            body={`${t('testDay.none')} ${t('testDay.intro')}`}
-            action={
-              <Button variant="primary" size="lg" onClick={() => setOpen(true)}>
+          <div className="mx-auto w-full max-w-[720px]">
+            <PhotoCard image={testThumbImage('repeated_sprint_bike')} className="min-h-[200px] justify-end gap-1 p-5">
+              <h2 className="text-[26px] leading-tight font-bold tracking-[-0.03em] hyphens-auto [overflow-wrap:anywhere]">{t('testDay.emptyTitle')}</h2>
+              <p className="text-[14px] leading-snug opacity-85">{t('testDay.none')}</p>
+              <button type="button" onClick={() => setOpen(true)} className="k-action mt-2 inline-flex min-h-12 w-fit items-center gap-2 rounded-pill px-6 text-[15px] font-bold">
                 <Plus size={16} aria-hidden />
                 {t('testDay.new')}
-              </Button>
-            }
-          />
+              </button>
+            </PhotoCard>
+            <h2 className="section-title mt-4 mb-2">{t('testDay.steps.title')}</h2>
+            <ol className="panel divide-y divide-line px-4">
+              {(['day', 'people', 'stations'] as const).map((step, n) => (
+                <li key={step} className="flex min-h-14 items-center gap-3 py-3">
+                  <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-accent-quiet text-[15px] font-bold text-accent-text tabular-nums">{n + 1}</span>
+                  <span className="min-w-0 text-[16px] font-semibold hyphens-auto [overflow-wrap:anywhere]">{t(`testDay.steps.${step}`)}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
         )
       ) : (
           <ul className="divide-y divide-line border-b border-line">

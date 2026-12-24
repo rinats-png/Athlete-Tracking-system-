@@ -325,7 +325,13 @@
     "valueExists": "Une valeur existe désormais : {{value}}",
     "saveAgain": "Enregistrer comme valeur supplémentaire",
     "deleteConfirm": "Supprimer cette journée de test ? Les mesures restent chez les athlètes.",
-    "deleteLoses": "Les saisies non enregistrées seront perdues : {{values}}"
+    "deleteLoses": "Les saisies non enregistrées seront perdues : {{values}}",
+    "steps": {
+      "title": "Comment ça marche",
+      "day": "Fixer la date",
+      "people": "Choisir les athlètes",
+      "stations": "Préparer les ateliers"
+    }
   },
   "consent": {
     "title": "Consentement",
@@ -4789,7 +4795,8 @@
     "build": "Composer soi-même",
     "buildSub": "Choisir des exercices, fixer les séries, c’est parti",
     "countsFor": "Prévue le {{date}} – compte pour cette date.",
-    "doNow": "Faire maintenant"
+    "doNow": "Faire maintenant",
+    "quick": "Démarrage rapide"
   },
   "free": {
     "eyebrow": "Entraînement libre",

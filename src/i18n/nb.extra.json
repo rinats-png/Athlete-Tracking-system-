@@ -325,7 +325,13 @@
     "valueExists": "Det finnes nå en verdi: {{value}}",
     "saveAgain": "Lagre som en ekstra verdi",
     "deleteConfirm": "Slette testdagen? Målingene blir hos utøverne.",
-    "deleteLoses": "Inntastinger som ikke er lagret, går tapt: {{values}}"
+    "deleteLoses": "Inntastinger som ikke er lagret, går tapt: {{values}}",
+    "steps": {
+      "title": "Slik gjør du",
+      "day": "Velg dagen",
+      "people": "Velg utøvere",
+      "stations": "Sett opp stasjoner"
+    }
   },
   "consent": {
     "title": "Samtykke",
@@ -4789,7 +4795,8 @@
     "build": "Sett sammen selv",
     "buildSub": "Velg øvelser, bestem sett, sett i gang",
     "countsFor": "Planlagt til {{date}} – teller for den datoen.",
-    "doNow": "Gjør nå"
+    "doNow": "Gjør nå",
+    "quick": "Hurtigstart"
   },
   "free": {
     "eyebrow": "Fri trening",

@@ -325,7 +325,13 @@
     "valueExists": "Det finns nu ett värde: {{value}}",
     "saveAgain": "Spara som ett extra värde",
     "deleteConfirm": "Ta bort testdagen? Mätvärdena finns kvar hos idrottarna.",
-    "deleteLoses": "Inmatningar som inte har sparats går förlorade: {{values}}"
+    "deleteLoses": "Inmatningar som inte har sparats går förlorade: {{values}}",
+    "steps": {
+      "title": "Så här gör du",
+      "day": "Välj dag",
+      "people": "Välj atleter",
+      "stations": "Ställ in stationer"
+    }
   },
   "consent": {
     "title": "Samtycke",
@@ -4789,7 +4795,8 @@
     "build": "Sätt ihop själv",
     "buildSub": "Välj övningar, bestäm set, kör",
     "countsFor": "Planerat till {{date}} – räknas för det datumet.",
-    "doNow": "Gör nu"
+    "doNow": "Gör nu",
+    "quick": "Snabbstart"
   },
   "free": {
     "eyebrow": "Fri träning",

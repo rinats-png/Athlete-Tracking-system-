@@ -325,7 +325,13 @@
     "valueExists": "Entretanto ya hay un valor: {{value}}",
     "saveAgain": "Guardar como valor adicional",
     "deleteConfirm": "¿Eliminar este día de test? Las mediciones se quedan con los atletas.",
-    "deleteLoses": "Se perderán las entradas sin guardar: {{values}}"
+    "deleteLoses": "Se perderán las entradas sin guardar: {{values}}",
+    "steps": {
+      "title": "Cómo funciona",
+      "day": "Fijar el día",
+      "people": "Elegir atletas",
+      "stations": "Preparar estaciones"
+    }
   },
   "consent": {
     "title": "Consentimiento",
@@ -4789,7 +4795,8 @@
     "build": "Crear la tuya",
     "buildSub": "Elige ejercicios, fija las series y empieza",
     "countsFor": "Prevista para el {{date}}: cuenta para esa fecha.",
-    "doNow": "Hacer ahora"
+    "doNow": "Hacer ahora",
+    "quick": "Inicio rápido"
   },
   "free": {
     "eyebrow": "Entrenamiento libre",
