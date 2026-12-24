@@ -1,0 +1,25 @@
+# Fachänderungen im Designzweig
+
+Stand 24.12.2026. `cloud/design-stand` enthält neben der Gestaltung Änderungen
+an der Fachlogik, die `cloud/integration` (`b0883ca1`) noch nicht hat. Sie
+brauchen vor der Übernahme eine **eigene fachliche Gegenprüfung** durch jemand
+anderen als den Erbauer. Bis dahin gilt der Designzweig nicht als reine
+Gestaltung.
+
+Ein nachträgliches Abtrennen ist nicht sinnvoll: das neue Leistungsprofil, die
+Übersicht, der Bericht und der Planvorschlag bauen auf diesen Regeln auf. Darum
+sind sie hier gekennzeichnet statt in einen eigenen Zweig verschoben.
+
+| Änderung | Dateien in `src/domain` | Herkunft | Prüfen |
+|---|---|---|---|
+| P9: keine Rangziffer, keine verrechnete «Hebel»-Zahl, feste Reihenfolge des Profils | `requirementGap.ts`, `performanceView.ts`, `insights.ts`, `availability.ts` | `472a04c5`, `4f2ab5d2`, `3d4ac1e6` | Reihenfolge überall gleich; kein Text verspricht weiter eine Rangfolge |
+| P9: bei mehreren offenen Bereichen wählt die Person selbst (`FocusChips.tsx`) | `coachRecommend.ts`, `trainingPlan.ts` | `4f2ab5d2` | Ohne Wahl entsteht keine Einheit; Sperren und Vorschauschalter gelten weiter |
+| Leistungsprofil ohne Fremdvergleich: Entwicklung, Ziele, Vergleich je mit einer Bezugsgrösse | `profilBezug.ts` | `0fc77589`, `fc2cf5a5`, `03196645`, `8242d8e8` | «besser/schlechter» nur gegen die Messschwankung; Richtung einer Achse nur, wenn alle ihre Tests dieselbe haben |
+| Literaturwert nur am einzelnen Ergebnis | `scatter.ts`, `meaning.ts` | `f9c0325c` | Vorbehalt steht überall, wo der Wert erscheint |
+| Punktwert und Ausgewogenheit entfernt | `performanceScore.ts`, `analytics.ts`, `analyticsCompare.ts`, `coach.ts` | `72074344` | Nirgends ein Gesamtwert 0–100 |
+
+`cloud/b-staerken` ändert ebenfalls `requirementGap.ts`, `insights.ts`,
+`meaning.ts` und `availability.ts`. Beide Fassungen müssen vor der Übernahme
+zusammen geprüft werden.
+
+Umfang ermitteln: `git diff origin/cloud/integration...cloud/design-stand -- src/domain`
