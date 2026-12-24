@@ -692,7 +692,10 @@
     "guide": "Consignes",
     "guideOpen": "Ouvrir",
     "guideHint": "Consignes, comparaison et déroulement.",
-    "prepareStart": "Préparer le départ"
+    "prepareStart": "Préparer le départ",
+    "needHead": "Ce qu’il te faut",
+    "lastHead": "Ta dernière valeur",
+    "historyFold": "Évolution et analyse"
   },
   "emphasis": {
     "title": "Priorité",

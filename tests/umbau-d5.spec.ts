@@ -184,6 +184,8 @@ test.describe('Persönlicher Vergleich ohne Norm', () => {
     await expect(page.getByTestId('development-baseline')).toBeVisible()
 
     await page.goto('/tests/plank_hold/details', { waitUntil: 'domcontentloaded' })
+    // Die lange Auswertung liegt auf der Vorbereitungsseite einen Tipp weit weg.
+    await page.getByTestId('test-development').locator('> summary').click()
     await expect(page.getByTestId('development')).toBeVisible()
     await expect(page.getByTestId('history-protocol')).toContainText('1')
     await fits()
