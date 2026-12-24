@@ -19,6 +19,7 @@ import { stationState, testDayFor, testDaysFor, withSkipped } from '@/domain/tes
 import { TestDaySelect } from './TestDaySelect'
 import { RosterFilter } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
+import { hasUnsaved, savedOnly } from './savedOnly'
 import { matchesRoster } from '@/domain/rosterFilter'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
@@ -51,7 +52,7 @@ export function KioskScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { role, athletes, testDays, recordKioskResult, saveTestDay } = useAppData()
+  const { role, athletes, testDays, recordKioskResult, saveTestDay, unsavedResults } = useAppData()
   const billing = useBilling()
   const [params] = useSearchParams()
   const [slug, setSlug] = useState(() => {
@@ -79,7 +80,7 @@ export function KioskScreen() {
     return dayPlan ? athletes.filter((a) => !a.archived && dayPlan.athleteIds.includes(a.id)) : teamRoster(athletes)
   }, [athletes, dayPlan])
   const filter = useRosterFilter(roster, nameOf)
-  const done = useMemo(() => doneOnDay(roster, slug, day), [roster, slug, day])
+  const done = useMemo(() => doneOnDay(savedOnly(roster, unsavedResults), slug, day), [roster, slug, day, unsavedResults])
   const order = useMemo(() => roster.map((a) => a.id), [roster])
   const selectedAthlete = roster.find((a) => a.id === selected) ?? null
   // Ausgelassene zählen nicht zum Nenner und werden nicht als nächste aufgerufen.
@@ -248,6 +249,7 @@ export function KioskScreen() {
                       >
                         <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{nameOf(a.id)}</span>
                         {isDone && <Check size={20} aria-hidden className="text-accent-text" />}
+                        {hasUnsaved(a, slug, day, unsavedResults) && <span className="text-[13px] text-critical">{t('testDay.unsavedState')}</span>}
                         {isBlocked && <span className="text-[11px] text-ink-muted">{t('kiosk.blocked')}</span>}
                         {skipped.has(a.id) && <span className="text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
                       </button>
@@ -314,6 +316,9 @@ export function KioskScreen() {
                   )
                 })}
               </ul>
+              {hasUnsaved(selectedAthlete, slug, day, unsavedResults) && (
+                <p role="alert" className="mt-3 text-[15px] font-semibold text-critical" data-testid="kiosk-save-failed">{t('testDay.notSaved')}</p>
+              )}
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
                 <Button variant="primary" size="lg" className="min-h-16 text-[18px]" disabled={!preview} onClick={save} data-testid="kiosk-save">
                   {t('kiosk.saveNext')}

@@ -291,7 +291,9 @@
     "skippedCount": "Hoppet over: {{count}}",
     "report": "Rapport for testdagen",
     "reportIntro": "Deltakelse og resultater per stasjon.",
-    "reportHint": "Registrert telles mot de oppmøtte uten dem som hoppet over. Median, beste og svakeste verdi gjelder bare de målte."
+    "reportHint": "Registrert telles mot de oppmøtte uten dem som hoppet over. Median, beste og svakeste verdi gjelder bare de målte.",
+    "unsavedState": "Ikke lagret",
+    "notSaved": "Ikke lagret: enhetens lagring er full eller utilgjengelig. Inntastingen blir stående, lagre på nytt."
   },
   "consent": {
     "title": "Samtykke",

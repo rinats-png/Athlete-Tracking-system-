@@ -12,6 +12,13 @@ Stand: 23. Dezember 2026
 | Offen | Wer |
 |---|---|
 | Nicht übernommen: späterer neuer Versuch für Wörterbücher und übriges `nachladen()`, Ablösung alter Service Worker (`sw-uebernahme.js`), 404 statt Startseite unter `/assets/` (`_redirects`, `netlify.toml`) | bei der Zusammenführung mit `cloud/b-nachladen-v9` |
+## Stand 24.12. — Voller Speicher bei der Trainer-Erfassung (`cloud/b-speichervoll`)
+
+| Offen | Wer |
+|---|---|
+| Gruppentest und Kiosk melden erst «gespeichert», wenn der Wert auf dem Gerät liegt; sonst bleibt die Eingabe mit «Nicht gesichert» stehen, ein erneutes Speichern ersetzt den ungesicherten Wert. Gehört zusammen mit `cloud/umbau-speicherrand` (Neustart bei randvollem Speicher, zwei Fenster): einzeln deckt keiner der beiden Zweige alles ab | unabhängige Prüfung |
+| Einzeltest, Tagebuch und Importe zeigen bei vollem Speicher weiterhin nur den allgemeinen Hinweis oben | später |
+
 ## Stand 23.12. — Ziel auf der Testseite (`cloud/b-ziel-testseite`)
 
 Die Testseite zeigt neben der Entwicklung nun auch das eigene Ziel (wie am Ergebnis). Offen: unabhängige Prüfung; Sprungprofil bleibt ohne Ziel (Betreiberentscheidung 28).

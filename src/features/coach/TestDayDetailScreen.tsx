@@ -17,6 +17,7 @@ import { ScrollRegion } from '@/components/ui/ScrollRegion'
 import { RosterFilter, ShowMore } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
 import { StationResults } from './StationResults'
+import { savedOnly } from './savedOnly'
 import { kioskSupported, doneOnDay } from '@/domain/kiosk'
 import { heatSensitive, needsEffortConfirmation } from '@/features/tests/preparation'
 import { procedureFor } from '@/data/testProcedure'
@@ -46,7 +47,7 @@ export function TestDayDetailScreen() {
   const { id = '' } = useParams()
   const { t } = useTranslation()
   const locale = useLocale()
-  const { role, athletes, testDays, saveTestDay, deleteTestDay } = useAppData()
+  const { role, athletes, testDays, saveTestDay, deleteTestDay, unsavedResults } = useAppData()
 
   const day = testDays.find((d) => d.id === id) ?? null
   // Wer inzwischen gelöscht wurde, steht sonst als «ohne Namen» im Laufplan.
@@ -55,7 +56,8 @@ export function TestDayDetailScreen() {
     const known = new Set(athletes.map((a) => a.id))
     return runPlan({ ...day, athleteIds: day.athleteIds.filter((id) => known.has(id)) })
   }, [day, athletes])
-  const progress = useMemo(() => (day ? progressOf(day, athletes) : []), [day, athletes])
+  const saved = useMemo(() => savedOnly(athletes, unsavedResults), [athletes, unsavedResults])
+  const progress = useMemo(() => (day ? progressOf(day, saved) : []), [day, saved])
 
   const nameOf = useAthleteNames()
   const [openStation, setOpenStation] = useState<string | null>(null)
@@ -315,7 +317,7 @@ export function TestDayDetailScreen() {
             </p>
           ) : (
             <>
-              {!isComplete(day, athletes) && <p className="text-[12px] text-ink-muted">{t('testDay.incomplete')}</p>}
+              {!isComplete(day, saved) && <p className="text-[12px] text-ink-muted">{t('testDay.incomplete')}</p>}
               <Button
                 variant="primary"
                 size="sm"

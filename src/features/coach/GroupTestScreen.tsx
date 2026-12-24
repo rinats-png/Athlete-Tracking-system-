@@ -34,6 +34,7 @@ import { localDay } from '@/domain/diary'
 import { stationState, testDayFor, testDaysFor } from '@/domain/testDay'
 import { TestDaySelect } from './TestDaySelect'
 import { StationResults } from './StationResults'
+import { hasUnsaved } from './savedOnly'
 import { VariantFields } from '@/features/shared/VariantFields'
 import { variantFieldsOf } from '@/domain/testVariants'
 import { variantValues } from '@/domain/testVariantEntry'
@@ -58,7 +59,7 @@ import type { TestDefinition } from '@/data/testCatalog'
 export function GroupTestScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { role, athletes, recordForGroup, testDays } = useAppData()
+  const { role, athletes, recordForGroup, testDays, unsavedResults } = useAppData()
   const billing = useBilling()
 
   // Aus dem Testtag heraus stehen Station und Termin schon fest. Wer an der
@@ -117,6 +118,7 @@ export function GroupTestScreen() {
   // Ausgelassene (ohne Wert) gehören nicht in den Nenner der Station.
   const skipped = new Set(dayPlan ? active.filter((a) => stationState(dayPlan, a, slug) === 'skipped').map((a) => a.id) : [])
   const stats = written != null && slug ? groupStats(active.filter((a) => !skipped.has(a.id)), slug, day) : null
+  const saveFailed = slug !== '' && active.some((a) => hasUnsaved(a, slug, day, unsavedResults))
   const recorded = slug && doneOnDay(active, slug, day).size > 0
 
   // Ohne Einwilligung oder über der Stufe wird nicht geschrieben. Dann darf es
@@ -181,7 +183,10 @@ export function GroupTestScreen() {
     // Die Bedingungen des Testtags gelten für jeden Wert dieses Tages. Ohne
     // sie stünde später an jedem Vergleich «Bedingungen unbekannt», obwohl
     // sie einmal erfasst wurden.
-    setWritten(recordForGroup(test.slug, performedAt, values, dayPlan?.conditions, method))
+    const count = recordForGroup(test.slug, performedAt, values, dayPlan?.conditions, method)
+    // Nichts auf dem Gerät: die Eingabe bleibt stehen, die Meldung kommt aus `unsavedResults`.
+    if (count === 0) return
+    setWritten(count)
     // Gespeichert ist gespeichert: die Felder leeren, damit «nächste Station»
     // oder ein zweites Tippen dieselben Werte nicht noch einmal anlegt.
     // Was nicht geschrieben wurde (anderer Testtag am selben Tag), bleibt stehen.
@@ -319,6 +324,9 @@ export function GroupTestScreen() {
               />
             ))}
           </ul>
+          {saveFailed && (
+            <p role="alert" className="border-t border-line px-4 pt-3 text-[14px] font-semibold text-critical" data-testid="group-save-failed">{t('testDay.notSaved')}</p>
+          )}
           <div className="flex flex-wrap items-center gap-3 border-t border-line px-4 py-3">
             <Button onClick={save} disabled={filled === 0 || implausible || !isDay(day)}>
               <Check size={15} aria-hidden />

@@ -291,7 +291,9 @@
     "skippedCount": "Omitidos: {{count}}",
     "report": "Informe de la jornada de test",
     "reportIntro": "Asistencia y resultados por estación.",
-    "reportHint": "Lo registrado se cuenta sobre los presentes sin los omitidos. La mediana, el mejor y el peor valor se refieren solo a las personas medidas."
+    "reportHint": "Lo registrado se cuenta sobre los presentes sin los omitidos. La mediana, el mejor y el peor valor se refieren solo a las personas medidas.",
+    "unsavedState": "Sin guardar",
+    "notSaved": "Sin guardar: el almacenamiento del dispositivo está lleno o no disponible. La entrada se mantiene; guarda de nuevo."
   },
   "consent": {
     "title": "Consentimiento",

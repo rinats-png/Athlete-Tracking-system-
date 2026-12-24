@@ -291,7 +291,9 @@
     "skippedCount": "Överhoppade: {{count}}",
     "report": "Rapport för testdagen",
     "reportIntro": "Deltagande och resultat per station.",
-    "reportHint": "Registrerat räknas mot de närvarande utom de överhoppade. Median, bästa och svagaste värde gäller bara de uppmätta."
+    "reportHint": "Registrerat räknas mot de närvarande utom de överhoppade. Median, bästa och svagaste värde gäller bara de uppmätta.",
+    "unsavedState": "Inte sparat",
+    "notSaved": "Inte sparat: enhetens lagring är full eller otillgänglig. Inmatningen står kvar, spara igen."
   },
   "consent": {
     "title": "Samtycke",

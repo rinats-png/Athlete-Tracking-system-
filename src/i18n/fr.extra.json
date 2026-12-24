@@ -291,7 +291,9 @@
     "skippedCount": "Passés : {{count}}",
     "report": "Rapport de la journée de tests",
     "reportIntro": "Participation et résultats par station.",
-    "reportHint": "Le nombre saisi est rapporté aux personnes présentes, hors stations passées. La médiane, la meilleure et la moins bonne valeur ne portent que sur les personnes mesurées."
+    "reportHint": "Le nombre saisi est rapporté aux personnes présentes, hors stations passées. La médiane, la meilleure et la moins bonne valeur ne portent que sur les personnes mesurées.",
+    "unsavedState": "Non enregistré",
+    "notSaved": "Non enregistré : le stockage de l'appareil est plein ou indisponible. La saisie reste en place, enregistre à nouveau."
   },
   "consent": {
     "title": "Consentement",

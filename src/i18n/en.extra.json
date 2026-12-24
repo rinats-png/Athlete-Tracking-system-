@@ -291,7 +291,9 @@
     "skippedCount": "Skipped: {{count}}",
     "report": "Test day report",
     "reportIntro": "Attendance and results per station.",
-    "reportHint": "Recorded is counted against those present minus those who skipped. Median, best and weakest value cover only the people measured."
+    "reportHint": "Recorded is counted against those present minus those who skipped. Median, best and weakest value cover only the people measured.",
+    "unsavedState": "Not saved",
+    "notSaved": "Not saved: device storage is full or unavailable. Your entry stays here, please save again."
   },
   "consent": {
     "title": "Consent",

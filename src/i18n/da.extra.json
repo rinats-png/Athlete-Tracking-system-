@@ -291,7 +291,9 @@
     "skippedCount": "Sprunget over: {{count}}",
     "report": "Rapport for testdagen",
     "reportIntro": "Deltagelse og resultater pr. station.",
-    "reportHint": "Registreret tælles i forhold til de fremmødte uden dem, der sprang over. Median, bedste og svageste værdi gælder kun de målte."
+    "reportHint": "Registreret tælles i forhold til de fremmødte uden dem, der sprang over. Median, bedste og svageste værdi gælder kun de målte.",
+    "unsavedState": "Ikke gemt",
+    "notSaved": "Ikke gemt: enhedens lager er fuldt eller utilgængeligt. Indtastningen bliver stående, gem igen."
   },
   "consent": {
     "title": "Samtykke",

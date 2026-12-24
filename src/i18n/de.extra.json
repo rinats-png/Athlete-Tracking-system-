@@ -291,7 +291,9 @@
     "skippedCount": "Ausgelassen: {{count}}",
     "report": "Bericht zum Testtag",
     "reportIntro": "Teilnahme und Ergebnisse je Station.",
-    "reportHint": "Erfasst zählt gegen die Anwesenden ohne die Ausgelassenen. Median, bester und schwächster Wert gelten nur für die Gemessenen."
+    "reportHint": "Erfasst zählt gegen die Anwesenden ohne die Ausgelassenen. Median, bester und schwächster Wert gelten nur für die Gemessenen.",
+    "unsavedState": "Nicht gesichert",
+    "notSaved": "Nicht gesichert: Der Gerätespeicher ist voll oder nicht verfügbar. Die Eingabe bleibt stehen, bitte erneut speichern."
   },
   "consent": {
     "title": "Einwilligung",

@@ -291,7 +291,9 @@
     "skippedCount": "Overgeslagen: {{count}}",
     "report": "Rapport van de testdag",
     "reportIntro": "Deelname en resultaten per station.",
-    "reportHint": "Vastgelegd wordt geteld tegen de aanwezigen zonder wie overslaat. Mediaan, beste en zwakste waarde gelden alleen voor wie gemeten is."
+    "reportHint": "Vastgelegd wordt geteld tegen de aanwezigen zonder wie overslaat. Mediaan, beste en zwakste waarde gelden alleen voor wie gemeten is.",
+    "unsavedState": "Niet opgeslagen",
+    "notSaved": "Niet opgeslagen: de apparaatopslag is vol of niet beschikbaar. De invoer blijft staan, sla opnieuw op."
   },
   "consent": {
     "title": "Toestemming",

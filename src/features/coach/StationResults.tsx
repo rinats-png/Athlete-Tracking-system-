@@ -12,6 +12,7 @@ import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { useAthleteNames } from './useAthleteNames'
 import { RosterFilter, ShowMore } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
+import { savedOnly } from './savedOnly'
 
 /**
  * Was an einer Station gemessen wurde, Person für Person — mit dem Weg zur
@@ -33,7 +34,7 @@ export function StationResults({
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { switchAthlete, saveTestDay } = useAppData()
+  const { switchAthlete, saveTestDay, unsavedResults } = useAppData()
   const nameOf = useAthleteNames()
   const id = useId()
   const filter = useRosterFilter(athletes, nameOf)
@@ -50,7 +51,8 @@ export function StationResults({
     <ul className="divide-y divide-line border-t border-line" data-testid={`station-results-${testSlug}`}>
       {filter.filtered.slice(0, limit).map((athlete) => {
         const results = athlete.results.filter((r) => r.testSlug === testSlug && resultDay(r.performedAt) === day)
-        const state = testDay ? stationState(testDay, athlete, testSlug) : results.length ? 'measured' : 'open'
+        const saved = results.filter((r) => !unsavedResults.has(r.id))
+        const state = testDay ? stationState(testDay, savedOnly([athlete], unsavedResults)[0], testSlug) : saved.length ? 'measured' : 'open'
         const nameId = `${id}-${athlete.id}`
         return (
           <li key={athlete.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
@@ -58,15 +60,16 @@ export function StationResults({
             {results.map((result) => (
               <span key={result.id} className="flex items-center gap-2">
                 <span className="readout text-[14px]">{formatResultValue(result, locale)}<OutdatedMark result={result} /></span>
+                {unsavedResults.has(result.id) && <span className="text-[13px] text-critical">{t('testDay.unsavedState')}</span>}
                 <Button variant="outline" size="sm" aria-describedby={nameId} onClick={() => open(athlete.id, result.id)}>
                   {t('testDay.correct')}
                 </Button>
               </span>
             ))}
-            {state !== 'measured' && (
+            {state !== 'measured' && results.length === 0 && (
               <span className="text-[13px] text-ink-muted">{t(state === 'skipped' ? 'testDay.skippedState' : 'testDay.openState')}</span>
             )}
-            {testDay && state !== 'measured' && (
+            {testDay && state !== 'measured' && results.length === 0 && (
               <Button variant="ghost" size="sm" aria-describedby={nameId} onClick={() => saveTestDay(withSkipped(testDay, athlete.id, testSlug, state !== 'skipped'))}>
                 {t(state === 'skipped' ? 'testDay.unskip' : 'testDay.skip')}
               </Button>
