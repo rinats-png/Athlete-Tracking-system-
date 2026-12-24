@@ -1,4 +1,10 @@
 import { readFileSync } from 'node:fs'
+import { openDemo } from './helpers'
+import { TRAINING_RULES } from '../src/data/trainingRules'
+import { planBlock, type PlanInput } from '../src/domain/trainingPlan'
+import { adoptBlock } from '../src/domain/trainingBlock'
+import { exportPlan, importPlan } from '../src/domain/planFile'
+import type { RequirementRow } from '../src/domain/requirementGap'
 import { expect, test } from '@playwright/test'
 import { REFERENCES } from '../src/data/references'
 import { kindOfEntry } from '../src/domain/evaluation'
@@ -118,4 +124,43 @@ test('Heatmap mit geprüfter Norm: Befund, keine Orientierung, «kein Muster» i
   expect(group.patterns[0]).toMatchObject({ axisId: 'endurance', openCount: 4, orientation: false })
   expect(group.cells.filter((c) => c.open).map((c) => c.orientation)).toEqual([false, false, false, false])
   expect(patternKnown(group)).toBe(true)
+})
+
+const orientierteZeile = { axisId: 'max_strength', dimension: 'max_strength', requirement: 0.9, score: 30, open: false, orientation: true, measurements: 3, measured: true, evidence: null } as unknown as RequirementRow
+const planEingabe = (mode: PlanInput['mode']): PlanInput => ({ family: 'combat_grappling', disciplineId: 'wrestling', phase: 'BUILD', trainingAgeYears: 4, ageYears: 25, availableDays: [1, 3, 5], fixedSessions: [], maxSessionMinutes: null, gaps: [orientierteZeile], hrMaxPlausible: true, mode })
+
+test('P1: ausserhalb der Vorschau entsteht auch mit geprüfter Regel nichts aus Orientierung', () => {
+  test.fail()
+  const vorher = TRAINING_RULES.map((r) => r.review)
+  TRAINING_RULES.forEach((r) => { r.review = { state: 'reviewed', reviewedBy: 'erfunden', reviewedAt: '2026-01-01' } as typeof r.review })
+  try {
+    expect(planBlock(planEingabe('live')).sessions).toEqual([])
+  } finally {
+    TRAINING_RULES.forEach((r, i) => { r.review = vorher[i] })
+  }
+})
+
+test('Orientierungsplan: Export und Import bringen keine Dosis zurück', () => {
+  const plan = planBlock(planEingabe('preview'))
+  const block = adoptBlock(plan, { id: 'b', family: 'combat_grappling', disciplineId: 'wrestling', phase: 'BUILD', startDay: '2026-06-01', now: asOf.toISOString() })
+  const ctx = { newId: (() => { let n = 0; return () => `n${n++}` })(), id: 'c', startDay: '2026-06-01', now: asOf.toISOString(), family: 'combat_grappling' as const, disciplineId: 'wrestling', mode: 'preview' as const, trainingAgeYears: 4, ageYears: 25 }
+  const back = importPlan(exportPlan(block), ctx)
+  expect(back.ok && back.block.sessions.length).toBe(plan.sessions.length)
+  expect(back.ok && back.block.sessions.flatMap((s) => s.blocks)).toEqual([])
+})
+
+test('P2: auch der übernommene Block nennt die Grundlage', async ({ page }) => {
+  test.skip(process.env.VITE_PLAN_ADVICE !== 'preview', 'braucht den Vorschaubau')
+  test.fail()
+  const block = adoptBlock(planBlock(planEingabe('preview')), { id: 'b', family: 'combat_grappling', disciplineId: 'wrestling', phase: 'BUILD', startDay: '2026-12-21', now: '2026-12-21T10:00:00.000Z', orientationNote: 'Grundlage: Gruppenvergleich (Orientierung).' })
+  await openDemo(page)
+  await page.evaluate((b) => {
+    const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+    data.athletes[0].profile.disciplineId = 'wrestling'
+    data.athletes[0].trainingBlocks = [b]
+    localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+  }, block)
+  await page.goto('/plan/block', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByRole('main')).toContainText('Maximalkraft')
+  await expect(page.getByRole('main')).toContainText('Gruppenvergleich', { timeout: 3000 })
 })

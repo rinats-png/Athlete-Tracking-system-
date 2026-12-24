@@ -72,3 +72,29 @@ Prüfbau `scripts/cloud/bau.sh` (Vorschau), `phone`, ein Arbeiter, 20 betroffene
 **Geänderte Erwartungen:** keine Abschwächung bei `requirementGap`, `mathematik-a`, `coachSignals`, `advantage` (nur fester Tag). `trainerGruppe` prüft die neuen Wortlaute und schliesst «offen» aus. Der Norm-Weg der Heatmap war danach ohne Fall; ergänzt.
 
 **Lauf:** 7 betroffene Dateien: 61 bestanden, 6 übersprungen; 2 rot: mein neuer Fall (Testdaten, korrigiert) und `advantage.spec.ts:180` (bei Wiederholung grün, wackelig). Danach `abnahme-diagnostik` und dieser Fall 19/19 grün. `checkLocale` und `tsc -b` ohne Befund. Die übrigen Dateien des ersten Laufs nicht erneut gelaufen.
+
+## Prüfung e5c833681 (Entscheidung 24.12., 19:00, Punkt 1)
+
+### Urteil: nicht bestanden
+
+**P2 — Übernommener Block (schwer, im Browser belegt).** `/plan/block` nennt keine Grundlage: die neue Notiz wird zwar gespeichert, aber dort nicht angezeigt. Stattdessen steht bei jeder Orientierungseinheit «Die Dosierung stammt aus der Regel „Maximalkraft ab 80 % 1RM“ … KYDON hat sie nicht verändert», obwohl keine Dosis vorgegeben ist.
+
+**P1 — Nicht nur hinter dem Vorschauschalter (mittel).** `planBlock`, `openDimensions`, `whyOrientation` und `gap_orientation` fragen den Modus nicht ab. Im Bau `VITE_TRAINING_PLAN=on` entstehen aus Orientierung Einheiten, sobald Regeln geprüft sind (Prüffall). Heute ohne Wirkung auf den berechneten Plan, weil keine Regel geprüft ist; geprüfte Bibliothekspläne würden schon empfohlen (nur gelesen).
+
+| Forderung | Befund |
+|---|---|
+| Keine Sätze, Last, Puls aus Orientierung | berechneter Plan erfüllt (auch nach Export/Import). Methodenname nennt «80 % 1RM», durch Hinweis erklärt, der im Block fehlt |
+| Keine Steigerung | keine Vorgabe, also nichts zu steigern; `adaptation` greift nur an Satz-, RPE- oder Daueranteilen (gelesen) |
+| Keine Defizitdiagnose | Planweg-Wortlaute neutral |
+| Nutzer wählt | erfüllt |
+| Grundlage sichtbar | Vorschau ja (Norm, empirisch, Orientierung, Modell getrennt); Block nein (P2). KYDON-Coach und Lücke nennen auch Modelle «Gruppenvergleich» |
+| Faktoren | Vorschau trennt ehrlich; gerechnet werden nur Sportart, Alter, Trainingsalter, Tage. KYDON-Coach ohne diese Liste |
+| Diagnostik unabhängig | erfüllt, keine Planung nötig |
+
+**Regel-Wochenhäufigkeit (Hinweis, Entscheidung offen).** Zwei Einheiten je Woche kommen aus der Regel; das ist ein Methodenwert, nicht individuell, aber eine Umfangsvorgabe, die `plan-no-dose` nicht erwähnt.
+
+**Bibliothekspläne (Entscheidung offen).** Wählt der Mensch eine Orientierung, rückt der KYDON-Coach passende Pläne mit eigenen Sätzen und Lasten nach vorn. Kennzeichnung als Orientierung vorhanden; ob das «allein keine individuelle Belastung» erfüllt, sollte der Betreiber entscheiden (nur gelesen).
+
+**Geänderte Erwartungen `planTorAblauf`:** nicht abgeschwächt. Die Dosis-Erwartung ist durch «keine Dosis», Grundlage und Wahl ersetzt. Die Block-Ansicht prüft niemand (ergänzt: P2).
+
+**Lauf** (Prüfbau Vorschau, ein Arbeiter): `planTorAblauf`, `trainingPlan`, `abnahme-diagnostik` 58/58 grün (P1, P2 als `test.fail`); `diagnostik-planen`, `coachRecommend` ohne Browser grün; `checkLocale` sauber. `tsc -b` bei überlastetem Rechner nicht abgeschlossen.
