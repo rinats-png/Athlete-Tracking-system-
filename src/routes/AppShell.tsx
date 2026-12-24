@@ -13,7 +13,7 @@ import { AdminBar } from '@/features/admin/AdminLink'
 import { usePushDueSync } from '@/features/push/usePushDueSync'
 import { useTrainingReminders } from '@/features/push/useTrainingReminders'
 import { useCalendarFeedRefresh } from '@/features/plan/useCalendarFeedRefresh'
-import { WhatsNewDialog } from '@/features/whatsNew/WhatsNewDialog'
+import { isFirstStart, markWhatsNewSeen, pendingReleases } from '@/features/whatsNew/whatsNewState'
 import { useAutoSync } from '@/features/shared/useAutoSync'
 import { AreaSwitch } from '@/features/dashboard/AreaSwitch'
 import { syncAccountRole } from '@/features/auth/roleSync'
@@ -29,6 +29,14 @@ import { lokalerMessbetrieb, sitzungsaktualisierungAn } from '@/lib/supabase/cli
 // bleibt so unter seiner Grenze (tests/loading.spec.ts).
 const DataLoadNotice = lazy(() =>
   Promise.all([import('@/features/dashboard/DataLoadNotice'), loadExtra()]).then(([m]) => ({ default: m.DataLoadNotice })),
+)
+
+// «Neu bei KYDON»: nur nachgeladen, wenn ein ungesehener Stand ansteht. Kommt der Baustein
+// nicht an, bleibt der Hinweis ungesehen und erscheint beim nächsten Start.
+const WhatsNewDialog = lazy(() =>
+  Promise.all([import('@/features/whatsNew/WhatsNewDialog'), loadExtra()])
+    .then(([m]) => ({ default: m.WhatsNewDialog }))
+    .catch(() => ({ default: () => null })),
 )
 
 // «Training läuft»: nur nachgeladen, wenn eine Einheit läuft.
@@ -56,6 +64,11 @@ export function AppShell() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { pathname } = useLocation()
+  const [news] = useState(() => pendingReleases().length > 0)
+  // Erststart: die App-Hülle steht, jetzt ist der aktuelle Stand «gesehen».
+  useEffect(() => {
+    if (isFirstStart()) markWhatsNewSeen()
+  }, [])
   // Auf der Prüfseite ruht die Sitzungsaktualisierung (lokaler Messbetrieb, siehe client.ts).
   useEffect(() => {
     sitzungsaktualisierungAn(!lokalerMessbetrieb())
@@ -158,7 +171,11 @@ export function AppShell() {
         )}
       </main>
 
-      <WhatsNewDialog />
+      {news && (
+        <Suspense fallback={null}>
+          <WhatsNewDialog />
+        </Suspense>
+      )}
       {(timer || timerOpen) && (
         <Suspense fallback={null}>
           <QuickTimerPanel timer={timer} open={timerOpen} onOpen={() => setTimerOpen(true)} onClose={() => setTimerOpen(false)} />

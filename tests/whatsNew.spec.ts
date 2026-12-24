@@ -104,4 +104,17 @@ test.describe('Im Bildschirm', () => {
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('whats-new')).toBeVisible()
   })
+
+  test('ohne Netz: der nachgeladene Hinweis kommt aus dem Vorrat', async ({ page, context }) => {
+    await openDemo(page)
+    // Erst nach einem weiteren Laden steuert der Service Worker die Seite.
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
+    await page.reload({ waitUntil: 'load' })
+    await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
+    await page.evaluate(() => localStorage.removeItem('kydon.whatsnew.seen'))
+    await context.setOffline(true)
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('whats-new')).toContainText('Neu bei KYDON:')
+    await context.setOffline(false)
+  })
 })

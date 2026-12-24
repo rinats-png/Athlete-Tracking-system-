@@ -139,6 +139,8 @@ export function CalibrationScreen() {
     let detector: PoseDetector | null = null
     let raf = 0
     let vfc = 0
+    // Beim Aufräumen hat React `video.current` schon gelöst: abgemeldet wird am Element, das den Rückruf angenommen hat.
+    let vfcVideo: FrameVideo | null = null
     let stopped = false
     let frameTime: 'capture' | 'callback' | null = null
     let lastTime = -Infinity
@@ -158,6 +160,7 @@ export function CalibrationScreen() {
       if (stopped) return
       const v = video.current as FrameVideo | null
       if (v?.requestVideoFrameCallback) {
+        vfcVideo = v
         vfc = v.requestVideoFrameCallback((now, meta) => {
           vfc = 0
           frameTime ??= typeof meta?.captureTime === 'number' ? 'capture' : 'callback'
@@ -313,8 +316,7 @@ export function CalibrationScreen() {
     return () => {
       stopped = true
       cancelAnimationFrame(raf)
-      const v = video.current as FrameVideo | null
-      if (vfc && v?.cancelVideoFrameCallback) v.cancelVideoFrameCallback(vfc)
+      if (vfc) vfcVideo?.cancelVideoFrameCallback?.(vfc)
       stream?.getTracks().forEach((tr) => tr.stop())
     }
     // Nur beim Öffnen der Kamera neu aufsetzen (loading → stand ist derselbe Lauf).
