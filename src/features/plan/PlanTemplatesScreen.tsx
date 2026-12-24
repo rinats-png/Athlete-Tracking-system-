@@ -294,7 +294,7 @@ export function PlanTemplateFitScreen() {
         </Panel>
       )}
 
-      <button type="button" data-testid="fit-adopt" disabled={fit.sessions.length === 0} onClick={adopt} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">
+      <button type="button" data-testid="fit-adopt" disabled={fit.sessions.length === 0} onClick={adopt} className="k-action min-h-[52px] w-full px-5 text-[15px] font-semibold disabled:opacity-45">
         {t('plan.adopt.button')}
       </button>
       <p className="mt-2 text-[12px] text-ink-secondary">{t('plan.adopt.hint')}</p>
