@@ -6,7 +6,8 @@ import { hashOf } from '@/domain/syncRecords'
 import { sha256Hex } from './calendarFeed'
 import { readMemory } from './healthMemory'
 import { readServerMeta } from './healthMetaRow'
-import { rowId } from './healthRowId'
+import { localId, rowId } from './healthRowId'
+import { findSelf } from './healthSelf'
 import { mayLeave, outgoing } from './outgoing'
 import { noteEnded, readRetractions, removedSoFar, withdrawalsOf, writeRetractions } from './retractionQueue'
 import { storedUser } from './session'
@@ -74,14 +75,17 @@ async function retract(store: () => Store): Promise<boolean> {
   if (!userId) return false
   /** Der Bestand sagt nur etwas über die Freigaben des Kontos, dem er gehört. */
   const own = () => mayLeave('store', userId)
-  const asked = readRetractions(userId)
+  let asked = readRetractions(userId)
   if (asked.length === 0 && !(own() && withdrawalsOf(store()) !== '')) return true
   const out = await outgoing('account')
   if (!out.ok || out.userId !== userId) return false
+  // Wer im Team die eigene Person ist, steht vielleicht erst jetzt fest: Danach heisst sie im Vorgemerkten anders.
+  if (own() && !(await findSelf(out.supabase, userId))) return false
+  asked = readRetractions(userId)
   const { data, error } = await out.supabase.from('health_shares').select('coach_id, athlete_id, category, envelope, updated_at').eq('owner_id', userId)
   if (error || !Array.isArray(data)) return false
   // Ab hier heisst jede Person wie auf diesem Gerät.
-  for (const share of data as ShareHead[]) share.athlete_id = rowId(share.athlete_id)
+  for (const share of data as ShareHead[]) share.athlete_id = localId(share.athlete_id)
 
   /** Je Person höchstens einmal nachsehen. `failed`: keine Antwort. */
   const looked = new Map<string, Awaited<ReturnType<typeof readServerMeta>>>()

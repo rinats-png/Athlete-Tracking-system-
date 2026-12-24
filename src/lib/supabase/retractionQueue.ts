@@ -2,7 +2,7 @@ import { LIST_OF, newWithdrawals, removedEntries, wasEverWithdrawn } from '@/dom
 import type { StoredData, StoredHealth } from '@/lib/store/localStore'
 import type { HealthCategory } from '@/lib/store/schema'
 import { isWithdrawal, type Retraction } from '@/lib/health/shareNotes'
-import { rowId } from './healthRowId'
+import { localId, rowId } from './healthRowId'
 import { mayLeave } from './outgoing'
 import { setWithReserve, storedUser } from './session'
 
@@ -32,7 +32,7 @@ const same = (a: Pair, b: Pair) => a.athleteId === b.athleteId && a.category ===
 function readList<T extends Pair>(key: string, userId: string): T[] {
   try {
     const list = JSON.parse(localStorage.getItem(`${key}:${userId}`) ?? '[]') as unknown
-    return Array.isArray(list) ? (list as Partial<T>[]).filter((p): p is T => typeof p?.athleteId === 'string' && typeof p.category === 'string').map((p) => ({ ...p, athleteId: rowId(p.athleteId) })) : []
+    return Array.isArray(list) ? (list as Partial<T>[]).filter((p): p is T => typeof p?.athleteId === 'string' && typeof p.category === 'string').map((p) => ({ ...p, athleteId: localId(p.athleteId) })) : []
   } catch {
     return []
   }

@@ -188,12 +188,14 @@ export class FakeServer {
       filters.every(([key, value]) => {
         const [op, ...rest] = value.split('.')
         const arg = rest.join('.')
-        const there = row[key]
+        // `spalte->>feld`: ein Feld in einer JSON-Spalte, als Text.
+        const [column, field] = key.split('->>')
+        const there = field ? (row[column] as Row | null)?.[field] : row[key]
         if (isTime(key, there) && ['eq', 'neq', 'gt'].includes(op)) {
           const apart = micros(there) - micros(arg)
           return op === 'eq' ? apart === 0 : op === 'neq' ? apart !== 0 : apart > 0
         }
-        if (op === 'eq') return String(row[key]) === arg
+        if (op === 'eq') return String(there) === arg
         // Text vergleicht die Datenbank nach derselben Regel, nach der sie ihn unten ordnet.
         if (op === 'gt') return typeof row[key] === 'number' ? row[key] > Number(arg) : String(row[key]).localeCompare(arg) > 0
         if (op === 'neq') return String(row[key]) !== arg

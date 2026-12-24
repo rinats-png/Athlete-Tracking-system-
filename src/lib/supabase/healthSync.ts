@@ -2,7 +2,8 @@ import { getSupabase, isSupabaseConfigured, versionRefusals } from './client'
 import { outgoing, type Outgoing } from './outgoing'
 import { keyStands } from './healthMetaRow'
 import { clearPeople, gonePeople, scopeOf } from './healthPerson'
-import { isTeamFirst, rowId, teamPool } from './healthRowId'
+import { localId, rowId, standing } from './healthRowId'
+import { findSelf } from './healthSelf'
 import { keyChange, othersKnow, readMemory, remember, rememberKeyChange } from './healthMemory'
 import { changedSinceDrop, endSeenBefore, leftHere, notePeople, readHealthRun, seenBefore, seenHere, unparkHealthRun, wantedBack, writeHealthRun, type KnownRow } from './healthRun'
 import type { HealthCategory } from '@/lib/store/schema'
@@ -141,7 +142,7 @@ async function keepConsents(supabase: SupabaseClient, uid: string): Promise<bool
     last = String(data[data.length - 1].athlete_id)
     for (const row of data) {
       const meta = metaOf(((await decryptJson(key, String(row.payload))) as { d?: unknown } | null)?.d)
-      if (meta) remember(rowId(String(row.athlete_id)), { consents: meta.consents, shares: meta.shares }, uid)
+      if (meta) remember(localId(String(row.athlete_id)), { consents: meta.consents, shares: meta.shares }, uid)
     }
   }
 }
@@ -298,12 +299,13 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
   claimStore(uid)
   // Abgemeldet oder alles gelöscht, während der Lauf wartet: dann rührt er nichts mehr an.
   const epoch = readEpoch() ?? renewEpoch()
-  const pool = teamPool()
+  if (!(await findSelf(supabase, uid))) return fail('failed')
+  const people = standing()
   // Auch nicht, wenn inzwischen ein anderer Bestand hier liegt: dort heisst die erste Person gleich.
-  const holds = () => readEpoch() === epoch && storedUser()?.id === uid && teamPool() === pool
+  const holds = () => readEpoch() === epoch && storedUser()?.id === uid && standing() === people
 
   const device = deviceId()
-  unparkHealthRun(uid, read().athletes.flatMap((a) => (isTeamFirst(a.id) ? [] : [a.id])))
+  unparkHealthRun(uid, read().athletes.map((a) => a.id))
   notePeople(read().athletes)
   const known = readHealthRun()
   const metaId = await opaqueId(key, 'meta')
@@ -369,7 +371,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       if (data.length === 0) return out
       n += data.length
       for (const head of data as Head[]) {
-        const id = rowId(head.athlete_id)
+        const id = localId(head.athlete_id)
         out.set(id, (out.get(id) ?? new Map<string, Head>()).set(head.entry_id, head))
       }
     }
@@ -701,9 +703,9 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
   const unchanged = async (athletes: string[], written: string[]): Promise<boolean | null> => {
     for (let i = 0; i < written.length; i += 100) {
       const some = written.slice(i, i + 100)
-      const { data, error } = await table().select('athlete_id, updated_at').eq('owner_id', uid).eq('entry_id', metaId).in('athlete_id', some.map(rowId))
+      const { data, error } = await table().select('athlete_id, updated_at').eq('owner_id', uid).eq('entry_id', metaId).in('athlete_id', some.map((id) => rowId(id)))
       if (error || !data) return null
-      if (some.some((id) => !data.some((row) => rowId(String(row.athlete_id)) === id && String(row.updated_at) === known[id].meta?.at))) return false
+      if (some.some((id) => !data.some((row) => localId(String(row.athlete_id)) === id && String(row.updated_at) === known[id].meta?.at))) return false
     }
     return athletes.every((id) => {
       const [a, meta] = [athlete(id), known[id]?.meta]

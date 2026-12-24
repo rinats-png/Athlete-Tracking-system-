@@ -1,6 +1,6 @@
 import { NEXT_KEY } from '@/lib/store/nextSyncBase'
 import { parkHealthRun } from './healthRun'
-import { isTeamFirst } from './healthRowId'
+import { rowId } from './healthRowId'
 import { fingerprint } from '@/domain/fingerprint'
 import { LOCAL_AREAS, type DeletionMark } from '@/domain/syncRecords'
 import type { StoredAthlete } from '@/lib/store/localStore'
@@ -36,6 +36,11 @@ export interface SyncState {
    * statt ihn als neuen Eintrag eines anderen Geräts zurückzuholen.
    */
   halfway: boolean
+  /**
+   * Im Bestand eines Teams: wer dort die eigene erste Person ist, weil der Bestand mitgenommen wurde (`healthRowId.ts`).
+   * `''`: niemand, `null`: noch nicht nachgesehen (`healthSelf.ts`).
+   */
+  self: string | null
 }
 
 export interface LegacyState {
@@ -50,7 +55,7 @@ export interface LegacyState {
   deletedEntries: { athlete_id: string; kind: 'diary' | 'workout' | 'decision' | 'meal'; entry_id: string; at: string }[]
 }
 
-export const EMPTY: SyncState = { lastSyncedAt: null, conflicts: [], pool: null, deleted: {}, legacy: null, halfway: false }
+export const EMPTY: SyncState = { lastSyncedAt: null, conflicts: [], pool: null, deleted: {}, legacy: null, halfway: false, self: null }
 
 const strings = (v: unknown): Record<string, string> =>
   typeof v === 'object' && v ? (Object.fromEntries(Object.entries(v).filter(([, x]) => typeof x === 'string')) as Record<string, string>) : {}
@@ -82,6 +87,7 @@ export function readSyncState(): SyncState {
       deleted: strings(parsed.deleted),
       legacy: legacyOf(parsed),
       halfway: parsed.halfway === true,
+      self: text(parsed.self),
     }
   } catch {
     return EMPTY
@@ -405,7 +411,7 @@ interface Left {
   marks: Record<string, DeletionMark[]>
 }
 const isLocalMark = (m: DeletionMark): boolean => (LOCAL_AREAS as readonly string[]).includes(m.area) && typeof m.id === 'string' && typeof m.at === 'string' && Number.isInteger(m.n) && typeof m.gone === 'boolean'
-function readLeft(user: string): Left {
+export function readLeft(user: string): Left {
   try {
     const left = JSON.parse(localStorage.getItem(`${LEFT_KEY}:${user}`) ?? '{}') as Record<string, unknown> | null
     const marks = Object.entries((left?.marks ?? {}) as Record<string, DeletionMark[]>).map(([id, list]) => [id, list.filter(isLocalMark)] as const)
@@ -414,7 +420,7 @@ function readLeft(user: string): Left {
     return { pool: null, deleted: {}, marks: {} }
   }
 }
-function writeLeft(user: string, left: Left): void {
+export function writeLeft(user: string, left: Left): void {
   const key = `${LEFT_KEY}:${user}`
   try {
     if (Object.keys(left.deleted).length + Object.keys(left.marks).length === 0) localStorage.removeItem(key)
@@ -428,30 +434,19 @@ export function leaveDeletions(owner: string, athletes: StoredAthlete[]): void {
   const state = readSyncState()
   const left = readLeft(owner)
   const persons = Object.keys(state.deleted).length === 0 ? left : { pool: state.pool, deleted: { ...(left.pool === state.pool ? left.deleted : {}), ...state.deleted } }
-  const marks = athletes.flatMap((a) => {
-    const own = a.deletions.filter(isLocalMark)
-    return own.length > 0 ? [[a.id, own] as const] : []
-  })
-  writeLeft(owner, { pool: persons.pool, deleted: persons.deleted, marks: { ...left.marks, ...Object.fromEntries(marks) } })
+  writeLeft(owner, { pool: persons.pool, deleted: persons.deleted, marks: withMarks(left.marks, athletes) })
   parkHealthRun(owner, athletes)
 }
-/** Der Abgleich gegen `pool` beginnt: wer dort noch zu löschen ist, gilt wieder als gelöscht, ausser jemand holte ihn inzwischen zurück (`here`). */
-export function takeBackDeletions(user: string, pool: string, here: string[]): void {
-  const left = readLeft(user)
-  if ((left.pool ?? user) !== pool || Object.keys(left.deleted).length === 0) return
-  const state = readSyncState()
-  writeSyncState({ ...state, deleted: { ...Object.fromEntries(Object.entries(left.deleted).filter(([id]) => !here.includes(id))), ...state.deleted } })
-  writeLeft(user, { ...left, deleted: {} })
+/** Unter der Kennung im Konto: Dieselbe Person heisst im Team vielleicht anders. */
+export function withMarks(marks: Left['marks'], athletes: StoredAthlete[]): Left['marks'] {
+  const own = athletes.flatMap((a): [string, DeletionMark[]][] => {
+    const here = a.deletions.filter(isLocalMark)
+    const row = rowId(a.id)
+    const waiting = (marks[row] ?? []).filter((m) => !here.some((x) => x.area === m.area && x.id === m.id))
+    return here.length > 0 ? [[row, [...waiting, ...here]]] : []
+  })
+  return { ...marks, ...Object.fromEntries(own) }
 }
-/** Die gemerkten Löschmarken einer Person, die eben wieder auf dieses Gerät kommt. Die erste Person eines Teams ist jemand anderes. */
-export const leftMarks = (user: string, athleteId: string): DeletionMark[] => (isTeamFirst(athleteId) ? [] : (readLeft(user).marks[athleteId] ?? []))
-/** Sie stehen wieder im Bestand. */
-export function dropLeftMarks(user: string, here: string[]): void {
-  const left = readLeft(user)
-  const marks = Object.fromEntries(Object.entries(left.marks).filter(([id]) => !here.includes(id) || isTeamFirst(id)))
-  if (Object.keys(marks).length < Object.keys(left.marks).length) writeLeft(user, { ...left, marks })
-}
-
 /** Wem ein Bestand gehört — reist mit der Zweitschrift, die eine Räumung des Gerätespeichers überlebt. */
 export interface Ownership {
   /** Konto; `null`, wenn beim Speichern niemand angemeldet war. */

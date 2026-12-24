@@ -2,7 +2,7 @@ import { getSupabase, isSupabaseConfigured } from './client'
 import { outgoing } from './outgoing'
 import { sha256Hex } from './calendarFeed'
 import { readMemory } from './healthMemory'
-import { rowId } from './healthRowId'
+import { localId, rowId } from './healthRowId'
 import { dismissEnded, removedSoFar, retractionPending } from './retractionQueue'
 import { storedUser } from './session'
 import { placeCopy } from './shareCopy'
@@ -175,7 +175,7 @@ export async function ownShares(): Promise<OwnShare[]> {
   return Promise.all(
     data.map(async (r: { coach_id: string; athlete_id: string; category: string; envelope: string; updated_at: string }) => {
       const e = await sha256Hex(r.envelope)
-      const athleteId = rowId(r.athlete_id)
+      const athleteId = localId(r.athlete_id)
       return { coachId: r.coach_id, athleteId, category: r.category as HealthCategory, updatedAt: r.updated_at, note: memory[athleteId]?.shares.find((n) => n.e === e) }
     }),
   )

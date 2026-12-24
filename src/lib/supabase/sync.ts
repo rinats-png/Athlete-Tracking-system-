@@ -24,6 +24,7 @@ import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, isOpen
 import { KIND_OF, markPending, reconcileSeries, type ReadRow, type SeriesBase, type SeriesPush } from '@/domain/syncSeries'
 import { onlyHere, unsentKeys, unsentOnly } from '@/domain/unsent'
 import { nextActive, withIds } from '@/domain/goneAthletes'
+import { samePerson } from '@/domain/samePerson'
 import { dropUnsent, keepUnsent, readUnsent, type UnsentCopy } from '@/lib/store/unsent'
 import { carriesSeries, stripSeries } from './series'
 import { meansSignedOut } from './authError'
@@ -35,8 +36,11 @@ import { emptyBase, readSyncBase, writeSyncBase, type SyncBase } from './syncBas
 import { deviceId } from './device'
 import { NOTHING, healthAfter, healthSeen, type HealthSeen } from './healthKnown'
 import { clearGonePeople } from './healthPerson'
+import { FIRST } from './healthRowId'
+import { findSelf } from './healthSelf'
 import { storedUser } from './session'
-import { claimStore, dropLeftMarks, foreignHere, leaveDeletions, leftMarks, printOf, readEpoch, readSyncOwner, readSyncState, renewEpoch, storeIsForeign, takeBackDeletions, writeSyncState, type LegacyState } from './syncState'
+import { claimStore, foreignHere, leaveDeletions, printOf, readEpoch, readSyncOwner, readSyncState, renewEpoch, storeIsForeign, writeSyncState, type LegacyState } from './syncState'
+import { dropLeftMarks, leaveTeamMarks, leftMarks, takeBackDeletions } from './leftDeletions'
 
 /**
  * Synchronisierung: der Bestand als Zweitschrift auf dem Server.
@@ -313,14 +317,19 @@ async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncRepor
     if (!holds({ me, uid: previous, epoch })) return fail('unknown')
     clearCarryChoice()
     poolSwitched = true
+    // Mitgenommen: Die eigene erste Person ist im Team keine andere (`healthRowId.ts`).
+    const self = carry && target.read().athletes.some((a) => a.id === FIRST && !isBlankPlaceholder(a)) ? FIRST : null
     // Gleich festhalten: nach einem Abbruch darf der Wechsel nicht ein zweites Mal räumen.
     writeSyncBase(emptyBase(uid))
-    writeSyncState({ lastSyncedAt: null, conflicts: [], pool: uid, deleted: {}, legacy: null, halfway: false })
+    writeSyncState({ lastSyncedAt: null, conflicts: [], pool: uid, deleted: {}, legacy: null, halfway: false, self })
   } else if (!poolError) {
     // Kein Wechsel: eine Wahl von einem Beitritt, der nicht zustande kam, gilt nicht für den nächsten.
     clearCarryChoice()
   }
 
+  // Ohne Antwort sieht der nächste Lauf nach, spätestens der Gesundheitsabgleich.
+  await findSelf(supabase, me)
+  if (!holds({ me, uid, epoch })) return fail('unknown')
   takeBackDeletions(me, uid, target.read().athletes.map((a) => a.id))
 
   try {
@@ -407,6 +416,7 @@ async function leavePool(target: SyncTarget, binding: Binding, lastSyncedAt: str
     if (unsent && !(await keepUnsent({ at, count: unsent.count, user: me, owner: strayed ? '' : printOf(previous) }, unsent.data))) return false
     if (holds(binding) && target.read() === store) {
       if (previous === me && !strayed) leaveDeletions(me, store.athletes)
+      else if (previous !== me) leaveTeamMarks(me, store.athletes)
       target.switchPool()
       return true
     }
@@ -1192,14 +1202,20 @@ class Run {
    */
   private separate(store: StoredData, heads: Map<string, DocumentHead>, contents: Map<string, DocumentRow>, legacy: LegacyState | null): StoredData {
     const renamed = new Map<string, string>()
+    /** Schon bei einem früheren Beitritt mitgenommen: Dann heisst sie wieder wie damals und steht nicht zweimal da. */
+    const earlier = (a: StoredAthlete) => [...contents.values()].find((row) => !row.deleted_at && !store.athletes.some((x) => x.id === row.athlete_id) && samePerson(a, row.document))?.athlete_id
     for (const a of store.athletes) {
       const head = heads.get(a.id)
       if (!head || this.base.documents[a.id] || legacy?.seen[a.id] !== undefined || isBlankPlaceholder(a)) continue
       if (store.deletions.some((m) => m.area === 'person' && m.id === a.id)) continue
       const createdThere = (contents.get(a.id)?.document as { createdAt?: unknown } | undefined)?.createdAt
-      if (head.deleted_at ? a.createdAt > head.deleted_at : this.uid !== this.me && typeof createdThere === 'string' && createdThere !== a.createdAt) renamed.set(a.id, newId())
+      if (head.deleted_at ? a.createdAt > head.deleted_at : this.uid !== this.me && typeof createdThere === 'string' && createdThere !== a.createdAt) renamed.set(a.id, (this.uid !== this.me && earlier(a)) || newId())
     }
     if (renamed.size === 0) return store
+    // Vor dem Bestand festgehalten: Unter ihrer alten Kennung steht hier gleich jemand anderes.
+    const { self } = readSyncState()
+    const own = renamed.get(FIRST)
+    if (own && this.uid !== this.me && self && (self === FIRST || !store.athletes.some((a) => a.id === self))) writeSyncState({ ...readSyncState(), self: own })
     const of = (id: string) => renamed.get(id) ?? id
     return {
       ...store,
