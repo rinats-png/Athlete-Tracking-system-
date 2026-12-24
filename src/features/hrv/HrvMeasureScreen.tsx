@@ -1,7 +1,8 @@
+import { Row, RowGroup } from '@/components/ui/Row'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Bluetooth, Check, HeartPulse, Square } from 'lucide-react'
+import { Bluetooth, Check, HeartPulse, Square, Pencil } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Fold } from '@/features/tests/Fold'
 import { Button } from '@/components/ui/Button'
@@ -182,11 +183,20 @@ export function HrvMeasureScreen() {
           <PanelHeader title={t('hrv.unsupported.title')} />
           <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary">
             {t('hrv.unsupported.body')}{' '}
-            <Link to="/beobachtung" className="underline underline-offset-2">
-              {t('hrv.unsupported.manual')}
-            </Link>
           </p>
+          <div className="px-4 pb-4">
+            <Button asChild variant="outline" size="md" className="w-full">
+              <Link to="/beobachtung">{t('hrv.unsupported.manual')}<Pencil size={16} aria-hidden /></Link>
+            </Button>
+          </div>
         </Panel>
+      )}
+      {support === 'unsupported' && (
+        <RowGroup className="mb-4" title={t('hrv.steps.title')} testId="hrv-steps">
+          {(['browser', 'consent', 'connect'] as const).map((step, i) => (
+            <Row key={step} lead={<span className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-accent-quiet text-[14px] font-bold text-accent-text" aria-hidden>{i + 1}</span>} title={t(`hrv.steps.${step}`)} />
+          ))}
+        </RowGroup>
       )}
       {support === 'no_adapter' && (
         <p className="mb-4 text-[13px] text-warning" data-testid="hrv-no-adapter">
