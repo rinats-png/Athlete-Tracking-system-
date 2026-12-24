@@ -5,7 +5,20 @@ Wird am Ende jeder Antwort in einer Zeile pro Punkt wiederholt und hier
 nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 `docs/entscheidungen.md`.
 
-Stand: 23. Dezember 2026
+Stand: 24. Dezember 2026
+
+## Stand 24.12., 07:00
+
+Ausführlich in [sprint/berichte/2026-12-24_0700.md](sprint/berichte/2026-12-24_0700.md).
+
+| Offen | Wer |
+|---|---|
+| Abgleich: MT-1 (stiller Verlust ohne Einwilligung), MT-2/KE (Kennung verrät Eingaben), Startpaket über 1500 KB, echte Datenbank, 2000 Läufe auf dem Endstand | Entwicklung, Prüfung |
+| Kontowechsel `ccabc333`: unabhängige Prüfung, Saat 23 | Prüfung |
+| Voller Gerätespeicher: Einbau in den neuen Kern | Entwicklung |
+| Design: drei schwere Fachmängel, Nachprüfung, Referenzbilder | Design, Betreiber |
+| Ausgelieferte App: Einwilligung im Team wird überschrieben | Betreiber (Entscheidung), Entwicklung |
+| Fragen I.1–I.5 aus dem Bericht | Betreiber |
 
 ## Nachladen auf `cloud/basis-17` (Teilübernahme aus `cloud/b-nachladen-v9`)
 
