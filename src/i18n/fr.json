@@ -1903,6 +1903,7 @@
     "older": "Ancienne app",
     "olderBody": "Cette modification vient d’un appareil avec une ancienne version de l’app. Elle ne s’applique pas encore dans ton compte : décide si elle doit être reprise.",
     "olderGone": "L’entrée n’existe plus ici, mais un appareil avec une ancienne version de l’app l’a modifiée. « Ma version » la laisse supprimée, « l’autre version » la rétablit avec cette modification.",
+    "olderUnknown": "Est-ce que cela appartient à cette personne ? L'entrée vient d'un appareil avec une ancienne version de l'app et n'existe pas dans le compte. Le même identifiant désignait auparavant quelqu'un d'autre. « L'autre version » l'ajoute, « ma version » la supprime.",
     "ownerOnly": "« {{name}} » est supprimé sur cet appareil, mais existe encore dans l’équipe : seul le propriétaire de l’équipe peut supprimer définitivement cette personne. Tout le reste continue à se synchroniser.",
     "bringBack": "Rétablir sur cet appareil"
   },

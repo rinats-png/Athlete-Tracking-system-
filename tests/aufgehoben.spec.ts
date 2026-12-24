@@ -285,3 +285,62 @@ test('der Export enthält, was noch auf eine Entscheidung wartet', async () => {
   await a.sync()
   expect(a.k.olderEntries()).toMatchObject([{ athleteId: 'athlete-1', area: 'workouts', id: 'w1', entry: { title: 'vom alten Gerät' } }])
 })
+
+// --- Ohne Zeile im Konto (Stufe C): Der Eintrag kann jemandem gehören, der früher «athlete-1» hiess ---------------
+
+/** Der Server hat es aufgehoben, ohne dass es dazu eine Zeile gibt. */
+function ohneZeile(server: KernServer, kind: string, entry: { id: string; day: string }) {
+  server.held.push({ id: `00000000-0000-4000-9000-${String(900 + server.held.length).padStart(12, '0')}`, owner_id: USER, athlete_id: 'athlete-1', kind, entry_id: entry.id, day: entry.day, payload: JSON.parse(JSON.stringify(entry)), device_id: 'alt', held_at: now(), print: entry.id })
+}
+const tag = (id: string, felder: object) => ({ id, day: '2026-11-20', weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: '2026-11-20T06:00:00.000Z', updatedAt: '2026-11-20T06:00:00.000Z', ...felder })
+const amTag = (g: Geraet) => g.athlete('athlete-1')!.diary.filter((e) => e.day === '2026-11-20').map((e) => [e.weightKg, e.steps, e.note])
+
+for (const wahl of ['mine', 'theirs'] as const)
+  test(`Einheit ohne Zeile im Konto, Entscheidung «${wahl}»`, async () => {
+    const { server, a, b } = await paar()
+    ohneZeile(server, 'workout', workout('w-alt', 'Von früher'))
+    await a.sync()
+    expect(a.conflicts).toMatchObject([{ area: 'workouts', id: 'w-alt', theirs: { title: 'Von früher' } }])
+    expect(titel(a, 'w-alt')).toBeUndefined()
+    await a.decide(a.conflicts[0], wahl)
+    for (const g of [a, b, a]) await g.sync()
+    expect([server.held.length, imKonto(server, 'w-alt'), titel(b, 'w-alt')]).toEqual(wahl === 'mine' ? [0, undefined, undefined] : [0, 'Von früher', 'Von früher'])
+    for (const g of [a, b]) expect(g.conflicts).toEqual([])
+  })
+
+for (const hier of [false, true])
+  for (const wahl of ['mine', 'theirs'] as const)
+    test(`Tag im Tagebuch ohne Zeile im Konto, ${hier ? 'hier steht an dem Tag anderes' : 'hier leer'}, Entscheidung «${wahl}»`, async () => {
+      const { server, a, b } = await paar()
+      if (hier) {
+        a.edit('athlete-1', (x) => ({ diary: [...x.diary, tag('hier', { weightKg: 71, note: 'hier' })] as StoredAthlete['diary'] }))
+        for (const g of [a, b]) await g.sync()
+      }
+      const vorher = amTag(a)
+      ohneZeile(server, 'diary', tag('alt-tag', { weightKg: 82, steps: 9000 }))
+      await a.sync()
+      expect(a.conflicts).toMatchObject([{ area: 'diary', day: '2026-11-20', fields: ['steps', 'weightKg'], theirs: { weightKg: 82, steps: 9000 } }])
+      expect(amTag(a), 'vor der Antwort gilt nichts davon').toEqual(vorher)
+      expect(await a.decide(a.conflicts[0], wahl)).not.toBe(false)
+      for (const g of [a, b, a]) await g.sync()
+      for (const g of [a, b]) {
+        expect(g.conflicts).toEqual([])
+        expect(amTag(g)).toEqual(wahl === 'mine' ? vorher : [[82, 9000, hier ? 'hier' : '']])
+      }
+      expect(server.held).toEqual([])
+    })
+
+test('Aufgehobener Tag, übernommen, und das Senden misslingt: Der Vermerk bleibt, bis der Tag im Konto steht', async () => {
+  const { server, a, b } = await paar()
+  ohneZeile(server, 'diary', tag('alt-tag', { weightKg: 82 }))
+  await a.sync()
+  await a.decide(a.conflicts[0], 'theirs')
+  a.plan = (_n, _m, url) => (url.includes('push_series') ? 500 : undefined)
+  await a.sync()
+  expect(server.held).toHaveLength(1)
+  a.plan = null
+  await a.sync()
+  await b.sync()
+  expect(server.held).toEqual([])
+  expect(amTag(b)).toEqual([[82, null, '']])
+})

@@ -199,3 +199,38 @@ test('im Team ist offen, wer die eigene Person ist: Der Abgleich ruht, und der B
   await key.getByRole('button', { name: 'Jetzt abgleichen' }).click()
   await expect(hinweis).toHaveCount(0, { timeout: 20_000 })
 })
+
+test('im Team ohne Personenkennung: Der Bildschirm fragt, schlägt nichts vor, und nach der Antwort läuft der Abgleich', async ({ browser }) => {
+  const { server, page } = await open(browser, start(), true)
+  const key = page.getByTestId('health-key')
+  await key.getByRole('button', { name: 'Phrase erzeugen' }).click({ timeout: 20_000 })
+  await key.getByRole('checkbox').check()
+  await key.getByRole('button', { name: 'Schlüssel anlegen' }).click()
+  await key.getByRole('button', { name: 'Jetzt abgleichen' }).click()
+  await expect(key.getByText('hochgeladen')).toBeVisible({ timeout: 20_000 })
+  await expect.poll(() => server.documents.some((d) => d.owner_id === USER), { timeout: 20_000 }).toBe(true)
+  await page.goto('about:blank')
+  const eigene = server.documents.find((d) => d.owner_id === USER)!
+  eigene.person_uid = null
+  for (const [id, name] of [['n1', 'Ada'], ['n2', 'Cem']]) server.documents.push(server.stamp({ ...structuredClone(eigene), owner_id: TRAINER, athlete_id: id, document: { ...(eigene.document as object), id, name } }))
+  server.pools[USER] = TRAINER
+  await page.addInitScript(([owner, me]) => {
+    const state = JSON.parse(localStorage.getItem('kydon.sync.v1') ?? '{}')
+    if (state.pool === me) localStorage.setItem('kydon.sync.v1', JSON.stringify({ ...state, pool: owner, self: null }))
+  }, [TRAINER, USER] as const)
+  await page.goto('/gesundheit', { waitUntil: 'domcontentloaded' })
+  const frage = key.getByTestId('health-self-question')
+  await expect(frage.getByText('Welcher Eintrag im Team bist du?')).toBeVisible({ timeout: 20_000 })
+  const ich = frage.getByRole('radio', { name: /^Ada/ })
+  await expect(ich).toBeVisible({ timeout: 20_000 })
+  for (const r of await frage.getByRole('radio').all()) await expect(r).not.toBeChecked()
+  await expect(frage.getByRole('button', { name: 'Antwort speichern' })).toBeDisabled()
+  await ich.check()
+  await frage.getByRole('button', { name: 'Antwort speichern' }).click()
+  await expect(frage).toHaveCount(0, { timeout: 20_000 })
+  await expect(key.getByTestId('health-self-unknown')).toHaveCount(0)
+  const kennung = (owner: string, id: string) => server.documents.find((d) => d.owner_id === owner && d.athlete_id === id)!.person_uid
+  expect(kennung(TRAINER, 'n1')).toBeTruthy()
+  expect(kennung(TRAINER, 'n1')).toBe(kennung(USER, eigene.athlete_id as string))
+  expect(kennung(TRAINER, 'n2')).toBeNull()
+})

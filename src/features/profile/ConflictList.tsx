@@ -21,15 +21,17 @@ export function ConflictList({ conflicts, busy, onChoose }: { conflicts: Conflic
       {conflicts.map((c) => {
         const mine = mineOf(store, c)
         const { title } = describeRecord(c.area, (mine ?? c.theirs)!, t, locale)
-        const deleted = !mine || c.mineGone || !c.theirs
-        const { rows, more } = deleted ? { rows: [], more: false } : differences(c.area, mine, c.theirs, t, locale)
         const older = c.held !== undefined && c.area !== 'person'
+        // Hier nie dagewesen: Dann ist der Inhalt zu zeigen und zu fragen, ob er zu dieser Person gehört.
+        const unknown = older && !mine && c.theirs != null && !store.athletes.find((a) => a.id === c.athleteId)?.deletions.some((m) => m.gone && m.area === c.area && m.id === c.id)
+        const deleted = !unknown && (!mine || c.mineGone || !c.theirs)
+        const { rows, more } = deleted ? { rows: [], more: false } : differences(c.area, mine, c.theirs, t, locale)
         const name = several && c.area !== 'person' ? store.athletes.find((a) => a.id === c.athleteId)?.name : null
         return (
           <li key={conflictKey(c)} className="rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-3" data-testid="conflict" data-area={c.area}>
             <p className="label-tag">{[areaLabel(c.area, t), name].filter(Boolean).join(' · ')}</p>
             <p className="font-medium">{title}</p>
-            {older && !c.mineGone && <p className="mt-1 text-ink-secondary" data-testid="conflict-older">{t('syncAttention.olderBody')}</p>}
+            {older && !deleted && <p className="mt-1 text-ink-secondary" data-testid="conflict-older">{t(unknown ? 'syncAttention.olderUnknown' : 'syncAttention.olderBody')}</p>}
             {deleted ? (
               <p className="mt-1">{t(older ? 'syncAttention.olderGone' : c.mineGone || !mine ? 'sync.deletedHere' : 'sync.deletedThere')}</p>
             ) : (

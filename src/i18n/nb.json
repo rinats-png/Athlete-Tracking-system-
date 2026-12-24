@@ -1903,6 +1903,7 @@
     "older": "Eldre app",
     "olderBody": "Endringen kom fra en enhet med en eldre app. Den gjelder ikke i kontoen ennå: Avgjør om den skal brukes.",
     "olderGone": "Oppføringen finnes ikke lenger her, men en enhet med en eldre app har endret den. «Min versjon» lar den være slettet, «den andre versjonen» henter den tilbake med denne endringen.",
+    "olderUnknown": "Hører dette til denne personen? Oppføringen kom fra en enhet med en eldre app og finnes ikke i kontoen. Den samme ID-en tilhørte tidligere noen andre. «Den andre versjonen» legger den til, «min versjon» forkaster den.",
     "ownerOnly": "«{{name}}» er slettet på denne enheten, men finnes fortsatt i laget: Bare lagets eier kan slette denne personen for godt. Alt annet synkroniseres videre.",
     "bringBack": "Hent tilbake hit"
   },

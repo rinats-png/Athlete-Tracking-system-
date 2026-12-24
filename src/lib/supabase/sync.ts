@@ -27,7 +27,7 @@ import {
 } from '@/domain/syncRecords'
 import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, holdsDisputed, isOpen, isShared, learnedDocument, mergeDocuments, settleShared, sharedAsFarAsKnown, sharedDocument, sharedOf, standing, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
 import { KIND_OF, markPending, reconcileSeries, type ReadRow, type SeriesBase, type SeriesPush } from '@/domain/syncSeries'
-import { askHeld, heldArea, heldIsDone, settledBy, type HeldEntry } from '@/domain/heldEntries'
+import { askHeld, heldArea, heldIsDone, heldKey, settledBy, takeHeldDay, type HeldEntry } from '@/domain/heldEntries'
 import { answerDay, dayStamp, hiddenLists, reconcileDays, unsentDays, visibleQuestion, withHiddenLists } from '@/domain/syncDays'
 import { LISTS, disputed, isSensitiveKey, listsHash, listsOfRow, only, union, type DayLists } from '@/domain/syncDay'
 import { onlyHere, unsentKeys, unsentOnly } from '@/domain/unsent'
@@ -1383,7 +1383,7 @@ class Run {
     if (athletes.length === 0) athletes = [emptyAthlete()]
     const waiting = askHeld(athletes, this.readHeld(input.aside), conflicts, base.settling, blocked)
     conflicts.push(...waiting.conflicts)
-    for (const row of waiting.same) base.settling[row.id] = { athleteId: row.athleteId, key: `${row.area}/${row.entryId}` }
+    for (const row of waiting.same) base.settling[row.id] = { athleteId: row.athleteId, key: heldKey(row) }
     for (const id of Object.keys(base.settling)) if (!input.aside.some((r) => r.id === id)) delete base.settling[id]
     for (const id of Object.keys(base.ownerOnly)) if (!(id in pending) || conflicts.some((c) => c.area === 'person' && c.id === id)) delete base.ownerOnly[id]
     const stores = changed || deletions !== stored.deletions || athletes.length !== store.athletes.length
@@ -1648,7 +1648,8 @@ class Run {
       if (!(await this.pushSeries(athleteId, pushes))) clean = false
     }
     // Zuletzt, und je Vermerk erst, wenn die Antwort im Konto steht: Bis dahin ist er die einzige Ablage der anderen Fassung.
-    const { athletes } = this.target.read()
+    const waits = new Set(Object.values(base.settling).map((s) => s.athleteId))
+    const athletes = this.target.read().athletes.flatMap((a) => (waits.has(a.id) ? [this.shape(a)] : []))
     const done = Object.keys(base.settling).filter((id) => heldIsDone(base.settling[id], athletes, base.series, base.conflicts))
     if (done.length > 0) {
       await this.dropHeld(done)
@@ -2170,9 +2171,10 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
   const mine = mineOf(store, c)
   if (choice === 'both' && !canKeepBoth(c, mine)) return false
   // Im Tagebuch löst die Antwort ab, was beim Fragen zu sehen war; der gemeinsame Stand bleibt, wie er ist.
-  if (c.area === 'diary' && c.day) {
-    const answered = answerDay(athlete, c, choice, newId(), at)
+  if (c.area === 'diary' && c.day && !(c.held && choice === 'mine')) {
+    const answered = c.held ? takeHeldDay(athlete, c, newId(), at) : answerDay(athlete, c, choice, newId(), at)
     if (!answered || (!parseAthlete(answered) && parseAthlete(athlete))) return false
+    if (c.held) Object.assign(base.settling, settledBy(c, choice))
     return finish({ ...store, athletes: store.athletes.map((a, i) => (i === index ? answered : a)) })
   }
   const key = `${c.area}/${c.id}`

@@ -1903,6 +1903,7 @@
     "older": "Äldre app",
     "olderBody": "Ändringen kom från en enhet med en äldre app. Den gäller inte i kontot ännu: bestäm om den ska användas.",
     "olderGone": "Posten finns inte längre här, men en enhet med en äldre app har ändrat den. ”Min version” låter den vara raderad, ”den andra versionen” hämtar tillbaka den med ändringen.",
+    "olderUnknown": "Hör detta till den här personen? Posten kom från en enhet med en äldre app och finns inte i kontot. Samma id tillhörde tidigare någon annan. ”Den andra versionen” lägger till den, ”min version” förkastar den.",
     "ownerOnly": "”{{name}}” är borttagen på den här enheten men finns kvar i laget: bara lagets ägare kan ta bort personen för gott. Allt annat fortsätter att synkroniseras.",
     "bringBack": "Hämta tillbaka hit"
   },

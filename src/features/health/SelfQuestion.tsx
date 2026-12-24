@@ -45,7 +45,7 @@ export function SelfQuestion({ busy, answered }: { busy: boolean; answered: () =
         </label>
       ))}
       {failed && <p role="alert" className="text-[12px] text-ink">{t('health.self.failed')}</p>}
-      <Button type="button" size="sm" disabled={busy || sending || chosen == null} onClick={() => void send()}>
+      <Button type="button" size="sm" disabled={busy || sending || !options.some((o) => o.id === chosen)} onClick={() => void send()}>
         {t('health.self.confirm')}
       </Button>
     </fieldset>

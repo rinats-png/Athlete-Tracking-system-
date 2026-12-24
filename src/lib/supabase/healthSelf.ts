@@ -75,10 +75,12 @@ async function look(supabase: SupabaseClient, me: string, pool: string, known: s
 /** Ruht der Gesundheitsabgleich, weil im Team offen ist, wer die eigene Person ist? Der Bildschirm fragt dann. */
 export const selfUnknown = (): boolean => teamPool() != null && readSyncState().self == null
 
-/** Wer es sein kann: wer keine Personenkennung trägt; ohne solche jeder. */
-export function selfCandidates<T extends Born>(athletes: T[]): T[] {
-  const unclear = athletes.filter((a) => !a.uid)
-  return unclear.length > 0 ? unclear : athletes
+/** Wer es sein kann: wer im Team schon steht (Ungesendetes kann noch eine andere Kennung bekommen) und keine Personenkennung trägt; ohne solche jeder. */
+export function selfCandidates<T extends Born & { id: string }>(athletes: T[]): T[] {
+  const base = readSyncBase()
+  const there = athletes.filter((a) => base?.pool === teamPool() && base?.documents[a.id])
+  const unclear = there.filter((a) => !a.uid)
+  return unclear.length > 0 ? unclear : there
 }
 
 /**
