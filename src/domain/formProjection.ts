@@ -261,7 +261,7 @@ export function projectableTests(
   return slugs
     .map((slug) => {
       // Ein Ziel je Test sagt bei mehreren Messvarianten nicht, für welche es gilt.
-      const own = results.filter((r) => r.testSlug === slug && r.score != null)
+      const own = results.filter((r) => r.testSlug === slug && r.score != null && notAborted(r))
       const unclear = own.some((r) => goalVariantUnclear(own, r))
       return projectForm(results, slug, targetDay, unclear ? null : goals[slug], asOf)
     })
