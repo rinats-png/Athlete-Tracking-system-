@@ -15,6 +15,7 @@
 | Löschschutz | `a1a482ff` | Nein | L1c (`fremdpruefung-loeschen-echt`) |
 | P0-B2 | `5de3852d8` | L1c und L1d behoben | Löschfunktion selbst lief nicht mit |
 | Rückfrage ohne Besitzer, Kontowechsel | `4746ae01` | Nein | TW-d, TW-e behoben; TW-f hoch, TW-g mittel (neu), TW-h leicht (`fremdpruefung-anlagezeit`) |
+| Kontowechsel, alle Anlagezeiten | `ccabc333` | Nein | TW-f bis TW-h behoben; TW-j hoch (neu), TW-i mittel, Art. 9 (AZ5); Saat 23 echter Verlust, auf `6b205898` behoben (`fremdpruefung-offene-frage`) |
 | Zusammenführung, Serverteil | `d9d67c59` | Ja | INT-1 bis INT-3 behoben |
 | Abgleichkern, Gesundheitsschicht | `d9d67c59` (auch `a044ecf4d`) | **Nein** | GZ-1 offen, gleicher Stempel für zwei Fassungen (`fremdpruefung-stempel`) |
 | Kontolöschung KL-1 | `4fb61e28` | Ja mit Rest | KL-g und KL-h (`scripts/fremdpruefung/kl1-echt.mjs` E16, E15), KL-j wackelnder Prüffall |
@@ -27,7 +28,7 @@
 | Trainerfreigabe TRF-1 | `53094dfef` | Ja, TRF-a behoben | Rechtstext, `npm run security` |
 | Kennung | `e850eea8` | Ja mit Rest | U1a, U1b (`fremdpruefung-kennung`) |
 
-**Noch offen:** KE, MT-1, MT-2, KP-1 und KP-2, neue Stände für Kontowechsel (TW-f, TW-g), KL-1, Stufe 1 und Kennung; jeder wird von der Koordination gemeldet.
+**Noch offen:** KE, MT-1, MT-2, KP-1 und KP-2, neue Stände für Kontowechsel (TW-i, TW-j), KL-1, Stufe 1 und Kennung; jeder wird von der Koordination gemeldet.
 SRV-1 prüft die Supabase-Sitzung, nicht doppeln.
 
 **KL-1 nachstellen:** `aufbau.sh` auf `ccae8b3d` mit Stand `4fb61e28`; dessen `anbieter.mjs` beenden und `kl1-anbieter.mjs` starten (kennt

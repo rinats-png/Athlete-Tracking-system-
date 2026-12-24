@@ -1746,3 +1746,42 @@ Alles am nachgebauten Server, also keine Abnahme.
 **KE, MT-1 und MT-2 haben dieselbe Ursache:** eine einzige Kennung für Reisendes und Zurückgehaltenes. Vorschlag: Die Kennung, die reist, gilt nur für den Teil, der reisen darf, und eine rein gesundheitsnahe Eingabe ändert sie nicht. Für den zurückgehaltenen Teil steht eine zweite nur auf dem Gerät.
 
 **Unverändert offen:** KP-1 (Startpaket, hier 1523 KB). **Nicht geprüft:** echter Stapel; verlorene Antworten in dieser Reihe.
+
+## Nachprüfung Kontowechsel, `ccabc333` (24.12.): Nein
+
+Nachgestellter Server, erfundene Daten; der echte Supabase-Stapel ist nicht geprüft. Seitenfälle, Startpaketgrösse und
+`npm run security` habe ich an diesem Stand nicht selbst laufen lassen.
+
+**TW-f, TW-g, TW-h sind behoben:** AZ1 bis AZ4 in unveränderter Fassung grün, dazu 400 Zufallsläufe im Team (Saaten ab
+110001 und ab 160001, die zweite Reihe mit `KYDON_NAMEN=1`) ohne Befund. Die Ergänzungen an `tests/syncServer.ts` bilden
+zwei neue Abfrageformen nach und lockern nichts; ob der echte Dienst sie gleich beantwortet, ist offen.
+
+**TW-j, hoch, still, NEU (AZ5 «Rechner zuerst»): Zwei Menschen werden im Team zu einem.** `learnBirths` übernimmt den
+Zeitpunkt der ersten Person des eigenen Kontos für die eigene Person im Team, ohne dass beide einen gemeinsam haben. Ablauf:
+Ada ist mitgenommen, der Rechner hat danach kein Netz. Das Handy verlässt das Team, dort wird Cem angelegt und Ada gelöscht.
+Bea meldet ein schon benutztes Gerät an und beantwortet die Rückfrage mit «behalten»; sie steht nun als `athlete-1` im
+eigenen Konto. Zurück im Team gleicht zuerst der Rechner ab: Ada trägt danach dauerhaft Beas Zeitpunkt. Nimmt das Handy Bea
+mit, gilt sie als Ada: Beas Einheit steht bei Ada, Bea fehlt im Team. An `4746ae01` bleiben beide getrennt. Der Weg ist
+selten. Vorschlag: nur übernehmen, wenn das Dokument im Konto mindestens einen bekannten Zeitpunkt trägt. Zu klären ist dabei
+der Fall, dass das eigene Konto erst nach dem Mitnehmen von einem zweiten Gerät erfährt (`anlagezeiten.spec.ts`): Dort gibt
+es ebenfalls keinen gemeinsamen Zeitpunkt, und aus den Daten allein ist er von AZ5 nicht zu unterscheiden. Dann fragen oder ruhen.
+
+**TW-i, mittel, Art. 9, nicht neu (AZ5, alle drei Fälle):** Im selben Ablauf zeigt der Rechner Beas Befund bei Ada, auch an
+`4746ae01`. `self` bleibt gültig, obwohl unter `athlete-1` im eigenen Konto inzwischen jemand anderes steht. In meiner
+Prüfung von `4746ae01` hatte ich das nicht gefunden.
+
+**`sync-zufall`, Saat 23: ein echter stiller Verlust, kein Fehler des Prüffalls.** Auf Gerät A steht eine unbeantwortete
+Rückfrage, der eigene Wert war nie im Konto. Gerät B löscht die Person. Beim nächsten Abgleich verschwindet sie auf A samt
+dem Wert und der Frage, ohne Rückfrage und ohne Sicherung. Ohne offene Rückfrage fragt A richtig nach.
+`fremdpruefung-offene-frage.spec.ts` (OF):
+
+| Stand | Körperwert | Notiz | Profil | Messergebnis | Einheit |
+|---|---|---|---|---|---|
+| `d1a57039`, `4746ae01`, `ccabc333` | rot | rot | rot | rot | grün |
+| `f91d8043`, `6b205898` | grün | grün | grün | grün | grün |
+
+Der Fehler ist also älter als der Kontowechsel und auf dem Zweig `cloud/p0-a5-koerperwerte` nicht mehr da. Nach dem
+Zusammenführen müssen Saat 23 und OF grün sein.
+
+**Beim Zusammenführen:** Der Schemaschritt geht hier von 53 auf 57. Er muss danach bei 56 beginnen, sonst kann ein
+Bestand der Fassung 53 die Schritte 54 bis 56 überspringen (aus dem Quelltext geschlossen, nicht nachgestellt).

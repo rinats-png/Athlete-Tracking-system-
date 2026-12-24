@@ -105,3 +105,48 @@ test('AZ4 der Rechner war nur einmal geöffnet, ohne Einträge, lange vor der An
   await lauf(handy); await ruf(handy); await lauf(rechner); await ruf(rechner); zeig('Rechner', rechner)
   expect(rechner.data.athletes.filter((a) => a.name === 'Ada').map((a) => a.health.labs.map((l) => l.id))).toEqual([['adas']])
 })
+
+/**
+ * `learnBirths` (ccabc333) schreibt den Zeitpunkt der ersten Person des eigenen Kontos an die eigene Person im Team, auch wenn
+ * beide keinen gemeinsam haben. Zu Hause kann dort inzwischen jemand anderes stehen: Ada gelöscht, Bea meldet ein Gerät an, auf dem sie ebenfalls `athlete-1` heisst.
+ */
+for (const wiederImTeam of ['nein', 'Bea zuerst', 'Rechner zuerst'] as const)
+  test(`AZ5 zu Hause Ada gelöscht, Bea dazu, der Rechner war so lange ohne Netz im Team, Bea wird mitgenommen: ${wiederImTeam}. Ada bleibt Ada, Beas Befund steht nur bei Bea`, async () => {
+    const MITTE = '2026-12-10T12:00:00.000Z'
+    const server = new KernServer()
+    const t = await neu(server, person('athlete-1', 'Trainerin', { createdAt: '2026-11-03T08:15:00.123Z' }), TRAINER)
+    await lauf(t)
+    const handy = await neu(server, person('athlete-1', 'Ada', { createdAt: SPAET, workouts: [workout('w-h', 'Lauf')] }))
+    tut(handy, handy.athlete('athlete-1')!, (h) => ({ ...grantConsent(h, 'lab', now()), labs: [lab('adas')] }))
+    await lauf(handy); await ruf(handy)
+    const rechner = await neu(server, null); await lauf(rechner); await ruf(rechner)
+    handy.speicher.setItem('kydon.team.carry', 'carry'); server.pools[USER] = TRAINER
+    await lauf(handy); await ruf(handy); await lauf(rechner); await ruf(rechner); zeig('Rechner im Team', rechner)
+    const ada = rechner.data.athletes.find((a) => a.name === 'Ada')!
+    // Der Rechner hat ab hier kein Netz. Zu Hause geht Ada, und Bea kommt.
+    server.pools[USER] = USER; await lauf(handy); await ruf(handy)
+    // Die letzte Person lässt sich in der App nicht löschen: Cem steht schon da.
+    handy.act((x) => ({ ...x, athletes: [...x.athletes, person('c3', 'Cem')] })); handy.removeAthlete('athlete-1'); await lauf(handy); await ruf(handy)
+    // Ein drittes Gerät, schon vor der Anmeldung von Bea benutzt.
+    const tablet = await neu(server, person('athlete-1', 'Bea', { createdAt: MITTE, workouts: [workout('w-b', 'Rad')] }))
+    tut(tablet, tablet.athlete('athlete-1')!, (h) => ({ ...grantConsent(h, 'lab', now()), labs: [lab('beas')] }))
+    await lauf(tablet)
+    // «Hier bearbeitet, dort gelöscht»: Natürlich behält Bea, was sie eingetragen hat.
+    console.log('Fragen bei Bea', JSON.stringify(tablet.conflicts.map((c) => [c.area, c.athleteId])))
+    for (const c of tablet.conflicts) await tablet.decide(c, 'mine')
+    await lauf(tablet); await ruf(tablet); await lauf(handy); await ruf(handy); zeig('zu Hause', tablet)
+    expect(server.documents.filter((d) => d.owner_id === USER && !d.deleted_at).map((d) => (d.document as { name: string }).name).sort()).toEqual(['Bea', 'Cem'])
+    console.log('eigenes Konto', JSON.stringify(server.documents.filter((d) => d.owner_id === USER).map((d) => [d.athlete_id, (d.document as { name?: string }).name, d.deleted_at])))
+    if (wiederImTeam !== 'nein') handy.speicher.setItem('kydon.team.carry', 'carry')
+    server.pools[USER] = TRAINER
+    const reihe = wiederImTeam === 'nein' ? [rechner, rechner] : wiederImTeam === 'Bea zuerst' ? [handy, rechner, handy, rechner] : [rechner, handy, rechner, handy]
+    for (const g of reihe) { await lauf(g); await ruf(g) }
+    await lauf(t)
+    for (const [was, g] of [['Rechner', rechner], ['Handy', handy], ['Trainerin', t]] as const) zeig(was, g)
+    console.log('im Team', JSON.stringify(server.documents.filter((d) => d.owner_id === TRAINER).map((d) => { const x = d.document as unknown as { name: string; createdAt: string; origins?: string[] }; return [d.athlete_id, x.name, x.createdAt, x.origins, d.deleted_at] })))
+    const zeiten = (g: Geraet, id: string) => { const a = g.athlete(id) as (StoredAthlete & { origins?: string[] }) | undefined; return a && [a.name, a.createdAt, a.origins ?? []] }
+    expect.soft(zeiten(rechner, ada.id), 'Ada trägt nur ihren eigenen Zeitpunkt').toEqual(['Ada', SPAET, []])
+    for (const g of wiederImTeam !== 'nein' ? [rechner, handy] : [rechner]) for (const a of g.data.athletes) if (a.name !== 'Bea') expect.soft(a.health.labs.map((l) => l.id), `bei ${a.name}`).not.toContain('beas')
+    if (wiederImTeam !== 'nein') expect.soft(rechner.athlete(ada.id)?.workouts.map((w) => w.id), 'Adas Einheiten').toEqual(['w-h'])
+    if (wiederImTeam !== 'nein') expect.soft(rechner.data.athletes.map((a) => a.name).sort(), 'alle stehen da').toEqual(['Ada', 'Bea', 'Cem', 'Trainerin'])
+  })
