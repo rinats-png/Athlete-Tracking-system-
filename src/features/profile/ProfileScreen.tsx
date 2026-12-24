@@ -31,7 +31,7 @@ import { CoachPushPanel } from '@/features/push/CoachPushPanel'
 import { provisionalFormulas } from '@/domain/formulaRegistry'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
+import { Row, RowGroup } from '@/components/ui/Row'
 import { SportArt } from '@/components/signature/SportArt'
 import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
@@ -209,15 +209,6 @@ export function ProfileScreen() {
 
       {/* Seit dem Dock mit fünf Positionen führt das Profil direkt zu allen
           weiteren Bereichen (Mehr). */}
-      {profileDiscipline && (
-        <RowGroup className="mb-4" testId="profile-sports" title={t('diag.sports')}>
-          {[data.profile.disciplineId, ...(data.profile.additionalDisciplineIds ?? [])].flatMap((id) => {
-            const sport = disciplineById(id)
-            return sport ? [<Row key={sport.id} to={`/sport/${sport.id}`} lead={<RowThumb />} title={pick(sport.name, locale)} />] : []
-          })}
-        </RowGroup>
-      )}
-
       <div className="mb-4">
         <RowGroup testId="profile-more">
           <Row to="/mehr" title={t('nav.athleteMore')} />
