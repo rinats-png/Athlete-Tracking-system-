@@ -340,10 +340,16 @@ test.describe('R11.7 Zweitschrift und Speichergrenze', () => {
       const echt = Date.now
       Date.now = () => echt() - 3_600_000
     })
-    // Zurück: Der Text im localStorage gleicht jetzt wieder dem überholten.
+    // Zurück: Der Text im localStorage gleicht jetzt wieder dem überholten, bis auf die Kennung.
     await feld.click()
     await expect(page.getByText(/Gerätespeicher ist voll oder nicht verfügbar/)).toHaveCount(0)
-    expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1')), 'sonst prüft der Fall nichts').toBe(vorher)
+    // Auch das Zurücknehmen ist eine Eingabe und trägt eine eigene Kennung (`domain/entryStamps.ts`). Alles andere gleicht dem überholten.
+    const ohneKennung = (text: string | null) => {
+      const d = JSON.parse(text as string)
+      delete d.athletes[0].eintrag
+      return JSON.stringify(d)
+    }
+    expect(ohneKennung(await page.evaluate(() => localStorage.getItem('kydon.data.v1'))), 'sonst prüft der Fall nichts').toBe(ohneKennung(vorher))
     // Nicht erst nach der Drosselung (1,5 s): Neu geladen wird oft gleich danach.
     await page.waitForTimeout(300)
     await page.reload()

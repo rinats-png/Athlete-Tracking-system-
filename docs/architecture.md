@@ -160,7 +160,8 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   geleert und gleich wieder eingetragen wurde, für ein Gerät ohne Netz unverändert aus. Vergeben
   wird sie an einer Stelle (`trackDays`), eine Antwort «meine Fassung» bekommt eine neue.
   Alles, was als Ganzes verglichen wird (Messergebnis, Einheit, Termin, Mahlzeit …), trägt eine
-  einzige je Datensatz. Hängt daran etwas, das ohne Einwilligung nicht reisen darf, bleibt sie mit zurück.
+  einzige je Datensatz. Hängt daran etwas, das ohne Einwilligung nicht reisen darf (auch an der
+  Erledigung eines Plans), hat sie zwei Hälften: Die zweite gilt nur dafür und bleibt mit zurück (`domain/travelling.ts`).
 - **Ein Tag im Tagebuch** folgt der Tagesregel (`domain/syncDay.ts`, `trackDays.ts`,
   `syncDays.ts`; [sync/TAGESREGEL.md](sync/TAGESREGEL.md)): Je Feld stehen in der Zeile
   unter `felder`, was gilt und was abgelöst ist. Zusammenführen heisst vereinigen; gelten

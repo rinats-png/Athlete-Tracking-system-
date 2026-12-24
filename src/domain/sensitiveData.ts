@@ -1,5 +1,7 @@
 import type { StoredAthlete, StoredDecision, StoredDiaryEntry } from '@/lib/store/localStore'
-import { dropStamps, withStamp } from './entryStamps'
+import { dropKept, dropKeptFields, dropStamps } from './entryStamps'
+import { SENSITIVE_DIARY_FIELDS, completionWithoutPrivate, decisionWithoutPrivate } from './travelling'
+export { SENSITIVE_DECISION_TRIGGERS, SENSITIVE_DIARY_FIELDS, sensitiveMetric } from './travelling'
 import { isSensitiveKey, only } from './syncDay'
 import { fieldsOf, type Entry } from './syncRecords'
 
@@ -45,18 +47,12 @@ export const SENSITIVE_OBSERVATION_KEYS: readonly string[] = [
   'rmr_kcal_day',
 ]
 
-/** Tagesangaben, die gesundheitsnah sind (Felder eines Tagebucheintrags). */
-export const SENSITIVE_DIARY_FIELDS = ['sleepHours', 'sleepQuality', 'energy', 'stress', 'soreness'] as const
-
 /**
  * Hinweise, deren Auslöser gesundheitsnah ist (`INSIGHT_RULES`): dass «Schlaf
  * weicht ab» an diesem Tag galt, verrät dasselbe wie der Schlafwert. Geführt
  * wird im Bestand nur der Merkstand (gesehen, verworfen) — auch der bleibt hier.
  */
 export const SENSITIVE_INSIGHT_RULES: readonly string[] = ['sleep_deviation', 'hrv_deviation', 'rhr_deviation', 'load_plus_recovery', 'gi_issue_pattern']
-
-/** Anlässe einer Entscheidung, die eine gesundheitsnahe Aussage sind (`DECISION_TRIGGERS`). */
-export const SENSITIVE_DECISION_TRIGGERS: readonly string[] = ['sleep_below_baseline', 'energy_below_baseline', 'stress_above_baseline']
 
 /** Für Texte und Prüffälle: die Bereiche, in einer festen Reihenfolge. */
 export const SENSITIVE_CATEGORIES = ['wellbeing', 'heart', 'body', 'complaints'] as const
@@ -72,17 +68,8 @@ export function diaryWithoutSensitive(entry: StoredDiaryEntry): StoredDiaryEntry
 }
 
 export const sensitiveInsight = (state: { ruleId: string }): boolean => SENSITIVE_INSIGHT_RULES.includes(state.ruleId)
-export const sensitiveMetric = (metric: StoredDecision['metric']): boolean => metric?.kind === 'diary' && (SENSITIVE_DIARY_FIELDS as readonly string[]).includes(metric.key)
-
-/** Eine Entscheidung ohne gesundheitsnahen Anlass und ohne die Tagesangabe, an der sie sich misst. */
-const unstamped = <T extends object>(value: T): T => withStamp(value as Entry, undefined) as T
-
-export function decisionWithoutSensitive(d: StoredDecision): StoredDecision {
-  const trigger = SENSITIVE_DECISION_TRIGGERS.includes(d.trigger)
-  const metric = sensitiveMetric(d.metric)
-  // Seine Kennung bleibt auch hier: Sonst schriebe jede Änderung am Zurückgehaltenen ins Konto.
-  return trigger || metric ? unstamped({ ...d, ...(trigger ? { trigger: 'other' as const } : {}), ...(metric ? { metric: null } : {}) }) : d
-}
+/** Wie `decisionWithoutPrivate`, auch ohne die Hälfte der Kennung, die davon handelt. */
+export const decisionWithoutSensitive = (d: StoredDecision): StoredDecision => dropKept(decisionWithoutPrivate(d))
 
 /** Die gesundheitsnahen Felder eines Körperwerts und des Profils. */
 export const SENSITIVE_BIOMETRICS = ['bodyFatPercent', 'restingHr'] as const
@@ -104,16 +91,13 @@ export function athleteWithoutSensitive(athlete: StoredAthlete): StoredAthlete {
     // Auch ihre Kennungen bleiben hier.
     profile: dropStamps('profile', { ...athlete.profile, restingHr: null }, athlete.profile, SENSITIVE_PROFILE),
     biometrics: athlete.biometrics.map((b) => dropStamps('biometrics', { ...b, bodyFatPercent: null, restingHr: null }, b, SENSITIVE_BIOMETRICS)).filter((b) => !showsNothing('biometrics', b)),
-    assessments: athlete.assessments.map((a) => (a.readiness ? unstamped({ ...a, readiness: null }) : a)),
+    assessments: athlete.assessments.map((a) => dropKept({ ...a, readiness: null })),
     observations: athlete.observations.filter((o) => !sensitive.has(o.key)),
     diary: athlete.diary.map(diaryWithoutSensitive),
     tage: athlete.tage && Object.fromEntries(Object.entries(athlete.tage).map(([day, lists]) => [day, only(lists, (key) => !isSensitiveKey(key))])),
     decisions: athlete.decisions.map(decisionWithoutSensitive),
     insightState: athlete.insightState.filter((s) => !sensitiveInsight(s)),
-    trainingBlocks: athlete.trainingBlocks.map((b) => ({
-      ...b,
-      completions: b.completions.map((c) => ({ ...c, avgHr: null, maxHr: null, pain: false })),
-    })),
+    trainingBlocks: athlete.trainingBlocks.map((b) => dropKeptFields('trainingBlocks', { ...b, completions: b.completions.map(completionWithoutPrivate) })),
   }
 }
 

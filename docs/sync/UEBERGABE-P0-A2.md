@@ -21,7 +21,7 @@ Geht dem nächsten Abschnitt vor. **Keine Abnahme, nicht in `cloud/integration` 
 | Abgleich, Löschen, Kasse ohne Browser | 929 von 929 wie erwartet, davon zwei bekannte Reste der ausgelieferten App |
 | Abgleich, Löschen, Freigaben mit Browser | 492 von 492 |
 | Zufallsläufe ab 970000 | 899 von 900, **970043 ist ein echter stiller Verlust**, siehe unten |
-| Alle übrigen Bereiche | läuft |
+| Restkette an `a617c6f8` (gemeldet von P0-A4) | 6573 wie erwartet, 94 übersprungen, 3 rot, davon 2 nur unter Last; der dritte war das Startpaket mit 1519 KB |
 
 **Offener stiller Verlust (970043): Körperwerte, und ebenso das Profil (Fall mit der Körpergrösse).** Körperfett 14 % steht im Konto. Gerät A leert ihn, Gerät B trägt 14 neu ein, Gerät C hat ohne Netz 14 auf 15 geändert. C überschreibt die neue 14 ohne Frage: Bei Körperwerten werden nur Werte verglichen, und das Konto sieht für C unverändert aus. Im Tagebuch hat jeder Eintrag eine Kennung, dort wird gefragt. Fester Fall mit Gegenprobe: `bekannte-reste` («gleich wieder eingetragen»), als erwarteter Fehler. Behebung: Tagesregel auch für Körperwerte, Auftrag dazu: [AUFTRAG-KOERPERWERTE.md](AUFTRAG-KOERPERWERTE.md). Nicht begonnen; die Verdichtungen dieser Sitzung reichten dafür nicht. **Bis dahin kein Abschluss von P0-A2.**
 

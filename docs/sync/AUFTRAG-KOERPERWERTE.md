@@ -33,7 +33,7 @@ Zu den Fassungen 43 und 54, zu Widerruf, Team, Zurückspielen und alter App gibt
 
 ### Bekannte Reste
 
-- **Zurückgehaltenes:** Ohne Einwilligung trägt ein Termin mit Befinden oder eine Entscheidung mit gesundheitsnahem Anlass keine Kennung. Dort gilt weiter nur der Inhalt.
+- **Zurückgehaltenes (KE, MT-1, MT-2):** Hängt an einem Vergleichsstück Gesundheitsnahes (Termin mit Tagesform, Entscheidung mit gesundheitsnahem Anlass, Erledigung mit Puls oder Beschwerden), hat die Kennung zwei Hälften, `reist~bleibt` (`domain/travelling.ts`). Eine rein gesundheitsnahe Eingabe ändert nur die zweite, und die geht ohne Einwilligung nicht ins Konto.
 - **Überflüssige Frage** (Startwert 2100217): Zu einem Körperwert erscheint eine Frage, in der auf der anderen Seite nichts steht. Verloren geht nichts. Der Stand davor (`a617c6f8`) verhält sich gleich.
 
 ## Nachtrag: ganze Datensätze (Schema 56)
@@ -49,7 +49,13 @@ Messergebnis, Trainingseinheit, Termin, Mahlzeit und alles Übrige, das als Ganz
 | 47 Prüfdateien mit Browser | 599 wie erwartet, 1 übersprungen, 2 rot; danach 20 davon erneut am Endstand: 308 wie erwartet, 1 übersprungen |
 | Zufallsläufe ab 2400000 | 900 von 900 |
 
-Die zwei roten: Die Rundreise Export und Import (`r11-integritaet:421`) ist behoben, ein neuer Eintrag bekommt keine Kennung mehr. **Offen: `loading.spec.ts`, Startpaket 1523 KB bei erlaubten 1500.** Der Stand davor (`a617c6f8`) hatte schon 1519 KB. Ob gekürzt oder die Grenze angehoben wird, entscheidet der Betreiber.
+Diese Zahlen gelten für `97e5a7a2`. Die zwei roten (Rundreise Export und Import, Startpaket 1523 KB) sind behoben: Ein neuer Eintrag bekommt keine Kennung, und die Übersicht vor dem ersten Ergebnis wird nachgeladen (1467 KB).
+
+| Prüfung mit geteilter Kennung (KE, MT-1, MT-2; Nachbau) | Ergebnis |
+|---|---|
+| 161 Prüfdateien ohne Browser | 2759 wie erwartet, 13 übersprungen, 1 wegen Speichermangel abgebrochen (`tagesregel-modell`), einzeln wiederholt: wie erwartet |
+| Zufallsläufe der Fremdprüfung ab 5000, ein Konto | Datensätze 250 von 250, Körperwerte 250 von 250 |
+| Zufallsläufe im Team, `sync-zufall` ab 2500000, Prüfdateien mit Browser | beim Festhalten dieses Stands noch nicht fertig |
 
 # Der ursprüngliche Auftrag
 

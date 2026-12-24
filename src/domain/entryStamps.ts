@@ -1,4 +1,5 @@
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
+import { travelling } from './travelling'
 import { DOC_AREAS, SERIES_AREAS, STAMPS, entriesOf, fieldsOf, hashOf, isFieldArea, withList, type Entry, type FieldArea, type RecordArea } from './syncRecords'
 
 /**
@@ -16,8 +17,11 @@ import { DOC_AREAS, SERIES_AREAS, STAMPS, entriesOf, fieldsOf, hashOf, isFieldAr
  * Kennungen nebeneinander (`a+b`): Wer nur eine davon kannte, wird gefragt.
  *
  * Was als Ganzes verglichen wird (Messergebnis, Einheit, Termin, Mahlzeit …), trägt unter demselben Namen eine einzige
- * Kennung für den ganzen Datensatz (ab Version 56). Ohne Einwilligung reist sie mit: Sie sagt, DASS jemand den Datensatz
- * änderte, nicht was.
+ * Kennung für den ganzen Datensatz (ab Version 56).
+ *
+ * Hängt am selben Stück etwas, das ohne Einwilligung nicht reisen darf (`travelling.ts`), hat die Kennung zwei Hälften:
+ * `reist~bleibt`. Eine rein gesundheitsnahe Eingabe ändert nur die zweite, und die verlässt das Gerät nicht ohne
+ * Einwilligung. Sonst verriete das Konto, dass, wann und woran jemand etwas Gesundheitsnahes eintrug.
  *
  * Rein: kein Speicher, kein Netz. Neue Kennungen gibt der Aufrufer.
  */
@@ -27,6 +31,26 @@ const STAMPED = ['biometrics', 'trainingBlocks'] as const
 /** Bereiche, deren Datensätze als Ganzes eine tragen. */
 const WHOLE = [...DOC_AREAS, ...SERIES_AREAS].filter((area) => !isFieldArea(area))
 type Stamps = Map<string, string>
+
+const halves = (stamp: string | undefined): [string, string] => {
+  const [open = '', kept = ''] = (stamp ?? '').split('~')
+  return [open, kept]
+}
+const stampFrom = (open: string, kept: string): string | undefined => (kept ? `${open}~${kept}` : open) || undefined
+/** Nur die Hälfte, die reist. */
+const openHalf = (stamp: string | undefined): string | undefined => halves(stamp)[0] || undefined
+/** `stamp` samt der zurückgehaltenen Hälfte von `from`, wo sie selbst keine trägt. */
+const withKept = (stamp: string | undefined, from: string | undefined): string | undefined => stampFrom(halves(stamp)[0], halves(stamp)[1] || halves(from)[1])
+
+/** Die Kennung nach einer Eingabe an einem Vergleichsstück: je Hälfte neu, was sich dort änderte. */
+function entered(area: RecordArea, key: string, was: unknown, is: unknown, stamp: string | undefined, id: () => string): string | undefined {
+  if (hashOf(was) === hashOf(is)) return stamp
+  if (is === undefined) return id()
+  const [open, kept] = halves(stamp)
+  const hides = (v: unknown) => hashOf(v) !== hashOf(travelling(area, v, key))
+  const shown = hashOf(travelling(area, was, key)) !== hashOf(travelling(area, is, key))
+  return stampFrom(shown ? id() : open, !shown || hides(was) || hides(is) ? id() : kept)
+}
 
 /** Die Kennung je Feld; Felder ohne Kennung fehlen. */
 export function stampsOf(area: FieldArea, value: Entry, fields = fieldsOf(area, value)): Stamps {
@@ -73,8 +97,9 @@ export const stampOf = (value: Entry): string | undefined => (typeof value[STAMP
 /** Fingerabdruck eines ganzen Datensatzes: Inhalt und Kennung. Ohne Kennung ist es der Inhalt allein, wie vor Version 56. */
 export const printOf = (value: Entry): string => (stampOf(value) ? `${hashOf(value)}@${stampOf(value)}` : hashOf(value))
 
-/** Ob der Datensatz so ist, wie der gemeinsame Stand sagt. Fehlt ihm die Kennung (zurückgehalten, `sensitiveData.ts`), entscheidet der Inhalt. */
-export const matches = (value: Entry, print: string): boolean => printOf(value) === print || (!stampOf(value) && sameButStamp(value, print))
+/** Ob der Datensatz so ist, wie der gemeinsame Stand sagt. */
+export const matches = (value: Entry, print: string): boolean => printOf(value) === print
+/** Dasselbe nur nach dem Inhalt. */
 export const sameButStamp = (value: Entry, print: string): boolean => print !== '' && hashOf(value) === print.split('@')[0]
 
 export function withStamp(value: Entry, stamp: string | undefined): Entry {
@@ -87,11 +112,35 @@ export function withStamp(value: Entry, stamp: string | undefined): Entry {
  * Eine Eingabe am ganzen Datensatz. Unverändertes behält die Kennung, die es hatte. Ein neuer braucht keine, ihn kennt noch
  * niemand; `returned`: Er war gelöscht und ist wieder da.
  */
-const enterWhole = (was: Entry | undefined, is: Entry, returned: () => boolean, id: () => string): Entry =>
-  was ? withStamp(is, hashOf(was) === hashOf(is) ? stampOf(was) : id()) : returned() ? withStamp(is, id()) : is
+const enterWhole = (area: RecordArea, was: Entry | undefined, is: Entry, returned: () => boolean, id: () => string): Entry =>
+  was || returned() ? withStamp(is, entered(area, '', was, is, was && stampOf(was), id)) : is
 
 /** Beide Seiten tragen denselben Wert: beide Einträge gelten. */
-export const joinStamps = (a: string | undefined, b: string | undefined): string | undefined => (!a || !b || a === b ? a || b : [...new Set([...a.split('+'), ...b.split('+')])].sort().join('+'))
+export function joinStamps(a: string | undefined, b: string | undefined): string | undefined {
+  const join = (x: string, y: string) => [...new Set([...x.split('+'), ...y.split('+')])].filter(Boolean).sort().join('+')
+  const [mine, theirs] = [halves(a), halves(b)]
+  return stampFrom(join(mine[0], theirs[0]), join(mine[1], theirs[1]))
+}
+
+/** Ein ganzer Datensatz ohne die Hälfte der Kennung, die hier bleibt, und das Gegenstück dazu. */
+export const dropKept = <T extends object>(value: T): T => withStamp(value as Entry, openHalf(stampOf(value as Entry))) as T
+export const restoreKept = <T extends object>(value: T, from: T): T => withStamp(value as Entry, withKept(stampOf(value as Entry), stampOf(from as Entry))) as T
+
+/** Dasselbe für einen Plan, dessen Erledigungen je eine Kennung tragen. */
+export function dropKeptFields<T extends object>(area: FieldArea, value: T): T {
+  if (!(STAMPS in value)) return value
+  return withStamps(area, value as Entry, new Map([...stampsOf(area, value as Entry)].flatMap(([key, stamp]) => (openHalf(stamp) ? [[key, openHalf(stamp)!] as const] : [])))) as T
+}
+export function restoreKeptFields<T extends object>(area: FieldArea, value: T, from: T): T {
+  if (!(STAMPS in from)) return value
+  const stamps = stampsOf(area, value as Entry)
+  const there = stampsOf(area, from as Entry)
+  for (const key of fieldsOf(area, value as Entry).keys()) {
+    const stamp = withKept(stamps.get(key), there.get(key))
+    if (stamp) stamps.set(key, stamp)
+  }
+  return withStamps(area, value as Entry, stamps) as T
+}
 
 /** Ohne die Kennungen dieser Felder: Was nicht reisen darf, verrät auch nicht, dass es da ist. */
 export function dropStamps<T extends object>(area: FieldArea, value: T, from: T, keys: readonly string[]): T {
@@ -127,7 +176,10 @@ export function enterFields(area: FieldArea, was: Entry | undefined, is: Entry, 
   const changed = [...new Set([...then.keys(), ...now.keys()])].filter((key) => hashOf(then.get(key)) !== hashOf(now.get(key)))
   if (changed.length === 0 && is[STAMPS] === was?.[STAMPS]) return is
   const stamps = was ? stampsOf(area, was, then) : new Map<string, string>()
-  for (const key of changed) stamps.set(key, id())
+  for (const key of changed) {
+    const stamp = entered(area, key, then.get(key), now.get(key), stamps.get(key), id)
+    if (stamp) stamps.set(key, stamp)
+  }
   return withStamps(area, is, stamps)
 }
 
@@ -136,9 +188,9 @@ export function enterFields(area: FieldArea, was: Entry | undefined, is: Entry, 
  * dazwischen nichts mitbekam, aus wie «nichts geändert» (Startwert 970043). `fields` leer: der ganze Datensatz.
  */
 export function restamp(area: RecordArea, value: Entry, fields: readonly string[], id: string): Entry {
-  if (!isFieldArea(area)) return withStamp(value, id)
+  if (!isFieldArea(area)) return withStamp(value, withKept(id, stampOf(value)))
   const stamps = stampsOf(area, value)
-  for (const key of fields.length > 0 ? fields : fieldsOf(area, value).keys()) stamps.set(key, id)
+  for (const key of fields.length > 0 ? fields : fieldsOf(area, value).keys()) stamps.set(key, withKept(id, stamps.get(key))!)
   return withStamps(area, value, stamps)
 }
 
@@ -164,7 +216,7 @@ export function stampEntries(before: StoredData, after: StoredData, newId: () =>
       const was = entriesOf(old, area)
       let any = false
       const list = [...entriesOf(athlete, area)].map(([key, entry]) => {
-        const stamped = was.get(key) === entry ? entry : isFieldArea(area) ? enterFields(area, was.get(key), entry, id) : enterWhole(was.get(key), entry, () => old.deletions.some((m) => m.gone && m.area === area && m.id === key), id)
+        const stamped = was.get(key) === entry ? entry : isFieldArea(area) ? enterFields(area, was.get(key), entry, id) : enterWhole(area, was.get(key), entry, () => old.deletions.some((m) => m.gone && m.area === area && m.id === key), id)
         any ||= stamped !== entry
         return stamped
       })

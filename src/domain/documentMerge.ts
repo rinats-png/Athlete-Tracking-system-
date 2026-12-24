@@ -1,5 +1,5 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
-import { dropStamps, keepStamps } from '@/domain/entryStamps'
+import { dropStamps, keepStamps, restoreKept, restoreKeptFields } from '@/domain/entryStamps'
 import { SENSITIVE_BIOMETRICS, SENSITIVE_PROFILE, SENSITIVE_DECISION_TRIGGERS, SENSITIVE_OBSERVATION_KEYS, sensitiveInsight, sensitiveMetric, showsNothing } from '@/domain/sensitiveData'
 import { markKey } from '@/domain/syncRecords'
 
@@ -29,14 +29,11 @@ export function withPrivateDiary(e: Diary, from: Diary): Diary {
   }
 }
 
-/** Mit dem Zurückgehaltenen blieb die Kennung des ganzen Datensatzes hier (`sensitiveData.ts`): Mit ihm kommt sie wieder. */
-const stampFrom = (d: { eintrag?: string }, from: { eintrag?: string }) => (!d.eintrag && from.eintrag ? { eintrag: from.eintrag } : {})
-
 /** Eine Entscheidung mit dem gesundheitsnahen Anlass und Messwert aus `from`, wo sie selbst keinen nennt. */
 export function withPrivateDecision(d: Decision, from: Decision): Decision {
   const trigger = d.trigger === 'other' && SENSITIVE_DECISION_TRIGGERS.includes(from.trigger)
   const metric = d.metric == null && sensitiveMetric(from.metric)
-  return trigger || metric ? { ...d, ...(trigger ? { trigger: from.trigger } : {}), ...(metric ? { metric: from.metric } : {}), ...stampFrom(d, from) } : d
+  return restoreKept(trigger || metric ? { ...d, ...(trigger ? { trigger: from.trigger } : {}), ...(metric ? { metric: from.metric } : {}) } : d, from)
 }
 
 /** Merkstände gesundheitsnaher Hinweise bleiben, wo sie stehen; die Reihenfolge ist die von `mergeDocuments`. */
@@ -108,7 +105,7 @@ export function adoptRemote(own: StoredAthlete, remote: StoredAthlete, withSensi
     biometrics: hidden.length === 0 ? measured : [...measured, ...hidden].sort((a, b) => b.measuredOn.localeCompare(a.measuredOn)),
     assessments: remote.assessments.map((a) => {
       const mine = assessments.get(a.id)
-      return !a.readiness && mine?.readiness ? { ...a, readiness: mine.readiness, ...stampFrom(a, mine) } : a
+      return mine ? restoreKept(!a.readiness && mine.readiness ? { ...a, readiness: mine.readiness } : a, mine) : a
     }),
     observations: weave(own.observations, remote.observations),
     insightState: withPrivateInsights(remote.insightState, own.insightState),
@@ -125,14 +122,16 @@ export function adoptRemote(own: StoredAthlete, remote: StoredAthlete, withSensi
       ...own.diary.flatMap((e) => (days.has(e.day) ? [] : (privateDiary(e) ?? []))),
     ],
     trainingBlocks: remote.trainingBlocks.map((b) => {
-      const mine = new Map((blocks.get(b.id)?.completions ?? []).map((c) => [completionKey(c), c]))
-      return {
+      const there = blocks.get(b.id)
+      const mine = new Map((there?.completions ?? []).map((c) => [completionKey(c), c]))
+      const full = {
         ...b,
         completions: b.completions.map((c) => {
           const own = mine.get(completionKey(c))
           return own ? { ...c, avgHr: c.avgHr ?? own.avgHr, maxHr: c.maxHr ?? own.maxHr, pain: c.pain || own.pain } : c
         }),
       }
+      return there ? restoreKeptFields('trainingBlocks', full, there) : full
     }),
   }
 }

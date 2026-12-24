@@ -37,7 +37,7 @@ const SCHEMA = [...new Set(paths(storedDataSchema as unknown as Node).filter((p)
 const listed = (kind: 'geht' | 'nah' | 'bleibt') => Object.entries(FELDER).flatMap(([parent, f]) => (f[kind]?.split(' ') ?? []).map((name) => (parent ? `${parent}.${name}` : name)))
 
 /** Angaben, an denen eine Einordnung hängt: hier die harmlosen, damit die Einträge selbst stehen bleiben. */
-const HARMLESS: Record<string, string> = { 'observations[].key': 'y_balance_composite', 'insightState[].ruleId': 'stale_test', 'decisions[].trigger': 'plateau', 'decisions[].metric.kind': 'test' }
+const HARMLESS: Record<string, string> = { 'observations[].key': 'y_balance_composite', 'insightState[].ruleId': 'stale_test', 'decisions[].trigger': 'plateau', 'decisions[].metric.kind': 'test', 'trainingBlocks[].eintrag{}': 'k1' }
 
 /** Ein Athlet, an dem jedes Feld gesetzt ist. */
 function filled(): StoredAthlete {

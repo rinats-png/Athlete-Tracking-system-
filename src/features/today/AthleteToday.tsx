@@ -12,7 +12,6 @@ import { sessionThumbImage } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { OverviewScreen } from '@/features/overview/OverviewScreen'
 import { CheckInPanel } from './CheckInPanel'
 import { athleteToday } from '@/domain/performanceView'
 import { basisGaps } from '@/features/shared/basisLine'
@@ -37,6 +36,8 @@ import { localDay } from '@/domain/diary'
 // Das Kennzeichen «fachlich noch nicht geprüft» samt Regelregister wird
 // nachgeladen — «Heute» liegt im Startpaket (Grenze 1100 KB).
 const ReviewChip = lazy(() => import('@/features/plan/ReviewMark').then((m) => ({ default: m.ReviewChip })))
+// Nur vor dem ersten bewerteten Ergebnis zu sehen: nicht im Startpaket (Texte im Hauptwörterbuch).
+const OverviewScreen = lazy(() => import('@/features/overview/OverviewScreen').then((m) => ({ default: m.OverviewScreen })))
 // Die vier Schnellstarts ebenso; der Platzhalter hält ihre Höhe, damit nichts springt.
 const QuickStarts = lazy(() => import('./QuickStarts'))
 const quickFallback = (className: string) => <div className={`${className} h-[106px]`} aria-hidden />
@@ -64,7 +65,9 @@ export function AthleteToday() {
           <MeasureCard titleAs="p" />
           {locked && <div className="mt-3"><PlanLockedNotice block={locked} /></div>}
         </div>
-        <OverviewScreen />
+        <Suspense fallback={<div aria-busy="true" className="min-h-[70vh]" />}>
+          <OverviewScreen />
+        </Suspense>
         <Suspense fallback={quickFallback('mt-5')}>
           <QuickStarts className="mt-5" />
         </Suspense>
