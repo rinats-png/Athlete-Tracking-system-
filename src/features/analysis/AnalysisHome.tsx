@@ -1,6 +1,4 @@
 import { levelText } from '@/features/shared/levelText'
-import { AxisFocusText, axisFocusTitle } from '@/features/overview/AxisFocusText'
-import { axisFocus, shownStrengths as strengthsToShow } from '@/domain/insights'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -11,7 +9,6 @@ import { Button } from '@/components/ui/Button'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { RatingWord } from '@/features/shared/RatingScale'
 import { unratedAxesBlocking } from '@/domain/performanceScore'
 import { BenchmarkRow } from '@/features/shared/BenchmarkRow'
 import { useLocale } from '@/features/shared/useLocale'
@@ -24,12 +21,14 @@ import { getTest } from '@/data/testCatalog'
 import { axisLabel } from '@/data/profileAxes'
 import { Schwerpunkte } from '@/features/profil/Schwerpunkte'
 import { radarProfile } from '@/lib/scoring'
+import { AussagenListe, leerText, useStaerken } from '@/features/shared/StaerkenListe'
+import type { Aussage } from '@/domain/staerken'
 import { requirementGap } from '@/domain/requirementGap'
 
 
 import { LeverPanel } from '@/features/overview/LeverPanel'
 import { nextTests } from '@/domain/nextTest'
-import { rateResult, ratingFromPercentile } from '@/domain/rating'
+import { rateResult } from '@/domain/rating'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { pick } from '@/i18n/pick'
 
@@ -48,6 +47,7 @@ export function AnalysisHome() {
   const sports = disciplineIdsOf(profile).map((id) => disciplineById(id)).filter((d): d is NonNullable<typeof d> => d != null)
 
   const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), profile.disciplineId, ratingContextOf(profile)), [data.results, profile])
+  const profil = useStaerken()
   const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
   const suggestion = useMemo(
     () =>
@@ -89,18 +89,16 @@ export function AnalysisHome() {
   }
 
   const unrated = unratedAxesBlocking(axes, 1)
-  const focus = axisFocus(axes, data.results)
-  const shownStrengths = strengthsToShow(axes, data.results)
-
   return (
     <>
       <ScreenHeader eyebrow={t('analysisHome.eyebrow')} title={t('analysisHome.title')} intro={t('analysisHome.intro')} />
       <AnalysisTabs active="profile" />
 
-      {/* Ein Blickfang: der niedrigste Stand. Darunter Stärken und Empfehlung. */}
-      <section className="panel mb-3 p-[18px]" data-testid="analysis-potential">
-        <h2 className="eyebrow">{t(axisFocusTitle(focus))}</h2>
-        <AxisFocusText focus={focus} unrated={unrated} size="mt-1.5 text-[27px] leading-[1.15] tracking-[-0.02em] text-ink" />
+      {/* Ein Blickfang: die Entwicklungsmöglichkeiten. Darunter Stärken und Empfehlung. */}
+      <section className="panel mb-3 pt-[18px] pb-2" data-testid="analysis-potential">
+        <h2 className="eyebrow px-4">{t('staerken.moeglichkeiten')}</h2>
+        <AussagenListe aussagen={profil.moeglichkeiten} leer={leerText(profil, t)} />
+        {profil.naechsterSchritt && unrated > 0 && <p className="px-4 pb-3 text-[13px] text-ink-secondary">{t('overview.unrated', { count: unrated })}</p>}
       </section>
 
       <Schwerpunkte className="mb-3" />
@@ -108,15 +106,7 @@ export function AnalysisHome() {
       <div className="grid gap-3 md:grid-cols-2 md:items-start md:gap-4">
         <Panel>
           <PanelHeader title={t('overview.strengths')} />
-          <ul className="divide-y divide-line">
-            {shownStrengths.map((f) => (
-              <li key={f.axisId} className="flex items-center justify-between gap-3 px-4 py-2.5">
-                <span className="text-[15px] font-medium">{axisLabel(f.axisId, t, locale)}</span>
-                <RatingWord level={ratingFromPercentile(f.score)} />
-              </li>
-            ))}
-            {shownStrengths.length === 0 && <li className="px-4 py-3 text-[13px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('overview.noStrengths')}</li>}
-          </ul>
+          <AussagenListe aussagen={profil.staerken} leer={t('staerken.keine')} />
         </Panel>
         <Panel float>
           <PanelHeader title={t('analysisHome.recommendation')} />
@@ -139,6 +129,16 @@ export function AnalysisHome() {
           )}
         </Panel>
       </div>
+
+      {[['staerken.fortschritte', profil.fortschritte], ['staerken.lagen', profil.lagen], ['staerken.offen', profil.offen]].map(([key, list]) =>
+        (list as Aussage[]).length ? (
+          <Panel className="mt-4" key={key as string}>
+            <PanelHeader title={t(key as string)} />
+            <AussagenListe aussagen={list as Aussage[]} />
+          </Panel>
+        ) : null,
+      )}
+      <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">{t('staerken.methode')}</p>
 
       <section className="mt-4 grid gap-4 lg:grid-cols-2">
         {sports.map((sport) => (

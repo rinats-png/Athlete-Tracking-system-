@@ -56,8 +56,8 @@ test('Achsen mit Messwerten statt belegter Achsen; Median-Hinweis ohne Grössenv
   const belegt = /belegt|evidenced|étayé|onderbouwd|belagd|belagt|dokumentert/i
   const periode = /Trainingsperiode|training block|bloque de entrenamiento|bloc d'entraînement|trainingsblok|träningsblock|træningsblok|treningsblokk/i
   for (const sprache of SPRACHEN) {
-    expect.soft(oberflaeche(sprache, 'insights.noFindings'), sprache).toBeTruthy()
-    expect.soft(oberflaeche(sprache, 'insights.noFindings'), sprache).not.toMatch(belegt)
+    expect.soft(oberflaeche(sprache, 'staerken.leer'), sprache).toBeTruthy()
+    expect.soft(oberflaeche(sprache, 'staerken.leer'), sprache).not.toMatch(belegt)
     expect.soft(oberflaeche(sprache, 'compare.group.medianHint'), sprache).toBeTruthy()
     expect.soft(oberflaeche(sprache, 'compare.group.medianHint'), sprache).not.toMatch(periode)
   }
@@ -120,11 +120,11 @@ test('Achsen mit Messwerten heissen nicht «belegt» (Balance, Stärken)', () =>
   const words = { de: 'belegte Achsen', en: 'evidenced axes', fr: 'axes étayés', nl: 'onderbouwde assen', sv: 'belagda axlar', da: 'belagte akser', nb: 'belagte akser' }
   for (const [lang, word] of Object.entries(words)) {
     const extra = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf8'))
-    const base = JSON.parse(readFileSync(`src/i18n/${lang}.json`, 'utf8'))
     const find = (o: Record<string, unknown>, key: string): string[] => Object.entries(o).flatMap(([k, v]) => (k === key ? [String(v)] : v && typeof v === 'object' ? find(v as Record<string, unknown>, key) : []))
     // Die Ausgewogenheit ist samt Leertext entfallen (Betreiberentscheid 03).
+    const base = JSON.parse(readFileSync(`src/i18n/${lang}.json`, 'utf8'))
     expect([...find(base, 'balanceTooFew'), ...find(extra, 'balanceTooFew')], lang).toEqual([])
-    const texts = find(base, 'noStrengths')
+    const texts = find(extra, 'leer')
     expect(texts, lang).toHaveLength(1)
     for (const text of texts) expect(text, lang).not.toContain(word)
   }

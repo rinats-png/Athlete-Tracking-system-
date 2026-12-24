@@ -127,7 +127,7 @@ type T = (key: string, options?: Record<string, unknown>) => string
 function subjectLabel(insight: Insight, t: T, locale: ReturnType<typeof useLocale>): string {
   const test = getTest(insight.subject)
   if (test) return pick(test.name, locale)
-  if (['measure_missing_axis', 'deepen_axis', 'benchmark_gap'].includes(insight.ruleId)) {
+  if (['measure_missing_axis', 'deepen_axis'].includes(insight.ruleId)) {
     return axisLabel(insight.subject, (k) => t(k), locale)
   }
   return insight.subject

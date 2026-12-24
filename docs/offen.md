@@ -101,6 +101,19 @@ Gebaut, nicht abgenommen. «Powerlifting Peaking» und «HYROX Performance» las
 | Schon verschickte Zuweisungen dieser zwei Pläne lassen sich nicht mehr annehmen; die Trainerliste zeigt das nicht | Koordination (zur Kenntnis) |
 | Für HYROX und Wettkampf in etwa 10 Wochen bleibt als Vorschlag nur der Grundlagenplan | Fachperson |
 
+## Stand 23.12. — Stärken und Entwicklungsmöglichkeiten (`cloud/b-staerken`, [Vorgabe](sprint/STAERKEN.md))
+
+- Gebaut und gezielt geprüft (nur Chromium); der volle Lauf dieses Zweigs steht aus. Nicht abgenommen.
+- Keine geprüfte Norm im Bestand: aus Gruppen folgt noch nie ein Etikett, nur die Lage in Worten.
+- Die Viertelgrenze bei Norm und die Anforderungsschwelle 0,7 sind Festlegungen ohne Quelle.
+- Wartet auf: Bewertung A (Vorgabe und Bau). `abnahme-trainer-formeln.spec.ts:63` ist schon auf e79ff7ad rot.
+
+Nachtrag (zweite Runde): Prüfbefunde 2–6 behoben; nicht abgenommen. Offen:
+- Befund 1 («Veränderung hält an») wartet auf `cloud/b-gestuetzt` in `cloud/integration`.
+- Gegenprüfung aa5fa86b: Ja bis auf Befund 1. Integration (formkurve-Stand) erneut eingemischt; Neuzugänge nennen die Vergleichsgruppe, ein offenes Ziel behält den Schwerpunkt neben dem Rückgang.
+- Schon auf `cloud/integration` rot: `profile-context:252`. Unter Last gelegentlich rot: `umbau-w3-nav:178`, `r11Performance:67`.
+- Empfehlung der Prüfung, offen: Die Hebel-Liste nummeriert weiter über verschiedene Vergleichsgruppen.
+
 ## Stand 23.12. — Rechenwege S-4, S-5, S-8 und S-11 (`cloud/b-stichprobe`)
 
 Umgesetzt und fachlich gegengeprüft ohne Auflage (Stand 62a28368; Barrierefreiheit dort nicht geprüft), nicht abgenommen: «% des besten Werts» nur mit echtem Nullpunkt und positiven Werten; der Termin der nächsten Messung zählt Kalendertage ab dem Ortstag, überall derselbe Tag. Der Server braucht dafür keine Zeitzone. Testkarte, Wiederholungsplaner, Testbatterie und Testvorschläge rechnen Alter und Fälligkeit mit denselben Funktionen (`daysSince`, `retestDue`); die Tage bis zum Retest kommen überall aus `daysToRetest`.
@@ -1068,6 +1081,7 @@ Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NE
 | Ziele: Dieser Zweig lässt unbrauchbare Messungen nicht zählen, `cloud/b-entwicklung` sperrt «erreicht» bei verschiedenen Ausführungen. Beide Regeln gelten zusammen und treffen sich in `testGoal.ts` | Zusammenführung |
 | Schranke 0,7 bei der Schwimmschwelle und Lasthinweis beim Sprungprofil sind Festlegungen von KYDON | Fachprüfung |
 | Rechnungen ausserhalb von `src/domain`, S-7, S-9, S-10 (gebaut auf `cloud/b-domainrechnen`): Tempo und Dauer nach dem Lauf aus den gemessenen Sekunden; Dezimalzeichen im CSV-Import aus der ganzen Datei, auch Schweizer Schreibweise (1'234.5); weiter offen: eine unlesbare Zelle neben einer lesbaren wird beim Import nicht gemeldet, und der Aktivitätsimport macht aus «k. A.» eine 0; Energieverfügbarkeit nur aus abgeschlossenen Tagen mit mehr als 0 kcal, unter 4 von 7 Tagen «zu wenig Einträge» | Gegenprüfung Sitzung Regression |
+| Laufform vorläufig (gebaut auf `cloud/b-laufform-vorlaeufig`): Von Tag 28 bis 84 des Verlaufs steht «vorläufig» an der Form und an jeder Zahl des Befunds, die aus dem Formmodell stammt (auch «Anstieg» beim Umfangssprung), beim Belastungsbefund schon in der Aussage, mit Tag und Grund, weil der geschätzte Startwert noch nachwirkt (13 % am Tag 84). Am Rechenweg ist nichts geändert. Fälle: `tests/laufform-vorlaeufig.spec.ts` | Gegenprüfung durch eine andere Sitzung |
 | S-12 Zeitfeld (`cloud/b-domainrechnen`): dreistellige Sekunden werden beim Tippen nicht mehr umgelegt (600 s waren 60 s, 755 s waren 215 s). Früher so gespeicherte Zeiten lassen sich nicht erkennen und bleiben. «1,5» im Minutenfeld sind 1:30 (kam in Chromium als 15 an), Unlesbares wird am Feld gemeldet; ebenso berichtigt: Temperatur am Testtag und Gramm in der Lebensmittelsuche (21,5 wurde 215). | Gegenprüfung durch eine andere Sitzung |
 | Zahlenfelder (`cloud/b-ganzzahlfelder`): `type="number"` ist überall durch das gemeinsame Feld `CheckedNumberInput` ersetzt. «7,5» bleibt stehen, wird am Feld gemeldet und nicht gespeichert; Einheiten pro Woche nehmen 2,5. Getippte fremde Zeichen («1'5», «1:30», «100kg») fallen nirgends mehr still weg: sie bleiben stehen, werden gemeldet und halten das Speichern von Test, Gruppentest, Kiosk und Trainingslog auf; in freiwilligen Feldern von Profil und Tagebuch gilt die Angabe bis zur Berichtigung als leer. Wächter: `tests/ganzzahlfelder.spec.ts` | Gegenprüfung durch eine andere Sitzung |
 | Minuten mit Nachkommastelle (Player, eigene Pläne, Stationszeit): Der Speicher nimmt nur ganze Minuten, die Datenbank bei der Dauer ebenso. Darum gemeldet statt angenommen. Sollen halbe Minuten gelten, braucht es eine Schemaänderung und eine Migration | Entscheid Koordination oder Betreiber |

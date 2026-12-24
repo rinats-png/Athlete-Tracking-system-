@@ -37,7 +37,7 @@ export interface RequirementRow {
   requirement: number | null
   /** Perzentil gegenüber der Referenz, 0–100. Null ohne Referenz. */
   score: number | null
-  /** Vergleichsgruppe hinter `score` und Datum der jüngsten Messung darin. */
+  /** Vergleichsgruppe hinter `score` (Zeilen können verschiedene haben) und Datum der jüngsten Messung darin. */
   basis?: AxisBasis | null
   scoredAt?: string | null
   /** Ob die Achse als offen gilt — siehe OPEN_AXIS_MIN_REQUIREMENT / _MAX_SCORE. */

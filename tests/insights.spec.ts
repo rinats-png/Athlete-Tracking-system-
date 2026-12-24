@@ -1,14 +1,10 @@
 import { expect, test } from '@playwright/test'
 import {
-  AXIS_GAP_THRESHOLD,
   RETEST_AFTER_DAYS,
-  limiters,
   nextAssessment,
   recommendations,
-  strengths,
   testsForDimension,
 } from '../src/domain/insights'
-import type { RadarAxis } from '../src/types/domain'
 import type { StoredAssessment, StoredResult } from '../src/lib/store/localStore'
 
 /**
@@ -17,15 +13,6 @@ import type { StoredAssessment, StoredResult } from '../src/lib/store/localStore
  * Trainingsplan. Sie prüft ausserdem, dass jeder Hinweis nur so stark
  * auftritt, wie er belegt ist.
  */
-
-const axis = (dimension: string, score: number | null): RadarAxis =>
-  ({
-    dimension,
-    score,
-    testCount: score == null ? 0 : 1,
-    latestPerformedAt: score == null ? null : '2026-04-01T09:00:00.000Z',
-    hasData: score != null,
-  }) as RadarAxis
 
 const result = (
   testSlug: string,
@@ -54,62 +41,14 @@ const result = (
 const fullProfile = { sex: 'male', birthDate: '1992-01-01' }
 const asOf = new Date('2026-05-01T12:00:00.000Z')
 
-test.describe('Limiter und Stärken', () => {
-  const axes = [
-    axis('max_strength', 80),
-    axis('relative_strength', 78),
-    axis('power', 76),
-    axis('endurance', 50),
-  ]
-  const results = [
-    result('back_squat_1rm', '2026-04-01', 165),
-    result('back_squat_1rm', '2026-04-10', 168),
-    result('cooper_12min', '2026-04-01', 2600),
-  ]
-
-  test('die deutlich schwächere Achse wird gefunden', () => {
-    const found = limiters(axes, results)
-    expect(found.map((f) => f.dimension)).toEqual(['endurance'])
-    expect(found[0].gapToMean).toBeLessThan(-AXIS_GAP_THRESHOLD)
-    // Eine Achse mit einer Messung darf nicht als gut belegt auftreten.
-    expect(found[0].evidence).toBe('weak')
-    expect(found[0].measurements).toBe(1)
-  })
-
-  test('verglichen wird gegen die übrigen Achsen, nicht gegen das Gesamtmittel', () => {
-    // Gesamtmittel wäre 71, Mittel der übrigen 78. Der Abstand muss der
-    // grössere sein, sonst erschiene die Achse künstlich weniger schwach.
-    const found = limiters(axes, results)
-    expect(found[0].gapToMean).toBeCloseTo(50 - 78, 1)
-  })
-
-  test('unter drei belegten Achsen wird nichts behauptet', () => {
-    expect(limiters([axis('max_strength', 80), axis('endurance', 40)], results)).toEqual([])
-    expect(strengths([axis('max_strength', 80), axis('endurance', 40)], results)).toEqual([])
-  })
-
-  test('ungemessene Achsen sind keine Limiter', () => {
-    const withGap = [...axes, axis('agility', null)]
-    expect(limiters(withGap, results).map((f) => f.dimension)).not.toContain('agility')
-  })
-
-  test('eine deutlich stärkere Achse wird als Stärke erkannt', () => {
-    const found = strengths(
-      [axis('power', 90), axis('max_strength', 60), axis('endurance', 58)],
-      results,
-    )
-    expect(found.map((f) => f.dimension)).toEqual(['power'])
-  })
-})
-
 test.describe('Hinweise', () => {
   test('fehlender Vergleichskontext steht ganz oben', () => {
-    const list = recommendations([], [], { sex: null, birthDate: null }, asOf)
+    const list = recommendations([], { sex: null, birthDate: null }, asOf)
     expect(list[0].kind).toBe('add_profile_data')
   })
 
   test('ungemessene Achsen werden mit konkreten Tests vorgeschlagen', () => {
-    const list = recommendations([], [], fullProfile, asOf)
+    const list = recommendations([], fullProfile, asOf)
     const missing = list.filter((r) => r.kind === 'measure_missing_axis')
     expect(missing).toHaveLength(6)
     for (const item of missing) {
@@ -121,7 +60,6 @@ test.describe('Hinweise', () => {
 
   test('eine veraltete Messung wird zur Wiederholung vorgeschlagen', () => {
     const stale = recommendations(
-      [],
       [result('back_squat_1rm', '2025-11-01', 165)],
       fullProfile,
       asOf,
@@ -133,7 +71,6 @@ test.describe('Hinweise', () => {
 
   test('eine frische Messung wird nicht zur Wiederholung vorgeschlagen', () => {
     const list = recommendations(
-      [],
       [result('back_squat_1rm', '2026-04-20', 165)],
       fullProfile,
       asOf,
@@ -142,16 +79,9 @@ test.describe('Hinweise', () => {
   })
 
   test('die Datenlage kommt vor der inhaltlichen Beobachtung', () => {
-    const axes = [
-      axis('max_strength', 80),
-      axis('relative_strength', 78),
-      axis('power', 76),
-      axis('endurance', 40),
-    ]
     const list = recommendations(
-      axes,
       [result('back_squat_1rm', '2026-04-20', 165), result('cooper_12min', '2026-04-20', 2400)],
-      fullProfile,
+      { ...fullProfile, testGoals: { back_squat_1rm: 200 } },
       asOf,
     )
     const limiterIndex = list.findIndex((r) => r.kind === 'address_limiter')
@@ -170,9 +100,8 @@ test.describe('Hinweise', () => {
     // für Übungen, Sätze oder Wiederholungen. Das prüft
     // `flags-emphasis.spec.ts` an seinem eigenen Datentyp.
     const list = recommendations(
-      [axis('max_strength', 80), axis('power', 78), axis('endurance', 40)],
       [result('back_squat_1rm', '2026-04-20', 165)],
-      fullProfile,
+      { ...fullProfile, testGoals: { back_squat_1rm: 200 } },
       asOf,
     )
     for (const item of list) {
@@ -248,7 +177,7 @@ test.describe('Hinweise im Bildschirm', () => {
     await openDemo(page)
     await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
 
-    await expect(page.getByText('Auffälligkeiten')).toBeVisible()
+    await expect(page.getByTestId('insights-findings')).toContainText(/Befund|Messung/i)
     await expect(page.getByText(/\d+ Messung(en)?/).first()).toBeVisible()
     // An der Empfehlung steht die Zahl der Messungen, nie eine Belegstärke.
     await expect(page.getByText(/gut belegt|eingeschränkt belegt|schwach belegt/i)).toHaveCount(0)

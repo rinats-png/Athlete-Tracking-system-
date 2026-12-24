@@ -11,7 +11,7 @@ import { daysTo, hasTarget, weeksAgainstTarget } from '../src/domain/weeklyPlan'
 import { availabilitySignals, newcomerSignals } from '../src/domain/availability'
 import { assessmentCoverage, basisSummary, dimensionRows, recentChanges } from '../src/domain/performanceView'
 import { meaningLines, paceFigure } from '../src/domain/meaning'
-import { limiters, nextAssessment, recommendations, strengths, testsForDimension } from '../src/domain/insights'
+import { nextAssessment, recommendations, testsForDimension } from '../src/domain/insights'
 import { dueTests, overdueTests, planRetest, suggestedIntervalDays } from '../src/domain/reminders'
 import { auditDeload, checkDose, checkDoseExtra, nextMonday, parseAmount, plannedDose, planFit, substitutes } from '../src/domain/library'
 import { deleteTemplate, deleteVersion, latestVersion, saveAsTemplate } from '../src/domain/planLibrary'
@@ -810,22 +810,9 @@ test('D-24 Tempo und Perzentil von 100', () => {
   }
 })
 
-test('D-25 Begrenzer, Stärken, nächster Termin, Empfehlungen', () => {
+test('D-25 nächster Termin, Empfehlungen', () => {
   const r = rng(125)
   const asOf = new Date('2026-04-15T12:00:00')
-  for (let n = 0; n < 200; n++) {
-    const axes = Array.from({ length: int(r, 2, 8) }, (_, i) => ({ axisId: `x${i}`, dimension: null, score: int(r, 0, 1000) / 10, testCount: int(r, 1, 4) }))
-    const own = axes.map((a) => ({ id: a.axisId, gap: r1(a.score - (sum(axes.map((b) => b.score)) - a.score) / (axes.length - 1)), m: a.testCount }))
-    const low = limiters(axes as never, [])
-    const high = strengths(axes as never, [])
-    if (axes.length < 3) {
-      expect([low.length, high.length]).toEqual([0, 0])
-      continue
-    }
-    expect(low.map((x) => x.gapToMean)).toEqual(own.filter((x) => x.gap <= -10).map((x) => x.gap).sort((a, b) => a - b))
-    expect(high.map((x) => x.gapToMean)).toEqual(own.filter((x) => x.gap >= 10).map((x) => x.gap).sort((a, b) => b - a))
-    for (const f of [...low, ...high]) expect(f.evidence).toBe(f.measurements >= 3 ? 'strong' : f.measurements === 2 ? 'moderate' : 'weak')
-  }
   for (let i = 0; i < 300; i++) {
     const day = add('2024-01-01', int(r, 0, 900))
     const interval = int(r, 1, 400)
@@ -835,7 +822,7 @@ test('D-25 Begrenzer, Stärken, nächster Termin, Empfehlungen', () => {
   expect(nextAssessment([], [], asOf).basis).toBe('none')
   expect(nextAssessment([], [amOrtstag('plank_hold', '2026-01-15')], asOf)).toMatchObject({ date: add('2026-01-15', 90), basis: 'last_result', overdue: false })
   expect(nextAssessment([], [amOrtstag('plank_hold', '2026-01-14')], asOf).overdue).toBe(true)
-  const rec = recommendations([], [amOrtstag('standing_broad_jump', add(TODAY, -120)), amOrtstag('sprint_10m', add(TODAY, -119))], { sex: null, birthDate: null }, asOf)
+  const rec = recommendations([amOrtstag('standing_broad_jump', add(TODAY, -120)), amOrtstag('sprint_10m', add(TODAY, -119))], { sex: null, birthDate: null }, asOf)
   expect(rec[0].kind).toBe('add_profile_data')
   expect(rec.filter((x) => x.kind === 'retest_stale').map((x) => x.values.days)).toEqual([120])
   expect(rec.map((x) => x.priority)).toEqual([...rec.map((x) => x.priority)].sort((a, b) => a - b))

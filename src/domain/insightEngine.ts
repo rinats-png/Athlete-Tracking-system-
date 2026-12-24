@@ -1,3 +1,5 @@
+import type { InsightProfile } from '@/domain/insights'
+import type { MaxAgeSettings } from '@/domain/testMaxAge'
 import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { getTest } from '@/data/testCatalog'
@@ -95,7 +97,9 @@ export interface InsightContext {
   axes: RadarAxis[]
   results: StoredResult[]
   assessments: StoredAssessment[]
-  profile: { sex: string | null; birthDate: string | null }
+  profile: InsightProfile
+  /** Eingestelltes Höchstalter der Ergebnisse. */
+  maxAge?: MaxAgeSettings
   /** Für das Änderungsurteil: dieselbe Person wie am Ergebnis. */
   ratingContext?: RatingContext
   diary: StoredDiaryEntry[]
@@ -148,7 +152,7 @@ function shift(day: string, delta: number): string {
 
 function fromRecommendation(kind: Recommendation['kind'], subjectOf: (r: Recommendation) => string, whyNow: string) {
   return (ctx: InsightContext): RuleHit[] =>
-    recommendations(ctx.axes, ctx.results, ctx.profile, new Date(`${ctx.today}T12:00:00Z`))
+    recommendations(ctx.results, ctx.profile, new Date(`${ctx.today}T12:00:00Z`), undefined, ctx.maxAge)
       .filter((r) => r.kind === kind)
       .map((r) => ({
         subject: subjectOf(r),
@@ -208,7 +212,7 @@ const benchmarkGap: InsightRule = {
   severity: 'notice',
   cooldownDays: 21,
   evaluate: (ctx) =>
-    fromRecommendation('address_limiter', (r) => r.dimension ?? 'axis', 'axis_below_rest')(ctx).map((h) => ({
+    fromRecommendation('address_limiter', (r) => r.suggestedTestSlugs[0], 'axis_below_rest')(ctx).map((h) => ({
       ...h,
       link: { kind: 'route', target: '/analyse' },
     })),

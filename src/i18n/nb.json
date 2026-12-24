@@ -821,10 +821,6 @@
     "axisUnmeasured": "ikke målt ennå",
     "strengths": "Dine styrker",
     "unrated": "Målte akser uten nivå: {{count}}. De tilgjengelige sammenligningsverdiene er ikke tilstrekkelige; hvert resultat oppgir årsaken.",
-    "noStrengths": "Styrker krever minst tre akser med et nivå.",
-    "potential": "Laveste nivå",
-    "potentialBody": "Laveste nivå sammenlignet med: {{group}}. Bare akser i den gruppen sammenlignes.",
-    "potentialUnmeasured": "Her mangler det fortsatt en måling med en verdi.",
     "openAnalysis": "Åpne analyse",
     "nextTest": "Neste anbefalte test",
     "lastResult": "Siste resultat",
@@ -850,8 +846,7 @@
     "startTests": "Anbefalt å starte med",
     "otherSports": "Flere idretter",
     "overdue_one": "{{count}} test forfalt",
-    "overdue_other": "{{count}} tester forfalt",
-    "potentialUnvalued": "Målt, men uten verdi. Historikken viser hvorfor."
+    "overdue_other": "{{count}} tester forfalt"
   },
   "diag": {
     "eyebrow": "Diagnostikk",
@@ -1167,7 +1162,8 @@
     "where": "Hva som følger av det, er ditt valg — sammen med treneren din.",
     "all": "Alle akser",
     "method": "Rekkefølgen er profilens, ikke en rangering: persentiler fra ulike sammenligningsgrupper kan ikke rangeres mot hverandre. «Åpen» er en regel fra KYDON uten studiekilde: krav fra {{req}} og persentil under {{score}}.",
-    "unrated": "Målt, men uten nivå:"
+    "unrated": "Målt, men uten nivå:",
+    "group": "Sammenligningsgruppe: {{group}}"
   },
   "competition": {
     "title": "Din konkurranse",

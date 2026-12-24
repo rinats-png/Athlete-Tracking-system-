@@ -712,7 +712,6 @@
       "newcomers": "Neuzugänge",
       "newcomersIntro": "Nach einem Termin eingeordnet — nicht nach sechs Monaten Hinschauen.",
       "newcomer": "seit {{days}} Tagen · {{results}} Messungen · {{covered}} von {{total}} Achsen belegt",
-      "limiter": "Fällt gegenüber den übrigen Achsen ab: {{axis}}",
       "noNewcomers": "Zurzeit kein Neuzugang — niemand mit erster Messung in den letzten {{days}} Tagen.",
       "compared": "Achsen mit Vergleich: {{axes}}"
     },
@@ -1890,7 +1889,7 @@
       "axis_unmeasured": "Zu dieser Achse gibt es noch keine Messung.",
       "test_old": "Die letzte Messung ist {{days}} Tage alt.",
       "single_measurement": "Die Achse steht auf einer einzigen Messung.",
-      "axis_below_rest": "Die Achse liegt {{gap}} Punkte unter dem Mittel deiner übrigen Achsen.",
+      "axis_below_rest": "Grundlage: $t(staerken.grundlage.{{grundlage}}).",
       "quality_flags_recent": "{{count}} von {{total}} Messungen der letzten 60 Tage tragen einen Vorbehalt.",
       "pr_beyond_noise": "Die neue Bestleistung liegt ausserhalb deiner Messschwankung.",
       "pr_within_noise": "Die neue Bestleistung liegt noch innerhalb deiner Messschwankung.",
@@ -1937,8 +1936,10 @@
         "body": "{{count}} von {{total}} jüngeren Messungen sind nicht voll gültig, etwa weil ein Maximaltest vielleicht nicht ausbelastet war. Die Werte bleiben, sie wiegen nur weniger."
       },
       "benchmark_gap": {
-        "title": "{{subject}} liegt unter deinen übrigen Achsen",
-        "body": "Abstand {{gap}} Punkte, gestützt auf {{measurements}} Messungen. Ein Befund über das Profil, kein Trainingsplan."
+        "title": "{{subject}}: Entwicklungsmöglichkeit",
+        "body": "Grundlage: $t(staerken.grundlage.{{grundlage}}). Ein Befund aus deinen Messungen, kein Trainingsplan.",
+        "title_entwicklung": "{{subject}}: Miss noch einmal.",
+        "body_entwicklung": "Aus einer einzelnen Messung folgt nur: noch einmal messen."
       },
       "performance_pr": {
         "title": "Neue Bestleistung: {{subject}}",
@@ -2879,6 +2880,7 @@
       "tooOld": "Der letzte importierte Lauf ist über ein Jahr her; die Auswertung umfasst nur die letzten 365 Tage.",
       "sourceNote": "Alle Werte werden aus deinen importierten Einheiten auf diesem Gerät berechnet.",
       "form": {
+        "estimatedRest": "Ohne eigenen Ruhepuls im Profil ist die Belastung von {{n}} Einheiten mit Puls geschätzt (angenommen: 50).",
         "title": "Formkurve",
         "sub": "Fitness und Ermüdung aus deiner Belastung",
         "words": {
@@ -2905,7 +2907,8 @@
         "gapDiary_other": "Davon {{count}} mit Training nur im Tagebuch: Diese Last fehlt hier und zählt erst, wenn die Einheit als Aktivität importiert ist.",
         "note": "Form = Fitness minus Ermüdung (Banister, 42 und 7 Tage). Die Belastung ist Dauer mal Pulsanteil zum Quadrat. KYDON-Regel, nicht wissenschaftlich geprüft: Die Grenzen der Wörter hat KYDON selbst gewählt. «Frisch» heißt nur weniger Belastung als zuvor und ist keine Freigabe.",
         "estimated": "Bei {{n}} Einheiten ohne Puls ist die Belastung geschätzt.",
-        "estimatedRest": "Ohne eigenen Ruhepuls im Profil ist die Belastung von {{n}} Einheiten mit Puls geschätzt (angenommen: 50)."
+        "early": "vorläufig",
+        "earlyNote": "Vorläufig: Der Verlauf beginnt mit einem geschätzten Startwert, der noch nachwirkt. Das ist Tag {{day}}; ab Tag {{end}} fällt dieser Hinweis weg (eigene Grenze von KYDON)."
       },
       "year": {
         "title": "Dein Jahr",
@@ -2933,6 +2936,8 @@
         "ringsAltNoGoal": "Wochen mit mindestens drei Läufen: {{hits}} von {{weeks}}"
       },
       "pred": {
+        "timeTotal": "Gerechnet mit der Gesamtzeit {{total}}; die Bewegungszeit war {{moving}}.",
+        "timeMoving": "Für diesen Lauf fehlt die Gesamtzeit: gerechnet mit der Bewegungszeit.",
         "title": "Rennprognose",
         "sub": "Aus deinem jüngsten Rennen der letzten 150 Tage, sonst deinem stärksten Lauf: VDOT {{vdot}} ({{km}} km am {{date}})",
         "half": "Halbmarathon",
@@ -2945,9 +2950,7 @@
           "safe": "Zurückhaltend"
         },
         "outlookText": "Dein Ziel {{target}} liegt gegenüber der Spanne {{low}} bis {{high}}.",
-        "note": "Die Zeiten sind eine Spanne, keine Zusage. Sie gelten für flache Strecken, gute Tage und passendes Training; Hitze, Gelände und Tagesform verschieben sie. Beim Marathon ist die Schätzung bei Freizeitläufern oft mindestens 10 Minuten zu schnell (Vickers & Vertosick 2016). Beide Enden der Spanne kommen aus demselben Lauf (oben mit Strecke und Datum): eines nach VDOT, eines nach Riegel.",
-        "timeTotal": "Gerechnet mit der Gesamtzeit {{total}}; die Bewegungszeit war {{moving}}.",
-        "timeMoving": "Für diesen Lauf fehlt die Gesamtzeit: gerechnet mit der Bewegungszeit."
+        "note": "Die Zeiten sind eine Spanne, keine Zusage. Sie gelten für flache Strecken, gute Tage und passendes Training; Hitze, Gelände und Tagesform verschieben sie. Beim Marathon ist die Schätzung bei Freizeitläufern oft mindestens 10 Minuten zu schnell (Vickers & Vertosick 2016). Beide Enden der Spanne kommen aus demselben Lauf (oben mit Strecke und Datum): eines nach VDOT, eines nach Riegel."
       },
       "pace": {
         "title": "Tempo bei gleichem Puls",
@@ -2975,14 +2978,14 @@
         "alt": "Läufe nach Wochentag"
       },
       "rec": {
+        "movingOnly": "Bewegungszeit",
+        "movingAlso": "bewegt {{time}}",
         "title": "Rekorde",
         "longest": "Längster Lauf",
         "week": "Stärkste Woche",
         "elev": "Meiste Höhenmeter",
         "early": "Frühester Start",
-        "month": "Stärkster Monat",
-        "movingOnly": "Bewegungszeit",
-        "movingAlso": "bewegt {{time}}"
+        "month": "Stärkster Monat"
       },
       "shoes": {
         "title": "Schuhe",
@@ -7121,12 +7124,6 @@
     }
   },
   "insights": {
-    "findings": "Auffälligkeiten",
-    "findingsHint": "Achsen, die deutlich über oder unter deinen übrigen liegen.",
-    "noFindings": "Zurzeit kein Befund. Verglichen werden nur Achsen mit Einstufung; es braucht mindestens drei davon.",
-    "findingsMethod": "Verglichen wird jede Achse gegen das Mittel der übrigen, nicht gegen das Gesamtmittel: sonst zieht eine schwache Achse ihren eigenen Bezugswert mit nach unten. KYDON-Regel, nicht wissenschaftlich geprüft: Eine Achse wird ab 10 Punkten Abstand zu den übrigen genannt. Ungemessene Achsen erscheinen nicht — fehlende Messung ist keine schwache Leistung.",
-    "limiterGap": "liegt {{gap}} Punkte unter deinen übrigen Achsen",
-    "strengthGap": "liegt {{gap}} Punkte über deinen übrigen Achsen",
     "basedOn_one": "{{count}} Messung",
     "basedOn_other": "{{count}} Messungen",
     "evidence": {
@@ -7150,7 +7147,8 @@
       "retest_stale": "Die letzte Messung liegt {{days}} Tage zurück. Sie beschreibt nicht mehr zwingend deinen heutigen Stand.",
       "deepen_axis": "{{dimension}} beruht auf einer einzigen Messung. Ein zweiter Wert zeigt, ob der erste die Regel oder der Ausreisser war.",
       "improve_data_quality": "{{count}} von {{total}} Messungen sind nur mit Vorbehalt lesbar — meist fehlt Körpergewicht oder der Test war vielleicht nicht ausbelastet.",
-      "address_limiter": "{{dimension}} liegt {{gap}} Punkte unter deinen übrigen Achsen, auf Basis von {{measurements}} Messungen. KYDON misst und ordnet ein; welche Schlüsse du fürs Training ziehst, entscheidest du oder dein Trainer.",
+      "address_limiter": "{{test}}: Entwicklungsmöglichkeit. Grundlage: $t(staerken.grundlage.{{grundlage}}). KYDON misst und ordnet ein; welche Schlüsse du fürs Training ziehst, entscheidest du oder dein Trainer.",
+      "address_limiter_entwicklung": "{{test}}: schlechter als in früheren Messungen. Wiederhole die Messung, bevor du etwas daraus ableitest.",
       "measure_missing_axis_unvalued": "{{dimension}}: gemessen, aber ohne Wert. Den Grund zeigt der Verlauf."
     }
   },
@@ -7179,8 +7177,6 @@
     "emptyTitle": "Noch keine Messung",
     "emptyBody": "Absolviere den ersten Test, dann entsteht dein Leistungsprofil. Für Relativkraft und Perzentile brauchst du ausserdem Geschlecht, Geburtsdatum und Körpergewicht im Profil.",
     "completeProfile": "Profil vervollständigen",
-    "primaryLimiter": "Primärer Limiter",
-    "noLimiter": "Keine Achse fällt deutlich ab",
     "biggestChange": "Grösste Veränderung",
     "assessmentStatus": "Laufende Diagnostik",
     "plannedAhead": "vorgeschlagen",
@@ -8064,10 +8060,7 @@
       "several": "Offen sind: {{axes}}. Den Schwerpunkt wählst du."
     }
   },
-  "overview": {
-    "unmeasuredTitle": "Noch nicht gemessen",
-    "potentialNone": "Dafür braucht es mindestens zwei Achsen mit derselben Vergleichsgruppe."
-  },
+  "overview": {},
   "profilBezug": {
     "title": "Leistungsprofil",
     "choose": "Bezugsgrösse",
@@ -8161,5 +8154,49 @@
     "title": "Datenlage",
     "core": "{{measured}} von {{total}} Kerntests in den letzten {{months}} Monaten gemessen.",
     "rules": "Die Grenzen (zwei verschiedene Tage, die jüngere Messung höchstens 120 Tage alt, je Test anpassbar) sind KYDON-Regeln ohne wissenschaftliche Quelle."
+  },
+  "staerken": {
+    "grundlage": {
+      "entwicklung": "Entwicklung gegen deine früheren Messungen",
+      "ziel": "Dein eigenes Ziel",
+      "vergleich": "Vergleich mit einer Gruppe",
+      "anforderung": "Anforderung der Disziplin (Festlegung von KYDON)"
+    },
+    "gestiegen": "Besser geworden, mehr als der Messfehler.",
+    "gesunken": "Schlechter geworden, mehr als der Messfehler.",
+    "zielErreicht": "Eigenes Ziel {{goal}} erreicht (zuletzt {{current}}).",
+    "zielOffen": "Noch {{rest}} bis zum Ziel {{goal}}.",
+    "knapp": "Knapp: innerhalb der Messschwankung.",
+    "inGruppe": "{{lage}} · {{group}} (n = {{n}})",
+    "nicht_gemessen": "Noch nicht beurteilbar: nicht gemessen.",
+    "veraltet": "Noch nicht beurteilbar: zuletzt am {{datum}} gemessen, das ist zu alt.",
+    "leer": "Noch lässt sich keine Stärke und keine Entwicklungsmöglichkeit belegen.",
+    "schritt": {
+      "messen": "Miss zuerst einen Test.",
+      "wiederholen": "Wiederhole einen Test: Erst dann zeigt sich eine Veränderung.",
+      "ziel": "Setze bei einem Test ein Ziel.",
+      "veraltet": "Deine Messungen sind zu alt. Wiederhole einen Test."
+    },
+    "keine": "Hier gibt es zurzeit nichts Belegtes.",
+    "weitere": "Noch {{count}} weitere in der Analyse",
+    "moeglichkeiten": "Entwicklungsmöglichkeiten",
+    "fortschritte": "Fortschritte",
+    "lagen": "Lage in Vergleichsgruppen",
+    "offen": "Noch nicht beurteilbar",
+    "methode": "Jede Aussage nennt ihre Grundlage. Die Grundlagen werden nicht verrechnet und nicht gegeneinander gereiht. Aus der Lage in einer Gruppe folgt nur bei einer geprüften Norm eine Stärke oder Entwicklungsmöglichkeit. Die Grenze dafür (oberes oder unteres Viertel) ist eine Festlegung von KYDON ohne Studienquelle.",
+    "titel": "Stärken und Entwicklungsmöglichkeiten",
+    "trainer": "Entwicklungsmöglichkeit: {{tests}}",
+    "nochmal": "Miss noch einmal.",
+    "unveraendert": "Keine Veränderung nachweisbar: der Unterschied liegt in der üblichen Schwankung.",
+    "ohneUrteil": "Veränderung noch nicht beurteilbar.",
+    "nichtVergleichbar": "Die neueste Messung ist nicht vergleichbar.",
+    "verlauf": "Verlauf ohne Befund",
+    "ohneDisziplin": "Ohne gewählte Disziplin prüft KYDON keine Anforderungen.",
+    "kurz": {
+      "entwicklung": "schlechter",
+      "ziel": "Ziel offen",
+      "vergleich": "Lage"
+    },
+    "abgebrochen": "Die neueste Messung wurde abgebrochen."
   }
 }

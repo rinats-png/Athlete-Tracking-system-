@@ -4,20 +4,21 @@ import { getTest } from '@/data/testCatalog'
 import { procedureFor } from '@/data/testProcedure'
 import { disciplineById } from '@/data/sportProfiles'
 import { MIN_POINTS_FOR_VERDICT } from '@/domain/change'
-import { referencesForTest } from '@/domain/testModel'
+import { gapKey } from '@/domain/gapKey'
+
+export { gapKey }
 import { nextTests } from '@/domain/nextTest'
 import type { NextTestInput, NextTestSuggestion } from '@/domain/nextTest'
 import type { Rating } from '@/domain/rating'
 import { shownRank } from '@/domain/rankDisplay'
 import type { RatingContext } from '@/domain/referenceSelection'
-import { referenceStampStatus } from '@/domain/referenceHistory'
 import { formatDuration } from '@/lib/format'
 import { formatChange, formatLimit } from '@/lib/resultView'
 import type { UnitSystem } from '@/lib/format'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
-import { isOutdatedProtocol } from '@/domain/protocolRevision'
+export { reclassification, type Reclassification } from '@/domain/reclassification'
 
 /**
  * Was ein Messwert bedeutet — in Sätzen statt in Fachbegriffen.
@@ -104,31 +105,6 @@ export function paceFigure(result: StoredResult): PaceFigure | null {
 export function nextStep(input: NextTestInput, currentSlug: string): NextTestSuggestion | null {
   const swimmer = isSwimTest(currentSlug) || disciplineById(input.disciplineId)?.categoryId === 'swimming'
   return nextTests(input).find((s) => s.slug !== currentSlug && !(swimmer && isRunningTest(s.slug))) ?? null
-}
-
-export type Reclassification = 'recalculated' | 'withdrawn' | null
-
-/**
- * Gilt noch die Regel, nach der beim Speichern eingeordnet wurde? Ohne
- * Stempel (Altbestand) lässt sich das nicht sagen — dann kein Hinweis.
- * Das Urteil selbst fällt an einer Stelle: `referenceStampStatus`.
- */
-export function reclassification(result: StoredResult, context: RatingContext): Reclassification {
-  // Frühere Anleitung: das sagt der Protokollhinweis, keine «zurückgezogene Regel».
-  if (isOutdatedProtocol(result)) return null
-  const status = referenceStampStatus(result, context)
-  return status === 'current' ? null : status
-}
-
-/**
- * Warum es keine Stufe gibt, als i18n-Schlüssel. «Keine Referenz» gilt nur,
- * wenn für den Test wirklich keine hinterlegt ist — passt bloss keine Gruppe
- * zu Sportart, Alter oder Geschlecht, steht das da.
- */
-export function gapKey(testSlug: string, gap: Rating['gap']): string {
-  const test = getTest(testSlug)
-  if ((gap ?? 'no_reference') === 'no_reference' && test && referencesForTest(test).length > 0) return 'prep.selfNoMatch'
-  return `rating.gap.${gap ?? 'no_reference'}`
 }
 
 export function meaningLines(input: MeaningInput): MeaningLine[] {
