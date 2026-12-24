@@ -1,8 +1,10 @@
+import { FocusChips } from '@/features/plan/FocusChips'
+import type { PerformanceDimension } from '@/types/domain'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { coachRecommendation, shownWarnings, type PlanRecommendation, type Reason } from '@/domain/coachRecommend'
+import { coachRecommendation, openDimensions, shownWarnings, type PlanRecommendation, type Reason } from '@/domain/coachRecommend'
 import type { GateResult } from '@/domain/planGate'
 import type { RequirementGap } from '@/domain/requirementGap'
 import type { PlanMode } from '@/domain/planMode'
@@ -21,7 +23,7 @@ import { readGear } from '@/features/plan/gear'
  * Übernommen wird nichts hier — «Plan ansehen» führt zur Seite des Plans,
  * dort übernimmt der Mensch mit eigenem Tipp (und Rückfrage bei laufendem Block).
  */
-export function CoachRecommendation({ discipline, gate, gap, mode }: { discipline: Discipline; gate: GateResult; gap: RequirementGap; mode: PlanMode }) {
+export function CoachRecommendation({ discipline, gate, gap, mode, focus, onFocus }: { discipline: Discipline; gate: GateResult; gap: RequirementGap; mode: PlanMode; focus: PerformanceDimension | null; onFocus: (d: PerformanceDimension | null) => void }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data, coachMaxAge: maxAge, saveCoachMaxAge } = useAppData()
@@ -31,6 +33,9 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
   // Höchstalter je Athlet im Bestand (ab Schema 48; vorher `kydon.coachMaxAge.v1`).
   const [maxAgeOpen, setMaxAgeOpen] = useState(false)
   const changeMaxAge = (next: MaxAgeSettings) => saveCoachMaxAge(next)
+  // Bei mehreren offenen Achsen wählt der Mensch; die Wahl gilt nur auf diesem Bildschirm.
+  const open = useMemo(() => openDimensions(gap), [gap])
+  const orientiert = gap.ranked.filter((r) => r.orientation && r.dimension != null)
 
   const result = useMemo(() => {
     if (!index) return null
@@ -38,6 +43,7 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
       discipline,
       gate,
       gap,
+      focus,
       results: data.results,
       plans: index.plans,
       rules: index.methodRules,
@@ -51,7 +57,7 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
       exercises,
       maxAge,
     })
-  }, [index, discipline, gate, gap, data.results, data.profile, mode, gear, planWeeks, exercises, maxAge])
+  }, [index, discipline, gate, gap, focus, data.results, data.profile, mode, gear, planWeeks, exercises, maxAge])
 
   if (!result) return null
   const testName = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
@@ -100,12 +106,27 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
             </li>
           ))}
         </ul>
-        <p className="mt-1 text-[11px] text-ink-muted">{t('coachRec.maxAgeNote', { days: effectiveDefault(maxAge) })}</p>
+        <p className="mt-1 text-[12px] text-ink-muted">{t('coachRec.maxAgeNote', { days: effectiveDefault(maxAge) })}</p>
         <button type="button" data-testid="coach-maxage-open" onClick={() => setMaxAgeOpen(true)} className="mt-1 inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">
           {t('coachRec.maxAgeOpen')}
         </button>
         <CoachMaxAgeSheet open={maxAgeOpen} onClose={() => setMaxAgeOpen(false)} settings={maxAge} onChange={changeMaxAge} slugs={result.tests.map((r) => r.slug)} />
       </div>
+      {orientiert.length > 0 && (
+        <p className="border-t border-line px-4 py-3 text-[13px] text-ink-secondary" data-testid="coach-orientation">
+          {t('lever.orientation')}: {orientiert.map((r) => t(`dimensions.${r.dimension}`)).join(', ')}
+        </p>
+      )}
+      {open.length > 1 && (
+        <div className="border-t border-line px-4 py-3">
+          <FocusChips options={open} value={focus ? [focus] : []} onToggle={(d) => onFocus(focus === d ? null : d)} />
+        </div>
+      )}
+      {focus && result.best && !result.best.trainsGap && (
+        <p className="border-t border-line px-4 py-3 text-[13px]" data-testid="coach-focus-missed">
+          {t('coachRec.focusMissed', { dimension: t(`dimensions.${focus}`), plan: result.best.plan.title })}
+        </p>
+      )}
       {result.status === 'ready' && result.best ? (
         <>
           {card(result.best, true)}
@@ -119,7 +140,7 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
         </>
       )}
       {(result.best || result.alternatives.length > 0) && (
-        <div className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">
+        <div className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">
           <p>{t('coachRec.noAuto')}</p>
           <p className="mt-1" data-testid="coach-rule-note">{t('coachRec.ruleNote')}</p>
         </div>

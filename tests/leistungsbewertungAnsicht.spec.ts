@@ -47,8 +47,11 @@ test('erste Messung: Ausgangswert und Vorschlag zur Wiederholung, kein Vergleich
   const block = await open(page, series(JUMP, [40]))
   await expect(block).toHaveAttribute('data-stage', 'first')
   await expect(block.getByTestId('development-baseline')).toContainText('40')
-  await expect(block.getByTestId('development-retest')).toContainText('Miss sp채ter noch einmal')
-  await expect(block.getByRole('link', { name: 'Wiederholung planen' })).toHaveAttribute('href', `/verlauf/erinnerungen?test=${JUMP}`)
+  // Auf dem Ergebnis steht das Wiederholen in einer eigenen Karte, genau einmal.
+  const retest = page.getByTestId('outlook-retest')
+  await expect(page.getByTestId('development-retest')).toHaveCount(1)
+  await expect(retest.getByTestId('development-retest')).toContainText('Miss sp채ter noch einmal')
+  await expect(retest.getByRole('link', { name: 'Wiederholung planen' })).toHaveAttribute('href', `/verlauf/erinnerungen?test=${JUMP}`)
   await expect(block.getByTestId('self-comparison')).toHaveCount(0)
   await expect(block.getByTestId('development-best')).toHaveCount(0)
 })
@@ -68,7 +71,7 @@ test('zweite Messung: Unterschied in Einheit und Prozent, Bestleistung, aber kei
 test('dritte Messung: Kurve, vorl채ufige Richtung und der Hinweis auf wenige Messungen', async ({ page }) => {
   const block = await open(page, series(JUMP, [40, 42, 45]))
   await expect(block).toHaveAttribute('data-stage', 'early')
-  await expect(block.getByTestId('development-chart')).toBeVisible()
+  await expect(page.getByTestId('development-chart')).toBeVisible()
   await expect(block.getByTestId('development-tendency')).toHaveText('vorl채ufig eher besser')
   await expect(block.getByTestId('development-note-few')).toContainText('Erst 3 vergleichbare Messungen')
   await expect(block.getByTestId('change-certainty')).toHaveText('Noch offen')
@@ -100,8 +103,8 @@ test('ab der f체nften: zuerst gegen das Mittel der vier davor, der Umschalter f�
 
 test('Kurve bei 320 px: Die Daten unter der Achse 체berlappen sich nicht, erstes und letztes stehen da', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 })
-  const block = await open(page, series(JUMP, [40, 41, 40, 41, 42, 41, 43, 44]))
-  const dates = await block.getByTestId('development-chart').locator('svg text').evaluateAll((els) =>
+  await open(page, series(JUMP, [40, 41, 40, 41, 42, 41, 43, 44]))
+  const dates = await page.getByTestId('development-chart').locator('svg text').evaluateAll((els) =>
     els.filter((e) => /20\d\d/.test(e.textContent ?? '')).map((e) => ({ text: e.textContent, left: e.getBoundingClientRect().left, right: e.getBoundingClientRect().right })))
   expect(dates.length).toBeGreaterThanOrEqual(2)
   expect(dates[0].text).toBe('01. Juni 2026')

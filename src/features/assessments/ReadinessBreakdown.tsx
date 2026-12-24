@@ -54,7 +54,7 @@ export function ReadinessBreakdown({
         ))}
       </ul>
       {parts.some((p) => p.key === 'sleepMinutes') && (
-        <p className="mt-1.5 text-[11px] leading-relaxed text-ink-muted" data-testid="readiness-sleep-rule">
+        <p className="mt-1.5 text-[12px] leading-relaxed text-ink-muted" data-testid="readiness-sleep-rule">
           {t(ageYears != null && ageYears < 18 ? 'readiness.sleepRuleMinor' : 'readiness.sleepRule')}
         </p>
       )}

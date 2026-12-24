@@ -1,10 +1,11 @@
+import { notAborted } from '@/domain/protocolMatch'
 import { coreSlugs, type Discipline } from '@/data/sportProfiles'
 import { MAX_REQUIRED_TESTS } from '@/data/coachSettings'
 import { EMPTY_MAX_AGE, resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
 import { DIMS_OF_GOAL, FIT_ORDER, hasGear, heldRules, libraryPlanUsable, planFit, planReviewed, ruleReviewed, type PlanFit } from '@/domain/library'
 import type { LibraryExercise, MethodRule, PlanHead, PlanWeek } from '@/domain/libraryTypes'
 import type { GateResult } from '@/domain/planGate'
-import type { RequirementGap } from '@/domain/requirementGap'
+import { imBlick, type RequirementGap } from '@/domain/requirementGap'
 import type { PlanMode } from '@/domain/planMode'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { PerformanceDimension } from '@/types/domain'
@@ -71,6 +72,7 @@ export type ReasonCode =
   | 'fit_match'
   | 'fit_supports'
   | 'gap'
+  | 'gap_orientation'
   | 'phase_event'
   | 'phase_base'
   | 'phase_other'
@@ -115,6 +117,8 @@ export interface CoachInput {
   discipline: Pick<Discipline, 'id' | 'tests' | 'dimensionWeights'>
   gate: GateResult
   gap: RequirementGap
+  /** Vom Menschen gewählter Schwerpunkt, falls mehrere Achsen offen sind. */
+  focus?: PerformanceDimension | null
   results: StoredResult[]
   plans: PlanHead[]
   rules: MethodRule[]
@@ -146,7 +150,7 @@ export function requiredTests(discipline: Pick<Discipline, 'tests'>, results: St
   return coreSlugs(discipline as Discipline)
     .slice(0, MAX_REQUIRED_TESTS)
     .map((slug) => {
-      const own = results.filter((r) => r.testSlug === slug && r.score != null)
+      const own = results.filter((r) => r.testSlug === slug && r.score != null && notAborted(r))
       const latest = own.reduce<string | null>((a, r) => (a == null || r.performedAt > a ? r.performedAt : a), null)
       const ageDays = latest ? Math.floor((asOf.getTime() - Date.parse(latest)) / DAY) : null
       const maxAgeDays = maxAgeFor(slug, overrides, settings)
@@ -155,9 +159,19 @@ export function requiredTests(discipline: Pick<Discipline, 'tests'>, results: St
     })
 }
 
-/** Größte belegte Lücke: offene, gemessene Achse mit dem größten Hebel. */
-export function largestGap(gap: RequirementGap): PerformanceDimension | null {
-  return gap.ranked.find((r) => r.open && r.measurements > 0 && r.dimension != null)?.dimension ?? null
+/** Offene oder zur Orientierung genannte, gemessene Fähigkeiten in Profilreihenfolge. Keine Rangfolge. */
+export function openDimensions(gap: RequirementGap): PerformanceDimension[] {
+  return gap.ranked.flatMap((r) => (imBlick(r) && r.measurements > 0 && r.dimension != null ? [r.dimension] : []))
+}
+
+/**
+ * Worauf ein Vorschlag zielen darf (P9): auf die einzige offene Achse — oder
+ * auf die, die der Mensch gewählt hat. Bei mehreren wählt die App keine vor.
+ */
+export function focusDimension(gap: RequirementGap, chosen: PerformanceDimension | null = null): PerformanceDimension | null {
+  const open = openDimensions(gap)
+  if (chosen && open.includes(chosen)) return chosen
+  return open.length === 1 ? open[0] : null
 }
 
 const phaseClass = (p: PlanHead): 'event' | 'base' | 'all' => {
@@ -183,7 +197,7 @@ export function missingGear(weeks: PlanWeek[], exercises: LibraryExercise[], gea
 
 export function coachRecommendation(input: CoachInput): CoachResult {
   const tests = requiredTests(input.discipline, input.results, input.asOf, input.maxAgeOverrides, input.maxAge)
-  const gapDim = largestGap(input.gap)
+  const gapDim = focusDimension(input.gap, input.focus)
   const base = { tests, gap: gapDim, best: null, alternatives: [] as PlanRecommendation[] }
   if (!input.gate.open) return { ...base, status: 'gate_closed' }
   if (tests.length === 0 || tests.some((t) => t.status !== 'ok')) return { ...base, status: 'tests_missing' }
@@ -202,7 +216,7 @@ export function coachRecommendation(input: CoachInput): CoachResult {
     const reasons: Reason[] = [{ code: fit === 'match' ? 'fit_match' : 'fit_supports', params: { goal: plan.goal } }]
     const warnings: Reason[] = []
     const trainsGap = gapDim != null && (DIMS_OF_GOAL[plan.goal] ?? []).includes(gapDim)
-    if (trainsGap) reasons.push({ code: 'gap', params: { dimension: gapDim! } })
+    if (trainsGap) reasons.push({ code: input.gap.ranked.some((r) => r.dimension === gapDim && r.open) ? 'gap' : 'gap_orientation', params: { dimension: gapDim! } })
     const pc = phaseClass(plan)
     if (pc === 'all' || pc === wanted) reasons.push({ code: wanted === 'event' ? 'phase_event' : 'phase_base', params: { weeks: weeksToEvent ?? 0 } })
     else warnings.push({ code: 'phase_other', params: { weeks: weeksToEvent ?? 0 } })

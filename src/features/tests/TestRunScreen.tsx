@@ -1,10 +1,11 @@
+import { flushSync } from 'react-dom'
 import { focusUnreadable } from '@/lib/focusUnreadable'
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { metricLabelKey } from '@/domain/metricLabel'
 import { isMetricShown } from '@/domain/retiredMetrics'
 import { isEstimatedMax, variantFixesConditions } from '@/domain/protocolMatch'
 import { lastDistance } from '@/domain/distancePrefill'
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check, Info } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -19,8 +20,8 @@ import { ProtocolFields } from './ProtocolFields'
 import { VariantFields } from '@/features/shared/VariantFields'
 import { MethodField } from '@/features/shared/MethodField'
 import { methodChoicesFor, protocolSpecFor, protocolVersionFor } from '@/data/protocolTexts'
-import { ProcedureDetails } from './ProcedurePanel'
-import { PreparationPanel } from './PreparationPanel'
+import { ProcedurePanel, SafetyNotice } from './ProcedurePanel'
+import { ownSummary, PreparationPanel } from './PreparationPanel'
 import { needsEffortConfirmation } from './preparation'
 import { aggregateAttempts, attemptContextFor, defaultSelectionFor } from '@/domain/assessment'
 import { hasStageLevel } from '@/domain/testModel'
@@ -31,6 +32,8 @@ import { useBilling } from '@/features/billing/BillingProvider'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { deriveMetrics } from '@/lib/metrics/derive'
 import { formatNumber } from '@/lib/format'
+import { formatMetric } from '@/features/shared/metricUnit'
+import { clearRunDrafts, readRunDraft, runDraftKey, writeRunDraft } from './runDraft'
 import { ageAt } from '@/domain/age'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { formulaFor } from '@/domain/formulaRegistry'
@@ -43,9 +46,12 @@ import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { testImageUrl } from '@/data/testImages'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { PhotoCard } from '@/components/ui/PhotoCard'
+import { CoverImage } from '@/components/ui/CoverImage'
+import { NEUTRAL_IMAGE } from '@/data/exerciseImages'
+import { Fold } from './Fold'
+import { Sheet } from '@/components/ui/Sheet'
 import { ReactionRunner } from './ReactionRunner'
-import { localDay } from '@/domain/diary'
+import { localDay, measuredAt } from '@/domain/diary'
 
 /**
  * Geführte Testdurchführung.
@@ -57,10 +63,24 @@ import { localDay } from '@/domain/diary'
  */
 export function TestRunScreen() {
   const { slug = '' } = useParams()
+  const { activeAthleteId } = useAppData()
+  const [searchParams] = useSearchParams()
+  // Nach dem Wechsel weg ein neues Formular: Lädt der nächste Bildschirm noch,
+  // behält React diesen unsichtbar samt «Gespeichert», und «Zurück» holte ihn
+  // gesperrt wieder hervor.
+  const [round, setRound] = useState(0)
+  // Anderer Test, andere Person, anderer Termin: neuer Bildschirm. Sonst
+  // blieben Werte stehen und gingen an den Falschen.
+  const key = `${activeAthleteId}|${slug}|${searchParams.get('diagnostik') ?? ''}|${round}`
+  return <TestRun key={key} onLeave={() => setRound((r) => r + 1)} />
+}
+
+function TestRun({ onLeave }: { onLeave: () => void }) {
+  const { slug = '' } = useParams()
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { data, recordResult, bodyWeightAt, role, athletes, activeAthleteId } = useAppData()
+  const { data, recordResult, bodyWeightAt, role, athletes, activeAthleteId, storageBlocked, switchAthlete } = useAppData()
   const [searchParams] = useSearchParams()
 
   // Läuft dieser Test innerhalb einer Diagnostik? Dann gehört das Ergebnis
@@ -86,19 +106,40 @@ export function TestRunScreen() {
           (a) => a.status === 'in_progress' && a.plannedTestSlugs.includes(slug),
         ) ?? null)
       : null
-  const [useOpen, setUseOpen] = useState(true)
+  // Der Entwurf hängt am Termin aus der Adresse, nie am vorgeschlagenen (runDraft.ts).
+  // Beim Öffnen festgehalten: endet die Sitzung, bleibt es derselbe Entwurf.
+  const [draftKey] = useState(() => runDraftKey(activeAthleteId, slug, namedAssessment?.id ?? null))
+  const [draft] = useState(() => {
+    const stored = readRunDraft(draftKey)
+    if (!stored?.recorded || !data.results.some((r) => r.id === stored.recorded!.resultId)) return stored
+    // Schon im Bestand und gesichert: der Entwurf ist erledigt.
+    if (storageBlocked) return stored
+    writeRunDraft(draftKey, null)
+    return null
+  })
+  // Aufgezeichnet, aber nicht gesichert: gesperrt anzeigen, nur noch sichern.
+  const recorded = draft?.recorded && data.results.some((r) => r.id === draft.recorded!.resultId) ? draft.recorded : null
+  // Für einen anderen Termin begonnen: nicht still dem jetzigen zuschlagen.
+  const otherAppointment =
+    namedAssessment == null && draft?.openId != null && openAssessment != null && draft.openId !== openAssessment.id
+  const [useOpen, setUseOpen] = useState(otherAppointment ? false : (draft?.useOpen ?? true))
   const assessment = namedAssessment ?? (useOpen ? openAssessment : null)
 
   const test = getTest(slug)
-  const [values, setValues] = useState<Record<string, number | null>>({})
-  const [performedOn, setPerformedOn] = useState(() =>
-    assessment ? assessment.performedOn : localDay(),
-  )
-  const [attempts, setAttempts] = useState<Record<string, number>[]>([])
-  const [selection, setSelection] = useState<AttemptSelection>(() => defaultSelectionFor(slug))
-  const [notes, setNotes] = useState('')
-  const [measurementContext, setMeasurementContext] = useState<Partial<ValidatedContext>>({})
-  const [saved, setSaved] = useState(false)
+  const [restored, setRestored] = useState(draft != null)
+  const [defaultDay, setDefaultDay] = useState(() => (assessment ? assessment.performedOn : localDay()))
+  const [values, setValues] = useState<Record<string, number | null>>(draft?.values ?? {})
+  const [performedOn, setPerformedOn] = useState(draft?.performedOn ?? defaultDay)
+  const [attempts, setAttempts] = useState<Record<string, number>[]>(draft?.attempts ?? [])
+  const [selection, setSelection] = useState<AttemptSelection>(() => draft?.selection ?? defaultSelectionFor(slug))
+  const [notes, setNotes] = useState(draft?.notes ?? '')
+  const [measurementContext, setMeasurementContext] = useState<Partial<ValidatedContext>>(draft?.measurementContext ?? {})
+  /** Aufgezeichnet: wohin danach, und zu welchem Termin. */
+  const [saved, setSaved] = useState<{ resultId: string; to: string; assessmentId: string } | null>(recorded)
+  /** Jemand hat den Hinweis aufs fehlende Gerät angetippt. */
+  const [showDevice, setShowDevice] = useState(0)
+  const [askDiscard, setAskDiscard] = useState(false)
+  const [guideOpen, setGuideOpen] = useState(() => !data.results.some((r) => r.testSlug === slug))
   /** Bestätigung vor einem Maximaltest: je Test und Person, nie gespeichert. */
   const [confirmedFor, setConfirmedFor] = useState<string | null>(null)
   const protocolSpec = protocolSpecFor(slug)
@@ -106,9 +147,74 @@ export function TestRunScreen() {
   const lastResult = data.results
     .filter((r) => r.testSlug === slug)
     .reduce<StoredResult | null>((a, r) => (a == null || r.performedAt > a.performedAt ? r : a), null)
-  const [protocol, setProtocol] = useState<Partial<ProtocolInfo>>({})
+  const [protocol, setProtocol] = useState<Partial<ProtocolInfo>>(draft?.protocol ?? {})
   /** Index des Versuchs -> Grund, warum er nicht zählt. */
-  const [invalid, setInvalid] = useState<Record<number, string>>({})
+  const [invalid, setInvalid] = useState<Record<number, string>>(draft?.invalid ?? {})
+
+  // Was getippt ist, sichern; ein leeres Formular braucht keinen Entwurf.
+  const touched =
+    Object.values(values).some((v) => v != null) ||
+    attempts.length > 0 ||
+    notes !== '' ||
+    performedOn !== defaultDay ||
+    Object.values(measurementContext).some(Boolean) ||
+    Object.values(protocol).some(Boolean)
+  const openId = useOpen
+    ? (openAssessment?.id ?? draft?.openId ?? null)
+    : (draft?.openId ?? openAssessment?.id ?? null)
+  const entryDraft = { values, attempts, invalid, selection, notes, performedOn, measurementContext, protocol, useOpen, openId }
+  useEffect(() => {
+    // Nach dem Speichern räumt der Effekt darunter auf.
+    if (saved) return
+    writeRunDraft(draftKey, touched ? entryDraft : null)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draftKey, touched, saved, values, attempts, invalid, selection, notes, performedOn, measurementContext, protocol, useOpen, openId])
+
+  // Erst weiter, wenn der Bestand wirklich geschrieben ist: `recordResult`
+  // liefert auch bei vollem Speicher ein Ergebnis. Dann bleibt der Entwurf,
+  // und der Bildschirm sagt es. Wer in der Zwischenzeit selbst weggeht, wird
+  // nicht zurückgeholt (Abbau löscht den Zeitgeber).
+  useEffect(() => {
+    if (!saved || storageBlocked) return
+    const open = new Set(data.assessments.filter((a) => a.status === 'in_progress').map((a) => a.id))
+    const entry = (d: { values?: Record<string, number | null>; attempts?: Record<string, number>[] }) =>
+      JSON.stringify([Object.entries(d.values ?? {}).filter(([, v]) => v != null).sort(), d.attempts ?? []])
+    const mine = entry({ values, attempts })
+    clearRunDrafts(draftKey, (other, d) =>
+      other !== '' && other !== saved.assessmentId && open.has(other) && entry(d) !== mine)
+    // Kurz die Bestätigung zeigen, dann weiter — ausser die Adresse ist schon
+    // eine andere (dann selbst weggegangen).
+    const here = window.location.pathname
+    const timer = window.setTimeout(() => {
+      const stayed = window.location.pathname === here
+      flushSync(onLeave)
+      if (stayed) navigate(saved.to)
+    }, 700)
+    return () => window.clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [saved, storageBlocked])
+
+  const discard = () => {
+    setValues({})
+    setAttempts([])
+    setInvalid({})
+    setSelection(defaultSelectionFor(slug))
+    setNotes('')
+    // Der Haken ist wieder an: dann gilt auch wieder das Datum des Termins.
+    const day = (namedAssessment ?? openAssessment)?.performedOn ?? localDay()
+    setDefaultDay(day)
+    setPerformedOn(day)
+    setMeasurementContext({})
+    setProtocol({})
+    setUseOpen(true)
+    setRestored(false)
+  }
+  const confirmDiscard = () => {
+    setAskDiscard(false)
+    discard()
+    // Die Taste «Verwerfen» gibt es danach nicht mehr.
+    requestAnimationFrame(() => document.getElementById('messdatum')?.focus())
+  }
 
   const attemptContext = attemptContextFor(slug)
   // Der Zähler erscheint nur, wo wirklich Stufen gezählt werden — nicht bei
@@ -158,10 +264,23 @@ export function TestRunScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [test, numericValues, performedOn, data.profile.birthDate, data.profile.sex])
 
+  // «Vorhandenes Ergebnis eintragen» führt direkt zur Erfassung.
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (hash !== '#ergebnis-erfassen') return
+    // Ein Bild später: ein Zurücksetzen der Rollposition beim Seitenwechsel
+    // liefe sonst danach und nähme den Sprung wieder zurück.
+    const frame = requestAnimationFrame(() => {
+      document.getElementById('ergebnis-erfassen')?.scrollIntoView({ block: 'start' })
+      document.getElementById('messdatum')?.focus({ preventScroll: true })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [hash])
+
   if (!test) {
     return (
       <Panel className="p-6">
-        <p className="text-ink-secondary">{t('tests.notFound')}</p>
+        <h1 className="section-title">{t('tests.notFound')}</h1>
         <Button asChild variant="outline" size="sm" className="mt-4">
           <Link to="/tests">{t('actions.backToCatalog')}</Link>
         </Button>
@@ -169,6 +288,7 @@ export function TestRunScreen() {
     )
   }
 
+  const image = testImageUrl(test.slug)
   const gated = needsEffortConfirmation(test)
   const effortKey = `${slug}:${activeAthleteId}`
   const locked = gated && confirmedFor !== effortKey
@@ -194,6 +314,7 @@ export function TestRunScreen() {
   const billing = useBilling()
   const overLimit = role === 'coach' && activeAthlete != null && !billing.mayMeasure(activeAthlete)
   const blocked = hasErrors(issues) || consentMissing || overLimit
+  const deviceIssue = issues.find((issue) => issue.field === 'equipment' && issue.severity === 'error')
 
   /**
    * Doppeltes Tippen (R11.6): `saved` sperrt den Knopf erst nach dem nächsten
@@ -203,8 +324,14 @@ export function TestRunScreen() {
    */
   const savingRef = useRef(false)
   const save = () => {
+    if (saved) {
+      // Nicht noch einmal aufzeichnen: den Bestand erneut schreiben. Der Wechsel
+      // auf die aktive Person ändert nichts und sichert alles.
+      switchAthlete(activeAthleteId)
+      return
+    }
     if (blocked || savingRef.current || focusUnreadable()) return
-    const performedAt = new Date(`${performedOn}T12:00:00`).toISOString()
+    const performedAt = measuredAt(performedOn, data.results)
     savingRef.current = true
     // Gespeichert werden nur ausgefüllte Versuche; die Markierung der
     // ungültigen folgt ihrem neuen Index.
@@ -240,12 +367,16 @@ export function TestRunScreen() {
     })
     if (!result) savingRef.current = false
     if (result) {
-      setSaved(true)
-      // Kurz die Bestätigung zeigen, dann weiter: innerhalb eines Termins
-      // zurück zum Termin, sonst direkt in die Auswertung (Konzept §14:
-      // «Speichern & auswerten»).
-      const target = assessment ? `/diagnostik/${assessment.id}` : `/ergebnis/${result.id}`
-      window.setTimeout(() => navigate(target), 700)
+      // Innerhalb eines Termins zurück zum Termin, sonst direkt in die
+      // Auswertung (Konzept §14: «Speichern & auswerten»).
+      const done = {
+        resultId: result.id,
+        to: assessment ? `/diagnostik/${assessment.id}` : `/ergebnis/${result.id}`,
+        assessmentId: assessment?.id ?? '',
+      }
+      // Sofort vermerken: ein zweites Aufzeichnen darf es nicht geben.
+      writeRunDraft(draftKey, { ...entryDraft, recorded: done })
+      setSaved(done)
     }
   }
 
@@ -263,6 +394,7 @@ export function TestRunScreen() {
           <input
             type="checkbox"
             className="mt-0.5 size-5 shrink-0"
+            disabled={saved != null}
             checked={useOpen}
             onChange={(e) => setUseOpen(e.target.checked)}
           />
@@ -274,31 +406,51 @@ export function TestRunScreen() {
         </label>
       )}
 
+      {otherAppointment && (
+        <p className="mb-3 rounded-[var(--radius-sm)] bg-[var(--k-tone-note)] px-3 py-2 text-[13px] text-[color:var(--k-tone-note-ink)]" data-testid="draft-other-appointment">
+          {t('entryDraft.otherAppointment')}
+        </p>
+      )}
+
       {namedAssessment && (
         <p className="mb-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[13px] text-ink-secondary">
           {t('assessments.partOf', { title: namedAssessment.title ?? namedAssessment.performedOn })}
         </p>
       )}
 
-      <ScreenHeader eyebrow={t(`dimensions.${test.dimension}`)} title={pick(test.name, locale) ?? test.slug} intro={pick(test.summary, locale)} />
+      <ScreenHeader eyebrow={t(`dimensions.${test.dimension}`)} title={pick(test.name, locale) ?? test.slug} intro={ownSummary(test, locale)} />
 
-      {/* Der Test als Blickfang (Fotokarte der Vorlage); darunter Protokoll
-          und Messreihe gerade untereinander. */}
-      {testImageUrl(test.slug) && (
-        <PhotoCard image={testImageUrl(test.slug)} className="mb-4 min-h-[176px] gap-1 p-5" data-testid="test-run-hero">
-          <span className="text-[13px] opacity-85">{pick(test.equipment, locale)}</span>
-          <span className="line-clamp-3 max-w-[30ch] text-[17px] leading-snug font-semibold">{pick(test.summary, locale)}</span>
-        </PhotoCard>
+      {/* Das Testbild als ruhige Fläche; Material und Ablauf stehen darunter. */}
+      {image && image !== NEUTRAL_IMAGE && (
+        <div className="photo-card photo-card--plain mb-3 aspect-[350/140] w-full lg:aspect-[350/70]" data-testid="test-run-hero">
+          <CoverImage src={image} className="photo-card__img" lazy={false} />
+        </div>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-5">
-        <Panel className="lg:col-span-3">
-          <PanelHeader title={t('prep.title')} />
-          <PreparationPanel test={test} measuredOn={performedOn || undefined} />
+      <div className="grid items-start gap-3 lg:grid-cols-5 [&>*]:min-w-0">
+        <div className="space-y-3 lg:col-span-3" data-testid="preparation">
+          <Panel>
+            <PreparationPanel test={test} part="short" inGuide={guideOpen} />
+          </Panel>
 
-          <ProcedureDetails test={test} />
+          {/* Vor der ersten Messung offen: wer den Test nicht kennt, soll nichts suchen. */}
+          <Fold
+            key={slug}
+            title={t('testDetail.guide')}
+            hint={t('testDetail.guideHint')}
+            open={t('testDetail.guideOpen')}
+            defaultOpen={guideOpen}
+            onToggle={setGuideOpen}
+            testId="test-guide"
+          >
+            <PreparationPanel test={test} measuredOn={performedOn || undefined} part="more" inGuide={guideOpen} />
+            <div className="border-t border-line">
+              <ProcedurePanel test={test} bare />
+            </div>
+          </Fold>
 
-          <p className="border-t border-line px-4 py-3 text-[13px] text-ink-secondary">
+          <Panel>
+          <p className="px-[18px] py-3 text-[13px] text-ink-secondary">
             <span className="font-semibold">{t('prep.measuredQuestion')}</span>{' '}
             <a href="#ergebnis-erfassen" className="inline-flex min-h-11 items-center underline underline-offset-2"
               onClick={(e) => {
@@ -311,6 +463,11 @@ export function TestRunScreen() {
               {t('prep.measuredHint')}
             </a>
           </p>
+
+          {/* Direkt über dem Haken bzw. über Start und Eingabe. */}
+          <div className="border-t border-line p-3">
+            <SafetyNotice test={test} field inGuide={guideOpen} />
+          </div>
 
           {gated && (
             <div className="border-t border-line px-4 py-3" data-testid="effort-gate">
@@ -337,6 +494,7 @@ export function TestRunScreen() {
               slug={test.slug}
               results={data.results}
               onResult={(o) => {
+                if (saved) return
                 setValues((current) => ({ ...current, ...o.values }))
                 setMeasurementContext((c) => ({ ...c, equipment: o.device }))
               }}
@@ -356,19 +514,37 @@ export function TestRunScreen() {
           {stageField && (
             <StageCounter
               value={values[stageField.key] ?? null}
-              step={stageField.step ?? 1}
+              // Stufe und Shuttle sind getrennte Felder: die Taste zählt ganze
+              // Stufen, halbe bleiben von Hand möglich.
+              step={1}
               min={stageField.min ?? 1}
               max={stageField.max ?? 99}
               label={t(`fields.${stageField.key}`)}
-              locked={locked}
-              onChange={(next) => setValues((current) => ({ ...current, [stageField.key]: next }))}
+              locked={locked || saved != null}
+              // «Zurücksetzen» (null) nimmt auch das Shuttle mit.
+              onChange={(next) => setValues((current) => ({
+                ...current,
+                [stageField.key]: next,
+                ...(next == null && test.fields.some((f) => f.key === 'shuttle') ? { shuttle: null } : {}),
+              }))}
             />
           )}
-        </Panel>
+          </Panel>
+        </div>
 
-        <Panel className="lg:col-span-2" id="ergebnis-erfassen">
+        <Panel className="scroll-mt-20 lg:col-span-2" id="ergebnis-erfassen">
           <PanelHeader title={t('tests.enterResult')} />
-          <div className="space-y-4 px-4 py-4">
+          <div className="space-y-4 px-[18px] pb-[18px] [&_input.readout]:h-14 [&_input.readout]:text-[22px]">
+            {restored && (
+              <div className="flex flex-wrap items-center justify-between gap-x-3 rounded-[14px] bg-[var(--k-tone-note)] px-3 py-1 text-[13px] text-[color:var(--k-tone-note-ink)]">
+                <span role="status" className="py-1.5">{t('entryDraft.restored')}</span>
+                <button type="button" className="min-h-11 font-semibold underline underline-offset-2" onClick={() => setAskDiscard(true)}>
+                  {t('entryDraft.discard')}
+                </button>
+              </div>
+            )}
+            {/* Nach dem Aufzeichnen gesperrt: eine Änderung ginge still verloren. */}
+            <fieldset disabled={saved != null} className="min-w-0 space-y-4">
             <label className="block">
               <span className="label-tag">{t('tests.performedOn')}</span>
               <input
@@ -379,10 +555,10 @@ export function TestRunScreen() {
                 aria-invalid={dayIssues.length > 0 || undefined}
                 aria-describedby={dayIssues.length > 0 ? 'messdatum-fehler' : undefined}
                 onChange={(e) => setPerformedOn(e.target.value)}
-                className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+                className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
               />
               {dayIssues.length > 0 && (
-                <span id="messdatum-fehler" role="alert" className="mt-1 block text-[11px] text-critical">
+                <span id="messdatum-fehler" role="alert" className="mt-1 block text-[12px] text-critical">
                   {dayIssues.map((issue) => t(issue.messageKey, issue.values)).join(' · ')}
                 </span>
               )}
@@ -403,7 +579,10 @@ export function TestRunScreen() {
                 <DurationField
                   key={field.key}
                   label={t(`fields.${field.labelKey ?? field.key}`)}
-                  value={values[field.key] ?? null}
+                  // Aus Versuchen berechnet: angezeigt wird, was gespeichert wird.
+                  value={aggregated?.[field.key] ?? values[field.key] ?? null}
+                  readOnly={aggregated?.[field.key] != null}
+                  note={aggregated?.[field.key] != null ? t('tests.fromAttempts') : undefined}
                   onChange={(v) => setValues((s) => ({ ...s, [field.key]: v }))}
                   required={field.required}
                   issues={issuesFor(issues, field.key)}
@@ -413,7 +592,9 @@ export function TestRunScreen() {
                 <NumberField
                   label={t(`fields.${field.labelKey ?? field.key}`)}
                   unit={field.unit}
-                  value={values[field.key] ?? (field.key === 'distanceM' ? prefill : null)}
+                  value={aggregated?.[field.key] ?? values[field.key] ?? (field.key === 'distanceM' ? prefill : null)}
+                  readOnly={aggregated?.[field.key] != null}
+                  note={aggregated?.[field.key] != null ? t('tests.fromAttempts') : undefined}
                   onChange={(v) => setValues((s) => ({ ...s, [field.key]: v }))}
                   min={field.min}
                   max={field.max}
@@ -448,7 +629,7 @@ export function TestRunScreen() {
             {issuesFor(issues, '*').map((issue) => (
               <p
                 key={issue.messageKey}
-                className="flex gap-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-snug text-ink-secondary"
+                className="flex gap-2 rounded-[14px] bg-[var(--k-tone-note)] px-3 py-2 text-[12px] leading-snug text-[color:var(--k-tone-note-ink)]"
               >
                 <Info size={14} className="mt-px shrink-0" aria-hidden />
                 <span>
@@ -475,7 +656,7 @@ export function TestRunScreen() {
                   {test.derivedMetrics
                     .filter((key) => isMetricShown(key) && preview[key] != null)
                     .map((key) => (
-                      <li key={key} className="flex justify-between gap-3 text-[13px]">
+                      <li key={key} className="flex flex-wrap justify-between gap-x-3 text-[13px]">
                         <span className="text-ink-secondary">
                           {t(metricLabelKey(test.slug, key))}
                           {/* Kennzeichnet Werte, deren Formel diese App
@@ -485,13 +666,13 @@ export function TestRunScreen() {
                           {formulaFor(key)?.source === 'provisional' ? (
                             <span
                               title={t('tests.provisionalHint')}
-                              className="ml-1.5 align-middle text-[10px] tracking-wide text-ink-muted"
+                              className="ml-1.5 align-middle text-[12px] tracking-wide text-ink-muted"
                             >
                               {t('tests.provisional')}
                             </span>
                           ) : null}
                         </span>
-                        <span className="readout">{formatNumber(preview[key], locale, 2)}</span>
+                        <span className="readout text-right">{formatMetric(test, key, preview[key], locale)}</span>
                       </li>
                     ))}
                 </ul>
@@ -522,6 +703,8 @@ export function TestRunScreen() {
 
             <ContextFields
               value={measurementContext}
+              deviceError={deviceIssue && (touched || showDevice > 0) ? 'messgeraet-fehler' : undefined}
+              jump={showDevice}
               onChange={(patch) => setMeasurementContext((c) => ({ ...c, ...patch }))}
             />
 
@@ -533,9 +716,11 @@ export function TestRunScreen() {
                 rows={3}
                 placeholder={t('tests.notesHint')}
                 onChange={(e) => setNotes(e.target.value)}
-                className="mt-1.5 w-full resize-y rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 py-2 text-[16px]"
+                className="mt-1.5 w-full resize-y field-box rounded-[14px] border bg-surface-raised px-3 py-2 text-[16px]"
               />
             </label>
+
+            </fieldset>
 
             {overLimit && billing.limit && (
               <div className="mb-2">
@@ -543,14 +728,14 @@ export function TestRunScreen() {
               </div>
             )}
             {consentMissing && (
-              <p className="mb-2 border-l-2 border-critical bg-critical/10 px-3 py-2 text-[13px] leading-snug text-ink-secondary">
+              <p className="mb-2 rounded-[14px] bg-[var(--k-tone-note)] px-3 py-2 text-[13px] leading-snug text-[color:var(--k-tone-note-ink)]">
                 {t('consent.blocked', {
                   name: activeAthlete?.name || activeAthlete?.profile.firstName || '',
                 })}
               </p>
             )}
             {consentWarn && (
-              <p className="mb-2 border-l-2 border-line px-3 py-2 text-[12px] leading-snug text-ink-secondary">
+              <p className="mb-2 rounded-[14px] bg-[var(--k-tone-note)] px-3 py-2 text-[12px] leading-snug text-[color:var(--k-tone-note-ink)]">
                 {t('consent.warn', {
                   name: activeAthlete?.name || activeAthlete?.profile.firstName || '',
                 })}
@@ -559,15 +744,25 @@ export function TestRunScreen() {
 
             <Button
               variant="primary"
-              size="md"
-              className="w-full"
-              disabled={blocked || saved}
+              size="lg"
+              className="min-h-[52px] w-full"
+              disabled={saved ? !storageBlocked : blocked}
               onClick={save}
             >
               <Check size={15} strokeWidth={2.5} aria-hidden />
-              {saved ? t('tests.saved') : t('tests.save')}
+              {saved && !storageBlocked ? t('tests.saved') : t('tests.save')}
             </Button>
-            {blocked && (
+            {saved && storageBlocked && (
+              <p role="alert" data-testid="entry-unsaved" className="rounded-[12px] bg-critical/10 px-3 py-2 text-[13px] text-ink-secondary">
+                {t('storage.blocked')}
+              </p>
+            )}
+            {blocked && !saved && deviceIssue && (
+              <button type="button" id="messgeraet-fehler" className="min-h-11 w-full text-center text-[12px] text-critical underline underline-offset-2" onClick={() => setShowDevice((n) => n + 1)}>
+                {t(deviceIssue.messageKey)}
+              </button>
+            )}
+            {blocked && !saved && (!deviceIssue || issues.some((i) => i.severity === 'error' && i !== deviceIssue)) && (
               <p className="text-center text-[12px] text-ink-muted" role="status">
                 {t('tests.fixErrors')}
               </p>
@@ -575,6 +770,14 @@ export function TestRunScreen() {
           </div>
         </Panel>
       </div>
+
+      <Sheet open={askDiscard} onClose={() => setAskDiscard(false)} title={t('entryDraft.discard')}>
+        <p className="text-[14px] leading-relaxed">{t('entryDraft.discardQuestion')}</p>
+        <div className="mt-4 flex flex-wrap justify-end gap-2">
+          <Button variant="ghost" onClick={() => setAskDiscard(false)}>{t('actions.cancel')}</Button>
+          <Button variant="primary" onClick={confirmDiscard}>{t('entryDraft.discard')}</Button>
+        </div>
+      </Sheet>
     </>
   )
 }

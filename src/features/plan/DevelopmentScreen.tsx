@@ -7,7 +7,6 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { AREA_IMAGES, sessionImage } from '@/data/visuals'
 import { Thumb } from '@/components/ui/PhotoCard'
-import { InfoNote } from '@/components/ui/InfoNote'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { planMode } from '@/domain/planMode'
@@ -28,7 +27,7 @@ export function DevelopmentScreen() {
   const dev = useMemo(() => developmentOf(trainingBlocks, data.results, today, ratingContextOf(data.profile)), [trainingBlocks, data.results, today, data.profile])
 
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
-  if (trainingBlocks.length === 0) return <EmptyState title={t('dev.title')} body={t('dev.none')} action={<Link to="/plan/waehlen" className="inline-flex min-h-11 items-center text-accent-text underline">{t('planHub.empty.cta')}</Link>} />
+  if (trainingBlocks.length === 0) return <EmptyState title={t('dev.title')} body={t('dev.none')} action={<Link to="/plan/waehlen" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('planHub.empty.cta')}</Link>} />
   const max = Math.max(1, ...dev.weeks.map((w) => w.done))
   const testName = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
 
@@ -41,7 +40,7 @@ export function DevelopmentScreen() {
         <ul className="space-y-1.5 px-4 pb-4">
           {dev.weeks.map((w) => (
             <li key={w.weekStart} className="flex items-center gap-3 text-[12px]" data-testid={`dev-week-${w.weekStart}`} data-done={w.done}>
-              <span className="w-14 shrink-0 text-ink-secondary">{formatDate(w.weekStart, locale)}</span>
+              <span className="w-14 shrink-0 text-ink-secondary">{new Date(`${w.weekStart}T12:00:00Z`).toLocaleDateString(locale, { day: 'numeric', month: 'short', timeZone: 'UTC' })}</span>
               <span className="h-3 flex-1 overflow-hidden rounded-pill bg-surface-sunken" aria-hidden>
                 <span className="block h-full rounded-pill bg-accent" style={{ width: `${(w.done / max) * 100}%` }} />
               </span>
@@ -49,7 +48,7 @@ export function DevelopmentScreen() {
             </li>
           ))}
         </ul>
-        <InfoNote text={t('dev.weeksNote')} className="border-t border-line px-4" />
+        <p className="border-t border-line px-4 py-3 text-[13px] leading-snug text-ink-secondary">{t('dev.weeksNote')}</p>
       </Panel>
 
       <Panel data-testid="dev-blocks">
@@ -70,12 +69,12 @@ export function DevelopmentScreen() {
                   ))}
                 </ul>
               )}
-              {open > 0 && measured > 0 && <p className="mt-1 text-[11px] text-ink-muted">{t('dev.partial', { measured, open })}</p>}
+              {open > 0 && measured > 0 && <p className="mt-1 text-[12px] text-ink-muted">{t('dev.partial', { measured, open })}</p>}
               </div>
             </li>
           ))}
         </ul>
-        <InfoNote text={t('dev.note')} className="border-t border-line px-4" />
+        <p className="border-t border-line px-4 py-3 text-[13px] leading-snug text-ink-secondary">{t('dev.note')}</p>
       </Panel>
     </div>
   )

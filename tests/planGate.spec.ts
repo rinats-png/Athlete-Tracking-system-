@@ -23,7 +23,7 @@ function result(slug: string, daysAgo: number, over: Record<string, unknown> = {
   return { id: `r${++n}`, testSlug: slug, performedAt: new Date(ASOF.getTime() - daysAgo * DAY).toISOString(), score: 50, values: {}, metrics, bodyWeightKg: 80, ageYears: 31, sex: 'male', ...over } as unknown as StoredResult
 }
 const contested = (slug: string, daysAgo: number) => result(slug, daysAgo, { values: { rpe: 1 } })
-const row = (axisId: string, requirement: number): RequirementRow => ({ axisId, dimension: axisId as RequirementRow['dimension'], requirement, score: 40, leverage: 30, open: false, measurements: 2, measured: true, evidence: 'weak' })
+const row = (axisId: string, requirement: number): RequirementRow => ({ axisId, dimension: axisId as RequirementRow['dimension'], requirement, score: 40, open: false, measurements: 2, measured: true, evidence: 'weak' })
 const gapOf = (rows: RequirementRow[]): RequirementGap => ({ disciplineId: 'judo', ranked: rows, unmeasured: [], unweighted: [], openCount: 0 })
 const oneTestPer = (dimension: string, without: string) => TEST_CATALOG.find((t) => dimension in t.dimensionMetrics && !(without in t.dimensionMetrics) && isMaximalTest(t.slug))!.slug
 const A = oneTestPer('max_strength', 'power')

@@ -13,12 +13,24 @@ for (const [locale, start] of [['de', openGuest], ['fr', openGuest], ['de', open
     await start(page)
     await page.evaluate(() => localStorage.removeItem('kydon.whatsnew.seen'))
     await page.evaluate((l) => localStorage.setItem('kydon.locale', l), locale)
-    const angefragt: string[] = []
+    // Die vorige Seite lädt im Leerlauf noch Teile vor: erst verlassen, sonst zählen ihre Anfragen hier mit.
+    await page.goto('about:blank')
+    const angefragt: { url: string; um: number }[] = []
+    // Hält fest, wann die Überschrift da ist: danach darf im Leerlauf vorgeladen werden.
+    await page.addInitScript(() => {
+      new MutationObserver((_, o) => {
+        if (!document.querySelector('main h1')) return
+        ;(window as unknown as { __titelUm: number }).__titelUm = Date.now()
+        o.disconnect()
+      }).observe(document, { childList: true, subtree: true })
+    })
     // Bleiben unbeantwortet: wer darauf wartet, zeigt nie eine Überschrift.
-    await page.route(/\/assets\/((de|en|fr)\.extra|AthleteToday|OverviewScreen|DiagnosticsHub)-[^/]*\.js$/, (route) => { angefragt.push(route.request().url()) })
+    await page.route(/\/assets\/((de|en|fr)\.extra|AthleteToday|OverviewScreen|DiagnosticsHub)-[^/]*\.js$/, (route) => { angefragt.push({ url: route.request().url(), um: Date.now() }) })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     await expect(page.locator('main h1').first()).toBeVisible({ timeout: 10_000 })
-    expect(angefragt.filter((u) => !u.includes('.extra-'))).toEqual([])
+    const titelUm = await page.evaluate(() => (window as unknown as { __titelUm: number }).__titelUm)
+    expect(titelUm).toBeGreaterThan(0)
+    expect(angefragt.filter((a) => a.um < titelUm && !a.url.includes('.extra-')).map((a) => a.url)).toEqual([])
     // Keine Schlüsselnamen, obwohl der Zusatzteil noch fehlt.
     const roh = await page.evaluate(() => (document.body.innerText + ' ' + [...document.querySelectorAll('[aria-label]')].map((e) => e.getAttribute('aria-label')).join(' ')).match(/\b[a-z][a-zA-Z]+(\.[a-zA-Z_0-9]+)+/g) ?? [])
     expect(roh).toEqual([])
@@ -87,7 +99,7 @@ test('Demo: der Beispielsatz kommt nachgeladen und übersteht einen Neustart', a
   await openDemo(page)
   await page.reload({ waitUntil: 'domcontentloaded' })
   await expect(page.locator('main h1').first()).toBeVisible()
-  await expect(page.getByText('Ersten Test wählen')).toHaveCount(0)
+  await expect(page.getByText('Finde heraus, wo du stehst.')).toHaveCount(0)
 })
 
 test('Trainer: «Heute» steht ohne den Zusatzteil, ohne Schlüsselnamen', async ({ page }) => {

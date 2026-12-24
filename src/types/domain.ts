@@ -61,6 +61,8 @@ export interface RadarAxis {
   basis?: AxisBasis | null
   /** Eingeordnete Tests, die gegen eine andere Gruppe stehen und deshalb nicht im Wert sind. */
   otherBasisTests?: number
+  /** Datum der jüngsten Messung hinter `score`. */
+  scoredAt?: string | null
 }
 
 export interface RadarDelta {
@@ -85,7 +87,7 @@ export interface TestSummary {
   /** Beobachtete Veränderung gegenüber der letzten vergleichbaren Messung, ohne Urteil. */
   delta: { difference: number; changePercent: number | null } | null
   isPersonalBest: boolean
-  /** Kurzvermerk neben dem Wert als Textschlüssel (`resultMark`): frühere Anleitung oder nicht vergleichbar. */
+  /** Kurzvermerk neben dem Wert als Textschlüssel (`resultMark`): abgebrochen, frühere Anleitung oder nicht vergleichbar. */
   mark?: string | null
   rpe: number | null
   /** Abgeleitete Werte, z. B. { one_rm_kg: 165, relative_strength_bw: 1.94 } */

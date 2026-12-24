@@ -1,8 +1,8 @@
 import { useId, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronDown, ChevronRight } from 'lucide-react'
+import { Activity, ChevronDown, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { pictureProps } from '@/data/exerciseImages'
+import { isTestImageUrl, NEUTRAL_IMAGE, pictureProps } from '@/data/exerciseImages'
 
 /**
  * Bausteine des ruhigen Designs (docs/design-ruhig.md): Listen sind Zeilen
@@ -13,8 +13,10 @@ const rowClass = 'flex min-h-14 w-full items-center gap-3 py-3 text-left'
 
 /** Kleines Bild oder Symbol links in einer Zeile. */
 export function RowThumb({ image, children }: { image?: string | null; children?: ReactNode }) {
-  if (image) return <img {...pictureProps(image, 66)} alt="" loading="lazy" decoding="async" className="h-[46px] w-[57px] shrink-0 rounded-[14px] bg-surface-sunken object-cover min-[360px]:h-[53px] min-[360px]:w-[66px]" />
-  return <span className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-accent-quiet text-accent-text [&_svg]:size-5">{children}</span>
+  // Testbilder in Grün gestimmt wie die Hauptkarten; Freisteller bleiben, wie sie sind.
+  if (image && isTestImageUrl(image)) return <span className="k-testbild-grund h-[46px] w-[57px] shrink-0 rounded-[14px] min-[360px]:h-[53px] min-[360px]:w-[66px]"><img {...pictureProps(image, 66)} alt="" loading="lazy" decoding="async" className="k-testbild size-full object-cover" /></span>
+  if (image && image !== NEUTRAL_IMAGE) return <img {...pictureProps(image, 66)} alt="" loading="lazy" decoding="async" className="h-[46px] w-[57px] shrink-0 rounded-[14px] bg-surface-sunken object-cover min-[360px]:h-[53px] min-[360px]:w-[66px]" />
+  return <span className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-accent-quiet text-accent-text [&_svg]:size-5">{children ?? <Activity aria-hidden />}</span>
 }
 
 function RowBody({ title, sub, value, lead, chevron }: { title: ReactNode; sub?: ReactNode; value?: ReactNode; lead?: ReactNode; chevron: ReactNode }) {
@@ -22,9 +24,8 @@ function RowBody({ title, sub, value, lead, chevron }: { title: ReactNode; sub?:
     <>
       {lead}
       <span className="min-w-0 flex-1">
-        {/* Kein truncate (R6): Testnamen sind die Aussage der Zeile und brechen
-            höchstens auf zwei Zeilen um, statt bei 390 px mit «…» zu enden. */}
-        <span className="line-clamp-2 text-[16px] leading-snug font-semibold tracking-[-0.01em] text-ink hyphens-auto [overflow-wrap:anywhere]">{title}</span>
+        {/* Kein truncate (R6): Testnamen sind die Aussage der Zeile und brechen um, statt bei 390 px mit «…» zu enden. */}
+        <span className="block text-[16px] leading-snug font-semibold tracking-[-0.01em] text-ink hyphens-auto [overflow-wrap:anywhere]">{title}</span>
         {sub && <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary">{sub}</span>}
       </span>
       {value != null && <span className="shrink-0 text-right text-[14px] text-ink-secondary">{value}</span>}
@@ -60,7 +61,7 @@ export function RowGroup({ title, children, className, testId, action, flat = fa
   return (
     <section className={cn('min-w-0', className)} data-testid={testId}>
       {(title || action) && (
-        <div className={cn('mb-2 flex items-baseline justify-between gap-3', !flat && 'px-1')}>
+        <div className={cn('mb-2 flex items-baseline justify-between gap-3', !flat && 'mt-1')}>
           {title && <h2 className="section-title">{title}</h2>}
           {action}
         </div>

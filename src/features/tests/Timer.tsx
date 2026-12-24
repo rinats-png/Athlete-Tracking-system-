@@ -91,6 +91,9 @@ export function Timer({ seconds, phases, locked = false }: { seconds: number; ph
   }, [seconds])
 
   const done = remaining <= 0
+  // Ansage für Bildschirmleser: nur an wenigen Marken und am Ende.
+  const whole = Math.ceil(remaining)
+  const mark = [0, 1, 2, 3, 10, 30, 60].find((m) => whole <= m && m < seconds)
   const phase = phases ? phaseAt(phases, seconds - remaining) : null
 
   // Wird die Bestätigung zurückgenommen, hält die Uhr an.
@@ -114,7 +117,7 @@ export function Timer({ seconds, phases, locked = false }: { seconds: number; ph
     <div className="flex flex-col items-center gap-3">
       <span className="label-tag">{t('tests.timer')}</span>
 
-      <div className="relative size-[180px]">
+      <div className="relative size-[212px]">
         <svg viewBox="0 0 160 160" className="size-full -rotate-90" aria-hidden>
           <circle
             cx="80"
@@ -142,29 +145,31 @@ export function Timer({ seconds, phases, locked = false }: { seconds: number; ph
           />
         </svg>
         <output
-          aria-live="polite"
+          // Nicht jede Sekunde vorlesen; Ansagen macht das Statusfeld darunter.
+          aria-live="off"
           className={
-            'readout absolute inset-0 flex items-center justify-center text-[46px] leading-none font-semibold tabular-nums ' +
+            'readout absolute inset-0 flex items-center justify-center text-[54px] leading-none font-semibold tabular-nums ' +
             (done ? 'text-accent-text' : '')
           }
         >
           {formatDuration(Math.ceil(remaining))}
         </output>
       </div>
+      <span className="sr-only" role="timer" aria-live="assertive" data-testid="timer-announce">{running || done ? (mark != null ? formatDuration(mark) : '') : ''}</span>
       {phase && (
         <p className="text-[15px] font-semibold" data-testid="timer-phase" data-rest={phase.rest}>
           <span role="status">{phase.rest ? t('tests.phaseRest') : t('tests.phaseSet', { n: phase.set, of: phase.sets })}</span>
           <span className="ml-2 tabular-nums text-ink-secondary">{formatDuration(Math.ceil(phase.left))}</span>
         </p>
       )}
-      <div className="flex gap-2">
+      <div className="flex w-full flex-col items-center gap-1">
         {running ? (
-          <Button variant="outline" size="sm" onClick={pause}>
+          <Button variant="outline" size="lg" className="w-full max-w-[280px]" onClick={pause}>
             <Pause size={14} aria-hidden />
             {t('tests.pause')}
           </Button>
         ) : (
-          <Button variant="primary" size="sm" onClick={start} disabled={done || locked}>
+          <Button variant="primary" size="lg" className="min-h-[52px] w-full max-w-[280px]" onClick={start} disabled={done || locked}>
             <Play size={14} aria-hidden />
             {t('tests.start')}
           </Button>

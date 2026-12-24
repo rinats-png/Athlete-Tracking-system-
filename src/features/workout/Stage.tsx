@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { cloneElement, useEffect, useRef, useState, type HTMLAttributes, type ReactElement, type ReactNode, type Ref } from 'react'
 import { isCutoutUrl, NEUTRAL_IMAGE } from '@/data/exerciseImages'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
@@ -31,13 +31,51 @@ import { pictureProps } from '@/data/exerciseImages'
  */
 
 /** Hängt eine Vollbild-Bühne an `document.body` (siehe oben). */
-export function StagePortal({ children }: { children: ReactNode }) {
+export function StagePortal({ children, label, onEscape }: { children: ReactElement<HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> }>; /** Name für Vorleser. */ label?: string; /** Esc: derselbe Weg wie die Zurück-Taste; fehlt bei gesperrtem Schirm. */ onEscape?: () => void }) {
   if (typeof document === 'undefined') return <>{children}</>
-  return createPortal(children, document.body)
+  return createPortal(<ModalLayer label={label} onEscape={onEscape}>{children}</ModalLayer>, document.body)
+}
+
+/** Offene Vollbild-Ebenen; solange eine offen ist, ruht die Seite dahinter. */
+let layers = 0
+
+/**
+ * Hält Tastatur und Vorleser in der Ebene: die Seite dahinter ist `inert`, der
+ * Fokus kommt beim Öffnen herein und geht beim Schliessen zurück. Vorher
+ * sprang der erste Tab hinter Blatt und Bühne, und Enter setzte dort
+ * verdeckt eine Belastung.
+ */
+function ModalLayer({ children, label, onEscape }: { children: ReactElement<HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> }>; label?: string; onEscape?: () => void }) {
+  const ref = useRef<HTMLElement>(null)
+  // Schon beim ersten Zeichnen gemerkt: Kinder setzen ihren Fokus vor diesem Effekt.
+  const [before] = useState(() => (document.activeElement instanceof HTMLElement ? document.activeElement : null))
+  useEffect(() => {
+    const root = document.getElementById('root')
+    layers += 1
+    if (root) root.inert = true
+    if (!ref.current?.contains(document.activeElement)) ref.current?.focus({ preventScroll: true })
+    return () => {
+      layers -= 1
+      if (layers > 0) return
+      if (root) root.inert = false
+      if (before?.isConnected) before.focus({ preventScroll: true })
+    }
+  }, [before])
+  // Ohne eigene Hülle: die Bühne hängt weiter unmittelbar an `document.body`.
+  return cloneElement(children, {
+    ref,
+    tabIndex: -1,
+    ...(label ? { role: 'dialog', 'aria-modal': true, 'aria-label': label } : {}),
+    onKeyDown: (e) => {
+      if (e.key !== 'Escape' || !onEscape) return
+      e.stopPropagation()
+      onEscape()
+    },
+  })
 }
 
 /** Vollbildfläche jeder Bühne: Sand bzw. Graphit des Modus (`.k-scene`), dazu Lichtquelle und Welle (`.kt-scene`). */
-export const STAGE_SCENE = 'k-scene kt-scene fixed inset-0 z-[60] isolate flex flex-col overflow-y-auto overscroll-contain px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]'
+export const STAGE_SCENE = 'k-scene kt-scene outline-none fixed inset-0 z-[60] isolate flex flex-col overflow-y-auto overscroll-contain px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]'
 /** Runde Glastaste der Bühne (Pause, Weiter, +10 s, Runde) — Größe setzt der Aufrufer; Material `.kt-btn`. */
 export const STAGE_BTN = 'kt-btn grid place-items-center rounded-full text-ink disabled:opacity-40'
 /** «Beenden – gedrückt halten»: ruhige Glaskante, abgesetzt von der Aktion. */
@@ -53,11 +91,13 @@ export const LAND_BIG = '[@media(orientation:landscape)_and_(max-height:540px)]:
  * Fortschrittsbalken füllt sich. Mit Tastatur oder Vorlesehilfe (Klick ohne
  * Zeiger) löst er sofort aus — dort gibt es keinen Fehltipp mit Schweiß.
  */
-export function HoldButton({ onDone, children, className, testId, ms = 900, fillClass = 'bg-[color-mix(in_oklab,var(--ink)_14%,transparent)]' }: {
+export function HoldButton({ onDone, children, className, testId, describedBy, ms = 900, fillClass = 'bg-[color-mix(in_oklab,var(--ink)_14%,transparent)]' }: {
   onDone: () => void
   children: ReactNode
   className?: string
   testId?: string
+  /** Kennung eines Hinweises für Vorleser (Weg ohne Halten). */
+  describedBy?: string
   ms?: number
   fillClass?: string
 }) {
@@ -84,6 +124,7 @@ export function HoldButton({ onDone, children, className, testId, ms = 900, fill
     <button
       type="button"
       data-testid={testId}
+      aria-describedby={describedBy}
       onPointerDown={(e) => {
         e.currentTarget.setPointerCapture?.(e.pointerId)
         startAt.current = performance.now()
@@ -159,7 +200,7 @@ export function StageTotal({ seconds, testId = 'stage-total', compact = false }:
     </span>
   )
   return (
-    <p data-testid={testId} className="kt-pill readout inline-flex h-10 min-w-[5.5rem] items-center justify-center gap-1 rounded-pill px-3.5 text-[20px] leading-none font-semibold tabular-nums text-ink">
+    <p data-testid={testId} className="kt-pill readout inline-flex h-10 min-w-[min(5.5rem,100%)] items-center justify-center gap-1 rounded-pill px-[min(0.875rem,4vw)] text-[20px] leading-none font-semibold tabular-nums text-ink">
       <span className="sr-only">{t('stage.total')} </span>
       {formatClock(seconds)}
     </p>
@@ -170,7 +211,7 @@ export function StageTotal({ seconds, testId = 'stage-total', compact = false }:
 export function StageHeader({ onClose, closeLabel, closeTestId, elapsedS, onLock, totalTestId }: { onClose: (() => void) | string; closeLabel: string; closeTestId?: string; elapsedS: number | null; onLock: () => void; totalTestId?: string }) {
   const cls = STAGE_ICON
   return (
-    <div className={cn('relative z-10 grid shrink-0 grid-cols-[2.75rem_1fr_2.75rem] items-center gap-2', STAGE_COL)}>
+    <div className={cn('relative z-10 grid shrink-0 grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2', STAGE_COL)}>
       {typeof onClose === 'string' ? (
         <Link to={onClose} aria-label={closeLabel} data-testid={closeTestId} className={cls}><X size={20} aria-hidden /></Link>
       ) : (

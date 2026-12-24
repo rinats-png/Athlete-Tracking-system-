@@ -1,3 +1,4 @@
+import { notAborted } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
 import { daysSince, resultDay, shiftDay } from '@/domain/diary'
 import { DEFAULT_RETEST_DAYS } from '@/domain/nextTest'
@@ -53,7 +54,7 @@ export function dueTests(
 ): DueTest[] {
   const latest = new Map<string, StoredResult>()
   for (const result of results) {
-    if (result.score == null || !getTest(result.testSlug)) continue
+    if (result.score == null || !getTest(result.testSlug) || !notAborted(result)) continue
     const current = latest.get(result.testSlug)
     if (!current || result.performedAt > current.performedAt) latest.set(result.testSlug, result)
   }

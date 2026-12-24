@@ -64,6 +64,67 @@ Die Testseite zeigt neben der Entwicklung nun auch das eigene Ziel (wie am Ergeb
 
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
+## Stand 24.12. mittags — Diagnostik (`cloud/diagnostik`)
+
+«Offen zur Anforderung» nur bei geprüfter Norm im unteren Viertel. Da der Bestand keine Norm hat, laufen Lücke, Heatmap-Muster und Planeinheiten als «Orientierung aus Gruppenvergleich» (unter P50) weiter und heissen überall so. Eingestuft wird nur aus Messungen innerhalb ihres Höchstalters. Fremdprüfung (`cloud/abnahme-diagnostik`): B1–B4 und B6 (Wortlaut) behoben.
+
+| Offen | Wartet auf |
+|---|---|
+| Nachprüfung durch Nichterbauer | Prüfsitzung |
+| Neue Wortlaute ohne Prüfung durch Muttersprachler; Wochenrückblick, Nachweis, Jahresrückblick und `largestRegression` wählen weiter nach Prozentwerten verschiedener Tests | Entscheidung |
+| B5: Messfehler der Person geht in die Einstufung nicht ein | Entscheidung Bewertung |
+
+## Stand 24.12., 05:00 UTC — Design nach Referenz (`cloud/design-stand`)
+
+Acht vorrangige Ansichten und der Trainingsbereich gebaut, mit `cloud/diagnostik` in der Integration (24.12.), keine abgenommen. Je Ansicht: [Verzeichnis](design/ANSICHTEN-106.md).
+
+| Offen | Wartet auf |
+|---|---|
+| Start, Leistungsprofil und Satzerfassung hatten die unabhängige Prüfung nicht bestanden; Behebungen sind im Designstand | Nachprüfung durch Nichterbauer (läuft) |
+| Fachliche Gegenprüfung nicht bestanden: abgebrochene Messung als Ausgangswert, verschwundener Rückschritt, verdecktes Ziel (Bericht auf `cloud/s-design-fachpruefung`) | behoben im Designstand, Nachprüfung läuft |
+| Stärken und Schwerpunkte kommen aus einer Quelle (`staerken.ts`, `cloud/design-behebung-6`); Doppelung auf Analyse und Übersicht entfernt, M5–M7 erledigt. E1–E4 der Nachprüfung 3 gebaut (`cloud/design-behebung-7`): Startziel, Ziele im Profil und die letzte Veränderung folgen `staerken.ts`; zu alte oder nicht eindeutig vergleichbare Ziele und Rückschritte stehen als Hinweis da; ein Abbruch löscht nichts. E5 gebaut (`cloud/diagnostik`, siehe oben). Offen: Trainer «Verlauf fällt» und die Hinweisregel zum Leistungsrückgang rechnen mit eigener Bezeichnung weiter. Ein bei zwei Messverfahren «erreichtes» Ziel nennt die Zielansicht weiter erreicht | Nachprüfung durch Nichterbauer |
+| Testvorbereitung noch nicht unabhängig geprüft | Prüfsitzung (läuft) |
+| Trainingsansichten gebaut, Prüfung wegen Kontingent zurückgestellt | Kontingent |
+| Acht Diagnostik-Ansichten als Rohbau auf `cloud/design-diagnostik-2`, ungesehen und ungeprüft; bei «Tests auswählen» könnte die klebende Karte Eingaben verdecken | Kontingent |
+| Nachprüfung 2: N1, N2, N3, V1, V2, Vorlagenmarke behoben (`cloud/design-behebung-4`); N4 und V3 offen | Nachprüfung durch Nichterbauer; Design |
+| Vorschau, Block, Vorlagen und Programme zeigen Übungen teils noch mit Kennung statt Namen | Design |
+| Firefox, WebKit, echte Geräte und Vorlesesoftware ungeprüft | Abnahme |
+| Referenzbilder ausser den sechs gesehenen fehlen in der Cloud (Archiv zu gross für den Zugriff) | Betreiber |
+| Herkunft der Sportmotive, Kennzeichnung erzeugter Bilder und Szenenfotos ([Bildliste](design/BILDPRODUKTION-13.md)) | Betreiber |
+| Vier Fälle in `abnahme-ladezeit` erwarten die alte Startüberschrift; vom Prüfer bestätigt, Vorschlag in `NACHPRUEFUNG-DESIGN-1.md` (`cloud/s-design-nachpruefung-1`) | Freigabe Koordination |
+| Sechs bekannte Mängel der Barrierefreiheit bestehen im Designstand weiter (Seitentitel, Fokus nach Seitenwechsel, Athletenwahl, Beleg- und Neuigkeiten-Fenster; in `abnahme-a11y` als erwartet rot markiert). Behoben nur auf `cloud/b-bedienung` (`0e9c5ae2`) | Übernahme von `b-bedienung` (Koordination) |
+| Gruppentest und Kiosk speichern mehrere Messungen eines Tages mit gleicher Uhrzeit; früher gespeicherte Messungen ebenso | Koordination (Trainerbereich) |
+| Fachänderungen und mitgeführte Zweige im Designstand ([Liste](design/FACHAENDERUNGEN-DESIGNZWEIG.md)) | Fachliche Gegenprüfung |
+
+## Stand 23.12. abends — Design gesamt (`cloud/s-design-basis12`)
+
+| Offen | Wartet auf |
+|---|---|
+| 94 Ansichten gebaut, keine abgenommen | unabhängige Gesamtprüfung (Koordination) |
+| `abnahme-trainer-formeln:63` rot: Strain 8.818 (aus ungerundeter Monotonie) statt 8.820 (Prüffall rechnet mit 2,45) | Entscheidung Bewertung/Formeln; Design hat die Rechnung nicht geändert |
+| `abnahme-ladezeit:166` einmal auf CI rot (Englisch statt Französisch), lokal 15 von 15 grün | Beobachten |
+| Voller Lauf im Profil desktop fehlt | Integrationsstand |
+
+## Stand 23.12. — Leistungsprofil ohne Fremdvergleich (`cloud/b-profil`)
+
+Netz für Entwicklung und eigene Ziele, drei getrennte Schwerpunktlisten, Gruppenansicht ([Bestand, Entwurf, acht Fragen](design/PROFIL-BEZUGSGROESSEN.md)). Auf den vorläufigen Designstand zusammengeführt (zuletzt `00c6e863`). Nicht abgenommen.
+
+| Offen | Wartet auf |
+|---|---|
+| Zwei Prüffälle zum Literaturwert rot seit dem neuen Messfehler-Stand | Sitzung Entwicklung und Design |
+| Betreibervorgabe 23.12. 13:00 (Profil nie leer ohne Norm) eingebaut (`fc2cf5a5`), Bilder in `docs/design/profil-bezug-bilder/`; Quartile ab 120 Personen noch nicht | Abnahme; Referenzen |
+| Bei «erst eine Messung»: Ziel setzen und zweiten Termin planen (`8242d8e8`), im Designstand `6a978527` enthalten; Gestaltung von `src/features/profil` liegt jetzt bei Design | Abnahme; Design |
+| Am Designstand `6a978527` rot: `design-befunde:92` (Stufenkarte fehlt ohne Vergleichsgruppe) und `design-nachpruefung:171` (Wiederholungskarte steht unter der Entwicklung). Ergebnisbildschirm, Anpassung bei Design | Design |
+| Fachänderungen im Designzweig (P9, Profil ohne Fremdvergleich, Punktwert entfernt) brauchen vor der Übernahme eine eigene Gegenprüfung ([Liste](design/FACHAENDERUNGEN-DESIGNZWEIG.md)) | Fachliche Gegenprüfung |
+| P9 umgesetzt: keine Rangziffer, keine «Hebel»-Zahl, feste Profilreihenfolge in Karte, Trainerübersicht, «Heute», Leistungsprofil, Planvorschlag und Empfehlung: Bestätigung | Abnahme |
+| Preistext zur Anforderungslücke («am meisten bringt») verspricht eine Rangfolge, die es nicht mehr gibt | Betreiber |
+| Schwerpunktwahl bei mehreren offenen Achsen (Planvorschlag, Empfehlung): am Bildschirm ungeprüft, weil zurzeit keine zwei Achsen eine Einstufung haben | Abnahme |
+| `cloud/b-methoden-regeln` nicht eingemischt (22 Konflikte); beim Zusammenführen muss die Wahl hinter `adviceMode()` bleiben | Integration |
+| 31 rote Prüffälle (Abnahme, Literaturwert, Speicher voll) waren schon vor P9 rot | Integration und Design |
+| `design-system` «Demobestand: Netz oder Grund» zählt vor dem nachgeladenen Netz und ist gelegentlich rot | Sitzung Design |
+| «Wieder zu testen» ohne eigenen Abstand: Profil nennt die KYDON-Vorgabe, Ergebnis keinen Termin | Koordination |
+| Trainerliste, Export, Teilbild und Trainingsschwerpunkte zeigen ohne Einstufung weiter nichts | Koordination |
+| Die neuen Texte sind nicht muttersprachlich geprüft | Prüfung |
 
 ## TRF-1 — Trainerfreigabe (`cloud/b-trainerfreigabe`, gebaut, nicht abgenommen)
 

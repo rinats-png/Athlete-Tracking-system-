@@ -8,12 +8,12 @@ import type { PerformanceDimension } from '@/types/domain'
  * fehlenden Plan, und keiner setzt ein Abo voraus. Bei ausgeschaltetem
  * Planschalter erscheinen nur die Wege, die dann auch gehen (keine tote Kachel).
  */
-export function PlanAlternatives({ mode, gap }: { mode: PlanMode; gap: PerformanceDimension | null }) {
+export function PlanAlternatives({ mode, gap, proven = false, several = false }: { mode: PlanMode; gap: PerformanceDimension | null; proven?: boolean; several?: boolean }) {
   const { t } = useTranslation()
   const items = [
     { key: 'free', to: '/plan/frei', why: t('gate.alt.free.why') },
-    { key: 'own', to: '/plan/eigen', why: t('gate.alt.own.why') },
-    ...(mode === 'off' ? [] : [{ key: 'block', to: '/plan/programme', why: gap ? t('gate.alt.block.whyGap', { dimension: t(`dimensions.${gap}`) }) : t('gate.alt.block.why') }]),
+          { key: 'own', to: '/plan/eigen', why: t('gate.alt.own.why') },
+    ...(mode === 'off' ? [] : [{ key: 'block', to: '/plan/programme', why: gap ? t(proven ? 'gate.alt.block.whyGap' : 'gate.alt.block.whyOrientation', { dimension: t(`dimensions.${gap}`) }) : t(several ? 'gate.alt.block.whySeveral' : 'gate.alt.block.why') }]),
     { key: 'external', to: '/bericht', why: t('gate.alt.external.why') },
   ]
   return (

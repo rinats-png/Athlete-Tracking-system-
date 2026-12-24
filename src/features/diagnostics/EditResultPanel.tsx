@@ -37,7 +37,7 @@ import type { StoredResult } from '@/lib/store/localStore'
  */
 export function EditResultPanel({ result }: { result: StoredResult }) {
   const { t } = useTranslation()
-  const { editResult } = useAppData()
+  const { data, editResult } = useAppData()
   const [open, setOpen] = useState(false)
   const [saved, setSaved] = useState(false)
   const test = testOf(result.testSlug, result.values)
@@ -92,9 +92,8 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
     event.preventDefault()
     if (blocked) return
     /*
-     * Die Uhrzeit des ursprünglichen Eintrags bleibt erhalten: geändert wird
-     * der TAG, und zwei Messungen am selben Tag sollen ihre Reihenfolge
-     * behalten.
+     * Die Uhrzeit des ursprünglichen Eintrags bleibt erhalten, ausser der neue
+     * Tag hat schon eine Messung: zwei gleiche Zeiten hätten keine Reihenfolge.
      */
     // Mit der ausdrücklichen Angabe endet die stille Vorgabe von Protokoll v1.0.
     const stated = PRESET_METHODS[result.testSlug]?.since
@@ -108,7 +107,7 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
     // Was eine neuere App-Fassung festgehalten hat und diese nicht kennt, bleibt stehen.
     const known = new Set(test.fields.map((f) => f.key))
     const unknown = Object.fromEntries(Object.entries(result.values).filter(([key]) => !known.has(key)))
-    editResult(result.id, { values: { ...unknown, ...entry.values }, performedAt: moveToDay(result.performedAt, day), protocol })
+    editResult(result.id, { values: { ...unknown, ...entry.values }, performedAt: moveToDay(result.performedAt, day, data.results.filter((r) => r.id !== result.id)), protocol })
     setSaved(true)
     setOpen(false)
   }
@@ -129,7 +128,7 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
               {field.unit ? ` (${field.unit})` : ''}
             </span>
             <input
-              className="w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 py-2 text-[16px]"
+              className="w-full field-box rounded-[14px] border bg-surface-raised px-3 py-2 text-[16px]"
               inputMode="decimal"
               value={values[field.key] ?? ''}
               onChange={(e) => setValues((v) => ({ ...v, [field.key]: e.target.value }))}
@@ -137,7 +136,7 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
             />
             <FieldHints id={`edit-${field.key}-hint`} hints={issuesFor(issues, field.key).filter((i) => i.severity === 'warning')} />
             {issuesFor(issues, field.key).filter((i) => i.severity === 'error').map((issue) => (
-              <span key={issue.messageKey} role="alert" className="mt-1 block text-[11px] text-critical">
+              <span key={issue.messageKey} role="alert" className="mt-1 block text-[12px] text-critical">
                 {t(issue.messageKey, issue.values)}
               </span>
             ))}
@@ -147,14 +146,14 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
         <label className="block">
           <span className="label-tag">{t('editResult.day')}</span>
           <input
-            className="w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 py-2 text-[16px]"
+            className="w-full field-box rounded-[14px] border bg-surface-raised px-3 py-2 text-[16px]"
             type="date"
             value={day}
             onChange={(e) => setDay(e.target.value)}
             aria-invalid={issuesFor(issues, 'performedOn').length > 0 || undefined}
           />
           {issuesFor(issues, 'performedOn').map((issue) => (
-            <span key={issue.messageKey} role="alert" className="mt-1 block text-[11px] text-critical">
+            <span key={issue.messageKey} role="alert" className="mt-1 block text-[12px] text-critical">
               {t(issue.messageKey, issue.values)}
             </span>
           ))}

@@ -52,9 +52,9 @@ export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
       <div className="space-y-3 px-4 pb-4">
         <PainUnknownNote />
         {review && (
-          <p className="text-[13px] text-ink-secondary" data-testid="adjust-review">
-            {t(`adapt.review.${review.reason}`, { n: review.feedbackCount })}
-          </p>
+        <p className="text-[13px] text-ink-secondary" data-testid="adjust-review">
+          {t(`adapt.review.${review.reason}`, { n: review.feedbackCount })}
+        </p>
         )}
         {review?.suggestedPct != null && (
           <button type="button" onClick={() => choose(review.suggestedPct!, 'feedback')} data-testid="adjust-suggested" className="min-h-11 rounded-pill border border-accent px-4 text-[13px] text-accent-text">
@@ -63,7 +63,7 @@ export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
         )}
         <div>
           <span className="label-tag">{t('adapt.manual')}</span>
-          <div className="mt-1.5 grid grid-cols-6 gap-1.5" role="group" aria-label={t('adapt.manual')}>
+          <div className="mt-1.5 grid grid-cols-3 gap-1.5 sm:grid-cols-6" role="group" aria-label={t('adapt.manual')}>
             {INTENT_STEPS.map((p) => (
               <button key={p} type="button" aria-pressed={pct === p && source === 'manual'} onClick={() => choose(p, 'manual')} data-testid={`adjust-${p}`} className={cn('min-h-11 rounded-md border text-[13px]', pct === p ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>
                 {p > 0 ? `+${p}` : p} %

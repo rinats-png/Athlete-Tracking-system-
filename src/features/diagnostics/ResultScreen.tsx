@@ -8,34 +8,37 @@ import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AsStored } from '@/domain/measurementAge'
-import { ArrowLeft, ArrowRight, CalendarClock, Camera, FileText, Play, Trash2 } from 'lucide-react'
-import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { ArrowLeft, ArrowRight, Camera, ChevronDown, FileText, Play, Trash2 } from 'lucide-react'
+import { Panel } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { isModelPercentile } from '@/domain/referenceSelection'
-import { BenchmarkRow, centerLine, centerText, DeviationNote, personsText, standingText } from '@/features/shared/BenchmarkRow'
+import { BenchmarkRow, centerLine, centerText, personsText } from '@/features/shared/BenchmarkRow'
 import { GoalBlock } from '@/features/shared/GoalBlock'
 import { ReferenceSpectrum, type SpectrumMark } from '@/components/signature/ReferenceSpectrum'
-import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { rateResult } from '@/domain/rating'
 import { SideBlock } from '@/features/diagnostics/SideBlock'
-import { GroupStandingPanel, MeaningPanel } from './MeaningPanel'
-import { gapKey, nextStep, paceFigure, reclassification } from '@/domain/meaning'
+import { GroupStandingPanel } from './MeaningPanel'
+import { ResultViews } from './ResultViews'
+import { gapKey, nextStep, reclassification } from '@/domain/meaning'
 import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
+import { assessPerformance } from '@/domain/performanceAssessment'
 import { metricLabelKey } from '@/domain/metricLabel'
 import { assessQuality } from '@/domain/dataQuality'
 import { formulaFor } from '@/domain/formulaRegistry'
+import { formatMetric } from '@/features/shared/metricUnit'
 import { formatDate, formatVersion, formatNumber, formatSigned } from '@/lib/format'
-import { formatReferenceValue, formatDerived, formatResultValue } from '@/lib/resultView'
+import { formatReferenceValue, formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
-import { OutlookPanel } from './OutlookPanel'
+import { OutlookPanel, OutlookReliability, useReliabilityText } from './OutlookPanel'
+import { MeaningPanel } from './MeaningPanel'
+import { splitTitle } from './splitTitle'
 import type { ReferenceComparison } from '@/data/references'
 import { readByAi } from '@/data/referencesBase'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
@@ -67,7 +70,7 @@ export function ResultScreen() {
   const { id = '' } = useParams()
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, setResultPhoto } = useAppData()
+  const { data, setResultPhoto, coachMaxAge } = useAppData()
   const result = data.results.find((r) => r.id === id) ?? null
   const test = result ? getTest(result.testSlug) : undefined
   const context = ratingContextOf(data.profile)
@@ -95,7 +98,7 @@ export function ResultScreen() {
   if (!result || !test || !rating) {
     return (
       <Panel className="p-6">
-        <p className="text-ink-secondary">{t('result.notFound')}</p>
+        <h1 className="section-title">{t('result.notFound')}</h1>
         <Button asChild variant="outline" size="sm" className="mt-4">
           <Link to="/verlauf">{t('nav.history')}</Link>
         </Button>
@@ -103,11 +106,12 @@ export function ResultScreen() {
     )
   }
 
+  const assessment = assessPerformance(data.results, result, { context, maxAge: coachMaxAge })
   const primary = rating.comparison
   const all = [...(primary ? [primary] : []), ...rating.alternatives]
   const nextTest = next ? getTest(next.slug) : null
   const value = (key: string) => result.metrics[key] ?? result.values[key] ?? null
-  const pace = paceFigure(result)
+  const [title, titleNote] = splitTitle(pick(test.name, locale))
   const reclassified = reclassification(result, context)
   // Die damalige Einordnung wird genannt, solange ihre Fassung noch im Bestand oder Archiv steht.
   const formerRating = reclassified ? formerRatingOf(result) : null
@@ -118,101 +122,95 @@ export function ResultScreen() {
       <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
         <Link to={`/tests/${test.slug}/details`}>
           <ArrowLeft size={14} aria-hidden />
-          {pick(test.name, locale)}
+          {title}
         </Link>
       </Button>
-      <ScreenHeader eyebrow={t('result.eyebrow')} title={pick(test.name, locale)} intro={t('result.measuredOn', { date: formatDate(result.performedAt, locale) })} />
+      <ScreenHeader eyebrow={`${t('nav.short.athletePerformance')} / ${t(`categories.${test.category}`)} · ${t('result.measuredOn', { date: formatDate(result.performedAt, locale) })}`} title={title} className={titleNote ? 'mb-1' : undefined} />
+      {/* Klammerzusatz (Gerät, Dauer) als Unterzeile; die Klammer steht nie allein in einer Zeile. */}
+      {titleNote && <p className="mb-5 text-[17px] leading-snug font-semibold text-ink-secondary sm:text-[19px]" data-testid="result-title-note">{titleNote}</p>}
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Panel float className="rise">
-          <PanelHeader title={t('result.yourValue')} />
-          <div className="relative isolate overflow-hidden px-4 pt-5 pb-8">
-            {/* Ruhige Welle am Fuss der Wertfläche (Dekoration der Vorlage). */}
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[60%]"><KydonCurve type="exercise" /></div>
-            {/* Der Messwert ist der Held der Oberfläche — vor Überschrift,
-                Symbol und Fläche. Deshalb diese Grösse. */}
-            {/* Lange Werte («29,5 W/kg») liefen bei 320 px über den Rand. */}
-            <p className={`readout leading-[0.95] font-semibold tracking-[-0.02em] tabular-nums sm:text-[72px] ${formatResultValue(result, locale).length > 8 ? 'text-[48px]' : 'text-[64px]'}`}>
-              {formatResultValue(result, locale)}
-            </p>
-            {/* Was gemessen wurde: derselbe Satz wie auf der Testseite. */}
-            <MetricMeaning
-              description={pick(test.summary, locale) ?? ''}
-              // Die Erklärung der Sauerstoffaufnahme spricht von einer Schätzung: nicht, wo sie selbst gemessen ist.
-              metricKey={test.fields.some((f) => f.key === 'vo2max_ml_kg_min') ? null : (rating.metricKey ?? test.derivedMetrics.find((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null) ?? test.primaryMetric)}
+      <ResultViews
+        sides={<SideBlock results={data.results} result={result} />}
+        standing={
+          <>
+            {primary && (
+              <Panel>
+                <FoldSection title={t('rating.title')} aside={rating.level && <RatingWord level={rating.level} />} open>
+                  <div className="px-4 pb-4">
+                    {rating.level && rating.basis !== 'band' && <RatingScale level={rating.level} />}
+                    <p className="mt-3 text-[12px] leading-relaxed text-ink-secondary">
+                      {rating.level && primary?.percentile != null
+                        ? t('rating.basisPercentile', {
+                            percentile: rankShort(primary) ?? '—',
+                            group: pick(primary.entry.cohortLabel, locale),
+                          })
+                        : rating.basis === 'band' && primary
+                          ? `${t('rating.basisBand', { band: pick(primary.band?.label, locale) ?? '', group: pick(primary.entry.cohortLabel, locale) })}. ${t('rating.gap.source_band')}`
+                          : `${t('rating.none')} ${t(gapKey(result.testSlug, rating.gap))}`}
+                      {rating.level && primary && isModelPercentile(primary) && ` ${t('result.modelPercentile')}.`}
+                    </p>
+                    {rating.level && rating.basis !== 'band' && <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">{t('rating.caveat')}</p>}
+                  </div>
+                </FoldSection>
+              </Panel>
+            )}
+            <GroupStandingPanel result={result} />
+          </>
+        }
+        side={
+          <>
+            <Panel className="[&>div]:border-t-0">
+              <GoalBlock key={result.testSlug} result={result} />
+            </Panel>
+            <TargetPanel
+              test={test}
+              rating={rating}
+              ownValue={rating.metricKey && value(rating.metricKey) != null ? value(rating.metricKey)! : (result.score ?? null)}
             />
-            {pace && (
-              <p className="mt-2 text-[16px] font-medium" data-testid="result-pace">
-                {t('result.pace', { pace: pace.pace, unit: pace.unit })}
-              </p>
-            )}
-            {rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null && (
-              <p className="mt-2 text-[13px] text-ink-secondary">
-                {t(metricLabelKey(result.testSlug, rating.metricKey))}: <span className="readout">{formatDerived(rating.metricKey, value(rating.metricKey)!, locale)}</span>
-              </p>
-            )}
+            <OutlookPanel result={result} />
+          </>
+        }
+        result={result}
+        results={data.results}
+        rating={rating}
+        assessment={assessment}
+        notes={
+          <div className="space-y-2 empty:hidden">
             {quality && quality.reasons.length > 0 && (
-              <p className="mt-2 text-[12px] text-warning">
+              <p className="rounded-[var(--radius-md)] bg-[var(--k-tone-note)] px-4 py-3 text-[13px] text-[var(--k-tone-note-ink)]" data-testid="result-quality">
                 {t('result.dataQuality')}: {t(`quality.status.${quality.status}`)} — {quality.reasons.map((r) => t(r)).join(' ')}
                 {droppedKeys(result).length > 0 && ` ${t('quality.droppedValues', { list: droppedKeys(result).map((k) => t(metricLabelKey(result.testSlug, k))).join(', ') })}`}
               </p>
             )}
-            {test.derivedMetrics.some((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null) && (
-              <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-line pt-3 text-[12px]">
-                {test.derivedMetrics
-                  .filter((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null)
-                  .map((key) => (
-                    <div key={key} className="contents">
-                      <dt className="text-ink-muted">
-                        {t(metricLabelKey(result.testSlug, key))}
-                        {outdatedMetric(result, key) && <span className="ml-1 text-[10px] text-warning">{t('result.outdatedMetric')}</span>}
-                        {formulaFor(key)?.source === 'provisional' && (
-                          <span className="ml-1 text-[10px]">{t('tests.provisional')}</span>
-                        )}
-                      </dt>
-                      <dd className="readout text-right">
-                        {formatDerived(key, result.metrics[key], locale)}
-                      </dd>
-                    </div>
-                  ))}
-              </dl>
-            )}
             {resultCaveats(result).map((key) => (
-              <p key={key} className="mt-2 text-[12px] leading-relaxed text-ink-muted" data-testid="result-caveat">
+              <p key={key} className="rounded-[var(--radius-md)] bg-[var(--k-tone-note)] px-4 py-3 text-[13px] leading-relaxed text-[var(--k-tone-note-ink)]" data-testid="result-caveat">
                 {t(key)}
               </p>
             ))}
-            <SideBlock results={data.results} result={result} />
+            {/* Ohne gespeicherten Nachweis wird nichts nachgetragen, sondern gesagt, dass er fehlt. */}
+            {/* Auch nach einer Bearbeitung lesbar: Sie ordnet nach dem dann geltenden Stand ein. */}
+            {primary && result.reference && !reclassified && (
+              <p className="px-1 text-[12px] leading-relaxed text-ink-muted" data-testid="reference-state">
+                {t('result.stampState', { version: formatDate(result.reference.referenceVersion, locale) })}
+              </p>
+            )}
+            {primary && !result.reference && (
+              <p className="px-1 text-[12px] leading-relaxed text-ink-muted" data-testid="reference-state-missing">
+                {t('result.stampMissing', { current: formatDate(REFERENCE_VERSION, locale) })}
+              </p>
+            )}
             <AgeNote result={result} />
-            {result.notes && <p className="mt-3 text-[12px] text-ink-secondary">{t('result.note')}: {result.notes}</p>}
-            {isOutdatedProtocol(result) ? (
-              <p className="mt-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[12px] leading-relaxed" data-testid="protocol-outdated">
+            {isOutdatedProtocol(result) && (
+              <p className="rounded-[var(--radius-md)] bg-accent-quiet px-4 py-3 text-[13px] leading-relaxed" data-testid="protocol-outdated">
                 {t('protocol.outdated')}
               </p>
-            ) : (
-              <ProtocolLine result={result} documented={protocolSpecFor(result.testSlug) != null} />
             )}
-            <ContextLine context={result.context} />
           </div>
-          <GoalBlock key={result.testSlug} result={result} />
-          <PhotoBlock
-            photo={result.photo}
-            onChange={(dataUrl) => setResultPhoto(result.id, dataUrl)}
-          />
-          {/* Die Korrektur steht am Fuss der Wertkarte und ist zugeklappt:
-              ein Messwert soll die Regel sein und das Ändern die Ausnahme. */}
-          <div className="border-t border-line px-4 py-2">
-            <EditResultPanel result={result} />
-          </div>
-        </Panel>
-
-        <Panel>
-          {/* Ohne Vergleichsgruppe steht oben, was der Wert für die eigene Entwicklung leistet; der Grund folgt einmal, darunter. */}
-          {!primary && <DevelopmentBlock results={data.results} result={result} hideReference className="px-4 py-4" />}
-          <div data-testid="result-comparison" data-rule={primary ? ruleIdOf(primary.entry) : ''} className={primary ? undefined : 'border-t border-line'}>
-          {primary && <PanelHeader title={t('result.comparison')} subtitle={pick(primary.entry.cohortLabel, locale)} />}
-          {reclassified && (
-            <p className="mx-4 mt-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[12px] leading-relaxed" data-testid="reclassified" data-status={reclassified}>
+        }
+        disciplineIds={[data.profile.disciplineId, ...(data.profile.additionalDisciplineIds ?? [])]}
+        reclassified={
+          reclassified && (
+            <p className="rounded-[var(--radius-md)] bg-[var(--k-tone-note)] px-4 py-3 text-[13px] leading-relaxed text-[var(--k-tone-note-ink)]" data-testid="reclassified" data-status={reclassified}>
               {reclassified === 'withdrawn' && <strong className="block font-semibold">{t('rating.ruleWithdrawn')}</strong>}
               {t(`result.${reclassified}`, { version: formatVersion(result.reference?.referenceVersion, REFERENCE_VERSION, locale), current: formatVersion(REFERENCE_VERSION, result.reference?.referenceVersion ?? '', locale) })}
               {former && ` ${t('result.formerGroup', { group: pick(former.comparison.entry.cohortLabel, locale) })}`}
@@ -227,136 +225,130 @@ export function ResultScreen() {
                 </span>
               )}
             </p>
-          )}
-          {/* Ohne gespeicherten Nachweis wird nichts nachgetragen, sondern gesagt, dass er fehlt. */}
-          {/* Auch nach einer Bearbeitung lesbar: Sie ordnet nach dem dann geltenden Stand ein. */}
-          {primary && result.reference && !reclassified && (
-            <p className="mx-4 mt-3 text-[12px] leading-relaxed text-ink-muted" data-testid="reference-state">
-              {t('result.stampState', { version: formatDate(result.reference.referenceVersion, locale) })}
-            </p>
-          )}
-          {primary && !result.reference && (
-            <p className="mx-4 mt-3 text-[12px] leading-relaxed text-ink-muted" data-testid="reference-state-missing">
-              {t('result.stampMissing', { current: formatDate(REFERENCE_VERSION, locale) })}
-            </p>
-          )}
-          {primary ? (
-            <ComparisonBlock
-              comparison={primary}
-              // Der Zahlenwert, der auf der Achse liegt — dieselbe Kennzahl
-              // wie die Referenz, sonst zeigte das Spektrum Äpfel neben Birnen.
-              ownValue={
-                rating.metricKey && value(rating.metricKey) != null
-                  ? value(rating.metricKey)!
-                  : (result.score ?? null)
-              }
-              // Verglichen wird die Kennzahl der Referenz — beim Cooper-Test
-              // die VO₂max, nicht die Distanz. Sonst stünde «3320 m» neben
-              // «34,2 ± 2,8» und niemand wüsste, was womit verglichen wird.
-              valueLabel={
-                rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null
-                  ? `${formatReferenceValue({ testSlug: result.testSlug, metricKey: rating.metricKey }, value(rating.metricKey)!, locale)} (${t(metricLabelKey(result.testSlug, rating.metricKey))})`
-                  : formatResultValue(result, locale)
-              }
-            />
-          ) : (
-            <div className="px-4 py-3 text-[12px] leading-relaxed text-ink-muted">
-              <h3 className="label-tag">{t('result.comparison')}</h3>
-              <p className="mt-1">{t(gapKey(result.testSlug, rating.gap))}</p>
+          )
+        }
+        comparisonBlock={(comparison) => (
+          <ComparisonDetails
+            comparison={comparison}
+            // Verglichen wird die Kennzahl der Referenz — beim Cooper-Test
+            // die VO₂max, nicht die Distanz. Sonst stünde «3320 m» neben
+            // «34,2 ± 2,8» und niemand wüsste, was womit verglichen wird.
+            ownValue={rating.metricKey && value(rating.metricKey) != null ? value(rating.metricKey)! : (result.score ?? null)}
+            valueLabel={
+              rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null
+                ? `${formatReferenceValue({ testSlug: result.testSlug, metricKey: rating.metricKey }, value(rating.metricKey)!, locale)} (${t(metricLabelKey(result.testSlug, rating.metricKey))})`
+                : formatResultValue(result, locale, data.profile.unitSystem)
+            }
+          />
+        )}
+      />
+
+      {/* Nachschlagen, zugeklappt: Messung, Genauigkeit, Quellen. */}
+      <div className="mt-6 space-y-3">
+        <Panel className="min-w-0">
+          <FoldSection title={t('result.how')} testId="result-how" open>
+            <div className="px-[18px] pb-3">
+              {/* Was gemessen wurde: derselbe Satz wie auf der Testseite. */}
+              <MetricMeaning
+                description={pick(test.summary, locale) ?? ''}
+                metricKey={rating.metricKey ?? test.derivedMetrics.find((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null) ?? test.primaryMetric}
+              />
+              {rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null && (
+                <p className="mt-2 text-[13px] text-ink-secondary">
+                  {t([metricLabelKey(result.testSlug, rating.metricKey), `fields.${rating.metricKey}`])}: <span className="readout">{formatMetric(test, rating.metricKey, value(rating.metricKey)!, locale)}</span>
+                </p>
+              )}
+              {test.derivedMetrics.some((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null) && (
+                <dl className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 border-t border-line pt-3 text-[13px]">
+                  {test.derivedMetrics
+                    .filter((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null)
+                    .map((key) => (
+                      <div key={key} className="contents">
+                        <dt className="min-w-0 text-ink-muted hyphens-auto [overflow-wrap:anywhere]">
+                          {t([metricLabelKey(result.testSlug, key), `fields.${key}`])}
+                          {outdatedMetric(result, key) && <span className="ml-1 text-[12px] text-warning">{t('result.outdatedMetric')}</span>}
+                          {formulaFor(key)?.source === 'provisional' && (
+                            <span className="ml-1 text-[12px]">{t('tests.provisional')}</span>
+                          )}
+                        </dt>
+                        <dd className="readout text-right">
+                          {formatMetric(test, key, result.metrics[key], locale)}
+                        </dd>
+                      </div>
+                    ))}
+                </dl>
+              )}
+              {result.notes && <p className="mt-3 text-[13px] text-ink-secondary">{t('result.note')}: {result.notes}</p>}
+              {!isOutdatedProtocol(result) && <ProtocolLine result={result} documented={protocolSpecFor(result.testSlug) != null} />}
+              <ContextLine context={result.context} />
             </div>
-          )}
-          </div>
-          {/* Der Vergleich mit sich selbst trägt auch dort, wo es keine Norm gibt. */}
-          {primary && <DevelopmentBlock results={data.results} result={result} stateShown className="border-t border-line px-4 py-4" />}
+          </FoldSection>
         </Panel>
 
-        <MeaningPanel result={result} rating={rating} />
-        <TargetPanel
-          test={test}
-          rating={rating}
-          ownValue={
-            rating.metricKey && value(rating.metricKey) != null
-              ? value(rating.metricKey)!
-              : (result.score ?? null)
-          }
-        />
-        <GroupStandingPanel result={result} />
-        <OutlookPanel result={result} />
+        <Panel className="min-w-0">
+          <FoldSection title={t('result.accuracy')} sub={<Reliability result={result} />} testId="result-accuracy">
+            <OutlookReliability result={result} />
+            <MeaningPanel result={result} rating={rating} />
+          </FoldSection>
+        </Panel>
 
-        {/*
-          Stufe, Benchmark und Quellen sind Nachschlagewerk und zugeklappt. Ohne
-          jede passende Gruppe entfallen sie: den Grund nennen der
-          Referenzvergleich und die Bedeutung, eine leere Skala sagt nichts.
-        */}
-        {primary && <Panel className="lg:col-span-2">
-          <Disclosure title={t('rating.title')} aside={<RatingWord level={rating.level} />} open={!rating.level}>
-            <div className="px-4 pb-4">
-              {rating.level && rating.basis !== 'band' && <RatingScale level={rating.level} />}
-              <p className="mt-3 text-[12px] leading-relaxed text-ink-secondary">
-                {rating.level && primary?.percentile != null
-                  ? t('rating.basisPercentile', {
-                      percentile: rankShort(primary) ?? '—',
-                      group: pick(primary.entry.cohortLabel, locale),
-                    })
-                  : rating.basis === 'band' && primary
-                    ? `${t('rating.basisBand', { band: pick(primary.band?.label, locale) ?? '', group: pick(primary.entry.cohortLabel, locale) })}. ${t('rating.gap.source_band')}`
-                    : `${t('rating.none')} ${t(gapKey(result.testSlug, rating.gap))}`}
-                {rating.level && primary && isModelPercentile(primary) && ` ${t('result.modelPercentile')}.`}
-              </p>
-              {rating.level && rating.basis !== 'band' && <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('rating.caveat')}</p>}
-            </div>
-          </Disclosure>
-        </Panel>}
+        {all.length > 0 && (
+          <Panel className="min-w-0">
+            <FoldSection title={t('result.sourcesTitle')} testId="result-benchmarks" open={all.some((c) => c.entry.orientationOnly)}>
+              <h3 className="px-4 text-[14px] font-semibold">{t('result.benchmark')}</h3>
+              <p className="px-4 pt-1 pb-2 text-[12px] text-ink-muted">{t('result.benchmarkHint')}</p>
+              <ul className="divide-y divide-line">
+                {all.map((comparison) => (
+                  <BenchmarkRow key={ruleIdOf(comparison.entry)} comparison={comparison} rated={null} />
+                ))}
+              </ul>
+              {!all.some((c) => c.entry.cohort === 'population') && (
+                <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('result.noSociety')}</p>
+              )}
+            </FoldSection>
+          </Panel>
+        )}
 
-        {all.length > 0 && <Panel className="lg:col-span-2">
-          <Disclosure title={t('result.benchmark')} open={all.some((c) => c.entry.orientationOnly)}>
-            <p className="px-4 pb-2 text-[12px] text-ink-muted">{t('result.benchmarkHint')}</p>
-            <ul className="divide-y divide-line">
-              {all.map((comparison) => (
-                <BenchmarkRow key={ruleIdOf(comparison.entry)} comparison={comparison} rated={null} />
-              ))}
-            </ul>
-            {!all.some((c) => c.entry.cohort === 'population') && (
-              <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('result.noSociety')}</p>
-            )}
-          </Disclosure>
-        </Panel>}
+        <Panel className="min-w-0 [&>div:first-child]:border-t-0">
+          <PhotoBlock
+            photo={result.photo}
+            onChange={(dataUrl) => setResultPhoto(result.id, dataUrl)}
+          />
+          {/* Die Korrektur steht am Fuss und ist zugeklappt: ein Messwert soll
+              die Regel sein und das Ändern die Ausnahme. */}
+          <div className="border-t border-line px-[18px] py-2">
+            <EditResultPanel result={result} />
+          </div>
+        </Panel>
       </div>
 
-      {/* Aktionsleiste: Messtag, Rohdaten, Nochmals, Wiederholung, Bericht — immer erreichbar. */}
-      <div className="mt-4 space-y-2" data-testid="result-actions">
-        <p className="text-[12px] text-ink-muted">{t('result.measuredOn', { date: formatDate(result.performedAt, locale) })}</p>
-        <div className="flex flex-wrap gap-2">
-          <Button asChild variant="outline" size="sm">
+      {/* Aktionsleiste: eine Haupttaste, alles Weitere leise darunter. */}
+      <div className="mt-5 space-y-2" data-testid="result-actions">
+        {nextTest && (
+          <Button asChild variant="outline" size="md" className="h-auto min-h-12 w-full py-2 text-center whitespace-normal sm:w-auto">
+            <Link to={`/tests/${nextTest.slug}`}>
+              <span className="min-w-0">{t('result.next')}: {pick(nextTest.name, locale)}</span>
+              <ArrowRight size={15} aria-hidden />
+            </Link>
+          </Button>
+        )}
+        <div className="flex flex-wrap justify-center gap-x-2 sm:justify-start">
+          <Button asChild variant="ghost" size="sm">
             <Link to={`/tests/${test.slug}`}>
               <Play size={13} aria-hidden />
               {t('result.again')}
             </Link>
           </Button>
-          <Button asChild variant="outline" size="sm">
-            <Link to={`/verlauf/erinnerungen?test=${test.slug}`}>
-              <CalendarClock size={13} aria-hidden />
-              {t('result.planRetest')}
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="sm">
+          <Button asChild variant="ghost" size="sm">
             <Link to="/bericht">
               <FileText size={13} aria-hidden />
               {t('result.report')}
             </Link>
           </Button>
-          <Button asChild variant="outline" size="sm">
+          <Button asChild variant="ghost" size="sm">
             <Link to={`/verlauf/test/${test.slug}`}>{t('result.toHistory')}</Link>
           </Button>
           <ShareLine result={result} test={test} rating={rating} />
-          {nextTest && (
-            <Button asChild variant="primary" size="sm">
-              <Link to={`/tests/${nextTest.slug}`}>
-                {t('result.next')}: {pick(nextTest.name, locale)}
-                <ArrowRight size={13} aria-hidden />
-              </Link>
-            </Button>
-          )}
         </div>
         <RawData result={result} />
       </div>
@@ -364,24 +356,36 @@ export function ResultScreen() {
   )
 }
 
-/** Aufklappbarer Abschnitt ohne eigenes Skript: Überschrift immer sichtbar. */
-function Disclosure({
+function Reliability({ result }: { result: StoredResult }) {
+  return <>{useReliabilityText(result)}</>
+}
+
+/** Aufklappbarer Abschnitt ohne eigenes Skript: Überschrift immer sichtbar, Inhalt bleibt auffindbar. */
+function FoldSection({
   title,
   aside,
+  sub,
   open,
+  testId,
   children,
 }: {
   title: string
   aside?: React.ReactNode
+  /** Die Kernaussage, solange der Abschnitt zu ist. */
+  sub?: React.ReactNode
   open?: boolean
+  testId?: string
   children: React.ReactNode
 }) {
   return (
-    <details open={open}>
-      <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2">
-        <h2 className="min-w-0 flex-1 text-[14px] font-semibold">{title}</h2>
+    <details open={open} className="group/fold" data-testid={testId}>
+      <summary className="flex min-h-14 cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 px-[18px] py-2">
+        <span className="min-w-0 flex-1">
+          <h2 className="text-[16px] font-bold">{title}</h2>
+          {sub && <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary group-open/fold:hidden" data-testid="fold-sub">{sub}</span>}
+        </span>
         {aside}
-        <span aria-hidden className="text-ink-muted">▾</span>
+        <ChevronDown size={18} aria-hidden className="shrink-0 text-ink-muted group-open/fold:rotate-180" />
       </summary>
       {children}
     </details>
@@ -415,8 +419,8 @@ function RawData({ result }: { result: StoredResult }) {
   )
 }
 
-/** Dein Wert gegen Mittel, Untergrenze und Elitebereich der Gruppe. */
-function ComparisonBlock({
+/** «Quelle & Messverfahren»: Dein Wert gegen Mittel, Untergrenze und Elitebereich der Gruppe. */
+function ComparisonDetails({
   comparison,
   valueLabel,
   ownValue,
@@ -480,22 +484,14 @@ function ComparisonBlock({
     })
   }
   return (
-    <div className="px-4 py-3">
-      <p className="readout text-[22px]" data-testid="result-standing">
-        {standingText(comparison, t, locale)}
-      </p>
-      {center && <p className="mt-1 text-[13px] text-ink-secondary" data-testid="result-center">{center}</p>}
-      <DeviationNote entry={entry} />
-      {isModelPercentile(comparison) && (
-        <p className="text-[12px] text-ink-muted">{t('result.modelPercentile')}</p>
-      )}
-      {marks.length >= 2 && (
-        <ReferenceSpectrum marks={marks} direction={direction} digits={digits} className="mt-3" ripple />
-      )}
-      <details className="mt-2" data-testid="result-sources">
-      <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-[13px] text-ink-secondary">
-        {t('result.sources')} <span aria-hidden>▾</span>
+    <>
+    {center && <p className="border-t border-line pt-3 text-[13px] text-ink-secondary" data-testid="result-center">{center}</p>}
+    <details className="group border-t border-line" data-testid="result-sources">
+      <summary className="flex min-h-12 cursor-pointer flex-wrap items-center justify-between gap-x-3 py-2 text-[14px] font-semibold">
+        {t('result.sources')}
+        <span className="text-accent-text">{t('result.details')} <span aria-hidden>›</span></span>
       </summary>
+      {marks.length >= 2 && <ReferenceSpectrum marks={marks} direction={direction} digits={digits} className="mb-3" />}
       <dl className="space-y-1 text-[13px]">
         {rows.map((row) => (
           <div key={row.label} className="flex justify-between gap-3">
@@ -504,14 +500,14 @@ function ComparisonBlock({
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-[11px] leading-relaxed text-ink-muted">
+      <p className="mt-3 pb-1 text-[12px] leading-relaxed text-ink-muted">
         {t('result.quality', { quality: entry.quality })} · {t('result.source', { study: entry.source.study })}
         {` · ${personsText(entry, t)}`}
         {entry.protocolNote && <span className="block">{t('result.protocolNote', { note: pick(entry.protocolNote, locale) })}</span>}
         {readByAi(entry) && <span className="block" data-testid="read-by-ai">{t('result.readByAi')}</span>}
       </p>
-      </details>
-    </div>
+    </details>
+    </>
   )
 }
 
@@ -558,13 +554,13 @@ function PhotoBlock({
               <Trash2 size={14} aria-hidden />
               {t('result.photoRemove')}
             </Button>
-            <span className="text-[11px] text-ink-muted">
+            <span className="text-[12px] text-ink-muted">
               {t('result.photoAdded', { date: formatDate(photo.addedAt, locale) })}
             </span>
           </div>
         </div>
       ) : (
-        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[13px] text-ink-secondary">
+        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill text-[13px] text-ink-secondary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--focus)]">
           <Camera size={16} aria-hidden />
           <span>{busy ? t('result.photoWorking') : t('result.photoAdd')}</span>
           <input
@@ -579,7 +575,7 @@ function PhotoBlock({
           />
         </label>
       )}
-      <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('result.photoHint')}</p>
+      <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">{t('result.photoHint')}</p>
       {error && (
         <p role="alert" className="mt-1 text-[12px] text-critical">
           {t(`result.photoError.${error}`)}
@@ -671,7 +667,7 @@ function AgeNote({ result }: { result: StoredResult & { asStored?: AsStored } })
   if (!stored) return null
   const changed = Object.keys({ ...stored.metrics, ...result.metrics }).filter((key) => isMetricShown(key) && stored.metrics[key] !== result.metrics[key])
   return changed.map((key) => (
-    <p key={key} className="mt-3 text-[12px] leading-relaxed text-ink-secondary" data-testid="age-recalculated">
+    <p key={key} className="text-[12px] leading-relaxed text-ink-secondary" data-testid="age-recalculated">
       {t(`result.${stored.metrics[key] == null ? 'ageAdded' : result.metrics[key] == null ? 'ageNoEstimate' : 'ageRecalculated'}`, {
         metric: t(metricLabelKey(result.testSlug, key)),
         age: result.ageYears,

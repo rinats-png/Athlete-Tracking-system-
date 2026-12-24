@@ -48,7 +48,7 @@ test.describe('Gruppentest: gesperrte Personen', () => {
     await field(page, 'Person 0').fill('40')
     await field(page, 'Person 2').fill('42')
     await expect(page.getByText('2 von 2 eingetragen')).toBeVisible()
-    await page.getByRole('button', { name: /Werte speichern/ }).click()
+    await page.getByRole('button', { name: /Werte? speichern/ }).click()
     expect(await resultsOf(page)).toEqual(['p-0000', 'p-0002'])
   })
 
@@ -81,7 +81,7 @@ test.describe('Gruppentest: angefangene Eingaben', () => {
     await go(page, `/trainer/gruppentest?test=${GRIFF}&tag=${DAY}`)
     await expect(field(page, 'Person 1')).toHaveValue('31')
     // Gespeichert ist gespeichert: danach ist kein Entwurf mehr da.
-    await page.getByRole('button', { name: /Werte speichern/ }).click()
+    await page.getByRole('button', { name: /Werte? speichern/ }).click()
     expect((await resultsOf(page)).length).toBe(3)
     await page.reload({ waitUntil: 'domcontentloaded' })
     await expect(field(page, 'Person 0')).toHaveValue('')
@@ -230,7 +230,7 @@ for (const n of [1, 30, 250]) {
       })
       await timed('tippen', () => field(page, 'Person 0').fill('61'))
       await timed('speichern', async () => {
-        await page.getByRole('button', { name: /Werte speichern/ }).click()
+        await page.getByRole('button', { name: /Werte? speichern/ }).click()
         await expect(page.getByText('1 Ergebnis gespeichert.')).toBeVisible()
       })
       const first = (await stored(page)).athletes.find((a: { id: string }) => a.id === 'p-0000')

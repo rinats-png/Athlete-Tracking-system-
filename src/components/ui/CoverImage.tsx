@@ -1,4 +1,4 @@
-import { isCutoutUrl, NEUTRAL_IMAGE, pictureProps } from '@/data/exerciseImages'
+import { isCutoutUrl, isTestImageUrl, NEUTRAL_IMAGE, pictureProps } from '@/data/exerciseImages'
 import { cn } from '@/lib/utils'
 
 /**
@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils'
 export function CoverImage({ src, px = 220, className, lazy = true }: { src: string | null | undefined; px?: number; className?: string; lazy?: boolean }) {
   if (!src) return null
   const loading = lazy ? 'lazy' : undefined
-  if (!isCutoutUrl(src)) return <img src={src} alt="" loading={loading} decoding="async" className={className} />
+  if (!isCutoutUrl(src)) return <img src={src} alt="" loading={loading} decoding="async" className={cn(className, isTestImageUrl(src) && 'k-testbild')} />
   return (
     <>
       <img src={NEUTRAL_IMAGE} alt="" loading={loading} decoding="async" className={className} />

@@ -13,6 +13,7 @@ test.describe('Ausrüstungsfilter im Katalog (M24)', () => {
     await openGuest(page)
     await ueberMehr(page, 'Testkatalog')
     await expect(page.getByRole('heading', { level: 1 }).first()).toContainText('Test')
+    await page.getByTestId('catalog-show-all').click()
     const anzahl = async () => {
       const text = await page.getByText(/^\d+ Tests$|^\d+ davon mit deiner Ausrüstung$/).first().innerText()
       return Number(text.match(/\d+/)![0])
@@ -20,6 +21,7 @@ test.describe('Ausrüstungsfilter im Katalog (M24)', () => {
     const alle = await anzahl()
     expect(alle).toBeGreaterThan(20)
 
+    await page.getByTestId('catalog-filter-open').click()
     await page.getByRole('button', { name: 'Ausrüstung wählen' }).click()
     await page.getByRole('checkbox', { name: 'Stoppuhr' }).check()
     await expect(page.getByText('1 von', { exact: false })).toBeVisible()
@@ -32,6 +34,7 @@ test.describe('Ausrüstungsfilter im Katalog (M24)', () => {
     expect(await anzahl()).toBeGreaterThan(mitStoppuhr)
 
     await page.reload({ waitUntil: 'domcontentloaded' })
+    await page.getByTestId('catalog-filter-open').click()
     await page.getByRole('button', { name: 'Ausrüstung wählen' }).click()
     await expect(page.getByRole('checkbox', { name: 'Stoppuhr' })).toBeChecked()
     await expect(page.getByRole('checkbox', { name: 'Langhantel' })).toBeChecked()
@@ -94,8 +97,8 @@ test.describe('Veränderung gegen den eigenen Messfehler, Verlauf und Analyse (E
   })
 })
 
-test.describe('Zusammenfassung nur ab drei Achsen (E05) und Datenlage (E11)', () => {
-  test('Leistung: ohne Messung «unzureichend», mit gemessenen Tests wächst die Abdeckung, aber ohne drei belegte Achsen gibt es keine Zahl', async ({ page }) => {
+test.describe('Kein Gesamtwert (E05) und Datenlage (E11)', () => {
+  test('Leistung: ohne Messung «unzureichend», mit gemessenen Tests wächst die Abdeckung, eine Gesamtzahl gibt es nicht', async ({ page }) => {
     await openGuest(page)
     await profilAngaben(page, 'Männlich', '1995-03-02')
     const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
@@ -111,9 +114,10 @@ test.describe('Zusammenfassung nur ab drei Achsen (E05) und Datenlage (E11)', ()
     await nav.getByRole('button', { name: 'Leistung' }).click()
     await expect(page.getByTestId('perf-confidence')).not.toContainText(/Datenlage: 0 /)
 
-    // Übersicht: die Zusammenfassung sagt, wie viele Achsen fehlen — statt einer Zahl.
+    // Übersicht: kein Gesamtwert, und nichts verspricht ihn für weitere Messungen.
     await page.getByRole('link', { name: 'Ausführliche Übersicht' }).click()
-    await expect(page.getByText(/Für eine Zusammenfassung fehlen noch \d+ Achsen mit belegter Referenz/)).toBeVisible()
+    await expect(page.getByTestId('overview-profile')).toBeVisible()
+    await expect(page.getByTestId('overview-profile')).not.toContainText(/fehlen noch \d+ Achsen|Zusammenfassung/)
 
     // Datenlage und Abdeckung der Kerntests auch in der Analyse.
     await ueberMehr(page, 'Analyse')

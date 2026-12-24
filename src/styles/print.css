@@ -129,7 +129,7 @@
   }
 
   @page {
-    margin: 16mm 14mm;
+    margin: 12mm;
   }
 
   html,
@@ -182,6 +182,22 @@
     display: none !important;
   }
 
+  /* Dichtere Tabellenzeilen statt kleinerer Schrift: Einseiter und Bericht
+     bleiben so in allen Sprachen bei einer bzw. fünf Seiten. */
+  .report-table td {
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+  }
+  .onepager-sheet td,
+  .onepager-sheet th {
+    padding-top: 1px;
+    padding-bottom: 1px;
+  }
+  .onepager-sheet section,
+  .onepager-sheet footer {
+    margin-top: 8px;
+  }
+
   /* Ein Abschnitt soll nicht mitten in der Überschrift umbrechen. */
   .report-section {
     break-inside: auto;
@@ -194,6 +210,20 @@
   }
   tr {
     break-inside: avoid;
+  }
+
+  /* Bericht auf Papier: engere Zeilen und Abstände, Schriftgrössen wie gehabt.
+     Sechs Tests passen so auch in der längsten Sprache auf fünf Seiten. */
+  .report-section.report-section {
+    margin-top: 0.9rem;
+  }
+  .report-section,
+  .report-section * {
+    line-height: 1.25 !important;
+  }
+  .report-section li {
+    margin-top: 2px;
+    padding-block: 2px;
   }
   thead {
     display: table-header-group;

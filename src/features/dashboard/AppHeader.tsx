@@ -58,7 +58,7 @@ export function AppHeader({
       data-scrolled={scrolled || undefined}
       className={cn('sticky top-0 z-20 pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow] duration-[var(--motion-fast)]', scrolled ? 'bg-[color-mix(in_oklab,var(--plane)_86%,transparent)] shadow-[0_1px_0_var(--line)] backdrop-blur-md' : 'bg-transparent')}
     >
-      <div className="mx-auto flex max-w-6xl items-center gap-3 py-2.5 lg:border-b lg:border-line lg:py-4 max-[359px]:gap-2 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] max-[359px]:pl-[max(0.75rem,env(safe-area-inset-left))] max-[359px]:pr-[max(0.5rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 lg:flex-nowrap py-2.5 lg:border-b lg:border-line lg:py-4 max-[359px]:gap-2 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] max-[359px]:pl-[max(0.75rem,env(safe-area-inset-left))] max-[359px]:pr-[max(0.5rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]">
         {/* Eine Marke für App und Einstieg: src/components/kydon/BrandMark.tsx.
             Beim Trainer weicht der Schriftzug unter 360 px dem Athletenwechsel. */}
         <BrandMark size={30} eng={items.some((i) => i.key === 'coachToday')} />
@@ -89,16 +89,19 @@ export function AppHeader({
             </ul>
           </nav>
         </div>
-        <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-2 max-[359px]:gap-0">
+        {/* Tasten und Kürzel in px: die Schrift hier ist es auch, und bei doppelter
+            Grundschrift (rem) schöbe die Reihe sonst jede Seite über den Rand. */}
+        {/* Grundbreite in rem: umbrochen wird bei grosser Schrift, nicht wegen eines langen Namens. */}
+        <div className="ml-auto flex min-w-0 flex-1 basis-[10rem] items-center justify-end gap-1.5 sm:gap-2.5 max-[359px]:gap-1 lg:flex-none">
           {/* Suche: Sportart, Test, Training oder Ziel — von jedem Bildschirm aus. */}
           <Link
             to="/suche"
             aria-label={t('search.open')}
             title={t('search.open')}
             data-testid="header-search"
-            className="inline-flex size-11 items-center justify-center rounded-pill text-ink-muted transition-colors hover:text-ink"
+            className="header-orb inline-flex size-[44px] shrink-0 items-center justify-center rounded-pill"
           >
-            <Search size={20} aria-hidden />
+            <Search size={21} aria-hidden />
           </Link>
           <AthleteSwitcher />
           {/* Schnellaktionen: auf jeder Breite im Kopf (17B: die Leiste trägt nur die Bereiche). */}
@@ -110,15 +113,15 @@ export function AppHeader({
               title={t('nav.short.dockProfile')}
               aria-current={profile.active ? 'page' : undefined}
               data-testid="header-profile"
-              className={cn('inline-flex size-11 shrink-0 items-center justify-center rounded-pill', profile.inDock && 'max-lg:hidden')}
+              className={cn('inline-flex size-[44px] shrink-0 items-center justify-center rounded-pill', profile.inDock && 'max-lg:hidden')}
             >
-              <span aria-hidden className={cn('grid size-9 place-items-center rounded-pill bg-[var(--k-deep)] text-[12.5px] font-bold text-[var(--k-deep-ink)]', profile.active && 'ring-2 ring-[var(--focus)] ring-offset-2 ring-offset-[var(--plane)]')}>
+              <span aria-hidden className={cn('grid size-[42px] place-items-center rounded-pill border-2 border-[var(--avatar-ring)] bg-[var(--k-deep)] text-[13px] font-bold text-[var(--k-deep-ink)] shadow-[var(--elev-1)]', profile.active && 'ring-2 ring-[var(--focus)] ring-offset-2 ring-offset-[var(--plane)]')}>
                 {kuerzel || <User size={18} />}
               </span>
             </Link>
           )}
           <span
-            className="hidden rounded-pill border border-line px-2.5 py-1 text-[11.5px] font-medium text-ink-secondary xl:inline-block"
+            className="hidden rounded-pill border border-line px-2.5 py-1 text-[12px] font-medium text-ink-secondary xl:inline-block"
             title={t(mode === 'demo' ? 'badges.demoHint' : 'badges.ownHint')}
           >
             {t(mode === 'demo' ? 'badges.demo' : 'badges.own')}

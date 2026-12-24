@@ -238,7 +238,7 @@ function Timeline({ clip, events, cur, sel, onPick, label }: { clip: JumpClip; e
         ))}
         <line x1={x(clip.t[cur])} x2={x(clip.t[cur])} y1={0} y2={H} stroke="var(--ink)" strokeWidth={1} vectorEffect="non-scaling-stroke" />
       </svg>
-      <p className="mt-1 text-[11px] text-ink-muted">{label}</p>
+      <p className="mt-1 text-[12px] text-ink-muted">{label}</p>
     </div>
   )
 }

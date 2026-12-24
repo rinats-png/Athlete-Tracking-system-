@@ -66,7 +66,7 @@ export function ReadinessForm({
               setSleepError(e.target.value.trim() !== '' && minutes == null)
               setDraft((d) => ({ ...d, sleepMinutes: minutes }))
             }}
-            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
           />
           {sleepError ? (
             <span id="sleep-error" role="alert" className="mt-1 block text-[12px] text-critical">
@@ -100,7 +100,7 @@ export function ReadinessForm({
               onChange={(e) => setDraft((d) => ({ ...d, [key]: Number(e.target.value) }))}
               className="mt-1.5 h-11 w-full accent-[var(--accent)]"
             />
-            <p className="text-[11px] text-ink-muted">{t(`readiness.scale.${key}`)}</p>
+            <p className="text-[12px] text-ink-muted">{t(`readiness.scale.${key}`)}</p>
           </div>
         ))}
 

@@ -41,7 +41,6 @@ for (const thema of ['light', 'dark'] as const) {
 }
 
 test('Zehnerskalen: Tasten mindestens 24 px breit oder mit 24 px Mittenabstand bei 320 px (WCAG 2.5.8)', async ({ page }) => {
-  test.fail(true, 'Mangel A14-16: zehn Tasten nebeneinander sind bei 320 px zu schmal')
   await page.setViewportSize({ width: 320, height: 700 })
   await openGuest(page)
   await page.evaluate(() => {

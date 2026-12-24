@@ -7,6 +7,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { ReviewMark } from '@/features/plan/ReviewMark'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { MyTemplates } from '@/features/plan/MyTemplates'
 import { DayChips } from '@/features/plan/DayChips'
@@ -18,6 +19,8 @@ import { familyOfDiscipline } from '@/domain/trainingPlan'
 import { fitTemplate } from '@/domain/planFit'
 import { TRAINING_RULES } from '@/data/trainingRules'
 import { EQUIPMENT, PLAN_TEMPLATES, templateById, type Equipment, type PlanTemplate } from '@/data/planTemplates'
+import { formatDate } from '@/lib/format'
+import { useLocale } from '@/features/shared/useLocale'
 import { cn } from '@/lib/utils'
 import { GOAL_OF_FAMILY, planFit } from '@/domain/library'
 import { FitTag, useMySport } from '@/features/library/bits'
@@ -42,7 +45,7 @@ function Off() {
 }
 
 const Chip = ({ children, tone = 'quiet' }: { children: React.ReactNode; tone?: 'quiet' | 'accent' }) => (
-  <span className={cn('inline-flex min-h-6 items-center rounded-pill border px-2.5 text-[11px]', tone === 'accent' ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line text-ink-secondary')}>{children}</span>
+  <span className={cn('inline-flex min-h-6 items-center rounded-pill border px-2.5 text-[12px]', tone === 'accent' ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line text-ink-secondary')}>{children}</span>
 )
 
 /** Wochenspanne einer Einheit als Text: «Woche 3–6» oder leer, wenn sie den ganzen Block gilt. */
@@ -68,7 +71,7 @@ export function PlanLibraryScreen() {
       <MyTemplates />
       <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('tpl.goalLabel')}>
         {GOALS.map((g) => (
-          <button key={g} type="button" aria-pressed={goal === g} data-testid={`tpl-goal-${g}`} onClick={() => setGoal(g)} className={cn('min-h-11 rounded-pill border px-4 text-[13px]', goal === g ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>
+          <button key={g} type="button" aria-pressed={goal === g} data-testid={`tpl-goal-${g}`} onClick={() => setGoal(g)} className={cn('min-h-11 rounded-pill border px-4 text-[13px]', goal === g ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line bg-surface-raised')}>
             {t(`tpl.goal.${g}`)}
           </button>
         ))}
@@ -79,12 +82,12 @@ export function PlanLibraryScreen() {
         <ul className="space-y-3">
           {list.map((x) => (
             <li key={x.id}>
-              <Link to={`/plan/vorlagen/${x.id}`} data-testid={`tpl-card-${x.id}`} className="block rounded-lg border border-line bg-surface-raised p-4">
+              <Link to={`/plan/vorlagen/${x.id}`} data-testid={`tpl-card-${x.id}`} className="panel block p-4">
                 <p className="font-display text-[17px] font-semibold">{t(`tpl.t.${x.id}.name`)}</p>
                 <p className="mt-1 text-[13px] text-ink-secondary">{t(`tpl.t.${x.id}.sum`)}</p>
                 <FitTag fit={planFit(GOAL_OF_FAMILY[x.family], discipline)} sport={sport} testId={`tpl-fit-${x.id}`} />
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <Chip tone="accent">{t('tpl.unreviewed')}</Chip>
+                  <ReviewMark state="unreviewed" />
                   <Chip>{t('tpl.weeksTotal', { n: x.weeks })}</Chip>
                   <Chip>{t(`plan.phase.${x.phase}`)}</Chip>
                   <Chip>{t(`tpl.family.${x.family}`)}</Chip>
@@ -130,7 +133,7 @@ export function PlanTemplateDetailScreen() {
     <div data-testid="plan-template">
       <ScreenHeader eyebrow={t('tpl.libraryTitle')} title={t(`tpl.t.${tpl.id}.name`)} intro={t(`tpl.t.${tpl.id}.sum`)} />
       <div className="mb-4 flex flex-wrap gap-2">
-        <Chip tone="accent">{t('tpl.unreviewed')}</Chip>
+        <ReviewMark state="unreviewed" />
         <Chip>{t('tpl.weeksTotal', { n: tpl.weeks })}</Chip>
         <Chip>{t(`plan.phase.${tpl.phase}`)}</Chip>
         <Chip>{t(`tpl.family.${tpl.family}`)}</Chip>
@@ -138,7 +141,7 @@ export function PlanTemplateDetailScreen() {
       <Panel className="mb-4">
         <PanelHeader title={t('tpl.structure')} />
         <ul>{tpl.slots.map((s) => <SlotRow key={s.key} tpl={tpl} slot={s} />)}</ul>
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('tpl.structureNote')}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('tpl.structureNote')}</p>
       </Panel>
       <BuiltInMethodNotes ids={weekPlanMethods(tpl.slots.map((s) => s.intent), tpl)} testId="tpl-method" className="mb-4" />
       <Link to={`/plan/vorlagen/${tpl.id}/anpassen`} data-testid="tpl-fit-link" className="k-action inline-flex min-h-11 items-center px-5 text-[13px] font-semibold">
@@ -150,6 +153,7 @@ export function PlanTemplateDetailScreen() {
 
 export function PlanTemplateFitScreen() {
   const { t } = useTranslation()
+  const locale = useLocale()
   const { id } = useParams()
   const navigate = useNavigate()
   const { data, saveTrainingBlock, trainingBlocks } = useAppData()
@@ -226,7 +230,7 @@ export function PlanTemplateFitScreen() {
               {EQUIPMENT.map((e) => {
                 const on = equipment.includes(e)
                 return (
-                  <button key={e} type="button" aria-pressed={on} data-testid={`fit-equipment-${e}`} onClick={() => setEquipment(on ? equipment.filter((x) => x !== e) : [...equipment, e])} className={cn('min-h-11 rounded-pill border px-3 text-[13px]', on ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>
+                  <button key={e} type="button" aria-pressed={on} data-testid={`fit-equipment-${e}`} onClick={() => setEquipment(on ? equipment.filter((x) => x !== e) : [...equipment, e])} className={cn('min-h-11 rounded-pill border px-3 text-[13px]', on ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line bg-surface-raised')}>
                     {t(`tpl.equipment.${e}`)}
                   </button>
                 )
@@ -236,15 +240,15 @@ export function PlanTemplateFitScreen() {
           <div className="grid grid-cols-2 gap-3">
             <label className="block text-[13px]">
               <span className="label-tag">{t('tpl.fit.start')}</span>
-              <input type="date" value={startDay} onChange={(e) => setStartDay(e.target.value)} data-testid="fit-start" className="mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]" />
+              <input type="date" value={startDay} onChange={(e) => setStartDay(e.target.value)} data-testid="fit-start" className="mt-1.5 block min-h-11 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
             </label>
             <label className="block text-[13px]">
               <span className="label-tag">{t('tpl.fit.event')}</span>
-              <input type="date" value={eventDay} onChange={(e) => setEventDay(e.target.value)} data-testid="fit-event" className="mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]" />
+              <input type="date" value={eventDay} onChange={(e) => setEventDay(e.target.value)} data-testid="fit-event" className="mt-1.5 block min-h-11 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
             </label>
           </div>
           {fit.tooShort && <p className="text-[13px] text-accent-text" data-testid="fit-tooshort">{t('tpl.fit.tooShort', { weeks: tpl.weeks })}</p>}
-          <p className="text-[12px] text-ink-secondary" data-testid="fit-startinfo">{t('tpl.fit.startsOn', { day: fit.startDay })}</p>
+          <p className="text-[12px] text-ink-secondary" data-testid="fit-startinfo">{t('tpl.fit.startsOn', { day: formatDate(fit.startDay, locale) })}</p>
         </div>
       </Panel>
 

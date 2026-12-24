@@ -10,7 +10,7 @@ import { adviceMode } from '@/lib/adviceMode'
 import { cn } from '@/lib/utils'
 import { CLOCK_CAUTIONS } from '@/data/clockFormats'
 
-const chip = (on: boolean) => cn('min-h-11 rounded-pill border px-4 text-[14px]', on ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface')
+const chip = (on: boolean) => cn('min-h-11 rounded-pill border px-3.5 text-[13.5px] font-medium', on ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface-raised')
 const selectable = (f: ClockFormat) => methodSelectable(f.klass, adviceMode(), f.released === true && f.guard != null)
 /** Obere Reihe: neutrale Zeitgeber und die benannten Voreinstellungen. */
 export const clockPresetIds = (): string[] => [...Object.keys(CLOCK_TIMERS), ...NAMED_PRESETS.filter(selectable).map((f) => f.id)]
@@ -81,7 +81,7 @@ export function FightFields({ value, onChange }: { value: FightSetup; onChange: 
               {value.opponent && (
                 <label className="flex items-center gap-1.5 text-[14px]">
                   <span className="sr-only">{t('workout.clock.fight.mass')}</span>
-                  <CheckedNumberInput strict unit="kg" value={value.massKg} onValue={(x) => onChange({ ...value, massKg: x })} min={MASS_LIMITS.min} max={MASS_LIMITS.max} data-testid="clock-mass" className="min-h-11 w-20 rounded-md border border-line bg-surface px-3 text-[16px]" />kg
+                  <CheckedNumberInput strict unit="kg" value={value.massKg} onValue={(x) => onChange({ ...value, massKg: x })} min={MASS_LIMITS.min} max={MASS_LIMITS.max} data-testid="clock-mass" className="min-h-11 w-20 rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />kg
                 </label>
               )}
             </div>

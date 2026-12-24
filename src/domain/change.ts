@@ -1,6 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
-import { incomparableReason, protocolKey, sameProtocol } from '@/domain/protocolMatch'
+import { incomparableReason, notAborted, protocolKey, sameProtocol } from '@/domain/protocolMatch'
 import { sameDevice } from '@/domain/reactionTime'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { resultDay } from '@/domain/diary'
@@ -512,7 +512,7 @@ export function judgeAgainst(results: StoredResult[], result: StoredResult, base
 export function changeReport(results: StoredResult[], result: StoredResult, options: JudgeOptions = {}): ChangeReport {
   const earlier = result.score == null || !getTest(result.testSlug) ? [] : earlierComparable(results, result)
   const previous = earlier[earlier.length - 1] ?? null
-  const otherProtocol = results.filter((r) => r.testSlug === result.testSlug && r.score != null && isBefore(result)(r)).length - earlier.length
+  const otherProtocol = results.filter((r) => r.testSlug === result.testSlug && r.score != null && notAborted(r) && isBefore(result)(r)).length - earlier.length
   if (!previous) {
     return {
       verdict: result.score == null || !getTest(result.testSlug) ? 'unknown_error' : 'first',

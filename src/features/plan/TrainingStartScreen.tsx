@@ -2,9 +2,10 @@ import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
-import { ChevronRight, Library, PenLine, Wrench } from 'lucide-react'
-import { Panel } from '@/components/ui/Panel'
+import { Library, PenLine, Wrench } from 'lucide-react'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { Thumb } from '@/components/ui/PhotoCard'
+import { TrainingHero } from '@/features/plan/TrainingHero'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -12,7 +13,7 @@ import { planMode } from '@/domain/planMode'
 import { openToDo, shownBlock, type Occurrence } from '@/domain/trainingBlock'
 import { lockedPlan, openPlan } from '@/domain/selfMadePlan'
 import { PlanLockedNotice } from '@/features/plan/PlanLockedNotice'
-import { AREA_IMAGES, sessionThumbImage } from '@/data/visuals'
+import { sessionThumbImage } from '@/data/visuals'
 import { sessionName } from '@/features/plan/planText'
 import { SearchEntry } from '@/features/search/SearchEntry'
 import { localDay } from '@/domain/diary'
@@ -44,74 +45,88 @@ export function TrainingStartScreen() {
   const review = useReviewState(block)
 
   const dateText = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' })
-  const row = (o: Occurrence, primary: boolean) => (
-    <li key={`${o.session.id}|${o.planned}`} className="flex min-h-16 items-center gap-3 py-2">
-      <Thumb src={sessionThumbImage(o.session)} />
+  const occ = (o: Occurrence) => `/plan/heute?s=${encodeURIComponent(o.session.id)}&d=${o.planned}`
+  const day = (o: Occurrence) => (o.date === today ? t('start.today') : dateText(o.date))
+  const row = (o: Occurrence) => (
+    <li key={`${o.session.id}|${o.planned}`} className="flex min-h-[72px] items-center gap-3 py-2.5">
+      <span className="[--cutout-glow:radial-gradient(closest-side,light-dark(transparent,rgb(255_255_255/0.34)),light-dark(transparent,rgb(255_255_255/0.14))_72%,transparent)]"><Thumb src={sessionThumbImage(o.session)} className="size-14" /></span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[14px]">{sessionName(o.session, t)}</span>
-        <span className="block text-[12px] text-ink-secondary">{o.date === today ? t('start.today') : dateText(o.date)}</span>
+        <span className="block text-[16px] leading-snug font-semibold hyphens-auto [overflow-wrap:anywhere]">{sessionName(o.session, t)}</span>
+        <span className="block text-[13px] text-ink-secondary">{day(o)}</span>
       </span>
-      <Link
-        to={`/plan/heute?s=${encodeURIComponent(o.session.id)}&d=${o.planned}`}
-        data-testid={`start-occ-${o.session.id}-${o.planned}`}
-        className={primary ? 'inline-flex min-h-11 items-center rounded-pill bg-accent px-4 text-[13px] font-semibold text-accent-ink' : 'inline-flex min-h-11 items-center rounded-pill border border-accent px-4 text-[13px] font-semibold text-accent-text'}
-      >
+      <Link to={occ(o)} data-testid={`start-occ-${o.session.id}-${o.planned}`} className="inline-flex min-h-11 items-center rounded-pill border border-accent px-4 text-[13px] font-semibold text-accent-text">
         {t('player.start')}
       </Link>
     </li>
   )
   const group = (key: 'today' | 'missed' | 'upcoming', list: Occurrence[]) =>
     list.length > 0 && (
-      <div data-testid={`start-${key}`}>
-        <p className="label-tag px-4 pt-3">{t(`start.${key}`)}</p>
-        <ul className="divide-y divide-line px-4">{list.map((o) => row(o, key === 'today'))}</ul>
+      <div data-testid={`start-${key}`} className="mb-4">
+        <h2 className="section-title">{t(`start.${key}`)}</h2>
+        <ul className="divide-y divide-line border-b border-line">{list.map(row)}</ul>
       </div>
     )
-  const way = (to: string, testId: string, Icon: typeof Library, key: 'log' | 'catalog' | 'build') => (
-    <li>
-      <Link to={to} data-testid={testId} className="flex min-h-16 items-center gap-3 px-4 py-3">
-        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-pill bg-accent-quiet text-accent-text"><Icon size={18} aria-hidden /></span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-[15px] font-semibold">{t(`start.${key}`)}</span>
-          <span className="block text-[12px] text-ink-secondary">{t(`start.${key}Sub`)}</span>
-        </span>
-        <ChevronRight size={18} aria-hidden className="text-ink-muted" />
-      </Link>
-    </li>
-  )
+  // Die erste Einheit von heute ist die Hauptaktion (Bildkarte); weitere stehen als Zeilen darunter.
+  const first = todo?.today[0] ?? null
   const nothing = !todo || todo.today.length + todo.missed.length + todo.upcoming.length === 0
+  const running = !locked && block != null
+  // Ohne Einheit für heute trägt der häufigste Weg — selbst zusammenstellen — die Karte.
+  const buildLeads = !first && !off
 
   return (
     <div data-testid="training-start">
-      <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('start.title')} image={AREA_IMAGES.training} />
+      <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('start.title')} />
       <SearchEntry testId="start-search" className="mb-4" />
 
-      {locked ? <PlanLockedNotice block={locked} /> : <Panel className="mb-4" data-testid="start-plan">
-        {block && todo ? (
-          <>
-            {review === 'unreviewed' && <div className="px-4 pt-3"><ReviewMark state={review} testId="start-unreviewed" /></div>}
-            {group('today', todo.today)}
-            {group('missed', todo.missed)}
-            {group('upcoming', todo.upcoming)}
-            {nothing && <p className="px-4 py-3 text-[14px] text-ink-secondary">{t('start.allDone')}</p>}
-            <p className="px-4 pb-3 text-[12px] text-ink-muted">{t('start.countsHint')}</p>
-          </>
-        ) : (
-          <div className="space-y-2 px-4 py-3" data-testid="start-no-block">
-            <p className="text-[14px] text-ink-secondary">{t(stored ? 'planOff.noneRunning' : 'start.none')}</p>
-            <Link to={off ? (stored ? '/plan/block' : '/plan/eigen') : '/plan/programme'} className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t(off ? (stored ? 'player.toBlock' : 'planOff.build') : 'planHub.empty.ready')}</Link>
-          </div>
-        )}
-      </Panel>}
+      <div className="lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start lg:gap-6">
+        <div className="min-w-0 empty:hidden">
+          {locked ? (
+            <PlanLockedNotice block={locked} />
+          ) : running && todo ? (
+            <div data-testid="start-plan" className="mb-6">
+              {review === 'unreviewed' && <div className="mb-3"><ReviewMark state={review} testId="start-unreviewed" /></div>}
+              {first && (
+                <div data-testid="start-today" className="mb-4">
+                  <TrainingHero
+                    chip={t('start.today')}
+                    title={sessionName(first.session, t)}
+                    to={occ(first)}
+                    go={t('planHub.start')}
+                    goTestId={`start-occ-${first.session.id}-${first.planned}`}
+                  />
+                  {todo.today.length > 1 && <ul className="divide-y divide-line border-b border-line">{todo.today.slice(1).map(row)}</ul>}
+                </div>
+              )}
+              {group('missed', todo.missed)}
+              {group('upcoming', todo.upcoming)}
+              {nothing && <p className="mb-3 text-[15px] text-ink-secondary">{t('start.allDone')}</p>}
+              <p className="text-[12px] text-ink-muted">{t('start.countsHint')}</p>
+            </div>
+          ) : buildLeads ? (
+            <div className="mb-3">
+              <TrainingHero chip={t('start.free')} title={t('start.build')} sub={t('start.buildSub')} to="/plan/frei/neu" go={t('player.start')} goTestId="start-build" />
+            </div>
+          ) : null}
+        </div>
 
-      <Panel data-testid="start-free">
-        <p className="label-tag px-4 pt-3">{t('start.free')}</p>
-        <ul className="divide-y divide-line">
-          {way('/training?neu=1', 'start-log', PenLine, 'log')}
-          {!off && way('/plan/frei/katalog', 'start-catalog', Library, 'catalog')}
-          {way('/plan/frei/neu', 'start-build', Wrench, 'build')}
-        </ul>
-      </Panel>
+        <div className="min-w-0">
+          {/* Die Wege, der häufigste zuerst. Was oben als Karte steht, fehlt hier. */}
+          <RowGroup flat title={running ? t('start.free') : undefined} testId="start-free" className="mb-4">
+            {!buildLeads && <Row to="/plan/frei/neu" testId="start-build" lead={<RowThumb><Wrench aria-hidden /></RowThumb>} title={t('start.build')} sub={t('start.buildSub')} />}
+            <Row to="/training?neu=1" testId="start-log" lead={<RowThumb><PenLine aria-hidden /></RowThumb>} title={t('start.log')} sub={t('start.logSub')} />
+            {!off && <Row to="/plan/frei/katalog" testId="start-catalog" lead={<RowThumb><Library aria-hidden /></RowThumb>} title={t('start.catalog')} sub={t('start.catalogSub')} />}
+          </RowGroup>
+
+          {!locked && !running && (
+            <div data-testid="start-plan">
+              <div data-testid="start-no-block">
+                <p className="text-[14px] leading-snug text-ink-secondary">{t(stored ? 'planOff.noneRunning' : 'start.none')}</p>
+                <Link to={off ? (stored ? '/plan/block' : '/plan/eigen') : '/plan/programme'} className="inline-flex min-h-11 items-center text-[14px] font-semibold text-accent-text underline underline-offset-4">{t(off ? (stored ? 'player.toBlock' : 'planOff.build') : 'planHub.empty.ready')}</Link>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   )
 }

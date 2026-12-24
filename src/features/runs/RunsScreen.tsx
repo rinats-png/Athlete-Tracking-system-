@@ -124,7 +124,7 @@ function Runs() {
               }}
             />
           </label>
-          <p className="mt-2 text-[11px] text-ink-muted">{t('runs.import.formats')}</p>
+          <p className="mt-2 text-[12px] text-ink-muted">{t('runs.import.formats')}</p>
           {error && <p className="mt-3 text-[13px] text-warning" role="alert" data-testid="runs-error">{t('runs.import.unreadable')}</p>}
           {failed.length > 0 && (
             <ul className="mt-3 text-[12px] text-warning" data-testid="runs-failed">
@@ -205,7 +205,7 @@ function Runs() {
           <div className="px-4 py-3 text-[13px]">
             <p data-testid="runs-stored-sports">{sportLine(stored.counts)}</p>
             {stored.withoutHr > 0 && <p className="mt-1 text-[12px] text-ink-muted">{t('runs.preview.noHr', { n: formatNumber(stored.withoutHr, locale, 0) })}</p>}
-            <p className="mt-2 text-[11px] text-ink-muted">{t('runs.stored.local')}</p>
+            <p className="mt-2 text-[12px] text-ink-muted">{t('runs.stored.local')}</p>
             <div className="mt-3">
               {confirmClear ? (
                 <div className="flex gap-2">

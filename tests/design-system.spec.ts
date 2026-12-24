@@ -6,8 +6,8 @@ import { openDemo, openGuest, profileEntry } from './helpers'
  * Das Designsystem «Performance OS».
  *
  * Diese Fälle sichern die Festlegungen, die man beim Umbauen am leichtesten
- * verliert: dass die Farbwelt unverändert bleibt, dass der Orb eine
- * fehlende Referenz nicht als schlechte Leistung zeichnet, dass die
+ * verliert: dass die Farbwelt unverändert bleibt, dass das
+ * Netz eine fehlende Referenz nicht als Leistung zeichnet, dass die
  * Referenzachse der Richtung des Tests folgt, und dass sich alles bei
  * `prefers-reduced-motion` beruhigt.
  */
@@ -68,133 +68,79 @@ test.describe('Tiefe und Bewegung', () => {
   test('reduzierte Bewegung wird global respektiert', () => {
     expect(theme()).toContain('prefers-reduced-motion: reduce')
   })
-
-  test('bei reduzierter Bewegung steht der Orb still und zeigt den Wert sofort', async ({
-    browser,
-  }) => {
-    const context = await browser.newContext({ reducedMotion: 'reduce' })
-    const page = await context.newPage()
-    await openDemo(page)
-    await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
-
-    const orb = page.getByRole('img', { name: /Leistungsprofil als Form/ })
-    await expect(orb).toBeVisible()
-    // Zwei Messungen der Form im Abstand: ohne Bewegung sind sie gleich.
-    const path = page.locator('svg path').first()
-    const first = await path.getAttribute('d')
-    await page.waitForTimeout(400)
-    expect(await path.getAttribute('d'), 'die Atmung muss stillstehen').toBe(first)
-    await context.close()
-  })
 })
 
-test.describe('Performance Orb', () => {
-  test('er trägt seine Abdeckung als Beschriftung, nicht nur die Zahl', async ({ page }) => {
-    await openDemo(page)
-    await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
-    const orb = page.getByRole('img', { name: /Leistungsprofil als Form/ })
-    const label = await orb.getAttribute('aria-label')
-    expect(label, 'sonst wäre die Zahl für Screenreader eine Behauptung').toMatch(
-      /von \d+ Achsen mit belegter Referenz|belegte Achsen/,
-    )
-  })
+/*
+ * Das Leistungsprofil auf /uebersicht. Vorher zeichnete eine geschlossene Form
+ * auch Achsen ohne belegte Referenz auf einem festen Grundradius; das sah wie
+ * eine Leistung aus. Jetzt gilt: keine Referenz, keine Form.
+ */
+test.describe('Leistungsprofil auf der Übersicht', () => {
+  const NETZ = /^Leistungsprofil —/
 
-  test('ohne Messungen erscheint er gar nicht — statt als leere Form', async ({ page }) => {
+  test('ohne Messungen erscheint kein Netz', async ({ page }) => {
     await openGuest(page)
     await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByRole('img', { name: /Leistungsprofil als Form/ })).toHaveCount(0)
+    await expect(page.getByRole('main')).toBeVisible()
+    await expect(page.getByRole('img', { name: NETZ })).toHaveCount(0)
   })
 
-  /*
-   * Die Zusage des Bauteils: «Der Abstand jedes Knotens vom Mittelpunkt IST
-   * sein Wert.» Sie galt nicht: die Kurve lief über die MITTELPUNKTE
-   * zwischen den Knoten, und bei einem Profil mit einer starken und vier
-   * unbelegten Achsen — dem Regelfall am Anfang — erreichte sie den starken
-   * Knoten nie. Der Punkt schwebte sichtbar neben der Fläche.
-   */
-  test('die Form läuft durch jeden Knoten, nicht daran vorbei', async ({ browser }) => {
-    const context = await browser.newContext({ reducedMotion: 'reduce' })
-    const page = await context.newPage()
+  test('gemessen, aber ohne belegte Referenz: Text statt Form, keine Wertkarte mit Strich', async ({ page }) => {
+    await openDemo(page)
+    await page.evaluate(() => {
+      const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      // Ohne Geschlecht und Alter gibt es für keine Achse eine belegte Referenz.
+      d.athletes[0].profile.sex = null
+      d.athletes[0].profile.birthDate = null
+      for (const r of d.athletes[0].results) { r.sex = null; r.ageYears = null }
+      localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+    })
+    await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
+    const profil = page.getByTestId('overview-profile')
+    await expect(profil.getByTestId('radar-none')).toBeVisible()
+    await expect(page.getByRole('img', { name: NETZ })).toHaveCount(0)
+    await expect(page.getByRole('main').getByText('—', { exact: true })).toHaveCount(0)
+    // Eigene Werte stehen dann vor der Erklärung, was fehlt.
+    const werte = page.getByTestId('overview-recent')
+    await expect(werte.getByRole('listitem').first()).toContainText(/\d/)
+    expect((await werte.boundingBox())!.y).toBeLessThan((await profil.boundingBox())!.y)
+  })
+
+  test('mit Demobestand: entweder ein Netz mit benannter Skala oder der Grund als Text', async ({ page }) => {
     await openDemo(page)
     await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
-    await page.getByRole('img', { name: /Leistungsprofil als Form/ }).waitFor()
-
-    const offPath = await page.evaluate(() => {
-      const svg = document.querySelector('svg[role="img"]')!
-      const path = svg.querySelector('path') as SVGPathElement
-      return [...svg.querySelectorAll('[data-orb-node]')]
-        .filter((node) => {
-          const point = new DOMPoint(
-            Number(node.getAttribute('cx')),
-            Number(node.getAttribute('cy')),
-          )
-          return !path.isPointInStroke(point)
-        })
-        .map((node) => node.getAttribute('data-orb-node'))
-    })
-    expect(offPath, 'diese Knoten liegen nicht auf der Umrisslinie').toEqual([])
-    await context.close()
+    const profil = page.getByTestId('overview-profile')
+    await expect(profil).toBeVisible()
+    // Das Netz lädt nach: erst warten, dann zählen.
+    await expect(profil.getByRole('img', { name: NETZ }).or(profil.getByTestId('radar-none'))).toHaveCount(1)
   })
 
   /*
-   * Die Beschriftungen hingen früher am Knoten und wanderten mit kleinem
-   * Wert nach innen — dort schoben sie sich übereinander und über den Text
-   * in der Mitte. Jetzt liegen sie auf einem festen Ring; dieser Fall hält
-   * fest, dass sie einander nicht mehr berühren.
-   */
-  test('die Achsenbeschriftungen überlappen einander nicht', async ({ browser }) => {
-    const context = await browser.newContext({ reducedMotion: 'reduce' })
-    const page = await context.newPage()
-    await openDemo(page)
-    await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
-    await page.getByRole('img', { name: /Leistungsprofil als Form/ }).waitFor()
-
-    const collisions = await page.evaluate(() => {
-      const labels = [...document.querySelectorAll('[data-orb-label]')] as SVGTextElement[]
-      const boxes = labels.map((el) => ({
-        name: el.getAttribute('data-orb-label')!,
-        box: el.getBBox(),
-      }))
-      const hits: string[] = []
-      for (let i = 0; i < boxes.length; i++) {
-        for (let j = i + 1; j < boxes.length; j++) {
-          const a = boxes[i].box
-          const b = boxes[j].box
-          const overlaps =
-            a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height
-          if (overlaps) hits.push(`${boxes[i].name} / ${boxes[j].name}`)
-        }
-      }
-      return hits
-    })
-    expect(collisions, 'diese Beschriftungen liegen übereinander').toEqual([])
-    await context.close()
-  })
-
-  /*
-   * «Kampfausdauer» ragte links, «Schnellkraft» rechts über die Zeichenfläche
-   * und wurde abgeschnitten. Jede Beschriftung liegt ganz in der Fläche — auch
-   * in den Sprachen mit den längsten Wörtern.
+   * Beschriftungen am Netz («Kampfausdauer», «Endurance de combat») dürfen
+   * einander nicht berühren und nicht über die Zeichenfläche ragen. Geprüft
+   * gegen die eigene Bestleistung, dort zeichnet der Demobestand Achsen.
    */
   for (const lang of ['de', 'fr', 'nl'] as const) {
-    test(`keine Achsenbeschriftung wird am Rand abgeschnitten (${lang})`, async ({ browser }) => {
-      const context = await browser.newContext({ reducedMotion: 'reduce' })
-      const page = await context.newPage()
+    test(`Achsenbeschriftungen frei und ganz im Bild (${lang})`, async ({ page }) => {
       await openDemo(page)
       await page.evaluate((l) => localStorage.setItem('kydon.locale', l), lang)
-      await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
-      await page.locator('[data-orb-label]').first().waitFor()
-      await page.waitForTimeout(300)
-      const cut = await page.evaluate(() => {
-        const svg = document.querySelector('[data-orb-label]')!.closest('svg')!
-        const vb = svg.viewBox.baseVal
-        return [...svg.querySelectorAll<SVGTextElement>('[data-orb-label]')]
-          .map((el) => ({ name: el.textContent ?? '', b: el.getBBox() }))
-          .filter(({ b }) => b.x < vb.x || b.x + b.width > vb.x + vb.width)
-          .map(({ name }) => name)
+      await page.goto('/performance?ansicht=vergleich', { waitUntil: 'domcontentloaded' })
+      // Im Reiter «Vergleich» ist «Bestleistung» der letzte Schalter.
+      await page.getByRole('main').getByRole('radio').last().click()
+      const netz = page.locator('main svg[role="img"]:has(text.label-tag)').first()
+      await expect(netz).toBeVisible()
+      // Die Bildbeschreibung nennt, wie viele Achsen belegt sind — die Form allein wäre für Vorlesehilfen eine Behauptung.
+      await expect(netz).toHaveAttribute('aria-label', /\d+\D+\d+/)
+      const fehler = await netz.evaluate((svg) => {
+        const v = (svg as SVGSVGElement).viewBox.baseVal
+        const l = [...svg.querySelectorAll<SVGTextElement>('text.label-tag')].map((el) => ({ n: el.textContent, b: el.getBBox() }))
+        const aus: string[] = l.filter(({ b }) => b.x < v.x - 0.5 || b.x + b.width > v.x + v.width + 0.5).map(({ n }) => `abgeschnitten: ${n}`)
+        l.forEach((a, i) => l.slice(i + 1).forEach((c) => {
+          if (a.b.x < c.b.x + c.b.width && c.b.x < a.b.x + a.b.width && a.b.y < c.b.y + c.b.height && c.b.y < a.b.y + a.b.height) aus.push(`überlappt: ${a.n} / ${c.n}`)
+        }))
+        return aus
       })
-      expect(cut, 'diese Beschriftungen ragen über die Zeichenfläche').toEqual([])
-      await context.close()
+      expect(fehler).toEqual([])
     })
   }
 })

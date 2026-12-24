@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { useLocale } from '@/features/shared/useLocale'
 import { getTest } from '@/data/testCatalog'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate, formatMeasurement } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import type { JourneyNode } from '@/domain/journey'
 import { pick } from '@/i18n/pick'
@@ -30,7 +30,7 @@ export function PerformanceJourney({
 
   return (
     <div tabIndex={0} className={cn('overflow-x-auto', className)}>
-      <ol className="relative flex min-w-[520px] items-start pt-1">
+      <ol className="relative flex min-w-[640px] items-start pt-1">
         <span
           aria-hidden
           className="journey-line absolute top-2 right-3 left-3 h-px origin-left"
@@ -56,19 +56,19 @@ export function PerformanceJourney({
               />
               <span
                 className={cn(
-                  'mt-2 block text-[8px] leading-snug tracking-[0.1em]',
+                  'mt-2 block text-[12px] leading-snug tracking-[0.06em]',
                   now ? 'font-semibold text-ink' : 'text-ink-muted',
                 )}
               >
                 {t(`journey.kind.${node.kind}`)}
               </span>
-              <span className="mt-0.5 block text-[9px] text-ink-muted">
+              <span className="mt-0.5 block text-[12px] text-ink-muted">
                 {formatDate(node.on, locale)}
               </span>
               {test && (
-                <span className="readout mt-0.5 block text-[9px] text-accent-text">
+                <span className="readout mt-0.5 block text-[12px] text-accent-text">
                   {pick(test.shortName, locale)}
-                  {node.value != null && ` · ${formatNumber(node.value, locale, 1)}`}
+                  {node.value != null && ` · ${Object.values(formatMeasurement(node.value, test.primaryUnit, locale)).filter(Boolean).join('\u00a0')}`}
                 </span>
               )}
             </li>

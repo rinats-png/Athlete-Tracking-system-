@@ -109,10 +109,10 @@ export function LabPanel() {
             {series.map((p, i) => (
               <circle key={p.id} cx={x(i)} cy={y(p.value)} r="3.5" className="fill-accent" />
             ))}
-            <text x="4" y="82" className="fill-ink-muted text-[9px]">
+            <text x="4" y="82" className="fill-ink-muted text-[12px]">
               {formatDate(series[0].day, locale)}
             </text>
-            <text x="300" y="82" className="fill-ink-muted text-[9px]">
+            <text x="300" y="82" className="fill-ink-muted text-[12px]">
               {formatDate(series[series.length - 1].day, locale)}
             </text>
           </svg>
@@ -212,7 +212,7 @@ function LabForm({ onDone }: { onDone: () => void }) {
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block text-[13px]">
           <span className="label-tag">{t('health.lab.day')}</span>
-          <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
         <label className="block text-[13px]">
           <span className="label-tag">{t('health.lab.marker')}</span>
@@ -223,7 +223,7 @@ function LabForm({ onDone }: { onDone: () => void }) {
               const m = labMarkerByKey(e.target.value)
               if (m) setUnit(m.unit)
             }}
-            className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[14px]"
+            className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[14px]"
           >
             {LAB_GROUPS.map((group) => (
               <optgroup key={group} label={t(`health.labGroups.${group}`)}>
@@ -240,37 +240,37 @@ function LabForm({ onDone }: { onDone: () => void }) {
         {key === 'custom' && (
           <label className="block text-[13px]">
             <span className="label-tag">{t('health.lab.customName')}</span>
-            <input value={custom} onChange={(e) => setCustom(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+            <input value={custom} onChange={(e) => setCustom(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
           </label>
         )}
         <label className="block text-[13px]">
           <span className="label-tag">{t('health.lab.value')}</span>
-          <CheckedNumberInput strict min={0} max={1_000_000} value={value} onValue={setValue} className="readout mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <CheckedNumberInput strict min={0} max={1_000_000} value={value} onValue={setValue} className="readout mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
         <label className="block text-[13px]">
           <span className="label-tag">{t('health.lab.unit')}</span>
-          <input value={unit} onChange={(e) => setUnit(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <input value={unit} onChange={(e) => setUnit(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
         <label className="block text-[13px]">
           <span className="label-tag">{t('health.lab.refLow')}</span>
-          <CheckedNumberInput strict min={0} max={1_000_000} value={refLow} onValue={setRefLow} className="readout mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <CheckedNumberInput strict min={0} max={1_000_000} value={refLow} onValue={setRefLow} className="readout mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
         <label className="block text-[13px]">
           <span className="label-tag">{t('health.lab.refHigh')}</span>
-          <CheckedNumberInput strict min={0} max={1_000_000} value={refHigh} onValue={setRefHigh} className="readout mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <CheckedNumberInput strict min={0} max={1_000_000} value={refHigh} onValue={setRefHigh} className="readout mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
         <label className="block text-[13px]">
           <span className="label-tag">{t('health.lab.lab')}</span>
-          <input value={lab} onChange={(e) => setLab(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <input value={lab} onChange={(e) => setLab(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
         <label className="block text-[13px]">
           <span className="label-tag">{t('health.lab.time')}</span>
-          <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
       </div>
 
       <p className="label-tag mt-3">{t('health.lab.preanalytics')}</p>
-      <p className="mt-1 max-w-[62ch] text-[12px] leading-relaxed text-ink-muted">{t('health.lab.preanalyticsWhy')}</p>
+      <p className="mt-1 max-w-[62ch] text-[13px] leading-snug text-ink-muted">{t('health.lab.preanalyticsWhy')}</p>
       <div className="mt-2 space-y-2">
         <Tri label={t('health.lab.fastingQ')} value={fasting} onChange={setFasting} />
         <Tri label={t('health.lab.trainedQ')} value={trained} onChange={setTrained} />
@@ -293,7 +293,7 @@ function LabForm({ onDone }: { onDone: () => void }) {
 
       <label className="mt-3 block text-[13px]">
         <span className="label-tag">{t('health.note')}</span>
-        <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+        <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
       </label>
 
       <div className="mt-3 flex gap-2">

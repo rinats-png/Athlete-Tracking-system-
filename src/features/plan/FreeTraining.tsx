@@ -6,6 +6,7 @@ import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Thumb } from '@/components/ui/PhotoCard'
+import { Umbruch } from '@/components/ui/Umbruch'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { readActiveWorkout } from '@/lib/activeWorkout'
@@ -18,7 +19,7 @@ import { diaryKindOfSession } from '@/domain/activeWorkout'
 import { canStartCustom, customSession, MAX_FREE_EXERCISES, removePick, wholeRepsInput, type FreePick } from '@/domain/freeSession'
 import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
-import { AREA_IMAGES, exerciseThumbImage, goalImage, sessionImage } from '@/data/visuals'
+import { exerciseThumbImage, goalImage } from '@/data/visuals'
 import { useLibrary, usePlanWeeks } from '@/features/library/useLibrary'
 import { UnreviewedBanner } from '@/features/library/bits'
 import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
@@ -33,13 +34,17 @@ import { catalogKeyOf } from '@/domain/catalogKey'
 import { blockText, sessionName, sessionSource } from '@/features/plan/planText'
 import { focusUnreadable, UNREAD_SET } from '@/lib/focusUnreadable'
 import { cn } from '@/lib/utils'
-import { CoverImage } from '@/components/ui/CoverImage'
 import { REST_CHOICES, startWithCard } from '@/lib/workoutPrefs'
 import { localDay } from '@/domain/diary'
 import { isMinor } from '@/domain/minor'
 import { MAX_SETS_PER_EXERCISE } from '@/domain/setLog'
 import { useLockBlocks } from '@/features/plan/useLockBlocks'
 import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
+import { useLocale } from '@/features/shared/useLocale'
+import { TrainingHero } from '@/features/plan/TrainingHero'
+import { exerciseByKey } from '@/data/exercises'
+import { pick } from '@/i18n/pick'
 
 /**
  * Freies Training: Einheiten ohne Termin im Plan (`domain/freeSession.ts`).
@@ -128,7 +133,7 @@ export function FreeCatalogScreen() {
               {sessions.map((s, i) => (
                 <li key={`${week}-${i}`} className="flex min-h-16 items-center gap-3 py-2">
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[14px]">{s.name}</span>
+                    <span className="block text-[14px] leading-snug hyphens-auto [overflow-wrap:anywhere]">{s.name}</span>
                     <span className="block text-[12px] text-ink-secondary">{t('free.items', { n: s.items.length })}</span>
                   </span>
                   <button type="button" onClick={() => start(i)} data-testid={`free-session-${i}`} className="k-action min-h-11 px-4 text-[13px] font-semibold">{t('player.start')}</button>
@@ -214,7 +219,7 @@ export function FreeBuildScreen() {
                   <button type="button" onClick={() => { setPicks([...picks, { exerciseId: e.id, name: e.name, sets: 3, reps: null }]); setQuery('') }} data-testid={`free-add-${e.id}`} className="flex min-h-12 w-full items-center gap-3 px-3 py-1.5 text-left text-[14px]">
                     <Thumb src={exerciseThumbImage(e.id)} className="size-9" />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate">{e.name}</span>
+                      <span className="block [overflow-wrap:anywhere]">{e.name}</span>
                       <SafetyTags id={e.id} />
                     </span>
                     <Plus size={16} aria-hidden className="text-accent-text" />
@@ -269,6 +274,31 @@ export function FreeBuildScreen() {
   )
 }
 
+/** Ohne gewählte Einheit: eine Karte mit einer Taste, darunter die letzten eingetragenen Einheiten (nur lesen). */
+function FreeEmpty() {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const { workouts } = useAppData()
+  const recent = [...workouts].sort((a, b) => b.day.localeCompare(a.day) || b.createdAt.localeCompare(a.createdAt)).slice(0, 3)
+  return (
+    <div data-testid="free-empty" className="pt-2 lg:max-w-[720px]">
+      <TrainingHero titleAs="h1" chip={t('quickStart.freeLabel')} title={t('free.eyebrow')} sub={t('free.lost')} to="/plan/start" go={t('start.title')} />
+      {recent.length > 0 && (
+        <RowGroup flat className="mt-6" testId="free-recent" title={t('free.recent')} action={<Link to="/training" className="inline-flex min-h-11 items-center text-[14px] font-semibold text-accent-text">{t('free.allLog')}</Link>}>
+          {recent.map((w) => (
+            <Row
+              key={w.id}
+              lead={<span className="grid w-[57px] shrink-0 place-items-center [--cutout-glow:radial-gradient(closest-side,light-dark(transparent,rgb(255_255_255/0.34)),light-dark(transparent,rgb(255_255_255/0.14))_72%,transparent)] min-[360px]:w-[66px]"><RowThumb image={w.exercises.map((x) => exerciseThumbImage(x.exerciseKey)).find(Boolean)} /></span>}
+              title={w.title || w.exercises.slice(0, 2).map((e) => pick(exerciseByKey(e.exerciseKey)?.name, locale) ?? e.customName).filter(Boolean).join(' · ') || t('training.untitled')}
+              sub={`${new Date(`${w.day}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' })} · ${t('free.count', { n: w.exercises.length })}`}
+            />
+          ))}
+        </RowGroup>
+      )}
+    </div>
+  )
+}
+
 /** Je Athlet neu aufgebaut: abgehakte Sätze im Bildschirm gehen nie zum nächsten mit. */
 export function FreePlayerScreen() {
   const { activeAthleteId } = useAppData()
@@ -299,7 +329,7 @@ function FreePlayer() {
   const [card] = useState(startWithCard)
   const run = useWorkoutSession({ kind: 'free', title: session ? sessionName(session, t) : '', path: session ? '/plan/frei' : null, unit: session?.id, data: session ? { session, warmParts } : undefined })
 
-  if (!session) return <EmptyState title={t('free.eyebrow')} body={t('free.lost')} action={<Link to="/plan/start" className="inline-flex min-h-11 items-center text-accent-text underline">{t('start.title')}</Link>} />
+  if (!session) return <FreeEmpty />
 
   // Eingetragen geht vor gemessen. Ohne beides wird keine Dauer erfunden.
   const durationMin = minutes ?? (run.workout ? measuredMinutes(run.workout, run.now) : null)
@@ -316,30 +346,40 @@ function FreePlayer() {
     logFreeSession({ day: today, title: sessionName(session, t), durationMin, rpe, kind: diaryKindOfSession(session), sets: log.sets })
     run.clear()
     const state: SummaryState = { title: sessionName(session, t), kind: 'strength', durationMin, rpe, hr: null, summary, distanceM: null, rounds: null, back: '/plan' }
-    navigate('/plan/fertig', { state })
+    navigate('/plan/fertig', { state, replace: true })
   }
 
+  /** Blöcke ohne Satz-Log (Ausdauer und Ähnliches), in der Reihenfolge der Einheit. */
+  const ausdauer = session.blocks.filter((b) => b.type !== 'library_exercise' && b.type !== 'strength' && b.type !== 'exercise')
+
   return (
-    <div data-testid="free-player" className="pb-8">
-      <div className="relative -mx-4 h-[220px] overflow-hidden sm:-mx-6 sm:rounded-t-2xl">
-        <CoverImage src={session.blocks.length ? sessionImage(session) : AREA_IMAGES.training} lazy={false} className="size-full object-cover" />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, var(--plane) 4%, color-mix(in oklab, var(--plane) 38%, transparent) 58%, color-mix(in oklab, var(--plane) 12%, transparent))' }} />
-        <Link to="/plan/start" aria-label={t('look.player.close')} className="absolute top-3 left-4 inline-flex size-11 items-center justify-center rounded-pill border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)] sm:left-6">
-          <X size={20} aria-hidden />
-        </Link>
-      </div>
-      <header className="relative -mt-16 mb-4">
-        {run.workout && <p className="label-tag mb-1 !text-accent-text" data-testid="player-elapsed">{t('workout.running', { time: formatClock(run.elapsedS) })}</p>}
-        <span className="label-tag">{t('free.eyebrow')} · {sessionSource(session, t)}</span>
-        <h1 className="mt-1 font-display text-[36px] leading-none font-semibold">{sessionName(session, t)}</h1>
-        <p className="mt-2 text-[12px] text-ink-secondary">{t('free.noSlot')}</p>
-      </header>
+    <div data-testid="free-player" className="pt-2 pb-8">
       {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace({ session, warmParts })} onSaved={() => run.replace({ session, warmParts })} />}
-      <Panel className="mb-4">
-        <div className="px-4 py-4">
-          {session.blocks.map((b, i) => (b.type === 'library_exercise' || b.type === 'strength' || b.type === 'exercise' ? null : <p key={i} className="text-[14px]">{blockText(b, t)}</p>))}
+      <div className="mb-6">
           <SetLogger
             elapsedS={run.workout ? run.elapsedS : null}
+            kopf={(uebung) => {
+              const name = sessionName(session, t)
+              // Gemischt oder nur Ausdauer: die Einheit ist der Titel; sonst die Übung im Fokus.
+              const titel = ausdauer.length > 0 ? name : (uebung ?? name)
+              return (
+                <>
+                  <header className="mb-4 flex items-start justify-between gap-3 [@media(max-height:700px)]:mb-2">
+                    <div className="min-w-0">
+                      <p className="eyebrow">
+                        {titel === name || name === t('free.defaultTitle') ? t('free.eyebrow') : name}
+                        {run.workout && <span className="tabular-nums" data-testid="player-elapsed">{` / ${formatClock(run.elapsedS)}`}</span>}
+                      </p>
+                      <h1 className="mt-1 font-display text-[clamp(24px,7.2vw,36px)] leading-[1.1] [@media(max-height:500px)]:text-[24px] font-bold hyphens-auto [overflow-wrap:anywhere]"><Umbruch text={titel} /></h1>
+                    </div>
+                    <Link to="/plan/start" aria-label={t('look.player.close')} className="inline-flex size-[48px] shrink-0 items-center justify-center rounded-pill border border-line bg-surface text-ink shadow-[var(--elev-1)]">
+                      <X size={20} aria-hidden />
+                    </Link>
+                  </header>
+                  {ausdauer.map((b, i) => <p key={i} className="mb-2 text-[14px]">{blockText(b, t, exercises)}</p>)}
+                </>
+              )
+            }}
             session={session}
             exercises={exercises}
             planSubs={{}}
@@ -358,11 +398,12 @@ function FreePlayer() {
               if (run.workout) run.setData({ session, warmParts, logger: next.logger, sets: next.sets })
             }}
           />
-        </div>
-      </Panel>
-      <Panel data-testid="free-finish">
-        <PanelHeader title={t('player.finish')} />
-        <div className="space-y-3 px-4 pb-4">
+      </div>
+      {/* Zweitrangig: die Haupttaste dieses Bildschirms gehört dem Satz. */}
+      <section data-testid="free-finish" className="border-t border-line pt-4 lg:max-w-[560px]">
+        <h2 className="section-title">{t('player.finish')}</h2>
+        <p className="mt-1 text-[13px] text-ink-secondary">{sessionName(session, t)} · {sessionSource(session, t)}. {t('free.noSlot')}</p>
+        <div className="mt-3 space-y-3">
           <label className="block text-[13px]">
             <span className="label-tag">{t('player.minutes')}</span>
             <CheckedNumberInput whole report={false} min={1} max={600} value={minutes} placeholder={run.workout ? String(measuredMinutes(run.workout, run.now)) : undefined} onValue={setMinutes} data-testid="free-minutes" aria-invalid={minutesProblem === 'player.minutesInvalid' || undefined} className="mt-1.5 min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />
@@ -378,11 +419,11 @@ function FreePlayer() {
               ))}
             </div>
           </div>
-          <button type="button" data-testid="free-save" disabled={rpe == null || minutesProblem != null} onClick={save} className="k-action min-h-11 px-6 text-[13px] font-semibold disabled:opacity-45">
+          <button type="button" data-testid="free-save" disabled={rpe == null || minutesProblem != null} onClick={save} className="min-h-14 w-full rounded-pill bg-[var(--segment-track)] px-6 text-[15px] font-bold text-ink disabled:opacity-45">
             {t('free.save')}
           </button>
         </div>
-      </Panel>
+      </section>
     </div>
   )
 }

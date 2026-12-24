@@ -59,7 +59,7 @@ function Exercises({ block, session, onResult }: { block: import('@/lib/store/lo
       {session.blocks.map((b, i) => (
         <div key={i} className="flex flex-wrap items-center justify-between gap-x-2 text-[14px]">
           <span>
-            {groups.get(i) && <span className="mr-2 rounded-pill bg-accent-quiet px-2 text-[11px] text-accent-text" data-testid={`own-superset-${session.id}-${i}`}>{t('setlog.superset', { letter: groups.get(i) })}</span>}
+            {groups.get(i) && <span className="mr-2 rounded-pill bg-accent-quiet px-2 text-[12px] text-accent-text" data-testid={`own-superset-${session.id}-${i}`}>{t('setlog.superset', { letter: groups.get(i) })}</span>}
             {blockText(b, t as never)} <SafetyTags id={safetyIdOfBlock(b)} />
           </span>
           <span className="flex items-center">

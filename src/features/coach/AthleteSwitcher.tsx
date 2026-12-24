@@ -1,3 +1,4 @@
+import { PersonName } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
 import { RosterFilter } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
@@ -20,6 +21,8 @@ import { cn } from '@/lib/utils'
  * Wer gerade betrachtet wird, muss dauerhaft sichtbar sein: eine Messung, die
  * beim falschen Kunden landet, ist im Nachhinein kaum zu erkennen.
  */
+const initials = (name: string) => name.split(/\s+/).filter((w) => /^\p{L}/u.test(w)).slice(0, 2).map((w) => [...w][0]).join('').toLocaleUpperCase()
+
 export function AthleteSwitcher() {
   const { t } = useTranslation()
   const { role, athletes, activeAthleteId, switchAthlete, addAthlete } = useAppData()
@@ -46,10 +49,15 @@ export function AthleteSwitcher() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="listbox"
-        className="flex min-h-11 w-full min-w-11 max-w-[46vw] items-center gap-1.5 rounded-pill border border-line bg-surface px-3 max-[359px]:px-2 text-[13px] transition-colors hover:bg-surface-sunken sm:max-w-none"
+        className="flex min-h-11 w-full min-w-11 max-w-[46vw] items-center gap-1.5 rounded-pill header-orb pr-3 pl-1.5 max-[359px]:px-2 text-[13px] font-semibold sm:max-w-none"
       >
-        <Users size={14} className="shrink-0 text-ink-muted max-[359px]:hidden" aria-hidden />
-        <span className="min-w-0 truncate">{active ? label(active) : t('coach.unnamed')}</span>
+        {/* Kürzel wie im Profilkreis; kein <span>, der Name bleibt der einzige. */}
+        <i aria-hidden className="grid size-[2.6em] shrink-0 place-items-center rounded-pill bg-[var(--k-deep)] text-[11.5px] font-bold text-[var(--k-deep-ink)] not-italic max-[359px]:hidden">
+          {initials(active ? label(active) : '') || <Users size={14} />}
+        </i>
+        <span className="min-w-0 text-left leading-tight">
+          <PersonName name={active ? label(active) : t('coach.unnamed')} clip />
+        </span>
         <ChevronDown size={14} className="shrink-0 text-ink-muted" aria-hidden />
       </button>
 
@@ -89,8 +97,8 @@ export function AthleteSwitcher() {
                       athlete.id === activeAthleteId ? 'text-accent-text' : 'invisible',
                     )}
                   />
-                  <span className="min-w-0 flex-1 truncate">{label(athlete)}</span>
-                  <span className="shrink-0 text-[11px] text-ink-muted tabular-nums">
+                  <span className="min-w-0 flex-1 py-1.5 [overflow-wrap:anywhere]"><PersonName name={label(athlete)} /></span>
+                  <span className="shrink-0 text-[12px] text-ink-muted tabular-nums">
                     {athlete.results.length}
                   </span>
                 </button>

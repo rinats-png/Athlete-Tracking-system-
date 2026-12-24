@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { InfoNote } from '@/components/ui/InfoNote'
 import { Button } from '@/components/ui/Button'
 import { EQUIPMENT, type EquipmentId } from '@/data/equipment'
 import type { AppLocale } from '@/types/domain'
@@ -62,25 +62,26 @@ export function EquipmentFilter({ owned, onChange, locale }: EquipmentFilterProp
   }
 
   return (
-    <Panel className="mb-4">
-      <PanelHeader
-        // Bei 320 px rückt der Knopf unter den Titel, statt ihn auf Buchstabenbreite zu drücken.
-        className="flex-wrap"
-        title={t('tests.equipmentFilter')}
-        note={t('tests.equipmentFilterHint')}
-        action={
-          <Button variant="ghost" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
-            {open ? t('tests.equipmentHide') : t('tests.equipmentShow')}
-          </Button>
-        }
-      />
-      <div className="px-4 py-3">
-        <p className="text-[12px] text-ink-muted">
-          {t('tests.equipmentSelected', { count: owned.size, total: EQUIPMENT.length })}
-        </p>
+    <div data-testid="equipment-filter">
+      {/* Bei 320 px rückt die Taste unter den Titel, statt ihn auf Buchstabenbreite zu drücken. */}
+      <div className="flex flex-wrap items-center justify-between gap-x-3">
+        <div className="min-w-0">
+          <div className="flex items-center gap-1">
+            <h2 className="text-[17px] leading-snug font-bold">{t('tests.equipmentFilter')}</h2>
+            <InfoNote text={t('tests.equipmentFilterHint')} title={t('tests.equipmentFilter')} />
+          </div>
+          <p className="text-[13px] text-ink-secondary">
+            {t('tests.equipmentSelected', { count: owned.size, total: EQUIPMENT.length })}
+          </p>
+        </div>
+        <Button variant="outline" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
+          {open ? t('tests.equipmentHide') : t('tests.equipmentShow')}
+        </Button>
+      </div>
+      <div>
         {open && (
           <>
-            <ul className="mt-3 grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-3 grid gap-1 min-[420px]:grid-cols-2 lg:grid-cols-1">
               {EQUIPMENT.map((item) => (
                 <li key={item.id} className="min-w-0">
                   <label className="flex min-h-11 items-center gap-2 text-[13px]">
@@ -103,6 +104,6 @@ export function EquipmentFilter({ owned, onChange, locale }: EquipmentFilterProp
           </>
         )}
       </div>
-    </Panel>
+    </div>
   )
 }

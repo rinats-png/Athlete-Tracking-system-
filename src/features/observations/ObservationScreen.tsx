@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, HeartPulse, Plus, Trash2 } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { ChevronDown, HeartPulse, Plus, Trash2 } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { InfoNote } from '@/components/ui/InfoNote'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
@@ -16,6 +17,9 @@ import type { LibraryProcedure } from '@/data/testProcedureLibrary'
 import type { TestProcedure } from '@/data/testProcedure'
 import { localDay } from '@/domain/diary'
 import { ageAt } from '@/domain/age'
+import { inputDraftKey, readInputDraft, writeInputDraft } from '@/features/tests/runDraft'
+
+interface ObservationDraft { key: string; value: string; observedAt: string; device: string; note: string }
 
 const GROUPS: ObservationGroup[] = ['recovery', 'load', 'environment', 'sensor', 'body', 'screening', 'skill']
 
@@ -36,13 +40,23 @@ const GROUPS: ObservationGroup[] = ['recovery', 'load', 'environment', 'sensor',
 export function ObservationScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, observations, addObservation, deleteObservation } = useAppData()
+  const { data, observations, addObservation, deleteObservation, activeAthleteId } = useAppData()
 
-  const [key, setKey] = useState(ACTIVE_OBSERVATIONS[0].key)
-  const [value, setValue] = useState('')
-  const [observedAt, setObservedAt] = useState(() => localDay())
-  const [device, setDevice] = useState('')
-  const [note, setNote] = useState('')
+  // Begonnene Eingabe überlebt das Neuladen (je Konto und Person, nur dieser Tab).
+  const draftKey = inputDraftKey('observation', activeAthleteId)
+  const [draft] = useState(() => {
+    const stored = readInputDraft<ObservationDraft>(draftKey)
+    return stored && ACTIVE_OBSERVATIONS.some((o) => o.key === stored.key) ? stored : null
+  })
+  const [key, setKey] = useState(draft?.key ?? ACTIVE_OBSERVATIONS[0].key)
+  const [value, setValue] = useState(draft?.value ?? '')
+  const [observedAt, setObservedAt] = useState(() => (draft?.value ? draft.observedAt : localDay()))
+  const [device, setDevice] = useState(draft?.device ?? '')
+  const [note, setNote] = useState(draft?.note ?? '')
+  const touched = value !== '' || device !== '' || note !== '' || key !== ACTIVE_OBSERVATIONS[0].key
+  useEffect(() => {
+    writeInputDraft(draftKey, touched ? { key, value, observedAt, device, note } : null)
+  }, [draftKey, touched, key, value, observedAt, device, note])
 
   const definition = observationByKey(key)
 
@@ -89,8 +103,15 @@ export function ObservationScreen() {
     numeric >= definition.min &&
     numeric <= definition.max
 
+  // Sperrt sofort: zwei Auslösungen vor dem nächsten Rendern legten den Wert
+  // zweimal an. Frei wird sie, sobald das Feld sich ändert.
+  const saving = useRef(false)
+  useEffect(() => {
+    saving.current = false
+  }, [value, key])
   const save = () => {
-    if (!valid || !definition) return
+    if (!valid || !definition || saving.current) return
+    saving.current = true
     addObservation({
       key,
       observedAt: new Date(`${observedAt}T12:00:00`).toISOString(),
@@ -110,33 +131,31 @@ export function ObservationScreen() {
         intro={t('observation.intro')}
       />
 
-      <Link
+      <RowGroup flat className="mb-4">
+        <Row
         to="/hrv-messung"
-        className="k-glass mb-4 flex min-h-14 items-center justify-between gap-3 rounded-[var(--radius-md)] px-4 py-3"
-        data-testid="hrv-link"
-      >
-        <span className="flex items-center gap-3">
-          <HeartPulse size={18} className="text-[var(--k-green)]" aria-hidden />
-          <span>
-            <span className="block text-[14px] font-medium">{t('hrv.linkTitle')}</span>
-            <span className="block text-[12px] text-ink-secondary">{t('hrv.linkBody')}</span>
-          </span>
-        </span>
-        <ArrowRight size={16} className="text-ink-muted" aria-hidden />
-      </Link>
+          testId="hrv-link"
+          lead={<RowThumb><HeartPulse aria-hidden /></RowThumb>}
+          title={t('hrv.linkTitle')}
+          sub={t('hrv.linkBody')}
+        />
+      </RowGroup>
 
-      <Panel ticked className="mb-4">
-        <PanelHeader title={t('observation.add')} subtitle={t('observation.why')} />
-        <div className="grid gap-3 px-4 py-3 sm:grid-cols-2">
-          {/* Die betonte Frage: welcher Wert, wie hoch — eigene ruhige Fläche; Datum, Gerät und Notiz folgen gruppiert. */}
-          <div className="grid gap-3 rounded-[var(--radius-md)] border border-glass-border bg-glass-strong p-4 shadow-[inset_0_1px_0_var(--glass-edge)] sm:col-span-2 sm:grid-cols-2" data-testid="observation-focus">
+      <Panel className="mb-4 p-[18px]">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-[17px] font-bold">{t('observation.add')}</h2>
+          <InfoNote text={t('observation.why')} title={t('observation.add')} />
+        </div>
+        <div className="mt-2 grid gap-3 sm:grid-cols-2">
+          {/* Die betonte Frage zuerst: welcher Wert, wie hoch. */}
+          <div className="grid gap-3 sm:col-span-2 sm:grid-cols-2" data-testid="observation-focus">
           <label className="text-[13px]">
-            <span className="label-tag">{t('observation.title')}</span>
+            <span className="font-semibold text-ink-secondary">{t('observation.title')}</span>
             <select
               aria-label={t('observation.title')}
               value={key}
               onChange={(e) => setKey(e.target.value)}
-              className="mt-1 min-h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1 min-h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
             >
               {GROUPS.map((group) => (
                 <optgroup key={group} label={t(`observation.groups.${group}`)}>
@@ -151,7 +170,7 @@ export function ObservationScreen() {
           </label>
 
           <label className="text-[13px]">
-            <span className="label-tag">
+            <span className="font-semibold text-ink-secondary">
               {t('observation.value')}
               {definition ? ` (${definition.unit})` : ''}
             </span>
@@ -161,51 +180,51 @@ export function ObservationScreen() {
               aria-label={t('observation.value')}
               value={value}
               onChange={(e) => setValue(e.target.value)}
-              className="readout mt-1 min-h-14 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[26px] font-semibold"
+              className="readout mt-1 min-h-14 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[26px] font-semibold"
             />
           </label>
           </div>
 
           <label className="text-[13px]">
-            <span className="label-tag">{t('observation.date')}</span>
+            <span className="font-semibold text-ink-secondary">{t('observation.date')}</span>
             <input
               type="date"
               aria-label={t('observation.date')}
               value={observedAt}
               onChange={(e) => setObservedAt(e.target.value)}
-              className="mt-1 min-h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1 min-h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
             />
-            {!isDay(observedAt) && <span role="alert" className="mt-1 block text-[11px] text-critical">{t('validation.date')}</span>}
+            {!isDay(observedAt) && <span role="alert" className="mt-1 block text-[12px] text-critical">{t('validation.date')}</span>}
           </label>
 
           <label className="text-[13px]">
-            <span className="label-tag">{t('observation.device')}</span>
+            <span className="font-semibold text-ink-secondary">{t('observation.device')}</span>
             <input
               type="text"
               maxLength={80}
               aria-label={t('observation.device')}
               value={device}
               onChange={(e) => setDevice(e.target.value)}
-              className="mt-1 min-h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1 min-h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
             />
           </label>
 
           <label className="text-[13px] sm:col-span-2">
-            <span className="label-tag">{t('observation.note')}</span>
+            <span className="font-semibold text-ink-secondary">{t('observation.note')}</span>
             <input
               type="text"
               maxLength={500}
               aria-label={t('observation.note')}
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="mt-1 min-h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1 min-h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
             />
           </label>
         </div>
 
         {definition && (
-          <div className="border-t border-line px-4 py-3">
-            <p className="text-[12px] leading-relaxed text-ink-secondary">
+          <div className="mt-3">
+            <p className="text-[13px] leading-snug text-ink-secondary">
               {t(`observation.meaning.${definition.key}`)}
             </p>
             <p className="mt-1 text-[12px] text-ink-muted">
@@ -234,9 +253,10 @@ export function ObservationScreen() {
         )}
 
         {procedure && (
-          <details className="border-t border-line" data-testid="observation-procedure">
-            <summary className="cursor-pointer px-4 py-2.5 text-[13px] font-semibold">
+          <details className="group -mx-[18px] mt-3 border-y border-line" data-testid="observation-procedure">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-[18px] text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
               {t('procedure.title')}
+              <ChevronDown size={18} aria-hidden className="shrink-0 text-accent-text transition-transform group-open:rotate-180" />
             </summary>
             <ProcedureContent
               procedure={procedure as TestProcedure}
@@ -245,12 +265,12 @@ export function ObservationScreen() {
           </details>
         )}
 
-        <div className="border-t border-line px-4 py-3">
-          <Button variant="primary" size="sm" disabled={!valid} onClick={save}>
+        <div className="mt-4">
+          <Button variant="primary" size="lg" className="min-h-[52px] w-full" disabled={!valid} onClick={save}>
             <Plus size={14} aria-hidden />
             {t('observation.add')}
           </Button>
-          <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">
+          <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">
             {t('observation.noMedical')}
           </p>
         </div>
@@ -278,10 +298,19 @@ export function ObservationScreen() {
                     >
                       <div>
                         <p className="text-[14px]">
+                          {/* Eine Skala ist keine Einheit: «6 von 10», nicht «6,0 1–10». */}
+                          {def && /^\d+–\d+$/.test(def.unit) ? (
+                            <span className="readout">
+                              {t('observation.ofMax', { value: formatNumber(entry.value, locale, Number.isInteger(entry.value) ? 0 : 1), max: def.unit.split('–')[1] })}
+                            </span>
+                          ) : (
+                            <>
                           <span className="readout">{formatNumber(entry.value, locale, 1)}</span>
                           {def ? ` ${def.unit}` : ''}
+                            </>
+                          )}
                         </p>
-                        <p className="text-[11px] text-ink-muted">
+                        <p className="text-[12px] text-ink-muted">
                           {formatDate(entry.observedAt, locale)}
                           {entry.device ? ` · ${entry.device}` : ''}
                           {entry.note ? ` · ${entry.note}` : ''}

@@ -126,7 +126,7 @@ export function ActionOrb() {
         aria-label={open ? t('actionOrb.close') : t('actionOrb.open')}
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          'flex size-11 items-center justify-center rounded-pill text-ink-secondary hover:text-ink',
+          'header-orb flex size-[44px] shrink-0 items-center justify-center rounded-pill',
           'transition-transform duration-[var(--motion-base)] ease-[var(--ease-out)]',
           'active:scale-95',
           open && 'rotate-45',

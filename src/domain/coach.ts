@@ -4,8 +4,6 @@ import type { MaxAgeSettings } from '@/domain/testMaxAge'
 import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
 import { activeFocuses } from '@/domain/trainingFocus'
-import { radarProfile } from '@/lib/scoring'
-import { performanceScore } from '@/domain/performanceScore'
 import { testTrend } from '@/domain/analytics'
 import { moeglichkeitTests, type Moeglichkeit } from '@/domain/staerken'
 import { nextAssessment } from '@/domain/insights'
@@ -30,8 +28,6 @@ export type AttentionReason =
 export interface AthleteRow {
   id: string
   name: string
-  /** Gesamtindex über die belegten Achsen. Null ohne Messungen. */
-  overall: number | null
   /** Zählbare Datenlage; `thinGap` nennt, warum der Hinweis erscheint. */
   basis: BasisSummary
   /** Belegte Veränderungen über alle Tests mit Verlauf (Urteil aus change.ts). */
@@ -121,7 +117,6 @@ export function athleteRows(
   return teamRoster(athletes)
     .map((athlete): AthleteRow => {
       const data = toView(athlete)
-      const axes = radarProfile(data.results, 'population', asOf, data.profile.disciplineId, ratingContextOf(data.profile))
       const basis = basisSummary(data.profile.disciplineId, data.results, ratingContextOf(data.profile), asOf, maxAge)
       const trend = trendCounts(data)
       const declining = decliningTests(data)
@@ -149,7 +144,6 @@ export function athleteRows(
       return {
         id: athlete.id,
         name: names.get(athlete.id) ?? '',
-        overall: performanceScore(axes).value,
         basis,
         trend,
         declining,

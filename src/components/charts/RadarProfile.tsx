@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Table2, Radar as RadarIcon } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -117,18 +117,34 @@ export function RadarProfile({
   }
 
   const { rated, measuredUnrated } = axisCoverage(axes)
+
+  /*
+   * Beschriftungen sind je Sprache verschieden lang («Endurance de combat»).
+   * Statt eine Breite anzunehmen, wird gemessen und die Zeichenfläche seitlich
+   * so weit geöffnet, dass kein Wort am Rand abgeschnitten wird.
+   */
+  const svgRef = useRef<SVGSVGElement>(null)
+  const [pad, setPad] = useState(0)
+  useLayoutEffect(() => {
+    let need = 0
+    for (const el of svgRef.current?.querySelectorAll<SVGTextElement>('text.label-tag') ?? []) {
+      const b = el.getBBox()
+      need = Math.max(need, 4 - b.x, b.x + b.width + 4 - VIEW_W)
+    }
+    setPad(Math.ceil(need))
+  }, [geometry, locale, view])
   const bases = mode === 'population' ? axesByBasis(axes).filter((group) => group[0].basis) : []
   const leftOut = mode === 'population' ? axes.reduce((sum, axis) => sum + (axis.otherBasisTests ?? 0), 0) : 0
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-3 px-4 pt-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-3">
         <span className="label-tag">{axisUnit}</span>
         <Button
           variant="ghost"
           size="sm"
           // Bedienelement: auf Papier hat ein Umschalter nichts verloren.
-          className="no-print"
+          className="no-print h-auto min-h-11 min-w-0 whitespace-normal [overflow-wrap:anywhere]"
           onClick={() => setView(view === 'chart' ? 'table' : 'chart')}
         >
           {view === 'chart' ? <Table2 size={14} aria-hidden /> : <RadarIcon size={14} aria-hidden />}
@@ -144,10 +160,11 @@ export function RadarProfile({
       ) : view === 'chart' ? (
         <div className="px-2 pt-1">
           <svg
-            viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+            ref={svgRef}
+            viewBox={`${-pad} 0 ${VIEW_W + 2 * pad} ${VIEW_H}`}
             className="mx-auto block w-full max-w-[460px]"
             role="img"
-            aria-label={`${t('radar.title')} — ${axisUnit}`}
+            aria-label={`${t('radar.title')} — ${axisUnit}. ${t('radar.coverage', { count: rated, total: axes.length })}`}
           >
             <HatchPattern id={hatch} />
 
@@ -316,7 +333,7 @@ export function RadarProfile({
             })}
           </svg>
 
-          <p className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1 px-4 text-[11px] text-ink-muted">
+          <p className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1 px-4 text-[12px] text-ink-muted">
             {disciplineLabel && (
               <span>
                 <span aria-hidden className="mr-1 inline-block h-2 w-px align-middle bg-ink" />

@@ -56,4 +56,4 @@ export function cleanMaxAgeSettings(raw: unknown): MaxAgeSettings {
 }
 
 // Erst mit den Bildschirmen gebraucht, steht darum ausserhalb des Startpakets: `testMaxAgeEdit.ts`.
-export { EMPTY_MAX_AGE, resolveMaxAge, effectiveDefault, withDefaultMaxAge, withTestMaxAge } from './testMaxAgeEdit'
+export { zuAlt, EMPTY_MAX_AGE, resolveMaxAge, effectiveDefault, withDefaultMaxAge, withTestMaxAge } from './testMaxAgeEdit'

@@ -63,13 +63,13 @@ export function PhraseButton({
       {outcome?.source === 'model' && !onText && (
         <div className="mt-2 rounded-md border border-line p-3 text-[14px] leading-relaxed" data-testid="phrase-text">
           <p>{outcome.text}</p>
-          <p className="mt-2 text-[11px] text-ink-muted">
+          <p className="mt-2 text-[12px] text-ink-muted">
             {t('phrase.note')}
             {outcome.used != null && outcome.limit != null && ` ${t('phrase.usage', { used: outcome.used, limit: outcome.limit })}`}
           </p>
         </div>
       )}
-      {outcome?.source === 'model' && onText && <p className="mt-1 text-[11px] text-ink-muted">{t('phrase.note')}</p>}
+      {outcome?.source === 'model' && onText && <p className="mt-1 text-[12px] text-ink-muted">{t('phrase.note')}</p>}
       {outcome?.source === 'template' && (
         <p className="mt-2 text-[12px] text-ink-secondary" data-testid="phrase-fallback">
           {t(`phrase.reason.${outcome.reason}`)}

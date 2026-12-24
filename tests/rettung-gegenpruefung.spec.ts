@@ -283,10 +283,14 @@ test.describe('Unlesbares geht an keiner Maske still verloren', () => {
     await expect(kg).toBeFocused()
     await expect(page.getByTestId('setlog-swapped-0')).toHaveCount(0)
     await page.getByTestId('setlog-stage-open').click()
+    // Die Bühne ist modal und hat kein Textfeld: sie zeigt den Text wörtlich, Plus führt zurück ans Feld.
+    await expect(page.getByTestId('setlog-stage-weightKg')).toContainText('90kg')
+    await page.getByTestId('setlog-stage-weightKg').click()
+    await page.getByTestId('setlog-stage-plus-weightKg').click()
     const gross = page.getByTestId('setlog-focus-weightKg')
+    await expect(gross).toBeFocused()
     await expect(gross).toHaveValue('90kg')
     await gross.fill('90')
-    await page.getByTestId('setlog-stage-close').first().click()
     await expect(haken).toHaveAttribute('aria-pressed', 'true')
     // Aus- und wieder einhaken geht mit je einem Tipp.
     await haken.click()

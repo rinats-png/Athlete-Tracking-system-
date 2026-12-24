@@ -226,18 +226,5 @@ export const RECENCY_FULL_DAYS = 90
 export const RECENCY_ZERO_DAYS = 540
 
 
-// --- Ausgewogenheit ----------------------------------------------------------
-
-export interface BalanceReport {
-  /** 0–100. 100 = alle belegten Achsen gleich stark. */
-  balance: number | null
-  strongest: { axisId: string; score: number } | null
-  weakest: { axisId: string; score: number } | null
-  /** Abstand zwischen stärkster und schwächster Achse in Punkten. */
-  spread: number | null
-  /** Achsen ohne Daten — sie gehen NICHT in die Balance ein. */
-  unmeasured: string[]
-}
-
 // Erst mit den Bildschirmen gebraucht, steht darum ausserhalb des Startpakets: `analyticsCompare.ts`.
-export { baselineComparisons, compareAssessments, latestComparablePair, performanceBalance, resultPercentile } from './analyticsCompare'
+export { baselineComparisons, compareAssessments, latestComparablePair, resultPercentile } from './analyticsCompare'

@@ -7,6 +7,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
 import { MUSCLES, type Muscle } from '@/data/exercises'
 import { exerciseThumbUrl, pictureProps } from '@/data/exerciseImages'
+import { RowThumb } from '@/components/ui/Row'
 import { addCustomExercise, removeCustomExercise, searchLibrary } from '@/domain/exerciseLibrary'
 import { cn } from '@/lib/utils'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
@@ -89,21 +90,21 @@ export function ExerciseLibraryScreen() {
         ))}
       </div>
 
-      <Panel data-testid="exlib-list">
-        <PanelHeader title={t('exlib.count', { n: entries.length })} />
-        <SafetyNote ids={entries.map((e) => e.key)} className="mx-4 mb-2" />
+      <section data-testid="exlib-list">
+        <h2 className="section-title mb-2">{t('exlib.count', { n: entries.length })}</h2>
+        <SafetyNote ids={entries.map((e) => e.key)} className="mb-2" />
         {entries.length === 0 ? (
-          <p className="px-4 pb-4 text-[14px] text-ink-secondary">{t('exlib.none')}</p>
+          <p className="py-3 text-[14px] text-ink-secondary">{t('exlib.none')}</p>
         ) : (
-          <ul>
+          <ul className="grid lg:grid-cols-2 lg:gap-x-8">
             {entries.map((e) => {
               const img = exerciseThumbUrl(e.key)
               return (
-                <li key={e.key ?? e.customId} className="flex items-center gap-3 border-t border-line px-4 py-2 first:border-t-0" data-testid={e.customId ? `exlib-custom-${e.customId}` : `exlib-item-${e.key}`}>
-                  {img ? <img {...pictureProps(img, 40)} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" /> : <span className="h-10 w-10 shrink-0 rounded bg-surface-sunken" aria-hidden />}
+                <li key={e.key ?? e.customId} className="flex min-h-[80px] items-center gap-3.5 border-b border-line py-3" data-testid={e.customId ? `exlib-custom-${e.customId}` : `exlib-item-${e.key}`}>
+                  <span className="grid w-[57px] shrink-0 place-items-center [--cutout-glow:radial-gradient(closest-side,light-dark(transparent,rgb(255_255_255/0.34)),light-dark(transparent,rgb(255_255_255/0.14))_72%,transparent)] min-[360px]:w-[66px]">{img ? <img {...pictureProps(img, 66)} alt="" loading="lazy" decoding="async" className="h-[46px] w-[57px] shrink-0 rounded-[14px] bg-surface-sunken object-cover min-[360px]:h-[53px] min-[360px]:w-[66px]" /> : <RowThumb />}</span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[14px]">{e.name} <SafetyTags id={e.key} /></span>
-                    <span className="block text-[11px] text-ink-secondary">{e.muscle ? t(`training.muscles.names.${e.muscle}`) : t('exlib.noMuscle')}{e.customId ? ` · ${t('exlib.own')}` : ''}</span>
+                    <span className="block text-[16px] leading-snug font-semibold hyphens-auto [overflow-wrap:anywhere]">{e.name} <SafetyTags id={e.key} /></span>
+                    <span className="mt-0.5 block text-[13px] text-ink-secondary">{e.muscle ? t(`training.muscles.names.${e.muscle}`) : t('exlib.noMuscle')}{e.customId ? ` · ${t('exlib.own')}` : ''}</span>
                   </span>
                   {e.customId && <button type="button" data-testid={`exlib-remove-${e.customId}`} onClick={() => saveCustomExercises(removeCustomExercise(customExercises, e.customId!))} className="min-h-11 px-3 text-[13px] text-accent-text underline underline-offset-2">{t('own.delete')}</button>}
                 </li>
@@ -111,7 +112,7 @@ export function ExerciseLibraryScreen() {
             })}
           </ul>
         )}
-      </Panel>
+      </section>
       </>
       )}
     </div>

@@ -3,11 +3,12 @@ import type { TFunction } from 'i18next'
 import type { MetricReport } from '@/domain/trainingBlock'
 import { formatChange, formatLimit } from '@/lib/resultView'
 import type { NamedSession, Tr } from './planText'
+import { readableIds } from '@/domain/readableIds'
 
 /** Teil von `planText.ts`, den der Start nicht braucht. Von dort weitergereicht. */
 
 /** Text eines Blocks einer Einheit; gleiche Wörter in Vorschau, Block und Player. */
-export function blockText(b: StoredPlannedSession['blocks'][number], t: TFunction): string {
+export function blockText(b: StoredPlannedSession['blocks'][number], t: TFunction, uebungen?: readonly { id: string; name: string }[] | null): string {
   switch (b.type) {
     case 'interval':
       return t('plan.block.interval', { reps: b.repetitions, work: b.workSeconds / 60, rec: b.recoverySeconds / 60, min: b.intensity.type === 'hr_percent_max' ? b.intensity.min : 0, max: b.intensity.type === 'hr_percent_max' ? b.intensity.max : 0 })
@@ -26,7 +27,7 @@ export function blockText(b: StoredPlannedSession['blocks'][number], t: TFunctio
     case 'library_exercise':
       return `${b.name}: ${[b.sets != null && b.reps ? `${b.sets} × ${b.reps}` : b.reps ?? (b.sets != null ? `${b.sets}` : ''), b.intensity, b.rpe != null ? `RPE ${b.rpe}` : '', b.restS != null ? t('lib.restS', { s: b.restS }) : ''].filter(Boolean).join(' · ')}`
     case 'library_conditioning':
-      return [b.description, b.durationMin != null ? t('lib.minutes', { n: b.durationMin }) : '', b.distance, b.zone].filter(Boolean).join(' · ')
+      return [uebungen ? readableIds(b.description, uebungen) : b.description, b.durationMin != null ? t('lib.minutes', { n: b.durationMin }) : '', b.distance, b.zone].filter(Boolean).join(' · ')
     default:
       return ''
   }

@@ -6,10 +6,8 @@ import { judgedBetween } from '@/domain/performanceAssessment'
 import { sameDevice } from '@/domain/reactionTime'
 import { protocolKey } from '@/domain/protocolMatch'
 import { ratingContextOf } from '@/domain/rating'
-import type { AxisBasis } from '@/types/domain'
-import { axesByBasis } from '@/domain/comparisonBasis'
 import { lookupPercentile } from '@/domain/benchmark'
-import type { BaselineComparison, AssessmentComparisonRow, BalanceReport } from './analytics'
+import type { BaselineComparison, AssessmentComparisonRow } from './analytics'
 
 /** Teil von `analytics.ts`, den der Start nicht braucht. Von dort weitergereicht. */
 
@@ -110,41 +108,6 @@ export function latestComparablePair(
     .sort((a, b) => b.performedOn.localeCompare(a.performedOn))
   if (completed.length < 2) return null
   return [completed[1], completed[0]]
-}
-
-/**
- * Ausgewogenheit über die belegten Achsen.
- *
- * Ungemessene Achsen zählen ausdrücklich nicht als „schwach“. Wer nur Kraft
- * getestet hat, ist nicht unausgewogen — über seine Ausdauer ist schlicht
- * nichts bekannt, und diese beiden Aussagen dürfen nicht dieselbe Zahl
- * ergeben.
- */
-export function performanceBalance(
-  axes: { axisId: string; score: number | null; hasData?: boolean; basis?: AxisBasis | null }[],
-): BalanceReport {
-  // Ein Abstand zwischen zwei Perzentilen sagt nur innerhalb derselben Gruppe etwas.
-  const scored = axesByBasis(axes)[0] ?? []
-  // Gemessen ohne Referenz ist nicht «nicht gemessen».
-  const unmeasured = axes.filter((a) => a.score == null && !a.hasData).map((a) => a.axisId)
-
-  if (scored.length < 2) {
-    return { balance: null, strongest: null, weakest: null, spread: null, unmeasured }
-  }
-
-  const sorted = [...scored].sort((a, b) => b.score - a.score)
-  const strongest = sorted[0]
-  const weakest = sorted[sorted.length - 1]
-  const spread = Math.round((strongest.score - weakest.score) * 10) / 10
-
-  // Die Skala ist 0–100, ein Abstand von 100 ist das Maximum an Unwucht.
-  return {
-    balance: Math.round(Math.max(0, 100 - spread) * 10) / 10,
-    strongest,
-    weakest,
-    spread,
-    unmeasured,
-  }
 }
 
 // --- Perzentilverlauf --------------------------------------------------------

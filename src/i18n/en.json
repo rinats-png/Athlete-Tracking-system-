@@ -152,6 +152,7 @@
     }
   },
   "tests": {
+    "fromLast": "Taken from the last measurement, please check.",
     "title": "Test catalog",
     "intro": "Standardised tests with the protocol built in. After each run, 1RM, VO2max, relative strength and pace are computed automatically.",
     "filter": "Category",
@@ -208,7 +209,8 @@
     "phaseRest": "Rest",
     "splitTime": "Timed zone from the split times: {{time}} s",
     "splitHint": "Enter either the time for the timed zone or both split times of a 40 m sprint.",
-    "fromLast": "Taken from the last measurement, please check."
+    "showMore": "Show {{count}} more",
+    "showLess": "Show fewer"
   },
   "history": {
     "title": "History",
@@ -221,6 +223,8 @@
     "manageHint": "Delete individual results",
     "dropped_one": "{{count}} measurement has no value under today’s rule. It is listed with the reason under “My values”.",
     "dropped_other": "{{count}} measurements have no value under today’s rule. They are listed with the reason under “My values”.",
+    "leftOut_one": "{{count}} other measurement is not counted here.",
+    "leftOut_other": "{{count}} other measurements are not counted here.",
     "deleteResult": "Delete {{test}}",
     "search": "Search",
     "searchPlaceholder": "Test name or note",
@@ -614,6 +618,7 @@
     "brickTotal": "This is the total time of bike and run. After subtracting the bike time, no possible run time remains, so there is no running pace and no comparison. Check the times.",
     "unverifiable": "A required entry is missing, so the value cannot be checked. It stays visible but counts in no comparison.",
     "droppedValues": "Dropped: {{list}}.",
+    "fvNoLine": "These jumps do not give a force–velocity profile. Check the loads and jump heights.",
     "fvOrder": "With more load, jump height must drop. This gives no profile. Check loads and jump heights.",
     "fvUncertain": "The measurement error is large: from two or three loads the profile is only a rough estimate. KYDON does not interpret or compare it.",
     "fvNarrow": "The added load in this measurement is not enough for a profile. The jump heights remain valid.",
@@ -622,8 +627,7 @@
     "noBenchmarkContext": "Sex or age missing — no percentile comparison possible",
     "submaximal": "KYDON rule, not scientifically reviewed: With an RPE below 8, the test was possibly not taken to maximum.",
     "estimatedFromManyReps": "1RM estimated from many repetitions — wider spread",
-    "runOutside": "A run shorter than 2 or longer than 15 minutes does not count; without three valid runs there is no estimation error.",
-    "fvNoLine": "These jumps do not give a force–velocity profile. Check the loads and jump heights."
+    "runOutside": "A run shorter than 2 or longer than 15 minutes does not count; without three valid runs there is no estimation error."
   },
   "charts": {
     "unavailable": "The chart could not be loaded. The values are fully available in the table view.",
@@ -682,7 +686,18 @@
     "lower_is_better": "Lower is better",
     "attempts": "Attempts per protocol",
     "needs": "Requires",
-    "bodyWeight": "Body weight in profile"
+    "bodyWeight": "Body weight in profile",
+    "measuredHead": "What is measured?",
+    "need": "You need",
+    "compareRow": "Comparison",
+    "ownMeasurements": "Your earlier measurements",
+    "guide": "Instructions",
+    "guideOpen": "Open",
+    "guideHint": "Instructions, comparison and procedure.",
+    "prepareStart": "Prepare to start",
+    "needHead": "What you need",
+    "lastHead": "Your latest value",
+    "historyFold": "History and analysis"
   },
   "emphasis": {
     "title": "Emphasis",
@@ -797,8 +812,8 @@
     "scaleLabel": "Rating scale",
     "ruleWithdrawn": "Rule withdrawn",
     "ruleRecalculated": "Rating recalculated",
-    "orientationRange": "{{range}} · orientation only",
-    "stateMissing": "No earlier reference state saved"
+    "stateMissing": "No earlier reference state saved",
+    "orientationRange": "{{range}} · orientation only"
   },
   "overview": {
     "eyebrow": "Your performance",
@@ -823,7 +838,7 @@
     "reasons": {
       "never_measured": "This test is still missing from the profile.",
       "overdue": "The last measurement is older than the interval: your setting, otherwise the KYDON default.",
-      "feeds_weak_axis": "The test feeds the axis with the largest open information need.",
+      "feeds_weak_axis": "This test covers an area of your profile that has no measurement yet.",
       "questionable_last": "The last result stands with reservations.",
       "reference": "There is a reference for you — the value can be rated.",
       "goal_fit": "Fits your goal.",
@@ -836,30 +851,13 @@
     "startTests": "Recommended to start",
     "otherSports": "Further sports",
     "overdue_one": "{{count}} test due",
-    "overdue_other": "{{count}} tests due",
-    "potentialUnvalued": "Measured, but without a value. The history shows why."
+    "overdue_other": "{{count}} tests due"
   },
   "diag": {
     "eyebrow": "Diagnostics",
     "title": "What do you want to test?",
     "intro": "Choose first, then the list. The database holds {{count}} tests — the ones relevant to you come first.",
-    "mySport": "Test my sport",
-    "mySportHint": "Tests for {{sport}}.",
     "noSportHint": "No main sport chosen yet.",
-    "areas": {
-      "strength": "Test strength",
-      "endurance": "Test endurance",
-      "power": "Test explosiveness",
-      "speed": "Test speed"
-    },
-    "areaHints": {
-      "strength": "Relevant strength tests.",
-      "endurance": "Relevant endurance tests.",
-      "power": "Relevant power and jump tests.",
-      "speed": "Relevant sprint and speed tests."
-    },
-    "pick": "Choose a test myself",
-    "pickHint": "The complete test database with filters.",
     "sports": "Your sports",
     "addSport": "Add another sport",
     "batteries": "Test batteries",
@@ -884,7 +882,13 @@
     "testCount_other": "{{count}} tests",
     "openSport": "Open sport",
     "search": "Search test, sport or goal",
-    "measured": "{{n}} of {{of}} measured"
+    "measured": "{{n}} of {{of}} measured",
+    "areaHints": {
+      "strength": "Relevant strength tests.",
+      "endurance": "Relevant endurance tests.",
+      "power": "Relevant power and jump tests.",
+      "speed": "Relevant sprint and speed tests."
+    }
   },
   "sport": {
     "eyebrow": "Sport",
@@ -960,15 +964,6 @@
     },
     "firstToLast": "First against latest measurement"
   },
-  "score": {
-    "title": "Summary",
-    "coverage": "from {{rated}} of {{total}} axes with a sourced reference",
-    "tooFew": "A summary still needs {{count}} more axes with a sourced reference. From one or two axes it would not be a summary, just those axes under another name.",
-    "measuredWithoutReference": "You measured {{count}} further axes, but there is no sourced reference for them. They do not enter the number — counted as zero they would make you look worse than you were measured.",
-    "caveat": "The mean of the percentiles of your axes against the same comparison group. Not a fitness score, not a judgement of you, and not comparable between sports.",
-    "provisional": "provisional",
-    "otherBasis": "Axes rated against other comparison groups: {{count}} (comparison bases in total: {{groups}}). Percentiles from different groups are not combined into one number."
-  },
   "goal": {
     "title": "Your goal",
     "none": "You have not set a goal for this test.",
@@ -1025,8 +1020,8 @@
     "ofTwelve": "{{count}} of 12",
     "development": "Development",
     "developmentHint": "Only what exceeds your own variation is counted.",
-    "gain": "Largest gain beyond your usual variation: {{test}}, {{change}}.",
-    "drop": "Largest drop beyond your usual variation: {{test}}, {{change}}.",
+    "gain": "Gain beyond your usual variation: {{test}}, {{change}}.",
+    "drop": "Drop beyond your usual variation: {{test}}, {{change}}.",
     "noGain": "In none of the judged tests does the change exceed your usual variation. That does not mean nothing happened — only that these measurements cannot establish it.",
     "withinNoise": "{{count}} further tests changed, but within your usual variation.",
     "generalProfile": "General profile",
@@ -1050,10 +1045,6 @@
     "cardSentenceDrop": "{{test}}: {{change}} — a drop beyond your own variation.",
     "cardSentenceJudged": "No change beyond your own variation in any judged test.",
     "cardSentenceNoComparison": "No comparison is possible yet this year."
-  },
-  "orb": {
-    "alt": "Performance profile as a shape: value {{score}}, from {{rated}} of {{total}} axes with a sourced reference.",
-    "altNoScore": "Performance profile as a shape. A summary still needs more sourced axes."
   },
   "actionOrb": {
     "open": "Open quick actions",
@@ -1151,24 +1142,24 @@
     "saved": "Saved."
   },
   "lever": {
-    "group": "Comparison group: {{group}}",
     "title": "Requirement gap",
     "intro": "Your discipline's requirement against your measured profile, axis by axis.",
     "requirement": "Requirement",
-    "yours": "You",
+    "yours": "Where you are",
     "open": "open",
-    "leverValue": "Leverage {{value}}",
+    "orientation": "Orientation from group comparison",
     "evidence_one": "from {{count}} measurement",
     "evidence_other": "from {{count}} measurements",
     "noDiscipline": "Without a chosen discipline there is no requirement to read the profile against. Choose one in your profile.",
-    "unrated": "Measured, but without a level:",
     "tooFew": "As soon as one axis of your discipline is covered, the comparison appears here.",
-    "unmeasured": "Not measured yet — the biggest unknown, not a finding:",
+    "unmeasured": "Not measured yet — open, not a finding:",
     "pending": "KYDON has no measure for this yet:",
     "unweighted": "Metric axes without a requirement level, so not ranked:",
     "where": "What follows from this is your call — with your coach.",
-    "all": "Full ranking",
-    "method": "Leverage = the discipline's requirement level (0–1, a default of this app, not a literature value) × headroom (100 − percentile). “Open” means: requirement from {{req}} and percentile below {{score}}."
+    "all": "All axes",
+    "method": "The order is that of the profile, not a ranking: percentiles from different comparison groups cannot be ranked against each other. “Open” is a KYDON rule without a study source: demand from {{req}} and a reviewed norm that places the value in the lower quarter. Without a reviewed norm, an axis below the middle of the comparison group is shown as “orientation from group comparison”, not as open.",
+    "unrated": "Measured, but without a level:",
+    "group": "Comparison group: {{group}}"
   },
   "competition": {
     "title": "Your competition",
@@ -1687,7 +1678,8 @@
     "methodHint": "The measurement method changes the value. Only measurements taken the same way are compared; without a method, only with others that have none.",
     "methodChanged": "Last measured differently ({{method}}). This value will not be compared with the earlier ones.",
     "methodUnknown": "Measurement method not stated. Only compared with measurements that also lack it; a difference may also come from the method.",
-    "methodPreset": "Measurement method not confirmed: “{{method}}” was filled in by default at the time. The result therefore counts as having no method stated; you can add it when correcting the value."
+    "methodPreset": "Measurement method not confirmed: “{{method}}” was filled in by default at the time. The result therefore counts as having no method stated; you can add it when correcting the value.",
+    "abortedShort": "Aborted"
   },
   "push": {
     "title": "Push notifications",
@@ -1735,7 +1727,6 @@
     "notifyCoachHint": "If you are connected to a coach, they learn by push THAT you logged something — not what. You can turn this off here."
   },
   "athleteToday": {
-    "eyebrow": "Your diagnostics",
     "greeting": {
       "morning": "Good morning{{name}}",
       "day": "Good afternoon{{name}}",
@@ -1744,7 +1735,6 @@
     "confidence": "Data confidence: {{level}}",
     "coverage": "{{measured}} of {{total}} core tests",
     "changes": {
-      "title": "Changes",
       "all": "History",
       "none": "From the second measurement of a test, the change appears here.",
       "verdict": {
@@ -1754,16 +1744,15 @@
         "unknown_error": "measurement noise not yet known",
         "first": "first measurement"
       },
-      "unsure": "unproven",
       "sub_average": "compared with the average of the four measurements before",
       "sub_previous": "compared with the measurement before"
     },
     "gap": {
-      "title": "Largest measurable gap",
-      "body": "In your current profile this axis is at percentile {{score}}, with a high requirement for the discipline. A measurable gap is not a cause of competition performance.",
-      "none": "In your current profile no axis with a high requirement is below the reference midpoint.",
-      "unknown": "Cannot be determined yet.",
-      "open": "To the performance profile"
+      "title": "Open against the demand",
+      "body": "In your current profile this axis is rated “{{level}}”, with a high requirement for the discipline. A measurable gap is not a cause of competition performance.",
+      "none": "No axis is currently rated open to the requirement.",
+      "open": "To the performance profile",
+      "unknown": "Cannot be determined yet."
     },
     "session": {
       "title": "Today's session",
@@ -1785,22 +1774,20 @@
       "days_other": "in {{count}} days",
       "none": "No competition entered.",
       "set": "Add competition",
-      "open": "Change competition",
-      "daysShort_one": "{{count}} d",
-      "daysShort_other": "{{count}} d"
+      "open": "Change competition"
     },
     "week": {
       "link": "View your week"
     },
     "confidenceLabel": "Data basis",
     "coverageLabel": "Core tests",
-    "nextTitle": "Up next",
     "hero": {
       "ready": "Your overview for today.",
       "focus": "Today’s focus",
       "weekTitle": "Your week",
       "weekCount": "{{done}} / {{planned}} sessions",
-      "weekCountNoPlan": "{{done}} sessions",
+      "weekCountNoPlan_one": "{{count}} session",
+      "weekCountNoPlan_other": "{{count}} sessions",
       "activeMinutes": "min active this week",
       "start": "Start session"
     },
@@ -1813,8 +1800,6 @@
       },
       "retest": {
         "chip": "Retest due",
-        "sub": "Last measured on {{date}} · interval {{days}} days",
-        "subDefault": "Last measured on {{date}} · interval {{days}} days (KYDON default)",
         "go": "Measure again"
       },
       "state": {
@@ -1823,20 +1808,76 @@
       },
       "first": {
         "chip": "Diagnostics",
-        "title": "Choose your first test",
-        "sub": "After your first measurement with a value, your status appears here.",
-        "go": "Choose a test"
+        "sub": "After your first measurement with a value, your status appears here."
       }
     },
     "training": {
-      "title": "Training"
+      "title": "In training"
     },
     "coverageMissing": "Still open: {{names}}.",
     "coverageComplete": "All core tests are recorded.",
-    "singles": {
-      "title": "Individual tests",
-      "all": "All tests"
-    }
+    "start": {
+      "interval": "Interval {{days}} days",
+      "intervalDefault": "Interval {{days}} days (KYDON default)",
+      "planned": "Planned today",
+      "daysLeft_one": "day to the competition",
+      "daysLeft_other": "days to the competition",
+      "baseline": {
+        "chip": "Your baseline",
+        "title": "You have your starting point.",
+        "note": "Every further measurement under the same conditions is compared with it.",
+        "next": "Measure the next test",
+        "nextName": "Up next: {{name}}",
+        "result": "View result"
+      },
+      "competition": {
+        "title_one": "{{count}} day to the competition",
+        "title_other": "{{count}} days to the competition",
+        "today": "Competition day.",
+        "go": "See where you stand"
+      },
+      "comeback": {
+        "chip": "Back again",
+        "title": "Good to have you back.",
+        "sub": "Last measurement on {{date}}",
+        "go": "Measure again"
+      },
+      "goal": {
+        "chip": "Your goal",
+        "sub": "Goal {{goal}} · now {{current}}"
+      },
+      "first": {
+        "title": "Find out where you stand.",
+        "step": "Your first test: {{name}}",
+        "go": "Start the first test",
+        "all": "All tests"
+      },
+      "lastValue": "Last {{value}} on {{date}}",
+      "aborted": {
+        "chip": "Measurement aborted",
+        "title": "No valid value yet.",
+        "note": "Repeat the test. Only a completed measurement counts as your baseline."
+      }
+    },
+    "development": {
+      "title": "Your latest tests",
+      "baseline": "First measurement, baseline",
+      "better": "Better, more than the usual variation",
+      "worse": "Worse, more than the usual variation",
+      "within_noise": "Within the usual variation",
+      "tooFew_one": "A verdict is possible after {{count}} more measurement",
+      "tooFew_other": "A verdict is possible after {{count}} more measurements",
+      "same_day": "No verdict yet: measurements from the same day",
+      "equipment": "No verdict yet: different or missing device",
+      "attempts": "No verdict yet: different number of attempts",
+      "no_scatter": "No verdict yet: always the same value so far",
+      "open": "No verdict possible yet",
+      "line": "Trend of {{count}} measurements",
+      "all": "All results",
+      "baselineConditions": "Baseline under these conditions"
+    },
+    "dataTitle": "Your measurements so far",
+    "coverageIn": "Core tests · {{sport}}"
   },
   "performance": {
     "confidence": "Data basis: {{line}}",
@@ -2085,8 +2126,7 @@
   "look": {
     "info": "More info",
     "today": {
-      "missed": "missed · make it up?",
-      "percentile": "Percentile {{score}}"
+      "missed": "missed · make it up?"
     }
   },
   "own": {
@@ -2144,9 +2184,9 @@
         "limit0": "The samples were mostly male and mostly under 18; no automatic transfer to women, masters or elite athletes.",
         "limit1": "No effect on body, fat or muscle mass.",
         "limit2": "The source does not fix jump forms, contacts or build-up: the coach chooses them.",
-        "title": "Plyometrics in combat sports",
         "limit3": "For judo and wrestling the review contains one study, with boys aged 11 on average.",
-        "limit4": "The training phase and at least one year of training were set by KYDON."
+        "limit4": "The training phase and at least one year of training were set by KYDON.",
+        "title": "Plyometrics in combat sports"
       },
       "power_30_70": {
         "limit0": "Maximal concentric movement intent. KYDON does not set sets or repetitions; the source gives no frequency.",
@@ -2266,7 +2306,9 @@
       "report": "Group report",
       "review": "Review athletes",
       "testDay": "Plan test day",
-      "title": "Quick access"
+      "title": "Quick access",
+      "group": "Group test",
+      "station": "Measuring station"
     },
     "checkins": {
       "count": "{{done}} of {{total}} athletes",
@@ -2297,18 +2339,21 @@
       "priority_other": "Look at {{count}} athletes first.",
       "status": "{{current}} current, {{review}} to review, {{overdue}} overdue, out of {{total}} athletes.",
       "sub": "KYDON writes drafts, you send them yourself.",
-      "testDay": "Next test day: {{title}} on {{on}} with {{athletes}} athletes.",
+      "testDay_one": "Next test day: {{title}} on {{on}} with {{count}} athlete.",
+      "testDay_other": "Next test day: {{title}} on {{on}} with {{count}} athletes.",
       "title": "Summary and drafts"
     },
     "eyebrow": "Team overview",
     "matrix": {
       "noData": "no data",
       "open": "Open heatmap",
-      "sub": "Percentile per axis, darker means higher",
+      "sub": "Level per axis, darker means higher",
       "title": "Team heatmap"
     },
     "pattern": {
       "body": "For {{open}} of {{covered}} athletes, “{{axis}}” is below the discipline's requirement. That is an observation about the group, not a cause.",
+      "orientation": "Orientation from group comparison: {{open}} of {{covered}} are below the middle of the comparison group on “{{axis}}”.",
+      "noNorm": "No finding possible: these axes have no reviewed norm, only orientation from group comparison.",
       "none": "No pattern: no axis where at least 4 athletes and half of those rated are below the requirement.",
       "title": "Pattern in the team",
       "unknown": "Cannot be determined yet."
@@ -2334,16 +2379,21 @@
       "note": "The three groups only describe the data: when someone was last measured and whether a trend or the data basis should be reviewed. They are not a judgement of a person.",
       "overdue": "Overdue",
       "review": "To review",
-      "title": "Team status"
+      "title": "Team status",
+      "heading": "Measurement status",
+      "caveat": "Not a judgement about a person."
     },
     "testDay": {
-      "body": "{{athletes}} athletes · {{stations}} stations",
       "none": "No test day planned.",
       "open": "Open test day",
-      "title": "Next test day"
+      "title": "Next test day",
+      "stations_one": "{{count}} station",
+      "stations_other": "{{count}} stations"
     },
     "title": "Today",
-    "week": "Week {{from}} to {{to}}"
+    "week": "Week {{from}} to {{to}}",
+    "area": "Coach area",
+    "heading": "Team today"
   },
   "phrase": {
     "button": "Phrase as text",
@@ -2362,6 +2412,10 @@
   "testDay": {
     "plural": "Test days"
   },
+  "result": {
+    "vsPrevious": "compared with the last test",
+    "vsAverage": "compared with the average of the {{count}} before"
+  },
   "basis": {
     "tests_one": "{{count}} test measured.",
     "tests_other": "{{count}} tests measured.",
@@ -2371,5 +2425,32 @@
     "stale": "{{n}} too old",
     "noScatter": "{{n}} with unknown variation",
     "noGroup": "{{n}} without a matching comparison group"
+  },
+  "shelf": {
+    "sportMeasured": "{{n}} of {{of}} tests measured",
+    "seeTests": "View tests",
+    "entry": "Good places to start",
+    "withWhat": "What can you test with?",
+    "abilities": "By ability",
+    "measuredCount_one": "{{count}} already measured",
+    "measuredCount_other": "{{count}} already measured",
+    "filter": "Filters",
+    "clear": "Reset filters",
+    "apply": "Show tests",
+    "remove": "Remove filter “{{name}}”",
+    "matches": "Matching tests",
+    "none": "No test matches all selected filters.",
+    "showAll": "Show the full catalogue ({{count}} tests)",
+    "quick": {
+      "sport": "For my sport",
+      "due": "Due for a repeat",
+      "done": "Already done",
+      "short": "Under 10 minutes",
+      "noGear": "No equipment",
+      "weights": "Weights and bars",
+      "erg": "Ergometer or treadmill",
+      "track": "Course or track",
+      "partner": "With a partner"
+    }
   }
 }

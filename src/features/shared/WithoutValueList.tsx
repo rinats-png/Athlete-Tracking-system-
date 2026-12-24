@@ -26,7 +26,7 @@ export function WithoutValueList({ results, profile, unranked, className }: { re
           <Link to={`/ergebnis/${r.id}`} className="block min-h-11 text-[13px]">
             {pick(getTest(r.testSlug)?.name, locale) ?? r.testSlug} · {formatDate(r.performedAt, locale)} · {r.score == null ? '—' : formatResultValue(r, locale)}
           </Link>
-          <p className="text-[11px] text-warning">{r.score == null ? assessQuality(r, profile).reasons.map((k) => t(k)).join(' ') : t(incomparableReason(r)!)}</p>
+          <p className="text-[12px] text-warning">{r.score == null ? assessQuality(r, profile).reasons.map((k) => t(k)).join(' ') : t(incomparableReason(r)!)}</p>
         </li>
       ))}
     </ul>

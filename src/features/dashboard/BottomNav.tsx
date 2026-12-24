@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
-import { CalendarRange, ChartNoAxesColumnIncreasing, ClipboardList, Ellipsis, House, Timer, TrendingUp, User, Users, UsersRound } from 'lucide-react'
+import { CalendarRange, ChartNoAxesCombined, CircleUserRound, ClipboardCheck, Dumbbell, Ellipsis, House, Layers, ScanLine, Users } from 'lucide-react'
 import { navPick, primeNavSound } from '@/lib/navSound'
 import { cn } from '@/lib/utils'
 import { useVisualViewportInset } from '@/lib/useVisualViewportInset'
@@ -45,18 +45,18 @@ export const NAV_ITEMS = [
   { key: 'athleteToday', icon: House, path: '/', alsoMatches: ['/uebersicht', '/checkin', '/woche'] },
   {
     key: 'athleteTest',
-    icon: Timer,
+    icon: ScanLine,
     path: '/diagnostik',
     alsoMatches: ['/tests', '/sport', '/batterie', '/ergebnis', '/beobachtung', '/hrv-messung'],
   },
   {
     key: 'athletePerformance',
-    icon: ChartNoAxesColumnIncreasing,
+    icon: ChartNoAxesCombined,
     path: '/performance',
     alsoMatches: ['/verlauf', '/analyse', '/bericht', '/community', '/hinweise', '/einseiter'],
   },
   // Entwickeln: Training-Hub, Block, Player, Berechnung. Auch ohne Plan-Schalter: eigene Pläne und freies Training bleiben offen.
-  { key: 'athletePlan', icon: TrendingUp, path: '/plan', alsoMatches: ['/training'] },
+  { key: 'athletePlan', icon: Dumbbell, path: '/plan', alsoMatches: ['/training'] },
   {
     key: 'athleteMore',
     icon: Ellipsis,
@@ -78,13 +78,13 @@ export const COACH_NAV_ITEMS = [
   { key: 'coachPlan', icon: CalendarRange, path: '/plan', alsoMatches: ['/training'] },
   {
     key: 'coachTest',
-    icon: ClipboardList,
+    icon: ClipboardCheck,
     path: '/trainer/testtag',
     alsoMatches: ['/trainer/gruppentest', '/tests', '/diagnostik', '/batterie', '/sport', '/ergebnis'],
   },
   {
     key: 'coachTeam',
-    icon: UsersRound,
+    icon: Layers,
     path: '/trainer/team',
     alsoMatches: ['/trainer/vergleich', '/trainer/gruppenbericht', '/trainer/heatmap', '/trainer/nachweis', '/team'],
   },
@@ -129,7 +129,7 @@ export function navKeyForPath(pathname: string, role: NavRole = 'solo', items: r
  * Profil trägt die frühere «Mehr»-Zuordnung, damit die aktive Markierung auf
  * diesen Seiten stimmt.
  */
-const PROFILE_DOCK = { key: 'dockProfile', icon: User, path: '/profil' } as const
+const PROFILE_DOCK = { key: 'dockProfile', icon: CircleUserRound, path: '/profil' } as const
 
 export type DockKey = 'dockProfile'
 
@@ -194,18 +194,15 @@ export function BottomNav({
             aria-current={isActive ? 'page' : undefined}
             onClick={() => choose(key)}
             data-testid={`dock-${key}`}
-            className="flex min-h-14 w-full min-w-11 flex-col items-center justify-center gap-0.5 rounded-[var(--radius-sm)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]"
+            className="flex min-h-[56px] w-full min-w-[44px] flex-col items-center justify-center gap-[2px] rounded-[var(--radius-sm)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]"
           >
             <span
               aria-hidden
-              className={cn(
-                'grid h-7 w-11 shrink-0 place-items-center transition-colors duration-[var(--motion-fast)]',
-                isActive ? 'text-accent-text' : 'text-ink-muted',
-              )}
+              className="nav-pill grid h-[30px] w-[52px] max-w-full shrink-0 place-items-center text-ink-muted transition-colors duration-[var(--motion-fast)]"
             >
-              <Icon size={22} strokeWidth={isActive ? 2.2 : 1.8} />
+              <Icon size={21} strokeWidth={isActive ? 2.2 : 1.8} />
             </span>
-            <span className={cn('max-w-full text-center text-[10px] leading-[1.1] hyphens-manual [overflow-wrap:anywhere] min-[390px]:text-[11px]', isActive ? 'font-semibold text-accent-text' : 'text-ink-muted')}>
+            <span className={cn('max-w-full text-center text-[10px] leading-[1.1] hyphens-auto [overflow-wrap:anywhere] min-[390px]:text-[11px]', isActive ? 'font-bold text-accent-text' : 'font-medium text-ink-muted')}>
               {t(`nav.short.${key}`)}
             </span>
           </button>
@@ -219,7 +216,7 @@ export function BottomNav({
       data-visual-inset={visualInset || undefined}
       className={'nav-glass no-print fixed inset-x-0 bottom-0 z-40 [html:has(&)]:scroll-pb-[calc(env(safe-area-inset-bottom)+96px)] lg:[html:has(&)]:scroll-pb-0 pb-[env(safe-area-inset-bottom)] lg:hidden'}
     >
-      <div data-testid="nav-dock" className="mx-auto flex h-[68px] max-w-lg items-center bg-surface">
+      <div data-testid="nav-dock" className="mx-auto flex min-h-[68px] max-w-lg items-center bg-surface">
         <ul className="flex w-full items-center">{items.map(slot)}</ul>
       </div>
     </nav>

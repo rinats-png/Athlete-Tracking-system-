@@ -8,7 +8,7 @@ import type { StoredResult } from '../src/lib/store/localStore'
 
 /** Etappe 10: Trainingsblock, Coach Override, Wochenprüfung, Block-Bericht, Player. */
 
-const row = (dimension: RequirementRow['dimension'], measurements: number): RequirementRow => ({ axisId: String(dimension), dimension, requirement: 0.9, score: 30, leverage: 50, open: true, measurements, measured: true, evidence: 'strong' })
+const row = (dimension: RequirementRow['dimension'], measurements: number): RequirementRow => ({ axisId: String(dimension), dimension, requirement: 0.9, score: 30, open: true, measurements, measured: true, evidence: 'strong' })
 const input: PlanInput = { family: 'combat_grappling', phase: 'BUILD', trainingAgeYears: 5, availableDays: [1, 2, 3, 4, 6], fixedSessions: [{ day: 5, kind: 'hard_rounds' }], maxSessionMinutes: null, gaps: [row('endurance', 3), row('power', 2)], hrMaxPlausible: true, mode: 'preview' }
 const NOW = '2026-10-04T09:00:00.000Z'
 const mk = () => adoptBlock(planBlock(input), { id: 'b1', family: 'combat_grappling', disciplineId: 'judo', phase: 'BUILD', startDay: '2026-10-04', now: NOW })

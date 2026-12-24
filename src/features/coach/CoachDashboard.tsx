@@ -1,3 +1,4 @@
+import { PersonName } from './PersonName'
 import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
 import { basisLine, thinKey } from '@/features/shared/basisLine'
@@ -69,7 +70,7 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
 
   return (
     <>
-      <div className="mb-4 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label={t('coachDash.athletes')} value={summary.athletes} />
         <Stat label={t('coachDash.thisMonth')} value={summary.assessmentsThisMonth} />
         <Stat
@@ -82,6 +83,7 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
 
       <Panel>
         <PanelHeader
+          className="flex-wrap [&>div:first-child]:min-w-[min(10rem,100%)]"
           title={t('coachDash.roster')}
           note={t('coachDash.sortedBy')}
           action={
@@ -101,7 +103,6 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
             <thead>
               <tr className="border-b border-line text-left text-ink-muted">
                 <th scope="col" className="px-4 py-2 font-medium">{t('coachDash.name')}</th>
-                <th scope="col" className="px-4 py-2 font-medium">{t('dashboard.overall')}</th>
                 <th scope="col" className="px-4 py-2 font-medium">{t('analysis.trend')}</th>
                 <th scope="col" className="px-4 py-2 font-medium">{t('staerken.moeglichkeiten')}</th>
                 <th scope="col" className="px-4 py-2 font-medium">{t('coachDash.lastAssessment')}</th>
@@ -166,21 +167,14 @@ function Row({
           onClick={onSelect}
           className="min-h-11 min-w-11 text-left underline underline-offset-2"
         >
-          {row.name || t('coach.unnamed')}
+          <PersonName name={row.name || t('coach.unnamed')} />
         </button>
-        {sport && <span className="block text-[11px] text-ink-secondary">{sport}</span>}
-        <span className="block text-[11px] text-ink-muted">
+        {sport && <span className="block text-[12px] text-ink-secondary">{sport}</span>}
+        <span className="block text-[12px] text-ink-muted">
           {t('coachDash.results', { count: row.resultCount })}
         </span>
+        <span className="block text-[12px] text-ink-muted">{basisLine(t, row.basis)}</span>
       </th>
-      <td className="px-4 py-2.5">
-        <span className="readout tabular-nums">
-          {row.overall == null ? '—' : Math.round(row.overall)}
-        </span>
-        <span className="block text-[11px] text-ink-muted">
-          {basisLine(t, row.basis)}
-        </span>
-      </td>
       <td className="px-4 py-2.5">
         {/* Richtung über Symbol UND Text — nie über Farbe allein. */}
         <div className="space-y-0.5" data-testid="coach-trend">
@@ -249,8 +243,8 @@ function Stat({
   tone?: 'neutral' | 'warn'
 }) {
   return (
-    <div className="bg-plane px-4 py-3">
-      <span className="label-tag">{label}</span>
+    <div className="panel min-w-0 px-[18px] py-3">
+      <span className="label-tag block hyphens-auto [overflow-wrap:anywhere]">{label}</span>
       <p
         className={cn(
           'readout mt-1 font-display text-[26px] leading-none font-semibold tabular-nums',

@@ -1,3 +1,5 @@
+import { openDimensions } from '@/domain/coachRecommend'
+import { FocusChips } from '@/features/plan/FocusChips'
 import { ageAt } from '@/domain/age'
 import { SupervisionNote } from '@/features/plan/SupervisionNote'
 import { useMemo, useState } from 'react'
@@ -8,9 +10,9 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { radarProfile } from '@/lib/scoring'
+import { axisLabel } from '@/data/profileAxes'
 import { ratingContextOf } from '@/domain/referenceSelection'
-import { requirementGap } from '@/domain/requirementGap'
+import { imBlick, requirementGapOf } from '@/domain/requirementGap'
 import { assessmentGate } from '@/domain/planGate'
 import { blockText } from '@/features/plan/planText'
 import { DayChips } from '@/features/plan/DayChips'
@@ -44,7 +46,7 @@ export const trainingPlanMode = () => planMode(import.meta.env?.VITE_TRAINING_PL
 export function PlanPreviewScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, saveTrainingBlock, trainingBlocks } = useAppData()
+  const { data, saveTrainingBlock, trainingBlocks, coachMaxAge } = useAppData()
   const navigate = useNavigate()
   // Berechnen heisst empfehlen: hängt am eigenen Schalter, nicht an der Vorschau.
   const mode = adviceMode()
@@ -58,8 +60,15 @@ export function PlanPreviewScreen() {
   const [available, setAvailable] = useState<number[]>([1, 2, 3, 4, 6])
   const [hard, setHard] = useState<number[]>([])
 
-  const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), profile.disciplineId, ratingContextOf(profile)), [data.results, profile])
-  const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
+  const gap = useMemo(() => requirementGapOf(data.results, profile.disciplineId, ratingContextOf(profile), new Date(), coachMaxAge), [data.results, profile, coachMaxAge])
+  // Bei mehreren offenen Achsen wählt der Mensch; die Reihenfolge seiner Wahl gilt im Block.
+  const [chosen, setChosen] = useState<PerformanceDimension[]>([])
+  const open = useMemo(() => openDimensions(gap), [gap])
+  const gaps = useMemo(() => {
+    if (open.length <= 1) return gap.ranked
+    const picked = chosen.flatMap((d) => gap.ranked.filter((r) => imBlick(r) && r.dimension === d))
+    return [...picked, ...gap.ranked.filter((r) => !imBlick(r))]
+  }, [gap, open, chosen])
   // Dieselbe Zählung wie das Bewertungstor: die Adresse ist kein Weg daran vorbei.
   const gate = useMemo(() => assessmentGate(gap, data.results, ratingContextOf(profile)), [gap, data.results, profile])
   const plan = useMemo(
@@ -74,13 +83,13 @@ export function PlanPreviewScreen() {
             availableDays: available,
             fixedSessions: hard.map((day) => ({ day, kind: 'hard_rounds' as const })),
             maxSessionMinutes: null,
-            gaps: gap.ranked,
+            gaps,
             readyAxes: new Set(gate.rows.filter((r) => r.status === 'ok').map((r) => r.axisId)),
             hrMaxPlausible: profile.maxHr != null,
             mode,
           })
         : null,
-    [family, phase, profile.trainingAgeYears, profile.birthDate, profile.maxHr, available, hard, gap, gate, mode],
+    [family, phase, profile.trainingAgeYears, profile.birthDate, profile.maxHr, available, hard, gaps, gate, mode],
   )
 
   if (mode === 'off' && trainingPlanMode() !== 'off') return <Navigate to="/plan/waehlen" replace />
@@ -105,7 +114,7 @@ export function PlanPreviewScreen() {
         <div className="space-y-4 px-4 pb-4">
           <label className="block text-[13px]">
             <span className="label-tag">{t('plan.phase.label')}</span>
-            <select data-testid="plan-phase" value={phase} onChange={(e) => setPhase(e.target.value as Phase)} className="mt-1.5 block min-h-11 rounded-md border border-line bg-surface px-3 text-[16px]">
+            <select data-testid="plan-phase" value={phase} onChange={(e) => setPhase(e.target.value as Phase)} className="mt-1.5 block min-h-11 max-w-full rounded-md border border-line bg-surface px-3 text-[16px]">
               {PHASES.map((p) => (
                 <option key={p} value={p}>
                   {t(`plan.phase.${p}`)}
@@ -119,12 +128,23 @@ export function PlanPreviewScreen() {
         </div>
       </Panel>
 
+      {open.length > 1 && (
+        <Panel className="mb-4 px-4 py-4">
+          <FocusChips options={open} value={chosen} onToggle={(d) => setChosen((c) => (c.includes(d) ? c.filter((x) => x !== d) : [...c, d]))} />
+        </Panel>
+      )}
+
       <Panel className="mb-4" data-testid="plan-sessions">
         <PanelHeader title={t('plan.sessions.title')} subtitle={t('plan.budget', { used: plan.highIntensityUsed, max: HIGH_INTENSITY_BUDGET })} />
+        {gap.ranked.some((r) => r.orientation) && (
+          <p className="px-4 pb-3 text-[13px] text-ink-secondary" data-testid="plan-orientation">
+            {t('lever.orientation')}: {gap.ranked.filter((r) => r.orientation).map((r) => axisLabel(r.axisId, t, locale)).join(', ')}
+          </p>
+        )}
         {plan.sessions.length === 0 ? (
           <p className="px-4 pb-4 text-[14px] text-ink-secondary" data-testid="plan-none">
-            {t('plan.sessions.none')}
-            {!gap.ranked.some((r) => r.open) && (
+            {open.length > 1 && chosen.length === 0 ? t('plan.focus.first') : t('plan.sessions.none')}
+            {!gap.ranked.some(imBlick) && (
               // Ohne belegte Lücke gäbe es sonst keinen Hinweis, woran es liegt.
               <span className="mt-2 block" data-testid="plan-no-gap">
                 {t('plan.sessions.noGap')}
@@ -150,7 +170,7 @@ export function PlanPreviewScreen() {
                   {s.plannedDurationMin != null && <p className="text-[12px] text-ink-muted">{t('plan.session.minutes', { count: s.plannedDurationMin })}</p>}
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {[t('plan.evidence.strength', { level: t(`plan.strength.${s.evidenceStrength}`) }), t('plan.evidence.specificity', { level: t(`plan.specificity.${s.evidenceSpecificity}`) }), rule.review.state === 'reviewed' ? t('plan.review.reviewed', { name: rule.review.reviewer, date: rule.review.reviewedOn }) : t('plan.review.unreviewed')].map((b) => (
-                      <span key={b} className="rounded-pill border border-line px-2.5 py-0.5 text-[11px] text-ink-secondary">
+                      <span key={b} className="rounded-pill border border-line px-2.5 py-0.5 text-[12px] text-ink-secondary">
                         {b}
                       </span>
                     ))}
@@ -188,7 +208,7 @@ export function PlanPreviewScreen() {
             {plan.notes.map((n) => (
               <li key={n.key} className="border-t border-line py-2 first:border-t-0">
                 <p>{t(n.key === 'concurrent' ? 'plan.hint.concurrent' : n.key === 'combat_scope' ? 'plan.hint.combatScope' : 'plan.hint.noStationDose')}</p>
-                <ul className="mt-1 list-disc pl-5 text-[11px] text-ink-muted">
+                <ul className="mt-1 list-disc pl-5 text-[12px] text-ink-muted">
                   {n.sourceIds.map((id) => {
                     const src = TRAINING_SOURCES[id]
                     return <li key={id}>{src.url ? <a href={src.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{src.citation}</a> : src.citation}</li>
@@ -242,7 +262,7 @@ export function PlanPreviewScreen() {
       <Panel data-testid="plan-retest">
         <PanelHeader title={t('plan.retest.title')} />
         <p className="px-4 pb-3 text-[14px]">{plan.retest.metrics.length > 0 ? t('plan.retest.text', { week: plan.retest.week, tests: plan.retest.metrics.map(testName).join(', ') }) : t('plan.retest.none')}</p>
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('plan.note')}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('plan.note')}</p>
       </Panel>
     </div>
   )

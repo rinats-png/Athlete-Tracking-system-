@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { CalendarPlus, ChevronRight, CircleDashed, CircleCheck, CirclePause } from 'lucide-react'
-import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { CalendarPlus, CircleDashed, CircleCheck, CirclePause } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -9,9 +8,10 @@ import { assessmentProgress, resultsForAssessment } from '@/domain/assessment'
 import { formatDate } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { Thumb } from '@/components/ui/PhotoCard'
+import { Row, RowGroup } from '@/components/ui/Row'
+import { TestThumb } from '@/features/shared/TestRows'
+import { getTest } from '@/data/testCatalog'
 import { AREA_IMAGES } from '@/data/visuals'
-import { testThumbImage } from '@/data/testImages'
 
 /**
  * Übersicht aller Diagnostiken.
@@ -57,41 +57,36 @@ export function AssessmentListScreen() {
           }
         />
       ) : (
-        <Panel>
-          <PanelHeader title={t('assessments.all')} subtitle={t('assessments.count', { count: assessments.length })} />
-          <ul>
-            {assessments.map((assessment) => {
-              const results = resultsForAssessment(data, assessment.id)
-              const progress = assessmentProgress(assessment, results)
-              return (
-                <li key={assessment.id} className="border-t border-line first:border-t-0">
-                  <Link
-                    to={`/diagnostik/${assessment.id}`}
-                    className="flex min-h-16 items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-sunken"
-                  >
-                    <Thumb src={testThumbImage(assessment.plannedTestSlugs[0] ?? results[0]?.testSlug)} />
+        <RowGroup flat title={t('assessments.all')}>
+          {assessments.map((assessment) => {
+            const results = resultsForAssessment(data, assessment.id)
+            const progress = assessmentProgress(assessment, results)
+            const slug = assessment.plannedTestSlugs[0] ?? results[0]?.testSlug
+            const test = slug ? getTest(slug) : null
+            return (
+              <Row
+                key={assessment.id}
+                to={`/diagnostik/${assessment.id}`}
+                lead={<TestThumb slug={slug ?? ''} category={test?.category ?? 'conditioning'} />}
+                title={assessment.title ?? formatDate(assessment.performedOn, locale)}
+                sub={
+                  <span className="flex items-start gap-1.5">
                     <StatusIcon status={assessment.status} />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[15px] font-medium">
-                        {assessment.title ?? formatDate(assessment.performedOn, locale)}
-                      </span>
-                      <span className="mt-0.5 block text-[12px] text-ink-muted">
-                        {t(`assessments.status.${assessment.status}`)} ·{' '}
-                        {formatDate(assessment.performedOn, locale)} ·{' '}
-                        {t('assessments.testsDone', {
-                          done: progress.completed.length + progress.additional.length,
-                          planned: progress.planned.length,
-                        })}
-                      </span>
+                    <span>
+                      {t(`assessments.status.${assessment.status}`)} ·{' '}
+                      {formatDate(assessment.performedOn, locale)} ·{' '}
+                      {t('assessments.testsDone', {
+                        done: progress.completed.length + progress.additional.length,
+                        planned: progress.planned.length,
+                      })}
                     </span>
-                    <span className="readout shrink-0 text-[13px] tabular-nums">{progress.percent}%</span>
-                    <ChevronRight size={16} className="shrink-0 text-ink-muted" aria-hidden />
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        </Panel>
+                  </span>
+                }
+                value={<span className="readout tabular-nums">{progress.percent}%</span>}
+              />
+            )
+          })}
+        </RowGroup>
       )}
     </>
   )
@@ -103,9 +98,9 @@ function StatusIcon({ status }: { status: 'planned' | 'in_progress' | 'completed
     status === 'completed' ? CircleCheck : status === 'abandoned' ? CirclePause : CircleDashed
   return (
     <Icon
-      size={18}
+      size={15}
       aria-label={t(`assessments.status.${status}`)}
-      className={status === 'completed' ? 'shrink-0 text-accent-text' : 'shrink-0 text-ink-muted'}
+      className={status === 'completed' ? 'mt-0.5 shrink-0 text-accent-text' : 'mt-0.5 shrink-0 text-ink-muted'}
     />
   )
 }

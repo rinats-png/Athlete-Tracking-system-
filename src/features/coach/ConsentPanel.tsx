@@ -39,7 +39,7 @@ export function ConsentPanel({
         </span>
       </div>
 
-      <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">
+      <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
         {status.ageYears == null
           ? t('consent.noBirthDate')
           : status.needsGuardian
@@ -107,14 +107,14 @@ export function ConsentPanel({
       </div>
 
       {consent.grantedAt && (
-        <p className="mt-1 text-[11px] text-ink-muted">
+        <p className="mt-1 text-[12px] text-ink-muted">
           {t('consent.grantedOn', { date: formatDate(consent.grantedAt, locale) })}
           {consent.withdrawnAt &&
             ` · ${t('consent.withdrawnOn', { date: formatDate(consent.withdrawnAt, locale) })}`}
         </p>
       )}
 
-      <p className="mt-1 text-[11px] text-ink-muted">{t('consent.noAdvice')}</p>
+      <p className="mt-1 text-[12px] text-ink-muted">{t('consent.noAdvice')}</p>
     </div>
   )
 }
@@ -155,7 +155,7 @@ export function ConsentForm({ athlete }: { athlete: StoredAthlete }) {
           [t('consent.formSignature'), ''],
         ].map(([label, value]) => (
           <div key={label} className="border-b border-current/40 pb-1">
-            <dt className="text-[11px] font-medium">{label}</dt>
+            <dt className="text-[12px] font-medium">{label}</dt>
             <dd className="min-h-6 pt-1">{value}</dd>
           </div>
         ))}

@@ -1,8 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check, Clock, TriangleAlert } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { InfoNote } from '@/components/ui/InfoNote'
+import { splitLead } from '@/features/tests/preparation'
 import { Button } from '@/components/ui/Button'
 import { TEST_BATTERIES, batteryDimensions, disciplineBattery } from '@/data/testBatteries'
 import { provenanceOf, additionReason } from '@/data/documentCoverage'
@@ -108,6 +110,7 @@ export function AssessmentCreateScreen() {
   // Aufgeklappt nur, wenn jemand danach fragt: der übrige Katalog ist lang,
   // und er ist hier nicht die Hauptsache.
   const [showOther, setShowOther] = useState(false)
+  const [allOptional, setAllOptional] = useState(false)
   const [filter, setFilter] = useState<Filter>('all')
 
   const [performedOn, setPerformedOn] = useState(() => localDay())
@@ -178,35 +181,39 @@ export function AssessmentCreateScreen() {
   const testRow = (test: TestDefinition, isCore: boolean) => {
     const checked = selected.includes(test.slug)
     const why = disciplineId ? additionReason(disciplineId, test.slug) : null
+    // Sichtbar ist der erste Satz; der Rest der Begründung steht hinter dem ⓘ.
+    const [lead, rest] = splitLead(pick(why ?? test.summary, locale))
     return (
-      <li key={test.slug} className="border-t border-line first:border-t-0">
-        <label className="flex cursor-pointer gap-3 px-4 py-3">
+      <li key={test.slug} className="flex items-start gap-2 border-t border-line pr-[18px] first:border-t-0">
+        <label className="flex min-w-0 flex-1 cursor-pointer gap-3 py-3 pl-[18px]">
           <input
             type="checkbox"
             checked={checked}
             onChange={() => toggleTest(test.slug)}
-            className="mt-1 h-5 w-5 shrink-0 accent-[var(--accent)]"
+            className="mt-0.5 size-5 shrink-0 accent-[var(--accent)]"
           />
-          <span className="min-w-0 flex-1">
-            <span className="block text-[15px] font-medium">{pick(test.name, locale)}</span>
-            <span className="mt-0.5 block text-[11px] tracking-wide text-ink-muted">
+          <span className="min-w-0 flex-1 hyphens-auto [overflow-wrap:anywhere]">
+            <span className="block text-[15px] leading-snug font-semibold">{pick(test.name, locale)}</span>
+            <span className="mt-0.5 block text-[12px] text-ink-muted">
               {t(`dimensions.${test.dimension}`)}
               {isCore && ` · ${t('assessments.core')}`}
               {origin(test.slug) === 'document' && ` · ${t('assessments.fromDocument')}`}
               {origin(test.slug) === 'addition' && ` · ${t('assessments.addedForDiscipline')}`}
               {test.setting === 'lab' && ` · ${t('tests.labSetting')}`}
             </span>
-            <span className="mt-1 block text-[12px] leading-relaxed text-ink-secondary">
-              {pick(why ?? test.summary, locale)}
-            </span>
+            <span className="mt-1 block text-[13px] leading-snug text-ink-secondary">{lead}</span>
           </span>
         </label>
+        {rest && <InfoNote title={pick(test.name, locale)} text={`${lead} ${rest}`} className="mt-2 px-3" />}
       </li>
     )
   }
 
+  // Sofortsperre: zwei Tipps vor dem nächsten Rendern legten zwei Termine an.
+  const startedRef = useRef(false)
   const start = () => {
-    if (selected.length === 0) return
+    if (selected.length === 0 || startedRef.current) return
+    startedRef.current = true
     const id = newId()
     const now = new Date().toISOString()
     saveAssessment({
@@ -253,7 +260,24 @@ export function AssessmentCreateScreen() {
                     title={t('assessments.moreForSport', { sport: pick(discipline.name, locale) })}
                     note={t('assessments.moreForSportHint')}
                   />
-                  <ul>{optionalTests.map((test) => testRow(test, false))}</ul>
+                  <ul>
+                    {/* Gekürzt: die ersten sechs und alles bereits Angehakte. */}
+                    {optionalTests
+                      .filter((test, i) => allOptional || i < 6 || selected.includes(test.slug))
+                      .map((test) => testRow(test, false))}
+                  </ul>
+                  {optionalTests.length > 7 && (
+                    <button
+                      type="button"
+                      aria-expanded={allOptional}
+                      onClick={() => setAllOptional((v) => !v)}
+                      className="flex min-h-12 w-full items-center justify-center border-t border-line text-[14px] font-semibold text-accent-text"
+                    >
+                      {allOptional
+                        ? t('tests.showLess')
+                        : t('tests.showMore', { count: optionalTests.filter((test, i) => i >= 6 && !selected.includes(test.slug)).length })}
+                    </button>
+                  )}
                 </Panel>
               )}
             </>
@@ -331,7 +355,7 @@ export function AssessmentCreateScreen() {
               title={t('assessments.generalBatteries')}
               note={t('assessments.generalBatteriesHint')}
             />
-            <ul className="grid gap-px bg-line sm:grid-cols-2">
+            <ul className="grid gap-2 px-[18px] pt-1 pb-[18px] sm:grid-cols-2">
               {batteries.map((battery) => (
                 <li key={battery.slug}>
                   <button
@@ -339,16 +363,16 @@ export function AssessmentCreateScreen() {
                     onClick={() => chooseBattery(battery.slug)}
                     aria-pressed={batterySlug === battery.slug}
                     className={cn(
-                      'flex h-full w-full flex-col items-start gap-1 p-4 text-left transition-colors',
+                      'flex h-full w-full flex-col items-start gap-1 rounded-[14px] p-3.5 text-left transition-colors',
                       batterySlug === battery.slug
-                        ? 'bg-accent/12 ring-1 ring-inset ring-accent'
-                        : 'bg-plane hover:bg-surface-sunken',
+                        ? 'bg-accent-quiet ring-2 ring-inset ring-accent'
+                        : 'bg-surface-sunken hover:bg-accent-quiet',
                     )}
                   >
                     <span className="text-[14px] font-semibold">
                       {pick(battery.name, locale)}
                       {battery.slug === suggested?.slug ? (
-                        <span className="ml-2 align-middle text-[10px] font-medium tracking-wide text-accent">
+                        <span className="ml-2 align-middle text-[12px] font-medium tracking-wide text-accent">
                           {t('assessments.suggested')}
                         </span>
                       ) : null}
@@ -356,7 +380,7 @@ export function AssessmentCreateScreen() {
                     <span className="text-[12px] leading-snug text-ink-secondary">
                       {pick(battery.description, locale) ?? rationale(battery.slug.replace(/^discipline:/, ''))}
                     </span>
-                    <span className="mt-1 flex items-center gap-1 text-[11px] text-ink-muted">
+                    <span className="mt-1 flex items-center gap-1 text-[12px] text-ink-muted">
                       <Clock size={12} aria-hidden />
                       {t('assessments.minutes', { count: battery.durationMinutes })} ·{' '}
                       {t('assessments.testCount', { count: battery.testSlugs.length })} ·{' '}
@@ -436,9 +460,9 @@ export function AssessmentCreateScreen() {
                   type="date"
                   value={performedOn}
                   onChange={(e) => setPerformedOn(e.target.value)}
-                  className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+                  className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
                 />
-                {!isDay(performedOn) && <span role="alert" className="mt-1 block text-[11px] text-critical">{t('validation.date')}</span>}
+                {!isDay(performedOn) && <span role="alert" className="mt-1 block text-[12px] text-critical">{t('validation.date')}</span>}
               </label>
               <label className="block">
                 <span className="label-tag">{t('assessments.titleField')}</span>
@@ -448,7 +472,7 @@ export function AssessmentCreateScreen() {
                   maxLength={120}
                   placeholder={isDay(performedOn) ? defaultAssessmentTitle(batterySlug, performedOn, locale) : undefined}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+                  className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
                 />
               </label>
               <p className="text-[12px] text-ink-muted">
@@ -456,8 +480,8 @@ export function AssessmentCreateScreen() {
               </p>
               <Button
                 variant="primary"
-                size="md"
-                className="w-full"
+                size="lg"
+                className="min-h-[52px] w-full"
                 disabled={selected.length === 0 || !isDay(performedOn)}
                 onClick={start}
               >

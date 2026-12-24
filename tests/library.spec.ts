@@ -266,7 +266,7 @@ test.describe('Übungsdatenbank: Bildschirm', () => {
     await expect(page.getByTestId('exdb-active')).toHaveCount(0)
     await page.getByTestId('exdb-filter-toggle').click()
     await expect(page.getByTestId('exdb-filters')).toBeVisible()
-    await expect(page.getByTestId('exdb-filters')).toHaveClass(/k-glass/)
+    await expect(page.getByTestId('exdb-filters')).toHaveClass(/panel/)
     await page.getByTestId('exdb-complexity').selectOption('LOW')
     await page.getByTestId('exdb-self').check()
     await page.getByTestId('exdb-pattern-JUMP_PLYOMETRIC').click()

@@ -52,7 +52,7 @@ export function CalendarScreen() {
       </Button>
       <ScreenHeader eyebrow={t('calendar.eyebrow')} title={t('calendar.title')} />
 
-      <Panel className="max-w-2xl">
+      <Panel className="max-w-2xl max-[359px]:-mx-3.5">
         <PanelHeader
           title={monthLabel}
           action={
@@ -82,7 +82,7 @@ export function CalendarScreen() {
                 aria-label={`${formatDate(d.date, locale)}: ${d.results.length} ${t('calendar.results')}, ${d.due.length} ${t('calendar.due')}`}
                 className={cn(
                   'flex min-h-12 flex-col items-center justify-start gap-1 border-b border-r border-line py-1 text-[13px]',
-                  !d.inMonth && 'text-ink-muted/60',
+                  !d.inMonth && 'text-ink-muted',
                   d.date === todayKey && 'font-semibold',
                   selectedDay === d.date && 'bg-accent-quiet',
                 )}
@@ -96,7 +96,7 @@ export function CalendarScreen() {
             ))}
           </div>
         ))}
-        <p className="flex gap-4 px-4 py-2 text-[11px] text-ink-muted">
+        <p className="flex gap-4 px-4 py-2 text-[12px] text-ink-muted">
           <span><span className="mr-1 inline-block size-1.5 rounded-full bg-[var(--series-1)]" aria-hidden />{t('calendar.legendResult')}</span>
           <span><span className="mr-1 inline-block size-1.5 rounded-full bg-warning" aria-hidden />{t('calendar.legendDue')}</span>
         </p>
@@ -121,7 +121,7 @@ export function CalendarScreen() {
                 <li key={slug}>
                   <Link to={`/tests/${slug}`} className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-accent-quiet">
                     <span className="text-[14px]">{pick(getTest(slug)?.name, locale) ?? slug}</span>
-                    <span className="label-tag text-warning">{t('calendar.due')}</span>
+                    <span className="label-tag !text-warning">{t('calendar.due')}</span>
                   </Link>
                 </li>
               ))}

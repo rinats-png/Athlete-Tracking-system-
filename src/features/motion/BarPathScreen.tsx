@@ -92,7 +92,13 @@ export function BarPathScreen() {
   useEffect(() => () => {
     generation.current++
     abort.current?.abort()
-    handleRef.current?.close()
+    const handle = handleRef.current
+    handle?.close()
+    // React hält die letzte Zustandsänderung eines verlassenen Bildschirms in seiner
+    // internen Warteliste, bis eine andere sie überschreibt. Ohne diese Zeile bliebe
+    // darüber auch das Video im Speicher.
+    // `close` wird mitgetauscht: auch dessen Rumpf hält das Video fest.
+    if (handle) Object.assign(handle, { video: undefined, close: () => {} })
   }, [])
 
   const plateM = useMemo(() => {
@@ -448,8 +454,8 @@ function Result({
 
       {hints.length > 0 && (
         <ul className="space-y-2" data-testid="bar-path-hints">
-          {hints.map((h) => <li key={h} data-hint={h} className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px]">{t(`barPath.hint.${h}`, { gap: num(MAX_REP_GAP_S, 1) })}</li>)}
-          {run.dropped > 0 && <li className="border-l-2 border-line px-3 py-2 text-[13px] text-ink-secondary">{t('barPath.hint.dropped', { count: run.dropped })}</li>}
+          {hints.map((h) => <li key={h} data-hint={h} className="rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px]">{t(`barPath.hint.${h}`, { gap: num(MAX_REP_GAP_S, 1) })}</li>)}
+          {run.dropped > 0 && <li className="rounded-[14px] bg-surface-sunken px-3 py-2 text-[13px] text-ink-secondary">{t('barPath.hint.dropped', { count: run.dropped })}</li>}
         </ul>
       )}
 

@@ -1,6 +1,7 @@
 import { athleteNames, teamRoster } from '@/domain/athleteName'
-import { radarProfile, axisIdsFor } from '@/lib/scoring'
-import { requirementGap, type RequirementRow } from '@/domain/requirementGap'
+import { axisIdsFor } from '@/lib/scoring'
+import { imBlick, requirementGapOf, type RequirementRow } from '@/domain/requirementGap'
+import { cleanMaxAgeSettings } from '@/domain/testMaxAge'
 import type { StoredAthlete } from '@/lib/store/localStore'
 import { ratingContextOf } from '@/domain/referenceSelection'
 
@@ -33,6 +34,8 @@ export interface HeatmapCell {
   /** Perzentil 0–100, null ohne Messung oder ohne Referenz. */
   score: number | null
   open: boolean
+  /** `open` steht nur auf der Orientierung aus dem Gruppenvergleich. */
+  orientation: boolean
   measured: boolean
 }
 
@@ -44,6 +47,10 @@ export interface HeatmapColumn {
   covered: number
   /** Wie viele davon unter der Anforderung liegen. */
   openCount: number
+  /** Wie viele Eingeordnete nach einer geprüften Norm eingeordnet sind. */
+  normCovered: number
+  /** Ob unter `openCount` blosse Orientierung aus dem Gruppenvergleich ist. */
+  orientation: boolean
   /** Anteil der Offenen an den Eingeordneten, 0–1. Null ohne Eingeordnete. */
   openShare: number | null
   /** Ob das als Muster der Gruppe gilt — siehe PATTERN_MIN_ATHLETES / _MIN_SHARE. */
@@ -68,7 +75,7 @@ export const PATTERN_MIN_SHARE = 0.5
  * Dann ist «kein Muster» keine Aussage, sondern es fehlt die Grundlage.
  */
 export function unratedColumns(group: HeatmapGroup): number {
-  if (patternKnown(group)) return 0
+  if (group.columns.some((c) => c.covered > 0)) return 0
   return new Set(group.cells.filter((c) => c.measured).map((c) => c.axisId)).size
 }
 
@@ -77,7 +84,7 @@ export function unratedColumns(group: HeatmapGroup): number {
  * auf der jemand aktuell eingestuft ist. Ohne sie ist «kein Muster» falsch.
  */
 export function patternKnown(group: HeatmapGroup): boolean {
-  return group.columns.some((c) => c.covered > 0)
+  return group.columns.some((c) => c.normCovered > 0)
 }
 
 export function groupHeatmap(athletes: StoredAthlete[], asOf: Date = new Date()): HeatmapGroup[] {
@@ -94,8 +101,7 @@ export function groupHeatmap(athletes: StoredAthlete[], asOf: Date = new Date())
     const axisIds = axisIdsFor(disciplineId)
     const rowsByAthlete = new Map<string, Map<string, RequirementRow>>()
     for (const athlete of members) {
-      const axes = radarProfile(athlete.results, 'population', asOf, disciplineId, ratingContextOf(athlete.profile))
-      const gap = requirementGap(axes, disciplineId)
+      const gap = requirementGapOf(athlete.results, disciplineId, ratingContextOf(athlete.profile), asOf, cleanMaxAgeSettings(athlete.coachMaxAge ?? null))
       const all = [...gap.ranked, ...gap.unmeasured, ...gap.unweighted]
       rowsByAthlete.set(athlete.id, new Map(all.map((r) => [r.axisId, r])))
     }
@@ -104,18 +110,23 @@ export function groupHeatmap(athletes: StoredAthlete[], asOf: Date = new Date())
     const columns: HeatmapColumn[] = axisIds.map((axisId) => {
       let covered = 0
       let openCount = 0
+      let normCovered = 0
+      let orientation = false
       let requirement: number | null = null
       for (const athlete of members) {
         const row = rowsByAthlete.get(athlete.id)?.get(axisId)
         const score = row?.score ?? null
-        const open = row?.open ?? false
+        const open = row ? imBlick(row) : false
+        const orientiert = row?.orientation === true
+        if (orientiert) orientation = true
+        if (score != null && (row?.basis as { norm?: boolean } | null | undefined)?.norm) normCovered++
         if (row?.requirement != null) requirement = row.requirement
         if (score != null) covered++
         if (open) openCount++
         // Gemessen und eingeordnet sind zwei Aussagen: eine Achse kann
         // Messungen tragen, aber keine Referenz haben — dann steht dort
         // «ohne Referenz», nicht der Strich für «nichts gemessen».
-        cells.push({ athleteId: athlete.id, axisId, score, open, measured: (row?.measurements ?? 0) > 0 })
+        cells.push({ athleteId: athlete.id, axisId, score, open, orientation: orientiert, measured: (row?.measurements ?? 0) > 0 })
       }
       const openShare = covered === 0 ? null : Math.round((openCount / covered) * 100) / 100
       return {
@@ -123,6 +134,8 @@ export function groupHeatmap(athletes: StoredAthlete[], asOf: Date = new Date())
         requirement,
         covered,
         openCount,
+        normCovered,
+        orientation,
         openShare,
         pattern: openCount >= PATTERN_MIN_ATHLETES && covered > 0 && openCount / covered >= PATTERN_MIN_SHARE,
       }

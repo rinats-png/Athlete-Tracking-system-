@@ -79,7 +79,8 @@ test.describe('Anzeige', () => {
 
   const stored = (page: Page) =>
     page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') ?? '{}').athletes[0].results[0])
-  const number = (age: number) => formatNumber(vo2maxFromBeepTest(8, age)!, 'de', 2)
+  /** Mit Einheit, wie sie am Ergebnis steht. */
+  const number = (age: number) => `${formatNumber(vo2maxFromBeepTest(8, age)!, 'de', 2)} ml/kg/min`
 
   test('nachgetragen: VO2max erscheint mit dem Alter am Messdatum, das Alt-Ergebnis bleibt', async ({ page }) => {
     await seed(page, '2012-01-01', null)
@@ -92,8 +93,8 @@ test.describe('Anzeige', () => {
 
   test('korrigiert: neuer Wert angezeigt, gespeicherter genannt und unverändert', async ({ page }) => {
     const before = await seed(page, '2010-01-01', 14)
-    await expect(page.locator('dd', { hasText: number(16) })).toBeVisible()
-    await expect(page.getByTestId('age-recalculated')).toContainText(number(14))
+    await expect(page.getByText(number(16), { exact: true })).toBeVisible()
+    await expect(page.getByTestId('age-recalculated')).toContainText(formatNumber(vo2maxFromBeepTest(8, 14)!, 'de', 2))
     const after = await stored(page)
     expect(after.ageYears).toBe(14)
     expect(after.metrics).toEqual(before)

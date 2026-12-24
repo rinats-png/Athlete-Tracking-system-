@@ -41,6 +41,13 @@ test.describe('Fachlogik', () => {
     expect(one).not.toHaveProperty('score')
   })
 
+  test('Datenlage: eine heute erfasste Messung (12:00 Uhr) zählt schon am Vormittag, eine von morgen nicht', () => {
+    const person = { sex: null, birthDate: null, disciplineIds: [] }
+    const noon = { ...result('grip_strength', '2026-10-07', 60), performedAt: new Date('2026-10-07T12:00:00').toISOString() }
+    expect(basisSummary(null, [noon], person, new Date('2026-10-07T03:00:00')).measured).toBe(1)
+    expect(basisSummary(null, [noon], person, new Date('2026-10-06T23:00:00')).measured).toBe(0)
+  })
+
   test('Assessment Coverage ist eine Anzahl der Kerntests, keine Prozentzahl', () => {
     const discipline = disciplineById('judo')!
     const core = coreSlugs(discipline)
@@ -123,9 +130,13 @@ test('Bildschirm: Leistung zeigt Datenbasis, Dimensionen und die vier Karten, oh
   await expect(page.getByTestId('perf-basis')).toBeVisible()
   await expect(page.getByTestId('perf-confidence')).toContainText('Datenlage')
   await expect(page.getByTestId('perf-coverage')).toContainText(/\d+ von \d+ Kerntests/)
+  for (const id of ['perf-change', 'perf-next']) await expect(page.getByTestId(id)).toBeVisible()
+  await expect(page.getByTestId('perf-change')).toContainText('Neueste belegte Veränderung')
+  const entwicklung = await page.getByTestId('performance-screen').innerText()
+  await page.getByRole('radio', { name: 'Vergleich' }).click()
   await expect(page.getByTestId('perf-dimensions').locator('li').first()).toBeVisible()
-  for (const id of ['perf-strongest', 'perf-gap', 'perf-change', 'perf-next']) await expect(page.getByTestId(id)).toBeVisible()
-  const text = await page.getByTestId('performance-screen').innerText()
+  for (const id of ['perf-strongest', 'perf-gap']) await expect(page.getByTestId(id)).toBeVisible()
+  const text = `${entwicklung}\n${await page.getByTestId('performance-screen').innerText()}`
   expect(text).not.toMatch(/performance\.|athleteToday\.|radar\.[a-z]/i)
   expect(text).not.toMatch(/\d+\s?%\s*(Abdeckung|Coverage)/i)
 })

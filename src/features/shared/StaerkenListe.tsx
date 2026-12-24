@@ -7,7 +7,7 @@ import { axisLabel } from '@/data/profileAxes'
 import { centerLine, DeviationNote, standingText } from '@/features/shared/standing'
 import { heldText } from '@/features/shared/situationText'
 import { useLocale } from '@/features/shared/useLocale'
-import { staerkenProfil, type Aussage, type StaerkenProfil } from '@/domain/staerken'
+import { staerkenProfil, type Aussage, type RuhtGrund, type StaerkenProfil } from '@/domain/staerken'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { formatDate } from '@/lib/format'
 import { formatGoalValue } from '@/lib/resultView'
@@ -16,6 +16,25 @@ import { pick } from '@/i18n/pick'
 export function useStaerken(): StaerkenProfil {
   const { data, coachMaxAge } = useAppData()
   return useMemo(() => staerkenProfil(data, new Date(), coachMaxAge), [data, coachMaxAge])
+}
+
+/** Warum etwas ruht, immer mit dem Datum der Messung. */
+export const ruhtText = (grund: RuhtGrund, performedAt: string, t: TFunction, locale: ReturnType<typeof useLocale>) =>
+  t(`profilBezug.focus.ruht_${grund}`, { date: formatDate(performedAt, locale) })
+
+/** Eine Zeile je ruhendem Hinweis: Test, was offen war, Grund und Datum. */
+export function RuhendZeile({ eintrag }: { eintrag: StaerkenProfil['ruhend'][number] }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const { testSlug } = eintrag
+  const value = (v: number) => formatGoalValue(testSlug, v, eintrag.art === 'ziel' ? eintrag.progress.goal : v, locale)
+  return (
+    <li className="text-[13px] leading-relaxed text-ink-secondary" data-testid={`ruhend-${eintrag.art}-${testSlug}`}>
+      <Link to={`/tests/${testSlug}/details`} className="inline-flex min-h-11 items-center font-medium text-ink underline-offset-2 [overflow-wrap:anywhere] hover:underline">{pick(getTest(testSlug)?.name, locale) ?? testSlug}</Link>
+      <p>{eintrag.art === 'ziel' ? t('athleteToday.start.goal.sub', { goal: value(eintrag.progress.goal), current: value(eintrag.progress.current) }) : t('profilBezug.focus.ruhtRueckschritt')}</p>
+      <p>{ruhtText(eintrag.grund, eintrag.performedAt, t, locale)}</p>
+    </li>
+  )
 }
 
 /** Eine Zeile je Aussage: Test oder Fähigkeit, Befund und immer die Grundlage. */
@@ -104,6 +123,7 @@ export function AussagenListe({ aussagen, leer, limit }: { aussagen: Aussage[]; 
 
 /** Der ehrliche Leertext mit dem nächsten Schritt. */
 export function leerText(profil: StaerkenProfil, t: TFunction): string {
+  if (profil.naechsterSchritt === 'leer') return t('staerken.leer')
   return profil.naechsterSchritt ? `${t('staerken.leer')} ${t(`staerken.schritt.${profil.naechsterSchritt}`)}` : t('staerken.keine')
 }
 
@@ -132,6 +152,14 @@ export function StaerkenAlle({ profil }: { profil: StaerkenProfil }) {
             <AussagenListe aussagen={aussagen} />
           </section>
         ) : null,
+      )}
+      {profil.ruhend.length > 0 && (
+        <section data-testid="staerken-ruhend">
+          <h3 className="label-tag px-4 pt-3 print:px-0">{t('staerken.ruhend')}</h3>
+          <ul className="px-4 pb-2 print:px-0 [&>li+li]:mt-2">
+            {profil.ruhend.map((r) => <RuhendZeile key={`${r.art}-${r.testSlug}`} eintrag={r} />)}
+          </ul>
+        </section>
       )}
       {!data.profile.disciplineId && <p className="px-4 py-2 text-[13px] text-ink-secondary print:px-0">{t('staerken.ohneDisziplin')}</p>}
       <p className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-muted print:px-0">{t('staerken.methode')}</p>

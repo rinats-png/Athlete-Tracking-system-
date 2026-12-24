@@ -3,9 +3,7 @@ import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { answeredKey, readinessScore } from '@/domain/readiness'
 import { radarProfile } from '@/lib/scoring'
 import { moeglichkeitTests, type Moeglichkeit } from '@/domain/staerken'
-import { requirementGap } from '@/domain/requirementGap'
 import type { StoredAthlete } from '@/lib/store/localStore'
-import type { AxisBasis } from '@/types/domain'
 import { localDay, resultDay } from '@/domain/diary'
 import { ratingContextOf } from '@/domain/referenceSelection'
 
@@ -54,11 +52,9 @@ export interface NewcomerSignal {
   axesTotal: number
   /** Gemessene Achsen ohne Einstufung, solange keine eingestuft ist. */
   axesUnrated: number
-  /** Die Achse mit dem grössten Hebel gegenüber der Anforderung, falls einreihbar. */
-  leverAxisId: string | null
-  /** Vergleichsgruppe des Hebels; er wird nie ohne sie genannt. */
-  leverGroup: AxisBasis['label'] | null
-  /** Die Achse, die gegenüber den übrigen abfällt, falls auffällig. */
+  /** Achsen mit belastbarem Vergleich, in Profilreihenfolge. */
+  comparedAxisIds: string[]
+  /** Entwicklungsmöglichkeiten je Test, mit ihrer Grundlage. */
   moeglichkeiten: Moeglichkeit[]
 }
 
@@ -160,7 +156,6 @@ export function newcomerSignals(athletes: StoredAthlete[], asOf: Date = new Date
 
     const disciplineId = athlete.profile.disciplineId
     const axes = radarProfile(athlete.results, 'population', asOf, disciplineId, ratingContextOf(athlete.profile))
-    const gap = requirementGap(axes, disciplineId)
     out.push({
       athleteId: athlete.id,
       name: names.get(athlete.id) ?? '',
@@ -170,8 +165,7 @@ export function newcomerSignals(athletes: StoredAthlete[], asOf: Date = new Date
       axesCovered: axes.filter((a) => a.score != null).length,
       axesTotal: axes.length,
       axesUnrated: unratedAxesBlocking(axes, 1),
-      leverAxisId: gap.ranked[0]?.axisId ?? null,
-      leverGroup: gap.ranked[0]?.basis?.label ?? null,
+      comparedAxisIds: axes.filter((a) => a.score != null).map((a) => a.axisId),
       moeglichkeiten: moeglichkeitTests(athlete, asOf),
     })
   }

@@ -121,8 +121,11 @@ test('Achsen mit Messwerten heissen nicht «belegt» (Balance, Stärken)', () =>
   for (const [lang, word] of Object.entries(words)) {
     const extra = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf8'))
     const find = (o: Record<string, unknown>, key: string): string[] => Object.entries(o).flatMap(([k, v]) => (k === key ? [String(v)] : v && typeof v === 'object' ? find(v as Record<string, unknown>, key) : []))
-    const texts = [...find(extra, 'balanceTooFew'), ...find(extra, 'leer')]
-    expect(texts, lang).toHaveLength(2)
+    // Die Ausgewogenheit ist samt Leertext entfallen (Betreiberentscheid 03).
+    const base = JSON.parse(readFileSync(`src/i18n/${lang}.json`, 'utf8'))
+    expect([...find(base, 'balanceTooFew'), ...find(extra, 'balanceTooFew')], lang).toEqual([])
+    const texts = find(extra, 'leer')
+    expect(texts, lang).toHaveLength(1)
     for (const text of texts) expect(text, lang).not.toContain(word)
   }
 })

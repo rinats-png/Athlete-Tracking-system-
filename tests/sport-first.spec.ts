@@ -60,6 +60,7 @@ test.describe("Sportart als Einstieg", () => {
     await openGuest(page);
     await page.goto("/tests", { waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: /^Judo/ }).click();
+    await page.getByTestId("catalog-show-all").click();
     await expect(page.getByText("Übriger Katalog")).toBeVisible();
     await expect(page.getByRole("radiogroup", { name: /Kategorie/ })).toBeVisible();
   });

@@ -28,6 +28,7 @@ import { formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
 import { Row } from '@/components/ui/Row'
 import { CameraFeedback, cycleReasonText, referenceLineText, SetFeedbackSummary, setSummaryFor, tempoLineText, type FeedbackHandle } from './feedback'
+import { useDialogFocus } from '@/components/ui/Sheet'
 
 /**
  * Kamera zählt mit (Mockups «Vorher: aufstellen und prüfen», «Die Kamera
@@ -150,6 +151,8 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
   const { t } = useTranslation()
   const locale = useLocale()
   const video = useRef<HTMLVideoElement>(null)
+  const dialog = useRef<HTMLDivElement>(null)
+  useDialogFocus(dialog, onClose)
   const canvas = useRef<HTMLCanvasElement>(null)
   const [stage, setStage] = useState<Stage>('loading')
   const [checks, setChecks] = useState<Checks>(NO_CHECKS)
@@ -644,7 +647,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
   const bars = Math.max(target ?? 0, reps.reps.length, 1)
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={t('workout.camera.title')} data-testid="camera-counter" className="scope-dark fixed inset-0 z-[60] flex flex-col text-ink">
+    <div ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={t('workout.camera.title')} data-testid="camera-counter" className="scope-dark outline-none fixed inset-0 z-[60] flex flex-col text-ink">
       <video ref={video} playsInline muted data-mirrored={mirror ? 'true' : 'false'} className={cn('absolute inset-0 size-full object-cover', mirror && '-scale-x-100', stage === 'counting' ? 'brightness-[.6]' : 'brightness-[.65] saturate-50')} />
       <canvas ref={canvas} className="pointer-events-none absolute inset-0 size-full" aria-hidden />
 

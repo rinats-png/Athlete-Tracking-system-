@@ -1,3 +1,5 @@
+import { latestStand } from '@/domain/protocolMatch'
+import { levelText } from '@/features/shared/levelText'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -6,11 +8,9 @@ import { ArrowRight, CalendarRange, Gauge, Play, Users, Activity, Lightbulb, Tim
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
-import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { ScoreSummary } from '@/features/shared/ScoreSummary'
-import { performanceScore, unratedAxesBlocking } from '@/domain/performanceScore'
+import { unratedAxesBlocking } from '@/domain/performanceScore'
 import { BenchmarkRow } from '@/features/shared/BenchmarkRow'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf, disciplineIdsOf } from '@/features/shared/profileContext'
@@ -20,21 +20,21 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { disciplineById } from '@/data/sportProfiles'
 import { getTest } from '@/data/testCatalog'
 import { axisLabel } from '@/data/profileAxes'
+import { Schwerpunkte } from '@/features/profil/Schwerpunkte'
 import { radarProfile } from '@/lib/scoring'
 import { AussagenListe, leerText, useStaerken } from '@/features/shared/StaerkenListe'
 import type { Aussage } from '@/domain/staerken'
-import { requirementGap } from '@/domain/requirementGap'
+import { requirementGapOf } from '@/domain/requirementGap'
 
 
 import { LeverPanel } from '@/features/overview/LeverPanel'
 import { nextTests } from '@/domain/nextTest'
 import { rateResult } from '@/domain/rating'
-import { formatNumber } from '@/lib/format'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { pick } from '@/i18n/pick'
 
 /**
- * Die Analyse (Konzept §19–§20): Stärken, Potenzial, die Empfehlung mit
+ * Die Analyse (Konzept §19–§20): Stärken, niedrigster Stand, die Empfehlung mit
  * Begründung, das Performance-Profil je Sportart und das Benchmarking.
  * Darunter die vertiefte Auswertung des bisherigen Analysebereichs —
  * Belastbarkeit, Ausgewogenheit, Terminvergleich —, die weiter gilt.
@@ -42,14 +42,14 @@ import { pick } from '@/i18n/pick'
 export function AnalysisHome() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data } = useAppData()
+  const { data, coachMaxAge } = useAppData()
   const profile = data.profile
   const context = ratingContextOf(profile)
   const sports = disciplineIdsOf(profile).map((id) => disciplineById(id)).filter((d): d is NonNullable<typeof d> => d != null)
 
   const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), profile.disciplineId, ratingContextOf(profile)), [data.results, profile])
   const profil = useStaerken()
-  const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
+  const gap = useMemo(() => requirementGapOf(data.results, profile.disciplineId, context, new Date(), coachMaxAge), [data.results, profile, coachMaxAge])
   const suggestion = useMemo(
     () =>
       nextTests({
@@ -71,7 +71,7 @@ export function AnalysisHome() {
   )
   const [benchmarkSlug, setBenchmarkSlug] = useState<string | null>(null)
   const activeSlug = benchmarkSlug ?? measuredSlugs[0] ?? null
-  const latest = activeSlug ? data.results.find((r) => r.testSlug === activeSlug && r.score != null) : null
+  const latest = activeSlug ? latestStand(data.results.filter((r) => r.testSlug === activeSlug && r.score != null)) : null
   const rating = latest ? rateResult(latest, context) : null
   const comparisons = rating ? [...(rating.comparison ? [rating.comparison] : []), ...rating.alternatives] : []
 
@@ -95,20 +95,14 @@ export function AnalysisHome() {
       <ScreenHeader eyebrow={t('analysisHome.eyebrow')} title={t('analysisHome.title')} intro={t('analysisHome.intro')} />
       <AnalysisTabs active="profile" />
 
-      {/*
-       * Analyse-Muster der Vorlage (63461, kleines Bild «Analyse»): genau ein
-       * Blickfang — das grösste Potenzial als breite Glasfläche mit ruhiger
-       * Welle am Fuss (Dekoration, keine Zeitreihe). Darunter Stärken und
-       * Empfehlung als ruhige Flächen mit geraden Leselinien.
-       */}
-      <section className="k-glass relative mb-3 overflow-hidden pt-4 pb-12" data-testid="analysis-potential">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%]"><KydonCurve type="week" /></div>
-        <h2 className="relative px-4 text-[14px] font-medium text-ink-secondary">{t('staerken.moeglichkeiten')}</h2>
-        <div className="relative">
-          <AussagenListe aussagen={profil.moeglichkeiten} leer={leerText(profil, t)} />
-          {profil.naechsterSchritt && unrated > 0 && <p className="px-4 pb-3 text-[13px] text-ink-secondary">{t('overview.unrated', { count: unrated })}</p>}
-        </div>
+      {/* Ein Blickfang: die Entwicklungsmöglichkeiten. Darunter Stärken und Empfehlung. */}
+      <section className="panel mb-3 pt-[18px] pb-2" data-testid="analysis-potential">
+        <h2 className="eyebrow px-4">{t('staerken.moeglichkeiten')}</h2>
+        <AussagenListe aussagen={profil.moeglichkeiten} leer={leerText(profil, t)} />
+        {profil.naechsterSchritt && unrated > 0 && <p className="px-4 pb-3 text-[13px] text-ink-secondary">{t('overview.unrated', { count: unrated })}</p>}
       </section>
+
+      <Schwerpunkte neben className="mb-3" />
 
       <div className="grid gap-3 md:grid-cols-2 md:items-start md:gap-4">
         <Panel>
@@ -119,7 +113,7 @@ export function AnalysisHome() {
           <PanelHeader title={t('analysisHome.recommendation')} />
           {suggestion && suggestedTest ? (
             <div className="px-4 py-3">
-              <p className="text-[21px] leading-tight font-semibold tracking-[-0.01em]">{pick(suggestedTest.name, locale)}</p>
+              <p className="text-[21px] leading-tight font-semibold tracking-[-0.01em] hyphens-auto [overflow-wrap:anywhere]">{pick(suggestedTest.name, locale)}</p>
               <p className="mt-2 text-[13px] leading-relaxed text-ink-secondary">
                 <span className="label-tag mr-1.5">{t('analysisHome.reasonLabel')}</span>
                 {suggestion.reasons.slice(0, 3).map((r) => t(`overview.reasons.${r}`)).join(' ')}
@@ -166,7 +160,7 @@ export function AnalysisHome() {
                 aria-label={t('analysisHome.chooseTest')}
                 value={activeSlug ?? ''}
                 onChange={(e) => setBenchmarkSlug(e.target.value)}
-                className="h-11 max-w-[200px] rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-2 text-[16px]"
+                className="h-11 max-w-full rounded-pill border border-line bg-surface-sunken px-3 text-[16px]"
               >
                 {measuredSlugs.map((slug) => (
                   <option key={slug} value={slug}>
@@ -202,7 +196,7 @@ export function AnalysisHome() {
           und nicht in der Navigation: Es ist eine Vertiefung der Analyse,
           keine eigene Ebene. Hinter der Stufe Elite — der Gate an der Route
           sagt es, wenn sie fehlt. */}
-      <RowGroup className="mt-4">
+      <RowGroup className="mt-4 hyphens-auto [overflow-wrap:anywhere]">
         <Row to="/analyse/jahr" lead={<RowThumb><CalendarRange aria-hidden /></RowThumb>} title={t('year.title', { year: new Date().getFullYear() })} sub={t('year.intro')} />
         <Row to="/hinweise" lead={<RowThumb><Lightbulb aria-hidden /></RowThumb>} title={t('hints.title')} sub={t('hints.summarySub')} />
         <Row to="/belastung" lead={<RowThumb><Activity aria-hidden /></RowThumb>} title={t('load.title')} sub={t('load.eyebrow')} />
@@ -211,7 +205,7 @@ export function AnalysisHome() {
         <Row to="/community" lead={<RowThumb><Users aria-hidden /></RowThumb>} title={t('analysisHome.community')} sub={t('analysisHome.communityHint')} />
       </RowGroup>
 
-      <h2 className="mt-8 mb-3 px-1 text-[17px] font-semibold text-ink">{t('analysisHome.deepDive')}</h2>
+      <h2 className="section-title mt-8">{t('analysisHome.deepDive')}</h2>
       <AnalysisDeepDive />
     </>
   )
@@ -227,14 +221,13 @@ function SportProfilePanel({ sportId, name }: { sportId: string; name: string })
   return (
     <Panel>
       <PanelHeader title={`${t('analysisHome.profiles')} · ${name}`} subtitle={t('analysisHome.profileNote')} />
-      <ScoreSummary score={performanceScore(axes)} axes={axes} />
       {/* So viele Spalten, wie Name UND Wert ungekürzt nebeneinander Platz haben. */}
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))] gap-x-4 gap-y-1 px-4 py-3 text-[13px]">
         {axes.map((axis) => (
           <li key={axis.axisId} className="flex items-baseline justify-between gap-2 border-b border-line py-1">
             <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{axisLabel(axis.axisId, t, locale)}</span>
-            <span className="readout shrink-0" title={axis.hasData && axis.score == null ? t('overview.axisNoRating') : undefined}>
-              {axis.score != null ? `${formatNumber(axis.score, locale, 0)} / 100` : axis.hasData ? t('overview.axisNoRatingShort') : '—'}
+            <span className="shrink-0" title={axis.hasData && axis.score == null ? t('overview.axisNoRating') : undefined}>
+              {axis.score != null ? levelText(axis.score, t) : axis.hasData ? t('overview.axisNoRatingShort') : '—'}
             </span>
           </li>
         ))}

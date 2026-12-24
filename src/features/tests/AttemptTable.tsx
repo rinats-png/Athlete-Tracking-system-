@@ -44,7 +44,7 @@ export function AttemptTable({
 
   return (
     <div className="border-t border-line pt-3">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="label-tag">{t('attempts.title')}</span>
         <Button
           variant="ghost"
@@ -63,16 +63,16 @@ export function AttemptTable({
         <p className="mt-1 text-[12px] leading-snug text-ink-muted">{t(otherKey ? 'attempts.hintSides' : 'attempts.hint')}</p>
       ) : (
         <>
-          <ul className="mt-2 space-y-2">
+          <ul className="@container mt-2 space-y-2">
             {attempts.map((attempt, index) => (
-              <li key={index} className={otherKey ? 'flex items-center gap-2 flex-wrap' : 'flex items-center gap-2'}>
+              <li key={index} className="flex flex-wrap items-center gap-2">
                 <span className="w-6 shrink-0 text-[12px] text-ink-muted tabular-nums">
                   {index + 1}.
                 </span>
                 {/* Zwei Seiten brauchen auf dem Telefon eine eigene Zeile. */}
                 <div className={otherKey ? 'order-last grid w-full grid-cols-2 gap-2 pl-8' : 'contents'}>
                 {(otherKey ? [valueKey, otherKey] : [valueKey]).map((key) => (
-                  <label key={key} className="min-w-0">
+                  <label key={key} className={otherKey ? 'min-w-0' : 'min-w-[88px] flex-1'}>
                     {otherKey && <span className="mb-0.5 block text-[12px] leading-tight text-ink-muted">{t(`fields.${key}`)}</span>}
                   <CheckedNumberInput
                     strict
@@ -86,7 +86,7 @@ export function AttemptTable({
                       next[index] = row
                       onChange(next)
                     }}
-                    className="h-11 w-full min-w-0 flex-1 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+                    className="h-11 w-full min-w-0 flex-1 field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
                   />
                   </label>
                 ))}
@@ -95,6 +95,7 @@ export function AttemptTable({
                 <Button
                   variant="ghost"
                   size="icon"
+                  className="size-11 shrink-0"
                   aria-label={t('attempts.remove', { index: index + 1 })}
                   onClick={() => {
                     onChange(attempts.filter((_, i) => i !== index))
@@ -122,9 +123,11 @@ export function AttemptTable({
                       else next[index] = e.target.value
                       onInvalidChange(next)
                     }}
+                    data-invalid={invalid[index] != null || undefined}
+                    // Unter 22rem Platz bekommt die Angabe eine eigene Zeile: sonst bliebe für die Zahl nichts.
                     className={cn(
-                      'h-11 w-28 shrink-0 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-2 text-[13px]',
-                      invalid[index] != null && 'border-critical text-critical',
+                      'h-11 w-28 shrink-0 field-box rounded-[14px] border bg-surface-raised px-2 text-[13px] @max-[22rem]:order-last @max-[22rem]:ml-8 @max-[22rem]:w-[calc(100%-2rem)]',
+                      invalid[index] != null && 'text-critical',
                     )}
                   >
                     <option value="">{t('attempts.valid')}</option>

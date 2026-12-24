@@ -66,7 +66,7 @@ export function RunsDashboard({ activities }: { activities: StoredActivity[] }) 
       <RecordsPanel m={m} />
       <ShoesPanel m={m} />
       <DataPanel m={m} />
-      <p className="mb-6 text-[11px] leading-relaxed text-ink-muted">{t('runs.dash.sourceNote')}</p>
+      <p className="mb-6 text-[12px] leading-relaxed text-ink-muted">{t('runs.dash.sourceNote')}</p>
     </div>
   )
 }
@@ -85,8 +85,8 @@ function FindingPanel({ m }: { m: RunMetrics }) {
     <Panel float className="mb-4" data-testid="runs-finding" data-kind={f.kind}>
       <div className="px-4 pt-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="rounded-pill bg-accent-quiet px-3 py-0.5 font-display text-[11px] font-semibold text-accent-text">{t('runs.dash.finding')}</span>
-          <span className="rounded-pill border border-line px-3 py-0.5 text-[11px] text-ink-secondary">{t(`runs.dash.basis.${f.basis}`)}</span>
+          <span className="rounded-pill bg-accent-quiet px-3 py-0.5 font-display text-[12px] font-semibold text-accent-text">{t('runs.dash.finding')}</span>
+          <span className="rounded-pill border border-line px-3 py-0.5 text-[12px] text-ink-secondary">{t(`runs.dash.basis.${f.basis}`)}</span>
         </div>
         <h2 className="mt-3 font-display text-[28px] font-semibold leading-[1.02] tracking-[0.02em]">
           {t(`runs.finding.${f.kind}.lead`)} <span className="whitespace-nowrap text-accent-text">{t(`runs.finding.${f.kind}.accent`)}</span>
@@ -101,13 +101,13 @@ function FindingPanel({ m }: { m: RunMetrics }) {
           <div key={n.key} className="rounded-md bg-surface-sunken px-3 py-2.5">
             <p className="readout text-[20px] font-light">
               {formatNumber(n.value, locale, Number.isInteger(n.value) ? 0 : 1)}
-              {n.unit ? <span className="ml-1 text-[11px] text-ink-muted">{n.unit}</span> : null}
+              {n.unit ? <span className="ml-1 text-[12px] text-ink-muted">{n.unit}</span> : null}
             </p>
-            <p className="text-[11px] text-ink-muted">{t(`runs.finding.num.${n.key}`)}{f.earlyDay != null && isFormNumber(n.key) && <> · {t('runs.dash.form.early')}</>}</p>
+            <p className="text-[12px] text-ink-muted">{t(`runs.finding.num.${n.key}`)}{f.earlyDay != null && isFormNumber(n.key) && <> · {t('runs.dash.form.early')}</>}</p>
           </div>
         ))}
       </div>
-      <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('runs.dash.findingNote')}</p>
+      <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('runs.dash.findingNote')}</p>
     </Panel>
   )
 }
@@ -175,7 +175,7 @@ function FormPanel({ m }: { m: RunMetrics }) {
             ))}
           </div>
         </div>
-        <div className="mt-1 flex justify-between text-[11px] text-ink-muted" aria-hidden>
+        <div className="mt-1 flex justify-between text-[12px] text-ink-muted" aria-hidden>
           <span>{t('runs.dash.form.loaded')}</span>
           <span>{t('runs.dash.form.fresh')}</span>
         </div>
@@ -194,7 +194,7 @@ function FormPanel({ m }: { m: RunMetrics }) {
           <path d={line(fit)} fill="none" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
           <circle cx={X(take - 1)} cy={Y(fit[take - 1])} r="4.5" fill="var(--accent)" stroke="var(--plane)" strokeWidth="2" />
         </svg>
-        <div className="mt-2 flex gap-4 text-[11px] text-ink-muted">
+        <div className="mt-2 flex gap-4 text-[12px] text-ink-muted">
           <span><i className="mr-1 inline-block h-[3px] w-4 rounded bg-accent align-middle" />{t('runs.dash.form.fitness')}</span>
           <span><i className="mr-1 inline-block h-[2px] w-4 rounded bg-ink-muted align-middle" />{t('runs.dash.form.fatigue')}</span>
         </div>
@@ -206,12 +206,12 @@ function FormPanel({ m }: { m: RunMetrics }) {
           ].map(([k, v]) => (
             <div key={k} className="rounded-md bg-surface-sunken px-3 py-2.5">
               <p className="readout text-[20px] font-light">{v}</p>
-              <p className="text-[11px] text-ink-muted">{t(k)}</p>
+              <p className="text-[12px] text-ink-muted">{t(k)}</p>
             </div>
           ))}
         </div>
       </div>
-      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">
+      <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted">
         {m.now > m.today && <span data-testid="form-as-of">{t('runs.dash.form.asOf', { date: formatDate(`${m.today}T12:00:00Z`, locale) })} </span>}
         {t('runs.dash.form.note')} {m.noHrCount > 0 && t('runs.dash.form.estimated', { n: m.noHrCount })}{m.estimatedLoadCount > m.noHrCount && <span data-testid="form-estimated-rest"> {t('runs.dash.form.estimatedRest', { n: m.estimatedLoadCount - m.noHrCount })}</span>}
       </p>
@@ -329,7 +329,7 @@ function WeekPanel({ m }: { m: RunMetrics }) {
             <div className="flex-1 text-[13px]">
               <div className="flex justify-between"><span>{t('runs.dash.week.ringWeek')}</span><b className="readout font-normal">{goal ? `${Math.round(weekPct * 100)} %` : '–'}</b></div>
               <div className="flex justify-between"><span>{t('runs.dash.week.ringConsistency')}</span><b className="readout font-normal">{hits}/{weeksSeen}</b></div>
-              {goal && <p className="mt-2 text-[11px] text-ink-muted">{t('runs.dash.week.derived')}</p>}
+              {goal && <p className="mt-2 text-[12px] text-ink-muted">{t('runs.dash.week.derived')}</p>}
             </div>
           </div>
         )}
@@ -350,7 +350,7 @@ function WeekPanel({ m }: { m: RunMetrics }) {
           })}
           {goal && <line x1="6" x2="354" y1={92 - (goal / max) * 80} y2={92 - (goal / max) * 80} stroke="var(--accent)" strokeWidth="1.2" />}
         </svg>
-        {goal && <p className="text-[11px] text-ink-muted">{t('runs.dash.week.goalLine', { km: formatNumber(goal, locale, 0) })}</p>}
+        {goal && <p className="text-[12px] text-ink-muted">{t('runs.dash.week.goalLine', { km: formatNumber(goal, locale, 0) })}</p>}
         <div className="mt-3 grid grid-cols-2 gap-2">
           {[
             ...(weeksSeen > 0 ? [['runs.finding.num.weeksHit', `${hits}/${weeksSeen}`]] : []),
@@ -358,7 +358,7 @@ function WeekPanel({ m }: { m: RunMetrics }) {
           ].map(([k, v]) => (
             <div key={k as string} className="rounded-md bg-surface-sunken px-3 py-2.5">
               <p className="readout text-[20px] font-light">{v}</p>
-              <p className="text-[11px] text-ink-muted">{t(k as string)}</p>
+              <p className="text-[12px] text-ink-muted">{t(k as string)}</p>
             </div>
           ))}
         </div>
@@ -412,13 +412,13 @@ function PredictionPanel({ m }: { m: RunMetrics }) {
         </div>
         {target != null && (
           <p className="mt-2 text-[13px]" data-testid="pred-outlook">
-            <span className="rounded-pill bg-accent-quiet px-2.5 py-0.5 font-display text-[11px] font-semibold text-accent-text">{t(`runs.dash.pred.outlook.${raceOutlook(target, sel)}`)}</span>{' '}
+            <span className="rounded-pill bg-accent-quiet px-2.5 py-0.5 font-display text-[12px] font-semibold text-accent-text">{t(`runs.dash.pred.outlook.${raceOutlook(target, sel)}`)}</span>{' '}
             {t('runs.dash.pred.outlookText', { target: clock(target), low: clock(sel.low), high: clock(sel.high) })}
           </p>
         )}
       </div>
       {raceWeatherEnabled() && <RaceWeatherBlock />}
-      <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('runs.dash.pred.note')}</p>
+      <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('runs.dash.pred.note')}</p>
     </Panel>
   )
 }
@@ -523,7 +523,7 @@ function RaceWeatherBlock() {
               ].map(([k, v]) => (
                 <div key={k} className="rounded-md bg-surface-sunken px-3 py-2.5">
                   <p className="readout text-[16px] font-light">{v}</p>
-                  <p className="text-[11px] text-ink-muted">{k}</p>
+                  <p className="text-[12px] text-ink-muted">{k}</p>
                 </div>
               ))}
             </div>
@@ -531,7 +531,7 @@ function RaceWeatherBlock() {
           </div>
         )}
       </div>
-      <p className="mt-1 text-[11px] text-ink-muted">{t('runs.dash.weather.source')} {METEO_ATTRIBUTION}</p>
+      <p className="mt-1 text-[12px] text-ink-muted">{t('runs.dash.weather.source')} {METEO_ATTRIBUTION}</p>
     </div>
   )
 }
@@ -572,7 +572,7 @@ function PaceHrPanel({ m }: { m: RunMetrics }) {
           <text x={X(vals.length - 1)} y="106" fontSize="9" fill="var(--ink-muted)" textAnchor="middle">{monthName(locale, pa.monthly[vals.length - 1].month)}</text>
         </svg>
       </div>
-      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('runs.dash.pace.note', { n: pa.excluded })}</p>
+      <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted">{t('runs.dash.pace.note', { n: pa.excluded })}</p>
     </Panel>
   )
 }
@@ -590,7 +590,7 @@ function InsightsGrid({ m }: { m: RunMetrics }) {
       {list.map((i) => (
         <Panel key={i.key} float data-testid={`insight-${i.key}`}>
           <div className="flex items-start justify-between gap-2 px-4 pt-4">
-            <span className="rounded-pill border border-line px-2.5 py-0.5 text-[11px] text-ink-secondary">{t(`runs.dash.basis.${i.basis}`)}</span>
+            <span className="rounded-pill border border-line px-2.5 py-0.5 text-[12px] text-ink-secondary">{t(`runs.dash.basis.${i.basis}`)}</span>
             <p className="readout text-[28px] font-light leading-none">
               {show(i)}
               {i.unit && <span className="ml-1 text-[12px] text-ink-muted">{i.unit === 'percent' ? '%' : i.unit === 'vdot' ? 'VDOT' : 'km'}</span>}
@@ -636,7 +636,7 @@ function IntensityPanel({ m }: { m: RunMetrics }) {
         <div className="mt-3 flex h-8 gap-0.5 overflow-hidden rounded-md" role="img" aria-label={t('runs.dash.int.alt', { easy: Math.round(i.easyShare * 100) })}>
           {i.zoneMinutes.map((z, k) => (z > 0 ? <i key={k} style={{ width: `${(z / total) * 100}%`, background: shades[k] }} /> : null))}
         </div>
-        <ul className="mt-2 grid grid-cols-5 gap-1 text-[10px] text-ink-muted">
+        <ul className="mt-2 grid grid-cols-5 gap-1 text-[12px] text-ink-muted">
           {i.zoneMinutes.map((z, k) => (
             <li key={k}>
               <b className="block text-ink">Z{k + 1}</b>
@@ -649,19 +649,19 @@ function IntensityPanel({ m }: { m: RunMetrics }) {
         <div className="mt-3 grid grid-cols-3 gap-2">
           <div className="rounded-md bg-surface-sunken px-3 py-2.5" data-testid="int-easy-above">
             <p className="readout text-[18px] font-light">{i.easyAboveZ3} {t('runs.dash.int.of')} {i.easyRuns12w.length}</p>
-            <p className="text-[11px] text-ink-muted">{t('runs.dash.int.easyAbove')}</p>
+            <p className="text-[12px] text-ink-muted">{t('runs.dash.int.easyAbove')}</p>
           </div>
           <div className="rounded-md bg-surface-sunken px-3 py-2.5">
             <p className="readout text-[18px] font-light">{i.hardAtOrAboveThreshold} {t('runs.dash.int.of')} {i.hardSessions12w}</p>
-            <p className="text-[11px] text-ink-muted">{t('runs.dash.int.hardAbove')}</p>
+            <p className="text-[12px] text-ink-muted">{t('runs.dash.int.hardAbove')}</p>
           </div>
           <div className="rounded-md bg-surface-sunken px-3 py-2.5">
             <p className="readout text-[18px] font-light">{i.hardBackToBack}</p>
-            <p className="text-[11px] text-ink-muted">{t('runs.dash.int.backToBack')}</p>
+            <p className="text-[12px] text-ink-muted">{t('runs.dash.int.backToBack')}</p>
           </div>
         </div>
       </div>
-      <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('runs.dash.int.note')}</p>
+      <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('runs.dash.int.note')}</p>
     </Panel>
   )
 }
@@ -732,7 +732,7 @@ function RecordsPanel({ m }: { m: RunMetrics }) {
           <div key={k} className="rounded-md bg-surface-sunken px-3 py-2.5">
             <p className="label-tag">{k}</p>
             <p className="readout text-[20px] font-light">{v}</p>
-            <p className="text-[11px] text-ink-muted">{day}</p>
+            <p className="text-[12px] text-ink-muted">{day}</p>
           </div>
         ))}
       </div>
@@ -782,7 +782,7 @@ function DataPanel({ m }: { m: RunMetrics }) {
           </div>
         ))}
       </dl>
-      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('runs.dash.data.formula')}</p>
+      <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted">{t('runs.dash.data.formula')}</p>
     </Panel>
   )
 }

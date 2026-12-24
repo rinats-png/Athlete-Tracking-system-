@@ -10,6 +10,8 @@ import {
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Flag, FlagKind } from '@/domain/flags'
+import type { ChangeReport } from '@/domain/change'
+import { comparedToText } from '@/features/shared/comparedTo'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatChange, formatDifference } from '@/lib/resultView'
 
@@ -42,7 +44,10 @@ const TONE: Partial<Record<FlagKind, string>> = {
   submaximal_effort: 'text-warning',
 }
 
-export function FlagList({ slug, flags, className }: { slug: string; flags: Flag[]; className?: string }) {
+/** Diese Zahlen stammen aus dem Veränderungsbericht; die Bestleistung nennt ihren Bezug im Satz. */
+const AGAINST_REPORT = new Set<FlagKind>(['significant_improvement', 'significant_regression', 'efficiency_gain'])
+
+export function FlagList({ slug, flags, report, className }: { slug: string; flags: Flag[]; /** Dieselbe Rechnung wie die Markierungen: nennt ihren Bezug. */ report: ChangeReport; className?: string }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const change = ({ changePercent, difference }: Flag['values'], signed: boolean) =>
@@ -56,7 +61,7 @@ export function FlagList({ slug, flags, className }: { slug: string; flags: Flag
         const key =
           flag.kind === 'personal_best' && flag.values.previous != null
             ? 'flags.personal_best_change'
-            : `flags.${flag.kind}`
+            : flag.values.firstConditions ? 'flags.firstConditions' : flag.values.notComparable ? 'flags.notComparable' : `flags.${flag.kind}`
         return (
           <li
             key={flag.kind}
@@ -68,6 +73,7 @@ export function FlagList({ slug, flags, className }: { slug: string; flags: Flag
               ...(typeof flag.values.previous === 'number' && { previous: formatDifference(slug, flag.values.previous, locale, { near: flag.values.previous, signed: false }) }),
               change: change(flag.values, flag.kind !== 'efficiency_gain'),
             })}
+            {AGAINST_REPORT.has(flag.kind) && ` ${comparedToText(t, report)}`}
           </li>
         )
       })}

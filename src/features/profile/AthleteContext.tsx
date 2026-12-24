@@ -33,7 +33,7 @@ export function AthleteContext() {
                 performanceLevel: (e.target.value || null) as typeof p.performanceLevel,
               })
             }
-            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-2.5 text-[16px]"
+            className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-2.5 text-[16px]"
           >
             <option value="">{t('profile.noAnswer')}</option>
             {PERFORMANCE_LEVELS.map((level) => (
@@ -42,7 +42,7 @@ export function AthleteContext() {
               </option>
             ))}
           </select>
-          <span className="mt-1.5 block text-[12px] leading-relaxed text-ink-muted">
+          <span className="mt-1.5 block text-[13px] leading-snug text-ink-muted">
             {p.performanceLevel
               ? t(`profile.levelHint.${p.performanceLevel}`)
               : t('profile.levelWhy')}
@@ -57,7 +57,7 @@ export function AthleteContext() {
             maxLength={60}
             placeholder={t('profile.sportPlaceholder')}
             onChange={(e) => saveProfile({ sport: e.target.value })}
-            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
           />
         </label>
 
@@ -69,7 +69,7 @@ export function AthleteContext() {
             maxLength={60}
             placeholder={t('profile.positionPlaceholder')}
             onChange={(e) => saveProfile({ position: e.target.value })}
-            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
           />
         </label>
 
@@ -82,9 +82,9 @@ export function AthleteContext() {
             aria-label={t('profile.weightClass')}
             placeholder={t('profile.weightClassPlaceholder')}
             onChange={(e) => saveProfile({ weightClass: e.target.value })}
-            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
           />
-          <span className="mt-1 block text-[11px] text-ink-muted">
+          <span className="mt-1 block text-[12px] text-ink-muted">
             {t('profile.weightClassHint')}
           </span>
         </label>
@@ -99,14 +99,14 @@ export function AthleteContext() {
                 maturityStage: (e.target.value || null) as typeof p.maturityStage,
               })
             }
-            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
           >
             <option value="">{t('profile.maturityStage.none')}</option>
             <option value="pre_phv">{t('profile.maturityStage.pre_phv')}</option>
             <option value="circa_phv">{t('profile.maturityStage.circa_phv')}</option>
             <option value="post_phv">{t('profile.maturityStage.post_phv')}</option>
           </select>
-          <span className="mt-1 block text-[11px] text-ink-muted">{t('profile.maturityHint')}</span>
+          <span className="mt-1 block text-[12px] text-ink-muted">{t('profile.maturityHint')}</span>
         </label>
 
         <label className="block">
@@ -117,7 +117,7 @@ export function AthleteContext() {
             max={70}
             value={p.trainingAgeYears}
             onValue={(x) => saveProfile({ trainingAgeYears: x })}
-            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
           />
           <span className="mt-1 block text-[12px] text-ink-muted">
             {t('profile.trainingAgeHint')}
@@ -132,7 +132,7 @@ export function AthleteContext() {
             max={21}
             value={p.sessionsPerWeek}
             onValue={(sessionsPerWeek) => saveProfile({ sessionsPerWeek })}
-            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
           />
         </label>
 
@@ -143,7 +143,7 @@ export function AthleteContext() {
             onChange={(e) =>
               saveProfile({ dominantSide: (e.target.value || null) as typeof p.dominantSide })
             }
-            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-2.5 text-[16px]"
+            className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-2.5 text-[16px]"
           >
             <option value="">{t('profile.noAnswer')}</option>
             {DOMINANT_SIDES.map((side) => (
@@ -162,7 +162,7 @@ export function AthleteContext() {
             maxLength={300}
             placeholder={t('profile.goalPlaceholder')}
             onChange={(e) => saveProfile({ goal: e.target.value })}
-            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
           />
         </label>
 
@@ -174,11 +174,11 @@ export function AthleteContext() {
             maxLength={300}
             placeholder={t('profile.constraintsPlaceholder')}
             onChange={(e) => saveProfile({ constraints: e.target.value })}
-            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
           />
           {/* Ausdrücklich Freitext und keine Diagnoseliste: KYDON bewertet
               keine Krankheitsbilder und sammelt keine Gesundheitsdaten. */}
-          <span className="mt-1 block text-[12px] leading-relaxed text-ink-muted">
+          <span className="mt-1 block text-[13px] leading-snug text-ink-muted">
             {t('profile.constraintsHint')}
           </span>
         </label>

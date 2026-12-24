@@ -33,7 +33,7 @@ export function InsightsPanel({
   const { data } = useAppData()
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-4 md:grid-cols-2 hyphens-auto [overflow-wrap:anywhere] [&>*]:min-w-0">
       {/* Ist oben etwas belegt und hier nichts zu sagen, entfällt der Kasten. */}
       {(profil.verlauf.length > 0 || !data.profile.disciplineId || profil.naechsterSchritt) && (
       <Panel data-testid="insights-findings">
@@ -152,7 +152,7 @@ function RecommendationRow({
                 .join(', '),
             })}
           </p>
-          <p className="mt-1.5 text-[11px] leading-relaxed text-ink-muted">
+          <p className="mt-1.5 text-[12px] leading-relaxed text-ink-muted">
             {/* Bei «low» steht die Datenmenge schon oben (insights.evidence.weak). */}
             {recommendation.emphasisConfidence !== 'low' && `${t(`emphasis.confidence.${recommendation.emphasisConfidence}`)} · `}
             {t('emphasis.disclaimer')}

@@ -1,73 +1,79 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
-import {
-  MIN_AXES_FOR_SCORE,
-  missingAxesForScore,
-  performanceScore,
-} from '../src/domain/performanceScore'
+import { axisCoverage, unratedAxesBlocking } from '../src/domain/performanceScore'
 import type { RadarAxis } from '../src/types/domain'
 import { openDemo, openGuest } from './helpers'
 
 /**
- * Die eine Zahl.
- *
- * Sie ist das, was ein Nutzer sofort versteht — und genau deshalb gefährlich:
- * sie mittelt über Achsen unterschiedlicher Belegbarkeit und sieht präziser
- * aus als alles, woraus sie entsteht. Diese Fälle halten die drei Regeln
- * fest, die das verhindern: nur belegte Achsen, Abdeckung immer dabei, und
- * unter drei Achsen gar keine Zahl.
+ * Kein Gesamtwert und keine Ausgewogenheit (Betreiberentscheide 02 und 03,
+ * Doktrin §9): Achsen stehen einzeln, und kein Satz verspricht eine Zahl,
+ * die durch Messen nicht zu erreichen ist.
  */
 
 function axis(axisId: string, score: number | null, hasData = true): RadarAxis {
   return { axisId, dimension: null, score, testCount: score == null ? 0 : 2, latestPerformedAt: null, hasData }
 }
 
-test.describe('Zusammenfassung', () => {
-  test('unter drei belegten Achsen gibt es keine Zahl', () => {
-    const axes = [axis('a', 60), axis('b', 70), axis('c', null, false)]
-    const score = performanceScore(axes)
-    expect(score.value, 'zwei Achsen sind keine Zusammenfassung').toBeNull()
-    expect(missingAxesForScore(axes)).toBe(MIN_AXES_FOR_SCORE - 2)
+const VERBOTEN = /fehlen noch \d+ Achsen|Ausgewogenheit|Gesamtleistung|Mittel der Perzentile/
+
+test.describe('Achsen statt Gesamtwert', () => {
+  test('gemessen ohne Einstufung zählt weder als eingestuft noch als leer', () => {
+    const axes = [axis('a', 60), axis('b', null), axis('c', null, false)]
+    expect(axisCoverage(axes)).toEqual({ rated: 1, measuredUnrated: 1 })
+    expect(unratedAxesBlocking(axes, 2)).toBe(1)
+    expect(unratedAxesBlocking(axes, 3)).toBe(0)
   })
 
-  test('eine gemessene Achse ohne Referenz zählt nicht als Null', () => {
-    const mitLücke = performanceScore([axis('a', 90), axis('b', 90), axis('c', 90), axis('d', null)])
-    expect(mitLücke.value, 'als Null gerechnet stünde hier 67').toBe(90)
-    expect(mitLücke.measuredWithoutReference).toBe(1)
-  })
-
-  test('die Abdeckung sagt, aus wie vielen Achsen die Zahl stammt', () => {
-    const score = performanceScore([axis('a', 60), axis('b', 80), axis('c', 70), axis('d', null)])
-    expect(score.ratedAxes).toBe(3)
-    expect(score.totalAxes).toBe(4)
-    expect(score.coverage).toBeCloseTo(0.75, 2)
-  })
-
-  test('die Zahl ist das Mittel der Perzentile, nichts Gewichtetes', () => {
-    expect(performanceScore([axis('a', 60), axis('b', 70), axis('c', 80)]).value).toBe(70)
-  })
-
-  test('ohne jede Achse bricht nichts', () => {
-    const score = performanceScore([])
-    expect(score.value).toBeNull()
-    expect(score.coverage).toBe(0)
-  })
-
-  test('im Bildschirm steht die Abdeckung neben der Zahl', async ({ page }) => {
+  test('kein Bildschirm zeigt Gesamtwert, Ausgewogenheit oder dafür fehlende Achsen', async ({ page }) => {
     await openDemo(page)
-    await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
-    // Entweder eine Zahl mit Abdeckung, oder die Ansage, dass Achsen fehlen —
-    // aber nie eine Zahl allein.
-    const mitAbdeckung = page.getByText(/von \d+ Achsen mit belegter Referenz/)
-    const zuWenig = page.getByText(/fehlen noch \d+ Achsen/)
-    await expect(mitAbdeckung.or(zuWenig).first()).toBeVisible()
+    for (const path of ['/uebersicht', '/analyse', '/performance', '/analyse/jahr']) {
+      await page.goto(path, { waitUntil: 'networkidle' })
+      await expect(page.locator('main h1').first(), path).toBeVisible()
+      expect(await page.getByRole('main').innerText(), path).not.toMatch(VERBOTEN)
+    }
   })
 
-  test('ohne Messungen steht dort gar keine Zusammenfassung', async ({ page }) => {
+  test('auch ohne Messungen steht nirgends, wie viele Achsen für eine Zahl fehlen', async ({ page }) => {
     await openGuest(page)
-    await page.goto('/', { waitUntil: 'domcontentloaded' })
-    // Ohne Daten führt die Übersicht zum ersten Test, statt eine leere
-    // Zusammenfassung zu zeigen.
-    await expect(page.getByText(/Achsen mit belegter Referenz/)).toHaveCount(0)
-    await expect(page.getByText(/fehlen noch \d+ Achsen/)).toHaveCount(0)
+    for (const path of ['/', '/uebersicht', '/analyse']) {
+      await page.goto(path, { waitUntil: 'networkidle' })
+      expect(await page.getByRole('main').innerText(), path).not.toMatch(VERBOTEN)
+    }
+  })
+})
+
+test.describe('Leertexte und Jahreskarte versprechen nichts', () => {
+  test('der leere Befund behauptet keinen Vergleich, der nicht stattfand', () => {
+    for (const sprache of ['de', 'en', 'es', 'fr', 'nl', 'da', 'nb', 'sv']) {
+      const extra = JSON.parse(readFileSync(`src/i18n/${sprache}.extra.json`, 'utf8'))
+      // Früher: «Keine Achse liegt deutlich über oder unter den anderen … drei Achsen mit Messwerten».
+      expect(extra.insights.noFindings, sprache).not.toMatch(/Keine Achse|No axis|Ningún eje|Aucun axe|Geen as|Ingen aks|Ingen axel/)
+      expect(extra.insights.noFindings, sprache).toMatch(/Einstufung|level|nivel|niveau|nivå/)
+    }
+  })
+
+  test('ohne eingestufte Achse zeichnet die Jahreskarte kein Netz und erklärt keines', async ({ page }) => {
+    await page.addInitScript(() => {
+      const w = window as unknown as { karte: string[]; punkte: number }
+      w.karte = []
+      w.punkte = 0
+      const p = CanvasRenderingContext2D.prototype
+      const text = p.fillText
+      p.fillText = function (s: string, ...rest) {
+        w.karte.push(s)
+        return text.call(this, s, ...rest)
+      }
+    })
+    await openDemo(page)
+    await page.goto('/analyse/jahr', { waitUntil: 'domcontentloaded' })
+    await expect.poll(() => page.evaluate(() => (window as unknown as { karte: string[] }).karte.join(' '))).toMatch(/\d+ von \d+ Achsen gemessen/)
+    const karte = await page.evaluate(() => (window as unknown as { karte: string[] }).karte.join(' '))
+    expect(karte).not.toMatch(/eingestufte Achsen haben eine Länge/)
+    expect(karte).toMatch(/Keine medizinische Aussage/)
+    // Unbekannte Schwankung ist weder «innerhalb» noch «keine Veränderung» (Regel 7).
+    expect(karte).toMatch(/Schwankung noch unbekannt/)
+    expect(karte).not.toMatch(/innerhalb der Schwankung|Keine Veränderung über/)
+    // Die gemessenen Achsen stehen mit Namen da.
+    expect(karte).toMatch(/Griffkraft/)
   })
 })

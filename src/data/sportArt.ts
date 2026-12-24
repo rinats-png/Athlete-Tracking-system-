@@ -68,8 +68,26 @@ export interface SportArtSet {
  * Liste sieht aus wie vorher.
  */
 export function sportArt(disciplineId: string | null, categoryId: string | null): SportArtSet | null {
-  const motif =
-    (disciplineId && DISCIPLINE_MOTIF[disciplineId]) || (categoryId && CATEGORY_MOTIF[categoryId]) || null
+  return artOf(motifOf(disciplineId, categoryId))
+}
+
+/**
+ * Motive mit sichtbaren Fremdmarken (docs/design/BILDPRODUKTION-13.md): nicht
+ * für die grosse Hauptkarte, bis Ersatz vorliegt.
+ */
+const MARKED_MOTIFS = new Set(['mma', 'kickboxen', 'triathlon', 'ringen', 'rad'])
+
+/** Wie `sportArt`, aber nur Motive, die groß gezeigt werden dürfen. */
+export function heroArt(disciplineId: string | null, categoryId: string | null): SportArtSet | null {
+  const motif = motifOf(disciplineId, categoryId)
+  return motif && MARKED_MOTIFS.has(motif) ? null : artOf(motif)
+}
+
+function motifOf(disciplineId: string | null, categoryId: string | null): string | null {
+  return (disciplineId && DISCIPLINE_MOTIF[disciplineId]) || (categoryId && CATEGORY_MOTIF[categoryId]) || null
+}
+
+function artOf(motif: string | null): SportArtSet | null {
   if (!motif) return null
   const light = file(motif, 'hell')
   const dark = file(motif, 'dunkel')

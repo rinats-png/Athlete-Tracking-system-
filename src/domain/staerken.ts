@@ -3,13 +3,12 @@ import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { axisById } from '@/data/profileAxes'
 import { axisIdsFor } from '@/lib/scoring'
-import { daysSince } from '@/domain/diary'
-import type { Confirmation } from '@/domain/change'
+import { earlierComparable, type Confirmation } from '@/domain/change'
 import { evaluateResult, type ComparisonEvaluation, type ResultEvaluation } from '@/domain/evaluation'
-import { incomparableReason } from '@/domain/protocolMatch'
+import { incomparableReason, latestStand, notAborted } from '@/domain/protocolMatch'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { OPEN_AXIS_MIN_REQUIREMENT } from '@/domain/requirementGap'
-import { cleanMaxAgeSettings, resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
+import { cleanMaxAgeSettings, zuAlt, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { GoalProgress } from '@/domain/testGoal'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 
@@ -23,6 +22,9 @@ import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
  * Aus der Lage in einer Gruppe entsteht nur bei einer geprüften Norm ein
  * Etikett. Bei jeder anderen Art steht nur die Lage da (Bewertungsarchitektur
  * Regel 4: aus dem Platz folgt dort nichts).
+ *
+ * Was offen ist, aber nicht gewertet wird (Messung zu alt oder nicht eindeutig
+ * vergleichbar), steht getrennt unter `ruhend`.
  */
 
 export type Etikett = 'staerke' | 'moeglichkeit'
@@ -38,7 +40,43 @@ export type Aussage =
   | { grundlage: 'vergleich'; art: Etikett | 'lage'; testSlug: string; performedAt: string; vergleich: ComparisonEvaluation }
   | { grundlage: 'anforderung'; art: 'offen'; axisId: string; grund: 'nicht_gemessen' | 'veraltet'; zuletzt: string | null; testSlugs: string[] }
 
+/** Warum eine Aussage ruht: die Messung ist zu alt oder nicht eindeutig vergleichbar. */
+export type RuhtGrund = 'zu_alt' | 'nicht_vergleichbar'
+
+/**
+ * Ein offenes Ziel oder ein belegter Rückschritt, der heute nicht gewertet wird.
+ * Weder Stärke noch aktueller Schwerpunkt, nur ein gekennzeichneter Hinweis mit
+ * dem Datum der Messung — damit keine Ansicht ihn still verneint.
+ */
+export type Ruhend = { testSlug: string; performedAt: string; grund: RuhtGrund } & (
+  | { art: 'rueckschritt' }
+  | { art: 'ziel'; progress: GoalProgress; knapp: boolean }
+)
+
+/** Die letzte brauchbare Messung je Test: mit Wert und vergleichbar (ein Abbruch ist es nie). */
+export function brauchbareStaende(results: StoredResult[]): Map<string, StoredResult> {
+  const stand = new Map<string, StoredResult>()
+  for (const r of results) {
+    if (r.score == null || incomparableReason(r)) continue
+    const current = stand.get(r.testSlug)
+    if (!current || r.performedAt > current.performedAt) stand.set(r.testSlug, r)
+  }
+  return stand
+}
+
+
+/** Gilt dieser Stand noch? Ein Abbruch danach ändert daran nichts. */
+export function ruhtGrund(results: StoredResult[], stand: StoredResult, asOf: Date = new Date(), maxAge?: MaxAgeSettings): RuhtGrund | null {
+  if (zuAlt(stand, asOf, maxAge)) return 'zu_alt'
+  const neuerUnbrauchbar = results.some(
+    (r) => r.testSlug === stand.testSlug && r.performedAt > stand.performedAt && notAborted(r) && (r.score == null || incomparableReason(r) != null),
+  )
+  return neuerUnbrauchbar ? 'nicht_vergleichbar' : null
+}
+
 export interface StaerkenProfil {
+  /** Siehe {@link Ruhend}; neueste Messung zuerst. */
+  ruhend: Ruhend[]
   staerken: Aussage[]
   moeglichkeiten: Aussage[]
   fortschritte: Aussage[]
@@ -46,8 +84,8 @@ export interface StaerkenProfil {
   /** Unverändert, noch nicht beurteilbar oder nicht vergleichbar. */
   verlauf: Aussage[]
   offen: Aussage[]
-  /** Nur ohne Stärke und Möglichkeit: was als Nächstes dazu führt. */
-  naechsterSchritt: 'messen' | 'veraltet' | 'wiederholen' | 'ziel' | null
+  /** Nur ohne Stärke und Möglichkeit: was als Nächstes dazu führt. `leer`: kein Schritt zu nennen. */
+  naechsterSchritt: 'messen' | 'veraltet' | 'wiederholen' | 'ruhend' | 'ziel' | 'leer' | null
 }
 
 /**
@@ -97,22 +135,15 @@ export function staerkenProfil(
   const alt = new Map<string, string>()
   const unbrauchbar = new Set<string>()
 
-  for (const result of neueste(results)) {
+  const ruhend: Ruhend[] = []
+  const staende = brauchbareStaende(results)
+
+  /**
+   * Entwicklung, Ziel und Vergleich einer Messung. Zurück kommt ein offenes Ziel,
+   * dessen Messvariante offen ist: kein Befund, aber auch nicht erledigt.
+   */
+  function befunde(result: StoredResult, out: Aussage[]): { progress: GoalProgress; knapp: boolean } | null {
     const { testSlug, performedAt } = result
-    // Zu alt gemessen: weder Stärke noch Möglichkeit, die Anforderung unten nennt es.
-    if (daysSince(performedAt, asOf) > resolveMaxAge(testSlug, maxAge).days) {
-      alt.set(testSlug, performedAt)
-      continue
-    }
-    const hinweis = incomparableReason(result)
-    // Abgebrochen: die Zahl gibt weder Ziel- noch Entwicklungsbefund.
-    const abbruch = !!result.protocol?.abortReason?.trim()
-    if (result.score == null || hinweis || abbruch) {
-      unbrauchbar.add(testSlug)
-      out.push({ grundlage: 'entwicklung', art: 'nicht_vergleichbar', testSlug, performedAt, hinweis: abbruch ? 'staerken.abgebrochen' : hinweis })
-      continue
-    }
-    frisch.add(testSlug)
     const evaluation = evaluateResult(results, result, { context, goal: profile.testGoals?.[testSlug], maxAge })
     const { development, goal } = evaluation
     if (development.available) {
@@ -125,17 +156,90 @@ export function staerkenProfil(
         else out.push({ grundlage: 'entwicklung', art: reliable.verdict === 'within_noise' ? 'unveraendert' : 'ohne_urteil', testSlug, performedAt })
       }
     }
-    // Schon beim Ausgangswert erfüllt ist kein Erfolg (wie in der Zielanzeige am Test).
-    if (goal.available && !goal.variantUnclear && !(goal.progress.reached && goal.progress.metAtStart)) {
-      out.push({
-        grundlage: 'ziel', art: goal.progress.reached ? 'staerke' : 'moeglichkeit', testSlug, performedAt,
-        progress: goal.progress, knapp: goal.certainty === 'within_noise',
-      })
-    }
     const vergleich = erster(evaluation)
+    let unklar: { progress: GoalProgress; knapp: boolean } | null = null
+    // Schon beim Ausgangswert erfüllt ist kein Erfolg (wie in der Zielanzeige am Test).
+    if (goal.available && !(goal.progress.reached && goal.progress.metAtStart)) {
+      const ziel = { progress: goal.progress, knapp: goal.certainty === 'within_noise' }
+      if (!goal.variantUnclear) out.push({ grundlage: 'ziel', art: goal.progress.reached ? 'staerke' : 'moeglichkeit', testSlug, performedAt, ...ziel })
+      else if (!goal.progress.reached) unklar = ziel
+    }
     if (vergleich) {
       out.push({ grundlage: 'vergleich', art: etikettAusVergleich(vergleich) ?? 'lage', testSlug, performedAt, vergleich })
     }
+    return unklar
+  }
+
+  const rueckschritt = (a: Aussage) =>
+    a.grundlage === 'entwicklung' && (a.art === 'moeglichkeit' || (a.art === 'gehalten' && a.held.verdict === 'worse'))
+
+  /** Was an einem Stand offen ist, als Hinweis statt als Befund. */
+  function ruhen(stand: StoredResult, grund: RuhtGrund) {
+    const { testSlug, performedAt } = stand
+    const da: Aussage[] = []
+    const unklar = befunde(stand, da)
+    if (da.some(rueckschritt)) ruhend.push({ art: 'rueckschritt', testSlug, performedAt, grund })
+    const offenesZiel = da.find((a) => a.grundlage === 'ziel' && a.art === 'moeglichkeit')
+    const ziel = offenesZiel?.grundlage === 'ziel' ? { progress: offenesZiel.progress, knapp: offenesZiel.knapp } : unklar
+    if (ziel) ruhend.push({ art: 'ziel', testSlug, performedAt, grund, ...ziel })
+  }
+
+  /**
+   * Ein Rückschritt aus einer anders erfassten Reihe (etwa vor dem Wechsel des
+   * Messverfahrens), solange die neue noch kein Urteil trägt.
+   */
+  function frueher(stand: StoredResult) {
+    if (ruhend.some((x) => x.art === 'rueckschritt' && x.testSlug === stand.testSlug)) return
+    const reihe = new Set(earlierComparable(results, stand).map((r) => r.id))
+    const vorher = results
+      .filter((r) => r.testSlug === stand.testSlug && r.performedAt < stand.performedAt && r.score != null && !incomparableReason(r) && !reihe.has(r.id))
+      .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
+    if (!vorher) return
+    const { development } = evaluateResult(results, stand, { context, maxAge })
+    if (development.available && !['too_few', 'equipment'].includes(development.assessment.reliable.reason ?? '')) return
+    const da: Aussage[] = []
+    befunde(vorher, da)
+    if (da.some(rueckschritt)) ruhend.push({ art: 'rueckschritt', testSlug: vorher.testSlug, performedAt: vorher.performedAt, grund: zuAlt(vorher, asOf, maxAge) ? 'zu_alt' : 'nicht_vergleichbar' })
+  }
+
+  for (const result of neueste(results)) {
+    const { testSlug, performedAt } = result
+    const hinweis = incomparableReason(result)
+    // Abgebrochen: die Zahl gibt weder Ziel- noch Entwicklungsbefund.
+    const abbruch = !notAborted(result)
+    const brauchbar = result.score != null && !hinweis && !abbruch
+    const stand = staende.get(testSlug)
+    // Zu alt gemessen: weder Stärke noch Möglichkeit, die Anforderung unten nennt es.
+    if (zuAlt(result, asOf, maxAge)) {
+      alt.set(testSlug, performedAt)
+      if (stand) {
+        ruhen(stand, 'zu_alt')
+        frueher(stand)
+      }
+      continue
+    }
+    if (!brauchbar) {
+      unbrauchbar.add(testSlug)
+      out.push({ grundlage: 'entwicklung', art: 'nicht_vergleichbar', testSlug, performedAt, hinweis: abbruch ? 'staerken.abgebrochen' : hinweis })
+      if (!stand) continue
+      // Ein Abbruch löscht nichts Bestehendes: der Stand davor (`latestStand`) gilt
+      // weiter, mit seinem Datum. Aus dem Abbruch selbst entsteht nichts.
+      const davor = latestStand(results.filter((r) => r.testSlug === testSlug && r.score != null).sort((a, b) => b.performedAt.localeCompare(a.performedAt)))
+      const grund = abbruch && davor === stand ? ruhtGrund(results, stand, asOf, maxAge) : zuAlt(stand, asOf, maxAge) ? 'zu_alt' : 'nicht_vergleichbar'
+      if (grund) ruhen(stand, grund)
+      else {
+        const da: Aussage[] = []
+        const unklar = befunde(stand, da)
+        out.push(...da.filter((a) => a.art !== 'unveraendert' && a.art !== 'ohne_urteil'))
+        if (unklar) ruhend.push({ art: 'ziel', testSlug, performedAt: stand.performedAt, grund: 'nicht_vergleichbar', ...unklar })
+      }
+      frueher(stand)
+      continue
+    }
+    frisch.add(testSlug)
+    const unklar = befunde(result, out)
+    if (unklar) ruhend.push({ art: 'ziel', testSlug, performedAt, grund: 'nicht_vergleichbar', ...unklar })
+    frueher(result)
   }
 
   const discipline = disciplineById(profile.disciplineId ?? null)
@@ -159,12 +263,16 @@ export function staerkenProfil(
 
   // Nach Grundlage geordnet, darin neueste Messung zuerst (stabil aus `neueste`).
   const order = ['entwicklung', 'ziel', 'vergleich', 'anforderung']
-  out.sort((a, b) => order.indexOf(a.grundlage) - order.indexOf(b.grundlage))
+  const datum = (a: Aussage) => (a.grundlage === 'anforderung' ? '' : a.performedAt)
+  out.sort((a, b) => order.indexOf(a.grundlage) - order.indexOf(b.grundlage) || datum(b).localeCompare(datum(a)))
+  ruhend.sort((a, b) => b.performedAt.localeCompare(a.performedAt))
+  const zielGesetzt = Object.entries(profile.testGoals ?? {}).some(([slug, goal]) => getTest(slug) && Number.isFinite(goal))
   const staerken = out.filter((a) => a.art === 'staerke')
   const moeglichkeiten = out.filter((a) => a.art === 'moeglichkeit')
   const counts = new Map<string, number>()
   for (const r of results) if (r.score != null) counts.set(r.testSlug, (counts.get(r.testSlug) ?? 0) + 1)
   return {
+    ruhend,
     staerken,
     moeglichkeiten,
     fortschritte: out.filter((a) => a.art === 'fortschritt'),
@@ -175,8 +283,18 @@ export function staerkenProfil(
       staerken.length || moeglichkeiten.length ? null
         : frisch.size === 0 ? (unbrauchbar.size ? 'wiederholen' : alt.size ? 'veraltet' : 'messen')
           // Hält eine Veränderung an, stünde «erst dann zeigt sich eine Veränderung» dagegen.
-          : !out.some((a) => a.art === 'gehalten') && [...frisch].some((slug) => (counts.get(slug) ?? 0) < 2) ? 'wiederholen' : 'ziel',
+          : !out.some((a) => a.art === 'gehalten') && [...frisch].some((slug) => (counts.get(slug) ?? 0) < 2) ? 'wiederholen'
+            // «Setze ein Ziel» nur, wenn wirklich keines da ist und nichts ruht.
+            : ruhend.length ? 'ruhend' : zielGesetzt ? 'leer' : 'ziel',
   }
+}
+
+/** Alle offenen eigenen Ziele, ob aktuell gewertet (`ruht: null`) oder ruhend; neueste Messung zuerst. */
+export function offeneZiele(profil: StaerkenProfil) {
+  return [
+    ...profil.moeglichkeiten.flatMap((a) => (a.grundlage === 'ziel' ? [{ testSlug: a.testSlug, performedAt: a.performedAt, progress: a.progress, ruht: null as RuhtGrund | null }] : [])),
+    ...profil.ruhend.flatMap((a) => (a.art === 'ziel' ? [{ testSlug: a.testSlug, performedAt: a.performedAt, progress: a.progress, ruht: a.grund as RuhtGrund | null }] : [])),
+  ].sort((a, b) => b.performedAt.localeCompare(a.performedAt))
 }
 
 export interface Moeglichkeit {

@@ -1,10 +1,10 @@
 import { expect, test, type Page } from '@playwright/test'
-import { compareAssessments, performanceBalance, testTrend } from '../src/domain/analytics'
+import { compareAssessments, testTrend } from '../src/domain/analytics'
 import { answer } from '../src/domain/askKydon'
 import { changeReport, comparableResults, MIN_POINTS_FOR_VERDICT, missingForError, typicalErrorPercent } from '../src/domain/change'
 import { flagsFor } from '../src/domain/flags'
 import { personalBests } from '../src/domain/historyQuery'
-import { performanceScore } from '../src/domain/performanceScore'
+import { axesByBasis } from '../src/domain/comparisonBasis'
 import { CONDITION_FIELDS, sameProtocol } from '../src/domain/protocolMatch'
 import { athleteToday } from '../src/domain/performanceView'
 import { assessPerformance } from '../src/domain/performanceAssessment'
@@ -65,21 +65,10 @@ test.describe('Gemeinsame Grundlage', () => {
   const rated = (axisId: string, score: number, b: AxisBasis): RadarAxis =>
     ({ axisId, dimension: null, score, testCount: 1, latestPerformedAt: '2026-05-01', hasData: true, basis: b, otherBasisTests: 0 })
 
-  test('kein Gesamtwert über verschiedene Gruppen oder Belegarten', () => {
+  test('Achsen gegen verschiedene Gruppen bleiben getrennt', () => {
     const [a, b] = [basis('A'), basis('B')]
-    const mixed = performanceScore([rated('endurance', 90, a), rated('power', 20, b), rated('max_strength', 50, a)])
-    expect(mixed).toMatchObject({ value: null, ratedAxes: 2, otherBasisAxes: 1, basisCount: 2 })
-    const same = performanceScore([rated('endurance', 90, a), rated('power', 20, b), rated('max_strength', 50, a), rated('strength_endurance', 40, a)])
-    expect(same).toMatchObject({ value: 60, provisional: true })
-    const estimated = basis('A', 'model')
-    expect(performanceScore([rated('endurance', 90, estimated), rated('max_strength', 50, estimated), rated('power', 40, estimated)]).provisional).toBe(true)
-  })
-
-  test('stärkste und schwächste Achse stammen aus derselben Gruppe', () => {
-    const [a, b] = [basis('A'), basis('B')]
-    const balance = performanceBalance([rated('endurance', 60, a), rated('power', 1, b), rated('max_strength', 40, a)])
-    expect(JSON.stringify(balance)).toContain('max_strength')
-    expect(JSON.stringify([balance.strongest, balance.weakest])).not.toContain('power')
+    const groups = axesByBasis([rated('endurance', 60, a), rated('power', 1, b), rated('max_strength', 40, a)])
+    expect(groups.map((g) => g.map((x) => x.axisId))).toEqual([['endurance', 'max_strength'], ['power']])
   })
 })
 
@@ -174,7 +163,6 @@ test.describe('Persönlicher Vergleich ohne Norm', () => {
     const view = athleteToday({ profile, results: list, workouts: [] }, new Date('2026-12-01T00:00:00Z'))
     const row = view.dimensions.find((d) => d.personal != null)!
     expect(row).toMatchObject({ status: 'noReference', score: null, basis: null, personal: 88 })
-    expect(view.strongest).toBeNull()
   })
 
   test('Bildschirme: Ergebnis, Testseite und Leistungsprofil tragen den Vergleich ohne Norm, 320 px ohne Überlauf', async ({ page }) => {
@@ -195,6 +183,8 @@ test.describe('Persönlicher Vergleich ohne Norm', () => {
     await expect(page.getByTestId('development-baseline')).toBeVisible()
 
     await page.goto('/tests/plank_hold/details', { waitUntil: 'domcontentloaded' })
+    // Die lange Auswertung liegt auf der Vorbereitungsseite einen Tipp weit weg.
+    await page.getByTestId('test-development').locator('> summary').click()
     await expect(page.getByTestId('development')).toBeVisible()
     await expect(page.getByTestId('history-protocol')).toContainText('1')
     await fits()
@@ -203,8 +193,9 @@ test.describe('Persönlicher Vergleich ohne Norm', () => {
     await expect(page.getByTestId('history-protocol')).toContainText('1')
 
     await page.goto('/performance', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('perf-dimensions')).toContainText('88,0 % deiner Bestleistung')
+    await page.getByRole('radio', { name: 'Vergleich' }).click()
     await page.getByRole('radio', { name: 'Bestleistung' }).click()
+    await expect(page.getByTestId('perf-dimensions')).toContainText('88,0 % deiner Bestleistung')
     await expect(page.getByRole('radio', { name: 'Bestleistung' })).toHaveAttribute('aria-checked', 'true')
     await expect(page.getByTestId('performance-screen')).toContainText('gegen persönliche Bestleistung')
     await fits()

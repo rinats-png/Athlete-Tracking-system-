@@ -180,6 +180,6 @@ test.describe('Bildschirm in Neuseeland', () => {
     await page.locator('#messdatum').fill(DAY)
     await page.getByLabel(/^Gewicht/).fill('120')
     await page.getByLabel(/^Wiederholungen/).fill('1')
-    await expect(page.locator('li:has(span.readout)', { hasText: 'Relativkraft' })).toContainText('1,50')
+    await expect(page.locator('li:has(span.readout)', { hasText: 'Relativkraft' })).toContainText(/1,50?\s*kg\/kg/)
   })
 })

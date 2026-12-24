@@ -1,8 +1,8 @@
-import { Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Outlet, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import { screenKeyFor } from '@/routes/screenKey'
 import { AppHeader } from '@/features/dashboard/AppHeader'
 import { BottomNav, dockItemsFor, dockKeyForPath, headerProfileFor, navItemsFor, navKeyForPath, pathForNavKey } from '@/features/dashboard/BottomNav'
-import { Fragment, lazy, Suspense, useEffect, useState } from 'react'
+import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { loadExtra } from '@/i18n'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { useTranslation } from 'react-i18next'
@@ -63,7 +63,19 @@ const askable = (r: { ask: boolean; noticed?: boolean; day: string }) => r.ask &
 export function AppShell() {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
+  /*
+   * Eine neue Seite beginnt oben. «Zurück» überlässt die Stelle dem Browser,
+   * ein Sprungziel (`#…`) der Zielseite; ein Wechsel nur der Adressangaben
+   * (`?q=`) ist keine neue Seite.
+   */
+  const navigation = useNavigationType()
+  const shownPath = useRef(pathname)
+  useLayoutEffect(() => {
+    if (shownPath.current === pathname) return
+    shownPath.current = pathname
+    if (navigation !== 'POP' && !hash) window.scrollTo(0, 0)
+  }, [pathname, hash, navigation])
   const [news] = useState(() => pendingReleases().length > 0)
   // Erststart: die App-Hülle steht, jetzt ist der aktuelle Stand «gesehen».
   useEffect(() => {
@@ -136,14 +148,14 @@ export function AppShell() {
           // reserviert, damit der letzte Inhalt nicht darunter liegt.
           // Seitliche sichere Bereiche: im Querformat liegen sonst die ersten
           // Zeichen jeder Zeile unter der abgerundeten Ecke.
-          'mx-auto w-full max-w-6xl flex-1 py-5 ' +
+          'mx-auto w-full max-w-6xl flex-1 pt-2 pb-5 lg:pt-5 ' +
           'pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] ' +
           'sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] ' +
           'pb-[calc(var(--bottom-nav-h)+env(safe-area-inset-bottom)+1.5rem)] lg:pb-8'
         }
       >
         {storageBlocked && (
-          <p role="alert" data-testid="storage-blocked" className="mb-4 border-l-2 border-critical bg-critical/10 px-3 py-2 text-[13px] text-ink-secondary">
+          <p role="alert" data-testid="storage-blocked" className="mb-4 rounded-[14px] bg-critical/10 px-3.5 py-3 text-[13px] text-ink-secondary">
             {t('storage.blocked')}
           </p>
         )}

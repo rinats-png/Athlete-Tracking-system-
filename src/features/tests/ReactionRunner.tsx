@@ -199,7 +199,7 @@ export function ReactionRunner({ mode, results, slug, onResult }: { mode: Reacti
           <p className="mt-1 text-[12px] text-ink-secondary">{t('reaction.discarded', { early: summary.falseStarts, fast: summary.anticipations, slow: summary.timeouts, wrong: summary.errors, out: summary.outliers })}</p>
         </div>
       )}
-      <p className="mt-3 text-[11px] text-ink-muted">{t('reaction.noNorms')}</p>
+      <p className="mt-3 text-[12px] text-ink-muted">{t('reaction.noNorms')}</p>
     </div>
   )
 }

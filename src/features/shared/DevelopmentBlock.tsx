@@ -30,11 +30,12 @@ const TONE = { better: 'text-good', worse: 'text-critical', within_noise: 'text-
  * wohin die Reihe zeigt und wo der Wert gegenüber anderen steht — vier
  * getrennte Aussagen.
  */
-export function DevelopmentBlock({ results, result, chart = true, hideReference = false, stateShown = false, className }: { results: StoredResult[]; result: StoredResult; /** Kurve ab der dritten Messung; aus, wo schon eine steht. */ chart?: boolean; /** Ohne jede Vergleichsgruppe steht der Grund schon daneben. */ hideReference?: boolean; /** Der Hinweis auf den Referenzstand steht schon daneben. */ stateShown?: boolean; className?: string }) {
+export function DevelopmentBlock({ results, result, chart = true, hideReference = false, stateShown = false, retest = true, className }: { results: StoredResult[]; result: StoredResult; /** Kurve ab der dritten Messung; aus, wo schon eine steht. */ chart?: boolean; /** Ohne jede Vergleichsgruppe steht der Grund schon daneben. */ hideReference?: boolean; /** Der Hinweis auf den Referenzstand steht schon daneben. */ stateShown?: boolean; /** Der Hinweis zum Wiederholen; aus, wo eine eigene Karte dafür steht. */ retest?: boolean; className?: string }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data, coachMaxAge } = useAppData()
   const a = useMemo(() => assessPerformance(results, result, { context: ratingContextOf(data.profile), maxAge: coachMaxAge }), [results, result, data.profile, coachMaxAge])
+  const units = data.profile.unitSystem
   const [picked, setPicked] = useState<ComparisonKey | null>(null)
   if (result.score == null) return null
 
@@ -42,7 +43,7 @@ export function DevelopmentBlock({ results, result, chart = true, hideReference 
   if (notComparable) {
     return (
       <section className={className} data-testid="development" data-stage="none" aria-label={t('development.title')}>
-        <h3 className="label-tag">{t('development.title')}</h3>
+        <h2 className="label-tag">{t('development.title')}</h2>
         <p className="mt-2 text-[13px] leading-relaxed" data-testid="development-not-comparable">{t(notComparable)}</p>
       </section>
     )
@@ -56,11 +57,11 @@ export function DevelopmentBlock({ results, result, chart = true, hideReference 
   const missing = a.comparisons.filter((c) => !c.available && !(hideReference && c.reason === 'no_reference'))
   const main = a.reliable.comparedTo
   const selected = offered.find((c) => c.key === picked) ?? offered.find((c) => c.key === main) ?? offered[0] ?? null
-  const dated = (value: number, at: string) => `${formatDifference(slug, value, locale, { near: value, signed: false })} · ${formatDate(at, locale)}`
+  const dated = (value: number, at: string) => `${formatDifference(slug, value, locale, { near: value, signed: false, units })} · ${formatDate(at, locale)}`
 
   return (
     <section className={className} data-testid="development" data-stage={a.stage} aria-label={t('development.title')}>
-      <h3 className="label-tag">{t('development.title')}</h3>
+      <h2 className="label-tag">{t('development.title')}</h2>
       <p className="mt-0.5 text-[12px] text-ink-muted" data-testid="development-count">
         {t('development.count', { count: a.count })}
         {otherShown > 0 && ` ${t('development.otherProtocol', { count: otherShown })}`}
@@ -69,25 +70,28 @@ export function DevelopmentBlock({ results, result, chart = true, hideReference 
 
       {a.stage === 'first' && (
         <div className="mt-2 space-y-1.5 text-[13px] leading-relaxed">
-          <p data-testid="development-baseline">{t('development.first', { value: formatResultValue(result, locale), date: formatDate(result.performedAt, locale) })}</p>
+          <p data-testid="development-baseline">{t('development.first', { value: formatResultValue(result, locale, units), date: formatDate(result.performedAt, locale) })}</p>
         </div>
       )}
 
       {/* Wann wieder messen gehört zu jeder Messung, nicht nur zur ersten. */}
-      <p className="mt-2 text-[13px] leading-relaxed text-ink-secondary" data-testid="development-retest">
-        {data.profile.reminderIntervalDays[slug] == null
-          ? t('development.retest')
-          : t('development.retestOwn', { days: data.profile.reminderIntervalDays[slug] })}{' '}
-        <Link to={`/verlauf/erinnerungen?test=${slug}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">
-          {t('result.planRetest')}
-        </Link>
-      </p>
+      {retest && (
+        <p className="mt-2 text-[13px] leading-relaxed text-ink-secondary" data-testid="development-retest">
+          {data.profile.reminderIntervalDays[slug] == null
+            ? t('development.retest')
+            : t('development.retestOwn', { days: data.profile.reminderIntervalDays[slug] })}{' '}
+          <Link to={`/verlauf/erinnerungen?test=${slug}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">
+            {t('result.planRetest')}
+          </Link>
+        </p>
+      )}
 
       {offered.length > 1 && (
         <div className="mt-3">
           <p className="text-[12px] text-ink-secondary" aria-hidden>{t('development.compareWith')}</p>
+          {/* Am Telefon zwei je Zeile; ein Wort, das nicht passt, bekommt die ganze Zeile und bricht erst dann an der Wortgrenze. */}
           <SegmentedControl<ComparisonKey>
-            className="mt-1"
+            className="mt-1 [&>button]:px-2 [&>button]:text-[13px] max-sm:[&>button]:basis-auto max-sm:[&>button]:min-w-[45%]"
             label={t('development.compareWith')}
             value={selected!.key}
             onChange={setPicked}
@@ -169,25 +173,27 @@ export function DevelopmentBlock({ results, result, chart = true, hideReference 
 function OwnComparison({ a, option, result }: { a: PerformanceAssessment; option: ComparisonOption; result: StoredResult }) {
   const { t } = useTranslation()
   const locale = useLocale()
+  const units = useAppData().data.profile.unitSystem
   const slug = result.testSlug
   const { key, base } = option
   const verdict = option.verdict
-  const tone = verdict ? TONE[verdict] : 'text-ink-secondary'
+  // Besser/schlechter-Farbe nur, wenn auch die belastbare Einordnung ein Urteil hat (Regel 7).
+  const tone = verdict && a.reliable.verdict ? TONE[verdict] : 'text-ink-secondary'
   const { literature } = option
-  const limit = formatLimit(slug, option, locale)
-  const value = base ? formatDifference(slug, base.value, locale, { near: base.value, signed: false }) : ''
+  const limit = formatLimit(slug, option, locale, units)
+  const value = base ? formatDifference(slug, base.value, locale, { near: base.value, signed: false, units }) : ''
 
   return (
     <>
       <p className="text-[12px] text-ink-secondary">{t('development.observed')}</p>
       <p className={`readout text-[24px] leading-tight tabular-nums ${tone}`} data-testid="development-change">
-        {formatChange(slug, option, locale)}
+        {formatChange(slug, option, locale, { units })}
       </p>
       <p className="mt-0.5 text-[13px]" data-testid="self-comparison">
         {key === 'longterm'
           ? t('development.base.longterm', { count: a.tendency!.points, days: a.tendency!.spanDays })
           : t(`development.base.${key}`, { value, count: base!.count, date: formatDate(base!.from, locale), to: formatDate(base!.to, locale), days: a.observed?.days ?? 0 })}
-        {option.changePercent != null && key !== 'longterm' && ` · ${formatDifference(slug, option.difference!, locale, { near: base!.value })}`}
+        {option.changePercent != null && key !== 'longterm' && ` · ${formatDifference(slug, option.difference!, locale, { near: base!.value, units })}`}
       </p>
       <DirectionNote slug={slug} />
 
@@ -269,7 +275,8 @@ function OtherComparison({ option, rated }: { option: ComparisonOption; rated: P
 function Notes({ a, slug }: { a: PerformanceAssessment; slug: string }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const value = (v: number) => formatDifference(slug, v, locale, { near: v, signed: false })
+  const units = useAppData().data.profile.unitSystem
+  const value = (v: number) => formatDifference(slug, v, locale, { near: v, signed: false, units })
   const label = { surface: 'context.surface', equipment: 'context.equipment', timeOfDay: 'context.timeOfDay', trainingStatus: 'context.trainingStatus', temperatureC: 'context.temperature' } as const
   const notes = [
     (a.stage === 'second' || a.stage === 'early') && { id: 'few', text: t('development.few', { count: a.count }) },

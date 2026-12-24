@@ -48,7 +48,10 @@
   --ink-secondary: #47524B;
   --ink-muted: #59655E;
   /* Kennung über Titeln (Messwert der Vorschau #527161, für AA auf allen Flächen leicht dunkler). */
-  --eyebrow: #4C6A5A;
+  --eyebrow: #146A43;
+  /* Seiten- und Abschnittstitel: sehr dunkles Tannengrün. */
+  --title: #10291D;
+  --avatar-ring: #FFFFFF;
 
   /* Linien. */
   --line: #E1E5DD;
@@ -159,6 +162,8 @@
   --k-shade: rgb(30 55 40 / 0.16);
   --k-veil: rgb(244 244 239 / 0.66);
   --k-photo-base: radial-gradient(75% 95% at 96% 0%, rgb(184 246 148 / 0.16), transparent 62%), linear-gradient(135deg, #173228, #0D1F19 55%, #12261E);
+  /* Dunkle Bildkarte (SportHero, .measure-hero): in beiden Themen gleich. */
+  --k-sport-hero: radial-gradient(90% 100% at 85% 20%, #2A5C47, transparent 70%), linear-gradient(135deg, #17412F, #0C241B);
   --k-veil-top: rgb(244 244 239 / 0.38);
   --k-solid: #FDFDFB;
   --k-cover: rgb(253 254 251 / 0.94);
@@ -192,8 +197,8 @@
   --radius-sm:   12px;
   --radius-md:   16px;
   --radius:      16px;
-  --radius-card: 24px;
-  --radius-hero: 32px;
+  --radius-card: 20px;
+  --radius-hero: 24px;
   --radius-pill: 999px;
 
   /* Schatten: warm getönt, drei Stufen. Jede Stufe ist räumlich gebaut:
@@ -237,7 +242,9 @@
     --ink: #F1F4EF;
     --ink-secondary: #D8E0DA;
     --ink-muted: #ADBAB1;
-    --eyebrow: #A9C9B4;
+    --eyebrow: #A9D9B8;
+  --title: #F1F4EF;
+  --avatar-ring: #5C7F6B;
     --line: #2E3D33;
     --line-strong: #7F9085;
     --grid: #26342B;
@@ -340,7 +347,9 @@
   --ink: #F1F4EF;
   --ink-secondary: #D8E0DA;
   --ink-muted: #ADBAB1;
-  --eyebrow: #A9C9B4;
+  --eyebrow: #A9D9B8;
+  --title: #F1F4EF;
+  --avatar-ring: #5C7F6B;
   --line: #2E3D33;
   --line-strong: #7F9085;
   --grid: #26342B;
@@ -482,9 +491,22 @@
   --spacing-bottom-nav: var(--bottom-nav-h);
 }
 
-* {
-  border-color: var(--line);
+/* In der Grundebene, damit die Klassen gewinnen: ausserhalb jeder Ebene überstimmte
+   diese Regel jede Rahmenfarbe der App (border-accent, border-warning, border-line-strong …). */
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  /* In der Grundebene: Farbklassen am Titel gewinnen weiterhin. */
+  h1 { color: var(--title); }
 }
+
+/* Eingabefelder: Rahmen mit mindestens 3:1 zur Karte (WCAG 1.4.11). Eigene
+   Klasse ausserhalb der Ebenen, weil die Regel oben sonst jede Rahmenfarbe
+   aus den Hilfsklassen übertrifft. */
+.field-box { border-color: var(--line-strong); }
+.field-box:is(:focus, :focus-within) { border-color: var(--accent); }
+.field-box:is([aria-invalid='true'], [data-invalid]) { border-color: var(--critical); }
 
 html {
   -webkit-text-size-adjust: 100%;
@@ -511,6 +533,11 @@ body {
   transition: color 0.5s ease;
 }
 
+/* Ein Wort, das breiter ist als seine Karte (doppelte Schriftgrösse, 320 px), bricht, statt die Seite zu verschieben. */
+main { overflow-wrap: break-word; }
+/* Messwerte nie: «180,0 k|g» liest sich als anderer Wert. */
+.readout, .k-value { overflow-wrap: normal; }
+
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
@@ -528,30 +555,58 @@ body {
   font-size: 12.5px;
   letter-spacing: 0.01em;
   color: var(--ink-secondary);
+  hyphens: auto;
 }
 
 /* Kennung über dem Seitentitel und über Wertkarten (Vorschau 17B):
    gesperrte Versalien, leise grün. */
 .eyebrow {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.5;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--eyebrow-ink, var(--eyebrow));
   overflow-wrap: anywhere;
+  hyphens: auto;
+  /* Kurze Wörter («Gemessen») rutschen ganz in die nächste Zeile. */
+  hyphenate-limit-chars: 12 4 4;
 }
+/* Kleiner Strich davor: Schmuck als Pseudoelement, für Vorleser leer. */
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  margin-inline-end: 8px;
+  border-radius: 2px;
+  vertical-align: 0.2em;
+  background: currentColor;
+}
+@media (forced-colors: active) { .eyebrow::before { background: CanvasText; } }
 
 /* Auf dunklen Karten ist die Aktionsfläche Limette (in beiden Modi). */
-.deep-card, .measure-hero, .photo-card {
+.deep-card, .measure-hero, .photo-card, .sport-hero {
   --k-action: linear-gradient(142deg, #BEF79C, #B2F08C);
   --k-action-ink: #13261A;
   --k-action-edge: rgb(255 255 255 / 0.4);
 }
 
+/* Dunkle Karten: Schriftrollen auf Tannengrün, Fokus in Limette. */
+.deep-card, .measure-hero, .sport-hero {
+  --eyebrow-ink: var(--k-deep-accent);
+  /* Schriftrollen auf dunklem Grund: gemeinsame Bausteine (InfoNote, MetricMeta) bleiben lesbar. */
+  --ink: var(--k-deep-ink);
+  --ink-secondary: var(--k-deep-soft);
+  --ink-muted: var(--k-deep-soft);
+  --accent-text: var(--k-deep-accent);
+  --warning: #FFD9A0;
+  --line: rgb(255 255 255 / 0.16);
+  --title: #FFFFFF;
+  --focus: var(--k-deep-accent);
+}
 /* Dunkelgrüne Wertkarte (Vorschau 17B «Dein Ergebnis»): in beiden Themes dunkel. */
 .deep-card {
-  --eyebrow-ink: var(--k-deep-accent);
   background: var(--k-deep);
   color: var(--k-deep-ink);
   border-radius: var(--radius-card);
@@ -559,17 +614,40 @@ body {
 }
 @media (forced-colors: active) { .deep-card { border: 1px solid CanvasText; } }
 
-/* Hauptkarte der Übersicht (Vorschau 17B): Testbild rechts, Schleier von
-   links, Schrift immer hell — auch ohne Bild (offline) lesbar. */
+/* Helle Fläche in einer dunklen Karte (Aufklapper der Stationskarte): dort
+   gelten wieder die Schriftrollen der Seite, gemerkt am Wurzelelement. */
+:root {
+  --page-ink: var(--ink);
+  --page-ink-secondary: var(--ink-secondary);
+  --page-ink-muted: var(--ink-muted);
+  --page-accent-text: var(--accent-text);
+  --page-warning: var(--warning);
+  --page-line: var(--line);
+  --page-eyebrow: var(--eyebrow);
+}
+.on-page {
+  --ink: var(--page-ink);
+  --ink-secondary: var(--page-ink-secondary);
+  --ink-muted: var(--page-ink-muted);
+  --accent-text: var(--page-accent-text);
+  --warning: var(--page-warning);
+  --line: var(--page-line);
+  --eyebrow-ink: var(--page-eyebrow);
+}
+
+/* Hauptkarte der Übersicht: dieselbe Bildsprache wie .sport-hero — Testbild
+   auf Tannengrün, ruhiger Verlauf unter der Schrift, auch ohne Bild (offline)
+   lesbar. */
 .measure-hero {
   --eyebrow-ink: var(--k-deep-accent);
   position: relative;
   overflow: hidden;
   isolation: isolate;
   color: #fff;
-  background: var(--k-photo-base);
+  background: var(--k-testbild-base);
   border-radius: var(--radius-hero);
   box-shadow: var(--elev-2);
+  min-height: 215px;
 }
 .measure-hero__img {
   position: absolute;
@@ -586,10 +664,66 @@ body {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(100deg, rgb(7 18 13 / 0.88) 18%, rgb(7 18 13 / 0.62) 55%, rgb(7 18 13 / 0.18));
+  background: linear-gradient(90deg, rgb(10 36 27 / 0.82), rgb(10 36 27 / 0.6) 45%, rgb(10 36 27 / 0) 85%);
   pointer-events: none;
 }
 @media (forced-colors: active) { .measure-hero { border: 1px solid CanvasText; } .measure-hero__img, .measure-hero::before { display: none; } }
+
+/* Testbilder sind auf Schwarz angelegt. Negativ multipliziert auf Tannengrün
+   wird aus dem Schwarz die Farbe der Wertkarte, das Motiv bleibt hell. */
+:root { --k-testbild-base: radial-gradient(90% 120% at 82% 20%, #2F6B52, transparent 70%), linear-gradient(135deg, #1B4A3A, #123528); }
+.k-testbild { mix-blend-mode: screen; filter: contrast(1.08) brightness(1.18); }
+.k-testbild-grund { background: var(--k-testbild-base); isolation: isolate; overflow: hidden; }
+.photo-card:has(> .k-testbild) { background: var(--k-testbild-base); }
+.photo-card:has(> .k-testbild)::before { background: linear-gradient(20deg, rgb(15 48 37 / 0.92) 10%, rgb(15 48 37 / 0.45) 55%, rgb(15 48 37 / 0)); }
+@media (forced-colors: active) { .k-testbild { mix-blend-mode: normal; filter: none; } }
+
+/* Dunkle Bildkarte mit Sportmotiv (components/ui/SportHero.tsx). Das Motiv
+   ist auf Schwarz angelegt: negativ multipliziert wird daraus Tannengrün. */
+.sport-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 16px;
+  min-height: 215px; padding: 18px;
+  border-radius: var(--radius-hero); box-shadow: var(--elev-2);
+  background: var(--k-sport-hero);
+  color: #fff;
+}
+.sport-hero__img {
+  position: absolute; z-index: -2; pointer-events: none;
+  /* Schmal genug, dass die ganze Figur zu sehen ist, nicht nur ein Ausschnitt. */
+  top: 0; right: 0; height: 100%; width: 60%; object-fit: cover; object-position: 50% 45%;
+  mix-blend-mode: screen; filter: brightness(1.38) contrast(1.1);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%); mask-image: linear-gradient(90deg, transparent, #000 35%);
+}
+.sport-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgb(10 36 27 / 0.55), rgb(10 36 27 / 0.28) 45%, rgb(10 36 27 / 0) 75%);
+}
+/* Schleier, der mit dem Textblock wächst: die Schrift steht auch über dem
+   hellsten Bildteil auf mindestens 0,68 Tannengrün (Kontrast über 4,5:1). */
+.hero-copy { position: relative; align-self: stretch; }
+.hero-copy::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: -36px -18px -18px;
+  background: linear-gradient(rgb(10 36 27 / 0), rgb(10 36 27 / 0.68) 36px, rgb(10 36 27 / 0.84) 80%);
+}
+@media (min-width: 640px) {
+  .sport-hero { min-height: 300px; padding: 28px; }
+  .sport-hero__img { width: 45%; right: 3%; object-position: 50% 45%; filter: brightness(1.15) contrast(1.08); -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30%, #000 85%, transparent); }
+  /* Breit: der Schleier endet hinter der Textspalte, das Motiv bleibt frei. */
+  .hero-copy::before { inset: -36px -28px -28px; -webkit-mask-image: linear-gradient(90deg, #000 560px, transparent 800px); mask-image: linear-gradient(90deg, #000 560px, transparent 800px); }
+}
+@media (forced-colors: active) { .sport-hero { border: 1px solid CanvasText; } .sport-hero__img, .sport-hero::before, .hero-copy::before { display: none; } }
+
+/* Kennung auf Bildkarten: durchscheinende Pille mit Limettenpunkt. */
+.hero-chip {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+  padding: 6px 14px; border-radius: var(--radius-pill);
+  border: 1px solid rgb(255 255 255 / 0.22); background: rgb(8 28 20 / 0.72);
+  color: #fff; font-size: 13px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; hyphens: auto;
+}
+.hero-chip::before { content: ""; width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--k-deep-accent); }
+@media (forced-colors: active) { .hero-chip { border-color: CanvasText; } .hero-chip::before { background: CanvasText; } }
 
 /* Perzentil-Band (Vorschau 17B «Dein Vergleich»): Verlauf hell → Markengrün,
    der Wert als Ring darauf; die Zahl steht immer als Text daneben. */
@@ -600,18 +734,19 @@ body {
   border-radius: var(--radius-pill);
   background: linear-gradient(90deg, color-mix(in oklab, var(--k-green) 14%, var(--surface-sunken)), color-mix(in oklab, var(--k-green) 55%, var(--surface-sunken)) 55%, color-mix(in oklab, var(--k-green) 70%, #0c3b25));
 }
-.percentile-track__mark {
+.percentile-track__range {
   position: absolute;
   top: 50%;
-  width: 18px;
   height: 18px;
-  translate: -50% -50%;
+  min-width: 18px;
+  margin-inline: -9px;
+  translate: 0 -50%;
   border-radius: var(--radius-pill);
   border: 4px solid var(--surface-raised);
   background: var(--accent-text);
   box-shadow: 0 0 0 2px var(--accent-text);
 }
-@media (forced-colors: active) { .percentile-track { border: 1px solid CanvasText; } .percentile-track__mark { background: CanvasText; } }
+@media (forced-colors: active) { .percentile-track { border: 1px solid CanvasText; } .percentile-track__range { background: CanvasText; } }
 
 /* Messwerte. Tabellenziffern, damit Spalten und Verläufe nicht springen. */
 .readout {
@@ -622,10 +757,12 @@ body {
 
 /* Inter für Überschriften: normale Großschreibung, leicht verdichtet. */
 .font-display { letter-spacing: -0.02em; }
-h1.font-display { letter-spacing: -0.035em; }
+h1.font-display { letter-spacing: -0.04em; }
 h2.font-display { letter-spacing: -0.025em; }
 /* Abschnittstitel der Vorschau: 21 px, fett, eng. */
-.section-title { font-size: 21px; line-height: 1.25; font-weight: 700; letter-spacing: -0.025em; color: var(--ink); hyphens: auto; overflow-wrap: anywhere; }
+/* Zeichen schrumpfen in engen Zeilen nicht mit. */
+:where(svg.lucide) { flex-shrink: 0; }
+.section-title { font-size: 19px; line-height: 1.25; font-weight: 700; letter-spacing: -0.03em; color: var(--title); hyphens: auto; overflow-wrap: anywhere; }
 
 /* --- Flächen und Ebenen -------------------------------------------------
  *
@@ -739,6 +876,15 @@ h2.font-display { letter-spacing: -0.025em; }
   animation: rise var(--motion-slow) var(--ease-out) backwards;
   animation-delay: var(--rise-delay, 0ms);
 }
+
+/* Ruhige Rückmeldung am Messergebnis (erste Messung, Bestwert, Ziel,
+   bestätigter Fortschritt): einmal, 300 ms. */
+@keyframes k-feier {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.k-feier { animation: k-feier 300ms var(--ease-out) 150ms backwards; transform-origin: left center; }
+@media (prefers-reduced-motion: reduce) { .k-feier { animation: none; } }
 
 /* Das Referenzspektrum: die Achse zeichnet sich, dann erscheinen die Marken.
    Die Reihenfolge ist die Aussage — erst der Massstab, dann die Werte
@@ -1084,8 +1230,11 @@ h2.font-display { letter-spacing: -0.025em; }
 .report-head-no {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--accent-text);
+}
+@media print {
+  .report-head-no { font-size: 11px; }
 }
 .report-head-line {
   flex: 1;
@@ -1107,6 +1256,46 @@ h2.font-display { letter-spacing: -0.025em; }
 }
 
 /* Tabellen im Bericht: Zahlen rechts, Zeilen durch Haarlinien getrennt. */
+/* Einseiter am Telefon: Zeilen gestapelt statt Buchstabenspalten. Nur am
+   Bildschirm — der Druck bleibt eine Tabelle. */
+@media screen and (max-width: 639px) {
+  .report-stack,
+  .report-stack tbody,
+  .report-stack tr,
+  .report-stack tbody th,
+  .report-stack td {
+    display: block;
+  }
+  .report-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .report-stack tr {
+    padding: 0.4rem 0;
+  }
+  .report-stack.report-table tbody th,
+  .report-stack.report-table td {
+    border: 0;
+    padding: 0.1rem 0;
+    text-align: left;
+    white-space: normal;
+  }
+  .report-stack.report-table tbody tr {
+    border-bottom: 1px solid var(--line);
+  }
+  .report-stack.report-table tbody th {
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .report-stack td[data-label]::before {
+    content: attr(data-label) ': ';
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+}
 .report-table {
   width: 100%;
   border-collapse: collapse;
@@ -1134,6 +1323,11 @@ h2.font-display { letter-spacing: -0.025em; }
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
+}
+/* Nur die Zahl bleibt in einer Zeile: Erläuterungen darunter brechen um,
+   sonst schiebt die Vergleichsgruppe im Druck die letzte Spalte vom Blatt. */
+.report-table .num > span {
+  white-space: normal;
 }
 
 /* Die Wellen am Referenzspektrum (Ergebnisbildschirm).
@@ -1242,6 +1436,13 @@ h2.font-display { letter-spacing: -0.025em; }
     radial-gradient(70% 80% at 0% 30%, var(--k-reflex), transparent 70%),
     linear-gradient(20deg, rgb(15 17 20 / 0.86) 8%, rgb(15 17 20 / 0.42) 52%, rgb(15 17 20 / 0.04) 82%);
 }
+/* Bildkarte ohne Schrift: kein Kontrastverlauf, das Bild bleibt hell. */
+.photo-card--plain::before { content: none; }
+/* Waagrechte Filterbahn auf schmalen Geräten: rechts auslaufend, damit man
+   weitere Einträge erkennt. */
+@media (max-width: 639px) {
+  .rail-fade { padding-right: 28px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+}
 .photo-card::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
   background: linear-gradient(158deg, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.06) 30%, transparent 60%, rgb(255 255 255 / 0.12));
@@ -1276,6 +1477,14 @@ h2.font-display { letter-spacing: -0.025em; }
   background: var(--surface);
   border-top: 1px solid var(--line);
 }
+/* Aktiver Bereich: weiche Pille hinter dem Symbol. */
+.nav-pill { border-radius: var(--radius-pill); }
+[aria-current='page'] > .nav-pill { background: var(--k-tone-ok); color: var(--k-tone-ok-ink); }
+@media (forced-colors: active) { [aria-current='page'] > .nav-pill { outline: 2px solid CanvasText; outline-offset: -2px; } }
+
+/* Runde Tasten der Kopfzeile: helle Fläche auf dem Grund. */
+.header-orb { background: var(--surface-raised); color: var(--ink); box-shadow: var(--elev-1); border: 1px solid transparent; }
+@media (forced-colors: active) { .header-orb { border-color: CanvasText; } }
 @media (prefers-reduced-transparency: reduce) { .nav-glass { background: var(--k-solid); } }
 
 /* ==========================================================================
@@ -1369,10 +1578,6 @@ h2.font-display { letter-spacing: -0.025em; }
   .k-ring [data-arc] { stroke:CanvasText; }
 }
 
-/* Fokuskarte auf «Heute»: Text links, runde Starttaste rechts unten im
-   geschützten Bereich (Vorlage). Ersetzt den Platzhalter-Innenabstand der
-   allgemeinen .k-sculpt. */
-.today-focus { padding: 22px 22px 20px 22px; }
 
 /* Fotoband: läuft nach unten über eine Maske in den Grund aus. */
 .k-photo-band {
@@ -1384,23 +1589,6 @@ h2.font-display { letter-spacing: -0.025em; }
   background:
     linear-gradient(180deg, var(--k-veil-top), transparent 24%),
     linear-gradient(98deg, var(--k-veil) 0%, color-mix(in oklab, var(--k-veil) 45%, transparent) 38%, transparent 64%);
-}
-/* Ernährung: Mahlzeit rechts oben neben Kennung und Titel. Schmaler als die
-   Seite, damit das Motiv (im Ausgangsbild unten) bei voller Höhe neben dem
-   Titel steht; Maske nach unten (Segmentleiste) und nach links (Titel). */
-.nutrition-photo {
-  top: -196px; right: -20px; inline-size: min(80%, 560px); block-size: 330px;
-  -webkit-mask-image: linear-gradient(180deg, #000 46%, transparent 86%), linear-gradient(90deg, transparent, #000 38%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(180deg, #000 46%, transparent 86%), linear-gradient(90deg, transparent, #000 38%);
-  mask-composite: intersect;
-}
-.nutrition-photo img { object-position: 100% 100%; }
-:root[data-theme="dark"] .nutrition-photo { top: -150px; }
-:root[data-theme="dark"] .nutrition-photo img { object-position: 82% 60%; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .nutrition-photo { top: -150px; }
-  :root:not([data-theme="light"]) .nutrition-photo img { object-position: 82% 60%; }
 }
 @media (min-width: 640px) {
   .today-landscape { block-size: 520px; }
@@ -1436,7 +1624,32 @@ input[data-number-state='range'] {
 }
 
 /* Ziele mindestens 24 px (WCAG 2.5.8): kein Kontrollkästchen kleiner, auch wo es `size-4`/`h-5` trägt. */
+input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); }
 input[type='checkbox'] {
   min-width: 24px;
   min-height: 24px;
 }
+
+/* Einseiter im Druck: nichts unter 9 pt (12 px). */
+@media print {
+  .onepager-sheet :is(.label-tag, [class~='text-[10px]'], [class~='text-[10px]'] p, [class~='text-[11px]']) {
+    font-size: 12px !important;
+  }
+}
+
+/* Breite Tabellen (Audit 16): ein weicher Schatten am Rand zeigt, dass es
+   seitlich weitergeht (gesetzt von ScrollRegion). Ohne Deckfläche in einer
+   Flächenfarbe; die unteren Ecken erben die Kartenrundung. */
+.scroll-hint {
+  --scroll-shade: rgb(var(--shadow-hue) / 0.22);
+  --shade-left: transparent;
+  --shade-right: transparent;
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+  background:
+    radial-gradient(farthest-side at left, var(--shade-left), transparent) left / 16px 100% no-repeat,
+    radial-gradient(farthest-side at right, var(--shade-right), transparent) right / 16px 100% no-repeat;
+}
+.scroll-hint[data-more-left] { --shade-left: var(--scroll-shade); }
+.scroll-hint[data-more-right] { --shade-right: var(--scroll-shade); }
+@media print { .scroll-hint { background: none; padding-inline: 0; } }

@@ -102,7 +102,7 @@ export function EvidenceDrawer({
                 )
               })}
             </ul>
-            <p className="mt-3 text-[11px] leading-relaxed text-ink-muted">{t('evidence.drawer.note')}</p>
+            <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">{t('evidence.drawer.note')}</p>
           </div>
         </div>
       )}

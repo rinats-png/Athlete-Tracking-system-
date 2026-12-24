@@ -1,5 +1,6 @@
 import { unvaluedAxis } from '@/domain/uncounted'
-import { incomparableReason } from '@/domain/protocolMatch'
+import { notAborted } from '@/domain/protocolMatch'
+import { brauchbareStaende, ruhtGrund, type RuhtGrund } from '@/domain/staerken'
 import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedChange, type JudgedChange } from '@/domain/performanceAssessment'
 import { disciplineById, coreSlugs } from '@/data/sportProfiles'
@@ -9,10 +10,9 @@ import { blockingGaps, BLOCKING_GAPS, testGaps, type GapKind, type TestGaps } fr
 import { resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
 import { EMPTY_MAX_AGE } from '@/domain/testMaxAgeEdit'
 import { nextTests, type NextTestSuggestion } from '@/domain/nextTest'
-import { requirementGap, type RequirementRow } from '@/domain/requirementGap'
+import { requirementGapOf, type RequirementRow } from '@/domain/requirementGap'
 import { radarProfile } from '@/lib/scoring'
 import type { StoredAthlete, StoredResult, StoredWorkout } from '@/lib/store/localStore'
-import { axesByBasis } from '@/domain/comparisonBasis'
 import type { AxisBasis, RadarAxis } from '@/types/domain'
 import { localDay } from '@/domain/diary'
 import { ratingContextOf } from '@/domain/referenceSelection'
@@ -57,7 +57,7 @@ export function assessmentCoverage(disciplineId: string | null | undefined, resu
   const stale: string[] = []
   let measured = 0
   for (const slug of core) {
-    const own = results.filter((r) => r.testSlug === slug && r.score != null && age(r) <= COVERAGE_WINDOW_DAYS)
+    const own = results.filter((r) => r.testSlug === slug && r.score != null && notAborted(r) && age(r) <= COVERAGE_WINDOW_DAYS)
     if (own.length === 0) {
       missing.push(slug)
       continue
@@ -115,6 +115,8 @@ export interface RecentChange {
   slug: string
   result: StoredResult
   report: JudgedChange
+  /** Der Stand dieser Veränderung gilt nicht mehr als aktuell (`staerken.ts`). */
+  ruht: RuhtGrund | null
 }
 
 /**
@@ -122,15 +124,9 @@ export interface RecentChange {
  * Belegte Veränderungen («besser», «schlechter») stehen vor «im Rauschen»;
  * Erstmessungen erscheinen nicht, weil es nichts zu vergleichen gibt.
  */
-export function recentChanges(results: StoredResult[], limit = 3, context?: RatingContext): RecentChange[] {
-  const latest = new Map<string, StoredResult>()
-  for (const r of results) {
-    if (r.score == null || incomparableReason(r)) continue
-    const cur = latest.get(r.testSlug)
-    if (!cur || r.performedAt > cur.performedAt) latest.set(r.testSlug, r)
-  }
-  const all = [...latest.entries()]
-    .map(([slug, result]) => ({ slug, result, report: judgedChange(results, result, context) }))
+export function recentChanges(results: StoredResult[], limit = 3, context?: RatingContext, maxAge?: MaxAgeSettings, asOf: Date = new Date()): RecentChange[] {
+  const all = [...brauchbareStaende(results).entries()]
+    .map(([slug, result]) => ({ slug, result, report: judgedChange(results, result, context), ruht: ruhtGrund(results, result, asOf, maxAge) }))
     .filter((c) => c.report.verdict !== 'first')
   const rank = (c: RecentChange) => (c.report.verdict === 'better' || c.report.verdict === 'worse' ? 0 : 1)
   return all.sort((a, b) => rank(a) - rank(b) || b.result.performedAt.localeCompare(a.result.performedAt)).slice(0, limit)
@@ -157,14 +153,17 @@ export interface DimensionRow {
   /** Prozent der eigenen Bestleistung — auch ohne Referenz; null vor der zweiten gleichen Messung. */
   personal: number | null
   ageDays: number | null
-  /** Ob die Achse als offen gilt (hohe Anforderung, Perzentil unter der Referenzmitte). */
+  /** «Offen zur Anforderung» (geprüfte Norm). */
   open: boolean
+  /** Orientierung aus dem Gruppenvergleich. */
+  orientation: boolean
 }
 
 /** Die Achsen des Profils mit dem, was zu ihrer Belastbarkeit gehört. */
 export function dimensionRows(axes: RadarAxis[], gapRows: RequirementRow[], asOf: Date = new Date(), personalAxes: RadarAxis[] = []): DimensionRow[] {
   const personal = new Map(personalAxes.map((a) => [a.axisId, a.score]))
   const open = new Set(gapRows.filter((r) => r.open).map((r) => r.axisId))
+  const orientation = new Set(gapRows.filter((r) => r.orientation).map((r) => r.axisId))
   return axes.map((a) => ({
     axisId: a.axisId,
     score: a.score,
@@ -175,6 +174,7 @@ export function dimensionRows(axes: RadarAxis[], gapRows: RequirementRow[], asOf
     personal: personal.get(a.axisId) ?? null,
     ageDays: a.latestPerformedAt ? Math.max(0, Math.round((asOf.getTime() - new Date(a.latestPerformedAt).getTime()) / 86_400_000)) : null,
     open: open.has(a.axisId),
+    orientation: orientation.has(a.axisId),
   }))
 }
 
@@ -186,14 +186,15 @@ export interface AthleteToday {
   /** Der jüngste Test, bei dem eine Veränderung anhält, auch wenn er nicht unter `changes` steht. */
   held: RecentChange | null
   changeCounts: ReturnType<typeof changeCounts>
-  /** Größte messbare Lücke im vorhandenen Profil — nur wenn eine Achse offen ist. */
+  /** Die einzige offene Achse; bei mehreren wird keine vorgewählt (`openGaps`). */
   gap: RequirementRow | null
   /** Gemessene Achsen ohne Einstufung, solange keine Achse eingestuft ist: der Grund für leere Karten. */
   unrated: number
   /** Mindestens eine Achse ist eingestuft. Ohne sie ist «keine Lücke» keine Aussage. */
   anyRated: boolean
-  /** Höchstes Perzentil INNERHALB der Gruppe, gegen die die meisten Achsen stehen; ohne zweite Achse dort kein Vergleich. */
-  strongest: (RequirementRow & { basis: AxisBasis | null }) | null
+  openGaps: RequirementRow[]
+  /** Orientierung aus dem Gruppenvergleich, getrennt von `openGaps`. */
+  orientationGaps: RequirementRow[]
   nextTest: NextTestSuggestion | null
   event: { name: string; on: string; daysLeft: number } | null
   workoutToday: StoredWorkout | null
@@ -209,12 +210,10 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
   const { profile, results } = athlete
   const scored = results.filter((r) => r.score != null)
   const axes = radarProfile(scored, 'population', asOf, profile.disciplineId, ratingContextOf(profile))
-  const gapAll = requirementGap(axes, profile.disciplineId)
-  const gap = gapAll.ranked.find((r) => r.open) ?? null
-  const group = axesByBasis(axes.filter((a) => gapAll.ranked.some((r) => r.axisId === a.axisId)))[0] ?? []
-  const top = group.length >= 2 ? [...group].sort((a, b) => b.score - a.score)[0] : null
-  const topRow = top ? gapAll.ranked.find((r) => r.axisId === top.axisId) : null
-  const strongest = top && topRow ? { ...topRow, basis: top.basis ?? null } : null
+  const gapAll = requirementGapOf(scored, profile.disciplineId, ratingContextOf(profile), asOf, maxAge)
+  const orientationGaps = gapAll.ranked.filter((r) => r.orientation)
+  const openGaps = gapAll.ranked.filter((r) => r.open)
+  const gap = openGaps.length === 1 ? openGaps[0] : null
   const today = dayOf(asOf)
   const comp = profile.competition
   const event = comp && comp.on >= today ? { name: comp.name, on: comp.on, daysLeft: Math.round(dayNumber(comp.on) - dayNumber(today)) } : null
@@ -230,7 +229,7 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
     },
     asOf,
   )
-  const changes = recentChanges(results, Infinity, ratingContextOf(profile))
+  const changes = recentChanges(results, Infinity, ratingContextOf(profile), maxAge, asOf)
   return {
     hasData: scored.length > 0,
     basis: basisSummary(profile.disciplineId, results, ratingContextOf(profile), asOf, maxAge),
@@ -239,7 +238,8 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
     held: changes.find((c) => c.report.held) ?? null,
     changeCounts: changeCounts(changes),
     gap,
-    strongest,
+    openGaps,
+    orientationGaps,
     nextTest: suggestions[0] ?? null,
     event,
     workoutToday: athlete.workouts.find((w) => w.day === today) ?? null,

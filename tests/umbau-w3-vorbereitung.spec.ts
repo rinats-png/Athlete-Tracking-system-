@@ -4,7 +4,7 @@ import { procedureFor } from '../src/data/testProcedure'
 import { REFERENCES } from '../src/data/references'
 import { matchingReferences, needsEffortConfirmation } from '../src/features/tests/preparation'
 import { suitabilityOf, timeNeeded } from '../src/domain/testPreparation'
-import { openGuest } from './helpers'
+import { openGuest, openDetails } from './helpers'
 
 /**
  * Welle 3, Testvorbereitung und Erfassung (F3): was vor dem Test dasteht,
@@ -39,10 +39,16 @@ test.describe('Vorschaltblock', () => {
     test.setTimeout(180_000)
     await openGuest(page)
     await page.goto('/tests/cooper_12min/details', { waitUntil: 'domcontentloaded' })
+    await openDetails(page)
     await expect(page.getByTestId('preparation')).toBeVisible()
     for (const item of TEST_CATALOG.filter((t) => procedureFor(t).source === 'specific')) {
       await visit(page, `/tests/${item.slug}/details`)
       await expect(page.getByRole('heading', { level: 1, name: item.name.de, exact: true })).toBeVisible()
+      // Ohne Aufklappen: die Abbruchhinweise stehen offen da.
+      for (const stop of procedureFor(item).procedure.abort) {
+        await expect(page.getByTestId('safety-notice'), item.slug).toContainText(stop.de)
+      }
+      await expect(page.getByTestId('safety-notice')).toBeVisible()
       for (const field of FIELDS) {
         // Dauer nur, wo die Anleitung sie hergibt (A08-4).
         if (field === 'duration' && !timeNeeded(item.slug) && !procedureFor(item).procedure.timeSpec) {
@@ -74,6 +80,14 @@ test.describe('Kein Start ohne Bestätigung', () => {
       await openGuest(page)
       await page.goto(`/tests/${slug}`, { waitUntil: 'domcontentloaded' })
       const gate = page.getByTestId('effort-gate')
+      // Vor dem Start sichtbar, ohne etwas aufzuklappen.
+      const notice = page.getByTestId('safety-notice')
+      await expect(notice).toBeVisible()
+      for (const stop of procedureFor(TEST_CATALOG.find((t) => t.slug === slug)!).procedure.abort) {
+        await expect(notice).toContainText(stop.de)
+      }
+      await expect(notice).toContainText('Brich sofort ab')
+      expect(await notice.evaluate((n) => !!n.closest('details'))).toBe(false)
       await expect(gate.getByRole('checkbox')).not.toBeChecked()
       await expect(gate.locator('[aria-live]')).toContainText('Ohne Bestätigung nicht starten')
       const start = page.getByRole('button', { name: 'Start', exact: true })
@@ -127,6 +141,7 @@ test.describe('Bedienung', () => {
     await openGuest(page)
     for (const slug of ['cooper_12min', 'countermovement_jump', 'back_squat_1rm']) {
       await page.goto(`/tests/${slug}`, { waitUntil: 'domcontentloaded' })
+      await openDetails(page)
       await expect(page.getByTestId('preparation')).toBeVisible()
       const unnamed = await page.$$eval('main input, main select, main textarea', (nodes) =>
         nodes
@@ -144,6 +159,7 @@ test.describe('Bedienung', () => {
       for (const slug of ['cooper_12min', 'copenhagen_adductor_hold', 'countermovement_jump']) {
         for (const path of [`/tests/${slug}`, `/tests/${slug}/details`]) {
           await page.goto(path, { waitUntil: 'domcontentloaded' })
+          await openDetails(page)
           await expect(page.getByTestId('preparation')).toBeVisible()
           await page.addStyleTag({ content: `html { font-size: ${scale}% }` })
           const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

@@ -1,8 +1,12 @@
 import { disciplineById } from '@/data/sportProfiles'
 import { axisById } from '@/data/profileAxes'
-import { axisIdsFor } from '@/lib/scoring'
+import { axisIdsFor, radarProfile } from '@/lib/scoring'
+import type { RatingContext } from '@/domain/referenceSelection'
+import { zuAlt, type MaxAgeSettings } from '@/domain/testMaxAge'
+import type { StoredResult } from '@/lib/store/localStore'
 import type { AxisBasis, PerformanceDimension, RadarAxis } from '@/types/domain'
 import type { Evidence } from '@/domain/insights'
+import type { ComparisonBasis } from '@/domain/comparisonBasis'
 
 /**
  * Die Anforderungslücke — wo acht Wochen am meisten bringen.
@@ -15,17 +19,13 @@ import type { Evidence } from '@/domain/insights'
  * stellt die andere Frage: gegenüber der DISZIPLIN — welche Achse verlangt
  * sie am stärksten, und wie weit ist der Athlet dort?
  *
- * WIE GERECHNET WIRD: jede Disziplin trägt in `sportProfiles.ts` eine
+ * WIE ES DASTEHT: jede Disziplin trägt in `sportProfiles.ts` eine
  * Anforderungshöhe je Fähigkeit (0–1, ausdrücklich als Voreinstellung dieser
  * App gekennzeichnet, nicht als Literaturwert). Das Profil liefert je Achse
- * ein Perzentil (0–100). Der Hebel einer Achse ist
- *
- *     Anforderung × (100 − Perzentil) / 100
- *
- * Eine Achse mit hoher Anforderung und viel Luft nach oben steht vorn; eine
- * mit geringer Anforderung fällt auch bei niedrigem Perzentil zurück. Das ist
- * keine Prognose eines Trainingseffekts, sondern eine Rangfolge: WO die Zeit
- * hingehört. WAS dort zu tun ist, sagt die App nicht (§81).
+ * ein Perzentil (0–100). Beides steht nebeneinander und wird NICHT zu einer
+ * Zahl verrechnet; die Reihenfolge ist die feste Reihenfolge des Profils
+ * (Entscheidung zu P9): Perzentile aus verschiedenen Vergleichsgruppen lassen
+ * sich nicht gegeneinander reihen. WAS zu tun ist, sagt die App nicht (§81).
  *
  * WAS HIER NICHT PASSIERT: Kennzahlachsen ohne Anforderungshöhe (Laufökonomie,
  * Griffwert) werden nicht eingereiht — für sie gibt es kein Gewicht, und ein
@@ -41,40 +41,65 @@ export interface RequirementRow {
   requirement: number | null
   /** Perzentil gegenüber der Referenz, 0–100. Null ohne Referenz. */
   score: number | null
-  /** Anforderung × Luft nach oben, 0–100. Grundlage der Rangfolge. */
-  leverage: number | null
-  /** Ob die Achse als offen gilt — siehe OPEN_AXIS_MIN_REQUIREMENT / _MAX_SCORE. */
+  /** Vergleichsgruppe hinter `score` (Zeilen können verschiedene haben) und Datum der jüngsten Messung darin. */
+  basis?: AxisBasis | null
+  scoredAt?: string | null
+  /** «Offen zur Anforderung»: nur eine geprüfte Norm im unteren Viertel. */
   open: boolean
+  /** «Orientierung aus Gruppenvergleich»: ohne geprüfte Norm unter `ORIENTATION_MAX_SCORE`. Nie zugleich `open`. */
+  orientation?: boolean
   measurements: number
   measured: boolean
   evidence: Evidence
-  /** Gruppe, gegen die das Perzentil steht; Zeilen können verschiedene Gruppen haben. */
-  basis?: AxisBasis | null
 }
 
 export interface RequirementGap {
   disciplineId: string | null
-  /** Eingereihte Achsen, grösster Hebel zuerst. */
+  /** Achsen mit Anforderung und belastbarem Vergleich, in Profilreihenfolge. */
   ranked: RequirementRow[]
   /** Achsen der Disziplin ohne Punktwert. `measured` trennt «nicht gemessen» von «ohne Referenz». */
   unmeasured: RequirementRow[]
   /** Kennzahlachsen ohne Anforderungshöhe: gemessen, aber nicht einzureihen. */
   unweighted: RequirementRow[]
-  /** Anzahl der offenen Achsen unter den eingereihten. */
+  /** Anzahl der offenen Achsen darunter. */
   openCount: number
+  /** Anzahl der Achsen mit blosser Orientierung darunter. */
+  orientationCount?: number
 }
 
 /**
- * Ab welcher Anforderungshöhe eine Achse für die Disziplin wesentlich ist,
- * und unterhalb welchen Perzentils sie als offen gilt.
+ * Ab welcher Anforderungshöhe eine Achse für die Disziplin wesentlich ist, und
+ * welche Marke «offen» nennt.
  *
- * Beides Produktentscheidungen, keine Messungen. Die Referenzmitte (P50) als
- * Schwelle ist die einzige, die sich ohne Sportartkohorte begründen lässt:
- * wer in einer Fähigkeit, die seine Disziplin stark verlangt, unter der
- * Hälfte der Referenz liegt, hat dort seine grösste Lücke.
+ * Alles Produktentscheidungen, keine Messungen. «Offen zur Anforderung» gibt es
+ * nur bei einer geprüften Norm im unteren Viertel (`etikettAusVergleich`, E5).
+ * Jeder andere Gruppenvergleich unter der Gruppenmitte ist eine
+ * «Orientierung»: er bleibt in Lücke, Muster und Plan nutzbar, heisst aber
+ * überall so und nie «offen». `OPEN_AXIS_MAX_SCORE` ist die obere Grenze des
+ * Viertels, für die Erklärtexte.
  */
 export const OPEN_AXIS_MIN_REQUIREMENT = 0.7
-export const OPEN_AXIS_MAX_SCORE = 50
+export const OPEN_AXIS_MAX_SCORE = 25
+export const ORIENTATION_MAX_SCORE = 50
+
+/** Offen oder Orientierung: was in Muster und Plan eingeht. */
+export const imBlick = (row: Pick<RequirementRow, 'open' | 'orientation'>) => row.open || row.orientation === true
+
+/**
+ * Anforderungslücke aus den Messungen. Angezeigt wird das ganze Profil;
+ * eingestuft wird nur aus Messungen innerhalb ihres Höchstalters — dieselbe
+ * Regel wie in `staerken.ts` (`zuAlt`).
+ */
+export function requirementGapOf(
+  results: StoredResult[],
+  disciplineId: string | null | undefined,
+  context: RatingContext,
+  asOf: Date = new Date(),
+  maxAge?: MaxAgeSettings,
+): RequirementGap {
+  const axes = (list: StoredResult[]) => radarProfile(list, 'population', asOf, disciplineId ?? null, context)
+  return requirementGap(axes(results), disciplineId, axes(results.filter((r) => !zuAlt(r, asOf, maxAge))))
+}
 
 function evidenceFrom(measurements: number): Evidence {
   if (measurements >= 3) return 'strong'
@@ -82,10 +107,11 @@ function evidenceFrom(measurements: number): Evidence {
   return 'weak'
 }
 
-export function requirementGap(axes: RadarAxis[], disciplineId: string | null | undefined): RequirementGap {
+export function requirementGap(axes: RadarAxis[], disciplineId: string | null | undefined, aktuell: RadarAxis[] = axes): RequirementGap {
   const discipline = disciplineId ? disciplineById(disciplineId) : undefined
   const weights = discipline?.dimensionWeights ?? {}
   const byId = new Map(axes.map((a) => [a.axisId, a]))
+  const nowById = new Map(aktuell.map((a) => [a.axisId, a]))
 
   const rows: RequirementRow[] = axisIdsFor(disciplineId ?? null).map((axisId) => {
     const axis = byId.get(axisId)
@@ -93,26 +119,30 @@ export function requirementGap(axes: RadarAxis[], disciplineId: string | null | 
     const dimension = def?.source.kind === 'dimension' ? def.source.dimension : null
     const requirement = dimension ? (weights[dimension] ?? null) : null
     const score = axis?.score ?? null
-    const leverage =
-      requirement != null && score != null ? Math.round(requirement * (100 - score) * 10) / 10 : null
     const measurements = axis?.measurementCount ?? axis?.testCount ?? 0
+    const now = nowById.get(axisId)
+    const basis = now?.basis as ComparisonBasis | null | undefined
+    const verlangt = requirement != null && requirement >= OPEN_AXIS_MIN_REQUIREMENT
+    const open = verlangt && basis?.moeglichkeit === true
+    // Eine geprüfte Norm entscheidet allein; ohne sie bleibt die Orientierung.
+    const orientation = verlangt && !open && basis?.norm !== true && now?.score != null && now.score < ORIENTATION_MAX_SCORE
     return {
       axisId,
       dimension,
       requirement,
       score,
-      leverage,
-      open: requirement != null && score != null && requirement >= OPEN_AXIS_MIN_REQUIREMENT && score < OPEN_AXIS_MAX_SCORE,
+      basis: axis?.basis ?? null,
+      scoredAt: axis?.scoredAt ?? null,
+      open,
+      orientation,
       measurements,
       measured: axis?.hasData === true,
       evidence: evidenceFrom(measurements),
-      basis: axis?.basis ?? null,
     }
   })
 
-  const ranked = rows
-    .filter((r) => r.leverage != null)
-    .sort((a, b) => (b.leverage ?? 0) - (a.leverage ?? 0) || (b.requirement ?? 0) - (a.requirement ?? 0))
+  // Keine Sortierung: `rows` folgt bereits der festen Reihenfolge des Profils.
+  const ranked = rows.filter((r) => r.requirement != null && r.score != null)
   const unmeasured = rows.filter((r) => r.score == null)
   const unweighted = rows.filter((r) => r.score != null && r.requirement == null)
 
@@ -122,10 +152,6 @@ export function requirementGap(axes: RadarAxis[], disciplineId: string | null | 
     unmeasured,
     unweighted,
     openCount: ranked.filter((r) => r.open).length,
+    orientationCount: ranked.filter((r) => r.orientation).length,
   }
-}
-
-/** Die Achse, die den grössten Hebel trägt — oder null, wenn nichts einzureihen ist. */
-export function biggestLever(gap: RequirementGap): RequirementRow | null {
-  return gap.ranked[0] ?? null
 }

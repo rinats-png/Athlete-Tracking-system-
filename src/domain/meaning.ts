@@ -14,6 +14,7 @@ import { shownRank } from '@/domain/rankDisplay'
 import type { RatingContext } from '@/domain/referenceSelection'
 import { formatDate, formatDuration } from '@/lib/format'
 import { formatChange, formatLimit } from '@/lib/resultView'
+import type { UnitSystem } from '@/lib/format'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
@@ -55,6 +56,8 @@ export interface MeaningLine {
 }
 
 export interface MeaningInput {
+  /** Einheitensystem für die Zahlen in den Sätzen. */
+  units?: UnitSystem
   result: StoredResult
   rating: Rating
   /** Alle Ergebnisse dieses Athleten — für Streuung und nächsten Test. */
@@ -142,11 +145,14 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
     lines.push(change.points < MIN_POINTS_FOR_VERDICT ? { key: 'changeUnknown', params: { points: change.points } } : { key: 'changeNoBasis' })
   } else {
     lines.push({
-      key: change.verdict === 'within_noise' ? (change.held ? 'changeNoiseHeld' : 'changeNoise') : change.verdict === 'better' ? 'changeBetter' : 'changeWorse',
+      // Hält eine frühere Meldung an, fällt der Satz «zählt nicht als Veränderung» weg.
+      key: change.verdict === 'within_noise' && change.held && change.basis !== 'published'
+        ? 'changeNoiseHeld'
+        : `${change.verdict === 'within_noise' ? 'changeNoise' : change.verdict === 'better' ? 'changeBetter' : 'changeWorse'}${change.basis === 'published' ? 'Published' : ''}`,
       params: {
-        change: formatChange(result.testSlug, change, locale, { signed: false }),
+        change: formatChange(result.testSlug, change, locale, { signed: false, units: input.units }),
         // Dieselbe Grenze wie unter «Deine Entwicklung».
-        limit: formatLimit(result.testSlug, change, locale),
+        limit: formatLimit(result.testSlug, change, locale, input.units),
       },
     })
     if (change.held) lines.push({ key: 'held', fullKey: heldKey(result.testSlug, change.held), params: { from: formatDate(change.held.since, locale), to: formatDate(change.held.until, locale), n: change.held.base.count } })

@@ -51,6 +51,7 @@ export interface TodayMatrix {
 export interface TodayPattern {
   axisId: string
   openCount: number
+  orientation: boolean
   covered: number
   disciplineId: string | null
 }
@@ -139,7 +140,7 @@ export function coachToday(athletes: StoredAthlete[], testDays: StoredTestDay[],
       }
     }
     const top = group.patterns[0]
-    if (top) pattern = { axisId: top.axisId, openCount: top.openCount, covered: top.covered, disciplineId: group.disciplineId }
+    if (top) pattern = { axisId: top.axisId, openCount: top.openCount, covered: top.covered, disciplineId: group.disciplineId, orientation: top.orientation }
   }
 
   const next = [...testDays].filter((d) => d.plannedOn >= today).sort((a, b) => a.plannedOn.localeCompare(b.plannedOn))[0]

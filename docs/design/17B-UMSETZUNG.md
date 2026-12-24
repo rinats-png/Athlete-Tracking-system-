@@ -89,11 +89,29 @@ Die Vorschau zeigt Übersicht, Messen, Leistungsprofil, Entwickeln. Die App hat 
 
 ## 8. Stand der Ansichten
 
-| Paket | Ansichten | Stand |
-|---|---|---|
-| Fundament | Farben, Schrift, Tasten, Listen, Umschalter, Kopfzeile, Leiste | umgesetzt |
-| Start | Übersicht mit Daten | umgesetzt, Leerzustand offen |
-| Messung, Diagnostik, Vergleich, Leistungsprofil, Coach | – | offen |
-| Übrige Ansichten | Onboarding, Anmeldung, Training, Einstellungen, leere und fehlerhafte Zustände | offen |
+Stand 23.12.2026. `src/App.tsx` bindet 98 Bausteine ein, davon sind vier keine Ansicht
+(Konto-Anbindung, Abo-Anbindung, Sperre, Schalter des Vorspanns): 94 Ansichten.
+79 sind einzeln umgebaut, 15 tragen Farben, Schrift, Karten und Navigation aus den gemeinsamen Bausteinen.
 
-«Umgesetzt» heißt gebaut und mit den Prüffällen dieses Pakets geprüft, nicht abgenommen.
+| Zweig | Ansichten | Stand |
+|---|---|---|
+| `cloud/s-design-fundament` | Farben, Schrift, Tasten, Listen, Umschalter, Kopfzeile, Leiste | in `cloud/integration` |
+| `cloud/s-design-konto` | Start, Einstieg, Anmeldung, Training, Uhr, Tagebuch, Gesundheit, Ernährung, Profil, Einstellungen | gebaut, Nachprüfung läuft |
+| `cloud/s-design-messen` | Messen, Testkatalog, Testdetail, Durchführung, Termine, Beobachtung | gebaut, zweite Nachprüfung mit Befunden, in Korrektur |
+| `cloud/s-design-coach` | Trainer-Start, Personen, Testtag, Gruppentest, Kiosk, Athletenvergleich, Berichte | gebaut, Korrekturen in Nachprüfung |
+| `cloud/s-design-profil` | Ergebnis, Verlauf, Vergleich, Leistungsprofil, Diagnostik | gebaut, Nachprüfung mit Befunden, in Korrektur |
+
+Nur über gemeinsame Bausteine: Community, Jahresrückblick, Teambeitritt, Team, Fuel, Hinweise, Vorspann, Mehr,
+Laufanalyse, Plan wählen, Echtgeräte-Prüfmodus, Läufe, Check-in, Kalibrieren, Kamera zählt.
+
+«Gebaut» heißt mit den Prüffällen des Pakets geprüft, nicht abgenommen. Übernommen wird erst nach abgeschlossener Gegenprüfung.
+
+### Nachtrag 23.12., Gesamtstand `cloud/s-design-basis12`
+
+Die Zweige der Tabelle sind hier zusammengeführt. **94 Ansichten: 79 einzeln gebaut, 15 über gemeinsame Bausteine, abgenommen 0; offen ist die unabhängige Gesamtprüfung.**
+
+- Voller Telefonlauf auf `9846bc26`: 8 von 10 Teilen grün, drei Fälle rot (Hantelweg-Video, Strain-Rundung, Sprachdatei-Abbruch).
+- Reflow bei 320, 390, 768 und 1440 px hell und dunkel (feste Adressen): kein seitlicher Überlauf.
+- Abschnittsnummern im Bericht und Ergebnis-Skala jetzt mindestens 12 px. In der Skala steht der eigene Wert unter der Achse, die Gruppenmitte eine Zeile höher.
+- Offen: Lauf im Profil desktop, Ansichten mit Platzhalter-Adresse, die im Alltag nur mit Daten erreichbar sind.
+

@@ -41,7 +41,7 @@ export function CoachSignals() {
                   <TriangleAlert size={14} className="mt-1 shrink-0 text-warning" aria-hidden />
                   <span>
                     {t('coachDash.signals.declining', { name: s.name || t('coach.unnamed') })}
-                    <span className="block text-[11px] text-ink-muted">{formatDate(s.latestOn, locale)}</span>
+                    <span className="block text-[12px] text-ink-muted">{formatDate(s.latestOn, locale)}</span>
                   </span>
                 </button>
               </li>
@@ -74,10 +74,9 @@ export function CoachSignals() {
                     {n.axesUnrated > 0 && (
                       <span className="block text-[12px] text-ink-secondary">{t('overview.unrated', { count: n.axesUnrated })}</span>
                     )}
-                    {n.leverAxisId && (
+                    {n.comparedAxisIds.length > 0 && (
                       <span className="block text-[12px] text-ink-secondary">
-                        {t('coachDash.signals.lever', { axis: axisLabel(n.leverAxisId, t, locale) })}
-                        {n.leverGroup && <span className="block [overflow-wrap:anywhere]">{t('lever.group', { group: pick(n.leverGroup, locale) })}</span>}
+                        {t('coachDash.signals.compared', { axes: n.comparedAxisIds.map((id) => axisLabel(id, t, locale)).join(', ') })}
                       </span>
                     )}
                     {n.moeglichkeiten.length > 0 && (

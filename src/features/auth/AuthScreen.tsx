@@ -128,8 +128,8 @@ export function AuthScreen({ onSignedIn }: { onSignedIn: (account: Account) => v
       >
         <BrandMark className="mb-6 px-1" />
         <div className="k-glass px-[22px] py-7 sm:px-8" data-depth="hero">
-          <p className="label-tag">{t('auth.eyebrow')}</p>
-          <h1 className="font-display mt-1.5 text-[30px] leading-[1.1] font-semibold text-ink">
+          <p className="eyebrow">{t('auth.eyebrow')}</p>
+          <h1 className="font-display mt-1.5 text-[32px] leading-[1.12] font-bold text-ink">
             KYDON
           </h1>
           <p className="mt-1.5 max-w-[36ch] text-[15px] leading-relaxed text-ink-secondary">
@@ -138,15 +138,15 @@ export function AuthScreen({ onSignedIn }: { onSignedIn: (account: Account) => v
 
           <div
             role="status"
-            className={`mt-4 rounded-[var(--radius-sm)] border px-3 py-2.5 text-[13px] leading-relaxed text-ink-secondary ${
-              isSupabaseConfigured() ? 'border-glass-border bg-accent-quiet' : 'border-warning/35 bg-warning/10'
+            className={`mt-4 rounded-[14px] px-3.5 py-3 text-[13px] leading-snug ${
+              isSupabaseConfigured() ? 'bg-[var(--k-tone-ok)] text-ink-secondary' : 'bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)]'
             }`}
           >
             {isSupabaseConfigured() ? t('auth.backendNote') : t('auth.noBackend')}
           </div>
 
           <div
-            className="mt-5 grid grid-cols-2 gap-1 rounded-pill border border-glass-border bg-[var(--k-track)] p-1"
+            className="mt-5 grid grid-cols-2 gap-1 rounded-pill bg-[var(--segment-track)] p-1"
             role="tablist"
             aria-label={t('auth.eyebrow')}
           >
@@ -185,7 +185,7 @@ export function AuthScreen({ onSignedIn }: { onSignedIn: (account: Account) => v
   )
 }
 
-const field = 'mt-1.5 min-h-12 w-full rounded-[var(--radius-sm)] border border-line bg-surface-raised px-3.5 py-2 text-[16px] shadow-[inset_0_1px_2px_rgb(0_0_0/0.04)] outline-none focus:border-[var(--focus)]'
+const field = 'mt-1.5 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 py-2 text-[16px] shadow-[inset_0_1px_2px_rgb(0_0_0/0.04)] outline-none focus:border-[var(--focus)]'
 
 /**
  * Fehler des Anmeldedienstes in einen Satz übersetzen.
@@ -286,18 +286,18 @@ function SignInPane({ onDone, initialEmail }: { onDone: (account: Account) => vo
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        <span className="mt-1 block text-[11px] leading-relaxed text-ink-muted">
+        <span className="mt-1 block text-[13px] leading-snug text-ink-muted">
           {t('auth.passwordNotStored')}
         </span>
       </label>
 
       {error && (
-        <p role="alert" className="rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
+        <p role="alert" className="rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[14px] leading-snug">
           {error}
         </p>
       )}
       {notice && (
-        <p role="status" className="text-[12px] leading-relaxed text-ink-secondary">
+        <p role="status" className="text-[14px] leading-snug text-ink-secondary">
           {notice}
         </p>
       )}
@@ -347,6 +347,8 @@ function SignInPane({ onDone, initialEmail }: { onDone: (account: Account) => vo
 function RegisterPane({ onDone, onSignIn }: { onDone: (account: Account) => void; onSignIn: (email: string) => void }) {
   const { t } = useTranslation()
   const locale = useLocale()
+  // Hier statt im letzten Schritt: «Zurück» und wieder «Weiter» leerte sonst das Formular.
+  const [draft, setDraft] = useState<RegisterDraft>({ name: '', email: '', sensitive: { granted: false, ageConfirmed: false } })
   const [step, setStep] = useState<Step>('role')
   const [role, setRole] = useState<AccountRole>('athlete')
   const [both, setBoth] = useState(false)
@@ -355,7 +357,7 @@ function RegisterPane({ onDone, onSignIn }: { onDone: (account: Account) => void
   if (step === 'role') {
     return (
       <div className="mt-5 space-y-3">
-        <p className="text-[13px] leading-relaxed text-ink-secondary">{t('auth.roleQuestion')}</p>
+        <p className="text-[15px] leading-snug text-ink-secondary">{t('auth.roleQuestion')}</p>
         {(['athlete', 'coach', 'both'] as const).map((option) => (
           <button
             key={option}
@@ -366,11 +368,13 @@ function RegisterPane({ onDone, onSignIn }: { onDone: (account: Account) => void
               setBoth(option === 'both')
               // Eine Stufe der anderen Rolle darf nicht stehen bleiben.
               setPlanId(null)
+              // Die Einwilligung gilt für den Wortlaut der gewählten Rolle — nie für eine andere mitnehmen.
+              setDraft({ ...draft, sensitive: { granted: false, ageConfirmed: false } })
               setStep('plan')
             }}
           >
-            <span className="text-[15px] font-medium">{t(`auth.role.${option}`)}</span>
-            <span className="mt-0.5 block text-[12px] leading-relaxed text-ink-secondary">
+            <span className="text-[16px] font-semibold tracking-[-0.01em]">{t(`auth.role.${option}`)}</span>
+            <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary">
               {t(`auth.roleHint.${option}`)}
             </span>
           </button>
@@ -382,7 +386,7 @@ function RegisterPane({ onDone, onSignIn }: { onDone: (account: Account) => void
   if (step === 'plan') {
     return (
       <div className="mt-5 space-y-3">
-        <p className="text-[13px] leading-relaxed text-ink-secondary">{t('auth.planQuestion')}</p>
+        <p className="text-[15px] leading-snug text-ink-secondary">{t('auth.planQuestion')}</p>
         {plansForRole(role).map((plan) => (
           <button
             key={plan.id}
@@ -394,7 +398,7 @@ function RegisterPane({ onDone, onSignIn }: { onDone: (account: Account) => void
             onClick={() => setPlanId(plan.id)}
           >
             <span>
-              <span className="text-[15px] font-medium">{pick(plan.name, locale)}</span>
+              <span className="text-[16px] font-semibold tracking-[-0.01em]">{pick(plan.name, locale)}</span>
               <span className="readout mt-0.5 block text-[12px] tabular-nums text-ink-secondary">
                 {t(`auth.planPrice.${plan.price.key}`, {
                   amount: plan.price.amount == null ? '' : formatNumber(plan.price.amount, locale, 0),
@@ -405,11 +409,12 @@ function RegisterPane({ onDone, onSignIn }: { onDone: (account: Account) => void
             {planId === plan.id && <Check size={16} className="shrink-0 text-accent-text" aria-hidden />}
           </button>
         ))}
-        <p className="text-[11px] leading-relaxed text-ink-muted">{t('auth.planNotYet')}</p>
-        <div className="flex gap-2">
-          <Button type="button" size="sm" variant="primary" onClick={() => setStep('details')}>
-            {t('auth.next')}
-          </Button>
+        <p className="text-[13px] leading-snug text-ink-muted">{t('auth.planNotYet')}</p>
+        <Button type="button" size="lg" variant="primary" className="w-full" onClick={() => setStep('details')}>
+          {t('auth.next')}
+          <ArrowRight size={15} aria-hidden />
+        </Button>
+        <div className="flex flex-wrap justify-between gap-2">
           <Button
             type="button"
             size="sm"
@@ -429,7 +434,7 @@ function RegisterPane({ onDone, onSignIn }: { onDone: (account: Account) => void
     )
   }
 
-  return <RegisterDetails role={role} both={both} planId={planId} onBack={() => setStep('plan')} onDone={onDone} onSignIn={onSignIn} />
+  return <RegisterDetails draft={draft} onDraft={setDraft} role={role} both={both} planId={planId} onBack={() => setStep('plan')} onDone={onDone} onSignIn={onSignIn} />
 }
 
 /**
@@ -440,7 +445,16 @@ function RegisterPane({ onDone, onSignIn }: { onDone: (account: Account) => void
  * sondern der richtige Weg, und der Bildschirm sagt es, statt jemanden vor
  * einem Formular warten zu lassen, das schon alles getan hat.
  */
+/** Angaben, die «Zurück» überstehen. Das Passwort gehört nicht dazu. */
+interface RegisterDraft {
+  name: string
+  email: string
+  sensitive: { granted: boolean; ageConfirmed: boolean }
+}
+
 function RegisterDetails({
+  draft,
+  onDraft,
   role,
   both,
   planId,
@@ -448,6 +462,8 @@ function RegisterDetails({
   onDone,
   onSignIn,
 }: {
+  draft: RegisterDraft
+  onDraft: (next: RegisterDraft) => void
   both: boolean
   onSignIn: (email: string) => void
   role: AccountRole
@@ -457,18 +473,24 @@ function RegisterDetails({
 }) {
   const { t } = useTranslation()
   const message = useAuthError()
-  const [name, setName] = useState('')
-  const [email, setEmail] = useKeptEmail('')
+  const { name, sensitive } = draft
+  const setName = (v: string) => onDraft({ ...draft, name: v })
+  const setSensitive = (v: RegisterDraft['sensitive']) => onDraft({ ...draft, sensitive: v })
+  // Die Adresse übersteht zusätzlich das Neuladen (Sitzungsspeicher), der Entwurf nur den Schritt zurück.
+  const [email, keepEmail] = useKeptEmail(draft.email)
+  const setEmail = (v: string) => {
+    keepEmail(v)
+    onDraft({ ...draft, email: v })
+  }
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [confirmFor, setConfirmFor] = useState<string | null>(null)
-  const [sensitive, setSensitive] = useState({ granted: false, ageConfirmed: false })
 
   if (confirmFor) {
     return (
       <div className="mt-5 space-y-3">
-        <h2 className="font-display text-[17px] font-semibold">{t('auth.confirmTitle')}</h2>
+        <h2 className="font-display text-[21px] font-bold">{t('auth.confirmTitle')}</h2>
         <p className="text-[13px] leading-relaxed text-ink-secondary">
           {t('auth.confirmBody', { email: confirmFor })}
         </p>
@@ -566,7 +588,7 @@ function RegisterDetails({
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        <span className="mt-1 block text-[11px] leading-relaxed text-ink-muted">
+        <span className="mt-1 block text-[13px] leading-snug text-ink-muted">
           {t('auth.passwordRule', { count: MIN_PASSWORD_LENGTH })} {t('auth.passwordNotStored')}
         </span>
       </label>
@@ -576,13 +598,13 @@ function RegisterDetails({
       </Suspense>
 
       {error && (
-        <p role="alert" className="rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
+        <p role="alert" className="rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[14px] leading-snug">
           {error}
         </p>
       )}
 
-      <div className="flex gap-2">
-        <Button type="submit" size="lg" variant="primary" className="justify-center" disabled={busy || (sensitive.granted && !sensitive.ageConfirmed)}>
+      <div className="flex flex-col gap-1">
+        <Button type="submit" size="lg" variant="primary" className="w-full justify-center" disabled={busy || (sensitive.granted && !sensitive.ageConfirmed)}>
           {busy ? t('auth.working') : t('auth.createAccount')}
           {!busy && <ArrowRight size={15} aria-hidden />}
         </Button>

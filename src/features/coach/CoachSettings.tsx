@@ -1,10 +1,11 @@
+import { PersonName } from './PersonName'
 import { RepairedNotice } from '@/features/dashboard/RepairedNotice'
 import { useAthleteNames } from './useAthleteNames'
 import { useBoth } from '@/features/auth/useBoth'
 import { readAccount } from '@/features/auth/account'
 import { chooseRole } from '@/features/auth/roleSync'
 import { isOwnProfile } from '@/domain/athleteName'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Archive, ArchiveRestore, Download, Plus, Trash2, Upload } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -72,8 +73,18 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
   const [handover, setHandover] = useState<HandoverOutcome | null>(null)
   const [handoverTooBig, setHandoverTooBig] = useState(false)
 
+  const anchor = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    if (window.location.hash !== '#betreute-athleten') return
+    // Erst nach dem Seitenaufbau, sonst schiebt der Inhalt darüber das Ziel weg.
+    const timer = window.setTimeout(() => anchor.current?.scrollIntoView(), 150)
+    return () => window.clearTimeout(timer)
+  }, [])
+
   return (
     <Panel>
+      {/* Sprungziel aus dem Trainerbereich (Audit 6). */}
+      <span id="betreute-athleten" ref={anchor} className="block scroll-mt-24" />
       <PanelHeader title={t('coach.title')} note={t('coach.hint')} />
       <div className="space-y-4 px-4 py-4">
         <div>
@@ -198,7 +209,7 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                     </Button>
                   </div>
 
-                  <p className="mt-1 text-[11px] text-ink-muted">
+                  <p className="mt-1 text-[12px] text-ink-muted">
                     {t('coach.meta', {
                       results: athlete.results.length,
                       assessments: athlete.assessments.length,
@@ -206,11 +217,11 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                     })}
                     {athlete.archived && ` · ${t('coach.archived')}`}
                     {/* Gleiche Namen: die Kennung, unter der die Person überall erscheint. */}
-                    {nameOf(athlete.id) !== (athlete.name.trim() || athlete.profile.firstName) && ` · ${nameOf(athlete.id)}`}
+                    {nameOf(athlete.id) !== (athlete.name.trim() || athlete.profile.firstName) && <> · <PersonName name={nameOf(athlete.id)} /></>}
                   </p>
 
                   {confirmDelete === athlete.id && (
-                    <div className="mt-2 border-l-2 border-critical bg-critical/10 px-3 py-2">
+                    <div className="mt-2 rounded-[14px] bg-critical/10 px-3 py-2">
                       <p className="text-[12px] leading-snug text-ink-secondary">
                         {t('coach.deleteHint', {
                           count: athlete.results.length,
@@ -245,7 +256,7 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
               <p className="mt-1 text-[12px] leading-relaxed text-ink-secondary">
                 {t('coach.handoverHint')}
               </p>
-              <p className="mt-1 text-[11px] text-ink-muted">{t('coach.handoverAdded')}</p>
+              <p className="mt-1 text-[12px] text-ink-muted">{t('coach.handoverAdded')}</p>
               <label className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 border border-line px-3 text-[13px]">
                 <Download size={13} aria-hidden />
                 {t('coach.handoverImport')}

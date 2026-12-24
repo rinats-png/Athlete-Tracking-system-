@@ -128,7 +128,8 @@ test.describe('Wie es weitergeht: Bildschirm', () => {
     const outlook = page.getByTestId('outlook')
     await expect(outlook.getByTestId('outlook-retest')).toContainText('KYDON-Vorgabe: alle 42 Tage – nicht wissenschaftlich belegt')
     await expect(outlook.getByTestId('outlook-retest')).toContainText('Die Erinnerung ist ausgeschaltet')
-    await expect(outlook.getByTestId('outlook-reliability')).toContainText('Momentaufnahme')
+    // Auftrag 13: Die Aussage zur Genauigkeit steht unter «Wie genau ist das Ergebnis?».
+    await expect(page.getByTestId('outlook-reliability')).toContainText('Momentaufnahme')
     if (PLAN_ON) {
       await expect(outlook.getByTestId('outlook-training')).toContainText('Keine Trainingsempfehlung')
       await outlook.locator('[data-testid^="outlook-focus-"]').first().click()

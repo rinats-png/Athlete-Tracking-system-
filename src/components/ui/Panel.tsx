@@ -64,9 +64,11 @@ export function PanelHeader({
   // Ruhiges Design: der Titel ist ein Satz, keine Versal-Kennung; keine
   // Trennlinie unter dem Kopf — Abstand trennt. Die Erklärung liegt im Blatt.
   return (
-    <div className={cn('flex items-start justify-between gap-4 px-4 pt-4 pb-2', className)}>
-      <div className="min-w-0">
-        <div className="flex items-center gap-1">
+    <div className={cn('flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-4 pb-2', action ? 'pt-1.5' : 'pt-4', className)}>
+      {/* Mindestbreite: reicht der Platz neben dem Knopf nicht, rückt der Knopf darunter, statt dass der Titel mitten im Wort zerfällt. */}
+      <div className={cn('min-w-0', action && 'flex-[1_1_9.5rem]')}>
+        {/* Mit Knopf: Titel und Knopf (44 px) teilen sich eine Mittellinie. */}
+        <div className={cn('flex items-center gap-1', action && 'min-h-11')}>
           <h2 className="min-w-0 text-[17px] leading-snug font-bold tracking-[-0.015em] text-ink hyphens-auto [overflow-wrap:anywhere]">{title}</h2>
           {note && (
             <button
@@ -84,7 +86,7 @@ export function PanelHeader({
         </div>
         {subtitle && (
           // Kein `truncate`: der Untertitel erklärt, was die Fläche zeigt.
-          <p className="mt-0.5 text-[13px] leading-snug text-ink-secondary">{subtitle}</p>
+          <p className={cn('text-[13px] leading-snug text-ink-secondary', action ? '-mt-2' : 'mt-0.5')}>{subtitle}</p>
         )}
         {note && (
           <Sheet open={open} onClose={() => setOpen(false)} title={title} testId="info-sheet">
@@ -94,7 +96,7 @@ export function PanelHeader({
           </Sheet>
         )}
       </div>
-      {action && <div className="max-w-full shrink-0">{action}</div>}
+      {action && <div className="flex min-h-11 max-w-full shrink-0 items-center">{action}</div>}
     </div>
   )
 }

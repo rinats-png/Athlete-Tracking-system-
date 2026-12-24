@@ -130,6 +130,20 @@ test('5: aus Mittelwert und Streuung wird kein Platz; publiziert steht der beleg
   zurueck()
 })
 
+test('5b: die Skala zeigt denselben Bereich wie der Satz, nie einen einzelnen Punkt', async ({ page }) => {
+  const pruefeErsatz = await doddsMitStufe(page)
+  const r = griff(17)
+  await seed(page, [r], null, null, KIND_PROFIL)
+  await open(page, r)
+  await page.getByRole('radio', { name: 'Altersgruppe' }).click()
+  const satz = await page.getByTestId('result-standing').innerText()
+  const [von, bis] = satz.match(/\d+/g)!.map(Number)
+  const lage = await page.getByTestId('result-range').locator('.percentile-track__range').evaluate((e) => [(e as HTMLElement).style.left, (e as HTMLElement).style.right])
+  expect(lage, satz).toEqual([`${von}%`, `${100 - bis}%`])
+  expect(bis - von).toBeGreaterThan(0)
+  pruefeErsatz()
+})
+
 test('6: Ergebnisansicht und CSV nennen dieselbe Regel', async ({ page }) => {
   const zurueck = mitStufe('grip-dodds-male-10')
   const pruefeErsatz = await doddsMitStufe(page)
@@ -183,9 +197,10 @@ test('Aktionsleiste: Messtag, Rohdaten, Nochmals, Wiederholung, Bericht — ohne
   await seed(page, [...series, jump])
   await open(page, jump)
   const bar = page.getByTestId('result-actions')
-  await expect(bar).toContainText('gemessen am 01. Mai 2026')
+  // Gestaltung: Messtag im Kopf, «Erneut messen» ist die dritte Karte.
+  await expect(page.locator('main header').first()).toContainText('gemessen am 01. Mai 2026')
   await expect(bar.getByRole('link', { name: 'Nochmals messen' })).toHaveAttribute('href', '/tests/grip_strength')
-  await expect(bar.getByRole('link', { name: 'Wiederholung planen' })).toHaveAttribute('href', '/verlauf/erinnerungen?test=grip_strength')
+  await expect(page.getByRole('link', { name: 'Wiederholung planen' })).toHaveAttribute('href', '/verlauf/erinnerungen?test=grip_strength')
   await expect(bar.getByRole('link', { name: 'Bericht' })).toHaveAttribute('href', '/bericht')
   await bar.getByText('Rohdaten').click()
   await expect(page.getByTestId('result-raw').locator('dd').first()).toContainText('62')

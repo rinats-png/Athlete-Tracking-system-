@@ -1,3 +1,4 @@
+import { PersonName } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
 import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { teamRoster } from '@/domain/athleteName'
@@ -8,8 +9,9 @@ import { ArrowLeft, Plus, X } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { RowThumb } from '@/components/ui/Row'
+import { testThumbImage } from '@/data/testImages'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { AREA_IMAGES } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
@@ -101,12 +103,14 @@ export function TestDayScreen() {
         eyebrow={t('coachDash.title')}
         title={t('testDay.plural')}
         intro={t('testDay.intro')}
-        image={AREA_IMAGES.testDay}
         action={
-          <Button variant="primary" onClick={() => setOpen((v) => !v)}>
-            <Plus size={14} aria-hidden />
-            {t('testDay.new')}
-          </Button>
+          // Ohne Testtage trägt der Leerzustand die eine Taste.
+          (testDays.length > 0 || open) && (
+            <Button variant={open ? 'outline' : 'primary'} className="w-full sm:w-auto" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+              <Plus size={16} aria-hidden />
+              {t('testDay.new')}
+            </Button>
+          )
         }
       />
 
@@ -121,7 +125,7 @@ export function TestDayScreen() {
                 value={title}
                 maxLength={120}
                 onChange={(e) => setTitle(e.target.value)}
-                className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
+                className="mt-1 min-h-11 w-full rounded-[14px] border border-line bg-surface px-3 text-[16px]"
               />
             </label>
             <label className="text-[13px]">
@@ -130,16 +134,16 @@ export function TestDayScreen() {
                 type="date"
                 value={plannedOn}
                 onChange={(e) => setPlannedOn(e.target.value)}
-                className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
+                className="mt-1 min-h-11 w-full rounded-[14px] border border-line bg-surface px-3 text-[16px]"
               />
-              {!isDay(plannedOn) && <span role="alert" className="mt-1 block text-[11px] text-critical">{t('validation.date')}</span>}
+              {!isDay(plannedOn) && <span role="alert" className="mt-1 block text-[12px] text-critical">{t('validation.date')}</span>}
             </label>
             <label className="text-[13px]">
               <span className="label-tag">{t('testDay.battery')}</span>
               <select
                 value={batterySlug}
                 onChange={(e) => setBatterySlug(e.target.value)}
-                className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
+                className="mt-1 min-h-11 w-full rounded-[14px] border border-line bg-surface px-3 text-[16px]"
               >
                 <option value="">{t('testDay.batteryFree')}</option>
                 {TEST_BATTERIES.map((b) => (
@@ -159,9 +163,9 @@ export function TestDayScreen() {
                 value={stationMinutes}
                 onValue={setStationMinutes}
                 data-testid="testday-station-minutes"
-                className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
+                className="mt-1 min-h-11 w-full rounded-[14px] border border-line bg-surface px-3 text-[16px]"
               />
-              {stationProblem && <span role="alert" className="mt-1 block text-[11px] text-critical">{stationProblem}</span>}
+              {stationProblem && <span role="alert" className="mt-1 block text-[12px] text-critical">{stationProblem}</span>}
             </label>
             <label className="text-[13px]">
               <span className="label-tag">{t('testDay.startTime')}</span>
@@ -170,7 +174,7 @@ export function TestDayScreen() {
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
                 data-testid="testday-start-time"
-                className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
+                className="mt-1 min-h-11 w-full rounded-[14px] border border-line bg-surface px-3 text-[16px]"
               />
             </label>
             <label className="text-[13px]">
@@ -183,9 +187,9 @@ export function TestDayScreen() {
                 value={breakMinutes}
                 onValue={setBreakMinutes}
                 data-testid="testday-break"
-                className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
+                className="mt-1 min-h-11 w-full rounded-[14px] border border-line bg-surface px-3 text-[16px]"
               />
-              {breakProblem && <span role="alert" className="mt-1 block text-[11px] text-critical">{breakProblem}</span>}
+              {breakProblem && <span role="alert" className="mt-1 block text-[12px] text-critical">{breakProblem}</span>}
             </label>
           </div>
 
@@ -209,7 +213,7 @@ export function TestDayScreen() {
                 return (
                   <label
                     key={athlete.id}
-                    className={`flex min-h-11 cursor-pointer items-center gap-2 border px-3 text-[13px] ${on ? 'border-[var(--line-strong)]' : 'border-line text-ink-secondary'}`}
+                    className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border px-3.5 text-[13px] ${on ? 'border-[var(--line-strong)]' : 'border-line text-ink-secondary'}`}
                   >
                     <input
                       type="checkbox"
@@ -222,7 +226,7 @@ export function TestDayScreen() {
                         )
                       }
                     />
-                    {nameOf(athlete.id)}
+                    <PersonName name={nameOf(athlete.id)} />
                   </label>
                 )
               })}
@@ -279,22 +283,33 @@ export function TestDayScreen() {
       )}
 
       {testDays.length === 0 ? (
-        <EmptyState heading="h2" title={t('testDay.plural')} body={t('testDay.none')} />
+        !open && (
+          <EmptyState
+            heading="h2"
+            title={t('testDay.emptyTitle')}
+            body={`${t('testDay.none')} ${t('testDay.intro')}`}
+            action={
+              <Button variant="primary" size="lg" onClick={() => setOpen(true)}>
+                <Plus size={16} aria-hidden />
+                {t('testDay.new')}
+              </Button>
+            }
+          />
+        )
       ) : (
-        <Panel>
-          <PanelHeader title={t('testDay.plural')} />
-          <ul className="divide-y divide-line">
+          <ul className="divide-y divide-line border-b border-line">
             {[...testDays]
               .sort((a, b) => b.plannedOn.localeCompare(a.plannedOn))
               .map((day) => {
                 const plan = runPlan(day)
                 return (
-                  <li key={day.id} className="flex items-center justify-between gap-3 px-4 py-3">
-                    <div>
-                      <p className="text-[14px] font-medium">
+                  <li key={day.id} className="flex items-center justify-between gap-3 py-3">
+                    <RowThumb image={testThumbImage(day.testSlugs[0])} />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[16px] leading-snug font-semibold [overflow-wrap:anywhere]">
                         {day.title || formatDate(day.plannedOn, locale)}
                       </p>
-                      <p className="text-[12px] text-ink-muted">
+                      <p className="mt-0.5 text-[13px] leading-snug text-ink-secondary">
                         {formatDate(day.plannedOn, locale)} ·{' '}
                         {t('testDay.stations')}: {plan.stations.length} ·{' '}
                         {t('testDay.participants')}: {day.athleteIds.filter((id) => athletes.some((a) => a.id === id)).length}
@@ -310,7 +325,6 @@ export function TestDayScreen() {
                 )
               })}
           </ul>
-        </Panel>
       )}
     </>
   )

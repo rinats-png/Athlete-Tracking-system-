@@ -34,6 +34,7 @@ export function MeaningPanel({ result, rating }: { result: StoredResult; rating:
         rating,
         results: data.results,
         locale,
+        units: profile.unitSystem,
         context: ratingContextOf(profile),
         nextInput: {
           disciplineId: profile.disciplineId,
@@ -52,8 +53,8 @@ export function MeaningPanel({ result, rating }: { result: StoredResult; rating:
   if (lines.length === 0) return null
 
   return (
-    <Panel className="lg:col-span-2">
-      <PanelHeader title={t('meaning.title')} subtitle={t('meaning.hint')} />
+    <div className="border-t border-line">
+      <PanelHeader title={t('meaning.title')} note={t('meaning.hint')} />
       <ol className="divide-y divide-line">
         {lines.map((line) => (
           <li key={line.key} className="px-4 py-3">
@@ -68,7 +69,7 @@ export function MeaningPanel({ result, rating }: { result: StoredResult; rating:
           </li>
         ))}
       </ol>
-    </Panel>
+    </div>
   )
 }
 
@@ -111,7 +112,7 @@ export function GroupStandingPanel({ result }: { result: StoredResult }) {
         : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2
 
   return (
-    <Panel className="lg:col-span-2">
+    <Panel>
       <PanelHeader title={t('meaning.group.title')} subtitle={t('meaning.group.hint')} />
       <div className="px-4 py-3">
         {mine == null || comparison == null || comparison.covered < 2 ? (

@@ -82,7 +82,7 @@ export function RemindersScreen() {
         )}
       </Panel>
 
-      <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
+      <div className="grid gap-4 lg:grid-cols-2 hyphens-auto [overflow-wrap:anywhere] [&>*]:min-w-0">
         <Panel>
           <PanelHeader title={settings.remindersEnabled ? t('reminders.enabled') : t('reminders.disabled')} />
           <div className="px-4 py-3">
@@ -131,7 +131,7 @@ export function RemindersScreen() {
               <Button
                 variant="outline"
                 size="sm"
-                className="mt-2"
+                className="mt-2 h-auto min-h-11 min-w-0 hyphens-auto py-2 [overflow-wrap:anywhere]"
                 onClick={() => void requestNotifyPermission().then(setPermission)}
               >
                 <Bell size={14} aria-hidden />
@@ -146,15 +146,15 @@ export function RemindersScreen() {
           ) : (
             <ul className="divide-y divide-line">
               {overdue.map((d) => (
-                <li key={d.slug} className="flex items-center justify-between gap-3 px-4 py-2.5">
-                  <span className="text-[13px]">
+                <li key={d.slug} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2.5">
+                  <span className="min-w-0 flex-1 basis-40 text-[13px] hyphens-auto [overflow-wrap:anywhere]">
                     {t('reminders.overdueLine', {
                       test: pick(getTest(d.slug)?.name, locale) ?? d.slug,
                       weeks: Math.floor((d.overdueDays + d.intervalDays) / 7),
                     })}
                   </span>
-                  <Button asChild variant="outline" size="sm">
-                    <Link to={`/tests/${d.slug}`}>{t('testCard.run')}</Link>
+                  <Button asChild variant="outline" size="sm" className="shrink-0 whitespace-nowrap">
+                    <Link to={`/tests/${d.slug}`} aria-label={`${t('testCard.run')}: ${pick(getTest(d.slug)?.name, locale) ?? d.slug}`}>{t('testCard.run')}</Link>
                   </Button>
                 </li>
               ))}
@@ -171,7 +171,7 @@ export function RemindersScreen() {
               return (
                 <li key={d.slug} className="px-4 py-3">
                   <p className="text-[14px] font-medium">{pick(getTest(d.slug)?.name, locale) ?? d.slug}</p>
-                  <p className="text-[11px] text-ink-muted">{t('reminders.dueOn', { date: formatDate(d.dueOn, locale) })}</p>
+                  <p className="text-[12px] text-ink-muted">{t('reminders.dueOn', { date: formatDate(d.dueOn, locale) })}</p>
                   <div className="mt-2 flex flex-wrap items-end gap-2">
                     <NumberField
                       label={`${t('reminders.interval')} (${own == null ? t('reminders.default') : ''})`}
@@ -188,7 +188,7 @@ export function RemindersScreen() {
                         {t('reminders.suggest', { days: suggestion })} · {t('reminders.apply')}
                       </Button>
                     ) : (
-                      <span className="pb-3 text-[11px] text-ink-muted">{t('reminders.noSuggestion')}</span>
+                      <span className="pb-3 text-[12px] text-ink-muted">{t('reminders.noSuggestion')}</span>
                     )}
                   </div>
                 </li>
