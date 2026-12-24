@@ -54,7 +54,8 @@
   "src/domain/unsent.ts",
   "src/lib/store/restorePoints.ts",
   "src/lib/store/trackedActions.ts",
-  "tests/fremdpruefung-nachloeschung.spec.ts"
+  "tests/fremdpruefung-nachloeschung.spec.ts",
+  "src/lib/supabase/healthKnown.ts"
  ],
  "haengtAb": [
   "P0-S1"
