@@ -1,3 +1,6 @@
+import { overdueTests } from '@/domain/reminders'
+import { testThumbImage } from '@/data/testImages'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { basisLineOfFacts } from '@/features/shared/basisLine'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
@@ -27,6 +30,7 @@ export function BriefScreen() {
     () => mondayBrief({ athlete: { profile: data.profile, results: data.results, workouts, diary, activities }, reminders: reminderSettingsOf(data.profile), maxAge: coachMaxAge }),
     [data.profile, data.results, workouts, diary, activities, coachMaxAge],
   )
+  const due = overdueTests(data.results, reminderSettingsOf(data.profile)).slice(0, 2)
   const name = (slug: unknown) => pick(getTest(String(slug))?.name, locale) ?? String(slug)
   const d = (day: string) => formatDate(`${day}T12:00:00Z`, locale)
   const f = (key: string) => brief.facts.find((x) => x.key === key)
@@ -58,6 +62,13 @@ export function BriefScreen() {
             </>
           )}
         </section>
+        {due.length > 0 && (
+          <RowGroup className="lg:col-span-2" title={t('brief.soon')} testId="brief-soon">
+            {due.map((d) => (
+              <Row key={d.slug} to={`/tests/${d.slug}`} lead={<RowThumb image={testThumbImage(d.slug)} />} title={name(d.slug)} sub={t('hints.dueSince', { count: d.overdueDays })} />
+            ))}
+          </RowGroup>
+        )}
         <Panel data-testid="brief-form">
           <PanelHeader title={t('brief.form.title')} />
           <p className="px-4 pb-4 text-[14px]">{t('brief.form.text', { line: basisLineOfFacts(t, form.params) })}</p>
