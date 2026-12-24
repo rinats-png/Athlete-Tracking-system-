@@ -3411,7 +3411,9 @@
       "noRepeats": "Ingen test har gjentakelse ennå.",
       "methodsDiffer": "{{name}}: {{n}} ulike målebetingelser, sammenligningen er begrenset.",
       "allComparable": "For {{count}} tester med gjentakelse stemmer de registrerte betingelsene overens.",
-      "otherProtocol": "Målt under andre betingelser og derfor ikke sammenlignet: {{n}}."
+      "otherProtocol": "Målt under andre betingelser og derfor ikke sammenlignet: {{n}}.",
+      "changedAged": "{{name}}: status per {{day}}, ikke lenger aktuell.",
+      "changedUnclear": "{{name}}: status per {{day}}, ikke entydig sammenlignbar."
     }
   },
   "brief": {

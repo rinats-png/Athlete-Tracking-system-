@@ -4,7 +4,8 @@ Zweig `cloud/design-a`, Ausgang `cloud/design-stand` (ef36417b). Nichts abgenomm
 Nur Chromium, Demobestand. Referenzen liegen privat.
 
 ## Übernommen
-- `design-behebung-7`: E1–E4 (Leistungsprofil, Start).
+- `design-behebung-7`: E1–E4; dazu aus `abnahme-design-7` N1 (doppelte Überschrift) und N2 (alte Rückschritte bei «Fragen» mit Stand) behoben. E5: Wissenschaftsauftrag.
+- Prüfläufe: `abnahme-a11y` und `bedienung` 53/53 (Stand vor N1/N2); `abnahme-design-6`, `-7`, `schwerpunktEineQuelle`, `ask` 39/39.
 - `b-bedienung`: Seitentitel, Fokus nach Seitenwechsel, Athletenwahl, Beleg- und Neuigkeitenfenster; CSV bei 320 px. Der Blatt-Fokus aus dem Designstand bleibt, keine zweite Fassung.
 - `design-diagnostik-2`: Rohbau 003–006, 008–011.
 

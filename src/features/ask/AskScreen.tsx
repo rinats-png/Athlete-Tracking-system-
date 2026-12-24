@@ -23,7 +23,7 @@ import { PhraseButton } from '@/components/PhraseButton'
 export function AskScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, workouts } = useAppData()
+  const { data, workouts, coachMaxAge } = useAppData()
   const tests = useMemo(() => askableTests(data.results), [data.results])
   const [question, setQuestion] = useState<QuestionKey>('changed')
   const [slug, setSlug] = useState<string | null>(null)
@@ -31,8 +31,8 @@ export function AskScreen() {
   const testSlug = slug ?? tests[0] ?? null
 
   const result = useMemo(
-    () => answer(question, { athlete: { profile: data.profile, results: data.results, workouts }, reminders: reminderSettingsOf(data.profile), testSlug }),
-    [question, data.profile, data.results, workouts, testSlug],
+    () => answer(question, { athlete: { profile: data.profile, results: data.results, workouts }, reminders: reminderSettingsOf(data.profile), testSlug, maxAge: coachMaxAge }),
+    [question, data.profile, data.results, workouts, testSlug, coachMaxAge],
   )
   const name = (s: string) => pick(getTest(s)?.name, locale) ?? s
 

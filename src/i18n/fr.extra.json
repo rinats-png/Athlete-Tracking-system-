@@ -3411,7 +3411,9 @@
       "noRepeats": "Aucun test n'a encore de répétition.",
       "methodsDiffer": "{{name}} : {{n}} conditions de mesure différentes, la comparaison est limitée.",
       "allComparable": "Pour {{count}} tests répétés, les conditions enregistrées concordent.",
-      "otherProtocol": "Mesurés dans d’autres conditions et donc non comparés : {{n}}."
+      "otherProtocol": "Mesurés dans d’autres conditions et donc non comparés : {{n}}.",
+      "changedAged": "{{name}} : état au {{day}}, plus à jour.",
+      "changedUnclear": "{{name}} : état au {{day}}, pas clairement comparable."
     }
   },
   "brief": {

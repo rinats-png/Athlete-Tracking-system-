@@ -52,7 +52,8 @@ export function Schwerpunkte({ compact = false, fold = false, neben = false, cla
 
   return (
     <Panel className={className} data-testid="schwerpunkte">
-      <PanelHeader title={t(neben ? 'profilBezug.focus.due' : 'profilBezug.focus.title')} subtitle={neben ? undefined : t('profilBezug.focus.sub')} />
+      {/* Steht «Wieder zu testen» schon als Zwischentitel da, trägt das Feld die allgemeine Überschrift. */}
+      <PanelHeader title={t(neben && !(focus.held.length || goals.length || focus.ruhend.length) ? 'profilBezug.focus.due' : 'profilBezug.focus.title')} subtitle={neben ? undefined : t('profilBezug.focus.sub')} />
       {(!neben || focus.held.length + ruhtRueck.length > 0) && (
         <Block testId="fokus-rueckschritt" title={t('profilBezug.focus.regression')} empty={t('profilBezug.focus.regressionNone')} shown={compact ? COMPACT : undefined}>
           {[

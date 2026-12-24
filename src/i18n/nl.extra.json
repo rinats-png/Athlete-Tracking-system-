@@ -3411,7 +3411,9 @@
       "noRepeats": "Nog geen test heeft een herhaling.",
       "methodsDiffer": "{{name}}: {{n}} verschillende meetomstandigheden, de vergelijking is beperkt.",
       "allComparable": "Bij {{count}} tests met herhaling komen de vastgelegde omstandigheden overeen.",
-      "otherProtocol": "Onder andere omstandigheden gemeten en daarom niet vergeleken: {{n}}."
+      "otherProtocol": "Onder andere omstandigheden gemeten en daarom niet vergeleken: {{n}}.",
+      "changedAged": "{{name}}: stand van {{day}}, niet meer actueel.",
+      "changedUnclear": "{{name}}: stand van {{day}}, niet eenduidig vergelijkbaar."
     }
   },
   "brief": {

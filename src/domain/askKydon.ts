@@ -1,3 +1,4 @@
+import type { MaxAgeSettings } from '@/domain/testMaxAge'
 import { notAborted } from '@/domain/protocolMatch'
 import { resultDay } from '@/domain/diary'
 import { ratingContextOf } from '@/domain/rating'
@@ -65,6 +66,8 @@ export interface AskInput {
   athlete: Pick<StoredAthlete, 'profile' | 'results' | 'workouts'>
   reminders: ReminderSettings
   testSlug?: string | null
+  /** Höchstalter der Trainerperson; ohne gilt die Vorgabe. */
+  maxAge?: MaxAgeSettings
 }
 
 const fact = (key: string, params: Record<string, FactValue> = {}): Fact => ({ key, params })
@@ -105,12 +108,16 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       return base(facts, `/verlauf/test/${slug}`)
     }
     case 'changed': {
-      const all = recentChanges(results, Infinity, ratingContextOf(athlete.profile))
+      const all = recentChanges(results, Infinity, ratingContextOf(athlete.profile), input.maxAge, asOf)
       const proven = all.filter((c) => c.report.verdict === 'better' || c.report.verdict === 'worse').slice(0, 10)
       const held = all.flatMap((c) => heldFacts(c.slug, c.report)).slice(0, 10)
       if (proven.length === 0) return held.length > 0 ? base(held, '/verlauf') : base([fact('noneProven')], '/verlauf', true)
       return base(
-        [fact('changedOf', changeCounts(all)), ...proven.map((c) => fact('changed', { slug: c.slug, verdict: c.report.verdict, ...changeNumbers(c.slug, c.report) })), ...held],
+        [fact('changedOf', changeCounts(all)), // Ein ruhender Stand wird nie ohne sein Alter genannt (`staerken.ts`).
+        ...proven.flatMap((c) => [
+          fact('changed', { slug: c.slug, verdict: c.report.verdict, ...changeNumbers(c.slug, c.report) }),
+          ...(c.ruht ? [fact(c.ruht === 'zu_alt' ? 'changedAged' : 'changedUnclear', { slug: c.slug, day: day(c.result.performedAt) })] : []),
+        ]), ...held],
         '/verlauf',
       )
     }

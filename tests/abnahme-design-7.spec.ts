@@ -89,7 +89,7 @@ test('056 Reiter «Ziele»: das ruhende Ziel trägt Grund und Datum', async ({ p
 })
 
 // Befund: im Feld «Wieder zu testen» (Analyse, Übersicht) steht dieselbe Überschrift zweimal.
-test.fail('Analyse: «Wieder zu testen» steht im Schwerpunkte-Feld nur einmal als Überschrift', async ({ page }) => {
+test('Analyse: «Wieder zu testen» steht im Schwerpunkte-Feld nur einmal als Überschrift', async ({ page }) => {
   await seed(page, ruhend(), { sprint_10m: 1.8 })
   await oeffne(page, '/analyse')
   await expect(page.getByTestId('ruhend-ziel-sprint_10m')).toBeVisible()

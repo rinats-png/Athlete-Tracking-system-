@@ -3411,7 +3411,9 @@
       "noRepeats": "Inget test har ännu någon upprepning.",
       "methodsDiffer": "{{name}}: {{n}} olika mätförhållanden, jämförelsen är begränsad.",
       "allComparable": "För {{count}} test med upprepning stämmer de registrerade förhållandena överens.",
-      "otherProtocol": "Uppmätta under andra förhållanden och därför inte jämförda: {{n}}."
+      "otherProtocol": "Uppmätta under andra förhållanden och därför inte jämförda: {{n}}.",
+      "changedAged": "{{name}}: läget {{day}}, inte längre aktuellt.",
+      "changedUnclear": "{{name}}: läget {{day}}, inte entydigt jämförbart."
     }
   },
   "brief": {

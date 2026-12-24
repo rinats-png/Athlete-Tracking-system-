@@ -3411,7 +3411,9 @@
       "noRepeats": "Es gibt noch keinen Test mit Wiederholung.",
       "methodsDiffer": "{{name}}: {{n}} verschiedene Messbedingungen, der Vergleich ist eingeschränkt.",
       "allComparable": "Bei {{count}} Tests mit Wiederholung stimmen die erfassten Bedingungen überein.",
-      "otherProtocol": "Unter anderen Bedingungen gemessen und deshalb nicht verglichen: {{n}}."
+      "otherProtocol": "Unter anderen Bedingungen gemessen und deshalb nicht verglichen: {{n}}.",
+      "changedAged": "{{name}}: Stand vom {{day}}, nicht mehr aktuell.",
+      "changedUnclear": "{{name}}: Stand vom {{day}}, nicht eindeutig vergleichbar."
     }
   },
   "brief": {

@@ -3411,7 +3411,9 @@
       "noRepeats": "Ninguna prueba tiene aún repeticiones.",
       "methodsDiffer": "{{name}}: {{n}} condiciones de medición distintas, la comparación es limitada.",
       "allComparable": "En {{count}} pruebas con repeticiones, las condiciones registradas coinciden.",
-      "otherProtocol": "Medidos en otras condiciones y, por tanto, no comparados: {{n}}."
+      "otherProtocol": "Medidos en otras condiciones y, por tanto, no comparados: {{n}}.",
+      "changedAged": "{{name}}: dato del {{day}}, ya no es actual.",
+      "changedUnclear": "{{name}}: dato del {{day}}, no claramente comparable."
     }
   },
   "brief": {
