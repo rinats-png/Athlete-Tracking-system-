@@ -7,6 +7,24 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 24. Dezember 2026
 
+## Stand 24.12., 08:30 UTC — eine zentrale Sitzung
+
+Alle früheren Sitzungen haben gesichert und die Arbeit eingestellt. Eine Ausnahme: ein Zusammenführungsstand zu
+`basis-14` (4aa73f2f) liegt nur noch im Container der Sitzung «Trainingspläne 2». Nichts ist abgenommen oder ausgeliefert.
+
+| ID | Ziel | Schreibbereich | Basis | Stand | Nachweis | Nächster Schritt |
+|---|---|---|---|---|---|---|
+| SRV | Serverschutz alte Apps | `supabase/migrations`, `tests/real/serverschutz` | `cloud/serverschutz-alte-apps` 4414968d | in Nachbesserung | dritte Fremdprüfung nein (`cloud/abnahme-serverschutz` b8dea2a8) | nachbessern, erneut prüfen |
+| HOT | Sofortkorrektur ausgelieferte App | `cloud/sofortkorrektur` | 3a9e8cb7 | in Nachbesserung | Fremdprüfung nein (`cloud/abnahme-sofortkorrektur` 02886d01) | nachbessern, erneut prüfen |
+| APP | F1, aufgehobene Eingaben, feste Personenkennung, F2 | `src/**` → `cloud/abgleich-abschluss` | `cloud/p0-a5-koerperwerte` e4caaf1c | läuft | Ausgangsstand nur vom Erbauer geprüft, AZ5 rot | Fremdprüfung |
+| INT | Zusammenführen, 2000 Zufallsläufe, echter Stapel | `cloud/integration` | — | wartet auf SRV und APP | — | Migrationsnummer 20261223100000 (doppelt) klären |
+| DSG | 106 Ansichten; Vergleiche 001–104 | `cloud/design-stand` ef36417b, `design-behebung-7` | — | pausiert | 2 Ansichten bestanden, 5 mit Mängeln, 1 nicht | behebung-7 prüfen; Entwurfsspalte |
+| WIS | Diagnostik, Wissenschaft | — | — | nach P0 | — | Monatslauf |
+
+**Wartet auf den Betreiber:** Monatslauf in diesen Chat legen? · Referenzarchive kurz per Link freigeben ·
+Sofortkorrektur: genügt «das sind meine Daten» bei unbekannter Herkunft? · Personen-Löschvermerke länger als 90 Tage? ·
+Frist für unentschiedene Eingaben · Löschung bei abgewiesener alter App · Einträge der Trainerin nach Widerruf.
+
 ## Stand 24.12., 07:00
 
 Ausführlich in [sprint/berichte/2026-12-24_0700.md](sprint/berichte/2026-12-24_0700.md).
