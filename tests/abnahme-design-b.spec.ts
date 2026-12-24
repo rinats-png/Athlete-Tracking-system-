@@ -13,6 +13,7 @@ const BREITEN = [320, 390, 820, 1440] as const
 const ANSICHTEN: [string, 'trainer' | 'leer', string][] = [
   ['023', 'trainer', '/trainer'],
   ['024', 'trainer', '/trainer/team'],
+  ['027', 'leer', '/plan'],
   ['029', 'leer', '/plan/vorlagen'],
   ['030', 'leer', '/plan/vorlagen/@1'],
   ['031', 'leer', '/plan/vorlagen/@1/anpassen'],
@@ -20,10 +21,16 @@ const ANSICHTEN: [string, 'trainer' | 'leer', string][] = [
   ['033', 'leer', '/plan/eigen'],
   ['035', 'trainer', '/plan/zuweisen'],
   ['036', 'leer', '/plan/entwicklung'],
+  ['037', 'leer', '/plan/uebungen'],
+  ['038', 'leer', '/plan/uebungen/EX_STR_BAR_001_KNIEBEUGE'],
+  ['039', 'leer', '/plan/programme'],
   ['040', 'leer', '/plan/programme/@p'],
   ['042', 'leer', '/plan/block'],
   ['043', 'leer', '/plan/heute'],
+  ['044', 'leer', '/suche'],
   ['045', 'leer', '/plan/start'],
+  ['046', 'leer', '/plan/frei'],
+  ['047', 'leer', '/plan/frei/katalog'],
   ['048', 'leer', '/plan/frei/neu'],
   ['050', 'leer', '/plan/lauf'],
   ['053', 'leer', '/plan/fertig'],
@@ -31,11 +38,14 @@ const ANSICHTEN: [string, 'trainer' | 'leer', string][] = [
   ['061', 'trainer', '/trainer/testtag'],
   ['065', 'trainer', '/trainer/gruppenbericht'],
   ['067', 'trainer', '/trainer/nachweis'],
+  ['072', 'leer', '/training'],
+  ['072t', 'trainer', '/training'],
+  ['036t', 'trainer', '/plan/entwicklung'],
   ['088', 'leer', '/team/beitreten?code=ABC123'],
 ]
 
 async function bereit(page: Page) {
-  await expect(page.locator('main h1, main h2').first()).toBeVisible()
+  await expect(page.locator('main h1, main h2').first()).toBeVisible({ timeout: 60_000 })
   await page.waitForTimeout(150)
 }
 
@@ -139,6 +149,7 @@ for (const [nr, bestand, pfad] of ANSICHTEN) {
 const langerName = 'Maximiliane-Theodora Hohenberg-Schwarzenfels'
 
 test('023 Kopfzeile: gleiche lange Namen bleiben bei 320 und 390 unterscheidbar (Kennung sichtbar)', async ({ page }) => {
+  test.setTimeout(240_000)
   const store = trainerDemo()
   for (const a of [store.athletes[1], store.athletes[2]]) a.name = langerName
   ;(store as { activeAthleteId: string }).activeAthleteId = store.athletes[1].id
@@ -189,8 +200,37 @@ test('045 Schnellstart führt zu Lauf und Uhr', async ({ page }) => {
 })
 
 test('061 leer: Haupttaste öffnet das Formular per Tastatur', async ({ page }) => {
+  test.setTimeout(240_000)
   await openStore(page, trainerDemo())
   await page.goto('/trainer/testtag')
   await page.getByRole('button', { name: 'Testtag anlegen' }).press('Enter')
   await expect(page.getByRole('button', { name: 'Anlegen', exact: true })).toBeVisible()
+})
+
+test('023 Athletenliste steht ohne Wischen da, Sprung zu den Werkzeugen per Tastatur', async ({ page }) => {
+  test.setTimeout(240_000)
+  await openStore(page, trainerDemo())
+  await page.goto('/trainer')
+  await page.locator('main table tbody tr').first().waitFor({ timeout: 90_000 })
+  for (const [breite, hoehe] of [[320, 700], [390, 844]]) {
+    await page.setViewportSize({ width: breite, height: hoehe })
+    const sichtbar = await page.locator('main table tbody tr').evaluateAll((rs) => {
+      const unten = window.innerHeight - 80
+      return rs.filter((r) => r.getBoundingClientRect().bottom <= unten).length
+    })
+    console.log(`023 sichtbare Personenzeilen ${breite}x${hoehe}: ${sichtbar}`)
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/023-liste-${breite}.png` })
+    if (breite === 390) expect.soft(sichtbar, 'mindestens eine Person ohne Wischen').toBeGreaterThan(0)
+  }
+  await page.getByRole('link', { name: 'Werkzeuge', exact: true }).press('Enter')
+  await expect(page.locator('#werkzeuge')).toBeInViewport()
+})
+
+test('047 Katalogsuche ohne Treffer sagt das', async ({ page }) => {
+  await openGuest(page)
+  await page.goto('/plan/frei/katalog')
+  await page.getByTestId('free-catalog-search').fill('zzzz')
+  await expect(page.locator('main [data-testid^="free-plan-"]')).toHaveCount(0)
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/047-ohne-treffer.png` })
+  await expect(page.getByTestId('free-catalog').getByText(/kein\S* (Plan|Treffer|Einheit)|nichts gefunden/i)).toBeVisible()
 })

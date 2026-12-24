@@ -63,3 +63,31 @@ Die Tabelle in `STAND-B.md` nennt 29 Nummern in 21 Zeilen, nicht 22.
 scripts/cloud/bau.sh <ordner>
 KYDON_DIST=<ordner> KYDON_PORT=<eigen> npx playwright test tests/abnahme-design-b.spec.ts --project=phone --workers=1 --trace off
 ```
+
+## Nachprüfung `6925bdb06` (knapp)
+
+Auf Anweisung nur Funktion, Überlagerung, Sicherheit und 104. Keine Gestaltungsurteile mehr; die 18 offenen Gründe sind nicht neu bewertet.
+
+| Punkt | Ergebnis |
+|---|---|
+| B1 Kennung in der Kopfzeile | behoben (Fall grün) |
+| B2 Gesperrte in der Gruppentest-Liste | behoben für fehlende Einwilligung (Fall grün); Sperre durch die Stufe nur im Code gesehen |
+| B3 023 Liste im ersten Bildschirm | teilweise: 390×844 eine Zeile, 320×700 keine |
+| 36 Ansichtenfälle (Breiten, hell/dunkel, axe, Tab, fr/nl/da) | grün |
+| 25 vorhandene Prüfdateien | 282 grün, 3 unter hoher Last rot, einzeln wiederholt grün |
+
+**Fehler neu (gering):** 047, Katalogsuche ohne Treffer zeigt eine leere Karte ohne Satz (Fall rot).
+
+**Hinweis Sicherheit:** 023: Die Signale zur Verfügbarkeit stehen jetzt unter der ganzen Athletenliste (bei grossen Kadern weit unten). Die Änderungen berühren keine Daten-, Rechte- oder Serverlogik.
+
+### 104
+
+- N2 (rohe Übungskennungen): behoben, Fall grün.
+- N3 (Taste deckt Gewichtsfeld): keine Überdeckung bei 320×568, 390×844 mit 200 % Schrift und 844×390.
+- N4 (bekannt): bei 200 % Schrift liegt «Satz bestätigen» unter dem Rand; mit Sicherheitshinweis nicht neu gemessen.
+- V1 (Kamera, Escape): im Code an `useDialogFocus` angeschlossen, **nicht durchgespielt**.
+- V3 (doppeltes «Lauf starten»): im Code behoben.
+
+### Zeittest `abnahme-gruppen:515`
+
+Last auf dem Rechner 60–85, ein Fenster mit wenig Last gab es nicht; Wandzeiten sind damit wertlos. Gemessen wurde stattdessen Rechenzeit des Seiten-Threads ohne Drosselung, abwechselnd `design-stand` und `design-b`, zwei vollständige Paare: Trainerübersicht 624/526 ms gegen 443/491 ms, Gruppentest 444/324 gegen 284/323 ms, Athletenwahl 46/101 gegen 54/43 ms. **Kein Hinweis auf eine Verlangsamung.** Die Grenze von 10 s Wandzeit ist damit nicht nachgewiesen; bei ruhigem Rechner wiederholen.
