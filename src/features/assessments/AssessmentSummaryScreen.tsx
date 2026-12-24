@@ -1,3 +1,5 @@
+import { testThumbImage } from '@/data/testImages'
+import { RowThumb } from '@/components/ui/Row'
 import { unvaluedAxis } from '@/domain/uncounted'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -175,6 +177,7 @@ export function AssessmentSummaryScreen() {
                   return (
                     <tr role="row" key={result.id} className="border-b border-line last:border-b-0 max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:gap-x-3 max-sm:px-[18px] max-sm:py-3">
                       <th role="rowheader" scope="row" className="py-2.5 pr-2 pl-[18px] text-left font-normal max-sm:p-0 max-sm:text-[15px] max-sm:font-semibold">
+                        <span className="mr-3 inline-flex align-middle" aria-hidden><RowThumb image={testThumbImage(result.testSlug)} /></span>
                         {pick(test?.name, locale) ?? result.testSlug}
                         {result.attemptSelection && (
                           <span className="ml-1.5 text-[12px] text-ink-muted">
