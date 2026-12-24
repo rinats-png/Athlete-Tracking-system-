@@ -3,7 +3,6 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -33,6 +32,9 @@ import type { StoredPlannedSession } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
 import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
 import { safetyIdOfBlock } from '@/domain/exerciseCaution'
+import { EmptyScreen } from '@/features/shared/EmptyScreen'
+import { Wrench } from 'lucide-react'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 
 /**
  * Aktiver Trainingsblock: Wochenprüfung, Einheiten mit Coach Override (Grund
@@ -63,7 +65,9 @@ export function BlockScreen() {
     </PlanLockedPage>
   )
   if (off && !block) return <NoPlanOff title={t('block.title')} stored={false} />
-  if (!block || !report) return <EmptyState title={t('block.title')} body={t('block.none')} action={<Link to="/plan/waehlen" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('block.toPlan')}</Link>} />
+  if (!block || !report) return <EmptyScreen eyebrow={t('planHub.eyebrow')} title={t('block.title')} body={t('block.none')} to="/plan/waehlen" go={t('block.toPlan')}>
+    <RowGroup className="mt-4"><Row to="/plan/frei/neu" lead={<RowThumb><Wrench aria-hidden /></RowThumb>} title={t('start.build')} sub={t('start.buildSub')} /></RowGroup>
+  </EmptyScreen>
 
   const week = blockWeek(block, today)
   // Bibliothekspläne tragen jede Woche eigene Einheiten: gezeigt wird die laufende (vor dem Start Woche 1, danach die letzte).
