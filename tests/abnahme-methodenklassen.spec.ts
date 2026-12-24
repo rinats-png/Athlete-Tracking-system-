@@ -1185,6 +1185,16 @@ test.describe('19 /plan/neu mit Kraft und Ausdauer zugleich', () => {
     await expect(page.getByTestId('plan-preview')).toBeVisible()
     check()
     test.info().annotations.push({ type: 'Befund', description: (await page.getByTestId('plan-preview').innerText()).slice(0, 1500) })
+    // Mehrere offene Achsen: KYDON wählt keine aus. Ohne Wahl entsteht keine Einheit.
+    await expect(page.locator('main')).toContainText('KYDON wählt keine davon aus')
+    await expect(page.getByTestId('plan-none')).toContainText('Wähle zuerst einen Schwerpunkt')
+    await expect(page.locator('[data-testid^="plan-session-"]')).toHaveCount(0)
+    await expect(page.locator('[data-testid^="plan-method-"]')).toHaveCount(0)
+    const wahl = page.getByTestId('focus-chips').getByRole('button')
+    const n = await wahl.count()
+    expect(n).toBeGreaterThan(1)
+    for (let k = 0; k < n; k++) { await wahl.nth(k).click(); await expect(wahl.nth(k)).toHaveAttribute('aria-pressed', 'true') }
+    await expect(page.locator('[data-testid^="plan-session-"]').first()).toBeVisible()
     for (const id of ['running_strength', 'concurrent']) {
       await expect(page.getByTestId(`plan-method-${id}`)).toBeVisible()
       await page.getByTestId(`plan-method-${id}-toggle`).click()
