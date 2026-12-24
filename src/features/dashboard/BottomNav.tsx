@@ -194,15 +194,15 @@ export function BottomNav({
             aria-current={isActive ? 'page' : undefined}
             onClick={() => choose(key)}
             data-testid={`dock-${key}`}
-            className="flex min-h-[56px] w-full min-w-[44px] flex-col items-center justify-center gap-[2px] rounded-[var(--radius-sm)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]"
+            className="flex min-h-[56px] w-full min-w-[44px] flex-col items-center justify-center gap-[3px] rounded-[var(--radius-sm)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]"
           >
             <span
               aria-hidden
-              className="nav-pill grid h-[30px] w-[52px] max-w-full shrink-0 place-items-center text-ink-muted transition-colors duration-[var(--motion-fast)]"
+              className="nav-pill grid h-8 w-[53px] max-w-full shrink-0 place-items-center text-ink-muted transition-colors duration-[var(--motion-fast)]"
             >
-              <Icon size={21} strokeWidth={isActive ? 2.2 : 1.8} />
+              <Icon size={20} strokeWidth={isActive ? 2.4 : 1.85} />
             </span>
-            <span className={cn('max-w-full text-center text-[10px] leading-[1.1] hyphens-auto [overflow-wrap:anywhere] min-[390px]:text-[11px]', isActive ? 'font-bold text-accent-text' : 'font-medium text-ink-muted')}>
+            <span className={cn('max-w-full text-center text-[10px] leading-[1.3] tracking-[-0.02em] hyphens-auto [overflow-wrap:anywhere] min-[390px]:text-[10.5px]', isActive ? 'font-[750] text-accent-text' : 'font-[550] text-ink-muted')}>
               {t(`nav.short.${key}`)}
             </span>
           </button>
@@ -216,7 +216,7 @@ export function BottomNav({
       data-visual-inset={visualInset || undefined}
       className={'nav-glass no-print fixed inset-x-0 bottom-0 z-40 [html:has(&)]:scroll-pb-[calc(env(safe-area-inset-bottom)+96px)] lg:[html:has(&)]:scroll-pb-0 pb-[env(safe-area-inset-bottom)] lg:hidden'}
     >
-      <div data-testid="nav-dock" className="mx-auto flex min-h-[68px] max-w-lg items-center bg-surface">
+      <div data-testid="nav-dock" className="mx-auto flex min-h-[72px] max-w-lg items-center px-2 pt-[5px] pb-2 bg-surface">
         <ul className="flex w-full items-center">{items.map(slot)}</ul>
       </div>
     </nav>

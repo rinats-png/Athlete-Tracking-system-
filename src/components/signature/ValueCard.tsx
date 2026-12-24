@@ -41,10 +41,10 @@ export function ValueCard({
   const { t } = useTranslation()
   const body = (
     <>
-      <span className="label-tag block leading-tight hyphens-auto [overflow-wrap:anywhere]">{label}</span>
-      <span className={cn('block font-semibold', word ? 'mt-1 text-[17px] leading-tight' : 'readout mt-0.5 text-[28px] leading-none tabular-nums')}>
+      <span className="k-small block hyphens-auto [overflow-wrap:anywhere]">{label}</span>
+      <span data-size="sm" className={cn('block text-ink', word ? 'mt-1.5 text-[17px] leading-tight font-[690]' : 'k-wert mt-1.5')}>
         {value}
-        {unit && <span className="ml-1 text-[13px] font-medium text-ink-muted">{unit}</span>}
+        {unit && <span className="k-wert__unit ml-1">{unit}</span>}
       </span>
       {delta && (
         <span
@@ -62,7 +62,7 @@ export function ValueCard({
     </>
   )
 
-  const shell = cn('panel float min-w-0 rounded-[var(--radius-md)] px-3.5 py-3', className)
+  const shell = cn('k-quiet relative min-w-0 px-[15px] py-3', className)
 
   if (!to) return <div className={shell} style={style}>{body}</div>
 

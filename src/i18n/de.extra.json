@@ -3474,9 +3474,39 @@
     "block": "Trainingsblock: Woche {{week}} von {{weeks}}, {{done}} von {{planned}} Einheiten dieser Woche abgeschlossen."
   },
   "plan": {
+    "basis": {
+      "note": "Grundlage: Gruppenvergleich (Orientierung). Ohne persönliche Belastungsvorgabe.",
+      "noDose": "Keine persönliche Satz-, Last- oder Pulsvorgabe und keine automatische Steigerung: Aus einem Gruppenvergleich leitet KYDON keine Belastung ab. Zahlen im Methodennamen beschreiben die Studienmethode.",
+      "line": "Grundlage: {{art}} — {{group}}",
+      "norm": "Geprüfte Norm",
+      "empirical": "Empirischer Gruppenvergleich (Orientierung)",
+      "orientation": "Gruppenvergleich (Orientierung)",
+      "modelled": "Modellierte Referenz (Orientierung)",
+      "own_one": "Eigene Entwicklung, getrennt davon: {{count}} Messung, zuletzt {{date}}.",
+      "own_other": "Eigene Entwicklung, getrennt davon: {{count}} Messungen, zuletzt {{date}}."
+    },
+    "factors": {
+      "title": "Was in diesen Vorschlag eingeht",
+      "used": "Berücksichtigt",
+      "noted": "Erfasst, aber nicht eingerechnet – bitte selbst prüfen",
+      "missing": "Nicht erfasst",
+      "name": {
+        "sport": "Sportart",
+        "age": "Alter",
+        "trainingAge": "Trainingsalter",
+        "days": "Trainingstage",
+        "time": "Zeit je Einheit",
+        "level": "Leistungsniveau",
+        "goal": "persönliches Ziel",
+        "load": "bisherige Belastung",
+        "equipment": "Geräte",
+        "complaints": "Beschwerden und Einschränkungen",
+        "competition": "Wettkampfplanung"
+      }
+    },
     "eyebrow": "Plan",
     "title": "Trainingsplan (Vorschau)",
-    "intro": "Ein Vorschlag aus hinterlegten, belegten Regeln für deine Lücken. Der Trainer hat das letzte Wort.",
+    "intro": "Ein Vorschlag aus hinterlegten, belegten Regeln für deinen Schwerpunkt. Der Trainer hat das letzte Wort.",
     "preview": "Vorschau: Die Regeln sind noch nicht von einer Fachperson geprüft und deshalb als ungeprüft gekennzeichnet.",
     "off": "Der Trainingsplan ist in dieser Fassung nicht eingeschaltet.",
     "noDiscipline": "Wähle im Profil deine Disziplin, dann kann KYDON Regeln für deine Lücken suchen.",
@@ -4076,7 +4106,7 @@
         "why": "Ein befristeter Block aus der Bibliothek, danach neu messen. Noch ist keine Lücke belegt; prüfe, ob der Plan zu deiner Sportart passt.",
         "whyGap": "Ein befristeter Block, weil eine belegte Lücke bei {{dimension}} liegt. Prüfe, ob der Plan zu deiner Sportart passt, und miss danach neu.",
         "whyOrientation": "Ein befristeter Block zu {{dimension}}: gemessener Wert, Orientierung aus Gruppenvergleich. Prüfe, ob der Plan zu deiner Sportart passt, und miss danach neu.",
-        "whySeveral": "Ein befristeter Block, danach neu messen. Mehrere Achsen sind offen: Prüfe, ob der Plan zu deinem Schwerpunkt passt."
+        "whySeveral": "Ein befristeter Block, danach neu messen. Mehrere Achsen stehen zur Wahl: Prüfe, ob der Plan zu deinem Schwerpunkt passt."
       },
       "external": {
         "name": "Externe Betreuung",
@@ -5745,7 +5775,7 @@
   },
   "coachRec": {
     "title": "KYDON-Coach: passender Plan",
-    "subtitle": "Aus Sportart, Ziel und Phase, belegter Lücke, Zeit und Gerät",
+    "subtitle": "Aus Sportart, Ziel und Phase, deinem Schwerpunkt, Zeit und Gerät",
     "testsTitle": "Pflichttests des Profils ({{n}})",
     "test": {
       "ok": "vor {{days}} Tagen (höchstens {{max}})",
@@ -8336,5 +8366,69 @@
   },
   "year": {
     "noGainHeld": "Gegenüber der ersten Messung des Jahres liegt bei keinem beurteilten Test eine Veränderung über deiner üblichen Schwankung."
+  },
+  "motiv": {
+    "uebung": "Ausführung: {{name}}",
+    "alt": {
+      "krafttraining": "Frau bei der Kniebeuge im Rack",
+      "kraftdreikampf": "Kraftdreikämpfer beim Kreuzheben",
+      "gewichtheben": "Gewichtheberin beim Reissen",
+      "laufen": "Älterer Läufer auf einem Parkweg",
+      "sprint": "Sprinterin beim Start aus den Blöcken",
+      "weitsprung": "Weitspringer in der Flugphase",
+      "trail": "Trailläuferin auf einem Bergpfad",
+      "schwimmen": "Schwimmer beim Kraulen",
+      "freiwasser": "Freiwasserschwimmerin beim Einstieg in einen See",
+      "rad": "Radfahrerin auf einer Landstrasse",
+      "gravel": "Radfahrer auf einem Waldweg",
+      "bahnrad": "Bahnradfahrer im Velodrom",
+      "triathlon": "Triathletin in der Wechselzone",
+      "rudern": "Ruderer im Einer auf dem Fluss",
+      "hyrox": "Athletin beim Schlittenschieben",
+      "funktional": "Mann beim Kettlebell-Schwung in einer Gruppe",
+      "fitness": "Frau beim Goblet Squat",
+      "calisthenics": "Mann beim Klimmzug an einer Stange im Park",
+      "boxen": "Boxerin schlägt eine Gerade am Sandsack",
+      "kickboxen": "Zwei Kickboxer beim Sparring",
+      "muaythai": "Muay-Thai-Kniestoss in die Pratzen",
+      "mma": "MMA-Athlet beim Takedown-Ansatz",
+      "judo": "Zwei Judoka bei der Griffarbeit",
+      "bjj": "Zwei BJJ-Sportler in der geschlossenen Guard",
+      "ringen": "Zwei Ringerinnen beim Handkampf im Stand",
+      "taekwondo": "Taekwondo-Rundtritt gegen eine Pratze",
+      "karate": "Karateka mit Fauststoss im tiefen Stand",
+      "jujutsu": "Ju-Jutsu-Abwehr eines Übungsmessers",
+      "silat": "Pencak-Silat-Sportler in tiefem Stand",
+      "fechten": "Degenfechterin im Ausfall",
+      "fussball": "Fussballerin beim Schuss",
+      "handball": "Handballer beim Sprungwurf",
+      "basketball": "Basketballerin beim Sprungwurf",
+      "volleyball": "Volleyballer bei Angriff und Block am Netz",
+      "tennis": "Älterer Mann bei der beidhändigen Rückhand",
+      "rugby": "Rugbyspielerin läuft mit dem Ball",
+      "cricket": "Cricketschlagmann beim Verteidigungsschlag",
+      "ocr": "Läuferin überwindet eine Holzwand",
+      "polizei": "Polizistin beim Pendellauf in der Halle",
+      "feuerwehr": "Feuerwehrmann trägt Schläuche die Treppe hinauf",
+      "militaer": "Soldatin beim Marsch mit Rucksack",
+      "spezial": "Sportler klettert am Seil",
+      "rettung": "Zwei Rettungskräfte heben gemeinsam eine Trage",
+      "mobility": "Älterer Mann dehnt den Hüftbeuger auf der Matte",
+      "stabilisation": "Frau im Seitstütz",
+      "regeneration": "Sportler trinkt Wasser nach dem Training",
+      "wiedereinstieg": "Ältere Frau steht mit Begleitung vom Stuhl auf",
+      "diagnostik": "Coach und Athletin bauen einen Test auf",
+      "team": "Trainerin mit ihrer Trainingsgruppe",
+      "klimmzug_judogi": "Judoka beim Klimmzug im Judogi",
+      "bahnlauf": "Läuferin auf der Laufbahn",
+      "griffkraft": "Hände mit Magnesia vor dem Zugreifen",
+      "kreuzheben": "Mann beim Kreuzheben",
+      "bereich_kraft": "Sportlerin beim Krafttraining",
+      "bereich_ausdauer": "Sportler beim Ausdauerlauf",
+      "bereich_explosivitaet": "Sportlerin beim Sprung auf den Kasten",
+      "bereich_schnelligkeit": "Sportler beim Antritt zwischen Hütchen",
+      "gruppentest": "Gruppe beim gemeinsamen Test",
+      "messstation": "Aufgebaute Messstation in der Halle"
+    }
   }
 }
