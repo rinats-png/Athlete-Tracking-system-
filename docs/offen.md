@@ -34,7 +34,11 @@ Acht vorrangige Ansichten und der Trainingsbereich gebaut, noch keine in der Int
 | Offen | Wartet auf |
 |---|---|
 | Start, Leistungsprofil und Satzerfassung hatten die unabhängige Prüfung nicht bestanden; Behebungen sind im Designstand | Nachprüfung durch Nichterbauer (läuft) |
-| Testvorbereitung und Trainingsansichten noch nicht unabhängig geprüft | Prüfsitzung (läuft) |
+| Fachliche Gegenprüfung nicht bestanden: abgebrochene Messung als Ausgangswert, verschwundener Rückschritt, verdecktes Ziel (Bericht auf `cloud/s-design-fachpruefung`) | Behebung auf `cloud/design-behebung-3`, danach Nachprüfung |
+| «Schwerpunkte» und Stärkenliste zeigen dasselbe doppelt; Vorschlag: Stärken-Analyse als einzige Quelle | Betreiber |
+| Testvorbereitung noch nicht unabhängig geprüft | Prüfsitzung (läuft) |
+| Trainingsansichten gebaut, Prüfung wegen Kontingent zurückgestellt | Kontingent |
+| Acht Diagnostik-Ansichten als Rohbau auf `cloud/design-diagnostik-2`, ungesehen und ungeprüft; bei «Tests auswählen» könnte die klebende Karte Eingaben verdecken | Kontingent |
 | Vorschau, Block, Vorlagen und Programme zeigen Übungen teils noch mit Kennung statt Namen | Design |
 | Firefox, WebKit, echte Geräte und Vorlesesoftware ungeprüft | Abnahme |
 | Referenzbilder ausser den sechs gesehenen fehlen in der Cloud (Archiv zu gross für den Zugriff) | Betreiber |
