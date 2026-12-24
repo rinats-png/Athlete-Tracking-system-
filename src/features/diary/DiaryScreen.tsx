@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { GateNotice } from '@/features/billing/Gate'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { ArrowRight, ChevronLeft, ChevronRight, Plus, Trash2 } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { NumberField } from '@/components/ui/NumberField'
@@ -86,7 +86,12 @@ export function DiaryScreen() {
   const { diary, activities, workouts, saveDiaryEntry, diaryFields, setDiaryFields, role } = useAppData()
   const billing = useBilling()
   const today = localDay()
-  const [day, setDay] = useState(today)
+  // Aus dem Kalender kommt der gewählte Tag mit; Unlesbares und Kommendes zählt nicht.
+  const [params] = useSearchParams()
+  const [day, setDay] = useState(() => {
+    const tag = params.get('tag')
+    return tag && /^\d{4}-\d{2}-\d{2}$/.test(tag) && !Number.isNaN(Date.parse(tag)) && tag <= today ? tag : today
+  })
   const entry = useMemo(() => entryOn(diary, day), [diary, day])
   const enabled = (field: DiaryOptionalField) => diaryFields.includes(field)
 

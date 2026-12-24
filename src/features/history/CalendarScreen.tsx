@@ -129,9 +129,12 @@ export function CalendarScreen() {
           )}
         </Panel>
       )}
-      <Button asChild variant="outline" size="md" className="mt-4 w-full max-w-2xl">
-        <Link to="/tagebuch">{t('calendar.addEntry')}<Plus size={16} aria-hidden /></Link>
-      </Button>
+      {/* Das Tagebuch kennt keine kommenden Tage. */}
+      {(!selectedDay || selectedDay <= todayKey) && (
+        <Button asChild variant="outline" size="md" className="mt-4 w-full max-w-2xl">
+          <Link to={selectedDay ? `/tagebuch?tag=${selectedDay}` : '/tagebuch'}>{t('calendar.addEntry')}<Plus size={16} aria-hidden /></Link>
+        </Button>
+      )}
     </>
   )
 }
