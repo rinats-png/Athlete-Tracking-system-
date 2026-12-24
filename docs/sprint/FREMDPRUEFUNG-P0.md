@@ -1639,3 +1639,24 @@ verlangte das vorher auch ohne B; es spricht dafür, Migration B vor der App ein
 Seite dort nie etwas hatte. Berichtigt.
 
 Bekannte Reste unverändert: KL-g (E16), Dateiablage und echte Edge-Laufzeit nicht geprüft. `srv-1-app` und der Kontowechsel sind nicht enthalten.
+
+## Voller Gerätespeicher @ `311457a9e` mit `umbau-speicherrand` `0f092181c`: Ja mit Rest
+
+Geprüft als eigene Zusammenführung der beiden Zweige, in `adoptExternal` erst `adoptData`, dann `noteSaved`; sonst kein Konflikt.
+
+| Beleg | Ergebnis |
+|---|---|
+| Mitgelieferte und benachbarte Fälle (Gruppentest, Kiosk, Testtag, Zweitschrift, `r11Performance`, `loading`) | 199 grün, 1 übersprungen |
+| Eigene Zufallsreihe: voll, frei, neu laden, berichtigen (`fremdpruefung-speichervoll`, Saaten 1 bis 6 und 101 bis 160) | 66 Läufe ohne Befund: «gespeichert» stand genau dann da, wenn der Wert auf dem Gerät lag |
+| Zweimal neu geladen bei vollem Speicher (SV1), zweites Fenster speichert (SV2), Demo (SV4) | grün |
+| Typprüfung, `npm run security`, `checkLocale` | ohne Befund; Startpaket 1496,0 KB |
+
+| Nr. | Schwere | Mangel |
+|---|---|---|
+| SV-a | mittel, selten | Das zweite Fenster übernimmt den ungesicherten Wert (41) aus der Zweitschrift, trägt ihn aber nicht in `failedRef` ein. Wird er dort zu 42 berichtigt, stehen danach **41 und 42** im Bestand. Die Naht zwischen beiden Zweigen: Der Weg beim Neustart füllt `failedRef`, der über `onBackupNewer` nicht (SV3, auch wenn beide Fenster voll sind) |
+
+**Noch nicht mit dem neuen Kern vereinbar.** Gegen `d9d67c59` gibt es Konflikte in `AppDataProvider`, `GroupTestScreen` und `KioskScreen`; `umbau-speicherrand` ist dort schon enthalten. Aus dem Quelltext, nicht ausgeführt: `commitStore` antwortet im neuen Kern auch dann
+`false`, wenn der Bestand einem anderen Konto gehört. `if (count === 0) return` im Gruppentest überspringt dann `setWaiting`, der Entwurf bliebe trotz Sicherung stehen und liesse sich ein zweites Mal speichern; `failedRef` hielte die Abweisung für einen vollen Speicher. Die
+zusammengeführte Fassung muss «Speicher voll» von «abgewiesen» trennen und wird neu geprüft.
+
+Nicht geprüft: echte Geräte mit wirklich voller Quote ausser den Fällen in `r11Performance`, WebKit.
