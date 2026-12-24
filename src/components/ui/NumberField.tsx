@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
+import { NumberInput } from './NumberInput'
 import type { ValidationIssue } from '@/domain/validation'
 
 /**
@@ -47,27 +48,20 @@ export function NumberField({
       </label>
       <div
         className={cn(
-          'mt-1.5 flex items-center border bg-surface-sunken focus-within:border-accent',
+          'mt-1.5 flex flex-wrap items-center border bg-surface-sunken focus-within:border-accent',
           errors.length > 0 ? 'border-critical' : 'border-line',
         )}
       >
-        <input
+        <NumberInput
           id={id}
-          type="number"
-          inputMode="decimal"
-          value={value ?? ''}
+          value={value}
           min={min}
           max={max}
           step={step}
           required={required}
           aria-invalid={errors.length > 0 || undefined}
           aria-describedby={errors.length > 0 ? errorId : undefined}
-          onChange={(e) => {
-            const raw = e.target.value
-            if (raw === '') return onChange(null)
-            const parsed = Number(raw)
-            onChange(Number.isFinite(parsed) ? parsed : null)
-          }}
+          onValue={onChange}
           className={cn(
             'readout h-11 w-full bg-transparent px-3 text-[16px] outline-none',
             // 16 px verhindert den Auto-Zoom von iOS Safari beim Fokus.

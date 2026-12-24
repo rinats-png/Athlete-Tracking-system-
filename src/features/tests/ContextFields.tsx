@@ -1,3 +1,4 @@
+import { NumberInput } from '@/components/ui/NumberInput'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronDown } from 'lucide-react'
@@ -70,16 +71,13 @@ export function ContextFields({
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
               <span className="label-tag">{t('context.temperature')}</span>
-              <input
-                type="number"
-                inputMode="decimal"
+              <NumberInput
+                strict
                 min={-30}
                 max={55}
                 step={1}
-                value={value.temperatureC ?? ''}
-                onChange={(e) =>
-                  onChange({ temperatureC: e.target.value === '' ? null : Number(e.target.value) })
-                }
+                value={value.temperatureC}
+                onValue={(temperatureC) => onChange({ temperatureC })}
                 className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
               />
             </label>

@@ -255,6 +255,7 @@
     "detail_personalBest_other": "Fra {{count}} tests, målt mod din personlige rekord."
   },
   "storage": {
+    "repaired": "Umulige tal er fjernet, alt andet er bevaret. Indtast dem igen:",
     "blocked": "Enhedens lager er utilgængeligt (privat tilstand eller fuldt). Indtastninger gælder kun for denne session.",
     "migrated": "Dine data stammer fra en ældre version (version {{from}}) og er blevet overført. Intet er gået tabt.",
     "newerVersion": "Disse data er gemt af en nyere version af KYDON. De røres ikke, før denne app er opdateret — indtil da vises de hverken eller overskrives.",
@@ -503,6 +504,7 @@
     "conditioning": "Cond."
   },
   "validation": {
+    "notANumber": "Indtast et tal, for eksempel {{example}}",
     "required": "Påkrævet",
     "min": "Mindst {{min}} {{unit}}",
     "max": "Højst {{max}} {{unit}}",

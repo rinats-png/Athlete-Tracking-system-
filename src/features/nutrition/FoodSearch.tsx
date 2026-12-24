@@ -1,3 +1,4 @@
+import { NumberInput } from '@/components/ui/NumberInput'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Globe, Plus } from 'lucide-react'
@@ -148,14 +149,13 @@ export function FoodSearch({ onAdd }: { onAdd: (item: StoredMealItem) => void })
                 {g} g
               </button>
             ))}
-            <input
-              type="number"
-              inputMode="decimal"
+            <NumberInput
+              strict
               min={1}
               max={5000}
               aria-label={t('nutrition.search.grams')}
-              value={grams}
-              onChange={(e) => setGrams(Math.max(0, Number(e.target.value) || 0))}
+              value={grams || null}
+              onValue={(v) => setGrams(v ?? 0)}
               className="readout min-h-11 w-24 border border-line bg-surface px-2 text-[16px]"
             />
           </div>

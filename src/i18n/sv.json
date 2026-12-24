@@ -255,6 +255,7 @@
     "detail_personalBest_other": "Från {{count}} tester, mätt mot ditt personbästa."
   },
   "storage": {
+    "repaired": "Omöjliga tal har tagits bort, allt annat finns kvar. Ange dem igen:",
     "blocked": "Enhetens lagring är inte tillgänglig (privat läge eller fullt). Inmatningar gäller bara den här sessionen.",
     "migrated": "Dina data kommer från en äldre version (version {{from}}) och har förts över. Inget gick förlorat.",
     "newerVersion": "Dessa data sparades av en nyare version av KYDON. De lämnas orörda tills appen uppdateras — fram till dess visas de varken eller skrivs över.",
@@ -503,6 +504,7 @@
     "conditioning": "Kond."
   },
   "validation": {
+    "notANumber": "Ange ett tal, till exempel {{example}}",
     "required": "Obligatoriskt",
     "min": "Minst {{min}} {{unit}}",
     "max": "Högst {{max}} {{unit}}",

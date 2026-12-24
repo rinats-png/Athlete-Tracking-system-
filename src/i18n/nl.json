@@ -255,6 +255,7 @@
     "detail_personalBest_other": "Uit {{count}} tests, afgezet tegen je persoonlijk record."
   },
   "storage": {
+    "repaired": "Onmogelijke getallen zijn verwijderd, al het andere is behouden. Vul ze opnieuw in:",
     "blocked": "Apparaatopslag is niet beschikbaar (privémodus of vol). Invoer geldt alleen voor deze sessie.",
     "migrated": "Je gegevens komen uit een oudere versie (versie {{from}}) en zijn overgenomen. Er is niets verloren gegaan.",
     "newerVersion": "Deze gegevens zijn opgeslagen door een nieuwere versie van KYDON. Ze blijven onaangeroerd tot deze app is bijgewerkt — tot dan worden ze getoond noch overschreven.",
@@ -503,6 +504,7 @@
     "conditioning": "Cond."
   },
   "validation": {
+    "notANumber": "Voer een getal in, bijvoorbeeld {{example}}",
     "required": "Verplicht",
     "min": "Minstens {{min}} {{unit}}",
     "max": "Hoogstens {{max}} {{unit}}",

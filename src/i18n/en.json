@@ -255,6 +255,7 @@
     "detail_personalBest_other": "From {{count}} tests, measured against your personal best."
   },
   "storage": {
+    "repaired": "Impossible numbers were removed, everything else is kept. Please enter them again:",
     "blocked": "Device storage is unavailable (private mode or full). Entries apply to this session only.",
     "migrated": "Your data comes from an older version (version {{from}}) and has been carried over. Nothing was lost.",
     "newerVersion": "This data was saved by a newer version of KYDON. It is left untouched until this app is updated — until then it is neither shown nor overwritten.",
@@ -503,6 +504,7 @@
     "conditioning": "Cond."
   },
   "validation": {
+    "notANumber": "Please enter a number, for example {{example}}",
     "required": "Required",
     "min": "At least {{min}} {{unit}}",
     "max": "At most {{max}} {{unit}}",

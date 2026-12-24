@@ -1312,6 +1312,7 @@
       "muscle": "Muskel, Leber, Niere"
     },
     "key": {
+      "team": "Auf diesem Gerät liegt ein Team-Bestand. Gesundheitsangaben werden hier nicht abgeglichen; es wurde nichts übertragen.",
       "title": "Schlüssel und Zweitschrift",
       "subtitle": "Ende-zu-Ende verschlüsselt — der Betreiber kann diese Daten nicht lesen",
       "checking": "Wird geprüft …",

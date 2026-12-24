@@ -14,9 +14,10 @@ export function DataLoadNotice() {
   const { loadReport } = useAppData()
 
   const hasRejects = loadReport.rejected.length > 0
-  if (!loadReport.migratedFrom && !loadReport.fromNewerVersion && !hasRejects) return null
+  const repaired = loadReport.repaired ?? []
+  if (!loadReport.migratedFrom && !loadReport.fromNewerVersion && !hasRejects && repaired.length === 0) return null
 
-  const critical = loadReport.fromNewerVersion || hasRejects
+  const critical = loadReport.fromNewerVersion || hasRejects || repaired.length > 0
 
   return (
     <div
@@ -30,6 +31,18 @@ export function DataLoadNotice() {
         <p>{t('storage.migrated', { from: loadReport.migratedFrom })}</p>
       )}
       {loadReport.fromNewerVersion && <p>{t('storage.newerVersion')}</p>}
+      {repaired.length > 0 && (
+        <div data-testid="repaired-notice">
+          <p>{t('storage.repaired')}</p>
+          <ul className="mt-1 list-disc pl-4">
+            {repaired.slice(0, 5).map((entry, i) => (
+              <li key={i} className="break-words">
+                {[entry.where, `${entry.field}: ${entry.value}`].filter(Boolean).join(' · ')}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {hasRejects && (
         <>
           <p>{t('storage.rejected', { count: loadReport.rejected.length })}</p>

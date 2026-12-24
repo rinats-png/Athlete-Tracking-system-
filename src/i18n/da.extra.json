@@ -1312,6 +1312,7 @@
       "muscle": "Muskel, lever, nyre"
     },
     "key": {
+      "team": "Denne enhed indeholder et holds data. Sundhedsoplysninger synkroniseres ikke her; intet er blevet overført.",
       "title": "Nøgle og andenkopi",
       "subtitle": "Ende-til-ende-krypteret — operatøren kan ikke læse disse data",
       "checking": "Kontrollerer …",

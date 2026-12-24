@@ -1,3 +1,4 @@
+import { NumberInput } from '@/components/ui/NumberInput'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -110,18 +111,13 @@ export function AthleteContext() {
 
         <label className="block">
           <span className="label-tag">{t('profile.trainingAge')}</span>
-          <input
-            type="number"
-            inputMode="decimal"
+          <NumberInput
+            strict
             min={0}
             max={70}
             step={1}
-            value={p.trainingAgeYears ?? ''}
-            onChange={(e) =>
-              saveProfile({
-                trainingAgeYears: e.target.value === '' ? null : Number(e.target.value),
-              })
-            }
+            value={p.trainingAgeYears}
+            onValue={(trainingAgeYears) => saveProfile({ trainingAgeYears })}
             className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
           />
           <span className="mt-1 block text-[12px] text-ink-muted">
@@ -131,18 +127,13 @@ export function AthleteContext() {
 
         <label className="block">
           <span className="label-tag">{t('profile.sessionsPerWeek')}</span>
-          <input
-            type="number"
-            inputMode="numeric"
+          <NumberInput
+            strict
             min={0}
             max={21}
             step={1}
-            value={p.sessionsPerWeek ?? ''}
-            onChange={(e) =>
-              saveProfile({
-                sessionsPerWeek: e.target.value === '' ? null : Number(e.target.value),
-              })
-            }
+            value={p.sessionsPerWeek}
+            onValue={(sessionsPerWeek) => saveProfile({ sessionsPerWeek })}
             className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
           />
         </label>

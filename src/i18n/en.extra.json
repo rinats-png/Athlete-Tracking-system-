@@ -1312,6 +1312,7 @@
       "muscle": "Muscle, liver, kidney"
     },
     "key": {
+      "team": "This device holds a team’s data. Health entries are not synced here; nothing was transferred.",
       "title": "Key and second copy",
       "subtitle": "End-to-end encrypted — the operator cannot read this data",
       "checking": "Checking …",

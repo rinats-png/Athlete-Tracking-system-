@@ -1312,6 +1312,7 @@
       "muscle": "Músculo, hígado, riñón"
     },
     "key": {
+      "team": "Este dispositivo contiene los datos de un equipo. Los datos de salud no se sincronizan aquí; no se ha transmitido nada.",
       "title": "Clave y segunda copia",
       "subtitle": "Cifrado de extremo a extremo — el operador no puede leer estos datos",
       "checking": "Comprobando …",

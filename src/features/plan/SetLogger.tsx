@@ -1,3 +1,4 @@
+import { NumberInput } from '@/components/ui/NumberInput'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, Plus, Repeat2, X } from 'lucide-react'
@@ -145,8 +146,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange }: {
 
   if (parts.length === 0) return null
 
-  const setValue = (i: number, n: number, f: SetField, v: string) =>
-    setRows((r) => ({ ...r, [i]: r[i].map((row, k) => (k === n ? { ...row, values: { ...row.values, [f]: v === '' ? null : Math.min(LIMITS[f].max, Math.max(LIMITS[f].min, Number(v))) } } : row)) }))
+  const setValue = (i: number, n: number, f: SetField, v: number | null) =>
+    setRows((r) => ({ ...r, [i]: r[i].map((row, k) => (k === n ? { ...row, values: { ...row.values, [f]: v } } : row)) }))
   const tick = (i: number, n: number, p: Part) => {
     const was = rows[i]?.[n]?.done
     setRows((r) => ({ ...r, [i]: r[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row)) }))
@@ -247,7 +248,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange }: {
                       <td className="py-1 font-semibold">{n + 1}</td>
                       {fields.map((f) => (
                         <td key={f} className="py-1 pr-1.5">
-                          <input type="number" inputMode="decimal" min={LIMITS[f].min} max={LIMITS[f].max} step={LIMITS[f].step} value={r.values[f] ?? ''} onChange={(e) => setValue(i, n, f, e.target.value)} aria-label={`${t('setlog.set')} ${n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-${i}-${n}-${f}`} className="min-h-11 w-full min-w-0 rounded-md border border-line bg-surface px-2 text-[16px]" />
+                          <NumberInput strict whole={f !== 'weightKg' && f !== 'rpe'} min={LIMITS[f].min} max={LIMITS[f].max} step={LIMITS[f].step} value={r.values[f]} onValue={(v) => setValue(i, n, f, v)} aria-label={`${t('setlog.set')} ${n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-${i}-${n}-${f}`} className="min-h-11 w-full min-w-0 rounded-md border border-line bg-surface px-2 text-[16px]" />
                         </td>
                       ))}
                       <td className="py-1 text-right">

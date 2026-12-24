@@ -1312,6 +1312,7 @@
       "muscle": "Muskel, lever, njure"
     },
     "key": {
+      "team": "Den här enheten innehåller ett lags data. Hälsouppgifter synkroniseras inte här; ingenting har överförts.",
       "title": "Nyckel och andrakopia",
       "subtitle": "Totalsträckskrypterat — operatören kan inte läsa dessa uppgifter",
       "checking": "Kontrollerar …",

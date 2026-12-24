@@ -255,6 +255,7 @@
     "detail_personalBest_other": "A partir de {{count}} tests, medido frente a tu mejor marca personal."
   },
   "storage": {
+    "repaired": "Se han eliminado números imposibles; todo lo demás se conserva. Vuelve a introducirlos:",
     "blocked": "El almacenamiento del dispositivo no está disponible (modo privado o lleno). Las entradas valen solo para esta sesión.",
     "migrated": "Tus datos proceden de una versión anterior (versión {{from}}) y se han migrado. No se perdió nada.",
     "newerVersion": "Estos datos fueron guardados por una versión más reciente de KYDON. Se dejan intactos hasta que esta app se actualice — hasta entonces no se muestran ni se sobrescriben.",
@@ -503,6 +504,7 @@
     "conditioning": "Acond."
   },
   "validation": {
+    "notANumber": "Introduce un número, por ejemplo {{example}}",
     "required": "Obligatorio",
     "min": "Mínimo {{min}} {{unit}}",
     "max": "Máximo {{max}} {{unit}}",

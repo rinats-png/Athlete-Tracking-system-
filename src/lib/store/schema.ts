@@ -2050,6 +2050,8 @@ export interface LoadReport {
   fromNewerVersion: boolean
   /** Abgewiesene Datensätze mit Begründung. */
   rejected: { kind: string; id: string; reason: string }[]
+  /** Unmögliche Zahlen, die geleert wurden, damit alles andere lesbar bleibt. */
+  repaired?: { where: string; field: string; value: number }[]
 }
 
 export interface ParseOutcome {
@@ -2150,6 +2152,9 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   const whole = storedDataSchema.safeParse(working)
   if (whole.success) return { data: whole.data, report }
 
+  const repair = repairNumbers(working, whole.error)
+  if (repair) return { data: repair.data, report: { ...report, repaired: repair.repaired } }
+
   const branding = brandingSchema.safeParse(working.branding ?? {})
 
   const collect = <T>(
@@ -2228,6 +2233,38 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   }
 
   return { data: salvaged, report }
+}
+
+/**
+ * Eine einzelne unmögliche Zahl darf nicht den ganzen Bestand kosten.
+ *
+ * Das frühere Zahlenfeld las «21,5» je nach Browser als 215. Die Rettung
+ * weiter unten behält von einem Athleten nur Profil, Gewichte, Termine und
+ * Ergebnisse — Testtage, Tagebuch, Training und Gesundheitsangaben fielen
+ * weg. Darum zuerst: Solche Zahlen leeren und den Bestand noch einmal prüfen.
+ * Geht er dann ganz durch, gilt er; sonst bleibt alles wie zuvor. Wo leer
+ * nicht erlaubt ist, wird nichts geraten.
+ */
+function repairNumbers(working: unknown, error: z.ZodError): { data: ValidatedData; repaired: NonNullable<LoadReport['repaired']> } | null {
+  const copy = JSON.parse(JSON.stringify(working))
+  const repaired: NonNullable<LoadReport['repaired']> = []
+  for (const issue of error.issues) {
+    if (issue.code !== 'too_big' && issue.code !== 'too_small' && issue.code !== 'invalid_type') continue
+    let node: any = copy
+    let where = ''
+    for (const step of issue.path.slice(0, -1)) {
+      node = node?.[step as string]
+      const label = node?.title || node?.plannedOn || node?.day || node?.performedAt?.slice?.(0, 10) || node?.name
+      if (typeof label === 'string' && label) where = label
+    }
+    const field = String(issue.path[issue.path.length - 1])
+    if (typeof node?.[field] !== 'number') continue
+    repaired.push({ where, field, value: node[field] })
+    node[field] = null
+  }
+  if (repaired.length === 0) return null
+  const again = storedDataSchema.safeParse(copy)
+  return again.success ? { data: again.data, repaired } : null
 }
 
 function firstIssue(error: z.ZodError): string {

@@ -1312,6 +1312,7 @@
       "muscle": "Muscle, foie, rein"
     },
     "key": {
+      "team": "Cet appareil contient les données d’une équipe. Les données de santé ne sont pas synchronisées ici ; rien n’a été transmis.",
       "title": "Clé et seconde copie",
       "subtitle": "Chiffré de bout en bout — l'exploitant ne peut pas lire ces données",
       "checking": "Vérification …",

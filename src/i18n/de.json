@@ -255,6 +255,7 @@
     "detail_personalBest_other": "Aus {{count}} Tests, gemessen an deiner bisherigen Bestleistung."
   },
   "storage": {
+    "repaired": "Unmögliche Zahlen wurden entfernt, alles andere ist erhalten. Bitte nachtragen:",
     "blocked": "Der Gerätespeicher ist nicht verfügbar (privater Modus oder voll). Eingaben gelten nur für diese Sitzung.",
     "migrated": "Deine Daten stammen aus einer älteren Version (Stand {{from}}) und wurden übernommen. Es ist nichts verloren gegangen.",
     "newerVersion": "Diese Daten wurden mit einer neueren Version von KYDON gespeichert. Sie bleiben unangetastet, bis diese App aktualisiert ist — bis dahin werden sie nicht angezeigt und nicht überschrieben.",
@@ -503,6 +504,7 @@
     "conditioning": "Cond."
   },
   "validation": {
+    "notANumber": "Bitte eine Zahl eingeben, zum Beispiel {{example}}",
     "required": "Pflichtfeld",
     "min": "Mindestens {{min}} {{unit}}",
     "max": "Höchstens {{max}} {{unit}}",

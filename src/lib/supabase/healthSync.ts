@@ -1,4 +1,5 @@
 import { getSupabase, isSupabaseConfigured } from './client'
+import { readSyncState } from './sync'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
 import { healthRecords, mergeHealth, planHealthPush, type IncomingHealth, type RemoteHealthRow } from '@/lib/health/sync'
@@ -23,6 +24,10 @@ import type { StoredData } from '@/lib/store/localStore'
  * OHNE SCHLÜSSEL PASSIERT NICHTS. Kein Teilabgleich, kein «wir schieben schon
  * mal die Metadaten hoch». Wer die Phrase nicht eingegeben hat, gleicht
  * diese Schicht nicht ab — und der Bildschirm sagt das.
+ *
+ * NICHT MIT EINEM TEAM-BESTAND. Die Zeilen hängen am eigenen Konto und an der
+ * Personenkennung. Im Team heisst die erste Person ebenfalls `athlete-1`,
+ * ist aber jemand anderes: Ihr Stand überschriebe die eigene Einwilligung.
  */
 
 const STATE_KEY = 'kydon.health.sync.v1'
@@ -177,7 +182,7 @@ export interface HealthSyncReport {
   pulled: number
   /** Zeilen, die sich nicht entschlüsseln liessen — fremder Schlüssel oder beschädigt. */
   unreadable: number
-  reason: null | 'unavailable' | 'not_signed_in' | 'locked' | 'failed'
+  reason: null | 'unavailable' | 'not_signed_in' | 'locked' | 'team' | 'failed'
 }
 
 const fail = (reason: HealthSyncReport['reason']): HealthSyncReport => ({ ok: false, pushed: 0, pulled: 0, unreadable: 0, reason })
@@ -204,6 +209,13 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   const { data: auth } = await supabase.auth.getUser()
   const uid = auth.user?.id
   if (!uid) return fail('not_signed_in')
+
+  // Vor dem ersten Holen: weder lesen noch schreiben. Beides zählt — was der
+  // Server über die Mitgliedschaft sagt, und wessen Bestand noch hier liegt
+  // (Team verlassen, Dokumente noch nicht abgeglichen).
+  const { data: owner } = await supabase.rpc('my_pool_owner')
+  const pool = readSyncState().pool
+  if ((typeof owner === 'string' && owner !== uid) || (pool != null && pool !== uid)) return fail('team')
 
   const since = readHealthSyncedAt()
   const device = deviceId()
