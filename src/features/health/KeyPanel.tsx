@@ -184,6 +184,7 @@ export function KeyPanel() {
                 {report.unreadable > 0 ? ` · ${t('health.key.unreadable', { count: report.unreadable })}` : ''}
               </p>
             )}
+            {(report?.apart.length ?? 0) > 0 && <p role="status" data-testid="health-apart" className="text-[12px] text-warning">{t('serverErase.unclear')}</p>}
             {(report?.locks.length ?? 0) > 0 && (
               <div data-testid="health-locks" className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]">
                 {report!.locks.map((l) => (

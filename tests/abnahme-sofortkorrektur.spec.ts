@@ -142,7 +142,9 @@ test.describe('Gesundheitsabgleich: wessen Bestand', () => {
     stelle(s)
     speicher.set('kydon.sync.v1', JSON.stringify({ pool: 'a' }))
     expect(await modul.syncHealthOnce(bestand(), await schluessel('A'), () => 0)).toMatchObject({ ok: true })
-    expect(new Set(s.zugriffe)).toEqual(new Set(['health_entries']))
+    // Seit S1 (siebte Prüfung) wird das Dokument von «athlete-1» gelesen, um die Person zu erkennen. Geschrieben wird es nie.
+    expect(new Set(s.zugriffe)).toEqual(new Set(['athlete_documents', 'health_entries']))
+    expect(s.tabellen.athlete_documents).toEqual([])
     expect(JSON.stringify(s.tabellen.health_entries)).not.toContain('erfunden')
   })
 
@@ -389,7 +391,9 @@ test.describe('Nachbesserung: Zugehörigkeit des Bestands', () => {
     const s = server('a')
     stelle(s)
     expect(await modul.syncHealthOnce(bestand(), await schluessel('A'), () => 0)).toMatchObject({ ok: true, withheld: 0 })
-    expect(new Set(s.zugriffe)).toEqual(new Set(['health_entries']))
+    // Seit S1 (siebte Prüfung) wird das Dokument von «athlete-1» gelesen, um die Person zu erkennen. Geschrieben wird es nie.
+    expect(new Set(s.zugriffe)).toEqual(new Set(['athlete_documents', 'health_entries']))
+    expect(s.tabellen.athlete_documents).toEqual([])
     expect(s.tabellen.health_entries).toHaveLength(2)
   })
 
@@ -420,6 +424,8 @@ test.describe('Nachbesserung: Zugehörigkeit des Bestands', () => {
     const eigenes = { athleteId: 'athlete-1', path: 'athletes.0.diary.0', reason: '', raw: { id: 'eigen' } }
     modul.markOwner('b', true)
     modul.setAsideEntries([eigenes])
+    // Der eigene Bestand liegt schon im Konto. Sonst hält der Wechsel seit S6 an, statt ihn zu ersetzen.
+    speicher.set('kydon.sync.v1', JSON.stringify({ pool: 'b' }))
     const s = server('b')
     stelle(s)
     s.pool = 't'

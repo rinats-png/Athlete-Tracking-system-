@@ -8,8 +8,9 @@ import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
 import { categoryOf, healthRecords, mayLeave, mergeHealth, planHealthPush, type IncomingHealth, type RemoteHealthRow } from '@/lib/health/sync'
 import { consentFor, mergeConsents } from '@/domain/health'
-import { callHealth, erasedId, eraseHealth, eraseRows, pendingErasures, readErased, settleAllHealth, writeErased, type EraseResult } from './healthErase'
-import { openDeletions } from '@/lib/store/deletions'
+import { callHealth, erasedId, eraseHealth, eraseRows, pendingErasures, readErased, settleAllHealth, withdrawnHere, writeErased, type EraseResult } from './healthErase'
+import { samePerson, whoIs } from './healthPerson'
+import { FIRST_ID, openDeletions } from '@/lib/store/deletions'
 import type { StoredData, StoredHealthConsent } from '@/lib/store/localStore'
 
 /**
@@ -343,13 +344,15 @@ export interface HealthSyncReport {
   withheld: number
   /** Vom Server nach einem Widerruf gesperrt, mit dessen Zeitpunkt. '' = ganzes Konto. */
   locks: { athleteId: string; at: string }[]
+  /** Der Server führt unter derselben Kennung vielleicht jemand anderen: angehalten, bis der Abgleich im Profil es klärt. */
+  apart: string[]
   /** Auf dem Server gelöschte Einträge und entfernte Abschriften für Trainer. */
   erased: number
   shares: number
   reason: null | 'unavailable' | 'not_signed_in' | 'withdrawn' | 'locked' | 'team' | 'foreign' | 'unknown_store' | 'failed'
 }
 
-const fail = (reason: HealthSyncReport['reason']): HealthSyncReport => ({ ok: false, pushed: 0, pulled: 0, unreadable: 0, withheld: 0, erased: 0, shares: 0, locks: [], reason })
+const fail = (reason: HealthSyncReport['reason']): HealthSyncReport => ({ ok: false, pushed: 0, pulled: 0, unreadable: 0, withheld: 0, erased: 0, shares: 0, locks: [], apart: [], reason })
 
 /**
  * Einmal abgleichen — holen, einarbeiten, schreiben.
@@ -372,10 +375,15 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
 
   // Vor dem Holen, sonst käme das hier Gelöschte gleich wieder herein.
   const erasure = await eraseHealth(supabase, uid, store, key)
-  if (erasure.state !== 'done' && erasure.state !== 'unsupported') return { ...fail('failed'), erased: erasure.erased, shares: erasure.shares }
+  if (erasure.state === 'failed' || erasure.state === 'locked') return { ...fail('failed'), erased: erasure.erased, shares: erasure.shares }
   let erased = erasure.erased
   // Kennt der Server die Funktion nicht, stehen Löschungen noch aus: Sie kommen trotzdem nicht wieder herein.
   const waitingMarks = openDeletions(uid, store)
+
+  const first = store.athletes.find((a) => a.id === FIRST_ID)
+  const who = first ? await samePerson(supabase, uid, key, first.id, first.createdAt, first) : 'same'
+  if (who === null) return { ...fail('failed'), erased, shares: erasure.shares }
+  const apart = who === 'other' ? [FIRST_ID] : []
 
   const serverLock = await serverLocks(supabase)
   if (!serverLock) return { ...fail('failed'), erased, shares: erasure.shares }
@@ -438,8 +446,8 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   for (const row of [...missed, ...remote.filter((r) => !r.device_id || r.device_id !== device)]) {
     const plain = await decryptJson(key, row.payload)
     const envelope = plain as { e?: unknown; d?: unknown } | null
-    // Ein ganz geleerter Vermerk nennt nicht einmal die Kennung: kein Schaden.
-    if (row.deleted_at && row.payload === 'v1.') continue
+    // Ein Vermerk ohne lesbare Kennung, ganz geleert oder von einem früheren Schlüssel: Verloren ist daran nichts.
+    if (row.deleted_at && typeof envelope?.e !== 'string') continue
     if (!envelope || typeof envelope.e !== 'string') {
       // Ein fremder Schlüssel oder ein beschädigter Block. Nicht abbrechen:
       // die übrigen Zeilen sind davon unberührt, und der Bildschirm nennt
@@ -460,6 +468,7 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
     consentsOnServer.set(row.athlete_id, data.consents as StoredHealthConsent[])
     byAthlete.set(row.athlete_id, [...(byAthlete.get(row.athlete_id) ?? []), { entryId: 'meta', deleted: false, data: { consents: data.consents } }])
   }
+  for (const id of apart) byAthlete.delete(id)
   for (const [athleteId, incoming] of byAthlete) {
     // Liegt der hiesige Stand unlesbar beiseite, war er vielleicht ein Widerruf:
     // Dann erteilt der Server nichts, was der Mensch hier nicht neu erteilt.
@@ -475,6 +484,7 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
     const athlete = store.athletes.find((a) => a.id === athleteId)
     const health = athlete && mergeHealth(athlete, incoming.filter((r) => r.entryId === 'meta')).athlete.health
     const erasedHere = readErased()
+    const ended = withdrawnHere(uid, store, athleteId)
     const entriesHere = new Set(athlete ? healthRecords(athlete).map((r) => r.entryId) : [])
     const allowed = incoming.filter((r) => {
       const category = categoryOf(r.entryId)
@@ -482,6 +492,7 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
       // Hier gelöscht und danach neu erfasst: Der eigene Vermerk nimmt es nicht wieder weg.
       if (r.deleted && entriesHere.has(r.entryId) && erasedHere.includes(erasedId(uid, athleteId, r.entryId))) return false
       if (late.has(r) && (!category || own.some((c) => c.category === category))) return false
+      if (!r.deleted && category && ended.includes(category)) return false
       return r.deleted || !health || !category || consentFor(health, category).state !== 'withdrawn'
     })
     // Von einem Gerät, das den Widerruf noch nicht kannte: Es gehört auch dort nicht mehr hin.
@@ -489,7 +500,7 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
       if (!health || !category || consentFor(health, category).state !== 'withdrawn') continue
       const rows = incoming.filter((r) => !r.deleted && categoryOf(r.entryId) === category)
       if (rows.length === 0) continue
-      const r = await eraseRows(supabase, key, athleteId, rows, 'withdrawn', category)
+      const r = await eraseRows(supabase, uid, key, athleteId, rows, 'withdrawn', category)
       erased += r.erased
       if (r.state === 'failed') return { ...fail('failed'), erased, shares: erasure.shares }
     }
@@ -497,12 +508,16 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
     pulled += onMerge(athleteId, allowed)
   }
 
-  const stop = (): HealthSyncReport => ({ ok: false, pushed, pulled, unreadable, withheld, erased, shares: erasure.shares, locks, reason: 'failed' })
+  const stop = (): HealthSyncReport => ({ ok: false, pushed, pulled, unreadable, withheld, erased, shares: erasure.shares, locks, apart, reason: 'failed' })
 
   // --- 3. Schreiben ---------------------------------------------------------
   // Auf einem anderen Gerät gelöschte Personen: Bis der Mensch hier entschieden hat, geht nichts wieder hinauf.
   const { gone } = readSyncState()
-  for (const athlete of store.athletes.filter((a) => !gone.includes(a.id) && !locks.some((l) => l.athleteId === a.id))) {
+  // Angehalten: Was hier liegt, muss danach noch als neu gelten.
+  for (const athlete of store.athletes.filter((a) => apart.includes(a.id))) {
+    for (const record of healthRecords(athlete)) later.push(`${athlete.id}/${await opaqueId(key, record.entryId)}`)
+  }
+  for (const athlete of store.athletes.filter((a) => !gone.includes(a.id) && !apart.includes(a.id) && !locks.some((l) => l.athleteId === a.id))) {
     const merged = mergeHealth(athlete, byAthlete.get(athlete.id) ?? []).athlete
     const records = []
     for (const record of healthRecords(merged)) {
@@ -528,7 +543,7 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
         later.push(mark(record))
         continue
       }
-      const payload = await encryptJson(key, { e: record.entryId, d: record.data })
+      const payload = await encryptJson(key, { e: record.entryId, d: record.kind === 'meta' ? { ...(record.data as object), who: whoIs(athlete) } : record.data })
       if (!payload) return stop()
       batch.push({ owner_id: uid, athlete_id: athlete.id, entry_id: record.remoteId ?? record.entryId, payload, device_id: device, deleted_at: null })
     }
@@ -556,7 +571,7 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
     .limit(1)
     .maybeSingle()
   const waiting = new Set([...absent, ...remote.filter((r) => !r.deleted_at).map((r) => r.athlete_id)])
-  writeHealthSyncedAt(newest?.updated_at ?? since, later, [...waiting].filter((id) => !here(id)))
+  writeHealthSyncedAt(newest?.updated_at ?? since, later, [...waiting].filter((id) => !here(id) || apart.includes(id)))
 
-  return { ok: true, pushed, pulled, unreadable, withheld, erased, shares: erasure.shares, locks, reason: null }
+  return { ok: true, pushed, pulled, unreadable, withheld, erased, shares: erasure.shares, locks, apart, reason: null }
 }

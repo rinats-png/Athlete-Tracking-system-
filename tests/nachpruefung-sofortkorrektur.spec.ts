@@ -386,7 +386,8 @@ test.describe('Behebung: Einwilligung', () => {
     expect(hasConsent(eins.health, 'symptoms')).toBe(false)
 
     // Umgekehrt: Der Server trägt wieder den alten Stand; das Gerät mit dem Widerruf berichtigt ihn.
-    const alt = await modul.encryptJson(key, { e: 'meta', d: { consents: [erlaubnis('symptoms')], trainingKcalPerDay: null } })
+    // Seit S1 steht im Einwilligungsstand, wem er gehört. Ohne diese Angabe hält der Abgleich an (siebte Prüfung).
+    const alt = await modul.encryptJson(key, { e: 'meta', d: { consents: [erlaubnis('symptoms')], trainingKcalPerDay: null, who: { c: bestand().athletes[0].createdAt, n: bestand().athletes[0].name } } })
     const meta = await modul.opaqueId(key, 'meta')
     Object.assign(s.tabellen.health_entries.find((z) => z.entry_id === meta)!, { payload: alt, device_id: 'eins', updated_at: jetzt() })
     await zwei.abgleich()

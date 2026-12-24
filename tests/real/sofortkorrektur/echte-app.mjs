@@ -816,6 +816,18 @@ if (MIT) await abschnitt('15', 'Die ganze Zweitschrift: gelöscht, gesperrt, wie
   await aendern(g, (p) => { p.health.symptoms.push(symptom('s1', 'neu')) })
   await gesundheitAbgleichen(g)
   pruefe('gelöscht, neu erfasst: bleibt hier und liegt wieder oben', [danach - vor, lebend('health_entries', a) - vor, (await bestand(g)).athletes[0].health.symptoms.map((x) => x.note).sort()], [-1, 0, ['neu', 'zwei']])
+  // Ein Vermerk übersteht Widerruf und neue Erlaubnis; mit dem neuen Schlüssel ist er unlesbar und zählt nicht als Schaden.
+  await aendern(g, (p) => { p.health.symptoms = p.health.symptoms.filter((x) => x.id !== 's1') })
+  await g.page.evaluate((u) => localStorage.setItem('kydon.deletions.v1', JSON.stringify([{ o: u, a: 'person-a', k: 'symptom:s1', c: JSON.parse(localStorage.getItem('kydon.data.v1')).athletes[0].createdAt }])), a.id)
+  await gesundheitAbgleichen(g)
+  const vermerke = zeilen('health_entries', a) - lebend('health_entries', a)
+  await feld(g).getByRole('button', { name: 'Zweitschrift löschen' }).click()
+  await feld(g).getByRole('button', { name: 'Vom Server löschen' }).click()
+  await g.page.getByTestId('health-withdrawn').waitFor({ timeout: 20_000 })
+  const waehrend = zeilen('health_entries', a)
+  await schluesselAnlegen(g)
+  const fertigText = await gesundheitAbgleichen(g)
+  pruefe('früher Gelöschtes: Vermerk nach neuer Erlaubnis wieder da, nichts «nicht lesbar»', [vermerke, waehrend, zeilen('health_entries', a) - lebend('health_entries', a), /nicht lesbar/.test(fertigText)], [1, 0, 1, false])
   pruefe('keine Seitenfehler', [...g.fehler, ...zwei.fehler], [])
 })
 
@@ -872,9 +884,9 @@ await abschnitt('17', 'Siebte Prüfung: Der Widerruf einer anderen Person, die g
   await entsperren(zwei, phrase)
   await widerrufen(zwei, 'symptoms')
   await zwei.page.waitForTimeout(3500)
-  befund('der Widerruf für Person B lässt die Angaben von Person A stehen', lebend('health_entries', a), vor)
+  pruefe('der Widerruf für Person B lässt die Angaben von Person A stehen', lebend('health_entries', a), vor)
   await gesundheitAbgleichen(eins)
-  befund('Person A behält ihre Einwilligung und ihre Einträge auf ihrem eigenen Gerät', [await gilt(eins, 'symptoms'), (await bestand(eins)).athletes[0].health.symptoms.length], [true, 2])
+  pruefe('Person A behält ihre Einwilligung und ihre Einträge auf ihrem eigenen Gerät', [await gilt(eins, 'symptoms'), (await bestand(eins)).athletes[0].health.symptoms.length], [true, 2])
 })
 
 await abschnitt('18', 'Siebte Prüfung: geleerter namenloser Athlet, anderswo geändert', async () => {
@@ -891,7 +903,8 @@ await abschnitt('18', 'Siebte Prüfung: geleerter namenloser Athlet, anderswo ge
   pruefe('Ausgang: Rückfrage, einziger Knopf holt den Serverstand', [JSON.parse(await lager(g, 'kydon.sync.v1')).conflicts, await holen.count()], [['person-a'], 1])
   await holen.click()
   await g.page.waitForTimeout(3000)
-  befund('danach ist die Rückfrage beantwortet und der Serverstand da', [JSON.parse(await lager(g, 'kydon.sync.v1')).conflicts, (await bestand(g)).athletes[0].name], [[], 'Neuer Name'])
+  await fertig(g)
+  pruefe('danach ist die Rückfrage beantwortet und der Serverstand da', [JSON.parse(await lager(g, 'kydon.sync.v1')).conflicts, (await bestand(g)).athletes[0].name], [[], 'Neuer Name'])
 })
 
 await abschnitt('19', 'Siebte Prüfung: Widerruf noch offen, dann «Alle Daten löschen»', async () => {
@@ -911,8 +924,9 @@ await abschnitt('19', 'Siebte Prüfung: Widerruf noch offen, dann «Alle Daten l
   if (await feld(eins).getByText('Entsperrt.').count() === 0) await gesundheit(eins)
   if (await feld(eins).getByLabel('Phrase').count()) await entsperren(eins, phrase)
   await gesundheitAbgleichen(eins)
-  befund('vor dem offenen Widerruf gewarnt', gewarnt > 0, true)
-  befund('der Widerruf gilt weiter', [await gilt(eins, 'symptoms'), (await bestand(eins)).athletes[0].health.symptoms.length, lebend('health_entries', a)], [false, 0, 1])
+  pruefe('vor dem offenen Widerruf gewarnt', gewarnt > 0, true)
+  // Ohne die Löschfunktion bleiben die Zeilen auf dem Server und der Widerruf offen; zurück kommt trotzdem nichts.
+  pruefe('der Widerruf gilt weiter', [await gilt(eins, 'symptoms'), (await bestand(eins)).athletes[0].health.symptoms.length, lebend('health_entries', a)], [false, 0, MIT ? 1 : 3])
 })
 
 await browser.close()

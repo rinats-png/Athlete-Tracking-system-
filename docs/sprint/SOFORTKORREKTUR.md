@@ -2,7 +2,8 @@
 
 Zweig `cloud/sofortkorrektur`, abgezweigt von `main` (`fcb5f5c8`). Vorbereitet, **nicht ausgeliefert, nicht
 eingemischt, nicht abgenommen**. Kein Wechsel des lokalen Schemas, keine neue Bibliothek. **Braucht
-eine Server-Migration, die noch korrigiert wird und darum hier nicht beiliegt (0f); sie muss vor der App auf den Server.** Nur mit
+die Server-Migration `20261224130000_health_delete_withdraw.sql` (unverändert aus `e5a03944`).
+Sie liegt bei, ist nirgends eingespielt und muss vor der App auf den Server.** Nur mit
 erfundenen Angaben und nachgestelltem Server geprüft.
 
 ## 0. Nachbesserung nach der Fremdprüfung
@@ -104,10 +105,7 @@ bleibt ein namenloser mit eigenen Profilangaben daneben stehen. W3 bleibt.
 **Löschung** nimmt einzelne Einträge oder eine Person weg, die Einwilligung gilt weiter. **Widerruf** beendet die Verarbeitung
 (einer Gesundheitskategorie, oder mit dem Ausschalten der Synchronisierung die Übertragung). Beide wirken jetzt auf dem Server.
 
-**Stand der Serverseite: `b6c4185a` ist in der Fremdprüfung durchgefallen (F1, F3, F4/F5). So nicht einspielen;
-die Datei liegt darum nicht auf diesem Zweig.** Die Durchgänge der App
-gegen diese Migration sind darum vorläufig und nach der Korrektur zu wiederholen. Die App lässt schon jetzt die Folge aus Widerruf und
-neuer Erlaubnis nur beim Anlegen eines neuen Schlüssels nach «Zweitschrift löschen» zu, sonst bietet sie sie nirgends an.
+**Stand der Serverseite:** `b6c4185a` fiel durch die Fremdprüfung und wird nicht benutzt. Es gilt die korrigierte Fassung `e5a03944` (0g).
 
 **Gesundheitsangaben** über die Funktionen aus `20261224130000_health_delete_withdraw.sql` (auf
 `cloud/serverschutz-alte-apps`), alles Übrige mit den Rechten und Tabellen von `main`.
@@ -138,18 +136,47 @@ neuer Erlaubnis nur beim Anlegen eines neuen Schlüssels nach «Zweitschrift lö
 - **Startpaket:** Der Beispielsatz wird beim ersten Öffnen nachgeladen, danach steht er sofort; 1119,0 KB (Bytes/1000) bei einer Grenze von 1126,4.
 
 **Reste:**
-- **F3 trifft «Zweitschrift löschen» und neuen Schlüssel:** Der Widerruf wirft am Server frühere Löschvermerke weg. Ein altes Gerät kann nach
-  der neuen Erlaubnis Gelöschtes wieder hochladen. Das muss die Serverseite lösen; verlangt sie einen Fassungskopf, muss die App ihn senden.
+- **F3 löst jetzt der Server:** Die Kennungen ausdrücklich gelöschter Einträge überstehen einen Widerruf und eine neue Erlaubnis (Abschnitt 15 am echten Stapel).
 - **Reihenfolge:** zuerst die Migration, dann die App. Umgekehrt bleiben einzelne Löschungen und Widerrufe offen stehen.
 - `health_withdrawals` hat keine Frist, `health_deletions` fällt nach 90 Tagen erst beim nächsten solchen Vorgang weg. So steht es in der
   Erklärung; die Fristen gehören zur rechtlichen Prüfung.
 - `purge_expired()` ist im Repository nirgends eingeplant. Ohne Zeitplan bleiben Löschvermerke bis zur Kontolöschung; so steht es
-  in der Erklärung. Dieselbe Funktion trägt dort die 90 Tage der Nutzungsstatistik: **ob sie im Betrieb läuft, muss der Betreiber prüfen.**
+  in der Erklärung. Dieselbe Funktion trug die «90 Tage» der Nutzungsstatistik. Ohne belegten Zeitplan ist diese Zusage gestrichen (0g).
 - Eine alte Fassung auf einem zweiten Gerät kennt die Vermerke nicht und kann Gelöschtes wieder hochladen, bis sie aktualisiert ist.
 - Zeilen, die mit einer verlorenen Phrase verschlüsselt sind, erreicht nur «Zweitschrift löschen».
 - Was vor dieser Fassung gelöscht wurde, trägt keinen Vermerk und liegt noch auf dem Server. Alte Widerrufe werden nachgeholt.
 - Wird die Bezahlstufe scharf geschaltet, liegt `/gesundheit` samt Widerruf hinter der Stufe. Das ist vorher zu ändern.
 - Eingelesene Athleten mit älteren Tagebucheinträgen: Nach dem ersten Abgleich gehen nur jüngere Einträge hinauf (auch auf `main` so).
+
+## 0g. Nach der siebten Prüfung (`52cc0896a`) und mit der korrigierten Migration
+
+Alle Fälle aus `tests/siebtpruefung-sofortkorrektur.spec.ts` waren zuerst rot; `test.fail` ist entfernt.
+
+- **S1, Widerruf traf eine andere Person gleicher Kennung:** Nur `athlete-1` kommt in mehreren Beständen vor. Vor jedem Holen, Schreiben,
+  Löschen und Widerrufen muss belegt sein, dass Gerät und Server dieselbe Person meinen (`src/lib/supabase/healthPerson.ts`): am
+  Anlagezeitpunkt im Dokument, sonst am verschlüsselten Einwilligungsstand, der neu Anlagezeitpunkt und Name trägt. Ohne Beleg hält
+  der Gesundheitsbereich für diese Person an, sagt es und schickt zur Rückfrage im Profil. Der Vermerk bleibt offen.
+- **S2, offener Widerruf und «Alle Daten löschen»:** Ein Widerruf hinterlässt jetzt wie eine Löschung einen Vermerk und wird mitgezählt. Die
+  Warnung steht auch vor «Alle Daten löschen» im Profil. Bis zum Vollzug kommt aus dieser Kategorie nichts zurück.
+- **S3:** «Athleten vom Server holen» wirkt auch bei einem hier geleerten Athleten. Dabei gefunden: Derselbe Abgleich hätte danach das
+  Geleerte über den eben gewählten Serverstand geschrieben. Auch das ist behoben.
+- **S4:** Der Wechsel in ein Team wird sofort festgehalten; ein abgebrochener erster Abgleich sperrt nicht mehr.
+- **S5, Server ohne die Funktionen:** Die Abschrift für den Trainer fällt sofort, das Übrige bleibt als offen gemeldet.
+- **S6:** Ein nie abgeglichener eigener Bestand wird beim Teambeitritt nicht mehr ersetzt. KYDON hält an und nennt die Auswege.
+- **«Serverstand löschen»** nimmt auch die geteilten Check-ins mit.
+- **Datenschutzerklärung:** geteilte Check-ins ergänzt (ihre 90 Tage setzt `shared_checkins_purge` täglich durch). «90 Tage, automatisch» für
+  die Nutzungsstatistik gestrichen, auch in der Einwilligung aller 8 Sprachen. **Rechtlich zu lesen; eine Frist fehlt dort jetzt.**
+
+**Weist der Server eine einzelne Person ab,** gleicht die App die übrigen trotzdem ab, nennt die Person und behält die Änderung auf dem Gerät.
+
+**Entscheidungen von 19:00 Uhr:** «Synchronisierung ausschalten» und «Serverstand löschen» sind getrennte Knöpfe mit eigener Erklärung;
+Ausschalten löscht nichts und sagt das. Die Datenschutzerklärung ist vorbereitet und wartet auf die rechtliche Endprüfung.
+
+**Reste:**
+- Wer nur die Zweitschrift nutzt (Synchronisierung aus) und auf zwei Geräten verschiedene oder keine Namen führt, wird angehalten, ebenso
+  solange der Einwilligungsstand von einem Gerät mit der alten Fassung stammt. Ausweg: im Profil abgleichen.
+- Gleicher Name auf zwei Geräten ohne Dokumentenabgleich gilt als dieselbe Person.
+- Liegt eine Rückfrage zwischen zwei verschiedenen `athlete-1` offen, fliessen Tagebuch und andere Zeitreihen weiter wie auf `main`.
 
 ## 1. Wem der Bestand gehört
 
@@ -219,8 +246,13 @@ darum ausdrückliche Vermerke.
 
 Keine Selbstabnahme; eine erneute unabhängige Prüfung steht aus.
 
-- Ganze Telefonreihe gegen den Produktionsbau, `--trace off`: Exitcode 0, **1755 bestanden, 0 rot, 7 übersprungen**; zwei der bestandenen
-  Fälle sind als `test.fail` markierte offene Reste (R4, R5).
+- Ganze Telefonreihe auf dem endgültigen Stand, `--trace off`: **Exitcode 1, 1768 bestanden, 3 rot, 7 übersprungen.** Rot sind drei
+  Fälle in `sofortkorrektur.spec.ts`: Klick auf dem Startbildschirm nach 30 s abgelaufen, die Maschine war mit fremden Läufen überlastet
+  (Last über 30 auf 4 Kernen). Einzeln zweimal wiederholt: 9 von 9. Der Lauf davor hatte vier andere rote Fälle gleicher Art, einzeln ebenfalls
+  grün. **Ein ganzer Lauf mit Exitcode 0 steht für diesen Stand aus.** Zwei der bestandenen Fälle sind offene Reste als `test.fail` (R4, R5).
+- **Geänderte Prüffälle nach der siebten Prüfung:** `abnahme…`: zwei Fälle erlauben jetzt das Lesen des Dokuments (geschrieben wird weiter nichts), einer
+  vermerkt den eigenen Bestand als abgeglichen (S6). `nachpruefung…`: der nachgestellte Einwilligungsstand nennt die Person (S1). Abschnitt 19 am echten
+  Stapel: ohne die Löschfunktion bleiben die Zeilen auf dem Server liegen.
 - **Geänderte Prüffälle früherer Prüfungen:** N2 (Entscheidung 1: unbelegt, nicht bestätigbar statt offener Rest); R1 (Löschung mit Vermerk, kein
   `test.fail` mehr); ein Zeitstempel in der Nachprüfung wird früher gelesen; Knopf- und Hinweistexte zum Widerruf in `abnahme…` und
   `health.spec.ts`; `sofortkorrektur.spec.ts` und die nachgestellten Server beantworten neu `my_health_state` und die Löschfunktionen
@@ -228,9 +260,10 @@ Keine Selbstabnahme; eine erneute unabhängige Prüfung steht aus.
 - `scripts/cloud/bau.sh` fehlt hier und wurde nur benutzt, nicht eingecheckt. Server: Platzhalter-Adresse, nachgestellt.
 - `npm run lint`, `checkLocale` (7 Sprachen gegen Deutsch): ohne Befund.
 - `npm run security` ist **rot**: `npm audit` meldet Funde in Abhängigkeiten, die dieser Zweig nicht ändert.
-- Echter lokaler Stapel (Netz ohne Ausgang), Migrationen von `main` und **vorläufig** `b6c4185a`: Abschnitte 1 bis 15 ohne roten Fall, W3 bleibt offen.
-  Nach dem letzten Umbau (Person ohne `withdraw_health`) liefen davon 13 und 15 noch einmal. Ohne die Migration: Abschnitt 16, 4 von 4.
-  Die Gegenprobe mit der Fassung von `main` zeigt fünf Mängel bei Löschung und Widerruf. **Gegen die korrigierte Migration ist alles zu wiederholen.**
-- Startpaket: 1 119 046 Bytes, Grenze 1 126 400.
+- Echter lokaler Stapel (Netz ohne Ausgang) mit der korrigierten Migration: Abschnitte 1 bis 15 und 17 bis 19 erfüllt, W3 bleibt offen. Abschnitt 6 brach
+  zweimal ab, weil ein Knopf nicht binnen 20 s erschien, und lief sonst fünfmal ganz durch; die Ursache ist nicht belegt. Nach der letzten Änderung
+  liefen 1, 6, 12, 15, 17 und 19 noch einmal. Ohne die Migration: 1, 4, 6, 14 und 16 bis 19 erfüllt.
+  Die Gegenprobe mit der Fassung von `main` zeigt fünf Mängel bei Löschung und Widerruf.
+- Startpaket: 1 119 379 Bytes, Grenze 1 126 400.
 - Nicht geprüft: Tablet, Quer- und Desktopprofil, Safari, Firefox, Handy-Tastaturen, Edge Functions, Dateiablage.
   Die neuen Texte hat niemand muttersprachlich gelesen.

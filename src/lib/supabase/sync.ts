@@ -83,7 +83,9 @@ export interface SyncReport {
   erased: number
   /** Personen, die hier liegen und auf dem Server inzwischen gelöscht sind. */
   gone: string[]
-  reason: null | 'offline' | 'not_signed_in' | 'unknown' | 'unknown_store' | 'foreign' | 'team'
+  /** Vom Server abgewiesen. Sein Stand bleibt, die Änderung hier auch. */
+  refused: string[]
+  reason: null | 'offline' | 'not_signed_in' | 'unknown' | 'unknown_store' | 'foreign' | 'team' | 'unsaved'
   /** Der Bestand hat gewechselt (Team beigetreten oder verlassen). */
   poolSwitched?: boolean
 }
@@ -96,7 +98,7 @@ interface RemoteRow {
   device_id: string
 }
 
-const fail = (reason: SyncReport['reason']): SyncReport => ({ ok: false, pushed: 0, pulled: 0, seriesPushed: 0, seriesPulled: 0, conflicts: [], erased: 0, gone: [], reason })
+const fail = (reason: SyncReport['reason']): SyncReport => ({ ok: false, pushed: 0, pulled: 0, seriesPushed: 0, seriesPulled: 0, conflicts: [], erased: 0, gone: [], refused: [], reason })
 
 /**
  * Einmal abgleichen.
@@ -137,6 +139,8 @@ export async function syncOnce(
     // Aus einem fremden Bestand heraus (previous ≠ ich): nie mitnehmen.
     // In einen fremden hinein: nur, wenn beim Beitritt so gewählt.
     const carry = previous === me && readCarryChoice() === 'carry'
+    // Nie abgeglichen: Der hiesige Bestand liegt noch nirgends sonst. Der Wechsel ins Team würde ihn ersetzen.
+    if (!carry && previous === me && state.pool == null && store.athletes.some((a) => !isBlankPlaceholder(a) || carriesHealth(a))) return fail('unsaved')
     if (!carry) store = onPoolSwitch()
     clearCarryChoice()
     state = { ...EMPTY }
@@ -152,8 +156,11 @@ export async function syncOnce(
   if (uid === me && isUntouched(store)) markTeamStore(null)
   // Vor dem ersten Holen: auch ein abgebrochener Abgleich bringt Team-Daten.
   if (uid !== me) markTeamStore(uid)
+  // Gleich festhalten, wessen Bestand hier jetzt liegt: Bricht der Lauf ab, geht der nächste von hier weiter.
+  if (poolSwitched) writeSyncState(state = { ...EMPTY, pool: uid })
   const seen = { ...state.seen }
   const conflicts: string[] = []
+  const refused: string[] = []
   const device = deviceId()
   let pushed = 0
   let pulled = 0
@@ -222,7 +229,7 @@ export async function syncOnce(
     if (mine && !isBlankPlaceholder(mine)) continue
     // Schon geholt und mit demselben Anlagezeitpunkt: derselbe Athlet, hier geleert.
     // Ihn zu holen brächte den zuletzt gelöschten Eintrag zurück.
-    if (mine && seen[id] && mine.createdAt === (row.document as { createdAt?: unknown } | null)?.createdAt) continue
+    if (mine && take !== id && seen[id] && mine.createdAt === (row.document as { createdAt?: unknown } | null)?.createdAt) continue
     if (mine && uid !== me && carriesHealth(mine)) {
       apart.add(id)
       continue
@@ -250,13 +257,16 @@ export async function syncOnce(
   }
   // Nicht Übernommenes gilt als ungesehen und wird unten zur Rückfrage.
   if (incoming.length > 0) for (const id of onPull(incoming, (current, rows) => adoptAthletes(current, rows, take)) ?? []) delete seen[id]
+  // Schon hier festhalten, solange noch keine Zeitreihen geholt sind: Bricht der Lauf jetzt ab, ist das Geholte beim nächsten Mal kein fremder Stand.
+  if (incoming.length > 0 && state.seriesSyncedAt == null) writeSyncState({ ...state, seen, pool: uid })
   // Schon einmal hochgeladen und jetzt nicht mehr da: auf einem anderen Gerät gelöscht. Der Mensch entscheidet.
   const known = readKnown(uid)
   for (const a of store.athletes) if (!remote.has(a.id) && (state.seen[a.id] || known[a.id] === a.createdAt)) gone.push(a.id)
   // Der Bestand, den die Zeitreihen gleich treffen: lokal plus eben Geholtes.
   // Ein leerer Athlet geht nur hinauf, wenn er dort noch trägt, was hier gelöscht wurde.
   const emptiedHere = (a: StoredAthlete) => seen[a.id] != null && a.createdAt === (remote.get(a.id)?.document as { createdAt?: unknown } | null | undefined)?.createdAt
-  const athletesNow: StoredAthlete[] = [...store.athletes, ...incoming].filter((a) => !gone.includes(a.id) && (!isBlankPlaceholder(a) || emptiedHere(a)))
+  // Was gerade ersetzt wurde, zählt nur noch in der geholten Fassung: Sonst ginge das Geleerte über den eben gewählten Stand.
+  const athletesNow: StoredAthlete[] = [...store.athletes.filter((a) => !again.has(a.id)), ...incoming].filter((a) => !gone.includes(a.id) && (!isBlankPlaceholder(a) || emptiedHere(a)))
 
   // --- 2. Zeitreihen holen ----------------------------------------------------
   //
@@ -268,7 +278,7 @@ export async function syncOnce(
     .eq('owner_id', uid)
   if (state.seriesSyncedAt && again.size === 0) seriesQuery = seriesQuery.gt('updated_at', state.seriesSyncedAt)
   const { data: seriesRowsRemote, error: seriesError } = await seriesQuery
-  if (seriesError) return { ok: false, pushed, pulled, seriesPushed, seriesPulled, conflicts, erased, gone, reason: 'unknown' }
+  if (seriesError) return { ok: false, pushed, pulled, seriesPushed, seriesPulled, conflicts, erased, gone, refused, reason: 'unknown' }
   const remoteSeries = ((seriesRowsRemote ?? []) as SeriesRow[]).filter((r) => !apart.has(r.athlete_id) && (again.has(r.athlete_id) || (r.updated_at ?? '') > (state.seriesSyncedAt ?? '')))
 
   let newestServerTime = state.seriesSyncedAt
@@ -328,7 +338,7 @@ export async function syncOnce(
      * Vorgänge, und dazwischen passt genau der fremde Schreibvorgang, den es
      * zu verhindern gilt.
      */
-    const { data, error } = await supabase
+    const { data, error, status } = await supabase
       .from('athlete_documents')
       .update(payload)
       .eq('owner_id', uid)
@@ -337,7 +347,12 @@ export async function syncOnce(
       .select('updated_at')
       .maybeSingle()
 
-    if (error) return { ok: false, pushed, pulled, seriesPushed, seriesPulled, conflicts, erased, gone, reason: 'unknown' }
+    // Eine abgewiesene Person hält die übrigen nicht auf.
+    if (error && status === 403) {
+      refused.push(athlete.id)
+      continue
+    }
+    if (error) return { ok: false, pushed, pulled, seriesPushed, seriesPulled, conflicts, erased, gone, refused, reason: 'unknown' }
     if (!data) {
       conflicts.push(athlete.id)
       continue
@@ -360,7 +375,7 @@ export async function syncOnce(
     for (let i = 0; i < plan.upserts.length; i += 200) {
       const batch = plan.upserts.slice(i, i + 200).map((r) => ({ owner_id: uid, ...r, deleted_at: null }))
       const { error } = await supabase.from('athlete_series').upsert(batch, { onConflict: 'owner_id,athlete_id,kind,entry_id' })
-      if (error) return { ok: false, pushed, pulled, seriesPushed, seriesPulled, conflicts, erased, gone, reason: 'unknown' }
+      if (error) return { ok: false, pushed, pulled, seriesPushed, seriesPulled, conflicts, erased, gone, refused, reason: 'unknown' }
       seriesPushed += batch.length
     }
   }
@@ -380,7 +395,8 @@ export async function syncOnce(
 
   writeSyncState({ seen, lastSyncedAt: new Date().toISOString(), seriesSyncedAt, conflicts, gone, pool: uid })
   writeKnown(uid, Object.fromEntries([...athletesNow.filter((a) => seen[a.id]).map((a) => [a.id, a.createdAt]), ...store.athletes.filter((a) => gone.includes(a.id)).map((a) => [a.id, a.createdAt])]))
-  return { ok: conflicts.length + gone.length === 0, pushed, pulled, seriesPushed, seriesPulled, conflicts, erased, gone, reason: null, poolSwitched }
+  return { ok: conflicts.length + gone.length === 0, pushed, pulled, seriesPushed, seriesPulled, conflicts, erased, gone, refused,
+    reason: null, poolSwitched }
 }
 
 /**
@@ -453,11 +469,11 @@ export async function dropDocumentsOnServer(store: StoredData): Promise<'ok' | '
   const { data: members, error: memberError } = await supabase.from('team_members').select('user_id')
   if (memberError) return 'failed'
   if ((members ?? []).some((m) => m.user_id !== uid)) return 'team'
-  for (const table of ['athlete_series', 'athlete_documents']) {
+  for (const table of ['shared_checkins', 'athlete_series', 'athlete_documents']) {
     const { error } = await supabase.from(table).delete().eq('owner_id', uid)
     if (error) return 'failed'
     // Nachgesehen, nicht geglaubt.
-    const { data: left, error: leftError } = await supabase.from(table).select('athlete_id').eq('owner_id', uid).limit(1)
+    const { data: left, error: leftError } = await supabase.from(table).select('owner_id').eq('owner_id', uid).limit(1)
     if (leftError || (left ?? []).length > 0) return 'failed'
   }
   settleDeletions(openDeletions(uid, store).filter(isSeriesMark))

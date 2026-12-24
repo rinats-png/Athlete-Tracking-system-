@@ -1,5 +1,6 @@
 import { OWNER_KEY, teamOfStore } from './teamOrigin'
-import type { StoredAthlete, StoredData } from './localStore'
+import { newlyWithdrawn } from '@/domain/health'
+import type { StoredAthlete, StoredData, StoredHealthConsent } from './localStore'
 
 /**
  * Ausdrückliche Löschungen, die der Server noch nicht kennt.
@@ -20,6 +21,8 @@ export interface DeletionMark {
   c: string
   /** 'person', oder die Kennung des Eintrags wie im Abgleich ('diary:…', 'symptom:…'). */
   k: string
+  /** Bei einem Widerruf (k = 'withdrawal:<Kategorie>'): die Einwilligung mit ihrem Ende. Der Bestand kann geleert sein, bevor der Server davon weiss. */
+  w?: StoredHealthConsent
 }
 
 export const DELETIONS_KEY = 'kydon.deletions.v1'
@@ -69,6 +72,7 @@ export function noteDeletions(before: StoredData, after: StoredData): void {
     const next = after.athletes.find((x) => x.id === a.id)
     if (next && LISTS.every((l) => next[l] === a[l])) continue
     const add = (k: string) => marks.push({ a: a.id, c: a.createdAt, k })
+    for (const c of next ? newlyWithdrawn(a.health, next.health) : []) marks.push({ a: a.id, c: a.createdAt, k: `withdrawal:${c}`, w: next!.health.consents.find((x) => x.category === c) })
     if (!next) add('person')
     // Die erste Person heisst überall gleich. Lässt sie sich auf dem Server nicht erkennen, gelten ihre einzelnen Einträge.
     if (!next && a.id !== FIRST_ID) continue
@@ -83,8 +87,8 @@ export function noteDeletions(before: StoredData, after: StoredData): void {
     /* Dann steht es nicht fest. */
   }
   const list = readAll()
-  for (const m of marks) if (!list.some((x) => same(x, { ...m, o }))) list.push({ ...m, o })
-  write(list)
+  // Vom selben Widerruf gilt der jüngste.
+  write([...list.filter((x) => !marks.some((m) => same(x, { ...m, o }))), ...marks.map((m) => ({ ...m, o }))])
 }
 
 /** Offene Löschungen dieses Kontos. Was wieder da ist, etwa aus einem Export, gilt nicht mehr als gelöscht. */
@@ -93,6 +97,7 @@ export function openDeletions(owner: string, store: StoredData): DeletionMark[] 
   const here = new Map(store.athletes.map((a) => [a.id, a]))
   const back = (m: DeletionMark) => {
     const a = here.get(m.a)
+    if (m.w) return a != null && a.createdAt === m.c && a.health.consents.some((c) => c.category === m.w!.category && c.withdrawnAt == null && (c.grantedAt ?? '') > (m.w!.withdrawnAt ?? ''))
     return a != null && a.createdAt === m.c && (m.k === 'person' || entryKeys(a).includes(m.k))
   }
   const rest = list.filter((m) => m.o !== owner || !back(m))

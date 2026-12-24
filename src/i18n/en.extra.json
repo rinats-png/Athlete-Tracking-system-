@@ -4012,12 +4012,15 @@
     "goneDelete": "Delete here too",
     "offKeeps": "Turning sync off ends the transfer. What is already on the server stays there until you delete it.",
     "drop": "Delete server copy",
-    "dropConfirm": "This deletes your account’s profiles, measurements, diary, sessions, decisions and meals on the server. Sync is turned off. Everything stays on this device. You delete the encrypted second copy of your health entries in the health area.",
+    "dropConfirm": "This deletes your account’s profiles, measurements, diary, sessions, decisions, shared check-ins and meals on the server. Sync is turned off. Everything stays on this device. You delete the encrypted second copy of your health entries in the health area.",
     "dropYes": "Delete from server",
     "dropDone": "The server copy is deleted.",
     "dropTeam": "Not possible while a team works with this data.",
     "dropFailed": "That did not work. Please try again.",
-    "unsupported": "The server cannot delete individual health entries yet. None of this has been deleted on the server. KYDON will do it as soon as the server can."
+    "unsupported": "The server cannot delete individual health entries yet. None of this has been deleted on the server. KYDON will do it as soon as the server can.",
+    "refused": "Not accepted: {{names}}. The server rejected the change. Everything there stays as it was; your change stays on this device.",
+    "unclear": "KYDON has stopped: the server may hold someone else under the same identifier. Sync in your profile and answer the question there. Until then nothing is transferred and nothing is deleted for this person.",
+    "unsaved": "Stopped: the data on this device is not in your account yet, and switching to the team would replace it. Leave the team, sync and join again. Or export your data and then delete it here."
   },
   "firstSync": {
     "title": "First sync",
@@ -4026,6 +4029,7 @@
     "server": "In your account on the server: {{names}}",
     "serverNone": "There is nothing in your account on the server yet.",
     "safe": "Both sides are brought together. If they differ for a person, KYDON asks before replacing anything.",
-    "start": "Start first sync"
+    "start": "Start first sync",
+    "team": "In a team you work with the owner’s data. It replaces what is on this device; KYDON does not replace your own data while it is not in your account yet."
   }
 }

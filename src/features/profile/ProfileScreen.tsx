@@ -14,6 +14,7 @@ import { AccountPanel } from '@/features/auth/AccountPanel'
 import { SyncPanel } from './SyncPanel'
 import { downloadFile } from '@/lib/export/csv'
 import { useTranslation } from 'react-i18next'
+import { countDeletions } from '@/lib/store/deletions'
 import { Download, ShieldCheck, Trash2, Upload } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
@@ -427,6 +428,7 @@ export function ProfileScreen() {
                     <span className="text-[13px] text-ink-secondary">
                       {t('profile.resetConfirm')}
                     </span>
+                    {countDeletions() > 0 && <span className="text-[12px] text-warning">{t('serverErase.wipe', { count: countDeletions() })}</span>}
                     <Button
                       variant="outline"
                       size="sm"

@@ -10,7 +10,7 @@ import { hasConsent, withdrawConsent } from '../src/domain/health'
 
 /**
  * Siebte Fremdprüfung (52cc0896): Löschung, Widerruf und geführter Erstabgleich.
- * `test.fail` steht für bestätigte Mängel, siehe docs/sprint/FREMDPRUEFUNG-SOFORTKORREKTUR.md.
+ * Die sieben als `test.fail` markierten Mängel sind behoben, siehe docs/sprint/SOFORTKORREKTUR.md (0g).
  * Der Server ist nachgestellt. Alle Angaben sind erfunden.
  */
 
@@ -197,7 +197,6 @@ const jetzt = () => new Date().toISOString()
 const widerrufe = (g: { d: any }) => handeln(g, (d) => { d.athletes[0].health = withdrawConsent(d.athletes[0].health, 'symptoms', jetzt()) })
 
 test('Widerruf einer Person trifft nie eine andere, die auf dem Server gleich heisst', async () => {
-  test.fail()
   const { s, g, key } = await abgeglichen()
   // Auf dem Server heisst Person A wie überall die erste Person.
   for (const t of ['athlete_documents', 'athlete_series', 'health_entries']) s.tabellen[t].forEach((z) => (z.athlete_id = 'athlete-1'))
@@ -217,7 +216,6 @@ test('Widerruf einer Person trifft nie eine andere, die auf dem Server gleich he
 })
 
 test('geleerter namenloser Athlet: «Stand vom Server übernehmen» löst die Rückfrage auf', async () => {
-  test.fail()
   const { s, g } = await abgeglichen()
   handeln(g, (d) => { const a = d.athletes[0]; a.name = ''; a.notes = ''; a.diary = []; a.health.symptoms = [] })
   // Das andere Gerät hat inzwischen einen Namen eingetragen.
@@ -226,10 +224,10 @@ test('geleerter namenloser Athlet: «Stand vom Server übernehmen» löst die R�
   expect((await dokumente(g)).conflicts).toEqual(['person-a'])
   const r = await dokumente(g, 'person-a')
   expect([r.conflicts, g.d.athletes[0].name]).toEqual([[], 'Neuer Name'])
+  expect(s.tabellen.athlete_documents[0].document.name).toBe('Neuer Name')
 })
 
 test('Widerruf ohne Verbindung, danach «Alle Daten löschen»: Er gilt weiter', async () => {
-  test.fail()
   const { s, g, key } = await abgeglichen()
   const zwei = { d: structuredClone(g.d) }
   const hier = speicher
@@ -251,7 +249,6 @@ test('Widerruf ohne Verbindung, danach «Alle Daten löschen»: Er gilt weiter',
 })
 
 test('Widerruf auf einem Server ohne die Funktion: Der Trainer sieht die Abschrift nicht länger', async () => {
-  test.fail()
   const { s, g, key } = await abgeglichen()
   s.tabellen.health_shares.push(abschrift('symptoms'))
   s.ohneFunktionen = true
@@ -328,7 +325,6 @@ test('Erstabgleich: ohne belegten Bestand kein eigener Weg, auch nicht durch Bes
 })
 
 test('Erstabgleich nach einem Teambeitritt: Was die Karte verspricht, geschieht', async () => {
-  test.fail()
   const s = server('a')
   stelle(s)
   neuesGeraet()
@@ -342,7 +338,6 @@ test('Erstabgleich nach einem Teambeitritt: Was die Karte verspricht, geschieht'
 })
 
 test('«Serverstand löschen» nimmt auch die geteilten Check-ins mit', async () => {
-  test.fail()
   const { s, g } = await abgeglichen()
   s.tabellen.shared_checkins.push({ owner_id: 'a', day: '2026-12-01', energy: 3 })
   expect(await modul.dropDocumentsOnServer(g.d)).toBe('ok')
@@ -350,7 +345,6 @@ test('«Serverstand löschen» nimmt auch die geteilten Check-ins mit', async ()
 })
 
 for (const abbruch of [false, true]) test(`Beitritt mit eigenem Bestand${abbruch ? ', erster Abgleich mittendrin abgebrochen' : ''}: Arbeit im Team landet beim Inhaber`, async () => {
-  if (abbruch) test.fail()
   const { s } = await abgeglichen()
   // Der Bestand oben gehört dem Inhaber; der Trainer kommt mit eigenem, abgeglichenem Bestand.
   s.ich = 'trainer'
@@ -376,4 +370,90 @@ for (const abbruch of [false, true]) test(`Beitritt mit eigenem Bestand${abbruch
   s.pool = null
   await dokumente(g)
   expect(g.d.athletes.map((a: any) => a.name)).toEqual(['Eigener Athlet'])
+})
+
+test('Zwei Personen gleicher Kennung ohne Dokumente auf dem Server: verschiedene Namen halten an, danach geht nichts verloren', async () => {
+  const s = server('a')
+  stelle(s)
+  neuesGeraet()
+  const key = await schluessel('A')
+  const eins = { d: bestand() as any }
+  await gesundheit(eins, key)
+  const vorher = lebend(s, 'health_entries')
+  neuesGeraet()
+  speicher.set('kydon.device', 'zweites')
+  const zwei = { d: bestand() as any }
+  zwei.d.athletes[0].name = 'Person B'
+  zwei.d.athletes[0].createdAt = '2026-12-20T08:00:00.000Z'
+  zwei.d.athletes[0].health.symptoms = [beschwerde('s-b')]
+  widerrufe(zwei)
+  const r = await gesundheit(zwei, key)
+  expect([r.apart, lebend(s, 'health_entries'), modul.countDeletions() > 0]).toEqual([['athlete-1'], vorher, true])
+})
+
+test('Ohne Dokumente, nach «Alle Daten löschen»: der offene Widerruf trifft keine andere Person gleicher Kennung', async () => {
+  const s = server('a')
+  stelle(s)
+  neuesGeraet()
+  const key = await schluessel('A')
+  await gesundheit({ d: bestand() as any }, key)
+  const vorher = lebend(s, 'health_entries')
+  neuesGeraet()
+  speicher.set('kydon.device', 'zweites')
+  const zwei = { d: bestand() as any }
+  zwei.d.athletes[0].name = 'Person B'
+  zwei.d.athletes[0].createdAt = '2026-12-20T08:00:00.000Z'
+  widerrufe(zwei)
+  zwei.d = emptyData() // «Alle Daten löschen»: nur der Vermerk bleibt
+  await gesundheit(zwei, key)
+  expect([lebend(s, 'health_entries'), modul.countDeletions() > 0]).toEqual([vorher, true])
+})
+
+test('Ohne Dokumente, Einwilligungsstand der ausgelieferten Fassung ohne Person: unklar, also angehalten', async () => {
+  const s = server('a')
+  stelle(s)
+  neuesGeraet()
+  const key = await schluessel('A')
+  await gesundheit({ d: bestand() as any }, key)
+  const meta = await modul.opaqueId(key, 'meta')
+  const zeile = s.tabellen.health_entries.find((z) => z.entry_id === meta)!
+  const inhalt: any = await modul.decryptJson(key, zeile.payload)
+  delete inhalt.d.who
+  zeile.payload = await modul.encryptJson(key, inhalt)
+  const vorher = lebend(s, 'health_entries')
+  neuesGeraet()
+  speicher.set('kydon.device', 'zweites')
+  const zwei = { d: bestand() as any }
+  zwei.d.athletes[0].name = 'Person B'
+  zwei.d.athletes[0].createdAt = '2026-12-20T08:00:00.000Z'
+  widerrufe(zwei)
+  const r = await gesundheit(zwei, key)
+  expect([r.apart, lebend(s, 'health_entries'), modul.countDeletions() > 0]).toEqual([['athlete-1'], vorher, true])
+})
+
+test('Weist der Server eine Person ab, gehen die übrigen trotzdem hinauf, und die Änderung bleibt hier', async () => {
+  const s = server('a')
+  stelle(s)
+  neuesGeraet()
+  const g = { d: bestand() as any }
+  g.d.athletes.push({ ...structuredClone(g.d.athletes[0]), id: 'zweite', name: 'Person Z' })
+  await dokumente(g)
+  await dokumente(g)
+  handeln(g, (d) => { for (const a of d.athletes) a.notes = 'neu' })
+  const von = s.from
+  s.from = (name: string) => {
+    const q = von(name)
+    const update = q.update
+    let ab = false
+    const eq = q.eq
+    const weiter = q.then
+    let schreibt = false
+    q.update = (z: Zeile) => ((schreibt = true), update(z))
+    q.eq = (k: string, v: unknown) => { if (schreibt && v === 'athlete-1') ab = true; return eq(k, v) }
+    q.then = (fertig: (v: unknown) => void) => (ab && name === 'athlete_documents' ? fertig({ data: null, error: { message: 'abgewiesen' }, status: 403 }) : weiter(fertig))
+    return q
+  }
+  const r = await dokumente(g)
+  const dort = (id: string) => s.tabellen.athlete_documents.find((z) => z.athlete_id === id)!.document.notes
+  expect([r.reason, r.refused, dort('athlete-1'), dort('zweite'), g.d.athletes[0].notes]).toEqual([null, ['athlete-1'], 'Notiz A', 'neu', 'neu'])
 })
