@@ -1,8 +1,9 @@
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, ChevronRight, TrendingDown, TrendingUp } from 'lucide-react'
+import { ArrowRight, ChevronRight, TrendingDown, TrendingUp, CalendarDays, Lightbulb } from 'lucide-react'
 import { CoachSegments } from '@/features/insights/CoachSegments'
 import { KydonArc } from '@/components/kydon/KydonFormen'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -137,6 +138,10 @@ export function WeekReviewScreen() {
           )}
         </section>
       </div>
+      <RowGroup className="mt-4" testId="week-links">
+        <Row to="/verlauf" lead={<RowThumb><CalendarDays aria-hidden /></RowThumb>} title={t('week.history')} />
+        <Row to="/hinweise" lead={<RowThumb><Lightbulb aria-hidden /></RowThumb>} title={t('hints.title')} />
+      </RowGroup>
     </div>
   )
 }
