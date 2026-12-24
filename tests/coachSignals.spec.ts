@@ -103,17 +103,19 @@ test.describe('Gruppen-Heatmap', () => {
   })
 
   test('ein Muster braucht Mindestzahl UND Anteil', () => {
+    // «Offen» verlangt eine geprüfte Norm im unteren Viertel (E5).
+    const VO2_NORM = { ...VO2_POPULATION, method: 'percentiles' as const, mean: undefined, sd: undefined, values: [20, 45, 55, 65], percentileAnchors: [10, 25, 50, 90], normative: true }
     const many = Array.from({ length: PATTERN_MIN_ATHLETES }, (_, i) => athlete(`low-${i}`, { results: [lowCooper()] }, RUNNER))
-    const groups = withReference(VO2_POPULATION, () => groupHeatmap(many, asOf))
+    const groups = withReference(VO2_NORM, () => groupHeatmap(many, asOf))
     const open = groups[0].columns.filter((c) => c.openCount > 0)
-    expect(open.length, '1500 m im Cooper liegen unter der Referenzmitte').toBeGreaterThan(0)
+    expect(open.length, '1500 m im Cooper liegen im unteren Viertel der erfundenen Norm').toBeGreaterThan(0)
     // Vier von vier offen: ein Muster. Drei von drei: unter der Mindestzahl.
     for (const column of open) {
       expect(column.openCount).toBe(PATTERN_MIN_ATHLETES)
       expect(column.pattern).toBe(true)
     }
     expect(groups[0].patterns.length).toBeGreaterThan(0)
-    const few = withReference(VO2_POPULATION, () => groupHeatmap(many.slice(0, PATTERN_MIN_ATHLETES - 1), asOf))
+    const few = withReference(VO2_NORM, () => groupHeatmap(many.slice(0, PATTERN_MIN_ATHLETES - 1), asOf))
     expect(few[0].patterns, 'unter der Mindestzahl gibt es kein Muster').toHaveLength(0)
   })
 

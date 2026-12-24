@@ -690,7 +690,7 @@
       "general": "Geen discipline",
       "athletes_one": "{{count}} atleet",
       "athletes_other": "{{count}} atleten",
-      "method": "Open betekent: eis van de discipline vanaf {{req}} en percentiel onder {{score}}. KYDON-regel, niet wetenschappelijk getoetst: Een patroon is: minstens {{min}} atleten en de helft van de geclassificeerden. De noemer staat er altijd naast. De heatmap toont het patroon; wat ermee te doen, is aan de trainer.",
+      "method": "Open betekent: eis vanaf {{req}} en een getoetste norm die de waarde in het onderste kwart plaatst (tot P{{score}}). KYDON-regel, niet wetenschappelijk getoetst: Een patroon is: minstens {{min}} atleten en de helft van de geclassificeerden. De noemer staat er altijd naast. De heatmap toont het patroon; wat ermee te doen, is aan de trainer.",
       "empty": "Zodra twee atleten zijn gemeten, verschijnt hier de heatmap."
     },
     "proof": {
@@ -7299,7 +7299,6 @@
     "emptyTitle": "Nog geen metingen",
     "emptyBody": "Voer je eerste test uit en je prestatieprofiel begint zich op te bouwen. Relatieve kracht en percentielen hebben ook geslacht, geboortedatum en lichaamsgewicht in je profiel nodig.",
     "completeProfile": "Profiel aanvullen",
-    "biggestChange": "Grootste verandering",
     "assessmentStatus": "Lopende testsessie",
     "plannedAhead": "voorgesteld",
     "sportScores": "Sportspecifieke samengestelde scores",
@@ -7386,7 +7385,7 @@
     "outlier": "Ongewone waarde — controleer de meting",
     "efficiency_gain": "{{change}} meer output bij {{rpeDelta}} punten lagere ervaren inspanning",
     "threshold": "Een verandering wordt pas genoemd als ze groter is dan je eigen gebruikelijke variatie in deze test. Daarvoor zijn minstens vijf vergelijkbare metingen nodig. Deze drempel is een keuze van de app.",
-    "regressionTitle": "Grootste achteruitgang",
+    "regressionTitle": "Aangetoonde achteruitgang",
     "regressionNeutral": "Een achteruitgang wordt hier net zo benoemd als een verbetering. Ze kan veel oorzaken hebben — dagvorm, ziekte, een trainingsblok met een ander accent.",
     "regressionCompared_one": "Vergeleken: de laatste meting van {{count}} test.",
     "regressionCompared_other": "Vergeleken: telkens de laatste meting van {{count}} tests.",

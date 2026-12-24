@@ -690,7 +690,7 @@
       "general": "Sans discipline",
       "athletes_one": "{{count}} athlète",
       "athletes_other": "{{count}} athlètes",
-      "method": "Ouvert signifie : exigence de la discipline à partir de {{req}} et percentile sous {{score}}. Règle KYDON, non vérifiée scientifiquement : Un motif, c'est au moins {{min}} athlètes et la moitié des classés. Le dénominateur figure toujours à côté. La carte montre le motif ; ce qu'on en fait relève de l'entraîneur.",
+      "method": "Ouvert signifie : exigence à partir de {{req}} et une norme vérifiée qui place la valeur dans le quart inférieur (jusqu’à P{{score}}). Règle KYDON, non vérifiée scientifiquement : Un motif, c'est au moins {{min}} athlètes et la moitié des classés. Le dénominateur figure toujours à côté. La carte montre le motif ; ce qu'on en fait relève de l'entraîneur.",
       "empty": "Dès que deux athlètes sont mesurés, la carte de chaleur apparaît ici."
     },
     "proof": {
@@ -7299,7 +7299,6 @@
     "emptyTitle": "Pas encore de mesure",
     "emptyBody": "Réalise ton premier test et ton profil de performance commence à se construire. La force relative et les percentiles demandent aussi le sexe, la date de naissance et le poids de corps dans ton profil.",
     "completeProfile": "Compléter le profil",
-    "biggestChange": "Plus grand changement",
     "assessmentStatus": "Bilan en cours",
     "plannedAhead": "suggéré",
     "sportScores": "Scores composites par sport",
@@ -7386,7 +7385,7 @@
     "outlier": "Valeur inhabituelle — vérifie la mesure",
     "efficiency_gain": "{{change}} de plus pour un effort perçu inférieur de {{rpeDelta}} points",
     "threshold": "Un changement n'est nommé que s'il dépasse ta propre variation habituelle dans ce test. Il faut pour cela au moins cinq mesures comparables. Ce seuil est un choix de l’app.",
-    "regressionTitle": "Plus grand recul",
+    "regressionTitle": "Recul établi",
     "regressionNeutral": "Un recul est nommé ici au même titre qu'une amélioration. Il peut avoir bien des causes — forme du jour, maladie, bloc d'entraînement avec un autre objectif.",
     "regressionCompared_one": "Comparé : la dernière mesure de {{count}} test.",
     "regressionCompared_other": "Comparé : la dernière mesure de chacun des {{count}} tests.",

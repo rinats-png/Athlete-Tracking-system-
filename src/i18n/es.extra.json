@@ -690,7 +690,7 @@
       "general": "Sin disciplina",
       "athletes_one": "{{count}} atleta",
       "athletes_other": "{{count}} atletas",
-      "method": "Abierto significa: exigencia de la disciplina desde {{req}} y percentil por debajo de {{score}}. Regla de KYDON, sin revisión científica: Un patrón significa al menos {{min}} atletas y la mitad de los valorados. El denominador siempre figura al lado. El mapa de calor muestra el patrón; qué hacer con él es decisión del entrenador.",
+      "method": "Abierto significa: exigencia desde {{req}} y una norma revisada que sitúa el valor en el cuarto inferior (hasta P{{score}}). Regla de KYDON, sin revisión científica: Un patrón significa al menos {{min}} atletas y la mitad de los valorados. El denominador siempre figura al lado. El mapa de calor muestra el patrón; qué hacer con él es decisión del entrenador.",
       "empty": "Cuando dos atletas estén medidos, aquí aparece el mapa de calor."
     },
     "proof": {
@@ -7299,7 +7299,6 @@
     "emptyTitle": "Aún sin mediciones",
     "emptyBody": "Completa tu primer test y tu perfil de rendimiento empieza a formarse. La fuerza relativa y los percentiles necesitan además sexo, fecha de nacimiento y peso corporal en tu perfil.",
     "completeProfile": "Completar perfil",
-    "biggestChange": "Mayor cambio",
     "assessmentStatus": "Evaluación en curso",
     "plannedAhead": "sugerida",
     "sportScores": "Puntuaciones compuestas por deporte",
@@ -7386,7 +7385,7 @@
     "outlier": "Valor inusual — verifica la medición",
     "efficiency_gain": "{{change}} más de rendimiento con {{rpeDelta}} puntos menos de esfuerzo percibido",
     "threshold": "Un cambio solo se menciona cuando supera tu propia variación habitual en este test. Para eso hacen falta al menos cinco mediciones comparables. Este umbral es una decisión de la app.",
-    "regressionTitle": "Mayor descenso",
+    "regressionTitle": "Descenso comprobado",
     "regressionNeutral": "Un descenso se nombra aquí igual que una mejora. Puede tener muchas causas — forma del día, enfermedad, un bloque de entrenamiento con otro enfoque.",
     "regressionCompared_one": "Comparado: la última medición de {{count}} test.",
     "regressionCompared_other": "Comparado: la última medición de cada uno de {{count}} tests.",

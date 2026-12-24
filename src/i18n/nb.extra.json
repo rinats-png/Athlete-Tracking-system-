@@ -690,7 +690,7 @@
       "general": "Ingen disiplin",
       "athletes_one": "{{count}} utøver",
       "athletes_other": "{{count}} utøvere",
-      "method": "Åpent betyr: disiplinens krav fra {{req}} og persentil under {{score}}. KYDON-regel, ikke vitenskapelig vurdert: Et mønster betyr minst {{min}} utøvere og halvparten av de vurderte. Nevneren står alltid ved siden av. Varmekartet viser mønsteret; hva som gjøres med det, er trenerens sak.",
+      "method": "Åpent betyr: krav fra {{req}} og en vurdert norm som plasserer verdien i nedre fjerdedel (til P{{score}}). KYDON-regel, ikke vitenskapelig vurdert: Et mønster betyr minst {{min}} utøvere og halvparten av de vurderte. Nevneren står alltid ved siden av. Varmekartet viser mønsteret; hva som gjøres med det, er trenerens sak.",
       "empty": "Når to utøvere er målt, vises varmekartet her."
     },
     "proof": {
@@ -7299,7 +7299,6 @@
     "emptyTitle": "Ingen målinger ennå",
     "emptyBody": "Fullfør din første test, så begynner prestasjonsprofilen å bygges. Relativ styrke og persentiler trenger i tillegg kjønn, fødselsdato og kroppsvekt i profilen.",
     "completeProfile": "Fullfør profil",
-    "biggestChange": "Største endring",
     "assessmentStatus": "Pågående testøkt",
     "plannedAhead": "foreslått",
     "sportScores": "Idrettsspesifikke samleskårer",
@@ -7386,7 +7385,7 @@
     "outlier": "Uvanlig verdi — kontroller målingen",
     "efficiency_gain": "{{change}} mer ytelse ved {{rpeDelta}} poeng lavere opplevd anstrengelse",
     "threshold": "En endring nevnes først når den er større enn din egen vanlige variasjon i testen. Det krever minst fem sammenlignbare målinger. Denne terskelen er appens eget valg.",
-    "regressionTitle": "Største tilbakegang",
+    "regressionTitle": "Påvist tilbakegang",
     "regressionNeutral": "En tilbakegang nevnes her på samme måte som en framgang. Den kan ha mange årsaker — dagsform, sykdom, en treningsblokk med annet fokus.",
     "regressionCompared_one": "Sammenlignet: den siste målingen fra {{count}} test.",
     "regressionCompared_other": "Sammenlignet: den siste målingen fra hver av {{count}} tester.",

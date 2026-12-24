@@ -690,7 +690,7 @@
       "general": "No discipline",
       "athletes_one": "{{count}} athlete",
       "athletes_other": "{{count}} athletes",
-      "method": "Open means: requirement of the discipline from {{req}} and percentile below {{score}}. KYDON rule, not scientifically reviewed: A pattern means at least {{min}} athletes and half of those rated. The denominator always stands next to it. The heatmap shows the pattern; what to do with it is the coach's call.",
+      "method": "Open means: demand from {{req}} and a reviewed norm that places the value in the lower quarter (up to P{{score}}). KYDON rule, not scientifically reviewed: A pattern means at least {{min}} athletes and half of those rated. The denominator always stands next to it. The heatmap shows the pattern; what to do with it is the coach's call.",
       "empty": "Once two athletes are measured, the heatmap appears here."
     },
     "proof": {
@@ -7299,7 +7299,6 @@
     "emptyTitle": "No measurements yet",
     "emptyBody": "Complete your first test and your performance profile starts building. Relative strength and percentiles also need sex, birth date and body weight in your profile.",
     "completeProfile": "Complete profile",
-    "biggestChange": "Largest change",
     "assessmentStatus": "Assessment in progress",
     "plannedAhead": "suggested",
     "sportScores": "Sport-specific composite scores",
@@ -7386,7 +7385,7 @@
     "outlier": "Unusual value — please verify the measurement",
     "efficiency_gain": "{{change}} more output at {{rpeDelta}} points lower perceived effort",
     "threshold": "A change is only named once it is larger than your own usual variation in this test. That takes at least five comparable measurements. This threshold is a choice made by the app.",
-    "regressionTitle": "Largest decline",
+    "regressionTitle": "Verified decline",
     "regressionNeutral": "A decline is named here just as an improvement is. It can have many causes — daily form, illness, a training block with a different focus.",
     "regressionCompared_one": "Compared: the latest measurement from {{count}} test.",
     "regressionCompared_other": "Compared: the latest measurement from each of {{count}} tests.",

@@ -690,7 +690,7 @@
       "general": "Ingen disciplin",
       "athletes_one": "{{count}} atlet",
       "athletes_other": "{{count}} atleter",
-      "method": "Åben betyder: disciplinens krav fra {{req}} og percentil under {{score}}. KYDON-regel, ikke videnskabeligt efterprøvet: Et mønster betyder mindst {{min}} atleter og halvdelen af de indplacerede. Nævneren står altid ved siden af. Heatmappet viser mønstret; hvad man gør med det, er trænerens afgørelse.",
+      "method": "Åben betyder: krav fra {{req}} og en efterprøvet norm, der placerer værdien i nederste fjerdedel (til P{{score}}). KYDON-regel, ikke videnskabeligt efterprøvet: Et mønster betyder mindst {{min}} atleter og halvdelen af de indplacerede. Nævneren står altid ved siden af. Heatmappet viser mønstret; hvad man gør med det, er trænerens afgørelse.",
       "empty": "Når to atleter er målt, vises heatmappet her."
     },
     "proof": {
@@ -7299,7 +7299,6 @@
     "emptyTitle": "Ingen målinger endnu",
     "emptyBody": "Gennemfør din første test, så begynder din præstationsprofil at tage form. Relativ styrke og percentiler kræver desuden køn, fødselsdato og kropsvægt i din profil.",
     "completeProfile": "Udfyld profil",
-    "biggestChange": "Største ændring",
     "assessmentStatus": "Testrunde i gang",
     "plannedAhead": "foreslået",
     "sportScores": "Sportsspecifikke samlescorer",
@@ -7386,7 +7385,7 @@
     "outlier": "Usædvanlig værdi — kontrollér venligst målingen",
     "efficiency_gain": "{{change}} mere ydelse ved {{rpeDelta}} point lavere oplevet anstrengelse",
     "threshold": "En ændring nævnes først, når den er større end din egen sædvanlige variation i testen. Det kræver mindst fem sammenlignelige målinger. Denne tærskel er appens eget valg.",
-    "regressionTitle": "Største tilbagegang",
+    "regressionTitle": "Påvist tilbagegang",
     "regressionNeutral": "En tilbagegang nævnes her på samme måde som en fremgang. Den kan have mange årsager — dagsform, sygdom, en træningsblok med et andet fokus.",
     "regressionCompared_one": "Sammenlignet: den seneste måling fra {{count}} test.",
     "regressionCompared_other": "Sammenlignet: den seneste måling fra hver af {{count}} tests.",

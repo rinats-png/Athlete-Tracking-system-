@@ -690,7 +690,7 @@
       "general": "Ingen disciplin",
       "athletes_one": "{{count}} atlet",
       "athletes_other": "{{count}} atleter",
-      "method": "Öppet betyder: disciplinens krav från {{req}} och percentil under {{score}}. KYDON-regel, inte vetenskapligt granskad: Ett mönster betyder minst {{min}} atleter och hälften av de klassade. Nämnaren står alltid bredvid. Heatmapen visar mönstret; vad som ska göras med det avgör tränaren.",
+      "method": "Öppet betyder: krav från {{req}} och en granskad norm som placerar värdet i den nedre fjärdedelen (upp till P{{score}}). KYDON-regel, inte vetenskapligt granskad: Ett mönster betyder minst {{min}} atleter och hälften av de klassade. Nämnaren står alltid bredvid. Heatmapen visar mönstret; vad som ska göras med det avgör tränaren.",
       "empty": "När två atleter är mätta visas heatmapen här."
     },
     "proof": {
@@ -7299,7 +7299,6 @@
     "emptyTitle": "Inga mätningar ännu",
     "emptyBody": "Genomför ditt första test så börjar prestationsprofilen byggas. Relativ styrka och percentiler kräver dessutom kön, födelsedatum och kroppsvikt i profilen.",
     "completeProfile": "Fyll i profilen",
-    "biggestChange": "Största förändring",
     "assessmentStatus": "Testtillfälle pågår",
     "plannedAhead": "föreslaget",
     "sportScores": "Sportspecifika sammansatta poäng",
@@ -7386,7 +7385,7 @@
     "outlier": "Ovanligt värde — kontrollera mätningen",
     "efficiency_gain": "{{change}} mer output vid {{rpeDelta}} poäng lägre upplevd ansträngning",
     "threshold": "En förändring nämns först när den är större än din egen vanliga variation i testet. Det kräver minst fem jämförbara mätningar. Den här tröskeln är appens eget val.",
-    "regressionTitle": "Största nedgång",
+    "regressionTitle": "Belagd försämring",
     "regressionNeutral": "En nedgång namnges här precis som en förbättring. Den kan ha många orsaker — dagsform, sjukdom, ett träningsblock med annat fokus.",
     "regressionCompared_one": "Jämfört: den senaste mätningen från {{count}} test.",
     "regressionCompared_other": "Jämfört: den senaste mätningen från vart och ett av {{count}} tester.",

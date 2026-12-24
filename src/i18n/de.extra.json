@@ -690,7 +690,7 @@
       "general": "Ohne Disziplin",
       "athletes_one": "{{count}} Athlet",
       "athletes_other": "{{count}} Athleten",
-      "method": "Offen heißt: Anforderung der Disziplin ab {{req}} und Perzentil unter {{score}}. KYDON-Regel, nicht wissenschaftlich geprüft: Ein Muster heißt: mindestens {{min}} Athleten und die Hälfte der Eingeordneten. Der Nenner steht immer daneben. Die Heatmap zeigt das Muster; was damit zu tun ist, entscheidet der Trainer.",
+      "method": "Offen heißt: Anforderung ab {{req}} und eine geprüfte Norm, die den Wert im unteren Viertel zeigt (bis P{{score}}). KYDON-Regel, nicht wissenschaftlich geprüft: Ein Muster heißt: mindestens {{min}} Athleten und die Hälfte der Eingeordneten. Der Nenner steht immer daneben. Die Heatmap zeigt das Muster; was damit zu tun ist, entscheidet der Trainer.",
       "empty": "Sobald zwei Athleten gemessen sind, entsteht hier die Heatmap."
     },
     "proof": {
@@ -7299,7 +7299,6 @@
     "emptyTitle": "Noch keine Messung",
     "emptyBody": "Absolviere den ersten Test, dann entsteht dein Leistungsprofil. Für Relativkraft und Perzentile brauchst du ausserdem Geschlecht, Geburtsdatum und Körpergewicht im Profil.",
     "completeProfile": "Profil vervollständigen",
-    "biggestChange": "Grösste Veränderung",
     "assessmentStatus": "Laufende Diagnostik",
     "plannedAhead": "vorgeschlagen",
     "sportScores": "Sportartspezifische Sammelwerte",
@@ -7386,7 +7385,7 @@
     "outlier": "Ungewöhnlicher Wert — bitte die Messung prüfen",
     "efficiency_gain": "{{change}} mehr Leistung bei {{rpeDelta}} Punkten weniger empfundener Anstrengung",
     "threshold": "Genannt wird eine Veränderung erst, wenn sie grösser ist als deine eigene übliche Schwankung in diesem Test. Dafür braucht es mindestens fünf vergleichbare Messungen. Diese Schwelle ist eine Festlegung der App.",
-    "regressionTitle": "Grösste Verschlechterung",
+    "regressionTitle": "Belegte Verschlechterung",
     "regressionNeutral": "Eine Verschlechterung wird hier genauso benannt wie eine Verbesserung. Sie kann viele Gründe haben — Tagesform, Krankheit, ein Trainingsblock mit anderem Schwerpunkt.",
     "regressionCompared_one": "Verglichen: die letzte Messung aus {{count}} Test.",
     "regressionCompared_other": "Verglichen: jeweils die letzte Messung aus {{count}} Tests.",
