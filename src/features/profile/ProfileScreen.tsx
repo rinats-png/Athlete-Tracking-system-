@@ -17,7 +17,7 @@ import { SyncPanel } from './SyncPanel'
 import { TrainingSettings } from './TrainingSettings'
 import { downloadFile } from '@/lib/export/csv'
 import { useTranslation } from 'react-i18next'
-import { Download, ShieldCheck, Trash2, Upload, User } from 'lucide-react'
+import { Download, ShieldCheck, Trash2, Upload, User, Dumbbell } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { NumberField } from '@/components/ui/NumberField'
@@ -212,6 +212,13 @@ export function ProfileScreen() {
           weiteren Bereichen (Mehr). */}
       {profileDiscipline && (
         <SportHero className="mb-4" testId="profile-hero" disciplineId={profileDiscipline.id} categoryId={profileDiscipline.categoryId} chip={pick(profileDiscipline.name, locale)} title={t('diag.sports')} />
+      )}
+      {profileDiscipline && (
+        <RowGroup className="mb-4" testId="profile-sports">
+          {[data.profile.disciplineId, ...data.profile.additionalDisciplineIds].map((id) => disciplineById(id)).filter((d) => d != null).map((d) => (
+            <Row key={d.id} onClick={() => document.getElementById('profil-sport')?.scrollIntoView({ block: 'start' })} lead={<RowThumb><Dumbbell aria-hidden /></RowThumb>} title={pick(d.name, locale)} sub={t(d.id === data.profile.disciplineId ? 'sport.isMain' : 'sport.isAdditional')} />
+          ))}
+        </RowGroup>
       )}
       <RowGroup className="mb-4" testId="profile-account" title={t('profile.account')}>
         <Row onClick={() => document.getElementById('profil-person')?.scrollIntoView({ block: 'start' })} lead={<RowThumb><User aria-hidden /></RowThumb>} title={t('profile.details')} />
