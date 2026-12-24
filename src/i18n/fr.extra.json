@@ -4012,12 +4012,15 @@
     "goneDelete": "Supprimer ici aussi",
     "offKeeps": "Désactiver met fin au transfert. Ce qui se trouve déjà sur le serveur y reste jusqu’à ce que tu le supprimes.",
     "drop": "Supprimer la copie du serveur",
-    "dropConfirm": "Sont supprimés du serveur les profils, mesures, journal, séances, décisions et repas de ton compte. La synchronisation est désactivée. Tout reste sur cet appareil. La seconde copie chiffrée de tes données de santé se supprime dans la rubrique santé.",
+    "dropConfirm": "Sont supprimés du serveur les profils, mesures, journal, séances, décisions, check-ins partagés et repas de ton compte. La synchronisation est désactivée. Tout reste sur cet appareil. La seconde copie chiffrée de tes données de santé se supprime dans la rubrique santé.",
     "dropYes": "Supprimer du serveur",
     "dropDone": "La copie du serveur est supprimée.",
     "dropTeam": "Impossible tant qu’une équipe travaille avec ces données.",
     "dropFailed": "Cela n'a pas fonctionné. Réessaie.",
-    "unsupported": "Le serveur ne sait pas encore supprimer des entrées de santé une à une. Rien de tout cela n’est supprimé sur le serveur. KYDON le fera dès que ce sera possible."
+    "unsupported": "Le serveur ne sait pas encore supprimer des entrées de santé une à une. Rien de tout cela n’est supprimé sur le serveur. KYDON le fera dès que ce sera possible.",
+    "refused": "Non repris : {{names}}. Le serveur a refusé la modification. Rien n’y change ; ta modification reste sur cet appareil.",
+    "unclear": "KYDON s’est arrêté : le serveur a peut-être une autre personne sous le même identifiant. Synchronise dans le profil et réponds à la question. D’ici là, rien n’est transmis ni supprimé pour cette personne.",
+    "unsaved": "Arrêté : les données de cet appareil ne sont pas encore dans ton compte, et le passage à l’équipe les remplacerait. Quitte l’équipe, synchronise, puis rejoins-la. Ou exporte tes données, puis supprime-les ici."
   },
   "firstSync": {
     "title": "Première synchronisation",
@@ -4026,6 +4029,7 @@
     "server": "Dans ton compte sur le serveur : {{names}}",
     "serverNone": "Il n’y a encore rien dans ton compte sur le serveur.",
     "safe": "Les deux côtés sont réunis. S’ils diffèrent pour une personne, KYDON demande avant de remplacer quoi que ce soit.",
-    "start": "Lancer la première synchronisation"
+    "start": "Lancer la première synchronisation",
+    "team": "Dans une équipe, tu travailles avec les données du propriétaire. Elles remplacent ce qui est ici ; KYDON ne remplace pas tes propres données tant qu’elles ne sont pas dans ton compte."
   }
 }

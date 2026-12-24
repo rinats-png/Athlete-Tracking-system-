@@ -1,5 +1,6 @@
 import type { getSupabase } from './client'
 import { deviceId } from './device'
+import { samePerson } from './healthPerson'
 import { decryptJson, encryptJson, opaqueId, type HealthKeys } from '@/lib/health/crypto'
 import { categoryOf } from '@/lib/health/sync'
 import { consentFor, mergeConsents } from '@/domain/health'
@@ -32,8 +33,8 @@ import type { StoredAthlete, StoredData, StoredHealthConsent } from '@/lib/store
 type Client = NonNullable<Awaited<ReturnType<typeof getSupabase>>>
 
 export interface EraseResult {
-  /** 'unsupported': Dieser Server kennt die Funktion nicht, nichts ist gelöscht. 'locked': Es gibt etwas zu löschen, aber ohne Phrase sind die Zeilen nicht erkennbar. */
-  state: 'done' | 'locked' | 'failed' | 'unsupported'
+  /** 'unclear': Der Server führt unter dieser Kennung vielleicht jemand anderen; angehalten. 'unsupported': Dieser Server kennt die Funktion nicht, nichts ist gelöscht. 'locked': Es gibt etwas zu löschen, aber ohne Phrase sind die Zeilen nicht erkennbar. */
+  state: 'done' | 'locked' | 'failed' | 'unsupported' | 'unclear'
   erased: number
   /** Entfernte Abschriften für Trainer. */
   shares: number
@@ -62,12 +63,38 @@ function notePurged(ids: string[]): void {
   }
 }
 
-const openWithdrawals = (uid: string, store: StoredData) => {
-  const purged = readPurged()
-  return store.athletes.flatMap((a) =>
-    HEALTH_CATEGORIES.filter((c) => consentFor(a.health, c).state === 'withdrawn' && !purged.includes(purgeId(uid, a, c))).map((category) => ({ athlete: a, category })),
-  )
+interface Withdrawal {
+  athleteId: string
+  createdAt: string
+  /** Fehlt, wenn die Person hier nicht mehr liegt, etwa nach «Alle Daten löschen». */
+  athlete?: StoredAthlete
+  consent: StoredHealthConsent
+  /** Unter welchen Kennungen er danach als vollzogen gilt. */
+  purge: string[]
+  marks: DeletionMark[]
 }
+
+/** Aus dem Bestand und aus den Vermerken; derselbe Widerruf nur einmal. */
+function openWithdrawals(uid: string, store: StoredData): Withdrawal[] {
+  const purged = readPurged()
+  const marks = openDeletions(uid, store).filter((m) => m.w)
+  const list: Withdrawal[] = store.athletes.flatMap((a) =>
+    HEALTH_CATEGORIES.filter((c) => consentFor(a.health, c).state === 'withdrawn' && !purged.includes(purgeId(uid, a, c))).map((c) => ({
+      athleteId: a.id, createdAt: a.createdAt, athlete: a, consent: a.health.consents.find((x) => x.category === c)!, purge: [purgeId(uid, a, c)], marks: [],
+    })),
+  )
+  for (const m of marks) {
+    const known = list.find((w) => w.athleteId === m.a && w.createdAt === m.c && w.consent.category === m.w!.category)
+    if (known) known.marks.push(m)
+    else list.push({ athleteId: m.a, createdAt: m.c, athlete: store.athletes.find((a) => a.id === m.a && a.createdAt === m.c), consent: m.w!, purge: [], marks: [m] })
+  }
+  return list
+}
+
+/** Kategorien einer Person, deren Widerruf noch nicht vollzogen ist: Von dort kommt nichts wieder herein. */
+export const withdrawnHere = (uid: string, store: StoredData, athleteId: string): string[] => openWithdrawals(uid, store).filter((w) => w.athleteId === athleteId).map((w) => w.consent.category)
+
+const isEntryMark = (m: DeletionMark) => isHealthMark(m) && !m.w
 
 const personId = (uid: string, m: DeletionMark) => `${uid}/${m.a}/${m.c}/person`
 /** Eine eindeutige Kennung genügt. Die erste Person heisst überall gleich: Für sie gelten die einzelnen Einträge. */
@@ -99,7 +126,7 @@ export function writeErased(ids: string[]): void {
 const noteErased = (uid: string, marks: DeletionMark[]) => writeErased([...readErased(), ...marks.map((m) => erasedId(uid, m.a, m.k))])
 
 /** Wie viele Löschungen und Widerrufe der Server noch nicht kennt. */
-export const pendingErasures = (uid: string, store: StoredData): number => openDeletions(uid, store).filter(isHealthMark).length + openPersons(uid, store).length + openWithdrawals(uid, store).length
+export const pendingErasures = (uid: string, store: StoredData): number => openDeletions(uid, store).filter(isEntryMark).length + openPersons(uid, store).length + openWithdrawals(uid, store).length
 
 /** Die Nutzlast eines Löschvermerks: die Kennung, sonst nichts. */
 const tombstone = (key: HealthKeys, entryId: string) => encryptJson(key, { e: entryId, d: null })
@@ -120,6 +147,7 @@ const count = (v: unknown) => (typeof v === 'number' ? v : 0)
 /** Leert Zeilen auf dem Server und entfernt auf Wunsch die Abschriften einer Kategorie. */
 export async function eraseRows(
   supabase: Client,
+  uid: string,
   key: HealthKeys | null,
   athleteId: string,
   rows: { entryId: string; remoteId?: string }[],
@@ -137,6 +165,12 @@ export async function eraseRows(
   let shares = 0
   for (let i = 0; i === 0 || i < entries.length; i += 200) {
     const r = await callHealth(supabase, 'delete_health_entries', { p_athlete_id: athleteId, p_entries: entries.slice(i, i + 200), p_reason: reason, p_share: share })
+    if (r.state === 'unsupported' && share) {
+      // Die Abschrift für den Trainer darf das Konto selbst entfernen. Sofort, nicht erst mit der Funktion.
+      const { data, error } = await supabase.from('health_shares').delete().eq('owner_id', uid).eq('athlete_id', athleteId).eq('category', share).select('category')
+      if (error) return { state: 'failed', erased, shares }
+      shares += data?.length ?? 0
+    }
     if (r.state !== 'ok') return { state: r.state, erased, shares }
     erased += count(r.data.deleted)
     shares += count(r.data.shares)
@@ -179,15 +213,14 @@ export async function erasePerson(supabase: Client, uid: string, athleteId: stri
  * zu `uid` gehört. `key` ist null, solange die Phrase fehlt.
  */
 export async function eraseHealth(supabase: Client, uid: string, store: StoredData, key: HealthKeys | null): Promise<EraseResult> {
-  const entries = openDeletions(uid, store).filter(isHealthMark)
+  const entries = openDeletions(uid, store).filter(isEntryMark)
   const withdrawals = openWithdrawals(uid, store)
   let erased = 0
   let shares = 0
+  /** Was offen bleibt, ohne das Übrige aufzuhalten. */
+  let open: 'unsupported' | 'unclear' | null = null
   // Der Widerruf nimmt die Einträge auch hier weg. Im Nachweis soll er als Widerruf stehen, nicht als Löschung.
-  const reasonFor = (athleteId: string, category: HealthCategory | undefined) => {
-    const athlete = store.athletes.find((a) => a.id === athleteId)
-    return athlete && category && consentFor(athlete.health, category).state === 'withdrawn' ? 'withdrawn' : 'deleted'
-  }
+  const reasonFor = (athleteId: string, category: HealthCategory | undefined) => (withdrawals.some((w) => w.athleteId === athleteId && w.consent.category === category) ? 'withdrawn' : 'deleted')
   const done = (state: EraseResult['state']): EraseResult => ({ state, erased, shares })
 
   for (const m of openPersons(uid, store)) {
@@ -197,49 +230,66 @@ export async function eraseHealth(supabase: Client, uid: string, store: StoredDa
 
   if (entries.length + withdrawals.length === 0) return done('done')
 
-  if (!key) {
-    // Die Abschriften für Trainer fallen auch ohne Phrase, sofort.
-    const touched = new Map<string, [string, HealthCategory, 'deleted' | 'withdrawn']>()
-    for (const m of entries) {
-      const category = categoryOf(m.k)
-      if (category) touched.set(`${m.a}/${category}`, [m.a, category, reasonFor(m.a, category)])
-    }
-    for (const w of withdrawals) touched.set(`${w.athlete.id}/${w.category}`, [w.athlete.id, w.category, 'withdrawn'])
-    for (const [athleteId, category, reason] of touched.values()) {
-      const { data, error } = await supabase.from('health_shares').select('category').eq('owner_id', uid).eq('athlete_id', athleteId).eq('category', category)
-      if (error) return done('failed')
-      if (!data?.length) continue
-      const r = await eraseRows(supabase, null, athleteId, [], reason, category)
-      if (r.state !== 'ok') return done(r.state)
-      shares += r.shares
-    }
-    return done('locked')
+  const checked = new Map<string, 'same' | 'other' | null>()
+  const same = async (athleteId: string, createdAt: string) => {
+    const id = `${athleteId}/${createdAt}`
+    if (!checked.has(id)) checked.set(id, await samePerson(supabase, uid, key, athleteId, createdAt, store.athletes.find((a) => a.id === athleteId && a.createdAt === createdAt)))
+    return checked.get(id)!
   }
 
   const groups = new Map<string, DeletionMark[]>()
   for (const m of entries) {
-    const group = `${m.a}/${categoryOf(m.k) ?? ''}`
+    const group = `${m.a}/${m.c}/${categoryOf(m.k) ?? ''}`
     groups.set(group, [...(groups.get(group) ?? []), m])
   }
   for (const list of groups.values()) {
-    const r = await eraseRows(supabase, key, list[0].a, list.map((m) => ({ entryId: m.k })), reasonFor(list[0].a, categoryOf(list[0].k)), categoryOf(list[0].k) ?? null)
+    const [{ a, c, k }] = list
+    const category = categoryOf(k) ?? null
+    const who = await same(a, c)
+    if (who === null) return done('failed')
+    if (who === 'other') {
+      open = 'unclear'
+      continue
+    }
+    if (!key && !(await hasShare(supabase, uid, a, category))) continue
+    const r = await eraseRows(supabase, uid, key, a, list.map((m) => ({ entryId: m.k })), reasonFor(a, category ?? undefined), category)
     erased += r.erased
     shares += r.shares
-    if (r.state !== 'ok') return done(r.state)
-    noteErased(uid, list)
-    settleDeletions(list)
+    if (r.state === 'failed') return done('failed')
+    if (r.state === 'unsupported') open = 'unsupported'
+    else if (key) {
+      noteErased(uid, list)
+      settleDeletions(list)
+    }
   }
 
-  for (const athlete of new Set(withdrawals.map((w) => w.athlete))) {
-    const mine = withdrawals.filter((w) => w.athlete === athlete).map((w) => w.category)
+  for (const person of new Set(withdrawals.map((w) => `${w.athleteId}/${w.createdAt}`))) {
+    const mine = withdrawals.filter((w) => `${w.athleteId}/${w.createdAt}` === person)
+    const [{ athleteId, createdAt, athlete }] = mine
+    const who = await same(athleteId, createdAt)
+    if (who === null) return done('failed')
+    if (who === 'other') {
+      open = 'unclear'
+      continue
+    }
+    if (!key) {
+      // Die Abschriften für Trainer fallen auch ohne Phrase, sofort.
+      for (const { consent } of mine) {
+        if (!(await hasShare(supabase, uid, athleteId, consent.category))) continue
+        const r = await eraseRows(supabase, uid, null, athleteId, [], 'withdrawn', consent.category)
+        shares += r.shares
+        if (r.state === 'failed') return done('failed')
+      }
+      continue
+    }
     // Zuerst der Einwilligungsstand: Hat ein anderes Gerät seither neu eingewilligt,
     // wird nichts gelöscht. Sonst erfährt es hier vom Widerruf, bevor es wieder schreibt.
     const metaId = await opaqueId(key, 'meta')
     if (!metaId) return done('failed')
-    const { data: row, error } = await supabase.from('health_entries').select('payload, deleted_at').eq('owner_id', uid).eq('athlete_id', athlete.id).eq('entry_id', metaId).maybeSingle()
+    const { data: row, error } = await supabase.from('health_entries').select('payload, deleted_at').eq('owner_id', uid).eq('athlete_id', athleteId).eq('entry_id', metaId).maybeSingle()
     if (error) return done('failed')
     const meta = row && !row.deleted_at ? ((await decryptJson(key, row.payload)) as { d?: { consents?: StoredHealthConsent[] } } | null)?.d : null
-    let consents = athlete.health.consents
+    let consents = mergeConsents(athlete?.health.consents ?? [], mine.map((w) => w.consent))
     if (Array.isArray(meta?.consents)) {
       consents = mergeConsents(meta.consents, consents)
       if (consents !== meta.consents) {
@@ -249,12 +299,14 @@ export async function eraseHealth(supabase: Client, uid: string, store: StoredDa
           .from('health_entries')
           .update({ payload, device_id: deviceId() })
           .eq('owner_id', uid)
-          .eq('athlete_id', athlete.id)
+          .eq('athlete_id', athleteId)
           .eq('entry_id', metaId)
         if (metaError) return done('failed')
       }
     }
-    const gone = mine.filter((c) => consentFor({ ...athlete.health, consents }, c).state === 'withdrawn')
+    const gone = mine.map((w) => w.consent.category).filter((c) => consents.some((x) => x.category === c && x.grantedAt != null && x.withdrawnAt != null))
+    // Seither neu eingewilligt: Der Widerruf ist überholt.
+    settleDeletions(mine.filter((w) => !gone.includes(w.consent.category)).flatMap((w) => w.marks))
     if (gone.length > 0) {
       // Die Kategorie steht nur im Chiffrat. In kleinen Schritten, wegen der Fotos.
       const PAGE = 25
@@ -264,7 +316,7 @@ export async function eraseHealth(supabase: Client, uid: string, store: StoredDa
           .from('health_entries')
           .select('entry_id, payload, deleted_at')
           .eq('owner_id', uid)
-          .eq('athlete_id', athlete.id)
+          .eq('athlete_id', athleteId)
           .gt('entry_id', last)
           .order('entry_id')
           .limit(PAGE)
@@ -279,19 +331,32 @@ export async function eraseHealth(supabase: Client, uid: string, store: StoredDa
         if ((data?.length ?? 0) < PAGE) break
       }
       for (const [category, rows] of found) {
-        const r = await eraseRows(supabase, key, athlete.id, rows, 'withdrawn', category)
+        const r = await eraseRows(supabase, uid, key, athleteId, rows, 'withdrawn', category)
         erased += r.erased
         shares += r.shares
-        if (r.state !== 'ok') return done(r.state)
-        notePurged([purgeId(uid, athlete, category)])
+        if (r.state === 'failed') return done('failed')
+        if (r.state === 'unsupported') {
+          open = 'unsupported'
+          continue
+        }
+        const settled = mine.filter((w) => w.consent.category === category)
+        notePurged(settled.flatMap((w) => w.purge))
+        settleDeletions(settled.flatMap((w) => w.marks))
       }
     }
   }
-  return done('done')
+  return done(open ?? (key ? 'done' : 'locked'))
+}
+
+async function hasShare(supabase: Client, uid: string, athleteId: string, category: HealthCategory | null): Promise<boolean> {
+  if (!category) return false
+  // Lässt es sich nicht feststellen, wird es versucht.
+  const { data, error } = await supabase.from('health_shares').select('category').eq('owner_id', uid).eq('athlete_id', athleteId).eq('category', category).limit(1)
+  return error != null || (data ?? []).length > 0
 }
 
 /** Es liegt nichts mehr auf dem Server: Damit ist auch alles Offene vollzogen. */
 export function settleAllHealth(uid: string, store: StoredData): void {
+  notePurged(openWithdrawals(uid, store).flatMap((w) => w.purge))
   settleDeletions(openDeletions(uid, store).filter(isHealthMark))
-  notePurged(openWithdrawals(uid, store).map((w) => purgeId(uid, w.athlete, w.category)))
 }

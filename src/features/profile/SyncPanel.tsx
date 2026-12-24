@@ -57,7 +57,7 @@ export function SyncPanel() {
   const [busy, setBusy] = useState(false)
   const [report, setReport] = useState<SyncReport | null>(null)
   const [state, setState] = useState(readSyncState)
-  const [first, setFirst] = useState<{ server: { id: string; name: string }[] | null } | null>(null)
+  const [first, setFirst] = useState<{ server: { id: string; name: string }[] | null; team: boolean } | null>(null)
   const [asked, setAsked] = useState(0)
   const [dropping, setDropping] = useState<'ask' | 'ok' | 'team' | 'blocked' | 'failed' | null>(null)
 
@@ -78,7 +78,7 @@ export function SyncPanel() {
     if (!never || !isSupabaseConfigured()) return
     void checkStore(store).then(
       async (s) => {
-        const next = s?.verdict === 'own' ? { server: await peopleOnServer(s.me) } : null
+        const next = s?.verdict === 'own' ? { server: await peopleOnServer(s.me), team: s.team } : null
         if (alive) setFirst(next)
       },
       () => {},
@@ -208,11 +208,16 @@ export function SyncPanel() {
             {(report?.reason === 'unknown_store' || report?.reason === 'foreign' || report?.reason === 'team') && (
               <p role="status" className="text-warning">{t('storeOwner.nothingSent')}</p>
             )}
+            {report?.reason === 'unsaved' && <p role="status" data-testid="sync-unsaved" className="text-warning">{t('serverErase.unsaved')}</p>}
             {report && report.reason == null && (
               <p className="text-ink-secondary">
                 {t('sync.result', { pushed: report.pushed, pulled: report.pulled, series: report.seriesPushed + report.seriesPulled })}
                 {report.erased > 0 && ` ${t('serverErase.done', { count: report.erased })}`}
               </p>
+            )}
+
+            {(report?.refused.length ?? 0) > 0 && (
+              <p role="status" className="text-warning" data-testid="sync-refused">{t('serverErase.refused', { names: report!.refused.map((id) => (isNameless(id) ? t('storeOwner.unnamed') : nameOf(id))).join(', ') })}</p>
             )}
 
             {state.gone.filter((id) => athletes.some((a) => a.id === id)).map((id) => (
@@ -293,7 +298,7 @@ export function SyncPanel() {
         <p className="font-medium">{t('firstSync.title')}</p>
         <p className="mt-1 break-words">{here.length > 0 ? t('firstSync.here', { names: list(here) }) : t('firstSync.hereNone')}</p>
         {first?.server && <p className="break-words">{first.server.length > 0 ? t('firstSync.server', { names: list(first.server) }) : t('firstSync.serverNone')}</p>}
-        <p className="mt-1 text-ink-muted">{t('firstSync.safe')}</p>
+        <p className="mt-1 text-ink-muted">{t(first?.team ? 'firstSync.team' : 'firstSync.safe')}</p>
       </div>
     )
   }

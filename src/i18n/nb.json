@@ -1897,7 +1897,7 @@
   "analytics": {
     "consent": {
       "title": "Vil du hjelpe oss å gjøre KYDON bedre?",
-      "body": "Sier du ja, teller vi hvilke skjermer du åpner, hvor lenge du blir og hvilke funksjoner du bruker. Aldri måleverdiene dine, aldri helsedataene dine, ingen IP-adresse, ingen reklame. Alt slettes etter 90 dager. Du kan endre det i profilen når som helst.",
+      "body": "Sier du ja, teller vi hvilke skjermer du åpner, hvor lenge du blir og hvilke funksjoner du bruker. Aldri måleverdiene dine, aldri helsedataene dine, ingen IP-adresse, ingen reklame. Du kan endre det i profilen når som helst.",
       "yes": "Ja, gjerne",
       "no": "Nei takk",
       "more": "Personvern"

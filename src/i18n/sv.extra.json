@@ -4012,12 +4012,15 @@
     "goneDelete": "Radera även här",
     "offKeeps": "När du stänger av upphör överföringen. Det som redan finns på servern ligger kvar där tills du raderar det.",
     "drop": "Radera kopian på servern",
-    "dropConfirm": "Profiler, mätvärden, dagbok, pass, beslut och måltider i ditt konto raderas på servern. Synkroniseringen stängs av. På den här enheten finns allt kvar. Den krypterade andrakopian av dina hälsouppgifter raderar du i hälsoområdet.",
+    "dropConfirm": "Profiler, mätvärden, dagbok, pass, beslut, delade incheckningar och måltider i ditt konto raderas på servern. Synkroniseringen stängs av. På den här enheten finns allt kvar. Den krypterade andrakopian av dina hälsouppgifter raderar du i hälsoområdet.",
     "dropYes": "Radera från servern",
     "dropDone": "Kopian på servern är raderad.",
     "dropTeam": "Det går inte så länge ett team arbetar med de här uppgifterna.",
     "dropFailed": "Det gick inte. Försök igen.",
-    "unsupported": "Servern kan ännu inte radera enskilda hälsoposter. Inget av detta har raderats på servern. KYDON gör det så snart det går."
+    "unsupported": "Servern kan ännu inte radera enskilda hälsoposter. Inget av detta har raderats på servern. KYDON gör det så snart det går.",
+    "refused": "Inte övertaget: {{names}}. Servern avvisade ändringen. Där är allt oförändrat; din ändring finns kvar på den här enheten.",
+    "unclear": "KYDON har stoppat: servern har kanske någon annan under samma kod. Synkronisera i profilen och svara på frågan där. Till dess överförs och raderas ingenting för den här personen.",
+    "unsaved": "Stoppat: uppgifterna på den här enheten finns ännu inte i ditt konto, och bytet till teamet skulle ersätta dem. Lämna teamet, synkronisera och gå med igen. Eller exportera dina uppgifter och radera dem sedan här."
   },
   "firstSync": {
     "title": "Första synkroniseringen",
@@ -4026,6 +4029,7 @@
     "server": "I ditt konto på servern: {{names}}",
     "serverNone": "Det finns ännu inget i ditt konto på servern.",
     "safe": "Båda sidorna förs samman. Skiljer de sig åt för en person frågar KYDON innan något ersätts.",
-    "start": "Starta första synkroniseringen"
+    "start": "Starta första synkroniseringen",
+    "team": "I ett team arbetar du med ägarens uppgifter. De ersätter det som finns här; dina egna uppgifter ersätter KYDON inte så länge de inte finns i ditt konto."
   }
 }

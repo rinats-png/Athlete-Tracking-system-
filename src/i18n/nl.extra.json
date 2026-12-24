@@ -4012,12 +4012,15 @@
     "goneDelete": "Ook hier verwijderen",
     "offKeeps": "Uitschakelen beëindigt de overdracht. Wat al op de server staat, blijft daar tot je het verwijdert.",
     "drop": "Serverkopie verwijderen",
-    "dropConfirm": "Van de server verwijderd worden de profielen, metingen, het dagboek, sessies, beslissingen en maaltijden van je account. De synchronisatie wordt uitgeschakeld. Op dit apparaat blijft alles staan. De versleutelde tweede kopie van je gezondheidsgegevens verwijder je in het gezondheidsonderdeel.",
+    "dropConfirm": "Van de server verwijderd worden de profielen, metingen, het dagboek, sessies, beslissingen, gedeelde check-ins en maaltijden van je account. De synchronisatie wordt uitgeschakeld. Op dit apparaat blijft alles staan. De versleutelde tweede kopie van je gezondheidsgegevens verwijder je in het gezondheidsonderdeel.",
     "dropYes": "Van de server verwijderen",
     "dropDone": "De serverkopie is verwijderd.",
     "dropTeam": "Dat kan niet zolang een team met deze gegevens werkt.",
     "dropFailed": "Dat is niet gelukt. Probeer het opnieuw.",
-    "unsupported": "De server kan afzonderlijke gezondheidsgegevens nog niet verwijderen. Op de server is hiervan niets verwijderd. KYDON doet het zodra het kan."
+    "unsupported": "De server kan afzonderlijke gezondheidsgegevens nog niet verwijderen. Op de server is hiervan niets verwijderd. KYDON doet het zodra het kan.",
+    "refused": "Niet overgenomen: {{names}}. De server heeft de wijziging geweigerd. Daar blijft alles zoals het was; je wijziging blijft op dit apparaat.",
+    "unclear": "KYDON is gestopt: de server heeft onder dezelfde code misschien iemand anders. Synchroniseer in je profiel en beantwoord daar de vraag. Tot dan wordt voor deze persoon niets verzonden en niets verwijderd.",
+    "unsaved": "Gestopt: de gegevens op dit apparaat staan nog niet in je account, en de overstap naar het team zou ze vervangen. Verlaat het team, synchroniseer en word weer lid. Of exporteer je gegevens en verwijder ze daarna hier."
   },
   "firstSync": {
     "title": "Eerste synchronisatie",
@@ -4026,6 +4029,7 @@
     "server": "In je account op de server: {{names}}",
     "serverNone": "In je account op de server staat nog niets.",
     "safe": "Beide kanten worden samengevoegd. Verschillen ze bij een persoon, dan vraagt KYDON het voordat er iets wordt vervangen.",
-    "start": "Eerste synchronisatie starten"
+    "start": "Eerste synchronisatie starten",
+    "team": "In een team werk je met de gegevens van de eigenaar. Die vervangen wat hier staat; je eigen gegevens vervangt KYDON niet zolang ze niet in je account staan."
   }
 }

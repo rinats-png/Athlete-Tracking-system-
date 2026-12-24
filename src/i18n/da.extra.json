@@ -4012,12 +4012,15 @@
     "goneDelete": "Slet også her",
     "offKeeps": "Når du slår fra, stopper overførslen. Det, der allerede ligger på serveren, bliver der, indtil du sletter det.",
     "drop": "Slet kopien på serveren",
-    "dropConfirm": "Profiler, målinger, dagbog, træningspas, beslutninger og måltider i din konto slettes på serveren. Synkroniseringen slås fra. På denne enhed bliver alt. Den krypterede andenkopi af dine sundhedsoplysninger sletter du i sundhedsområdet.",
+    "dropConfirm": "Profiler, målinger, dagbog, træningspas, beslutninger, delte check-ins og måltider i din konto slettes på serveren. Synkroniseringen slås fra. På denne enhed bliver alt. Den krypterede andenkopi af dine sundhedsoplysninger sletter du i sundhedsområdet.",
     "dropYes": "Slet fra serveren",
     "dropDone": "Kopien på serveren er slettet.",
     "dropTeam": "Det kan ikke lade sig gøre, så længe et team arbejder med disse data.",
     "dropFailed": "Det lykkedes ikke. Prøv igen.",
-    "unsupported": "Serveren kan endnu ikke slette enkelte sundhedsposter. Intet af dette er slettet på serveren. KYDON gør det, så snart det er muligt."
+    "unsupported": "Serveren kan endnu ikke slette enkelte sundhedsposter. Intet af dette er slettet på serveren. KYDON gør det, så snart det er muligt.",
+    "refused": "Ikke overtaget: {{names}}. Serveren afviste ændringen. Dér forbliver alt, som det var; din ændring bliver på denne enhed.",
+    "unclear": "KYDON er stoppet: Serveren har måske en anden person under samme kode. Synkronisér i profilen, og besvar spørgsmålet dér. Indtil da overføres og slettes intet for denne person.",
+    "unsaved": "Stoppet: Dataene på denne enhed ligger endnu ikke i din konto, og skiftet til teamet ville erstatte dem. Forlad teamet, synkronisér, og tilslut dig igen. Eller eksportér dine data, og slet dem derefter her."
   },
   "firstSync": {
     "title": "Første synkronisering",
@@ -4026,6 +4029,7 @@
     "server": "I din konto på serveren: {{names}}",
     "serverNone": "Der ligger endnu intet i din konto på serveren.",
     "safe": "Begge sider samles. Er de forskellige for en person, spørger KYDON, før noget erstattes.",
-    "start": "Start første synkronisering"
+    "start": "Start første synkronisering",
+    "team": "I et team arbejder du med ejerens data. De erstatter det, der ligger her; dine egne data erstatter KYDON ikke, så længe de ikke ligger i din konto."
   }
 }

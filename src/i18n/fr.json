@@ -1897,7 +1897,7 @@
   "analytics": {
     "consent": {
       "title": "Nous aides-tu à améliorer KYDON ?",
-      "body": "Si tu acceptes, nous comptons les écrans que tu ouvres, le temps que tu y passes et les fonctions que tu utilises. Jamais tes mesures, jamais tes données de santé, pas d’adresse IP, pas de publicité. Tout est supprimé après 90 jours. Tu peux changer d’avis à tout moment dans le profil.",
+      "body": "Si tu acceptes, nous comptons les écrans que tu ouvres, le temps que tu y passes et les fonctions que tu utilises. Jamais tes mesures, jamais tes données de santé, pas d’adresse IP, pas de publicité. Tu peux changer d’avis à tout moment dans le profil.",
       "yes": "Oui, volontiers",
       "no": "Non, merci",
       "more": "Confidentialité"

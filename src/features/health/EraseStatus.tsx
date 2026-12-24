@@ -44,7 +44,7 @@ export function EraseStatus({ unlocked, report }: { unlocked?: boolean; report?:
       {waiting && (
         <>
           <p>{t('serverErase.pending', { count: status.pending })}</p>
-          <p>{t(`serverErase.${status.state === 'locked' || status.state === 'blocked' || status.state === 'unsupported' ? status.state : 'offline'}`)}</p>
+          <p>{t(`serverErase.${status.state === 'locked' || status.state === 'blocked' || status.state === 'unsupported' || status.state === 'unclear' ? status.state : 'offline'}`)}</p>
           {status.state !== 'locked' && (
             <Button type="button" variant="ghost" size="sm" className="-ml-3" onClick={() => setAgain((n) => n + 1)}>
               {t('serverErase.retry')}

@@ -4012,12 +4012,15 @@
     "goneDelete": "Borrar también aquí",
     "offKeeps": "Al desactivarla termina la transferencia. Lo que ya está en el servidor se queda allí hasta que lo borres.",
     "drop": "Borrar la copia del servidor",
-    "dropConfirm": "Se borran del servidor los perfiles, mediciones, diario, sesiones, decisiones y comidas de tu cuenta. La sincronización se desactiva. En este dispositivo se queda todo. La segunda copia cifrada de tus datos de salud se elimina en la sección de salud.",
+    "dropConfirm": "Se borran del servidor los perfiles, mediciones, diario, sesiones, decisiones, check-ins compartidos y comidas de tu cuenta. La sincronización se desactiva. En este dispositivo se queda todo. La segunda copia cifrada de tus datos de salud se elimina en la sección de salud.",
     "dropYes": "Eliminar del servidor",
     "dropDone": "La copia del servidor está borrada.",
     "dropTeam": "No es posible mientras un equipo trabaje con estos datos.",
     "dropFailed": "No ha funcionado. Inténtalo de nuevo.",
-    "unsupported": "El servidor aún no puede borrar entradas de salud una a una. Nada de esto se ha borrado en el servidor. KYDON lo hará en cuanto sea posible."
+    "unsupported": "El servidor aún no puede borrar entradas de salud una a una. Nada de esto se ha borrado en el servidor. KYDON lo hará en cuanto sea posible.",
+    "refused": "No aceptado: {{names}}. El servidor ha rechazado el cambio. Allí todo queda como estaba; tu cambio se queda en este dispositivo.",
+    "unclear": "KYDON se ha detenido: puede que el servidor tenga a otra persona con el mismo identificador. Sincroniza en el perfil y responde allí a la pregunta. Hasta entonces no se transmite ni se borra nada de esta persona.",
+    "unsaved": "Detenido: los datos de este dispositivo aún no están en tu cuenta y el cambio al equipo los sustituiría. Sal del equipo, sincroniza y vuelve a unirte. O exporta tus datos y bórralos después aquí."
   },
   "firstSync": {
     "title": "Primera sincronización",
@@ -4026,6 +4029,7 @@
     "server": "En tu cuenta del servidor: {{names}}",
     "serverNone": "En tu cuenta del servidor aún no hay nada.",
     "safe": "Se reúnen ambos lados. Si difieren para una persona, KYDON pregunta antes de sustituir nada.",
-    "start": "Iniciar la primera sincronización"
+    "start": "Iniciar la primera sincronización",
+    "team": "En un equipo trabajas con los datos del propietario. Sustituyen lo que hay aquí; KYDON no sustituye tus propios datos mientras no estén en tu cuenta."
   }
 }

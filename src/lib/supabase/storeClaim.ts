@@ -8,13 +8,13 @@ import { getSupabase } from './client'
 import { clearSyncState, readSyncState } from './syncState'
 
 /** Dürfte dieser Bestand in das angemeldete Konto? Null ohne Anmeldung. Überträgt nichts. */
-export async function checkStore(store: StoredData): Promise<{ me: string; verdict: StoreVerdict; claimable: boolean } | null> {
+export async function checkStore(store: StoredData): Promise<{ me: string; verdict: StoreVerdict; claimable: boolean; team: boolean } | null> {
   const user = await currentUser()
   if (!user) return null
   const supabase = await getSupabase()
   const { data } = (await supabase?.rpc('my_pool_owner')) ?? { data: null }
   const verdict = verdictFor(user.id, typeof data === 'string' ? data : user.id, readSyncState().pool, isUntouched(store))
-  return { me: user.id, verdict, claimable: mayClaim(user.id, verdict, readOwner(), importedBy()) }
+  return { me: user.id, verdict, claimable: mayClaim(user.id, verdict, readOwner(), importedBy()), team: typeof data === 'string' && data !== user.id }
 }
 
 /** Die ausdrückliche Bestätigung des angemeldeten Menschen. Wirkt nur, wo etwas für ihn spricht (mayClaim). */

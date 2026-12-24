@@ -102,6 +102,13 @@ const privacyDe: LegalDocument = {
       ],
     },
     {
+      heading: 'Check-ins für deinen Trainer (freiwillig)',
+      body: [
+        'Nur wenn du es einschaltest, übertragen wir aus deinem Tagebuch je Tag drei Angaben von 1 bis 5: Energie, Muskelkater und Stress. Notizen und andere Einträge gehen nicht mit. Lesen kann sie nur ein Trainer, mit dem du verbunden bist.',
+        'Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), und soweit diese Angaben Gesundheitsdaten sind, deine ausdrückliche Einwilligung (Art. 9 Abs. 2 lit. a DSGVO). Schaltest du die Freigabe aus, werden alle geteilten Check-ins auf dem Server gelöscht.',
+      ],
+    },
+    {
       heading: 'Empfänger',
       body: [
         'Wir setzen zwei Auftragsverarbeiter ein. Mit beiden bestehen Verträge zur Auftragsverarbeitung nach Art. 28 DSGVO.',
@@ -112,8 +119,9 @@ const privacyDe: LegalDocument = {
       body: [
         'Daten auf deinem Gerät bleiben, bis du sie löschst.',
         'Kontodaten bleiben, bis du das Konto löschst. Synchronisierte Datensätze bleiben, bis du sie löschst, spätestens bis zur Löschung des Kontos.',
-        'Löschst du einen einzelnen Eintrag auf dem Server, bleibt dort ein Löschvermerk, damit deine anderen Geräte ihn ebenfalls entfernen. Er enthält keine Messwerte und keine Gesundheitsangaben, nur technische Kennungen, die Art des Eintrags und den Zeitpunkt der Löschung. Mit deinem Konto wird er gelöscht. Für den Gesundheitsbereich halten wir ausserdem fest, wann wie viele Einträge und Abschriften gelöscht wurden und ob durch Löschung oder Widerruf, ohne Inhalt und ohne Kategorie; Angaben, die älter als 90 Tage sind, fallen beim nächsten solchen Vorgang weg. Wann du die Zweitschrift widerrufen oder wieder erlaubt hast, bleibt bis zur Löschung des Kontos gespeichert. Eine kürzere Frist legen wir nach rechtlicher Prüfung fest und nennen sie hier.',
-        'Ereignisse der Nutzungsstatistik: 90 Tage, danach automatisch gelöscht. Mit deinem Konto werden auch die ihm zugeordneten Ereignisse gelöscht.',
+        'Löschst du einen einzelnen Eintrag auf dem Server, bleibt dort ein Löschvermerk, damit deine anderen Geräte ihn ebenfalls entfernen. Er enthält keine Messwerte und keine Gesundheitsangaben, nur technische Kennungen, die Art des Eintrags und den Zeitpunkt der Löschung. Mit deinem Konto wird er gelöscht. Für den Gesundheitsbereich halten wir ausserdem fest, wann wie viele Einträge und Abschriften gelöscht wurden und ob durch Löschung oder Widerruf, ohne Inhalt und ohne Kategorie; Angaben, die älter als 90 Tage sind, fallen beim nächsten solchen Vorgang weg. Widerrufst du, bleiben nur die Kennungen früher einzeln gelöschter Einträge nach derselben Frist, damit kein Gerät sie wieder hochlädt. Wann du die Zweitschrift widerrufen oder wieder erlaubt hast, bleibt bis zur Löschung des Kontos gespeichert. Eine kürzere Frist legen wir nach rechtlicher Prüfung fest und nennen sie hier.',
+        'Ereignisse der Nutzungsstatistik: Eine feste Frist nennen wir hier, sobald sie durchgesetzt ist. Auf Wunsch löschen wir sie jederzeit. Mit deinem Konto werden auch die ihm zugeordneten Ereignisse gelöscht.',
+        'Check-ins, die du für deinen Trainer freigibst (Tag, Energie, Muskelkater, Stress): bis du die Freigabe zurücknimmst, den Serverstand oder dein Konto löschst, höchstens 90 Tage. Löschst du nur einen einzelnen Tag im Tagebuch, bleibt seine freigegebene Kopie bis dahin bestehen.',
         'Push-Abonnements und das nächste Fälligkeitsdatum: bis du Push ausschaltest oder dein Konto löschst; nicht mehr erreichbare Geräte entfernen wir automatisch. Das Versandprotokoll (wer wann wem eine Nachricht geschickt hat, ohne Inhalt): 90 Tage.',
         'Serverseitige Zugriffsprotokolle unseres Hosters werden nach dessen Vorgaben kurzfristig gelöscht.',
       ],
@@ -133,8 +141,8 @@ const privacyDe: LegalDocument = {
         'Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Erst nach deinem Ja legt die App eine zufällige Sitzungskennung im Speicher deines Browsers an.',
         'Gezählt wird, welche Bildschirme du öffnest und wie lange du dort bleibst, welche Funktionen du benutzt (etwa dass ein Test gespeichert wurde — welcher Test, aber nie der Messwert), an welche Bezahlschranken du stösst, ob du ein Konto anlegst und ob du die App installierst. Bist du angemeldet, wird das Ereignis deinem Konto zugeordnet; die Kennung dafür prüft der Server selbst.',
         'Nie gezählt werden: Messwerte, Tagebuch- und Trainingsinhalte, Ernährungsangaben, E-Mail-Adresse, Name — und nichts aus der Gesundheitsschicht, auch nicht, dass du sie öffnest. Die IP-Adresse und die Browserkennung werden nicht gespeichert; die Tabelle hat dafür keine Spalte.',
-        'Die Ereignisse liegen in unserer eigenen Datenbank bei Supabase (siehe «Empfänger») — es gibt keinen weiteren Empfänger. Einsehen kann sie nur der Betreiber. Nach 90 Tagen werden sie automatisch gelöscht.',
-        'Widerruf: «Nein» im Profil. Die Sitzungskennung wird sofort gelöscht, und es wird nichts mehr gezählt. Bereits erfasste Ereignisse laufen nach 90 Tagen ab; auf Wunsch löschen wir sie früher.',
+        'Die Ereignisse liegen in unserer eigenen Datenbank bei Supabase (siehe «Empfänger») — es gibt keinen weiteren Empfänger. Einsehen kann sie nur der Betreiber.',
+        'Widerruf: «Nein» im Profil. Die Sitzungskennung wird sofort gelöscht, und es wird nichts mehr gezählt. Bereits erfasste Ereignisse löschen wir auf Wunsch.',
       ],
     },
     {
@@ -244,14 +252,22 @@ const privacyEn: LegalDocument = {
         'This feature is in its test phase. The plan is a suggestion from stored rules and templates that have not yet been reviewed by a qualified person; KYDON does not replace medical or coaching advice.',
       ],
     },
+    {
+      heading: 'Check-ins for your coach (optional)',
+      body: [
+        'Only if you switch it on do we transfer three values from 1 to 5 per day from your diary: energy, soreness and stress. Notes and other entries are not included. Only a coach you are connected with can read them.',
+        'The legal basis is your consent (Art. 6(1)(a) GDPR) and, where these values are health data, your explicit consent (Art. 9(2)(a) GDPR). If you switch sharing off, all shared check-ins on the server are deleted.',
+      ],
+    },
     { heading: 'Recipients', body: ['We use two processors. Data processing agreements under Art. 28 GDPR are in place with both.'] },
     {
       heading: 'Retention',
       body: [
         'Data on your device stays until you delete it.',
         'Account data stays until you delete the account. Synced records stay until you delete them, at the latest until the account is deleted.',
-        'If you delete a single entry on the server, a deletion marker stays there so that your other devices remove the entry too. It contains no measurements and no health information, only technical identifiers, the type of entry and the time of deletion. It is deleted with your account. For the health area we also record when how many entries and copies were deleted and whether by deletion or withdrawal, without content and without the category; records older than 90 days are dropped at the next such operation. When you withdrew the second copy or allowed it again is kept until the account is deleted. We will set a shorter period after legal review and state it here.',
-        'Usage statistics events: 90 days, then deleted automatically. Events linked to your account are deleted together with the account.',
+        'If you delete a single entry on the server, a deletion marker stays there so that your other devices remove the entry too. It contains no measurements and no health information, only technical identifiers, the type of entry and the time of deletion. It is deleted with your account. For the health area we also record when how many entries and copies were deleted and whether by deletion or withdrawal, without content and without the category; records older than 90 days are dropped at the next such operation. If you withdraw, only the identifiers of entries you had deleted individually remain, for the same period, so that no device uploads them again. When you withdrew the second copy or allowed it again is kept until the account is deleted. We will set a shorter period after legal review and state it here.',
+        'Usage statistics events: we will state a fixed period here once it is enforced. We delete them at any time on request. Events linked to your account are deleted together with the account.',
+        'Check-ins you share with your coach (day, energy, soreness, stress): until you withdraw sharing, delete the server copy or delete your account, at most 90 days. If you only delete a single day in your diary, its shared copy stays until then.',
         'Push subscriptions and the next due date: until you turn push off or delete your account; unreachable devices are removed automatically. The send log (who sent a message to whom and when, without content): 90 days.',
         'Server-side access logs of our host are deleted shortly, per their policy.',
       ],
@@ -282,8 +298,8 @@ const privacyEn: LegalDocument = {
         'The legal basis is your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG). Only after your yes does the app create a random session identifier in your browser storage.',
         'We count which screens you open and how long you stay, which features you use (for example that a test was saved — which test, but never the measured value), which paywalls you run into, whether you create an account and whether you install the app. If you are signed in, the event is linked to your account; the server determines that identifier itself.',
         'Never counted: measurements, diary and training content, nutrition entries, email address, name — and nothing from the health layer, not even that you open it. The IP address and browser identifier are not stored; the table has no column for them.',
-        'The events live in our own database at Supabase (see «Recipients») — there is no other recipient. Only the operator can view them. They are deleted automatically after 90 days.',
-        'Withdrawal: «No» in your profile. The session identifier is deleted immediately and nothing more is counted. Events already recorded expire after 90 days; on request we delete them sooner.',
+        'The events live in our own database at Supabase (see «Recipients») — there is no other recipient. Only the operator can view them.',
+        'Withdrawal: «No» in your profile. The session identifier is deleted immediately and nothing more is counted. We delete events already recorded on request.',
       ],
     },
     {
