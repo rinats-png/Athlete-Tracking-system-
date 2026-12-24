@@ -1312,7 +1312,7 @@
       "muscle": "Muskel, lever, nyre"
     },
     "key": {
-      "unknownStore": "Ikke mulig ennå: Kjør først synkroniseringen én gang under «Profil». Først da er det klart hvem sine data som ligger på denne enheten.",
+      "unknownStore": "Ikke mulig ennå: Det er uklart om dataene på denne enheten hører til kontoen din. Ingenting er overført. Bekreft det ovenfor.",
       "team": "Denne enheten inneholder dataene til et lag. Helseopplysninger synkroniseres ikke her; ingenting er overført.",
       "title": "Nøkkel og andrekopi",
       "subtitle": "Ende-til-ende-kryptert — operatøren kan ikke lese disse dataene",
@@ -1344,7 +1344,9 @@
       "drop": "Slett andrekopien",
       "dropConfirm": "Den krypterte andrekopien fjernes helt fra serveren, sammen med salt og kontrollverdi. Dataene dine på denne enheten røres ikke.",
       "dropYes": "Slett fra serveren",
-      "failed": "Det gikk ikke. Prøv igjen."
+      "failed": "Det gikk ikke. Prøv igjen.",
+      "foreign": "Dataene på denne enheten hører til en annen konto. Ingenting er overført.",
+      "withheld": "{{count}} oppføringer uten gyldig samtykke er blitt på denne enheten."
     },
     "poses": {
       "frontRelaxed": "Forfra, avslappet",
@@ -3976,5 +3978,15 @@
     "supports": "Støtter {{sport}}",
     "other": "Annet fokus",
     "filter": "For {{sport}}"
+  },
+  "storeOwner": {
+    "title": "Disse dataene overføres ikke",
+    "unknown": "Det ligger data på denne enheten, og det er uklart hvilken konto de hører til. Ingenting er overført. Bekreft bare hvis det er dine data, eller du har lov til å forvalte dem. Bekreftelsen overfører ingenting i seg selv.",
+    "foreign": "Dataene på denne enheten hører til en annen konto. De blir liggende her og havner ikke i din. Bare den som logger inn med den andre kontoen, kan synkronisere dem. Til egne data trenger du en annen enhet, eller du må tømme denne først; det sletter den andre personens data her.",
+    "team": "På denne enheten ligger fortsatt dataene til et team du ikke jobber i akkurat nå. De blir liggende her og havner ikke i kontoen din.",
+    "names": "Her ligger: {{names}}",
+    "unnamed": "uten navn",
+    "confirm": "Ja, dette er mine data",
+    "nothingSent": "Ingenting er overført."
   }
 }

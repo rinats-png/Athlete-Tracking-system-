@@ -8,7 +8,7 @@ import { readNumber } from '@/domain/numberInput'
  *
  * Die Eingabe bleibt stehen, wie sie getippt ist. Nach aussen geht nur eine
  * eindeutige Zahl, sonst `null` — bei `whole` auch für 7,5. `strict` ist für
- * Felder, die beim Tippen sofort speichern: dort geht auch nichts ausserhalb
+ * Felder, die ohne weitere Prüfung speichern: dort geht auch nichts ausserhalb
  * von `min` und `max` hinaus.
  */
 export function NumberInput({
@@ -33,7 +33,9 @@ export function NumberInput({
 
   const min = rest.min != null && rest.min !== '' ? Number(rest.min) : null
   const max = rest.max != null && rest.max !== '' ? Number(rest.max) : null
-  const parsed = readNumber(state.text)
+  // Schritte von eins und mehr: ein Feld ohne Nachkommastellen, auch wenn 7,5 dort gerundet wird.
+  const coarse = whole || Number(rest.step) >= 1
+  const parsed = readNumber(state.text, coarse)
   const notWhole = whole && parsed != null && !Number.isInteger(parsed)
   const outside = parsed != null && ((min != null && parsed < min) || (max != null && parsed > max))
 
@@ -41,7 +43,7 @@ export function NumberInput({
     parsed == null
       ? rest.required && state.left ? t('validation.required') : null
       : Number.isNaN(parsed)
-        ? t('validation.notANumber', { example: whole ? '10' : (7.5).toLocaleString(i18n.resolvedLanguage) })
+        ? t('validation.notANumber', { example: coarse ? '10' : (7.5).toLocaleString(i18n.resolvedLanguage) })
         : notWhole
           ? t('validation.integer')
           : strict && state.left && outside
@@ -49,7 +51,7 @@ export function NumberInput({
             : null
 
   const type = (text: string) => {
-    const next = readNumber(text)
+    const next = readNumber(text, coarse)
     const unfit = next == null || Number.isNaN(next) || (whole && !Number.isInteger(next)) || (strict && ((min != null && next < min) || (max != null && next > max)))
     const sent = unfit ? null : next
     setState((s) => ({ ...s, text, sent, left: false }))

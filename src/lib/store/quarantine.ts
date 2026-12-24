@@ -1,3 +1,4 @@
+import type { HeldPlace } from '@/domain/keepSetAside'
 import type { SetAside } from './salvage'
 
 /**
@@ -10,6 +11,8 @@ export const QUARANTINE_KEY = 'kydon.quarantine.v1'
 
 export interface Quarantined extends SetAside {
   at: string
+  /** Eigenes, während auf dem Gerät ein Team-Bestand liegt: gehört zu keinem der Athleten hier. */
+  parked?: boolean
 }
 
 let pending: SetAside[] = []
@@ -47,16 +50,58 @@ export function setAsideEntries(entries: SetAside[] | undefined): boolean {
   return flushQuarantine()
 }
 
-/** Ein gelöschter Athlet nimmt auch das Beiseitegelegte mit. */
-export function dropQuarantine(athleteId?: string): void {
-  pending = athleteId ? pending.filter((e) => e.athleteId !== athleteId) : []
+/** Schreibt die Ablage neu; `change` gibt je Eintrag den neuen zurück, oder null zum Entfernen. */
+function rewrite(change: (e: Quarantined) => Quarantined | null): void {
+  const run = <E extends SetAside>(list: E[]) => list.map((e) => change(e as unknown as Quarantined) as unknown as E).filter((e) => e != null)
+  pending = run(pending)
   try {
-    const rest = athleteId ? readQuarantine().filter((e) => e.athleteId !== athleteId) : []
+    const rest = run(readQuarantine())
     if (rest.length) localStorage.setItem(QUARANTINE_KEY, JSON.stringify(rest))
     else localStorage.removeItem(QUARANTINE_KEY)
   } catch {
     /* Ohne Speicher gibt es nichts zu räumen. */
   }
+}
+
+/** Ein gelöschter Athlet nimmt auch das Beiseitegelegte mit. Ohne Kennung: alles ausser Geparktem. */
+export function dropQuarantine(athleteId?: string): void {
+  rewrite((e) => (e.parked || (athleteId != null && e.athleteId !== athleteId) ? e : null))
+}
+
+/** Alles löschen heisst alles, auch Geparktes. */
+export function clearQuarantine(): void {
+  rewrite(() => null)
+}
+
+/** Eigenes zurückstellen, solange ein Team-Bestand auf dem Gerät liegt — und danach wieder gelten lassen. */
+export function parkQuarantine(parked: boolean): void {
+  flushQuarantine()
+  rewrite((e) => ({ ...e, parked }))
+}
+
+/** Der Widerruf löscht auch, was von der Kategorie beiseiteliegt. */
+export function dropQuarantinedHealth(athleteId: string, list: string): void {
+  const inList = new RegExp(`^athletes\\.\\d+\\.health\\.${list}(\\.|$)`)
+  rewrite((e) => {
+    if (e.athleteId !== athleteId || e.parked) return e
+    if (inList.test(e.path)) return null
+    const raw = e.raw as Record<string, unknown> | null
+    if (/^athletes\.\d+\.health$/.test(e.path) && raw && typeof raw === 'object' && list in raw) return { ...e, raw: { ...raw, [list]: [] } }
+    return e
+  })
+}
+
+const entriesOf = (athleteId: string) => readQuarantine().filter((e) => e.athleteId === athleteId && !e.parked)
+
+export const heldFor = (athleteId: string): HeldPlace[] => entriesOf(athleteId)
+
+/** Liegt ein Einwilligungsstand beiseite, zu dem es hier noch keinen neuen gibt? */
+export function heldConsent(athleteId: string, current: { category: string }[]): boolean {
+  return entriesOf(athleteId).some((e) => {
+    if (!/^athletes\.\d+\.health(\.consents(\.\d+)?)?$/.test(e.path)) return false
+    const category = (e.raw as { category?: unknown } | null)?.category
+    return typeof category === 'string' ? !current.some((c) => c.category === category) : current.length === 0
+  })
 }
 
 /** Kennungen beiseitegelegter Einträge: ihr Fehlen ist keine Löschung. */
@@ -67,6 +112,6 @@ export function quarantinedIds(athleteId: string): Set<string> {
     const id = (raw as { id?: unknown } | null)?.id
     if (typeof id === 'string') ids.add(id)
   }
-  for (const entry of readQuarantine()) if (entry.athleteId === athleteId) add(entry.raw)
+  for (const entry of entriesOf(athleteId)) add(entry.raw)
   return ids
 }

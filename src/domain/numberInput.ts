@@ -3,10 +3,14 @@
  *
  * `null` für leer, `NaN` für alles, was keine eindeutige Zahl ist («1'5»,
  * «1.234,5», «100kg»). Nichts wird gestrichen oder umgedeutet.
+ *
+ * `whole`: Das Feld kennt keine Nachkommastellen. Dort ist «10.000» für die
+ * einen zehntausend, für die anderen zehn — also nicht eindeutig.
  */
-export function readNumber(raw: string): number | null {
+export function readNumber(raw: string, whole = false): number | null {
   const text = raw.trim()
   if (text === '') return null
+  if (whole && /^-?[1-9]\d{0,2}[.,]\d{3}$/.test(text)) return NaN
   return /^-?(\d+([.,]\d*)?|[.,]\d+)$/.test(text) ? Number(text.replace(',', '.')) : NaN
 }
 

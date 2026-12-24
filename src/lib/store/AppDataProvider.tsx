@@ -1,7 +1,8 @@
 import { DERIVE_VERSION } from '@/domain/metricContract'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { clearBackup, recoverFromBackup, writeBackup } from './backup'
-import { dropQuarantine, setAsideEntries } from './quarantine'
+import { healthListOf, newlyWithdrawn } from '@/domain/health'
+import { dropQuarantine, dropQuarantinedHealth, setAsideEntries } from './quarantine'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
 import { buildDemoData } from '@/data/demoSeed'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
@@ -856,10 +857,11 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         // jede Aenderung laeuft: der verschluesselte Abgleich braucht ihn fuer
         // Einwilligungen und Einstellungen, die selbst keinen tragen.
         const at = new Date().toISOString()
-        commitStore({
-          ...current,
-          athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, health: { ...fn(a.health), updatedAt: at } } : a)),
-        })
+        const target = current.athletes.find((a) => a.id === current.activeAthleteId)
+        if (!target) return
+        const health = { ...fn(target.health), updatedAt: at }
+        for (const category of newlyWithdrawn(target.health, health)) dropQuarantinedHealth(target.id, healthListOf(category))
+        commitStore({ ...current, athletes: current.athletes.map((a) => (a === target ? { ...a, health } : a)) })
       },
       peakWeeks: store.athletes.find((a) => a.id === store.activeAthleteId)?.peakWeeks ?? [],
       savePeakWeek: (week) => {

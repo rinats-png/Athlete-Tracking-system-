@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GateNotice } from '@/features/billing/Gate'
+import { StoreOwnerNotice } from '@/features/shared/StoreOwnerNotice'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
@@ -75,6 +76,7 @@ export function SyncPanel() {
     <Panel>
       <PanelHeader title={t('sync.title')} subtitle={t('sync.hint')} />
       <div className="space-y-3 px-4 py-4 text-[13px] leading-relaxed">
+        <StoreOwnerNotice />
         {signedIn === false && <p className="text-ink-secondary">{t('sync.signedOut')}</p>}
 
         {!enabled ? (
@@ -107,6 +109,9 @@ export function SyncPanel() {
             </p>
 
             {report?.reason === 'offline' && <p className="text-ink-secondary">{t('sync.offline')}</p>}
+            {(report?.reason === 'unknown_store' || report?.reason === 'foreign' || report?.reason === 'team') && (
+              <p role="status" className="text-warning">{t('storeOwner.nothingSent')}</p>
+            )}
             {report && report.reason == null && (
               <p className="text-ink-secondary">
                 {t('sync.result', { pushed: report.pushed, pulled: report.pulled, series: report.seriesPushed + report.seriesPulled })}

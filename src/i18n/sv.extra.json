@@ -1312,7 +1312,7 @@
       "muscle": "Muskel, lever, njure"
     },
     "key": {
-      "unknownStore": "Inte möjligt än: kör först synkroniseringen en gång under ”Profil”. Först då är det klart vems data som finns på den här enheten.",
+      "unknownStore": "Inte möjligt än: det är oklart om uppgifterna på den här enheten hör till ditt konto. Inget har överförts. Bekräfta det ovan.",
       "team": "Den här enheten innehåller ett lags data. Hälsouppgifter synkroniseras inte här; ingenting har överförts.",
       "title": "Nyckel och andrakopia",
       "subtitle": "Totalsträckskrypterat — operatören kan inte läsa dessa uppgifter",
@@ -1344,7 +1344,9 @@
       "drop": "Radera andrakopian",
       "dropConfirm": "Den krypterade andrakopian tas bort helt från servern, tillsammans med salt och kontrollvärde. Dina uppgifter på den här enheten rörs inte.",
       "dropYes": "Radera från servern",
-      "failed": "Det gick inte. Försök igen."
+      "failed": "Det gick inte. Försök igen.",
+      "foreign": "Uppgifterna på den här enheten hör till ett annat konto. Inget har överförts.",
+      "withheld": "{{count}} poster utan giltigt samtycke har stannat på den här enheten."
     },
     "poses": {
       "frontRelaxed": "Framifrån, avslappnad",
@@ -3976,5 +3978,15 @@
     "supports": "Stödjer {{sport}}",
     "other": "Annat fokus",
     "filter": "För {{sport}}"
+  },
+  "storeOwner": {
+    "title": "De här uppgifterna överförs inte",
+    "unknown": "På den här enheten finns uppgifter och det är oklart vilket konto de hör till. Inget har överförts. Bekräfta bara om det är dina uppgifter eller om du får hantera dem. Bekräftelsen överför inget i sig.",
+    "foreign": "Uppgifterna på den här enheten hör till ett annat konto. De ligger kvar här och hamnar inte i ditt. Bara den som loggar in med det andra kontot kan synka dem. För egna uppgifter behöver du en annan enhet eller tömma den här först; det raderar den andra personens uppgifter här.",
+    "team": "På den här enheten ligger fortfarande uppgifterna från ett team som du inte arbetar i just nu. De ligger kvar här och hamnar inte i ditt konto.",
+    "names": "Här finns: {{names}}",
+    "unnamed": "utan namn",
+    "confirm": "Ja, det är mina uppgifter",
+    "nothingSent": "Inget har överförts."
   }
 }

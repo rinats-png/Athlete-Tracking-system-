@@ -42,8 +42,8 @@ import {
   type ValidatedData,
   type ValidatedResult,
 } from './schema'
-import { dropQuarantine, flushQuarantine, setAsideEntries } from './quarantine'
-import { markTeamStore } from './teamOrigin'
+import { clearQuarantine, flushQuarantine, setAsideEntries } from './quarantine'
+import { forgetOwner, markTeamStore } from './teamOrigin'
 
 /**
  * Lokaler Speicher für den Gastmodus.
@@ -159,11 +159,20 @@ function emptyReport(): LoadReport {
 }
 
 export function saveData(data: StoredData): boolean {
-  // Den Bestand erst überschreiben, wenn das Beiseitegelegte sicher liegt.
-  if (!flushQuarantine()) return false
+  const next = JSON.stringify({ ...data, version: CURRENT_SCHEMA_VERSION })
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...data, version: CURRENT_SCHEMA_VERSION }))
-    return true
+    // Den Bestand erst überschreiben, wenn das Beiseitegelegte sicher liegt.
+    if (flushQuarantine()) {
+      localStorage.setItem(STORAGE_KEY, next)
+      return true
+    }
+    // Kein Platz für beides nebeneinander: Der gerettete Bestand ist kleiner
+    // und macht ihn frei. Reicht es trotzdem nicht, steht der alte wieder da.
+    const before = localStorage.getItem(STORAGE_KEY)
+    localStorage.setItem(STORAGE_KEY, next)
+    if (flushQuarantine()) return true
+    if (before != null) localStorage.setItem(STORAGE_KEY, before)
+    return false
   } catch {
     // Quota überschritten oder Speicher gesperrt. Der Aufrufer meldet das;
     // die laufende Sitzung bleibt benutzbar.
@@ -172,8 +181,9 @@ export function saveData(data: StoredData): boolean {
 }
 
 export function clearData(): void {
-  dropQuarantine()
+  clearQuarantine()
   markTeamStore(null)
+  forgetOwner()
   try {
     localStorage.removeItem(STORAGE_KEY)
   } catch {
@@ -267,6 +277,8 @@ export function importData(json: string): ImportOutcome {
   if (!setAsideEntries(report.setAside) || !saveData(data)) {
     return { ok: false, data: null, report, error: 'storage_full' }
   }
+  // Eine Datei sagt nicht, zu welchem Konto ihr Inhalt gehört.
+  forgetOwner()
   return { ok: true, data, report, error: null }
 }
 

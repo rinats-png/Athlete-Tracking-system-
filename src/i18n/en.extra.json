@@ -1312,7 +1312,7 @@
       "muscle": "Muscle, liver, kidney"
     },
     "key": {
-      "unknownStore": "Not possible yet: run synchronisation once under “Profile” first. Only then is it clear whose data is on this device.",
+      "unknownStore": "Not possible yet: it is not clear whether the data on this device belongs to your account. Nothing was transferred. Confirm it above.",
       "team": "This device holds a team’s data. Health entries are not synced here; nothing was transferred.",
       "title": "Key and second copy",
       "subtitle": "End-to-end encrypted — the operator cannot read this data",
@@ -1344,7 +1344,9 @@
       "drop": "Delete second copy",
       "dropConfirm": "The encrypted second copy is removed from the server entirely, along with the salt and check value. Your data on this device is untouched.",
       "dropYes": "Delete from server",
-      "failed": "That did not work. Please try again."
+      "failed": "That did not work. Please try again.",
+      "foreign": "The data on this device belongs to another account. Nothing was transferred.",
+      "withheld": "{{count}} entries without valid consent stayed on this device."
     },
     "poses": {
       "frontRelaxed": "Front, relaxed",
@@ -3976,5 +3978,15 @@
     "supports": "Supports {{sport}}",
     "other": "Different focus",
     "filter": "For {{sport}}"
+  },
+  "storeOwner": {
+    "title": "This data is not being transferred",
+    "unknown": "There is data on this device and it is not clear which account it belongs to. Nothing was transferred. Confirm only if it is your data or you are allowed to manage it. Confirming does not transfer anything by itself.",
+    "foreign": "The data on this device belongs to another account. It stays here and does not go into yours. Only someone signed in to the other account can sync it. For your own data, use another device or clear this one first; that deletes the other person’s data here.",
+    "team": "This device still holds the data of a team you are not currently working in. It stays here and does not go into your account.",
+    "names": "Stored here: {{names}}",
+    "unnamed": "no name",
+    "confirm": "Yes, this is my data",
+    "nothingSent": "Nothing was transferred."
   }
 }

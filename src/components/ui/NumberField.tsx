@@ -20,6 +20,7 @@ export function NumberField({
   max,
   step = 0.1,
   required = false,
+  strict = true,
   issues = [],
   className,
 }: {
@@ -31,6 +32,8 @@ export function NumberField({
   max?: number
   step?: number
   required?: boolean
+  /** Nichts ausserhalb der Grenzen weitergeben. Nur aus, wo der Bildschirm selbst prüft und meldet. */
+  strict?: boolean
   /** Meldungen zu genau diesem Feld. */
   issues?: ValidationIssue[]
   className?: string
@@ -59,6 +62,7 @@ export function NumberField({
           max={max}
           step={step}
           required={required}
+          strict={strict}
           aria-invalid={errors.length > 0 || undefined}
           aria-describedby={errors.length > 0 ? errorId : undefined}
           onValue={onChange}

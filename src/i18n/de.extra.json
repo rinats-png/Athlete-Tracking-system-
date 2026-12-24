@@ -1312,7 +1312,7 @@
       "muscle": "Muskel, Leber, Niere"
     },
     "key": {
-      "unknownStore": "Noch nicht möglich: Führe zuerst unter «Profil» die Synchronisierung einmal aus. Erst dann ist klar, wessen Daten auf diesem Gerät liegen.",
+      "unknownStore": "Noch nicht möglich: Es steht nicht fest, ob die Daten auf diesem Gerät zu deinem Konto gehören. Es wurde nichts übertragen. Bestätige es oben.",
       "team": "Auf diesem Gerät liegt ein Team-Bestand. Gesundheitsangaben werden hier nicht abgeglichen; es wurde nichts übertragen.",
       "title": "Schlüssel und Zweitschrift",
       "subtitle": "Ende-zu-Ende verschlüsselt — der Betreiber kann diese Daten nicht lesen",
@@ -1344,7 +1344,9 @@
       "drop": "Zweitschrift löschen",
       "dropConfirm": "Die verschlüsselte Zweitschrift wird vollständig vom Server entfernt, samt Salz und Probe. Deine Daten auf diesem Gerät bleiben unberührt.",
       "dropYes": "Vom Server löschen",
-      "failed": "Das hat nicht geklappt. Versuch es noch einmal."
+      "failed": "Das hat nicht geklappt. Versuch es noch einmal.",
+      "foreign": "Die Daten auf diesem Gerät gehören zu einem anderen Konto. Es wurde nichts übertragen.",
+      "withheld": "{{count}} Einträge ohne gültige Einwilligung sind auf diesem Gerät geblieben."
     },
     "poses": {
       "frontRelaxed": "Vorne, entspannt",
@@ -3976,5 +3978,15 @@
     "supports": "Unterstützt {{sport}}",
     "other": "Anderer Schwerpunkt",
     "filter": "Für {{sport}}"
+  },
+  "storeOwner": {
+    "title": "Dieser Bestand wird nicht übertragen",
+    "unknown": "Auf diesem Gerät liegen Daten, von denen nicht feststeht, zu welchem Konto sie gehören. Es wurde nichts übertragen. Bestätige nur, wenn es deine Daten sind oder du sie führen darfst. Die Bestätigung allein überträgt noch nichts.",
+    "foreign": "Die Daten auf diesem Gerät gehören zu einem anderen Konto. Sie bleiben hier liegen und gehen nicht in deines. Abgleichen kann sie nur, wer sich mit dem anderen Konto anmeldet. Für eigene Daten brauchst du ein anderes Gerät oder musst dieses zuerst leeren; das löscht die fremden Daten hier.",
+    "team": "Auf diesem Gerät liegt noch der Bestand eines Teams, in dem du gerade nicht arbeitest. Er bleibt hier liegen und geht nicht in dein Konto.",
+    "names": "Hier liegen: {{names}}",
+    "unnamed": "ohne Namen",
+    "confirm": "Ja, das sind meine Daten",
+    "nothingSent": "Es wurde nichts übertragen."
   }
 }

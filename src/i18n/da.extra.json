@@ -1312,7 +1312,7 @@
       "muscle": "Muskel, lever, nyre"
     },
     "key": {
-      "unknownStore": "Ikke muligt endnu: Kør først synkroniseringen én gang under »Profil«. Først da er det klart, hvis data der ligger på denne enhed.",
+      "unknownStore": "Ikke muligt endnu: Det er uklart, om dataene på denne enhed hører til din konto. Intet er overført. Bekræft det ovenfor.",
       "team": "Denne enhed indeholder et holds data. Sundhedsoplysninger synkroniseres ikke her; intet er blevet overført.",
       "title": "Nøgle og andenkopi",
       "subtitle": "Ende-til-ende-krypteret — operatøren kan ikke læse disse data",
@@ -1344,7 +1344,9 @@
       "drop": "Slet andenkopien",
       "dropConfirm": "Den krypterede andenkopi fjernes helt fra serveren sammen med salt og kontrolværdi. Dine data på denne enhed røres ikke.",
       "dropYes": "Slet fra serveren",
-      "failed": "Det lykkedes ikke. Prøv igen."
+      "failed": "Det lykkedes ikke. Prøv igen.",
+      "foreign": "Dataene på denne enhed hører til en anden konto. Intet er overført.",
+      "withheld": "{{count}} poster uden gyldigt samtykke er blevet på denne enhed."
     },
     "poses": {
       "frontRelaxed": "Forfra, afslappet",
@@ -3976,5 +3978,15 @@
     "supports": "Støtter {{sport}}",
     "other": "Andet fokus",
     "filter": "Til {{sport}}"
+  },
+  "storeOwner": {
+    "title": "Disse data overføres ikke",
+    "unknown": "Der ligger data på denne enhed, og det er uklart, hvilken konto de hører til. Intet er overført. Bekræft kun, hvis det er dine data, eller du må administrere dem. Bekræftelsen overfører ikke noget i sig selv.",
+    "foreign": "Dataene på denne enhed hører til en anden konto. De bliver liggende her og kommer ikke ind i din. Kun den, der logger ind med den anden konto, kan synkronisere dem. Til dine egne data skal du bruge en anden enhed eller tømme denne først; det sletter den anden persons data her.",
+    "team": "På denne enhed ligger stadig data fra et team, som du ikke arbejder i lige nu. De bliver liggende her og kommer ikke ind i din konto.",
+    "names": "Her ligger: {{names}}",
+    "unnamed": "uden navn",
+    "confirm": "Ja, det er mine data",
+    "nothingSent": "Intet er overført."
   }
 }
