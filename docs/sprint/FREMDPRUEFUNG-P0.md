@@ -1676,7 +1676,7 @@ Anmeldung benutzt hat. Der Satz in `docs/offen.md`, er reise mit der Person und 
 
 Ansatz: Der Zeitpunkt darf beim Zusammenführen nicht verloren gehen, oder die Person trägt ein eigenes, unveränderliches Merkmal. «Niemand gefunden» ist nur dann eine sichere Antwort, wenn auch kein früherer oder späterer Stand derselben Person bekannt ist; sonst ruhen.
 
-**Prüfhelfer `person()`: zulässig.** Die App gibt jeder Person einen eigenen Zeitpunkt, der alte Helfer allen denselben. Mit dem alten Helfer sind an `4746ae01` 21 Fälle rot (`health-mitgenommen`, `fremdpruefung-teambestand`):
+**Prüfhelfer `person()`: zulässig.** Die App gibt jeder Person einen eigenen Zeitpunkt, der alte Helfer allen denselben. Mit dem alten Helfer sind an `4746ae01` 21 Fälle rot (`health-mitgenommen` 15, `health-team` 5, `fremdpruefung-teambestand` 1):
 Ada und Bea sind dort im selben Augenblick angelegt, die App hält sie nicht sicher auseinander und ruht. Das ist die vorsichtige Seite und kommt nur bei Personen aus demselben sehr alten Bestand vor. Keine Erwartung wurde gelockert. Er verdeckt aber TW-f: Dieselbe Kennung mit demselben Namen bekommt auf jedem Gerät denselben Zeitpunkt.
 
 Kein Mangel: Ein nur geöffnetes, leeres zweites Gerät verschiebt den Zeitpunkt nicht (AZ4 grün).
@@ -1703,3 +1703,24 @@ Kein Mangel: Ein nur geöffnetes, leeres zweites Gerät verschiebt den Zeitpunkt
 | KP-3 | hoch, still, vom Schreiber selbst benannt | Messergebnis und Trainingseinheit: geändert und zurückgesetzt, daneben ohne Netz geändert, dann gilt das Letzte ohne Frage (`reste-datensaetze`) |
 
 Berichtigt: Die Fassung von `fremdpruefung-zufall` auf diesem Zweig war veraltet; ihr fehlte der sofortige Abgleich nach einer Antwort. Darum blieben scheinbar Fragen offen, auch in `d9d67c59`. Jetzt steht hier die richtige.
+
+## Kennung je Eintrag `cloud/p0-a5-koerperwerte` @ `d304e49e`, zweite unabhängige Prüfung: kein Verlust gefunden, wegen KE noch Nein
+
+Alles am nachgebauten Server, also keine Abnahme. GZ-1 war nicht Gegenstand. Schwerpunkt: Verliert jemand still etwas, wenn Werte wiederkommen, und was verlässt ohne Einwilligung das Gerät?
+
+| Beleg | Ergebnis |
+|---|---|
+| `fremdpruefung-koerperwerte` KW (neu, eigene Buchführung): Körperfett, Gewicht, Grösse, Ruhepuls, Notiz, Name, Planname, Erledigung auf drei Geräten; allein, mit Trainerin ohne Einwilligung, mit wechselnder Einwilligung | 890 Läufe, kein stiller Verlust, keine überflüssige Frage. Vorstand `a617c6f8`: 49 von 60 Läufen rot |
+| KM ganzer Messtag gelöscht und neu eingetragen (4 Fälle), KF Schmerz zurückgenommen und wieder angekreuzt, dann Widerruf | grün, am Vorstand rot |
+| `sync-zufall`, Saat 970043 und 60 Läufe ab 3300000 | grün |
+| Zehn Dateien mit gebauter App (alte Bestände, alte App, Sicherung, Konflikte, Profil) | 176 grün, 2 rot (KG und das Startpaket, siehe KP-1), 1 übersprungen |
+| Typen, `npm run security` | ohne Befund |
+
+| Nr. | Schwere | Mangel | Nachstellen |
+|---|---|---|---|
+| KE | **mittel, Art. 9, neu durch das Paket** | Ohne Einwilligung kreuzt jemand an einer Erledigung nur «Schmerz» an oder trägt nur den Puls ein. Die Werte bleiben auf dem Gerät, aber die neue Kennung geht ins Konto (`trainingBlocks[].eintrag`, mit Einheit und Tag). Weil sich sonst nichts ändert, ist daran zu sehen, dass zu diesem Training etwas Gesundheitsnahes eingetragen wurde. `athleteWithoutSensitive` nimmt die Kennungen bei Profil und Körperwerten heraus, bei den Plänen nicht | KE «Schmerz» und «Puls» rot, am Vorstand grün; ebenso rot an `6b205898` |
+| KG | Prüffall | Vier neue Felder `eintrag{}` waren nicht eingeordnet, die Wache dagegen rot. In `6b205898` nachgeholt | `abgleich-felder:62` |
+
+Zu KE gehört eine Abwägung: Die Erledigung ist ein einziges Feld. Lässt man die Kennung weg, darf das Zurücknehmen und Wiedereintragen der Dauer daneben nicht wieder still untergehen.
+
+**Nicht geprüft:** echter Stapel; verlorene Antworten nur über `sync-zufall`.
