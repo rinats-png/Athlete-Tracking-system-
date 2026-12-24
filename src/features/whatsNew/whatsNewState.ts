@@ -11,7 +11,7 @@ import { WHATS_NEW, type WhatsNewRelease } from '@/data/whatsNew'
  * ERSTSTART: wer die App zum ersten Mal öffnet (weder Marke noch Bestand),
  * bekommt keinen Hinweis auf «Neuerungen» — es gibt für ihn nichts, was neu
  * WÄRE. `initWhatsNew` merkt sich das nur im Arbeitsspeicher; geschrieben
- * wird die Marke erst, wenn die App-Hülle steht (`WhatsNewDialog`). Der Grund:
+ * wird die Marke erst, wenn die App-Hülle steht (`routes/AppShell.tsx`). Der Grund:
  * «Gerät leeren» löscht alle Schlüssel und lädt neu — ein beim Start
  * geschriebener Schlüssel stünde sofort wieder da. Wer schon einen Bestand
  * hat, aber noch keine Marke (Update von einer Fassung ohne diesen Hinweis),
