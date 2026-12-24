@@ -152,7 +152,7 @@ export function OwnPlanScreen() {
               <select value={phase} onChange={(e) => setPhase(e.target.value as Phase)} data-testid="own-phase" className={field}>{PHASES.map((p) => <option key={p} value={p}>{t(`plan.phase.${p}`)}</option>)}</select>
             </label>
             <label className="block text-[13px]"><span className="label-tag">{t('tpl.fit.start')}</span><input type="date" value={start} onChange={(e) => setStart(e.target.value)} data-testid="own-start" className={field} /></label>
-            <button type="button" data-testid="own-create-button" disabled={!name.trim() || !isWhole(weeks)} onClick={() => isWhole(weeks) && saveTrainingBlock(createOwnBlock({ id: newId(), name, family: familyOfDiscipline(data.profile.disciplineId), disciplineId: data.profile.disciplineId, phase, weeks, startDay: start, now: new Date().toISOString() }))} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">
+            <button type="button" data-testid="own-create-button" disabled={!name.trim() || !isWhole(weeks)} onClick={() => isWhole(weeks) && saveTrainingBlock(createOwnBlock({ id: newId(), name, family: familyOfDiscipline(data.profile.disciplineId), disciplineId: data.profile.disciplineId, phase, weeks, startDay: start, now: new Date().toISOString() }))} className="k-action min-h-[52px] w-full px-5 text-[15px] font-semibold disabled:opacity-45">
               {t('own.create')}
             </button>
           </div>
