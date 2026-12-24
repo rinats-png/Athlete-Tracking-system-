@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { IconTile } from '@/components/ui/Row'
 import type { TFunction } from 'i18next'
 import { methodChoicesFor } from '@/data/protocolTexts'
 import { procedureFor } from '@/data/testProcedure'
@@ -201,7 +202,7 @@ function Field({ name, icon, label, children }: { name: string; icon?: ReactNode
   return (
     <div className={icon ? 'relative min-h-[66px] py-3 pl-[54px] max-[359px]:pl-0' : 'px-4 py-2.5'} data-field={name}>
       <dt className={icon ? 'text-[16px] leading-snug font-bold hyphens-auto [overflow-wrap:anywhere]' : 'label-tag'}>
-        {icon && <span aria-hidden className="absolute top-3 left-0 grid size-[42px] place-items-center rounded-[14px] bg-accent-quiet text-accent-text max-[359px]:hidden">{icon}</span>}
+        {icon && <span aria-hidden className="absolute top-3 left-0 max-[359px]:hidden"><IconTile>{icon}</IconTile></span>}
         {label ?? t(`prep.${name}`)}
       </dt>
       <dd className="mt-1 text-[13px] leading-relaxed break-words hyphens-auto text-ink-secondary">{children}</dd>

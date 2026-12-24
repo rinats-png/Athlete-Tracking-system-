@@ -58,7 +58,7 @@ test('N1/N12 Detailseite bei 390 × 844: Warnzeichen und Hitze vor der Taste, Ta
     const b = (await button.boundingBox())!
     expect(u.y + u.height, slug).toBeLessThanOrEqual(b.y + 1)
     // Ohne Rollen steht der Weg «Sicherheit und Ablauf»; die Starttaste folgt erst nach allen Hinweisen.
-    const way = (await page.getByRole('button', { name: 'Sicherheit und Ablauf' }).boundingBox())!
+    const way = (await page.getByRole('link', { name: 'Sicherheit und Ablauf', exact: true }).boundingBox())!
     const nav = (await page.getByRole('navigation', { name: 'Hauptnavigation' }).filter({ visible: true }).last().boundingBox())!
     expect(way.y + way.height, slug).toBeLessThanOrEqual(nav.y)
   }
