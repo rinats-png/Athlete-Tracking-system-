@@ -72,10 +72,11 @@ auf ein neues Gerät zurück. Von Hand hilft nur «Zweitschrift löschen» (entf
 
 Keine Selbstabnahme.
 
-- Betroffene Fälle (`sofortkorrektur`, `persistence`), Telefonprofil gegen den Produktionsbau: 21 grün. Die ganze
-  Reihe nach den Nachbesserungen läuft noch; der Stand davor war 1625 grün, 0 rot.
-  Bauschalter wie in `.env.example`, als Server eine Platzhalter-Adresse.
-  Ohne Schalter sind 70 Fälle rot, auf `main` dieselben.
+- Betroffene Fälle (`sofortkorrektur`, `persistence`), Telefonprofil gegen den Produktionsbau: 21 grün.
+- **Offen:** Die ganze Telefonreihe ist nach den Nachbesserungen nicht durchgelaufen (auf Anweisung abgebrochen).
+  Vor den Nachbesserungen: 1625 grün, 0 rot, 7 übersprungen.
+- Bauschalter wie in `.env.example`, als Server eine Platzhalter-Adresse. Ohne Schalter sind 70 Fälle rot, auf
+  `main` dieselben.
 - `npm run lint`, `checkLocale` (7 Sprachen), Regel- und Geheimnisprüfung: ohne Befund.
 - `npm run security` ist **rot**: `npm audit` meldet Funde in Abhängigkeiten, die dieser Zweig nicht ändert.
 - Nicht geprüft: Tablet, Quer- und Desktopprofil, Safari, Firefox, Handy-Tastaturen, echter Supabase-Stapel.
