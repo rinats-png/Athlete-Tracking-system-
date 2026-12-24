@@ -2,10 +2,10 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ChevronDown, ChevronRight, ExternalLink, Search, SlidersHorizontal, X } from 'lucide-react'
-import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { RowThumb } from '@/components/ui/Row'
 import { EMPTY_FILTER, filterExercises, type ExerciseFilter } from '@/domain/library'
 import type { Complexity, LibraryExercise } from '@/domain/libraryTypes'
-import { exerciseThumbUrl, pictureProps } from '@/data/exerciseImages'
+import { exerciseThumbUrl } from '@/data/exerciseImages'
 import { ROM_KIND, notesFor } from '@/data/mobility'
 import { planMode } from '@/domain/planMode'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -139,38 +139,40 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
         </label>
       </div>
 
-      <Panel data-testid="exdb-list">
-        <PanelHeader title={t('exlib.count', { n: list.length })} />
+      {/* Bildliste direkt auf dem Grund: Bild, Name, eine ruhige Unterzeile. */}
+      <section data-testid="exdb-list">
+        <h2 className="section-title mt-4 mb-1">{t('exlib.count', { n: list.length })}</h2>
         {list.length === 0 ? (
-          <p className="px-4 pb-4 text-[14px] text-ink-secondary">{t('exlib.none')}</p>
+          <p className="py-3 text-[14px] text-ink-secondary">{t('exlib.none')}</p>
         ) : (
-          <ul>
+          <ul className="grid lg:grid-cols-2 lg:gap-x-8">
             {list.map((e) => {
               const img = exerciseThumbUrl(e.id)
+              // Belastungshinweise beschreiben (prüfen, Variante wählen) und stehen als Text; Sicherheitshinweise bleiben als Schild.
+              const load = e.caution.filter((c) => !isSafetyKind(c))
               return (
-                <li key={e.id} className="border-t border-line first:border-t-0">
-                  <Link to={`/plan/uebungen/${e.id}`} data-testid={`exdb-item-${e.id}`} className="flex min-h-14 items-center gap-3 px-4 py-2 hover:bg-surface-sunken">
-                    {img ? <img {...pictureProps(img, 40)} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" /> : <span className="grid h-10 w-10 shrink-0 place-items-center rounded bg-surface-sunken"><ComplexityDot level={e.complexity} /></span>}
+                <li key={e.id} className="border-b border-line">
+                  <Link to={`/plan/uebungen/${e.id}`} data-testid={`exdb-item-${e.id}`} className="flex h-full min-h-[88px] items-center gap-3.5 py-3">
+                    <span className="grid w-[57px] shrink-0 place-items-center [--cutout-glow:radial-gradient(closest-side,light-dark(transparent,rgb(255_255_255/0.34)),light-dark(transparent,rgb(255_255_255/0.14))_72%,transparent)] min-[360px]:w-[66px]"><RowThumb image={img}><ComplexityDot level={e.complexity} /></RowThumb></span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[14px]">{e.name}</span>
-                      <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px] text-ink-secondary">
-                        <span>{t(`lib.cat.${e.category}`)}</span>
-                        <span aria-hidden>·</span>
-                        <span>{t(`lib.complexity.${e.complexity}`)}</span>
-                        {ROM_KIND[e.id] && <><span aria-hidden>·</span><span>{t(`lib.rom.${ROM_KIND[e.id]}`)}</span></>}
+                      <span className="block text-[16px] leading-snug font-semibold tracking-[-0.01em] hyphens-auto [overflow-wrap:anywhere]">{e.name}</span>
+                      <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary">
+                        {t(`lib.cat.${e.category}`)} · {t(`lib.complexity.${e.complexity}`)}{ROM_KIND[e.id] ? ` · ${t(`lib.rom.${ROM_KIND[e.id]}`)}` : ''}
+                      </span>
+                      {load.length > 0 && <span className="mt-0.5 block text-[13px] leading-snug text-ink-muted hyphens-auto">{t('lib.loadShort', { list: load.slice(0, 2).map((c) => t(`lib.cautionShort.${c}`)).join(', ') })}</span>}
+                      <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px] text-ink-secondary empty:hidden">
                         <CoachPill gate={e.coachGate} />
                         <SafetyTags id={e.id} own={e.caution} pregnancy={false} />
-                        {e.caution.filter((c) => !isSafetyKind(c)).slice(0, 2).map((c) => <span key={c} className="max-w-full hyphens-auto rounded-pill bg-[var(--k-tone-note)] px-2 py-0.5 text-[var(--k-tone-note-ink)]">{t(`lib.cautionShort.${c}`)}</span>)}
                       </span>
                     </span>
-                    <ChevronRight size={16} aria-hidden className="text-ink-muted" />
+                    <ChevronRight size={18} aria-hidden className="shrink-0 text-ink-muted" />
                   </Link>
                 </li>
               )
             })}
           </ul>
         )}
-      </Panel>
+      </section>
     </div>
   )
 }

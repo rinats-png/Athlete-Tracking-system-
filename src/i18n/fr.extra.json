@@ -4435,7 +4435,8 @@
     },
     "doseNote": "Les durées, distances et répétitions de la description sont notre propre proposition, pas une dose démontrée. Pas encore vérifié par un expert.",
     "safetyTitle": "Consigne de sécurité",
-    "safetyRule": "Règle KYDON, non vérifiée scientifiquement."
+    "safetyRule": "Règle KYDON, non vérifiée scientifiquement.",
+    "loadShort": "Sollicite : {{list}}"
   },
   "fuelPlan": {
     "title": "Prévu aujourd’hui",
@@ -4821,7 +4822,10 @@
     "restN": "{{s}} s de repos",
     "pair": "Alterner avec l’exercice précédent",
     "warmupAdd": "Commencer par un échauffement en mouvement",
-    "warmupAbout": "Exercices en mouvement, une série chacun sans pause, par côté pour les exercices unilatéraux. Ils comptent comme échauffement, pas comme séries de travail. Le choix et les répétitions sont notre propre proposition."
+    "warmupAbout": "Exercices en mouvement, une série chacun sans pause, par côté pour les exercices unilatéraux. Ils comptent comme échauffement, pas comme séries de travail. Le choix et les répétitions sont notre propre proposition.",
+    "recent": "Dernières séances",
+    "allLog": "Journal",
+    "count": "Exercices : {{n}}"
   },
   "storage": {
     "newerTitle": "Version plus récente de KYDON détectée",

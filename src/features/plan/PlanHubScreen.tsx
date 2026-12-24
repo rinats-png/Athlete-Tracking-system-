@@ -2,9 +2,9 @@ import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
-import { CalendarDays, ArrowUpFromLine, CalendarRange, Check, ClipboardList, Flag, Library, MessageSquareText, Play, Timer, TrendingUp, Users, Video } from 'lucide-react'
+import { CalendarDays, ArrowUpFromLine, CalendarRange, Check, ClipboardList, Flag, Library, MessageSquareText, Timer, TrendingUp, Users, Video } from 'lucide-react'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
-import { Panel } from '@/components/ui/Panel'
+import { BookOpen, Dumbbell, PenLine, Route } from 'lucide-react'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
@@ -17,14 +17,14 @@ import { planAssignEnabled } from '@/lib/planAssign'
 import { PlanOffersPanel } from '@/features/plan/PlanOffersPanel'
 import { addDays, blockWeek, daysToRetest, mondayOf, occurrences, openSessionsOn, sessionInWeek, shownBlock, weekChecks } from '@/domain/trainingBlock'
 import { Thumb, PhotoCard, Segments } from '@/components/ui/PhotoCard'
-import { HUB_IMAGES, intentImage, sessionImage } from '@/data/visuals'
+import { intentImage, sessionImage } from '@/data/visuals'
 import { sessionName } from '@/features/plan/planText'
 import { daysTo } from '@/domain/weeklyPlan'
 import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import { QuickStarts } from '@/features/today/QuickStarts'
-import { TodayFocus } from '@/features/today/TodayHero'
+import { TrainingHero } from './TrainingHero'
 import { PlanChoice } from './PlanChoice'
 import { PlanLockedNotice } from './PlanLockedNotice'
 import { WithheldPlanNote } from '@/features/plan/WithheldPlanNote'
@@ -35,10 +35,10 @@ import { localDay } from '@/domain/diary'
  * Training-Hub (Tab «Training», bis 13.10.2026 «Plan»): in drei Sekunden
  * erkennen, was heute dran ist, wo man im Block steht und worauf er zielt.
  *
- * Ganz oben der Start (Mockup Variante C): die Einheit von heute mit einem
- * grossen Knopf — ohne Plan das freie Training —, darunter die vier
- * Schnellstarts. Dann der Plan als Bildkarte, die Woche als Liste mit
- * Startknöpfen, die Begründung aufklappbar, vier Wege als Bildkacheln.
+ * Ganz oben die eine Bildkarte mit genau einer Limettentaste: läuft ein Plan
+ * und ist heute etwas offen, startet sie diese Einheit; sonst führt sie zu
+ * «Training starten». Darunter die Schnellstarts, dann Plan und Woche, die
+ * Wege als Zeilen. Ab 1024 px zwei Spalten. Kein Ziel steht zweimal da.
  */
 /** Etikett auf dem Foto: helle Bildschrift auf leiser Glasur (wie .photo-card). */
 const chipOnImage = 'inline-flex min-h-6 items-center gap-1 rounded-pill bg-[color-mix(in_oklab,var(--k-image-ink)_16%,transparent)] px-2.5 py-0.5 text-[12px] text-[var(--k-image-ink)]'
@@ -87,57 +87,37 @@ export function PlanHubScreen() {
       {!off && <PlanOffersPanel />}
       <PlanChoice />
 
-      {/* Immer zuerst: Training starten — die Einheit von heute oder frei, ein Tipp. */}
+      <div className="lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start lg:gap-6">
+      <div className="min-w-0">
+      {/* Der eine Blickfang: die Einheit von heute, sonst «Training starten». */}
       {(() => {
         const todays = view?.open[0] ?? null
+        const doneToday = !todays && (view?.week7.some((o) => o.date === today && o.done) ?? false)
         return (
-          // Der eine Blickfang des Hubs: die geschwungene Fokuskarte wie auf «Heute».
-          <div className="mb-3">
-            <TodayFocus
+          <div className="mb-5">
+            <TrainingHero
               testId="hub-start-card"
-              goTestId="hub-go"
-              to={todays ? '/plan/heute?auto=1' : '/plan/frei/neu'}
-              label={t('quickStart.start')}
-              chip={<><Play size={13} aria-hidden className="text-accent-text" />{todays ? t('planHub.today') : t('quickStart.freeLabel')}</>}
+              to={todays ? '/plan/heute?auto=1' : '/plan/start'}
+              go={todays ? t('planHub.start') : t('quickStart.start')}
+              goTestId={todays ? 'hub-go' : 'hub-start-training'}
+              goInnerTestId={todays ? undefined : 'hub-go'}
+              chip={todays ? t('planHub.today') : doneToday ? `${t('planHub.today')} · ${t('cal.done')}` : block ? t('planHub.todayNone') : t('quickStart.freeLabel')}
               title={todays ? sessionName(todays, t) : t('quickStart.freeTitle')}
               sub={todays && typeof view?.week === 'number' && block ? t('planHub.weekOf', { week: view.week, weeks: block.weeks, phase: t(`plan.phase.${block.phase}`) }) : undefined}
             />
-            <Link to="/plan/start" data-testid="hub-start-training" className="mt-1 flex min-h-11 items-center justify-center text-[14px] text-ink-secondary underline underline-offset-2">
-              {t('quickStart.otherDays')}
-            </Link>
+            {todays && (
+              <Link to="/plan/start" data-testid="hub-start-training" className="mt-1 flex min-h-11 items-center justify-center text-[14px] font-semibold text-ink-secondary underline underline-offset-4">
+                {t('quickStart.otherDays')}
+              </Link>
+            )}
           </div>
         )
       })()}
-      <QuickStarts className="mb-4" />
+      <QuickStarts tiles className="mb-5" />
 
       {locked && <PlanLockedNotice block={locked} />}
 
-      {!block || !view ? (locked ? null : (
-        <Panel className="mb-4" data-testid="hub-empty">
-          <div className="px-4 py-4">
-            <div className="flex items-center gap-1">
-              <h2 className="text-[17px] font-semibold">{t('planHub.empty.title')}</h2>
-              <InfoNote text={t(off ? 'planOff.emptyBody' : 'planHub.empty.body')} title={t('planHub.empty.title')} className="ml-2" />
-            </div>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              {off ? (
-                <Link to="/plan/eigen" data-testid="hub-build" className="k-action inline-flex min-h-11 items-center px-5 text-[14px] font-semibold">
-                  {t('planOff.build')}
-                </Link>
-              ) : (
-                <>
-              <Link to="/plan/programme" data-testid="hub-ready" className="k-action inline-flex min-h-11 items-center px-5 text-[14px] font-semibold">
-                {t('planHub.empty.ready')}
-              </Link>
-              <Link to="/plan/waehlen" data-testid="hub-choose" className="inline-flex min-h-11 items-center rounded-pill border border-glass-border bg-glass-strong px-4 text-[14px] font-semibold text-ink shadow-[inset_0_1px_0_var(--glass-edge)]">
-                    {t(adviceMode() === 'off' ? 'planWay.title' : 'planHub.empty.otherWays')}
-              </Link>
-                </>
-              )}
-            </div>
-          </div>
-        </Panel>
-      )) : (
+      {block && view && (
         <>
           {/* Der laufende Plan als Bild: Woche, Fortschritt, Termine. */}
           <PhotoCard image={view.image} className="mb-4 min-h-[180px] gap-1 p-4" data-testid="hub-block">
@@ -162,14 +142,14 @@ export function PlanHubScreen() {
           <WithheldPlanNote planId={block.libraryPlanId} className="mb-4" />
 
           {/* Diese Woche: jede Einheit mit Bild und Stand. */}
-          <Panel className="mb-4" data-testid="hub-weekcount">
-            <div className="flex items-baseline justify-between px-4 pt-3">
-              <span className="label-tag">{t('planHub.thisWeek')}</span>
+          <section className="mb-4" data-testid="hub-weekcount">
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 className="section-title">{t('planHub.thisWeek')}</h2>
               <span className="readout text-[13px] text-ink-secondary">
                 {view.current?.done ?? 0} {t('planHub.ofCount', { count: view.current?.planned ?? 0 })}
               </span>
             </div>
-            <ul className="divide-y divide-line px-4" data-testid="hub-today">
+            <ul className="divide-y divide-line border-b border-line" data-testid="hub-today">
               {view.week7.length === 0 && <li className="py-3 text-[14px] text-ink-secondary">{t('planHub.todayNone')}</li>}
               {view.week7.map((o, i) => {
                 const isToday = o.date === today && !o.done
@@ -188,7 +168,7 @@ export function PlanHubScreen() {
                     {o.done ? (
                       <span className="inline-flex size-7 items-center justify-center rounded-pill bg-accent-quiet text-accent-text" aria-label={t('cal.done')}><Check size={14} aria-hidden /></span>
                     ) : isToday ? (
-                      <Link to="/plan/heute" data-testid={firstToday ? 'hub-start' : undefined} className="k-action inline-flex min-h-11 items-center px-4 text-[13px] font-semibold">{t('player.start')}</Link>
+                      <Link to="/plan/heute" data-testid={firstToday ? 'hub-start' : undefined} className="inline-flex min-h-11 items-center rounded-pill border border-accent bg-accent-quiet px-4 text-[13px] font-semibold text-accent-text">{t('player.start')}</Link>
                     ) : missed ? (
                       <Link to={`/plan/heute?s=${encodeURIComponent(o.session.id)}&d=${o.planned}`} className="inline-flex min-h-11 items-center rounded-pill border border-warning px-3 text-[12px] font-semibold text-warning">{t('look.hub.catchUp')}</Link>
                     ) : (
@@ -198,7 +178,7 @@ export function PlanHubScreen() {
                 )
               })}
             </ul>
-          </Panel>
+          </section>
 
           <details className="panel mb-4 min-w-0" data-testid="hub-why">
             <summary className="flex min-h-12 cursor-pointer list-none flex-wrap items-center gap-2 px-4 py-2">
@@ -221,18 +201,38 @@ export function PlanHubScreen() {
           </details>
         </>
       )}
+      </div>
 
-      {/* Vier Wege als Zeilen mit kleinem Motiv (Bereiche.md: keine gleichförmige Kachelwand). */}
-      <nav className="mb-4" aria-label={t('planHub.more')} data-testid="hub-links">
-        <RowGroup>
-          {!off && <Row to="/plan/programme" testId="hub-to-programs" lead={<RowThumb image={HUB_IMAGES.programs} />} title={t('prog.title')} />}
-          <Row to="/plan/uebungen" testId="hub-to-exercises" lead={<RowThumb image={HUB_IMAGES.exercises} />} title={t('look.hub.exercises')} />
-          <Row to="/plan/eigen" testId="hub-to-own" lead={<RowThumb image={HUB_IMAGES.own} />} title={t('look.hub.own')} />
+      <div className="min-w-0">
+      {/* Ohne Plan zuerst die Wege zu einem Plan — flach auf dem Grund, keine leere Karte. */}
+      {!block && !locked && (
+        <RowGroup
+          flat
+          testId="hub-empty"
+          title={t('planHub.empty.title')}
+          action={<InfoNote text={t(off ? 'planOff.emptyBody' : 'planHub.empty.body')} title={t('planHub.empty.title')} />}
+        >
+          {off ? (
+            <Row to="/plan/eigen" testId="hub-build" lead={<RowThumb><PenLine aria-hidden /></RowThumb>} title={t('planOff.build')} />
+          ) : (
+            <>
+              <Row to="/plan/programme" testId="hub-ready" lead={<RowThumb><BookOpen aria-hidden /></RowThumb>} title={t('planHub.empty.ready')} />
+              <Row to="/plan/waehlen" testId="hub-choose" lead={<RowThumb><Route aria-hidden /></RowThumb>} title={t(adviceMode() === 'off' ? 'planWay.title' : 'planHub.empty.otherWays')} />
+            </>
+          )}
+        </RowGroup>
+      )}
+      {/* Pläne, Kalender, Übungen. Was oben schon als Weg steht, fehlt hier. */}
+      <nav className="mb-6" aria-label={t('planHub.more')} data-testid="hub-links">
+        <RowGroup flat>
+          {(block || locked) && !off && <Row to="/plan/programme" testId="hub-to-programs" lead={<RowThumb><BookOpen aria-hidden /></RowThumb>} title={t('prog.title')} />}
+          {(block || locked) && <Row to="/plan/eigen" testId="hub-to-own" lead={<RowThumb><PenLine aria-hidden /></RowThumb>} title={t('look.hub.own')} />}
           <Row to="/plan/kalender" testId="hub-to-calendar" lead={<RowThumb><CalendarDays aria-hidden /></RowThumb>} title={t('cal.link')} />
+          <Row to="/plan/uebungen" testId="hub-to-exercises" lead={<RowThumb><Dumbbell aria-hidden /></RowThumb>} title={t('look.hub.exercises')} />
         </RowGroup>
       </nav>
-      {/* Weitere Wege als ruhige Zeilen (statt Linkzeile und Kachelknöpfen). */}
-      <RowGroup title={t('planHub.more')} testId="hub-shortcuts">
+      {/* Weitere Wege als ruhige Zeilen. */}
+      <RowGroup flat title={t('planHub.more')} testId="hub-shortcuts">
         {!off && <Row to="/plan/entwicklung" testId="hub-to-development" lead={<RowThumb><TrendingUp aria-hidden /></RowThumb>} title={t('dev.link')} />}
         {!off && <Row to="/plan/hantelweg" testId="hub-to-bar-path" lead={<RowThumb><Video aria-hidden /></RowThumb>} title={t('barPath.entry')} sub={t('barPath.entrySub')} />}
         {/* Sprung per Kamera: experimentell, nur im Vorschaubau (R12.12) */}
@@ -243,6 +243,8 @@ export function PlanHubScreen() {
         <Row to="/fragen" lead={<RowThumb><MessageSquareText aria-hidden /></RowThumb>} title={t('planHub.shortcut.ask')} />
         {!off && role === 'coach' && planAssignEnabled() && <Row to="/plan/zuweisen" testId="hub-to-assign" lead={<RowThumb><Users aria-hidden /></RowThumb>} title={t('assign.link')} />}
       </RowGroup>
+      </div>
+      </div>
     </div>
   )
 }
