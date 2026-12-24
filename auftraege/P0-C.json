@@ -57,7 +57,8 @@
   "tests/fremdpruefung-nachloeschung.spec.ts",
   "src/lib/supabase/healthKnown.ts",
   "src/lib/supabase/healthMemory.ts",
-  "src/lib/supabase/healthMissing.ts"
+  "src/lib/supabase/healthMissing.ts",
+  "src/lib/supabase/healthShare.ts"
  ],
  "haengtAb": [
   "P0-S1"
