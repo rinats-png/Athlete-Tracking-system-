@@ -33,3 +33,4 @@ Nur Chromium, Demobestand. Referenzen liegen privat.
 | 090 CSV-Import | umgesetzt |
 | 057 Übersicht | umgesetzt; Netzbild folgt unter den Ergebnissen |
 | 026 Montagsbrief | umgesetzt (Wertkarte); Listen «demnächst messen» nicht als Zeilen |
+| 074 Cockpit | umgesetzt (Wertkarte), Kacheln als Zeilen belassen |

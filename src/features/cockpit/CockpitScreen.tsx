@@ -65,6 +65,14 @@ export function CockpitScreen() {
     <>
       <ScreenHeader eyebrow={t('cockpit.eyebrow')} title={t('cockpit.title')} intro={role === 'coach' ? t('cockpit.introCoach') : t('cockpit.intro')} />
 
+      <section className="deep-card mb-3 p-5" data-testid="cockpit-load">
+        <h2 className="eyebrow">{t('cockpit.overview.load')}</h2>
+        <p className="readout mt-2 text-[48px] leading-none font-bold tracking-[-0.03em]">
+          {formatNumber(overview.load.recent, locale, 0)} <span className="text-[22px] font-semibold tracking-normal">AU</span>
+        </p>
+        <p className="mt-2 text-[13px] text-[var(--k-deep-soft)]">{t('cockpit.overview.completeness', { pct: Math.round(overview.completeness * 100) })}</p>
+      </section>
+
       {/* --- Sieben gegen achtundzwanzig --------------------------------- */}
       <Panel className="mb-4">
         <PanelHeader title={t('cockpit.overview.title')} note={t('cockpit.overview.why')} />
