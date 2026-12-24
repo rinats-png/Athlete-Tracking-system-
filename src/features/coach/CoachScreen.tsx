@@ -2,7 +2,8 @@ import { useTranslation } from 'react-i18next'
 import { readAccount } from '@/features/auth/account'
 import { DPA_VERSION } from '@/features/legal/dpaVersion'
 import { Link } from 'react-router-dom'
-import { ChevronRight } from 'lucide-react'
+import { ArrowLeftRight, ChartColumn, ChevronRight, ClipboardList, FileText, Gauge, Grid3x3, Users } from 'lucide-react'
+import { Row, RowThumb } from '@/components/ui/Row'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { CoachDashboard } from './CoachDashboard'
@@ -15,13 +16,13 @@ import { useLocale } from '@/features/shared/useLocale'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 
 const TOOLS = [
-  ['/trainer/testtag', 'testDay.plural'],
-  ['/trainer/gruppentest', 'group.title'],
-  ['/trainer/vergleich', 'compare.title'],
-  ['/trainer/gruppenbericht', 'compare.group.title'],
-  ['/trainer/heatmap', 'coachDash.heatmap.title'],
-  ['/trainer/nachweis', 'coachDash.proof.title'],
-  ['/cockpit', 'cockpit.title'],
+  ['/trainer/testtag', 'testDay.plural', ClipboardList],
+  ['/trainer/gruppentest', 'group.title', Users],
+  ['/trainer/vergleich', 'compare.title', ArrowLeftRight],
+  ['/trainer/gruppenbericht', 'compare.group.title', FileText],
+  ['/trainer/heatmap', 'coachDash.heatmap.title', Grid3x3],
+  ['/trainer/nachweis', 'coachDash.proof.title', ChartColumn],
+  ['/cockpit', 'cockpit.title', Gauge],
 ] as const
 
 /**
@@ -44,12 +45,10 @@ export function CoachScreen() {
           <DpaNotice />
           <CoachLimitLine />
           <AddAthleteButton className="mb-3 w-full sm:w-auto" />
-          {/* Werkzeuge: alle sichtbar, keine seitlich versteckten (Audit 16). */}
-          <nav aria-label={t('coachDash.title')} className="mb-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-            {TOOLS.map(([to, key]) => (
-              <Button key={to} asChild variant="outline" size="sm" className="min-w-0 hyphens-auto [overflow-wrap:anywhere] max-[359px]:rounded-[14px] max-[359px]:px-2 max-[359px]:text-[13px]">
-                <Link to={to}>{t(key)}</Link>
-            </Button>
+          {/* Werkzeuge: alle sichtbar, keine seitlich versteckten (Audit 16) — als Zeilen über die ganze Breite. */}
+          <nav aria-label={t('coachDash.title')} className="panel mb-3 divide-y divide-line px-4 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:divide-y-0">
+            {TOOLS.map(([to, key, Icon]) => (
+              <Row key={to} to={to} lead={<RowThumb><Icon aria-hidden /></RowThumb>} title={t(key)} />
             ))}
           </nav>
           {/* Personen verwalten liegt im Profil weit unten (Audit 6): von hier direkt dorthin. */}
