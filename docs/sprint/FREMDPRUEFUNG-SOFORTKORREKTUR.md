@@ -1,5 +1,39 @@
 # Fremdprüfung der Sofortkorrektur
 
+## Siebte Prüfung: `52cc0896` (Y1, geführter Erstabgleich, Löschung und Widerruf auf dem Server, Datenschutzerklärung)
+
+**Urteil: noch nicht ausliefern.** S1 und S2 verletzen die Entscheidungen 1 bis 3; offene Fehler bei Löschung und Widerruf gelten dort als P0.
+Fremde Daten kamen in keinem Fall automatisch in ein anderes Konto. Die bekannten Fehler des Serverteils `b6c4185a` sind hier nicht wiederholt.
+
+| Nr. | Schwere | Befund | Nachweis |
+|---|---|---|---|
+| S1 | hoch, vor der Auslieferung | **Ein Widerruf löscht die Angaben einer anderen Person.** Zwei Geräte desselben Kontos haben je eine erste Person `athlete-1` (A und B). Der Dokumentabgleich erkennt das und fragt; der Gesundheitsbereich prüft es nicht. Widerruft B eine Kategorie, löscht die App auf dem Server alle Zeilen von A in dieser Kategorie, und danach verliert auch As Gerät Einwilligung und Einträge. Einzelne Löschungen treffen niemand anderen (eindeutige Kennungen). Abhilfe: Gesundheit einer Person weder abgleichen noch löschen, solange ihr Anlagezeitpunkt vom Serverdokument abweicht. | echter Stapel mit Serverteil: 3 Zeilen → 1; As Gerät 2 Einträge → 0. Ohne Serverteil fällt As Einwilligung, die Zeilen bleiben |
+| S2 | hoch, vor der Auslieferung | **Ein noch offener Widerruf geht mit «Alle Daten löschen» verloren.** Er steht nur im Bestand, nicht in den Vermerken. Der nächste Abgleich holt die alte Einwilligung und die Einträge anderer Geräte zurück. Liegt hier kein Eintrag der Kategorie, fehlt auch die Warnung: `countDeletions` zählt Widerrufe nicht. Abhilfe: offene Widerrufe wie Löschungen vermerken und mitzählen. | echter Stapel, mit und ohne Serverteil |
+| S3 | mittel, neu durch Y1 | **Rückfrage ohne Ausweg:** Ein namenloser Athlet wurde hier geleert und anderswo geändert. Der einzige Knopf («Athleten vom Server holen») tut nichts, die Rückfrage bleibt. Die neue Bedingung für «hier geleert» steht vor der Wahl des Menschen (`take`). | echter Stapel |
+| S4 | mittel, schon vor diesem Stand, nicht in `main` | **Abgebrochener Teambeitritt sperrt den Abgleich.** Endet der erste Abgleich nach dem Beitritt, nachdem die Personen des Teams da sind (Seite zu, Netz weg), gilt der Bestand dauerhaft als «Team»: Arbeit im Team geht nicht hinaus, nach dem Verlassen kommt das Eigene nicht zurück. Es wird angezeigt; auf dem Server geht nichts verloren. | echter Stapel (dreimal unter Last), nachgestellt |
+| S5 | mittel ohne Serverteil, sonst keine Folge | Auf einem Server ohne die Funktionen bleibt beim Widerruf auch die Abschrift für den Trainer stehen, obwohl das Konto sie dort selbst löschen darf. Die App sagt ehrlich, dass nichts gelöscht ist. Entfällt, wenn die Migration zuerst eingespielt wird. | nachgestellt |
+| S6 | niedrig | Die Karte zum Erstabgleich sagt «Beide Seiten werden zusammengeführt». Nach einem Teambeitritt mit «In meinem eigenen Konto lassen» wird der hiesige Bestand ersetzt; war er nie abgeglichen, liegt er auch nicht im Konto. Der Ersatz selbst ist älter. | nachgestellt |
+
+**Datenschutzerklärung (de/en).** Löschung und Widerruf sind getrennt beschrieben. Nicht gedeckt:
+
+- «Ihre Einträge werden … danach in der Zweitschrift [gelöscht]»: stimmt wegen S2 nicht immer.
+- Die Sätze zu Nachweis, Sperre und erneuter Erlaubnis gelten erst mit dem Serverteil. Text und Migration gehören zusammen.
+- «90 Tage, danach automatisch gelöscht» (Nutzungsstatistik, älterer Satz): In den Migrationen ruft kein Zeitplan `purge_expired()` auf.
+- Geteilte Check-ins kommen nicht vor. Gelöschte Tage und «Serverstand löschen» nehmen sie nicht mit. Mit eingeschaltetem Bau-Schalter
+  `VITE_CHECKIN_SHARE` wäre der Text unvollständig.
+
+**Gehalten haben:** Kontowechsel (Vermerke und vorgemerktes «Zweitschrift löschen» von A wirken nie bei B), ohne Netz und Wiederholung,
+Abbruch mitten in der Personenlöschung, ein zweites Gerät mit altem Stand auch nach Abmelden, «Alle Daten löschen» nach einer Löschung,
+nicht zuordenbarer Bestand (keine Karte, kein Knopf), Server ohne die Funktionen (nichts als gelöscht gemeldet, nichts kommt zurück).
+
+**Geänderte Prüffälle:** keine Abschwächung. Der umgedrehte Fall in `drittpruefung` folgt Entscheidung 1.
+
+**Lauf.** 229 Prüffälle erfüllt (alle `*sofortkorrektur*`, `loeschung-widerruf`, `health*`, `sync*`); neu `tests/siebtpruefung-sofortkorrektur.spec.ts`, dort
+7 `test.fail` für die Mängel, jeder einzeln auf seinen Grund geprüft. Echter lokaler Stapel, selbst gebaut: ohne Serverteil Abschnitte 1, 4 bis 11, 14, 16 bis 19; mit
+Serverteil 12, 13, 15, 17, 19. Alle Sollwerte erfüllt; Abschnitt 6 zuerst zweimal nur 4 von 7 (S4), mit längerem Warten 7 von 7. Neu sind die Abschnitte 17 bis 19.
+Meldet Abschnitt 17 ohne Serverteil «BEHOBEN», heisst das nur, dass dort nichts gelöscht werden kann. `npm run lint` ohne Befund.
+Abschnitte 2 und 3 und die ganze Telefonreihe nicht gelaufen. Rechtlich ist der Text nicht geprüft.
+
 ## Sechste Prüfung: `1c11c7fd` (Z1 bis Z4 und das neu Hinzugekommene)
 
 **Urteil: technisch kein Hindernis mehr für die Auslieferung.** Z1 bis Z4 sind behoben. Offen bleibt die Entscheidung zu N2.
