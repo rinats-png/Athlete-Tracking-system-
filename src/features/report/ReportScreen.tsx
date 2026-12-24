@@ -1,3 +1,4 @@
+import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { SportHero } from '@/components/ui/SportHero'
 import { unvaluedAxis } from '@/domain/uncounted'
 import { basisSummary } from '@/domain/performanceView'
@@ -156,6 +157,11 @@ export function ReportScreen() {
    * nicht hergibt, hinterlässt damit keine Lücke in der Reihe.
    */
   let sectionNo = 0
+
+  // Unbekannte Kennung: sagen, dass es den Testtag nicht gibt, statt still das ganze Profil zu zeigen.
+  if (id && !assessment) {
+    return <ScreenHeader eyebrow={t('report.profileTitle')} title={t('testDay.notFound')} action={<Button asChild variant="outline" size="sm"><Link to="/bericht">{t('report.profileTitle')}</Link></Button>} />
+  }
 
   return (
     <div className="report mx-auto max-w-[820px]">
