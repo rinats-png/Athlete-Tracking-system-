@@ -393,7 +393,16 @@ export function GroupTestScreen() {
               <h2 className="section-title">{t('coach.athletes')} · {active.length}</h2>
               <ul className="mt-1 divide-y divide-line">
                 {active.map((a) => (
-                  <li key={a.id} className="py-2 text-[15px] [overflow-wrap:anywhere]"><PersonName name={nameOf(a.id)} /></li>
+                  <li key={a.id} className="py-2 text-[15px] [overflow-wrap:anywhere]">
+                    <PersonName name={nameOf(a.id)} />
+                    {/* Gesperrte stehen mit Grund da, wie nachher in der Eingabezeile. */}
+                    {locked.has(a.id) && (
+                      <span className="block text-[12px] text-ink-secondary">
+                        {t('kiosk.blocked')}
+                        {!consentStatus(a).mayRecord && ` · ${t(`consent.state.${consentStatus(a).state}`)}`}
+                      </span>
+                    )}
+                  </li>
                 ))}
               </ul>
             </Panel>
