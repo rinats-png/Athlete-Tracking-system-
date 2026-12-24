@@ -387,6 +387,18 @@ export function GroupTestScreen() {
             )}
           </Panel>
 
+          {/* Vor der Testwahl: wer in dieser Runde gemessen wird, mit Kennung bei gleichen Namen. */}
+          {!test && !lost && active.length > 0 && (
+            <Panel className="px-4 py-3" data-testid="group-roster">
+              <h2 className="section-title">{t('coach.athletes')} · {active.length}</h2>
+              <ul className="mt-1 divide-y divide-line">
+                {active.map((a) => (
+                  <li key={a.id} className="py-2 text-[15px] [overflow-wrap:anywhere]"><PersonName name={nameOf(a.id)} /></li>
+                ))}
+              </ul>
+            </Panel>
+          )}
+
           {lost && (
             <LostDay
               slug={slug}
