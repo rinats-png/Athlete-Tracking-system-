@@ -14,8 +14,8 @@ Alle früheren Sitzungen haben gesichert und die Arbeit eingestellt. Eine Ausnah
 
 | ID | Ziel | Schreibbereich | Basis | Stand | Nachweis | Nächster Schritt |
 |---|---|---|---|---|---|---|
-| SRV | Serverschutz alte Apps | `supabase/migrations`, `tests/real/serverschutz` | `cloud/serverschutz-alte-apps` 4414968d | in Nachbesserung | dritte Fremdprüfung nein (`cloud/abnahme-serverschutz` b8dea2a8) | nachbessern, erneut prüfen |
-| HOT | Sofortkorrektur ausgelieferte App | `cloud/sofortkorrektur` | 3a9e8cb7 | in Nachbesserung | Fremdprüfung nein (`cloud/abnahme-sofortkorrektur` 02886d01) | nachbessern, erneut prüfen |
+| SRV | Serverschutz alte Apps | `supabase/migrations`, `tests/real/serverschutz` | `cloud/serverschutz-alte-apps` 3653db6f | SQL geprüft, nicht abgenommen | vierte Fremdprüfung: kein zwingender SQL-Fund (`cloud/abnahme-serverschutz` 01f0eb78) | Einspielen erst mit App; Stufen B/C nach App mit Kopf; Kontolöschung bei gleichzeitigem Schreiben (`40P01`, Abo schon beendet) beheben |
+| HOT | Sofortkorrektur ausgelieferte App | `cloud/sofortkorrektur` | 15ac2204 | Durchgang am lokalen Stapel läuft | dritte Fremdprüfung: ja mit Bedingungen (`cloud/abnahme-sofortkorrektur` da4e943b) | Betreiber: Weg für Nie-Abgeglichene; Datenschutzerklärung nennt Löschen als Widerruf |
 | APP | F1, aufgehobene Eingaben, feste Personenkennung, F2 | `src/**` → `cloud/abgleich-abschluss` | `cloud/p0-a5-koerperwerte` e4caaf1c | läuft | Ausgangsstand nur vom Erbauer geprüft, AZ5 rot | Fremdprüfung |
 | INT | Zusammenführen, 2000 Zufallsläufe, echter Stapel | `cloud/integration` | — | wartet auf SRV und APP | — | Migrationsnummer 20261223100000 (doppelt) klären |
 | DSG | 106 Ansichten; Vergleiche 001–104 | `cloud/design-stand` ef36417b, `design-behebung-7` | — | pausiert | 2 Ansichten bestanden, 5 mit Mängeln, 1 nicht | behebung-7 prüfen; Entwurfsspalte |
