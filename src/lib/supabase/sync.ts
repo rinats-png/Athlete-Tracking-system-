@@ -103,6 +103,8 @@ export async function syncOnce(
   onPull: (athletes: StoredAthlete[], adopt: typeof adoptAthletes) => string[] | void,
   onSeries: (rows: SeriesRow[]) => number = () => 0,
   onPoolSwitch: () => StoredData = () => initialStore,
+  /** Für diesen namenlosen Athleten hat der Mensch den Serverstand gewählt. */
+  take?: string,
 ): Promise<SyncReport> {
   const supabase = await getSupabase()
   if (!supabase) return fail('offline')
@@ -160,12 +162,21 @@ export async function syncOnce(
   const local = new Map(store.athletes.map((a) => [a.id, a]))
 
   const incoming: StoredAthlete[] = []
+  // Ersetzt einen Platzhalter: Seine Zeitreihen müssen ganz kommen, auch wenn
+  // der Abgleichstand schon weiter ist.
+  const again = new Set<string>()
+  // Hier steht jemand anderes unter derselben Kennung: Zeitreihen nicht mischen.
+  const apart = new Set<string>()
   for (const [id, row] of remote) {
     // Der leere Platzhalter heisst wie der erste Athlet jedes Kontos. Er ist
-    // kein Stand, den es zu schützen gälte. In ein Team geht er nur ganz leer:
-    // Eigene Gesundheitsangaben gehören dort zu niemandem.
+    // kein Stand, den es zu schützen gälte. In ein Team geht er nur ohne
+    // eigene Gesundheitsangaben: Die gehören dort zu niemandem.
     const mine = local.get(id)
-    if (mine && (seen[id] || !isReplaceable(mine) || (uid !== me && carriesHealth(mine)))) continue
+    if (mine && !isBlankPlaceholder(mine)) continue
+    if (mine && uid !== me && carriesHealth(mine)) {
+      apart.add(id)
+      continue
+    }
     /*
      * Ein Bestand aus einer NEUEREN App-Fassung wird nicht angefasst. Ihn
      * herunterzurechnen hiesse, Felder wegzuwerfen, die diese Fassung nicht
@@ -176,12 +187,19 @@ export async function syncOnce(
     // Geprüft, nicht geglaubt: fehlende Felder bekommen ihre Vorgaben.
     const athlete = parseAthlete(row.document)
     if (!athlete) continue
+    // Selbst Eingetragenes wird nie still ersetzt.
+    if (mine && take !== id && !isReplaceable(mine, athlete)) {
+      conflicts.push(id)
+      apart.add(id)
+      continue
+    }
+    if (mine) again.add(id)
     incoming.push(athlete)
     seen[id] = row.updated_at
     pulled += 1
   }
   // Nicht Übernommenes gilt als ungesehen und wird unten zur Rückfrage.
-  if (incoming.length > 0) for (const id of onPull(incoming, adoptAthletes) ?? []) delete seen[id]
+  if (incoming.length > 0) for (const id of onPull(incoming, (current, rows) => adoptAthletes(current, rows, take)) ?? []) delete seen[id]
   // Der Bestand, den die Zeitreihen gleich treffen: lokal plus eben Geholtes.
   const athletesNow: StoredAthlete[] = [...store.athletes, ...incoming].filter((a) => !isBlankPlaceholder(a))
 
@@ -193,10 +211,10 @@ export async function syncOnce(
     .from('athlete_series')
     .select('athlete_id, kind, entry_id, day, payload, device_id, updated_at, deleted_at')
     .eq('owner_id', uid)
-  if (state.seriesSyncedAt) seriesQuery = seriesQuery.gt('updated_at', state.seriesSyncedAt)
+  if (state.seriesSyncedAt && again.size === 0) seriesQuery = seriesQuery.gt('updated_at', state.seriesSyncedAt)
   const { data: seriesRowsRemote, error: seriesError } = await seriesQuery
   if (seriesError) return { ok: false, pushed, pulled, seriesPushed, seriesPulled, conflicts, reason: 'unknown' }
-  const remoteSeries = (seriesRowsRemote ?? []) as SeriesRow[]
+  const remoteSeries = ((seriesRowsRemote ?? []) as SeriesRow[]).filter((r) => !apart.has(r.athlete_id) && (again.has(r.athlete_id) || (r.updated_at ?? '') > (state.seriesSyncedAt ?? '')))
 
   // Der Serverstand, gegen den die Grabsteine gerechnet werden: was der
   // Server jetzt hat (mindestens das eben Geholte). Bei einem bestehenden
@@ -207,7 +225,7 @@ export async function syncOnce(
 
   // Zeilen, die NICHT von diesem Gerät stammen, in den Bestand einarbeiten.
   // Eigene Zeilen kämen unverändert zurück — nur Arbeit, keine Information.
-  const foreign = remoteSeries.filter((r) => r.device_id !== device)
+  const foreign = remoteSeries.filter((r) => r.device_id !== device || again.has(r.athlete_id))
   if (foreign.length > 0) seriesPulled = onSeries(foreign)
 
   // --- 3. Dokumente schreiben -------------------------------------------------

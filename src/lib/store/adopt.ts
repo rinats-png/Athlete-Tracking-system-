@@ -1,33 +1,51 @@
 import type { StoredAthlete, StoredData } from './localStore'
 import { isBlankPlaceholder, noneIn } from './placeholder'
+import { emptyAthlete } from './schema'
 
 /**
  * Athleten vom Server in den Bestand aufnehmen. Eigene Datei, damit sie erst
  * mit dem Abgleich geladen wird und nicht im Startpaket liegt.
  */
 
+/** Stand des Einstiegs und Anzeige gehören zum Gerät, nicht zur Person. */
+const DEVICE_FIELDS = ['onboardingCompletedAt', 'onboardingStep', 'locale', 'unitSystem']
+
+/** Hier selbst Eingetragenes im Profil, das beim Server anders (oder nicht) steht. */
+function differsInProfile(a: StoredAthlete, server?: StoredAthlete): boolean {
+  const blank = emptyAthlete().profile as Record<string, unknown>
+  const theirs = (server?.profile ?? {}) as Record<string, unknown>
+  return Object.entries(a.profile).some(([key, value]) => {
+    const text = JSON.stringify(value)
+    return !DEVICE_FIELDS.includes(key) && text !== JSON.stringify(blank[key]) && text !== JSON.stringify(theirs[key])
+  })
+}
+
 /**
- * Trägt höchstens Profil und Einstellungen: Der gleichnamige Athlet vom
- * Server darf ihn ersetzen. Strenger als {@link isBlankPlaceholder}, denn hier
- * ginge der Rest verloren. Gesundheitsangaben prüft {@link carriesHealth}.
+ * Trägt nichts selbst Eingetragenes, das verloren ginge: Der Athlet vom Server
+ * darf ihn ohne Rückfrage ersetzen. Strenger als {@link isBlankPlaceholder}.
+ * Gesundheitsangaben prüft {@link carriesHealth}.
  */
-export const isReplaceable = (a: StoredAthlete): boolean =>
+export const isReplaceable = (a: StoredAthlete, server?: StoredAthlete): boolean =>
   isBlankPlaceholder(a) &&
   !a.notes &&
+  !differsInProfile(a, server) &&
   a.consent.grantedAt == null &&
   noneIn([a.activities, a.trainingBlocks, a.planTemplates, a.customExercises, a.focuses])
 
 /** Gesundheitsangaben und Peak Weeks stehen in keinem Dokument und überstehen den Ersatz. */
 export const carriesHealth = (a: StoredAthlete): boolean => a.peakWeeks.length > 0 || Object.values(a.health).some((v) => (Array.isArray(v) ? v.length > 0 : v != null))
 
-/** `refused`: dort steht inzwischen etwas, das nicht ersetzt werden darf. */
-export function adoptAthletes(current: StoredData, incoming: StoredAthlete[]): { store: StoredData; refused: string[] } {
+/**
+ * `refused`: dort steht inzwischen etwas, das nicht ersetzt werden darf.
+ * `take`: Für diesen Athleten hat der Mensch den Serverstand gewählt.
+ */
+export function adoptAthletes(current: StoredData, incoming: StoredAthlete[], take?: string): { store: StoredData; refused: string[] } {
   const refused: string[] = []
   const fresh: StoredAthlete[] = []
   for (const a of incoming) {
     const mine = current.athletes.find((x) => x.id === a.id)
     if (!mine) fresh.push(a)
-    else if (isReplaceable(mine)) fresh.push({ ...a, health: mine.health, peakWeeks: mine.peakWeeks })
+    else if (isReplaceable(mine, a) || (take === a.id && isBlankPlaceholder(mine))) fresh.push({ ...a, health: mine.health, peakWeeks: mine.peakWeeks })
     else refused.push(a.id)
   }
   if (fresh.length === 0) return { store: current, refused }
@@ -35,6 +53,7 @@ export function adoptAthletes(current: StoredData, incoming: StoredAthlete[]): {
   // Athleten kommen — sonst stünde neben dem Teambestand ein namenloser.
   const kept = current.athletes.filter((a) => !fresh.some((f) => f.id === a.id) && (!isReplaceable(a) || carriesHealth(a)))
   const athletes = [...kept, ...fresh]
-  const activeAthleteId = athletes.some((a) => a.id === current.activeAthleteId) ? current.activeAthleteId : athletes[0].id
+  const active = athletes.find((a) => a.id === current.activeAthleteId)
+  const activeAthleteId = active && !isBlankPlaceholder(active) ? active.id : fresh[0].id
   return { store: { ...current, athletes, activeAthleteId }, refused }
 }

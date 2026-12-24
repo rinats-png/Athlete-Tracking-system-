@@ -647,7 +647,7 @@
     "importFailed": "Filen kunde inte läsas.",
     "loadDemo": "Ladda demodata",
     "reset": "Radera alla data",
-    "resetConfirm": "Verkligen radera allt?",
+    "resetConfirm": "Verkligen radera allt? Det som redan finns på servern ligger kvar där och kommer tillbaka med ”Synkronisera nu”, även hälsouppgifter som du har raderat en och en.",
     "resetYes": "Ja, radera",
     "importError": {
       "invalid_json": "Filen är inte giltig JSON. Välj den oförändrade exportfilen.",

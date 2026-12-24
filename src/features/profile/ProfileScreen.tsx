@@ -25,6 +25,7 @@ import { AnalyticsConsentSetting } from '@/features/shared/AnalyticsConsent'
 import { AdminLink } from '@/features/admin/AdminLink'
 import { CoachPushPanel } from '@/features/push/CoachPushPanel'
 import { provisionalFormulas } from '@/domain/formulaRegistry'
+import { noteCleared } from '@/lib/supabase/storeClaim'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { introEnabled, setIntroEnabled } from '@/features/intro/introPreference'
 import { ageFromBirthDate, formatDate } from '@/lib/format'
@@ -431,6 +432,7 @@ export function ProfileScreen() {
                       size="sm"
                       onClick={() => {
                         resetAll()
+                        void noteCleared().catch(() => {})
                         setConfirmReset(false)
                       }}
                     >

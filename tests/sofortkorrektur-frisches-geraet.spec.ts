@@ -5,6 +5,7 @@ import { expect, test } from '@playwright/test'
 import { build } from 'vite'
 import { emptyData } from '../src/lib/store/schema'
 import { HEALTH_CONSENT_VERSION } from '../src/lib/store/schema'
+import { mergeSeries } from '../src/lib/supabase/series'
 import { grantConsent, hasConsent, withdrawConsent } from '../src/domain/health'
 
 /** Alle Angaben sind erfunden, der Server ist nachgestellt (wie in drittpruefung-sofortkorrektur.spec.ts). */
@@ -145,13 +146,17 @@ async function geraet(name: string, key: any, versatz = 0) {
 test.describe('Frisches Gerät', () => {
   const adopt = async () => (await import('../src/lib/store/adopt')).adoptAthletes
   /** Wie der Bildschirm: übernimmt, was `syncOnce` holt. */
-  const dokumente = async (g: { d: any }) => {
+  const dokumente = async (g: { d: any }, holen?: string) => {
     const uebernehmen = await adopt()
-    const r = await modul.syncOnce(g.d, (rein: any[]) => {
-      const n = uebernehmen(g.d, rein)
+    const reihen = (zeilen: any[]) => {
+      g.d = { ...g.d, athletes: g.d.athletes.map((a: any) => mergeSeries(a, zeilen).athlete) }
+      return zeilen.length
+    }
+    const r = await modul.syncOnce(g.d, (rein: any[], adopt: any = uebernehmen) => {
+      const n = adopt(g.d, rein)
       g.d = n.store
       return n.refused
-    })
+    }, reihen, () => g.d, holen)
     await warten()
     return r
   }
@@ -192,6 +197,50 @@ test.describe('Frisches Gerät', () => {
       expect(h.d.athletes[0]).toMatchObject(feld)
     }
     expect(s.tabellen.athlete_documents.map((z) => z.document.name)).toEqual(['Person A'])
+  })
+
+  test('selbst eingetragenes Profil: erst Rückfrage ohne Vermischung, dann holt die Wahl alles', async () => {
+    const s = server('a')
+    stelle(s)
+    neuesGeraet()
+    const d = bestand() as any
+    d.athletes[0].diary = [{ id: 'd1', day: '2026-12-01', energy: 3, createdAt: AT, updatedAt: AT }]
+    d.athletes[0].profile.birthDate = '1990-01-01'
+    await dokumente({ d })
+    neuesGeraet()
+    const g = { d: emptyData() as any }
+    Object.assign(g.d.athletes[0].profile, { birthDate: '1990-01-01', goal: 'erfundenes Ziel' })
+    g.d.athletes[0].health.symptoms = [beschwerde('hier')]
+    for (let i = 0; i < 2; i++) {
+      expect((await dokumente(g)).conflicts).toEqual(['athlete-1'])
+      expect(g.d.athletes.map((a: any) => [a.name, a.profile.goal, a.diary.length])).toEqual([['', 'erfundenes Ziel', 0]])
+    }
+    expect((await dokumente(g, 'athlete-1')).conflicts).toEqual([])
+    expect(g.d.athletes.map((a: any) => [a.name, a.diary.length, a.health.symptoms.length])).toEqual([['Person A', 1, 1]])
+    expect(s.tabellen.athlete_documents.map((z) => z.document.name)).toEqual(['Person A'])
+  })
+
+  test('gleiche Angaben im Profil sind kein Grund zur Rückfrage', async () => {
+    const s = await aufDemServer()
+    s.tabellen.athlete_documents[0].document.profile.birthDate = '1990-01-01'
+    const g = { d: emptyData() as any }
+    Object.assign(g.d.athletes[0].profile, { birthDate: '1990-01-01', onboardingCompletedAt: AT, locale: 'en' })
+    expect((await dokumente(g)).conflicts).toEqual([])
+    expect(g.d.athletes.map((a: any) => a.name)).toEqual(['Person A'])
+  })
+
+  test('nach dem Löschen ohne früheren Abgleich gehört Neues dem angemeldeten Konto, ohne Anmeldung niemandem', async () => {
+    const s = server('a') as any
+    stelle(s)
+    for (const konto of ['a', null]) {
+      speicher = new Map([['kydon.store.owner', JSON.stringify({ id: 'fremd', proven: false })]])
+      s.auth.getSession = async () => ({ data: { session: konto && { user: { id: konto } } } })
+      modul.clearData()
+      await modul.noteCleared()
+      const g = { d: emptyData() as any }
+      g.d.athletes[0].name = 'neu getippt'
+      expect((await dokumente(g)).reason).toBe(konto ? null : 'unknown_store')
+    }
   })
 
   test('Eingabe während des Holens: nichts geht verloren, es wird gefragt', async () => {

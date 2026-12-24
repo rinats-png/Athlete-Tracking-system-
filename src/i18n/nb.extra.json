@@ -647,7 +647,7 @@
     "importFailed": "Filen kunne ikke leses.",
     "loadDemo": "Last inn demodata",
     "reset": "Slett alle data",
-    "resetConfirm": "Virkelig slette alt?",
+    "resetConfirm": "Virkelig slette alt? Det som allerede ligger på serveren, blir der og kommer tilbake med «Synkroniser nå», også helseoppføringer du har slettet enkeltvis.",
     "resetYes": "Ja, slett",
     "importError": {
       "invalid_json": "Filen er ikke gyldig JSON. Velg den uendrede eksportfilen.",

@@ -647,7 +647,7 @@
     "importFailed": "Het bestand kon niet worden gelezen.",
     "loadDemo": "Demodata laden",
     "reset": "Alle gegevens verwijderen",
-    "resetConfirm": "Werkelijk alles verwijderen?",
+    "resetConfirm": "Werkelijk alles verwijderen? Wat al op de server staat, blijft daar en komt terug met “Nu synchroniseren”, ook gezondheidsgegevens die je afzonderlijk hebt verwijderd.",
     "resetYes": "Ja, verwijderen",
     "importError": {
       "invalid_json": "Het bestand is geen geldige JSON. Kies het ongewijzigde exportbestand.",

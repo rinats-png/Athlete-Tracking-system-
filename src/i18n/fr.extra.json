@@ -647,7 +647,7 @@
     "importFailed": "Le fichier n'a pas pu être lu.",
     "loadDemo": "Charger les données de démo",
     "reset": "Supprimer toutes les données",
-    "resetConfirm": "Vraiment tout supprimer ?",
+    "resetConfirm": "Vraiment tout supprimer ? Ce qui se trouve déjà sur le serveur y reste et revient avec « Synchroniser maintenant », y compris les entrées de santé supprimées une à une.",
     "resetYes": "Oui, supprimer",
     "importError": {
       "invalid_json": "Le fichier n'est pas un JSON valide. Choisis le fichier d'export non modifié.",

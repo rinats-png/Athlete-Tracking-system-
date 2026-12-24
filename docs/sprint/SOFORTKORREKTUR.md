@@ -66,8 +66,7 @@ Ablauf in der App geht über Export und Import.
 Beide Fehler stammen aus `main` und wurden zuerst am echten Stapel nachgestellt (`tests/real/sofortkorrektur/echte-app.mjs`, Abschnitt 8).
 
 - **W1, frisches Gerät holt den ersten Athleten nicht.** Der leere Platzhalter heisst wie der erste Athlet jedes Kontos. Er gilt
-  beim Holen nicht mehr als vorhanden (`src/lib/store/adopt.ts`). Ersetzt wird er nur, wenn er höchstens Profil und Einstellungen trägt;
-  dann gilt das Profil vom Server. Hiesige Gesundheitsangaben und Peak Weeks bleiben stehen. Steht dort mehr, bleibt es liegen.
+  beim Holen nicht mehr als vorhanden (`src/lib/store/adopt.ts`). Ersetzt wird er nur, wenn er nichts Abweichendes trägt (Abschnitt 0d). Hiesige Gesundheitsangaben und Peak Weeks bleiben stehen. Steht dort mehr, bleibt es liegen.
 - **W2, Gesundheitsangaben kommen ohne Dokumentenabgleich nicht an.** Der Gesundheitsabgleich legt die Gerätekennung jetzt selbst
   an (`device.ts`). Zeilen ohne Kennung aus der früheren Fassung werden einmal nachgeholt, aber nur in Kategorien, in die hier nie
   eingewilligt wurde: Sonst käme eine eigene Löschung zurück. In widerrufene Kategorien kommt vom Server nichts zurück.
@@ -75,8 +74,22 @@ Beide Fehler stammen aus `main` und wurden zuerst am echten Stapel nachgestellt 
   alles wieder. Folge: Was auf dem Server liegt, kommt mit dem nächsten Abgleich zurück, auch einzeln Gelöschtes (Abschnitt 3).
 - **Hinweis «fremd»:** rät zuerst zu einem anderen Gerät und nennt das Leeren erst, wenn die andere Person hier exportiert hat.
 
-**Rest:** Trägt ein namenloser Athlet hier nur Notizen, Pläne oder Aktivitäten, wird der vom Server weiterhin nicht geholt, ohne
-Rückfrage. Früher verpasste Peak Weeks und Einträge in Kategorien mit eigener Einwilligung holt nur ein frisches Gerät. W3 bleibt.
+## 0d. Nach der fünften Prüfung (`a2808b60`)
+
+- **Z1, Löschen ohne Abmelden sperrte den Abgleich.** `clearData` behält, gegen welches Konto abgeglichen wurde; dazu vermerkt
+  `noteCleared` das angemeldete Konto, auch wenn nie abgeglichen wurde. Ohne Anmeldung wird nichts vermerkt.
+- **Z2, Selbst Eingetragenes im Profil wurde still ersetzt.** Weicht hier etwas ab (auch Notizen, Pläne, Aktivitäten), wird gefragt.
+  Bis zur Antwort bleibt beides stehen, auch die Zeitreihen mischen sich nicht. «Athleten vom Server holen» ersetzt den namenlosen
+  Athleten auf Wunsch; Hochladen wird dort nicht angeboten, es ersetzte einen ganzen Athleten durch fast nichts. Gleiche Angaben,
+  Einstiegsstand, Sprache und Masseinheit lösen keine Frage aus.
+- **Z3, unter der früheren Fassung geleert:** Ein leerer Platzhalter gilt nie als «gesehen»; Zeitreihen kommen dann ganz, auch
+  eigene Zeilen. Gesundheitsangaben werden einmal nachgeholt, wo hier nie eingewilligt wurde.
+- **Z4, Gesundheit vor den Dokumenten:** Der Abgleich merkt sich Athleten, die es hier noch nicht gibt, und holt ihre Angaben nach.
+- **Text beim Löschen** (8 Sprachen): Was auf dem Server liegt, kommt mit «Jetzt abgleichen» zurück, auch einzeln gelöschte Gesundheitseinträge.
+
+**Rest:** Einzeln gelöschte Gesundheitseinträge kommen nach dem Leeren zurück (R1, ein `test.fail`). Früher verpasste Peak Weeks und
+Einträge in Kategorien mit eigener Einwilligung holt nur ein frisch geleertes Gerät. Hat der Server nur Athleten mit anderer Kennung,
+bleibt ein namenloser mit eigenen Profilangaben daneben stehen. W3 bleibt.
 
 ## 1. Wem der Bestand gehört
 
@@ -163,13 +176,13 @@ auf ein neues Gerät zurück. Von Hand hilft nur «Zweitschrift löschen» (entf
 
 Keine Selbstabnahme; eine erneute unabhängige Prüfung steht aus.
 
-- Ganze Telefonreihe gegen den Produktionsbau, `--trace off`: Exitcode 0, **1695 bestanden, 0 rot,
-  7 übersprungen**; drei der bestandenen Fälle sind als `test.fail` markierte offene Reste (R4, R5, N2). Darin `health-photos.spec.ts:68` und `trainingFocus.spec.ts:171`, beide unverändert.
+- Ganze Telefonreihe gegen den Produktionsbau, `--trace off`: Exitcode 0, **1726 bestanden, 0 rot,
+  7 übersprungen**; vier der bestandenen Fälle sind als `test.fail` markierte offene Reste (R1, R4, R5, N2). Darin `health-photos.spec.ts:68` und `trainingFocus.spec.ts:171`, beide unverändert.
 - `scripts/cloud/bau.sh` fehlt hier und wurde nur benutzt, nicht eingecheckt. Server: Platzhalter-Adresse, nachgestellt.
 - `npm run lint`, `checkLocale` (7 Sprachen gegen Deutsch): ohne Befund.
 - `npm run security` ist **rot**: `npm audit` meldet Funde in Abhängigkeiten, die dieser Zweig nicht ändert.
-- Durchgang am echten lokalen Stapel (nur Migrationen von `main`, Netz ohne Ausgang): 47 von 47, W1 und W2 behoben, W3 offen;
+- Durchgang am echten lokalen Stapel (nur Migrationen von `main`, Netz ohne Ausgang): 52 von 52, W1, W2, Z1 und Z2 behoben (Z3 und Z4 nur nachgestellt), W3 offen;
   die Gegenprobe mit der Fassung von `main` zeigt W1 und W2 weiterhin.
-- Das Startpaket misst 1099,3 KB bei einer Grenze von 1100 KB: Es ist praktisch voll.
+- Das Startpaket misst 1099,8 KB bei einer Grenze von 1100 KB: Es ist praktisch voll.
 - Nicht geprüft: Tablet, Quer- und Desktopprofil, Safari, Firefox, Handy-Tastaturen, Edge Functions, Dateiablage.
   Die neuen Texte hat niemand muttersprachlich gelesen.

@@ -1416,6 +1416,8 @@
     "conflictTitle": "États divergents",
     "conflictBody": "Cet athlète a été modifié sur un autre appareil. KYDON n'a rien écrasé — les deux états sont intacts. Sauvegarde d'abord ton export, puis décide.",
     "conflictKeepLocal": "Envoyer ce dossier",
+    "conflictNameless": "Le serveur contient déjà un athlète de ce compte, et autre chose est saisi ici. KYDON n'a rien écrasé. Si tu le récupères, il remplace ce que tu as saisi ici dans le profil, les notes et les plans. Les données de santé de cet appareil sont conservées.",
+    "conflictTakeServer": "Récupérer l'athlète du serveur",
     "conflictExplain": "L'état du serveur est remplacé. L'autre sens — récupérer l'état du serveur — passe par l'export, « tout supprimer » et une nouvelle synchronisation.",
     "whatLeaves": "Sont transférés : mesures, profil, notes, priorités d'entraînement, ainsi que journal, séances, décisions et repas — ces derniers entrée par entrée, pas en un seul document. Votre mot de passe n'est jamais transféré."
   },

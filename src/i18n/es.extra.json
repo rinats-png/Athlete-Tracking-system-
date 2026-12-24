@@ -647,7 +647,7 @@
     "importFailed": "El archivo no pudo leerse.",
     "loadDemo": "Cargar datos de demo",
     "reset": "Borrar todos los datos",
-    "resetConfirm": "¿Borrar todo de verdad?",
+    "resetConfirm": "¿Borrar todo de verdad? Lo que ya está en el servidor se queda allí y vuelve con «Sincronizar ahora», incluidas las entradas de salud que borraste una a una.",
     "resetYes": "Sí, borrar",
     "importError": {
       "invalid_json": "El archivo no es JSON válido. Elige el archivo de exportación sin modificar.",

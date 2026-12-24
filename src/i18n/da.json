@@ -1416,6 +1416,8 @@
     "conflictTitle": "Afvigende tilstand",
     "conflictBody": "Denne atlet blev ændret på en anden enhed. KYDON har intet overskrevet — begge tilstande er intakte. Gem først din eksport, og beslut derefter.",
     "conflictKeepLocal": "Send denne journal",
+    "conflictNameless": "Der ligger allerede en atlet fra denne konto på serveren, og her står noget andet. KYDON har intet overskrevet. Henter du atleten, erstatter den det, du har indtastet her i profil, noter og planer. Sundhedsoplysninger på denne enhed bliver.",
+    "conflictTakeServer": "Hent atlet fra serveren",
     "conflictExplain": "Serverens tilstand erstattes. Den anden vej — at hente serverens tilstand — går via eksport, “slet alt” og en ny synkronisering.",
     "whatLeaves": "Overføres: målinger, profiloplysninger, noter, træningsfokus samt dagbog, pas, beslutninger og måltider — de sidste som enkelte poster, ikke som ét helt dokument. Din adgangskode overføres aldrig."
   },

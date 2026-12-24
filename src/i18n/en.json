@@ -1416,6 +1416,8 @@
     "conflictTitle": "Diverging state",
     "conflictBody": "This athlete was changed on another device. KYDON overwrote nothing — both states are intact. Save your export first, then decide.",
     "conflictKeepLocal": "Upload this record",
+    "conflictNameless": "The server already holds an athlete of this account, and something else is entered here. KYDON overwrote nothing. If you fetch the athlete, it replaces what you entered here in the profile, notes and plans. Health entries on this device stay.",
+    "conflictTakeServer": "Fetch athlete from server",
     "conflictExplain": "The server state is replaced. The other direction — fetching the server state — goes through export, “delete everything” and a fresh sync.",
     "whatLeaves": "Transferred: measurements, profile details, notes, training focus, plus diary, workouts, decisions and meals — the latter as individual entries, not one whole document. Your password is never transferred."
   },

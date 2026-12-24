@@ -1416,6 +1416,8 @@
     "conflictTitle": "Estado divergente",
     "conflictBody": "Este atleta se modificó en otro dispositivo. KYDON no ha sobrescrito nada — ambos estados están intactos. Guarda primero tu exportación y luego decide.",
     "conflictKeepLocal": "Subir este registro",
+    "conflictNameless": "En el servidor ya hay un atleta de esta cuenta y aquí figura otra cosa. KYDON no ha sobrescrito nada. Si lo descargas, sustituye lo que has introducido aquí en el perfil, las notas y los planes. Los datos de salud de este dispositivo se conservan.",
+    "conflictTakeServer": "Descargar atleta del servidor",
     "conflictExplain": "El estado del servidor se sustituye. La otra dirección — descargar el estado del servidor — pasa por exportar, «borrar todo» y una sincronización nueva.",
     "whatLeaves": "Se transfieren mediciones, datos de perfil, notas, enfoques de entrenamiento, además de diario, sesiones, decisiones y comidas — estas últimas como entradas individuales, no como un documento completo. Tu contraseña nunca se transfiere."
   },
