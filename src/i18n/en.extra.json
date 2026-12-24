@@ -685,12 +685,14 @@
       "open": "open",
       "pattern": "Pattern of the group",
       "patternBody": "{{open}} of {{covered}} sit below the requirement on “{{axis}}”.",
+      "noNorm": "No finding possible: these axes have no reviewed norm, only orientation from group comparison.",
+      "patternOrientation": "Orientation from group comparison: {{open}} of {{covered}} are below the middle of the comparison group on “{{axis}}”.",
       "noPattern": "No pattern: no axis where at least {{min}} athletes and half of those rated sit below the requirement.",
       "noReference": "not rated",
       "general": "No discipline",
       "athletes_one": "{{count}} athlete",
       "athletes_other": "{{count}} athletes",
-      "method": "Open means: demand from {{req}} and a reviewed norm that places the value in the lower quarter (up to P{{score}}). KYDON rule, not scientifically reviewed: A pattern means at least {{min}} athletes and half of those rated. The denominator always stands next to it. The heatmap shows the pattern; what to do with it is the coach's call.",
+      "method": "Open means: demand from {{req}} and a reviewed norm that places the value in the lower quarter. KYDON rule, not scientifically reviewed: A pattern means at least {{min}} athletes and half of those rated. The denominator always stands next to it. The heatmap shows the pattern; what to do with it is the coach's call. Without a reviewed norm, an axis below the middle of the comparison group is shown as “orientation from group comparison”, not as open.",
       "empty": "Once two athletes are measured, the heatmap appears here."
     },
     "proof": {
@@ -706,7 +708,7 @@
       "perAthlete": "Per athlete",
       "perTest": "Per test",
       "compared": "compared",
-      "bestGain": "Largest proven gain",
+      "bestGain": "Verified improvement",
       "print": "Print proof",
       "caveat": "Proven here means: larger than the athlete's usual variation in this test, estimated from at least four measurements before. That something changed while someone was coached is an observation — not a cause. The drops are listed for the same reason as the gains.",
       "empty": "Without two measurements of the same test within twelve months there is nothing to prove.",
@@ -3243,7 +3245,7 @@
       "reference": "Percentile against the reference",
       "age_one": "Test {{count}} day ago",
       "age_other": "Test {{count}} days ago",
-      "open": "below the reference midpoint with a high requirement",
+      "open": "open to the requirement (reviewed norm)",
       "personal": "{{percent}} % of your personal best",
       "unvalued": "measured, no value"
     },
@@ -3257,7 +3259,7 @@
       "next": "Recommended next test",
       "none": "Cannot be determined yet.",
       "gapNote": "“{{level}}” in the current profile",
-      "gapNone": "No axis with a high requirement below the reference midpoint.",
+      "gapNone": "No axis is currently rated open to the requirement.",
       "changeNone": "No proven change yet."
     },
     "links": {
@@ -3305,7 +3307,7 @@
       "results": "New measurements"
     },
     "win": {
-      "title": "Biggest proven progress",
+      "title": "Verified gain",
       "beyond": "above measurement noise (limit {{limit}})",
       "note": "Compared with your measurements before in the same test."
     },
@@ -3327,7 +3329,7 @@
       "due": "Due"
     },
     "drop": {
-      "title": "Biggest proven drop"
+      "title": "Verified drop"
     },
     "change": {
       "title": "Change this week"
@@ -3507,7 +3509,7 @@
     "sessions": {
       "title": "Sessions",
       "none": "With the chosen days and the available data, no session results.",
-      "noGap": "Your values do not currently show a gap. A comparison that is for orientation only is not enough for that."
+      "noGap": "No axis is currently up for choice, neither from a reviewed norm nor as orientation from group comparison."
     },
     "session": {
       "line": "{{day}} · {{intent}}",
@@ -3575,7 +3577,7 @@
     },
     "focus": {
       "title": "Choose a focus",
-      "hint": "Several axes are open. KYDON does not pick one of them, you decide.",
+      "hint": "Several axes are up for choice. KYDON picks none of them; you decide.",
       "first": "Choose a focus first, then the suggestion is built."
     }
   },
@@ -5758,6 +5760,7 @@
       "fit_match": "Built for your sport (programme catalogue assignment).",
       "fit_supports": "Trains an ability your sport strongly demands.",
       "gap": "Targets an evidenced gap: {{dimension}} (a placement, not a claim of effect).",
+      "gap_orientation": "Targets {{dimension}} — orientation from group comparison, not a finding.",
       "phase_event": "Fits the phase before your competition ({{weeks}} weeks left).",
       "phase_base": "Fits a build or base phase (no competition in the next 12 weeks).",
       "phase_other": "Meant for a different phase than your current one.",

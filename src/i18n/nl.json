@@ -1147,6 +1147,7 @@
     "requirement": "Eis",
     "yours": "Jouw niveau",
     "open": "open",
+    "orientation": "Oriëntatie uit groepsvergelijking",
     "evidence_one": "uit {{count}} meting",
     "evidence_other": "uit {{count}} metingen",
     "noDiscipline": "Zonder gekozen discipline is er geen eis om het profiel tegen af te lezen. Kies er een in je profiel.",
@@ -1156,7 +1157,7 @@
     "unweighted": "Metrische assen zonder eisniveau, dus niet gerangschikt:",
     "where": "Wat daaruit volgt, is jouw beslissing — met je trainer.",
     "all": "Alle assen",
-    "method": "De volgorde is die van het profiel, geen rangorde: percentielen uit verschillende vergelijkingsgroepen kun je niet tegen elkaar rangschikken. ‘Open’ is een regel van KYDON zonder studiebron: eis vanaf {{req}} en een getoetste norm die de waarde in het onderste kwart plaatst (tot P{{score}}).",
+    "method": "De volgorde is die van het profiel, geen rangorde: percentielen uit verschillende vergelijkingsgroepen kun je niet tegen elkaar rangschikken. ‘Open’ is een regel van KYDON zonder studiebron: eis vanaf {{req}} en een getoetste norm die de waarde in het onderste kwart plaatst. Zonder getoetste norm staat een as onder het midden van de vergelijkingsgroep er als ‘oriëntatie uit groepsvergelijking’, niet als open.",
     "unrated": "Gemeten, maar zonder niveau:",
     "group": "Vergelijkingsgroep: {{group}}"
   },
@@ -1749,7 +1750,7 @@
     "gap": {
       "title": "Open ten opzichte van de eis",
       "body": "In het huidige profiel is deze as ingedeeld als ‘{{level}}’, bij een hoge eis van de discipline. Een meetbare kloof is geen oorzaak van de wedstrijdprestatie.",
-      "none": "In het huidige profiel plaatst geen getoetste norm een as met een hoge eis in het onderste kwart.",
+      "none": "Op dit moment is geen as als open ten opzichte van de eis ingedeeld.",
       "open": "Naar het prestatieprofiel",
       "unknown": "Nog niet te bepalen."
     },
@@ -2351,6 +2352,8 @@
     },
     "pattern": {
       "body": "Bij {{open}} van {{covered}} atleten ligt «{{axis}}» onder de eis van de discipline. Dat is een waarneming over de groep, geen oorzaak.",
+      "orientation": "Oriëntatie uit groepsvergelijking: {{open}} van {{covered}} liggen bij ‘{{axis}}’ onder het midden van de vergelijkingsgroep.",
+      "noNorm": "Geen bevinding mogelijk: voor deze assen is er geen getoetste norm, alleen de oriëntatie uit groepsvergelijking.",
       "none": "Geen patroon: geen as waarop minstens 4 atleten en de helft van de ingedeelden onder de eis liggen.",
       "title": "Patroon in het team",
       "unknown": "Nog niet te bepalen."

@@ -35,6 +35,7 @@ export function CoachRecommendation({ discipline, gate, gap, mode, focus, onFocu
   const changeMaxAge = (next: MaxAgeSettings) => saveCoachMaxAge(next)
   // Bei mehreren offenen Achsen wählt der Mensch; die Wahl gilt nur auf diesem Bildschirm.
   const open = useMemo(() => openDimensions(gap), [gap])
+  const orientiert = gap.ranked.filter((r) => r.orientation && r.dimension != null)
 
   const result = useMemo(() => {
     if (!index) return null
@@ -111,6 +112,11 @@ export function CoachRecommendation({ discipline, gate, gap, mode, focus, onFocu
         </button>
         <CoachMaxAgeSheet open={maxAgeOpen} onClose={() => setMaxAgeOpen(false)} settings={maxAge} onChange={changeMaxAge} slugs={result.tests.map((r) => r.slug)} />
       </div>
+      {orientiert.length > 0 && (
+        <p className="border-t border-line px-4 py-3 text-[13px] text-ink-secondary" data-testid="coach-orientation">
+          {t('lever.orientation')}: {orientiert.map((r) => t(`dimensions.${r.dimension}`)).join(', ')}
+        </p>
+      )}
       {open.length > 1 && (
         <div className="border-t border-line px-4 py-3">
           <FocusChips options={open} value={focus ? [focus] : []} onToggle={(d) => onFocus(focus === d ? null : d)} />

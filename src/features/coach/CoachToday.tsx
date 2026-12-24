@@ -198,14 +198,14 @@ export function CoachToday() {
             {today.pattern && mixed && <p className="mt-1 text-[12px] text-ink-secondary">{sportName(today.pattern.disciplineId)}</p>}
             {today.pattern ? (
               <p className="mt-1.5 text-[14px] leading-relaxed">
-                {t('coachToday.pattern.body', {
+                {t(today.pattern.orientation ? 'coachToday.pattern.orientation' : 'coachToday.pattern.body', {
                   open: today.pattern.openCount,
                   covered: today.pattern.covered,
                   axis: axisLabel(today.pattern.axisId, t, locale),
                 })}
               </p>
             ) : (
-              <p className="mt-1.5 text-[14px] leading-relaxed text-ink-secondary">{today.patternKnown ? t('coachToday.pattern.none') : today.patternUnrated > 0 ? t('overview.unrated', { count: today.patternUnrated }) : t('coachToday.pattern.unknown')}</p>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-ink-secondary">{today.patternKnown ? t('coachToday.pattern.none') : today.patternUnrated > 0 ? t('overview.unrated', { count: today.patternUnrated }) : today.matrix ? t('coachToday.pattern.noNorm') : t('coachToday.pattern.unknown')}</p>
             )}
           </section>
 

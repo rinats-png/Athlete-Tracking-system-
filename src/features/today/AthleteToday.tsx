@@ -133,6 +133,8 @@ function TodayWithData({ today, focus, plan, block, locked, day }: {
   locked: ReturnType<typeof lockedPlan>
   day: string
 }) {
+  // Ohne Befund aus einer Norm steht eine einzelne Orientierung vorn, mit eigener Bezeichnung.
+  const einzeln = !today.gap && today.openGaps.length === 0 && today.orientationGaps.length === 1 ? today.orientationGaps[0] : null
   const { t } = useTranslation()
   const locale = useLocale()
   const { data, workouts } = useAppData()
@@ -317,10 +319,15 @@ function TodayWithData({ today, focus, plan, block, locked, day }: {
             {minutes != null && <Row testId="today-minutes" to="/training" title={t('athleteToday.hero.activeMinutes')} value={<span className="font-semibold tabular-nums">{minutes}</span>} />}
             <Disclosure
               testId="today-gap"
-              title={today.gap ? axisLabel(today.gap.axisId, t, locale) : t('athleteToday.gap.title')}
-              sub={today.gap ? `${t('athleteToday.gap.title')} · ${levelText(today.gap.score, t)}` : undefined}
+              title={today.gap ? axisLabel(today.gap.axisId, t, locale) : einzeln ? axisLabel(einzeln.axisId, t, locale) : t(today.orientationGaps.length > 1 ? 'lever.orientation' : 'athleteToday.gap.title')}
+              sub={today.gap ? `${t('athleteToday.gap.title')} · ${levelText(today.gap.score, t)}` : einzeln ? `${t('lever.orientation')} · ${levelText(einzeln.score, t)}` : undefined}
             >
               <p className="max-w-[60ch] text-[14px] leading-relaxed text-ink-secondary">{today.gap ? t('athleteToday.gap.body', { level: levelText(today.gap.score, t) }) : today.openGaps.length > 1 ? t('athleteToday.gap.several', { axes: today.openGaps.map((g) => axisLabel(g.axisId, t, locale)).join(', ') }) : t(today.anyRated ? 'athleteToday.gap.none' : today.unrated > 0 ? 'overview.unrated' : 'athleteToday.gap.unknown', { count: today.unrated })}</p>
+              {today.orientationGaps.length > 0 && (
+                <p className="mt-1 max-w-[60ch] text-[14px] leading-relaxed text-ink-secondary" data-testid="today-gap-orientation">
+                  {t('lever.orientation')}: {today.orientationGaps.map((g) => `${axisLabel(g.axisId, t, locale)} (${levelText(g.score, t)})`).join(', ')}
+                </p>
+              )}
               <Link to="/performance" className="mt-2 inline-flex min-h-11 items-center rounded-pill bg-surface-raised px-4 text-[14px] font-semibold">{t('athleteToday.gap.open')}</Link>
             </Disclosure>
           </RowGroup>

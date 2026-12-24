@@ -21,14 +21,18 @@ import { shownRank } from '@/domain/rankDisplay'
 export interface ComparisonBasis extends AxisBasis {
   /** Nur geprüfte Norm im unteren Viertel — dieselbe Regel wie in `staerken.ts`. */
   moeglichkeit: boolean
+  /** Ob die Grundlage eine geprüfte Norm ist. */
+  norm: boolean
 }
 
 export function basisOf(comparison: ReferenceComparison): ComparisonBasis {
   const { entry } = comparison
   const evidence = entry.method === 'mean_sd' ? 'model' : 'published'
   // Ohne gezeigte Angaben (`shown`) gibt es keine Lage und damit kein Etikett.
-  const oben = kindOfEntry(entry) === 'norm' ? shownRank(comparison).range?.to : null
+  const norm = kindOfEntry(entry) === 'norm'
+  const oben = norm ? shownRank(comparison).range?.to : null
   return {
+    norm,
     moeglichkeit: oben != null && oben <= 25,
     key: [evidence, entry.cohort, [...(entry.disciplineIds ?? [])].sort().join('+'), entry.cohortLabel.de].join('|'),
     cohort: entry.cohort,

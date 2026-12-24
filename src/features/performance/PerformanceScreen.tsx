@@ -127,6 +127,7 @@ export function PerformanceScreen() {
                               : d.status === 'noReference' ? t('performance.dimensions.noReference') : (groupOf(d.basis) ?? t('performance.dimensions.reference')),
                             d.ageDays != null ? t('performance.dimensions.age', { count: d.ageDays }) : null,
                             mode === 'population' && d.open ? t('performance.dimensions.open') : null,
+                            mode === 'population' && d.orientation ? t('lever.orientation') : null,
                           ]
                             .filter(Boolean)
                             .join(' · ')}
@@ -158,6 +159,11 @@ export function PerformanceScreen() {
                     </>
                   ) : (
                     <p className="text-[13px] text-ink-secondary">{today.openGaps.length > 1 ? t('athleteToday.gap.several', { axes: today.openGaps.map((g) => axisLabel(g.axisId, t, locale)).join(', ') }) : today.anyRated ? t('performance.cards.gapNone') : unrated > 0 ? t('overview.unrated', { count: unrated }) : t('performance.cards.none')}</p>
+                  )}
+                  {today.orientationGaps.length > 0 && (
+                    <p className="mt-1 text-[13px] text-ink-secondary" data-testid="perf-gap-orientation">
+                      {t('lever.orientation')}: {today.orientationGaps.map((g) => axisLabel(g.axisId, t, locale)).join(', ')}
+                    </p>
                   )}
                 </Card>
               </Panel>

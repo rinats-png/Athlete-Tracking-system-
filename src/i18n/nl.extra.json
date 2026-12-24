@@ -685,12 +685,14 @@
       "open": "open",
       "pattern": "Patroon van de groep",
       "patternBody": "{{open}} van {{covered}} zitten op “{{axis}}” onder de eis.",
+      "noNorm": "Geen bevinding mogelijk: voor deze assen is er geen getoetste norm, alleen de oriëntatie uit groepsvergelijking.",
+      "patternOrientation": "Oriëntatie uit groepsvergelijking: {{open}} van {{covered}} liggen bij ‘{{axis}}’ onder het midden van de vergelijkingsgroep.",
       "noPattern": "Geen patroon: geen as waarop minstens {{min}} atleten en de helft van de geclassificeerden onder de eis zitten.",
       "noReference": "zonder beoordeling",
       "general": "Geen discipline",
       "athletes_one": "{{count}} atleet",
       "athletes_other": "{{count}} atleten",
-      "method": "Open betekent: eis vanaf {{req}} en een getoetste norm die de waarde in het onderste kwart plaatst (tot P{{score}}). KYDON-regel, niet wetenschappelijk getoetst: Een patroon is: minstens {{min}} atleten en de helft van de geclassificeerden. De noemer staat er altijd naast. De heatmap toont het patroon; wat ermee te doen, is aan de trainer.",
+      "method": "Open betekent: eis vanaf {{req}} en een getoetste norm die de waarde in het onderste kwart plaatst. KYDON-regel, niet wetenschappelijk getoetst: Een patroon is: minstens {{min}} atleten en de helft van de geclassificeerden. De noemer staat er altijd naast. De heatmap toont het patroon; wat ermee te doen, is aan de trainer. Zonder getoetste norm staat een as onder het midden van de vergelijkingsgroep er als ‘oriëntatie uit groepsvergelijking’, niet als open.",
       "empty": "Zodra twee atleten zijn gemeten, verschijnt hier de heatmap."
     },
     "proof": {
@@ -706,7 +708,7 @@
       "perAthlete": "Per atleet",
       "perTest": "Per test",
       "compared": "vergeleken",
-      "bestGain": "Grootste aangetoonde winst",
+      "bestGain": "Aangetoonde verbetering",
       "print": "Bewijs afdrukken",
       "caveat": "Aangetoond betekent hier: groter dan de gebruikelijke variatie van de atleet in deze test, geschat uit minstens vier metingen ervoor. Dat iets veranderde terwijl iemand werd getraind, is een observatie — geen oorzaak. De dalingen staan er om dezelfde reden als de winsten.",
       "empty": "Zonder twee metingen van dezelfde test binnen twaalf maanden valt er niets aan te tonen.",
@@ -3243,7 +3245,7 @@
       "reference": "Percentiel ten opzichte van de referentie",
       "age_one": "Test {{count}} dag geleden",
       "age_other": "Test {{count}} dagen geleden",
-      "open": "onder het midden van de referentie bij een hoge eis",
+      "open": "open ten opzichte van de eis (getoetste norm)",
       "personal": "{{percent}} % van je persoonlijk record",
       "unvalued": "gemeten, zonder waarde"
     },
@@ -3257,7 +3259,7 @@
       "next": "Aanbevolen volgende test",
       "none": "Nog niet te bepalen.",
       "gapNote": "‘{{level}}’ in het huidige profiel",
-      "gapNone": "Geen as met een hoge eis onder het midden van de referentie.",
+      "gapNone": "Op dit moment is geen as als open ten opzichte van de eis ingedeeld.",
       "changeNone": "Nog geen bewezen verandering."
     },
     "links": {
@@ -3305,7 +3307,7 @@
       "results": "Nieuwe metingen"
     },
     "win": {
-      "title": "Grootste bewezen vooruitgang",
+      "title": "Aangetoonde vooruitgang",
       "beyond": "boven de meetruis (grens {{limit}})",
       "note": "Vergeleken met je metingen ervoor in dezelfde test."
     },
@@ -3327,7 +3329,7 @@
       "due": "Gepland"
     },
     "drop": {
-      "title": "Grootste aangetoonde daling"
+      "title": "Aangetoonde daling"
     },
     "change": {
       "title": "Verandering van de week"
@@ -3507,7 +3509,7 @@
     "sessions": {
       "title": "Trainingen",
       "none": "Met de gekozen dagen en de beschikbare gegevens ontstaat geen training.",
-      "noGap": "Je waarden tonen op dit moment geen achterstand. Een vergelijking die alleen ter oriëntatie dient, is daarvoor niet genoeg."
+      "noGap": "Op dit moment staat er geen as ter keuze, niet uit een getoetste norm en niet als oriëntatie uit groepsvergelijking."
     },
     "session": {
       "line": "{{day}} · {{intent}}",
@@ -3575,7 +3577,7 @@
     },
     "focus": {
       "title": "Kies een focus",
-      "hint": "Meerdere assen zijn open. KYDON kiest er geen, dat doe jij.",
+      "hint": "Meerdere assen staan ter keuze. KYDON kiest er geen, dat beslis jij.",
       "first": "Kies eerst een focus, dan wordt het voorstel gemaakt."
     }
   },
@@ -5758,6 +5760,7 @@
       "fit_match": "Gebouwd voor jouw sport (toewijzing van de programmacatalogus).",
       "fit_supports": "Traint een vermogen dat jouw sport sterk vraagt.",
       "gap": "Richt zich op een aangetoond gat: {{dimension}} (een inschaling, geen belofte van effect).",
+      "gap_orientation": "Richt zich op {{dimension}} — oriëntatie uit groepsvergelijking, geen bevinding.",
       "phase_event": "Past bij de fase voor de wedstrijd (nog {{weeks}} weken).",
       "phase_base": "Past bij een opbouw- of basisfase (geen wedstrijd in de komende 12 weken).",
       "phase_other": "Bedoeld voor een andere fase dan je huidige.",

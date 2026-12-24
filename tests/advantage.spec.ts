@@ -94,6 +94,8 @@ test.describe('Anforderungslücke und Wettkampf auf der Übersicht', () => {
   })
 
   test('mit belegten Perzentilen stehen Anforderung und Stand nebeneinander, ohne Rang und ohne verrechnete Zahl (P9)', async ({ page }) => {
+    // Fester Tag: die Messung vom Mai soll innerhalb ihres Höchstalters liegen, sonst ruht ihre Einstufung.
+    await page.clock.setFixedTime(new Date('2026-06-01T09:00:00.000Z'))
     // Im Bestand trägt zurzeit keine Referenz eine Stufe; hier trägt sie die Griffkraft mit 15 Jahren.
     const geprueft = await doddsMitStufe(page)
     const griff = { ...result('grip_strength', '2026-05-02', 23), values: { gripKg: 23, posture: 1 }, metrics: { gripKg: 23 }, ageYears: 15 }

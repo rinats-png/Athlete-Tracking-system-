@@ -685,12 +685,14 @@
       "open": "öppet",
       "pattern": "Gruppens mönster",
       "patternBody": "{{open}} av {{covered}} ligger under kravet på ”{{axis}}”.",
+      "noNorm": "Inget fynd möjligt: dessa axlar saknar granskad norm, bara orientering från gruppjämförelse finns.",
+      "patternOrientation": "Orientering från gruppjämförelse: {{open}} av {{covered}} ligger under jämförelsegruppens mitt på ”{{axis}}”.",
       "noPattern": "Inget mönster: ingen axel där minst {{min}} atleter och hälften av de klassade ligger under kravet.",
       "noReference": "utan bedömning",
       "general": "Ingen disciplin",
       "athletes_one": "{{count}} atlet",
       "athletes_other": "{{count}} atleter",
-      "method": "Öppet betyder: krav från {{req}} och en granskad norm som placerar värdet i den nedre fjärdedelen (upp till P{{score}}). KYDON-regel, inte vetenskapligt granskad: Ett mönster betyder minst {{min}} atleter och hälften av de klassade. Nämnaren står alltid bredvid. Heatmapen visar mönstret; vad som ska göras med det avgör tränaren.",
+      "method": "Öppet betyder: krav från {{req}} och en granskad norm som placerar värdet i den nedre fjärdedelen. KYDON-regel, inte vetenskapligt granskad: Ett mönster betyder minst {{min}} atleter och hälften av de klassade. Nämnaren står alltid bredvid. Heatmapen visar mönstret; vad som ska göras med det avgör tränaren. Utan granskad norm visas en axel under jämförelsegruppens mitt som ”orientering från gruppjämförelse”, inte som öppen.",
       "empty": "När två atleter är mätta visas heatmapen här."
     },
     "proof": {
@@ -706,7 +708,7 @@
       "perAthlete": "Per atlet",
       "perTest": "Per test",
       "compared": "jämförda",
-      "bestGain": "Största belagda förbättring",
+      "bestGain": "Belagd förbättring",
       "print": "Skriv ut bevis",
       "caveat": "Belagd betyder här: större än atletens vanliga variation i testet, uppskattad från minst fyra mätningar innan. Att något förändrades medan någon tränades är en observation — ingen orsak. Nedgångarna listas av samma skäl som förbättringarna.",
       "empty": "Utan två mätningar av samma test inom tolv månader finns inget att belägga.",
@@ -3243,7 +3245,7 @@
       "reference": "Percentil mot referensen",
       "age_one": "Test för {{count}} dag sedan",
       "age_other": "Test för {{count}} dagar sedan",
-      "open": "under referensens mitt vid högt krav",
+      "open": "öppen mot kravet (granskad norm)",
       "personal": "{{percent}} % av ditt personbästa",
       "unvalued": "mätt, utan värde"
     },
@@ -3257,7 +3259,7 @@
       "next": "Rekommenderat nästa test",
       "none": "Kan inte fastställas ännu.",
       "gapNote": "”{{level}}” i den nuvarande profilen",
-      "gapNone": "Ingen axel med högt krav under referensens mitt.",
+      "gapNone": "Ingen axel är just nu bedömd som öppen mot kravet.",
       "changeNone": "Ingen belagd förändring ännu."
     },
     "links": {
@@ -3305,7 +3307,7 @@
       "results": "Nya mätningar"
     },
     "win": {
-      "title": "Största belagda framsteg",
+      "title": "Belagd förbättring",
       "beyond": "över mätbruset (gräns {{limit}})",
       "note": "Jämfört med dina mätningar innan i samma test."
     },
@@ -3327,7 +3329,7 @@
       "due": "Förfallen"
     },
     "drop": {
-      "title": "Största belagda nedgång"
+      "title": "Belagd nedgång"
     },
     "change": {
       "title": "Veckans förändring"
@@ -3507,7 +3509,7 @@
     "sessions": {
       "title": "Pass",
       "none": "Med de valda dagarna och tillgängliga data blir det inget pass.",
-      "noGap": "Dina värden visar för närvarande ingen brist. En jämförelse som bara är vägledande räcker inte för det."
+      "noGap": "Just nu finns ingen axel att välja, varken från en granskad norm eller som orientering från gruppjämförelse."
     },
     "session": {
       "line": "{{day}} · {{intent}}",
@@ -3575,7 +3577,7 @@
     },
     "focus": {
       "title": "Välj fokus",
-      "hint": "Flera axlar är öppna. KYDON väljer ingen av dem, det gör du.",
+      "hint": "Flera axlar finns att välja. KYDON väljer ingen, det bestämmer du.",
       "first": "Välj först ett fokus, så skapas förslaget."
     }
   },
@@ -5758,6 +5760,7 @@
       "fit_match": "Byggd för din idrott (programkatalogens tilldelning).",
       "fit_supports": "Tränar en förmåga som din idrott kräver mycket.",
       "gap": "Riktar sig mot en belagd lucka: {{dimension}} (en placering, inget löfte om effekt).",
+      "gap_orientation": "Riktar sig mot {{dimension}} — orientering från gruppjämförelse, inget fynd.",
       "phase_event": "Passar fasen före tävlingen ({{weeks}} veckor kvar).",
       "phase_base": "Passar en uppbyggnads- eller grundfas (ingen tävling de närmaste 12 veckorna).",
       "phase_other": "Avsedd för en annan fas än din nuvarande.",

@@ -1,6 +1,6 @@
 import { TRAINING_RULES } from '@/data/trainingRules'
 import { eligibleRules, specificityFor, type PlanMode } from '@/domain/trainingRules'
-import type { RequirementRow } from '@/domain/requirementGap'
+import { imBlick, type RequirementRow } from '@/domain/requirementGap'
 import type { Intent, Phase, SessionBlock, SportFamily, TrainingSession, EvidenceRule } from '@/domain/trainingTypes'
 import type { PerformanceDimension } from '@/types/domain'
 
@@ -159,7 +159,7 @@ export function planBlock(input: PlanInput): BlockPlan {
   const open = input.gaps.filter((g) => g.dimension != null)
   for (const gap of open) {
     const dimension = gap.dimension as PerformanceDimension
-    if (!gap.open) {
+    if (!imBlick(gap)) {
       skipped.push({ dimension, reason: 'not_open', ruleId: null })
       continue
     }

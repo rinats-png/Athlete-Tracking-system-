@@ -685,12 +685,14 @@
       "open": "abierto",
       "pattern": "Patrón del grupo",
       "patternBody": "{{open}} de {{covered}} están por debajo de la exigencia en «{{axis}}».",
+      "noNorm": "No es posible ningún hallazgo: estos ejes no tienen una norma revisada, solo la orientación por comparación de grupo.",
+      "patternOrientation": "Orientación por comparación de grupo: {{open}} de {{covered}} están por debajo de la mitad del grupo de comparación en «{{axis}}».",
       "noPattern": "Sin patrón: ningún eje en el que al menos {{min}} atletas y la mitad de los valorados estén por debajo de la exigencia.",
       "noReference": "sin valoración",
       "general": "Sin disciplina",
       "athletes_one": "{{count}} atleta",
       "athletes_other": "{{count}} atletas",
-      "method": "Abierto significa: exigencia desde {{req}} y una norma revisada que sitúa el valor en el cuarto inferior (hasta P{{score}}). Regla de KYDON, sin revisión científica: Un patrón significa al menos {{min}} atletas y la mitad de los valorados. El denominador siempre figura al lado. El mapa de calor muestra el patrón; qué hacer con él es decisión del entrenador.",
+      "method": "Abierto significa: exigencia desde {{req}} y una norma revisada que sitúa el valor en el cuarto inferior. Regla de KYDON, sin revisión científica: Un patrón significa al menos {{min}} atletas y la mitad de los valorados. El denominador siempre figura al lado. El mapa de calor muestra el patrón; qué hacer con él es decisión del entrenador. Sin una norma revisada, un eje por debajo de la mitad del grupo de comparación aparece como «orientación por comparación de grupo», no como abierto.",
       "empty": "Cuando dos atletas estén medidos, aquí aparece el mapa de calor."
     },
     "proof": {
@@ -706,7 +708,7 @@
       "perAthlete": "Por atleta",
       "perTest": "Por test",
       "compared": "comparados",
-      "bestGain": "Mayor mejora demostrada",
+      "bestGain": "Mejora comprobada",
       "print": "Imprimir prueba",
       "caveat": "Demostrado significa aquí: mayor que la variación habitual del atleta en este test, estimada a partir de al menos cuatro mediciones anteriores. Que algo cambiara mientras alguien era entrenado es una observación — no una causa. Los descensos se listan por el mismo motivo que las mejoras.",
       "empty": "Sin dos mediciones del mismo test en doce meses no hay nada que demostrar.",
@@ -3243,7 +3245,7 @@
       "reference": "Percentil respecto a la referencia",
       "age_one": "Test hace {{count}} día",
       "age_other": "Test hace {{count}} días",
-      "open": "por debajo de la mitad de la referencia con exigencia alta",
+      "open": "abierto frente a la exigencia (norma revisada)",
       "personal": "{{percent}} % de tu mejor marca",
       "unvalued": "medido, sin valor"
     },
@@ -3257,7 +3259,7 @@
       "next": "Próximo test recomendado",
       "none": "Aún no determinable.",
       "gapNote": "«{{level}}» en el perfil actual",
-      "gapNone": "Ningún eje de exigencia alta por debajo de la mitad de la referencia.",
+      "gapNone": "Ahora mismo ningún eje está clasificado como abierto frente a la exigencia.",
       "changeNone": "Aún sin cambio demostrado."
     },
     "links": {
@@ -3305,7 +3307,7 @@
       "results": "Mediciones nuevas"
     },
     "win": {
-      "title": "Mayor progreso demostrado",
+      "title": "Mejora comprobada",
       "beyond": "por encima del ruido de medición (límite {{limit}})",
       "note": "Comparado con tus mediciones anteriores del mismo test."
     },
@@ -3327,7 +3329,7 @@
       "due": "Pendiente"
     },
     "drop": {
-      "title": "Mayor descenso demostrado"
+      "title": "Descenso comprobado"
     },
     "change": {
       "title": "Cambio de la semana"
@@ -3507,7 +3509,7 @@
     "sessions": {
       "title": "Sesiones",
       "none": "Con los días elegidos y los datos disponibles no resulta ninguna sesión.",
-      "noGap": "Tus valores no muestran ahora ninguna carencia. Una comparación que solo sirve de orientación no basta para ello."
+      "noGap": "Ahora mismo no hay ningún eje para elegir, ni por una norma revisada ni como orientación por comparación de grupo."
     },
     "session": {
       "line": "{{day}} · {{intent}}",
@@ -3575,7 +3577,7 @@
     },
     "focus": {
       "title": "Elige una prioridad",
-      "hint": "Hay varios ejes abiertos. KYDON no elige ninguno, decides tú.",
+      "hint": "Hay varios ejes para elegir. KYDON no elige ninguno, eso lo decides tú.",
       "first": "Elige primero una prioridad y entonces se crea la propuesta."
     }
   },
@@ -5758,6 +5760,7 @@
       "fit_match": "Hecho para tu deporte (asignación del catálogo de programas).",
       "fit_supports": "Entrena una capacidad que tu deporte exige mucho.",
       "gap": "Apunta a una brecha demostrada: {{dimension}} (una posición, no una promesa de efecto).",
+      "gap_orientation": "Apunta a {{dimension}} — orientación por comparación de grupo, no un hallazgo.",
       "phase_event": "Encaja con la fase antes de la competición (quedan {{weeks}} semanas).",
       "phase_base": "Encaja con una fase de base o desarrollo (sin competición en las próximas 12 semanas).",
       "phase_other": "Pensado para otra fase distinta de la actual.",

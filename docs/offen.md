@@ -29,11 +29,13 @@ Die Testseite zeigt neben der Entwicklung nun auch das eigene Ziel (wie am Ergeb
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
 ## Stand 24.12. mittags — Diagnostik (`cloud/diagnostik`)
 
-Erledigt: «offen zur Anforderung» nur noch bei geprüfter Norm im unteren Viertel (E5, gilt auch für Trainingslücke und Gruppen-Heatmap); Testvorschlag sagt bei alten Messungen nicht mehr «noch nichts vorliegt»; drei in die Referenzbasis übernommene Quellen aus der Beobachtungsliste entfernt. `check:engine`, `check:refbase`, `check:refquellen`, `check:monatslauf` ohne Befund.
+«Offen zur Anforderung» nur bei geprüfter Norm im unteren Viertel. Da der Bestand keine Norm hat, laufen Lücke, Heatmap-Muster und Planeinheiten als «Orientierung aus Gruppenvergleich» (unter P50) weiter und heissen überall so. Eingestuft wird nur aus Messungen innerhalb ihres Höchstalters. Fremdprüfung (`cloud/abnahme-diagnostik`): B1–B4 und B6 (Wortlaut) behoben.
 
 | Offen | Wartet auf |
 |---|---|
-| Neue Wortlaute (Methodentexte, Jahresrückblick, Verschlechterung) ohne Prüfung durch Muttersprachler; die Auswahl dahinter vergleicht weiter Prozentwerte verschiedener Tests | Entscheidung |
+| Nachprüfung durch Nichterbauer | Prüfsitzung |
+| Neue Wortlaute ohne Prüfung durch Muttersprachler; Wochenrückblick, Nachweis, Jahresrückblick und `largestRegression` wählen weiter nach Prozentwerten verschiedener Tests | Entscheidung |
+| B5: Messfehler der Person geht in die Einstufung nicht ein | Entscheidung Bewertung |
 
 ## Stand 24.12., 05:00 UTC — Design nach Referenz (`cloud/design-stand`)
 
@@ -43,7 +45,7 @@ Acht vorrangige Ansichten und der Trainingsbereich gebaut, noch keine in der Int
 |---|---|
 | Start, Leistungsprofil und Satzerfassung hatten die unabhängige Prüfung nicht bestanden; Behebungen sind im Designstand | Nachprüfung durch Nichterbauer (läuft) |
 | Fachliche Gegenprüfung nicht bestanden: abgebrochene Messung als Ausgangswert, verschwundener Rückschritt, verdecktes Ziel (Bericht auf `cloud/s-design-fachpruefung`) | behoben im Designstand, Nachprüfung läuft |
-| Stärken und Schwerpunkte kommen aus einer Quelle (`staerken.ts`, `cloud/design-behebung-6`); Doppelung auf Analyse und Übersicht entfernt, M5–M7 erledigt. E1–E4 der Nachprüfung 3 gebaut (`cloud/design-behebung-7`): Startziel, Ziele im Profil und die letzte Veränderung folgen `staerken.ts`; zu alte oder nicht eindeutig vergleichbare Ziele und Rückschritte stehen als Hinweis da; ein Abbruch löscht nichts. E5 gebaut (`cloud/diagnostik`): «Offen zur Anforderung» nur bei geprüfter Norm im unteren Viertel. Offen: Trainer «Verlauf fällt» und die Hinweisregel zum Leistungsrückgang rechnen mit eigener Bezeichnung weiter. Ein bei zwei Messverfahren «erreichtes» Ziel nennt die Zielansicht weiter erreicht | Nachprüfung durch Nichterbauer |
+| Stärken und Schwerpunkte kommen aus einer Quelle (`staerken.ts`, `cloud/design-behebung-6`); Doppelung auf Analyse und Übersicht entfernt, M5–M7 erledigt. E1–E4 der Nachprüfung 3 gebaut (`cloud/design-behebung-7`): Startziel, Ziele im Profil und die letzte Veränderung folgen `staerken.ts`; zu alte oder nicht eindeutig vergleichbare Ziele und Rückschritte stehen als Hinweis da; ein Abbruch löscht nichts. E5 gebaut (`cloud/diagnostik`, siehe oben). Offen: Trainer «Verlauf fällt» und die Hinweisregel zum Leistungsrückgang rechnen mit eigener Bezeichnung weiter. Ein bei zwei Messverfahren «erreichtes» Ziel nennt die Zielansicht weiter erreicht | Nachprüfung durch Nichterbauer |
 | Testvorbereitung noch nicht unabhängig geprüft | Prüfsitzung (läuft) |
 | Trainingsansichten gebaut, Prüfung wegen Kontingent zurückgestellt | Kontingent |
 | Acht Diagnostik-Ansichten als Rohbau auf `cloud/design-diagnostik-2`, ungesehen und ungeprüft; bei «Tests auswählen» könnte die klebende Karte Eingaben verdecken | Kontingent |

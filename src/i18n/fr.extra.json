@@ -685,12 +685,14 @@
       "open": "ouvert",
       "pattern": "Motif du groupe",
       "patternBody": "{{open}} sur {{covered}} se situent sous l'exigence sur « {{axis}} ».",
+      "noNorm": "Aucun constat possible : ces axes n’ont pas de norme vérifiée, seulement un repère issu d’une comparaison de groupe.",
+      "patternOrientation": "Repère issu d’une comparaison de groupe : {{open}} sur {{covered}} sont sous le milieu du groupe de comparaison pour « {{axis}} ».",
       "noPattern": "Aucun motif : aucun axe où au moins {{min}} athlètes et la moitié des classés se situent sous l'exigence.",
       "noReference": "sans évaluation",
       "general": "Sans discipline",
       "athletes_one": "{{count}} athlète",
       "athletes_other": "{{count}} athlètes",
-      "method": "Ouvert signifie : exigence à partir de {{req}} et une norme vérifiée qui place la valeur dans le quart inférieur (jusqu’à P{{score}}). Règle KYDON, non vérifiée scientifiquement : Un motif, c'est au moins {{min}} athlètes et la moitié des classés. Le dénominateur figure toujours à côté. La carte montre le motif ; ce qu'on en fait relève de l'entraîneur.",
+      "method": "Ouvert signifie : exigence à partir de {{req}} et une norme vérifiée qui place la valeur dans le quart inférieur. Règle KYDON, non vérifiée scientifiquement : Un motif, c'est au moins {{min}} athlètes et la moitié des classés. Le dénominateur figure toujours à côté. La carte montre le motif ; ce qu'on en fait relève de l'entraîneur. Sans norme vérifiée, un axe sous le milieu du groupe de comparaison apparaît comme « repère issu d’une comparaison de groupe », pas comme ouvert.",
       "empty": "Dès que deux athlètes sont mesurés, la carte de chaleur apparaît ici."
     },
     "proof": {
@@ -706,7 +708,7 @@
       "perAthlete": "Par athlète",
       "perTest": "Par test",
       "compared": "comparés",
-      "bestGain": "Plus grand gain établi",
+      "bestGain": "Amélioration établie",
       "print": "Imprimer la preuve",
       "caveat": "Établi signifie ici : supérieur à la variation habituelle de l'athlète dans ce test, estimée à partir d'au moins quatre mesures précédentes. Que quelque chose ait changé pendant qu'une personne était entraînée est une observation — pas une cause. Les reculs sont listés pour la même raison que les gains.",
       "empty": "Sans deux mesures du même test en douze mois, il n'y a rien à établir.",
@@ -3243,7 +3245,7 @@
       "reference": "Centile par rapport à la référence",
       "age_one": "Test il y a {{count}} jour",
       "age_other": "Test il y a {{count}} jours",
-      "open": "sous le milieu de la référence avec une exigence élevée",
+      "open": "ouvert par rapport à l’exigence (norme vérifiée)",
       "personal": "{{percent}} % de ton record personnel",
       "unvalued": "mesuré, sans valeur"
     },
@@ -3257,7 +3259,7 @@
       "next": "Prochain test recommandé",
       "none": "Pas encore déterminable.",
       "gapNote": "« {{level}} » dans le profil actuel",
-      "gapNone": "Aucun axe à exigence élevée sous le milieu de la référence.",
+      "gapNone": "Aucun axe n’est actuellement classé ouvert par rapport à l’exigence.",
       "changeNone": "Pas encore d'évolution prouvée."
     },
     "links": {
@@ -3305,7 +3307,7 @@
       "results": "Nouvelles mesures"
     },
     "win": {
-      "title": "Plus grand progrès prouvé",
+      "title": "Gain établi",
       "beyond": "au-dessus du bruit de mesure (limite {{limit}})",
       "note": "Par rapport à tes mesures précédentes du même test."
     },
@@ -3327,7 +3329,7 @@
       "due": "À faire"
     },
     "drop": {
-      "title": "Plus grand recul prouvé"
+      "title": "Recul établi"
     },
     "change": {
       "title": "Changement de la semaine"
@@ -3507,7 +3509,7 @@
     "sessions": {
       "title": "Séances",
       "none": "Avec les jours choisis et les données disponibles, aucune séance n'en résulte.",
-      "noGap": "Tes valeurs ne montrent actuellement aucune lacune. Une comparaison donnée à titre indicatif ne suffit pas pour cela."
+      "noGap": "Aucun axe n’est actuellement à choisir, ni d’après une norme vérifiée ni comme repère issu d’une comparaison de groupe."
     },
     "session": {
       "line": "{{day}} · {{intent}}",
@@ -3575,7 +3577,7 @@
     },
     "focus": {
       "title": "Choisir une priorité",
-      "hint": "Plusieurs axes sont ouverts. KYDON n’en choisit aucun, c’est toi qui décides.",
+      "hint": "Plusieurs axes sont à choisir. KYDON n’en choisit aucun, c’est à toi de décider.",
       "first": "Choisis d’abord une priorité, la proposition sera ensuite établie."
     }
   },
@@ -5758,6 +5760,7 @@
       "fit_match": "Conçu pour ton sport (attribution du catalogue de programmes).",
       "fit_supports": "Entraîne une qualité que ton sport exige fortement.",
       "gap": "Vise un écart établi : {{dimension}} (un positionnement, sans promesse d’effet).",
+      "gap_orientation": "Vise {{dimension}} — repère issu d’une comparaison de groupe, pas un constat.",
       "phase_event": "Correspond à la phase avant la compétition (encore {{weeks}} semaines).",
       "phase_base": "Correspond à une phase de base ou de développement (pas de compétition dans les 12 prochaines semaines).",
       "phase_other": "Prévu pour une autre phase que la tienne actuellement.",

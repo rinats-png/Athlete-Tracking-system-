@@ -1147,6 +1147,7 @@
     "requirement": "Anforderung",
     "yours": "Dein Stand",
     "open": "offen",
+    "orientation": "Orientierung aus Gruppenvergleich",
     "evidence_one": "aus {{count}} Messung",
     "evidence_other": "aus {{count}} Messungen",
     "noDiscipline": "Ohne gewählte Disziplin gibt es keine Anforderung, gegen die sich das Profil lesen liesse. Wähle sie im Profil.",
@@ -1156,7 +1157,7 @@
     "unweighted": "Kennzahlachsen ohne Anforderungshöhe, deshalb nicht eingereiht:",
     "where": "Was daraus folgt, entscheidest du — mit deinem Trainer.",
     "all": "Alle Achsen",
-    "method": "Die Reihenfolge ist die des Profils, keine Rangfolge: Perzentile aus verschiedenen Vergleichsgruppen lassen sich nicht gegeneinander reihen. «Offen» ist eine Regel von KYDON ohne Studienquelle: Anforderung ab {{req}} und eine geprüfte Norm, die den Wert im unteren Viertel zeigt (bis P{{score}}).",
+    "method": "Die Reihenfolge ist die des Profils, keine Rangfolge: Perzentile aus verschiedenen Vergleichsgruppen lassen sich nicht gegeneinander reihen. «Offen» ist eine Regel von KYDON ohne Studienquelle: Anforderung ab {{req}} und eine geprüfte Norm, die den Wert im unteren Viertel zeigt. Ohne geprüfte Norm steht eine Achse unter der Mitte der Vergleichsgruppe als «Orientierung aus Gruppenvergleich» da, nicht als offen.",
     "unrated": "Gemessen, aber ohne Einstufung:",
     "group": "Vergleichsgruppe: {{group}}"
   },
@@ -1749,7 +1750,7 @@
     "gap": {
       "title": "Offen zur Anforderung",
       "body": "Im vorhandenen Profil ist diese Achse als «{{level}}» eingestuft, bei hoher Anforderung der Disziplin. Eine messbare Lücke ist keine Ursache für die Wettkampfleistung.",
-      "none": "Im vorhandenen Profil zeigt keine geprüfte Norm eine Achse mit hoher Anforderung im unteren Viertel.",
+      "none": "Derzeit ist keine Achse als offen zur Anforderung eingestuft.",
       "open": "Zum Leistungsprofil",
       "unknown": "Noch nicht ermittelbar."
     },
@@ -2351,6 +2352,8 @@
     },
     "pattern": {
       "body": "Bei {{open}} von {{covered}} Athleten liegt «{{axis}}» unter der Anforderung der Disziplin. Das ist eine Beobachtung über die Gruppe, keine Ursache.",
+      "orientation": "Orientierung aus Gruppenvergleich: {{open}} von {{covered}} liegen auf «{{axis}}» unter der Mitte der Vergleichsgruppe.",
+      "noNorm": "Kein Befund möglich: Für diese Achsen gibt es keine geprüfte Norm, nur die Orientierung aus Gruppenvergleich.",
       "none": "Kein Muster: keine Achse, auf der mindestens 4 Athleten und die Hälfte der Eingeordneten unter der Anforderung liegen.",
       "title": "Muster im Team",
       "unknown": "Noch nicht ermittelbar."

@@ -29,7 +29,7 @@ import { ValueCard } from '@/components/signature/ValueCard'
 import { NextTestCard } from '@/components/signature/NextTestCard'
 import { changeReport } from '@/domain/change'
 import { unratedAxesBlocking } from '@/domain/performanceScore'
-import { requirementGap } from '@/domain/requirementGap'
+import { requirementGapOf } from '@/domain/requirementGap'
 import { LeverPanel } from './LeverPanel'
 import { BetweenTestsPanel } from './BetweenTestsPanel'
 import { DiaryTodayCard } from './DiaryTodayCard'
@@ -64,7 +64,7 @@ const CompetitionPanel = lazy(() => import('./CompetitionPanel').then((m) => ({ 
 export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seitentitel («Übersicht» ohne Ergebnisse). */ lead?: React.ReactNode } = {}) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, observations } = useAppData()
+  const { data, observations, coachMaxAge } = useAppData()
   const profile = data.profile
   const discipline = disciplineById(profile.disciplineId)
   const reminders = reminderSettingsOf(profile)
@@ -92,7 +92,7 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
   const nextTest = next ? getTest(next.slug) : null
 
   const unrated = unratedAxesBlocking(axes, 1)
-  const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
+  const gap = useMemo(() => requirementGapOf(data.results, profile.disciplineId, ratingContextOf(profile), new Date(), coachMaxAge), [data.results, profile, coachMaxAge])
   /** Wertkarten: nur belegte Achsen, in Profilreihenfolge. Eigene Werte ohne Vergleich stehen unter «Letzte Ergebnisse». */
   // Feste Reihenfolge des Profils: Perzentile verschiedener Gruppen werden nicht nach Höhe gereiht.
   const ratedAxes = useMemo(() => axes.flatMap((a) => (a.score == null ? [] : [{ axisId: a.axisId, score: a.score }])), [axes])

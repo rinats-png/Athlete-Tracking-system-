@@ -1147,6 +1147,7 @@
     "requirement": "Exigencia",
     "yours": "Tu nivel",
     "open": "abierto",
+    "orientation": "Orientación por comparación de grupo",
     "evidence_one": "de {{count}} medición",
     "evidence_other": "de {{count}} mediciones",
     "noDiscipline": "Sin disciplina elegida no hay exigencia contra la que leer el perfil. Elige una en tu perfil.",
@@ -1156,7 +1157,7 @@
     "unweighted": "Ejes métricos sin nivel de exigencia, por eso sin clasificar:",
     "where": "Qué se deriva de ello es decisión tuya — con tu entrenador.",
     "all": "Todos los ejes",
-    "method": "El orden es el del perfil, no una clasificación: los percentiles de grupos distintos no se pueden ordenar entre sí. «Abierto» es una regla de KYDON sin fuente científica: exigencia desde {{req}} y una norma revisada que sitúa el valor en el cuarto inferior (hasta P{{score}}).",
+    "method": "El orden es el del perfil, no una clasificación: los percentiles de grupos distintos no se pueden ordenar entre sí. «Abierto» es una regla de KYDON sin fuente científica: exigencia desde {{req}} y una norma revisada que sitúa el valor en el cuarto inferior. Sin una norma revisada, un eje por debajo de la mitad del grupo de comparación aparece como «orientación por comparación de grupo», no como abierto.",
     "unrated": "Medidos, pero sin nivel:",
     "group": "Grupo de comparación: {{group}}"
   },
@@ -1749,7 +1750,7 @@
     "gap": {
       "title": "Abierto frente a la exigencia",
       "body": "En el perfil actual este eje está clasificado como «{{level}}», con una exigencia alta de la disciplina. Una brecha medible no es la causa del rendimiento en competición.",
-      "none": "En el perfil actual ninguna norma revisada sitúa un eje de exigencia alta en el cuarto inferior.",
+      "none": "Ahora mismo ningún eje está clasificado como abierto frente a la exigencia.",
       "open": "Al perfil de rendimiento",
       "unknown": "Aún no determinable."
     },
@@ -2351,6 +2352,8 @@
     },
     "pattern": {
       "body": "En {{open}} de {{covered}} atletas, «{{axis}}» está por debajo del requisito de la disciplina. Es una observación sobre el grupo, no una causa.",
+      "orientation": "Orientación por comparación de grupo: {{open}} de {{covered}} están por debajo de la mitad del grupo de comparación en «{{axis}}».",
+      "noNorm": "No es posible ningún hallazgo: estos ejes no tienen una norma revisada, solo la orientación por comparación de grupo.",
       "none": "Sin patrón: ningún eje en el que al menos 4 atletas y la mitad de los clasificados estén por debajo del requisito.",
       "title": "Patrón en el equipo",
       "unknown": "Aún no determinable."

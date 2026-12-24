@@ -76,7 +76,7 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
           <ul className="space-y-2 px-4 py-3">
             {group.patterns.map((column) => (
               <li key={column.axisId} className="text-[14px] leading-relaxed" data-testid="heatmap-pattern">
-                {t('coachDash.heatmap.patternBody', {
+                {t(column.orientation ? 'coachDash.heatmap.patternOrientation' : 'coachDash.heatmap.patternBody', {
                   open: column.openCount,
                   covered: column.covered,
                   axis: axisLabel(column.axisId, t, locale),
@@ -89,6 +89,8 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
         <p className="mb-3 text-[13px] leading-relaxed text-ink-secondary">
           {patternKnown(group)
             ? t('coachDash.heatmap.noPattern', { min: PATTERN_MIN_ATHLETES })
+            : group.columns.some((c) => c.covered > 0)
+              ? t('coachDash.heatmap.noNorm')
             : unratedColumns(group) > 0
               ? t('overview.unrated', { count: unratedColumns(group) })
               : t('performance.cards.none')}
@@ -138,7 +140,7 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
                             data-open={c.open ? 'true' : 'false'}
                           >
                             {levelText(c.score, t)}
-                            {c.open && <span aria-label={t('coachDash.heatmap.open')}>▲</span>}
+                            {c.open && <span aria-label={t(c.orientation ? 'lever.orientation' : 'coachDash.heatmap.open')}>{c.orientation ? '△' : '▲'}</span>}
                           </span>
                         )}
                       </td>
@@ -149,7 +151,7 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
             </tbody>
             <tfoot>
               <tr className="border-t border-line-strong text-ink-secondary">
-                <th scope="row" className="px-3 py-2 text-left font-medium">{t('coachDash.heatmap.open')}</th>
+                <th scope="row" className="px-3 py-2 text-left font-medium">{t(group.columns.some((c) => c.orientation) || !patternKnown(group) ? 'lever.orientation' : 'coachDash.heatmap.open')}</th>
                 {group.columns.map((column) => (
                   <td
                     key={column.axisId}

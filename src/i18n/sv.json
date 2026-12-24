@@ -1147,6 +1147,7 @@
     "requirement": "Krav",
     "yours": "Din nivå",
     "open": "öppet",
+    "orientation": "Orientering från gruppjämförelse",
     "evidence_one": "från {{count}} mätning",
     "evidence_other": "från {{count}} mätningar",
     "noDiscipline": "Utan vald disciplin finns inget krav att läsa profilen mot. Välj en i din profil.",
@@ -1156,7 +1157,7 @@
     "unweighted": "Mätta axlar utan kravnivå, alltså inte rangordnade:",
     "where": "Vad som följer av det avgör du — med din tränare.",
     "all": "Alla axlar",
-    "method": "Ordningen är profilens, ingen rangordning: percentiler från olika jämförelsegrupper kan inte rangordnas mot varandra. ”Öppen” är en regel från KYDON utan studiekälla: krav från {{req}} och en granskad norm som placerar värdet i den nedre fjärdedelen (upp till P{{score}}).",
+    "method": "Ordningen är profilens, ingen rangordning: percentiler från olika jämförelsegrupper kan inte rangordnas mot varandra. ”Öppen” är en regel från KYDON utan studiekälla: krav från {{req}} och en granskad norm som placerar värdet i den nedre fjärdedelen. Utan granskad norm visas en axel under jämförelsegruppens mitt som ”orientering från gruppjämförelse”, inte som öppen.",
     "unrated": "Mätta, men utan nivå:",
     "group": "Jämförelsegrupp: {{group}}"
   },
@@ -1749,7 +1750,7 @@
     "gap": {
       "title": "Öppet mot kravet",
       "body": "I den nuvarande profilen är den här axeln bedömd som ”{{level}}”, vid högt krav i disciplinen. En mätbar lucka är ingen orsak till tävlingsprestationen.",
-      "none": "I den nuvarande profilen placerar ingen granskad norm en axel med högt krav i den nedre fjärdedelen.",
+      "none": "Ingen axel är just nu bedömd som öppen mot kravet.",
       "open": "Till prestationsprofilen",
       "unknown": "Kan inte fastställas ännu."
     },
@@ -2351,6 +2352,8 @@
     },
     "pattern": {
       "body": "För {{open}} av {{covered}} atleter ligger «{{axis}}» under disciplinens krav. Det är en iakttagelse om gruppen, inte en orsak.",
+      "orientation": "Orientering från gruppjämförelse: {{open}} av {{covered}} ligger under jämförelsegruppens mitt på ”{{axis}}”.",
+      "noNorm": "Inget fynd möjligt: dessa axlar saknar granskad norm, bara orientering från gruppjämförelse finns.",
       "none": "Inget mönster: ingen axel där minst 4 atleter och hälften av de bedömda ligger under kravet.",
       "title": "Mönster i laget",
       "unknown": "Kan inte fastställas ännu."

@@ -10,9 +10,9 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { radarProfile } from '@/lib/scoring'
+import { axisLabel } from '@/data/profileAxes'
 import { ratingContextOf } from '@/domain/referenceSelection'
-import { requirementGap } from '@/domain/requirementGap'
+import { imBlick, requirementGapOf } from '@/domain/requirementGap'
 import { assessmentGate } from '@/domain/planGate'
 import { blockText } from '@/features/plan/planText'
 import { DayChips } from '@/features/plan/DayChips'
@@ -46,7 +46,7 @@ export const trainingPlanMode = () => planMode(import.meta.env?.VITE_TRAINING_PL
 export function PlanPreviewScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, saveTrainingBlock, trainingBlocks } = useAppData()
+  const { data, saveTrainingBlock, trainingBlocks, coachMaxAge } = useAppData()
   const navigate = useNavigate()
   // Berechnen heisst empfehlen: hängt am eigenen Schalter, nicht an der Vorschau.
   const mode = adviceMode()
@@ -60,15 +60,14 @@ export function PlanPreviewScreen() {
   const [available, setAvailable] = useState<number[]>([1, 2, 3, 4, 6])
   const [hard, setHard] = useState<number[]>([])
 
-  const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), profile.disciplineId, ratingContextOf(profile)), [data.results, profile])
-  const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
+  const gap = useMemo(() => requirementGapOf(data.results, profile.disciplineId, ratingContextOf(profile), new Date(), coachMaxAge), [data.results, profile, coachMaxAge])
   // Bei mehreren offenen Achsen wählt der Mensch; die Reihenfolge seiner Wahl gilt im Block.
   const [chosen, setChosen] = useState<PerformanceDimension[]>([])
   const open = useMemo(() => openDimensions(gap), [gap])
   const gaps = useMemo(() => {
     if (open.length <= 1) return gap.ranked
-    const picked = chosen.flatMap((d) => gap.ranked.filter((r) => r.open && r.dimension === d))
-    return [...picked, ...gap.ranked.filter((r) => !r.open)]
+    const picked = chosen.flatMap((d) => gap.ranked.filter((r) => imBlick(r) && r.dimension === d))
+    return [...picked, ...gap.ranked.filter((r) => !imBlick(r))]
   }, [gap, open, chosen])
   // Dieselbe Zählung wie das Bewertungstor: die Adresse ist kein Weg daran vorbei.
   const gate = useMemo(() => assessmentGate(gap, data.results, ratingContextOf(profile)), [gap, data.results, profile])
@@ -137,10 +136,15 @@ export function PlanPreviewScreen() {
 
       <Panel className="mb-4" data-testid="plan-sessions">
         <PanelHeader title={t('plan.sessions.title')} subtitle={t('plan.budget', { used: plan.highIntensityUsed, max: HIGH_INTENSITY_BUDGET })} />
+        {gap.ranked.some((r) => r.orientation) && (
+          <p className="px-4 pb-3 text-[13px] text-ink-secondary" data-testid="plan-orientation">
+            {t('lever.orientation')}: {gap.ranked.filter((r) => r.orientation).map((r) => axisLabel(r.axisId, t, locale)).join(', ')}
+          </p>
+        )}
         {plan.sessions.length === 0 ? (
           <p className="px-4 pb-4 text-[14px] text-ink-secondary" data-testid="plan-none">
             {open.length > 1 && chosen.length === 0 ? t('plan.focus.first') : t('plan.sessions.none')}
-            {!gap.ranked.some((r) => r.open) && (
+            {!gap.ranked.some(imBlick) && (
               // Ohne belegte Lücke gäbe es sonst keinen Hinweis, woran es liegt.
               <span className="mt-2 block" data-testid="plan-no-gap">
                 {t('plan.sessions.noGap')}

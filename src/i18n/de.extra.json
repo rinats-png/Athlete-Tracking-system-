@@ -685,12 +685,14 @@
       "open": "offen",
       "pattern": "Muster der Gruppe",
       "patternBody": "{{open}} von {{covered}} liegen auf «{{axis}}» unter der Anforderung.",
+      "noNorm": "Kein Befund möglich: Für diese Achsen gibt es keine geprüfte Norm, nur die Orientierung aus Gruppenvergleich.",
+      "patternOrientation": "Orientierung aus Gruppenvergleich: {{open}} von {{covered}} liegen auf «{{axis}}» unter der Mitte der Vergleichsgruppe.",
       "noPattern": "Kein Muster: keine Achse, auf der mindestens {{min}} Athleten und die Hälfte der Eingeordneten unter der Anforderung liegen.",
       "noReference": "ohne Einstufung",
       "general": "Ohne Disziplin",
       "athletes_one": "{{count}} Athlet",
       "athletes_other": "{{count}} Athleten",
-      "method": "Offen heißt: Anforderung ab {{req}} und eine geprüfte Norm, die den Wert im unteren Viertel zeigt (bis P{{score}}). KYDON-Regel, nicht wissenschaftlich geprüft: Ein Muster heißt: mindestens {{min}} Athleten und die Hälfte der Eingeordneten. Der Nenner steht immer daneben. Die Heatmap zeigt das Muster; was damit zu tun ist, entscheidet der Trainer.",
+      "method": "Offen heißt: Anforderung ab {{req}} und eine geprüfte Norm, die den Wert im unteren Viertel zeigt. KYDON-Regel, nicht wissenschaftlich geprüft: Ein Muster heißt: mindestens {{min}} Athleten und die Hälfte der Eingeordneten. Der Nenner steht immer daneben. Die Heatmap zeigt das Muster; was damit zu tun ist, entscheidet der Trainer. Ohne geprüfte Norm steht eine Achse unter der Mitte der Vergleichsgruppe als «Orientierung aus Gruppenvergleich» da, nicht als offen.",
       "empty": "Sobald zwei Athleten gemessen sind, entsteht hier die Heatmap."
     },
     "proof": {
@@ -706,7 +708,7 @@
       "perAthlete": "Je Athlet",
       "perTest": "Je Test",
       "compared": "verglichen",
-      "bestGain": "Grösste belegte Verbesserung",
+      "bestGain": "Belegte Verbesserung",
       "print": "Nachweis drucken",
       "caveat": "Belegt heisst hier: grösser als die übliche Schwankung des Athleten in diesem Test, geschätzt aus mindestens vier Messungen davor. Dass sich etwas verändert hat, während jemand betreut wurde, ist eine Beobachtung — keine Ursache. Die Rückgänge stehen aus demselben Grund dabei wie die Verbesserungen.",
       "empty": "Ohne zwei Messungen desselben Tests in zwölf Monaten gibt es nichts zu belegen.",
@@ -3243,7 +3245,7 @@
       "reference": "Perzentil gegenüber der Referenz",
       "age_one": "Test vor {{count}} Tag",
       "age_other": "Test vor {{count}} Tagen",
-      "open": "unter der Referenzmitte bei hoher Anforderung",
+      "open": "offen zur Anforderung (geprüfte Norm)",
       "personal": "{{percent}} % deiner Bestleistung",
       "unvalued": "gemessen, ohne Wert"
     },
@@ -3257,7 +3259,7 @@
       "next": "Empfohlener nächster Test",
       "none": "Noch nicht ermittelbar.",
       "gapNote": "«{{level}}» im vorhandenen Profil",
-      "gapNone": "Keine Achse mit hoher Anforderung unter der Referenzmitte.",
+      "gapNone": "Derzeit ist keine Achse als offen zur Anforderung eingestuft.",
       "changeNone": "Noch keine belegte Veränderung."
     },
     "links": {
@@ -3305,7 +3307,7 @@
       "results": "Neue Messungen"
     },
     "win": {
-      "title": "Größter belegter Fortschritt",
+      "title": "Belegter Fortschritt",
       "beyond": "über der Messschwankung (Grenze {{limit}})",
       "note": "Verglichen mit deinen Messungen davor im selben Test."
     },
@@ -3327,7 +3329,7 @@
       "due": "Fällig"
     },
     "drop": {
-      "title": "Größter belegter Rückgang"
+      "title": "Belegter Rückgang"
     },
     "change": {
       "title": "Veränderung der Woche"
@@ -3507,7 +3509,7 @@
     "sessions": {
       "title": "Einheiten",
       "none": "Mit den gewählten Tagen und den vorhandenen Daten ergibt sich keine Einheit.",
-      "noGap": "Deine Werte belegen derzeit keine Lücke. Ein Vergleich, der nur zur Orientierung dient, reicht dafür nicht."
+      "noGap": "Hier steht derzeit keine Lücke zur Wahl: weder aus einer geprüften Norm noch als Orientierung aus Gruppenvergleich."
     },
     "session": {
       "line": "{{day}} · {{intent}}",
@@ -3575,7 +3577,7 @@
     },
     "focus": {
       "title": "Schwerpunkt wählen",
-      "hint": "Mehrere Achsen sind offen. KYDON wählt keine davon aus, das entscheidest du.",
+      "hint": "Mehrere Achsen stehen zur Wahl. KYDON wählt keine davon aus, das entscheidest du.",
       "first": "Wähle zuerst einen Schwerpunkt, dann entsteht der Vorschlag."
     }
   },
@@ -5758,6 +5760,7 @@
       "fit_match": "Für deine Sportart gebaut (Zuordnung des Programm-Katalogs).",
       "fit_supports": "Trainiert eine Fähigkeit, die deine Sportart stark verlangt.",
       "gap": "Zielt auf eine belegte Lücke: {{dimension}} (Einordnung, keine Wirkungsaussage).",
+      "gap_orientation": "Zielt auf {{dimension}} — Orientierung aus Gruppenvergleich, kein Befund.",
       "phase_event": "Passt zur Phase vor dem Wettkampf (noch {{weeks}} Wochen).",
       "phase_base": "Passt zu einer Aufbau- oder Grundlagenphase (kein Wettkampf in den nächsten 12 Wochen).",
       "phase_other": "Gedacht für eine andere Phase als deine jetzige.",

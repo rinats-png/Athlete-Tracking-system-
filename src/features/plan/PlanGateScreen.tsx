@@ -7,8 +7,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { radarProfile } from '@/lib/scoring'
-import { requirementGap } from '@/domain/requirementGap'
+import { requirementGapOf } from '@/domain/requirementGap'
 import { assessmentGate, GATE_MAX_AGE_DAYS, type GateLevel } from '@/domain/planGate'
 import { familyOfDiscipline } from '@/domain/trainingPlan'
 import { adviceMode } from '@/lib/adviceMode'
@@ -34,7 +33,7 @@ const order: Record<GateLevel, number> = { EXPLAIN: 0, ANALYZE: 1, PRESCRIBE: 2 
 export function PlanGateScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data } = useAppData()
+  const { data, coachMaxAge } = useAppData()
   const mode = adviceMode()
   const { search } = useLocation()
   const profile = data.profile
@@ -47,10 +46,9 @@ export function PlanGateScreen() {
 
   const { gate, gap } = useMemo(() => {
     const asOf = new Date()
-    const axes = radarProfile(data.results, 'population', asOf, profile.disciplineId, ratingContextOf(profile))
-    const gap = requirementGap(axes, profile.disciplineId)
+    const gap = requirementGapOf(data.results, profile.disciplineId, ratingContextOf(profile), asOf, coachMaxAge)
     return { gap, gate: assessmentGate(gap, data.results, ratingContextOf(profile), asOf) }
-  }, [data.results, profile])
+  }, [data.results, profile, coachMaxAge])
 
   const sport = discipline ? (pick(discipline.name, locale) ?? '') : ''
   // Bereich an, Empfehlungen aus: alte Verweise führen zur Wahl des Weges, nicht auf «ausgeschaltet».

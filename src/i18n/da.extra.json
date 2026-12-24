@@ -685,12 +685,14 @@
       "open": "åben",
       "pattern": "Gruppens mønster",
       "patternBody": "{{open}} af {{covered}} ligger under kravet på “{{axis}}”.",
+      "noNorm": "Intet fund muligt: disse akser har ingen efterprøvet norm, kun orientering fra gruppesammenligning.",
+      "patternOrientation": "Orientering fra gruppesammenligning: {{open}} af {{covered}} ligger under midten af sammenligningsgruppen på »{{axis}}«.",
       "noPattern": "Intet mønster: ingen akse, hvor mindst {{min}} atleter og halvdelen af de indplacerede ligger under kravet.",
       "noReference": "uden vurdering",
       "general": "Ingen disciplin",
       "athletes_one": "{{count}} atlet",
       "athletes_other": "{{count}} atleter",
-      "method": "Åben betyder: krav fra {{req}} og en efterprøvet norm, der placerer værdien i nederste fjerdedel (til P{{score}}). KYDON-regel, ikke videnskabeligt efterprøvet: Et mønster betyder mindst {{min}} atleter og halvdelen af de indplacerede. Nævneren står altid ved siden af. Heatmappet viser mønstret; hvad man gør med det, er trænerens afgørelse.",
+      "method": "Åben betyder: krav fra {{req}} og en efterprøvet norm, der placerer værdien i nederste fjerdedel. KYDON-regel, ikke videnskabeligt efterprøvet: Et mønster betyder mindst {{min}} atleter og halvdelen af de indplacerede. Nævneren står altid ved siden af. Heatmappet viser mønstret; hvad man gør med det, er trænerens afgørelse. Uden efterprøvet norm vises en akse under midten af sammenligningsgruppen som »orientering fra gruppesammenligning«, ikke som åben.",
       "empty": "Når to atleter er målt, vises heatmappet her."
     },
     "proof": {
@@ -706,7 +708,7 @@
       "perAthlete": "Pr. atlet",
       "perTest": "Pr. test",
       "compared": "sammenlignet",
-      "bestGain": "Største påviste fremgang",
+      "bestGain": "Påvist forbedring",
       "print": "Udskriv dokumentation",
       "caveat": "Påvist betyder her: større end atletens sædvanlige variation i denne test, anslået ud fra mindst fire målinger før. At noget ændrede sig, mens nogen blev trænet, er en observation — ikke en årsag. Tilbagegangene vises af samme grund som fremgangene.",
       "empty": "Uden to målinger af samme test inden for tolv måneder er der intet at påvise.",
@@ -3243,7 +3245,7 @@
       "reference": "Percentil mod referencen",
       "age_one": "Test for {{count}} dag siden",
       "age_other": "Test for {{count}} dage siden",
-      "open": "under referencens midte ved højt krav",
+      "open": "åben mod kravet (efterprøvet norm)",
       "personal": "{{percent}} % af din personlige rekord",
       "unvalued": "målt, uden værdi"
     },
@@ -3257,7 +3259,7 @@
       "next": "Anbefalet næste test",
       "none": "Kan ikke fastslås endnu.",
       "gapNote": "»{{level}}« i den nuværende profil",
-      "gapNone": "Ingen akse med højt krav under referencens midte.",
+      "gapNone": "Ingen akse er lige nu vurderet som åben mod kravet.",
       "changeNone": "Ingen påvist ændring endnu."
     },
     "links": {
@@ -3305,7 +3307,7 @@
       "results": "Nye målinger"
     },
     "win": {
-      "title": "Største påviste fremgang",
+      "title": "Påvist fremgang",
       "beyond": "over målestøjen (grænse {{limit}})",
       "note": "Sammenlignet med dine målinger før i samme test."
     },
@@ -3327,7 +3329,7 @@
       "due": "Forfalden"
     },
     "drop": {
-      "title": "Største påviste tilbagegang"
+      "title": "Påvist tilbagegang"
     },
     "change": {
       "title": "Ugens ændring"
@@ -3507,7 +3509,7 @@
     "sessions": {
       "title": "Sessioner",
       "none": "Med de valgte dage og de tilgængelige data bliver der ingen session.",
-      "noGap": "Dine værdier viser lige nu ingen mangel. En sammenligning, der kun er til orientering, er ikke nok til det."
+      "noGap": "Lige nu står ingen akse til valg, hverken fra en efterprøvet norm eller som orientering fra gruppesammenligning."
     },
     "session": {
       "line": "{{day}} · {{intent}}",
@@ -3575,7 +3577,7 @@
     },
     "focus": {
       "title": "Vælg fokus",
-      "hint": "Flere akser er åbne. KYDON vælger ingen af dem, det gør du.",
+      "hint": "Flere akser står til valg. KYDON vælger ingen af dem, det bestemmer du.",
       "first": "Vælg først et fokus, så laves forslaget."
     }
   },
@@ -5758,6 +5760,7 @@
       "fit_match": "Bygget til din sportsgren (programkatalogets tildeling).",
       "fit_supports": "Træner en evne, som din sportsgren kræver meget.",
       "gap": "Sigter mod et dokumenteret hul: {{dimension}} (en placering, intet løfte om effekt).",
+      "gap_orientation": "Sigter mod {{dimension}} — orientering fra gruppesammenligning, ikke et fund.",
       "phase_event": "Passer til fasen før konkurrencen ({{weeks}} uger tilbage).",
       "phase_base": "Passer til en opbygnings- eller grundfase (ingen konkurrence de næste 12 uger).",
       "phase_other": "Beregnet til en anden fase end din nuværende.",

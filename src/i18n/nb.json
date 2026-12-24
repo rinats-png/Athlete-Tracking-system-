@@ -1147,6 +1147,7 @@
     "requirement": "Krav",
     "yours": "Ditt nivå",
     "open": "åpent",
+    "orientation": "Orientering fra gruppesammenligning",
     "evidence_one": "fra {{count}} måling",
     "evidence_other": "fra {{count}} målinger",
     "noDiscipline": "Uten valgt disiplin finnes det ikke noe krav å lese profilen mot. Velg én i profilen din.",
@@ -1156,7 +1157,7 @@
     "unweighted": "Metriske akser uten kravnivå, derfor ikke rangert:",
     "where": "Hva som følger av det, er ditt valg — sammen med treneren din.",
     "all": "Alle akser",
-    "method": "Rekkefølgen er profilens, ikke en rangering: persentiler fra ulike sammenligningsgrupper kan ikke rangeres mot hverandre. «Åpen» er en regel fra KYDON uten studiekilde: krav fra {{req}} og en vurdert norm som plasserer verdien i nedre fjerdedel (til P{{score}}).",
+    "method": "Rekkefølgen er profilens, ikke en rangering: persentiler fra ulike sammenligningsgrupper kan ikke rangeres mot hverandre. «Åpen» er en regel fra KYDON uten studiekilde: krav fra {{req}} og en vurdert norm som plasserer verdien i nedre fjerdedel. Uten vurdert norm vises en akse under midten av sammenligningsgruppen som «orientering fra gruppesammenligning», ikke som åpen.",
     "unrated": "Målt, men uten nivå:",
     "group": "Sammenligningsgruppe: {{group}}"
   },
@@ -1749,7 +1750,7 @@
     "gap": {
       "title": "Åpent mot kravet",
       "body": "I den nåværende profilen er denne aksen vurdert som «{{level}}», ved høyt krav i disiplinen. Et målbart gap er ingen årsak til konkurranseprestasjonen.",
-      "none": "I den nåværende profilen plasserer ingen vurdert norm en akse med høyt krav i nedre fjerdedel.",
+      "none": "Ingen akse er nå vurdert som åpen mot kravet.",
       "open": "Til prestasjonsprofilen",
       "unknown": "Kan ikke fastslås ennå."
     },
@@ -2351,6 +2352,8 @@
     },
     "pattern": {
       "body": "For {{open}} av {{covered}} utøvere ligger «{{axis}}» under kravet for disiplinen. Det er en observasjon om gruppen, ikke en årsak.",
+      "orientation": "Orientering fra gruppesammenligning: {{open}} av {{covered}} ligger under midten av sammenligningsgruppen på «{{axis}}».",
+      "noNorm": "Ingen funn mulig: disse aksene har ingen vurdert norm, bare orientering fra gruppesammenligning.",
       "none": "Ingen mønster: ingen akse der minst 4 utøvere og halvparten av de vurderte ligger under kravet.",
       "title": "Mønster i laget",
       "unknown": "Kan ikke fastslås ennå."

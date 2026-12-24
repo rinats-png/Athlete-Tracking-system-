@@ -1147,6 +1147,7 @@
     "requirement": "Requirement",
     "yours": "Where you are",
     "open": "open",
+    "orientation": "Orientation from group comparison",
     "evidence_one": "from {{count}} measurement",
     "evidence_other": "from {{count}} measurements",
     "noDiscipline": "Without a chosen discipline there is no requirement to read the profile against. Choose one in your profile.",
@@ -1156,7 +1157,7 @@
     "unweighted": "Metric axes without a requirement level, so not ranked:",
     "where": "What follows from this is your call — with your coach.",
     "all": "All axes",
-    "method": "The order is that of the profile, not a ranking: percentiles from different comparison groups cannot be ranked against each other. “Open” is a KYDON rule without a study source: demand from {{req}} and a reviewed norm that places the value in the lower quarter (up to P{{score}}).",
+    "method": "The order is that of the profile, not a ranking: percentiles from different comparison groups cannot be ranked against each other. “Open” is a KYDON rule without a study source: demand from {{req}} and a reviewed norm that places the value in the lower quarter. Without a reviewed norm, an axis below the middle of the comparison group is shown as “orientation from group comparison”, not as open.",
     "unrated": "Measured, but without a level:",
     "group": "Comparison group: {{group}}"
   },
@@ -1749,7 +1750,7 @@
     "gap": {
       "title": "Open against the demand",
       "body": "In your current profile this axis is rated “{{level}}”, with a high requirement for the discipline. A measurable gap is not a cause of competition performance.",
-      "none": "In your current profile no reviewed norm places a high-requirement axis in the lower quarter.",
+      "none": "No axis is currently rated open to the requirement.",
       "open": "To the performance profile",
       "unknown": "Cannot be determined yet."
     },
@@ -2351,6 +2352,8 @@
     },
     "pattern": {
       "body": "For {{open}} of {{covered}} athletes, “{{axis}}” is below the discipline's requirement. That is an observation about the group, not a cause.",
+      "orientation": "Orientation from group comparison: {{open}} of {{covered}} are below the middle of the comparison group on “{{axis}}”.",
+      "noNorm": "No finding possible: these axes have no reviewed norm, only orientation from group comparison.",
       "none": "No pattern: no axis where at least 4 athletes and half of those rated are below the requirement.",
       "title": "Pattern in the team",
       "unknown": "Cannot be determined yet."

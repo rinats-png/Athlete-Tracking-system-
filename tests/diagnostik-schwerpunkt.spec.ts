@@ -31,6 +31,7 @@ test.describe('E5: kein Schwerpunkt aus dem Gruppenvergleich', () => {
     const row = endurance(false)
     expect(row.score).toBeLessThan(25)
     expect(row.open).toBe(false)
+    expect(row.orientation).toBe(true)
   })
   test('geprüfte Norm im unteren Viertel öffnet die Achse', () => {
     expect(endurance(true).open).toBe(true)
@@ -40,6 +41,8 @@ test.describe('E5: kein Schwerpunkt aus dem Gruppenvergleich', () => {
     expect(row.score).toBeGreaterThan(25)
     expect(row.score).toBeLessThan(50)
     expect(row.open).toBe(false)
+    // Die Norm entscheidet allein, auch keine Orientierung.
+    expect(row.orientation).toBe(false)
   })
 })
 

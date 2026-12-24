@@ -1,3 +1,4 @@
+import { daysSince } from '@/domain/diary'
 import { TEST_MAX_AGE_DAYS, DEFAULT_TEST_MAX_AGE_DAYS } from '@/data/coachSettings'
 import { type MaxAgeSettings, type MaxAgeSource, clampMaxAge } from './testMaxAge'
 
@@ -36,4 +37,9 @@ export function withTestMaxAge(settings: MaxAgeSettings, slug: string, days: unk
   if (v == null) delete perTest[slug]
   else perTest[slug] = v
   return { ...settings, perTest }
+}
+
+/** Ob eine Messung ihr Höchstalter überschritten hat — die eine Stelle dafür. */
+export function zuAlt(result: { testSlug: string; performedAt: string }, asOf: Date, settings?: MaxAgeSettings): boolean {
+  return daysSince(result.performedAt, asOf) > resolveMaxAge(result.testSlug, settings).days
 }

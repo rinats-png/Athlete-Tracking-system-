@@ -24,7 +24,7 @@ import { Schwerpunkte } from '@/features/profil/Schwerpunkte'
 import { radarProfile } from '@/lib/scoring'
 import { AussagenListe, leerText, useStaerken } from '@/features/shared/StaerkenListe'
 import type { Aussage } from '@/domain/staerken'
-import { requirementGap } from '@/domain/requirementGap'
+import { requirementGapOf } from '@/domain/requirementGap'
 
 
 import { LeverPanel } from '@/features/overview/LeverPanel'
@@ -42,14 +42,14 @@ import { pick } from '@/i18n/pick'
 export function AnalysisHome() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data } = useAppData()
+  const { data, coachMaxAge } = useAppData()
   const profile = data.profile
   const context = ratingContextOf(profile)
   const sports = disciplineIdsOf(profile).map((id) => disciplineById(id)).filter((d): d is NonNullable<typeof d> => d != null)
 
   const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), profile.disciplineId, ratingContextOf(profile)), [data.results, profile])
   const profil = useStaerken()
-  const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
+  const gap = useMemo(() => requirementGapOf(data.results, profile.disciplineId, context, new Date(), coachMaxAge), [data.results, profile, coachMaxAge])
   const suggestion = useMemo(
     () =>
       nextTests({

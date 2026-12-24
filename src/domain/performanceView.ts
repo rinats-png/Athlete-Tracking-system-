@@ -10,7 +10,7 @@ import { blockingGaps, BLOCKING_GAPS, testGaps, type GapKind, type TestGaps } fr
 import { resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
 import { EMPTY_MAX_AGE } from '@/domain/testMaxAgeEdit'
 import { nextTests, type NextTestSuggestion } from '@/domain/nextTest'
-import { requirementGap, type RequirementRow } from '@/domain/requirementGap'
+import { requirementGapOf, type RequirementRow } from '@/domain/requirementGap'
 import { radarProfile } from '@/lib/scoring'
 import type { StoredAthlete, StoredResult, StoredWorkout } from '@/lib/store/localStore'
 import type { AxisBasis, RadarAxis } from '@/types/domain'
@@ -153,14 +153,17 @@ export interface DimensionRow {
   /** Prozent der eigenen Bestleistung — auch ohne Referenz; null vor der zweiten gleichen Messung. */
   personal: number | null
   ageDays: number | null
-  /** Ob die Achse als offen gilt (hohe Anforderung, Perzentil unter der Referenzmitte). */
+  /** «Offen zur Anforderung» (geprüfte Norm). */
   open: boolean
+  /** Orientierung aus dem Gruppenvergleich. */
+  orientation: boolean
 }
 
 /** Die Achsen des Profils mit dem, was zu ihrer Belastbarkeit gehört. */
 export function dimensionRows(axes: RadarAxis[], gapRows: RequirementRow[], asOf: Date = new Date(), personalAxes: RadarAxis[] = []): DimensionRow[] {
   const personal = new Map(personalAxes.map((a) => [a.axisId, a.score]))
   const open = new Set(gapRows.filter((r) => r.open).map((r) => r.axisId))
+  const orientation = new Set(gapRows.filter((r) => r.orientation).map((r) => r.axisId))
   return axes.map((a) => ({
     axisId: a.axisId,
     score: a.score,
@@ -171,6 +174,7 @@ export function dimensionRows(axes: RadarAxis[], gapRows: RequirementRow[], asOf
     personal: personal.get(a.axisId) ?? null,
     ageDays: a.latestPerformedAt ? Math.max(0, Math.round((asOf.getTime() - new Date(a.latestPerformedAt).getTime()) / 86_400_000)) : null,
     open: open.has(a.axisId),
+    orientation: orientation.has(a.axisId),
   }))
 }
 
@@ -189,6 +193,8 @@ export interface AthleteToday {
   /** Mindestens eine Achse ist eingestuft. Ohne sie ist «keine Lücke» keine Aussage. */
   anyRated: boolean
   openGaps: RequirementRow[]
+  /** Orientierung aus dem Gruppenvergleich, getrennt von `openGaps`. */
+  orientationGaps: RequirementRow[]
   nextTest: NextTestSuggestion | null
   event: { name: string; on: string; daysLeft: number } | null
   workoutToday: StoredWorkout | null
@@ -204,7 +210,8 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
   const { profile, results } = athlete
   const scored = results.filter((r) => r.score != null)
   const axes = radarProfile(scored, 'population', asOf, profile.disciplineId, ratingContextOf(profile))
-  const gapAll = requirementGap(axes, profile.disciplineId)
+  const gapAll = requirementGapOf(scored, profile.disciplineId, ratingContextOf(profile), asOf, maxAge)
+  const orientationGaps = gapAll.ranked.filter((r) => r.orientation)
   const openGaps = gapAll.ranked.filter((r) => r.open)
   const gap = openGaps.length === 1 ? openGaps[0] : null
   const today = dayOf(asOf)
@@ -232,6 +239,7 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
     changeCounts: changeCounts(changes),
     gap,
     openGaps,
+    orientationGaps,
     nextTest: suggestions[0] ?? null,
     event,
     workoutToday: athlete.workouts.find((w) => w.day === today) ?? null,

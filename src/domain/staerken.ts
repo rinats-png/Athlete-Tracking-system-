@@ -3,13 +3,12 @@ import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { axisById } from '@/data/profileAxes'
 import { axisIdsFor } from '@/lib/scoring'
-import { daysSince } from '@/domain/diary'
 import { earlierComparable, type Confirmation } from '@/domain/change'
 import { evaluateResult, type ComparisonEvaluation, type ResultEvaluation } from '@/domain/evaluation'
 import { incomparableReason, latestStand, notAborted } from '@/domain/protocolMatch'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { OPEN_AXIS_MIN_REQUIREMENT } from '@/domain/requirementGap'
-import { cleanMaxAgeSettings, resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
+import { cleanMaxAgeSettings, zuAlt, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { GoalProgress } from '@/domain/testGoal'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 
@@ -65,7 +64,6 @@ export function brauchbareStaende(results: StoredResult[]): Map<string, StoredRe
   return stand
 }
 
-const zuAlt = (r: StoredResult, asOf: Date, maxAge?: MaxAgeSettings) => daysSince(r.performedAt, asOf) > resolveMaxAge(r.testSlug, maxAge).days
 
 /** Gilt dieser Stand noch? Ein Abbruch danach ändert daran nichts. */
 export function ruhtGrund(results: StoredResult[], stand: StoredResult, asOf: Date = new Date(), maxAge?: MaxAgeSettings): RuhtGrund | null {

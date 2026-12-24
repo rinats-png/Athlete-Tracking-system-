@@ -1068,7 +1068,7 @@ test.describe('Gruppe und Team', () => {
   })
 
   const discipline = DISCIPLINES.find((d) => (d.dimensionWeights.endurance ?? 0) >= 0.7 && d.axisIds.includes('endurance'))!
-  const fixture = { testSlug: 'cooper_12min', metricKey: 'vo2max_ml_kg_min', method: 'percentiles' as const, values: [35, 42, 48, 55], percentileAnchors: [10, 25, 50, 90], normative: true, cohort: 'population' as const, disciplineIds: undefined, sex: 'all' as const, ageMin: 0, ageMax: 120 }
+  const fixture = { testSlug: 'cooper_12min', metricKey: 'vo2max_ml_kg_min', method: 'mean_sd' as const, mean: 45, sd: 5, cohort: 'population' as const, disciplineIds: undefined, sex: 'all' as const, ageMin: 0, ageMax: 120 }
   const runners = (below: number, above: number) =>
     Array.from({ length: below + above }, (_, k) => athlete(`${k}`, [res('cooper_12min', 2500, 1, { metrics: { vo2max_ml_kg_min: k < below ? 40 : 50 } })], discipline.id))
   const heat = (below: number, above: number) =>
@@ -1098,16 +1098,17 @@ test.describe('Gruppe und Team', () => {
     const r = rng(54)
     const weights = discipline.dimensionWeights as Record<string, number>
     for (let i = 0; i < 300; i++) {
-      const axes = discipline.axisIds.map((id) => ({ axisId: id, dimension: null, score: r() < 0.2 ? null : Math.round(r() * 1000) / 10, testCount: 1, latestPerformedAt: null, hasData: true, basis: { moeglichkeit: r() < 0.5 } }) as unknown as RadarAxis)
+      const axes = discipline.axisIds.map((id) => ({ axisId: id, dimension: null, score: r() < 0.2 ? null : Math.round(r() * 1000) / 10, testCount: 1, latestPerformedAt: null, hasData: true }) as RadarAxis)
       const gap = requirementGap(axes, discipline.id)
       const ids = gap.ranked.map((x) => x.axisId)
       expect(ids).toEqual(discipline.axisIds.filter((id) => ids.includes(id)))
       for (const row of gap.ranked) {
         expect(row).not.toHaveProperty('leverage')
-        const unten = (axes.find((a) => a.axisId === row.axisId)!.basis as unknown as { moeglichkeit: boolean }).moeglichkeit
-        expect(row.open).toBe(weights[row.dimension!] >= 0.7 && unten)
+        // Ohne geprüfte Norm ist nichts «offen»; dieselbe Schwelle gilt als Orientierung aus dem Gruppenvergleich.
+        expect(row.open).toBe(false)
+        expect(row.orientation).toBe(weights[row.dimension!] >= 0.7 && row.score! < 50)
       }
-      close(gap.openCount, gap.ranked.filter((x) => x.open).length, 0)
+      close(gap.orientationCount!, gap.ranked.filter((x) => x.orientation).length, 0)
       expect(gap.unmeasured.length).toBe(axes.filter((a) => a.score == null).length)
     }
     expect(disciplineById(discipline.id)).toBeTruthy()

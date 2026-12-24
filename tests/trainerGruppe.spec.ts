@@ -57,7 +57,7 @@ test.describe('Gruppen-Heatmap mit Kader (C07)', () => {
     await expect(group).toHaveCount(1)
     await expect(group).toContainText('5 Athleten')
     await expect(page.getByTestId('heatmap-pattern')).toHaveCount(1)
-    await expect(page.getByTestId('heatmap-pattern')).toContainText('4 von 5 liegen auf «Maxkraft» unter der Anforderung')
+    await expect(page.getByTestId('heatmap-pattern')).toContainText('Orientierung aus Gruppenvergleich: 4 von 5 liegen auf «Maxkraft» unter der Mitte der Vergleichsgruppe.')
 
     // Jede Zeile trägt die Zahl, die offene zusätzlich die Marke — Farbe trägt nie allein.
     const row = (name: string) => group.getByRole('row').filter({ has: page.getByRole('rowheader', { name }) })
@@ -65,14 +65,16 @@ test.describe('Gruppen-Heatmap mit Kader (C07)', () => {
     for (const k of KADER) {
       const cell = row(k.name).locator('[data-open="true"]')
       await expect(cell).toHaveCount(1)
-      await expect(cell.getByLabel('offen')).toBeVisible()
+      // Die Referenz ist keine Norm: die Marke heisst Orientierung, nie «offen».
+      await expect(cell.getByLabel('Orientierung aus Gruppenvergleich')).toBeVisible()
+      await expect(cell.getByLabel('offen', { exact: true })).toHaveCount(0)
     }
 
     // Fuss: offen von eingeordnet — der Nenner steht daneben.
     await expect(page.getByTestId('heatmap-foot').filter({ hasText: '4 / 5' })).toHaveCount(1)
 
     // Zahlen im Format der Sprache, auch im Methodensatz.
-    await expect(page.getByText(/Anforderung der Disziplin ab 0,7 und Perzentil unter 50/)).toBeVisible()
+    await expect(page.getByText(/Offen heißt: Anforderung ab 0,7 und eine geprüfte Norm/)).toBeVisible()
     await expect(page.getByText(/ab 0\.7/)).toHaveCount(0)
     geprueft()
   })
@@ -101,7 +103,9 @@ test.describe('Gruppen-Heatmap mit Kader (C07)', () => {
     await expect(page.getByTestId('heatmap-foot').filter({ hasText: '3 / 4' })).toHaveCount(1)
     // Drei offene reichen nicht für ein Muster (Mindestzahl vier).
     await expect(page.getByTestId('heatmap-pattern')).toHaveCount(0)
-    await expect(page.getByText(/Kein Muster/)).toBeVisible()
+    // Ohne geprüfte Norm ist das weder ein Befund noch «kein Muster».
+    await expect(page.getByText(/Kein Befund möglich/)).toBeVisible()
+    await expect(page.getByText(/Kein Muster/)).toHaveCount(0)
     geprueft()
   })
 })

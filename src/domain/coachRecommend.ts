@@ -5,7 +5,7 @@ import { EMPTY_MAX_AGE, resolveMaxAge, type MaxAgeSettings } from '@/domain/test
 import { DIMS_OF_GOAL, FIT_ORDER, hasGear, heldRules, libraryPlanUsable, planFit, planReviewed, ruleReviewed, type PlanFit } from '@/domain/library'
 import type { LibraryExercise, MethodRule, PlanHead, PlanWeek } from '@/domain/libraryTypes'
 import type { GateResult } from '@/domain/planGate'
-import type { RequirementGap } from '@/domain/requirementGap'
+import { imBlick, type RequirementGap } from '@/domain/requirementGap'
 import type { PlanMode } from '@/domain/planMode'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { PerformanceDimension } from '@/types/domain'
@@ -72,6 +72,7 @@ export type ReasonCode =
   | 'fit_match'
   | 'fit_supports'
   | 'gap'
+  | 'gap_orientation'
   | 'phase_event'
   | 'phase_base'
   | 'phase_other'
@@ -158,9 +159,9 @@ export function requiredTests(discipline: Pick<Discipline, 'tests'>, results: St
     })
 }
 
-/** Offene, gemessene Fähigkeiten in Profilreihenfolge. Keine Rangfolge. */
+/** Offene oder zur Orientierung genannte, gemessene Fähigkeiten in Profilreihenfolge. Keine Rangfolge. */
 export function openDimensions(gap: RequirementGap): PerformanceDimension[] {
-  return gap.ranked.flatMap((r) => (r.open && r.measurements > 0 && r.dimension != null ? [r.dimension] : []))
+  return gap.ranked.flatMap((r) => (imBlick(r) && r.measurements > 0 && r.dimension != null ? [r.dimension] : []))
 }
 
 /**
@@ -215,7 +216,7 @@ export function coachRecommendation(input: CoachInput): CoachResult {
     const reasons: Reason[] = [{ code: fit === 'match' ? 'fit_match' : 'fit_supports', params: { goal: plan.goal } }]
     const warnings: Reason[] = []
     const trainsGap = gapDim != null && (DIMS_OF_GOAL[plan.goal] ?? []).includes(gapDim)
-    if (trainsGap) reasons.push({ code: 'gap', params: { dimension: gapDim! } })
+    if (trainsGap) reasons.push({ code: input.gap.ranked.some((r) => r.dimension === gapDim && r.open) ? 'gap' : 'gap_orientation', params: { dimension: gapDim! } })
     const pc = phaseClass(plan)
     if (pc === 'all' || pc === wanted) reasons.push({ code: wanted === 'event' ? 'phase_event' : 'phase_base', params: { weeks: weeksToEvent ?? 0 } })
     else warnings.push({ code: 'phase_other', params: { weeks: weeksToEvent ?? 0 } })
