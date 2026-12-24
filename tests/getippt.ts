@@ -50,6 +50,8 @@ interface Eintrag {
   antwort: '' | 'hier' | 'dort'
   /** «Person behalten»: niemand hat diesen Wert dabei eingetragen. Für ihn steht weiter, wer ihn getippt hat. */
   behalten?: true
+  /** Der ganze Athlet wurde gelöscht, nicht dieser Wert: Ein späteres «Person behalten» hebt genau das auf. */
+  mitPerson?: true
   /** Was dieses Gerät bis dahin schon vor sich gehabt hatte. */
   kannte: ReadonlySet<Eintrag>
 }
@@ -77,8 +79,9 @@ export class Getippt {
   tippt(geraet: number, vorher: Sicht, nachher: Sicht) {
     this.zeigt(geraet, vorher)
     const kannte = new Set(this.von(geraet))
+    const da = new Set([...nachher.keys()].map((ort) => ort.split('/')[0]))
     for (const ort of new Set([...vorher.keys(), ...nachher.keys()])) {
-      if (vorher.get(ort) !== nachher.get(ort)) this.buch.push({ ort, wert: nachher.get(ort), geraet, antwort: '', kannte })
+      if (vorher.get(ort) !== nachher.get(ort)) this.buch.push({ ort, wert: nachher.get(ort), geraet, antwort: '', kannte, ...(da.has(ort.split('/')[0]) ? {} : { mitPerson: true as const }) })
     }
     this.zeigt(geraet, nachher)
   }
@@ -110,7 +113,7 @@ export class Getippt {
     for (const ort of orte) {
       const wert = nachher.get(ort)
       // Was behalten wird, löst sich nicht selbst ab: Ginge es danach verloren, muss es auffallen.
-      const kannte = new Set([...known].filter((e) => !behalten || e.ort !== ort || e.wert !== wert))
+      const kannte = new Set([...known].filter((e) => !behalten || e.mitPerson || e.ort !== ort || e.wert !== wert))
       this.buch.push({ ort, wert, geraet, antwort, kannte, ...(behalten ? { behalten } : {}) })
     }
     this.zeigt(geraet, nachher)
