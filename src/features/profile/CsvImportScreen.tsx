@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, Upload } from 'lucide-react'
+import { ArrowLeft, Upload, FileSpreadsheet } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
@@ -108,30 +109,38 @@ export function CsvImportScreen() {
 
       <ImportTarget />
 
-      <Panel>
-        <PanelHeader title={t('csvImport.step1')} note={t('csvImport.step1Hint')} />
-        <div className="px-4 py-4">
-          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border border-glass-border bg-glass-strong px-4 text-[15px] font-medium shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--focus)] hover:bg-surface-raised">
-            <Upload size={16} aria-hidden />
-            <span>{t('csvImport.choose')}</span>
-            <input
-              type="file"
-              accept=".csv,text/csv,text/plain"
-              aria-label={t('csvImport.choose')}
-              className="sr-only"
-              onChange={(e) => {
-                const file = e.target.files?.[0]
-                if (file) read(file)
-              }}
-            />
-          </label>
-          {error && (
-            <p role="alert" className="mt-2 text-[13px] text-critical">
-              {t(error)}
-            </p>
-          )}
-        </div>
-      </Panel>
+      <section className="panel p-[18px]">
+        <RowThumb><FileSpreadsheet aria-hidden /></RowThumb>
+        <h2 className="mt-3 text-[19px] leading-snug font-bold tracking-[-0.02em]">{t('csvImport.step1')}</h2>
+        <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">{t('csvImport.step1Hint')}</p>
+        <label className="k-action mt-3 flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-pill [background:var(--k-action)] px-5 text-[15px] font-bold text-[color:var(--k-action-ink)] shadow-[inset_0_1px_0_var(--k-action-edge),var(--elev-1)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--focus)]">
+          <span>{t('csvImport.choose')}</span>
+          <Upload size={16} aria-hidden />
+          <input
+            type="file"
+            accept=".csv,text/csv,text/plain"
+            aria-label={t('csvImport.choose')}
+            className="sr-only"
+            onChange={(e) => {
+              const file = e.target.files?.[0]
+              if (file) read(file)
+            }}
+          />
+        </label>
+        {error && (
+          <p role="alert" className="mt-2 text-[13px] text-critical">
+            {t(error)}
+          </p>
+        )}
+      </section>
+
+      {!table && (
+        <RowGroup title={t('csvImport.next')} className="mt-4">
+          {[t('csvImport.step2'), t('csvImport.step3'), t('csvImport.apply')].map((label, i) => (
+            <Row key={i} lead={<span className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-accent-quiet text-[14px] font-bold text-accent-text" aria-hidden>{i + 1}</span>} title={label.replace(/^\d\.\s*/, '')} />
+          ))}
+        </RowGroup>
+      )}
 
       {table && (
         <Panel className="mt-4">

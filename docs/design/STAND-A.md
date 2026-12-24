@@ -30,3 +30,4 @@ Nur Chromium, Demobestand. Referenzen liegen privat.
 |---|---|
 | 021 Jahresrückblick | umgesetzt |
 | 022 Community | umgesetzt; Beispiel und Grundsätze eingeklappt |
+| 090 CSV-Import | umgesetzt |
