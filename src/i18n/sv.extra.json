@@ -3201,7 +3201,7 @@
   "performance": {
     "eyebrow": "Prestation",
     "title": "Prestationsprofil",
-    "intro": "Vad dina mätningar visar: percentil per dimension, med referens, mätningens ålder och datatillförlitlighet. Inget totalvärde.",
+    "intro": "Vad dina mätningar visar: utveckling, mål och jämförelse – en referens per vy. Ingen totalpoäng.",
     "basis": {
       "title": "Dataunderlag",
       "coverage": "Täckning av kärntester",
@@ -3253,7 +3253,23 @@
       "values": "Alla värden",
       "reminders": "Planerade omtester"
     },
-    "view": "Jämför med"
+    "view": "Jämför med",
+    "others": "Andra",
+    "whom": "Jämför med",
+    "areas": "Per prestationsområde",
+    "values": {
+      "title": "Dina testvärden",
+      "diff": "{{amount}} sedan förra mätningen",
+      "first": "Första mätningen",
+      "notComparable": "Kan inte jämföras med tidigare mätningar"
+    },
+    "trend": {
+      "better": "Förändringen ({{against}}) är större än mätvariationen: bättre.",
+      "worse": "Förändringen ({{against}}) är större än mätvariationen: sämre.",
+      "within_noise": "Förändringen ({{against}}) ligger inom mätvariationen.",
+      "unknown_error": "Mätvariationen är ännu okänd, därför inget omdöme än.",
+      "first": "Från och med den andra likadana mätningen ser du din utveckling här."
+    }
   },
   "week": {
     "eyebrow": "Tillbakablick",

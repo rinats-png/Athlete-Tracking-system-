@@ -3201,7 +3201,7 @@
   "performance": {
     "eyebrow": "Performance",
     "title": "Profil de performance",
-    "intro": "Ce que montrent tes mesures : centile par dimension, avec référence, âge de la mesure et fiabilité des données. Pas de valeur globale.",
+    "intro": "Ce que montrent tes mesures : évolution, objectifs et comparaison – une seule référence par vue. Pas de note globale.",
     "basis": {
       "title": "Base de données",
       "coverage": "Couverture des tests clés",
@@ -3253,7 +3253,23 @@
       "values": "Toutes les valeurs",
       "reminders": "Nouveaux tests prévus"
     },
-    "view": "Comparer avec"
+    "view": "Comparer avec",
+    "others": "Les autres",
+    "whom": "Comparer avec",
+    "areas": "Par domaine de performance",
+    "values": {
+      "title": "Tes valeurs de test",
+      "diff": "{{amount}} depuis la dernière mesure",
+      "first": "Première mesure",
+      "notComparable": "Non comparable aux mesures précédentes"
+    },
+    "trend": {
+      "better": "L'évolution ({{against}}) dépasse la variation de mesure : c'est mieux.",
+      "worse": "L'évolution ({{against}}) dépasse la variation de mesure : c'est moins bien.",
+      "within_noise": "L'évolution ({{against}}) reste dans la variation de mesure.",
+      "unknown_error": "La variation de mesure est encore inconnue, donc pas encore de jugement.",
+      "first": "Dès la deuxième mesure identique, ton évolution apparaît ici."
+    }
   },
   "week": {
     "eyebrow": "Bilan",

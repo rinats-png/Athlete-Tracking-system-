@@ -3201,7 +3201,7 @@
   "performance": {
     "eyebrow": "Præstation",
     "title": "Præstationsprofil",
-    "intro": "Hvad dine målinger viser: percentil pr. dimension, med reference, målingens alder og datapålidelighed. Ingen samlet værdi.",
+    "intro": "Det dine målinger viser: udvikling, mål og sammenligning – én reference pr. visning. Ingen samlet score.",
     "basis": {
       "title": "Datagrundlag",
       "coverage": "Dækning af kernetests",
@@ -3253,7 +3253,23 @@
       "values": "Alle værdier",
       "reminders": "Planlagte gentests"
     },
-    "view": "Sammenlign med"
+    "view": "Sammenlign med",
+    "others": "Andre",
+    "whom": "Sammenlign med",
+    "areas": "Efter præstationsområde",
+    "values": {
+      "title": "Dine testværdier",
+      "diff": "{{amount}} siden sidste måling",
+      "first": "Første måling",
+      "notComparable": "Kan ikke sammenlignes med tidligere målinger"
+    },
+    "trend": {
+      "better": "Ændringen ({{against}}) er større end måleusikkerheden: bedre.",
+      "worse": "Ændringen ({{against}}) er større end måleusikkerheden: dårligere.",
+      "within_noise": "Ændringen ({{against}}) ligger inden for måleusikkerheden.",
+      "unknown_error": "Måleusikkerheden er endnu ukendt, derfor ingen vurdering endnu.",
+      "first": "Fra den anden ens måling ser du din udvikling her."
+    }
   },
   "week": {
     "eyebrow": "Tilbageblik",

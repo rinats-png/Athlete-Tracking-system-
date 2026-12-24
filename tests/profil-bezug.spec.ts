@@ -73,6 +73,12 @@ async function open(page: Page, path: string) {
   await expect(page.locator('h1').first()).toBeVisible()
 }
 
+/** Die Aufschlüsselung der Entwicklung ist zugeklappt, sobald mehr als ein Test gemessen ist. */
+async function bereiche(page: Page) {
+  const fold = page.getByTestId('perf-areas')
+  if (!(await fold.evaluate((el) => (el as HTMLDetailsElement).open))) await fold.locator('> summary').click()
+}
+
 const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
 
 const BILDER = process.env.PROFIL_BILDER
@@ -174,12 +180,13 @@ test.describe('Profil ohne Fremdvergleich', () => {
   })
 
   for (const theme of ['light', 'dark']) {
-    for (const bezug of ['Entwicklung', 'Ziele']) {
+    for (const bezug of ['Entwicklung', 'Ziele', 'Vergleich']) {
       test(`320 px und axe: ${bezug}, ${theme}`, async ({ page }) => {
         await page.setViewportSize({ width: 320, height: 700 })
         await seed(page, { theme })
         await open(page, '/performance')
         await page.getByRole('radio', { name: bezug }).click()
+        if (bezug === 'Entwicklung') await bereiche(page)
         await expect(page.getByTestId('bezug-basis')).toBeVisible()
         expect(await overflow(page)).toBeLessThanOrEqual(0)
         await page.waitForTimeout(800)
@@ -247,6 +254,7 @@ test.describe('Profil ohne Fremdvergleich', () => {
       await page.addStyleTag({ content: 'html { font-size: 200% !important }' })
       for (const bezug of ['Entwicklung', 'Ziele']) {
         await page.getByTestId(testid).getByRole('radio', { name: bezug }).click()
+        if (bezug === 'Entwicklung' && path === '/performance') await bereiche(page)
         await expect(page.getByTestId('bezug-basis')).toBeVisible()
         const box = await page.getByTestId(testid).evaluate((el) => el.scrollWidth - el.clientWidth)
         expect(box, `${path} ${bezug}`).toBeLessThanOrEqual(0)
@@ -261,6 +269,40 @@ test.describe('Profil ohne Fremdvergleich', () => {
  * keiner der betroffenen Vergleiche liefert eines. Wird dieser Fall rot, braucht
  * beides die Hinweiszeile.
  */
+test.describe('drei Reiter', () => {
+  test('je Reiter eine Bezugsgrösse, der Reiter bleibt nach «Zurück»', async ({ page }) => {
+    await seed(page)
+    await open(page, '/performance')
+    const panel = page.getByTestId('bezugs-profil')
+    const tabs = panel.getByRole('radiogroup').first().getByRole('radio')
+    await expect(tabs).toHaveText(['Entwicklung', 'Ziele', 'Vergleich'])
+    await expect(tabs.nth(0)).toHaveAttribute('aria-checked', 'true')
+    await expect(page.getByTestId('perf-trend')).toBeVisible()
+    await expect(page.getByTestId('perf-values')).toContainText('zur letzten Messung')
+    await expect(page.getByTestId('perf-values')).toContainText('Erste Messung')
+    await expect(page.getByTestId('perf-dimensions')).toHaveCount(0)
+
+    await tabs.nth(1).click()
+    await expect(page).toHaveURL(/ansicht=ziele/)
+    await expect(panel).toContainText('Gegen deine eigenen Ziele')
+    await expect(page.getByTestId('perf-trend')).toHaveCount(0)
+
+    await tabs.nth(2).click()
+    await expect(panel.getByTestId('bezug-basis')).toContainText('Gegen eine belegte Vergleichsgruppe')
+    await expect(page.getByTestId('perf-dimensions')).not.toContainText('Bestleistung')
+    await panel.getByRole('radio', { name: 'Bestleistung' }).click()
+    await expect(panel.getByTestId('bezug-basis')).toContainText('gegen persönliche Bestleistung')
+    await expect(page.getByTestId('perf-dimensions')).toContainText('deiner Bestleistung')
+    await expect(page.getByTestId('perf-strongest')).toHaveCount(0)
+
+    await page.locator('main a[href="/verlauf/werte"]').click()
+    await expect(page).toHaveURL(/verlauf\/werte/)
+    await page.goBack()
+    await expect(tabs.nth(2)).toHaveAttribute('aria-checked', 'true')
+    await expect(panel.getByRole('radio', { name: 'Bestleistung' })).toHaveAttribute('aria-checked', 'true')
+  })
+})
+
 test.describe('ohne Norm nie leer', () => {
   test('keine Messung: Entwicklung mit Einstieg statt leerem Netz', async ({ page }) => {
     await openGuest(page)

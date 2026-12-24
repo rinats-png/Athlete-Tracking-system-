@@ -3201,7 +3201,7 @@
   "performance": {
     "eyebrow": "Performance",
     "title": "Performance profile",
-    "intro": "What your measurements show: percentile per dimension, with reference, age of the measurement and data confidence. No overall score.",
+    "intro": "What your measurements show: development, goals and comparison – one reference per view. No overall score.",
     "basis": {
       "title": "Data basis",
       "coverage": "Core test coverage",
@@ -3253,7 +3253,23 @@
       "values": "All values",
       "reminders": "Planned retests"
     },
-    "view": "Compare with"
+    "view": "Compare with",
+    "others": "Others",
+    "whom": "Compare with",
+    "areas": "By performance area",
+    "values": {
+      "title": "Your test values",
+      "diff": "{{amount}} since last measurement",
+      "first": "First measurement",
+      "notComparable": "Not comparable with earlier measurements"
+    },
+    "trend": {
+      "better": "The change ({{against}}) is larger than the measurement variation: better.",
+      "worse": "The change ({{against}}) is larger than the measurement variation: worse.",
+      "within_noise": "The change ({{against}}) is within the measurement variation.",
+      "unknown_error": "The measurement variation is still unknown, so there is no verdict yet.",
+      "first": "From the second identical measurement on, your development appears here."
+    }
   },
   "week": {
     "eyebrow": "Review",

@@ -192,8 +192,9 @@ test.describe('Persönlicher Vergleich ohne Norm', () => {
     await expect(page.getByTestId('history-protocol')).toContainText('1')
 
     await page.goto('/performance', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('perf-dimensions')).toContainText('88,0 % deiner Bestleistung')
+    await page.getByRole('radio', { name: 'Vergleich' }).click()
     await page.getByRole('radio', { name: 'Bestleistung' }).click()
+    await expect(page.getByTestId('perf-dimensions')).toContainText('88,0 % deiner Bestleistung')
     await expect(page.getByRole('radio', { name: 'Bestleistung' })).toHaveAttribute('aria-checked', 'true')
     await expect(page.getByTestId('performance-screen')).toContainText('gegen persönliche Bestleistung')
     await fits()

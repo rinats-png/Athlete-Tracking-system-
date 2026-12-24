@@ -3201,7 +3201,7 @@
   "performance": {
     "eyebrow": "Prestasjon",
     "title": "Prestasjonsprofil",
-    "intro": "Hva målingene dine viser: persentil per dimensjon, med referanse, målingens alder og datapålitelighet. Ingen totalverdi.",
+    "intro": "Det målingene dine viser: utvikling, mål og sammenligning – én referanse per visning. Ingen totalpoengsum.",
     "basis": {
       "title": "Datagrunnlag",
       "coverage": "Dekning av kjernetester",
@@ -3253,7 +3253,23 @@
       "values": "Alle verdier",
       "reminders": "Planlagte nye tester"
     },
-    "view": "Sammenlign med"
+    "view": "Sammenlign med",
+    "others": "Andre",
+    "whom": "Sammenlign med",
+    "areas": "Etter prestasjonsområde",
+    "values": {
+      "title": "Testverdiene dine",
+      "diff": "{{amount}} siden forrige måling",
+      "first": "Første måling",
+      "notComparable": "Kan ikke sammenlignes med tidligere målinger"
+    },
+    "trend": {
+      "better": "Endringen ({{against}}) er større enn målevariasjonen: bedre.",
+      "worse": "Endringen ({{against}}) er større enn målevariasjonen: dårligere.",
+      "within_noise": "Endringen ({{against}}) ligger innenfor målevariasjonen.",
+      "unknown_error": "Målevariasjonen er ennå ukjent, derfor ingen vurdering ennå.",
+      "first": "Fra den andre like målingen ser du utviklingen din her."
+    }
   },
   "week": {
     "eyebrow": "Tilbakeblikk",

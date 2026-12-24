@@ -61,7 +61,7 @@ Stufen: **offen**, **in Arbeit**, **gebaut** (vom Erbauer geprüft), **integrier
 | 053 | Training | Zusammenfassung | `/plan/fertig` | fehlt | offen |  |
 | 054 | Ergebnisse | Deine Woche | `/woche` | fehlt | offen |  |
 | 055 | Tagebuch | Dein Check-in | `/checkin` | fehlt | offen |  |
-| 056 | Ergebnisse | Persönliches Leistungsprofil | /performance | gesehen | in Arbeit | zuerst |
+| 056 | Ergebnisse | Persönliches Leistungsprofil | /performance | gesehen | gebaut | zuerst |
 | 057 | Start & profil | Athletenübersicht | `/uebersicht` | fehlt | offen |  |
 | 058 | Start & profil | Mehr | `/mehr` | fehlt | offen |  |
 | 059 | Coach & team | Gruppentest | `/trainer/gruppentest` | fehlt | offen |  |
@@ -109,6 +109,6 @@ Stufen: **offen**, **in Arbeit**, **gebaut** (vom Erbauer geprüft), **integrier
 | 101 | Start & profil | Ersteinrichtung | `/ (Einrichtung 1/6)` | fehlt | offen |  |
 | 102 | Training | Laufender Rundentimer | /plan/uhr | gesehen | in Arbeit | zuerst |
 | 103 | Start & profil | Willkommen | `/ (Willkommen)` | fehlt | offen |  |
-| 104 | Training | Satz erfassen |  | gesehen | offen | zuerst |
+| 104 | Training | Satz erfassen |  | gesehen | in Arbeit | zuerst |
 | 105 | Start & profil | Passwort zurücksetzen | `/ (Passwort-Link)` | fehlt | offen |  |
 | 106 | Start & profil | Sportart wählen |  | fehlt | offen |  |

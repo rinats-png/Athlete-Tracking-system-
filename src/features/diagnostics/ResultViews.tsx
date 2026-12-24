@@ -145,7 +145,7 @@ export function ResultViews({
             {unit && <> <span className="text-[22px] font-semibold tracking-normal text-[var(--k-deep-soft)]">{unit}</span></>}
           </p>
           {view === 'own' && previous?.score != null && result.score != null && (
-            <ChangePill slug={result.testSlug} diff={result.score - previous.score} near={previous.score} locale={locale} units={units} reference={t('result.refPrevious')} onDeep />
+            <ChangePill slug={result.testSlug} diff={result.score - previous.score} near={previous.score} locale={locale} units={units} reference={t('result.refPrevious')} deep />
           )}
         </div>
         {pace && view === 'own' && (

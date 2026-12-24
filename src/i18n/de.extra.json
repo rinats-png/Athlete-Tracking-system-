@@ -3201,7 +3201,7 @@
   "performance": {
     "eyebrow": "Performance",
     "title": "Leistungsprofil",
-    "intro": "Was deine Messungen zeigen: Perzentil je Dimension, mit Referenz, Alter der Messung und Datenlage. Kein Gesamtwert.",
+    "intro": "Was deine Messungen zeigen: Entwicklung, Ziele und Vergleich – je Ansicht nur eine Bezugsgrösse. Kein Gesamtwert.",
     "basis": {
       "title": "Datenbasis",
       "coverage": "Abdeckung der Kerntests",
@@ -3253,7 +3253,23 @@
       "values": "Alle Werte",
       "reminders": "Geplante Wiederholungen"
     },
-    "view": "Vergleich mit"
+    "view": "Vergleich mit",
+    "others": "Andere",
+    "whom": "Vergleich mit",
+    "areas": "Nach Leistungsbereichen",
+    "values": {
+      "title": "Deine Testwerte",
+      "diff": "{{amount}} zur letzten Messung",
+      "first": "Erste Messung",
+      "notComparable": "Mit früheren Messungen nicht vergleichbar"
+    },
+    "trend": {
+      "better": "Die Veränderung ({{against}}) ist grösser als die Messschwankung: besser.",
+      "worse": "Die Veränderung ({{against}}) ist grösser als die Messschwankung: schlechter.",
+      "within_noise": "Die Veränderung ({{against}}) liegt innerhalb der Messschwankung.",
+      "unknown_error": "Die Messschwankung ist noch unbekannt, darum noch kein Urteil.",
+      "first": "Ab der zweiten gleichen Messung siehst du hier deine Entwicklung."
+    }
   },
   "week": {
     "eyebrow": "Rückblick",
