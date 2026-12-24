@@ -18,6 +18,7 @@ import { planMode } from '@/domain/planMode'
 import { familyOfDiscipline } from '@/domain/trainingPlan'
 import { fitTemplate } from '@/domain/planFit'
 import { TRAINING_RULES } from '@/data/trainingRules'
+import type { SportFamily } from '@/domain/trainingTypes'
 import { EQUIPMENT, PLAN_TEMPLATES, templateById, type Equipment, type PlanTemplate } from '@/data/planTemplates'
 import { formatDate } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
@@ -29,6 +30,7 @@ import { weekPlanMethods } from '@/domain/builtInMethods'
 import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 import { PhotoCard } from '@/components/ui/PhotoCard'
 import { testThumbImage } from '@/data/testImages'
+import { pictureProps } from '@/data/exerciseImages'
 
 /**
  * Planbibliothek, Plan-Detail und «Plan anpassen» (Trainingsbereich Etappe 2).
@@ -41,7 +43,7 @@ import { testThumbImage } from '@/data/testImages'
 const GOALS = ['all', 'base', 'strength', 'power', 'event'] as const
 const today = () => localDay()
 /** Motiv je Sportfamilie (vorhandene Testbilder); nur Schmuck. */
-const TEMPLATE_IMAGE: Record<PlanTemplate['family'], string> = { grappling: 'grappling_circuit_5min', striking: 'punch_test_60s', hybrid: 'murph', hyrox: 'row_1000m', strength: 'back_squat_1rm', endurance: 'run_5k' } as Record<PlanTemplate['family'], string>
+const TEMPLATE_IMAGE: Record<SportFamily, string> = { combat_grappling: 'grappling_circuit_5min', combat_striking: 'punch_test_60s', hybrid: 'murph' }
 
 function Off() {
   const { t } = useTranslation()
@@ -84,18 +86,22 @@ export function PlanLibraryScreen() {
         <p className="text-[14px] text-ink-secondary" data-testid="tpl-none">{t('tpl.none')}</p>
       ) : (
         <ul className="space-y-3">
-          {list.map((x) => (
+          {list.map((x, i) => (
             <li key={x.id}>
-              <Link to={`/plan/vorlagen/${x.id}`} data-testid={`tpl-card-${x.id}`} className="panel block p-4">
-                <p className="font-display text-[17px] font-semibold">{t(`tpl.t.${x.id}.name`)}</p>
-                <p className="mt-1 text-[13px] text-ink-secondary">{t(`tpl.t.${x.id}.sum`)}</p>
-                <FitTag fit={planFit(GOAL_OF_FAMILY[x.family], discipline)} sport={sport} testId={`tpl-fit-${x.id}`} />
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <ReviewMark state="unreviewed" />
-                  <Chip>{t('tpl.weeksTotal', { n: x.weeks })}</Chip>
-                  <Chip>{t(`plan.phase.${x.phase}`)}</Chip>
-                  <Chip>{t(`tpl.family.${x.family}`)}</Chip>
-                </div>
+              <Link to={`/plan/vorlagen/${x.id}`} data-testid={`tpl-card-${x.id}`} className="panel block overflow-hidden">
+                {/* Die erste passende Vorlage trägt das Motiv; alle anderen bleiben kompakt. */}
+                {i === 0 && <img {...pictureProps(testThumbImage(TEMPLATE_IMAGE[x.family]), 390)} alt="" className="h-32 w-full object-cover" />}
+                <span className="block p-4">
+                  <span className="block font-display text-[17px] font-semibold">{t(`tpl.t.${x.id}.name`)}</span>
+                  <span className="mt-1 block text-[13px] text-ink-secondary">{t(`tpl.t.${x.id}.sum`)}</span>
+                  <FitTag fit={planFit(GOAL_OF_FAMILY[x.family], discipline)} sport={sport} testId={`tpl-fit-${x.id}`} />
+                  <span className="mt-3 flex flex-wrap gap-2">
+                    <ReviewMark state="unreviewed" />
+                    <Chip>{t('tpl.weeksTotal', { n: x.weeks })}</Chip>
+                    <Chip>{t(`plan.phase.${x.phase}`)}</Chip>
+                    <Chip>{t(`tpl.family.${x.family}`)}</Chip>
+                  </span>
+                </span>
               </Link>
             </li>
           ))}
