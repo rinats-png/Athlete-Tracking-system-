@@ -705,7 +705,6 @@
     "export": "Eksporter",
     "import": "Importer",
     "importFailed": "Filen kunne ikke leses.",
-    "loadDemo": "Last inn demodata",
     "reset": "Slett alle data",
     "resetConfirm": "Virkelig slette alt?",
     "resetYes": "Ja, slett",
@@ -4785,6 +4784,7 @@
     "otherDiffer": "Versjonene er ulike i flere detaljer.",
     "status": {
       "synced": "Alt er synkronisert",
+      "removal": "Tilbaketrekkingen din er ikke helt gjennomført ennå",
       "working": "Synkroniserer …",
       "never": "Aldri synkronisert",
       "pending_one": "Én endring venter på synkronisering",
@@ -4796,11 +4796,30 @@
     },
     "unsent_one": "{{date}} byttet denne enheten til andre data. Én oppføring var ennå ikke synkronisert. Den finnes bare her: Lagre den som fil, så kan den importeres i de tidligere dataene.",
     "unsent_other": "{{date}} byttet denne enheten til andre data. {{count}} oppføringer var ennå ikke synkronisert. De finnes bare her: Lagre dem som fil, så kan de importeres i de tidligere dataene.",
+    "unsentUnknown_one": "På denne enheten lå en lagret kopi fra {{date}} med én oppføring. Det er ikke kjent hvilken konto den hører til. Den er derfor ikke tatt i bruk og synkroniseres ikke. Er den din, lagre den som fil og importer den i profilen din.",
+    "unsentUnknown_other": "På denne enheten lå en lagret kopi fra {{date}} med {{count}} oppføringer. Det er ikke kjent hvilken konto den hører til. Den er derfor ikke tatt i bruk og synkroniseres ikke. Er den din, lagre den som fil og importer den i profilen din.",
+    "foreign": {
+      "window": "Dette vinduet er fortsatt åpent for den forrige kontoen, men nå er en annen konto logget inn. Her lagres ikke mer i dataene. Sikre det du har skrevet inn med «Lagre», og last deretter vinduet på nytt.",
+      "begin": "Start med egne data",
+      "beginHint": "De nåværende dataene blir liggende på enheten som en lagret kopi for sin konto.",
+      "copies": "Til dine lagrede kopier",
+      "reload": "Last inn på nytt",
+      "kept": "Ikke lagret i disse dataene. Det du skrev inn, ligger som en lagret kopi på enheten. Du finner den i profilen under synkronisering.",
+      "lost": "Ikke lagret, heller ikke som kopi. La siden stå åpen, og noter verdien.",
+      "blocked": "Ingenting endret: Disse dataene tilhører en annen konto.",
+      "failed": "De nåværende dataene kunne ikke sikkerhetskopieres. Ingenting er endret. Frigjør plass på enheten og prøv igjen."
+    },
+    "unsentStore": "{{date}} begynte en annen konto på denne enheten. Siden da ligger dataene dine her som en lagret kopi, oppføringer: {{count}}. Det som allerede var synkronisert, kommer tilbake fra kontoen din. For alt annet lagrer du kopien som fil og importerer den i profilen.",
+    "unsentEntered": "Skrevet inn {{date}}, da enheten ikke kunne lagre noe fordi dataene tilhørte en annen konto. Oppføringer: {{count}}. De finnes bare her: Lagre dem som fil, og importer dem i dine egne data.",
     "unsentSave": "Lagre som fil",
     "unsentDrop": "Forkast",
     "unsentAsk": "Vil du virkelig forkaste? Det kan ikke angres.",
     "unsentDropNow": "Forkast for godt",
-    "unsentFailed": "Den lagrede kopien kunne ikke leses."
+    "unsentFailed": "Den lagrede kopien kunne ikke leses.",
+    "removalOpen": "Det kan fortsatt ligge helserelaterte opplysninger i kontoen din. KYDON fjerner dem ved neste synkronisering og prøver igjen til serveren bekrefter det.",
+    "removalTeam": "Det kan fortsatt ligge helserelaterte opplysninger i din egen konto. KYDON fjerner dem så snart denne enheten igjen arbeider med dine egne data i stedet for teamets.",
+    "unsentDeleted_one": "{{name}} ble slettet på en annen enhet og fjernet her {{date}}. Én oppføring fantes bare på denne enheten. Lagre den som fil hvis du vil beholde den.",
+    "unsentDeleted_other": "{{name}} ble slettet på en annen enhet og fjernet her {{date}}. {{count}} oppføringer fantes bare på denne enheten. Lagre dem som fil hvis du vil beholde dem."
   },
   "sensitiveConsent": {
     "title": "Synkroniser helserelaterte opplysninger",

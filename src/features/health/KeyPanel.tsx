@@ -49,7 +49,7 @@ export function KeyPanel() {
     setBusy(false)
   }
 
-  const say = (reason: string) => setError(t(`health.key.${reason === 'wrong_phrase' ? 'wrongPhrase' : reason === 'not_signed_in' ? 'signedOut' : reason === 'unavailable' ? 'unavailable' : 'failed'}`))
+  const say = (reason: string) => setError(reason === 'other_account' ? t('syncAttention.otherAccount') : t(`health.key.${reason === 'wrong_phrase' ? 'wrongPhrase' : reason === 'not_signed_in' ? 'signedOut' : reason === 'unavailable' ? 'unavailable' : 'failed'}`))
 
   return (
     <Panel ticked data-testid="health-key">

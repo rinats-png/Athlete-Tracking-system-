@@ -705,7 +705,6 @@
     "export": "Exporter",
     "import": "Importer",
     "importFailed": "Le fichier n'a pas pu être lu.",
-    "loadDemo": "Charger les données de démo",
     "reset": "Supprimer toutes les données",
     "resetConfirm": "Vraiment tout supprimer ?",
     "resetYes": "Oui, supprimer",
@@ -4785,6 +4784,7 @@
     "otherDiffer": "Les versions diffèrent sur d’autres détails.",
     "status": {
       "synced": "Tout est synchronisé",
+      "removal": "Ton retrait n’est pas encore entièrement appliqué",
       "working": "Synchronisation …",
       "never": "Jamais synchronisé",
       "pending_one": "Une modification attend la synchronisation",
@@ -4796,11 +4796,30 @@
     },
     "unsent_one": "Le {{date}}, cet appareil est passé à d’autres données. Une entrée n’était pas encore synchronisée. Elle n’existe qu’ici : enregistre-la dans un fichier pour pouvoir l’importer dans les données précédentes.",
     "unsent_other": "Le {{date}}, cet appareil est passé à d’autres données. {{count}} entrées n’étaient pas encore synchronisées. Elles n’existent qu’ici : enregistre-les dans un fichier pour pouvoir les importer dans les données précédentes.",
+    "unsentUnknown_one": "Cet appareil contenait une copie du {{date}} avec une entrée. On ne sait pas à quel compte elle appartient : elle n’a donc pas été reprise et n’est pas synchronisée. Si elle est à toi, enregistre-la dans un fichier et importe-la dans ton profil.",
+    "unsentUnknown_other": "Cet appareil contenait une copie du {{date}} avec {{count}} entrées. On ne sait pas à quel compte elle appartient : elle n’a donc pas été reprise et n’est pas synchronisée. Si elle est à toi, enregistre-la dans un fichier et importe-la dans ton profil.",
+    "foreign": {
+      "window": "Cette fenêtre est encore ouverte pour le compte précédent, alors qu’un autre compte est maintenant connecté. Plus rien n’est enregistré dans les données ici. Mets ta saisie en sécurité avec « Enregistrer », puis recharge la fenêtre.",
+      "begin": "Commencer tes propres données",
+      "beginHint": "Les données actuelles restent sur cet appareil, dans une copie réservée à leur compte.",
+      "copies": "Voir tes copies",
+      "reload": "Recharger",
+      "kept": "Non enregistré dans ces données. Ta saisie est conservée dans une copie sur cet appareil. Tu la trouveras dans ton profil, à la rubrique synchronisation.",
+      "lost": "Non enregistré, même pas dans une copie. Laisse cette page ouverte et note la valeur.",
+      "blocked": "Aucune modification : ces données appartiennent à un autre compte.",
+      "failed": "Impossible de sauvegarder les données actuelles. Rien n’a été modifié. Libère de la place sur l’appareil et réessaie."
+    },
+    "unsentStore": "Le {{date}}, un autre compte a commencé sur cet appareil. Depuis, tes données s’y trouvent dans une copie, entrées : {{count}}. Ce qui était déjà synchronisé revient depuis ton compte. Pour le reste, enregistre la copie dans un fichier et importe-la dans ton profil.",
+    "unsentEntered": "Saisi le {{date}}, alors que cet appareil ne pouvait rien enregistrer parce que ses données appartenaient à un autre compte. Entrées : {{count}}. Elles n’existent qu’ici : enregistre-les dans un fichier et importe-les dans tes propres données.",
     "unsentSave": "Enregistrer dans un fichier",
     "unsentDrop": "Supprimer",
     "unsentAsk": "Vraiment supprimer ? C’est irréversible.",
     "unsentDropNow": "Supprimer définitivement",
-    "unsentFailed": "La copie enregistrée n’a pas pu être lue."
+    "unsentFailed": "La copie enregistrée n’a pas pu être lue.",
+    "removalOpen": "Ton compte peut encore contenir des données liées à la santé. KYDON les supprime à la prochaine synchronisation et réessaie jusqu’à ce que le serveur le confirme.",
+    "removalTeam": "Ton propre compte peut encore contenir des données liées à la santé. KYDON les supprime dès que cet appareil travaille à nouveau avec tes propres données et non avec celles de ton équipe.",
+    "unsentDeleted_one": "{{name}} a été supprimé sur un autre appareil et retiré ici le {{date}}. Une entrée n’existait que sur cet appareil. Enregistre-la dans un fichier si tu veux la garder.",
+    "unsentDeleted_other": "{{name}} a été supprimé sur un autre appareil et retiré ici le {{date}}. {{count}} entrées n’existaient que sur cet appareil. Enregistre-les dans un fichier si tu veux les garder."
   },
   "sensitiveConsent": {
     "title": "Synchroniser les données liées à la santé",

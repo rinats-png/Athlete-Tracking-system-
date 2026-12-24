@@ -705,7 +705,6 @@
     "export": "Exportar",
     "import": "Importar",
     "importFailed": "El archivo no pudo leerse.",
-    "loadDemo": "Cargar datos de demo",
     "reset": "Borrar todos los datos",
     "resetConfirm": "¿Borrar todo de verdad?",
     "resetYes": "Sí, borrar",
@@ -4785,6 +4784,7 @@
     "otherDiffer": "Las versiones difieren en otros detalles.",
     "status": {
       "synced": "Todo sincronizado",
+      "removal": "Tu revocación aún no se ha aplicado del todo",
       "working": "Sincronizando …",
       "never": "Aún sin sincronizar",
       "pending_one": "Un cambio espera la sincronización",
@@ -4796,11 +4796,30 @@
     },
     "unsent_one": "El {{date}} este dispositivo cambió a otros datos. Una entrada aún no se había sincronizado. Solo está aquí: guárdala como archivo para poder importarla en los datos anteriores.",
     "unsent_other": "El {{date}} este dispositivo cambió a otros datos. {{count}} entradas aún no se habían sincronizado. Solo están aquí: guárdalas como archivo para poder importarlas en los datos anteriores.",
+    "unsentUnknown_one": "Este dispositivo tenía una copia del {{date}} con una entrada. No se sabe a qué cuenta pertenece, así que no se ha usado ni se sincroniza. Si es tuya, guárdala como archivo e impórtala en tu perfil.",
+    "unsentUnknown_other": "Este dispositivo tenía una copia del {{date}} con {{count}} entradas. No se sabe a qué cuenta pertenece, así que no se ha usado ni se sincroniza. Si es tuya, guárdala como archivo e impórtala en tu perfil.",
+    "foreign": {
+      "window": "Esta ventana sigue abierta con la cuenta anterior, pero ahora hay otra cuenta con la sesión iniciada. Aquí ya no se guarda nada en los datos. Asegura tu entrada con «Guardar» y vuelve a cargar la ventana.",
+      "begin": "Empezar tus propios datos",
+      "beginHint": "Los datos actuales se quedan en este dispositivo como copia para su cuenta.",
+      "copies": "Ver tus copias",
+      "reload": "Volver a cargar",
+      "kept": "No se ha guardado en estos datos. Tu entrada está en una copia en este dispositivo. La encontrarás en tu perfil, en la sección de sincronización.",
+      "lost": "No se ha guardado, tampoco como copia. Deja esta página abierta y anota el valor.",
+      "blocked": "Sin cambios: estos datos pertenecen a otra cuenta.",
+      "failed": "No se ha podido hacer una copia de los datos actuales. No se ha cambiado nada. Libera espacio en el dispositivo e inténtalo de nuevo."
+    },
+    "unsentStore": "El {{date}} empezó otra cuenta en este dispositivo. Desde entonces tus datos están aquí como copia, entradas: {{count}}. Lo que ya estaba sincronizado vuelve desde tu cuenta. Para lo demás, guarda la copia como archivo e impórtala en tu perfil.",
+    "unsentEntered": "Registrado el {{date}}, cuando este dispositivo no podía guardar nada porque los datos pertenecían a otra cuenta. Entradas: {{count}}. Solo están aquí: guárdalas como archivo e impórtalas en tus propios datos.",
     "unsentSave": "Guardar como archivo",
     "unsentDrop": "Descartar",
     "unsentAsk": "¿Descartar de verdad? No se puede deshacer.",
     "unsentDropNow": "Descartar definitivamente",
-    "unsentFailed": "No se pudo leer la copia guardada."
+    "unsentFailed": "No se pudo leer la copia guardada.",
+    "removalOpen": "En tu cuenta puede haber todavía datos relacionados con la salud. KYDON los elimina en la próxima sincronización y sigue intentándolo hasta que el servidor lo confirme.",
+    "removalTeam": "En tu propia cuenta puede haber todavía datos relacionados con la salud. KYDON los elimina en cuanto este dispositivo vuelva a trabajar con tus propios datos y no con los de tu equipo.",
+    "unsentDeleted_one": "{{name}} se eliminó en otro dispositivo y se quitó de aquí el {{date}}. Una entrada solo estaba en este dispositivo. Guárdala como archivo si quieres conservarla.",
+    "unsentDeleted_other": "{{name}} se eliminó en otro dispositivo y se quitó de aquí el {{date}}. {{count}} entradas solo estaban en este dispositivo. Guárdalas como archivo si quieres conservarlas."
   },
   "sensitiveConsent": {
     "title": "Sincronizar datos relacionados con la salud",

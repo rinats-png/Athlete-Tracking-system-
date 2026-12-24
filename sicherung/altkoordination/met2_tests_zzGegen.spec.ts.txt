@@ -1,0 +1,175 @@
+import { readFileSync } from 'node:fs'
+import { expect, test, type Page } from '@playwright/test'
+import { CLOCK_FORMATS, NAMED_PRESETS } from '../src/data/clockFormats'
+import { clockStartBlock, type GuardFacts } from '../src/domain/clockGuard'
+import { methodSelectable } from '../src/domain/methodClass'
+import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
+import { erwachsen, openGuest, uhrBestaetigen } from './helpers'
+
+/**
+ * Uhrvorlagen 17 und 20: Hinweis und Startsperre (Betreiberentscheidung 09, Nr. 13;
+ * Bedingungen A1 bis D3 und T1 bis T9 in docs/training/SICHERHEITSPRUEFUNG-17-20.md).
+ */
+const GUARDED = ['steady_60_60', 'sprints_30m']
+/** Wörtlich die Menge, die der Betreiber geöffnet hat. */
+const RELEASED = ['steady_60_60', 'sprints_30m']
+const LANGS = ['de', 'en', 'fr', 'es', 'nl', 'da', 'sv', 'nb']
+const ACTIVE = 'kydon.workout.active.v1'
+const FORMATS = [...NAMED_PRESETS, ...CLOCK_FORMATS]
+
+const day = (off: number) => {
+  const d = new Date()
+  d.setDate(d.getDate() + off)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+const born = (years: number, off = 0) => {
+  const [y, rest] = [Number(day(off).slice(0, 4)), day(off).slice(4)]
+  return `${y - years}${rest === '-02-29' ? '-03-01' : rest}`
+}
+function ownPlan() {
+  const now = `${day(-40)}T08:00:00.000Z`
+  const r = addOwnSession(createOwnBlock({ id: 'b1', name: 'Eigenplan', family: null, disciplineId: null, phase: 'BUILD', weeks: 8, startDay: day(-40), now }), { id: 's1', day: 1, intent: 'MAX_STRENGTH', title: 'Krafttag', note: '', minutes: 60, weekFrom: 1, weekTo: null, highIntensity: false }, now)
+  if (!r.ok) throw new Error(r.error)
+  return r.block
+}
+const consent = (page: Page) => page.evaluate(() => localStorage.setItem('kydon.sensitive.consent.v1', JSON.stringify({ state: 'granted', kind: 'self', pending: false, ageConfirmed: true, email: null, at: '2026-10-13T09:00:00.000Z', version: '2026-10-13' })))
+const reported = (page: Page, daysAgo: number, pending = false) => page.evaluate(([d, open, own]) => {
+  const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+  const a = s.athletes.find((x: { id: string }) => x.id === s.activeAthleteId)
+  if (open) {
+    localStorage.setItem('kydon.workout.reports.v1', JSON.stringify([{ id: 'r1', athleteId: a.id, owner: null, sessionId: 's1', blockId: null, slot: d, day: d, title: 'Krafttag', pain: true, feedback: null, minutes: 10, sets: [], swaps: [], workoutId: null, ask: true }]))
+    return
+  }
+  a.trainingBlocks = [{ ...own, completions: [{ sessionId: own.sessions[0].id, day: d, durationMin: 30, rpe: 5, diarySessionId: null, avgHr: null, maxHr: null, feedback: null, pain: true, planDay: d, sets: [], swaps: [] }] }]
+  localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+}, [day(-daysAgo), pending, ownPlan()] as const)
+const open = (page: Page, id: string, more = '') => page.goto(`/plan/uhr?format=${id}${more}`, { waitUntil: 'domcontentloaded' })
+const block = (page: Page) => page.getByTestId('clock-guard-block')
+const running = (page: Page) => page.evaluate((k) => localStorage.getItem(k), ACTIVE)
+
+/** Laufende eigene Einheit von heute (Krafttag, daneben Radtag), Haken «Beschwerden» noch nicht gespeichert. */
+const heute = async (page: Page) => {
+  await openGuest(page)
+  await erwachsen(page)
+  await consent(page)
+  const own = ownPlan()
+  const s0 = { ...own.sessions[0], day: new Date().getDay() || 7 }
+  await page.evaluate((b) => {
+    const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    s.athletes.find((x: { id: string }) => x.id === s.activeAthleteId).trainingBlocks = [b]
+    localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+  }, { ...own, sessions: [s0, { ...s0, id: 's2', title: 'Radtag' }] })
+  await page.goto(`/plan/heute?s=s1&d=${day(0)}`)
+  await expect(page.getByTestId('player-pain')).toBeVisible()
+}
+const haken = (page: Page) => page.evaluate((k) => {
+  const w = JSON.parse(localStorage.getItem(k) ?? 'null')
+  const d = (w?.parent ?? w)?.data
+  return d?.finish?.pain === true || Object.values((d?.units ?? {}) as Record<string, { finish: { pain: boolean } }>).some((u) => u.finish.pain)
+}, ACTIVE)
+
+/** Hier die laufende Einheit, im zweiten Tab die bestätigte, startbereite Uhr. */
+async function zweiterTab(page: Page, id: string) {
+  await heute(page)
+  const other = await page.context().newPage()
+  await open(other, id, `&back=${encodeURIComponent(`/plan/heute?s=s1&d=${day(0)}`)}`)
+  await uhrBestaetigen(other)
+  await expect(other.getByTestId('clock-start')).toBeEnabled()
+  return other
+}
+/** Neutrale Uhr (freier Zeitgeber) läuft: die Plan-Einheit bekommt den Platz nicht. */
+const neutraleUhr = async (page: Page) => {
+  // Das Öffnen der Einheit hat sie gestartet: den Platz frei machen, damit die Uhr zuerst läuft.
+  await page.goto('/plan')
+  await page.evaluate((k) => localStorage.removeItem(k), ACTIVE)
+  await page.goto('/plan/uhr')
+  await page.getByTestId('clock-start').click()
+  await expect(page.getByTestId('clock-run')).toBeVisible()
+}
+const uhrVerwerfen = async (page: Page) => {
+  await page.goto('/plan/uhr')
+  await page.getByTestId('clock-pause').click()
+  await page.getByTestId('clock-finish').click()
+  await page.getByTestId('finish-discard').click()
+  await page.getByTestId('finish-discard-confirm').click()
+  await expect.poll(() => running(page)).toBeNull()
+}
+const einheit = async (page: Page) => {
+  await page.goto(`/plan/heute?s=s1&d=${day(0)}`)
+  await expect(page.getByTestId('player-pain')).toBeVisible()
+}
+const wechsle = (page: Page, id: string) => page.evaluate((x) => {
+  const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+  if (!s.athletes.some((a: { id: string }) => a.id === 'a-zwei')) s.athletes.push({ ...structuredClone(s.athletes[0]), id: 'a-zwei', name: 'Zweite Person', isSelf: false, trainingBlocks: [] })
+  s.activeAthleteId = x || s.athletes[0].id
+  localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+}, id)
+
+const dump = (page: Page) => page.evaluate(() => ({ r: (JSON.parse(localStorage.getItem('kydon.workout.reports.v1') ?? '[]') as { id: string; athleteId: string }[]).map((x) => x.id), w: localStorage.getItem('kydon.workout.active.v1') }))
+const alt = async (page: Page) => { await page.goto('/plan'); await page.evaluate(() => localStorage.removeItem('kydon.workout.reports.v1')) }
+const rotation = (page: Page) => page.evaluate(() => {
+  const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+  s.athletes[0].trainingBlocks[0].rotation = true
+  localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+})
+const ersetzen = async (page: Page) => { await page.goto('/plan/uhr'); await page.getByTestId('workout-conflict-replace').click(); await expect(page.getByTestId('clock-run')).toBeVisible() }
+
+for (const rot of [false, true]) {
+  test(`G-rot=${rot}: Haken, Ersetzen, Verwerfen, abwählen: Sperre weg`, async ({ page }) => {
+    await heute(page)
+    if (rot) { await rotation(page); await page.reload(); await expect(page.getByTestId('player-pain')).toBeVisible() }
+    await page.getByTestId('player-pain').check()
+    await expect.poll(() => haken(page)).toBe(true)
+    await ersetzen(page)
+    await uhrVerwerfen(page)
+    await open(page, 'steady_60_60')
+    await expect(block(page)).toContainText('Gesperrt')
+    await einheit(page)
+    console.log(rot, (await dump(page)).r)
+    await expect(page.getByTestId('player-pain')).toBeChecked()
+    await page.getByTestId('player-pain').uncheck()
+    await page.waitForTimeout(400)
+    console.log(rot, 'nach abwählen', (await dump(page)).r)
+    await open(page, 'steady_60_60')
+    await expect(block(page)).toContainText('Bestätige zuerst')
+  })
+  for (const weg of ['direkt', 'ersetzen']) {
+    test(`G-alt rot=${rot} ${weg}: alter Entwurf sperrt`, async ({ page }) => {
+      await heute(page)
+      if (rot) { await rotation(page); await page.reload(); await expect(page.getByTestId('player-pain')).toBeVisible() }
+      await page.getByTestId('player-pain').check()
+      await alt(page)
+      if (weg === 'ersetzen') { await ersetzen(page); await uhrVerwerfen(page) }
+      await open(page, 'steady_60_60')
+      await expect(block(page)).toContainText('Gesperrt')
+    })
+  }
+}
+for (const fassung of ['neu', 'alt']) {
+  test(`G-ruht2 ${fassung}: A ruht unter Lauf/Uhr von B`, async ({ page }) => {
+    await heute(page)
+    await page.getByTestId('player-pain').check()
+    await page.getByTestId('player-start-clock').click()
+    await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    if (fassung === 'alt') await page.evaluate(() => localStorage.removeItem('kydon.workout.reports.v1'))
+    await wechsle(page, 'a-zwei')
+    await page.goto('/plan/uhr')
+    await page.getByTestId('workout-conflict-replace').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    // Bs obere Einheit als Lauf führen, damit die Uhr den Sperrbereich zeigt.
+    await page.goto('/plan')
+    await page.evaluate((k) => { const w = JSON.parse(localStorage.getItem(k)!); localStorage.setItem(k, JSON.stringify({ ...w, kind: 'run', path: '/plan/lauf', data: null })) }, ACTIVE)
+    await open(page, 'steady_60_60')
+    console.log(fassung, 'B:', await block(page).textContent())
+    await wechsle(page, '')
+    await open(page, 'steady_60_60')
+    console.log(fassung, 'A:', await block(page).textContent())
+    if (fassung === 'alt') {
+      await uhrBestaetigen(page)
+      await page.getByTestId('workout-conflict-replace').click()
+      await page.waitForTimeout(800)
+      console.log(fassung, 'A nach Ersetzen: Uhr läuft', await page.getByTestId('clock-run').count(), (await dump(page)).w)
+    }
+  })
+}

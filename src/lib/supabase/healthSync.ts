@@ -1,4 +1,6 @@
 import { getSupabase, isSupabaseConfigured } from './client'
+import { HEALTH_SYNC_KEY as STATE_KEY, claimStore, readEpoch, renewEpoch, storeIsForeign } from './syncState'
+import { storedUser } from './session'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
 import { healthRecords, mergeHealth, planHealthPush, type IncomingHealth, type RemoteHealthRow } from '@/lib/health/sync'
@@ -24,8 +26,6 @@ import type { StoredData } from '@/lib/store/localStore'
  * mal die Metadaten hoch». Wer die Phrase nicht eingegeben hat, gleicht
  * diese Schicht nicht ab — und der Bildschirm sagt das.
  */
-
-const STATE_KEY = 'kydon.health.sync.v1'
 
 export type KeyState =
   | { state: 'unavailable' }
@@ -177,7 +177,8 @@ export interface HealthSyncReport {
   pulled: number
   /** Zeilen, die sich nicht entschlüsseln liessen — fremder Schlüssel oder beschädigt. */
   unreadable: number
-  reason: null | 'unavailable' | 'not_signed_in' | 'locked' | 'failed'
+  /** `other_account`: der Bestand auf diesem Gerät gehört zu einem anderen Konto — wie beim Abgleich (`sync.ts`). */
+  reason: null | 'unavailable' | 'not_signed_in' | 'locked' | 'failed' | 'other_account'
 }
 
 const fail = (reason: HealthSyncReport['reason']): HealthSyncReport => ({ ok: false, pushed: 0, pulled: 0, unreadable: 0, reason })
@@ -204,6 +205,11 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   const { data: auth } = await supabase.auth.getUser()
   const uid = auth.user?.id
   if (!uid) return fail('not_signed_in')
+  if (storeIsForeign()) return fail('other_account')
+  claimStore(uid)
+  // Abgemeldet oder alles gelöscht, während der Lauf wartet: dann rührt er nichts mehr an.
+  const epoch = readEpoch() ?? renewEpoch()
+  const holds = () => readEpoch() === epoch && storedUser()?.id === uid
 
   const since = readHealthSyncedAt()
   const device = deviceId()
@@ -234,6 +240,7 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
     list.push({ entryId: envelope.e, deleted: Boolean(row.deleted_at), data: row.deleted_at ? null : envelope.d })
     byAthlete.set(row.athlete_id, list)
   }
+  if (!holds()) return fail('failed')
   for (const [athleteId, incoming] of byAthlete) pulled += onMerge(athleteId, incoming)
 
   // --- 3. Schreiben ---------------------------------------------------------
@@ -254,11 +261,13 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
       batch.push({ owner_id: uid, athlete_id: athlete.id, entry_id: record.remoteId ?? record.entryId, payload, device_id: device, deleted_at: null })
     }
     for (let i = 0; i < batch.length; i += 100) {
+      if (!holds()) return { ok: false, pushed, pulled, unreadable, reason: 'failed' }
       const { error: upsertError } = await supabase.from('health_entries').upsert(batch.slice(i, i + 100), { onConflict: 'owner_id,athlete_id,entry_id' })
       if (upsertError) return { ok: false, pushed, pulled, unreadable, reason: 'failed' }
       pushed += Math.min(100, batch.length - i)
     }
     for (const entryId of plan.tombstones) {
+      if (!holds()) return { ok: false, pushed, pulled, unreadable, reason: 'failed' }
       const { error: tombError } = await supabase
         .from('health_entries')
         // Auch der Grabstein braucht eine Nutzlast, die der Form genügt —
@@ -279,7 +288,7 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
     .order('updated_at', { ascending: false })
     .limit(1)
     .maybeSingle()
-  writeHealthSyncedAt(newest?.updated_at ?? since)
+  if (holds()) writeHealthSyncedAt(newest?.updated_at ?? since)
 
   return { ok: true, pushed, pulled, unreadable, reason: null }
 }

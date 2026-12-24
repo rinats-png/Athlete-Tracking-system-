@@ -705,7 +705,6 @@
     "export": "Export",
     "import": "Import",
     "importFailed": "The file could not be read.",
-    "loadDemo": "Load demo data",
     "reset": "Delete all data",
     "resetConfirm": "Really delete everything?",
     "resetYes": "Yes, delete",
@@ -4785,6 +4784,7 @@
     "otherDiffer": "The versions differ in further details.",
     "status": {
       "synced": "Everything synced",
+      "removal": "Your withdrawal is not fully carried out yet",
       "working": "Syncing …",
       "never": "Never synced yet",
       "pending_one": "One change is waiting to sync",
@@ -4796,11 +4796,30 @@
     },
     "unsent_one": "On {{date}} this device switched to different data. One entry had not been synced yet. It exists only here: save it as a file, then it can be imported into the previous data.",
     "unsent_other": "On {{date}} this device switched to different data. {{count}} entries had not been synced yet. They exist only here: save them as a file, then they can be imported into the previous data.",
+    "unsentUnknown_one": "This device held a saved copy from {{date}} with one entry. It is not known which account it belongs to, so it was not used and is not synced. If it is yours, save it as a file and import it in your profile.",
+    "unsentUnknown_other": "This device held a saved copy from {{date}} with {{count}} entries. It is not known which account it belongs to, so it was not used and is not synced. If it is yours, save it as a file and import it in your profile.",
+    "foreign": {
+      "window": "This window is still open for the previous account, but a different one is signed in now. Nothing more is saved to the records here. Keep your entry with “Save”, then reload the window.",
+      "begin": "Start your own records",
+      "beginHint": "The existing records stay on this device as a saved copy for their account.",
+      "copies": "Go to your saved copies",
+      "reload": "Reload",
+      "kept": "Not saved to these records. Your entry is kept as a saved copy on this device. You will find it in your profile under sync.",
+      "lost": "Not saved, not even as a copy. Keep this page open and write the value down.",
+      "blocked": "Not changed: these records belong to another account.",
+      "failed": "The existing records could not be backed up. Nothing was changed. Free up space on the device and try again."
+    },
+    "unsentStore": "On {{date}} another account started on this device. Your records have been here as a saved copy since then, entries: {{count}}. Whatever was already synced comes back from your account. For everything else, save the copy as a file and import it in your profile.",
+    "unsentEntered": "Entered on {{date}}, when this device could not save to the records because they belonged to another account. Entries: {{count}}. They exist only here: save them as a file and import them into your own records.",
     "unsentSave": "Save as file",
     "unsentDrop": "Discard",
     "unsentAsk": "Really discard? This cannot be undone.",
     "unsentDropNow": "Discard for good",
-    "unsentFailed": "The saved copy could not be read."
+    "unsentFailed": "The saved copy could not be read.",
+    "removalOpen": "Your account may still hold health-related data. KYDON removes it with the next sync and keeps trying until the server confirms it.",
+    "removalTeam": "Your own account may still hold health-related data. KYDON removes it as soon as this device works with your own data again instead of your team’s.",
+    "unsentDeleted_one": "{{name}} was deleted on another device and removed here on {{date}}. One entry existed only on this device. Save it as a file if you want to keep it.",
+    "unsentDeleted_other": "{{name}} was deleted on another device and removed here on {{date}}. {{count}} entries existed only on this device. Save them as a file if you want to keep them."
   },
   "sensitiveConsent": {
     "title": "Sync health-related details",

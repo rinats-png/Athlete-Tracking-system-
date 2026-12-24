@@ -1,4 +1,5 @@
 import { getSupabase, isSupabaseConfigured } from './client'
+import { storeIsForeign } from './syncState'
 import { sharedRows } from '@/lib/checkinShare'
 import type { CheckIn } from '@/domain/checkin'
 
@@ -24,6 +25,8 @@ export async function publishCheckins(checkins: CheckIn[]): Promise<ShareResult>
   const { data } = await supabase.auth.getUser()
   const uid = data.user?.id
   if (!uid) return 'not_signed_in'
+  // Das Tagebuch eines anderen Kontos teilt niemand unter seinem Namen.
+  if (storeIsForeign()) return 'failed'
   const rows = sharedRows(checkins).map((r) => ({ owner_id: uid, ...r, updated_at: new Date().toISOString() }))
   if (rows.length === 0) return 'ok'
   const { error } = await supabase.from('shared_checkins').upsert(rows, { onConflict: 'owner_id,day' })

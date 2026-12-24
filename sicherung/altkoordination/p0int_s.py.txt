@@ -1,0 +1,15 @@
+exec(open('/tmp/claude-0/s/976653555659/scratchpad/p0int/g.py').read().split("order=g(")[0])
+def mt(a,b):
+    rc,out=g('merge-tree','--write-tree','--name-only',a,b,ok=True)
+    l=out.split('\n\n')[0].split('\n')
+    return g('commit-tree',l[0],'-p',g('rev-parse',a),'-p',g('rev-parse',b),'-m','s'), l[1:]
+cur=g('rev-parse',I)
+for b in ['kandidat-abgleich-2','p0-nachtrag','p0-zwischenstand','b-formelklaerung-2','b-ruhetag-2','b-loeschschutz-app','b-nachladen-klein']:
+    cur,f=mt(cur,'origin/cloud/'+b)
+    ni=[x for x in f if not x.startswith('src/i18n')]
+    print(b,len(f),'i18n',len(f)-len(ni),ni)
+# Haltepunkte: Zahl der Konflikte gegen K
+for c in ['e41335f4','9cc0f38e','b68d0562','afb7b678','169c0b96','4af5f4c2','f3713e50','115f96fe']:
+    print(c,mt('origin/cloud/kandidat-abgleich-2',c)[1], g('rev-list','--count','--no-merges',c,'^'+I))
+print(g('log','--format=%h %s','origin/cloud/kandidat-abgleich-2..'+I))
+print(g('diff','--stat','e79ff7ad',I,'--','src').split('\n')[-1])

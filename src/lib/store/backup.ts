@@ -104,7 +104,8 @@ async function migrateLegacyBackup(): Promise<BackupRecord | null> {
   if (!legacy) return null
   const record = await readRecord(legacy)
   legacy.close()
-  if (record) await writeBackup(record.data)
+  // Umziehen heisst nicht zuordnen: wem dieser Stand gehört, hat ihm niemand mitgegeben.
+  if (record) await writeBackup(record.data, record.ownership)
   await deleteDatabase(LEGACY_DB_NAME)
   return record
 }
@@ -121,16 +122,17 @@ export interface BackupRecord {
  * der `localStorage` trägt den Stand weiter. Der Rückgabewert sagt nur, ob es
  * geklappt hat.
  */
-export async function writeBackup(data: StoredData): Promise<boolean> {
+export async function writeBackup(data: StoredData, ownership: Ownership | undefined = readOwnership()): Promise<boolean> {
   const db = await openDb()
   if (!db) return false
   return new Promise((resolve) => {
     try {
       const tx = db.transaction(STORE, 'readwrite')
-      const record: BackupRecord = { savedAt: new Date().toISOString(), data, ownership: readOwnership() }
+      const record: BackupRecord = { savedAt: new Date().toISOString(), data, ownership }
       tx.objectStore(STORE).put(record, KEY)
       tx.oncomplete = () => {
         db.close()
+        keptOwner = ownerKey(ownership)
         resolve(true)
       }
       tx.onerror = () => {
@@ -180,6 +182,29 @@ export function scheduleBackup(data: StoredData): void {
   }
   pendingBackup = data
   if (backupTimer == null) backupTimer = setTimeout(flushBackup, Math.max(0, BACKUP_THROTTLE_MS - (now - lastBackupAt)))
+}
+
+/** Mit welcher Zugehörigkeit diese Sitzung die Zweitschrift zuletzt geschrieben hat. */
+let keptOwner: string | null = null
+const ownerKey = (o: Ownership | undefined): string | null => (o ? JSON.stringify([o.user, o.pool, o.lastSyncedAt != null]) : null)
+
+/** Weiss die Zweitschrift noch nicht, wem der Bestand jetzt gehört? Ein zurückgehaltener Stand nimmt es ohnehin mit. */
+export const backupOwnerStale = (): boolean => pendingBackup == null && ownerKey(readOwnership()) !== keptOwner
+
+/**
+ * Die Zweitschrift nachführen, wenn sich nur geändert hat, wem der Bestand
+ * gehört. Sonst trüge sie nach dem ersten Abgleich weiter keinen Besitzer oder
+ * den falschen Bestand — geschrieben wird sie ja nur, wenn sich Daten ändern.
+ *
+ * An der Drosselung vorbei: zählte es dort mit, wartete die erste Eingabe nach
+ * dem Start auf ihre Sicherung.
+ */
+export function backupOwner(data: StoredData): void {
+  const key = ownerKey(readOwnership())
+  keptOwner = key
+  void writeBackup(data).then((ok) => {
+    if (!ok && keptOwner === key) keptOwner = null
+  })
 }
 
 /** Einen zurückgehaltenen Stand jetzt schreiben. */
@@ -390,6 +415,17 @@ export function dropSnapshot(key: string): Promise<boolean> {
   return points('readwrite', (store, done) => {
     store.delete(key)
     done(true)
+  }, false)
+}
+
+/** Die laufende Zweitschrift entfernen — nur, wenn es noch die mit diesem Zeitpunkt ist. */
+export function dropBackup(savedAt: string): Promise<boolean> {
+  return points('readwrite', (store, done) => {
+    const value = store.get(KEY)
+    value.onsuccess = () => {
+      if ((value.result as BackupRecord | undefined)?.savedAt === savedAt) store.delete(KEY)
+      done(true)
+    }
   }, false)
 }
 

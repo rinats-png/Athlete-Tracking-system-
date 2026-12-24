@@ -17,6 +17,7 @@ import { useAutoSync } from '@/features/shared/useAutoSync'
 import { AreaSwitch } from '@/features/dashboard/AreaSwitch'
 import { syncAccountRole } from '@/features/auth/roleSync'
 import { SyncAttentionNotice } from '@/features/shared/SyncAttentionNotice'
+import { ForeignStoreNotice } from '@/features/shared/ForeignStore'
 import { useActiveWorkout } from '@/lib/activeWorkout'
 import { useQuickTimer, useQuickTimerOpen } from '@/lib/quickTimer'
 import { useForgottenWorkout } from '@/features/workout/useForgottenWorkout'
@@ -65,7 +66,7 @@ export function AppShell() {
     void syncAccountRole()
   }, [])
   usePageTracking(pathname)
-  const { mode, storageBlocked, role, loadReport } = useAppData()
+  const { mode, storageBlocked, role, loadReport, foreign } = useAppData()
   const workout = useActiveWorkout()
   useForgottenWorkout()
   const [autoSaved, setAutoSaved] = useState(() => readAutoSaved() != null)
@@ -85,6 +86,7 @@ export function AppShell() {
   if (kiosk) {
     return (
       <main id="main" className="min-h-dvh">
+        {foreign && <div className="px-4 pt-4"><ForeignStoreNotice /></div>}
         <Outlet />
       </main>
     )
@@ -132,7 +134,7 @@ export function AppShell() {
             <DataLoadNotice />
           </Suspense>
         )}
-        <SyncAttentionNotice attention={syncAttention} />
+        {foreign ? <ForeignStoreNotice /> : <SyncAttentionNotice attention={syncAttention === 'otherAccount' ? null : syncAttention} />}
         <AdminBar />
         <AnalyticsConsentStrip />
         {autoSaved && (

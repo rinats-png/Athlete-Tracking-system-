@@ -705,7 +705,6 @@
     "export": "Eksportér",
     "import": "Importér",
     "importFailed": "Filen kunne ikke læses.",
-    "loadDemo": "Indlæs demodata",
     "reset": "Slet alle data",
     "resetConfirm": "Vil du virkelig slette alt?",
     "resetYes": "Ja, slet",
@@ -4785,6 +4784,7 @@
     "otherDiffer": "Versionerne adskiller sig i flere detaljer.",
     "status": {
       "synced": "Alt er synkroniseret",
+      "removal": "Din tilbagetrækning er endnu ikke helt gennemført",
       "working": "Synkroniserer …",
       "never": "Endnu aldrig synkroniseret",
       "pending_one": "Én ændring venter på synkronisering",
@@ -4796,11 +4796,30 @@
     },
     "unsent_one": "Den {{date}} skiftede denne enhed til andre data. Én post var endnu ikke synkroniseret. Den findes kun her: Gem den som fil, så kan den importeres i de tidligere data.",
     "unsent_other": "Den {{date}} skiftede denne enhed til andre data. {{count}} poster var endnu ikke synkroniseret. De findes kun her: Gem dem som fil, så kan de importeres i de tidligere data.",
+    "unsentUnknown_one": "På denne enhed lå en gemt kopi fra {{date}} med én post. Det vides ikke, hvilken konto den hører til. Den er derfor ikke overtaget og synkroniseres ikke. Er den din, så gem den som fil og importér den i din profil.",
+    "unsentUnknown_other": "På denne enhed lå en gemt kopi fra {{date}} med {{count}} poster. Det vides ikke, hvilken konto den hører til. Den er derfor ikke overtaget og synkroniseres ikke. Er den din, så gem den som fil og importér den i din profil.",
+    "foreign": {
+      "window": "Dette vindue er stadig åbent for den tidligere konto, men nu er en anden konto logget ind. Her gemmes der ikke mere i dataene. Sørg for din indtastning med »Gem«, og genindlæs derefter vinduet.",
+      "begin": "Begynd dine egne data",
+      "beginHint": "De nuværende data bliver på enheden som en gemt kopi til deres konto.",
+      "copies": "Til dine gemte kopier",
+      "reload": "Genindlæs",
+      "kept": "Ikke gemt i disse data. Din indtastning ligger som en gemt kopi på denne enhed. Du finder den i profilen under synkronisering.",
+      "lost": "Ikke gemt, heller ikke som kopi. Lad siden være åben, og skriv værdien ned.",
+      "blocked": "Intet ændret: Disse data hører til en anden konto.",
+      "failed": "De nuværende data kunne ikke sikres. Intet er ændret. Frigør plads på enheden, og prøv igen."
+    },
+    "unsentStore": "Den {{date}} begyndte en anden konto på denne enhed. Siden da ligger dine data her som en gemt kopi, poster: {{count}}. Det, der allerede var synkroniseret, kommer tilbage fra din konto. For alt andet skal du gemme kopien som fil og importere den i profilen.",
+    "unsentEntered": "Indtastet den {{date}}, da enheden ikke kunne gemme noget, fordi dataene hørte til en anden konto. Poster: {{count}}. De findes kun her: Gem dem som fil, og importér dem i dine egne data.",
     "unsentSave": "Gem som fil",
     "unsentDrop": "Kassér",
     "unsentAsk": "Vil du virkelig kassere? Det kan ikke fortrydes.",
     "unsentDropNow": "Kassér endeligt",
-    "unsentFailed": "Den gemte kopi kunne ikke læses."
+    "unsentFailed": "Den gemte kopi kunne ikke læses.",
+    "removalOpen": "Der kan stadig ligge helbredsrelaterede oplysninger i din konto. KYDON fjerner dem ved næste synkronisering og prøver igen, indtil serveren bekræfter det.",
+    "removalTeam": "Der kan stadig ligge helbredsrelaterede oplysninger i din egen konto. KYDON fjerner dem, så snart denne enhed igen arbejder med dine egne data i stedet for holdets.",
+    "unsentDeleted_one": "{{name}} blev slettet på en anden enhed og fjernet her den {{date}}. Én post fandtes kun på denne enhed. Gem den som fil, hvis du vil beholde den.",
+    "unsentDeleted_other": "{{name}} blev slettet på en anden enhed og fjernet her den {{date}}. {{count}} poster fandtes kun på denne enhed. Gem dem som fil, hvis du vil beholde dem."
   },
   "sensitiveConsent": {
     "title": "Synkronisér helbredsrelaterede oplysninger",

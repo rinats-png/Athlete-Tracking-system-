@@ -6,8 +6,8 @@ import type { SyncAttention } from './useAutoSync'
 /**
  * Was der automatische Abgleich nicht allein lösen kann — als schmale Zeile
  * über dem Inhalt: abgelaufene Anmeldung, fremder Bestand, zwei Fassungen
- * desselben Eintrags, zwei laufende Pläne, oder etwas im Konto, das diese App
- * nicht lesen kann. Alles andere (kein Netz, Server kurz weg) holt der
+ * desselben Eintrags, zwei laufende Pläne, ein voller Gerätespeicher, oder
+ * etwas im Konto, das diese App nicht lesen kann. Alles andere (kein Netz, Server kurz weg) holt der
  * Abgleich von selbst nach.
  */
 export function SyncAttentionNotice({ attention }: { attention: SyncAttention }) {

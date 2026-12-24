@@ -21,3 +21,19 @@ IN ORDNUNG [Kern]: Teamwechsel (Beitritt mit/ohne Mitnahme, Entfernung, Wechsel 
 Zufallsläufe (2-3 Geräte, offline/verlorene Antwort/Abbruch/500): Original 60 Läufe, 3 auffällig, alle «keine Ruhe» (einer als Nr. 7 bestätigt). Mit korrigierter Zeile 216: 330 Läufe, 0; mit Tagebuch, Körperwerten, Profil und Doppeln 270 Läufe, 1 auffällig (gelöschtes Ergebnis zurück, in dem Lauf gab es eine Rückfrage mit Zufallsantwort; nicht zu Ende verfolgt).
 NICHT GEPRÜFT: Migrationen nur gelesen (kein Fehler aufgefallen), nicht ausgeführt; RLS; verschlüsselter Gesundheitsabgleich; zwei gleichzeitig schreibende Reiter nur im Fall 6; bestehende Prüffälle nicht erneut gelaufen.
 Nachstellungen: werden mit den Korrekturen als Prüffälle übernommen.
+
+## Nachtrag 22.12.: Stand der Korrekturen auf `cloud/p0-bestand`
+
+Nur nachgestellter Server, keine Abnahme.
+
+| Befund | Stand | Prüffall |
+|---|---|---|
+| 3 | Knopf entfernt; Beispieldaten werden nie abgeglichen | `tests/sync-bestand.spec.ts` |
+| 4 | geräumt wird je Widerruf (`cleared_withdrawal`), nachgelesen und bestätigt | `tests/sync-bestand.spec.ts`, `tests/sync-adressen.spec.ts` |
+| 7 | die Marke entscheidet auf beiden Seiten gleich (Zähler, endgültig, spätere Zeit) | `tests/sync-bestand.spec.ts`, `tests/sync-zufall.spec.ts` |
+| 8 | Hinweise und Entscheidungen gefiltert; neue Felder fallen auf | `tests/abgleich-felder.spec.ts` |
+| 9 | Aufbewahrung in der Sicherung des Ungesendeten, mit Meldung | `tests/sync-bestand.spec.ts` |
+| 11 | Hinweis statt stillem Scheitern, nichts geht verloren | `tests/sync-bestand.spec.ts` |
+| Adresslänge | am echten Stack bestätigt (200 Kennungen gehen, 250 nicht: 414); Kennungen gehen in Gruppen | `tests/sync-adressen.spec.ts` |
+
+Der offene Zufallsfall («gelöschtes Ergebnis zurück», Saat 79) ist aufgeklärt und kein Fehler: das Gerät schickt ein Ergebnis, die Antwort geht verloren, es löscht es; inzwischen hat ein anderes Gerät das Dokument neu geschrieben. Die App fragt nach, und die Zufallsantwort «den anderen Stand behalten» holt das Ergebnis zurück. Beide Antworten stehen als Prüffall in `tests/sync-zufall.spec.ts`.

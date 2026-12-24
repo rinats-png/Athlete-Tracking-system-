@@ -4,7 +4,6 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { clearAccount, isBoth, plansForRole, readAccount } from './account'
 import { deleteAccount, signOut } from '@/lib/supabase/auth'
-import { clearSyncState } from '@/lib/supabase/sync'
 import { wipeDevice } from '@/lib/store/wipeDevice'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { openBillingPortal } from '@/lib/billing'
@@ -98,7 +97,9 @@ export function AccountPanel() {
               // Marke: sonst wäre man beim nächsten Start wieder angemeldet,
               // ohne es gewollt zu haben.
               await signOut()
-              clearSyncState()
+              // Der Bestand bleibt liegen, also auch, was der Abgleich über ihn
+              // weiss: woher er stammt, was gemeinsam war, was noch zu löschen
+              // ist (`syncState.ts`).
               clearAccount()
               // Neu laden statt den Zustand zu drehen: der Ablauf beginnt beim
               // Tor, und das ist ein Programmstart, kein Bildschirmwechsel.
@@ -167,7 +168,6 @@ export function AccountPanel() {
                     return
                   }
                   await wipeDevice()
-                  clearSyncState()
                   clearAccount()
                   window.location.assign('/')
                 }}

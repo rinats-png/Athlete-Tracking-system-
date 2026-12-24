@@ -1,0 +1,108 @@
+import { expect, test, type Page } from '@playwright/test'
+import { openGuest } from './helpers'
+import { openStore, trainerDemo, messung } from './trainerDemo'
+
+const logged = (page: Page) => page.evaluate(() => {
+  const raw = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+  const a = raw.athletes.find((x: any) => x.id === raw.activeAthleteId)
+  return a.workouts.flatMap((w: any) => w.exercises.flatMap((e: any) => e.sets.map((s: any) => [s.weightKg, s.reps])))
+})
+async function start(page: Page) {
+  await openGuest(page)
+  await page.goto('/plan/frei/neu')
+  await page.getByTestId('free-search').fill('kniebeuge')
+  await page.getByTestId('free-add-EX_STR_BAR_001_KNIEBEUGE').click()
+  await page.getByTestId('free-build-start').click()
+  await page.getByTestId('setlog-stage-close').click()
+  for (const n of [0, 1]) { await page.getByTestId(`setlog-0-${n}-weightKg`).fill('80'); await page.getByTestId(`setlog-0-${n}-reps`).fill('5') }
+  for (const n of [0, 1]) await page.getByTestId(`setlog-tick-0-${n}`).click()
+}
+async function save(page: Page) {
+  await page.getByTestId('free-minutes').fill('10')
+  await page.getByTestId('free-rpe-6').click()
+  await page.getByTestId('free-save').click()
+}
+const w = (p: Page) => p.getByTestId('setlog-0-1-weightKg')
+const state = async (p: Page) => [await w(p).inputValue(), await p.getByTestId('setlog-tick-0-1').getAttribute('aria-pressed')]
+
+test('A abgehakt, 90kg, sofort speichern', async ({ page }) => {
+  await start(page)
+  await w(page).fill(''); await w(page).pressSequentially('90kg'); await save(page)
+  await page.waitForTimeout(800)
+  console.log('A', page.url(), await logged(page))
+})
+test('B abgehakt, 90kg, auf 90 berichtigen, speichern', async ({ page }) => {
+  await start(page)
+  await w(page).fill(''); await w(page).pressSequentially('90kg'); await w(page).press('Backspace'); await w(page).press('Backspace')
+  console.log('B state', await state(page))
+  await save(page); await page.waitForTimeout(800)
+  console.log('B', page.url(), await logged(page))
+})
+test('C abgehakt, 90kg, neu laden, speichern', async ({ page }) => {
+  await start(page)
+  await w(page).fill(''); await w(page).pressSequentially('90kg'); await w(page).blur(); await page.waitForTimeout(500)
+  await page.reload(); await page.getByTestId('free-player').waitFor()
+  console.log('C state', await state(page))
+  await save(page); await page.waitForTimeout(800)
+  console.log('C', page.url(), await logged(page))
+})
+test('D abgehakt, 90kg, Vollbild auf und zu, speichern', async ({ page }) => {
+  await start(page)
+  await w(page).fill(''); await w(page).pressSequentially('90kg')
+  const open = page.locator('[data-testid^="setlog-stage-open"], [data-testid="setlog-stage"], [data-testid="setlog-fullscreen"]')
+  console.log('D open', await open.count())
+  if (await open.count()) { await open.first().click(); await page.getByTestId('setlog-stage-close').click() }
+  console.log('D state', await state(page))
+  await save(page); await page.waitForTimeout(800)
+  console.log('D', page.url(), await logged(page))
+})
+test('E nicht abgehakt, 90kg, neu laden, abhaken', async ({ page }) => {
+  await start(page)
+  await page.getByTestId('setlog-tick-0-1').click()
+  await w(page).fill(''); await w(page).pressSequentially('90kg'); await w(page).blur(); await page.waitForTimeout(500)
+  await page.reload(); await page.getByTestId('free-player').waitFor()
+  await page.getByTestId('setlog-tick-0-1').click()
+  console.log('E state', await state(page))
+  await save(page); await page.waitForTimeout(800)
+  console.log('E', page.url(), await logged(page))
+})
+
+test('G Gruppentest 90kg, speichern und Stationswechsel', async ({ page }) => {
+  const s = trainerDemo()
+  await openStore(page, s)
+  await page.goto('/trainer/gruppentest?test=grip_strength')
+  const inputs = page.locator('main ul input')
+  await inputs.first().waitFor()
+  const n = async () => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes.reduce((c: number, a: any) => c + a.results.length, 0))
+  const before = await n()
+  await inputs.nth(0).pressSequentially('40'); await inputs.nth(1).pressSequentially('90kg')
+  const btn = page.getByRole('button', { name: /speichern/i }).first()
+  console.log('G disabled', await btn.isDisabled())
+  if (!(await btn.isDisabled())) await btn.click()
+  await page.waitForTimeout(500)
+  console.log('G added', (await n()) - before, await inputs.nth(1).inputValue().catch(() => 'weg'))
+  await page.reload(); await inputs.first().waitFor()
+  console.log('G reload', await inputs.nth(0).inputValue(), JSON.stringify(await inputs.nth(1).inputValue()))
+})
+
+test('H Alles löschen lässt Quarantäne liegen; fremder Bestand bekommt den Eintrag', async ({ page }) => {
+  const s = JSON.parse(JSON.stringify(trainerDemo()))
+  const own = { ...s.athletes[0], id: 'athlete-1', name: 'A', results: [], audit: [] }
+  const r = JSON.parse(JSON.stringify(messung('grip_strength', { gripKg: 43 }, 5, 'vonA')))
+  r.context.temperatureC = 215
+  await openStore(page, { ...s, testDays: [], deletions: [], activeAthleteId: 'athlete-1', athletes: [own] })
+  await page.evaluate((h) => localStorage.setItem('kydon.quarantine.v1', JSON.stringify(h)), [{ kind: 'results', id: 'athlete-1/vonA', raw: r, reason: 'context.temperatureC: x', savedAt: '2099-01-01T00:00:00.000Z', schemaVersion: 52 }])
+  // Bestand durch den einer anderen Person ersetzt (wie nach «Alles löschen» und Anmeldung in anderem Konto)
+  await page.evaluate((d) => localStorage.setItem('kydon.data.v1', JSON.stringify(d)), { ...s, testDays: [], deletions: [], activeAthleteId: 'athlete-1', athletes: [{ ...own, name: 'B' }] })
+  await page.reload(); await page.locator('h1').first().waitFor(); await page.waitForTimeout(800)
+  console.log('H', await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes.map((a: any) => [a.name, a.results.map((x: any) => x.id)])))
+})
+
+test('L Labor: Rohwert bleibt nach Widerruf in der Quarantäne; Berichtigung ohne Einwilligung', async ({ page }) => {
+  const s = JSON.parse(JSON.stringify(trainerDemo()))
+  const a = { ...s.athletes[0], id: 'athlete-1', results: [], audit: [] }
+  a.health = { ...a.health, labs: [{ id: 'l1', day: '2026-10-01', marker: 'ferritin', value: 33, unit: 'µg/l', refLow: 1e12, refHigh: null }] }
+  await openStore(page, { ...s, testDays: [], activeAthleteId: 'athlete-1', athletes: [a] })
+  await page.locator('h1').first().waitFor(); await page.waitForTimeout(800)
+  console.log('L', await page.evaluate(() => ({ labs: JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].health?.labs, q: JSON.parse(localStorage.getItem('kydon.quarantine.v1') ?? '[]').map((e: any) => [e.kind, e.raw.value, e.removed]) })))
+})
