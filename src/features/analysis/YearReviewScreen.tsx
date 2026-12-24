@@ -163,7 +163,7 @@ export function YearReviewScreen() {
         disciplineId={data.profile.disciplineId}
         categoryId={data.profile.sportCategoryId}
         chip={[pick(sport?.name, locale), review.year].filter(Boolean).join(' · ')}
-        title={`${review.results} ${t('year.results')}`}
+        title={t('year.heroTitle', { count: review.results })}
         sub={`${review.testsUsed} ${t('year.testsUsed')} · ${review.assessments} ${t('year.assessments')}`}
       />
       <div className="mb-3 grid grid-cols-2 gap-3 [&>*]:rounded-[var(--radius-card)] [&>*]:bg-surface-sunken">
