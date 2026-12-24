@@ -135,7 +135,7 @@ for (const art of ['biometrics', 'diary'] as const)
     server.consentOf(USER, true)
     const a = await Geraet.neu(server, filledStore())
     const setze = (g: Geraet, wert: number | null) =>
-      g.edit('athlete-1', (x) => (art === 'diary' ? { diary: [{ ...tag('d', 0), weightKg: wert, sleepHours: 7 }] } : { biometrics: [{ id: 'b', measuredOn: DAY, bodyWeightKg: 70, bodyFatPercent: wert, restingHr: null, createdAt: NOW }] }) as never)
+      g.edit('athlete-1', () => (art === 'diary' ? { diary: [{ ...tag('d', 0), weightKg: wert, sleepHours: 7 }] } : { biometrics: [{ id: 'b', measuredOn: DAY, bodyWeightKg: 70, bodyFatPercent: wert, restingHr: null, createdAt: NOW }] }) as never)
     const liest = (g: Geraet) => { const x = g.athlete('athlete-1')!; return art === 'diary' ? x.diary[0]?.weightKg : x.biometrics.find((y) => y.measuredOn === DAY)?.bodyFatPercent }
     setze(a, alt)
     await a.sync()
