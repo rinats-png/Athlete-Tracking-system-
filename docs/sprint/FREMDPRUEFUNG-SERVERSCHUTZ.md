@@ -1,5 +1,94 @@
 # Fremdprüfung: Serverschutz vor alten Apps
 
+**Neuester Stand: Nachprüfung von `152d0c98`, gleich hier. Die erste Prüfung von `4e57a368` steht unverändert darunter.**
+
+## Nachprüfung vom 24.12.2026, Stand `152d0c98`
+
+Nur geprüft, nichts behoben. Gleicher Aufbau: lokaler Stapel ohne Netz nach aussen, echte alte App (`fcb5f5c8`) und neue
+App aus `cloud/p0-a5-koerperwerte` (`52fe778a`, Schema 56).
+
+| Frage | Urteil |
+|---|---|
+| Gesamtpaket abnahmereif? | **Nein** |
+| F2: Löschen im Team (`…210000`) | **Ja**, behoben |
+| F3: Schutz der Trainingszeilen (`…200000`, A3) | **Nein.** Schützt den neueren Wert, verliert aber in einem Ablauf still die Eingabe des alten Geräts (N1) |
+| F4: Merker nach 90 Tagen (`…230000`) | **Nein**, so nicht einspielen (N2 bis N4) |
+| Betreiberentscheidung 4 | Am Server bis zum Räumen **ja**, jetzt auch im Team. Danach **nein** (N2) |
+| F1: Messung 4 | weiter **offen**: mit `52fe778a` erneut 80 statt 77, ohne Frage |
+| Testausfall | wahrscheinliche Ursache gefunden, siehe unten |
+
+### N1 · A3 lässt eine Eingabe des alten Geräts still verschwinden (hoch, neu durch A3)
+
+Die neue App legt Training «A», 30 Minuten, an. Das alte Gerät ändert den Titel und gleicht ab. Danach ändert die neue App
+nur die Dauer auf 45, und das alte Gerät gleicht wieder ab.
+
+| | Server am Ende | Altes Gerät am Ende | Frage |
+|---|---|---|---|
+| mit A3 | «A», 45 | «A», 45 | keine |
+| ohne A3 (Gegenprobe) | «ALT-Eingabe», 45 | «ALT-Eingabe», 45 | keine |
+
+**Ursache:** Der Server überspringt die Änderung, die neue App erfährt nichts davon. Ihre spätere Fassung ist jünger, und
+das alte Gerät übernimmt sie über die eigene Eingabe. Der Prüffall 6 deckt nur die Reihenfolge ab, in der das alte Gerät
+zuletzt ändert. Verschwindet A3 wieder, gilt F3: Dann überschreibt die alte App. Welcher Verlust schwerer wiegt, ist zu
+entscheiden; ohne Verlust geht es nur, wenn der Server die übersprungene Fassung aufhebt oder die Zeile zusammenführt.
+
+Nebenbefund: Hat die alte App eine gelöschte Zeile wiederbelebt, bleibt deren Fassungsnummer stehen. Ihre nächste eigene
+Änderung daran wird deshalb übersprungen.
+
+### N2 · Nach der Aktualisierung entsteht die gelöschte Person doch neu, ohne Frage (hoch)
+
+Person gelöscht, nach 91 Tagen geräumt, Merker vorhanden. Die alte App legt sie nicht neu an (richtig). Wird dasselbe
+Gerät aktualisiert, legt die neue App sie samt Training lebend an, löscht den Merker und stellt **keine** Frage.
+**Ursache:** Für den Server ist jede Fassung über 42 ein bewusstes Zurückholen. Die neue App weiss vom Merker nichts und
+hält die Person für neu. Der Wiederaufbau ist nur verschoben.
+
+### N3 · Der Merker trifft eine andere Person mit derselben Kennung (hoch)
+
+Jeder frische Bestand beginnt mit `athlete-1`. Wurde diese Kennung früher gelöscht und geräumt, legt ein frisch
+eingerichtetes altes Gerät eine **neue** Person darunter an. Der Server speichert weder Dokument noch Tag. Die alte App
+meldet «1 hochgeladen, 1 Einträge abgeglichen» und keinen Konflikt. Die Daten liegen nur auf dem Gerät, die gemeldete
+Zweitschrift gibt es nicht.
+**Damit stimmt der Grundsatz im Entwurf nicht:** «Keine Zeile» gilt der alten App nur beim Ändern als Konflikt, beim
+Einfügen als Erfolg.
+
+### N4 · `push_series` meldet Erfolg für nicht Gespeichertes (mittel)
+
+Mit Merker und ohne Dokument antwortet `push_series` `ok` mit Revision `null`, gespeichert ist nichts. Vorgesehen wäre
+`gone`. Die neue App zählt `ok` als gesendet. Ob sie in diese Lage kommt, ist nicht belegt; sie schreibt sonst das
+Dokument zuerst.
+
+### Der einmalige Testausfall
+
+**Wahrscheinliche Ursache:** `stapel.sh` startet PostgREST als letzten Schritt und wartet nicht, bis er antwortet. Gleich
+beim ersten Lauf direkt nach dem Aufbau scheiterten die ersten zwei Fälle (A1, A2) mit `fetch failed`, alle übrigen
+bestanden. Ein zweiter sofortiger Start lief durch, ebenso sechs Läufe auf warmem Stapel und einer mit Warten.
+Der Ausfall hängt also vom Startzeitpunkt ab, nicht vom SQL. Dass der frühere Ausfall derselbe war, lässt sich ohne seine
+Ausgabe nicht beweisen. **Abhilfe:** am Ende von `stapel.sh` warten, bis PostgREST antwortet, und Ausgaben aufheben.
+
+### Was hielt
+
+- **F2:** Der Trainer erhält `conflict`, `health`, solange der Inhaber eine lebende Zeile hat; ohne sie `ok`. Gleichzeitiges
+  Schreiben des Inhabers in beiden Reihenfolgen: kein Verlust. `person_health_unseen`: `anon` 401, Fremde und
+  ausgeschiedene Trainer 403, der Trainer sieht weiter keine Zeile, nur ja oder nein.
+- **A3:** Training, Entscheidung und Mahlzeit der neuen App bleiben gegen die alte stehen.
+- Stapelprüfung ohne SRV-1 14 bestanden, 1 übersprungen; echte Apps 29 von 29 (in zwei Teilen). Rückbau ohne Rest, danach zweimal eingespielt.
+
+### Empfehlung
+
+`…210000` kann bleiben. `…230000` zurückstellen: Der Merker braucht eine Rückfrage in der neuen App und eine
+Unterscheidung verschiedener Personen gleicher Kennung. Bis dahin ist der kleinere Weg der aus der Architekturprüfung:
+leere Personen-Grabsteine erst nach der Fassungsgrenze räumen; ob dieser Weg N2 schliesst, ist nicht geprüft.
+
+### Nicht geprüft
+
+Nachprüfung mit SRV-1; `request.path` am gehosteten Dienst, von dem A3 abhängt; Gesundheitsschicht mit Passphrase in den
+Apps; Team-Abläufe in der App; `delete_person` aus der App; WebKit und Firefox; `npm run security`. N1 bis N3 je ein
+Lauf mit den echten Apps.
+
+---
+
+# Erste Prüfung, Stand `4e57a368`
+
 Geprüft: `cloud/serverschutz-alte-apps`, Stand `4e57a368`, am 24.12.2026. Nur geprüft, nichts behoben, nichts produktiv.
 Lokaler Stapel aus `stapel.sh` ohne Netz nach aussen, dazu die echte alte App (`fcb5f5c8`, Schema 42) und die neue App
 (`cloud/integration`, Schema 52; ein Lauf mit `cloud/p0-a5-koerperwerte`, Schema 56). Alle Konten sind erfunden.
