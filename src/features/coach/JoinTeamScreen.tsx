@@ -36,7 +36,7 @@ export function JoinTeamScreen() {
           {signedIn === false ? (
             <>
               <p className="text-ink-secondary">{t('team.signInFirst')}</p>
-              <Button asChild size="sm" variant="primary" className="mt-2">
+              <Button asChild size="md" variant="primary" className="mt-3 w-full sm:w-auto">
                 <Link to="/profil">{t('nav.profile')}</Link>
               </Button>
             </>
