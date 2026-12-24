@@ -1,3 +1,4 @@
+import { SportHero } from '@/components/ui/SportHero'
 import { cn } from '@/lib/utils'
 import { lazy, Suspense, useState } from 'react'
 import { AthleteContext } from './AthleteContext'
@@ -16,7 +17,7 @@ import { SyncPanel } from './SyncPanel'
 import { TrainingSettings } from './TrainingSettings'
 import { downloadFile } from '@/lib/export/csv'
 import { useTranslation } from 'react-i18next'
-import { Download, ShieldCheck, Trash2, Upload } from 'lucide-react'
+import { Download, ShieldCheck, Trash2, Upload, User } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { NumberField } from '@/components/ui/NumberField'
@@ -31,7 +32,7 @@ import { CoachPushPanel } from '@/features/push/CoachPushPanel'
 import { provisionalFormulas } from '@/domain/formulaRegistry'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { Row, RowGroup } from '@/components/ui/Row'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { SportArt } from '@/components/signature/SportArt'
 import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
@@ -209,6 +210,15 @@ export function ProfileScreen() {
 
       {/* Seit dem Dock mit fünf Positionen führt das Profil direkt zu allen
           weiteren Bereichen (Mehr). */}
+      {profileDiscipline && (
+        <SportHero className="mb-4" testId="profile-hero" disciplineId={profileDiscipline.id} categoryId={profileDiscipline.categoryId} chip={pick(profileDiscipline.name, locale)} title={t('diag.sports')} />
+      )}
+      <RowGroup className="mb-4" testId="profile-account" title={t('profile.account')}>
+        <Row onClick={() => document.getElementById('profil-person')?.scrollIntoView({ block: 'start' })} lead={<RowThumb><User aria-hidden /></RowThumb>} title={t('profile.details')} />
+        <Row to="/profil/import" lead={<RowThumb><Download aria-hidden /></RowThumb>} title={t('profile.importData')} />
+        <Row onClick={() => document.getElementById('profil-recht')?.scrollIntoView({ block: 'start' })} lead={<RowThumb><ShieldCheck aria-hidden /></RowThumb>} title={t('profile.privacyShares')} />
+      </RowGroup>
+
       <div className="mb-4">
         <RowGroup testId="profile-more">
           <Row to="/mehr" title={t('nav.athleteMore')} />
