@@ -82,7 +82,7 @@ function PeakWeeks() {
         </Panel>
       )}
 
-      {sorted.length === 0 && (
+      {adult && sorted.length === 0 && (
         <SportHero className="mb-4" testId="peak-hero" disciplineId={data.profile.disciplineId} categoryId={data.profile.sportCategoryId} chip={t('peak.eyebrow')} title={t('peak.heroTitle')} sub={t('peak.heroSub')} />
       )}
 
