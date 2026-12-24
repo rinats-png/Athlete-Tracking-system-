@@ -647,7 +647,7 @@
     "importFailed": "Die Datei liess sich nicht lesen.",
     "loadDemo": "Demodaten laden",
     "reset": "Alle Daten löschen",
-    "resetConfirm": "Wirklich alles löschen? Was schon auf dem Server liegt, bleibt dort und kommt mit «Jetzt abgleichen» zurück, auch einzeln gelöschte Gesundheitseinträge.",
+    "resetConfirm": "Wirklich alles löschen? Das leert nur dieses Gerät. Was auf dem Server liegt, bleibt dort und kommt mit «Jetzt abgleichen» zurück; was du einzeln gelöscht hast, nicht. Den Serverstand löschst du unter «Synchronisierung».",
     "resetYes": "Ja, löschen",
     "importError": {
       "invalid_json": "Die Datei ist kein gültiges JSON. Bitte die unveränderte Exportdatei wählen.",
@@ -1132,15 +1132,15 @@
     "consent": {
       "title": "Einwilligung",
       "subtitle": "Fassung {{version}}",
-      "intro": "Für jede Kategorie einzeln, nicht pauschal. Ohne Haken ist die Kategorie nicht da — nicht ausgegraut. Du kannst jede einzeln widerrufen; der Widerruf löscht die Einträge dieser Kategorie auf diesem Gerät sofort. Was schon in der Zweitschrift auf dem Server liegt, bleibt dort, bis du die Zweitschrift löschst.",
+      "intro": "Für jede Kategorie einzeln, nicht pauschal. Ohne Haken ist die Kategorie nicht da — nicht ausgegraut. Du kannst jede einzeln widerrufen. Der Widerruf beendet die Nutzung dieser Kategorie und löscht ihre Einträge: auf diesem Gerät sofort, in deiner Zweitschrift auf dem Server, sobald Verbindung und Phrase da sind.",
       "granted": "Erteilt am {{date}}",
       "missing": "Nicht erteilt",
-      "withdrawn": "Widerrufen. Was davon schon in der Zweitschrift auf dem Server liegt, bleibt dort, bis du die Zweitschrift löschst.",
+      "withdrawn": "Widerrufen. Neue Einträge dieser Kategorie werden weder gespeichert noch übertragen.",
       "outdated": "Der Text hat sich geändert. Bitte erneut einwilligen.",
       "grant": "Einwilligen",
       "withdraw": "Widerrufen",
-      "confirm": "Damit werden {{count}} Einträge dieser Kategorie auf diesem Gerät gelöscht. Was schon in der Zweitschrift auf dem Server liegt, bleibt dort verschlüsselt, bis du «Zweitschrift löschen» wählst. Freigaben an Trainer entziehst du einzeln. Willst du die Einträge behalten, exportiere sie vorher.",
-      "confirmYes": "Widerrufen und hier löschen",
+      "confirm": "Mit dem Widerruf darf KYDON diese Kategorie nicht mehr verarbeiten. {{count}} Einträge auf diesem Gerät werden sofort gelöscht. Danach löscht KYDON sie auch in deiner Zweitschrift auf dem Server und entfernt Abschriften dieser Kategorie, die Trainer sehen. Fehlt die Verbindung oder die Phrase, wird das nachgeholt; bis dahin steht hier ein Hinweis. Willst du die Einträge behalten, exportiere sie vorher.",
+      "confirmYes": "Widerrufen und löschen",
       "local": "Diese Daten bleiben auf deinem Gerät. In die Zweitschrift gehen sie nur Ende-zu-Ende-verschlüsselt mit deiner Phrase — ohne Phrase verlässt nichts davon dieses Gerät. Dein Export enthält sie vollständig."
     },
     "categories": {
@@ -1342,11 +1342,15 @@
       "resetConfirm": "Es wird eine neue Phrase erzeugt, alles auf diesem Gerät neu verschlüsselt und die alte Zweitschrift ersetzt. Daten auf anderen Geräten, die du nicht mehr entsperren kannst, gehen dabei verloren.",
       "resetYes": "Neue Phrase erzeugen",
       "drop": "Zweitschrift löschen",
-      "dropConfirm": "Die verschlüsselte Zweitschrift wird vollständig vom Server entfernt, samt Salz und Probe. Deine Daten auf diesem Gerät bleiben unberührt.",
+      "dropConfirm": "Die verschlüsselte Zweitschrift wird vollständig vom Server gelöscht, samt Salz, Probe und allen Abschriften für Trainer. Zugleich widerrufst du sie: Der Server nimmt von keinem Gerät mehr etwas an, bis du einen neuen Schlüssel anlegst. Deine Daten auf diesem Gerät bleiben unberührt.",
       "dropYes": "Vom Server löschen",
       "failed": "Das hat nicht geklappt. Versuch es noch einmal.",
       "foreign": "Die Daten auf diesem Gerät gehören zu einem anderen Konto. Es wurde nichts übertragen.",
-      "withheld": "{{count}} Einträge ohne gültige Einwilligung sind auf diesem Gerät geblieben."
+      "withheld": "{{count}} Einträge ohne gültige Einwilligung sind auf diesem Gerät geblieben.",
+      "withdrawn": "Die Zweitschrift ist auf dem Server gesperrt. Lies den Hinweis oben und lege den Schlüssel dann noch einmal an.",
+      "withdrawnSince": "Du hast die Zweitschrift am {{date}} gelöscht und widerrufen. Der Server nimmt seither nichts an. Mit einem neuen Schlüssel erlaubst du sie wieder.",
+      "lockedSince": "{{name}}: Die Zweitschrift dieser Person ist seit {{date}} auf dem Server gesperrt. Ihre Einträge bleiben auf diesem Gerät.",
+      "lockedSinceAll": "Die Zweitschrift ist seit {{date}} auf dem Server gesperrt. Alle Einträge bleiben auf diesem Gerät."
     },
     "poses": {
       "frontRelaxed": "Vorne, entspannt",
@@ -3989,5 +3993,39 @@
     "unnamed": "ohne Namen",
     "confirm": "Ja, das sind meine Daten",
     "nothingSent": "Es wurde nichts übertragen."
+  },
+  "serverErase": {
+    "pending": "Noch nicht auf dem Server gelöscht: {{count}}.",
+    "locked": "Dafür braucht dieses Gerät deine Phrase. Entsperre die Zweitschrift, dann löscht KYDON von selbst.",
+    "offline": "Der Server hat es noch nicht bestätigt. KYDON versucht es wieder, wenn du diesen Bereich öffnest.",
+    "blocked": "Es steht nicht fest, dass die Daten auf diesem Gerät zu deinem Konto gehören. Auf dem Server wurde nichts gelöscht.",
+    "retry": "Erneut versuchen",
+    "done": "Auf dem Server gelöscht: {{count}}.",
+    "shares": "Abschriften dieser Kategorien für Trainer wurden entfernt. Willst du sie weiter teilen, gib sie neu frei.",
+    "wipe": "Noch nicht auf dem Server gelöscht: {{count}}. Gleiche vorher ab, sonst bleiben diese Einträge dort.",
+    "person": "Mit dem nächsten Abgleich wird die Person auch auf dem Server gelöscht, samt Gesundheitsangaben. In einem Team kann das nur der Inhaber.",
+    "syncPending": "Mit dem nächsten Abgleich werden auf dem Server gelöscht: {{count}}.",
+    "goneTitle": "Auf einem anderen Gerät gelöscht",
+    "goneBody": "Diese Person wurde auf dem Server gelöscht, hier liegt sie noch. KYDON hat nichts wieder hochgeladen.",
+    "goneLast": "Es ist die einzige Person auf diesem Gerät. «Alle Daten löschen» entfernt sie.",
+    "goneKeep": "Behalten und neu hochladen",
+    "goneDelete": "Auch hier löschen",
+    "offKeeps": "Ausschalten beendet die Übertragung. Was schon auf dem Server liegt, bleibt dort, bis du es löschst.",
+    "drop": "Serverstand löschen",
+    "dropConfirm": "Gelöscht werden Profile, Messwerte, Tagebuch, Einheiten, Entscheidungen und Mahlzeiten deines Kontos auf dem Server. Die Synchronisierung wird ausgeschaltet. Auf diesem Gerät bleibt alles. Die verschlüsselte Zweitschrift deiner Gesundheitsangaben löschst du im Gesundheitsbereich.",
+    "dropYes": "Vom Server löschen",
+    "dropDone": "Der Serverstand ist gelöscht.",
+    "dropTeam": "Das geht nicht, solange ein Team mit diesem Bestand arbeitet.",
+    "dropFailed": "Das hat nicht geklappt. Versuch es noch einmal.",
+    "unsupported": "Der Server unterstützt das Löschen einzelner Gesundheitseinträge noch nicht. Auf dem Server ist nichts davon gelöscht. KYDON holt es nach, sobald er es kann."
+  },
+  "firstSync": {
+    "title": "Erster Abgleich",
+    "here": "Auf diesem Gerät: {{names}}",
+    "hereNone": "Auf diesem Gerät ist noch nichts eingetragen.",
+    "server": "In deinem Konto auf dem Server: {{names}}",
+    "serverNone": "In deinem Konto auf dem Server liegt noch nichts.",
+    "safe": "Beide Seiten werden zusammengeführt. Weichen sie bei einer Person voneinander ab, fragt KYDON, bevor etwas ersetzt wird.",
+    "start": "Ersten Abgleich starten"
   }
 }

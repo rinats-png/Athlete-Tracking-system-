@@ -10,11 +10,13 @@ export interface SyncState {
   seriesSyncedAt: string | null
   /** Athleten, deren Serverstand fremd ist. Solange gesetzt: Dokument nicht schreiben. */
   conflicts: string[]
+  /** Hier vorhanden, auf dem Server inzwischen gelöscht. Geht nicht von selbst wieder hinauf. */
+  gone: string[]
   /** Gegen welchen Bestand zuletzt abgeglichen wurde (owner_id). null = noch nie. */
   pool: string | null
 }
 
-export const EMPTY: SyncState = { seen: {}, lastSyncedAt: null, seriesSyncedAt: null, conflicts: [], pool: null }
+export const EMPTY: SyncState = { seen: {}, lastSyncedAt: null, seriesSyncedAt: null, conflicts: [], gone: [], pool: null }
 
 export function readSyncState(): SyncState {
   try {
@@ -26,6 +28,7 @@ export function readSyncState(): SyncState {
       lastSyncedAt: typeof parsed.lastSyncedAt === 'string' ? parsed.lastSyncedAt : null,
       seriesSyncedAt: typeof parsed.seriesSyncedAt === 'string' ? parsed.seriesSyncedAt : null,
       conflicts: Array.isArray(parsed.conflicts) ? parsed.conflicts.filter((c) => typeof c === 'string') : [],
+      gone: Array.isArray(parsed.gone) ? parsed.gone.filter((c) => typeof c === 'string') : [],
       pool: typeof parsed.pool === 'string' ? parsed.pool : null,
     }
   } catch {

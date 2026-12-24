@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { expect, test } from '@playwright/test'
 import { build } from 'vite'
+import { rpc } from './gesundheitsserver'
 import { openGuest } from './helpers'
 import { emptyData, parseStoredData } from '../src/lib/store/schema'
 import { HEALTH_CONSENT_VERSION } from '../src/lib/store/schema'
@@ -40,7 +41,7 @@ function server(ich: string) {
     tabellen,
     zugriffe,
     auth: { getUser: async () => ({ data: { user: { id: s.ich } } }) },
-    rpc: async () => ({ data: s.pool ?? s.ich, error: null }),
+    rpc: (name?: string, werte?: Zeile) => rpc(s as never, name, werte),
     from(name: string) {
       zugriffe.push(name)
       const filter: ((z: Zeile) => boolean)[] = []
@@ -58,6 +59,7 @@ function server(ich: string) {
       const q: any = {
         select: () => q,
         eq: (k: string, v: unknown) => (filter.push((z) => z[k] === v), q),
+        is: (k: string, v: unknown) => (filter.push((z) => (z[k] ?? null) === v), q),
         gt: (k: string, v: string) => (filter.push((z) => z[k] > v), q),
         order: () => q,
         limit: (n: number) => ((grenze = n), q),
@@ -304,10 +306,10 @@ test.describe('In der App', () => {
     await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.quarantine.v1') ?? '')).toContain('s-a')
     await page.goto('/gesundheit', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('consent-symptoms').getByRole('button', { name: 'Widerrufen' }).click()
-    // Auf dem Server wird nichts gelöscht: Beide Texte müssen das sagen.
-    await expect(page.getByTestId('consent-symptoms').getByRole('alert')).toContainText(/auf diesem Gerät gelöscht.*auf dem Server liegt, bleibt/)
-    await page.getByRole('button', { name: 'Widerrufen und hier löschen' }).click()
-    await expect(page.getByTestId('consent-symptoms')).toContainText('auf dem Server liegt, bleibt dort')
+    // Der Widerruf wirkt jetzt auch auf dem Server. Der Text sagt es, und dass es ohne Verbindung oder Phrase dauert.
+    await expect(page.getByTestId('consent-symptoms').getByRole('alert')).toContainText(/auf diesem Gerät werden sofort gelöscht.*auf dem Server.*wird das nachgeholt/)
+    await page.getByRole('button', { name: 'Widerrufen und löschen' }).click()
+    await expect(page.getByTestId('consent-symptoms')).toContainText('weder gespeichert noch übertragen')
     await expect(page.getByTestId('consent-symptoms')).not.toContainText('wurden gelöscht')
     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].health.consents[0].withdrawnAt)).not.toBeNull()
     expect(await page.evaluate(() => localStorage.getItem('kydon.quarantine.v1') ?? '')).not.toContain('s-a')

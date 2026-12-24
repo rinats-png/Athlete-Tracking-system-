@@ -178,7 +178,7 @@ test('Gesundheitsabgleich: mit einem Team-Bestand wird nichts gelesen und nichts
   const speicher = new Map<string, string>()
   Object.assign(globalThis, {
     localStorage: { getItem: (k: string) => speicher.get(k) ?? null, setItem: (k: string, v: string) => speicher.set(k, v), removeItem: (k: string) => speicher.delete(k) },
-    __server: { auth: { getUser: async () => ({ data: { user: { id: 'ich' } } }) }, rpc: async () => ({ data: pool, error: null }), from: () => (zugriffe++, leer) },
+    __server: { auth: { getUser: async () => ({ data: { user: { id: 'ich' } } }) }, rpc: async (name: string) => ({ data: name === 'my_health_state' ? { withdrawals: [] } : pool, error: null }), from: () => (zugriffe++, leer) },
   })
   const lauf = () => syncHealthOnce({ ...emptyData(), athletes: [] }, {} as never, () => 0)
 

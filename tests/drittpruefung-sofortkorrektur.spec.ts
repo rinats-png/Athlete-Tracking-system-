@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { expect, test } from '@playwright/test'
 import { build } from 'vite'
+import { rpc } from './gesundheitsserver'
 import { emptyData, parseStoredData } from '../src/lib/store/schema'
 import { HEALTH_CONSENT_VERSION } from '../src/lib/store/schema'
 import { buildDemoData } from '../src/data/demoSeed'
@@ -24,7 +25,7 @@ type Zeile = Record<string, any>
 
 /** Tabellen im Speicher mit genau den Abfragen, die der Abgleich stellt. */
 function server(ich: string) {
-  const tabellen: Record<string, Zeile[]> = { athlete_documents: [], athlete_series: [], health_entries: [], accounts: [{ id: ich }], shared_checkins: [] }
+  const tabellen: Record<string, Zeile[]> = { athlete_documents: [], athlete_series: [], health_entries: [], health_shares: [], accounts: [{ id: ich }], shared_checkins: [] }
   const zugriffe: string[] = []
   const schluessel: Record<string, string[]> = { athlete_documents: ['owner_id', 'athlete_id'], athlete_series: ['owner_id', 'athlete_id', 'kind', 'entry_id'], health_entries: ['owner_id', 'athlete_id', 'entry_id'], accounts: ['id'], shared_checkins: ['owner_id', 'day'] }
   const s = {
@@ -33,7 +34,7 @@ function server(ich: string) {
     tabellen,
     zugriffe,
     auth: { getUser: async () => ({ data: { user: { id: s.ich } } }) },
-    rpc: async () => ({ data: s.pool ?? s.ich, error: null }),
+    rpc: (name?: string, werte?: Zeile) => rpc(s as never, name, werte),
     from(name: string) {
       zugriffe.push(name)
       const filter: ((z: Zeile) => boolean)[] = []
@@ -51,6 +52,7 @@ function server(ich: string) {
       const q: any = {
         select: () => q,
         eq: (k: string, v: unknown) => (filter.push((z) => z[k] === v), q),
+        is: (k: string, v: unknown) => (filter.push((z) => (z[k] ?? null) === v), q),
         gt: (k: string, v: string) => (filter.push((z) => z[k] > v), q),
         order: () => q,
         limit: (n: number) => ((grenze = n), q),
@@ -307,12 +309,13 @@ test.describe('Umwege der Zugehörigkeit', () => {
     expect(modul.readOwner()).toEqual({ id: 'a', proven: true })
   })
 
-  test('angemeldet und nie abgeglichen, kein Kontowechsel: der Mensch kommt ohne Datei weiter', async () => {
-    test.fail()
+  // Entschieden am 24.12. (docs/entscheidungen.md, Punkt 1): Wessen Bestand das ist, steht nicht fest. Dafür bleibt der Weg über
+  // Export, Einlesen und Bestätigen. Vorher stand hier als Soll das Gegenteil (`test.fail`, `claimable: true`).
+  test('angemeldet, nie abgeglichen und nicht zuordenbar: nur der geschützte Weg über den Export', async () => {
     const s = server('a')
     stelle(s)
     lege(bestand())
-    expect(await modul.checkStore(bestand())).toMatchObject({ claimable: true })
+    expect(await modul.checkStore(bestand())).toMatchObject({ verdict: 'unknown', claimable: false })
   })
 
   test('Kontrolle: frisch registriert, eingetragen, abgemeldet, zurück: keine Rückfrage', async () => {

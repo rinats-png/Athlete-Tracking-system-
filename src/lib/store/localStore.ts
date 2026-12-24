@@ -43,7 +43,7 @@ import {
   type ValidatedResult,
 } from './schema'
 import { clearQuarantine, flushQuarantine, setAsideEntries, snapshotQuarantine } from './quarantine'
-import { forgetOwner, markImported, markTeamStore } from './teamOrigin'
+import { OWNER_KEY, forgetOwner, markImported, markTeamStore } from './teamOrigin'
 
 /**
  * Lokaler Speicher für den Gastmodus.
@@ -184,18 +184,20 @@ export function clearData(): void {
   clearQuarantine()
   markTeamStore(null)
   markImported(null)
-  forgetOwner()
   try {
     localStorage.removeItem(STORAGE_KEY)
     // Ohne Bestand gilt auch kein Abgleichstand mehr: Sonst käme beim nächsten
     // Abgleich nur, was seither neu ist, und Eigenes gar nicht. Gegen welches
     // Konto abgeglichen wurde, bleibt: Das belegt, wem das Neue gehört.
+    // Ausser es war seither ein anderes Konto angemeldet (Vermerk unbelegt).
     const { pool } = JSON.parse(localStorage.getItem('kydon.sync.v1') ?? '{}')
-    for (const key of ['sync.v1', 'health.sync.v1', 'device']) localStorage.removeItem(`kydon.${key}`)
-    if (pool) localStorage.setItem('kydon.sync.v1', JSON.stringify({ pool }))
+    for (const key of ['sync.v1', 'sync.known', 'health.sync.v1', 'health.purged', 'health.erased', 'device']) localStorage.removeItem(`kydon.${key}`)
+    const owner = JSON.parse(localStorage.getItem(OWNER_KEY) ?? 'null')
+    if (pool && owner?.proven !== false) localStorage.setItem('kydon.sync.v1', JSON.stringify({ pool }))
   } catch {
     /* Der Speicher war ohnehin nicht verfügbar. */
   }
+  forgetOwner()
 }
 
 /**

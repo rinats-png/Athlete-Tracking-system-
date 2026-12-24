@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { expect, test } from '@playwright/test'
 import { build } from 'vite'
+import { rpc } from './gesundheitsserver'
 import { emptyAthlete, emptyData } from '../src/lib/store/schema'
 import { HEALTH_CONSENT_VERSION } from '../src/lib/store/schema'
 import { hasConsent, withdrawConsent } from '../src/domain/health'
@@ -17,7 +18,7 @@ type Zeile = Record<string, any>
 
 /** Tabellen im Speicher mit genau den Abfragen, die der Abgleich stellt. */
 function server(ich: string) {
-  const tabellen: Record<string, Zeile[]> = { athlete_documents: [], athlete_series: [], health_entries: [], accounts: [{ id: ich }], shared_checkins: [] }
+  const tabellen: Record<string, Zeile[]> = { athlete_documents: [], athlete_series: [], health_entries: [], health_shares: [], accounts: [{ id: ich }], shared_checkins: [] }
   const zugriffe: string[] = []
   const schluessel: Record<string, string[]> = { athlete_documents: ['owner_id', 'athlete_id'], athlete_series: ['owner_id', 'athlete_id', 'kind', 'entry_id'], health_entries: ['owner_id', 'athlete_id', 'entry_id'], accounts: ['id'], shared_checkins: ['owner_id', 'day'] }
   const s = {
@@ -26,7 +27,7 @@ function server(ich: string) {
     tabellen,
     zugriffe,
     auth: { getUser: async () => ({ data: { user: { id: s.ich } } }) },
-    rpc: async () => ({ data: s.pool ?? s.ich, error: null }),
+    rpc: (name?: string, werte?: Zeile) => rpc(s as never, name, werte),
     from(name: string) {
       zugriffe.push(name)
       const filter: ((z: Zeile) => boolean)[] = []
@@ -44,6 +45,7 @@ function server(ich: string) {
       const q: any = {
         select: () => q,
         eq: (k: string, v: unknown) => (filter.push((z) => z[k] === v), q),
+        is: (k: string, v: unknown) => (filter.push((z) => (z[k] ?? null) === v), q),
         gt: (k: string, v: string) => (filter.push((z) => z[k] > v), q),
         order: () => q,
         limit: (n: number) => ((grenze = n), q),
@@ -69,7 +71,7 @@ function server(ich: string) {
   return s
 }
 
-type Module = typeof import('../src/lib/supabase/healthSync') & typeof import('../src/lib/supabase/sync') & typeof import('../src/lib/health/crypto') & typeof import('../src/lib/store/localStore') & typeof import('../src/lib/store/quarantine') & typeof import('../src/lib/store/storeOwner') & typeof import('../src/lib/store/teamOrigin') & typeof import('../src/lib/supabase/checkinShare') & typeof import('../src/lib/supabase/storeClaim')
+type Module = typeof import('../src/lib/supabase/healthSync') & typeof import('../src/lib/supabase/sync') & typeof import('../src/lib/health/crypto') & typeof import('../src/lib/store/localStore') & typeof import('../src/lib/store/quarantine') & typeof import('../src/lib/store/storeOwner') & typeof import('../src/lib/store/teamOrigin') & typeof import('../src/lib/supabase/checkinShare') & typeof import('../src/lib/supabase/storeClaim') & typeof import('../src/lib/store/deletions')
 
 let modul: Module
 let speicher: Map<string, string>
@@ -80,7 +82,7 @@ test.beforeAll(async () => {
   const dir = mkdtempSync(path.join(tmpdir(), 'drittpruefung-'))
   const eingang = path.join(dir, 'eingang.ts')
   const aus = (p: string) => `export * from ${JSON.stringify(path.join(root, 'src/lib', p))}\n`
-  writeFileSync(eingang, ['supabase/healthSync.ts', 'supabase/sync.ts', 'health/crypto.ts', 'store/localStore.ts', 'store/quarantine.ts', 'store/storeOwner.ts', 'store/teamOrigin.ts', 'supabase/checkinShare.ts', 'supabase/storeClaim.ts'].map(aus).join(''))
+  writeFileSync(eingang, ['supabase/healthSync.ts', 'supabase/sync.ts', 'health/crypto.ts', 'store/localStore.ts', 'store/quarantine.ts', 'store/storeOwner.ts', 'store/teamOrigin.ts', 'supabase/checkinShare.ts', 'supabase/storeClaim.ts', 'store/deletions.ts'].map(aus).join(''))
   await build({
     root, configFile: false, envFile: false, logLevel: 'error', publicDir: false,
     define: { __APP_VERSION__: '"pruefung"' },
@@ -314,9 +316,11 @@ test.describe('«Alle Daten löschen», ohne sich abzumelden', () => {
   })
 
   test('einzeln Gelöschtes kommt danach nicht zurück', async () => {
-    test.fail()
     const { key, g } = await abgeglichen([beschwerde('bleibt'), beschwerde('geloescht')])
-    g.d.athletes[0].health = { ...g.d.athletes[0].health, symptoms: [beschwerde('bleibt')] }
+    const vorher = g.d
+    g.d = { ...vorher, athletes: [{ ...vorher.athletes[0], health: { ...vorher.athletes[0].health, symptoms: [beschwerde('bleibt')] } }] }
+    // Wie die App (`commitStore`): Eine Löschung hinterlässt einen Vermerk. Fehlen allein löscht nichts.
+    modul.noteDeletions(vorher, g.d)
     await gesundheit(g, key)
     loeschen(g)
     await dokumente(g)

@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { expect, test } from '@playwright/test'
 import { build } from 'vite'
+import { rpc } from './gesundheitsserver'
 import { emptyData, emptyAthlete } from '../src/lib/store/schema'
 import { HEALTH_CONSENT_VERSION } from '../src/lib/store/schema'
 import { grantConsent, hasConsent, mergeConsents, withdrawConsent } from '../src/domain/health'
@@ -24,7 +25,7 @@ type Zeile = Record<string, any>
 
 /** Tabellen im Speicher mit genau den Abfragen, die der Abgleich stellt. */
 function server(ich: string) {
-  const tabellen: Record<string, Zeile[]> = { athlete_documents: [], athlete_series: [], health_entries: [], accounts: [{ id: ich }], shared_checkins: [] }
+  const tabellen: Record<string, Zeile[]> = { athlete_documents: [], athlete_series: [], health_entries: [], health_shares: [], accounts: [{ id: ich }], shared_checkins: [] }
   const zugriffe: string[] = []
   const schluessel: Record<string, string[]> = { athlete_documents: ['owner_id', 'athlete_id'], athlete_series: ['owner_id', 'athlete_id', 'kind', 'entry_id'], health_entries: ['owner_id', 'athlete_id', 'entry_id'], accounts: ['id'], shared_checkins: ['owner_id', 'day'] }
   const s = {
@@ -33,7 +34,7 @@ function server(ich: string) {
     tabellen,
     zugriffe,
     auth: { getUser: async () => ({ data: { user: { id: s.ich } } }) },
-    rpc: async () => ({ data: s.pool ?? s.ich, error: null }),
+    rpc: (name?: string, werte?: Zeile) => rpc(s as never, name, werte),
     from(name: string) {
       zugriffe.push(name)
       const filter: ((z: Zeile) => boolean)[] = []
@@ -51,6 +52,7 @@ function server(ich: string) {
       const q: any = {
         select: () => q,
         eq: (k: string, v: unknown) => (filter.push((z) => z[k] === v), q),
+        is: (k: string, v: unknown) => (filter.push((z) => (z[k] ?? null) === v), q),
         gt: (k: string, v: string) => (filter.push((z) => z[k] > v), q),
         order: () => q,
         limit: (n: number) => ((grenze = n), q),
@@ -256,6 +258,8 @@ test.describe('Einwilligung über zwei Geräte', () => {
     d.athletes[0].health = grantConsent(grantConsent(d.athletes[0].health, 'symptoms', AT), 'lab', AT)
     await modul.syncHealthOnce(d, key, merge)
     await warten()
+    // Vor dem Abgleich des anderen Geräts gelesen: Dessen Widerruf überschreibt jetzt auch die Zeilen dieses Geräts.
+    const seit = s.tabellen.health_entries.filter((z) => z.device_id === 'dieses').map((z) => z.updated_at).sort().pop()
     // Hier neuer Eintrag; das andere Gerät widerruft «symptoms» und gleicht zuerst ab.
     d.athletes[0].health.symptoms = [...d.athletes[0].health.symptoms, beschwerdeAm('s-neu', jetzt())] as never
     speicher.set('kydon.device', 'anderes')
@@ -265,7 +269,6 @@ test.describe('Einwilligung über zwei Geräte', () => {
     speicher.set('kydon.device', 'dieses')
     // Eigener Stand dieses Geräts: vor dem Abgleich des anderen.
     speicher.set('kydon.health.sync.v1', JSON.stringify({ at: new Date(Date.now() - 12).toISOString() }))
-    const seit = s.tabellen.health_entries.filter((z) => z.device_id === 'dieses').map((z) => z.updated_at).sort().pop()
     if (seit) speicher.set('kydon.health.sync.v1', JSON.stringify({ at: seit }))
     await warten()
     const erster = await modul.syncHealthOnce(d, key, merge)

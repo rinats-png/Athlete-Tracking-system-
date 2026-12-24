@@ -5,8 +5,11 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { generatePhrase, isCompletePhrase, normalizePhrase } from '@/lib/health/crypto'
+import { formatDate } from '@/lib/format'
+import { useLocale } from '@/features/shared/useLocale'
 import { createHealthKey, dropHealthOnServer, keyState, resetHealthKey, syncHealthOnce, unlockHealthKey, type HealthSyncReport, type KeyState } from '@/lib/supabase/healthSync'
 import { StoreOwnerNotice } from '@/features/shared/StoreOwnerNotice'
+import { EraseStatus } from './EraseStatus'
 import { cn } from '@/lib/utils'
 
 /**
@@ -36,6 +39,8 @@ export function KeyPanel() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [report, setReport] = useState<HealthSyncReport | null>(null)
+  const [tries, setTries] = useState(0)
+  const locale = useLocale()
   const [asking, setAsking] = useState<'reset' | 'drop' | null>(null)
 
   const refresh = () => {
@@ -50,12 +55,13 @@ export function KeyPanel() {
     setBusy(false)
   }
 
-  const say = (reason: string) => setError(t(`health.key.${reason === 'wrong_phrase' ? 'wrongPhrase' : reason === 'not_signed_in' ? 'signedOut' : reason === 'unavailable' ? 'unavailable' : reason === 'team' ? 'team' : reason === 'foreign' ? 'foreign' : reason === 'unknown_store' ? 'unknownStore' : 'failed'}`))
+  const say = (reason: string) => setError(t(`health.key.${reason === 'wrong_phrase' ? 'wrongPhrase' : reason === 'not_signed_in' ? 'signedOut' : reason === 'unavailable' ? 'unavailable' : reason === 'team' ? 'team' : reason === 'foreign' ? 'foreign' : reason === 'unknown_store' ? 'unknownStore' : reason === 'withdrawn' ? 'withdrawn' : 'failed'}`))
 
   return (
     <Panel ticked data-testid="health-key">
       <PanelHeader title={t('health.key.title')} subtitle={t('health.key.subtitle')} />
       <div className="space-y-2 px-4 py-3 text-[13px] leading-relaxed">
+        <EraseStatus unlocked={state?.state === 'unlocked'} report={report ?? tries} />
         {state == null && <p className="text-ink-muted">{t('health.key.checking')}</p>}
         {state?.state === 'unavailable' && <p className="text-ink-secondary">{t('health.key.unavailable')}</p>}
         {state?.state === 'not_signed_in' && <p className="text-ink-secondary">{t('health.key.signedOut')}</p>}
@@ -63,6 +69,7 @@ export function KeyPanel() {
         {state?.state === 'none' && (
           <>
             <p className="text-ink-secondary">{t('health.key.none')}</p>
+            {state.withdrawnAt && <p data-testid="health-withdrawn">{t('health.key.withdrawnSince', { date: formatDate(state.withdrawnAt, locale) })}</p>}
             <p className="text-[12px] text-ink-muted">{t('health.key.noneHint')}</p>
             {phrase == null ? (
               <Button type="button" variant="primary" size="sm" onClick={() => setPhrase(generatePhrase())}>
@@ -89,12 +96,15 @@ export function KeyPanel() {
                   disabled={!noted || busy}
                   onClick={() =>
                     run(async () => {
-                      const r = await createHealthKey(phrase)
+                      const r = await createHealthKey(phrase, state.withdrawnAt)
                       if (r.ok) {
                         setPhrase(null)
                         setNoted(false)
                         refresh()
-                      } else say(r.reason)
+                      } else {
+                        say(r.reason)
+                        refresh()
+                      }
                     })
                   }
                 >
@@ -174,6 +184,13 @@ export function KeyPanel() {
                 {report.unreadable > 0 ? ` · ${t('health.key.unreadable', { count: report.unreadable })}` : ''}
               </p>
             )}
+            {(report?.locks.length ?? 0) > 0 && (
+              <div data-testid="health-locks" className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]">
+                {report!.locks.map((l) => (
+                  <p key={l.athleteId}>{l.athleteId === '' ? t('health.key.lockedSinceAll', { date: formatDate(l.at, locale) }) : t('health.key.lockedSince', { name: store.athletes.find((a) => a.id === l.athleteId)?.name || t('storeOwner.unnamed'), date: formatDate(l.at, locale) })}</p>
+                ))}
+              </div>
+            )}
             <LostPath />
           </>
         )}
@@ -236,10 +253,12 @@ export function KeyPanel() {
               disabled={busy}
               onClick={() =>
                 run(async () => {
-                  const ok = await dropHealthOnServer()
+                  const ok = await dropHealthOnServer(store)
                   setAsking(null)
                   if (ok) refresh()
-                  else say('failed')
+                  // Vorgemerkt: EraseStatus nennt es und versucht es wieder.
+                  else setReport(null)
+                  setTries((n) => n + 1)
                 })
               }
             >
