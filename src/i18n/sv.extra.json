@@ -1132,15 +1132,15 @@
     "consent": {
       "title": "Samtycke",
       "subtitle": "Version {{version}}",
-      "intro": "För varje kategori separat, aldrig samlat. Utan bock finns kategorin inte — den är inte nedtonad. Du kan återkalla varje enskilt; återkallelsen raderar kategorins poster omedelbart.",
+      "intro": "För varje kategori separat, aldrig samlat. Utan bock finns kategorin inte — den är inte nedtonad. Du kan återkalla varje enskilt; återkallelsen raderar kategorins poster på den här enheten omedelbart. Det som redan finns i andrakopian på servern ligger kvar där tills du raderar andrakopian.",
       "granted": "Lämnat den {{date}}",
       "missing": "Inte lämnat",
-      "withdrawn": "Återkallat — posterna raderades",
+      "withdrawn": "Återkallat. Det som redan finns i andrakopian på servern ligger kvar där tills du raderar andrakopian.",
       "outdated": "Texten har ändrats. Samtyck på nytt.",
       "grant": "Samtyck",
       "withdraw": "Återkalla",
-      "confirm": "Därmed raderas {{count}} poster i den här kategorin slutgiltigt. Exporten dessförinnan är din enda kopia.",
-      "confirmYes": "Återkalla och radera",
+      "confirm": "Därmed raderas {{count}} poster i den här kategorin på den här enheten. Det som redan finns i andrakopian på servern ligger kvar där krypterat tills du väljer ”Radera andrakopian”. Åtkomst som tränare har fått återkallar du separat. Vill du behålla posterna, exportera dem först.",
+      "confirmYes": "Återkalla och radera här",
       "local": "De här uppgifterna stannar på din enhet. De når andrakopian bara totalsträckskrypterade med din fras — utan frasen lämnar ingenting den här enheten. Din export innehåller dem fullständigt."
     },
     "categories": {

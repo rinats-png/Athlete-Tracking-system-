@@ -1,5 +1,52 @@
 # Fremdprüfung der Sofortkorrektur
 
+## Vierte Prüfung: Durchgang am echten Stapel (`15ac2204`)
+
+**Urteil: Bedingung 2 ist erfüllt.** Am echten lokalen Stapel wurde kein Rückschritt gegenüber `main` gefunden, und die
+Zusagen der Korrektur halten. Der Durchgang hat aber zwei schwere **alte** Fehler gezeigt (W1, W2): Die Zweitschrift lässt sich auf
+einem frischen Gerät nicht verlässlich zurückholen. Offen bleibt Bedingung 1 (Entscheidung zu N2).
+
+**Aufbau.** Datenbank, Anmeldedienst und PostgREST aus den Supabase-Abbildern, Docker-Netz ohne Ausgang, nur die Migrationen von
+`main`, Zeitpläne nach aussen entfernt. Gebaute App im Browser, echte Anmeldung, echte Zugriffsregeln. Stapelskript:
+`tests/real/serverschutz/stapel.sh` von `cloud/serverschutz-alte-apps`, mit eigenem Präfix, nicht eingecheckt.
+Durchgang: `tests/real/sofortkorrektur/echte-app.mjs`.
+
+**Lauf.** In zwei Läufen über acht Abschnitte 47 von 47 Punkten erfüllt, dazu 3 Befunde an der neuen App (W1, W2, W3). Gegenprobe mit der ausgelieferten
+App: Der Widerruf wird nicht zurückgemeldet, und B teilt Check-ins und Gesundheitsangaben von A im eigenen Namen; der
+Durchgang erkennt die Mängel also. Zusätzlich 82 Prüffälle (drei Prüfdateien und `health.spec.ts`) grün, `npm run lint` ohne Befund. Die
+ganze Telefonreihe wurde nicht wiederholt.
+
+| Weg | Ergebnis |
+|---|---|
+| Abgleich | Zwei Geräte, Ab- und Anmelden: in Ordnung. Abweichende Dokumente führen zur Rückfrage, beide Stände bleiben. |
+| Gesundheits-Zweitschrift | Nur Chiffrat auf dem Server, kein Dokumentenabgleich nebenbei, «Zweitschrift löschen» leert sie. Einschränkung: W2. |
+| Widerruf | Kommt auf dem anderen Gerät an, wird nicht aufgehoben, Neues wird zurückgehalten und genannt. Der Text sagt jetzt, dass die Zeilen auf dem Server bleiben. |
+| Uhr | Mit einer Uhr ein Jahr vor: Widerruf kommt an, neu einwilligen und wieder widerrufen geht (R3 behoben), eine unbekannte Erteilung hebt den Widerruf nicht auf (R2 behoben). Rest: W3. |
+| Gemeinsames Gerät | B überträgt nichts, auch nicht über «Neue Phrase», Check-ins oder Trainerfreigabe. A wird danach gefragt und gleicht ab. |
+| Aktualisierung | Bestand aus der ausgelieferten App: Wer abgeglichen hat, merkt nichts. Ohne Vermerk führt Export, Einlesen, Bestätigen zum Ziel. |
+| Team, Trainer | Beitreten, arbeiten, verlassen, Trainer am Gerät des Inhabers: nichts gemischt, nichts verloren. Freigabe an einen Trainer kommt lesbar an. |
+| Fremdes Konto | Liest, schreibt und löscht unmittelbar am Dienst nichts von A. |
+
+### Befunde
+
+| Nr. | Schwere | Befund | Gegenüber `main` |
+|---|---|---|---|
+| W1 | hoch | **Ein frisches Gerät holt den ersten Athleten nicht vom Server.** Der leere Platzhalter und der erste Athlet jedes Kontos heissen beide `athlete-1`; `syncOnce` überspringt vorhandene Kennungen (`local.has(id)`), `mergeAthletes` ebenso. Die App meldet keinen Fehler. Gibt der Mensch dort etwas ein, kommt die Konfliktfrage, und ihr Knopf ersetzt den guten Serverstand. | gleich, dort nachgestellt |
+| W2 | hoch | **Gesundheitsangaben kommen auf dem zweiten Gerät nicht an, wenn nie Dokumente abgeglichen wurden.** Die Gerätekennung legt nur der Dokumentenabgleich an. Fehlt sie auf beiden, gelten fremde Zeilen als eigene. Der Zeitstand rückt trotzdem vor, sodass sie auch später nicht kommen. | gleich, dort nachgestellt |
+| W3 | niedrig | Nach einem Widerruf am richtig gehenden Gerät lässt sich am Gerät mit vorgehender Uhr (über eine Minute) nicht neu einwilligen; am anderen Gerät geht es. Sichere Richtung. | neu, bekannter Rest |
+
+**Einordnung.** W1 und W2 halten die Sofortkorrektur nicht auf: Sie macht beides nicht schlechter. Sie sollten aber mit ihr oder
+unmittelbar danach behoben werden, denn der neue Hinweis bei einem fremden Bestand nennt das Leeren des Geräts als Ausweg, und wer
+sich dabei auf den Server verlässt, bekommt seinen ersten Athleten nicht zurück. Kleinste Abhilfe: W1 einen leeren Platzhalter beim Holen nicht als vorhanden
+zählen; W2 die Gerätekennung auch im Gesundheitsabgleich anlegen und Zeilen ohne Kennung nie als eigene behandeln.
+
+**Nicht geprüft:** Edge Functions (Kontolöschung, Zahlung, Push), Dateiablage, Realtime, Bestätigungsmail (im Stapel aus), andere Browser. Freischaltungen und
+die Verknüpfung Trainer und Athlet wurden unmittelbar in der Datenbank angelegt. Einige Eingaben wurden in den Gerätespeicher geschrieben, nicht getippt.
+
+---
+
+# Frühere Prüfungen
+
 ## Dritte Prüfung (`1b7743fb`)
 
 **Urteil: ja, mit zwei Bedingungen (unten).** Es gibt keinen Codefehler mehr, der die Auslieferung aufhalten muss. N1 bis N7

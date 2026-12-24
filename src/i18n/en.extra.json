@@ -1132,15 +1132,15 @@
     "consent": {
       "title": "Consent",
       "subtitle": "Version {{version}}",
-      "intro": "For each category separately, never in bulk. Without a tick the category is not there — not greyed out. You can withdraw each one; withdrawal deletes that category’s entries immediately.",
+      "intro": "For each category separately, never in bulk. Without a tick the category is not there — not greyed out. You can withdraw each one; withdrawal deletes that category’s entries on this device immediately. Anything already in the second copy on the server stays there until you delete the second copy.",
       "granted": "Granted on {{date}}",
       "missing": "Not granted",
-      "withdrawn": "Withdrawn — the entries were deleted",
+      "withdrawn": "Withdrawn. Anything already in the second copy on the server stays there until you delete the second copy.",
       "outdated": "The text has changed. Please consent again.",
       "grant": "Consent",
       "withdraw": "Withdraw",
-      "confirm": "This permanently deletes {{count}} entries in this category. An export beforehand is your only copy.",
-      "confirmYes": "Withdraw and delete",
+      "confirm": "This deletes {{count}} entries in this category on this device. Anything already in the second copy on the server stays there, encrypted, until you choose “Delete second copy”. Access given to coaches is revoked separately. If you want to keep the entries, export them first.",
+      "confirmYes": "Withdraw and delete here",
       "local": "This data stays on your device. It only reaches the second copy end-to-end encrypted with your phrase — without the phrase none of it leaves this device. Your export contains it in full."
     },
     "categories": {

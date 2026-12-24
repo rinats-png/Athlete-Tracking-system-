@@ -1132,15 +1132,15 @@
     "consent": {
       "title": "Consentement",
       "subtitle": "Version {{version}}",
-      "intro": "Pour chaque catégorie séparément, jamais en bloc. Sans coche, la catégorie n'est pas là — elle n'est pas grisée. Tu peux retirer chaque consentement ; le retrait supprime immédiatement les entrées de cette catégorie.",
+      "intro": "Pour chaque catégorie séparément, jamais en bloc. Sans coche, la catégorie n'est pas là — elle n'est pas grisée. Tu peux retirer chaque consentement ; le retrait supprime immédiatement les entrées de cette catégorie sur cet appareil. Ce qui se trouve déjà dans la seconde copie sur le serveur y reste jusqu’à ce que tu supprimes la seconde copie.",
       "granted": "Donné le {{date}}",
       "missing": "Non donné",
-      "withdrawn": "Retiré — les entrées ont été supprimées",
+      "withdrawn": "Retiré. Ce qui se trouve déjà dans la seconde copie sur le serveur y reste jusqu’à ce que tu supprimes la seconde copie.",
       "outdated": "Le texte a changé. Merci de consentir à nouveau.",
       "grant": "Consentir",
       "withdraw": "Retirer",
-      "confirm": "Cela supprime définitivement {{count}} entrées de cette catégorie. Un export préalable est ta seule copie.",
-      "confirmYes": "Retirer et supprimer",
+      "confirm": "Cela supprime {{count}} entrées de cette catégorie sur cet appareil. Ce qui se trouve déjà dans la seconde copie sur le serveur y reste, chiffré, jusqu’à ce que tu choisisses « Supprimer la seconde copie ». Les accès donnés aux entraîneurs se retirent séparément. Si tu veux garder les entrées, exporte-les avant.",
+      "confirmYes": "Retirer et supprimer ici",
       "local": "Ces données restent sur ton appareil. Elles ne rejoignent la copie de sécurité que chiffrées de bout en bout avec ta phrase — sans la phrase, rien ne quitte cet appareil. Ton export les contient intégralement."
     },
     "categories": {

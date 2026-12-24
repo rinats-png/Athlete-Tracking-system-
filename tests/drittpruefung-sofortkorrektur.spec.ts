@@ -179,7 +179,6 @@ test.describe('Falsch gehende Uhr', () => {
   }
 
   test('eine noch unbekannte Erteilung mit vorgehender Uhr hebt den späteren Widerruf nicht auf', async () => {
-    test.fail()
     const s = server('a')
     stelle(s)
     const key = await schluessel('A')
@@ -195,7 +194,6 @@ test.describe('Falsch gehende Uhr', () => {
   })
 
   test('nach einem Widerruf mit vorgehender Uhr lässt sich wieder einwilligen', async () => {
-    test.fail()
     const s = server('a')
     stelle(s)
     const key = await schluessel('A')

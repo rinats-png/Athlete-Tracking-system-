@@ -1132,15 +1132,15 @@
     "consent": {
       "title": "Toestemming",
       "subtitle": "Versie {{version}}",
-      "intro": "Voor elke categorie afzonderlijk, niet in één keer. Zonder vinkje is de categorie er niet — niet grijs weergegeven. Je kunt elke toestemming afzonderlijk intrekken; het intrekken verwijdert de gegevens van die categorie onmiddellijk.",
+      "intro": "Voor elke categorie afzonderlijk, niet in één keer. Zonder vinkje is de categorie er niet — niet grijs weergegeven. Je kunt elke toestemming afzonderlijk intrekken; het intrekken verwijdert de gegevens van die categorie op dit apparaat onmiddellijk. Wat al in de tweede kopie op de server staat, blijft daar tot je de tweede kopie verwijdert.",
       "granted": "Gegeven op {{date}}",
       "missing": "Niet gegeven",
-      "withdrawn": "Ingetrokken — de gegevens zijn verwijderd",
+      "withdrawn": "Ingetrokken. Wat al in de tweede kopie op de server staat, blijft daar tot je de tweede kopie verwijdert.",
       "outdated": "De tekst is veranderd. Geef opnieuw toestemming.",
       "grant": "Toestemming geven",
       "withdraw": "Intrekken",
-      "confirm": "Daarmee worden {{count}} gegevens van deze categorie definitief verwijderd. De export vooraf is je enige kopie.",
-      "confirmYes": "Intrekken en verwijderen",
+      "confirm": "Daarmee worden {{count}} gegevens van deze categorie op dit apparaat verwijderd. Wat al in de tweede kopie op de server staat, blijft daar versleuteld staan tot je “Tweede kopie verwijderen” kiest. Toegang voor trainers trek je apart in. Wil je de gegevens bewaren, exporteer ze dan eerst.",
+      "confirmYes": "Intrekken en hier verwijderen",
       "local": "Deze gegevens blijven op je apparaat. Ze bereiken de tweede kopie alleen end-to-end versleuteld met jouw zin — zonder die zin verlaat er niets dit apparaat. Je export bevat ze volledig."
     },
     "categories": {
