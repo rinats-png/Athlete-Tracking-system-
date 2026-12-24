@@ -105,6 +105,18 @@ test.describe('Anforderungslücke und Wettkampf auf der Übersicht', () => {
     await expect(lever.getByText(/Was daraus folgt, entscheidest du/)).toBeVisible()
   })
 
+  test('jede Hebel-Zeile nennt ihre Vergleichsgruppe', async ({ page }) => {
+    const geprueft = await doddsMitStufe(page)
+    const griff = { ...result('grip_strength', '2026-05-02', 23), values: { gripKg: 23, posture: 1 }, metrics: { gripKg: 23 }, ageYears: 15 }
+    await openSeeded(page, [griff], { disciplineId: 'wrestling', level: 'competitive', birthDate: '2011-01-01' })
+    geprueft()
+    await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
+    const rows = page.getByTestId('lever-panel').locator('li')
+    await expect(rows.first()).toBeVisible()
+    await expect(rows.getByTestId('lever-group')).toHaveCount(await rows.count())
+    await expect(rows.first().getByTestId('lever-group')).toContainText('Vergleichsgruppe:')
+  })
+
   test('die Analyse zeigt die ganze Rangfolge samt Rechenweg', async ({ page }) => {
     await openDemo(page)
     await page.goto('/analyse', { waitUntil: 'domcontentloaded' })

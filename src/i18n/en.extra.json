@@ -655,7 +655,6 @@
       "newcomersIntro": "Placed after one session — not after six months of watching.",
       "newcomer": "for {{days}} days · {{results}} measurements · {{covered}} of {{total}} axes covered",
       "lever": "Largest leverage against the requirement: {{axis}}",
-      "limiter": "Falls behind the other axes: {{axis}}",
       "noNewcomers": "No newcomer at the moment — nobody with a first measurement in the last {{days}} days."
     },
     "dpa": {
@@ -1860,7 +1859,7 @@
       "axis_unmeasured": "There is no measurement for this axis yet.",
       "test_old": "The last measurement is {{days}} days old.",
       "single_measurement": "The axis rests on a single measurement.",
-      "axis_below_rest": "The axis is {{gap}} points below the mean of your other axes.",
+      "axis_below_rest": "Basis: $t(staerken.grundlage.{{grundlage}}).",
       "quality_flags_recent": "{{count}} of {{total}} measurements from the last 60 days carry a caveat.",
       "pr_beyond_noise": "The new personal best lies outside your measurement variation.",
       "pr_within_noise": "The new personal best still lies within your measurement variation.",
@@ -1907,8 +1906,10 @@
         "body": "{{count}} of {{total}} recent measurements are not fully valid, for instance because a maximal test was possibly not taken to exhaustion. The values remain; they just carry less weight."
       },
       "benchmark_gap": {
-        "title": "{{subject}} is below your other axes",
-        "body": "Gap of {{gap}} points, based on {{measurements}} measurements. A finding about the profile, not a training plan."
+        "title": "{{subject}}: area to develop",
+        "body": "Basis: $t(staerken.grundlage.{{grundlage}}). A finding from your measurements, not a training plan.",
+        "title_entwicklung": "{{subject}}: Measure again.",
+        "body_entwicklung": "A single measurement only tells you to measure again."
       },
       "performance_pr": {
         "title": "New personal best: {{subject}}",
@@ -7155,12 +7156,6 @@
     }
   },
   "insights": {
-    "findings": "Notable axes",
-    "findingsHint": "Axes clearly above or below your others.",
-    "noFindings": "No axis sits clearly above or below the others. This statement needs at least three axes with measurements — with two, one is always the weaker.",
-    "findingsMethod": "Each axis is compared against the mean of the others, not the overall mean: otherwise a weak axis drags down its own reference. KYDON rule, not scientifically reviewed: An axis is named from a gap of 10 points to the others. Unmeasured axes do not appear — a missing measurement is not a weak performance.",
-    "limiterGap": "sits {{gap}} points below your other axes",
-    "strengthGap": "sits {{gap}} points above your other axes",
     "basedOn_one": "{{count}} measurement",
     "basedOn_other": "{{count}} measurements",
     "evidence": {
@@ -7184,7 +7179,8 @@
       "retest_stale": "The last measurement is {{days}} days old. It no longer necessarily describes where you stand today.",
       "deepen_axis": "{{dimension}} rests on a single measurement. A second value shows whether the first was the rule or the outlier.",
       "improve_data_quality": "{{count}} of {{total}} measurements read only with caveats — usually body weight is missing or the test was possibly not taken to maximum.",
-      "address_limiter": "{{dimension}} sits {{gap}} points below your other axes, based on {{measurements}} measurements. KYDON measures and contextualises; what you conclude for your training is up to you or your coach.",
+      "address_limiter": "{{test}}: area to develop. Basis: $t(staerken.grundlage.{{grundlage}}). KYDON measures and classifies; what you make of it in training is up to you or your coach.",
+      "address_limiter_entwicklung": "{{test}}: worse than in earlier measurements. Repeat the measurement before drawing conclusions.",
       "measure_missing_axis_unvalued": "{{dimension}}: measured, but no value. The history shows why."
     }
   },
@@ -7214,8 +7210,6 @@
     "emptyBody": "Complete your first test and your performance profile starts building. Relative strength and percentiles also need sex, birth date and body weight in your profile.",
     "completeProfile": "Complete profile",
     "overall": "Overall performance",
-    "primaryLimiter": "Primary limiter",
-    "noLimiter": "No axis falls clearly behind",
     "biggestChange": "Largest change",
     "assessmentStatus": "Assessment in progress",
     "plannedAhead": "suggested",
@@ -8076,6 +8070,51 @@
     "taaa_kicks_min": "Kicks, weakest interval",
     "taaa_fatigue_percent": "Fatigue index (%)",
     "peakForceWeakerN": "Force of the weaker side"
+  },
+  "staerken": {
+    "grundlage": {
+      "entwicklung": "Change against your earlier measurements",
+      "ziel": "Your own goal",
+      "vergleich": "Comparison with a group",
+      "anforderung": "Discipline requirement (set by KYDON)"
+    },
+    "gestiegen": "Better, by more than the measurement error.",
+    "gesunken": "Worse, by more than the measurement error.",
+    "zielErreicht": "Own goal {{goal}} reached (latest {{current}}).",
+    "zielOffen": "{{rest}} left to the goal of {{goal}}.",
+    "knapp": "Close: within measurement variation.",
+    "inGruppe": "{{lage}} · {{group}} (n = {{n}})",
+    "nicht_gemessen": "Cannot be judged yet: not measured.",
+    "veraltet": "Cannot be judged yet: last measured on {{datum}}, which is too old.",
+    "leer": "No strength or area to develop can be shown yet.",
+    "schritt": {
+      "messen": "Measure a test first.",
+      "wiederholen": "Repeat a test: a change only shows after that.",
+      "ziel": "Set a goal for one of your tests.",
+      "veraltet": "Your measurements are too old. Repeat a test."
+    },
+    "keine": "Nothing substantiated here at the moment.",
+    "weitere": "{{count}} more in the analysis",
+    "moeglichkeiten": "Areas to develop",
+    "fortschritte": "Progress",
+    "lagen": "Position in comparison groups",
+    "offen": "Cannot be judged yet",
+    "methode": "Every statement names its basis. The bases are neither combined nor ranked against each other. A position in a group only becomes a strength or area to develop when the norm has been verified. The boundary for this (top or bottom quarter) is a KYDON setting without a study source.",
+    "titel": "Strengths and areas to develop",
+    "trainer": "Area to develop: {{tests}}",
+    "nochmal": "Measure again.",
+    "unveraendert": "No change detectable: the difference is within the usual variation.",
+    "ohneUrteil": "Change cannot be judged yet.",
+    "nichtVergleichbar": "The latest measurement is not comparable.",
+    "verlauf": "Trend without a finding",
+    "verlaufGehalten": "History",
+    "ohneDisziplin": "Without a chosen discipline KYDON checks no requirements.",
+    "kurz": {
+      "entwicklung": "worse",
+      "ziel": "goal open",
+      "vergleich": "standing"
+    },
+    "abgebrochen": "The latest measurement was aborted."
   },
   "gaps": {
     "unmeasured": "{{test}}: not measured yet.",

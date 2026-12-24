@@ -1243,8 +1243,9 @@ test.describe('20 Eingebaute Methoden und Messverfahren', () => {
   })
 })
 
-test('21 Trainingsschwerpunkt je Achse: was Analyse und Bericht von sich aus nennen', async ({ page }) => {
-  // Der Schwerpunkt braucht drei Achsen auf einer Grundlage. Darum zählt die Griffkraft hier auch auf
+test('21 Abstand zwischen Achsen: Analyse und Bericht leiten daraus keinen Trainingsschwerpunkt ab', async ({ page }) => {
+  // Vorgabe docs/sprint/STAERKEN.md: Ein Abstand zwischen Achsen ist kein Grund für einen Schwerpunkt.
+  // Der Fall stellt genau diesen Abstand her, auf drei Achsen mit einer Grundlage. Darum zählt die Griffkraft hier auch auf
   // die Kraftausdauer, alle Gruppen gelten als eine, und die VO2max liegt weit über der Kraft.
   const check = await freeReferences(page, [
     [/(relative_strength:\s*)(["'`])gripKg\2/, '$1$2gripKg$2,strength_endurance:$2gripKg$2'],
@@ -1261,7 +1262,7 @@ test('21 Trainingsschwerpunkt je Achse: was Analyse und Bericht von sich aus nen
   }
   check()
   test.info().annotations.push({ type: 'Befund', description: JSON.stringify(seen) })
-  // Die Empfehlung zum Schwerpunkt nur in der Vorschau mit Vorschlags-Schalter, die Diagnose in jedem Bau.
-  expect(Object.values(seen)).toEqual(ADVICE ? [true, true] : [false, false])
+  // In keinem Bau, auch nicht mit Vorschlags-Schalter.
+  expect(Object.values(seen)).toEqual([false, false])
   await expect(page.locator('main')).toContainText(/Griffkraft|Kraft|Ausdauer/)
 })

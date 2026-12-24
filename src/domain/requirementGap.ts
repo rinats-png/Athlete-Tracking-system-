@@ -1,7 +1,7 @@
 import { disciplineById } from '@/data/sportProfiles'
 import { axisById } from '@/data/profileAxes'
 import { axisIdsFor } from '@/lib/scoring'
-import type { PerformanceDimension, RadarAxis } from '@/types/domain'
+import type { AxisBasis, PerformanceDimension, RadarAxis } from '@/types/domain'
 import type { Evidence } from '@/domain/insights'
 
 /**
@@ -48,6 +48,8 @@ export interface RequirementRow {
   measurements: number
   measured: boolean
   evidence: Evidence
+  /** Gruppe, gegen die das Perzentil steht; Zeilen können verschiedene Gruppen haben. */
+  basis?: AxisBasis | null
 }
 
 export interface RequirementGap {
@@ -104,6 +106,7 @@ export function requirementGap(axes: RadarAxis[], disciplineId: string | null | 
       measurements,
       measured: axis?.hasData === true,
       evidence: evidenceFrom(measurements),
+      basis: axis?.basis ?? null,
     }
   })
 

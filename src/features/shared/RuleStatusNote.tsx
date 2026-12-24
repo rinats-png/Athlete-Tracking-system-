@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { reclassification } from '@/domain/meaning'
+import { reclassification } from '@/domain/reclassification'
 import { rateResult, type RatingContext } from '@/domain/rating'
 import type { StoredResult } from '@/lib/store/localStore'
 

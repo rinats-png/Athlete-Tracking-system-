@@ -21,7 +21,7 @@ test.describe('Übersicht', () => {
     // Balkenliste — die Aussage ist dieselbe, die Form eine andere.
     await expect(page.getByRole('img', { name: /Leistungsprofil als Form/ })).toBeVisible()
     await expect(page.getByText('Deine Stärken')).toBeVisible()
-    await expect(page.getByText('Grösstes Potenzial')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Entwicklungsmöglichkeiten' }).first()).toBeVisible()
     await expect(page.getByText('Nächster sinnvoller Test')).toBeVisible()
     await expect(page.getByText('Letzte Ergebnisse')).toBeVisible()
   })

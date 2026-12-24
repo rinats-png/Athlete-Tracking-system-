@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { CalendarClock, ChevronRight, TrendingDown, TrendingUp } from 'lucide-react'
+import { CalendarClock, ChevronRight } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { getTest } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import type { AxisFinding, InsightReport, Recommendation } from '@/domain/insights'
+import type { InsightReport, Recommendation } from '@/domain/insights'
+import { AussagenListe, leerText, useStaerken, verlaufTitel } from '@/features/shared/StaerkenListe'
+import { useAppData } from '@/lib/store/AppDataProvider'
 import type { AppLocale } from '@/types/domain'
 import { pick } from '@/i18n/pick'
 
@@ -27,31 +29,23 @@ export function InsightsPanel({
   locale: AppLocale
 }) {
   const { t } = useTranslation()
+  const profil = useStaerken()
+  const { data } = useAppData()
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
+      {/* Ist oben etwas belegt und hier nichts zu sagen, entfällt der Kasten. */}
+      {(profil.verlauf.length > 0 || !data.profile.disciplineId || profil.naechsterSchritt) && (
       <Panel data-testid="insights-findings">
-        <PanelHeader title={t('insights.findings')} note={t('insights.findingsHint')} />
-        <div className="px-4 py-4">
-          {report.limiters.length === 0 && report.strengths.length === 0 ? (
-            <p className="text-[13px] leading-relaxed text-ink-secondary">
-              {unrated > 0 ? t('overview.unrated', { count: unrated }) : t('insights.noFindings')}
-            </p>
-          ) : (
-            <ul className="space-y-3">
-              {report.limiters.map((finding) => (
-                <FindingRow key={`l-${finding.dimension}`} finding={finding} kind="limiter" />
-              ))}
-              {report.strengths.map((finding) => (
-                <FindingRow key={`s-${finding.dimension}`} finding={finding} kind="strength" />
-              ))}
-            </ul>
-          )}
-          <p className="mt-4 border-t border-line pt-3 text-[12px] leading-relaxed text-ink-muted">
-            {t('insights.findingsMethod')}
-          </p>
+        <PanelHeader title={t(verlaufTitel(profil))} />
+        <div>
+          {/* Stärken, Möglichkeiten und Lagen stehen oben; hier nur, was dort fehlt. */}
+          <AussagenListe aussagen={profil.verlauf} leer={profil.naechsterSchritt ? leerText(profil, t) : undefined} />
+          {!data.profile.disciplineId && <p className="px-4 pb-3 text-[13px] text-ink-secondary">{t('staerken.ohneDisziplin')}</p>}
+          {profil.naechsterSchritt && unrated > 0 && <p className="px-4 pb-3 text-[13px] text-ink-secondary">{t('overview.unrated', { count: unrated })}</p>}
         </div>
       </Panel>
+      )}
 
       <div className="space-y-4">
         <Panel>
@@ -93,7 +87,7 @@ export function InsightsPanel({
             <ul>
               {report.recommendations.slice(0, 6).map((recommendation, index) => (
                 <RecommendationRow
-                  key={`${recommendation.kind}-${recommendation.dimension ?? index}`}
+                  key={`${recommendation.kind}-${index}`}
                   recommendation={recommendation}
                   locale={locale}
                 />
@@ -103,34 +97,6 @@ export function InsightsPanel({
         </Panel>
       </div>
     </div>
-  )
-}
-
-function FindingRow({ finding, kind }: { finding: AxisFinding; kind: 'limiter' | 'strength' }) {
-  const { t } = useTranslation()
-  const Icon = kind === 'limiter' ? TrendingDown : TrendingUp
-
-  return (
-    <li className="flex gap-2.5">
-      <Icon
-        size={16}
-        aria-hidden
-        className={cn('mt-0.5 shrink-0', kind === 'limiter' ? 'text-warning' : 'text-accent-text')}
-      />
-      <div className="min-w-0">
-        <p className="text-[14px]">
-          {t(`dimensions.${finding.dimension}`)}{' '}
-          <span className="text-ink-secondary">
-            {t(`insights.${kind}Gap`, { gap: Math.abs(finding.gapToMean) })}
-          </span>
-        </p>
-        {/* Die Datenmenge steht direkt an der Aussage, nicht in einer Fussnote. */}
-        <p className="mt-0.5 text-[12px] text-ink-muted">
-          {t('insights.basedOn', { count: finding.measurements })}
-          {finding.evidence === 'weak' && ` · ${t('insights.evidence.weak')}`}
-        </p>
-      </div>
-    </li>
   )
 }
 

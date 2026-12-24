@@ -12,7 +12,7 @@ import { assessPerformance, type PerformanceAssessment } from '@/domain/performa
 import {
   exclusionOf, metricKeysFor, REQUIREMENT_GAPS, selectForResult, subjectOf,
   type Candidate, type RatingContext, type RatingGap, type RatingLevel, type Selection } from '@/domain/referenceSelection'
-import { gapKey } from '@/domain/meaning'
+import { gapKey } from '@/domain/gapKey'
 import { attemptsDiffer, protocolDeviationKey } from '@/domain/protocolDeviation'
 import { shownRank } from '@/domain/rankDisplay'
 import { isModelled } from '@/domain/referenceClass'

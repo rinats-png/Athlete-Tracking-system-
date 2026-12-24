@@ -1,4 +1,3 @@
-import { unvaluedAxis } from '@/domain/uncounted'
 import { lazy, Suspense, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -7,19 +6,17 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { SportArt } from '@/components/signature/SportArt'
-import { RatingWord } from '@/features/shared/RatingScale'
 import { TestCard } from '@/features/shared/TestCard'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf, reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { disciplineById } from '@/data/sportProfiles'
-import { isPendingAxis, axisLabel, axisById } from '@/data/profileAxes'
+import { isPendingAxis, axisLabel } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { radarProfile } from '@/lib/scoring'
-import { limiters, strengths } from '@/domain/insights'
+import { AussagenListe, leerText, useStaerken } from '@/features/shared/StaerkenListe'
 import { nextTests } from '@/domain/nextTest'
 import { overdueTests } from '@/domain/reminders'
-import { ratingFromPercentile } from '@/domain/rating'
 import { buildDiagnosticProfile } from '@/domain/diagnosticProfile'
 import { formatDate, formatNumber } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
@@ -71,8 +68,7 @@ export function OverviewScreen() {
     () => radarProfile(data.results, 'population', new Date(), profile.disciplineId, ratingContextOf(profile)),
     [data.results, profile],
   )
-  const strong = useMemo(() => strengths(axes, data.results), [axes, data.results])
-  const weak = useMemo(() => limiters(axes, data.results), [axes, data.results])
+  const profil = useStaerken()
   const suggestions = useMemo(
     () =>
       nextTests({
@@ -90,18 +86,6 @@ export function OverviewScreen() {
   const next = suggestions[0] ?? null
   const nextTest = next ? getTest(next.slug) : null
 
-  // Grösstes Potenzial: eine auffällig schwache Achse, sonst eine leere,
-  // sonst die niedrigste. Stärken: die auffälligen, sonst die zwei besten.
-  const lowest = [...axes].filter((a) => a.score != null).sort((a, b) => (a.score ?? 0) - (b.score ?? 0))[0] ?? null
-  const potential = weak[0] ?? axes.find((a) => !a.hasData && !isPendingAxis(a.axisId)) ?? lowest
-  const shownStrengths =
-    strong.length > 0
-      ? strong.slice(0, 3)
-      : [...axes]
-          .filter((a) => a.score != null)
-          .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
-          .slice(0, 2)
-          .map((a) => ({ axisId: a.axisId, score: a.score as number }))
   const unrated = unratedAxesBlocking(axes, 1)
   const score = useMemo(() => performanceScore(axes), [axes])
   const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
@@ -237,38 +221,21 @@ export function OverviewScreen() {
         <div className="grid gap-4">
           <Panel data-testid="overview-strengths">
             <PanelHeader title={t('overview.strengths')} />
-            {shownStrengths.length === 0 ? (
-              <p className="px-4 py-3 text-[13px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('overview.noStrengths')}</p>
-            ) : (
-              <ul className="divide-y divide-line">
-                {shownStrengths.map((finding) => (
-                  <li key={finding.axisId} className="flex items-center justify-between gap-3 px-4 py-2.5">
-                    <span className="text-[14px] font-medium">{axisLabel(finding.axisId, t, locale)}</span>
-                    <RatingWord level={ratingFromPercentile(finding.score)} />
-                  </li>
-                ))}
-              </ul>
-            )}
+            <AussagenListe aussagen={profil.staerken} limit={3} leer={leerText(profil, t)} />
+            {profil.naechsterSchritt && unrated > 0 && <p className="px-4 pb-3 text-[13px] text-ink-secondary">{t('overview.unrated', { count: unrated })}</p>}
           </Panel>
 
           <Panel>
-            <PanelHeader title={t('overview.potential')} />
-            <div className="px-4 py-3">
-              {potential ? (
-                <>
-                  <p className="font-display text-[22px] leading-tight font-semibold hyphens-auto [overflow-wrap:anywhere]">
-                    {axisLabel(potential.axisId, t, locale)}
-                  </p>
-                  <p className="mt-1.5 text-[13px] text-ink-secondary">
-                    {'hasData' in potential && !potential.hasData ? t(unvaluedAxis(data.results, potential.axisId) ? 'overview.potentialUnvalued' : 'overview.potentialUnmeasured') : t('overview.potentialBody')}
-                  </p>
-                  {axisById(potential.axisId) && (
-                    <p className="mt-1 text-[12px] text-ink-muted">{pick(axisById(potential.axisId)!.meaning, locale)}</p>
-                  )}
-                </>
-              ) : (
-                <p className="text-[13px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('overview.axisUnmeasured')}</p>
-              )}
+            <PanelHeader title={t('staerken.moeglichkeiten')} />
+            <AussagenListe aussagen={profil.moeglichkeiten} limit={3} leer={t('staerken.keine')} />
+            {/* Eigene Überschrift: eine fehlende Messung ist keine Schwäche. */}
+            {profil.offen.length > 0 && (
+              <>
+                <h3 className="label-tag border-t border-line px-4 pt-3">{t('staerken.offen')}</h3>
+                <AussagenListe aussagen={profil.offen} limit={3} />
+              </>
+            )}
+            <div className="px-4 pb-3">
               <Button asChild variant="outline" size="sm" className="mt-3">
                 <Link to="/analyse">
                   {t('overview.openAnalysis')}

@@ -154,7 +154,6 @@
     "overtaken": "In een ander venster draait al een nieuwere KYDON-versie. In dit venster wordt niets meer opgeslagen. Noteer wat hier nog openstaat en laad daarna opnieuw."
   },
   "tests": {
-    "fromLast": "Overgenomen van de vorige meting, controleer even.",
     "title": "Testcatalogus",
     "intro": "Gestandaardiseerde tests met ingebouwd protocol. Na elke uitvoering worden 1RM, VO2max, relatieve kracht en tempo automatisch berekend.",
     "filter": "Categorie",
@@ -210,7 +209,8 @@
     "phaseSet": "Serie {{n}} van {{of}}",
     "phaseRest": "Rust",
     "splitTime": "Meetstuk uit de tussentijden: {{time}} s",
-    "splitHint": "Vul de tijd van het meetstuk in, of beide tussentijden van een sprint van 40 m."
+    "splitHint": "Vul de tijd van het meetstuk in, of beide tussentijden van een sprint van 40 m.",
+    "fromLast": "Overgenomen van de vorige meting, controleer even."
   },
   "history": {
     "title": "Historie",
@@ -616,7 +616,6 @@
     "brickTotal": "Hier telt de totale tijd van fietsen en lopen. Na aftrek van de fietstijd blijft er geen mogelijke looptijd over, daarom is er geen looptempo en geen vergelijking. Controleer de tijden.",
     "unverifiable": "Er ontbreekt een verplichte opgave, dus de waarde kan niet worden nagerekend. Ze blijft zichtbaar maar telt in geen vergelijking.",
     "droppedValues": "Vervallen: {{list}}.",
-    "fvNoLine": "Uit deze sprongen volgt geen kracht-snelheidsprofiel. Controleer de lasten en spronghoogten.",
     "fvOrder": "Met meer last moet de spronghoogte dalen. Zo is er geen profiel. Controleer lasten en spronghoogten.",
     "fvUncertain": "De meetfout is groot: uit twee of drie lasten is het profiel maar een ruwe schatting. KYDON duidt en vergelijkt het niet.",
     "fvNarrow": "De extra last van deze meting is niet genoeg voor een profiel. De spronghoogten blijven geldig.",
@@ -625,7 +624,8 @@
     "noBenchmarkContext": "Geslacht of leeftijd ontbreekt — geen percentielvergelijking mogelijk",
     "submaximal": "KYDON-regel, niet wetenschappelijk getoetst: Bij een RPE onder 8 is de test misschien niet tot het maximum uitgevoerd.",
     "estimatedFromManyReps": "1RM geschat uit veel herhalingen — grotere spreiding",
-    "runOutside": "Een loop korter dan 2 of langer dan 15 minuten telt niet; zonder drie geldige lopen is er geen schattingsfout."
+    "runOutside": "Een loop korter dan 2 of langer dan 15 minuten telt niet; zonder drie geldige lopen is er geen schattingsfout.",
+    "fvNoLine": "Uit deze sprongen volgt geen kracht-snelheidsprofiel. Controleer de lasten en spronghoogten."
   },
   "charts": {
     "unavailable": "De grafiek kon niet worden geladen. De waarden zijn volledig beschikbaar in de tabelweergave.",
@@ -799,8 +799,8 @@
     "scaleLabel": "Classificatieschaal",
     "ruleWithdrawn": "Regel ingetrokken",
     "ruleRecalculated": "Beoordeling opnieuw berekend",
-    "stateMissing": "Geen eerdere referentiestand opgeslagen",
-    "orientationRange": "{{range}} · alleen ter oriëntatie"
+    "orientationRange": "{{range}} · alleen ter oriëntatie",
+    "stateMissing": "Geen eerdere referentiestand opgeslagen"
   },
   "overview": {
     "eyebrow": "Je prestatie",
@@ -813,10 +813,6 @@
     "axisUnmeasured": "nog niet gemeten",
     "strengths": "Je sterke punten",
     "unrated": "Gemeten assen zonder niveau: {{count}}. De beschikbare vergelijkingswaarden zijn daarvoor niet voldoende; elk resultaat noemt de reden.",
-    "noStrengths": "Sterke punten vereisen minstens drie gemeten assen.",
-    "potential": "Grootste potentieel",
-    "potentialBody": "De diagnostiek tot nu toe toont hier de meeste ruimte voor verbetering.",
-    "potentialUnmeasured": "Hier ontbreekt nog elke meting met een waarde — het grootste gat in het profiel.",
     "openAnalysis": "Analyse openen",
     "nextTest": "Volgende aanbevolen test",
     "lastResult": "Laatste resultaat",
@@ -1157,6 +1153,7 @@
     "saved": "Opgeslagen."
   },
   "lever": {
+    "group": "Vergelijkingsgroep: {{group}}",
     "title": "Eisenkloof",
     "intro": "De eis van je discipline tegenover je gemeten profiel, as voor as.",
     "requirement": "Eis",
@@ -2157,9 +2154,9 @@
         "limit0": "De steekproeven waren vooral mannelijk en grotendeels jonger dan 18; geen automatische overdracht naar vrouwen, masters of elite.",
         "limit1": "Geen effect op lichaams-, vet- of spiermassa.",
         "limit2": "De bron legt sprongvormen, contacten en opbouw niet vast: de trainer kiest ze.",
+        "title": "Plyometrie in de vechtsport",
         "limit3": "Over judo en worstelen bevat het overzicht één studie, met jongens van gemiddeld 11 jaar.",
-        "limit4": "De trainingsfase en minstens één trainingsjaar heeft KYDON vastgelegd.",
-        "title": "Plyometrie in de vechtsport"
+        "limit4": "De trainingsfase en minstens één trainingsjaar heeft KYDON vastgelegd."
       },
       "power_30_70": {
         "limit0": "Maximale concentrische bewegingsintentie. KYDON legt sets en herhalingen niet vast; de bron noemt geen frequentie.",
