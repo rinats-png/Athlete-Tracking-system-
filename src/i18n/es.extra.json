@@ -4464,7 +4464,8 @@
     "closed": "cerrado",
     "partial": "{{measured}} mediciones al final del bloque, {{open}} aún abiertas.",
     "note": "Una medición solo cuenta cuando existe después del final del bloque; «abierta» significa sin medir, nunca mala. «Mejor» o «peor» solo aparece cuando el cambio supera tu error de medición típico.",
-    "link": "Evolución a largo plazo"
+    "link": "Evolución a largo plazo",
+    "measurements": "Tus mediciones"
   },
   "exlib": {
     "title": "Biblioteca de ejercicios",
@@ -4576,7 +4577,8 @@
     "background": "Contexto: estructura, reglas, fuentes",
     "replaceButton": "Empezar este plan en su lugar",
     "replaceConfirm": "Sí, cambiar",
-    "replaceNote": "Tu plan actual termina y sigue disponible para consultarlo."
+    "replaceNote": "Tu plan actual termina y sigue disponible para consultarlo.",
+    "search": "Buscar un plan"
   },
   "adapt": {
     "title": "Ajustar entrenamiento",
@@ -4834,7 +4836,10 @@
     "warmupAbout": "Ejercicios en movimiento, una serie de cada uno sin pausa, por lado en los unilaterales. Cuentan como calentamiento, no como series de trabajo. La selección y las repeticiones son nuestra propia propuesta.",
     "recent": "Últimos entrenamientos",
     "allLog": "Registro",
-    "count": "Ejercicios: {{n}}"
+    "count": "Ejercicios: {{n}}",
+    "noneTitle": "Aún no has elegido ninguna sesión",
+    "choose": "Elegir entrenamiento",
+    "catalogSearch": "Buscar en el catálogo"
   },
   "storage": {
     "newerTitle": "Versión más reciente de KYDON detectada",

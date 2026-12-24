@@ -4464,7 +4464,8 @@
     "closed": "abgeschlossen",
     "partial": "{{measured}} Messungen am Blockende, {{open}} noch offen.",
     "note": "Eine Messung zählt erst, wenn sie nach dem Blockende vorliegt; „offen“ heißt nicht gemessen, nie schlecht. „Besser“ oder „schlechter“ steht nur, wo die Veränderung größer ist als dein typischer Messfehler.",
-    "link": "Langzeitentwicklung"
+    "link": "Langzeitentwicklung",
+    "measurements": "Deine Messungen"
   },
   "exlib": {
     "title": "Übungsbibliothek",
@@ -4576,7 +4577,8 @@
     "background": "Hintergrund: Aufbau, Regeln, Quellen",
     "replaceButton": "Diesen Plan stattdessen starten",
     "replaceConfirm": "Ja, wechseln",
-    "replaceNote": "Dein laufender Plan wird beendet und bleibt zur Ansicht erhalten."
+    "replaceNote": "Dein laufender Plan wird beendet und bleibt zur Ansicht erhalten.",
+    "search": "Plan finden"
   },
   "adapt": {
     "title": "Training anpassen",
@@ -4834,7 +4836,10 @@
     "warmupAbout": "Bewegte Übungen, je ein Satz ohne Pause, einseitige je Seite. Sie zählen als Aufwärmen, nicht als Arbeitssätze. Auswahl und Wiederholungen sind unsere Vorgabe.",
     "recent": "Zuletzt trainiert",
     "allLog": "Trainingslog",
-    "count": "Übungen: {{n}}"
+    "count": "Übungen: {{n}}",
+    "noneTitle": "Noch keine Einheit gewählt",
+    "choose": "Training auswählen",
+    "catalogSearch": "Katalog durchsuchen"
   },
   "storage": {
     "newerTitle": "Neuere KYDON-Version erkannt",

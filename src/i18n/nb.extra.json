@@ -4464,7 +4464,8 @@
     "closed": "avsluttet",
     "partial": "{{measured}} målinger ved slutten av blokken, {{open}} fortsatt åpne.",
     "note": "En måling teller først når den finnes etter blokkens slutt; «åpen» betyr ikke målt, aldri dårlig. «Bedre» eller «dårligere» står bare der endringen er større enn din typiske målefeil.",
-    "link": "Langsiktig utvikling"
+    "link": "Langsiktig utvikling",
+    "measurements": "Målingene dine"
   },
   "exlib": {
     "title": "Øvelsesbibliotek",
@@ -4576,7 +4577,8 @@
     "background": "Bakgrunn: oppbygning, regler, kilder",
     "replaceButton": "Start denne planen i stedet",
     "replaceConfirm": "Ja, bytt",
-    "replaceNote": "Den pågående planen avsluttes og kan fortsatt ses."
+    "replaceNote": "Den pågående planen avsluttes og kan fortsatt ses.",
+    "search": "Finn en plan"
   },
   "adapt": {
     "title": "Juster treningen",
@@ -4834,7 +4836,10 @@
     "warmupAbout": "Øvelser i bevegelse, ett sett av hver uten pause, ensidige per side. De teller som oppvarming, ikke som arbeidssett. Utvalget og repetisjonene er vårt eget forslag.",
     "recent": "Sist trent",
     "allLog": "Treningslogg",
-    "count": "Øvelser: {{n}}"
+    "count": "Øvelser: {{n}}",
+    "noneTitle": "Ingen økt valgt ennå",
+    "choose": "Velg trening",
+    "catalogSearch": "Søk i katalogen"
   },
   "storage": {
     "newerTitle": "Nyere KYDON-versjon funnet",
