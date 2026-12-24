@@ -1,4 +1,3 @@
-import { unvaluedAxis } from '@/domain/uncounted'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -10,7 +9,6 @@ import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { RatingWord } from '@/features/shared/RatingScale'
 import { ScoreSummary } from '@/features/shared/ScoreSummary'
 import { performanceScore, unratedAxesBlocking } from '@/domain/performanceScore'
 import { BenchmarkRow } from '@/features/shared/BenchmarkRow'
@@ -21,15 +19,16 @@ import { AnalysisTabs } from '@/features/runs/AnalysisTabs'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { disciplineById } from '@/data/sportProfiles'
 import { getTest } from '@/data/testCatalog'
-import { isPendingAxis, axisLabel } from '@/data/profileAxes'
+import { axisLabel } from '@/data/profileAxes'
 import { radarProfile } from '@/lib/scoring'
-import { limiters, strengths } from '@/domain/insights'
+import { AussagenListe, leerText, useStaerken } from '@/features/shared/StaerkenListe'
+import type { Aussage } from '@/domain/staerken'
 import { requirementGap } from '@/domain/requirementGap'
 
 
 import { LeverPanel } from '@/features/overview/LeverPanel'
 import { nextTests } from '@/domain/nextTest'
-import { rateResult, ratingFromPercentile } from '@/domain/rating'
+import { rateResult } from '@/domain/rating'
 import { formatNumber } from '@/lib/format'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { pick } from '@/i18n/pick'
@@ -49,8 +48,7 @@ export function AnalysisHome() {
   const sports = disciplineIdsOf(profile).map((id) => disciplineById(id)).filter((d): d is NonNullable<typeof d> => d != null)
 
   const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), profile.disciplineId, ratingContextOf(profile)), [data.results, profile])
-  const strong = useMemo(() => strengths(axes, data.results), [axes, data.results])
-  const weak = useMemo(() => limiters(axes, data.results), [axes, data.results])
+  const profil = useStaerken()
   const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
   const suggestion = useMemo(
     () =>
@@ -92,12 +90,6 @@ export function AnalysisHome() {
   }
 
   const unrated = unratedAxesBlocking(axes, 1)
-  const potential = weak[0] ?? axes.find((a) => !a.hasData && !isPendingAxis(a.axisId)) ?? null
-  const shownStrengths =
-    strong.length > 0
-      ? strong.slice(0, 3)
-      : [...axes].filter((a) => a.score != null).sort((a, b) => (b.score ?? 0) - (a.score ?? 0)).slice(0, 2).map((a) => ({ axisId: a.axisId, score: a.score as number }))
-
   return (
     <>
       <ScreenHeader eyebrow={t('analysisHome.eyebrow')} title={t('analysisHome.title')} intro={t('analysisHome.intro')} />
@@ -109,33 +101,19 @@ export function AnalysisHome() {
        * Welle am Fuss (Dekoration, keine Zeitreihe). Darunter Stärken und
        * Empfehlung als ruhige Flächen mit geraden Leselinien.
        */}
-      <section className="k-glass relative mb-3 overflow-hidden px-5 pt-4 pb-12" data-testid="analysis-potential">
+      <section className="k-glass relative mb-3 overflow-hidden pt-4 pb-12" data-testid="analysis-potential">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%]"><KydonCurve type="week" /></div>
-        <h2 className="relative text-[14px] font-medium text-ink-secondary">{t('overview.potential')}</h2>
-        {potential ? (
-          <div className="relative">
-            <p className="mt-1.5 text-[27px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink hyphens-auto [overflow-wrap:anywhere]">{axisLabel(potential.axisId, t, locale)}</p>
-            <p className="mt-1.5 max-w-[34ch] text-[14px] leading-snug text-ink-secondary">
-              {'hasData' in potential && !potential.hasData ? t(unvaluedAxis(data.results, potential.axisId) ? 'overview.potentialUnvalued' : 'overview.potentialUnmeasured') : t('overview.potentialBody')}
-            </p>
-          </div>
-        ) : (
-          <p className="relative mt-1.5 text-[14px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('insights.noFindings')}</p>
-        )}
+        <h2 className="relative px-4 text-[14px] font-medium text-ink-secondary">{t('staerken.moeglichkeiten')}</h2>
+        <div className="relative">
+          <AussagenListe aussagen={profil.moeglichkeiten} leer={leerText(profil, t)} />
+          {profil.naechsterSchritt && unrated > 0 && <p className="px-4 pb-3 text-[13px] text-ink-secondary">{t('overview.unrated', { count: unrated })}</p>}
+        </div>
       </section>
 
       <div className="grid gap-3 md:grid-cols-2 md:items-start md:gap-4">
         <Panel>
           <PanelHeader title={t('overview.strengths')} />
-          <ul className="divide-y divide-line">
-            {shownStrengths.map((f) => (
-              <li key={f.axisId} className="flex items-center justify-between gap-3 px-4 py-2.5">
-                <span className="text-[15px] font-medium">{axisLabel(f.axisId, t, locale)}</span>
-                <RatingWord level={ratingFromPercentile(f.score)} />
-              </li>
-            ))}
-            {shownStrengths.length === 0 && <li className="px-4 py-3 text-[13px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('overview.noStrengths')}</li>}
-          </ul>
+          <AussagenListe aussagen={profil.staerken} leer={t('staerken.keine')} />
         </Panel>
         <Panel float>
           <PanelHeader title={t('analysisHome.recommendation')} />
@@ -158,6 +136,16 @@ export function AnalysisHome() {
           )}
         </Panel>
       </div>
+
+      {[['staerken.fortschritte', profil.fortschritte], ['staerken.lagen', profil.lagen], ['staerken.offen', profil.offen]].map(([key, list]) =>
+        (list as Aussage[]).length ? (
+          <Panel className="mt-4" key={key as string}>
+            <PanelHeader title={t(key as string)} />
+            <AussagenListe aussagen={list as Aussage[]} />
+          </Panel>
+        ) : null,
+      )}
+      <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">{t('staerken.methode')}</p>
 
       <section className="mt-4 grid gap-4 lg:grid-cols-2">
         {sports.map((sport) => (

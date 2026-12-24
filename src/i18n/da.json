@@ -152,7 +152,6 @@
     }
   },
   "tests": {
-    "fromLast": "Overført fra den seneste måling, tjek venligst.",
     "title": "Testkatalog",
     "intro": "Standardiserede tests med indbygget protokol. Efter hver gennemførelse beregnes 1RM, VO2max, relativ styrke og pace automatisk.",
     "filter": "Kategori",
@@ -208,7 +207,8 @@
     "phaseSet": "Serie {{n}} af {{of}}",
     "phaseRest": "Pause",
     "splitTime": "Målestrækning ud fra mellemtiderne: {{time}} s",
-    "splitHint": "Indtast enten tiden for målestrækningen eller begge mellemtider fra en 40 m sprint."
+    "splitHint": "Indtast enten tiden for målestrækningen eller begge mellemtider fra en 40 m sprint.",
+    "fromLast": "Overført fra den seneste måling, tjek venligst."
   },
   "history": {
     "title": "Historik",
@@ -614,7 +614,6 @@
     "brickTotal": "Her tæller den samlede tid for cykling og løb. Når cykeltiden trækkes fra, er der ingen mulig løbetid tilbage, derfor er der hverken løbetempo eller sammenligning. Tjek tiderne.",
     "unverifiable": "En påkrævet oplysning mangler, så værdien kan ikke efterprøves. Den forbliver synlig, men tæller ikke i nogen sammenligning.",
     "droppedValues": "Bortfaldet: {{list}}.",
-    "fvNoLine": "Disse spring giver ingen kraft-hastigheds-profil. Tjek belastninger og springhøjder.",
     "fvOrder": "Med mere belastning skal springhøjden falde. Sådan er der ingen profil. Tjek belastninger og springhøjder.",
     "fvUncertain": "Målefejlen er stor: Ud fra to eller tre belastninger er profilen kun et groft skøn. KYDON tolker og sammenligner den ikke.",
     "fvNarrow": "Den ekstra belastning i denne måling er ikke nok til en profil. Springhøjderne er stadig gyldige.",
@@ -623,7 +622,8 @@
     "noBenchmarkContext": "Køn eller alder mangler — ingen percentilsammenligning mulig",
     "submaximal": "KYDON-regel, ikke videnskabeligt efterprøvet: Ved RPE under 8 blev testen måske ikke ført til maksimum.",
     "estimatedFromManyReps": "1RM estimeret fra mange gentagelser — større spredning",
-    "runOutside": "Et løb under 2 eller over 15 minutter tæller ikke; uden tre gyldige løb er der ingen estimationsfejl."
+    "runOutside": "Et løb under 2 eller over 15 minutter tæller ikke; uden tre gyldige løb er der ingen estimationsfejl.",
+    "fvNoLine": "Disse spring giver ingen kraft-hastigheds-profil. Tjek belastninger og springhøjder."
   },
   "charts": {
     "unavailable": "Grafen kunne ikke indlæses. Værdierne findes fuldt ud i tabelvisningen.",
@@ -797,8 +797,8 @@
     "scaleLabel": "Skala for indplacering",
     "ruleWithdrawn": "Reglen er trukket tilbage",
     "ruleRecalculated": "Vurderingen er beregnet igen",
-    "stateMissing": "Ingen tidligere referencestand gemt",
-    "orientationRange": "{{range}} · kun til orientering"
+    "orientationRange": "{{range}} · kun til orientering",
+    "stateMissing": "Ingen tidligere referencestand gemt"
   },
   "overview": {
     "eyebrow": "Din præstation",
@@ -811,10 +811,6 @@
     "axisUnmeasured": "ikke målt endnu",
     "strengths": "Dine styrker",
     "unrated": "Målte akser uden niveau: {{count}}. De tilgængelige sammenligningsværdier er ikke tilstrækkelige; hvert resultat angiver årsagen.",
-    "noStrengths": "Styrker kræver mindst tre målte akser.",
-    "potential": "Største potentiale",
-    "potentialBody": "Diagnostikken indtil nu viser det største forbedringsrum her.",
-    "potentialUnmeasured": "Her mangler der endnu enhver måling med en værdi — det største hul i profilen.",
     "openAnalysis": "Åbn analyse",
     "nextTest": "Næste anbefalede test",
     "lastResult": "Seneste resultat",
@@ -1155,6 +1151,7 @@
     "saved": "Gemt."
   },
   "lever": {
+    "group": "Sammenligningsgruppe: {{group}}",
     "title": "Afstand til kravet",
     "intro": "Din disciplins krav mod din målte profil, akse for akse.",
     "requirement": "Krav",
@@ -2147,9 +2144,9 @@
         "limit0": "Stikprøverne var for det meste mandlige og for det meste under 18 år; ingen automatisk overførsel til kvinder, masters eller elite.",
         "limit1": "Ingen effekt på krops-, fedt- eller muskelmasse.",
         "limit2": "Kilden fastlægger ikke springformer, kontakter eller opbygning: træneren vælger dem.",
+        "title": "Pliometri i kampsport",
         "limit3": "Om judo og brydning indeholder oversigten ét studie med drenge på 11 år i gennemsnit.",
-        "limit4": "Træningsfasen og mindst ét træningsår har KYDON fastlagt.",
-        "title": "Pliometri i kampsport"
+        "limit4": "Træningsfasen og mindst ét træningsår har KYDON fastlagt."
       },
       "power_30_70": {
         "limit0": "Maksimal koncentrisk bevægelsesintention. KYDON fastlægger ikke sæt eller gentagelser; kilden angiver ingen frekvens.",

@@ -655,7 +655,6 @@
       "newcomersIntro": "Plassert etter én økt — ikke etter seks måneders observasjon.",
       "newcomer": "i {{days}} dager · {{results}} målinger · {{covered}} av {{total}} akser dekket",
       "lever": "Største hevstang mot kravet: {{axis}}",
-      "limiter": "Ligger bak de andre aksene: {{axis}}",
       "noNewcomers": "Ingen nykommer for øyeblikket — ingen med første måling de siste {{days}} dagene."
     },
     "dpa": {
@@ -1812,7 +1811,7 @@
       "axis_unmeasured": "Det finnes ennå ingen måling for denne aksen.",
       "test_old": "Den siste målingen er {{days}} dager gammel.",
       "single_measurement": "Aksen bygger på én enkelt måling.",
-      "axis_below_rest": "Aksen ligger {{gap}} poeng under snittet av de andre aksene dine.",
+      "axis_below_rest": "Grunnlag: $t(staerken.grundlage.{{grundlage}}).",
       "quality_flags_recent": "{{count}} av {{total}} målinger de siste 60 dagene har et forbehold.",
       "pr_beyond_noise": "Den nye bestenoteringen ligger utenfor målevariasjonen din.",
       "pr_within_noise": "Den nye bestenoteringen ligger fortsatt innenfor målevariasjonen din.",
@@ -1859,8 +1858,10 @@
         "body": "{{count}} av {{total}} nyere målinger er ikke fullt gyldige, for eksempel fordi en maksimaltest kanskje ikke ble gjennomført til utmattelse. Verdiene blir stående, de veier bare mindre."
       },
       "benchmark_gap": {
-        "title": "{{subject}} ligger under de andre aksene dine",
-        "body": "Avstand {{gap}} poeng, basert på {{measurements}} målinger. Et funn om profilen, ingen treningsplan."
+        "title": "{{subject}}: utviklingsområde",
+        "body": "Grunnlag: $t(staerken.grundlage.{{grundlage}}). Et funn fra målingene dine, ikke en treningsplan.",
+        "title_entwicklung": "{{subject}}: Mål på nytt.",
+        "body_entwicklung": "Av én enkelt måling følger bare: mål på nytt."
       },
       "performance_pr": {
         "title": "Ny bestenotering: {{subject}}",
@@ -7064,12 +7065,6 @@
     }
   },
   "insights": {
-    "findings": "Akser som skiller seg ut",
-    "findingsHint": "Akser tydelig over eller under de andre.",
-    "noFindings": "Ingen akse ligger tydelig over eller under de andre. Denne uttalelsen krever minst tre akser med målinger — med to er én alltid den svakeste.",
-    "findingsMethod": "Hver akse sammenlignes med snittet av de andre, ikke med totalsnittet: ellers drar en svak akse ned sin egen referanse. KYDON-regel, ikke vitenskapelig vurdert: En akse nevnes fra et gap på 10 poeng til de andre. Umålte akser vises ikke — en manglende måling er ikke en svak prestasjon.",
-    "limiterGap": "ligger {{gap}} poeng under dine andre akser",
-    "strengthGap": "ligger {{gap}} poeng over dine andre akser",
     "basedOn_one": "{{count}} måling",
     "basedOn_other": "{{count}} målinger",
     "evidence": {
@@ -7093,7 +7088,8 @@
       "retest_stale": "Siste måling er {{days}} dager gammel. Den beskriver ikke nødvendigvis lenger hvor du står i dag.",
       "deepen_axis": "{{dimension}} bygger på én enkelt måling. En andre verdi viser om den første var regelen eller unntaket.",
       "improve_data_quality": "{{count}} av {{total}} målinger leses bare med forbehold — vanligvis mangler kroppsvekt, eller testen ble kanskje ikke tatt til maksimum.",
-      "address_limiter": "{{dimension}} ligger {{gap}} poeng under dine andre akser, basert på {{measurements}} målinger. KYDON måler og setter i kontekst; hva du slutter av det for treningen, er opp til deg eller treneren din.",
+      "address_limiter": "{{test}}: utviklingsområde. Grunnlag: $t(staerken.grundlage.{{grundlage}}). KYDON måler og plasserer; hva det betyr for treningen, avgjør du eller treneren din.",
+      "address_limiter_entwicklung": "{{test}}: dårligere enn i tidligere målinger. Gjenta målingen før du trekker konklusjoner.",
       "measure_missing_axis_unvalued": "{{dimension}}: målt, men uten verdi. Historikken viser hvorfor."
     }
   },
@@ -7123,8 +7119,6 @@
     "emptyBody": "Fullfør din første test, så begynner prestasjonsprofilen å bygges. Relativ styrke og persentiler trenger i tillegg kjønn, fødselsdato og kroppsvekt i profilen.",
     "completeProfile": "Fullfør profil",
     "overall": "Samlet prestasjon",
-    "primaryLimiter": "Primær begrensning",
-    "noLimiter": "Ingen akse ligger tydelig bak",
     "biggestChange": "Største endring",
     "assessmentStatus": "Pågående testøkt",
     "plannedAhead": "foreslått",
@@ -7955,6 +7949,51 @@
     "taaa_kicks_min": "Spark, svakeste intervall",
     "taaa_fatigue_percent": "Tretthetsindeks (%)",
     "peakForceWeakerN": "Kraft på den svakeste siden"
+  },
+  "staerken": {
+    "grundlage": {
+      "entwicklung": "Utvikling mot dine tidligere målinger",
+      "ziel": "Ditt eget mål",
+      "vergleich": "Sammenligning med en gruppe",
+      "anforderung": "Disiplinens krav (fastsatt av KYDON)"
+    },
+    "gestiegen": "Bedre, mer enn målefeilen.",
+    "gesunken": "Dårligere, mer enn målefeilen.",
+    "zielErreicht": "Eget mål {{goal}} nådd (sist {{current}}).",
+    "zielOffen": "{{rest}} igjen til målet {{goal}}.",
+    "knapp": "Knapt: innenfor målevariasjonen.",
+    "inGruppe": "{{lage}} · {{group}} (n = {{n}})",
+    "nicht_gemessen": "Kan ikke vurderes ennå: ikke målt.",
+    "veraltet": "Kan ikke vurderes ennå: sist målt {{datum}}, det er for gammelt.",
+    "leer": "Ennå kan verken en styrke eller et utviklingsområde dokumenteres.",
+    "schritt": {
+      "messen": "Mål en test først.",
+      "wiederholen": "Gjenta en test: først da vises en endring.",
+      "ziel": "Sett et mål for en test.",
+      "veraltet": "Målingene dine er for gamle. Gjenta en test."
+    },
+    "keine": "Ingenting dokumentert her nå.",
+    "weitere": "{{count}} til i analysen",
+    "moeglichkeiten": "Utviklingsområder",
+    "fortschritte": "Framgang",
+    "lagen": "Plassering i sammenligningsgrupper",
+    "offen": "Kan ikke vurderes ennå",
+    "methode": "Hver påstand oppgir sitt grunnlag. Grunnlagene blandes ikke og rangeres ikke mot hverandre. En plassering i en gruppe blir bare til en styrke eller et utviklingsområde ved en kontrollert norm. Grensen for dette (øverste eller nederste fjerdedel) er en fastsettelse fra KYDON uten studiekilde.",
+    "titel": "Styrker og utviklingsområder",
+    "trainer": "Utviklingsområde: {{tests}}",
+    "nochmal": "Mål på nytt.",
+    "unveraendert": "Ingen påvisbar endring: forskjellen ligger innenfor vanlig variasjon.",
+    "ohneUrteil": "Endringen kan ikke vurderes ennå.",
+    "nichtVergleichbar": "Den nyeste målingen kan ikke sammenlignes.",
+    "verlauf": "Forløp uten funn",
+    "verlaufGehalten": "Utvikling",
+    "ohneDisziplin": "Uten valgt disiplin kontrollerer KYDON ingen krav.",
+    "kurz": {
+      "entwicklung": "dårligere",
+      "ziel": "mål åpent",
+      "vergleich": "plassering"
+    },
+    "abgebrochen": "Den nyeste målingen ble avbrutt."
   },
   "gaps": {
     "unmeasured": "{{test}}: ikke målt ennå.",

@@ -152,7 +152,6 @@
     }
   },
   "tests": {
-    "fromLast": "Tomado de la última medición, compruébalo.",
     "title": "Catálogo de tests",
     "intro": "Tests estandarizados con el protocolo integrado. Tras cada ejecución se calculan automáticamente 1RM, VO2max, fuerza relativa y ritmo.",
     "filter": "Categoría",
@@ -208,7 +207,8 @@
     "phaseSet": "Serie {{n}} de {{of}}",
     "phaseRest": "Descanso",
     "splitTime": "Tramo cronometrado según los parciales: {{time}} s",
-    "splitHint": "Introduce el tiempo del tramo cronometrado o los dos parciales de un sprint de 40 m."
+    "splitHint": "Introduce el tiempo del tramo cronometrado o los dos parciales de un sprint de 40 m.",
+    "fromLast": "Tomado de la última medición, compruébalo."
   },
   "history": {
     "title": "Historial",
@@ -614,7 +614,6 @@
     "brickTotal": "Aquí cuenta el tiempo total de bici y carrera. Tras restar el tiempo de bici no queda un tiempo de carrera posible, por eso no hay ritmo ni comparación. Revisa los tiempos.",
     "unverifiable": "Falta un dato obligatorio, así que el valor no puede comprobarse. Sigue visible, pero no entra en ninguna comparación.",
     "droppedValues": "Ya no se calcula: {{list}}.",
-    "fvNoLine": "Con estos saltos no resulta un perfil fuerza-velocidad. Comprueba las cargas y las alturas.",
     "fvOrder": "Con más carga, la altura del salto debe bajar. Así no hay perfil. Revisa las cargas y las alturas.",
     "fvUncertain": "El error de medida es grande: con dos o tres cargas, el perfil es solo una estimación aproximada. KYDON no lo interpreta ni lo compara.",
     "fvNarrow": "La carga adicional de esta medición no basta para un perfil. Las alturas de salto siguen siendo válidas.",
@@ -623,7 +622,8 @@
     "noBenchmarkContext": "Falta sexo o edad — no es posible la comparación por percentil",
     "submaximal": "Regla de KYDON, sin revisión científica: Con un RPE inferior a 8, quizá el test no se llevó al máximo.",
     "estimatedFromManyReps": "1RM estimado a partir de muchas repeticiones — mayor dispersión",
-    "runOutside": "Una carrera de menos de 2 o más de 15 minutos no cuenta; sin tres carreras válidas no hay error de estimación."
+    "runOutside": "Una carrera de menos de 2 o más de 15 minutos no cuenta; sin tres carreras válidas no hay error de estimación.",
+    "fvNoLine": "Con estos saltos no resulta un perfil fuerza-velocidad. Comprueba las cargas y las alturas."
   },
   "charts": {
     "unavailable": "El gráfico no pudo cargarse. Los valores están completos en la vista de tabla.",
@@ -797,8 +797,8 @@
     "scaleLabel": "Escala de valoración",
     "ruleWithdrawn": "Regla retirada",
     "ruleRecalculated": "Valoración recalculada",
-    "stateMissing": "Sin estado de referencias anterior guardado",
-    "orientationRange": "{{range}} · solo orientación"
+    "orientationRange": "{{range}} · solo orientación",
+    "stateMissing": "Sin estado de referencias anterior guardado"
   },
   "overview": {
     "eyebrow": "Tu rendimiento",
@@ -811,10 +811,6 @@
     "axisUnmeasured": "aún sin medir",
     "strengths": "Tus puntos fuertes",
     "unrated": "Ejes medidos sin nivel: {{count}}. Los valores de comparación disponibles no bastan; cada resultado indica el motivo.",
-    "noStrengths": "Los puntos fuertes necesitan al menos tres ejes medidos.",
-    "potential": "Mayor potencial",
-    "potentialBody": "El diagnóstico hasta ahora muestra aquí el mayor margen de mejora.",
-    "potentialUnmeasured": "Aquí aún no hay ninguna medición con valor: el mayor vacío del perfil.",
     "openAnalysis": "Abrir análisis",
     "nextTest": "Próximo test recomendado",
     "lastResult": "Último resultado",
@@ -1155,6 +1151,7 @@
     "saved": "Guardado."
   },
   "lever": {
+    "group": "Grupo de comparación: {{group}}",
     "title": "Brecha de exigencia",
     "intro": "La exigencia de tu disciplina frente a tu perfil medido, eje por eje.",
     "requirement": "Exigencia",
@@ -2147,9 +2144,9 @@
         "limit0": "Las muestras eran sobre todo masculinas y mayoritariamente menores de 18 años; sin traslado automático a mujeres, másters o élite.",
         "limit1": "Sin efecto sobre la masa corporal, grasa o muscular.",
         "limit2": "La fuente no fija formas de salto, contactos ni progresión: los elige el entrenador.",
+        "title": "Pliometría en deportes de combate",
         "limit3": "Sobre judo y lucha, la revisión contiene un solo estudio, con niños varones de 11 años de media.",
-        "limit4": "La fase de entrenamiento y al menos un año de entrenamiento los ha fijado KYDON.",
-        "title": "Pliometría en deportes de combate"
+        "limit4": "La fase de entrenamiento y al menos un año de entrenamiento los ha fijado KYDON."
       },
       "power_30_70": {
         "limit0": "Intención de movimiento concéntrica máxima. KYDON no fija series ni repeticiones; la fuente no indica frecuencia.",

@@ -655,7 +655,6 @@
       "newcomersIntro": "Indplaceret efter én session — ikke efter seks måneders observation.",
       "newcomer": "i {{days}} dage · {{results}} målinger · {{covered}} af {{total}} akser dækket",
       "lever": "Største løftestang mod kravet: {{axis}}",
-      "limiter": "Ligger bag de øvrige akser: {{axis}}",
       "noNewcomers": "Ingen nye i øjeblikket — ingen med en første måling i de seneste {{days}} dage."
     },
     "dpa": {
@@ -1812,7 +1811,7 @@
       "axis_unmeasured": "Der er endnu ingen måling for denne akse.",
       "test_old": "Den seneste måling er {{days}} dage gammel.",
       "single_measurement": "Aksen hviler på en enkelt måling.",
-      "axis_below_rest": "Aksen ligger {{gap}} point under gennemsnittet af dine øvrige akser.",
+      "axis_below_rest": "Grundlag: $t(staerken.grundlage.{{grundlage}}).",
       "quality_flags_recent": "{{count}} af {{total}} målinger fra de sidste 60 dage har et forbehold.",
       "pr_beyond_noise": "Den nye personlige rekord ligger uden for din målespredning.",
       "pr_within_noise": "Den nye personlige rekord ligger stadig inden for din målespredning.",
@@ -1859,8 +1858,10 @@
         "body": "{{count}} af {{total}} nyere målinger er ikke fuldt gyldige, fx fordi en maksimaltest måske ikke blev ført til maksimum. Værdierne bevares, de vejer blot mindre."
       },
       "benchmark_gap": {
-        "title": "{{subject}} ligger under dine øvrige akser",
-        "body": "Afstand {{gap}} point, baseret på {{measurements}} målinger. Et fund om profilen, ikke en træningsplan."
+        "title": "{{subject}}: udviklingsområde",
+        "body": "Grundlag: $t(staerken.grundlage.{{grundlage}}). Et fund fra dine målinger, ikke en træningsplan.",
+        "title_entwicklung": "{{subject}}: Mål igen.",
+        "body_entwicklung": "Af en enkelt måling følger kun: mål igen."
       },
       "performance_pr": {
         "title": "Ny personlig rekord: {{subject}}",
@@ -7064,12 +7065,6 @@
     }
   },
   "insights": {
-    "findings": "Bemærkelsesværdige akser",
-    "findingsHint": "Akser tydeligt over eller under dine øvrige.",
-    "noFindings": "Ingen akse ligger tydeligt over eller under de andre. Dette udsagn kræver mindst tre akser med målinger — med to er den ene altid den svageste.",
-    "findingsMethod": "Hver akse sammenlignes med gennemsnittet af de øvrige, ikke med det samlede gennemsnit: ellers trækker en svag akse sin egen reference ned. KYDON-regel, ikke videnskabeligt efterprøvet: En akse nævnes fra et gab på 10 point til de øvrige. Umålte akser vises ikke — en manglende måling er ikke en svag præstation.",
-    "limiterGap": "ligger {{gap}} point under dine øvrige akser",
-    "strengthGap": "ligger {{gap}} point over dine øvrige akser",
     "basedOn_one": "{{count}} måling",
     "basedOn_other": "{{count}} målinger",
     "evidence": {
@@ -7093,7 +7088,8 @@
       "retest_stale": "Den seneste måling er {{days}} dage gammel. Den beskriver ikke nødvendigvis længere, hvor du står i dag.",
       "deepen_axis": "{{dimension}} hviler på en enkelt måling. En anden værdi viser, om den første var reglen eller undtagelsen.",
       "improve_data_quality": "{{count}} af {{total}} målinger læses kun med forbehold — som regel mangler kropsvægt, eller testen blev måske ikke ført til maksimum.",
-      "address_limiter": "{{dimension}} ligger {{gap}} point under dine øvrige akser, baseret på {{measurements}} målinger. KYDON måler og sætter i kontekst; hvad du udleder til din træning, er op til dig eller din træner.",
+      "address_limiter": "{{test}}: udviklingsområde. Grundlag: $t(staerken.grundlage.{{grundlage}}). KYDON måler og indplacerer; hvad det betyder for træningen, bestemmer du eller din træner.",
+      "address_limiter_entwicklung": "{{test}}: dårligere end i tidligere målinger. Gentag målingen, før du drager konklusioner.",
       "measure_missing_axis_unvalued": "{{dimension}}: målt, men uden værdi. Historikken viser hvorfor."
     }
   },
@@ -7123,8 +7119,6 @@
     "emptyBody": "Gennemfør din første test, så begynder din præstationsprofil at tage form. Relativ styrke og percentiler kræver desuden køn, fødselsdato og kropsvægt i din profil.",
     "completeProfile": "Udfyld profil",
     "overall": "Samlet præstation",
-    "primaryLimiter": "Primær begrænsning",
-    "noLimiter": "Ingen akse ligger tydeligt bagud",
     "biggestChange": "Største ændring",
     "assessmentStatus": "Testrunde i gang",
     "plannedAhead": "foreslået",
@@ -7955,6 +7949,51 @@
     "taaa_kicks_min": "Spark, svageste interval",
     "taaa_fatigue_percent": "Træthedsindeks (%)",
     "peakForceWeakerN": "Kraft på den svageste side"
+  },
+  "staerken": {
+    "grundlage": {
+      "entwicklung": "Udvikling i forhold til dine tidligere målinger",
+      "ziel": "Dit eget mål",
+      "vergleich": "Sammenligning med en gruppe",
+      "anforderung": "Disciplinens krav (fastsat af KYDON)"
+    },
+    "gestiegen": "Bedre, mere end målefejlen.",
+    "gesunken": "Dårligere, mere end målefejlen.",
+    "zielErreicht": "Eget mål {{goal}} nået (senest {{current}}).",
+    "zielOffen": "Der mangler {{rest}} til målet {{goal}}.",
+    "knapp": "Knebent: inden for måleusikkerheden.",
+    "inGruppe": "{{lage}} · {{group}} (n = {{n}})",
+    "nicht_gemessen": "Kan ikke vurderes endnu: ikke målt.",
+    "veraltet": "Kan ikke vurderes endnu: sidst målt {{datum}}, det er for gammelt.",
+    "leer": "Endnu kan hverken en styrke eller et udviklingsområde dokumenteres.",
+    "schritt": {
+      "messen": "Mål først en test.",
+      "wiederholen": "Gentag en test: først da viser en ændring sig.",
+      "ziel": "Sæt et mål for en test.",
+      "veraltet": "Dine målinger er for gamle. Gentag en test."
+    },
+    "keine": "Intet dokumenteret her lige nu.",
+    "weitere": "{{count}} mere i analysen",
+    "moeglichkeiten": "Udviklingsområder",
+    "fortschritte": "Fremskridt",
+    "lagen": "Placering i sammenligningsgrupper",
+    "offen": "Kan ikke vurderes endnu",
+    "methode": "Hvert udsagn nævner sit grundlag. Grundlagene blandes ikke og rangordnes ikke mod hinanden. En placering i en gruppe bliver kun til en styrke eller et udviklingsområde ved en kontrolleret norm. Grænsen herfor (øverste eller nederste fjerdedel) er en fastsættelse fra KYDON uden studiekilde.",
+    "titel": "Styrker og udviklingsområder",
+    "trainer": "Udviklingsområde: {{tests}}",
+    "nochmal": "Mål igen.",
+    "unveraendert": "Ingen påviselig ændring: forskellen ligger inden for den sædvanlige variation.",
+    "ohneUrteil": "Ændringen kan ikke vurderes endnu.",
+    "nichtVergleichbar": "Den nyeste måling kan ikke sammenlignes.",
+    "verlauf": "Forløb uden fund",
+    "verlaufGehalten": "Udvikling",
+    "ohneDisziplin": "Uden en valgt disciplin tjekker KYDON ingen krav.",
+    "kurz": {
+      "entwicklung": "dårligere",
+      "ziel": "mål åbent",
+      "vergleich": "placering"
+    },
+    "abgebrochen": "Den nyeste måling blev afbrudt."
   },
   "gaps": {
     "unmeasured": "{{test}}: ikke målt endnu.",

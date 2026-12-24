@@ -7,9 +7,8 @@ import { activeFocuses } from '@/domain/trainingFocus'
 import { radarProfile } from '@/lib/scoring'
 import { performanceScore } from '@/domain/performanceScore'
 import { testTrend } from '@/domain/analytics'
-import { limiters } from '@/domain/insights'
+import { moeglichkeitTests, type Moeglichkeit } from '@/domain/staerken'
 import { nextAssessment } from '@/domain/insights'
-import type { PerformanceDimension } from '@/types/domain'
 import type { AthleteData, StoredAthlete } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
 import { ratingContextOf } from '@/domain/referenceSelection'
@@ -39,7 +38,8 @@ export interface AthleteRow {
   trend: TrendCounts
   /** Tests, deren Verlauf ausserhalb des Messfehlers fällt. */
   declining: string[]
-  primaryLimiter: PerformanceDimension | null
+  /** Tests mit belegter Entwicklungsmöglichkeit (`staerken.ts`), ohne Rangfolge. */
+  moeglichkeiten: Moeglichkeit[]
   lastAssessmentOn: string | null
   nextAssessmentOn: string | null
   resultCount: number
@@ -125,7 +125,7 @@ export function athleteRows(
       const basis = basisSummary(data.profile.disciplineId, data.results, ratingContextOf(data.profile), asOf, maxAge)
       const trend = trendCounts(data)
       const declining = decliningTests(data)
-      const limiter = limiters(axes, data.results)[0] ?? null
+      const moeglichkeiten = moeglichkeitTests(athlete, asOf)
 
       const completed = data.assessments
         .filter((a) => a.status === 'completed')
@@ -153,7 +153,7 @@ export function athleteRows(
         basis,
         trend,
         declining,
-        primaryLimiter: limiter?.dimension ?? null,
+        moeglichkeiten,
         lastAssessmentOn: completed[0]?.performedOn ?? null,
         nextAssessmentOn: next.date,
         resultCount: data.results.length,

@@ -152,7 +152,6 @@
     }
   },
   "tests": {
-    "fromLast": "Taken from the last measurement, please check.",
     "title": "Test catalog",
     "intro": "Standardised tests with the protocol built in. After each run, 1RM, VO2max, relative strength and pace are computed automatically.",
     "filter": "Category",
@@ -208,7 +207,8 @@
     "phaseSet": "Set {{n}} of {{of}}",
     "phaseRest": "Rest",
     "splitTime": "Timed zone from the split times: {{time}} s",
-    "splitHint": "Enter either the time for the timed zone or both split times of a 40 m sprint."
+    "splitHint": "Enter either the time for the timed zone or both split times of a 40 m sprint.",
+    "fromLast": "Taken from the last measurement, please check."
   },
   "history": {
     "title": "History",
@@ -614,7 +614,6 @@
     "brickTotal": "This is the total time of bike and run. After subtracting the bike time, no possible run time remains, so there is no running pace and no comparison. Check the times.",
     "unverifiable": "A required entry is missing, so the value cannot be checked. It stays visible but counts in no comparison.",
     "droppedValues": "Dropped: {{list}}.",
-    "fvNoLine": "These jumps do not give a force–velocity profile. Check the loads and jump heights.",
     "fvOrder": "With more load, jump height must drop. This gives no profile. Check loads and jump heights.",
     "fvUncertain": "The measurement error is large: from two or three loads the profile is only a rough estimate. KYDON does not interpret or compare it.",
     "fvNarrow": "The added load in this measurement is not enough for a profile. The jump heights remain valid.",
@@ -623,7 +622,8 @@
     "noBenchmarkContext": "Sex or age missing — no percentile comparison possible",
     "submaximal": "KYDON rule, not scientifically reviewed: With an RPE below 8, the test was possibly not taken to maximum.",
     "estimatedFromManyReps": "1RM estimated from many repetitions — wider spread",
-    "runOutside": "A run shorter than 2 or longer than 15 minutes does not count; without three valid runs there is no estimation error."
+    "runOutside": "A run shorter than 2 or longer than 15 minutes does not count; without three valid runs there is no estimation error.",
+    "fvNoLine": "These jumps do not give a force–velocity profile. Check the loads and jump heights."
   },
   "charts": {
     "unavailable": "The chart could not be loaded. The values are fully available in the table view.",
@@ -797,8 +797,8 @@
     "scaleLabel": "Rating scale",
     "ruleWithdrawn": "Rule withdrawn",
     "ruleRecalculated": "Rating recalculated",
-    "stateMissing": "No earlier reference state saved",
-    "orientationRange": "{{range}} · orientation only"
+    "orientationRange": "{{range}} · orientation only",
+    "stateMissing": "No earlier reference state saved"
   },
   "overview": {
     "eyebrow": "Your performance",
@@ -811,10 +811,6 @@
     "axisUnmeasured": "not measured yet",
     "strengths": "Your strengths",
     "unrated": "Measured axes without a level: {{count}}. The available comparison values are not sufficient for one; each result states the reason.",
-    "noStrengths": "Strengths need at least three measured axes.",
-    "potential": "Biggest potential",
-    "potentialBody": "The diagnostics so far show the largest room for improvement here.",
-    "potentialUnmeasured": "No measurement with a value here yet — the biggest gap in the profile.",
     "openAnalysis": "Open analysis",
     "nextTest": "Next recommended test",
     "lastResult": "Last result",
@@ -1155,6 +1151,7 @@
     "saved": "Saved."
   },
   "lever": {
+    "group": "Comparison group: {{group}}",
     "title": "Requirement gap",
     "intro": "Your discipline's requirement against your measured profile, axis by axis.",
     "requirement": "Requirement",
@@ -2147,9 +2144,9 @@
         "limit0": "The samples were mostly male and mostly under 18; no automatic transfer to women, masters or elite athletes.",
         "limit1": "No effect on body, fat or muscle mass.",
         "limit2": "The source does not fix jump forms, contacts or build-up: the coach chooses them.",
+        "title": "Plyometrics in combat sports",
         "limit3": "For judo and wrestling the review contains one study, with boys aged 11 on average.",
-        "limit4": "The training phase and at least one year of training were set by KYDON.",
-        "title": "Plyometrics in combat sports"
+        "limit4": "The training phase and at least one year of training were set by KYDON."
       },
       "power_30_70": {
         "limit0": "Maximal concentric movement intent. KYDON does not set sets or repetitions; the source gives no frequency.",

@@ -83,6 +83,21 @@ Gebaut, nicht abgenommen. «Powerlifting Peaking» und «HYROX Performance» las
 | Schon verschickte Zuweisungen dieser zwei Pläne lassen sich nicht mehr annehmen; die Trainerliste zeigt das nicht | Koordination (zur Kenntnis) |
 | Für HYROX und Wettkampf in etwa 10 Wochen bleibt als Vorschlag nur der Grundlagenplan | Fachperson |
 
+## Stand 23.12. — Stärken und Entwicklungsmöglichkeiten (`cloud/b-staerken`, [Vorgabe](sprint/STAERKEN.md))
+
+- Gebaut und gezielt geprüft (nur Chromium); der volle Lauf dieses Zweigs steht aus. Nicht abgenommen.
+- Keine geprüfte Norm im Bestand: aus Gruppen folgt noch nie ein Etikett, nur die Lage in Worten.
+- Die Viertelgrenze bei Norm und die Anforderungsschwelle 0,7 sind Festlegungen ohne Quelle.
+- Wartet auf: Bewertung A (Vorgabe und Bau). `abnahme-trainer-formeln.spec.ts:63` ist schon auf e79ff7ad rot.
+
+Nachtrag (zweite Runde): Prüfbefunde 2–6 behoben; nicht abgenommen. Offen:
+- Befund 1 angeschlossen: eine anhaltende Veränderung steht im Verlauf mit dem Satz aus `heldText` und zählt weder als Stärke noch als Möglichkeit.
+- Gegenprüfung aa5fa86b: Ja. Nachprüfung 58a8b5df: Widerspruch zwischen Rückgangskarte und Zielschwerpunkt, behoben, erneute Prüfung offen. Integration (formkurve-Stand) erneut eingemischt; Neuzugänge nennen die Vergleichsgruppe, ein offenes Ziel bekommt neben dem Rückgang eine eigene Empfehlung; nur sie trägt den Schwerpunkt.
+- Nachprüfung 6f193809a: Hinweise bei 10 000 Einheiten wieder unter der Grenze (Profil einmal je Lauf, `held` aus der Auswertung); Überschrift und nächster Schritt bei gehaltenem Verlauf geändert. Erneute Prüfung offen.
+- Die Empfehlungsliste zeigt nur sechs (Bericht fünf) Einträge; bei vielen Datenlücken fällt eine Ziel-Empfehlung samt Schwerpunkt hinten heraus.
+- `profile-context:252` war veraltet (Prozentanzeige seit 783229885 entfernt) und prüft jetzt die Anzahlen. Unter Last gelegentlich rot: `umbau-w3-nav:178`.
+- Empfehlung der Prüfung, offen: Die Hebel-Liste nummeriert weiter über verschiedene Vergleichsgruppen.
+
 ## Stand 23.12. — Rechenwege S-4, S-5, S-8 und S-11 (`cloud/b-stichprobe`)
 
 Umgesetzt und fachlich gegengeprüft ohne Auflage (Stand 62a28368; Barrierefreiheit dort nicht geprüft), nicht abgenommen: «% des besten Werts» nur mit echtem Nullpunkt und positiven Werten; der Termin der nächsten Messung zählt Kalendertage ab dem Ortstag, überall derselbe Tag. Der Server braucht dafür keine Zeitzone. Testkarte, Wiederholungsplaner, Testbatterie und Testvorschläge rechnen Alter und Fälligkeit mit denselben Funktionen (`daysSince`, `retestDue`); die Tage bis zum Retest kommen überall aus `daysToRetest`.

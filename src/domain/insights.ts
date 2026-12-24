@@ -1,14 +1,14 @@
+import type { MaxAgeSettings } from '@/domain/testMaxAge'
 import { unvaluedAxis } from '@/domain/uncounted'
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { coveredDimensions } from '@/domain/assessment'
 import { assessQuality } from '@/domain/dataQuality'
-import { testTrend } from '@/domain/analytics'
-import { axesByBasis } from '@/domain/comparisonBasis'
-import type { PerformanceDimension, RadarAxis } from '@/types/domain'
+import { staerkenProfil } from '@/domain/staerken'
+import type { PerformanceDimension } from '@/types/domain'
 import { suggestsFromFeedback, type PlanMode } from '@/domain/planMode'
 import { emphasisConfidence, emphasisFor, type Emphasis } from '@/domain/emphasis'
-import type { StoredAssessment, StoredResult } from '@/lib/store/localStore'
+import type { StoredAssessment, StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { daysSince, localDay, resultDay, shiftDay } from '@/domain/diary'
 
 /**
@@ -19,7 +19,7 @@ import { daysSince, localDay, resultDay, shiftDay } from '@/domain/diary'
  * 1. KEINE MEDIZIN. Kein Befund, keine Diagnose, keine Therapie, keine
  *    Aussage über Gesundheit, Verletzungsrisiko oder Krankheit. Was hier
  *    entsteht, sind Hinweise auf die Datenlage und auf Leistungsunterschiede
- *    zwischen den eigenen Achsen.
+ *    gegenüber den eigenen Messungen und Zielen.
  *
  * 2. KEINE ERFUNDENE WISSENSCHAFT. Jeder Hinweis nennt die Regel, aus der er
  *    entstanden ist, und die Messungen, auf denen sie fusst. Es gibt keine
@@ -27,30 +27,15 @@ import { daysSince, localDay, resultDay, shiftDay } from '@/domain/diary'
  *    die hier nicht hinterlegt sind.
  *
  * 3. KEIN TRAININGSPLAN. KYDON misst und ordnet ein. Ein Hinweis lautet
- *    «diese Achse liegt deutlich unter deinen übrigen» — nicht «mach dreimal
+ *    «dieser Test ist gesunken» — nicht «mach dreimal
  *    die Woche Intervalle».
  */
 
-// --- Limiter und Stärken -----------------------------------------------------
+// Stärken und Entwicklungsmöglichkeiten: `staerken.ts`.
 
 export type Evidence = 'strong' | 'moderate' | 'weak'
 
-export interface AxisFinding {
-  /** Kennung der Profilachse — bei sportartspezifischen Achsen die einzige Angabe. */
-  axisId: string
-  dimension: PerformanceDimension | null
-  score: number
-  /** Abstand zum Mittel der übrigen belegten Achsen, in Punkten. */
-  gapToMean: number
-  /** Wie viele Messungen tragen diese Achse? */
-  measurements: number
-  evidence: Evidence
-}
-
-/** Ab welchem Abstand zum eigenen Mittel eine Achse überhaupt auffällt. */
-export const AXIS_GAP_THRESHOLD = 10
-
-/** Nur Datenmenge, keine Belegstärke; nicht als «belegt» anzeigen. AXIS_GAP_THRESHOLD ist eine eigene Setzung und nicht gegen den Messfehler geprüft. */
+/** Nur Datenmenge, keine Belegstärke; nicht als «belegt» anzeigen. */
 function evidenceFrom(measurements: number): Evidence {
   if (measurements >= 3) return 'strong'
   if (measurements === 2) return 'moderate'
@@ -68,55 +53,6 @@ function measurementsPerDimension(results: StoredResult[]): Map<PerformanceDimen
     }
   }
   return counts
-}
-
-/**
- * Achsen, die deutlich unter den übrigen liegen.
- *
- * Der Vergleich läuft gegen das Mittel der ÜBRIGEN Achsen, nicht gegen das
- * Gesamtmittel: sonst zieht eine schwache Achse ihren eigenen Bezugswert mit
- * nach unten und erscheint schwächer, je einsamer sie dasteht.
- *
- * Ungemessene Achsen erscheinen hier nicht. Eine fehlende Messung ist keine
- * schwache Leistung — dafür gibt es den Hinweis «noch nicht gemessen».
- */
-export function limiters(axes: RadarAxis[], results: StoredResult[]): AxisFinding[] {
-  return axisFindings(axes, results).filter((f) => f.gapToMean <= -AXIS_GAP_THRESHOLD)
-}
-
-/** Achsen, die deutlich über den übrigen liegen. Spiegelbild der Limiter. */
-export function strengths(axes: RadarAxis[], results: StoredResult[]): AxisFinding[] {
-  return axisFindings(axes, results)
-    .filter((f) => f.gapToMean >= AXIS_GAP_THRESHOLD)
-    .sort((a, b) => b.gapToMean - a.gapToMean)
-}
-
-function axisFindings(axes: RadarAxis[], results: StoredResult[]): AxisFinding[] {
-  // «Über» und «unter dem Rest» gibt es nur innerhalb derselben Vergleichsgruppe
-  // und Belegart: P40 gegen eine Elitekohorte ist nicht schwächer als P60 gegen
-  // die Bevölkerung.
-  const scored = axesByBasis(axes)[0] ?? []
-  // Unter drei Achsen ist «über» und «unter dem Rest» keine belastbare Aussage:
-  // bei zwei Achsen ist die eine immer die schwächere.
-  if (scored.length < 3) return []
-
-  const counts = measurementsPerDimension(results)
-  const total = scored.reduce((sum, a) => sum + a.score, 0)
-
-  return scored
-    .map((axis): AxisFinding => {
-      const othersMean = (total - axis.score) / (scored.length - 1)
-      const measurements = axis.dimension ? (counts.get(axis.dimension) ?? 0) : (axis.measurementCount ?? axis.testCount)
-      return {
-        axisId: axis.axisId,
-        dimension: axis.dimension,
-        score: Math.round(axis.score * 10) / 10,
-        gapToMean: Math.round((axis.score - othersMean) * 10) / 10,
-        measurements,
-        evidence: evidenceFrom(measurements),
-      }
-    })
-    .sort((a, b) => a.gapToMean - b.gapToMean)
 }
 
 // --- Hinweise ----------------------------------------------------------------
@@ -170,12 +106,13 @@ export const RETEST_AFTER_DAYS = 120
  * so viel wert wie die Messung dahinter — deshalb kommt die Datenlage zuerst.
  */
 export function recommendations(
-  axes: RadarAxis[],
   results: StoredResult[],
-  profile: { sex: string | null; birthDate: string | null },
+  profile: InsightProfile,
   asOf: Date = new Date(),
   /** Der Schwerpunkt ist eine ungeprüfte Trainingsempfehlung: nur in der Vorschau (Regel 11). */
   mode: PlanMode = 'off',
+  /** Eingestelltes Höchstalter; ohne gilt die Vorgabe. */
+  maxAge?: MaxAgeSettings,
 ): Recommendation[] {
   const out: Recommendation[] = []
   const scored = results.filter((r) => r.score != null)
@@ -264,54 +201,33 @@ export function recommendations(
     })
   }
 
-  // 6. Erst zuletzt die inhaltliche Beobachtung — und nur, wenn sie über eine
-  //    einzelne Messung hinaus belegt ist.
-  for (const limiter of limiters(axes, scored)) {
-    // Trend und Trainingsschwerpunkt hängen an einer der sechs Fähigkeiten.
-    // Eine sportartspezifische Achse wie «Laufökonomie» hat keine — der
-    // Hinweis erscheint dann ohne Schwerpunkt statt gar nicht.
-    const trend = limiter.dimension ? trendForDimension(scored, limiter.dimension) : null
+  // 6. Erst zuletzt die inhaltliche Beobachtung: eine belegte Entwicklungsmöglichkeit je Test.
+  const seen = new Set<string>()
+  const profil = staerkenProfil({ profile: profile as StoredAthlete['profile'], results }, asOf, maxAge)
+  // Das offene Ziel bekommt eine eigene Empfehlung: unter «schlechter als früher» stünde sein Schwerpunkt wie aus dem Rückgang abgeleitet.
+  for (const aussage of profil.moeglichkeiten) {
+    if (aussage.grundlage === 'anforderung') continue
+    const key = `${aussage.testSlug}:${aussage.grundlage === 'ziel'}`
+    if (seen.has(key)) continue
+    seen.add(key)
+    const dimension = getTest(aussage.testSlug)?.dimension ?? null
+    const evidence = evidenceFrom(scored.filter((r) => r.testSlug === aussage.testSlug).length)
     out.push({
       kind: 'address_limiter',
       priority: 5,
-      evidence: limiter.evidence,
-      values: {
-        gap: Math.abs(limiter.gapToMean),
-        measurements: limiter.measurements,
-        trend: trend ?? 'unknown',
-      },
-      suggestedTestSlugs: [],
-      dimension: limiter.dimension,
+      evidence,
+      // `context` wählt den Wortlaut: aus einer Messung folgt nur Wiederholen.
+      values: { grundlage: aussage.grundlage, context: aussage.grundlage },
+      suggestedTestSlugs: [aussage.testSlug],
+      dimension,
       // Nur hier: der Schwerpunkt gehört zur inhaltlichen Beobachtung, nicht
       // zu den Hinweisen auf die Datenlage.
-      emphasis: suggestsFromFeedback(mode) && limiter.dimension ? emphasisFor(limiter.dimension) : null,
-      emphasisConfidence: emphasisConfidence(limiter.evidence),
+      emphasis: aussage.grundlage === 'ziel' && suggestsFromFeedback(mode) && dimension ? emphasisFor(dimension) : null,
+      emphasisConfidence: emphasisConfidence(evidence),
     })
   }
 
   return out.sort((a, b) => a.priority - b.priority)
-}
-
-/** Bester verfügbarer Trend über die Tests einer Achse. */
-function trendForDimension(
-  results: StoredResult[],
-  dimension: PerformanceDimension,
-): string | null {
-  const slugs = [
-    ...new Set(
-      results
-        .map((r) => r.testSlug)
-        .filter((slug) => {
-          const test = getTest(slug)
-          return test != null && dimension in test.dimensionMetrics
-        }),
-    ),
-  ]
-  for (const slug of slugs) {
-    const trend = testTrend(results, slug)
-    if (trend.label !== 'insufficient') return trend.label
-  }
-  return null
 }
 
 /** Tests, die auf eine Achse einzahlen — nach Katalogreihenfolge. */
@@ -386,25 +302,23 @@ export function nextAssessment(
 
 // --- Gesamtbild --------------------------------------------------------------
 
+export type InsightProfile = { sex: string | null; birthDate: string | null } & Partial<Omit<StoredAthlete['profile'], 'sex' | 'birthDate'>>
+
 export interface InsightReport {
-  limiters: AxisFinding[]
-  strengths: AxisFinding[]
   recommendations: Recommendation[]
   next: NextAssessmentSuggestion
 }
 
 export function buildInsights(
-  axes: RadarAxis[],
   results: StoredResult[],
   assessments: StoredAssessment[],
-  profile: { sex: string | null; birthDate: string | null },
+  profile: InsightProfile,
   asOf: Date = new Date(),
   mode: PlanMode = 'off',
+  maxAge?: MaxAgeSettings,
 ): InsightReport {
   return {
-    limiters: limiters(axes, results),
-    strengths: strengths(axes, results),
-    recommendations: recommendations(axes, results, profile, asOf, mode),
+    recommendations: recommendations(results, profile, asOf, mode, maxAge),
     next: nextAssessment(assessments, results, asOf),
   }
 }
