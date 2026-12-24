@@ -1,5 +1,6 @@
 import { HEALTH_CATEGORIES, HEALTH_CONSENT_VERSION, type HealthCategory } from '@/lib/store/schema'
 import type { StoredHealth } from '@/lib/store/localStore'
+import { hashOf } from './syncRecords'
 
 /**
  * Einwilligung und Widerruf je Kategorie: ABSTAMMUNG STATT UHRZEIT.
@@ -462,6 +463,17 @@ export function answerConsent(health: StoredHealth, category: HealthCategory, ke
 }
 
 /**
+ * Eine geänderte Fassung trägt immer eine spätere Zeit als die, die sie ersetzt, auch wenn die Uhr des Geräts steht oder
+ * zurückgestellt wurde. Der Abgleich erkennt eine Fassung an ihrer Zeit: Bei gleicher hielte er die neue für die alte (H2).
+ */
+function later<T extends { updatedAt?: string }>(entry: T, before: T | undefined): T {
+  if (!before || entry === before || !entry.updatedAt || !before.updatedAt || entry.updatedAt > before.updatedAt) return entry
+  const { updatedAt: _a, ...now } = entry
+  const { updatedAt: _b, ...then } = before
+  return hashOf(now) === hashOf(then) ? entry : { ...entry, updatedAt: new Date(Date.parse(before.updatedAt) + 1).toISOString() }
+}
+
+/**
  * Jede Änderung an der Gesundheitsschicht geht hier durch. Neues kommt unter die
  * geltende Zusage, Bearbeitetes behält seine. Was zurückgehalten ist, sieht
  * niemand; also kann es auch niemand mit gemeint haben, der eine Liste ersetzt.
@@ -473,9 +485,11 @@ export function changeHealth(before: StoredHealth, fn: (health: StoredHealth) =>
     if (listOf(next, category) === old) continue
     const known = new Map(old.map((e) => [e.id, e.grant]))
     const list = listOf(next, category).map((e) => (e.grant || (known.has(e.id) && !known.get(e.id)) ? e : known.has(e.id) ? { ...e, grant: known.get(e.id) } : captured(next, category, e)))
+    const versions = new Map(old.map((e) => [e.id, e]))
+    const dated = list.map((e) => later(e, versions.get(e.id)))
     const here = new Set(list.map((e) => e.id))
     const held = old.filter((e) => !here.has(e.id) && entryStanding(before, category, e) === 'open' && entryStanding(next, category, e) === 'open')
-    next = withList(next, category, [...list, ...held])
+    next = withList(next, category, [...dated, ...held])
   }
   return { ...labelled(next), updatedAt: at }
 }

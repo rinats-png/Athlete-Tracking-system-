@@ -21,6 +21,7 @@ Dieser Abschnitt geht den älteren unten vor. **Keine Abnahme.** Jeder Fall war 
 | TD, TE (Fremdprüfung): Der Inhaber hat widerrufen, ein Gerät im Team bekommt danach die neue App und schickt den geräumten Schlaf still zurück | behoben: bleibt am Gerät, es wird gefragt | `fremdpruefung-tagesregel-team`, `sync-geraeumt-unklar` |
 | TA, TB-b: geleerter Tag stand in der alten App weiter da | behoben: Die Zeile bekommt beim Leeren eine neue Zeit | `fremdpruefung-tagesregel-voll` |
 | TB-a: ein volles Jahr brauchte 471 000 statt 140 000 Zeichen, bei zwölf Personen war der Speicher voll | behoben: 160 000. Im Gerätespeicher stehen die Listen kurz (`src/domain/dayPack.ts`), überall sonst ausgeschrieben | `tage-kurz`, `fremdpruefung-tagesregel-voll` |
+| H2: Stand die Uhr oder wurde sie zurückgestellt, ging die zweite Änderung an einem Gesundheitseintrag still verloren | behoben: Eine geänderte Fassung trägt immer eine spätere Zeit als ihre Vorgängerin. Nur im Nachbau | `gesundheit-stehende-uhr`, `fremdpruefung-gesundheit-zugleich` mit `KYDON_GLEICH=1` |
 | TB-d: leere Rückfrage | kein Mangel: Eine Eingabe während des Laufs hat sie schon entschieden, der nächste Abgleich nimmt sie weg | `sync-zufall` |
 | 426 (SRV-1, Nr. 10): vorgemerkte Löschung einer Person | behoben: Sie geht hinaus, wenn der lesbare Zähler belegt, dass seit dem letzten Lesen niemand sonst geschrieben hat. Sonst wartet sie bis zum Aktualisieren. Nur im Nachbau | `abweisung-loeschen` |
 | Fehlende Prüffälle J, A, F | vorhanden, je mit Gegenprobe | J, A: `gegenproben-waechter`; F: `sync-halb-gespeichert` |
@@ -42,7 +43,7 @@ Die angepassten Stapelfälle liegen auf `cloud/p0-a2-stapelfaelle` (von `cloud/s
 - **Wartet die 426-Löschung zu Recht?** Hat ein anderes Gerät seither irgendetwas im Konto geschrieben, auch an einer anderen Person, bleibt die Löschung bis zum Aktualisieren liegen. Ebenso eine zweite Löschung nach einer ersten auf diesem Weg. Ein stiller Verlust fremder Einträge wäre die Alternative. Entscheidung des Betreibers.
 - **L1c mit Migration B** am echten Stapel: nicht gelaufen, der Entwurf ist nicht eingespielt. Auch nicht gelaufen: die Löschfälle über die Oberfläche (E3, E7, E12 bis E14); die Serverfunktion lief nicht, ihre Datenbankschritte wurden direkt aufgerufen.
 - **KL-d:** Ein hängendes Schreiben landet nach halber Löschung noch am Server. Kein Datenverlust; der zweite Anlauf räumt.
-- **H3:** Die Sicherung eines Gesundheitseintrags nennt nur den Tag. **H1 bei stehender Uhr** (gleicher Zeitstempel) ist nicht geschlossen.
+- **H3:** Die Sicherung eines Gesundheitseintrags nennt nur den Tag.
 - **Ausgelieferte App neben der neuen:** Ersetzt jemand in der alten App einen Wert und holt sie vor dem Senden eine jüngere Zeile, überschreibt sie ihr eigenes Ungesendetes (`fremdpruefung-tagesregel-alt`, Startwerte 43, 59, 109; am Stand davor genauso). Von hier nicht zu beheben.
 - **Migration B** kann sich mit `delete_person` verklemmen; nachrangig.
 - Zusammenführen mit `cloud/b-kontosicht` und `cloud/p0-kontowechsel`: nicht begonnen.
