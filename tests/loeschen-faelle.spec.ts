@@ -101,10 +101,13 @@ test('gelöscht, aber das Fenster ging vor dem Räumen zu: der nächste Start r�
 
 test('die Antwort bleibt aus: nach einer Minute «unklar», der Knopf ist wieder frei', async ({ browser }) => {
   const { page, context } = await setUp(browser)
-  await context.route('**/functions/v1/delete-account', () => {})
+  let asked = false
+  await context.route('**/functions/v1/delete-account', () => void (asked = true))
   await page.clock.install()
   await profile(page)
   await remove(page)
+  // Die Minute zählt ab der Anfrage. Unter Last ging sie erst nach dem Vorstellen der Uhr hinaus, und die Frist begann neu.
+  await expect.poll(() => asked, { timeout: 20_000 }).toBe(true)
   await expect(page.getByTestId('delete-account-confirm')).toBeDisabled()
   await page.clock.fastForward(61_000)
   await expect(page.getByTestId('delete-unclear')).toBeVisible()
