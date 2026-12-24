@@ -165,6 +165,8 @@ async function fassung(name) {
           ueberlauf: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           bildschirme: +(document.documentElement.scrollHeight / innerHeight).toFixed(1),
         }))
+        // Nachgeladene Bilder im sichtbaren Bereich abwarten, sonst zeigt die Aufnahme leere Flächen.
+        await page.waitForFunction(() => [...document.images].every((b) => b.complete || b.getBoundingClientRect().top > innerHeight), null, { timeout: 4000 }).catch(() => {})
         await page.screenshot({ path: `${dir}/${v.id}.png` })
         await page.screenshot({ path: `${dir}/${v.id}-ganz.png`, fullPage: true, scale: 'css' })
         stand.push({ fassung: name, id: v.id, titel: v.titel, pfad, ...info, fehler: [...errors] })

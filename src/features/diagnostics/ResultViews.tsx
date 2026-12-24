@@ -135,7 +135,7 @@ export function ResultViews({
           <img src={testImage} alt="" aria-hidden decoding="async" className="k-testbild pointer-events-none absolute top-0 right-0 -z-10 h-[150px] w-[60%] object-cover opacity-45 [mask-composite:intersect] [mask-image:linear-gradient(to_left,black_30%,transparent),linear-gradient(to_bottom,black_55%,transparent)] lg:w-[45%]" />
         )}
         <h2 className="eyebrow">
-          <span className="block">{t('result.yourValue')}</span>
+          <span>{t('result.yourValue')}</span>
           <span className="block text-[var(--k-deep-soft)]">{name}</span>
         </h2>
         {/* Wert und Differenz stehen für sich; ob die Änderung gesichert ist, sagt erst der Satz darunter. */}
