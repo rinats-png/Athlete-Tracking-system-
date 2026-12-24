@@ -204,11 +204,12 @@ export function recommendations(
   // 6. Erst zuletzt die inhaltliche Beobachtung: eine belegte Entwicklungsmöglichkeit je Test.
   const seen = new Set<string>()
   const profil = staerkenProfil({ profile: profile as StoredAthlete['profile'], results }, asOf, maxAge)
-  // Ein offenes Ziel behält seinen Schwerpunkt, auch wenn für den Test zuerst der Rückgang steht.
-  const offeneZiele = new Set(profil.moeglichkeiten.flatMap((a) => (a.grundlage === 'ziel' ? [a.testSlug] : [])))
+  // Das offene Ziel bekommt eine eigene Empfehlung: unter «schlechter als früher» stünde sein Schwerpunkt wie aus dem Rückgang abgeleitet.
   for (const aussage of profil.moeglichkeiten) {
-    if (aussage.grundlage === 'anforderung' || seen.has(aussage.testSlug)) continue
-    seen.add(aussage.testSlug)
+    if (aussage.grundlage === 'anforderung') continue
+    const key = `${aussage.testSlug}:${aussage.grundlage === 'ziel'}`
+    if (seen.has(key)) continue
+    seen.add(key)
     const dimension = getTest(aussage.testSlug)?.dimension ?? null
     const evidence = evidenceFrom(scored.filter((r) => r.testSlug === aussage.testSlug).length)
     out.push({
@@ -221,7 +222,7 @@ export function recommendations(
       dimension,
       // Nur hier: der Schwerpunkt gehört zur inhaltlichen Beobachtung, nicht
       // zu den Hinweisen auf die Datenlage.
-      emphasis: offeneZiele.has(aussage.testSlug) && suggestsFromFeedback(mode) && dimension ? emphasisFor(dimension) : null,
+      emphasis: aussage.grundlage === 'ziel' && suggestsFromFeedback(mode) && dimension ? emphasisFor(dimension) : null,
       emphasisConfidence: emphasisConfidence(evidence),
     })
   }

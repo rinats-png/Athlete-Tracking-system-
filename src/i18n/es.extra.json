@@ -8317,7 +8317,8 @@
       "ziel": "objetivo pendiente",
       "vergleich": "posición"
     },
-    "abgebrochen": "La última medición se interrumpió."
+    "abgebrochen": "La última medición se interrumpió.",
+    "verlaufGehalten": "Evolución"
   },
   "year": {
     "noGainHeld": "En comparación con la primera medición del año, ningún test evaluado muestra un cambio superior a tu variación habitual."

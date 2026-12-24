@@ -36,10 +36,9 @@ export interface TestGaps {
 
 export function testGaps(results: StoredResult[], slug: string, context: RatingContext, maxDays: number, asOf: Date = new Date()): TestGaps {
   const none: TestGaps = { slug, gaps: ['unmeasured'], reason: null, ageDays: null, maxDays, latestAt: null, repeat: null }
-  // Nach Kalendertag: eine heute erfasste Messung trägt 12:00 Uhr und zählt auch am Vormittag.
-  const until = localDay(asOf)
+  // Bis zum Kalendertag, nicht bis zur Uhrzeit: gespeichert wird 12 Uhr des Messtags.
   const scored = results
-    .filter((r) => r.testSlug === slug && r.score != null && localDay(new Date(r.performedAt)) <= until)
+    .filter((r) => r.testSlug === slug && r.score != null && daysSince(r.performedAt, asOf) >= 0)
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
   if (scored.length === 0) return none
   // Kalendertage am Ort, nicht 24-Stunden-Blöcke.

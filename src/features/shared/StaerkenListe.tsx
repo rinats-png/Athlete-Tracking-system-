@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { getTest } from '@/data/testCatalog'
 import { axisLabel } from '@/data/profileAxes'
 import { centerLine, DeviationNote, standingText } from '@/features/shared/standing'
+import { heldText } from '@/features/shared/situationText'
 import { useLocale } from '@/features/shared/useLocale'
 import { staerkenProfil, type Aussage, type StaerkenProfil } from '@/domain/staerken'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -57,6 +58,7 @@ export function AussageZeile({ aussage }: { aussage: Aussage }) {
 function befund(a: Aussage, t: TFunction, locale: ReturnType<typeof useLocale>): string {
   if (a.grundlage === 'entwicklung') {
     if (a.art === 'unveraendert') return t('staerken.unveraendert')
+    if (a.art === 'gehalten') return heldText(a.testSlug, a.held, t, locale)
     if (a.art === 'ohne_urteil') return t('staerken.ohneUrteil')
     if (a.art === 'nicht_vergleichbar' && a.hinweis === 'staerken.abgebrochen') return t(a.hinweis)
     if (a.art === 'nicht_vergleichbar') return [t('staerken.nichtVergleichbar'), a.hinweis && t(a.hinweis)].filter(Boolean).join(' ')
@@ -105,6 +107,9 @@ export function leerText(profil: StaerkenProfil, t: TFunction): string {
   return profil.naechsterSchritt ? `${t('staerken.leer')} ${t(`staerken.schritt.${profil.naechsterSchritt}`)}` : t('staerken.keine')
 }
 
+/** «Ohne Befund» gilt nicht, wenn darin eine anhaltende Veränderung steht. */
+export const verlaufTitel = (profil: StaerkenProfil) => (profil.verlauf.some((a) => a.art === 'gehalten') ? 'staerken.verlaufGehalten' : 'staerken.verlauf')
+
 /** Alle Gruppen untereinander, jede mit Überschrift; leere entfallen. */
 export function StaerkenAlle({ profil }: { profil: StaerkenProfil }) {
   const { t } = useTranslation()
@@ -114,7 +119,7 @@ export function StaerkenAlle({ profil }: { profil: StaerkenProfil }) {
     ['staerken.moeglichkeiten', profil.moeglichkeiten],
     ['staerken.fortschritte', profil.fortschritte],
     ['staerken.lagen', profil.lagen],
-    ['staerken.verlauf', profil.verlauf],
+    [verlaufTitel(profil), profil.verlauf],
     ['staerken.offen', profil.offen],
   ] as const
   return (

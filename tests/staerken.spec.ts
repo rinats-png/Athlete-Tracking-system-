@@ -132,9 +132,50 @@ test('eine Norm allein gibt keinen Trainingsschwerpunkt', () => {
   })
 })
 
-test('ein offenes Ziel behält den Schwerpunkt, auch wenn der Rückgang zuerst steht', () => {
-  const results = (['01-20', '02-10', '03-01', '03-20', '04-01'] as const).map((d, i) => r('back_squat_1rm', `2026-${d}`, [150, 151, 149, 150, 151][i])).concat(r('back_squat_1rm', '2026-04-20', 120))
+test('neben einem Rückgang steht das offene Ziel als eigene Empfehlung, nur sie trägt den Schwerpunkt', () => {
+  const results = [150, 151, 149, 150, 151].map((v, i) => r('back_squat_1rm', `2026-03-${10 + i}`, v)).concat(r('back_squat_1rm', '2026-04-20', 120))
   const rec = recommendations(results, { sex: 'male', birthDate: '1996-01-01', testGoals: { back_squat_1rm: 180 } } as never, asOf, 'preview').filter((x) => x.kind === 'address_limiter')
-  expect(rec.map((x) => x.values.context)).toEqual(['entwicklung'])
-  expect(rec[0].emphasis).not.toBeNull()
+  // Der Kartentext folgt aus `context` und `grundlage`: erst der Rückgang ohne Schwerpunkt, dann das genannte Ziel mit ihm.
+  expect(rec.map((x) => [x.values.context, x.values.grundlage, x.emphasis != null])).toEqual([['entwicklung', 'entwicklung', false], ['ziel', 'ziel', true]])
+})
+
+test('eine anhaltende Veränderung steht im Verlauf und zählt nicht als Stärke oder Möglichkeit', () => {
+  const results = [150, 151, 149, 150, 120, 121].map((v, i) => r('back_squat_1rm', `2026-0${i < 4 ? 3 : 4}-${String(10 + i).padStart(2, '0')}`, v))
+  const p = staerkenProfil({ profile: { sex: 'male', birthDate: '1996-01-01' } as never, results }, asOf)
+  expect(p.verlauf.map((a) => a.art)).toEqual(['gehalten'])
+  expect([...p.staerken, ...p.moeglichkeiten].filter((a) => a.grundlage === 'entwicklung')).toEqual([])
+})
+
+test('Vorschau: der Schwerpunkt steht auf /analyse an der Karte, die das Ziel nennt', async ({ page }) => {
+  test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'Schwerpunkt nur im Vorschaubau (VITE_TRAINING_PLAN=preview, VITE_PLAN_ADVICE=preview)')
+  await openGuest(page)
+  await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const messung = (testSlug: string, id: string, tage: number, score: number, values = {}) => {
+      const at = new Date(Date.now() - tage * 86_400_000).toISOString()
+      return { id, testSlug, performedAt: at, createdAt: at, values, metrics: {}, score }
+    }
+    // Je eine Messung für die übrigen Achsen, sonst füllen die Datenlücken die Liste.
+    data.athletes[0].results = [
+      ...[2700, 2710, 2690, 2705, 2695, 2200].map((m, i) => messung('cooper_12min', `c${i}`, (6 - i) * 14, m, { distanceM: m })),
+      ...['back_squat_1rm', 'pull_up_max_reps', 'countermovement_jump', 'illinois_agility'].flatMap((slug) => [messung(slug, slug, 3, 20), messung(slug, `${slug}-alt`, 30, 20)]),
+    ]
+    Object.assign(data.athletes[0].profile, { sex: 'male', birthDate: '1996-01-01' })
+    data.athletes[0].profile.testGoals = { cooper_12min: 3000 }
+    localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+  })
+  await page.goto('/analyse')
+  const karten = page.locator('[data-testid="recommendation"][data-kind="address_limiter"]').filter({ hasText: 'Cooper' })
+  await expect(karten).toHaveCount(2)
+  await expect(karten.nth(0)).toContainText('schlechter als in früheren')
+  await expect(karten.nth(0)).not.toContainText('Schwellenbereich')
+  await expect(karten.nth(1)).toContainText('Dein eigenes Ziel')
+  await expect(karten.nth(1)).toContainText('Schwellenbereich')
+})
+
+test('ein gehaltener Verlauf rät nicht dazu, erst eine Veränderung abzuwarten', () => {
+  const results = [150, 151, 149, 150, 120, 121].map((v, i) => r('back_squat_1rm', `2026-0${i < 4 ? 3 : 4}-${String(10 + i).padStart(2, '0')}`, v)).concat(r('pull_up_max_reps', '2026-04-20', 10))
+  const p = staerkenProfil({ profile: { sex: 'male', birthDate: '1996-01-01' } as never, results }, asOf)
+  expect(p.verlauf.map((a) => a.art)).toContain('gehalten')
+  expect(p.naechsterSchritt).toBe('ziel')
 })

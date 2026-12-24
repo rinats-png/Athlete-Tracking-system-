@@ -8317,7 +8317,8 @@
       "ziel": "objectif ouvert",
       "vergleich": "position"
     },
-    "abgebrochen": "La dernière mesure a été interrompue."
+    "abgebrochen": "La dernière mesure a été interrompue.",
+    "verlaufGehalten": "Évolution"
   },
   "year": {
     "noGainHeld": "Par rapport à la première mesure de l'année, aucun test évalué ne montre un changement au-delà de ta variation habituelle."

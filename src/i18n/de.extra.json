@@ -8317,7 +8317,8 @@
       "ziel": "Ziel offen",
       "vergleich": "Lage"
     },
-    "abgebrochen": "Die neueste Messung wurde abgebrochen."
+    "abgebrochen": "Die neueste Messung wurde abgebrochen.",
+    "verlaufGehalten": "Verlauf"
   },
   "year": {
     "noGainHeld": "Gegenüber der ersten Messung des Jahres liegt bei keinem beurteilten Test eine Veränderung über deiner üblichen Schwankung."

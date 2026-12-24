@@ -1,3 +1,4 @@
+import type { HeldChange } from '@/domain/change'
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { axisById } from '@/data/profileAxes'
@@ -30,6 +31,8 @@ export type Aussage =
   | { grundlage: 'entwicklung'; art: 'moeglichkeit' | 'fortschritt'; testSlug: string; performedAt: string; bestaetigung: Confirmation | null }
   /** Kein Befund, aber gesagt: sonst liest sich Schweigen als «keine Veränderung». */
   | { grundlage: 'entwicklung'; art: 'unveraendert' | 'ohne_urteil'; testSlug: string; performedAt: string }
+  /** Eine frühere Veränderung hält an (`heldChange`): kein Urteil, also weder Stärke noch Möglichkeit. */
+  | { grundlage: 'entwicklung'; art: 'gehalten'; testSlug: string; performedAt: string; held: HeldChange }
   | { grundlage: 'entwicklung'; art: 'nicht_vergleichbar'; testSlug: string; performedAt: string; hinweis: ReturnType<typeof incomparableReason> | 'staerken.abgebrochen' }
   | { grundlage: 'ziel'; art: Etikett; testSlug: string; performedAt: string; progress: GoalProgress; knapp: boolean }
   | { grundlage: 'vergleich'; art: Etikett | 'lage'; testSlug: string; performedAt: string; vergleich: ComparisonEvaluation }
@@ -117,7 +120,9 @@ export function staerkenProfil(
       if (reliable.verdict === 'worse' || reliable.verdict === 'better') {
         out.push({ grundlage: 'entwicklung', art: reliable.verdict === 'worse' ? 'moeglichkeit' : 'fortschritt', testSlug, performedAt, bestaetigung: confirmation })
       } else if (reliable.reason !== 'first') {
-        out.push({ grundlage: 'entwicklung', art: reliable.verdict === 'within_noise' ? 'unveraendert' : 'ohne_urteil', testSlug, performedAt })
+        const { held } = development.assessment
+        if (held) out.push({ grundlage: 'entwicklung', art: 'gehalten', testSlug, performedAt, held })
+        else out.push({ grundlage: 'entwicklung', art: reliable.verdict === 'within_noise' ? 'unveraendert' : 'ohne_urteil', testSlug, performedAt })
       }
     }
     // Schon beim Ausgangswert erfüllt ist kein Erfolg (wie in der Zielanzeige am Test).
@@ -164,12 +169,13 @@ export function staerkenProfil(
     moeglichkeiten,
     fortschritte: out.filter((a) => a.art === 'fortschritt'),
     lagen: out.filter((a) => a.art === 'lage'),
-    verlauf: out.filter((a) => a.art === 'unveraendert' || a.art === 'ohne_urteil' || a.art === 'nicht_vergleichbar'),
+    verlauf: out.filter((a) => a.art === 'unveraendert' || a.art === 'gehalten' || a.art === 'ohne_urteil' || a.art === 'nicht_vergleichbar'),
     offen: out.filter((a) => a.art === 'offen'),
     naechsterSchritt:
       staerken.length || moeglichkeiten.length ? null
         : frisch.size === 0 ? (unbrauchbar.size ? 'wiederholen' : alt.size ? 'veraltet' : 'messen')
-          : [...frisch].some((slug) => (counts.get(slug) ?? 0) < 2) ? 'wiederholen' : 'ziel',
+          // Hält eine Veränderung an, stünde «erst dann zeigt sich eine Veränderung» dagegen.
+          : !out.some((a) => a.art === 'gehalten') && [...frisch].some((slug) => (counts.get(slug) ?? 0) < 2) ? 'wiederholen' : 'ziel',
   }
 }
 

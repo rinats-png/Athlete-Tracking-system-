@@ -8317,7 +8317,8 @@
       "ziel": "mål åbent",
       "vergleich": "placering"
     },
-    "abgebrochen": "Den nyeste måling blev afbrudt."
+    "abgebrochen": "Den nyeste måling blev afbrudt.",
+    "verlaufGehalten": "Udvikling"
   },
   "year": {
     "noGainHeld": "Sammenlignet med årets første måling viser ingen vurderet test en ændring ud over din sædvanlige variation."

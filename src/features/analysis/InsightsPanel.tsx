@@ -6,7 +6,7 @@ import { getTest } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import type { InsightReport, Recommendation } from '@/domain/insights'
-import { AussagenListe, leerText, useStaerken } from '@/features/shared/StaerkenListe'
+import { AussagenListe, leerText, useStaerken, verlaufTitel } from '@/features/shared/StaerkenListe'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import type { AppLocale } from '@/types/domain'
 import { pick } from '@/i18n/pick'
@@ -37,7 +37,7 @@ export function InsightsPanel({
       {/* Ist oben etwas belegt und hier nichts zu sagen, entfällt der Kasten. */}
       {(profil.verlauf.length > 0 || !data.profile.disciplineId || profil.naechsterSchritt) && (
       <Panel data-testid="insights-findings">
-        <PanelHeader title={t('staerken.verlauf')} />
+        <PanelHeader title={t(verlaufTitel(profil))} />
         <div>
           {/* Stärken, Möglichkeiten und Lagen stehen oben; hier nur, was dort fehlt. */}
           <AussagenListe aussagen={profil.verlauf} leer={profil.naechsterSchritt ? leerText(profil, t) : undefined} />
@@ -87,7 +87,7 @@ export function InsightsPanel({
             <ul>
               {report.recommendations.slice(0, 6).map((recommendation, index) => (
                 <RecommendationRow
-                  key={`${recommendation.kind}-${recommendation.dimension ?? index}`}
+                  key={`${recommendation.kind}-${index}`}
                   recommendation={recommendation}
                   locale={locale}
                 />

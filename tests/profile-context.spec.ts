@@ -249,12 +249,16 @@ test.describe("Profil in der Oberfläche", () => {
     expect(required).toBe(0);
   });
 
-  test("die Abdeckung steht je Achse in Prozent", async ({ page }) => {
+  // Seit 783229885 zeigt die Abdeckung Anzahlen, kein Mittel über alle Katalogtests.
+  test("die Abdeckung steht je Achse als Anzahl, ohne Prozentwert", async ({ page }) => {
     await openDemo(page);
     await page.goto("/analyse", { waitUntil: "domcontentloaded" });
-    await expect(page.getByText("Testabdeckung")).toBeVisible();
-    await expect(page.getByRole("meter", { name: /Testabdeckung Ausdauer/ })).toBeVisible();
-    await expect(page.getByText(/% über alle Achsen/)).toBeVisible();
+    const panel = page.getByTestId("coverage-panel");
+    await expect(panel.getByText("Testabdeckung", { exact: true })).toBeVisible();
+    await expect(panel.getByText(/(Kerntests der Sportart|Tests?) .*gemessen/)).toBeVisible();
+    await expect(panel.getByRole("meter", { name: /Testabdeckung Ausdauer/ })).toBeVisible();
+    await expect(panel.getByRole("listitem").filter({ hasText: /^Ausdauer/ })).toContainText(/\d+ \/ \d+/);
+    await expect(panel).not.toContainText("%");
   });
 });
 

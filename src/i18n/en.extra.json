@@ -8317,7 +8317,8 @@
       "ziel": "goal open",
       "vergleich": "standing"
     },
-    "abgebrochen": "The latest measurement was aborted."
+    "abgebrochen": "The latest measurement was aborted.",
+    "verlaufGehalten": "History"
   },
   "year": {
     "noGainHeld": "Compared with the first measurement of the year, no judged test shows a change beyond your usual variation."

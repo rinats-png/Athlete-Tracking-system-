@@ -150,9 +150,17 @@ function shift(day: string, delta: number): string {
 // Die Logik bleibt in insights.ts (`recommendations`). Hier wird sie nur in
 // die Form einer Regel gebracht — eine Aufgabe, ein Ort.
 
+/** Alle Regeln eines Laufs teilen eine Rechnung: sie enthält das Stärkenprofil über den ganzen Bestand. */
+const jeLauf = new WeakMap<InsightContext, Recommendation[]>()
+function empfehlungen(ctx: InsightContext): Recommendation[] {
+  let out = jeLauf.get(ctx)
+  if (!out) jeLauf.set(ctx, (out = recommendations(ctx.results, ctx.profile, new Date(`${ctx.today}T12:00:00Z`), undefined, ctx.maxAge)))
+  return out
+}
+
 function fromRecommendation(kind: Recommendation['kind'], subjectOf: (r: Recommendation) => string, whyNow: string) {
   return (ctx: InsightContext): RuleHit[] =>
-    recommendations(ctx.results, ctx.profile, new Date(`${ctx.today}T12:00:00Z`), undefined, ctx.maxAge)
+    empfehlungen(ctx)
       .filter((r) => r.kind === kind)
       .map((r) => ({
         subject: subjectOf(r),
