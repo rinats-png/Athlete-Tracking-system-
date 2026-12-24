@@ -45,8 +45,8 @@ kein Querrollen, axe ohne Verstoss. Bilder von 320 hell, 390 dunkel, 1440 hell u
 
 ## Prüfläufe
 
-Neu: `abnahme-design-7` (11 Fälle: 10 grün, 1 erwarteter Fehlschlag N1). `abnahme-design-6` aus `cloud/s-design-nachpruefung-3`
-unverändert übernommen: 13 von 13 (vorher 8 grün, 5 rot).
+Neu: `abnahme-design-7` (10 Fälle: 9 grün, 1 erwarteter Fehlschlag N1). `abnahme-design-6` aus `cloud/s-design-nachpruefung-3`
+(liegt bereits im geprüften Stand, unverändert): 13 von 13 (vorher 8 grün, 5 rot).
 
 Grün ausserdem: `abnahme-design-1` bis `-5`, `gleicher-tag`, `schwerpunktEineQuelle`, `staerken`, `staerken-pruefung`, `startFocus`,
 `design-nachpruefung`, `profil-bezug`, `umbau-d5`, `athleteToday`, `loading`; `npm run lint`; `checkLocale` für sieben Sprachen.
