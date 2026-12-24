@@ -62,7 +62,8 @@
   "src/lib/supabase/shareCopy.ts",
   "src/lib/supabase/shareRetraction.ts",
   "src/features/health/MissingQuestion.tsx",
-  "src/lib/supabase/retractionQueue.ts"
+  "src/lib/supabase/retractionQueue.ts",
+  "src/lib/supabase/healthRowId.ts"
  ],
  "haengtAb": [
   "P0-S1"
