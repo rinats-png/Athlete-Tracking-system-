@@ -1,3 +1,4 @@
+import { SportHero } from '@/components/ui/SportHero'
 import { useEffect, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -7,6 +8,11 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import type { InsightCategory } from '@/domain/insightEngine'
 import { InsightCard } from './InsightCard'
+import { useLocale } from '@/features/shared/useLocale'
+import { reminderSettingsOf } from '@/features/shared/profileContext'
+import { getTest } from '@/data/testCatalog'
+import { overdueTests } from '@/domain/reminders'
+import { pick } from '@/i18n/pick'
 import { useInsightRun } from './useInsightRun'
 
 /**
@@ -22,7 +28,9 @@ import { useInsightRun } from './useInsightRun'
 export function InsightsScreen() {
   const { t } = useTranslation()
   const { run, act } = useInsightRun()
-  const { role } = useAppData()
+  const { role, data } = useAppData()
+  const locale = useLocale()
+  const due = useMemo(() => overdueTests(data.results, reminderSettingsOf(data.profile))[0], [data.results, data.profile])
 
   // Einmal je Aufruf: alles, was neu angezeigt wird, gilt als gesehen.
   const marked = useRef(false)
@@ -43,6 +51,19 @@ export function InsightsScreen() {
     <>
       <ScreenHeader eyebrow={t('hints.eyebrow')} title={t('hints.title')} intro={t('hints.intro')} />
       {role !== 'coach' && <CoachSegments active="/hinweise" />}
+
+      {due && (
+        <SportHero
+          className="mb-4"
+          testId="hints-hero"
+          disciplineId={data.profile.disciplineId}
+          categoryId={data.profile.sportCategoryId}
+          chip={t('hints.dueSince', { count: due.overdueDays })}
+          title={pick(getTest(due.slug)?.name, locale) ?? due.slug}
+          go={t('result.planRetest')}
+          to={`/verlauf/erinnerungen?test=${due.slug}`}
+        />
+      )}
 
       {run.active.length === 0 ? (
         <EmptyState title={t('hints.emptyTitle')} body={t('hints.emptyBody')} />
