@@ -5670,6 +5670,8 @@
     }
   },
   "stage": {
+    "passed": "Forløbet",
+    "totalLeft": "{{time}} tilbage i alt",
     "locked": "Låst – hold for at låse op",
     "lock": "Lås skærmen",
     "holdToFinish": "Afslut – hold nede",

@@ -5670,6 +5670,8 @@
     }
   },
   "stage": {
+    "passed": "Gått",
+    "totalLeft": "{{time}} igjen totalt",
     "locked": "Låst – hold for å låse opp",
     "lock": "Lås skjermen",
     "holdToFinish": "Avslutt – hold inne",

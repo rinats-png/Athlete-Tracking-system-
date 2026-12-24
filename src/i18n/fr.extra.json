@@ -5670,6 +5670,8 @@
     }
   },
   "stage": {
+    "passed": "Écoulé",
+    "totalLeft": "encore {{time}} au total",
     "locked": "Verrouillé – maintenir pour déverrouiller",
     "lock": "Verrouiller l’écran",
     "holdToFinish": "Terminer – maintenir appuyé",
