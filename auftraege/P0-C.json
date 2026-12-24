@@ -70,7 +70,7 @@
  "haengtAb": [
   "P0-S1"
  ],
- "status": "",
+ "status": "Übergabe",
  "id": "P0-C",
  "titel": "C Kontowechsel und Offline-Daten (zwei Reiter, Kontosicht)",
  "abnahme": "Fälle je Lage grün, Fremdprüfung",
@@ -80,7 +80,7 @@
  "wer": "P0-C Nachfolge",
  "uebergaben": 1,
  "seit": "2026-12-23T17:39Z",
- "aktiv": "2026-12-24T00:26Z",
+ "aktiv": "2026-12-24T00:55Z",
  "verdichtungen": 6,
  "ergebnis": "ZN-a bis ZN-d bearbeitet; wartet auf Fremdprüfung",
  "gleich": 0,

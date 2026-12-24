@@ -1,4 +1,4 @@
-# Übergabe P0-C (Stand 24.12.2026, Zweig cloud/p0-kontowechsel, 44650b0b)
+# Übergabe P0-C (Stand 24.12.2026, Zweig cloud/p0-kontowechsel, 8b12445a)
 
 ## Fertig, nicht abgenommen
 - BR-a, BR-b, BR-c der Fremdprüfung (4030ccb5): `place.ts` noteUnowned(account), `demoStore.ts`, `unowned.ts` backupAnswers (6 s). `sync-besitz:473` angeglichen.
@@ -8,14 +8,18 @@
   3. sync-eingabe 164: verdeckt bleibt, bis der eigene Bestand wieder da ist; danach steht die Eingabe noch da und geht zu Bea.
   4. security 179: `kydon.reserve` ist Füllung, jeder Start legt sie neu an; der Fall prüft, dass nur Füllung darin steht.
 - Z1, Z2, Z3a der Zweitschrift (0a6da064), ZN-a bis ZN-d (44650b0b): `foreignStore.ts` keptOf mit `seen`, noteCopy(grow), leerer Anfang mit neuer Kennung; `domain/unsent.ts` withEntered nimmt Name, Notiz, Profil. `exportAthleteJson`/`importAthleteJson` sind jetzt wartend (Startpaket).
+- TW-a, TW6 (8b12445a): `healthRowId.ts` rowId() übersetzt die Kennung der ersten Person zwischen Gerät und Konto, nur im Team, in beide Richtungen gleich. Jede Anfrage an health_entries/health_shares und jeder Speicher je Konto (healthMemory, retractionQueue) geht darüber. Der Merkstand trägt `pool`; nach einem Wechsel gilt er für die erste Person nicht mehr. leftMarks lässt sie im Team aus. Schwerer als gemeldet: Die eigenen Zeilen auf dem Server wurden gelöscht, wenn im Team die erste Person gelöscht wurde.
+- freigabe-eintrag:139 damit grün; seine Zeile toBeUndefined und die Stelle des Hinweises sind angepasst, bitte gegenlesen.
+
+## Zusammenführen mit cloud/srv-1-app (b1f53bfb), im Wegwerfbaum geprobt
+Drei Arten Konflikt: (1) healthSync.ts zweimal: whenFree behalten UND rowId(athleteId). (2) shareRetraction.ts: zuerst die Übersetzung («Ab hier heisst jede Person …»), dann deren Schleife über endingShares. (3) deren delete … select behalten, mit rowId(share.athlete_id). Danach Typen in Ordnung, 251 Fälle grün mit gesundheit-besetzt; zehn Browserfälle liefen dort nicht (kein Server).
 
 ## Geprüft (Bau dist-14, betroffene erneut auf dist-15)
 Kein roter Fall in den letzten Läufen von: alteApp, besitzer-rueckfrage, fremdpruefung-besitzer, -zweitschrift, -loeschen, kontobindung, fassungswechsel, konto-loeschen, geraet-raeumen, raeumen, sync-abmelden, sync-besitz, zwei-reiter*, backup, geloescht-zweitschriften, platzReserve, loading, security, sync-eingabe, widerrufKopien, health*, gesundheit*, sync-gesundheit, sync-einwilligung.
 Kein voller Lauf aller Prüffälle. Kein echter Server, nur der nachgestellte.
 
 ## Offen
-- `freigabe-eintrag:139` rot, schon vor diesen Änderungen: gehört P0-D2 (`shareRetraction.ts`). Ursache und Vorschlag in docs/offen.md.
-- `healthSync.ts` ist bei P0-D1 eingetragen. Hier geändert: Import von leftHere/unparkHealthRun und healthKeyStore, Aufruf unparkHealthRun vor notePeople, `left` in der Bedingung für «fehlt hier». P0-A3 (cloud/p0-gesundheit) hat eine ältere Fassung von park/unpark: beim Zusammenführen diese hier nehmen.
+- `healthSync.ts` hat die Koordination P0-C zugeteilt (im Verzeichnis noch P0-D1). Geändert auch: Import von leftHere/unparkHealthRun und healthKeyStore, Aufruf unparkHealthRun vor notePeople, `left` in der Bedingung für «fehlt hier». P0-A3 (cloud/p0-gesundheit) hat eine ältere Fassung von park/unpark: beim Zusammenführen diese hier nehmen.
 - `getHealthKey`/`putHealthKey` liegen jetzt in `store/healthKeyStore.ts`; `youngest`/`carryEpoch` in `parkedStore.ts`.
 - Startpaket 1500 von 1500 KB.
 - `isDemoOnly` in sync.ts (P0-B2) hält einen Beispielathleten mit eigenem Namen weiter für reine Beispieldaten; strenger ist `isDemoStore`.
