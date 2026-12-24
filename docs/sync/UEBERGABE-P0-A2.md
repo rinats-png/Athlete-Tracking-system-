@@ -7,9 +7,35 @@ Stand: 23. Dezember 2026. Für die nächste Sitzung, die als einzige am Abgleich
 | `cloud/p0-a2` (`34e9f059`) | Migration ohne den Fund TR1 | von der Fremdprüfung am lokalen Stapel nachgeprüft: TR1 behoben, kein bekannter Mangel der Migration mehr |
 | `cloud/p0-a2-einbau` | darüber die Tagesregel in der App, Schema 54 | eingebaut und geprüft, siehe unten; Fremdprüfung steht aus; **nicht ausliefern** |
 
+## Stand 24.12., früh: zweite Zusammenführung (`cloud/p0-a2-integration-2`)
+
+Geht dem nächsten Abschnitt vor. **Keine Abnahme, nicht in `cloud/integration` übertragen.** Enthalten: `cloud/integration` (`cc842b33`), Abgleichkern, Kasse `97fee6d5` (INT-1), Kontolöschung KL-1 `4fb61e28` (INT-2). INT-3 ist damit behoben: `account_deleted` entsteht erst nach der zweiten Teamprüfung.
+
+**Nicht enthalten:** `ce5b3a10` (Abosuche über die Konto-Kennung), weil es nicht nachgeprüft ist. Keine Migration wurde eingespielt, auch nicht die neue zu den getrennten Freigaben.
+
+| Prüfung | Ergebnis |
+|---|---|
+| Typen, Sprachdateien, `npm run security` | sauber; 4 mässige Hinweise von npm |
+| `kasse-echt.mjs` am lokalen Stapel | 0 nicht erfüllt |
+| `scripts/cloud/loeschen-echt.mjs` am lokalen Stapel (Team, Zahlungsdienst gestört, halber Abbruch, zwei Fenster) | 0 nicht erfüllt; Fälle von derselben Hand wie der Einbau |
+| Abgleich, Löschen, Kasse ohne Browser | 929 von 929 wie erwartet, davon zwei bekannte Reste der ausgelieferten App |
+| Abgleich, Löschen, Freigaben mit Browser | 492 von 492 |
+| Zufallsläufe ab 970000 | 899 von 900, **970043 ist ein echter stiller Verlust**, siehe unten |
+| Alle übrigen Bereiche | läuft |
+
+**Offener stiller Verlust (970043): Körperwerte.** Körperfett 14 % steht im Konto. Gerät A leert ihn, Gerät B trägt 14 neu ein, Gerät C hat ohne Netz 14 auf 15 geändert. C überschreibt die neue 14 ohne Frage: Bei Körperwerten werden nur Werte verglichen, und das Konto sieht für C unverändert aus. Im Tagebuch hat jeder Eintrag eine Kennung, dort wird gefragt. Fester Fall mit Gegenprobe: `bekannte-reste` («gleich wieder eingetragen»), als erwarteter Fehler. Behebung: Tagesregel auch für Körperwerte (Schemaänderung, eigener Schritt). **Bis dahin kein Abschluss von P0-A2.**
+
+**Auf `cc842b33` schon rot, nicht von hier:** `profile-context:252` (Abdeckung in Prozent) und `r12-ablauf-messen-auswerten:98` («Datenlage: 0 Tests»). Bitte dort klären.
+
+**Der frühere Stand `5de3852d` war nicht so sauber, wie der Abschnitt unten sagt.** Seine Restkette hatte 17 rote Fälle (6582 grün), darunter `sync-besitz`, `abnahme-abgleich` und `r11-integritaet`, die in der Liste «401 von 401» fehlten. Ursache waren die Prüffälle, nicht der Kern: Die Testhilfe las die Listen je Tag gepackt aus dem Gerätespeicher und gab sie so an `trackDays`; die App packt sie beim Laden aus. Der Kern blieb unverändert. Angepasst sind auch Erwartungen, die der neue Stand bewusst ändert: Platzhalter `kydon.reserve`, Löschfrage an den eigenen Dienst, Widerruf mit Listen, Rückfrage vor «Konto besteht noch», Einheit von B über dem Bestand von A.
+
+**Nicht unabhängig geprüft:** halb gelöschtes Konto auf den Nebenwegen (`halfDeleted` in `deletionNote.ts`, `outgoing.ts`, `healthSync.ts`), die Meldung zum schon beendeten Abo, `setAllShares` in `planAssign.ts` und die angepassten Prüffälle. Die App selbst lief mit diesem Stand nicht am echten Stapel, nur die Serverfunktionen.
+
+**Rest ohne Migration B:** Wer nach halber Löschung weitermacht, muss den Abgleich auf jedem neuen Gerät von Hand einschalten (`fremdpruefung-konto`, B3b). Verloren geht nichts.
+
 ## Stand 24.12.: Übergabe an die nächste Sitzung
 
-**Keine Abnahme.** Bekannte offene Fälle mit stillem Verlust im neuen Stand: keiner. Die ausgelieferte App neben der neuen verliert weiter (Startwerte 43, 59, 109), das ist nur dort zu beheben.
+**Keine Abnahme.** Bekannte offene Fälle mit stillem Verlust im neuen Stand: bis dahin keiner, seither 970043 (Abschnitt darüber). Die ausgelieferte App neben der neuen verliert weiter (Startwerte 43, 59, 109), das ist nur dort zu beheben.
 
 | Zweig | Inhalt |
 |---|---|
@@ -26,7 +52,7 @@ Stand: 23. Dezember 2026. Für die nächste Sitzung, die als einzige am Abgleich
 | Prüfdateien des Abgleichs mit Browser | 401 von 401 |
 | Zufallsläufe ab 960000 | 900 von 900 |
 | Zufallsläufe ab 940000 (Kern vor L1d) | 898 von 900; 940616 und 940619 sind Fehlalarme der Prüfung, berichtigt |
-| Alle übrigen Bereiche | läuft (521 Dateien), noch kein Ergebnis |
+| Alle übrigen Bereiche | 6582 grün, 17 rot, siehe Abschnitt darüber |
 
 ### Darin nicht unabhängig geprüft
 

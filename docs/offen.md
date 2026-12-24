@@ -5,7 +5,7 @@ Wird am Ende jeder Antwort in einer Zeile pro Punkt wiederholt und hier
 nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 `docs/entscheidungen.md`.
 
-Stand: 23. Dezember 2026
+Stand: 24. Dezember 2026
 
 ## Stand 23.12., nachts — Tagesregel eingebaut (Zweig `cloud/p0-a2-einbau`)
 
@@ -15,8 +15,10 @@ Nur gegen den nachgestellten Server, ein lokales Postgres und den lokalen Stapel
 - Behoben: Ein Gerät setzte in 91 von 903 Abfolgen einen Tagebuchwert still zurück ([sync/RESTE-STUFE1.md](sync/RESTE-STUFE1.md)).
 - Behoben, wartet auf die Fremdprüfung: S1a, H1, L1c, der Rückweg geräumter Angaben aus dem Team (TD, TE), der Platzbedarf der Tageslisten (TB-a) und gelöschte Personen bei abgewiesener App-Fassung (426). «Aus dem Team entfernt» (20b, 21) und L1c ohne Migration B auch am echten Stapel grün, das Übrige nur im Nachbau. Tabelle: [sync/UEBERGABE-P0-A2.md](sync/UEBERGABE-P0-A2.md).
 - Behoben, nur im Nachbau: Nach etwa 80 Tagen Abwesenheit und einem halb gelöschten Konto leerte sich ein Gerät still (L1d). Es fragt jetzt je Person. Die Auslieferung hängt dafür nicht mehr an Migration B.
+- **Zusammengeführt am 24.12. auf `cloud/p0-a2-integration-2`** (Kern, `cc842b33`, Kasse `97fee6d5`, KL-1 `4fb61e28`), nicht in `cloud/integration` übertragen. Wartet auf die Fremdprüfung: halb gelöschtes Konto auf den Nebenwegen und die angepassten Prüffälle. Zahlen in der Übergabe.
+- Offen: `ce5b3a10` (Abosuche über die Konto-Kennung) nachprüfen, dann übernehmen. Auf `cc842b33` schon rot: `profile-context:252`, `r12-ablauf-messen-auswerten:98`.
 - Offen: L1c mit Migration B am echten Stapel (Entwurf nicht eingespielt), KL-d, H3; danach Zusammenführen mit `cloud/b-kontosicht`.
-- Offen: Körperwerte haben die Tagesregel noch nicht. Die bekannten Startwerte mit stillem Verlust sind grün; ein eigener Schritt bleibt es.
+- **Offener stiller Verlust, hält den Abschluss von P0-A2 auf:** Körperwerte haben die Tagesregel noch nicht. Wird ein Wert geleert und gleich wieder eingetragen, während ein anderes Gerät ihn ohne Netz ändert, überschreibt dieses ohne Frage (Startwert 970043, fester Fall in `bekannte-reste`). Eigener Schritt mit Schemaänderung.
 - **Entscheidung des Betreibers:** Weist der Server eine alte App ab und hat inzwischen ein anderes Gerät etwas geschrieben, wartet die Löschung einer Person bis zum Aktualisieren, statt Ungesehenes mitzulöschen. Soll das so sein?
 - **Entscheidung des Betreibers:** Trägt eine Trainerin nach einem Widerruf neu Schlaf oder Befinden ein, bleibt es im Konto. Soll das so sein?
 

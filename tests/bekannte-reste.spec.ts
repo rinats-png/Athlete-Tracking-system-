@@ -121,3 +121,34 @@ test('Gegenprobe: derselbe Tag zugleich, ohne Störung: beide Werte kommen in di
   expect(lage.still(71, 72)).toEqual([])
   expect(lage.konto.filter((kg) => kg != null)).toHaveLength(1)
 })
+
+/**
+ * Offen, bis die Körperwerte die Tagesregel haben (Startwert 970043): Das Konto geht von 14 % Fett über leer zurück auf 14,
+ * während ein drittes Gerät ohne Netz von 14 auf 15 ändert. Verglichen werden nur Werte, darum sieht es dort «nichts
+ * geändert» und überschreibt die neu eingetragene 14 ohne Frage. Im Tagebuch hat jeder Eintrag eine Kennung, dort wird gefragt.
+ */
+for (const art of ['biometrics', 'diary'] as const)
+  test(`Wert geleert und gleich wieder eingetragen, daneben geändert (${art}): es wird gefragt`, async () => {
+    test.fail(art === 'biometrics')
+    const [alt, neu] = art === 'diary' ? [70, 75] : [14, 15]
+    const server = new KernServer()
+    server.consentOf(USER, true)
+    const a = await Geraet.neu(server, filledStore())
+    const setze = (g: Geraet, wert: number | null) =>
+      g.edit('athlete-1', (x) => (art === 'diary' ? { diary: [{ ...tag('d', 0), weightKg: wert, sleepHours: 7 }] } : { biometrics: [{ id: 'b', measuredOn: DAY, bodyWeightKg: 70, bodyFatPercent: wert, restingHr: null, createdAt: NOW }] }) as never)
+    const liest = (g: Geraet) => { const x = g.athlete('athlete-1')!; return art === 'diary' ? x.diary[0]?.weightKg : x.biometrics.find((y) => y.measuredOn === DAY)?.bodyFatPercent }
+    setze(a, alt)
+    await a.sync()
+    const [b, c] = [await Geraet.neu(server), await Geraet.neu(server)]
+    for (const g of [b, c]) await g.sync()
+    expect([liest(b), liest(c)]).toEqual([alt, alt])
+    setze(c, neu)
+    setze(a, null)
+    await a.sync()
+    await b.sync()
+    expect(liest(b)).toBeNull()
+    setze(b, alt)
+    await b.sync()
+    for (const g of [c, b, a, c]) await g.sync()
+    expect([a, b, c].some((g) => g.conflicts.length > 0), `im Konto steht ${liest(a)}`).toBe(true)
+  })
