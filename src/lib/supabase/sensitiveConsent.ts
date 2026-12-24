@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { getSupabase } from './client'
 import { writeGrant } from './consentGrant'
-import { mayLeave, through } from './outgoing'
+import { mayLeave, outgoing, through } from './outgoing'
 import {
   SENSITIVE_CONSENT_VERSION,
   chooseSensitiveConsent,
@@ -113,6 +113,20 @@ export async function resolveSensitiveConsent(supabase: SupabaseClient, userId: 
   } catch {
     return state(null)
   }
+}
+
+/**
+ * Was der Server nach einem Widerruf im eigenen Bestand noch hält (`my_sensitive_state`): «entfernt» sagt die App erst, wenn
+ * er selbst nichts mehr zählt. `null`: er sagt es nicht.
+ */
+export async function sensitiveLeft(): Promise<number | null> {
+  const out = await outgoing('account')
+  if (!out.ok) return null
+  const { data, error } = await out.send((db) => db.rpc('my_sensitive_state'))
+  const seen = (data ?? {}) as { withdrawn_at?: string | null; documents?: number; series?: number; held?: number }
+  if (error || !seen.withdrawn_at) return null
+  const left = Number(seen.documents) + Number(seen.series) + Number(seen.held)
+  return Number.isFinite(left) ? left : null
 }
 
 /** Festhalten, dass der eigene Bestand für diesen Widerruf geräumt ist. `false`: der nächste Lauf räumt noch einmal. */

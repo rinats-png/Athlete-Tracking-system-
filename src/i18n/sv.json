@@ -1886,7 +1886,7 @@
   "syncAttention": {
     "signedOut": "Din inloggning har gått ut. Du kan fortsätta mäta på den här enheten; synkningen sker först efter en ny inloggning.",
     "otherAccount": "Ett annat kontos data finns fortfarande kvar på den här enheten. Den gick inte att lägga åt sidan, så här finns ingen plats för din. Det du skriver in stannar på enheten som en sparad kopia för dig. Inget synkas här.",
-    "conflict": "En post har ändrats olika på två enheter. Båda versionerna finns kvar — bestäm i profilen.",
+    "conflict": "Något väntar på ditt beslut: minst en post finns i två versioner. Båda finns kvar, och inget används eller raderas utan dig.",
     "signIn": "Logga in igen",
     "open": "Till synkningen",
     "unreadable": "En del av dina data i kontot kunde inte läsas och saknas på den här enheten. Den ligger oförändrad kvar där; allt annat är synkroniserat.",
@@ -1902,10 +1902,14 @@
     "unsentDeleted": "En idrottare togs bort på en annan enhet. Uppgifter som bara fanns här är sparade på den här enheten.",
     "older": "Äldre app",
     "olderBody": "Ändringen kom från en enhet med en äldre app. Den gäller inte i kontot ännu: bestäm om den ska användas.",
-    "olderGone": "Posten finns inte längre här, men en enhet med en äldre app har ändrat den. ”Min version” låter den vara raderad, ”den andra versionen” hämtar tillbaka den med ändringen.",
-    "olderUnknown": "Hör detta till den här personen? Posten kom från en enhet med en äldre app och finns inte i kontot. Den kan ha tillhört någon som har raderats här. ”Den andra versionen” lägger till den, ”min version” förkastar den.",
+    "olderGone": "Posten finns inte längre här, men en enhet med en äldre app har ändrat den. ”Förkasta” låter den vara raderad, ”Använd den” hämtar tillbaka den med ändringen.",
+    "olderPartly": "Till den här versionen hör hälsorelaterade uppgifter. Utan ditt samtycke visar KYDON dem inte här, och ”Använd den” tar inte med dem. Vill du se dem, tillåt först synkronisering av dem i profilen under ”Data”.",
+    "olderUnknown": "Hör detta till den här personen? Posten kom från en enhet med en äldre app och finns inte i kontot. Den kan ha tillhört någon som har raderats här. ”Använd den” lägger till den, ”Förkasta” utelämnar den.",
     "ownerOnly": "”{{name}}” är borttagen på den här enheten men finns kvar i laget: bara lagets ägare kan ta bort personen för gott. Allt annat fortsätter att synkroniseras.",
-    "bringBack": "Hämta tillbaka hit"
+    "bringBack": "Hämta tillbaka hit",
+    "take": "Använd den",
+    "drop": "Förkasta",
+    "later": "Bestäm senare"
   },
   "quickStart": {
     "title": "Kör direkt — utan plan",

@@ -310,7 +310,7 @@ export class Geraet {
     return this.cache[1]!
   }
 
-  private readonly target = {
+  readonly target = {
     read: () => this.data,
     write: (next: StoredData) => this.put(next),
     switchPool: () => void this.put(this.k.emptyData()),
@@ -388,6 +388,11 @@ export class Geraet {
 
   decide(c: Parameters<Kern['resolveConflict']>[1], choice: Parameters<Kern['resolveConflict']>[2]) {
     return this.k.resolveConflict(this.target, c, choice)
+  }
+
+  /** Die Antwort auf «Welcher Eintrag im Team bist du?». */
+  binIch(athleteId: string | null) {
+    return this.k.chooseSelf(this.target, athleteId)
   }
 
   get conflicts() {

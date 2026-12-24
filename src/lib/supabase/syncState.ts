@@ -45,6 +45,12 @@ export interface SyncState {
   selfUid: string | null
   /** Auf die Frage, wer man im Team ist, wurde hier «niemand davon» geantwortet. */
   selfNobody: boolean
+  /** Der Mensch hat die Zuordnung hier bestritten. Bis er neu antwortet, ruht der Gesundheitsabgleich. */
+  selfWrong: boolean
+  /** Diese Personenkennung trägt im Team belegt jemand anderes, obwohl das eigene Konto sie auch trägt (bestrittene Antwort). */
+  selfNot: string | null
+  /** Beantwortet, ohne dass der Eintrag eine Personenkennung trägt: sein Anlagezeitpunkt. Passt er nicht mehr, gilt die Antwort nicht. */
+  selfSince: string | null
   /** Mitgenommen, ehe das eigene Konto sie kannte: Ihre Kennung gehört dort noch an die Zeile der ersten Person. */
   selfLoose: boolean
   /** Weitere Anlagezeitpunkte aus dem eigenen Konto; sie gehören auch ins Team. */
@@ -63,7 +69,7 @@ export interface LegacyState {
   deletedEntries: { athlete_id: string; kind: 'diary' | 'workout' | 'decision' | 'meal'; entry_id: string; at: string }[]
 }
 
-export const EMPTY: SyncState = { lastSyncedAt: null, conflicts: [], pool: null, deleted: {}, legacy: null, halfway: false, self: null, selfUid: null, selfNobody: false, selfLoose: false, born: [] }
+export const EMPTY: SyncState = { lastSyncedAt: null, conflicts: [], pool: null, deleted: {}, legacy: null, halfway: false, self: null, selfUid: null, selfNobody: false, selfWrong: false, selfNot: null, selfSince: null, selfLoose: false, born: [] }
 
 const strings = (v: unknown): Record<string, string> =>
   typeof v === 'object' && v ? (Object.fromEntries(Object.entries(v).filter(([, x]) => typeof x === 'string')) as Record<string, string>) : {}
@@ -98,6 +104,9 @@ export function readSyncState(): SyncState {
       self: text(parsed.self),
       selfUid: text(parsed.selfUid),
       selfNobody: parsed.selfNobody === true,
+      selfWrong: parsed.selfWrong === true,
+      selfNot: text(parsed.selfNot),
+      selfSince: text(parsed.selfSince),
       selfLoose: parsed.selfLoose === true,
       born: Array.isArray(parsed.born) ? parsed.born.filter((at) => typeof at === 'string') : [],
     }

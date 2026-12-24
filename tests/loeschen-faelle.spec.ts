@@ -80,6 +80,16 @@ test('Abo nicht beendet: die Meldung nennt das Abo, alles bleibt', async ({ brow
   expect(await athletes(page)).toBe(1)
 })
 
+test('Daten gelöscht, Abo danach nicht beendet (`cancel_failed`): die Meldung nennt beides', async ({ browser }) => {
+  const { page, context } = await setUp(browser)
+  await answer(context, 502, 'auth_delete_failed', undefined, { billing: 'cancel_failed', data_deleted: true })
+  await profile(page)
+  await remove(page)
+  await expect(alert(page)).toContainText('Nur zum Teil gelöscht')
+  await expect(alert(page)).toContainText('Abo')
+  expect(await athletes(page)).toBe(1)
+})
+
 test('gelöscht, aber das Fenster ging vor dem Räumen zu: der nächste Start räumt', async ({ browser }) => {
   const { page } = await setUp(browser)
   await page.evaluate((user) => localStorage.setItem('kydon.account.deleting.v1', JSON.stringify({ user, at: Date.now(), done: true })), USER)
@@ -91,10 +101,13 @@ test('gelöscht, aber das Fenster ging vor dem Räumen zu: der nächste Start r�
 
 test('die Antwort bleibt aus: nach einer Minute «unklar», der Knopf ist wieder frei', async ({ browser }) => {
   const { page, context } = await setUp(browser)
-  await context.route('**/functions/v1/delete-account', () => {})
+  let asked = false
+  await context.route('**/functions/v1/delete-account', () => void (asked = true))
   await page.clock.install()
   await profile(page)
   await remove(page)
+  // Die Minute zählt ab der Anfrage. Unter Last ging sie erst nach dem Vorstellen der Uhr hinaus, und die Frist begann neu.
+  await expect.poll(() => asked, { timeout: 20_000 }).toBe(true)
   await expect(page.getByTestId('delete-account-confirm')).toBeDisabled()
   await page.clock.fastForward(61_000)
   await expect(page.getByTestId('delete-unclear')).toBeVisible()

@@ -1,7 +1,8 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
-import { arrange, entriesOf, listOf, markKey, newerMark, packMarks, signatureOf, twinKey, withList, SERIES_AREAS, type DeletionMark, type Entry, type SeriesArea } from './syncRecords'
-import { GONE, OPEN, decide, isShared, learned, sharedOf, standing, type Conflict, type Shared } from './syncMerge'
+import { arrange, entriesOf, hashOf, listOf, markKey, newerMark, packMarks, signatureOf, twinKey, withList, SERIES_AREAS, type DeletionMark, type Entry, type SeriesArea } from './syncRecords'
+import { GONE, OPEN, copyOf, decide, isShared, learned, sharedOf, standing, type Conflict, type Shared } from './syncMerge'
 import type { DayLists } from './syncDay'
+import { withStamp } from './entryStamps'
 
 /**
  * Tägliche Einträge abgleichen: eine Zeile je Eintrag, dieselben drei Stände
@@ -74,6 +75,8 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
   halfway?: boolean
   /** Was dieses Gerät gesendet hat, ohne eine Antwort zu bekommen, je «Bereich/Kennung». */
   sent?: Record<string, Shared>
+  /** Hier beantwortete Fragen nach Aufgehobenem, je «Bereich/Kennung»: die Fingerabdrücke beider Fassungen (`heldEntries.ts`). */
+  answered?: Record<string, { kept: string; held: string }>
 }): SeriesPlan {
   const nextBase: SeriesBase = { ...base }
   const pushes: SeriesPush[] = []
@@ -207,7 +210,20 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
       // ausser der gemeinsame Stand fehlt oder ist unvollständig: dann entscheidet ein Mensch.
       const mm = row.value && !before && !options.unsure && !options.halfway && !recalled(row) ? undefined : mark
       const tm = row.value ? undefined : tombstone(area, id, mark, shared)
-      const v = decide(area, m, row.value ?? undefined, shared, mm, tm)
+      let v = decide(area, m, row.value ?? undefined, shared, mm, tm)
+      const answer = v.conflict && m && row.value ? options.answered?.[key] : undefined
+      if (answer && [answer.kept, answer.held].sort().join() === [hashOf(m), hashOf(row.value)].sort().join()) {
+        // Dieselbe Frage, auf zwei Geräten verschieden beantwortet. Beide Fassungen hat ein Mensch gewollt, also bleiben beide, auf jedem Gerät gleich.
+        const [kept, other] = hashOf(m) === answer.kept ? [m!, row.value!] : [row.value!, m!]
+        const copy = withStamp(copyOf({ area, id, theirs: other }), undefined)
+        const place = `${area}/${String(copy.id)}`
+        v = { local: kept, server: kept, conflict: null }
+        if (!mine.has(String(copy.id)) && !read.get(String(copy.id))?.value && !marks.get(place)?.gone) {
+          out.set(String(copy.id), copy)
+          pulled += 1
+          pushes.push({ area, id: String(copy.id), value: copy, expected: read.get(String(copy.id))?.revision ?? null, shared: sharedOf(area, copy) })
+        }
+      }
       const same = m && v.local && isShared(area, v.local, sharedOf(area, m))
       if (!same && (m || v.local)) pulled += 1
       if (v.local) out.set(id, same ? m : v.local)

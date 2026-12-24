@@ -1886,7 +1886,7 @@
   "syncAttention": {
     "signedOut": "Your sign-in has expired. Measuring continues on this device; syncing resumes after you sign in again.",
     "otherAccount": "Another account’s records are still on this device. They could not be set aside, so there is no room for yours here. Whatever you enter stays on this device as a saved copy for you. Nothing is synced here.",
-    "conflict": "An entry was changed differently on two devices. Both versions are kept — decide in your profile.",
+    "conflict": "Something is waiting for your decision: at least one entry has two versions. Both are kept, and nothing is used or deleted without you.",
     "signIn": "Sign in again",
     "open": "Open sync",
     "unreadable": "Part of the data in your account could not be read and is missing on this device. It is unchanged there; everything else is synced.",
@@ -1902,10 +1902,14 @@
     "unsentDeleted": "An athlete was deleted on another device. Data that existed only here is saved on this device.",
     "older": "Older app",
     "olderBody": "This change came from a device with an older app. It does not apply in your account yet: decide whether to use it.",
-    "olderGone": "The entry no longer exists here, but a device with an older app changed it. “My version” keeps it deleted, “the other version” brings it back with that change.",
-    "olderUnknown": "Does this belong to this person? The entry came from a device with an older app, and your account does not have it. It may have belonged to someone who was deleted here. “The other version” adds it, “my version” discards it.",
+    "olderGone": "The entry no longer exists here, but a device with an older app changed it. “Discard” keeps it deleted, “Use it” brings it back with that change.",
+    "olderPartly": "This version includes health-related details. Without your consent KYDON does not show them here, and “Use it” does not carry them over. To see them, first allow syncing them in your profile under “Data”.",
+    "olderUnknown": "Does this belong to this person? The entry came from a device with an older app, and your account does not have it. It may have belonged to someone who was deleted here. “Use it” adds it, “Discard” leaves it out.",
     "ownerOnly": "“{{name}}” is deleted on this device but still in the team: only the team owner can delete this person for good. Everything else keeps syncing.",
-    "bringBack": "Bring back to this device"
+    "bringBack": "Bring back to this device",
+    "take": "Use it",
+    "drop": "Discard",
+    "later": "Decide later"
   },
   "quickStart": {
     "title": "Go now — no plan needed",

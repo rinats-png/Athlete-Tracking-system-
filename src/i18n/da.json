@@ -1886,7 +1886,7 @@
   "syncAttention": {
     "signedOut": "Dit login er udløbet. Du kan stadig måle på denne enhed; synkronisering sker først efter et nyt login.",
     "otherAccount": "En anden kontos data ligger stadig på denne enhed. De kunne ikke lægges til side, så her er ikke plads til dine. Det, du indtaster, bliver på enheden som en gemt kopi til dig. Her synkroniseres intet.",
-    "conflict": "En post er ændret forskelligt på to enheder. Begge versioner er bevaret — beslut i profilen.",
+    "conflict": "Noget venter på din beslutning: Mindst én post findes i to versioner. Begge er bevaret, og intet bliver overtaget eller slettet uden dig.",
     "signIn": "Log ind igen",
     "open": "Til synkronisering",
     "unreadable": "En del af dine data i kontoen kunne ikke læses og mangler på denne enhed. Den ligger uændret der; alt andet er synkroniseret.",
@@ -1902,10 +1902,14 @@
     "unsentDeleted": "En atlet blev slettet på en anden enhed. Data, der kun fandtes her, er gemt på denne enhed.",
     "older": "Ældre app",
     "olderBody": "Ændringen kom fra en enhed med en ældre app. Den gælder endnu ikke i kontoen: Afgør, om den skal bruges.",
-    "olderGone": "Posten findes ikke længere her, men en enhed med en ældre app har ændret den. »Min version« lader den være slettet, »den anden version« henter den tilbage med denne ændring.",
-    "olderUnknown": "Hører dette til denne person? Posten kom fra en enhed med en ældre app og findes ikke i kontoen. Måske hørte den til en person, der er slettet her. »Den anden version« tilføjer den, »min version« kasserer den.",
+    "olderGone": "Posten findes ikke længere her, men en enhed med en ældre app har ændret den. »Kassér« lader den være slettet, »Overtag« henter den tilbage med denne ændring.",
+    "olderPartly": "Til denne version hører helbredsrelaterede oplysninger. Uden dit samtykke viser KYDON dem ikke her, og »Overtag« udelader dem. Vil du se dem, så tillad først synkronisering af dem i profilen under »Data«.",
+    "olderUnknown": "Hører dette til denne person? Posten kom fra en enhed med en ældre app og findes ikke i kontoen. Måske hørte den til en person, der er slettet her. »Overtag« tilføjer den, »Kassér« udelader den.",
     "ownerOnly": "»{{name}}« er slettet på denne enhed, men findes stadig i teamet: Kun teamets ejer kan slette denne person endeligt. Alt andet synkroniseres fortsat.",
-    "bringBack": "Hent tilbage hertil"
+    "bringBack": "Hent tilbage hertil",
+    "take": "Overtag",
+    "drop": "Kassér",
+    "later": "Beslut senere"
   },
   "quickStart": {
     "title": "Kom i gang nu — uden plan",

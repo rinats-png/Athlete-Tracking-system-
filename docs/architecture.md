@@ -171,13 +171,18 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   `20261223240000`, ab Schema 58): eine Zufallszahl je Person, vergeben beim ersten Eintrag, am Server unveränderlich und
   je Bestand eindeutig. Sie steht neben dem Dokument, nie darin, und reist beim Mitnehmen mit ins Team. Nur sie
   belegt, dass zwei Einträge dieselbe Person sind; Anlagezeitpunkte trennen, sie verbinden nicht. Zeilen von früher
-  tragen keine: Dann ruht der Gesundheitsabgleich im Team, und `SelfQuestion` fragt. Im eigenen Konto gilt eine
+  tragen keine: Dann ruht der Gesundheitsabgleich im Team, und `SelfQuestion` fragt. Die Antwort steht nur auf dem Gerät,
+  schreibt keine Kennung und lässt sich bestreiten (`disputeSelf`); bis zur neuen Antwort ruht er wieder. Im eigenen Konto gilt eine
   lebende Zeile mit derselben Bestandskennung weiter als dieselbe Person. Fehlt die Spalte, gleicht die App ohne sie ab.
+- **Widerruf der Zweitschrift** (`supabase/healthWithdrawal.ts`): Der Server führt ihn (`my_health_state`). Gilt einer, liest und schreibt der
+  Gesundheitsabgleich nichts, und am Gerät bleibt alles: Fehlende Zeilen heissen dann nicht «gelöscht». Wieder erlaubt wird nur ausdrücklich.
+- **Falsche Personenzuordnung** (`profile/WrongPersonPanel.tsx`, `health/SelfQuestion.tsx`): den Umzug beantragen (`profile/PersonMove.tsx`), melden und den Abgleich anhalten. Umgehängt wird in der App nichts, das tut nur der Betreiber nach seiner Prüfung.
+- **Von Trainern Gelöschtes** (`domain/trainerDeleted.ts`, `supabase/trainerDeleted.ts`, `coach/TeamDeleted.tsx`): Der Inhaber holt es zurück oder löscht es endgültig; danach gleicht das Gerät ab.
 - **Aufgehobenes** (`domain/heldEntries.ts`, `athlete_series_held`): Was eine ältere App an einer neueren Zeile ändern
   wollte oder was der Server keiner Person sicher zuordnen kann, liest jeder Lauf und fragt je Eintrag. Der Vermerk
   geht erst, wenn die Antwort im Konto steht. `athlete_series_settled` ist für Nutzer gesperrt; der Server führt sie selbst.
 - **Eine Person hält die anderen nicht auf:** Weist der Server Dokument oder Gesundheitszeilen einer Person ab (`PT409`),
-  wartet nur sie. Kann ein Teammitglied eine Person nicht endgültig löschen, steht sie in `ownerOnly`, und die App sagt es.
+  wartet nur sie. Im Team löscht eine Person nur der Inhaber; bei einem Mitglied steht sie in `ownerOnly`, gesendet wird nichts, und die App sagt es.
 - **Zwei laufende Pläne** bleiben beide; der Nutzer wählt, der andere pausiert.
 - **Löschungen** stehen als Marken im Bestand (`deletions`, zentral gesetzt von
   `markDeletions`). Was ohne Marke fehlt, gilt nicht als gelöscht.

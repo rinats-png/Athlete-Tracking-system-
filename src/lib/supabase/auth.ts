@@ -365,15 +365,17 @@ async function attemptDeletion(noteEnded: () => void): Promise<DeleteAccountOutc
       if (!earlier) accountExists(user)
       return { ok: false, reason: 'unauthorized' }
     }
-    const body = (await answer.json().catch(() => null)) as { error?: string; subscriptions_ended?: boolean } | null
+    const body = (await answer.json().catch(() => null)) as { error?: string; billing?: string; subscriptions_ended?: boolean } | null
     const said = body?.error
+    // Die Daten sind gelöscht, ein Abo liess sich danach nicht beenden: Die nächste Rechnung kommt sonst trotzdem.
+    const unpaid = said === 'billing_cancel_failed' || body?.billing === 'cancel_failed'
     if (body?.subscriptions_ended === true) noteEnded()
     // Was schon feststeht, nimmt ein späteres Nein nicht zurück: die Daten bleiben gelöscht.
     if (said === 'auth_delete_failed' || (earlier && before.partial && (NOT_DELETED.has(said ?? '') || answer.status < 500))) {
       if (user) notePartial(user)
       // Sonst lädt der automatische Abgleich das eben Gelöschte wieder hoch.
       setSyncEnabled(false)
-      return { ok: false, reason: said === 'billing_cancel_failed' ? 'partialBilling' : 'partial' }
+      return { ok: false, reason: unpaid ? 'partialBilling' : 'partial' }
     }
     if (!NOT_DELETED.has(said ?? '') && answer.status >= 500) return unsure()
     // Vor jeder Meldung «nicht gelöscht»: hat ein früherer Versuch (auch von einem anderen Gerät) die Daten gelöscht?
@@ -383,7 +385,7 @@ async function attemptDeletion(noteEnded: () => void): Promise<DeleteAccountOutc
       if (typeof seen === 'object' ? seen.fresh : now?.user?.app_metadata?.data_deleted === true) {
         if (user) notePartial(user)
         setSyncEnabled(false)
-        return { ok: false, reason: said === 'billing_cancel_failed' ? 'partialBilling' : 'partial' }
+        return { ok: false, reason: unpaid ? 'partialBilling' : 'partial' }
       }
       if (!now?.user) return unsure(said === 'billing_cancel_failed' ? 'uncertainBilling' : 'uncertain')
     }

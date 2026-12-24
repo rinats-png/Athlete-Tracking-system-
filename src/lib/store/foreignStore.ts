@@ -6,7 +6,7 @@ import { isWriteLocked, newId, readRaw, saveData, type StoredAthlete } from './l
 import { readEntering, readUnsent, writeEntering, type Entering } from './unsent'
 import { foreignHere, onSyncStateChange, openTabFor, printOf, readSyncOwner, readSyncState } from '@/lib/supabase/syncState'
 import { storedUser } from '@/lib/supabase/session'
-import { applyRestore, defaultSelection, planRestore, type RestoreItem } from '@/domain/restore'
+import { applyRestore, byPerson, defaultSelection, planRestore, type RestoreItem } from '@/domain/restore'
 import { mergeConsents, withoutWithdrawn } from '@/domain/healthConsent'
 import { LIST_AREAS, entriesOf, fieldsOf, hashOf, isFieldArea, listOf, markKey, newerMark, valueOf, withList, type DeletionMark, type Entry } from '@/domain/syncRecords'
 
@@ -111,7 +111,8 @@ function keptOf(from: StoredAthlete, at: string, seen: StoredData[]): Kept[] {
  * auch, was einer der beiden nach der Löschung durch den anderen noch eingetragen hat;
  * `seen` sind Stände, die dieser Reiter schon kennt ({@link keptOf}).
  */
-export function joinOlder(mine: StoredData, theirs: StoredData, at: string, seen: StoredData[] = []): { data: StoredData; other: StoredData | null } {
+export function joinOlder(mine: StoredData, older: StoredData, at: string, seen: StoredData[] = []): { data: StoredData; other: StoredData | null } {
+  const theirs = byPerson(mine, older)
   const there = new Map(theirs.athletes.map((a) => [a.id, a]))
   const left = goneBy(theirs.deletions, mine.deletions)
   const consents = new Map(mine.athletes.map((a) => [a.id, mergeConsents(a.health.consents, there.get(a.id)?.health.consents ?? [])]))

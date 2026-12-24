@@ -717,7 +717,9 @@
       "people_one": "{{count}} person",
       "people_other": "{{count}} personer",
       "mixedAxes": "Udvalget omfatter forskellige sportsgrene, så der sammenlignes på de generelle akser."
-    }
+    },
+    "deleteTeamOwner": "Du kan slette personer permanent i teamadministrationen længere nede.",
+    "deleteTeamMember": "Kun ejeren kan slette personer i teamet, i teamadministrationen. Du kan arkivere dem her."
   },
   "profile": {
     "title": "Profil",
@@ -1476,11 +1478,17 @@
     },
     "self": {
       "title": "Hvilken post i teamet er du?",
-      "body": "Det afgør, hvem dine sundhedsdata og tilbagetrukne samtykker hører til. Dit svar gælder på alle dine enheder og kan ikke ændres. Er du i tvivl, så lad spørgsmålet stå åbent og spørg teamet.",
+      "body": "Det afgør, hvem dine sundhedsoplysninger og tilbagekaldelser knyttes til. Du kan ikke selv ændre svaret bagefter, kun melde, at det er forkert. Er du i tvivl, så lad spørgsmålet stå åbent og afklar det i teamet.",
       "since": "oprettet {{date}}",
       "nobody": "Ingen af dem",
       "confirm": "Gem svaret",
-      "failed": "Det lykkedes ikke: Serveren kunne ikke nås, eller posten hører allerede til en anden. Intet er blevet tilknyttet."
+      "failed": "Det lykkedes ikke: Serveren kunne ikke nås, eller posten hører allerede til en anden. Intet er blevet tilknyttet.",
+      "is": "Din post i teamet: {{name}}",
+      "isNobody": "Der er ingen post for dig i teamet.",
+      "wrong": "Det passer ikke",
+      "wrongHint": "Er det forkert, stopper KYDON synkroniseringen af dine sundhedsdata på denne enhed. Kun operatøren kan rette det efter at have kontrolleret, hvem du er. Intet går tabt på denne enhed.",
+      "disputed": "Du har sagt, at det er forkert. Synkroniseringen af dine sundhedsdata er sat på pause på denne enhed: Intet sendes, hentes eller slettes, og tilbagekaldelser venter også.",
+      "right": "Det er alligevel rigtigt"
     },
     "key": {
       "title": "Nøgle og andenkopi",
@@ -1517,7 +1525,12 @@
       "dropYes": "Slet fra serveren",
       "failed": "Det lykkedes ikke. Prøv igen.",
       "kept_one": "Ikke alt er synkroniseret endnu: én kopi venter på din beslutning (Profil, Synkronisering)",
-      "kept_other": "Ikke alt er synkroniseret endnu: {{count}} kopier venter på din beslutning (Profil, Synkronisering)"
+      "kept_other": "Ikke alt er synkroniseret endnu: {{count}} kopier venter på din beslutning (Profil, Synkronisering)",
+      "withdrawn": "Serverkopien trukket tilbage {{date}}. Siden da tager serveren ikke imod noget fra nogen enhed. Dine data på denne enhed bliver.",
+      "withdrawnEmpty": "Bekræftet af serveren: der ligger intet tilbage.",
+      "withdrawnLeft": "Poster eller delinger tilbage på serveren: {{count}}",
+      "allow": "Giv samtykke igen og tillad serverkopien",
+      "withdrawnMarkers": "Af tidligere slettede poster beholder serveren kun en kode uden indhold, så de ikke dukker op igen: {{count}}"
     },
     "poses": {
       "frontRelaxed": "Forfra, afslappet",
@@ -1771,7 +1784,33 @@
     },
     "selfNotice": "Din egen profil hører til holdets data: trænere på holdet kan se dine egne præstationsdata.",
     "selfConfirm": "Jeg vil dele det.",
-    "selfCarry": "Tager du dine data med, kan holdet også se din egen profil."
+    "selfCarry": "Tager du dine data med, kan holdet også se din egen profil.",
+    "removeTitle": "Slet personer permanent",
+    "removeHint": "Kun du som ejer kan slette personer fra teamets data. Vil du bare skjule nogen, er arkivet nok.",
+    "removePick": "Vælg person",
+    "deleted": {
+      "title": "Slettet af trænere",
+      "hint": "Træningsposter, resultater, test og planer, som en træner sletter i teamets data, gemmes i {{count}} dage til dig som ejer. Fritekst, fotos og sundhedsoplysninger gemmes ikke: De er væk med det samme.",
+      "unread": "Det kunne ikke kontrolleres, om der ligger noget her.",
+      "retry": "Kontrollér igen",
+      "entry": "Post",
+      "dates": "Slettet {{from}}, gemmes til {{until}}",
+      "hidden": "Der hører sundhedsrelaterede oplysninger til. Uden dit samtykke viser KYDON dem ikke her.",
+      "waits": "Det hører til en post, der selv er slettet. Gendan den først.",
+      "restore": "Gendan",
+      "restoreAll": "Gendan alt",
+      "finalize": "Slet endeligt …",
+      "finalizeAll": "Slet alt endeligt …",
+      "ask": "Indholdet slettes med det samme og kan derefter ikke gendannes.",
+      "askAll": "Alt, hvad trænere har slettet for denne person, fjernes med det samme og kan derefter ikke gendannes.",
+      "restored": "Gendannet. Det, der er indtastet i mellemtiden, er uændret.",
+      "finalized": "Slettet endeligt.",
+      "none": "Her var ikke mere. Intet er ændret.",
+      "gone": "Personen er slettet. Du kan først gendanne, når personen er der igen.",
+      "failed": "Intet klart svar fra serveren. Se, hvad der stadig står nedenfor, før du prøver igen.",
+      "more": "Flere, ikke vist her: {{count}}",
+      "pages": "Der er mere. Resten vises, når du har besluttet her."
+    }
   },
   "metric": {
     "algorithm": "Beregning: {{algorithm}} · version {{version}}",
@@ -4911,7 +4950,9 @@
     "grant": "Giv udtrykkeligt samtykke",
     "grantCoach": "Bekræft og synkronisér",
     "withdrawButton": "Træk samtykke tilbage",
-    "cancel": "Annuller"
+    "cancel": "Annuller",
+    "proofEmpty": "Bekræftet af serveren: intet af det er tilbage i dine data.",
+    "proofLeft": "Stadig på serveren: {{count}}. Næste synkronisering fjerner det."
   },
   "workout": {
     "running": "I gang · {{time}}",
@@ -8195,5 +8236,64 @@
   "push": {
     "offer": "Push er slået fra på denne enhed, siden du loggede ud her. Du kan også slå det til senere under „Påmindelser“.",
     "offerLater": "Ikke nu"
+  },
+  "wrongPerson": {
+    "title": "Person i den forkerte konto",
+    "intro": "Står der nogen her, som hører til en anden konto? Kun operatøren kan rette det efter at have kontrolleret identitet og berettigelse. Appen flytter ingen og lægger ingen sammen.",
+    "open": "Ingen adgang til den anden konto? Meld det",
+    "pauseHint": "Stop først synkroniseringen. Så ændrer denne enhed ikke mere i kontoen, før det er afklaret. Intet slettes, og du kan fortsat måle.",
+    "pause": "Stop synkroniseringen på denne enhed",
+    "paused": "Synkroniseringen er slået fra på denne enhed. Kopien i kontoen forbliver, som den er. Slå den til igen ovenfor under synkronisering, når det er afklaret.",
+    "pick": "Vælg person",
+    "report": "Send disse oplysninger til operatøren. De indeholder intet navn og intet om sundhed. Operatøren vender tilbage for at kontrollere din identitet og berettigelse.",
+    "subject": "Forkert persontilknytning",
+    "account": "Kontoens id: {{id}}",
+    "person": "Personens id: {{id}}",
+    "copy": "Kopiér oplysningerne",
+    "copied": "Kopieret.",
+    "mail": "Skriv en e-mail",
+    "contact": "Kontakt i kolofonen"
+  },
+  "personMove": {
+    "intro": "Er der adgang til begge konti, anmoder I om flytningen her: Den nuværende konto giver en kode, den rigtige sender anmodningen. Derefter kontrollerer og beslutter operatøren. Indtil da ændres intet.",
+    "offerTitle": "Afgiv fra denne konto",
+    "pick": "Vælg person",
+    "health": "Helbredsoplysninger flytter ikke med. Efter flytningen forsvinder personen fra denne kontos enheder: eksportér først det, du vil beholde.",
+    "dropHealth": "Slet samtidig personens helbredsoplysninger på serveren. Uden dette flueben stopper flytningen, så længe der ligger nogen.",
+    "offer": "Opret kode",
+    "codeHint": "Giv kun koden til den rigtige konto. Den gælder én gang, til {{date}}. Intet ændres, før operatøren har besluttet.",
+    "cancel": "Træk tilbuddet tilbage",
+    "code": "Kode fra den anden konto",
+    "look": "Se",
+    "found": "»{{name}}«, træningsposter: {{count}}. Anmod kun om flytningen, hvis personen hører til denne konto.",
+    "done": "Anmodet: »{{name}}«. Operatøren kontrollerer nu. Intet er flyttet endnu.",
+    "problem": {
+      "sync": "Synkroniseringen skal først gennemføres uden åbne punkter. Intet er ændret.",
+      "gone": "Personen er der ikke længere. Intet er ændret.",
+      "code": "Koden er forkert, udløbet eller allerede brugt.",
+      "same": "Det er dit eget tilbud. Koden hører til i den anden konto.",
+      "team": "Du arbejder i et teams data. Kun den, der arbejder i sine egne data, kan anmode.",
+      "person": "Samme person findes allerede her. Intet flettes: afgør først, hvilken post der gælder.",
+      "health": "Den anden konto har stadig helbredsoplysninger om personen. Nogen dér skal afgøre, om de skal slettes.",
+      "held": "I den anden konto er noget om personen stadig uafgjort. Det skal først afklares dér.",
+      "consent": "Til personen hører sundhedsrelaterede oplysninger, og der er intet gyldigt samtykke for denne konto. Intet er ændret.",
+      "place": "Der var ingen ledig plads her. Prøv igen.",
+      "unavailable": "Serveren tilbyder ikke dette endnu. Intet er ændret.",
+      "failed": "Intet klart svar fra serveren. Synkronisér og kontrollér, før du prøver igen."
+    },
+    "onlyHere": "Efter flytningen findes personen kun i denne konto. Slettes den, findes personen ingen steder.",
+    "sensitive": "Til personen hører sundhedsrelaterede oplysninger. Du kan kun anmode, hvis du giver samtykke for denne konto.",
+    "requestTitle": "Anmod for denne konto",
+    "request": "Anmod om flytning",
+    "status": "Flytninger",
+    "someone": "Person fra en anden konto",
+    "takeBack": "Træk tilbage",
+    "state": {
+      "offered": "Kode oprettet, gælder til {{date}}",
+      "waiting": "venter på operatørens kontrol, senest til {{date}}",
+      "moved": "flyttet",
+      "rejected": "afvist, intet er ændret",
+      "expired": "udløbet uden afgørelse, intet er ændret"
+    }
   }
 }

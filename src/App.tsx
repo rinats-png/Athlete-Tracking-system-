@@ -4,6 +4,7 @@ import { applyPendingUpdate } from '@/lib/pwaUpdate'
 import { AppShell } from '@/routes/AppShell'
 import { WindowCover } from '@/features/shared/WindowCover'
 import { AthleteToday } from '@/features/today/AthleteToday'
+import { ResumeSync } from '@/features/onboarding/ResumeSync'
 import { OutdatedWindow } from '@/features/shared/OutdatedWindow'
 import { ChunkBoundary, RouteError } from '@/routes/RouteError'
 
@@ -511,6 +512,7 @@ function OnboardingGate() {
     return (
       <ChunkBoundary><Suspense fallback={null}>
         <OnboardingFlow onDone={setTarget} />
+        <ResumeSync />
       </Suspense></ChunkBoundary>
     )
   }

@@ -32,6 +32,7 @@ export function ConflictList({ conflicts, busy, onChoose }: { conflicts: Conflic
             <p className="label-tag">{[areaLabel(c.area, t), name].filter(Boolean).join(' · ')}</p>
             <p className="font-medium">{title}</p>
             {older && !deleted && <p className="mt-1 text-ink-secondary" data-testid="conflict-older">{t(unknown ? 'syncAttention.olderUnknown' : 'syncAttention.olderBody')}</p>}
+            {c.partly && <p className="mt-1 text-ink-secondary" data-testid="conflict-partly">{t('syncAttention.olderPartly')}</p>}
             {deleted ? (
               <p className="mt-1">{t(older ? 'syncAttention.olderGone' : c.mineGone || !mine ? 'sync.deletedHere' : 'sync.deletedThere')}</p>
             ) : (
@@ -57,10 +58,10 @@ export function ConflictList({ conflicts, busy, onChoose }: { conflicts: Conflic
             {more && <p className="mt-1 text-ink-secondary">{t('sync.otherDiffer')}</p>}
             <div className="mt-3 flex flex-wrap gap-2">
               <Button type="button" size="sm" variant="outline" disabled={busy} data-testid="conflict-keep-local" onClick={() => onChoose(c, 'mine')}>
-                {t('sync.keepMine')}
+                {t(older ? 'syncAttention.drop' : 'sync.keepMine')}
               </Button>
               <Button type="button" size="sm" variant="outline" disabled={busy} data-testid="conflict-keep-server" onClick={() => onChoose(c, 'theirs')}>
-                {t('sync.keepTheirs')}
+                {t(older ? 'syncAttention.take' : 'sync.keepTheirs')}
               </Button>
               {canKeepBoth(c, mine) && (
                 <Button type="button" size="sm" variant="outline" disabled={busy} data-testid="conflict-keep-both" onClick={() => onChoose(c, 'both')}>

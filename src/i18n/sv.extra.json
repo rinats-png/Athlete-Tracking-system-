@@ -717,7 +717,9 @@
       "people_one": "{{count}} person",
       "people_other": "{{count}} personer",
       "mixedAxes": "Urvalet innehåller olika idrotter, så jämförelsen görs på de allmänna axlarna."
-    }
+    },
+    "deleteTeamOwner": "Du kan radera personer permanent i laghanteringen längre ned.",
+    "deleteTeamMember": "Bara ägaren kan radera personer i laget, i laghanteringen. Du kan arkivera dem här."
   },
   "profile": {
     "title": "Profil",
@@ -1476,11 +1478,17 @@
     },
     "self": {
       "title": "Vilken post i laget är du?",
-      "body": "Det avgör vem dina hälsodata och återkallade samtycken hör till. Ditt svar gäller på alla dina enheter och kan inte ändras. Är du osäker, låt frågan stå öppen och hör med laget.",
+      "body": "Det avgör vem dina hälsouppgifter och återkallelser kopplas till. Du kan inte ändra svaret själv efteråt, bara anmäla att det är fel. Är du osäker, lämna frågan öppen och red ut det i laget.",
       "since": "skapad {{date}}",
       "nobody": "Ingen av dem",
       "confirm": "Spara svaret",
-      "failed": "Det gick inte: Servern kunde inte nås, eller så hör posten redan till någon annan. Inget har kopplats."
+      "failed": "Det gick inte: Servern kunde inte nås, eller så hör posten redan till någon annan. Inget har kopplats.",
+      "is": "Din post i laget: {{name}}",
+      "isNobody": "Det finns ingen post för dig i laget.",
+      "wrong": "Det stämmer inte",
+      "wrongHint": "Stämmer det inte pausar KYDON synkroniseringen av dina hälsodata på den här enheten. Bara operatören kan rätta det, efter att ha kontrollerat vem du är. Inget går förlorat på den här enheten.",
+      "disputed": "Du har sagt att det inte stämmer. Synkroniseringen av dina hälsodata är pausad på den här enheten: inget skickas, hämtas eller raderas, och även återkallelser väntar.",
+      "right": "Det stämmer ändå"
     },
     "key": {
       "title": "Nyckel och andrakopia",
@@ -1517,7 +1525,12 @@
       "dropYes": "Radera från servern",
       "failed": "Det gick inte. Försök igen.",
       "kept_one": "Allt är inte synkroniserat än: en kopia väntar på ditt beslut (Profil, Synkronisering)",
-      "kept_other": "Allt är inte synkroniserat än: {{count}} kopior väntar på ditt beslut (Profil, Synkronisering)"
+      "kept_other": "Allt är inte synkroniserat än: {{count}} kopior väntar på ditt beslut (Profil, Synkronisering)",
+      "withdrawn": "Serverkopian återkallad {{date}}. Sedan dess tar servern inte emot något från någon enhet. Dina data på den här enheten finns kvar.",
+      "withdrawnEmpty": "Bekräftat av servern: där finns inget kvar.",
+      "withdrawnLeft": "Poster eller delningar kvar på servern: {{count}}",
+      "allow": "Samtyck igen och tillåt serverkopian",
+      "withdrawnMarkers": "Av tidigare raderade poster behåller servern bara en kod utan innehåll, så att de inte dyker upp igen: {{count}}"
     },
     "poses": {
       "frontRelaxed": "Framifrån, avslappnad",
@@ -1771,7 +1784,33 @@
     },
     "selfNotice": "Din egen profil ingår i lagets data: tränare i laget kan se dina egna prestationsdata.",
     "selfConfirm": "Jag vill dela det.",
-    "selfCarry": "Tar du med dina data ser laget även din egen profil."
+    "selfCarry": "Tar du med dina data ser laget även din egen profil.",
+    "removeTitle": "Radera personer permanent",
+    "removeHint": "Bara du som ägare kan radera personer ur lagets data. Vill du bara dölja någon räcker arkivet.",
+    "removePick": "Välj person",
+    "deleted": {
+      "title": "Raderat av tränare",
+      "hint": "Träningsposter, resultat, tester och planer som en tränare raderar i lagets data sparas i {{count}} dagar för dig som ägare. Fritext, foton och hälsouppgifter sparas inte: de försvinner direkt.",
+      "unread": "Det gick inte att kontrollera om något finns här.",
+      "retry": "Kontrollera igen",
+      "entry": "Post",
+      "dates": "Raderat {{from}}, sparas till {{until}}",
+      "hidden": "Hälsorelaterade uppgifter ingår. Utan ditt samtycke visar KYDON dem inte här.",
+      "waits": "Det hör till en post som själv är raderad. Återställ den först.",
+      "restore": "Återställ",
+      "restoreAll": "Återställ allt",
+      "finalize": "Radera för gott …",
+      "finalizeAll": "Radera allt för gott …",
+      "ask": "Innehållet raderas direkt och kan sedan inte återställas.",
+      "askAll": "Allt som tränare har raderat för den här personen tas bort direkt och kan sedan inte återställas.",
+      "restored": "Återställt. Det som har matats in under tiden är oförändrat.",
+      "finalized": "Raderat för gott.",
+      "none": "Här fanns inget kvar. Inget har ändrats.",
+      "gone": "Personen är raderad. Det går att återställa först när personen finns igen.",
+      "failed": "Inget tydligt svar från servern. Se vad som står kvar nedan innan du försöker igen.",
+      "more": "Fler, visas inte här: {{count}}",
+      "pages": "Det finns mer. Resten visas när du har bestämt här."
+    }
   },
   "metric": {
     "algorithm": "Beräkning: {{algorithm}} · version {{version}}",
@@ -4911,7 +4950,9 @@
     "grant": "Samtyck uttryckligen",
     "grantCoach": "Bekräfta och synka",
     "withdrawButton": "Återkalla samtycke",
-    "cancel": "Avbryt"
+    "cancel": "Avbryt",
+    "proofEmpty": "Bekräftat av servern: inget av det finns kvar i dina data.",
+    "proofLeft": "Kvar på servern: {{count}}. Nästa synkronisering tar bort det."
   },
   "workout": {
     "running": "Pågår · {{time}}",
@@ -8195,5 +8236,64 @@
   "push": {
     "offer": "Push är av på den här enheten sedan du loggade ut här. Du kan också slå på det senare under ”Påminnelser”.",
     "offerLater": "Inte nu"
+  },
+  "wrongPerson": {
+    "title": "Person i fel konto",
+    "intro": "Finns någon här som hör till ett annat konto? Bara operatören kan rätta det, efter att ha kontrollerat identitet och behörighet. Appen flyttar ingen och slår inte ihop någon.",
+    "open": "Ingen åtkomst till det andra kontot? Anmäl",
+    "pauseHint": "Pausa synkroniseringen först. Då ändrar den här enheten inget mer i kontot förrän det är utrett. Inget raderas, och det går att fortsätta mäta.",
+    "pause": "Pausa synkroniseringen på den här enheten",
+    "paused": "Synkroniseringen är avstängd på den här enheten. Kopian i kontot förblir som den är. Slå på den igen ovan under synkronisering när det är utrett.",
+    "pick": "Välj person",
+    "report": "Skicka de här uppgifterna till operatören. De innehåller inget namn och inget om hälsa. Operatören återkommer för att kontrollera din identitet och behörighet.",
+    "subject": "Fel personkoppling",
+    "account": "Kontots id: {{id}}",
+    "person": "Personens id: {{id}}",
+    "copy": "Kopiera uppgifterna",
+    "copied": "Kopierat.",
+    "mail": "Skriv e-post",
+    "contact": "Kontakt i impressum"
+  },
+  "personMove": {
+    "intro": "Om båda kontona är åtkomliga ansöker ni om flytten här: det nuvarande kontot ger en kod, det rätta lämnar in ansökan. Sedan kontrollerar och beslutar operatören. Fram till dess ändras inget.",
+    "offerTitle": "Lämna från det här kontot",
+    "pick": "Välj person",
+    "health": "Hälsouppgifter följer inte med. Efter flytten försvinner personen från det här kontots enheter: exportera först det du vill behålla.",
+    "dropHealth": "Radera samtidigt personens hälsouppgifter på servern. Utan den här bocken stoppas flytten så länge det finns några där.",
+    "offer": "Skapa kod",
+    "codeHint": "Ge koden bara till rätt konto. Den gäller en gång, till {{date}}. Inget ändras förrän operatören har beslutat.",
+    "cancel": "Dra tillbaka erbjudandet",
+    "code": "Kod från det andra kontot",
+    "look": "Visa",
+    "found": "”{{name}}”, träningsposter: {{count}}. Ansök om flytten bara om personen hör till det här kontot.",
+    "done": "Ansökt: ”{{name}}”. Operatören kontrollerar nu. Inget har flyttats ännu.",
+    "problem": {
+      "sync": "Synkroniseringen måste först bli klar utan öppna punkter. Inget har ändrats.",
+      "gone": "Personen finns inte längre där. Inget har ändrats.",
+      "code": "Koden är fel, har gått ut eller är redan använd.",
+      "same": "Det är ditt eget erbjudande. Koden hör hemma i det andra kontot.",
+      "team": "Du arbetar i ett lags data. Bara den som arbetar i sina egna data kan ansöka.",
+      "person": "Samma person finns redan här. Inget slås ihop: bestäm först vilken post som gäller.",
+      "health": "Det andra kontot har fortfarande hälsouppgifter om personen. Någon där måste avgöra om de ska raderas.",
+      "held": "I det andra kontot är något om personen fortfarande obeslutat. Det måste redas ut där först.",
+      "consent": "Till personen hör hälsorelaterade uppgifter, och det finns inget giltigt samtycke för det här kontot. Inget har ändrats.",
+      "place": "Det fanns ingen ledig plats här. Försök igen.",
+      "unavailable": "Servern erbjuder inte detta ännu. Inget har ändrats.",
+      "failed": "Inget tydligt svar från servern. Synkronisera och kontrollera innan du försöker igen."
+    },
+    "onlyHere": "Efter flytten finns personen bara i det här kontot. Raderas det finns personen ingenstans.",
+    "sensitive": "Till personen hör hälsorelaterade uppgifter. Du kan bara ansöka om du samtycker för det här kontot.",
+    "requestTitle": "Ansök för det här kontot",
+    "request": "Ansök om flytt",
+    "status": "Flyttar",
+    "someone": "Person från ett annat konto",
+    "takeBack": "Dra tillbaka",
+    "state": {
+      "offered": "Kod skapad, gäller till {{date}}",
+      "waiting": "väntar på operatörens kontroll, senast till {{date}}",
+      "moved": "flyttad",
+      "rejected": "avslagen, inget har ändrats",
+      "expired": "gick ut utan beslut, inget har ändrats"
+    }
   }
 }

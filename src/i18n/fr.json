@@ -1886,7 +1886,7 @@
   "syncAttention": {
     "signedOut": "Ta connexion a expiré. La mesure continue sur cet appareil ; la synchronisation reprend après une nouvelle connexion.",
     "otherAccount": "Les données d’un autre compte se trouvent encore sur cet appareil. Elles n’ont pas pu être mises de côté, il n’y a donc pas de place ici pour les tiennes. Ce que tu saisis reste sur cet appareil dans une copie pour toi. Rien n’est synchronisé ici.",
-    "conflict": "Une entrée a été modifiée différemment sur deux appareils. Les deux versions sont conservées — décide dans le profil.",
+    "conflict": "Une décision t’attend : au moins une entrée existe en deux versions. Les deux sont conservées, et rien n’est repris ni supprimé sans toi.",
     "signIn": "Se reconnecter",
     "open": "Voir la synchronisation",
     "unreadable": "Une partie des données de ton compte n’a pas pu être lue et manque sur cet appareil. Elle y reste inchangée ; tout le reste est synchronisé.",
@@ -1902,10 +1902,14 @@
     "unsentDeleted": "Un athlète a été supprimé sur un autre appareil. Les données qui n’existaient qu’ici sont enregistrées sur cet appareil.",
     "older": "Ancienne app",
     "olderBody": "Cette modification vient d’un appareil avec une ancienne version de l’app. Elle ne s’applique pas encore dans ton compte : décide si elle doit être reprise.",
-    "olderGone": "L’entrée n’existe plus ici, mais un appareil avec une ancienne version de l’app l’a modifiée. « Ma version » la laisse supprimée, « l’autre version » la rétablit avec cette modification.",
-    "olderUnknown": "Est-ce que cela appartient à cette personne ? L’entrée vient d’un appareil avec une ancienne version de l’app et n’existe pas dans le compte. Elle appartenait peut-être à une personne supprimée ici. « L’autre version » l’ajoute, « ma version » la supprime.",
+    "olderGone": "L’entrée n’existe plus ici, mais un appareil avec une ancienne version de l’app l’a modifiée. « Écarter » la laisse supprimée, « Reprendre » la rétablit avec cette modification.",
+    "olderPartly": "Cette version comporte des données liées à la santé. Sans ton consentement, KYDON ne les affiche pas ici et « Reprendre » les laisse de côté. Pour les voir, autorise d’abord leur synchronisation dans ton profil, sous « Données ».",
+    "olderUnknown": "Est-ce que cela appartient à cette personne ? L’entrée vient d’un appareil avec une ancienne version de l’app et n’existe pas dans le compte. Elle appartenait peut-être à une personne supprimée ici. « Reprendre » l’ajoute, « Écarter » la supprime.",
     "ownerOnly": "« {{name}} » est supprimé sur cet appareil, mais existe encore dans l’équipe : seul le propriétaire de l’équipe peut supprimer définitivement cette personne. Tout le reste continue à se synchroniser.",
-    "bringBack": "Rétablir sur cet appareil"
+    "bringBack": "Rétablir sur cet appareil",
+    "take": "Reprendre",
+    "drop": "Écarter",
+    "later": "Décider plus tard"
   },
   "quickStart": {
     "title": "C’est parti — sans plan",

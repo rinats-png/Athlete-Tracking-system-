@@ -717,7 +717,9 @@
       "people_one": "{{count}} person",
       "people_other": "{{count}} personer",
       "mixedAxes": "Utvalget har ulike idretter, så sammenligningen bruker de generelle aksene."
-    }
+    },
+    "deleteTeamOwner": "Du kan slette personer permanent i lagadministrasjonen lenger ned.",
+    "deleteTeamMember": "Bare eieren kan slette personer i laget, i lagadministrasjonen. Du kan arkivere dem her."
   },
   "profile": {
     "title": "Profil",
@@ -1476,11 +1478,17 @@
     },
     "self": {
       "title": "Hvilken oppføring i laget er du?",
-      "body": "Det avgjør hvem helsedataene dine og tilbaketrukne samtykker hører til. Svaret gjelder på alle enhetene dine og kan ikke endres. Er du usikker, la spørsmålet stå åpent og hør med laget.",
+      "body": "Dette avgjør hvem helseopplysningene og tilbaketrekkingene dine knyttes til. Du kan ikke endre svaret selv etterpå, bare melde at det er feil. Er du usikker, la spørsmålet stå åpent og avklar det i laget.",
       "since": "opprettet {{date}}",
       "nobody": "Ingen av dem",
       "confirm": "Lagre svaret",
-      "failed": "Det gikk ikke: Serveren kunne ikke nås, eller oppføringen hører allerede til noen andre. Ingenting er tilknyttet."
+      "failed": "Det gikk ikke: Serveren kunne ikke nås, eller oppføringen hører allerede til noen andre. Ingenting er tilknyttet.",
+      "is": "Din oppføring i laget: {{name}}",
+      "isNobody": "Det finnes ingen oppføring for deg i laget.",
+      "wrong": "Dette stemmer ikke",
+      "wrongHint": "Er det feil, stopper KYDON synkroniseringen av helsedataene dine på denne enheten. Bare operatøren kan rette det, etter å ha kontrollert hvem du er. Ingenting går tapt på denne enheten.",
+      "disputed": "Du har sagt at dette er feil. Synkroniseringen av helsedataene dine er satt på pause på denne enheten: Ingenting sendes, hentes eller slettes, og tilbaketrekkinger venter også.",
+      "right": "Det stemmer likevel"
     },
     "key": {
       "title": "Nøkkel og andrekopi",
@@ -1517,7 +1525,12 @@
       "dropYes": "Slett fra serveren",
       "failed": "Det gikk ikke. Prøv igjen.",
       "kept_one": "Ikke alt er synkronisert ennå: én kopi venter på avgjørelsen din (Profil, Synkronisering)",
-      "kept_other": "Ikke alt er synkronisert ennå: {{count}} kopier venter på avgjørelsen din (Profil, Synkronisering)"
+      "kept_other": "Ikke alt er synkronisert ennå: {{count}} kopier venter på avgjørelsen din (Profil, Synkronisering)",
+      "withdrawn": "Serverkopien trukket tilbake {{date}}. Siden da tar serveren ikke imot noe fra noen enhet. Dataene dine på denne enheten blir.",
+      "withdrawnEmpty": "Bekreftet av serveren: der ligger det ingenting igjen.",
+      "withdrawnLeft": "Oppføringer eller delinger igjen på serveren: {{count}}",
+      "allow": "Samtykk igjen og tillat serverkopien",
+      "withdrawnMarkers": "Av tidligere slettede oppføringer beholder serveren bare en kode uten innhold, så de ikke dukker opp igjen: {{count}}"
     },
     "poses": {
       "frontRelaxed": "Forfra, avslappet",
@@ -1771,7 +1784,33 @@
     },
     "selfNotice": "Din egen profil er en del av lagets data: trenere i laget kan se dine egne prestasjonsdata.",
     "selfConfirm": "Jeg vil dele dette.",
-    "selfCarry": "Tar du med deg dataene dine, ser laget også din egen profil."
+    "selfCarry": "Tar du med deg dataene dine, ser laget også din egen profil.",
+    "removeTitle": "Slett personer permanent",
+    "removeHint": "Bare du som eier kan slette personer fra lagets data. Vil du bare skjule noen, holder det med arkivet.",
+    "removePick": "Velg person",
+    "deleted": {
+      "title": "Slettet av trenere",
+      "hint": "Treningsoppføringer, resultater, tester og planer som en trener sletter i lagets data, beholdes i {{count}} dager for deg som eier. Fritekst, bilder og helseopplysninger beholdes ikke: De er borte med en gang.",
+      "unread": "Det var ikke mulig å sjekke om det ligger noe her.",
+      "retry": "Sjekk igjen",
+      "entry": "Oppføring",
+      "dates": "Slettet {{from}}, beholdes til {{until}}",
+      "hidden": "Helserelaterte opplysninger hører med. Uten ditt samtykke viser ikke KYDON dem her.",
+      "waits": "Det hører til en oppføring som selv er slettet. Gjenopprett den først.",
+      "restore": "Gjenopprett",
+      "restoreAll": "Gjenopprett alt",
+      "finalize": "Slett for godt …",
+      "finalizeAll": "Slett alt for godt …",
+      "ask": "Innholdet slettes med en gang og kan ikke gjenopprettes etterpå.",
+      "askAll": "Alt trenere har slettet for denne personen, fjernes med en gang og kan ikke gjenopprettes etterpå.",
+      "restored": "Gjenopprettet. Det som er lagt inn i mellomtiden, er uendret.",
+      "finalized": "Slettet for godt.",
+      "none": "Her var det ingenting igjen. Ingenting er endret.",
+      "gone": "Personen er slettet. Du kan først gjenopprette når personen er tilbake.",
+      "failed": "Ikke noe klart svar fra serveren. Se hva som fortsatt står nedenfor før du prøver igjen.",
+      "more": "Flere, ikke vist her: {{count}}",
+      "pages": "Det finnes mer. Resten vises når du har bestemt deg her."
+    }
   },
   "metric": {
     "algorithm": "Beregning: {{algorithm}} · versjon {{version}}",
@@ -4911,7 +4950,9 @@
     "grant": "Gi uttrykkelig samtykke",
     "grantCoach": "Bekreft og synkroniser",
     "withdrawButton": "Trekk tilbake samtykke",
-    "cancel": "Avbryt"
+    "cancel": "Avbryt",
+    "proofEmpty": "Bekreftet av serveren: ingenting av det er igjen i dataene dine.",
+    "proofLeft": "Fortsatt på serveren: {{count}}. Neste synkronisering fjerner det."
   },
   "workout": {
     "running": "Pågår · {{time}}",
@@ -8195,5 +8236,64 @@
   "push": {
     "offer": "Push har vært av på denne enheten siden du logget ut her. Du kan også slå det på senere under «Påminnelser».",
     "offerLater": "Ikke nå"
+  },
+  "wrongPerson": {
+    "title": "Person i feil konto",
+    "intro": "Står det noen her som hører til en annen konto? Bare operatøren kan rette det, etter å ha kontrollert identitet og tillatelse. Appen flytter ingen og slår ingen sammen.",
+    "open": "Ikke tilgang til den andre kontoen? Meld fra",
+    "pauseHint": "Stopp først synkroniseringen. Da endrer ikke denne enheten mer i kontoen før det er avklart. Ingenting slettes, og du kan fortsatt måle.",
+    "pause": "Stopp synkroniseringen på denne enheten",
+    "paused": "Synkroniseringen er slått av på denne enheten. Kopien i kontoen forblir som den er. Slå den på igjen ovenfor under synkronisering når det er avklart.",
+    "pick": "Velg person",
+    "report": "Send disse opplysningene til operatøren. De inneholder ikke navn og ingenting om helse. Operatøren tar kontakt for å kontrollere identiteten og tillatelsen din.",
+    "subject": "Feil persontilknytning",
+    "account": "Kontoens id: {{id}}",
+    "person": "Personens id: {{id}}",
+    "copy": "Kopier opplysningene",
+    "copied": "Kopiert.",
+    "mail": "Skriv e-post",
+    "contact": "Kontakt i impressum"
+  },
+  "personMove": {
+    "intro": "Er begge kontoene tilgjengelige, søker dere om flyttingen her: Den nåværende kontoen gir en kode, den riktige sender søknaden. Deretter kontrollerer og avgjør operatøren. Frem til da endres ingenting.",
+    "offerTitle": "Gi fra denne kontoen",
+    "pick": "Velg person",
+    "health": "Helseopplysninger flyttes ikke med. Etter flyttingen forsvinner personen fra enhetene til denne kontoen: eksporter først det du vil beholde.",
+    "dropHealth": "Slett samtidig personens helseopplysninger på serveren. Uten denne haken stopper flyttingen så lenge det ligger noen der.",
+    "offer": "Lag kode",
+    "codeHint": "Gi koden bare til riktig konto. Den gjelder én gang, til {{date}}. Ingenting endres før operatøren har bestemt.",
+    "cancel": "Trekk tilbake tilbudet",
+    "code": "Kode fra den andre kontoen",
+    "look": "Se",
+    "found": "«{{name}}», treningsoppføringer: {{count}}. Søk bare om flytting hvis personen hører til denne kontoen.",
+    "done": "Søkt: «{{name}}». Operatøren kontrollerer nå. Ingenting er flyttet ennå.",
+    "problem": {
+      "sync": "Synkroniseringen må først fullføres uten åpne punkter. Ingenting er endret.",
+      "gone": "Personen er ikke der lenger. Ingenting er endret.",
+      "code": "Koden er feil, utløpt eller allerede brukt.",
+      "same": "Dette er ditt eget tilbud. Koden hører til i den andre kontoen.",
+      "team": "Du arbeider i dataene til et lag. Bare den som arbeider i egne data, kan søke.",
+      "person": "Samme person finnes allerede her. Ingenting slås sammen: avgjør først hvilken oppføring som gjelder.",
+      "health": "Den andre kontoen har fortsatt helseopplysninger om personen. Noen der må avgjøre om de skal slettes.",
+      "held": "I den andre kontoen er noe om personen fortsatt uavklart. Det må avklares der først.",
+      "consent": "Til personen hører helserelaterte opplysninger, og det finnes ikke noe gyldig samtykke for denne kontoen. Ingenting er endret.",
+      "place": "Det var ingen ledig plass her. Prøv igjen.",
+      "unavailable": "Serveren tilbyr ikke dette ennå. Ingenting er endret.",
+      "failed": "Ikke noe klart svar fra serveren. Synkroniser og kontroller før du prøver igjen."
+    },
+    "onlyHere": "Etter flyttingen finnes personen bare i denne kontoen. Slettes den, finnes personen ingen steder.",
+    "sensitive": "Til personen hører helserelaterte opplysninger. Du kan bare søke hvis du samtykker for denne kontoen.",
+    "requestTitle": "Søk for denne kontoen",
+    "request": "Søk om flytting",
+    "status": "Flyttinger",
+    "someone": "Person fra en annen konto",
+    "takeBack": "Trekk tilbake",
+    "state": {
+      "offered": "Kode opprettet, gjelder til {{date}}",
+      "waiting": "venter på operatørens kontroll, senest til {{date}}",
+      "moved": "flyttet",
+      "rejected": "avslått, ingenting er endret",
+      "expired": "utløpt uten avgjørelse, ingenting er endret"
+    }
   }
 }

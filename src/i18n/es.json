@@ -1886,7 +1886,7 @@
   "syncAttention": {
     "signedOut": "Tu sesión ha caducado. Sigues midiendo en este dispositivo; la sincronización se reanuda al iniciar sesión de nuevo.",
     "otherAccount": "En este dispositivo siguen estando los datos de otra cuenta. No se han podido apartar, así que aquí no hay sitio para los tuyos. Lo que introduzcas se queda en este dispositivo como copia para ti. Aquí no se sincroniza nada.",
-    "conflict": "Una entrada se modificó de forma distinta en dos dispositivos. Se conservan ambas versiones: decide en el perfil.",
+    "conflict": "Hay algo pendiente de tu decisión: al menos una entrada tiene dos versiones. Se conservan ambas y nada se adopta ni se borra sin ti.",
     "signIn": "Iniciar sesión de nuevo",
     "open": "Ir a la sincronización",
     "unreadable": "Una parte de los datos de tu cuenta no se pudo leer y falta en este dispositivo. Allí sigue intacta; todo lo demás está sincronizado.",
@@ -1902,10 +1902,14 @@
     "unsentDeleted": "Se eliminó un atleta en otro dispositivo. Los datos que solo estaban aquí están guardados en este dispositivo.",
     "older": "App anterior",
     "olderBody": "Este cambio viene de un dispositivo con una versión anterior de la app. Todavía no se aplica en tu cuenta: decide si se adopta.",
-    "olderGone": "La entrada ya no existe aquí, pero un dispositivo con una versión anterior de la app la modificó. «Mi versión» la deja eliminada; «la otra versión» la recupera con ese cambio.",
-    "olderUnknown": "¿Pertenece esto a esta persona? La entrada llegó de un dispositivo con una app más antigua y no existe en la cuenta. Quizá pertenecía a alguien que se eliminó aquí. «La otra versión» la añade, «mi versión» la descarta.",
+    "olderGone": "La entrada ya no existe aquí, pero un dispositivo con una versión anterior de la app la modificó. «Descartar» la deja eliminada; «Adoptar» la recupera con ese cambio.",
+    "olderPartly": "Esta versión incluye datos relacionados con la salud. Sin tu consentimiento, KYDON no los muestra aquí y «Adoptar» los omite. Para verlos, permite antes su sincronización en tu perfil, en «Datos».",
+    "olderUnknown": "¿Pertenece esto a esta persona? La entrada llegó de un dispositivo con una app más antigua y no existe en la cuenta. Quizá pertenecía a alguien que se eliminó aquí. «Adoptar» la añade, «Descartar» la omite.",
     "ownerOnly": "«{{name}}» está eliminado en este dispositivo, pero sigue en el equipo: solo el propietario del equipo puede eliminar definitivamente a esta persona. Todo lo demás se sigue sincronizando.",
-    "bringBack": "Recuperar en este dispositivo"
+    "bringBack": "Recuperar en este dispositivo",
+    "take": "Adoptar",
+    "drop": "Descartar",
+    "later": "Decidir más tarde"
   },
   "quickStart": {
     "title": "Empieza ya — sin plan",

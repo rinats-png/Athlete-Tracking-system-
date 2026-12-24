@@ -13,7 +13,7 @@ import { markEntriesGone } from '../src/lib/health/sync'
  * Was `syncKern.ts` vom Abgleich bündelt: der unveränderte Quelltext der App.
  * Kein Prüffall und kein Teil des Baus.
  */
-export { chooseSelf, countPending, resolveConflict, syncOnce, takeBackDeletion, waitingForOwner } from '../src/lib/supabase/sync'
+export { chooseSelf, disputeSelf, countPending, resolveConflict, syncOnce, takeBackDeletion, waitingForOwner } from '../src/lib/supabase/sync'
 export { claimStore, leaveDeletions, markAthleteDeleted, openTabFor, readSyncState, unmarkAthleteDeleted } from '../src/lib/supabase/syncState'
 export { aiConsentState, grantAiConsent, retryPendingWithdrawal, withdrawAiConsent } from '../src/lib/aiConsent'
 export * as nebenwege from './ausgehendEingang'
@@ -64,3 +64,8 @@ export function beantworteFehlende(athleteId: string, holen: boolean, umgestellt
   localStorage.setItem('kydon.data.v1', JSON.stringify({ ...before, athletes: before.athletes.map((a) => (a.id === athleteId ? markEntriesGone(a, drop.map((m) => m.entryId), new Date().toISOString()) : a)) }))
 }
 export { storedText } from '../src/lib/store/localStore'
+export { dropHealthOnServer } from '../src/lib/supabase/healthSync'
+export { allowHealth, readHealthProof } from '../src/lib/supabase/healthWithdrawal'
+export { moveState, previewMove, requestPerson } from '../src/lib/supabase/personMove'
+export { answerSelf } from '../src/lib/supabase/healthSelf'
+export { decideTrainerDeleted, readTrainerDeleted } from '../src/lib/supabase/trainerDeleted'
