@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { getHealthKey } from '@/lib/store/backup'
+import { getHealthKey } from '@/lib/store/healthKeyStore'
 import { decryptJson, encryptJson, opaqueId, type HealthKeys } from '@/lib/health/crypto'
 import { asStored, metaData, metaOf, withdrawalsOnly } from '@/lib/health/sync'
 import type { StoredData } from '@/lib/store/localStore'
@@ -7,6 +7,7 @@ import { getSupabase } from './client'
 import { deviceId } from './device'
 import { readMemory, remember } from './healthMemory'
 import { keyStands } from './healthMetaRow'
+import { localId, rowId, standing, teamPool } from './healthRowId'
 import { readHealthRun, writeHealthRun } from './healthRun'
 import { mayLeave, type Outgoing } from './outgoing'
 import { storedUser } from './session'
@@ -81,23 +82,41 @@ export async function gonePeople({ supabase, uid, read }: Scope, ids: string[]):
   return new Set(ids.filter((id) => (here.has(id) ? documents.get(id) === false && !back.has(id) : documents.get(id) === false || (deleted.has(id) && !documents.has(id)))))
 }
 
+/**
+ * Aus dem Team gelöscht heisst nicht aus dem eigenen Bestand: Wer ihn mitgenommen hat, hat dort dieselbe Person noch,
+ * und die Zeilen gehören zu ihr. `null`: keine Antwort.
+ */
+async function livingAtHome({ supabase, uid }: Scope, ids: string[]): Promise<Set<string> | null> {
+  const living = new Set<string>()
+  if (!teamPool()) return living
+  for (const group of groups(ids)) {
+    const { data, error } = await supabase.from('athlete_documents').select('athlete_id').eq('owner_id', uid).is('deleted_at', null).in('athlete_id', group.map((id) => rowId(id)))
+    if (error || !data) return null
+    for (const row of data) living.add(String(row.athlete_id))
+  }
+  return living
+}
+
 /** Die Zeilen dieser gelöschten Personen räumen. `false`: es blieb etwas offen. */
 export async function clearPeople(scope: Scope, ids: string[], unlock: () => Promise<HealthKeys | null | 'failed'>): Promise<boolean> {
   const { supabase, uid, read, holds } = scope
-  const absent = ids.filter((id) => !read().athletes.some((a) => a.id === id))
+  const missing = ids.filter((id) => !read().athletes.some((a) => a.id === id))
+  const home = await livingAtHome(scope, missing)
+  if (!home) return false
+  const absent = missing.filter((id) => !home.has(rowId(id)))
   if (absent.length === 0) return true
   let key: HealthKeys | null | undefined
   let metaId: string | null = null
 
   /** Ohne Schlüssel: alles vermerken, nichts entfernen. */
   const bury = async (id: string): Promise<boolean> => {
-    const { error } = await scope.send((db) => db.from('health_entries').update({ deleted_at: new Date().toISOString(), device_id: deviceId() }).eq('owner_id', uid).eq('athlete_id', id).is('deleted_at', null))
+    const { error } = await scope.send((db) => db.from('health_entries').update({ deleted_at: new Date().toISOString(), device_id: deviceId() }).eq('owner_id', uid).eq('athlete_id', rowId(id)).is('deleted_at', null))
     return !error && holds()
   }
 
   const clear = async (id: string): Promise<boolean> => {
     if (!key || !metaId) return bury(id)
-    const { data, error } = await supabase.from('health_entries').select('payload, updated_at, deleted_at').eq('owner_id', uid).eq('athlete_id', id).eq('entry_id', metaId)
+    const { data, error } = await supabase.from('health_entries').select('payload, updated_at, deleted_at').eq('owner_id', uid).eq('athlete_id', rowId(id)).eq('entry_id', metaId)
     if (error || !data) return false
     const row = data[0] as { payload: string; updated_at: string; deleted_at: string | null } | undefined
     const there = row ? metaOf(((await decryptJson(key, row.payload)) as { d?: unknown } | null)?.d) : null
@@ -110,23 +129,23 @@ export async function clearPeople(scope: Scope, ids: string[], unlock: () => Pro
       const buried = { payload, deleted_at: row?.deleted_at ?? new Date().toISOString(), device_id: deviceId() }
       const entry_id = metaId
       const wrote = row
-        ? await scope.send((db) => db.from('health_entries').update(buried).eq('owner_id', uid).eq('athlete_id', id).eq('entry_id', entry_id).eq('updated_at', row.updated_at).select('updated_at'))
+        ? await scope.send((db) => db.from('health_entries').update(buried).eq('owner_id', uid).eq('athlete_id', rowId(id)).eq('entry_id', entry_id).eq('updated_at', row.updated_at).select('updated_at'))
         : await scope.send((db) =>
-            db.from('health_entries').upsert({ owner_id: uid, athlete_id: id, entry_id, ...buried }, { onConflict: 'owner_id,athlete_id,entry_id', ignoreDuplicates: true }).select('updated_at'),
+            db.from('health_entries').upsert({ owner_id: uid, athlete_id: rowId(id), entry_id, ...buried }, { onConflict: 'owner_id,athlete_id,entry_id', ignoreDuplicates: true }).select('updated_at'),
           )
       if (wrote.error || !wrote.data?.[0]) return false
       at = String(wrote.data[0].updated_at)
     }
-    const { error: failed } = await scope.send((db) => db.from('health_entries').delete().eq('owner_id', uid).eq('athlete_id', id).is('deleted_at', null))
+    const { error: failed } = await scope.send((db) => db.from('health_entries').delete().eq('owner_id', uid).eq('athlete_id', rowId(id)).is('deleted_at', null))
     if (failed) return false
     if (row?.deleted_at) {
       const { deleted_at, updated_at } = row
       const entry_id = metaId
       // Mit ihr zusammen als gelöscht vermerkt, ohne dass ihr Inhalt geleert wurde (`bury`).
-      const { error: left } = await scope.send((db) => db.from('health_entries').delete().eq('owner_id', uid).eq('athlete_id', id).eq('deleted_at', deleted_at).neq('entry_id', entry_id))
+      const { error: left } = await scope.send((db) => db.from('health_entries').delete().eq('owner_id', uid).eq('athlete_id', rowId(id)).eq('deleted_at', deleted_at).neq('entry_id', entry_id))
       if (left) return false
       // Nichts festzuhalten: dann geht auch sie.
-      if (!keep && (await scope.send((db) => db.from('health_entries').delete().eq('owner_id', uid).eq('athlete_id', id).eq('entry_id', entry_id).eq('updated_at', updated_at))).error) return false
+      if (!keep && (await scope.send((db) => db.from('health_entries').delete().eq('owner_id', uid).eq('athlete_id', rowId(id)).eq('entry_id', entry_id).eq('updated_at', updated_at))).error) return false
     }
     if (!holds()) return false
     // Was hier als gelöscht bekannt war, bleibt gemerkt: bringt eine Sicherung es zurück, war das Absicht.
@@ -140,9 +159,9 @@ export async function clearPeople(scope: Scope, ids: string[], unlock: () => Pro
   for (let left = absent.length; ; left--) {
     const open = new Set<string>()
     for (const group of groups(absent)) {
-      const { data, error } = await supabase.from('health_entries').select('athlete_id').eq('owner_id', uid).is('deleted_at', null).in('athlete_id', group)
+      const { data, error } = await supabase.from('health_entries').select('athlete_id').eq('owner_id', uid).is('deleted_at', null).in('athlete_id', group.map((id) => rowId(id)))
       if (error || !data) return false
-      for (const row of data) open.add(String(row.athlete_id))
+      for (const row of data) open.add(localId(String(row.athlete_id)))
     }
     if (key === undefined) {
       const found = await unlock()
@@ -154,9 +173,9 @@ export async function clearPeople(scope: Scope, ids: string[], unlock: () => Pro
       const run = readHealthRun()
       const buried = new Map<string, string>()
       for (const group of groups(absent)) {
-        const { data, error } = await supabase.from('health_entries').select('athlete_id, updated_at').eq('owner_id', uid).eq('entry_id', metaId).in('athlete_id', group)
+        const { data, error } = await supabase.from('health_entries').select('athlete_id, updated_at').eq('owner_id', uid).eq('entry_id', metaId).in('athlete_id', group.map((id) => rowId(id)))
         if (error || !data) return false
-        for (const row of data) buried.set(String(row.athlete_id), String(row.updated_at))
+        for (const row of data) buried.set(localId(String(row.athlete_id)), String(row.updated_at))
       }
       // Eine Zeile, die nicht dieses Gerät so hinterliess, oder ein Widerruf, dessen Zeile jemand anders entfernt hat.
       for (const id of absent) if (buried.has(id) ? run[id]?.meta?.at !== buried.get(id) : run[id]?.gone !== true && (run[id] || readMemory(uid)[id])) open.add(id)
@@ -178,13 +197,14 @@ let cleared = ''
 export async function clearGonePeople(read: () => StoredData): Promise<boolean> {
   const uid = storedUser()?.id
   const epoch = readEpoch()
+  const people = standing()
   if (!uid || !mayLeave('store', uid) || personMarks(read(), true).length === 0) return true
   const marks = personMarks(read(), true)
   const asked = `${uid}/${epoch}/${marks.map((m) => `${m.id}@${m.at}`).join()}`
   if (asked === cleared) return true
   const supabase = await getSupabase()
   if (!supabase) return false
-  const scope = scopeOf(supabase, uid, read, () => readEpoch() === epoch && mayLeave('store', uid))
+  const scope = scopeOf(supabase, uid, read, () => readEpoch() === epoch && standing() === people && mayLeave('store', uid))
   const gone = await gonePeople(scope, marks.map((m) => m.id))
   if (!gone) return false
   const ok = await clearPeople(scope, [...gone], async () => {

@@ -69,7 +69,7 @@ const neuereZweitschrift = (page: Page, version: number, melden: boolean) =>
           const tx = auf.result.transaction('snapshots', 'readwrite')
           const store = tx.objectStore('snapshots')
           const data = { ...JSON.parse(localStorage.getItem(key as string)!), version: v, nurNeu: 'Eintrag der neuen Fassung' }
-          store.put({ savedAt: new Date().toISOString(), data }, 'current')
+          store.put({ savedAt: new Date().toISOString(), data }, `current:${v}`)
           store.put({ text: 'egal', id: 'neu', version: v }, 'overtaken')
           tx.oncomplete = () => {
             auf.result.close()
@@ -86,7 +86,7 @@ const zweitschrift = (page: Page) =>
       new Promise<string>((fertig) => {
         const auf = indexedDB.open('kydon')
         auf.onsuccess = () => {
-          const get = auf.result.transaction('snapshots').objectStore('snapshots').get('current')
+          const get = auf.result.transaction('snapshots').objectStore('snapshots').getAll(IDBKeyRange.bound('current:', 'current:~'))
           get.onsuccess = () => {
             auf.result.close()
             fertig(JSON.stringify(get.result))

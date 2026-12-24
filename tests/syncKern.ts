@@ -22,14 +22,18 @@ export type Kern = typeof import('./syncKernEingang')
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const ABLAGE = '\0ablage'
+const SCHLUESSEL = '\0schluessel'
 
 /** IndexedDB gibt es hier nicht: die Sicherungen liegen am Fenster des Geräts. */
 const ohneIndexedDb: Plugin = {
   name: 'ablage-im-speicher',
   enforce: 'pre',
-  resolveId: (id) => (/(^|\/)backup$/.test(id) ? ABLAGE : null),
+  resolveId: (id) => (/(^|\/)backup$/.test(id) ? ABLAGE : /(^|\/)healthKeyStore$/.test(id) ? SCHLUESSEL : null),
   load: (id) =>
-    id !== ABLAGE
+    id === SCHLUESSEL
+      ? `export const getHealthKey = async () => window.__schluessel ?? null
+         export const putHealthKey = async () => true`
+      : id !== ABLAGE
       ? null
       : `export const writeSnapshot = async (k, d) => { if (window.__seite?.zu) return new Promise(() => {}); if (window.__voll) return false; window.__ablage.set(k, structuredClone(d)); return true }
          export const readSnapshot = async (k) => window.__ablage.get(k) ?? null
@@ -40,9 +44,39 @@ const ohneIndexedDb: Plugin = {
          export const clearBackupNewer = () => {}
          export const isBackupNewer = async () => false
          export const onBackupNewer = () => () => {}
-         export const getHealthKey = async () => window.__schluessel ?? null
-         export const putHealthKey = async () => true
-         export const recoverFromBackup = async () => null`,
+         export const recoverFromBackup = async () => null
+         export const PARKED = 'parked:'
+         export const isSlot = (key) => key === 'current'
+         export const KEY = 'current'
+         export const OWN = 'current:hier'
+         export const isRecord = (value) => value != null && typeof value === 'object' && 'data' in value
+         export const readSlots = (store, take) => { const r = store.get('current'); r.onsuccess = () => take(r.result === undefined ? [] : [['current', r.result]]) }
+         export const clearingOpen = () => false
+         export const dropPendingBackup = () => {}
+         // Eine Transaktion: erst am Ende gilt, was darin geschrieben wurde.
+         export const withSnapshots = (mode, work, failed) => new Promise((resolve) => {
+           if (window.__voll && mode === 'readwrite') return resolve(failed)
+           const all = window.__ablage, draft = new Map(all)
+           let open = 0, result = failed
+           const end = () => {
+             if (mode === 'readwrite') { all.clear(); for (const [k, v] of draft) all.set(k, v) }
+             resolve(result)
+           }
+           const answer = (value) => {
+             const request = { result: value }
+             open++
+             queueMicrotask(() => { request.onsuccess?.(); if (--open === 0) end() })
+             return request
+           }
+           work({
+             get: (k) => answer(structuredClone(draft.get(k))),
+             getKey: (k) => answer(draft.has(k) ? k : undefined),
+             getAllKeys: () => answer([...draft.keys()]),
+             put: (v, k) => { draft.set(k, structuredClone(v)); return answer(k) },
+             delete: (k) => { draft.delete(k); return answer(undefined) },
+           }, (value) => { result = value })
+           if (open === 0) end()
+         })`,
 }
 
 type Fabrik = (fenster: unknown, speicher: Storage, sitzung: Storage, navigator: unknown, fetch: unknown, document: undefined, setTimeout: unknown, setInterval: unknown) => Kern
@@ -325,11 +359,13 @@ export class Geraet {
     return report
   }
 
-  /** «Eigenen Bestand beginnen» vor dem Bestand eines anderen Kontos, wie `beginOwnStore`. */
-  beginOwn() {
-    const { athletes } = this.data
-    this.k.releaseStore(athletes)
-    this.put(this.k.emptyData())
+  /** Ein Konto meldet sich an diesem Gerät an, und sein Platz rückt nach, wie beim Start der App (`store/place.ts`). */
+  async anmelden(user: string): Promise<Geraet> {
+    const d = await Geraet.neu(this.server, null, user, this)
+    if (!(await d.k.settlePlace())) throw new Error('Der Platz liess sich nicht einräumen')
+    if (this.speicher.getItem('kydon.data.v1') == null) d.put(d.k.emptyData())
+    d.k.openTabFor(user)
+    return d
   }
 
   /** Der verschlüsselte Abgleich der Gesundheitsschicht, wie ihn das Gesundheitsprofil auslöst. */
@@ -361,5 +397,7 @@ export class Geraet {
   }
 }
 
-export const person = (id: string, name: string, extra: Partial<StoredAthlete> = {}): StoredAthlete => ({ ...blankStore().athletes[0], id, name, isSelf: id === 'athlete-1', createdAt: '2026-12-01T10:00:00.000Z', ...extra })
+/** Wie in der App hat jede Person ihren eigenen Anlagezeitpunkt, hier fest aus Kennung und Name: An ihm erkennt der Abgleich sie wieder. */
+const angelegt = (wer: string) => new Date(Date.parse('2026-12-01T10:00:00.000Z') + [...wer].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 59_999, 7)).toISOString()
+export const person = (id: string, name: string, extra: Partial<StoredAthlete> = {}): StoredAthlete => ({ ...blankStore().athletes[0], id, name, isSelf: id === 'athlete-1', createdAt: angelegt(`${id}/${name}`), ...extra })
 export const storeOf = (...athletes: StoredAthlete[]): StoredData => ({ ...blankStore(), athletes, activeAthleteId: athletes[0].id })

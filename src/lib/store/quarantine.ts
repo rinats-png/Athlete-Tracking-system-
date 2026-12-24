@@ -29,7 +29,7 @@ export interface StoredQuarantineEntry extends QuarantineEntry {
  * war — lieber die älteren Einträge behalten als alle verlieren.
  *
  * SIE GEHÖRT ZUM BESTAND auf diesem Gerät. Geht er, geht sie; macht er dem eines
- * anderen Kontos Platz, wartet sie auf ihres (`handOverKey`). Ausgegeben wird sie
+ * anderen Kontos Platz, kommt sie mit beiseite (`place.ts`). Ausgegeben wird sie
  * nur dem, dem der Bestand gehört: in den Rohwerten steht auch, was auf den
  * Bildschirmen verborgen ist.
  */

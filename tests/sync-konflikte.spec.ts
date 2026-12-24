@@ -451,6 +451,23 @@ test.describe('Warteschlange und Wiederholung', () => {
     expect(ids(doc(server).results)).toEqual(['r1', 'r2'])
   })
 
+  test('das Netz fällt aus, während das Profil sich aufbaut: es sagt es trotzdem', async ({ browser }) => {
+    const { page } = await device(browser, new FakeServer(), filledStore())
+    await syncRun(page, '/profil')
+    // Der Ausfall kommt nach dem ersten Zeichnen und vor dem Lauscher: das Ereignis hört niemand.
+    await page.addInitScript(() => {
+      let weg = false
+      Object.defineProperty(navigator, 'onLine', { get: () => !weg })
+      const add = window.addEventListener.bind(window) as (type: string, ...rest: unknown[]) => void
+      window.addEventListener = ((type: string, ...rest: unknown[]) => {
+        if (type === 'offline') weg = true
+        add(type, ...rest)
+      }) as typeof window.addEventListener
+    })
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('sync-status')).toHaveAttribute('data-state', 'offline')
+  })
+
   test('mehrfach abgleichen schreibt nichts noch einmal', async ({ browser }) => {
     const { server, a, b } = await pair(browser)
     const before = server.writes.length

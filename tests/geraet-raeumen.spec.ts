@@ -1,6 +1,6 @@
 import { expect, test, type Browser, type Page } from '@playwright/test'
 import { grantConsent } from '../src/domain/health'
-import { AT, FakeServer, TRAINER, USER, device, filledStore } from './syncServer'
+import { AT, FakeServer, TRAINER, USER, device, filledStore, versperren } from './syncServer'
 
 /**
  * Räumen und Sichern, wenn das Fenster dazwischen zugeht (`lib/store/backup.ts`,
@@ -22,7 +22,9 @@ async function open(browser: Browser, owner: string) {
   const store = filledStore()
   store.athletes[0].notes = 'QBESTAND'
   store.athletes[0].health = { ...grantConsent(store.athletes[0].health, 'lab', AT), labs: [LAB] }
-  const { page, context } = await device(browser, server, store, { 'kydon.sync.user': owner, 'kydon.sync.enabled': 'false', 'kydon.unsent.v1': JSON.stringify([{ at: ANDERE, count: 1, user: USER, owner: '', kind: 'entered' }]) }, TRAINER)
+  const { page, context } = await device(browser, server, store, { 'kydon.sync.user': owner, 'kydon.sync.enabled': 'false', versperrt: '1', 'kydon.unsent.v1': JSON.stringify([{ at: ANDERE, count: 1, user: USER, owner: '', kind: 'entered' }]) }, TRAINER)
+  // Der Bestand eines anderen Kontos lässt sich hier nicht beiseitelegen: um das, was dann geschieht, geht es.
+  await versperren(page)
   // Das Räumen leert auch die Marke des Prüfgeräts (`device`): ohne sie legte der Prüfaufbau den Bestand neu an.
   await context.addInitScript(() => {
     const clear = Storage.prototype.clear
@@ -37,7 +39,7 @@ async function open(browser: Browser, owner: string) {
     const db = await new Promise<IDBDatabase>((done) => { const r = indexedDB.open('kydon'); r.onsuccess = () => done(r.result) })
     for (const [name, key, value] of rows) await new Promise<void>((done) => { const tx = db.transaction(name, 'readwrite'); tx.objectStore(name).put(value, key); tx.oncomplete = () => done() })
     db.close()
-  }, [['snapshots', `unsent:${ANDERE}`, { text: 'QANDERE' }], ['healthKeys', TRAINER, 'QSCHLUESSEL']] as [string, string, unknown][])
+  }, [['snapshots', `unsent:${ANDERE}`, { text: 'QANDERE' }], ['snapshots', 'current:52', { savedAt: AT, data: { notes: 'QBESTAND' } }], ['healthKeys', TRAINER, 'QSCHLUESSEL']] as [string, string, unknown][])
   return { page, context }
 }
 async function profile(page: Page) {

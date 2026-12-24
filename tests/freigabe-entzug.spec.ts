@@ -55,18 +55,17 @@ test('ohne Netz vorgemerkt: unter einem anderen Konto geschieht nichts, danach w
   a.plan = null
   expect(server.shares.length).toBe(5)
 
-  const b = await Geraet.neu(server, null, TRAINER, a)
+  let b = await Geraet.neu(server, null, TRAINER, a)
   b.k.openTabFor(TRAINER)
   await retract(b)
-  // B beginnt seinen eigenen Bestand: As Bestand ist nicht mehr auf dem Gerät, die Vormerkung schon.
-  b.k.releaseStore([])
-  b.speicher.setItem('kydon.data.v1', JSON.stringify(start()))
+  // B bekommt seinen eigenen Platz: As Bestand ist nicht mehr da, die Vormerkung schon.
+  b = await b.anmelden(TRAINER)
+  b.act(start)
   b.k.claimStore(TRAINER)
   await retract(b)
   expect(server.shares.length, 'B hat nichts widerrufen').toBe(5)
 
-  const again = await Geraet.neu(server, null, USER, a)
-  again.k.openTabFor(USER)
+  const again = await a.anmelden(USER)
   expect(await retract(again)).toBe(true)
   expect(left(server)).toEqual(OHNE_LAB)
 })

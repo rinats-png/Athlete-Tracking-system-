@@ -4,7 +4,7 @@ import { meansSignedOut } from './authError'
 import { accountExists, accountSeen, noteDeleted, noteDeletion, notePartial, readDeletion } from './deletionNote'
 import { setSyncEnabled } from './syncPreference'
 import { mayLeave } from './outgoing'
-import { leaveSession, storedToken, storedUser } from './session'
+import { AUTH_KEY, hasStoredSession, leaveSession, sessionStorageAdapter, storedToken, storedUser } from './session'
 import { noteFailure, noteSuccess, remainingDelayMs } from './throttle'
 import { trackEvent } from '@/lib/analytics'
 import { clearBillingState } from '@/lib/billing'
@@ -202,8 +202,12 @@ export async function signOut(): Promise<void> {
   clearCoachStatus()
   leaveSession()
   const supabase = await getSupabase()
-  await supabase?.auth.signOut()
+  // Ohne Netz versucht es der Client lange und behält die Sitzung danach: der Dienst hat sie ja nicht beendet.
+  // Von diesem Gerät geht sie trotzdem; dort läuft sie ab.
+  await Promise.race([supabase?.auth.signOut().catch(() => undefined), new Promise((done) => setTimeout(done, SIGN_OUT_PATIENCE_MS))])
+  if (hasStoredSession()) sessionStorageAdapter.removeItem(AUTH_KEY)
 }
+const SIGN_OUT_PATIENCE_MS = 4_000
 
 /**
  * Die Push-Adresse dieses Geräts am Server löschen, nebenher und mit der

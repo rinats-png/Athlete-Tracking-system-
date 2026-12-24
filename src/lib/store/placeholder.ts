@@ -47,11 +47,11 @@ export function isBlankPlaceholder(a: StoredAthlete): boolean {
 }
 
 /** Angaben im Profil, die auch ohne Zutun eines Menschen gesetzt sind. */
-const SETUP = new Set(['onboardingCompletedAt', 'onboardingStep', 'locale', 'unitSystem', STAMPS])
+export const SETUP = new Set(['onboardingCompletedAt', 'onboardingStep', 'locale', 'unitSystem', STAMPS])
 /** Was an einem Athleten keine Eingabe ist oder für sich geprüft wird. */
-const APART = new Set(['id', 'isSelf', 'createdAt', 'profile', 'audit', STAMPS])
+export const APART = new Set(['id', 'isSelf', 'createdAt', 'origins', 'profile', 'audit', STAMPS])
 
-const sameAs = (blank: object, value: object, except: Set<string>): boolean =>
+export const sameAs = (blank: object, value: object, except: Set<string>): boolean =>
   Object.entries(value).every(([key, v]) => except.has(key) || hashOf(v) === hashOf((blank as Record<string, unknown>)[key]))
 
 /**

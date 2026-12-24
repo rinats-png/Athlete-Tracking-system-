@@ -25,6 +25,8 @@ const useOnline = () => {
     const off = () => setOnline(false)
     window.addEventListener('online', on)
     window.addEventListener('offline', off)
+    // Was zwischen dem ersten Zeichnen und hier geschah, meldet kein Ereignis mehr.
+    setOnline(navigator.onLine !== false)
     return () => {
       window.removeEventListener('online', on)
       window.removeEventListener('offline', off)

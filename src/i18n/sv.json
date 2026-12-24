@@ -1885,7 +1885,7 @@
   },
   "syncAttention": {
     "signedOut": "Din inloggning har gått ut. Du kan fortsätta mäta på den här enheten; synkningen sker först efter en ny inloggning.",
-    "otherAccount": "Datan på den här enheten hör till ett annat konto. Du kan titta på den, men inte spara något i den. Den synkas inte.",
+    "otherAccount": "Ett annat kontos data finns fortfarande kvar på den här enheten. Den gick inte att lägga åt sidan, så här finns ingen plats för din. Det du skriver in stannar på enheten som en sparad kopia för dig. Inget synkas här.",
     "conflict": "En post har ändrats olika på två enheter. Båda versionerna finns kvar — bestäm i profilen.",
     "signIn": "Logga in igen",
     "open": "Till synkningen",

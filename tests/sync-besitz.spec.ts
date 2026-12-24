@@ -495,10 +495,28 @@ test.describe('Zweitschrift nach einer Räumung', () => {
       localStorage.setItem('kydon.auth', JSON.stringify({ ...auth, user: { ...auth.user, id } }))
     }, TRAINER)
     await a.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect.poll(async () => a.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') ?? '{"athletes":[{"workouts":[]}]}').athletes[0].workouts.length), { timeout: 20_000 }).toBe(2)
+    // Sie wartet auf dem Platz ihres Kontos; das andere sieht nichts davon.
+    const platz = () => a.evaluate((user) => new Promise<string>((resolve) => {
+      const open = indexedDB.open('kydon')
+      open.onsuccess = () => {
+        const get = open.result.transaction('snapshots').objectStore('snapshots').get(`parked:${user}`)
+        get.onsuccess = () => { open.result.close(); resolve(JSON.stringify(get.result ?? null)) }
+      }
+    }), USER)
+    await expect.poll(platz, { timeout: 20_000 }).toContain('Erste Einheit')
     await a.waitForTimeout(5_000)
+    expect(await a.evaluate(() => localStorage.getItem('kydon.data.v1') ?? ''), 'nichts davon offen auf dem Gerät').not.toContain('Erste Einheit')
     expect(server.documents.filter((d) => d.owner_id === TRAINER), 'nichts vom ersten Konto im zweiten').toEqual([])
     expect(server.documents.filter((d) => d.owner_id === USER)).toHaveLength(1)
+    // Kommt das erste Konto zurück, ist alles wieder da.
+    await context.unroute('**/*.supabase.co/**')
+    await server.attach(context, USER)
+    await a.evaluate((id) => {
+      const auth = JSON.parse(localStorage.getItem('kydon.auth')!)
+      localStorage.setItem('kydon.auth', JSON.stringify({ ...auth, user: { ...auth.user, id } }))
+    }, USER)
+    await a.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect.poll(async () => a.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') ?? '{"athletes":[{"workouts":[]}]}').athletes[0].workouts.length), { timeout: 20_000 }).toBe(2)
     expect(await a.evaluate(() => localStorage.getItem('kydon.sync.user'))).toBe(USER)
   })
 })

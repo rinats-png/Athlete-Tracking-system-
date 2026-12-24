@@ -160,7 +160,7 @@ test.describe('Fenster des früheren Kontos', () => {
     expect((await storeOf(page)).athletes.map((a) => a.id)).toEqual(['ada', 'bea'])
   })
 
-  test('hat das andere Konto inzwischen eigene Daten begonnen, bleibt Beas Wert ihrem Konto', async ({ browser }) => {
+  test('hat das andere Konto inzwischen eigene Daten begonnen, bleibt verdeckt, bis der eigene Bestand wieder da ist; Beas Wert bleibt ihrer', async ({ browser }) => {
     const { page, context } = await opened(browser, '/tests/cooper_12min')
     await field(page).fill('2222')
     const other = await door(context)
@@ -168,16 +168,24 @@ test.describe('Fenster des früheren Kontos', () => {
     await expect(cover(page)).toBeVisible()
     const mine = blankStore()
     Object.assign(mine.athletes[0], { name: 'Tomke' })
+    const ours = JSON.stringify(await storeOf(page))
     await belongsTo(other, TRAINER)
     await other.evaluate((store) => localStorage.setItem('kydon.data.v1', store), JSON.stringify(mine))
     await page.waitForTimeout(500)
     expect(await seen(page)).not.toMatch(/Ada|Bea|Tomke/)
+    // Das Konto ist zurück, sein Bestand noch nicht: Auf dem Gerät liegt Tomkes.
     await signedIn(other, USER)
+    await page.waitForTimeout(1_000)
+    await expect(cover(page)).toBeVisible()
+    expect(await seen(page)).not.toMatch(/Ada|Bea|Tomke/)
+    expect((await storeOf(page)).athletes.map((a) => [a.name, a.results.length])).toEqual([['Tomke', 0]])
+    // Der Platzwechsel (`parkedStore.ts`) räumt ihn wieder ein.
+    await other.evaluate((store) => localStorage.setItem('kydon.data.v1', store), ours)
+    await belongsTo(other, USER)
     await expect(cover(page)).toHaveCount(0)
     await expect(field(page)).toHaveValue('2222')
     await save(page).click()
-    await expect.poll(async () => (await copies(page)).filter((c) => c.user === USER).flatMap((c) => c.data.athletes.map((a) => [a.id, a.results.map((r) => r.score)]))).toEqual([['bea', [2222]]])
-    expect((await storeOf(page)).athletes.flatMap((a) => a.results)).toEqual([])
+    await expect.poll(() => scores(page)).toEqual({ ada: [], bea: [2222] })
   })
 
   test('angefangene Gruppenwerte sieht das nächste Konto im selben Reiter nicht', async ({ browser }) => {

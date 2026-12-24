@@ -6,6 +6,8 @@ import { hashOf } from '@/domain/syncRecords'
 import { sha256Hex } from './calendarFeed'
 import { readMemory } from './healthMemory'
 import { readServerMeta } from './healthMetaRow'
+import { localId, rowId } from './healthRowId'
+import { findSelf } from './healthSelf'
 import { mayLeave, outgoing } from './outgoing'
 import { noteEnded, readRetractions, removedSoFar, withdrawalsOf, writeRetractions } from './retractionQueue'
 import { storedUser } from './session'
@@ -73,12 +75,17 @@ async function retract(store: () => Store): Promise<boolean> {
   if (!userId) return false
   /** Der Bestand sagt nur etwas über die Freigaben des Kontos, dem er gehört. */
   const own = () => mayLeave('store', userId)
-  const asked = readRetractions(userId)
+  let asked = readRetractions(userId)
   if (asked.length === 0 && !(own() && withdrawalsOf(store()) !== '')) return true
   const out = await outgoing('account')
   if (!out.ok || out.userId !== userId) return false
+  // Wer im Team die eigene Person ist, steht vielleicht erst jetzt fest: Danach heisst sie im Vorgemerkten anders.
+  if (own() && (await findSelf(out.supabase, userId, store)) !== 'ok') return false
+  asked = readRetractions(userId)
   const { data, error } = await out.supabase.from('health_shares').select('coach_id, athlete_id, category, envelope, updated_at').eq('owner_id', userId)
   if (error || !Array.isArray(data)) return false
+  // Ab hier heisst jede Person wie auf diesem Gerät.
+  for (const share of data as ShareHead[]) share.athlete_id = localId(share.athlete_id)
 
   /** Je Person höchstens einmal nachsehen. `failed`: keine Antwort. */
   const looked = new Map<string, Awaited<ReturnType<typeof readServerMeta>>>()
@@ -141,7 +148,7 @@ async function retract(store: () => Store): Promise<boolean> {
       from,
       athlete.health,
       { athleteId: athlete.id, category, coachId: share.coach_id, takenAt: at, over: e, since: removedSoFar(userId) },
-      (row) => from.send((db) => db.from('health_shares').update(row).eq('owner_id', userId).eq('coach_id', share.coach_id).eq('athlete_id', athlete.id).eq('category', category).eq('updated_at', share.updated_at).select('updated_at')),
+      (row) => from.send((db) => db.from('health_shares').update(row).eq('owner_id', userId).eq('coach_id', share.coach_id).eq('athlete_id', rowId(athlete.id)).eq('category', category).eq('updated_at', share.updated_at).select('updated_at')),
       (entry) => has?.[entryMark((entry as { id: string }).id)] === hashOf(entry),
     )
     return outcome === 'ok' ? 'done' : outcome === 'no_coach_key' ? 'end' : 'open'
@@ -161,7 +168,7 @@ async function retract(store: () => Store): Promise<boolean> {
     if (verdict) {
       // Nur diese Abschrift: eine inzwischen neu erteilte ist eine andere.
       const { error: kept } = await out.send((db) =>
-        db.from('health_shares').delete().eq('owner_id', userId).eq('coach_id', share.coach_id).eq('athlete_id', share.athlete_id).eq('category', share.category).eq('updated_at', share.updated_at),
+        db.from('health_shares').delete().eq('owner_id', userId).eq('coach_id', share.coach_id).eq('athlete_id', rowId(share.athlete_id)).eq('category', share.category).eq('updated_at', share.updated_at),
       )
       settled = !kept
       if (settled && verdict !== 'end') noteEnded(userId, { athleteId: share.athlete_id, category: share.category as HealthCategory, coachId: share.coach_id, ...(verdict === 'entry' ? { why: verdict } : {}) })

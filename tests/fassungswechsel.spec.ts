@@ -5,6 +5,8 @@ import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
+import { emptyData } from '../src/lib/store/schema'
+import { stubSession } from './helpers'
 
 /**
  * Wann läuft eine neu ausgelieferte Fassung? (src/lib/pwaUpdate.ts, public/sw-uebernahme.js;
@@ -16,9 +18,12 @@ import path from 'node:path'
  *
  *   KYDON_DIST=<geprüfter Bau>   sonst übersprungen
  *   KYDON_ALT=<Bau der ausgelieferten Fassung>   nur für die Ablösung
+ *   KYDON_NAECHSTE=<Bau desselben Stands mit der nächsten Bestandsfassung>   nur für den Fall «höhere Bestandsfassung»:
+ *     in `schema.ts` CURRENT_SCHEMA_VERSION + 1 und eine Migration, die nur `version` hebt
  */
 const NEU = process.env.KYDON_DIST ?? ''
 const ALT = process.env.KYDON_ALT ?? ''
+const NAECHSTE = process.env.KYDON_NAECHSTE ?? ''
 const CHROME = process.env.KYDON_CHROME ?? '/opt/pw-browsers/chromium'
 const da = (dir: string) => !!dir && existsSync(path.join(dir, 'sw.js'))
 const ART: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp' }
@@ -107,6 +112,10 @@ class Fenster {
     await this.js(`void document.dispatchEvent(new Event('visibilitychange'))`)
   }
   bildschirm = (pfad: string) => this.js(`history.pushState({},'','${pfad}');void dispatchEvent(new PopStateEvent('popstate'))`)
+  async zu() {
+    this.ws.send(JSON.stringify({ id: ++this.id, method: 'Page.close' }))
+    await warte(1_000)
+  }
   kern = () => this.js(`[...document.scripts].map(s=>s.getAttribute('src')).find(s=>s?.startsWith('/assets/index-'))`)
 }
 const kern = (d: string) => /src="(\/assets\/index-[^"]+\.js)"/.exec(readFileSync(path.join(d, 'index.html'), 'utf8'))![1]
@@ -172,4 +181,114 @@ test('die ausgelieferte, selbst aktivierende Fassung wird im offenen Fenster abg
   await expect.poll(p.wartet, { timeout: 30_000 }).toBe(true)
   await warte(3_000)
   expect(await p.unberuehrt()).toBe(true)
+})
+
+// Zwei Reiter, und mit dem Wechsel der Fassung wechselt auch die des Bestands.
+const DATEN = 'kydon.data.v1'
+const distanzen = async (f: Fenster) => (await f.js(`JSON.stringify(JSON.parse(localStorage.getItem('${DATEN}')).athletes[0].results.map(r=>Object.values(r.values)[0]).sort())`)) as string
+const fassung = (f: Fenster) => f.js(`JSON.parse(localStorage.getItem('${DATEN}')).version`)
+/** Angemeldet, mit leerem Bestand: die App speichert ihn beim ersten Messen in ihrer eigenen Fassung. */
+async function einrichten(f: Fenster, daten: unknown) {
+  const werte = {
+    'kydon.intro': 'off', 'kydon.locale': 'de', 'kydon.mode': 'guest', 'kydon.whatsnew.seen': '9999-12-31', 'kydon.sync.enabled': 'off',
+    'kydon.analytics.consent.v1': JSON.stringify({ state: 'denied', at: '2026-01-01T00:00:00.000Z' }),
+    'kydon.account.v1': JSON.stringify({ name: 'Prueflauf', email: 'pruef@baseline.test', role: 'athlete', planId: null, createdAt: '2026-01-01T00:00:00.000Z', dpaAcceptedAt: null, dpaVersion: null }),
+    'kydon.auth': JSON.stringify(stubSession()),
+    [DATEN]: JSON.stringify(daten),
+  }
+  await f.js(`for(const [k,v] of Object.entries(${JSON.stringify(werte)}))localStorage.setItem(k,v)`)
+}
+async function neuLaden(f: Fenster) {
+  await f.js('window.__marke=0;location.reload()')
+  await expect.poll(() => f.js(`window.__marke===undefined&&document.readyState==='complete'&&document.querySelector('#root')?.childElementCount>0`), { timeout: 20_000 }).toBe(true)
+  await f.js('window.__marke=1')
+}
+const feld = `[...document.querySelectorAll('input')].find(i=>/^Distanz/.test(i.getAttribute('aria-label')??i.labels?.[0]?.textContent??''))`
+const bereit = (f: Fenster) => expect.poll(() => f.js(`${feld}!=null`), { timeout: 20_000 }).toBe(true)
+const eintippen = (f: Fenster, meter: number) =>
+  f.js(`{const i=${feld};Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'${meter}');i.dispatchEvent(new Event('input',{bubbles:true}))}`)
+const speichern = (f: Fenster) => f.js(`[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Ergebnis speichern').click()`)
+
+test('aus der ausgelieferten Fassung, zwei Fenster: das alte speichert, als das neue schon zu ist — beim nächsten Start sind beide Messungen da', async () => {
+  test.skip(!da(ALT), 'KYDON_ALT fehlt')
+  dir = ALT
+  const p = await Fenster.auf()
+  const leer = emptyData() as unknown as { version: number; athletes: { profile: Record<string, unknown> }[] }
+  leer.athletes[0].profile.onboardingCompletedAt = '2026-01-01T00:00:00.000Z'
+  // So alt wie die ausgelieferte Fassung: Alles Weitere ergänzt sie selbst.
+  await einrichten(p, { ...leer, version: 42 })
+  await neuLaden(p)
+  const q = await Fenster.auf()
+  await q.bildschirm('/tests/cooper_12min')
+  await bereit(q)
+  await eintippen(q, 2500)
+  dir = NEU
+  await p.nachVorn()
+  await expect.poll(p.kern, { timeout: 30_000 }).toBe(kern(NEU))
+  await warte(2_000)
+  await p.bildschirm('/tests/cooper_12min')
+  await bereit(p)
+  await eintippen(p, 3000)
+  await speichern(p)
+  await expect.poll(() => distanzen(p)).toBe('[3000]')
+  // Bis die gedrosselte Zweitschrift geschrieben ist (`BACKUP_THROTTLE_MS`).
+  await warte(2_500)
+  await p.zu()
+  // Das andere Fenster lädt bei der Übernahme nicht neu: Der alte Code speichert, ohne die 3000 zu kennen.
+  expect(await q.kern()).toBe(kern(ALT))
+  await speichern(q)
+  await expect.poll(() => distanzen(q)).toBe('[2500]')
+  expect(await fassung(q)).toBe(42)
+  await warte(1_000)
+  await neuLaden(q)
+  expect(await q.kern()).toBe(kern(NEU))
+  await expect.poll(() => distanzen(q), { timeout: 10_000 }).toBe('[2500,3000]')
+  await warte(2_500)
+  await neuLaden(q)
+  expect(await distanzen(q)).toBe('[2500,3000]')
+})
+
+test('höhere Bestandsfassung: das stehen gebliebene Fenster überschreibt die Messung des neueren nicht, auch wenn das schon zu ist', async () => {
+  test.skip(!da(NAECHSTE), 'KYDON_NAECHSTE fehlt')
+  test.setTimeout(180_000)
+  dir = NEU
+  const p = await Fenster.auf()
+  const leer = emptyData()
+  leer.athletes[0].profile.onboardingCompletedAt = '2026-01-01T00:00:00.000Z'
+  await einrichten(p, leer)
+  await neuLaden(p)
+  const q = await Fenster.auf()
+  await q.bildschirm('/tests/cooper_12min')
+  await bereit(q)
+  await eintippen(q, 2500)
+  dir = NAECHSTE
+  await p.nachVorn()
+  await expect.poll(p.wartet, { timeout: 30_000 }).toBe(true)
+  await warte(1_000)
+  // Schiebt der Browser die Übernahme auf, lädt die App erst beim nächsten Wechsel neu: also wechseln, bis es so weit ist.
+  await expect.poll(async () => {
+    await p.bildschirm('/verlauf')
+    await warte(3_500)
+    if (!(await p.unberuehrt())) return false
+    await p.bildschirm('/tests')
+    await warte(3_500)
+    return p.unberuehrt()
+  }, { timeout: 60_000 }).toBe(false)
+  await expect.poll(() => p.js(`document.readyState==='complete'&&document.querySelector('#root')?.childElementCount>0`), { timeout: 20_000 }).toBe(true)
+  expect(await p.kern()).toBe(kern(NAECHSTE))
+  await p.bildschirm('/tests/cooper_12min')
+  await bereit(p)
+  await eintippen(p, 3000)
+  await speichern(p)
+  await expect.poll(() => distanzen(p)).toBe('[3000]')
+  expect(await fassung(p)).toBe(leer.version + 1)
+  await p.zu()
+  expect(await q.unberuehrt(), 'das andere Fenster läuft mit altem Code weiter').toBe(true)
+  await speichern(q)
+  await warte(3_000)
+  expect(await distanzen(q)).toContain('3000')
+  await neuLaden(q)
+  await warte(3_000)
+  expect(await distanzen(q)).toContain('3000')
+  expect(await fassung(q)).toBe(leer.version + 1)
 })

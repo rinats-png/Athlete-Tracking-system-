@@ -1,3 +1,5 @@
+import { birthsOf } from './birth'
+
 /**
  * Die laufende Einheit: was gerade trainiert wird, seit wann, mit welchen
  * Pausen — und genug Zustand, um nach Neuladen, Wegwischen oder einem
@@ -135,14 +137,14 @@ function parentOf(raw: unknown): { parent?: ActiveWorkout } {
 /** Geplante Dauer in Minuten, 1..24 h. */
 /** Wem eine laufende Einheit oder eine gemerkte Meldung gehört. */
 export type Owned = { athleteId?: string; athleteCreatedAt?: string }
-export type Person = { id: string; createdAt: string }
+export type Person = { id: string; createdAt: string; origins?: string[] }
 
 /**
- * Dieselbe Person: Kennung UND Anlagezeitpunkt. Die Kennung allein genügt nicht
+ * Dieselbe Person: Kennung UND einer ihrer Anlagezeitpunkte (`birth.ts`). Die Kennung allein genügt nicht
  * (jeder frische Bestand heisst `athlete-1`). Ältere Einträge ohne
  * `athleteCreatedAt` gelten weiter nach der Kennung.
  */
-export const samePerson = (x: Owned, a: Person): boolean => x.athleteId === a.id && (!x.athleteCreatedAt || x.athleteCreatedAt === a.createdAt)
+export const samePerson = (x: Owned, a: Person): boolean => x.athleteId === a.id && (!x.athleteCreatedAt || birthsOf(a).includes(x.athleteCreatedAt))
 
 /** Die Person des Eintrags liegt gerade nicht vor (anderer Bestand): nichts von ihm geht an jemand anderen. */
 export const personAbsent = (x: Owned, athletes: Person[]): boolean => !!x.athleteCreatedAt && !athletes.some((a) => samePerson(x, a))

@@ -51,10 +51,11 @@ test.describe('Jede Wahl gehört dem Konto, das sie getroffen hat', () => {
     d.plan = null
     expect(d.k.readSensitiveConsent()).toMatchObject({ state: granted ? 'granted' : 'withdrawn', pending: true })
   }
-  /** «Alle Daten löschen», wenn der Bestand einem anderen gehört. */
-  function clear(d: Geraet) {
-    d.k.releaseStore([])
-    d.speicher.setItem('kydon.data.v1', JSON.stringify(store()))
+  /** Der Bestand des anderen kommt beiseite, und dieses Konto hat seinen eigenen. */
+  async function clear(d: Geraet) {
+    const own = await d.anmelden(d.user)
+    own.act(store)
+    return own
   }
   const OLD = 'kydon.sensitive.consent.v1'
   const old = (extra: Record<string, unknown>) => JSON.stringify({ kind: 'self', pending: true, ageConfirmed: true, email: null, at: '2026-12-20T10:00:00.000Z', version: '2026-10-13', ...extra })
@@ -67,10 +68,10 @@ test.describe('Jede Wahl gehört dem Konto, das sie getroffen hat', () => {
   test('eine Einwilligung ohne Netz geht nie in das Konto des Nächsten', async () => {
     const { server, a } = await first(false)
     await offline(a, true)
-    const b = await signIn(a, TRAINER)
+    let b = await signIn(a, TRAINER)
     expect(b.k.readSensitiveConsent().state).toBe('unset')
     expect(await b.sync()).toMatchObject({ reason: 'other_account' })
-    clear(b)
+    b = await clear(b)
     expect((await b.sync()).ok).toBe(true)
     expect(server.consent).toEqual([])
     expect(heartOf(server, TRAINER)).toBeNull()
@@ -82,8 +83,7 @@ test.describe('Jede Wahl gehört dem Konto, das sie getroffen hat', () => {
     server.consentOf(TRAINER, true)
     expect(heartOf(server, USER)).toBe(51)
     await offline(a, false)
-    const b = await signIn(a, TRAINER)
-    clear(b)
+    const b = await clear(await signIn(a, TRAINER))
     expect((await b.sync()).ok).toBe(true)
     // Eine eigene Wahl des zweiten Kontos verdrängt den Widerruf des ersten nicht.
     await b.k.setSensitiveConsent(false, 'self', false)
@@ -103,13 +103,13 @@ test.describe('Jede Wahl gehört dem Konto, das sie getroffen hat', () => {
     expect(heartOf(server, TRAINER)).toBe(51)
   })
 
-  test('wird der Bestand frei, bleibt von der Einwilligung des ersten Kontos nur ein offener Widerruf', async () => {
+  test('kommt der Bestand beiseite, sieht das zweite Konto von der Einwilligung des ersten nichts', async () => {
     const { server, a } = await first()
     expect(a.k.readSensitiveMode()).toBe('with')
-    const b = await signIn(a, TRAINER)
-    clear(b)
+    const b = await clear(await signIn(a, TRAINER))
     expect(b.k.readSensitiveMode()).toBeNull()
-    expect(Array.from({ length: b.speicher.length }, (_, i) => b.speicher.key(i)!).filter((k) => k.includes('consent'))).toEqual([])
+    expect(b.k.readSensitiveConsent().state).toBe('unset')
+    expect(Array.from({ length: b.speicher.length }, (_, i) => b.speicher.key(i)!).filter((k) => k.includes('consent') && !k.endsWith(USER)), 'jeder Eintrag nennt das erste Konto').toEqual([])
     // Fragt der Server nichts zurück, hält das den Abgleich des zweiten Kontos nicht auf.
     server.faults.push({ match: (_m, url) => url.includes('sensitive_consents'), status: 500 })
     expect((await b.sync()).ok).toBe(true)
@@ -125,8 +125,7 @@ test.describe('Jede Wahl gehört dem Konto, das sie getroffen hat', () => {
     expect((await (await Geraet.neu(server, store(), TRAINER)).sync()).ok).toBe(true)
     server.consentOf(TRAINER, false)
     for (const row of server.consent) delete row.cleared_withdrawal
-    const b = await signIn(a, TRAINER)
-    clear(b)
+    const b = await clear(await signIn(a, TRAINER))
     b.speicher.setItem('kydon.data.v1', JSON.stringify(b.k.emptyData()))
     expect((await b.sync()).ok).toBe(true)
     expect(heartOf(server, TRAINER)).toBeNull()
@@ -136,9 +135,9 @@ test.describe('Jede Wahl gehört dem Konto, das sie getroffen hat', () => {
     const { server, a } = await first()
     server.consentOf(TRAINER, true)
     leaveOld(a, { state: 'withdrawn' })
-    const b = await signIn(a, TRAINER)
+    let b = await signIn(a, TRAINER)
     expect(b.k.readSensitiveConsent().state).toBe('unset')
-    clear(b)
+    b = await clear(b)
     expect((await b.sync()).ok).toBe(true)
     expect(consentOf(server, TRAINER)!.withdrawn_at).toBeNull()
     await (await signIn(b, USER)).sync()

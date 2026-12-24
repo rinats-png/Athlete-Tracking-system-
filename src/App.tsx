@@ -2,10 +2,8 @@ import { Suspense, lazy, useCallback, useEffect, useRef, useState, type Componen
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { applyPendingUpdate } from '@/lib/pwaUpdate'
 import { AppShell } from '@/routes/AppShell'
-import { ForeignStoreNotice } from '@/features/shared/ForeignStore'
 import { WindowCover } from '@/features/shared/WindowCover'
 import { AthleteToday } from '@/features/today/AthleteToday'
-import { DiagnosticsHub } from '@/features/diagnostics/DiagnosticsHub'
 import { OutdatedWindow } from '@/features/shared/OutdatedWindow'
 import { ChunkBoundary, RouteError } from '@/routes/RouteError'
 
@@ -35,6 +33,9 @@ const LEGAL_ROUTES: Record<string, 'ImprintScreen' | 'PrivacyScreen' | 'TermsScr
   '/nutzungsbedingungen': 'TermsScreen',
 }
 
+const OwnerQuestion = lazy(() =>
+  Promise.all([import('@/features/auth/OwnerQuestion'), loadExtra()]).then(([m]) => ({ default: m.OwnerQuestion })),
+)
 const WelcomeScreen = lazy(() =>
   Promise.all([import('@/features/auth/WelcomeScreen'), loadExtra()]).then(([m]) => ({ default: m.WelcomeScreen })),
 )
@@ -79,6 +80,7 @@ import { introEnabled, markIntroSeen } from '@/features/intro/introPreference'
 import { recoveryLinkOf, type RecoveryLink } from '@/lib/supabase/session'
 import { isBoth, readAccount, type Account } from '@/features/auth/account'
 import { hasStoredSession, sessionLost } from '@/lib/supabase/session'
+import { noteUnowned, placeDue } from '@/lib/store/place'
 import { BillingProvider } from '@/features/billing/BillingProvider'
 import { Gate } from '@/features/billing/Gate'
 
@@ -121,7 +123,7 @@ import { Gate } from '@/features/billing/Gate'
 function screen<T extends Record<string, ComponentType>>(
   load: () => Promise<T>,
   name: keyof T & string,
-  /** Nur für Startseiten: alle ihre Texte stehen im Hauptwörterbuch. */
+  /** Nur für Startseiten und Diagnostik: alle ihre Texte stehen im Hauptwörterbuch. */
   texte: () => Promise<void> = loadExtra,
 ) {
   // Der Zusatzteil des Wörterbuchs kommt mit dem ersten nachgeladenen
@@ -187,7 +189,7 @@ const router = createBrowserRouter([
         errorElement: <RouteError />,
         children: [
           { index: true, element: <HomeRoute /> },
-          { path: 'diagnostik', element: <DiagnosticsHub /> },
+          { path: 'diagnostik', element: screen(() => import('@/features/diagnostics/DiagnosticsHub'), 'DiagnosticsHub', () => Promise.resolve()) },
           { path: 'diagnostik/bereich/:area', element: screen(() => import('@/features/diagnostics/AreaScreen'), 'AreaScreen') },
           { path: 'diagnostik/termine', element: screen(() => import('@/features/assessments/AssessmentListScreen'), 'AssessmentListScreen') },
           { path: 'sport/:id', element: screen(() => import('@/features/diagnostics/SportScreen'), 'SportScreen') },
@@ -351,8 +353,32 @@ export default function App() {
     void ladeDemo().then(weiter, () => {})
   }, [])
 
+  /** Vor dem ersten Lesen des Bestands: gehört er dem, der hier arbeitet (`lib/store/place.ts`)? */
+  const [unsettled, setUnsettled] = useState(() => {
+    noteUnowned(readAccount() != null)
+    return placeDue()
+  })
+  /** Ein Bestand ohne Konto: erst die Antwort, dann der Platz (`lib/store/unowned.ts`). */
+  const [unowned, setUnowned] = useState<string | null>(null)
+  const inside = account != null && (hasStoredSession() || sessionLost())
+  useEffect(() => {
+    if (!inside || !unsettled || unowned) return
+    let ended = false
+    // Geht es nicht, sagt es die App selbst: Der fremde Bestand bleibt dann zu, eingeben lässt sich trotzdem.
+    void import('@/lib/store/unowned').then((m) => m.arrive()).catch(() => null).then((ask) => {
+      if (ended) return
+      if (ask) return setUnowned(ask)
+      setMode(readMode())
+      setUnsettled(false)
+    })
+    return () => {
+      ended = true
+    }
+  }, [inside, unsettled, unowned])
+
   const signedIn = useCallback((next: Account) => {
     setAccount(next)
+    setUnsettled(placeDue())
     setIntro(introEnabled())
   }, [])
 
@@ -385,7 +411,7 @@ export default function App() {
   // 1. Das Tor. Ohne Konto kommt niemand weiter — auch kein Gerätekonto
   // ohne Anmeldung beim Dienst. Hat der Dienst eine Sitzung beendet, bleibt
   // die App offen und bittet um eine neue Anmeldung (SyncAttentionNotice).
-  if (!account || !(hasStoredSession() || sessionLost())) {
+  if (!inside) {
     return (
       <ChunkBoundary><Suspense fallback={null}>
         <AuthScreen onSignedIn={signedIn} />
@@ -411,7 +437,17 @@ export default function App() {
     )
   }
 
-  // 3. Welcher Bestand: der eigene oder der Beispielsatz.
+  // 3. Der Platz dieses Kontos auf dem Gerät.
+  if (unsettled && unowned) {
+    return (
+      <ChunkBoundary><Suspense fallback={null}>
+        <OwnerQuestion key={unowned} id={unowned} onAnswered={() => setUnowned(null)} />
+      </Suspense></ChunkBoundary>
+    )
+  }
+  if (unsettled) return <div aria-busy="true" data-testid="settling" className="min-h-dvh" />
+
+  // 4. Welcher Bestand: der eigene oder der Beispielsatz.
   if (!mode) {
     return (
       <ChunkBoundary><Suspense fallback={null}>
@@ -469,15 +505,9 @@ function OnboardingGate() {
   // Liegt ein Bestand aus einer neueren Fassung auf dem Gerät, ist der leere
   // Bestand dieser Sitzung nur ein Platzhalter: kein Einstieg, sondern die
   // App mit der Meldung, dass sie zu alt ist (DataLoadNotice).
-  if (data.profile.onboardingCompletedAt == null && !loadReport.fromNewerVersion) {
-    // Der begonnene Einstieg eines anderen Kontos: hier liesse sich nichts speichern.
-    if (foreign === 'store') {
-      return (
-        <main className="mx-auto max-w-xl px-5 py-10">
-          <ForeignStoreNotice link={false} />
-        </main>
-      )
-    }
+  // Ebenso, wenn der Bestand eines anderen Kontos im Weg steht: Der Einstieg liesse
+  // sich nicht speichern, eine Eingabe in der App dagegen schon, als Sicherung.
+  if (data.profile.onboardingCompletedAt == null && !loadReport.fromNewerVersion && foreign !== 'store') {
     return (
       <ChunkBoundary><Suspense fallback={null}>
         <OnboardingFlow onDone={setTarget} />

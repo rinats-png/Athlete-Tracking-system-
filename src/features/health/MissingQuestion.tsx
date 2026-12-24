@@ -6,7 +6,7 @@ import type { HealthKeys } from '@/lib/health/crypto'
 import { healthRecords } from '@/lib/health/sync'
 import { formatDate } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { splitMissing, type MissingChoice, type MissingEntry } from '@/lib/supabase/healthMissing'
+import { noteMissingDropped, splitMissing, type MissingChoice, type MissingEntry } from '@/lib/supabase/healthMissing'
 import { wantBack } from '@/lib/supabase/healthRun'
 import { readHealthRows } from '@/lib/supabase/healthSync'
 import { entryText, type AnyHealthEntry } from './entryText'
@@ -128,7 +128,7 @@ function Question({ keys, busy, answered, lost, ask }: { keys: HealthKeys; busy:
         <Button type="button" variant="primary" size="sm" disabled={busy} data-testid={lost ? 'health-lost-keep' : 'health-missing-restore'} onClick={() => { restore(ask); answered() }}>
           {t(lost ? 'health.lost.keep' : 'health.missing.restore')}
         </Button>
-        <Button type="button" variant="outline" size="sm" disabled={busy || drop.length === 0} data-testid={lost ? 'health-lost-drop' : 'health-missing-drop'} onClick={() => { restore(keep); dropMissingEntries(drop); answered() }}>
+        <Button type="button" variant="outline" size="sm" disabled={busy || drop.length === 0} data-testid={lost ? 'health-lost-drop' : 'health-missing-drop'} onClick={() => { restore(keep); dropMissingEntries(drop, noteMissingDropped); answered() }}>
           {t('health.missing.drop')}
         </Button>
       </div>
