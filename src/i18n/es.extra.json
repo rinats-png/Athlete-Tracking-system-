@@ -2049,7 +2049,8 @@
         "title": "Peso dos semanas fuera de tu banda",
         "body": "Esta semana {{rate}} %, la anterior {{previous}} %; tu banda está entre {{min}} y {{max}} % por semana. Regla de KYDON, sin revisión científica: KYDON ha decidido a partir de cuándo aparece este aviso."
       }
-    }
+    },
+    "dueSince": "Pendiente desde hace {{count}} días"
   },
   "readinessCtx": {
     "title": "Contexto del día",
@@ -3417,7 +3418,8 @@
       "otherProtocol": "Medidos en otras condiciones y, por tanto, no comparados: {{n}}.",
       "changedAged": "{{name}}: dato del {{day}}, ya no es actual.",
       "changedUnclear": "{{name}}: dato del {{day}}, no claramente comparable."
-    }
+    },
+    "more": "Más preguntas"
   },
   "brief": {
     "eyebrow": "Lunes",

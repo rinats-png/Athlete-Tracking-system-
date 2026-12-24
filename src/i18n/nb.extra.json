@@ -2049,7 +2049,8 @@
         "title": "Vekt to uker utenfor båndet ditt",
         "body": "Denne uken {{rate}} %, uken før {{previous}} %; båndet ditt ligger på {{min}} til {{max}} % per uke. KYDON-regel, ikke vitenskapelig vurdert: KYDON har fastsatt når denne meldingen vises."
       }
-    }
+    },
+    "dueSince": "Forfalt i {{count}} dager"
   },
   "readinessCtx": {
     "title": "Dagskontekst",
@@ -3417,7 +3418,8 @@
       "otherProtocol": "Målt under andre betingelser og derfor ikke sammenlignet: {{n}}.",
       "changedAged": "{{name}}: status per {{day}}, ikke lenger aktuell.",
       "changedUnclear": "{{name}}: status per {{day}}, ikke entydig sammenlignbar."
-    }
+    },
+    "more": "Flere spørsmål"
   },
   "brief": {
     "eyebrow": "Mandag",

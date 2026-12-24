@@ -1,3 +1,5 @@
+import { RowGroup } from '@/components/ui/Row'
+import { ChevronRight } from 'lucide-react'
 import { basisLineOfFacts } from '@/features/shared/basisLine'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -57,21 +59,6 @@ export function AskScreen() {
   return (
     <div data-testid="ask-screen">
       <ScreenHeader eyebrow={t('ask.eyebrow')} title={t('ask.title')} intro={t('ask.intro')} />
-      <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('ask.title')}>
-        {QUESTIONS.map((q) => (
-          <button
-            key={q.key}
-            type="button"
-            data-testid={`ask-q-${q.key}`}
-            aria-pressed={question === q.key}
-            onClick={() => setQuestion(q.key)}
-            className={cn('min-h-11 rounded-pill border px-4 text-[13px]', question === q.key ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line hover:bg-surface-sunken')}
-          >
-            {t(`ask.q.${q.key}`)}
-          </button>
-        ))}
-      </div>
-
       {needsTest && (
         <div className="mb-4">
           {tests.length === 0 ? (
@@ -108,6 +95,27 @@ export function AskScreen() {
         )}
         <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('ask.note')}</p>
       </Panel>
+
+      <RowGroup className="mt-5" title={t('ask.more')}>
+        <div role="group" aria-label={t('ask.title')} className="divide-y divide-line">
+          {QUESTIONS.map((q) => (
+            <button
+              key={q.key}
+              type="button"
+              data-testid={`ask-q-${q.key}`}
+              aria-pressed={question === q.key}
+              onClick={() => {
+                setQuestion(q.key)
+                document.querySelector('[data-testid="ask-answer"]')?.scrollIntoView({ block: 'nearest' })
+              }}
+              className={cn('flex min-h-14 w-full items-center gap-3 py-3 text-left text-[15px] font-semibold', question === q.key && 'text-accent-text')}
+            >
+              <span className="min-w-0 flex-1">{t(`ask.q.${q.key}`)}</span>
+              <ChevronRight size={18} aria-hidden className="shrink-0 text-ink-muted" />
+            </button>
+          ))}
+        </div>
+      </RowGroup>
     </div>
   )
 }

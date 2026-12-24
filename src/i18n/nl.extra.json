@@ -2049,7 +2049,8 @@
         "title": "Gewicht twee weken buiten je band",
         "body": "Deze week {{rate}} %, daarvoor {{previous}} %; je band ligt tussen {{min}} en {{max}} % per week. KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft vastgelegd vanaf wanneer deze melding verschijnt."
       }
-    }
+    },
+    "dueSince": "{{count}} dagen over tijd"
   },
   "readinessCtx": {
     "title": "Dagcontext",
@@ -3417,7 +3418,8 @@
       "otherProtocol": "Onder andere omstandigheden gemeten en daarom niet vergeleken: {{n}}.",
       "changedAged": "{{name}}: stand van {{day}}, niet meer actueel.",
       "changedUnclear": "{{name}}: stand van {{day}}, niet eenduidig vergelijkbaar."
-    }
+    },
+    "more": "Meer vragen"
   },
   "brief": {
     "eyebrow": "Maandag",

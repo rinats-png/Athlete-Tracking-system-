@@ -2049,7 +2049,8 @@
         "title": "Vikten två veckor utanför ditt band",
         "body": "Den här veckan {{rate}} %, veckan innan {{previous}} %; ditt band ligger på {{min}} till {{max}} % per vecka. KYDON-regel, inte vetenskapligt granskad: KYDON har bestämt när den här notisen visas."
       }
-    }
+    },
+    "dueSince": "Förfallen sedan {{count}} dagar"
   },
   "readinessCtx": {
     "title": "Dagens sammanhang",
@@ -3417,7 +3418,8 @@
       "otherProtocol": "Uppmätta under andra förhållanden och därför inte jämförda: {{n}}.",
       "changedAged": "{{name}}: läget {{day}}, inte längre aktuellt.",
       "changedUnclear": "{{name}}: läget {{day}}, inte entydigt jämförbart."
-    }
+    },
+    "more": "Fler frågor"
   },
   "brief": {
     "eyebrow": "Måndag",

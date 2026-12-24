@@ -2049,7 +2049,8 @@
         "title": "Poids hors de ta plage depuis deux semaines",
         "body": "Cette semaine {{rate}} %, la précédente {{previous}} % ; ta plage va de {{min}} à {{max}} % par semaine. Règle KYDON, non vérifiée scientifiquement : KYDON a fixé à partir de quand cet avis apparaît."
       }
-    }
+    },
+    "dueSince": "Dû depuis {{count}} jours"
   },
   "readinessCtx": {
     "title": "Contexte du jour",
@@ -3417,7 +3418,8 @@
       "otherProtocol": "Mesurés dans d’autres conditions et donc non comparés : {{n}}.",
       "changedAged": "{{name}} : état au {{day}}, plus à jour.",
       "changedUnclear": "{{name}} : état au {{day}}, pas clairement comparable."
-    }
+    },
+    "more": "Autres questions"
   },
   "brief": {
     "eyebrow": "Lundi",

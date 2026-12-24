@@ -2049,7 +2049,8 @@
         "title": "Vægt to uger uden for dit bånd",
         "body": "Denne uge {{rate}} %, ugen før {{previous}} %; dit bånd ligger på {{min}} til {{max}} % pr. uge. KYDON-regel, ikke videnskabeligt efterprøvet: KYDON har fastlagt, hvornår denne besked vises."
       }
-    }
+    },
+    "dueSince": "Forfalden i {{count}} dage"
   },
   "readinessCtx": {
     "title": "Dagens kontekst",
@@ -3417,7 +3418,8 @@
       "otherProtocol": "Målt under andre betingelser og derfor ikke sammenlignet: {{n}}.",
       "changedAged": "{{name}}: status pr. {{day}}, ikke længere aktuel.",
       "changedUnclear": "{{name}}: status pr. {{day}}, ikke entydigt sammenlignelig."
-    }
+    },
+    "more": "Flere spørgsmål"
   },
   "brief": {
     "eyebrow": "Mandag",

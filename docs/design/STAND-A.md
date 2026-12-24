@@ -39,3 +39,4 @@ Nur Chromium, Demobestand. Referenzen liegen privat.
 | 084 Sportanalyse | umgesetzt (leerer Zustand); Umschalter HYROX/Kampfsport offen: beide Wege bleiben sichtbar |
 | 082 Einseiter | umgesetzt (Titelkarte); Blatt unverändert |
 | 087 Profil | umgesetzt (Sportarten-Zeilen); Formular bleibt auf der Seite |
+| 025 Fragen | umgesetzt (Antwort, dann Zeilen); Sprechblase und dunkle Antwortkarte offen |

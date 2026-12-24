@@ -2049,7 +2049,8 @@
         "title": "Weight outside your band for two weeks",
         "body": "This week {{rate}} %, the week before {{previous}} %; your band is {{min}} to {{max}} % per week. KYDON rule, not scientifically reviewed: KYDON decided when this note appears."
       }
-    }
+    },
+    "dueSince": "Due for {{count}} days"
   },
   "readinessCtx": {
     "title": "Daily context",
@@ -3417,7 +3418,8 @@
       "otherProtocol": "Measured under different conditions and therefore not compared: {{n}}.",
       "changedAged": "{{name}}: as of {{day}}, no longer current.",
       "changedUnclear": "{{name}}: as of {{day}}, not clearly comparable."
-    }
+    },
+    "more": "More questions"
   },
   "brief": {
     "eyebrow": "Monday",

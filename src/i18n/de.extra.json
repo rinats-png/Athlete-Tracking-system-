@@ -2049,7 +2049,8 @@
         "title": "Gewicht zwei Wochen ausserhalb deines Bands",
         "body": "Diese Woche {{rate}} %, davor {{previous}} %; dein Band liegt bei {{min}} bis {{max}} % je Woche. KYDON-Regel, nicht wissenschaftlich geprüft: Ab wann dieser Hinweis erscheint, hat KYDON festgelegt."
       }
-    }
+    },
+    "dueSince": "Seit {{count}} Tagen fällig"
   },
   "readinessCtx": {
     "title": "Tageskontext",
@@ -3417,7 +3418,8 @@
       "otherProtocol": "Unter anderen Bedingungen gemessen und deshalb nicht verglichen: {{n}}.",
       "changedAged": "{{name}}: Stand vom {{day}}, nicht mehr aktuell.",
       "changedUnclear": "{{name}}: Stand vom {{day}}, nicht eindeutig vergleichbar."
-    }
+    },
+    "more": "Weitere Fragen"
   },
   "brief": {
     "eyebrow": "Montag",
