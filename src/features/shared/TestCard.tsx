@@ -1,3 +1,4 @@
+import { latestStand } from '@/domain/protocolMatch'
 import { lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -54,9 +55,9 @@ export function TestCard({
   if (!model) return null
   const { test } = model
 
-  const latest = results
+  const latest = latestStand(results
     .filter((r) => r.testSlug === slug && r.score != null)
-    .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
+    .sort((a, b) => b.performedAt.localeCompare(a.performedAt)))
   const rating = latest ? rateResult(latest, context) : null
   const quality = latest ? assessQuality(latest, context) : null
   const status: TestStatus = !latest

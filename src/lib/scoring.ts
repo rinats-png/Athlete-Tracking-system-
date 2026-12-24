@@ -3,7 +3,7 @@ import { isMetricShown } from '@/domain/retiredMetrics'
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { directionOf } from '@/data/metricDirection'
 import { basisOf } from '@/domain/comparisonBasis'
-import { incomparableReason, protocolKey, sameProtocol } from '@/domain/protocolMatch'
+import { incomparableReason, notAborted, protocolKey, sameProtocol } from '@/domain/protocolMatch'
 import { selectForResult, type RatingContext } from '@/domain/referenceSelection'
 import { GENERAL_AXIS_IDS, axisById } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
@@ -305,7 +305,7 @@ export function isPersonalBest(results: StoredResult[], result: StoredResult): b
   const test = getTest(result.testSlug)
   if (!test || result.score == null || incomparableReason(result) != null) return false
   const others = results.filter(
-    (r) => r.testSlug === result.testSlug && r.id !== result.id && r.score != null,
+    (r) => r.testSlug === result.testSlug && r.id !== result.id && r.score != null && notAborted(r),
   )
   if (others.length === 0) return true
   const comparable = others.filter((r) => sameProtocol(r, result))

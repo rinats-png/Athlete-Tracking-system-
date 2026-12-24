@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Minus, Plus } from 'lucide-react'
+import { useDialogFocus } from '@/components/ui/Sheet'
 import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { clampResult, EMPTY_RESULT, invalidResultFields, RESULT_LIMITS, type WorkoutResult } from '@/domain/workoutResult'
 import { cn } from '@/lib/utils'
 
 export type ResultField = 'rounds' | 'repsPerRound' | 'extraReps' | 'distanceM'
+/** Selbst Eingegebenes: bleibt beim Schliessen erhalten (nur im Speicher des Bildschirms). */
+export type SheetDraft = { rpe: number | null; note: string; result: Partial<WorkoutResult> }
 
 /**
  * Abschluss für Uhr, Lauf und Kamera: «Ergebnis eintragen»
@@ -14,7 +17,7 @@ export type ResultField = 'rounds' | 'repsPerRound' | 'extraReps' | 'distanceM'
  * nur die Anstrengung (RPE 1–10), denn die Last im Tagebuch braucht sie.
  * Oder Verwerfen. Die Dauer ist die gemessene; sie steht oben.
  */
-export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fields = [], initial, measured = [], hint, noteMax = 150 }: {
+export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fields = [], initial, measured = [], hint, noteMax = 150, keep }: {
   onSave: (rpe: number, extra: { result: WorkoutResult; note: string }) => void
   onDiscard: () => void
   onCancel: () => void
@@ -31,23 +34,28 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
   hint?: string | null
   /** Platz für die eigene Notiz, wenn die Einheit schon Angaben mitbringt. */
   noteMax?: number
+  /** Ablage beim Aufrufer, damit «Weiter» und Escape nichts verwerfen. */
+  keep: { current: SheetDraft | null }
 }) {
   const { t } = useTranslation()
-  const [rpe, setRpe] = useState<number | null>(null)
+  const [rpe, setRpe] = useState<number | null>(keep.current?.rpe ?? null)
   const [confirmDiscard, setConfirmDiscard] = useState(false)
   // Esc schliesst wie «Weiter»: nichts wird beendet oder verworfen.
-  const cancel = useRef(onCancel)
-  cancel.current = onCancel
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && cancel.current()
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
-  const [result, setResult] = useState<WorkoutResult>(() => clampResult({ ...EMPTY_RESULT, ...initial }))
-  const [note, setNote] = useState('')
+  const box = useRef<HTMLDivElement>(null)
+  // Schon beim Zeichnen gemerkt: die Halten-Taste wird im selben Schritt ersetzt.
+  const [from] = useState(() => (document.activeElement instanceof HTMLElement ? document.activeElement : null))
+  useDialogFocus(box, onCancel, { from, fallback: '[data-testid="clock-finish"], [data-testid="run-finish"]' })
+  const [result, setResult] = useState<WorkoutResult>(() => ({ ...clampResult({ ...EMPTY_RESULT, ...initial }), ...keep.current?.result }))
+  const [note, setNote] = useState(keep.current?.note ?? '')
+  // Nur Geändertes: Unberührtes kommt beim nächsten Öffnen wieder aus der Messung.
+  const edits = useRef<Partial<WorkoutResult>>(keep.current?.result ?? {})
+  useEffect(() => { keep.current = { rpe, note, result: edits.current } }, [keep, rpe, note, result])
   // Getipptes bleibt stehen, wie es dasteht: Ungültiges wird nicht begrenzt oder
   // gerundet, sondern gemeldet, und bis dahin wird nicht gespeichert.
-  const set = (k: ResultField, v: number | null) => setResult((r) => ({ ...r, [k]: v }))
+  const set = (k: ResultField, v: number | null) => {
+    edits.current = { ...edits.current, [k]: v }
+    setResult((r) => ({ ...r, [k]: v }))
+  }
   const invalid = invalidResultFields(result).filter((k) => fields.includes(k as ResultField)) as ResultField[]
 
   const stepper = (k: Exclude<ResultField, 'distanceM'>) => {
@@ -80,7 +88,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
   }
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-end bg-black/55" role="dialog" aria-modal="true" aria-label={t('stage.result.title')}>
+    <div className="fixed inset-0 z-[90] flex items-end bg-black/55" role="dialog" aria-modal="true" aria-label={t('stage.result.title')} ref={box} tabIndex={-1}>
       <div className="max-h-[92dvh] w-full overflow-y-auto rounded-t-[var(--radius-hero)] border border-glass-border bg-surface px-5 pt-5 shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-3)] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-ink" data-testid="finish-sheet">
         {title && <p className="label-tag">{t('stage.result.eyebrow', { title })}</p>}
         <p className="mt-1 text-[28px] leading-tight font-semibold">{t('stage.result.title')}</p>

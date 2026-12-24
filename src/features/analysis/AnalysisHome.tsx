@@ -1,3 +1,4 @@
+import { latestStand } from '@/domain/protocolMatch'
 import { levelText } from '@/features/shared/levelText'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo, useState } from 'react'
@@ -70,7 +71,7 @@ export function AnalysisHome() {
   )
   const [benchmarkSlug, setBenchmarkSlug] = useState<string | null>(null)
   const activeSlug = benchmarkSlug ?? measuredSlugs[0] ?? null
-  const latest = activeSlug ? data.results.find((r) => r.testSlug === activeSlug && r.score != null) : null
+  const latest = activeSlug ? latestStand(data.results.filter((r) => r.testSlug === activeSlug && r.score != null)) : null
   const rating = latest ? rateResult(latest, context) : null
   const comparisons = rating ? [...(rating.comparison ? [rating.comparison] : []), ...rating.alternatives] : []
 

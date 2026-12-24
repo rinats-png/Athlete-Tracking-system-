@@ -1268,7 +1268,9 @@
       "notComparable": "Diese Messung wird mit keiner anderen verglichen.",
       "bestBetter": "Dein bisher bester Wert – und messbar besser als dein Vergleichswert.",
       "conditions_equipment": "Anderes oder fehlendes Gerät als zuvor, darum kein Urteil.",
-      "conditions_attempts": "Andere Zahl von Versuchen als zuvor, darum kein Urteil."
+      "conditions_attempts": "Andere Zahl von Versuchen als zuvor, darum kein Urteil.",
+      "notComparable_aborted": "Abgebrochene Messung: Sie ist kein Ausgangswert und wird mit keiner anderen verglichen. Miss den Test noch einmal.",
+      "goalClose": "Ziel erreicht, aber nur knapp: Der Abstand liegt innerhalb der Messschwankung."
     }
   },
   "reminders": {
@@ -3252,7 +3254,7 @@
     "cards": {
       "strongest": "Größte Stärke",
       "gap": "Offen zur Anforderung",
-      "change": "Größte Veränderung",
+      "change": "Neueste belegte Veränderung",
       "next": "Empfohlener nächster Test",
       "none": "Noch nicht ermittelbar.",
       "gapNote": "«{{level}}» im vorhandenen Profil",

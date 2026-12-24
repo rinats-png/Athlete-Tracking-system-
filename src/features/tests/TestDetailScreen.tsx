@@ -22,7 +22,7 @@ import { heatSensitive, matchingReferences, needsEffortConfirmation } from './pr
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { GoalBlock } from '@/features/shared/GoalBlock'
-import { notAborted } from '@/domain/testGoal'
+import { latestStand } from '@/domain/protocolMatch'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf } from '@/features/shared/profileContext'
@@ -81,9 +81,8 @@ export function TestDetailScreen() {
     )
   }
   const { test } = model
-  const latest = history[0] ?? null
-  // Das Ziel hängt an der jüngsten gültigen Messung, nicht an einem Abbruch danach.
-  const goalResult = history.find(notAborted) ?? latest
+  // Ein Abbruch ist kein Stand: davor steht die jüngste gültige Messung.
+  const latest = latestStand(history) ?? null
   const rating = latest ? rateResult(latest, context) : null
   const comparable = comparableResults(data.results, slug ?? '')
   // Alte Messungen behalten die Einheit ihrer Fassung.
@@ -104,7 +103,7 @@ export function TestDetailScreen() {
   const category = t(`categories.${test.category}`)
   const dimension = t(`dimensions.${test.dimension}`)
   // Kennung «Bereich / Ort», nie zweimal dasselbe Wort.
-  const eyebrow = [category, dimension !== category ? dimension : null, test.setting === 'lab' ? t('tests.labSetting') : null]
+  const eyebrow = [category, !category.split(' / ').includes(dimension) ? dimension : null, test.setting === 'lab' ? t('tests.labSetting') : null]
     .filter(Boolean)
     .join(' / ')
   const image = testImageUrl(test.slug)
@@ -249,7 +248,7 @@ export function TestDetailScreen() {
 
                 {/* Ziel steht hier wie am Ergebnis. */}
                 <Panel className="empty:hidden [&>*]:border-t-0">
-                  <GoalBlock key={goalResult.testSlug} result={goalResult} />
+                  <GoalBlock key={latest.testSlug} result={latest} />
                 </Panel>
 
                 {/* Die lange Auswertung gehört zum Ergebnis; hier einen Tipp weit weg. */}

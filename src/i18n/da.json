@@ -1675,7 +1675,8 @@
     "methodHint": "Målemetoden ændrer værdien. Kun det, der er målt på samme måde, sammenlignes; uden angivelse kun med målinger uden angivelse.",
     "methodChanged": "Sidst målt på en anden måde ({{method}}). Denne værdi sammenlignes ikke med de tidligere.",
     "methodUnknown": "Målemetode ikke angivet. Der sammenlignes kun med målinger, hvor den også mangler; en forskel kan også skyldes metoden.",
-    "methodPreset": "Målemetode ikke bekræftet: »{{method}}« var dengang udfyldt på forhånd. Resultatet regnes derfor som uden angivelse; du kan tilføje metoden, når du retter værdien."
+    "methodPreset": "Målemetode ikke bekræftet: »{{method}}« var dengang udfyldt på forhånd. Resultatet regnes derfor som uden angivelse; du kan tilføje metoden, når du retter værdien.",
+    "abortedShort": "Afbrudt"
   },
   "push": {
     "title": "Push-notifikationer",
@@ -1848,7 +1849,12 @@
         "go": "Start den første test",
         "all": "Alle tests"
       },
-      "lastValue": "Senest {{value}} den {{date}}"
+      "lastValue": "Senest {{value}} den {{date}}",
+      "aborted": {
+        "chip": "Måling afbrudt",
+        "title": "Endnu ingen gyldig værdi.",
+        "note": "Gentag testen. Kun en fuldført måling tæller som udgangsværdi."
+      }
     },
     "development": {
       "title": "Dine seneste tests",

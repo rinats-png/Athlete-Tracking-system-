@@ -1,5 +1,5 @@
 import { unvaluedAxis } from '@/domain/uncounted'
-import { incomparableReason } from '@/domain/protocolMatch'
+import { incomparableReason, notAborted } from '@/domain/protocolMatch'
 import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedChange, type JudgedChange } from '@/domain/performanceAssessment'
 import { disciplineById, coreSlugs } from '@/data/sportProfiles'
@@ -57,7 +57,7 @@ export function assessmentCoverage(disciplineId: string | null | undefined, resu
   const stale: string[] = []
   let measured = 0
   for (const slug of core) {
-    const own = results.filter((r) => r.testSlug === slug && r.score != null && age(r) <= COVERAGE_WINDOW_DAYS)
+    const own = results.filter((r) => r.testSlug === slug && r.score != null && notAborted(r) && age(r) <= COVERAGE_WINDOW_DAYS)
     if (own.length === 0) {
       missing.push(slug)
       continue

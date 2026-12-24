@@ -63,6 +63,7 @@ function GroupTable({ group, athletes, basis }: { group: HeatmapGroup; athletes:
     return {
       ...member,
       cells: group.columns.map((column) => ({
+        open: basis === 'goal' && axisGoal(goals, column.axisId).open,
         axis: basis === 'development' ? axisDevelopment(development, column.axisId) : null,
         percent: basis === 'goal' ? axisGoal(goals, column.axisId).percent : null,
       })),
@@ -98,7 +99,7 @@ function GroupTable({ group, athletes, basis }: { group: HeatmapGroup; athletes:
           {group.columns.map((column, i) => {
             const count = basis === 'development'
               ? countWorse(rows.map((r) => r.cells[i].axis!.state))
-              : countReached(rows.map((r) => r.cells[i].percent))
+              : countReached(rows.map((r) => r.cells[i]))
             return (
               <div key={column.axisId} className="flex flex-wrap justify-between gap-x-3">
                 <dt className="min-w-0 [overflow-wrap:anywhere]">{axisLabel(column.axisId, t, locale)}</dt>

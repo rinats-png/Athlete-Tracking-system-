@@ -1,4 +1,6 @@
 import { levelText } from '@/features/shared/levelText'
+import { staerkenProfil } from '@/domain/staerken'
+import { provenStrength } from '@/domain/profilBezug'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -45,7 +47,9 @@ export function PerformanceScreen() {
   const covered = today.dimensions.filter((d) => d.status === 'referenced').length
   const oldest = today.dimensions.reduce<number | null>((acc, d) => (d.ageDays != null && (acc == null || d.ageDays > acc) ? d.ageDays : acc), null)
   const names = (slugs: string[]) => slugs.map((s) => pick(getTest(s)?.name, locale) ?? s).join(', ')
-  const best = today.strongest
+  // «Stärke» nur nach derselben Regel wie die Stärkenliste (`staerken.ts`): geprüfte Norm, oberes Viertel.
+  const proven = staerkenProfil({ profile, results }, new Date(), coachMaxAge).staerken
+  const best = provenStrength(today.strongest, proven, results, profile.disciplineId)
   const change = today.changes.find((c) => c.report.verdict === 'better' || c.report.verdict === 'worse') ?? null
   const nextTest = today.nextTest ? getTest(today.nextTest.slug) : null
 
@@ -82,10 +86,13 @@ export function PerformanceScreen() {
               </Card>
               <Card title={t('performance.cards.next')} testId="perf-next">
                 {nextTest && today.nextTest ? (
-                  <Link to={`/tests/${today.nextTest.slug}`} className="block min-h-11">
-                    <span className="block text-[17px] leading-snug font-bold">{pick(nextTest.name, locale)}</span>
-                    <span className="block text-[13px] text-ink-secondary">{t(`overview.reasons.${today.nextTest.reasons[0] ?? 'core'}`)}</span>
-                  </Link>
+                  <>
+                    <p className="text-[17px] leading-snug font-bold">{pick(nextTest.name, locale)}</p>
+                    <p className="text-[13px] text-ink-secondary">{t(`overview.reasons.${today.nextTest.reasons[0] ?? 'core'}`)}</p>
+                    <Link to={`/tests/${today.nextTest.slug}`} className="k-action mt-3 inline-flex min-h-[46px] items-center gap-2.5 rounded-pill px-5 py-2 text-[15px] leading-tight font-bold">
+                      {t('actions.startTest')}
+                    </Link>
+                  </>
                 ) : (
                   <p className="text-[13px] text-ink-secondary">{t('performance.cards.none')}</p>
                 )}

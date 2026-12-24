@@ -131,6 +131,7 @@ test('Bildschirm: Leistung zeigt Datenbasis, Dimensionen und die vier Karten, oh
   await expect(page.getByTestId('perf-confidence')).toContainText('Datenlage')
   await expect(page.getByTestId('perf-coverage')).toContainText(/\d+ von \d+ Kerntests/)
   for (const id of ['perf-change', 'perf-next']) await expect(page.getByTestId(id)).toBeVisible()
+  await expect(page.getByTestId('perf-change')).toContainText('Neueste belegte Veränderung')
   const entwicklung = await page.getByTestId('performance-screen').innerText()
   await page.getByRole('radio', { name: 'Vergleich' }).click()
   await expect(page.getByTestId('perf-dimensions').locator('li').first()).toBeVisible()

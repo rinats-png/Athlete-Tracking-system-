@@ -1675,7 +1675,8 @@
     "methodHint": "Die Messmethode ändert den Wert. Verglichen wird nur, was gleich gemessen wurde; ohne Angabe nur mit Messungen ohne Angabe.",
     "methodChanged": "Zuletzt anders gemessen ({{method}}). Dieser Wert wird nicht mit den früheren verglichen.",
     "methodUnknown": "Messmethode nicht angegeben. Verglichen wird nur mit Messungen, bei denen sie ebenfalls fehlt; ein Unterschied kann auch an der Methode liegen.",
-    "methodPreset": "Messmethode nicht bestätigt: «{{method}}» war damals vorausgefüllt. Das Ergebnis gilt deshalb als ohne Angabe; unter «Wert korrigieren» lässt sie sich nachtragen."
+    "methodPreset": "Messmethode nicht bestätigt: «{{method}}» war damals vorausgefüllt. Das Ergebnis gilt deshalb als ohne Angabe; unter «Wert korrigieren» lässt sie sich nachtragen.",
+    "abortedShort": "Abgebrochen"
   },
   "push": {
     "title": "Push-Benachrichtigungen",
@@ -1848,7 +1849,12 @@
         "go": "Ersten Test starten",
         "all": "Alle Tests"
       },
-      "lastValue": "Zuletzt {{value}} am {{date}}"
+      "lastValue": "Zuletzt {{value}} am {{date}}",
+      "aborted": {
+        "chip": "Messung abgebrochen",
+        "title": "Noch kein gültiger Wert.",
+        "note": "Wiederhole den Test. Erst eine vollständige Messung zählt als Ausgangswert."
+      }
     },
     "development": {
       "title": "Deine letzten Tests",

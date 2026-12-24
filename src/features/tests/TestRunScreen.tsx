@@ -51,7 +51,7 @@ import { NEUTRAL_IMAGE } from '@/data/exerciseImages'
 import { Fold } from './Fold'
 import { Sheet } from '@/components/ui/Sheet'
 import { ReactionRunner } from './ReactionRunner'
-import { localDay } from '@/domain/diary'
+import { localDay, measuredAt } from '@/domain/diary'
 
 /**
  * Geführte Testdurchführung.
@@ -331,7 +331,7 @@ function TestRun({ onLeave }: { onLeave: () => void }) {
       return
     }
     if (blocked || savingRef.current || focusUnreadable()) return
-    const performedAt = new Date(`${performedOn}T12:00:00`).toISOString()
+    const performedAt = measuredAt(performedOn, data.results)
     savingRef.current = true
     // Gespeichert werden nur ausgefüllte Versuche; die Markierung der
     // ungültigen folgt ihrem neuen Index.

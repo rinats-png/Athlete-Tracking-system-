@@ -1,3 +1,4 @@
+import { notAborted } from '@/domain/protocolMatch'
 import { resultDay } from '@/domain/diary'
 import { ratingContextOf } from '@/domain/rating'
 import { judgedChange, type JudgedChange } from '@/domain/performanceAssessment'
@@ -75,7 +76,7 @@ export function askableTests(results: StoredResult[]): string[] {
 }
 
 function series(results: StoredResult[], slug: string): StoredResult[] {
-  return comparableByProtocol(results).filter((r) => r.testSlug === slug && r.score != null).sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+  return comparableByProtocol(results).filter((r) => r.testSlug === slug && r.score != null && notAborted(r)).sort((a, b) => a.performedAt.localeCompare(b.performedAt))
 }
 
 export function answer(question: QuestionKey, input: AskInput, asOf: Date = new Date()): Answer {

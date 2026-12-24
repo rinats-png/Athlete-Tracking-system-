@@ -27,14 +27,20 @@ Die Testseite zeigt neben der Entwicklung nun auch das eigene Ziel (wie am Ergeb
 
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
-## Stand 24.12., 04:00 UTC — Design nach Referenz (`cloud/design-stand`)
+## Stand 24.12., 05:00 UTC — Design nach Referenz (`cloud/design-stand`)
 
-Acht vorrangige Ansichten gebaut, noch keine in der Integration. Je Ansicht: [Verzeichnis](design/ANSICHTEN-106.md).
+Acht vorrangige Ansichten und der Trainingsbereich gebaut, noch keine in der Integration. Je Ansicht: [Verzeichnis](design/ANSICHTEN-106.md).
 
 | Offen | Wartet auf |
 |---|---|
-| Start, Leistungsprofil und Satzerfassung haben die unabhängige Prüfung nicht bestanden; Behebung auf `cloud/design-behebung-1` und `-2` | Design, danach Nachprüfung durch Nichterbauer |
-| Testvorbereitung noch nicht unabhängig geprüft | Prüfsitzung |
+| Start, Leistungsprofil und Satzerfassung hatten die unabhängige Prüfung nicht bestanden; Behebungen sind im Designstand | Nachprüfung durch Nichterbauer (läuft) |
+| Fachliche Gegenprüfung nicht bestanden: abgebrochene Messung als Ausgangswert, verschwundener Rückschritt, verdecktes Ziel (Bericht auf `cloud/s-design-fachpruefung`) | Behebung auf `cloud/design-behebung-3`, danach Nachprüfung |
+| «Schwerpunkte» und Stärkenliste zeigen dasselbe doppelt; Vorschlag: Stärken-Analyse als einzige Quelle | Betreiber |
+| Testvorbereitung noch nicht unabhängig geprüft | Prüfsitzung (läuft) |
+| Trainingsansichten gebaut, Prüfung wegen Kontingent zurückgestellt | Kontingent |
+| Acht Diagnostik-Ansichten als Rohbau auf `cloud/design-diagnostik-2`, ungesehen und ungeprüft; bei «Tests auswählen» könnte die klebende Karte Eingaben verdecken | Kontingent |
+| Nachprüfung 2: N1, N2, N3, V1, V2, Vorlagenmarke behoben (`cloud/design-behebung-4`); N4 und V3 offen | Nachprüfung durch Nichterbauer; Design |
+| Vorschau, Block, Vorlagen und Programme zeigen Übungen teils noch mit Kennung statt Namen | Design |
 | Firefox, WebKit, echte Geräte und Vorlesesoftware ungeprüft | Abnahme |
 | Referenzbilder ausser den sechs gesehenen fehlen in der Cloud (Archiv zu gross für den Zugriff) | Betreiber |
 | Herkunft der Sportmotive, Kennzeichnung erzeugter Bilder und Szenenfotos ([Bildliste](design/BILDPRODUKTION-13.md)) | Betreiber |

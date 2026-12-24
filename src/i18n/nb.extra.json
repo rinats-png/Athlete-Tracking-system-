@@ -1268,7 +1268,9 @@
       "notComparable": "Denne målingen sammenlignes ikke med noen annen.",
       "bestBetter": "Din beste verdi så langt – og målbart bedre enn sammenligningsverdien din.",
       "conditions_equipment": "Annet eller manglende utstyr enn før, derfor ingen vurdering.",
-      "conditions_attempts": "Et annet antall forsøk enn før, derfor ingen vurdering."
+      "conditions_attempts": "Et annet antall forsøk enn før, derfor ingen vurdering.",
+      "notComparable_aborted": "Avbrutt måling: den er ikke en utgangsverdi og sammenlignes ikke med andre. Mål testen på nytt.",
+      "goalClose": "Målet er nådd, men knapt: forskjellen ligger innenfor målevariasjonen."
     }
   },
   "reminders": {
@@ -3252,7 +3254,7 @@
     "cards": {
       "strongest": "Største styrke",
       "gap": "Åpent mot kravet",
-      "change": "Største endring",
+      "change": "Siste dokumenterte endring",
       "next": "Anbefalt neste test",
       "none": "Kan ikke fastslås ennå.",
       "gapNote": "«{{level}}» i den nåværende profilen",

@@ -1675,7 +1675,8 @@
     "methodHint": "Mätmetoden påverkar värdet. Endast det som mätts på samma sätt jämförs; utan uppgift endast med mätningar utan uppgift.",
     "methodChanged": "Senast mätt på ett annat sätt ({{method}}). Det här värdet jämförs inte med de tidigare.",
     "methodUnknown": "Mätmetod inte angiven. Jämförs bara med mätningar där den också saknas; en skillnad kan även bero på metoden.",
-    "methodPreset": "Mätmetoden är inte bekräftad: ”{{method}}” var då förifylld. Resultatet räknas därför som utan uppgift; du kan lägga till metoden när du korrigerar värdet."
+    "methodPreset": "Mätmetoden är inte bekräftad: ”{{method}}” var då förifylld. Resultatet räknas därför som utan uppgift; du kan lägga till metoden när du korrigerar värdet.",
+    "abortedShort": "Avbruten"
   },
   "push": {
     "title": "Pushnotiser",
@@ -1848,7 +1849,12 @@
         "go": "Starta första testet",
         "all": "Alla tester"
       },
-      "lastValue": "Senast {{value}} den {{date}}"
+      "lastValue": "Senast {{value}} den {{date}}",
+      "aborted": {
+        "chip": "Mätningen avbröts",
+        "title": "Inget giltigt värde ännu.",
+        "note": "Gör om testet. Bara en fullföljd mätning räknas som utgångsvärde."
+      }
     },
     "development": {
       "title": "Dina senaste tester",

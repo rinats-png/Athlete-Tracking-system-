@@ -1,26 +1,26 @@
 # Ansichten nach Designreferenz (Auftrag 14)
 
-Stand 24.12.2026, 04:00 UTC. Verzeichnis der 106 Ansichten mit Umsetzungsstand. Referenzbilder und Archiv liegen privat beim Betreiber und gehören nicht ins Repository.
+Stand 24.12.2026, 05:00 UTC. Verzeichnis der 106 Ansichten mit Umsetzungsstand. Referenzbilder und Archiv liegen privat beim Betreiber und gehören nicht ins Repository.
 
-Stufen: **offen** (Grundgestaltung vorhanden, nicht einzeln ausgearbeitet), **in Arbeit**, **gebaut** (in `cloud/design-stand`, vom Erbauer geprüft), **geprüft** (durch Nichterbauer, nur Chromium; Urteil in der letzten Spalte), **integriert** (in `cloud/integration`; bisher keine). «Abgenommen» vergibt nur der Betreiber.
+Stufen: **offen** (Grundgestaltung vorhanden, nicht einzeln ausgearbeitet), **in Arbeit**, **zurückgestellt** (Rohbau auf eigenem Zweig, ungeprüft), **gebaut** (in `cloud/design-stand`, vom Erbauer geprüft), **geprüft** (durch Nichterbauer, nur Chromium; Urteil in der letzten Spalte), **integriert** (in `cloud/integration`; bisher keine). «Abgenommen» vergibt nur der Betreiber.
 
 Prüfberichte: `PRUEFUNG-DESIGN-1.md` (001, 002, 007, 056) auf `cloud/s-design-pruefung-1`, `PRUEFUNG-DESIGN-2.md` (098, 102, 104) auf `cloud/s-design-pruefung-2`.
 
 | Nr. | Bereich | Ansicht | Route | Referenzbild | Stand | Abweichung, Prüfung, Aufnahme |
 |---|---|---|---|---|---|---|
-| 001 | Start & profil | Start für Athleten | / | gesehen | geprüft | nicht bestanden: «Erste Messung» trotz früherer; Behebung läuft. Motiv statt Foto, Testzeilen höher |
-| 002 | Diagnostik | Testauswahl | /diagnostik | gesehen | geprüft | bestanden mit Mängeln; Behebung läuft. Motive statt Personenfotos |
-| 003 | Diagnostik | Krafttests | `/diagnostik/bereich/:area` | fehlt | offen |  |
-| 004 | Diagnostik | Deine Termine | `/diagnostik/termine` | fehlt | offen |  |
-| 005 | Diagnostik | Sportprofil Judo | `/sport/:id` | fehlt | offen |  |
-| 006 | Diagnostik | Judo Performance Check | `/batterie/:slug` | fehlt | offen |  |
-| 007 | Diagnostik | Ergebnis der Griffkraftmessung | Ergebnisseite | fehlt | geprüft | bestanden mit Mängeln; Behebung läuft. Referenzbild fehlt |
-| 008 | Diagnostik | Tests auswählen | `/diagnostik/neu` | fehlt | offen |  |
-| 009 | Diagnostik | Abgeschlossener Testtag | `/diagnostik/:id` | fehlt | offen |  |
-| 010 | Diagnostik | Deine Ergebnisse | `/diagnostik/:id/abschluss` | fehlt | offen |  |
-| 011 | Diagnostik | Testkatalog | `/tests` | fehlt | offen |  |
+| 001 | Start & profil | Start für Athleten | / | gesehen | geprüft | nicht bestanden: «Erste Messung» trotz früherer; behoben, Nachprüfung läuft. Motiv statt Foto, Testzeilen höher |
+| 002 | Diagnostik | Testauswahl | /diagnostik | gesehen | geprüft | bestanden mit Mängeln; behoben, Nachprüfung läuft. Motive statt Personenfotos |
+| 003 | Diagnostik | Krafttests | `/diagnostik/bereich/:area` | fehlt | zurückgestellt | Rohbau auf `cloud/design-diagnostik-2` (17351aa4), nicht angesehen, keine Prüffälle gelaufen |
+| 004 | Diagnostik | Deine Termine | `/diagnostik/termine` | fehlt | zurückgestellt | Rohbau auf `cloud/design-diagnostik-2` (17351aa4), nicht angesehen, keine Prüffälle gelaufen |
+| 005 | Diagnostik | Sportprofil Judo | `/sport/:id` | fehlt | zurückgestellt | Rohbau auf `cloud/design-diagnostik-2` (17351aa4), nicht angesehen, keine Prüffälle gelaufen |
+| 006 | Diagnostik | Judo Performance Check | `/batterie/:slug` | fehlt | zurückgestellt | Rohbau auf `cloud/design-diagnostik-2` (17351aa4), nicht angesehen, keine Prüffälle gelaufen |
+| 007 | Diagnostik | Ergebnis der Griffkraftmessung | Ergebnisseite | fehlt | geprüft | bestanden mit Mängeln; behoben, Nachprüfung läuft. Referenzbild fehlt |
+| 008 | Diagnostik | Tests auswählen | `/diagnostik/neu` | fehlt | zurückgestellt | Rohbau auf `cloud/design-diagnostik-2` (17351aa4), nicht angesehen, keine Prüffälle gelaufen |
+| 009 | Diagnostik | Abgeschlossener Testtag | `/diagnostik/:id` | fehlt | zurückgestellt | Rohbau auf `cloud/design-diagnostik-2` (17351aa4), nicht angesehen, keine Prüffälle gelaufen |
+| 010 | Diagnostik | Deine Ergebnisse | `/diagnostik/:id/abschluss` | fehlt | zurückgestellt | Rohbau auf `cloud/design-diagnostik-2` (17351aa4), nicht angesehen, keine Prüffälle gelaufen |
+| 011 | Diagnostik | Testkatalog | `/tests` | fehlt | zurückgestellt | Rohbau auf `cloud/design-diagnostik-2` (17351aa4), nicht angesehen, keine Prüffälle gelaufen |
 | 012 | Diagnostik | Griffkraft messen | `/tests/:slug` | fehlt | offen |  |
-| 013 | Diagnostik | Cooper-Test vorbereiten | `/tests/:slug/details` | fehlt | gebaut | noch ungeprüft. Referenzbild fehlt, aus den anderen Ansichten abgeleitet |
+| 013 | Diagnostik | Cooper-Test vorbereiten | `/tests/:slug/details` | fehlt | gebaut | erste Prüfung läuft. Referenzbild fehlt, aus den anderen Ansichten abgeleitet |
 | 014 | Ergebnisse | Testverlauf | `/verlauf` | fehlt | offen |  |
 | 015 | Ergebnisse | Verlauf im Cooper-Test | `/verlauf/test/:slug` | fehlt | offen |  |
 | 016 | Ergebnisse | Deine Messwerte | `/verlauf/werte` | fehlt | offen |  |
@@ -34,7 +34,7 @@ Prüfberichte: `PRUEFUNG-DESIGN-1.md` (001, 002, 007, 056) auf `cloud/s-design-p
 | 024 | Coach & team | Team | `/trainer/team` | fehlt | offen |  |
 | 025 | Ergebnisse | Fragen an KYDON | `/fragen` | fehlt | offen |  |
 | 026 | Ergebnisse | Dein Montagsbrief | `/brief` | fehlt | offen |  |
-| 027 | Training | Training planen | `/plan` | fehlt | in Arbeit |  |
+| 027 | Training | Training planen | `/plan` | fehlt | gebaut | ungeprüft, Prüfung zurückgestellt. Referenzbild fehlt, aus dem Designsystem abgeleitet |
 | 028 | Training | Dein Weg zum Plan | `/plan/waehlen` | fehlt | offen |  |
 | 029 | Training | Planbibliothek | `/plan/vorlagen` | fehlt | offen |  |
 | 030 | Training | Grappling: Basis | `/plan/vorlagen/:id` | fehlt | offen |  |
@@ -44,16 +44,16 @@ Prüfberichte: `PRUEFUNG-DESIGN-1.md` (001, 002, 007, 056) auf `cloud/s-design-p
 | 034 | Training | Planprüfung |  | fehlt | offen |  |
 | 035 | Coach & team | Plan zuweisen | `/plan/zuweisen` | fehlt | offen |  |
 | 036 | Training | Langzeitentwicklung | `/plan/entwicklung` | fehlt | offen |  |
-| 037 | Training | Übungsbibliothek | `/plan/uebungen` | fehlt | in Arbeit |  |
-| 038 | Training | Übungsdetails | `/plan/uebungen/:id` | fehlt | in Arbeit |  |
-| 039 | Training | Fertige Pläne | `/plan/programme` | fehlt | in Arbeit |  |
+| 037 | Training | Übungsbibliothek | `/plan/uebungen` | fehlt | gebaut | ungeprüft, Prüfung zurückgestellt. Referenzbild fehlt, aus dem Designsystem abgeleitet |
+| 038 | Training | Übungsdetails | `/plan/uebungen/:id` | fehlt | gebaut | ungeprüft, Prüfung zurückgestellt. Referenzbild fehlt, aus dem Designsystem abgeleitet |
+| 039 | Training | Fertige Pläne | `/plan/programme` | fehlt | gebaut | ungeprüft, Prüfung zurückgestellt. Referenzbild fehlt, aus dem Designsystem abgeleitet |
 | 040 | Training | Ganzkörper · Basis | `/plan/programme/:id` | fehlt | offen |  |
 | 041 | Training | Neuer Plan |  | fehlt | offen |  |
 | 042 | Training | Trainingsblock | `/plan/block` | fehlt | offen |  |
-| 043 | Training | Heute trainieren | `/plan/heute` | fehlt | in Arbeit |  |
+| 043 | Training | Heute trainieren | `/plan/heute` | fehlt | offen | nur die Satzerfassung darin (104) ist umgebaut |
 | 044 | Training | Was willst du trainieren? | `/suche` | fehlt | offen |  |
-| 045 | Training | Wie trainierst du heute? | `/plan/start` | fehlt | in Arbeit |  |
-| 046 | Training | Freies Training | `/plan/frei` | fehlt | in Arbeit |  |
+| 045 | Training | Wie trainierst du heute? | `/plan/start` | fehlt | gebaut | ungeprüft, Prüfung zurückgestellt. Referenzbild fehlt, aus dem Designsystem abgeleitet |
+| 046 | Training | Freies Training | `/plan/frei` | fehlt | gebaut | ungeprüft, Prüfung zurückgestellt. Referenzbild fehlt, aus dem Designsystem abgeleitet |
 | 047 | Training | Einheit auswählen | `/plan/frei/katalog` | fehlt | offen |  |
 | 048 | Training | Eigene Einheit | `/plan/frei/neu` | fehlt | offen |  |
 | 049 | Training | Rundentimer einstellen | `/plan/uhr` | fehlt | offen |  |
@@ -63,7 +63,7 @@ Prüfberichte: `PRUEFUNG-DESIGN-1.md` (001, 002, 007, 056) auf `cloud/s-design-p
 | 053 | Training | Zusammenfassung | `/plan/fertig` | fehlt | offen |  |
 | 054 | Ergebnisse | Deine Woche | `/woche` | fehlt | offen |  |
 | 055 | Tagebuch | Dein Check-in | `/checkin` | fehlt | offen |  |
-| 056 | Ergebnisse | Persönliches Leistungsprofil | /performance | gesehen | geprüft | nicht bestanden: «Erste Messung» trotz früherer; Behebung läuft. Sonst übereinstimmend |
+| 056 | Ergebnisse | Persönliches Leistungsprofil | /performance | gesehen | geprüft | nicht bestanden: «Erste Messung» trotz früherer; behoben, Nachprüfung läuft. Sonst übereinstimmend |
 | 057 | Start & profil | Athletenübersicht | `/uebersicht` | fehlt | offen |  |
 | 058 | Start & profil | Mehr | `/mehr` | fehlt | offen |  |
 | 059 | Coach & team | Gruppentest | `/trainer/gruppentest` | fehlt | offen |  |
@@ -105,12 +105,12 @@ Prüfberichte: `PRUEFUNG-DESIGN-1.md` (001, 002, 007, 056) auf `cloud/s-design-p
 | 095 | Kamera & bewegung | Kalibrieren | `/plan/kamera/kalibrierung` | fehlt | offen |  |
 | 096 | Kamera & bewegung | Sprung per Kamera | `/plan/sprung` | fehlt | offen |  |
 | 097 | Kamera & bewegung | Geräteprüfung | `/profil/pruefmodus` | fehlt | offen |  |
-| 098 | Coach & team | Start für Coaches | / (Trainer) | gesehen | geprüft | bestanden mit Mängeln; Behebung läuft. Motiv statt Foto, sonst übereinstimmend |
+| 098 | Coach & team | Start für Coaches | / (Trainer) | gesehen | geprüft | bestanden mit Mängeln; behoben, Nachprüfung läuft. Motiv statt Foto, sonst übereinstimmend |
 | 099 | Start & profil | Anmeldung |  | fehlt | offen |  |
 | 100 | Start & profil | Registrierung |  | fehlt | offen |  |
 | 101 | Start & profil | Ersteinrichtung | `/ (Einrichtung 1/6)` | fehlt | offen |  |
 | 102 | Training | Laufender Rundentimer | /plan/uhr | gesehen | geprüft | bestanden, übereinstimmend. Kopf mit Gesamtzeit und Sperre bleibt |
 | 103 | Start & profil | Willkommen | `/ (Willkommen)` | fehlt | offen |  |
-| 104 | Training | Satz erfassen |  | gesehen | geprüft | nicht bestanden: Kopf fehlt bei reinen Ausdauereinheiten; Behebung läuft. Teilweise übereinstimmend |
+| 104 | Training | Satz erfassen |  | gesehen | geprüft | nicht bestanden: Kopf fehlt bei reinen Ausdauereinheiten; behoben, Nachprüfung läuft. Teilweise übereinstimmend |
 | 105 | Start & profil | Passwort zurücksetzen | `/ (Passwort-Link)` | fehlt | offen |  |
 | 106 | Start & profil | Sportart wählen |  | fehlt | offen |  |

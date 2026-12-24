@@ -1,3 +1,4 @@
+import { latestStand } from '@/domain/protocolMatch'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
@@ -78,7 +79,7 @@ export function SportScreen() {
   const isMain = data.profile.disciplineId === sport.id
   const image = sport.tests.map((entry) => testImageUrl(entry.slug)).find((src) => src && src !== NEUTRAL_IMAGE)
   const standing = coreSlugs(sport)
-    .map((slug) => data.results.find((r) => r.testSlug === slug && r.score != null))
+    .map((slug) => latestStand(data.results.filter((r) => r.testSlug === slug && r.score != null)))
     .filter((r): r is NonNullable<typeof r> => r != null)
   const sportSlugs = new Set(sport.tests.map((entry) => entry.slug))
   const recommended = suggestions.filter((s) => sportSlugs.has(s.slug)).slice(0, 3)

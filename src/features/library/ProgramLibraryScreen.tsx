@@ -29,7 +29,7 @@ interface Item {
   meta: string
   goal: string
   fit: PlanFit | null
-  /** Nur Bibliothekspläne: Voraussetzung und Prüfstand. */
+  /** Nur Bibliothekspläne: Voraussetzung. */
   needs?: string
   unreviewed?: boolean
 }
@@ -62,6 +62,8 @@ export function ProgramLibraryScreen() {
       meta: `${t('tpl.weeksTotal', { n: x.weeks })} · ${t(`plan.phase.${x.phase}`)}`,
       goal: GOAL_OF_FAMILY[x.family],
       fit: planFit(GOAL_OF_FAMILY[x.family], discipline),
+      // Keine Vorlage ist fachlich geprüft (PlanTemplatesScreen): dieselbe Marke (Regel 11).
+      unreviewed: true,
     }))
     return [...lib, ...tpl].sort((a, b) => (a.fit && b.fit ? FIT_ORDER[a.fit] - FIT_ORDER[b.fit] : 0))
   }, [index, discipline, t])

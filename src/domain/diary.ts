@@ -86,6 +86,18 @@ export function resultDay(iso: string): string {
   return iso.length <= 10 || Number.isNaN(at.getTime()) ? iso.slice(0, 10) : localDay(at)
 }
 
+/**
+ * Zeitpunkt einer neuen Messung: 12 Uhr des Messtags. Liegt an dem Tag schon eine
+ * vor, eine Sekunde nach der letzten: sonst wäre nicht zu sagen, welche die spätere ist.
+ */
+export function measuredAt(day: string, taken: { performedAt: string }[]): string {
+  const noon = new Date(`${day}T12:00:00`).getTime()
+  const last = Math.max(noon - 1000, ...taken.filter((r) => resultDay(r.performedAt) === day).map((r) => Date.parse(r.performedAt)))
+  const next = new Date(last + 1000)
+  // Kurz vor Mitternacht nicht in den Folgetag rutschen.
+  return (localDay(next) === day ? next : new Date(last)).toISOString()
+}
+
 /** Zeitpunkt auf einen anderen Ortstag legen; die Ortsuhrzeit bleibt. */
 export function moveToDay(iso: string, day: string): string {
   if (day === resultDay(iso)) return iso
