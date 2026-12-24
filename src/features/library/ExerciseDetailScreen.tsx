@@ -1,7 +1,7 @@
 import { useMemo, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { AlertTriangle, ExternalLink, Video } from 'lucide-react'
+import { AlertTriangle, Dumbbell, ExternalLink, ListOrdered, Repeat2, Video } from 'lucide-react'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Row, RowThumb } from '@/components/ui/Row'
 import { barPathSuits } from '@/domain/barPath'
@@ -17,11 +17,11 @@ import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 import { SafetyNote } from './SafetyNote'
 import { isSafetyKind } from '@/domain/exerciseCaution'
 
-/** Abschnitt direkt auf dem Grund, mit feiner Linie — keine Kartenwand. */
-function Section({ title, children, testId, className }: { title: string; children: ReactNode; testId?: string; className?: string }) {
+/** Abschnitt als ruhige Karte; die Hauptabschnitte tragen ein Zeichen wie in der Vorlage. */
+function Section({ title, icon, children, testId, className }: { title: string; icon?: ReactNode; children: ReactNode; testId?: string; className?: string }) {
   return (
-    <section className={cn('border-t border-line pt-4 pb-2', className)} data-testid={testId}>
-      <h2 className="section-title mb-3">{title}</h2>
+    <section className={cn('panel px-4 pt-4 pb-3', className)} data-testid={testId}>
+      <h2 className="section-title mb-3 flex items-center gap-3">{icon && <RowThumb>{icon}</RowThumb>}{title}</h2>
       {children}
     </section>
   )
@@ -70,10 +70,13 @@ export function ExerciseDetailScreen() {
         </div>
       )}
       <div className="min-w-0">
-      <div className="mb-4 flex flex-wrap items-center gap-2 text-[12px]">
-        <span className="inline-flex items-center gap-1.5 rounded-pill border border-line px-3 py-1"><ComplexityDot level={e.complexity} />{t(`lib.complexity.${e.complexity}`)}</span>
-        <CoachPill gate={e.coachGate} />
-        {e.coachGate === 'SELF_GUIDED_WITH_CUES' && <span className="rounded-pill border border-line px-3 py-1">{t('lib.coach.SELF_GUIDED_WITH_CUES')}</span>}
+      <div className="panel mb-3 flex items-center gap-3 p-4">
+        <RowThumb><Dumbbell aria-hidden /></RowThumb>
+        <div className="flex min-w-0 flex-wrap items-center gap-2 text-[12px]">
+          <span className="inline-flex items-center gap-1.5 rounded-pill border border-line px-3 py-1"><ComplexityDot level={e.complexity} />{t(`lib.complexity.${e.complexity}`)}</span>
+          <CoachPill gate={e.coachGate} />
+          {e.coachGate === 'SELF_GUIDED_WITH_CUES' && <span className="rounded-pill border border-line px-3 py-1">{t('lib.coach.SELF_GUIDED_WITH_CUES')}</span>}
+        </div>
       </div>
 
       <BuiltInMethodNotes ids={methodsForExercise(e.id).map((m) => m.id)} testId="ex-method" open className="mb-4" />
@@ -95,8 +98,8 @@ export function ExerciseDetailScreen() {
       </div>
       </div>
 
-      <div className="grid gap-x-8 gap-y-2 lg:grid-cols-2">
-        <Section title={t('lib.execution')} testId="ex-steps">
+      <div className="grid items-start gap-3 lg:grid-cols-2">
+        <Section title={t('lib.execution')} icon={<ListOrdered aria-hidden />} testId="ex-steps">
             <ol className="space-y-3 text-[15px] leading-snug">
               {x.steps.map((s, i) => (
                 <li key={i} className="flex gap-3"><span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent-quiet text-[13px] font-bold text-accent-text tabular-nums">{i + 1}</span><span className="pt-1">{s}</span></li>
@@ -108,7 +111,7 @@ export function ExerciseDetailScreen() {
             {x.errors && <p className="mt-3 text-[13px]"><span className="label-tag">{t('lib.errors')}</span><br />{x.errors}</p>}
         </Section>
 
-        <div className="space-y-2">
+        <div className="space-y-3">
           <Section title={t('lib.muscles')}>
             <div className="space-y-2 text-[14px]"><p>{x.muscles}</p><p className="text-ink-secondary">{x.abilities}</p></div>
           </Section>
@@ -120,7 +123,7 @@ export function ExerciseDetailScreen() {
               <p className="mt-1 text-[12px] text-ink-secondary">{t('lib.patterns')}: {e.patterns.map((p) => t(`lib.pattern.${p}`)).join(', ')}</p>
           </Section>
 
-          <Section title={t('lib.variants')} testId="ex-variants">
+          <Section title={t('lib.variants')} icon={<Repeat2 aria-hidden />} testId="ex-variants">
             <div className="space-y-2 text-[14px]">
               <p><span className="label-tag">{t('lib.regression')}</span><br />{e.regressions.length ? e.regressions.map((r, i) => <span key={r}>{i > 0 && ' · '}{variant(r)}</span>) : '—'}</p>
               <p><span className="label-tag">{t('lib.progression')}</span><br />{e.progressions.length ? e.progressions.map((r, i) => <span key={r}>{i > 0 && ' · '}{variant(r)}</span>) : '—'}</p>
@@ -129,14 +132,14 @@ export function ExerciseDetailScreen() {
         </div>
       </div>
 
-      <Section className="mt-2" title={t('lib.substitutes')} testId="ex-substitutes">
+      <Section className="mt-3" title={t('lib.substitutes')} testId="ex-substitutes">
           <p className="mb-2 text-[12px] text-ink-secondary">{t('lib.substitutesNote')}</p>
           {subs.length === 0 ? <p className="text-[14px] text-ink-secondary">—</p> : (
             <ul>{subs.map((s) => <li key={s.id}><Link to={`/plan/uebungen/${s.id}`} className="flex min-h-11 items-center gap-2 text-[14px] text-accent-text underline-offset-2 hover:underline"><ComplexityDot level={s.complexity} />{s.name}</Link></li>)}</ul>
           )}
       </Section>
 
-      <Section className="mt-2" title={t('lib.transfer')} testId="ex-transfer">
+      <Section className="mt-3" title={t('lib.transfer')} testId="ex-transfer">
         <div className="space-y-3 text-[14px]">
           <p className="text-[12px] text-ink-secondary" data-testid="ex-transfer-note">{t('lib.transferNote')}</p>
           <p>{x.transfer}</p>
