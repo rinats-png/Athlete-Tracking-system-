@@ -91,7 +91,7 @@ async function signedIn(page: Page, handlers: { offers?: unknown[]; links?: unkn
     const json = (body: unknown) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
     calls.push({ url, body: route.request().postData() })
     if (url.includes('/auth/v1/user')) return json(USER)
-    if (url.includes('/rpc/respond_plan_assignment') || url.includes('/rpc/set_plan_assignment_share') || url.includes('/rpc/report_plan_completion') || url.includes('/rpc/withdraw_plan_assignment')) return json(true)
+    if (url.includes('/rpc/respond_plan_assignment') || url.includes('/rpc/set_plan_assignment_share') || url.includes('/rpc/set_plan_shares') || url.includes('/rpc/report_plan_completion') || url.includes('/rpc/withdraw_plan_assignment')) return json(true)
     if (url.includes('/rpc/offer_plan_assignment')) return json(AID)
     if (url.includes('/rpc/coach_plan_progress')) return json(handlers.progress ?? [])
     if (url.includes('/rest/v1/coach_athlete_links')) return json(handlers.links ?? [])
@@ -181,8 +181,8 @@ test.describe('Zuweisung: Athlet', () => {
     await expect(page.getByTestId('share-done')).not.toBeChecked()
     await expect(page.getByTestId('share-results')).not.toBeChecked()
     await expect(page.getByTestId('share-hr')).not.toBeChecked()
-    const rpc = calls.filter((c) => c.url.includes('/rpc/set_plan_assignment_share')).pop()!
-    expect(JSON.parse(rpc.body!)).toEqual({ p_id: AID, p_done: false, p_results: false, p_hr: false })
+    const rpc = calls.filter((c) => c.url.includes('/rpc/set_plan_shares')).pop()!
+    expect(JSON.parse(rpc.body!)).toMatchObject({ p_id: AID, p_done: false, p_results: false, p_hr: false, p_details: false })
   })
 })
 

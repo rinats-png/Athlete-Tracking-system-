@@ -2,7 +2,7 @@
 export { disableFeed, enableFeed, feedServerStatus, updateFeed } from '../src/lib/supabase/calendarFeed'
 export { readFeedLocal } from '../src/lib/supabase/calendarFeedState'
 export { disablePush, saveNotifyCoach, sendCoachPush, syncPushAgenda, syncPushDue, syncPushTraining } from '../src/lib/push'
-export { offerAssignment, reportCompletion, reportMoves, respondAssignment, setDetailsShare, setShares, withdrawAssignment } from '../src/lib/supabase/planAssign'
+export { offerAssignment, reportCompletion, reportMoves, respondAssignment, setAllShares, setDetailsShare, setShares, withdrawAssignment } from '../src/lib/supabase/planAssign'
 export { publishCheckins, withdrawCheckins } from '../src/lib/supabase/checkinShare'
 export { ensureEnvelope, revokeShare, shareCategory } from '../src/lib/supabase/healthShare'
 export { endedShares, noteHealthChange, noteRetraction, retractionPending } from '../src/lib/supabase/retractionQueue'

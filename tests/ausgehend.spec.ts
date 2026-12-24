@@ -38,6 +38,7 @@ const WEGE: Weg[] = [
   ['Erledigtes melden', 'store', (w) => w.reportCompletion('x', { key: 's', day: HEUTE, durationMin: 30, rpe: 5, avgHr: null, maxHr: null })],
   ['Verschobenes melden', 'store', (w) => w.reportMoves('x', [])],
   ['Freigabe am Plan', 'account', (w) => w.setShares('x', TEILEN)],
+  ['Freigaben mit Nachweis', 'account', (w) => w.setAllShares('x', TEILEN, false)],
   ['Freigabe der Sätze', 'account', (w) => w.setDetailsShare('x', false)],
   ['Zuweisung zurückziehen', 'account', (w) => w.withdrawAssignment('x')],
   ['Check-ins teilen', 'store', (w) => w.publishCheckins([{ day: HEUTE, energy: 3, soreness: 3, stress: 3 }])],

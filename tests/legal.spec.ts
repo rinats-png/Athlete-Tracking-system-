@@ -91,7 +91,7 @@ test.describe('Die Datenschutzerklärung beschreibt, was der Code tut', () => {
     expect(deText).toContain('keine Bilder und kein Video')
     expect(enText).toContain('exclusively on your device. None of it is uploaded')
     expect(enText).toContain('no images and no video')
-    expect(de.updated).toBe('Stand: 28. Oktober 2026')
+    expect(de.updated).toBe('Stand: 23. Dezember 2026')
   })
 
   test('sie behauptet keine Cookies, weil die App keine setzt', async ({ page }) => {
