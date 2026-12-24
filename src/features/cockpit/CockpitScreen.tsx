@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Check, Pencil, Plus, X } from 'lucide-react'
+import { Check, Pencil, Plus, X, BookOpen } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { RangeField } from '@/components/ui/RangeField'
@@ -280,6 +281,9 @@ export function CockpitScreen() {
           <RangeField label={t('cockpit.thresholds.minCompletenessPct')} value={cockpit.minCompletenessPct} onChange={(v) => saveCockpit({ minCompletenessPct: v })} min={30} max={100} step={5} unit="%" />
         </div>
       </Panel>
+      <Button asChild variant="primary" size="md" className="mt-4 w-full">
+        <Link to="/tagebuch">{t('cockpit.openDiary')}<BookOpen size={16} aria-hidden /></Link>
+      </Button>
     </>
   )
 }
