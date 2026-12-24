@@ -176,7 +176,8 @@ test('Bildschirm: Trainer sieht Heute mit Teamstatus, Priorität und sechs Berei
     await expect(nav.getByRole('button', { name: 'Heute' })).toBeVisible()
   }
   await expect(page.getByRole('banner').getByRole('button', { name: 'Schnellaktionen öffnen' })).toBeVisible()
-  const nums = await Promise.all(['current', 'review', 'overdue'].map(async (k) => Number(await page.getByTestId(`status-${k}`).locator('.readout').innerText())))
+  // Messstand: drei Zähler in EINER Karte, je «Zahl Wort».
+  const nums = (await page.getByTestId('today-status').locator('li').allInnerTexts()).map((s) => parseInt(s, 10))
   expect(nums.reduce((a, b) => a + b, 0)).toBe(5)
   await expect(page.getByTestId('today-priority')).toBeVisible()
   await expect(page.getByTestId('today-actions')).toBeVisible()

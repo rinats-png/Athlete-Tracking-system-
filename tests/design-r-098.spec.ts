@@ -59,7 +59,7 @@ for (const [n, verein] of [[1, false], [5, false], [5, true], [25, false], [50, 
     await openStore(page, kader(n, verein))
     await expect(page.getByTestId('today-testday')).toContainText(`${n} Athlet`)
     await expect(page.getByTestId('today-testday').locator('img')).toHaveCount(0)
-    const zahlen = await Promise.all(['current', 'review', 'overdue'].map(async (k) => Number(await page.getByTestId(`status-${k}`).locator('.readout').innerText())))
+    const zahlen = (await page.getByTestId('today-status').locator('li').allInnerTexts()).map((s) => parseInt(s, 10))
     expect(zahlen.reduce((a, b) => a + b, 0)).toBe(n)
     for (const name of ['Gruppentest', 'Messstation']) await frei(page.getByTestId('today-actions').getByText(name, { exact: true }))
     expect(await querUeberlauf(page)).toBeLessThanOrEqual(0)

@@ -1,5 +1,4 @@
 import { PersonName } from './PersonName'
-import { splitCode } from './nameCode'
 import { useAthleteNames } from './useAthleteNames'
 import { RosterFilter } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
@@ -24,25 +23,6 @@ import { cn } from '@/lib/utils'
  * beim falschen Kunden landet, ist im Nachhinein kaum zu erkennen.
  */
 const initials = (name: string) => name.split(/\s+/).filter((w) => /^\p{L}/u.test(w)).slice(0, 2).map((w) => [...w][0]).join('').toLocaleUpperCase()
-
-/**
- * Aktive Person in der Kopfzeile: höchstens Vorname(n) und Nachname in je einer
- * Zeile. Ein Wort bricht nie mitten durch — reicht der Platz nicht, endet die
- * Zeile mit «…»; die Kennung Gleichnamiger steht immer ganz darunter.
- */
-function ActiveName({ name }: { name: string }) {
-  const [base, code] = splitCode(name)
-  const words = base.trim().split(/\s+/)
-  const lines = words.length > 1 ? [words.slice(0, -1).join(' '), words[words.length - 1]] : words
-  return (
-    <>
-      {lines.map((line, i) => (
-        <span key={i} className="block truncate">{line}{i < lines.length - 1 && ' '}</span>
-      ))}
-      {code && <span className="block whitespace-nowrap">{code}</span>}
-    </>
-  )
-}
 
 export function AthleteSwitcher() {
   const { t } = useTranslation()
@@ -71,14 +51,14 @@ export function AthleteSwitcher() {
         aria-expanded={open}
         aria-haspopup="listbox"
         title={active ? label(active) : undefined}
-        className="flex min-h-11 w-full min-w-11 max-w-[46vw] items-center gap-1.5 rounded-pill header-orb pr-3 pl-1.5 max-[359px]:px-2 text-[13px] font-semibold sm:max-w-none"
+        className="flex min-h-11 w-full min-w-11 max-w-[46vw] items-center gap-1.5 rounded-pill header-orb pr-2 pl-0.5 max-[359px]:px-1.5 text-[13px] font-semibold sm:max-w-none"
       >
         {/* Kürzel wie im Profilkreis; kein <span>, der Name bleibt der einzige. */}
-        <i aria-hidden className="grid size-[2.6em] shrink-0 place-items-center rounded-pill bg-[var(--k-deep)] text-[11.5px] font-bold text-[var(--k-deep-ink)] not-italic max-[359px]:hidden">
+        <i aria-hidden className="grid size-[32px] shrink-0 place-items-center rounded-pill bg-[var(--k-deep)] text-[11px] font-bold text-[var(--k-deep-ink)] not-italic max-[359px]:hidden">
           {initials(active ? label(active) : '') || <Users size={14} />}
         </i>
-        <span className="min-w-0 text-left leading-tight">
-          <ActiveName name={active ? label(active) : t('coach.unnamed')} />
+        <span className="min-w-0 text-left leading-[1.2]">
+          <PersonName name={active ? label(active) : t('coach.unnamed')} clip />
         </span>
         <ChevronDown size={14} className="shrink-0 text-ink-muted" aria-hidden />
       </button>
