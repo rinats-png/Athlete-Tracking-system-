@@ -1,3 +1,5 @@
+import { testThumbImage } from '@/data/testImages'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { SportHero } from '@/components/ui/SportHero'
 import { unvaluedAxis } from '@/domain/uncounted'
 import { useMemo } from 'react'
@@ -100,6 +102,11 @@ export function OnePagerScreen() {
       <div className="no-print mb-3">
         <SportHero testId="onepager-hero" disciplineId={data.profile.disciplineId} categoryId={data.profile.sportCategoryId} chip={t('onePager.title')} title={name} titleAs="p" sub={pick(discipline?.name, locale)} />
       </div>
+      <RowGroup className="no-print mb-4" title={t('onePager.latest')} testId="onepager-latest">
+        {latest.slice(0, 3).map((r) => (
+          <Row key={r.id} to={`/ergebnis/${r.id}`} lead={<RowThumb image={testThumbImage(r.testSlug)} />} title={pick(getTest(r.testSlug)?.name, locale) ?? r.testSlug} sub={formatDate(r.performedAt, locale)} value={formatResultValue(r, locale)} />
+        ))}
+      </RowGroup>
       <div className="no-print mb-3 flex flex-wrap items-center gap-2">
         <BackLink />
         <Button variant="primary" size="sm" onClick={() => window.print()}>
