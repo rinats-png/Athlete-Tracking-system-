@@ -49,7 +49,7 @@ export function CoachProofScreen() {
         title={t('coachDash.proof.title')}
         intro={`${t('coachDash.proof.window', { from: formatDate(proof.from, locale), to: formatDate(proof.to, locale) })} · ${t('coachDash.proof.intro')}`}
         action={
-          <Button variant="primary" size="sm" onClick={() => window.print()} className="no-print">
+          <Button variant="primary" onClick={() => window.print()} className="no-print w-full sm:w-auto">
             <Printer size={14} aria-hidden />
             {t('coachDash.proof.print')}
           </Button>
