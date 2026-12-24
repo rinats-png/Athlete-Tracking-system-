@@ -6,6 +6,7 @@ import {
 } from '../src/domain/requirementGap'
 import { disciplineById } from '../src/data/sportProfiles'
 import type { RadarAxis } from '../src/types/domain'
+import type { ComparisonBasis } from '../src/domain/comparisonBasis'
 
 /**
  * Die Anforderungslücke stellt Anforderung und eigenen Stand nebeneinander —
@@ -14,7 +15,8 @@ import type { RadarAxis } from '../src/types/domain'
  * dass Kennzahlachsen ohne Gewicht nicht eingereiht werden.
  */
 
-const axis = (axisId: string, score: number | null, testCount = 2): RadarAxis => {
+/** `norm`: die Lage stammt aus einer geprüften Norm im unteren Viertel. */
+const axis = (axisId: string, score: number | null, testCount = 2, norm = false): RadarAxis => {
   const known = ['endurance', 'max_strength', 'relative_strength', 'strength_endurance', 'power', 'agility']
   return {
     axisId,
@@ -23,6 +25,7 @@ const axis = (axisId: string, score: number | null, testCount = 2): RadarAxis =>
     testCount: score == null ? 0 : testCount,
     latestPerformedAt: score == null ? null : '2026-04-01T09:00:00.000Z',
     hasData: score != null,
+    ...(norm && { basis: { key: 'n', cohort: 'athlete', label: { de: 'n', en: 'n' }, evidence: 'published', moeglichkeit: true } as ComparisonBasis }),
   }
 }
 
@@ -57,11 +60,11 @@ test.describe('Anforderungslücke', () => {
     expect(gap.unweighted[0].requirement).toBeNull()
   })
 
-  test('offen heisst hohe Anforderung und Perzentil unter der Referenzmitte — beides muss zutreffen', () => {
+  test('offen heisst hohe Anforderung und unteres Viertel einer geprüften Norm — beides muss zutreffen', () => {
     const below = requirementGap(
       [
-        axis('endurance', OPEN_AXIS_MAX_SCORE - 1), // Anforderung 1.0 → offen
-        axis('power', 20), // Anforderung 0.3 < 0.7 → nicht offen, trotz P20
+        axis('endurance', OPEN_AXIS_MAX_SCORE - 1, 2, true), // Anforderung 1.0 → offen
+        axis('power', 20, 2, true), // Anforderung 0.3 < 0.7 → nicht offen, trotz Norm
       ],
       'run_5k_discipline',
     )
@@ -70,9 +73,8 @@ test.describe('Anforderungslücke', () => {
     expect(open(below, 'power')).toBe(false)
     expect(below.openCount).toBe(1)
 
-    // Genau an der Schwelle: nicht offen.
-    const at = requirementGap([axis('endurance', OPEN_AXIS_MAX_SCORE)], 'run_5k_discipline')
-    expect(open(at, 'endurance')).toBe(false)
+    // Ohne geprüfte Norm öffnet auch ein tiefes Perzentil nichts (E5).
+    expect(open(requirementGap([axis('endurance', 5)], 'run_5k_discipline'), 'endurance')).toBe(false)
     expect(OPEN_AXIS_MIN_REQUIREMENT).toBeGreaterThan(0.3)
   })
 

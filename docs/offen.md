@@ -27,6 +27,16 @@ Die Testseite zeigt neben der Entwicklung nun auch das eigene Ziel (wie am Ergeb
 
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
+## Stand 24.12. mittags — Diagnostik (`cloud/diagnostik`)
+
+Erledigt: «offen zur Anforderung» nur noch bei geprüfter Norm im unteren Viertel (E5, gilt auch für Trainingslücke und Gruppen-Heatmap); Testvorschlag sagt bei alten Messungen nicht mehr «noch nichts vorliegt»; drei in die Referenzbasis übernommene Quellen aus der Beobachtungsliste entfernt. `check:engine`, `check:refbase`, `check:refquellen`, `check:monatslauf` ohne Befund.
+
+| Offen | Wartet auf |
+|---|---|
+| Texte nennen die neue Regel nicht: `lever.method` und `coachDash.heatmap.method` («geprüfte Norm» fehlt), `athleteToday.gap.none` («unter der Referenzmitte» müsste «unteres Viertel einer geprüften Norm» heissen), 8 Sprachen. Heute ohne sichtbare Wirkung: keine ausgelieferte Referenz stuft eine Achse ein | Design/Texte |
+| «Grösste Verschlechterung» (`flags.ts`) und Jahresrückblick «grösster Fortschritt/Rückgang» reihen Prozentwerte verschiedener Tests gegeneinander; `lever.unmeasured` nennt jede ungemessene Achse «die grösste Unbekannte». Schlüssel `biggestChange` ist unbenutzt | Entscheidung Wortlaut |
+| `abnahme-design-6`: fünf Fälle weiter rot (E1–E4) | Design |
+
 ## Stand 24.12., 05:00 UTC — Design nach Referenz (`cloud/design-stand`)
 
 Acht vorrangige Ansichten und der Trainingsbereich gebaut, noch keine in der Integration. Je Ansicht: [Verzeichnis](design/ANSICHTEN-106.md).
@@ -35,7 +45,7 @@ Acht vorrangige Ansichten und der Trainingsbereich gebaut, noch keine in der Int
 |---|---|
 | Start, Leistungsprofil und Satzerfassung hatten die unabhängige Prüfung nicht bestanden; Behebungen sind im Designstand | Nachprüfung durch Nichterbauer (läuft) |
 | Fachliche Gegenprüfung nicht bestanden: abgebrochene Messung als Ausgangswert, verschwundener Rückschritt, verdecktes Ziel (Bericht auf `cloud/s-design-fachpruefung`) | behoben im Designstand, Nachprüfung läuft |
-| Stärken und Schwerpunkte kommen aus einer Quelle (`staerken.ts`, `cloud/design-behebung-6`); Doppelung auf Analyse und Übersicht entfernt, M5–M7 erledigt. Offen: Startseiten-Ziel (`openGoal`) und «Offen zur Anforderung» rechnen weiter eigenständig | Nachprüfung durch Nichterbauer |
+| Stärken und Schwerpunkte kommen aus einer Quelle (`staerken.ts`, `cloud/design-behebung-6`); Doppelung auf Analyse und Übersicht entfernt, M5–M7 erledigt. Offen: Startseiten-Ziel (`openGoal`) rechnet weiter eigenständig («Offen zur Anforderung» folgt seit `cloud/diagnostik` derselben Regel) | Nachprüfung durch Nichterbauer |
 | Testvorbereitung noch nicht unabhängig geprüft | Prüfsitzung (läuft) |
 | Trainingsansichten gebaut, Prüfung wegen Kontingent zurückgestellt | Kontingent |
 | Acht Diagnostik-Ansichten als Rohbau auf `cloud/design-diagnostik-2`, ungesehen und ungeprüft; bei «Tests auswählen» könnte die klebende Karte Eingaben verdecken | Kontingent |

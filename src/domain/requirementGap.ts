@@ -3,6 +3,7 @@ import { axisById } from '@/data/profileAxes'
 import { axisIdsFor } from '@/lib/scoring'
 import type { AxisBasis, PerformanceDimension, RadarAxis } from '@/types/domain'
 import type { Evidence } from '@/domain/insights'
+import type { ComparisonBasis } from '@/domain/comparisonBasis'
 
 /**
  * Die Anforderungslücke — wo acht Wochen am meisten bringen.
@@ -60,16 +61,17 @@ export interface RequirementGap {
 }
 
 /**
- * Ab welcher Anforderungshöhe eine Achse für die Disziplin wesentlich ist,
- * und unterhalb welchen Perzentils sie als offen gilt.
+ * Ab welcher Anforderungshöhe eine Achse für die Disziplin wesentlich ist, und
+ * welche Marke «offen» nennt.
  *
- * Beides Produktentscheidungen, keine Messungen. Die Referenzmitte (P50) als
- * Schwelle ist die einzige, die sich ohne Sportartkohorte begründen lässt:
- * wer in einer Fähigkeit, die seine Disziplin stark verlangt, unter der
- * Hälfte der Referenz liegt, hat dort seine grösste Lücke.
+ * Beides Produktentscheidungen, keine Messungen. Aus der Lage in einer Gruppe
+ * entsteht nur bei einer geprüften Norm ein Schwerpunkt, und dann nur im
+ * unteren Viertel (`etikettAusVergleich`, E5). Jede andere Vergleichsart steht
+ * als Lage da und öffnet keine Achse. `OPEN_AXIS_MAX_SCORE` ist die obere
+ * Grenze dieses Viertels, für die Erklärtexte.
  */
 export const OPEN_AXIS_MIN_REQUIREMENT = 0.7
-export const OPEN_AXIS_MAX_SCORE = 50
+export const OPEN_AXIS_MAX_SCORE = 25
 
 function evidenceFrom(measurements: number): Evidence {
   if (measurements >= 3) return 'strong'
@@ -96,7 +98,7 @@ export function requirementGap(axes: RadarAxis[], disciplineId: string | null | 
       score,
       basis: axis?.basis ?? null,
       scoredAt: axis?.scoredAt ?? null,
-      open: requirement != null && score != null && requirement >= OPEN_AXIS_MIN_REQUIREMENT && score < OPEN_AXIS_MAX_SCORE,
+      open: requirement != null && score != null && requirement >= OPEN_AXIS_MIN_REQUIREMENT && (axis?.basis as ComparisonBasis | null | undefined)?.moeglichkeit === true,
       measurements,
       measured: axis?.hasData === true,
       evidence: evidenceFrom(measurements),

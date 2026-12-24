@@ -144,6 +144,9 @@ export function nextTests(input: NextTestInput, asOf: Date = new Date()): NextTe
   // eine Lage im Gruppenvergleich macht daraus einen Schwerpunkt (`staerken.ts`).
   const unmeasured = radarProfile(scored, 'population', asOf, input.disciplineId, context)
     .filter((a) => !a.hasData && !isPendingAxis(a.axisId))
+    // Das Profil reicht nur 18 Monate zurück. «Liegt noch nichts vor» gilt aber
+    // nur ohne jede Messung; eine alte meldet `overdue`.
+    .filter((a) => !scored.some((r) => { const t = getTest(r.testSlug); return t != null && feedsAxis(t, a.axisId) }))
 
   const latestBySlug = new Map<string, StoredResult>()
   for (const result of scored) {
