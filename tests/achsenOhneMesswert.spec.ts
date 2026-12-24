@@ -50,6 +50,6 @@ async function open10k(page: Page) {
 
 test('10 km: die Leistungsseite sagt, dass KYDON die Achse noch nicht misst', async ({ page }) => {
   await open10k(page)
-  await page.goto('/performance', { waitUntil: 'domcontentloaded' })
+  await page.goto('/performance?ansicht=vergleich', { waitUntil: 'domcontentloaded' })
   await expect(page.getByText('KYDON misst das noch nicht')).toBeVisible()
 })

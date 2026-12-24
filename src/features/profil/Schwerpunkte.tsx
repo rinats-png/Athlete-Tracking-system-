@@ -15,12 +15,14 @@ import { GoalLine } from './ZielAnsicht'
 
 /** So viele Einträge je Liste in der knappen Fassung. */
 const COMPACT = 2
+/** Im Leistungsprofil: so viele fällige Tests offen, die übrigen aufklappbar. */
+const FOLDED = 3
 
 /**
  * Schwächenanalyse ohne Fremdvergleich: drei getrennte Listen, keine
  * gemeinsame Rangfolge. Was sich daraus NICHT sagen lässt, steht dabei.
  */
-export function Schwerpunkte({ compact = false, className }: { compact?: boolean; className?: string }) {
+export function Schwerpunkte({ compact = false, fold = false, className }: { compact?: boolean; fold?: boolean; className?: string }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data } = useAppData()
@@ -29,6 +31,12 @@ export function Schwerpunkte({ compact = false, className }: { compact?: boolean
   const cut = <T,>(list: T[]) => (compact ? list.slice(0, COMPACT) : list)
   const name = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
   const link = (slug: string) => <TestLink slug={slug} name={name(slug)} />
+  const dueRow = (d: (typeof focus.due)[number]) => (
+    <li key={d.slug} className="text-[13px] leading-relaxed text-ink-secondary">
+      {link(d.slug)}
+      <p>{t(data.profile.reminderIntervalDays[d.slug] != null ? 'profilBezug.focus.dueLine' : 'profilBezug.focus.dueLinePreset', { date: formatDate(d.lastPerformedAt, locale), days: d.intervalDays })}</p>
+    </li>
+  )
 
   return (
     <Panel className={className} data-testid="schwerpunkte">
@@ -47,12 +55,15 @@ export function Schwerpunkte({ compact = false, className }: { compact?: boolean
         {cut([...focus.openGoals, ...focus.goalsWithoutMeasurement]).map((row) => <li key={row.testSlug}><GoalLine row={row} /></li>)}
       </Block>
       <Block testId="fokus-faellig" title={t('profilBezug.focus.due')} empty={t('profilBezug.focus.dueNone')} count={focus.due.length} shown={compact ? COMPACT : undefined}>
-        {cut(focus.due).map((d) => (
-          <li key={d.slug} className="text-[13px] leading-relaxed text-ink-secondary">
-            {link(d.slug)}
-            <p>{t(data.profile.reminderIntervalDays[d.slug] != null ? 'profilBezug.focus.dueLine' : 'profilBezug.focus.dueLinePreset', { date: formatDate(d.lastPerformedAt, locale), days: d.intervalDays })}</p>
+        {cut(fold ? focus.due.slice(0, FOLDED) : focus.due).map(dueRow)}
+        {fold && focus.due.length > FOLDED && (
+          <li>
+            <details>
+              <summary className="flex min-h-11 cursor-pointer items-center text-[13px] font-semibold text-accent-text">{t('profilBezug.focus.more', { count: focus.due.length - FOLDED })}</summary>
+              <ul className="[&>li+li]:mt-2">{focus.due.slice(FOLDED).map(dueRow)}</ul>
+            </details>
           </li>
-        ))}
+        )}
       </Block>
       <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-secondary" data-testid="fokus-grenzen">{t('profilBezug.focus.limits')}</p>
       {compact && (

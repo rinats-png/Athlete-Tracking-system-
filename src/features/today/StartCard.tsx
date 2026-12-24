@@ -14,7 +14,7 @@ import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { resultMark } from '@/domain/resultCaveats'
 import { pick } from '@/i18n/pick'
-import { BigValue } from './Development'
+import { BigValue } from '@/features/shared/TestHead'
 
 type Props = {
   focus: Exclude<StartFocus, { kind: 'first' | 'training' }>

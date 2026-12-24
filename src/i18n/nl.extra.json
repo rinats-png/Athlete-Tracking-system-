@@ -3182,7 +3182,7 @@
   "performance": {
     "eyebrow": "Prestatie",
     "title": "Prestatieprofiel",
-    "intro": "Wat je metingen laten zien: percentiel per dimensie, met referentie, leeftijd van de meting en betrouwbaarheid. Geen totaalwaarde.",
+    "intro": "Wat je metingen laten zien: ontwikkeling, doelen en vergelijking – per weergave één referentie. Geen totaalscore.",
     "basis": {
       "title": "Gegevensbasis",
       "coverage": "Dekking van de kerntests",
@@ -3234,7 +3234,23 @@
       "values": "Alle waarden",
       "reminders": "Geplande herhaaltests"
     },
-    "view": "Vergelijken met"
+    "view": "Vergelijken met",
+    "others": "Anderen",
+    "whom": "Vergelijken met",
+    "areas": "Per prestatiegebied",
+    "values": {
+      "title": "Je testwaarden",
+      "diff": "{{amount}} sinds de vorige meting",
+      "first": "Eerste meting",
+      "notComparable": "Niet vergelijkbaar met eerdere metingen"
+    },
+    "trend": {
+      "better": "De verandering ({{against}}) is groter dan de meetspreiding: beter.",
+      "worse": "De verandering ({{against}}) is groter dan de meetspreiding: slechter.",
+      "within_noise": "De verandering ({{against}}) valt binnen de meetspreiding.",
+      "unknown_error": "De meetspreiding is nog onbekend, dus nog geen oordeel.",
+      "first": "Vanaf de tweede gelijke meting zie je hier je ontwikkeling."
+    }
   },
   "week": {
     "eyebrow": "Terugblik",

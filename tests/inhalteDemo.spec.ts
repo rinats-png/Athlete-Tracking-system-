@@ -127,11 +127,12 @@ test.describe('Leistungsprofil mit Demodaten (V10)', () => {
     await expect(page.getByTestId('perf-missing')).toContainText('Es fehlen: Uchi-komi Fitness Test.')
     // Griffhang und Gi-Griffhang haben keine geprüfte Referenz mehr: gemessen,
     // aber ohne Perzentil — und das steht so da.
+    await expect(page.getByTestId('perf-change')).toContainText('Noch keine belegte Veränderung.')
+    await expect(page.getByTestId('perf-next')).toContainText('Countermovement Jump')
+    await page.getByRole('radio', { name: 'Vergleich' }).click()
     await expect(page.getByTestId('dim-strength_endurance')).toContainText('ohne Einstufung')
     await expect(page.getByTestId('dim-strength_endurance')).not.toContainText(/P\d/)
     await expect(page.getByTestId('perf-strongest')).not.toContainText(/P\d/)
-    await expect(page.getByTestId('perf-change')).toContainText('Noch keine belegte Veränderung.')
-    await expect(page.getByTestId('perf-next')).toContainText('Countermovement Jump')
   })
 
   test('Messungen verändern das Profil: belegte Veränderung und vollständige Abdeckung', async ({ page }) => {

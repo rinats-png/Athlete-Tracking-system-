@@ -124,8 +124,8 @@ test.describe('Leistungsprofil auf der Übersicht', () => {
     test(`Achsenbeschriftungen frei und ganz im Bild (${lang})`, async ({ page }) => {
       await openDemo(page)
       await page.evaluate((l) => localStorage.setItem('kydon.locale', l), lang)
-      await page.goto('/performance', { waitUntil: 'domcontentloaded' })
-      // «Bestleistung» ist der letzte Schalter; davor stehen Vergleich, Entwicklung und Ziele.
+      await page.goto('/performance?ansicht=vergleich', { waitUntil: 'domcontentloaded' })
+      // Im Reiter «Vergleich» ist «Bestleistung» der letzte Schalter.
       await page.getByRole('main').getByRole('radio').last().click()
       const netz = page.locator('main svg[role="img"]:has(text.label-tag)').first()
       await expect(netz).toBeVisible()

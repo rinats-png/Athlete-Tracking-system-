@@ -97,7 +97,7 @@ test('Analyse: Grund statt «zu wenig gemessen», gemessene Achsen stehen nicht 
 })
 
 test('Leistungsprofil und Heute: keine Entwarnung, wenn nichts eingestuft ist', async ({ page }) => {
-  await open(page, '/performance')
+  await open(page, '/performance?ansicht=vergleich')
   await expect(page.getByTestId('perf-gap')).toContainText(REASON)
   await expect(page.getByTestId('perf-strongest')).toContainText(REASON)
   await page.goto('/')
@@ -154,7 +154,7 @@ test('nur eine Achse gemessen: der Hinweis auf zu wenige Achsen bleibt', async (
 
 test('nur alte Messungen: keine Entwarnung ohne eingestufte Achse', async ({ page }) => {
   const old = (a: StoredAthlete) => { a.results = a.results.map((r) => ({ ...r, performedAt: new Date(Date.now() - 700 * 86_400_000).toISOString() })) }
-  await open(page, '/performance', old)
+  await open(page, '/performance?ansicht=vergleich', old)
   await expect(page.getByTestId('perf-gap')).toContainText('Noch nicht ermittelbar')
   await page.goto('/')
   const gap = page.getByTestId('today-gap')

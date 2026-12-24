@@ -7,16 +7,13 @@ import { comparedToText } from '@/features/shared/comparedTo'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { ratingContextOf } from '@/features/shared/profileContext'
-import { RowThumb } from '@/components/ui/Row'
-import { testThumbImage } from '@/data/testImages'
+import { TestHead } from '@/features/shared/TestHead'
 import { comparableResults, MIN_POINTS_FOR_VERDICT } from '@/domain/change'
 import { recentChanges, type RecentChange } from '@/domain/performanceView'
 import type { StoredResult } from '@/lib/store/localStore'
-import { getTest } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
-import { formatChange, formatResultValue } from '@/lib/resultView'
+import { formatChange } from '@/lib/resultView'
 import { resultMark } from '@/domain/resultCaveats'
-import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 
 /** Höchstens so viele Messungen zeigt die kleine Linie. */
@@ -43,20 +40,6 @@ export function Development({ latest }: { latest: StoredResult[] }) {
         {latest.map((r) => <TestRow key={r.id} result={r} change={changes.find((c) => c.result.id === r.id) ?? null} />)}
       </div>
     </section>
-  )
-}
-
-/** Wert gross, Einheit halb so gross. */
-export function BigValue({ result, className }: { result: StoredResult; className?: string }) {
-  const locale = useLocale()
-  const { data } = useAppData()
-  const text = formatResultValue(result, locale, data.profile.unitSystem)
-  const cut = text.lastIndexOf('\u00a0')
-  return (
-    <span className={cn('font-display leading-none font-semibold tracking-[-0.02em] tabular-nums whitespace-nowrap', className)}>
-      {cut < 0 ? text : text.slice(0, cut)}
-      {cut >= 0 && <span className="text-[max(12px,0.5em)] font-medium tracking-normal">{text.slice(cut)}</span>}
-    </span>
   )
 }
 
@@ -95,16 +78,7 @@ function TestRow({ result, change }: { result: StoredResult; change: RecentChang
   return (
     <div data-testid={report ? `change-${slug}` : `today-single-${slug}`} className="py-3.5">
       <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="block w-full min-w-0 text-left" data-testid={report ? `change-${slug}-toggle` : undefined}>
-        <span className="flex items-center gap-3">
-          <RowThumb image={testThumbImage(slug)} />
-          <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-1">
-            <span className="min-w-0 flex-[1_1_7rem]">
-              <span className="block text-[15px] leading-snug font-semibold tracking-[-0.01em] hyphens-auto [overflow-wrap:anywhere]">{pick(getTest(slug)?.name, locale) ?? slug}</span>
-              <span className="mt-0.5 block text-[13px] text-ink-secondary">{formatDate(result.performedAt, locale)}{resultMark(result) ? ` · ${t(resultMark(result)!)}` : ''}</span>
-            </span>
-            <BigValue result={result} className="ml-auto text-[20px]" />
-          </span>
-        </span>
+        <TestHead result={result} sub={<>{formatDate(result.performedAt, locale)}{resultMark(result) ? ` · ${t(resultMark(result)!)}` : ''}</>} />
         <span className="mt-2 block text-[13px] leading-snug">
           {report && (
             <>

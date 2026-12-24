@@ -3182,7 +3182,7 @@
   "performance": {
     "eyebrow": "Rendimiento",
     "title": "Perfil de rendimiento",
-    "intro": "Lo que muestran tus mediciones: percentil por dimensión, con referencia, antigüedad de la medición y fiabilidad de los datos. Sin valor global.",
+    "intro": "Lo que muestran tus mediciones: evolución, objetivos y comparación, con una sola referencia por vista. Sin puntuación global.",
     "basis": {
       "title": "Base de datos",
       "coverage": "Cobertura de tests clave",
@@ -3234,7 +3234,23 @@
       "values": "Todos los valores",
       "reminders": "Repeticiones previstas"
     },
-    "view": "Comparar con"
+    "view": "Comparar con",
+    "others": "Otros",
+    "whom": "Comparar con",
+    "areas": "Por áreas de rendimiento",
+    "values": {
+      "title": "Tus valores de test",
+      "diff": "{{amount}} desde la última medición",
+      "first": "Primera medición",
+      "notComparable": "No comparable con mediciones anteriores"
+    },
+    "trend": {
+      "better": "El cambio ({{against}}) supera la variación de medición: mejor.",
+      "worse": "El cambio ({{against}}) supera la variación de medición: peor.",
+      "within_noise": "El cambio ({{against}}) está dentro de la variación de medición.",
+      "unknown_error": "La variación de medición aún se desconoce, así que todavía no hay valoración.",
+      "first": "A partir de la segunda medición idéntica verás aquí tu evolución."
+    }
   },
   "week": {
     "eyebrow": "Resumen",
