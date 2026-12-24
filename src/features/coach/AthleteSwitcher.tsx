@@ -52,7 +52,7 @@ export function AthleteSwitcher() {
         className="flex min-h-11 w-full min-w-11 max-w-[46vw] items-center gap-1.5 rounded-pill header-orb pr-2 pl-0.5 max-[359px]:px-1.5 text-[13px] font-semibold sm:max-w-none"
       >
         {/* Kürzel wie im Profilkreis; kein <span>, der Name bleibt der einzige. */}
-        <i aria-hidden className="grid size-8 shrink-0 place-items-center rounded-pill bg-[var(--k-deep)] text-[11px] font-bold text-[var(--k-deep-ink)] not-italic max-[359px]:hidden">
+        <i aria-hidden className="grid size-[32px] shrink-0 place-items-center rounded-pill bg-[var(--k-deep)] text-[11px] font-bold text-[var(--k-deep-ink)] not-italic max-[359px]:hidden">
           {initials(active ? label(active) : '') || <Users size={14} />}
         </i>
         <span className="min-w-0 text-left leading-[1.2]">

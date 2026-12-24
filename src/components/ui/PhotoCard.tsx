@@ -1,6 +1,7 @@
 import { Activity } from 'lucide-react'
+import type { Motiv } from '@/data/motive'
 import { cn } from '@/lib/utils'
-import { CoverImage } from '@/components/ui/CoverImage'
+import { CoverImage, MotivImage } from '@/components/ui/CoverImage'
 import { NEUTRAL_IMAGE, pictureProps } from '@/data/exerciseImages'
 
 /**
@@ -8,18 +9,20 @@ import { NEUTRAL_IMAGE, pictureProps } from '@/data/exerciseImages'
  * dunklen Verlauf (Neugestaltung «Startkarte»). Die Schrift ist darum in
  * beiden Erscheinungsbildern hell; der Verlauf hält den Kontrast.
  *
- * Wie bei `ImageCard` ist das Bild Schmuck (`alt=""`) und wird erst beim
- * Sichtbarwerden geladen.
+ * `image` ist Schmuck (`alt=""`); `motiv` bringt seinen Alternativtext mit.
+ * Geladen wird erst beim Sichtbarwerden.
  */
 export function PhotoCard({
-  image,
+  image = null,
+  motiv,
+  motivName,
   className,
   children,
   ...rest
-}: React.HTMLAttributes<HTMLDivElement> & { image: string | null }) {
+}: React.HTMLAttributes<HTMLDivElement> & { image?: string | null; motiv?: Motiv; motivName?: string }) {
   return (
     <div className={cn('photo-card', className)} {...rest}>
-      <CoverImage src={image} className="photo-card__img" />
+      {motiv ? <MotivImage motiv={motiv} name={motivName} className="photo-card__img" /> : <CoverImage src={image} className="photo-card__img" />}
       {children}
     </div>
   )

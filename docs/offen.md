@@ -31,8 +31,11 @@ Die Testseite zeigt neben der Entwicklung nun auch das eigene Ziel (wie am Ergeb
 
 «Offen zur Anforderung» nur bei geprüfter Norm im unteren Viertel. Da der Bestand keine Norm hat, laufen Lücke, Heatmap-Muster und Planeinheiten als «Orientierung aus Gruppenvergleich» (unter P50) weiter und heissen überall so. Eingestuft wird nur aus Messungen innerhalb ihres Höchstalters. Fremdprüfung (`cloud/abnahme-diagnostik`): B1–B4 und B6 (Wortlaut) behoben.
 
+Planen aus Gruppenvergleich (Entscheidung 24.12., 19:00, Punkt 1) hinter `VITE_PLAN_ADVICE=preview`: Orientierung wird vom Menschen gewählt, ergibt Methode und Tage ohne Sätze, Last, Puls und damit ohne Steigerung; Grundlage und eigene Entwicklung getrennt genannt; nicht eingerechnete und fehlende Angaben werden aufgezählt.
+
 | Offen | Wartet auf |
 |---|---|
+| Planen aus Gruppenvergleich: Die Häufigkeit je Woche stammt weiter aus der Regel; Bibliothekspläne der KYDON-Empfehlung bringen eigene Vorgaben mit | Entscheidung Betreiber |
 | Nachprüfung durch Nichterbauer | Prüfsitzung |
 | Neue Wortlaute ohne Prüfung durch Muttersprachler; Wochenrückblick, Nachweis, Jahresrückblick und `largestRegression` wählen weiter nach Prozentwerten verschiedener Tests | Entscheidung |
 | B5: Messfehler der Person geht in die Einstufung nicht ein | Entscheidung Bewertung |

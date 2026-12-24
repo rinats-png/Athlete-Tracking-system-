@@ -171,7 +171,8 @@ export function openDimensions(gap: RequirementGap): PerformanceDimension[] {
 export function focusDimension(gap: RequirementGap, chosen: PerformanceDimension | null = null): PerformanceDimension | null {
   const open = openDimensions(gap)
   if (chosen && open.includes(chosen)) return chosen
-  return open.length === 1 ? open[0] : null
+  // Eine blosse Orientierung wählt nur der Mensch.
+  return open.length === 1 && gap.ranked.some((r) => r.open && r.dimension === open[0]) ? open[0] : null
 }
 
 const phaseClass = (p: PlanHead): 'event' | 'base' | 'all' => {

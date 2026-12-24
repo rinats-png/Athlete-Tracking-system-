@@ -1,4 +1,4 @@
-import { openDimensions } from '@/domain/coachRecommend'
+import { focusDimension, openDimensions } from '@/domain/coachRecommend'
 import { FocusChips } from '@/features/plan/FocusChips'
 import { ageAt } from '@/domain/age'
 import { SupervisionNote } from '@/features/plan/SupervisionNote'
@@ -17,6 +17,13 @@ import { assessmentGate } from '@/domain/planGate'
 import { blockText } from '@/features/plan/planText'
 import { DayChips } from '@/features/plan/DayChips'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
+import { planFactors } from '@/domain/planFactors'
+import { painRecently } from '@/domain/adaptation'
+import { daysSince } from '@/domain/diary'
+import { readGear } from '@/features/plan/gear'
+import type { ComparisonBasis } from '@/domain/comparisonBasis'
+import type { RequirementRow } from '@/domain/requirementGap'
+import { formatDate } from '@/lib/format'
 import { familyOfDiscipline, HIGH_INTENSITY_BUDGET, planBlock } from '@/domain/trainingPlan'
 import { weekPlanMethods } from '@/domain/builtInMethods'
 import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
@@ -46,7 +53,7 @@ export const trainingPlanMode = () => planMode(import.meta.env?.VITE_TRAINING_PL
 export function PlanPreviewScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, saveTrainingBlock, trainingBlocks, coachMaxAge } = useAppData()
+  const { data, saveTrainingBlock, trainingBlocks, coachMaxAge, workouts } = useAppData()
   const navigate = useNavigate()
   // Berechnen heisst empfehlen: hängt am eigenen Schalter, nicht an der Vorschau.
   const mode = adviceMode()
@@ -64,11 +71,13 @@ export function PlanPreviewScreen() {
   // Bei mehreren offenen Achsen wählt der Mensch; die Reihenfolge seiner Wahl gilt im Block.
   const [chosen, setChosen] = useState<PerformanceDimension[]>([])
   const open = useMemo(() => openDimensions(gap), [gap])
+  // Vorgewählt ist nur eine einzige offene Achse aus geprüfter Norm; eine Orientierung wählt der Mensch.
+  const auto = focusDimension(gap)
   const gaps = useMemo(() => {
-    if (open.length <= 1) return gap.ranked
-    const picked = chosen.flatMap((d) => gap.ranked.filter((r) => imBlick(r) && r.dimension === d))
+    const wahl = chosen.length > 0 ? chosen : auto ? [auto] : []
+    const picked = wahl.flatMap((d) => gap.ranked.filter((r) => imBlick(r) && r.dimension === d))
     return [...picked, ...gap.ranked.filter((r) => !imBlick(r))]
-  }, [gap, open, chosen])
+  }, [gap, auto, chosen])
   // Dieselbe Zählung wie das Bewertungstor: die Adresse ist kein Weg daran vorbei.
   const gate = useMemo(() => assessmentGate(gap, data.results, ratingContextOf(profile)), [gap, data.results, profile])
   const plan = useMemo(
@@ -92,6 +101,20 @@ export function PlanPreviewScreen() {
     [family, phase, profile.trainingAgeYears, profile.birthDate, profile.maxHr, available, hard, gaps, gate, mode],
   )
 
+  const factors = planFactors({
+    hasSport: family != null,
+    age: ageAt(profile.birthDate, localDay()),
+    trainingAgeYears: profile.trainingAgeYears,
+    days: available.length,
+    level: profile.performanceLevel,
+    goal: profile.goal,
+    sessionsPerWeek: profile.sessionsPerWeek,
+    workouts28: workouts.filter((w) => daysSince(w.day, new Date()) <= 28).length,
+    gear: readGear(),
+    constraints: profile.constraints,
+    pain: painRecently(trainingBlocks, localDay()),
+    competitionOn: profile.competition?.on ?? null,
+  })
   if (mode === 'off' && trainingPlanMode() !== 'off') return <Navigate to="/plan/waehlen" replace />
   if (mode === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
   // Ausserhalb der Entwicklervorschau bleibt ein gesperrtes Tor auch über die Adresse gesperrt.
@@ -128,7 +151,7 @@ export function PlanPreviewScreen() {
         </div>
       </Panel>
 
-      {open.length > 1 && (
+      {(open.length > 1 || (open.length === 1 && !auto)) && (
         <Panel className="mb-4 px-4 py-4">
           <FocusChips options={open} value={chosen} onToggle={(d) => setChosen((c) => (c.includes(d) ? c.filter((x) => x !== d) : [...c, d]))} />
         </Panel>
@@ -143,7 +166,7 @@ export function PlanPreviewScreen() {
         )}
         {plan.sessions.length === 0 ? (
           <p className="px-4 pb-4 text-[14px] text-ink-secondary" data-testid="plan-none">
-            {open.length > 1 && chosen.length === 0 ? t('plan.focus.first') : t('plan.sessions.none')}
+            {open.length > 0 && !auto && chosen.length === 0 ? t('plan.focus.first') : t('plan.sessions.none')}
             {!gap.ranked.some(imBlick) && (
               // Ohne belegte Lücke gäbe es sonst keinen Hinweis, woran es liegt.
               <span className="mt-2 block" data-testid="plan-no-gap">
@@ -162,6 +185,8 @@ export function PlanPreviewScreen() {
                   </p>
                   <p className="text-[12px] text-ink-secondary">{t(`plan.rules.${rule.id}.title`)}</p>
                   <SupervisionNote ruleId={rule.id} />
+                  <Grundlage row={gap.ranked.find((r) => imBlick(r) && r.dimension === s.dimension)} />
+                  {s.orientation && <p className="mt-1 text-[12px] text-ink-secondary" data-testid="plan-no-dose">{t('plan.basis.noDose')}</p>}
                   {s.blocks.map((b, i) => (
                     <p key={i} className="mt-1 text-[14px]">
                       {blockText(b as StoredPlannedSession['blocks'][number], t)}
@@ -199,6 +224,15 @@ export function PlanPreviewScreen() {
           </ul>
         )}
         <BuiltInMethodNotes ids={weekPlanMethods(plan.sessions.map((s) => s.primaryIntent), { family })} testId="plan-method" className="border-t border-line px-4 py-3 empty:hidden" />
+      </Panel>
+
+      <Panel className="mb-4 px-4 py-4" data-testid="plan-factors">
+        <p className="label-tag">{t('plan.factors.title')}</p>
+        {(['used', 'noted', 'missing'] as const).map((k) => factors[k].length > 0 && (
+          <p key={k} className="mt-1 text-[13px] text-ink-secondary" data-testid={`plan-factors-${k}`}>
+            <span className="font-medium text-ink">{t(`plan.factors.${k}`)}:</span> {factors[k].map((f) => t(`plan.factors.name.${f}`)).join(', ')}
+          </p>
+        ))}
       </Panel>
 
       {plan.notes.length > 0 && (
@@ -241,8 +275,7 @@ export function PlanPreviewScreen() {
             disabled={plan.sessions.length === 0}
             onClick={() => {
               const now = new Date().toISOString()
-              saveTrainingBlock(adoptBlock(plan, { id: newId(), family, disciplineId: profile.disciplineId, phase, startDay: localDay()
-, now }))
+              saveTrainingBlock(adoptBlock(plan, { id: newId(), family, disciplineId: profile.disciplineId, phase, startDay: localDay(), now, orientationNote: t('plan.basis.note') }))
               navigate('/plan/block')
             }}
             className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45"
@@ -264,6 +297,20 @@ export function PlanPreviewScreen() {
         <p className="px-4 pb-3 text-[14px]">{plan.retest.metrics.length > 0 ? t('plan.retest.text', { week: plan.retest.week, tests: plan.retest.metrics.map(testName).join(', ') }) : t('plan.retest.none')}</p>
         <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('plan.note')}</p>
       </Panel>
+    </div>
+  )
+}
+
+/** Worauf eine Einheit beruht: Vergleich und eigene Entwicklung getrennt. */
+function Grundlage({ row }: { row: RequirementRow | undefined }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const basis = row?.basis as ComparisonBasis | null | undefined
+  if (!row || !basis?.art) return null
+  return (
+    <div className="mt-1 text-[12px] text-ink-secondary" data-testid="plan-basis" data-art={basis.art}>
+      <p>{t('plan.basis.line', { art: t(`plan.basis.${basis.art}`), group: pick(basis.label, locale) ?? '' })}</p>
+      <p>{t('plan.basis.own', { count: row.measurements, date: row.scoredAt ? formatDate(row.scoredAt, locale) : '—' })}</p>
     </div>
   )
 }

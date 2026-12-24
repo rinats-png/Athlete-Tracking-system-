@@ -59,7 +59,7 @@ Inter. Die Klassen stehen in rem und wachsen mit der Grundschrift. Breit gilt ab
 
 | | Telefon | breit |
 |---|---|---|
-| Seitenrand | 18 px | 24 px |
+| Seitenrand (`--k-gutter`, auch für randlose Leisten: `-mx-[var(--k-gutter)]`) | 18 px | 24 px |
 | Abstand zwischen Karten / Kacheln | 12 / 10 px | 16 / 16 px |
 | Abschnittstitel: davor / danach | 21 / 11 px | 23 / 11 px |
 | Innenabstand Karte / Zeilenkarte / Bildkarte | 17 / 3 × 15 / 18 px | 23 / 6 × 20 / 27 px |
@@ -78,8 +78,9 @@ Breiten: eine Spalte bis 759 px, ab 1024 px echte Spalten. Geprüft wird von 320
 | Baustein | Datei | Einsatz |
 |---|---|---|
 | `Panel`, `PanelHeader` | `Panel.tsx` | helle Karte |
-| `PhotoHero` (`short`), `PhotoTile` | `PhotoHero.tsx` | Bildkarte mit einer Taste; Bildkachel. Ohne freigegebenes Bild: `image={null}` |
-| `SportHero` | `SportHero.tsx` | Bildkarte mit vorhandenem Sportmotiv, bis Fotos vorliegen |
+| `PhotoHero` (`short`), `PhotoTile` | `PhotoHero.tsx` | Bildkarte mit einer Taste; Bildkachel. Bild über `motiv={motivFuer({ …, ansicht })}` aus `src/data/motive.ts` |
+| `SportHero` | `SportHero.tsx` | Bildkarte der Sportart: freigegebenes Foto, sonst vorhandenes Motiv |
+| `MotivImage` | `CoverImage.tsx` | Bild aus `motive.ts`; auch in `PhotoCard` (`motiv`) |
 | `MetricCard`, `MetricValue`, `DeepCard` | `DeepCard.tsx` | dunkle Wertkarte: Wert, Änderung, Deutungssatz (`statement`), Verlauf |
 | `StatusPill` | `DeepCard.tsx` | Etikett `ok`, `note`, `stop` |
 | `ResultRow`, `Row`, `RowGroup` (`inset`) | `Row.tsx` | Ergebniszeile (zwei Textzeilen), Zeile, Liste in einer Karte |
@@ -87,6 +88,8 @@ Breiten: eine Spalte bis 759 px, ab 1024 px echte Spalten. Geprüft wird von 320
 | `Tabs` | `SegmentedControl.tsx` | Reiter mit eigener Tafel (Entwicklung, Ziele, Vergleich) |
 | `SegmentedControl` | `SegmentedControl.tsx` | Darstellung derselben Daten wechseln |
 | `ProgressCard`, `ProgressBar`, `StatusMeter` | `Progress.tsx` | Kerntests 5 / 6; Messstand mit drei Zählern in EINER Karte |
+| `NumberField`, `DurationField` | gleichnamig | Messwerteingabe mit Prüfung, Gestalt wie `FieldCard` |
+| `TrendChart` (`compareWith`) | `charts/TrendChart.tsx` | Verlauf; markiert das verglichene Punktepaar samt Datum |
 | `Button` | `Button.tsx` | `primary`, `secondary` (= `outline`), `danger`, `ghost` |
 | `ActionArea` | `ActionArea.tsx` | Aktionsfläche im Fluss, `before` für Pflichthinweise |
 | `TextFieldCard`, `SelectFieldCard`, `FieldCard`, `SearchField` | `FieldCard.tsx` | Felder; `before`/`after` für Minus und Plus |
@@ -104,8 +107,9 @@ Breiten: eine Spalte bis 759 px, ab 1024 px echte Spalten. Geprüft wird von 320
    Sätze einmal; der Wortlaut ändert sich nicht.
 3. **Aktive Person** ist im Profilwechsel immer lesbar: höchstens zwei Zeilen, Umbruch nur zwischen Wörtern.
 4. **Farbe trägt nie allein.** Zahl, Wort oder Zeichen steht dabei. «Besser» nur aus `src/domain/change.ts`.
-5. Bilder sind Schmuck (`alt=""`), Schrift steht auf dem Schleier. Je Fähigkeit ein klar anderes Motiv. Bilder nur mit
-   geklärter Herkunft aus dem Bildregister, sonst die grüne Fläche.
+5. Bilder kommen aus `motivFuer(…)` ([BILDREGISTER.md](BILDREGISTER.md)); `MotivImage` reicht `srcSet`, Zuschnitt und
+   Alternativtext durch. Ohne Freigabe bleibt die grüne Fläche, nie ein fremdes Motiv. Schrift steht auf dem Schleier. Je
+   Fähigkeit ein klar anderes Motiv. Nach der Freigabe erscheint das Foto ohne Umbau der Ansicht.
 6. Bewegung 150 bis 300 ms, nur `transform` und `opacity`; bei «Bewegung reduzieren» aus.
 7. Lange Wörter trennen (`hyphens-auto`), nie abschneiden; Messwerte nie umbrechen.
 

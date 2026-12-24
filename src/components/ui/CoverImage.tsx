@@ -1,4 +1,6 @@
+import { useTranslation } from 'react-i18next'
 import { isCutoutUrl, isTestImageUrl, NEUTRAL_IMAGE, pictureProps } from '@/data/exerciseImages'
+import type { Motiv } from '@/data/motive'
 import { cn } from '@/lib/utils'
 
 /**
@@ -21,5 +23,40 @@ export function CoverImage({ src, px = 220, className, lazy = true }: { src: str
       <img src={NEUTRAL_IMAGE} alt="" loading={loading} decoding="async" className={className} />
       <img {...pictureProps(src, px)} alt="" loading={loading} decoding="async" className={cn(className, 'cover-cutout')} />
     </>
+  )
+}
+
+/**
+ * Bild aus dem Zuordnungsmodul (`data/motive.ts`): reicht Breiten, Zuschnitt
+ * und Alternativtext durch. `name` ist der Übungsname für Freisteller. Der
+ * Platzhalter zeichnet nichts, dort trägt die grüne Fläche der Karte; wird das
+ * Motiv im Bildregister freigegeben, erscheint das Foto ohne weiteren Umbau.
+ */
+export function MotivImage({ motiv, name, className, lazy = true, decorative = false }: {
+  motiv: Motiv
+  name?: string
+  className?: string
+  lazy?: boolean
+  /** In Listenzeilen: der Name steht unmittelbar daneben, das Bild bleibt `alt=""`. */
+  decorative?: boolean
+}) {
+  const { t } = useTranslation()
+  if (motiv.art === 'platzhalter') return null
+  const cutout = motiv.art === 'freisteller'
+  // Der Freisteller nennt die Übung; ohne Namen bliebe ein leerer Satz, dann ist er Schmuck.
+  const alt = decorative || !motiv.altKey || (motiv.altKey === 'motiv.uebung' && !name) ? '' : t(motiv.altKey, { name })
+  return (
+    <img
+      src={motiv.src}
+      srcSet={motiv.srcSet}
+      sizes={motiv.sizes}
+      alt={alt}
+      loading={lazy ? 'lazy' : undefined}
+      decoding="async"
+      data-motiv={motiv.art}
+      data-cutout={cutout || undefined}
+      style={cutout ? undefined : { objectPosition: motiv.fokus }}
+      className={cn(className, cutout && !decorative && 'cover-cutout')}
+    />
   )
 }

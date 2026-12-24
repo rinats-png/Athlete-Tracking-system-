@@ -1,6 +1,8 @@
 import { useId, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Activity, ChevronDown, ChevronRight } from 'lucide-react'
+import { MotivImage } from '@/components/ui/CoverImage'
+import type { Motiv } from '@/data/motive'
 import { cn } from '@/lib/utils'
 import { isTestImageUrl, NEUTRAL_IMAGE, pictureProps } from '@/data/exerciseImages'
 
@@ -12,9 +14,10 @@ import { isTestImageUrl, NEUTRAL_IMAGE, pictureProps } from '@/data/exerciseImag
 const rowClass = 'flex min-h-16 w-full items-center gap-[11px] py-[11px] text-left lg:min-h-[82px]'
 
 /** Kleines Bild oder Symbol links in einer Zeile. */
-export function RowThumb({ image, children }: { image?: string | null; children?: ReactNode }) {
+export function RowThumb({ image, motiv, children }: { image?: string | null; motiv?: Motiv; children?: ReactNode }) {
   // 51 × 52 px wie im Kit; Testbilder in Grün gestimmt wie die Hauptkarten, Freisteller bleiben, wie sie sind.
   const size = 'h-[52px] w-[51px] shrink-0 rounded-[var(--radius-thumb)] lg:h-14 lg:w-[70px]'
+  if (motiv && motiv.art !== 'platzhalter') return <MotivImage motiv={motiv} decorative className={cn('bg-surface-sunken object-cover', size)} />
   if (image && isTestImageUrl(image)) return <span className={cn('k-testbild-grund', size)}><img {...pictureProps(image, 66)} alt="" loading="lazy" decoding="async" className="k-testbild size-full object-cover" /></span>
   if (image && image !== NEUTRAL_IMAGE) return <img {...pictureProps(image, 66)} alt="" loading="lazy" decoding="async" className={cn('bg-surface-sunken object-cover', size)} />
   return <IconTile>{children ?? <Activity aria-hidden />}</IconTile>
@@ -109,7 +112,7 @@ export function Disclosure({ title, sub, value, lead, children, defaultOpen = fa
  * darunter Datum, Änderung oder Unsicherheit, rechts der Wert mit Einheit.
  * Ohne Pfeil, wie im Entwurf; die ganze Zeile ist der Link.
  */
-export function ResultRow({ to, name, detail, value, unit, image, icon, testId, className }: {
+export function ResultRow({ to, name, detail, value, unit, image, motiv, icon, testId, className }: {
   to?: string
   name: ReactNode
   /** Kurz: «14. Juni 2026» oder «+1,5 kg · Schwankung offen». */
@@ -117,11 +120,13 @@ export function ResultRow({ to, name, detail, value, unit, image, icon, testId, 
   value: ReactNode
   unit?: ReactNode
   image?: string | null
+  /** `motivFuer({ bewegung, ansicht: 'zeile' })`; beim Platzhalter gilt `image` oder `icon`. */
+  motiv?: Motiv
   icon?: ReactNode
   testId?: string
   className?: string
 }) {
-  const body = <RowBody title={name} sub={detail} lead={<RowThumb image={image}>{icon}</RowThumb>} value={<>{value}{unit && <> {unit}</>}</>} chevron={null} />
+  const body = <RowBody title={name} sub={detail} lead={<RowThumb image={image} motiv={motiv}>{icon}</RowThumb>} value={<>{value}{unit && <> {unit}</>}</>} chevron={null} />
   return to
     ? <Link to={to} data-testid={testId} className={cn(rowClass, className)}>{body}</Link>
     : <div data-testid={testId} className={cn(rowClass, className)}>{body}</div>

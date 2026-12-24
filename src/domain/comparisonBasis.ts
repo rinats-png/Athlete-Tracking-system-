@@ -1,6 +1,6 @@
 import type { ReferenceComparison } from '@/data/references'
 import type { AxisBasis } from '@/types/domain'
-import { kindOfEntry } from '@/domain/evaluation'
+import { kindOfEntry, type ComparisonKind } from '@/domain/evaluation'
 import { shownRank } from '@/domain/rankDisplay'
 
 /**
@@ -23,16 +23,20 @@ export interface ComparisonBasis extends AxisBasis {
   moeglichkeit: boolean
   /** Ob die Grundlage eine geprüfte Norm ist. */
   norm: boolean
+  /** Art der Grundlage: Norm, Gruppenvergleich, Orientierung oder Modell. */
+  art: ComparisonKind | null
 }
 
 export function basisOf(comparison: ReferenceComparison): ComparisonBasis {
   const { entry } = comparison
   const evidence = entry.method === 'mean_sd' ? 'model' : 'published'
   // Ohne gezeigte Angaben (`shown`) gibt es keine Lage und damit kein Etikett.
-  const norm = kindOfEntry(entry) === 'norm'
+  const art = kindOfEntry(entry)
+  const norm = art === 'norm'
   const oben = norm ? shownRank(comparison).range?.to : null
   return {
     norm,
+    art,
     moeglichkeit: oben != null && oben <= 25,
     key: [evidence, entry.cohort, [...(entry.disciplineIds ?? [])].sort().join('+'), entry.cohortLabel.de].join('|'),
     cohort: entry.cohort,
