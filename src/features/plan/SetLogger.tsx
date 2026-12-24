@@ -1,6 +1,6 @@
 import { flushSync } from 'react-dom'
 import { defaultRestS } from '@/lib/workoutPrefs'
-import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Umbruch } from '@/components/ui/Umbruch'
 import { Camera, Check, Copy, Info, Maximize2, Minus, Pencil, Plus, Repeat2, Trash2 } from 'lucide-react'
@@ -55,7 +55,8 @@ const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
  * «nur heute»; wer will, übernimmt den Tausch für die folgenden Einheiten.
  *
  * FOKUS (Mockup «Satz für Satz, mit einer Hand»): oben steht immer der nächste
- * offene Satz mit grossen ±-Feldern und einem Knopf «Satz fertig»; die Liste
+ * offene Satz mit grossen ±-Feldern und darunter «Satz bestätigen» im
+ * Inhaltsfluss (keine klebende Taste: sie verdeckte Felder); die Liste
  * darunter bleibt zum Nachtragen und Korrigieren. Die Pause läuft als Ring
  * über den ganzen Bildschirm, mit ±15 s und Ton bei 3-2-1 und am Ende.
  * Übungen mit zählbarem Bewegungsmuster bieten «Kamera zählt» an.
@@ -388,34 +389,6 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     return () => clearTimeout(id)
   }, [undo])
 
-  // Die Haupttaste klebt erst, wenn sie weder den Sicherheitshinweis noch die Leiste verdeckt.
-  const note = useRef<HTMLDivElement>(null)
-  const done = useRef<HTMLDivElement>(null)
-  const [klebt, setKlebt] = useState(true)
-  const messen = useCallback(() => {
-    const taste = done.current
-    if (!taste) return
-    const boden = parseFloat(getComputedStyle(taste).bottom)
-    // Auch `static` behält den Wert von `bottom` (ohne Wirkung): die Schwelle bleibt dieselbe, die Taste springt nicht hin und her.
-    if (Number.isNaN(boden)) return
-    const oben = window.innerHeight - boden - taste.offsetHeight
-    const hinweis = note.current?.getBoundingClientRect()
-    const abschnitt = taste.closest('section')?.getBoundingClientRect()
-    // Grosse Schrift: auch das erste Zahlenfeld (Gewicht) bleibt frei; wenige Pixel Rand zählen nicht.
-    const feld = taste.closest('section')?.querySelector('[data-zahlfeld]')?.getBoundingClientRect()
-    const verdeckt = feld && feld.bottom - oben > 8 && feld.top < oben + taste.offsetHeight
-    setKlebt(!(hinweis && hinweis.height > 0 && hinweis.bottom > oben) && !(abschnitt && abschnitt.top > oben) && !verdeckt)
-  }, [])
-  useLayoutEffect(messen)
-  useEffect(() => {
-    window.addEventListener('scroll', messen, { passive: true })
-    window.addEventListener('resize', messen)
-    return () => {
-      window.removeEventListener('scroll', messen)
-      window.removeEventListener('resize', messen)
-    }
-  }, [messen])
-
   if (parts.length === 0) return kopf ? <div className="mt-4">{kopf(null)}</div> : null
 
   const countFields = (i: number): SetField[] => {
@@ -650,13 +623,16 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   const rowText = (v: Row['values']) => [readable(v.weightKg) != null ? `${kg(v.weightKg!)} kg` : '', readable(v.reps) != null ? `× ${v.reps}` : '', readable(v.durationS) != null ? `${v.durationS} s` : '', readable(v.distanceM) != null ? `${v.distanceM} m` : ''].filter(Boolean).join(' ')
   const confirmed = parts.flatMap(({ p, i }) => (rows[i] ?? []).flatMap((r, n) => (r.done ? [{ key: `${i}-${n}`, name: (r.was ?? current(i, p)).name, n: n + 1, kind: r.kind, text: rowText(r.values) }] : [])))
 
+  /** Der Kopf trägt die Übung schon als Titel (freies Training ohne Ausdauerteil): der Name steht sichtbar nur dort. */
+  const titelOben = !!kopf && parts.length === session.blocks.length
+
   return (
     // Ab 1024 px zwei Spalten: links der nächste Satz, rechts das Erfasste. Auf dem Telefon
     // bleiben die Spalten `contents`, damit die Haupttaste über die ganze Liste kleben kann.
     <section className="mt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-x-8" data-testid="set-logger" aria-label={t('setlog.title')}>
       {kopf && <div className="lg:col-span-2">{kopf(focus?.name ?? null)}</div>}
       <div className="contents lg:col-span-2 lg:block">
-      <div ref={note}>
+      <div>
         <SafetyNote ids={parts.map(({ p, i }) => current(i, p).id)} className="mb-3" />
       </div>
       </div>
@@ -694,9 +670,9 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                 {parts.length > 1 && t('workout.focus.exercise', { n: focus.order, of: parts.length })}
                 {focus.superset && <span className="ml-2 rounded-pill bg-white/15 px-2" data-testid="setlog-focus-superset">{t('setlog.superset', { letter: focus.superset })}</span>}
               </p>
-              <p className={cn('font-display text-[23px] leading-[1.15] font-bold hyphens-auto [overflow-wrap:anywhere]', focus.image && 'max-w-[64%]')} data-testid="setlog-focus-name"><Umbruch text={focus.name} /></p>
+              <p className={titelOben ? 'sr-only' : cn('font-display text-[23px] leading-[1.15] font-bold hyphens-auto [overflow-wrap:anywhere]', focus.image && 'max-w-[64%]')} data-testid="setlog-focus-name"><Umbruch text={focus.name} /></p>
               {(focus.last || focus.target) && (
-                <p className="mt-1 text-[13px] text-ink-secondary">
+                <p className={cn('mt-1 text-ink-secondary', titelOben ? 'max-w-[64%] text-[15px]' : 'text-[13px]')}>
                   {[focus.last, focus.target ? t('workout.focus.target', { target: focus.target }) : null].filter(Boolean).join(' · ')}
                 </p>
               )}
@@ -744,11 +720,11 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
             const fmt = (v: number) => formatNumber(v, locale, v % 1 === 0 ? 0 : 2)
             return (
               <p className="mt-2.5 flex flex-wrap items-center gap-x-2 text-[13px]" data-testid="setlog-plates">
-                <span className="text-ink-secondary">{load.perSide.length > 0 ? t('setlog.plates.perSide', { plates: plateLine(load, fmt) }) : kg < barKg ? t('setlog.plates.belowBar') : t('setlog.plates.barOnly')}</span>
-                {load.remainderKg > 0 && <span className="text-warning">{t('setlog.plates.rest', { rest: fmt(load.remainderKg) })}</span>}
                 <button type="button" onClick={cycleBar} data-testid="setlog-bar" className="min-h-11 text-[12px] text-accent-text underline underline-offset-2">
                   {t('setlog.plates.bar', { kg: barKg })}
                 </button>
+                <span className="text-ink-secondary">{load.perSide.length > 0 ? t('setlog.plates.perSide', { plates: plateLine(load, fmt) }) : kg < barKg ? t('setlog.plates.belowBar') : t('setlog.plates.barOnly')}</span>
+                {load.remainderKg > 0 && <span className="text-warning">{t('setlog.plates.rest', { rest: fmt(load.remainderKg) })}</span>}
               </p>
             )
           })()}
@@ -756,14 +732,20 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       ) : doneCount > 0 ? (
         <p className="mb-4 rounded-2xl border border-accent bg-accent-quiet px-4 py-3 text-[14px]" data-testid="setlog-all-done">{t('workout.focus.allDone')}</p>
       ) : null}
+      {/* Vorbelegtes steht vor der Bestätigung als solches da (Abweichung vom Entwurf, der den Hinweis darunter führt). */}
+      {focus && confirmed.length === 0 && (
+        <p className="mb-3 flex items-start gap-3 rounded-[20px] bg-[var(--k-tone-note)] px-4 py-3 text-[14px] text-[var(--k-tone-note-ink)]" data-testid="setlog-prefilled">
+          <Info size={18} aria-hidden className="mt-0.5 shrink-0" />{t('setlog.prefilled')}
+        </p>
+      )}
       {focus && (
-        // Unter der Leiste (z-40): sie bleibt bedienbar, auch wo die Taste nicht weiter nach oben kann.
-        <div ref={done} className={cn('bottom-[calc(var(--bottom-nav-h,0px)+env(safe-area-inset-bottom)+0.75rem)] z-[35] mb-2 [@media(max-height:34em)]:static lg:static', klebt ? 'sticky' : 'static')}>
+        // Im Inhaltsfluss, nie klebend: eine schwebende Taste läge über Wiederholungen, ± und Stangenwahl (130 %, 320 px).
+        <div className="mb-2">
           <button type="button" onClick={() => tick(focus.i, focus.n, focus.p, true)} data-testid="setlog-done-set" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold [@media(max-height:500px)]:min-h-12">
             <Check size={22} aria-hidden className="shrink-0" />
             <span>
               {t('setlog.confirm')}
-              {/* Die Taste klebt unten, die Felder können unter dem Falz liegen: sie sagt, was sie abhakt. */}
+              {/* Die Felder können über dem Ausschnitt liegen: die Taste sagt, was sie abhakt. */}
               {focusDose && <span className="block text-[13px] leading-tight font-medium tabular-nums" data-testid="setlog-done-dose">{focusDose}</span>}
             </span>
           </button>
@@ -787,7 +769,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         <h2 className="section-title">{t('setlog.today')}</h2>
         <p className="text-[15px] font-bold text-accent-text tabular-nums"><span data-testid="setlog-count">{doneCount}</span> {t('setlog.ofTotal', { n: rowCount })}</p>
       </div>
-      {confirmed.length > 0 ? (
+      {confirmed.length > 0 && (
         <ul className="mb-4 divide-y divide-line border-y border-line" data-testid="setlog-confirmed">
           {confirmed.map((c) => (
             <li key={c.key} className="flex min-h-12 items-center gap-3 py-1.5">
@@ -797,10 +779,6 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
             </li>
           ))}
         </ul>
-      ) : (
-        <p className="mb-4 flex items-start gap-3 rounded-[20px] bg-[var(--k-tone-note)] px-4 py-3 text-[14px] text-[var(--k-tone-note-ink)]" data-testid="setlog-prefilled">
-          <Info size={18} aria-hidden className="mt-0.5 shrink-0" />{t('setlog.prefilled')}
-        </p>
       )}
       {(rowCount > MAX_SETS_PER_SESSION || doneCount >= MAX_SETS_PER_SESSION) && (
         <p role="alert" className="mb-3 text-[13px] text-warning" data-testid="setlog-max-session">{t('setlog.max.session', { max: MAX_SETS_PER_SESSION })}</p>
