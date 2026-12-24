@@ -161,7 +161,8 @@
       "note": "Solo una observación de estos grupos: ni norma, ni nota, ni valor límite, ni información sobre lesiones.",
       "source": "Fuente: {{source}}",
       "fms_hockey": "Jugadores profesionales de hockey sobre hielo en Polonia, hombres de 18 a 38 años. Antes del calentamiento, el dolor puntúa 0."
-    }
+    },
+    "more": "Más medidas"
   },
   "procedure": {
     "title": "Cómo realizarlo",
@@ -385,7 +386,8 @@
     "disclaimer": "KYDON no es diagnóstico médico. Este informe no hace ningún diagnóstico, no da ninguna recomendación terapéutica y no valora ningún estado clínico. Los valores de referencia son una base de comparación, no un límite fisiológico; donde no existe referencia publicada, la fila lo indica.",
     "generated": "Creado el {{date}} con KYDON",
     "valueOfBest": "% de la mejor marca",
-    "noChangeConditions": "Primera medición en estas condiciones; las anteriores se hicieron de otra forma."
+    "noChangeConditions": "Primera medición en estas condiciones; las anteriores se hicieron de otra forma.",
+    "latest": "Últimas mediciones"
   },
   "meaning": {
     "title": "¿Qué significa esto?",
@@ -934,7 +936,11 @@
       "rest": "Descanso entre series",
       "restOff": "Sin cronómetro de descanso",
       "restHint": "Se aplica cuando la sesión no indica su propio descanso. Solo en este dispositivo."
-    }
+    },
+    "account": "Tu cuenta",
+    "details": "Datos personales",
+    "importData": "Importar datos",
+    "privacyShares": "Privacidad y permisos"
   },
   "assessments": {
     "title": "Evaluaciones",
@@ -1080,7 +1086,9 @@
     "selfOnly": "sin grupo de comparación, solo tus propios valores",
     "anchorOnly": "valor de referencia sin nivel",
     "modelledOnly": "referencia modelada sin nivel",
-    "notMeasured": "Sin medir: {{names}}. Un test que falta no se valora."
+    "notMeasured": "Sin medir: {{names}}. Un test que falta no se valora.",
+    "excerpt": "Extracto",
+    "output": "Elegir salida"
   },
   "analysis": {
     "title": "Análisis",
@@ -1677,6 +1685,11 @@
       "unreadable": "Este compartido pertenece a un par de claves anterior y ya no se puede abrir. El atleta tiene que concederlo de nuevo.",
       "takenAt": "Copia del {{date}}",
       "reload": "Recargar"
+    },
+    "choice": {
+      "title": "Tú decides",
+      "body": "Elige una a una las informaciones que quieres registrar.",
+      "go": "Revisar consentimientos"
     }
   },
   "peak": {
@@ -2050,7 +2063,8 @@
         "body": "Esta semana {{rate}} %, la anterior {{previous}} %; tu banda está entre {{min}} y {{max}} % por semana. Regla de KYDON, sin revisión científica: KYDON ha decidido a partir de cuándo aparece este aviso."
       }
     },
-    "dueSince": "Pendiente desde hace {{count}} días"
+    "dueSince": "Pendiente desde hace {{count}} días",
+    "manage": "Gestionar recordatorios"
   },
   "readinessCtx": {
     "title": "Contexto del día",
@@ -2560,7 +2574,13 @@
     "minutes_other": "{{count}} minutos",
     "savedNote": "Banda pectoral, {{seconds}} s analizados, {{artifacts}} % de artefactos",
     "eyebrow": "Banda pectoral",
-    "measuring": "Midiendo"
+    "measuring": "Midiendo",
+    "steps": {
+      "title": "Cómo funciona la medición",
+      "browser": "Abrir un navegador compatible",
+      "consent": "Permitir el tratamiento",
+      "connect": "Conectar la banda pectoral"
+    }
   },
   "fuel": {
     "eyebrow": "Fuel",
@@ -3197,7 +3217,8 @@
       "title": "Ajustes",
       "navSound": "Sonido de la barra de navegación",
       "navSoundHint": "Un clic suave al deslizar, dos tonos al elegir."
-    }
+    },
+    "search": "Buscar una función"
   },
   "teamHub": {
     "eyebrow": "Equipo",
@@ -3340,7 +3361,8 @@
     },
     "change": {
       "title": "Cambio de la semana"
-    }
+    },
+    "history": "Historial semanal"
   },
   "kiosk": {
     "title": "Modo quiosco",
@@ -7620,7 +7642,8 @@
       "minor": "Regla de KYDON, sin revisión científica: Con menos de 18 años, o sin fecha de nacimiento en el perfil, KYDON no muestra el gasto calórico. Los niños y adolescentes aún están creciendo; habla de la alimentación con tus padres y con un médico.",
       "observedRule": "Regla de KYDON, sin revisión científica: Estimación aproximada con 7700 kcal por kg de cambio de peso. El agua, poca grasa corporal o comidas sin registrar pueden desviarla mucho.",
       "palRule": "Regla de KYDON, sin revisión científica: Los cinco niveles son una clasificación aproximada. Si entrenas mucho, tus necesidades pueden ser bastante mayores."
-    }
+    },
+    "logMeal": "Registrar una comida"
   },
   "method": {
     "class": {

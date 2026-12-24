@@ -161,7 +161,8 @@
       "note": "Purely an observation of these groups: no norm, no grade, no cut-off and no statement about injuries.",
       "source": "Source: {{source}}",
       "fms_hockey": "Professional ice hockey players in Poland, men aged 18 to 38. Before warm-up, pain scores 0 points."
-    }
+    },
+    "more": "More measures"
   },
   "procedure": {
     "title": "How to perform it",
@@ -385,7 +386,8 @@
     "disclaimer": "KYDON is not medical diagnostics. This report makes no diagnosis, gives no therapeutic recommendation and assesses no clinical condition. Reference values are a basis for comparison, not a physiological limit; where no published reference exists, the row says so.",
     "generated": "Created on {{date}} with KYDON",
     "valueOfBest": "% of personal best",
-    "noChangeConditions": "First measurement under these conditions; earlier ones were taken differently."
+    "noChangeConditions": "First measurement under these conditions; earlier ones were taken differently.",
+    "latest": "Latest results"
   },
   "meaning": {
     "title": "What does this mean?",
@@ -934,7 +936,11 @@
       "rest": "Rest between sets",
       "restOff": "No rest timer",
       "restHint": "Applies where the session sets no rest of its own. This device only."
-    }
+    },
+    "account": "Your account",
+    "details": "Personal details",
+    "importData": "Import data",
+    "privacyShares": "Privacy and sharing"
   },
   "assessments": {
     "title": "Assessments",
@@ -1080,7 +1086,9 @@
     "selfOnly": "no comparison group, only your own values",
     "anchorOnly": "reference point without a level",
     "modelledOnly": "modelled reference without a level",
-    "notMeasured": "Not measured: {{names}}. A missing test is not rated."
+    "notMeasured": "Not measured: {{names}}. A missing test is not rated.",
+    "excerpt": "Excerpt",
+    "output": "Choose output"
   },
   "analysis": {
     "title": "Analysis",
@@ -1677,6 +1685,11 @@
       "unreadable": "This share belongs to an earlier key pair and can no longer be opened. The athlete has to grant it again.",
       "takenAt": "Copy from {{date}}",
       "reload": "Reload"
+    },
+    "choice": {
+      "title": "You decide",
+      "body": "Choose one by one which details you want to record.",
+      "go": "Review consents"
     }
   },
   "peak": {
@@ -2050,7 +2063,8 @@
         "body": "This week {{rate}} %, the week before {{previous}} %; your band is {{min}} to {{max}} % per week. KYDON rule, not scientifically reviewed: KYDON decided when this note appears."
       }
     },
-    "dueSince": "Due for {{count}} days"
+    "dueSince": "Due for {{count}} days",
+    "manage": "Manage reminders"
   },
   "readinessCtx": {
     "title": "Daily context",
@@ -2560,7 +2574,13 @@
     "minutes_other": "{{count}} minutes",
     "savedNote": "Chest strap, {{seconds}} s analysed, {{artifacts}} % artefacts",
     "eyebrow": "Chest strap",
-    "measuring": "Measuring"
+    "measuring": "Measuring",
+    "steps": {
+      "title": "How the measurement works",
+      "browser": "Open a compatible browser",
+      "consent": "Allow processing",
+      "connect": "Connect the chest strap"
+    }
   },
   "fuel": {
     "eyebrow": "Fuel",
@@ -3197,7 +3217,8 @@
       "title": "Settings",
       "navSound": "Navigation bar sound",
       "navSoundHint": "A soft click while swiping, two tones when you choose."
-    }
+    },
+    "search": "Search features"
   },
   "teamHub": {
     "eyebrow": "Team",
@@ -3340,7 +3361,8 @@
     },
     "change": {
       "title": "Change this week"
-    }
+    },
+    "history": "Weekly history"
   },
   "kiosk": {
     "title": "Kiosk mode",
@@ -7620,7 +7642,8 @@
       "minor": "KYDON rule, not scientifically reviewed: Under 18, or without a date of birth in the profile, KYDON shows no energy expenditure. Children and teenagers are still growing; discuss questions about eating with your parents and a doctor.",
       "observedRule": "KYDON rule, not scientifically reviewed: A rough estimate using 7,700 kcal per kg of weight change. Water, low body fat or missing meals can shift it considerably.",
       "palRule": "KYDON rule, not scientifically reviewed: The five levels are a rough grouping. With a lot of training your needs can be considerably higher."
-    }
+    },
+    "logMeal": "Log a meal"
   },
   "method": {
     "class": {

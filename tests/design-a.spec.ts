@@ -10,6 +10,7 @@ const SEITEN = [
   '/verlauf/werte', '/verlauf/erinnerungen',
   // Aus design-diagnostik-2 übernommen (003–006, 008, 011).
   '/diagnostik/bereich/strength', '/diagnostik/termine', '/sport/judo', '/batterie/judo_performance_check', '/diagnostik/neu', '/tests', '/analyse/jahr', '/verlauf/kalender', '/tagebuch', '/community', '/profil/import', '/uebersicht', '/brief', '/cockpit', '/peakweek', '/sportmodul', '/sportanalyse', '/einseiter', '/profil', '/fragen', '/hinweise', '/bericht',
+  '/woche', '/mehr', '/hrv-messung', '/beobachtung', '/ernaehrung', '/gesundheit', '/freigaben', '/analyse',
 ]
 for (const pfad of SEITEN) {
   test(`${pfad}: Breiten, hell und dunkel, axe`, async ({ page }) => {

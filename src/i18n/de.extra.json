@@ -161,7 +161,8 @@
       "note": "Reine Beobachtung dieser Gruppen: keine Norm, keine Note, kein Grenzwert und keine Aussage über Verletzungen.",
       "source": "Quelle: {{source}}",
       "fms_hockey": "Eishockeyprofis in Polen, Männer von 18 bis 38 Jahren. Vor dem Aufwärmen, Schmerz zählt 0 Punkte."
-    }
+    },
+    "more": "Weitere Messgrößen"
   },
   "procedure": {
     "title": "Durchführung",
@@ -385,7 +386,8 @@
     "disclaimer": "KYDON ist keine medizinische Diagnostik. Dieser Bericht stellt keine Diagnose, gibt keine Therapieempfehlung und bewertet kein Krankheitsbild. Referenzwerte sind eine Vergleichsgrundlage und kein physiologischer Grenzwert; wo keine publizierte Referenz vorliegt, steht das an der Zeile.",
     "generated": "Erstellt am {{date}} mit KYDON",
     "valueOfBest": "% der Bestleistung",
-    "noChangeConditions": "Erste Messung unter diesen Bedingungen; frühere entstanden anders."
+    "noChangeConditions": "Erste Messung unter diesen Bedingungen; frühere entstanden anders.",
+    "latest": "Letzte Messungen"
   },
   "meaning": {
     "title": "Was bedeutet das?",
@@ -934,7 +936,11 @@
       "rest": "Satzpause",
       "restOff": "Keine Pausenuhr",
       "restHint": "Gilt, wo die Einheit keine eigene Pause nennt. Nur auf diesem Gerät."
-    }
+    },
+    "account": "Dein Konto",
+    "details": "Persönliche Angaben",
+    "importData": "Daten importieren",
+    "privacyShares": "Datenschutz und Freigaben"
   },
   "assessments": {
     "title": "Diagnostik",
@@ -1080,7 +1086,9 @@
     "selfOnly": "keine Vergleichsgruppe, nur Eigenvergleich",
     "anchorOnly": "Bezugswert ohne Stufe",
     "modelledOnly": "Modellierte Referenz ohne Stufe",
-    "notMeasured": "Nicht gemessen: {{names}}. Ein fehlender Test wird nicht bewertet."
+    "notMeasured": "Nicht gemessen: {{names}}. Ein fehlender Test wird nicht bewertet.",
+    "excerpt": "Auszug",
+    "output": "Ausgabe wählen"
   },
   "analysis": {
     "title": "Analyse",
@@ -1677,6 +1685,11 @@
       "unreadable": "Diese Freigabe gehört zu einem früheren Schlüsselpaar und lässt sich nicht mehr öffnen. Der Athlet muss sie neu erteilen.",
       "takenAt": "Abschrift vom {{date}}",
       "reload": "Neu laden"
+    },
+    "choice": {
+      "title": "Du entscheidest",
+      "body": "Lege einzeln fest, welche Angaben du dokumentieren möchtest.",
+      "go": "Einwilligungen prüfen"
     }
   },
   "peak": {
@@ -2050,7 +2063,8 @@
         "body": "Diese Woche {{rate}} %, davor {{previous}} %; dein Band liegt bei {{min}} bis {{max}} % je Woche. KYDON-Regel, nicht wissenschaftlich geprüft: Ab wann dieser Hinweis erscheint, hat KYDON festgelegt."
       }
     },
-    "dueSince": "Seit {{count}} Tagen fällig"
+    "dueSince": "Seit {{count}} Tagen fällig",
+    "manage": "Erinnerungen verwalten"
   },
   "readinessCtx": {
     "title": "Tageskontext",
@@ -2560,7 +2574,13 @@
       "opticalNoRr": "Optische Messung am Arm: Puls ja, verlässliche Schlagabstände nein.",
       "broadcastNoRr": "Die Uhr sendet nur den Puls, keine Schlagabstände."
     },
-    "noAdvice": "Die HRV wird nur gegen deine eigene Bandbreite gelesen. Sie ist kein Befund und keine Trainingsfreigabe."
+    "noAdvice": "Die HRV wird nur gegen deine eigene Bandbreite gelesen. Sie ist kein Befund und keine Trainingsfreigabe.",
+    "steps": {
+      "title": "So funktioniert die Messung",
+      "browser": "Kompatiblen Browser öffnen",
+      "consent": "Verarbeitung erlauben",
+      "connect": "Brustgurt verbinden"
+    }
   },
   "fuel": {
     "eyebrow": "Fuel",
@@ -3197,7 +3217,8 @@
       "title": "Einstellungen",
       "navSound": "Ton der Navigationsleiste",
       "navSoundHint": "Leises Rasten beim Wischen, zwei Töne bei der Auswahl."
-    }
+    },
+    "search": "Funktion suchen"
   },
   "teamHub": {
     "eyebrow": "Team",
@@ -3340,7 +3361,8 @@
     },
     "change": {
       "title": "Veränderung der Woche"
-    }
+    },
+    "history": "Wochenverlauf"
   },
   "kiosk": {
     "title": "Kiosk-Modus",
@@ -7620,7 +7642,8 @@
       "minor": "KYDON-Regel, nicht wissenschaftlich geprüft: Unter 18 Jahren oder ohne Geburtsdatum im Profil zeigt KYDON keinen Kalorienumsatz. Kinder und Jugendliche wachsen noch; Fragen zum Essen klärst du mit deinen Eltern und einer Ärztin oder einem Arzt.",
       "observedRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Grobe Schätzung mit 7700 kcal je kg Gewichtsänderung. Wasser, wenig Körperfett oder fehlende Mahlzeiten können sie stark verschieben.",
       "palRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Die fünf Stufen sind eine grobe Einteilung. Bei viel Training kann dein Bedarf deutlich höher sein."
-    }
+    },
+    "logMeal": "Mahlzeit eintragen"
   },
   "method": {
     "class": {

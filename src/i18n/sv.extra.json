@@ -161,7 +161,8 @@
       "note": "Enbart en observation av dessa grupper: ingen norm, inget betyg, inget gränsvärde och inget om skador.",
       "source": "Källa: {{source}}",
       "fms_hockey": "Professionella ishockeyspelare i Polen, män mellan 18 och 38 år. Före uppvärmning, smärta ger 0 poäng."
-    }
+    },
+    "more": "Fler mätvärden"
   },
   "procedure": {
     "title": "Så genomförs testet",
@@ -385,7 +386,8 @@
     "disclaimer": "KYDON är ingen medicinsk diagnostik. Rapporten ställer ingen diagnos, ger ingen terapeutisk rekommendation och bedömer inget kliniskt tillstånd. Referensvärden är en jämförelsegrund, inte en fysiologisk gräns; där ingen publicerad referens finns anger raden det.",
     "generated": "Skapad {{date}} med KYDON",
     "valueOfBest": "% av personbästa",
-    "noChangeConditions": "Första mätningen under dessa förhållanden; tidigare gjordes annorlunda."
+    "noChangeConditions": "Första mätningen under dessa förhållanden; tidigare gjordes annorlunda.",
+    "latest": "Senaste mätningar"
   },
   "meaning": {
     "title": "Vad betyder det här?",
@@ -934,7 +936,11 @@
       "rest": "Vila mellan set",
       "restOff": "Ingen vilotimer",
       "restHint": "Gäller när passet inte anger en egen vila. Bara på den här enheten."
-    }
+    },
+    "account": "Ditt konto",
+    "details": "Personliga uppgifter",
+    "importData": "Importera data",
+    "privacyShares": "Integritet och delning"
   },
   "assessments": {
     "title": "Testtillfällen",
@@ -1080,7 +1086,9 @@
     "selfOnly": "ingen jämförelsegrupp, bara egna värden",
     "anchorOnly": "referensvärde utan nivå",
     "modelledOnly": "modellerad referens utan nivå",
-    "notMeasured": "Inte mätt: {{names}}. Ett saknat test bedöms inte."
+    "notMeasured": "Inte mätt: {{names}}. Ett saknat test bedöms inte.",
+    "excerpt": "Utdrag",
+    "output": "Välj utskrift"
   },
   "analysis": {
     "title": "Analys",
@@ -1677,6 +1685,11 @@
       "unreadable": "Den här delningen hör till ett tidigare nyckelpar och går inte längre att öppna. Idrottaren måste ge den på nytt.",
       "takenAt": "Avskrift från {{date}}",
       "reload": "Ladda om"
+    },
+    "choice": {
+      "title": "Du bestämmer",
+      "body": "Välj en i taget vilka uppgifter du vill dokumentera.",
+      "go": "Granska samtycken"
     }
   },
   "peak": {
@@ -2050,7 +2063,8 @@
         "body": "Den här veckan {{rate}} %, veckan innan {{previous}} %; ditt band ligger på {{min}} till {{max}} % per vecka. KYDON-regel, inte vetenskapligt granskad: KYDON har bestämt när den här notisen visas."
       }
     },
-    "dueSince": "Förfallen sedan {{count}} dagar"
+    "dueSince": "Förfallen sedan {{count}} dagar",
+    "manage": "Hantera påminnelser"
   },
   "readinessCtx": {
     "title": "Dagens sammanhang",
@@ -2560,7 +2574,13 @@
     "minutes_other": "{{count}} minuter",
     "savedNote": "Pulsband, {{seconds}} s analyserat, {{artifacts}} % artefakter",
     "eyebrow": "Pulsband",
-    "measuring": "Mäter"
+    "measuring": "Mäter",
+    "steps": {
+      "title": "Så fungerar mätningen",
+      "browser": "Öppna en kompatibel webbläsare",
+      "consent": "Tillåt behandlingen",
+      "connect": "Anslut pulsbandet"
+    }
   },
   "fuel": {
     "eyebrow": "Fuel",
@@ -3197,7 +3217,8 @@
       "title": "Inställningar",
       "navSound": "Ljud i navigeringsfältet",
       "navSoundHint": "Ett mjukt klick när du sveper, två toner när du väljer."
-    }
+    },
+    "search": "Sök funktion"
   },
   "teamHub": {
     "eyebrow": "Lag",
@@ -3340,7 +3361,8 @@
     },
     "change": {
       "title": "Veckans förändring"
-    }
+    },
+    "history": "Veckohistorik"
   },
   "kiosk": {
     "title": "Kioskläge",
@@ -7620,7 +7642,8 @@
       "minor": "KYDON-regel, inte vetenskapligt granskad: Under 18 år eller utan födelsedatum i profilen visar KYDON ingen kaloriförbrukning. Barn och unga växer fortfarande; prata om frågor kring mat med dina föräldrar och en läkare.",
       "observedRule": "KYDON-regel, inte vetenskapligt granskad: Grov uppskattning med 7700 kcal per kg viktförändring. Vatten, lite kroppsfett eller saknade måltider kan förskjuta den kraftigt.",
       "palRule": "KYDON-regel, inte vetenskapligt granskad: De fem nivåerna är en grov indelning. Vid mycket träning kan ditt behov vara klart högre."
-    }
+    },
+    "logMeal": "Logga en måltid"
   },
   "method": {
     "class": {

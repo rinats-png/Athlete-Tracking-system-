@@ -161,7 +161,8 @@
       "note": "Alleen een observatie van deze groepen: geen norm, geen cijfer, geen grenswaarde en geen uitspraak over blessures.",
       "source": "Bron: {{source}}",
       "fms_hockey": "Professionele ijshockeyers in Polen, mannen van 18 tot 38 jaar. Vóór de warming-up, pijn telt als 0 punten."
-    }
+    },
+    "more": "Meer meetwaarden"
   },
   "procedure": {
     "title": "Uitvoering",
@@ -385,7 +386,8 @@
     "disclaimer": "KYDON is geen medische diagnostiek. Dit rapport stelt geen diagnose, geeft geen therapeutisch advies en beoordeelt geen klinische toestand. Referentiewaarden zijn een vergelijkingsbasis, geen fysiologische grens; waar geen gepubliceerde referentie bestaat, zegt de rij dat.",
     "generated": "Aangemaakt op {{date}} met KYDON",
     "valueOfBest": "% van je beste",
-    "noChangeConditions": "Eerste meting onder deze omstandigheden; eerdere zijn anders gedaan."
+    "noChangeConditions": "Eerste meting onder deze omstandigheden; eerdere zijn anders gedaan.",
+    "latest": "Laatste metingen"
   },
   "meaning": {
     "title": "Wat betekent dit?",
@@ -934,7 +936,11 @@
       "rest": "Rust tussen sets",
       "restOff": "Geen rusttimer",
       "restHint": "Geldt als de training zelf geen rust aangeeft. Alleen op dit apparaat."
-    }
+    },
+    "account": "Je account",
+    "details": "Persoonlijke gegevens",
+    "importData": "Gegevens importeren",
+    "privacyShares": "Privacy en delen"
   },
   "assessments": {
     "title": "Diagnostiek",
@@ -1080,7 +1086,9 @@
     "selfOnly": "geen vergelijkingsgroep, alleen eigen waarden",
     "anchorOnly": "referentiewaarde zonder niveau",
     "modelledOnly": "gemodelleerde referentie zonder niveau",
-    "notMeasured": "Niet gemeten: {{names}}. Een ontbrekende test wordt niet beoordeeld."
+    "notMeasured": "Niet gemeten: {{names}}. Een ontbrekende test wordt niet beoordeeld.",
+    "excerpt": "Uittreksel",
+    "output": "Uitvoer kiezen"
   },
   "analysis": {
     "title": "Analyse",
@@ -1677,6 +1685,11 @@
       "unreadable": "Deze deling hoort bij een eerder sleutelpaar en kan niet meer worden geopend. De sporter moet hem opnieuw geven.",
       "takenAt": "Afschrift van {{date}}",
       "reload": "Opnieuw laden"
+    },
+    "choice": {
+      "title": "Jij beslist",
+      "body": "Bepaal per onderdeel welke gegevens je wilt vastleggen.",
+      "go": "Toestemmingen bekijken"
     }
   },
   "peak": {
@@ -2050,7 +2063,8 @@
         "body": "Deze week {{rate}} %, daarvoor {{previous}} %; je band ligt tussen {{min}} en {{max}} % per week. KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft vastgelegd vanaf wanneer deze melding verschijnt."
       }
     },
-    "dueSince": "{{count}} dagen over tijd"
+    "dueSince": "{{count}} dagen over tijd",
+    "manage": "Herinneringen beheren"
   },
   "readinessCtx": {
     "title": "Dagcontext",
@@ -2560,7 +2574,13 @@
     "minutes_other": "{{count}} minuten",
     "savedNote": "Borstband, {{seconds}} s geanalyseerd, {{artifacts}} % artefacten",
     "eyebrow": "Borstband",
-    "measuring": "Meten"
+    "measuring": "Meten",
+    "steps": {
+      "title": "Zo werkt de meting",
+      "browser": "Open een geschikte browser",
+      "consent": "Verwerking toestaan",
+      "connect": "Borstband verbinden"
+    }
   },
   "fuel": {
     "eyebrow": "Fuel",
@@ -3197,7 +3217,8 @@
       "title": "Instellingen",
       "navSound": "Geluid van de navigatiebalk",
       "navSoundHint": "Een zachte klik bij het vegen, twee tonen bij het kiezen."
-    }
+    },
+    "search": "Functie zoeken"
   },
   "teamHub": {
     "eyebrow": "Team",
@@ -3340,7 +3361,8 @@
     },
     "change": {
       "title": "Verandering van de week"
-    }
+    },
+    "history": "Weekverloop"
   },
   "kiosk": {
     "title": "Kioskmodus",
@@ -7620,7 +7642,8 @@
       "minor": "KYDON-regel, niet wetenschappelijk getoetst: Onder de 18 jaar of zonder geboortedatum in het profiel toont KYDON geen calorieverbruik. Kinderen en jongeren groeien nog; bespreek vragen over eten met je ouders en een arts.",
       "observedRule": "KYDON-regel, niet wetenschappelijk getoetst: Grove schatting met 7700 kcal per kg gewichtsverandering. Water, weinig lichaamsvet of ontbrekende maaltijden kunnen die sterk verschuiven.",
       "palRule": "KYDON-regel, niet wetenschappelijk getoetst: De vijf niveaus zijn een grove indeling. Bij veel training kan je behoefte duidelijk hoger zijn."
-    }
+    },
+    "logMeal": "Maaltijd invoeren"
   },
   "method": {
     "class": {

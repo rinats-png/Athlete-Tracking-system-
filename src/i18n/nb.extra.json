@@ -161,7 +161,8 @@
       "note": "Kun en observasjon av disse gruppene: ingen norm, ingen karakter, ingen grenseverdi og ingen utsagn om skader.",
       "source": "Kilde: {{source}}",
       "fms_hockey": "Profesjonelle ishockeyspillere i Polen, menn fra 18 til 38 år. Før oppvarming, smerte gir 0 poeng."
-    }
+    },
+    "more": "Flere målestørrelser"
   },
   "procedure": {
     "title": "Gjennomføring",
@@ -385,7 +386,8 @@
     "disclaimer": "KYDON er ingen medisinsk diagnostikk. Denne rapporten stiller ingen diagnose, gir ingen behandlingsanbefaling og vurderer ingen klinisk tilstand. Referanseverdier er et sammenligningsgrunnlag, ikke en fysiologisk grense; der ingen publisert referanse finnes, sier raden det.",
     "generated": "Opprettet {{date}} med KYDON",
     "valueOfBest": "% av personlig rekord",
-    "noChangeConditions": "Første måling under disse forholdene; tidligere ble tatt annerledes."
+    "noChangeConditions": "Første måling under disse forholdene; tidligere ble tatt annerledes.",
+    "latest": "Siste målinger"
   },
   "meaning": {
     "title": "Hva betyr dette?",
@@ -934,7 +936,11 @@
       "rest": "Pause mellom sett",
       "restOff": "Ingen pauseklokke",
       "restHint": "Gjelder der økten ikke selv angir en pause. Bare på denne enheten."
-    }
+    },
+    "account": "Din konto",
+    "details": "Personlige opplysninger",
+    "importData": "Importer data",
+    "privacyShares": "Personvern og deling"
   },
   "assessments": {
     "title": "Testøkter",
@@ -1080,7 +1086,9 @@
     "selfOnly": "ingen sammenligningsgruppe, bare egne verdier",
     "anchorOnly": "referanseverdi uten nivå",
     "modelledOnly": "modellert referanse uten nivå",
-    "notMeasured": "Ikke målt: {{names}}. En manglende test vurderes ikke."
+    "notMeasured": "Ikke målt: {{names}}. En manglende test vurderes ikke.",
+    "excerpt": "Utdrag",
+    "output": "Velg utskrift"
   },
   "analysis": {
     "title": "Analyse",
@@ -1677,6 +1685,11 @@
       "unreadable": "Denne delingen hører til et tidligere nøkkelpar og kan ikke lenger åpnes. Utøveren må gi den på nytt.",
       "takenAt": "Avskrift fra {{date}}",
       "reload": "Last inn på nytt"
+    },
+    "choice": {
+      "title": "Du bestemmer",
+      "body": "Velg enkeltvis hvilke opplysninger du vil registrere.",
+      "go": "Se gjennom samtykker"
     }
   },
   "peak": {
@@ -2050,7 +2063,8 @@
         "body": "Denne uken {{rate}} %, uken før {{previous}} %; båndet ditt ligger på {{min}} til {{max}} % per uke. KYDON-regel, ikke vitenskapelig vurdert: KYDON har fastsatt når denne meldingen vises."
       }
     },
-    "dueSince": "Forfalt i {{count}} dager"
+    "dueSince": "Forfalt i {{count}} dager",
+    "manage": "Administrer påminnelser"
   },
   "readinessCtx": {
     "title": "Dagskontekst",
@@ -2560,7 +2574,13 @@
     "minutes_other": "{{count}} minutter",
     "savedNote": "Pulsbelte, {{seconds}} s analysert, {{artifacts}} % artefakter",
     "eyebrow": "Pulsbelte",
-    "measuring": "Måler"
+    "measuring": "Måler",
+    "steps": {
+      "title": "Slik virker målingen",
+      "browser": "Åpne en kompatibel nettleser",
+      "consent": "Tillat behandling",
+      "connect": "Koble til pulsbelte"
+    }
   },
   "fuel": {
     "eyebrow": "Fuel",
@@ -3197,7 +3217,8 @@
       "title": "Innstillinger",
       "navSound": "Lyd i navigasjonslinjen",
       "navSoundHint": "Et mykt klikk når du sveiper, to toner når du velger."
-    }
+    },
+    "search": "Søk funksjon"
   },
   "teamHub": {
     "eyebrow": "Lag",
@@ -3340,7 +3361,8 @@
     },
     "change": {
       "title": "Ukens endring"
-    }
+    },
+    "history": "Ukeforløp"
   },
   "kiosk": {
     "title": "Kioskmodus",
@@ -7620,7 +7642,8 @@
       "minor": "KYDON-regel, ikke vitenskapelig vurdert: Under 18 år eller uten fødselsdato i profilen viser KYDON ikke noe kaloriforbruk. Barn og unge vokser fortsatt; ta spørsmål om mat med foreldrene dine og en lege.",
       "observedRule": "KYDON-regel, ikke vitenskapelig vurdert: Grovt anslag med 7700 kcal per kg vektendring. Vann, lite kroppsfett eller manglende måltider kan forskyve det mye.",
       "palRule": "KYDON-regel, ikke vitenskapelig vurdert: De fem nivåene er en grov inndeling. Med mye trening kan behovet ditt være klart høyere."
-    }
+    },
+    "logMeal": "Registrer et måltid"
   },
   "method": {
     "class": {
