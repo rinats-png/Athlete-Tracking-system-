@@ -1,3 +1,6 @@
+import { Link } from 'react-router-dom'
+import { Lock, ArrowRight } from 'lucide-react'
+import { RowThumb } from '@/components/ui/Row'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -53,7 +56,15 @@ export function SharedWithMeScreen() {
       </p>
 
       {state === 'checking' && <p className="text-[13px] text-ink-muted">{t('health.share.checking')}</p>}
-      {state === 'off' && <p className="text-[13px] text-ink-secondary">{t('health.key.signedOut')}</p>}
+      {state === 'off' && (
+        <section className="panel p-[18px]" data-testid="shared-signed-out">
+          <RowThumb><Lock aria-hidden /></RowThumb>
+          <p className="mt-3 text-[15px] leading-snug font-semibold">{t('health.key.signedOut')}</p>
+          <Button asChild variant="primary" size="md" className="mt-3 w-full">
+            <Link to="/profil">{t('nav.profile')}<ArrowRight size={16} aria-hidden /></Link>
+          </Button>
+        </section>
+      )}
       {state === 'locked' && (
         <Panel data-testid="shared-locked">
           <div className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary">{t('health.shared.locked')}</div>
