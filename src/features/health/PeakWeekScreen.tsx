@@ -1,3 +1,4 @@
+import { SportHero } from '@/components/ui/SportHero'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -79,6 +80,10 @@ function PeakWeeks() {
             </Button>
           </div>
         </Panel>
+      )}
+
+      {sorted.length === 0 && (
+        <SportHero className="mb-4" testId="peak-hero" disciplineId={data.profile.disciplineId} categoryId={data.profile.sportCategoryId} chip={t('peak.eyebrow')} title={t('peak.heroTitle')} sub={t('peak.heroSub')} />
       )}
 
       <Panel className="mb-4">
