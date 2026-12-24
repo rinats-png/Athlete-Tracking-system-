@@ -1724,3 +1724,25 @@ Alles am nachgebauten Server, also keine Abnahme. GZ-1 war nicht Gegenstand. Sch
 Zu KE gehört eine Abwägung: Die Erledigung ist ein einziges Feld. Lässt man die Kennung weg, darf das Zurücknehmen und Wiedereintragen der Dauer daneben nicht wieder still untergehen.
 
 **Nicht geprüft:** echter Stapel; verlorene Antworten nur über `sync-zufall`.
+
+## Kennung je Datensatz `cloud/p0-a5-koerperwerte` @ `6b205898` (Messergebnisse, Training, alles Übrige als Ganzes): KP-3 mit Einwilligung behoben, ohne Einwilligung zwei Funde, noch Nein
+
+Alles am nachgebauten Server, also keine Abnahme.
+
+| Beleg | Ergebnis |
+|---|---|
+| `fremdpruefung-datensaetze` DZ (neu, eigene Buchführung): Messergebnis, Einheit, Mahlzeit, Entscheidung, Termin auf drei Geräten, mit Löschen und Zurückholen; Saaten 1001 bis 1400, mit Trainerin 5001 bis 5200 | 600 Läufe, kein stiller Verlust, 25 überflüssige Fragen. Vorstand `f91d8043`: 34 von 60 Läufen rot |
+| `fremdpruefung-koerperwerte`, 30 Läufe | grün bis auf KE |
+| `abgleich-felder` | grün, KG behoben |
+| `alteAppAktualisiert`, `fassungswechsel`, `loading` mit gebauter App | 57 grün, 1 rot (Startpaket, KP-1), 1 übersprungen |
+| `npm run security`, Typen | ohne Befund |
+
+| Nr. | Schwere | Mangel | Nachstellen |
+|---|---|---|---|
+| MT-1 | **mittel, still, Rest von KP-3** | Ohne Einwilligung bleibt die Kennung bei einem Termin mit Tagesform und bei einer Entscheidung mit gesundheitsnahem Anlass zurück, und `matches` fällt auf den Inhalt zurück. Notiz geändert, übertragen, zurückgestellt; daneben ohne Netz geändert: Die andere Fassung gilt überall, ohne Frage | DR (Einwilligung false) zweimal rot; mit Einwilligung grün |
+| MT-2 | **mittel, Art. 9, neu durch das Paket** | Das Fehlen verrät dasselbe. Wird ein Datensatz mit Tagesform oder solchem Anlass geändert, steht er im Konto ohne Kennung, jeder andere geänderte mit einer. Wer das Konto liest, erkennt daran, welche Datensätze Gesundheitsnahes tragen | DS zweimal rot, am Vorstand grün |
+| MT-3 | leicht | Hier gelöscht und wortgleich wieder angelegt, dort inzwischen gelöscht: Der neue Eintrag geht ohne Frage. Der Löschende kannte genau diesen Inhalt; so gewollt (`asKnown`), aber gegen den Satz, eine Rückkehr sei eine Eingabe | DZ zählt es, wertet es nicht |
+
+**KE, MT-1 und MT-2 haben dieselbe Ursache:** eine einzige Kennung für Reisendes und Zurückgehaltenes. Vorschlag: Die Kennung, die reist, gilt nur für den Teil, der reisen darf, und eine rein gesundheitsnahe Eingabe ändert sie nicht. Für den zurückgehaltenen Teil steht eine zweite nur auf dem Gerät.
+
+**Unverändert offen:** KP-1 (Startpaket, hier 1523 KB). **Nicht geprüft:** echter Stapel; verlorene Antworten in dieser Reihe.
