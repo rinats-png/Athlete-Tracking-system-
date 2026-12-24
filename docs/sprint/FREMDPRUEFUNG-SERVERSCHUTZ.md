@@ -1,6 +1,71 @@
 # Fremdprüfung: Serverschutz vor alten Apps
 
-**Neuester Stand: vierte Prüfung von `3653db6f`, gleich hier. Die früheren Prüfungen stehen unverändert darunter.**
+**Neuester Stand: fünfte Prüfung von `b6c4185a`, gleich hier. Die früheren Prüfungen stehen unverändert darunter.**
+
+## Fünfte Prüfung vom 24.12.2026, Stand `b6c4185a`
+
+Nur geprüft, nichts behoben. Lokaler Stapel ohne Netz nach aussen: ohne SRV-1, mit SRV-1, und `20261224130000` allein auf dem Schema von `main`.
+Fälle: `fremdpruefung/fuenfte-pruefung.mjs` (F = Befund, K = Gegenprobe). Echte Apps, der echte Zahlungsanbieter und die gehostete Datenbank liefen **nicht**.
+
+**Urteil: So noch nicht einspielen. Drei der Betreiberentscheidungen vom 24.12., 13:00 sind am Server noch nicht ganz durchgesetzt (F1, F3, F4).
+Der Korrekturweg selbst, die Rechte der neuen Funktionen und die Gleichzeitigkeit hielten.** Das ist keine Abnahme.
+
+### Zwingend vor dem Einspielen
+
+- **F1 · hoch · Regel bestand schon vorher, verletzt aber Entscheidungen 2 und 6.** «Nur der Inhaber löscht» lässt sich von jedem Trainer im Team mit einem
+  Aufruf umgehen; gesperrt ist nur `deleted_at` und das Dokument `{}`.
+  - `PATCH athlete_documents` mit `owner_id` = eigenes Konto: 200. Die Person ist beim Inhaber weg und liegt beim Trainer, ohne Code, ohne Protokoll.
+  - `athlete_id` ändern oder das Dokument auf `{"id":…}` leeren: 200, die Person ist für den Inhaber verschwunden.
+  - Dasselbe bei `athlete_series`: 3 von 3 Zeilen in das eigene Konto gezogen. An `main` ebenso gemessen.
+  - Kleinster Weg: `owner_id` und `athlete_id` bei Dokumenten und Reihen für angemeldete Nutzer unveränderlich.
+    Das Ausleeren und das Vermerken aller Trainingszeilen bleibt, solange Trainer schreiben dürfen; das muss der Betreiber wissen.
+- **F3 · hoch · neu, Entscheidung 3.** `h1` ausdrücklich gelöscht, später `withdraw_health` und nach neuer Einwilligung `allow_health`: Ein altes Gerät lädt `h1`
+  wieder hoch, er lebt. Der Widerruf wirft auch die Löschvermerke weg. Genau diesen Weg empfiehlt `SERVERSCHUTZ.md` für früher Gelöschtes.
+  Kleinster Weg: Löschvermerke beim Widerruf stehen lassen (geleert), und nach `allow_health` nur Apps mit Fassungskopf annehmen; sonst die Empfehlung streichen.
+- **F4 und F5 · mittel · Entscheidung 4.** Gesundheitsvermerke tragen weiter verschlüsselten Inhalt, bis 4096 Byte und bis 90 Tage: beim Vermerk der alten App und bei
+  einer gelöschten Person ohne `keep`. F5: Ein Schreiben mit gesetztem `deleted_at` legt sogar in einen schon geleerten Vermerk neuen Inhalt ab.
+  Kleinster Weg: jeden Vermerk leeren, ausser der von `delete_health_entries` geschriebenen Kennung und der Zeile `meta`. Soll das Chiffrat bleiben,
+  braucht es eine ausdrückliche Zustimmung des Betreibers.
+
+### Zwingend, bevor die Einwilligungsregel aus SRV-1 eingeschaltet wird
+
+- **F6 · mittel · neu.** Zielkonto ohne jede Zusage, Regel eingeschaltet: Direktes Schreiben einer Schlafangabe ergibt 403 `consent_required`, `accept_person` trägt
+  dieselbe Angabe mit `ok` ein. Geprüft wird dort nur ein Widerruf, nicht die fehlende Zusage. Auch ohne die Regel sagt die Vorschau nichts dazu (F6b).
+
+### Bekannter Rest
+
+- **F8 · niedrig.** `delete_account_data` löscht `plan_assignments`, bevor es die Kontosperre nimmt. Mit erzwungenem Zeitpunkt scheitert die Löschung mit `40P01`; ohne Eingriff
+  in 40 Durchgängen nie die Löschung, aber 20-mal der Aufruf des Trainers. Die Function wiederholt die Löschung. Kleinster Weg: Kontosperre zuerst.
+- **F2 · niedrig · neu.** Wer die Kennung eines fremden Kontos kennt, erfährt über einen Schreibversuch, ob es gerade gelöscht wird («Dieses Konto wird gelöscht»
+  statt der üblichen Ablehnung). Nur wenn das Konto selbst oder sein Team fragt, sollte dieser Text kommen.
+- **Erfolg ohne Wirkung.** Nach einem Widerruf bekommt die alte App 201 mit leerer Antwort und zählt die Einträge als abgeglichen. Beschrieben, an dieser App nicht zu ändern.
+- **Nach 90 Tagen** bringt ein altes Gerät Gelöschtes zurück (gemessen). Folge der Frist; auf `main` allein räumt zudem niemand die Nachweise nach 90 Tagen.
+- **F7.** Löscht das Zielkonto sich nach dem Annehmen, gibt es die Person nirgends mehr. Folgerichtig, gehört aber in den Text vor dem Annehmen.
+- **Rückbau** nur rückwärts. `20261224130000` allein zurückgebaut, während die späteren stehen, meldet keinen Fehler, danach scheitert `purge_expired` mit `42P01`.
+- Aus der vierten Prüfung bleiben E1, E2, E3, E6, E7 und B6 rot. E6 lässt sich jetzt mit `withdraw_health` räumen. **E4 und E5 sind behoben.**
+
+### Gehalten
+
+- Interne Funktionen und neue Tabellen: angemeldet und anonym weder aufrufbar noch beschreibbar. Trainer und Fremde erreichen keine Gesundheitszeile des Inhabers.
+- Korrekturweg: ohne, mit falschem und mit verbrauchtem Code nichts; Trainer kann Personen des Inhabers nicht anbieten und nicht annehmen; Rückweg geht, Kennung bleibt;
+  alte Geräte des Quellkontos beleben nichts, auch nicht nach 90 Tagen.
+- Annehmen gegen gekreuztes Annehmen, Widerruf, Räumen, Hochladen und Kontolöschung, 25 Durchgänge: nie doppelt, nie verloren, keine Verklemmung.
+- Kontolöschung unter voller Schreiblast, 30 Durchgänge: nie gescheitert, kein Rest.
+- `20261224130000` allein auf `main`, erneut, danach alle übrigen samt dieser Datei ein weiteres Mal: gleiche Funktionen und Auslöser wie der direkte Weg. Rückbau und Wiedereinspielen: gleicher Fingerabdruck.
+
+### Zahlen
+
+| Lauf | ohne SRV-1 | mit SRV-1 | nur `main` + …130000 |
+|---|---|---|---|
+| `entscheidungen.mjs` des Erbauers | 16 von 16 | 17 von 17 | 6 von 6 |
+| `pruefung.mjs` | 25, 1 übersprungen | 25, 1 übersprungen | – |
+| `konto-funktion.mjs` | 6 von 6 | – | – |
+| zweite Nachprüfung | 13, rot B6 | 14, rot B6 | – |
+| dritte Nachprüfung | 9, 2 übersprungen | 11 | – |
+| vierte Prüfung | rot E1, E2, E3, E6, E7 | – | – |
+| fünfte Prüfung, rot | F1a, F1b, F2, F3, F4, F5, F6b, F8, F8b | dazu F6; F8b nicht gelaufen | F3, F4, F5 |
+
+Nicht geprüft: die Änderungen an `create-checkout`, `stripe-webhook` und `change-plan`; sie habe ich nur überflogen. Die Maschine war stark belastet, Zeiten sind darum nicht angegeben.
 
 ## Vierte Prüfung vom 24.12.2026, Stand `3653db6f`
 
