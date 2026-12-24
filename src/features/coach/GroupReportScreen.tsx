@@ -79,7 +79,7 @@ export function GroupReportScreen() {
         title={t('compare.group.title')}
         intro={t('compare.group.intro')}
         action={
-          <Button variant="primary" onClick={() => window.print()} className="no-print">
+          <Button variant="primary" onClick={() => window.print()} className="no-print w-full sm:w-auto">
             <Printer size={14} aria-hidden />
             {t('compare.group.print')}
           </Button>
