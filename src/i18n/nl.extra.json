@@ -1273,7 +1273,22 @@
       "conditions_attempts": "Ander aantal pogingen dan eerder, daarom geen oordeel.",
       "notComparable_aborted": "Afgebroken meting: dit is geen uitgangswaarde en wordt met geen andere vergeleken. Meet de test opnieuw.",
       "goalClose": "Doel bereikt, maar nipt: het verschil valt binnen de meetschommeling."
-    }
+    },
+    "headEyebrow": "Meting / {{date}}",
+    "pillLast": "{{amount}} laatst",
+    "sinceLast": "Sinds de vorige meting",
+    "previousWas": "Op {{date}} was je waarde {{value}}.",
+    "differenceMeans": "Wat zegt het verschil?",
+    "openDay": "Of dit meer is dan je vorm van de dag, is nog open.",
+    "needMore": "Voor een betrouwbare uitspraak over je verandering ontbreken nog vergelijkbare metingen.",
+    "methodRow": "Meetmethode",
+    "allComparisons": "Alle vergelijkingen",
+    "moreMonth": "{{amount}} meer dan in {{when}}.",
+    "lessMonth": "{{amount}} minder dan in {{when}}.",
+    "sameMonth": "Dezelfde waarde als in {{when}}.",
+    "moreDate": "{{amount}} meer dan op {{when}}.",
+    "lessDate": "{{amount}} minder dan op {{when}}.",
+    "sameDate": "Dezelfde waarde als op {{when}}."
   },
   "reminders": {
     "eyebrow": "Historie",
@@ -3288,7 +3303,9 @@
       "first": "Vanaf de tweede gelijke meting zie je hier je ontwikkeling.",
       "firstConditions": "Eerdere metingen zijn onder andere omstandigheden gedaan. Vanaf de volgende gelijke meting zie je hier je ontwikkeling.",
       "unknown_error": "De meetspreiding is nog onbekend, dus nog geen oordeel."
-    }
+    },
+    "noNorm": "Nog geen groepsnorm",
+    "noNormBody": "Je ziet je eigen waarden."
   },
   "week": {
     "eyebrow": "Terugblik",

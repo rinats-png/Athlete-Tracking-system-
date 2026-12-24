@@ -135,6 +135,7 @@ test('5b: die Skala zeigt denselben Bereich wie der Satz, nie einen einzelnen Pu
   const r = griff(17)
   await seed(page, [r], null, null, KIND_PROFIL)
   await open(page, r)
+  await page.getByRole('radio', { name: 'Vergleich' }).click()
   await page.getByRole('radio', { name: 'Altersgruppe' }).click()
   const satz = await page.getByTestId('result-standing').innerText()
   const [von, bis] = satz.match(/\d+/g)!.map(Number)
@@ -198,7 +199,7 @@ test('Aktionsleiste: Messtag, Rohdaten, Nochmals, Wiederholung, Bericht — ohne
   await open(page, jump)
   const bar = page.getByTestId('result-actions')
   // Gestaltung: Messtag im Kopf, «Erneut messen» ist die dritte Karte.
-  await expect(page.locator('main header').first()).toContainText('gemessen am 01. Mai 2026')
+  await expect(page.locator('main header').first()).toContainText('Messung / 01. Mai 2026')
   await expect(bar.getByRole('link', { name: 'Nochmals messen' })).toHaveAttribute('href', '/tests/grip_strength')
   await expect(page.getByRole('link', { name: 'Wiederholung planen' })).toHaveAttribute('href', '/verlauf/erinnerungen?test=grip_strength')
   await expect(bar.getByRole('link', { name: 'Bericht' })).toHaveAttribute('href', '/bericht')

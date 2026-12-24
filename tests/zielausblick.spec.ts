@@ -123,7 +123,7 @@ test.describe('Wie es weitergeht: Bildschirm', () => {
       store.athletes[0].results = [r]
       localStorage.setItem('kydon.data.v1', JSON.stringify(store))
     }, mk('plank_hold', 90, 0, { durationSeconds: 90 }))
-    await page.goto('/ergebnis/plank_hold-0', { waitUntil: 'domcontentloaded' })
+    await page.goto('/ergebnis/plank_hold-0?ansicht=ziele', { waitUntil: 'domcontentloaded' })
 
     const outlook = page.getByTestId('outlook')
     await expect(outlook.getByTestId('outlook-retest')).toContainText('KYDON-Vorgabe: alle 42 Tage – nicht wissenschaftlich belegt')

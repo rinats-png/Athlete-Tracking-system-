@@ -6,7 +6,11 @@ import { comparableResults } from '@/domain/change'
 import { standingOf } from '@/domain/coreStatement'
 import { resultMark } from '@/domain/resultCaveats'
 import { getTest } from '@/data/testCatalog'
-import { TestHead } from '@/features/shared/TestHead'
+import { BigValue } from '@/features/shared/TestHead'
+import { RowThumb } from '@/components/ui/Row'
+import { testThumbImage } from '@/data/testImages'
+import { splitTitle } from '@/features/diagnostics/splitTitle'
+import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDifference } from '@/lib/resultView'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -43,18 +47,26 @@ export function TestValues({ results, without }: { results: StoredResult[]; with
       <ul className="panel divide-y divide-line px-4">
         {rows.map(({ result, previous, standing }) => (
           <li key={result.id}>
-            <Link to={`/verlauf/test/${result.testSlug}`} className="block min-w-0 py-3.5">
-              <TestHead
-                result={result}
-                valueClass="text-[18px] font-bold"
-                sub={[
-                  previous
-                    ? t('performance.values.diff', { amount: formatDifference(result.testSlug, (result.score as number) - (previous.score as number), locale, { near: previous.score as number, units }) })
-                    // «Nicht vergleichbar» sagt schon der Vermerk dahinter.
-                    : standing && standing !== 'notComparable' ? t(`performance.values.${standing}`) : null,
-                  resultMark(result) ? t(resultMark(result)!) : null,
-                ].filter(Boolean).join(' · ')}
-              />
+            <Link to={`/verlauf/test/${result.testSlug}`} className="block min-w-0 py-2.5">
+              {/* Entwurf 056: kompakt — Kurzname ohne Gerätezusatz, eine Unterzeile, der Wert rechts. */}
+              <span className="flex items-center gap-3">
+                <RowThumb image={testThumbImage(result.testSlug)} />
+                <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3">
+                  <span className="min-w-0 flex-[1_1_8rem] hyphens-auto [overflow-wrap:anywhere]">
+                    <span className="block text-[15px] leading-snug font-semibold">{splitTitle(pick(getTest(result.testSlug)?.name, locale) ?? result.testSlug)[0]}</span>
+                    <span className="block text-[12px] leading-snug text-ink-secondary">
+                      {[
+                        previous
+                          ? t('performance.values.diff', { amount: formatDifference(result.testSlug, (result.score as number) - (previous.score as number), locale, { near: previous.score as number, units }) })
+                          // «Nicht vergleichbar» sagt schon der Vermerk dahinter.
+                          : standing && standing !== 'notComparable' ? t(`performance.values.${standing}`) : null,
+                        resultMark(result) ? t(resultMark(result)!) : null,
+                      ].filter(Boolean).join(' · ')}
+                    </span>
+                  </span>
+                  <BigValue result={result} className="ml-auto text-[17px]" />
+                </span>
+              </span>
             </Link>
           </li>
         ))}

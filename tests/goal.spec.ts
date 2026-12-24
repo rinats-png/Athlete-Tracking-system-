@@ -108,7 +108,7 @@ test.describe('Zielwerte', () => {
       ]
       localStorage.setItem('kydon.data.v1', JSON.stringify(store))
     })
-    await page.goto('/ergebnis/r1', { waitUntil: 'domcontentloaded' })
+    await page.goto('/ergebnis/r1?ansicht=ziele', { waitUntil: 'domcontentloaded' })
 
     await page.getByRole('button', { name: 'Ziel setzen' }).click()
     // Ein Zeittest: Eingabe in Minuten und Sekunden.

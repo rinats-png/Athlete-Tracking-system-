@@ -1273,7 +1273,22 @@
       "conditions_attempts": "Ett annat antal försök än tidigare, därför ingen bedömning.",
       "notComparable_aborted": "Avbruten mätning: den är inget utgångsvärde och jämförs inte med någon annan. Mät testet igen.",
       "goalClose": "Målet nått, men knappt: skillnaden ligger inom mätvariationen."
-    }
+    },
+    "headEyebrow": "Mätning / {{date}}",
+    "pillLast": "{{amount}} senast",
+    "sinceLast": "Sedan förra mätningen",
+    "previousWas": "Den {{date}} var ditt värde {{value}}.",
+    "differenceMeans": "Vad säger skillnaden?",
+    "openDay": "Om det är mer än dagsformen är ännu oklart.",
+    "needMore": "För ett säkert besked om din förändring saknas fler jämförbara mätningar.",
+    "methodRow": "Mätmetod",
+    "allComparisons": "Alla jämförelser",
+    "moreMonth": "{{amount}} mer än i {{when}}.",
+    "lessMonth": "{{amount}} mindre än i {{when}}.",
+    "sameMonth": "Samma värde som i {{when}}.",
+    "moreDate": "{{amount}} mer än den {{when}}.",
+    "lessDate": "{{amount}} mindre än den {{when}}.",
+    "sameDate": "Samma värde som den {{when}}."
   },
   "reminders": {
     "eyebrow": "Historik",
@@ -3288,7 +3303,9 @@
       "first": "Från och med den andra likadana mätningen ser du din utveckling här.",
       "firstConditions": "Tidigare mätningar gjordes under andra förhållanden. Från nästa likadana mätning ser du din utveckling här.",
       "unknown_error": "Mätvariationen är ännu okänd, därför inget omdöme än."
-    }
+    },
+    "noNorm": "Ännu ingen gruppnorm",
+    "noNormBody": "Du ser dina egna värden."
   },
   "week": {
     "eyebrow": "Tillbakablick",

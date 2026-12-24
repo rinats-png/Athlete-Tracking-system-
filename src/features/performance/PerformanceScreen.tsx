@@ -2,6 +2,7 @@ import { levelText } from '@/features/shared/levelText'
 import { AussagenListe, useStaerken } from '@/features/shared/StaerkenListe'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Info } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { InfoNote } from '@/components/ui/InfoNote'
@@ -53,7 +54,9 @@ export function PerformanceScreen() {
   const change = today.changes.find((c) => c.report.verdict === 'better' || c.report.verdict === 'worse') ?? null
   const nextTest = today.nextTest ? getTest(today.nextTest.slug) : null
 
-  const eyebrow = [pick(discipline?.name, locale) ?? t('performance.eyebrow'), profile.firstName].filter(Boolean).join(' · ')
+  const eyebrow = [pick(discipline?.name, locale) ?? t('performance.eyebrow'), [profile.firstName, profile.lastName].filter(Boolean).join(' ')].filter(Boolean).join(' / ')
+  // Ohne jede Einordnung (weder geprüfte Norm noch Orientierung) sagt die Karte, was trotzdem gilt.
+  const noNorm = !today.anyRated && today.orientationGaps.length === 0 && results.some((r) => r.score != null)
   const hero = trendOf(results)
 
   return (
@@ -65,6 +68,15 @@ export function PerformanceScreen() {
         side={
           <>
             <TestValues results={results} without={hero?.last.testSlug ?? null} />
+            {noNorm && (
+              <Panel className="flex items-start gap-3 p-4" data-testid="perf-no-norm">
+                <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-accent-quiet text-accent-text"><Info size={20} /></span>
+                <div className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">
+                  <h2 className="text-[16px] leading-snug font-bold">{t('performance.noNorm')}</h2>
+                  <p className="mt-1 text-[14px] text-ink-secondary">{t('performance.noNormBody')}</p>
+                </div>
+              </Panel>
+            )}
             <Panel className="divide-y divide-line px-4">
               <Card title={t('performance.cards.change')} testId="perf-change">
                 {change ? (
