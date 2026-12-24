@@ -259,9 +259,12 @@
     "blocked": "Enhedens lager er utilgængeligt (privat tilstand eller fuldt). Indtastninger gælder kun for denne session.",
     "migrated": "Dine data stammer fra en ældre version (version {{from}}) og er blevet overført. Intet er gået tabt.",
     "newerVersion": "Disse data er gemt af en nyere version af KYDON. De røres ikke, før denne app er opdateret — indtil da vises de hverken eller overskrives.",
+    "setAside": "Intet er slettet: de oprindelige værdier er lagt til side på denne enhed.",
     "rejected_one": "Én post kunne ikke læses og mangler i analysen:",
     "rejected_other": "{{count}} poster kunne ikke læses og mangler i analysen:",
     "kind": {
+      "testDay": "Testdag",
+      "entry": "Post",
       "result": "Resultat",
       "assessment": "Testrunde",
       "biometric": "Biometrisk post",

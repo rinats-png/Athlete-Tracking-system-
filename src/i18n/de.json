@@ -259,9 +259,12 @@
     "blocked": "Der Gerätespeicher ist nicht verfügbar (privater Modus oder voll). Eingaben gelten nur für diese Sitzung.",
     "migrated": "Deine Daten stammen aus einer älteren Version (Stand {{from}}) und wurden übernommen. Es ist nichts verloren gegangen.",
     "newerVersion": "Diese Daten wurden mit einer neueren Version von KYDON gespeichert. Sie bleiben unangetastet, bis diese App aktualisiert ist — bis dahin werden sie nicht angezeigt und nicht überschrieben.",
+    "setAside": "Nichts davon ist gelöscht: Die ursprünglichen Werte liegen beiseite auf diesem Gerät.",
     "rejected_one": "Ein Datensatz konnte nicht gelesen werden und fehlt in der Auswertung:",
     "rejected_other": "{{count}} Datensätze konnten nicht gelesen werden und fehlen in der Auswertung:",
     "kind": {
+      "testDay": "Testtag",
+      "entry": "Eintrag",
       "result": "Ergebnis",
       "assessment": "Testtermin",
       "biometric": "Körperwert",

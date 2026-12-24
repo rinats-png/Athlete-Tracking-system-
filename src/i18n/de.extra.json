@@ -1312,6 +1312,7 @@
       "muscle": "Muskel, Leber, Niere"
     },
     "key": {
+      "unknownStore": "Noch nicht möglich: Führe zuerst unter «Profil» die Synchronisierung einmal aus. Erst dann ist klar, wessen Daten auf diesem Gerät liegen.",
       "team": "Auf diesem Gerät liegt ein Team-Bestand. Gesundheitsangaben werden hier nicht abgeglichen; es wurde nichts übertragen.",
       "title": "Schlüssel und Zweitschrift",
       "subtitle": "Ende-zu-Ende verschlüsselt — der Betreiber kann diese Daten nicht lesen",

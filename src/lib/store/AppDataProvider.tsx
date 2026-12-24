@@ -1,6 +1,7 @@
 import { DERIVE_VERSION } from '@/domain/metricContract'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { clearBackup, recoverFromBackup, writeBackup } from './backup'
+import { dropQuarantine, setAsideEntries } from './quarantine'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
 import { buildDemoData } from '@/data/demoSeed'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
@@ -413,6 +414,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       storeRef.current = recovery.data
       setStore(recovery.data)
       setRecoveredAt(recovery.savedAt)
+      setAsideEntries(recovery.report.setAside)
       saveData(recovery.data)
     })
     return () => {
@@ -947,6 +949,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         // Athleten ist nicht darstellbar. Zum Leeren gibt es "alles löschen".
         const rest = store.athletes.filter((a) => a.id !== id)
         if (rest.length === 0) return
+        dropQuarantine(id)
         commitStore({
           ...store,
           athletes: rest,

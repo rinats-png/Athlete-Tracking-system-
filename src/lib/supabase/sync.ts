@@ -1,4 +1,6 @@
 import { getSupabase } from './client'
+import { quarantinedIds } from '@/lib/store/quarantine'
+import { markTeamStore } from '@/lib/store/teamOrigin'
 import { CURRENT_SCHEMA_VERSION, parseAthlete } from '@/lib/store/schema'
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import { carriesSeries, mergeSeries, planSeriesPush, stripSeries, type SeriesRow } from './series'
@@ -181,7 +183,11 @@ export async function syncOnce(
     clearCarryChoice()
     state = { ...EMPTY }
     poolSwitched = true
+    // Ersetzt durch den eigenen: kein Team-Bestand mehr auf diesem Gerät.
+    if (!carry && uid === me) markTeamStore(null)
   }
+  // Vor dem ersten Holen: auch ein abgebrochener Abgleich bringt Team-Daten.
+  if (uid !== me) markTeamStore(uid)
   const seen = { ...state.seen }
   const conflicts: string[] = []
   const device = deviceId()
@@ -326,7 +332,9 @@ export async function syncOnce(
       if (error) return { ok: false, pushed, pulled, seriesPushed, seriesPulled, conflicts, reason: 'unknown' }
       seriesPushed += batch.length
     }
-    for (const t of plan.tombstones) {
+    // Beim Laden Beiseitegelegtes fehlt hier, wurde aber nicht gelöscht.
+    const held = quarantinedIds(athlete.id)
+    for (const t of plan.tombstones.filter((x) => !held.has(x.entry_id))) {
       const { error } = await supabase
         .from('athlete_series')
         .update({ deleted_at: new Date().toISOString(), device_id: device })

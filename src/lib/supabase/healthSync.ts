@@ -1,4 +1,5 @@
 import { getSupabase, isSupabaseConfigured } from './client'
+import { markTeamStore, teamOfStore } from '@/lib/store/teamOrigin'
 import { readSyncState } from './sync'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
@@ -182,7 +183,7 @@ export interface HealthSyncReport {
   pulled: number
   /** Zeilen, die sich nicht entschlüsseln liessen — fremder Schlüssel oder beschädigt. */
   unreadable: number
-  reason: null | 'unavailable' | 'not_signed_in' | 'locked' | 'team' | 'failed'
+  reason: null | 'unavailable' | 'not_signed_in' | 'locked' | 'team' | 'unknown_store' | 'failed'
 }
 
 const fail = (reason: HealthSyncReport['reason']): HealthSyncReport => ({ ok: false, pushed: 0, pulled: 0, unreadable: 0, reason })
@@ -213,9 +214,15 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   // Vor dem ersten Holen: weder lesen noch schreiben. Beides zählt — was der
   // Server über die Mitgliedschaft sagt, und wessen Bestand noch hier liegt
   // (Team verlassen, Dokumente noch nicht abgeglichen).
-  const { data: owner } = await supabase.rpc('my_pool_owner')
+  const { data: owner, error: ownerError } = await supabase.rpc('my_pool_owner')
+  if (ownerError) return fail('failed')
   const pool = readSyncState().pool
-  if ((typeof owner === 'string' && owner !== uid) || (pool != null && pool !== uid)) return fail('team')
+  // Liegt hier erkennbar ein Team-Bestand, das auch nach dem Abmelden merken.
+  if (pool != null && pool !== uid) markTeamStore(pool)
+  const team = teamOfStore()
+  if ((typeof owner === 'string' && owner !== uid) || (pool != null && pool !== uid) || (team != null && team !== uid)) return fail('team')
+  // Ohne Stand ist offen, wessen Bestand das ist: dann geht nichts hinaus.
+  if (pool == null) return fail('unknown_store')
 
   const since = readHealthSyncedAt()
   const device = deviceId()

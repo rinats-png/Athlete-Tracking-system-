@@ -259,9 +259,12 @@
     "blocked": "Le stockage de l'appareil est indisponible (mode privé ou plein). Les saisies ne valent que pour cette session.",
     "migrated": "Tes données proviennent d'une version antérieure (version {{from}}) et ont été reprises. Rien n'a été perdu.",
     "newerVersion": "Ces données ont été enregistrées par une version plus récente de KYDON. Elles restent intactes jusqu'à la mise à jour de cette app — d'ici là, elles ne sont ni affichées ni écrasées.",
+    "setAside": "Rien n’a été supprimé : les valeurs d’origine sont mises de côté sur cet appareil.",
     "rejected_one": "Un enregistrement n'a pas pu être lu et manque dans l'analyse :",
     "rejected_other": "{{count}} enregistrements n'ont pas pu être lus et manquent dans l'analyse :",
     "kind": {
+      "testDay": "Journée de tests",
+      "entry": "Entrée",
       "result": "Résultat",
       "assessment": "Bilan",
       "biometric": "Entrée biométrique",

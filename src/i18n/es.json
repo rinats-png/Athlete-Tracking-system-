@@ -259,9 +259,12 @@
     "blocked": "El almacenamiento del dispositivo no está disponible (modo privado o lleno). Las entradas valen solo para esta sesión.",
     "migrated": "Tus datos proceden de una versión anterior (versión {{from}}) y se han migrado. No se perdió nada.",
     "newerVersion": "Estos datos fueron guardados por una versión más reciente de KYDON. Se dejan intactos hasta que esta app se actualice — hasta entonces no se muestran ni se sobrescriben.",
+    "setAside": "No se ha borrado nada: los valores originales están apartados en este dispositivo.",
     "rejected_one": "Un registro no pudo leerse y falta en el análisis:",
     "rejected_other": "{{count}} registros no pudieron leerse y faltan en el análisis:",
     "kind": {
+      "testDay": "Día de pruebas",
+      "entry": "Entrada",
       "result": "Resultado",
       "assessment": "Evaluación",
       "biometric": "Entrada biométrica",

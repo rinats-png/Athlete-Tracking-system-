@@ -259,9 +259,12 @@
     "blocked": "Device storage is unavailable (private mode or full). Entries apply to this session only.",
     "migrated": "Your data comes from an older version (version {{from}}) and has been carried over. Nothing was lost.",
     "newerVersion": "This data was saved by a newer version of KYDON. It is left untouched until this app is updated — until then it is neither shown nor overwritten.",
+    "setAside": "Nothing has been deleted: the original values are set aside on this device.",
     "rejected_one": "One record could not be read and is missing from the analysis:",
     "rejected_other": "{{count}} records could not be read and are missing from the analysis:",
     "kind": {
+      "testDay": "Test day",
+      "entry": "Entry",
       "result": "Result",
       "assessment": "Assessment",
       "biometric": "Biometric entry",

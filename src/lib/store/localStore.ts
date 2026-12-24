@@ -42,6 +42,8 @@ import {
   type ValidatedData,
   type ValidatedResult,
 } from './schema'
+import { dropQuarantine, flushQuarantine, setAsideEntries } from './quarantine'
+import { markTeamStore } from './teamOrigin'
 
 /**
  * Lokaler Speicher für den Gastmodus.
@@ -147,6 +149,8 @@ export function loadData(): LoadResult {
   }
 
   const { data, report } = parseStoredData(parsedJson)
+  // Vor dem ersten Speichern aufbewahren; gelingt das nicht, sperrt saveData.
+  setAsideEntries(report.setAside)
   return { data: data ?? emptyData(), report, unavailable: false, absent: data == null }
 }
 
@@ -155,6 +159,8 @@ function emptyReport(): LoadReport {
 }
 
 export function saveData(data: StoredData): boolean {
+  // Den Bestand erst überschreiben, wenn das Beiseitegelegte sicher liegt.
+  if (!flushQuarantine()) return false
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...data, version: CURRENT_SCHEMA_VERSION }))
     return true
@@ -166,6 +172,8 @@ export function saveData(data: StoredData): boolean {
 }
 
 export function clearData(): void {
+  dropQuarantine()
+  markTeamStore(null)
   try {
     localStorage.removeItem(STORAGE_KEY)
   } catch {
@@ -256,7 +264,7 @@ export function importData(json: string): ImportOutcome {
     }
   }
 
-  if (!saveData(data)) {
+  if (!setAsideEntries(report.setAside) || !saveData(data)) {
     return { ok: false, data: null, report, error: 'storage_full' }
   }
   return { ok: true, data, report, error: null }

@@ -259,9 +259,12 @@
     "blocked": "Enhetens lagring är inte tillgänglig (privat läge eller fullt). Inmatningar gäller bara den här sessionen.",
     "migrated": "Dina data kommer från en äldre version (version {{from}}) och har förts över. Inget gick förlorat.",
     "newerVersion": "Dessa data sparades av en nyare version av KYDON. De lämnas orörda tills appen uppdateras — fram till dess visas de varken eller skrivs över.",
+    "setAside": "Inget har raderats: de ursprungliga värdena har lagts åt sidan på den här enheten.",
     "rejected_one": "En post kunde inte läsas och saknas i analysen:",
     "rejected_other": "{{count}} poster kunde inte läsas och saknas i analysen:",
     "kind": {
+      "testDay": "Testdag",
+      "entry": "Post",
       "result": "Resultat",
       "assessment": "Testtillfälle",
       "biometric": "Biometrisk post",

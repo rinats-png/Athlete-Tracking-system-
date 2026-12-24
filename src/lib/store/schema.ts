@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { salvage, type SetAside } from './salvage'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
 
@@ -2052,6 +2053,8 @@ export interface LoadReport {
   rejected: { kind: string; id: string; reason: string }[]
   /** Unmögliche Zahlen, die geleert wurden, damit alles andere lesbar bleibt. */
   repaired?: { where: string; field: string; value: number }[]
+  /** Ursprungswerte zum Aufbewahren (quarantine.ts) — nichts davon ist gelöscht. */
+  setAside?: SetAside[]
 }
 
 export interface ParseOutcome {
@@ -2152,122 +2155,33 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   const whole = storedDataSchema.safeParse(working)
   if (whole.success) return { data: whole.data, report }
 
-  const repair = repairNumbers(working, whole.error)
-  if (repair) return { data: repair.data, report: { ...report, repaired: repair.repaired } }
+  // Nur die beanstandete Stelle anfassen (salvage.ts); der Rest bleibt, wie er ist.
+  const saved = salvage<ValidatedData>(working, storedDataSchema, () => emptyAthlete())
+  if (!saved) return { data: null, report }
 
-  const branding = brandingSchema.safeParse(working.branding ?? {})
+  const data = saved.data
+  if (!data.athletes.some((a) => a.id === data.activeAthleteId)) data.activeAthleteId = data.athletes[0].id
 
-  const collect = <T>(
-    kind: 'biometric' | 'assessment' | 'result',
-    list: unknown,
-    schema: z.ZodType<T>,
-    athleteId: string,
-  ): T[] => {
-    const target: T[] = []
-    if (!Array.isArray(list)) return target
-    for (const entry of list) {
-      const parsed = schema.safeParse(entry)
-      if (parsed.success) target.push(parsed.data)
-      else
-        report.rejected.push({
-          kind,
-          id: `${athleteId}/${String((entry as any)?.id ?? '?')}`,
-          reason: firstIssue(parsed.error),
-        })
-    }
-    return target
+  return {
+    data,
+    report: {
+      ...report,
+      repaired: saved.repaired,
+      rejected: saved.removed.map((e) => ({
+        kind: kindOf(e.path),
+        id: `${e.athleteId ?? '-'}/${String((e.raw as { id?: unknown } | null)?.id ?? e.path.split('.').pop())}`,
+        reason: e.reason,
+      })),
+      setAside: [...saved.removed, ...saved.emptied],
+    },
   }
-
-  // Athletenweise retten. Ein beschädigter Datensatz bei einem Kunden darf
-  // weder dessen übrige Historie noch die der anderen Kunden kosten.
-  const rawAthletes: unknown[] = Array.isArray(working.athletes) ? working.athletes : []
-  const athletes: ValidatedAthlete[] = []
-
-  for (const [index, raw] of rawAthletes.entries()) {
-    const entry = (raw ?? {}) as any
-    const id = typeof entry.id === 'string' && entry.id ? entry.id : `athlete-${index + 1}`
-    const profile = profileSchema.safeParse(entry.profile ?? {})
-    if (!profile.success) {
-      report.rejected.push({ kind: 'profile', id, reason: firstIssue(profile.error) })
-    }
-    // Über das Schema geparst statt zusammengesetzt: nur so greifen die
-    // Vorgabewerte der einzelnen Felder, und der Typ ist wirklich erfüllt.
-    athletes.push(
-      athleteSchema.parse({
-        id,
-        name: typeof entry.name === 'string' ? entry.name.slice(0, 120) : '',
-        profile: profile.success ? profile.data : profileSchema.parse({}),
-        biometrics: collect('biometric', entry.biometrics, biometricSchema, id),
-        assessments: collect('assessment', entry.assessments, assessmentSchema, id),
-        results: collect('result', entry.results, resultSchema, id),
-        archived: entry.archived === true,
-        createdAt:
-          typeof entry.createdAt === 'string' && !Number.isNaN(Date.parse(entry.createdAt))
-            ? entry.createdAt
-            : new Date().toISOString(),
-      }),
-    )
-  }
-
-  // Ein Bestand ohne Athleten wäre nicht darstellbar — lieber ein leerer
-  // Athlet als eine App, die auf einer weissen Seite stehen bleibt.
-  if (athletes.length === 0) athletes.push(emptyAthlete())
-
-  const activeId =
-    typeof working.activeAthleteId === 'string' &&
-    athletes.some((a) => a.id === working.activeAthleteId)
-      ? working.activeAthleteId
-      : athletes[0].id
-
-  const salvaged: ValidatedData = {
-    version: CURRENT_SCHEMA_VERSION,
-    testDays: [],
-    branding: branding.success ? branding.data : brandingSchema.parse({}),
-    lastExportAt:
-      typeof working.lastExportAt === 'string' && !Number.isNaN(Date.parse(working.lastExportAt))
-        ? working.lastExportAt
-        : null,
-    role: working.role === 'coach' ? 'coach' : 'solo',
-    athletes,
-    activeAthleteId: activeId,
-  }
-
-  return { data: salvaged, report }
 }
 
-/**
- * Eine einzelne unmögliche Zahl darf nicht den ganzen Bestand kosten.
- *
- * Das frühere Zahlenfeld las «21,5» je nach Browser als 215. Die Rettung
- * weiter unten behält von einem Athleten nur Profil, Gewichte, Termine und
- * Ergebnisse — Testtage, Tagebuch, Training und Gesundheitsangaben fielen
- * weg. Darum zuerst: Solche Zahlen leeren und den Bestand noch einmal prüfen.
- * Geht er dann ganz durch, gilt er; sonst bleibt alles wie zuvor. Wo leer
- * nicht erlaubt ist, wird nichts geraten.
- */
-function repairNumbers(working: unknown, error: z.ZodError): { data: ValidatedData; repaired: NonNullable<LoadReport['repaired']> } | null {
-  const copy = JSON.parse(JSON.stringify(working))
-  const repaired: NonNullable<LoadReport['repaired']> = []
-  for (const issue of error.issues) {
-    if (issue.code !== 'too_big' && issue.code !== 'too_small' && issue.code !== 'invalid_type') continue
-    let node: any = copy
-    let where = ''
-    for (const step of issue.path.slice(0, -1)) {
-      node = node?.[step as string]
-      const label = node?.title || node?.plannedOn || node?.day || node?.performedAt?.slice?.(0, 10) || node?.name
-      if (typeof label === 'string' && label) where = label
-    }
-    const field = String(issue.path[issue.path.length - 1])
-    if (typeof node?.[field] !== 'number') continue
-    repaired.push({ where, field, value: node[field] })
-    node[field] = null
-  }
-  if (repaired.length === 0) return null
-  const again = storedDataSchema.safeParse(copy)
-  return again.success ? { data: again.data, repaired } : null
-}
-
-function firstIssue(error: z.ZodError): string {
-  const issue = error.issues[0]
-  return issue ? `${issue.path.join('.') || '(Wurzel)'}: ${issue.message}` : 'unbekannt'
+/** Wie die Meldung einen beiseitegelegten Eintrag nennt. */
+function kindOf(path: string): string {
+  const list = /^athletes\.\d+\.(results|assessments|biometrics)\.\d+$/.exec(path)?.[1]
+  if (list) return list === 'results' ? 'result' : list === 'assessments' ? 'assessment' : 'biometric'
+  if (/^athletes\.\d+\.profile(\.|$)/.test(path)) return 'profile'
+  if (/^testDays\.\d+$/.test(path)) return 'testDay'
+  return 'entry'
 }

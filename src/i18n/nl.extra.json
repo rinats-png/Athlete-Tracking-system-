@@ -1312,6 +1312,7 @@
       "muscle": "Spier, lever, nier"
     },
     "key": {
+      "unknownStore": "Nog niet mogelijk: voer eerst onder ‘Profiel’ de synchronisatie één keer uit. Pas dan is duidelijk van wie de gegevens op dit apparaat zijn.",
       "team": "Op dit apparaat staan de gegevens van een team. Gezondheidsgegevens worden hier niet gesynchroniseerd; er is niets verzonden.",
       "title": "Sleutel en tweede kopie",
       "subtitle": "End-to-end versleuteld — de beheerder kan deze gegevens niet lezen",

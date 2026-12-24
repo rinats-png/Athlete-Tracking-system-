@@ -1312,6 +1312,7 @@
       "muscle": "Muskel, lever, nyre"
     },
     "key": {
+      "unknownStore": "Ikke mulig ennå: Kjør først synkroniseringen én gang under «Profil». Først da er det klart hvem sine data som ligger på denne enheten.",
       "team": "Denne enheten inneholder dataene til et lag. Helseopplysninger synkroniseres ikke her; ingenting er overført.",
       "title": "Nøkkel og andrekopi",
       "subtitle": "Ende-til-ende-kryptert — operatøren kan ikke lese disse dataene",

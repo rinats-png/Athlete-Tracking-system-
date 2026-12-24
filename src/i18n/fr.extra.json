@@ -1312,6 +1312,7 @@
       "muscle": "Muscle, foie, rein"
     },
     "key": {
+      "unknownStore": "Pas encore possible : lancez d’abord la synchronisation une fois sous « Profil ». On saura alors à qui appartiennent les données de cet appareil.",
       "team": "Cet appareil contient les données d’une équipe. Les données de santé ne sont pas synchronisées ici ; rien n’a été transmis.",
       "title": "Clé et seconde copie",
       "subtitle": "Chiffré de bout en bout — l'exploitant ne peut pas lire ces données",

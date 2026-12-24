@@ -46,6 +46,7 @@ export function DataLoadNotice() {
       {hasRejects && (
         <>
           <p>{t('storage.rejected', { count: loadReport.rejected.length })}</p>
+          <p>{t('storage.setAside')}</p>
           <ul className="mt-1 list-disc pl-4">
             {loadReport.rejected.slice(0, 5).map((entry, i) => (
               <li key={`${entry.kind}-${entry.id}-${i}`}>
