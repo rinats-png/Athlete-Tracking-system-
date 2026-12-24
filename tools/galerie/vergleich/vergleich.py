@@ -166,7 +166,9 @@ def main():
     os.makedirs(a.aus, exist_ok=True)
 
     def stand(buchstabe, name, groesse):
-        ordner, bez = (a.c, f'C  Bisher ({a.c_stand})') if buchstabe == 'C' else (a.d, f'D  Korrigiert ({a.d_stand})')
+        teile = a.c_stand.split(' / ')  # «001–056 / 098–104»
+        c_stand = teile[-1] if len(teile) == 2 and name >= '098' else teile[0]
+        ordner, bez = (a.c, f'C  Bisher ({c_stand})') if buchstabe == 'C' else (a.d, f'D  Korrigiert ({a.d_stand})')
         return spalte(bez, lade(os.path.join(ordner, f'{name}.png'), 'Aufnahme fehlt', groesse), befund(ordner, name))
 
     daten = []
