@@ -72,6 +72,10 @@ export class FakeServer {
   clearsHealth = false
   /** Als wäre 20261223100000_series_day_lists.sql eingespielt. Massgeblich ist die Migration (`tagesregel-postgres.spec.ts`). */
   dayLists = true
+  /** Als wäre `delete_person` eingespielt (Migration B, B1). Massgeblich ist der SQL-Entwurf. `KYDON_OHNE_B=1`: überall ohne. */
+  personRpc = !process.env.KYDON_OHNE_B
+  /** Als wäre Stufe A des Serverschutzes eingespielt: Ein Dokument mit kleinerer Schemanummer als der gespeicherten wird still übergangen. */
+  skipsStale = false
   /** Höchstens so viele Zeilen je Antwort, wie beim echten Dienst. */
   maxRows = 1000
   /** Längere Adressen lehnt der Dienst ab — gemessen am lokalen Stack: 200 Kennungen gehen, 250 nicht. */
@@ -153,6 +157,30 @@ export class FakeServer {
     for (const r of this.series.filter((r) => r.athlete_id === id)) this.stamp(Object.assign(r, { deleted_at: r.deleted_at ?? row.deleted_at, payload: {} }))
   }
 
+  /** Der Auslöser `athlete_document_tombstone`: ein Grabstein leert Dokument und Zeitreihen. */
+  private emptied(row: Row) {
+    row.document = {}
+    if (this.clearsHealth) for (const r of this.health) if (r.owner_id === row.owner_id && r.athlete_id === row.athlete_id && !r.deleted_at) this.stamp(Object.assign(r, { deleted_at: row.deleted_at }))
+    for (const r of this.series.filter((r) => r.athlete_id === row.athlete_id)) this.stamp(Object.assign(r, { deleted_at: r.deleted_at ?? row.deleted_at, payload: {} }))
+  }
+
+  /** Wie `delete_person` im SQL-Entwurf: Dokument, Zeitreihen und Gesundheitszeilen in einem Zug geprüft. */
+  private deletePerson(b: { p_owner: string; p_athlete_id: string; p_expected: number; p_seen: number; p_health: { id: string; at: string }[] | null; p_device: string }, user: string): Row {
+    const of = (r: Row) => r.owner_id === b.p_owner && r.athlete_id === b.p_athlete_id
+    const doc = this.documents.find(of)
+    if (!doc) return { status: 'gone' }
+    if (doc.deleted_at) return { status: 'same', revision: doc.revision }
+    const conflict = (why: string) => ({ status: 'conflict', why, revision: doc.revision })
+    if (doc.revision !== b.p_expected) return conflict('document')
+    if (this.series.some((r) => of(r) && !r.deleted_at && Number(r.revision) > b.p_seen)) return conflict('series')
+    // Zeilenschutz: nur die eigenen Gesundheitszeilen sind zu sehen.
+    if (this.health.some((h) => of(h) && h.owner_id === user && !h.deleted_at && !(b.p_health ?? []).some((k) => k.id === h.entry_id && micros(k.at) === micros(String(h.updated_at))))) return conflict('health')
+    this.stamp(Object.assign(doc, { deleted_at: this.now(), device_id: b.p_device }))
+    this.writes.push(`document/${doc.athlete_id} gelöscht`)
+    this.emptied(doc)
+    return { status: 'ok', revision: doc.revision }
+  }
+
   private pushSeries(body: { p_owner: string; p_rows: Row[] }, user: string): Row[] {
     return body.p_rows.map((r) => {
       const deleted = Boolean(r.deleted)
@@ -224,6 +252,14 @@ export class FakeServer {
       const answers = this.pushSeries(body, user)
       return fault === 'lost' ? route.abort('connectionreset') : json(200, answers)
     }
+    if (path.endsWith('/rest/v1/rpc/delete_person')) {
+      if (!this.personRpc) return json(404, { code: 'PGRST202', message: 'Funktion fehlt' })
+      const body = req.postDataJSON() as Parameters<FakeServer['deletePerson']>[0]
+      if (body.p_expected == null || body.p_seen == null) return json(400, { code: '22004', message: 'Revision und Lesestand sind Pflicht' })
+      if (!this.mayUse(user, body.p_owner)) return json(403, { code: '42501', message: 'nicht dein Bestand' })
+      const answer = this.deletePerson(body, user)
+      return fault === 'lost' ? route.abort('connectionreset') : json(200, answer)
+    }
     const table: Row[] | null = path.endsWith('/rest/v1/sync_revisions') ? [...new Set([user, this.pools[user] ?? this.poolOwner])].map((owner) => ({ owner_id: owner, revision: this.revision, purged_through: this.purgedThrough })) : path.endsWith('/rest/v1/athlete_documents') ? this.documents : path.endsWith('/rest/v1/athlete_series') ? this.series : path.endsWith('/rest/v1/sensitive_consents') ? this.consent : path.endsWith('/rest/v1/ai_consents') ? this.aiConsent : path.endsWith('/rest/v1/health_entries') ? this.health : path.endsWith('/rest/v1/health_shares') ? this.shares : null
     if (!table) return path.includes('/rest/v1/') ? json(200, []) : route.abort()
 
@@ -281,7 +317,8 @@ export class FakeServer {
     }
     const body = req.postDataJSON() as Row | Row[]
     if (method === 'PATCH') {
-      const rows = table.filter(matches)
+      const stale = (row: Row) => this.skipsStale && table === this.documents && Number((body as Row).schema_version) < Number(row.schema_version)
+      const rows = table.filter((row) => matches(row) && !stale(row))
       for (const row of rows) {
         // Wie der Auslöser athlete_document_tombstone: ein Grabstein leert Dokument und Zeitreihen.
         const buried = table === this.documents && (body as Row).deleted_at && row.deleted_at !== (body as Row).deleted_at
@@ -290,9 +327,7 @@ export class FakeServer {
         if (table === this.consent) this.clearRest(row)
         if (table === this.documents) this.writes.push(`document/${row.athlete_id}${buried ? ' gelöscht' : ''}`)
         if (!buried) continue
-        row.document = {}
-        if (this.clearsHealth) for (const r of this.health) if (r.owner_id === row.owner_id && r.athlete_id === row.athlete_id && !r.deleted_at) this.stamp(Object.assign(r, { deleted_at: row.deleted_at }))
-        for (const r of this.series.filter((r) => r.athlete_id === row.athlete_id)) this.stamp(Object.assign(r, { deleted_at: r.deleted_at ?? row.deleted_at, payload: {} }))
+        this.emptied(row)
       }
       return answer(rows)
     }

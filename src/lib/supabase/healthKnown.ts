@@ -19,8 +19,10 @@ export interface HealthSeen {
   upTo: string
   /** Fingerabdruck der Zeilen, die dieses Gerät nicht oder nicht so kennt; `''` = keine. */
   unknown: string
+  /** Alle lebenden Zeilen dieser Antwort. `delete_person` löscht nur, wenn beim Löschen genau diese dastehen. */
+  rows: { id: string; at: string }[]
 }
-export const NOTHING: HealthSeen = { upTo: '', unknown: '' }
+export const NOTHING: HealthSeen = { upTo: '', unknown: '', rows: [] }
 
 const PAGE = 1000
 
@@ -29,6 +31,7 @@ export async function healthSeen(supabase: SupabaseClient, uid: string, athleteI
   const known = readHealthRun()[athleteId]
   const metaId = readMemory(uid)[athleteId]?.key
   const unknown: string[] = []
+  const rows: HealthSeen['rows'] = []
   let upTo = ''
   let n = 0
   for (;;) {
@@ -44,13 +47,14 @@ export async function healthSeen(supabase: SupabaseClient, uid: string, athleteI
     if (data.length === 0) break
     n += data.length
     for (const row of data as { entry_id: string; updated_at: string }[]) {
+      rows.push({ id: row.entry_id, at: row.updated_at })
       if (row.updated_at > upTo) upTo = row.updated_at
       // Die Zeile mit den Einwilligungen schreibt jeder Abgleich nach: sie ist keine Angabe, die jemand vermissen wird.
       if (row.entry_id !== metaId && row.updated_at !== known?.meta?.at && known?.rows[row.entry_id]?.at !== row.updated_at) unknown.push(`${row.entry_id}@${row.updated_at}`)
     }
   }
   // Ein Gerät, das nie abgeglichen hat, erkennt die Zeile mit den Einwilligungen nicht. Steht nur eine da, ist es diese.
-  return { upTo, unknown: unknown.length === 0 || (n === 1 && !metaId) ? '' : hashOf(unknown) }
+  return { upTo, unknown: unknown.length === 0 || (n === 1 && !metaId) ? '' : hashOf(unknown), rows }
 }
 
 /** Ob hier Einträge liegen, die nach `upTo` auf den Server kamen: wer damals löschte, hat sie nicht gesehen. */

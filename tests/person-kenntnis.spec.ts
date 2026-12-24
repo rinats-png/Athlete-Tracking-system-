@@ -78,6 +78,8 @@ for (const antwort of ['theirs', 'mine'] as const) {
 
   test(`P10b der Befund kommt an, während A's Löschung unterwegs ist: niemand verliert ihn ohne Frage (${antwort})`, async () => {
     const { server, a, b } = await pair()
+    // Der Weg, solange der Server `delete_person` nicht kennt. Mit der Funktion geht die Löschung gar nicht erst durch: `person-loeschen-server`.
+    server.personRpc = false
     a.removeAthlete('b2')
     befund(b, 'l9')
     let einmal = true

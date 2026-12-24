@@ -19,6 +19,7 @@ test.beforeEach(() => test.setTimeout(170_000))
 
 interface Alt {
   syncOnce: (store: unknown, onPull: (a: StoredAthlete[]) => void, onSeries: (rows: unknown[]) => number) => Promise<{ ok: boolean; conflicts: string[] }>
+  resolveWithLocal: (id: string) => Promise<boolean>
   mergeSeries: (a: StoredAthlete, rows: unknown[]) => { athlete: StoredAthlete; changed: number }
   emptyData: () => { athletes: StoredAthlete[]; activeAthleteId: string }
   parseStoredData: (raw: unknown) => { data: { athletes: StoredAthlete[]; activeAthleteId: string } | null }
@@ -31,7 +32,7 @@ test.beforeAll(async () => {
   const dir = mkdtempSync(path.join(tmpdir(), 'alt-lesen-'))
   execFileSync('tar', ['-x', '-C', dir], { input: execFileSync('git', ['archive', AUSGELIEFERT, 'src'], { cwd: ROOT, maxBuffer: 1 << 30 }) })
   symlinkSync(path.join(ROOT, 'node_modules'), path.join(dir, 'node_modules'))
-  writeFileSync(path.join(dir, 'eingang.ts'), `export { syncOnce } from './src/lib/supabase/sync'
+  writeFileSync(path.join(dir, 'eingang.ts'), `export { syncOnce, resolveWithLocal } from './src/lib/supabase/sync'
 export { mergeSeries } from './src/lib/supabase/series'
 export { emptyData, parseStoredData } from './src/lib/store/schema'`)
   const out = await build({
@@ -67,8 +68,8 @@ class AltesGeraet {
   get personen() {
     return this.data.athletes.map((a) => a.id)
   }
-  edit(fn: (a: StoredAthlete) => Partial<StoredAthlete>) {
-    this.put(this.data.athletes.map((a) => (a.id === 'athlete-1' ? { ...a, ...fn(a) } : a)))
+  edit(fn: (a: StoredAthlete) => Partial<StoredAthlete>, id = 'athlete-1') {
+    this.put(this.data.athletes.map((a) => (a.id === id ? { ...a, ...fn(a) } : a)))
   }
   private put(athletes: StoredAthlete[]) {
     const read = this.k.parseStoredData(JSON.parse(JSON.stringify({ ...this.data, athletes }))).data
@@ -90,6 +91,11 @@ class AltesGeraet {
         return n
       },
     )
+  }
+  /** Der Knopf «Diesen Bestand hochladen»; danach gleicht jene App ab. */
+  async meinerGilt() {
+    expect(await this.k.resolveWithLocal('athlete-1')).toBe(true)
+    return this.sync()
   }
   /** Dasselbe Gerät mit der neuen Fassung. */
   async aktualisiert(): Promise<Geraet> {
@@ -313,4 +319,65 @@ test('ausgeliefert, daneben die neue App: die alte überschreibt keine Zeile, de
   await alt.sync()
   for (let i = 0; i < 2; i++) await neu.sync()
   expect(titel(neu.athlete('athlete-1')!, 'x') === 'Mit der neuen App geändert' || neu.conflicts.length > 0, 'die Änderung der neuen App steht noch da oder in einer Frage').toBe(true)
+})
+
+/*
+ * «Diesen Bestand hochladen» vermerkt den Zeitstempel des Servers als gesehen, ohne dessen Stand je geholt zu haben. Kommt das
+ * Schreiben danach nicht an (Serverschutz Stufe A, oder kein Netz), hält der Vermerk trotzdem.
+ */
+const koerper = (bodyWeightKg: number, id = 'k1') => ({ id, measuredOn: '2026-12-01', bodyWeightKg, bodyFatPercent: null, restingHr: null, createdAt: '2026-12-01T10:00:00.000Z' })
+const gewicht = (list: unknown) => (list as { id: string; bodyWeightKg: number }[]).find((b) => b.id === 'k1')?.bodyWeightKg
+async function altUndNeu() {
+  const server = new KernServer()
+  server.consentOf(USER, true)
+  const alt = new AltesGeraet(server)
+  alt.edit(() => ({ name: 'Ich', biometrics: [koerper(80)] }) as never)
+  for (let i = 0; i < 2; i++) expect(await alt.sync()).toMatchObject({ ok: true })
+  const neu = await Geraet.neu(server)
+  await neu.sync()
+  neu.edit('athlete-1', (a) => ({ biometrics: a.biometrics.map((b) => ({ ...b, bodyWeightKg: 77 })) }))
+  expect(await neu.sync()).toMatchObject({ ok: true })
+  server.skipsStale = true
+  const dort = () => gewicht((server.documents[0].document as { biometrics: unknown }).biometrics)
+  expect(dort()).toBe(77)
+  return { server, alt, neu, dort }
+}
+
+for (const lage of ['ohne Knopf', 'mit Knopf', 'dreimal Knopf', 'mit Knopf, dann kein Netz', 'mit Knopf, danach schreibt das andere Gerät'])
+  test(`ausgeliefert, anderswo Gewicht 80 → 77, ${lage}, dann aktualisiert: 77 bleibt, und es wird gefragt`, async () => {
+    const { server, alt, neu, dort } = await altUndNeu()
+    alt.edit((a) => ({ biometrics: [...a.biometrics, koerper(81, 'k2')] }) as never)
+    expect((await alt.sync()).conflicts).toEqual(['athlete-1'])
+    if (lage.includes('kein Netz')) {
+      alt.vor = (method) => { if (method === 'PATCH') throw new TypeError('fetch failed') }
+      await alt.meinerGilt().catch(() => null)
+      alt.vor = null
+    } else if (lage !== 'ohne Knopf') for (let i = 0; i < (lage.startsWith('dreimal') ? 3 : 1); i++) expect((await alt.meinerGilt()).conflicts).toEqual(['athlete-1'])
+    if (lage.includes('danach')) {
+      neu.edit('athlete-1', () => ({ notes: 'später' }))
+      await neu.sync()
+    }
+    const g = await alt.aktualisiert()
+    for (const d of [g, neu, g, neu]) await d.sync()
+    expect([dort(), gewicht(neu.athlete('athlete-1')!.biometrics)], 'der neuere Wert').toEqual([77, 77])
+    expect(g.conflicts.map((c) => [c.area, c.id]), 'gefragt wird genau danach').toEqual([['biometrics', '2026-12-01']])
+    expect(neu.athlete('athlete-1')!.biometrics.map((b) => b.id).sort(), 'die ungesendete Messung kommt an').toEqual(['k1', 'k2'])
+    expect(server.documents).toHaveLength(1)
+  })
+
+test('ausgeliefert, zuletzt selbst geschrieben, dann ohne Netz geändert und aktualisiert: die Änderung gilt ohne Frage', async () => {
+  const server = new KernServer()
+  server.consentOf(USER, true)
+  const alt = new AltesGeraet(server)
+  // Eine eigene Kennung: Unter «athlete-1» steht auf einem frischen Gerät schon der leere Platzhalter.
+  alt.edit(() => ({ id: 'p2', name: 'Ich', biometrics: [koerper(80)] }) as never)
+  await alt.sync()
+  // Ein zweites altes Gerät holt den Bestand nur: Auch seine spätere Änderung gilt.
+  const zweites = new AltesGeraet(server)
+  await zweites.sync()
+  expect(zweites.personen).toContain('p2')
+  zweites.edit(() => ({ biometrics: [koerper(79)] }) as never, 'p2')
+  const g = await zweites.aktualisiert()
+  expect(await g.sync()).toMatchObject({ ok: true, conflicts: [] })
+  expect(gewicht((server.documents.find((d) => d.athlete_id === 'p2')!.document as { biometrics: unknown }).biometrics)).toBe(79)
 })

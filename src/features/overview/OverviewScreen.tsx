@@ -6,7 +6,6 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { SportArt } from '@/components/signature/SportArt'
-import { TestCard } from '@/features/shared/TestCard'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf, reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -17,7 +16,6 @@ import { radarProfile } from '@/lib/scoring'
 import { AussagenListe, leerText, useStaerken } from '@/features/shared/StaerkenListe'
 import { nextTests } from '@/domain/nextTest'
 import { overdueTests } from '@/domain/reminders'
-import { buildDiagnosticProfile } from '@/domain/diagnosticProfile'
 import { formatDate, formatNumber } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
@@ -31,6 +29,7 @@ import { requirementGap } from '@/domain/requirementGap'
 import { LeverPanel } from './LeverPanel'
 import { BetweenTestsPanel } from './BetweenTestsPanel'
 import { DiaryTodayCard } from './DiaryTodayCard'
+import { OverviewStart } from './OverviewStart'
 // Hinweise und Tageskontext werden nachgeladen: Regelwerk und Rechnungen
 // gehören nicht ins Startpaket (tests/loading.spec.ts), und beide Karten
 // erscheinen ohnehin erst, wenn es etwas zu zeigen gibt.
@@ -61,7 +60,6 @@ export function OverviewScreen() {
   const { data, observations } = useAppData()
   const profile = data.profile
   const discipline = disciplineById(profile.disciplineId)
-  const context = ratingContextOf(profile)
   const reminders = reminderSettingsOf(profile)
 
   const axes = useMemo(
@@ -106,28 +104,7 @@ export function OverviewScreen() {
   const latestResults = data.results.filter((r) => r.score != null).slice(0, 5)
   const name = profile.firstName || (pick(discipline?.name, locale) ?? t('overview.noSport'))
 
-  if (data.results.length === 0) {
-    const plan = buildDiagnosticProfile({
-      disciplineId: profile.disciplineId,
-      sex: profile.sex,
-      birthDate: profile.birthDate,
-      results: data.results,
-    })
-    return (
-      <>
-        <ScreenHeader eyebrow={t('overview.eyebrow')} title={pick(discipline?.name, locale) ?? t('overview.title')} intro={t('overview.emptyBody')} />
-        <h2 className="label-tag mb-2">{t('overview.startTests')}</h2>
-        <div className="grid gap-3 md:grid-cols-3">
-          {plan.recommendedStart.map((entry) => (
-            <TestCard key={entry.slug} slug={entry.slug} results={data.results} context={context} reminders={reminders} />
-          ))}
-        </div>
-        {/* Der leere Bestand ist der Moment, in dem die tägliche Gewohnheit
-            beginnt — nicht erst nach der ersten Messung. */}
-        <DiaryTodayCard className="mt-4 md:max-w-sm" />
-      </>
-    )
-  }
+  if (data.results.length === 0) return <OverviewStart />
 
   return (
     <>

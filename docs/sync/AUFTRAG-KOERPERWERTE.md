@@ -55,7 +55,20 @@ Diese Zahlen gelten für `97e5a7a2`. Die zwei roten (Rundreise Export und Import
 |---|---|
 | 161 Prüfdateien ohne Browser | 2759 wie erwartet, 13 übersprungen, 1 wegen Speichermangel abgebrochen (`tagesregel-modell`), einzeln wiederholt: wie erwartet |
 | Zufallsläufe der Fremdprüfung ab 5000, ein Konto | Datensätze 250 von 250, Körperwerte 250 von 250 |
-| Zufallsläufe im Team, `sync-zufall` ab 2500000, Prüfdateien mit Browser | beim Festhalten dieses Stands noch nicht fertig |
+| Zufallsläufe im Team (`fremdpruefung-datensaetze`, `fremdpruefung-koerperwerte`), je 250 | kein Verlust |
+| `sync-zufall` ab 2500000, 900 Läufe | grün |
+| Prüfdateien mit Browser, 1024 Fälle | 1012 wie erwartet, 2 übersprungen, 10 rot. Zwei davon ein echter Rückschritt (`startKette`: Startseite ohne Messung wartete auf ein nachgeladenes Paket), im folgenden Commit behoben. Acht unter hoher Nebenlast, einzeln wiederholt wie erwartet |
+
+Folgestand (Löschen über `delete_person`, Verlustfall beim Aktualisieren, Startseite), alles gegen den nachgebauten Server:
+
+| Prüfung | Ergebnis |
+|---|---|
+| 163 Prüfdateien ohne Browser, Server mit `delete_person` | 2762 wie erwartet, 14 übersprungen, 3 rot: Die Fälle passten ihren Augenblick am alten Löschweg ab; angepasst, wiederholt grün |
+| Prüfdateien mit Löschfällen, Server ohne die Funktion | 882 wie erwartet |
+| Abgleich mit Browser (9 Dateien) | 210 wie erwartet |
+| Startseite, Übersicht, Diagnostik mit Browser (12 Dateien) | 121 wie erwartet |
+
+Der volle Kernlauf entstand vor der Änderung zum Verlustfall; danach liefen die davon betroffenen Dateien erneut.
 
 # Der ursprüngliche Auftrag
 

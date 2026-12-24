@@ -132,7 +132,7 @@ export interface SyncReport {
    * `update_required`: der Server nimmt von dieser App-Fassung nichts mehr an.
    * Hier bleibt alles vorgemerkt und geht nach dem Aktualisieren hinaus.
    *
-   * `held`: ein anderes Fenster hält den Abgleich seit über einer Minute. Hier
+   * `held`: ein anderes Fenster hält den Abgleich seit über zwei Minuten. Hier
    * wurde nichts gesendet und nichts geholt.
    */
   reason: null | 'held' | 'update_required' | 'offline' | 'not_signed_in' | 'newer_version' | 'other_account' | 'unreadable' | 'storage_full' | 'unknown'
@@ -262,8 +262,8 @@ export async function syncOnce(target: SyncTarget): Promise<SyncReport> {
 /** Ein anderes Fenster hält die Sperre und gibt sie nicht frei. Ausgeführt wurde nichts. */
 export class SyncHeld extends Error {}
 
-/** So lange wartet ein Lauf auf ein anderes Fenster. */
-const HELD_AFTER_MS = 60_000
+/** So lange wartet ein Lauf auf ein anderes Fenster. Länger als ein langer erster Abgleich dort, sonst wäre es ein Fehlalarm. */
+const HELD_AFTER_MS = 120_000
 
 /**
  * Sperre für Abgleich, Entscheidungen und den Beitritt zu einem Team; ohne `navigator.locks` (alte Browser) ungesperrt wie bisher.
@@ -536,6 +536,8 @@ class Run {
   /** Bis zu dieser Revision ist in diesem Lauf alles gelesen. */
   private readTo = Infinity
   private readonly withSensitive: boolean
+  /** Migration `delete_person` ist dort noch nicht eingespielt. */
+  private withoutDeletePerson = false
   /** Kennungen, die `separate` in diesem Lauf neu vergeben hat (alt → neu). */
   private renamed = new Map<string, string>()
 
@@ -1107,7 +1109,7 @@ class Run {
         const mine = this.shape(athlete)
         let items: Record<string, Shared> | undefined = known?.items
         if (!items && legacy) {
-          if (legacy.seen[id] === head.updated_at) items = sharedDocument(remote)
+          if (this.legacyKnew(legacy, head)) items = sharedDocument(remote)
           else if (legacy.base[id] !== undefined && legacy.base[id] === this.legacyPrint(athlete)) items = sharedDocument(mine)
         }
         // Selbst gesendet, nur die Antwort ging verloren: gemeinsam ist, was davon dort steht.
@@ -1166,7 +1168,7 @@ class Run {
         // Eine unbeantwortete Frage heisst: Die dortige Fassung hat hier niemand angenommen. Mit der ganzen Person geht sie nur nach einer Antwort.
         const documentSeen = known
           ? known.confirmed != null && head.revision <= known.confirmed || (seenSoFar !== null ? !holdsDisputed(this.shape(theirs!), seenSoFar) && (head.revision <= upTo! || changedInDocument(this.shape(theirs!), seenSoFar).length === 0) : head.revision <= upTo!)
-          : legacy?.seen[id] === head.updated_at
+          : legacy != null && this.legacyKnew(legacy, head)
         const read = new Map(this.readRows(id, rows).rows.map((r) => [`${r.area}/${r.id}`, r]))
         const rowsSeen = rows.every((r) => {
           if (known?.confirmed != null) return r.revision <= known.confirmed
@@ -1321,20 +1323,32 @@ class Run {
 
   // --- Schreiben --------------------------------------------------------------------------
 
-  /** Eine Person dort als gelöscht vermerken, wenn ihr Dokument noch auf `expected` steht. `false`: tut es nicht. */
-  private async entomb(id: string, at: string, expected: number, healthUpTo: string): Promise<boolean> {
+  /**
+   * Eine Person dort als gelöscht vermerken, wenn ihr Dokument noch auf `expected` steht. `false`: tut es nicht.
+   *
+   * Der Server prüft Dokument, Zeitreihen und Gesundheitszeilen in EINEM Zug (`delete_person`). Vorher galt die Bedingung
+   * nur dem Dokument: Was zwischen dem letzten Nachsehen und dem Löschen ankam, ging mit. Kennt der Server die Funktion
+   * noch nicht, bleibt es dabei. `direct`: ohne sie, für eine abgewiesene App-Fassung (`entombUnread`).
+   */
+  private async entomb(id: string, at: string, expected: number, health: HealthSeen, direct = false): Promise<boolean> {
     const { base } = this
     this.check()
-    const { data, error } = await this.supabase
-      .from('athlete_documents')
-      .update({ deleted_at: at, device_id: deletedBy(this.device, this.readTo, healthUpTo) })
-      .eq('owner_id', this.uid)
-      .eq('athlete_id', id)
-      .eq('revision', expected)
-      .select('revision')
-      .maybeSingle()
-    if (error) throw new Interrupted()
-    if (!data) return false
+    const by = deletedBy(this.device, this.readTo, health.upTo)
+    let done = direct || !Number.isFinite(this.readTo) ? null : await this.deletePerson(id, expected, health, by)
+    if (done == null) {
+      this.check()
+      const { data, error } = await this.supabase
+        .from('athlete_documents')
+        .update({ deleted_at: at, device_id: by })
+        .eq('owner_id', this.uid)
+        .eq('athlete_id', id)
+        .eq('revision', expected)
+        .select('revision')
+        .maybeSingle()
+      if (error) throw new Interrupted()
+      done = data != null
+    }
+    if (!done) return false
     delete base.documents[id]
     delete base.series[id]
     this.save()
@@ -1342,6 +1356,21 @@ class Run {
     writeSyncState({ ...readSyncState(), deleted })
     this.pushed += 1
     return true
+  }
+
+  /** `null`: der Server kennt die Funktion noch nicht. */
+  private async deletePerson(id: string, expected: number, health: HealthSeen, by: string): Promise<boolean | null> {
+    if (this.withoutDeletePerson) return null
+    // Gesundheitszeilen hängen am eigenen Konto: Im Bestand eines Teams sind die des Inhabers hier nicht zu sehen.
+    const known = this.uid === this.me ? health.rows : []
+    const { data, error } = await this.supabase.rpc('delete_person', { p_owner: this.uid, p_athlete_id: id, p_expected: expected, p_seen: this.readTo, p_health: known, p_device: by })
+    if (error?.code === 'PGRST202') {
+      this.withoutDeletePerson = true
+      return null
+    }
+    if (error) throw new Interrupted()
+    // Alles andere («conflict», «gone», «same») klärt der nächste Durchgang: Er liest neu und fragt, wo es nötig ist.
+    return (data as { status?: unknown } | null)?.status === 'ok'
   }
 
   /**
@@ -1367,7 +1396,7 @@ class Run {
     for (const [id, at] of waiting) {
       const known = base.documents[id]
       const health = await this.healthOf(id)
-      if (health.unknown === '' || health.unknown === known.confirmedHealth) await this.entomb(id, at, known.revision, health.upTo)
+      if (health.unknown === '' || health.unknown === known.confirmedHealth) await this.entomb(id, at, known.revision, health, true)
     }
   }
 
@@ -1379,14 +1408,14 @@ class Run {
     this.tried.clear()
 
     for (const t of plan.tombstones) {
-      // Der Grabstein leert auch die Zeilen, und seine Bedingung gilt nur dem Dokument: unmittelbar davor noch einmal
-      // nachsehen, ob inzwischen jemand etwas eingetragen hat. Dann fragt der nächste Durchgang.
+      // Der Grabstein leert auch die Zeilen: unmittelbar davor noch einmal nachsehen, ob inzwischen jemand etwas
+      // eingetragen hat. Was danach noch ankommt, sieht der Server (`delete_person`). Dann fragt der nächste Durchgang.
       const health = await this.healthOf(t.id)
       if ((await this.rowsAfter(this.readTo, [t.id])).some((r) => !r.deleted_at) || (health.unknown !== '' && health.unknown !== t.health)) {
         clean = false
         continue
       }
-      if (!(await this.entomb(t.id, t.at, t.expected, health.upTo))) clean = false
+      if (!(await this.entomb(t.id, t.at, t.expected, health))) clean = false
     }
 
     // Zeitreihen aus einem alten Dokument zuerst in ihre Zeilen: das neue trägt sie nicht mehr.
@@ -1657,6 +1686,17 @@ class Run {
   }
 
   // --- Übergang vom Abgleich vor den Revisionen ---------------------------------------------------
+
+  /**
+   * Kannte dieses Gerät den Stand, der dort steht? `seen` allein sagt es nicht: «Diesen Bestand hochladen» vermerkte in der
+   * ausgelieferten App den fremden Zeitstempel, ohne den Inhalt zu holen. Kam das Schreiben danach nicht an, gälte jeder
+   * Unterschied als eigene, neuere Änderung. Jene App schrieb jedes Dokument, das sie holte, im selben Lauf zurück: Was sie
+   * wirklich kannte, trägt ihre Gerätekennung. Spätere Fassungen legten den Fingerabdruck `base` dazu.
+   */
+  private legacyKnew(legacy: LegacyState, head: DocumentHead): boolean {
+    const id = head.athlete_id
+    return legacy.seen[id] === head.updated_at && (legacy.base[id] !== undefined || originOf(head.device_id) === this.device)
+  }
 
   private legacyPrint(athlete: StoredAthlete): string {
     // Damals blieb ein Körperwert auch dann stehen, wenn ohne die zurückgehaltenen Angaben nichts übrig war,

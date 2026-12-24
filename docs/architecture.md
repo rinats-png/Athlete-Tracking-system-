@@ -616,7 +616,7 @@ SyncPanel „Jetzt abgleichen“ (von Hand, derselbe Weg)
      Speicher: nichts Halbes, der Lauf endet mit storage_full und einem Hinweis.
      Vorgemerkt ist er schon vor saveData(), mit dem Fingerabdruck des Bestands
      (kydon.sync.next.v1): Schliesst die Seite dazwischen, holt loadData() ihn nach
-  →  schreiben: Grabsteine, Dokumente (.eq('revision', erwartet)), push_series
+  →  schreiben: Grabsteine (rpc('delete_person')), Dokumente (.eq('revision', erwartet)), push_series
      device_id trägt neben dem Schreibenden, von wem mitgeführte, hier nicht
      sichtbare Angaben stammen (Schreiber<Herkunft); danach räumt ein Widerruf
        ↳ jemand war schneller → von vorn, nichts überschrieben

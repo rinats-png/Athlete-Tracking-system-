@@ -131,7 +131,7 @@ test('Person gelöscht, während ein anderes Gerät einträgt: der Eintrag geht 
   // Genau zwischen dem letzten Nachsehen und dem Grabstein.
   let einmal = true
   a.vor = async (method, url) => {
-    if (!einmal || method !== 'PATCH' || !url.includes('athlete_documents')) return
+    if (!einmal || !(url.includes('/rpc/delete_person') || (method === 'PATCH' && url.includes('athlete_documents')))) return
     einmal = false
     expect((await b.sync()).ok).toBe(true)
   }

@@ -485,7 +485,7 @@ for (const gleichzeitig of [false, true]) {
       expect((await a.sync()).ok).toBe(true)
     }
     if (!gleichzeitig) await erfasst()
-    const { blick, zustand } = mitZwischenfall(server, (url, method) => method === 'PATCH' && url.includes('athlete_documents'), gleichzeitig ? erfasst : async () => {})
+    const { blick, zustand } = mitZwischenfall(server, (url, method) => url.includes('/rpc/delete_person') || (method === 'PATCH' && url.includes('athlete_documents')), gleichzeitig ? erfasst : async () => {})
     const b = await Geraet.neu(blick, null, USER, b0)
     await b.sync()
     if (gleichzeitig) expect(zustand.da, 'A schrieb, bevor die Löschung ankam').toBe(true)
