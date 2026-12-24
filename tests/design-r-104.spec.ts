@@ -58,4 +58,26 @@ test.describe('104 Satz erfassen: nichts verdeckt', () => {
       })
     }
   }
+
+  // Emulation, kein Gerät: offene Bildschirmtastatur als verkleinerter Ausschnitt, dazu Querformat.
+  for (const [w, h, was] of [[390, 420, 'Tastatur offen'], [844, 390, 'quer']] as const) {
+    test(`${was}: Dezimalkomma wird übernommen, Felder und Bestätigung sind erreichbar`, async ({ page }) => {
+      await page.setViewportSize({ width: 412, height: 915 })
+      await kniebeugeFrei(page)
+      await page.setViewportSize({ width: w, height: h })
+      const gewicht = page.getByTestId('setlog-focus-weightKg')
+      await gewicht.fill('102,5')
+      await expect(page.getByTestId('setlog-done-dose')).toContainText('102,5 kg')
+      expect(await verdecktVonTaste(page)).toEqual([])
+      for (const id of [...ZIELE, 'setlog-done-set']) {
+        const ziel = page.getByTestId(id)
+        await ziel.evaluate((e) => e.scrollIntoView({ block: 'center' }))
+        const frei = await ziel.evaluate((e) => {
+          const r = e.getBoundingClientRect()
+          return e.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))
+        })
+        expect(frei, id).toBe(true)
+      }
+    })
+  }
 })
