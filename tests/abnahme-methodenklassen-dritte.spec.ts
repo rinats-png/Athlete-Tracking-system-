@@ -201,6 +201,8 @@ test.describe('23 Kontobindung, eigenes Gegenbeispiel', () => {
     await expect(page.getByTestId('report-ask')).toBeVisible()
     const [a] = await read(page, REPORTS)
     await signIn(page, OTHER)
+    // Der Bestand gehört jetzt Konto B. Über dem von A sichert die App keine Einheit von B, sie bleibt liegen.
+    await page.evaluate((id) => localStorage.setItem('kydon.sync.user', id), OTHER)
     await put(page, REPORTS, [a, ...Array.from({ length: 25 }, (_, i) => ({ ...a, id: `b-${i}`, owner: OTHER }))])
     await put(page, ACTIVE, { ...unit({ feedback: 5 }, VERGESSEN), user: OTHER })
     await page.goto('/')

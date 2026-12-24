@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
 import { canonicalJson, sameDocument } from '../src/domain/fingerprint'
-import { FakeServer } from './syncServer'
+import { FakeServer, storeOf } from './syncServer'
 import { openDemo, openGuest, PLAN_ON, stubAuth } from './helpers'
 
 /**
@@ -614,7 +614,7 @@ test.describe('Abgleich mit Störungen (gestubbter Server)', () => {
 
     // 3. Serverfehler beim Schreiben der Zeitreihen, dann Wiederholung.
     // Durch `trackDays`, wie jede Eingabe in der App: So steht die Änderung auch in den Listen des Tages.
-    const before = JSON.parse((await page.evaluate((key) => localStorage.getItem(key), DATA)) as string)
+    const before = await storeOf(page)
     const edited = structuredClone(before)
     edited.athletes[0].diary[0].weightKg = 79
     edited.athletes[0].diary[0].updatedAt = new Date(Date.now() + 60_000).toISOString()

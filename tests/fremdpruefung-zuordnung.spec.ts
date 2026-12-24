@@ -2,7 +2,7 @@ import { expect, test, type Browser, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { emptyAthlete, emptyData, parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
-import { AT, FakeServer, device, syncRun, syncState } from './syncServer'
+import { AT, FakeServer, device, syncRun, syncState, storeOf } from './syncServer'
 
 /**
  * Gegenfälle der Fremdprüfung zur Behebung der falschen Athletenzuordnung
@@ -22,7 +22,6 @@ const person = (id: Id): StoredAthlete => {
 }
 const coach = (...ids: Id[]): StoredData => ({ ...emptyData(), role: 'coach', athletes: ids.map(person), activeAthleteId: 'bea' })
 
-const storeOf = (page: Page): Promise<StoredData> => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!))
 const scores = async (page: Page) => Object.fromEntries((await storeOf(page)).athletes.map((a) => [a.id, a.results.map((r) => r.score)]))
 const copies = (page: Page): Promise<number> => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.unsent.v1') ?? '[]').length)
 const field = (page: Page) => page.getByLabel(/^Distanz/)

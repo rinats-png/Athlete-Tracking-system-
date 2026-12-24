@@ -141,7 +141,9 @@ test.describe(() => {
     expect(await gesammelt(page)).toEqual([])
     const spaet = await page.locator('main').innerText()
     await page.reload({ waitUntil: 'domcontentloaded' })
-    await page.waitForTimeout(4500)
+    // Bis zu fünf Dateien nacheinander, je nach Reihenfolge knapp unter oder über 4,5 s: warten, bis etwas dasteht.
+    await expect.poll(async () => (await page.locator('main').innerText().catch(() => '')).length, { timeout: 15_000 }).toBeGreaterThan(0)
+    await page.waitForTimeout(1000)
     expect((await page.locator('main').innerText()).split('\n')).toEqual(spaet.split('\n'))
   })
 })

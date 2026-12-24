@@ -3,7 +3,7 @@ import { PLAN_OFF_REASON, PLAN_ON, stubSession } from './helpers'
 import { emptyAthlete, emptyData, parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { GONE_NOTE_HOURS, NOBODY, begunFor, departed, handedBack, noteGone, recalledGone, shownStore, type GoneNote } from '../src/domain/goneAthletes'
-import { AT, FakeServer, TRAINER, USER, blankStore, device, syncRun, syncState } from './syncServer'
+import { AT, FakeServer, TRAINER, USER, blankStore, device, syncRun, syncState, storeOf } from './syncServer'
 
 /**
  * Eine Eingabe gehört der Person, für die sie begonnen wurde, und dem Konto,
@@ -28,7 +28,6 @@ function coach(change: (d: StoredData) => void = () => undefined): StoredData {
   return parsed.data!
 }
 
-const storeOf = (page: Page): Promise<StoredData> => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!))
 const scores = async (page: Page) => Object.fromEntries((await storeOf(page)).athletes.map((a) => [a.id, a.results.map((r) => r.score)]))
 const copies = (page: Page): Promise<{ user: string; data: StoredData }[]> =>
   page.evaluate(async () => {

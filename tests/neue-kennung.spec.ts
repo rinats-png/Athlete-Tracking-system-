@@ -3,7 +3,7 @@ import { NOBODY, departed, heirOf, noteGone, ownValues, recalledGone, withIds } 
 import { CURRENT_SCHEMA_VERSION, emptyAthlete, emptyData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredTestDay } from '../src/lib/store/localStore'
 import { nextSeat } from '../src/routes/screenKey'
-import { AT, FakeServer, USER, blankStore, device, syncState } from './syncServer'
+import { AT, FakeServer, USER, blankStore, device, syncState, storeOf } from './syncServer'
 
 /**
  * Der Abgleich gibt einer Person eine neue Kennung (`separate` in `sync.ts`), weil im Konto unter ihrer alten jemand
@@ -19,7 +19,6 @@ const person = (id: string, name: string): StoredAthlete => {
   return { ...a, name, isSelf: false, createdAt: AT, profile: { ...a.profile, sex: 'female', birthDate: '1998-04-02', onboardingCompletedAt: AT }, consent: { grantedAt: AT, grantedBy: name, forMinor: false, withdrawnAt: null } }
 }
 const coach = (activeAthleteId = 'athlete-1'): StoredData => ({ ...emptyData(), role: 'coach', athletes: [person('athlete-1', 'Ada'), person('bea', 'Bea')], activeAthleteId })
-const storeOf = (page: Page): Promise<StoredData> => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!))
 const scores = async (page: Page) => Object.fromEntries((await storeOf(page)).athletes.map((a) => [a.name, a.results.map((r) => r.score)]))
 const running = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.workout.active.v1') ?? 'null') as { athleteId?: string } | null)
 const copies = (page: Page) => page.evaluate(() => (JSON.parse(localStorage.getItem('kydon.unsent.v1') ?? '[]') as unknown[]).length)

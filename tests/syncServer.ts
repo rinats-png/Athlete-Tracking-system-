@@ -1,3 +1,4 @@
+import { unpackAthletes } from '../src/domain/dayPack'
 import { trackDays } from '../src/domain/trackDays'
 import { expect, test, type Browser, type BrowserContext, type Page, type Route } from '@playwright/test'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
@@ -387,8 +388,12 @@ export async function device(browser: Browser, server: FakeServer, store: Stored
   return { context, page }
 }
 
-export const athlete = (page: Page): Promise<StoredAthlete> =>
-  page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0])
+/** Der Bestand auf dem Gerät, die Listen je Tag ausgepackt wie beim Laden in der App (`dayPack.ts`): gepackt versteht sie `trackDays` nicht. */
+export async function storeOf(page: Page): Promise<StoredData> {
+  const d = JSON.parse(await page.evaluate(() => localStorage.getItem('kydon.data.v1')!)) as StoredData
+  return { ...d, athletes: unpackAthletes(d.athletes) as StoredAthlete[] }
+}
+export const athlete = async (page: Page): Promise<StoredAthlete> => (await storeOf(page)).athletes[0]
 
 export const syncState = (page: Page): Promise<{ lastSyncedAt: string | null; conflicts: string[] }> =>
   page.evaluate(() => JSON.parse(localStorage.getItem('kydon.sync.v1') ?? '{"lastSyncedAt":null,"conflicts":[]}'))

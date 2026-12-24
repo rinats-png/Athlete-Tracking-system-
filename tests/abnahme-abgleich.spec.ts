@@ -1,7 +1,7 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { SENSITIVE_CONSENT_VERSION } from '../src/lib/sensitiveConsent'
-import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, ids, seriesRow, syncRun, syncState, workout, type Row } from './syncServer'
+import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, ids, seriesRow, syncRun, syncState, workout, type Row, storeOf } from './syncServer'
 
 /**
  * Gegenfälle der unabhängigen Prüfsitzung zum zusammengeführten Abgleich
@@ -19,7 +19,6 @@ test.beforeEach(() => { test.setTimeout(180_000) })
 const DAY_MS = 86_400_000
 const now = () => new Date().toISOString()
 const consentOf = (user: string, patch: Row = {}): Row => ({ user_id: user, version: SENSITIVE_CONSENT_VERSION, kind: 'self', withdrawn_at: null, ...patch })
-const storeOf = (page: Page): Promise<StoredData> => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!))
 const raw = (page: Page): Promise<string> => page.evaluate(() => JSON.stringify(localStorage))
 const fresh = (id: string, title = id) => ({ ...workout(id, title), createdAt: now(), updatedAt: now() })
 const add = (id: string) => (a: StoredAthlete) => ({ workouts: [...a.workouts, fresh(id)] })

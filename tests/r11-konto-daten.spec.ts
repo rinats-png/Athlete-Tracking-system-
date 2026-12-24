@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { plansForRole } from '../src/features/auth/account'
 import { openGuest, readDict } from './helpers'
+import { USER } from './syncServer'
 
 /**
  * R11 (K01, K05, V11): Stufenwahl in allen Sprachen, Kontolöschung und
@@ -55,6 +56,10 @@ test.describe('Stufenwahl bei der Registrierung (K01, Regel 10)', () => {
   })
 })
 
+/** Vor «Dein Konto besteht noch» fragt die App beim Anmeldedienst nach; ohne Antwort lässt sie offen, was gelöscht ist. */
+const kontoSteht = (page: Page) =>
+  page.route('**/auth/v1/user', (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, body: JSON.stringify({ id: USER, aud: 'authenticated', role: 'authenticated', email: 'pruef@baseline.test', app_metadata: {}, user_metadata: {} }) }))
+
 test.describe('Konto löschen über die Oberfläche (K05)', () => {
   test('erst nach Bestätigung des Servers wird das Gerät geräumt; der Aufruf trägt keine Kennung', async ({ page }) => {
     await openGuest(page)
@@ -68,6 +73,7 @@ test.describe('Konto löschen über die Oberfläche (K05)', () => {
       body = route.request().postData() ?? ''
       await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, removed: {} }) })
     })
+    await kontoSteht(page)
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('delete-account').click()
     await expect(page.getByRole('alertdialog')).toContainText('Konto und alle Daten löschen?')
@@ -86,10 +92,11 @@ test.describe('Konto löschen über die Oberfläche (K05)', () => {
     await page.route('**/functions/v1/delete-account', (route) =>
       route.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ error: 'billing_cancel_failed' }) }),
     )
+    await kontoSteht(page)
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('delete-account').click()
     await page.getByTestId('delete-account-confirm').click()
-    await expect(page.getByRole('alertdialog').getByRole('alert')).toContainText('Dein Konto besteht noch')
+    await expect(page.getByRole('alertdialog').getByRole('alert')).toContainText(/dein Konto besteht noch/i)
     expect(await storedName(page)).toBe('Bleibtprobe')
     expect(await page.evaluate(() => localStorage.getItem('kydon.account.v1'))).not.toBeNull()
   })
@@ -103,10 +110,11 @@ test.describe('Konto löschen über die Oberfläche (K05)', () => {
         ? { status: 502, contentType: 'application/json', body: JSON.stringify({ error: 'billing_cancel_failed' }) }
         : { status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, removed: {} }) }),
     )
+    await kontoSteht(page)
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('delete-account').click()
     await page.getByTestId('delete-account-confirm').click()
-    await expect(page.getByRole('alertdialog').getByRole('alert')).toContainText('Dein Konto besteht noch')
+    await expect(page.getByRole('alertdialog').getByRole('alert')).toContainText(/dein Konto besteht noch/i)
     expect(await storedName(page)).toBe('Zweitversuch')
     await page.getByTestId('delete-account-confirm').click()
     await expect(page.getByRole('button', { name: 'Passwort vergessen?' })).toBeVisible()
@@ -116,6 +124,7 @@ test.describe('Konto löschen über die Oberfläche (K05)', () => {
   test('ohne Netz geht keine Anfrage hinaus: «Keine Verbindung», nichts wird entfernt (R12.1a, K05)', async ({ page, context }) => {
     await openGuest(page)
     await nameAthlete(page, 'Netzprobe')
+    await kontoSteht(page)
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('delete-account').click()
     await context.setOffline(true)

@@ -2,7 +2,7 @@ import { expect, test, type Browser, type Page } from '@playwright/test'
 import { stubSession } from './helpers'
 import { emptyAthlete, emptyData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
-import { FakeServer, AT, USER, TRAINER, blankStore, device, syncRun, syncState } from './syncServer'
+import { FakeServer, AT, USER, TRAINER, blankStore, device, syncRun, syncState, storeOf } from './syncServer'
 
 /**
  * Gegenfälle der Fremdprüfung zu «Eingabe gehört ihrer Person» (bea652ef):
@@ -18,7 +18,6 @@ const person = (id: string, name: string): StoredAthlete => {
   return { ...a, name, isSelf: false, createdAt: AT, profile: { ...a.profile, sex: 'female', birthDate: '1998-04-02', onboardingCompletedAt: AT }, consent: { grantedAt: AT, grantedBy: name, forMinor: false, withdrawnAt: null } }
 }
 const coach = (activeAthleteId = 'bea'): StoredData => ({ ...emptyData(), role: 'coach', athletes: [person('ada', 'Ada'), person('bea', 'Bea')], activeAthleteId })
-const storeOf = (page: Page): Promise<StoredData> => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!))
 const ids = async (page: Page) => (await storeOf(page)).athletes.map((a) => a.id)
 const scores = async (page: Page) => Object.fromEntries((await storeOf(page)).athletes.map((a) => [a.id, a.results.map((r) => r.score)]))
 const active = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.workout.active.v1') ?? 'null') as { athleteId?: string } | null)

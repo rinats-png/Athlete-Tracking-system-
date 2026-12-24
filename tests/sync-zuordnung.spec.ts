@@ -2,7 +2,7 @@ import { expect, test, type Browser, type Page } from '@playwright/test'
 import { emptyAthlete, emptyData, parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { NOBODY, aimedStore, departed, shownStore, splitGone } from '../src/domain/goneAthletes'
-import { AT, FakeServer, TRAINER, USER, blankStore, device, syncRun, syncState } from './syncServer'
+import { AT, FakeServer, TRAINER, USER, blankStore, device, syncRun, syncState, storeOf } from './syncServer'
 
 /**
  * Für wen eine Eingabe gemeint ist, entscheidet, wer sie macht — nie ein
@@ -29,7 +29,6 @@ function coach(change: (d: StoredData) => void = () => undefined): StoredData {
   return parsed.data!
 }
 
-const storeOf = (page: Page): Promise<StoredData> => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!))
 const named = async (page: Page, id: string) => (await storeOf(page)).athletes.find((a) => a.id === id)!
 
 const copies = (page: Page): Promise<{ kind?: string; data: StoredData }[]> =>

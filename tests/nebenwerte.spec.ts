@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { parseActivityExport } from '../src/domain/activityImport'
-import { grantConsent } from '../src/domain/health'
+import { grantConsent, withdrawConsent } from '../src/domain/health'
 import type { StoredData } from '../src/lib/store/localStore'
 import { emptyAthlete, emptyData, parseStoredData } from '../src/lib/store/schema'
 import { openGuest } from './helpers'
@@ -105,7 +105,7 @@ function leererBestand(consent: 'gilt' | 'widerrufen' | 'neu erteilt') {
   const a = s.athletes.at(-1)!
   Object.assign(a, { diary: [], peakWeeks: [], activities: [] })
   a.health = { ...grantConsent(a.health, 'lab', consent === 'neu erteilt' ? '2099-02-01T00:00:00.000Z' : AT), labs: [] }
-  if (consent === 'widerrufen') a.health.consents[0].withdrawnAt = '2026-11-01T00:00:00.000Z'
+  if (consent === 'widerrufen') a.health = withdrawConsent(a.health, 'lab', '2026-11-01T00:00:00.000Z')
   return { s, id: a.id }
 }
 

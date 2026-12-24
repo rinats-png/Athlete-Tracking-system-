@@ -2,7 +2,7 @@ import { expect, test, type Browser, type Page } from '@playwright/test'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { SENSITIVE_CONSENT_VERSION } from '../src/lib/sensitiveConsent'
-import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, ids, openRestore, seriesRow, syncRun, syncState, workout } from './syncServer'
+import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, ids, openRestore, seriesRow, syncRun, syncState, workout, storeOf } from './syncServer'
 
 /**
  * Wem gehört was, und wer darf es löschen? Die Befunde der unabhängigen
@@ -56,7 +56,6 @@ const expectSleep = (list: StoredAthlete['diary'], where: string) => {
   expect(list.find((e) => e.id === 'd2'), `${where}: Tag nur mit Schlaf`).toMatchObject({ sleepHours: 8 })
 }
 
-const storeOf = (page: Page): Promise<StoredData> => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!))
 const editStore = (page: Page, change: (d: StoredData) => StoredData) =>
   storeOf(page).then((d) => page.evaluate((next) => localStorage.setItem('kydon.data.v1', JSON.stringify(next)), change(d)))
 
