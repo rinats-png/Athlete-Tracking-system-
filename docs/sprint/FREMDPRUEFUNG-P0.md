@@ -1785,3 +1785,35 @@ Zusammenführen müssen Saat 23 und OF grün sein.
 
 **Beim Zusammenführen:** Der Schemaschritt geht hier von 53 auf 57. Er muss danach bei 56 beginnen, sonst kann ein
 Bestand der Fassung 53 die Schritte 54 bis 56 überspringen (aus dem Quelltext geschlossen, nicht nachgestellt).
+
+## Endstand Kennungen, `97e5a7a2` (24.12.): Nein
+
+Geprüft am nachgestellten Server mit erfundenen Daten. **Der echte Supabase-Stapel ist nicht gelaufen.** Der Kontowechsel
+(`ccabc333`) ist in diesem Stand nicht enthalten; TW-i und TW-j sind hier also nicht beurteilt.
+
+Gegenüber `6b205898` ändert sich am Produktcode nur `src/domain/entryStamps.ts`: Neue Datensätze bekommen keine Kennung mehr.
+KE, MT-1 und MT-2 werden davon nicht berührt und sind **unverändert rot**:
+
+| Punkt | Schwere | Ergebnis ohne Einwilligung |
+|---|---|---|
+| KE | mittel, Art. 9 | Schmerz oder Puls an einer Erledigung geändert: Im Konto ändert sich die Kennung, obwohl die Angabe selbst nicht mitgeht |
+| MT-1 | mittel, still | Termin mit Befinden oder Entscheidung mit gesundheitsnahem Anlass, geändert und zurückgestellt: Die Änderung eines anderen Geräts gilt ohne Rückfrage |
+| MT-2 | mittel, Art. 9 | Am selben Datensatz verrät das Fehlen der Kennung, dass Gesundheitsnahes daran steht |
+
+Mit Einwilligung sind die Fälle zu MT-1 grün.
+
+**Grün:**
+
+- `sync-zufall` ab Saat 23 und die ganze Datei; dazu 300 Läufe ab 41001.
+- `fremdpruefung-offene-frage`: alle zehn Fälle.
+- Export und Import: `fremdpruefung-rueckspielen` (neu). RS5, derselbe Bestand nach Export und Import, war an `6b205898` rot.
+  `backup` und `persistence` ebenfalls grün.
+- Zufallsläufe: Datensätze 600 (ab 21001, Team ab 25001), 17 überflüssige Fragen; Körperwerte 890 (ab 31001 und ab 35001).
+  Kein stiller Verlust. Eine Reihe brach am Speicher der Prüfumgebung ab und wurde in Teilen vollständig wiederholt.
+- `fassungswechsel`, `alteAppAktualisiert`, `fremdpruefung-umbau`, `widerruf`, `sync-kennung`, `sync-merge`, `storeSchema49`,
+  `zusage`, Typen, `npm run security`.
+
+Rot bleibt ausserdem das bekannte Startpaket (1523 statt 1500 KB); ein Fall in dieser Reihe wird übersprungen.
+
+**Beobachtung, kein Mangel gezählt:** Wird ein Eintrag ohne Netz gelöscht und gleich wieder zurückgeholt, während ein anderes
+Gerät ihn löscht, gilt die Löschung ohne Rückfrage. Der Löschende kannte genau diesen Inhalt. An `6b205898` ist es ebenso.

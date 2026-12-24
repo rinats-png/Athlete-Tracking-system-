@@ -22,6 +22,7 @@
 | Körperwerte, Profil, GZ-1 | `f91d8043` | Datenlogik Ja, Einbau Nein | KP-1 Startpaket 1521,9 KB, KP-2 Prüffall anpassen, KP-3 Messergebnis und Trainingseinheit still |
 | Kennung je Eintrag (zweite Prüfung) | `d304e49e` | Kein Verlust, wegen KE Nein | KE mittel, Art. 9, auch an `6b205898` (`fremdpruefung-koerperwerte`; läuft nur auf Ständen ab Schema 55 grün) |
 | Kennung je Datensatz | `6b205898` | KP-3 mit Einwilligung behoben, insgesamt Nein | MT-1 mittel, still; MT-2 mittel, Art. 9; MT-3 leicht (`fremdpruefung-datensaetze`) |
+| Kennungen, Endstand | `97e5a7a2` | Nein | KE, MT-1, MT-2 unverändert rot; Saat 23, offene Frage, Export/Import, 1790 Zufallsläufe grün; ohne Kontowechsel |
 | Voller Gerätespeicher | `311457a9e` mit `0f092181c` | Ja mit Rest | SV-a mittel (`fremdpruefung-speichervoll` SV3); nach der Zusammenführung mit dem Kern neu prüfen |
 | Gesundheit | `a044ecf4d` | H1 und H2 behoben, nur im Nachbau | echter Stapel (`fremdpruefung-gesundheit-*`) |
 | SRV-1, App-Teil | `0b8a24213` | Ja | `alte-app.real.ts` A3 anzupassen |
