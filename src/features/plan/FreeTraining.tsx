@@ -267,7 +267,7 @@ export function FreeBuildScreen() {
         </div>
       </Panel>
 
-      <button type="button" onClick={start} disabled={!canStartCustom(title, picks)} data-testid="free-build-start" className="k-action min-h-11 px-6 text-[13px] font-semibold disabled:opacity-45">
+      <button type="button" onClick={start} disabled={!canStartCustom(title, picks)} data-testid="free-build-start" className="k-action min-h-[52px] w-full px-6 text-[15px] font-semibold disabled:opacity-45">
         {t('free.start')}
       </button>
     </div>
