@@ -2228,7 +2228,8 @@
       "aria": "Actions par reprise en barres",
       "method": "Règle KYDON, non vérifiée scientifiquement : la baisse sur les reprises compare la dernière reprise à la première, à partir de trois reprises. Un verdict est donné à partir de six mesures prises à des jours différents, réalisées dans les mêmes conditions et seulement si les deux plus récentes s’écartent du même côté de plus que ta variation habituelle."
     },
-    "first": "Première simulation"
+    "first": "Première simulation",
+    "combatShort": "Combat"
   },
   "fueling": {
     "chip": {
@@ -3437,7 +3438,8 @@
       "title": "Charge",
       "compare": "Cette semaine {{week}} UA, en moyenne {{mean}} UA sur les quatre semaines précédentes.",
       "noBaseline": "Cette semaine {{week}} UA. Des données manquent dans le journal pour une comparaison.",
-      "note": "Charge de séance selon Foster, une description sans corridor."
+      "note": "Charge de séance selon Foster, une description sans corridor.",
+      "empty": "Rien n’est encore saisi cette semaine."
     },
     "checkins_one": "Check-in sur {{count}} jour.",
     "checkins_other": "Check-in sur {{count}} jours.",
@@ -8347,7 +8349,9 @@
   },
   "year": {
     "noGainHeld": "Par rapport à la première mesure de l'année, aucun test évalué ne montre un changement au-delà de ta variation habituelle.",
-    "toCard": "Voir la carte annuelle"
+    "toCard": "Voir la carte annuelle",
+    "heroTitle_one": "{{count}} mesure",
+    "heroTitle_other": "{{count}} mesures"
   },
   "history": {
     "valuesTitle": "Vos mesures",

@@ -2228,7 +2228,8 @@
       "aria": "Aktioner per rond som staplar",
       "method": "KYDON-regel, inte vetenskapligt granskad: Tappet över ronderna jämför sista ronden med den första, från tre ronder. En bedömning ges från sex mätningar på olika dagar med samma förutsättningar och bara om de två senaste avviker åt samma håll, mer än din vanliga variation."
     },
-    "first": "Första simuleringen"
+    "first": "Första simuleringen",
+    "combatShort": "Kampsport"
   },
   "fueling": {
     "chip": {
@@ -3437,7 +3438,8 @@
       "title": "Belastning",
       "compare": "Den här veckan {{week}} AU, i snitt {{mean}} AU de fyra veckorna före.",
       "noBaseline": "Den här veckan {{week}} AU. Det saknas uppgifter i dagboken för en jämförelse.",
-      "note": "Passbelastning enligt Foster, en beskrivning utan korridor."
+      "note": "Passbelastning enligt Foster, en beskrivning utan korridor.",
+      "empty": "Inget är registrerat den här veckan än."
     },
     "checkins_one": "Incheckning på {{count}} dag.",
     "checkins_other": "Incheckning på {{count}} dagar.",
@@ -8347,7 +8349,9 @@
   },
   "year": {
     "noGainHeld": "Jämfört med årets första mätning visar inget bedömt test en förändring utöver din vanliga variation.",
-    "toCard": "Visa årskortet"
+    "toCard": "Visa årskortet",
+    "heroTitle_one": "{{count}} mätning",
+    "heroTitle_other": "{{count}} mätningar"
   },
   "history": {
     "valuesTitle": "Dina mätvärden",

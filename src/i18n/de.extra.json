@@ -2228,7 +2228,8 @@
       "aria": "Aktionen je Runde als Balken",
       "method": "KYDON-Regel, nicht wissenschaftlich geprüft: Der Rundenabfall vergleicht die letzte Runde mit der ersten, ab drei Runden. Ein Urteil gibt es ab sechs Messungen an verschiedenen Tagen mit gleichen Vorgaben und nur, wenn die beiden jüngsten auf derselben Seite abweichen, um mehr als deine übliche Schwankung."
     },
-    "first": "Erste Simulation"
+    "first": "Erste Simulation",
+    "combatShort": "Kampfsport"
   },
   "fueling": {
     "chip": {
@@ -3437,7 +3438,8 @@
       "title": "Belastung",
       "compare": "Diese Woche {{week}} AU, im Mittel der vier Wochen davor {{mean}} AU.",
       "noBaseline": "Diese Woche {{week}} AU. Für einen Vergleich fehlen Angaben im Tagebuch.",
-      "note": "Sitzungslast nach Foster, eine Beschreibung ohne Korridor."
+      "note": "Sitzungslast nach Foster, eine Beschreibung ohne Korridor.",
+      "empty": "Diese Woche ist noch nichts erfasst."
     },
     "checkins_one": "Check-in an {{count}} Tag.",
     "checkins_other": "Check-in an {{count}} Tagen.",
@@ -8347,7 +8349,9 @@
   },
   "year": {
     "noGainHeld": "Gegenüber der ersten Messung des Jahres liegt bei keinem beurteilten Test eine Veränderung über deiner üblichen Schwankung.",
-    "toCard": "Jahreskarte ansehen"
+    "toCard": "Jahreskarte ansehen",
+    "heroTitle_one": "{{count}} Messung",
+    "heroTitle_other": "{{count}} Messungen"
   },
   "history": {
     "valuesTitle": "Deine Messwerte",

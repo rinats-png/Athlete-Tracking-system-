@@ -1,5 +1,6 @@
+import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { SportHero } from '@/components/ui/SportHero'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -26,15 +27,37 @@ export function SportAnalysisScreen() {
   const { data } = useAppData()
   const hyrox = useMemo(() => hyroxBreakdown(data.results), [data.results])
   const combat = useMemo(() => combatBreakdown(data.results), [data.results])
+  const [picked, setPicked] = useState<'hyrox' | 'combat' | null>(null)
+  const kind = picked ?? (data.profile.sportCategoryId === 'combat' ? 'combat' : 'hyrox')
 
   return (
     <>
       <ScreenHeader eyebrow={t('sportAnalysis.eyebrow')} title={t('sportAnalysis.title')} intro={t('sportAnalysis.intro')} />
-      {!hyrox && !combat && (
-        <SportHero className="mb-4" testId="analysis-hero" disciplineId={data.profile.disciplineId} categoryId={data.profile.sportCategoryId} chip={t('sportAnalysis.eyebrow')} title={t('sportAnalysis.first')} go={t('sportAnalysis.start')} to="/tests/hyrox_simulation" />
+      {!hyrox && !combat ? (
+        // Noch nichts erfasst: eine Wahl, ein Knopf. Vorgewählt ist die eigene Sportart.
+        <>
+          <SegmentedControl<'hyrox' | 'combat'>
+            className="mb-4"
+            label={t('sportAnalysis.eyebrow')}
+            value={kind}
+            onChange={setPicked}
+            options={[
+              { value: 'hyrox', label: 'HYROX' },
+              { value: 'combat', label: t('sportAnalysis.combatShort') },
+            ]}
+          />
+          <SportHero className="mb-4" testId="analysis-hero" disciplineId={data.profile.disciplineId} categoryId={data.profile.sportCategoryId} chip={t('sportAnalysis.eyebrow')} title={t('sportAnalysis.first')} go={t('sportAnalysis.start')} to={`/tests/${kind === 'combat' ? 'combat_rounds' : 'hyrox_simulation'}`} />
+          <Panel className="mb-4" data-testid={`start-${kind === 'combat' ? 'combat_rounds' : 'hyrox_simulation'}`}>
+            <PanelHeader title={t(`sportAnalysis.${kind}.title`)} />
+            <p className="px-4 py-4 text-[13px] leading-relaxed text-ink-secondary">{t(`sportAnalysis.${kind}.empty`)}</p>
+          </Panel>
+        </>
+      ) : (
+        <>
+          {hyrox ? <HyroxPanels b={hyrox} /> : <StartPanel slug="hyrox_simulation" title={t('sportAnalysis.hyrox.title')} body={t('sportAnalysis.hyrox.empty')} />}
+          {combat ? <CombatPanel b={combat} /> : <StartPanel slug="combat_rounds" title={t('sportAnalysis.combat.title')} body={t('sportAnalysis.combat.empty')} />}
+        </>
       )}
-      {hyrox ? <HyroxPanels b={hyrox} /> : <StartPanel slug="hyrox_simulation" title={t('sportAnalysis.hyrox.title')} body={t('sportAnalysis.hyrox.empty')} />}
-      {combat ? <CombatPanel b={combat} /> : <StartPanel slug="combat_rounds" title={t('sportAnalysis.combat.title')} body={t('sportAnalysis.combat.empty')} />}
       <p className="mb-6 max-w-[62ch] text-[13px] leading-snug text-ink-muted">{t('sportAnalysis.noNorms')}</p>
     </>
   )

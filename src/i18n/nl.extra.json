@@ -2228,7 +2228,8 @@
       "aria": "Acties per ronde als balken",
       "method": "KYDON-regel, niet wetenschappelijk getoetst: Het rondeverval vergelijkt de laatste ronde met de eerste, vanaf drie rondes. Een oordeel is er vanaf zes metingen op verschillende dagen met dezelfde instellingen en alleen als de twee meest recente naar dezelfde kant afwijken, meer dan je gebruikelijke schommeling."
     },
-    "first": "Eerste simulatie"
+    "first": "Eerste simulatie",
+    "combatShort": "Vechtsport"
   },
   "fueling": {
     "chip": {
@@ -3437,7 +3438,8 @@
       "title": "Belasting",
       "compare": "Deze week {{week}} AU, gemiddeld {{mean}} AU in de vier weken ervoor.",
       "noBaseline": "Deze week {{week}} AU. Voor een vergelijking ontbreken gegevens in het dagboek.",
-      "note": "Sessiebelasting volgens Foster, een beschrijving zonder corridor."
+      "note": "Sessiebelasting volgens Foster, een beschrijving zonder corridor.",
+      "empty": "Deze week is nog niets ingevoerd."
     },
     "checkins_one": "Check-in op {{count}} dag.",
     "checkins_other": "Check-in op {{count}} dagen.",
@@ -8347,7 +8349,9 @@
   },
   "year": {
     "noGainHeld": "Vergeleken met de eerste meting van het jaar laat geen beoordeelde test een verandering zien die groter is dan je gebruikelijke variatie.",
-    "toCard": "Jaarkaart bekijken"
+    "toCard": "Jaarkaart bekijken",
+    "heroTitle_one": "{{count}} meting",
+    "heroTitle_other": "{{count}} metingen"
   },
   "history": {
     "valuesTitle": "Je meetwaarden",

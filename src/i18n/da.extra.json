@@ -2228,7 +2228,8 @@
       "aria": "Aktioner pr. runde som søjler",
       "method": "KYDON-regel, ikke videnskabeligt efterprøvet: Rundefaldet sammenligner sidste runde med den første, fra tre runder. En vurdering gives fra seks målinger på forskellige dage med samme forudsætninger og kun, hvis de to seneste afviger til samme side, mere end din sædvanlige variation."
     },
-    "first": "Første simulering"
+    "first": "Første simulering",
+    "combatShort": "Kampsport"
   },
   "fueling": {
     "chip": {
@@ -3437,7 +3438,8 @@
       "title": "Belastning",
       "compare": "Denne uge {{week}} AU, i gennemsnit {{mean}} AU de fire uger før.",
       "noBaseline": "Denne uge {{week}} AU. Der mangler oplysninger i dagbogen til en sammenligning.",
-      "note": "Sessionsbelastning efter Foster, en beskrivelse uden korridor."
+      "note": "Sessionsbelastning efter Foster, en beskrivelse uden korridor.",
+      "empty": "Der er ikke registreret noget i denne uge endnu."
     },
     "checkins_one": "Check-in på {{count}} dag.",
     "checkins_other": "Check-in på {{count}} dage.",
@@ -8347,7 +8349,9 @@
   },
   "year": {
     "noGainHeld": "Sammenlignet med årets første måling viser ingen vurderet test en ændring ud over din sædvanlige variation.",
-    "toCard": "Se årskortet"
+    "toCard": "Se årskortet",
+    "heroTitle_one": "{{count}} måling",
+    "heroTitle_other": "{{count}} målinger"
   },
   "history": {
     "valuesTitle": "Dine målinger",

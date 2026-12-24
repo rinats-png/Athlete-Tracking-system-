@@ -2228,7 +2228,8 @@
       "aria": "Actions per round as bars",
       "method": "KYDON rule, not scientifically reviewed: Round decay compares the last round with the first, from three rounds on. A verdict is given from six measurements on different days with the same settings, and only if the two latest deviate in the same direction by more than your usual variation."
     },
-    "first": "First simulation"
+    "first": "First simulation",
+    "combatShort": "Combat"
   },
   "fueling": {
     "chip": {
@@ -3437,7 +3438,8 @@
       "title": "Load",
       "compare": "This week {{week}} AU, on average {{mean}} AU in the four weeks before.",
       "noBaseline": "This week {{week}} AU. Diary data is missing for a comparison.",
-      "note": "Session load after Foster, a description without a corridor."
+      "note": "Session load after Foster, a description without a corridor.",
+      "empty": "Nothing recorded this week yet."
     },
     "checkins_one": "Check-in on {{count}} day.",
     "checkins_other": "Check-in on {{count}} days.",
@@ -8347,7 +8349,9 @@
   },
   "year": {
     "noGainHeld": "Compared with the first measurement of the year, no judged test shows a change beyond your usual variation.",
-    "toCard": "View your year card"
+    "toCard": "View your year card",
+    "heroTitle_one": "{{count}} measurement",
+    "heroTitle_other": "{{count}} measurements"
   },
   "history": {
     "valuesTitle": "Your results",

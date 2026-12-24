@@ -2228,7 +2228,8 @@
       "aria": "Acciones por asalto en barras",
       "method": "Regla de KYDON, sin revisión científica: La caída por asaltos compara el último asalto con el primero, a partir de tres asaltos. Hay veredicto a partir de seis mediciones en días distintos con las mismas condiciones y solo si las dos más recientes se desvían hacia el mismo lado más que tu variación habitual."
     },
-    "first": "Primera simulación"
+    "first": "Primera simulación",
+    "combatShort": "Combate"
   },
   "fueling": {
     "chip": {
@@ -3437,7 +3438,8 @@
       "title": "Carga",
       "compare": "Esta semana {{week}} UA, de media {{mean}} UA en las cuatro semanas anteriores.",
       "noBaseline": "Esta semana {{week}} UA. Faltan datos en el diario para comparar.",
-      "note": "Carga de sesión según Foster, una descripción sin corredor."
+      "note": "Carga de sesión según Foster, una descripción sin corredor.",
+      "empty": "Todavía no hay nada registrado esta semana."
     },
     "checkins_one": "Check-in en {{count}} día.",
     "checkins_other": "Check-in en {{count}} días.",
@@ -8347,7 +8349,9 @@
   },
   "year": {
     "noGainHeld": "En comparación con la primera medición del año, ningún test evaluado muestra un cambio superior a tu variación habitual.",
-    "toCard": "Ver la tarjeta del año"
+    "toCard": "Ver la tarjeta del año",
+    "heroTitle_one": "{{count}} medición",
+    "heroTitle_other": "{{count}} mediciones"
   },
   "history": {
     "valuesTitle": "Tus mediciones",
