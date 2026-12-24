@@ -3,12 +3,13 @@
 #   D: Commit/Zweig (wird gebaut) oder Ordner eines fertigen Baus (mit index.html).
 #   C ist der unabhängig bewertete Stand: C_ATHLET (001–056) und C_TEAM (098–104).
 #   NUR=001,104-130 begrenzt die Aufnahmen, OHNE_C=1 nimmt die vorhandenen C-Aufnahmen.
-# Bau und Browser laufen hinter einer gemeinsamen Sperre (geteilter Rechner).
+# Bau und Browser laufen hinter einer gemeinsamen Sperre (geteilter Rechner). Für nur einmaliges
+# Anstehen: flock /tmp/kydon-browser.lock env KYDON_SPERRE=/tmp/kydon-innen.lock lauf.sh …
 set -euo pipefail
 WURZEL=$(cd "$(dirname "$0")/../../.." && pwd)
 REF=$(cd "$1" && pwd); mkdir -p "$2"; AUS=$(cd "$2" && pwd); D=${3:-}
 C_ATHLET=${C_ATHLET:-de71aef61}; C_TEAM=${C_TEAM:-6925bdb06}
-PORT=${KYDON_PORT:-4763}; SPERRE=/tmp/kydon-browser.lock
+PORT=${KYDON_PORT:-4763}; SPERRE=${KYDON_SPERRE:-/tmp/kydon-browser.lock}
 case "$AUS/" in "$WURZEL"/*) echo "Ausgabe muss ausserhalb des Repositories liegen"; exit 1;; esac
 MODULE=$(cd "$WURZEL" && node -p "require('path').resolve(require.resolve('vite/package.json'),'../..')")
 
