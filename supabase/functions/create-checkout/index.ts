@@ -17,7 +17,7 @@
 
 // @ts-expect-error — Deno-Modulauflösung; diese Datei läuft nicht im Browser-Bau.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { allowedOrigins, APP_MARK, boughtOnce, checkoutConflict, corsFor, customerFields, customerFor, founderCouponFields, listFor, liveSubscriptions, newestSession, planFamily, priceEnvName, productOf, RUNNING_STATUSES, stripePost, type StripeObject } from '../_shared/stripe.ts'
+import { allowedOrigins, APP_MARK, boughtOnce, checkoutConflict, corsFor, customerFields, customerFor, founderCouponFields, isMissing, listFor, liveSubscriptions, newestSession, planFamily, priceEnvName, productOf, RUNNING_STATUSES, stripeGet, stripePost, type StripeObject } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno steht nur zur Laufzeit der Edge Function bereit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
@@ -102,7 +102,7 @@ Deno.serve(async (req: Request) => {
   if (!account) return json(req, { error: 'checkout_failed' }, 502)
   const family = choice.interval === 'once' ? null : planFamily(choice.product)
   // Bezahlt, aber noch nicht eingetragen: der Anbieter weiss es vor der Datenbank.
-  const running = async (): Promise<'already_owned' | 'use_change_plan' | 'checkout_failed' | null> => {
+  const running = async (): Promise<'already_owned' | 'use_change_plan' | 'checkout_failed' | { portal: string } | null> => {
     if (!family) {
       const bought = await boughtOnce(account.all, userId, choice.product, secretKey)
       return bought === null ? 'checkout_failed' : bought ? 'already_owned' : null
@@ -111,10 +111,17 @@ Deno.serve(async (req: Request) => {
     if (!subs) return 'checkout_failed'
     const live = liveSubscriptions(subs, userId, family, env)
     if (live.length === 0) return null
+    // Unbezahlt oder pausiert: kein Zugang, und change-plan findet nichts zu wechseln. Eine zweite Kasse buchte bei
+    // Nachzahlung doppelt — der Weg ist das Kundenportal beim Anbieter (zahlen oder kündigen).
+    const stuck = live.filter((s) => s.status === 'unpaid' || s.status === 'paused')
+    if (stuck.length === live.length) {
+      const portal = await stripePost('billing_portal/sessions', secretKey, { customer: String((stuck[0] as { customer?: unknown }).customer), return_url: `${back}/profil` })
+      return portal.ok && typeof portal.body.url === 'string' ? { portal: portal.body.url } : 'checkout_failed'
+    }
     return live.some((s) => s.metadata?.product === choice.product) ? 'already_owned' : 'use_change_plan'
   }
   const before = await running()
-  if (before) return json(req, { error: before }, before === 'checkout_failed' ? 502 : 409)
+  if (before) return typeof before === 'object' ? json(req, { url: before.portal }, 200) : json(req, { error: before }, before === 'checkout_failed' ? 502 : 409)
 
   const fields: Record<string, string> = {
     mode: choice.interval === 'once' ? 'payment' : 'subscription',
@@ -149,6 +156,22 @@ Deno.serve(async (req: Request) => {
 
   let res = await stripePost('checkout/sessions', secretKey, withFounder ?? fields)
   if (withFounder && !res.ok) res = await stripePost('checkout/sessions', secretKey, fields)
+  // Den bekannten Kunden gibt es beim Anbieter nicht mehr: einen anderen nehmen oder neu anlegen, sonst scheiterte
+  // jeder weitere Kauf.
+  if (!res.ok && fields.customer && isMissing(res)) {
+    const dead = fields.customer
+    const check = await stripeGet(`customers/${encodeURIComponent(dead)}`, secretKey)
+    if (check.body.deleted === true || isMissing(check)) {
+      const again = await customerFor(userId, email, [], secretKey, dead)
+      if (again) {
+        account.all = again.all.filter((c) => c !== dead)
+        if (account.all.length > 0) {
+          fields.customer = account.all[0]
+          res = await stripePost('checkout/sessions', secretKey, fields)
+        }
+      }
+    }
+  }
   if (!res.ok || typeof res.body.url !== 'string') {
     console.error('create-checkout: Stripe', res.status, (res.body as { error?: { message?: string } }).error?.message ?? '')
     return json(req, { error: 'checkout_failed' }, 502)
@@ -175,6 +198,10 @@ Deno.serve(async (req: Request) => {
   }
   // Eine Kasse, die nicht mehr offen ist, ist vielleicht eben bezahlt worden.
   const after = await running()
+  if (typeof after === 'object' && after) {
+    await expire(own)
+    return json(req, { url: after.portal }, 200)
+  }
   if (after) return giveUp(after, after === 'checkout_failed' ? 502 : 409)
   return json(req, { url: res.body.url }, 200)
 })
