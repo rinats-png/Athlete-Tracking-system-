@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, ChevronLeft, ChevronRight, Trash2 } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Trash2, Plus } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { StatTile } from '@/components/ui/StatTile'
@@ -135,6 +135,21 @@ export function NutritionScreen() {
           {coverage.total > 0 ? t('nutrition.day.coverage', { covered: coverage.covered, total: coverage.total }) : t('nutrition.day.empty')}
         </p>
       </section>
+
+      {/* Die eine Hauptaktion: öffnet die nächste noch leere Mahlzeit dieses Tages. */}
+      <Button
+        variant="primary"
+        size="md"
+        className="mb-3 w-full"
+        onClick={() => {
+          const slot = SLOTS.find((s) => !dayMeals.some((m) => m.slot === s)) ?? 'snack'
+          setAdding(slot)
+          requestAnimationFrame(() => document.querySelector(`[data-testid="meal-${slot}"]`)?.scrollIntoView({ block: 'center' }))
+        }}
+      >
+        {t('nutrition.logMeal')}
+        <Plus size={16} aria-hidden />
+      </Button>
 
       {/* --- Mahlzeiten ------------------------------------------------ */}
       <div className="mb-4 space-y-3">
