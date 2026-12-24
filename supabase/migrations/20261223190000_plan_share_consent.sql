@@ -13,7 +13,8 @@
 --
 -- NACHWEIS (Art. 7 Abs. 1 DSGVO): plan_share_events, nur anfügen. Jede Änderung
 -- schreibt der Auslöser; `set_plan_shares` hält zusätzlich die Fassung des
--- Erklärtexts fest, den die Person gesehen hat. Die Zeilen leben so lange wie
+-- Erklärtexts fest, den die Person gesehen hat, und welche Freigaben sie dabei
+-- berührt hat (`answered`); nur für diese gilt der Eintrag als Antwort. Die Zeilen leben so lange wie
 -- die Zuweisung (Kontolöschung nimmt sie mit). Ob der Nachweis länger aufbewahrt
 -- werden muss, ist eine offene Rechtsfrage.
 --
@@ -36,6 +37,9 @@ create table if not exists public.plan_share_events (
   share_hr          boolean not null,
   share_details     boolean not null,
   details_confirmed boolean not null,
+  -- Wozu die Person sich hier geäussert hat (done, results, hr, details); die übrigen Spalten sind nur der Stand.
+  -- Leer, wenn die Änderung es nicht mitgibt.
+  answered          text[],
   -- Fassung des Erklärtexts; leer, wenn die Änderung sie nicht mitgibt (ältere App, Trainer zieht zurück).
   text_version      text,
   constraint plan_share_events_text_len check (text_version is null or char_length(text_version) <= 40)
@@ -147,22 +151,45 @@ begin
 end;
 $$;
 
--- --- Athlet: alle Freigaben auf einmal, mit der Fassung des Erklärtexts -------------
--- `p_details` leer = zu «Sätze» nichts gesagt (unklarer Bestand bleibt, wie er ist).
+-- --- Athlet: Freigaben ändern, mit der Fassung des Erklärtexts ----------------------
+-- Leer (null) = dazu nichts gesagt, der Stand auf dem Server bleibt. So schaltet ein
+-- älterer Bildschirm nichts wieder ein, was anderswo widerrufen wurde (TRF-a).
+-- «erledigt» aus nimmt alles mit. Einschalten ohne «erledigt» wirkt nicht: false.
 create or replace function public.set_plan_shares(p_id uuid, p_done boolean, p_results boolean, p_hr boolean, p_details boolean, p_text text)
 returns boolean
 language plpgsql
 security definer
 set search_path = public, pg_temp
 as $$
+declare
+  v_p public.plan_assignments%rowtype;
+  v_done boolean;
 begin
-  -- Prüft Konto und Zustand; bei Fremden endet es hier.
-  if not public.set_plan_assignment_share(p_id, p_done, p_results, p_hr) then return false; end if;
-  if p_details is not null then
-    perform public.set_plan_assignment_details(p_id, coalesce(p_done, false) and p_details);
+  if num_nonnulls(p_done, p_results, p_hr, p_details) = 0 then return false; end if;
+  -- Prüft Konto und Zustand; bei Fremden endet es hier. Die Sperre reiht gleichzeitige Änderungen.
+  select p.* into v_p from public.plan_assignments p
+   where p.id = p_id and p.status = 'accepted'
+     and exists (select 1 from public.athletes a where a.id = p.athlete_id and a.user_id = (select auth.uid()))
+   for update;
+  if not found then return false; end if;
+  v_done := coalesce(p_done, v_p.share_done);
+  if p_done is null and not v_done and (coalesce(p_results, false) or coalesce(p_hr, false) or coalesce(p_details, false)) then return false; end if;
+  if num_nonnulls(p_done, p_results, p_hr) > 0
+     and not public.set_plan_assignment_share(p_id, v_done, coalesce(p_results, v_p.share_results), coalesce(p_hr, v_p.share_hr)) then
+    return false;
   end if;
-  insert into public.plan_share_events (assignment_id, share_done, share_results, share_hr, share_details, details_confirmed, text_version)
-  select p.id, p.share_done, p.share_results, p.share_hr, p.share_details, p.share_details_confirmed_at is not null, left(p_text, 40)
+  if p_details is not null then
+    perform public.set_plan_assignment_details(p_id, v_done and p_details);
+  end if;
+  insert into public.plan_share_events (assignment_id, share_done, share_results, share_hr, share_details, details_confirmed, answered, text_version)
+  select p.id, p.share_done, p.share_results, p.share_hr, p.share_details, p.share_details_confirmed_at is not null,
+         array_remove(array[
+           case when p_done is not null then 'done' end,
+           case when p_results is not null then 'results' end,
+           case when p_hr is not null then 'hr' end,
+           case when p_details is not null then 'details' end
+         ], null),
+         left(p_text, 40)
     from public.plan_assignments p where p.id = p_id;
   return true;
 end;

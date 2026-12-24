@@ -38,6 +38,8 @@ export interface Shares {
   results: boolean
   hr: boolean
 }
+/** Was die Person gerade gesagt hat; `null` = dazu nichts, der Stand auf dem Server bleibt. */
+export type SharesSaid = { [K in keyof Shares]: boolean | null }
 export interface LinkedAthlete {
   athleteId: string
   name: string
@@ -115,19 +117,35 @@ export async function setShares(id: string, shares: Shares): Promise<AssignResul
 export const SHARE_TEXT_VERSION = '2026-12-23'
 
 /**
- * Athlet: alle Freigaben setzen, mit Nachweis. `details: null` = dazu nichts
- * gesagt, der Stand bleibt. Kennt der Server die Funktion noch nicht, gehen die
- * beiden alten Aufrufe raus.
+ * Athlet: Freigaben setzen, mit Nachweis. `null` = dazu nichts gesagt, der
+ * Stand auf dem Server bleibt: Der Bildschirm kann älter sein, und was anderswo
+ * widerrufen wurde, darf nicht wieder angehen (TRF-a). `value: false` = wirkt
+ * nicht (z. B. «erledigt» inzwischen aus). Kennt der Server die Funktion noch
+ * nicht, gehen die alten Aufrufe raus, ergänzt um den frisch gelesenen Stand.
  */
-export async function setAllShares(id: string, shares: Shares, details: boolean | null): Promise<AssignResult<boolean>> {
+export async function setAllShares(id: string, shares: SharesSaid, details: boolean | null): Promise<AssignResult<boolean>> {
   const r = await ready()
   if (!r.supabase) return fail(r.error)
   const { data, error } = await r.supabase.rpc('set_plan_shares', { p_id: id, p_done: shares.done, p_results: shares.results, p_hr: shares.hr, p_details: details, p_text: SHARE_TEXT_VERSION })
   if (!error) return { ok: true, value: data === true }
   if (error.code !== 'PGRST202') return fail('failed')
-  const base = await setShares(id, shares)
-  if (!base.ok || !base.value || details === null) return base
-  return setDetailsShare(id, shares.done && details)
+  const { done, results, hr } = shares
+  const baseSaid = done !== null || results !== null || hr !== null
+  let full: Shares
+  if (done !== null && results !== null && hr !== null) full = { done, results, hr }
+  else {
+    const now = await fetchMyAssignments()
+    if (!now.ok) return now
+    const a = now.value.find((x) => x.id === id && x.status === 'accepted')
+    if (!a) return { ok: true, value: false }
+    full = { done: done ?? a.shareDone, results: results ?? a.shareResults, hr: hr ?? a.shareHr }
+    if (!full.done && done === null && (results || hr || details)) return { ok: true, value: false }
+  }
+  if (baseSaid) {
+    const base = await setShares(id, full)
+    if (!base.ok || !base.value) return base
+  }
+  return details === null ? { ok: true, value: baseSaid } : setDetailsShare(id, full.done && details)
 }
 
 /**

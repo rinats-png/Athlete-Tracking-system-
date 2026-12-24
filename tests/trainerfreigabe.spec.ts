@@ -113,6 +113,41 @@ test.describe('TRF-1: Datenbank', () => {
     expect(zuweisung(PLAN.alt)).toBe('t|f|f|f')
     expect(q(`select share_details from public.plan_share_events where assignment_id = '${PLAN.alt}' order by id desc limit 1`)).toBe('f')
   })
+
+  // TRF-a: der Bildschirm ist älter als der Server; gesendet wird nur, was berührt wurde.
+  const teil = (done: string, results: string, hr: string, details: string, wer = ATHLET) =>
+    als(wer, `select public.set_plan_shares('${PLAN.alt}', ${done}, ${results}, ${hr}, ${details}, 'fassung-2')`)
+  const nachweis = () => als(ATHLET, `select share_done, share_results, share_hr, share_details, answered from public.plan_share_events where assignment_id = '${PLAN.alt}' order by id desc limit 1`)
+
+  test('nur der berührte Haken ändert sich; der Nachweis nennt ihn und belebt Widerrufenes nicht', () => {
+    teil('true', 'true', 'true', 'true')
+    expect(zuweisung(PLAN.alt)).toBe('t|t|t|t')
+    expect(teil('null', 'null', 'false', 'null')).toBe('t')
+    expect(zuweisung(PLAN.alt)).toBe('t|t|f|t')
+    expect(teil('null', 'null', 'null', 'false')).toBe('t')
+    expect(zuweisung(PLAN.alt)).toBe('t|t|f|f')
+    expect(nachweis()).toBe('t|t|f|f|{details}')
+    expect(teil('null', 'false', 'null', 'null')).toBe('t')
+    expect(zuweisung(PLAN.alt)).toBe('t|f|f|f')
+    expect(teil('null', 'null', 'null', 'true')).toBe('t')
+    expect(nachweis()).toBe('t|f|f|t|{details}')
+  })
+
+  test('«Erledigt» anderswo widerrufen: ein anderer Haken schaltet es nicht wieder ein und meldet, dass er nicht wirkt', () => {
+    expect(teil('false', 'null', 'null', 'null')).toBe('t')
+    expect(zuweisung(PLAN.alt)).toBe('f|f|f|f')
+    const vorher = q('select count(*) from public.plan_share_events')
+    for (const an of [['null', 'true', 'null', 'null'], ['null', 'null', 'true', 'null'], ['null', 'null', 'null', 'true'], ['null', 'null', 'null', 'null']]) expect(teil(an[0], an[1], an[2], an[3])).toBe('f')
+    expect(q('select count(*) from public.plan_share_events'), 'nichts geändert, nichts vermerkt').toBe(vorher)
+    expect(teil('null', 'null', 'null', 'false')).toBe('t')
+    expect(teil('true', 'null', 'null', 'null')).toBe('t')
+    expect(zuweisung(PLAN.alt)).toBe('t|f|f|f')
+  })
+
+  test('Teilantwort: Fremde und Trainer bewirken nichts', () => {
+    for (const wer of [FREMD, TRAINER]) expect(teil('null', 'null', 'true', 'null', wer)).toBe('f')
+    expect(zuweisung(PLAN.alt)).toBe('t|f|f|f')
+  })
 })
 
 // --- Oberfläche ---------------------------------------------------------------
@@ -122,7 +157,7 @@ const USER = { id: ATHLET, email: 'pruef@baseline.test' }
 const PAYLOAD = { format: 'kydon-plan', version: 1, name: 'Vom Trainer', weeks: 4, phase: 'BUILD', sessions: [{ day: 2, intent: 'MAX_STRENGTH', title: 'Beine', note: '', minutes: 60, ruleId: null, exercises: [] }] }
 const zeile = (over = {}) => ({ id: AID, athlete_id: 'ath-1', name: 'Vom Trainer', status: 'offered', share_done: false, share_results: false, share_hr: false, share_details: false, share_details_confirmed_at: null, created_at: '2026-10-05T08:00:00Z', payload: PAYLOAD, ...over })
 
-async function angemeldet(page: Page, offers: unknown[], alterServer = false) {
+async function angemeldet(page: Page, offers: unknown[], alterServer = false, antwort: () => boolean = () => true) {
   const calls: { rpc: string; body: Record<string, unknown> }[] = []
   await page.addInitScript((u) => {
     localStorage.setItem('kydon.auth', JSON.stringify({ access_token: 'stub', token_type: 'bearer', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, refresh_token: 'stub', user: u }))
@@ -135,7 +170,7 @@ async function angemeldet(page: Page, offers: unknown[], alterServer = false) {
     if (rpc) {
       calls.push({ rpc, body: JSON.parse(route.request().postData() ?? '{}') })
       if (alterServer && rpc === 'set_plan_shares') return json({ code: 'PGRST202', message: 'nicht vorhanden' }, 404)
-      return json(true)
+      return json(rpc === 'set_plan_shares' ? antwort() : true)
     }
     if (url.includes('/rest/v1/plan_assignments')) return json(url.includes('status=in.') ? offers : [])
     return json([])
@@ -195,12 +230,12 @@ test.describe('TRF-1: Oberfläche', () => {
     await expect(page.getByTestId('share-details')).not.toBeChecked()
     await page.getByTestId('share-results').click()
     await expect(page.getByTestId('share-results')).toBeChecked()
-    expect(calls.filter((c) => c.rpc === 'set_plan_shares').pop()!.body).toMatchObject({ p_results: true, p_details: null })
+    expect(calls.filter((c) => c.rpc === 'set_plan_shares').pop()!.body).toMatchObject({ p_done: null, p_results: true, p_hr: null, p_details: null })
     expect(calls.some((c) => c.rpc === 'set_plan_assignment_details')).toBe(false)
     await page.getByTestId('share-details-keep').click()
     await expect(page.getByTestId('share-details-unclear')).toHaveCount(0)
     await expect(page.getByTestId('share-details')).toBeChecked()
-    expect(calls.filter((c) => c.rpc === 'set_plan_shares').pop()!.body).toMatchObject({ p_details: true })
+    expect(calls.filter((c) => c.rpc === 'set_plan_shares').pop()!.body).toMatchObject({ p_done: null, p_results: null, p_hr: null, p_details: true })
   })
 
   test('unklare Bestandsfreigabe: ablehnen widerruft', async ({ page }) => {
@@ -208,6 +243,33 @@ test.describe('TRF-1: Oberfläche', () => {
     await mitBlock(page)
     await page.getByTestId('share-details-stop').click()
     await expect(page.getByTestId('share-details-unclear')).toHaveCount(0)
-    expect(calls.filter((c) => c.rpc === 'set_plan_shares').pop()!.body).toMatchObject({ p_done: true, p_details: false })
+    expect(calls.filter((c) => c.rpc === 'set_plan_shares').pop()!.body).toMatchObject({ p_done: null, p_results: null, p_hr: null, p_details: false })
+  })
+
+  test('«Erledigt» anderswo widerrufen: Einschalten hier wird abgelehnt, gemeldet, und der Bildschirm zeigt den Stand des Servers', async ({ page }) => {
+    const stand = zeile({ status: 'accepted', share_done: true })
+    await angemeldet(page, [stand], false, () => stand.share_done)
+    await mitBlock(page)
+    await expect(page.getByTestId('share-done')).toBeChecked()
+    stand.share_done = false
+    await page.getByTestId('share-hr').click()
+    await expect(page.getByTestId('shares-message')).toBeVisible()
+    await expect(page.getByTestId('share-done')).not.toBeChecked()
+    await expect(page.getByTestId('share-hr')).not.toBeChecked()
+  })
+
+  test('alter Server: Teiländerung geht vom frischen Stand aus, nicht vom Bildschirm; «Sätze» allein lässt die anderen in Ruhe', async ({ page }) => {
+    const stand = zeile({ status: 'accepted', share_done: true, share_results: true, share_hr: true, share_details: true, share_details_confirmed_at: undefined })
+    const calls = await angemeldet(page, [stand], true)
+    await mitBlock(page)
+    await expect(page.getByTestId('share-hr')).toBeChecked()
+    stand.share_hr = false // anderswo widerrufen
+    await page.getByTestId('share-results').click()
+    await expect(page.getByTestId('share-results')).not.toBeChecked()
+    expect(calls.filter((c) => c.rpc === 'set_plan_assignment_share').map((c) => c.body)).toEqual([{ p_id: AID, p_done: true, p_results: false, p_hr: false }])
+    await page.getByTestId('share-details').click()
+    await expect(page.getByTestId('share-details')).not.toBeChecked()
+    expect(calls.filter((c) => c.rpc === 'set_plan_assignment_share')).toHaveLength(1)
+    expect(calls.filter((c) => c.rpc === 'set_plan_assignment_details').map((c) => c.body)).toEqual([{ p_id: AID, p_on: false }])
   })
 })

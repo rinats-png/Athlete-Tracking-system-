@@ -1,14 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { planAssignEnabled } from '@/lib/planAssign'
-import { fetchMyAssignments, setAllShares, type Shares } from '@/lib/supabase/planAssign'
+import { fetchMyAssignments, setAllShares, type Shares, type SharesSaid } from '@/lib/supabase/planAssign'
 import { syncAssignedCompletions } from '@/lib/assignSync'
 import type { StoredTrainingBlock } from '@/lib/store/localStore'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { isMinor } from '@/domain/minor'
 import { cn } from '@/lib/utils'
 import { localDay } from '@/domain/diary'
+
+const OFF: Shares = { done: false, results: false, hr: false }
+const UNSAID: SharesSaid = { done: null, results: null, hr: null }
 
 /** Freigaben des Athleten für einen zugewiesenen Block: jederzeit änderbar, Widerruf wirkt sofort. */
 export function AssignmentShares({ block }: { block: StoredTrainingBlock }) {
@@ -23,18 +26,21 @@ export function AssignmentShares({ block }: { block: StoredTrainingBlock }) {
   const { data } = useAppData()
   const minor = isMinor(data.profile.birthDate, localDay())
 
+  /** Den Stand vom Server zeigen. */
+  const load = useCallback(async (alive: () => boolean = () => true) => {
+    const r = await fetchMyAssignments()
+    if (!alive() || !r.ok) return
+    const a = r.value.find((x) => x.id === id && x.status === 'accepted')
+    if (!a) return
+    setLocal({ done: a.shareDone, results: a.shareResults, hr: a.shareHr })
+    setDetails(a.shareDetails)
+    setUnclear(a.detailsUnclear)
+  }, [id])
+
   useEffect(() => {
     if (!planAssignEnabled() || !id) return
     let alive = true
-    void fetchMyAssignments().then((r) => {
-      if (!alive || !r.ok) return
-      const a = r.value.find((x) => x.id === id && x.status === 'accepted')
-      if (a) {
-        setLocal({ done: a.shareDone, results: a.shareResults, hr: a.shareHr })
-        setDetails(a.shareDetails)
-        setUnclear(a.detailsUnclear)
-      }
-    })
+    void load(() => alive)
     // Nachmelden, was ohne Netz liegen blieb.
     void syncAssignedCompletions(block)
     return () => {
@@ -45,23 +51,29 @@ export function AssignmentShares({ block }: { block: StoredTrainingBlock }) {
 
   if (!planAssignEnabled() || !id || !shares) return null
 
+  const failed = (stale: boolean) => {
+    setMessage(t('offers.failed'))
+    // Der Server hat abgelehnt: der Bildschirm ist älter als er.
+    if (stale) void load()
+  }
+
+  // Gesendet wird nur der berührte Haken: die anderen können anderswo widerrufen sein (TRF-a).
   const change = async (key: keyof Shares) => {
-    const next = { ...shares, [key]: !shares[key] }
-    if (!next.done) Object.assign(next, { done: false, results: false, hr: false })
-    const r = await setAllShares(id, next, next.done ? (unclear ? null : details) : false)
-    if (!r.ok || !r.value) return setMessage(t('offers.failed'))
+    const on = !shares[key]
+    const allOff = key === 'done' && !on
+    const r = await setAllShares(id, allOff ? OFF : { ...UNSAID, [key]: on }, allOff ? false : null)
+    if (!r.ok || !r.value) return failed(r.ok)
     setMessage(null)
-    setLocal(next)
-    if (!next.done) {
+    setLocal((s) => (allOff || !s ? OFF : { ...s, [key]: on }))
+    if (allOff) {
       setDetails(false)
       setUnclear(false)
-    }
-    if (next.done) void syncAssignedCompletions(block)
+    } else void syncAssignedCompletions(block)
   }
 
   const chooseDetails = async (on: boolean) => {
-    const r = await setAllShares(id, shares, on)
-    if (!r.ok || !r.value) return setMessage(t('offers.failed'))
+    const r = await setAllShares(id, UNSAID, on)
+    if (!r.ok || !r.value) return failed(r.ok)
     setMessage(null)
     setDetails(on)
     setUnclear(false)

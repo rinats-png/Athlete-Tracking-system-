@@ -418,7 +418,7 @@ test.describe('Zuweisung: Verschiebungen und Sätze — Bildschirme', () => {
     await page.getByTestId('share-details').click()
     await expect(page.getByTestId('share-details')).not.toBeChecked()
     const rpc = calls.filter((c) => c.url.includes('/rpc/set_plan_shares')).pop()!
-    expect(JSON.parse(rpc.body!)).toMatchObject({ p_id: AID, p_done: true, p_details: false })
+    expect(JSON.parse(rpc.body!)).toMatchObject({ p_id: AID, p_done: null, p_results: null, p_hr: null, p_details: false })
   })
 
   test('Athlet: ohne Freigabe gehen keine Sätze und keine Verschiebungen raus', async ({ page }) => {
