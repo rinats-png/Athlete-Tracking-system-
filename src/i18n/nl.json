@@ -2303,6 +2303,7 @@
   },
   "coachToday": {
     "actions": {
+      "team": "Team beheren",
       "report": "Groepsrapport",
       "review": "Atleten bekijken",
       "testDay": "Testdag plannen",
