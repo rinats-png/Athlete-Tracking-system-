@@ -1,3 +1,4 @@
+import { SportHero } from '@/components/ui/SportHero'
 import { unvaluedAxis } from '@/domain/uncounted'
 import { basisSummary } from '@/domain/performanceView'
 import { basisLine } from '@/features/shared/basisLine'
@@ -188,6 +189,10 @@ export function ReportScreen() {
           <Printer size={15} aria-hidden />
           {t('report.print')}
         </Button>
+      </div>
+
+      <div className="no-print mb-4">
+        <SportHero testId="report-hero" disciplineId={data.profile.disciplineId} categoryId={data.profile.sportCategoryId} chip={assessment ? formatDate(assessment.performedOn, locale) : t('report.profileTitle')} title={athlete} titleAs="p" sub={pick(discipline?.name, locale)} />
       </div>
 
       <p className="no-print mb-5 rounded-[var(--radius-md)] bg-surface-sunken px-4 py-3 text-[12px] leading-relaxed text-ink-secondary">
