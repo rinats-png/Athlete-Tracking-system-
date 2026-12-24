@@ -62,6 +62,7 @@ import { deviceAccount } from '@/lib/deviceAccount'
 import { onPendingReportsChange, ownPendingReports, readPendingReports, writePendingReports } from '@/lib/pendingReports'
 import { draftHasPain, hasPainTick, setPainTick, untickPain } from '@/features/plan/painTick'
 import type { TickUnit } from '@/domain/pendingReport'
+import { RecentWorkouts } from '@/features/plan/RecentWorkouts'
 
 /**
  * Session Player: führt durch die Einheit des Tages. Läuft ohne Netz. Für
@@ -380,8 +381,9 @@ function SessionPlayer() {
   if (!block) return <EmptyScreen eyebrow={t('planHub.eyebrow')} title={t('player.title')} body={t('player.noBlock')} to="/plan/block" go={t('player.toBlock')}>
     {/* Ohne Block muss niemand leer weiter: die eigene Einheit ist einen Tipp entfernt. */}
     <Link to="/plan/frei/neu" className="mt-2 flex min-h-12 w-full items-center justify-center rounded-pill bg-accent-quiet px-6 py-2 text-center text-[15px] font-semibold text-accent-text">{t('start.build')}</Link>
+    <RecentWorkouts testId="player-recent" />
   </EmptyScreen>
-  if (!session || !occurrence) return <EmptyScreen eyebrow={t('planHub.eyebrow')} title={t('player.title')} body={t('player.none')} to="/plan/block" go={t('player.toBlock')} />
+  if (!session || !occurrence) return <EmptyScreen eyebrow={t('planHub.eyebrow')} title={t('player.title')} body={t('player.none')} to="/plan/block" go={t('player.toBlock')}><RecentWorkouts testId="player-recent" /></EmptyScreen>
 
   const toggle = (openStage = true) => {
     if (steps.length === 0) return
