@@ -322,8 +322,8 @@ export default function App() {
     const diese = ++wahl.current
     const weiter = () => {
       if (diese !== wahl.current) return
-    writeMode(next)
-    setMode(next)
+      writeMode(next)
+      setMode(next)
     }
     if (next !== 'demo') return weiter()
     // Kommt der Beispielsatz nicht an, bleibt die Auswahl stehen.
