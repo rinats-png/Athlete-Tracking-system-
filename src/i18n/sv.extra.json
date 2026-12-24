@@ -4580,8 +4580,7 @@
     "invalid": "{{field}}: endast {{min}} till {{max}}. Inget har ändrats, setet är fortfarande öppet.",
     "missing": "Ett värde saknas ({{field}}). Setet är fortfarande öppet och räknas först när du fyller i det.",
     "title": "Setlogg",
-    "count": "Loggade set: {{n}}",
-    "note": "Bocka av ett set när det är gjort. Förifyllda värden räknas först när de är bockade.",
+    "note": "Streckat är planerat, fyllt är bekräftat. Här kan du komplettera och bocka av.",
     "rest": "Vila",
     "restSkip": "Hoppa över",
     "last": "Förra gången ({{day}}): {{sets}}",
@@ -4691,6 +4690,19 @@
       "exercise": "Högst {{max}} set per övning.",
       "delete": "Ta först bort ett set för att lägga till ett nytt.",
       "session": "Högst {{max}} set per pass. Starta ett nytt pass för fler set."
+    },
+    "confirm": "Bekräfta set",
+    "today": "Registrerat i dag",
+    "ofTotal": "av {{n}}",
+    "prefilled": "Siffrorna är förifyllda. Setet räknas först när du bekräftar det.",
+    "all": "Alla set",
+    "fl": {
+      "weightKg": "Vikt i kg",
+      "reps": "Repetitioner",
+      "rir": "Reserv (RIR)",
+      "rpe": "Ansträngning (RPE)",
+      "durationS": "Tid i sek.",
+      "distanceM": "Sträcka i m"
     }
   },
   "fit": {

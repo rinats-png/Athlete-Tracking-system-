@@ -167,7 +167,7 @@ export function SetStage({ safety = null, name, order, ofParts, setN, setOf, don
       </div>
 
       <button type="button" onClick={() => { setOnSmall(false); onDone() }} data-testid="setlog-stage-done" className={cn('k-action mt-4 flex min-h-16 shrink-0 items-center justify-center gap-2 text-[18px] font-semibold', STAGE_COL)}>
-        <Check size={22} aria-hidden />{t('workout.focus.done')}
+        <Check size={22} aria-hidden />{t('setlog.confirm')}
       </button>
       {locked && <LockLayer onUnlock={() => setLocked(false)} />}
     </div>

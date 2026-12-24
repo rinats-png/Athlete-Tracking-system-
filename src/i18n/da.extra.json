@@ -4580,8 +4580,7 @@
     "invalid": "{{field}}: kun {{min}} til {{max}}. Intet er ændret, sættet er stadig åbent.",
     "missing": "Der mangler en værdi ({{field}}). Sættet er stadig åbent og tæller først, når du udfylder den.",
     "title": "Sætlog",
-    "count": "Loggede sæt: {{n}}",
-    "note": "Sæt flueben, når sættet er lavet. Forudfyldte tal tæller først med flueben.",
+    "note": "Stiplet er planlagt, udfyldt er bekræftet. Her kan du tilføje og krydse af.",
     "rest": "Pause",
     "restSkip": "Spring over",
     "last": "Sidste gang ({{day}}): {{sets}}",
@@ -4691,6 +4690,19 @@
       "exercise": "Højst {{max}} sæt pr. øvelse.",
       "delete": "Slet først et sæt for at tilføje et nyt.",
       "session": "Højst {{max}} sæt pr. træning. Start en ny træning til flere sæt."
+    },
+    "confirm": "Bekræft sæt",
+    "today": "Registreret i dag",
+    "ofTotal": "af {{n}}",
+    "prefilled": "Tallene er udfyldt på forhånd. Sættet tæller først, når du bekræfter det.",
+    "all": "Alle sæt",
+    "fl": {
+      "weightKg": "Vægt i kg",
+      "reps": "Gentagelser",
+      "rir": "Reserve (RIR)",
+      "rpe": "Anstrengelse (RPE)",
+      "durationS": "Varighed i sek.",
+      "distanceM": "Distance i m"
     }
   },
   "fit": {

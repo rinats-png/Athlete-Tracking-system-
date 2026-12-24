@@ -4580,8 +4580,7 @@
     "invalid": "{{field}}: bare {{min}} til {{max}}. Ingenting er endret, settet er fortsatt åpent.",
     "missing": "Det mangler en verdi ({{field}}). Settet er fortsatt åpent og teller først når du fyller den ut.",
     "title": "Settlogg",
-    "count": "Loggede sett: {{n}}",
-    "note": "Kryss av et sett når det er gjort. Forhåndsutfylte tall teller først når de er krysset av.",
+    "note": "Stiplet er planlagt, fylt er bekreftet. Her kan du legge til og krysse av.",
     "rest": "Pause",
     "restSkip": "Hopp over",
     "last": "Forrige gang ({{day}}): {{sets}}",
@@ -4691,6 +4690,19 @@
       "exercise": "Høyst {{max}} sett per øvelse.",
       "delete": "Slett et sett først for å legge til et nytt.",
       "session": "Høyst {{max}} sett per økt. Start en ny økt for flere sett."
+    },
+    "confirm": "Bekreft sett",
+    "today": "Registrert i dag",
+    "ofTotal": "av {{n}}",
+    "prefilled": "Tallene er forhåndsutfylt. Settet teller først når du bekrefter det.",
+    "all": "Alle sett",
+    "fl": {
+      "weightKg": "Vekt i kg",
+      "reps": "Repetisjoner",
+      "rir": "Reserve (RIR)",
+      "rpe": "Anstrengelse (RPE)",
+      "durationS": "Varighet i sek.",
+      "distanceM": "Distanse i m"
     }
   },
   "fit": {
