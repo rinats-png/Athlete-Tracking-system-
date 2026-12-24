@@ -461,15 +461,15 @@ ${quellenZeilen.join('\n')}
 - Fremdprüfung A: Nachprüfung über 41 Ansichten. Die frühere Zählung (28) ist ersetzt und wird nicht gezählt.
 - Fremdprüfung B: 21 Prüffälle grün. Bei den offenen Ansichten steht das Urteil zur Begründung.
 - Rolle: der Bereich aus ANSICHTEN-106. Die Quelle nennt keine eigene Rollenangabe.
-- Referenzdatei: nur der Dateiname im privaten Referenzordner (Ordner \`before\`). Bilder sind nicht eingebunden. \`D\`/\`P\`/\`T\` sind Varianten, nur wo es sie gibt.
+- Referenz: nur der Dateiname im privaten Referenzordner (\`ref/inhalt/after\`, \`NNN.webp\`). Bilder sind nicht eingebunden. \`D\`/\`P\`/\`T\` sind Varianten, nur wo es sie gibt. Maßgeblich sind \`Ansichten.json\` (106 Einträge) und \`after/NNN.webp\`; die Angaben «Referenzbild» in ANSICHTEN-106 sind veraltet und werden nur übernommen.
 - Komponenten und Screenshot: in keiner Quelle angegeben.
 - Integration: laut ANSICHTEN-106 ist bisher keine Ansicht in \`cloud/integration\`.
 - Abnahme: vergibt nur der Betreiber. Es liegt keine Abnahme vor.
-- Die Angabe «Referenzbild» aus ANSICHTEN-106 ist übernommen. Sie passt nicht zur Dateiliste des privaten Referenzordners; beides steht getrennt in der Matrix, ohne Auflösung.
 
 ## Zusammenfassung
 
 - Zeilen: ${sum.ansichten} (Nummern 001–106, lückenlos)
+- Ansichten ohne Referenz: ${zeilen.filter((z) => z[4] === 'unbekannt').length}
 - Stand laut ANSICHTEN-106: ${Object.entries(standZaehl).map(([k, v]) => `${k} ${v}`).join(', ')}
 - Früherer Versuch, Teil A: design-a ${sum.teilA1} Ansichten, abnahme-design-a ${sum.teilA2} Ansichten
 - Früherer Versuch, Teil B: design-b ${sum.teilB1} Ansichten, abnahme-design-b ${sum.teilB2} Ansichten
@@ -480,7 +480,7 @@ ${quellenZeilen.join('\n')}
 
 ## Matrix
 
-| ID | Name | Rolle | Route | Referenzdatei | Bearbeiter | Komponenten | Umsetzungsstand | Abweichungen | Prüfstatus | Screenshot | Mängel | Integration | Abnahme |
+| ID | Name | Rolle | Route | Referenz | Bearbeiter | Komponenten | Umsetzungsstand | Abweichungen | Prüfstatus | Screenshot | Mängel | Integration | Abnahme |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 `;
 

@@ -5,7 +5,7 @@ Erzeugt von `scripts/cloud/matrix106.mjs`. Nicht von Hand ändern, sondern neu e
 
 ## Quellen
 
-- `docs/design/ANSICHTEN-106.md` (lokal, Basis `e5c833681`)
+- `docs/design/ANSICHTEN-106.md` (lokal, Basis `dda623f5e`)
 - `origin/cloud/design-a` (Commit `fb1ef8cc8`): `docs/design/STAND-A.md`
 - `origin/cloud/abnahme-design-a` (Commit `08c5278a7`): `docs/design/STAND-A.md`
 - `origin/cloud/design-b` (Commit `6925bdb06`): `docs/design/STAND-B.md`
@@ -22,15 +22,15 @@ Erzeugt von `scripts/cloud/matrix106.mjs`. Nicht von Hand ändern, sondern neu e
 - Fremdprüfung A: Nachprüfung über 41 Ansichten. Die frühere Zählung (28) ist ersetzt und wird nicht gezählt.
 - Fremdprüfung B: 21 Prüffälle grün. Bei den offenen Ansichten steht das Urteil zur Begründung.
 - Rolle: der Bereich aus ANSICHTEN-106. Die Quelle nennt keine eigene Rollenangabe.
-- Referenzdatei: nur der Dateiname im privaten Referenzordner (Ordner `before`). Bilder sind nicht eingebunden. `D`/`P`/`T` sind Varianten, nur wo es sie gibt.
+- Referenz: nur der Dateiname im privaten Referenzordner (`ref/inhalt/after`, `NNN.webp`). Bilder sind nicht eingebunden. `D`/`P`/`T` sind Varianten, nur wo es sie gibt. Maßgeblich sind `Ansichten.json` (106 Einträge) und `after/NNN.webp`; die Angaben «Referenzbild» in ANSICHTEN-106 sind veraltet und werden nur übernommen.
 - Komponenten und Screenshot: in keiner Quelle angegeben.
 - Integration: laut ANSICHTEN-106 ist bisher keine Ansicht in `cloud/integration`.
 - Abnahme: vergibt nur der Betreiber. Es liegt keine Abnahme vor.
-- Die Angabe «Referenzbild» aus ANSICHTEN-106 ist übernommen. Sie passt nicht zur Dateiliste des privaten Referenzordners; beides steht getrennt in der Matrix, ohne Auflösung.
 
 ## Zusammenfassung
 
 - Zeilen: 106 (Nummern 001–106, lückenlos)
+- Ansichten ohne Referenz: 0
 - Stand laut ANSICHTEN-106: geprüft 7, zurückgestellt 8, offen 84, gebaut 7
 - Früherer Versuch, Teil A: design-a 63 Ansichten, abnahme-design-a 63 Ansichten
 - Früherer Versuch, Teil B: design-b 48 Ansichten, abnahme-design-b 48 Ansichten
@@ -41,7 +41,7 @@ Erzeugt von `scripts/cloud/matrix106.mjs`. Nicht von Hand ändern, sondern neu e
 
 ## Matrix
 
-| ID | Name | Rolle | Route | Referenzdatei | Bearbeiter | Komponenten | Umsetzungsstand | Abweichungen | Prüfstatus | Screenshot | Mängel | Integration | Abnahme |
+| ID | Name | Rolle | Route | Referenz | Bearbeiter | Komponenten | Umsetzungsstand | Abweichungen | Prüfstatus | Screenshot | Mängel | Integration | Abnahme |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 001 | Start für Athleten | Start & profil | / | 001.webp, D001.webp, P001.webp, T001.webp | unbekannt (in keiner Teil-Datei genannt) | unbekannt (in den Quellen nicht angegeben) | ANSICHTEN-106: Stand «geprüft», Referenzbild «gesehen»; früherer Versuch: keine Angabe | unbekannt | nicht in den Fremdprüfungen A/B erfasst | unbekannt (in den Quellen nicht angegeben) | ANSICHTEN-106: nicht bestanden: «Erste Messung» trotz früherer; behoben, Nachprüfung läuft. Motiv statt Foto, Testzeilen höher | nein (ANSICHTEN-106: bisher keine integriert) | nein (keine Abnahme dokumentiert) |
 | 002 | Testauswahl | Diagnostik | /diagnostik | 002.webp, D002.webp, P002.webp, T002.webp | Designumsetzung Teil A: Athlet, Diagnostik, Ergebnisse, Profil | unbekannt (in den Quellen nicht angegeben) | ANSICHTEN-106: Stand «geprüft», Referenzbild «gesehen»; früherer Versuch, gegen Original ungeprüft: design-a «umgesetzt»; abnahme-design-a «umgesetzt» | ANSICHTEN-106: bestanden mit Mängeln; behoben, Nachprüfung läuft. Motive statt Personenfotos | Fremdprüfung A (Nachprüfung, nur Chromium, 390 px hell): umgesetzt | unbekannt (in den Quellen nicht angegeben) | keine in den Quellen dokumentiert | nein (ANSICHTEN-106: bisher keine integriert) | nein (keine Abnahme dokumentiert) |
