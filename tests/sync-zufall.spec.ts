@@ -250,9 +250,12 @@ async function play(seed: number): Promise<string[]> {
     } else if (what < 0.45) {
       d.act((x) => ({ ...x, athletes: [...x.athletes, person(`u-${++n}`, `N${n}`)] }))
     } else if (what < 0.48 && a.id !== 'athlete-1' && d.data.athletes.length > 1) {
-      buried.add(a.id)
-      human.add(a.id)
       d.removeAthlete(a.id)
+      // Schloss die Seite zwischen Löschvermerk und Bestand, ist die Person noch da, und jeder sieht sie: nichts gelöscht.
+      if (!d.athlete(a.id)) {
+        buried.add(a.id)
+        human.add(a.id)
+      }
     } else if (what < 0.61) {
       // Ein Tag im Tagebuch oder ein Körperwert: eintragen, ein Feld leeren, ganz löschen.
       const day = days ? '2026-12-05' : pick(['2026-12-05', '2026-12-06'])
@@ -691,3 +694,17 @@ for (const [saat, art] of [
   test(`behoben, Startwert ${saat}: ${art}`, async () => {
     expect(await play(saat)).toEqual([])
   })
+
+/** Das Buch selbst: «Person behalten» hebt die Löschung der ganzen Person auf, aber kein einzeln geleertes Feld. */
+for (const ganz of [true, false]) {
+  test(`Buch: ${ganz ? 'Person gelöscht' : 'nur der Wert geleert'}, anderswo «Person behalten», der Wert kommt zurück: ${ganz ? 'kein Verlust' : 'gemeldet'}`, () => {
+    const ort = 'u-1/biometrics/2026-12-05/bodyWeightKg'
+    const [voll, ohne, weg] = [new Map([['u-1/athlete//name', '"Anna"'], [ort, '71']]), new Map([['u-1/athlete//name', '"Anna"']]), new Map<string, string>()]
+    const buch = new Getippt()
+    buch.tippt(1, ohne, voll)
+    buch.tippt(1, voll, ganz ? weg : ohne)
+    const frage = { athleteId: 'u-1', area: 'person', id: 'u-1', fields: [], theirs: null, mineGone: false } as unknown as Conflict
+    buch.antwortet(2, frage, 'hier', ohne, ohne, ganz ? weg : ohne, 'u-1')
+    expect(buch.verloren(voll)).toHaveLength(ganz ? 0 : 1)
+  })
+}
