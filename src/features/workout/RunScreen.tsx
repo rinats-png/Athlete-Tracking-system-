@@ -11,6 +11,8 @@ import { measuredMinutes, workoutElapsedS } from '@/domain/activeWorkout'
 import { safeBack } from '@/domain/sessionStart'
 import { resultFields, totalReps, type WorkoutResult } from '@/domain/workoutResult'
 import { RUN_IMAGE } from '@/data/visuals'
+import { PhotoCard } from '@/components/ui/PhotoCard'
+import { testThumbImage } from '@/data/testImages'
 import { formatClock } from '@/domain/workoutClock'
 import type { HrSummary } from '@/domain/liveHr'
 import { mergeHr, parseHrSummary } from '@/domain/workoutResume'
@@ -241,6 +243,8 @@ export function RunScreen() {
         <Link to={back ?? '/plan'} className="mb-2 inline-flex min-h-11 items-center gap-1 text-[13px] text-accent-text"><X size={16} aria-hidden />{t('workout.close')}</Link>
         <h1 className="font-display text-[34px] leading-none font-semibold">{t('workout.run.title')}</h1>
         <p className="mt-1 text-[14px] text-ink-secondary">{t('workout.run.intro')}</p>
+        {/* Motiv nur im Hochformat: quer gehört der Platz den Feldern. */}
+        <PhotoCard image={testThumbImage('run_5k')} aria-hidden className="mt-3 h-32 [@media(max-height:600px)]:hidden" />
         {planText && <p className="mt-3 rounded-xl border border-accent px-3 py-2 text-[13px]" data-testid="run-plan">{t('workout.fromPlan', { text: planText })}</p>}
         {run.conflict && <div className="mt-4"><WorkoutConflict other={run.conflict} onReplace={start} /></div>}
         <div className="mt-4 flex gap-2" role="group" aria-label={t('workout.run.mode')}>
