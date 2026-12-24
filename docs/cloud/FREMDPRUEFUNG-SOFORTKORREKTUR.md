@@ -26,6 +26,7 @@ lokalen Stapel mit der Migration nachgewiesen.
 - Allein auf dem Stand von `main` eingespielt, zweimal hintereinander ohne Fehler. Vorhandene lebende Zeilen bleiben unverändert, alte
   Löschvermerke verlieren ihren Inhalt.
 - Verträglich mit der ausgelieferten App auf Ebene der Datenbank: Hochladen, Grabstein und direktes Löschen gehen ohne Fehler; Gelöschtes belebt sie nicht wieder.
+- Rückbau wie im Kopf beschrieben und erneutes Einspielen gehen ohne Fehler.
 - Ein anderes Konto sieht und trifft nichts. Kontolöschung und `purge_expired` laufen. Ohne Anmeldung sind die Funktionen gesperrt.
 - Rest, niedrig: Nach «Zweitschrift löschen» überspringt der Server still, was eine noch nicht aktualisierte App hochlädt; diese meldet es als
   übertragen. Auf dem Gerät geht nichts verloren.
@@ -43,5 +44,10 @@ lokalen Stapel mit der Migration nachgewiesen.
 ## Lauf
 
 Eigener Bau mit `scripts/cloud/bau.sh` (nicht eingecheckt), Stapel ohne Netz nach aussen und ohne Zeitpläne mit Produktionsadresse.
-Bisher: 39 Prüffälle (`achtpruefung`, `siebtpruefung`, `loeschung-widerruf`) erfüllt, darin 3 `test.fail`; Stapel mit Migration, Abschnitte 17 und 19 bis 22.
-Die breitere Reihe, weitere Abschnitte und der Rückbau stehen noch aus.
+39 Prüffälle (`achtpruefung`, `siebtpruefung`, `loeschung-widerruf`) erfüllt, darin 3 `test.fail`. Echter Stapel mit Migration: Abschnitte 17, 19
+bis 22. Migration, Rückbau und erneutes Einspielen unmittelbar in der Datenbank geprüft. `checkLocale` für 7 Sprachen ohne Befund.
+
+**Nicht gelaufen**, weil die gemeinsame Sperre für Browserläufe über Stunden belegt war: die Abschnitte 5, 6, 12, 13, 15, 16 und 18 am Stapel, die übrigen
+Dateien `*sofortkorrektur*`, `health*`, `sync*`, `legal*`, die ganze Telefonreihe und `npm run lint`. Darum ist Folgendes nur gelesen oder
+auf Ebene der Datenbank geprüft: die ausgelieferte App im Browser gegen die Migration, die getrennten Knöpfe, S3, S4 und S6 am Stapel.
+Vor der Auslieferung nachholen, zusammen mit der Prüfung der Abhilfen zu A1 und A2.
