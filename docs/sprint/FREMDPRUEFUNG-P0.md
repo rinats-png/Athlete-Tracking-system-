@@ -1576,3 +1576,22 @@ Mit gebauter App (`8b12445a`): Freigabe, zwei Reiter, Rückfrage, Kontobindung, 
 
 **Angepasste Stapelfälle** (`cloud/p0-a2-stapelfaelle`): Y6 gelesen und gelaufen. Dass nur noch C antwortet, ist richtig, denn nach der Tagesregel steht die Frage auf jedem Gerät. Bei «server» lässt der Fall offen, welcher der beiden
 anderen Werte gilt; das ist vertretbar, weil alle drei Geräte denselben zeigen müssen.
+
+## Zusammenführung `cloud/p0-a2-integration` @ `5de3852d`, Serverteil und Konflikte: Nein, zwei Stände fehlen
+
+Lokaler Stapel mit echter Datenbank und echtem Anmeldedienst; die Funktionen liefen in Node (`scripts/fremdpruefung/torwart.mjs`), weil die Edge-Laufzeit hier fehlt. Zahlungsanbieter nachgestellt.
+
+| Nr. | Schwere | Mangel | Nachstellen |
+|---|---|---|---|
+| INT-1 | **hoch** | **Die Kasse ist die alte.** Enthalten ist `02971b1f`, nicht das abgenommene `97fee6d5`. K1 bis K6 sind wieder offen: Wer zwei Abos hatte, zahlt ohne Zugang (K1, K2), das Kundenportal öffnet den falschen Kunden (K6), Sackgasse bei `unpaid` (K4), Kauf scheitert bei gelöschtem Kunden (K5) | `kasse-echt.mjs`: 9 nicht erfüllt, an `97fee6d5` 0 |
+| INT-2 | **hoch, Übergangszeit** | **KL-1 `4fb61e28` fehlt.** Käufe aus der ausgelieferten Kasse haben keinen gekennzeichneten Kunden. Löscht so jemand sein Konto, bleibt die offene Kasse zahlbar und ein eben bezahltes Abo läuft weiter, die App meldet «gelöscht». Wird KL-1 zuerst ausgeliefert, nimmt dieser Stand die Behebung wieder zurück | `kl1-echt.mjs` E9, E17, E18: Abo `active`; an `4fb61e28` `canceled` |
+| INT-3 | leicht | Aus demselben Grund: Beim späten Nein steht der Vermerk `account_deleted` trotzdem im Protokoll, und die Antwort nennt ein schon beendetes Abo nicht | E6 |
+
+`97fee6d5` lässt sich ohne Konflikt übernehmen; an dieser Probe ist die Kasse wieder ganz erfüllt. KL-1 braucht Handarbeit in den gemeinsamen Dateien.
+
+**Hält:** Löschen mit Team, halber Abbruch, zwei Fenster, verlorene Antwort, Fehler des Anbieters, fremde Kennung (E1 bis E5, E7, E10 bis E12); die Kasse aus dem zweiten Fenster (E15) ist besser als bei KL-1.
+
+**Von Hand gelöste Konflikte:** Zeilen beider Seiten verglichen, die in der Zusammenführung fehlen. Alle sind umgeschrieben, keine verloren. 194 Seitenfälle grün (Bezahlen, Löschen, laufende und vergessene Einheit, Beschwerden, Team). Nur gelesen, nicht
+nachgestellt: Scheitert in `saveForgotten` die Sicherung der zweiten Einheit (Trainer, volles Gerät), beginnt der nächste Anlauf wieder bei der ersten.
+
+`npm run security`: TRF-1 `53094dfe` und dieser Stand ohne Fehler; die Paketprüfung nennt 4 mittlere Meldungen, die Schwelle ist «hoch». **Nicht geprüft:** Dateiablage (E13), echte Edge-Laufzeit, Zusammenspiel mit `begin_account_deletion` (Migration B).

@@ -36,7 +36,7 @@ const voll = async (k) => {
    insert into push_subscriptions(user_id,endpoint,p256dh,auth) values('${id}','https://push.example/${id}','p','a');
    insert into push_due(user_id,due_at) values('${id}',now()); insert into push_agenda(user_id,kind,due_at) values('${id}','competition',now());
    insert into push_prefs(user_id,notify_coach) values('${id}',true); insert into health_connections(user_id,provider) values('${id}','health_connect');
-   insert into athletes(user_id,created_by,first_name) values('${id}','${id}','Eigen');
+   insert into athletes(user_id,created_by,first_name) values('${id}','${id}','Eigen') on conflict do nothing;
    with a as (insert into athletes(created_by,first_name) values('${id}','Betreut') returning id) insert into coach_athlete_links(coach_id,athlete_id,status) select '${id}',id,'active' from a;`)
 }
 const team = async (k) => { sql(`insert into entitlements(user_id,product,status,source) values('${k.id}','coach_club','active','manual') on conflict do nothing`); const r = await rpc(k, 'create_team', { p_name: 'T' }); return r }

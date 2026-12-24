@@ -17,6 +17,9 @@ http.createServer((req, res) => {
     const d = Object.entries(z.delay).find(([k]) => wer.startsWith(k)); if (d) await new Promise((r) => setTimeout(r, d[1]))
     const x = Object.entries(z.fail).find(([k]) => wer.startsWith(k)); if (x) return send(res, x[1], { error: { code: 'nachgestellt' } })
     if (p === '/v1/customers/search') { const m = [...u.searchParams.get('query').matchAll(/metadata\['(\w+)'\]:'([^']*)'/g)]; return send(res, 200, { data: Object.values(z.customers).filter((k) => m.every(([, n, v]) => k.metadata?.[n] === v)) }) }
+    if (p === '/v1/customers' && req.method === 'POST') { const k = req.headers['idempotency-key'], da = Object.values(z.customers).find((x) => k && x.idem === k); if (da) return send(res, 200, da)
+      const id = `cus_n${Object.keys(z.customers).length + 1}`, metadata = {}; for (const [n, v] of Object.entries(f)) { const m = n.match(/^metadata\[(\w+)\]$/); if (m) metadata[m[1]] = v }
+      z.customers[id] = { id, metadata, idem: k }; return send(res, 200, z.customers[id]) }
     if (p === '/v1/checkout/sessions' && req.method === 'POST') {
       const id = `cs_${Object.keys(z.sessions).length + 1}`, metadata = {}
       for (const [k, v] of Object.entries(f)) { const m = k.match(/^metadata\[(\w+)\]$/); if (m) metadata[m[1]] = v }

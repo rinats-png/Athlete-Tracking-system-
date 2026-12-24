@@ -1,4 +1,4 @@
-# Übergabe Fremdprüfung (24.12., 01:50 UTC)
+# Übergabe Fremdprüfung (24.12., 02:00 UTC)
 
 **Ziel:** Fehler finden, nicht bestätigen. Keine Behebung; Push nur auf `cloud/abnahme-abgleich`. Bericht: `FREMDPRUEFUNG-P0.md`.
 
@@ -15,6 +15,7 @@
 | Löschschutz | `a1a482ff` | Nein | L1c (`fremdpruefung-loeschen-echt`) |
 | P0-B2 | `5de3852d8` | L1c und L1d behoben | Löschfunktion selbst lief nicht mit |
 | Rückfrage ohne Besitzer, Kontowechsel | `8b12445a` | Nein | TW-c schwer, neu (`fremdpruefung-teambestand` NW2, NW3, NW7) |
+| Zusammenführung, Serverteil | `5de3852d` | Nein | INT-1 Kasse alt (`97fee6d5` fehlt), INT-2 KL-1 fehlt; `npm run security` ohne Fehler |
 | Kontolöschung KL-1 | `4fb61e28` | Ja mit Rest | KL-g und KL-h (`scripts/fremdpruefung/kl1-echt.mjs` E16, E15), KL-j wackelnder Prüffall |
 | Gesundheit | `a044ecf4d` | H1 und H2 behoben, nur im Nachbau | echter Stapel (`fremdpruefung-gesundheit-*`) |
 | SRV-1, App-Teil | `0b8a24213` | Ja | `alte-app.real.ts` A3 anzupassen |
