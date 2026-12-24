@@ -19,6 +19,26 @@ export function forgetOwner(): void {
   }
 }
 
+/** Eingelesen und noch nicht bestätigt: «1», oder das Konto, das beim Einlesen angemeldet war. */
+export const IMPORT_KEY = 'kydon.store.imported'
+
+export function importedBy(): string | null {
+  try {
+    return localStorage.getItem(IMPORT_KEY)
+  } catch {
+    return null
+  }
+}
+
+export function markImported(by: string | null): void {
+  try {
+    if (by) localStorage.setItem(IMPORT_KEY, by)
+    else localStorage.removeItem(IMPORT_KEY)
+  } catch {
+    /* Ohne Speicher bleibt auch kein Bestand liegen. */
+  }
+}
+
 export function teamOfStore(): string | null {
   try {
     return localStorage.getItem(TEAM_STORE_KEY)

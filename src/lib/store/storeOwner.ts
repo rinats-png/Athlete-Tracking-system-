@@ -1,8 +1,8 @@
-import { judgeStore, type StoreOwner, type StoreVerdict } from '@/domain/storeOwner'
+import { IMPORT_OPEN, judgeStore, type StoreOwner, type StoreVerdict } from '@/domain/storeOwner'
 import { recoverFromBackup } from './backup'
 import { loadData, type StoredData } from './localStore'
 import { emptyAthlete, parseAthlete } from './schema'
-import { OWNER_KEY, markTeamStore, teamOfStore } from './teamOrigin'
+import { OWNER_KEY, importedBy, markImported, markTeamStore, teamOfStore } from './teamOrigin'
 
 /** Der Vermerk, zu welchem Konto der Bestand gehört. Die Regel steht in domain/storeOwner.ts. */
 
@@ -21,6 +21,7 @@ export function markOwner(id: string, proven: boolean): void {
   } catch {
     /* Ohne Speicher bleibt auch kein Bestand liegen. */
   }
+  if (proven) markImported(null)
 }
 
 /** Unberührt: genau das, was ein frisches Gerät trägt. Strenger als `isBlankPlaceholder`. */
@@ -35,29 +36,48 @@ export function isUntouched(store: StoredData): boolean {
 }
 
 export function verdictFor(me: string, target: string, synced: string | null, blank: boolean): StoreVerdict {
-  return judgeStore({ me, target, synced, team: teamOfStore(), owner: readOwner(), blank })
+  return judgeStore({ me, target, synced, team: teamOfStore(), owner: readOwner(), blank, imported: importedBy() != null })
 }
 
 /**
  * Nach dem Anmelden. Was auf einem unberührten Gerät ab jetzt entsteht,
- * gehört zu diesem Konto. Lag schon etwas da, wird nur vermerkt, wer da war:
- * ein weiteres Konto bekommt den Bestand dann nicht, und dieses wird gefragt.
+ * gehört zu diesem Konto. Lag schon etwas von einem anderen Konto da, bleibt
+ * es dessen Bestand; es wird aber gefragt, bevor er wieder hinausgeht: Der
+ * Vermerk gilt dem Bestand, nicht dem einzelnen Eintrag.
  */
 export async function noteSignedIn(me: string, synced: string | null): Promise<void> {
   const loaded = loadData()
+  // Aus einer neueren Fassung: Hier unlesbar, aber nicht leer. Nichts ändern.
+  if (loaded.report.fromNewerVersion) return
   // Ein geräumter Speicher kommt gleich aus der Zweitschrift zurück.
   const untouched = loaded.absent ? (await recoverFromBackup()) == null : isUntouched(loaded.data)
   if (untouched) {
     markOwner(me, true)
     markTeamStore(null)
-  } else noteSignedOut(me, synced)
+    return
+  }
+  // Wer eingelesen hat, steht nur fest, wenn derselbe Mensch zurückkommt.
+  if (importedBy() === IMPORT_OPEN && synced !== me) markImported(synced ?? '-')
+  const owner = readOwner()
+  if (owner && owner.id !== me) markOwner(owner.id, false)
+  else noteSignedOut(me, synced)
 }
 
-/** Beim Abmelden: der Stand des Abgleichs verschwindet, dieser Vermerk bleibt. */
+/**
+ * Beim Abmelden: der Stand des Abgleichs verschwindet, dieser Vermerk bleibt.
+ * Vermerkt wird nur, was belegt ist. Wer bloss angemeldet war, wird nicht zum
+ * Eigentümer eines Bestands, der schon dalag.
+ */
 export function noteSignedOut(me: string, synced: string | null): void {
-  const foreignPool = synced != null && synced !== me
-  if (!readOwner()) markOwner(foreignPool && teamOfStore() !== synced ? synced : me, synced === me)
+  if (importedBy() === IMPORT_OPEN) markImported(me)
+  if (readOwner() || synced == null || importedBy()) return
+  if (synced === me) markOwner(me, true)
+  else if (teamOfStore() !== synced) markOwner(synced, false)
 }
 
-/** Für jeden Weg, der eigene Angaben dieses Bestands im Namen des Kontos weitergibt. */
-export const isProvenOwn = (me: string, synced: string | null): boolean => verdictFor(me, me, synced, false) === 'own'
+/**
+ * Für jeden Weg, der eigene Angaben dieses Bestands im Namen des Kontos
+ * weitergibt. Ein Team-Bestand ist nie der eigene, auch wenn er beim Abgleich
+ * ersetzt werden dürfte.
+ */
+export const isProvenOwn = (me: string, synced: string | null): boolean => (synced == null || synced === me) && verdictFor(me, me, synced, false) === 'own'

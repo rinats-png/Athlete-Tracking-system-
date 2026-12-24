@@ -83,7 +83,7 @@ function server(ich: string) {
   return s
 }
 
-type Module = typeof import('../src/lib/supabase/healthSync') & typeof import('../src/lib/supabase/sync') & typeof import('../src/lib/health/crypto') & typeof import('../src/lib/store/localStore') & typeof import('../src/lib/store/quarantine') & typeof import('../src/lib/store/storeOwner') & typeof import('../src/lib/supabase/checkinShare') & typeof import('../src/lib/supabase/healthShare')
+type Module = typeof import('../src/lib/supabase/healthSync') & typeof import('../src/lib/supabase/sync') & typeof import('../src/lib/health/crypto') & typeof import('../src/lib/store/localStore') & typeof import('../src/lib/store/quarantine') & typeof import('../src/lib/store/storeOwner') & typeof import('../src/lib/supabase/checkinShare') & typeof import('../src/lib/supabase/storeClaim') & typeof import('../src/lib/supabase/healthShare')
 
 let modul: Module
 let speicher: Map<string, string>
@@ -94,7 +94,7 @@ test.beforeAll(async () => {
   const dir = mkdtempSync(path.join(tmpdir(), 'abnahme-'))
   const eingang = path.join(dir, 'eingang.ts')
   const aus = (p: string) => `export * from ${JSON.stringify(path.join(root, 'src/lib', p))}\n`
-  writeFileSync(eingang, ['supabase/healthSync.ts', 'supabase/sync.ts', 'health/crypto.ts', 'store/localStore.ts', 'store/quarantine.ts', 'store/storeOwner.ts', 'supabase/checkinShare.ts', 'supabase/healthShare.ts'].map(aus).join(''))
+  writeFileSync(eingang, ['supabase/healthSync.ts', 'supabase/sync.ts', 'health/crypto.ts', 'store/localStore.ts', 'store/quarantine.ts', 'store/storeOwner.ts', 'supabase/checkinShare.ts', 'supabase/storeClaim.ts', 'supabase/healthShare.ts'].map(aus).join(''))
   await build({
     root, configFile: false, envFile: false, logLevel: 'error', publicDir: false,
     define: { __APP_VERSION__: '"pruefung"' },
@@ -353,7 +353,7 @@ test.describe('Nachbesserung: Zugehörigkeit des Bestands', () => {
   test('A meldet sich ab, B an: nichts geht hinaus, nichts verschwindet; A darf danach wieder', async () => {
     const vonA = bestand()
     speicher.set('kydon.data.v1', JSON.stringify(vonA))
-    modul.noteSignedOut('a', null)
+    modul.noteSignedOut('a', 'a') // belegt: mit diesem Konto abgeglichen
     await modul.noteSignedIn('b', null)
     const s = server('b')
     stelle(s)
@@ -368,12 +368,12 @@ test.describe('Nachbesserung: Zugehörigkeit des Bestands', () => {
     expect([s.tabellen.athlete_documents, s.tabellen.athlete_series, s.tabellen.health_entries, ersetzt]).toEqual([[], [], [], 0])
     expect(JSON.parse(speicher.get('kydon.data.v1')!).athletes[0].name).toBe('Person A')
 
-    // Zurück bei A: noch nicht belegt, also gefragt — und nach der Bestätigung erlaubt.
+    // Zurück bei A: B war hier angemeldet, also gefragt — und nach der Bestätigung erlaubt.
     s.ich = 'a'
     s.pool = null
     await modul.noteSignedIn('a', null)
     expect(await modul.syncOnce(vonA, () => {})).toMatchObject({ reason: 'unknown_store' })
-    modul.markOwner('a', true)
+    expect(await modul.claimStore(vonA)).toBe(true)
     expect(await modul.syncOnce(vonA, () => {})).toMatchObject({ ok: true, pushed: 1 })
   })
 
@@ -556,9 +556,16 @@ test('geteiltes Gerät in der App: B sieht, dass nichts übertragen wird; A best
   }
   const hinweis = page.getByTestId('store-owner').first()
 
+  // Bestand ohne Vermerk: A wird gewarnt, ein Klick allein genügt nicht.
   await anmelden('a')
   await expect(hinweis).toContainText('Person A')
+  await expect(hinweis.getByRole('button')).toHaveCount(0)
+  // Der beschriebene Weg: Datei aus dem Export wieder einlesen, dann bestätigen.
+  await page.getByLabel('Importieren', { exact: true }).setInputFiles({ name: 'kydon.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(d)) })
+  await hinweis.getByRole('button', { name: 'Ja, das sind meine Daten' }).click()
+  await expect(hinweis).toHaveCount(0)
   await abmelden()
+  geschrieben.length = 0
   await anmelden('b')
   await expect(hinweis).toContainText('gehören zu einem anderen Konto')
   await expect(hinweis.getByRole('button')).toHaveCount(0)

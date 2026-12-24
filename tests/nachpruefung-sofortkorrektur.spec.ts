@@ -5,15 +5,14 @@ import { expect, test } from '@playwright/test'
 import { build } from 'vite'
 import { emptyData, emptyAthlete } from '../src/lib/store/schema'
 import { HEALTH_CONSENT_VERSION } from '../src/lib/store/schema'
-import { grantConsent, hasConsent, withdrawConsent } from '../src/domain/health'
+import { grantConsent, hasConsent, mergeConsents, withdrawConsent } from '../src/domain/health'
 
 /**
  * Nachprüfung der Sofortkorrektur, eigene Gegenbeispiele zur Zugehörigkeitsregel (docs/sprint/FREMDPRUEFUNG-SOFORTKORREKTUR.md).
  * Alle Angaben sind erfunden, der Server ist nachgestellt.
  *
- * `test.fail` heisst hier: Der Fall beschreibt, was gelten MUSS, und das
- * Produkt erfüllt es heute nicht. Wird der Mangel behoben, meldet sich der
- * Fall, und die Markierung fällt weg.
+ * Neun der ersten zehn Fälle standen bis zur Behebung als `test.fail` da. An
+ * ihnen wurde nur die Markierung entfernt. Der letzte Abschnitt ist neu.
  */
 
 const AT = '2026-12-01T08:00:00.000Z'
@@ -146,7 +145,6 @@ test.describe('Zugehörigkeit', () => {
   })
 
   test('im Team: Check-ins der Teamathleten gehen nicht als eigene des Trainers hinaus', async () => {
-    test.fail()
     const s = server('trainer')
     s.pool = 'inhaber'
     stelle(s)
@@ -160,7 +158,6 @@ test.describe('Zugehörigkeit', () => {
   })
 
   test('gemeinsames Gerät: was B in den Bestand von A eingetragen hat, geht nicht ungefragt in das Konto von A', async () => {
-    test.fail()
     const s = server('a')
     stelle(s)
     lege(emptyData())
@@ -181,7 +178,6 @@ test.describe('Zugehörigkeit', () => {
   })
 
   test('ein Bestand aus neuerer Fassung gilt nicht als leer: der Vermerk von A bleibt', async () => {
-    test.fail()
     const s = server('b')
     stelle(s)
     modul.markOwner('a', true)
@@ -191,7 +187,6 @@ test.describe('Zugehörigkeit', () => {
   })
 
   test('Trainer meldet sich am Gerät des Teaminhabers an: der Abgleich wirft dessen Bestand nicht weg', async () => {
-    test.fail()
     const s = server('trainer')
     s.pool = 'inhaber'
     stelle(s)
@@ -205,7 +200,6 @@ test.describe('Zugehörigkeit', () => {
   })
 
   test('nach dem Kontowechsel vor dem Update bekommt nicht der Falsche den Knopf und der Richtige keinen', async () => {
-    test.fail()
     const s = server('b') // Bestand von A, alte Fassung: kein Vermerk
     stelle(s)
     lege(bestand())
@@ -217,7 +211,6 @@ test.describe('Zugehörigkeit', () => {
   })
 
   test('Bestand von A ohne Vermerk: B kann ihn nicht mit einem Klick in das eigene Konto holen', async () => {
-    test.fail()
     const s = server('b')
     stelle(s)
     lege(bestand())
@@ -228,7 +221,6 @@ test.describe('Zugehörigkeit', () => {
   })
 
   test('Import nach einem Abgleich: der fremde Inhalt geht nicht ungefragt hinaus', async () => {
-    test.fail()
     const s = server('a')
     stelle(s)
     lege(bestand())
@@ -245,7 +237,6 @@ test.describe('Zugehörigkeit', () => {
 
 test.describe('Einwilligung über zwei Geräte', () => {
   test('ein Widerruf hier wird nicht durch den alten Stand des anderen Geräts aufgehoben', async () => {
-    test.fail()
     const s = server('a')
     stelle(s)
     const key = await schluessel('A')
@@ -290,7 +281,6 @@ test.describe('Einwilligung über zwei Geräte', () => {
 
 test.describe('Datenkosten', () => {
   test('ein gescheiterter Import sperrt nicht jedes weitere Speichern', () => {
-    test.fail()
     lege(bestand())
     const fremd = bestand() as any
     fremd.athletes[0].health.photos = [{ id: 'f1', day: 'gestern', pose: 'other', dataUrl: 'x'.repeat(150_000), note: '', createdAt: AT, updatedAt: AT }]
@@ -305,5 +295,189 @@ test.describe('Datenkosten', () => {
     } finally {
       modul.clearQuarantine()
     }
+  })
+})
+
+test.describe('Behebung: Einwilligung', () => {
+  const T = (min: number) => new Date(Date.parse(AT) + min * 60_000).toISOString()
+  const zeile = (g: number | null, w: number | null) => ({ category: 'lab', grantedAt: g == null ? null : T(g), withdrawnAt: w == null ? null : T(w), version: HEALTH_CONSENT_VERSION }) as const
+
+  test('die jüngere Handlung gilt, in jeder Reihenfolge; bei Gleichstand der Widerruf', () => {
+    const erteilt = [zeile(0, null)]
+    const widerrufen = [zeile(0, 5)]
+    const neu = [zeile(9, null)]
+    // Das widerrufende Gerät geht nach: gleiche Erteilung, Widerruf scheinbar davor.
+    const uhrNach = [zeile(0, -3)]
+    for (const [a, b, soll] of [[erteilt, widerrufen, widerrufen], [widerrufen, neu, neu], [erteilt, uhrNach, uhrNach]] as const) {
+      expect(mergeConsents([...a], [...b])).toEqual(soll)
+      expect(mergeConsents([...b], [...a])).toEqual(soll)
+    }
+    const stand = [...widerrufen]
+    expect(mergeConsents(stand, erteilt)).toBe(stand)
+    expect(mergeConsents(stand, [])).toBe(stand)
+  })
+
+  /** Ein Gerät mit eigenem Speicher und eigenem Bestand, wie die App ihn einarbeitet. */
+  async function geraet(name: string, key: CryptoKey | any) {
+    const { mergeHealth } = await import('../src/lib/health/sync')
+    const eigen = new Map([['kydon.device', name], ['kydon.store.owner', JSON.stringify({ id: 'a', proven: true })]])
+    const g = {
+      d: bestand(),
+      eigen,
+      get health() { return g.d.athletes[0].health },
+      set health(h) { g.d = { ...g.d, athletes: [{ ...g.d.athletes[0], health: h }] } },
+      abgleich: () => {
+        speicher = eigen
+        return modul.syncHealthOnce(g.d, key, (_id: string, rein: any[]) => {
+          const r = mergeHealth(g.d.athletes[0], rein)
+          g.d = { ...g.d, athletes: [r.athlete] }
+          return r.changed
+        })
+      },
+    }
+    return g
+  }
+  const jetzt = () => new Date().toISOString()
+  const warten = () => new Promise((r) => setTimeout(r, 5))
+
+  test('ein verpasster Widerruf kommt an, auch wenn der Zeitstand schon weiter ist, und der Server wird berichtigt', async () => {
+    const s = server('a')
+    stelle(s)
+    const key = await schluessel('A')
+    const eins = await geraet('eins', key)
+    const zwei = await geraet('zwei', key)
+    await eins.abgleich()
+    await zwei.abgleich()
+    await warten()
+    zwei.health = { ...withdrawConsent(zwei.health, 'symptoms', jetzt()), updatedAt: jetzt() }
+    await zwei.abgleich()
+    // Zwischen Holen und Merken geschrieben: Gerät eins hält den Widerruf für bekannt.
+    await warten()
+    eins.eigen.set('kydon.health.sync.v1', JSON.stringify({ at: jetzt() }))
+    await eins.abgleich()
+    expect(hasConsent(eins.health, 'symptoms')).toBe(false)
+
+    // Umgekehrt: Der Server trägt wieder den alten Stand; das Gerät mit dem Widerruf berichtigt ihn.
+    const alt = await modul.encryptJson(key, { e: 'meta', d: { consents: [erlaubnis('symptoms')], trainingKcalPerDay: null } })
+    const meta = await modul.opaqueId(key, 'meta')
+    Object.assign(s.tabellen.health_entries.find((z) => z.entry_id === meta)!, { payload: alt, device_id: 'eins', updated_at: jetzt() })
+    await zwei.abgleich()
+    expect(hasConsent(zwei.health, 'symptoms')).toBe(false)
+    const danach: any = await modul.decryptJson(key, s.tabellen.health_entries.find((z) => z.entry_id === meta)!.payload)
+    expect(danach.d.consents[0].withdrawnAt).not.toBeNull()
+  })
+
+  test('ein älterer Bestand auf demselben Gerät holt den Widerruf wieder vom Server', async () => {
+    const s = server('a')
+    stelle(s)
+    const g = await geraet('eins', await schluessel('A'))
+    await g.abgleich()
+    await warten()
+    g.health = { ...withdrawConsent(g.health, 'symptoms', jetzt()), updatedAt: jetzt() }
+    await g.abgleich()
+    g.d = bestand() // alter Export, eingelesen und bestätigt
+    expect(await g.abgleich()).toMatchObject({ ok: true })
+    expect(hasConsent(g.health, 'symptoms')).toBe(false)
+  })
+
+  test('ein unlesbarer Widerruf hier wird nicht durch die alte Erteilung des anderen Geräts zur Einwilligung', async () => {
+    const s = server('a')
+    stelle(s)
+    const key = await schluessel('A')
+    await (await geraet('zwei', key)).abgleich()
+    const eins = await geraet('eins', key)
+    speicher = eins.eigen
+    modul.setAsideEntries([{ athleteId: 'athlete-1', path: 'athletes.0.health.consents.0', reason: '', raw: { ...erlaubnis('symptoms'), withdrawnAt: 'unlesbar' } }] as never)
+    eins.health = { ...eins.health, consents: [] }
+    expect(await eins.abgleich()).toMatchObject({ ok: true, withheld: 1 })
+    expect(hasConsent(eins.health, 'symptoms')).toBe(false)
+  })
+
+  test('Zurückgehaltenes geht nach einer neuen Einwilligung hinaus, obwohl der Zeitstand vorgerückt ist', async () => {
+    const s = server('a')
+    stelle(s)
+    const g = await geraet('eins', await schluessel('A'))
+    g.health = { ...g.health, consents: [] }
+    expect(await g.abgleich()).toMatchObject({ withheld: 1 })
+    expect(JSON.parse(g.eigen.get('kydon.health.sync.v1')!).at).toBeTruthy()
+    expect(await g.abgleich()).toMatchObject({ withheld: 1, pushed: 0 })
+    await warten()
+    g.health = { ...grantConsent(g.health, 'symptoms', jetzt()), updatedAt: jetzt() }
+    expect(await g.abgleich()).toMatchObject({ withheld: 0, pushed: 2 })
+    expect(await g.abgleich()).toMatchObject({ withheld: 0, pushed: 0 })
+  })
+})
+
+test.describe('Behebung: Bestätigung', () => {
+  test('kein Vermerk: niemand kann mit einem Klick bestätigen; nach Export und Import kann es, wer eingelesen hat', async () => {
+    const s = server('b')
+    stelle(s)
+    lege(bestand())
+    for (const wer of ['b', 'a']) {
+      s.ich = wer
+      await anmelden(wer)
+      expect(await modul.checkStore(bestand())).toMatchObject({ verdict: 'unknown', claimable: false })
+      expect(await modul.claimStore(bestand())).toBe(false)
+      abmelden(wer)
+    }
+    await anmelden('a')
+    expect(modul.importData(modul.exportData(bestand())).ok).toBe(true)
+    expect(await modul.syncOnce(bestand(), () => {})).toMatchObject({ reason: 'unknown_store' })
+    expect(await modul.checkStore(bestand())).toMatchObject({ claimable: true })
+    // Ohne Bestätigung abgemeldet: B bekommt den Knopf nicht, A behält ihn.
+    abmelden('a')
+    s.ich = 'b'
+    await anmelden('b')
+    expect(await modul.checkStore(bestand())).toMatchObject({ verdict: 'unknown', claimable: false })
+    abmelden('b')
+    expect(s.zugriffe).toEqual([])
+    s.ich = 'a'
+    await anmelden('a')
+    expect(await modul.claimStore(bestand())).toBe(true)
+    expect(await modul.syncOnce(bestand(), () => {})).toMatchObject({ ok: true, pushed: 1 })
+  })
+
+  test('eingelesen und Sitzung abgelaufen: der alte Stand belegt nichts, ein anderes Konto kann nicht bestätigen', async () => {
+    for (const wer of ['a', 'b']) {
+      speicher.clear()
+      const s = server(wer)
+      stelle(s)
+      lege(bestand())
+      modul.markOwner('a', true)
+      stand('a')
+      modul.importData(JSON.stringify(bestand()))
+      await anmelden(wer) // ohne Abmelden davor
+      expect((await modul.syncOnce(bestand(), () => {})).ok).toBe(false)
+      expect((await modul.checkStore(bestand()))?.claimable).toBe(wer === 'a')
+      expect(s.zugriffe).toEqual([])
+    }
+  })
+
+  test('im Team: auch keine Trainerfreigabe im eigenen Namen', async () => {
+    const s = server('trainer')
+    s.pool = 'inhaber'
+    stelle(s)
+    modul.markOwner('trainer', true)
+    modul.markTeamStore('inhaber')
+    for (const abgeglichen of [true, false]) {
+      if (abgeglichen) stand('inhaber')
+      else speicher.delete('kydon.sync.v1')
+      expect(modul.isProvenOwn('trainer', modul.readSyncState().pool)).toBe(false)
+    }
+  })
+
+  test('ein abgelehnter Import lässt das eigene Beiseitegelegte unverändert', () => {
+    lege(bestand())
+    modul.setAsideEntries([{ athleteId: 'athlete-1', path: 'athletes.0.diary.0', reason: '', raw: { id: 'eigen' } }] as never)
+    const vorher = speicher.get('kydon.quarantine.v1')
+    const fremd = bestand() as any
+    fremd.athletes[0].health.symptoms = [{ ...beschwerde('fremd'), day: 'gestern' }]
+    const setzen = (globalThis as any).localStorage.setItem
+    ;(globalThis as any).localStorage.setItem = (k: string, v: string) => {
+      if (k === 'kydon.data.v1') throw new Error('voll')
+      setzen(k, v)
+    }
+    expect(modul.importData(JSON.stringify(fremd))).toMatchObject({ ok: false, error: 'storage_full' })
+    expect(speicher.get('kydon.quarantine.v1')).toBe(vorher)
   })
 })

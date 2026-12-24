@@ -1312,7 +1312,7 @@
       "muscle": "Músculo, hígado, riñón"
     },
     "key": {
-      "unknownStore": "Aún no es posible: no está claro si los datos de este dispositivo pertenecen a tu cuenta. No se ha transferido nada. Confírmalo arriba.",
+      "unknownStore": "Aún no es posible: no está claro si los datos de este dispositivo pertenecen a tu cuenta. No se ha transferido nada. Arriba verás qué puedes hacer.",
       "team": "Este dispositivo contiene los datos de un equipo. Los datos de salud no se sincronizan aquí; no se ha transmitido nada.",
       "title": "Clave y segunda copia",
       "subtitle": "Cifrado de extremo a extremo — el operador no puede leer estos datos",
@@ -3981,7 +3981,8 @@
   },
   "storeOwner": {
     "title": "Estos datos no se transfieren",
-    "unknown": "En este dispositivo hay datos y no está claro a qué cuenta pertenecen. No se ha transferido nada. Confirma solo si son tus datos o si puedes gestionarlos. La confirmación por sí sola no transfiere nada.",
+    "unknown": "En este dispositivo hay datos y no está claro a qué cuenta pertenecen. No se ha transferido nada y los datos se quedan aquí. Si son tuyos: expórtalos en el perfil y vuelve a importar allí el archivo. Después podrás confirmarlos.",
+    "claimable": "Estos datos se importaron de un archivo, o después de ti se inició sesión aquí con otra cuenta y puede haberse añadido algo. No se ha transferido nada. Revisa las entradas y confirma solo si todos los datos son tuyos o si puedes gestionarlos. La confirmación por sí sola no transfiere nada.",
     "foreign": "Los datos de este dispositivo pertenecen a otra cuenta. Se quedan aquí y no pasan a la tuya. Solo puede sincronizarlos quien inicie sesión con la otra cuenta. Para tus propios datos, usa otro dispositivo o vacía antes este; eso borra aquí los datos de la otra persona.",
     "team": "En este dispositivo siguen los datos de un equipo en el que ahora no trabajas. Se quedan aquí y no pasan a tu cuenta.",
     "names": "Aquí hay: {{names}}",

@@ -1,5 +1,59 @@
 # Fremdprüfung der Sofortkorrektur
 
+## Dritte Prüfung (`1b7743fb`)
+
+**Urteil: ja, mit zwei Bedingungen (unten).** Es gibt keinen Codefehler mehr, der die Auslieferung aufhalten muss. N1 bis N7
+sind behoben, N8 nur zum Teil. Dies ist keine Abnahme der Synchronisation: Alles lief gegen einen nachgestellten Server.
+
+**Lauf.** Meine neun Gegenbeispiele der zweiten Prüfung in meiner Fassung, ohne Markierung: alle grün. Meine Fälle der
+ersten Prüfung: 11 von 12 grün, der zwölfte scheitert wie zuvor nur an der Rückfrage. Neue Fälle in
+`tests/drittpruefung-sofortkorrektur.spec.ts`: 14, davon 5 als `test.fail` (ohne Markierung alle fünf rot). Zusammen mit
+den Dateien des Erbauers und den zwei früher roten: 83 bestanden, 0 rot. `npm run lint` ohne Befund. Die ganze Reihe
+wurde nicht wiederholt; 1672/0/7 ist die Angabe des Erbauers.
+
+### Zwingend vor der Auslieferung
+
+1. **Entscheidung des Betreibers zu N2 (Variante A oder B).** Der Abgleich ist ab Werk aus. Wer angemeldet ist und nie
+   abgeglichen hat, ist deshalb kein Randfall. Für alle diese Menschen sind Abgleich, Zweitschrift der Gesundheitsangaben und
+   Trainerfreigabe gesperrt, bis sie exportieren, einlesen und bestätigen, auch ohne jeden Kontowechsel. Das ist sicher und
+   verliert nichts, trifft aber bestehende Nutzer und muss gewollt und angekündigt sein.
+2. **Ein Durchgang am echten, nicht produktiven Supabase-Stapel:** anmelden, abgleichen, Konto wechseln, Team betreten und
+   verlassen, Widerruf über zwei Geräte. Diese Wege sind bisher nur nachgestellt.
+
+### Bekannter Rest, darf bleiben
+
+| Nr. | Schwere | Rest | Gegenüber `main` |
+|---|---|---|---|
+| R1 | mittel | **Widerruf und Löschen erreichen den Server nicht.** Die verschlüsselten Zeilen bleiben und kommen auf ein neues Gerät zurück; die App sagt «Widerrufen, die Einträge wurden gelöscht». Als Nächstes zu beheben, mindestens der Text. | gleich |
+| R2 | mittel | **Vorgehende Uhr, Erteilung noch unbekannt:** Sie übertrifft einen späteren Widerruf auf einem anderen Gerät. Der Erbauer nennt den Rest. | in dieser Reihenfolge schlechter |
+| R3 | mittel | **Vorgehende Uhr beim Widerruf:** Eine neue Einwilligung wird bei jedem Abgleich wieder aufgehoben, bis die wirkliche Zeit die falsche erreicht; bei falschem Jahr dauerhaft. Sichere Richtung, aber eine Aussperrung. Der Erbauer nennt sie nicht. | neu |
+| R4 | niedrig | **Umgehung von «fremd»:** B kann den belegten Bestand von A exportieren, einlesen und bestätigen; der Vermerk von A ist dann weg. Das geht nur mit Absicht. Der Satz «kein Knopf umgeht es» im Bericht des Erbauers stimmt so nicht. | milder |
+| R5 | niedrig | **N8 zum Teil offen:** Die Anmeldung lässt den Vermerk stehen, der Abgleich von B überschreibt ihn. Nötig sind ein Bestand aus neuerer Fassung und ein Kontowechsel. | gleich selten |
+| R6 | mittel | Ein Trainer im Team, der sich ab- und wieder anmeldet, verliert nicht Abgeglichenes (nennt der Erbauer, gelesen). | gleich |
+
+R2 (teilweise) und R3 hätten eine kleine Abhilfe: Jede Handlung bekommt mindestens den Zeitpunkt der letzten bekannten
+Handlung derselben Kategorie plus eine Millisekunde. R2 bleibt für unbekannte Erteilungen; dort hülfe, Zeiten aus der Zukunft zu begrenzen.
+
+### Zu den Fragen
+
+- **N1, Uhr und Gleichzeitigkeit.** Der Widerruf einer *bekannten* Erteilung hält bei Uhren, die auf einer der beiden Seiten eine
+  Stunde vor- oder nachgehen. Ein Widerruf während eines laufenden Abgleichs und zwei Geräte, die sich gegenseitig überschreiben,
+  laufen auf den richtigen Stand zusammen, danach wird nichts mehr geschrieben. Vier dieser Fälle scheitern auf `main`.
+- **N2, Weg.** Export, Einlesen und Bestätigen erhalten den Demobestand unverändert. Der Knopf steht nur dem Konto offen, das eingelesen hat.
+  Wer vor dem Anmelden einliest, muss es danach wiederholen.
+- **Die zwei geänderten Fälle** geben nur die beanstandete Regel auf. Fall 1: A wird als abgeglichen statt bloss angemeldet
+  vorausgesetzt; alle Schutzaussagen stehen noch, die Bestätigung läuft jetzt sogar über `claimStore`. Der bisherige Ablauf (A nie
+  abgeglichen) ist im neuen Fall geprüft: B kann nichts übertragen, A ist nicht ausgesperrt. Fall 2: `geschrieben.length = 0` ist
+  überflüssig und verdeckt, ob das Bestätigen selbst etwas überträgt. Mit einer Prüfung auf leer an dieser Stelle bleibt der Fall
+  grün; sie sollte dort stehen.
+- **Neue Sperren:** Bedingung 1 und R3. Ein dauerhaft ausgesperrter Eigentümer wurde sonst nicht gefunden.
+
+**Nicht geprüft:** echter Stapel, andere Browser und Geräteprofile, `npm run security` (laut Erbauer rot durch `npm audit`).
+
+---
+
+# Zweite Prüfung
+
 ## Nachprüfung (`3a9e8cb7`)
 
 **Urteil: nein, noch nicht ausliefern.** Die Befunde 1 bis 10 unten sind behoben. Neu ist ein Fehler, der einen
@@ -10,7 +64,7 @@ Rückfrage und ist mit Zugehörigkeitsvermerk grün. Befund 10 deckt der Fall de
 Dateien, die Fälle des Erbauers und meine ersten acht neuen: 58 bestanden, 0 rot. `npm run lint` ohne Befund. Die
 ganze Telefonreihe wurde **nicht** wiederholt; 1653/0/7 ist die Angabe des Erbauers.
 
-Neue Fälle: `tests/nachpruefung-sofortkorrektur.spec.ts`, neun als `test.fail` (ohne Markierung alle neun rot, an der
+Neue Fälle: `tests/nachpruefung-sofortkorrektur.spec.ts`, damals neun als `test.fail` (ohne Markierung alle neun rot, an der
 erwarteten Stelle) und eine Kontrolle. Sie rufen die echten Module gegen einen nachgestellten Server auf, nicht die Oberfläche.
 
 | Nr. | Schwere | Befund | Gegenüber `main` |

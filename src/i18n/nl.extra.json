@@ -1312,7 +1312,7 @@
       "muscle": "Spier, lever, nier"
     },
     "key": {
-      "unknownStore": "Nog niet mogelijk: het staat niet vast of de gegevens op dit apparaat bij jouw account horen. Er is niets overgedragen. Bevestig het hierboven.",
+      "unknownStore": "Nog niet mogelijk: het staat niet vast of de gegevens op dit apparaat bij jouw account horen. Er is niets overgedragen. Hierboven staat wat je kunt doen.",
       "team": "Op dit apparaat staan de gegevens van een team. Gezondheidsgegevens worden hier niet gesynchroniseerd; er is niets verzonden.",
       "title": "Sleutel en tweede kopie",
       "subtitle": "End-to-end versleuteld — de beheerder kan deze gegevens niet lezen",
@@ -3981,7 +3981,8 @@
   },
   "storeOwner": {
     "title": "Deze gegevens worden niet overgedragen",
-    "unknown": "Op dit apparaat staan gegevens waarvan niet duidelijk is bij welk account ze horen. Er is niets overgedragen. Bevestig alleen als het jouw gegevens zijn of je ze mag beheren. De bevestiging zelf draagt nog niets over.",
+    "unknown": "Op dit apparaat staan gegevens waarvan niet duidelijk is bij welk account ze horen. Er is niets overgedragen en de gegevens blijven hier. Zijn ze van jou: exporteer ze in je profiel en importeer het bestand daar opnieuw. Daarna kun je ze bevestigen.",
+    "claimable": "Deze gegevens zijn uit een bestand geïmporteerd, of na jou was hier een ander account ingelogd dat iets kan hebben toegevoegd. Er is niets overgedragen. Controleer de gegevens en bevestig alleen als alles van jou is of je ze mag beheren. De bevestiging zelf draagt nog niets over.",
     "foreign": "De gegevens op dit apparaat horen bij een ander account. Ze blijven hier staan en gaan niet naar het jouwe. Alleen wie met het andere account inlogt, kan ze synchroniseren. Voor je eigen gegevens heb je een ander apparaat nodig of moet je dit eerst leegmaken; dat verwijdert hier de gegevens van de ander.",
     "team": "Op dit apparaat staan nog de gegevens van een team waarin je nu niet werkt. Ze blijven hier staan en gaan niet naar jouw account.",
     "names": "Hier staan: {{names}}",

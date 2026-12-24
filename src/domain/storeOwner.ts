@@ -7,7 +7,7 @@
  */
 export interface StoreOwner {
   id: string
-  /** Falsch: dieses Konto war zuletzt angemeldet, der Bestand lag aber schon da. */
+  /** Falsch: gehört diesem Konto, aber ein anderes war seither hier angemeldet und kann etwas eingetragen haben. */
   proven: boolean
 }
 
@@ -33,17 +33,35 @@ export function judgeStore(input: {
   owner: StoreOwner | null
   /** Unberührter Bestand: Es gibt nichts zu schützen. */
   blank: boolean
+  /** Aus einer Datei eingelesen und noch nicht bestätigt: Der Stand des Abgleichs belegt dann nichts. */
+  imported?: boolean
 }): StoreVerdict {
   const { me, target, synced, team, owner, blank } = input
   if (blank) return 'own'
-  // Ein Team-Bestand geht dorthin zurück, woher er kam.
-  if (target !== me && (synced ?? team ?? owner?.id) === target) return 'own'
+  const open = input.imported === true || (owner?.id === me && !owner.proven)
+  // Ein Team-Bestand geht dorthin zurück, woher er kam. Der eigene Bestand des
+  // Inhabers zählt nicht dazu: Den gleicht nur der Inhaber selbst ab.
+  if (target !== me && (synced ?? team) === target) return open ? 'unknown' : 'own'
   const leaving = synced != null && synced !== me && team === synced
   if (owner && owner.id !== me && !(leaving && owner.id === team)) return 'foreign'
   if (team && team !== me && team !== synced) return 'team'
   // Zuletzt gegen ein anderes Konto abgeglichen: nur beim Verlassen eines
   // Teams bekannt, dass der Bestand ersetzt werden darf.
   if (synced && synced !== me) return leaving || owner?.proven ? 'own' : 'foreign'
+  if (open) return 'unknown'
   if (synced === me || owner?.proven) return 'own'
   return 'unknown'
 }
+
+/**
+ * Genügt die Bestätigung des angemeldeten Menschen? Nur wo etwas für ihn
+ * spricht: Der Bestand war belegt seiner, oder er hat ihn selbst eingelesen.
+ * Über einen Bestand ohne jeden Vermerk weiss KYDON nichts; ein Klick machte
+ * ihn sonst zum Bestand dessen, der zufällig gerade angemeldet ist.
+ */
+export function mayClaim(me: string, verdict: StoreVerdict, owner: StoreOwner | null, importedBy: string | null): boolean {
+  return verdict === 'unknown' && (owner?.id === me || importedBy === me || importedBy === IMPORT_OPEN)
+}
+
+/** Eingelesen in der laufenden Anmeldung: Seither hat niemand das Konto gewechselt. */
+export const IMPORT_OPEN = '1'

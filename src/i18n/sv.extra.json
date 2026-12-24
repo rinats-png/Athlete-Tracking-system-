@@ -1312,7 +1312,7 @@
       "muscle": "Muskel, lever, njure"
     },
     "key": {
-      "unknownStore": "Inte möjligt än: det är oklart om uppgifterna på den här enheten hör till ditt konto. Inget har överförts. Bekräfta det ovan.",
+      "unknownStore": "Inte möjligt än: det är oklart om uppgifterna på den här enheten hör till ditt konto. Inget har överförts. Ovan står vad du kan göra.",
       "team": "Den här enheten innehåller ett lags data. Hälsouppgifter synkroniseras inte här; ingenting har överförts.",
       "title": "Nyckel och andrakopia",
       "subtitle": "Totalsträckskrypterat — operatören kan inte läsa dessa uppgifter",
@@ -3981,7 +3981,8 @@
   },
   "storeOwner": {
     "title": "De här uppgifterna överförs inte",
-    "unknown": "På den här enheten finns uppgifter och det är oklart vilket konto de hör till. Inget har överförts. Bekräfta bara om det är dina uppgifter eller om du får hantera dem. Bekräftelsen överför inget i sig.",
+    "unknown": "På den här enheten finns uppgifter och det är oklart vilket konto de hör till. Inget har överförts och uppgifterna ligger kvar här. Är de dina: exportera dem i profilen och importera filen på samma ställe igen. Därefter kan du bekräfta dem.",
+    "claimable": "De här uppgifterna har importerats från en fil, eller så har ett annat konto varit inloggat här efter dig och kan ha lagt till något. Inget har överförts. Gå igenom posterna och bekräfta bara om allt är dina uppgifter eller om du får hantera dem. Bekräftelsen överför inget i sig.",
     "foreign": "Uppgifterna på den här enheten hör till ett annat konto. De ligger kvar här och hamnar inte i ditt. Bara den som loggar in med det andra kontot kan synka dem. För egna uppgifter behöver du en annan enhet eller tömma den här först; det raderar den andra personens uppgifter här.",
     "team": "På den här enheten ligger fortfarande uppgifterna från ett team som du inte arbetar i just nu. De ligger kvar här och hamnar inte i ditt konto.",
     "names": "Här finns: {{names}}",
