@@ -105,7 +105,8 @@ export default defineConfig({
         // nur Sprache und Stimme, die jemand nutzt, beim ersten Start.
         // Freigestellte Übungsbilder (public/uebungen, R7) wie die Testbilder:
         // je Platz nur die passende Breite, beim ersten Ansehen gespeichert.
-        globIgnores: ['testbilder/**', 'uebungen/**', 'mediapipe/**', 'models/**', 'voice/**'],
+        // Fotomotive (public/motive, docs/design/BILDREGISTER.md) ebenso.
+        globIgnores: ['testbilder/**', 'uebungen/**', 'motive/**', 'mediapipe/**', 'models/**', 'voice/**'],
         runtimeCaching: [
           {
             urlPattern: ({ url }: { url: URL }) => url.pathname.startsWith('/mediapipe/') || url.pathname.startsWith('/models/'),
@@ -124,7 +125,7 @@ export default defineConfig({
             },
           },
           {
-            urlPattern: ({ url }: { url: URL }) => url.pathname.startsWith('/testbilder/') || url.pathname.startsWith('/uebungen/'),
+            urlPattern: ({ url }: { url: URL }) => url.pathname.startsWith('/testbilder/') || url.pathname.startsWith('/uebungen/') || url.pathname.startsWith('/motive/'),
             handler: 'CacheFirst',
             options: {
               cacheName: 'testbilder',
