@@ -22,6 +22,7 @@ test.describe('Der Satz zum Wert', () => {
     await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
     await page.waitForURL('**/ergebnis/**')
 
+    await page.getByTestId('result-accuracy').locator('summary').first().click()
     await expect(page.getByText('Was bedeutet das?')).toBeVisible()
     // Bewusst NICHT derselbe Satz wie im Veränderungspanel daneben: zwei
     // Panels, die dasselbe sagen, sind eine Dopplung auf dem Bildschirm.
@@ -37,6 +38,7 @@ test.describe('Der Satz zum Wert', () => {
     await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
     await page.waitForURL('**/ergebnis/**')
 
+    await page.getByTestId('result-accuracy').locator('summary').first().click()
     // Diese Grenze stand schon in der Durchführungsvorschrift — nur nicht
     // dort, wo das Ergebnis gelesen wird.
     await expect(page.getByText(/nächste Messung vergleichbar ist/)).toBeVisible()
@@ -60,6 +62,7 @@ test.describe('Der Satz zum Wert', () => {
     await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
     await page.waitForURL('**/ergebnis/**')
 
+    await page.getByTestId('result-accuracy').locator('summary').first().click()
     // Die Grenze, die der Auftraggeber gezogen hat: kein Trainingsplan,
     // keine Übung. Der Satz darf nur auf eine Messung zeigen.
     await expect(page.getByText(/entscheidet ein Trainer/)).toBeVisible()

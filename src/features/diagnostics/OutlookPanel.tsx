@@ -21,26 +21,15 @@ import type { StoredResult } from '@/lib/store/localStore'
 export function OutlookPanel({ result }: { result: StoredResult }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, coachMaxAge } = useAppData()
+  const { data } = useAppData()
   const retest = retestFor(data.results, result, reminderSettingsOf(data.profile))
-  const a = useMemo(
-    () => (result.score == null ? null : assessPerformance(data.results, result, { context: ratingContextOf(data.profile), maxAge: coachMaxAge })),
-    [data.results, data.profile, result, coachMaxAge],
-  )
   const training = planEnabled()
   const foci = training ? trainingFociOf(result.testSlug) : []
-  if (!a) return null
-
-  const { basis, missing } = a.reliable
-  const reliability =
-    basis === 'own' ? t('outlook.reliability.own', { count: a.count - 1 })
-    : basis === 'published' ? t('outlook.reliability.published')
-    : missing > 0 ? t('outlook.reliability.missing', { count: missing })
-    : t('outlook.reliability.none')
+  if (result.score == null) return null
 
   return (
     <div className="space-y-3" data-testid="outlook">
-      {/* Erneut messen (Vorschau 17B): die dritte Karte, gleich nach Wert und Vergleich. */}
+      {/* Der nächste Schritt: erneut messen. Darunter, wo man selbst nach Training sucht. */}
       <section className="rounded-[var(--radius-card)] bg-[var(--k-tone-ok)] p-[18px] text-[var(--k-tone-ok-ink)]" data-testid="outlook-retest">
         <div className="flex flex-wrap items-center justify-between gap-x-3">
           <h2 className="text-[17px] font-bold">{t('result.retestTitle')}</h2>
@@ -58,27 +47,48 @@ export function OutlookPanel({ result }: { result: StoredResult }) {
         <p className="mt-1 text-[13px] leading-relaxed" data-testid="development-retest">{t('development.retest')}</p>
         <p className="mt-1 text-[13px] leading-relaxed">{t('result.retestBody')}</p>
       </section>
-      <Panel className="divide-y divide-line px-[18px] text-[13px] leading-relaxed">
-        <section className="py-3.5" data-testid="outlook-reliability">
-          <h2 className="text-[15px] font-semibold">{t('outlook.reliability.title')}</h2>
-          <p className="mt-1 text-ink-secondary">{reliability}</p>
-        </section>
-        {training && (
-          <section className="py-3.5" data-testid="outlook-training">
-            <h2 className="text-[15px] font-semibold">{t('outlook.training.title')}</h2>
+      {training && (
+        <Panel className="p-[18px] text-[13px] leading-relaxed">
+          <section data-testid="outlook-training">
+            <h2 className="text-[17px] font-bold">{t('outlook.training.title')}</h2>
             <p className="mt-1 text-ink-secondary">{t(foci.length ? 'outlook.training.hint' : 'outlook.training.none')}</p>
             {foci.length > 0 && (
-            <div className="mt-2 flex flex-wrap gap-2">
-              {foci.map((f) => (
-                <Button key={f} asChild variant="outline" size="sm">
-                  <Link to={`/suche?ziel=${f}`} data-testid={`outlook-focus-${f}`}>{t('outlook.training.search', { focus: t(`search.focus.${f}`) })}</Link>
-                </Button>
-              ))}
-            </div>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {foci.map((f) => (
+                  <Button key={f} asChild variant="outline" size="sm">
+                    <Link to={`/suche?ziel=${f}`} data-testid={`outlook-focus-${f}`}>{t('outlook.training.search', { focus: t(`search.focus.${f}`) })}</Link>
+                  </Button>
+                ))}
+              </div>
             )}
           </section>
-        )}
-      </Panel>
+        </Panel>
+      )}
     </div>
+  )
+}
+
+/** Worauf sich eine Aussage zur Veränderung stützt: steht unter «Wie genau ist das Ergebnis?». */
+export function OutlookReliability({ result }: { result: StoredResult }) {
+  const { t } = useTranslation()
+  const { data, coachMaxAge } = useAppData()
+  const a = useMemo(
+    () => (result.score == null ? null : assessPerformance(data.results, result, { context: ratingContextOf(data.profile), maxAge: coachMaxAge })),
+    [data.results, data.profile, result, coachMaxAge],
+  )
+  if (!a) return null
+
+  const { basis, missing } = a.reliable
+  const reliability =
+    basis === 'own' ? t('outlook.reliability.own', { count: a.count - 1 })
+    : basis === 'published' ? t('outlook.reliability.published')
+    : missing > 0 ? t('outlook.reliability.missing', { count: missing })
+    : t('outlook.reliability.none')
+
+  return (
+    <section className="px-4 pb-3 text-[13px] leading-relaxed" data-testid="outlook-reliability">
+      <h3 className="text-[15px] font-semibold">{t('outlook.reliability.title')}</h3>
+      <p className="mt-1 text-ink-secondary">{reliability}</p>
+    </section>
   )
 }

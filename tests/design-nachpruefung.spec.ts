@@ -178,12 +178,15 @@ test('Ergebnis: Messdatum im Kopf, «Erneut messen» als dritte Karte', async ({
   expect(retest.y).toBeGreaterThan(development.y)
 })
 
-test('Ergebnis mit Vergleichsgruppe: «Erneut messen» steht direkt nach dem Vergleich', async ({ page }) => {
+test('Ergebnis mit Vergleichsgruppe: Wert, Entwicklung, Vergleich, dann «Erneut messen» (Auftrag 13)', async ({ page }) => {
   await open(page, '/ergebnis/grip_strength-0', series('grip_strength', [52], { metrics: { gripKg: 52 }, values: { posture: 1 } }))
   const y = async (l: ReturnType<Page['locator']>) => (await l.boundingBox())!.y
   const retest = await y(page.getByRole('heading', { name: 'Erneut messen' }))
-  expect(await y(page.getByTestId('result-standing'))).toBeLessThan(retest)
-  expect(retest).toBeLessThan(await y(page.getByTestId('development')))
+  const development = await y(page.getByTestId('development'))
+  const standing = await y(page.getByTestId('result-standing'))
+  expect(await y(card(page))).toBeLessThan(development)
+  expect(development).toBeLessThan(standing)
+  expect(standing).toBeLessThan(retest)
 })
 
 test('Einseiter passt mit mehreren Tests auf eine A4-Seite', async ({ page }) => {

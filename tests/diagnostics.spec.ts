@@ -119,9 +119,10 @@ test.describe('Ergebnis', () => {
       localStorage.setItem('kydon.data.v1', JSON.stringify(store))
     })
     await page.goto('/ergebnis/sprung', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByRole('heading', { name: 'Dein Wert' })).toBeVisible()
-    await expect(page.getByText('Referenzvergleich')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Dein Ergebnis' })).toBeVisible()
+    await expect(page.getByText('Mit wem du verglichen wirst')).toBeVisible()
     await expect(page.getByText('Deine Einordnung')).toBeVisible()
+    await page.getByTestId('result-benchmarks').locator('summary').first().click()
     await expect(page.getByText('Benchmarking')).toBeVisible()
   })
 
