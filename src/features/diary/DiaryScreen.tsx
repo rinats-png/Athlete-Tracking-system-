@@ -162,6 +162,26 @@ export function DiaryScreen() {
         image={AREA_IMAGES.diary}
       />
 
+      {/* Die letzten sieben Tage: ein Tipp statt mehrfach blättern. */}
+      <div className="mb-3 grid grid-cols-7 gap-1.5" role="group" aria-label={t('diary.title')} data-testid="diary-week">
+        {[6, 5, 4, 3, 2, 1, 0].map((back) => {
+          const date = shift(today, -back)
+          const at = new Date(`${date}T12:00:00Z`)
+          return (
+            <button
+              key={date}
+              type="button"
+              aria-pressed={day === date}
+              aria-label={formatDate(at.toISOString(), locale)}
+              onClick={() => setDay(date)}
+              className={cn('min-h-11 rounded-[14px] text-[13px] font-semibold', day === date ? 'bg-accent text-accent-ink' : 'bg-surface-raised text-ink')}
+            >
+              {new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' }).format(at).slice(0, 2)}
+            </button>
+          )
+        })}
+      </div>
+
       {/* --- Der Tag -------------------------------------------------- */}
       <Panel float className="mb-4 overflow-hidden">
         {/* Datum als feste Orientierung: groß; darunter die Eingaben in ruhigen Gruppen. */}
