@@ -16,9 +16,10 @@ Nur Chromium, Demobestand. Referenzen liegen privat.
 | 016 Messwerte | umgebaut; Fälle grün, Breiten/hell/dunkel/axe in `design-a.spec.ts` |
 | 018 Erinnerungen | umgebaut; wie oben. «Wiederholung planen» steht unter der Liste |
 | 003, 004, 005, 006, 008, 011 | übernommen, gesichtet (390 px hell), `design-a.spec.ts` grün. Aufbau weicht teils von der Referenz ab; 008: klebende Karte verdeckt beim ersten Blick Testzeilen |
-| 009, 010 | übernommen, weder gesichtet noch geprüft |
+| 009, 010 | übernommen, gesichtet (390 px hell). Offen: Ergebniszeilen ohne Vorschaubild, 010 «Nächster Termin» zeigt ein Vorschlagsdatum in der Vergangenheit (Demo-Uhr) |
 | 014, 015 | nahe an der Referenz (vorhanden), Messungsliste liegt tiefer |
 | 012, 017, 019, 021, 022, 025, 026, 054, 057, 058, 068, 071, 082, 086, 087, 090 | offen: Grundgestaltung, Aufbau weicht von der Referenz ab |
 | 055 | offen: Demo zeigt das Blatt statt der Seite |
-| 007 (M14: Aktion weit unten), 002 (M13) | offen |
+| 007 Ergebnis | M14 umgesetzt: «Wiederholung planen» steht auf dem Telefon direkt unter Wertkarte und Vorbehalten |
+| 002 Testauswahl | M13 umgesetzt: Hinweis je Fähigkeit sichtbar, Linkname unverändert |
 | übrige Ansichten aus Teil A | nicht gesichtet |

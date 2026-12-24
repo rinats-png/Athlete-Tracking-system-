@@ -87,6 +87,25 @@ const ANSICHTEN = [
   { id: '086', titel: 'Hinweise', pfad: () => '/hinweise' },
   { id: '087', titel: 'Profil', pfad: () => '/profil' },
   { id: '090', titel: 'CSV', pfad: () => '/profil/import' },
+  { id: '009', titel: '009', pfad: (d) => `/diagnostik/${d.termin}` },
+  { id: '010', titel: '010', pfad: (d) => `/diagnostik/${d.termin}/abschluss` },
+  { id: '083', titel: '083', pfad: (d) => `/bericht/${d.termin}` },
+  { id: '069', titel: '069', pfad: () => '/hrv-messung' },
+  { id: '070', titel: '070', pfad: () => '/beobachtung' },
+  { id: '074', titel: '074', pfad: () => '/cockpit' },
+  { id: '075', titel: '075', pfad: () => '/ernaehrung' },
+  { id: '076', titel: '076', pfad: () => '/fuel' },
+  { id: '077', titel: '077', pfad: () => '/gesundheit' },
+  { id: '078', titel: '078', pfad: () => '/peakweek' },
+  { id: '079', titel: '079', pfad: () => '/sportmodul' },
+  { id: '080', titel: '080', pfad: () => '/freigaben' },
+  { id: '084', titel: '084', pfad: () => '/sportanalyse' },
+  { id: '085', titel: '085', pfad: () => '/belastung' },
+  { id: '089', titel: '089', pfad: () => '/preise' },
+  { id: '091', titel: '091', pfad: () => '/impressum' },
+  { id: '092', titel: '092', pfad: () => '/datenschutz' },
+  { id: '093', titel: '093', pfad: () => '/nutzungsbedingungen' },
+  { id: '094', titel: '094', pfad: () => '/auftragsverarbeitung' },
 ]
 
 /** Angemeldet mit erfundenem Konto, Abgleich und Hinweise aus (wie tests/helpers.ts). */
@@ -141,7 +160,7 @@ function kennungen() {
   const zeit = (r) => new Date(r.performedAt ?? r.date ?? 0).getTime()
   // Der Sprung, wenn er mindestens zweimal vorliegt, sonst der meistgemessene Test; jüngste Messung.
   const slug = zahl.countermovement_jump >= 2 ? 'countermovement_jump' : Object.entries(zahl).sort((a, b) => b[1] - a[1])[0]?.[0]
-  return { ergebnis: rs.filter((r) => r.testSlug === slug).sort((a, b) => zeit(b) - zeit(a))[0]?.id }
+  return { termin: s.athletes[0].assessments?.[0]?.id, ergebnis: rs.filter((r) => r.testSlug === slug).sort((a, b) => zeit(b) - zeit(a))[0]?.id }
 }
 
 if (await fetch(base).then(() => true, () => false)) { console.error(`Port ${port} ist belegt`); process.exit(1) }

@@ -159,11 +159,10 @@ export function DiagnosticsHub() {
             <ul className="grid gap-3 text-[1rem]" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${(longest * 0.58 + 1.6).toFixed(1)}em), 1fr))` }}>
               {areaTiles.map(({ area, image, name }) => (
                 <li key={area} className="min-w-0">
-                  <Link to={`/diagnostik/bereich/${area}`} data-testid={`diag-area-${area}`} className="block rounded-[var(--radius-card)]">
-                    <PhotoCard image={image} className="!flex !min-h-[8.25rem] flex-col justify-end !p-3">
-                      <span className="text-[min(1em,6.5vw)] leading-tight font-bold [overflow-wrap:anywhere]">{name}</span>
-                      {/* Der Hinweis je Fähigkeit wird vorgelesen, ohne den Namen der Kachel zu verlängern. */}
-                      <span id={`area-hint-${area}`} hidden>{t(`diag.areaHints.${area}`)}</span>
+                  <Link to={`/diagnostik/bereich/${area}`} data-testid={`diag-area-${area}`} aria-labelledby={`area-name-${area}`} aria-describedby={`area-hint-${area}`} className="block h-full rounded-[var(--radius-card)]">
+                    <PhotoCard image={image} className="!flex !min-h-[8.25rem] h-full flex-col justify-end !p-3">
+                      <span id={`area-name-${area}`} className="text-[min(1em,6.5vw)] leading-tight font-bold [overflow-wrap:anywhere]">{name}</span>
+                      <span id={`area-hint-${area}`} className="mt-1 text-[12px] leading-snug font-medium [overflow-wrap:anywhere]">{t(`diag.areaHints.${area}`)}</span>
                       <ArrowUpRight size={20} aria-hidden className="absolute top-3 right-3" />
                     </PhotoCard>
                   </Link>
