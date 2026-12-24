@@ -59,7 +59,8 @@
   "src/lib/supabase/healthMemory.ts",
   "src/lib/supabase/healthMissing.ts",
   "src/lib/supabase/healthShare.ts",
-  "src/lib/supabase/shareCopy.ts"
+  "src/lib/supabase/shareCopy.ts",
+  "src/lib/supabase/shareRetraction.ts"
  ],
  "haengtAb": [
   "P0-S1"
