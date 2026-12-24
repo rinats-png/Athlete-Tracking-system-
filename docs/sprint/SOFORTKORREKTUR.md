@@ -91,6 +91,13 @@ Beide Fehler stammen aus `main` und wurden zuerst am echten Stapel nachgestellt 
 Einträge in Kategorien mit eigener Einwilligung holt nur ein frisch geleertes Gerät. Hat der Server nur Athleten mit anderer Kennung,
 bleibt ein namenloser mit eigenen Profilangaben daneben stehen. W3 bleibt.
 
+## 0e. Nach der sechsten Prüfung (`1c11c7fd`)
+
+- **Y1, der letzte Eintrag eines namenlosen Athleten kam zurück:** Schon geholt und gleicher Anlagezeitpunkt wie auf dem Server heisst
+  jetzt: derselbe Athlet, kein Platzhalter. Wie auf `main` bleibt er hier geleert, das Serverdokument bleibt stehen.
+- **Y2, alter Abgleichstand nach verschwundener Sitzung:** Nach dem Löschen fällt er weg, wenn seither ein anderes Konto angemeldet
+  war oder niemand angemeldet ist.
+
 ## 1. Wem der Bestand gehört
 
 Die Regel steht in `src/domain/storeOwner.ts`, der Vermerk unter `kydon.store.owner`. Er übersteht das Abmelden.
@@ -176,12 +183,12 @@ auf ein neues Gerät zurück. Von Hand hilft nur «Zweitschrift löschen» (entf
 
 Keine Selbstabnahme; eine erneute unabhängige Prüfung steht aus.
 
-- Ganze Telefonreihe gegen den Produktionsbau, `--trace off`: Exitcode 0, **1726 bestanden, 0 rot,
+- Ganze Telefonreihe gegen den Produktionsbau, `--trace off`: Exitcode 0, **1737 bestanden, 0 rot,
   7 übersprungen**; vier der bestandenen Fälle sind als `test.fail` markierte offene Reste (R1, R4, R5, N2). Darin `health-photos.spec.ts:68` und `trainingFocus.spec.ts:171`, beide unverändert.
 - `scripts/cloud/bau.sh` fehlt hier und wurde nur benutzt, nicht eingecheckt. Server: Platzhalter-Adresse, nachgestellt.
 - `npm run lint`, `checkLocale` (7 Sprachen gegen Deutsch): ohne Befund.
 - `npm run security` ist **rot**: `npm audit` meldet Funde in Abhängigkeiten, die dieser Zweig nicht ändert.
-- Durchgang am echten lokalen Stapel (nur Migrationen von `main`, Netz ohne Ausgang): 52 von 52, W1, W2, Z1 und Z2 behoben (Z3 und Z4 nur nachgestellt), W3 offen;
+- Durchgang am echten lokalen Stapel (nur Migrationen von `main`, Netz ohne Ausgang): 52 von 52, danach für Y1 noch einmal 17 von 17 (Abschnitte 1, 6, 8 bis 11), W1, W2, Z1, Z2 und Y1 behoben (Z3 und Z4 nur nachgestellt), W3 offen;
   die Gegenprobe mit der Fassung von `main` zeigt W1 und W2 weiterhin.
 - Das Startpaket misst 1099,8 KB bei einer Grenze von 1100 KB: Es ist praktisch voll.
 - Nicht geprüft: Tablet, Quer- und Desktopprofil, Safari, Firefox, Handy-Tastaturen, Edge Functions, Dateiablage.

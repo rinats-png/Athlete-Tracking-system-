@@ -173,6 +173,9 @@ export async function syncOnce(
     // eigene Gesundheitsangaben: Die gehören dort zu niemandem.
     const mine = local.get(id)
     if (mine && !isBlankPlaceholder(mine)) continue
+    // Schon geholt und mit demselben Anlagezeitpunkt: derselbe Athlet, hier geleert.
+    // Ihn zu holen brächte den zuletzt gelöschten Eintrag zurück.
+    if (mine && seen[id] && mine.createdAt === (row.document as { createdAt?: unknown } | null)?.createdAt) continue
     if (mine && uid !== me && carriesHealth(mine)) {
       apart.add(id)
       continue

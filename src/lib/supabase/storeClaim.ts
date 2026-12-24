@@ -4,7 +4,7 @@ import { importedBy, markTeamStore } from '@/lib/store/teamOrigin'
 import type { StoredData } from '@/lib/store/localStore'
 import { currentUser } from './auth'
 import { getSupabase } from './client'
-import { readSyncState } from './syncState'
+import { clearSyncState, readSyncState } from './syncState'
 
 /** Dürfte dieser Bestand in das angemeldete Konto? Null ohne Anmeldung. Überträgt nichts. */
 export async function checkStore(store: StoredData): Promise<{ me: string; verdict: StoreVerdict; claimable: boolean } | null> {
@@ -32,6 +32,8 @@ export async function noteCleared(): Promise<void> {
   const supabase = await getSupabase()
   const me = (await supabase?.auth.getSession())?.data.session?.user.id
   if (me && !importedBy()) markOwner(me, true)
+  // Niemand angemeldet: Ein alter Abgleichstand darf das Neue niemandem zuschreiben.
+  if (supabase && !me) clearSyncState()
 }
 
 /**
