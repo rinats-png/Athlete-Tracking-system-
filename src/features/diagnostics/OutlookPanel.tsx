@@ -34,20 +34,20 @@ export function OutlookPanel({ result }: { result: StoredResult }) {
         <div className="flex flex-wrap items-center justify-between gap-x-3">
           <h2 className="text-[17px] font-bold">{t('result.retestTitle')}</h2>
         </div>
-        {retest && (
-          <p className="mt-1 text-[13px] leading-relaxed">
-            <span className="font-semibold">{t(retest.own ? 'outlook.retest.own' : 'outlook.retest.preset', { count: retest.intervalDays })}</span>{' '}
-            {retest.dueDay ? t(retest.due ? 'outlook.retest.due' : 'outlook.retest.from', { date: formatDate(`${retest.dueDay}T12:00:00`, locale) }) : t('outlook.retest.off')}
-          </p>
-        )}
-        <p className="mt-1 text-[13px] leading-relaxed" data-testid="development-retest">{t('development.retest')}</p>
-        <p className="mt-1 text-[13px] leading-relaxed">{t('result.retestBody')}</p>
         <Button asChild variant="primary" size="md" className="mt-3 h-auto min-h-12 w-full py-2 text-center whitespace-normal">
           <Link to={`/verlauf/erinnerungen?test=${result.testSlug}`} data-testid="outlook-plan">
             {t('result.planRetest')}
             <ArrowRight size={15} aria-hidden />
           </Link>
         </Button>
+        {retest && (
+          <p className="mt-3 text-[13px] leading-relaxed">
+            <span className="font-semibold">{t(retest.own ? 'outlook.retest.own' : 'outlook.retest.preset', { count: retest.intervalDays })}</span>{' '}
+            {retest.dueDay ? t(retest.due ? 'outlook.retest.due' : 'outlook.retest.from', { date: formatDate(`${retest.dueDay}T12:00:00`, locale) }) : t('outlook.retest.off')}
+          </p>
+        )}
+        <p className="mt-1 text-[13px] leading-relaxed" data-testid="development-retest">{t('development.retest')}</p>
+        <p className="mt-1 text-[13px] leading-relaxed">{t('result.retestBody')}</p>
       </section>
       {training && (
         <Panel className="p-[18px] text-[13px] leading-relaxed">

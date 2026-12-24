@@ -50,6 +50,7 @@ export function ResultViews({
   notes,
   disciplineIds,
   side,
+  next,
   standing,
   sides,
   reclassified,
@@ -65,6 +66,8 @@ export function ResultViews({
   reclassified: ReactNode
   /** Ziel, nächster Schritt und Training: rechte Spalte, auf dem Telefon danach. */
   side: ReactNode
+  /** Die hervorgehobene Aktion: auf dem Telefon gleich unter der Wertkarte (M14). */
+  next: ReactNode
   /** Links und rechts einzeln gemessen: gehört zur Entwicklung. */
   sides: ReactNode
   /** Stufe und Kader: gehören zum Vergleich. */
@@ -294,6 +297,7 @@ export function ResultViews({
         </div>
         <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-3">
           {comparison}
+          <div className="order-2 min-w-0 empty:hidden">{next}</div>
           <div className="order-4 flex min-w-0 flex-col gap-3">{side}</div>
         </div>
       </div>

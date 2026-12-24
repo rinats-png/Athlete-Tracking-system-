@@ -167,9 +167,9 @@ export function ResultScreen() {
               rating={rating}
               ownValue={rating.metricKey && value(rating.metricKey) != null ? value(rating.metricKey)! : (result.score ?? null)}
             />
-            <OutlookPanel result={result} />
           </>
         }
+        next={<OutlookPanel result={result} />}
         result={result}
         results={data.results}
         rating={rating}
