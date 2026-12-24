@@ -126,7 +126,6 @@ export function TrainingScreen() {
           <PhotoCard image={testThumbImage('back_squat_1rm')} className="min-h-[190px] justify-end gap-1 p-5" data-testid="training-hero">
             {sorted[0] && <span className="hero-chip absolute top-4 left-4">{formatDate(`${sorted[0].day}T12:00:00Z`, locale)}</span>}
             <h2 className="text-[24px] leading-tight font-bold tracking-[-0.03em] hyphens-auto [overflow-wrap:anywhere]">{sorted[0] ? nameOf(sorted[0]) : t('training.list.title')}</h2>
-            {sorted[0] && <p className="text-[14px] leading-snug opacity-85">{t('training.list.sets', { count: workoutSetCount(sorted[0]) })} · {formatNumber(workoutVolume(sorted[0]), locale, 0)} kg·Wdh</p>}
             <button type="button" onClick={() => setEditing(blank(today))} className="k-action mt-2 inline-flex min-h-12 w-fit items-center gap-2 rounded-pill px-6 text-[15px] font-bold">
               <Plus size={16} aria-hidden />
               {t('training.new')}
