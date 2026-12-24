@@ -131,8 +131,8 @@ function LeverRow({ row }: { row: RequirementRow }) {
         <div className="min-w-0">
           <dt className="text-ink-muted">{t('lever.yours')}</dt>
           <dd className="text-[14px] font-semibold">{levelText(row.score, t)}</dd>
-          <dd className="text-ink-muted [overflow-wrap:anywhere]">
-            {pick(row.basis?.label, locale)}
+          <dd className="text-ink-muted [overflow-wrap:anywhere]" data-testid="lever-group">
+            {row.basis && t('lever.group', { group: pick(row.basis.label, locale) })}
             {row.basis?.evidence === 'model' && ` · ${t('result.modelPercentile')}`}
             {row.scoredAt && ` · ${formatDate(row.scoredAt, locale)}`}
             {` · ${t('lever.evidence', { count: row.measurements })}`}

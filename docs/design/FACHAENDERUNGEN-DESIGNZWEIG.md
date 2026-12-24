@@ -18,8 +18,11 @@ sind sie hier gekennzeichnet statt in einen eigenen Zweig verschoben.
 | Literaturwert nur am einzelnen Ergebnis | `scatter.ts`, `meaning.ts` | `f9c0325c` | Vorbehalt steht überall, wo der Wert erscheint |
 | Punktwert und Ausgewogenheit entfernt | `performanceScore.ts`, `analytics.ts`, `analyticsCompare.ts`, `coach.ts` | `72074344` | Nirgends ein Gesamtwert 0–100 |
 
-`cloud/b-staerken` ändert ebenfalls `requirementGap.ts`, `insights.ts`,
-`meaning.ts` und `availability.ts`. Beide Fassungen müssen vor der Übernahme
-zusammen geprüft werden.
+`cloud/b-staerken` (`58a8b5df`) ist seit `5549ee37` eingemischt und selbst noch
+in Gegenprüfung. Wo beide Fassungen sich widersprachen, gilt die vorsichtigere
+Aussage: kein «grösster Hebel» je Neuzugang, nur «verglichene Achsen»
+(`src/domain/availability.ts`). Gemeinsam zu prüfen: `requirementGap.ts`,
+`insights.ts`, `meaning.ts`, `availability.ts` und ob «Schwerpunkte» neben den
+Stärkenlisten in der Analyse doppelt ist.
 
 Umfang ermitteln: `git diff origin/cloud/integration...cloud/design-stand -- src/domain`

@@ -821,10 +821,6 @@
     "axisUnmeasured": "aún sin medir",
     "strengths": "Tus puntos fuertes",
     "unrated": "Ejes medidos sin nivel: {{count}}. Los valores de comparación disponibles no bastan; cada resultado indica el motivo.",
-    "noStrengths": "Los puntos fuertes necesitan al menos tres ejes con nivel.",
-    "potential": "Nivel más bajo",
-    "potentialBody": "Nivel más bajo frente a: {{group}}. Solo se comparan los ejes de este grupo.",
-    "potentialUnmeasured": "Aquí falta todavía una medición con valor.",
     "openAnalysis": "Abrir análisis",
     "nextTest": "Próximo test recomendado",
     "lastResult": "Último resultado",
@@ -850,8 +846,7 @@
     "startTests": "Recomendados para empezar",
     "otherSports": "Otros deportes",
     "overdue_one": "{{count}} test pendiente",
-    "overdue_other": "{{count}} tests pendientes",
-    "potentialUnvalued": "Medido, pero sin valor. El historial muestra el motivo."
+    "overdue_other": "{{count}} tests pendientes"
   },
   "diag": {
     "eyebrow": "Diagnóstico",
@@ -1151,7 +1146,8 @@
     "where": "Qué se deriva de ello es decisión tuya — con tu entrenador.",
     "all": "Todos los ejes",
     "method": "El orden es el del perfil, no una clasificación: los percentiles de grupos distintos no se pueden ordenar entre sí. «Abierto» es una regla de KYDON sin fuente científica: exigencia desde {{req}} y percentil inferior a {{score}}.",
-    "unrated": "Medidos, pero sin nivel:"
+    "unrated": "Medidos, pero sin nivel:",
+    "group": "Grupo de comparación: {{group}}"
   },
   "competition": {
     "title": "Tu competición",
@@ -2291,7 +2287,9 @@
       "report": "Informe de grupo",
       "review": "Revisar atletas",
       "testDay": "Planificar jornada de tests",
-      "title": "Acceso rápido"
+      "title": "Acceso rápido",
+      "group": "Test en grupo",
+      "station": "Estación de medición"
     },
     "checkins": {
       "count": "{{done}} de {{total}} atletas",
@@ -2359,7 +2357,8 @@
       "note": "Los tres grupos solo describen los datos: cuándo fue la última medición y si hay que revisar una evolución o la base de datos. No son un juicio sobre una persona.",
       "overdue": "Atrasado",
       "review": "A revisar",
-      "title": "Estado del equipo"
+      "title": "Estado del equipo",
+      "heading": "Estado de las mediciones"
     },
     "testDay": {
       "body": "{{athletes}} atletas · {{stations}} estaciones",
@@ -2368,7 +2367,9 @@
       "title": "Próxima jornada de tests"
     },
     "title": "Hoy",
-    "week": "Semana del {{from}} al {{to}}"
+    "week": "Semana del {{from}} al {{to}}",
+    "area": "Área de entrenador",
+    "heading": "El equipo hoy"
   },
   "phrase": {
     "button": "Formular como texto",

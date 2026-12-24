@@ -821,10 +821,6 @@
     "axisUnmeasured": "noch nicht gemessen",
     "strengths": "Deine Stärken",
     "unrated": "Gemessene Achsen ohne Einstufung: {{count}}. Die vorhandenen Vergleichswerte reichen dafür nicht aus; den Grund nennt das jeweilige Ergebnis.",
-    "noStrengths": "Für Stärken braucht es mindestens drei Achsen mit Einstufung.",
-    "potential": "Niedrigster Stand",
-    "potentialBody": "Niedrigster Stand gegenüber: {{group}}. Verglichen sind nur Achsen dieser Gruppe.",
-    "potentialUnmeasured": "Hier fehlt noch eine Messung mit Wert.",
     "openAnalysis": "Analyse öffnen",
     "nextTest": "Nächster empfohlener Test",
     "lastResult": "Letztes Ergebnis",
@@ -850,8 +846,7 @@
     "startTests": "Zum Start empfohlen",
     "otherSports": "Weitere Sportarten",
     "overdue_one": "{{count}} Test fällig",
-    "overdue_other": "{{count}} Tests fällig",
-    "potentialUnvalued": "Gemessen, aber ohne Wert. Den Grund zeigt der Verlauf."
+    "overdue_other": "{{count}} Tests fällig"
   },
   "diag": {
     "eyebrow": "Diagnostik",
@@ -1151,7 +1146,8 @@
     "where": "Was daraus folgt, entscheidest du — mit deinem Trainer.",
     "all": "Alle Achsen",
     "method": "Die Reihenfolge ist die des Profils, keine Rangfolge: Perzentile aus verschiedenen Vergleichsgruppen lassen sich nicht gegeneinander reihen. «Offen» ist eine Regel von KYDON ohne Studienquelle: Anforderung ab {{req}} und Perzentil unter {{score}}.",
-    "unrated": "Gemessen, aber ohne Einstufung:"
+    "unrated": "Gemessen, aber ohne Einstufung:",
+    "group": "Vergleichsgruppe: {{group}}"
   },
   "competition": {
     "title": "Dein Wettkampf",
@@ -2291,7 +2287,9 @@
       "report": "Gruppenbericht",
       "review": "Athleten prüfen",
       "testDay": "Testtag planen",
-      "title": "Schnellzugriff"
+      "title": "Schnellzugriff",
+      "group": "Gruppentest",
+      "station": "Messstation"
     },
     "checkins": {
       "count": "{{done}} von {{total}} Athleten",
@@ -2359,7 +2357,8 @@
       "note": "Die drei Gruppen beschreiben nur die Daten: wann zuletzt gemessen wurde und ob ein Verlauf oder die Datenlage zu prüfen ist. Sie sind kein Urteil über eine Person.",
       "overdue": "Überfällig",
       "review": "Zu prüfen",
-      "title": "Teamstatus"
+      "title": "Teamstatus",
+      "heading": "Messstand"
     },
     "testDay": {
       "body": "{{athletes}} Athleten · {{stations}} Stationen",
@@ -2368,7 +2367,9 @@
       "title": "Nächster Testtag"
     },
     "title": "Heute",
-    "week": "Woche {{from}} bis {{to}}"
+    "week": "Woche {{from}} bis {{to}}",
+    "area": "Trainerbereich",
+    "heading": "Heute im Team"
   },
   "phrase": {
     "button": "Als Text formulieren",

@@ -1,3 +1,5 @@
+import { getTest } from '@/data/testCatalog'
+import { pick } from '@/i18n/pick'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TriangleAlert, UserPlus } from 'lucide-react'
@@ -77,9 +79,9 @@ export function CoachSignals() {
                         {t('coachDash.signals.compared', { axes: n.comparedAxisIds.map((id) => axisLabel(id, t, locale)).join(', ') })}
                       </span>
                     )}
-                    {n.limiterAxisId && (
+                    {n.moeglichkeiten.length > 0 && (
                       <span className="block text-[12px] text-ink-secondary">
-                        {t('coachDash.signals.limiter', { axis: axisLabel(n.limiterAxisId, t, locale) })}
+                        {t('staerken.trainer', { tests: n.moeglichkeiten.map((m) => `${pick(getTest(m.testSlug)?.name, locale)} (${t(`staerken.kurz.${m.grundlage}`)})`).join(', ') })}
                       </span>
                     )}
                   </span>

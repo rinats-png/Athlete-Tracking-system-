@@ -712,7 +712,6 @@
       "newcomers": "Recién llegados",
       "newcomersIntro": "Situados tras una sesión — no tras seis meses de observación.",
       "newcomer": "desde hace {{days}} días · {{results}} mediciones · {{covered}} de {{total}} ejes cubiertos",
-      "limiter": "Se queda atrás respecto a los otros ejes: {{axis}}",
       "noNewcomers": "Ningún recién llegado ahora — nadie con una primera medición en los últimos {{days}} días.",
       "compared": "Ejes con comparación: {{axes}}"
     },
@@ -1909,7 +1908,7 @@
       "axis_unmeasured": "Aún no hay ninguna medición para este eje.",
       "test_old": "La última medición tiene {{days}} días.",
       "single_measurement": "El eje se basa en una sola medición.",
-      "axis_below_rest": "El eje está {{gap}} puntos por debajo de la media de tus demás ejes.",
+      "axis_below_rest": "Base: $t(staerken.grundlage.{{grundlage}}).",
       "quality_flags_recent": "{{count}} de {{total}} mediciones de los últimos 60 días llevan una salvedad.",
       "pr_beyond_noise": "La nueva mejor marca está fuera de tu variación de medición.",
       "pr_within_noise": "La nueva mejor marca aún está dentro de tu variación de medición.",
@@ -1956,8 +1955,10 @@
         "body": "{{count}} de {{total}} mediciones recientes no son plenamente válidas, por ejemplo porque un test máximo quizá no llegó al agotamiento. Los valores se conservan, solo pesan menos."
       },
       "benchmark_gap": {
-        "title": "{{subject}} está por debajo de tus demás ejes",
-        "body": "Distancia de {{gap}} puntos, basada en {{measurements}} mediciones. Un hallazgo sobre el perfil, no un plan de entrenamiento."
+        "title": "{{subject}}: área de mejora",
+        "body": "Base: $t(staerken.grundlage.{{grundlage}}). Un resultado de tus mediciones, no un plan de entrenamiento.",
+        "title_entwicklung": "{{subject}}: Vuelve a medir.",
+        "body_entwicklung": "De una sola medición solo se deduce: medir de nuevo."
       },
       "performance_pr": {
         "title": "Nueva mejor marca: {{subject}}",
@@ -2898,6 +2899,7 @@
       "tooOld": "La última carrera importada tiene más de un año; el análisis solo abarca los últimos 365 días.",
       "sourceNote": "Todos los valores se calculan con tus sesiones importadas en este dispositivo.",
       "form": {
+        "estimatedRest": "Sin tu pulso en reposo en el perfil, la carga de {{n}} sesiones con pulso es una estimación (supuesto: 50).",
         "title": "Curva de forma",
         "sub": "Fitness y fatiga a partir de tu carga",
         "words": {
@@ -2924,7 +2926,8 @@
         "gapDiary_other": "De ellos, {{count}} con entrenamiento solo en el diario: su carga falta aquí. Cuenta cuando la sesión se importa como actividad.",
         "note": "Forma = fitness menos fatiga (Banister, 42 y 7 días). La carga es la duración por la fracción de frecuencia cardiaca al cuadrado. Regla de KYDON, no comprobada científicamente: KYDON ha elegido los límites de las palabras. «Fresco» solo significa menos carga que antes y no es una autorización.",
         "estimated": "En {{n}} sesiones sin frecuencia cardiaca la carga es una estimación.",
-        "estimatedRest": "Sin tu pulso en reposo en el perfil, la carga de {{n}} sesiones con pulso es una estimación (supuesto: 50)."
+        "early": "provisional",
+        "earlyNote": "Provisional: el historial empieza con un valor inicial estimado que todavía influye. Es el día {{day}}; a partir del día {{end}} desaparece esta nota (límite propio de KYDON)."
       },
       "year": {
         "title": "Tu año",
@@ -2952,6 +2955,8 @@
         "ringsAltNoGoal": "Semanas con al menos tres carreras: {{hits}} de {{weeks}}"
       },
       "pred": {
+        "timeTotal": "Calculado con el tiempo total {{total}}; el tiempo en movimiento fue {{moving}}.",
+        "timeMoving": "Esta carrera no tiene tiempo total: calculado con el tiempo en movimiento.",
         "title": "Previsión de carrera",
         "sub": "De tu última carrera de competición en 150 días o, si no, de tu entrenamiento más fuerte: VDOT {{vdot}} ({{km}} km el {{date}})",
         "half": "Media maratón",
@@ -2964,9 +2969,7 @@
           "safe": "Conservador"
         },
         "outlookText": "Tu objetivo {{target}} frente al rango {{low}} a {{high}}.",
-        "note": "Los tiempos son un rango, no una promesa. Suponen recorrido llano, buen día y entrenamiento adecuado; calor, terreno y forma del día los desplazan. En maratón, la estimación suele ser al menos 10 minutos demasiado rápida en corredores aficionados (Vickers & Vertosick 2016). Los dos extremos del margen salen de la misma carrera (distancia y fecha arriba): uno según VDOT, otro según Riegel.",
-        "timeTotal": "Calculado con el tiempo total {{total}}; el tiempo en movimiento fue {{moving}}.",
-        "timeMoving": "Esta carrera no tiene tiempo total: calculado con el tiempo en movimiento."
+        "note": "Los tiempos son un rango, no una promesa. Suponen recorrido llano, buen día y entrenamiento adecuado; calor, terreno y forma del día los desplazan. En maratón, la estimación suele ser al menos 10 minutos demasiado rápida en corredores aficionados (Vickers & Vertosick 2016). Los dos extremos del margen salen de la misma carrera (distancia y fecha arriba): uno según VDOT, otro según Riegel."
       },
       "pace": {
         "title": "Ritmo con la misma frecuencia cardiaca",
@@ -2994,14 +2997,14 @@
         "alt": "Salidas por día de la semana"
       },
       "rec": {
+        "movingOnly": "tiempo en movimiento",
+        "movingAlso": "en movimiento {{time}}",
         "title": "Récords",
         "longest": "Salida más larga",
         "week": "Mayor semana",
         "elev": "Más desnivel",
         "early": "Inicio más temprano",
-        "month": "Mayor mes",
-        "movingOnly": "tiempo en movimiento",
-        "movingAlso": "en movimiento {{time}}"
+        "month": "Mayor mes"
       },
       "shoes": {
         "title": "Zapatillas",
@@ -7180,12 +7183,6 @@
     }
   },
   "insights": {
-    "findings": "Ejes destacados",
-    "findingsHint": "Ejes claramente por encima o por debajo de los demás.",
-    "noFindings": "Por ahora no hay ningún hallazgo. Solo se comparan los ejes con nivel; hacen falta al menos tres.",
-    "findingsMethod": "Cada eje se compara con la media de los demás, no con la media global: si no, un eje débil arrastra su propia referencia. Regla de KYDON, sin revisión científica: Un eje se nombra a partir de una brecha de 10 puntos respecto a los demás. Los ejes sin medir no aparecen — una medición que falta no es un rendimiento débil.",
-    "limiterGap": "está {{gap}} puntos por debajo de tus otros ejes",
-    "strengthGap": "está {{gap}} puntos por encima de tus otros ejes",
     "basedOn_one": "{{count}} medición",
     "basedOn_other": "{{count}} mediciones",
     "evidence": {
@@ -7209,7 +7206,8 @@
       "retest_stale": "La última medición tiene {{days}} días. Ya no describe necesariamente dónde estás hoy.",
       "deepen_axis": "{{dimension}} se apoya en una sola medición. Un segundo valor muestra si el primero fue la regla o la excepción.",
       "improve_data_quality": "{{count}} de {{total}} mediciones se leen solo con reservas — normalmente falta el peso corporal o el test quizá no se llevó al máximo.",
-      "address_limiter": "{{dimension}} está {{gap}} puntos por debajo de tus otros ejes, con base en {{measurements}} mediciones. KYDON mide y contextualiza; lo que concluyas para tu entrenamiento depende de ti o de tu entrenador.",
+      "address_limiter": "{{test}}: área de mejora. Base: $t(staerken.grundlage.{{grundlage}}). KYDON mide y clasifica; las conclusiones para el entrenamiento las sacas tú o tu entrenador.",
+      "address_limiter_entwicklung": "{{test}}: peor que en mediciones anteriores. Repite la medición antes de sacar conclusiones.",
       "measure_missing_axis_unvalued": "{{dimension}}: medido, pero sin valor. El historial muestra el motivo."
     }
   },
@@ -7238,8 +7236,6 @@
     "emptyTitle": "Aún sin mediciones",
     "emptyBody": "Completa tu primer test y tu perfil de rendimiento empieza a formarse. La fuerza relativa y los percentiles necesitan además sexo, fecha de nacimiento y peso corporal en tu perfil.",
     "completeProfile": "Completar perfil",
-    "primaryLimiter": "Limitante principal",
-    "noLimiter": "Ningún eje queda claramente rezagado",
     "biggestChange": "Mayor cambio",
     "assessmentStatus": "Evaluación en curso",
     "plannedAhead": "sugerida",
@@ -8123,10 +8119,7 @@
       "several": "Abiertos: {{axes}}. La prioridad la eliges tú."
     }
   },
-  "overview": {
-    "unmeasuredTitle": "Aún sin medir",
-    "potentialNone": "Se necesitan al menos dos ejes con el mismo grupo de comparación."
-  },
+  "overview": {},
   "profilBezug": {
     "title": "Perfil de rendimiento",
     "choose": "Referencia",
@@ -8247,5 +8240,49 @@
       "track": "Recorrido o pista",
       "partner": "Con compañero"
     }
+  },
+  "staerken": {
+    "grundlage": {
+      "entwicklung": "Evolución frente a tus mediciones anteriores",
+      "ziel": "Tu propio objetivo",
+      "vergleich": "Comparación con un grupo",
+      "anforderung": "Exigencia de la disciplina (fijada por KYDON)"
+    },
+    "gestiegen": "Ha mejorado más que el error de medición.",
+    "gesunken": "Ha empeorado más que el error de medición.",
+    "zielErreicht": "Objetivo propio {{goal}} alcanzado (último {{current}}).",
+    "zielOffen": "Faltan {{rest}} para el objetivo {{goal}}.",
+    "knapp": "Por poco: dentro de la variación de la medición.",
+    "inGruppe": "{{lage}} · {{group}} (n = {{n}})",
+    "nicht_gemessen": "Aún no se puede valorar: sin medir.",
+    "veraltet": "Aún no se puede valorar: se midió por última vez el {{datum}}, es demasiado antiguo.",
+    "leer": "Todavía no se puede demostrar ni un punto fuerte ni un área de mejora.",
+    "schritt": {
+      "messen": "Mide primero una prueba.",
+      "wiederholen": "Repite una prueba: solo entonces se ve un cambio.",
+      "ziel": "Fija un objetivo en una prueba.",
+      "veraltet": "Tus mediciones son demasiado antiguas. Repite una prueba."
+    },
+    "keine": "Ahora mismo no hay nada demostrado aquí.",
+    "weitere": "{{count}} más en el análisis",
+    "moeglichkeiten": "Áreas de mejora",
+    "fortschritte": "Progresos",
+    "lagen": "Posición en grupos de comparación",
+    "offen": "Aún no se puede valorar",
+    "methode": "Cada afirmación indica su base. Las bases no se combinan ni se ordenan entre sí. La posición en un grupo solo da un punto fuerte o un área de mejora cuando la norma está verificada. El límite para ello (cuarto superior o inferior) es un criterio de KYDON sin fuente de estudio.",
+    "titel": "Puntos fuertes y áreas de mejora",
+    "trainer": "Área de mejora: {{tests}}",
+    "nochmal": "Vuelve a medir.",
+    "unveraendert": "No se detecta ningún cambio: la diferencia está dentro de la variación habitual.",
+    "ohneUrteil": "El cambio aún no se puede valorar.",
+    "nichtVergleichbar": "La última medición no es comparable.",
+    "verlauf": "Evolución sin hallazgos",
+    "ohneDisziplin": "Sin una disciplina elegida, KYDON no comprueba requisitos.",
+    "kurz": {
+      "entwicklung": "peor",
+      "ziel": "objetivo pendiente",
+      "vergleich": "posición"
+    },
+    "abgebrochen": "La última medición se interrumpió."
   }
 }

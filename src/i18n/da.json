@@ -821,10 +821,6 @@
     "axisUnmeasured": "ikke målt endnu",
     "strengths": "Dine styrker",
     "unrated": "Målte akser uden niveau: {{count}}. De tilgængelige sammenligningsværdier er ikke tilstrækkelige; hvert resultat angiver årsagen.",
-    "noStrengths": "Styrker kræver mindst tre akser med et niveau.",
-    "potential": "Laveste niveau",
-    "potentialBody": "Laveste niveau i forhold til: {{group}}. Kun akser i den gruppe sammenlignes.",
-    "potentialUnmeasured": "Her mangler stadig en måling med en værdi.",
     "openAnalysis": "Åbn analyse",
     "nextTest": "Næste anbefalede test",
     "lastResult": "Seneste resultat",
@@ -850,8 +846,7 @@
     "startTests": "Anbefalet at starte med",
     "otherSports": "Yderligere sportsgrene",
     "overdue_one": "{{count}} test forfalden",
-    "overdue_other": "{{count}} tests forfaldne",
-    "potentialUnvalued": "Målt, men uden værdi. Historikken viser hvorfor."
+    "overdue_other": "{{count}} tests forfaldne"
   },
   "diag": {
     "eyebrow": "Diagnostik",
@@ -1151,7 +1146,8 @@
     "where": "Hvad der følger af det, er din beslutning — sammen med din træner.",
     "all": "Alle akser",
     "method": "Rækkefølgen er profilens, ikke en rangordning: percentiler fra forskellige sammenligningsgrupper kan ikke rangordnes mod hinanden. «Åben» er en regel fra KYDON uden studiekilde: krav fra {{req}} og percentil under {{score}}.",
-    "unrated": "Målt, men uden niveau:"
+    "unrated": "Målt, men uden niveau:",
+    "group": "Sammenligningsgruppe: {{group}}"
   },
   "competition": {
     "title": "Din konkurrence",
@@ -2291,7 +2287,9 @@
       "report": "Grupperapport",
       "review": "Gennemgå atleter",
       "testDay": "Planlæg testdag",
-      "title": "Hurtig adgang"
+      "title": "Hurtig adgang",
+      "group": "Gruppetest",
+      "station": "Målestation"
     },
     "checkins": {
       "count": "{{done}} af {{total}} atleter",
@@ -2359,7 +2357,8 @@
       "note": "De tre grupper beskriver kun dataene: hvornår der sidst blev målt, og om et forløb eller datagrundlaget bør gennemgås. De er ingen vurdering af en person.",
       "overdue": "Overskredet",
       "review": "Bør gennemgås",
-      "title": "Holdstatus"
+      "title": "Holdstatus",
+      "heading": "Målestatus"
     },
     "testDay": {
       "body": "{{athletes}} atleter · {{stations}} stationer",
@@ -2368,7 +2367,9 @@
       "title": "Næste testdag"
     },
     "title": "I dag",
-    "week": "Uge {{from}} til {{to}}"
+    "week": "Uge {{from}} til {{to}}",
+    "area": "Trænerområde",
+    "heading": "Holdet i dag"
   },
   "phrase": {
     "button": "Formuler som tekst",

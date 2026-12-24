@@ -821,10 +821,6 @@
     "axisUnmeasured": "pas encore mesuré",
     "strengths": "Tes points forts",
     "unrated": "Axes mesurés sans niveau : {{count}}. Les valeurs de comparaison disponibles ne suffisent pas ; chaque résultat en indique la raison.",
-    "noStrengths": "Les points forts demandent au moins trois axes avec un niveau.",
-    "potential": "Niveau le plus bas",
-    "potentialBody": "Niveau le plus bas face à : {{group}}. Seuls les axes de ce groupe sont comparés.",
-    "potentialUnmeasured": "Il manque encore une mesure avec une valeur ici.",
     "openAnalysis": "Ouvrir l'analyse",
     "nextTest": "Prochain test recommandé",
     "lastResult": "Dernier résultat",
@@ -850,8 +846,7 @@
     "startTests": "Recommandé pour commencer",
     "otherSports": "Autres sports",
     "overdue_one": "{{count}} test dû",
-    "overdue_other": "{{count}} tests dus",
-    "potentialUnvalued": "Mesuré, mais sans valeur. L’historique en donne la raison."
+    "overdue_other": "{{count}} tests dus"
   },
   "diag": {
     "eyebrow": "Diagnostic",
@@ -1151,7 +1146,8 @@
     "where": "Ce que tu en tires est ton affaire — avec ton entraîneur.",
     "all": "Tous les axes",
     "method": "L’ordre est celui du profil, pas un classement : des centiles issus de groupes différents ne se classent pas entre eux. « Ouvert » est une règle de KYDON sans source scientifique : exigence à partir de {{req}} et centile sous {{score}}.",
-    "unrated": "Mesurés, mais sans niveau :"
+    "unrated": "Mesurés, mais sans niveau :",
+    "group": "Groupe de comparaison : {{group}}"
   },
   "competition": {
     "title": "Ta compétition",
@@ -2291,7 +2287,9 @@
       "report": "Rapport de groupe",
       "review": "Examiner les athlètes",
       "testDay": "Planifier la journée de tests",
-      "title": "Accès rapide"
+      "title": "Accès rapide",
+      "group": "Test de groupe",
+      "station": "Station de mesure"
     },
     "checkins": {
       "count": "{{done}} athlètes sur {{total}}",
@@ -2359,7 +2357,8 @@
       "note": "Les trois groupes décrivent seulement les données : quand la dernière mesure date et si un historique ou la base de données est à examiner. Ce n'est pas un jugement sur une personne.",
       "overdue": "En retard",
       "review": "À examiner",
-      "title": "État de l'équipe"
+      "title": "État de l'équipe",
+      "heading": "État des mesures"
     },
     "testDay": {
       "body": "{{athletes}} athlètes · {{stations}} stations",
@@ -2368,7 +2367,9 @@
       "title": "Prochaine journée de tests"
     },
     "title": "Aujourd'hui",
-    "week": "Semaine du {{from}} au {{to}}"
+    "week": "Semaine du {{from}} au {{to}}",
+    "area": "Espace entraîneur",
+    "heading": "L’équipe aujourd’hui"
   },
   "phrase": {
     "button": "Formuler en texte",

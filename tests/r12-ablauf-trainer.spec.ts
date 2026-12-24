@@ -51,7 +51,12 @@ test.describe('Trainer: Kader, Rang, Heute, Vergleich', () => {
     await expect(page.getByText('3 Athleten').first()).toBeVisible()
     // Mit einer Messung je Athlet fehlt die Wiederholung oder der Kerntest: «Zu prüfen» statt Urteil.
     await expect(page.getByText(/^(Tests ohne Wiederholung|Kerntests ohne Wiederholung|Kerntests nicht gemessen)$/)).toHaveCount(3)
-    await expect(page.getByText('Die drei Gruppen beschreiben nur die Daten')).toBeVisible()
+    // Der Datenhinweis liegt hinter dem ⓘ am Messstand, im vollen Wortlaut.
+    await page.getByTestId('today-status-info').click()
+    await expect(page.getByTestId('info-sheet')).toContainText('Die drei Gruppen beschreiben nur die Daten')
+    await expect(page.getByTestId('info-sheet')).toContainText('kein Urteil über eine Person')
+    await page.keyboard.press('Escape')
+    await expect(page.getByTestId('info-sheet')).toBeHidden()
     await expect(page.getByText('Nachrichtenentwürfe')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Kopieren' })).toHaveCount(3)
 

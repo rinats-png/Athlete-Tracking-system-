@@ -821,10 +821,6 @@
     "axisUnmeasured": "inte mätt ännu",
     "strengths": "Dina styrkor",
     "unrated": "Mätta axlar utan nivå: {{count}}. De tillgängliga jämförelsevärdena räcker inte till; varje resultat anger skälet.",
-    "noStrengths": "Styrkor kräver minst tre axlar med en nivå.",
-    "potential": "Lägsta nivå",
-    "potentialBody": "Lägsta nivå jämfört med: {{group}}. Bara axlar i den gruppen jämförs.",
-    "potentialUnmeasured": "Här saknas fortfarande en mätning med ett värde.",
     "openAnalysis": "Öppna analys",
     "nextTest": "Nästa rekommenderade test",
     "lastResult": "Senaste resultat",
@@ -850,8 +846,7 @@
     "startTests": "Rekommenderad start",
     "otherSports": "Fler idrotter",
     "overdue_one": "{{count}} test aktuellt",
-    "overdue_other": "{{count}} tester aktuella",
-    "potentialUnvalued": "Mätt, men utan värde. Historiken visar varför."
+    "overdue_other": "{{count}} tester aktuella"
   },
   "diag": {
     "eyebrow": "Diagnostik",
@@ -1151,7 +1146,8 @@
     "where": "Vad som följer av det avgör du — med din tränare.",
     "all": "Alla axlar",
     "method": "Ordningen är profilens, ingen rangordning: percentiler från olika jämförelsegrupper kan inte rangordnas mot varandra. ”Öppen” är en regel från KYDON utan studiekälla: krav från {{req}} och percentil under {{score}}.",
-    "unrated": "Mätta, men utan nivå:"
+    "unrated": "Mätta, men utan nivå:",
+    "group": "Jämförelsegrupp: {{group}}"
   },
   "competition": {
     "title": "Din tävling",
@@ -2291,7 +2287,9 @@
       "report": "Grupprapport",
       "review": "Granska atleter",
       "testDay": "Planera testdag",
-      "title": "Snabbåtkomst"
+      "title": "Snabbåtkomst",
+      "group": "Grupptest",
+      "station": "Mätstation"
     },
     "checkins": {
       "count": "{{done}} av {{total}} atleter",
@@ -2359,7 +2357,8 @@
       "note": "De tre grupperna beskriver bara data: när senaste mätningen gjordes och om en utveckling eller dataunderlaget bör granskas. De är ingen bedömning av en person.",
       "overdue": "Försenad",
       "review": "Att granska",
-      "title": "Lagstatus"
+      "title": "Lagstatus",
+      "heading": "Mätläge"
     },
     "testDay": {
       "body": "{{athletes}} atleter · {{stations}} stationer",
@@ -2368,7 +2367,9 @@
       "title": "Nästa testdag"
     },
     "title": "Idag",
-    "week": "Vecka {{from}} till {{to}}"
+    "week": "Vecka {{from}} till {{to}}",
+    "area": "Tränarområde",
+    "heading": "Laget i dag"
   },
   "phrase": {
     "button": "Formulera som text",

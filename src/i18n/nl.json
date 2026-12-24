@@ -821,10 +821,6 @@
     "axisUnmeasured": "nog niet gemeten",
     "strengths": "Je sterke punten",
     "unrated": "Gemeten assen zonder niveau: {{count}}. De beschikbare vergelijkingswaarden zijn daarvoor niet voldoende; elk resultaat noemt de reden.",
-    "noStrengths": "Sterke punten vereisen minstens drie assen met een niveau.",
-    "potential": "Laagste stand",
-    "potentialBody": "Laagste stand ten opzichte van: {{group}}. Alleen assen van deze groep worden vergeleken.",
-    "potentialUnmeasured": "Hier ontbreekt nog een meting met een waarde.",
     "openAnalysis": "Analyse openen",
     "nextTest": "Volgende aanbevolen test",
     "lastResult": "Laatste resultaat",
@@ -850,8 +846,7 @@
     "startTests": "Aanbevolen om te beginnen",
     "otherSports": "Verdere sporten",
     "overdue_one": "{{count}} test verschuldigd",
-    "overdue_other": "{{count}} tests verschuldigd",
-    "potentialUnvalued": "Gemeten, maar zonder waarde. De geschiedenis toont waarom."
+    "overdue_other": "{{count}} tests verschuldigd"
   },
   "diag": {
     "eyebrow": "Diagnostiek",
@@ -1151,7 +1146,8 @@
     "where": "Wat daaruit volgt, is jouw beslissing — met je trainer.",
     "all": "Alle assen",
     "method": "De volgorde is die van het profiel, geen rangorde: percentielen uit verschillende vergelijkingsgroepen kun je niet tegen elkaar rangschikken. ‘Open’ is een regel van KYDON zonder studiebron: eis vanaf {{req}} en percentiel onder {{score}}.",
-    "unrated": "Gemeten, maar zonder niveau:"
+    "unrated": "Gemeten, maar zonder niveau:",
+    "group": "Vergelijkingsgroep: {{group}}"
   },
   "competition": {
     "title": "Je wedstrijd",
@@ -2291,7 +2287,9 @@
       "report": "Groepsrapport",
       "review": "Atleten bekijken",
       "testDay": "Testdag plannen",
-      "title": "Snel naar"
+      "title": "Snel naar",
+      "group": "Groepstest",
+      "station": "Meetstation"
     },
     "checkins": {
       "count": "{{done}} van {{total}} atleten",
@@ -2359,7 +2357,8 @@
       "note": "De drie groepen beschrijven alleen de gegevens: wanneer voor het laatst gemeten is en of een verloop of de gegevensbasis bekeken moet worden. Ze zijn geen oordeel over een persoon.",
       "overdue": "Achterstallig",
       "review": "Te bekijken",
-      "title": "Teamstatus"
+      "title": "Teamstatus",
+      "heading": "Meetstand"
     },
     "testDay": {
       "body": "{{athletes}} atleten · {{stations}} stations",
@@ -2368,7 +2367,9 @@
       "title": "Volgende testdag"
     },
     "title": "Vandaag",
-    "week": "Week {{from}} tot {{to}}"
+    "week": "Week {{from}} tot {{to}}",
+    "area": "Trainersomgeving",
+    "heading": "Vandaag in het team"
   },
   "phrase": {
     "button": "Als tekst formuleren",

@@ -712,7 +712,6 @@
       "newcomers": "Nouveaux",
       "newcomersIntro": "Situés après une session — pas après six mois d'observation.",
       "newcomer": "depuis {{days}} jours · {{results}} mesures · {{covered}} axes sur {{total}} couverts",
-      "limiter": "En retrait par rapport aux autres axes : {{axis}}",
       "noNewcomers": "Aucun nouveau pour l'instant — personne avec une première mesure dans les {{days}} derniers jours.",
       "compared": "Axes avec comparaison : {{axes}}"
     },
@@ -1909,7 +1908,7 @@
       "axis_unmeasured": "Il n'existe encore aucune mesure pour cet axe.",
       "test_old": "La dernière mesure date de {{days}} jours.",
       "single_measurement": "L'axe repose sur une seule mesure.",
-      "axis_below_rest": "L'axe se situe {{gap}} points sous la moyenne de tes autres axes.",
+      "axis_below_rest": "Base : $t(staerken.grundlage.{{grundlage}}).",
       "quality_flags_recent": "{{count}} des {{total}} mesures des 60 derniers jours portent une réserve.",
       "pr_beyond_noise": "Le nouveau record personnel se situe au-delà de ta variation de mesure.",
       "pr_within_noise": "Le nouveau record personnel se situe encore dans ta variation de mesure.",
@@ -1956,8 +1955,10 @@
         "body": "{{count}} des {{total}} mesures récentes ne sont pas pleinement valides, par exemple parce qu'un test maximal n'a peut-être pas été mené à épuisement. Les valeurs restent, elles pèsent simplement moins."
       },
       "benchmark_gap": {
-        "title": "{{subject}} se situe sous tes autres axes",
-        "body": "Écart de {{gap}} points, fondé sur {{measurements}} mesures. Un constat sur le profil, pas un plan d'entraînement."
+        "title": "{{subject}} : axe de progrès",
+        "body": "Base : $t(staerken.grundlage.{{grundlage}}). Un constat tiré de tes mesures, pas un plan d’entraînement.",
+        "title_entwicklung": "{{subject}}: Mesure à nouveau.",
+        "body_entwicklung": "D’une seule mesure il ne découle qu’une chose : mesurer à nouveau."
       },
       "performance_pr": {
         "title": "Nouveau record personnel : {{subject}}",
@@ -2898,6 +2899,7 @@
       "tooOld": "La dernière course importée date de plus d’un an ; l’analyse ne couvre que les 365 derniers jours.",
       "sourceNote": "Toutes les valeurs sont calculées à partir de tes séances importées, sur cet appareil.",
       "form": {
+        "estimatedRest": "Sans ton pouls au repos dans le profil, la charge de {{n}} séances avec pouls est estimée (supposé : 50).",
         "title": "Courbe de forme",
         "sub": "Fitness et fatigue à partir de ta charge",
         "words": {
@@ -2924,7 +2926,8 @@
         "gapDiary_other": "Dont {{count}} avec un entraînement seulement dans le journal : sa charge manque ici. Elle compte une fois la séance importée comme activité.",
         "note": "Forme = fitness moins fatigue (Banister, 42 et 7 jours). La charge est la durée multipliée par la fraction de fréquence cardiaque au carré. Règle KYDON, non vérifiée scientifiquement : KYDON a choisi lui-même les limites des mots. « Frais » signifie seulement moins de charge qu’avant et ne vaut pas autorisation.",
         "estimated": "Pour {{n}} séances sans fréquence cardiaque, la charge est estimée.",
-        "estimatedRest": "Sans ton pouls au repos dans le profil, la charge de {{n}} séances avec pouls est estimée (supposé : 50)."
+        "early": "provisoire",
+        "earlyNote": "Provisoire : l’historique commence par une valeur de départ estimée qui pèse encore. C’est le jour {{day}} ; dès le jour {{end}}, cette note disparaît (limite propre à KYDON)."
       },
       "year": {
         "title": "Ton année",
@@ -2952,6 +2955,8 @@
         "ringsAltNoGoal": "Semaines avec au moins trois sorties : {{hits}} sur {{weeks}}"
       },
       "pred": {
+        "timeTotal": "Calculé avec le temps total {{total}} ; le temps en mouvement était {{moving}}.",
+        "timeMoving": "Cette course n’a pas de temps total : calculé avec le temps en mouvement.",
         "title": "Prévision de course",
         "sub": "D’après ta dernière course en compétition des 150 derniers jours, sinon ta sortie la plus forte : VDOT {{vdot}} ({{km}} km le {{date}})",
         "half": "Semi-marathon",
@@ -2964,9 +2969,7 @@
           "safe": "Prudent"
         },
         "outlookText": "Ton objectif {{target}} comparé à la fourchette {{low}} à {{high}}.",
-        "note": "Les temps sont une fourchette, pas une promesse. Ils supposent un parcours plat, un bon jour et un entraînement adapté ; chaleur, terrain et forme du jour les déplacent. Sur marathon, l’estimation est souvent trop rapide d’au moins 10 minutes chez les coureurs amateurs (Vickers & Vertosick 2016). Les deux bornes de la fourchette viennent de la même course (distance et date ci-dessus) : l’une selon le VDOT, l’autre selon Riegel.",
-        "timeTotal": "Calculé avec le temps total {{total}} ; le temps en mouvement était {{moving}}.",
-        "timeMoving": "Cette course n’a pas de temps total : calculé avec le temps en mouvement."
+        "note": "Les temps sont une fourchette, pas une promesse. Ils supposent un parcours plat, un bon jour et un entraînement adapté ; chaleur, terrain et forme du jour les déplacent. Sur marathon, l’estimation est souvent trop rapide d’au moins 10 minutes chez les coureurs amateurs (Vickers & Vertosick 2016). Les deux bornes de la fourchette viennent de la même course (distance et date ci-dessus) : l’une selon le VDOT, l’autre selon Riegel."
       },
       "pace": {
         "title": "Allure à fréquence cardiaque égale",
@@ -2994,14 +2997,14 @@
         "alt": "Sorties par jour de la semaine"
       },
       "rec": {
+        "movingOnly": "temps en mouvement",
+        "movingAlso": "en mouvement {{time}}",
         "title": "Records",
         "longest": "Plus longue sortie",
         "week": "Plus grosse semaine",
         "elev": "Plus de dénivelé",
         "early": "Départ le plus tôt",
-        "month": "Plus gros mois",
-        "movingOnly": "temps en mouvement",
-        "movingAlso": "en mouvement {{time}}"
+        "month": "Plus gros mois"
       },
       "shoes": {
         "title": "Chaussures",
@@ -7180,12 +7183,6 @@
     }
   },
   "insights": {
-    "findings": "Axes remarquables",
-    "findingsHint": "Axes nettement au-dessus ou en dessous de tes autres axes.",
-    "noFindings": "Aucun constat pour l'instant. Seuls les axes avec un niveau sont comparés ; il en faut au moins trois.",
-    "findingsMethod": "Chaque axe est comparé à la moyenne des autres, pas à la moyenne globale : sinon un axe faible tire sa propre référence vers le bas. Règle KYDON, non vérifiée scientifiquement : Un axe est nommé à partir d'un écart de 10 points avec les autres. Les axes non mesurés n'apparaissent pas — une mesure manquante n'est pas une performance faible.",
-    "limiterGap": "se situe {{gap}} points sous tes autres axes",
-    "strengthGap": "se situe {{gap}} points au-dessus de tes autres axes",
     "basedOn_one": "{{count}} mesure",
     "basedOn_other": "{{count}} mesures",
     "evidence": {
@@ -7209,7 +7206,8 @@
       "retest_stale": "La dernière mesure date de {{days}} jours. Elle ne décrit plus forcément où tu en es aujourd'hui.",
       "deepen_axis": "{{dimension}} repose sur une seule mesure. Une deuxième valeur montre si la première était la règle ou l'exception.",
       "improve_data_quality": "{{count}} mesures sur {{total}} ne se lisent que sous réserve — en général le poids de corps manque ou le test n'a peut-être pas été mené au maximum.",
-      "address_limiter": "{{dimension}} se situe {{gap}} points sous tes autres axes, d'après {{measurements}} mesures. KYDON mesure et situe ; ce que tu en conclus pour ton entraînement t'appartient, à toi ou à ton entraîneur.",
+      "address_limiter": "{{test}} : axe de progrès. Base : $t(staerken.grundlage.{{grundlage}}). KYDON mesure et situe ; les conclusions pour l’entraînement reviennent à toi ou à ton entraîneur.",
+      "address_limiter_entwicklung": "{{test}} : en retrait par rapport aux mesures précédentes. Refais la mesure avant d’en tirer des conclusions.",
       "measure_missing_axis_unvalued": "{{dimension}} : mesuré, mais sans valeur. L’historique en donne la raison."
     }
   },
@@ -7238,8 +7236,6 @@
     "emptyTitle": "Pas encore de mesure",
     "emptyBody": "Réalise ton premier test et ton profil de performance commence à se construire. La force relative et les percentiles demandent aussi le sexe, la date de naissance et le poids de corps dans ton profil.",
     "completeProfile": "Compléter le profil",
-    "primaryLimiter": "Facteur limitant principal",
-    "noLimiter": "Aucun axe n'est nettement en retrait",
     "biggestChange": "Plus grand changement",
     "assessmentStatus": "Bilan en cours",
     "plannedAhead": "suggéré",
@@ -8123,10 +8119,7 @@
       "several": "Ouverts : {{axes}}. C’est toi qui choisis la priorité."
     }
   },
-  "overview": {
-    "unmeasuredTitle": "Pas encore mesuré",
-    "potentialNone": "Il faut au moins deux axes avec le même groupe de comparaison."
-  },
+  "overview": {},
   "profilBezug": {
     "title": "Profil de performance",
     "choose": "Référence",
@@ -8247,5 +8240,49 @@
       "track": "Parcours ou piste",
       "partner": "Avec partenaire"
     }
+  },
+  "staerken": {
+    "grundlage": {
+      "entwicklung": "Évolution par rapport à tes mesures antérieures",
+      "ziel": "Ton propre objectif",
+      "vergleich": "Comparaison avec un groupe",
+      "anforderung": "Exigence de la discipline (fixée par KYDON)"
+    },
+    "gestiegen": "En progrès, au-delà de l’erreur de mesure.",
+    "gesunken": "En retrait, au-delà de l’erreur de mesure.",
+    "zielErreicht": "Objectif personnel {{goal}} atteint (dernier {{current}}).",
+    "zielOffen": "Il reste {{rest}} jusqu’à l’objectif {{goal}}.",
+    "knapp": "De justesse : dans la variation de mesure.",
+    "inGruppe": "{{lage}} · {{group}} (n = {{n}})",
+    "nicht_gemessen": "Pas encore évaluable : non mesuré.",
+    "veraltet": "Pas encore évaluable : dernière mesure le {{datum}}, trop ancienne.",
+    "leer": "Aucun point fort ni axe de progrès ne peut encore être établi.",
+    "schritt": {
+      "messen": "Mesure d’abord un test.",
+      "wiederholen": "Répète un test : un changement n’apparaît qu’ensuite.",
+      "ziel": "Fixe un objectif sur un test.",
+      "veraltet": "Tes mesures sont trop anciennes. Répète un test."
+    },
+    "keine": "Rien d’établi ici pour le moment.",
+    "weitere": "{{count}} de plus dans l’analyse",
+    "moeglichkeiten": "Axes de progrès",
+    "fortschritte": "Progrès",
+    "lagen": "Position dans des groupes de comparaison",
+    "offen": "Pas encore évaluable",
+    "methode": "Chaque affirmation indique sa base. Les bases ne sont ni combinées ni classées entre elles. Une position dans un groupe ne devient un point fort ou un axe de progrès que si la norme est vérifiée. La limite retenue (quart supérieur ou inférieur) est un choix de KYDON sans source scientifique.",
+    "titel": "Points forts et axes de progrès",
+    "trainer": "Axe de progrès : {{tests}}",
+    "nochmal": "Mesure à nouveau.",
+    "unveraendert": "Aucun changement décelable : l’écart reste dans la variation habituelle.",
+    "ohneUrteil": "Le changement n’est pas encore évaluable.",
+    "nichtVergleichbar": "La dernière mesure n’est pas comparable.",
+    "verlauf": "Évolution sans constat",
+    "ohneDisziplin": "Sans discipline choisie, KYDON ne vérifie aucune exigence.",
+    "kurz": {
+      "entwicklung": "en retrait",
+      "ziel": "objectif ouvert",
+      "vergleich": "position"
+    },
+    "abgebrochen": "La dernière mesure a été interrompue."
   }
 }

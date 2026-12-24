@@ -103,7 +103,7 @@ Stufen: **offen**, **in Arbeit**, **gebaut** (vom Erbauer geprüft), **integrier
 | 095 | Kamera & bewegung | Kalibrieren | `/plan/kamera/kalibrierung` | fehlt | offen |  |
 | 096 | Kamera & bewegung | Sprung per Kamera | `/plan/sprung` | fehlt | offen |  |
 | 097 | Kamera & bewegung | Geräteprüfung | `/profil/pruefmodus` | fehlt | offen |  |
-| 098 | Coach & team | Start für Coaches |  | gesehen | in Arbeit | zuerst |
+| 098 | Coach & team | Start für Coaches | / (Trainer) | gesehen | gebaut | zuerst |
 | 099 | Start & profil | Anmeldung |  | fehlt | offen |  |
 | 100 | Start & profil | Registrierung |  | fehlt | offen |  |
 | 101 | Start & profil | Ersteinrichtung | `/ (Einrichtung 1/6)` | fehlt | offen |  |

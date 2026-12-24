@@ -821,10 +821,6 @@
     "axisUnmeasured": "not measured yet",
     "strengths": "Your strengths",
     "unrated": "Measured axes without a level: {{count}}. The available comparison values are not sufficient for one; each result states the reason.",
-    "noStrengths": "Strengths need at least three axes with a level.",
-    "potential": "Lowest standing",
-    "potentialBody": "Lowest standing against: {{group}}. Only axes of this group are compared.",
-    "potentialUnmeasured": "A measurement with a value is still missing here.",
     "openAnalysis": "Open analysis",
     "nextTest": "Next recommended test",
     "lastResult": "Last result",
@@ -850,8 +846,7 @@
     "startTests": "Recommended to start",
     "otherSports": "Further sports",
     "overdue_one": "{{count}} test due",
-    "overdue_other": "{{count}} tests due",
-    "potentialUnvalued": "Measured, but without a value. The history shows why."
+    "overdue_other": "{{count}} tests due"
   },
   "diag": {
     "eyebrow": "Diagnostics",
@@ -1151,7 +1146,8 @@
     "where": "What follows from this is your call — with your coach.",
     "all": "All axes",
     "method": "The order is that of the profile, not a ranking: percentiles from different comparison groups cannot be ranked against each other. “Open” is a KYDON rule without a study source: demand from {{req}} and percentile below {{score}}.",
-    "unrated": "Measured, but without a level:"
+    "unrated": "Measured, but without a level:",
+    "group": "Comparison group: {{group}}"
   },
   "competition": {
     "title": "Your competition",
@@ -2291,7 +2287,9 @@
       "report": "Group report",
       "review": "Review athletes",
       "testDay": "Plan test day",
-      "title": "Quick access"
+      "title": "Quick access",
+      "group": "Group test",
+      "station": "Measuring station"
     },
     "checkins": {
       "count": "{{done}} of {{total}} athletes",
@@ -2359,7 +2357,8 @@
       "note": "The three groups only describe the data: when someone was last measured and whether a trend or the data basis should be reviewed. They are not a judgement of a person.",
       "overdue": "Overdue",
       "review": "To review",
-      "title": "Team status"
+      "title": "Team status",
+      "heading": "Measurement status"
     },
     "testDay": {
       "body": "{{athletes}} athletes · {{stations}} stations",
@@ -2368,7 +2367,9 @@
       "title": "Next test day"
     },
     "title": "Today",
-    "week": "Week {{from}} to {{to}}"
+    "week": "Week {{from}} to {{to}}",
+    "area": "Coach area",
+    "heading": "Team today"
   },
   "phrase": {
     "button": "Phrase as text",
