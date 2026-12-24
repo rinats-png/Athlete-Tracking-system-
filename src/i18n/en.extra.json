@@ -7474,6 +7474,7 @@
     "deleteConfirmBody": "The account, the server copy and all measurements will be removed. Clients you manage without their own account are deleted too; clients with their own account keep their data. This step cannot be undone.",
     "deleteConfirm": "Delete permanently",
     "deleteFailed": {
+      "subscriptionEnded": "A running subscription has already been cancelled.",
       "not_configured": "No service is configured for this build; there is nothing on a server to delete.",
       "offline": "No connection. Please try again later.",
       "unauthorized": "The session has expired. Please sign in again and retry.",

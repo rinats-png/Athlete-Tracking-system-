@@ -7474,6 +7474,7 @@
     "deleteConfirmBody": "Kontoen, serverkopien og alle måleværdier fjernes. Klienter, du håndterer uden egen konto, slettes også; klienter med egen konto beholder deres data. Dette trin kan ikke fortrydes.",
     "deleteConfirm": "Slet permanent",
     "deleteFailed": {
+      "subscriptionEnded": "Et løbende abonnement er allerede opsagt.",
       "not_configured": "Der er ingen tjeneste sat op til denne version; der er intet at slette på en server.",
       "offline": "Ingen forbindelse. Prøv igen senere.",
       "unauthorized": "Sessionen er udløbet. Log ind igen, og prøv på ny.",

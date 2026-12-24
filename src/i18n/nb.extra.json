@@ -7474,6 +7474,7 @@
     "deleteConfirmBody": "Kontoen, serverkopien og alle måleverdier fjernes. Utøvere du følger opp uten egen konto slettes også; de med egen konto beholder dataene sine. Dette trinnet kan ikke angres.",
     "deleteConfirm": "Slett permanent",
     "deleteFailed": {
+      "subscriptionEnded": "Et løpende abonnement er allerede avsluttet.",
       "not_configured": "Ingen tjeneste er satt opp for denne versjonen; det er ingenting å slette på en server.",
       "offline": "Ingen forbindelse. Prøv igjen senere.",
       "unauthorized": "Økten er utløpt. Logg inn på nytt og prøv igjen.",

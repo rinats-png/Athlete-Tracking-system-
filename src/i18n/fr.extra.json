@@ -7474,6 +7474,7 @@
     "deleteConfirmBody": "Le compte, la copie sur le serveur et toutes les mesures seront supprimés. Les clients que vous suivez sans compte propre sont supprimés également ; ceux qui ont leur propre compte conservent leurs données. Cette étape est irréversible.",
     "deleteConfirm": "Supprimer définitivement",
     "deleteFailed": {
+      "subscriptionEnded": "Un abonnement en cours a déjà été résilié.",
       "not_configured": "Aucun service n’est configuré pour cette version ; il n’y a rien à supprimer sur un serveur.",
       "offline": "Pas de connexion. Veuillez réessayer plus tard.",
       "unauthorized": "La session a expiré. Reconnectez-vous puis réessayez.",

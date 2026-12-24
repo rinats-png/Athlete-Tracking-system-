@@ -9,7 +9,7 @@ import { build } from 'vite'
 type Row = Record<string, unknown>
 const WIRKT = ['calendar_feeds', 'push_subscriptions', 'push_due', 'push_agenda', 'push_training', 'push_prefs', 'health_connections']
 
-async function run({ authFails = false, joins = false, missing = [] as string[] } = {}) {
+async function run({ authFails = false, joins = false, missing = [] as string[], paid = false, dataFails = false, checkout = false, listFails = false } = {}) {
   const out = await build({
     configFile: false,
     logLevel: 'silent',
@@ -18,6 +18,31 @@ async function run({ authFails = false, joins = false, missing = [] as string[] 
     plugins: [{ name: 'fern', enforce: 'pre', resolveId: (id) => (/^(https:|npm:)/.test(id) ? '\0fern' : null), load: (id) => (id === '\0fern' ? 'export const createClient = (...a) => __client(...a)' : null) }],
   }) as { output: { code?: string }[] }
   const db: Record<string, Row[]> = { teams: [{ id: 't1', owner_id: 'u1' }], team_members: [{ team_id: 't1', user_id: 'u1' }], team_invites: [{ team_id: 't1' }] }
+  const env: Record<string, string> = { SUPABASE_URL: 'http://db', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'a' }
+  if (paid) {
+    db.entitlements = [{ user_id: 'u1', status: 'active', stripe_subscription_id: 'sub_1', stripe_customer_id: 'cus_1' }]
+    env.STRIPE_SECRET_KEY = 'sk_test_nachbau'
+  }
+  // Die Kasse dieses Stands legt keinen Kunden an: offene und eben bezahlte Kassen tragen nur die Konto-Kennung.
+  if (checkout) env.STRIPE_SECRET_KEY = 'sk_test_nachbau'
+  const sessions = {
+    open: [{ id: 'cs_offen', metadata: { user_id: 'u1' } }, { id: 'cs_fremd', metadata: { user_id: 'u2' } }],
+    complete: [{ id: 'cs_bezahlt', subscription: 'sub_neu', metadata: { user_id: 'u1' } }, { id: 'cs_anderer', subscription: 'sub_fremd', metadata: { user_id: 'u2' } }],
+  }
+  const expired: string[] = []
+  const marks: string[] = []
+  const ended: string[] = []
+  const stripe = async (url: string, init?: { method?: string }) => {
+    if (init?.method === 'DELETE') ended.push(url)
+    if (init?.method === 'POST') expired.push(url.split('/').at(-2)!)
+    const list = /checkout\/sessions\?status=(open|complete)/.exec(url)?.[1] as 'open' | 'complete' | undefined
+    if (checkout && list && !url.includes('customer=')) {
+      if (listFails) return new Response('{}', { status: 500 })
+      return new Response(JSON.stringify({ data: sessions[list], has_more: false }), { status: 200 })
+    }
+    if (checkout && url.includes('/subscriptions/sub_neu')) return new Response(JSON.stringify({ id: 'sub_neu', status: 'active', metadata: { user_id: 'u1' } }), { status: 200 })
+    return new Response(JSON.stringify(url.includes('/subscriptions/') ? { id: 'sub_1', status: 'active' } : { data: [] }), { status: 200 })
+  }
   for (const t of WIRKT) db[t] = [{ user_id: 'u1' }, { user_id: 'u2' }]
   const state = { dataDeleted: false }
   const client = () => ({
@@ -35,6 +60,8 @@ async function run({ authFails = false, joins = false, missing = [] as string[] 
         if (missing.includes(table)) return done({ data: null, error: { code: 'PGRST205', message: 'fehlt' } })
         const rows = db[table] ?? []
         const hit = rows.filter((r) => where.every(([k, v, not]) => (r[k] === v) !== not))
+        // Der Vermerk wird zurückgelesen; welchen Fingerabdruck er trägt, ist hier gleich.
+        if (table === 'security_events') return done({ data: [{ id: 1 }], error: null })
         if (remove) db[table] = rows.filter((r) => !hit.includes(r))
         // Jemand nimmt die Einladung an, während die Funktion bei den Abos ist.
         if (joins && table === 'entitlements') db.team_members.push({ team_id: 't1', user_id: 'u3' })
@@ -43,7 +70,7 @@ async function run({ authFails = false, joins = false, missing = [] as string[] 
       return chain
     },
     storage: { from: () => ({ list: async () => ({ data: [], error: null }), remove: async () => ({ error: null }) }) },
-    rpc: async (fn: string) => (fn === 'delete_account_data' ? ((state.dataDeleted = true), { data: {}, error: null }) : { data: {}, error: null }),
+    rpc: async (fn: string, args?: { p_event?: string }) => (args?.p_event && marks.push(args.p_event), fn === 'delete_account_data' && dataFails ? { data: null, error: { message: 'weg' } } : fn === 'delete_account_data' ? ((state.dataDeleted = true), { data: {}, error: null }) : { data: {}, error: null }),
     auth: {
       getUser: async () => ({ data: { user: { id: 'u1' } }, error: null }),
       admin: {
@@ -54,10 +81,9 @@ async function run({ authFails = false, joins = false, missing = [] as string[] 
     },
   })
   let serve!: (req: Request) => Promise<Response>
-  const env: Record<string, string> = { SUPABASE_URL: 'http://db', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'a' }
-  new Function('__client', 'Deno', 'console', out.output[0].code!)(client, { env: { get: (k: string) => env[k] }, serve: (f: typeof serve) => (serve = f) }, { log() {}, error() {}, warn() {} })
+  new Function('__client', 'Deno', 'console', 'fetch', out.output[0].code!)(client, { env: { get: (k: string) => env[k] }, serve: (f: typeof serve) => (serve = f) }, { log() {}, error() {}, warn() {} }, stripe)
   const res = await serve(new Request('http://f/delete-account', { method: 'POST', headers: { Authorization: 'Bearer t' } }))
-  return { status: res.status, body: (await res.json()) as { error?: string }, db, state }
+  return { status: res.status, body: (await res.json()) as { error?: string; subscriptions_ended?: boolean }, db, state, ended, expired, marks }
 }
 
 const fremdOderWeg = (rows: Row[]) => rows.filter((r) => r.user_id !== 'u2')
@@ -78,4 +104,31 @@ test('tritt während der Löschung jemand dem Team bei, wird nichts gelöscht', 
   const f = await run({ joins: true })
   expect([f.status, f.body.error, f.state.dataDeleted]).toEqual([409, 'team_has_members', false])
   expect(f.db.calendar_feeds.length).toBe(2)
+})
+
+test('spätes 409 nach beendeten Abos: die Antwort sagt es', async () => {
+  const f = await run({ joins: true, paid: true })
+  expect([f.status, f.ended.length, f.body.subscriptions_ended]).toEqual([409, 1, true])
+  expect((await run({ joins: true })).body.subscriptions_ended).toBeUndefined()
+})
+
+test('Fehler beim Löschen der Daten nach beendetem Abo: die Antwort sagt es', async () => {
+  const f = await run({ dataFails: true, paid: true })
+  expect([f.status, f.body.error, f.body.subscriptions_ended]).toEqual([500, 'delete_failed', true])
+})
+
+test('offene und eben bezahlte Kasse ohne Kunden: beides endet mit der Löschung, Fremdes bleibt', async () => {
+  const f = await run({ checkout: true })
+  expect(f.status).toBe(200)
+  expect(f.expired).toEqual(['cs_offen'])
+  expect(f.ended.map((u) => u.split('/').at(-1))).toEqual(['sub_neu'])
+})
+
+test('sind die Kassen nicht lesbar, wird nichts gelöscht', async () => {
+  const f = await run({ checkout: true, listFails: true })
+  expect([f.status, f.body.error, f.state.dataDeleted]).toEqual([502, 'billing_cancel_failed', false])
+})
+
+test('spätes 409: kein Löschvermerk für ein Konto, das weiterlebt', async () => {
+  expect((await run({ joins: true })).marks).not.toContain('account_deleted')
 })

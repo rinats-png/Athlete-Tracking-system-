@@ -217,6 +217,32 @@ test('KI-Einwilligung aus einer älteren Fassung, ohne Konto: sie gehört dem Be
   expect(server.geschrieben.length).toBe(1)
 })
 
+/** Legt am Konto etwas an, ohne Inhalt aus dem Bestand. */
+const NEU = ['Push: Trainer benachrichtigen']
+test('halb gelöschtes Konto: nichts Neues geht hinauf, Widerrufen geht, nach «weiter nutzen» geht alles (KL-1)', async () => {
+  for (const weg of WEGE) {
+    const [name, traegt] = weg
+    const { server, a } = await vonA()
+    server.ohneB = true
+    server.halfDeleted = true
+    await ruf(weg, a)
+    if (traegt === 'store' || NEU.includes(name)) expect(server.geschrieben, name).toEqual([])
+    else expect(server.geschrieben.length, name).toBeGreaterThan(0)
+    if (traegt !== 'store') continue
+    a.speicher.setItem('kydon.account.deleting.v1', JSON.stringify({ user: USER, at: 1, partial: true, resumed: true }))
+    await ruf(weg, a)
+    expect(server.geschrieben.length, `${name}, bewusst weiter genutzt`).toBeGreaterThan(0)
+  }
+})
+
+test('halb gelöschtes Konto mit Migration B: der alte Vermerk sperrt nach «weiter nutzen» kein Gerät', async () => {
+  const { server, a } = await vonA()
+  server.halfDeleted = true
+  server.deletedAt = '2026-12-01T08:00:00.000Z'
+  await a.k.nebenwege.publishCheckins([{ day: HEUTE, energy: 3, soreness: 3, stress: 3 }])
+  expect(server.geschrieben.length).toBe(1)
+})
+
 test('die geheime Adresse des Abos von A sieht B nicht', async () => {
   const { a } = await vonA()
   anmelden(a, TRAINER)

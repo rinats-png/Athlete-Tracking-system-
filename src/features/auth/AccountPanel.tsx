@@ -201,7 +201,7 @@ export function AccountPanel() {
                     setBusy(false)
                     setUnclear(unclearDeletion())
                     void import('@/lib/supabase/accountDeletion').then((m) => m.recheckDeletion())
-                    setDeleteError(outcome.reason === 'unclear' ? null : t(`auth.deleteFailed.${outcome.reason}`) + (outcome.reason.startsWith('partial') ? ` ${t('auth.deleteFailed.partialSync')}` : ''))
+                    setDeleteError(outcome.reason === 'unclear' ? null : t(`auth.deleteFailed.${outcome.reason}`) + (outcome.reason.startsWith('partial') ? ` ${t('auth.deleteFailed.partialSync')}` : '') + (outcome.subscriptionsEnded ? ` ${t('auth.deleteFailed.subscriptionEnded')}` : ''))
                     return
                   }
                   if (user) await wipeAccount(user)

@@ -27,11 +27,11 @@ async function setUp(browser: import('@playwright/test').Browser) {
   return { server, page, context }
 }
 /** Die Antwort der Funktion; wie beim echten Dienst sind die Daten danach je nach Fall schon weg. */
-async function answer(context: BrowserContext, status: number, error: string, before: () => void = () => {}) {
+async function answer(context: BrowserContext, status: number, error: string, before: () => void = () => {}, more: object = {}) {
   await context.unroute('**/functions/v1/delete-account')
   await context.route('**/functions/v1/delete-account', (r) => {
     before()
-    return r.fulfill({ status, contentType: 'application/json', headers: cors, body: status === 200 ? '{"ok":true}' : JSON.stringify({ error }) })
+    return r.fulfill({ status, contentType: 'application/json', headers: cors, body: status === 200 ? '{"ok":true}' : JSON.stringify({ error, ...more }) })
   })
 }
 const profile = async (page: Page) => {
@@ -127,6 +127,17 @@ test('Teaminhaber: die Meldung nennt das Team, alles bleibt', async ({ browser }
   await expect(alert(page)).toContainText('Du leitest ein Team')
   expect(await athletes(page)).toBe(1)
 })
+
+for (const [status, error, text] of [[409, 'team_has_members', 'Du leitest ein Team'], [500, 'delete_failed', 'Dein Konto besteht noch'], [502, 'billing_cancel_failed', 'dass kein Abo weiterläuft']] as const)
+  test(`Nein (${error}), nachdem ein Abo schon beendet ist: die Meldung nennt es (KL-1)`, async ({ browser }) => {
+    const { page, context } = await setUp(browser)
+    await answer(context, status, error, undefined, { subscriptions_ended: true })
+    await profile(page)
+    await remove(page)
+    await expect(alert(page)).toContainText(text)
+    await expect(alert(page)).toContainText('Ein laufendes Abo wurde bereits beendet.')
+    expect(await athletes(page)).toBe(1)
+  })
 
 test('vor dem Bestätigen steht, was mit einem Abo geschieht', async ({ browser }) => {
   const { page, context } = await setUp(browser)

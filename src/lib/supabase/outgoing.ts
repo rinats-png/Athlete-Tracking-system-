@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { getSupabase } from './client'
+import { halfDeleted } from './deletionNote'
 import { storedUser } from './session'
 import { foreignHere } from './syncState'
 
@@ -16,13 +17,19 @@ import { foreignHere } from './syncState'
  * (widerrufen, abbestellen). Das darf auch, wer vor einem fremden Bestand sitzt,
  * aber nicht aus einem Reiter, der noch unter einem anderen Konto offen steht.
  *
+ * `new`: wie `account`, aber es entsteht etwas Neues am Konto (Mitteilungen einschalten).
+ *
+ * Ist das Konto halb gelöscht (`halfDeleted`), geht über `store` und `new` nichts mehr
+ * hinauf; widerrufen und abbestellen geht weiter. Für den Aufrufer ist das dasselbe wie
+ * `foreign`: von diesem Gerät jetzt nicht.
+ *
  * Geschrieben wird nur über `send`: es prüft unmittelbar vor der Anfrage noch
  * einmal, denn dazwischen liegt immer ein Weg zum Server. Welche Aufrufe es
  * gibt, zählt `tests/ausgehend.spec.ts`; ein neuer ohne Tor fällt dort auf.
  *
  * Der Abgleich (`sync.ts`, `healthSync.ts`) prüft seine Bindung selbst (§5).
  */
-export type Carries = 'store' | 'account'
+export type Carries = 'store' | 'account' | 'new'
 
 export interface Outgoing {
   ok: true
@@ -58,6 +65,7 @@ export async function outgoing(carries: Carries): Promise<Outgoing | Closed> {
   const { data } = await supabase.auth.getUser()
   const userId = data.user?.id
   if (!userId) return { ok: false, reason: 'not_signed_in' }
+  if (carries !== 'account' && (await halfDeleted(supabase, data.user))) return { ok: false, reason: 'foreign' }
   return {
     ok: true,
     supabase,

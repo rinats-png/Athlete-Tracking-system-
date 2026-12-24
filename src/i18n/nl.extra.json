@@ -7474,6 +7474,7 @@
     "deleteConfirmBody": "Het account, de serverkopie en alle metingen worden verwijderd. Cliënten die u begeleidt zonder eigen account worden ook verwijderd; cliënten met een eigen account behouden hun gegevens. Deze stap kan niet ongedaan worden gemaakt.",
     "deleteConfirm": "Definitief verwijderen",
     "deleteFailed": {
+      "subscriptionEnded": "Een lopend abonnement is al beëindigd.",
       "not_configured": "Voor deze versie is geen dienst ingesteld; er is niets op een server te verwijderen.",
       "offline": "Geen verbinding. Probeer het later opnieuw.",
       "unauthorized": "De sessie is verlopen. Meld u opnieuw aan en probeer het nogmaals.",

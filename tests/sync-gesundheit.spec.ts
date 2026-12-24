@@ -79,6 +79,19 @@ test('gelöscht auf einem Gerät: auf dem Server ohne Inhalt, und das andere Ger
   expect(labsOf(b)).toEqual(['l2', 'l3'])
 })
 
+test('Konto halb gelöscht, vorher oder während des Laufs: keine Zeile geht hinauf (KL-1)', async () => {
+  for (const waehrend of [false, true]) {
+    const server = new KernServer()
+    server.ohneB = true
+    const a = await Geraet.neu(server, store())
+    if (waehrend) a.vor = (method, url) => void (method === 'GET' && url.includes('/health_entries') && (server.halfDeleted = true))
+    else server.halfDeleted = true
+    expect((await a.syncHealth(key)).ok).toBe(false)
+    expect(server.health).toEqual([])
+    expect(labsOf(a), 'das Gerät behält alles').toEqual(['l1', 'l2'])
+  }
+})
+
 test('jede Art: Befund, Symptom, Zyklus, Körperbild, Supplement, Foto, Peak Week', async () => {
   const first = store()
   const p = first.athletes[0]

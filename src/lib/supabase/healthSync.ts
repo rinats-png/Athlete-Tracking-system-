@@ -1,5 +1,6 @@
 import { getSupabase, isSupabaseConfigured, versionRefusals } from './client'
 import { outgoing, type Outgoing } from './outgoing'
+import { halfDeleted } from './deletionNote'
 import { keyStands } from './healthMetaRow'
 import { clearPeople, gonePeople, scopeOf } from './healthPerson'
 import { keyChange, othersKnow, readMemory, remember, rememberKeyChange } from './healthMemory'
@@ -300,6 +301,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
   const uid = auth.user?.id
   if (!uid) return fail('not_signed_in')
   if (foreignHere()) return fail('other_account')
+  if (await halfDeleted(supabase, auth.user)) return fail('failed')
   // Auf einem anderen Gerät neu angelegt oder gelöscht: mit dem alten Schlüssel Geschriebenes könnte niemand mehr lesen.
   if ((await keyStands(supabase, uid, key)) === false) return fail('locked')
   claimStore(uid)
@@ -353,6 +355,8 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
    * alles andere ändert solche, die nach dem Wechsel weg sind.
    */
   const insert = async (athleteId: string, rows: { entry_id: string; payload: string; deleted_at?: string }[]): Promise<Map<string, string> | null> => {
+    // Während des Laufs gelöscht: die Zeile mit dem Schlüssel kann dann fehlen, und das hiesse sonst «gilt».
+    if (await halfDeleted(supabase, (await supabase.auth.getUser()).data.user)) return null
     if (!(await keyHolds()) || !holds()) return null
     const { data, error } = await table()
       .upsert(rows.map((row) => ({ owner_id: uid, athlete_id: athleteId, deleted_at: null, ...row, device_id: device })), { onConflict: 'owner_id,athlete_id,entry_id', ignoreDuplicates: true })

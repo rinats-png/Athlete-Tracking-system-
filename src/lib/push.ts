@@ -117,7 +117,7 @@ export async function enablePush(locale: string): Promise<PushState> {
       applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
     }))
   const json = subscription.toJSON()
-  const out = await outgoing('account')
+  const out = await outgoing('new')
   if (!out.ok || out.userId !== userId || !json.endpoint || !json.keys?.p256dh || !json.keys?.auth) return 'off'
   const row = {
     user_id: userId,
@@ -183,7 +183,7 @@ export async function readNotifyCoach(): Promise<boolean> {
 }
 
 export async function saveNotifyCoach(on: boolean): Promise<boolean> {
-  const out = await outgoing('account')
+  const out = await outgoing('new')
   if (!out.ok) return false
   const { error } = await out.send((supabase) => supabase.from('push_prefs').upsert({ user_id: out.userId, notify_coach: on }))
   return !error

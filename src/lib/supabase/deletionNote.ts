@@ -1,3 +1,4 @@
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { setWithReserve } from './session'
 
 /**
@@ -63,6 +64,19 @@ export const deletionOpen = (user: string | undefined): boolean => {
 export function noteResumed(user: string): void {
   const note = readDeletion()
   write({ ...(note?.user === user ? note : { user, at: Date.now() }), resumed: true })
+}
+
+/**
+ * Sind die Daten dieses Kontos gelöscht, während das Anmeldekonto noch steht? Dann geht nichts Neues hinauf, bis ein
+ * Mensch das Konto bewusst weiter nutzt. `user` kommt vom Server (`getUser`): die Sitzung am Gerät weiss es nicht.
+ * Mit Migration B sperrt der Server selbst, und der alte Vermerk bleibt auch nach «Konto weiter nutzen» stehen.
+ */
+export async function halfDeleted(supabase: SupabaseClient, user: { id: string; app_metadata?: Record<string, unknown> } | null | undefined): Promise<boolean> {
+  if (user?.app_metadata?.data_deleted !== true) return false
+  const note = readDeletion()
+  if (note?.user === user.id && note.resumed) return false
+  const { serverDeletion } = await import('./serverDeletion')
+  return typeof (await serverDeletion(supabase, user.id)) !== 'object'
 }
 
 /** Das Konto, von dem niemand weiss, ob es noch besteht. */

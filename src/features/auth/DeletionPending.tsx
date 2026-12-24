@@ -45,7 +45,7 @@ export function DeletionPending() {
     }
     setBusy(false)
     setAsking(false)
-    setError(t(outcome.reason === 'unclear' ? 'auth.deletionPending.unclear' : `auth.deleteFailed.${outcome.reason}`))
+    setError(t(outcome.reason === 'unclear' ? 'auth.deletionPending.unclear' : `auth.deleteFailed.${outcome.reason}`) + (outcome.subscriptionsEnded ? ` ${t('auth.deleteFailed.subscriptionEnded')}` : ''))
     recheckDeletion()
   }
 

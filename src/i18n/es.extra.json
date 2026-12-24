@@ -7474,6 +7474,7 @@
     "deleteConfirmBody": "Se eliminarán la cuenta, la copia del servidor y todas las mediciones. Los clientes que gestionas sin cuenta propia también se eliminan; los que tienen cuenta propia conservan sus datos. Este paso no se puede deshacer.",
     "deleteConfirm": "Eliminar definitivamente",
     "deleteFailed": {
+      "subscriptionEnded": "Una suscripción activa ya se ha cancelado.",
       "not_configured": "Esta versión no tiene ningún servicio configurado; no hay nada que borrar en un servidor.",
       "offline": "Sin conexión. Inténtalo de nuevo más tarde.",
       "unauthorized": "La sesión ha caducado. Inicia sesión de nuevo e inténtalo otra vez.",

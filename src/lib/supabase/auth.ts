@@ -296,7 +296,7 @@ export async function requestPasswordReset(email: string): Promise<PasswordReset
  */
 export type DeleteAccountOutcome =
   | { ok: true }
-  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' | 'billing' | 'team' | 'partial' | 'partialBilling' | 'unclear' | 'uncertain' | 'uncertainBilling' }
+  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' | 'billing' | 'team' | 'partial' | 'partialBilling' | 'unclear' | 'uncertain' | 'uncertainBilling'; subscriptionsEnded?: boolean }
 /** Antworten, nach denen es das Konto sicher noch gibt (`delete-account`). */
 const NOT_DELETED = new Set(['delete_failed', 'billing_cancel_failed', 'server_misconfigured', 'team_has_members'])
 
@@ -310,6 +310,13 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
 }
 
 async function deleteUnderLock(): Promise<DeleteAccountOutcome> {
+  // Ein Nein kann kommen, nachdem Abos schon beendet sind: das muss dabeistehen.
+  let subscriptionsEnded = false
+  const outcome = await attemptDeletion(() => (subscriptionsEnded = true))
+  return outcome.ok || !subscriptionsEnded ? outcome : { ...outcome, subscriptionsEnded }
+}
+
+async function attemptDeletion(noteEnded: () => void): Promise<DeleteAccountOutcome> {
   if (!isSupabaseConfigured()) return { ok: false, reason: 'not_configured' }
   // Dieser Reiter zeigt noch ein anderes Konto: gelöscht würde das inzwischen angemeldete.
   if (!mayLeave('account')) return { ok: false, reason: 'unauthorized' }
@@ -354,7 +361,9 @@ async function deleteUnderLock(): Promise<DeleteAccountOutcome> {
       if (!earlier) accountExists(user)
       return { ok: false, reason: 'unauthorized' }
     }
-    const said = ((await answer.json().catch(() => null)) as { error?: string } | null)?.error
+    const body = (await answer.json().catch(() => null)) as { error?: string; subscriptions_ended?: boolean } | null
+    const said = body?.error
+    if (body?.subscriptions_ended === true) noteEnded()
     // Was schon feststeht, nimmt ein späteres Nein nicht zurück: die Daten bleiben gelöscht.
     if (said === 'auth_delete_failed' || (earlier && before.partial && (NOT_DELETED.has(said ?? '') || answer.status < 500))) {
       if (user) notePartial(user)

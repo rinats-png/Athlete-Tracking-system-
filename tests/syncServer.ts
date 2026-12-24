@@ -45,6 +45,8 @@ const isTime = (key: string, value: unknown): value is string => /(_at|_withdraw
 const asStored = (row: Row): Row => Object.fromEntries(Object.entries(row).map(([key, value]) => [key, isTime(key, value) ? timestamptz(micros(value)) : value]))
 
 export class FakeServer {
+  /** Die Daten sind gelöscht, das Anmeldekonto steht noch (`app_metadata.data_deleted`). */
+  halfDeleted = false
   documents: Row[] = []
   series: Row[] = []
   consent: Row[] = []
@@ -209,7 +211,7 @@ export class FakeServer {
     if (typeof fault === 'number') return json(fault, { message: 'Fehler im Prüflauf' })
     if (path.endsWith('/auth/v1/token')) return json(200, stubSession(undefined, user))
     if (path.endsWith('/auth/v1/logout')) return route.fulfill({ status: 204 })
-    if (path.endsWith('/auth/v1/user')) return json(200, { id: user, email: 'pruef@baseline.test' })
+    if (path.endsWith('/auth/v1/user')) return json(200, { id: user, email: 'pruef@baseline.test', ...(this.halfDeleted ? { app_metadata: { data_deleted: true } } : {}) })
     // Migration B fehlt, solange ein Fall keinen Zeitpunkt setzt: wie beim echten Dienst «Funktion unbekannt».
     if (path.endsWith('/rest/v1/rpc/my_data_deleted_at')) return this.deletedAt === undefined ? json(404, { code: 'PGRST202', message: 'Funktion fehlt' }) : json(200, this.deletedAt)
     if (path.endsWith('/rest/v1/rpc/my_pool_owner')) return json(200, this.pools[user] ?? this.poolOwner)
