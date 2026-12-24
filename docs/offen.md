@@ -7,6 +7,12 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 24. Dezember 2026
 
+## Stand 24.12., 19:00
+
+Bericht: [sprint/berichte/2026-12-24_1900.md](sprint/berichte/2026-12-24_1900.md). Offen beim Betreiber: Planen aus
+Gruppenvergleich; Einspielen der Rechtekorrektur nach Prüfung; Fristen für Vermerke; Zuordnungskorrektur ohne Zugang;
+«Abgleich aus»; rechtliches Lesen der Datenschutzerklärung; Freigabe für `basis-14` in der alten Sitzung.
+
 ## Stand 24.12., 08:30 UTC — eine zentrale Sitzung
 
 Alle früheren Sitzungen haben gesichert und die Arbeit eingestellt. Eine Ausnahme: ein Zusammenführungsstand zu
