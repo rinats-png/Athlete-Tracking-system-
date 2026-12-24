@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { SensitiveConsentSetting } from '@/features/shared/SensitiveConsent'
+import { onSensitiveConsentChange, readSensitiveConsent } from '@/lib/sensitiveConsent'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { useAthleteNames } from '@/features/coach/useAthleteNames'
 import { useLocale } from '@/features/shared/useLocale'
@@ -109,6 +111,10 @@ function Accept() {
   const [done, setDone] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState<MoveProblem | null>(null)
+  const [consent, setConsent] = useState(readSensitiveConsent)
+  useEffect(() => onSensitiveConsentChange(() => setConsent(readSensitiveConsent())), [])
+  // Erst die Zusage, und sie muss beim Server sein: Er verlangt sie, auch wenn hier nie gefragt wurde.
+  const asks = found?.sensitive === true && (consent.state !== 'granted' || consent.pending === true)
   const run = async (work: () => Promise<void>) => {
     setBusy(true)
     setProblem(null)
@@ -143,8 +149,15 @@ function Accept() {
       {found && (
         <div role="alertdialog" aria-label={t('personMove.acceptTitle')} className="space-y-2 border border-line-strong p-3">
           <p>{t('personMove.found', { name: found.name || '—', count: found.series })}</p>
+          <p className="text-[12px] text-ink-muted">{t('personMove.onlyHere')}</p>
+          {asks && (
+            <div className="space-y-2 border-l-2 border-warning bg-warning/10 p-3" data-testid="person-move-consent">
+              <p>{t('personMove.sensitive')}</p>
+              <SensitiveConsentSetting />
+            </div>
+          )}
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" variant="primary" disabled={busy} onClick={() => void run(async () => {
+            <Button size="sm" variant="primary" disabled={busy || asks} onClick={() => void run(async () => {
               const r = await acceptPerson(code)
               if (!r.ok) return setProblem(r.reason)
               setDone(found.name || '—')

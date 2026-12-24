@@ -1527,7 +1527,8 @@
       "withdrawn": "Serverkopie ingetrokken op {{date}}. Sindsdien neemt de server van geen enkel apparaat iets aan. Je gegevens op dit apparaat blijven.",
       "withdrawnEmpty": "Bevestigd door de server: daar staat er niets meer van.",
       "withdrawnLeft": "Nog items of delingen op de server: {{count}}",
-      "allow": "Opnieuw toestemmen en serverkopie toestaan"
+      "allow": "Opnieuw toestemmen en serverkopie toestaan",
+      "withdrawnMarkers": "Van eerder verwijderde items bewaart de server alleen een kenmerk zonder inhoud, zodat ze niet terugkomen: {{count}}"
     },
     "poses": {
       "frontRelaxed": "Voorkant, ontspannen",
@@ -8236,10 +8237,12 @@
       "person": "Dezelfde persoon staat hier al. Er wordt niets samengevoegd: beslis eerst welk item geldt.",
       "health": "In het andere account staan nog gezondheidsgegevens van deze persoon. Daar moet iemand beslissen of ze worden verwijderd.",
       "held": "In het andere account is over deze persoon nog iets niet beslist. Dat moet daar eerst worden opgelost.",
-      "consent": "Bij deze persoon horen gezondheidsgerelateerde gegevens, en voor dit account heb je de toestemming ingetrokken. Er is niets gewijzigd.",
+      "consent": "Bij deze persoon horen gezondheidsgerelateerde gegevens, en voor dit account is er geen geldige toestemming. Er is niets gewijzigd.",
       "place": "Hier was geen vrije plaats. Probeer het opnieuw.",
       "unavailable": "De server biedt dit nog niet aan. Er is niets gewijzigd.",
       "failed": "Geen duidelijk antwoord van de server. Synchroniseer en kijk na voordat je het opnieuw probeert."
-    }
+    },
+    "onlyHere": "Daarna staat de persoon alleen nog in dit account. Wordt het verwijderd, dan bestaat die nergens meer.",
+    "sensitive": "Bij deze persoon horen gezondheidsgerelateerde gegevens. Aannemen kan alleen als je voor dit account toestemt."
   }
 }

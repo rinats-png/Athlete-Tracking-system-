@@ -87,6 +87,7 @@ export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
           <div role="status" className="space-y-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]" data-testid="health-withdrawn">
             <p>{t('health.key.withdrawn', { date: new Date(withdrawn).toLocaleString(i18n.language) })}</p>
             <p>{proof.live + proof.shares === 0 ? t('health.key.withdrawnEmpty') : t('health.key.withdrawnLeft', { count: proof.live + proof.shares })}</p>
+            {proof.markers > 0 && <p>{t('health.key.withdrawnMarkers', { count: proof.markers })}</p>}
             {!existingOnly && (
               <Button
                 type="button"

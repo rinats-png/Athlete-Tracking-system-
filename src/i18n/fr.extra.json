@@ -1527,7 +1527,8 @@
       "withdrawn": "Copie sur le serveur révoquée le {{date}}. Depuis, le serveur n’accepte plus rien d’aucun appareil. Vos données sur cet appareil restent.",
       "withdrawnEmpty": "Confirmé par le serveur : il n’y reste rien.",
       "withdrawnLeft": "Entrées ou partages encore sur le serveur : {{count}}",
-      "allow": "Consentir à nouveau et autoriser la copie"
+      "allow": "Consentir à nouveau et autoriser la copie",
+      "withdrawnMarkers": "Des entrées supprimées auparavant, le serveur ne garde qu’un identifiant sans contenu, pour qu’elles ne réapparaissent pas : {{count}}"
     },
     "poses": {
       "frontRelaxed": "Face, détendu",
@@ -8236,10 +8237,12 @@
       "person": "La même personne est déjà ici. Rien n’est fusionné : décidez d’abord quelle fiche vaut.",
       "health": "L’autre compte contient encore des données de santé de cette personne. Quelqu’un doit y décider de leur suppression.",
       "held": "Dans l’autre compte, un point concernant cette personne reste à décider. Il faut d’abord le régler là-bas.",
-      "consent": "Cette personne a des données liées à la santé, et vous avez révoqué le consentement pour ce compte. Rien n’a été modifié.",
+      "consent": "Des données proches de la santé font partie de cette personne, et ce compte n’a pas de consentement valable. Rien n’a été modifié.",
       "place": "Aucune place libre ici. Réessayez.",
       "unavailable": "Le serveur ne propose pas encore cette fonction. Rien n’a été modifié.",
       "failed": "Pas de réponse claire du serveur. Synchronisez et vérifiez avant de réessayer."
-    }
+    },
+    "onlyHere": "Ensuite, la personne n’existe plus que dans ce compte. S’il est supprimé, elle n’existe plus nulle part.",
+    "sensitive": "Des données proches de la santé font partie de cette personne. Vous ne pouvez accepter qu’en consentant pour ce compte."
   }
 }

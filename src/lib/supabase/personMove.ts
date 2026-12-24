@@ -25,7 +25,7 @@ async function ask<T>(name: string, args: Record<string, unknown>): Promise<Answ
 export const offerPerson = (athleteId: string, dropHealth: boolean) => ask<{ code: string; expires_at: string }>('offer_person', { p_athlete_id: athleteId, p_drop_health: dropHealth })
 export const cancelOffer = (athleteId: string) => ask<object>('cancel_person_offer', { p_athlete_id: athleteId })
 
-export interface MovePreview { name: string; series: number; athlete_id: string }
+export interface MovePreview { name: string; series: number; athlete_id: string; /** Es gehören gesundheitsnahe Angaben dazu: Annehmen geht nur mit gültiger Zusage in diesem Konto. */ sensitive?: boolean }
 export const previewMove = (code: string) => ask<MovePreview>('preview_person_move', { p_code: code.trim() })
 
 /** Der Platz ist hier frei gewählt: Jede erste Person heisst `athlete-1`, und auf dem eigenen steht schon jemand. */

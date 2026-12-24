@@ -1527,7 +1527,8 @@
       "withdrawn": "Zweitschrift widerrufen am {{date}}. Der Server nimmt seither von keinem Gerät etwas an. Deine Daten auf diesem Gerät bleiben.",
       "withdrawnEmpty": "Vom Server bestätigt: Dort liegt nichts mehr davon.",
       "withdrawnLeft": "Am Server liegen noch Einträge oder Freigaben: {{count}}",
-      "allow": "Wieder einwilligen und Zweitschrift erlauben"
+      "allow": "Wieder einwilligen und Zweitschrift erlauben",
+      "withdrawnMarkers": "Von früher gelöschten Einträgen behält der Server nur eine Kennung ohne Inhalt, damit sie nicht wieder auftauchen: {{count}}"
     },
     "poses": {
       "frontRelaxed": "Vorne, entspannt",
@@ -8236,10 +8237,12 @@
       "person": "Dieselbe Person steht hier schon. Es wird nichts zusammengeführt: Entscheide zuerst, welcher Eintrag gilt.",
       "health": "Im anderen Konto liegen noch Gesundheitsangaben zu dieser Person. Dort muss jemand entscheiden, ob sie gelöscht werden.",
       "held": "Im anderen Konto ist zu dieser Person noch etwas unentschieden. Das muss dort zuerst geklärt werden.",
-      "consent": "Zu dieser Person gehören gesundheitsnahe Angaben, und für dieses Konto hast du die Einwilligung widerrufen. Es ist nichts geändert.",
+      "consent": "Zu dieser Person gehören gesundheitsnahe Angaben, und für dieses Konto liegt keine gültige Einwilligung vor. Es ist nichts geändert.",
       "place": "Hier war kein freier Platz. Versuch es noch einmal.",
       "unavailable": "Der Server bietet diesen Weg noch nicht an. Es ist nichts geändert.",
       "failed": "Keine klare Antwort vom Server. Gleiche ab und sieh nach, bevor du es noch einmal versuchst."
-    }
+    },
+    "onlyHere": "Danach steht die Person nur noch in diesem Konto. Wird es gelöscht, gibt es sie nirgends mehr.",
+    "sensitive": "Zu dieser Person gehören gesundheitsnahe Angaben. Annehmen geht nur, wenn du für dieses Konto einwilligst."
   }
 }

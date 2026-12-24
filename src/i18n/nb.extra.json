@@ -1527,7 +1527,8 @@
       "withdrawn": "Serverkopien trukket tilbake {{date}}. Siden da tar serveren ikke imot noe fra noen enhet. Dataene dine på denne enheten blir.",
       "withdrawnEmpty": "Bekreftet av serveren: der ligger det ingenting igjen.",
       "withdrawnLeft": "Oppføringer eller delinger igjen på serveren: {{count}}",
-      "allow": "Samtykk igjen og tillat serverkopien"
+      "allow": "Samtykk igjen og tillat serverkopien",
+      "withdrawnMarkers": "Av tidligere slettede oppføringer beholder serveren bare en kode uten innhold, så de ikke dukker opp igjen: {{count}}"
     },
     "poses": {
       "frontRelaxed": "Forfra, avslappet",
@@ -8236,10 +8237,12 @@
       "person": "Samme person finnes allerede her. Ingenting slås sammen: avgjør først hvilken oppføring som gjelder.",
       "health": "Den andre kontoen har fortsatt helseopplysninger om personen. Noen der må avgjøre om de skal slettes.",
       "held": "I den andre kontoen er noe om personen fortsatt uavklart. Det må avklares der først.",
-      "consent": "Personen har helserelaterte opplysninger, og du har trukket tilbake samtykket for denne kontoen. Ingenting er endret.",
+      "consent": "Til personen hører helserelaterte opplysninger, og det finnes ikke noe gyldig samtykke for denne kontoen. Ingenting er endret.",
       "place": "Det var ingen ledig plass her. Prøv igjen.",
       "unavailable": "Serveren tilbyr ikke dette ennå. Ingenting er endret.",
       "failed": "Ikke noe klart svar fra serveren. Synkroniser og kontroller før du prøver igjen."
-    }
+    },
+    "onlyHere": "Deretter finnes personen bare i denne kontoen. Slettes den, finnes personen ingen steder.",
+    "sensitive": "Til personen hører helserelaterte opplysninger. Du kan bare godta hvis du samtykker for denne kontoen."
   }
 }

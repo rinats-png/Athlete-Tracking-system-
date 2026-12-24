@@ -1,6 +1,6 @@
 import { expect, test, type Route } from '@playwright/test'
 import { changeHealth, grantConsent, withdrawConsent } from '../src/domain/health'
-import { deriveKey, newSalt, type HealthKeys } from '../src/lib/health/crypto'
+import { decryptJson, deriveKey, newSalt, type HealthKeys } from '../src/lib/health/crypto'
 import type { StoredAthlete, StoredLabEntry } from '../src/lib/store/localStore'
 import { withdrawnSince } from '../src/lib/supabase/healthWithdrawal'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
@@ -14,12 +14,18 @@ class MitSchutz extends KernServer {
   widerruf: { athlete_id: string; withdrawn_at: string; lifted_at: string | null }[] = []
   rufe: { name: string; args: Row }[] = []
   antwort: Record<string, unknown> = {}
+  vorDemLoeschen: () => Promise<void> | void = () => undefined
+  /** Wie `zz_tombstone`: Ein direkt gesetzter Vermerk verliert seinen Inhalt sofort. */
+  override stamp(row: Row): Row {
+    if (row.deleted_at && !row.erased && row.entry_id && 'payload' in row && !('kind' in row)) row.payload = 'v1.'
+    return super.stamp(row)
+  }
   protected override async handle(route: Route, user: string) {
     const req = route.request()
     const name = /\/rpc\/(\w+)$/.exec(new URL(req.url()).pathname)?.[1] ?? ''
     const json = (status: number, body: unknown) => route.fulfill({ status, body: JSON.stringify(body) })
     const mine = (id: string) => this.health.filter((h) => h.owner_id === user && h.athlete_id === id)
-    if (req.method() === 'POST' && ['my_health_state', 'withdraw_health', 'allow_health', 'delete_health_entries', ...Object.keys(this.antwort)].includes(name)) {
+    if (req.method() === 'POST' && ['my_health_state', 'reopen_health_entries', 'withdraw_health', 'allow_health', 'delete_health_entries', ...Object.keys(this.antwort)].includes(name)) {
       const args = (req.postDataJSON() ?? {}) as Row
       if (name !== 'my_health_state') this.rufe.push({ name, args })
       if (name in this.antwort) return json(200, this.antwort[name])
@@ -37,7 +43,12 @@ class MitSchutz extends KernServer {
         this.widerruf[0].lifted_at = this.now()
         return json(200, { status: 'ok' })
       }
-      for (const { id, payload } of args.p_entries as { id: string; payload: string }[]) for (const h of mine(String(args.p_athlete_id))) if (h.entry_id === id) this.stamp(Object.assign(h, { payload, deleted_at: this.now() }))
+      if (name === 'reopen_health_entries') {
+        this.health = this.health.filter((h) => !(h.owner_id === user && h.athlete_id === args.p_athlete_id && (args.p_ids as string[]).includes(String(h.entry_id)) && h.erased))
+        return json(200, { status: 'ok' })
+      }
+      await this.vorDemLoeschen()
+      for (const { id, payload } of args.p_entries as { id: string; payload: string }[]) for (const h of mine(String(args.p_athlete_id))) if (h.entry_id === id) this.stamp(Object.assign(h, { payload, deleted_at: this.now(), erased: true }))
       return json(200, { status: 'ok', deleted: 1 })
     }
     if (req.method() !== 'GET' && req.method() !== 'DELETE' && req.url().includes('/health_entries') && this.widerruf.some((w) => !w.lifted_at)) return json(403, { code: 'PT403', message: 'Der Widerruf gilt weiter', details: 'health', hint: 'consent_withdrawn' })
@@ -104,17 +115,67 @@ test('der Widerruf kommt mitten im Lauf: abgewiesen, gemeldet, nichts verloren',
   expect([labs(b), server.health]).toEqual([['l1', 'l2'], []])
 })
 
-test('eine Kategorie widerrufen: mit Nachweis; eine gewöhnliche Löschung nur in der gesehenen Fassung', async () => {
-  const { server, a } = await zwei()
+test('einzeln gelöscht und eine Kategorie widerrufen: beides mit Nachweis, der Vermerk trägt nur die Kennung', async () => {
+  const { server, a, b } = await zwei()
   tut(a, (h) => ({ ...h, labs: [...h.labs, lab('l2')] }))
   await a.syncHealth(key)
+  await b.syncHealth(key)
   tut(a, (h) => ({ ...h, labs: h.labs.filter((l) => l.id !== 'l2') }))
   await a.syncHealth(key)
-  expect(server.rufe).toEqual([])
+  expect(server.rufe.map((r) => [r.name, r.args.p_reason])).toEqual([['delete_health_entries', 'deleted']])
+  const vermerk = server.health.find((h) => h.deleted_at)!
+  expect(await decryptJson(key, String(vermerk.payload))).toEqual({ e: 'lab:l2', d: null })
+  expect((await b.syncHealth(key)).ok).toBe(true)
+  expect(labs(b)).toEqual(['l1'])
+  server.rufe = []
   tut(a, (h) => withdrawConsent(h, 'lab', now()))
   expect((await a.syncHealth(key)).ok).toBe(true)
   expect(server.rufe.map((r) => [r.name, r.args.p_reason, r.args.p_athlete_id])).toEqual([['delete_health_entries', 'withdrawn', 'athlete-1']])
   expect(server.health.filter((h) => !h.deleted_at).length, 'nur die Einwilligungen').toBe(1)
+})
+
+test('gelöscht und zugleich anderswo geändert: die Änderung bleibt, denn der Löschende kannte sie nicht', async () => {
+  const { server, a, b } = await zwei()
+  tut(a, (h) => ({ ...h, labs: [] }))
+  tut(b, (h) => ({ ...h, labs: h.labs.map((l) => ({ ...l, value: 99, updatedAt: now() })) }))
+  let einmal = true
+  a.vor = async (method, url) => {
+    // Unmittelbar bevor A die Zeile belegt, schreibt B seine Fassung.
+    if (!einmal || method !== 'PATCH' || !url.includes('/health_entries')) return
+    einmal = false
+    expect((await b.syncHealth(key)).ok).toBe(true)
+  }
+  await a.syncHealth(key)
+  expect(einmal).toBe(false)
+  for (const g of [b, a]) await g.syncHealth(key)
+  for (const g of [a, b]) expect(g.athlete('athlete-1')!.health.labs.map((l) => l.value)).toEqual([99])
+  expect(server.rufe).toEqual([])
+})
+
+test('die Antwort auf das Löschen bleibt aus: der nächste Lauf holt es nach', async () => {
+  const { server, a, b } = await zwei()
+  tut(a, (h) => ({ ...h, labs: [] }))
+  server.antwort = { delete_health_entries: { status: 'fehler' } }
+  expect((await a.syncHealth(key)).ok).toBe(false)
+  server.antwort = {}
+  expect((await a.syncHealth(key)).ok).toBe(true)
+  await b.syncHealth(key)
+  expect([labs(a), labs(b)]).toEqual([[], []])
+})
+
+test('Gelöschtes neu erfasst: erst den Vermerk aufheben, dann steht es überall', async () => {
+  const { server, a, b } = await zwei()
+  const weg = a.athlete('athlete-1')!.health.labs[0]
+  tut(a, (h) => ({ ...h, labs: [] }))
+  await a.syncHealth(key)
+  await b.syncHealth(key)
+  expect(labs(b)).toEqual([])
+  await new Promise((r) => setTimeout(r, 5))
+  tut(a, (h) => ({ ...h, labs: [{ ...weg, value: 51, updatedAt: now() }] }))
+  expect((await a.syncHealth(key)).ok).toBe(true)
+  expect(server.rufe.map((r) => r.name)).toContain('reopen_health_entries')
+  expect((await b.syncHealth(key)).ok).toBe(true)
+  expect(b.athlete('athlete-1')!.health.labs.map((l) => l.value)).toEqual([51])
 })
 
 test('eine zurückgeholte Person, deren Vermerke der Server geleert hat: ihre Einträge gehen neu hinauf, statt hier zu verschwinden', async () => {

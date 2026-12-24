@@ -1671,7 +1671,14 @@ class Run {
           : await table.update(payload).eq('owner_id', uid).eq('athlete_id', d.id).eq('revision', d.expected).select('revision').maybeSingle()
       // Ein Doppelschlüssel heisst: ein anderes Gerät war schneller. Jeder
       // andere Fehler (Netz, Server) ist ein Abbruch.
-      const { code } = (error ?? {}) as { code?: string }
+      const { code, hint } = (error ?? {}) as { code?: string; hint?: string }
+      // Ein Mitglied hat den Namen geleert: Der Server hält das für ein Ausleeren und nimmt es nur vom Inhaber. Hier bleibt es offen
+      // vorgemerkt, bis wieder etwas dasteht; die anderen Personen gleichen weiter ab.
+      if (hint === 'owner_only') {
+        this.settle(d.id)
+        missed.add(d.id)
+        continue
+      }
       if (error && code !== '23505' && code !== REFUSED) throw new Interrupted()
       this.settle(d.id)
       // Oder ihre Personenkennung steht dort schon an einer anderen Zeile. Beim Einfügen sieht das der nächste Lauf (`uidFor`), beim Zurückholen entscheidet ein Mensch.

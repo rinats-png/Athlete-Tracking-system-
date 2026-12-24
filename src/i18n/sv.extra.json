@@ -1527,7 +1527,8 @@
       "withdrawn": "Serverkopian återkallad {{date}}. Sedan dess tar servern inte emot något från någon enhet. Dina data på den här enheten finns kvar.",
       "withdrawnEmpty": "Bekräftat av servern: där finns inget kvar.",
       "withdrawnLeft": "Poster eller delningar kvar på servern: {{count}}",
-      "allow": "Samtyck igen och tillåt serverkopian"
+      "allow": "Samtyck igen och tillåt serverkopian",
+      "withdrawnMarkers": "Av tidigare raderade poster behåller servern bara en kod utan innehåll, så att de inte dyker upp igen: {{count}}"
     },
     "poses": {
       "frontRelaxed": "Framifrån, avslappnad",
@@ -8236,10 +8237,12 @@
       "person": "Samma person finns redan här. Inget slås ihop: bestäm först vilken post som gäller.",
       "health": "Det andra kontot har fortfarande hälsouppgifter om personen. Någon där måste avgöra om de ska raderas.",
       "held": "I det andra kontot är något om personen fortfarande obeslutat. Det måste redas ut där först.",
-      "consent": "Personen har hälsorelaterade uppgifter, och du har återkallat samtycket för det här kontot. Inget har ändrats.",
+      "consent": "Till personen hör hälsorelaterade uppgifter, och det finns inget giltigt samtycke för det här kontot. Inget har ändrats.",
       "place": "Det fanns ingen ledig plats här. Försök igen.",
       "unavailable": "Servern erbjuder inte detta ännu. Inget har ändrats.",
       "failed": "Inget tydligt svar från servern. Synkronisera och kontrollera innan du försöker igen."
-    }
+    },
+    "onlyHere": "Därefter finns personen bara i det här kontot. Raderas det finns personen ingenstans.",
+    "sensitive": "Till personen hör hälsorelaterade uppgifter. Du kan bara ta emot om du samtycker för det här kontot."
   }
 }

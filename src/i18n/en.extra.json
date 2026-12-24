@@ -1527,7 +1527,8 @@
       "withdrawn": "Server copy withdrawn on {{date}}. Since then the server accepts nothing from any device. Your data on this device stays.",
       "withdrawnEmpty": "Confirmed by the server: none of it is stored there any more.",
       "withdrawnLeft": "Entries or shares still on the server: {{count}}",
-      "allow": "Consent again and allow the server copy"
+      "allow": "Consent again and allow the server copy",
+      "withdrawnMarkers": "Of entries deleted earlier the server keeps only an identifier without content, so that they do not reappear: {{count}}"
     },
     "poses": {
       "frontRelaxed": "Front, relaxed",
@@ -8236,10 +8237,12 @@
       "person": "The same person is already here. Nothing is merged: first decide which entry counts.",
       "health": "The other account still holds health details for this person. Someone there must decide whether to delete them.",
       "held": "Something about this person is still undecided in the other account. It must be settled there first.",
-      "consent": "This person’s data includes health-related details, and you withdrew consent for this account. Nothing was changed.",
+      "consent": "This person’s data includes health-related details, and there is no valid consent for this account. Nothing was changed.",
       "place": "There was no free place here. Try again.",
       "unavailable": "The server does not offer this yet. Nothing was changed.",
       "failed": "No clear answer from the server. Sync and check before you try again."
-    }
+    },
+    "onlyHere": "After that the person exists only in this account. If it is deleted, they are gone everywhere.",
+    "sensitive": "This person’s data includes health-related details. You can accept only if you consent for this account."
   }
 }

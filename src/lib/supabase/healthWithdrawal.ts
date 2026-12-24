@@ -19,6 +19,8 @@ export interface HealthProof {
   /** Was der Server jetzt hält: lebende Einträge und Freigaben. */
   live: number
   shares: number
+  /** Kennungen früher gelöschter Einträge, die er während des Widerrufs behält, damit sie danach nicht wieder aufleben. Kein Inhalt. */
+  markers: number
 }
 
 /** Dieselbe Regel wie `health_withdrawn_at`: Eine Erlaubnis für die Person geht einem älteren Widerruf des Kontos vor. */
@@ -34,10 +36,10 @@ export function withdrawnSince(rows: readonly Withdrawal[], id: string): string 
 export async function healthProof(out: Gate): Promise<HealthProof | null | 'failed'> {
   const { data, error } = await out.send((db) => db.rpc('my_health_state'))
   if (error) return (error as { code?: string }).code === 'PGRST202' ? null : 'failed'
-  const { withdrawals, persons } = (data ?? {}) as { withdrawals?: Withdrawal[]; persons?: { live: number; shares: number }[] }
+  const { withdrawals, persons, markers } = (data ?? {}) as { markers?: unknown; withdrawals?: Withdrawal[]; persons?: { live: number; shares: number }[] }
   if (!Array.isArray(withdrawals) || !Array.isArray(persons)) return null
   const sum = (key: 'live' | 'shares') => persons.reduce((n, p) => n + Number(p[key]), 0)
-  return { at: withdrawnSince(withdrawals, ''), of: (id) => withdrawnSince(withdrawals, rowId(id)), live: sum('live'), shares: sum('shares') }
+  return { at: withdrawnSince(withdrawals, ''), of: (id) => withdrawnSince(withdrawals, rowId(id)), live: sum('live'), shares: sum('shares'), markers: Number(markers ?? 0) }
 }
 
 /** Für den Bildschirm. */
@@ -69,17 +71,21 @@ export async function allowHealth(seen: string): Promise<boolean> {
 }
 
 /**
- * Eine Zeile, die unter den Widerruf einer Kategorie fällt, mit Nachweis leeren. `null`: der Server kennt es nicht.
- * Nur dafür: Ein Widerruf trifft jede Fassung. Eine gewöhnliche Löschung gilt der gesehenen, und diese Funktion vergleicht nicht.
+ * Einen Eintrag am Server löschen, mit Nachweis. Von ihm bleibt nur die verschlüsselte Kennung (`payload`): An ihr erkennen andere
+ * Geräte, was gemeint war. Die Funktion vergleicht keine Fassung; das tut der Aufrufer unmittelbar davor. `null`: der Server kennt sie nicht.
  */
-export async function eraseWithdrawn(out: Gate, athleteId: string, id: string, payload: string): Promise<boolean | null> {
-  if (payload.length > 512) return null
-  const { data, error } = await out.send((db) =>
-    db.rpc('delete_health_entries', { p_athlete_id: rowId(athleteId), p_entries: [{ id, payload }], p_reason: 'withdrawn', p_share: null }),
-  )
+export async function eraseEntry(out: Gate, athleteId: string, id: string, payload: string, reason: 'deleted' | 'withdrawn'): Promise<boolean | null> {
+  const entry = payload.length > 512 ? { id } : { id, payload }
+  const { data, error } = await out.send((db) => db.rpc('delete_health_entries', { p_athlete_id: rowId(athleteId), p_entries: [entry], p_reason: reason, p_share: null }))
   if (error) return unknown(error) ? null : false
   const status = (data as { status?: unknown } | null)?.status
   return status === undefined ? null : status === 'ok'
+}
+
+/** Gelöschtes wird ausdrücklich neu erfasst: Der Vermerk fällt, danach legt das nächste Schreiben die Zeile neu an. */
+export async function reopenEntries(out: Gate, athleteId: string, ids: string[]): Promise<boolean> {
+  const { error } = await out.send((db) => db.rpc('reopen_health_entries', { p_athlete_id: rowId(athleteId), p_ids: ids }))
+  return !error || unknown(error)
 }
 
 /** Ein Vermerk, dessen Inhalt der Server geleert hat: kein Schaden, es steht nur nichts mehr darin. */

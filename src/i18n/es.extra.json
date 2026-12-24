@@ -1527,7 +1527,8 @@
       "withdrawn": "Copia del servidor revocada el {{date}}. Desde entonces el servidor no acepta nada de ningún dispositivo. Tus datos en este dispositivo se conservan.",
       "withdrawnEmpty": "Confirmado por el servidor: allí ya no queda nada.",
       "withdrawnLeft": "Entradas o permisos aún en el servidor: {{count}}",
-      "allow": "Consentir de nuevo y permitir la copia"
+      "allow": "Consentir de nuevo y permitir la copia",
+      "withdrawnMarkers": "De las entradas eliminadas antes, el servidor conserva solo un identificador sin contenido, para que no reaparezcan: {{count}}"
     },
     "poses": {
       "frontRelaxed": "Frente, relajado",
@@ -8236,10 +8237,12 @@
       "person": "La misma persona ya está aquí. No se fusiona nada: decide primero qué ficha vale.",
       "health": "La otra cuenta aún tiene datos de salud de esta persona. Allí alguien debe decidir si se eliminan.",
       "held": "En la otra cuenta queda algo sin decidir sobre esta persona. Primero hay que resolverlo allí.",
-      "consent": "Esta persona tiene datos relacionados con la salud y revocaste el consentimiento para esta cuenta. No se ha cambiado nada.",
+      "consent": "Esta persona incluye datos relacionados con la salud y esta cuenta no tiene un consentimiento válido. No se ha cambiado nada.",
       "place": "No había sitio libre aquí. Inténtalo de nuevo.",
       "unavailable": "El servidor aún no ofrece esta función. No se ha cambiado nada.",
       "failed": "Sin respuesta clara del servidor. Sincroniza y comprueba antes de volver a intentarlo."
-    }
+    },
+    "onlyHere": "Después la persona solo existe en esta cuenta. Si se elimina, ya no existe en ningún sitio.",
+    "sensitive": "Esta persona incluye datos relacionados con la salud. Solo puedes aceptar si das tu consentimiento para esta cuenta."
   }
 }

@@ -1527,7 +1527,8 @@
       "withdrawn": "Serverkopien trukket tilbage {{date}}. Siden da tager serveren ikke imod noget fra nogen enhed. Dine data på denne enhed bliver.",
       "withdrawnEmpty": "Bekræftet af serveren: der ligger intet tilbage.",
       "withdrawnLeft": "Poster eller delinger tilbage på serveren: {{count}}",
-      "allow": "Giv samtykke igen og tillad serverkopien"
+      "allow": "Giv samtykke igen og tillad serverkopien",
+      "withdrawnMarkers": "Af tidligere slettede poster beholder serveren kun en kode uden indhold, så de ikke dukker op igen: {{count}}"
     },
     "poses": {
       "frontRelaxed": "Forfra, afslappet",
@@ -8236,10 +8237,12 @@
       "person": "Samme person findes allerede her. Intet flettes: afgør først, hvilken post der gælder.",
       "health": "Den anden konto har stadig helbredsoplysninger om personen. Nogen dér skal afgøre, om de skal slettes.",
       "held": "I den anden konto er noget om personen stadig uafgjort. Det skal først afklares dér.",
-      "consent": "Personen har helbredsrelaterede oplysninger, og du har trukket samtykket tilbage for denne konto. Intet er ændret.",
+      "consent": "Til personen hører sundhedsrelaterede oplysninger, og der er intet gyldigt samtykke for denne konto. Intet er ændret.",
       "place": "Der var ingen ledig plads her. Prøv igen.",
       "unavailable": "Serveren tilbyder ikke dette endnu. Intet er ændret.",
       "failed": "Intet klart svar fra serveren. Synkronisér og kontrollér, før du prøver igen."
-    }
+    },
+    "onlyHere": "Derefter findes personen kun i denne konto. Slettes den, findes personen ingen steder.",
+    "sensitive": "Til personen hører sundhedsrelaterede oplysninger. Du kan kun acceptere, hvis du giver samtykke for denne konto."
   }
 }

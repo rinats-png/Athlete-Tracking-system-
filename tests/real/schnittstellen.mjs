@@ -106,10 +106,15 @@ const einheit = (id, title) => ({ id, day: '2026-12-05', title, exercises: [], d
 // 1 Umzug: A gibt Cem ab, B sieht den Namen und nimmt an
 const a = await konto(); const b = await konto()
 const ga = await geraet(a); const gb = await geraet(b)
+const einwilligen = async (g) => {
+  const feld = g.page.getByTestId('sensitive-setting').last()
+  await feld.getByTestId('sensitive-ask').click(); await feld.getByTestId('sensitive-setting-age').check(); await feld.getByTestId('sensitive-grant').click()
+}
+await ga.page.goto('/profil'); await einwilligen(ga); await ga.page.getByTestId('sensitive-withdraw').waitFor(); await ga.page.waitForTimeout(3000)
 await aendern(ga, (ada, s) => {
   ada.name = 'Ada'
   ada.profile.birthDate = '1990-05-04'
-  s.athletes.push({ ...structuredClone(ada), id: 'cem-1', name: 'Cem', isSelf: false, uid: randomUUID(), createdAt: '2026-11-02T08:00:00.000Z', workouts: [einheit('w-cem', 'Sprint')] })
+  s.athletes.push({ ...structuredClone(ada), id: 'cem-1', name: 'Cem', isSelf: false, uid: randomUUID(), createdAt: '2026-11-02T08:00:00.000Z', profile: { ...ada.profile, restingHr: 51 }, workouts: [einheit('w-cem', 'Sprint')] })
 })
 await abgleichen(ga); await abgleichen(gb)
 const uid = zeile(`select person_uid from public.athlete_documents where owner_id='${a.id}' and athlete_id='cem-1'`)
@@ -127,11 +132,16 @@ pruefe('1 falscher Code', await fb.getByRole('alert').innerText(), 'Der Code ist
 await fb.getByRole('textbox').fill(code)
 await fb.getByRole('button', { name: 'Ansehen' }).click()
 pruefe('1 der Name steht vor dem Annehmen da', (await fb.getByRole('alertdialog').innerText()).includes('Cem'), true)
-await fb.getByRole('alertdialog').getByRole('button', { name: 'In dieses Konto übernehmen' }).click()
+const annehmen = fb.getByRole('alertdialog').getByRole('button', { name: 'In dieses Konto übernehmen' })
+await fb.getByTestId('person-move-consent').waitFor()
+pruefe('1 gesundheitsnahe Angaben dabei, nie gefragt: Annehmen ist gesperrt', await annehmen.isDisabled(), true)
+await einwilligen(gb); await fb.getByTestId('person-move-consent').waitFor({ state: 'detached' })
+await annehmen.click()
 await fb.getByTestId('person-move-done').waitFor()
 await gb.page.waitForTimeout(3000); await abgleichen(gb); await abgleichen(ga); await abgleichen(ga)
 const beiB = (await bestand(gb)).athletes.find((x) => x.name === 'Cem')
 pruefe('1 B hat Cem mit seinem Training', beiB?.workouts.map((w) => w.title), ['Sprint'])
+pruefe('1 mit den gesundheitsnahen Angaben', beiB?.profile.restingHr, 51)
 pruefe('1 die Personenkennung ist dieselbe', zeile(`select person_uid from public.athlete_documents where owner_id='${b.id}' and athlete_id='${beiB?.id}'`), uid)
 pruefe('1 A hat nur noch Ada', (await bestand(ga)).athletes.map((x) => x.name), ['Ada'])
 pruefe('1 am Server bei A ein Vermerk ohne Inhalt', zeile(`select document::text from public.athlete_documents where owner_id='${a.id}' and athlete_id='cem-1' and deleted_at is not null`), '{}')
@@ -148,12 +158,24 @@ const knopf = k.getByRole('button', { name: 'Jetzt abgleichen' })
 await knopf.click(); await ga.page.waitForTimeout(3000)
 const zahl = () => zeile(`select count(*) from public.health_entries where owner_id='${a.id}'`)
 pruefe('2 die Zweitschrift steht am Server', Number(zahl()) > 0, true)
+// 2b Einzeln gelöscht: der Vermerk trägt nur die Kennung, mit Nachweis, und ein zweites Gerät übernimmt es
+const labor = (id) => ({ id, day: '2026-12-01', marker: 'ferritin', value: 48, unit: 'µg/l', refLow: 30, refHigh: 400, lab: 'Labor', time: '07:40', fasting: true, trainingDayBefore: false, cyclePhase: null, infection: false, note: '', createdAt: jetzt(), updatedAt: jetzt() })
+const gesund = async () => { await ga.page.goto('/gesundheit'); await knopf.click(); await ga.page.waitForTimeout(5000); return (await k.innerText()).includes('hochgeladen') }
+const at = jetzt()
+await aendern(ga, (x) => { x.health.consents = [{ category: 'lab', state: 'granted', grantedAt: at, withdrawnAt: null, version: '2026-08-29' }]; x.health.labs = [labor('l1'), labor('l2')]; x.health.updatedAt = jetzt() })
+pruefe('2b hochgeladen', [await gesund(), zahl()], [true, '3'])
+await aendern(ga, (x) => { x.health.labs = x.health.labs.filter((l) => l.id !== 'l2'); x.deletions = [...x.deletions, { area: 'labs', id: 'l2', at: jetzt(), n: 1, gone: true }] })
+pruefe('2b gelöscht', await gesund(), true)
+pruefe('2b ein Vermerk mit Kennung, der Rest lebt', zeile(`select count(*) filter (where deleted_at is not null and erased and payload <> 'v1.' and octet_length(payload) <= 512), count(*) filter (where deleted_at is null) from public.health_entries where owner_id='${a.id}'`), '1|2')
+pruefe('2b Nachweis', zeile(`select reason, entries from public.health_deletions where owner_id='${a.id}'`), 'deleted|1')
+
 await k.getByRole('button', { name: 'Zweitschrift löschen' }).click()
 await k.getByRole('button', { name: 'Vom Server löschen' }).click()
 const beleg = k.getByTestId('health-withdrawn')
 await beleg.waitFor()
 pruefe('2 der Beleg des Servers steht da', (await beleg.innerText()).includes('Dort liegt nichts mehr davon'), true)
 pruefe('2 am Server liegt nichts', zahl(), '0')
+pruefe('2 der Beleg nennt die Kennung des früher Gelöschten', /ohne Inhalt.*: 1/.test(await beleg.innerText()), true)
 pruefe('2 der Widerruf ist vermerkt', zeile(`select count(*) from public.health_withdrawals where owner_id='${a.id}' and athlete_id='' and lifted_at is null`), '1')
 await beleg.getByRole('button').click(); await beleg.waitFor({ state: 'detached' })
 pruefe('2 wieder erlaubt, der Nachweis bleibt', zeile(`select count(*) from public.health_withdrawals where owner_id='${a.id}' and lifted_at is not null`), '1')
@@ -161,7 +183,6 @@ pruefe('2 wieder erlaubt, der Nachweis bleibt', zeile(`select count(*) from publ
 // 3 Widerruf der gesundheitsnahen Angaben: «entfernt» erst, wenn der Server nichts mehr zählt
 await aendern(gb, (x) => { x.profile.restingHr = 48 })
 await gb.page.goto('/profil')
-await gb.page.getByTestId('sensitive-ask').click(); await gb.page.getByTestId('sensitive-setting-age').check(); await gb.page.getByTestId('sensitive-grant').click()
 await gb.page.getByTestId('sensitive-withdraw').waitFor(); await gb.page.waitForTimeout(4000); await abgleichen(gb)
 const puls = () => zeile(`select count(*) from public.athlete_documents where owner_id='${b.id}' and document->'profile'->>'restingHr' = '48'`)
 pruefe('3 mit Einwilligung steht der Ruhepuls dort', puls(), '1')
