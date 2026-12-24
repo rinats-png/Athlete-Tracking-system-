@@ -64,7 +64,7 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
   return (
     <div data-testid="exdb">
       {/* Suche bleibt immer direkt erreichbar (R10.4), die Filtertaste steht in ihrem Feld. */}
-      <div className="relative mb-3">
+      <div className="relative mb-2">
         <label className="block">
           <span className="sr-only">{t('exlib.search')}</span>
           <Search size={18} aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-ink-muted" />
@@ -77,9 +77,9 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
         </button>
       </div>
       {!f.query && (
-        <div className="mb-3 grid grid-cols-2 gap-3">
+        <div className="mb-2 grid grid-cols-2 gap-2">
           {TILES.map((tile) => (
-            <PhotoTile key={tile.eq} image={tile.image} title={t(`lib.eq.${tile.eq}`)} testId={`exdb-tile-${tile.eq}`} pressed={f.equipment === tile.eq} onClick={() => set({ equipment: f.equipment === tile.eq ? null : tile.eq })} className="min-h-[112px]" />
+            <PhotoTile key={tile.eq} image={tile.image} title={t(`lib.eq.${tile.eq}`)} testId={`exdb-tile-${tile.eq}`} pressed={f.equipment === tile.eq} onClick={() => set({ equipment: f.equipment === tile.eq ? null : tile.eq })} className="min-h-[64px] !py-2" />
           ))}
         </div>
       )}
@@ -155,7 +155,7 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
 
       {/* Bildliste direkt auf dem Grund: Bild, Name, eine ruhige Unterzeile. */}
       <section data-testid="exdb-list">
-        <h2 className="section-title mt-4 mb-1">{t('exlib.count', { n: list.length })}</h2>
+        <h2 className="section-title mt-1 mb-1">{t('exlib.count', { n: list.length })}</h2>
         {list.length === 0 ? (
           <p className="py-3 text-[14px] text-ink-secondary">{t('exlib.none')}</p>
         ) : (
@@ -166,7 +166,7 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
               const load = e.caution.filter((c) => !isSafetyKind(c))
               return (
                 <li key={e.id} className="border-b border-line last:border-b-0">
-                  <Link to={`/plan/uebungen/${e.id}`} data-testid={`exdb-item-${e.id}`} className="flex h-full min-h-[88px] items-center gap-3.5 py-3">
+                  <Link to={`/plan/uebungen/${e.id}`} data-testid={`exdb-item-${e.id}`} className="flex h-full min-h-[72px] items-center gap-3.5 py-2">
                     <span className="grid w-[57px] shrink-0 place-items-center [--cutout-glow:radial-gradient(closest-side,light-dark(transparent,rgb(255_255_255/0.34)),light-dark(transparent,rgb(255_255_255/0.14))_72%,transparent)] min-[360px]:w-[66px]"><RowThumb image={img}><ComplexityDot level={e.complexity} /></RowThumb></span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-[16px] leading-snug font-semibold tracking-[-0.01em] hyphens-auto [overflow-wrap:anywhere]">{e.name}</span>
