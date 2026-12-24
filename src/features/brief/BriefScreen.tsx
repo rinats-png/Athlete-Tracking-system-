@@ -44,6 +44,13 @@ export function BriefScreen() {
     <div data-testid="monday-brief">
       <ScreenHeader eyebrow={t('brief.eyebrow')} title={t('brief.title')} intro={t('brief.range', { from: d(brief.from), to: d(brief.to) })} />
       <div className="grid gap-4 lg:grid-cols-2">
+        <section className="deep-card p-5 lg:col-span-2" data-testid="brief-load">
+          <h2 className="eyebrow">{t('brief.load.title')}</h2>
+          <p className="readout mt-2 text-[48px] leading-none font-bold tracking-[-0.03em]">{num(load.params.week, 0)} <span className="text-[22px] font-semibold tracking-normal">AU</span></p>
+          <p className="mt-3 text-[14px]">{load.key === 'load' ? t('brief.load.compare', { week: num(load.params.week, 0), mean: num(load.params.mean, 0) }) : t('brief.load.noBaseline', { week: num(load.params.week, 0) })}</p>
+          <p className="mt-1 text-[14px] text-[var(--k-deep-soft)]">{t('brief.checkins', { count: Number(checkins.params.days) })}</p>
+          <p className="mt-2 text-[12px] text-[var(--k-deep-soft)]">{t('brief.load.note')}</p>
+        </section>
         <Panel data-testid="brief-form">
           <PanelHeader title={t('brief.form.title')} />
           <p className="px-4 pb-4 text-[14px]">{t('brief.form.text', { line: basisLineOfFacts(t, form.params) })}</p>
@@ -54,14 +61,6 @@ export function BriefScreen() {
             {findings.map((text) => (
               <p key={text}>{text}</p>
             ))}
-          </div>
-        </Panel>
-        <Panel data-testid="brief-load">
-          <PanelHeader title={t('brief.load.title')} />
-          <div className="px-4 pb-4 text-[14px]">
-            <p>{load.key === 'load' ? t('brief.load.compare', { week: num(load.params.week, 0), mean: num(load.params.mean, 0) }) : t('brief.load.noBaseline', { week: num(load.params.week, 0) })}</p>
-            <p className="mt-1 text-ink-secondary">{t('brief.checkins', { count: Number(checkins.params.days) })}</p>
-            <p className="mt-2 text-[12px] text-ink-muted">{t('brief.load.note')}</p>
           </div>
         </Panel>
         {(plan || countdown) && (

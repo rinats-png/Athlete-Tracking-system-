@@ -32,3 +32,4 @@ Nur Chromium, Demobestand. Referenzen liegen privat.
 | 022 Community | umgesetzt; Beispiel und Grundsätze eingeklappt |
 | 090 CSV-Import | umgesetzt |
 | 057 Übersicht | umgesetzt; Netzbild folgt unter den Ergebnissen |
+| 026 Montagsbrief | umgesetzt (Wertkarte); Listen «demnächst messen» nicht als Zeilen |
