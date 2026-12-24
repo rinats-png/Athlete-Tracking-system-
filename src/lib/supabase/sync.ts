@@ -1,10 +1,13 @@
 import { getSupabase } from './client'
-import { quarantinedIds } from '@/lib/store/quarantine'
-import { markTeamStore } from '@/lib/store/teamOrigin'
+import { keepSetAside } from '@/domain/keepSetAside'
+import { dropQuarantine, heldFor, parkQuarantine, quarantinedIds } from '@/lib/store/quarantine'
+import { markTeamStore, teamOfStore } from '@/lib/store/teamOrigin'
+import { isUntouched, markOwner, readOwner, verdictFor } from '@/lib/store/storeOwner'
 import { CURRENT_SCHEMA_VERSION, parseAthlete } from '@/lib/store/schema'
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import { carriesSeries, mergeSeries, planSeriesPush, stripSeries, type SeriesRow } from './series'
 import { clearCarryChoice, readCarryChoice } from '@/lib/coachStatus'
+import { clearSyncState, EMPTY, readSyncState, writeSyncState, type SyncState } from './syncState'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
 
 /**
@@ -47,61 +50,16 @@ import { isBlankPlaceholder } from '@/lib/store/placeholder'
  *     Team. Sonst verlässt er dieses Gerät und bleibt im eigenen Konto auf
  *     dem Server, bis der Trainer das Team wieder verlässt.
  *
+ * NUR MIT BELEGTER ZUGEHÖRIGKEIT. Der Bestand bleibt beim Abmelden liegen;
+ * meldet sich danach jemand anderes an, geht nichts davon in dessen Konto
+ * (domain/storeOwner.ts). Geprüft wird vor dem ersten Zugriff auf eine Tabelle.
+ *
  * ÜBERGANG: Dokumente von vor der Trennung tragen die Zeitreihen noch im
  * Dokument. Beim ersten Holen werden sie als Einträge übernommen; beim
  * nächsten Schreiben geht das Dokument ohne sie hoch und die Zeilen einzeln.
  * Kein Eintrag geht dabei verloren — der Prüffall dazu steht in
  * tests/sync-series.spec.ts.
  */
-
-const STATE_KEY = 'kydon.sync.v1'
-
-export interface SyncState {
-  /** Zeitstempel des Servers je Athlet (Dokument), wie zuletzt gesehen. */
-  seen: Record<string, string>
-  lastSyncedAt: string | null
-  /** Bis wann Zeitreihen-Zeilen zuletzt geholt UND geschrieben wurden (Serverzeit). */
-  seriesSyncedAt: string | null
-  /** Athleten, deren Serverstand fremd ist. Solange gesetzt: Dokument nicht schreiben. */
-  conflicts: string[]
-  /** Gegen welchen Bestand zuletzt abgeglichen wurde (owner_id). null = noch nie. */
-  pool: string | null
-}
-
-const EMPTY: SyncState = { seen: {}, lastSyncedAt: null, seriesSyncedAt: null, conflicts: [], pool: null }
-
-export function readSyncState(): SyncState {
-  try {
-    const raw = localStorage.getItem(STATE_KEY)
-    if (!raw) return EMPTY
-    const parsed = JSON.parse(raw) as Partial<SyncState>
-    return {
-      seen: typeof parsed.seen === 'object' && parsed.seen ? (parsed.seen as Record<string, string>) : {},
-      lastSyncedAt: typeof parsed.lastSyncedAt === 'string' ? parsed.lastSyncedAt : null,
-      seriesSyncedAt: typeof parsed.seriesSyncedAt === 'string' ? parsed.seriesSyncedAt : null,
-      conflicts: Array.isArray(parsed.conflicts) ? parsed.conflicts.filter((c) => typeof c === 'string') : [],
-      pool: typeof parsed.pool === 'string' ? parsed.pool : null,
-    }
-  } catch {
-    return EMPTY
-  }
-}
-
-function writeSyncState(state: SyncState): void {
-  try {
-    localStorage.setItem(STATE_KEY, JSON.stringify(state))
-  } catch {
-    /* Ohne Speicher gilt der Stand für diese Sitzung. */
-  }
-}
-
-export function clearSyncState(): void {
-  try {
-    localStorage.removeItem(STATE_KEY)
-  } catch {
-    /* Nichts zu räumen. */
-  }
-}
 
 /**
  * Kennung dieses Geräts. Nur für die Konfliktmeldung — «auf einem anderen
@@ -121,6 +79,8 @@ function deviceId(): string {
   }
 }
 
+export { clearSyncState, readSyncState, type SyncState }
+
 export interface SyncReport {
   ok: boolean
   pushed: number
@@ -130,7 +90,7 @@ export interface SyncReport {
   seriesPulled: number
   /** Athleten, bei denen der Serverstand des Dokuments fremd ist. */
   conflicts: string[]
-  reason: null | 'offline' | 'not_signed_in' | 'unknown'
+  reason: null | 'offline' | 'not_signed_in' | 'unknown' | 'unknown_store' | 'foreign' | 'team'
   /** Der Bestand hat gewechselt (Team beigetreten oder verlassen). */
   poolSwitched?: boolean
 }
@@ -174,6 +134,8 @@ export async function syncOnce(
   let state = readSyncState()
   let store = initialStore
   let poolSwitched = false
+  const verdict = verdictFor(me, uid, state.pool, isUntouched(store))
+  if (verdict !== 'own') return fail(verdict === 'unknown' ? 'unknown_store' : verdict)
   const previous = state.pool ?? me
   if (previous !== uid) {
     // Aus einem fremden Bestand heraus (previous ≠ ich): nie mitnehmen.
@@ -185,7 +147,13 @@ export async function syncOnce(
     poolSwitched = true
     // Ersetzt durch den eigenen: kein Team-Bestand mehr auf diesem Gerät.
     if (!carry && uid === me) markTeamStore(null)
+    // Beiseitegelegtes aus dem Team geht mit; Eigenes wartet, bis man zurück ist.
+    if (previous !== me || teamOfStore() === uid) dropQuarantine()
+    if (!carry) parkQuarantine(uid !== me)
   }
+  // Ab hier belegt. Der Vermerk übersteht das Abmelden, der Stand nicht.
+  if ((previous === me || uid === me) && (poolSwitched || isUntouched(store) || (readOwner()?.id ?? me) === me)) markOwner(me, true)
+  if (uid === me && isUntouched(store)) markTeamStore(null)
   // Vor dem ersten Holen: auch ein abgebrochener Abgleich bringt Team-Daten.
   if (uid !== me) markTeamStore(uid)
   const seen = { ...state.seen }
@@ -272,6 +240,10 @@ export async function syncOnce(
       schema_version: CURRENT_SCHEMA_VERSION,
       document: stripSeries(athlete),
       device_id: device,
+    }
+    // Hier beiseitegelegt, auf dem Server noch heil: Diese Stellen behält er.
+    if (row && row.schema_version === CURRENT_SCHEMA_VERSION) {
+      payload.document = keepSetAside(payload.document, row.document, heldFor(athlete.id), (d) => parseAthlete(d) != null)
     }
 
     if (!row) {

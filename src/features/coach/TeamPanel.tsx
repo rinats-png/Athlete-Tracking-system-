@@ -23,6 +23,8 @@ import {
   type TeamInvite,
 } from '@/lib/coachStatus'
 import { syncOnce } from '@/lib/supabase/sync'
+import { noteLeavingTeam } from '@/lib/supabase/storeClaim'
+import { StoreOwnerNotice } from '@/features/shared/StoreOwnerNotice'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
 
 /**
@@ -51,6 +53,7 @@ export function TeamPanel() {
     <Panel data-testid="team-panel">
       <PanelHeader title={t('team.title')} subtitle={t('team.subtitle')} />
       <div className="space-y-4 px-4 py-4 text-[13px] leading-relaxed">
+        <StoreOwnerNotice />
         {coach.team ? coach.team.role === 'owner' ? <OwnerView /> : <MemberView /> : <NoTeamView />}
       </div>
     </Panel>
@@ -387,6 +390,7 @@ function MemberView() {
           <p>{t('team.leaveConfirm')}</p>
           <div className="flex gap-2">
             <Button size="sm" variant="outline" onClick={async () => {
+              await noteLeavingTeam()
               const r = await leaveTeam()
               if (!r.ok) {
                 setError(r.reason)

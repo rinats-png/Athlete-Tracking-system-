@@ -87,7 +87,7 @@ export function SharePanel() {
     setBusy(`${coachId}:${category}`)
     setError(null)
     const outcome = await shareCategory(athleteId, category, health, coachId)
-    if (!outcome.ok) setError(t(`health.share.error.${outcome.reason}`))
+    if (!outcome.ok) setError(outcome.reason === 'not_own_store' ? t('storeOwner.nothingSent') : t(`health.share.error.${outcome.reason}`))
     else setShares(await ownShares())
     setBusy('')
   }

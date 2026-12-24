@@ -7,6 +7,17 @@
  * ersetzt oder gelöscht wird.
  */
 export const TEAM_STORE_KEY = 'kydon.team.store'
+/** Zu welchem Konto der Bestand gehört (storeOwner.ts). */
+export const OWNER_KEY = 'kydon.store.owner'
+
+/** Der Bestand wurde ersetzt oder gelöscht: wem der neue gehört, ist wieder offen. */
+export function forgetOwner(): void {
+  try {
+    localStorage.removeItem(OWNER_KEY)
+  } catch {
+    /* Nichts zu räumen. */
+  }
+}
 
 export function teamOfStore(): string | null {
   try {

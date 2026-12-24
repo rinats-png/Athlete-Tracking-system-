@@ -1,4 +1,5 @@
 import type { z } from 'zod'
+import { walkTrail, type TrailStep } from '@/domain/keepSetAside'
 
 /**
  * Rettung eines Bestands, der die Prüfung nicht besteht.
@@ -10,7 +11,10 @@ import type { z } from 'zod'
  * die die Prüfung beanstandet, und dann neu geprüft:
  *
  *   unmögliche Zahl      → leer (wo leer erlaubt ist)
- *   zu langer Text       → gekürzt
+ *   zu langer Freitext   → gekürzt
+ *   zu grosses Bild      → leer (wo leer erlaubt ist), nie angeschnitten
+ *   Einwilligung         → gilt ganz oder gar nicht: Ist ein Teil unlesbar,
+ *                          etwa der Widerruf, gilt sie als nicht erteilt
  *   zu lange Liste       → Überzähliges beiseite
  *   sonst                → der kleinste Eintrag drumherum beiseite,
  *                          ausserhalb von Listen das einzelne Feld auf Vorgabe
@@ -25,7 +29,24 @@ export interface SetAside {
   reason: string
   /** Der Wert, wie er gespeichert war. */
   raw: unknown
+  /** Derselbe Weg ab dem Athleten, über Kennungen statt Plätze (domain/keepSetAside.ts). */
+  trail?: TrailStep[]
+  /** Was an der Stelle zurückblieb. */
+  left?: unknown
 }
+
+/**
+ * Beschreibender Freitext, der gekürzt lesbar bleibt. Alles andere — Bilder,
+ * Kennungen, Dosen, gespeicherte Pläne — wäre angeschnitten falsch oder
+ * zerstört. Der Satz des Trainers in einem Schwerpunkt ist eine Anweisung;
+ * ohne sein Ende kann er das Gegenteil sagen, deshalb geht er als Ganzes beiseite.
+ */
+const FREE_TEXT = new Set([
+  'name', 'firstName', 'lastName', 'title', 'note', 'notes', 'label', 'goal', 'constraints', 'organisation', 'footer', 'sport', 'position',
+  'surface', 'equipment', 'trainingStatus', 'tester', 'deviation', 'abortReason', 'device', 'gear', 'lab', 'customName', 'toName', 'grantedBy',
+  'observation', 'decision', 'rationale', 'expected', 'actual', 'description', 'reason',
+])
+const mayTruncate = (path: Step[]) => FREE_TEXT.has(String(path[path.length - 1])) && path[2] !== 'focuses'
 
 export interface Salvage<T> {
   data: T
@@ -75,6 +96,12 @@ export function salvage<T>(
         Object.values(node).forEach(walk)
       }
       walk(copy)
+      for (const e of [...removed, ...emptied]) {
+        if (!e.trail) continue
+        const athlete = (parsed.data as Node).athletes?.find((a: Node) => a.id === e.athleteId)
+        const left = walkTrail(athlete, e.trail)
+        if (left !== undefined) e.left = structuredClone(left)
+      }
       return { data: parsed.data, repaired: repaired.filter((_, i) => present.has(holders[i])), removed, emptied }
     }
 
@@ -89,13 +116,35 @@ export function salvage<T>(
       const chain: Node[] = [copy]
       for (const step of path) chain.push(chain[chain.length - 1]?.[step])
       const athleteId = path[0] === 'athletes' && typeof path[1] === 'number' ? String(chain[2]?.id ?? `athlete-${path[1] + 1}`) : null
-      const note = (depth: number, raw: unknown): SetAside => ({ athleteId, path: path.slice(0, depth).join('.'), reason: `${path.join('.') || '(Wurzel)'}: ${issue.message}`, raw })
+      const trailTo = (depth: number): TrailStep[] | undefined => {
+        if (athleteId == null) return undefined
+        const steps: TrailStep[] = []
+        for (let i = 2; i < depth; i++) {
+          const id = Array.isArray(chain[i]) ? chain[i + 1]?.id : null
+          if (typeof path[i] === 'string') steps.push(path[i] as string)
+          else if (typeof id === 'string') steps.push({ id })
+          else return undefined
+        }
+        return steps
+      }
+      const note = (depth: number, raw: unknown): SetAside => ({ athleteId, path: path.slice(0, depth).join('.'), reason: `${path.join('.') || '(Wurzel)'}: ${issue.message}`, raw, trail: trailTo(depth) })
       const value = chain[path.length]
       const parent = chain[path.length - 1]
       const key = path[path.length - 1]
       const limit = Number((issue as { maximum?: unknown }).maximum)
 
-      if (path.length > 0 && Number.isFinite(value) && (issue.code === 'too_big' || issue.code === 'too_small' || issue.code === 'invalid_type')) {
+      const tooLongText = issue.code === 'too_big' && typeof value === 'string'
+      const consentRow = path[2] === 'health' && path[3] === 'consents' && path.length > 5
+      if (path[0] === 'athletes' && path[2] === 'consent' && path.length > 3 && !(tooLongText && key === 'grantedBy')) {
+        const holder = chain[2]
+        edits.push(() => {
+          if (!('consent' in holder)) return
+          removed.push(note(3, rawOf(holder.consent)))
+          delete holder.consent
+        })
+        continue
+      }
+      if (!consentRow && path.length > 0 && Number.isFinite(value) && (issue.code === 'too_big' || issue.code === 'too_small' || issue.code === 'invalid_type')) {
         let where = ''
         for (const node of chain.slice(1, -1)) {
           const label = node?.title || node?.plannedOn || node?.day || node?.performedAt?.slice?.(0, 10) || node?.name
@@ -109,7 +158,32 @@ export function salvage<T>(
         })
         continue
       }
-      if (path.length > 0 && issue.code === 'too_big' && limit >= 0 && (typeof value === 'string' || Array.isArray(value)) && value.length > limit) {
+      if (tooLongText && !consentRow && !mayTruncate(path)) {
+        // Das Kleinste leeren, das leer sein darf: ein Bild kostet nicht das Ergebnis, an dem es hängt.
+        let entry = path.length
+        while (entry > 0 && typeof path[entry - 1] !== 'number') entry--
+        let depth = 0
+        for (let i = path.length; i > entry && depth === 0; i--) {
+          const holder = chain[i - 1]
+          const field = path[i - 1]
+          const was = holder[field]
+          holder[field] = null
+          const again = schema.safeParse(copy)
+          holder[field] = was
+          if (again.success || !again.error.issues.some((x) => path.slice(0, i).every((step, n) => x.path[n] === step))) depth = i
+        }
+        if (depth > 0) {
+          const at = depth
+          edits.push(() => {
+            const field = path[at - 1]
+            if (chain[at - 1][field] === null) return
+            removed.push(note(at, rawOf(chain[at])))
+            chain[at - 1][field] = null
+          })
+          continue
+        }
+      }
+      if (path.length > 0 && issue.code === 'too_big' && limit >= 0 && ((tooLongText && mayTruncate(path)) || Array.isArray(value)) && value.length > limit) {
         edits.push(() => {
           removed.push(note(path.length, typeof value === 'string' ? value : value.slice(limit).map(rawOf)))
           parent[key] = value.slice(0, limit)

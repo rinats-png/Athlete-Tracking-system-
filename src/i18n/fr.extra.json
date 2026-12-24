@@ -1312,7 +1312,7 @@
       "muscle": "Muscle, foie, rein"
     },
     "key": {
-      "unknownStore": "Pas encore possible : lancez d’abord la synchronisation une fois sous « Profil ». On saura alors à qui appartiennent les données de cet appareil.",
+      "unknownStore": "Pas encore possible : on ne sait pas si les données de cet appareil appartiennent à ton compte. Rien n’a été transféré. Confirme-le ci-dessus.",
       "team": "Cet appareil contient les données d’une équipe. Les données de santé ne sont pas synchronisées ici ; rien n’a été transmis.",
       "title": "Clé et seconde copie",
       "subtitle": "Chiffré de bout en bout — l'exploitant ne peut pas lire ces données",
@@ -1344,7 +1344,9 @@
       "drop": "Supprimer la seconde copie",
       "dropConfirm": "La seconde copie chiffrée est entièrement retirée du serveur, avec le sel et la valeur de contrôle. Tes données sur cet appareil restent intactes.",
       "dropYes": "Supprimer du serveur",
-      "failed": "Cela n'a pas fonctionné. Réessaie."
+      "failed": "Cela n'a pas fonctionné. Réessaie.",
+      "foreign": "Les données de cet appareil appartiennent à un autre compte. Rien n’a été transféré.",
+      "withheld": "{{count}} entrées sans consentement valide sont restées sur cet appareil."
     },
     "poses": {
       "frontRelaxed": "Face, détendu",
@@ -3976,5 +3978,15 @@
     "supports": "Soutient : {{sport}}",
     "other": "Autre objectif",
     "filter": "Pour {{sport}}"
+  },
+  "storeOwner": {
+    "title": "Ces données ne sont pas transférées",
+    "unknown": "Cet appareil contient des données dont on ne sait pas à quel compte elles appartiennent. Rien n’a été transféré. Confirme seulement si ce sont tes données ou si tu as le droit de les gérer. La confirmation seule ne transfère rien.",
+    "foreign": "Les données de cet appareil appartiennent à un autre compte. Elles restent ici et ne vont pas dans le tien. Seule une personne connectée à l’autre compte peut les synchroniser. Pour tes propres données, utilise un autre appareil ou vide d’abord celui-ci ; cela supprime ici les données de l’autre personne.",
+    "team": "Cet appareil contient encore les données d’une équipe dans laquelle tu ne travailles pas actuellement. Elles restent ici et ne vont pas dans ton compte.",
+    "names": "Présent ici : {{names}}",
+    "unnamed": "sans nom",
+    "confirm": "Oui, ce sont mes données",
+    "nothingSent": "Rien n’a été transféré."
   }
 }

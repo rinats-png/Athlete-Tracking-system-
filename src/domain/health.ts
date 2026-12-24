@@ -61,6 +61,15 @@ const LIST_OF: Record<HealthCategory, keyof StoredHealth> = {
   photos: 'photos',
 }
 
+export function healthListOf(category: HealthCategory): string {
+  return LIST_OF[category]
+}
+
+/** Kategorien, deren Widerruf zwischen zwei Ständen dazugekommen ist. */
+export function newlyWithdrawn(before: StoredHealth, after: StoredHealth): HealthCategory[] {
+  return HEALTH_CATEGORIES.filter((c) => consentFor(after, c).state === 'withdrawn' && consentFor(before, c).state !== 'withdrawn')
+}
+
 /**
  * Widerruf: die Einwilligung wird als zurückgezogen vermerkt UND die Einträge
  * der Kategorie werden gelöscht — sofort, nicht später.

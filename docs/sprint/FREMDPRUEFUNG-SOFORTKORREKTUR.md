@@ -1,5 +1,42 @@
 # Fremdprüfung der Sofortkorrektur
 
+## Nachprüfung (`3a9e8cb7`)
+
+**Urteil: nein, noch nicht ausliefern.** Die Befunde 1 bis 10 unten sind behoben. Neu ist ein Fehler, der einen
+Widerruf aufhebt (N1), und die Zugehörigkeitsregel hat Lücken auf dem gemeinsamen Gerät (N2 bis N5).
+
+**Lauf.** Meine ursprünglichen Fälle ohne `test.fail`: 11 von 12 grün. Der zwölfte scheitert nur an der neuen
+Rückfrage und ist mit Zugehörigkeitsvermerk grün. Befund 10 deckt der Fall des Erbauers ab. Die beiden früher roten
+Dateien, die Fälle des Erbauers und meine ersten acht neuen: 58 bestanden, 0 rot. `npm run lint` ohne Befund. Die
+ganze Telefonreihe wurde **nicht** wiederholt; 1653/0/7 ist die Angabe des Erbauers.
+
+Neue Fälle: `tests/nachpruefung-sofortkorrektur.spec.ts`, neun als `test.fail` (ohne Markierung alle neun rot, an der
+erwarteten Stelle) und eine Kontrolle. Sie rufen die echten Module gegen einen nachgestellten Server auf, nicht die Oberfläche.
+
+| Nr. | Schwere | Befund | Gegenüber `main` |
+|---|---|---|---|
+| N1 | hoch | **Ein Widerruf wird vom Abgleich aufgehoben.** Sobald ein Eintrag ohne Einwilligung zurückgehalten wird (`withheld > 0`), rückt der Zeitstand nicht vor. Der nächste Abgleich holt den alten Einwilligungsstand des anderen Geräts erneut, und `mergeHealth` übernimmt ihn ohne Zeitvergleich. Ablauf: Gerät 2 widerruft «Symptome», Gerät 1 hat dort einen neuen Eintrag und gleicht ab, dann widerruft Gerät 1 «Labor» und gleicht ab: «Labor» gilt wieder als erteilt. | neu, derselbe Ablauf ist auf `main` grün |
+| N2 | hoch | **Die Selbstbestätigung trifft die falsche Person.** Bestand von A ohne Vermerk (vor dem Update abgemeldet), B meldet sich an: B bekommt «Ja, das sind meine Daten», ein Klick überträgt den Bestand in das Konto von B. Meldet sich B ohne Klick ab, gilt A danach als fremd und kann nicht bestätigen. Der Schutz sind allein die angezeigten Namen. | die Übertragung selbst ist alt, dort ohne Rückfrage; die Aussperrung von A ist neu |
+| N3 | mittel | **Was B in den belegten Bestand von A einträgt, geht ungefragt in das Konto von A.** Der Vermerk gilt dem Bestand, nicht dem Eintrag. B wird gesperrt, kann aber weiter eintragen. | nicht verglichen |
+| N4 | mittel | **Trainer am Gerät des Teaminhabers:** Der Bestand gilt als belegt, der Abgleich ersetzt ihn trotzdem (`replacePool`). Noch nicht Abgeglichenes und nicht gesicherte Gesundheitsangaben des Inhabers sind dann auf diesem Gerät weg. | nach dem Code gleich, nicht nachgestellt |
+| N5 | mittel | **Check-ins im Team:** Beim Trainer mit eigenem Vermerk gibt `publishCheckins` Werte aus dem Team-Bestand unter seinem Konto frei, weil `isProvenOwn` das Team nicht ausschliesst. `shareCategory` nutzt dieselbe Prüfung (gelesen). Das Teilen der Check-ins ist in der Auslieferung ausgeschaltet. | nicht verglichen |
+| N6 | mittel | **Import nach einem Abgleich** geht ohne Rückfrage hinaus: `forgetOwner` löscht den Vermerk, der Stand (`pool`) belegt aber weiter. Der Erbauer nennt die Rückfrage nur für Importe ohne bisherigen Abgleich. | nicht verglichen |
+| N7 | mittel | **Ein an vollem Speicher gescheiterter Import sperrt danach jedes Speichern** bis zum Neuladen: Das Beiseitegelegte der abgelehnten Datei bleibt vorgemerkt. Eingaben gelten dann nur für die Sitzung. | neu, die Ablage gibt es dort nicht |
+| N8 | niedrig | Ein Bestand aus neuerer Fassung gilt als leer, wenn auch keine lesbare Zweitschrift da ist: Der Vermerk von A geht an B über. | neu |
+
+**Kleinste Abhilfe.** N1: den Einwilligungsstand mit Zeitstempel vergleichen oder den Zeitstand trotz Zurückgehaltenem
+vorrücken und dieses getrennt merken. N2: ohne Beleg keine blosse Bestätigung mit einem Klick; das ist eine Produktentscheidung.
+N7: Vorgemerktes bei abgelehntem Import verwerfen.
+
+**Nicht geprüft:** echter Supabase-Stapel, die neuen Fälle in der Oberfläche, `withdrawCheckins` nach einem Kontowechsel,
+das Wiederauftauchen bewusst gelöschter Einträge durch `keepSetAside`.
+
+---
+
+# Erste Prüfung (`7f73d255`)
+
+Die Fälle 1 bis 9 stehen inzwischen in der Fassung des Erbauers in `tests/abnahme-sofortkorrektur.spec.ts`, ohne `test.fail`.
+
 Geprüft: `cloud/sofortkorrektur` (`7f73d255`) gegen `main` (`fcb5f5c8`). Prüfer hat nicht mitgebaut und keinen
 Produktcode geändert. Nur erfundene Angaben, nachgestellter Server, Bau mit Platzhalter-Adresse.
 

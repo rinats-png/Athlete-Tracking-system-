@@ -1312,7 +1312,7 @@
       "muscle": "Músculo, hígado, riñón"
     },
     "key": {
-      "unknownStore": "Todavía no es posible: ejecuta primero la sincronización una vez en «Perfil». Solo entonces estará claro de quién son los datos de este dispositivo.",
+      "unknownStore": "Aún no es posible: no está claro si los datos de este dispositivo pertenecen a tu cuenta. No se ha transferido nada. Confírmalo arriba.",
       "team": "Este dispositivo contiene los datos de un equipo. Los datos de salud no se sincronizan aquí; no se ha transmitido nada.",
       "title": "Clave y segunda copia",
       "subtitle": "Cifrado de extremo a extremo — el operador no puede leer estos datos",
@@ -1344,7 +1344,9 @@
       "drop": "Eliminar la segunda copia",
       "dropConfirm": "La segunda copia cifrada se elimina por completo del servidor, junto con la sal y el valor de comprobación. Tus datos en este dispositivo no se tocan.",
       "dropYes": "Eliminar del servidor",
-      "failed": "No ha funcionado. Inténtalo de nuevo."
+      "failed": "No ha funcionado. Inténtalo de nuevo.",
+      "foreign": "Los datos de este dispositivo pertenecen a otra cuenta. No se ha transferido nada.",
+      "withheld": "{{count}} entradas sin consentimiento válido se han quedado en este dispositivo."
     },
     "poses": {
       "frontRelaxed": "Frente, relajado",
@@ -3976,5 +3978,15 @@
     "supports": "Apoya {{sport}}",
     "other": "Otro enfoque",
     "filter": "Para {{sport}}"
+  },
+  "storeOwner": {
+    "title": "Estos datos no se transfieren",
+    "unknown": "En este dispositivo hay datos y no está claro a qué cuenta pertenecen. No se ha transferido nada. Confirma solo si son tus datos o si puedes gestionarlos. La confirmación por sí sola no transfiere nada.",
+    "foreign": "Los datos de este dispositivo pertenecen a otra cuenta. Se quedan aquí y no pasan a la tuya. Solo puede sincronizarlos quien inicie sesión con la otra cuenta. Para tus propios datos, usa otro dispositivo o vacía antes este; eso borra aquí los datos de la otra persona.",
+    "team": "En este dispositivo siguen los datos de un equipo en el que ahora no trabajas. Se quedan aquí y no pasan a tu cuenta.",
+    "names": "Aquí hay: {{names}}",
+    "unnamed": "sin nombre",
+    "confirm": "Sí, son mis datos",
+    "nothingSent": "No se ha transferido nada."
   }
 }

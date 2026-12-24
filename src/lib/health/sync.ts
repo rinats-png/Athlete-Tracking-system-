@@ -1,4 +1,6 @@
-import type { StoredAthlete, StoredCycleEntry, StoredLabEntry, StoredMedEntry, StoredPeakWeek, StoredPhotoEntry, StoredSelfImageEntry, StoredSymptomEntry } from '@/lib/store/localStore'
+import { hasConsent } from '@/domain/health'
+import type { HealthCategory } from '@/lib/store/schema'
+import type { StoredHealth, StoredAthlete, StoredCycleEntry, StoredLabEntry, StoredMedEntry, StoredPeakWeek, StoredPhotoEntry, StoredSelfImageEntry, StoredSymptomEntry } from '@/lib/store/localStore'
 
 /**
  * Der verschlüsselte Abgleich der Gesundheitsschicht — die reine Logik.
@@ -37,6 +39,18 @@ export interface HealthRecord {
   /** Für die Auswahl beim Schreiben. Steht auch in `data`. */
   updatedAt: string | null
   data: unknown
+}
+
+const CATEGORY: Partial<Record<HealthKind, HealthCategory>> = { lab: 'lab', symptom: 'symptoms', cycle: 'cycle', self: 'selfImage', med: 'meds', photo: 'photos' }
+
+/**
+ * Ob ein Datensatz dieser Art das Gerät verlassen darf: nur mit gültiger
+ * Einwilligung in seine Kategorie. `meta` trägt die Einwilligungen selbst
+ * (auch den Widerruf), die Peak Week hat keine eigene Kategorie.
+ */
+export function mayLeave(kind: HealthKind, health: StoredHealth): boolean {
+  const category = CATEGORY[kind]
+  return !category || hasConsent(health, category)
 }
 
 const ID = (kind: HealthKind, id: string) => `${kind}:${id}`

@@ -1,9 +1,11 @@
 import { getSupabase, isSupabaseConfigured } from './client'
-import { markTeamStore, teamOfStore } from '@/lib/store/teamOrigin'
-import { readSyncState } from './sync'
+import { markTeamStore } from '@/lib/store/teamOrigin'
+import { readOwner, verdictFor } from '@/lib/store/storeOwner'
+import { heldConsent } from '@/lib/store/quarantine'
+import { readSyncState } from './syncState'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
-import { healthRecords, mergeHealth, planHealthPush, type IncomingHealth, type RemoteHealthRow } from '@/lib/health/sync'
+import { healthRecords, mayLeave, mergeHealth, planHealthPush, type IncomingHealth, type RemoteHealthRow } from '@/lib/health/sync'
 import type { StoredData } from '@/lib/store/localStore'
 
 /**
@@ -25,6 +27,12 @@ import type { StoredData } from '@/lib/store/localStore'
  * OHNE SCHLÜSSEL PASSIERT NICHTS. Kein Teilabgleich, kein «wir schieben schon
  * mal die Metadaten hoch». Wer die Phrase nicht eingegeben hat, gleicht
  * diese Schicht nicht ab — und der Bildschirm sagt das.
+ *
+ * NUR WAS ERLAUBT IST. Einträge einer Kategorie ohne gültige Einwilligung
+ * bleiben auf dem Gerät und werden gezählt.
+ *
+ * NUR DER EIGENE BESTAND, belegt durch den Vermerk des Kontos
+ * (domain/storeOwner.ts). Ein Abgleich der Dokumente ist dafür nicht nötig.
  *
  * NICHT MIT EINEM TEAM-BESTAND. Die Zeilen hängen am eigenen Konto und an der
  * Personenkennung. Im Team heisst die erste Person ebenfalls `athlete-1`,
@@ -73,7 +81,7 @@ export async function keyState(): Promise<KeyState> {
   return { state: 'locked', salt: acc.salt }
 }
 
-export type KeyOutcome = { ok: true; key: HealthKeys } | { ok: false; reason: 'unavailable' | 'not_signed_in' | 'wrong_phrase' | 'exists' | 'failed' }
+export type KeyOutcome = { ok: true; key: HealthKeys } | { ok: false; reason: 'unavailable' | 'not_signed_in' | 'wrong_phrase' | 'exists' | 'team' | 'foreign' | 'unknown_store' | 'failed' }
 
 /**
  * Einen Schlüssel anlegen: Salz erzeugen, ableiten, Probe schreiben.
@@ -114,6 +122,23 @@ export async function unlockHealthKey(phrase: string): Promise<KeyOutcome> {
   return { ok: true, key }
 }
 
+type Blocked = 'team' | 'foreign' | 'unknown_store' | 'failed'
+
+/** Null, wenn der Bestand belegt der eigene ist. Greift auf keine Tabelle zu. */
+async function blockedStore(supabase: NonNullable<Awaited<ReturnType<typeof getSupabase>>>, uid: string): Promise<Blocked | null> {
+  // Beides zählt: was der Server über die Mitgliedschaft sagt, und wessen
+  // Bestand noch hier liegt (Team verlassen, Dokumente noch nicht abgeglichen).
+  const { data: owner, error } = await supabase.rpc('my_pool_owner')
+  if (error) return 'failed'
+  const pool = readSyncState().pool
+  // Liegt hier erkennbar ein Team-Bestand, das auch nach dem Abmelden merken.
+  if (pool != null && pool !== uid && (readOwner()?.id ?? uid) === uid) markTeamStore(pool)
+  const verdict = verdictFor(uid, uid, pool, false)
+  if (verdict === 'foreign') return 'foreign'
+  if ((typeof owner === 'string' && owner !== uid) || (pool != null && pool !== uid) || verdict === 'team') return 'team'
+  return verdict === 'unknown' ? 'unknown_store' : null
+}
+
 /**
  * Eine neue Phrase, wenn die alte verloren ist.
  *
@@ -127,6 +152,10 @@ export async function resetHealthKey(phrase: string): Promise<KeyOutcome> {
   if (!acc) return { ok: false, reason: isSupabaseConfigured() ? 'not_signed_in' : 'unavailable' }
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, reason: 'unavailable' }
+
+  // Vor dem Löschen: Dürfte dieser Bestand nicht hinaus, gäbe es keinen Ersatz.
+  const blocked = await blockedStore(supabase, acc.id)
+  if (blocked) return { ok: false, reason: blocked }
 
   const salt = newSalt()
   const key = await deriveKey(phrase, salt)
@@ -183,10 +212,12 @@ export interface HealthSyncReport {
   pulled: number
   /** Zeilen, die sich nicht entschlüsseln liessen — fremder Schlüssel oder beschädigt. */
   unreadable: number
-  reason: null | 'unavailable' | 'not_signed_in' | 'locked' | 'team' | 'unknown_store' | 'failed'
+  /** Einträge ohne gültige Einwilligung — auf dem Gerät geblieben. */
+  withheld: number
+  reason: null | 'unavailable' | 'not_signed_in' | 'locked' | 'team' | 'foreign' | 'unknown_store' | 'failed'
 }
 
-const fail = (reason: HealthSyncReport['reason']): HealthSyncReport => ({ ok: false, pushed: 0, pulled: 0, unreadable: 0, reason })
+const fail = (reason: HealthSyncReport['reason']): HealthSyncReport => ({ ok: false, pushed: 0, pulled: 0, unreadable: 0, withheld: 0, reason })
 
 function deviceId(): string {
   try {
@@ -211,24 +242,16 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   const uid = auth.user?.id
   if (!uid) return fail('not_signed_in')
 
-  // Vor dem ersten Holen: weder lesen noch schreiben. Beides zählt — was der
-  // Server über die Mitgliedschaft sagt, und wessen Bestand noch hier liegt
-  // (Team verlassen, Dokumente noch nicht abgeglichen).
-  const { data: owner, error: ownerError } = await supabase.rpc('my_pool_owner')
-  if (ownerError) return fail('failed')
-  const pool = readSyncState().pool
-  // Liegt hier erkennbar ein Team-Bestand, das auch nach dem Abmelden merken.
-  if (pool != null && pool !== uid) markTeamStore(pool)
-  const team = teamOfStore()
-  if ((typeof owner === 'string' && owner !== uid) || (pool != null && pool !== uid) || (team != null && team !== uid)) return fail('team')
-  // Ohne Stand ist offen, wessen Bestand das ist: dann geht nichts hinaus.
-  if (pool == null) return fail('unknown_store')
+  // Vor dem ersten Holen: weder lesen noch schreiben.
+  const blocked = await blockedStore(supabase, uid)
+  if (blocked) return fail(blocked)
 
   const since = readHealthSyncedAt()
   const device = deviceId()
   let pushed = 0
   let pulled = 0
   let unreadable = 0
+  let withheld = 0
 
   // --- 1. Holen -------------------------------------------------------------
   let query = supabase.from('health_entries').select('athlete_id, entry_id, payload, device_id, updated_at, deleted_at').eq('owner_id', uid)
@@ -261,20 +284,26 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
     const records = []
     for (const record of healthRecords(merged)) {
       const remoteId = await opaqueId(key, record.entryId)
-      if (!remoteId) return { ok: false, pushed, pulled, unreadable, reason: 'failed' }
+      if (!remoteId) return { ok: false, pushed, pulled, unreadable, withheld, reason: 'failed' }
       records.push({ ...record, remoteId })
     }
     const plan = planHealthPush(records, remote, athlete.id, since)
 
     const batch: { owner_id: string; athlete_id: string; entry_id: string; payload: string; device_id: string; deleted_at: null }[] = []
     for (const record of plan.upserts) {
+      // Ein beiseitegelegter Einwilligungsstand darf den heilen auf dem Server nicht ersetzen.
+      if (record.kind === 'meta' && heldConsent(athlete.id, merged.health.consents)) continue
+      if (!mayLeave(record.kind, merged.health)) {
+        withheld += 1
+        continue
+      }
       const payload = await encryptJson(key, { e: record.entryId, d: record.data })
-      if (!payload) return { ok: false, pushed, pulled, unreadable, reason: 'failed' }
+      if (!payload) return { ok: false, pushed, pulled, unreadable, withheld, reason: 'failed' }
       batch.push({ owner_id: uid, athlete_id: athlete.id, entry_id: record.remoteId ?? record.entryId, payload, device_id: device, deleted_at: null })
     }
     for (let i = 0; i < batch.length; i += 100) {
       const { error: upsertError } = await supabase.from('health_entries').upsert(batch.slice(i, i + 100), { onConflict: 'owner_id,athlete_id,entry_id' })
-      if (upsertError) return { ok: false, pushed, pulled, unreadable, reason: 'failed' }
+      if (upsertError) return { ok: false, pushed, pulled, unreadable, withheld, reason: 'failed' }
       pushed += Math.min(100, batch.length - i)
     }
     for (const entryId of plan.tombstones) {
@@ -286,7 +315,7 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
         .eq('owner_id', uid)
         .eq('athlete_id', athlete.id)
         .eq('entry_id', entryId)
-      if (tombError) return { ok: false, pushed, pulled, unreadable, reason: 'failed' }
+      if (tombError) return { ok: false, pushed, pulled, unreadable, withheld, reason: 'failed' }
       pushed += 1
     }
   }
@@ -298,7 +327,8 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
     .order('updated_at', { ascending: false })
     .limit(1)
     .maybeSingle()
-  writeHealthSyncedAt(newest?.updated_at ?? since)
+  // Zurückgehaltenes muss nach einer neuen Einwilligung noch als «neu» gelten.
+  writeHealthSyncedAt(withheld > 0 ? since : newest?.updated_at ?? since)
 
-  return { ok: true, pushed, pulled, unreadable, reason: null }
+  return { ok: true, pushed, pulled, unreadable, withheld, reason: null }
 }

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { generatePhrase, isCompletePhrase, normalizePhrase } from '@/lib/health/crypto'
 import { createHealthKey, dropHealthOnServer, keyState, resetHealthKey, syncHealthOnce, unlockHealthKey, type HealthSyncReport, type KeyState } from '@/lib/supabase/healthSync'
+import { StoreOwnerNotice } from '@/features/shared/StoreOwnerNotice'
 import { cn } from '@/lib/utils'
 
 /**
@@ -49,7 +50,7 @@ export function KeyPanel() {
     setBusy(false)
   }
 
-  const say = (reason: string) => setError(t(`health.key.${reason === 'wrong_phrase' ? 'wrongPhrase' : reason === 'not_signed_in' ? 'signedOut' : reason === 'unavailable' ? 'unavailable' : reason === 'team' ? 'team' : reason === 'unknown_store' ? 'unknownStore' : 'failed'}`))
+  const say = (reason: string) => setError(t(`health.key.${reason === 'wrong_phrase' ? 'wrongPhrase' : reason === 'not_signed_in' ? 'signedOut' : reason === 'unavailable' ? 'unavailable' : reason === 'team' ? 'team' : reason === 'foreign' ? 'foreign' : reason === 'unknown_store' ? 'unknownStore' : 'failed'}`))
 
   return (
     <Panel ticked data-testid="health-key">
@@ -108,6 +109,7 @@ export function KeyPanel() {
           <>
             <p className="text-ink-secondary">{t('health.key.locked')}</p>
             <p className="text-[12px] text-ink-muted">{t('health.key.lockedHint')}</p>
+            <StoreOwnerNotice />
             <label className="block">
               <span className="label-tag">{t('health.key.phraseInput')}</span>
               <input
@@ -146,6 +148,7 @@ export function KeyPanel() {
               {t('health.key.unlocked')}
             </p>
             <p className="text-[12px] text-ink-muted">{t('health.key.unlockedHint')}</p>
+            <StoreOwnerNotice />
             <div className="flex flex-wrap gap-2 pt-1">
               <Button
                 type="button"
@@ -167,6 +170,7 @@ export function KeyPanel() {
             {report?.ok && (
               <p role="status" className="text-[12px] text-ink-secondary">
                 {t('health.key.result', { pushed: report.pushed, pulled: report.pulled })}
+                {report.withheld > 0 ? ` ${t('health.key.withheld', { count: report.withheld })}` : ''}
                 {report.unreadable > 0 ? ` · ${t('health.key.unreadable', { count: report.unreadable })}` : ''}
               </p>
             )}

@@ -130,6 +130,7 @@ export async function signUp(params: {
   // Trainer — nie die Adresse.
   trackEvent('signup', { role: params.role, confirmationPending: !data.session })
   if (!data.session) return { ok: false, user: asUser(data.user), reason: 'needs_confirmation' }
+  await noteOwner('noteSignedIn', data.user?.id)
   return { ok: true, user: asUser(data.user), reason: null }
 }
 
@@ -162,12 +163,26 @@ export async function signIn(email: string, password: string): Promise<AuthOutco
   }
   noteSuccess()
   trackEvent('login')
+  await noteOwner('noteSignedIn', data.user?.id)
   return { ok: true, user: asUser(data.user), reason: null }
+}
+
+/** Zu welchem Konto der Bestand gehört. Scheitert der Vermerk, gilt er als unbekannt: dann wird nichts übertragen. */
+async function noteOwner(event: 'noteSignedIn' | 'noteSignedOut', userId: string | undefined): Promise<void> {
+  if (!userId) return
+  try {
+    const [owner, { readSyncState }] = await Promise.all([import('@/lib/store/storeOwner'), import('./syncState')])
+    await owner[event](userId, readSyncState().pool)
+  } catch {
+    /* Unbekannt ist die sichere Seite. */
+  }
 }
 
 export async function signOut(): Promise<void> {
   trackEvent('logout')
   const supabase = await getSupabase()
+  // Vor dem Abmelden: Danach weiss niemand mehr, wessen Bestand hier bleibt.
+  await noteOwner('noteSignedOut', (await supabase?.auth.getSession())?.data.session?.user.id)
   await supabase?.auth.signOut()
 }
 

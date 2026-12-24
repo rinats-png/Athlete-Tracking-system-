@@ -295,6 +295,7 @@ export function TestRunScreen() {
                 />
               ) : (
                 <NumberField
+                  strict={false}
                   key={field.key}
                   label={t(`fields.${field.key}`)}
                   unit={field.unit}
