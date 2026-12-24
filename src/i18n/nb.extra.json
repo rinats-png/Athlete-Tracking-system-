@@ -8161,5 +8161,32 @@
     "title": "Datagrunnlag",
     "core": "{{measured}} av {{total}} kjernetester målt de siste {{months}} månedene.",
     "rules": "Grensene (to forskjellige dager, den nyeste målingen høyst 120 dager gammel, kan justeres per test) er KYDON-regler uten vitenskapelig kilde."
+  },
+  "shelf": {
+    "sportMeasured": "{{n}} av {{of}} tester målt",
+    "seeTests": "Se testene",
+    "entry": "Et godt sted å starte",
+    "withWhat": "Hva kan du teste med?",
+    "abilities": "Etter evne",
+    "measuredCount_one": "{{count}} allerede målt",
+    "measuredCount_other": "{{count}} allerede målt",
+    "filter": "Filtre",
+    "clear": "Nullstill filtre",
+    "apply": "Vis tester",
+    "remove": "Fjern filteret «{{name}}»",
+    "matches": "Passende tester",
+    "none": "Ingen test passer til alle valgte filtre.",
+    "showAll": "Vis hele katalogen ({{count}} tester)",
+    "quick": {
+      "sport": "For idretten min",
+      "due": "Klar for gjentakelse",
+      "done": "Allerede gjort",
+      "short": "Under 10 minutter",
+      "noGear": "Uten utstyr",
+      "weights": "Vekter og stang",
+      "erg": "Ergometer eller tredemølle",
+      "track": "Løype eller bane",
+      "partner": "Med partner"
+    }
   }
 }

@@ -102,17 +102,23 @@ test.describe('Ausrüstungsfilter im Testbereich', () => {
   test('ohne Auswahl steht der ganze Katalog', async ({ page }) => {
     await openGuest(page)
     await page.goto('/tests', { waitUntil: 'domcontentloaded' })
+    // Ohne Messung steht zuerst die kurze Auswahl; der Katalog ist einen Tipp entfernt.
+    await page.getByTestId('catalog-show-all').click()
+    await page.getByTestId('catalog-filter-open').click()
     await expect(page.getByText('Was ich habe')).toBeVisible()
     await expect(page.getByText('0 von', { exact: false })).toBeVisible()
+    await page.getByTestId('catalog-sheet-close').click()
     await expect(page.getByRole('link', { name: /Cooper/ }).first()).toBeVisible()
   })
 
   test('mit Stoppuhr und Strecke verschwinden die Gerätetests', async ({ page }) => {
     await openGuest(page)
     await page.goto('/tests', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('catalog-filter-open').click()
     await page.getByRole('button', { name: 'Ausrüstung wählen' }).click()
     await page.getByLabel('Stoppuhr').check()
     await page.getByLabel('Vermessene Strecke').check()
+    await page.getByTestId('catalog-sheet-apply').click()
 
     // Der Cooper-Test braucht genau das — er bleibt.
     await expect(page.getByRole('link', { name: /Cooper/ }).first()).toBeVisible()
@@ -123,9 +129,11 @@ test.describe('Ausrüstungsfilter im Testbereich', () => {
   test('die Auswahl übersteht einen Neuladen', async ({ page }) => {
     await openGuest(page)
     await page.goto('/tests', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('catalog-filter-open').click()
     await page.getByRole('button', { name: 'Ausrüstung wählen' }).click()
     await page.getByLabel('Stoppuhr').check()
     await page.reload({ waitUntil: 'domcontentloaded' })
+    await page.getByTestId('catalog-filter-open').click()
     await expect(page.getByText('1 von', { exact: false })).toBeVisible()
   })
 
@@ -135,8 +143,10 @@ test.describe('Ausrüstungsfilter im Testbereich', () => {
     await openGuest(page)
     await page.goto('/tests', { waitUntil: 'domcontentloaded' })
     await page.getByRole('button', { name: /^Judo/ }).click()
+    await page.getByTestId('catalog-filter-open').click()
     await page.getByRole('button', { name: 'Ausrüstung wählen' }).click()
     await page.getByLabel('Stoppuhr').check()
+    await page.getByTestId('catalog-sheet-apply').click()
 
     await expect(page.getByRole('link', { name: /Special Judo Fitness Test/ }).first()).toBeVisible()
     await expect(page.getByText(/fehlt: /).first()).toBeVisible()

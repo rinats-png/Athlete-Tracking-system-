@@ -8161,5 +8161,32 @@
     "title": "Datenlage",
     "core": "{{measured}} von {{total}} Kerntests in den letzten {{months}} Monaten gemessen.",
     "rules": "Die Grenzen (zwei verschiedene Tage, die jüngere Messung höchstens 120 Tage alt, je Test anpassbar) sind KYDON-Regeln ohne wissenschaftliche Quelle."
+  },
+  "shelf": {
+    "sportMeasured": "{{n}} von {{of}} Tests gemessen",
+    "seeTests": "Tests ansehen",
+    "entry": "Zum Einstieg",
+    "withWhat": "Womit kannst du testen?",
+    "abilities": "Nach Fähigkeit",
+    "measuredCount_one": "{{count}} schon gemessen",
+    "measuredCount_other": "{{count}} schon gemessen",
+    "filter": "Filter",
+    "clear": "Filter zurücksetzen",
+    "apply": "Tests anzeigen",
+    "remove": "Filter «{{name}}» entfernen",
+    "matches": "Passende Tests",
+    "none": "Kein Test passt zu allen gewählten Filtern.",
+    "showAll": "Ganzen Katalog zeigen ({{count}} Tests)",
+    "quick": {
+      "sport": "Für meine Sportart",
+      "due": "Wiederholung fällig",
+      "done": "Schon gemacht",
+      "short": "Unter 10 Minuten",
+      "noGear": "Ohne Geräte",
+      "weights": "Mit Hantel und Stange",
+      "erg": "Ergometer und Laufband",
+      "track": "Strecke oder Bahn",
+      "partner": "Mit Partner"
+    }
   }
 }

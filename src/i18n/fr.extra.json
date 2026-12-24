@@ -8161,5 +8161,32 @@
     "title": "Base de données",
     "core": "{{measured}} tests principaux sur {{total}} mesurés ces {{months}} derniers mois.",
     "rules": "Les limites (deux jours différents, mesure la plus récente de 120 jours au plus, réglable par test) sont des règles KYDON sans source scientifique."
+  },
+  "shelf": {
+    "sportMeasured": "{{n}} tests mesurés sur {{of}}",
+    "seeTests": "Voir les tests",
+    "entry": "Pour commencer",
+    "withWhat": "Avec quoi peux-tu te tester ?",
+    "abilities": "Par capacité",
+    "measuredCount_one": "{{count}} déjà mesuré",
+    "measuredCount_other": "{{count}} déjà mesurés",
+    "filter": "Filtres",
+    "clear": "Réinitialiser les filtres",
+    "apply": "Afficher les tests",
+    "remove": "Retirer le filtre « {{name}} »",
+    "matches": "Tests correspondants",
+    "none": "Aucun test ne correspond à tous les filtres choisis.",
+    "showAll": "Afficher tout le catalogue ({{count}} tests)",
+    "quick": {
+      "sport": "Pour mon sport",
+      "due": "À refaire",
+      "done": "Déjà fait",
+      "short": "Moins de 10 minutes",
+      "noGear": "Sans matériel",
+      "weights": "Haltères et barre",
+      "erg": "Ergomètre ou tapis",
+      "track": "Parcours ou piste",
+      "partner": "Avec partenaire"
+    }
   }
 }

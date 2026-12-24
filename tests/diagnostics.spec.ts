@@ -43,8 +43,10 @@ test.describe('Diagnostik', () => {
     await openGuest(page)
     await page.goto('/diagnostik', { waitUntil: 'domcontentloaded' })
     await expect(page.getByRole('heading', { name: 'Was möchtest du testen?' })).toBeVisible()
-    for (const name of ['Meine Sportart testen', 'Kraft testen', 'Ausdauer testen', 'Explosivität testen', 'Schnelligkeit testen', 'Test selbst auswählen']) {
-      await expect(page.getByRole('link', { name: new RegExp(name) })).toBeVisible()
+    // Ohne Sportart führt die Hauptkarte zur Wahl; die Fähigkeiten sind Bildkacheln.
+    await expect(page.getByTestId('diag-my-sport')).toHaveText('Sportart wählen')
+    for (const name of ['Kraft', 'Ausdauer', 'Explosivität', 'Schnelligkeit', 'Alle Tests']) {
+      await expect(page.getByRole('link', { name, exact: true })).toBeVisible()
     }
   })
 
@@ -184,5 +186,28 @@ test.describe('Ein Weg zu messen', () => {
     await openGuest(page)
     await page.goto('/tests/plank_hold', { waitUntil: 'domcontentloaded' })
     await expect(page.getByRole('checkbox', { name: /Termin/ })).toHaveCount(0)
+  })
+})
+
+test.describe('Diagnostik als Bibliothek', () => {
+  test('eine Gerätekachel führt in den gefilterten Katalog, der Filter lässt sich lösen', async ({ page }) => {
+    await openDemo(page)
+    await page.goto('/diagnostik', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('diag-gear-noGear').click()
+    await expect(page).toHaveURL(/\/tests\?filter=noGear/)
+    await expect(page.getByRole('heading', { name: 'Passende Tests' })).toBeVisible()
+    await expect(page.getByTestId('catalog-rest').getByRole('link', { name: /Kniebeuge/ })).toHaveCount(0)
+    await page.getByRole('button', { name: 'Filter «Ohne Geräte» entfernen' }).click()
+    await expect(page.getByRole('heading', { name: 'Übriger Katalog' })).toBeVisible()
+  })
+
+  test('das Filtersymbol im Suchfeld öffnet die Filter', async ({ page }) => {
+    await openDemo(page)
+    await page.goto('/diagnostik', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('diag-filter').click()
+    const sheet = page.getByTestId('catalog-sheet')
+    await sheet.getByRole('button', { name: /Schon gemacht/ }).click()
+    await sheet.getByTestId('catalog-sheet-apply').click()
+    await expect(page.getByRole('heading', { name: 'Passende Tests' })).toBeVisible()
   })
 })
