@@ -1,3 +1,4 @@
+import { WeekStrip } from '@/features/shared/WeekStrip'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -78,6 +79,8 @@ export function NutritionScreen() {
     <div className="relative isolate">
       <ScreenHeader eyebrow={t('nutrition.eyebrow')} title={t('nutrition.title')} intro={role === 'coach' ? t('nutrition.introCoach') : t('nutrition.intro')} />
       {role !== 'coach' && <CoachSegments active="/ernaehrung" />}
+
+      <WeekStrip today={today} day={day} onPick={setDay} locale={locale} label={t('nutrition.title')} testId="nutrition-week" />
 
       {/* --- Der Tag: Datum als Orientierung, dann Energiering links und Makros rechts (Muster «Ernährung» aus 63461). --- */}
       <section className="panel mb-3 overflow-hidden" data-testid="nutrition-day">
