@@ -8246,7 +8246,10 @@
       "all": "Todo sobre el rendimiento",
       "more_one": "y {{count}} más",
       "more_other": "y {{count}} más",
-      "dueLinePreset": "Última vez el {{date}}. {{days}} días es el valor predeterminado de KYDON, no un intervalo demostrado."
+      "dueLinePreset": "Última vez el {{date}}. {{days}} días es el valor predeterminado de KYDON, no un intervalo demostrado.",
+      "ruht_zu_alt": "No actual: la medición del {{date}} es demasiado antigua.",
+      "ruht_nicht_vergleichbar": "No comparable con claridad: medición del {{date}}. Hay otras mediciones registradas de otra forma o no utilizables.",
+      "ruhtRueckschritt": "Retroceso demostrado anteriormente."
     },
     "group": {
       "development": "Cada persona frente a su propio valor de partida. Aquí no se compara a nadie con los demás.",
@@ -8301,7 +8304,8 @@
       "messen": "Mide primero una prueba.",
       "wiederholen": "Repite una prueba: solo entonces se ve un cambio.",
       "ziel": "Fija un objetivo en una prueba.",
-      "veraltet": "Tus mediciones son demasiado antiguas. Repite una prueba."
+      "veraltet": "Tus mediciones son demasiado antiguas. Repite una prueba.",
+      "ruhend": "Repite las pruebas marcadas como no actuales o no comparables."
     },
     "keine": "Ahora mismo no hay nada demostrado aquí.",
     "weitere": "{{count}} más en el análisis",
@@ -8324,7 +8328,8 @@
       "vergleich": "posición"
     },
     "abgebrochen": "La última medición se interrumpió.",
-    "verlaufGehalten": "Evolución"
+    "verlaufGehalten": "Evolución",
+    "ruhend": "Ahora no se puede valorar"
   },
   "year": {
     "noGainHeld": "En comparación con la primera medición del año, ningún test evaluado muestra un cambio superior a tu variación habitual."

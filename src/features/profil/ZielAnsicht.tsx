@@ -4,6 +4,7 @@ import { axisLabel, isPendingAxis } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { axisGoal, goalRows, type GoalRow } from '@/domain/profilBezug'
 import type { RatingContext } from '@/domain/referenceSelection'
+import { ruhtText, useStaerken } from '@/features/shared/StaerkenListe'
 import { useLocale } from '@/features/shared/useLocale'
 import { pick } from '@/i18n/pick'
 import { formatNumber } from '@/lib/format'
@@ -95,6 +96,8 @@ export function GoalLine({ row }: { row: GoalRow }) {
   const test = getTest(row.testSlug)
   const num = (v: number) => `${formatNumber(v, locale, Number.isInteger(v) ? 0 : 2)} ${test?.primaryUnit ?? ''}`.trim()
   const p = row.progress
+  // Ob der Stand noch gilt, sagt dieselbe Quelle wie in den Schwerpunkten.
+  const ruht = useStaerken().ruhend.find((r) => r.art === 'ziel' && r.testSlug === row.testSlug)
   return (
     <div className="text-[13px] leading-relaxed text-ink-secondary" data-testid={`bezug-ziel-${row.testSlug}`}>
       <TestLink slug={row.testSlug} name={pick(test?.name, locale) ?? row.testSlug} />
@@ -107,6 +110,7 @@ export function GoalLine({ row }: { row: GoalRow }) {
           {!p.reached && p.percent != null && ` · ${t('profilBezug.goal.percent', { percent: p.percent })}`}
         </p>
       )}
+      {ruht && <p data-testid="bezug-ziel-ruht">{ruhtText(ruht.grund, ruht.performedAt, t, locale)}</p>}
       {row.withinNoise && <p data-testid="bezug-ziel-schwankung">{t('outlook.goal.close')}</p>}
     </div>
   )

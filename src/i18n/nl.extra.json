@@ -8246,7 +8246,10 @@
       "all": "Alles over de prestatie",
       "more_one": "en nog {{count}}",
       "more_other": "en nog {{count}}",
-      "dueLinePreset": "Laatst op {{date}}. {{days}} dagen is de standaard van KYDON, geen onderbouwd interval."
+      "dueLinePreset": "Laatst op {{date}}. {{days}} dagen is de standaard van KYDON, geen onderbouwd interval.",
+      "ruht_zu_alt": "Niet actueel: de meting van {{date}} is te oud.",
+      "ruht_nicht_vergleichbar": "Niet eenduidig vergelijkbaar: meting van {{date}}. Er zijn ook anders vastgelegde of onbruikbare metingen.",
+      "ruhtRueckschritt": "Eerder aangetoonde achteruitgang."
     },
     "group": {
       "development": "Elke persoon ten opzichte van de eigen beginwaarde. Niemand wordt hier met anderen vergeleken.",
@@ -8301,7 +8304,8 @@
       "messen": "Meet eerst een test.",
       "wiederholen": "Herhaal een test: pas dan zie je een verandering.",
       "ziel": "Stel bij een test een doel in.",
-      "veraltet": "Je metingen zijn te oud. Herhaal een test."
+      "veraltet": "Je metingen zijn te oud. Herhaal een test.",
+      "ruhend": "Herhaal de tests die als niet actueel of niet vergelijkbaar zijn gemarkeerd."
     },
     "keine": "Hier is nu niets onderbouwd.",
     "weitere": "Nog {{count}} in de analyse",
@@ -8324,7 +8328,8 @@
       "vergleich": "positie"
     },
     "abgebrochen": "De nieuwste meting is afgebroken.",
-    "verlaufGehalten": "Verloop"
+    "verlaufGehalten": "Verloop",
+    "ruhend": "Nu niet te beoordelen"
   },
   "year": {
     "noGainHeld": "Vergeleken met de eerste meting van het jaar laat geen beoordeelde test een verandering zien die groter is dan je gebruikelijke variatie."

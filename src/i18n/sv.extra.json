@@ -8246,7 +8246,10 @@
       "all": "Allt om prestationen",
       "more_one": "och {{count}} till",
       "more_other": "och {{count}} till",
-      "dueLinePreset": "Senast {{date}}. {{days}} dagar är KYDONs förval, inte ett belagt intervall."
+      "dueLinePreset": "Senast {{date}}. {{days}} dagar är KYDONs förval, inte ett belagt intervall.",
+      "ruht_zu_alt": "Inte aktuell: mätningen från {{date}} är för gammal.",
+      "ruht_nicht_vergleichbar": "Inte entydigt jämförbar: mätning från {{date}}. Det finns även mätningar som registrerats annorlunda eller inte kan användas.",
+      "ruhtRueckschritt": "Tidigare belagd försämring."
     },
     "group": {
       "development": "Varje person mot sitt eget utgångsvärde. Ingen jämförs här med någon annan.",
@@ -8301,7 +8304,8 @@
       "messen": "Mät ett test först.",
       "wiederholen": "Upprepa ett test: först då syns en förändring.",
       "ziel": "Sätt ett mål för ett test.",
-      "veraltet": "Dina mätningar är för gamla. Upprepa ett test."
+      "veraltet": "Dina mätningar är för gamla. Upprepa ett test.",
+      "ruhend": "Upprepa testerna som är märkta som inte aktuella eller inte jämförbara."
     },
     "keine": "Inget belagt här just nu.",
     "weitere": "{{count}} till i analysen",
@@ -8324,7 +8328,8 @@
       "vergleich": "placering"
     },
     "abgebrochen": "Den senaste mätningen avbröts.",
-    "verlaufGehalten": "Utveckling"
+    "verlaufGehalten": "Utveckling",
+    "ruhend": "Kan inte bedömas just nu"
   },
   "year": {
     "noGainHeld": "Jämfört med årets första mätning visar inget bedömt test en förändring utöver din vanliga variation."
