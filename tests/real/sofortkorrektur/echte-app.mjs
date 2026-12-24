@@ -513,6 +513,41 @@ await abschnitt('8', 'Wiederherstellung auf einem frischen Gerät (auch in der a
   }
 })
 
+await abschnitt('9', '«Alle Daten löschen» ohne Abmelden, Profil auf frischem Gerät', async () => {
+  for (const alt of ALT ? [false, true] : [false]) {
+    const app = alt ? 'ausgeliefert' : 'neu'
+    const a = await konto('A')
+    const eins = await geraet({ alt })
+    await anmelden(eins, a)
+    await aendern(eins, (p) => { person('Person A')(p); p.notes = 'Notiz A' })
+    await abgleichen(eins)
+    await schluesselAnlegen(eins)
+    await gesundheitAbgleichen(eins)
+    await eins.page.goto('/profil')
+    await eins.page.getByRole('button', { name: 'Alle Daten löschen' }).click()
+    await eins.page.getByRole('button', { name: 'Ja, löschen' }).click()
+    await eins.page.waitForTimeout(800)
+    // Wie nach dem erneuten Einstieg: Geburtsdatum, noch kein Name.
+    await aendern(eins, (p) => { p.profile.onboardingCompletedAt = jetzt(); p.profile.birthDate = '1990-01-01' })
+    const text = await gesundheitAbgleichen(eins)
+    befund(`${app}: nach dem Löschen geht der Gesundheitsabgleich im eigenen Konto`, [/Es steht nicht fest/.test(text), await hinweis(eins).count(), await knopf(eins).count()], [false, 0, 0])
+    await aendern(eins, (p, s) => { person('neu getippt')(p); kennung('neu')(p, s) })
+    await abgleichen(eins)
+    befund(`${app}: nach dem Löschen neu Eingetragenes geht ins eigene Konto`, [await hinweis(eins).count(), zeilen('athlete_documents', a)], [0, 2])
+    // Eigenes Konto mit genau einem Athleten: Kommen weitere, wich der namenlose Platzhalter schon auf main.
+    const c = await konto('C')
+    const c1 = await geraet({ alt })
+    await anmelden(c1, c)
+    await aendern(c1, person('Person C'))
+    await abgleichen(c1)
+    const zwei = await geraet({ alt })
+    await anmelden(zwei, c)
+    await aendern(zwei, (p) => { p.profile.onboardingCompletedAt = jetzt(); p.profile.firstName = 'Person B'; p.profile.goal = 'erfundenes Ziel' })
+    await abgleichen(zwei)
+    befund(`${app}: selbst Eingetragenes im Profil bleibt oder es wird gefragt`, (await bestand(zwei)).athletes.some((x) => x.profile.goal === 'erfundenes Ziel') || (await zwei.page.getByRole('button', { name: 'Diesen Bestand hochladen' }).count()) > 0, true)
+  }
+})
+
 await browser.close()
 statisch.close()
 vermittler.close()

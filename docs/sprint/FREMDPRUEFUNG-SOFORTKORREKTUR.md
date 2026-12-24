@@ -1,5 +1,34 @@
 # Fremdprüfung der Sofortkorrektur
 
+## Fünfte Prüfung: `a2808b60` (W1, W2, Hinweis «fremd»)
+
+**Urteil: noch nicht ausliefern.** W1 und W2 sind behoben, auch am echten lokalen Stapel. Das neue Zurücksetzen bei «Alle Daten
+löschen» bringt aber einen Rückschritt gegenüber `main` und `15ac2204` (Z1). Offen bleibt ausserdem die Entscheidung zu N2.
+
+| Nr. | Schwere | Befund | Gegenüber `main` |
+|---|---|---|---|
+| Z1 | hoch, vor der Auslieferung zu beheben | **Wer «Alle Daten löschen» wählt und angemeldet bleibt, kann danach nicht mehr abgleichen.** `clearData` entfernt den Vermerk und jetzt auch `kydon.sync.v1`; damit belegt nichts mehr das Konto. Sobald der Einstieg ein Profil anlegt, gilt der Bestand als «unbekannt»: Dokumente und Gesundheitsangaben gehen nicht hinaus und kommen nicht herein. Einen Bestätigungsknopf gibt es nicht, neu Anmelden vermerkt bei belegtem Bestand auch nichts; es hilft nur Export und Einlesen. Nichts geht verloren, aber die Zusage «kommt mit dem nächsten Abgleich zurück» trifft so nicht zu. Kleinste Abhilfe: nach dem Löschen das angemeldete Konto neu vermerken (der Bestand ist dann leer). | neu |
+| Z2 | mittel | **Selbst Eingetragenes im Profil wird beim Holen stumm ersetzt**: Vorname, Ziel, Einschränkungen, Wettkampf, Zielwerte. `isReplaceable` sieht nur `name`, nicht `profile`. Der Bericht der Korrektur nennt das als Absicht; eine Rückfrage fehlt. Messwerte, Listen, Notizen, Einwilligung und Gesundheitsangaben bleiben stehen (13 Listen geprüft). | neu bei genau einem Athleten; kamen weitere, wich der Platzhalter schon dort |
+| Z3 | mittel | Wurde ein Gerät schon unter der früheren Fassung geleert, blieb der alte Abgleichstand stehen. W1 greift dort nicht, und ein neu getippter Name überschreibt den Serverstand ohne Rückfrage. Abhilfe: ein leerer Platzhalter gilt nie als «gesehen». | aus dem Code gleich |
+| Z4 | mittel | Bei mehreren Athleten: Wird auf einem frischen Gerät die Gesundheit vor den Dokumenten abgeglichen, gehen die Angaben aller Athleten ausser dem ersten dort nicht mehr ein; der Zeitstand rückt trotzdem vor. Auf dem Server bleiben sie. | aus dem Code gleich |
+
+**Zu den Fragen.**
+
+- **Fremdes holen:** nein. Bei fremdem oder unbekanntem Bestand gibt es keine Abfrage an Dokumente, Zeitreihen oder Gesundheit.
+- **W2 ohne Erlaubnis:** Nichts ging hinaus. Widerrufenes kommt weder hier noch bei einem Widerruf nur auf dem Server zurück; nachgeholt wird einmal.
+- **Gelöschtes kommt nach dem Leeren zurück:** Ja, auch einzeln gelöschte Gesundheitseinträge, aber erst auf Antippen von «Jetzt abgleichen»,
+  und Widerrufenes nicht, wenn der Widerruf abgeglichen war. Ursache ist R1, die Zeile bleibt wie auf `main` auf dem Server.
+  Am selben Gerät kam sie dort nicht zurück. Vertretbarer Rest, wenn der Text beim Löschen es sagt; heute steht dort nur «Wirklich alles löschen?».
+- **`tests/sync.spec.ts`:** nicht schwächer. Der neue Fall prüft Verhalten statt Quelltext. Er sieht aber den Provider nicht mehr an; das ergänzt ein Fall hier.
+- **Hinweis «fremd»:** Die Reihenfolge stimmt jetzt (anderes Gerät, dann Export der anderen Person, erst dann leeren).
+
+**Lauf.** Echter lokaler Stapel (nur Migrationen von `main`, Netz ohne Ausgang), selbst gebaut und durchgespielt: Abschnitte 1 bis 8
+47 von 47, W3 bleibt; neuer Abschnitt 9 zeigt Z1 und Z2 an der neuen App, die ausgelieferte besteht ihn. Prüffälle: 138 in acht
+Dateien grün, darin Z1 bis Z4 und das Zurückkommen einzeln gelöschter Einträge als `test.fail`
+(`tests/fuenftpruefung-sofortkorrektur.spec.ts`). `npm run lint` ohne Befund. Z3 und Z4 sind nur nachgestellt, nicht am echten Stapel
+und nicht an der ausgelieferten App gelaufen. Die ganze Telefonreihe wurde nicht wiederholt.
+
+
 ## Vierte Prüfung: Durchgang am echten Stapel (`15ac2204`)
 
 **Urteil: Bedingung 2 ist erfüllt.** Am echten lokalen Stapel wurde kein Rückschritt gegenüber `main` gefunden, und die
