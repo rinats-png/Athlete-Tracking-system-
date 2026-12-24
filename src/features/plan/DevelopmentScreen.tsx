@@ -1,6 +1,5 @@
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { useMemo } from 'react'
-import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'

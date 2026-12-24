@@ -6,6 +6,7 @@ import { Library, PenLine, Wrench } from 'lucide-react'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { Thumb } from '@/components/ui/PhotoCard'
 import { TrainingHero } from '@/features/plan/TrainingHero'
+import { PhotoTile } from '@/features/shared/PhotoTile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -110,6 +111,12 @@ export function TrainingStartScreen() {
         </div>
 
         <div className="min-w-0">
+          {/* Schnell starten: die zwei Uhren mit einem Daumen, ohne Umweg über den Plan. */}
+          <h2 className="section-title mb-2">{t('start.quick')}</h2>
+          <div className="mb-4 grid grid-cols-2 gap-3">
+            <PhotoTile to="/plan/lauf" image="run_5k" title={t('quickStart.run')} testId="start-quick-run" className="min-h-[124px]" />
+            <PhotoTile to="/plan/uhr" image="combat_rounds" title={t('quickStart.clock')} testId="start-quick-clock" className="min-h-[124px]" />
+          </div>
           {/* Ohne Plan steht zuerst, was gilt und wo es einen gibt, dann die Wege. */}
           {!locked && !running && (
             <div data-testid="start-plan" className="mb-3">

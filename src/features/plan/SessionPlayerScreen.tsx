@@ -377,7 +377,10 @@ function SessionPlayer() {
   const unfinished = heldUnit?.kind === 'plan' && trainingPlanMode() === 'off' ? <UnfinishedUnit unit={heldUnit} /> : null
   if (lockedStored) return <PlanLockedPage title={t('player.title')} block={lockedStored}>{unfinished}</PlanLockedPage>
   if (trainingPlanMode() === 'off' && !block) return <>{<NoPlanOff title={t('player.title')} stored={trainingBlocks.length > 0} />}{unfinished}</>
-  if (!block) return <EmptyScreen eyebrow={t('planHub.eyebrow')} title={t('player.title')} body={t('player.noBlock')} to="/plan/block" go={t('player.toBlock')} />
+  if (!block) return <EmptyScreen eyebrow={t('planHub.eyebrow')} title={t('player.title')} body={t('player.noBlock')} to="/plan/block" go={t('player.toBlock')}>
+    {/* Ohne Block muss niemand leer weiter: die eigene Einheit ist einen Tipp entfernt. */}
+    <Link to="/plan/frei/neu" className="mt-2 flex min-h-12 w-full items-center justify-center rounded-pill bg-accent-quiet px-6 py-2 text-center text-[15px] font-semibold text-accent-text">{t('start.build')}</Link>
+  </EmptyScreen>
   if (!session || !occurrence) return <EmptyScreen eyebrow={t('planHub.eyebrow')} title={t('player.title')} body={t('player.none')} to="/plan/block" go={t('player.toBlock')} />
 
   const toggle = (openStage = true) => {
