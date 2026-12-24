@@ -4,7 +4,6 @@ import { packAthletes } from '@/domain/dayPack'
 import { resultDay } from '@/domain/diary'
 import { OFF_NOTICE } from '@/lib/offNotice'
 import { GROUP_DRAFT_PREFIX, TARGETS_KEY } from '@/lib/personKeys'
-import { QUARANTINE_KEY } from '@/lib/supabase/syncState'
 import { reviveFromQuarantine } from './reviveQuarantine'
 import { mergeLegacySettings, readLegacySettings, removeLegacySettings } from './legacySettings'
 import {
@@ -279,10 +278,20 @@ export function clearData(): void {
   writeLocked = false
   try {
     localStorage.removeItem(STORAGE_KEY)
-    // Auch Abgewiesenes: es sind dieselben Messwerte, und die nächste Person heisst wieder «athlete-1».
-    localStorage.removeItem(QUARANTINE_KEY)
-    // Zielwerte der letzten Einheiten und angefangene Gruppentests hängen ebenfalls an der Person.
+    // Zielwerte der letzten Einheiten hängen an der Person, und die nächste heisst wieder «athlete-1».
     localStorage.removeItem(TARGETS_KEY)
+  } catch {
+    /* Der Speicher war ohnehin nicht verfügbar. */
+  }
+}
+
+/**
+ * «Alle Daten löschen»: auch angefangene Gruppentests. NICHT in `clearData`:
+ * macht der Bestand nur dem eines anderen Kontos Platz, warten sie (wie das
+ * Abgewiesene, `forgetQuarantine`) auf das Konto, dem sie gehören.
+ */
+export function forgetGroupDrafts(): void {
+  try {
     for (const k of Object.keys(sessionStorage)) if (k.startsWith(GROUP_DRAFT_PREFIX)) sessionStorage.removeItem(k)
   } catch {
     /* Der Speicher war ohnehin nicht verfügbar. */

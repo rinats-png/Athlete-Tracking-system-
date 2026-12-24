@@ -24,6 +24,7 @@ import {
   lockWrites,
   emptyData,
   exportData,
+  forgetGroupDrafts,
   loadData,
   newId,
   STORAGE_KEY,
@@ -1993,6 +1994,7 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
         }
         clearData()
         forgetQuarantine()
+        forgetGroupDrafts()
         lastRawRef.current = null
         void clearBackup()
         forgetUnsent()

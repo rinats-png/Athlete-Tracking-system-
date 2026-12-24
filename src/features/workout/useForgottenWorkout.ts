@@ -53,7 +53,7 @@ export function useForgottenWorkout(): void {
     const look = async () => {
       const w = readActiveWorkout()
       // Aus einer neueren Fassung: gespeichert würde nichts, beendet wird dann auch nichts.
-      if (!w || w.startedAt === stuck || isWriteLocked() ) return
+      if (!w || w.startedAt === stuck || isWriteLocked()) return
       const gone = await deleted(w)
       if (!gone && !isForgotten(w, Date.now())) return
       const m = await import('./saveForgotten')

@@ -520,9 +520,13 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
     const { server, page, context } = await handedOver(browser, { 'kydon.quarantine.v1': JSON.stringify(raw) })
     const where = () => page.evaluate(() => Object.keys(localStorage).filter((k) => localStorage.getItem(k)!.includes('QROHWERT')))
     await page.goto('/', { waitUntil: 'domcontentloaded' })
+    // Ein angefangener Gruppentest von A wartet ebenso auf A.
+    const draft = `kydon.draft.group.${USER}|cmj|2026-12-23`
+    await page.evaluate((k) => sessionStorage.setItem(k, '{"a1":41}'), draft)
     await page.getByTestId('foreign-begin').click()
     await expect.poll(async () => JSON.stringify(await storeOf(page)) ?? '').not.toMatch(/Ada|Bea/)
     expect(await where()).toEqual([`kydon.quarantine.v1:${USER}`])
+    expect(await page.evaluate((k) => sessionStorage.getItem(k), draft)).toBe('{"a1":41}')
     const mine = blankStore()
     Object.assign(mine.athletes[0], { name: 'Tomke', workouts: [workout('t1', 'Eigene Einheit')] })
     await setKeys(page, { 'kydon.data.v1': JSON.stringify(mine), 'kydon.mode': 'own' })

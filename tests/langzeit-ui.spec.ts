@@ -437,7 +437,7 @@ test.describe('Trainer: die laufende Einheit gehört zu einem Athleten', () => {
     await page.getByTestId('setlog-tick-0-0').click()
     await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
     await page.evaluate((key) => {
-      // Altbestand: nur so ist eine unbekannte Kennung dieselbe Person. Mit Anlagezeitpunkt liegt sie nicht vor und bleibt liegen (P3).
+      // Altbestand ohne Anlagezeitpunkt. Mit ihm liegt die Person nicht vor, und die Einheit bleibt liegen (P3).
       const { athleteCreatedAt: _neu, ...alt } = JSON.parse(localStorage.getItem(key)!)
       localStorage.setItem(key, JSON.stringify({ ...alt, athleteId: 'gibt-es-nicht' }))
     }, KEY)
