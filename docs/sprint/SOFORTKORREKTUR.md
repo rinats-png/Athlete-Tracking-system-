@@ -61,6 +61,23 @@ Ablauf in der App geht über Export und Import.
   Datenschutzerklärung nennt das Löschen der Angaben als Weg des Widerrufs. Das braucht eine Entscheidung und rechtliche Prüfung.
 - **Weiter offen:** R4, R5 und die Frage zu N2 stehen in `tests/drittpruefung-sofortkorrektur.spec.ts` als `test.fail`; R6 siehe N4.
 
+## 0c. Nach dem Durchgang am echten Stapel (`15ac2204`)
+
+Beide Fehler stammen aus `main` und wurden zuerst am echten Stapel nachgestellt (`tests/real/sofortkorrektur/echte-app.mjs`, Abschnitt 8).
+
+- **W1, frisches Gerät holt den ersten Athleten nicht.** Der leere Platzhalter heisst wie der erste Athlet jedes Kontos. Er gilt
+  beim Holen nicht mehr als vorhanden (`src/lib/store/adopt.ts`). Ersetzt wird er nur, wenn er höchstens Profil und Einstellungen trägt;
+  dann gilt das Profil vom Server. Hiesige Gesundheitsangaben und Peak Weeks bleiben stehen. Steht dort mehr, bleibt es liegen.
+- **W2, Gesundheitsangaben kommen ohne Dokumentenabgleich nicht an.** Der Gesundheitsabgleich legt die Gerätekennung jetzt selbst
+  an (`device.ts`). Zeilen ohne Kennung aus der früheren Fassung werden einmal nachgeholt, aber nur in Kategorien, in die hier nie
+  eingewilligt wurde: Sonst käme eine eigene Löschung zurück. In widerrufene Kategorien kommt vom Server nichts zurück.
+- **«Alle Daten löschen» setzt auch den Abgleichstand und die Gerätekennung zurück.** Sonst käme beim nächsten Abgleich nicht
+  alles wieder. Folge: Was auf dem Server liegt, kommt mit dem nächsten Abgleich zurück, auch einzeln Gelöschtes (Abschnitt 3).
+- **Hinweis «fremd»:** rät zuerst zu einem anderen Gerät und nennt das Leeren erst, wenn die andere Person hier exportiert hat.
+
+**Rest:** Trägt ein namenloser Athlet hier nur Notizen, Pläne oder Aktivitäten, wird der vom Server weiterhin nicht geholt, ohne
+Rückfrage. Früher verpasste Peak Weeks und Einträge in Kategorien mit eigener Einwilligung holt nur ein frisches Gerät. W3 bleibt.
+
 ## 1. Wem der Bestand gehört
 
 Die Regel steht in `src/domain/storeOwner.ts`, der Vermerk unter `kydon.store.owner`. Er übersteht das Abmelden.
@@ -146,11 +163,13 @@ auf ein neues Gerät zurück. Von Hand hilft nur «Zweitschrift löschen» (entf
 
 Keine Selbstabnahme; eine erneute unabhängige Prüfung steht aus.
 
-- Ganze Telefonreihe gegen den Produktionsbau, `--trace off`: Exitcode 0, **1687 bestanden, 0 rot,
+- Ganze Telefonreihe gegen den Produktionsbau, `--trace off`: Exitcode 0, **1695 bestanden, 0 rot,
   7 übersprungen**; drei der bestandenen Fälle sind als `test.fail` markierte offene Reste (R4, R5, N2). Darin `health-photos.spec.ts:68` und `trainingFocus.spec.ts:171`, beide unverändert.
 - `scripts/cloud/bau.sh` fehlt hier und wurde nur benutzt, nicht eingecheckt. Server: Platzhalter-Adresse, nachgestellt.
 - `npm run lint`, `checkLocale` (7 Sprachen gegen Deutsch): ohne Befund.
 - `npm run security` ist **rot**: `npm audit` meldet Funde in Abhängigkeiten, die dieser Zweig nicht ändert.
-- Das Startpaket misst 1099,5 KB bei einer Grenze von 1100 KB: Es ist praktisch voll.
-- Nicht geprüft: Tablet, Quer- und Desktopprofil, Safari, Firefox, Handy-Tastaturen, echter Supabase-Stapel.
+- Durchgang am echten lokalen Stapel (nur Migrationen von `main`, Netz ohne Ausgang): 47 von 47, W1 und W2 behoben, W3 offen;
+  die Gegenprobe mit der Fassung von `main` zeigt W1 und W2 weiterhin.
+- Das Startpaket misst 1099,3 KB bei einer Grenze von 1100 KB: Es ist praktisch voll.
+- Nicht geprüft: Tablet, Quer- und Desktopprofil, Safari, Firefox, Handy-Tastaturen, Edge Functions, Dateiablage.
   Die neuen Texte hat niemand muttersprachlich gelesen.

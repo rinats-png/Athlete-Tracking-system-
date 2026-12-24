@@ -53,6 +53,9 @@ export function mayLeave(kind: HealthKind, health: StoredHealth): boolean {
   return !category || hasConsent(health, category)
 }
 
+/** Die Einwilligungskategorie zu einer lokalen Kennung, falls sie eine hat. */
+export const categoryOf = (entryId: string): HealthCategory | undefined => CATEGORY[entryId.split(':')[0] as HealthKind]
+
 const ID = (kind: HealthKind, id: string) => `${kind}:${id}`
 
 /** Alles, was dieser Athlet an Gesundheitsdaten trägt — als Datensätze. */

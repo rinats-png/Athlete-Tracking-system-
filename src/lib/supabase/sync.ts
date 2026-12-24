@@ -8,6 +8,8 @@ import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import { carriesSeries, mergeSeries, planSeriesPush, stripSeries, type SeriesRow } from './series'
 import { clearCarryChoice, readCarryChoice } from '@/lib/coachStatus'
 import { clearSyncState, EMPTY, readSyncState, writeSyncState, type SyncState } from './syncState'
+import { deviceId } from './device'
+import { adoptAthletes, carriesHealth, isReplaceable } from '@/lib/store/adopt'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
 
 /**
@@ -61,24 +63,6 @@ import { isBlankPlaceholder } from '@/lib/store/placeholder'
  * tests/sync-series.spec.ts.
  */
 
-/**
- * Kennung dieses Geräts. Nur für die Konfliktmeldung — «auf einem anderen
- * Gerät geändert» ist eine andere Aussage als «du selbst».
- */
-function deviceId(): string {
-  try {
-    const key = 'kydon.device'
-    let id = localStorage.getItem(key)
-    if (!id) {
-      id = Math.random().toString(36).slice(2, 10)
-      localStorage.setItem(key, id)
-    }
-    return id
-  } catch {
-    return ''
-  }
-}
-
 export { clearSyncState, readSyncState, type SyncState }
 
 export interface SyncReport {
@@ -115,7 +99,8 @@ const fail = (reason: SyncReport['reason']): SyncReport => ({ ok: false, pushed:
  */
 export async function syncOnce(
   initialStore: StoredData,
-  onPull: (athletes: StoredAthlete[]) => void,
+  /** Gibt die Kennungen zurück, die nicht übernommen wurden, weil dort inzwischen etwas steht. */
+  onPull: (athletes: StoredAthlete[], adopt: typeof adoptAthletes) => string[] | void,
   onSeries: (rows: SeriesRow[]) => number = () => 0,
   onPoolSwitch: () => StoredData = () => initialStore,
 ): Promise<SyncReport> {
@@ -176,7 +161,11 @@ export async function syncOnce(
 
   const incoming: StoredAthlete[] = []
   for (const [id, row] of remote) {
-    if (local.has(id)) continue
+    // Der leere Platzhalter heisst wie der erste Athlet jedes Kontos. Er ist
+    // kein Stand, den es zu schützen gälte. In ein Team geht er nur ganz leer:
+    // Eigene Gesundheitsangaben gehören dort zu niemandem.
+    const mine = local.get(id)
+    if (mine && (seen[id] || !isReplaceable(mine) || (uid !== me && carriesHealth(mine)))) continue
     /*
      * Ein Bestand aus einer NEUEREN App-Fassung wird nicht angefasst. Ihn
      * herunterzurechnen hiesse, Felder wegzuwerfen, die diese Fassung nicht
@@ -191,7 +180,8 @@ export async function syncOnce(
     seen[id] = row.updated_at
     pulled += 1
   }
-  if (incoming.length > 0) onPull(incoming)
+  // Nicht Übernommenes gilt als ungesehen und wird unten zur Rückfrage.
+  if (incoming.length > 0) for (const id of onPull(incoming, adoptAthletes) ?? []) delete seen[id]
   // Der Bestand, den die Zeitreihen gleich treffen: lokal plus eben Geholtes.
   const athletesNow: StoredAthlete[] = [...store.athletes, ...incoming].filter((a) => !isBlankPlaceholder(a))
 

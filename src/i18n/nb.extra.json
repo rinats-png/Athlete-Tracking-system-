@@ -3983,7 +3983,7 @@
     "title": "Disse dataene overføres ikke",
     "unknown": "Det ligger data på denne enheten, og det er uklart hvilken konto de hører til. Ingenting er overført, og dataene blir her. Er de dine: Eksporter dem i profilen og importer filen igjen samme sted. Deretter kan du bekrefte dem.",
     "claimable": "Disse dataene er importert fra en fil, eller en annen konto har vært logget inn her etter deg og kan ha lagt til noe. Ingenting er overført. Gå gjennom oppføringene og bekreft bare hvis alt er dine data, eller du har lov til å forvalte dem. Bekreftelsen overfører ingenting i seg selv.",
-    "foreign": "Dataene på denne enheten hører til en annen konto. De blir liggende her og havner ikke i din. Bare den som logger inn med den andre kontoen, kan synkronisere dem. Til egne data trenger du en annen enhet, eller du må tømme denne først; det sletter den andre personens data her.",
+    "foreign": "Dataene på denne enheten hører til en annen konto. De blir liggende her og havner ikke i din. Bare den som logger inn med den andre kontoen, kan synkronisere dem. Bruk helst en annen enhet til egne data. Tøm denne først når den andre personen har logget inn her og eksportert dataene sine i profilen: Når enheten tømmes, går de tapt her.",
     "team": "På denne enheten ligger fortsatt dataene til et team du ikke jobber i akkurat nå. De blir liggende her og havner ikke i kontoen din.",
     "names": "Her ligger: {{names}}",
     "unnamed": "uten navn",

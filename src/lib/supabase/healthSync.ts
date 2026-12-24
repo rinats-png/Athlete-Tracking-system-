@@ -3,10 +3,11 @@ import { markTeamStore } from '@/lib/store/teamOrigin'
 import { readOwner, verdictFor } from '@/lib/store/storeOwner'
 import { heldConsent } from '@/lib/store/quarantine'
 import { readSyncState } from './syncState'
+import { deviceId } from './device'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
-import { healthRecords, mayLeave, mergeHealth, planHealthPush, type IncomingHealth, type RemoteHealthRow } from '@/lib/health/sync'
-import { mergeConsents } from '@/domain/health'
+import { categoryOf, healthRecords, mayLeave, mergeHealth, planHealthPush, type IncomingHealth, type RemoteHealthRow } from '@/lib/health/sync'
+import { consentFor, mergeConsents } from '@/domain/health'
 import type { StoredData, StoredHealthConsent } from '@/lib/store/localStore'
 
 /**
@@ -195,19 +196,19 @@ export async function dropHealthOnServer(): Promise<boolean> {
 }
 
 /** Zurückgehaltenes: Personenkennung und stumme Kennung. Muss später noch als «neu» gelten. */
-function readHealthState(): { at: string | null; withheld: string[] } {
+function readHealthState(): { at: string | null; withheld: string[]; caughtUp: boolean } {
   try {
-    const state = JSON.parse(localStorage.getItem(STATE_KEY) ?? '{}') as { at?: string; withheld?: string[] }
-    return { at: state.at ?? null, withheld: Array.isArray(state.withheld) ? state.withheld : [] }
+    const state = JSON.parse(localStorage.getItem(STATE_KEY) ?? '{}') as { at?: string; withheld?: string[]; caughtUp?: boolean }
+    return { at: state.at ?? null, withheld: Array.isArray(state.withheld) ? state.withheld : [], caughtUp: state.caughtUp === true }
   } catch {
-    return { at: null, withheld: [] }
+    return { at: null, withheld: [], caughtUp: false }
   }
 }
 
 function writeHealthSyncedAt(at: string | null, withheld: string[] = []): void {
   try {
     if (at == null) localStorage.removeItem(STATE_KEY)
-    else localStorage.setItem(STATE_KEY, JSON.stringify(withheld.length ? { at, withheld } : { at }))
+    else localStorage.setItem(STATE_KEY, JSON.stringify({ at, caughtUp: true, ...(withheld.length ? { withheld } : {}) }))
   } catch {
     /* Ohne Speicher gilt der Stand für diese Sitzung. */
   }
@@ -225,14 +226,6 @@ export interface HealthSyncReport {
 }
 
 const fail = (reason: HealthSyncReport['reason']): HealthSyncReport => ({ ok: false, pushed: 0, pulled: 0, unreadable: 0, withheld: 0, reason })
-
-function deviceId(): string {
-  try {
-    return localStorage.getItem('kydon.device') ?? ''
-  } catch {
-    return ''
-  }
-}
 
 /**
  * Einmal abgleichen — holen, einarbeiten, schreiben.
@@ -253,7 +246,7 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   const blocked = await blockedStore(supabase, uid)
   if (blocked) return fail(blocked)
 
-  const { at: since, withheld: before } = readHealthState()
+  const { at: since, withheld: before, caughtUp } = readHealthState()
   const later: string[] = []
   const device = deviceId()
   let pushed = 0
@@ -267,6 +260,20 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   const { data: rows, error } = await query
   if (error) return fail('failed')
   const remote = (rows ?? []) as RemoteHealthRow[]
+  // Eine frühere Fassung schrieb ohne Gerätekennung und hielt solche Zeilen
+  // anderer Geräte für eigene. Einmal nachholen, aber nur in Kategorien, in die
+  // hier nie eingewilligt wurde: Sonst kann die Zeile die eigene sein und ihr
+  // Fehlen eine Löschung. Nicht in `remote`, sonst würde sie zum Grabstein.
+  const missed: RemoteHealthRow[] = []
+  if (since && !caughtUp) {
+    const { data, error: missedError } = await supabase
+      .from('health_entries')
+      .select('athlete_id, entry_id, payload, device_id, updated_at, deleted_at')
+      .eq('owner_id', uid)
+      .eq('device_id', '')
+    if (missedError) return fail('failed')
+    missed.push(...((data ?? []) as RemoteHealthRow[]).filter((r) => (r.updated_at ?? '') <= since))
+  }
   // Ohne Person gibt es keinen Einwilligungsstand, der zu prüfen wäre.
   const metaRows: RemoteHealthRow[] = []
   if (store.athletes.length > 0) {
@@ -283,7 +290,8 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
 
   // --- 2. Entschlüsseln und einarbeiten ------------------------------------
   const byAthlete = new Map<string, IncomingHealth[]>()
-  for (const row of remote.filter((r) => r.device_id !== device)) {
+  const late = new Set<IncomingHealth>()
+  for (const row of [...missed, ...remote].filter((r) => !r.device_id || r.device_id !== device)) {
     const plain = await decryptJson(key, row.payload)
     const envelope = plain as { e?: unknown; d?: unknown } | null
     if (!envelope || typeof envelope.e !== 'string') {
@@ -294,7 +302,9 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
       continue
     }
     const list = byAthlete.get(row.athlete_id) ?? []
-    list.push({ entryId: envelope.e, deleted: Boolean(row.deleted_at), data: row.deleted_at ? null : envelope.d })
+    const entry = { entryId: envelope.e, deleted: Boolean(row.deleted_at), data: row.deleted_at ? null : envelope.d }
+    if (missed.includes(row)) late.add(entry)
+    list.push(entry)
     byAthlete.set(row.athlete_id, list)
   }
   const consentsOnServer = new Map<string, StoredHealthConsent[]>()
@@ -315,7 +325,16 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
         row.data = { ...meta, consents: meta.consents.filter((c) => c.withdrawnAt != null || own.some((o) => o.category === c.category)) }
       }
     }
-    pulled += onMerge(athleteId, incoming)
+    // Was widerrufen ist, kommt nicht vom Server zurück: Der Widerruf hat es hier gelöscht.
+    const athlete = store.athletes.find((a) => a.id === athleteId)
+    const health = athlete && mergeHealth(athlete, incoming.filter((r) => r.entryId === 'meta')).athlete.health
+    const allowed = incoming.filter((r) => {
+      const category = categoryOf(r.entryId)
+      if (late.has(r) && (!category || own.some((c) => c.category === category))) return false
+      return r.deleted || !health || !category || consentFor(health, category).state !== 'withdrawn'
+    })
+    byAthlete.set(athleteId, allowed)
+    pulled += onMerge(athleteId, allowed)
   }
 
   // --- 3. Schreiben ---------------------------------------------------------

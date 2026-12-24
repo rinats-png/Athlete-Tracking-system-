@@ -53,7 +53,7 @@ import { workoutFromSets } from '@/domain/setLog'
 import { applySubstitution } from '@/domain/adaptation'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
 import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
-import { isBlankPlaceholder } from './placeholder'
+import type { adoptAthletes } from './adopt'
 import { isEmptyEntry } from '@/domain/diary'
 import type { KioskResult } from '@/domain/kiosk'
 import { mergeSeries, type SeriesRow } from '@/lib/supabase/series'
@@ -247,7 +247,7 @@ export interface AppDataValue {
    * hier ist, bleibt unangetastet; über abweichende Stände entscheidet der
    * Nutzer im Profil.
    */
-  mergeAthletes: (incoming: StoredAthlete[]) => void
+  mergeAthletes: (incoming: StoredAthlete[], adopt: typeof adoptAthletes) => string[]
   /** Den Bestand auf diesem Gerät durch einen leeren ersetzen (Teamwechsel). */
   replacePool: () => StoredData
   /**
@@ -1203,17 +1203,10 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       loadDemo: () => commitStore(buildDemoData()),
       store,
-      mergeAthletes: (incoming) => {
-        const current = storeRef.current
-        const known = new Set(current.athletes.map((a) => a.id))
-        const fresh = incoming.filter((a) => a && !known.has(a.id))
-        if (fresh.length === 0) return
-        // Ein leerer Platzhalter (frischer Bestand) weicht, sobald echte
-        // Athleten kommen — sonst stünde neben dem Teambestand ein namenloser.
-        const kept = current.athletes.filter((a) => !isBlankPlaceholder(a))
-        const athletes = [...kept, ...fresh]
-        const activeAthleteId = athletes.some((a) => a.id === current.activeAthleteId) ? current.activeAthleteId : athletes[0].id
-        commitStore({ ...current, athletes, activeAthleteId })
+      mergeAthletes: (incoming, adopt) => {
+        const { store: next, refused } = adopt(storeRef.current, incoming)
+        if (next !== storeRef.current) commitStore(next)
+        return refused
       },
       replacePool: () => {
         // Der Bestand eines anderen Kontos verlässt dieses Gerät — Rolle,

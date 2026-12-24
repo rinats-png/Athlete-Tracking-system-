@@ -3983,7 +3983,7 @@
     "title": "This data is not being transferred",
     "unknown": "There is data on this device and it is not clear which account it belongs to. Nothing was transferred and the data stays here. If it is yours: export it in your profile and import the file there again. After that you can confirm it.",
     "claimable": "This data was imported from a file, or another account was signed in here after you and may have added something. Nothing was transferred. Check the entries and confirm only if all of it is your data or you are allowed to manage it. Confirming does not transfer anything by itself.",
-    "foreign": "The data on this device belongs to another account. It stays here and does not go into yours. Only someone signed in to the other account can sync it. For your own data, use another device or clear this one first; that deletes the other person’s data here.",
+    "foreign": "The data on this device belongs to another account. It stays here and does not go into yours. Only someone signed in to the other account can sync it. For your own data, it is best to use another device. Only clear this one after the other person has signed in here and exported their data in the profile: clearing deletes it here.",
     "team": "This device still holds the data of a team you are not currently working in. It stays here and does not go into your account.",
     "names": "Stored here: {{names}}",
     "unnamed": "no name",

@@ -3983,7 +3983,7 @@
     "title": "Ces données ne sont pas transférées",
     "unknown": "Cet appareil contient des données dont on ne sait pas à quel compte elles appartiennent. Rien n’a été transféré et les données restent ici. Si ce sont les tiennes : exporte-les dans ton profil, puis réimporte le fichier au même endroit. Tu pourras ensuite les confirmer.",
     "claimable": "Ces données ont été importées depuis un fichier, ou un autre compte s’est connecté ici après toi et a pu ajouter quelque chose. Rien n’a été transféré. Vérifie les entrées et confirme seulement si toutes ces données sont les tiennes ou si tu as le droit de les gérer. La confirmation seule ne transfère rien.",
-    "foreign": "Les données de cet appareil appartiennent à un autre compte. Elles restent ici et ne vont pas dans le tien. Seule une personne connectée à l’autre compte peut les synchroniser. Pour tes propres données, utilise un autre appareil ou vide d’abord celui-ci ; cela supprime ici les données de l’autre personne.",
+    "foreign": "Les données de cet appareil appartiennent à un autre compte. Elles restent ici et ne vont pas dans le tien. Seule une personne connectée à l’autre compte peut les synchroniser. Pour tes propres données, utilise de préférence un autre appareil. Ne vide celui-ci qu’une fois que l’autre personne s’est connectée ici et a exporté ses données dans le profil : elles sont perdues ici lorsque tu le vides.",
     "team": "Cet appareil contient encore les données d’une équipe dans laquelle tu ne travailles pas actuellement. Elles restent ici et ne vont pas dans ton compte.",
     "names": "Présent ici : {{names}}",
     "unnamed": "sans nom",

@@ -3983,7 +3983,7 @@
     "title": "De här uppgifterna överförs inte",
     "unknown": "På den här enheten finns uppgifter och det är oklart vilket konto de hör till. Inget har överförts och uppgifterna ligger kvar här. Är de dina: exportera dem i profilen och importera filen på samma ställe igen. Därefter kan du bekräfta dem.",
     "claimable": "De här uppgifterna har importerats från en fil, eller så har ett annat konto varit inloggat här efter dig och kan ha lagt till något. Inget har överförts. Gå igenom posterna och bekräfta bara om allt är dina uppgifter eller om du får hantera dem. Bekräftelsen överför inget i sig.",
-    "foreign": "Uppgifterna på den här enheten hör till ett annat konto. De ligger kvar här och hamnar inte i ditt. Bara den som loggar in med det andra kontot kan synka dem. För egna uppgifter behöver du en annan enhet eller tömma den här först; det raderar den andra personens uppgifter här.",
+    "foreign": "Uppgifterna på den här enheten hör till ett annat konto. De ligger kvar här och hamnar inte i ditt. Bara den som loggar in med det andra kontot kan synka dem. Använd helst en annan enhet för egna uppgifter. Töm den här först när den andra personen har loggat in här och exporterat sina uppgifter i profilen: när enheten töms går de förlorade här.",
     "team": "På den här enheten ligger fortfarande uppgifterna från ett team som du inte arbetar i just nu. De ligger kvar här och hamnar inte i ditt konto.",
     "names": "Här finns: {{names}}",
     "unnamed": "utan namn",

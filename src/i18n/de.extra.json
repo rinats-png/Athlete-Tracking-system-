@@ -3983,7 +3983,7 @@
     "title": "Dieser Bestand wird nicht übertragen",
     "unknown": "Auf diesem Gerät liegen Daten, von denen nicht feststeht, zu welchem Konto sie gehören. Es wurde nichts übertragen, und die Daten bleiben hier. Sind es deine: Exportiere sie im Profil und lies die Datei dort wieder ein. Danach kannst du sie bestätigen.",
     "claimable": "Diese Daten wurden aus einer Datei eingelesen, oder nach dir war hier ein anderes Konto angemeldet und kann etwas eingetragen haben. Es wurde nichts übertragen. Prüfe die Einträge und bestätige nur, wenn alles deine Daten sind oder du sie führen darfst. Die Bestätigung allein überträgt noch nichts.",
-    "foreign": "Die Daten auf diesem Gerät gehören zu einem anderen Konto. Sie bleiben hier liegen und gehen nicht in deines. Abgleichen kann sie nur, wer sich mit dem anderen Konto anmeldet. Für eigene Daten brauchst du ein anderes Gerät oder musst dieses zuerst leeren; das löscht die fremden Daten hier.",
+    "foreign": "Die Daten auf diesem Gerät gehören zu einem anderen Konto. Sie bleiben hier liegen und gehen nicht in deines. Abgleichen kann sie nur, wer sich mit dem anderen Konto anmeldet. Für eigene Daten nimm am besten ein anderes Gerät. Leere dieses erst, wenn sich die andere Person hier angemeldet und ihre Daten im Profil exportiert hat; sie gehen sonst verloren.",
     "team": "Auf diesem Gerät liegt noch der Bestand eines Teams, in dem du gerade nicht arbeitest. Er bleibt hier liegen und geht nicht in dein Konto.",
     "names": "Hier liegen: {{names}}",
     "unnamed": "ohne Namen",

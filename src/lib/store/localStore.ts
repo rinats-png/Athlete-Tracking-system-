@@ -187,6 +187,9 @@ export function clearData(): void {
   forgetOwner()
   try {
     localStorage.removeItem(STORAGE_KEY)
+    // Ohne Bestand gilt auch kein Abgleichstand mehr: Sonst käme beim nächsten
+    // Abgleich nur, was seither neu ist, und Eigenes gar nicht.
+    for (const key of ['sync.v1', 'health.sync.v1', 'device']) localStorage.removeItem(`kydon.${key}`)
   } catch {
     /* Der Speicher war ohnehin nicht verfügbar. */
   }
