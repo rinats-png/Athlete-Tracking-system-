@@ -3,6 +3,12 @@
 Nur Auftragsliste, Prüflauf-Verzeichnis, Übergaben. Kein Produktcode, nie zusammenführen. Öffentlich: keine Geheimnisse,
 keine personenbezogenen Angaben, keine Modellnamen ausser den Stufen unten.
 
+## Zuständigkeit ab 24.12.2026
+
+**Eine zentrale Sitzung** leitet und bearbeitet KYDON: session_01CYuuHi9uoLNgZL5VZnQQVm. Keine weiteren Chats oder
+Cloud-Sitzungen; Parallelarbeit nur als interne Unteraufträge dieser Sitzung in eigenen Arbeitsbäumen. Frühere Sitzungen
+nehmen keine Aufträge mehr an und vergeben keine; sie sichern ihren Stand und stellen die Arbeit ein.
+
 ```bash
 git fetch -q origin cloud/koordination && git show FETCH_HEAD:koord.mjs > <arbeitsordner>/koord.mjs
 node koord.mjs liste | nimm <ID> "<Sitzung>" | puls <ID> "<Sitzung>" "<Ergebnis>" [status] [commit]
