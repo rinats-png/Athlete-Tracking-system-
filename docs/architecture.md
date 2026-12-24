@@ -159,7 +159,8 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   eine Kennung der letzten Eingabe; sie zählt im Fingerabdruck mit. Sonst sähe ein Wert, der
   geleert und gleich wieder eingetragen wurde, für ein Gerät ohne Netz unverändert aus. Vergeben
   wird sie an einer Stelle (`trackDays`), eine Antwort «meine Fassung» bekommt eine neue.
-  Messergebnis und Trainingseinheit haben sie noch nicht (`tests/reste-datensaetze.spec.ts`).
+  Alles, was als Ganzes verglichen wird (Messergebnis, Einheit, Termin, Mahlzeit …), trägt eine
+  einzige je Datensatz. Hängt daran etwas, das ohne Einwilligung nicht reisen darf, bleibt sie mit zurück.
 - **Ein Tag im Tagebuch** folgt der Tagesregel (`domain/syncDay.ts`, `trackDays.ts`,
   `syncDays.ts`; [sync/TAGESREGEL.md](sync/TAGESREGEL.md)): Je Feld stehen in der Zeile
   unter `felder`, was gilt und was abgelöst ist. Zusammenführen heisst vereinigen; gelten

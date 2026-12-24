@@ -83,8 +83,12 @@ export function withStamp(value: Entry, stamp: string | undefined): Entry {
   return stamp ? { ...bare, [STAMPS]: stamp } : bare
 }
 
-/** Eine Eingabe am ganzen Datensatz. Unverändertes behält die Kennung, die es hatte. */
-const enterWhole = (was: Entry | undefined, is: Entry, id: () => string): Entry => withStamp(is, was && hashOf(was) === hashOf(is) ? stampOf(was) : id())
+/**
+ * Eine Eingabe am ganzen Datensatz. Unverändertes behält die Kennung, die es hatte. Ein neuer braucht keine, ihn kennt noch
+ * niemand; `returned`: Er war gelöscht und ist wieder da.
+ */
+const enterWhole = (was: Entry | undefined, is: Entry, returned: () => boolean, id: () => string): Entry =>
+  was ? withStamp(is, hashOf(was) === hashOf(is) ? stampOf(was) : id()) : returned() ? withStamp(is, id()) : is
 
 /** Beide Seiten tragen denselben Wert: beide Einträge gelten. */
 export const joinStamps = (a: string | undefined, b: string | undefined): string | undefined => (!a || !b || a === b ? a || b : [...new Set([...a.split('+'), ...b.split('+')])].sort().join('+'))
@@ -160,7 +164,7 @@ export function stampEntries(before: StoredData, after: StoredData, newId: () =>
       const was = entriesOf(old, area)
       let any = false
       const list = [...entriesOf(athlete, area)].map(([key, entry]) => {
-        const stamped = was.get(key) === entry ? entry : isFieldArea(area) ? enterFields(area, was.get(key), entry, id) : enterWhole(was.get(key), entry, id)
+        const stamped = was.get(key) === entry ? entry : isFieldArea(area) ? enterFields(area, was.get(key), entry, id) : enterWhole(was.get(key), entry, () => old.deletions.some((m) => m.gone && m.area === area && m.id === key), id)
         any ||= stamped !== entry
         return stamped
       })

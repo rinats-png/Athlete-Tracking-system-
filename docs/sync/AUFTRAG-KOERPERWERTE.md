@@ -33,8 +33,23 @@ Zu den Fassungen 43 und 54, zu Widerruf, Team, Zurückspielen und alter App gibt
 
 ### Bekannte Reste
 
-- **Messergebnis und Trainingseinheit haben dieselbe Lücke** und waren nicht Teil des Auftrags: geändert und zurückgesetzt, daneben ohne Netz geändert, dann gilt das Letzte ohne Frage. Fester Fall mit Gegenprobe: `tests/reste-datensaetze.spec.ts`, als erwarteter Fehler.
+- **Zurückgehaltenes:** Ohne Einwilligung trägt ein Termin mit Befinden oder eine Entscheidung mit gesundheitsnahem Anlass keine Kennung. Dort gilt weiter nur der Inhalt.
 - **Überflüssige Frage** (Startwert 2100217): Zu einem Körperwert erscheint eine Frage, in der auf der anderen Seite nichts steht. Verloren geht nichts. Der Stand davor (`a617c6f8`) verhält sich gleich.
+
+## Nachtrag: ganze Datensätze (Schema 56)
+
+Messergebnis, Trainingseinheit, Termin, Mahlzeit und alles Übrige, das als Ganzes verglichen wird, hatten dieselbe Lücke. Sie tragen jetzt eine einzige Kennung je Datensatz, unter demselben Namen. Fälle: `tests/reste-datensaetze.spec.ts`, vorher rot.
+
+- Wer etwas löscht oder ändert und es zurückstellt, bevor es jemand erfuhr, hat nichts gesagt: Eine Löschung anderswo gilt dann ohne Frage, wie bisher.
+- Die Einordnung der neuen Felder (`tests/abgleichFelder.ts`) fehlte im ersten Stand (`d304e49e`), `abgleich-felder` war dort rot. Behoben in `6b205898`.
+
+| Prüfung am Stand mit Schema 56 (Nachbau) | Ergebnis |
+|---|---|
+| 159 Prüfdateien ohne Browser | 2742 wie erwartet, 13 übersprungen |
+| 47 Prüfdateien mit Browser | 599 wie erwartet, 1 übersprungen, 2 rot; danach 20 davon erneut am Endstand: 308 wie erwartet, 1 übersprungen |
+| Zufallsläufe ab 2400000 | 900 von 900 |
+
+Die zwei roten: Die Rundreise Export und Import (`r11-integritaet:421`) ist behoben, ein neuer Eintrag bekommt keine Kennung mehr. **Offen: `loading.spec.ts`, Startpaket 1523 KB bei erlaubten 1500.** Der Stand davor (`a617c6f8`) hatte schon 1519 KB. Ob gekürzt oder die Grenze angehoben wird, entscheidet der Betreiber.
 
 # Der ursprüngliche Auftrag
 

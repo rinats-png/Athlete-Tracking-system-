@@ -110,14 +110,17 @@ for (const [name, art] of Object.entries(ARTEN)) {
   })
 }
 
-test('Jeder Bereich, der als Ganzes verglichen wird, bekommt bei einer Eingabe seine Kennung; das Schema behält sie', () => {
+test('Jeder Bereich, der als Ganzes verglichen wird, bekommt bei der Rückkehr nach einer Löschung seine Kennung; das Schema behält sie', () => {
   const store = filledStore()
   const vor = { ...store, athletes: [{ ...store.athletes[0] }] }
   const voll = vor.athletes[0] as unknown as Record<string, Entry[]>
   const belegt = [...DOC_AREAS, ...SERIES_AREAS].filter((area) => !isFieldArea(area) && voll[area]?.length > 0)
   expect(belegt).toEqual(expect.arrayContaining(['results', 'workouts']))
   const leer = { ...vor, athletes: [{ ...vor.athletes[0], ...Object.fromEntries(belegt.map((area) => [area, []])) }] } as typeof store
-  const nach = stampEntries(leer, vor, () => 'kennung-12345678')
+  expect(stampEntries(leer, vor, () => 'kennung-12345678'), 'neu: keine Kennung, niemand kennt den Eintrag').toBe(vor)
+  const deletions = belegt.flatMap((area) => voll[area].map((e) => ({ area, id: String(e.id), at: NOW, n: 1, gone: true })))
+  const geloescht = { ...leer, athletes: [{ ...leer.athletes[0], deletions }] } as typeof store
+  const nach = stampEntries(geloescht, vor, () => 'kennung-12345678')
   const gelesen = parseAthlete({ ...emptyAthlete(), ...nach.athletes[0] })! as unknown as Record<string, Entry[]>
   for (const area of belegt) expect(gelesen[area].map((e) => e.eintrag), area).toEqual(voll[area].map(() => '12345678'))
 })
