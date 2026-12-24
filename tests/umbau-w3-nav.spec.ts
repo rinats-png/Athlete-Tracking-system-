@@ -258,14 +258,16 @@ test.describe('Bildschirm: Übersicht', () => {
       return training.every((el) => !!(first.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING))
     })
 
-  test('(3) ohne Ergebnisse: «Ersten Test wählen», Training danach', async ({ page }) => {
+  test('(3) ohne Ergebnisse: «Finde heraus, wo du stehst», Training danach', async ({ page }) => {
     await openGuest(page)
     await expect(card(page)).toHaveAttribute('data-state', 'first')
-    await expect(card(page)).toContainText('Ersten Test wählen')
+    await expect(card(page)).toContainText('Finde heraus, wo du stehst.')
+    await expect(page.getByTestId('first-step')).toContainText('Dein erster Test')
     await expect(page.getByTestId('quick-starts')).toBeVisible()
     expect(await measureFirst(page)).toBe(true)
+    await expect(page.getByTestId('first-all')).toHaveAttribute('href', '/diagnostik')
     await page.getByTestId('today-measure-go').click()
-    await expect(page).toHaveURL(/\/diagnostik$/)
+    await expect(page).toHaveURL(/\/tests\/[a-z0-9_]+$/)
   })
 
   test('(3) offene Messung: Hauptkarte setzt sie fort — auch vor einer fälligen Wiederholung', async ({ page }) => {
@@ -288,7 +290,7 @@ test.describe('Bildschirm: Übersicht', () => {
 
   test('(3) fällige Wiederholung: Wiederholungskarte führt zum Test', async ({ page }) => {
     await openGuest(page)
-    await seed(page, { results: [result('r1', 'grip_strength', ago(100))] })
+    await seed(page, { results: [result('r0', 'grip_strength', ago(200)), result('r1', 'grip_strength', ago(100))] })
     await expect(card(page)).toHaveAttribute('data-state', 'retest')
     await expect(card(page)).toContainText('Wiederholung fällig')
     await expect(card(page)).toContainText('Abstand 42 Tage')
@@ -299,12 +301,23 @@ test.describe('Bildschirm: Übersicht', () => {
 
   test('(3) frisches Ergebnis: aktueller Stand führt zum Ergebnis', async ({ page }) => {
     await openGuest(page)
-    await seed(page, { results: [result('r2', 'grip_strength', ago(3))] })
+    await seed(page, { results: [result('r1', 'grip_strength', ago(20)), result('r2', 'grip_strength', ago(3))] })
     await expect(card(page)).toHaveAttribute('data-state', 'state')
     await expect(card(page)).toContainText('Dein aktueller Stand')
     expect(await measureFirst(page)).toBe(true)
     await page.getByTestId('today-measure-go').click()
     await expect(page).toHaveURL(/\/ergebnis\/r2$/)
+  })
+
+  test('(3) erste Messung: Ausgangswert, Weg zum Ergebnis und nächster Schritt', async ({ page }) => {
+    await openGuest(page)
+    await seed(page, { results: [result('r2', 'grip_strength', ago(3))] })
+    await expect(card(page)).toHaveAttribute('data-state', 'baseline')
+    await expect(card(page)).toContainText('Dein Ausgangswert')
+    await expect(card(page).locator('a[href="/ergebnis/r2"]')).toBeVisible()
+    expect(await measureFirst(page)).toBe(true)
+    await page.getByTestId('today-measure-go').click()
+    await expect(page).toHaveURL(/\/tests\/[a-z0-9_]+$/)
   })
 
   test('(4) keine tote Kachel: jedes Ziel der Übersicht öffnet eine Seite', async ({ page }) => {

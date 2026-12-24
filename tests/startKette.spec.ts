@@ -87,7 +87,7 @@ test('Demo: der Beispielsatz kommt nachgeladen und übersteht einen Neustart', a
   await openDemo(page)
   await page.reload({ waitUntil: 'domcontentloaded' })
   await expect(page.locator('main h1').first()).toBeVisible()
-  await expect(page.getByText('Ersten Test wählen')).toHaveCount(0)
+  await expect(page.getByText('Finde heraus, wo du stehst.')).toHaveCount(0)
 })
 
 test('Trainer: «Heute» steht ohne den Zusatzteil, ohne Schlüsselnamen', async ({ page }) => {
