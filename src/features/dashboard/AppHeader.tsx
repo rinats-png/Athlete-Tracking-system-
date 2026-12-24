@@ -92,7 +92,8 @@ export function AppHeader({
         {/* Tasten und Kürzel in px: die Schrift hier ist es auch, und bei doppelter
             Grundschrift (rem) schöbe die Reihe sonst jede Seite über den Rand. */}
         {/* Grundbreite in rem: umbrochen wird bei grosser Schrift, nicht wegen eines langen Namens. */}
-        <div className="ml-auto flex min-w-0 flex-1 basis-[10rem] items-center justify-end gap-1.5 sm:gap-2.5 max-[359px]:gap-1 lg:flex-none">
+        {/* Trainer: die Reihe trägt den Namen der aktiven Person; bei grösserer Schrift bekommt sie eine eigene Zeile. */}
+        <div className={cn('ml-auto flex min-w-0 flex-1 items-center justify-end gap-1.5 sm:gap-2.5 max-[359px]:gap-1 lg:flex-none', items.some((i) => i.key === 'coachToday') ? 'basis-[13rem]' : 'basis-[10rem]')}>
           {/* Suche: Sportart, Test, Training oder Ziel — von jedem Bildschirm aus. */}
           <Link
             to="/suche"
