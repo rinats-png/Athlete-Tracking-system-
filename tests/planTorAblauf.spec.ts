@@ -76,6 +76,13 @@ function naechsterMontag(): string {
 }
 const dateDe = (iso: string) => new Intl.DateTimeFormat('de-DE', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`))
 
+/** Eine Orientierung wählt der Mensch selbst: erst danach entsteht ein Vorschlag. */
+const waehleMaxkraft = async (page: Page, jeWoche = '2') => {
+  await page.getByTestId('focus-chips').getByRole('button', { name: 'Maxkraft' }).click()
+  // Die Häufigkeit ist nur ein Vorschlag der Regel; gesetzt wird sie hier.
+  await page.getByTestId('plan-frequency-max_strength').selectOption(jeWoche)
+}
+
 test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
   test.skip(!PLAN_ON, PLAN_OFF_REASON)
   test('alte Messungen: das Tor bleibt zu, es gibt keinen Weg zum Berechnen', async ({ page }) => {
@@ -125,13 +132,21 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
       return
     }
     await expect(page.getByTestId('plan-preview-banner')).toBeVisible()
+    await expect(page.locator('[data-testid^="plan-session-"]')).toHaveCount(0)
+    await waehleMaxkraft(page)
+    await expect(page.getByTestId('plan-factors-missing')).toContainText('Zeit je Einheit')
     // Zwei Einheiten Maximalkraft an den ersten freien Tagen (Mo, Di), jede als ungeprüft gekennzeichnet.
     const sessions = page.locator('[data-testid^="plan-session-"]')
     await expect(sessions).toHaveCount(2)
     for (const day of ['1', '2']) {
       const s = page.getByTestId(`plan-session-${day}`)
       await expect(s).toContainText('Maximalkraft ab 80 % 1RM')
-      await expect(s).toContainText('2 Sätze bei 80–100 % 1RM')
+      // Aus dem Gruppenvergleich: Grundlage genannt, keine persönliche Vorgabe.
+      await expect(s.getByTestId('plan-basis')).toContainText('Grundlage: Modellierte Referenz (Orientierung) — ')
+      await expect(s.getByTestId('plan-basis')).toContainText('Eigene Entwicklung, getrennt davon')
+      await expect(s.getByTestId('plan-basis')).not.toContainText('[object')
+      await expect(s.getByTestId('plan-no-dose')).toBeVisible()
+      await expect(s).not.toContainText('2 Sätze bei')
       await expect(s).toContainText('Fachlich noch nicht geprüft')
     }
     // Kraftausdauer ist ohne geprüfte Referenz keine belegte Lücke — also auch keine übergangene.
@@ -145,6 +160,9 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
     await expect(page.getByTestId('plan-block')).toContainText(`Der Block beginnt am ${dateDe(start)}.`)
     await expect(page.locator('[data-testid^="block-session-max_strength_80-d"]')).toHaveCount(2)
     await expect(page.getByTestId('block-report')).toContainText('0 von 12 geplanten Einheiten abgeschlossen')
+    // Der Block nennt die Grundlage und behauptet keine Dosierung aus der Regel.
+    await expect(page.locator('[data-testid^="block-basis-"]').first()).toContainText('Modellierte Referenz')
+    await expect(page.getByRole('main')).not.toContainText('Die Dosierung stammt aus der Regel')
     await expect(page.getByTestId('block-metric-deadlift_1rm')).toContainText('Die Messung am Blockende steht noch aus.')
 
     // Der Block steht so im Bestand, wie er übernommen wurde.
@@ -152,6 +170,10 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
     expect(blocks).toHaveLength(1)
     expect(blocks[0]).toMatchObject({ family: 'combat_grappling', disciplineId: 'wrestling', phase: 'BUILD', startDay: start, weeks: 6, status: 'active', retestMetrics: ['deadlift_1rm'] })
     expect(blocks[0].sessions.map((s: { day: number; ruleId: string }) => [s.day, s.ruleId])).toEqual([[1, 'max_strength_80'], [2, 'max_strength_80']])
+    for (const s of blocks[0].sessions as { blocks: unknown[]; note: string }[]) {
+      expect(s.blocks).toEqual([])
+      expect(s.note).toContain('Modellierte Referenz')
+    }
 
     // Ein zweiter Besuch der Planseite bietet den Weg zum laufenden Block an.
     await page.goto('/plan/neu', { waitUntil: 'domcontentloaded' })
@@ -181,6 +203,8 @@ test.describe('Gesperrtes Tor: nur neue Berechnungen', () => {
     await ringerMitLuecke(page, { aktuell: true })
     await nurEinTag(page)
     await page.goto('/plan/neu', { waitUntil: 'domcontentloaded' })
+    // Zu wenige Messungen: es gibt noch keine Regel, also auch keine Häufigkeit zu setzen.
+    await page.getByTestId('focus-chips').getByRole('button', { name: 'Maxkraft' }).click()
     await expect(page.getByTestId('plan-skipped')).toContainText('Maxkraft: zu wenige Messungen')
     await expect(page.locator('[data-testid^="plan-session-"]')).toHaveCount(0)
     await expect(page.getByTestId('plan-adopt-button')).toBeDisabled()
@@ -191,6 +215,7 @@ test.describe('Gesperrtes Tor: nur neue Berechnungen', () => {
     test.skip(PLAN_LIVE, 'ohne geprüfte Regel lässt sich kein berechneter Block übernehmen')
     await ringerMitLuecke(page, { aktuell: true })
     await page.goto('/plan/neu', { waitUntil: 'domcontentloaded' })
+    await waehleMaxkraft(page)
     await page.getByTestId('plan-adopt-button').click()
     await expect(page).toHaveURL(/\/plan\/block$/)
     await nurEinTag(page)
@@ -208,6 +233,7 @@ test.describe('Langzeitentwicklung mit Block (T15)', () => {
     test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
     await ringerMitLuecke(page, { aktuell: true })
     await page.goto('/plan/neu', { waitUntil: 'domcontentloaded' })
+    await waehleMaxkraft(page)
     await page.getByTestId('plan-adopt-button').click()
     await expect(page).toHaveURL(/\/plan\/block$/)
     const id = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0].trainingBlocks[0].id as string)

@@ -61,6 +61,11 @@ export interface PlanInput {
   hrMaxPlausible: boolean
   mode: PlanMode
   blockWeeks?: number
+  /**
+   * Bei einer Orientierung setzt der Mensch die Einheiten je Woche selbst; die
+   * Regel liefert nur den Vorschlag. Übergeben, aber ohne Wert: noch nicht gesetzt.
+   */
+  orientationFrequency?: Partial<Record<PerformanceDimension, number>>
 }
 
 export type SkipReason =
@@ -71,6 +76,7 @@ export type SkipReason =
   | 'too_long'
   | 'budget'
   | 'not_open'
+  | 'frequency_open'
 
 export interface SkippedGap {
   dimension: PerformanceDimension
@@ -83,6 +89,8 @@ export interface PlannedSession extends TrainingSession {
   priority: 'key'
   highIntensity: boolean
   dimension: PerformanceDimension
+  /** Nur Methodenvorschlag aus dem Gruppenvergleich: ohne Belastungsvorgabe. */
+  orientation: boolean
 }
 
 export type PlanNoteKey = 'concurrent' | 'no_station_dose' | 'combat_scope'
@@ -159,7 +167,8 @@ export function planBlock(input: PlanInput): BlockPlan {
   const open = input.gaps.filter((g) => g.dimension != null)
   for (const gap of open) {
     const dimension = gap.dimension as PerformanceDimension
-    if (!imBlick(gap)) {
+    // Aus einer Orientierung plant nur die Vorschau.
+    if (!(gap.open || (imBlick(gap) && input.mode === 'preview'))) {
       skipped.push({ dimension, reason: 'not_open', ruleId: null })
       continue
     }
@@ -181,18 +190,25 @@ export function planBlock(input: PlanInput): BlockPlan {
     let lastRule: string | null = null
     for (const rule of candidates) {
       lastRule = rule.id
-      if (needsHr(rule) && !input.hrMaxPlausible) {
+      // Aus einem Gruppenvergleich allein entsteht keine persönliche Belastung.
+      const orientation = !gap.open
+      if (!orientation && needsHr(rule) && !input.hrMaxPlausible) {
         lastReason = 'hr_max_unknown'
         continue
       }
       const high = isHigh(rule.intent)
-      const blocks = blocksFor(rule)
+      const blocks = orientation ? [] : blocksFor(rule)
       const minutes = durationOf(blocks)
       if (input.maxSessionMinutes != null && minutes != null && minutes > input.maxSessionMinutes) {
         lastReason = 'too_long'
         continue
       }
-      const frequency = rule.prescription.frequencyPerWeek?.[0] ?? DEFAULT_FREQUENCY
+      const gesetzt = input.orientationFrequency
+      const frequency = orientation ? (gesetzt ? (gesetzt[dimension] ?? 0) : 1) : (rule.prescription.frequencyPerWeek?.[0] ?? DEFAULT_FREQUENCY)
+      if (frequency === 0) {
+        lastReason = 'frequency_open'
+        break
+      }
       if (high && budget < frequency) {
         lastReason = 'budget'
         continue
@@ -223,6 +239,7 @@ export function planBlock(input: PlanInput): BlockPlan {
           priority: 'key',
           highIntensity: high,
           dimension,
+          orientation,
           phase: input.phase,
           primaryIntent: rule.intent,
           ruleId: rule.id,

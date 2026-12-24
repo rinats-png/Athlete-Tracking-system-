@@ -33,7 +33,7 @@ export const blockEndDay = (b: Pick<StoredTrainingBlock, 'startDay' | 'weeks'>):
 /** Tage bis zum letzten Blocktag, dem Tag des Retests; negativ = vorbei. */
 export const daysToRetest = (b: Pick<StoredTrainingBlock, 'startDay' | 'weeks'>, today: string): number => dayNum(blockEndDay(b)) - dayNum(today)
 
-export function adoptBlock(plan: BlockPlan, ctx: { id: string; family: SportFamily; disciplineId: string | null; phase: Phase; startDay: string; now: string }): StoredTrainingBlock {
+export function adoptBlock(plan: BlockPlan, ctx: { id: string; family: SportFamily; disciplineId: string | null; phase: Phase; startDay: string; now: string; orientationNote?: string | ((s: BlockPlan['sessions'][number]) => string) }): StoredTrainingBlock {
   return {
     ...BLOCK_V41_DEFAULTS,
     id: ctx.id,
@@ -54,7 +54,7 @@ export function adoptBlock(plan: BlockPlan, ctx: { id: string; family: SportFami
       weekTo: null,
       kind: 'rule',
       title: '',
-      note: '',
+      note: s.orientation ? (typeof ctx.orientationNote === 'function' ? ctx.orientationNote(s) : (ctx.orientationNote ?? '')).slice(0, 200) : '',
       ruleId: s.ruleId,
       ruleVersion: s.ruleVersion,
       primaryIntent: s.primaryIntent,

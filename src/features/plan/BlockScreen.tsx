@@ -154,6 +154,7 @@ export function BlockScreen() {
                 {s.removed && <span className="ml-2 text-[12px] font-normal text-ink-muted">{t('block.removed')}</span>}
               </p>
               <p className="text-[12px] text-ink-secondary">{sessionSource(s, t)}</p>
+              {s.ruleId && s.blocks.length === 0 && s.note && <p className="text-[12px] text-ink-secondary" data-testid={`block-basis-${s.id}`}>{s.note}</p>}
               {(() => {
                 // Wann die Einheit in dieser Woche wirklich dran ist: verschobene Termine, Erledigtes, Verpasstes.
                 const o = s.removed ? null : dated.find((x) => x.session.id === s.id && x.week === shownWeek)

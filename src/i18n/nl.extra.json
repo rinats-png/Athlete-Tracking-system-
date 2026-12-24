@@ -3474,9 +3474,40 @@
     "block": "Trainingsblok: week {{week}} van {{weeks}}, {{done}} van {{planned}} trainingen van deze week afgerond."
   },
   "plan": {
+    "frequency": {"label": "Sessies per week voor {{dimension}} — jij bepaalt ze", "pick": "Zelf kiezen (de regel stelt {{n}} voor)"},
+    "basis": {
+      "note": "Zonder persoonlijke belasting.",
+      "noDose": "Geen persoonlijke sets, belasting of hartslagdoel en geen automatische opbouw: KYDON leidt uit een groepsvergelijking geen belasting af. Getallen in de naam van de methode beschrijven de onderzochte methode.",
+      "line": "Basis: {{art}} — {{group}}",
+      "norm": "Getoetste norm",
+      "empirical": "Empirische groepsvergelijking (oriëntatie)",
+      "orientation": "Groepsvergelijking (oriëntatie)",
+      "modelled": "Gemodelleerde referentie (oriëntatie)",
+      "own_one": "Je eigen ontwikkeling, apart: {{count}} meting, laatste op {{date}}.",
+      "own_other": "Je eigen ontwikkeling, apart: {{count}} metingen, laatste op {{date}}."
+    },
+    "factors": {
+      "title": "Wat in dit voorstel meetelt",
+      "used": "Meegerekend",
+      "noted": "Vastgelegd maar niet meegerekend – controleer zelf",
+      "missing": "Niet vastgelegd",
+      "name": {
+        "sport": "sport",
+        "age": "leeftijd",
+        "trainingAge": "trainingsjaren",
+        "days": "trainingsdagen",
+        "time": "tijd per sessie",
+        "level": "niveau",
+        "goal": "persoonlijk doel",
+        "load": "recente belasting",
+        "equipment": "materiaal",
+        "complaints": "klachten en beperkingen",
+        "competition": "wedstrijdplanning"
+      }
+    },
     "eyebrow": "Plan",
     "title": "Trainingsplan (voorbeeld)",
-    "intro": "Een voorstel uit opgeslagen, onderbouwde regels voor jouw hiaten. De trainer heeft het laatste woord.",
+    "intro": "Een voorstel uit vastgelegde, onderbouwde regels voor jouw zwaartepunt. De trainer heeft het laatste woord.",
     "preview": "Voorbeeld: de regels zijn nog niet door een deskundige gecontroleerd en staan als ongecontroleerd gemarkeerd.",
     "off": "Het trainingsplan staat in deze versie niet aan.",
     "noDiscipline": "Kies in het profiel je discipline, dan zoekt KYDON regels voor je hiaten.",
@@ -3542,6 +3573,7 @@
       "title": "Niet gepland"
     },
     "skip": {
+      "frequency_open": "Kies hoeveel sessies per week je wilt.",
       "data_thin": "te weinig metingen: eerst opnieuw meten",
       "no_rule": "geen passende regel",
       "hr_max_unknown": "geen hartslagdoelen zonder bekende maximale hartslag",
@@ -4076,7 +4108,7 @@
         "why": "Een tijdelijk blok uit de bibliotheek, daarna opnieuw meten. Er is nog geen tekort aangetoond; controleer of het plan bij je sport past.",
         "whyGap": "Een blok voor beperkte tijd omdat er een aangetoond gat is bij {{dimension}}. Controleer of het plan bij je sport past en meet daarna opnieuw.",
         "whyOrientation": "Een blok voor beperkte tijd voor {{dimension}}: gemeten waarde, oriëntatie uit groepsvergelijking. Controleer of het plan bij je sport past en meet daarna opnieuw.",
-        "whySeveral": "Een blok voor beperkte tijd, meet daarna opnieuw. Meerdere assen zijn open: controleer of het plan bij je focus past."
+        "whySeveral": "Een blok voor beperkte tijd, daarna opnieuw meten. Meerdere assen staan ter keuze: controleer of het plan bij je zwaartepunt past."
       },
       "external": {
         "name": "Externe begeleiding",
@@ -5744,8 +5776,9 @@
     "noRuleRange": "{{n}} posities uit regels blijven, omdat hun regel er geen bereik voor noemt (geen dosis zonder regel)."
   },
   "coachRec": {
+    "ownChoice": "Dit bibliotheekplan heeft eigen sets en belastingen uit zijn bron. KYDON leidt die niet af uit jouw vergelijking: het volgen is je eigen keuze.",
     "title": "KYDON-coach: passend plan",
-    "subtitle": "Uit sport, doel en fase, aangetoond gat, tijd en materiaal",
+    "subtitle": "Uit sport, doel en fase, je zwaartepunt, tijd en materiaal",
     "testsTitle": "Verplichte tests van het profiel ({{n}})",
     "test": {
       "ok": "{{days}} dagen geleden (hooguit {{max}})",

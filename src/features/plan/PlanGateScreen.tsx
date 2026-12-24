@@ -62,7 +62,7 @@ export function PlanGateScreen() {
   if (!discipline || (!supported && !hasLibrary)) return (
     <>
       <EmptyState title={t('gate.title')} body={discipline ? t('gate.alt.noPlan', { sport }) : t('plan.noDiscipline')} />
-      <PlanAlternatives mode={mode} gap={focusDimension(gap)} proven={gap.ranked.some((r) => r.open && r.dimension === focusDimension(gap))} several={openDimensions(gap).length > 1} />
+      <PlanAlternatives mode={mode} gap={focusDimension(gap, null, mode)} proven={gap.ranked.some((r) => r.open && r.dimension === focusDimension(gap, null, mode))} several={openDimensions(gap, mode).length > 1} />
     </>
   )
 
@@ -131,7 +131,7 @@ export function PlanGateScreen() {
 
       <CoachRecommendation discipline={discipline} gate={gate} gap={gap} mode={mode} focus={focus} onFocus={setFocus} />
 
-      <PlanAlternatives mode={mode} gap={focusDimension(gap, focus)} proven={gap.ranked.some((r) => r.open && r.dimension === focusDimension(gap, focus))} several={openDimensions(gap).length > 1} />
+      <PlanAlternatives mode={mode} gap={focusDimension(gap, focus, mode)} proven={gap.ranked.some((r) => r.open && r.dimension === focusDimension(gap, focus, mode))} several={openDimensions(gap, mode).length > 1} />
     </div>
   )
 }

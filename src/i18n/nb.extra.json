@@ -3474,9 +3474,40 @@
     "block": "Treningsblokk: uke {{week}} av {{weeks}}, {{done}} av {{planned}} økter denne uken fullført."
   },
   "plan": {
+    "frequency": {"label": "Økter per uke for {{dimension}} — du bestemmer", "pick": "Velg selv (regelen foreslår {{n}})"},
+    "basis": {
+      "note": "Uten personlig belastning.",
+      "noDose": "Ingen personlige sett, belastning eller pulsmål og ingen automatisk økning: KYDON utleder ingen belastning av en gruppesammenligning. Tall i metodenavnet beskriver den undersøkte metoden.",
+      "line": "Grunnlag: {{art}} — {{group}}",
+      "norm": "Vurdert norm",
+      "empirical": "Empirisk gruppesammenligning (orientering)",
+      "orientation": "Gruppesammenligning (orientering)",
+      "modelled": "Modellert referanse (orientering)",
+      "own_one": "Din egen utvikling, for seg: {{count}} måling, sist {{date}}.",
+      "own_other": "Din egen utvikling, for seg: {{count}} målinger, sist {{date}}."
+    },
+    "factors": {
+      "title": "Hva som går inn i forslaget",
+      "used": "Tatt med",
+      "noted": "Registrert, men ikke regnet inn – sjekk selv",
+      "missing": "Ikke registrert",
+      "name": {
+        "sport": "idrett",
+        "age": "alder",
+        "trainingAge": "treningsalder",
+        "days": "treningsdager",
+        "time": "tid per økt",
+        "level": "nivå",
+        "goal": "personlig mål",
+        "load": "tidligere belastning",
+        "equipment": "utstyr",
+        "complaints": "plager og begrensninger",
+        "competition": "konkurranseplan"
+      }
+    },
     "eyebrow": "Plan",
     "title": "Treningsplan (forhåndsvisning)",
-    "intro": "Et forslag fra lagrede, dokumenterte regler for hullene dine. Treneren har siste ord.",
+    "intro": "Et forslag fra lagrede regler med kilder for ditt tyngdepunkt. Treneren har siste ord.",
     "preview": "Forhåndsvisning: reglene er ennå ikke kontrollert av en fagperson og er merket som ukontrollerte.",
     "off": "Treningsplanen er ikke slått på i denne versjonen.",
     "noDiscipline": "Velg disiplinen din i profilen, så kan KYDON lete etter regler for hullene dine.",
@@ -3542,6 +3573,7 @@
       "title": "Ikke planlagt"
     },
     "skip": {
+      "frequency_open": "Velg hvor mange økter per uke du vil ha.",
       "data_thin": "for få målinger: mål på nytt først",
       "no_rule": "ingen passende regel",
       "hr_max_unknown": "ingen pulsmål uten kjent makspuls",
@@ -4076,7 +4108,7 @@
         "why": "En tidsbegrenset blokk fra biblioteket, mål deretter på nytt. Ingen svakhet er påvist ennå; sjekk at planen passer idretten din.",
         "whyGap": "En tidsbegrenset blokk fordi det er et dokumentert hull i {{dimension}}. Sjekk at planen passer idretten din, og mål deretter på nytt.",
         "whyOrientation": "En tidsbegrenset blokk for {{dimension}}: målt verdi, orientering fra gruppesammenligning. Sjekk at planen passer idretten din, og mål deretter på nytt.",
-        "whySeveral": "En tidsbegrenset blokk, mål deretter på nytt. Flere akser er åpne: sjekk at planen passer fokuset ditt."
+        "whySeveral": "En tidsbegrenset blokk, mål deretter på nytt. Flere akser står til valg: sjekk at planen passer tyngdepunktet ditt."
       },
       "external": {
         "name": "Ekstern veiledning",
@@ -5744,8 +5776,9 @@
     "noRuleRange": "{{n}} posisjoner fra regler blir, fordi regelen ikke oppgir noe intervall (ingen dose uten regel)."
   },
   "coachRec": {
+    "ownChoice": "Denne bibliotekplanen har egne sett og belastninger fra sin kilde. KYDON utleder dem ikke av sammenligningen din: å følge den er ditt eget valg.",
     "title": "KYDON-coach: passende plan",
-    "subtitle": "Ut fra idrett, mål og fase, dokumentert hull, tid og utstyr",
+    "subtitle": "Ut fra idrett, mål og fase, ditt tyngdepunkt, tid og utstyr",
     "testsTitle": "Obligatoriske tester i profilen ({{n}})",
     "test": {
       "ok": "for {{days}} dager siden (høyst {{max}})",

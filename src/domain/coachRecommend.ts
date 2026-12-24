@@ -160,18 +160,20 @@ export function requiredTests(discipline: Pick<Discipline, 'tests'>, results: St
 }
 
 /** Offene oder zur Orientierung genannte, gemessene Fähigkeiten in Profilreihenfolge. Keine Rangfolge. */
-export function openDimensions(gap: RequirementGap): PerformanceDimension[] {
-  return gap.ranked.flatMap((r) => (imBlick(r) && r.measurements > 0 && r.dimension != null ? [r.dimension] : []))
+export function openDimensions(gap: RequirementGap, mode: PlanMode = 'off'): PerformanceDimension[] {
+  // Eine Orientierung geht nur in der Vorschau in die Planung ein.
+  return gap.ranked.flatMap((r) => ((r.open || (mode === 'preview' && imBlick(r))) && r.measurements > 0 && r.dimension != null ? [r.dimension] : []))
 }
 
 /**
  * Worauf ein Vorschlag zielen darf (P9): auf die einzige offene Achse — oder
  * auf die, die der Mensch gewählt hat. Bei mehreren wählt die App keine vor.
  */
-export function focusDimension(gap: RequirementGap, chosen: PerformanceDimension | null = null): PerformanceDimension | null {
-  const open = openDimensions(gap)
+export function focusDimension(gap: RequirementGap, chosen: PerformanceDimension | null = null, mode: PlanMode = 'off'): PerformanceDimension | null {
+  const open = openDimensions(gap, mode)
   if (chosen && open.includes(chosen)) return chosen
-  return open.length === 1 ? open[0] : null
+  // Eine blosse Orientierung wählt nur der Mensch.
+  return open.length === 1 && gap.ranked.some((r) => r.open && r.dimension === open[0]) ? open[0] : null
 }
 
 const phaseClass = (p: PlanHead): 'event' | 'base' | 'all' => {
@@ -197,7 +199,7 @@ export function missingGear(weeks: PlanWeek[], exercises: LibraryExercise[], gea
 
 export function coachRecommendation(input: CoachInput): CoachResult {
   const tests = requiredTests(input.discipline, input.results, input.asOf, input.maxAgeOverrides, input.maxAge)
-  const gapDim = focusDimension(input.gap, input.focus)
+  const gapDim = focusDimension(input.gap, input.focus, input.mode)
   const base = { tests, gap: gapDim, best: null, alternatives: [] as PlanRecommendation[] }
   if (!input.gate.open) return { ...base, status: 'gate_closed' }
   if (tests.length === 0 || tests.some((t) => t.status !== 'ok')) return { ...base, status: 'tests_missing' }

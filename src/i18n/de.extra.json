@@ -3474,9 +3474,40 @@
     "block": "Trainingsblock: Woche {{week}} von {{weeks}}, {{done}} von {{planned}} Einheiten dieser Woche abgeschlossen."
   },
   "plan": {
+    "frequency": {"label": "Einheiten je Woche für {{dimension}} — du setzt sie", "pick": "Selbst wählen (Vorschlag der Regel: {{n}})"},
+    "basis": {
+      "note": "Ohne persönliche Belastungsvorgabe.",
+      "noDose": "Keine persönliche Satz-, Last- oder Pulsvorgabe und keine automatische Steigerung: Aus einem Gruppenvergleich leitet KYDON keine Belastung ab. Zahlen im Methodennamen beschreiben die Studienmethode.",
+      "line": "Grundlage: {{art}} — {{group}}",
+      "norm": "Geprüfte Norm",
+      "empirical": "Empirischer Gruppenvergleich (Orientierung)",
+      "orientation": "Gruppenvergleich (Orientierung)",
+      "modelled": "Modellierte Referenz (Orientierung)",
+      "own_one": "Eigene Entwicklung, getrennt davon: {{count}} Messung, zuletzt {{date}}.",
+      "own_other": "Eigene Entwicklung, getrennt davon: {{count}} Messungen, zuletzt {{date}}."
+    },
+    "factors": {
+      "title": "Was in diesen Vorschlag eingeht",
+      "used": "Berücksichtigt",
+      "noted": "Erfasst, aber nicht eingerechnet – bitte selbst prüfen",
+      "missing": "Nicht erfasst",
+      "name": {
+        "sport": "Sportart",
+        "age": "Alter",
+        "trainingAge": "Trainingsalter",
+        "days": "Trainingstage",
+        "time": "Zeit je Einheit",
+        "level": "Leistungsniveau",
+        "goal": "persönliches Ziel",
+        "load": "bisherige Belastung",
+        "equipment": "Geräte",
+        "complaints": "Beschwerden und Einschränkungen",
+        "competition": "Wettkampfplanung"
+      }
+    },
     "eyebrow": "Plan",
     "title": "Trainingsplan (Vorschau)",
-    "intro": "Ein Vorschlag aus hinterlegten, belegten Regeln für deine Lücken. Der Trainer hat das letzte Wort.",
+    "intro": "Ein Vorschlag aus hinterlegten, belegten Regeln für deinen Schwerpunkt. Der Trainer hat das letzte Wort.",
     "preview": "Vorschau: Die Regeln sind noch nicht von einer Fachperson geprüft und deshalb als ungeprüft gekennzeichnet.",
     "off": "Der Trainingsplan ist in dieser Fassung nicht eingeschaltet.",
     "noDiscipline": "Wähle im Profil deine Disziplin, dann kann KYDON Regeln für deine Lücken suchen.",
@@ -3542,6 +3573,7 @@
       "title": "Nicht geplant"
     },
     "skip": {
+      "frequency_open": "Wähle, wie viele Einheiten je Woche du willst.",
       "data_thin": "zu wenige Messungen: erst erneut messen",
       "no_rule": "keine passende Regel",
       "hr_max_unknown": "keine Pulsziele ohne bekannte maximale Herzfrequenz",
@@ -4076,7 +4108,7 @@
         "why": "Ein befristeter Block aus der Bibliothek, danach neu messen. Noch ist keine Lücke belegt; prüfe, ob der Plan zu deiner Sportart passt.",
         "whyGap": "Ein befristeter Block, weil eine belegte Lücke bei {{dimension}} liegt. Prüfe, ob der Plan zu deiner Sportart passt, und miss danach neu.",
         "whyOrientation": "Ein befristeter Block zu {{dimension}}: gemessener Wert, Orientierung aus Gruppenvergleich. Prüfe, ob der Plan zu deiner Sportart passt, und miss danach neu.",
-        "whySeveral": "Ein befristeter Block, danach neu messen. Mehrere Achsen sind offen: Prüfe, ob der Plan zu deinem Schwerpunkt passt."
+        "whySeveral": "Ein befristeter Block, danach neu messen. Mehrere Achsen stehen zur Wahl: Prüfe, ob der Plan zu deinem Schwerpunkt passt."
       },
       "external": {
         "name": "Externe Betreuung",
@@ -5744,8 +5776,9 @@
     "noRuleRange": "{{n}} Positionen aus Regeln bleiben, weil ihre Regel dafür keine Spanne nennt (keine Dosis ohne Regel)."
   },
   "coachRec": {
+    "ownChoice": "Dieser Bibliotheksplan bringt eigene Sätze und Lasten aus seiner Quelle mit. KYDON leitet sie nicht aus deinem Vergleich ab: Ihn zu nehmen ist deine eigene Wahl.",
     "title": "KYDON-Coach: passender Plan",
-    "subtitle": "Aus Sportart, Ziel und Phase, belegter Lücke, Zeit und Gerät",
+    "subtitle": "Aus Sportart, Ziel und Phase, deinem Schwerpunkt, Zeit und Gerät",
     "testsTitle": "Pflichttests des Profils ({{n}})",
     "test": {
       "ok": "vor {{days}} Tagen (höchstens {{max}})",
