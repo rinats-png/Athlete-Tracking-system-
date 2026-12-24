@@ -4,7 +4,9 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { EmptyState } from '@/components/ui/EmptyState'
+import { EmptyScreen } from '@/features/shared/EmptyScreen'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
+import { Library, Users } from 'lucide-react'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { planAssignEnabled } from '@/lib/planAssign'
@@ -79,7 +81,7 @@ export function AssignScreen() {
     reload()
   }, [])
 
-  if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off' || !planAssignEnabled()) return <EmptyState title={t('assign.off')} body={t('planOff.assignLocked')} />
+  if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off' || !planAssignEnabled()) return <EmptyScreen eyebrow={t('planHub.eyebrow')} title={t('assign.off')} body={t('planOff.assignLocked')} to="/trainer/team" go={t('teamHub.title')} />
   const nameOf = (id: string) => names.get(id) || t('assign.athlete')
   const dm = (d: string) => `${d.slice(8, 10)}.${d.slice(5, 7)}.`
   const sessionLabel = (key: string) => t('assign.sessionN', { n: Number(key.split('-').pop()) + 1 })
@@ -114,7 +116,13 @@ export function AssignScreen() {
     <div data-testid="plan-assign">
       <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('assign.title')} intro={t('assign.intro')} />
       {state === 'unavailable' ? (
-        <p className="text-[14px] text-ink-secondary" data-testid="assign-unavailable">{t('assign.unavailable')}</p>
+        <>
+          <p className="panel p-4 text-[15px] leading-snug text-ink-secondary" data-testid="assign-unavailable">{t('assign.unavailable')}</p>
+          <RowGroup className="mt-3">
+            <Row to="/plan/programme" lead={<RowThumb><Library aria-hidden /></RowThumb>} title={t('planHub.empty.ready')} />
+            <Row to="/trainer/team" lead={<RowThumb><Users aria-hidden /></RowThumb>} title={t('teamHub.title')} />
+          </RowGroup>
+        </>
       ) : (
         <>
           <Panel className="mb-4" data-testid="assign-form">
