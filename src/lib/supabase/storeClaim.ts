@@ -1,24 +1,25 @@
-import type { StoreVerdict } from '@/domain/storeOwner'
+import { mayClaim, type StoreVerdict } from '@/domain/storeOwner'
 import { isUntouched, markOwner, readOwner, verdictFor } from '@/lib/store/storeOwner'
-import { markTeamStore } from '@/lib/store/teamOrigin'
+import { importedBy, markTeamStore } from '@/lib/store/teamOrigin'
 import type { StoredData } from '@/lib/store/localStore'
 import { currentUser } from './auth'
 import { getSupabase } from './client'
 import { readSyncState } from './syncState'
 
 /** Dürfte dieser Bestand in das angemeldete Konto? Null ohne Anmeldung. Überträgt nichts. */
-export async function checkStore(store: StoredData): Promise<{ me: string; verdict: StoreVerdict } | null> {
+export async function checkStore(store: StoredData): Promise<{ me: string; verdict: StoreVerdict; claimable: boolean } | null> {
   const user = await currentUser()
   if (!user) return null
   const supabase = await getSupabase()
   const { data } = (await supabase?.rpc('my_pool_owner')) ?? { data: null }
-  return { me: user.id, verdict: verdictFor(user.id, typeof data === 'string' ? data : user.id, readSyncState().pool, isUntouched(store)) }
+  const verdict = verdictFor(user.id, typeof data === 'string' ? data : user.id, readSyncState().pool, isUntouched(store))
+  return { me: user.id, verdict, claimable: mayClaim(user.id, verdict, readOwner(), importedBy()) }
 }
 
-/** Die ausdrückliche Bestätigung des angemeldeten Menschen. Wirkt nur, solange nichts dagegen spricht. */
+/** Die ausdrückliche Bestätigung des angemeldeten Menschen. Wirkt nur, wo etwas für ihn spricht (mayClaim). */
 export async function claimStore(store: StoredData): Promise<boolean> {
   const status = await checkStore(store)
-  if (status?.verdict !== 'unknown') return false
+  if (!status?.claimable) return false
   markOwner(status.me, true)
   return true
 }

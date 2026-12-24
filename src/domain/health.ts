@@ -87,6 +87,25 @@ export function withdrawConsent(health: StoredHealth, category: HealthCategory, 
   }
 }
 
+/**
+ * Zwei Einwilligungsstände zusammenführen, je Kategorie: Es gilt die jüngere
+ * Handlung, bei Gleichstand der Widerruf. Ein älterer Stand hebt damit nie
+ * einen Widerruf auf, gleich auf welchem Weg und wie oft er ankommt.
+ * Gibt `current` selbst zurück, wenn `other` nichts Neueres enthält.
+ */
+export function mergeConsents(current: StoredHealth['consents'], other: StoredHealth['consents']): StoredHealth['consents'] {
+  const time = (iso: string | null) => (iso ? Date.parse(iso) || 0 : 0)
+  const at = (c: (typeof current)[number]) => Math.max(time(c.grantedAt), time(c.withdrawnAt))
+  let out = current
+  for (const row of other) {
+    if (!row || !HEALTH_CATEGORIES.includes(row.category)) continue
+    const mine = out.find((c) => c.category === row.category)
+    const newer = !mine || at(row) > at(mine) || (at(row) === at(mine) && row.withdrawnAt != null && mine.withdrawnAt == null)
+    if (newer) out = mine ? out.map((c) => (c === mine ? row : c)) : [...out, row]
+  }
+  return out
+}
+
 /** Wie viele Einträge eine Kategorie trägt — für den Satz vor dem Widerruf. */
 export function entryCount(health: StoredHealth, category: HealthCategory): number {
   const list = health[LIST_OF[category]]

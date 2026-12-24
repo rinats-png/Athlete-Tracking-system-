@@ -42,8 +42,8 @@ import {
   type ValidatedData,
   type ValidatedResult,
 } from './schema'
-import { clearQuarantine, flushQuarantine, setAsideEntries } from './quarantine'
-import { forgetOwner, markTeamStore } from './teamOrigin'
+import { clearQuarantine, flushQuarantine, setAsideEntries, snapshotQuarantine } from './quarantine'
+import { forgetOwner, markImported, markTeamStore } from './teamOrigin'
 
 /**
  * Lokaler Speicher für den Gastmodus.
@@ -183,6 +183,7 @@ export function saveData(data: StoredData): boolean {
 export function clearData(): void {
   clearQuarantine()
   markTeamStore(null)
+  markImported(null)
   forgetOwner()
   try {
     localStorage.removeItem(STORAGE_KEY)
@@ -274,11 +275,16 @@ export function importData(json: string): ImportOutcome {
     }
   }
 
+  const undo = snapshotQuarantine()
   if (!setAsideEntries(report.setAside) || !saveData(data)) {
+    // Beiseitegelegtes einer abgelehnten Datei darf das Speichern nicht aufhalten.
+    undo()
     return { ok: false, data: null, report, error: 'storage_full' }
   }
-  // Eine Datei sagt nicht, zu welchem Konto ihr Inhalt gehört.
+  // Eine Datei sagt nicht, zu welchem Konto ihr Inhalt gehört. Auch ein
+  // früherer Abgleich belegt nur den Bestand, den sie eben ersetzt hat.
   forgetOwner()
+  markImported('1')
   return { ok: true, data, report, error: null }
 }
 

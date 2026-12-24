@@ -1,4 +1,4 @@
-import { hasConsent } from '@/domain/health'
+import { hasConsent, mergeConsents } from '@/domain/health'
 import type { HealthCategory } from '@/lib/store/schema'
 import type { StoredHealth, StoredAthlete, StoredCycleEntry, StoredLabEntry, StoredMedEntry, StoredPeakWeek, StoredPhotoEntry, StoredSelfImageEntry, StoredSymptomEntry } from '@/lib/store/localStore'
 
@@ -150,6 +150,7 @@ type AnyEntry = StoredLabEntry | StoredSymptomEntry | StoredCycleEntry | StoredS
  *   Grabstein            → der Eintrag verschwindet lokal
  *   unbekannter Eintrag  → kommt dazu
  *   bekannter Eintrag    → der jüngere gewinnt; bei Gleichstand der lokale
+ *   Einwilligungen       → je Kategorie die jüngere Handlung (mergeConsents)
  *
  * Gibt denselben Athleten zurück, wenn nichts zu tun war.
  */
@@ -166,15 +167,12 @@ export function mergeHealth(athlete: StoredAthlete, incoming: IncomingHealth[]):
       if (row.deleted) continue
       const meta = row.data as { consents?: unknown; trainingKcalPerDay?: unknown; updatedAt?: unknown } | null
       if (!meta || typeof meta !== 'object' || !Array.isArray(meta.consents)) continue
-      // Der Zeitstempel des fremden Standes steckt im Datensatz selbst nicht
-      // — er kommt aus der Zeile. Deshalb gewinnt hier schlicht das, was der
-      // Server seit dem letzten Abgleich neu hat: aeltere Staende werden gar
-      // nicht erst geholt.
-      health = {
-        ...health,
-        consents: meta.consents as typeof health.consents,
-        trainingKcalPerDay: typeof meta.trainingKcalPerDay === 'number' ? meta.trainingKcalPerDay : null,
-      }
+      const consents = mergeConsents(health.consents, meta.consents as typeof health.consents)
+      // Die Einstellung trägt keinen eigenen Zeitstempel: Hier gilt, was der
+      // Server seit dem letzten Abgleich neu hat. Fehlt sie, bleibt die eigene.
+      const trainingKcalPerDay = !('trainingKcalPerDay' in meta) ? health.trainingKcalPerDay : typeof meta.trainingKcalPerDay === 'number' ? meta.trainingKcalPerDay : null
+      if (consents === health.consents && trainingKcalPerDay === health.trainingKcalPerDay) continue
+      health = { ...health, consents, trainingKcalPerDay }
       changed += 1
       continue
     }

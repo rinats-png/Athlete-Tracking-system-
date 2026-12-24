@@ -6,7 +6,8 @@ import { readSyncState } from './syncState'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
 import { healthRecords, mayLeave, mergeHealth, planHealthPush, type IncomingHealth, type RemoteHealthRow } from '@/lib/health/sync'
-import type { StoredData } from '@/lib/store/localStore'
+import { mergeConsents } from '@/domain/health'
+import type { StoredData, StoredHealthConsent } from '@/lib/store/localStore'
 
 /**
  * Die Gesundheitsschicht über das Netz — verschlüsselt.
@@ -29,7 +30,12 @@ import type { StoredData } from '@/lib/store/localStore'
  * diese Schicht nicht ab — und der Bildschirm sagt das.
  *
  * NUR WAS ERLAUBT IST. Einträge einer Kategorie ohne gültige Einwilligung
- * bleiben auf dem Gerät und werden gezählt.
+ * bleiben auf dem Gerät und werden gezählt. Gemerkt werden sie mit ihrer
+ * stummen Kennung, der Zeitstand rückt trotzdem vor.
+ *
+ * DER EINWILLIGUNGSSTAND WIRD IMMER GANZ GELESEN, nicht nur, was seit dem
+ * letzten Mal neu ist, und nach der jüngeren Handlung zusammengeführt. Trägt
+ * der Server den älteren, wird er berichtigt.
  *
  * NUR DER EIGENE BESTAND, belegt durch den Vermerk des Kontos
  * (domain/storeOwner.ts). Ein Abgleich der Dokumente ist dafür nicht nötig.
@@ -188,19 +194,20 @@ export async function dropHealthOnServer(): Promise<boolean> {
   return true
 }
 
-function readHealthSyncedAt(): string | null {
+/** Zurückgehaltenes: Personenkennung und stumme Kennung. Muss später noch als «neu» gelten. */
+function readHealthState(): { at: string | null; withheld: string[] } {
   try {
-    const raw = localStorage.getItem(STATE_KEY)
-    return raw ? (JSON.parse(raw) as { at?: string }).at ?? null : null
+    const state = JSON.parse(localStorage.getItem(STATE_KEY) ?? '{}') as { at?: string; withheld?: string[] }
+    return { at: state.at ?? null, withheld: Array.isArray(state.withheld) ? state.withheld : [] }
   } catch {
-    return null
+    return { at: null, withheld: [] }
   }
 }
 
-function writeHealthSyncedAt(at: string | null): void {
+function writeHealthSyncedAt(at: string | null, withheld: string[] = []): void {
   try {
     if (at == null) localStorage.removeItem(STATE_KEY)
-    else localStorage.setItem(STATE_KEY, JSON.stringify({ at }))
+    else localStorage.setItem(STATE_KEY, JSON.stringify(withheld.length ? { at, withheld } : { at }))
   } catch {
     /* Ohne Speicher gilt der Stand für diese Sitzung. */
   }
@@ -246,7 +253,8 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   const blocked = await blockedStore(supabase, uid)
   if (blocked) return fail(blocked)
 
-  const since = readHealthSyncedAt()
+  const { at: since, withheld: before } = readHealthState()
+  const later: string[] = []
   const device = deviceId()
   let pushed = 0
   let pulled = 0
@@ -259,6 +267,19 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   const { data: rows, error } = await query
   if (error) return fail('failed')
   const remote = (rows ?? []) as RemoteHealthRow[]
+  // Ohne Person gibt es keinen Einwilligungsstand, der zu prüfen wäre.
+  const metaRows: RemoteHealthRow[] = []
+  if (store.athletes.length > 0) {
+    const metaId = await opaqueId(key, 'meta')
+    if (!metaId) return fail('failed')
+    const { data, error: metaError } = await supabase
+      .from('health_entries')
+      .select('athlete_id, entry_id, payload, device_id, updated_at, deleted_at')
+      .eq('owner_id', uid)
+      .eq('entry_id', metaId)
+    if (metaError) return fail('failed')
+    metaRows.push(...((data ?? []) as RemoteHealthRow[]))
+  }
 
   // --- 2. Entschlüsseln und einarbeiten ------------------------------------
   const byAthlete = new Map<string, IncomingHealth[]>()
@@ -276,7 +297,26 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
     list.push({ entryId: envelope.e, deleted: Boolean(row.deleted_at), data: row.deleted_at ? null : envelope.d })
     byAthlete.set(row.athlete_id, list)
   }
-  for (const [athleteId, incoming] of byAthlete) pulled += onMerge(athleteId, incoming)
+  const consentsOnServer = new Map<string, StoredHealthConsent[]>()
+  for (const row of metaRows.filter((r) => !r.deleted_at)) {
+    const data = ((await decryptJson(key, row.payload)) as { d?: { consents?: unknown } } | null)?.d
+    if (!Array.isArray(data?.consents)) continue
+    consentsOnServer.set(row.athlete_id, data.consents as StoredHealthConsent[])
+    byAthlete.set(row.athlete_id, [...(byAthlete.get(row.athlete_id) ?? []), { entryId: 'meta', deleted: false, data: { consents: data.consents } }])
+  }
+  for (const [athleteId, incoming] of byAthlete) {
+    // Liegt der hiesige Stand unlesbar beiseite, war er vielleicht ein Widerruf:
+    // Dann erteilt der Server nichts, was der Mensch hier nicht neu erteilt.
+    const own = store.athletes.find((a) => a.id === athleteId)?.health.consents ?? []
+    if (heldConsent(athleteId, own)) {
+      for (const row of incoming) {
+        const meta = row.data as { consents?: StoredHealthConsent[] } | null
+        if (row.entryId !== 'meta' || !Array.isArray(meta?.consents)) continue
+        row.data = { ...meta, consents: meta.consents.filter((c) => c.withdrawnAt != null || own.some((o) => o.category === c.category)) }
+      }
+    }
+    pulled += onMerge(athleteId, incoming)
+  }
 
   // --- 3. Schreiben ---------------------------------------------------------
   for (const athlete of store.athletes) {
@@ -288,13 +328,21 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
       records.push({ ...record, remoteId })
     }
     const plan = planHealthPush(records, remote, athlete.id, since)
+    const mark = (r: { remoteId?: string; entryId: string }) => `${athlete.id}/${r.remoteId ?? r.entryId}`
+    const known = consentsOnServer.get(athlete.id)
+    const outdated = known != null && mergeConsents(known, merged.health.consents) !== known
+    const again = records.filter((r) => !plan.upserts.includes(r) && (before.includes(mark(r)) || (r.kind === 'meta' && outdated)))
 
     const batch: { owner_id: string; athlete_id: string; entry_id: string; payload: string; device_id: string; deleted_at: null }[] = []
-    for (const record of plan.upserts) {
+    for (const record of [...plan.upserts, ...again]) {
       // Ein beiseitegelegter Einwilligungsstand darf den heilen auf dem Server nicht ersetzen.
-      if (record.kind === 'meta' && heldConsent(athlete.id, merged.health.consents)) continue
+      if (record.kind === 'meta' && heldConsent(athlete.id, merged.health.consents)) {
+        later.push(mark(record))
+        continue
+      }
       if (!mayLeave(record.kind, merged.health)) {
         withheld += 1
+        later.push(mark(record))
         continue
       }
       const payload = await encryptJson(key, { e: record.entryId, d: record.data })
@@ -327,8 +375,7 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
     .order('updated_at', { ascending: false })
     .limit(1)
     .maybeSingle()
-  // Zurückgehaltenes muss nach einer neuen Einwilligung noch als «neu» gelten.
-  writeHealthSyncedAt(withheld > 0 ? since : newest?.updated_at ?? since)
+  writeHealthSyncedAt(newest?.updated_at ?? since, later)
 
   return { ok: true, pushed, pulled, unreadable, withheld, reason: null }
 }

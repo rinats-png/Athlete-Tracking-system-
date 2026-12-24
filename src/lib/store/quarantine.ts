@@ -50,6 +50,21 @@ export function setAsideEntries(entries: SetAside[] | undefined): boolean {
   return flushQuarantine()
 }
 
+/** Hält den jetzigen Stand der Ablage fest; der Rückgabewert stellt ihn wieder her. */
+export function snapshotQuarantine(): () => void {
+  const before = pending
+  const stored = JSON.stringify(readQuarantine())
+  return () => {
+    pending = before
+    try {
+      if (stored === '[]') localStorage.removeItem(QUARANTINE_KEY)
+      else localStorage.setItem(QUARANTINE_KEY, stored)
+    } catch {
+      /* Der frühere Stand war kleiner; ohne Speicher gibt es nichts zurückzustellen. */
+    }
+  }
+}
+
 /** Schreibt die Ablage neu; `change` gibt je Eintrag den neuen zurück, oder null zum Entfernen. */
 function rewrite(change: (e: Quarantined) => Quarantined | null): void {
   const run = <E extends SetAside>(list: E[]) => list.map((e) => change(e as unknown as Quarantined) as unknown as E).filter((e) => e != null)
