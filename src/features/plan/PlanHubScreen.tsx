@@ -30,6 +30,7 @@ import { PlanLockedNotice } from './PlanLockedNotice'
 import { WithheldPlanNote } from '@/features/plan/WithheldPlanNote'
 import { lockedPlan, openPlan } from '@/domain/selfMadePlan'
 import { localDay } from '@/domain/diary'
+import { testThumbImage } from '@/data/testImages'
 
 /**
  * Training-Hub (Tab «Training», bis 13.10.2026 «Plan»): in drei Sekunden
@@ -97,6 +98,7 @@ export function PlanHubScreen() {
           <div className="mb-5">
             <TrainingHero
               testId="hub-start-card"
+              fallback={testThumbImage('back_squat_1rm')}
               to={todays ? '/plan/heute?auto=1' : '/plan/start'}
               go={todays ? t('planHub.start') : t('quickStart.start')}
               goTestId={todays ? 'hub-go' : 'hub-start-training'}

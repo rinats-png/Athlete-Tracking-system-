@@ -20,6 +20,7 @@ import { selectableClockIds } from '@/features/workout/ClockFormats'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
+import { PhotoTile } from '@/features/shared/PhotoTile'
 
 /**
  * Suche: Sportart, Test, Training oder Trainingsziel (`domain/search.ts`).
@@ -228,6 +229,13 @@ export function SearchScreen() {
           />
         </span>
       </label>
+
+      {!active && (
+        <div className="mb-3 grid grid-cols-2 gap-3">
+          <PhotoTile image="run_5k" title={t('search.focus.endurance')} testId="search-tile-endurance" onClick={() => setParam('ziel', 'endurance')} className="min-h-[112px]" />
+          <PhotoTile image="back_squat_1rm" title={t('search.focus.max_strength')} testId="search-tile-strength" onClick={() => setParam('ziel', 'max_strength')} className="min-h-[112px]" />
+        </div>
+      )}
 
       <p className="label-tag mb-1.5">{t('search.focusLabel')}</p>
       <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('search.focusLabel')} data-testid="search-foci">

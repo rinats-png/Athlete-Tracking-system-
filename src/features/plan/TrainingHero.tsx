@@ -11,7 +11,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
  * dem Motiv der eigenen Sportart; ohne Motiv trägt die Fläche allein.
  * `goInnerTestId` hält eine zweite Prüfkennung an derselben Taste.
  */
-export function TrainingHero({ chip, title, sub, to, go, testId, goTestId, goInnerTestId, titleAs: Title = 'h2' }: {
+export function TrainingHero({ chip, title, sub, to, go, testId, goTestId, goInnerTestId, titleAs: Title = 'h2', fallback }: {
   chip: ReactNode
   title: ReactNode
   sub?: ReactNode
@@ -21,13 +21,15 @@ export function TrainingHero({ chip, title, sub, to, go, testId, goTestId, goInn
   goTestId?: string
   goInnerTestId?: string
   titleAs?: 'h1' | 'h2'
+  /** Motiv, wenn die Sportart keines hat. */
+  fallback?: string | null
 }) {
   const { data } = useAppData()
   const disciplineId = data.profile.disciplineId ?? null
   const art = heroArt(disciplineId, disciplineById(disciplineId)?.categoryId ?? null)
   return (
     <div data-testid={testId} className="sport-hero">
-      {art && <img src={art.dark} alt="" decoding="async" className="sport-hero__img" />}
+      {(art?.dark ?? fallback) && <img src={art?.dark ?? fallback!} alt="" decoding="async" className="sport-hero__img" />}
       <p className="hero-chip">{chip}</p>
       <div className="hero-copy">
         <div className="sm:max-w-[26rem]">

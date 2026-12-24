@@ -295,6 +295,7 @@ export function TestDayScreen() {
               </button>
             </PhotoCard>
             <h2 className="section-title mt-4 mb-2">{t('testDay.steps.title')}</h2>
+            <p className="mb-2 text-[13px] leading-snug text-ink-secondary">{t('testDay.intro')}</p>
             <ol className="panel divide-y divide-line px-4">
               {(['day', 'people', 'stations'] as const).map((step, n) => (
                 <li key={step} className="flex min-h-14 items-center gap-3 py-3">

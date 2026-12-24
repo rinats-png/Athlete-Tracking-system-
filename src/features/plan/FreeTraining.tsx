@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronRight, Minus, Plus, X } from 'lucide-react'
+import { ArrowRight, BookOpen, ChevronRight, Dumbbell, Minus, PenLine, Plus, Search, X } from 'lucide-react'
 import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -41,10 +41,7 @@ import { MAX_SETS_PER_EXERCISE } from '@/domain/setLog'
 import { useLockBlocks } from '@/features/plan/useLockBlocks'
 import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
-import { useLocale } from '@/features/shared/useLocale'
-import { TrainingHero } from '@/features/plan/TrainingHero'
-import { exerciseByKey } from '@/data/exercises'
-import { pick } from '@/i18n/pick'
+import { RecentWorkouts } from '@/features/plan/RecentWorkouts'
 
 /**
  * Freies Training: Einheiten ohne Termin im Plan (`domain/freeSession.ts`).
@@ -77,6 +74,7 @@ export function FreeCatalogScreen() {
   const { exercises, index } = useLibrary()
   const [planId, setPlanId] = useState<string | null>(null)
   const [week, setWeek] = useState(1)
+  const [query, setQuery] = useState('')
   const weeks = usePlanWeeks(planId ?? undefined)
   // Regel 11: nur Pläne, die im aktuellen Modus nutzbar sind — dieselbe
   // Sperre wie in der Bibliothek, sonst liesse sich hier eine Einheit aus
@@ -97,6 +95,13 @@ export function FreeCatalogScreen() {
   return (
     <div data-testid="free-catalog">
       <ScreenHeader eyebrow={t('start.title')} title={t('free.catalogTitle')} intro={plans.length > 0 ? t('free.catalogIntro') : undefined} />
+      {plans.length > 0 && !plan && (
+        <label className="relative mb-3 block">
+          <span className="sr-only">{t('free.catalogSearch')}</span>
+          <Search size={18} aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-ink-muted" />
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('free.catalogSearch')} data-testid="free-catalog-search" className={cn(field, 'mt-0 min-h-[52px] rounded-pill pl-10')} />
+        </label>
+      )}
       {plans.length > 0 && <UnreviewedBanner />}
       {plans.length === 0 ? (
         <div data-testid="free-catalog-none">
@@ -104,8 +109,8 @@ export function FreeCatalogScreen() {
           <Link to="/plan/frei/neu" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('start.build')}</Link>
         </div>
       ) : !plan ? (
-        <ul className="divide-y divide-line border-y border-line">
-          {plans.map((p) => (
+        <ul className="panel divide-y divide-line px-4">
+          {plans.filter((p) => p.title.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())).map((p) => (
             <li key={p.plan_id}>
               <button type="button" onClick={() => { setPlanId(p.plan_id); setWeek(1) }} data-testid={`free-plan-${p.plan_id}`} className="flex min-h-16 w-full items-center gap-3 py-3 text-left">
                 <Thumb src={goalImage(p.goal)} />
@@ -274,27 +279,28 @@ export function FreeBuildScreen() {
   )
 }
 
-/** Ohne gewählte Einheit: eine Karte mit einer Taste, darunter die letzten eingetragenen Einheiten (nur lesen). */
+/** Ohne gewählte Einheit: was gilt, die zwei Wege, eine Haupttaste, darunter die letzten Einheiten. */
 function FreeEmpty() {
   const { t } = useTranslation()
-  const locale = useLocale()
-  const { workouts } = useAppData()
-  const recent = [...workouts].sort((a, b) => b.day.localeCompare(a.day) || b.createdAt.localeCompare(a.createdAt)).slice(0, 3)
   return (
-    <div data-testid="free-empty" className="pt-2 lg:max-w-[720px]">
-      <TrainingHero titleAs="h1" chip={t('quickStart.freeLabel')} title={t('free.eyebrow')} sub={t('free.lost')} to="/plan/start" go={t('start.title')} />
-      {recent.length > 0 && (
-        <RowGroup flat className="mt-6" testId="free-recent" title={t('free.recent')} action={<Link to="/training" className="inline-flex min-h-11 items-center text-[14px] font-semibold text-accent-text">{t('free.allLog')}</Link>}>
-          {recent.map((w) => (
-            <Row
-              key={w.id}
-              lead={<span className="grid w-[57px] shrink-0 place-items-center [--cutout-glow:radial-gradient(closest-side,light-dark(transparent,rgb(255_255_255/0.34)),light-dark(transparent,rgb(255_255_255/0.14))_72%,transparent)] min-[360px]:w-[66px]"><RowThumb image={w.exercises.map((x) => exerciseThumbImage(x.exerciseKey)).find(Boolean)} /></span>}
-              title={w.title || w.exercises.slice(0, 2).map((e) => pick(exerciseByKey(e.exerciseKey)?.name, locale) ?? e.customName).filter(Boolean).join(' · ') || t('training.untitled')}
-              sub={`${new Date(`${w.day}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' })} · ${t('free.count', { n: w.exercises.length })}`}
-            />
-          ))}
-        </RowGroup>
-      )}
+    <div data-testid="free-empty" className="mx-auto w-full max-w-[720px]">
+      <ScreenHeader eyebrow={t('start.title')} title={t('free.eyebrow')} />
+      <div className="panel flex items-start gap-3 p-4">
+        <RowThumb><Dumbbell aria-hidden /></RowThumb>
+        <div className="min-w-0">
+          <h2 className="text-[16px] font-semibold">{t('free.noneTitle')}</h2>
+          <p className="mt-0.5 text-[14px] leading-snug text-ink-secondary">{t('free.lost')}</p>
+        </div>
+      </div>
+      <RowGroup className="mt-3">
+        {!off() && <Row to="/plan/programme" testId="free-ready" lead={<RowThumb><BookOpen aria-hidden /></RowThumb>} title={t('planHub.empty.ready')} />}
+        <Row to="/plan/frei/neu" testId="free-self" lead={<RowThumb><PenLine aria-hidden /></RowThumb>} title={t('start.build')} sub={t('start.buildSub')} />
+      </RowGroup>
+      <Link to="/plan/start" className="k-action mt-3 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-pill px-6 py-2 text-center text-[15px] font-semibold">
+        {t('start.title')}
+        <ArrowRight size={18} aria-hidden className="shrink-0" />
+      </Link>
+      <RecentWorkouts testId="free-recent" />
     </div>
   )
 }

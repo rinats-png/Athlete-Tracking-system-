@@ -734,7 +734,8 @@
       "missing": "The data processing agreement has not been accepted yet. Anyone managing athletes in KYDON needs it (Art. 28 GDPR).",
       "outdated": "The data processing agreement has a new version.",
       "open": "Read and accept the agreement"
-    }
+    },
+    "tools": "Tools"
   },
   "coach": {
     "title": "Athletes you coach",
@@ -4463,7 +4464,8 @@
     "closed": "closed",
     "partial": "{{measured}} measured at the end of the block, {{open}} still open.",
     "note": "A measurement only counts once it exists after the block ends; “open” means not measured, never bad. “Better” or “worse” only appears where the change is larger than your typical measurement error.",
-    "link": "Long-term development"
+    "link": "Long-term development",
+    "measurements": "Your measurements"
   },
   "exlib": {
     "title": "Exercise library",
@@ -4575,7 +4577,8 @@
     "background": "Background: structure, rules, sources",
     "replaceButton": "Start this plan instead",
     "replaceConfirm": "Yes, switch",
-    "replaceNote": "Your current plan ends and stays available to view."
+    "replaceNote": "Your current plan ends and stays available to view.",
+    "search": "Find a plan"
   },
   "adapt": {
     "title": "Adjust training",
@@ -4833,7 +4836,9 @@
     "warmupAbout": "Moving exercises, one set each without rest, one-sided ones per side. They count as warm-up, not as working sets. The selection and repetitions are our own suggestion.",
     "recent": "Recently trained",
     "allLog": "Training log",
-    "count": "Exercises: {{n}}"
+    "count": "Exercises: {{n}}",
+    "noneTitle": "No session selected yet",
+    "catalogSearch": "Search the catalogue"
   },
   "storage": {
     "newerTitle": "Newer KYDON version detected",

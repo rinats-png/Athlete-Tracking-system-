@@ -734,7 +734,8 @@
       "missing": "De verwerkersovereenkomst is nog niet aanvaard. Wie atleten in KYDON beheert, heeft haar nodig (art. 28 AVG).",
       "outdated": "De verwerkersovereenkomst heeft een nieuwe versie.",
       "open": "Overeenkomst lezen en aanvaarden"
-    }
+    },
+    "tools": "Hulpmiddelen"
   },
   "coach": {
     "title": "Atleten die je traint",
@@ -4463,7 +4464,8 @@
     "closed": "afgesloten",
     "partial": "{{measured}} metingen aan het einde van het blok, {{open}} nog open.",
     "note": "Een meting telt pas als ze na het einde van het blok bestaat; “open” betekent niet gemeten, nooit slecht. “Beter” of “slechter” staat er alleen als de verandering groter is dan je typische meetfout.",
-    "link": "Ontwikkeling op lange termijn"
+    "link": "Ontwikkeling op lange termijn",
+    "measurements": "Je metingen"
   },
   "exlib": {
     "title": "Oefeningenbibliotheek",
@@ -4575,7 +4577,8 @@
     "background": "Achtergrond: opbouw, regels, bronnen",
     "replaceButton": "Dit plan in plaats daarvan starten",
     "replaceConfirm": "Ja, wisselen",
-    "replaceNote": "Je huidige plan stopt en blijft zichtbaar."
+    "replaceNote": "Je huidige plan stopt en blijft zichtbaar.",
+    "search": "Schema zoeken"
   },
   "adapt": {
     "title": "Training aanpassen",
@@ -4833,7 +4836,9 @@
     "warmupAbout": "Bewegende oefeningen, elk één set zonder rust, eenzijdige per kant. Ze tellen als warming-up, niet als werksets. De keuze en de herhalingen zijn ons eigen voorstel.",
     "recent": "Recent getraind",
     "allLog": "Trainingslog",
-    "count": "Oefeningen: {{n}}"
+    "count": "Oefeningen: {{n}}",
+    "noneTitle": "Nog geen training gekozen",
+    "catalogSearch": "Catalogus doorzoeken"
   },
   "storage": {
     "newerTitle": "Nieuwere KYDON-versie gevonden",

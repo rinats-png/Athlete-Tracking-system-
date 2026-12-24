@@ -1,4 +1,5 @@
 import { PersonName } from './PersonName'
+import { splitCode } from './nameCode'
 import { useAthleteNames } from './useAthleteNames'
 import { RosterFilter } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
@@ -41,6 +42,7 @@ export function AthleteSwitcher() {
   if (role !== 'coach') return null
   const active = athletes.find((a) => a.id === activeAthleteId)
   const label = (athlete: (typeof athletes)[number]) => (both && isOwnProfile(athlete) ? t('auth.area.own') : nameOf(athlete.id))
+  const shown = active ? label(active) : t('coach.unnamed')
 
   return (
     <div className="relative min-w-0">
@@ -53,11 +55,11 @@ export function AthleteSwitcher() {
       >
         {/* Kürzel wie im Profilkreis; kein <span>, der Name bleibt der einzige. */}
         <i aria-hidden className="grid size-[2.6em] shrink-0 place-items-center rounded-pill bg-[var(--k-deep)] text-[11.5px] font-bold text-[var(--k-deep-ink)] not-italic max-[359px]:hidden">
-          {initials(active ? label(active) : '') || <Users size={14} />}
+          {initials(active ? shown : '') || <Users size={14} />}
         </i>
-        {/* Zwei Zeilen statt «Alex …»: wer gemessen wird, muss auch bei gleichem Vornamen lesbar sein. */}
+        {/* Höchstens zwei Zeilen. Mit Kennung: Name in einer, Kennung in eigener, nie begrenzter Zeile. */}
         <span className="min-w-0 py-1 text-left leading-tight [overflow-wrap:anywhere] line-clamp-2">
-          <PersonName name={active ? label(active) : t('coach.unnamed')} />
+          <PersonName name={shown} clip={splitCode(shown)[1] !== ''} />
         </span>
         <ChevronDown size={14} className="shrink-0 text-ink-muted" aria-hidden />
       </button>

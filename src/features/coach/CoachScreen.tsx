@@ -45,8 +45,16 @@ export function CoachScreen() {
           <DpaNotice />
           <CoachLimitLine />
           <AddAthleteButton className="mb-3 w-full sm:w-auto" />
+          {/* Erst die Personen, wie in der Vorlage; die Werkzeuge folgen und sind von hier mit einem Tipp erreichbar. */}
+          <a href="#werkzeuge" className="mb-2 ml-0 flex min-h-11 w-fit items-center text-[14px] font-semibold text-accent-text underline underline-offset-4 sm:ml-3 sm:inline-flex">
+            {t('coachDash.tools')}
+          </a>
+          <CoachDashboard locale={locale} />
+          <div className="mt-6">
+            <CoachSignals />
+          </div>
           {/* Werkzeuge: alle sichtbar, keine seitlich versteckten (Audit 16) — als Zeilen über die ganze Breite. */}
-          <nav aria-label={t('coachDash.title')} className="panel mb-3 divide-y divide-line px-4 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:divide-y-0">
+          <nav id="werkzeuge" aria-label={t('coachDash.tools')} className="panel mb-3 scroll-mt-24 divide-y divide-line px-4 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:divide-y-0">
             {TOOLS.map(([to, key, Icon]) => (
               <Row key={to} to={to} lead={<RowThumb><Icon aria-hidden /></RowThumb>} title={t(key)} />
             ))}
@@ -56,8 +64,6 @@ export function CoachScreen() {
             {t('teamHub.manage')}
             <ChevronRight size={16} aria-hidden />
           </Link>
-          <CoachSignals />
-          <CoachDashboard locale={locale} />
         </>
       ) : (
         <EmptyState

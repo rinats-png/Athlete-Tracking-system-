@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Camera, Dumbbell, Footprints, Hourglass, Timer } from 'lucide-react'
 import { openQuickTimer } from '@/lib/quickTimer'
+import { PhotoTile } from '@/features/shared/PhotoTile'
 
 /**
  * Sofort los — ohne Plan (Mockup Variante A): Kraft frei, Lauf, Runden,
@@ -15,6 +16,9 @@ const ITEMS = [
   { key: 'clock', to: '/plan/uhr', icon: Timer },
   { key: 'camera', to: '/plan/kamera', icon: Camera },
 ] as const
+
+/** Im Bereich Training stehen Lauf und Runden wie in der Vorlage als Bildkacheln vorn. */
+const PHOTO: Record<string, string | undefined> = { run: 'run_5k', clock: 'combat_rounds' }
 
 export default QuickStarts
 
@@ -30,8 +34,15 @@ export function QuickStarts({ className = '', tiles = false }: { className?: str
   return (
     <section aria-label={t('quickStart.title')} className={className} data-testid="quick-starts">
       <p className="section-title mb-2.5">{t('quickStart.title')}</p>
+      {tiles && (
+        <div className="mb-2 grid grid-cols-2 gap-2">
+          {ITEMS.filter((i) => PHOTO[i.key]).map(({ key, to }) => (
+            <PhotoTile key={key} to={to} testId={`quick-${key}`} image={PHOTO[key]!} title={t(`quickStart.${key}`)} className="min-h-[132px]" />
+          ))}
+        </div>
+      )}
       <ul className={tiles ? 'grid grid-cols-2 gap-2 [&>li:last-child]:col-span-2' : 'grid grid-cols-5 gap-2 max-[359px]:grid-cols-6 max-[359px]:[&>li]:col-span-2 max-[359px]:[&>li:nth-child(n+4)]:col-span-3'}>
-        {ITEMS.map(({ key, to, icon: Icon }) => (
+        {ITEMS.filter((i) => !tiles || !PHOTO[i.key]).map(({ key, to, icon: Icon }) => (
           <li key={key}>
             <Link to={to} data-testid={`quick-${key}`} className={tile}>
               {mark(Icon)}

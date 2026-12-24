@@ -3,7 +3,7 @@ import { ReviewMark } from '@/features/plan/ReviewMark'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, Search } from 'lucide-react'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { withheldReason } from '@/domain/withheldPlans'
@@ -40,6 +40,7 @@ export function ProgramLibraryScreen() {
   const { discipline, name: sport } = useMySport()
   const [goal, setGoal] = useState<string | null>(null)
   const [fitting, setFitting] = useState(false)
+  const [query, setQuery] = useState('')
 
   const items = useMemo<Item[]>(() => {
     if (!index) return []
@@ -74,37 +75,41 @@ export function ProgramLibraryScreen() {
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
   if (!index) return <p className="text-[14px] text-ink-secondary" data-testid="lib-loading">{t('lib.loading')}</p>
 
-  const shown = items.filter((i) => (!goal || i.goal === goal) && (!fitting || i.fit === 'match' || i.fit === 'supports'))
+  const needle = query.trim().toLocaleLowerCase()
+  const shown = items.filter((i) => (!needle || i.title.toLocaleLowerCase().includes(needle)) && (!goal || i.goal === goal) && (!fitting || i.fit === 'match' || i.fit === 'supports'))
   const chip = (active: boolean) => cn('min-h-11 shrink-0 rounded-pill border px-4 text-[13px]', active ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line bg-surface-raised')
 
   return (
     <div data-testid="program-library">
       <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('prog.title')} />
-      <UnreviewedBanner />
+      <label className="relative mb-3 block">
+        <span className="sr-only">{t('prog.search')}</span>
+        <Search size={18} aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-ink-muted" />
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('prog.search')} data-testid="prog-search" className="block min-h-[52px] w-full rounded-pill border border-line bg-surface pr-4 pl-10 text-[16px]" />
+      </label>
       <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label={t('prog.goal')}>
         <button type="button" aria-pressed={goal == null && !fitting} onClick={() => { setGoal(null); setFitting(false) }} className={chip(goal == null && !fitting)} data-testid="prog-goal-all">{t('tpl.goal.all')}</button>
         {discipline && <button type="button" aria-pressed={fitting} onClick={() => setFitting(!fitting)} className={chip(fitting)} data-testid="prog-fitting">{t('fit.filter', { sport })}</button>}
         {goals.map((g) => <button key={g} type="button" aria-pressed={goal === g} onClick={() => setGoal(goal === g ? null : g)} className={chip(goal === g)} data-testid={`prog-goal-${g}`}>{t(`prog.goals.${g}`)}</button>)}
       </div>
+      <UnreviewedBanner />
       <p className="mb-2 text-[12px] text-ink-muted" data-testid="prog-count">{t('prog.count', { n: shown.length })}</p>
       {hidden && <p className="mb-3 text-[13px] text-ink-secondary" data-testid="prog-hidden">{t('planOff.programsHidden')}</p>}
-      <ul className="grid gap-3 lg:grid-cols-2">
+      <ul className={cn('panel grid px-4 lg:grid-cols-2 lg:gap-x-8', shown.length === 0 && 'hidden')}>
         {shown.map((i) => (
-          <li key={i.key}>
-            <Link to={i.to} data-testid={`prog-${i.key}`} className={cn('flex h-full flex-col gap-2 p-[18px]', i === shown[0] && i.fit === 'match' ? 'deep-card' : 'panel')}>
-              <span className="flex items-start gap-3.5">
-                <span className="grid w-[57px] shrink-0 place-items-center [--cutout-glow:radial-gradient(closest-side,light-dark(transparent,rgb(255_255_255/0.34)),light-dark(transparent,rgb(255_255_255/0.14))_72%,transparent)] min-[360px]:w-[66px]"><RowThumb image={goalImage(i.goal)} /></span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[17px] leading-tight font-bold tracking-[-0.015em] hyphens-auto [overflow-wrap:anywhere]">{i.title}</span>
-                  <span className="mt-1 block text-[13px] leading-snug text-ink-secondary">{i.meta}</span>
+          <li key={i.key} className="border-b border-line last:border-b-0">
+            <Link to={i.to} data-testid={`prog-${i.key}`} className="flex h-full items-center gap-3.5 py-3">
+              <span className="grid w-[57px] shrink-0 place-items-center [--cutout-glow:radial-gradient(closest-side,light-dark(transparent,rgb(255_255_255/0.34)),light-dark(transparent,rgb(255_255_255/0.14))_72%,transparent)] min-[360px]:w-[66px]"><RowThumb image={goalImage(i.goal)} /></span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[16px] leading-snug font-semibold tracking-[-0.01em] hyphens-auto [overflow-wrap:anywhere]">{i.title}</span>
+                <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary">{i.meta}</span>
+                {i.needs && <span className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-ink-muted"><span className="font-semibold">{t('prog.prerequisites')}:</span> {i.needs}</span>}
+                <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 empty:hidden">
+                  <FitTag fit={i.fit} sport={sport} testId={`prog-fit-${i.key}`} />
+                  {i.unreviewed && <ReviewMark state="unreviewed" testId={`prog-unreviewed-${i.key}`} />}
                 </span>
-                <ChevronRight size={18} aria-hidden className="mt-1 shrink-0 text-ink-muted" />
               </span>
-              {i.needs && <span className="line-clamp-2 text-[13px] leading-snug text-ink-secondary"><span className="font-semibold text-ink">{t('prog.prerequisites')}:</span> {i.needs}</span>}
-              <span className="flex flex-wrap items-center gap-x-3 gap-y-1 empty:hidden">
-                <FitTag fit={i.fit} sport={sport} testId={`prog-fit-${i.key}`} />
-                {i.unreviewed && <ReviewMark state="unreviewed" testId={`prog-unreviewed-${i.key}`} />}
-              </span>
+              <ChevronRight size={18} aria-hidden className="shrink-0 text-ink-muted" />
             </Link>
           </li>
         ))}
