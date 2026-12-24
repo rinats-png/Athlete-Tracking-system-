@@ -1,7 +1,9 @@
+import { entryOn } from '@/domain/diary'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, ChevronLeft, ChevronRight, Plus } from 'lucide-react'
+import { ArrowLeft, ChevronLeft, ChevronRight, Plus, BookOpen } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -20,7 +22,7 @@ import { pick } from '@/i18n/pick'
 export function CalendarScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data } = useAppData()
+  const { data, diary } = useAppData()
   const today = new Date()
   const [cursor, setCursor] = useState({ year: today.getFullYear(), month: today.getMonth() + 1 })
   const [selectedDay, setSelectedDay] = useState<string | null>(() => `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`)
@@ -42,6 +44,7 @@ export function CalendarScreen() {
   const day = selectedDay ? month.weeks.flat().find((d) => d.date === selectedDay) : null
   const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
 
+  const entry = entryOn(diary, selectedDay ?? todayKey)
   return (
     <>
       <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
@@ -128,6 +131,11 @@ export function CalendarScreen() {
             </ul>
           )}
         </Panel>
+      )}
+      {entry && entry.sessions.length > 0 && (
+        <RowGroup className="mt-4 max-w-2xl" testId="calendar-diary">
+          <Row to={`/tagebuch?tag=${entry.day}`} lead={<RowThumb><BookOpen aria-hidden /></RowThumb>} title={t('nav.short.dockDiary')} sub={t('calendar.sessions', { count: entry.sessions.length })} value={`${entry.sessions.reduce((sum, s) => sum + s.durationMin, 0)} min`} />
+        </RowGroup>
       )}
       {/* Das Tagebuch kennt keine kommenden Tage. */}
       {(!selectedDay || selectedDay <= todayKey) && (
