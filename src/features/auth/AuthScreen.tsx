@@ -118,9 +118,10 @@ export function AuthScreen({ onSignedIn }: { onSignedIn: (account: Account) => v
         // sonst stünde Schrift in einem Rahmen, den es nicht mehr gibt.
         className={`relative w-full max-w-[26rem] transition-opacity duration-700 ${
           leaving || !formed ? 'opacity-0' : 'opacity-100'
-        }`}
+        } ${formed ? '' : 'invisible'}`}
         // Solange die Fläche unsichtbar ist, ist sie auch nicht bedienbar:
         // ein Feld, in das man tippen kann, ohne es zu sehen, wäre eine Falle.
+        // Durchsichtig allein gilt Hilfsmitteln als sichtbar; was sie dort eintrügen, ginge verloren.
         inert={!formed || leaving}
         // Für Prüfungen und Aufnahmen: der Zustand des Übergangs ist von
         // aussen ablesbar, ohne auf eine Zeitspanne zu wetten.
