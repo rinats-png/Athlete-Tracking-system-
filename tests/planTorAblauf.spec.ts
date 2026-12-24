@@ -167,7 +167,9 @@ const nurEinTag = (page: Page) =>
     const a = data.athletes[0]
     const latest = new Map<string, { id: string; testSlug: string; performedAt: string }>()
     for (const r of [...a.results].sort((x: { performedAt: string }, y: { performedAt: string }) => x.performedAt.localeCompare(y.performedAt))) latest.set(r.testSlug, r)
-    a.results = [...latest.values()].flatMap((r) => [r, { ...r, id: `${r.id}-b`, performedAt: new Date(Date.parse(r.performedAt) - 3_600_000).toISOString() }])
+    // Feste Uhrzeiten: «eine Stunde davor» läge zwischen 0 und 1 Uhr am Vortag und wäre ein zweiter Messtag.
+    const um = (r: { performedAt: string }, zeit: string) => `${r.performedAt.slice(0, 10)}T${zeit}:00.000Z`
+    a.results = [...latest.values()].flatMap((r) => [{ ...r, performedAt: um(r, '12:00') }, { ...r, id: `${r.id}-b`, performedAt: um(r, '11:00') }])
     localStorage.setItem('kydon.data.v1', JSON.stringify(data))
   })
 
