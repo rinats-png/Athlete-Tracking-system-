@@ -12,7 +12,7 @@ Stufen: **offen**, **in Arbeit**, **gebaut** (vom Erbauer geprüft), **integrier
 | 004 | Diagnostik | Deine Termine | `/diagnostik/termine` | fehlt | offen |  |
 | 005 | Diagnostik | Sportprofil Judo | `/sport/:id` | fehlt | offen |  |
 | 006 | Diagnostik | Judo Performance Check | `/batterie/:slug` | fehlt | offen |  |
-| 007 | Diagnostik | Ergebnis der Griffkraftmessung |  | fehlt | in Arbeit | zuerst |
+| 007 | Diagnostik | Ergebnis der Griffkraftmessung | Ergebnisseite | fehlt | gebaut | zuerst |
 | 008 | Diagnostik | Tests auswählen | `/diagnostik/neu` | fehlt | offen |  |
 | 009 | Diagnostik | Abgeschlossener Testtag | `/diagnostik/:id` | fehlt | offen |  |
 | 010 | Diagnostik | Deine Ergebnisse | `/diagnostik/:id/abschluss` | fehlt | offen |  |
@@ -103,7 +103,7 @@ Stufen: **offen**, **in Arbeit**, **gebaut** (vom Erbauer geprüft), **integrier
 | 095 | Kamera & bewegung | Kalibrieren | `/plan/kamera/kalibrierung` | fehlt | offen |  |
 | 096 | Kamera & bewegung | Sprung per Kamera | `/plan/sprung` | fehlt | offen |  |
 | 097 | Kamera & bewegung | Geräteprüfung | `/profil/pruefmodus` | fehlt | offen |  |
-| 098 | Coach & team | Start für Coaches |  | gesehen | offen | zuerst |
+| 098 | Coach & team | Start für Coaches |  | gesehen | in Arbeit | zuerst |
 | 099 | Start & profil | Anmeldung |  | fehlt | offen |  |
 | 100 | Start & profil | Registrierung |  | fehlt | offen |  |
 | 101 | Start & profil | Ersteinrichtung | `/ (Einrichtung 1/6)` | fehlt | offen |  |
