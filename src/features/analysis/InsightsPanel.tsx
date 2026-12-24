@@ -87,7 +87,7 @@ export function InsightsPanel({
             <ul>
               {report.recommendations.slice(0, 6).map((recommendation, index) => (
                 <RecommendationRow
-                  key={`${recommendation.kind}-${recommendation.dimension ?? index}`}
+                  key={`${recommendation.kind}-${index}`}
                   recommendation={recommendation}
                   locale={locale}
                 />
