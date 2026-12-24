@@ -1,3 +1,4 @@
+import { notAborted } from '@/domain/protocolMatch'
 import { getTest, type TestDefinition } from '@/data/testCatalog'
 import { daysSince as measuredDaysAgo } from '@/domain/diary'
 import { disciplineById } from '@/data/sportProfiles'
@@ -120,7 +121,7 @@ export function diagnosticFocus(assessments: StoredAssessment[], results: Stored
   if (overdue) return { kind: 'retest', due: overdue }
   let latest: StoredResult | null = null
   for (const result of results) {
-    if (result.score == null || !getTest(result.testSlug)) continue
+    if (result.score == null || !getTest(result.testSlug) || !notAborted(result)) continue
     if (!latest || result.performedAt > latest.performedAt) latest = result
   }
   return latest ? { kind: 'state', result: latest } : { kind: 'first' }
@@ -152,7 +153,9 @@ export function nextTests(input: NextTestInput, asOf: Date = new Date()): NextTe
   const latestBySlug = new Map<string, StoredResult>()
   for (const result of scored) {
     const current = latestBySlug.get(result.testSlug)
-    if (!current || result.performedAt > current.performedAt) latestBySlug.set(result.testSlug, result)
+    // Ein Abbruch ersetzt keine Messung; gibt es nur Abbrüche, steht er mit Vorbehalt da.
+    const replaces = !current || (notAborted(result) !== notAborted(current) ? notAborted(result) : result.performedAt > current.performedAt)
+    if (replaces) latestBySlug.set(result.testSlug, result)
   }
 
   const out: NextTestSuggestion[] = []

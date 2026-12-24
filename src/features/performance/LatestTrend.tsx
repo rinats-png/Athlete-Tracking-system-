@@ -1,3 +1,4 @@
+import { latestStand } from '@/domain/protocolMatch'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { useMemo } from 'react'
@@ -34,7 +35,8 @@ export function trendOf(results: StoredResult[]): { last: StoredResult; series: 
     const series = comparableResults(results, candidate.testSlug)
     if (series.length >= 2) return { last: series[series.length - 1], series }
   }
-  return newest[0] ? { last: newest[0], series: [newest[0]] } : null
+  const last = latestStand(newest)
+  return last ? { last, series: [last] } : null
 }
 
 /**

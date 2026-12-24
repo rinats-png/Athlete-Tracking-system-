@@ -1,4 +1,6 @@
 import { levelText } from '@/features/shared/levelText'
+import { staerkenProfil } from '@/domain/staerken'
+import { provenStrength } from '@/domain/profilBezug'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -45,7 +47,9 @@ export function PerformanceScreen() {
   const covered = today.dimensions.filter((d) => d.status === 'referenced').length
   const oldest = today.dimensions.reduce<number | null>((acc, d) => (d.ageDays != null && (acc == null || d.ageDays > acc) ? d.ageDays : acc), null)
   const names = (slugs: string[]) => slugs.map((s) => pick(getTest(s)?.name, locale) ?? s).join(', ')
-  const best = today.strongest
+  // «Stärke» nur nach derselben Regel wie die Stärkenliste (`staerken.ts`): geprüfte Norm, oberes Viertel.
+  const proven = staerkenProfil({ profile, results }, new Date(), coachMaxAge).staerken
+  const best = provenStrength(today.strongest, proven, results, profile.disciplineId)
   const change = today.changes.find((c) => c.report.verdict === 'better' || c.report.verdict === 'worse') ?? null
   const nextTest = today.nextTest ? getTest(today.nextTest.slug) : null
 

@@ -13,7 +13,7 @@ import type { StoredResult } from '@/lib/store/localStore'
 import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { resultMark } from '@/domain/resultCaveats'
-import { incomparableReason } from '@/domain/protocolMatch'
+import { incomparableReason, latestStand } from '@/domain/protocolMatch'
 import { pick } from '@/i18n/pick'
 import { BigValue } from '@/features/shared/TestHead'
 
@@ -60,7 +60,7 @@ export function StartCard({ focus, nextSlug }: Props) {
     const { slug, lastPerformedAt, intervalDays } = focus.due
     chip = t('athleteToday.measure.retest.chip')
     title = testName(slug)
-    const last = data.results.filter((r) => r.testSlug === slug && r.score != null).sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
+    const last = latestStand(data.results.filter((r) => r.testSlug === slug && r.score != null).sort((a, b) => b.performedAt.localeCompare(a.performedAt)))!
     // Ein Wert unter Vorbehalt steht nicht allein auf der Hauptkarte.
     sub = resultMark(last)
       ? t('athleteToday.start.comeback.sub', { date: formatDate(lastPerformedAt, locale) })
@@ -68,6 +68,23 @@ export function StartCard({ focus, nextSlug }: Props) {
     to = `/tests/${slug}`
     go = t('athleteToday.measure.retest.go')
     children = interval(slug, intervalDays)
+  } else if (focus.kind === 'repeat') {
+    const { result } = focus
+    chip = t('athleteToday.start.aborted.chip')
+    title = t('athleteToday.start.aborted.title')
+    to = `/tests/${result.testSlug}`
+    go = t('athleteToday.measure.retest.go')
+    children = (
+      <>
+        <Link to={`/ergebnis/${result.id}`} aria-label={`${t('athleteToday.start.baseline.result')}: ${formatResultValue(result, locale, units)}`} className="mt-3 inline-flex min-h-11 items-center gap-1">
+          <BigValue result={result} className="text-[52px]" />
+          <ChevronRight size={20} aria-hidden />
+        </Link>
+        <p className="text-[15px] font-semibold">{testName(result.testSlug)}</p>
+        <p className="text-[13px] text-ink-secondary">{formatDate(result.performedAt, locale)} · {t('protocol.abortedShort')}</p>
+        {note(t('athleteToday.start.aborted.note'))}
+      </>
+    )
   } else if (focus.kind === 'baseline') {
     const { result, due } = focus
     const next = !due && nextSlug && nextSlug !== result.testSlug ? nextSlug : null

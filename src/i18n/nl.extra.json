@@ -1268,7 +1268,9 @@
       "notComparable": "Deze meting wordt met geen andere vergeleken.",
       "bestBetter": "Je beste waarde tot nu toe – en meetbaar beter dan je vergelijkingswaarde.",
       "conditions_equipment": "Ander of ontbrekend toestel dan eerder, daarom geen oordeel.",
-      "conditions_attempts": "Ander aantal pogingen dan eerder, daarom geen oordeel."
+      "conditions_attempts": "Ander aantal pogingen dan eerder, daarom geen oordeel.",
+      "notComparable_aborted": "Afgebroken meting: dit is geen uitgangswaarde en wordt met geen andere vergeleken. Meet de test opnieuw.",
+      "goalClose": "Doel bereikt, maar nipt: het verschil valt binnen de meetschommeling."
     }
   },
   "reminders": {
@@ -3252,7 +3254,7 @@
     "cards": {
       "strongest": "Grootste sterkte",
       "gap": "Open ten opzichte van de eis",
-      "change": "Grootste verandering",
+      "change": "Laatste aangetoonde verandering",
       "next": "Aanbevolen volgende test",
       "none": "Nog niet te bepalen.",
       "gapNote": "‘{{level}}’ in het huidige profiel",

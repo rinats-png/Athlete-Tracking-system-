@@ -1,3 +1,4 @@
+import { notAborted } from '@/domain/protocolMatch'
 import { coreSlugs, type Discipline } from '@/data/sportProfiles'
 import { MAX_REQUIRED_TESTS } from '@/data/coachSettings'
 import { EMPTY_MAX_AGE, resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
@@ -148,7 +149,7 @@ export function requiredTests(discipline: Pick<Discipline, 'tests'>, results: St
   return coreSlugs(discipline as Discipline)
     .slice(0, MAX_REQUIRED_TESTS)
     .map((slug) => {
-      const own = results.filter((r) => r.testSlug === slug && r.score != null)
+      const own = results.filter((r) => r.testSlug === slug && r.score != null && notAborted(r))
       const latest = own.reduce<string | null>((a, r) => (a == null || r.performedAt > a ? r.performedAt : a), null)
       const ageDays = latest ? Math.floor((asOf.getTime() - Date.parse(latest)) / DAY) : null
       const maxAgeDays = maxAgeFor(slug, overrides, settings)

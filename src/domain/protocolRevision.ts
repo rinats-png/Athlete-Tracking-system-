@@ -21,7 +21,7 @@ export function isOutdatedProtocol(result: Pick<StoredResult, 'testSlug' | 'prot
  * heraus. Gibt es nur ältere, bleiben sie — untereinander sind sie vergleichbar.
  */
 export function comparableByProtocol<T extends Pick<StoredResult, 'testSlug' | 'protocol'>>(results: T[]): T[] {
-  const renewed = new Set(results.filter((r) => revisedVersionOf(r.testSlug) != null && !isOutdatedProtocol(r)).map((r) => r.testSlug))
+  const renewed = new Set(results.filter((r) => revisedVersionOf(r.testSlug) != null && !isOutdatedProtocol(r) && !r.protocol?.abortReason?.trim()).map((r) => r.testSlug))
   return renewed.size === 0 ? results : results.filter((r) => !renewed.has(r.testSlug) || !isOutdatedProtocol(r))
 }
 

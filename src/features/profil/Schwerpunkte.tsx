@@ -1,3 +1,4 @@
+import { latestStand } from '@/domain/protocolMatch'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -36,7 +37,7 @@ export function Schwerpunkte({ compact = false, fold = false, className }: { com
   // Hält ein gemeldeter Rückgang an, darf hier nicht «kein belegter Rückschritt» stehen.
   const heldDown = [...new Set(results.map((r) => r.testSlug))].flatMap((slug) => {
     if (focus.regressions.some((r) => r.testSlug === slug)) return []
-    const latest = results.filter((r) => r.testSlug === slug && r.score != null).sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
+    const latest = latestStand(results.filter((r) => r.testSlug === slug && r.score != null).sort((a, b) => b.performedAt.localeCompare(a.performedAt)))
     const held = latest ? heldChange(results, latest) : null
     return held?.verdict === 'worse' ? [{ slug, held }] : []
   })

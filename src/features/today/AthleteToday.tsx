@@ -1,3 +1,4 @@
+import { latestStand } from '@/domain/protocolMatch'
 import { levelText } from '@/features/shared/levelText'
 import { lazy, Suspense, useMemo } from 'react'
 import { Link } from 'react-router-dom'
@@ -140,10 +141,10 @@ function TodayWithData({ today, focus, plan, block, locked, day }: {
   const goal = focus.kind === 'goal' ? null : openGoal({ results: data.results, goals: data.profile.testGoals, context: ratingContextOf(data.profile) })
   const singles = useMemo(() => {
     const newest = [...data.results].filter((r) => r.score != null && getTest(r.testSlug)).sort((a, b) => b.performedAt.localeCompare(a.performedAt))
-    const latest = newest.filter((r, i) => newest.findIndex((x) => x.testSlug === r.testSlug) === i)
+    const latest = newest.filter((r, i) => newest.findIndex((x) => x.testSlug === r.testSlug) === i).map((r) => latestStand(newest.filter((x) => x.testSlug === r.testSlug))!)
     // Die drei neuesten; dazu jede belegte Veränderung an einem älteren Test.
     const proven = new Set(recentChanges(data.results, Infinity, ratingContextOf(data.profile)).filter((c) => c.report.verdict === 'better' || c.report.verdict === 'worse').map((c) => c.result.id))
-    return latest.filter((r, i) => i < 3 || proven.has(r.id))
+    return latest.sort((a, b) => b.performedAt.localeCompare(a.performedAt)).filter((r, i) => i < 3 || proven.has(r.id))
   }, [data.results, data.profile])
   const shortDay = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', timeZone: 'UTC' })
   const strip = useMemo(() => weekStrip(day, block ? occurrences(block, day).map((o) => ({ date: o.date, done: o.done })) : null, workouts.map((w) => w.day)), [block, day, workouts])

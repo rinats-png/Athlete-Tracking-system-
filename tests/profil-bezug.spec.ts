@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { REFERENCES } from '../src/data/references'
-import { axisDevelopment } from '../src/domain/profilBezug'
+import { axisDevelopment, axisGoal, countReached, developmentRows, provenStrength, type GoalRow } from '../src/domain/profilBezug'
 import { protocolDeviationKey } from '../src/domain/protocolDeviation'
 import { selectForResult } from '../src/domain/referenceSelection'
 import type { StoredResult } from '../src/lib/store/localStore'
@@ -367,4 +367,24 @@ test('kein Vergleich mit abweichendem Ablauf erreicht Netz oder Gruppen-Heatmap'
   }
   expect(betroffen.length).toBeGreaterThan(0)
   expect(geprueft).toBeGreaterThan(0)
+})
+
+test('offenes Ziel ohne Anteil verschwindet nicht hinter einem erreichten; keine erfundene Zahl', () => {
+  const row = (testSlug: string, reached: boolean, percent: number | null) => ({ testSlug, axisIds: ['x'], progress: { reached, percent } }) as unknown as GoalRow
+  const g = axisGoal([row('a', true, 100), row('b', false, null)], 'x')
+  expect(g).toMatchObject({ percent: null, open: true, lead: { testSlug: 'b' } })
+  expect(countReached([g, { percent: 100, open: false }, { percent: null, open: false }])).toEqual({ judged: 2, hit: 1 })
+})
+
+test('ein abgebrochener Versuch ist im Entwicklungsnetz weder Stand noch Ausgangswert', () => {
+  const ab = result('grip_strength', 'gripKg', 9, '2026-04-01')
+  ab.protocol.abortReason = 'Schmerz'
+  const [row] = developmentRows([...RESULTS.filter((r) => r.testSlug === 'grip_strength'), ab] as unknown as StoredResult[], null, { sex: null, birthDate: null, disciplineIds: [] })
+  expect([row.baseline.score, row.current.score]).toEqual([50, 52])
+})
+
+test('«Stärke» nur mit Stärke aus einem Vergleich, wie in der Stärkenliste', () => {
+  const top = { axisId: 'keine' }
+  expect(provenStrength(top, [{ grundlage: 'ziel', testSlug: 'grip_strength' }], [], null)).toBeNull()
+  expect(provenStrength(top, [], [], null)).toBeNull()
 })

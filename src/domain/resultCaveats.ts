@@ -1,5 +1,5 @@
 import { SERIES_MAX_FLIGHT_S } from '@/domain/entryHints'
-import { hasTransitions, incomparableReason } from '@/domain/protocolMatch'
+import { hasTransitions, incomparableReason, notAborted } from '@/domain/protocolMatch'
 import { isOutdatedProtocol } from '@/domain/protocolRevision'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -17,11 +17,12 @@ export function resultCaveats(result: StoredResult): string[] {
 }
 
 /**
- * Kurzvermerk, der überall neben dem Wert steht, wo er gezeigt wird: nach
+ * Kurzvermerk, der überall neben dem Wert steht, wo er gezeigt wird: abgebrochen, nach
  * früherer Anleitung gemessen oder mit nichts vergleichbar (`incomparableReason`).
  * Der ausführliche Grund steht am Ergebnis.
  */
-export function resultMark(result: Pick<StoredResult, 'testSlug' | 'protocol' | 'values'>): 'protocol.outdatedShort' | 'protocol.notComparableShort' | null {
+export function resultMark(result: Pick<StoredResult, 'testSlug' | 'protocol' | 'values'>): 'protocol.abortedShort' | 'protocol.outdatedShort' | 'protocol.notComparableShort' | null {
+  if (!notAborted(result)) return 'protocol.abortedShort'
   if (isOutdatedProtocol(result)) return 'protocol.outdatedShort'
   return incomparableReason(result) ? 'protocol.notComparableShort' : null
 }

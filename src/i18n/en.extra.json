@@ -1268,7 +1268,9 @@
       "notComparable": "This measurement is not compared with any other.",
       "bestBetter": "Your best value so far – and measurably better than your reference value.",
       "conditions_equipment": "Different or missing equipment than before, so no verdict.",
-      "conditions_attempts": "A different number of attempts than before, so no verdict."
+      "conditions_attempts": "A different number of attempts than before, so no verdict.",
+      "notComparable_aborted": "Aborted measurement: it is not a baseline and is not compared with any other. Measure the test again.",
+      "goalClose": "Goal reached, but only just: the margin is within the measurement variation."
     }
   },
   "reminders": {
@@ -3252,7 +3254,7 @@
     "cards": {
       "strongest": "Biggest strength",
       "gap": "Open against the demand",
-      "change": "Biggest change",
+      "change": "Latest confirmed change",
       "next": "Recommended next test",
       "none": "Cannot be determined yet.",
       "gapNote": "“{{level}}” in the current profile",
