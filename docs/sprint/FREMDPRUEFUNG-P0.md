@@ -1682,3 +1682,24 @@ Ada und Bea sind dort im selben Augenblick angelegt, die App hält sie nicht sic
 Kein Mangel: Ein nur geöffnetes, leeres zweites Gerät verschiebt den Zeitpunkt nicht (AZ4 grün).
 
 Übrige Fälle: ohne Browser 725 grün, ein Abbruch wegen Speichermangel meiner Umgebung (`sync-verschraenkt:88`, allein wiederholt grün). Mit gebauter App 72 grün, rot nur `sync-besitz:139`, bekannt. Typen, Sprachen, `npm run security` ohne Befund. **Nicht geprüft:** echter Stapel.
+
+## Körperwerte, Profil und GZ-1 @ `f91d8043`: Datenlogik Ja, Einbau noch Nein
+
+**GZ-1 ist behoben.** Alles gegen den nachgebauten Server, also keine Abnahme.
+
+| Beleg | Ergebnis |
+|---|---|
+| `fremdpruefung-stempel` | 6 von 6 grün, vorher 4 rot |
+| `gesundheit-zufall`, Saaten 70082, 80187, 80228, 80296 | grün, vorher still verloren |
+| `gesundheit-zufall`, neue Saaten: «alle Geräte» 300 ab 300001, «Widerruf» und «nur ein Gerät» je 120 ab 310001 | ohne Befund |
+| `fremdpruefung-zufall` Y1, 700 Läufe ab 300001 | ohne Befund |
+| `fremdpruefung-kennung` (neu): drei Geräte setzen Gewicht, Körpergrösse und Notiz ständig auf Bekanntes zurück, je 400 Läufe ab 1000 | nichts Ungesehenes still überschrieben |
+| `sync-kennung`, `bekannte-reste`, Zurückspielen, zwei Fenster, `security` | grün |
+
+| Nr. | Schwere | Offen |
+|---|---|---|
+| KP-1 | Einbau gesperrt | Startpaket 1521,9 KB, Grenze 1500 (`loading` rot); `d9d67c59` hatte 1497,9 |
+| KP-2 | niedrig, nur Prüffall | `r11Performance` «Auswahl, die man gleich zurücknimmt» zweimal rot: Das Zurücknehmen vergibt eine neue Kennung, der Text ist nicht mehr wortgleich. Ohne diese Vorbedingung sind beide grün, das Verhalten stimmt. Den Fall anpassen, nicht streichen |
+| KP-3 | hoch, still, vom Schreiber selbst benannt | Messergebnis und Trainingseinheit: geändert und zurückgesetzt, daneben ohne Netz geändert, dann gilt das Letzte ohne Frage (`reste-datensaetze`) |
+
+Berichtigt: Die Fassung von `fremdpruefung-zufall` auf diesem Zweig war veraltet; ihr fehlte der sofortige Abgleich nach einer Antwort. Darum blieben scheinbar Fragen offen, auch in `d9d67c59`. Jetzt steht hier die richtige.

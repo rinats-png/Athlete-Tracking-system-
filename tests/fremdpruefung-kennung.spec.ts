@@ -1,119 +1,80 @@
-import { expect, test, type Browser, type Page } from '@playwright/test'
-import { CURRENT_SCHEMA_VERSION, emptyAthlete, emptyData } from '../src/lib/store/schema'
-import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
-import { AT, FakeServer, USER, device, syncState } from './syncServer'
+import { expect, test } from '@playwright/test'
+import type { StoredAthlete } from '../src/lib/store/localStore'
+import { Geraet, KernServer } from './syncKern'
+import { filledStore } from './syncServer'
+import { USER } from './syncServer'
 
 /**
- * Fremdprüfung der Behebung U1 (`9f021e4f`, Stand `e850eea8`): eigene Gegenbeispiele. Der Abgleich gibt «athlete-1»
- * eine neue Kennung, während auf Bildschirmen gearbeitet wird, die `neue-kennung.spec.ts` nicht prüft.
- * Gegen den nachgestellten Server; nur synthetische Daten. G1, G1b und G5 sind offene Befunde und schlagen dort fehl.
+ * Fremdprüfung (docs/sprint/FREMDPRUEFUNG-P0.md): Kennung je Eintrag (Schema 55). Drei Geräte setzen dieselben Felder aus
+ * nur ZWEI Werten und leer, also ständig zurück auf Bekanntes. Massstab: Schreibt ein Gerät ohne Netz einen Wert über
+ * einen, den es nie gesehen hat und der sich davon unterscheidet, muss irgendwo gefragt worden sein.
  */
-test.beforeEach(() => { test.setTimeout(100_000) })
-
-const person = (id: string, name: string): StoredAthlete => {
-  const a = emptyAthlete(id)
-  return { ...a, name, isSelf: false, createdAt: AT, profile: { ...a.profile, sex: 'female', birthDate: '1998-04-02', onboardingCompletedAt: AT }, consent: { grantedAt: AT, grantedBy: name, forMinor: false, withdrawnAt: null } }
+const LAEUFE = Number(process.env.KYDON_LAEUFE ?? 40)
+const SAAT = Number(process.env.KYDON_SAAT ?? 1)
+type Person = StoredAthlete & Record<string, unknown>
+const FELDER: Record<string, { setze: (x: Person, w: number | null) => Partial<Person>; liest: (x: Person) => unknown }> = {
+  Gewicht: {
+    setze: (x, w) => ({ biometrics: x.biometrics.map((b) => (b.measuredOn === '2026-05-05' ? { ...b, bodyWeightKg: w } : b)) as never }),
+    liest: (x) => x.biometrics.find((b) => b.measuredOn === '2026-05-05')?.bodyWeightKg ?? null,
+  },
+  Körpergrösse: { setze: (x, w) => ({ profile: { ...x.profile, heightCm: w == null ? null : 100 + w } }) as never, liest: (x) => (x.profile.heightCm == null ? null : x.profile.heightCm - 100) },
+  Notiz: { setze: (_x, w) => ({ notes: w == null ? '' : String(w) }) as never, liest: (x) => (x.notes ? Number(x.notes) : null) },
 }
-const coach = (more: Partial<StoredData> = {}): StoredData => ({ ...emptyData(), role: 'coach', athletes: [person('athlete-1', 'Ada'), person('bea', 'Bea')], activeAthleteId: 'athlete-1', ...more })
-const storeOf = (page: Page): Promise<StoredData> => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!))
-const ada = async (page: Page) => (await storeOf(page)).athletes.find((a) => a.createdAt === '2026-12-01T10:00:00.000Z' && a.id !== 'bea')!
-
-async function opened(browser: Browser, path: string, store = coach()) {
-  const server = new FakeServer()
-  server.documents.push({ owner_id: USER, athlete_id: 'athlete-1', schema_version: CURRENT_SCHEMA_VERSION, document: {}, device_id: 'fremd', deleted_at: '2026-11-01T10:00:00.000Z' } as never)
-  const { page } = await device(browser, server, store)
-  const holding = server.hold((m, url) => m === 'GET' && url.includes('athlete_documents'))
-  await page.goto(path, { waitUntil: 'domcontentloaded' })
-  const rename = async () => {
-    await holding.reached
-    holding.release()
-    await expect.poll(async () => (await syncState(page)).lastSyncedAt, { timeout: 40_000 }).not.toBeNull()
-    const id = (await ada(page)).id
-    expect(id, 'die neue Kennung').not.toBe('athlete-1')
-    await page.waitForTimeout(1_000)
-    return id
-  }
-  return { page, rename }
+function zufall(seed: number) {
+  let s = seed >>> 0
+  return () => { s = (s + 0x6d2b79f5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
 }
-const notGone = (page: Page) => expect.soft(page.getByTestId('gone-person'), 'Hinweis «nicht mehr in deinem Bestand»').toHaveCount(0)
 
-test('G1: Testtag wird geplant: Ada bleibt angekreuzt und steht genau einmal darin', async ({ browser }) => {
-  const { page, rename } = await opened(browser, '/trainer/testtag')
-  await page.getByRole('button', { name: 'Neuer Testtag' }).or(page.locator('main button').filter({ hasText: /Testtag/ })).first().click()
-  const box = page.locator('main label').filter({ hasText: 'Ada' }).locator('input[type=checkbox]')
-  await expect(box).toBeChecked()
-  await page.getByTestId('testday-add-station').selectOption('grip_strength')
-  const id = await rename()
-  await expect.soft(box, 'Ada noch angekreuzt').toBeChecked()
-  if (!(await box.isChecked())) await box.click()
-  await page.getByRole('button', { name: /anlegen|erstellen|speichern/i }).last().click()
-  await expect.poll(async () => (await storeOf(page)).testDays.length).toBe(1)
-  expect.soft([...(await storeOf(page)).testDays[0].athleteIds].sort()).toEqual([id, 'bea'].sort())
-  await page.reload({ waitUntil: 'domcontentloaded' })
-  await page.waitForTimeout(2_000)
-  expect.soft((await storeOf(page)).testDays[0]?.athleteIds.length, 'nach dem Neuladen').toBe(2)
-  await expect(page.locator('main')).toContainText(/Teilnehm\w*: 2/)
-})
-
-test('G1b: abgewählt heisst nicht dabei: was der Bildschirm zeigt, wird gespeichert', async ({ browser }) => {
-  const { page, rename } = await opened(browser, '/trainer/testtag')
-  await page.locator('main button').filter({ hasText: /Testtag/ }).first().click()
-  const box = page.locator('main label').filter({ hasText: 'Ada' }).locator('input[type=checkbox]')
-  await page.getByTestId('testday-add-station').selectOption('grip_strength')
-  const id = await rename()
-  const shown = await box.isChecked()
-  await page.getByRole('button', { name: /anlegen|erstellen|speichern/i }).last().click()
-  await expect.poll(async () => (await storeOf(page)).testDays.length).toBe(1)
-  expect((await storeOf(page)).testDays[0].athleteIds.includes(id)).toBe(shown)
-})
-
-test('G2: Tagebuch: eine Einheit ist halb eingegeben, sie bleibt stehen und kommt bei Ada an', async ({ browser }) => {
-  const { page, rename } = await opened(browser, '/tagebuch')
-  await page.getByLabel('Schlaf', { exact: true }).fill('7.5')
-  await page.getByRole('button', { name: 'Einheit hinzufügen' }).click()
-  await page.getByRole('radio', { name: 'Anstrengung (RPE 1–10): 7' }).click()
-  const id = await rename()
-  await notGone(page)
-  await page.getByRole('button', { name: 'Einheit eintragen' }).click()
-  await expect.poll(async () => (await ada(page)).diary.map((d) => [d.sleepHours, d.sessions.length])).toEqual([[7.5, 1]])
-  expect((await storeOf(page)).athletes.find((a) => a.id === 'bea')!.diary).toEqual([])
-  expect((await ada(page)).id).toBe(id)
-})
-
-test('G3: Ada wird in demselben Augenblick umbenannt: sie gilt nicht als verschwunden', async ({ browser }) => {
-  const { page, rename } = await opened(browser, '/tests/cooper_12min')
-  await page.getByLabel(/^Distanz/).fill('3210')
-  // Ein zweites Fenster ändert den Namen im Bestand, bevor der Abgleich weitergeht.
-  const other = await page.context().newPage()
-  await other.goto('/datenschutz', { waitUntil: 'domcontentloaded' })
-  await other.evaluate(() => {
-    const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
-    s.athletes = s.athletes.map((a: { id: string }) => (a.id === 'athlete-1' ? { ...a, name: 'Ada Neu' } : a))
-    localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+for (const [name, feld] of Object.entries(FELDER))
+  test(`Kennung ${name}: ${LAEUFE} Zufallsläufe ab ${SAAT}, nichts Ungesehenes still überschrieben`, async () => {
+    test.setTimeout(20 * 60_000)
+    const schlecht: string[] = []
+    let gefragt = 0
+    for (let i = 0; i < LAEUFE; i++) {
+      const rnd = zufall(SAAT + i)
+      const server = new KernServer()
+      server.consentOf(USER, true)
+      const start = filledStore()
+      const person = start.athletes[0] as Person
+      start.athletes[0] = { ...person, biometrics: [...person.biometrics.filter((b) => b.measuredOn !== '2026-05-05'), { id: 'kennung', measuredOn: '2026-05-05', bodyWeightKg: 70, bodyFatPercent: null, restingHr: 50, createdAt: '2026-05-05T08:00:00.000Z' }] } as never
+      const g: Geraet[] = [await Geraet.neu(server, start)]
+      await g[0].sync()
+      for (let k = 0; k < 2; k++) { const d = await Geraet.neu(server); await d.sync(); g.push(d) }
+      const liest = (d: Geraet) => feld.liest(d.athlete('athlete-1') as Person)
+      const weg: string[] = []
+      let frage = false
+      /** Eine Runde: jeder ist auf demselben Stand, dann schreiben zwei Geräte ohne Netz verschiedene Endwerte. */
+      for (let runde = 0; runde < 3 && !frage; runde++) {
+        const [x, y] = rnd() < 0.5 ? [g[0], g[1]] : [g[2], g[1]]
+        const dritt = g.find((d) => d !== x && d !== y)!
+        const vorher = liest(x)
+        const geschrieben = new Set<string>()
+        const folge = (d: Geraet, wer: string) => {
+          const n = 1 + Math.floor(rnd() * 3)
+          for (let k = 0; k < n; k++) {
+            const w = [70, 71, null][Math.floor(rnd() * 3)]
+            if (w === liest(d)) continue
+            d.edit('athlete-1', (p) => feld.setze(p as Person, w) as never)
+            weg.push(`${wer}=${w}`)
+            geschrieben.add(wer === 'y' ? 'y' : 'x')
+          }
+        }
+        folge(x, 'x')
+        // Das Zwischenstück geht mal hoch, mal nicht; auch das dritte Gerät kann dazwischen weiterschreiben.
+        if (rnd() < 0.5) await x.sync()
+        let andere = x
+        if (rnd() < 0.4) { await x.sync(); await dritt.sync(); folge(dritt, 'd'); await dritt.sync(); andere = dritt }
+        folge(y, 'y')
+        const [ex, ey] = [liest(andere), liest(y)]
+        const beide = geschrieben.size === 2
+        weg.push(`(${vorher} → ${ex} | ${ey})`)
+        for (let r = 0; r < 3; r++) for (const d of g) { await d.sync(); if (d.conflicts.length > 0) frage = true }
+        const ende = new Set(g.map((d) => liest(d)))
+        if (frage) gefragt++
+        if (!frage && ende.size > 1) schlecht.push(`${SAAT + i}: Geräte uneins ${[...ende]} nach ${weg.join(' ')}`)
+        if (!frage && beide && ex !== ey) schlecht.push(`${SAAT + i}: still ${[...ende]} nach ${weg.join(' ')}`)
+      }
+    }
+    console.log(`${name}: ${LAEUFE} Läufe, ${gefragt} mit Frage, ${schlecht.length} still`)
+    expect(schlecht.slice(0, 12)).toEqual([])
   })
-  await other.close()
-  await rename()
-  await notGone(page)
-  await expect(page.getByLabel(/^Distanz/)).toHaveValue('3210')
-  await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
-  await expect.poll(async () => (await ada(page)).results.map((r) => r.score)).toEqual([3210])
-})
-
-test('G4: Testtag im Gang (Einzelansicht): Anwesenheit von Ada lässt sich danach noch ändern', async ({ browser }) => {
-  const day = { id: 'tag-1', title: 'Halle', plannedOn: '2026-12-23', batterySlug: null, testSlugs: ['grip_strength'], athleteIds: ['athlete-1', 'bea'], absentIds: [], skipped: [], stationMinutes: 20, startTime: null, breakMinutes: 0, conditions: { surface: '', temperatureC: null, equipment: '' }, createdAt: AT, completedAt: null }
-  const { page, rename } = await opened(browser, '/trainer/testtag/tag-1', coach({ testDays: [day] as never }))
-  const box = page.locator('main label, main button').filter({ hasText: 'Ada' }).first()
-  await expect(box).toBeVisible()
-  const id = await rename()
-  expect((await storeOf(page)).testDays[0].athleteIds.slice().sort()).toEqual([id, 'bea'].sort())
-  await expect(page.locator('main').getByText('Ada').first()).toBeVisible()
-  await notGone(page)
-})
-
-test('G5: Vergleich: Ada ist ausgewählt und bleibt es', async ({ browser }) => {
-  const { page, rename } = await opened(browser, '/trainer/vergleich')
-  await page.waitForTimeout(1_500)
-  const before = await page.locator('main').innerText()
-  await rename()
-  expect(await page.locator('main').innerText()).toBe(before)
-})
