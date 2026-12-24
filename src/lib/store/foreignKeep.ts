@@ -53,7 +53,7 @@ export async function keepEntered(entry: Entering | null): Promise<'kept' | 'los
   const mine = kept?.copy.at === copy.at ? kept : null
   const earlier = mine?.data ?? (await unsentData(copy.at))
   const data = earlier ? withEntered(earlier, more) : more
-  const saved = copy.user !== '' && (await keepUnsent({ ...copy, count: entriesIn(data) }, data))
+  const saved = copy.user !== '' && (await keepUnsent({ ...copy, count: Math.max(1, entriesIn(data)) }, data))
   kept = { copy, data, saved: saved || (mine?.saved ?? false) }
   if (underway === copy) underway = null
   if (!saved) return 'lost'

@@ -9,7 +9,6 @@ import { backupNow, backupOwner, backupOwnerStale, clearBackup, clearBackupNewer
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
 import { isUntouched } from './placeholder'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
-import { exportAthlete, importAthlete } from '@/lib/store/handover'
 import type { HandoverOutcome } from '@/lib/store/handover'
 import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
@@ -404,9 +403,9 @@ export interface AppDataValue {
   testDays: StoredTestDay[]
   saveTestDay: (day: StoredTestDay) => void
   /** Einen einzelnen Athleten zur Übergabe ausgeben. Null, wenn es ihn nicht gibt. */
-  exportAthleteJson: (athleteId: string) => string | null
+  exportAthleteJson: (athleteId: string) => Promise<string | null>
   /** Einen übergebenen Athleten aufnehmen — ergänzend, nie ersetzend. */
-  importAthleteJson: (json: string) => HandoverOutcome
+  importAthleteJson: (json: string) => Promise<HandoverOutcome>
   deleteTestDay: (id: string) => void
   deleteAssessment: (id: string) => void
   resetAll: () => void
@@ -778,7 +777,8 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
         const theirs = latest()
         // Keine gemeinsame Person: Dort wurde alles gelöscht und neu begonnen. Das bleibt so.
         if (!own.athletes.some((a) => theirs.athletes.some((b) => a.id === b.id && a.createdAt === b.createdAt))) return
-        const data = join(own, theirs)
+        // Was hier geladen wurde, ist schon der Stand der älteren Fassung: Bekannt ist davon nichts.
+        const data = join(own, theirs, [])
         if (!data) return
         lastRawRef.current = readRaw()
         adoptData(data)
@@ -1941,8 +1941,13 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
         commitStore({ ...current, testDays: current.testDays.filter((d) => d.id !== id) })
       },
       // Aus einem Fenster, dessen Konto hier nicht mehr angemeldet ist, geht nichts hinaus; gefragt wird im Augenblick des Ausgebens.
-      exportAthleteJson: (athleteId) => (foreignHere() === 'window' ? null : exportAthlete(everyone(), athleteId)),
-      importAthleteJson: (json) => {
+      // Nachgeladen: der Start braucht die Übergabe nicht.
+      exportAthleteJson: async (athleteId) => {
+        const { exportAthlete } = await import('./handover')
+        return foreignHere() === 'window' ? null : exportAthlete(everyone(), athleteId)
+      },
+      importAthleteJson: async (json) => {
+        const { importAthlete } = await import('./handover')
         const outcome = importAthlete(json, latest())
         // Vor einem fremden Bestand nichts dazulegen: die Datei gehört nicht zu ihm.
         if (outcome.quarantine.length > 0 && !foreignHere()) void import('./quarantine').then((m) => m.keepInQuarantine(outcome.quarantine))

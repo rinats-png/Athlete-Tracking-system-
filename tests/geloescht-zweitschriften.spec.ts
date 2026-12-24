@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { withoutGone } from '../src/domain/gone'
 import { markDeletions } from '../src/domain/syncRecords'
+import { withEntered } from '../src/domain/unsent'
 import { joinOlder } from '../src/lib/store/foreignStore'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
@@ -80,6 +81,41 @@ test.describe('nach der Löschung noch eingetragen', () => {
   })
 })
 
+test.describe('Name, Notiz und Profil tragen keine Zeit', () => {
+  const beaMit = (tu: (a: Lose) => void, d = zwei()) => { const n = structuredClone(d); tu(n.athletes.find((a) => a.id === 'b2')); return n }
+  const alt = beaMit((a) => { a.notes = 'alt' })
+  test('hat dieser Reiter die Person schon so gesehen, gibt es keine Sicherung; auch nicht bei nachgehender Uhr', () => {
+    for (const at of [FRUEH, '2020-01-01T00:00:00.000Z']) {
+      expect(joinOlder(ohnePerson(alt, 'b2', at), alt, JETZT, [alt]).other).toBeNull()
+      expect(joinOlder(alt, ohnePerson(alt, 'b2', at), JETZT, [alt]).other).toBeNull()
+    }
+  })
+  test('nur der Name geändert: er steht in der Sicherung; bei nachgehender Uhr daneben nur die neue Messung', () => {
+    const neu = beaMit((a) => { a.name = 'Beatrix' }, mitMessung(alt, 'b2', messung('neu', 2600, SPAET)))
+    const { other } = joinOlder(ohnePerson(alt, 'b2', '2020-01-01T00:00:00.000Z'), neu, JETZT, [alt])
+    expect(other!.athletes[0].name).toBe('Beatrix')
+    expect(ids(other, 'b2')).toEqual(['neu'])
+  })
+  test('nie gesehen: im Zweifel eine Sicherung', () => {
+    expect(joinOlder(ohnePerson(alt, 'b2', FRUEH), alt, JETZT).other!.athletes[0].notes).toBe('alt')
+  })
+  test('die Sicherung wächst: spätere Angaben gelten, frühere bleiben', () => {
+    const eins = joinOlder(ohnePerson(alt, 'b2', FRUEH), beaMit((a) => { a.notes = 'eins'; a.profile.constraints = 'Knie' }), JETZT).other!
+    const zwei2 = joinOlder(ohnePerson(alt, 'b2', FRUEH), beaMit((a) => { a.notes = 'zwei' }), JETZT).other!
+    const a = withEntered(eins, zwei2).athletes[0]
+    expect([a.name, a.notes, a.profile.constraints]).toEqual(['Bea', 'zwei', 'Knie'])
+  })
+})
+
+test('jedes Fenster löscht eine andere der beiden Personen: keine kommt zurück, und beide Löschungen gelten weiter', () => {
+  const [ada] = zwei().athletes
+  const { data } = joinOlder(ohnePerson(zwei(), 'b2', FRUEH), ohnePerson(zwei(), ada.id, SPAET), JETZT)
+  expect(data.athletes.map((a) => [a.name, a.results.length])).toEqual([['', 0]])
+  expect([ada.id, 'b2']).not.toContain(data.athletes[0].id)
+  expect(data.activeAthleteId).toBe(data.athletes[0].id)
+  expect(data.deletions.map((m) => [m.id, m.gone]).sort()).toEqual([[ada.id, true], ['b2', true]].sort())
+})
+
 const KEY = 'kydon.data.v1'
 const abschrift = (page: Page, key: string): Promise<string> =>
   page.evaluate(async (key) => {
@@ -121,3 +157,44 @@ test('im Browser: aus der Zweitschrift der vorigen Fassung geht nur das Gelösch
   const left = JSON.parse(await abschrift(page, 'current'))
   expect([left.savedAt, left.data.athletes[0].results.map((r: Lose) => Object.values(r.values)[0])]).toEqual(['2026-12-01T00:00:00.000Z', [3100]])
 })
+
+for (const wann of ['daneben offen', 'erst beim nächsten Start'] as const)
+  test(`im Browser: ${wann}; was im älteren Fenster für eine gelöschte Person noch kam, liegt in einer einzigen Sicherung`, async ({ page, context }) => {
+    test.skip(process.env.KYDON_NO_SERVER === '1', 'braucht den Bau')
+    test.setTimeout(90_000)
+    await openGuest(page)
+    const messen = async (meter: number) => {
+      await page.goto('/tests/cooper_12min')
+      await page.getByLabel(/^Distanz/).fill(String(meter))
+      await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+      await expect.poll(() => page.evaluate((k) => localStorage.getItem(k), KEY)).toContain(String(meter))
+    }
+    await messen(3000)
+    await page.goto('/manifest.webmanifest')
+    const kennt = await page.evaluate((k) => {
+      const d = JSON.parse(localStorage.getItem(k)!)
+      const bea = { ...structuredClone(d.athletes[0]), id: '00000000-0000-4000-8000-0000000000b2', name: 'Bea', isSelf: false, results: [], createdAt: '2026-12-01T10:00:00.000Z' }
+      localStorage.setItem(k, JSON.stringify({ ...d, deletions: [{ area: 'person', id: bea.id, at: new Date().toISOString(), n: 1, gone: true }] }))
+      return { ...d, version: d.version - 1, athletes: [...d.athletes, bea] }
+    }, KEY)
+    await messen(3100)
+    // Die eigene Zweitschrift kennt die Löschung, bevor das ältere Fenster schreibt.
+    await page.waitForTimeout(2500)
+    if (wann !== 'daneben offen') await page.goto('/manifest.webmanifest')
+    const alt = await context.newPage()
+    await alt.goto('/manifest.webmanifest')
+    const listen = () => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.unsent.v1') ?? '[]') as { at: string }[])
+    for (const n of [1, 2, 3]) {
+      kennt.athletes[1].notes = `MARKE${n}`
+      kennt.athletes[1].results.push({ ...kennt.athletes[0].results[0], id: `00000000-0000-4000-8000-00000000010${n}`, score: 2000 + n, values: { distance_m: 2000 + n }, performedAt: new Date().toISOString(), createdAt: new Date().toISOString() })
+      await alt.evaluate(([k, d]) => localStorage.setItem(k, d), [KEY, JSON.stringify(kennt)])
+      if (wann !== 'daneben offen') await page.goto('/')
+      await expect.poll(async () => { const [c] = await listen(); return c ? abschrift(page, `unsent:${c.at}`) : '' }).toContain(`MARKE${n}`)
+      if (wann !== 'daneben offen') await page.goto('/manifest.webmanifest')
+    }
+    const copies = await listen()
+    expect(copies).toHaveLength(1)
+    const [bea] = JSON.parse(await abschrift(page, `unsent:${copies[0].at}`)).athletes
+    expect([bea.name, bea.results.length]).toEqual(['Bea', 3])
+    expect(await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!).athletes.length, KEY)).toBe(1)
+  })

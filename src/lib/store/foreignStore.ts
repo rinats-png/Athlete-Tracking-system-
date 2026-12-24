@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import type { StoredData } from './localStore'
 import type { AppMode } from './AppDataProvider'
 import { CURRENT_SCHEMA_VERSION, emptyAthlete, parseStoredData } from './schema'
-import { isWriteLocked, readRaw, saveData, type StoredAthlete } from './localStore'
-import { readEntering, writeEntering, type Entering } from './unsent'
+import { isWriteLocked, newId, readRaw, saveData, type StoredAthlete } from './localStore'
+import { readEntering, readUnsent, writeEntering, type Entering } from './unsent'
 import { foreignHere, onSyncStateChange, openTabFor, printOf, readSyncOwner, readSyncState } from '@/lib/supabase/syncState'
 import { storedUser } from '@/lib/supabase/session'
 import { applyRestore, defaultSelection, planRestore, type RestoreItem } from '@/domain/restore'
@@ -72,9 +72,31 @@ interface Kept {
   area: string
   entry: Entry
 }
-/** Die Einträge einer gelöschten Person, die jünger sind als ihre Löschung. */
-const keptOf = (from: StoredAthlete, at: string): Kept[] =>
-  LIST_AREAS.flatMap((area) => listOf(from, area).filter((e) => touched(e) > at && at >= from.createdAt).map((entry) => ({ from, area, entry })))
+/** Name, Notiz, Profil und Einstellungen einer Person, ohne was sich von selbst setzt. */
+const ownOf = (a: StoredAthlete): Map<string, string> =>
+  new Map([...fieldsOf('athlete', a as unknown as Entry), ...fieldsOf('profile', a.profile as unknown as Entry)].filter(([k]) => !BY_ITSELF.has(k)).map(([k, v]) => [k, hashOf(v)]))
+const BY_ITSELF = new Set(['consent', 'isSelf', 'onboardingCompletedAt', 'onboardingStep', 'locale'])
+/**
+ * Was an einer gelöschten Person nach ihrer Löschung noch eingetragen wurde.
+ *
+ * Name, Notiz und Profil tragen keine Zeit, und ging die Uhr beim Löschen nach,
+ * sagt auch die der Einträge nichts. Dann zählt, was dieser Reiter von der Person
+ * schon gesehen hat (`seen`): Steht es dort gleich, ist es nicht neu. Hat er sie
+ * nie gesehen, bleibt im Zweifel alles in der Sicherung.
+ */
+function keptOf(from: StoredAthlete, at: string, seen: StoredData[]): Kept[] {
+  const before = seen.flatMap((d) => d.athletes.filter((a) => a.id === from.id))
+  const late = at < from.createdAt
+  const kept: Kept[] = LIST_AREAS.flatMap((area) => {
+    const known = new Set(before.flatMap((a) => listOf(a, area).map(hashOf)))
+    return listOf(from, area).filter((e) => (late || touched(e) > at) && !known.has(hashOf(e))).map((entry) => ({ from, area, entry }))
+  })
+  const own = ownOf(from)
+  const same = (a: StoredAthlete) => hashOf([...own]) === hashOf([...ownOf(a)])
+  const blank = ownOf(emptyAthlete(from.id))
+  const added = before.length > 0 ? !before.some(same) : [...own].some(([k, v]) => k !== 'name' && v !== blank.get(k))
+  return added ? [...kept, { from, area: 'person', entry: {} as Entry }] : kept
+}
 
 /**
  * Den Stand eines Reiters mit älterer Fassung (`theirs`) in den hiesigen einarbeiten.
@@ -86,9 +108,10 @@ const keptOf = (from: StoredAthlete, at: string): Kept[] =>
  * Was nur er hat, kommt dazu; was er gelöscht hat, geht; was hier gelöscht oder
  * widerrufen ist, bleibt es. Steht derselbe Eintrag in zwei Fassungen da, bleibt
  * die hiesige, und seine kommt in `other` (`null`: gibt es nicht). Dorthin kommt
- * auch, was einer der beiden nach der Löschung durch den anderen noch eingetragen hat.
+ * auch, was einer der beiden nach der Löschung durch den anderen noch eingetragen hat;
+ * `seen` sind Stände, die dieser Reiter schon kennt ({@link keptOf}).
  */
-export function joinOlder(mine: StoredData, theirs: StoredData, at: string): { data: StoredData; other: StoredData | null } {
+export function joinOlder(mine: StoredData, theirs: StoredData, at: string, seen: StoredData[] = []): { data: StoredData; other: StoredData | null } {
   const there = new Map(theirs.athletes.map((a) => [a.id, a]))
   const left = goneBy(theirs.deletions, mine.deletions)
   const consents = new Map(mine.athletes.map((a) => [a.id, mergeConsents(a.health.consents, there.get(a.id)?.health.consents ?? [])]))
@@ -99,13 +122,16 @@ export function joinOlder(mine: StoredData, theirs: StoredData, at: string): { d
   const staying = mine.athletes.filter((a) => {
     const at = left('person', a.id)
     if (at === undefined || !goes(at, 'person', { createdAt: a.createdAt })) return true
-    kept.push(...keptOf(clean(a), at))
+    kept.push(...keptOf(clean(a), at, seen))
     return false
   })
+  // Hat jedes Fenster eine andere der beiden Personen gelöscht, bleibt niemand: ein leerer Anfang mit neuer Kennung, sonst höbe er eine Löschung auf.
+  const goneHere = new Set(mine.deletions.filter((m) => m.gone && String(m.area) === 'person').map((m) => m.id))
+  const people0 = [staying, theirs.athletes.filter((a) => !goneHere.has(a.id)), [{ ...emptyAthlete(), id: newId() }]].find((l) => l.length > 0)!
   const base: StoredData = {
     ...mine,
     testDays: mine.testDays.filter((d) => !goes(left('testDays', d.id), 'testDays', d as unknown as Entry)),
-    athletes: (staying.length > 0 ? staying : theirs.athletes).map((athlete) => {
+    athletes: people0.map((athlete) => {
       const goneThere = goneBy(there.get(athlete.id)?.deletions ?? [], athlete.deletions)
       return LIST_AREAS.reduce((a, area) => {
         const stays = [...entriesOf(a, area)].filter(([id, e]) => !goes(goneThere(area, id), area, e)).map(([, e]) => e)
@@ -143,7 +169,7 @@ export function joinOlder(mine: StoredData, theirs: StoredData, at: string): { d
     if (!isFieldArea(i.area as never)) return true
     const area = i.area as Parameters<typeof fieldsOf>[0]
     const now = fieldsOf(area, pending.get(i.key)!.result)
-    const known = area === 'athlete' || area === 'profile' ? new Set(['consent', 'isSelf', 'onboardingCompletedAt', 'onboardingStep', 'locale']) : new Set<string>()
+    const known = area === 'athlete' || area === 'profile' ? BY_ITSELF : new Set<string>()
     return [...fieldsOf(area, i.backup)].some(([k, v]) => !known.has(k) && hashOf(v) !== hashOf(now.get(k)))
   })
   kept.push(...lost.map((i) => ({ from: i.area === 'testDays' ? null : there.get(i.athleteId)!, area: i.area, entry: i.backup })))
@@ -153,7 +179,7 @@ export function joinOlder(mine: StoredData, theirs: StoredData, at: string): { d
     const from = theirsNow.athletes.find((a) => a.id === i.athleteId) ?? null
     const at = at0.get(i.area === 'person' || i.area === 'testDays' ? `${i.area}/${i.id}` : `${i.area}/${i.athleteId}/${i.id}`)
     if (at === undefined) continue
-    if (i.area === 'person') kept.push(...keptOf(from!, at))
+    if (i.area === 'person') kept.push(...keptOf(from!, at, seen))
     else if (editedSince(at, i.area, i.backup)) kept.push({ from, area: i.area, entry: i.backup })
   }
   if (kept.length === 0) return { data, other: null }
@@ -162,7 +188,8 @@ export function joinOlder(mine: StoredData, theirs: StoredData, at: string): { d
     if (!from) continue
     const a = people.get(from.id) ?? { ...emptyAthlete(from.id), name: from.name, isSelf: from.isSelf, createdAt: from.createdAt, health: { ...emptyAthlete(from.id).health, consents: consents.get(from.id) ?? from.health.consents } }
     const area = LIST_AREAS.find((x) => x === name)
-    people.set(from.id, area ? withList(a, area, [...listOf(a, area), entry]) : name === 'profile' ? { ...a, profile: from.profile } : { ...a, notes: from.notes, cockpit: from.cockpit, nutrition: from.nutrition, coachMaxAge: from.coachMaxAge, diaryFields: from.diaryFields, archived: from.archived })
+    const b = name === 'profile' || name === 'person' ? { ...a, profile: from.profile } : a
+    people.set(from.id, area ? withList(a, area, [...listOf(a, area), entry]) : name === 'profile' ? b : { ...b, notes: from.notes, cockpit: from.cockpit, nutrition: from.nutrition, coachMaxAge: from.coachMaxAge, diaryFields: from.diaryFields, archived: from.archived })
   }
   const athletes = people.size > 0 ? [...people.values()] : [emptyAthlete()]
   return { data, other: { ...theirs, athletes, deletions: [], testDays: kept.filter((k) => !k.from).map((k) => k.entry as unknown as StoredData['testDays'][number]), activeAthleteId: athletes[0].id } }
@@ -184,10 +211,23 @@ function olderStand(raw: string): StoredData | null {
   }
 }
 
-/** Für eine Sicherung vormerken, sofort und im Gerätespeicher: `finishEntered` bringt sie an ihren Platz. */
-function noteCopy(more: StoredData): Entering {
-  const at = new Date().toISOString()
+/** Die Sicherung, in die dieser Reiter legt, was er aus älteren Fassungen beiseitenimmt — auch nach dem Neuladen dieselbe. */
+const JOINED_KEY = 'kydon.unsent.joined'
+
+/**
+ * Für eine Sicherung vormerken, sofort und im Gerätespeicher: `finishEntered` bringt sie an ihren Platz.
+ * `grow`: in dieselbe wie beim letzten Mal, solange es sie noch gibt. Sonst läge für jedes Speichern des älteren Reiters eine eigene da.
+ */
+function noteCopy(more: StoredData, grow = false): Entering {
   const user = readSyncOwner() ?? storedUser()?.id ?? ''
+  let at = new Date().toISOString()
+  try {
+    const last = grow ? sessionStorage.getItem(JOINED_KEY) : null
+    if (last && [...readUnsent(user), ...readEntering().map((e) => e.copy)].some((c) => c.at === last && c.user === user && !c.kind)) at = last
+    if (grow) sessionStorage.setItem(JOINED_KEY, at)
+  } catch {
+    /* Ohne Sitzungsspeicher: je Mal eine eigene. */
+  }
   const entry: Entering = { id: `${at}/${Math.random()}`, copy: { at, user, owner: user && printOf(readSyncState().pool ?? user) }, more, tab: '', since: 0 }
   if (user) writeEntering([...readEntering(), entry])
   return entry
@@ -264,13 +304,16 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
     [openedBy],
   )
 
+  /** Der Stand beim Öffnen und der letzte des älteren Reiters. */
+  const seen = useRef<StoredData[]>([store.current])
   /** Den Stand einer älteren Fassung in den hiesigen einarbeiten ({@link joinOlder}) und speichern. `null`: kein Platz. */
-  const join = useCallback((mine: StoredData, theirs: StoredData): StoredData | null => {
-    const { data, other } = joinOlder(mine, theirs, new Date().toISOString())
+  const join = useCallback((mine: StoredData, theirs: StoredData, known = seen.current): StoredData | null => {
+    const { data, other } = joinOlder(mine, theirs, new Date().toISOString(), known)
+    seen.current = [seen.current[0], theirs]
     const print = other && hashOf(other.athletes.map((a) => ({ ...a, createdAt: '' }))) + hashOf(other.testDays)
     if (print && !setAsideOnce.has(print)) {
       setAsideOnce.add(print)
-      const entry = noteCopy(other!)
+      const entry = noteCopy(other!, true)
       running.current = running.current.then(loadKeep).then((m) => m.keepEntered(entry)).then(() => null, () => null)
     }
     if (saveData(data)) return data
