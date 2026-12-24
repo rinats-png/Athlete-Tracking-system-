@@ -3,12 +3,12 @@ import { planMode } from '@/domain/planMode'
 import { openPlan } from '@/domain/selfMadePlan'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { EmptyState } from '@/components/ui/EmptyState'
 import { InfoNote } from '@/components/ui/InfoNote'
 import type { SessionSummary, ExerciseSummary } from '@/domain/workoutSummary'
 import type { Split } from '@/domain/runTrack'
 import { formatPace, paceSPerKm } from '@/domain/runTrack'
 import { formatClock } from '@/domain/workoutClock'
+import { EmptyScreen } from '@/features/shared/EmptyScreen'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatNumber, formatSigned } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -49,7 +49,7 @@ export function WorkoutSummaryScreen() {
   const location = useLocation()
   const { trainingBlocks, storageBlocked } = useAppData()
   const s = (location.state as SummaryState | null) ?? null
-  if (!s) return <EmptyState title={t('workout.summary.title')} body={t('workout.summary.lost')} action={<Link to="/plan" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('workout.summary.toTraining')}</Link>} />
+  if (!s) return <EmptyScreen eyebrow={t('planHub.eyebrow')} title={t('workout.summary.title')} body={t('workout.summary.lost')} to="/plan" go={t('workout.summary.toTraining')} />
 
   const block = openPlan(trainingBlocks.find((b) => b.status === 'active') ?? null, planMode(import.meta.env?.VITE_TRAINING_PLAN))
   const retestIn = block ? daysToRetest(block, localDay()) : null

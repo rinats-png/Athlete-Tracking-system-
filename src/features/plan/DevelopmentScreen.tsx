@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { EmptyScreen } from '@/features/shared/EmptyScreen'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { AREA_IMAGES, sessionImage } from '@/data/visuals'
 import { Thumb } from '@/components/ui/PhotoCard'
@@ -27,7 +28,7 @@ export function DevelopmentScreen() {
   const dev = useMemo(() => developmentOf(trainingBlocks, data.results, today, ratingContextOf(data.profile)), [trainingBlocks, data.results, today, data.profile])
 
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
-  if (trainingBlocks.length === 0) return <EmptyState title={t('dev.title')} body={t('dev.none')} action={<Link to="/plan/waehlen" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('planHub.empty.cta')}</Link>} />
+  if (trainingBlocks.length === 0) return <EmptyScreen eyebrow={t('planHub.eyebrow')} title={t('dev.title')} body={t('dev.none')} to="/plan/waehlen" go={t('planHub.empty.cta')} />
   const max = Math.max(1, ...dev.weeks.map((w) => w.done))
   const testName = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
 

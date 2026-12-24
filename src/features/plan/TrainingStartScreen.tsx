@@ -110,6 +110,15 @@ export function TrainingStartScreen() {
         </div>
 
         <div className="min-w-0">
+          {/* Ohne Plan steht zuerst, was gilt und wo es einen gibt, dann die Wege. */}
+          {!locked && !running && (
+            <div data-testid="start-plan" className="mb-3">
+              <div data-testid="start-no-block">
+                <p className="text-[14px] leading-snug text-ink-secondary">{t(stored ? 'planOff.noneRunning' : 'start.none')}</p>
+                <Link to={off ? (stored ? '/plan/block' : '/plan/eigen') : '/plan/programme'} className="inline-flex min-h-11 items-center text-[14px] font-semibold text-accent-text underline underline-offset-4">{t(off ? (stored ? 'player.toBlock' : 'planOff.build') : 'planHub.empty.ready')}</Link>
+              </div>
+            </div>
+          )}
           {/* Die Wege, der häufigste zuerst. Was oben als Karte steht, fehlt hier. */}
           <RowGroup flat title={running ? t('start.free') : undefined} testId="start-free" className="mb-4">
             {!buildLeads && <Row to="/plan/frei/neu" testId="start-build" lead={<RowThumb><Wrench aria-hidden /></RowThumb>} title={t('start.build')} sub={t('start.buildSub')} />}
@@ -117,14 +126,6 @@ export function TrainingStartScreen() {
             {!off && <Row to="/plan/frei/katalog" testId="start-catalog" lead={<RowThumb><Library aria-hidden /></RowThumb>} title={t('start.catalog')} sub={t('start.catalogSub')} />}
           </RowGroup>
 
-          {!locked && !running && (
-            <div data-testid="start-plan">
-              <div data-testid="start-no-block">
-                <p className="text-[14px] leading-snug text-ink-secondary">{t(stored ? 'planOff.noneRunning' : 'start.none')}</p>
-                <Link to={off ? (stored ? '/plan/block' : '/plan/eigen') : '/plan/programme'} className="inline-flex min-h-11 items-center text-[14px] font-semibold text-accent-text underline underline-offset-4">{t(off ? (stored ? 'player.toBlock' : 'planOff.build') : 'planHub.empty.ready')}</Link>
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </div>

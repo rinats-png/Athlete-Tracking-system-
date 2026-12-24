@@ -237,7 +237,7 @@ export function CoachToday() {
                   <tbody>
                     {today.matrix.athletes.map((a) => (
                       <tr key={a.id}>
-                        <th scope="row" className="max-w-0 pr-2 text-left font-normal"><PersonName name={a.name || t('coach.unnamed')} clip /></th>
+                        <th scope="row" className="max-w-0 py-1.5 pr-2 text-left font-normal [overflow-wrap:anywhere]"><PersonName name={a.name || t('coach.unnamed')} /></th>
                         {today.matrix!.axisIds.map((axis) => {
                           const cell = today.matrix!.cells.find((c) => c.athleteId === a.id && c.axisId === axis)
                           const score = cell?.score ?? null

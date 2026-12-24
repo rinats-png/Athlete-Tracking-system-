@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { AlertTriangle, CalendarArrowDown, CalendarSync, Check, ChevronLeft, ChevronRight, MoveRight } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { EmptyState } from '@/components/ui/EmptyState'
+import { EmptyScreen } from '@/features/shared/EmptyScreen'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -115,7 +115,7 @@ export function PlanCalendarScreen() {
   const locked = lockedPlan(block ?? shownBlock(trainingBlocks), mode)
   if (locked) return <PlanLockedPage title={t('cal.title')} block={locked} />
   if (mode === 'off' && !block) return <NoPlanOff title={t('cal.title')} stored={trainingBlocks.length > 0} />
-  if (!block) return <EmptyState title={t('cal.title')} body={t('cal.noBlock')} action={<Link to="/plan/waehlen" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('planHub.empty.cta')}</Link>} />
+  if (!block) return <EmptyScreen eyebrow={t('planHub.eyebrow')} title={t('cal.title')} body={t('cal.noBlock')} to="/plan/waehlen" go={t('planHub.empty.cta')} />
 
   const end = blockEndDay(block)
   const shown = anchor ?? (today < block.startDay ? block.startDay : today > end ? end : today)

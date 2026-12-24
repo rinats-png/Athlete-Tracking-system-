@@ -55,8 +55,9 @@ export function AthleteSwitcher() {
         <i aria-hidden className="grid size-[2.6em] shrink-0 place-items-center rounded-pill bg-[var(--k-deep)] text-[11.5px] font-bold text-[var(--k-deep-ink)] not-italic max-[359px]:hidden">
           {initials(active ? label(active) : '') || <Users size={14} />}
         </i>
-        <span className="min-w-0 text-left leading-tight">
-          <PersonName name={active ? label(active) : t('coach.unnamed')} clip />
+        {/* Zwei Zeilen statt «Alex …»: wer gemessen wird, muss auch bei gleichem Vornamen lesbar sein. */}
+        <span className="min-w-0 py-1 text-left leading-tight [overflow-wrap:anywhere] line-clamp-2">
+          <PersonName name={active ? label(active) : t('coach.unnamed')} />
         </span>
         <ChevronDown size={14} className="shrink-0 text-ink-muted" aria-hidden />
       </button>

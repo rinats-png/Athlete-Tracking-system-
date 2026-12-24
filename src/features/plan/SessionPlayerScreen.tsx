@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import { useTranslation } from 'react-i18next'
 import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { EmptyState } from '@/components/ui/EmptyState'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { sessionImage } from '@/data/visuals'
 import { Maximize2, Pause as PauseIcon, Play, SkipForward, Timer, X } from 'lucide-react'
@@ -48,6 +47,7 @@ import { StartSheet, type SheetResult } from '@/features/workout/StartSheet'
 import { TimeStage } from '@/features/workout/TimeStage'
 import type { SetOverrides } from '@/features/plan/SetLogger'
 import { startWithCard, writeTargets } from '@/lib/workoutPrefs'
+import { EmptyScreen } from '@/features/shared/EmptyScreen'
 import { useLocale } from '@/features/shared/useLocale'
 import { CoverImage } from '@/components/ui/CoverImage'
 import { cyclicDefaults, paceOffers, runDefaults, sessionHasLoad, sheetParts, sheetProgression, startHref, targetKey } from '@/features/plan/startFlow'
@@ -377,8 +377,8 @@ function SessionPlayer() {
   const unfinished = heldUnit?.kind === 'plan' && trainingPlanMode() === 'off' ? <UnfinishedUnit unit={heldUnit} /> : null
   if (lockedStored) return <PlanLockedPage title={t('player.title')} block={lockedStored}>{unfinished}</PlanLockedPage>
   if (trainingPlanMode() === 'off' && !block) return <>{<NoPlanOff title={t('player.title')} stored={trainingBlocks.length > 0} />}{unfinished}</>
-  if (!block) return <EmptyState title={t('player.title')} body={t('player.noBlock')} action={<Link to="/plan/block" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('player.toBlock')}</Link>} />
-  if (!session || !occurrence) return <EmptyState title={t('player.title')} body={t('player.none')} action={<Link to="/plan/block" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('player.toBlock')}</Link>} />
+  if (!block) return <EmptyScreen eyebrow={t('planHub.eyebrow')} title={t('player.title')} body={t('player.noBlock')} to="/plan/block" go={t('player.toBlock')} />
+  if (!session || !occurrence) return <EmptyScreen eyebrow={t('planHub.eyebrow')} title={t('player.title')} body={t('player.none')} to="/plan/block" go={t('player.toBlock')} />
 
   const toggle = (openStage = true) => {
     if (steps.length === 0) return
@@ -619,7 +619,8 @@ function SessionPlayer() {
           ))}
           <div className="flex flex-wrap gap-2">
             <Link to={`/plan/uhr?${new URLSearchParams({ back })}`} onClick={leave} data-testid="player-start-clock" className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-line px-4 text-[13px]"><Timer size={15} aria-hidden />{t('player.startClock')}</Link>
-            <Link to={`/plan/lauf?${new URLSearchParams({ back })}`} onClick={leave} data-testid="player-start-run" className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-line px-4 text-[13px]"><Play size={15} aria-hidden />{t('player.startRun')}</Link>
+            {/* Nennt die Einheit selbst schon «Lauf starten», steht es nicht ein zweites Mal darunter. */}
+            {!starts.some((x) => x.kind === 'run_free') && <Link to={`/plan/lauf?${new URLSearchParams({ back })}`} onClick={leave} data-testid="player-start-run" className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-line px-4 text-[13px]"><Play size={15} aria-hidden />{t('player.startRun')}</Link>}
           </div>
           {fromWorkout && <p className="text-[13px] text-accent-text" data-testid="player-from-workout">{fromWorkout.distanceM ? t('player.fromWorkoutDist', { min: fromWorkout.durationMin, km: (fromWorkout.distanceM / 1000).toFixed(2).replace('.', ',') }) : t('player.fromWorkout', { min: fromWorkout.durationMin })}{fromWorkout.rounds != null ? ` · ${t('stage.result.rounds')} ${fromWorkout.rounds}` : ''}{fromWorkout.reps != null ? ` · ${t('workout.summary.reps')} ${fromWorkout.reps}` : ''}</p>}
           {fromWorkout?.note && <p className="text-[13px] text-ink-secondary" data-testid="player-workout-note">{fromWorkout.note}</p>}
