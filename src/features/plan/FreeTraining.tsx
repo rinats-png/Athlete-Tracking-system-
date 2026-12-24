@@ -297,7 +297,7 @@ function FreeEmpty() {
         <Row to="/plan/frei/neu" testId="free-self" lead={<RowThumb><PenLine aria-hidden /></RowThumb>} title={t('start.build')} sub={t('start.buildSub')} />
       </RowGroup>
       <Link to="/plan/start" className="k-action mt-3 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-pill px-6 py-2 text-center text-[15px] font-semibold">
-        {t('free.choose')}
+        {t('start.title')}
         <ArrowRight size={18} aria-hidden className="shrink-0" />
       </Link>
       <RecentWorkouts testId="free-recent" />

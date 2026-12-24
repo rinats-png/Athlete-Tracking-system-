@@ -4838,7 +4838,6 @@
     "allLog": "Træningslog",
     "count": "Øvelser: {{n}}",
     "noneTitle": "Ingen træning valgt endnu",
-    "choose": "Vælg træning",
     "catalogSearch": "Søg i kataloget"
   },
   "storage": {

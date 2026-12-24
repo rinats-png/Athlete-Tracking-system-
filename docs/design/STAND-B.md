@@ -27,7 +27,7 @@ Gemeinsame Komponenten unter `components/` sind unverändert.
 | 043 | Leer: Haupttaste, dazu «Zuletzt trainiert» (ohne die Bildkarte «Dein Training») |
 | 044 | Kacheln Ausdauer und Kraft über den Zielchips |
 | 045 | «Schnell starten», Hinweis ohne Plan vor den Wegen |
-| 046 | Hinweiskarte, zwei Wege, «Training auswählen», «Zuletzt trainiert» |
+| 046 | Hinweiskarte, zwei Wege, «Training starten», «Zuletzt trainiert» |
 | 047 | Katalogsuche, Liste in einer Karte; Motive sind Freisteller |
 | 050 | Motiv beim Vorbereiten des Laufs |
 | 053 | Leer: Seitenkopf, Hinweiskarte, Haupttaste |

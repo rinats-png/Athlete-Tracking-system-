@@ -4838,7 +4838,6 @@
     "allLog": "Journal",
     "count": "Exercices : {{n}}",
     "noneTitle": "Aucune séance choisie",
-    "choose": "Choisir un entraînement",
     "catalogSearch": "Rechercher dans le catalogue"
   },
   "storage": {
