@@ -6,8 +6,8 @@ Stufen: **offen**, **in Arbeit**, **gebaut** (vom Erbauer geprüft), **integrier
 
 | Nr. | Bereich | Ansicht | Route | Referenzbild | Stand | Abweichung, Prüfung, Aufnahme |
 |---|---|---|---|---|---|---|
-| 001 | Start & profil | Start für Athleten |  | gesehen | in Arbeit | zuerst |
-| 002 | Diagnostik | Testauswahl |  | gesehen | in Arbeit | zuerst |
+| 001 | Start & profil | Start für Athleten | / | gesehen | gebaut | zuerst |
+| 002 | Diagnostik | Testauswahl | /diagnostik | gesehen | gebaut | zuerst |
 | 003 | Diagnostik | Krafttests | `/diagnostik/bereich/:area` | fehlt | offen |  |
 | 004 | Diagnostik | Deine Termine | `/diagnostik/termine` | fehlt | offen |  |
 | 005 | Diagnostik | Sportprofil Judo | `/sport/:id` | fehlt | offen |  |
@@ -61,7 +61,7 @@ Stufen: **offen**, **in Arbeit**, **gebaut** (vom Erbauer geprüft), **integrier
 | 053 | Training | Zusammenfassung | `/plan/fertig` | fehlt | offen |  |
 | 054 | Ergebnisse | Deine Woche | `/woche` | fehlt | offen |  |
 | 055 | Tagebuch | Dein Check-in | `/checkin` | fehlt | offen |  |
-| 056 | Ergebnisse | Persönliches Leistungsprofil |  | gesehen | offen | zuerst |
+| 056 | Ergebnisse | Persönliches Leistungsprofil | /performance | gesehen | in Arbeit | zuerst |
 | 057 | Start & profil | Athletenübersicht | `/uebersicht` | fehlt | offen |  |
 | 058 | Start & profil | Mehr | `/mehr` | fehlt | offen |  |
 | 059 | Coach & team | Gruppentest | `/trainer/gruppentest` | fehlt | offen |  |
@@ -107,7 +107,7 @@ Stufen: **offen**, **in Arbeit**, **gebaut** (vom Erbauer geprüft), **integrier
 | 099 | Start & profil | Anmeldung |  | fehlt | offen |  |
 | 100 | Start & profil | Registrierung |  | fehlt | offen |  |
 | 101 | Start & profil | Ersteinrichtung | `/ (Einrichtung 1/6)` | fehlt | offen |  |
-| 102 | Training | Laufender Rundentimer |  | gesehen | offen | zuerst |
+| 102 | Training | Laufender Rundentimer | /plan/uhr | gesehen | in Arbeit | zuerst |
 | 103 | Start & profil | Willkommen | `/ (Willkommen)` | fehlt | offen |  |
 | 104 | Training | Satz erfassen |  | gesehen | offen | zuerst |
 | 105 | Start & profil | Passwort zurücksetzen | `/ (Passwort-Link)` | fehlt | offen |  |
