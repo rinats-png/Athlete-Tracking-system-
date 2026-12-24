@@ -1,6 +1,95 @@
 # Fremdprüfung: Serverschutz vor alten Apps
 
-**Neuester Stand: zweite Nachprüfung von `a86dfa0d`, gleich hier. Die früheren Prüfungen stehen unverändert darunter.**
+**Neuester Stand: dritte Nachprüfung von `4414968d`, gleich hier. Die früheren Prüfungen stehen unverändert darunter.**
+
+## Dritte Nachprüfung vom 24.12.2026, Stand `4414968d`
+
+Nur geprüft, nichts behoben. Lokaler Stapel ohne Netz nach aussen, ohne und mit SRV-1. Echte Apps liefen **nicht**.
+Fälle: `fremdpruefung/dritte-nachpruefung.mjs`, Gegenprobe jeweils am Stand `a86dfa0d`.
+
+**Gesamtpaket abnahmereif? Nein.** Die Funde B1 bis B5 und B7 bis B12 sind in ihren Fällen behoben. Drei Behebungen bringen aber neue
+Fehler, die es an `a86dfa0d` nicht gab: D1, D3 (samt D4) und D6. D5 ist als Preis genannt, wiegt aber schwerer als beschrieben.
+
+### B1 bis B12
+
+| Fund | Stand |
+|---|---|
+| B1, B2 Rückschlüsse Fremder | behoben: überall 403, auch für Trainer an Gesundheitszeilen |
+| B3 Löschen während einer Eingabe | behoben: `conflict`, `held`, Vermerk bleibt |
+| B4, B11 Widerruf und Aufgehobenes | behoben, auch ohne Stufe B |
+| B5 «Behalten» hält | behoben; Rest siehe D2 |
+| B6 | unverändert, Grenze der alten App, jetzt richtig beschrieben |
+| B7 Eingaben des Trainers | behoben |
+| B8 fremdes Training unter neuer Person | behoben für Training; Preis siehe D3 |
+| B9 Erfolg für nicht Gespeichertes | behoben für Gesundheitszeilen; Preis siehe D5 |
+| B10 | behoben |
+| B12 Rückbau | behoben: Falsche Folge bricht ab und lässt alles stehen. Vollständiger Rückbau ergibt 91, 36, 45, 100 |
+
+### Wurden Prüffälle abgeschwächt?
+
+- Meine Dateien der zweiten Nachprüfung sind **unverändert** übernommen.
+- **Fall «C» des Erbauers ist geändert, nicht abgeschwächt.** Vorher hiess es: Im gemischten Gesundheitspaket kommt die Zeile der anderen
+  Person an. Jetzt: Das ganze Paket scheitert mit 409. Das prüft das neue Verhalten streng, gibt aber eine frühere Zusage auf.
+  Die alte App schickt je Person ein eigenes Paket; der Schaden liegt nicht im Paket, sondern im Abbruch danach (D5). **Den prüft
+  kein Fall des Erbauers.**
+- Derselbe Fall gibt der Zeile `w9` jetzt ein Anlagedatum. Nötig, weil Zeilen ohne Datum bei jungen Personen entfallen.
+
+### Hoch
+
+**D3 · Echte Trainings entfallen mit Erfolgsmeldung (neu durch die Behebung von B8).** Dieselbe Person, zwei Geräte: Das neue Telefon
+meldet sich zuerst an, seine Person `athlete-1` ist «ab gestern» angelegt. Das alte Gerät hat dreissig ältere Trainings und Tagebuchtage
+und schickt sie erstmals. Im Bestand wurde irgendwann ein einzelnes Training gelöscht und geräumt.
+
+| Stand | Antwort | gespeichert | aufgehoben |
+|---|---|---|---|
+| `a86dfa0d` | 201 | 30 von 30 | – |
+| `4414968d` | 201 | **0 von 30** | **0** |
+
+Die alte App zählt sie als abgeglichen. Beim Dokument meldet sie einen Konflikt, von den Trainings sagt sie nichts. Die Daten bleiben auf
+dem Gerät. Der Entwurf nennt den Fall als Grenze; ein stiller Verlust widerspricht aber dem Grundsatz des Pakets.
+**D4, dieselbe Ursache:** Geht die Uhr des alten Geräts nach, entfällt auch ein heute eingegebenes Training zu einer dort bekannten Person,
+dann ohne jeden Konflikt. **Kleinster Weg:** aufheben oder abweisen statt überspringen. `athlete_series_held` geht so nicht, es verlangt
+eine vorhandene Zeile.
+
+**D6 · Der Widerruf selbst kann an einer Verklemmung scheitern (neu durch die gemeinsame Sperre, nur mit SRV-1 und eingeschalteter Regel
+`sensitive`).** Der Widerruf hält den Nachweis und wartet auf den Zähler; ein Tagebuch-Paket hält den Zähler und wartet auf den Nachweis.
+Erzwungen: Widerruf **500, `40P01`**, das Paket mit Schlafwerten wird gespeichert. Ohne Zwang einmal in 30 Durchgängen. An `a86dfa0d`
+nie. Ob die App den Widerruf dann wiederholt, ist nicht geprüft. **Möglicher Weg:** im Widerruf den Zähler sperren, bevor die Zeile
+des Nachweises gesperrt wird (Auslöser je Anweisung, wie `lock_health_consents` in SRV-1).
+
+### Mittel
+
+- **D1 · «Behalten» gegen «Übernehmen» derselben Zeile verklemmt (neu durch `athlete_series_settled`).** Das Löschen des Vermerks hält ihn und
+  wartet über den Fremdschlüssel auf die Trainingszeile; `push_series` hält die Zeile und wartet auf den Vermerk. Erzwungen immer, ohne
+  Zwang 1 bis 3 von 15 Durchgängen mit 100 Zeilen. An `a86dfa0d` nie. Kein Verlust: Das Übernehmen ging durch, «Behalten»
+  bekam 500, `40P01`. **Möglicher Weg:** vor dem Löschen eines Vermerks den Zähler sperren, je Anweisung.
+- **D5 · Ja, das 409 blockiert andere Personen.** Die alte App bricht den Gesundheitsabgleich beim ersten Fehler ab. Steht eine Person ohne
+  Dokument vorn, kommt von allen folgenden nichts mehr an, bis zur Aktualisierung. Es braucht dafür **keine** Gesundheitsangabe: Die alte
+  App schickt für jede Person eine Zeile `meta`. An `a86dfa0d` kam die zweite Person an. Sichtbar ist nur ein allgemeiner Fehler. Nach
+  dem Quelltext laufen auch Löschungen auf dem Gerät für die folgenden Personen dann nicht mehr ins Konto.
+  Abwägung für den Betreiber: B9 traf eine Person still, D5 trifft alle folgenden sichtbar.
+
+### Gering
+
+- **D2 · Eine Frage zu viel nach einem Widerruf.** Bereinigt der Widerruf einen Vermerk und wird dann «Behalten» gewählt, fragt die
+  Wiederholung des alten Geräts noch einmal: Beim Widerruf wird der Anlass zu `other`, beim erneuten Senden zum Anlass der Zeile.
+  Bestand schon an `a86dfa0d`.
+
+### Was hielt
+
+- **`athlete_series_settled`:** Lesen, Schreiben, Ändern, Löschen: 403 für Inhaber und Fremde, 401 für `anon`; eingebettet kein Inhalt.
+  Der Prüfwert unterdrückt nur dieselbe Sendung; anderer Tag, Inhalt oder Zeitstempel fragt wieder. Er geht mit Zeile, Räumung und Konto.
+- **Gemeinsame Sperre:** Altes Gerät, `push_series`, `delete_person` und Widerruf gleichzeitig, 20 Durchgänge mit 60 Zeilen: keine
+  Verklemmung, keine Eingabe verloren, nach dem Widerruf kein Schlafanlass in Aufgehobenem.
+- Prüfung des Erbauers: 22 bestanden, 0 Fehler, 1 übersprungen, ohne und mit SRV-1. Zweite Nachprüfung: 13 von 14 und 14 von 15, rot nur
+  B6. Neue Fälle: ohne SRV-1 3 gehalten, 6 rot, 2 übersprungen; mit SRV-1 3 gehalten, 8 rot (D6b nicht in jedem Lauf).
+
+### Nicht geprüft
+
+Echte Apps an diesem Stand; Verhalten der neuen App nach `40P01`; ob sie nach der Aktualisierung die in D3 entfallenen Trainings nachreicht;
+gehosteter Dienst; Last; `npm run lint` und `npm run security`.
+
+---
 
 ## Zweite Nachprüfung vom 24.12.2026, Stand `a86dfa0d`
 

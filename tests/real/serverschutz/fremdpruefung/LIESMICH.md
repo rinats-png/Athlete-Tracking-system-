@@ -13,3 +13,4 @@ Voraussetzung: Stapel aus `../stapel.sh`, `stapel.env` geladen, warten bis Postg
   mit SRV-1 im Stapel `SSZ_SRV1=1`) und `migrationen.sh <arbeitsordner>` (Rückbau und Reihenfolge, verändert den Stapel).
   `stapel.sh` und die vier Migrationen dafür vom Zweig `cloud/serverschutz-alte-apps` nehmen, die übrigen vier aus
   `cloud/p0-a5-koerperwerte`.
+- Stand `4414968d`: `node --experimental-strip-types --test dritte-nachpruefung.mjs`, gleiche Lesart und Voraussetzungen.
