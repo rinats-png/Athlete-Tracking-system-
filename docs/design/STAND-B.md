@@ -52,6 +52,7 @@ Leerzustände ebenso bei 032, 036 und 043 (dort ist nur dieser Zustand angeglich
 | 072 | Liste mit Bearbeiten und Löschen; Umbau berührt das Trainingslog |
 | 095 | Aufbau entspricht; längerer Datenschutztext bleibt |
 | 098, 102 | Stand aus `cloud/design-stand`, geprüft |
+| 020, 073, 097 | Läufe, Laufanalyse, Geräteprüfung: nicht verglichen (Kamera und Bewegung, ausserhalb Training, Timer, Sätze, Pläne, Coach) |
 
 ## Bekannte Punkte
 
