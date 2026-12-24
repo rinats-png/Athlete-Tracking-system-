@@ -80,6 +80,8 @@ export function CoachToday() {
         eyebrow={`${data.branding.organisation || t('coachToday.area')} / ${date}`}
         title={t('coachToday.heading')}
         sub={coachName ? t(`athleteToday.greeting.${greeting}`, { name: `, ${coachName}` }) : undefined}
+        // Am Telefon unter 900 px Höhe geht die Vorlage vor: die Begrüssung weicht dem Schnellzugriff.
+        className="max-lg:[@media(max-height:899px)]:[&_p]:hidden"
       />
 
       <div className="grid grid-cols-1 gap-4 [overflow-wrap:anywhere] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start lg:gap-6">
@@ -108,17 +110,17 @@ export function CoachToday() {
           <section data-testid="today-status">
             <StatusMeter
               title={t('coachToday.status.heading')}
-              total={<span className="inline-flex items-center gap-3">{t('coachToday.status.athletes', { count: status.total })}<InfoNote text={t('coachToday.status.note')} title={t('coachToday.status.heading')} testId="today-status-info" /></span>}
+              total={<span className="inline-flex items-center gap-3">{t('coachToday.status.athletes', { count: status.total })}<InfoNote text={t('coachToday.status.note')} title={t('coachToday.status.heading')} testId="today-status-info" className="-my-3" /></span>}
               parts={([['ok', 'current'], ['check', 'review'], ['due', 'overdue']] as const).map(([tone, key]) => ({ tone, count: status[key], label: t(`coachToday.status.${key}`).toLocaleLowerCase(locale) }))}
             />
             {/* Der Vorbehalt steht sichtbar (Prüfbefund M4). */}
-            <p className="mt-1.5 px-px text-[12px] text-ink-secondary" data-testid="today-status-caveat">{t('coachToday.status.caveat')}</p>
+            <p className="mt-1 -mb-1.5 px-px text-[12px] text-ink-secondary" data-testid="today-status-caveat">{t('coachToday.status.caveat')}</p>
           </section>
 
           <section data-testid="today-priority">
             <div className="flex flex-wrap items-center justify-between gap-x-3 px-px">
               <h2 className="section-title">{t('coachToday.priority.title')}</h2>
-              <Link to="/trainer" className="inline-flex min-h-11 min-w-11 items-center justify-end text-[14px] font-semibold text-accent-text underline-offset-4 hover:underline">
+              <Link to="/trainer" className="-my-1.5 inline-flex min-h-11 min-w-11 items-center justify-end text-[14px] font-semibold text-accent-text underline-offset-4 hover:underline">
                 {t('coachToday.priority.all')}
               </Link>
             </div>
@@ -151,8 +153,8 @@ export function CoachToday() {
           <section data-testid="today-actions">
             <h2 className="section-title mb-[11px] px-px">{t('coachToday.actions.title')}</h2>
             <div className="grid grid-cols-2 gap-2.5">
-              <PhotoTile to="/trainer/gruppentest" motiv={motivFuer({ thema: 'gruppentest', ansicht: 'kachel' })} title={t('coachToday.actions.group')} />
-              <PhotoTile to="/trainer/kiosk" motiv={motivFuer({ thema: 'messstation', ansicht: 'kachel' })} title={t('coachToday.actions.station')} />
+              <PhotoTile to="/trainer/gruppentest" motiv={motivFuer({ thema: 'gruppentest', ansicht: 'kachel' })} title={t('coachToday.actions.group')} className="max-lg:!min-h-[116px]" />
+              <PhotoTile to="/trainer/kiosk" motiv={motivFuer({ thema: 'messstation', ansicht: 'kachel' })} title={t('coachToday.actions.station')} className="max-lg:!min-h-[116px]" />
             </div>
             <RowGroup className="mt-3">
               {(
