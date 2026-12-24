@@ -1,8 +1,10 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
+import { joinStamps, printsOf, stampsOf, withStamps } from './entryStamps'
 import { emptyAthlete, parseAthlete } from '@/lib/store/schema'
 import {
   DELETIONS_KEEP,
   DOC_AREAS,
+  STAMPS,
   arrange,
   entriesOf,
   fieldsOf,
@@ -85,7 +87,7 @@ export function sharedOf(area: RecordArea, value: Entry, open: string[] = []): S
   // einträgt, was dort steht, ohne dass jemand gefragt wird.
   if (!isFieldArea(area) || open.includes(OPEN)) return open.length > 0 ? OPEN : hashOf(value)
   const out: Record<string, string> = {}
-  for (const [key, v] of fieldsOf(area, value)) out[key] = hashOf(v)
+  for (const [key, print] of printsOf(area, value)) out[key] = print
   for (const key of open) out[key] = OPEN
   return out
 }
@@ -97,11 +99,11 @@ export function sharedOf(area: RecordArea, value: Entry, open: string[] = []): S
  */
 export function sharedAsFarAsKnown(area: RecordArea, mine: Entry, theirs: Entry, added: boolean): Shared {
   if (!isFieldArea(area)) return hashOf(mine) === hashOf(theirs) ? hashOf(theirs) : OPEN
-  const here = fieldsOf(area, mine)
-  const there = fieldsOf(area, theirs)
+  const here = printsOf(area, mine)
+  const there = printsOf(area, theirs)
   const out: Record<string, string> = {}
   for (const key of new Set([...here.keys(), ...there.keys()])) {
-    if (here.has(key) && there.has(key) && hashOf(here.get(key)) === hashOf(there.get(key))) out[key] = hashOf(there.get(key))
+    if (there.has(key) && here.get(key) === there.get(key)) out[key] = there.get(key)!
     else if (here.has(key) || !added) out[key] = OPEN
   }
   return out
@@ -112,9 +114,9 @@ export function isShared(area: RecordArea, value: Entry, base: Shared | undefine
   if (base === undefined || base === OPEN || base === GONE) return false
   if (typeof base === 'string') return !isFieldArea(area) && hashOf(value) === base
   if (!isFieldArea(area)) return false
-  const fields = fieldsOf(area, value)
+  const prints = printsOf(area, value)
   const keys = Object.keys(base)
-  return keys.length === fields.size && keys.every((k) => fields.has(k) && hashOf(fields.get(k)) === base[k])
+  return keys.length === prints.size && keys.every((k) => prints.get(k) === base[k])
 }
 
 /**
@@ -141,13 +143,13 @@ export function learned(area: RecordArea, theirs: Entry | undefined, base: Share
   if (base === GONE) return base
   if (sent === GONE) return later ? OPEN : base
   if (!isFieldArea(area) || typeof sent !== 'object') return isShared(area, theirs, sent) ? sent : later ? OPEN : base
-  const there = fieldsOf(area, theirs)
+  const there = printsOf(area, theirs)
   const old = typeof base === 'object' ? base : {}
   const out: Record<string, string> = { ...old }
   let changed = false
   if (later) {
     for (const key of new Set([...Object.keys(old), ...Object.keys(sent)])) {
-      const now = there.has(key) ? hashOf(there.get(key)) : undefined
+      const now = there.get(key)
       if (old[key] === OPEN || sent[key] === old[key] || now === sent[key]) continue
       // Offen gesendet, und dort steht nicht mehr das Alte: Die Frage ist angekommen, also bleibt sie offen.
       if (sent[key] === OPEN && now === old[key]) continue
@@ -156,7 +158,7 @@ export function learned(area: RecordArea, theirs: Entry | undefined, base: Share
     }
   }
   for (const [key, hash] of Object.entries(sent)) {
-    if (hash === OPEN || out[key] === OPEN || out[key] === hash || !there.has(key) || hashOf(there.get(key)) !== hash) continue
+    if (hash === OPEN || out[key] === OPEN || out[key] === hash || there.get(key) !== hash) continue
     out[key] = hash
     changed = true
   }
@@ -222,30 +224,42 @@ function mergeFields(area: FieldArea, mine: Entry, theirs: Entry, base: Record<s
   const t = fieldsOf(area, theirs)
   const local = new Map<string, unknown>()
   const server = new Map<string, unknown>()
+  // Verglichen wird mit dem gemeinsamen Stand samt Kennung: Gleicher Wert, neu eingetragen, ist eine Änderung.
+  const mp = printsOf(area, mine)
+  const tp = printsOf(area, theirs)
+  const ms = stampsOf(area, mine, m)
+  const ts = stampsOf(area, theirs, t)
+  /** Kennungen, auf die sich beide Seiten einigen. */
+  const agreed = new Map<string, string | undefined>()
   const open: string[] = []
   /** Was von selbst entschieden wurde, obwohl die Seiten verschieden sind. */
   const taken = new Map<string, unknown>()
   const put = (into: Map<string, unknown>, key: string, v: unknown) => void (v === undefined ? into.delete(key) : into.set(key, v))
-  const both = (key: string, v: unknown) => {
+  const both = (key: string, v: unknown, stamp: string | undefined) => {
+    agreed.set(key, stamp)
     if (hashOf(m.get(key)) !== hashOf(t.get(key))) taken.set(key, v)
     put(local, key, v)
     put(server, key, v)
   }
-  for (const key of new Set([...m.keys(), ...t.keys()])) {
+  for (const key of new Set([...mp.keys(), ...tp.keys()])) {
     const mv = m.get(key)
     const tv = t.get(key)
     const mh = m.has(key) ? hashOf(mv) : undefined
     const th = t.has(key) ? hashOf(tv) : undefined
     const bh = base?.[key]
-    if (mh === th) both(key, mv)
+    // Derselbe Wert: Hat nur eine Seite ihn neu eingetragen, gilt deren Eintrag, sonst gelten beide. Fehlt einer Seite die Kennung, hat eine App geschrieben, die sie nicht kennt.
+    if (mh === th) {
+      const known = base !== undefined && ms.has(key) && ts.has(key)
+      both(key, mv, known && mp.get(key) === bh ? ts.get(key) : known && tp.get(key) === bh ? ms.get(key) : joinStamps(ms.get(key), ts.get(key)))
+    }
     // Ohne gemeinsamen Stand ist ein leeres Feld kein Widerspruch.
-    else if (!base && !asked && (mh === undefined || th === undefined)) both(key, mv ?? tv)
-    else if (base && mh === bh) both(key, tv)
-    else if (base && th === bh) both(key, mv)
+    else if (!base && !asked && (mh === undefined || th === undefined)) both(key, mv ?? tv, mh === undefined ? ts.get(key) : ms.get(key))
+    else if (base && mp.get(key) === bh) both(key, tv, ts.get(key))
+    else if (base && tp.get(key) === bh) both(key, mv, ms.get(key))
     else {
       const settled = settle(area, key, mv, tv)
       if (settled !== undefined) {
-        both(key, settled)
+        both(key, settled, joinStamps(ms.get(key), ts.get(key)))
         continue
       }
       if (mv !== undefined) local.set(key, mv)
@@ -255,14 +269,19 @@ function mergeFields(area: FieldArea, mine: Entry, theirs: Entry, base: Record<s
   }
   const id = String(mine.id) < String(theirs.id) ? mine.id : theirs.id
   const build = (fields: Map<string, unknown>, like: Entry) => {
+    const stamps = new Map(like === mine ? ms : ts)
+    for (const [key, stamp] of agreed) {
+      if (open.includes(key)) continue
+      if (stamp) stamps.set(key, stamp)
+      else stamps.delete(key)
+    }
     const value = valueOf(area, fields, like)
     // Geleert heisst: so, wie es die Seite führt, die geleert hat. Geraten wird der Leerwert nicht.
     for (const [key, v] of taken) {
       const emptied = m.has(key) ? theirs : mine
       if (v === undefined && !fields.has(key) && key in emptied) value[key] = emptied[key]
     }
-    if (area !== 'biometrics') return value
-    return { ...value, id }
+    return withStamps(area, area === 'biometrics' ? { ...value, id } : value, stamps)
   }
   /*
    * Fangnetz: Beide Seiten waren lesbar, das Zusammengeführte muss es auch
@@ -468,7 +487,8 @@ export function mergeDocuments(own: StoredAthlete, remote: StoredAthlete, base: 
 
 function onlyFields(value: Entry): Entry {
   const { name, notes, isSelf, shareCheckins, archived, consent, cockpit, nutrition, coachMaxAge, diaryFields } = value
-  return { name, notes, isSelf, shareCheckins, archived, consent, cockpit, nutrition, coachMaxAge, diaryFields }
+  // Immer genannt: Hat der zusammengeführte Stand keine Kennungen, bleiben auch keine alten stehen.
+  return { name, notes, isSelf, shareCheckins, archived, consent, cockpit, nutrition, coachMaxAge, diaryFields, [STAMPS]: value[STAMPS] }
 }
 
 /**
@@ -585,7 +605,14 @@ export function takeTheirs(c: Conflict, mine: Entry | undefined): Entry | undefi
   }
   const value = valueOf(c.area, fields, mine)
   for (const key of c.fields) if (!theirs.has(key) && key in c.theirs) value[key] = c.theirs[key]
-  return value
+  // Mit dem Wert kommt sein Eintrag: Sonst stünde hier derselbe Wert als eigene Eingabe.
+  const stamps = stampsOf(c.area, mine)
+  const there = stampsOf(c.area, c.theirs)
+  for (const key of c.fields) {
+    if (there.has(key)) stamps.set(key, there.get(key)!)
+    else stamps.delete(key)
+  }
+  return withStamps(c.area, value, stamps)
 }
 
 /**
@@ -609,10 +636,10 @@ export function standing(area: RecordArea, base: Shared | undefined, theirs: Ent
 export function settleShared(c: Conflict, base: Shared | undefined): Shared | undefined {
   if (!c.theirs) return undefined
   if (!isFieldArea(c.area) || c.fields.length === 0) return sharedOf(c.area, c.theirs)
-  const theirs = fieldsOf(c.area, c.theirs)
+  const theirs = printsOf(c.area, c.theirs)
   const out: Record<string, string> = typeof base === 'object' ? { ...base } : (sharedOf(c.area, c.theirs) as Record<string, string>)
   for (const key of c.fields) {
-    if (theirs.has(key)) out[key] = hashOf(theirs.get(key))
+    if (theirs.has(key)) out[key] = theirs.get(key)!
     else delete out[key]
   }
   return out

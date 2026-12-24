@@ -1,5 +1,6 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
-import { SENSITIVE_DECISION_TRIGGERS, SENSITIVE_OBSERVATION_KEYS, sensitiveInsight, sensitiveMetric, showsNothing } from '@/domain/sensitiveData'
+import { dropStamps, keepStamps } from '@/domain/entryStamps'
+import { SENSITIVE_BIOMETRICS, SENSITIVE_PROFILE, SENSITIVE_DECISION_TRIGGERS, SENSITIVE_OBSERVATION_KEYS, sensitiveInsight, sensitiveMetric, showsNothing } from '@/domain/sensitiveData'
 import { markKey } from '@/domain/syncRecords'
 
 type Diary = StoredAthlete['diary'][number]
@@ -53,7 +54,7 @@ function hiddenBiometrics(own: Biometric[], there: ReadonlySet<string>): Biometr
   return own.flatMap((b) => {
     if (there.has(b.measuredOn)) return []
     if (showsNothing('biometrics', { ...b, bodyFatPercent: null, restingHr: null })) return [b]
-    return b.bodyFatPercent != null || b.restingHr != null ? [{ ...b, bodyWeightKg: null }] : []
+    return b.bodyFatPercent != null || b.restingHr != null ? [dropStamps('biometrics', { ...b, bodyWeightKg: null }, b, ['bodyWeightKg'])] : []
   })
 }
 
@@ -94,13 +95,13 @@ export function adoptRemote(own: StoredAthlete, remote: StoredAthlete, withSensi
   const hidden = hiddenBiometrics(own.biometrics, new Set(remote.biometrics.map((b) => b.measuredOn)))
   const measured = remote.biometrics.map((b) => {
     const mine = biometrics.get(b.measuredOn)
-    return mine ? { ...b, bodyFatPercent: b.bodyFatPercent ?? mine.bodyFatPercent, restingHr: b.restingHr ?? mine.restingHr } : b
+    return mine ? keepStamps('biometrics', { ...b, bodyFatPercent: b.bodyFatPercent ?? mine.bodyFatPercent, restingHr: b.restingHr ?? mine.restingHr }, b, mine, SENSITIVE_BIOMETRICS) : b
   })
   return {
     ...remote,
     // Die Listen des Tagebuchs reisen nie im Dokument.
     tage: own.tage,
-    profile: { ...remote.profile, restingHr: remote.profile.restingHr ?? own.profile.restingHr },
+    profile: keepStamps('profile', { ...remote.profile, restingHr: remote.profile.restingHr ?? own.profile.restingHr }, remote.profile, own.profile, SENSITIVE_PROFILE),
     biometrics: hidden.length === 0 ? measured : [...measured, ...hidden].sort((a, b) => b.measuredOn.localeCompare(a.measuredOn)),
     assessments: remote.assessments.map((a) => ({ ...a, readiness: a.readiness ?? assessments.get(a.id)?.readiness ?? null })),
     observations: weave(own.observations, remote.observations),

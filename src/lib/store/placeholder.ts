@@ -1,6 +1,6 @@
 import type { StoredAthlete, StoredData } from './localStore'
 import { emptyAthlete } from './schema'
-import { LIST_AREAS, hashOf, listOf } from '@/domain/syncRecords'
+import { LIST_AREAS, STAMPS, hashOf, listOf } from '@/domain/syncRecords'
 
 /**
  * Ein Athlet, der nur Einrichtungsangaben trägt: Profil, Körpermasse und
@@ -47,9 +47,9 @@ export function isBlankPlaceholder(a: StoredAthlete): boolean {
 }
 
 /** Angaben im Profil, die auch ohne Zutun eines Menschen gesetzt sind. */
-const SETUP = new Set(['onboardingCompletedAt', 'onboardingStep', 'locale', 'unitSystem'])
+const SETUP = new Set(['onboardingCompletedAt', 'onboardingStep', 'locale', 'unitSystem', STAMPS])
 /** Was an einem Athleten keine Eingabe ist oder für sich geprüft wird. */
-const APART = new Set(['id', 'isSelf', 'createdAt', 'profile', 'audit'])
+const APART = new Set(['id', 'isSelf', 'createdAt', 'profile', 'audit', STAMPS])
 
 const sameAs = (blank: object, value: object, except: Set<string>): boolean =>
   Object.entries(value).every(([key, v]) => except.has(key) || hashOf(v) === hashOf((blank as Record<string, unknown>)[key]))

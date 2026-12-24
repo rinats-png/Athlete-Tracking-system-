@@ -1,4 +1,5 @@
 import type { StoredAthlete, StoredDecision, StoredDiaryEntry } from '@/lib/store/localStore'
+import { dropStamps } from './entryStamps'
 import { isSensitiveKey, only } from './syncDay'
 import { fieldsOf, type Entry } from './syncRecords'
 
@@ -80,6 +81,10 @@ export function decisionWithoutSensitive(d: StoredDecision): StoredDecision {
   return trigger || metric ? { ...d, ...(trigger ? { trigger: 'other' as const } : {}), ...(metric ? { metric: null } : {}) } : d
 }
 
+/** Die gesundheitsnahen Felder eines Körperwerts und des Profils. */
+export const SENSITIVE_BIOMETRICS = ['bodyFatPercent', 'restingHr'] as const
+export const SENSITIVE_PROFILE = ['restingHr'] as const
+
 /** Ob an einem Tagebuchtag oder Körperwert nach dem Filtern noch etwas steht. */
 export const showsNothing = (area: 'diary' | 'biometrics', entry: object): boolean => fieldsOf(area, entry as Entry).size === 0
 
@@ -93,8 +98,9 @@ export function athleteWithoutSensitive(athlete: StoredAthlete): StoredAthlete {
   const sensitive = new Set(SENSITIVE_OBSERVATION_KEYS)
   return {
     ...athlete,
-    profile: { ...athlete.profile, restingHr: null },
-    biometrics: athlete.biometrics.map((b) => ({ ...b, bodyFatPercent: null, restingHr: null })).filter((b) => !showsNothing('biometrics', b)),
+    // Auch ihre Kennungen bleiben hier.
+    profile: dropStamps('profile', { ...athlete.profile, restingHr: null }, athlete.profile, SENSITIVE_PROFILE),
+    biometrics: athlete.biometrics.map((b) => dropStamps('biometrics', { ...b, bodyFatPercent: null, restingHr: null }, b, SENSITIVE_BIOMETRICS)).filter((b) => !showsNothing('biometrics', b)),
     assessments: athlete.assessments.map((a) => ({ ...a, readiness: null })),
     observations: athlete.observations.filter((o) => !sensitive.has(o.key)),
     diary: athlete.diary.map(diaryWithoutSensitive),

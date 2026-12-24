@@ -31,6 +31,9 @@ export type RecordArea = ListArea | 'profile' | 'athlete' | 'person'
 export type DeletionMark = StoredData['deletions'][number]
 export type Entry = Record<string, unknown>
 
+/** Unter diesem Namen stehen an einem Datensatz die Kennungen seiner Einträge (`entryStamps.ts`). Kein Inhalt: Der Fingerabdruck übergeht sie. */
+export const STAMPS = 'eintrag'
+
 const HEALTH = new Set<string>(['labs', 'symptoms', 'cycle', 'selfImage', 'meds', 'photos'])
 
 export function listOf(athlete: StoredAthlete, area: ListArea): Entry[] {
@@ -84,7 +87,7 @@ function essence(value: unknown, top: boolean): unknown {
     const out: Entry = {}
     let any = false
     for (const [key, v] of Object.entries(value)) {
-      if (top && (key === 'createdAt' || key === 'updatedAt')) continue
+      if (key === STAMPS || (top && (key === 'createdAt' || key === 'updatedAt'))) continue
       // `compactWorkoutsMotion` verdichtet ältere Sätze — eine Speicherfrage, keine Änderung.
       const e = key === 'motion' && v && typeof v === 'object' ? essence({ ...(v as Entry), reps: null, cmp: null }, false) : essence(v, false)
       if (e === undefined) continue
@@ -141,7 +144,7 @@ export const ATHLETE_FIELDS = ['name', 'notes', 'isSelf', 'shareCheckins', 'arch
 
 /** Je Test eine eigene Angabe: Ziele für zwei verschiedene Tests widersprechen sich nicht. */
 const PER_TEST = ['testGoals', 'reminderIntervalDays'] as const
-const BOOKKEEPING = new Set(['id', 'day', 'measuredOn', 'createdAt', 'updatedAt'])
+const BOOKKEEPING = new Set(['id', 'day', 'measuredOn', 'createdAt', 'updatedAt', STAMPS])
 type Completion = StoredAthlete['trainingBlocks'][number]['completions'][number]
 type Move = StoredAthlete['trainingBlocks'][number]['moves'][number]
 
@@ -158,7 +161,7 @@ export function fieldsOf(area: FieldArea, value: Entry): Map<string, unknown> {
     if (hashOf(v) !== '') out.set(k, v)
   }
   if (area === 'trainingBlocks') {
-    const { completions, moves, ...core } = value
+    const { completions, moves, [STAMPS]: _stamps, ...core } = value
     put('core', core)
     for (const c of (completions ?? []) as Completion[]) put(`c:${c.sessionId}|${c.planDay ?? c.day}`, c)
     for (const m of (moves ?? []) as Move[]) put(`m:${m.sessionId}|${m.from}`, m)
@@ -169,7 +172,7 @@ export function fieldsOf(area: FieldArea, value: Entry): Map<string, unknown> {
     return out
   }
   for (const [key, v] of Object.entries(value)) {
-    if (area !== 'profile' && BOOKKEEPING.has(key)) continue
+    if (key === STAMPS || (area !== 'profile' && BOOKKEEPING.has(key))) continue
     if (area === 'profile' && PER_TEST.some((k) => k === key)) {
       for (const [slug, own] of Object.entries((v ?? {}) as Entry)) put(`${key}:${slug}`, own)
       continue
@@ -195,7 +198,7 @@ export function valueOf(area: FieldArea, fields: Map<string, unknown>, like: Ent
   const blank: Entry | null = area === 'athlete' ? (emptyAthlete() as unknown as Entry) : area === 'profile' ? (emptyAthlete().profile as unknown as Entry) : null
   const keys = area === 'athlete' ? [...ATHLETE_FIELDS] : [...new Set([...Object.keys(like), ...fields.keys()])]
   for (const key of keys) {
-    if (key.startsWith('s:') || (area !== 'profile' && area !== 'athlete' && BOOKKEEPING.has(key))) continue
+    if (key === STAMPS || key.startsWith('s:') || (area !== 'profile' && area !== 'athlete' && BOOKKEEPING.has(key))) continue
     if (area === 'diary' && key === 'sessions') continue
     if (area === 'profile' && PER_TEST.some((k) => key === k || key.startsWith(`${k}:`))) continue
     out[key] = fields.has(key) ? fields.get(key) : blank && key in blank ? blank[key] : emptyLike(like[key])

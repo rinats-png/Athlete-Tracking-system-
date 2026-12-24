@@ -9,12 +9,14 @@ import { isWriteLocked, newId, type StoredAthlete, type StoredData } from '@/lib
 import { isBlankPlaceholder, isDemoOnly, isFreshSetup } from '@/lib/store/placeholder'
 import { canonicalJson, fingerprint, sameDocument } from '@/domain/fingerprint'
 import { adoptRemote, keepHidden, withPrivateDecision } from '@/domain/documentMerge'
+import { enterFields, restamp, stampId } from '@/domain/entryStamps'
 import { athleteWithoutSensitive, sensitiveRule, type SensitiveRule } from '@/domain/sensitiveData'
 import {
   DOC_AREAS,
   LOCAL_AREAS,
   SERIES_AREAS,
   entriesOf,
+  isFieldArea,
   listOf,
   remark,
   withList,
@@ -1924,7 +1926,7 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
   }
 
   if (choice === 'both') {
-    if (c.area === 'athlete') put({ ...mine, notes: [mine?.notes, c.theirs?.notes].filter(Boolean).join('\n\n').slice(0, 4000) })
+    if (c.area === 'athlete') put(enterFields('athlete', mine, { ...mine, notes: [mine?.notes, c.theirs?.notes].filter(Boolean).join('\n\n').slice(0, 4000) }, stampId(newId)))
     else put(mine, copyOf(c))
   } else if (choice === 'theirs') {
     // Was hier zurückgehalten wird, hat die dortige Fassung nicht: es bleibt.
@@ -1932,7 +1934,10 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
     if (!c.theirs) mark(true)
     else if (c.mineGone) mark(false)
     if (!base.documents[c.athleteId]?.sensitive) next = adoptRemote(athlete, next, false)
-  } else if (!c.theirs) mark(false)
+  } else {
+    if (mine && c.area !== 'diary' && isFieldArea(c.area)) put(restamp(c.area, mine, c.fields, stampId(newId)()))
+    if (!c.theirs) mark(false)
+  }
 
   // Eine Antwort, nach der niemand den Athleten mehr lesen könnte, gilt nicht: die Frage bleibt stehen.
   if (next !== athlete && !parseAthlete(next) && parseAthlete(athlete)) return false

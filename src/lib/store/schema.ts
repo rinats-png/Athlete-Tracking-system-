@@ -24,7 +24,7 @@ import { MAX_SETS_PER_EXERCISE, MAX_SETS_PER_SESSION } from '@/domain/setLog'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 54
+export const CURRENT_SCHEMA_VERSION = 55
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -80,7 +80,14 @@ export const goalKeySchema = z.enum([
 ])
 export const GOAL_KEYS = goalKeySchema.options
 
+/**
+ * Kennungen der Einträge an den Feldern eines Datensatzes (ab Version 55, `domain/entryStamps.ts`). Fehlt, was vorher
+ * entstand. Unlesbares kostet nur die Kennungen, nie den Datensatz.
+ */
+const stampsSchema = z.record(z.string().max(200), z.string().max(400)).optional().catch(undefined)
+
 const profileSchema = z.object({
+  eintrag: stampsSchema,
   firstName: z.string().max(80).default(''),
   lastName: z.string().max(80).nullable().default(null),
   sex: sexSchema.nullable().default(null),
@@ -236,6 +243,7 @@ const activitySchema = z.object({
 })
 
 const biometricSchema = z.object({
+  eintrag: stampsSchema,
   id: z.string().min(1),
   measuredOn: dayString,
   bodyWeightKg: finite.min(20).max(400).nullable().default(null),
@@ -1102,6 +1110,7 @@ const ownBoundEntrySchema = z.object({
 })
 
 const trainingBlockSchema = z.object({
+  eintrag: stampsSchema,
   id: z.string().min(1),
   /** `null` bei eigenen Plänen einer Sportart ohne Pilotfamilie. */
   family: z.enum(['combat_grappling', 'combat_striking', 'hybrid']).nullable(),
@@ -1820,6 +1829,8 @@ const deletionMarkSchema = z.object({
 const deletionsSchema = z.array(deletionMarkSchema).max(5000)
 
 const athleteSchema = z.object({
+  /** Für die Angaben am Athleten selbst; Profil, Körperwerte und Pläne tragen ihre eigenen. */
+  eintrag: stampsSchema,
   id: z.string().min(1),
   name: z.string().max(120).default(''),
   /** Das Eigenprofil des Geräts — zählt in keiner Teamzahl, solange es namenlos ist. */
@@ -2752,6 +2763,12 @@ export const MIGRATIONS: Migration[] = [
     to: 54,
     describe: 'Tagesregel: Platz für die Listen je Tag. Sie entstehen beim ersten Vergleich mit dem Konto, nicht hier (domain/syncDays.ts)',
     run: (data: any) => ({ ...data, version: 54, athletes: (data.athletes ?? []).map((athlete: any) => ({ ...athlete, tage: athlete?.tage ?? null })) }),
+  },
+  {
+    from: 54,
+    to: 55,
+    describe: 'Kennung je Eintrag an Körperwerten, Profil, Athlet und Plänen. Bestehendes trägt keine und bleibt, wie es ist (domain/entryStamps.ts)',
+    run: (data: any) => ({ ...data, version: 55 }),
   },
 ]
 

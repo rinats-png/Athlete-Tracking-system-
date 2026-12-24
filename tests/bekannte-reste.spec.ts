@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { Geraet, KernServer } from './syncKern'
 import { USER, filledStore } from './syncServer'
+import { emptyAthlete, parseAthlete } from '../src/lib/store/schema'
 
 /**
  * Früher bekannte Reste von Stufe 1 (docs/sync/RESTE-STUFE1.md, «Gelöst»): Zwei Geräte legen denselben Tag an, bevor sie
@@ -123,37 +124,53 @@ test('Gegenprobe: derselbe Tag zugleich, ohne Störung: beide Werte kommen in di
 })
 
 /**
- * Offen (Startwert 970043, docs/sync/AUFTRAG-KOERPERWERTE.md): Das Konto geht von einem Wert über leer zurück auf
- * denselben, während ein drittes Gerät ihn ohne Netz ändert. Ausserhalb des Tagebuchs werden nur Werte verglichen, darum
- * sieht es dort «nichts geändert» und überschreibt das neu Eingetragene ohne Frage. Im Tagebuch hat jeder Eintrag eine
- * Kennung, dort wird gefragt.
+ * Gelöst (Startwert 970043, docs/sync/AUFTRAG-KOERPERWERTE.md): Das Konto geht von einem Wert über einen anderen oder über
+ * leer zurück auf denselben, während ein drittes Gerät ihn ohne Netz ändert. Nur nach dem Wert verglichen sieht das aus wie
+ * «dort nichts geändert», und das neu Eingetragene ging ohne Frage verloren. Im Tagebuch sagen es die Listen, sonst die
+ * Kennung des letzten Eintrags (`domain/entryStamps.ts`).
  */
-const ARTEN = {
-  diary: { offen: false, alt: 70, neu: 75, setze: (_: Person, w: unknown) => ({ diary: [{ ...tag('d', 0), weightKg: w, sleepHours: 7 }] }), liest: (x: Person) => x.diary[0]?.weightKg },
-  biometrics: { offen: true, alt: 14, neu: 15, setze: (_: Person, w: unknown) => ({ biometrics: [{ id: 'b', measuredOn: DAY, bodyWeightKg: 70, bodyFatPercent: w, restingHr: null, createdAt: NOW }] }), liest: (x: Person) => x.biometrics.find((y) => y.measuredOn === DAY)?.bodyFatPercent },
-  profile: { offen: true, alt: 180, neu: 181, setze: (x: Person, w: unknown) => ({ profile: { ...x.profile, heightCm: w } }), liest: (x: Person) => x.profile.heightCm },
-}
 type Person = NonNullable<ReturnType<Geraet['athlete']>>
+interface Art { alt: unknown; neu: unknown; weg: unknown; setze: (x: Person, w: unknown) => object; liest: (x: Person) => unknown }
+const wert = (w: unknown) => ({ id: 'b', measuredOn: DAY, bodyWeightKg: 70, bodyFatPercent: w, restingHr: null, createdAt: NOW })
+const block = (name: string, erledigt: unknown) => ({ ...parseBlock(), name, completions: erledigt === null ? [] : [{ sessionId: 's1', day: DAY, durationMin: erledigt, rpe: 5 }] })
+const parseBlock = () => ({ id: 'p1', family: null, phase: 'GPP', startDay: DAY, weeks: 4, sessions: [], createdAt: NOW, updatedAt: NOW })
+const gelesen = (x: object) => parseAthlete({ ...emptyAthlete(), ...x })!
+const ARTEN: Record<string, Art> = {
+  'Tagebuch': { alt: 70, neu: 75, weg: null, setze: (_, w) => ({ diary: [{ ...tag('d', 0), weightKg: w, sleepHours: 7 }] }), liest: (x) => x.diary[0]?.weightKg },
+  'Körperfett': { alt: 14, neu: 15, weg: null, setze: (_, w) => ({ biometrics: [wert(w)] }), liest: (x) => x.biometrics.find((y) => y.measuredOn === DAY)?.bodyFatPercent },
+  'ganzer Körperwert': { alt: 70, neu: 71, weg: undefined, setze: (_, w) => ({ biometrics: w === undefined ? [] : [{ ...wert(14), bodyWeightKg: w }] }), liest: (x) => x.biometrics.find((y) => y.measuredOn === DAY)?.bodyWeightKg },
+  'Profil': { alt: 180, neu: 181, weg: null, setze: (x, w) => ({ profile: { ...x.profile, heightCm: w } }), liest: (x) => x.profile.heightCm },
+  'Notiz am Athleten': { alt: 'alt', neu: 'neu', weg: '', setze: (_, w) => ({ notes: w }), liest: (x) => x.notes },
+  'Einstellung am Athleten': { alt: 1.7, neu: 1.8, weg: 1.55, setze: (_, w) => ({ nutrition: { pal: w } }), liest: (x) => x.nutrition.pal },
+  'Erledigung im Plan': { alt: 45, neu: 60, weg: null, setze: (_, w) => ({ trainingBlocks: gelesen({ trainingBlocks: [block('Plan', w)] }).trainingBlocks }), liest: (x) => x.trainingBlocks[0]?.completions[0]?.durationMin ?? null },
+  'Plan selbst': { alt: 'alt', neu: 'neu', weg: 'anders', setze: (_, w) => ({ trainingBlocks: gelesen({ trainingBlocks: [block(String(w), null)] }).trainingBlocks }), liest: (x) => x.trainingBlocks[0]?.name },
+}
 for (const [name, art] of Object.entries(ARTEN))
-  test(`Wert geleert und gleich wieder eingetragen, daneben geändert (${name}): es wird gefragt`, async () => {
-    test.fail(art.offen)
-    const server = new KernServer()
-    server.consentOf(USER, true)
-    const setze = (g: Geraet, w: unknown) => g.edit('athlete-1', (x) => art.setze(x as Person, w) as never)
-    const liest = (g: Geraet) => art.liest(g.athlete('athlete-1')!)
-    const a = await Geraet.neu(server, filledStore())
-    setze(a, art.alt)
-    await a.sync()
-    const [b, c] = [await Geraet.neu(server), await Geraet.neu(server)]
-    for (const g of [b, c]) await g.sync()
-    expect([liest(b), liest(c)]).toEqual([art.alt, art.alt])
-    setze(c, art.neu)
-    setze(a, null)
-    await a.sync()
-    await b.sync()
-    expect(liest(b)).toBeNull()
-    setze(b, art.alt)
-    await b.sync()
-    for (const g of [c, b, a, c]) await g.sync()
-    expect([a, b, c].some((g) => g.conflicts.length > 0), `im Konto steht ${liest(a)}`).toBe(true)
-  })
+  for (const dritter of ['ein anderes Gerät', 'dasselbe Gerät'] as const)
+    test(`Wert weg und gleich wieder eingetragen (${dritter}), daneben geändert (${name}): es wird gefragt`, async () => {
+      const server = new KernServer()
+      server.consentOf(USER, true)
+      const setze = (g: Geraet, w: unknown) => g.edit('athlete-1', (x) => art.setze(x as Person, w) as never)
+      const liest = (g: Geraet) => art.liest(g.athlete('athlete-1')!)
+      const a = await Geraet.neu(server, filledStore())
+      setze(a, art.alt)
+      await a.sync()
+      const [b, c] = [await Geraet.neu(server), await Geraet.neu(server)]
+      for (const g of [b, c]) await g.sync()
+      expect([liest(b), liest(c)]).toEqual([art.alt, art.alt])
+      setze(c, art.neu)
+      setze(a, art.weg)
+      await a.sync()
+      const zurueck = dritter === 'dasselbe Gerät' ? a : b
+      await zurueck.sync()
+      expect(liest(zurueck)).toEqual(art.weg)
+      setze(zurueck, art.alt)
+      await zurueck.sync()
+      for (const g of [c, b, a, c]) await g.sync()
+      expect([a, b, c].some((g) => g.conflicts.length > 0), `im Konto steht ${String(liest(a))}`).toBe(true)
+      expect([liest(a), liest(b), liest(c)], 'bis zur Antwort behält jede Seite ihren Wert').toEqual([art.alt, art.alt, art.neu])
+      for (const f of c.conflicts) await c.decide(f, 'mine')
+      for (const g of [c, b, a, c]) await g.sync()
+      expect([a, b, c].map(liest), 'die Antwort gilt überall').toEqual([art.neu, art.neu, art.neu])
+      expect([a, b, c].flatMap((g) => g.conflicts)).toEqual([])
+    })

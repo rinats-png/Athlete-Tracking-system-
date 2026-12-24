@@ -1,5 +1,6 @@
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import { dayFields, enter, idsShowing, type DayLists } from './syncDay'
+import { stampEntries } from './entryStamps'
 import { hashOf, type Entry } from './syncRecords'
 
 /**
@@ -10,11 +11,17 @@ import { hashOf, type Entry } from './syncRecords'
  * niemand mehr, was davon schon dort stand. Wer neu dazukommt (Datei, Sicherung), beginnt ebenso: Welche Einträge das
  * Konto inzwischen kennt, weiss eine Datei nicht.
  *
+ * Dieselbe Eingabe an Körperwerten, Profil, Athlet und Plänen bekommt hier ihre Kennung (`entryStamps.ts`).
+ *
  * Eigene kleine Datei: Der Bestand braucht sie bei jeder Eingabe, der Vergleich (`syncDays.ts`) lädt erst mit dem Abgleich.
  *
  * Rein: kein Speicher, kein Netz. Neue Kennungen gibt der Aufrufer.
  */
 export function trackDays(before: StoredData, after: StoredData, newId: () => string): StoredData {
+  return stampEntries(before, trackLists(before, after, newId), newId)
+}
+
+function trackLists(before: StoredData, after: StoredData, newId: () => string): StoredData {
   const known = new Map(before.athletes.map((a) => [a.id, a]))
   let touched = false
   const athletes = after.athletes.map((athlete): StoredAthlete => {
