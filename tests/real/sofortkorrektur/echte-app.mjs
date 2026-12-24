@@ -929,6 +929,92 @@ await abschnitt('19', 'Siebte Prüfung: Widerruf noch offen, dann «Alle Daten l
   pruefe('der Widerruf gilt weiter', [await gilt(eins, 'symptoms'), (await bestand(eins)).athletes[0].health.symptoms.length, lebend('health_entries', a)], [false, 0, MIT ? 1 : 3])
 })
 
+/** Ein zweites Gerät desselben Kontos mit einer anderen Person «athlete-1»; die Rückfrage zum Dokument steht offen. */
+async function andererMensch(a, phrase) {
+  const zwei = await geraet({ extra: { 'kydon.device': 'zweites', 'kydon.sync.enabled': '' } })
+  await anmelden(zwei, a)
+  await aendern(zwei, (p) => { person('Person B')(p); p.createdAt = '2026-12-20T08:00:00.000Z' })
+  await zwei.page.goto('/profil')
+  await zwei.page.waitForTimeout(1500)
+  if (await knopf(zwei).count()) await knopf(zwei).click()
+  await zwei.page.getByRole('button', { name: 'Ersten Abgleich starten' }).click({ timeout: 20_000 })
+  await zwei.page.waitForTimeout(3000)
+  await einwilligen(zwei, 'symptoms')
+  await entsperren(zwei, phrase)
+  return zwei
+}
+const hochladen = async (g) => {
+  await abgleichen(g)
+  await g.page.getByRole('button', { name: 'Diesen Bestand hochladen' }).click({ timeout: 20_000 })
+  await g.page.waitForTimeout(3000)
+  await fertig(g)
+}
+const allesLoeschen = async (g) => {
+  await g.page.goto('/profil')
+  await g.page.getByRole('button', { name: 'Alle Daten löschen' }).click()
+  const gewarnt = await g.page.getByText('Noch nicht auf dem Server gelöscht').count()
+  await g.page.getByRole('button', { name: 'Ja, löschen' }).click()
+  await g.page.waitForTimeout(800)
+  return gewarnt > 0
+}
+
+await abschnitt('20', 'Achte Prüfung: Der angehaltene Widerruf, nachdem die Rückfrage im Profil beantwortet ist', async () => {
+  const { a, eins, phrase } = await zweiErste()
+  const vor = lebend('health_entries', a)
+  const zwei = await andererMensch(a, phrase)
+  await widerrufen(zwei, 'symptoms')
+  await zwei.page.waitForTimeout(3500)
+  pruefe('zuerst angehalten, mit dem Rat, im Profil zu antworten', [lebend('health_entries', a), /beantworte dort die Rückfrage/.test(await status(zwei).innerText())], [vor, true])
+  await hochladen(zwei)
+  await gesundheit(zwei)
+  await zwei.page.waitForTimeout(3500)
+  befund('nach der Antwort bleiben die Angaben von Person A auf dem Server', lebend('health_entries', a), vor)
+  await hochladen(eins)
+  await gesundheitAbgleichen(eins)
+  befund('Person A behält Einwilligung und Einträge auf ihrem eigenen Gerät', [await gilt(eins, 'symptoms'), (await bestand(eins)).athletes[0].health.symptoms.length], [true, 2])
+})
+
+await abschnitt('21', 'Achte Prüfung: Widerruf aus der ausgelieferten App, nach der Aktualisierung «Alle Daten löschen»', async () => {
+  const a = await konto('A')
+  const g = await geraet({ alt: true })
+  await anmelden(g, a)
+  await aendern(g, person('Person A'))
+  await einwilligen(g, 'symptoms')
+  await aendern(g, (p) => { p.health.symptoms = [symptom('s1', 'eins'), symptom('s2', 'zwei')] })
+  await abgleichen(g)
+  const phrase = await schluesselAnlegen(g)
+  await gesundheitAbgleichen(g)
+  await widerrufen(g, 'symptoms')
+  pruefe('Ausgang: hier widerrufen, auf dem Server liegt noch alles', [await gilt(g, 'symptoms'), lebend('health_entries', a)], [false, 3])
+  await g.fassung('neu')
+  const gewarnt = await allesLoeschen(g)
+  await aendern(g, (p) => { p.profile.onboardingCompletedAt = jetzt() })
+  await abgleichen(g)
+  await gesundheit(g)
+  if (await feld(g).getByLabel('Phrase').count()) await entsperren(g, phrase)
+  await gesundheitAbgleichen(g)
+  befund('vor dem offenen Widerruf gewarnt', gewarnt, true)
+  befund('der Widerruf gilt weiter', [await gilt(g, 'symptoms'), (await bestand(g)).athletes[0].health.symptoms.length], [false, 0])
+})
+
+await abschnitt('22', 'Achte Prüfung: offener Widerruf, «Alle Daten löschen», Name neu eingetragen', async () => {
+  const { a, eins, phrase } = await zweiErste()
+  await gesundheit(eins)
+  await eins.page.route(`https://${SERVER}/**`, (r) => r.abort())
+  await widerrufen(eins, 'symptoms')
+  pruefe('vor dem offenen Widerruf gewarnt', await allesLoeschen(eins), true)
+  await eins.page.unroute(`https://${SERVER}/**`)
+  await aendern(eins, person('Person A'))
+  await hochladen(eins)
+  await gesundheit(eins)
+  if (await feld(eins).getByLabel('Phrase').count()) await entsperren(eins, phrase)
+  await gesundheitAbgleichen(eins)
+  await eins.page.waitForTimeout(2500)
+  console.log(`       (${(await status(eins).count()) ? (await status(eins).innerText()).replace(/\s+/g, ' ') : 'kein Hinweis'})`)
+  pruefe('es kommt nichts zurück', (await bestand(eins)).athletes[0].health.symptoms.length, 0)
+  befund('der Widerruf wird vollzogen, sobald die Rückfrage beantwortet ist', lebend('health_entries', a), 1)
+})
+
 await browser.close()
 statisch.close()
 vermittler.close()
