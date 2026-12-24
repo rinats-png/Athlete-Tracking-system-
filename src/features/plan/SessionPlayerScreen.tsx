@@ -30,7 +30,7 @@ import { useWorkoutSession } from '@/features/workout/useWorkoutSession'
 import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
 import { SaveUnitButton } from '@/features/workout/SaveUnitButton'
 import { useOtherAthlete } from '@/features/workout/useOtherAthlete'
-import { measuredMinutes, validMinutes, type ActiveWorkout } from '@/domain/activeWorkout'
+import { continuedBy, measuredMinutes, validMinutes, type ActiveWorkout } from '@/domain/activeWorkout'
 import { useActiveWorkout } from '@/lib/activeWorkout'
 import { formatClock } from '@/domain/workoutClock'
 import { mergeHr, parseHrSummary, parseIntervalTimer } from '@/domain/workoutResume'
@@ -125,6 +125,17 @@ function heldBlock(blocks: StoredTrainingBlock[], active: StoredTrainingBlock | 
   return null
 }
 
+/**
+ * Über Mitternacht: ohne `s`/`d` in der Adresse bleibt die an einem früheren Tag
+ * begonnene, noch laufende Einheit dieses Athleten die gezeigte. Sonst nähme der
+ * neue Tag ihr Satz-Log vom Bildschirm, mitten im Training oder nach dem Neuladen.
+ */
+function overnightUnit(unit: ActiveWorkout | null | undefined, today: string, mine: (w: ActiveWorkout) => boolean) {
+  if (!unit || unit.kind !== 'plan' || !mine(unit) || localDay(new Date(unit.startedAt)) >= today) return null
+  const q = new URLSearchParams(unit.path.split('?')[1])
+  return q.get('s') && q.get('d') ? q : null
+}
+
 function UnfinishedUnit({ unit }: { unit: ActiveWorkout }) {
   const { t } = useTranslation()
   const owner = useOtherAthlete(unit)
@@ -158,10 +169,11 @@ function SessionPlayer() {
   const [params, setParams] = useSearchParams()
   // Läuft die verlangte Einheit noch, während ihr Plan schon abgelöst ist (neuer Block übernommen), wird sie dort beendet.
   const heldUnit = useActiveWorkout()
-  const chosen = heldBlock(trainingBlocks, activeBlock, heldUnit?.parent ?? heldUnit, params.get('s'), params.get('d')) ?? activeBlock
+  const asked = params.get('s') || params.get('d') ? params : (overnightUnit(heldUnit?.parent ?? heldUnit, today, (w) => continuedBy(w, activeAthleteId, athletes)) ?? params)
+  const chosen = heldBlock(trainingBlocks, activeBlock, heldUnit?.parent ?? heldUnit, asked.get('s'), asked.get('d')) ?? activeBlock
   // Gesperrter Plan (`off`): er zählt hier nicht, damit keine Einheit von selbst startet.
   const block = openPlan(chosen, trainingPlanMode())
-  const wanted = block && params.get('s') && params.get('d') ? findOpenOccurrence(block, params.get('s') as string, params.get('d') as string) : null
+  const wanted = block && asked.get('s') && asked.get('d') ? findOpenOccurrence(block, asked.get('s') as string, asked.get('d') as string) : null
   const keyOf = (o: { session: StoredPlannedSession; planned: string }) => `${o.session.id}|${o.planned}`
   // Kennung des Satz-Logs: in der Rotation wandert das Datum, die Einheit bleibt dieselbe.
   const unitKey = (o: Occurrence) => (block?.rotation ? o.session.id : keyOf(o))
