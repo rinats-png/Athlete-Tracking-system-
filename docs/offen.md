@@ -19,6 +19,7 @@ Im Nachbau und am lokalen Stapel mit echter alter und neuer App geprüft: **kein
 - **Reihenfolge:** Serverschutz A und B, `person_uid`, dann die App, danach Stufe B und C. Ohne die Spalte gleicht die App ab, vergibt aber keine Kennungen.
 - **Doppelte Nummer `20261223100000`** (`series_day_lists` und `personal_profile` auf `cloud/s-supabase-rolle`): vor dem Zusammenführen umnummerieren (Betreiber, Serverschutz).
 - **Grenze:** Belegt eine ältere App einen Grabstein im eigenen Konto neu, führt ein Gerät, das die Löschung nicht mitbekam, die alte und die neue Person dort weiterhin zusammen.
+- Zwei Fälle in `tests/autoSync.spec.ts` (Zeile 130 und 243) sind seit dem Stand davor (`e4caaf1c`) rot: Sie erwarten die Meldung und die Zeile von vor dem Umbau des Kontowechsels. Nicht angepasst; wer den Kontowechsel betreut, entscheidet.
 - Kontolöschung kann bei gleichzeitigem Schreiben an einer Verklemmung (`40P01`) scheitern: Die Datenbank nimmt den Schritt zurück, die App meldet «nicht gelöscht» und lässt es erneut versuchen (`tests/geraet-raeumen.spec.ts`). Ob das Konto nach `begin_account_deletion` (Entwurf) dabei gesperrt zurückbleibt, ist nicht geprüft; vor dem Einspielen klären (Serverseite).
 
 ## Stand 23.12., nachts — Tagesregel eingebaut (Zweig `cloud/p0-a2-einbau`)

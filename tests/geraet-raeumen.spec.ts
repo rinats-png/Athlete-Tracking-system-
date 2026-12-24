@@ -176,6 +176,18 @@ test.describe('K2 «Konto löschen» ohne klare Antwort', () => {
     }
   })
 
+  test('die Datenbank nimmt das Löschen zurück (40P01): die App sagt «nicht gelöscht», und derselbe Knopf löscht danach', async ({ browser }) => {
+    const { page } = await open(browser, TRAINER)
+    await answer(page, 500, 'delete_failed')
+    await remove(page)
+    await expect(page.getByRole('alertdialog').getByRole('alert')).toContainText(/Dein Konto besteht noch|wurde nicht gelöscht/)
+    expect(of(await lies(page), ['QBESTAND']), 'auf dem Gerät ist noch alles da').not.toEqual([])
+    await page.route('**/functions/v1/delete-account', (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify({ ok: true }) }))
+    await page.getByTestId('delete-account-confirm').click()
+    await expect(page.locator('[data-state="formed"]')).toBeAttached({ timeout: 20_000 })
+    expect(of(await lies(page), ['QBESTAND', '4817'])).toEqual([])
+  })
+
   test('die Antwort ging verloren: der nächste Versuch erkennt das gelöschte Konto und räumt', async ({ browser }) => {
     const { page, context } = await open(browser, TRAINER)
     await context.route('**/functions/v1/delete-account', (r) => r.abort())

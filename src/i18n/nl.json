@@ -1903,7 +1903,7 @@
     "older": "Oudere app",
     "olderBody": "Deze wijziging komt van een apparaat met een oudere app. In je account geldt ze nog niet: beslis of ze wordt overgenomen.",
     "olderGone": "Het item bestaat hier niet meer, maar een apparaat met een oudere app heeft het gewijzigd. ‘Mijn versie’ laat het verwijderd, ‘andere versie’ haalt het met deze wijziging terug.",
-    "olderUnknown": "Hoort dit bij deze persoon? De invoer kwam van een apparaat met een oudere app en staat niet in het account. Dezelfde code was eerder van iemand anders. ‘De andere versie’ voegt hem toe, ‘mijn versie’ verwijdert hem.",
+    "olderUnknown": "Hoort dit bij deze persoon? De invoer kwam van een apparaat met een oudere app en staat niet in het account. Misschien hoorde hij bij iemand die hier is verwijderd. ‘De andere versie’ voegt hem toe, ‘mijn versie’ verwijdert hem.",
     "ownerOnly": "‘{{name}}’ is op dit apparaat verwijderd, maar staat nog in het team: alleen de eigenaar van het team kan deze persoon definitief verwijderen. Al het andere wordt verder gesynchroniseerd.",
     "bringBack": "Terughalen naar dit apparaat"
   },

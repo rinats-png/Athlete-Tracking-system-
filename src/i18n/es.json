@@ -1903,7 +1903,7 @@
     "older": "App anterior",
     "olderBody": "Este cambio viene de un dispositivo con una versión anterior de la app. Todavía no se aplica en tu cuenta: decide si se adopta.",
     "olderGone": "La entrada ya no existe aquí, pero un dispositivo con una versión anterior de la app la modificó. «Mi versión» la deja eliminada; «la otra versión» la recupera con ese cambio.",
-    "olderUnknown": "¿Pertenece esto a esta persona? La entrada llegó de un dispositivo con una app más antigua y no existe en la cuenta. El mismo identificador fue antes de otra persona. «La otra versión» la añade, «mi versión» la descarta.",
+    "olderUnknown": "¿Pertenece esto a esta persona? La entrada llegó de un dispositivo con una app más antigua y no existe en la cuenta. Quizá pertenecía a alguien que se eliminó aquí. «La otra versión» la añade, «mi versión» la descarta.",
     "ownerOnly": "«{{name}}» está eliminado en este dispositivo, pero sigue en el equipo: solo el propietario del equipo puede eliminar definitivamente a esta persona. Todo lo demás se sigue sincronizando.",
     "bringBack": "Recuperar en este dispositivo"
   },

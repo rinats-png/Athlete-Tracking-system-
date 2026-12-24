@@ -273,7 +273,7 @@ test.describe('Nach einem Schemawechsel', () => {
         { id: USER.id, key, value: JSON.stringify(state(USER.id)) },
       )
       await syncDefault(page)
-      const reads = () => calls.filter((c) => c.method === 'GET' && c.url.includes('athlete_series') && c.url.includes('payload')).map((c) => c.url)
+      const reads = () => calls.filter((c) => c.method === 'GET' && c.url.includes('athlete_series?') && c.url.includes('payload')).map((c) => c.url)
       const base = () => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.sync.base.v1') ?? 'null') as { schema: number; cursor: number } | null)
       await page.reload({ waitUntil: 'domcontentloaded' })
       await expect.poll(() => reads().length, { timeout: 15_000 }).toBeGreaterThan(0)

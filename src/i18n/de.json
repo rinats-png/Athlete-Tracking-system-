@@ -1903,7 +1903,7 @@
     "older": "Ältere App",
     "olderBody": "Diese Änderung kam von einem Gerät mit einer älteren App. Im Konto gilt sie noch nicht: Entscheide, ob sie übernommen wird.",
     "olderGone": "Hier gibt es den Eintrag nicht mehr, ein Gerät mit einer älteren App hat ihn noch geändert. «Meine Version» lässt ihn gelöscht, «Andere Version» holt ihn mit dieser Änderung zurück.",
-    "olderUnknown": "Gehört das zu dieser Person? Der Eintrag kam von einem Gerät mit einer älteren App, und im Konto gibt es ihn nicht. Unter derselben Kennung stand früher jemand anderes. «Andere Version» übernimmt ihn, «Meine Version» verwirft ihn.",
+    "olderUnknown": "Gehört das zu dieser Person? Der Eintrag kam von einem Gerät mit einer älteren App, und im Konto gibt es ihn nicht. Vielleicht gehörte er zu jemandem, der hier gelöscht wurde. «Andere Version» übernimmt ihn, «Meine Version» verwirft ihn.",
     "ownerOnly": "«{{name}}» ist auf diesem Gerät gelöscht, im Team aber noch da: Endgültig löschen kann diese Person nur der Inhaber des Teams. Alles andere gleicht weiter ab.",
     "bringBack": "Hierher zurückholen"
   },
