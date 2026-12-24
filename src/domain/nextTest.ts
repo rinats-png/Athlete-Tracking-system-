@@ -23,10 +23,8 @@ import { exclusionOf, ratingContextOf } from '@/domain/referenceSelection'
  *
  *   never_measured     Der Test fehlt im Profil ganz.
  *   overdue            Die letzte Messung ist älter als der Abstand.
- *   feeds_weak_axis    Der Test zahlt auf die Achse mit dem grössten
- *                      offenen Informationsbedarf ein — leer oder am
- *                      schwächsten belegt — und wurde nicht gerade erst
- *                      gemessen.
+ *   feeds_weak_axis    Der Test zahlt auf eine Achse ohne jede Messung ein
+ *                      und wurde nicht gerade erst gemessen.
  *   questionable_last  Das letzte Ergebnis steht mit Vorbehalt da.
  *   reference          Es gibt eine Referenz für diese Person — der Wert
  *                      lässt sich einordnen, nicht nur speichern.
@@ -53,7 +51,7 @@ export interface NextTestSuggestion {
   reasons: NextTestReason[]
   lastPerformedAt: string | null
   daysSince: number | null
-  /** Die Achse, auf die der Test einzahlt und die Nachschub braucht. */
+  /** Eine noch nicht gemessene Achse, auf die der Test einzahlt. */
   weakAxisId: string | null
 }
 
@@ -142,13 +140,10 @@ export function nextTests(input: NextTestInput, asOf: Date = new Date()): NextTe
     if (!pool.has(slug)) pool.set(slug, { role: 'universal', core: false })
   }
 
-  // Die Achse mit dem grössten offenen Bedarf: leer vor schwach belegt.
-  const axes = radarProfile(scored, 'population', asOf, input.disciplineId, context)
-  // Eine Achse ohne Messwert kann kein Test füllen: sie darf die schwächste nicht verdrängen.
-  const weakest =
-    axes.find((a) => !a.hasData && !isPendingAxis(a.axisId)) ??
-    [...axes].filter((a) => a.score != null).sort((a, b) => (a.score ?? 0) - (b.score ?? 0))[0] ??
-    null
+  // Achsen ohne jede Messung, alle gleichrangig: weder die Profilreihenfolge noch
+  // eine Lage im Gruppenvergleich macht daraus einen Schwerpunkt (`staerken.ts`).
+  const unmeasured = radarProfile(scored, 'population', asOf, input.disciplineId, context)
+    .filter((a) => !a.hasData && !isPendingAxis(a.axisId))
 
   const latestBySlug = new Map<string, StoredResult>()
   for (const result of scored) {
@@ -185,10 +180,11 @@ export function nextTests(input: NextTestInput, asOf: Date = new Date()): NextTe
     // Nur, wenn der Test nicht gerade erst gemessen wurde: eine Achse, die
     // vorgestern belegt wurde, braucht keinen Nachschub von demselben Test.
     const freshlyMeasured = daysSince != null && daysSince < interval / 2
-    if (weakest && !freshlyMeasured && feedsAxis(test, weakest.axisId)) {
+    const fills = freshlyMeasured ? undefined : unmeasured.find((a) => feedsAxis(test, a.axisId))
+    if (fills) {
       reasons.push('feeds_weak_axis')
       score += WEIGHT.feeds_weak_axis
-      weakAxisId = weakest.axisId
+      weakAxisId = fills.axisId
     }
     if (
       // Dieselbe Passregel wie am Ergebnis: ohne Alter keine altersgebundene Gruppe.

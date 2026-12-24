@@ -1,3 +1,4 @@
+import { notAborted } from '@/domain/protocolMatch'
 import { standingOf } from '@/domain/coreStatement'
 import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedChange } from '@/domain/performanceAssessment'
@@ -138,7 +139,12 @@ export interface RegressionNotice {
   compared: number
 }
 
-export function largestRegression(results: StoredResult[], context?: RatingContext): RegressionNotice | null {
+export function largestRegression(
+  results: StoredResult[],
+  context?: RatingContext,
+  /** Nur diese Tests können genannt werden: die Rückschritte aus `staerken.ts`. */
+  nur?: ReadonlySet<string>,
+): RegressionNotice | null {
   let worst: Omit<RegressionNotice, 'compared'> | null = null
   let compared = 0
   // Über Tests hinweg lässt sich nur Prozent vergleichen; ein Test ohne Prozentangabe steht zurück.
@@ -146,7 +152,7 @@ export function largestRegression(results: StoredResult[], context?: RatingConte
 
   const latest = new Map<string, StoredResult>()
   for (const r of results) {
-    if (r.score == null || !getTest(r.testSlug)) continue
+    if (r.score == null || !getTest(r.testSlug) || !notAborted(r)) continue
     const known = latest.get(r.testSlug)
     if (!known || r.performedAt >= known.performedAt) latest.set(r.testSlug, r)
   }
@@ -157,7 +163,7 @@ export function largestRegression(results: StoredResult[], context?: RatingConte
     // (Regel 7, `change.ts`) — eine Tagesschwankung gehört nicht hierher.
     const report = judgedChange(results, result, context)
     if (report.verdict !== 'unknown_error' && report.verdict !== 'first') compared++
-    if (report.verdict !== 'worse') continue
+    if (report.verdict !== 'worse' || (nur && !nur.has(result.testSlug))) continue
     if (!worst || size({ report }) < size(worst)) worst = { result, report }
   }
 

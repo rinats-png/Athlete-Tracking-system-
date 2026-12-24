@@ -836,7 +836,7 @@
     "reasons": {
       "never_measured": "Deze test ontbreekt nog in het profiel.",
       "overdue": "De laatste meting is ouder dan het interval: jouw instelling, anders de KYDON-standaard.",
-      "feeds_weak_axis": "De test voedt de as met de grootste openstaande informatiebehoefte.",
+      "feeds_weak_axis": "Deze test meet een onderdeel van je profiel waarvoor nog geen meting is.",
       "questionable_last": "Het laatste resultaat staat met voorbehoud.",
       "reference": "Er is een referentie voor jou — de waarde kan worden geclassificeerd.",
       "goal_fit": "Past bij je doel.",

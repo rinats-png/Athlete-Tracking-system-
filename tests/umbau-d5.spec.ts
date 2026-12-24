@@ -163,7 +163,6 @@ test.describe('Persönlicher Vergleich ohne Norm', () => {
     const view = athleteToday({ profile, results: list, workouts: [] }, new Date('2026-12-01T00:00:00Z'))
     const row = view.dimensions.find((d) => d.personal != null)!
     expect(row).toMatchObject({ status: 'noReference', score: null, basis: null, personal: 88 })
-    expect(view.strongest).toBeNull()
   })
 
   test('Bildschirme: Ergebnis, Testseite und Leistungsprofil tragen den Vergleich ohne Norm, 320 px ohne Überlauf', async ({ page }) => {

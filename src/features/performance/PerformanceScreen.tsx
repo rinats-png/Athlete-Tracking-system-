@@ -1,6 +1,5 @@
 import { levelText } from '@/features/shared/levelText'
-import { staerkenProfil } from '@/domain/staerken'
-import { provenStrength } from '@/domain/profilBezug'
+import { AussagenListe, useStaerken } from '@/features/shared/StaerkenListe'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -47,9 +46,9 @@ export function PerformanceScreen() {
   const covered = today.dimensions.filter((d) => d.status === 'referenced').length
   const oldest = today.dimensions.reduce<number | null>((acc, d) => (d.ageDays != null && (acc == null || d.ageDays > acc) ? d.ageDays : acc), null)
   const names = (slugs: string[]) => slugs.map((s) => pick(getTest(s)?.name, locale) ?? s).join(', ')
-  // «Stärke» nur nach derselben Regel wie die Stärkenliste (`staerken.ts`): geprüfte Norm, oberes Viertel.
-  const proven = staerkenProfil({ profile, results }, new Date(), coachMaxAge).staerken
-  const best = provenStrength(today.strongest, proven, results, profile.disciplineId)
+  // Stärke und Entwicklungsmöglichkeit nur aus `staerken.ts`; Entwicklung und Ziel stehen unter «Schwerpunkte».
+  const profil = useStaerken()
+  const imVergleich = profil.moeglichkeiten.filter((a) => a.grundlage === 'vergleich')
   const change = today.changes.find((c) => c.report.verdict === 'better' || c.report.verdict === 'worse') ?? null
   const nextTest = today.nextTest ? getTest(today.nextTest.slug) : null
 
@@ -136,16 +135,18 @@ export function PerformanceScreen() {
             </Panel>
             {mode === 'population' && (
               <Panel className="divide-y divide-line px-4">
-                <Card title={t('performance.cards.strongest')} testId="perf-strongest">
-                  {best ? (
-                    <>
-                      <p className="text-[17px] leading-snug font-bold">{axisLabel(best.axisId, t, locale)}</p>
-                      <p className="text-[12px] text-ink-secondary">{[levelText(best.score, t), groupOf(best.basis)].filter(Boolean).join(' · ')}</p>
-                    </>
+                <Card title={t('overview.strengths')} testId="perf-strongest">
+                  {profil.staerken.length ? (
+                    <div className="-mx-4"><AussagenListe aussagen={profil.staerken} limit={3} /></div>
                   ) : (
-                    <p className="text-[13px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('performance.cards.none')}</p>
+                    <p className="text-[13px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('staerken.keine')}</p>
                   )}
                 </Card>
+                {imVergleich.length > 0 && (
+                  <Card title={t('staerken.moeglichkeiten')} testId="perf-potential">
+                    <div className="-mx-4"><AussagenListe aussagen={imVergleich} /></div>
+                  </Card>
+                )}
                 <Card title={t('performance.cards.gap')} testId="perf-gap">
                   {today.gap ? (
                     <>

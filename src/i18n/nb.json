@@ -836,7 +836,7 @@
     "reasons": {
       "never_measured": "Denne testen mangler fortsatt i profilen.",
       "overdue": "Den siste målingen er eldre enn intervallet: din innstilling, ellers KYDONs standardverdi.",
-      "feeds_weak_axis": "Testen inngår i aksen med størst udekket informasjonsbehov.",
+      "feeds_weak_axis": "Testen dekker et område i profilen din som ennå ikke har noen måling.",
       "questionable_last": "Siste resultat står med forbehold.",
       "reference": "Det finnes en referanse for deg — verdien kan vurderes.",
       "goal_fit": "Passer målet ditt.",
