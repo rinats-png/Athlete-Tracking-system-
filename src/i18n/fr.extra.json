@@ -4075,6 +4075,7 @@
         "name": "Bloc de développement",
         "why": "Un bloc limité dans le temps issu de la bibliothèque, puis une nouvelle mesure. Aucune lacune n’est encore établie ; vérifie que le plan convient à ton sport.",
         "whyGap": "Un bloc limité dans le temps parce qu’un écart établi porte sur {{dimension}}. Vérifie que le plan convient à ton sport, puis mesure à nouveau.",
+        "whyOrientation": "Un bloc limité dans le temps pour {{dimension}} : valeur mesurée, repère issu d’une comparaison de groupe. Vérifie que le plan convient à ton sport, puis mesure à nouveau.",
         "whySeveral": "Un bloc limité dans le temps, puis une nouvelle mesure. Plusieurs axes sont ouverts : vérifie que le plan correspond à ta priorité."
       },
       "external": {

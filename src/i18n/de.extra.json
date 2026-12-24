@@ -4075,6 +4075,7 @@
         "name": "Entwicklungsblock",
         "why": "Ein befristeter Block aus der Bibliothek, danach neu messen. Noch ist keine Lücke belegt; prüfe, ob der Plan zu deiner Sportart passt.",
         "whyGap": "Ein befristeter Block, weil eine belegte Lücke bei {{dimension}} liegt. Prüfe, ob der Plan zu deiner Sportart passt, und miss danach neu.",
+        "whyOrientation": "Ein befristeter Block zu {{dimension}}: gemessener Wert, Orientierung aus Gruppenvergleich. Prüfe, ob der Plan zu deiner Sportart passt, und miss danach neu.",
         "whySeveral": "Ein befristeter Block, danach neu messen. Mehrere Achsen sind offen: Prüfe, ob der Plan zu deinem Schwerpunkt passt."
       },
       "external": {

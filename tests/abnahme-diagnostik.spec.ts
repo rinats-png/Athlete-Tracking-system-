@@ -1,5 +1,4 @@
 import { readFileSync } from 'node:fs'
-import { focusDimension } from '../src/domain/coachRecommend'
 import { expect, test } from '@playwright/test'
 import { REFERENCES } from '../src/data/references'
 import { kindOfEntry } from '../src/domain/evaluation'
@@ -104,11 +103,13 @@ test('B6: Wochenrückblick und Coach-Nachweis behaupten keine «grösste» Verä
 })
 
 test('N1: aus blosser Orientierung wird keine «belegte Lücke» im Planweg', () => {
-  test.fail()
   const gap = withReference(VO2_POPULATION, () => requirementGapOf([cooper('2026-05-01T10:00:00.000Z', 30)], 'run_10k_discipline', { sex: 'male', birthDate: '1998-01-01', disciplineIds: ['run_10k_discipline'] }, asOf))
   expect(gap.openCount).toBe(0)
   // PlanGateScreen reicht diesen Schwerpunkt an `gate.alt.block.whyGap` («belegte Lücke») weiter.
-  expect(focusDimension(gap) == null || !/belegte Lücke/.test(text('de', 'gate.alt.block.whyGap'))).toBe(true)
+  expect(gap.ranked.filter((r) => r.open)).toHaveLength(0)
+  for (const l of ['de', 'en', 'fr', 'es', 'nl', 'sv', 'nb', 'da']) expect(text(l, 'gate.alt.block.whyOrientation'), l).not.toMatch(/beleg|evidenced|établi|demostrad|aangetoond|belagd|dokumentert|dokumenteret/i)
+  expect(text('de', 'gate.alt.block.whyOrientation')).toContain('gemessener Wert, Orientierung aus Gruppenvergleich')
+  expect(readFileSync('src/features/plan/PlanAlternatives.tsx', 'utf8')).toContain("proven ? 'gate.alt.block.whyGap' : 'gate.alt.block.whyOrientation'")
 })
 
 test('Heatmap mit geprüfter Norm: Befund, keine Orientierung, «kein Muster» ist eine Aussage', () => {

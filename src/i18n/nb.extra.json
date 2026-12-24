@@ -4075,6 +4075,7 @@
         "name": "Utviklingsblokk",
         "why": "En tidsbegrenset blokk fra biblioteket, mål deretter på nytt. Ingen svakhet er påvist ennå; sjekk at planen passer idretten din.",
         "whyGap": "En tidsbegrenset blokk fordi det er et dokumentert hull i {{dimension}}. Sjekk at planen passer idretten din, og mål deretter på nytt.",
+        "whyOrientation": "En tidsbegrenset blokk for {{dimension}}: målt verdi, orientering fra gruppesammenligning. Sjekk at planen passer idretten din, og mål deretter på nytt.",
         "whySeveral": "En tidsbegrenset blokk, mål deretter på nytt. Flere akser er åpne: sjekk at planen passer fokuset ditt."
       },
       "external": {

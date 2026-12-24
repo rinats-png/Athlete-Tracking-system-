@@ -4075,6 +4075,7 @@
         "name": "Bloque de desarrollo",
         "why": "Un bloque limitado en el tiempo de la biblioteca y después medir de nuevo. Aún no hay ninguna carencia demostrada; comprueba que el plan encaje con tu deporte.",
         "whyGap": "Un bloque limitado porque hay una brecha demostrada en {{dimension}}. Comprueba que el plan encaje con tu deporte y vuelve a medir.",
+        "whyOrientation": "Un bloque limitado para {{dimension}}: valor medido, orientación por comparación de grupo. Comprueba que el plan encaje con tu deporte y vuelve a medir.",
         "whySeveral": "Un bloque limitado y después vuelve a medir. Hay varios ejes abiertos: comprueba que el plan encaje con tu prioridad."
       },
       "external": {

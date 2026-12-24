@@ -4075,6 +4075,7 @@
         "name": "Udviklingsblok",
         "why": "En tidsbegrænset blok fra biblioteket, mål derefter igen. Der er endnu ikke påvist et hul; tjek, at planen passer til din sport.",
         "whyGap": "En tidsbegrænset blok, fordi der er et dokumenteret hul i {{dimension}}. Tjek, om planen passer til din idræt, og mål derefter igen.",
+        "whyOrientation": "En tidsbegrænset blok til {{dimension}}: målt værdi, orientering fra gruppesammenligning. Tjek, om planen passer til din idræt, og mål derefter igen.",
         "whySeveral": "En tidsbegrænset blok, mål derefter igen. Flere akser er åbne: tjek, om planen passer til dit fokus."
       },
       "external": {

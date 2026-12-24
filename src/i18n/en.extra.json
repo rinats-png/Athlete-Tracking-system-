@@ -4075,6 +4075,7 @@
         "name": "Development block",
         "why": "A time-limited block from the library, then measure again. No gap is established yet; check that the plan fits your sport.",
         "whyGap": "A time-limited block because there is an evidenced gap in {{dimension}}. Check whether the plan suits your sport, then measure again.",
+        "whyOrientation": "A time-limited block for {{dimension}}: a measured value, orientation from group comparison. Check whether the plan suits your sport, then measure again.",
         "whySeveral": "A time-limited block, then measure again. Several axes are open: check whether the plan matches your focus."
       },
       "external": {

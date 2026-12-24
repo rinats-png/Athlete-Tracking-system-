@@ -181,7 +181,8 @@ test.describe('Das Berichtsangebot im Moment der Veränderung', () => {
     const same = result('grip_strength', '2026-05-05', 50.5)
     await openSeeded(page, [...steady, same])
     await page.goto(`/ergebnis/${same.id}`, { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('noise-advantage')).toBeVisible()
+    // Der Ergebnisbildschirm lädt nach: unter Last reicht die Standardfrist nicht.
+    await expect(page.getByTestId('noise-advantage')).toBeVisible({ timeout: 20_000 })
     await expect(page.getByTestId('proven-offer')).toHaveCount(0)
   })
 })

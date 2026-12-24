@@ -4075,6 +4075,7 @@
         "name": "Utvecklingsblock",
         "why": "Ett tidsbegränsat block från biblioteket, mät sedan igen. Ingen lucka är belagd än; kontrollera att planen passar din sport.",
         "whyGap": "Ett tidsbegränsat block eftersom det finns en belagd lucka i {{dimension}}. Kontrollera att planen passar din idrott och mät sedan igen.",
+        "whyOrientation": "Ett tidsbegränsat block för {{dimension}}: uppmätt värde, orientering från gruppjämförelse. Kontrollera att planen passar din idrott och mät sedan igen.",
         "whySeveral": "Ett tidsbegränsat block, mät sedan igen. Flera axlar är öppna: kontrollera att planen passar ditt fokus."
       },
       "external": {

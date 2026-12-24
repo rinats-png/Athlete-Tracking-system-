@@ -4075,6 +4075,7 @@
         "name": "Ontwikkelblok",
         "why": "Een tijdelijk blok uit de bibliotheek, daarna opnieuw meten. Er is nog geen tekort aangetoond; controleer of het plan bij je sport past.",
         "whyGap": "Een blok voor beperkte tijd omdat er een aangetoond gat is bij {{dimension}}. Controleer of het plan bij je sport past en meet daarna opnieuw.",
+        "whyOrientation": "Een blok voor beperkte tijd voor {{dimension}}: gemeten waarde, oriëntatie uit groepsvergelijking. Controleer of het plan bij je sport past en meet daarna opnieuw.",
         "whySeveral": "Een blok voor beperkte tijd, meet daarna opnieuw. Meerdere assen zijn open: controleer of het plan bij je focus past."
       },
       "external": {
