@@ -30,7 +30,7 @@ import type { ReferenceComparison } from '@/data/references'
 import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
 import { formatResultValue, isFineDistance } from '@/lib/resultView'
-import { chartScale } from '@/lib/format'
+import { chartScale, formatDate } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { pick } from '@/i18n/pick'
 
@@ -190,6 +190,14 @@ export function ResultViews({
     </div>
   )
 
+  // Reine Beschreibung: der frühere Wert steht daneben; das Urteil bleibt beim Kernsatz oben.
+  const sinceLast = view === 'own' && previous?.score != null && result.score != null && (
+    <section className="panel p-[18px]" data-testid="result-since-last">
+      <h2 className="section-title">{t('result.sinceLast')}</h2>
+      <p className="mt-2 text-[14px] text-ink-secondary">{t('result.sinceLastText', { date: formatDate(previous.performedAt, locale), value: formatResultValue(previous, locale, units) })}</p>
+    </section>
+  )
+
   const development = (
     <Panel className="order-3 p-[18px]">
       <DevelopmentBlock results={results} result={result} chart={false} retest={false} hideReference={!primary} stateShown={!!primary} />
@@ -291,6 +299,7 @@ export function ResultViews({
           <div className="order-1 min-w-0 space-y-3">
             {reclassified}
             {valueCard}
+            {sinceLast}
             {notes}
           </div>
           {development}
