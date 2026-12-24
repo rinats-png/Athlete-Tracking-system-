@@ -5,7 +5,7 @@
 --
 -- INHALT: Ein Vermerk trägt Kennung, Zeitpunkt und Revision, sonst nichts. Bisher behielten einzeln gelöschte Trainings- und
 -- Tagebuchzeilen alter Apps ihren vollen Inhalt bis zu 90 Tage. Ab jetzt fällt er beim Löschen, und was schon dort steht, wird geleert.
--- Personen und Gesundheitszeilen: …210000 und 20261224130000.
+-- Gesundheitszeilen: 20261224130000.
 --
 -- FRIST: 90 Tage, UNVERÄNDERT. Wie lange endgültig, entscheidet der Betreiber nach der rechtlichen Prüfung; dann ändert sich nur
 -- `tombstone_days`. Achtung: Stufe C (…230000) nennt die Grenze 89 Tage selbst, als Uhrentoleranz dazu.
@@ -38,9 +38,6 @@ create trigger zz_empty_tombstone before insert or update on public.athlete_seri
 alter table public.athlete_series disable trigger user;
 update public.athlete_series set payload = '{}'::jsonb where deleted_at is not null and payload <> '{}'::jsonb;
 alter table public.athlete_series enable trigger user;
-alter table public.health_entries disable trigger user;
-update public.health_entries set payload = 'v1.' where deleted_at is not null and octet_length(payload) > 4096;
-alter table public.health_entries enable trigger user;
 
 -- Sperrt selbst, zuerst alle betroffenen Zähler in fester Folge. `lock_my_pools` lässt das ab hier (Prüfung auf `tombstone_days`):
 -- Dort wartete auch eine Kontolöschung auf jeden fremden Bestand mit alten Vermerken.
@@ -81,6 +78,7 @@ begin
 
   -- Der Nachweis über gelöschte Gesundheitszeilen lebt so lange wie die Vermerke, die er zählt.
   delete from public.health_deletions where at < v_before;
+  delete from public.health_erased where deleted_at < v_before;
 
   delete from public.health_shares s
   where not exists (

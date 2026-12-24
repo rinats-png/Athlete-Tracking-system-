@@ -102,6 +102,35 @@ as $$
 $$;
 revoke execute on function public.open_offer(text) from public, anon, authenticated;
 
+-- Stehen gesundheitsnahe Angaben in Dokument oder Reihen dieser Person?
+create or replace function public.person_has_sensitive(p_owner uuid, p_athlete_id text)
+returns boolean
+language sql stable security definer set search_path = ''
+as $$
+  select exists (select 1 from public.athlete_documents d where d.owner_id = p_owner and d.athlete_id = p_athlete_id and d.deleted_at is null
+                    and public.without_new_sensitive(d.document, '{}'::jsonb) <> d.document)
+      or exists (select 1 from public.athlete_series s where s.owner_id = p_owner and s.athlete_id = p_athlete_id and s.deleted_at is null
+                    and s.kind in ('diary', 'decision') and jsonb_strip_nulls(public.entry_without_new(s.kind, s.payload, '{}'::jsonb)) <> jsonb_strip_nulls(s.payload));
+$$;
+revoke execute on function public.person_has_sensitive(uuid, text) from public, anon, authenticated;
+
+-- Hat dieses Konto zugesagt und nicht widerrufen? Gesperrt bis zum Ende der Transaktion: Ein Widerruf wartet. Mit 20261224110000 zählt
+-- nur eine dort genannte Fassung, ob die Regel eingeschaltet ist oder nicht.
+create or replace function public.sensitive_allowed(p_user uuid)
+returns boolean
+language plpgsql volatile security definer set search_path = ''
+as $$
+declare v_version text; v_ok boolean;
+begin
+  select c.version into v_version from public.sensitive_consents c where c.user_id = p_user and c.withdrawn_at is null and c.age_confirmed for share;
+  if not found then return false; end if;
+  if to_regclass('public.consent_rules') is null then return true; end if;
+  execute 'select exists (select 1 from public.consent_rules r where r.area = ''sensitive'' and $1 = any (r.versions))' into v_ok using v_version;
+  return v_ok;
+end;
+$$;
+revoke execute on function public.sensitive_allowed(uuid) from public, anon, authenticated;
+
 create or replace function public.preview_person_move(p_code text)
 returns jsonb
 language plpgsql stable security definer set search_path = ''
@@ -110,6 +139,7 @@ declare v_move public.person_moves := public.open_offer(p_code); v_out jsonb;
 begin
   if v_move.id is null then return jsonb_build_object('status', 'code'); end if;
   select jsonb_build_object('status', 'ok', 'name', d.document -> 'name', 'person_uid', d.person_uid, 'athlete_id', d.athlete_id, 'expires_at', v_move.expires_at,
+           'sensitive', public.person_has_sensitive(d.owner_id, d.athlete_id),  -- dann verlangt das Annehmen eine gültige Zusage
            'series', (select count(*) from public.athlete_series s where s.owner_id = d.owner_id and s.athlete_id = d.athlete_id and s.deleted_at is null))
     into v_out from public.athlete_documents d
    where d.owner_id = v_move.from_owner and d.athlete_id = v_move.from_athlete and d.person_uid = v_move.person_uid and d.deleted_at is null;
@@ -165,11 +195,8 @@ begin
      or exists (select 1 from public.health_entries h where h.owner_id = v_uid and h.athlete_id = v_place and h.deleted_at is null) then
     return jsonb_build_object('status', 'conflict', 'why', 'place');
   end if;
-  -- Wer gesundheitsnahe Angaben widerrufen hat, bekommt sie nicht auf diesem Weg. Nichts wird gekürzt, es wird gefragt.
-  if exists (select 1 from public.sensitive_consents c where c.user_id = v_uid and c.withdrawn_at is not null)
-     and (public.without_new_sensitive(v_doc.document, '{}'::jsonb) <> v_doc.document
-          or exists (select 1 from public.athlete_series s where s.owner_id = v_move.from_owner and s.athlete_id = v_move.from_athlete and s.deleted_at is null
-                        and s.kind in ('diary', 'decision') and jsonb_strip_nulls(public.entry_without_new(s.kind, s.payload, '{}'::jsonb)) <> jsonb_strip_nulls(s.payload))) then
+  -- Gesundheitsnahe Angaben kommen nur in ein Konto mit gültiger Zusage. Fehlt sie oder ist sie widerrufen, wird nichts gekürzt, es wird gefragt.
+  if public.person_has_sensitive(v_move.from_owner, v_move.from_athlete) and not public.sensitive_allowed(v_uid) then
     return jsonb_build_object('status', 'conflict', 'why', 'consent');
   end if;
 
@@ -186,6 +213,7 @@ begin
   get diagnostics v_rows = row_count;
   update public.athlete_documents d set deleted_at = clock_timestamp(), device_id = '' where d.owner_id = v_move.from_owner and d.athlete_id = v_move.from_athlete;
   if v_move.drop_health then
+    delete from public.health_erased e where e.owner_id = v_move.from_owner and e.athlete_id = v_move.from_athlete;
     delete from public.health_entries h where h.owner_id = v_move.from_owner and h.athlete_id = v_move.from_athlete;
     delete from public.health_shares s where s.owner_id = v_move.from_owner and s.athlete_id = v_move.from_athlete;
   end if;
@@ -201,5 +229,6 @@ revoke execute on function public.offer_person(text, boolean), public.cancel_per
 grant execute on function public.offer_person(text, boolean), public.cancel_person_offer(text), public.preview_person_move(text), public.accept_person(text, text) to authenticated;
 
 -- RÜCKBAU, vor …150000. Verschobene Personen bleiben, wo sie sind; das Protokoll geht verloren.
---   drop function public.accept_person(text, text), public.preview_person_move(text), public.cancel_person_offer(text), public.offer_person(text, boolean), public.open_offer(text);
+--   drop function public.accept_person(text, text), public.preview_person_move(text), public.cancel_person_offer(text), public.offer_person(text, boolean), public.open_offer(text),
+--     public.person_has_sensitive(uuid, text), public.sensitive_allowed(uuid);
 --   drop table public.person_moves;

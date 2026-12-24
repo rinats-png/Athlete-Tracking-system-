@@ -88,8 +88,16 @@ create or replace function public.refuse_deleted_account()
 returns trigger
 language plpgsql security definer set search_path = ''
 as $$
+declare v_owner uuid := (to_jsonb(new) ->> tg_argv[0])::uuid;
 begin
-  perform public.refuse_if_deleted((to_jsonb(new) ->> tg_argv[0])::uuid);
+  -- Fremden dieselbe Antwort wie bei jedem anderen Konto: Dass eines gerade gelöscht wird, geht sie nichts an.
+  if auth.uid() is not null and auth.uid() <> v_owner and public.my_pool_owner() is distinct from v_owner then
+    if exists (select 1 from public.account_deletions a where a.user_id = v_owner and a.resumed_at is null) then
+      raise exception 'new row violates row-level security policy for table "%"', tg_table_name using errcode = '42501';
+    end if;
+    return new;
+  end if;
+  perform public.refuse_if_deleted(v_owner);
   return new;
 end;
 $$;
@@ -266,12 +274,12 @@ begin
     raise exception 'kein Konto angegeben' using errcode = '22004';
   end if;
 
-  delete from public.plan_assignments where coach_id = p_user_id;
-  get diagnostics v_plans = row_count;
-
   -- Alleinige Kontosperre: laufende Schreiber sind danach fertig, neue werden abgewiesen. Dann der Zähler, dann die Zeilen.
   perform public.begin_account_deletion(p_user_id);
   perform 1 from public.sync_revisions s where s.owner_id = p_user_id for update;
+
+  delete from public.plan_assignments where coach_id = p_user_id;
+  get diagnostics v_plans = row_count;
 
   delete from public.athletes a
   where a.user_id is null
@@ -287,6 +295,7 @@ begin
   delete from public.shared_checkins where owner_id = p_user_id;
   get diagnostics v_checkins = row_count;
 
+  delete from public.health_erased where owner_id = p_user_id;
   delete from public.health_entries where owner_id = p_user_id;
   get diagnostics v_health = row_count;
 

@@ -53,8 +53,8 @@ grant execute on function public.person_health_unseen(uuid, text, jsonb) to auth
 
 -- p_seen:   Lesestand, auf dem die Löschung beruht.
 -- p_health: die dem Gerät bekannten lebenden Gesundheitszeilen, [{"id": …, "at": updated_at, "keep": true?}];
---           "keep" trägt nur die Zeile mit den Einwilligungen. Ist sie genannt, wird der Inhalt aller anderen sofort geleert; ohne sie
---           kann der Server sie nicht erkennen (verschlüsselt), dann leert er nur, was dafür zu gross ist (über 4096 Byte).
+--           "keep" trägt nur die EINE Zeile mit den Einwilligungen; ihr Inhalt bleibt (höchstens 4096 Byte). Der Inhalt aller anderen
+--           fällt sofort. Ohne "keep" oder mit mehreren fällt auch dieser: Der Server kann die Zeile nicht erkennen (verschlüsselt).
 --           null = dieses Gerät hat sie nie abgeglichen. Dann verhindert jede lebende Zeile die Löschung.
 create or replace function public.delete_person(
   p_owner uuid, p_athlete_id text, p_expected bigint, p_seen bigint, p_health jsonb, p_device text
@@ -94,13 +94,13 @@ begin
   if public.person_health_unseen(p_owner, p_athlete_id, p_health) then
     return jsonb_build_object('status', 'conflict', 'why', 'health', 'revision', v_doc.revision);
   end if;
+  -- Mit dem Dokument werden die Gesundheitszeilen zu Vermerken und dabei leer (`health_tombstone`, 20261224130000), ausser der genannten.
+  perform set_config('kydon.keep_health', coalesce((select min(k.id) from jsonb_to_recordset(coalesce(p_health, '[]'::jsonb)) as k(id text, keep boolean)
+                                                     where k.keep having count(*) = 1), ''), true);
   update public.athlete_documents d set deleted_at = clock_timestamp(), device_id = p_device
    where d.owner_id = p_owner and d.athlete_id = p_athlete_id
   returning d.revision into v_revision;
-  update public.health_entries h set payload = 'v1.'
-   where h.owner_id = p_owner and h.athlete_id = p_athlete_id and h.deleted_at is not null and h.payload <> 'v1.'
-     and case when p_health @> '[{"keep": true}]' then not p_health @> jsonb_build_array(jsonb_build_object('id', h.entry_id, 'keep', true))
-              else octet_length(h.payload) > 4096 end;
+  perform set_config('kydon.keep_health', '', true);
   return jsonb_build_object('status', 'ok', 'revision', v_revision);
 end;
 $$;

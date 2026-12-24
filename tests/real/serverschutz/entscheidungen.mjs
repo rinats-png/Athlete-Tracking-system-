@@ -37,6 +37,9 @@ const freigabe = (k, trainer, person, category) => sql(`insert into public.healt
 const stand = async (k) => okay(await rpc(k, 'my_health_state'))
 const doc = (k, id, document = { name: 'Probe', createdAt: vor(5) }, mehr = {}) => rest(k, 'POST', 'athlete_documents', { app: 'neu', body: { owner_id: k.id, athlete_id: id, schema_version: MAIN ? 42 : 58, document, device_id: 'd1', ...mehr } })
 
+const teilen = (chef, mitglied) => sql(`insert into public.entitlements (user_id, product, status) values ('${chef.id}', 'coach_team', 'active');
+  with t as (insert into public.teams (owner_id) values ('${chef.id}') returning id) insert into public.team_members (team_id, user_id, role) select id, '${mitglied.id}', 'coach' from t`)
+
 // --- G: Gesundheitsschicht, auch auf dem Stand der ausgelieferten App ----------------------------------------------------
 test('G1: Löschen leert den Inhalt sofort, andere Geräte erfahren die Kennung, alte Geräte beleben nichts, der Nachweis stimmt', async () => {
   const k = await konto(); const t = await konto()
@@ -96,6 +99,7 @@ test('G5: Rechte: ohne Anmeldung nichts, fremde Zeilen unberührt, Nachweise lie
     assert.equal(okay(await rest(k, 'GET', t)).length, 1); assert.ok(okay(await rest(f, 'GET', t)).every((z) => z.owner_id === f.id))
     assert.ok((await rest(k, 'PATCH', `${t}?owner_id=eq.${k.id}`, { body: { athlete_id: 'x' } })).status >= 400); assert.ok((await rest(k, 'DELETE', `${t}?owner_id=eq.${k.id}`)).status >= 400)
   }
+  for (const wer of [k, f, anon]) assert.ok((await rest(wer, 'GET', 'health_erased')).status >= 400)
   for (const e of [[{ id: 'a', payload: `v1.${'x'.repeat(600)}` }], [{ id: 'a', payload: 'klartext' }], [{}], { id: 'a' }]) assert.ok((await rpc(k, 'delete_health_entries', { p_athlete_id: 'p', p_entries: e })).status >= 400)
 })
 
@@ -115,10 +119,40 @@ test('G7: mit den drei SRV-1-Dateien: Widerruf beendet dort die Einwilligung, ei
   const k = await konto(); const alt = sql(`select versions from public.consent_rules where area='health'`); sql(`update public.consent_rules set versions='{probe}' where area='health'`)
   const ja = (seen) => rpc(k, 'grant_health_consent', { p_athlete_id: 'p', p_version: 'probe', p_age_confirmed: true, p_seen_withdrawal: seen }, 'neu')
   try {
-    assert.equal(okay(await ja(null)).status, 'ok'); okay(await hoch(k, [eintrag(k, 'p', 'a')], 'neu')); okay(await rpc(k, 'withdraw_health'))
+    assert.equal(okay(await ja(null)).status, 'ok'); okay(await hoch(k, [eintrag(k, 'p', 'a'), eintrag(k, 'p', 'weg')], 'neu')); okay(await rpc(k, 'delete_health_entries', { p_athlete_id: 'p', p_entries: [{ id: 'weg', payload: 'v1.kennung.x' }] })); okay(await rpc(k, 'withdraw_health'))
+    assert.deepEqual(zeilen(k), [])
     const ende = sql(`select ended_at from public.health_layer_consents where owner_id='${k.id}' and ended_by='withdrawn'`); assert.ok(ende); assert.equal((await hoch(k, [eintrag(k, 'p', 'a')], 'neu')).status, 403)
-    assert.equal(okay(await ja(new Date(ende).toISOString())).status, 'ok'); okay(await hoch(k, [eintrag(k, 'p', 'a')], 'neu')); assert.equal(zeilen(k).length, 1)
+    assert.equal(okay(await ja(new Date(ende).toISOString())).status, 'ok'); okay(await hoch(k, [eintrag(k, 'p', 'a'), eintrag(k, 'p', 'weg')], 'neu')); assert.deepEqual(zeilen(k), ['p/a|true|v1.SU5IQUxU.a', 'p/weg|false|v1.kennung.x'])  // F3 auf dem Weg von SRV-1
+    okay(await rpc(k, 'withdraw_health_consent', { p_athlete_id: 'p' }, 'neu')); assert.deepEqual([zeilen(k).length, (await stand(k)).markers], [0, 1])
   } finally { sql(`update public.consent_rules set versions='${alt}' where area='health'`) }
+})
+
+test('G8: ausdrücklich Gelöschtes überlebt Widerruf und neue Erlaubnis, je Person und ganz; seine Frist läuft weiter; «reopen» öffnet ihn; die neue Phrase räumt alles', async () => {
+  const k = await konto()
+  for (const wer of ['p', null]) {
+    okay(await hoch(k, [eintrag(k, 'p', 'a'), eintrag(k, 'p', 'b')])); okay(await rpc(k, 'delete_health_entries', { p_athlete_id: 'p', p_entries: [{ id: 'a', payload: 'v1.kennung.a' }] }))
+    sql(`update public.health_entries set updated_at = updated_at where owner_id='${k.id}'`); const seit = sql(`select deleted_at from public.health_entries where owner_id='${k.id}' and entry_id='a'`)
+    const w = okay(await rpc(k, 'withdraw_health', { p_athlete_id: wer })); assert.equal(w.remaining, 0); assert.deepEqual(zeilen(k), []); assert.equal((await stand(k)).markers, 1)
+    okay(await rpc(k, 'allow_health', { p_athlete_id: wer, p_seen: w.withdrawn_at })); assert.deepEqual(zeilen(k), ['p/a|false|v1.kennung.a']); assert.equal((await stand(k)).markers, 0)
+    okay(await hoch(k, [eintrag(k, 'p', 'a'), eintrag(k, 'p', 'b')])); assert.deepEqual(zeilen(k).map((z) => z.split('|')[1]), ['false', 'true'])
+    await rest(k, 'PATCH', `health_entries?owner_id=eq.${k.id}&entry_id=eq.a`, { body: { deleted_at: '2099-01-01T00:00:00Z', erased: false, payload: 'v1.INHALT.x' } })
+    assert.equal(sql(`select deleted_at || '|' || erased || '|' || payload from public.health_entries where owner_id='${k.id}' and entry_id='a'`), `${seit}|true|v1.kennung.a`)
+    assert.equal(okay(await rpc(k, 'reopen_health_entries', { p_athlete_id: 'p', p_ids: ['a'] })).reopened, 1); okay(await hoch(k, [eintrag(k, 'p', 'a')])); assert.equal(zeilen(k).filter((z) => z.includes('|true|')).length, 2)
+  }
+  okay(await rest(k, 'PATCH', `health_entries?owner_id=eq.${k.id}&entry_id=eq.b`, { body: { deleted_at: '2099-01-01T00:00:00Z', erased: true, payload: 'v1.INHALT.x' } }))
+  assert.equal(sql(`select (deleted_at <= now()) || '|' || payload from public.health_entries where owner_id='${k.id}' and entry_id='b'`), 'true|v1.')
+  okay(await rpc(k, 'delete_health_entries', { p_athlete_id: 'p', p_entries: [{ id: 'a' }] })); okay(await rest(k, 'DELETE', `health_entries?owner_id=eq.${k.id}`)); assert.deepEqual(zeilen(k), [])
+})
+
+test('G9: Trainer im Team: weder Person noch Trainingszeile lässt sich umhängen, umbenennen oder ausleeren; der Inhaber hängt auch nichts um; normales Ändern geht', async () => {
+  const chef = await konto(); const t = await konto(); teilen(chef, t); const voller = { id: 'p', name: 'Probe', createdAt: vor(5), assessments: [{ id: 'x' }], sport: 'run' }
+  okay(await rest(chef, 'POST', 'athlete_documents', { body: { owner_id: chef.id, athlete_id: 'p', schema_version: 42, document: voller, device_id: 'd' } })); okay(await reihe(chef, 'p', 'w', { n: 1 }))
+  const wo = `?owner_id=eq.${chef.id}&athlete_id=eq.p`; const nein = async (k, tab, body, hint) => { const r = await rest(k, 'PATCH', `${tab}${wo}`, { body }); assert.deepEqual([r.status, r.data?.hint], [403, hint], JSON.stringify(body)) }
+  for (const k of [t, chef]) for (const [tab, body] of [['athlete_documents', { athlete_id: 'q' }], ['athlete_series', { athlete_id: 'q' }], ['athlete_series', { entry_id: 'z' }], ['athlete_series', { kind: 'diary' }]]) await nein(k, tab, body, 'person_stays')
+  for (const tab of ['athlete_documents', 'athlete_series']) await nein(t, tab, { owner_id: t.id }, 'person_stays')
+  for (const document of [{}, { id: 'p' }, { ...voller, name: ' ' }, { id: 'p', name: 'Probe', createdAt: voller.createdAt }]) await nein(t, 'athlete_documents', { document }, 'owner_only')
+  assert.equal(okay(await rest(t, 'POST', 'athlete_documents?on_conflict=owner_id,athlete_id', { app: 'neu', prefer: UPSERT, body: { owner_id: chef.id, athlete_id: 'p', schema_version: 58, document: { ...voller, assessments: [] }, device_id: 't' } }))[0].document.assessments.length, 0)
+  okay(await reihe(chef, 'p', 'w', { n: 2 })); assert.equal(sql(`select count(*) from public.athlete_documents where owner_id='${t.id}'`), '0')
 })
 
 // --- V: Löschvermerke ohne Inhalt ------------------------------------------------------------------------------------------
@@ -137,6 +171,15 @@ test('V1: Trainingszeile und Person gelöscht: kein Vermerk trägt Inhalt; die Z
   assert.deepEqual(zeilen(k), ['p/labor|false|v1.', 'p/meta|false|v1.SU5IQUxU.meta'])
   okay(await hoch(k, [eintrag(k, 'p', 'meta', 'v1.alt.alt'), eintrag(k, 'p', 'spaet')]))  // ein altes Gerät danach
   assert.deepEqual(zeilen(k), ['p/labor|false|v1.', 'p/meta|false|v1.SU5IQUxU.meta', 'p/spaet|false|v1.'])
+})
+
+test('V1b: Person gelöscht ohne «keep», mit zweien oder auf dem direkten Weg: kein Vermerk trägt Chiffrat', voll, async () => {
+  for (const keep of [0, 2, null]) {
+    const k = await konto(); okay(await doc(k, 'p')); okay(await hoch(k, [eintrag(k, 'p', 'a'), eintrag(k, 'p', 'b')]))
+    if (keep === null) okay(await rest(k, 'PATCH', `athlete_documents?owner_id=eq.${k.id}&athlete_id=eq.p`, { app: 'neu', body: { deleted_at: vor(0) } }))
+    else assert.equal((await personWeg(k, k, 'p', okay(await rest(k, 'GET', `health_entries?owner_id=eq.${k.id}&select=entry_id,updated_at`)).map((z) => ({ id: z.entry_id, at: z.updated_at, ...(keep ? { keep: true } : {}) })))).status, 'ok')
+    assert.deepEqual(zeilen(k), ['p/a|false|v1.', 'p/b|false|v1.'])
+  }
 })
 
 test('V2: Frist bleibt 90 Tage: nach 89 Tagen steht der Vermerk, nach 91 nicht mehr, der Nachweis der Löschung ebenso', voll, async () => {
@@ -159,8 +202,6 @@ test('V3: Nachweis zum Widerruf gesundheitsnaher Angaben zählt, was im eigenen 
 })
 
 // --- T: Endgültig löschen im Team ----------------------------------------------------------------------------------------------
-const teilen = (chef, mitglied) => sql(`insert into public.entitlements (user_id, product, status) values ('${chef.id}', 'coach_team', 'active');
-  with t as (insert into public.teams (owner_id) values ('${chef.id}') returning id) insert into public.team_members (team_id, user_id, role) select id, '${mitglied.id}', 'coach' from t`)
 test('T1: Trainer im Team löscht auf keinem Weg eine Person, arbeitet sonst weiter; der Inhaber kann es; eigene Rechte des Trainers bleiben', voll, async () => {
   const chef = await konto(); const t = await konto(); teilen(chef, t); okay(await doc(chef, 'p'))
   const wo = `athlete_documents?owner_id=eq.${chef.id}&athlete_id=eq.p`
@@ -237,7 +278,8 @@ test('P2: im Zweifel bleibt alles stehen: Gesundheitszeilen, dieselbe Person, Wi
   sql(`update public.person_moves set expires_at = now() where from_owner='${a.id}' and cancelled_at is null`); assert.equal(await nimm(b, c), 'code')
   c = await biete({ p_drop_health: true }); assert.equal(okay(await rpc(a, 'cancel_person_offer', { p_athlete_id: 'p' }, 'neu')).status, 'ok'); assert.equal(await nimm(b, c), 'code')
   assert.equal(sql(`select count(*) from public.athlete_documents where owner_id='${b.id}'`), '0'); assert.equal(zeilen(a).length, 1)
-  c = await biete({ p_drop_health: true }); assert.equal(await nimm(b, c), 'ok'); assert.deepEqual([zeilen(a).length, zeilen(b).length], [0, 0])
+  c = await biete({ p_drop_health: true }); assert.equal(await nimm(b, c), 'consent')  // nie zugesagt (F6)
+  sql(`insert into public.sensitive_consents (user_id, version, age_confirmed) values ('${b.id}', '2026-10-13', true)`); assert.equal(await nimm(b, c), 'ok'); assert.deepEqual([zeilen(a).length, zeilen(b).length], [0, 0])
 })
 
 test('P3: zwei Konten nehmen denselben Code zugleich an, während das alte Gerät schreibt, 15 Durchgänge: genau eines bekommt die Person, keine Verklemmung', voll, async () => {

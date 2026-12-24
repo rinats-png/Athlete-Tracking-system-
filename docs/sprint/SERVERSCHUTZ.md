@@ -5,8 +5,8 @@ Zweig `cloud/serverschutz-alte-apps`, von `cloud/integration` (Schema 52) abgezw
 **Migrationsentwurf.** Nichts ist produktiv eingespielt, nichts ist abgenommen.
 
 Die vierte Prüfung (`cloud/abnahme-serverschutz`, `01f0eb78`, Stand `3653db6f`) bestätigt D1 bis D6 und nennt E1 bis E7. E4 und E5
-sind hier behoben, für E6 gibt es jetzt einen Weg. Die Dateien unter «Entscheidungen vom 24.12., 13:00» sind **noch nicht**
-unabhängig geprüft.
+sind behoben, für E6 gibt es einen Weg. Die fünfte Prüfung (`d32099a0`, Stand `b6c4185a`) hat mit **Nein** geurteilt; F1 bis F6 und F8 sind
+danach bearbeitet, siehe «Nach der fünften Prüfung». Diese Änderungen sind **noch nicht** unabhängig geprüft.
 
 Drei Regeln, die mehrere Befundklassen erledigen:
 
@@ -17,10 +17,37 @@ Drei Regeln, die mehrere Befundklassen erledigen:
 3. **Eine Person hält keine andere auf.** Abgewiesen wird nur das Einfügen eines Personendokuments: Ein Fehler gilt der alten App
    dort als Konflikt dieser einen Person.
 
+## Nach der fünften Prüfung
+
+| Befund | Was jetzt gilt |
+|---|---|
+| F1 | Neue Datei `20261224125000_person_stays.sql`, **auch allein auf dem Stand der ausgelieferten App einspielbar**: `owner_id`, `athlete_id` (Reihen auch `kind`, `entry_id`) ändert niemand direkt; ein Trainer leert kein Dokument |
+| F3 | Der Widerruf nimmt Kennung und Zeitpunkt ausdrücklich gelöschter Einträge nach `health_erased` mit, `allow_health` stellt die Vermerke zurück. In `health_entries` bleibt während des Widerrufs nichts. Gilt auch für `withdraw_health_consent` aus SRV-1. Die frühere Empfehlung unten ist berichtigt |
+| F4, F5 | Jeder Gesundheitsvermerk ist leer und bleibt es, ausser der Kennung aus `delete_health_entries` und der einen Zeile mit `keep`. Bestehende werden beim Einspielen geleert. Die Frist lässt sich nicht nachträglich verlängern |
+| F6 | `accept_person` verlangt bei gesundheitsnahen Angaben eine gültige Zusage im Zielkonto, mit und ohne eingeschaltete Regel |
+| F8 | `delete_account_data` nimmt die Kontosperre als Erstes |
+| F2 | Fremde bekommen dieselbe Ablehnung wie bei jedem anderen Konto |
+
+**Geänderte Schnittstelle**
+
+- `403`, `hint: 'person_stays'` (neu) beim Umhängen; `hint: 'owner_only'` jetzt auch beim Ausleeren durch einen Trainer, auch auf `main` mit `…125000`.
+- `preview_person_move` nennt `sensitive` (ja oder nein). Bei ja vor dem Annehmen die Zusage einholen, sonst `conflict`, `why: 'consent'`: **auch, wenn nie
+  gefragt wurde**, nicht nur nach einem Widerruf.
+- `delete_person`: **`keep: true` ist Pflicht**, soll die Zeile `meta` lesbar bleiben, und zwar an genau einer Zeile. Ohne es, mit mehreren oder über das direkte PATCH
+  wird auch sie leer. Sind dort Widerrufe vermerkt, kennt sie danach nur noch das Gerät.
+- Löschen einzelner Gesundheitseinträge nur noch über `delete_health_entries` mit `payload`. Ein direktes PATCH auf `deleted_at` verliert den Inhalt sofort; andere Geräte
+  können dann nicht mehr lesen, welcher Eintrag gemeint war, und zählen ihn als unlesbar. Das trifft auch Vermerke, die die ausgelieferte App selbst setzt.
+- `reopen_health_entries` vor jedem Neuerfassen eines gelöschten Eintrags, auch in der neuen App. `my_health_state` nennt zusätzlich `markers`.
+
+**Bleibt offen:** Ein Trainer, der schreiben darf, kann weiter einzelne Inhalte ändern oder entfernen und alle Trainingszeilen als gelöscht vermerken.
+Löscht das Zielkonto sich nach dem Annehmen, gibt es die Person nirgends mehr (F7): Das gehört in den Text vor dem Annehmen. Nach 90 Tagen bringt ein altes
+Gerät Gelöschtes zurück. Löscht die App alle Zeilen direkt (neue Phrase), bleibt kein Vermerk.
+
 ## Entscheidungen vom 24.12., 13:00: Löschen, Widerruf, Korrektur, Team, Konto
 
 | Datei | Inhalt |
 |---|---|
+| `20261224125000_person_stays.sql` | **(2, 6)** Niemand hängt eine Person oder Zeile um, kein Trainer leert sie. **Läuft auch allein auf dem Stand der ausgelieferten App** |
 | `20261224130000_health_delete_withdraw.sql` | **(3)** Löschen und Widerruf der verschlüsselten Gesundheitsschicht, je mit Nachweis. **Läuft auch allein auf dem Stand der ausgelieferten App** |
 | `20261224140000_account_deletion_guard.sql` | Löschschutz (B3 der Migration B), «Konto weiter nutzen», Kontolöschung ohne `40P01` |
 | `20261224150000_empty_tombstones.sql` | **(4)** Vermerke ohne Inhalt, Frist an einer Stelle (`tombstone_days`, weiter 90 Tage), neuer Räumlauf, `my_sensitive_state` |
@@ -36,7 +63,7 @@ Drei Regeln, die mehrere Befundklassen erledigen:
 |---|---|---|
 | Meint | diese Einträge | die Einwilligung für die Zweitschrift, je Person oder ganz |
 | Aufruf | `delete_health_entries` | `withdraw_health` |
-| Am Server bleibt | je Eintrag ein Vermerk ohne Inhalt, 90 Tage | keine Zeile, keine Freigabe |
+| Am Server bleibt | je Eintrag ein Vermerk ohne Inhalt, 90 Tage | keine Zeile, keine Freigabe; von früher Gelöschtem nur die Kennung, bis zu ihrer Frist |
 | Danach | Neues wird angenommen, das Gelöschte von alten Apps nicht wieder | nichts wird angenommen, von keinem Gerät, bis `allow_health` |
 | Nachweis | `health_deletions`, 90 Tage | dazu `health_withdrawals`, solange es das Konto gibt |
 
@@ -46,7 +73,7 @@ Er kennt die Kategorie eines Eintrags nicht.
 
 ### Schnittstelle für die Sofortkorrektur (Datenstand von `main`)
 
-Voraussetzung: nur `20261224130000` ist eingespielt, **vor** der App. Kein Fassungskopf nötig. Alle Aufrufe als angemeldeter Nutzer.
+Voraussetzung: `20261224125000` und `20261224130000` sind eingespielt, **vor** der App; sie hängen nicht voneinander ab. Kein Fassungskopf nötig. Alle Aufrufe als angemeldeter Nutzer.
 
 ```ts
 // Eintrag gelöscht. id = opaqueId(key, entryId), dieselbe Kennung wie beim Hochladen. Höchstens 500 je Aufruf.
@@ -78,8 +105,9 @@ await supabase.rpc('my_health_state')
   Server beim Überspringen mit Erfolg.
 - Schon ausgelieferte Geräte holen den Vermerk beim nächsten Abgleich und entfernen den Eintrag, wenn `payload` die Kennung trägt.
   Nach `withdraw_health` behalten sie ihre lokalen Daten.
-- Früher Gelöschtes, das noch lebend am Server liegt, erkennt niemand sicher. Ehrlich ist nur: `withdraw_health(null)`, neu einwilligen,
-  `allow_health`, dann neu hochladen. Das gehört auf einen ausdrücklichen Knopf.
+- **Früher Gelöschtes, das noch lebend am Server liegt, erkennt niemand sicher.** `withdraw_health(null)` entfernt es zuverlässig, solange der Widerruf
+  gilt. **Nicht** als Reparatur empfehlen: Nach `allow_health` lädt jedes alte Gerät, das den Eintrag noch hat, ihn wieder hoch, denn der Server hat nie
+  erfahren, dass er gelöscht war. Sauber wird es erst, wenn der Mensch den Eintrag auf einem aktualisierten Gerät ausdrücklich löscht.
 
 ### Schnittstelle für die neue App
 
@@ -89,13 +117,13 @@ Zusätzlich zu oben, mit Kopf `kydon-schema/<n>`:
 |---|---|
 | Hochladen nach Widerruf | `403`, `hint: 'consent_withdrawn'`: Widerruf übernehmen, nicht wiederholen |
 | `my_sensitive_state()` | `{ withdrawn_at, cleared, documents, series, held }`: was nach dem Widerruf gesundheitsnaher Angaben im **eigenen** Bestand noch steht. «Entfernt» erst sagen, wenn alle drei Zahlen 0 sind |
-| `delete_person(…)` | neu `owner_only`: Knopf nur dem Inhaber in der Teamverwaltung zeigen. Direktes PATCH: `403`, `hint: 'owner_only'`. In `p_health` die Zeile `meta` mit `keep: true` kennzeichnen, dann leert der Server alle anderen sofort |
+| `delete_person(…)` | neu `owner_only`: Knopf nur dem Inhaber in der Teamverwaltung zeigen. Direktes PATCH: `403`, `hint: 'owner_only'`. In `p_health` die Zeile `meta` mit `keep: true` kennzeichnen; alle anderen leert der Server immer |
 | Zeile mit `payload: 'v1.'` | ein geleerter Vermerk, kein Schaden: nicht als «unlesbar» zählen; kommt die Person zurück, neu schreiben |
 | `my_account_deletion()`, `my_data_deleted_at()`, `resume_account()` | wie in `docs/sync/EINSPIELREIHENFOLGE.md`, Abschnitt 2 (`cloud/s-architektur`) |
 | Function `delete-account` | Daten weg, Abo nicht beendet: `auth_delete_failed` mit `billing: 'cancel_failed'`, `data_deleted: true`. Wie `partialBilling` zeigen. `billing_cancel_failed` heisst jetzt: vor dem Löschen gescheitert, in diesem Versuch nichts geändert |
 | `offer_person(p_athlete_id, p_drop_health)` | `{ status: 'ok', code, expires_at, person_uid }` oder `gone`. 24 Stunden, ein offenes Angebot je Person; `cancel_person_offer(p_athlete_id)` zieht zurück |
-| `preview_person_move(p_code)` | `{ status: 'ok', name, series, person_uid, athlete_id, expires_at }`, `code` (falsch, abgelaufen, verbraucht) oder `gone`. **Name vor dem Annehmen zeigen** |
-| `accept_person(p_code, p_athlete_id)` | `ok` mit `athlete_id`, `person_uid`, `series`, `move`; `code`, `gone`, `same` (eigenes Angebot), `team` (arbeitet im Bestand eines anderen); `conflict` mit `why`: `place` (Platz besetzt: neue zufällige `athlete_id` nennen), `person` (steht schon da), `health` (drüben lebende Gesundheitszeilen), `held`, `consent` (Widerruf im Zielkonto). Bei allem ausser `ok` ist nichts geändert: anhalten und fragen |
+| `preview_person_move(p_code)` | `{ status: 'ok', name, series, sensitive, person_uid, athlete_id, expires_at }`, `code` (falsch, abgelaufen, verbraucht) oder `gone`. **Name vor dem Annehmen zeigen** |
+| `accept_person(p_code, p_athlete_id)` | `ok` mit `athlete_id`, `person_uid`, `series`, `move`; `code`, `gone`, `same` (eigenes Angebot), `team` (arbeitet im Bestand eines anderen); `conflict` mit `why`: `place` (Platz besetzt: neue zufällige `athlete_id` nennen), `person` (steht schon da), `health` (drüben lebende Gesundheitszeilen), `held`, `consent` (keine gültige Zusage im Zielkonto). Bei allem ausser `ok` ist nichts geändert: anhalten und fragen |
 | Tabelle `person_moves` | Protokoll, lesen beide Seiten |
 
 **Nötige Änderungen an Prüffällen der App**, die die alte Reihenfolge festhalten: `loeschen-abbruch-server.spec.ts` und
@@ -104,7 +132,7 @@ dazu jeder Fall, der nach gescheitertem Abo `billing_cancel_failed` erwartet. `s
 
 ### Grenzen, und was der Betreiber entscheiden müsste
 
-- **Aufbewahrungsfrist** bleibt 90 Tage. Ändern heisst: `tombstone_days`, dazu die 89 Tage in `…230000` und die 90 Tage in `lock_health_alone`.
+- **Aufbewahrungsfrist** bleibt 90 Tage. Ändern heisst: `tombstone_days`, dazu die 89 Tage in `…230000` und die 90 Tage in `lock_health_alone` (zweimal).
 - **Nachweis des Widerrufs** (`health_withdrawals`: Personenkennung und zwei Zeitpunkte) hat keine Frist, er fällt mit dem Konto. Das ist
   keine Verlängerung bestehender Daten, aber eine neue Angabe: rechtlich prüfen.
 - **Abgleich ausschalten** löscht am Server weiterhin nichts. Sagt die Datenschutzerklärung etwas anderes, ist sie falsch oder es braucht
@@ -148,8 +176,8 @@ B3 aus Migration B (Sperre beim Löschen des Kontos) steht jetzt in `20261224140
 6. SRV-1 (`20261224100000` bis `…120000`). Die Gesundheitsschicht schützt Stufe B **erst mit SRV-1**: Ihr Nachweis entsteht dort.
    Bis dahin gehen Gesundheitszeilen alter Apps auch nach einem Widerruf durch (F6).
 
-7. `20261223240000_person_uid`, dann `20261224130000`, `…140000`, `…150000`, `…160000`. Sie gehen mit und ohne SRV-1.
-   `…130000` darf **vor allem anderen** allein eingespielt werden (Sofortkorrektur) und später noch einmal laufen. `…150000` und
+7. `20261223240000_person_uid`, dann `20261224125000`, `…130000`, `…140000`, `…150000`, `…160000`. Sie gehen mit und ohne SRV-1.
+   `…125000` und `…130000` dürfen **vor allem anderen** allein eingespielt werden (Sofortkorrektur) und später noch einmal laufen. `…130000` gehört spätestens unmittelbar nach `…210000`: Es leert die Vermerke. `…150000` und
    `…160000` brauchen Stufe B.
    `supabase/einspielen/offene_migrationen.sql` endet bei `20261222130000` und enthält dieses Paket nicht.
 8. Die Function `delete-account` danach. Sie läuft auch ohne `…140000`, dann ohne Löschschutz.
@@ -157,7 +185,7 @@ B3 aus Migration B (Sperre beim Löschen des Kontos) steht jetzt in `20261224140
 `…210000` bricht ohne `lock_sync_revision` oder `…200000` ab, `…220000` ohne `series_day_lists` oder `…200000`,
 `…230000` ohne `…220000`.
 
-**Rückbau** zuerst `20261224160000`, `…150000`, `…140000`, `…130000`, dann in der Folge `…230000`, `…220000`, `…210000`, `…200000`, jede Datei in einer Transaktion. `…220000` und `…200000`
+**Rückbau** zuerst `20261224160000`, `…150000`, `…140000`, `…130000`, `…125000`, dann in der Folge `…230000`, `…220000`, `…210000`, `…200000`, jede Datei in einer Transaktion. `…220000` und `…200000`
 brechen sonst ab und lassen alles stehen; `…210000` hängt an keiner anderen.
 
 **Nummern:** `20261223100000` bleibt bei `series_day_lists` (vielfach genannt, Voraussetzung von Stufe B). `personal_profile` von
@@ -222,7 +250,27 @@ Nichts davon ist eingebaut; der Entwurf verlängert die Aufbewahrung gelöschter
   geräumten Person liessen sich zuordnen. Ohne diese Entscheidung bleibt es bei Stufe C.
 - **Eine Frist für unentschiedene Eingaben.** Heute keine. Jede Frist verwirft am Ende etwas ungefragt.
 
-## Gemessen zu den Entscheidungen vom 24.12., 13:00
+## Gemessen nach der fünften Prüfung
+
+Lokaler Stapel, Last der Maschine 20 bis 50 durch andere Aufträge.
+
+| Lauf | nur `main` + `…125000` + `…130000` | voll, ohne SRV-1 | voll, mit SRV-1 |
+|---|---|---|---|
+| Fünfte Prüfung, unverändert | 7 von 7 | 17 von 17 | 18 von 18 |
+| `entscheidungen.mjs` | 8 von 8 | 19 von 19 | 20 von 20 |
+| `pruefung.mjs` | – | 25 von 25 | 25 von 25 |
+| zweite, dritte Nachprüfung | – | 13 von 14 (rot B6), 9 von 9 | 14 von 15 (rot B6), 11 von 11 |
+| vierte Prüfung | – | rot E1, E2, E3, E6, E7 und K6 | nicht gelaufen |
+| `konto-funktion.mjs` | – | 6 von 6 | – |
+| Echte Apps | – | 38 von 39, offen nur N2 | – |
+
+**K6** fiel dreimal durch die 8 Sekunden Frist (`57014`), keine Verklemmung; einzeln wiederholt grün. Unter Überlast kann das wieder geschehen,
+geschrieben ist dann nichts. Rückbau und Wiedereinspielen: gleicher Fingerabdruck, nichts übrig. F1 ist auf dem Stand von `main` mit einem eigenen Fall (G9)
+geprüft, weil die Fälle F1a und F1b dort übersprungen werden. `npm run lint` und `npm run security` bestanden.
+
+**Eigene Fälle angepasst:** P2 erwartet ohne Zusage jetzt `consent` und nimmt erst nach der Zusage an (F6). Neu: G8, G9, V1b, und G7 prüft F3 auch über SRV-1.
+
+## Gemessen zu den Entscheidungen vom 24.12., 13:00, Stand `b6c4185a`
 
 Die Maschine war durch andere Aufträge stark belegt (Last um 20 bis 40).
 
@@ -345,6 +393,7 @@ node --test tests/real/serverschutz/pruefung.mjs     # mit SRV-1 im Stapel: SSZ_
 node --test tests/real/serverschutz/entscheidungen.mjs   # Stand von main: SSZ_STAND=main
 node --experimental-strip-types --test tests/real/serverschutz/konto-funktion.mjs
 tests/real/serverschutz/rueckbau.sh $D   # verändert den Stapel
+node --test tests/real/serverschutz/fremdpruefung/fuenfte-pruefung.mjs
 # mehrere Stapel zugleich: SSZ_PREFIX=<name> vor stapel.sh, die Dateien der Fremdprüfung dann über praefix.sh starten
 node --experimental-strip-types --test tests/real/serverschutz/fremdpruefung/zweite-nachpruefung.mjs   # ebenso dritte-nachpruefung.mjs
 tests/real/serverschutz/fremdpruefung/migrationen.sh $D   # verändert den Stapel
