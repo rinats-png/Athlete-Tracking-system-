@@ -305,10 +305,12 @@ function ReadinessSummary({
 
   return (
     <div className="panel px-[18px] py-3" data-testid="readiness-summary">
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="label-tag">{t('readiness.title')}</span>
-        {score.score == null && <span className="text-[13px] text-ink-secondary">{t('readiness.notRecorded')}</span>}
-        <Button variant="ghost" size="sm" className="ml-auto" onClick={onOpen}>
+      <div className="flex items-center gap-3">
+        <div className="min-w-0 flex-1">
+          <span className="label-tag block">{t('readiness.title')}</span>
+          {score.score == null && <span className="block text-[13px] text-ink-secondary">{t('readiness.notRecorded')}</span>}
+        </div>
+        <Button variant="ghost" size="sm" className="shrink-0" onClick={onOpen}>
           {score.score == null ? t('readiness.record') : t('actions.edit')}
         </Button>
       </div>
