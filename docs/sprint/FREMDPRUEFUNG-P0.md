@@ -1515,3 +1515,39 @@ Ansatz: `null` heisst schon bei «Sätze» «dazu nichts gesagt». Dasselbe für
 Trainer unsichtbar und nicht gelöscht; Trainer kann weder bestätigen noch den Nachweis lesen; Rechte wie vorgesehen; Kontolöschung nimmt den Nachweis mit. Mit dem Entwurf von **Migration B**
 gelingt der Widerruf auch, während das Trainerkonto gelöscht wird. Mitgeliefert: Datenbank- und Bildschirmfälle, Zuweisung, Kalender, Recht grün (zwei Fälle erst allein, unter Last war die Zeit
 um), 8 Sprachen und Typprüfung ohne Befund. **Nicht geprüft:** Rechtstext durch einen Menschen, `npm run security`.
+
+## Abgleichkern, Nachprüfung am Endstand `7336d5547` (Produktcode gleich `a044ecf4d`) und am zusammengeführten Stand `5de3852d8`: L1d und H2 behoben, kein offener Verlustfall in den Läufen
+
+| Gegenstand | Ergebnis |
+|---|---|
+| L1d | behoben. Neben den alten Fällen vier Nachbarlagen (`fremdpruefung-l1d`): gemischte Antworten je Person, Neuladen bei offener Frage, zwei Geräte zugleich, nur eine Person. Gegenprobe: Eine ordentlich gelöschte Person geht weiter ohne Frage. Nur im Nachbau |
+| H2 | behoben, auch mit stehender Uhr (`KYDON_GLEICH=1`, 8 von 8). Nur im Nachbau |
+| Echter Stapel **ohne** Migration B, Stand `5de3852d8` | TD 4, tag-abbruch 10, `abgleich.real.ts` 12, 15, 17, 17b, 18b, 19, 20b, 20c, 20d, 21, 21b, 22, `drei-geraete` 5: alle grün mit den Erwartungen aus `cloud/p0-a2-stapelfaelle`. Halbe Kontolöschung 17 grün, 3 übersprungen; statt der Löschfunktion liefen ihre beiden Datenbankschritte |
+| Angepasste Stapelfälle | zulässig. 12 und tag-abbruch verlangen jetzt beide Werte in der Liste des Tages, das ist strenger als vorher. Mit der alten Erwartung sind 12, 20c und 20d rot |
+| Seitenfälle des Abgleichs mit gebauter App, `7336d5547` | 272 von 274 |
+
+**Zwei rote Prüffälle, kein Fehler der App:** `sync-besitz:117` und `:139` sind an beiden Ständen wiederholbar rot, obwohl die Übergabe 401 von 401 meldet. Ursache ist die Prüfhilfe `changeHere` in
+`tests/syncServer.ts`: Sie liest die kurz gespeicherten Tageslisten, ohne sie auszupacken, und trägt die Änderung dadurch falsch ein. Mit `unpackAthletes` davor sind alle 18 Fälle grün.
+
+**Eigene Zufallsläufe am Endstand** (Nachbau): 9200, davon 9190 ohne Meldung und **keiner mit Verlust**. Saaten 71000000, 71100000, 71200000 (je 2400) an `7336d5547`; 72000000, 72100000 (je 1000) an `a044ecf4d`
+mit dem berichtigten Prüfer. Jede Meldung wurde verfolgt:
+
+| Saat | Hergang |
+|---|---|
+| 71000830, 71200229, 71200484, 71200552, 71200877 | Die Seite schloss mitten im Löschen, die Person war nie weg. Der berichtigte Prüfer meldet nichts mehr |
+| 71101753, 71200659 | Der Schlafwert steht auf den Geräten weiter; nur im Konto fehlt er, weil dort die Einwilligung fehlt |
+| 71001905 | Ein Gerät hatte den Wert gesehen und geändert, das andere behielt nur den unveränderten alten gegen eine Löschung |
+| 72000605 | Zwei Geräte trugen unabhängig dasselbe ein, geleert wurde nur der eine Eintrag |
+| 71200183 | ZP, leere Rückfrage, geht von selbst weg |
+
+Dazu an `64360b4f` 800 Läufe mit verschärfter Regel (Saaten 63000000, 63100000): eine Meldung, wieder ZP.
+
+**Eingebaute Fehler** an `64360b4f`: zehn eigene, alle bemerkt. Einen davon bemerkte nur `fremdpruefung-nachfolge` (NP); die Datei liegt inzwischen auch auf dem Zweig.
+
+**Nicht geprüft:** die übrigen Teile der Zusammenführung (Kasse, Löschfunktion, von Hand gelöste Konflikte), L1d und H2 am echten Stapel, Migration B am echten Stapel, Safari und Firefox. Das ist keine Abnahme.
+
+## Trainerfreigabe TRF-1, Nachprüfung an `53094dfef`: TRF-a behoben, Ja
+
+Gesendet wird nur der berührte Haken, der Server ergänzt den Rest aus seinem Stand. Im vollen Schema des lokalen Stapels: Puls aus und danach «Sätze» aus vom alten Bildschirm lässt den Puls aus; Einschalten ohne
+«erledigt» wirkt nicht; «erledigt» aus nimmt alles mit; der Nachweis nennt nur, wozu sich jemand geäussert hat. Auch mit dem Entwurf von Migration B. `fremdpruefung-trf1`, `trainerfreigabe`, Zuweisung, Kalender und Recht
+mit gebauter App 74 von 74, 8 Sprachen ohne Befund. **Nicht geprüft:** Rechtstext durch einen Menschen, `npm run security`.
