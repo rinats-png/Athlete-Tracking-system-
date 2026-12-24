@@ -1,3 +1,5 @@
+import { testThumbImage } from '@/data/testImages'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { SportHero } from '@/components/ui/SportHero'
 import { unvaluedAxis } from '@/domain/uncounted'
@@ -11,7 +13,7 @@ import { useMemo } from 'react'
 import { MethodLine } from '@/features/shared/MethodMark'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, Download, Printer } from 'lucide-react'
+import { ArrowLeft, Download, Printer, FileText } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { coreSlugs, disciplineById } from '@/data/sportProfiles'
@@ -174,32 +176,31 @@ export function ReportScreen() {
           </Link>
         </Button>
         <span className="flex-1" />
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() =>
-            downloadFile(
-              `kydon-${assessment?.performedOn ?? localDay()}.csv`,
-              resultsToCsv(data, locale),
-              'text/csv',
-            )
-          }
-        >
-          <Download size={15} aria-hidden />
-          {t('report.csv')}
-        </Button>
-        <Button asChild variant="outline" size="sm">
-          <Link to="/einseiter">{t('onePager.title')}</Link>
-        </Button>
-        <Button variant="primary" size="sm" onClick={() => window.print()}>
-          <Printer size={15} aria-hidden />
-          {t('report.print')}
-        </Button>
       </div>
 
       <div className="no-print mb-4">
         <SportHero testId="report-hero" disciplineId={data.profile.disciplineId} categoryId={data.profile.sportCategoryId} chip={assessment ? formatDate(assessment.performedOn, locale) : t('report.profileTitle')} title={athlete} titleAs="p" sub={pick(discipline?.name, locale)} />
       </div>
+
+      {assessment && (
+        <>
+          <Button variant="primary" size="md" className="no-print mb-4 w-full" onClick={() => window.print()}>
+            <Printer size={16} aria-hidden />
+            {t('report.print')}
+          </Button>
+          <RowGroup className="no-print mb-4" title={t('report.excerpt')} testId="report-excerpt">
+            {results.filter((r) => r.score != null).slice(-3).reverse().map((r) => (
+              <Row key={r.id} to={`/ergebnis/${r.id}`} lead={<RowThumb image={testThumbImage(r.testSlug)} />} title={pick(getTest(r.testSlug)?.name, locale) ?? r.testSlug} value={formatResultValue(r, locale)} />
+            ))}
+          </RowGroup>
+        </>
+      )}
+
+      <RowGroup className="no-print mb-4" title={t('report.output')} testId="report-output">
+        {!assessment && <Row onClick={() => window.print()} lead={<RowThumb><Printer aria-hidden /></RowThumb>} title={t('report.print')} />}
+        <Row onClick={() => downloadFile(`kydon-${assessment?.performedOn ?? localDay()}.csv`, resultsToCsv(data, locale), 'text/csv')} lead={<RowThumb><Download aria-hidden /></RowThumb>} title={t('report.csv')} />
+        <Row to="/einseiter" lead={<RowThumb><FileText aria-hidden /></RowThumb>} title={t('onePager.title')} />
+      </RowGroup>
 
       <p className="no-print mb-5 rounded-[var(--radius-md)] bg-surface-sunken px-4 py-3 text-[12px] leading-relaxed text-ink-secondary">
         {t('report.printHint')}
