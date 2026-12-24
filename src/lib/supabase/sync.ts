@@ -1014,7 +1014,13 @@ class Run {
         if (known) base.documents[id] = { ...known, skipped: true }
         kept.push(athlete)
       }
-      const goneThere = head ? head.deleted_at != null : known !== undefined && purgedThrough >= known.revision
+      // Ohne Kopf im Konto: geräumt. War die Person dort nach dem Vermerk der ausgelieferten App schon einmal, oder steht die Frage
+      // nach ihr noch offen (den alten Vermerk gibt es nur bis zum ersten vollständigen Lauf), wird sie nicht still neu angelegt.
+      const goneThere = head
+        ? head.deleted_at != null
+        : known !== undefined
+          ? purgedThrough >= known.revision
+          : legacy?.seen[id] !== undefined || base.conflicts.some((c) => c.area === 'person' && c.id === id && !c.mineGone)
       if (goneThere) {
         const mark = deletions.find((m) => m.area === 'person' && m.id === id)
         if (mark && !mark.gone && !known) {
@@ -1691,11 +1697,12 @@ class Run {
    * Kannte dieses Gerät den Stand, der dort steht? `seen` allein sagt es nicht: «Diesen Bestand hochladen» vermerkte in der
    * ausgelieferten App den fremden Zeitstempel, ohne den Inhalt zu holen. Kam das Schreiben danach nicht an, gälte jeder
    * Unterschied als eigene, neuere Änderung. Jene App schrieb jedes Dokument, das sie holte, im selben Lauf zurück: Was sie
-   * wirklich kannte, trägt ihre Gerätekennung. Spätere Fassungen legten den Fingerabdruck `base` dazu.
+   * wirklich kannte, trägt ihre Gerätekennung, und zwar als Schreiber: Als blosse Herkunft (`Schreiber<Herkunft`) steht sie auch
+   * an Fassungen, die ein anderes Gerät geändert hat. Spätere Fassungen legten den Fingerabdruck `base` dazu.
    */
   private legacyKnew(legacy: LegacyState, head: DocumentHead): boolean {
     const id = head.athlete_id
-    return legacy.seen[id] === head.updated_at && (legacy.base[id] !== undefined || originOf(head.device_id) === this.device)
+    return legacy.seen[id] === head.updated_at && (legacy.base[id] !== undefined || writerOf(head.device_id) === this.device)
   }
 
   private legacyPrint(athlete: StoredAthlete): string {
