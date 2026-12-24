@@ -5,24 +5,23 @@
 -- NICHT EINGESPIELT. EIGENSTÄNDIG: läuft auf dem Datenstand der ausgelieferten App (bis 20261005110000) und auf jedem späteren.
 -- Zweimal ausführbar. Eine neue Tabelle mit RLS, eine neue Spalte, keine bestehende Zeilenregel geändert.
 --
--- WARUM: Die Zeilenregeln seit 20260925110000 prüfen nur, ob jemand im alten UND im neuen Bestand arbeiten darf. Ein Trainer im Team
--- darf beides: Mit einem Aufruf zog er Person und Trainingszeilen in sein eigenes Konto, benannte die Kennung um oder leerte das Dokument.
---
---   1  UMHÄNGEN: `owner_id` und die Kennungen (`athlete_id`, bei Reihen auch `kind` und `entry_id`) ändert kein angemeldeter Nutzer, auch
---      nicht der Inhaber. Die Apps tun es nie; ihr Einfügen mit Ersetzen setzt dieselben Werte. Umziehen geht nur über `accept_person`.
---   2  AUSLEEREN durch einen Trainer wird abgewiesen, wenn es keine App so schreibt: Die Kennung im Dokument fehlt oder ist eine andere, das
---      Feld für den Namen fehlt ganz, oder es bleiben nur Kennung, Name und Anlagedatum. Ein leerer NAME ist erlaubt: Das Namensfeld speichert jeden Tastendruck, und die
+--   1  ZUORDNUNG: Die Kennungen einer Zeile bleiben fest. Umziehen geht nur über den Betreiber (20261224160000).
+--   2  DOKUMENTE IM TEAM: Endgültig löscht nur der Inhaber. Ein leerer NAME ist erlaubt: Das Namensfeld speichert jeden Tastendruck, und die
 --      ausgelieferte App bricht beim ersten Fehler den ganzen Abgleich ab.
 --   3  LÖSCHZEITPUNKT: `deleted_at` einer Trainingszeile setzt der Server. Ein mitgeschickter Zeitpunkt zählt nur als «gelöscht»,
 --      ein zweites Löschen verschiebt nichts. Sonst fiele Rückdatiertes beim nächsten Räumen ganz weg.
---   4  WAS EIN TRAINER LÖSCHT, holt der INHABER zurück, 90 Tage lang, dieselbe Frist wie bisher für Vermerke:
---      · eine ganze Trainingszeile: Der Inhalt bleibt in ihrem Vermerk (`for_owner`), wie schon heute auf `main`.
---      · Teile eines Dokuments oder einer lebenden Zeile, auch mit einem Platzhalter geleert: nur das Verlorene, in `athlete_kept`.
+--   4  WAS EIN TRAINER LÖSCHT, holt der INHABER zurück, 90 Tage lang, dieselbe Frist wie bisher für Vermerke (endgültig nach der rechtlichen Prüfung):
+--      · eine Trainingszeile: in ihrem Vermerk (`for_owner`).
+--      · Einträge aus einem Dokument oder einer lebenden Zeile, auch mit einem Platzhalter geleert: nur das Verlorene, in `athlete_kept`.
 --        Lesen und löschen kann dort nur der Inhaber.
 --      `restore_trainer_deleted` stellt wieder her und überschreibt nichts, was inzwischen dort steht. `finalize_trainer_deleted` löscht sofort.
 --
+-- WAS NIE AUFGEHOBEN WIRD (`keepable`): Gesundheitsinhalte und Freitext, in denen welche stehen können. Aus dem Dokument zählt nur eine kurze Liste
+-- von Trainings- und Testeinträgen, und aus Listen nur, was sich einzeln zuordnen lässt; alles andere (Profil, Körperwerte, Beobachtungen, Gesundheitsschicht, Einwilligungen, Notizen, Reihen
+-- im Dokument) nicht. Entscheidungen bestehen aus Freitext und werden gar nicht aufgehoben. Mehr als das Nötige wird nicht versprochen.
+--
 -- INHALTSLEER SOFORT bleibt, was der Inhaber löscht: Mit der Zeile, dem Eintrag im Dokument, der Person und dem Konto fällt auch, was dazu hier
--- liegt. Den Widerruf gesundheitsnaher Angaben und Vermerke des Inhabers ohne Inhalt ergänzt 20261224150000.
+-- liegt. Vermerke des Inhabers ohne Inhalt ergänzt 20261224150000.
 --
 -- GRENZE: Ein Wert, den ein Trainer durch einen ANDEREN ersetzt, ist geändert, nicht gelöscht; der alte bleibt nicht stehen.
 -- =============================================================================
@@ -59,26 +58,53 @@ create or replace function public.is_blank(p jsonb)
 returns boolean language sql immutable set search_path = ''
 as $$ select p is null or p in ('null'::jsonb, '[]'::jsonb, '{}'::jsonb) or (jsonb_typeof(p) = 'string' and btrim(p #>> '{}') = '') $$;
 
--- Eine Liste, deren Einträge alle eine Kennung haben.
-create or replace function public.has_ids(p jsonb)
-returns boolean language sql immutable set search_path = ''
-as $$ select jsonb_typeof(p) = 'array' and not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(p) = 'array' then p else '[]'::jsonb end) e where e ->> 'id' is null) $$;
+-- Ein Eintrag einer Liste ist wiederzuerkennen an seiner Kennung, eine erledigte Einheit an Einheit und Tag. Sonst null: Was sich nicht
+-- einzeln zuordnen lässt, wird aus einer Liste nicht aufgehoben und nicht zurückgelegt.
+create or replace function public.entry_key(p jsonb)
+returns text language sql immutable set search_path = ''
+as $$ select case when p ->> 'id' is not null then 'i:' || (p ->> 'id')
+                  when p ->> 'sessionId' is not null and coalesce(p ->> 'planDay', p ->> 'day') is not null then 's:' || (p ->> 'sessionId') || ':' || coalesce(p ->> 'planDay', p ->> 'day') end $$;
 
-create or replace function public.filled(p jsonb)
-returns integer language sql immutable set search_path = ''
-as $$ select count(*)::integer from jsonb_array_elements(p) e where not public.is_blank(e) $$;
+-- Ohne Gesundheitsinhalte und Freitext, auf jeder Ebene. Namen wie in src/domain/sensitiveData.ts; dazu Notizen und Fotos.
+-- Die App ergänzt fehlende Felder beim Lesen mit ihren Vorgaben.
+create or replace function public.without_private(p jsonb)
+returns jsonb
+language plpgsql immutable set search_path = ''
+as $$
+begin
+  if jsonb_typeof(p) = 'object' then
+    return coalesce((select jsonb_object_agg(e.key, public.without_private(e.value)) from jsonb_each(p) e
+                      where e.key <> all (array['sleepHours', 'sleepQuality', 'energy', 'stress', 'soreness', 'giScore', 'energyFeel', 'restingHr', 'avgHr', 'maxHr', 'bodyFatPercent',
+                                                'readiness', 'pain', 'note', 'notes', 'photo', 'photos', 'health', 'felder', 'alt', 'abortReason', 'coachModificationReason',
+                                                'ck_u_l', 'doms', 'hrv_rmssd_ms', 'resting_hr_bpm', 'sleep_h', 'fat_mass_percent', 'lean_mass_kg', 'dxa_fat_mass_percent', 'bia_fat_mass_percent', 'rmr_kcal_day'])), '{}'::jsonb);
+  elsif jsonb_typeof(p) = 'array' then
+    return coalesce((select jsonb_agg(public.without_private(e.v) order by e.i) from jsonb_array_elements(p) with ordinality e(v, i)), '[]'::jsonb);
+  end if;
+  return p;
+end;
+$$;
+
+-- Was überhaupt aufgehoben werden darf. p_kind '' = Dokument.
+create or replace function public.keepable(p_kind text, p jsonb)
+returns jsonb language sql immutable set search_path = ''
+as $$
+  select case when jsonb_typeof(p) <> 'object' or p_kind not in ('', 'workout', 'diary', 'meal') then '{}'::jsonb
+              when p_kind <> '' then public.without_private(p)
+              else public.without_private(coalesce((select jsonb_object_agg(e.key, e.value) from jsonb_each(p) e
+                     where e.key in ('assessments', 'results', 'trainingBlocks', 'planTemplates', 'customExercises', 'focuses') and jsonb_typeof(e.value) = 'array'), '{}'::jsonb)) end
+$$;
 
 -- Was stand in p_old und fehlt in p_new? In derselben Form, sonst null. Ein anderer Wert ist kein Verlust.
 create or replace function public.lost_parts(p_old jsonb, p_new jsonb)
 returns jsonb
 language plpgsql immutable set search_path = ''
 as $$
-declare v_out jsonb; v_key text; v_part jsonb; v_e jsonb; v_by_id jsonb;
+declare v_out jsonb; v_key text; v_part jsonb; v_e jsonb; v_new jsonb;
 begin
   if p_old = p_new or public.is_blank(p_old) then return null; end if;
   if public.is_blank(p_new) then return p_old; end if;
   if jsonb_typeof(p_old) = 'object' then
-    if jsonb_typeof(p_new) <> 'object' then return p_old; end if;
+    if jsonb_typeof(p_new) <> 'object' then return null; end if;
     v_out := '{}'::jsonb;
     for v_key in select jsonb_object_keys(p_old) loop
       v_part := public.lost_parts(p_old -> v_key, p_new -> v_key);
@@ -86,18 +112,20 @@ begin
     end loop;
     return nullif(v_out, '{}'::jsonb);
   elsif jsonb_typeof(p_old) = 'array' then
-    if jsonb_typeof(p_new) <> 'array' then return p_old; end if;
-    if not public.has_ids(p_old) then
-      return case when public.filled(p_new) < public.filled(p_old) then p_old end;
-    end if;
-    select coalesce(jsonb_object_agg(e ->> 'id', e), '{}'::jsonb) into v_by_id from jsonb_array_elements(p_new) e where e ->> 'id' is not null;
+    if jsonb_typeof(p_new) <> 'array' then return null; end if;
+    select coalesce(jsonb_object_agg(public.entry_key(e), e), '{}'::jsonb) into v_new from jsonb_array_elements(p_new) e where public.entry_key(e) is not null;
     v_out := '[]'::jsonb;
     for v_e in select value from jsonb_array_elements(p_old) loop
-      if not v_by_id ? (v_e ->> 'id') then
-        v_out := v_out || jsonb_build_array(v_e);
+      v_key := public.entry_key(v_e);
+      continue when v_key is null;
+      if v_new ? v_key then
+        v_part := public.lost_parts(v_e, v_new -> v_key);
+        -- Steht dieselbe Kennung mehrfach da, zählt auch der unveränderte Eintrag.
+        if v_part is not null and not exists (select 1 from jsonb_array_elements(p_new) e where e = v_e) then
+          v_out := v_out || jsonb_build_array(jsonb_strip_nulls(jsonb_build_object('id', v_e -> 'id', 'sessionId', v_e -> 'sessionId', 'planDay', v_e -> 'planDay', 'day', v_e -> 'day')) || v_part);
+        end if;
       else
-        v_part := public.lost_parts(v_e, v_by_id -> (v_e ->> 'id'));
-        if v_part is not null then v_out := v_out || jsonb_build_array(v_part || jsonb_build_object('id', v_e -> 'id')); end if;
+        v_out := v_out || jsonb_build_array(v_e);
       end if;
     end loop;
     return nullif(v_out, '[]'::jsonb);
@@ -115,19 +143,18 @@ declare v_out jsonb := p_now; v_key text; v_e jsonb; v_at integer;
 begin
   if p_lost is null then return p_now; end if;
   if public.is_blank(p_now) then return p_lost; end if;
-  if jsonb_typeof(p_lost) in ('object', 'array') and jsonb_typeof(p_now) <> jsonb_typeof(p_lost) then return p_lost; end if;
+  if jsonb_typeof(p_now) <> jsonb_typeof(p_lost) then return p_now; end if;
   if jsonb_typeof(p_lost) = 'object' then
     for v_key in select jsonb_object_keys(p_lost) loop
       v_out := v_out || jsonb_build_object(v_key, public.put_back(p_now -> v_key, p_lost -> v_key));
     end loop;
   elsif jsonb_typeof(p_lost) = 'array' then
-    if not public.has_ids(p_lost) then
-      return case when public.filled(p_now) < public.filled(p_lost) then p_lost else p_now end;
-    end if;
     for v_e in select value from jsonb_array_elements(p_lost) loop
-      select (o.i - 1)::integer into v_at from jsonb_array_elements(v_out) with ordinality o(v, i) where o.v ->> 'id' = v_e ->> 'id' limit 1;
-      if found then v_out := jsonb_set(v_out, array[v_at::text], public.put_back(v_out -> v_at, v_e));
-      else v_out := v_out || jsonb_build_array(v_e); end if;
+      v_key := public.entry_key(v_e);
+      continue when v_key is null;
+      select (o.i - 1)::integer into v_at from jsonb_array_elements(v_out) with ordinality o(v, i) where public.entry_key(o.v) = v_key order by o.i desc limit 1;
+      if not found then v_out := v_out || jsonb_build_array(v_e);
+      else v_out := jsonb_set(v_out, array[v_at::text], public.put_back(v_out -> v_at, v_e)); end if;
     end loop;
   end if;
   return v_out;
@@ -151,15 +178,17 @@ begin
         end if;
       end if;
     end loop;
-  elsif public.has_ids(p_kept) and jsonb_typeof(p_old) = 'array' and jsonb_typeof(p_new) = 'array' then
+  elsif jsonb_typeof(p_kept) = 'array' and jsonb_typeof(p_old) = 'array' and jsonb_typeof(p_new) = 'array' then
     v_out := '[]'::jsonb;
     for v_e in select value from jsonb_array_elements(p_kept) loop
-      select e into v_o from jsonb_array_elements(p_old) e where e ->> 'id' = v_e ->> 'id' limit 1;
+      v_key := public.entry_key(v_e);
+      continue when v_key is null;  -- käme neben Neuerem ohnehin nicht zurück
+      select e into v_o from jsonb_array_elements(p_old) e where public.entry_key(e) = v_key limit 1;
       if found then
-        select e into v_n from jsonb_array_elements(p_new) e where e ->> 'id' = v_e ->> 'id' limit 1;
+        select e into v_n from jsonb_array_elements(p_new) e where public.entry_key(e) = v_key limit 1;
         if not found then continue; end if;
         v_e := public.without_deleted(v_e, v_o, v_n);
-        if v_e - 'id' = '{}'::jsonb then continue; end if;
+        if v_e - '{id,sessionId,planDay,day}'::text[] = '{}'::jsonb then continue; end if;
       end if;
       v_out := v_out || jsonb_build_array(v_e);
     end loop;
@@ -167,7 +196,7 @@ begin
   return v_out;
 end;
 $$;
-revoke execute on function public.is_blank(jsonb), public.has_ids(jsonb), public.filled(jsonb), public.lost_parts(jsonb, jsonb), public.put_back(jsonb, jsonb),
+revoke execute on function public.is_blank(jsonb), public.entry_key(jsonb), public.without_private(jsonb), public.keepable(text, jsonb), public.lost_parts(jsonb, jsonb), public.put_back(jsonb, jsonb),
   public.without_deleted(jsonb, jsonb, jsonb) from public, anon, authenticated;
 
 -- 1, 2 --------------------------------------------------------------------------------------------------------------------------
@@ -203,9 +232,10 @@ drop trigger if exists a_person_stays on public.athlete_series;
 create trigger a_person_stays before update on public.athlete_series for each row execute function public.person_stays();
 
 -- 3, 4: ganze Zeilen --------------------------------------------------------------------------------------------------------------
+-- Erhöhte Rechte nur, um die Hilfen aufzurufen, die niemand selbst aufrufen darf; liest und schreibt keine Tabelle.
 create or replace function public.series_tombstone()
 returns trigger
-language plpgsql set search_path = ''
+language plpgsql security definer set search_path = ''
 as $$
 declare v_kept boolean := false;
 begin
@@ -227,9 +257,10 @@ begin
   end if;
   -- `push_series` schickt beim Löschen einen leeren Inhalt mit. Vom Inhaber heisst er: endgültig.
   if auth.uid() <> old.owner_id or new.payload <> '{}'::jsonb then
-    new.payload := old.payload;
+    new.payload := case when v_kept and not old.for_owner then public.keepable(old.kind, old.payload) else old.payload end;
     new.day := old.day;
   end if;
+  -- Auch wenn nur noch die Kennung dasteht: Teile der Zeile können in `athlete_kept` liegen und brauchen sie zum Zurückholen.
   new.for_owner := v_kept and new.payload <> '{}'::jsonb;
   return new;
 end;
@@ -251,7 +282,7 @@ declare
 begin
   if v_series then
     v_kind := old.kind; v_entry := old.entry_id;
-    v_old := old.payload - '{felder,alt}'::text[]; v_new := new.payload - '{felder,alt}'::text[];  -- Buchführung von `series_day_lists`
+    v_old := old.payload; v_new := new.payload;
     v_gone := new.deleted_at is not null and not new.for_owner;
   else
     v_old := old.document; v_new := new.document;
@@ -282,7 +313,7 @@ begin
     -- Was der Inhaber gelöscht hatte, wird durch ein altes Gerät eines Trainers nicht wieder zu Aufgehobenem.
     if new.deleted_at is not null or (old.deleted_at is not null and not old.for_owner) then return null; end if;
   end if;
-  v_lost := public.lost_parts(v_old, v_new);
+  v_lost := public.lost_parts(public.keepable(v_kind, v_old), public.keepable(v_kind, v_new));
   if v_lost is not null then
     insert into public.athlete_kept as a (owner_id, athlete_id, kind, entry_id, lost) values (old.owner_id, old.athlete_id, v_kind, v_entry, v_lost)
     on conflict (owner_id, athlete_id, kind, entry_id, md5(lost::text)) do update set kept_at = excluded.kept_at;
@@ -346,7 +377,9 @@ begin
   for r in select a.* from public.athlete_kept a where a.owner_id = v_uid and a.athlete_id = p_athlete_id and a.kept_at > v_since
               and (v_all or a.id = any (p_parts)) order by a.kept_at desc, a.id for update loop
     if r.kind = '' then
-      v_live := public.put_back(v_doc, r.lost);
+      -- Steht statt der Liste etwas anderes da, zählt es wie leer (`keepable`).
+      v_live := public.put_back(coalesce((select jsonb_object_agg(e.key, e.value) from jsonb_each(v_doc) e
+                                           where not (r.lost ? e.key and jsonb_typeof(e.value) <> jsonb_typeof(r.lost -> e.key))), '{}'::jsonb), r.lost);
       if v_live <> v_doc then
         update public.athlete_documents d set document = v_live, device_id = '' where d.owner_id = v_uid and d.athlete_id = p_athlete_id;
         v_doc := v_live;
@@ -412,5 +445,5 @@ select cron.schedule('purge-kept-daily', '41 3 * * *', $$select public.purge_kep
 --   drop trigger z_drop_kept on public.athlete_documents;  drop trigger z_drop_kept on public.athlete_series;
 --   drop function public.restore_trainer_deleted(text, jsonb, uuid[]), public.finalize_trainer_deleted(text, jsonb, uuid[]), public.purge_kept(), public.drop_kept(), public.keep_for_owner(),
 --     public.series_tombstone(), public.person_stays(), public.without_deleted(jsonb, jsonb, jsonb), public.put_back(jsonb, jsonb), public.lost_parts(jsonb, jsonb),
---     public.filled(jsonb), public.has_ids(jsonb), public.is_blank(jsonb);
+--     public.entry_key(jsonb), public.keepable(text, jsonb), public.without_private(jsonb), public.is_blank(jsonb);
 --   drop table public.athlete_kept;  alter table public.athlete_series drop column for_owner;

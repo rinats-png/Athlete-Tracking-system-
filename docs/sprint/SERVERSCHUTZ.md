@@ -6,7 +6,7 @@ Zweig `cloud/serverschutz-alte-apps`, von `cloud/integration` (Schema 52) abgezw
 
 Die vierte Prüfung (`cloud/abnahme-serverschutz`, `01f0eb78`, Stand `3653db6f`) bestätigt D1 bis D6 und nennt E1 bis E7. E4 und E5
 sind behoben, für E6 gibt es einen Weg. Die fünfte Prüfung (`d32099a0`, Stand `b6c4185a`) hat mit **Nein** geurteilt; F1 bis F6 und F8 sind
-danach bearbeitet und in der sechsten bestätigt. Neuester Stand: «Nach der sechsten Prüfung».
+danach bearbeitet und in der sechsten bestätigt. Neuester Stand: «Nach der siebten Prüfung».
 
 Drei Regeln, die mehrere Befundklassen erledigen:
 
@@ -17,6 +17,46 @@ Drei Regeln, die mehrere Befundklassen erledigen:
 3. **Eine Person hält keine andere auf.** Abgewiesen wird nur das Einfügen eines Personendokuments: Ein Fehler gilt der alten App
    dort als Konflikt dieser einen Person.
 
+## Nach der siebten Prüfung und den Entscheidungen vom 24.12., 19:00
+
+Noch **nicht** unabhängig geprüft, nichts eingespielt.
+
+**Falsche Zuordnung (Entscheidung 4): nur über den Betreiber.** `accept_person` gibt es nicht mehr. Kein Aufruf eines Nutzers bewegt Daten.
+
+1. Das bisherige Konto bietet an (`offer_person`, Einmalcode), das richtige beantragt (`request_person_move`).
+2. Der Betreiber sieht den Antrag an (`review_person_move`) und entscheidet (`decide_person_move`). Beides geht nur mit dem Dienstzugang.
+3. Genehmigen verlangt drei bestätigte Prüfungen, sonst `unchecked`: Identität beider Seiten und Berechtigung an der Person. Alle Bedingungen werden dabei erneut geprüft.
+4. Das Protokoll nennt Zeitpunkte, Ergebnis, die bestätigten Prüfungen, Kürzel und Aktenzeichen; die letzten drei sieht nur der Betreiber. Keine Namen, keine Ausweisdaten.
+
+```ts
+review_person_move({ p_move })  // ok mit from_owner, to_owner, name, sensitive, blocked (null = nichts steht im Weg); gone, closed, expired
+decide_person_move({ p_move, p_approve, p_operator, p_case, p_checks: { identity_from: true, identity_to: true, entitled: true } })
+// ok (umgezogen), rejected, unchecked, closed, expired, gone oder conflict wie beim Antrag
+```
+
+**Wie** der Betreiber die Identität prüft und wer das darf, ist ein Ablauf ausserhalb der Datenbank und noch festzulegen. Eine Oberfläche dafür gibt es nicht.
+
+**Aufgehobenes (Entscheidung 3): nur noch das Nötige.** Aus einem Dokument, wenn ein Trainer es entfernt, ausschliesslich `assessments`, `results`, `trainingBlocks`,
+`planTemplates`, `customExercises`, `focuses`, und aus Listen nur, was sich einzeln zuordnen lässt (Kennung, bei erledigten Einheiten Einheit und Tag). Nie, auch ohne
+Widerruf und auch nicht in Vermerken: Gesundheitsinhalte (Schlaf, Befinden, Puls, Schmerz, Körperfett …), Freitext und Fotos.
+
+- Zurückholen überschreibt nichts Neueres und belebt nichts, was der Inhaber gelöscht hat. Ein zurückgeholter Eintrag kommt ohne die genannten Felder.
+- `my_sensitive_state` nennt `kept` nicht mehr: Dort steht nie etwas Gesundheitsnahes.
+- **Folge für Entscheidung 6:** Löscht ein Trainer eine Entscheidung (`decision`, reiner Freitext) oder etwas ausserhalb der Liste, ist es sofort weg. Soll der Inhaber auch
+  das zurückholen können, müsste Freitext aufbewahrt werden: Entscheidung des Betreibers.
+- Fristen unverändert, offen bis zur rechtlichen Prüfung.
+
+**Gemessen** am lokalen Stapel ohne Netz nach aussen, Fremdprüfungen unverändert (die fünfte und sechste mit `betreiber-sofort.sql`):
+
+| Lauf | Stand von `main` + …125000 | ohne SRV-1 | mit SRV-1 |
+|---|---|---|---|
+| fünfte, sechste Prüfung | 7 von 7, 5 von 5 | 17 von 17, 7 von 7 | 18 von 18, 7 von 7 |
+| `entscheidungen.mjs` (P1 bis P4, R7 neu) | 12 von 12 | 27 von 27 | 28 von 28 ¹ |
+| `pruefung.mjs`, `konto-funktion.mjs`, echte Apps | – | 25 von 25, 6 von 6, 38 von 39 (N2) | – |
+
+¹ Vor der letzten kleinen Änderung an `…125000` (erneutes Löschen einer leer wiederbelebten Zeile), danach mit SRV-1 nicht erneut. Zweite bis vierte Prüfung diesmal nicht gelaufen.
+Rückbau und Wiedereinspielen: gleicher Fingerabdruck. Eigene Fälle angepasst: P1 bis P3 auf Antrag und Entscheid, R2 bis R6 auf die kürzere Liste.
+
 ## Nach der sechsten Prüfung
 
 Die sechste Prüfung (`29da7a98`, Stand `e5a03944`) bestätigt F1 bis F6, F8 und F2 und nennt S1 bis S3. Behoben, **noch nicht** unabhängig geprüft:
@@ -24,7 +64,7 @@ Die sechste Prüfung (`29da7a98`, Stand `e5a03944`) bestätigt F1 bis F6, F8 und
 | Befund | Was jetzt gilt |
 |---|---|
 | S1 | Ein leeres Namensfeld ist erlaubt; der Abgleich der ausgelieferten App bricht daran nicht mehr ab |
-| S2 | Abgewiesen wird ein Dokument eines Trainers, dem Kennung oder Namensfeld ganz fehlt oder dem nur Kennung, Name und Anlagedatum bleiben. Jeder andere Platzhalter geht durch, aber das Verlorene liegt 90 Tage in `athlete_kept`, lesbar nur für den Inhaber |
+| S2 | Regeln für Dokumente im Team geschärft; Verlorenes liegt 90 Tage in `athlete_kept`, lesbar nur für den Inhaber |
 | S3 | `deleted_at` einer Trainingszeile setzt der Server, für alle; ein zweites Löschen verschiebt nichts. Löscht ein Trainer, behält der Vermerk seinen Inhalt (`for_owner`) bis zur bestehenden Frist |
 
 **Neue Schnittstelle**, mit `…125000`, auch auf dem Stand von `main`; nur für den Inhaber, immer für den eigenen Bestand:
@@ -40,18 +80,16 @@ await supabase.rpc('finalize_trainer_deleted', { p_athlete_id, p_rows, p_parts }
 
 - Zurückholen überschreibt nichts, was inzwischen dort steht. Teile einer noch gelöschten Zeile bleiben liegen: erst die Zeile zurückholen.
 - **Vermerke können jetzt Inhalt tragen** (`for_owner`). Apps werten `payload` gelöschter Zeilen wie bisher nicht aus. Ein Trainer im Team kann ihn bis zur Frist lesen, wie vorher die Zeile.
-- `my_sensitive_state` nennt zusätzlich `kept`. «Entfernt» erst sagen, wenn alle **vier** Zahlen 0 sind.
 - Den Bildschirm dafür braucht die Teamverwaltung noch; bis dahin gibt es nur die Aufrufe, und der Inhaber wird nicht benachrichtigt.
 
-**Sofort inhaltsleer** ist, was der Inhaber selbst löscht (Person, Konto, Zeile, Eintrag im Dokument), samt allem, was dazu aufgehoben war. Beim Widerruf gesundheitsnaher
-Angaben fallen sie auch aus dem Aufgehobenen, und kommen nicht mehr hinein. Mit `…125000` allein auf `main` behält der Vermerk einer vom Inhaber gelöschten Zeile ihren
+**Sofort inhaltsleer** ist, was der Inhaber selbst löscht (Person, Konto, Zeile, Eintrag im Dokument), samt allem, was dazu aufgehoben war. Mit `…125000` allein auf `main` behält der Vermerk einer vom Inhaber gelöschten Zeile ihren
 Inhalt bis zu 90 Tage, wie heute; das endet mit `…150000`.
 
 **Aufbewahrung:** 90 Tage ab dem Löschen, nicht länger. Aus dem **Dokument** Entferntes war bisher sofort weg; dass es jetzt so lange liegt, folgt aus Entscheidung 6 und
 gehört in die Datenschutzerklärung. Aufgehoben wird nur das Verlorene, keine Kopie des Dokuments.
 
 **Bleibt offen:** Ersetzt ein Trainer einen Wert durch einen anderen, ist der alte weg. Offene Eingaben alter Geräte (`athlete_series_held`) kann er weiter verwerfen.
-Vermerke von vor `…125000` sagen nicht, wer gelöscht hat; `…150000` leert sie. Zieht eine Person um (`accept_person`), zieht Aufgehobenes nicht mit: vorher zurückholen.
+Vermerke von vor `…125000` sagen nicht, wer gelöscht hat; `…150000` leert sie. Zieht eine Person um, zieht Aufgehobenes nicht mit: vorher zurückholen.
 
 **Gemessen** am lokalen Stapel ohne Netz nach aussen:
 
@@ -73,16 +111,16 @@ Ein eigener Fall ist berichtigt: `G9` erwartete für den leeren Namen eine Abwei
 
 | Befund | Was jetzt gilt |
 |---|---|
-| F1 | Neue Datei `20261224125000_person_stays.sql`, **auch allein auf dem Stand der ausgelieferten App einspielbar**: `owner_id`, `athlete_id` (Reihen auch `kind`, `entry_id`) ändert niemand direkt; ein Trainer leert kein Dokument (Fassung nach der sechsten Prüfung: oben) |
+| F1 | Neue Datei `20261224125000_person_stays.sql`, auch allein auf dem Stand der ausgelieferten App einspielbar |
 | F3 | Der Widerruf nimmt Kennung und Zeitpunkt ausdrücklich gelöschter Einträge nach `health_erased` mit, `allow_health` stellt die Vermerke zurück. In `health_entries` bleibt während des Widerrufs nichts. Gilt auch für `withdraw_health_consent` aus SRV-1. Die frühere Empfehlung unten ist berichtigt |
 | F4, F5 | Jeder Gesundheitsvermerk ist leer und bleibt es, ausser der Kennung aus `delete_health_entries` und der einen Zeile mit `keep`. Bestehende werden beim Einspielen geleert. Die Frist lässt sich nicht nachträglich verlängern |
-| F6 | `accept_person` verlangt bei gesundheitsnahen Angaben eine gültige Zusage im Zielkonto, mit und ohne eingeschaltete Regel |
+| F6 | Der Umzug verlangt bei gesundheitsnahen Angaben eine gültige Zusage im Zielkonto, mit und ohne eingeschaltete Regel |
 | F8 | `delete_account_data` nimmt die Kontosperre als Erstes |
 | F2 | Fremde bekommen dieselbe Ablehnung wie bei jedem anderen Konto |
 
 **Geänderte Schnittstelle**
 
-- `403`, `hint: 'person_stays'` (neu) beim Umhängen; `hint: 'owner_only'` jetzt auch beim Ausleeren durch einen Trainer, auch auf `main` mit `…125000`.
+- `403`, `hint: 'person_stays'` (neu) und `hint: 'owner_only'`: nicht wiederholen, den Stand vom Server holen.
 - `preview_person_move` nennt `sensitive` (ja oder nein). Bei ja vor dem Annehmen die Zusage einholen, sonst `conflict`, `why: 'consent'`: **auch, wenn nie
   gefragt wurde**, nicht nur nach einem Widerruf.
 - `delete_person`: **`keep: true` ist Pflicht**, soll die Zeile `meta` lesbar bleiben, und zwar an genau einer Zeile. Ohne es, mit mehreren oder über das direkte PATCH
@@ -98,11 +136,11 @@ Gerät Gelöschtes zurück. Löscht die App alle Zeilen direkt (neue Phrase), bl
 
 | Datei | Inhalt |
 |---|---|
-| `20261224125000_person_stays.sql` | **(2, 6)** Niemand hängt eine Person oder Zeile um; was ein Trainer löscht, holt der Inhaber 90 Tage lang zurück (`athlete_kept`, `for_owner`). **Läuft auch allein auf dem Stand der ausgelieferten App** |
+| `20261224125000_person_stays.sql` | **(2, 6)** Zuordnung bleibt fest; was ein Trainer löscht, holt der Inhaber 90 Tage lang zurück (`athlete_kept`, `for_owner`). **Läuft auch allein auf dem Stand der ausgelieferten App** |
 | `20261224130000_health_delete_withdraw.sql` | **(3)** Löschen und Widerruf der verschlüsselten Gesundheitsschicht, je mit Nachweis. **Läuft auch allein auf dem Stand der ausgelieferten App** |
 | `20261224140000_account_deletion_guard.sql` | Löschschutz (B3 der Migration B), «Konto weiter nutzen», Kontolöschung ohne `40P01` |
 | `20261224150000_empty_tombstones.sql` | **(4)** Vermerke ohne Inhalt (ausser `for_owner`), Frist an einer Stelle (`tombstone_days`, weiter 90 Tage), neuer Räumlauf, `my_sensitive_state` |
-| `20261224160000_person_move.sql` | **(2)** Person im falschen Konto: anbieten, ansehen, annehmen |
+| `20261224160000_person_move.sql` | **(2)** Person im falschen Konto: anbieten, beantragen, der Betreiber entscheidet |
 | `20261223210000_delete_person.sql` | **(6)** Endgültig löschen im Team nur durch den Inhaber, auf jedem Weg |
 | `supabase/functions/delete-account` | Erst die Daten, dann das Abo, zuletzt das Anmeldekonto |
 
@@ -167,15 +205,16 @@ Zusätzlich zu oben, mit Kopf `kydon-schema/<n>`:
 | Aufruf | Antwort, und was die App tut |
 |---|---|
 | Hochladen nach Widerruf | `403`, `hint: 'consent_withdrawn'`: Widerruf übernehmen, nicht wiederholen |
-| `my_sensitive_state()` | `{ withdrawn_at, cleared, documents, series, held, kept }`: was nach dem Widerruf gesundheitsnaher Angaben im **eigenen** Bestand noch steht. «Entfernt» erst sagen, wenn alle vier Zahlen 0 sind |
+| `my_sensitive_state()` | `{ withdrawn_at, cleared, documents, series, held }`: was nach dem Widerruf gesundheitsnaher Angaben im **eigenen** Bestand noch steht. «Entfernt» erst sagen, wenn alle drei Zahlen 0 sind |
 | `delete_person(…)` | neu `owner_only`: Knopf nur dem Inhaber in der Teamverwaltung zeigen. Direktes PATCH: `403`, `hint: 'owner_only'`. In `p_health` die Zeile `meta` mit `keep: true` kennzeichnen; alle anderen leert der Server immer |
 | Zeile mit `payload: 'v1.'` | ein geleerter Vermerk, kein Schaden: nicht als «unlesbar» zählen; kommt die Person zurück, neu schreiben |
 | `my_account_deletion()`, `my_data_deleted_at()`, `resume_account()` | wie in `docs/sync/EINSPIELREIHENFOLGE.md`, Abschnitt 2 (`cloud/s-architektur`) |
 | Function `delete-account` | Daten weg, Abo nicht beendet: `auth_delete_failed` mit `billing: 'cancel_failed'`, `data_deleted: true`. Wie `partialBilling` zeigen. `billing_cancel_failed` heisst jetzt: vor dem Löschen gescheitert, in diesem Versuch nichts geändert |
 | `offer_person(p_athlete_id, p_drop_health)` | `{ status: 'ok', code, expires_at, person_uid }` oder `gone`. 24 Stunden, ein offenes Angebot je Person; `cancel_person_offer(p_athlete_id)` zieht zurück |
-| `preview_person_move(p_code)` | `{ status: 'ok', name, series, sensitive, person_uid, athlete_id, expires_at }`, `code` (falsch, abgelaufen, verbraucht) oder `gone`. **Name vor dem Annehmen zeigen** |
-| `accept_person(p_code, p_athlete_id)` | `ok` mit `athlete_id`, `person_uid`, `series`, `move`; `code`, `gone`, `same` (eigenes Angebot), `team` (arbeitet im Bestand eines anderen); `conflict` mit `why`: `place` (Platz besetzt: neue zufällige `athlete_id` nennen), `person` (steht schon da), `health` (drüben lebende Gesundheitszeilen), `held`, `consent` (keine gültige Zusage im Zielkonto). Bei allem ausser `ok` ist nichts geändert: anhalten und fragen |
-| Tabelle `person_moves` | Protokoll, lesen beide Seiten |
+| `preview_person_move(p_code)` | `{ status: 'ok', name, series, sensitive, person_uid, athlete_id, expires_at }`, `code` (falsch, abgelaufen, verbraucht) oder `gone`. **Name vor dem Beantragen zeigen** |
+| `request_person_move(p_code, p_athlete_id)` | **ersetzt `accept_person`**, zieht nichts um: `requested` mit `move`, `person_uid`, `expires_at` (14 Tage); `code`, `gone`, `same` (eigenes Angebot), `team` (arbeitet im Bestand eines anderen); `conflict` mit `why`: `place` (Platz besetzt: neue zufällige `athlete_id` nennen), `person` (steht schon da), `health` (drüben lebende Gesundheitszeilen), `held`, `consent` (keine gültige Zusage im Zielkonto). Bei allem ausser `requested` ist nichts geändert: anhalten und fragen |
+| `withdraw_person_request(p_move)` | Das Zielkonto zieht den Antrag zurück: `ok` oder `same`. Das bisherige Konto nimmt `cancel_person_offer` |
+| Tabelle `person_moves` | Protokoll, lesen beide Seiten: `requested_at`, `accepted_at` (umgezogen), `rejected_at`, `cancelled_at`, `expires_at`. Der Bildschirm zeigt daraus «wartet auf Prüfung», «umgezogen», «abgelehnt» |
 
 **Nötige Änderungen an Prüffällen der App**, die die alte Reihenfolge festhalten: `loeschen-abbruch-server.spec.ts` und
 `konto-abo-server.spec.ts` (Abo vor Daten; `subscriptions_ended` bei `team_has_members` oder `delete_failed` kommt nicht mehr vor),
@@ -188,8 +227,8 @@ dazu jeder Fall, der nach gescheitertem Abo `billing_cancel_failed` erwartet. `s
   keine Verlängerung bestehender Daten, aber eine neue Angabe: rechtlich prüfen.
 - **Abgleich ausschalten** löscht am Server weiterhin nichts. Sagt die Datenschutzerklärung etwas anderes, ist sie falsch oder es braucht
   einen Knopf «Konto-Kopie löschen»; ohne Kontolöschung gibt es den für Dokumente nicht.
-- **Korrekturweg** braucht beide Konten. Hat jemand den Zugang zum falschen Konto nicht, bleibt ein Eingriff des Betreibers; dafür ist
-  absichtlich keine Funktion gebaut. Gesundheitsangaben ziehen nicht mit.
+- **Korrekturweg** braucht die Zustimmung beider Konten und die Entscheidung des Betreibers. Hat jemand den Zugang zum falschen Konto nicht, gibt es
+  absichtlich keinen Weg: Das wäre eine Übernahme ohne Zustimmung und braucht eine eigene Entscheidung. Gesundheitsangaben ziehen nicht mit.
 - **Gesundheitszeilen einer geräumten Person** (E6, E7) lassen sich jetzt gezielt entfernen (`withdraw_health` mit ihrer Kennung), eine
   Frist haben sie weiter nicht.
 - **Alte Apps im selben Eintrag:** Wer auf einem alten Gerät einen gelöschten Tageseintrag neu erfasst, dessen Zeile überspringt der Server
@@ -444,6 +483,8 @@ node --test tests/real/serverschutz/pruefung.mjs     # mit SRV-1 im Stapel: SSZ_
 node --test tests/real/serverschutz/entscheidungen.mjs   # Stand von main: SSZ_STAND=main
 node --experimental-strip-types --test tests/real/serverschutz/konto-funktion.mjs
 tests/real/serverschutz/rueckbau.sh $D   # verändert den Stapel
+# Die fünfte und sechste Prüfung kennen noch `accept_person`: vorher betreiber-sofort.sql in den Stapel laden (nur dort), vor rueckbau.sh wieder entfernen
+docker exec -i ssz_db psql -U postgres -d postgres < tests/real/serverschutz/betreiber-sofort.sql
 node --test tests/real/serverschutz/fremdpruefung/fuenfte-pruefung.mjs
 # mehrere Stapel zugleich: SSZ_PREFIX=<name> vor stapel.sh, die Dateien der Fremdprüfung dann über praefix.sh starten
 node --experimental-strip-types --test tests/real/serverschutz/fremdpruefung/zweite-nachpruefung.mjs   # ebenso dritte-nachpruefung.mjs
