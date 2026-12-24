@@ -4795,7 +4795,11 @@
       "referenceReps": "Egna referensrepetitioner"
     },
     "trimmed_one": "Testdagar med fler än 250 deltagare har kortats till 250: {{count}}.",
-    "trimmed_other": "Testdagar med fler än 250 deltagare har kortats till 250: {{count}}."
+    "trimmed_other": "Testdagar med fler än 250 deltagare har kortats till 250: {{count}}.",
+    "repairedEntry": "{{area}}, {{date}}: inte rimligt och borttaget: {{what}}. Allt annat finns kvar.",
+    "repairedDay": "Testdag «{{name}}»: Temperaturen {{value}} °C var inte rimlig och har tagits bort. Ange den igen; allt annat finns kvar.",
+    "repairedResults_one": "{{count}} mätning från testdagen: Temperaturen {{value}} °C var inte rimlig och har tagits bort. Mätningen finns kvar.",
+    "repairedResults_other": "{{count}} mätningar från testdagen: Temperaturen {{value}} °C var inte rimlig och har tagits bort. Mätningarna finns kvar."
   },
   "sync": {
     "title": "Synkning med kontot",
@@ -5330,6 +5334,7 @@
       "later": "Senare"
     },
     "unitSave": {
+      "unread": "Inte medtaget, eftersom det inte är ett giltigt tal: {{sets}}.",
       "reportNoted": "Du har angett besvär eller återkoppling. Passet är redan genomfört i planen; för att inget ska gå förlorat läggs de till där. Då behövs ansträngningen.",
       "reportGone": "Det planerade passet finns inte längre. Dina uppgifter går inte förlorade men finns bara på den här enheten; ett ikryssat besvär spärrar ökningar här i 14 dagar.",
       "buttonReport": "Spara uppgifterna och avsluta",
@@ -8155,14 +8160,6 @@
   "basis": {
     "title": "Dataunderlag",
     "core": "{{measured}} av {{total}} kärntester mätta de senaste {{months}} månaderna.",
-    "tests_one": "{{count}} test mätt.",
-    "tests_other": "{{count}} tester mätta.",
-    "unusable": "{{n}} kan inte användas",
-    "otherProcedure": "{{n}} med annat tillvägagångssätt",
-    "noRepeat": "{{n}} utan upprepning",
-    "stale": "{{n}} för gamla",
-    "noScatter": "{{n}} med okänd variation",
-    "noGroup": "{{n}} utan passande jämförelsegrupp",
     "rules": "Gränserna (två olika dagar, senaste mätningen högst 120 dagar gammal, justerbar per test) är KYDON-regler utan vetenskaplig källa."
   }
 }

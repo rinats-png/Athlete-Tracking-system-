@@ -18,6 +18,7 @@ import { Fold } from './Fold'
 import { heatSensitive, matchingReferences, needsEffortConfirmation } from './preparation'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
+import { GoalBlock } from '@/features/shared/GoalBlock'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf } from '@/features/shared/profileContext'
@@ -201,6 +202,8 @@ export function TestDetailScreen() {
                   <Link to={`/ergebnis/${latest.id}`}>{t('testInfo.seeResult')}</Link>
                 </Button>
               </div>
+              {/* Ziel und Entwicklung stehen hier wie am Ergebnis. */}
+              <GoalBlock key={latest.testSlug} result={latest} />
             </Panel>
           )}
 

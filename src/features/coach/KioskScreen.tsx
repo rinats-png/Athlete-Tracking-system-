@@ -1,4 +1,5 @@
 import { PersonName } from './PersonName'
+import { focusUnreadable } from '@/lib/focusUnreadable'
 import { useAthleteNames } from './useAthleteNames'
 import { useDraftMeta } from './useDraftMeta'
 import { SyncParams } from './SyncParams'
@@ -193,6 +194,7 @@ export function KioskScreen() {
   }
 
   const save = () => {
+    if (focusUnreadable()) return
     if (!test || !selectedAthlete || !preview || unreadable.some(Boolean)) return
     const performedAt = new Date(`${day}T12:00:00`).toISOString()
     const measured = { ...preview, values: { ...preview.values, ...variantValues(slug, variant) } }
@@ -432,6 +434,7 @@ export function KioskScreen() {
                           aria-label={`${t('kiosk.attempt', { n: i + 1 })} (${test.primaryUnit})`}
                           value={f.text}
                           aria-invalid={issues.length > 0 || undefined}
+                          data-unreadable={unreadable[i] || undefined}
                           aria-describedby={issues.length > 0 ? `kiosk-fehler-${i + 1}` : undefined}
                           onChange={(e) => {
                             const next = fields.map((x, j) => (j === i ? { ...x, text: e.target.value } : x))

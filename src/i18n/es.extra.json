@@ -4795,7 +4795,11 @@
       "referenceReps": "Repeticiones de referencia propias"
     },
     "trimmed_one": "Se redujeron a 250 las jornadas de pruebas con más de 250 participantes: {{count}}.",
-    "trimmed_other": "Se redujeron a 250 las jornadas de pruebas con más de 250 participantes: {{count}}."
+    "trimmed_other": "Se redujeron a 250 las jornadas de pruebas con más de 250 participantes: {{count}}.",
+    "repairedEntry": "{{area}}, {{date}}: no plausible y eliminado: {{what}}. Todo lo demás se conserva.",
+    "repairedDay": "Jornada de pruebas «{{name}}»: la temperatura {{value}} °C no era plausible y se ha eliminado. Vuelve a introducirla; todo lo demás se conserva.",
+    "repairedResults_one": "{{count}} medición de la jornada de pruebas: la temperatura {{value}} °C no era plausible y se ha eliminado. La medición se conserva.",
+    "repairedResults_other": "{{count}} mediciones de la jornada de pruebas: la temperatura {{value}} °C no era plausible y se ha eliminado. Las mediciones se conservan."
   },
   "sync": {
     "title": "Sincronización con la cuenta",
@@ -5330,6 +5334,7 @@
       "later": "Más tarde"
     },
     "unitSave": {
+      "unread": "No incluido porque no es un número válido: {{sets}}.",
       "reportNoted": "Has anotado una molestia o una valoración. Esta sesión ya está hecha en el plan; para no perderlas, se añaden allí. Para ello hace falta el esfuerzo percibido.",
       "reportGone": "La sesión prevista ya no existe. Tus datos no se pierden, pero quedan solo en este dispositivo; una molestia marcada bloquea aquí las subidas de carga durante 14 días.",
       "buttonReport": "Guardar los datos y finalizar",
@@ -8155,14 +8160,6 @@
   "basis": {
     "title": "Base de datos",
     "core": "{{measured}} de {{total}} pruebas principales medidas en los últimos {{months}} meses.",
-    "tests_one": "{{count}} prueba medida.",
-    "tests_other": "{{count}} pruebas medidas.",
-    "unusable": "{{n}} no utilizables",
-    "otherProcedure": "{{n}} con otro procedimiento",
-    "noRepeat": "{{n}} sin repetición",
-    "stale": "{{n}} demasiado antiguas",
-    "noScatter": "{{n}} con variación desconocida",
-    "noGroup": "{{n}} sin grupo de comparación adecuado",
     "rules": "Los límites (dos días distintos, la medición más reciente de 120 días como máximo, ajustable por prueba) son reglas de KYDON sin fuente científica."
   }
 }

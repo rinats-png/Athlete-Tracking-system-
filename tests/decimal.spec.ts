@@ -142,10 +142,13 @@ test('R10 Satzlogger: «92 5» bleibt markiert und wird nie 925; Buchstaben, Ein
   await page.reload({ waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('setlog-focus-weightKg')).not.toHaveValue(/925/)
 
-  // Buchstaben werden beim Tippen nicht angenommen
+  // Getippte fremde Zeichen bleiben stehen und gelten nicht: still gestrichen würde aus «1'5» 15
   await kg.fill('')
   await kg.pressSequentially('9a2b,5')
-  await expect(kg).toHaveValue('92,5')
+  await expect(kg).toHaveValue('9a2b,5')
+  await expect(kg).toHaveAttribute('aria-invalid', 'true')
+  await kg.fill('')
+  await kg.pressSequentially('92,5')
   await expect(kg).not.toHaveAttribute('aria-invalid', 'true')
   // Bildschirmleser: Zahlenfeld mit Wert im Format der Sprache
   await expect(kg).toHaveAttribute('role', 'spinbutton')

@@ -1,4 +1,5 @@
 import { flushSync } from 'react-dom'
+import { focusUnreadable } from '@/lib/focusUnreadable'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { metricLabelKey } from '@/domain/metricLabel'
 import { isMetricShown } from '@/domain/retiredMetrics'
@@ -329,7 +330,7 @@ function TestRun({ onLeave }: { onLeave: () => void }) {
       switchAthlete(activeAthleteId)
       return
     }
-    if (blocked || savingRef.current) return
+    if (blocked || savingRef.current || focusUnreadable()) return
     const performedAt = new Date(`${performedOn}T12:00:00`).toISOString()
     savingRef.current = true
     // Gespeichert werden nur ausgefüllte Versuche; die Markierung der

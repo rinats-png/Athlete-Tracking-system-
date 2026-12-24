@@ -1,7 +1,9 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
 import type { ValidationIssue } from '@/domain/validation'
+import { toAppLocale } from '@/i18n/locales'
+import { formatInputNumber } from '@/lib/format'
 import { DecimalInput } from './DecimalInput'
 import { FieldHints } from './FieldHints'
 
@@ -43,7 +45,10 @@ export function NumberField({
   note?: string
 }) {
   const id = useId()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  // Unlesbares («100kg», «1'5») gilt nach aussen als leer und muss deshalb hier sichtbar gemeldet werden.
+  const [unreadable, setUnreadable] = useState(false)
+  const unclear = unreadable && value == null
   const errorId = `${id}-error`
   const errors = issues.filter((issue) => issue.severity === 'error')
   const hints = issues.filter((issue) => issue.severity === 'warning')
@@ -60,7 +65,7 @@ export function NumberField({
         )}
         // Roter Rahmen erst bei einem eingetragenen Wert: ein noch leeres
         // Pflichtfeld meldet sich durch den Text darunter, nicht als Fehler.
-        data-invalid={(errors.length > 0 && value != null) || undefined}
+        data-invalid={(errors.length > 0 && value != null) || unclear || undefined}
       >
         <DecimalInput
           id={id}
@@ -69,9 +74,12 @@ export function NumberField({
           max={max}
           step={step}
           required={required}
-          aria-invalid={errors.length > 0 || undefined}
-          aria-describedby={[errors.length > 0 && errorId, hints.length > 0 && `${id}-hint`].filter(Boolean).join(' ') || undefined}
-          onValue={onChange}
+          aria-invalid={errors.length > 0 || unclear || undefined}
+          aria-describedby={[(errors.length > 0 || unclear) && errorId, hints.length > 0 && `${id}-hint`].filter(Boolean).join(' ') || undefined}
+          onValue={(v, invalid) => {
+            setUnreadable(invalid === true)
+            onChange(v)
+          }}
           readOnly={readOnly}
           className={cn(
             'readout h-12 w-full min-w-0 bg-transparent px-3.5 text-[16px] outline-none!',
@@ -80,11 +88,13 @@ export function NumberField({
         />
         {unit && <span className="px-3 text-[12px] text-ink-muted">{unit}</span>}
       </div>
-      {errors.length > 0 ? (
+      {errors.length > 0 || unclear ? (
         // role="alert" statt stiller roter Rahmen: Farbe allein erreicht
         // niemanden, der die Seite vorgelesen bekommt.
-        <p id={errorId} role="alert" className="mt-1 text-[12px] text-critical">
-          {errors.map((issue) => t(issue.messageKey, issue.values)).join(' · ')}
+        <p id={errorId} role="alert" className="mt-1 text-[12px] text-critical" data-testid={unclear ? 'number-hint' : undefined}>
+          {unclear
+            ? t('validation.notANumber', { example: formatInputNumber(7.5, toAppLocale(i18n.resolvedLanguage)) })
+            : errors.map((issue) => t(issue.messageKey, issue.values)).join(' · ')}
         </p>
       ) : (
         (min != null || max != null) && (

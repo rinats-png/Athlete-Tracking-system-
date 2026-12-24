@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { PerformanceDimension } from '@/types/domain'
-import { Link, Navigate } from 'react-router-dom'
+import { Link, Navigate, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Lock, LockOpen } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -36,6 +36,7 @@ export function PlanGateScreen() {
   const locale = useLocale()
   const { data } = useAppData()
   const mode = adviceMode()
+  const { search } = useLocation()
   const profile = data.profile
   const [focus, setFocus] = useState<PerformanceDimension | null>(null)
   const discipline = disciplineById(profile.disciplineId)
@@ -114,7 +115,7 @@ export function PlanGateScreen() {
             supported && (
               <>
                 <p className="text-[14px]">{t('gate.open')}</p>
-                <Link to="/plan/neu" data-testid="gate-compute" className="k-action inline-flex min-h-11 items-center px-5 text-[13px] font-semibold">{t('gate.compute')}</Link>
+                <Link to={`/plan/neu${search}`} data-testid="gate-compute" className="k-action inline-flex min-h-11 items-center px-5 text-[13px] font-semibold">{t('gate.compute')}</Link>
               </>
             )
           ) : (
@@ -124,7 +125,7 @@ export function PlanGateScreen() {
                 {gate.missing.map((m) => <li key={m.axisId} data-testid={`gate-missing-${m.dimension}`}>{t(`dimensions.${m.dimension}`)}</li>)}
               </ul>
               <Link to="/diagnostik" data-testid="gate-plan-tests" className="k-action inline-flex min-h-11 items-center px-5 text-[13px] font-semibold">{t('gate.planTests')}</Link>
-              {mode === 'preview' && supported && <p><Link to="/plan/neu" data-testid="gate-preview" className="inline-flex min-h-11 items-center text-[12px] text-ink-muted underline underline-offset-2">{t('gate.preview')}</Link></p>}
+              {mode === 'preview' && supported && <p><Link to={`/plan/neu${search}`} data-testid="gate-preview" className="inline-flex min-h-11 items-center text-[12px] text-ink-muted underline underline-offset-2">{t('gate.preview')}</Link></p>}
             </>
           )}
         </div>

@@ -78,7 +78,9 @@ test('Gelöscht, dann in der Fokuskarte zweistellig getippt: nur dieser Satz än
   await page.keyboard.type('12')
   await expect(page.getByTestId('setlog-0-0-reps')).toHaveValue('12')
   await expect(page.getByTestId('setlog-0-1-reps')).not.toHaveValue(/2/)
-  await expect(tick(page)).toHaveAttribute('aria-pressed', 'false')
+  // Der Haken steht wieder, die Fokuskarte bleibt trotzdem bei diesem Satz.
+  await expect(tick(page)).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByTestId('setlog-focus-reps')).toHaveValue('12')
   await page.getByTestId('setlog-done-set').click()
   await page.getByTestId('setlog-rest-skip').click()
   await expect(tick(page)).toHaveAttribute('aria-pressed', 'true')
@@ -99,18 +101,42 @@ test('Regel: eine der Angaben genügt; 0 ist keine Wiederholung; der Haken kehrt
   expect(missingCount(['reps', 'durationS', 'rpe'], {})).toEqual(['reps', 'durationS'])
   const f = ['weightKg', 'reps'] as const
   const row = { done: true, values: { weightKg: 80, reps: 5 } }
-  const gone = withValue(row, f, 'reps', null, true)
+  const gone = withValue(row, f, 'reps', null)
   expect(gone).toMatchObject({ done: false, lapsed: true })
   // Eine andere Zahl holt den Haken nicht zurück, die Wiederholungen schon.
-  const other = withValue(gone, f, 'weightKg', 82.5, true)
+  const other = withValue(gone, f, 'weightKg', 82.5)
   expect(other).toMatchObject({ done: false, lapsed: true })
-  expect(withValue(other, f, 'reps', 6, true)).toMatchObject({ done: true, values: { weightKg: 82.5, reps: 6 } })
-  // Fokus, Vollbild und Kamera setzen den Haken nie selbst: sonst spränge mitten im Tippen der nächste Satz ins Feld.
-  expect(withValue(gone, f, 'reps', 1, false)).toEqual({ done: false, edited: true, values: { weightKg: 80, reps: 1 } })
+  expect(withValue(other, f, 'reps', 6)).toMatchObject({ done: true, values: { weightKg: 82.5, reps: 6 } })
+  // Überall gleich, auch in Fokus und Vollbild: dort hält der Player den Satz fest, damit nichts springt.
+  expect(withValue(gone, f, 'reps', 1)).toEqual({ done: true, edited: true, values: { weightKg: 80, reps: 1 } })
   // Alter Zwischenstand: abgehakt ohne Zahl heisst offen; ein Satz vor einem Tausch bleibt, wie er ist.
   expect(reopenUncounted({ 0: [row, { done: true, values: { weightKg: 80 } }, { done: true, was: {}, values: {} }] } as never)[0].map((r) => r.done)).toEqual([true, false, true])
-  // Ungültiges öffnet endgültig, ein nie abgehakter Satz bleibt offen, die Kopie erbt nichts.
-  expect(withValue(row, f, 'reps', 999, true)).not.toHaveProperty('lapsed')
-  expect(withValue({ done: false, values: {} }, f, 'reps', 5, true).done).toBe(false)
+  // Ungültiges öffnet nur, bis es berichtigt ist; ein nie abgehakter Satz bleibt offen, die Kopie erbt nichts.
+  const bad = withValue(row, f, 'reps', 999)
+  expect(bad).toMatchObject({ done: false, lapsed: true })
+  expect(withValue(bad, f, 'reps', 9)).toEqual({ done: true, edited: true, values: { weightKg: 80, reps: 9 } })
+  expect(withValue({ done: false, values: {} }, f, 'reps', 5).done).toBe(false)
   expect(copyRow(gone)).not.toHaveProperty('lapsed')
+})
+
+test('Regel: jede Folge von Eingaben behält den Haken; er gilt genau dann, wenn der Satz zählt', () => {
+  const f = ['weightKg', 'reps'] as const
+  const kg = [80, 90, null, NaN, 1500, -1]
+  const reps = [5, 12, null, NaN, 999, 0]
+  for (const ticked of [true, false]) {
+    for (let seed = 1; seed <= 400; seed++) {
+      let x = seed * 7919
+      const zufall = (n: number) => (x = (x * 48271) % 2147483647) % n
+      let row: { done: boolean; lapsed?: boolean; text?: Record<string, string>; values: Record<string, number | null> } = { done: ticked, values: { weightKg: 80, reps: 5 } }
+      for (let step = 0; step < 8; step++) {
+        const [feld, v] = zufall(2) ? (['weightKg', kg[zufall(kg.length)]] as const) : (['reps', reps[zufall(reps.length)]] as const)
+        row = withValue(row, f, feld, v, Number.isNaN(v) ? '90kg' : undefined)
+        const w = row.values
+        const zaehlt = (w.weightKg == null || (w.weightKg >= 0 && w.weightKg <= 1000)) && w.reps != null && w.reps >= 1 && w.reps <= 300
+        expect([row.done, row.lapsed ?? false], `Folge ${seed}, Schritt ${step}: ${String(w.weightKg)} × ${String(w.reps)}`).toEqual([ticked && zaehlt, ticked && !zaehlt])
+        // Unlesbares steht wörtlich da, sonst nichts.
+        expect(Object.keys(row.text ?? {}).sort()).toEqual(Object.keys(w).filter((k) => Number.isNaN(w[k])).sort())
+      }
+    }
+  }
 })

@@ -7,9 +7,10 @@ import { useLocale } from '@/features/shared/useLocale'
 import { areaLabel, describeRecord, differences } from '@/features/shared/describeRecord'
 import { formatDate } from '@/lib/format'
 import { newId, type StoredAthlete, type ImportOutcome } from '@/lib/store/localStore'
+import type { QuarantineEntry } from '@/lib/store/schema'
 import { ownerPrint, readSyncState } from '@/lib/supabase/syncState'
 import { readSyncBase } from '@/lib/supabase/syncBase'
-import { defaultSelection, entryCount, planRestore, restoreKey, separatePersons, type RestoreItem, type RestoreState } from '@/domain/restore'
+import { defaultSelection, entryCount, planRestore, restoreKey, separatePersons, type RestoreArea, type RestoreItem, type RestoreState } from '@/domain/restore'
 
 const ORDER: RestoreState[] = ['new', 'changed', 'conflict', 'deleted', 'same']
 const STEP = 50
@@ -18,7 +19,7 @@ const STEP = 50
  * Vorschau vor dem Zurückspielen. Nichts geschieht ohne den Knopf unten;
  * Gelöschtes und Geändertes ist erst dabei, wenn es jemand ankreuzt.
  */
-export function RestoreSheet({ file, onClose }: { file: ImportOutcome; onClose: (done: boolean) => void }) {
+export function RestoreSheet({ file, onClose }: { file: ImportOutcome; onClose: (done: boolean, repaired?: QuarantineEntry[]) => void }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { store, restoreBackup } = useAppData()
@@ -57,7 +58,20 @@ export function RestoreSheet({ file, onClose }: { file: ImportOutcome; onClose: 
     setError(null)
     const outcome = await restoreBackup(backup, plan, selected).catch(() => 'no_backup' as const)
     setBusy(false)
-    if (outcome === 'done') onClose(true)
+    if (outcome === 'done') {
+      // Was ohne eine unmögliche Angabe zurückkam, unter der Kennung, die die Person hier trägt.
+      const repaired = file.report.repaired.flatMap((e) => {
+        const cut = e.id.lastIndexOf('/')
+        const index = file.data!.athletes.findIndex((a) => a.id === e.id.slice(0, cut))
+        const owner = backup.athletes[index]?.id
+        const id = e.id.slice(cut + 1)
+        const area = e.kind.slice(e.kind.lastIndexOf('.') + 1) as RestoreArea
+        const item = plan.items.find((i) => i.area === area && i.id === id && (area === 'testDays' || i.athleteId === owner))
+        if (item && !selected.has(item.key)) return []
+        return [owner ? { ...e, id: `${owner}/${id}` } : e]
+      })
+      onClose(true, repaired)
+    }
     else setError(`restore.error.${outcome}`)
   }
 

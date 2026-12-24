@@ -1,3 +1,5 @@
+import { GROUP_DRAFT_PREFIX } from '@/lib/personKeys'
+
 /**
  * Angefangene Werte des Gruppentests, je Station und Tag.
  *
@@ -9,7 +11,7 @@
  */
 type Entries = Record<string, number | null>
 
-const PREFIX = 'kydon.draft.group.'
+const PREFIX = GROUP_DRAFT_PREFIX
 
 /** Schlüssel eines Entwurfs; mit Testtag, damit zwei Testtage eines Datums sich nichts teilen. */
 export const draftKeyFor = (slug: string | undefined, day: string | undefined, testDayId?: string | null): string =>

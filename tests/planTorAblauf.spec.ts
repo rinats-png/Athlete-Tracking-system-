@@ -107,8 +107,14 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
     await expect(page.getByTestId('gate-row-strength_endurance')).toHaveAttribute('data-status', 'ok')
     await expect(page.getByTestId('gate-closed')).toHaveCount(0)
 
+    // Eine mitgebrachte Phase bleibt durch das Tor erhalten.
+    await page.goto('/plan/pruefung?phase=SPECIFIC', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('gate-compute').click()
-    await expect(page).toHaveURL(/\/plan\/neu/)
+    await expect(page).toHaveURL(/\/plan\/neu\?phase=SPECIFIC$/)
+    await expect(page.getByTestId('plan-phase')).toHaveValue('SPECIFIC')
+    await page.goto('/plan/pruefung', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('gate-compute').click()
+    await expect(page).toHaveURL(/\/plan\/neu$/)
     if (PLAN_LIVE) {
       // Keine geprüfte Regel: die Lücke steht offen da, es entsteht kein Block.
       await expect(page.getByTestId('plan-preview-banner')).toHaveCount(0)

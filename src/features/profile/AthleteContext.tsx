@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { PERFORMANCE_LEVELS, DOMINANT_SIDES } from '@/types/domain'
-import { DecimalInput } from '@/components/ui/DecimalInput'
 
 /**
  * Sportlicher Kontext des Athleten.
@@ -111,9 +111,12 @@ export function AthleteContext() {
 
         <label className="block">
           <span className="label-tag">{t('profile.trainingAge')}</span>
-          <DecimalInput
+          <CheckedNumberInput
+            strict
+            min={0}
+            max={70}
             value={p.trainingAgeYears}
-            onValue={(x) => saveProfile({ trainingAgeYears: x == null ? null : Math.min(70, Math.max(0, x)) })}
+            onValue={(x) => saveProfile({ trainingAgeYears: x })}
             className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
           />
           <span className="mt-1 block text-[12px] text-ink-muted">
@@ -123,18 +126,12 @@ export function AthleteContext() {
 
         <label className="block">
           <span className="label-tag">{t('profile.sessionsPerWeek')}</span>
-          <input
-            type="number"
-            inputMode="numeric"
+          <CheckedNumberInput
+            strict
             min={0}
             max={21}
-            step={1}
-            value={p.sessionsPerWeek ?? ''}
-            onChange={(e) =>
-              saveProfile({
-                sessionsPerWeek: e.target.value === '' ? null : Number(e.target.value),
-              })
-            }
+            value={p.sessionsPerWeek}
+            onValue={(sessionsPerWeek) => saveProfile({ sessionsPerWeek })}
             className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
           />
         </label>

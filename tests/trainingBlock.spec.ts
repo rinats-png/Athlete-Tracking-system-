@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo, PLAN_ON, PLAN_OFF_REASON, querBlickDannHochkant, SKIP_ADVICE, ADVICE_OFF_REASON } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON, querBlickDannHochkant, SKIP_ADVICE, ADVICE_OFF_REASON, PLAN_LIVE } from './helpers'
 import { planBlock, type PlanInput } from '../src/domain/trainingPlan'
 import { adoptBlock, blockEndDay, blockReport, blockWeek, mondayOnOrAfter, openSessionsOn, overrideSession, weekChecks, weekdayOf } from '../src/domain/trainingBlock'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
@@ -172,8 +172,14 @@ test.describe('Block: Bildschirme', () => {
     await expect(page.getByTestId('block-next')).toBeVisible()
     await expect(page.getByTestId('block-next-missing')).toBeVisible()
     await page.getByTestId('block-next-plan').click()
-    await expect(page).toHaveURL(/\/plan\/neu\?phase=SPECIFIC/)
-    await expect(page.getByTestId('plan-phase')).toHaveValue('SPECIFIC')
+    if (PLAN_LIVE) {
+      // Im Betrieb bleibt das Bewertungstor gesperrt; die vorgeschlagene Phase geht dabei nicht verloren.
+      await expect(page).toHaveURL(/\/plan\/pruefung\?phase=SPECIFIC$/)
+      await expect(page.getByTestId('gate-closed')).toBeVisible()
+    } else {
+      await expect(page).toHaveURL(/\/plan\/neu\?phase=SPECIFIC/)
+      await expect(page.getByTestId('plan-phase')).toHaveValue('SPECIFIC')
+    }
     await page.goto('/plan/block', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('block-close').click()
     await expect(page.getByTestId('block-closed')).toBeVisible()

@@ -4795,7 +4795,11 @@
       "referenceReps": "Egne referanserepetisjoner"
     },
     "trimmed_one": "Testdager med mer enn 250 deltakere er kortet ned til 250: {{count}}.",
-    "trimmed_other": "Testdager med mer enn 250 deltakere er kortet ned til 250: {{count}}."
+    "trimmed_other": "Testdager med mer enn 250 deltakere er kortet ned til 250: {{count}}.",
+    "repairedEntry": "{{area}}, {{date}}: ikke plausibelt og fjernet: {{what}}. Alt annet er beholdt.",
+    "repairedDay": "Testdag «{{name}}»: Temperaturen {{value}} °C var ikke plausibel og er fjernet. Legg den inn på nytt; alt annet er beholdt.",
+    "repairedResults_one": "{{count}} måling fra testdagen: Temperaturen {{value}} °C var ikke plausibel og er fjernet. Målingen er beholdt.",
+    "repairedResults_other": "{{count}} målinger fra testdagen: Temperaturen {{value}} °C var ikke plausibel og er fjernet. Målingene er beholdt."
   },
   "sync": {
     "title": "Synkronisering med kontoen",
@@ -5330,6 +5334,7 @@
       "later": "Senere"
     },
     "unitSave": {
+      "unread": "Ikke tatt med, fordi det ikke er et gyldig tall: {{sets}}.",
       "reportNoted": "Du har lagt inn plager eller tilbakemelding. Økten er allerede gjennomført i planen; for at det ikke skal gå tapt, legges det til der. Da trengs anstrengelsen.",
       "reportGone": "Den planlagte økten finnes ikke lenger. Opplysningene dine går ikke tapt, men blir bare på denne enheten; en avkrysset plage sperrer økninger her i 14 dager.",
       "buttonReport": "Lagre opplysningene og avslutt",
@@ -8155,14 +8160,6 @@
   "basis": {
     "title": "Datagrunnlag",
     "core": "{{measured}} av {{total}} kjernetester målt de siste {{months}} månedene.",
-    "tests_one": "{{count}} test målt.",
-    "tests_other": "{{count}} tester målt.",
-    "unusable": "{{n}} kan ikke brukes",
-    "otherProcedure": "{{n}} med en annen framgangsmåte",
-    "noRepeat": "{{n}} uten gjentakelse",
-    "stale": "{{n}} for gamle",
-    "noScatter": "{{n}} med ukjent variasjon",
-    "noGroup": "{{n}} uten passende sammenligningsgruppe",
     "rules": "Grensene (to forskjellige dager, den nyeste målingen høyst 120 dager gammel, kan justeres per test) er KYDON-regler uten vitenskapelig kilde."
   }
 }

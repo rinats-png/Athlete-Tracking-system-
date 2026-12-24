@@ -1,8 +1,9 @@
 import { PersonName } from './PersonName'
+import { focusUnreadable } from '@/lib/focusUnreadable'
 import { useAthleteNames } from './useAthleteNames'
 import { lastDistance } from '@/domain/distancePrefill'
 import { teamRoster } from '@/domain/athleteName'
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type FocusEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check } from 'lucide-react'
@@ -43,7 +44,6 @@ import { TestDaySelect } from './TestDaySelect'
 import { StationResults } from './StationResults'
 import { StationProgress } from './StationProgress'
 import { SyncParams } from './SyncParams'
-import { NumberHint } from './NumberHint'
 import { formatResultValue } from '@/lib/resultView'
 import type { StoredResult } from '@/lib/store/localStore'
 import { useStationSave } from './useStationSave'
@@ -122,6 +122,9 @@ export function GroupTestScreen() {
     const open = [...root.current.querySelectorAll<HTMLInputElement>('ul input:not([disabled])')].find((input) => !input.value)
     ;(open ?? root.current.querySelector<HTMLElement>('[data-station-title]'))?.focus()
   }, [jumped])
+  /** Personen mit unlesbarem Text im Feld («55kg»): nach aussen gilt es als leer, ausgefiltert wäre der Text still weg. */
+  const [unread, setUnread] = useState<ReadonlySet<string>>(new Set())
+  const markUnread = useCallback((id: string, on: boolean) => setUnread((s) => (s.has(id) === on ? s : new Set(on ? [...s, id] : [...s].filter((x) => x !== id)))), [])
   const [written, setWritten] = useState<number | null>(null)
   const [showValues, setShowValues] = useState(false)
 
@@ -219,7 +222,7 @@ export function GroupTestScreen() {
   const implausible = active.some((a) => !locked.has(a.id) && hasErrors(issuesOf(a.id)))
   // Ein Feld mit Fehler sperrt das Speichern — dann darf der Filter es nicht verstecken.
   const inFilter = new Set(filter.filtered.map((a) => a.id))
-  const rows = active.filter((a) => inFilter.has(a.id) || !inTeam.has(a.id) || (!locked.has(a.id) && hasErrors(issuesOf(a.id))))
+  const rows = active.filter((a) => inFilter.has(a.id) || !inTeam.has(a.id) || (!locked.has(a.id) && (unread.has(a.id) || hasErrors(issuesOf(a.id)))))
 
   const switchTestDay = (id: string) => {
     // Zwischen zwei Testtagen wandert nichts.
@@ -260,6 +263,7 @@ export function GroupTestScreen() {
   }
 
   const save = () => {
+    if (focusUnreadable()) return
     if (!test || lost || implausible || !isDay(day)) return
     const chosen = active.filter((a) => again || !measuredValue.has(a.id))
     const ready = chosen.filter((a) => entryOf(a.id) != null && !locked.has(a.id))
@@ -437,6 +441,7 @@ export function GroupTestScreen() {
                     locked={locked.has(athlete.id) ? consentStatus(athlete) : null}
                     measured={measuredValue.get(athlete.id) ?? null}
                     onChange={setEntry}
+                    onUnread={markUnread}
                   />
                 ))}
               </ul>
@@ -548,6 +553,7 @@ const EntryRow = memo(function EntryRow({
   locked,
   measured,
   onChange,
+  onUnread,
 }: {
   note: string | null
   id: string
@@ -565,11 +571,14 @@ const EntryRow = memo(function EntryRow({
   /** Schon gespeicherter Wert dieses Tages. */
   measured: string | null
   onChange: (id: string, value: number | null) => void
+  /** Beim Verlassen eines Felds: steht in der Zeile noch Unlesbares? */
+  onUnread: (id: string, on: boolean) => void
 }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { switchAthlete } = useAppData()
   const locale = useLocale()
+  const left = (e: FocusEvent<HTMLLIElement>) => onUnread(id, e.currentTarget.querySelector('[data-unreadable]') != null)
   if (locked) {
     return (
       <li className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2" data-testid={`group-locked-${id}`}>
@@ -603,7 +612,7 @@ const EntryRow = memo(function EntryRow({
     const missing = all.filter((x) => x.messageKey === 'validation.required').length
     const issues = all.filter((x) => x.messageKey !== 'validation.required')
     return (
-      <li className="py-2 [contain-intrinsic-size:auto_160px] [content-visibility:auto]" data-testid={`group-row-${id}`}>
+      <li onBlur={left} className="py-2 [contain-intrinsic-size:auto_160px] [content-visibility:auto]" data-testid={`group-row-${id}`}>
         <span className="block text-[15px] font-semibold [overflow-wrap:anywhere]">
           <PersonName name={name} />
           {skipped && <span className="ml-2 text-[12px] text-ink-muted">{t('testDay.skippedState')}</span>}
@@ -612,7 +621,7 @@ const EntryRow = memo(function EntryRow({
         <span data-testid={`group-open-${id}`} className="block min-h-4 text-[12px] leading-4 text-critical">
           {missing > 0 ? t('group.openFields', { count: missing }) : ''}
         </span>
-        <div className="group/row mt-1 grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-2">
+        <div className="mt-1 grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-2">
           {fields.map((field, i) => {
             const shared = {
               label: t(`fields.${field.labelKey ?? field.key}`),
@@ -629,14 +638,13 @@ const EntryRow = memo(function EntryRow({
               </div>
             )
           })}
-          <NumberHint className="col-span-full group-has-[[data-number-state=invalid]]/row:block text-critical" />
         </div>
       </li>
     )
   }
   return (
     // Zeilen ausserhalb des Bildschirms rechnet der Browser nicht bei jedem Tastendruck neu aus.
-    <li className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 [contain-intrinsic-size:auto_60px] [content-visibility:auto]">
+    <li onBlur={left} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 [contain-intrinsic-size:auto_60px] [content-visibility:auto]">
       <span className="w-2/5 min-w-0 text-[15px] font-semibold [overflow-wrap:anywhere]">
         <PersonName name={name} />
  {skipped && <span className="block text-[12px] text-ink-muted">{t('testDay.skippedState')}</span>}
@@ -646,7 +654,7 @@ const EntryRow = memo(function EntryRow({
           <span className="block text-[12px] font-normal">{t('group.typedValue', { value: formatResultValue({ testSlug: test.slug, score: value } as StoredResult, locale) })}</span>
         )}
       </span>
-      <div className="group/row min-w-0 flex-1 basis-[8rem] [&_label]:sr-only [&_label+div]:mt-0 [&_label+div]:rounded-[14px]">
+      <div className="min-w-0 flex-1 basis-[8rem] [&_label]:sr-only [&_label+div]:mt-0 [&_label+div]:rounded-[14px]">
         <NumberField
           label={name}
           unit={test.primaryUnit}
@@ -655,7 +663,6 @@ const EntryRow = memo(function EntryRow({
           step={0.1}
           issues={valueIssues(test, test.primaryMetric, value)}
         />
-        <NumberHint className="group-has-[[data-number-state=invalid]]/row:block text-critical" />
       </div>
     </li>
   )

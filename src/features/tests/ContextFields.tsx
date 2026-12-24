@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronDown } from 'lucide-react'
+import { focusInvalid } from '@/lib/focusUnreadable'
 import { cn } from '@/lib/utils'
 import type { ValidatedContext } from '@/lib/store/schema'
-import { DecimalInput } from '@/components/ui/DecimalInput'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 
 /**
  * Bedingungen der Messung (§27).
@@ -31,6 +32,7 @@ export function ContextFields({
 }) {
   const { t } = useTranslation()
   const [toggled, setOpen] = useState(false)
+  const panel = useRef<HTMLDivElement>(null)
   // Bleibt offen, sobald das Pflichtfeld einmal verlangt war: es klappt nicht
   // beim ersten Buchstaben wieder zu.
   const [demanded, setDemanded] = useState(false)
@@ -55,7 +57,8 @@ export function ContextFields({
     <div className="border-t border-line pt-3">
       <button
         type="button"
-        onClick={() => { setDemanded(false); setOpen(!open) }}
+        // Mit einem abgewiesenen Wert bleibt es offen: eingeklappt wäre er still weg.
+        onClick={() => { if (!open || !focusInvalid(panel.current)) { setDemanded(false); setOpen(!open) } }}
         aria-expanded={open}
         className="flex min-h-11 w-full items-center justify-between gap-2 text-left"
       >
@@ -73,7 +76,7 @@ export function ContextFields({
       {!open && <p className="text-[12px] leading-snug text-ink-muted">{t('context.hint')}</p>}
 
       {open && (
-        <div className="mt-2 space-y-3">
+        <div ref={panel} className="mt-2 space-y-3">
           <label className="block">
             <span className="label-tag">{t('context.surface')}</span>
             <input
@@ -89,9 +92,13 @@ export function ContextFields({
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
               <span className="label-tag">{t('context.temperature')}</span>
-              <DecimalInput
+              <CheckedNumberInput
+                strict
+                min={-30}
+                max={55}
+                unit="°C"
                 value={value.temperatureC}
-                onValue={(x) => onChange({ temperatureC: x == null ? null : Math.min(55, Math.max(-30, x)) })}
+                onValue={(x) => onChange({ temperatureC: x })}
                 className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
               />
             </label>

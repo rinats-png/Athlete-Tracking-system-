@@ -2364,5 +2364,15 @@
   "result": {
     "vsPrevious": "par rapport à la dernière mesure",
     "vsAverage": "par rapport à la moyenne des {{count}} précédentes"
+  },
+  "basis": {
+    "tests_one": "{{count}} test mesuré.",
+    "tests_other": "{{count}} tests mesurés.",
+    "unusable": "{{n}} inexploitables",
+    "otherProcedure": "{{n}} avec un autre protocole",
+    "noRepeat": "{{n}} sans répétition",
+    "stale": "{{n}} trop anciens",
+    "noScatter": "{{n}} à variation inconnue",
+    "noGroup": "{{n}} sans groupe de comparaison adapté"
   }
 }

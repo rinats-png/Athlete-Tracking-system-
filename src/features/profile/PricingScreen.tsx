@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check } from 'lucide-react'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -494,15 +495,13 @@ function EnquiryForm() {
   const locale = useLocale()
   const [track, setTrack] = useState<InstitutionTrack>('nonprofit')
   const [organisation, setOrganisation] = useState('')
-  const [athletes, setAthletes] = useState('')
-  const [coaches, setCoaches] = useState('')
+  const [athletes, setAthletes] = useState<number | null>(null)
+  const [coaches, setCoaches] = useState<number | null>(null)
   const [note, setNote] = useState('')
   const [copied, setCopied] = useState(false)
 
-  const toCount = (raw: string) => {
-    const parsed = Number.parseInt(raw, 10)
-    return Number.isFinite(parsed) && parsed > 0 ? parsed : null
-  }
+  // «7,5» wurde zu 7 gekürzt; jetzt wird es gemeldet und fehlt im Text.
+  const toCount = (count: number | null) => (count != null && Number.isInteger(count) && count > 0 ? count : null)
 
   const text = useMemo(
     () =>
@@ -554,26 +553,26 @@ function EnquiryForm() {
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block">
             <span className="label-tag">{t('pricing.enquiryAthletes')}</span>
-            <input
+            <CheckedNumberInput
               className={field}
-              inputMode="numeric"
+              whole
               value={athletes}
               maxLength={5}
-              onChange={(e) => {
-                setAthletes(e.target.value)
+              onValue={(v) => {
+                setAthletes(v)
                 setCopied(false)
               }}
             />
           </label>
           <label className="block">
             <span className="label-tag">{t('pricing.enquiryCoaches')}</span>
-            <input
+            <CheckedNumberInput
               className={field}
-              inputMode="numeric"
+              whole
               value={coaches}
               maxLength={5}
-              onChange={(e) => {
-                setCoaches(e.target.value)
+              onValue={(v) => {
+                setCoaches(v)
                 setCopied(false)
               }}
             />
