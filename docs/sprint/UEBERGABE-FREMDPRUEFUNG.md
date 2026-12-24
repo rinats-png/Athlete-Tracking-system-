@@ -14,7 +14,7 @@
 | Kasse | `97fee6d5` | K6 behoben | echter Anbieter ungeprüft (`scripts/fremdpruefung/kasse-echt.mjs`) |
 | Löschschutz | `a1a482ff` | Nein | L1c (`fremdpruefung-loeschen-echt`) |
 | P0-B2 | `5de3852d8` | L1c und L1d behoben | Löschfunktion selbst lief nicht mit |
-| Rückfrage ohne Besitzer, Kontowechsel | `d1a57039` | Nein | TW-c behoben; TW-d hoch, TW-e mittel (`fremdpruefung-teamzufall` TW4, TW1) |
+| Rückfrage ohne Besitzer, Kontowechsel | `4746ae01` | Nein | TW-d, TW-e behoben; TW-f hoch, TW-g mittel (neu), TW-h leicht (`fremdpruefung-anlagezeit`) |
 | Zusammenführung, Serverteil | `d9d67c59` | Ja | INT-1 bis INT-3 behoben |
 | Abgleichkern, Gesundheitsschicht | `d9d67c59` (auch `a044ecf4d`) | **Nein** | GZ-1 offen, gleicher Stempel für zwei Fassungen (`fremdpruefung-stempel`) |
 | Kontolöschung KL-1 | `4fb61e28` | Ja mit Rest | KL-g und KL-h (`scripts/fremdpruefung/kl1-echt.mjs` E16, E15), KL-j wackelnder Prüffall |

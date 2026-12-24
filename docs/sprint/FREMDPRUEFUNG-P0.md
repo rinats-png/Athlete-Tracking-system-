@@ -1660,3 +1660,25 @@ Geprüft als eigene Zusammenführung der beiden Zweige, in `adoptExternal` erst 
 zusammengeführte Fassung muss «Speicher voll» von «abgewiesen» trennen und wird neu geprüft.
 
 Nicht geprüft: echte Geräte mit wirklich voller Quote ausser den Fällen in `r11Performance`, WebKit.
+
+## Kontowechsel @ `4746ae01` (Behebung TW-d, TW-e): Nein, TW-f offen
+
+**TW-d und TW-e sind in den gemeldeten Lagen behoben**: TW1 bis TW4 grün. Die Zufallsreihe `fremdpruefung-teamzufall` lief 1150-mal ohne Befund, davon 400-mal mit `KYDON_NAMEN=1` (neu: die Trainerin benennt zwischendurch um).
+
+**Der Anlagezeitpunkt bleibt aber nicht gleich.** Führt der Abgleich im eigenen Bestand zwei Stände derselben Person zusammen, gilt danach der frühere (`mergeDocuments`, `syncMerge.ts:454`). Das geschieht, wenn jemand zwei Geräte schon vor der ersten
+Anmeldung benutzt hat. Der Satz in `docs/offen.md`, er reise mit der Person und bleibe, stimmt darum nicht.
+
+| Nr. | Schwere | Mangel | Nachstellen (`fremdpruefung-anlagezeit`) |
+|---|---|---|---|
+| TW-f | **hoch, still, Art. 9, Rest von TW-d** | Handy im Team mitgenommen, der Rechner desselben Kontos hatte einen eigenen, früher angelegten Bestand. Im Konto steht danach der frühere Zeitpunkt, im Team der spätere. Der Rechner hält «niemand» für die Antwort: Der Abgleich ruht **nicht** und sagt nichts, ihre Befunde fehlen dort, und ihr Widerruf dort lässt die Zeilen auf dem Server | AZ1 «rechner früher angelegt», beide Reihenfolgen rot; ebenso an `d1a57039` |
+| TW-g | mittel, selten, **neu durch `4746ae01`** | Die Trainerin meldet ein zweites, früher begonnenes Gerät an; ihr eigener Zeitpunkt wird früher. Ein Mitglied hält ihre erste Person jetzt für jemand anderes (`bornAnew`): Seine noch nicht gesendete Einheit kommt nicht an, sondern liegt ohne Frage in einer Sicherung, die sie als gelöschte Person führt | AZ3 «Mitglied» rot; an `d1a57039` und `44650b0b` grün |
+| TW-h | leicht | Nach Heimkehr und zweitem Beitritt steht sie im Team doppelt | AZ2 rot, auch an beiden Vorständen |
+
+Ansatz: Der Zeitpunkt darf beim Zusammenführen nicht verloren gehen, oder die Person trägt ein eigenes, unveränderliches Merkmal. «Niemand gefunden» ist nur dann eine sichere Antwort, wenn auch kein früherer oder späterer Stand derselben Person bekannt ist; sonst ruhen.
+
+**Prüfhelfer `person()`: zulässig.** Die App gibt jeder Person einen eigenen Zeitpunkt, der alte Helfer allen denselben. Mit dem alten Helfer sind an `4746ae01` 21 Fälle rot (`health-mitgenommen`, `fremdpruefung-teambestand`):
+Ada und Bea sind dort im selben Augenblick angelegt, die App hält sie nicht sicher auseinander und ruht. Das ist die vorsichtige Seite und kommt nur bei Personen aus demselben sehr alten Bestand vor. Keine Erwartung wurde gelockert. Er verdeckt aber TW-f: Dieselbe Kennung mit demselben Namen bekommt auf jedem Gerät denselben Zeitpunkt.
+
+Kein Mangel: Ein nur geöffnetes, leeres zweites Gerät verschiebt den Zeitpunkt nicht (AZ4 grün).
+
+Übrige Fälle: ohne Browser 725 grün, ein Abbruch wegen Speichermangel meiner Umgebung (`sync-verschraenkt:88`, allein wiederholt grün). Mit gebauter App 72 grün, rot nur `sync-besitz:139`, bekannt. Typen, Sprachen, `npm run security` ohne Befund. **Nicht geprüft:** echter Stapel.
