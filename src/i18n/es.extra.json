@@ -3983,7 +3983,7 @@
     "title": "Estos datos no se transfieren",
     "unknown": "En este dispositivo hay datos y no está claro a qué cuenta pertenecen. No se ha transferido nada y los datos se quedan aquí. Si son tuyos: expórtalos en el perfil y vuelve a importar allí el archivo. Después podrás confirmarlos.",
     "claimable": "Estos datos se importaron de un archivo, o después de ti se inició sesión aquí con otra cuenta y puede haberse añadido algo. No se ha transferido nada. Revisa las entradas y confirma solo si todos los datos son tuyos o si puedes gestionarlos. La confirmación por sí sola no transfiere nada.",
-    "foreign": "Los datos de este dispositivo pertenecen a otra cuenta. Se quedan aquí y no pasan a la tuya. Solo puede sincronizarlos quien inicie sesión con la otra cuenta. Para tus propios datos, usa otro dispositivo o vacía antes este; eso borra aquí los datos de la otra persona.",
+    "foreign": "Los datos de este dispositivo pertenecen a otra cuenta. Se quedan aquí y no pasan a la tuya. Solo puede sincronizarlos quien inicie sesión con la otra cuenta. Para tus propios datos, lo mejor es usar otro dispositivo. Vacía este solo cuando la otra persona haya iniciado sesión aquí y exportado sus datos en el perfil: al vaciarlo se pierden aquí.",
     "team": "En este dispositivo siguen los datos de un equipo en el que ahora no trabajas. Se quedan aquí y no pasan a tu cuenta.",
     "names": "Aquí hay: {{names}}",
     "unnamed": "sin nombre",

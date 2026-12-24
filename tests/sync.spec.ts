@@ -1,3 +1,5 @@
+import { adoptAthletes } from '../src/lib/store/adopt'
+import { emptyAthlete, emptyData } from '../src/lib/store/schema'
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { openDemo, openGuest, stubAuth } from './helpers'
@@ -61,8 +63,10 @@ test.describe('Der Schreibvorgang', () => {
   })
 
   test('geholte Athleten werden ergänzt, nicht ersetzt', () => {
-    const code = readFileSync('src/lib/store/AppDataProvider.tsx', 'utf8')
-    expect(code).toContain('const fresh = incoming.filter((a) => a && !known.has(a.id))')
+    const hier = { ...emptyData(), athletes: [{ ...emptyAthlete('x'), name: 'hier' }], activeAthleteId: 'x' }
+    const { store, refused } = adoptAthletes(hier, [{ ...emptyAthlete('x'), name: 'Server' }, { ...emptyAthlete('y'), name: 'neu' }])
+    expect(store.athletes.map((a) => a.name)).toEqual(['hier', 'neu'])
+    expect(refused).toEqual(['x'])
   })
 })
 

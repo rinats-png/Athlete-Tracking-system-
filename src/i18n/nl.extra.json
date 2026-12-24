@@ -3983,7 +3983,7 @@
     "title": "Deze gegevens worden niet overgedragen",
     "unknown": "Op dit apparaat staan gegevens waarvan niet duidelijk is bij welk account ze horen. Er is niets overgedragen en de gegevens blijven hier. Zijn ze van jou: exporteer ze in je profiel en importeer het bestand daar opnieuw. Daarna kun je ze bevestigen.",
     "claimable": "Deze gegevens zijn uit een bestand geïmporteerd, of na jou was hier een ander account ingelogd dat iets kan hebben toegevoegd. Er is niets overgedragen. Controleer de gegevens en bevestig alleen als alles van jou is of je ze mag beheren. De bevestiging zelf draagt nog niets over.",
-    "foreign": "De gegevens op dit apparaat horen bij een ander account. Ze blijven hier staan en gaan niet naar het jouwe. Alleen wie met het andere account inlogt, kan ze synchroniseren. Voor je eigen gegevens heb je een ander apparaat nodig of moet je dit eerst leegmaken; dat verwijdert hier de gegevens van de ander.",
+    "foreign": "De gegevens op dit apparaat horen bij een ander account. Ze blijven hier staan en gaan niet naar het jouwe. Alleen wie met het andere account inlogt, kan ze synchroniseren. Gebruik voor je eigen gegevens het liefst een ander apparaat. Maak dit pas leeg als de ander hier heeft ingelogd en de gegevens in het profiel heeft geëxporteerd: bij het leegmaken gaan ze hier verloren.",
     "team": "Op dit apparaat staan nog de gegevens van een team waarin je nu niet werkt. Ze blijven hier staan en gaan niet naar jouw account.",
     "names": "Hier staan: {{names}}",
     "unnamed": "zonder naam",
