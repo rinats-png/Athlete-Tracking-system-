@@ -1,10 +1,11 @@
 #!/bin/bash
 # Kleiner Stapel für den Serverschutz: Datenbank, Anmeldedienst, PostgREST in einem Docker-Netz OHNE Ausgang.
 #   stapel.sh <arbeitsordner>     Darin mig/ mit allen Migrationen in Nummernfolge (liegt ausserhalb des Repos).
-# Schreibt <arbeitsordner>/stapel.env. Löscht nur die eigenen Container (ssz_*). Aufbau wie tests/real/srv1/stapel.sh.
+# Ist SSZ_JWT gesetzt, gilt dieser Schlüssel weiter (Bauten der Apps bleiben brauchbar).
+# Schreibt <arbeitsordner>/stapel.env, erst wenn beide Dienste antworten. Löscht nur die eigenen Container (ssz_*). Aufbau wie tests/real/srv1/stapel.sh.
 set -eu; D=$1
 docker rm -f ssz_db ssz_auth ssz_rest >/dev/null 2>&1 || true; docker network inspect ssz >/dev/null 2>&1 || docker network create --internal ssz >/dev/null
-JS=$(openssl rand -hex 24)
+rm -f "$D/stapel.env"; JS=${SSZ_JWT:-$(openssl rand -hex 24)}
 docker run -d --name ssz_db --network ssz -e POSTGRES_PASSWORD=postgres -e JWT_SECRET=$JS ghcr.io/supabase/postgres:17.12.0.009 >/dev/null
 X="docker exec -i ssz_db psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -q"; P="docker exec -i ssz_db psql -U postgres -d postgres -v ON_ERROR_STOP=1 -q"
 for i in $(seq 90); do docker exec ssz_db pg_isready -U postgres -h 127.0.0.1 >/dev/null 2>&1 && break; sleep 1; done; sleep 3
@@ -27,4 +28,7 @@ $P -Atc "select cron.unschedule(jobid) from cron.job where command like '%http%'
 echo "Zeitpläne nach aussen: $($P -Atc "select count(*) from cron.job where command like '%http%'")"
 docker run -d --name ssz_rest --network ssz -e PGRST_DB_URI=postgres://authenticator:postgres@ssz_db:5432/postgres -e PGRST_DB_SCHEMAS=public -e PGRST_DB_ANON_ROLE=anon -e PGRST_JWT_SECRET=$JS ghcr.io/supabase/postgrest:v16.8 >/dev/null
 ip() { docker inspect $1 --format '{{(index .NetworkSettings.Networks "ssz").IPAddress}}'; }
+# «docker run» kehrt zurück, bevor der Dienst horcht: Ein sofort gestarteter Lauf scheiterte in den ersten Fällen mit «fetch failed».
+bereit() { for i in $(seq 300); do [ "$(curl -s -o /dev/null -m 2 --noproxy '*' -w '%{http_code}' "$1")" = 200 ] && return 0; sleep 0.2; done; echo "FEHLER: $1 antwortet nicht"; exit 1; }
+bereit "http://$(ip ssz_auth):9999/health"; bereit "http://$(ip ssz_rest):3000/"
 umask 077; printf 'SSZ_REST=http://%s:3000\nSSZ_AUTH=http://%s:9999\nSSZ_JWT=%s\n' "$(ip ssz_rest)" "$(ip ssz_auth)" "$JS" > "$D/stapel.env"

@@ -1,5 +1,6 @@
 // Serverschutz vor alten Apps: Messung über PostgREST mit RLS und allen Auslösern zusammen.
-//   bash tests/real/serverschutz/stapel.sh <ordner>   und dann   set -a; . <ordner>/stapel.env; node --test tests/real/serverschutz/
+//   bash tests/real/serverschutz/stapel.sh <ordner>   und dann   set -a; . <ordner>/stapel.env; node --test tests/real/serverschutz/pruefung.mjs
+// Ohne «.test» im Namen: Der normale Playwright-Lauf lädt sonst die Datei (testDir ./tests) und startet die Fälle ohne Stapel.
 // SSZ_SRV1=1, wenn zusätzlich die drei SRV-1-Migrationen eingespielt sind (nur dann gibt es `health_layer_consents`).
 import { execFileSync } from 'node:child_process'
 import { createHmac, randomUUID } from 'node:crypto'
@@ -282,27 +283,135 @@ test('Team: eine Gesundheitszeile des Inhabers hält auch die Löschung durch de
   }
 })
 
-test('C: nach dem Räumen der Grabsteine legt die alte App Gelöschtes nicht neu an; die neue darf zurückholen', async () => {
+// --- Aufgehobene Eingaben alter Geräte ------------------------------------------------------------------------------
+const offene = async (k, app = 'neu') => okay(await rest(k, 'GET', 'athlete_series_held?select=id,entry_id,day,payload&order=held_at', { app }))
+const zeileStand = (k, id) => Number(sql(`select revision from public.athlete_series where owner_id='${k.id}' and entry_id='${id}'`))
+const entschieden = async (k, id) => okay(await rest(k, 'DELETE', `athlete_series_held?id=eq.${id}`, { app: 'neu' }))
+
+test('A3: ändert die neue App die Zeile nach dem alten Gerät, bleiben beide Fassungen, und jede lässt sich wählen', async () => {
   const k = await konto()
-  await anlegen(k, 'p', 56, { name: 'x' })
+  await anlegen(k, 'p', 56, {})
+  await hochladen(k, [neueZeile('p', 'w1', { title: 'A', durationMin: 30, updatedAt: '1' })])
+  await reihe(k, [zeile(k, 'p', 'workout', 'w1', { title: 'ALT', durationMin: 30, updatedAt: '2' })])
+  assert.equal((await hochladen(k, [neueZeile('p', 'w1', { title: 'A', durationMin: 45, updatedAt: '3' }, zeileStand(k, 'w1'))]))[0].status, 'ok')
+  // Zweite, andere Eingabe des alten Geräts: ersetzt die erste nicht. Wiederholtes Senden verdoppelt nichts.
+  for (let i = 0; i < 2; i++) await reihe(k, [zeile(k, 'p', 'workout', 'w1', { title: 'A', durationMin: 45, note: 'n', updatedAt: '4' })])
+  const o = await offene(k)
+  assert.deepEqual(o.map((h) => [h.payload.title, h.payload.durationMin, h.payload.note ?? null]), [['ALT', 30, null], ['A', 45, 'n']])
+  // Übernehmen: schreiben wie jede Änderung der neuen App. Der gleiche Inhalt gilt damit als entschieden.
+  assert.equal((await hochladen(k, [neueZeile('p', 'w1', { ...o[0].payload, updatedAt: '5' }, zeileStand(k, 'w1'))]))[0].status, 'ok')
+  assert.deepEqual((await offene(k)).map((h) => h.id), [o[1].id])
+  // Behalten: den Vermerk löschen.
+  assert.equal((await entschieden(k, o[1].id)).length, 1)
+  assert.deepEqual(await offene(k), [])
+  assert.equal(sql(`select payload->>'title' from public.athlete_series where owner_id='${k.id}'`), 'ALT')
+})
+
+test('A3: Paket mit 200 Zeilen, eine geschützt: 199 geschrieben, die eine aufgehoben; scheitert eine Zeile, gilt keine', async () => {
+  const k = await konto()
+  await anlegen(k, 'p', 56, {})
+  await hochladen(k, [neueZeile('p', 'w77', { n: 'neu' })])
+  const rows = Array.from({ length: 200 }, (_, i) => zeile(k, 'p', 'workout', `w${i}`, { n: `alt${i}` }))
+  const zahl = () => sql(`select count(*) filter (where payload->>'n' like 'alt%'), count(*) from public.athlete_series where owner_id='${k.id}'`)
+  const kaputt = await rest(k, 'POST', 'athlete_series?on_conflict=owner_id,athlete_id,kind,entry_id', { body: rows.map((r, i) => (i === 150 ? { ...r, payload: 'kein Objekt' } : r)), prefer: UPSERT })
+  assert.ok(kaputt.status >= 400)
+  assert.deepEqual([zahl(), (await offene(k)).length], ['0|1', 0])
+  for (let lauf = 0; lauf < 2; lauf++) {
+    assert.equal((await reihe(k, rows)).length, 199)
+    assert.equal(zahl(), '199|200')
+    assert.equal(inhalt(k, 'w77'), 'neu|t')
+    assert.deepEqual((await offene(k)).map((h) => [h.entry_id, h.payload.n]), [['w77', 'alt77']])
+  }
+})
+
+test('A3: ohne eigene Eingabe entsteht kein Vermerk; eine wiederbelebte Zeile gehört wieder der alten App', async () => {
+  const k = await konto()
+  await anlegen(k, 'p', 56, {})
+  await hochladen(k, [neueZeile('p', 'w1', { n: 'neu', neuesFeld: 1, updatedAt: '1' })])
+  await reihe(k, [zeile(k, 'p', 'workout', 'w1', { n: 'neu', updatedAt: '1' })])
+  await reihe(k, [zeile(k, 'p', 'workout', 'w1', { n: 'neu', neuesFeld: 1, updatedAt: '2' })])
+  assert.deepEqual(await offene(k), [])
+  assert.equal(sql(`select payload->>'neuesFeld' from public.athlete_series where owner_id='${k.id}'`), '1')
+  okay(await rest(k, 'PATCH', `athlete_series?entry_id=eq.w1`, { body: { deleted_at: new Date().toISOString() } }))
+  await reihe(k, [zeile(k, 'p', 'workout', 'w1', { n: 'wieder' })])
+  await reihe(k, [zeile(k, 'p', 'workout', 'w1', { n: 'wieder2' })])
+  assert.equal(inhalt(k, 'w1'), 'wieder2|t')
+})
+
+test('Aufgehobenes: nur im eigenen Bestand sichtbar, nicht beschreibbar, geht mit Zeile, Person und Konto', async () => {
+  const { inhaber, trainer } = await team()
+  const fremd = await konto()
+  const zahl = () => sql(`select count(*) from public.athlete_series_held where owner_id='${inhaber.id}'`)
+  const vormerken = async (id, n) => {
+    await hochladen(inhaber, [neueZeile('p', id, { n: 'neu' })])
+    await reihe(trainer, [zeile(inhaber, 'p', 'workout', id, { n })])
+  }
+  await anlegen(inhaber, 'p', 56, {})
+  await vormerken('w1', 'vom Trainer')
+  assert.equal((await offene(inhaber)).length, 1)
+  assert.equal((await offene(trainer)).length, 1)
+  assert.deepEqual(await offene(fremd), [])
+  assert.deepEqual(okay(await rest(fremd, 'DELETE', `athlete_series_held?owner_id=eq.${inhaber.id}`, {})), [])
+  const [h] = await offene(inhaber)
+  assert.ok((await rest(inhaber, 'PATCH', `athlete_series_held?id=eq.${h.id}`, { body: { payload: {} } })).status >= 400)
+  assert.ok((await rest(inhaber, 'POST', 'athlete_series_held', { body: { owner_id: inhaber.id, athlete_id: 'p', kind: 'workout', entry_id: 'w1', day: '2026-01-05', payload: {} } })).status >= 400)
+  const anon = await fetch(`${REST}/athlete_series_held`, { headers: { authorization: `Bearer ${jwt({ role: 'anon' })}` } })
+  assert.equal(anon.status, 401)
+  // Eine fremde Zeile lässt sich so nicht vormerken.
+  assert.ok((await rest(fremd, 'POST', 'athlete_series?on_conflict=owner_id,athlete_id,kind,entry_id', { body: [zeile(inhaber, 'p', 'workout', 'w1', { n: 'fremd' })], prefer: UPSERT })).status >= 400)
+  assert.equal(zahl(), '1')
+  // Die Person lässt sich nicht löschen, solange etwas offen ist.
+  const nein = await loeschen(inhaber, inhaber.id, 'p')
+  assert.deepEqual([nein.status, nein.why], ['conflict', 'held'])
+  // Räumen einer gelöschten Zeile nimmt den Vermerk mit, aber erst dann.
+  okay(await rest(inhaber, 'PATCH', `athlete_series?entry_id=eq.w1`, { body: { deleted_at: new Date().toISOString() } }))
+  assert.equal(zahl(), '1')
+  sql(`update public.athlete_series set deleted_at = now() - interval '91 days' where owner_id='${inhaber.id}'; select public.purge_expired()`)
+  assert.equal(zahl(), '0')
+  await vormerken('w2', 'x')
+  okay(await rest(inhaber, 'PATCH', `athlete_documents?athlete_id=eq.p`, { body: { deleted_at: new Date().toISOString() }, app: 'neu' }))
+  assert.equal(zahl(), '0')
+  await anlegen(inhaber, 'q', 56, {})
+  await hochladen(inhaber, [neueZeile('q', 'w3', { n: 'neu' })])
+  await reihe(inhaber, [zeile(inhaber, 'q', 'workout', 'w3', { n: 'y' })])
+  assert.equal(zahl(), '1')
+  sql(`delete from auth.users where id='${inhaber.id}'`)
+  assert.equal(zahl(), '0')
+})
+
+test('Aufgehobenes: ein Widerruf räumt Anlass und Metrik auch dort, der Rest der Entscheidung bleibt', async () => {
+  const k = await konto()
+  await anlegen(k, 'p', 56, {})
+  await hochladen(k, [{ ...neueZeile('p', 'e1', { decision: 'neu' }), kind: 'decision' }])
+  for (const trigger of ['sleep_below_baseline', 'stress_above_baseline']) await reihe(k, [zeile(k, 'p', 'decision', 'e1', { trigger, metric: { kind: 'diary', key: 'stress' }, decision: 'alt' })])
+  assert.equal((await offene(k)).length, 2)
+  await widerrufen(k)
+  assert.deepEqual((await offene(k)).map((h) => h.payload), [{ trigger: 'other', metric: null, decision: 'alt' }])
+})
+
+test('C: Geräumtes legt die alte App nicht neu an und erfährt es; neue Personen mit derselben Kennung kommen an', async () => {
+  const vor = (tage) => new Date(Date.now() - tage * 86400000).toISOString()
+  const k = await konto()
+  await anlegen(k, 'athlete-1', 56, { name: 'x', createdAt: vor(200) })
   await anlegen(k, 'bleibt', 56, {})
-  assert.equal((await loeschen(k, k.id, 'p')).status, 'ok')
-  sql(`update public.athlete_documents set deleted_at = now() - interval '91 days' where owner_id='${k.id}' and athlete_id='p'`)
-  sql('select public.purge_expired()')
-  assert.equal(sql(`select count(*) from public.athlete_documents where owner_id='${k.id}' and athlete_id='p'`), '0')
-  assert.equal(sql(`select count(*) from public.deleted_persons where owner_id='${k.id}'`), '1')
-  assert.deepEqual(await einfuegenErsetzen(k, 'p', 42, { name: 'alt' }), [])
-  await reihe(k, [zeile(k, 'p', 'workout', 'w1', { n: 1 }), zeile(k, 'bleibt', 'workout', 'w2', { n: 2 })])
-  await akte(k, [gesund(k, 'p', 'h1')])
+  assert.equal((await loeschen(k, k.id, 'athlete-1')).status, 'ok')
+  sql(`update public.athlete_documents set deleted_at = now() - interval '91 days' where owner_id='${k.id}' and athlete_id='athlete-1'; select public.purge_expired()`)
+  assert.equal(sql(`select count(*) from public.athlete_documents where owner_id='${k.id}' and athlete_id='athlete-1'`), '0')
+  const einfuegen = (id, document, app = 'alt') => rest(k, 'POST', 'athlete_documents', { body: doc(k, id, app === 'alt' ? 42 : 56, document), app })
+  assert.equal((await einfuegen('athlete-1', { name: 'alt', createdAt: vor(200) })).status, 409)
+  await reihe(k, [zeile(k, 'athlete-1', 'workout', 'w1', { n: 1 }), zeile(k, 'bleibt', 'workout', 'w2', { n: 2 })])
+  await akte(k, [gesund(k, 'athlete-1', 'h1'), gesund(k, 'bleibt', 'h2')])
   assert.equal(sql(`select string_agg(entry_id, ',') from public.athlete_series where owner_id='${k.id}'`), 'w2')
-  assert.equal(sql(`select count(*) from public.health_entries where owner_id='${k.id}'`), '0')
-  assert.equal((await einfuegenErsetzen(k, 'p', 56, { name: 'zurück' }, 'neu')).length, 1)
-  await reihe(k, [zeile(k, 'p', 'workout', 'w1', { n: 1 })])
-  assert.equal(sql(`select count(*) from public.athlete_series where owner_id='${k.id}'`), '2')
-  // Der Merker ist für Nutzer nicht lesbar und verschwindet mit dem Konto.
-  assert.ok((await rest(k, 'GET', 'deleted_persons', {})).status >= 400)
-  assert.equal((await loeschen(k, k.id, 'p')).status, 'ok')
-  sql(`delete from public.athlete_documents where owner_id='${k.id}' and athlete_id='p'`)
-  sql(`delete from auth.users where id='${k.id}'`)
-  assert.equal(sql(`select count(*) from public.deleted_persons where owner_id='${k.id}'`), '0')
+  assert.equal(sql(`select string_agg(entry_id, ',') from public.health_entries where owner_id='${k.id}'`), 'h2')
+  // Vorhandene Dokumente alter Personen bleiben für die alte App schreibbar.
+  assert.equal((await einfuegenErsetzen(k, 'bleibt', 56, { name: 'y', createdAt: vor(300) })).length, 1)
+  // Eine andere, neue Person unter derselben Kennung.
+  okay(await einfuegen('athlete-1', { name: 'Neu', createdAt: vor(0) }))
+  await reihe(k, [zeile(k, 'athlete-1', 'workout', 'w9', { n: 9 })])
+  assert.equal((await lesen(k, 'athlete-1')).document.name, 'Neu')
+  assert.equal(inhalt(k, 'w9'), '9|t')
+  // Die neue App darf Altes zurückholen, und ein Bestand ohne Geräumtes ist nicht betroffen.
+  okay(await einfuegen('sicherung', { createdAt: vor(400) }, 'neu'))
+  const l = await konto()
+  okay(await rest(l, 'POST', 'athlete_documents', { body: doc(l, 'athlete-1', 42, { createdAt: vor(400) }) }))
 })

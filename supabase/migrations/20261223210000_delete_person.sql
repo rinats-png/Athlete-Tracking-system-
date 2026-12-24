@@ -20,6 +20,9 @@ begin
   if to_regprocedure('public.lock_sync_revision(uuid)') is null then
     raise exception 'Zuerst 20261222100000_sync_revisions einspielen';
   end if;
+  if to_regclass('public.athlete_series_held') is null then
+    raise exception 'Zuerst 20261223200000_stale_client_a einspielen';
+  end if;
 end;
 $$;
 
@@ -77,6 +80,10 @@ begin
   if exists (select 1 from public.athlete_series s where s.owner_id = p_owner and s.athlete_id = p_athlete_id
               and s.deleted_at is null and s.revision > p_seen) then
     return jsonb_build_object('status', 'conflict', 'why', 'series', 'revision', v_doc.revision);
+  end if;
+  -- Eine unentschiedene Eingabe eines alten Geräts hat der Löschende womöglich nie gesehen.
+  if exists (select 1 from public.athlete_series_held h where h.owner_id = p_owner and h.athlete_id = p_athlete_id) then
+    return jsonb_build_object('status', 'conflict', 'why', 'held', 'revision', v_doc.revision);
   end if;
   -- Die Gesundheitszeilen sieht nur der Inhaber; wer im Team löscht, sähe keine. Darum eine Hilfsfunktion.
   if public.person_health_unseen(p_owner, p_athlete_id, p_health) then

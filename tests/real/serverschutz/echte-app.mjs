@@ -2,7 +2,8 @@
 // stapel.sh. Nur 127.0.0.1; alles andere wird abgebrochen.
 // LEER ist eine JSON-Datei mit dem Ergebnis von emptyData() der alten App.
 //   ALT=<dist der alten App> NEU=<dist der neuen App> LEER=<datei> TLS=<ordner mit k.pem, c.pem> node tests/real/serverschutz/echte-app.mjs
-// Beide Bauten mit VITE_SUPABASE_URL=https://127.0.0.1:54843 und dem anon-Schlüssel des Stapels.
+// Beide Bauten mit KEY=<anon-Schlüssel des Stapels> scripts/cloud/bau.sh <ausgabe>: Die Platzhalter-Adresse darin zeigt im
+// Browser dieser Messung auf 127.0.0.1. NUR=7,8 misst nur diese Abschnitte.
 // Gegenprobe: dieselben Schritte nach dem Entfernen der Auslöser; dann müssen Punkte fehlschlagen.
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
@@ -14,7 +15,8 @@ import { chromium } from 'playwright'
 
 const { ALT, NEU, TLS, LEER, SSZ_AUTH, SSZ_REST } = process.env
 const APP = 'http://127.0.0.1:4400'
-const API = 'https://127.0.0.1:54843'
+const SERVER = 'kydon-pruefung-platzhalter.supabase.co'
+const an = (n) => !process.env.NUR || process.env.NUR.split(',').includes(n)
 const sql = (q) => execFileSync('docker', ['exec', '-i', 'ssz_db', 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-Atq'], { input: q }).toString().trim()
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' }
@@ -35,7 +37,10 @@ https.createServer({ key: readFileSync(join(TLS, 'k.pem')), cert: readFileSync(j
   req.pipe(r)
 }).listen(54843, '127.0.0.1')
 
-const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {})
+const browser = await chromium.launch({
+  ...(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {}),
+  args: ['--no-proxy-server', `--host-resolver-rules=MAP ${SERVER} 127.0.0.1:54843, MAP * ~NOTFOUND, EXCLUDE 127.0.0.1`],
+})
 const ergebnisse = []
 const pruefe = (name, ist, soll) => {
   const ok = JSON.stringify(ist) === JSON.stringify(soll)
@@ -59,7 +64,7 @@ const mitOnboarding = () => {
 async function geraet(k, fassung) {
   wurzel = fassung
   const context = await browser.newContext({ baseURL: APP, ignoreHTTPSErrors: true, serviceWorkers: 'block', locale: 'de-DE', viewport: { width: 412, height: 915 }, reducedMotion: 'reduce' })
-  await context.route('**/*', (route) => (new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort()))
+  await context.route('**/*', (route) => (['127.0.0.1', SERVER].includes(new URL(route.request().url()).hostname) ? route.continue() : route.abort()))
   const page = await context.newPage()
   const fehler = []
   page.on('pageerror', (e) => fehler.push(e.message))
@@ -124,7 +129,7 @@ const tag = (n) => ({ id: `d${n}`, day: new Date(Date.UTC(2026, 0, 1) + n * 8640
 const serverDoc = (k, id) => JSON.parse(sql(`select json_build_object('schema', schema_version, 'geloescht', deleted_at is not null, 'ruhepuls', document->'profile'->>'restingHr', 'fett', document->'biometrics'->0->>'bodyFatPercent', 'gewicht', document->'biometrics'->0->>'bodyWeightKg', 'leer', document = '{}') from public.athlete_documents where owner_id='${k.id}' and athlete_id='${id}'`) || 'null')
 
 // --- 1a: «Mein Stand gilt» auf ein Dokument mit neuem Schema, danach (4) die Aktualisierung --------------------
-{
+if (an('1')) {
   const k = await konto()
   const alt = await geraet(k, ALT)
   await aendern(alt, koerper)
@@ -166,7 +171,7 @@ const serverDoc = (k, id) => JSON.parse(sql(`select json_build_object('schema', 
 }
 
 // --- 1b: «Mein Stand gilt» nach Widerruf, Dokument noch mit 42 ----------------------------------------------------
-{
+if (an('1')) {
   const k = await konto()
   const alt = await geraet(k, ALT)
   await aendern(alt, koerper)
@@ -184,7 +189,7 @@ const serverDoc = (k, id) => JSON.parse(sql(`select json_build_object('schema', 
 }
 
 // --- 1c und 2: Löschung der Person, Paket mit 200 Tagen -------------------------------------------------------
-{
+if (an('1')) {
   const k = await konto()
   const alt = await geraet(k, ALT)
   await aendern(alt, (a, s) => {
@@ -211,7 +216,7 @@ const serverDoc = (k, id) => JSON.parse(sql(`select json_build_object('schema', 
 }
 
 // --- 5: neue App (ohne Kopf, wie heute gebaut) mit gültiger Einwilligung, danach Widerruf und Räumen ------------------
-{
+if (an('5')) {
   const k = await konto()
   sql(`insert into public.sensitive_consents (user_id, version, age_confirmed, granted_at) values ('${k.id}','2026-10-13',true, now())`)
   const neu = await geraet(k, NEU)
@@ -232,7 +237,7 @@ const serverDoc = (k, id) => JSON.parse(sql(`select json_build_object('schema', 
 
 // --- 6: eine Trainingszeile der neuen App, auf dem alten Gerät geändert; danach die Aktualisierung --------------------
 // «beide»: Die neue App ändert die Zeile noch einmal, nachdem das alte Gerät sie geholt hat.
-for (const beide of [false, true]) {
+for (const beide of an('6') ? [false, true] : []) {
   const k = await konto()
   const alt = await geraet(k, ALT)
   await aendern(alt, koerper)
@@ -272,6 +277,94 @@ for (const beide of [false, true]) {
   if (beide) pruefe('6 der neuere Wert geht nicht ohne Frage verloren', ende.server === erwartet || ende.offen.length > 0, true)
   await alt.context.close()
   await neu.context.close()
+}
+
+// --- 7: Die alte Eingabe wird übersprungen, danach ändert die neue App dieselbe Zeile. Beide Absichten müssen bleiben. -----
+// Das alte Gerät sendet die geschützte Zeile in einem Paket mit 199 eigenen.
+if (an('7')) {
+  const k = await konto()
+  const alt = await geraet(k, ALT)
+  await aendern(alt, koerper)
+  await abgleichen(alt)
+  const neu = await geraet(k, NEU)
+  await abgleichen(neu)
+  const einheit = (id, title) => ({ id, day: '2026-01-05', title, exercises: [], durationMin: 30, note: '', diarySessionId: '', createdAt: jetzt(), updatedAt: jetzt() })
+  await aendern(neu, (a) => { a.workouts = [einheit('w1', 'A')] })
+  await abgleichen(neu)
+  wurzel = ALT
+  await abgleichen(alt)
+  await aendern(alt, (a) => {
+    Object.assign(a.workouts[0], { title: 'ALT-Eingabe', updatedAt: jetzt() })
+    for (let i = 0; i < 199; i++) a.workouts.push(einheit(`x${i}`, 'eigene'))
+  })
+  await abgleichen(alt)
+  pruefe('7 die 199 übrigen Zeilen des Pakets sind im Konto', sql(`select count(*) from public.athlete_series where owner_id='${k.id}' and entry_id like 'x%' and deleted_at is null`), '199')
+  wurzel = NEU
+  await abgleichen(neu)
+  await aendern(neu, (a) => { Object.assign(a.workouts.find((w) => w.id === 'w1'), { durationMin: 45, updatedAt: jetzt() }) })
+  await abgleichen(neu)
+  wurzel = ALT
+  await abgleichen(alt)
+  const w1 = (await bestand(alt)).athletes[0].workouts.find((w) => w.id === 'w1')
+  console.log('      7 altes Gerät danach:', w1.title, w1.durationMin)
+  const zeile = sql(`select payload->>'title', payload->>'durationMin' from public.athlete_series where owner_id='${k.id}' and entry_id='w1'`)
+  const gemerkt = sql("select to_regclass('public.athlete_series_held') is not null") === 't' ? sql(`select payload->>'title', payload->>'durationMin' from public.athlete_series_held where owner_id='${k.id}'`) : ''
+  pruefe('7 der Wert der neuen App gilt', zeile, 'A|45')
+  pruefe('7 die Eingabe des alten Geräts ist im Konto aufgehoben', gemerkt, 'ALT-Eingabe|30')
+  await alt.context.close()
+  await neu.context.close()
+}
+
+// --- 8: Person gelöscht und nach 90 Tagen geräumt; das alte Gerät gleicht ab, danach die Aktualisierung ------------------
+if (an('8')) {
+  const k = await konto()
+  const alt = await geraet(k, ALT)
+  const lange = new Date(Date.now() - 200 * 86400000).toISOString()
+  await aendern(alt, (a, s) => {
+    koerper(a)
+    s.athletes.push({ ...structuredClone(a), id: 'zwei', name: 'Zwei', createdAt: lange, diary: [tag(1)] })
+  })
+  await abgleichen(alt)
+  sql(`update public.athlete_documents set deleted_at = now() where owner_id='${k.id}' and athlete_id='zwei';
+       update public.athlete_documents set deleted_at = now() - interval '91 days' where owner_id='${k.id}' and athlete_id='zwei';
+       update public.athlete_series set deleted_at = now() - interval '91 days' where owner_id='${k.id}' and athlete_id='zwei';
+       select public.purge_expired()`)
+  const zwei = () => sql(`select (select count(*) from public.athlete_documents where owner_id='${k.id}' and athlete_id='zwei'), (select count(*) from public.athlete_series where owner_id='${k.id}' and athlete_id='zwei')`)
+  pruefe('8 Ausgang: geräumt', zwei(), '0|0')
+  await abgleichen(alt)
+  pruefe('8 die alte App legt die Person nicht neu an', zwei(), '0|0')
+  pruefe('8 die alte App meldet es', (await alt.page.locator('body').innerText()).includes('Abweichender Stand'), true)
+  wurzel = NEU
+  await alt.page.goto('/')
+  await alt.page.waitForTimeout(3000)
+  await abgleichen(alt)
+  await alt.page.waitForTimeout(3000)
+  const offen = await alt.page.evaluate(() => (JSON.parse(localStorage.getItem('kydon.sync.base.v1') ?? '{"conflicts":[]}').conflicts ?? []).map((c) => `${c.area}:${c.id}`))
+  const lokal = (await bestand(alt)).athletes.map((a) => a.id)
+  console.log('      8 nach der Aktualisierung:', JSON.stringify({ zwei: zwei(), offen, lokal }))
+  pruefe('8 nach der Aktualisierung entsteht die Person nicht ohne Frage neu (braucht die Änderung in der App)', zwei(), '0|0')
+  await alt.context.close()
+}
+
+// --- 9: neue Person unter der Kennung einer geräumten --------------------------------------------------------------------
+if (an('9')) {
+  const k = await konto()
+  const erst = await geraet(k, ALT)
+  await aendern(erst, (a) => { koerper(a); a.diary = [tag(1)] })
+  await abgleichen(erst)
+  const id = (await bestand(erst)).athletes[0].id
+  sql(`update public.athlete_documents set deleted_at = now() where owner_id='${k.id}';
+       update public.athlete_documents set deleted_at = now() - interval '91 days' where owner_id='${k.id}';
+       update public.athlete_series set deleted_at = now() - interval '91 days' where owner_id='${k.id}';
+       select public.purge_expired()`)
+  const frisch = await geraet(k, ALT)
+  await aendern(frisch, (a) => { koerper(a); a.biometrics[0].bodyWeightKg = 61; a.diary = [tag(2)] })
+  await abgleichen(frisch)
+  pruefe('9 gleiche Kennung', (await bestand(frisch)).athletes[0].id, id)
+  pruefe('9 die neue Person ist im Konto', serverDoc(k, id)?.gewicht, '61')
+  pruefe('9 ihr Tag auch', sql(`select count(*) from public.athlete_series where owner_id='${k.id}' and deleted_at is null`), '1')
+  await erst.context.close()
+  await frisch.context.close()
 }
 
 console.log(`${ergebnisse.filter(Boolean).length} von ${ergebnisse.length} erfüllt`)
