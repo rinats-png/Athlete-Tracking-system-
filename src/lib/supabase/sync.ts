@@ -1672,7 +1672,7 @@ class Run {
       // Ein Doppelschlüssel heisst: ein anderes Gerät war schneller. Jeder
       // andere Fehler (Netz, Server) ist ein Abbruch.
       const { code, hint } = (error ?? {}) as { code?: string; hint?: string }
-      // Ein Mitglied hat den Namen geleert: Der Server hält das für ein Ausleeren und nimmt es nur vom Inhaber. Hier bleibt es offen
+      // Ein Mitglied hat die Person ausgeleert: Das nimmt der Server nur vom Inhaber. Hier bleibt es offen
       // vorgemerkt, bis wieder etwas dasteht; die anderen Personen gleichen weiter ab.
       if (hint === 'owner_only') {
         this.settle(d.id)
@@ -2325,16 +2325,21 @@ export async function takeBackDeletion(id: string): Promise<boolean> {
   }))
 }
 
-/** «Wer bist du in diesem Team?» beantworten; `null`: niemand davon. `false`: Das ging nicht, die Frage bleibt. Wirft {@link SyncHeld}. */
+/**
+ * «Wer bist du in diesem Team?» beantworten; `null`: niemand davon. `false`: Das ging nicht, die Frage bleibt. Wirft {@link SyncHeld}.
+ * Eine bestrittene Zuordnung ändert hier niemand selbst: Das prüft der Betreiber. Möglich ist nur, den Einwand zurückzunehmen.
+ */
 export async function chooseSelf(target: SyncTarget, athleteId: string | null): Promise<boolean> {
   return withSyncLock(() => asRun(async () => {
     const supabase = await getSupabase()
     const me = storedUser()?.id
+    const { selfWrong, self } = readSyncState()
+    if (selfWrong && athleteId !== self) return false
     return supabase != null && me != null && !storeIsForeign() && answerSelf(supabase, me, target, athleteId)
   }))
 }
 
-/** «Das stimmt nicht»: Bis zur neuen Antwort ruht der Gesundheitsabgleich. Ohne Netz möglich. Wirft {@link SyncHeld}. */
+/** «Das stimmt nicht»: Bis der Betreiber es geprüft hat, ruht der Gesundheitsabgleich. Ohne Netz möglich. Wirft {@link SyncHeld}. */
 export async function disputeSelf(): Promise<boolean> {
   return withSyncLock(() => asRun(async () => {
     if (isWriteLocked() || storeIsForeign() || readSyncState().self == null) return false

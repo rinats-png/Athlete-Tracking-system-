@@ -19,8 +19,8 @@ import { printOf, readSyncState, writeSyncState } from './syncState'
  * ist es nicht zu belegen: Dann ruht der Gesundheitsabgleich, und das Gesundheitsprofil fragt (`answerSelf`).
  *
  * DIE ANTWORT IST NIE ENDGÜLTIG: Sie steht nur auf diesem Gerät und schreibt keine Kennung, denn die liesse sich nicht
- * zurücknehmen. Wer sie bestreitet (`disputeSelf`), hält den Gesundheitsabgleich an und antwortet neu. Für alle Geräte
- * gilt sie erst, wenn der Server die Zuordnung führt (docs/sprint/SERVERVERTRAG-ZUORDNUNG.md).
+ * zurücknehmen. Wer sie bestreitet (`disputeSelf`), hält den Gesundheitsabgleich an und meldet es. Berichtigt wird sie nur
+ * nach der Prüfung des Betreibers; dafür muss der Server die Zuordnung führen (docs/sprint/SERVERVERTRAG-ZUORDNUNG.md).
  *
  * VOR JEDEM LAUF NACHGESEHEN: Unter ihrer Kennung kann inzwischen jemand
  * anderes stehen, und das Gerät, das den Bestand mitnimmt, kommt vielleicht erst
@@ -89,8 +89,7 @@ export function selfCandidates<T extends Born & { id: string }>(athletes: T[]): 
   const base = readSyncBase()
   const there = athletes.filter((a) => base?.pool === teamPool() && base?.documents[a.id])
   const unclear = there.filter((a) => !a.uid)
-  // Wer die Zuordnung bestreitet, wählt unter allen.
-  return unclear.length > 0 && !readSyncState().selfWrong ? unclear : there
+  return unclear.length > 0 ? unclear : there
 }
 
 /** Was hiervon am Bestand zu tun ist (`SyncTarget`). */
@@ -103,7 +102,7 @@ interface Store {
  * Die Antwort auf diese Frage; `null`: niemand davon. `false`: Das ging nicht, oder dort steht belegt jemand anderes. Dann
  * bleibt die Frage offen. An den Server geht nichts als eine fehlende Kennung der eigenen Zeile im eigenen Konto.
  *
- * WAR SIE BESTRITTEN, lagen die eigenen Gesundheitsangaben auf diesem Gerät bei jemand anderem. Sie gehen mit der Antwort
+ * WAR SIE BESTRITTEN, gilt nur eine vom Betreiber geprüfte Antwort; `chooseSelf` lässt keine eigene durch. Dann lagen die eigenen Gesundheitsangaben auf diesem Gerät bei jemand anderem. Sie gehen mit der Antwort
  * zum richtigen Eintrag; bei «niemand davon» kommen sie als Sicherung ins Profil, denn hier steht dann niemand, zu dem sie
  * gehören. Im eigenen Konto ändert sich nichts.
  */

@@ -1478,7 +1478,7 @@
     },
     "self": {
       "title": "Welke vermelding in het team ben jij?",
-      "body": "Dit bepaalt bij wie je gezondheidsgegevens en ingetrokken toestemmingen horen. Je antwoord geldt op dit apparaat en je kunt het later corrigeren. Weet je het niet zeker, laat de vraag dan open en vraag het na in het team.",
+      "body": "Dit bepaalt aan wie je gezondheidsgegevens en intrekkingen worden toegewezen. Je kunt het antwoord daarna niet zelf wijzigen, alleen melden dat het niet klopt. Weet je het niet zeker, laat de vraag dan open en overleg met het team.",
       "since": "aangemaakt op {{date}}",
       "nobody": "Geen van deze",
       "confirm": "Antwoord opslaan",
@@ -1486,7 +1486,9 @@
       "is": "Jouw vermelding in het team: {{name}}",
       "isNobody": "In het team is er geen vermelding voor jou.",
       "wrong": "Dit klopt niet",
-      "wrongHint": "Klopt dit niet, dan pauzeert KYDON de synchronisatie van je gezondheidsgegevens en vraagt het opnieuw. Wat op dit apparaat staat, blijft bewaard: met je antwoord gaat het naar de juiste vermelding, of als back-up naar je profiel. Kijk daarna of er iets bij zit dat van iemand anders is. Andere apparaten corrigeer je daar zelf."
+      "wrongHint": "Klopt dit niet, dan stopt KYDON de synchronisatie van je gezondheidsgegevens op dit apparaat. Alleen de beheerder kan het corrigeren, nadat is gecontroleerd wie je bent. Op dit apparaat gaat niets verloren.",
+      "disputed": "Je hebt aangegeven dat dit niet klopt. De synchronisatie van je gezondheidsgegevens ligt stil op dit apparaat: er wordt niets verzonden, opgehaald of verwijderd, en ook intrekkingen wachten.",
+      "right": "Het klopt toch"
     },
     "key": {
       "title": "Sleutel en tweede kopie",
@@ -1785,7 +1787,30 @@
     "selfCarry": "Neem je je gegevens mee, dan ziet het team ook je eigen profiel.",
     "removeTitle": "Personen definitief verwijderen",
     "removeHint": "Alleen jij als eigenaar kunt personen uit de teamgegevens verwijderen. Om iemand te verbergen is het archief genoeg.",
-    "removePick": "Persoon kiezen"
+    "removePick": "Persoon kiezen",
+    "deleted": {
+      "title": "Door trainers verwijderd",
+      "hint": "Trainingsitems, resultaten, tests en schema’s die een trainer uit de teamgegevens verwijdert, blijven {{count}} dagen voor jou als eigenaar bewaard. Vrije tekst, foto’s en gezondheidsgegevens worden niet bewaard: die zijn meteen weg.",
+      "unread": "Er kon niet worden nagegaan of hier iets staat.",
+      "retry": "Opnieuw nakijken",
+      "entry": "Item",
+      "dates": "Verwijderd op {{from}}, bewaard tot {{until}}",
+      "hidden": "Hier horen gezondheidsgerelateerde gegevens bij. Zonder jouw toestemming toont KYDON ze hier niet.",
+      "waits": "Dit hoort bij een item dat zelf verwijderd is. Haal dat eerst terug.",
+      "restore": "Terughalen",
+      "restoreAll": "Alles terughalen",
+      "finalize": "Definitief verwijderen …",
+      "finalizeAll": "Alles definitief verwijderen …",
+      "ask": "De inhoud wordt meteen verwijderd en is daarna niet meer terug te halen.",
+      "askAll": "Alles wat trainers bij deze persoon hebben verwijderd, wordt meteen gewist en is daarna niet meer terug te halen.",
+      "restored": "Teruggehaald. Wat intussen is ingevoerd, is ongewijzigd.",
+      "finalized": "Definitief verwijderd.",
+      "none": "Hier stond niets meer. Er is niets gewijzigd.",
+      "gone": "Deze persoon is verwijderd. Terughalen kan pas als die er weer is.",
+      "failed": "Geen duidelijk antwoord van de server. Kijk wat hieronder nog staat voordat je het opnieuw probeert.",
+      "more": "Meer, hier niet getoond: {{count}}",
+      "pages": "Er is nog meer. De rest verschijnt zodra je hier hebt beslist."
+    }
   },
   "metric": {
     "algorithm": "Berekening: {{algorithm}} · versie {{version}}",
@@ -8212,28 +8237,42 @@
     "offer": "Push staat uit op dit apparaat sinds je je hier hebt afgemeld. Je kunt het later ook inschakelen onder „Herinneringen”.",
     "offerLater": "Niet nu"
   },
-  "personMove": {
+  "wrongPerson": {
     "title": "Persoon in het verkeerde account",
-    "intro": "Een persoon verhuist alleen als beide accounts akkoord gaan. Er wordt nooit samengevoegd, en het nieuwe account kan de persoon op dezelfde manier teruggeven.",
+    "intro": "Staat hier iemand die in een ander account hoort? Alleen de beheerder kan dit corrigeren, na controle van identiteit en bevoegdheid. De app verplaatst niemand en voegt niemand samen.",
+    "open": "Geen toegang tot het andere account? Melden",
+    "pauseHint": "Stop eerst de synchronisatie. Dit apparaat wijzigt dan niets meer in het account tot het is opgelost. Er wordt niets verwijderd en meten blijft werken.",
+    "pause": "Synchronisatie op dit apparaat stoppen",
+    "paused": "De synchronisatie staat uit op dit apparaat. De kopie in het account blijft zoals die is. Zet haar hierboven bij de synchronisatie weer aan zodra het is opgelost.",
+    "pick": "Persoon kiezen",
+    "report": "Stuur deze gegevens naar de beheerder. Ze bevatten geen naam en niets over gezondheid. De beheerder neemt contact op om je identiteit en bevoegdheid te controleren.",
+    "subject": "Verkeerde persoonstoewijzing",
+    "account": "Kenmerk van het account: {{id}}",
+    "person": "Kenmerk van de persoon: {{id}}",
+    "copy": "Gegevens kopiëren",
+    "copied": "Gekopieerd.",
+    "mail": "E-mail schrijven",
+    "contact": "Contact in het impressum"
+  },
+  "personMove": {
+    "intro": "Zijn beide accounts bereikbaar, vraag de verhuizing dan hier aan: het huidige account geeft een code, het juiste doet de aanvraag. Daarna controleert en beslist de beheerder. Tot dan verandert er niets.",
     "offerTitle": "Overdragen vanuit dit account",
     "pick": "Persoon kiezen",
     "health": "Gezondheidsgegevens verhuizen niet mee. Daarna verdwijnt de persoon van de apparaten van dit account: exporteer eerst wat je wilt bewaren.",
     "dropHealth": "Verwijder daarbij de gezondheidsgegevens van deze persoon op de server. Zonder dit vinkje stopt de verhuizing zolang die er staan.",
     "offer": "Code maken",
-    "codeHint": "Geef deze code alleen aan het juiste account. Hij werkt één keer, tot {{date}}. Tot de aanname verandert er niets.",
+    "codeHint": "Geef de code alleen aan het juiste account. Hij werkt één keer, tot {{date}}. Er verandert niets zolang de beheerder niet heeft beslist.",
     "cancel": "Aanbod intrekken",
-    "acceptTitle": "In dit account overnemen",
     "code": "Code uit het andere account",
     "look": "Bekijken",
-    "found": "“{{name}}”, trainingsitems: {{count}}. Neem de persoon alleen over als die in dit account hoort.",
-    "accept": "In dit account overnemen",
-    "done": "“{{name}}” hoort nu bij dit account.",
+    "found": "‘{{name}}’, trainingsitems: {{count}}. Vraag de verhuizing alleen aan als deze persoon bij dit account hoort.",
+    "done": "Aangevraagd: ‘{{name}}’. De beheerder controleert het nu. Er is nog niets verhuisd.",
     "problem": {
       "sync": "Eerst moet de synchronisatie zonder open punten klaar zijn. Er is niets gewijzigd.",
       "gone": "Deze persoon staat daar niet meer. Er is niets gewijzigd.",
       "code": "De code is onjuist, verlopen of al gebruikt.",
       "same": "Dit is je eigen aanbod. De code hoort in het andere account.",
-      "team": "Je werkt in de gegevens van een team. Alleen wie in eigen gegevens werkt, kan een persoon overnemen.",
+      "team": "Je werkt in de gegevens van een team. Alleen wie in de eigen gegevens werkt, kan dit aanvragen.",
       "person": "Dezelfde persoon staat hier al. Er wordt niets samengevoegd: beslis eerst welk item geldt.",
       "health": "In het andere account staan nog gezondheidsgegevens van deze persoon. Daar moet iemand beslissen of ze worden verwijderd.",
       "held": "In het andere account is over deze persoon nog iets niet beslist. Dat moet daar eerst worden opgelost.",
@@ -8242,7 +8281,19 @@
       "unavailable": "De server biedt dit nog niet aan. Er is niets gewijzigd.",
       "failed": "Geen duidelijk antwoord van de server. Synchroniseer en kijk na voordat je het opnieuw probeert."
     },
-    "onlyHere": "Daarna staat de persoon alleen nog in dit account. Wordt het verwijderd, dan bestaat die nergens meer.",
-    "sensitive": "Bij deze persoon horen gezondheidsgerelateerde gegevens. Aannemen kan alleen als je voor dit account toestemt."
+    "onlyHere": "Na de verhuizing staat de persoon alleen nog in dit account. Wordt het verwijderd, dan bestaat die nergens meer.",
+    "sensitive": "Bij deze persoon horen gezondheidsgerelateerde gegevens. Aanvragen kan alleen als je voor dit account toestemt.",
+    "requestTitle": "Aanvragen voor dit account",
+    "request": "Verhuizing aanvragen",
+    "status": "Verhuizingen",
+    "someone": "Persoon uit een ander account",
+    "takeBack": "Intrekken",
+    "state": {
+      "offered": "Code gemaakt, geldig tot {{date}}",
+      "waiting": "wacht op controle door de beheerder, uiterlijk tot {{date}}",
+      "moved": "verhuisd",
+      "rejected": "afgewezen, er is niets gewijzigd",
+      "expired": "verlopen zonder beslissing, er is niets gewijzigd"
+    }
   }
 }

@@ -1,6 +1,7 @@
 import { expect, test, type Route } from '@playwright/test'
 import { changeHealth, grantConsent, withdrawConsent } from '../src/domain/health'
 import { decryptJson, deriveKey, newSalt, type HealthKeys } from '../src/lib/health/crypto'
+import { trainerDeleted } from '../src/domain/trainerDeleted'
 import type { StoredAthlete, StoredLabEntry } from '../src/lib/store/localStore'
 import { withdrawnSince } from '../src/lib/supabase/healthWithdrawal'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
@@ -8,7 +9,7 @@ import { TRAINER, USER, type Row } from './syncServer'
 
 /**
  * Die Schnittstellen des Serverschutzes, wie die App sie benutzt: Widerruf der Zweitschrift mit Nachweis, geleerte Vermerke,
- * Umzug einer Person. NACHBILDUNG; massgeblich sind die Migrationen, gegen den echten Stapel prüft `real/schnittstellen.mjs`.
+ * von Trainern Gelöschtes. NACHBILDUNG; massgeblich sind die Migrationen, gegen den echten Stapel prüft `real/schnittstellen.mjs`.
  */
 class MitSchutz extends KernServer {
   widerruf: { athlete_id: string; withdrawn_at: string; lifted_at: string | null }[] = []
@@ -20,7 +21,10 @@ class MitSchutz extends KernServer {
     if (row.deleted_at && !row.erased && row.entry_id && 'payload' in row && !('kind' in row)) row.payload = 'v1.'
     return super.stamp(row)
   }
+  /** Wessen Dokument der Server gerade nur vom Inhaber ändern lässt. */
+  nurInhaber = ''
   protected override async handle(route: Route, user: string) {
+    if (this.nurInhaber && route.request().method() === 'PATCH' && route.request().url().includes('/athlete_documents') && route.request().url().includes(`athlete_id=eq.${this.nurInhaber}`)) return route.fulfill({ status: 403, body: JSON.stringify({ code: 'PT403', message: 'Nur der Inhaber', hint: 'owner_only' }) })
     const req = route.request()
     const name = /\/rpc\/(\w+)$/.exec(new URL(req.url()).pathname)?.[1] ?? ''
     const json = (status: number, body: unknown) => route.fulfill({ status, body: JSON.stringify(body) })
@@ -199,24 +203,81 @@ test('welcher Widerruf gilt: dieselbe Regel wie am Server', () => {
   expect(withdrawnSince([w('b', '2026-12-04')], '')).toBeNull()
 })
 
-test('Umzug: jeder Widerspruch des Servers kommt als eigener Grund an, und der Platz ist immer neu', async () => {
+test('Von Trainern Gelöschtes: nur eine klare Antwort gilt, und gefragt wird genau das Gewählte', async () => {
   const server = new MitSchutz()
   const g = await Geraet.neu(server, storeOf(person('athlete-1', 'Ada')), TRAINER)
   g.k.openTabFor(TRAINER)
   g.k.claimStore(TRAINER)
-  for (const why of ['place', 'person', 'health', 'held', 'consent']) {
-    server.antwort = { accept_person: { status: 'conflict', why } }
-    expect(await g.k.acceptPerson(' code ')).toEqual({ ok: false, reason: why })
+  const picked = { rows: [{ kind: 'workout', entry_id: 'w1' }], parts: ['k1'] }
+  for (const [antwort, soll] of [[{ status: 'ok', rows: 1, parts: 0 }, 'ok'], [{ status: 'ok', rows: 0, parts: 0 }, 'none'], [{ status: 'gone' }, 'gone'], [{ status: 'neu erfunden' }, 'failed'], [[], 'failed']] as const) {
+    server.antwort = { restore_trainer_deleted: antwort, finalize_trainer_deleted: antwort }
+    expect(await g.k.decideTrainerDeleted('restore', 'athlete-1', picked)).toBe(soll)
+    expect(await g.k.decideTrainerDeleted('finalize', 'athlete-1', null)).toBe(soll)
   }
-  for (const status of ['code', 'gone', 'same', 'team']) {
-    server.antwort = { accept_person: { status } }
-    expect(await g.k.acceptPerson('code')).toEqual({ ok: false, reason: status })
+  expect(server.rufe.slice(0, 2)).toEqual([
+    { name: 'restore_trainer_deleted', args: { p_athlete_id: 'athlete-1', p_rows: picked.rows, p_parts: picked.parts } },
+    { name: 'finalize_trainer_deleted', args: { p_athlete_id: 'athlete-1', p_rows: null, p_parts: null } },
+  ])
+  expect(USER).not.toBe(TRAINER)
+})
+
+test('Von Trainern Gelöschtes: Teile stehen beim heutigen Eintrag, und ohne Einwilligung fehlt das Gesundheitsnahe mit Hinweis', () => {
+  const at = '2026-12-20T08:00:00.000Z'
+  const ada = person('a1', 'Ada')
+  const zeilen = [{ athlete_id: 'a1', kind: 'diary', entry_id: 'd1', day: '2026-12-19', payload: { id: 'd1', weightKg: 60, sleepHours: 7 }, deleted_at: at }]
+  const teile = [
+    { id: 'k1', athlete_id: 'a1', kind: 'diary', entry_id: 'd1', lost: { note: 'x' }, kept_at: '2026-12-21T08:00:00.000Z' },
+    { id: 'k2', athlete_id: 'a1', kind: '', entry_id: '', lost: { notes: 'Knie', profile: { goal: 'Titel', restingHr: 48 } }, kept_at: '2026-12-22T08:00:00.000Z' },
+    { id: 'k3', athlete_id: 'a1', kind: 'unbekannt', entry_id: 'u', lost: { a: 1 }, kept_at: '2026-12-18T08:00:00.000Z' },
+  ]
+  const ohne = trainerDeleted(zeilen, teile, [ada], false).get('a1')!
+  expect(ohne.map((i) => i.key)).toEqual(['k2', 'k1', 'diary/d1', 'k3'])
+  expect(ohne.map((i) => i.hidden)).toEqual([true, false, true, false])
+  expect(ohne.map((i) => i.waits)).toEqual([false, true, false, false])
+  expect(JSON.stringify(ohne)).not.toMatch(/"restingHr":48|"sleepHours":7/)
+  const mit = trainerDeleted(zeilen, teile, [ada], true).get('a1')!
+  expect(mit.map((i) => i.hidden)).toEqual([false, false, false, false])
+  expect(mit[0].pieces.map((p) => p.area).sort()).toEqual(['athlete', 'profile'])
+  expect(mit[0].pieces.find((p) => p.area === 'profile')).toMatchObject({ before: { goal: ada.profile.goal }, after: { goal: 'Titel', restingHr: 48 } })
+})
+
+test('Ein Mitglied leert eine Person aus, der Server weist es ab: die anderen gleichen weiter ab, und nichts geht verloren', async () => {
+  const server = new MitSchutz()
+  const g = await Geraet.neu(server, storeOf(person('athlete-1', 'Ada'), person('b1', 'Bea')))
+  await g.sync()
+  server.nurInhaber = 'athlete-1'
+  g.edit('athlete-1', () => ({ name: 'Leer' }))
+  g.edit('b1', () => ({ name: 'Bea neu' }))
+  await g.sync()
+  const name = (id: string) => (server.documents.find((d) => d.athlete_id === id)!.document as { name: string }).name
+  expect([name('athlete-1'), name('b1'), g.athlete('athlete-1')!.name]).toEqual(['Ada', 'Bea neu', 'Leer'])
+  server.nurInhaber = ''
+  await g.sync()
+  expect(name('athlete-1')).toBe('Leer')
+})
+
+test('Umzug: beantragt ist nicht umgezogen, jeder Widerspruch kommt als eigener Grund an, und der Platz ist immer neu', async () => {
+  const server = new MitSchutz()
+  const g = await Geraet.neu(server, storeOf(person('athlete-1', 'Ada')), TRAINER)
+  g.k.openTabFor(TRAINER)
+  g.k.claimStore(TRAINER)
+  const frage = async (antwort: Row) => {
+    server.antwort = { request_person_move: antwort }
+    return g.k.requestPerson(' code ')
   }
-  server.antwort = { accept_person: { status: 'neu erfunden' } }
-  expect(await g.k.acceptPerson('code')).toEqual({ ok: false, reason: 'failed' })
+  for (const why of ['place', 'person', 'health', 'held', 'consent']) expect(await frage({ status: 'conflict', why })).toEqual({ ok: false, reason: why })
+  for (const status of ['code', 'gone', 'same', 'team']) expect(await frage({ status })).toEqual({ ok: false, reason: status })
+  expect(await frage({ status: 'neu erfunden' })).toEqual({ ok: false, reason: 'failed' })
+  expect(await frage({ status: 'requested', move: 'm1', expires_at: 'x' })).toEqual({ ok: true, move: 'm1', expires_at: 'x' })
   const plaetze = server.rufe.map((r) => String(r.args.p_athlete_id))
   expect(new Set(plaetze).size).toBe(plaetze.length)
   expect(plaetze).not.toContain('athlete-1')
   expect(server.rufe[0].args.p_code).toBe('code')
-  expect(USER).not.toBe(TRAINER)
+  const bald = '2026-12-31T00:00:00.000Z'
+  const zeit = Date.parse('2026-12-25T00:00:00.000Z')
+  const m = { id: 'm', person_uid: 'u', from_owner: 'a', from_athlete: 'x', offered_at: bald, expires_at: bald, requested_at: null, accepted_at: null, rejected_at: null, cancelled_at: null }
+  const stand = (z: Partial<Record<keyof typeof m, string>>) => g.k.moveState({ ...m, ...z }, zeit)
+  const alt = '2026-12-24T00:00:00.000Z'
+  expect([stand({}), stand({ expires_at: alt }), stand({ requested_at: alt }), stand({ requested_at: alt, expires_at: alt }), stand({ requested_at: alt, accepted_at: alt, expires_at: alt }), stand({ requested_at: alt, rejected_at: alt }), stand({ requested_at: alt, cancelled_at: alt })])
+    .toEqual(['offered', null, 'waiting', 'expired', 'moved', 'rejected', null])
 })

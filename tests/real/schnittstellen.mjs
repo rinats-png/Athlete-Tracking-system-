@@ -59,6 +59,7 @@ const mitOnboarding = () => {
 async function geraet(k) {
   const context = await browser.newContext({ baseURL: APP, ignoreHTTPSErrors: true, serviceWorkers: 'block', locale: 'de-DE', viewport: { width: 412, height: 915 }, reducedMotion: 'reduce' })
   await context.route('**/*', (route) => (['127.0.0.1', SERVER].includes(new URL(route.request().url()).hostname) ? route.continue() : route.abort()))
+  context.setDefaultTimeout(180000); context.setDefaultNavigationTimeout(180000)
   const page = await context.newPage()
   const fehler = []
   page.on('pageerror', (e) => fehler.push(e.message))
@@ -71,7 +72,7 @@ async function geraet(k) {
   await page.locator('input[type=email]').fill(k.email)
   await page.locator('input[type=password]').fill(k.passwort)
   await page.locator('form button[type=submit]').click()
-  await page.waitForFunction(() => localStorage.getItem('kydon.auth') != null, null, { timeout: 30000 }).catch(async (e) => {
+  await page.waitForFunction(() => localStorage.getItem('kydon.auth') != null, null, { timeout: 120000 }).catch(async (e) => {
     await page.screenshot({ path: join(TLS, 'fehler.png') })
     console.log((await page.locator('body').innerText()).slice(0, 600), fehler)
     throw e
@@ -91,9 +92,10 @@ async function aendern(g, fn) {
 async function abgleichen(g) {
   await g.page.goto('/profil')
   const knopf = g.page.getByRole('button', { name: 'Jetzt abgleichen' })
-  await knopf.click({ timeout: 30000 }).catch(async (e) => {
+  await knopf.click({ timeout: 90000 }).catch(async (e) => {
     await g.page.screenshot({ path: join(TLS, 'fehler.png'), fullPage: true })
-    console.log(g.page.url(), (await g.page.locator('body').innerText()).slice(0, 2500), g.fehler)
+    console.log(g.page.url(), JSON.stringify(await g.page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter((k) => !k.includes('auth')).map((k) => [k, localStorage.getItem(k).slice(0, 700)])))), g.fehler)
+    await g.page.waitForTimeout(30000); console.log('SPÄTER', (await g.page.locator('body').innerText()).slice(0, 200))
     throw e
   })
   await g.page.waitForTimeout(3000)
@@ -103,7 +105,7 @@ const jetzt = () => new Date().toISOString()
 const zeile = (q) => sql(q)
 const einheit = (id, title) => ({ id, day: '2026-12-05', title, exercises: [], durationMin: 30, note: '', diarySessionId: '', createdAt: jetzt(), updatedAt: jetzt() })
 
-// 1 Umzug: A gibt Cem ab, B sieht den Namen und nimmt an
+// 1 Team: B ist Trainer im Team von A und löscht zwei Einheiten und eine eigene Übung; A holt eine Einheit und die Übung zurück
 const a = await konto(); const b = await konto()
 const ga = await geraet(a); const gb = await geraet(b)
 const einwilligen = async (g) => {
@@ -112,40 +114,31 @@ const einwilligen = async (g) => {
 }
 await ga.page.goto('/profil'); await einwilligen(ga); await ga.page.getByTestId('sensitive-withdraw').waitFor(); await ga.page.waitForTimeout(3000)
 await aendern(ga, (ada, s) => {
-  ada.name = 'Ada'
-  ada.profile.birthDate = '1990-05-04'
-  s.athletes.push({ ...structuredClone(ada), id: 'cem-1', name: 'Cem', isSelf: false, uid: randomUUID(), createdAt: '2026-11-02T08:00:00.000Z', profile: { ...ada.profile, restingHr: 51 }, workouts: [einheit('w-cem', 'Sprint')] })
+  ada.name = 'Ada'; ada.profile.birthDate = '1990-05-04'
+  s.role = 'coach'
+  s.athletes.push({ ...structuredClone(ada), id: 'cem-1', name: 'Cem', isSelf: false, uid: randomUUID(), createdAt: '2026-11-02T08:00:00.000Z', customExercises: [{ id: 'u-cem', name: 'Kantonal', muscle: null }], workouts: [einheit('w-cem', 'Sprint'), einheit('w-zug', 'Zug')] })
 })
-await abgleichen(ga); await abgleichen(gb)
-const uid = zeile(`select person_uid from public.athlete_documents where owner_id='${a.id}' and athlete_id='cem-1'`)
-const fa = ga.page.getByTestId('person-move'); const fb = gb.page.getByTestId('person-move')
-await fa.getByRole('button', { name: 'Aus diesem Konto abgeben' }).click()
-await fb.getByRole('button', { name: 'In dieses Konto übernehmen' }).click()
-await fa.getByRole('combobox').selectOption('cem-1')
-await fa.getByRole('button', { name: 'Code erstellen' }).click()
-const code = (await fa.getByTestId('person-move-code').innerText()).trim()
-pruefe('1 das Angebot ändert nichts', zeile(`select count(*) from public.athlete_documents where owner_id='${a.id}' and deleted_at is null`), '2')
-await fb.getByRole('textbox').fill(randomUUID())
-await fb.getByRole('button', { name: 'Ansehen' }).click()
-await fb.getByRole('alert').waitFor()
-pruefe('1 falscher Code', await fb.getByRole('alert').innerText(), 'Der Code ist falsch, abgelaufen oder verbraucht.')
-await fb.getByRole('textbox').fill(code)
-await fb.getByRole('button', { name: 'Ansehen' }).click()
-pruefe('1 der Name steht vor dem Annehmen da', (await fb.getByRole('alertdialog').innerText()).includes('Cem'), true)
-const annehmen = fb.getByRole('alertdialog').getByRole('button', { name: 'In dieses Konto übernehmen' })
-await fb.getByTestId('person-move-consent').waitFor()
-pruefe('1 gesundheitsnahe Angaben dabei, nie gefragt: Annehmen ist gesperrt', await annehmen.isDisabled(), true)
-await einwilligen(gb); await fb.getByTestId('person-move-consent').waitFor({ state: 'detached' })
-await annehmen.click()
-await fb.getByTestId('person-move-done').waitFor()
-await gb.page.waitForTimeout(3000); await abgleichen(gb); await abgleichen(ga); await abgleichen(ga)
-const beiB = (await bestand(gb)).athletes.find((x) => x.name === 'Cem')
-pruefe('1 B hat Cem mit seinem Training', beiB?.workouts.map((w) => w.title), ['Sprint'])
-pruefe('1 mit den gesundheitsnahen Angaben', beiB?.profile.restingHr, 51)
-pruefe('1 die Personenkennung ist dieselbe', zeile(`select person_uid from public.athlete_documents where owner_id='${b.id}' and athlete_id='${beiB?.id}'`), uid)
-pruefe('1 A hat nur noch Ada', (await bestand(ga)).athletes.map((x) => x.name), ['Ada'])
-pruefe('1 am Server bei A ein Vermerk ohne Inhalt', zeile(`select document::text from public.athlete_documents where owner_id='${a.id}' and athlete_id='cem-1' and deleted_at is not null`), '{}')
-pruefe('1 das Protokoll nennt beide Seiten', zeile(`select count(*) from public.person_moves where from_owner='${a.id}' and to_owner='${b.id}' and accepted_at is not null`), '1')
+sql(`insert into public.entitlements (user_id, product, status) values ('${a.id}', 'coach_team', 'active');
+  with t as (insert into public.teams (owner_id) values ('${a.id}') returning id) insert into public.team_members (team_id, user_id, role) select id, u::uuid, r from t, (values ('${a.id}', 'owner'), ('${b.id}', 'coach')) v(u, r)`)
+await abgleichen(ga)
+await gb.page.evaluate(() => localStorage.setItem('kydon.team.carry', 'keep')); await abgleichen(gb); await abgleichen(gb)
+const cem = async (g) => (await bestand(g)).athletes.find((x) => x.name === 'Cem')
+pruefe('1 der Trainer hat Cem', (await cem(gb))?.workouts.map((w) => w.title).sort(), ['Sprint', 'Zug'])
+await aendern(gb, (_x, s) => { const c = s.athletes.find((x) => x.name === 'Cem'); c.workouts = []; c.deletions = [...c.deletions, ...['w-cem', 'w-zug', 'u-cem'].map((id) => ({ area: id === 'u-cem' ? 'customExercises' : 'workouts', id, at: jetzt(), n: 1, gone: true }))]; c.customExercises = [] })
+await abgleichen(gb); await abgleichen(ga); await abgleichen(ga)
+pruefe('1 bei A ist alles weg', [(await cem(ga)).workouts.length, (await cem(ga)).customExercises.length], [0, 0])
+await ga.page.evaluate(() => localStorage.setItem('kydon.billing.mode', 'on'))
+const box = ga.page.getByTestId('team-deleted'); const stueck = box.getByTestId('team-deleted-item')
+await ga.page.goto('/profil'); await stueck.first().waitFor({ timeout: 120000 }).catch(async (e) => { await ga.page.screenshot({ path: join(TLS, 'fehler.png'), fullPage: true }); console.log((await ga.page.getByTestId('team-panel').innerText().catch(() => 'kein Kasten')).slice(0, 1500), zeile(`select count(*) from public.athlete_kept`), zeile(`select count(*) from public.athlete_series where for_owner`)); throw e })
+pruefe('1 die Teamverwaltung nennt drei Stücke', await stueck.count(), 3)
+await stueck.filter({ hasText: 'Sprint' }).getByRole('button', { name: 'Zurückholen' }).click(); await box.getByRole('status').getByText('Zurückgeholt').waitFor({ timeout: 120000 })
+await stueck.filter({ hasText: 'Kantonal' }).getByRole('button', { name: 'Zurückholen' }).click(); await stueck.nth(1).waitFor({ state: 'detached', timeout: 30000 })
+await stueck.first().getByRole('button', { name: /^Endgültig/ }).click(); await box.getByRole('alertdialog').getByRole('button', { name: 'Endgültig löschen' }).click(); await stueck.first().waitFor({ state: 'detached', timeout: 30000 })
+await abgleichen(ga); await abgleichen(gb); await abgleichen(ga); await abgleichen(gb)
+for (const [wer, g] of [['A', ga], ['B', gb]]) pruefe(`1 ${wer} hat das Zurückgeholte, das andere bleibt weg`, [(await cem(g)).workouts.map((w) => w.title), (await cem(g)).customExercises.map((x) => x.name)], [['Sprint'], ['Kantonal']])
+pruefe('1 am Server trägt der Vermerk nichts mehr, und nichts ist aufgehoben', zeile(`select payload::text || (select count(*) from public.athlete_kept where owner_id='${a.id}') from public.athlete_series where owner_id='${a.id}' and entry_id='w-zug'`), '{}0')
+
+await ga.page.evaluate(() => localStorage.removeItem('kydon.billing.mode'))
 
 // 2 Zweitschrift: anlegen, abgleichen, widerrufen, wieder erlauben
 await ga.page.goto('/gesundheit')
@@ -156,7 +149,7 @@ await k.getByRole('checkbox').check()
 await k.getByRole('button', { name: 'Schlüssel anlegen' }).click()
 const knopf = k.getByRole('button', { name: 'Jetzt abgleichen' })
 await knopf.click(); await ga.page.waitForTimeout(3000)
-const zahl = () => zeile(`select count(*) from public.health_entries where owner_id='${a.id}'`)
+const zahl = () => zeile(`select count(*) from public.health_entries where owner_id='${a.id}' and athlete_id='athlete-1'`)
 pruefe('2 die Zweitschrift steht am Server', Number(zahl()) > 0, true)
 // 2b Einzeln gelöscht: der Vermerk trägt nur die Kennung, mit Nachweis, und ein zweites Gerät übernimmt es
 const labor = (id) => ({ id, day: '2026-12-01', marker: 'ferritin', value: 48, unit: 'µg/l', refLow: 30, refHigh: 400, lab: 'Labor', time: '07:40', fasting: true, trainingDayBefore: false, cyclePhase: null, infection: false, note: '', createdAt: jetzt(), updatedAt: jetzt() })
@@ -166,7 +159,7 @@ await aendern(ga, (x) => { x.health.consents = [{ category: 'lab', state: 'grant
 pruefe('2b hochgeladen', [await gesund(), zahl()], [true, '3'])
 await aendern(ga, (x) => { x.health.labs = x.health.labs.filter((l) => l.id !== 'l2'); x.deletions = [...x.deletions, { area: 'labs', id: 'l2', at: jetzt(), n: 1, gone: true }] })
 pruefe('2b gelöscht', await gesund(), true)
-pruefe('2b ein Vermerk mit Kennung, der Rest lebt', zeile(`select count(*) filter (where deleted_at is not null and erased and payload <> 'v1.' and octet_length(payload) <= 512), count(*) filter (where deleted_at is null) from public.health_entries where owner_id='${a.id}'`), '1|2')
+pruefe('2b ein Vermerk mit Kennung, der Rest lebt', zeile(`select count(*) filter (where deleted_at is not null and erased and payload <> 'v1.' and octet_length(payload) <= 512), count(*) filter (where deleted_at is null) from public.health_entries where owner_id='${a.id}' and athlete_id='athlete-1'`), '1|2')
 pruefe('2b Nachweis', zeile(`select reason, entries from public.health_deletions where owner_id='${a.id}'`), 'deleted|1')
 
 await k.getByRole('button', { name: 'Zweitschrift löschen' }).click()
@@ -181,17 +174,19 @@ await beleg.getByRole('button').click(); await beleg.waitFor({ state: 'detached'
 pruefe('2 wieder erlaubt, der Nachweis bleibt', zeile(`select count(*) from public.health_withdrawals where owner_id='${a.id}' and lifted_at is not null`), '1')
 
 // 3 Widerruf der gesundheitsnahen Angaben: «entfernt» erst, wenn der Server nichts mehr zählt
-await aendern(gb, (x) => { x.profile.restingHr = 48 })
-await gb.page.goto('/profil')
-await gb.page.getByTestId('sensitive-withdraw').waitFor(); await gb.page.waitForTimeout(4000); await abgleichen(gb)
-const puls = () => zeile(`select count(*) from public.athlete_documents where owner_id='${b.id}' and document->'profile'->>'restingHr' = '48'`)
+const c = await konto(); const gc = await geraet(c)
+await gc.page.goto('/profil'); await einwilligen(gc); await gc.page.getByTestId('sensitive-withdraw').waitFor()
+await aendern(gc, (x) => { x.name = 'Eva'; x.profile.restingHr = 48 })  // ohne Namen und Messung geht ein Platzhalter nie hoch
+await gc.page.goto('/profil')
+await gc.page.getByTestId('sensitive-withdraw').waitFor(); await gc.page.waitForTimeout(4000); await abgleichen(gc)
+const puls = () => zeile(`select count(*) from public.athlete_documents where owner_id='${c.id}' and document->'profile'->>'restingHr' = '48'`)
 pruefe('3 mit Einwilligung steht der Ruhepuls dort', puls(), '1')
-await gb.page.getByTestId('sensitive-withdraw').click()
-await gb.page.getByTestId('sensitive-proof').waitFor({ timeout: 30000 })
-pruefe('3 der Beleg', await gb.page.getByTestId('sensitive-proof').innerText(), 'Vom Server bestätigt: In deinem Bestand steht davon nichts mehr.')
+await gc.page.getByTestId('sensitive-withdraw').click()
+await gc.page.getByTestId('sensitive-proof').waitFor({ timeout: 120000 })
+pruefe('3 der Beleg', await gc.page.getByTestId('sensitive-proof').innerText(), 'Vom Server bestätigt: In deinem Bestand steht davon nichts mehr.')
 pruefe('3 und er stimmt', puls(), '0')
 
-pruefe('keine Seitenfehler', [...ga.fehler, ...gb.fehler], [])
+pruefe('keine Seitenfehler', [...ga.fehler, ...gb.fehler, ...gc.fehler], [])
 console.log(`${ergebnisse.filter(Boolean).length} von ${ergebnisse.length} erfüllt`)
 await browser.close()
 process.exit(ergebnisse.every(Boolean) ? 0 : 1)

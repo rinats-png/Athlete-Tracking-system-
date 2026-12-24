@@ -1478,7 +1478,7 @@
     },
     "self": {
       "title": "Which entry in the team are you?",
-      "body": "This decides who your health data and withdrawals of consent belong to. Your answer applies on this device, and you can correct it later. If you are not sure, leave the question open and ask your team.",
+      "body": "This decides who your health details and withdrawals are assigned to. You cannot change the answer yourself afterwards, only report that it is wrong. If you are not sure, leave the question open and clarify it in the team.",
       "since": "created on {{date}}",
       "nobody": "None of these",
       "confirm": "Save answer",
@@ -1486,7 +1486,9 @@
       "is": "Your entry in the team: {{name}}",
       "isNobody": "There is no entry for you in the team.",
       "wrong": "This is wrong",
-      "wrongHint": "If this is wrong, KYDON pauses the sync of your health data and asks again. What is on this device is kept: with your answer it moves to the right entry, or to your profile as a backup. Then check whether any of it belongs to someone else. Other devices have to be corrected there."
+      "wrongHint": "If this is wrong, KYDON stops syncing your health data on this device. Only the operator can correct it, after checking who you are. Nothing is lost on this device.",
+      "disputed": "You said this is wrong. Syncing of your health data is on hold on this device: nothing is sent, fetched or deleted, and withdrawals wait too.",
+      "right": "It is right after all"
     },
     "key": {
       "title": "Key and second copy",
@@ -1785,7 +1787,30 @@
     "selfCarry": "If you bring your data along, the team will also see your own profile.",
     "removeTitle": "Delete people permanently",
     "removeHint": "Only you as the owner can delete people from the team’s data. To hide someone, the archive is enough.",
-    "removePick": "Choose a person"
+    "removePick": "Choose a person",
+    "deleted": {
+      "title": "Deleted by coaches",
+      "hint": "Training entries, results, tests and plans a coach deletes from the team’s data are kept for you as the owner for {{count}} days. Free text, photos and health details are not kept: they are gone immediately.",
+      "unread": "Could not check whether anything is here.",
+      "retry": "Check again",
+      "entry": "Entry",
+      "dates": "Deleted on {{from}}, kept until {{until}}",
+      "hidden": "This includes health-related details. Without your consent KYDON does not show them here.",
+      "waits": "This belongs to an entry that is itself deleted. Restore that one first.",
+      "restore": "Restore",
+      "restoreAll": "Restore everything",
+      "finalize": "Delete for good …",
+      "finalizeAll": "Delete everything for good …",
+      "ask": "The content is deleted immediately and cannot be restored afterwards.",
+      "askAll": "Everything coaches deleted for this person is removed immediately and cannot be restored afterwards.",
+      "restored": "Restored. Anything entered in the meantime is unchanged.",
+      "finalized": "Deleted for good.",
+      "none": "There was nothing left here. Nothing was changed.",
+      "gone": "This person is deleted. Restoring only works once they are back.",
+      "failed": "No clear answer from the server. Check what is still listed below before you try again.",
+      "more": "More, not shown here: {{count}}",
+      "pages": "There is more. The rest appears once you have decided here."
+    }
   },
   "metric": {
     "algorithm": "Calculation: {{algorithm}} · version {{version}}",
@@ -8212,28 +8237,42 @@
     "offer": "Push has been off on this device since you signed out here. You can also turn it on later under “Reminders”.",
     "offerLater": "Not now"
   },
-  "personMove": {
+  "wrongPerson": {
     "title": "Person in the wrong account",
-    "intro": "A person moves only if both accounts agree. Nothing is ever merged, and the new account can return the person the same way.",
+    "intro": "Is someone listed here who belongs in another account? Only the operator can correct this, after checking identity and permission. The app does not move or merge anyone.",
+    "open": "No access to the other account? Report",
+    "pauseHint": "Stop syncing first. This device then changes nothing more in the account until it is resolved. Nothing is deleted, and measuring keeps working.",
+    "pause": "Stop syncing on this device",
+    "paused": "Syncing is switched off on this device. The copy in the account stays as it is. Switch it back on above in the sync section once this is resolved.",
+    "pick": "Choose person",
+    "report": "Send these details to the operator. They contain no name and nothing about health. The operator will get back to you to check your identity and permission.",
+    "subject": "Wrong person assignment",
+    "account": "Account identifier: {{id}}",
+    "person": "Person identifier: {{id}}",
+    "copy": "Copy details",
+    "copied": "Copied.",
+    "mail": "Write an e-mail",
+    "contact": "Contact in the imprint"
+  },
+  "personMove": {
+    "intro": "If both accounts are available, request the move here: the current account provides a code, the right one files the request. The operator then checks and decides. Until then nothing changes.",
     "offerTitle": "Hand over from this account",
     "pick": "Choose a person",
     "health": "Health details do not move. After the move the person disappears from this account’s devices: export what you want to keep first.",
     "dropHealth": "Delete this person’s health details on the server in the process. Without this tick the move stops while any are stored there.",
     "offer": "Create code",
-    "codeHint": "Give this code only to the right account. It works once, until {{date}}. Nothing changes until it is accepted.",
+    "codeHint": "Give the code only to the right account. It works once, until {{date}}. Nothing changes until the operator has decided.",
     "cancel": "Withdraw offer",
-    "acceptTitle": "Take into this account",
     "code": "Code from the other account",
     "look": "Preview",
-    "found": "“{{name}}”, training entries: {{count}}. Only take the person if they belong in this account.",
-    "accept": "Take into this account",
-    "done": "“{{name}}” now belongs to this account.",
+    "found": "“{{name}}”, training entries: {{count}}. Request the move only if this person belongs in this account.",
+    "done": "Requested: “{{name}}”. The operator is now checking. Nothing has moved yet.",
     "problem": {
       "sync": "Sync must first finish with nothing open. Nothing was changed.",
       "gone": "This person is no longer there. Nothing was changed.",
       "code": "The code is wrong, expired or already used.",
       "same": "This is your own offer. The code belongs in the other account.",
-      "team": "You are working in a team’s data. Only someone working in their own data can take a person.",
+      "team": "You are working in a team’s data. Only someone working in their own data can request this.",
       "person": "The same person is already here. Nothing is merged: first decide which entry counts.",
       "health": "The other account still holds health details for this person. Someone there must decide whether to delete them.",
       "held": "Something about this person is still undecided in the other account. It must be settled there first.",
@@ -8242,7 +8281,19 @@
       "unavailable": "The server does not offer this yet. Nothing was changed.",
       "failed": "No clear answer from the server. Sync and check before you try again."
     },
-    "onlyHere": "After that the person exists only in this account. If it is deleted, they are gone everywhere.",
-    "sensitive": "This person’s data includes health-related details. You can accept only if you consent for this account."
+    "onlyHere": "After the move the person exists only in this account. If it is deleted, they are gone everywhere.",
+    "sensitive": "This person’s data includes health-related details. You can request the move only if you consent for this account.",
+    "requestTitle": "Request for this account",
+    "request": "Request the move",
+    "status": "Moves",
+    "someone": "Person from another account",
+    "takeBack": "Withdraw",
+    "state": {
+      "offered": "Code created, valid until {{date}}",
+      "waiting": "waiting for the operator’s check, until {{date}} at the latest",
+      "moved": "moved",
+      "rejected": "rejected, nothing was changed",
+      "expired": "expired without a decision, nothing was changed"
+    }
   }
 }

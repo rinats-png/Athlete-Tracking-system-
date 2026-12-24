@@ -66,4 +66,6 @@ export function beantworteFehlende(athleteId: string, holen: boolean, umgestellt
 export { storedText } from '../src/lib/store/localStore'
 export { dropHealthOnServer } from '../src/lib/supabase/healthSync'
 export { allowHealth, readHealthProof } from '../src/lib/supabase/healthWithdrawal'
-export { acceptPerson, offerPerson, previewMove } from '../src/lib/supabase/personMove'
+export { moveState, previewMove, requestPerson } from '../src/lib/supabase/personMove'
+export { answerSelf } from '../src/lib/supabase/healthSelf'
+export { decideTrainerDeleted, readTrainerDeleted } from '../src/lib/supabase/trainerDeleted'

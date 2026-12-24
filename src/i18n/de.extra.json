@@ -1478,7 +1478,7 @@
     },
     "self": {
       "title": "Welcher Eintrag im Team bist du?",
-      "body": "Danach richtet sich, wem deine Gesundheitsangaben und Widerrufe zugeordnet werden. Deine Antwort gilt auf diesem Gerät, und du kannst sie später berichtigen. Bist du nicht sicher, lass die Frage offen und kläre es im Team.",
+      "body": "Danach richtet sich, wem deine Gesundheitsangaben und Widerrufe zugeordnet werden. Selbst ändern kannst du die Antwort danach nicht, nur melden, dass sie nicht stimmt. Bist du nicht sicher, lass die Frage offen und kläre es im Team.",
       "since": "angelegt am {{date}}",
       "nobody": "Keiner davon",
       "confirm": "Antwort speichern",
@@ -1486,7 +1486,9 @@
       "is": "Dein Eintrag im Team: {{name}}",
       "isNobody": "Im Team gibt es keinen Eintrag für dich.",
       "wrong": "Das stimmt nicht",
-      "wrongHint": "Stimmt das nicht, hält KYDON den Abgleich deiner Gesundheitsdaten an und fragt neu. Was auf diesem Gerät liegt, bleibt erhalten und geht mit deiner Antwort zum richtigen Eintrag oder als Sicherung ins Profil. Sieh danach nach, ob etwas dabei ist, das jemand anderem gehört. Andere Geräte musst du dort selbst berichtigen."
+      "wrongHint": "Stimmt das nicht, hält KYDON den Abgleich deiner Gesundheitsdaten auf diesem Gerät an. Berichtigen kann es nur der Betreiber, nachdem er geprüft hat, wer du bist. Auf diesem Gerät geht nichts verloren.",
+      "disputed": "Du hast gesagt, dass das nicht stimmt. Der Abgleich deiner Gesundheitsdaten ruht auf diesem Gerät: Nichts wird gesendet, geholt oder gelöscht, auch Widerrufe warten.",
+      "right": "Es stimmt doch"
     },
     "key": {
       "title": "Schlüssel und Zweitschrift",
@@ -1785,7 +1787,30 @@
     "selfCarry": "Nimmst du deinen Bestand mit, sieht das Team auch dein eigenes Profil.",
     "removeTitle": "Personen endgültig löschen",
     "removeHint": "Nur du als Inhaber kannst Personen aus dem Teambestand löschen. Zum Ausblenden genügt das Archiv.",
-    "removePick": "Person wählen"
+    "removePick": "Person wählen",
+    "deleted": {
+      "title": "Von Trainern gelöscht",
+      "hint": "Trainingseinträge, Ergebnisse, Tests und Pläne, die ein Trainer im Teambestand löscht, bleiben {{count}} Tage für dich als Inhaber aufgehoben. Freitext, Fotos und Gesundheitsangaben werden nicht aufbewahrt: Sie sind sofort weg.",
+      "unread": "Ob hier etwas liegt, liess sich nicht nachsehen.",
+      "retry": "Noch einmal nachsehen",
+      "entry": "Eintrag",
+      "dates": "Gelöscht am {{from}}, aufgehoben bis {{until}}",
+      "hidden": "Dazu gehören gesundheitsnahe Angaben. Ohne deine Einwilligung zeigt KYDON sie hier nicht.",
+      "waits": "Das gehört zu einem Eintrag, der selbst gelöscht ist. Hol zuerst diesen zurück.",
+      "restore": "Zurückholen",
+      "restoreAll": "Alles zurückholen",
+      "finalize": "Endgültig löschen …",
+      "finalizeAll": "Alles endgültig löschen …",
+      "ask": "Der Inhalt wird sofort gelöscht und lässt sich danach nicht mehr zurückholen.",
+      "askAll": "Alles, was Trainer bei dieser Person gelöscht haben, wird sofort gelöscht und lässt sich danach nicht mehr zurückholen.",
+      "restored": "Zurückgeholt. Was inzwischen neu eingetragen wurde, ist unverändert.",
+      "finalized": "Endgültig gelöscht.",
+      "none": "Hier war nichts mehr. Es ist nichts geändert.",
+      "gone": "Diese Person ist gelöscht. Zurückholen geht erst, wenn sie wieder da ist.",
+      "failed": "Keine klare Antwort vom Server. Sieh nach, was unten noch steht, bevor du es noch einmal versuchst.",
+      "more": "Weitere, hier nicht gezeigt: {{count}}",
+      "pages": "Es gibt noch mehr. Der Rest erscheint, sobald du hier entschieden hast."
+    }
   },
   "metric": {
     "algorithm": "Rechnung: {{algorithm}} · Fassung {{version}}",
@@ -8212,28 +8237,42 @@
     "offer": "Push ist auf diesem Gerät aus, seit du dich hier abgemeldet hast. Einschalten kannst du es auch später unter «Erinnerungen».",
     "offerLater": "Nicht jetzt"
   },
-  "personMove": {
+  "wrongPerson": {
     "title": "Person im falschen Konto",
-    "intro": "Eine Person zieht nur um, wenn beide Konten zustimmen. Zusammengeführt wird nie, und das neue Konto kann sie auf demselben Weg zurückgeben.",
+    "intro": "Steht hier jemand, der in ein anderes Konto gehört? Berichtigen kann das nur der Betreiber, nachdem er Identität und Berechtigung geprüft hat. Die App hängt niemanden um und führt niemanden zusammen.",
+    "open": "Kein Zugang zum anderen Konto? Melden",
+    "pauseHint": "Halte zuerst den Abgleich an. Dann ändert dieses Gerät im Konto nichts mehr, bis es geklärt ist. Gelöscht wird dabei nichts, und Messen geht weiter.",
+    "pause": "Abgleich auf diesem Gerät anhalten",
+    "paused": "Der Abgleich ist auf diesem Gerät ausgeschaltet. Die Kopie im Konto bleibt, wie sie ist. Schalte ihn oben unter «Abgleich mit dem Konto» wieder ein, wenn es geklärt ist.",
+    "pick": "Person wählen",
+    "report": "Schick dem Betreiber diese Angaben. Sie enthalten keinen Namen und nichts zur Gesundheit. Er fragt zurück, um deine Identität und Berechtigung zu prüfen.",
+    "subject": "Falsche Personenzuordnung",
+    "account": "Kennung des Kontos: {{id}}",
+    "person": "Kennung der Person: {{id}}",
+    "copy": "Angaben kopieren",
+    "copied": "Kopiert.",
+    "mail": "E-Mail schreiben",
+    "contact": "Kontakt im Impressum"
+  },
+  "personMove": {
+    "intro": "Haben beide Konten Zugang, beantragt ihr den Umzug hier: Das bisherige Konto gibt einen Code, das richtige stellt den Antrag. Danach prüft und entscheidet der Betreiber. Bis dahin ändert sich nichts.",
     "offerTitle": "Aus diesem Konto abgeben",
     "pick": "Person wählen",
     "health": "Gesundheitsangaben ziehen nicht mit. Nach dem Umzug verschwindet die Person von den Geräten dieses Kontos: Exportiere vorher, was du behalten willst.",
     "dropHealth": "Die Gesundheitsangaben dieser Person am Server dabei löschen. Ohne diesen Haken hält der Umzug an, solange dort welche liegen.",
     "offer": "Code erstellen",
-    "codeHint": "Gib den Code nur dem richtigen Konto. Er gilt einmal, bis {{date}}. Bis zur Annahme ändert sich nichts.",
+    "codeHint": "Gib den Code nur dem richtigen Konto. Er gilt einmal, bis {{date}}. Solange der Betreiber nicht entschieden hat, ändert sich nichts.",
     "cancel": "Angebot zurückziehen",
-    "acceptTitle": "In dieses Konto übernehmen",
     "code": "Code aus dem anderen Konto",
     "look": "Ansehen",
-    "found": "«{{name}}», Trainingseinträge: {{count}}. Übernimm die Person nur, wenn sie in dieses Konto gehört.",
-    "accept": "In dieses Konto übernehmen",
-    "done": "«{{name}}» gehört jetzt zu diesem Konto.",
+    "found": "«{{name}}», Trainingseinträge: {{count}}. Beantrage den Umzug nur, wenn die Person in dieses Konto gehört.",
+    "done": "Beantragt: «{{name}}». Der Betreiber prüft jetzt. Es ist noch nichts umgezogen.",
     "problem": {
       "sync": "Erst muss der Abgleich ohne offene Punkte durchlaufen. Es ist nichts geändert.",
       "gone": "Diese Person steht nicht mehr dort. Es ist nichts geändert.",
       "code": "Der Code ist falsch, abgelaufen oder verbraucht.",
       "same": "Das ist dein eigenes Angebot. Der Code gehört ins andere Konto.",
-      "team": "Du arbeitest im Bestand eines Teams. Übernehmen kann eine Person nur, wer im eigenen Bestand arbeitet.",
+      "team": "Du arbeitest im Bestand eines Teams. Beantragen kann nur, wer im eigenen Bestand arbeitet.",
       "person": "Dieselbe Person steht hier schon. Es wird nichts zusammengeführt: Entscheide zuerst, welcher Eintrag gilt.",
       "health": "Im anderen Konto liegen noch Gesundheitsangaben zu dieser Person. Dort muss jemand entscheiden, ob sie gelöscht werden.",
       "held": "Im anderen Konto ist zu dieser Person noch etwas unentschieden. Das muss dort zuerst geklärt werden.",
@@ -8242,7 +8281,19 @@
       "unavailable": "Der Server bietet diesen Weg noch nicht an. Es ist nichts geändert.",
       "failed": "Keine klare Antwort vom Server. Gleiche ab und sieh nach, bevor du es noch einmal versuchst."
     },
-    "onlyHere": "Danach steht die Person nur noch in diesem Konto. Wird es gelöscht, gibt es sie nirgends mehr.",
-    "sensitive": "Zu dieser Person gehören gesundheitsnahe Angaben. Annehmen geht nur, wenn du für dieses Konto einwilligst."
+    "onlyHere": "Nach dem Umzug steht die Person nur noch in diesem Konto. Wird es gelöscht, gibt es sie nirgends mehr.",
+    "sensitive": "Zu dieser Person gehören gesundheitsnahe Angaben. Beantragen geht nur, wenn du für dieses Konto einwilligst.",
+    "requestTitle": "Für dieses Konto beantragen",
+    "request": "Umzug beantragen",
+    "status": "Umzüge",
+    "someone": "Person aus einem anderen Konto",
+    "takeBack": "Zurückziehen",
+    "state": {
+      "offered": "Code erstellt, gilt bis {{date}}",
+      "waiting": "wartet auf die Prüfung des Betreibers, längstens bis {{date}}",
+      "moved": "umgezogen",
+      "rejected": "abgelehnt, es ist nichts geändert",
+      "expired": "abgelaufen ohne Entscheid, es ist nichts geändert"
+    }
   }
 }

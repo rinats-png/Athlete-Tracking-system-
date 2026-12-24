@@ -1,43 +1,84 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
-import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { SensitiveConsentSetting } from '@/features/shared/SensitiveConsent'
 import { onSensitiveConsentChange, readSensitiveConsent } from '@/lib/sensitiveConsent'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { useAthleteNames } from '@/features/coach/useAthleteNames'
 import { useLocale } from '@/features/shared/useLocale'
-import { acceptPerson, cancelOffer, offerPerson, previewMove, type MovePreview, type MoveProblem } from '@/lib/supabase/personMove'
+import { formatDate } from '@/lib/format'
+import { cancelOffer, offerPerson, previewMove, readMoves, requestPerson, withdrawRequest, type Move, type MovePreview, type MoveProblem } from '@/lib/supabase/personMove'
 import { storedUser } from '@/lib/supabase/session'
 import { readSyncState } from '@/lib/supabase/syncState'
 import { syncOnce } from '@/lib/supabase/sync'
 
 /**
- * Eine Person steht im falschen Konto (Entscheidung 2 vom 24.12.): beide Seiten stimmen zu. Hier das Angebot mit
- * Einmalcode, im anderen Konto der Name und erst dann das Annehmen. Zusammengeführt wird nie.
+ * Eine Person zieht ins richtige Konto (Entscheidungen vom 24.12.): Das eine Konto gibt einen Code, das andere sieht den Namen und
+ * beantragt. Es entscheidet der Betreiber; bis dahin ändert sich nichts, und beide Seiten können zurückziehen.
  */
-export function PersonMovePanel() {
+export function PersonMove() {
   const { t } = useTranslation()
+  const [open, setOpen] = useState<'offer' | 'request' | null>(null)
+  const [moves, setMoves] = useState<Move[] | null>(null)
+  const load = useCallback(() => void readMoves().catch(() => null).then(setMoves), [])
+  useEffect(load, [load])
   // Im Bestand eines anderen Teams gehört niemand hier diesem Konto.
   const { pool } = readSyncState()
-  const [open, setOpen] = useState<'offer' | 'accept' | null>(null)
   if (pool != null && pool !== storedUser()?.id) return null
   return (
-    <Panel data-testid="person-move">
-      <PanelHeader title={t('personMove.title')} />
-      <div className="space-y-4 px-4 py-3 text-[13px] leading-relaxed">
-        <p className="text-ink-secondary">{t('personMove.intro')}</p>
-        <div className="flex flex-wrap gap-2">
-          {(['offer', 'accept'] as const).map((way) => (
-            <Button key={way} size="sm" variant="outline" aria-expanded={open === way} onClick={() => setOpen(open === way ? null : way)}>
-              {t(`personMove.${way}Title`)}
-            </Button>
-          ))}
-        </div>
-        {open === 'offer' && <Offer />}
-        {open === 'accept' && <Accept />}
+    <div className="space-y-3 border-t border-line pt-3" data-testid="person-move">
+      <p className="text-ink-secondary">{t('personMove.intro')}</p>
+      <div className="flex flex-wrap gap-2">
+        {(['offer', 'request'] as const).map((way) => (
+          <Button key={way} size="sm" variant="outline" aria-expanded={open === way} onClick={() => setOpen(open === way ? null : way)}>
+            {t(`personMove.${way}Title`)}
+          </Button>
+        ))}
       </div>
-    </Panel>
+      {open === 'offer' && <Offer changed={load} />}
+      {open === 'request' && <Request changed={load} />}
+      {moves != null && moves.length > 0 && <Moves moves={moves} changed={load} />}
+    </div>
+  )
+}
+
+/** Was aus den Anträgen wurde. Einen Namen gibt es nur für Personen, die hier stehen. */
+function Moves({ moves, changed }: { moves: Move[]; changed: () => void }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const { athletes } = useAppData()
+  const nameOf = useAthleteNames()
+  const [busy, setBusy] = useState(false)
+  const [problem, setProblem] = useState<MoveProblem | null>(null)
+  const take = async (m: Move) => {
+    setBusy(true)
+    setProblem(null)
+    const r = await (m.mine ? cancelOffer(m.athleteId) : withdrawRequest(m.id)).catch(() => ({ ok: false as const, reason: 'failed' as const }))
+    if (!r.ok && r.reason !== 'same') setProblem(r.reason)
+    setBusy(false)
+    changed()
+  }
+  return (
+    <div className="space-y-2">
+      <p className="label-tag">{t('personMove.status')}</p>
+      <ul className="divide-y divide-line border border-line" data-testid="person-moves">
+        {moves.map((m) => {
+          const here = athletes.find((a) => a.uid === m.personUid)
+          return (
+            <li key={m.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
+              <span>
+                {here ? nameOf(here.id) : t('personMove.someone')}
+                <span className="ml-2 text-[12px] text-ink-muted">{t(`personMove.state.${m.state}`, { date: formatDate(m.until, locale) })}</span>
+              </span>
+              {(m.state === 'waiting' || m.state === 'offered') && (
+                <Button size="sm" variant="ghost" disabled={busy} onClick={() => void take(m)}>{t('personMove.takeBack')}</Button>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+      <Problem reason={problem} />
+    </div>
   )
 }
 
@@ -48,7 +89,7 @@ function Problem({ reason }: { reason: MoveProblem | 'sync' | null }) {
 
 const FIELD = 'min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]'
 
-function Offer() {
+function Offer({ changed }: { changed: () => void }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { athletes, syncTarget } = useAppData()
@@ -83,6 +124,7 @@ function Offer() {
             const r = await cancelOffer(picked)
             if (r.ok || r.reason === 'same') setOffer(null)
             else setProblem(r.reason)
+            changed()
           })}>
             {t('personMove.cancel')}
           </Button>
@@ -94,6 +136,7 @@ function Offer() {
           const r = await offerPerson(picked, drop)
           if (r.ok) setOffer(r)
           else setProblem(r.reason)
+          changed()
         })}>
           {t('personMove.offer')}
         </Button>
@@ -103,9 +146,8 @@ function Offer() {
   )
 }
 
-function Accept() {
+function Request({ changed }: { changed: () => void }) {
   const { t } = useTranslation()
-  const { syncTarget } = useAppData()
   const [code, setCode] = useState('')
   const [found, setFound] = useState<MovePreview | null>(null)
   const [done, setDone] = useState<string | null>(null)
@@ -147,7 +189,7 @@ function Accept() {
         </Button>
       )}
       {found && (
-        <div role="alertdialog" aria-label={t('personMove.acceptTitle')} className="space-y-2 border border-line-strong p-3">
+        <div role="alertdialog" aria-label={t('personMove.requestTitle')} className="space-y-2 border border-line-strong p-3">
           <p>{t('personMove.found', { name: found.name || '—', count: found.series })}</p>
           <p className="text-[12px] text-ink-muted">{t('personMove.onlyHere')}</p>
           {asks && (
@@ -158,14 +200,14 @@ function Accept() {
           )}
           <div className="flex flex-wrap gap-2">
             <Button size="sm" variant="primary" disabled={busy || asks} onClick={() => void run(async () => {
-              const r = await acceptPerson(code)
+              const r = await requestPerson(code)
               if (!r.ok) return setProblem(r.reason)
               setDone(found.name || '—')
               setFound(null)
               setCode('')
-              await syncOnce(syncTarget)
+              changed()
             })}>
-              {t('personMove.accept')}
+              {t('personMove.request')}
             </Button>
             <Button size="sm" variant="ghost" disabled={busy} onClick={() => setFound(null)}>{t('actions.cancel')}</Button>
           </div>

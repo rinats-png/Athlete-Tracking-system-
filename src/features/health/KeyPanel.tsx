@@ -8,6 +8,7 @@ import { generatePhrase, isCompletePhrase, normalizePhrase, type HealthKeys } fr
 import { createHealthKey, dropHealthOnServer, keyState, resetHealthKey, syncHealthOnce, unlockHealthKey, type HealthSyncReport, type KeyState } from '@/lib/supabase/healthSync'
 import { allowHealth, readHealthProof, type HealthProof } from '@/lib/supabase/healthWithdrawal'
 import { selfUnknown } from '@/lib/supabase/healthSelf'
+import { readSyncState } from '@/lib/supabase/syncState'
 import { retractShares } from '@/lib/supabase/shareRetraction'
 import { cn } from '@/lib/utils'
 import { MissingQuestion } from './MissingQuestion'
@@ -190,7 +191,7 @@ export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
 
         {state?.state === 'unlocked' && (
           <>
-            {!selfUnknown() ? <SelfStands busy={busy} disputed={refresh} /> : (
+            {!selfUnknown() || readSyncState().selfWrong ? <SelfStands busy={busy} changed={refresh} /> : (
               <>
                 <p role="status" className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]" data-testid="health-self-unknown">
                   {t('health.key.selfUnknown')}

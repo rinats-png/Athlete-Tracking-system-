@@ -176,7 +176,8 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   lebende Zeile mit derselben Bestandskennung weiter als dieselbe Person. Fehlt die Spalte, gleicht die App ohne sie ab.
 - **Widerruf der Zweitschrift** (`supabase/healthWithdrawal.ts`): Der Server führt ihn (`my_health_state`). Gilt einer, liest und schreibt der
   Gesundheitsabgleich nichts, und am Gerät bleibt alles: Fehlende Zeilen heissen dann nicht «gelöscht». Wieder erlaubt wird nur ausdrücklich.
-- **Umzug zwischen Konten** (`supabase/personMove.ts`): anbieten, ansehen, annehmen. Der Server bewegt oder lässt alles; die App führt nie zusammen.
+- **Falsche Personenzuordnung** (`profile/WrongPersonPanel.tsx`, `health/SelfQuestion.tsx`): den Umzug beantragen (`profile/PersonMove.tsx`), melden und den Abgleich anhalten. Umgehängt wird in der App nichts, das tut nur der Betreiber nach seiner Prüfung.
+- **Von Trainern Gelöschtes** (`domain/trainerDeleted.ts`, `supabase/trainerDeleted.ts`, `coach/TeamDeleted.tsx`): Der Inhaber holt es zurück oder löscht es endgültig; danach gleicht das Gerät ab.
 - **Aufgehobenes** (`domain/heldEntries.ts`, `athlete_series_held`): Was eine ältere App an einer neueren Zeile ändern
   wollte oder was der Server keiner Person sicher zuordnen kann, liest jeder Lauf und fragt je Eintrag. Der Vermerk
   geht erst, wenn die Antwort im Konto steht. `athlete_series_settled` ist für Nutzer gesperrt; der Server führt sie selbst.

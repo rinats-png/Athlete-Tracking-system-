@@ -48,7 +48,7 @@ import { hasStoredSession } from '@/lib/supabase/session'
 import type { QuarantineEntry } from '@/lib/store/schema'
 
 const RepairedNotice = lazy(() => import('@/features/dashboard/RepairedNotice').then((m) => ({ default: m.RepairedNotice })))
-const PersonMovePanel = lazy(() => import('./PersonMovePanel').then((m) => ({ default: m.PersonMovePanel })))
+const WrongPersonPanel = lazy(() => import('./WrongPersonPanel').then((m) => ({ default: m.WrongPersonPanel })))
 const RestoreSheet = lazy(() => import('./RestoreSheet').then((m) => ({ default: m.RestoreSheet })))
 
 export function ProfileScreen() {
@@ -567,7 +567,7 @@ export function ProfileScreen() {
           <AccountPanel />
 
           <SyncPanel />
-          {mode !== 'demo' && hasStoredSession() && <LoadablePart><PersonMovePanel /></LoadablePart>}
+          {mode !== 'demo' && hasStoredSession() && <LoadablePart><WrongPersonPanel /></LoadablePart>}
 
           <CoachSettings locale={locale} />
 

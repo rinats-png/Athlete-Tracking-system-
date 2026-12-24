@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
@@ -32,6 +32,9 @@ import { storedUser } from '@/lib/supabase/session'
 import { SyncAfterDelete } from '@/features/shared/SyncAfterDelete'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
 
+/** Auch ohne Team zu sehen: Wer es auflöst, soll danach noch zurückholen können. */
+const TeamDeleted = lazy(() => import('./TeamDeleted').then((m) => ({ default: m.TeamDeleted })))
+
 /**
  * Ein Team: mehrere Trainer, ein Bestand.
  *
@@ -60,6 +63,11 @@ export function TeamPanel() {
       <div className="space-y-4 px-4 py-4 text-[13px] leading-relaxed">
         {coach.team && <ResumeSync />}
         {coach.team ? coach.team.role === 'owner' ? <OwnerView /> : <MemberView /> : <NoTeamView />}
+        {coach.team?.role !== 'coach' && (
+          <Suspense fallback={null}>
+            <TeamDeleted />
+          </Suspense>
+        )}
       </div>
     </Panel>
   )

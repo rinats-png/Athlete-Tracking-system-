@@ -1478,7 +1478,7 @@
     },
     "self": {
       "title": "Quelle fiche de l'équipe est la tienne ?",
-      "body": "Cela détermine à qui sont rattachés tes données de santé et tes retraits de consentement. Ta réponse vaut sur cet appareil et tu peux la corriger plus tard. En cas de doute, laisse la question ouverte et renseigne-toi auprès de l'équipe.",
+      "body": "Cela détermine à qui vos données de santé et vos retraits sont attribués. Vous ne pourrez pas modifier la réponse vous-même ensuite, seulement signaler qu’elle est fausse. En cas de doute, laissez la question ouverte et clarifiez-la dans l’équipe.",
       "since": "créée le {{date}}",
       "nobody": "Aucune de ces fiches",
       "confirm": "Enregistrer la réponse",
@@ -1486,7 +1486,9 @@
       "is": "Ta fiche dans l'équipe : {{name}}",
       "isNobody": "Il n'y a pas de fiche pour toi dans l'équipe.",
       "wrong": "C'est faux",
-      "wrongHint": "Si c'est faux, KYDON suspend la synchronisation de tes données de santé et repose la question. Ce qui se trouve sur cet appareil est conservé : avec ta réponse, cela passe à la bonne fiche, ou dans ton profil comme sauvegarde. Vérifie ensuite si une partie appartient à quelqu'un d'autre. Les autres appareils doivent être corrigés sur place."
+      "wrongHint": "Si c’est faux, KYDON suspend la synchronisation de vos données de santé sur cet appareil. Seul l’exploitant peut corriger, après avoir vérifié votre identité. Rien n’est perdu sur cet appareil.",
+      "disputed": "Vous avez indiqué que c’est faux. La synchronisation de vos données de santé est suspendue sur cet appareil : rien n’est envoyé, récupéré ni supprimé, et les retraits attendent aussi.",
+      "right": "C’est finalement correct"
     },
     "key": {
       "title": "Clé et seconde copie",
@@ -1785,7 +1787,30 @@
     "selfCarry": "Si tu emportes tes données, l’équipe verra aussi ton propre profil.",
     "removeTitle": "Supprimer définitivement des personnes",
     "removeHint": "Toi seul, en tant que propriétaire, peux supprimer des personnes des données de l’équipe. Pour masquer quelqu’un, l’archive suffit.",
-    "removePick": "Choisir une personne"
+    "removePick": "Choisir une personne",
+    "deleted": {
+      "title": "Supprimé par des entraîneurs",
+      "hint": "Les entrées d’entraînement, résultats, tests et plans qu’un entraîneur supprime dans les données de l’équipe restent conservés {{count}} jours pour vous, le propriétaire. Les textes libres, photos et données de santé ne sont pas conservés : ils disparaissent immédiatement.",
+      "unread": "Impossible de vérifier s’il y a quelque chose ici.",
+      "retry": "Vérifier à nouveau",
+      "entry": "Entrée",
+      "dates": "Supprimé le {{from}}, conservé jusqu’au {{until}}",
+      "hidden": "Des données proches de la santé en font partie. Sans votre consentement, KYDON ne les affiche pas ici.",
+      "waits": "Cela appartient à une entrée elle-même supprimée. Récupérez-la d’abord.",
+      "restore": "Récupérer",
+      "restoreAll": "Tout récupérer",
+      "finalize": "Supprimer définitivement…",
+      "finalizeAll": "Tout supprimer définitivement…",
+      "ask": "Le contenu est supprimé immédiatement et ne pourra plus être récupéré.",
+      "askAll": "Tout ce que des entraîneurs ont supprimé pour cette personne est effacé immédiatement et ne pourra plus être récupéré.",
+      "restored": "Récupéré. Ce qui a été saisi entre-temps est inchangé.",
+      "finalized": "Supprimé définitivement.",
+      "none": "Il n’y avait plus rien ici. Rien n’a été modifié.",
+      "gone": "Cette personne est supprimée. La récupération n’est possible que si elle est de retour.",
+      "failed": "Pas de réponse claire du serveur. Vérifiez ce qui figure encore ci-dessous avant de réessayer.",
+      "more": "Autres, non affichés ici : {{count}}",
+      "pages": "Il y en a d’autres. Le reste apparaît dès que vous avez décidé ici."
+    }
   },
   "metric": {
     "algorithm": "Calcul : {{algorithm}} · version {{version}}",
@@ -8212,28 +8237,42 @@
     "offer": "Le push est désactivé sur cet appareil depuis que tu t’y es déconnecté. Tu peux aussi l’activer plus tard sous « Rappels ».",
     "offerLater": "Pas maintenant"
   },
-  "personMove": {
+  "wrongPerson": {
     "title": "Personne dans le mauvais compte",
-    "intro": "Une personne ne change de compte que si les deux comptes sont d’accord. Rien n’est jamais fusionné, et le nouveau compte peut la rendre de la même façon.",
+    "intro": "Une personne figurant ici appartient à un autre compte ? Seul l’exploitant peut corriger, après avoir vérifié l’identité et l’autorisation. L’application ne déplace ni ne fusionne personne.",
+    "open": "Pas d’accès à l’autre compte ? Signaler",
+    "pauseHint": "Suspendez d’abord la synchronisation. Cet appareil ne modifie alors plus rien dans le compte jusqu’à ce que ce soit réglé. Rien n’est supprimé et vous pouvez continuer à mesurer.",
+    "pause": "Suspendre la synchronisation sur cet appareil",
+    "paused": "La synchronisation est désactivée sur cet appareil. La copie dans le compte reste telle quelle. Réactivez-la plus haut, dans la section de synchronisation, une fois la question réglée.",
+    "pick": "Choisir une personne",
+    "report": "Envoyez ces indications à l’exploitant. Elles ne contiennent ni nom ni donnée de santé. Il reviendra vers vous pour vérifier votre identité et votre autorisation.",
+    "subject": "Mauvaise attribution d’une personne",
+    "account": "Identifiant du compte : {{id}}",
+    "person": "Identifiant de la personne : {{id}}",
+    "copy": "Copier les indications",
+    "copied": "Copié.",
+    "mail": "Écrire un e-mail",
+    "contact": "Contact dans les mentions légales"
+  },
+  "personMove": {
+    "intro": "Si les deux comptes sont accessibles, demandez le transfert ici : le compte actuel donne un code, le bon compte dépose la demande. L’exploitant vérifie ensuite et décide. D’ici là, rien ne change.",
     "offerTitle": "Céder depuis ce compte",
     "pick": "Choisir une personne",
     "health": "Les données de santé ne suivent pas. Après le transfert, la personne disparaît des appareils de ce compte : exportez d’abord ce que vous voulez garder.",
     "dropHealth": "Supprimer en même temps les données de santé de cette personne sur le serveur. Sans cette case, le transfert s’arrête tant qu’il y en a.",
     "offer": "Créer un code",
-    "codeHint": "Ne donnez ce code qu’au bon compte. Il sert une fois, jusqu’au {{date}}. Rien ne change avant l’acceptation.",
+    "codeHint": "Ne donnez le code qu’au bon compte. Il est valable une fois, jusqu’au {{date}}. Rien ne change tant que l’exploitant n’a pas décidé.",
     "cancel": "Retirer l’offre",
-    "acceptTitle": "Reprendre dans ce compte",
     "code": "Code de l’autre compte",
     "look": "Voir",
-    "found": "« {{name}} », entrées d’entraînement : {{count}}. Ne reprenez la personne que si elle relève de ce compte.",
-    "accept": "Reprendre dans ce compte",
-    "done": "« {{name}} » relève maintenant de ce compte.",
+    "found": "« {{name}} », entrées d’entraînement : {{count}}. Ne demandez le transfert que si cette personne appartient à ce compte.",
+    "done": "Demandé : « {{name}} ». L’exploitant vérifie à présent. Rien n’a encore été transféré.",
     "problem": {
       "sync": "La synchronisation doit d’abord aboutir sans point ouvert. Rien n’a été modifié.",
       "gone": "Cette personne n’y est plus. Rien n’a été modifié.",
       "code": "Le code est faux, expiré ou déjà utilisé.",
       "same": "C’est votre propre offre. Le code est destiné à l’autre compte.",
-      "team": "Vous travaillez dans les données d’une équipe. Seul un compte travaillant dans ses propres données peut reprendre une personne.",
+      "team": "Vous travaillez dans les données d’une équipe. Seule une personne travaillant dans ses propres données peut faire la demande.",
       "person": "La même personne est déjà ici. Rien n’est fusionné : décidez d’abord quelle fiche vaut.",
       "health": "L’autre compte contient encore des données de santé de cette personne. Quelqu’un doit y décider de leur suppression.",
       "held": "Dans l’autre compte, un point concernant cette personne reste à décider. Il faut d’abord le régler là-bas.",
@@ -8242,7 +8281,19 @@
       "unavailable": "Le serveur ne propose pas encore cette fonction. Rien n’a été modifié.",
       "failed": "Pas de réponse claire du serveur. Synchronisez et vérifiez avant de réessayer."
     },
-    "onlyHere": "Ensuite, la personne n’existe plus que dans ce compte. S’il est supprimé, elle n’existe plus nulle part.",
-    "sensitive": "Des données proches de la santé font partie de cette personne. Vous ne pouvez accepter qu’en consentant pour ce compte."
+    "onlyHere": "Après le transfert, la personne n’existe plus que dans ce compte. S’il est supprimé, elle n’existe plus nulle part.",
+    "sensitive": "Des données proches de la santé font partie de cette personne. Vous ne pouvez faire la demande qu’en consentant pour ce compte.",
+    "requestTitle": "Demander pour ce compte",
+    "request": "Demander le transfert",
+    "status": "Transferts",
+    "someone": "Personne d’un autre compte",
+    "takeBack": "Retirer",
+    "state": {
+      "offered": "Code créé, valable jusqu’au {{date}}",
+      "waiting": "en attente de la vérification de l’exploitant, au plus tard le {{date}}",
+      "moved": "transférée",
+      "rejected": "refusé, rien n’a été modifié",
+      "expired": "expiré sans décision, rien n’a été modifié"
+    }
   }
 }

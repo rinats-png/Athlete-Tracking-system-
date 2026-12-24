@@ -310,7 +310,7 @@ export class Geraet {
     return this.cache[1]!
   }
 
-  private readonly target = {
+  readonly target = {
     read: () => this.data,
     write: (next: StoredData) => this.put(next),
     switchPool: () => void this.put(this.k.emptyData()),

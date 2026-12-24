@@ -63,11 +63,23 @@ test('Zuordnung bestritten: der Gesundheitsabgleich ruht, auch nach einem Neusta
   expect(server.health).toEqual(vorher)
 })
 
+/** Die geprüfte Antwort des Betreibers. Wie sie auf das Gerät kommt, ist am Server noch offen; geprüft wird, was sie dort bewirkt. */
+const geprueft = async (g: Geraet, id: string | null) => g.k.answerSelf((await g.k.getSupabase())!, USER, g.target, id)
+
+test('Bestritten: selbst umhängen geht nicht, auch nicht mit «niemand davon»', async () => {
+  const { server, b } = await falsch()
+  const vorher = [structuredClone(server.health), JSON.stringify(b.data)]
+  await b.k.disputeSelf()
+  for (const id of ['x1', 'athlete-1', null]) expect(await b.binIch(id)).toBe(false)
+  expect(b.k.nebenwege.selfUnknown()).toBe(true)
+  expect([server.health, JSON.stringify(b.data)]).toEqual(vorher)
+})
+
 test('Berichtigt: die Angaben gehen zum richtigen Eintrag, beim anderen bleibt nichts, und keine Kennung ändert sich', async () => {
   const { server, b } = await falsch()
   const kennungen = server.documents.map((d) => d.person_uid)
   await b.k.disputeSelf()
-  expect(await b.binIch('x1')).toBe(true)
+  expect(await geprueft(b, 'x1')).toBe(true)
   expect(labs(b, 'x1')).toEqual(['adas'])
   expect(b.athlete('x2')!.health).toMatchObject({ consents: [], labs: [] })
   for (let i = 0; i < 2; i++) { await lauf(b); expect((await b.syncHealth(key)).ok).toBe(true) }
@@ -86,7 +98,7 @@ test('Berichtigt: die Angaben gehen zum richtigen Eintrag, beim anderen bleibt n
 test('Berichtigt mit «niemand davon»: auf dem Gerät liegt es als Sicherung, im Konto bleibt es, und die Kennung ordnet nicht wieder zu', async () => {
   const { server, b } = await falsch()
   await b.k.disputeSelf()
-  expect(await b.binIch(null)).toBe(true)
+  expect(await geprueft(b, null)).toBe(true)
   for (let i = 0; i < 2; i++) { await lauf(b); expect((await b.syncHealth(key)).ok).toBe(true) }
   expect(b.data.athletes.flatMap((a) => a.health.labs)).toEqual([])
   expect(b.k.readUnsent()).toHaveLength(1)
@@ -106,7 +118,7 @@ test('Antwort ohne Netz: nichts ist verschoben, die Frage bleibt offen', async (
   const { b } = await falsch()
   await b.k.disputeSelf()
   b.plan = (_n, _m, url) => (url.includes('athlete_documents') ? 500 : undefined)
-  expect(await b.binIch('x1')).toBe(false)
+  expect(await geprueft(b, 'x1')).toBe(false)
   b.plan = null
   expect(b.k.nebenwege.selfUnknown()).toBe(true)
   expect(labs(b, 'x2')).toEqual(['adas'])
@@ -115,7 +127,7 @@ test('Antwort ohne Netz: nichts ist verschoben, die Frage bleibt offen', async (
 test('Nach der Berichtigung hinaus und wieder mit: Ada und Cem werden nicht zusammengelegt', async () => {
   const { server, b } = await falsch()
   await b.k.disputeSelf()
-  await b.binIch('x1')
+  await geprueft(b, 'x1')
   await lauf(b)
   server.pools[USER] = USER
   await lauf(b)
@@ -132,7 +144,7 @@ test('Nach der Berichtigung hinaus und wieder mit: Ada und Cem werden nicht zusa
 test('Beantwortet ohne Kennung, dann steht dort jemand anderes: die Antwort gilt nicht weiter', async () => {
   const { server, b } = await falsch()
   await b.k.disputeSelf()
-  await b.binIch('x1')
+  await geprueft(b, 'x1')
   await lauf(b)
   b.act((d) => ({ ...d, athletes: d.athletes.map((a) => (a.id === 'x1' ? { ...person('x1', 'Dora', { createdAt: '2026-11-11T08:00:00.000Z' }) } : a)) }))
   const vorher = structuredClone(server.health)
