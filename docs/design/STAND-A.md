@@ -36,3 +36,4 @@ Nur Chromium, Demobestand. Referenzen liegen privat.
 | 074 Cockpit | umgesetzt (Wertkarte), Kacheln als Zeilen belassen |
 | 078 Peak Week | umgesetzt (Titelkarte); Kalender der Referenz offen |
 | 079 Sportmodul | umgesetzt (Titelkarte, Fortschritt); Trennung vorhanden/offen als Liste offen |
+| 084 Sportanalyse | umgesetzt (leerer Zustand); Umschalter HYROX/Kampfsport offen: beide Wege bleiben sichtbar |

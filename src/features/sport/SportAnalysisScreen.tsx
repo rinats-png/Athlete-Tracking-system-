@@ -1,3 +1,4 @@
+import { SportHero } from '@/components/ui/SportHero'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -29,6 +30,9 @@ export function SportAnalysisScreen() {
   return (
     <>
       <ScreenHeader eyebrow={t('sportAnalysis.eyebrow')} title={t('sportAnalysis.title')} intro={t('sportAnalysis.intro')} />
+      {!hyrox && !combat && (
+        <SportHero className="mb-4" testId="analysis-hero" disciplineId={data.profile.disciplineId} categoryId={data.profile.sportCategoryId} chip={t('sportAnalysis.eyebrow')} title={t('sportAnalysis.first')} go={t('sportAnalysis.start')} to="/tests/hyrox_simulation" />
+      )}
       {hyrox ? <HyroxPanels b={hyrox} /> : <StartPanel slug="hyrox_simulation" title={t('sportAnalysis.hyrox.title')} body={t('sportAnalysis.hyrox.empty')} />}
       {combat ? <CombatPanel b={combat} /> : <StartPanel slug="combat_rounds" title={t('sportAnalysis.combat.title')} body={t('sportAnalysis.combat.empty')} />}
       <p className="mb-6 max-w-[62ch] text-[13px] leading-snug text-ink-muted">{t('sportAnalysis.noNorms')}</p>
