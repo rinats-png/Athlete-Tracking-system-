@@ -187,7 +187,8 @@ function SessionPlayer() {
   const occurrence = open.find((o) => keyOf(o) === pickedKey) ?? open[0] ?? null
   const session = occurrence?.session ?? null
   const review = useReviewState(block, session)
-  const hasLibrary = session?.blocks.some((b) => b.type === 'library_exercise') ?? false
+  // Auch Freitexte reiner Ausdauerblöcke nennen Übungskennungen (domain/readableIds).
+  const hasLibrary = session?.blocks.some((b) => b.type === 'library_exercise' || ('description' in b && !!b.description?.includes('EX_'))) ?? false
   const { exercises, index } = useLibrary(hasLibrary)
   const planSubs = index?.plans.find((p) => p.plan_id === block?.libraryPlanId)?.substitutions ?? {}
   const [log, setLog] = useState<{ sets: SetLogEntry[]; swaps: Swap[] }>({ sets: [], swaps: [] })

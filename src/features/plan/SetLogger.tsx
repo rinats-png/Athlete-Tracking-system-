@@ -401,7 +401,10 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     const oben = window.innerHeight - boden - taste.offsetHeight
     const hinweis = note.current?.getBoundingClientRect()
     const abschnitt = taste.closest('section')?.getBoundingClientRect()
-    setKlebt(!(hinweis && hinweis.height > 0 && hinweis.bottom > oben) && !(abschnitt && abschnitt.top > oben))
+    // Grosse Schrift: auch das erste Zahlenfeld (Gewicht) bleibt frei; wenige Pixel Rand zählen nicht.
+    const feld = taste.closest('section')?.querySelector('[data-zahlfeld]')?.getBoundingClientRect()
+    const verdeckt = feld && feld.bottom - oben > 8 && feld.top < oben + taste.offsetHeight
+    setKlebt(!(hinweis && hinweis.height > 0 && hinweis.bottom > oben) && !(abschnitt && abschnitt.top > oben) && !verdeckt)
   }, [])
   useLayoutEffect(messen)
   useEffect(() => {
@@ -714,7 +717,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
               const step = STEP[f]
               const taste = 'grid h-12 min-w-[48px] flex-1 place-items-center rounded-[14px] bg-plane'
               return (
-                <div key={f} className="@container min-w-0 rounded-[20px] border border-line bg-surface p-2.5 shadow-[var(--elev-1)]">
+                <div key={f} data-zahlfeld className="@container min-w-0 rounded-[20px] border border-line bg-surface p-2.5 shadow-[var(--elev-1)]">
                   <p className="label-tag flex items-center justify-between gap-1 px-1">
                     <span className="min-w-0 [overflow-wrap:anywhere]">{t(`setlog.fl.${f}`)}</span>
                     <Pencil size={13} aria-hidden className="shrink-0 text-ink-muted @max-[8.5rem]:hidden" />

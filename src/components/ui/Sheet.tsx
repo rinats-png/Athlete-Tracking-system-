@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useEffect, useId, useRef, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { X } from 'lucide-react'
@@ -22,6 +22,59 @@ function lockPage(step: 1 | -1) {
   document.getElementById('root')?.toggleAttribute('inert', openSheets > 0)
 }
 
+/**
+ * Tastatur eines Dialogs: Fokus beim Öffnen hinein, Tab läuft im Kreis, Escape
+ * ruft `onClose`, beim Schliessen geht der Fokus zurück. Auch für Blätter, die
+ * nicht `Sheet` sind (Abschluss, Kamera).
+ */
+export function useDialogFocus(box: RefObject<HTMLElement | null>, onClose: () => void, { open = true, from, fallback }: {
+  open?: boolean
+  /** Auslöser, falls er schon beim Zeichnen festgehalten werden muss. */
+  from?: HTMLElement | null
+  /** Ziel, wenn der Auslöser inzwischen ersetzt wurde (CSS-Selektor). */
+  fallback?: string
+} = {}) {
+  // Die Aufrufer reichen bei jedem Neurendern eine neue Funktion herein; hinge
+  // der Effekt an ihr, spränge der Fokus beim Tippen zurück an den Anfang.
+  const close = useRef(onClose)
+  close.current = onClose
+  useEffect(() => {
+    if (!open) return
+    const before = from ?? (document.activeElement as HTMLElement | null)
+    box.current?.focus({ preventScroll: true })
+    const onKey = (e: KeyboardEvent) => {
+      const own = box.current
+      // Liegen mehrere Dialoge übereinander, gilt nur der oberste.
+      const top = Array.from(document.querySelectorAll<HTMLElement>('[aria-modal="true"]')).at(-1)
+      if (!own || !top || !own.contains(top)) return
+      // Ein Dialog im Dialog (Satz-Zusammenfassung) behält Tab für sich; Escape schliesst dann nicht den äusseren.
+      if (e.key === 'Escape' && top === own) close.current()
+      if (e.key !== 'Tab') return
+      const items = Array.from(top.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => el.getClientRects().length > 0)
+      const first = items[0]
+      const last = items.at(-1)
+      const at = document.activeElement
+      const outside = !top.contains(at)
+      if (!first || !last) {
+        e.preventDefault()
+        top.focus()
+      } else if (e.shiftKey && (outside || at === first || at === top)) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && (outside || at === last)) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      const back = before?.isConnected ? before : fallback ? document.querySelector<HTMLElement>(fallback) : null
+      back?.focus?.({ preventScroll: true })
+    }
+  }, [open])
+}
+
 export function Sheet({ open, onClose, title, label, children, testId = 'sheet', className }: {
   open: boolean
   onClose: () => void
@@ -35,44 +88,13 @@ export function Sheet({ open, onClose, title, label, children, testId = 'sheet',
   const { t } = useTranslation()
   const id = useId()
   const box = useRef<HTMLDivElement>(null)
-  // Die Aufrufer reichen bei jedem Neurendern eine neue Funktion herein; hinge
-  // der Effekt an ihr, spränge der Fokus beim Tippen zurück an den Anfang.
-  const close = useRef(onClose)
-  close.current = onClose
+  // Vor `useDialogFocus`: beim Schliessen muss die Seite frei sein, bevor der Fokus zurückgeht.
   useEffect(() => {
     if (!open) return
-    const before = document.activeElement as HTMLElement | null
     lockPage(1)
-    box.current?.focus()
-    const onKey = (e: KeyboardEvent) => {
-      const own = box.current
-      // Liegen mehrere Dialoge übereinander, gilt nur der oberste.
-      if (!own || Array.from(document.querySelectorAll('[aria-modal="true"]')).at(-1) !== own) return
-      if (e.key === 'Escape') close.current()
-      if (e.key !== 'Tab') return
-      const items = Array.from(own.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => el.getClientRects().length > 0)
-      const first = items[0]
-      const last = items.at(-1)
-      const at = document.activeElement
-      const outside = !own.contains(at)
-      if (!first || !last) {
-        e.preventDefault()
-        own.focus()
-      } else if (e.shiftKey && (outside || at === first || at === own)) {
-        e.preventDefault()
-        last.focus()
-      } else if (!e.shiftKey && (outside || at === last)) {
-        e.preventDefault()
-        first.focus()
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      lockPage(-1)
-      before?.focus?.()
-    }
+    return () => lockPage(-1)
   }, [open])
+  useDialogFocus(box, onClose, { open })
   if (!open) return null
   return createPortal(
     <div className="fixed inset-0 z-[95] flex items-end justify-center bg-black/50 sm:items-center" onClick={onClose}>

@@ -24,7 +24,7 @@ import { cn } from '@/lib/utils'
 import { useTypedNumbers } from './useTypedNumbers'
 import { useWorkoutSession } from './useWorkoutSession'
 import { WorkoutConflict } from './WorkoutConflict'
-import { FinishSheet } from './FinishSheet'
+import { FinishSheet, type SheetDraft } from './FinishSheet'
 import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, STAGE_COL, StageBackdrop, StageHeader, StagePortal, StageRing } from './Stage'
 import type { SummaryState } from './WorkoutSummaryScreen'
 import { localDay } from '@/domain/diary'
@@ -113,6 +113,7 @@ export function RunScreen() {
   }, [liveHr])
   const [voice, setVoice] = useState(voiceEnabled)
   const [finishing, setFinishing] = useState(false)
+  const sheetDraft = useRef<SheetDraft | null>(null)
   const [locked, setLocked] = useState(false)
   const [sub, setSub] = useState<'pace' | 'distance'>('pace')
   const prev = useRef<RunState | null>(null)
@@ -369,6 +370,7 @@ export function RunScreen() {
           measured={[...(spec2 ? (['rounds'] as const) : []), ...(r.distanceM >= 10 ? (['distanceM'] as const) : [])]}
           onSave={save}
           onDiscard={() => { run.clear(); navigate(back ?? '/plan') }}
+          keep={sheetDraft}
           onCancel={() => setFinishing(false)}
         />
       )}
