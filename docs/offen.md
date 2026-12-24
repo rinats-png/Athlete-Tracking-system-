@@ -33,9 +33,7 @@ Erledigt: «offen zur Anforderung» nur noch bei geprüfter Norm im unteren Vier
 
 | Offen | Wartet auf |
 |---|---|
-| Texte nennen die neue Regel nicht: `lever.method` und `coachDash.heatmap.method` («geprüfte Norm» fehlt), `athleteToday.gap.none` («unter der Referenzmitte» müsste «unteres Viertel einer geprüften Norm» heissen), 8 Sprachen. Heute ohne sichtbare Wirkung: keine ausgelieferte Referenz stuft eine Achse ein | Design/Texte |
-| «Grösste Verschlechterung» (`flags.ts`) und Jahresrückblick «grösster Fortschritt/Rückgang» reihen Prozentwerte verschiedener Tests gegeneinander; `lever.unmeasured` nennt jede ungemessene Achse «die grösste Unbekannte». Schlüssel `biggestChange` ist unbenutzt | Entscheidung Wortlaut |
-| `abnahme-design-6`: fünf Fälle weiter rot (E1–E4) | Design |
+| Neue Wortlaute (Methodentexte, Jahresrückblick, Verschlechterung) ohne Prüfung durch Muttersprachler; die Auswahl dahinter vergleicht weiter Prozentwerte verschiedener Tests | Entscheidung |
 
 ## Stand 24.12., 05:00 UTC — Design nach Referenz (`cloud/design-stand`)
 
@@ -45,7 +43,7 @@ Acht vorrangige Ansichten und der Trainingsbereich gebaut, noch keine in der Int
 |---|---|
 | Start, Leistungsprofil und Satzerfassung hatten die unabhängige Prüfung nicht bestanden; Behebungen sind im Designstand | Nachprüfung durch Nichterbauer (läuft) |
 | Fachliche Gegenprüfung nicht bestanden: abgebrochene Messung als Ausgangswert, verschwundener Rückschritt, verdecktes Ziel (Bericht auf `cloud/s-design-fachpruefung`) | behoben im Designstand, Nachprüfung läuft |
-| Stärken und Schwerpunkte kommen aus einer Quelle (`staerken.ts`, `cloud/design-behebung-6`); Doppelung auf Analyse und Übersicht entfernt, M5–M7 erledigt. Offen: Startseiten-Ziel (`openGoal`) rechnet weiter eigenständig («Offen zur Anforderung» folgt seit `cloud/diagnostik` derselben Regel) | Nachprüfung durch Nichterbauer |
+| Stärken und Schwerpunkte kommen aus einer Quelle (`staerken.ts`, `cloud/design-behebung-6`); Doppelung auf Analyse und Übersicht entfernt, M5–M7 erledigt. E1–E4 der Nachprüfung 3 gebaut (`cloud/design-behebung-7`): Startziel, Ziele im Profil und die letzte Veränderung folgen `staerken.ts`; zu alte oder nicht eindeutig vergleichbare Ziele und Rückschritte stehen als Hinweis da; ein Abbruch löscht nichts. E5 gebaut (`cloud/diagnostik`): «Offen zur Anforderung» nur bei geprüfter Norm im unteren Viertel. Offen: Trainer «Verlauf fällt» und die Hinweisregel zum Leistungsrückgang rechnen mit eigener Bezeichnung weiter. Ein bei zwei Messverfahren «erreichtes» Ziel nennt die Zielansicht weiter erreicht | Nachprüfung durch Nichterbauer |
 | Testvorbereitung noch nicht unabhängig geprüft | Prüfsitzung (läuft) |
 | Trainingsansichten gebaut, Prüfung wegen Kontingent zurückgestellt | Kontingent |
 | Acht Diagnostik-Ansichten als Rohbau auf `cloud/design-diagnostik-2`, ungesehen und ungeprüft; bei «Tests auswählen» könnte die klebende Karte Eingaben verdecken | Kontingent |

@@ -5,7 +5,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { getTest } from '@/data/testCatalog'
 import { focusWithoutComparison } from '@/domain/profilBezug'
 import { heldText } from '@/features/shared/situationText'
-import { useStaerken } from '@/features/shared/StaerkenListe'
+import { RuhendZeile, useStaerken } from '@/features/shared/StaerkenListe'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { useLocale } from '@/features/shared/useLocale'
 import { pick } from '@/i18n/pick'
@@ -25,7 +25,8 @@ const FOLDED = 3
  * gemeinsame Rangfolge. Was sich daraus NICHT sagen lässt, steht dabei.
  *
  * `neben`: auf derselben Ansicht steht schon die Liste der Entwicklungsmöglichkeiten
- * (`staerken.ts`). Rückschritt und offenes Ziel stehen dann nur dort.
+ * (`staerken.ts`). Rückschritt und offenes Ziel stehen dann nur dort. Ruhende
+ * Hinweise stehen nur hier; der Leersatz erscheint nur ohne sie.
  */
 export function Schwerpunkte({ compact = false, fold = false, neben = false, className }: { compact?: boolean; fold?: boolean; neben?: boolean; className?: string }) {
   const { t } = useTranslation()
@@ -36,6 +37,9 @@ export function Schwerpunkte({ compact = false, fold = false, neben = false, cla
   const focus = focusWithoutComparison(results, profile.testGoals, profile.disciplineId, reminderSettingsOf(profile), new Date(), profil)
   const regressions = neben ? [] : focus.regressions
   const goals = [...(neben ? [] : focus.openGoals), ...focus.goalsWithoutMeasurement]
+  const ruhend = (art: 'rueckschritt' | 'ziel') => focus.ruhend.filter((r) => r.art === art).map((r) => <RuhendZeile key={`ruht-${r.testSlug}`} eintrag={r} />)
+  const ruhtRueck = ruhend('rueckschritt')
+  const ruhtZiel = ruhend('ziel')
   const cut = <T,>(list: T[]) => (compact ? list.slice(0, COMPACT) : list)
   const name = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
   const link = (slug: string) => <TestLink slug={slug} name={name(slug)} />
@@ -49,30 +53,33 @@ export function Schwerpunkte({ compact = false, fold = false, neben = false, cla
   return (
     <Panel className={className} data-testid="schwerpunkte">
       <PanelHeader title={t(neben ? 'profilBezug.focus.due' : 'profilBezug.focus.title')} subtitle={neben ? undefined : t('profilBezug.focus.sub')} />
-      {(!neben || focus.held.length > 0) && (
-        <Block testId="fokus-rueckschritt" title={t('profilBezug.focus.regression')} empty={t('profilBezug.focus.regressionNone')} count={regressions.length + focus.held.length} shown={compact ? COMPACT : undefined}>
-          {cut(regressions).map((r) => (
-            <li key={r.testSlug} className="text-[13px] leading-relaxed text-ink-secondary">
-              {link(r.testSlug)}
-              <p>
-                {formatChange(r.testSlug, r.report, locale)} · {t(`athleteToday.changes.sub_${r.report.comparedTo}`)} · {formatDate(r.result.performedAt, locale)}
-              </p>
-            </li>
-          ))}
-          {cut(focus.held).slice(0, compact ? Math.max(0, COMPACT - regressions.length) : undefined).map((h) => (
-            <li key={h.testSlug} className="text-[13px] leading-relaxed text-ink-secondary">
-              {link(h.testSlug)}
-              <p>{heldText(h.testSlug, h.held, t, locale)}</p>
-            </li>
-          ))}
+      {(!neben || focus.held.length + ruhtRueck.length > 0) && (
+        <Block testId="fokus-rueckschritt" title={t('profilBezug.focus.regression')} empty={t('profilBezug.focus.regressionNone')} shown={compact ? COMPACT : undefined}>
+          {[
+            ...regressions.map((r) => (
+              <li key={r.testSlug} className="text-[13px] leading-relaxed text-ink-secondary">
+                {link(r.testSlug)}
+                <p>
+                  {formatChange(r.testSlug, r.report, locale)} · {t(`athleteToday.changes.sub_${r.report.comparedTo}`)} · {formatDate(r.result.performedAt, locale)}
+                </p>
+              </li>
+            )),
+            ...focus.held.map((h) => (
+              <li key={h.testSlug} className="text-[13px] leading-relaxed text-ink-secondary">
+                {link(h.testSlug)}
+                <p>{heldText(h.testSlug, h.held, t, locale)}</p>
+              </li>
+            )),
+            ...ruhtRueck,
+          ]}
         </Block>
       )}
-      {(!neben || goals.length > 0) && (
-        <Block testId="fokus-ziele" title={t('profilBezug.focus.goals')} empty={t('profilBezug.focus.goalsNone')} count={goals.length} shown={compact ? COMPACT : undefined}>
-          {cut(goals).map((row) => <li key={row.testSlug}><GoalLine row={row} /></li>)}
+      {(!neben || goals.length + ruhtZiel.length > 0) && (
+        <Block testId="fokus-ziele" title={t('profilBezug.focus.goals')} empty={t('profilBezug.focus.goalsNone')} shown={compact ? COMPACT : undefined}>
+          {[...goals.map((row) => <li key={row.testSlug}><GoalLine row={row} /></li>), ...ruhtZiel]}
         </Block>
       )}
-      <Block testId="fokus-faellig" title={neben && !focus.held.length && !goals.length ? undefined : t('profilBezug.focus.due')} empty={t('profilBezug.focus.dueNone')} count={focus.due.length} shown={compact ? COMPACT : undefined}>
+      <Block testId="fokus-faellig" title={neben && !focus.held.length && !goals.length && !focus.ruhend.length ? undefined : t('profilBezug.focus.due')} empty={t('profilBezug.focus.dueNone')} count={focus.due.length} shown={compact ? COMPACT : undefined}>
         {cut(fold ? focus.due.slice(0, FOLDED) : focus.due).map(dueRow)}
         {fold && focus.due.length > FOLDED && (
           <li>
@@ -91,13 +98,16 @@ export function Schwerpunkte({ compact = false, fold = false, neben = false, cla
   )
 }
 
-function Block({ title, empty, count, shown, testId, children }: { title?: string; empty: string; count: number; shown?: number; testId: string; children: ReactNode }) {
+/** `count` fehlt, wenn `children` die ganze Liste ist: dann wird hier gekürzt. */
+function Block({ title, empty, count, shown, testId, children }: { title?: string; empty: string; count?: number; shown?: number; testId: string; children: ReactNode }) {
   const { t } = useTranslation()
+  const list = count == null ? (children as ReactNode[]) : null
+  const total = count ?? list!.length
   return (
     <div className="border-t border-line px-4 py-3 first-of-type:border-t-0" data-testid={testId}>
       {title && <h3 className="label-tag">{title}</h3>}
-      {count === 0 ? <p className="py-1 text-[13px] text-ink-secondary">{empty}</p> : <ul className="[&>li+li]:mt-2">{children}</ul>}
-      {shown != null && count > shown && <p className="text-[12px] text-ink-secondary">{t('profilBezug.focus.more', { count: count - shown })}</p>}
+      {total === 0 ? <p className="py-1 text-[13px] text-ink-secondary">{empty}</p> : <ul className="[&>li+li]:mt-2">{list && shown != null ? list.slice(0, shown) : children}</ul>}
+      {shown != null && total > shown && <p className="text-[12px] text-ink-secondary">{t('profilBezug.focus.more', { count: total - shown })}</p>}
     </div>
   )
 }

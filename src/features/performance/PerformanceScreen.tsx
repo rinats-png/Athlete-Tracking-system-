@@ -18,6 +18,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { athleteToday } from '@/domain/performanceView'
 import { axisLabel, isPendingAxis } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
+import { ruhtText } from '@/features/shared/StaerkenListe'
 import { heldText } from '@/features/shared/situationText'
 import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
@@ -70,6 +71,7 @@ export function PerformanceScreen() {
                   <>
                     <p className="text-[17px] leading-snug font-bold">{pick(getTest(change.slug)?.name, locale) ?? change.slug}</p>
                     <p className="text-[13px] text-ink-secondary">{t(`athleteToday.changes.verdict.${change.report.verdict}`)}</p>
+                    {change.ruht && <p className="text-[13px] text-ink-secondary" data-testid="perf-change-ruht">{ruhtText(change.ruht, change.result.performedAt, t, locale)}</p>}
                     <p className="text-[12px] text-ink-muted" data-testid="perf-change-counts">{t('change.counts', { ...today.changeCounts })}</p>
                     <Link to={`/verlauf/test/${change.slug}`} className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('performance.links.history')}</Link>
                   </>

@@ -1,10 +1,11 @@
 import { getTest } from '@/data/testCatalog'
 import { daysSince, resultDay } from '@/domain/diary'
 import { diagnosticFocus } from '@/domain/nextTest'
-import { goalProgress, notAborted, type GoalProgress } from '@/domain/testGoal'
+import { notAborted, type GoalProgress } from '@/domain/testGoal'
+import { offeneZiele, staerkenProfil, type RuhtGrund, type StaerkenProfil } from '@/domain/staerken'
 import type { DueTest } from '@/domain/reminders'
 import type { RatingContext } from '@/domain/referenceSelection'
-import type { StoredAssessment, StoredResult } from '@/lib/store/localStore'
+import type { StoredAssessment, StoredAthlete, StoredResult } from '@/lib/store/localStore'
 
 /**
  * Die Lage der Hauptkarte auf der Startseite (docs/design/REGELN-13.md §2).
@@ -38,7 +39,8 @@ export type StartFocus =
   | { kind: 'retest'; due: DueTest }
   | { kind: 'comeback'; result: StoredResult }
   | { kind: 'training' }
-  | { kind: 'goal'; slug: string; progress: GoalProgress }
+  /** `ruht`: das Ziel ist offen, der Stand dazu aber zu alt oder nicht eindeutig vergleichbar. */
+  | { kind: 'goal'; slug: string; progress: GoalProgress; ruht: RuhtGrund | null; performedAt: string }
   | { kind: 'state'; result: StoredResult }
 
 export interface StartInput {
@@ -54,16 +56,18 @@ export interface StartInput {
   /** Selbst gesetzte Zielwerte je Test (`profile.testGoals`). */
   goals: Record<string, number>
   context?: RatingContext
+  /** Das Stärkenprofil der Ansicht (mit Höchstalter); fehlt es, wird es hier gebildet. */
+  profil?: StaerkenProfil
 }
 
-/** Das erste offene Ziel, beim zuletzt gemessenen Test beginnend: keine Reihung nach Abstand zum Ziel. */
-export function openGoal(input: Pick<StartInput, 'results' | 'goals' | 'context'>): { slug: string; progress: GoalProgress } | null {
-  const newest = [...input.results].filter((r) => r.score != null && notAborted(r) && input.goals[r.testSlug] != null).sort((a, b) => b.performedAt.localeCompare(a.performedAt))
-  for (const slug of new Set(newest.map((r) => r.testSlug))) {
-    const progress = goalProgress(input.results, slug, input.goals[slug], input.context)
-    if (progress && !progress.reached) return { slug, progress }
-  }
-  return null
+/**
+ * Das erste offene Ziel, beim zuletzt gemessenen Test beginnend: keine Reihung
+ * nach Abstand zum Ziel. Welche Ziele offen sind, entscheidet `staerken.ts`.
+ */
+export function openGoal(input: Pick<StartInput, 'results' | 'goals' | 'profil'>, asOf: Date = new Date()): { slug: string; progress: GoalProgress; ruht: RuhtGrund | null; performedAt: string } | null {
+  const ohnePerson = { sex: null, birthDate: null, disciplineId: null, additionalDisciplineIds: [], testGoals: input.goals } as unknown as StoredAthlete['profile']
+  const [erstes] = offeneZiele(input.profil ?? staerkenProfil({ profile: ohnePerson, results: input.results }, asOf))
+  return erstes ? { slug: erstes.testSlug, progress: erstes.progress, ruht: erstes.ruht, performedAt: erstes.performedAt } : null
 }
 
 export function startFocus(input: StartInput, asOf: Date = new Date()): StartFocus {
@@ -82,7 +86,7 @@ export function startFocus(input: StartInput, asOf: Date = new Date()): StartFoc
   const lastDay = [...measured.map((r) => resultDay(r.performedAt)), ...input.workoutDays].sort().at(-1)!
   if (daysSince(lastDay, asOf) >= COMEBACK_AFTER_DAYS) return { kind: 'comeback', result: latest }
   if (input.plannedToday) return { kind: 'training' }
-  const goal = openGoal(input)
+  const goal = openGoal(input, asOf)
   if (goal) return { kind: 'goal', ...goal }
   return { kind: 'state', result: latest }
 }

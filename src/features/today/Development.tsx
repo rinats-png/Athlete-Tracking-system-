@@ -14,6 +14,7 @@ import { standingOf } from '@/domain/coreStatement'
 import type { StoredResult } from '@/lib/store/localStore'
 import { formatDate } from '@/lib/format'
 import { formatChange } from '@/lib/resultView'
+import { ruhtText } from '@/features/shared/StaerkenListe'
 import { heldText } from '@/features/shared/situationText'
 import { resultMark } from '@/domain/resultCaveats'
 import { cn } from '@/lib/utils'
@@ -29,9 +30,9 @@ const LINE_POINTS = 8
  */
 export function Development({ latest }: { latest: StoredResult[] }) {
   const { t } = useTranslation()
-  const { data } = useAppData()
+  const { data, coachMaxAge } = useAppData()
   // Nur die Veränderung zu genau dem gezeigten Wert, nie die eines älteren.
-  const changes = recentChanges(data.results, Infinity, ratingContextOf(data.profile))
+  const changes = recentChanges(data.results, Infinity, ratingContextOf(data.profile), coachMaxAge)
   return (
     <section data-testid="today-changes" className="min-w-0">
       <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-3">
@@ -97,6 +98,7 @@ function TestRow({ result, change }: { result: StoredResult; change: RecentChang
           )}
           <span className={v === 'better' || v === 'worse' ? tone : 'text-ink-secondary'}>{reason}</span>
         </span>
+        {change?.ruht && (report?.verdict === 'worse' || report?.verdict === 'better') && <span className="mt-1 block text-[13px] leading-snug text-ink-secondary" data-testid={`today-ruht-${slug}`}>{ruhtText(change.ruht, result.performedAt, t, locale)}</span>}
         {report?.held && <span className="mt-1 block text-[13px] leading-snug text-ink-secondary" data-testid={`today-held-${slug}`}>{heldText(slug, report.held, t, locale)}</span>}
         {report && <DirectionNote slug={slug} short />}
       </button>

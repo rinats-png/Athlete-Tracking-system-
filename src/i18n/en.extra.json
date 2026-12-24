@@ -8246,7 +8246,10 @@
       "all": "All about performance",
       "more_one": "and {{count}} more",
       "more_other": "and {{count}} more",
-      "dueLinePreset": "Last on {{date}}. {{days}} days is KYDON’s default, not an evidence-based interval."
+      "dueLinePreset": "Last on {{date}}. {{days}} days is KYDON’s default, not an evidence-based interval.",
+      "ruht_zu_alt": "Not current: the measurement from {{date}} is too old.",
+      "ruht_nicht_vergleichbar": "Not clearly comparable: measurement from {{date}}. Other measurements were recorded differently or cannot be used.",
+      "ruhtRueckschritt": "Decline shown earlier."
     },
     "group": {
       "development": "Each person against their own starting value. Nobody is compared with anyone else here.",
@@ -8301,7 +8304,8 @@
       "messen": "Measure a test first.",
       "wiederholen": "Repeat a test: a change only shows after that.",
       "ziel": "Set a goal for one of your tests.",
-      "veraltet": "Your measurements are too old. Repeat a test."
+      "veraltet": "Your measurements are too old. Repeat a test.",
+      "ruhend": "Repeat the tests marked as not current or not comparable."
     },
     "keine": "Nothing substantiated here at the moment.",
     "weitere": "{{count}} more in the analysis",
@@ -8324,7 +8328,8 @@
       "vergleich": "standing"
     },
     "abgebrochen": "The latest measurement was aborted.",
-    "verlaufGehalten": "History"
+    "verlaufGehalten": "History",
+    "ruhend": "Cannot be judged at present"
   },
   "year": {
     "noGainHeld": "Compared with the first measurement of the year, no judged test shows a change beyond your usual variation."

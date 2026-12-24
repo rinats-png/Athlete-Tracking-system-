@@ -255,7 +255,7 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
       <div className="mb-4 grid gap-4 md:grid-cols-2 md:items-start">
         <LeverPanel gap={gap} compact className="rise" style={{ ['--rise-delay' as string]: '520ms' }} />
         {/* Kann der Fremdvergleich nichts reihen, stehen die eigenen Schwerpunkte dabei. */}
-        {gap.ranked.length === 0 && <Suspense fallback={null}><Schwerpunkte compact neben /></Suspense>}
+        {(gap.ranked.length === 0 || profil.ruhend.length > 0) && <Suspense fallback={null}><Schwerpunkte compact neben /></Suspense>}
         <Suspense fallback={null}>
           <CompetitionPanel data={data} className="rise" style={{ ['--rise-delay' as string]: '600ms' }} />
         </Suspense>
