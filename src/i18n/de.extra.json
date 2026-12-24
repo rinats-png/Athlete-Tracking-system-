@@ -1300,7 +1300,10 @@
     "notifyOn": "Systembenachrichtigung ist erlaubt",
     "notifyDenied": "Systembenachrichtigungen sind für diese Seite abgelehnt. Das lässt sich nur in den Browsereinstellungen ändern.",
     "notifyUnsupported": "Dieser Browser kennt keine Systembenachrichtigungen.",
-    "notifyLimit": "Diese Systemmeldung erscheint nur, während die App geöffnet ist. Für Erinnerungen bei geschlossener App schalte unten Push ein."
+    "notifyLimit": "Diese Systemmeldung erscheint nur, während die App geöffnet ist. Für Erinnerungen bei geschlossener App schalte unten Push ein.",
+    "dueChip": "Fällige Messung",
+    "more": "Weitere Tests",
+    "lastOn": "Zuletzt am {{date}}"
   },
   "testInfo": {
     "measures": "Was wird gemessen?",

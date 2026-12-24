@@ -1300,7 +1300,10 @@
     "notifyOn": "Systemnotifikationer er tilladt",
     "notifyDenied": "Systemnotifikationer er blokeret for dette websted. Kun browserindstillingerne kan ændre det.",
     "notifyUnsupported": "Denne browser har ingen systemnotifikationer.",
-    "notifyLimit": "Denne systemnotifikation vises kun, mens appen er åben. For påmindelser, når appen er lukket, slå push til nedenfor."
+    "notifyLimit": "Denne systemnotifikation vises kun, mens appen er åben. For påmindelser, når appen er lukket, slå push til nedenfor.",
+    "dueChip": "Måling forfalden",
+    "more": "Flere tests",
+    "lastOn": "Senest {{date}}"
   },
   "testInfo": {
     "measures": "Hvad måles?",

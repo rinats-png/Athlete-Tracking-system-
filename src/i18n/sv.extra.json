@@ -1300,7 +1300,10 @@
     "notifyOn": "Systemnotiser är tillåtna",
     "notifyDenied": "Systemnotiser är blockerade för den här webbplatsen. Bara webbläsarinställningarna kan ändra det.",
     "notifyUnsupported": "Den här webbläsaren har inga systemnotiser.",
-    "notifyLimit": "Den här systemnotisen visas bara medan appen är öppen. För påminnelser när appen är stängd, slå på push nedan."
+    "notifyLimit": "Den här systemnotisen visas bara medan appen är öppen. För påminnelser när appen är stängd, slå på push nedan.",
+    "dueChip": "Mätning förfallen",
+    "more": "Fler tester",
+    "lastOn": "Senast {{date}}"
   },
   "testInfo": {
     "measures": "Vad mäts?",

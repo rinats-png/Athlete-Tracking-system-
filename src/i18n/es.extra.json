@@ -1300,7 +1300,10 @@
     "notifyOn": "Notificaciones del sistema permitidas",
     "notifyDenied": "Las notificaciones del sistema están bloqueadas para este sitio. Solo la configuración del navegador puede cambiarlo.",
     "notifyUnsupported": "Este navegador no tiene notificaciones del sistema.",
-    "notifyLimit": "Esta notificación del sistema solo aparece mientras la app está abierta. Para recordatorios con la app cerrada, activa el push abajo."
+    "notifyLimit": "Esta notificación del sistema solo aparece mientras la app está abierta. Para recordatorios con la app cerrada, activa el push abajo.",
+    "dueChip": "Medición pendiente",
+    "more": "Más pruebas",
+    "lastOn": "Última vez el {{date}}"
   },
   "testInfo": {
     "measures": "¿Qué se mide?",

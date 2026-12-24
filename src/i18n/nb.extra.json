@@ -1300,7 +1300,10 @@
     "notifyOn": "Systemvarsler er tillatt",
     "notifyDenied": "Systemvarsler er blokkert for dette nettstedet. Bare nettleserinnstillingene kan endre det.",
     "notifyUnsupported": "Denne nettleseren har ingen systemvarsler.",
-    "notifyLimit": "Dette systemvarselet vises bare mens appen er åpen. For påminnelser når appen er lukket, slå på push nedenfor."
+    "notifyLimit": "Dette systemvarselet vises bare mens appen er åpen. For påminnelser når appen er lukket, slå på push nedenfor.",
+    "dueChip": "Måling forfalt",
+    "more": "Flere tester",
+    "lastOn": "Sist {{date}}"
   },
   "testInfo": {
     "measures": "Hva måles?",

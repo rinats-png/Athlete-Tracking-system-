@@ -1300,7 +1300,10 @@
     "notifyOn": "Systeemmeldingen zijn toegestaan",
     "notifyDenied": "Systeemmeldingen zijn voor deze site geblokkeerd. Alleen de browserinstellingen kunnen dat wijzigen.",
     "notifyUnsupported": "Deze browser heeft geen systeemmeldingen.",
-    "notifyLimit": "Deze systeemmelding verschijnt alleen terwijl de app open is. Voor herinneringen bij een gesloten app schakel je hieronder push in."
+    "notifyLimit": "Deze systeemmelding verschijnt alleen terwijl de app open is. Voor herinneringen bij een gesloten app schakel je hieronder push in.",
+    "dueChip": "Meting nodig",
+    "more": "Meer tests",
+    "lastOn": "Laatst op {{date}}"
   },
   "testInfo": {
     "measures": "Wat wordt gemeten?",

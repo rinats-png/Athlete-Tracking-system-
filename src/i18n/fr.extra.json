@@ -1300,7 +1300,10 @@
     "notifyOn": "Les notifications système sont autorisées",
     "notifyDenied": "Les notifications système sont bloquées pour ce site. Seuls les réglages du navigateur peuvent changer cela.",
     "notifyUnsupported": "Ce navigateur n'a pas de notifications système.",
-    "notifyLimit": "Cette notification système n’apparaît que lorsque l’app est ouverte. Pour des rappels quand l’app est fermée, active le push ci-dessous."
+    "notifyLimit": "Cette notification système n’apparaît que lorsque l’app est ouverte. Pour des rappels quand l’app est fermée, active le push ci-dessous.",
+    "dueChip": "Mesure à refaire",
+    "more": "Autres tests",
+    "lastOn": "Dernière fois le {{date}}"
   },
   "testInfo": {
     "measures": "Qu'est-ce qui est mesuré ?",

@@ -1300,7 +1300,10 @@
     "notifyOn": "System notifications are allowed",
     "notifyDenied": "System notifications are blocked for this site. Only browser settings can change that.",
     "notifyUnsupported": "This browser has no system notifications.",
-    "notifyLimit": "This system notification only appears while the app is open. For reminders when the app is closed, turn on push below."
+    "notifyLimit": "This system notification only appears while the app is open. For reminders when the app is closed, turn on push below.",
+    "dueChip": "Measurement due",
+    "more": "More tests",
+    "lastOn": "Last on {{date}}"
   },
   "testInfo": {
     "measures": "What is measured?",

@@ -18,6 +18,10 @@ import { buildIcs } from '@/lib/export/ics'
 import { notifyPermission, requestNotifyPermission } from '@/lib/notify'
 import { PushPanel } from '@/features/push/PushPanel'
 import { PlanRetest } from './PlanRetest'
+import { MeasureHero } from '@/features/today/TodayHero'
+import { MoreList, TestThumb } from '@/features/shared/TestRows'
+import { Row } from '@/components/ui/Row'
+import { testThumbImage } from '@/data/testImages'
 import type { NotifyPermission } from '@/lib/notify'
 import { pick } from '@/i18n/pick'
 
@@ -28,7 +32,9 @@ export function RemindersScreen() {
   const { data, saveProfile } = useAppData()
   const settings = reminderSettingsOf(data.profile)
   const due = useMemo(() => dueTests(data.results, settings), [data.results, settings])
-  const overdue = due.filter((d) => d.overdueDays >= 0)
+  const overdue = settings.remindersEnabled ? due.filter((d) => d.overdueDays >= 0 && getTest(d.slug)).sort((a, b) => b.overdueDays - a.overdueDays) : []
+  const [first, ...rest] = overdue
+  const overdueLine = (d: (typeof due)[number]) => t('reminders.overdueLine', { test: pick(getTest(d.slug)?.name, locale) ?? d.slug, weeks: Math.floor((d.overdueDays + d.intervalDays) / 7) })
   const planned = useMemo(() => plannedRetests(data.results, settings), [data.results, settings])
   // Planen geht auch hier: der verlangte Test (`?test=`), sonst der zuletzt gemessene.
   const [params] = useSearchParams()
@@ -47,7 +53,7 @@ export function RemindersScreen() {
   }
 
   return (
-    <>
+    <div className="mx-auto max-w-3xl">
       <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
         <Link to="/verlauf">
           <ArrowLeft size={14} aria-hidden />
@@ -56,7 +62,44 @@ export function RemindersScreen() {
       </Button>
       <ScreenHeader eyebrow={t('reminders.eyebrow')} title={t('reminders.title')} intro={t('reminders.intro')} />
 
-      {planSlug && <PlanRetest slug={planSlug} className="mb-4" />}
+      {params.get('test') && planSlug && <PlanRetest slug={planSlug} className="mb-4" />}
+
+      <section className="mb-5" data-testid="reminders-due">
+        {!first ? (
+          <p className="panel p-[18px] text-[14px] text-ink-secondary">{t('reminders.overdueEmpty')}</p>
+        ) : (
+          <>
+            <MeasureHero
+              testId="reminders-hero"
+              chip={t('reminders.dueChip')}
+              title={pick(getTest(first.slug)?.name, locale) ?? first.slug}
+              sub={overdueLine(first)}
+              to={`/tests/${first.slug}`}
+              go={t('testCard.run')}
+              image={testThumbImage(first.slug)}
+            />
+            {rest.length > 0 && (
+              <MoreList
+                className="mt-5"
+                title={t('reminders.more')}
+                limit={4}
+                items={rest}
+                render={(d) => (
+                  <Row
+                    key={d.slug}
+                    to={`/tests/${d.slug}`}
+                    lead={<TestThumb slug={d.slug} category={getTest(d.slug)!.category} />}
+                    title={pick(getTest(d.slug)?.name, locale) ?? d.slug}
+                    sub={t('reminders.lastOn', { date: formatDate(d.lastPerformedAt, locale) })}
+                  />
+                )}
+              />
+            )}
+          </>
+        )}
+      </section>
+
+      {!params.get('test') && planSlug && <PlanRetest slug={planSlug} className="mb-4" />}
 
       <Panel className="mb-4" data-testid="retest-list">
         <PanelHeader title={t('retest.listTitle')} subtitle={settings.remindersEnabled ? undefined : t('retest.off')} />
@@ -82,7 +125,7 @@ export function RemindersScreen() {
         )}
       </Panel>
 
-      <div className="grid gap-4 lg:grid-cols-2 hyphens-auto [overflow-wrap:anywhere] [&>*]:min-w-0">
+      <div className="grid gap-4 hyphens-auto [overflow-wrap:anywhere] [&>*]:min-w-0">
         <Panel>
           <PanelHeader title={settings.remindersEnabled ? t('reminders.enabled') : t('reminders.disabled')} />
           <div className="px-4 py-3">
@@ -140,26 +183,6 @@ export function RemindersScreen() {
             )}
           </div>
           <PushPanel />
-          <PanelHeader title={t('reminders.overdue')} className="border-t" />
-          {!settings.remindersEnabled || overdue.length === 0 ? (
-            <p className="px-4 py-3 text-[13px] text-ink-secondary">{t('reminders.overdueEmpty')}</p>
-          ) : (
-            <ul className="divide-y divide-line">
-              {overdue.map((d) => (
-                <li key={d.slug} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2.5">
-                  <span className="min-w-0 flex-1 basis-40 text-[13px] hyphens-auto [overflow-wrap:anywhere]">
-                    {t('reminders.overdueLine', {
-                      test: pick(getTest(d.slug)?.name, locale) ?? d.slug,
-                      weeks: Math.floor((d.overdueDays + d.intervalDays) / 7),
-                    })}
-                  </span>
-                  <Button asChild variant="outline" size="sm" className="shrink-0 whitespace-nowrap">
-                    <Link to={`/tests/${d.slug}`} aria-label={`${t('testCard.run')}: ${pick(getTest(d.slug)?.name, locale) ?? d.slug}`}>{t('testCard.run')}</Link>
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          )}
         </Panel>
 
         <Panel>
@@ -197,6 +220,6 @@ export function RemindersScreen() {
           </ul>
         </Panel>
       </div>
-    </>
+    </div>
   )
 }
