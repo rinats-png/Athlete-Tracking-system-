@@ -221,3 +221,21 @@ Am einfachsten: diese Datei kopieren, Kreuze setzen, zurückschicken, oder mir i
 
 Zusätzlich: interne Arbeit so breit wie sinnvoll parallel führen; Wochenkontingent setzt Sonntagabend zurück; 2000
 Zufallsläufe verbindlich; keine Auslieferung ohne gesonderte Freigabe.
+
+## 24.12.2026, 19:00 – acht Betreiberentscheidungen
+
+1. **Planen aus Gruppenvergleich:** als Orientierung, zunächst hinter dem Vorschauschalter. Darf Schwerpunkte zeigen und
+   Methoden vorschlagen; allein keine individuelle Belastung, keine verbindliche Defizitdiagnose, keine automatische
+   Steigerung. Alter, Trainingsalter, Sportart, Niveau, Ziele, Belastung, Tage/Zeit, Geräte, Beschwerden, Wettkampfplan und
+   eigene Entwicklung berücksichtigen. Nutzer wählt den Schwerpunkt. Norm, Gruppenvergleich, Modell und eigene Entwicklung
+   sichtbar trennen; jede Empfehlung nennt ihre Grundlage. Diagnostik bleibt ohne Planung voll nutzbar.
+2. **Berechtigungskorrektur:** höchste Priorität; isoliert umsetzen und unabhängig prüfen, mit Rückfallplan und Nachweis.
+   Keine weiteren Einzelheiten öffentlich. Einspielen braucht gesonderte Freigabe.
+3. **Löschvermerke, Widerrufsnachweise:** datensparsam; Fristen nach Rechtsprüfung.
+4. **Falsche Personenzuordnung:** kontrollierter Betreiberprozess mit Identitäts- und Berechtigungsprüfung und Protokoll.
+5. **Abgleich ausschalten** und **Serverdaten löschen** bleiben getrennte, erklärte Aktionen.
+6. **Datenschutzerklärung:** vollständig vorbereiten; rechtliche Endprüfung vor Veröffentlichung.
+7. **basis-14:** selbst sichern oder aus Teilzweigen rekonstruieren und auf Vollständigkeit prüfen.
+8. **Weiterarbeit:** autonom, ohne neue Chats, mit Modellwahl und Sparmassnahmen; geprüfte Pakete zuerst integrieren;
+   die acht Designvergleiche im nächsten Bericht als Bilder; 2000 Läufe verbindlich; keine Zusatzkosten; keine
+   Veröffentlichung der neuen App ohne Freigabe.
