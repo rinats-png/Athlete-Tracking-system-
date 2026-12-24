@@ -151,7 +151,7 @@ img.cover-cutout[data-cutout] {
   object-position: right bottom; pointer-events: none;
   background: radial-gradient(closest-side, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.05) 62%, transparent) !important;
 }
-.photo-card img.cover-cutout[data-cutout] { z-index: -2; }
+:is(.photo-card, .photo-hero, .photo-tile) img.cover-cutout[data-cutout] { z-index: -2; }
 /* Neutrales Ersatzbild auf kleinem Platz: ruhige Kachelfläche des Systems. */
 img[data-neutral] { background: var(--surface-sunken) !important; object-fit: cover; }
 /* Freisteller auf heller Karte (ImageCard): voll deckend, rechts, schmaler.

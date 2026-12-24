@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { coachRecommendation, openDimensions, shownWarnings, type PlanRecommendation, type Reason } from '@/domain/coachRecommend'
+import { coachRecommendation, openDimensions, focusDimension, shownWarnings, type PlanRecommendation, type Reason } from '@/domain/coachRecommend'
 import type { GateResult } from '@/domain/planGate'
 import type { RequirementGap } from '@/domain/requirementGap'
 import type { PlanMode } from '@/domain/planMode'
@@ -117,7 +117,7 @@ export function CoachRecommendation({ discipline, gate, gap, mode, focus, onFocu
           {t('lever.orientation')}: {orientiert.map((r) => t(`dimensions.${r.dimension}`)).join(', ')}
         </p>
       )}
-      {open.length > 1 && (
+      {(open.length > 1 || (open.length === 1 && !focusDimension(gap))) && (
         <div className="border-t border-line px-4 py-3">
           <FocusChips options={open} value={focus ? [focus] : []} onToggle={(d) => onFocus(focus === d ? null : d)} />
         </div>

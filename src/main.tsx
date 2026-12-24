@@ -67,7 +67,7 @@ document.addEventListener(
   'error',
   (event) => {
     const img = event.target
-    if (!(img instanceof HTMLImageElement) || !/\/(testbilder|uebungen)\//.test(img.src)) return
+    if (!(img instanceof HTMLImageElement) || !/\/(testbilder|uebungen|motive)\//.test(img.src)) return
     img.removeAttribute('srcset')
     img.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
   },

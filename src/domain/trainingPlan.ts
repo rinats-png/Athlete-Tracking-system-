@@ -83,6 +83,8 @@ export interface PlannedSession extends TrainingSession {
   priority: 'key'
   highIntensity: boolean
   dimension: PerformanceDimension
+  /** Nur Methodenvorschlag aus dem Gruppenvergleich: ohne Belastungsvorgabe. */
+  orientation: boolean
 }
 
 export type PlanNoteKey = 'concurrent' | 'no_station_dose' | 'combat_scope'
@@ -181,12 +183,14 @@ export function planBlock(input: PlanInput): BlockPlan {
     let lastRule: string | null = null
     for (const rule of candidates) {
       lastRule = rule.id
-      if (needsHr(rule) && !input.hrMaxPlausible) {
+      // Aus einem Gruppenvergleich allein entsteht keine persönliche Belastung.
+      const orientation = !gap.open
+      if (!orientation && needsHr(rule) && !input.hrMaxPlausible) {
         lastReason = 'hr_max_unknown'
         continue
       }
       const high = isHigh(rule.intent)
-      const blocks = blocksFor(rule)
+      const blocks = orientation ? [] : blocksFor(rule)
       const minutes = durationOf(blocks)
       if (input.maxSessionMinutes != null && minutes != null && minutes > input.maxSessionMinutes) {
         lastReason = 'too_long'
@@ -223,6 +227,7 @@ export function planBlock(input: PlanInput): BlockPlan {
           priority: 'key',
           highIntensity: high,
           dimension,
+          orientation,
           phase: input.phase,
           primaryIntent: rule.intent,
           ruleId: rule.id,

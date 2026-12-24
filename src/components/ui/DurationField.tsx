@@ -4,7 +4,9 @@ import { joinDuration, splitDuration, type DurationParts } from '@/domain/durati
 import type { ValidationIssue } from '@/domain/validation'
 import { toAppLocale } from '@/i18n/locales'
 import { formatInputNumber } from '@/lib/format'
+import { cn } from '@/lib/utils'
 import { DecimalInput } from './DecimalInput'
+import { FieldCard, fieldInput } from './FieldCard'
 import { FieldHints } from './FieldHints'
 
 /** Ein Wert von aussen, auf beide Felder verteilt. `left`: der Fokus hat das Zeitfeld verlassen. */
@@ -69,12 +71,9 @@ export function DurationField({
 
   return (
     <div>
-      <label htmlFor={id} className="label-tag">
-        {label}
-        {required && <span aria-hidden> *</span>}
-      </label>
+      <FieldCard label={label} htmlFor={id} required={required} invalid={problem != null}>
       <div
-        className="mt-1.5 flex items-center gap-2"
+        className="flex w-full min-w-0 items-center gap-2"
         onBlur={(e) => {
           if (e.currentTarget.contains(e.relatedTarget)) return
           setState(value != null ? shownAs(value) : { ...state, left: true })
@@ -89,7 +88,7 @@ export function DurationField({
           aria-invalid={(left && unclear.minutes) || undefined}
           aria-describedby={describedBy}
           onValue={(m, invalid) => push({ minutes: m }, { minutes: invalid === true })}
-          className="readout h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px] outline-none focus:border-accent"
+          className={cn('readout', fieldInput)}
         />
         <span className="readout text-ink-muted">:</span>
         <DecimalInput
@@ -100,9 +99,10 @@ export function DurationField({
           aria-invalid={(left && unclear.seconds) || undefined}
           aria-describedby={problem ? `${id}-problem` : undefined}
           onValue={(s, invalid) => push({ seconds: s }, { seconds: invalid === true })}
-          className="readout h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px] outline-none focus:border-accent"
+          className={cn('readout', fieldInput)}
         />
       </div>
+      </FieldCard>
       {problem && (
         <p id={`${id}-problem`} role="alert" className="mt-1 text-[12px] text-critical">
           {problem}

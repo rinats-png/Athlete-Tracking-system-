@@ -3474,9 +3474,39 @@
     "block": "Bloque de entrenamiento: semana {{week}} de {{weeks}}, {{done}} de {{planned}} sesiones de esta semana completadas."
   },
   "plan": {
+    "basis": {
+      "note": "Base: comparación de grupo (orientación). Sin carga personal prescrita.",
+      "noDose": "Sin series, carga ni pulso personales y sin progresión automática: KYDON no deduce ninguna carga de una comparación de grupo. Las cifras del nombre del método describen el método estudiado.",
+      "line": "Base: {{art}} — {{group}}",
+      "norm": "Norma revisada",
+      "empirical": "Comparación de grupo empírica (orientación)",
+      "orientation": "Comparación de grupo (orientación)",
+      "modelled": "Referencia modelada (orientación)",
+      "own_one": "Tu propia evolución, aparte: {{count}} medición, la última el {{date}}.",
+      "own_other": "Tu propia evolución, aparte: {{count}} mediciones, la última el {{date}}."
+    },
+    "factors": {
+      "title": "Qué entra en esta propuesta",
+      "used": "Tenido en cuenta",
+      "noted": "Registrado pero no calculado; compruébalo tú",
+      "missing": "No registrado",
+      "name": {
+        "sport": "deporte",
+        "age": "edad",
+        "trainingAge": "años de entrenamiento",
+        "days": "días de entrenamiento",
+        "time": "tiempo por sesión",
+        "level": "nivel",
+        "goal": "objetivo personal",
+        "load": "carga reciente",
+        "equipment": "material",
+        "complaints": "molestias y limitaciones",
+        "competition": "competición prevista"
+      }
+    },
     "eyebrow": "Plan",
     "title": "Plan de entrenamiento (vista previa)",
-    "intro": "Una propuesta a partir de reglas guardadas y respaldadas por evidencia para tus lagunas. El entrenador tiene la última palabra.",
+    "intro": "Una propuesta basada en reglas con fuente para tu prioridad. El entrenador tiene la última palabra.",
     "preview": "Vista previa: las reglas aún no han sido revisadas por una persona cualificada y se marcan como no revisadas.",
     "off": "El plan de entrenamiento no está activado en esta versión.",
     "noDiscipline": "Elige tu disciplina en el perfil para que KYDON busque reglas para tus lagunas.",
@@ -4076,7 +4106,7 @@
         "why": "Un bloque limitado en el tiempo de la biblioteca y después medir de nuevo. Aún no hay ninguna carencia demostrada; comprueba que el plan encaje con tu deporte.",
         "whyGap": "Un bloque limitado porque hay una brecha demostrada en {{dimension}}. Comprueba que el plan encaje con tu deporte y vuelve a medir.",
         "whyOrientation": "Un bloque limitado para {{dimension}}: valor medido, orientación por comparación de grupo. Comprueba que el plan encaje con tu deporte y vuelve a medir.",
-        "whySeveral": "Un bloque limitado y después vuelve a medir. Hay varios ejes abiertos: comprueba que el plan encaje con tu prioridad."
+        "whySeveral": "Un bloque limitado y después vuelve a medir. Hay varios ejes para elegir: comprueba que el plan encaje con tu prioridad."
       },
       "external": {
         "name": "Asesoramiento externo",
@@ -5745,7 +5775,7 @@
   },
   "coachRec": {
     "title": "Coach KYDON: plan adecuado",
-    "subtitle": "Según deporte, objetivo y fase, brecha demostrada, tiempo y material",
+    "subtitle": "A partir del deporte, el objetivo y la fase, tu prioridad, el tiempo y el material",
     "testsTitle": "Tests obligatorios del perfil ({{n}})",
     "test": {
       "ok": "hace {{days}} días (como máximo {{max}})",
@@ -8336,5 +8366,69 @@
   },
   "year": {
     "noGainHeld": "En comparación con la primera medición del año, ningún test evaluado muestra un cambio superior a tu variación habitual."
+  },
+  "motiv": {
+    "uebung": "Ejecución: {{name}}",
+    "alt": {
+      "krafttraining": "Mujer haciendo sentadilla en un soporte",
+      "kraftdreikampf": "Levantador de potencia en peso muerto",
+      "gewichtheben": "Halterófila en arrancada",
+      "laufen": "Corredor mayor en un sendero del parque",
+      "sprint": "Velocista saliendo de los tacos",
+      "weitsprung": "Saltador de longitud en vuelo",
+      "trail": "Corredora de montaña en un sendero",
+      "schwimmen": "Nadador en crol",
+      "freiwasser": "Nadadora de aguas abiertas entrando en un lago",
+      "rad": "Ciclista en una carretera rural",
+      "gravel": "Ciclista en una pista forestal",
+      "bahnrad": "Ciclista de pista en un velódromo",
+      "triathlon": "Triatleta en la zona de transición",
+      "rudern": "Remero en un scull individual en un río",
+      "hyrox": "Atleta empujando un trineo",
+      "funktional": "Hombre haciendo un swing con pesa rusa en grupo",
+      "fitness": "Mujer haciendo una sentadilla goblet",
+      "calisthenics": "Hombre haciendo una dominada en un parque",
+      "boxen": "Boxeadora lanzando un directo al saco",
+      "kickboxen": "Dos kickboxers haciendo sparring",
+      "muaythai": "Rodillazo de muay thai contra manoplas",
+      "mma": "Luchador de MMA preparando un derribo",
+      "judo": "Dos judocas disputando el agarre",
+      "bjj": "Dos practicantes de BJJ en guardia cerrada",
+      "ringen": "Dos luchadoras peleando el agarre de pie",
+      "taekwondo": "Patada circular de taekwondo a una paleta",
+      "karate": "Karateka golpeando en posición baja",
+      "jujutsu": "Defensa de ju-jutsu contra un cuchillo de entrenamiento",
+      "silat": "Practicante de pencak silat en posición baja",
+      "fechten": "Esgrimista en una estocada",
+      "fussball": "Futbolista golpeando el balón",
+      "handball": "Jugador de balonmano en lanzamiento en salto",
+      "basketball": "Jugadora de baloncesto lanzando en suspensión",
+      "volleyball": "Voleibolistas atacando y bloqueando en la red",
+      "tennis": "Hombre mayor jugando un revés a dos manos",
+      "rugby": "Jugadora de rugby corriendo con el balón",
+      "cricket": "Bateador de críquet en un golpe defensivo",
+      "ocr": "Corredora superando un muro de madera",
+      "polizei": "Policía haciendo una carrera de ida y vuelta",
+      "feuerwehr": "Bombero subiendo mangueras por una escalera",
+      "militaer": "Soldado marchando con mochila",
+      "spezial": "Atleta trepando una cuerda",
+      "rettung": "Dos sanitarios levantando una camilla",
+      "mobility": "Hombre mayor estirando el flexor de cadera",
+      "stabilisation": "Mujer en plancha lateral",
+      "regeneration": "Atleta bebiendo agua después de entrenar",
+      "wiedereinstieg": "Mujer mayor levantándose de una silla con apoyo",
+      "diagnostik": "Entrenador y atleta preparando una prueba",
+      "team": "Entrenadora con su grupo",
+      "klimmzug_judogi": "Judoca haciendo dominadas con judogi",
+      "bahnlauf": "Corredora en una pista de atletismo",
+      "griffkraft": "Manos con magnesio antes del agarre",
+      "kreuzheben": "Hombre haciendo peso muerto",
+      "bereich_kraft": "Atleta haciendo entrenamiento de fuerza",
+      "bereich_ausdauer": "Atleta en carrera de resistencia",
+      "bereich_explosivitaet": "Atleta saltando a un cajón",
+      "bereich_schnelligkeit": "Atleta acelerando entre conos",
+      "gruppentest": "Grupo haciendo una prueba conjunta",
+      "messstation": "Estación de medición montada en un pabellón"
+    }
   }
 }

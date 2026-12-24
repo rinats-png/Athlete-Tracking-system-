@@ -164,7 +164,7 @@ export function DiagnosticsHub() {
           {entry.length > 0 && (
             <section className="mt-8" data-testid="diag-entry">
               <h2 className="section-title mb-3">{t('shelf.entry')}</h2>
-              <ul className="rail-fade -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pt-1 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:[mask-image:none] xl:grid-cols-4">
+              <ul className="rail-fade -mx-[var(--k-gutter)] flex snap-x snap-mandatory scroll-px-[var(--k-gutter)] gap-3 overflow-x-auto px-[var(--k-gutter)] pt-1 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:[mask-image:none] xl:grid-cols-4">
                 {entry.map((test) => {
                   let image = testImageUrl(test.slug)
                   if (entryImages.has(image)) image = NEUTRAL_IMAGE

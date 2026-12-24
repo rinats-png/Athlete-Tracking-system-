@@ -50,15 +50,17 @@ function Zeichnung({ marke, farbe = (f) => f }: { marke: ReturnType<typeof teile
  * die daneben den Athletenwechsel braucht).
  */
 export function BrandMark({ size = 30, className, label = true, eng = false }: { size?: number; className?: string; label?: boolean; eng?: boolean }) {
-  const hoehe = Math.round(size * 0.87)
+  // Verhältnis des Kits: Signet 29 px, Schriftzug 80 px breit (bei size 30).
+  const signet = Math.round(size * 0.967)
+  const schrift = Math.round(size * 2.667)
   return (
-    <span className={cn('inline-flex shrink-0 items-center gap-[7px]', className)} data-marke="17b">
-      <svg width={hoehe * SIGNET.verhaeltnis} height={hoehe} viewBox={SIGNET.viewBox} aria-hidden focusable="false" className="shrink-0 overflow-visible">
+    <span className={cn('inline-flex shrink-0 items-center gap-1', className)} data-marke="17b">
+      <svg width={signet} height={signet / SIGNET.verhaeltnis} viewBox={SIGNET.viewBox} aria-hidden focusable="false" className="shrink-0 overflow-visible">
         <Zeichnung marke={SIGNET} />
       </svg>
       {label && (
         <>
-          <svg width={hoehe * WORTMARKE.verhaeltnis} height={hoehe} viewBox={WORTMARKE.viewBox} aria-hidden focusable="false" className={cn('shrink-0', eng && 'max-[359px]:hidden')}>
+          <svg width={schrift} height={schrift / WORTMARKE.verhaeltnis} viewBox={WORTMARKE.viewBox} aria-hidden focusable="false" className={cn('shrink-0', eng && 'max-[359px]:hidden')}>
             <Zeichnung marke={WORTMARKE} farbe={logoFarbe} />
           </svg>
           <span className="sr-only">KYDON</span>
