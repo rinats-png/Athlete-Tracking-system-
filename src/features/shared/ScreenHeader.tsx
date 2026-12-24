@@ -42,9 +42,9 @@ export function ScreenHeader({
       {art}
       {image && <img {...pictureProps(image, 56)} alt="" decoding="async" className="size-[56px] shrink-0 rounded-[var(--radius-md)] bg-surface-sunken object-cover shadow-[var(--elev-1)]" data-testid="screen-thumb" />}
       <div className="min-w-0 flex-[1_1_8rem]">
-        <span className="eyebrow block">{eyebrow}</span>
+        {/* Das ⓘ steht neben der Kennung: der Titel bekommt die ganze Breite. */}
         <div className="flex items-center gap-1">
-          <h1 className="min-w-0 hyphens-auto [overflow-wrap:anywhere] font-display text-[32px] leading-[1.12] font-bold max-[359px]:text-[28px] sm:text-[40px]"><Umbruch text={title} /></h1>
+          <span className="eyebrow min-w-0">{eyebrow}</span>
           {intro && (
             <button
               type="button"
@@ -53,12 +53,13 @@ export function ScreenHeader({
               aria-label={t('look.info')}
               onClick={() => setOpen(true)}
               data-testid="header-info"
-              className={cn('-my-2 inline-flex size-[44px] shrink-0 items-center justify-center rounded-pill', open ? 'text-accent-text' : 'text-ink-muted')}
+              className={cn('-my-[13px] inline-flex size-[44px] shrink-0 items-center justify-center rounded-pill', open ? 'text-accent-text' : 'text-ink-muted')}
             >
-              <Info size={17} aria-hidden />
+              <Info size={16} aria-hidden />
             </button>
           )}
         </div>
+        <h1 className="mt-1 min-w-0 hyphens-auto [overflow-wrap:anywhere] font-display text-[clamp(28px,7.7vw,40px)] leading-[1.1] font-bold"><Umbruch text={title} /></h1>
       </div>
       {action && <div className="flex w-full shrink-0 flex-wrap gap-2 sm:w-auto">{action}</div>}
       {intro && (

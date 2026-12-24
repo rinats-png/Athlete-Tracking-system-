@@ -1734,7 +1734,6 @@
     "notifyCoachHint": "Wenn du mit einem Trainer verbunden bist, erfährt er per Push, DASS du etwas eingetragen hast – nicht was. Du kannst das hier ausschalten."
   },
   "athleteToday": {
-    "eyebrow": "Deine Diagnostik",
     "greeting": {
       "morning": "Guten Morgen{{name}}",
       "day": "Guten Tag{{name}}",
@@ -1743,7 +1742,6 @@
     "confidence": "Datenlage: {{level}}",
     "coverage": "{{measured}} von {{total}} Kerntests",
     "changes": {
-      "title": "Veränderungen",
       "all": "Verlauf",
       "none": "Ab der zweiten Messung eines Tests steht hier die Veränderung.",
       "verdict": {
@@ -1753,7 +1751,6 @@
         "unknown_error": "Messschwankung noch unbekannt",
         "first": "erste Messung"
       },
-      "unsure": "unbelegt",
       "sub_average": "verglichen mit dem Mittel der vier Messungen davor",
       "sub_previous": "verglichen mit der Messung davor"
     },
@@ -1784,16 +1781,13 @@
       "days_other": "in {{count}} Tagen",
       "none": "Kein Wettkampf eingetragen.",
       "set": "Wettkampf eintragen",
-      "open": "Wettkampf ändern",
-      "daysShort_one": "{{count}} T",
-      "daysShort_other": "{{count}} T"
+      "open": "Wettkampf ändern"
     },
     "week": {
       "link": "Deine Woche ansehen"
     },
     "confidenceLabel": "Datenlage",
     "coverageLabel": "Kerntests",
-    "nextTitle": "Als Nächstes",
     "hero": {
       "ready": "Dein Überblick für heute.",
       "focus": "Heute im Fokus",
@@ -1813,9 +1807,7 @@
       },
       "retest": {
         "chip": "Wiederholung fällig",
-        "sub": "Zuletzt gemessen am {{date}} · Abstand {{days}} Tage",
-        "subDefault": "Zuletzt gemessen am {{date}} · Abstand {{days}} Tage (KYDON-Vorgabe)",
-        "go": "Wiederholung messen"
+        "go": "Erneut messen"
       },
       "state": {
         "chip": "Dein aktueller Stand",
@@ -1823,20 +1815,70 @@
       },
       "first": {
         "chip": "Diagnostik",
-        "title": "Ersten Test wählen",
-        "sub": "Nach der ersten Messung mit Wert steht hier dein Stand.",
-        "go": "Test wählen"
+        "sub": "Nach der ersten Messung mit Wert steht hier dein Stand."
       }
     },
     "training": {
-      "title": "Training"
+      "title": "Im Training"
     },
     "coverageMissing": "Noch offen: {{names}}.",
     "coverageComplete": "Alle Kerntests sind erfasst.",
-    "singles": {
-      "title": "Einzeltests",
-      "all": "Alle Tests"
-    }
+    "start": {
+      "interval": "Abstand {{days}} Tage",
+      "intervalDefault": "Abstand {{days}} Tage (KYDON-Vorgabe)",
+      "planned": "Heute geplant",
+      "daysLeft_one": "Tag bis zum Wettkampf",
+      "daysLeft_other": "Tage bis zum Wettkampf",
+      "baseline": {
+        "chip": "Dein Ausgangswert",
+        "title": "Dein Start ist gemacht.",
+        "note": "Jede weitere Messung unter gleichen Bedingungen wird damit verglichen.",
+        "next": "Nächsten Test messen",
+        "nextName": "Als Nächstes: {{name}}",
+        "result": "Ergebnis ansehen"
+      },
+      "competition": {
+        "title_one": "Noch {{count}} Tag bis zum Wettkampf",
+        "title_other": "Noch {{count}} Tage bis zum Wettkampf",
+        "today": "Heute ist Wettkampf.",
+        "go": "Deinen Stand ansehen"
+      },
+      "comeback": {
+        "chip": "Wiedereinstieg",
+        "title": "Schön, dass du wieder da bist.",
+        "sub": "Letzte Messung am {{date}}",
+        "go": "Wieder messen"
+      },
+      "goal": {
+        "chip": "Dein Ziel",
+        "sub": "Ziel {{goal}} · Stand {{current}}"
+      },
+      "first": {
+        "title": "Finde heraus, wo du stehst.",
+        "step": "Dein erster Test: {{name}}",
+        "go": "Ersten Test starten",
+        "all": "Alle Tests"
+      },
+      "lastValue": "Zuletzt {{value}} am {{date}}"
+    },
+    "development": {
+      "title": "Deine letzten Tests",
+      "baseline": "Erste Messung, Ausgangswert",
+      "better": "Besser, mehr als die übliche Schwankung",
+      "worse": "Schlechter, mehr als die übliche Schwankung",
+      "within_noise": "Innerhalb der üblichen Schwankung",
+      "tooFew_one": "Urteil nach {{count}} weiterer Messung möglich",
+      "tooFew_other": "Urteil nach {{count}} weiteren Messungen möglich",
+      "same_day": "Noch kein Urteil: Messungen vom selben Tag",
+      "equipment": "Noch kein Urteil: anderes oder fehlendes Gerät",
+      "attempts": "Noch kein Urteil: andere Zahl von Versuchen",
+      "no_scatter": "Noch kein Urteil: bisher immer derselbe Wert",
+      "open": "Noch kein Urteil möglich",
+      "line": "Verlauf aus {{count}} Messungen",
+      "all": "Alle Werte"
+    },
+    "dataTitle": "Deine bisherigen Messungen",
+    "coverageIn": "Kerntests · {{sport}}"
   },
   "performance": {
     "confidence": "Datenlage: {{line}}",
