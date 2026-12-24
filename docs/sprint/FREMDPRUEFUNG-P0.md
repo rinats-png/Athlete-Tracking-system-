@@ -1595,3 +1595,21 @@ Lokaler Stapel mit echter Datenbank und echtem Anmeldedienst; die Funktionen lie
 nachgestellt: Scheitert in `saveForgotten` die Sicherung der zweiten Einheit (Trainer, volles Gerät), beginnt der nächste Anlauf wieder bei der ersten.
 
 `npm run security`: TRF-1 `53094dfe` und dieser Stand ohne Fehler; die Paketprüfung nennt 4 mittlere Meldungen, die Schwelle ist «hoch». **Nicht geprüft:** Dateiablage (E13), echte Edge-Laufzeit, Zusammenspiel mit `begin_account_deletion` (Migration B).
+
+## Kontowechsel @ `d1a57039` (Behebung TW-c): Nein, TW-d fehlt noch
+
+**TW-c ist behoben.** NW1 bis NW7 grün, dazu Zweitgerät (vor, nach und erst im Team), aus dem Team gelöscht und erneut mitgenommen (TW3), Cem kommt nach Adas Löschung (TW1). Eigene Zufallsreihe mit zwei Geräten, Beitritt, Austritt,
+Löschen und Widerruf (`fremdpruefung-teamzufall`): **1150 Läufe, kein Befund** (150 ab Saat 1, je 500 ab 1001 und 2001). Dieselben ersten 150 Läufe: 88 rot an `8b12445a`, 54 an `44650b0b`. Nicht Gesendetes liegt nach dem Wechsel als Sicherung da.
+
+| Nr. | Schwere | Mangel | Nachstellen |
+|---|---|---|---|
+| TW-d | **hoch, still, Art. 9** | Benennt jemand die mitgenommene Person im Team um (die Trainerin schreibt «Ada M.»), erkennt ein zweites Gerät sie nicht: Ihre Befunde fehlen dort, und **ihr Widerruf dort lässt die Zeilen auf dem Server stehen**. `docs/offen.md` nennt das nur für Personen ohne gemeinsamen Eintrag. Verglichen wird aber das Dokument, und dort stehen Einheiten, Tagebuch, Entscheidungen und Mahlzeiten nicht (`stripSeries`). Wer nur trainiert, hat also nie einen gemeinsamen Eintrag | TW4, beide Lagen rot, auch mit gemeinsamer Einheit; an `44650b0b` beide grün |
+| TW-e | mittel, selten | `self` wird nie nachgeprüft. War Ada im Team «athlete-1», wird dort gelöscht, und ein Mitglied, das vor der Löschung angelegt wurde, belegt den Platz, zeigt Adas Gerät **ihre Befunde bei diesem Menschen**. Ein Widerruf für ihn träfe nach dem Quelltext ihre Zeilen | TW1 «vor der Löschung angelegt» |
+
+Ansatz: Für TW-d genügt der Anlagezeitpunkt samt Einträgen aus den Zeitreihen, oder die Kennung reist mit dem Konto; ohne sichere Antwort sollte der Gesundheitsabgleich ruhen und das sagen, statt weiterzulaufen. Für TW-e: vor jedem Lauf
+prüfen, ob unter `self` noch dieselbe Person steht.
+
+Kein Mangel, zur Kenntnis: Steht zur eigenen Person noch die Frage «im Team gelöscht» offen, wird ein Widerruf erst nach der Antwort gesendet (TW3).
+
+**Startpaket:** 1 536 345 Byte = 1500,3 KB. `loading.spec.ts` ist nur grün, weil es rundet; der nächste Zusatz macht es rot. Seitenfälle 131 grün, 5 übersprungen. Die neue Abfrage (`document->>createdAt`) antwortet am echten lokalen Server
+richtig: Mitglieder sehen die Zeile, Fremde nichts. **Nicht geprüft:** der ganze Ablauf am echten Stapel.
