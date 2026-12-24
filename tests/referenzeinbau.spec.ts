@@ -494,7 +494,7 @@ async function zeigeErgebnis(page: Page, profil: Record<string, unknown>, r: { s
     }]
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
   }, { profil, r })
-  await page.goto('/ergebnis/r1', { waitUntil: 'domcontentloaded' })
+  await page.goto('/ergebnis/r1?ansicht=vergleich', { waitUntil: 'domcontentloaded' })
 }
 
 test('Ergebnis Liegestütz: Abstand zum Mittel, Quelle, Lizenz, Hinweis, Personenzahl und Prüfstand stehen beim Vergleich', async ({ page }) => {

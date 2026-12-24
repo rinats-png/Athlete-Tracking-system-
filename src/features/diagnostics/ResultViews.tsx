@@ -145,7 +145,7 @@ export function ResultViews({
         {/* Wert und Differenz stehen für sich; ob die Änderung gesichert ist, sagt erst der Satz darunter. */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <p className="readout font-display leading-[0.95] font-bold tracking-[-0.035em] tabular-nums">
-            <span className="text-[clamp(56px,17vw,64px)] whitespace-nowrap">{number}</span>
+            <span className="text-[clamp(44px,13.5vw,56px)] whitespace-nowrap">{number}</span>
             {unit && <> <span className="text-[22px] font-semibold tracking-normal text-[var(--k-deep-soft)]">{unit}</span></>}
           </p>
           {previous?.score != null && result.score != null && (
@@ -176,7 +176,7 @@ export function ResultViews({
               unit={scale.unit}
               locale={locale}
               label={t('development.chart', { test: pick(test.name, locale) })}
-              height={170}
+              height={136}
               line={a.stage === 'established' ? a.trend?.line?.map((p) => ({ ...p, value: p.value * scale.factor })) : null}
               errorPercent={scatter.percent}
               errorAbsolute={scatter.absolute == null ? null : scatter.absolute * scale.factor}
@@ -210,7 +210,7 @@ export function ResultViews({
           </p>
           <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-accent-quiet text-accent-text"><SinceIcon size={20} /></span>
         </div>
-        <p className="mt-3 text-[14px] leading-relaxed text-ink-secondary">{t('result.previousWas', { date: formatDate(previous!.performedAt, locale), value: formatResultValue(previous!, locale, units) })}</p>
+        <p className="mt-3 text-[14px] leading-relaxed text-ink-secondary">{t('result.previousWas', { date: new Date(previous!.performedAt).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: previous!.performedAt.slice(0, 4) === result.performedAt.slice(0, 4) ? undefined : 'numeric' }), value: formatResultValue(previous!, locale, units) })}</p>
       </Panel>
     </section>
   )

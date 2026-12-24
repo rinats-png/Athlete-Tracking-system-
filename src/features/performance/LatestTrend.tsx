@@ -71,7 +71,7 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
       <Link to={`/verlauf/test/${test.slug}`} className="deep-card block min-w-0 p-5">
         <CardHead name={name} />
         <span className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-          <BigValue result={last} className="text-[48px] tracking-[-0.03em] max-[359px]:text-[40px] sm:text-[52px]" />
+          <BigValue result={last} className="text-[clamp(40px,11.5vw,52px)] tracking-[-0.03em]" />
           {previous ? (
             <LastPill slug={test.slug} diff={(last.score as number) - (previous.score as number)} near={previous.score as number} units={units} testId="perf-trend-diff" />
           ) : standing && standing !== 'notComparable' && (
@@ -85,7 +85,7 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
           <span className="mt-3 block text-[13px] text-[var(--k-deep-soft)]">{formatDate(last.performedAt, locale)}</span>
         )}
       </Link>
-      <p className="mt-3 px-1 text-[15px] leading-relaxed text-ink-secondary">
+      <p className="mt-2 px-1 text-[13px] leading-snug text-ink-secondary">
         {t(`testDetail.${test.direction}`)}.{' '}
         {!report
           ? notComparable ? t(notComparable) : t(`performance.trend.${standing === 'firstConditions' ? 'firstConditions' : 'first'}`)

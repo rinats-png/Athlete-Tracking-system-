@@ -1,7 +1,7 @@
 import { useMeasuredWidth } from '@/components/charts/marks'
 import type { AppLocale } from '@/types/domain'
 
-const H = 112
+const H = 92
 const PAD = 8
 /** Platz je Monatsangabe; engere werden ausgelassen, die verglichenen nie zuerst. */
 const LABEL_W = 62
@@ -43,7 +43,7 @@ export function MarkedTrend({
   }
 
   return (
-    <span className="mt-4 block">
+    <span className="mt-3 block">
       <div ref={box} className="w-full">
         <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="block max-w-full overflow-visible" aria-hidden>
           {[PAD, H / 2, H - PAD].map((g) => <line key={g} x1={PAD} x2={W - PAD} y1={g} y2={g} stroke="currentColor" strokeOpacity="0.18" strokeDasharray="3 5" />)}

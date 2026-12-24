@@ -52,6 +52,7 @@ for (const [i, locale] of (['de', 'en', 'fr', 'es', 'nl', 'da', 'sv', 'nb'] as A
     const stand = page.getByTestId('result-standing').first()
     // Klasse bis 83 kg, 30 bis 39 Jahre, geprüft: die Marken aus der Auswertung, unabhängig vom Produktcode gelesen.
     await expect(stand).toContainText(imBereich)
+    await page.goto(`${page.url()}?ansicht=vergleich`)
     await page.getByTestId('result-sources').first().locator('summary').click()
     const text = await page.getByTestId('result-sources').first().innerText()
     expect(text).toContain('OpenPowerlifting')

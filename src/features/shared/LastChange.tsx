@@ -27,8 +27,9 @@ export function LastPill({ slug, diff, near, units, testId }: { slug: string; di
   const { t } = useTranslation()
   const locale = useLocale()
   return (
-    <span className="ml-auto inline-block rounded-pill bg-white/10 px-3.5 py-2 text-[14px] font-bold text-[var(--k-deep-accent)] tabular-nums" data-testid={testId}>
-      {t('result.pillLast', { amount: formatDifference(slug, diff, locale, { near, units }) })}
+    <span className="ml-auto inline-block rounded-pill bg-white/10 px-3 py-1.5 text-[13px] font-bold text-[var(--k-deep-accent)] tabular-nums" data-testid={testId}>
+      {/* Entwurf 056: beim Index ohne Einheit, sie steht schon am Wert. */}
+      {t('result.pillLast', { amount: formatDifference(slug, diff, locale, { near, units }).replace(/\s+Index$/, '') })}
     </span>
   )
 }

@@ -203,7 +203,7 @@ test('Aktionsleiste: Messtag, Rohdaten, Nochmals, Wiederholung, Bericht — ohne
   await expect(bar.getByRole('link', { name: 'Nochmals messen' })).toHaveAttribute('href', '/tests/grip_strength')
   await expect(page.getByRole('link', { name: 'Wiederholung planen' })).toHaveAttribute('href', '/verlauf/erinnerungen?test=grip_strength')
   await expect(bar.getByRole('link', { name: 'Bericht' })).toHaveAttribute('href', '/bericht')
-  await bar.getByText('Rohdaten').click()
+  await page.getByText('Rohdaten').click()
   await expect(page.getByTestId('result-raw').locator('dd').first()).toContainText('62')
   await expect(page.locator('main a[href="/preise"]')).toHaveCount(0)
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0)
