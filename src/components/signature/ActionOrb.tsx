@@ -132,7 +132,7 @@ export function ActionOrb() {
           open && 'rotate-45',
         )}
       >
-        <Plus size={23} strokeWidth={2} aria-hidden />
+        <Plus size={20} aria-hidden />
       </button>
     </div>
   )

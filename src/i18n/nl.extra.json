@@ -3491,9 +3491,39 @@
     "block": "Trainingsblok: week {{week}} van {{weeks}}, {{done}} van {{planned}} trainingen van deze week afgerond."
   },
   "plan": {
+    "basis": {
+      "note": "Basis: groepsvergelijking (oriëntatie). Zonder persoonlijke belasting.",
+      "noDose": "Geen persoonlijke sets, belasting of hartslagdoel en geen automatische opbouw: KYDON leidt uit een groepsvergelijking geen belasting af. Getallen in de naam van de methode beschrijven de onderzochte methode.",
+      "line": "Basis: {{art}} — {{group}}",
+      "norm": "Getoetste norm",
+      "empirical": "Empirische groepsvergelijking (oriëntatie)",
+      "orientation": "Groepsvergelijking (oriëntatie)",
+      "modelled": "Gemodelleerde referentie (oriëntatie)",
+      "own_one": "Je eigen ontwikkeling, apart: {{count}} meting, laatste op {{date}}.",
+      "own_other": "Je eigen ontwikkeling, apart: {{count}} metingen, laatste op {{date}}."
+    },
+    "factors": {
+      "title": "Wat in dit voorstel meetelt",
+      "used": "Meegerekend",
+      "noted": "Vastgelegd maar niet meegerekend – controleer zelf",
+      "missing": "Niet vastgelegd",
+      "name": {
+        "sport": "sport",
+        "age": "leeftijd",
+        "trainingAge": "trainingsjaren",
+        "days": "trainingsdagen",
+        "time": "tijd per sessie",
+        "level": "niveau",
+        "goal": "persoonlijk doel",
+        "load": "recente belasting",
+        "equipment": "materiaal",
+        "complaints": "klachten en beperkingen",
+        "competition": "wedstrijdplanning"
+      }
+    },
     "eyebrow": "Plan",
     "title": "Trainingsplan (voorbeeld)",
-    "intro": "Een voorstel uit opgeslagen, onderbouwde regels voor jouw hiaten. De trainer heeft het laatste woord.",
+    "intro": "Een voorstel uit vastgelegde, onderbouwde regels voor jouw zwaartepunt. De trainer heeft het laatste woord.",
     "preview": "Voorbeeld: de regels zijn nog niet door een deskundige gecontroleerd en staan als ongecontroleerd gemarkeerd.",
     "off": "Het trainingsplan staat in deze versie niet aan.",
     "noDiscipline": "Kies in het profiel je discipline, dan zoekt KYDON regels voor je hiaten.",
@@ -4093,7 +4123,7 @@
         "why": "Een tijdelijk blok uit de bibliotheek, daarna opnieuw meten. Er is nog geen tekort aangetoond; controleer of het plan bij je sport past.",
         "whyGap": "Een blok voor beperkte tijd omdat er een aangetoond gat is bij {{dimension}}. Controleer of het plan bij je sport past en meet daarna opnieuw.",
         "whyOrientation": "Een blok voor beperkte tijd voor {{dimension}}: gemeten waarde, oriëntatie uit groepsvergelijking. Controleer of het plan bij je sport past en meet daarna opnieuw.",
-        "whySeveral": "Een blok voor beperkte tijd, meet daarna opnieuw. Meerdere assen zijn open: controleer of het plan bij je focus past."
+        "whySeveral": "Een blok voor beperkte tijd, daarna opnieuw meten. Meerdere assen staan ter keuze: controleer of het plan bij je zwaartepunt past."
       },
       "external": {
         "name": "Externe begeleiding",
@@ -5762,7 +5792,7 @@
   },
   "coachRec": {
     "title": "KYDON-coach: passend plan",
-    "subtitle": "Uit sport, doel en fase, aangetoond gat, tijd en materiaal",
+    "subtitle": "Uit sport, doel en fase, je zwaartepunt, tijd en materiaal",
     "testsTitle": "Verplichte tests van het profiel ({{n}})",
     "test": {
       "ok": "{{days}} dagen geleden (hooguit {{max}})",
@@ -8353,5 +8383,69 @@
   },
   "year": {
     "noGainHeld": "Vergeleken met de eerste meting van het jaar laat geen beoordeelde test een verandering zien die groter is dan je gebruikelijke variatie."
+  },
+  "motiv": {
+    "uebung": "Uitvoering: {{name}}",
+    "alt": {
+      "krafttraining": "Vrouw doet een squat in een rek",
+      "kraftdreikampf": "Powerlifter bij een deadlift",
+      "gewichtheben": "Gewichthefster bij het trekken",
+      "laufen": "Oudere hardloper op een parkpad",
+      "sprint": "Sprintster bij de start uit de blokken",
+      "weitsprung": "Verspringer in de zweeffase",
+      "trail": "Trailloopster op een bergpad",
+      "schwimmen": "Zwemmer in borstcrawl",
+      "freiwasser": "Openwaterzwemster die een meer in loopt",
+      "rad": "Wielrenster op een landweg",
+      "gravel": "Fietser op een bospad",
+      "bahnrad": "Baanwielrenner in een velodroom",
+      "triathlon": "Triatlete in de wisselzone",
+      "rudern": "Roeier in een skiff op een rivier",
+      "hyrox": "Atlete die een slee duwt",
+      "funktional": "Man die in een groep met een kettlebell zwaait",
+      "fitness": "Vrouw doet een goblet squat",
+      "calisthenics": "Man doet een pull-up in een park",
+      "boxen": "Bokser slaat een directe op de zak",
+      "kickboxen": "Twee kickboksers aan het sparren",
+      "muaythai": "Muay Thai-knie in de pads",
+      "mma": "MMA-atleet zet een takedown in",
+      "judo": "Twee judoka’s in pakkingsgevecht",
+      "bjj": "Twee BJJ-sporters in gesloten guard",
+      "ringen": "Twee worstelaars in handgevecht",
+      "taekwondo": "Taekwondo-roundhousetrap op een pad",
+      "karate": "Karateka stoot vanuit diepe stand",
+      "jujutsu": "Ju-jutsu-verdediging tegen een oefenmes",
+      "silat": "Pencak silat-sporter in een lage stand",
+      "fechten": "Schermster in een uitval",
+      "fussball": "Voetbalster schiet op de bal",
+      "handball": "Handballer in een sprongworp",
+      "basketball": "Basketbalster neemt een sprongschot",
+      "volleyball": "Volleyballers in aanval en blok aan het net",
+      "tennis": "Oudere man slaat een dubbelhandige backhand",
+      "rugby": "Rugbyspeelster loopt met de bal",
+      "cricket": "Cricketbatter met een verdedigende slag",
+      "ocr": "Obstacle-runner klimt over een houten wand",
+      "polizei": "Politieagente doet een shuttlerun in een hal",
+      "feuerwehr": "Brandweerman draagt slangen de trap op",
+      "militaer": "Militair marcheert met rugzak",
+      "spezial": "Atleet klimt in een touw",
+      "rettung": "Twee ambulancemedewerkers tillen een brancard",
+      "mobility": "Oudere man rekt de heupbuiger op een mat",
+      "stabilisation": "Vrouw in een zijplank",
+      "regeneration": "Sporter drinkt water na de training",
+      "wiedereinstieg": "Oudere vrouw staat met begeleiding op uit een stoel",
+      "diagnostik": "Coach en sporter bouwen een test op",
+      "team": "Coach met haar trainingsgroep",
+      "klimmzug_judogi": "Judoka doet een pull-up in judopak",
+      "bahnlauf": "Hardloopster op een atletiekbaan",
+      "griffkraft": "Handen met magnesium voor het grijpen",
+      "kreuzheben": "Man doet een deadlift",
+      "bereich_kraft": "Sporter doet krachttraining",
+      "bereich_ausdauer": "Sporter tijdens een duurloop",
+      "bereich_explosivitaet": "Sporter springt op een box",
+      "bereich_schnelligkeit": "Sporter versnelt tussen pionnen",
+      "gruppentest": "Groep doet samen een test",
+      "messstation": "Opgesteld meetstation in een sporthal"
+    }
   }
 }

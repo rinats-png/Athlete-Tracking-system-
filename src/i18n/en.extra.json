@@ -3491,9 +3491,39 @@
     "block": "Training block: week {{week}} of {{weeks}}, {{done}} of {{planned}} sessions of this week completed."
   },
   "plan": {
+    "basis": {
+      "note": "Basis: group comparison (orientation). No personal load prescription.",
+      "noDose": "No personal sets, load or heart-rate target and no automatic progression: KYDON derives no load from a group comparison. Numbers in the method name describe the studied method.",
+      "line": "Basis: {{art}} — {{group}}",
+      "norm": "Reviewed norm",
+      "empirical": "Empirical group comparison (orientation)",
+      "orientation": "Group comparison (orientation)",
+      "modelled": "Modelled reference (orientation)",
+      "own_one": "Your own development, separately: {{count}} measurement, latest {{date}}.",
+      "own_other": "Your own development, separately: {{count}} measurements, latest {{date}}."
+    },
+    "factors": {
+      "title": "What goes into this proposal",
+      "used": "Taken into account",
+      "noted": "Recorded but not factored in – please check yourself",
+      "missing": "Not recorded",
+      "name": {
+        "sport": "sport",
+        "age": "age",
+        "trainingAge": "training age",
+        "days": "training days",
+        "time": "time per session",
+        "level": "performance level",
+        "goal": "personal goal",
+        "load": "recent load",
+        "equipment": "equipment",
+        "complaints": "complaints and limitations",
+        "competition": "competition plan"
+      }
+    },
     "eyebrow": "Plan",
     "title": "Training plan (preview)",
-    "intro": "A suggestion from stored, evidence-based rules for your gaps. The coach has the final say.",
+    "intro": "A proposal from stored, sourced rules for your focus. The coach has the last word.",
     "preview": "Preview: the rules have not yet been reviewed by a qualified person and are marked as unreviewed.",
     "off": "The training plan is not switched on in this version.",
     "noDiscipline": "Choose your discipline in the profile so KYDON can look for rules for your gaps.",
@@ -4093,7 +4123,7 @@
         "why": "A time-limited block from the library, then measure again. No gap is established yet; check that the plan fits your sport.",
         "whyGap": "A time-limited block because there is an evidenced gap in {{dimension}}. Check whether the plan suits your sport, then measure again.",
         "whyOrientation": "A time-limited block for {{dimension}}: a measured value, orientation from group comparison. Check whether the plan suits your sport, then measure again.",
-        "whySeveral": "A time-limited block, then measure again. Several axes are open: check whether the plan matches your focus."
+        "whySeveral": "A time-limited block, then measure again. Several axes are up for choice: check whether the plan suits your focus."
       },
       "external": {
         "name": "Outside coaching",
@@ -5762,7 +5792,7 @@
   },
   "coachRec": {
     "title": "KYDON coach: matching plan",
-    "subtitle": "From sport, goal and phase, evidenced gap, time and equipment",
+    "subtitle": "From sport, goal and phase, your focus, time and equipment",
     "testsTitle": "Required tests of the profile ({{n}})",
     "test": {
       "ok": "{{days}} days ago (at most {{max}})",
@@ -8353,5 +8383,69 @@
   },
   "year": {
     "noGainHeld": "Compared with the first measurement of the year, no judged test shows a change beyond your usual variation."
+  },
+  "motiv": {
+    "uebung": "Technique: {{name}}",
+    "alt": {
+      "krafttraining": "Woman squatting in a rack",
+      "kraftdreikampf": "Powerlifter performing a deadlift",
+      "gewichtheben": "Weightlifter performing a snatch",
+      "laufen": "Older runner on a park path",
+      "sprint": "Sprinter leaving the starting blocks",
+      "weitsprung": "Long jumper in flight",
+      "trail": "Trail runner on a mountain path",
+      "schwimmen": "Swimmer doing front crawl",
+      "freiwasser": "Open-water swimmer entering a lake",
+      "rad": "Road cyclist on a country road",
+      "gravel": "Cyclist on a forest track",
+      "bahnrad": "Track cyclist in a velodrome",
+      "triathlon": "Triathlete in the transition area",
+      "rudern": "Rower in a single scull on a river",
+      "hyrox": "Athlete pushing a sled",
+      "funktional": "Man doing a kettlebell swing in a group",
+      "fitness": "Woman doing a goblet squat",
+      "calisthenics": "Man doing a pull-up on a bar in a park",
+      "boxen": "Boxer throwing a straight punch at a heavy bag",
+      "kickboxen": "Two kickboxers sparring",
+      "muaythai": "Muay Thai knee strike into pads",
+      "mma": "MMA athlete setting up a takedown",
+      "judo": "Two judoka fighting for grips",
+      "bjj": "Two BJJ athletes in closed guard",
+      "ringen": "Two wrestlers hand-fighting in stance",
+      "taekwondo": "Taekwondo roundhouse kick to a paddle",
+      "karate": "Karateka punching from a deep stance",
+      "jujutsu": "Ju-jutsu defence against a training knife",
+      "silat": "Pencak silat athlete in a low stance",
+      "fechten": "Épée fencer lunging",
+      "fussball": "Footballer striking the ball",
+      "handball": "Handball player in a jump throw",
+      "basketball": "Basketball player taking a jump shot",
+      "volleyball": "Volleyball players attacking and blocking at the net",
+      "tennis": "Older man playing a two-handed backhand",
+      "rugby": "Rugby player running with the ball",
+      "cricket": "Cricket batter playing a defensive stroke",
+      "ocr": "Obstacle racer climbing a wooden wall",
+      "polizei": "Police officer running a shuttle in a sports hall",
+      "feuerwehr": "Firefighter carrying hoses up stairs",
+      "militaer": "Soldier marching with a rucksack",
+      "spezial": "Athlete climbing a rope",
+      "rettung": "Two paramedics lifting a stretcher together",
+      "mobility": "Older man stretching his hip flexor on a mat",
+      "stabilisation": "Woman holding a side plank",
+      "regeneration": "Athlete drinking water after training",
+      "wiedereinstieg": "Older woman rising from a chair with support",
+      "diagnostik": "Coach and athlete setting up a test",
+      "team": "Coach with their training group",
+      "klimmzug_judogi": "Judoka doing a pull-up in a judogi",
+      "bahnlauf": "Runner on a running track",
+      "griffkraft": "Chalked hands before gripping",
+      "kreuzheben": "Man performing a deadlift",
+      "bereich_kraft": "Athlete doing strength training",
+      "bereich_ausdauer": "Athlete on an endurance run",
+      "bereich_explosivitaet": "Athlete jumping onto a box",
+      "bereich_schnelligkeit": "Athlete accelerating between cones",
+      "gruppentest": "Group taking a test together",
+      "messstation": "Measuring station set up in a sports hall"
+    }
   }
 }

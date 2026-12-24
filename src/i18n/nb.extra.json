@@ -3491,9 +3491,39 @@
     "block": "Treningsblokk: uke {{week}} av {{weeks}}, {{done}} av {{planned}} økter denne uken fullført."
   },
   "plan": {
+    "basis": {
+      "note": "Grunnlag: gruppesammenligning (orientering). Uten personlig belastning.",
+      "noDose": "Ingen personlige sett, belastning eller pulsmål og ingen automatisk økning: KYDON utleder ingen belastning av en gruppesammenligning. Tall i metodenavnet beskriver den undersøkte metoden.",
+      "line": "Grunnlag: {{art}} — {{group}}",
+      "norm": "Vurdert norm",
+      "empirical": "Empirisk gruppesammenligning (orientering)",
+      "orientation": "Gruppesammenligning (orientering)",
+      "modelled": "Modellert referanse (orientering)",
+      "own_one": "Din egen utvikling, for seg: {{count}} måling, sist {{date}}.",
+      "own_other": "Din egen utvikling, for seg: {{count}} målinger, sist {{date}}."
+    },
+    "factors": {
+      "title": "Hva som går inn i forslaget",
+      "used": "Tatt med",
+      "noted": "Registrert, men ikke regnet inn – sjekk selv",
+      "missing": "Ikke registrert",
+      "name": {
+        "sport": "idrett",
+        "age": "alder",
+        "trainingAge": "treningsalder",
+        "days": "treningsdager",
+        "time": "tid per økt",
+        "level": "nivå",
+        "goal": "personlig mål",
+        "load": "tidligere belastning",
+        "equipment": "utstyr",
+        "complaints": "plager og begrensninger",
+        "competition": "konkurranseplan"
+      }
+    },
     "eyebrow": "Plan",
     "title": "Treningsplan (forhåndsvisning)",
-    "intro": "Et forslag fra lagrede, dokumenterte regler for hullene dine. Treneren har siste ord.",
+    "intro": "Et forslag fra lagrede regler med kilder for ditt tyngdepunkt. Treneren har siste ord.",
     "preview": "Forhåndsvisning: reglene er ennå ikke kontrollert av en fagperson og er merket som ukontrollerte.",
     "off": "Treningsplanen er ikke slått på i denne versjonen.",
     "noDiscipline": "Velg disiplinen din i profilen, så kan KYDON lete etter regler for hullene dine.",
@@ -4093,7 +4123,7 @@
         "why": "En tidsbegrenset blokk fra biblioteket, mål deretter på nytt. Ingen svakhet er påvist ennå; sjekk at planen passer idretten din.",
         "whyGap": "En tidsbegrenset blokk fordi det er et dokumentert hull i {{dimension}}. Sjekk at planen passer idretten din, og mål deretter på nytt.",
         "whyOrientation": "En tidsbegrenset blokk for {{dimension}}: målt verdi, orientering fra gruppesammenligning. Sjekk at planen passer idretten din, og mål deretter på nytt.",
-        "whySeveral": "En tidsbegrenset blokk, mål deretter på nytt. Flere akser er åpne: sjekk at planen passer fokuset ditt."
+        "whySeveral": "En tidsbegrenset blokk, mål deretter på nytt. Flere akser står til valg: sjekk at planen passer tyngdepunktet ditt."
       },
       "external": {
         "name": "Ekstern veiledning",
@@ -5762,7 +5792,7 @@
   },
   "coachRec": {
     "title": "KYDON-coach: passende plan",
-    "subtitle": "Ut fra idrett, mål og fase, dokumentert hull, tid og utstyr",
+    "subtitle": "Ut fra idrett, mål og fase, ditt tyngdepunkt, tid og utstyr",
     "testsTitle": "Obligatoriske tester i profilen ({{n}})",
     "test": {
       "ok": "for {{days}} dager siden (høyst {{max}})",
@@ -8353,5 +8383,69 @@
   },
   "year": {
     "noGainHeld": "Sammenlignet med årets første måling viser ingen vurdert test en endring utover din vanlige variasjon."
+  },
+  "motiv": {
+    "uebung": "Utførelse: {{name}}",
+    "alt": {
+      "krafttraining": "Kvinne tar knebøy i et stativ",
+      "kraftdreikampf": "Styrkeløfter i markløft",
+      "gewichtheben": "Vektløfter i rykk",
+      "laufen": "Eldre løper på en parkvei",
+      "sprint": "Sprinter går ut av startblokkene",
+      "weitsprung": "Lengdehopper i svevet",
+      "trail": "Terrengløper på en fjellsti",
+      "schwimmen": "Svømmer i crawl",
+      "freiwasser": "Utendørssvømmer på vei ut i et vann",
+      "rad": "Syklist på en landevei",
+      "gravel": "Syklist på en skogsvei",
+      "bahnrad": "Banesyklist i et velodrom",
+      "triathlon": "Triatlet i skiftesonen",
+      "rudern": "Roer i singlesculler på en elv",
+      "hyrox": "Utøver som skyver en slede",
+      "funktional": "Mann som svinger en kettlebell i en gruppe",
+      "fitness": "Kvinne tar goblet squat",
+      "calisthenics": "Mann tar en pull-up i en park",
+      "boxen": "Bokser slår en rett mot sekken",
+      "kickboxen": "To kickboksere sparrer",
+      "muaythai": "Muay thai-kne mot puter",
+      "mma": "MMA-utøver starter en nedtaking",
+      "judo": "To judoutøvere kjemper om grepet",
+      "bjj": "To BJJ-utøvere i lukket guard",
+      "ringen": "To brytere i håndkamp stående",
+      "taekwondo": "Taekwondo-rundspark mot en pute",
+      "karate": "Karateutøver slår fra lav stilling",
+      "jujutsu": "Ju-jutsu-forsvar mot en treningskniv",
+      "silat": "Pencak silat-utøver i lav stilling",
+      "fechten": "Fekter i utfall",
+      "fussball": "Fotballspiller skyter",
+      "handball": "Håndballspiller i hoppskudd",
+      "basketball": "Basketspiller tar et hoppskudd",
+      "volleyball": "Volleyballspillere i angrep og blokk ved nettet",
+      "tennis": "Eldre mann slår en tohånds backhand",
+      "rugby": "Rugbyspiller løper med ballen",
+      "cricket": "Cricketspiller slår et forsvarsslag",
+      "ocr": "Hinderløper klatrer over en trevegg",
+      "polizei": "Politibetjent løper pendelløp i en hall",
+      "feuerwehr": "Brannkonstabel bærer slanger opp en trapp",
+      "militaer": "Soldat marsjerer med ryggsekk",
+      "spezial": "Utøver klatrer i tau",
+      "rettung": "To ambulansearbeidere løfter en båre",
+      "mobility": "Eldre mann tøyer hoftebøyeren på en matte",
+      "stabilisation": "Kvinne i sideplanke",
+      "regeneration": "Utøver drikker vann etter trening",
+      "wiedereinstieg": "Eldre kvinne reiser seg fra en stol med støtte",
+      "diagnostik": "Trener og utøver gjør klar en test",
+      "team": "Trener med sin treningsgruppe",
+      "klimmzug_judogi": "Judoutøver tar pull-ups i judogi",
+      "bahnlauf": "Løper på en friidrettsbane",
+      "griffkraft": "Hender med kalk før grepet",
+      "kreuzheben": "Mann tar markløft",
+      "bereich_kraft": "Utøver som trener styrke",
+      "bereich_ausdauer": "Utøver på en utholdenhetsøkt",
+      "bereich_explosivitaet": "Utøver hopper opp på en kasse",
+      "bereich_schnelligkeit": "Utøver akselererer mellom kjegler",
+      "gruppentest": "Gruppe som testes sammen",
+      "messstation": "Oppsatt målestasjon i en hall"
+    }
   }
 }
