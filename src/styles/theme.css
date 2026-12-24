@@ -195,7 +195,7 @@
   --k-image-ink: #FFFFFF;
   --k-glass-blur: 16px;
   --k-gap: 12px;
-  --k-gutter: 18px;
+  --k-gutter: 1.125rem; /* 18 px; wächst mit der Schrift wie die Negativränder randloser Leisten */
   --k-scale: 0.02;
   --k-reflex: transparent;
   /* Vier-Kachel-Marke (R8): Graphit mit grüner Akzentkachel. */
