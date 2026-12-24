@@ -1,3 +1,5 @@
+import { testThumbImage } from '@/data/testImages'
+import { RowThumb } from '@/components/ui/Row'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -128,11 +130,14 @@ export function AssessmentDetailScreen() {
               return (
                 <li key={slug} className="border-t border-line first:border-t-0">
                   <div className="flex min-h-16 items-center gap-3 px-[18px] py-3">
-                    {result ? (
-                      <CircleCheck size={18} className="shrink-0 text-good" aria-hidden />
-                    ) : (
-                      <Circle size={18} className="shrink-0 text-ink-muted" aria-hidden />
-                    )}
+                    <span className="relative flex shrink-0" aria-hidden>
+                      <RowThumb image={testThumbImage(slug)} />
+                      {result ? (
+                        <CircleCheck size={18} className="absolute -right-1 -bottom-1 rounded-full bg-surface text-good" />
+                      ) : (
+                        <Circle size={18} className="absolute -right-1 -bottom-1 rounded-full bg-surface text-ink-muted" />
+                      )}
+                    </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-[15px] leading-snug font-semibold hyphens-auto [overflow-wrap:anywhere]">{pick(test.name, locale)}</span>
                       <span className="block text-[12px] text-ink-muted">
