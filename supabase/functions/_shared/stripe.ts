@@ -16,7 +16,7 @@ const PRODUCTS: Product[] = ['athlete_plus', 'athlete_pro', 'athlete_elite', 'at
 /** Plan-Kennung der App → Produkt. Termin ist ein Einmalkauf, alles andere ein Abo. */
 export function productOf(plan: unknown, interval: unknown): { product: Product; interval: Interval } | null {
   const map: Record<string, Product> = { plus: 'athlete_plus', pro: 'athlete_pro', elite: 'athlete_elite', termin: 'athlete_termin', coach_start: 'coach_start', coach_team: 'coach_team', coach_pro: 'coach_pro', coach_club: 'coach_club' }
-  if (typeof plan !== 'string' || !(plan in map)) return null
+  if (typeof plan !== 'string' || !Object.hasOwn(map, plan)) return null
   const product = map[plan]
   if (product === 'athlete_termin') return interval === 'once' ? { product, interval: 'once' } : null
   if (interval !== 'yearly' && interval !== 'monthly') return null
@@ -93,27 +93,40 @@ export async function signForTest(rawBody: string, secret: string, t: number): P
 }
 
 /** Ein Aufruf gegen die Stripe-API, form-kodiert wie Stripe es will. */
-export async function stripePost(path: string, secretKey: string, fields: Record<string, string>): Promise<{ ok: boolean; status: number; body: Record<string, unknown> }> {
+export async function stripePost(path: string, secretKey: string, fields: Record<string, string>, headers: Record<string, string> = {}): Promise<{ ok: boolean; status: number; body: Record<string, unknown> }> {
   const body = new URLSearchParams(fields)
-  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
+  const res = await reach(`https://api.stripe.com/v1/${path}`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${secretKey}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+    headers: { Authorization: `Bearer ${secretKey}`, 'Content-Type': 'application/x-www-form-urlencoded', ...headers },
     body,
   })
   const json = (await res.json().catch(() => ({}))) as Record<string, unknown>
   return { ok: res.ok, status: res.status, body: json }
 }
 
+/** Stripe nicht erreichbar oder zu langsam zählt als Fehlerantwort, nicht als Absturz. */
+async function reach(url: string, init: RequestInit): Promise<Response> {
+  try {
+    return await fetch(url, { ...init, signal: AbortSignal.timeout(10_000) })
+  } catch {
+    return new Response('{}', { status: 503 })
+  }
+}
+
 /** Ein lesender Aufruf gegen die Stripe-API. */
 export async function stripeGet(path: string, secretKey: string): Promise<{ ok: boolean; status: number; body: Record<string, unknown> }> {
-  const res = await fetch(`https://api.stripe.com/v1/${path}`, { headers: { Authorization: `Bearer ${secretKey}` } })
+  const res = await reach(`https://api.stripe.com/v1/${path}`, { headers: { Authorization: `Bearer ${secretKey}` } })
   const json = (await res.json().catch(() => ({}))) as Record<string, unknown>
   return { ok: res.ok, status: res.status, body: json }
 }
 
 /** Ein Abo bei Stripe sofort beenden (DELETE). */
-export async function stripeDelete(path: string, secretKey: string): Promise<{ ok: boolean; status: number; body: Record<string, unknown> }> {
-  const res = await fetch(`https://api.stripe.com/v1/${path}`, { method: 'DELETE', headers: { Authorization: `Bearer ${secretKey}` } })
+export async function stripeDelete(path: string, secretKey: string, fields?: Record<string, string>): Promise<{ ok: boolean; status: number; body: Record<string, unknown> }> {
+  const res = await reach(`https://api.stripe.com/v1/${path}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${secretKey}`, ...(fields ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}) },
+    ...(fields ? { body: new URLSearchParams(fields) } : {}),
+  })
   const json = (await res.json().catch(() => ({}))) as Record<string, unknown>
   return { ok: res.ok, status: res.status, body: json }
 }
@@ -123,22 +136,140 @@ export async function stripeDelete(path: string, secretKey: string): Promise<{ o
 // =============================================================================
 
 /**
- * Welche Stripe-Abos vor dem Löschen eines Kontos enden müssen.
+ * Welche Stripe-Abos aus den Freischaltungen vor dem Löschen eines Kontos
+ * enden müssen — als Anwärter; ob sie bei Stripe noch leben, sagt Stripe.
  *
  * Die Freischaltungszeile fällt mit dem Konto (Fremdschlüssel auf
  * auth.users, on delete cascade) — das Abo bei Stripe aber nicht. Ohne diesen
  * Schritt buchte Stripe weiter ab, und der Mensch käme nicht einmal mehr ins
  * Kundenportal, um zu kündigen: die Verbindung Konto → Stripe-Kunde stand nur
- * in der gelöschten Zeile. Gemeint sind laufende Abos (auch in Probe und in
- * Zahlungsverzug); ein Einmalkauf hat keins.
+ * in der gelöschten Zeile. Nur «canceled» ist sicher beendet: «expired» steht
+ * auch für unpaid, paused und incomplete, und die können wieder abbuchen.
+ * Ein Einmalkauf hat kein Abo.
  */
 export function subscriptionsToCancel(rows: readonly { status?: unknown; stripe_subscription_id?: unknown }[]): string[] {
   const out = new Set<string>()
   for (const r of rows) {
-    if (r.status !== 'active' && r.status !== 'trialing' && r.status !== 'past_due') continue
+    if (r.status === 'canceled') continue
     if (typeof r.stripe_subscription_id === 'string' && r.stripe_subscription_id) out.add(r.stripe_subscription_id)
   }
   return [...out]
+}
+
+/** Die Kennzeichnung, die create-checkout an Kasse und Abo schreibt. */
+export const APP_MARK = 'kydon'
+
+/**
+ * Gehört ein Abo oder eine Kasse nachweislich zu KYDON? Eigene Kennzeichnung
+ * oder ein Preis aus unserer Preisliste (STRIPE_PRICE_…). Was das nicht
+ * belegt, wird nie beendet: im selben Stripe-Konto kann Fremdes laufen.
+ */
+export function isOurs(object: Record<string, unknown>, env: (name: string) => string): boolean {
+  if ((object.metadata as { app?: unknown } | undefined)?.app === APP_MARK) return true
+  const price = (object.items as { data?: { price?: { id?: unknown } }[] } | undefined)?.data?.[0]?.price?.id
+  if (typeof price !== 'string' || !price) return false
+  return PRODUCTS.some((p) => (['yearly', 'monthly', 'once'] as const).some((i) => env(priceEnvName(p, i)) === price))
+}
+
+/** Der Vermerk «dieses Konto wurde hier gelöscht» führt nur den Fingerabdruck der Kennung. */
+export async function accountMark(userId: string): Promise<string> {
+  return hex(await crypto.subtle.digest('SHA-256', enc.encode(userId)))
+}
+
+/** Bei Stripe endgültig beendet: bucht nie wieder ab und lässt sich nicht mehr kündigen. */
+export function isEnded(stripeStatus: unknown): boolean {
+  return stripeStatus === 'canceled' || stripeStatus === 'incomplete_expired'
+}
+
+/** «Gibt es bei Stripe nicht» (404, oder 400 bei einem unbekannten Kunden). */
+export function isMissing(res: { status: number; body: Record<string, unknown> }): boolean {
+  return res.status === 404 || (res.body.error as { code?: unknown } | undefined)?.code === 'resource_missing'
+}
+
+// =============================================================================
+// Ein Kunde je Konto, eine offene Kasse je Familie, kein zweites Abo (ZK-1)
+// =============================================================================
+
+export type StripeObject = { id: string; status?: unknown; created?: unknown; mode?: unknown; metadata?: { user_id?: unknown; product?: unknown; app?: unknown } }
+
+/** Kunden dieses Kontos bei Stripe. Die Suche hinkt wenige Minuten nach; eine Zahl = nicht lesbar, der Status (401: falscher Schlüssel). */
+export async function findCustomers(userId: string, secretKey: string): Promise<string[] | number> {
+  const query = `metadata['user_id']:'${userId.replace(/[^A-Za-z0-9-]/g, '')}' AND metadata['app']:'${APP_MARK}'`
+  const res = await stripeGet(`customers/search?limit=100&query=${encodeURIComponent(query)}`, secretKey)
+  return res.ok ? ((res.body.data ?? []) as { id: string }[]).map((c) => c.id) : res.status
+}
+
+/**
+ * Der feste Kunde eines Kontos: der aus einem früheren Kauf, sonst der schon
+ * angelegte, sonst ein neuer. Der Idempotenzschlüssel sorgt dafür, dass zwei
+ * gleichzeitige Aufrufe denselben bekommen, solange die Suche ihn noch nicht kennt.
+ */
+export async function customerFor(userId: string, email: string | undefined, known: readonly unknown[], secretKey: string, dead = ''): Promise<{ all: string[] } | null> {
+  const ids = known.filter((c): c is string => typeof c === 'string' && c.startsWith('cus_'))
+  const found = await findCustomers(userId, secretKey)
+  if (typeof found === 'number') return null
+  const all = [...new Set([...ids, ...found.sort()])].filter((c) => c !== dead)
+  if (all.length > 0) return { all }
+  const res = await stripePost('customers', secretKey, { 'metadata[user_id]': userId, 'metadata[app]': APP_MARK, ...(email ? { email } : {}) }, { 'Idempotency-Key': `kydon-customer-${await accountMark(`${userId} ${email ?? ''}${dead}`)}` })
+  return res.ok && typeof res.body.id === 'string' ? { all: [res.body.id] } : null
+}
+
+/**
+ * Kassen dieses Kontos OHNE den Umweg über den Kunden: nicht jede Fassung der Kasse legt einen an, jede schreibt
+ * aber die Konto-Kennung. Bezahlte nur aus den letzten vier Tagen — länger stellt Stripe keine Meldung neu zu.
+ * null = nicht vollständig lesbar.
+ */
+export async function sessionsOf(userId: string, status: 'open' | 'complete', secretKey: string): Promise<StripeObject[] | null> {
+  const since = status === 'complete' ? `&created[gte]=${Math.floor(Date.now() / 1000) - 4 * 86_400}` : ''
+  const out: StripeObject[] = []
+  let after = ''
+  for (let page = 0; page < 20; page++) {
+    const res = await stripeGet(`checkout/sessions?status=${status}&limit=100${since}${after}`, secretKey)
+    if (!res.ok) return null
+    const data = (res.body.data ?? []) as StripeObject[]
+    out.push(...data.filter((s) => s.metadata?.user_id === userId))
+    if (res.body.has_more !== true || data.length === 0) return out
+    after = `&starting_after=${encodeURIComponent(data[data.length - 1].id)}`
+  }
+  return null
+}
+
+/** Alle Einträge einer Liste bei diesen Kunden (bis 100 je Kunde); null = nicht lesbar. */
+export async function listFor(path: 'subscriptions?status=all' | 'checkout/sessions?status=open', customers: readonly string[], secretKey: string): Promise<StripeObject[] | null> {
+  const out: StripeObject[] = []
+  for (const customer of customers) {
+    const res = await stripeGet(`${path}&limit=100&customer=${encodeURIComponent(customer)}`, secretKey)
+    if (!res.ok && !isMissing(res)) return null
+    out.push(...((res.body.data ?? []) as StripeObject[]))
+  }
+  return out
+}
+
+/** Die laufenden Abos von KYDON für dieses Konto in dieser Familie — auch unbezahlte und pausierte. */
+export function liveSubscriptions(subs: readonly StripeObject[], userId: string, family: 'athlete' | 'coach', env: (name: string) => string): StripeObject[] {
+  return subs.filter((s) => !isEnded(s.status) && s.metadata?.user_id === userId && planFamily(s.metadata?.product) === family && isOurs(s as unknown as Record<string, unknown>, env))
+}
+
+/**
+ * Ein Einmalkauf, der bei Stripe schon läuft oder bezahlt ist, aber vielleicht noch nicht eingetragen (Webhook
+ * verspätet, Lastschrift über Tage). Gescheitert oder erstattet zählt nicht. null = nicht lesbar.
+ */
+export async function boughtOnce(customers: readonly string[], userId: string, product: Product, secretKey: string): Promise<boolean | null> {
+  for (const customer of customers) {
+    const res = await stripeGet(`checkout/sessions?status=complete&limit=100&expand[]=data.payment_intent.latest_charge&customer=${encodeURIComponent(customer)}`, secretKey)
+    if (!res.ok && !isMissing(res)) return null
+    for (const s of (res.body.data ?? []) as (StripeObject & { payment_intent?: { status?: unknown; latest_charge?: { refunded?: unknown } | null } | null })[]) {
+      const intent = s.payment_intent
+      if (s.metadata?.user_id !== userId || s.metadata?.product !== product || !intent) continue
+      if ((intent.status === 'processing' || intent.status === 'succeeded') && intent.latest_charge?.refunded !== true) return true
+    }
+  }
+  return false
+}
+
+/** Von mehreren offenen Kassen gilt die jüngste; bei gleicher Sekunde entscheidet die Kennung. */
+export function newestSession(sessions: readonly StripeObject[]): StripeObject | undefined {
+  return [...sessions].sort((a, b) => Number(b.created ?? 0) - Number(a.created ?? 0) || b.id.localeCompare(a.id))[0]
 }
 
 // =============================================================================
@@ -460,7 +591,7 @@ export function allowedOrigins(extra: string): Set<string> {
 export function corsFor(req: Request, origins: Set<string>): Record<string, string> {
   const origin = req.headers.get('Origin') ?? ''
   const headers: Record<string, string> = {
-    'Access-Control-Allow-Headers': 'authorization, content-type',
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     Vary: 'Origin',
   }

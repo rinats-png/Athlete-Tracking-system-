@@ -203,8 +203,8 @@ as $$
 begin
   if auth.uid() is not null and coalesce(current_setting('request.path', true), '') !~ '^/rpc/' then
     perform 1 from public.sync_revisions s where s.owner_id in (auth.uid(), public.my_pool_owner()) order by s.owner_id for update;
-  elsif auth.uid() is null and tg_op = 'DELETE' and pg_trigger_depth() = 1 then
-    -- `purge_expired`: gleich alle Bestände beider Tabellen, sonst kämen sie nacheinander in wechselnder Folge.
+  elsif auth.uid() is null and tg_op = 'DELETE' and pg_trigger_depth() = 1 and to_regprocedure('public.tombstone_days()') is null then
+    -- `purge_expired`, bis 20261224150000 es selbst tut (danach wartet keine Kontolöschung mehr auf fremde Bestände): gleich alle Bestände beider Tabellen, sonst kämen sie nacheinander in wechselnder Folge.
     perform 1 from public.sync_revisions s where s.owner_id in (
       select r.owner_id from public.athlete_series r where r.deleted_at < now() - interval '90 days'
       union select d.owner_id from public.athlete_documents d where d.deleted_at < now() - interval '90 days') order by s.owner_id for update;

@@ -1,0 +1,252 @@
+// Betreiberentscheidungen vom 24.12.2026, 13:00, am Stapel: Löschen und Widerruf, Löschvermerke, Löschen im Team, Kontolöschung, Korrekturweg.
+//   set -a; . <ordner>/stapel.env; node --test tests/real/serverschutz/entscheidungen.mjs
+// SSZ_STAND=main: Stapel nur mit den Migrationen der ausgelieferten App (bis 20261005110000) und 20261224130000; dann laufen nur die Fälle G….
+import { execFileSync, spawn } from 'node:child_process'
+import { createHmac, randomUUID } from 'node:crypto'
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+
+const { SSZ_REST: REST, SSZ_AUTH: AUTH, SSZ_JWT: SECRET } = process.env
+const MAIN = process.env.SSZ_STAND === 'main'
+const voll = { skip: MAIN }
+const b64 = (v) => Buffer.from(JSON.stringify(v)).toString('base64url')
+const jwt = (claims) => { const h = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ exp: Math.floor(Date.now() / 1000) + 3600, ...claims })}`; return `${h}.${createHmac('sha256', SECRET).update(h).digest('base64url')}` }
+const PSQL = ['exec', '-i', `${process.env.SSZ_PREFIX ?? 'ssz'}_db`, 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-Atq']
+const sql = (q) => execFileSync('docker', PSQL, { input: q }).toString().trim()
+const pause = (ms) => new Promise((r) => setTimeout(r, ms))
+async function konto() {
+  const res = await fetch(`${AUTH}/signup`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: `${randomUUID()}@example.invalid`, password: randomUUID(), data: { display_name: 'Probe' } }) })
+  const body = await res.json(); assert.ok(body.access_token, JSON.stringify(body))
+  return { id: body.user.id, token: body.access_token }
+}
+const dienst = { token: jwt({ role: 'service_role' }) }
+async function rest(k, method, path, { body, app = 'alt', prefer = 'return=representation' } = {}) {
+  const res = await fetch(`${REST}/${path}`, { method, body: body && JSON.stringify(body), headers: { authorization: `Bearer ${k.token}`, 'content-type': 'application/json', prefer, 'x-client-info': app === 'alt' ? 'supabase-js-web/2.0.0' : 'kydon-schema/60' } })
+  const text = await res.text(); return { status: res.status, data: text ? JSON.parse(text) : null }
+}
+const okay = (r) => { assert.ok(r.status < 300, `${r.status} ${JSON.stringify(r.data)}`); return r.data }
+const rpc = (k, name, body = {}, app = 'alt') => rest(k, 'POST', `rpc/${name}`, { body, app })
+const UPSERT = 'resolution=merge-duplicates,return=representation'
+const vor = (tage) => new Date(Date.now() - tage * 86400000).toISOString()
+
+const eintrag = (k, person, id, payload = `v1.SU5IQUxU.${id}`) => ({ owner_id: k.id, athlete_id: person, entry_id: id, payload, device_id: 'g1', deleted_at: null })
+/** Wie die ausgelieferte App: einfügen mit Ersetzen, höchstens 100 je Paket. */
+const hoch = (k, rows, app = 'alt') => rest(k, 'POST', 'health_entries?on_conflict=owner_id,athlete_id,entry_id', { body: rows, app, prefer: UPSERT })
+const zeilen = (k) => sql(`select athlete_id||'/'||entry_id||'|'||(deleted_at is null)||'|'||payload from public.health_entries where owner_id='${k.id}' order by 1`).split('\n').filter(Boolean)
+const freigabe = (k, trainer, person, category) => sql(`insert into public.health_shares (owner_id, coach_id, athlete_id, category, envelope, payload) values ('${k.id}','${trainer.id}','${person}','${category}','${'x'.repeat(120)}','v1.a.b')`)
+const stand = async (k) => okay(await rpc(k, 'my_health_state'))
+const doc = (k, id, document = { name: 'Probe', createdAt: vor(5) }, mehr = {}) => rest(k, 'POST', 'athlete_documents', { app: 'neu', body: { owner_id: k.id, athlete_id: id, schema_version: MAIN ? 42 : 58, document, device_id: 'd1', ...mehr } })
+
+// --- G: Gesundheitsschicht, auch auf dem Stand der ausgelieferten App ----------------------------------------------------
+test('G1: Löschen leert den Inhalt sofort, andere Geräte erfahren die Kennung, alte Geräte beleben nichts, der Nachweis stimmt', async () => {
+  const k = await konto(); const t = await konto()
+  okay(await hoch(k, ['a', 'b', 'c'].map((e) => eintrag(k, 'athlete-1', e)))); freigabe(k, t, 'athlete-1', 'lab'); freigabe(k, t, 'athlete-1', 'cycle')
+  const r = okay(await rpc(k, 'delete_health_entries', { p_athlete_id: 'athlete-1', p_entries: [{ id: 'a', payload: 'v1.kennung.a' }, { id: 'b' }, { id: 'nie' }], p_share: 'lab' }))
+  assert.deepEqual([r.status, r.deleted, r.already, r.missing, r.shares], ['ok', 2, 0, 1, 1])
+  assert.deepEqual(zeilen(k), ['athlete-1/a|false|v1.kennung.a', 'athlete-1/b|false|v1.', 'athlete-1/c|true|v1.SU5IQUxU.c'])
+  assert.equal(sql(`select string_agg(category, ',') from public.health_shares where owner_id='${k.id}'`), 'cycle')
+  // Ein zweites, altes Gerät holt den Vermerk (jünger als sein letzter Abgleich) und lädt danach alles noch einmal hoch.
+  const geholt = okay(await rest(k, 'GET', `health_entries?owner_id=eq.${k.id}&deleted_at=not.is.null&updated_at=gt.${encodeURIComponent(vor(1))}&select=entry_id,payload`))
+  assert.equal(geholt.length, 2)
+  okay(await hoch(k, ['a', 'b', 'c'].map((e) => eintrag(k, 'athlete-1', e, 'v1.wieder.da'))))
+  assert.deepEqual(zeilen(k).map((z) => z.split('|')[1]), ['false', 'false', 'true'])
+  const s = await stand(k)
+  assert.deepEqual(s.persons, [{ athlete_id: 'athlete-1', live: 1, deleted: 2, shares: 1 }])
+  assert.deepEqual(s.deletions.map((d) => [d.reason, d.entries, d.shares]), [['deleted', 2, 1]])
+  const nochmal = okay(await rpc(k, 'delete_health_entries', { p_athlete_id: 'athlete-1', p_entries: [{ id: 'a' }] })); assert.deepEqual([nochmal.deleted, nochmal.already], [0, 1])
+})
+
+test('G2: derselbe Eintrag, neu erfasst: nach «reopen» nimmt der Server ihn wieder an', async () => {
+  const k = await konto(); okay(await hoch(k, [eintrag(k, 'p', 'tag')])); okay(await rpc(k, 'delete_health_entries', { p_athlete_id: 'p', p_entries: [{ id: 'tag' }] }))
+  assert.equal(okay(await rpc(k, 'reopen_health_entries', { p_athlete_id: 'p', p_ids: ['tag'] })).reopened, 1)
+  okay(await hoch(k, [eintrag(k, 'p', 'tag', 'v1.neu.x')])); assert.deepEqual(zeilen(k), ['p/tag|true|v1.neu.x'])
+})
+
+test('G3: Widerruf je Person entfernt alles ganz, alte Geräte laden nichts mehr hoch, andere Personen im selben Paket schon; neu nur nach Erlaubnis', async () => {
+  const k = await konto(); const t = await konto()
+  okay(await hoch(k, [eintrag(k, 'p', 'a'), eintrag(k, 'q', 'a')])); freigabe(k, t, 'p', 'lab')
+  const w = okay(await rpc(k, 'withdraw_health', { p_athlete_id: 'p' })); assert.deepEqual([w.status, w.entries, w.shares, w.remaining], ['ok', 1, 1, 0])
+  okay(await hoch(k, [eintrag(k, 'p', 'a'), eintrag(k, 'p', 'neu'), eintrag(k, 'q', 'b')]))
+  assert.deepEqual(zeilen(k).map((z) => z.split('|')[0]), ['q/a', 'q/b'])
+  const neu = await hoch(k, [eintrag(k, 'p', 'x')], 'neu'); assert.deepEqual([neu.status, neu.data.hint], [403, 'consent_withdrawn'])
+  assert.equal(okay(await rpc(k, 'allow_health', { p_athlete_id: 'p', p_seen: null })).status, 'withdrawn')
+  assert.equal(okay(await rpc(k, 'allow_health', { p_athlete_id: 'p', p_seen: w.withdrawn_at })).status, 'ok')
+  okay(await hoch(k, [eintrag(k, 'p', 'x')])); assert.equal(zeilen(k).length, 3)
+  const s = (await stand(k)).withdrawals[0]; assert.ok(s.withdrawn_at && s.lifted_at)
+})
+
+test('G4: Widerruf fürs ganze Konto gilt auch für Personen, die erst später dazukommen; erlaubt wird einzeln oder ganz', async () => {
+  const k = await konto(); okay(await hoch(k, [eintrag(k, 'p', 'a'), eintrag(k, 'q', 'a')]))
+  const w = okay(await rpc(k, 'withdraw_health')); assert.equal(w.entries, 2)
+  okay(await hoch(k, [eintrag(k, 'p', 'a'), eintrag(k, 'spaeter', 'a')])); assert.deepEqual(zeilen(k), [])
+  okay(await rpc(k, 'allow_health', { p_athlete_id: 'p', p_seen: w.withdrawn_at }))
+  okay(await hoch(k, [eintrag(k, 'p', 'a'), eintrag(k, 'q', 'a')])); assert.deepEqual(zeilen(k).map((z) => z.split('|')[0]), ['p/a'])
+  const w2 = okay(await rpc(k, 'withdraw_health')); okay(await hoch(k, [eintrag(k, 'p', 'a')])); assert.deepEqual(zeilen(k), [])  // jünger als die Erlaubnis
+  assert.equal(okay(await rpc(k, 'allow_health', { p_athlete_id: null, p_seen: w2.withdrawn_at })).status, 'ok')
+  okay(await hoch(k, [eintrag(k, 'p', 'a'), eintrag(k, 'q', 'a')])); assert.equal(zeilen(k).length, 2)
+})
+
+test('G5: Rechte: ohne Anmeldung nichts, fremde Zeilen unberührt, Nachweise liest nur das Konto und schreibt niemand; Inhalt im Vermerk wird abgewiesen', async () => {
+  const k = await konto(); const f = await konto(); okay(await hoch(k, [eintrag(k, 'p', 'a')]))
+  okay(await rpc(f, 'delete_health_entries', { p_athlete_id: 'p', p_entries: [{ id: 'a' }] })); okay(await rpc(f, 'withdraw_health')); assert.equal(zeilen(k).length, 1)
+  const anon = { token: jwt({ role: 'anon' }) }
+  for (const [n, b] of [['delete_health_entries', { p_athlete_id: 'p', p_entries: [] }], ['withdraw_health', {}], ['allow_health', { p_athlete_id: 'p', p_seen: null }], ['my_health_state', {}]]) assert.ok((await rpc(anon, n, b)).status >= 400, n)
+  okay(await rpc(k, 'withdraw_health', { p_athlete_id: 'p' }))
+  for (const t of ['health_deletions', 'health_withdrawals']) {
+    assert.equal(okay(await rest(k, 'GET', t)).length, 1); assert.ok(okay(await rest(f, 'GET', t)).every((z) => z.owner_id === f.id))
+    assert.ok((await rest(k, 'PATCH', `${t}?owner_id=eq.${k.id}`, { body: { athlete_id: 'x' } })).status >= 400); assert.ok((await rest(k, 'DELETE', `${t}?owner_id=eq.${k.id}`)).status >= 400)
+  }
+  for (const e of [[{ id: 'a', payload: `v1.${'x'.repeat(600)}` }], [{ id: 'a', payload: 'klartext' }], [{}], { id: 'a' }]) assert.ok((await rpc(k, 'delete_health_entries', { p_athlete_id: 'p', p_entries: e })).status >= 400)
+})
+
+test('G6: Löschen und Widerruf gegen laufendes Hochladen, 20 Durchgänge: keine Verklemmung, nach dem Widerruf liegt nichts da', async () => {
+  const fehler = []
+  for (let i = 0; i < 20; i++) {
+    const k = await konto(); const ids = Array.from({ length: 80 }, (_, n) => `e${n}`); okay(await hoch(k, ids.map((e) => eintrag(k, 'p', e))))
+    // Beide Geräte in derselben Folge: Zwei Pakete in Gegenfolge verklemmen sich untereinander, das war schon vorher so.
+    const lauf = [hoch(k, ids.map((e) => eintrag(k, 'p', e))), pause(i % 7).then(() => rpc(k, 'delete_health_entries', { p_athlete_id: 'p', p_entries: ids.slice(0, 40).map((id) => ({ id })) })), pause(i % 11).then(() => rpc(k, 'withdraw_health', { p_athlete_id: 'p' })), hoch(k, ids.map((e) => eintrag(k, 'p', e)))]
+    for (const r of await Promise.all(lauf)) if (r.status >= 300) fehler.push(`${r.status} ${r.data?.code}`)
+    if (zeilen(k).length) fehler.push('Rest')
+  }
+  assert.deepEqual(fehler, [])
+})
+
+test('G7: mit den drei SRV-1-Dateien: Widerruf beendet dort die Einwilligung, eine neue Einwilligung hebt den Widerruf auf', { skip: process.env.SSZ_SRV1 !== '1' }, async () => {
+  const k = await konto(); const alt = sql(`select versions from public.consent_rules where area='health'`); sql(`update public.consent_rules set versions='{probe}' where area='health'`)
+  const ja = (seen) => rpc(k, 'grant_health_consent', { p_athlete_id: 'p', p_version: 'probe', p_age_confirmed: true, p_seen_withdrawal: seen }, 'neu')
+  try {
+    assert.equal(okay(await ja(null)).status, 'ok'); okay(await hoch(k, [eintrag(k, 'p', 'a')], 'neu')); okay(await rpc(k, 'withdraw_health'))
+    const ende = sql(`select ended_at from public.health_layer_consents where owner_id='${k.id}' and ended_by='withdrawn'`); assert.ok(ende); assert.equal((await hoch(k, [eintrag(k, 'p', 'a')], 'neu')).status, 403)
+    assert.equal(okay(await ja(new Date(ende).toISOString())).status, 'ok'); okay(await hoch(k, [eintrag(k, 'p', 'a')], 'neu')); assert.equal(zeilen(k).length, 1)
+  } finally { sql(`update public.consent_rules set versions='${alt}' where area='health'`) }
+})
+
+// --- V: Löschvermerke ohne Inhalt ------------------------------------------------------------------------------------------
+const reihe = (k, person, id, payload, mehr = {}) => rest(k, 'POST', 'athlete_series?on_conflict=owner_id,athlete_id,kind,entry_id', { prefer: UPSERT, body: [{ owner_id: k.id, athlete_id: person, kind: 'workout', entry_id: id, day: '2026-01-05', payload, device_id: 'g1', deleted_at: null, ...mehr }] })
+const personWeg = async (k, owner, id, health = null) => {
+  const [exp, seen] = sql(`select (select revision from public.athlete_documents where owner_id='${owner.id}' and athlete_id='${id}'), revision from public.sync_revisions where owner_id='${owner.id}'`).split('|').map(Number)
+  return okay(await rpc(k, 'delete_person', { p_owner: owner.id, p_athlete_id: id, p_expected: exp, p_seen: seen, p_health: health, p_device: 'd9' }, 'neu'))
+}
+test('V1: Trainingszeile und Person gelöscht: kein Vermerk trägt Inhalt; die Zeile mit den Einwilligungen bleibt nur, wenn die App sie nennt', voll, async () => {
+  const k = await konto(); okay(await doc(k, 'p')); okay(await reihe(k, 'p', 'w', { geheim: 1 }))
+  okay(await rest(k, 'PATCH', `athlete_series?owner_id=eq.${k.id}&entry_id=eq.w`, { body: { deleted_at: vor(0) } }))
+  assert.equal(sql(`select payload from public.athlete_series where owner_id='${k.id}'`), '{}')
+  okay(await hoch(k, [eintrag(k, 'p', 'meta'), eintrag(k, 'p', 'labor')]))
+  const h = okay(await rest(k, 'GET', `health_entries?owner_id=eq.${k.id}&select=entry_id,updated_at`)).map((z) => ({ id: z.entry_id, at: z.updated_at, ...(z.entry_id === 'meta' ? { keep: true } : {}) }))
+  assert.equal((await personWeg(k, k, 'p', h)).status, 'ok')
+  assert.deepEqual(zeilen(k), ['p/labor|false|v1.', 'p/meta|false|v1.SU5IQUxU.meta'])
+  okay(await hoch(k, [eintrag(k, 'p', 'meta', 'v1.alt.alt'), eintrag(k, 'p', 'spaet')]))  // ein altes Gerät danach
+  assert.deepEqual(zeilen(k), ['p/labor|false|v1.', 'p/meta|false|v1.SU5IQUxU.meta', 'p/spaet|false|v1.'])
+})
+
+test('V2: Frist bleibt 90 Tage: nach 89 Tagen steht der Vermerk, nach 91 nicht mehr, der Nachweis der Löschung ebenso', voll, async () => {
+  const k = await konto(); okay(await doc(k, 'x')); okay(await doc(k, 'y')); await personWeg(k, k, 'x'); await personWeg(k, k, 'y')
+  okay(await hoch(k, [eintrag(k, 'z', 'a'), eintrag(k, 'z', 'b')])); okay(await rpc(k, 'delete_health_entries', { p_athlete_id: 'z', p_entries: [{ id: 'a' }] })); okay(await rpc(k, 'delete_health_entries', { p_athlete_id: 'z', p_entries: [{ id: 'b' }] }))
+  sql(`update public.athlete_documents set deleted_at = now() - (case athlete_id when 'x' then 89 else 91 end) * interval '1 day' where owner_id='${k.id}';
+       update public.health_entries set deleted_at = now() - (case entry_id when 'a' then 89 else 91 end) * interval '1 day' where owner_id='${k.id}';
+       update public.health_deletions set at = now() - interval '91 days' where owner_id='${k.id}' and id = (select max(id) from public.health_deletions where owner_id='${k.id}')`)
+  sql('select public.purge_expired()')
+  assert.equal(sql(`select string_agg(athlete_id, ',') from public.athlete_documents where owner_id='${k.id}'`), 'x'); assert.deepEqual(zeilen(k).map((z) => z.split('|')[0]), ['z/a'])
+  assert.equal(sql(`select count(*) from public.health_deletions where owner_id='${k.id}'`), '1')
+})
+
+test('V3: Nachweis zum Widerruf gesundheitsnaher Angaben zählt, was im eigenen Bestand noch steht, und null nach dem Räumen', voll, async () => {
+  const k = await konto(); okay(await doc(k, 'p', { name: 'x', createdAt: vor(3), profile: { restingHr: 50 } })); okay(await reihe(k, 'p', 't', { id: 't', sleepHours: 7, sessions: [] }, { kind: 'diary' }))
+  sql(`insert into public.sensitive_consents (user_id, version, age_confirmed, withdrawn_at) values ('${k.id}', '2026-10-13', true, now())`)
+  const a = okay(await rpc(k, 'my_sensitive_state')); assert.deepEqual([a.documents, a.series, a.held, a.cleared, a.withdrawn_at !== null], [1, 1, 0, false, true])
+  sql(`update public.athlete_documents set document = document #- '{profile,restingHr}' where owner_id='${k.id}'; update public.athlete_series set payload = payload - 'sleepHours' where owner_id='${k.id}'; update public.sensitive_consents set cleared_withdrawal = withdrawn_at where user_id='${k.id}'`)
+  const b = okay(await rpc(k, 'my_sensitive_state')); assert.deepEqual([b.documents, b.series, b.cleared], [0, 0, true])
+})
+
+// --- T: Endgültig löschen im Team ----------------------------------------------------------------------------------------------
+const teilen = (chef, mitglied) => sql(`insert into public.entitlements (user_id, product, status) values ('${chef.id}', 'coach_team', 'active');
+  with t as (insert into public.teams (owner_id) values ('${chef.id}') returning id) insert into public.team_members (team_id, user_id, role) select id, '${mitglied.id}', 'coach' from t`)
+test('T1: Trainer im Team löscht auf keinem Weg eine Person, arbeitet sonst weiter; der Inhaber kann es; eigene Rechte des Trainers bleiben', voll, async () => {
+  const chef = await konto(); const t = await konto(); teilen(chef, t); okay(await doc(chef, 'p'))
+  const wo = `athlete_documents?owner_id=eq.${chef.id}&athlete_id=eq.p`
+  assert.equal((await personWeg(t, chef, 'p')).status, 'owner_only')
+  for (const [app, body] of [['neu', { deleted_at: vor(0) }], ['alt', { deleted_at: vor(0) }], ['neu', { document: {} }]]) { const r = await rest(t, 'PATCH', wo, { app, body }); assert.deepEqual([r.status, r.data.hint], [403, 'owner_only']) }
+  const einfuegen = await rest(t, 'POST', 'athlete_documents?on_conflict=owner_id,athlete_id', { app: 'neu', prefer: UPSERT, body: { owner_id: chef.id, athlete_id: 'p', schema_version: 58, document: {}, device_id: 'x', deleted_at: vor(0) } }); assert.equal(einfuegen.status, 403)
+  await rest(t, 'DELETE', wo, { app: 'neu' }); assert.equal(sql(`select deleted_at is null and document <> '{}' from public.athlete_documents where owner_id='${chef.id}'`), 't')
+  assert.equal(okay(await rest(t, 'PATCH', wo, { app: 'neu', body: { document: { name: 'neu' } } }))[0].document.name, 'neu')
+  okay(await hoch(t, [eintrag(t, 'ich', 'a')])); assert.equal(okay(await rpc(t, 'withdraw_health')).entries, 1)
+  okay(await rpc(dienst, 'delete_account_data', { p_user_id: t.id })); assert.equal((await personWeg(chef, chef, 'p')).status, 'ok')
+})
+
+// --- K: Konto ----------------------------------------------------------------------------------------------------------------
+test('K1: nach dem Löschen der Daten nimmt das Konto nichts mehr an, auch nicht von alten Geräten; «weiter nutzen» öffnet es, der Widerruf bleibt', voll, async () => {
+  const k = await konto(); okay(await doc(k, 'p')); okay(await hoch(k, [eintrag(k, 'p', 'a')])); okay(await rpc(k, 'withdraw_health', { p_athlete_id: 'p' }))
+  assert.equal(okay(await rpc(k, 'my_account_deletion')), false); okay(await rpc(dienst, 'delete_account_data', { p_user_id: k.id }))
+  assert.equal(okay(await rpc(k, 'my_account_deletion')), true); const seit = okay(await rpc(k, 'my_data_deleted_at')); assert.ok(seit)
+  for (const r of [await doc(k, 'p'), await reihe(k, 'p', 'w', {}), await hoch(k, [eintrag(k, 'q', 'a')]), await rest(k, 'POST', 'push_training', { body: { user_id: k.id, due_at: new Date(Date.now() + 86400000).toISOString() } }), await rest(k, 'POST', 'ai_consents', { body: { user_id: k.id, version: '1', age_confirmed: true } })]) assert.equal(r.status, 403, JSON.stringify(r.data))
+  okay(await rpc(k, 'resume_account')); assert.equal(okay(await rpc(k, 'my_account_deletion')), false); assert.equal(okay(await rpc(k, 'my_data_deleted_at')), seit)
+  okay(await doc(k, 'p')); okay(await hoch(k, [eintrag(k, 'p', 'a')])); assert.deepEqual(zeilen(k), []); assert.equal(sql(`select count(*) from public.accounts where id='${k.id}'`), '1')
+  assert.ok((await rpc(k, 'begin_account_deletion', { p_user_id: k.id })).status >= 400); assert.ok((await rpc(k, 'delete_account_data', { p_user_id: k.id })).status >= 400)
+})
+
+test('K3: ein Schreiber hält den Bestand 10 Sekunden: die Löschung wartet länger als die 8 Sekunden der Schnittstelle und gelingt', voll, async () => {
+  const k = await konto(); okay(await doc(k, 'p'))
+  const halten = spawn('docker', PSQL); halten.stdin.end(`begin; select pg_advisory_xact_lock_shared(public.account_lock_key('${k.id}')); select pg_sleep(10); commit;`)
+  await pause(1500); const start = Date.now(); const r = await rpc(dienst, 'delete_account_data', { p_user_id: k.id }); assert.ok(Date.now() - start > 8000, `${Date.now() - start} ms`); okay(r)
+  assert.equal(sql(`select count(*) from public.athlete_documents where owner_id='${k.id}'`), '0')
+})
+
+test('K2: zwei Kontolöschungen, Räumlauf, Widerruf und Schreiber zugleich, 25 Durchgänge: keine Löschung scheitert', voll, async () => {
+  let schief = 0; let rest1 = 0
+  for (let i = 0; i < 25; i++) {
+    const chef = await konto(); const t = await konto(); teilen(chef, t); okay(await doc(chef, 'p')); okay(await doc(chef, 'weg')); await personWeg(chef, chef, 'weg'); okay(await doc(t, 'q'))
+    sql(`update public.athlete_documents set deleted_at = now() - interval '91 days' where owner_id='${chef.id}' and athlete_id='weg'`)
+    const viele = (k, o, p) => rest(k, 'POST', 'athlete_series?on_conflict=owner_id,athlete_id,kind,entry_id', { prefer: UPSERT, body: Array.from({ length: 80 }, (_, n) => ({ owner_id: o.id, athlete_id: p, kind: 'workout', entry_id: `w${n}`, day: '2026-01-05', payload: { n }, device_id: 'x', deleted_at: null })) })
+    const nebenbei = [viele(t, chef, 'p'), viele(chef, chef, 'p'), viele(t, t, 'q'), hoch(chef, [eintrag(chef, 'p', 'a')]), rpc(chef, 'withdraw_health'), rpc(dienst, 'purge_expired')]
+    const weg = await Promise.all([chef, t].map((k, j) => pause((i + j * 3) % 15).then(() => rpc(dienst, 'delete_account_data', { p_user_id: k.id }))))
+    schief += weg.filter((r) => r.status >= 300).length; await Promise.all(nebenbei)
+    rest1 += Number(sql(`select (select count(*) from public.athlete_documents where owner_id in ('${chef.id}','${t.id}')) + (select count(*) from public.athlete_series where owner_id in ('${chef.id}','${t.id}')) + (select count(*) from public.health_entries where owner_id in ('${chef.id}','${t.id}'))`))
+  }
+  assert.deepEqual([schief, rest1], [0, 0])
+})
+
+// --- P: Person im falschen Konto --------------------------------------------------------------------------------------------------
+const uid = (k, id) => sql(`select person_uid from public.athlete_documents where owner_id='${k.id}' and athlete_id='${id}' and deleted_at is null`)
+test('P1: anbieten, ansehen, annehmen: Dokument und Training ziehen um, Kennung bleibt, drüben ein leerer Vermerk, beide sehen das Protokoll, niemand sonst', voll, async () => {
+  const a = await konto(); const b = await konto(); const f = await konto(); okay(await doc(a, 'athlete-1', { name: 'Umzug', createdAt: vor(4) })); okay(await reihe(a, 'athlete-1', 'w', { n: 1 })); okay(await doc(b, 'athlete-1', { name: 'Eigene', createdAt: vor(9) }))
+  const o = okay(await rpc(a, 'offer_person', { p_athlete_id: 'athlete-1' }, 'neu')); assert.equal(o.status, 'ok'); assert.equal(uid(a, 'athlete-1'), o.person_uid)
+  assert.equal(okay(await rpc(b, 'accept_person', { p_code: randomUUID() }, 'neu')).status, 'code')
+  const v = okay(await rpc(b, 'preview_person_move', { p_code: o.code }, 'neu')); assert.deepEqual([v.name, v.series], ['Umzug', 1])
+  assert.deepEqual(okay(await rpc(b, 'accept_person', { p_code: o.code }, 'neu')), { status: 'conflict', why: 'place' })
+  assert.equal(sql(`select document->>'name' from public.athlete_documents where owner_id='${b.id}'`), 'Eigene')
+  const r = okay(await rpc(b, 'accept_person', { p_code: o.code, p_athlete_id: 'neu-1' }, 'neu')); assert.deepEqual([r.status, r.series, r.person_uid], ['ok', 1, o.person_uid])
+  assert.equal(uid(b, 'neu-1'), o.person_uid); assert.equal(sql(`select payload from public.athlete_series where owner_id='${b.id}'`), '{"n": 1}')
+  assert.equal(sql(`select deleted_at is not null, document from public.athlete_documents where owner_id='${a.id}'`), 't|{}'); assert.equal(sql(`select deleted_at is not null, payload from public.athlete_series where owner_id='${a.id}'`), 't|{}')
+  assert.equal(okay(await rpc(b, 'accept_person', { p_code: o.code, p_athlete_id: 'neu-2' }, 'neu')).status, 'code')  // einmal
+  for (const [k, n] of [[a, 1], [b, 1], [f, 0]]) assert.equal(okay(await rest(k, 'GET', 'person_moves?select=id,person_uid,accepted_at', { app: 'neu' })).length, n)
+  assert.ok((await rest(a, 'GET', 'person_moves?select=code_hash', { app: 'neu' })).status >= 400); assert.ok((await rest(a, 'DELETE', `person_moves?id=eq.${r.move}`)).status >= 400)
+  // Umkehrbar: zurück auf den alten Platz.
+  const z = okay(await rpc(b, 'offer_person', { p_athlete_id: 'neu-1' }, 'neu')); assert.equal(okay(await rpc(a, 'accept_person', { p_code: z.code, p_athlete_id: 'athlete-1' }, 'neu')).status, 'ok'); assert.equal(uid(a, 'athlete-1'), o.person_uid)
+  assert.equal(sql(`select count(*) from public.athlete_series where owner_id='${a.id}' and deleted_at is null`), '1')
+  assert.equal((await rest(a, 'PATCH', `athlete_documents?owner_id=eq.${a.id}&athlete_id=eq.athlete-1`, { app: 'neu', body: { person_uid: randomUUID() } })).status, 400)
+})
+
+test('P2: im Zweifel bleibt alles stehen: Gesundheitszeilen, dieselbe Person, Widerruf, abgelaufen, zurückgezogen, Teammitglied, eigenes Angebot', voll, async () => {
+  const a = await konto(); const b = await konto(); okay(await doc(a, 'p', { name: 'x', createdAt: vor(4), profile: { restingHr: 44 } })); okay(await hoch(a, [eintrag(a, 'p', 'h')]))
+  const biete = async (mehr = {}) => okay(await rpc(a, 'offer_person', { p_athlete_id: 'p', ...mehr }, 'neu')).code; const nimm = async (k, code) => { const r = okay(await rpc(k, 'accept_person', { p_code: code }, 'neu')); return r.why ?? r.status }
+  let c = await biete(); assert.equal(await nimm(b, c), 'health'); assert.equal(await nimm(a, c), 'same')
+  const c2 = await biete({ p_drop_health: true }); assert.equal(await nimm(b, c), 'code'); c = c2
+  sql(`insert into public.sensitive_consents (user_id, version, age_confirmed, withdrawn_at) values ('${b.id}', '2026-10-13', true, now())`); assert.equal(await nimm(b, c), 'consent'); sql(`delete from public.sensitive_consents where user_id='${b.id}'`)
+  okay(await doc(b, 'zwilling', { name: 'y' }, { person_uid: uid(a, 'p') })); assert.equal(await nimm(b, c), 'person'); sql(`delete from public.athlete_documents where owner_id='${b.id}'`)
+  const chef = await konto(); const t = await konto(); teilen(chef, t); assert.equal(await nimm(t, c), 'team'); assert.equal(okay(await rpc(t, 'offer_person', { p_athlete_id: 'p' }, 'neu')).status, 'gone')
+  sql(`update public.person_moves set expires_at = now() where from_owner='${a.id}' and cancelled_at is null`); assert.equal(await nimm(b, c), 'code')
+  c = await biete({ p_drop_health: true }); assert.equal(okay(await rpc(a, 'cancel_person_offer', { p_athlete_id: 'p' }, 'neu')).status, 'ok'); assert.equal(await nimm(b, c), 'code')
+  assert.equal(sql(`select count(*) from public.athlete_documents where owner_id='${b.id}'`), '0'); assert.equal(zeilen(a).length, 1)
+  c = await biete({ p_drop_health: true }); assert.equal(await nimm(b, c), 'ok'); assert.deepEqual([zeilen(a).length, zeilen(b).length], [0, 0])
+})
+
+test('P3: zwei Konten nehmen denselben Code zugleich an, während das alte Gerät schreibt, 15 Durchgänge: genau eines bekommt die Person, keine Verklemmung', voll, async () => {
+  for (let i = 0; i < 15; i++) {
+    const [a, b, c] = await Promise.all([konto(), konto(), konto()]); okay(await doc(a, 'p')); okay(await reihe(a, 'p', 'w', { n: 1 }))
+    const { code } = okay(await rpc(a, 'offer_person', { p_athlete_id: 'p' }, 'neu'))
+    const [r1, r2, s] = await Promise.all([rpc(b, 'accept_person', { p_code: code }, 'neu'), rpc(c, 'accept_person', { p_code: code }, 'neu'), reihe(a, 'p', 'w2', { n: 2 })])
+    assert.deepEqual([okay(r1).status, okay(r2).status].sort(), ['code', 'ok']); okay(s)
+    assert.equal(sql(`select count(*) from public.athlete_documents where owner_id in ('${a.id}','${b.id}','${c.id}') and deleted_at is null`), '1')
+    assert.equal(sql(`select count(*) from public.athlete_series where owner_id='${a.id}' and deleted_at is null`), '0')
+  }
+})

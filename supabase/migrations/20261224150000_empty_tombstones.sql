@@ -1,0 +1,138 @@
+-- =============================================================================
+-- Löschvermerke ohne Inhalt, ihre Frist an EINER Stelle, und der Räumlauf dazu (Betreiberentscheidung 4 vom 24.12.2026, 13:00)
+--
+-- NICHT EINGESPIELT. Zweimal ausführbar. Braucht 20261223200000 bis …220000, 20261224130000 und …140000.
+--
+-- INHALT: Ein Vermerk trägt Kennung, Zeitpunkt und Revision, sonst nichts. Bisher behielten einzeln gelöschte Trainings- und
+-- Tagebuchzeilen alter Apps ihren vollen Inhalt bis zu 90 Tage. Ab jetzt fällt er beim Löschen, und was schon dort steht, wird geleert.
+-- Personen und Gesundheitszeilen: …210000 und 20261224130000.
+--
+-- FRIST: 90 Tage, UNVERÄNDERT. Wie lange endgültig, entscheidet der Betreiber nach der rechtlichen Prüfung; dann ändert sich nur
+-- `tombstone_days`. Achtung: Stufe C (…230000) nennt die Grenze 89 Tage selbst, als Uhrentoleranz dazu.
+-- =============================================================================
+
+do $$
+begin
+  if to_regprocedure('public.account_lock_key(uuid)') is null or to_regprocedure('public.without_new_sensitive(jsonb, jsonb)') is null then
+    raise exception 'Zuerst 20261223200000 bis 20261224140000 einspielen';
+  end if;
+end;
+$$;
+
+create or replace function public.tombstone_days()
+returns integer language sql immutable set search_path = ''
+as $$ select 90 $$;
+revoke execute on function public.tombstone_days() from public, anon, authenticated;
+
+-- «zz_»: nach allen anderen, auch nach `z_after_person`.
+create or replace function public.empty_series_tombstone()
+returns trigger
+language plpgsql set search_path = ''
+as $$ begin new.payload := '{}'::jsonb; return new; end; $$;
+revoke execute on function public.empty_series_tombstone() from public, anon, authenticated;
+drop trigger if exists zz_empty_tombstone on public.athlete_series;
+create trigger zz_empty_tombstone before insert or update on public.athlete_series
+  for each row when (new.deleted_at is not null) execute function public.empty_series_tombstone();
+
+-- Bestand leeren, ohne Zähler und Zeitstempel zu bewegen: Sonst holte jedes Gerät alle Vermerke noch einmal.
+alter table public.athlete_series disable trigger user;
+update public.athlete_series set payload = '{}'::jsonb where deleted_at is not null and payload <> '{}'::jsonb;
+alter table public.athlete_series enable trigger user;
+alter table public.health_entries disable trigger user;
+update public.health_entries set payload = 'v1.' where deleted_at is not null and octet_length(payload) > 4096;
+alter table public.health_entries enable trigger user;
+
+-- Sperrt selbst, zuerst alle betroffenen Zähler in fester Folge. `lock_my_pools` lässt das ab hier (Prüfung auf `tombstone_days`):
+-- Dort wartete auch eine Kontolöschung auf jeden fremden Bestand mit alten Vermerken.
+create or replace function public.purge_expired()
+returns jsonb
+language plpgsql
+security definer
+set search_path to 'public', 'pg_temp'
+as $function$
+declare
+  v_events integer; v_invites integer; v_links integer; v_orphans integer;
+  v_tombstones integer; v_health integer; v_shares integer; v_analytics integer;
+  v_documents integer;
+  v_before timestamptz := now() - make_interval(days => public.tombstone_days());
+begin
+  perform 1 from public.sync_revisions s where s.owner_id in (
+    select r.owner_id from public.athlete_series r where r.deleted_at < v_before
+    union select d.owner_id from public.athlete_documents d where d.deleted_at < v_before) order by s.owner_id for update;
+
+  delete from public.security_events where occurred_at < now() - interval '365 days';
+  get diagnostics v_events = row_count;
+
+  delete from public.athlete_invitations
+  where accepted_at is null and expires_at < now() - interval '30 days';
+  get diagnostics v_invites = row_count;
+
+  delete from public.athlete_series
+  where deleted_at is not null and deleted_at < v_before;
+  get diagnostics v_tombstones = row_count;
+
+  delete from public.athlete_documents
+  where deleted_at is not null and deleted_at < v_before;
+  get diagnostics v_documents = row_count;
+
+  delete from public.health_entries
+  where deleted_at is not null and deleted_at < v_before;
+  get diagnostics v_health = row_count;
+
+  -- Der Nachweis über gelöschte Gesundheitszeilen lebt so lange wie die Vermerke, die er zählt.
+  delete from public.health_deletions where at < v_before;
+
+  delete from public.health_shares s
+  where not exists (
+    select 1 from public.coach_athlete_links l
+    join public.athletes a on a.id = l.athlete_id
+    where l.coach_id = s.coach_id and a.user_id = s.owner_id
+      and l.status = 'active' and l.revoked_at is null
+  );
+  get diagnostics v_shares = row_count;
+
+  -- Nutzungsereignisse: 90 Tage, wie in der Datenschutzerklärung zugesagt.
+  delete from public.analytics_events where created_at < now() - interval '90 days';
+  get diagnostics v_analytics = row_count;
+
+  delete from public.coach_athlete_links
+  where status = 'revoked' and revoked_at is not null and revoked_at < now() - interval '90 days';
+  get diagnostics v_links = row_count;
+
+  v_orphans := public.purge_orphaned_athletes();
+
+  return jsonb_build_object(
+    'security_events', v_events, 'athlete_invitations', v_invites,
+    'coach_athlete_links', v_links, 'orphaned_athletes', v_orphans,
+    'series_tombstones', v_tombstones, 'document_tombstones', v_documents,
+    'health_tombstones', v_health, 'health_shares', v_shares,
+    'analytics_events', v_analytics
+  );
+end;
+$function$;
+revoke execute on function public.purge_expired() from public, anon, authenticated;
+
+-- NACHWEIS zum Widerruf der gesundheitsnahen Angaben (`sensitive_consents`), für das Konto selbst: Was steht im EIGENEN Bestand noch?
+-- Der Server leert lebende Dokumente nicht selbst: Das nächste Gerät läse das als Löschung durch den Menschen. Es räumt die App und
+-- vermerkt es (`cleared_withdrawal`); hier steht, ob es stimmt. Gezählt werden Personen und Zeilen, kein Inhalt.
+create or replace function public.my_sensitive_state()
+returns jsonb
+language sql stable security definer set search_path = ''
+as $$
+  select jsonb_build_object(
+    'withdrawn_at', c.withdrawn_at,
+    'cleared', c.withdrawn_at is not null and c.cleared_withdrawal is not distinct from c.withdrawn_at,
+    'documents', (select count(*) from public.athlete_documents d where d.owner_id = auth.uid() and d.deleted_at is null
+                     and public.without_new_sensitive(d.document, '{}'::jsonb) <> d.document),
+    'series', (select count(*) from public.athlete_series s where s.owner_id = auth.uid() and s.deleted_at is null and s.kind in ('diary', 'decision')
+                     and jsonb_strip_nulls(public.entry_without_new(s.kind, s.payload, '{}'::jsonb)) <> jsonb_strip_nulls(s.payload)),
+    'held', (select count(*) from public.athlete_series_held h where h.owner_id = auth.uid()
+                     and jsonb_strip_nulls(public.entry_without_new(h.kind, h.payload, '{}'::jsonb)) <> jsonb_strip_nulls(h.payload)))
+    from (select auth.uid() as id) me left join public.sensitive_consents c on c.user_id = me.id;
+$$;
+revoke execute on function public.my_sensitive_state() from public, anon;
+grant execute on function public.my_sensitive_state() to authenticated;
+
+-- RÜCKBAU, vor …140000. Danach `purge_expired` aus 20261011100000 erneut ausführen. Geleerte Vermerke bleiben leer.
+--   drop trigger zz_empty_tombstone on public.athlete_series;  drop function public.empty_series_tombstone();
+--   drop function public.my_sensitive_state(), public.tombstone_days();

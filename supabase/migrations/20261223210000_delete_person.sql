@@ -7,6 +7,8 @@
 --       Den Aufruf in der App baut ein anderes Paket.
 --   B2  health_after_person, series_after_person: späte Zeilen zu einer gelöschten Person werden Grabstein.
 --       Eine alte App schreibt beide Tabellen ohne Bedingung und belebte Gelöschtes sonst wieder.
+--   B4  Endgültig löschen darf im Team nur der Inhaber (Betreiberentscheidung 6 vom 24.12.2026, 13:00), auf jedem Weg.
+--       Was jemand am EIGENEN Konto tut (löschen, widerrufen, Konto löschen), berührt das nicht.
 --
 -- NICHT HIER: B3 (Löschschutz nach der Kontolöschung). Er gehört zum Aufruf in `delete-account` und zu einem
 -- Bildschirm in der App, beides nicht Teil dieses Auftrags.
@@ -50,7 +52,9 @@ revoke execute on function public.person_health_unseen(uuid, text, jsonb) from p
 grant execute on function public.person_health_unseen(uuid, text, jsonb) to authenticated;
 
 -- p_seen:   Lesestand, auf dem die Löschung beruht.
--- p_health: die dem Gerät bekannten lebenden Gesundheitszeilen, [{"id": …, "at": updated_at}];
+-- p_health: die dem Gerät bekannten lebenden Gesundheitszeilen, [{"id": …, "at": updated_at, "keep": true?}];
+--           "keep" trägt nur die Zeile mit den Einwilligungen. Ist sie genannt, wird der Inhalt aller anderen sofort geleert; ohne sie
+--           kann der Server sie nicht erkennen (verschlüsselt), dann leert er nur, was dafür zu gross ist (über 4096 Byte).
 --           null = dieses Gerät hat sie nie abgeglichen. Dann verhindert jede lebende Zeile die Löschung.
 create or replace function public.delete_person(
   p_owner uuid, p_athlete_id text, p_expected bigint, p_seen bigint, p_health jsonb, p_device text
@@ -66,6 +70,7 @@ begin
     raise exception 'Revision und Lesestand sind Pflicht' using errcode = '22004';
   end if;
   perform public.lock_sync_revision(p_owner);  -- prüft can_use_pool; der Zähler immer zuerst
+  if auth.uid() is distinct from p_owner then return jsonb_build_object('status', 'owner_only'); end if;
   select * into v_doc from public.athlete_documents d
    where d.owner_id = p_owner and d.athlete_id = p_athlete_id for update;
   v_found := found;
@@ -92,11 +97,35 @@ begin
   update public.athlete_documents d set deleted_at = clock_timestamp(), device_id = p_device
    where d.owner_id = p_owner and d.athlete_id = p_athlete_id
   returning d.revision into v_revision;
+  update public.health_entries h set payload = 'v1.'
+   where h.owner_id = p_owner and h.athlete_id = p_athlete_id and h.deleted_at is not null and h.payload <> 'v1.'
+     and case when p_health @> '[{"keep": true}]' then not p_health @> jsonb_build_array(jsonb_build_object('id', h.entry_id, 'keep', true))
+              else octet_length(h.payload) > 4096 end;
   return jsonb_build_object('status', 'ok', 'revision', v_revision);
 end;
 $$;
 revoke execute on function public.delete_person(uuid, text, bigint, bigint, jsonb, text) from public, anon;
 grant execute on function public.delete_person(uuid, text, bigint, bigint, jsonb, text) to authenticated;
+
+-- B4 --------------------------------------------------------------------------
+-- Der direkte Weg: Der Vermerk leert den Inhalt sofort, für das ganze Team. Ein leeres Dokument wäre dasselbe.
+-- Bis hierher kommt nur, wer im Bestand arbeiten darf; Fremde sortiert die Zeilenregel vorher aus.
+create or replace function public.only_owner_deletes_person()
+returns trigger
+language plpgsql set search_path = ''
+as $$
+begin
+  if auth.uid() is not null and auth.uid() <> old.owner_id and old.deleted_at is null
+     and (new.deleted_at is not null or (new.document = '{}'::jsonb and old.document <> '{}'::jsonb)) then
+    raise sqlstate 'PT403' using message = 'Endgültig löschen kann nur der Inhaber des Teams', hint = 'owner_only';
+  end if;
+  return new;
+end;
+$$;
+revoke execute on function public.only_owner_deletes_person() from public, anon, authenticated;
+drop trigger if exists a_owner_only on public.athlete_documents;
+create trigger a_owner_only before update on public.athlete_documents
+  for each row execute function public.only_owner_deletes_person();
 
 -- B2 --------------------------------------------------------------------------
 -- Nicht ablehnen, sondern als gelöscht ablegen: Eine Ablehnung träfe das ganze Paket, also auch
@@ -116,6 +145,19 @@ begin
   else
     select d.deleted_at into v_gone from public.athlete_documents d
      where d.owner_id = new.owner_id and d.athlete_id = new.athlete_id;
+  end if;
+  if v_gone is not null then
+    -- Ohne Inhalt. Steht schon ein Vermerk da, bleibt er, wie er ist: Er kann die Widerrufe tragen. Beim Einfügen mit Ersetzen
+    -- läuft zuerst dieser Zweig; ohne das Überspringen käme der leere Inhalt über den Vermerk.
+    if tg_op = 'INSERT' then
+      if exists (select 1 from public.health_entries h where h.owner_id = new.owner_id and h.athlete_id = new.athlete_id
+                    and h.entry_id = new.entry_id and h.deleted_at is not null) then
+        return null;
+      end if;
+    elsif old.deleted_at is not null then
+      return null;
+    end if;
+    new.payload := 'v1.';
   end if;
   new.deleted_at := v_gone;
   return new;
@@ -155,3 +197,4 @@ create trigger z_after_person before insert or update on public.athlete_series
 --   drop trigger z_after_person on public.athlete_series;              drop function public.series_after_person();
 --   drop function public.delete_person(uuid, text, bigint, bigint, jsonb, text);
 --   drop function public.person_health_unseen(uuid, text, jsonb);
+--   drop trigger a_owner_only on public.athlete_documents;             drop function public.only_owner_deletes_person();

@@ -17,7 +17,7 @@ const { ALT, NEU, TLS, LEER, SSZ_AUTH, SSZ_REST } = process.env
 const APP = 'http://127.0.0.1:4400'
 const SERVER = 'kydon-pruefung-platzhalter.supabase.co'
 const an = (n) => !process.env.NUR || process.env.NUR.split(',').includes(n)
-const sql = (q) => execFileSync('docker', ['exec', '-i', 'ssz_db', 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-Atq'], { input: q }).toString().trim()
+const sql = (q) => execFileSync('docker', ['exec', '-i', `${process.env.SSZ_PREFIX ?? 'ssz'}_db`, 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-Atq'], { input: q }).toString().trim()
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' }
 let wurzel = ALT

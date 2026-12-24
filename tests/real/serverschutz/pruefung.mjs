@@ -9,13 +9,14 @@ import { promisify } from 'node:util'
 import assert from 'node:assert/strict'
 
 const { SSZ_REST: REST, SSZ_AUTH: AUTH, SSZ_JWT: SECRET } = process.env
+const DB = `${process.env.SSZ_PREFIX ?? 'ssz'}_db`
 const SRV1 = process.env.SSZ_SRV1 === '1'
 const b64 = (v) => Buffer.from(JSON.stringify(v)).toString('base64url')
 const jwt = (claims) => {
   const head = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ exp: Math.floor(Date.now() / 1000) + 3600, ...claims })}`
   return `${head}.${createHmac('sha256', SECRET).update(head).digest('base64url')}`
 }
-const sql = (q) => execFileSync('docker', ['exec', '-i', 'ssz_db', 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-Atq'], { input: q }).toString().trim()
+const sql = (q) => execFileSync('docker', ['exec', '-i', DB, 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-Atq'], { input: q }).toString().trim()
 
 async function konto() {
   const res = await fetch(`${AUTH}/signup`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: `${randomUUID()}@example.invalid`, password: randomUUID(), data: { display_name: 'Probe' } }) })
@@ -251,7 +252,7 @@ test('A3: eine Trainingszeile der neuen App überschreibt die alte nicht; eigene
   const rev = Number(sql(`select revision from public.athlete_series where owner_id='${k.id}' and entry_id='w1'`))
   assert.equal((await hochladen(k, [neueZeile('p', 'w1', { n: 'neu2' }, rev)]))[0].status, 'ok')
   okay(await rest(k, 'PATCH', `athlete_series?owner_id=eq.${k.id}&entry_id=eq.w1`, { body: { deleted_at: new Date().toISOString(), device_id: 'd1' } }))
-  assert.equal(inhalt(k, 'w1'), 'neu2|f')
+  assert.equal(inhalt(k, 'w1'), '|f')  // seit 20261224150000 trägt ein Löschvermerk keinen Inhalt mehr (vorher «neu2|f»)
 })
 
 async function team() {
@@ -267,16 +268,18 @@ const loeschen = async (k, owner, athlete, health = null) => {
   return okay(await rest(k, 'POST', 'rpc/delete_person', { body: { p_owner: owner, p_athlete_id: athlete, p_expected: stand, p_seen: seen, p_health: health, p_device: 'd9' }, app: 'neu' }))
 }
 
-test('Team: eine Gesundheitszeile des Inhabers hält auch die Löschung durch den Trainer offen; Fremde erfahren nichts', async () => {
+// Seit der Entscheidung vom 24.12., 13:00 löscht im Team nur der Inhaber; vorher bekam der Trainer hier «conflict» und «ok».
+test('Team: der Trainer löscht keine Person; eine unbekannte Gesundheitszeile hält auch den Inhaber auf; Fremde erfahren nichts', async () => {
   const { inhaber, trainer } = await team()
   await anlegen(inhaber, 'p', 56, {})
   await anlegen(inhaber, 'q', 56, {})
   await akte(inhaber, [gesund(inhaber, 'p', 'h1')])
-  const antwort = await loeschen(trainer, inhaber.id, 'p')
+  for (const id of ['p', 'q']) assert.equal((await loeschen(trainer, inhaber.id, id)).status, 'owner_only')
+  const antwort = await loeschen(inhaber, inhaber.id, 'p')
   assert.equal(antwort.status, 'conflict')
   assert.equal(antwort.why, 'health')
   assert.equal(sql(`select deleted_at is null from public.athlete_documents where owner_id='${inhaber.id}' and athlete_id='p'`), 't')
-  assert.equal((await loeschen(trainer, inhaber.id, 'q')).status, 'ok')
+  assert.equal((await loeschen(inhaber, inhaber.id, 'q')).status, 'ok')
   const fremd = await konto()
   for (const id of ['p', 'gibtsnicht']) {
     const r = await rest(fremd, 'POST', 'rpc/person_health_unseen', { body: { p_owner: inhaber.id, p_athlete_id: id, p_health: null }, app: 'neu' })
@@ -508,7 +511,7 @@ test('Sperrfolge: jeder Schreibweg wartet auf den Zähler, bevor er eine Zeile s
   okay(await rest(k, 'POST', 'sensitive_consents', { app: 'neu', body: { user_id: k.id, version: '2026-10-13', age_confirmed: true } }))
   const jetzt = new Date().toISOString()
   // Eine Sitzung hält den Zähler zwei Sekunden und fasst dann alles an, was ein anderer Weg zu früh gesperrt hätte.
-  const halten = promisify(execFile)('docker', ['exec', 'ssz_db', 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-c',
+  const halten = promisify(execFile)('docker', ['exec', DB, 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-c',
     `begin; select 1 from public.sync_revisions where owner_id='${k.id}' for update; select pg_sleep(2);
      select 1 from public.athlete_documents where owner_id='${k.id}' for update nowait; select 1 from public.athlete_series where owner_id='${k.id}' for update nowait;
      select 1 from public.athlete_series_held where owner_id='${k.id}' for update nowait; select 1 from public.sensitive_consents where user_id='${k.id}' for update nowait; commit;`])
@@ -531,7 +534,7 @@ test('Sperrfolge beim Räumen: auch `purge_expired` wartet auf den Zähler, bevo
   await reihe(k, [zeile(k, 'p', 'workout', 'w1', { n: 'alt' })])
   sql(`update public.athlete_series set deleted_at = now() - interval '91 days' where owner_id='${k.id}'`)
   assert.equal((await offene(k)).length, 1)
-  const psql = (text) => promisify(execFile)('docker', ['exec', 'ssz_db', 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-c', text])
+  const psql = (text) => promisify(execFile)('docker', ['exec', DB, 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-c', text])
   const halten = psql(`begin; select 1 from public.sync_revisions where owner_id='${k.id}' for update; select pg_sleep(2);
     select 1 from public.athlete_series where owner_id='${k.id}' for update nowait; select 1 from public.athlete_series_held where owner_id='${k.id}' for update nowait; commit;`)
   await new Promise((r) => setTimeout(r, 700))
