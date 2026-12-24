@@ -2,7 +2,8 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { SportHero } from '@/components/ui/SportHero'
+import { BildHero } from './BildHero'
+import { testMotif } from './motive'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { disciplineById } from '@/data/sportProfiles'
@@ -144,9 +145,12 @@ export function StartCard({ focus, nextSlug }: Props) {
   }
 
   const discipline = disciplineById(data.profile.disciplineId)
+  // Das Titelbild zeigt den Test, zu dem die Karte führt.
+  const motifSlug = focus.kind === 'retest' ? focus.due.slug : focus.kind === 'goal' ? focus.slug : focus.kind === 'repeat' || focus.kind === 'comeback' || focus.kind === 'state' ? focus.result.testSlug : focus.kind === 'baseline' ? nextSlug : null
   return (
     <div data-testid="today-measure" data-state={focus.kind}>
-      <SportHero
+      <BildHero
+        motif={testMotif(motifSlug)}
         testId="today-measure-card"
         goTestId="today-measure-go"
         disciplineId={discipline?.id ?? null}
@@ -158,7 +162,7 @@ export function StartCard({ focus, nextSlug }: Props) {
         go={go}
       >
         {children}
-      </SportHero>
+      </BildHero>
     </div>
   )
 }

@@ -856,7 +856,6 @@
   "diag": {
     "eyebrow": "Diagnostic",
     "title": "Que veux-tu tester ?",
-    "intro": "Choisis d'abord, puis la liste. La base contient {{count}} tests — ceux qui te concernent viennent en premier.",
     "noSportHint": "Aucun sport principal choisi pour l'instant.",
     "sports": "Tes sports",
     "addSport": "Ajouter un sport",
@@ -881,7 +880,7 @@
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tests",
     "openSport": "Ouvrir le sport",
-    "search": "Chercher un test, un sport ou un objectif",
+    "search": "Test, sport ou objectif",
     "measured": "{{n}} sur {{of}} mesurés",
     "areaHints": {
       "strength": "Tests de force pertinents.",
@@ -1765,7 +1764,8 @@
     "next": {
       "title": "Prochain test",
       "open": "Ouvrir le test",
-      "none": "Aucun test proposé."
+      "none": "Aucun test proposé.",
+      "alternative": "Alternative"
     },
     "event": {
       "title": "Compétition",
@@ -1874,7 +1874,13 @@
       "open": "Pas encore d’avis possible",
       "line": "Courbe de {{count}} mesures",
       "all": "Toutes les valeurs",
-      "baselineConditions": "Valeur de départ dans ces conditions"
+      "baselineConditions": "Valeur de départ dans ces conditions",
+      "short": {
+        "better": "mieux",
+        "worse": "moins bien",
+        "within_noise": "dans la variation",
+        "open": "évolution ouverte"
+      }
     },
     "dataTitle": "Tes mesures à ce jour",
     "coverageIn": "Tests clés · {{sport}}"

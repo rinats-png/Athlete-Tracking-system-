@@ -5,8 +5,8 @@ import { CalendarDays, ArrowUpRight, Dumbbell, Gauge, HeartPulse, ListChecks, Ma
 import { InfoNote } from '@/components/ui/InfoNote'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { MoreList } from '@/features/shared/TestRows'
-import { SportHero } from '@/components/ui/SportHero'
-import { PhotoCard } from '@/components/ui/PhotoCard'
+import { BildHero } from '@/features/today/BildHero'
+import { areaMotif } from '@/features/today/motive'
 import { testImageUrl } from '@/data/testImages'
 import { NEUTRAL_IMAGE, pictureProps } from '@/data/exerciseImages'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -38,14 +38,6 @@ const GEAR_ICONS: Record<(typeof GEAR_FILTERS)[number], typeof Dumbbell> = {
   erg: Bike,
   track: MapPin,
   partner: Users,
-}
-
-/** Kachelbild je Fähigkeit: das erste Testbild, das die Einstiegskarten nicht schon zeigen. */
-const AREA_PICS: Record<Area, readonly string[]> = {
-  strength: ['back_squat_1rm', 'chin_up_max_reps'],
-  endurance: ['cooper_12min', 'run_10k', 'row_2000m'],
-  power: ['countermovement_jump', 'standing_broad_jump', 'squat_jump'],
-  speed: ['sprint_30m', 'sprint_20m', 'sprint_10m'],
 }
 
 const NOTHING = { sportSlugs: new Set<string>(), doneSlugs: new Set<string>(), dueSlugs: new Set<string>() }
@@ -96,14 +88,13 @@ export function DiagnosticsHub() {
     const slugs: readonly string[] = main ? coreSlugs(main) : UNIVERSAL_TEST_SLUGS
     return slugs.map(getTest).filter((test): test is TestDefinition => test != null && test.setting !== 'lab').slice(0, 4)
   }, [main])
-  // Kein Motiv zweimal auf einem Bildschirm (Gestaltungsregel 8).
-  const shownImages = new Set<string | null>(entry.map((test) => testImageUrl(test.slug)).filter((src) => src !== NEUTRAL_IMAGE))
-  const areaTiles = AREAS.map((area) => {
-    const slug = AREA_PICS[area].find((candidate) => !shownImages.has(testImageUrl(candidate))) ?? AREA_PICS[area][0]
-    const image = testImageUrl(slug)
-    shownImages.add(image)
-    return { area, image, name: t(`diag.areaTitle.${area}`) }
-  })
+  // Je Fähigkeit ein eigenes Motiv; für Vorleser Testbeispiele statt Fülltext.
+  const areaTiles = AREAS.map((area) => ({
+    area,
+    image: areaMotif(area),
+    name: t(`diag.areaTitle.${area}`),
+    examples: testsForArea(area).slice(0, 3).map((test) => pick(test.shortName, locale)).join(', '),
+  }))
   // Die Spaltenzahl folgt dem längsten Wort der Sprache (und der Textgrösse):
   // passt es nicht in die halbe Breite, steht eine Spalte.
   const longest = Math.max(...areaTiles.map((tile) => tile.name.length))
@@ -121,14 +112,12 @@ export function DiagnosticsHub() {
       <ScreenHeader
         eyebrow={t('diag.eyebrow')}
         title={t('diag.title')}
-        intro={t('diag.intro', { count: TEST_CATALOG.length })}
-        introLink={{ to: '/tests', label: t('tests.catalog') }}
-        className="[&_h1]:text-[clamp(24px,7vw,40px)]"
+        className="!mb-4 [&_h1]:text-[clamp(24px,7.5vw,40px)]"
       />
 
       {/* Ein Feld: Tippen sucht, das Symbol rechts führt zu den Filtern. */}
-      <div className="mb-4 flex min-h-[52px] items-center rounded-pill border border-line bg-surface shadow-[var(--elev-1)]">
-        <Link to="/tests" className="flex min-h-[50px] min-w-0 flex-1 items-center gap-2.5 rounded-pill pl-5 text-[15px] text-ink-secondary" data-testid="diag-search">
+      <div className="mb-3 flex min-h-[48px] items-center rounded-[18px] border border-line bg-surface shadow-[var(--elev-1)]">
+        <Link to="/suche" className="flex min-h-[46px] min-w-0 flex-1 items-center gap-2.5 rounded-[18px] pl-5 text-[15px] text-ink-secondary" data-testid="diag-search">
           <Search size={18} aria-hidden className="shrink-0" />
           {t('diag.search')}
         </Link>
@@ -139,7 +128,7 @@ export function DiagnosticsHub() {
 
       <div className="grid grid-cols-1 gap-x-10 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0">
-          <SportHero
+          <BildHero
             testId="diag-hero"
             goTestId="diag-my-sport"
             disciplineId={main?.id ?? null}
@@ -151,21 +140,19 @@ export function DiagnosticsHub() {
             go={t(main ? 'shelf.seeTests' : 'tests.chooseSport')}
           />
 
-          <section className="mt-7" data-testid="diag-abilities">
+          <section className="mt-4" data-testid="diag-abilities">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3">
               <h2 className="section-title">{t('shelf.abilities')}</h2>
               <Link to="/tests" data-testid="diag-all-tests" className="inline-flex min-h-11 items-center text-[15px] font-semibold text-accent-text">{t('tests.catalog')}</Link>
             </div>
             <ul className="grid gap-3 text-[1rem]" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${(longest * 0.58 + 1.6).toFixed(1)}em), 1fr))` }}>
-              {areaTiles.map(({ area, image, name }) => (
+              {areaTiles.map(({ area, image, name, examples }) => (
                 <li key={area} className="min-w-0">
-                  <Link to={`/diagnostik/bereich/${area}`} data-testid={`diag-area-${area}`} className="block rounded-[var(--radius-card)]">
-                    <PhotoCard image={image} className="!flex !min-h-[8.25rem] flex-col justify-end !p-3">
-                      <span className="text-[min(1em,6.5vw)] leading-tight font-bold [overflow-wrap:anywhere]">{name}</span>
-                      {/* Der Hinweis je Fähigkeit wird vorgelesen, ohne den Namen der Kachel zu verlängern. */}
-                      <span id={`area-hint-${area}`} hidden>{t(`diag.areaHints.${area}`)}</span>
-                      <ArrowUpRight size={20} aria-hidden className="absolute top-3 right-3" />
-                    </PhotoCard>
+                  <Link to={`/diagnostik/bereich/${area}`} data-testid={`diag-area-${area}`} aria-describedby={`area-hint-${area}`} className="photo-card !flex !min-h-[8.25rem] flex-col justify-end p-3">
+                    {image && <img {...pictureProps(image, 180)} alt="" loading="lazy" decoding="async" className="photo-card__img !top-[4%] !h-[96%] object-right-bottom" />}
+                    <span className="text-[min(1em,6.5vw)] leading-tight font-bold [overflow-wrap:anywhere] [text-shadow:0_1px_8px_rgb(10_36_27/0.95)]">{name}</span>
+                    <span id={`area-hint-${area}`} hidden>{examples}</span>
+                    <span aria-hidden className="absolute top-2.5 right-2.5 grid size-8 place-items-center rounded-full bg-black/30"><ArrowUpRight size={18} /></span>
                   </Link>
                 </li>
               ))}
