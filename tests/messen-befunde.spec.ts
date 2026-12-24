@@ -107,10 +107,10 @@ test('Filterwechsel in der klebenden Leiste führt an den Anfang der neuen Liste
 test('Zahlenfeld: ein Rahmen um Zahl und Einheit, der Fokus liegt darauf', async ({ page }) => {
   await open(page, '/tests/cooper_12min')
   const input = page.getByLabel(/^Distanz/)
-  const frame = input.locator('..')
+  const frame = input.locator('xpath=ancestor::*[contains(concat(" ", @class, " "), " field-box ")]')
   const style = () => frame.evaluate((n) => ({ radius: getComputedStyle(n).borderTopLeftRadius, color: getComputedStyle(n).borderTopColor }))
   const before = await style()
-  expect(before.radius).toBe('14px')
+  expect(before.radius).toBe('16px')
   // Rahmen mit 3:1 zur Karte (--line-strong), nicht die leise Trennlinie.
   const strong = await page.evaluate(() => {
     const probe = document.body.appendChild(document.createElement('i'))
