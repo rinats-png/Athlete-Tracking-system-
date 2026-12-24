@@ -4743,7 +4743,8 @@
       "rpe": "Inspanning (RPE)",
       "durationS": "Duur in s",
       "distanceM": "Afstand in m"
-    }
+    },
+    "notNumber": "{{field}}: dat is geen getal. Er is niets gewijzigd, de set staat nog open."
   },
   "fit": {
     "match": "Past bij {{sport}}",

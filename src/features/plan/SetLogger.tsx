@@ -1,6 +1,6 @@
 import { flushSync } from 'react-dom'
 import { defaultRestS } from '@/lib/workoutPrefs'
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Umbruch } from '@/components/ui/Umbruch'
 import { Camera, Check, Copy, Info, Maximize2, Minus, Pencil, Plus, Repeat2, Trash2 } from 'lucide-react'
@@ -237,7 +237,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   warmParts?: number[]
   /** Laufzeit der Einheit (oben in Vollbild und Pause). */
   elapsedS?: number | null
-  /** Kopf des Bildschirms: bekommt die Übung im Fokus als Titel (freies Training). */
+  /** Kopf des Bildschirms mit der Übung im Fokus (freies Training); wird immer genau einmal gezeichnet, auch ohne Satz-Übung. */
   kopf?: (uebung: string | null) => React.ReactNode
 }) {
   const { t } = useTranslation()
@@ -388,7 +388,32 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     return () => clearTimeout(id)
   }, [undo])
 
-  if (parts.length === 0) return null
+  // Die Haupttaste klebt erst, wenn sie weder den Sicherheitshinweis noch die Leiste verdeckt.
+  const note = useRef<HTMLDivElement>(null)
+  const done = useRef<HTMLDivElement>(null)
+  const [klebt, setKlebt] = useState(true)
+  const messen = useCallback(() => {
+    const taste = done.current
+    if (!taste) return
+    const boden = parseFloat(getComputedStyle(taste).bottom)
+    // Auch `static` behält den Wert von `bottom` (ohne Wirkung): die Schwelle bleibt dieselbe, die Taste springt nicht hin und her.
+    if (Number.isNaN(boden)) return
+    const oben = window.innerHeight - boden - taste.offsetHeight
+    const hinweis = note.current?.getBoundingClientRect()
+    const abschnitt = taste.closest('section')?.getBoundingClientRect()
+    setKlebt(!(hinweis && hinweis.height > 0 && hinweis.bottom > oben) && !(abschnitt && abschnitt.top > oben))
+  }, [])
+  useLayoutEffect(messen)
+  useEffect(() => {
+    window.addEventListener('scroll', messen, { passive: true })
+    window.addEventListener('resize', messen)
+    return () => {
+      window.removeEventListener('scroll', messen)
+      window.removeEventListener('resize', messen)
+    }
+  }, [messen])
+
+  if (parts.length === 0) return kopf ? <div className="mt-4">{kopf(null)}</div> : null
 
   const countFields = (i: number): SetField[] => {
     const part = parts.find((x) => x.i === i)
@@ -423,7 +448,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     }
     setValue(focus.i, focus.n, f, next())
   }
-  const invalidText = (values: Row['values']) => invalidSetFields(values).map((f) => t('setlog.invalid', { field: t(`setlog.f.${f}`), min: SET_LIMITS[f].min, max: SET_LIMITS[f].max })).join(' ')
+  const invalidText = (values: Row['values']) => invalidSetFields(values).map((f) => t(Number.isNaN(values[f]) ? 'setlog.notNumber' : 'setlog.invalid', { field: t(`setlog.f.${f}`), min: SET_LIMITS[f].min, max: SET_LIMITS[f].max })).join(' ')
   /**
    * Haken setzen oder lösen. Die Pause startet nur aus dem Fokus («Satz
    * fertig»): die Liste ist zum Nachtragen da, und wer nachträgt, will keinen
@@ -612,7 +637,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   /** «82,5 kg × 6»: was «Satz fertig» abhakt. */
   const focusDose = (() => {
     const v = focus ? rows[focus.i]?.[focus.n]?.values : null
-    if (!v) return null
+    // Bei Ungültigem nennt die Taste keine Dosis: gespeichert würde nichts davon.
+    if (!v || invalidSetFields(v).length > 0) return null
     const work = v.reps != null ? kg(v.reps) + (v.weightKg == null ? ` ${t('setlog.f.reps')}` : '') : v.distanceM != null ? `${kg(v.distanceM)} m` : v.durationS != null ? `${kg(v.durationS)} s` : null
     return [v.weightKg != null ? `${kg(v.weightKg)} kg` : null, work].filter(Boolean).join(' × ') || null
   })()
@@ -627,7 +653,9 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     <section className="mt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-x-8" data-testid="set-logger" aria-label={t('setlog.title')}>
       {kopf && <div className="lg:col-span-2">{kopf(focus?.name ?? null)}</div>}
       <div className="contents lg:col-span-2 lg:block">
-      <SafetyNote ids={parts.map(({ p, i }) => current(i, p).id)} className="mb-3" />
+      <div ref={note}>
+        <SafetyNote ids={parts.map(({ p, i }) => current(i, p).id)} className="mb-3" />
+      </div>
       </div>
       <div className="contents lg:block">
       {focus ? (
@@ -707,7 +735,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
           {missingText(focus.i, focus.n) && <p role="alert" className="mt-2.5 text-[13px] text-warning" data-testid="setlog-focus-missing">{missingText(focus.i, focus.n)}</p>}
           {focus.barbell && (() => {
             const kg = rows[focus.i]?.[focus.n]?.values.weightKg ?? null
-            if (kg == null || !(kg > 0)) return null
+            // Dieselbe Grenze wie die Eingabeprüfung: zu Ungültigem gibt es keine Scheiben.
+            if (kg == null || !(kg > 0) || invalidSetFields({ weightKg: kg }).length > 0) return null
             const load = plateLoad(kg, barKg)
             const fmt = (v: number) => formatNumber(v, locale, v % 1 === 0 ? 0 : 2)
             return (
@@ -725,7 +754,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         <p className="mb-4 rounded-2xl border border-accent bg-accent-quiet px-4 py-3 text-[14px]" data-testid="setlog-all-done">{t('workout.focus.allDone')}</p>
       ) : null}
       {focus && (
-        <div className="sticky bottom-[calc(var(--bottom-nav-h,0px)+env(safe-area-inset-bottom)+0.75rem)] z-[55] mb-2 [@media(max-height:34em)]:static lg:static">
+        // Unter der Leiste (z-40): sie bleibt bedienbar, auch wo die Taste nicht weiter nach oben kann.
+        <div ref={done} className={cn('bottom-[calc(var(--bottom-nav-h,0px)+env(safe-area-inset-bottom)+0.75rem)] z-[35] mb-2 [@media(max-height:34em)]:static lg:static', klebt ? 'sticky' : 'static')}>
           <button type="button" onClick={() => tick(focus.i, focus.n, focus.p, true)} data-testid="setlog-done-set" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold [@media(max-height:500px)]:min-h-12">
             <Check size={22} aria-hidden className="shrink-0" />
             <span>
@@ -751,7 +781,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       <div className="contents lg:block">
       {/* Nur Bestätigtes steht hier: Vorgaben oben sind noch kein Eintrag. */}
       <div className="mt-4 mb-2 flex flex-wrap items-baseline justify-between gap-x-3 lg:mt-0">
-        <h3 className="section-title">{t('setlog.today')}</h3>
+        <h2 className="section-title">{t('setlog.today')}</h2>
         <p className="text-[15px] font-bold text-accent-text tabular-nums"><span data-testid="setlog-count">{doneCount}</span> {t('setlog.ofTotal', { n: rowCount })}</p>
       </div>
       {confirmed.length > 0 ? (
@@ -826,7 +856,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         </Suspense>
       )}
       {(warmParts?.length ?? 0) > 0 && <BuiltInMethodNotes ids={['warmup']} testId="setlog-method" className="mb-3" />}
-      <h3 className="text-[15px] font-bold">{t('setlog.all')}</h3>
+      <h2 className="text-[15px] font-bold">{t('setlog.all')}</h2>
       <p className="mb-1 text-[13px] text-ink-secondary">{t('setlog.note')}</p>
       <ol className="divide-y divide-line">
         {parts.map(({ p, i }) => {
@@ -841,7 +871,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
           // Zur Auswahl stehen die Geräte, die bei dieser Übung und ihren Ersatzübungen vorkommen, und die schon gewählten.
           const gearChoices = [...new Set([...(target?.equipment ?? []), ...unfiltered.flatMap((o) => o.exercise.equipment), ...gear])].filter((q) => q !== 'eq_bodyweight').sort()
           return (
-            <li key={i} className="py-3" data-testid={`setlog-part-${i}`}>
+            <li key={i} className="@container py-3" data-testid={`setlog-part-${i}`}>
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="hyphens-auto font-display text-[15px] font-semibold" data-testid={`setlog-name-${i}`}>
@@ -904,23 +934,24 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                 </label>
               )}
 
-              <table className="mt-2 w-full text-[13px]">
-                <thead>
+              {/* Grosse Schrift (schmal in rem): Felder umbrechen, jedes mit eigenem Namen, statt zu schrumpfen. */}
+              <table className="mt-2 w-full text-[13px] @max-[15rem]:block">
+                <thead className="@max-[15rem]:sr-only">
                   <tr className="text-left text-[12px] text-ink-secondary">
                     <th className="w-10 font-normal">{t('setlog.set')}</th>
                     {fields.map((f) => <th key={f} className="font-normal">{t(`setlog.f.${f}`)}</th>)}
-                    <th className="w-12" />
+                    <td className="w-12" />
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="@max-[15rem]:block">
                   {(rows[i] ?? []).flatMap((r, n) => r.was ? [
-                    <tr key={n} className="text-ink-secondary" data-testid={`setlog-was-${i}-${n}`}>
+                    <tr key={n} className="text-ink-secondary @max-[15rem]:flex @max-[15rem]:flex-wrap @max-[15rem]:items-center @max-[15rem]:gap-x-2" data-testid={`setlog-was-${i}-${n}`}>
                       <td className="py-1 text-center font-semibold">{r.kind ? t(`setlog.kindShort.${r.kind}`) : n + 1}</td>
                       <td colSpan={fields.length} className="py-2 text-[12px]">{`${r.was.name}: ${[r.values.weightKg != null ? `${kg(r.values.weightKg)} kg` : '', r.values.reps != null ? `× ${r.values.reps}` : '', r.values.durationS != null ? `${r.values.durationS} s` : '', r.values.distanceM != null ? `${r.values.distanceM} m` : ''].filter(Boolean).join(' ')}`}</td>
                       <td className="py-1 text-right"><span role="img" aria-label={t('setlog.tick', { n: n + 1 })} className="inline-grid min-h-11 min-w-11 place-items-center text-accent-text"><Check size={18} aria-hidden /></span></td>
                     </tr>,
                   ] : [
-                    <tr key={n} className={cn(r.done ? 'bg-[var(--k-tone-ok)] font-semibold text-[var(--k-tone-ok-ink)]' : 'text-ink-secondary')}>
+                    <tr key={n} className={cn('@max-[15rem]:flex @max-[15rem]:flex-wrap @max-[15rem]:items-end @max-[15rem]:justify-between @max-[15rem]:gap-x-2 @max-[15rem]:py-2', r.done ? 'bg-[var(--k-tone-ok)] font-semibold text-[var(--k-tone-ok-ink)]' : 'text-ink-secondary')}>
                       <td className="py-1 font-semibold">
                         <button
                           type="button"
@@ -934,8 +965,9 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                         </button>
                       </td>
                       {fields.map((f) => (
-                        <td key={f} className="py-1 pr-1.5">
-                          <DecimalInput data-ticked={(brokenSet(r) && invalidSetFields(r.values).includes(f)) || undefined} draft={r.text?.[f]} value={readable(r.values[f])} step={STEP[f]} min={SET_LIMITS[f].min} max={SET_LIMITS[f].max} onValue={(x, unreadable, raw) => setValue(i, n, f, unreadable ? 'NaN' : x == null ? '' : String(x), true, raw)} aria-label={`${t('setlog.set')} ${n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-${i}-${n}-${f}`} className={cn('min-h-12 w-full min-w-0 rounded-[12px] border px-2 text-[16px]', r.done ? 'border-transparent bg-surface text-ink' : 'border-dashed border-line-strong bg-transparent')} />
+                        <td key={f} className="py-1 pr-1.5 @max-[15rem]:order-last @max-[15rem]:grow @max-[15rem]:basis-[6rem]">
+                          <span aria-hidden className="hidden text-[12px] font-normal @max-[15rem]:block">{t(`setlog.f.${f}`)}</span>
+                          <DecimalInput data-ticked={(brokenSet(r) && invalidSetFields(r.values).includes(f)) || undefined} draft={r.text?.[f]} value={readable(r.values[f])} step={STEP[f]} min={SET_LIMITS[f].min} max={SET_LIMITS[f].max} onValue={(x, unreadable, raw) => setValue(i, n, f, unreadable ? 'NaN' : x == null ? '' : String(x), true, raw)} aria-label={`${t('setlog.set')} ${n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-${i}-${n}-${f}`} className={cn('min-h-12 w-full min-w-0 rounded-[12px] border px-2 text-[16px] @max-[20rem]:px-1', r.done ? 'border-transparent bg-surface text-ink' : 'border-dashed border-line-strong bg-transparent')} />
                         </td>
                       ))}
                       <td className="py-1 text-right">
@@ -945,18 +977,18 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                       </td>
                     </tr>,
                     invalidSetFields(r.values).length > 0 ? (
-                      <tr key={`${n}-invalid`}>
-                        <td colSpan={fields.length + 2} className="pb-1 text-[12px] text-warning" data-testid={`setlog-invalid-${i}-${n}`}>{invalidText(r.values)}</td>
+                      <tr key={`${n}-invalid`} className="@max-[15rem]:block">
+                        <td colSpan={fields.length + 2} className="pb-1 text-[12px] text-warning @max-[15rem]:block" data-testid={`setlog-invalid-${i}-${n}`}>{invalidText(r.values)}</td>
                       </tr>
                     ) : null,
                     missingText(i, n) ? (
-                      <tr key={`${n}-missing`}>
-                        <td colSpan={fields.length + 2} className="pb-1 text-[12px] text-warning" data-testid={`setlog-missing-${i}-${n}`}><p role={focus?.i === i && focus.n === n ? undefined : 'alert'}>{missingText(i, n)}</p></td>
+                      <tr key={`${n}-missing`} className="@max-[15rem]:block">
+                        <td colSpan={fields.length + 2} className="pb-1 text-[12px] text-warning @max-[15rem]:block" data-testid={`setlog-missing-${i}-${n}`}><p role={focus?.i === i && focus.n === n ? undefined : 'alert'}>{missingText(i, n)}</p></td>
                       </tr>
                     ) : null,
                     menu?.i === i && menu.n === n ? (
-                      <tr key={`${n}-menu`}>
-                        <td colSpan={fields.length + 2} className="pb-2">
+                      <tr key={`${n}-menu`} className="@max-[15rem]:block">
+                        <td colSpan={fields.length + 2} className="pb-2 @max-[15rem]:block">
                           <div className="flex flex-wrap gap-1.5 rounded-md bg-surface-raised p-2" data-testid={`setlog-menu-open-${i}-${n}`}>
                             <div role="group" aria-label={t('setlog.kindLabel')} className="flex flex-wrap gap-1.5">
                               {([undefined, 'warmup', 'drop'] as const).map((k) => (

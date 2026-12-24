@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
+import { readableIds } from '../src/domain/readableIds'
 import { plateLine, plateLoad } from '../src/domain/plates'
 import { setVolumeKg, workoutFromSets } from '../src/domain/setLog'
 
@@ -36,12 +37,15 @@ test.describe('Hantel-Beladung', () => {
     const odd = plateLoad(101)
     expect(odd.loadedKg).toBe(100)
     expect(odd.remainderKg).toBe(1)
-    expect(plateLine(plateLoad(180), fmt)).toBe('25 + 25 + 25 + 5')
+    expect(plateLine(plateLoad(180), fmt)).toBe('3 × 25 + 5')
   })
 
   test('andere Stange, und unter dem Stangengewicht keine Scheiben', () => {
     expect(plateLine(plateLoad(45, 15), fmt)).toBe('15')
     expect(plateLoad(15, 20)).toEqual({ perSide: [], loadedKg: 20, remainderKg: 0 })
+    // Ab drei gleichen zusammengefasst; über der Eingabegrenze bleibt die Zeile endlich.
+    expect(plateLine(plateLoad(240), fmt)).toBe('4 × 25 + 10')
+    expect(plateLine(plateLoad(1e12), fmt)).toBe('19 × 25 + 15')
   })
 })
 
@@ -176,4 +180,11 @@ test.describe('Progression: 2-für-2-Regel', () => {
     await expect(page.getByTestId('setlog-progression')).toContainText(`(${target})`)
     await expect(page.getByTestId('setlog-progression')).toContainText('NSCA')
   })
+})
+
+test('Übungskennungen im Blocktext werden zu Namen', () => {
+  const uebungen = [{ id: 'EX_SPD_093_A_SKIP_B_SKIP', name: 'A-Skip / B-Skip (Lauf-ABC)' }, { id: 'EX_MOB_105_BAND', name: 'Band Shoulder' }]
+  expect(readableIds('EX_SPD_093 A-/B-Skip, 2×20 m', uebungen)).toBe('A-/B-Skip, 2×20 m')
+  expect(readableIds('TS27: EX_MOB_105 je 2×30 s', uebungen)).toBe('TS27: Band Shoulder je 2×30 s')
+  expect(readableIds('TS27: (EX_MOB_105, EX_UNBEKANNT_001)', uebungen)).toBe('TS27: (Band Shoulder, EX_UNBEKANNT_001)')
 })

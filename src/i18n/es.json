@@ -2330,7 +2330,8 @@
       "priority_other": "Mirar primero {{count}} atletas.",
       "status": "{{current}} al día, {{review}} por revisar, {{overdue}} atrasados, de {{total}} atletas.",
       "sub": "KYDON escribe borradores, tú los envías.",
-      "testDay": "Próxima jornada de pruebas: {{title}} el {{on}} con {{athletes}} atletas.",
+      "testDay_one": "Próximo día de pruebas: {{title}} el {{on}} con {{count}} atleta.",
+      "testDay_other": "Próximo día de pruebas: {{title}} el {{on}} con {{count}} atletas.",
       "title": "Resumen y borradores"
     },
     "eyebrow": "Resumen del equipo",
@@ -2368,13 +2369,15 @@
       "overdue": "Atrasado",
       "review": "A revisar",
       "title": "Estado del equipo",
-      "heading": "Estado de las mediciones"
+      "heading": "Estado de las mediciones",
+      "caveat": "No es un juicio sobre ninguna persona."
     },
     "testDay": {
-      "body": "{{athletes}} atletas · {{stations}} estaciones",
       "none": "No hay jornada de tests planificada.",
       "open": "Abrir jornada de tests",
-      "title": "Próxima jornada de tests"
+      "title": "Próxima jornada de tests",
+      "stations_one": "{{count}} estación",
+      "stations_other": "{{count}} estaciones"
     },
     "title": "Hoy",
     "week": "Semana del {{from}} al {{to}}",

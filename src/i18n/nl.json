@@ -2330,7 +2330,8 @@
       "priority_other": "Eerst naar {{count}} atleten kijken.",
       "status": "{{current}} actueel, {{review}} te controleren, {{overdue}} te laat, van {{total}} atleten.",
       "sub": "KYDON schrijft concepten, jij verstuurt ze zelf.",
-      "testDay": "Volgende testdag: {{title}} op {{on}} met {{athletes}} atleten.",
+      "testDay_one": "Volgende testdag: {{title}} op {{on}} met {{count}} atleet.",
+      "testDay_other": "Volgende testdag: {{title}} op {{on}} met {{count}} atleten.",
       "title": "Samenvatting en concepten"
     },
     "eyebrow": "Teamoverzicht",
@@ -2368,13 +2369,15 @@
       "overdue": "Achterstallig",
       "review": "Te bekijken",
       "title": "Teamstatus",
-      "heading": "Meetstand"
+      "heading": "Meetstand",
+      "caveat": "Geen oordeel over een persoon."
     },
     "testDay": {
-      "body": "{{athletes}} atleten · {{stations}} stations",
       "none": "Geen testdag gepland.",
       "open": "Testdag openen",
-      "title": "Volgende testdag"
+      "title": "Volgende testdag",
+      "stations_one": "{{count}} station",
+      "stations_other": "{{count}} stations"
     },
     "title": "Vandaag",
     "week": "Week {{from}} tot {{to}}",

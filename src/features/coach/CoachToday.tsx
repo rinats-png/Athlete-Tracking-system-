@@ -93,9 +93,14 @@ export function CoachToday() {
             testId="today-testday"
             disciplineId={discipline?.id ?? null}
             categoryId={discipline?.categoryId ?? null}
-            chip={testDay ? (isToday ? `${t('coachToday.title')} · ${d(testDay.plannedOn)}` : d(testDay.plannedOn)) : t('coachToday.testDay.title')}
+            chip={testDay && isToday ? `${t('coachToday.title')} · ${d(testDay.plannedOn)}` : t('coachToday.testDay.title')}
             title={testDay ? testDay.title || t('testDay.plural') : t('coachToday.testDay.none')}
-            sub={testDay ? t('coachToday.testDay.body', { athletes: testDay.athletes, stations: testDay.stations }) : undefined}
+            sub={testDay ? (
+              <>
+                {!isToday && <span className="block font-semibold">{d(testDay.plannedOn)}</span>}
+                {t('coachToday.status.athletes', { count: testDay.athletes })} · {t('coachToday.testDay.stations', { count: testDay.stations })}
+              </>
+            ) : undefined}
             to={testDay ? `/trainer/testtag/${testDay.id}` : '/trainer/testtag'}
             go={t(testDay ? 'coachToday.testDay.open' : 'coachToday.actions.testDay')}
           />
@@ -114,6 +119,8 @@ export function CoachToday() {
             <div className="mt-1 flex h-3 gap-0.5 overflow-hidden rounded-pill bg-[var(--k-progress-track)]" aria-hidden>
               {segments.map(([key, n, color]) => (n > 0 ? <i key={key} data-segment={key} className="block h-full min-w-1.5" style={{ flex: `${n} 1 0%`, background: color }} /> : null))}
             </div>
+            {/* Der Vorbehalt steht sichtbar; die Erklärung liegt hinter dem ⓘ. */}
+            <p className="mt-2 text-[12px] text-ink-secondary" data-testid="today-status-caveat">{t('coachToday.status.caveat')}</p>
             {/* Umbricht als Ganzes: kein Wort wird in einer Drittelspalte getrennt. */}
             <ul className="mt-3 flex flex-wrap justify-between gap-x-4 gap-y-3">
               {segments.map(([key, n, color], i) => (
@@ -374,7 +381,7 @@ function CopilotCard({ today }: { today: CoachTodayView }) {
       <PanelHeader title={t('coachToday.copilot.title')} subtitle={t('coachToday.copilot.sub')} />
       <ul className="space-y-1 px-4 pb-2 text-[14px]" data-testid="copilot-summary">
         {copilot.summary.map((f) => (
-          <li key={f.key}>{t(`coachToday.copilot.${f.key}`, f.key === 'testDay' ? { ...f.params, on: formatDate(`${f.params.on}T12:00:00Z`, locale) } : f.params)}</li>
+          <li key={f.key}>{t(`coachToday.copilot.${f.key}`, f.key === 'testDay' ? { ...f.params, count: Number(f.params.athletes), on: formatDate(`${f.params.on}T12:00:00Z`, locale) } : f.params)}</li>
         ))}
       </ul>
       <div className="px-4 pb-4">

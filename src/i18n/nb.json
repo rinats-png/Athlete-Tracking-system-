@@ -2330,7 +2330,8 @@
       "priority_other": "Se først på {{count}} utøvere.",
       "status": "{{current}} oppdatert, {{review}} å se på, {{overdue}} forfalt, av {{total}} utøvere.",
       "sub": "KYDON skriver utkast, du sender dem selv.",
-      "testDay": "Neste testdag: {{title}} den {{on}} med {{athletes}} utøvere.",
+      "testDay_one": "Neste testdag: {{title}} {{on}} med {{count}} utøver.",
+      "testDay_other": "Neste testdag: {{title}} {{on}} med {{count}} utøvere.",
       "title": "Oppsummering og utkast"
     },
     "eyebrow": "Lagoversikt",
@@ -2368,13 +2369,15 @@
       "overdue": "Forfalt",
       "review": "Bør sjekkes",
       "title": "Lagstatus",
-      "heading": "Målestatus"
+      "heading": "Målestatus",
+      "caveat": "Ingen vurdering av en person."
     },
     "testDay": {
-      "body": "{{athletes}} utøvere · {{stations}} stasjoner",
       "none": "Ingen testdag planlagt.",
       "open": "Åpne testdagen",
-      "title": "Neste testdag"
+      "title": "Neste testdag",
+      "stations_one": "{{count}} stasjon",
+      "stations_other": "{{count}} stasjoner"
     },
     "title": "I dag",
     "week": "Uke {{from}} til {{to}}",

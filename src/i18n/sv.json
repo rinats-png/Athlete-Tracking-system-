@@ -2330,7 +2330,8 @@
       "priority_other": "Titta först på {{count}} idrottare.",
       "status": "{{current}} aktuella, {{review}} att granska, {{overdue}} försenade, av {{total}} idrottare.",
       "sub": "KYDON skriver utkast, du skickar dem själv.",
-      "testDay": "Nästa testdag: {{title}} den {{on}} med {{athletes}} idrottare.",
+      "testDay_one": "Nästa testdag: {{title}} den {{on}} med {{count}} idrottare.",
+      "testDay_other": "Nästa testdag: {{title}} den {{on}} med {{count}} idrottare.",
       "title": "Sammanfattning och utkast"
     },
     "eyebrow": "Lagöversikt",
@@ -2368,13 +2369,15 @@
       "overdue": "Försenad",
       "review": "Att granska",
       "title": "Lagstatus",
-      "heading": "Mätläge"
+      "heading": "Mätläge",
+      "caveat": "Ingen bedömning av en person."
     },
     "testDay": {
-      "body": "{{athletes}} atleter · {{stations}} stationer",
       "none": "Ingen testdag planerad.",
       "open": "Öppna testdagen",
-      "title": "Nästa testdag"
+      "title": "Nästa testdag",
+      "stations_one": "{{count}} station",
+      "stations_other": "{{count}} stationer"
     },
     "title": "Idag",
     "week": "Vecka {{from}} till {{to}}",

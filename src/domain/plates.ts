@@ -10,6 +10,7 @@
  *
  * Vorbild: GymCoach (MIT), lib/plates.ts.
  */
+import { SET_LIMITS } from './setLog'
 
 /** Übliche Scheiben in Kilogramm, je Seite verfügbar. */
 export const STANDARD_PLATES_KG = [25, 20, 15, 10, 5, 2.5, 1.25] as const
@@ -33,7 +34,9 @@ export interface PlateLoad {
 export function plateLoad(targetKg: number, barKg = 20, plates: readonly number[] = STANDARD_PLATES_KG): PlateLoad {
   // In Gramm rechnen: 1,25 + 1,25 ergibt sonst 2,4999…
   const g = (kg: number) => Math.round(kg * 1000)
-  let perSideLeft = Math.max(0, Math.floor((g(targetKg) - g(barKg)) / 2))
+  // Obergrenze wie in der Eingabeprüfung: sonst entstünden Tausende von Scheiben.
+  const belegt = Math.min(targetKg, SET_LIMITS.weightKg.max)
+  let perSideLeft = Math.max(0, Math.floor((g(belegt) - g(barKg)) / 2))
   const perSide: PlateLoad['perSide'] = []
   for (const plate of [...plates].sort((a, b) => b - a)) {
     const count = Math.floor(perSideLeft / g(plate))
@@ -46,7 +49,7 @@ export function plateLoad(targetKg: number, barKg = 20, plates: readonly number[
   return { perSide, loadedKg: loaded / 1000, remainderKg: Math.max(0, g(targetKg) - loaded) / 1000 }
 }
 
-/** «20 + 10 + 2,5» — Scheiben je Seite als kurze Zeile, in der Schreibweise der Sprache. */
+/** «20 + 10 + 2,5», ab drei gleichen «4 × 25 + 10» — Scheiben je Seite, in der Schreibweise der Sprache. */
 export function plateLine(load: PlateLoad, format: (n: number) => string): string {
-  return load.perSide.flatMap((p) => Array.from({ length: p.count }, () => format(p.plate))).join(' + ')
+  return load.perSide.flatMap((p) => (p.count >= 3 ? [`${p.count} × ${format(p.plate)}`] : Array.from({ length: p.count }, () => format(p.plate)))).join(' + ')
 }

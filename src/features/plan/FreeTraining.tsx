@@ -319,27 +319,37 @@ function FreePlayer() {
     navigate('/plan/fertig', { state, replace: true })
   }
 
+  /** Blöcke ohne Satz-Log (Ausdauer und Ähnliches), in der Reihenfolge der Einheit. */
+  const ausdauer = session.blocks.filter((b) => b.type !== 'library_exercise' && b.type !== 'strength' && b.type !== 'exercise')
+
   return (
     <div data-testid="free-player" className="pt-2 pb-8">
       {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace({ session, warmParts })} onSaved={() => run.replace({ session, warmParts })} />}
       <div className="mb-6">
-          {session.blocks.map((b, i) => (b.type === 'library_exercise' || b.type === 'strength' || b.type === 'exercise' ? null : <p key={i} className="text-[14px]">{blockText(b, t)}</p>))}
           <SetLogger
             elapsedS={run.workout ? run.elapsedS : null}
-            kopf={(uebung) => (
-              <header className="mb-4 flex items-start justify-between gap-3 [@media(max-height:700px)]:mb-2">
-                <div className="min-w-0">
-                  <p className="eyebrow">
-                    {sessionName(session, t) === t('free.defaultTitle') ? t('free.eyebrow') : sessionName(session, t)}
-                    {run.workout && <span className="tabular-nums" data-testid="player-elapsed">{` / ${formatClock(run.elapsedS)}`}</span>}
-                  </p>
-                  <h1 className="mt-1 font-display text-[clamp(24px,7.2vw,36px)] leading-[1.1] [@media(max-height:500px)]:text-[24px] font-bold hyphens-auto [overflow-wrap:anywhere]"><Umbruch text={uebung ?? sessionName(session, t)} /></h1>
-                </div>
-                <Link to="/plan/start" aria-label={t('look.player.close')} className="inline-flex size-[48px] shrink-0 items-center justify-center rounded-pill border border-line bg-surface text-ink shadow-[var(--elev-1)]">
-                  <X size={20} aria-hidden />
-                </Link>
-              </header>
-            )}
+            kopf={(uebung) => {
+              const name = sessionName(session, t)
+              // Gemischt oder nur Ausdauer: die Einheit ist der Titel; sonst die Übung im Fokus.
+              const titel = ausdauer.length > 0 ? name : (uebung ?? name)
+              return (
+                <>
+                  <header className="mb-4 flex items-start justify-between gap-3 [@media(max-height:700px)]:mb-2">
+                    <div className="min-w-0">
+                      <p className="eyebrow">
+                        {titel === name || name === t('free.defaultTitle') ? t('free.eyebrow') : name}
+                        {run.workout && <span className="tabular-nums" data-testid="player-elapsed">{` / ${formatClock(run.elapsedS)}`}</span>}
+                      </p>
+                      <h1 className="mt-1 font-display text-[clamp(24px,7.2vw,36px)] leading-[1.1] [@media(max-height:500px)]:text-[24px] font-bold hyphens-auto [overflow-wrap:anywhere]"><Umbruch text={titel} /></h1>
+                    </div>
+                    <Link to="/plan/start" aria-label={t('look.player.close')} className="inline-flex size-[48px] shrink-0 items-center justify-center rounded-pill border border-line bg-surface text-ink shadow-[var(--elev-1)]">
+                      <X size={20} aria-hidden />
+                    </Link>
+                  </header>
+                  {ausdauer.map((b, i) => <p key={i} className="mb-2 text-[14px]">{blockText(b, t, exercises)}</p>)}
+                </>
+              )
+            }}
             session={session}
             exercises={exercises}
             planSubs={{}}

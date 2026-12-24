@@ -2330,7 +2330,8 @@
       "priority_other": "{{count}} Athleten zuerst ansehen.",
       "status": "{{current}} aktuell, {{review}} zu prüfen, {{overdue}} überfällig, von {{total}} Athleten.",
       "sub": "KYDON schreibt Entwürfe, du schickst sie selbst ab.",
-      "testDay": "Nächster Testtag: {{title}} am {{on}} mit {{athletes}} Athleten.",
+      "testDay_one": "Nächster Testtag: {{title}} am {{on}} mit {{count}} Athlet.",
+      "testDay_other": "Nächster Testtag: {{title}} am {{on}} mit {{count}} Athleten.",
       "title": "Zusammenfassung und Entwürfe"
     },
     "eyebrow": "Team-Übersicht",
@@ -2368,13 +2369,15 @@
       "overdue": "Überfällig",
       "review": "Zu prüfen",
       "title": "Teamstatus",
-      "heading": "Messstand"
+      "heading": "Messstand",
+      "caveat": "Kein Urteil über eine Person."
     },
     "testDay": {
-      "body": "{{athletes}} Athleten · {{stations}} Stationen",
       "none": "Kein Testtag geplant.",
       "open": "Testtag öffnen",
-      "title": "Nächster Testtag"
+      "title": "Nächster Testtag",
+      "stations_one": "{{count}} Station",
+      "stations_other": "{{count}} Stationen"
     },
     "title": "Heute",
     "week": "Woche {{from}} bis {{to}}",
