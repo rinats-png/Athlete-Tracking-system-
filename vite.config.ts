@@ -82,8 +82,8 @@ export default defineConfig({
         display: 'standalone',
         orientation: 'portrait',
         // Seitengrund der hellen Fassung; die Symbole tragen das Signet 17B darauf.
-        background_color: '#F4F4EF',
-        theme_color: '#F4F4EF',
+        background_color: '#F4F5EF',
+        theme_color: '#F4F5EF',
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
