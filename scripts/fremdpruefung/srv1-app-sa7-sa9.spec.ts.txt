@@ -1,0 +1,76 @@
+import { expect, test } from '@playwright/test'
+import { changeHealth, grantConsent, withdrawConsent } from '../src/domain/health'
+import { deriveKey, newSalt, type HealthKeys } from '../src/lib/health/crypto'
+import type { StoredAthlete, StoredLabEntry } from '../src/lib/store/localStore'
+import { TRAINER, USER, type Row } from './syncServer'
+import { Geraet, KernServer, person, storeOf } from './syncKern'
+
+/**
+ * Fremdprüfung SRV-1, App-Teil (`cloud/srv-1-app` b1f53bfb): 409 «retry» und der Hinweis «Die App hat diese Freigabe zurückgezogen».
+ * Nachgebauter Server, erfundene Daten: keine Abnahme.
+ */
+const AT = '2026-12-01T08:00:00.000Z'
+const NEU = '2026-12-02T08:00:00.000Z'
+type Health = StoredAthlete['health']
+const lab = (id: string, value = 48): StoredLabEntry => ({ id, day: '2026-12-01', marker: 'ferritin', value, unit: 'µg/l', refLow: 30, refHigh: 400, lab: 'Labor', time: '07:40', fasting: true, trainingDayBefore: false, cyclePhase: null, infection: false, note: '', createdAt: AT, updatedAt: AT })
+const start = () => { const p = person('athlete-1', 'Ada'); return storeOf({ ...p, health: { ...grantConsent(p.health, 'lab', AT), labs: [lab('l1'), lab('l2')], updatedAt: AT } }) }
+let key: HealthKeys
+test.beforeAll(async () => { key = (await deriveKey('K7M2-9XQR-ABCD-EFGH-JKMN-NPQR', newSalt()))! })
+const jetzt = () => new Date().toISOString()
+const offen = (g: Geraet) => { g.k.openTabFor(g.user); g.k.claimStore(g.user); return g }
+const aendern = (g: Geraet, fn: (h: Health) => Health) => {
+  const vor = g.athlete('athlete-1')!.health
+  g.edit('athlete-1', (a) => ({ health: changeHealth(a.health, fn, jetzt()) }))
+  g.k.nebenwege.noteHealthChange('athlete-1', vor, g.athlete('athlete-1')!.health)
+}
+const weg = (g: Geraet, id: string) => aendern(g, (h) => ({ ...h, labs: h.labs.filter((l) => l.id !== id) }))
+const sehen = (g: Geraet) => g.k.nebenwege.retractShares(() => g.data)
+const alt = (): Row => ({ owner_id: USER, coach_id: TRAINER, athlete_id: 'athlete-1', category: 'lab', envelope: 'alt', payload: 'v1.x', updated_at: NEU })
+const loescht = (method: string, url: string) => method === 'DELETE' && url.includes('/health_shares')
+
+/** Das Gerät will die Freigabe beenden und kommt nicht durch. */
+async function ohneNetz() {
+  const server = new KernServer()
+  server.shares = [alt()]
+  const g = offen(await Geraet.neu(server, start()))
+  weg(g, 'l1')
+  g.plan = (_, method, url) => (loescht(method, url) ? 'offline' : undefined)
+  expect(await sehen(g)).toBe(false)
+  g.plan = null
+  expect(server.shares.length, 'Ausgangslage: läuft noch').toBe(1)
+  return { server, g }
+}
+
+
+test('SA7 neu freigegeben zwischen Lesen und Beenden, danach weitere Läufe: es kommt zur Ruhe, und Hinweis und Lage passen zusammen', async () => {
+  const server = new KernServer()
+  server.shares = [alt()]
+  const g = offen(await Geraet.neu(server, start()))
+  weg(g, 'l1')
+  const request = server.request.bind(server)
+  let n = 0
+  server.request = async (user, input, init) => {
+    if (loescht(init?.method ?? 'GET', String(typeof input === 'string' ? input : input.url))) { n++; if (server.shares[0]?.updated_at === NEU) Object.assign(server.shares[0], { envelope: 'neu', updated_at: new Date(Date.now() + 60_000).toISOString() }) }
+    return request(user, input, init)
+  }
+  const gut = [await sehen(g), await sehen(g), await sehen(g), await sehen(g)]
+  console.log('SA7', gut, n, server.shares.length, JSON.stringify([g.k.nebenwege.endedShares(), g.k.nebenwege.goneShares()]))
+  expect(gut[3]).toBe(true)
+  expect(g.k.nebenwege.endedShares().length + g.k.nebenwege.goneShares().length).toBe(server.shares.length ? 0 : 1)
+})
+test('SA8 wirklich von der App beendet: der Hinweis steht da, einmal, und sagt, dass sie es war', async () => {
+  const { server, g } = await ohneNetz()
+  expect(await sehen(g)).toBe(true)
+  await sehen(g)
+  expect([server.shares.length, g.k.nebenwege.endedShares().length, g.k.nebenwege.goneShares().length]).toEqual([0, 1, 0])
+})
+test('SA9 eigener Rückzug ohne Netz: die Freigabe läuft weiter, und ein alter Hinweis verdeckt das nicht; danach beendet sie die App und sagt es', async () => {
+  const { server, g } = await ohneNetz()
+  g.plan = (_, m, u) => (loescht(m, u) ? 'offline' : undefined)
+  expect(await g.k.nebenwege.revokeShare('athlete-1', 'lab', TRAINER)).toBe(false)
+  expect(server.shares).toHaveLength(1)
+  g.plan = null
+  await sehen(g)
+  expect(server.shares).toHaveLength(0)
+  expect(g.k.nebenwege.goneShares()).toEqual([])
+})
