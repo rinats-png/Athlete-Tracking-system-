@@ -196,19 +196,20 @@ export async function dropHealthOnServer(): Promise<boolean> {
 }
 
 /** Zurückgehaltenes: Personenkennung und stumme Kennung. Muss später noch als «neu» gelten. */
-function readHealthState(): { at: string | null; withheld: string[]; caughtUp: boolean } {
+/** `absent`: Athleten, deren Angaben schon auf dem Server lagen, bevor es sie hier gab. */
+function readHealthState(): { at: string | null; withheld: string[]; caughtUp: boolean; absent: string[] } {
   try {
-    const state = JSON.parse(localStorage.getItem(STATE_KEY) ?? '{}') as { at?: string; withheld?: string[]; caughtUp?: boolean }
-    return { at: state.at ?? null, withheld: Array.isArray(state.withheld) ? state.withheld : [], caughtUp: state.caughtUp === true }
+    const state = JSON.parse(localStorage.getItem(STATE_KEY) ?? '{}') as { at?: string; withheld?: string[]; caughtUp?: boolean; absent?: string[] }
+    return { at: state.at ?? null, withheld: Array.isArray(state.withheld) ? state.withheld : [], caughtUp: state.caughtUp === true, absent: Array.isArray(state.absent) ? state.absent : [] }
   } catch {
-    return { at: null, withheld: [], caughtUp: false }
+    return { at: null, withheld: [], caughtUp: false, absent: [] }
   }
 }
 
-function writeHealthSyncedAt(at: string | null, withheld: string[] = []): void {
+function writeHealthSyncedAt(at: string | null, withheld: string[] = [], absent: string[] = []): void {
   try {
     if (at == null) localStorage.removeItem(STATE_KEY)
-    else localStorage.setItem(STATE_KEY, JSON.stringify({ at, caughtUp: true, ...(withheld.length ? { withheld } : {}) }))
+    else localStorage.setItem(STATE_KEY, JSON.stringify({ at, caughtUp: true, ...(withheld.length ? { withheld } : {}), ...(absent.length ? { absent } : {}) }))
   } catch {
     /* Ohne Speicher gilt der Stand für diese Sitzung. */
   }
@@ -246,7 +247,9 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   const blocked = await blockedStore(supabase, uid)
   if (blocked) return fail(blocked)
 
-  const { at: since, withheld: before, caughtUp } = readHealthState()
+  const { at: since, withheld: before, caughtUp, absent } = readHealthState()
+  const here = (id: string) => store.athletes.some((a) => a.id === id)
+  const arrived = absent.filter(here)
   const later: string[] = []
   const device = deviceId()
   let pushed = 0
@@ -260,19 +263,19 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   const { data: rows, error } = await query
   if (error) return fail('failed')
   const remote = (rows ?? []) as RemoteHealthRow[]
-  // Eine frühere Fassung schrieb ohne Gerätekennung und hielt solche Zeilen
-  // anderer Geräte für eigene. Einmal nachholen, aber nur in Kategorien, in die
-  // hier nie eingewilligt wurde: Sonst kann die Zeile die eigene sein und ihr
-  // Fehlen eine Löschung. Nicht in `remote`, sonst würde sie zum Grabstein.
+  // Eine frühere Fassung hielt Zeilen anderer Geräte für eigene und liess beim
+  // Löschen aller Daten den Zeitstand stehen. Einmal nachholen, aber nur in
+  // Kategorien, in die hier nie eingewilligt wurde: Sonst kann das Fehlen eine
+  // Löschung sein. Ebenso, sobald ein Athlet erst nach seinen Angaben ankam.
+  // Nicht in `remote`, sonst würden diese Zeilen zu Grabsteinen.
   const missed: RemoteHealthRow[] = []
-  if (since && !caughtUp) {
+  if (since && (!caughtUp || arrived.length > 0)) {
     const { data, error: missedError } = await supabase
       .from('health_entries')
       .select('athlete_id, entry_id, payload, device_id, updated_at, deleted_at')
       .eq('owner_id', uid)
-      .eq('device_id', '')
     if (missedError) return fail('failed')
-    missed.push(...((data ?? []) as RemoteHealthRow[]).filter((r) => (r.updated_at ?? '') <= since))
+    missed.push(...((data ?? []) as RemoteHealthRow[]).filter((r) => (r.updated_at ?? '') <= since && (!caughtUp || arrived.includes(r.athlete_id))))
   }
   // Ohne Person gibt es keinen Einwilligungsstand, der zu prüfen wäre.
   const metaRows: RemoteHealthRow[] = []
@@ -291,7 +294,7 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   // --- 2. Entschlüsseln und einarbeiten ------------------------------------
   const byAthlete = new Map<string, IncomingHealth[]>()
   const late = new Set<IncomingHealth>()
-  for (const row of [...missed, ...remote].filter((r) => !r.device_id || r.device_id !== device)) {
+  for (const row of [...missed, ...remote.filter((r) => !r.device_id || r.device_id !== device)]) {
     const plain = await decryptJson(key, row.payload)
     const envelope = plain as { e?: unknown; d?: unknown } | null
     if (!envelope || typeof envelope.e !== 'string') {
@@ -303,7 +306,7 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
     }
     const list = byAthlete.get(row.athlete_id) ?? []
     const entry = { entryId: envelope.e, deleted: Boolean(row.deleted_at), data: row.deleted_at ? null : envelope.d }
-    if (missed.includes(row)) late.add(entry)
+    if (missed.includes(row) && !arrived.includes(row.athlete_id)) late.add(entry)
     list.push(entry)
     byAthlete.set(row.athlete_id, list)
   }
@@ -394,7 +397,8 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
     .order('updated_at', { ascending: false })
     .limit(1)
     .maybeSingle()
-  writeHealthSyncedAt(newest?.updated_at ?? since, later)
+  const waiting = new Set([...absent, ...remote.filter((r) => !r.deleted_at).map((r) => r.athlete_id)])
+  writeHealthSyncedAt(newest?.updated_at ?? since, later, [...waiting].filter((id) => !here(id)))
 
   return { ok: true, pushed, pulled, unreadable, withheld, reason: null }
 }

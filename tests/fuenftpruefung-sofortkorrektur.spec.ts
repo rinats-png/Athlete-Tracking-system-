@@ -164,7 +164,6 @@ test.describe('W1: der Platzhalter', () => {
   }
   for (const [was, profil] of Object.entries(profile)) {
     test(`Selbst Eingetragenes im Profil wird nicht ohne Rückfrage ersetzt: ${was}`, async () => {
-      test.fail()
       await aufDemServer()
       const g = leer()
       Object.assign(g.d.athletes[0].profile, profil)
@@ -197,7 +196,6 @@ test.describe('W1: der Platzhalter', () => {
   })
 
   test('auf einem Gerät, das schon unter der früheren Fassung geleert wurde, überschreibt ein neuer Name den Serverstand nicht stumm', async () => {
-    test.fail()
     const s = await aufDemServer()
     const stand = s.tabellen.athlete_documents[0].updated_at
     // Die frühere Fassung liess beim Löschen den Abgleichstand stehen.
@@ -260,7 +258,6 @@ test.describe('W2: ohne Erlaubnis', () => {
   })
 
   test('zweiter Athlet: Gesundheit vor den Dokumenten abgeglichen, die Angaben kommen trotzdem an', async () => {
-    test.fail()
     const d = bestand() as any
     d.athletes.push({ ...structuredClone(d.athletes[0]), id: 'athlet-zwei', name: 'Person C' })
     await aufDemServer(d)
@@ -293,14 +290,12 @@ test.describe('«Alle Daten löschen», ohne sich abzumelden', () => {
   }
 
   test('danach arbeitet der Gesundheitsabgleich im eigenen Konto weiter', async () => {
-    test.fail() // Auf 15ac2204 grün: Dort belegte der Abgleichstand das Konto noch.
     const { key, g } = await abgeglichen()
     loeschen(g)
     expect((await gesundheit(g, key)).reason).toBe(null)
   })
 
   test('danach neu Eingetragenes geht ins eigene Konto', async () => {
-    test.fail() // Auf 15ac2204 grün.
     const { g } = await abgeglichen()
     loeschen(g)
     Object.assign(g.d.athletes[0], { id: 'neu', name: 'neu getippt' })

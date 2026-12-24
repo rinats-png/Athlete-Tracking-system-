@@ -1416,6 +1416,8 @@
     "conflictTitle": "Abweichender Stand",
     "conflictBody": "Dieser Athlet wurde auf einem anderen Gerät geändert. KYDON hat nichts überschrieben — beide Stände sind unversehrt. Sichere zuerst deinen Export, dann entscheide.",
     "conflictKeepLocal": "Diesen Bestand hochladen",
+    "conflictNameless": "Auf dem Server liegt schon ein Athlet dieses Kontos, hier steht etwas anderes. KYDON hat nichts überschrieben. Holst du ihn, ersetzt er, was du hier im Profil, in Notizen und Plänen eingetragen hast. Gesundheitsangaben auf diesem Gerät bleiben.",
+    "conflictTakeServer": "Athleten vom Server holen",
     "conflictExplain": "Der Serverstand wird dabei ersetzt. Der andere Weg — den Serverstand holen — führt über Export, «alles löschen» und einen neuen Abgleich.",
     "whatLeaves": "Übertragen werden Messwerte, Profilangaben, Notizen, Trainingsschwerpunkte sowie Tagebuch, Einheiten, Entscheidungen und Mahlzeiten — Letztere als einzelne Einträge, nicht als ganzes Dokument. Nicht übertragen wird dein Passwort."
   },

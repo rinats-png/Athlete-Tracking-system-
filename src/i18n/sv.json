@@ -1416,6 +1416,8 @@
     "conflictTitle": "Avvikande tillstånd",
     "conflictBody": "Den här atleten ändrades på en annan enhet. KYDON skrev inte över något — båda tillstånden är intakta. Spara din export först, bestäm sedan.",
     "conflictKeepLocal": "Ladda upp den här posten",
+    "conflictNameless": "På servern finns redan en atlet från det här kontot, och här står något annat. KYDON har inte skrivit över något. Hämtar du atleten ersätter den det du har fyllt i här i profil, anteckningar och planer. Hälsouppgifter på den här enheten blir kvar.",
+    "conflictTakeServer": "Hämta atleten från servern",
     "conflictExplain": "Servertillståndet ersätts. Andra riktningen — att hämta servertillståndet — går via export, ”radera allt” och en ny synkronisering.",
     "whatLeaves": "Överförs: mätvärden, profiluppgifter, anteckningar, träningsfokus samt dagbok, pass, beslut och måltider — de senare som enskilda poster, inte som ett helt dokument. Ditt lösenord överförs aldrig."
   },

@@ -647,7 +647,7 @@
     "importFailed": "Die Datei liess sich nicht lesen.",
     "loadDemo": "Demodaten laden",
     "reset": "Alle Daten löschen",
-    "resetConfirm": "Wirklich alles löschen?",
+    "resetConfirm": "Wirklich alles löschen? Was schon auf dem Server liegt, bleibt dort und kommt mit «Jetzt abgleichen» zurück, auch einzeln gelöschte Gesundheitseinträge.",
     "resetYes": "Ja, löschen",
     "importError": {
       "invalid_json": "Die Datei ist kein gültiges JSON. Bitte die unveränderte Exportdatei wählen.",

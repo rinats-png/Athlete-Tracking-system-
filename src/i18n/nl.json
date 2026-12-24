@@ -1416,6 +1416,8 @@
     "conflictTitle": "Afwijkende toestand",
     "conflictBody": "Deze atleet is op een ander apparaat gewijzigd. KYDON heeft niets overschreven — beide toestanden zijn intact. Sla eerst je export op, beslis dan.",
     "conflictKeepLocal": "Dit dossier uploaden",
+    "conflictNameless": "Op de server staat al een atleet van dit account en hier staat iets anders. KYDON heeft niets overschreven. Als je die ophaalt, vervangt die wat je hier in het profiel, de notities en de plannen hebt ingevuld. Gezondheidsgegevens op dit apparaat blijven.",
+    "conflictTakeServer": "Atleet van de server ophalen",
     "conflictExplain": "De servertoestand wordt vervangen. De andere richting — de servertoestand ophalen — loopt via export, “alles verwijderen” en een nieuwe synchronisatie.",
     "whatLeaves": "Overgedragen worden meetwaarden, profielgegevens, notities, trainingsaccenten plus dagboek, sessies, beslissingen en maaltijden — die laatste als losse items, niet als één heel document. Je wachtwoord wordt nooit overgedragen."
   },

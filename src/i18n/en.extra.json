@@ -647,7 +647,7 @@
     "importFailed": "The file could not be read.",
     "loadDemo": "Load demo data",
     "reset": "Delete all data",
-    "resetConfirm": "Really delete everything?",
+    "resetConfirm": "Really delete everything? Anything already on the server stays there and comes back with “Sync now”, including health entries you deleted individually.",
     "resetYes": "Yes, delete",
     "importError": {
       "invalid_json": "The file is not valid JSON. Please choose the unmodified export file.",

@@ -25,6 +25,16 @@ export async function claimStore(store: StoredData): Promise<boolean> {
 }
 
 /**
+ * Nach «Alle Daten löschen»: Der Bestand ist leer. Was ab jetzt entsteht,
+ * gehört zum angemeldeten Konto. Ohne Netz, die Anmeldung liegt auf dem Gerät.
+ */
+export async function noteCleared(): Promise<void> {
+  const supabase = await getSupabase()
+  const me = (await supabase?.auth.getSession())?.data.session?.user.id
+  if (me && !importedBy()) markOwner(me, true)
+}
+
+/**
  * Vor dem Austritt vermerken, dass hier ein Team-Bestand liegt. Eine frühere
  * Fassung schrieb den Vermerk nicht, und ohne ihn bliebe der Bestand liegen.
  */

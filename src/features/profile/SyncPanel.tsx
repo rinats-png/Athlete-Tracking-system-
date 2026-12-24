@@ -5,6 +5,7 @@ import { StoreOwnerNotice } from '@/features/shared/StoreOwnerNotice'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
+import { isBlankPlaceholder } from '@/lib/store/placeholder'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate } from '@/lib/format'
@@ -60,15 +61,17 @@ export function SyncPanel() {
   // Fläche weg, statt einen Schalter ohne Wirkung zu zeigen.
   if (!isSupabaseConfigured()) return null
 
-  const run = async () => {
+  const run = async (take?: string) => {
     setBusy(true)
-    const outcome = await syncOnce(store, mergeAthletes, mergeSeriesRows, replacePool)
+    const outcome = await syncOnce(store, mergeAthletes, mergeSeriesRows, replacePool, take)
     setBusy(false)
     setReport(outcome)
     setState(readSyncState())
   }
 
   const nameOf = (id: string) => athletes.find((a) => a.id === id)?.name || id
+  // Namenlos: Hochladen ersetzte einen ganzen Athleten durch fast nichts.
+  const isNameless = (id: string) => store.athletes.some((a) => a.id === id && isBlankPlaceholder(a))
 
   if (!billing.can('sync')) return <GateNotice feature="sync" />
 
@@ -121,29 +124,32 @@ export function SyncPanel() {
             {state.conflicts.map((id) => (
               <div key={id} className="border-l-2 border-warning bg-warning/10 px-3 py-2">
                 <p className="font-medium">
-                  {t('sync.conflictTitle')} — {nameOf(id)}
+                  {t('sync.conflictTitle')}{isNameless(id) ? '' : ` — ${nameOf(id)}`}
                 </p>
-                <p className="mt-1 text-[12px] leading-relaxed">{t('sync.conflictBody')}</p>
-                <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
-                  {t('sync.conflictExplain')}
-                </p>
+                <p className="mt-1 text-[12px] leading-relaxed">{t(isNameless(id) ? 'sync.conflictNameless' : 'sync.conflictBody')}</p>
+                {!isNameless(id) && (
+                  <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
+                    {t('sync.conflictExplain')}
+                  </p>
+                )}
                 <Button
                   type="button"
                   size="sm"
                   variant="outline"
                   className="mt-2"
                   onClick={async () => {
+                    if (isNameless(id)) return run(id)
                     await resolveWithLocal(id)
                     await run()
                   }}
                 >
-                  {t('sync.conflictKeepLocal')}
+                  {t(isNameless(id) ? 'sync.conflictTakeServer' : 'sync.conflictKeepLocal')}
                 </Button>
               </div>
             ))}
 
             <div className="flex flex-wrap gap-2">
-              <Button type="button" size="sm" variant="primary" disabled={busy} onClick={run}>
+              <Button type="button" size="sm" variant="primary" disabled={busy} onClick={() => run()}>
                 {busy ? t('sync.working') : t('sync.now')}
               </Button>
               <Button
