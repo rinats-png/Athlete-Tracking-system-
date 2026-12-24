@@ -64,7 +64,8 @@
   "src/features/health/MissingQuestion.tsx",
   "src/lib/supabase/retractionQueue.ts",
   "src/lib/supabase/healthRowId.ts",
-  "tests/health-team.spec.ts"
+  "tests/health-team.spec.ts",
+  "tests/freigabe-eintrag.spec.ts"
  ],
  "haengtAb": [
   "P0-S1"
