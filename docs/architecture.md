@@ -17,7 +17,7 @@ die Regeln. Wer eine davon brechen müsste, hält an und fragt (Abschnitt 21).
 │  features/*  ──►  domain/* (reine Logik)  ◄──  data/* (Kataloge)  │
 │       │                                                           │
 │       ▼                                                           │
-│  lib/store  ── localStorage `kydon.data.v1` (zod, Schema v54)     │
+│  lib/store  ── localStorage `kydon.data.v1` (zod, Schema v55)     │
 │       │                                                           │
 │  lib/supabase/sync ──────────────┐   Service Worker (Workbox)     │
 └──────────────────────────────────┼────────────────────────────────┘
@@ -153,8 +153,13 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   letzter gemeinsamer (Fingerabdruck), hiesiger, fremder. Eine Seite geändert →
   sie gilt. Beide verschieden, oder gelöscht gegen geändert → Konflikt: jede
   Seite behält ihre Fassung, das Profil stellt sie gegenüber (meine / andere /
-  beide), alles Übrige gleicht weiter ab. Körperwert, Profil und
-  Stammangaben werden Feld für Feld verglichen.
+  beide), alles Übrige gleicht weiter ab. Körperwert, Profil,
+  Stammangaben und Trainingsblock werden Feld für Feld verglichen.
+- **Kennung je Eintrag** (`domain/entryStamps.ts`, Schlüssel `eintrag`): Diese vier tragen je Feld
+  eine Kennung der letzten Eingabe; sie zählt im Fingerabdruck mit. Sonst sähe ein Wert, der
+  geleert und gleich wieder eingetragen wurde, für ein Gerät ohne Netz unverändert aus. Vergeben
+  wird sie an einer Stelle (`trackDays`), eine Antwort «meine Fassung» bekommt eine neue.
+  Messergebnis und Trainingseinheit haben sie noch nicht (`tests/reste-datensaetze.spec.ts`).
 - **Ein Tag im Tagebuch** folgt der Tagesregel (`domain/syncDay.ts`, `trackDays.ts`,
   `syncDays.ts`; [sync/TAGESREGEL.md](sync/TAGESREGEL.md)): Je Feld stehen in der Zeile
   unter `felder`, was gilt und was abgelöst ist. Zusammenführen heisst vereinigen; gelten

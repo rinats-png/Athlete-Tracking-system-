@@ -1,6 +1,42 @@
 # Auftrag: Tagesregel für Körperwerte und Profil
 
-Stand: 24. Dezember 2026. **Nicht begonnen.** Für die nächste Sitzung, die als einzige am Abgleichkern schreibt. Grundlage: `cloud/p0-a2-integration-2`. Solange das offen ist, bleibt P0-A2 offen.
+Stand: 24. Dezember 2026. **Umgesetzt auf `cloud/p0-a5-koerperwerte`, nur im Nachbau geprüft, keine Abnahme.** Es fehlen der echte lokale Stapel und die Nachprüfung durch eine andere Sitzung. Der ursprüngliche Auftrag steht unten unverändert.
+
+## Umgesetzt
+
+Gewählt ist die kleinere Möglichkeit vom Ende des Auftrags: keine Listen, sondern je Feld eine **Kennung der letzten Eingabe** (`src/domain/entryStamps.ts`, Schlüssel `eintrag` am Datensatz). Sie zählt im Fingerabdruck mit. Geleert und gleich wieder eingetragen ist damit eine andere Fassung, und es wird gefragt. Das gilt für alles, was Feld für Feld verglichen wird: Körperwert, Profil, Athletenangaben, Trainingsblock. Alle hatten die Lücke.
+
+Zu den sechs Fragen des Auftrags:
+
+1. **Alte App daneben.** Kein Auslöser, keine Server-Migration. Eine App bis Fassung 54 fasst ein Dokument der Fassung 55 nicht an. Rest: Hat sie es geschrieben, bevor eine neue App es anhob, tragen ihre Werte keine Kennung und werden wie bisher nur nach dem Wert verglichen.
+2. **Gesundheitsangaben.** Fällt ein Feld ohne Einwilligung heraus, geht seine Kennung mit.
+3. **Umstellung.** Die Migration 54 auf 55 hebt nur die Fassung. Werte ohne Kennung bleiben gültig und bekommen erst bei der nächsten Eingabe eine.
+4. **Löschmarken.** Unverändert; ein ganzer Messtag läuft weiter über `deletions`.
+5. **Gewicht nie leer.** Unverändert; die Kennungen ändern keinen Wert.
+6. **Weitere Wege.** Eine Antwort «meine Fassung» bekommt eine neue Kennung, sonst entstünde dieselbe Lücke über Antworten. Team und Zurückspielen haben je einen Fall.
+
+Tragen zwei Geräte unabhängig denselben Wert ein, wird nicht gefragt; beide Kennungen bleiben stehen.
+
+### Geprüft (nachgebauter Server)
+
+| Prüfung | Ergebnis |
+|---|---|
+| Typen, `npm run security` | sauber; 4 mässige Hinweise von npm |
+| `bekannte-reste`, `sync-kennung`, `reste-datensaetze`, je zwölfmal | 456 von 456 wie erwartet, davon zwei Fälle als erwarteter Fehler (Messergebnis, Training) |
+| 29 Prüfdateien des Abgleichs ohne Browser | 548 grün; 15 Fälle, die eine Seite brauchen, liefen im Browserlauf |
+| 35 Prüfdateien mit Browser | 484 wie erwartet, 1 übersprungen (`r11-integritaet:149`, verlangt einen anderen Bau) |
+| Startwert 970043 | grün, vorher rot |
+| Zufallsläufe ab 2200000 | 900 von 900 |
+| Zufallsläufe ab 970040 und ab 2100000 | 339 von 340, siehe Startwert 2100217 unten |
+
+Zu den Fassungen 43 und 54, zu Widerruf, Team, Zurückspielen und alter App gibt es je einen Fall in `tests/sync-kennung.spec.ts`. Eine der vier Gruppen ab 2200000 brach beim ersten Mal wegen Speichermangel ab und lief allein wiederholt durch. **Nicht gelaufen:** der echte lokale Stapel und die Prüffälle ausserhalb des Abgleichs.
+
+### Bekannte Reste
+
+- **Messergebnis und Trainingseinheit haben dieselbe Lücke** und waren nicht Teil des Auftrags: geändert und zurückgesetzt, daneben ohne Netz geändert, dann gilt das Letzte ohne Frage. Fester Fall mit Gegenprobe: `tests/reste-datensaetze.spec.ts`, als erwarteter Fehler.
+- **Überflüssige Frage** (Startwert 2100217): Zu einem Körperwert erscheint eine Frage, in der auf der anderen Seite nichts steht. Verloren geht nichts. Der Stand davor (`a617c6f8`) verhält sich gleich.
+
+# Der ursprüngliche Auftrag
 
 ## Der Verlust
 

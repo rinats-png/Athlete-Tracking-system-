@@ -59,4 +59,4 @@ So umgesetzt in `src/domain/trackDays.ts` (Eingaben), `src/domain/syncDays.ts` (
 
 - Schreibt eine alte App neben einer neuen, wird gelegentlich gefragt, obwohl nichts strittig ist. Verloren geht dabei nichts.
 - Wer in der alten App einen Wert einträgt und vor dem ersten Vergleich wieder leert, hat keine Aussage hinterlassen; es gilt der Stand davor.
-- Körperwerte (`biometrics`) sind nicht erfasst, sie liegen im Dokument. Das ist ein eigener Schritt.
+- Körperwerte (`biometrics`) sind nicht erfasst, sie liegen im Dokument. Sie tragen stattdessen eine Kennung je Eintrag, ebenso Profil, Athletenangaben und Trainingsblöcke: [AUFTRAG-KOERPERWERTE.md](AUFTRAG-KOERPERWERTE.md).

@@ -168,7 +168,13 @@ for (const [name, art] of Object.entries(ARTEN))
       await zurueck.sync()
       for (const g of [c, b, a, c]) await g.sync()
       expect([a, b, c].some((g) => g.conflicts.length > 0), `im Konto steht ${String(liest(a))}`).toBe(true)
-      expect([liest(a), liest(b), liest(c)], 'bis zur Antwort behält jede Seite ihren Wert').toEqual([art.alt, art.alt, art.neu])
+      expect([liest(b), liest(c)], 'bis zur Antwort behält jede Seite ihren Wert').toEqual([art.alt, art.neu])
+      // Im Tagebuch gelten beide Einträge zugleich. A hatte geleert und holt sie in einem Zug, also hat es
+      // keinen eigenen Wert zu behalten: Welcher dasteht, entscheiden die Kennungen, der andere steht in der Frage.
+      if (name === 'Tagebuch' && zurueck !== a) {
+        const andere = a.conflicts.map((k) => (k.theirs as { weightKg?: number } | null)?.weightKg)
+        expect([liest(a), ...andere].sort(), 'A fragt mit beiden Werten').toEqual([art.alt, art.neu])
+      } else expect(liest(a), 'bis zur Antwort behält auch A den Wert').toEqual(art.alt)
       for (const f of c.conflicts) await c.decide(f, 'mine')
       for (const g of [c, b, a, c]) await g.sync()
       expect([a, b, c].map(liest), 'die Antwort gilt überall').toEqual([art.neu, art.neu, art.neu])
