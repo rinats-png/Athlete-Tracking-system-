@@ -222,7 +222,7 @@ export function TestDetailScreen() {
             {/* Alle Sicherheits- und Abbruchhinweise, offen und gegliedert, vor dem Start. */}
             <section>
               <h2 id={SAFETY} ref={safetyRef} tabIndex={-1} className="section-title scroll-mt-20">{t('testDetail.safetyAndSteps')}</h2>
-              <div className="mt-2 flex flex-col [&>*+*]:rounded-t-none [&>*:has(+*)]:rounded-b-none [&>*+*]:border-t [&>*+*]:border-[color:color-mix(in_srgb,var(--k-tone-note-ink)_25%,transparent)]">
+              <div className="mt-2 flex flex-col [&>[data-testid=safety-urgent]]:px-[18px] [&>[data-testid=safety-urgent]]:py-3 [&>*+*]:rounded-t-none [&>*:has(+*)]:rounded-b-none [&>*+*]:border-t [&>*+*]:border-[color:color-mix(in_srgb,var(--k-tone-note-ink)_25%,transparent)]">
                 {urgent && <SafetyNotice test={test} part="urgent" inGuide={inGuide} />}
                 <SafetyNotice test={test} part={urgent ? 'rest' : undefined} field inGuide={inGuide} />
               </div>
