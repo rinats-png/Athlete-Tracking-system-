@@ -2303,7 +2303,9 @@
       "report": "Rapport de groupe",
       "review": "Examiner les athlètes",
       "testDay": "Planifier la journée de tests",
-      "title": "Accès rapide"
+      "title": "Accès rapide",
+      "group": "Test de groupe",
+      "station": "Station de mesure"
     },
     "checkins": {
       "count": "{{done}} athlètes sur {{total}}",
@@ -2371,7 +2373,8 @@
       "note": "Les trois groupes décrivent seulement les données : quand la dernière mesure date et si un historique ou la base de données est à examiner. Ce n'est pas un jugement sur une personne.",
       "overdue": "En retard",
       "review": "À examiner",
-      "title": "État de l'équipe"
+      "title": "État de l'équipe",
+      "heading": "État des mesures"
     },
     "testDay": {
       "body": "{{athletes}} athlètes · {{stations}} stations",
@@ -2380,7 +2383,9 @@
       "title": "Prochaine journée de tests"
     },
     "title": "Aujourd'hui",
-    "week": "Semaine du {{from}} au {{to}}"
+    "week": "Semaine du {{from}} au {{to}}",
+    "area": "Espace entraîneur",
+    "heading": "L’équipe aujourd’hui"
   },
   "phrase": {
     "button": "Formuler en texte",

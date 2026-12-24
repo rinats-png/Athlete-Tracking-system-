@@ -2303,7 +2303,9 @@
       "report": "Gruppenbericht",
       "review": "Athleten prüfen",
       "testDay": "Testtag planen",
-      "title": "Schnellzugriff"
+      "title": "Schnellzugriff",
+      "group": "Gruppentest",
+      "station": "Messstation"
     },
     "checkins": {
       "count": "{{done}} von {{total}} Athleten",
@@ -2371,7 +2373,8 @@
       "note": "Die drei Gruppen beschreiben nur die Daten: wann zuletzt gemessen wurde und ob ein Verlauf oder die Datenlage zu prüfen ist. Sie sind kein Urteil über eine Person.",
       "overdue": "Überfällig",
       "review": "Zu prüfen",
-      "title": "Teamstatus"
+      "title": "Teamstatus",
+      "heading": "Messstand"
     },
     "testDay": {
       "body": "{{athletes}} Athleten · {{stations}} Stationen",
@@ -2380,7 +2383,9 @@
       "title": "Nächster Testtag"
     },
     "title": "Heute",
-    "week": "Woche {{from}} bis {{to}}"
+    "week": "Woche {{from}} bis {{to}}",
+    "area": "Trainerbereich",
+    "heading": "Heute im Team"
   },
   "phrase": {
     "button": "Als Text formulieren",

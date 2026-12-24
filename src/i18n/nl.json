@@ -2303,7 +2303,9 @@
       "report": "Groepsrapport",
       "review": "Atleten bekijken",
       "testDay": "Testdag plannen",
-      "title": "Snel naar"
+      "title": "Snel naar",
+      "group": "Groepstest",
+      "station": "Meetstation"
     },
     "checkins": {
       "count": "{{done}} van {{total}} atleten",
@@ -2371,7 +2373,8 @@
       "note": "De drie groepen beschrijven alleen de gegevens: wanneer voor het laatst gemeten is en of een verloop of de gegevensbasis bekeken moet worden. Ze zijn geen oordeel over een persoon.",
       "overdue": "Achterstallig",
       "review": "Te bekijken",
-      "title": "Teamstatus"
+      "title": "Teamstatus",
+      "heading": "Meetstand"
     },
     "testDay": {
       "body": "{{athletes}} atleten · {{stations}} stations",
@@ -2380,7 +2383,9 @@
       "title": "Volgende testdag"
     },
     "title": "Vandaag",
-    "week": "Week {{from}} tot {{to}}"
+    "week": "Week {{from}} tot {{to}}",
+    "area": "Trainersomgeving",
+    "heading": "Vandaag in het team"
   },
   "phrase": {
     "button": "Als tekst formuleren",

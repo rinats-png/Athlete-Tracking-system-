@@ -2303,7 +2303,9 @@
       "report": "Grupperapport",
       "review": "Gennemgå atleter",
       "testDay": "Planlæg testdag",
-      "title": "Hurtig adgang"
+      "title": "Hurtig adgang",
+      "group": "Gruppetest",
+      "station": "Målestation"
     },
     "checkins": {
       "count": "{{done}} af {{total}} atleter",
@@ -2371,7 +2373,8 @@
       "note": "De tre grupper beskriver kun dataene: hvornår der sidst blev målt, og om et forløb eller datagrundlaget bør gennemgås. De er ingen vurdering af en person.",
       "overdue": "Overskredet",
       "review": "Bør gennemgås",
-      "title": "Holdstatus"
+      "title": "Holdstatus",
+      "heading": "Målestatus"
     },
     "testDay": {
       "body": "{{athletes}} atleter · {{stations}} stationer",
@@ -2380,7 +2383,9 @@
       "title": "Næste testdag"
     },
     "title": "I dag",
-    "week": "Uge {{from}} til {{to}}"
+    "week": "Uge {{from}} til {{to}}",
+    "area": "Trænerområde",
+    "heading": "Holdet i dag"
   },
   "phrase": {
     "button": "Formuler som tekst",

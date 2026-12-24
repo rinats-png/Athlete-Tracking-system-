@@ -2303,7 +2303,9 @@
       "report": "Grupprapport",
       "review": "Granska atleter",
       "testDay": "Planera testdag",
-      "title": "Snabbåtkomst"
+      "title": "Snabbåtkomst",
+      "group": "Grupptest",
+      "station": "Mätstation"
     },
     "checkins": {
       "count": "{{done}} av {{total}} atleter",
@@ -2371,7 +2373,8 @@
       "note": "De tre grupperna beskriver bara data: när senaste mätningen gjordes och om en utveckling eller dataunderlaget bör granskas. De är ingen bedömning av en person.",
       "overdue": "Försenad",
       "review": "Att granska",
-      "title": "Lagstatus"
+      "title": "Lagstatus",
+      "heading": "Mätläge"
     },
     "testDay": {
       "body": "{{athletes}} atleter · {{stations}} stationer",
@@ -2380,7 +2383,9 @@
       "title": "Nästa testdag"
     },
     "title": "Idag",
-    "week": "Vecka {{from}} till {{to}}"
+    "week": "Vecka {{from}} till {{to}}",
+    "area": "Tränarområde",
+    "heading": "Laget i dag"
   },
   "phrase": {
     "button": "Formulera som text",
