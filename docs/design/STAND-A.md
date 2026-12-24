@@ -42,3 +42,4 @@ Nur Chromium, Demobestand. Referenzen liegen privat.
 | 025 Fragen | umgesetzt (Antwort, dann Zeilen); Sprechblase und dunkle Antwortkarte offen |
 | 086 Hinweise | umgesetzt (Titelkarte); Hinweisliste bleibt |
 | 068, 083 Bericht | umgesetzt (Titelkarte am Bildschirm); Ausgabezeilen der Referenz offen |
+| 017 Kalender | umgesetzt (heute gewählt, Weg zum Tagebuch); Raster unverändert |

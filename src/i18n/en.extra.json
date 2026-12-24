@@ -7458,7 +7458,8 @@
       "Fr",
       "Sa",
       "Su"
-    ]
+    ],
+    "addEntry": "Add an entry"
   },
   "intro": {
     "label": "Intro sequence",

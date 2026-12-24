@@ -7458,7 +7458,8 @@
       "Fr",
       "Lö",
       "Sö"
-    ]
+    ],
+    "addEntry": "Lägg till en post"
   },
   "intro": {
     "label": "Introsekvens",

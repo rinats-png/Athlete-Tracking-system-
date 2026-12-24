@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowLeft, ChevronLeft, ChevronRight, Plus } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -23,7 +23,7 @@ export function CalendarScreen() {
   const { data } = useAppData()
   const today = new Date()
   const [cursor, setCursor] = useState({ year: today.getFullYear(), month: today.getMonth() + 1 })
-  const [selectedDay, setSelectedDay] = useState<string | null>(null)
+  const [selectedDay, setSelectedDay] = useState<string | null>(() => `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`)
   const settings = reminderSettingsOf(data.profile)
   const month = useMemo(
     () => monthCalendar(cursor.year, cursor.month, data.results, data.assessments, settings, today),
@@ -129,6 +129,9 @@ export function CalendarScreen() {
           )}
         </Panel>
       )}
+      <Button asChild variant="outline" size="md" className="mt-4 w-full max-w-2xl">
+        <Link to="/tagebuch">{t('calendar.addEntry')}<Plus size={16} aria-hidden /></Link>
+      </Button>
     </>
   )
 }
