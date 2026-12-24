@@ -35,6 +35,11 @@ test.beforeAll(() => {
 })
 /** Löschen, wie es das andere Gerät auslöst (dieselbe Edge Function). */
 async function loesche(k: Konto) {
+  // OHNE_FUNKTION=1 (Stapel ohne Edge Functions, nur mit OHNE_B=1): dieselben zwei Schritte unmittelbar in der Datenbank.
+  if (process.env.OHNE_FUNKTION === '1') {
+    sql(`select public.delete_account_data('${k.id}')`)
+    try { sql(`delete from auth.users where id='${k.id}'`); return 'ganz' } catch { return 'halb' }
+  }
   const r = await fetch(`${API}/functions/v1/delete-account`, { method: 'POST', headers: { apikey: KEY, authorization: `Bearer ${k.session.access_token}`, 'content-type': 'application/json' } })
   return `${r.status} ${(await r.text()).slice(0, 60)}`
 }

@@ -1,5 +1,7 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
+> **Nachgeprüft am 24.12. an `cloud/p0-a2-einbau` @ `64360b4f`, `cloud/srv-1-app` @ `0b8a24213` und `cloud/b-trainerfreigabe` @ `98706272`:** Abgleichkern Ja mit Rest (L1d nur ohne Migration B), SRV-1 Ja, TRF-1 Nein (TRF-a: ein alter Bildschirm schaltet Widerrufenes wieder ein). Drei Abschnitte ganz am Ende.
+
 > **Nachgeprüft an `cloud/p0-uhrzeit` @ `edd8001b` und `cloud/kandidat-abgleich` @ `9cc0f38e`:** C8 behoben. Drei neue Funde: M5 (mittel, stiller Datenverlust bei vollem Speicher und neuer Fassung), M9 (mittel, keine Anmeldung bei ganz vollem Speicher), R1 (leicht). Abschnitt ganz am Ende.
 
 > **Nachgeprüft an `cloud/p0-uhrzeit` @ `e41335f4` und `cloud/umbau-fassungswechsel` @ `e4fdc1ad`:** C2, H2 und H3 behoben. Ein neuer Fund: C8, mittel. Abschnitt ganz am Ende.
@@ -1463,3 +1465,53 @@ auf As Platz, B sieht und bekommt nichts.
 Startpaket) 324 grün, 5 übersprungen, 1 rot (TW-b). Typprüfung ohne Befund. Das Startpaket ist grün, liegt laut `docs/offen.md` aber genau an der Grenze.
 
 **Nicht geprüft:** ZN-a und ZN-b (noch nicht gemeldet), Güte der Prüffälle mit eingebauten Fehlern, Safari und Firefox, echter Supabase-Stapel, `npm run security`.
+
+## Abgleichkern `cloud/p0-a2-einbau` @ `64360b4f`: alle früheren Funde behoben, kein offener Verlustfall in den Läufen, Ja mit Rest
+
+| Früher | Ergebnis |
+|---|---|
+| TD, TE | behoben, im Nachbau und am echten lokalen Stapel (4 von 4: Stand verloren oder wie nach dem Umstieg, beide Antworten; `tests/real/fremd-td.real.ts`) |
+| TB-a | behoben (`fremdpruefung-tagesregel-voll`) |
+| L1c | behoben, auch **ohne** Migration B am echten Stapel (E1, E1k, E2, E5, E6, E8, E11: 15 von 15). Die Löschfunktion selbst lief dabei nicht: Ihre beiden Schritte wurden unmittelbar in der Datenbank ausgeführt |
+| «Aus dem Team entfernt» | behoben; `abgleich.real.ts` 15, 17, 17b, 18b, 19, 20b, 21 (beide), 21b und 22 am echten Stapel 10 von 10 |
+| tag-abbruch | behoben: «erst geantwortet» 4 von 4 mit der alten Erwartung, «erst abgeglichen» 6 von 6 mit der berichtigten |
+| Löschung trotz 426 | hält: fremder Tag, neuer Tag oder Name vor, zwischen und nach dem Zähler, verlorene Antwort, offene Frage (Nachbau) |
+
+| Nr. | Schwere | Rest | Nachstellen |
+|---|---|---|---|
+| L1d | leicht bis mittel, still, selten | **Nur ohne Migration B**: War ein Gerät mindestens 80 Tage weg und wurde das eigene Konto inzwischen halb gelöscht, leert es sich ohne Hinweis. Mit 1 oder 79 Tagen und mit Migration B nicht. Die Grenze ist im Code begründet (`wiped()`), der Nutzer erfährt davon nichts | `fremdpruefung-nachfolge` NL, 2 rot |
+| ZP | leicht, **alt** (auch an `36aaefb6`) | Zwei Rückfragen zu einem Körperwert ohne sichtbaren Inhalt (ohne Einwilligung). Bei der verfolgten Saat 62200809 ging sie mit der Antwort weg | `KYDON_SAAT=62200809` und `63000172` |
+| ZL | leicht | Eine Person wird geleert und gleich gelöscht, ein anderes Gerät antwortet «Person behalten»: Mit ihr kommen die geleerten Körperwerte wieder. Eingegebenes geht nicht verloren | `KYDON_SAAT=62000368` |
+
+**Angepasste Prüffälle.** `sync-zufall` (TB-d): zulässig. Mit der strengen Regel im ruhigen Schluss bleibt die leere Frage nicht stehen. `getippt.ts`: drei Lockerungen, vertretbar.
+`fremdpruefung-tagesregel-alt`: Die Lockerung betrifft nur Handlungen der ausgelieferten App; ohne sie sind die Saaten 43, 59 und 109 rot, an `36aaefb6` ebenso.
+`tag-abbruch.real.ts`: dem Sinn nach zulässig, aber noch auf keinem Zweig angepasst. Statt nur `[82]`/`[87]` im Klartext sollte der Fall verlangen, dass während der Frage **beide** Werte in
+`felder.weightKg.live` stehen. So lief er hier.
+
+**Eigene Zufallsläufe** (Nachbau): 7650 mit der mitgelieferten Regel, Saaten 61200000, 61300000, 61400000 (je 150) und 62000000, 62100000, 62200000 (je 2400). Ohne Meldung 7645.
+Die fünf Meldungen: ZL und ZP je einmal, dazu dreimal Eigenheiten des Prüffalls: Der Speicher war gesperrt und die Löschung schon am Gerät abgewiesen (62001975, 62201261); zwei Geräte
+trugen unabhängig dieselbe Zahl ein (62102217). Vier der fünf Saaten melden an `36aaefb6` dasselbe.
+
+**Eingebaute Fehler:** A, F und J, die vorher niemand bemerkte, fallen jetzt je durch einen Kernfall auf, ebenso ein neuer (geräumter Zweifel geht trotzdem hinaus).
+
+**Nicht geprüft:** alle Prüffälle des Zweigs mit gebauter App, Migration B am echten Stapel, Safari und Firefox, lange Laufzeit.
+
+## SRV-1, App-Teil `cloud/srv-1-app` @ `6758f6a72`, dann `0b8a24213`: SV-a und SV-b behoben, Ja
+
+`fremdpruefung-srv1-app` SA1 bis SA6 und alle `freigabe-*` mit gebauter App 57 von 57, die eigenen eingerechnet (ein Fall erst allein grün, unter Last war die Zeit um). Die eigenen Lagen: neu freigegeben zwischen
+Lesen und Beenden, eindeutig von der App beendet, eigener Rückzug ohne Netz. Es kommt zur Ruhe, und der Hinweis behauptet nur, was sicher ist. Neuer Text in 8 Sprachen vorhanden, Sprach- und
+Typprüfung ohne Befund. `0b8a24213` schliesst TW-b (gelöscht, dann ins Team gewechselt): Ohne Einwilligung im neuen Bestand und mit eigener Vormerkung endet die Freigabe.
+**Nicht geprüft:** echter Server, `alte-app.real.ts` A3 (erwartet bei verlorener Antwort noch den Wortlaut mit Grund und ist anzupassen).
+
+## Trainerfreigabe TRF-1 `cloud/b-trainerfreigabe` @ `98706272`: Vorauswahl, Nachweis und unklarer Bestand stimmen, ein Fund, noch Nein
+
+| Nr. | Schwere | Mangel | Nachstellen |
+|---|---|---|---|
+| TRF-a | **mittel bis schwer, still**, beim Puls Art. 9 | Jeder Haken schickt alle vier Freigaben mit, so wie sie beim Öffnen standen. Wer den Puls auf einem anderen Gerät widerrufen hat und hier bei offener Seite nur «Sätze» **ausschaltet**, gibt den Puls damit wieder frei. Ebenso «Sätze» durch «Dauer und RPE» und umgekehrt. Der Nachweis hält das als neue Einwilligung mit Textfassung fest. Zwischen Puls und «Dauer und RPE» bestand das schon vorher; mit «Sätze» ist es neu, weil der Schalter bisher allein gesendet wurde | `fremdpruefung-trf1`, 4 rot |
+
+Ansatz: `null` heisst schon bei «Sätze» «dazu nichts gesagt». Dasselbe für alle vier, gesendet wird nur der berührte Haken; «erledigt» aus nimmt weiter alles mit.
+
+**Hält** (Migration im vollen Schema des lokalen Stapels, in einer Transaktion mit Rückabwicklung, zweimal eingespielt): Vorgabe «aus»; Annehmen gibt keine Sätze frei; unklarer Bestand für den
+Trainer unsichtbar und nicht gelöscht; Trainer kann weder bestätigen noch den Nachweis lesen; Rechte wie vorgesehen; Kontolöschung nimmt den Nachweis mit. Mit dem Entwurf von **Migration B**
+gelingt der Widerruf auch, während das Trainerkonto gelöscht wird. Mitgeliefert: Datenbank- und Bildschirmfälle, Zuweisung, Kalender, Recht grün (zwei Fälle erst allein, unter Last war die Zeit
+um), 8 Sprachen und Typprüfung ohne Befund. **Nicht geprüft:** Rechtstext durch einen Menschen, `npm run security`.
