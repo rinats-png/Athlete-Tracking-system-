@@ -28,7 +28,7 @@ Grenze Startpaket: 1500 KiB = 1536000 Byte. Die Einzelwerte lassen sich nicht ad
 | 4 | `srv-1-server` | `docs/offen.md` | `supabase/.temp/cli-latest` nicht übernehmen |
 | 5 | `b-speichervoll` | `GroupTestScreen.tsx`, `KioskScreen.tsx`, `AppDataProvider.tsx` | «nur Gesichertes gilt als gespeichert» in den neuen Speicherkern übertragen, nicht Textkonflikt wegklicken |
 | 6 | `design-stand` | 27 Dateien: `App.tsx`, `AppShell.tsx`, `AppDataProvider.tsx`, `domain/change.ts`, 8 `*.extra.json`, Bildschirme, `tests/referenceGaps.spec.ts` | zuletzt, damit die Oberfläche auf die fertige Logik trifft; danach `checkLocale` je Sprache |
-| 7 | `cloud/ci-audit` | `AppShell.tsx` (nach Schritt 6) | nur Nachladen von «Neu bei KYDON» |
+| 7 | `cloud/ci-audit` | `AppShell.tsx` (nach Schritt 6) | Nachladen von «Neu bei KYDON», Kamera-Rückruf beim Kalibrieren |
 
 Die Zählung ab Schritt 2 ist näherungsweise: die Probe rechnet mit unaufgelösten Markierungen der Schritte davor weiter.
 `design-stand` vor `abgleich-abschluss` verschiebt die 17 gemeinsamen Konfliktdateien nur in den Abgleich-Schritt.
@@ -91,6 +91,6 @@ Rückbau in der Folge C, B, `…210000`, A.
 
 ## Offen
 
-- Letzter CI-Lauf der Integration ist rot: `tests/biomechCalibrationUi.spec.ts:88`, Projekt `desktop` (nicht untersucht).
+- Letzter CI-Lauf der Integration rot (`biomechCalibrationUi.spec.ts:88`, desktop): auf `cloud/ci-audit` behoben (Bild-Rückruf wurde beim Verlassen nicht abgemeldet).
 - Fremdprüfungen: Serverschutz, Abschluss des Abgleichs (bisher keine Abnahme), SRV-1.
 - App und die Migrationen liefen noch nie zusammen am echten Stapel auf dem zusammengeführten Stand.
