@@ -622,7 +622,8 @@
     "effect": {
       "observed": "avant moy {{before}}, après moy {{after}} ({{pct}} % d’écart). Ces valeurs sont liées d’un jour à l’autre. C’est une observation, pas la preuve d’un effet.",
       "no_scatter": "avant toujours {{before}}, après moy {{after}} ({{pct}} % d’écart). Toutes les valeurs d’avant étaient identiques, on ne peut donc pas en déduire ta variation habituelle. Un effet reste à démontrer."
-    }
+    },
+    "openDiary": "Ouvrir le journal"
   },
   "change": {
     "counts": "Tests évalués – mieux : {{better}} sur {{count}}, moins bien : {{worse}} sur {{count}}.",
@@ -1280,7 +1281,9 @@
       "conditions_attempts": "Nombre d’essais différent d’avant, donc pas de jugement.",
       "notComparable_aborted": "Mesure interrompue : ce n’est pas une valeur de départ et elle n’est comparée à aucune autre. Refais le test.",
       "goalClose": "Objectif atteint, mais de justesse : l’écart reste dans la variation de mesure."
-    }
+    },
+    "sinceLast": "Depuis la dernière mesure",
+    "sinceLastText": "Le {{date}}, ta mesure était de {{value}}."
   },
   "reminders": {
     "eyebrow": "Historique",
@@ -3362,7 +3365,9 @@
     "change": {
       "title": "Changement de la semaine"
     },
-    "history": "Historique des semaines"
+    "history": "Historique des semaines",
+    "days_one": "{{count}} jour sur 7 saisi",
+    "days_other": "{{count}} jours sur 7 saisis"
   },
   "kiosk": {
     "title": "Mode kiosque",
@@ -3480,7 +3485,8 @@
       "sessions": "Séances : {{actual}} sur {{target}} prévues.",
       "load": "Charge : {{actual}} UA pour un objectif de {{target}} UA.",
       "note": "Tu as fixé l'objectif toi-même. KYDON compare seulement et ne juge pas."
-    }
+    },
+    "soon": "À remesurer bientôt"
   },
   "weeklyReport": {
     "eyebrow": "Rapport hebdomadaire",
@@ -7483,7 +7489,9 @@
       "Sa",
       "Di"
     ],
-    "addEntry": "Ajouter une entrée"
+    "addEntry": "Ajouter une entrée",
+    "sessions_one": "{{count}} séance",
+    "sessions_other": "{{count}} séances"
   },
   "intro": {
     "label": "Séquence d'introduction",
@@ -8389,5 +8397,12 @@
   },
   "csvImport": {
     "next": "Étapes suivantes"
+  },
+  "testDetail": {
+    "openGuide": "Ouvrir les consignes"
+  },
+  "checkin": {
+    "of5": "{{n}} sur 5",
+    "editEntry": "Modifier la saisie"
   }
 }

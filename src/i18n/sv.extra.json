@@ -622,7 +622,8 @@
     "effect": {
       "observed": "före medel {{before}}, efter medel {{after}} ({{pct}} % skillnad). Dessa värden hänger ihop från dag till dag. Det är en iakttagelse, inget bevis för en effekt.",
       "no_scatter": "före alltid {{before}}, efter medel {{after}} ({{pct}} % skillnad). Alla värden före var lika, så din vanliga variation går inte att beräkna. Om det är en effekt är oklart."
-    }
+    },
+    "openDiary": "Öppna dagboken"
   },
   "change": {
     "counts": "Bedömda tester – bättre: {{better}} av {{count}}, sämre: {{worse}} av {{count}}.",
@@ -1280,7 +1281,9 @@
       "conditions_attempts": "Ett annat antal försök än tidigare, därför ingen bedömning.",
       "notComparable_aborted": "Avbruten mätning: den är inget utgångsvärde och jämförs inte med någon annan. Mät testet igen.",
       "goalClose": "Målet nått, men knappt: skillnaden ligger inom mätvariationen."
-    }
+    },
+    "sinceLast": "Sedan förra mätningen",
+    "sinceLastText": "Den {{date}} var ditt mätvärde {{value}}."
   },
   "reminders": {
     "eyebrow": "Historik",
@@ -3362,7 +3365,9 @@
     "change": {
       "title": "Veckans förändring"
     },
-    "history": "Veckohistorik"
+    "history": "Veckohistorik",
+    "days_one": "{{count}} av 7 dagar registrerad",
+    "days_other": "{{count}} av 7 dagar registrerade"
   },
   "kiosk": {
     "title": "Kioskläge",
@@ -3480,7 +3485,8 @@
       "sessions": "Pass: {{actual}} av {{target}} planerade.",
       "load": "Belastning: {{actual}} AU mot ett mål på {{target}} AU.",
       "note": "Målet sätter du själv. KYDON jämför bara och bedömer inte."
-    }
+    },
+    "soon": "Mät snart igen"
   },
   "weeklyReport": {
     "eyebrow": "Veckorapport",
@@ -7483,7 +7489,9 @@
       "Lö",
       "Sö"
     ],
-    "addEntry": "Lägg till en post"
+    "addEntry": "Lägg till en post",
+    "sessions_one": "{{count}} pass",
+    "sessions_other": "{{count}} pass"
   },
   "intro": {
     "label": "Introsekvens",
@@ -8389,5 +8397,12 @@
   },
   "csvImport": {
     "next": "Nästa steg"
+  },
+  "testDetail": {
+    "openGuide": "Öppna instruktionen"
+  },
+  "checkin": {
+    "of5": "{{n}} av 5",
+    "editEntry": "Ändra inlägget"
   }
 }

@@ -622,7 +622,8 @@
     "effect": {
       "observed": "før snitt {{before}}, etter snitt {{after}} ({{pct}} % forskjell). Disse verdiene henger sammen fra dag til dag. Det er en observasjon, ikke bevis for en effekt.",
       "no_scatter": "før alltid {{before}}, etter snitt {{after}} ({{pct}} % forskjell). Alle verdiene før var like, så den vanlige variasjonen din kan ikke beregnes. Om det er en effekt, er uvisst."
-    }
+    },
+    "openDiary": "Åpne dagboken"
   },
   "change": {
     "counts": "Vurderte tester – bedre: {{better}} av {{count}}, dårligere: {{worse}} av {{count}}.",
@@ -1280,7 +1281,9 @@
       "conditions_attempts": "Et annet antall forsøk enn før, derfor ingen vurdering.",
       "notComparable_aborted": "Avbrutt måling: den er ikke en utgangsverdi og sammenlignes ikke med andre. Mål testen på nytt.",
       "goalClose": "Målet er nådd, men knapt: forskjellen ligger innenfor målevariasjonen."
-    }
+    },
+    "sinceLast": "Siden forrige måling",
+    "sinceLastText": "Den {{date}} var målingen din {{value}}."
   },
   "reminders": {
     "eyebrow": "Historikk",
@@ -3362,7 +3365,9 @@
     "change": {
       "title": "Ukens endring"
     },
-    "history": "Ukeforløp"
+    "history": "Ukeforløp",
+    "days_one": "{{count}} av 7 dager registrert",
+    "days_other": "{{count}} av 7 dager registrert"
   },
   "kiosk": {
     "title": "Kioskmodus",
@@ -3480,7 +3485,8 @@
       "sessions": "Økter: {{actual}} av {{target}} planlagte.",
       "load": "Belastning: {{actual}} AU mot et mål på {{target}} AU.",
       "note": "Målet setter du selv. KYDON sammenligner bare og vurderer ikke."
-    }
+    },
+    "soon": "Mål snart igjen"
   },
   "weeklyReport": {
     "eyebrow": "Ukerapport",
@@ -7483,7 +7489,9 @@
       "Lø",
       "Sø"
     ],
-    "addEntry": "Legg til en oppføring"
+    "addEntry": "Legg til en oppføring",
+    "sessions_one": "{{count}} økt",
+    "sessions_other": "{{count}} økter"
   },
   "intro": {
     "label": "Introsekvens",
@@ -8389,5 +8397,12 @@
   },
   "csvImport": {
     "next": "Neste steg"
+  },
+  "testDetail": {
+    "openGuide": "Åpne veiledningen"
+  },
+  "checkin": {
+    "of5": "{{n}} av 5",
+    "editEntry": "Endre oppføringen"
   }
 }

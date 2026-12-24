@@ -622,7 +622,8 @@
     "effect": {
       "observed": "before avg {{before}}, after avg {{after}} ({{pct}} % difference). These values are linked from day to day. This is an observation, not proof of an effect.",
       "no_scatter": "before always {{before}}, after avg {{after}} ({{pct}} % difference). Every value before was the same, so your usual variation cannot be worked out. Whether this is an effect remains open."
-    }
+    },
+    "openDiary": "Open diary"
   },
   "change": {
     "counts": "Tests judged – better: {{better}} of {{count}}, worse: {{worse}} of {{count}}.",
@@ -1280,7 +1281,9 @@
       "conditions_attempts": "A different number of attempts than before, so no verdict.",
       "notComparable_aborted": "Aborted measurement: it is not a baseline and is not compared with any other. Measure the test again.",
       "goalClose": "Goal reached, but only just: the margin is within the measurement variation."
-    }
+    },
+    "sinceLast": "Since the last measurement",
+    "sinceLastText": "On {{date}} your result was {{value}}."
   },
   "reminders": {
     "eyebrow": "History",
@@ -3362,7 +3365,9 @@
     "change": {
       "title": "Change this week"
     },
-    "history": "Weekly history"
+    "history": "Weekly history",
+    "days_one": "{{count}} of 7 days recorded",
+    "days_other": "{{count}} of 7 days recorded"
   },
   "kiosk": {
     "title": "Kiosk mode",
@@ -3480,7 +3485,8 @@
       "sessions": "Sessions: {{actual}} of {{target}} planned.",
       "load": "Load: {{actual}} AU against a target of {{target}} AU.",
       "note": "You set the target yourself. KYDON only compares and does not judge."
-    }
+    },
+    "soon": "Measure again soon"
   },
   "weeklyReport": {
     "eyebrow": "Weekly report",
@@ -7483,7 +7489,9 @@
       "Sa",
       "Su"
     ],
-    "addEntry": "Add an entry"
+    "addEntry": "Add an entry",
+    "sessions_one": "{{count}} session",
+    "sessions_other": "{{count}} sessions"
   },
   "intro": {
     "label": "Intro sequence",
@@ -8389,5 +8397,12 @@
   },
   "csvImport": {
     "next": "Next steps"
+  },
+  "testDetail": {
+    "openGuide": "Open instructions"
+  },
+  "checkin": {
+    "of5": "{{n}} of 5",
+    "editEntry": "Edit entry"
   }
 }

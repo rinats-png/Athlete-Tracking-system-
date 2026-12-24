@@ -622,7 +622,8 @@
     "effect": {
       "observed": "ervoor gem. {{before}}, erna gem. {{after}} ({{pct}} % verschil). Deze waarden hangen van dag tot dag samen. Dit is een waarneming, geen bewijs van een effect.",
       "no_scatter": "ervoor altijd {{before}}, erna gem. {{after}} ({{pct}} % verschil). Ervoor was elke waarde gelijk, dus je gebruikelijke schommeling is niet te bepalen. Of het een effect is, blijft open."
-    }
+    },
+    "openDiary": "Dagboek openen"
   },
   "change": {
     "counts": "Beoordeelde tests – beter: {{better}} van {{count}}, slechter: {{worse}} van {{count}}.",
@@ -1280,7 +1281,9 @@
       "conditions_attempts": "Ander aantal pogingen dan eerder, daarom geen oordeel.",
       "notComparable_aborted": "Afgebroken meting: dit is geen uitgangswaarde en wordt met geen andere vergeleken. Meet de test opnieuw.",
       "goalClose": "Doel bereikt, maar nipt: het verschil valt binnen de meetschommeling."
-    }
+    },
+    "sinceLast": "Sinds de vorige meting",
+    "sinceLastText": "Op {{date}} was je meetwaarde {{value}}."
   },
   "reminders": {
     "eyebrow": "Historie",
@@ -3362,7 +3365,9 @@
     "change": {
       "title": "Verandering van de week"
     },
-    "history": "Weekverloop"
+    "history": "Weekverloop",
+    "days_one": "{{count}} van 7 dagen ingevuld",
+    "days_other": "{{count}} van 7 dagen ingevuld"
   },
   "kiosk": {
     "title": "Kioskmodus",
@@ -3480,7 +3485,8 @@
       "sessions": "Sessies: {{actual}} van {{target}} gepland.",
       "load": "Belasting: {{actual}} AU bij een doel van {{target}} AU.",
       "note": "Het doel stel je zelf in. KYDON vergelijkt alleen en oordeelt niet."
-    }
+    },
+    "soon": "Binnenkort opnieuw meten"
   },
   "weeklyReport": {
     "eyebrow": "Weekrapport",
@@ -7483,7 +7489,9 @@
       "Za",
       "Zo"
     ],
-    "addEntry": "Invoer toevoegen"
+    "addEntry": "Invoer toevoegen",
+    "sessions_one": "{{count}} training",
+    "sessions_other": "{{count}} trainingen"
   },
   "intro": {
     "label": "Introsequentie",
@@ -8389,5 +8397,12 @@
   },
   "csvImport": {
     "next": "Volgende stappen"
+  },
+  "testDetail": {
+    "openGuide": "Instructies openen"
+  },
+  "checkin": {
+    "of5": "{{n}} van 5",
+    "editEntry": "Invoer wijzigen"
   }
 }

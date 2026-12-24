@@ -622,7 +622,8 @@
     "effect": {
       "observed": "antes media {{before}}, después media {{after}} ({{pct}} % de diferencia). Estos valores dependen de un día a otro. Es una observación, no la prueba de un efecto.",
       "no_scatter": "antes siempre {{before}}, después media {{after}} ({{pct}} % de diferencia). Antes todos los valores eran iguales, así que no se puede calcular tu variación habitual. Queda abierto si es un efecto."
-    }
+    },
+    "openDiary": "Abrir el diario"
   },
   "change": {
     "counts": "Tests evaluados – mejor: {{better}} de {{count}}, peor: {{worse}} de {{count}}.",
@@ -1280,7 +1281,9 @@
       "conditions_attempts": "Número de intentos distinto al anterior, por eso no hay valoración.",
       "notComparable_aborted": "Medición interrumpida: no es un valor inicial y no se compara con ninguna otra. Vuelve a medir el test.",
       "goalClose": "Objetivo alcanzado, pero por poco: la diferencia está dentro de la variación de la medición."
-    }
+    },
+    "sinceLast": "Desde la última medición",
+    "sinceLastText": "El {{date}} tu medición fue de {{value}}."
   },
   "reminders": {
     "eyebrow": "Historial",
@@ -3362,7 +3365,9 @@
     "change": {
       "title": "Cambio de la semana"
     },
-    "history": "Historial semanal"
+    "history": "Historial semanal",
+    "days_one": "{{count}} de 7 días registrado",
+    "days_other": "{{count}} de 7 días registrados"
   },
   "kiosk": {
     "title": "Modo quiosco",
@@ -3480,7 +3485,8 @@
       "sessions": "Sesiones: {{actual}} de {{target}} previstas.",
       "load": "Carga: {{actual}} UA con un objetivo de {{target}} UA.",
       "note": "El objetivo lo fijas tú. KYDON solo compara y no juzga."
-    }
+    },
+    "soon": "Volver a medir pronto"
   },
   "weeklyReport": {
     "eyebrow": "Informe semanal",
@@ -7483,7 +7489,9 @@
       "Sá",
       "Do"
     ],
-    "addEntry": "Añadir una entrada"
+    "addEntry": "Añadir una entrada",
+    "sessions_one": "{{count}} sesión",
+    "sessions_other": "{{count}} sesiones"
   },
   "intro": {
     "label": "Secuencia de inicio",
@@ -8389,5 +8397,12 @@
   },
   "csvImport": {
     "next": "Siguientes pasos"
+  },
+  "testDetail": {
+    "openGuide": "Abrir las instrucciones"
+  },
+  "checkin": {
+    "of5": "{{n}} de 5",
+    "editEntry": "Editar la entrada"
   }
 }

@@ -622,7 +622,8 @@
     "effect": {
       "observed": "davor Ø {{before}}, danach Ø {{after}} ({{pct}} % Unterschied). Diese Werte hängen von Tag zu Tag zusammen. Das ist eine Beobachtung, kein Nachweis einer Wirkung.",
       "no_scatter": "davor immer {{before}}, danach Ø {{after}} ({{pct}} % Unterschied). Davor war jeder Wert gleich, daraus lässt sich keine übliche Schwankung ableiten. Ob es eine Wirkung ist, bleibt offen."
-    }
+    },
+    "openDiary": "Tagebuch öffnen"
   },
   "change": {
     "counts": "Beurteilte Tests – besser: {{better}} von {{count}}, schlechter: {{worse}} von {{count}}.",
@@ -1280,7 +1281,9 @@
       "conditions_attempts": "Andere Zahl von Versuchen als zuvor, darum kein Urteil.",
       "notComparable_aborted": "Abgebrochene Messung: Sie ist kein Ausgangswert und wird mit keiner anderen verglichen. Miss den Test noch einmal.",
       "goalClose": "Ziel erreicht, aber nur knapp: Der Abstand liegt innerhalb der Messschwankung."
-    }
+    },
+    "sinceLast": "Seit der letzten Messung",
+    "sinceLastText": "Am {{date}} lag dein Messwert bei {{value}}."
   },
   "reminders": {
     "eyebrow": "Verlauf",
@@ -3362,7 +3365,9 @@
     "change": {
       "title": "Veränderung der Woche"
     },
-    "history": "Wochenverlauf"
+    "history": "Wochenverlauf",
+    "days_one": "{{count}} von 7 Tagen erfasst",
+    "days_other": "{{count}} von 7 Tagen erfasst"
   },
   "kiosk": {
     "title": "Kiosk-Modus",
@@ -3480,7 +3485,8 @@
       "sessions": "Einheiten: {{actual}} von {{target}} geplanten.",
       "load": "Last: {{actual}} AU bei einem Ziel von {{target}} AU.",
       "note": "Das Ziel hast du selbst festgelegt. KYDON stellt nur gegenüber und bewertet nicht."
-    }
+    },
+    "soon": "Demnächst wieder messen"
   },
   "weeklyReport": {
     "eyebrow": "Wochenbericht",
@@ -7483,7 +7489,9 @@
       "Sa",
       "So"
     ],
-    "addEntry": "Eintrag hinzufügen"
+    "addEntry": "Eintrag hinzufügen",
+    "sessions_one": "{{count}} Einheit",
+    "sessions_other": "{{count}} Einheiten"
   },
   "intro": {
     "label": "Einführungssequenz",
@@ -8389,5 +8397,12 @@
   },
   "csvImport": {
     "next": "Nächste Schritte"
+  },
+  "testDetail": {
+    "openGuide": "Anleitung öffnen"
+  },
+  "checkin": {
+    "of5": "{{n}} von 5",
+    "editEntry": "Eintrag ändern"
   }
 }
