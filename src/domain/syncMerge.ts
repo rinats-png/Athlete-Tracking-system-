@@ -72,6 +72,8 @@ export interface Conflict {
   seen?: Record<string, string[]>
   /** Die dortige Fassung kommt von einer älteren App und liegt neben der Zeile (`heldEntries.ts`): die Vermerke, nach denen hier gefragt ist. */
   held?: string[]
+  /** Ganze Athleten: Diese Person war nie im Konto; dort steht unter ihrer Kennung der Grabstein einer, die es war. */
+  stranger?: true
 }
 
 export const conflictKey = (c: Pick<Conflict, 'athleteId' | 'area' | 'id'>): string => `${c.athleteId}/${c.area}/${c.id}`

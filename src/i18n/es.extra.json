@@ -1474,6 +1474,14 @@
       "metabolic": "Metabolismo",
       "muscle": "Músculo, hígado, riñón"
     },
+    "self": {
+      "title": "¿Qué registro del equipo es el tuyo?",
+      "body": "De esto depende a quién se asignan tus datos de salud y tus retiradas de consentimiento. Tu respuesta vale para todos tus dispositivos y no se puede cambiar. Si no tienes certeza, deja la pregunta abierta y consúltalo con el equipo.",
+      "since": "creado el {{date}}",
+      "nobody": "Ninguno de ellos",
+      "confirm": "Guardar respuesta",
+      "failed": "No ha funcionado: no se pudo contactar con el servidor o este registro ya pertenece a otra persona. No se ha asignado nada."
+    },
     "key": {
       "title": "Clave y segunda copia",
       "subtitle": "Cifrado de extremo a extremo — el operador no puede leer estos datos",

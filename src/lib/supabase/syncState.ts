@@ -41,8 +41,14 @@ export interface SyncState {
    * `''`: niemand, `null`: nicht sicher bekannt, dann ruht der Gesundheitsabgleich (`healthSelf.ts`).
    */
   self: string | null
-  /** Dazu: alle bekannten Zeitpunkte, zu denen sie angelegt wurde. Daran ist sie zu erkennen (`domain/birth.ts`). */
-  born: string[] | null
+  /** Dazu ihre Personenkennung (`domain/birth.ts`). Nur an ihr ist sie im Team zu erkennen. */
+  selfUid: string | null
+  /** Auf die Frage, wer man im Team ist, wurde hier «niemand davon» geantwortet. */
+  selfNobody: boolean
+  /** Mitgenommen, ehe das eigene Konto sie kannte: Ihre Kennung gehört dort noch an die Zeile der ersten Person. */
+  selfLoose: boolean
+  /** Weitere Anlagezeitpunkte aus dem eigenen Konto; sie gehören auch ins Team. */
+  born: string[]
 }
 
 export interface LegacyState {
@@ -57,7 +63,7 @@ export interface LegacyState {
   deletedEntries: { athlete_id: string; kind: 'diary' | 'workout' | 'decision' | 'meal'; entry_id: string; at: string }[]
 }
 
-export const EMPTY: SyncState = { lastSyncedAt: null, conflicts: [], pool: null, deleted: {}, legacy: null, halfway: false, self: null, born: null }
+export const EMPTY: SyncState = { lastSyncedAt: null, conflicts: [], pool: null, deleted: {}, legacy: null, halfway: false, self: null, selfUid: null, selfNobody: false, selfLoose: false, born: [] }
 
 const strings = (v: unknown): Record<string, string> =>
   typeof v === 'object' && v ? (Object.fromEntries(Object.entries(v).filter(([, x]) => typeof x === 'string')) as Record<string, string>) : {}
@@ -77,12 +83,6 @@ function legacyOf(parsed: Record<string, unknown>): LegacyState | null {
   }
 }
 
-/** Bis 24.12. stand hier ein einzelner Zeitpunkt. */
-function birthsIn(value: unknown): string[] | null {
-  const list = (Array.isArray(value) ? value : [value]).filter((v): v is string => typeof v === 'string' && v !== '')
-  return list.length > 0 ? list : null
-}
-
 export function readSyncState(): SyncState {
   try {
     const raw = localStorage.getItem(STATE_KEY)
@@ -96,7 +96,10 @@ export function readSyncState(): SyncState {
       legacy: legacyOf(parsed),
       halfway: parsed.halfway === true,
       self: text(parsed.self),
-      born: birthsIn(parsed.born),
+      selfUid: text(parsed.selfUid),
+      selfNobody: parsed.selfNobody === true,
+      selfLoose: parsed.selfLoose === true,
+      born: Array.isArray(parsed.born) ? parsed.born.filter((at) => typeof at === 'string') : [],
     }
   } catch {
     return EMPTY

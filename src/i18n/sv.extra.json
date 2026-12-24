@@ -1474,6 +1474,14 @@
       "metabolic": "Ämnesomsättning",
       "muscle": "Muskel, lever, njure"
     },
+    "self": {
+      "title": "Vilken post i laget är du?",
+      "body": "Det avgör vem dina hälsodata och återkallade samtycken hör till. Ditt svar gäller på alla dina enheter och kan inte ändras. Är du osäker, låt frågan stå öppen och hör med laget.",
+      "since": "skapad {{date}}",
+      "nobody": "Ingen av dem",
+      "confirm": "Spara svaret",
+      "failed": "Det gick inte: Servern kunde inte nås, eller så hör posten redan till någon annan. Inget har kopplats."
+    },
     "key": {
       "title": "Nyckel och andrakopia",
       "subtitle": "Totalsträckskrypterat — operatören kan inte läsa dessa uppgifter",

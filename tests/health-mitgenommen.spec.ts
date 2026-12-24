@@ -265,11 +265,16 @@ for (const [wie, dort] of LAGEN) {
       t.removeAthlete(id)
       await t.sync()
       const row = server.documents.find((d) => d.owner_id === TRAINER && d.athlete_id === id)!
-      server.stamp(Object.assign(row, { document: { ...(row.document as object), ...JSON.parse(JSON.stringify(person(id, 'Cem', { createdAt: '2026-10-01T07:00:00.000Z' }))) }, deleted_at: null }))
+      // Neu belegt hat sie eine ältere App: Die Datenbank lässt die Personenkennung dann offen (Migration `person_uid`).
+      server.stamp(Object.assign(row, { person_uid: null, schema_version: 57, document: { ...(row.document as object), ...JSON.parse(JSON.stringify(person(id, 'Cem', { createdAt: '2026-10-01T07:00:00.000Z' }))) }, deleted_at: null }))
       for (const x of [g, b]) {
         await wechsel(x)
         for (const c of x.conflicts) await x.decide(c, 'theirs')
         await wechsel(x)
+        // Ohne Personenkennung kann Cem jeder sein: Der Abgleich der Gesundheitsangaben ruht, bis jemand antwortet.
+        expect(x.k.nebenwege.selfUnknown()).toBe(true)
+        expect(await x.syncHealth(key)).toMatchObject({ ok: false, reason: 'self_unknown' })
+        expect(await x.k.chooseSelf(null)).toBe(true)
         await ok(x)
         const cem = x.data.athletes.find((a) => a.name === 'Cem')
         expect(cem?.health.labs ?? []).toEqual([])

@@ -1474,6 +1474,14 @@
       "metabolic": "Stofskifte",
       "muscle": "Muskel, lever, nyre"
     },
+    "self": {
+      "title": "Hvilken post i teamet er du?",
+      "body": "Det afgør, hvem dine sundhedsdata og tilbagetrukne samtykker hører til. Dit svar gælder på alle dine enheder og kan ikke ændres. Er du i tvivl, så lad spørgsmålet stå åbent og spørg teamet.",
+      "since": "oprettet {{date}}",
+      "nobody": "Ingen af dem",
+      "confirm": "Gem svaret",
+      "failed": "Det lykkedes ikke: Serveren kunne ikke nås, eller posten hører allerede til en anden. Intet er blevet tilknyttet."
+    },
     "key": {
       "title": "Nøgle og andenkopi",
       "subtitle": "Ende-til-ende-krypteret — operatøren kan ikke læse disse data",

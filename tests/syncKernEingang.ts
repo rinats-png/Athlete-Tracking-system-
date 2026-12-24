@@ -13,7 +13,7 @@ import { markEntriesGone } from '../src/lib/health/sync'
  * Was `syncKern.ts` vom Abgleich bündelt: der unveränderte Quelltext der App.
  * Kein Prüffall und kein Teil des Baus.
  */
-export { countPending, resolveConflict, syncOnce, takeBackDeletion, waitingForOwner } from '../src/lib/supabase/sync'
+export { chooseSelf, countPending, resolveConflict, syncOnce, takeBackDeletion, waitingForOwner } from '../src/lib/supabase/sync'
 export { claimStore, leaveDeletions, markAthleteDeleted, openTabFor, readSyncState, unmarkAthleteDeleted } from '../src/lib/supabase/syncState'
 export { aiConsentState, grantAiConsent, retryPendingWithdrawal, withdrawAiConsent } from '../src/lib/aiConsent'
 export * as nebenwege from './ausgehendEingang'

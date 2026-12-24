@@ -36,7 +36,7 @@ export function stripHealth(athlete: StoredAthlete): StoredAthlete {
  * Werten. Sie reisen nur in der Zeile ihres Tages, und dort nur mit Einwilligung. Das Feld fehlt ganz, statt leer zu sein.
  */
 export function stripSeries(athlete: StoredAthlete): StoredAthlete {
-  const { tage: _lists, ...rest } = athlete
+  const { tage: _lists, uid: _column, ...rest } = athlete
   return stripHealth({ ...rest, diary: [], workouts: [], decisions: [], meals: [], activities: [] } as unknown as StoredAthlete)
 }
 

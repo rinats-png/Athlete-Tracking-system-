@@ -74,6 +74,8 @@ export class FakeServer {
   dayLists = true
   /** Als wäre `delete_person` eingespielt (Migration B, B1). Massgeblich ist der SQL-Entwurf. `KYDON_OHNE_B=1`: überall ohne. */
   personRpc = !process.env.KYDON_OHNE_B
+  /** Als wäre `person_uid` eingespielt. `false`: Die Spalte fehlt. */
+  personUid = true
   /** Als wäre Stufe A des Serverschutzes eingespielt: Ein Dokument mit kleinerer Schemanummer als der gespeicherten wird still übergangen. */
   skipsStale = false
   /** Ebenso Stufe A: Was eine alte App an eine Zeile der neuen schreibt, wird daneben aufgehoben (`athlete_series_held`). `false`: Die Tabelle fehlt. */
@@ -151,6 +153,17 @@ export class FakeServer {
     if (this.settled.has(print) || this.held.some((h) => h.print === print)) return true
     this.held.push({ id: `00000000-0000-4000-9000-${String(this.held.length + this.settled.size + 1).padStart(12, '0')}`, owner_id: row.owner_id, athlete_id: row.athlete_id, kind: row.kind, entry_id: row.entry_id, day: incoming.day, payload: JSON.parse(JSON.stringify(incoming.payload)), device_id: incoming.device_id ?? '', held_at: this.now(), print })
     return true
+  }
+
+  /** Der Auslöser aus `person_uid`: einmal gesetzt, bleibt sie. Belegt eine ältere App einen Grabstein neu, gilt sie dort als unbekannt. */
+  private uidStands(row: Row, body: Row): boolean {
+    if (!this.personUid) return true
+    const revived = row.deleted_at != null && 'deleted_at' in body && body.deleted_at == null
+    if (revived && Number(body.schema_version ?? row.schema_version) < 58 && !('person_uid' in body)) body.person_uid = null
+    else if (row.person_uid != null && 'person_uid' in body && body.person_uid !== row.person_uid) return false
+    const uid = body.person_uid === undefined ? row.person_uid : body.person_uid
+    const lives = ('deleted_at' in body ? body.deleted_at : row.deleted_at) == null
+    return !(uid != null && lives && this.documents.some((d) => d !== row && d.owner_id === (row.owner_id ?? body.owner_id) && d.person_uid === uid && !d.deleted_at))
   }
 
   /** Das Räumen ist vermerkt: Reste, die nur noch in den Listen stehen, gehen (`series_clear_lists`). */
@@ -294,6 +307,10 @@ export class FakeServer {
     const filters = [...url.searchParams].filter(([k]) => !['select', 'order', 'limit', 'offset', 'on_conflict', 'columns'].includes(k))
     // Zeilenschutz: Fremdes fehlt still, wie beim echten Dienst.
     const own = table === this.health || table === this.shares
+    if (table === this.documents && !this.personUid) {
+      const asks = `${url.searchParams.get('select') ?? ''} ${filters.map(([key]) => key).join(' ')}`.includes('person_uid')
+      if (asks) return json(400, { code: '42703', message: 'column athlete_documents.person_uid does not exist' })
+    }
     const matches = (row: Row) =>
       (own ? row.owner_id === user || (table === this.shares && method === 'GET' && row.coach_id === user) : row.owner_id === undefined || this.mayUse(user, row.owner_id)) &&
       filters.every(([key, value]) => {
@@ -355,6 +372,7 @@ export class FakeServer {
     if (method === 'PATCH') {
       const stale = (row: Row) => this.skipsStale && table === this.documents && Number((body as Row).schema_version) < Number(row.schema_version)
       const rows = table.filter((row) => matches(row) && !stale(row))
+      if (table === this.documents && rows.some((row) => !this.uidStands(row, body as Row))) return json(409, { code: '23505', message: 'person_uid' })
       for (const row of rows) {
         // Wie der Auslöser athlete_document_tombstone: ein Grabstein leert Dokument und Zeitreihen.
         const buried = table === this.documents && (body as Row).deleted_at && row.deleted_at !== (body as Row).deleted_at
@@ -379,7 +397,8 @@ export class FakeServer {
         // `on conflict do nothing`: die vorhandene Zeile bleibt, und in der Antwort fehlt sie.
         if (found && (req.headers()['prefer'] ?? '').includes('ignore-duplicates')) continue
         if (found && table === this.series && this.holdsBack(found, incoming)) continue
-        const row = found ?? { deleted_at: null }
+        if (table === this.documents && !this.uidStands(found ?? {}, incoming)) return json(409, { code: '23505', message: 'person_uid' })
+        const row = found ?? { deleted_at: null, ...(table === this.documents && this.personUid ? { person_uid: null } : {}) }
         if (table === this.series) this.writeSeries(row, JSON.parse(JSON.stringify(incoming)) as Row, user, { fresh: !found, upsert: true })
         else this.stamp(Object.assign(row, JSON.parse(JSON.stringify(incoming))))
         if (table === this.consent) this.clearRest(row)

@@ -1474,6 +1474,14 @@
       "metabolic": "Stoffskifte",
       "muscle": "Muskel, lever, nyre"
     },
+    "self": {
+      "title": "Hvilken oppføring i laget er du?",
+      "body": "Det avgjør hvem helsedataene dine og tilbaketrukne samtykker hører til. Svaret gjelder på alle enhetene dine og kan ikke endres. Er du usikker, la spørsmålet stå åpent og hør med laget.",
+      "since": "opprettet {{date}}",
+      "nobody": "Ingen av dem",
+      "confirm": "Lagre svaret",
+      "failed": "Det gikk ikke: Serveren kunne ikke nås, eller oppføringen hører allerede til noen andre. Ingenting er tilknyttet."
+    },
     "key": {
       "title": "Nøkkel og andrekopi",
       "subtitle": "Ende-til-ende-kryptert — operatøren kan ikke lese disse dataene",

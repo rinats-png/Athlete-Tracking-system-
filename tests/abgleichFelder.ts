@@ -16,7 +16,7 @@
  */
 export const FELDER: Record<string, { geht?: string; nah?: string; bleibt?: string }> = {
   // `eintrag`: die Kennungen der Einträge (`domain/entryStamps.ts`). Zu Gesundheitsnahem bleiben sie mit ihm zurück.
-  '': { geht: 'eintrag{} id name isSelf diaryFields[] shareCheckins archived notes createdAt origins[]' },
+  '': { geht: 'eintrag{} id name isSelf diaryFields[] shareCheckins archived notes createdAt origins[]', bleibt: 'uid' },
   profile: { geht: 'eintrag{} firstName lastName sex birthDate heightCm maxHr locale unitSystem sport position weightClass maturityStage sportCategoryId disciplineId additionalDisciplineIds[] goalKey onboardingCompletedAt remindersEnabled reminderIntervalDays{} testGoals{} onboardingStep performanceLevel trainingAgeYears sessionsPerWeek dominantSide goal constraints', nah: 'restingHr' },
   'profile.competition': { geht: 'name on' },
   'profile.weeklyTarget': { geht: 'sessions loadAU' },

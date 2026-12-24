@@ -1474,6 +1474,14 @@
       "metabolic": "Stofwisseling",
       "muscle": "Spier, lever, nier"
     },
+    "self": {
+      "title": "Welke vermelding in het team ben jij?",
+      "body": "Dit bepaalt bij wie je gezondheidsgegevens en ingetrokken toestemmingen horen. Je antwoord geldt voor al je apparaten en kan niet worden gewijzigd. Weet je het niet zeker, laat de vraag dan open en vraag het na in het team.",
+      "since": "aangemaakt op {{date}}",
+      "nobody": "Geen van deze",
+      "confirm": "Antwoord opslaan",
+      "failed": "Dat lukte niet: de server was niet bereikbaar, of deze vermelding hoort al bij iemand anders. Er is niets toegewezen."
+    },
     "key": {
       "title": "Sleutel en tweede kopie",
       "subtitle": "End-to-end versleuteld — de beheerder kan deze gegevens niet lezen",

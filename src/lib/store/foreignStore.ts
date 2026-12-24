@@ -186,7 +186,7 @@ export function joinOlder(mine: StoredData, theirs: StoredData, at: string, seen
   const people = new Map<string, StoredAthlete>()
   for (const { from, area: name, entry } of kept) {
     if (!from) continue
-    const a = people.get(from.id) ?? { ...emptyAthlete(from.id), name: from.name, isSelf: from.isSelf, createdAt: from.createdAt, ...(from.origins ? { origins: from.origins } : {}), health: { ...emptyAthlete(from.id).health, consents: consents.get(from.id) ?? from.health.consents } }
+    const a = people.get(from.id) ?? { ...emptyAthlete(from.id), name: from.name, isSelf: from.isSelf, createdAt: from.createdAt, ...(from.origins ? { origins: from.origins } : {}), ...(from.uid ? { uid: from.uid } : {}), health: { ...emptyAthlete(from.id).health, consents: consents.get(from.id) ?? from.health.consents } }
     const area = LIST_AREAS.find((x) => x === name)
     const b = name === 'profile' || name === 'person' ? { ...a, profile: from.profile } : a
     people.set(from.id, area ? withList(a, area, [...listOf(a, area), entry]) : name === 'profile' ? b : { ...b, notes: from.notes, cockpit: from.cockpit, nutrition: from.nutrition, coachMaxAge: from.coachMaxAge, diaryFields: from.diaryFields, archived: from.archived })

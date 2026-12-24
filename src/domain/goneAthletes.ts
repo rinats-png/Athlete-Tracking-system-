@@ -1,4 +1,4 @@
-import { birthsOf, samePerson } from './birth'
+import { sameHere } from './birth'
 import type { StoredAthlete, StoredData, StoredTestDay } from '@/lib/store/localStore'
 import { emptyAthlete } from '@/lib/store/schema'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
@@ -60,18 +60,18 @@ const has = (store: StoredData, id: string) => store.athletes.some((a) => a.id =
 const bareOf = (a: StoredAthlete): StoredAthlete => {
   const blank = emptyAthlete(a.id)
   const { onboardingCompletedAt, sex, birthDate } = a.profile
-  return { ...blank, name: a.name, isSelf: a.isSelf, createdAt: a.createdAt, ...(a.origins ? { origins: a.origins } : {}), consent: a.consent, profile: { ...blank.profile, onboardingCompletedAt, sex, birthDate } }
+  return { ...blank, name: a.name, isSelf: a.isSelf, createdAt: a.createdAt, ...(a.origins ? { origins: a.origins } : {}), ...(a.uid ? { uid: a.uid } : {}), consent: a.consent, profile: { ...blank.profile, onboardingCompletedAt, sex, birthDate } }
 }
 
 /** Wer die Stelle der gewählten Person einnimmt, wenn es sie nicht mehr gibt: im eigenen Bereich das eigene Profil. */
 export const nextActive = (athletes: StoredAthlete[], role: StoredData['role']): string => ((role === 'solo' ? ownProfileOf(athletes) : null) ?? athletes.find((a) => !a.archived) ?? athletes[0]).id
 
 /**
- * Alte und neue Kennungen nach einem Schreibvorgang. Dieselbe Person ist, wer im selben Augenblick angelegt wurde und
+ * Alte und neue Kennungen nach einem Schreibvorgang. Dieselbe Person ist, wer dieselbe Personenkennung trägt, sonst: im selben Augenblick angelegt wurde und
  * gleich heisst, und nur, wenn das auf keiner Seite auf eine zweite passt. Sonst gilt sie als verschwunden, und die App fragt.
  */
 function renamedSince(gone: Gone, before: StoredData, after: StoredData): Record<string, string> {
-  const same = (a: StoredAthlete) => (b: StoredAthlete) => samePerson(a, birthsOf(b)) && a.name === b.name
+  const same = (a: StoredAthlete) => (b: StoredAthlete) => sameHere(a, b) && a.name === b.name
   const now: Record<string, string> = {}
   for (const a of before.athletes) {
     if (has(after, a.id) || isBlankPlaceholder(a) || before.athletes.filter(same(a)).length > 1) continue

@@ -1474,6 +1474,14 @@
       "metabolic": "Metabolism",
       "muscle": "Muscle, liver, kidney"
     },
+    "self": {
+      "title": "Which entry in the team are you?",
+      "body": "This decides who your health data and withdrawals of consent belong to. Your answer applies to all your devices and cannot be changed. If you are not sure, leave the question open and ask your team.",
+      "since": "created on {{date}}",
+      "nobody": "None of these",
+      "confirm": "Save answer",
+      "failed": "That did not work: the server could not be reached, or this entry already belongs to someone else. Nothing was assigned."
+    },
     "key": {
       "title": "Key and second copy",
       "subtitle": "End-to-end encrypted — the operator cannot read this data",

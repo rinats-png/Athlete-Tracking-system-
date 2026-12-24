@@ -18,7 +18,7 @@ test.beforeAll(async () => {
 })
 
 /** Als hätte eine alte Fassung die Dokumente geschrieben: Neuere fasst sie nicht an. */
-const vonAlterFassung = (s: KernServer) => { for (const d of s.documents) d.schema_version = 42 }
+const vonAlterFassung = (s: KernServer) => { for (const d of s.documents) Object.assign(d, { schema_version: 42, person_uid: null }) }
 const viele = (n: number) => Array.from({ length: n }, (_, i) => workout(`w-${String(i).padStart(4, '0')}`, `Training ${i}`))
 const titel = (a: StoredAthlete, id: string) => a.workouts.find((w) => w.id === id)?.title
 const imKonto = (s: KernServer, id: string) => s.series.filter((r) => r.entry_id === id && !r.deleted_at).map((r) => (r.payload as { title: string }).title)

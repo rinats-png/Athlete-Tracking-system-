@@ -1474,6 +1474,14 @@
       "metabolic": "Métabolisme",
       "muscle": "Muscle, foie, rein"
     },
+    "self": {
+      "title": "Quelle fiche de l'équipe est la tienne ?",
+      "body": "Cela détermine à qui sont rattachés tes données de santé et tes retraits de consentement. Ta réponse vaut pour tous tes appareils et ne peut pas être modifiée. En cas de doute, laisse la question ouverte et renseigne-toi auprès de l'équipe.",
+      "since": "créée le {{date}}",
+      "nobody": "Aucune de ces fiches",
+      "confirm": "Enregistrer la réponse",
+      "failed": "Cela n'a pas fonctionné : le serveur était injoignable, ou cette fiche appartient déjà à quelqu'un d'autre. Rien n'a été rattaché."
+    },
     "key": {
       "title": "Clé et seconde copie",
       "subtitle": "Chiffré de bout en bout — l'exploitant ne peut pas lire ces données",

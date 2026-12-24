@@ -24,7 +24,7 @@ import { MAX_SETS_PER_EXERCISE, MAX_SETS_PER_SESSION } from '@/domain/setLog'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 57
+export const CURRENT_SCHEMA_VERSION = 58
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -1942,6 +1942,8 @@ const athleteSchema = z.object({
   createdAt: isoDate,
   /** Weitere Anlagezeitpunkte derselben Person aus zusammengeführten Geräten (ab Version 57, `domain/birth.ts`). Fehlt, solange es nur einen gibt. */
   origins: z.array(isoDate).optional(),
+  /** Personenkennung, wie sie am Server steht (ab Version 58, `domain/birth.ts`). Fehlt, bis die Person im Konto ist, und bei Zeilen von früher. */
+  uid: z.string().min(1).max(80).optional().catch(undefined),
 })
 
 export const storedDataSchema = z.object({
@@ -2798,6 +2800,13 @@ export const MIGRATIONS: Migration[] = [
     describe: 'Eine Person behält alle Anlagezeitpunkte ihrer zusammengeführten Geräte (domain/birth.ts)',
     // Das Feld ist optional; bestehende Personen haben den einen, den sie tragen.
     run: (data: any) => ({ ...data, version: 57 }),
+  },
+  {
+    from: 57,
+    to: 58,
+    describe: 'Eine Person trägt ihre feste Kennung vom Server (domain/birth.ts)',
+    // Bestehende bekommen hier keine: Welche es ist, weiss nur das Konto. Sie kommt mit dem nächsten Abgleich.
+    run: (data: any) => ({ ...data, version: 58 }),
   },
 ]
 
