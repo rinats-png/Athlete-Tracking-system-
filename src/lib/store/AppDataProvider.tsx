@@ -93,6 +93,7 @@ import { NOBODY, aimedStore, begunFor, decided, departed, handedBack, heirOf, ow
 import { recallGone, rememberGone } from './goneMemory'
 import type { SyncTarget } from '@/lib/supabase/sync'
 import { markEntriesGone, mergeHealth, type IncomingHealth } from '@/lib/health/sync'
+import { birthsOf, samePerson } from '@/domain/birth'
 import { FOCUS_HARD_LIMIT } from '@/domain/trainingFocus'
 import { withTracking } from './trackedActions'
 import { isWindowOutdated } from '@/lib/pwaUpdate'
@@ -777,7 +778,7 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
         if (!own || abgebrochen || foreignHere() != null || isWriteLocked()) return
         const theirs = latest()
         // Keine gemeinsame Person: Dort wurde alles gelöscht und neu begonnen. Das bleibt so.
-        if (!own.athletes.some((a) => theirs.athletes.some((b) => a.id === b.id && a.createdAt === b.createdAt))) return
+        if (!own.athletes.some((a) => theirs.athletes.some((b) => a.id === b.id && samePerson(a, birthsOf(b))))) return
         // Was hier geladen wurde, ist schon der Stand der älteren Fassung: Bekannt ist davon nichts.
         const data = join(own, theirs, [])
         if (!data) return

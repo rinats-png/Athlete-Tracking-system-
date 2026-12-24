@@ -189,7 +189,7 @@ export class FakeServer {
         const [op, ...rest] = value.split('.')
         const arg = rest.join('.')
         // `spalte->>feld`: ein Feld in einer JSON-Spalte, als Text.
-        const [column, field] = key.split('->>')
+        const [column, field] = key.split(/->>?/)
         const there = field ? (row[column] as Row | null)?.[field] : row[key]
         if (isTime(key, there) && ['eq', 'neq', 'gt'].includes(op)) {
           const apart = micros(there) - micros(arg)
@@ -201,6 +201,8 @@ export class FakeServer {
         if (op === 'neq') return String(row[key]) !== arg
         if (op === 'is') return row[key] == null
         if (op === 'in') return arg.slice(1, -1).split(',').map((v) => v.replace(/^"|"$/g, '')).includes(String(row[key]))
+        // jsonb @> für eine Liste von Texten; fehlt das Feld, trifft es nicht.
+        if (op === 'cs') return Array.isArray(there) && (JSON.parse(arg) as unknown[]).every((v) => (there as unknown[]).includes(v))
         throw new Error(`Filter ${op} nicht nachgebildet`)
       })
     const single = (req.headers()['accept'] ?? '').includes('pgrst.object')
@@ -226,7 +228,10 @@ export class FakeServer {
       }
       const offset = Number(url.searchParams.get('offset') ?? 0)
       const limit = Math.min(Number(url.searchParams.get('limit') ?? this.maxRows), this.maxRows)
-      return answer(rows.slice(offset, offset + limit))
+      // `name:spalte->feld`: ein Feld aus einer JSON-Spalte unter eigenem Namen.
+      const named = (url.searchParams.get('select') ?? '').split(',').map((c) => /^\s*(\w+):(\w+)->(\w+)$/.exec(c)?.slice(1) ?? []).filter((c) => c.length > 0)
+      rows = rows.slice(offset, offset + limit)
+      return answer(named.length === 0 ? rows : rows.map((row) => ({ ...row, ...Object.fromEntries(named.map(([name, column, field]) => [name, (row[column] as Row | null)?.[field] ?? null])) })))
     }
 
     if (method === 'DELETE') {

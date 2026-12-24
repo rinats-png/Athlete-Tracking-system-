@@ -1,5 +1,6 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
 import { emptyAthlete, parseAthlete } from '@/lib/store/schema'
+import { birthsOf, joinBirths } from './birth'
 import {
   DELETIONS_KEEP,
   DOC_AREAS,
@@ -451,10 +452,10 @@ export function mergeDocuments(own: StoredAthlete, remote: StoredAthlete, base: 
 
   const audit = joinAudit(own.audit, remote.audit, options.auditKeep ?? 200)
   const insightState = joinInsights(own.insightState, remote.insightState)
-  const createdAt = own.createdAt < remote.createdAt ? own.createdAt : remote.createdAt
+  const born = joinBirths(own, birthsOf(remote))
   return {
-    local: { ...local, audit, insightState, createdAt, deletions: packMarks(localMarks.values(), open, docMark) },
-    server: { ...server, audit, insightState, createdAt, deletions: packMarks(serverMarks.values(), open) },
+    local: { ...local, audit, insightState, ...born, deletions: packMarks(localMarks.values(), open, docMark) },
+    server: { ...server, audit, insightState, ...born, deletions: packMarks(serverMarks.values(), open) },
     base: nextBase,
     conflicts,
   }

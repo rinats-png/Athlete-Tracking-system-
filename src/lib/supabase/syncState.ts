@@ -41,8 +41,8 @@ export interface SyncState {
    * `''`: niemand, `null`: nicht sicher bekannt, dann ruht der Gesundheitsabgleich (`healthSelf.ts`).
    */
   self: string | null
-  /** Dazu: wann sie angelegt wurde. Daran ist sie zu erkennen. */
-  born: string | null
+  /** Dazu: alle bekannten Zeitpunkte, zu denen sie angelegt wurde. Daran ist sie zu erkennen (`domain/birth.ts`). */
+  born: string[] | null
 }
 
 export interface LegacyState {
@@ -77,6 +77,12 @@ function legacyOf(parsed: Record<string, unknown>): LegacyState | null {
   }
 }
 
+/** Bis 24.12. stand hier ein einzelner Zeitpunkt. */
+function birthsIn(value: unknown): string[] | null {
+  const list = (Array.isArray(value) ? value : [value]).filter((v): v is string => typeof v === 'string' && v !== '')
+  return list.length > 0 ? list : null
+}
+
 export function readSyncState(): SyncState {
   try {
     const raw = localStorage.getItem(STATE_KEY)
@@ -90,7 +96,7 @@ export function readSyncState(): SyncState {
       legacy: legacyOf(parsed),
       halfway: parsed.halfway === true,
       self: text(parsed.self),
-      born: text(parsed.born),
+      born: birthsIn(parsed.born),
     }
   } catch {
     return EMPTY

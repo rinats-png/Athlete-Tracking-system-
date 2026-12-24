@@ -22,7 +22,7 @@ import { MERGE_ROOM } from '@/domain/listLimit'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 53
+export const CURRENT_SCHEMA_VERSION = 57
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -1891,6 +1891,8 @@ const athleteSchema = z.object({
   /** Löschmarken der Einträge dieses Athleten (ab Version 51). */
   deletions: deletionsSchema.default([]),
   createdAt: isoDate,
+  /** Weitere Anlagezeitpunkte derselben Person aus zusammengeführten Geräten (ab Version 57, `domain/birth.ts`). Fehlt, solange es nur einen gibt. */
+  origins: z.array(isoDate).optional(),
 })
 
 export const storedDataSchema = z.object({
@@ -2722,6 +2724,14 @@ export const MIGRATIONS: Migration[] = [
       version: 53,
       athletes: (data.athletes ?? []).map((athlete: any) => (Array.isArray(athlete?.health?.consents) ? { ...athlete, health: { ...athlete.health, consents: athlete.health.consents.map((c: any) => regranted(athlete.health, c)) } } : athlete)),
     }),
+  },
+  {
+    // 54 bis 56 sind auf anderen Zweigen vergeben. Beim Zusammenführen beginnt dieser Schritt bei 56.
+    from: 53,
+    to: 57,
+    describe: 'Eine Person behält alle Anlagezeitpunkte ihrer zusammengeführten Geräte (domain/birth.ts)',
+    // Das Feld ist optional; bestehende Personen haben den einen, den sie tragen.
+    run: (data: any) => ({ ...data, version: 57 }),
   },
 ]
 

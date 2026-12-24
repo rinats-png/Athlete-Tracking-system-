@@ -140,6 +140,8 @@ for (const [wie, dort] of LAGEN)
     else { await zurueck(g); expect(labs(g)).toEqual(['adas', 'zwei']) }
   })
 
+/** `KYDON_NAMEN=1`: Die Trainerin benennt zwischendurch um. */
+const MIT_NAMEN = process.env.KYDON_NAMEN === '1'
 const saat = Number(process.env.KYDON_SAAT ?? 1), laeufe = Number(process.env.KYDON_LAEUFE ?? 40)
 test(`TZ Zufall: zwei Geräte, Beitritt, Austritt, Löschen, Widerruf (${laeufe} Läufe ab ${saat})`, async () => {
   test.setTimeout(0)
@@ -152,25 +154,29 @@ test(`TZ Zufall: zwei Geräte, Beitritt, Austritt, Löschen, Widerruf (${laeufe}
     const weg: string[] = []
     const sag = (x: string) => weg.push(x)
     try {
-      const { server, g } = await vorher(LAGEN[w(2)][1]())
+      const { server, g, t } = await vorher(LAGEN[w(2)][1]())
       const b = await neuesGeraet(server); await wechsel(b); await ok(b)
       const G = [g, b], da = new Set(['adas', 'zwei']), tot = new Set<string>(), ihre = new Set<string>(), ihreTot = new Set<string>()
       let team = false, lfd = 0
-      const hat = (x: Geraet, name: string) => x.data.athletes.find((a) => a.name === name)
+      const hat = (x: Geraet, name: string) => x.data.athletes.find((a) => a.name.replace(/ M\.\d+$/, '') === name)
       for (let s = 0; s < 14; s++) {
-        const i = w(2), x = G[i], was = w(10), name = w(4) === 0 ? 'Trainerin' : 'Ada', p = hat(x, name)
-        if (was < 2) {
+        const i = w(2), x = G[i], was = w(MIT_NAMEN ? 12 : 10), name = w(4) === 0 ? 'Trainerin' : 'Ada', p = hat(x, name)
+        if (was >= 10) {
+          // Die Trainerin benennt um, wen sie im Team sieht.
+          await t.sync(); const dort = hat(t, name)
+          if (dort) { const neu = `${name} M.${lfd++}`; t.edit(dort.id, () => ({ name: neu })); await t.sync(); sag(`umbenannt ${neu}`) }
+        } else if (was < 2) {
           const wahl = w(3) ? 'carry' : 'keep'
           team = !team; server.pools[USER] = team ? TRAINER : USER
           if (team) { x.speicher.setItem('kydon.team.carry', wahl); sag(`beitritt ${i} ${wahl}`) } else sag('austritt')
           await wechsel(x)
         } else if (was < 4 && p) {
           const id = `neu-${n}-${lfd++}`
-          if (!p.health.consents.some((c) => !c.withdrawnAt)) tut(x, (h) => grantConsent(h, 'lab', now()), name)
-          tut(x, (h) => ({ ...h, labs: [...h.labs, lab(id)] }), name); (name === 'Ada' ? da : ihre).add(id); sag(`${name} + ${id} auf ${i}`)
+          if (!p.health.consents.some((c) => !c.withdrawnAt)) tut(x, (h) => grantConsent(h, 'lab', now()), p.name)
+          tut(x, (h) => ({ ...h, labs: [...h.labs, lab(id)] }), p.name); (name === 'Ada' ? da : ihre).add(id); sag(`${name} + ${id} auf ${i}`)
         } else if (was < 6 && p?.health.labs.length) {
           const id = p.health.labs[w(p.health.labs.length)].id
-          tut(x, (h) => ({ ...h, labs: h.labs.filter((l) => l.id !== id) }), name); (name === 'Ada' ? tot : ihreTot).add(id); geloescht++; sag(`${name} - ${id} auf ${i}`)
+          tut(x, (h) => ({ ...h, labs: h.labs.filter((l) => l.id !== id) }), p.name); (name === 'Ada' ? tot : ihreTot).add(id); geloescht++; sag(`${name} - ${id} auf ${i}`)
         } else if (was < 8) { sag(`gesund ${i}`); await x.syncHealth(key) } else { sag(`sync ${i}`); await x.sync() }
         await pause()
       }
@@ -189,7 +195,7 @@ test(`TZ Zufall: zwei Geräte, Beitritt, Austritt, Löschen, Widerruf (${laeufe}
       const x = [G[w(2)], ...G].find((y) => hat(y, 'Ada'))
       if (x && hat(x, 'Ada')!.health.consents.some((c) => !c.withdrawnAt)) {
         if (team) imTeamWiderrufen++
-        await pause(); widerruft(x); sag(`widerruf auf ${G.indexOf(x)}`); await ruhe()
+        await pause(); tut(x, (h) => withdrawConsent(h, 'lab', now()), hat(x, 'Ada')!.name); sag(`widerruf auf ${G.indexOf(x)}`); await ruhe()
         if (w(2)) { server.pools[USER] = USER; sag('heim'); await ruhe() }
         for (const id of da) if (await aufServer(server, key, id)) rot.push(`${n} WIDERRUF ohne Wirkung ${id} | ${weg.join(', ')}`)
         for (const [i, y] of G.entries()) if (hat(y, 'Ada')?.health.labs.length) rot.push(`${n} WIDERRUF kam zurück auf ${i} | ${weg.join(', ')}`)
