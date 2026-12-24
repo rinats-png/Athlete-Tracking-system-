@@ -717,7 +717,9 @@
       "people_one": "{{count}} persona",
       "people_other": "{{count}} personas",
       "mixedAxes": "La selección incluye deportes distintos: se compara en los ejes generales."
-    }
+    },
+    "deleteTeamOwner": "Puedes borrar personas definitivamente en la gestión del equipo, más abajo.",
+    "deleteTeamMember": "Solo el propietario puede borrar personas del equipo, en la gestión del equipo. Aquí puedes archivarlas."
   },
   "profile": {
     "title": "Perfil",
@@ -1476,11 +1478,15 @@
     },
     "self": {
       "title": "¿Qué registro del equipo es el tuyo?",
-      "body": "De esto depende a quién se asignan tus datos de salud y tus retiradas de consentimiento. Tu respuesta vale para todos tus dispositivos y no se puede cambiar. Si no tienes certeza, deja la pregunta abierta y consúltalo con el equipo.",
+      "body": "De esto depende a quién se asignan tus datos de salud y tus retiradas de consentimiento. Tu respuesta vale en este dispositivo y puedes corregirla más adelante. Si no tienes certeza, deja la pregunta abierta y consúltalo con el equipo.",
       "since": "creado el {{date}}",
       "nobody": "Ninguno de ellos",
       "confirm": "Guardar respuesta",
-      "failed": "No ha funcionado: no se pudo contactar con el servidor o este registro ya pertenece a otra persona. No se ha asignado nada."
+      "failed": "No ha funcionado: no se pudo contactar con el servidor o este registro ya pertenece a otra persona. No se ha asignado nada.",
+      "is": "Tu registro en el equipo: {{name}}",
+      "isNobody": "En el equipo no hay ningún registro tuyo.",
+      "wrong": "No es correcto",
+      "wrongHint": "Si no es correcto, KYDON pausa la sincronización de tus datos de salud y vuelve a preguntar. Lo que hay en este dispositivo se conserva: con tu respuesta pasa al registro correcto o a tu perfil como copia. Comprueba después si algo pertenece a otra persona. Los demás dispositivos se corrigen en cada uno."
     },
     "key": {
       "title": "Clave y segunda copia",
@@ -1771,7 +1777,10 @@
     },
     "selfNotice": "Tu propio perfil forma parte de los datos del equipo: los entrenadores del equipo ven tus datos de rendimiento.",
     "selfConfirm": "Quiero compartirlo.",
-    "selfCarry": "Si llevas tus datos, el equipo también verá tu propio perfil."
+    "selfCarry": "Si llevas tus datos, el equipo también verá tu propio perfil.",
+    "removeTitle": "Borrar personas definitivamente",
+    "removeHint": "Solo tú, como propietario, puedes borrar personas de los datos del equipo. Para ocultar a alguien basta con el archivo.",
+    "removePick": "Elegir persona"
   },
   "metric": {
     "algorithm": "Cálculo: {{algorithm}} · versión {{version}}",

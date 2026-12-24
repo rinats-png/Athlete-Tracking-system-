@@ -58,10 +58,10 @@ export function ConflictList({ conflicts, busy, onChoose }: { conflicts: Conflic
             {more && <p className="mt-1 text-ink-secondary">{t('sync.otherDiffer')}</p>}
             <div className="mt-3 flex flex-wrap gap-2">
               <Button type="button" size="sm" variant="outline" disabled={busy} data-testid="conflict-keep-local" onClick={() => onChoose(c, 'mine')}>
-                {t('sync.keepMine')}
+                {t(older ? 'syncAttention.drop' : 'sync.keepMine')}
               </Button>
               <Button type="button" size="sm" variant="outline" disabled={busy} data-testid="conflict-keep-server" onClick={() => onChoose(c, 'theirs')}>
-                {t('sync.keepTheirs')}
+                {t(older ? 'syncAttention.take' : 'sync.keepTheirs')}
               </Button>
               {canKeepBoth(c, mine) && (
                 <Button type="button" size="sm" variant="outline" disabled={busy} data-testid="conflict-keep-both" onClick={() => onChoose(c, 'both')}>

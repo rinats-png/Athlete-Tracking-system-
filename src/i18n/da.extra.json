@@ -717,7 +717,9 @@
       "people_one": "{{count}} person",
       "people_other": "{{count}} personer",
       "mixedAxes": "Udvalget omfatter forskellige sportsgrene, så der sammenlignes på de generelle akser."
-    }
+    },
+    "deleteTeamOwner": "Du kan slette personer permanent i teamadministrationen længere nede.",
+    "deleteTeamMember": "Kun ejeren kan slette personer i teamet, i teamadministrationen. Du kan arkivere dem her."
   },
   "profile": {
     "title": "Profil",
@@ -1476,11 +1478,15 @@
     },
     "self": {
       "title": "Hvilken post i teamet er du?",
-      "body": "Det afgør, hvem dine sundhedsdata og tilbagetrukne samtykker hører til. Dit svar gælder på alle dine enheder og kan ikke ændres. Er du i tvivl, så lad spørgsmålet stå åbent og spørg teamet.",
+      "body": "Det afgør, hvem dine sundhedsdata og tilbagetrukne samtykker hører til. Dit svar gælder på denne enhed, og du kan rette det senere. Er du i tvivl, så lad spørgsmålet stå åbent og spørg teamet.",
       "since": "oprettet {{date}}",
       "nobody": "Ingen af dem",
       "confirm": "Gem svaret",
-      "failed": "Det lykkedes ikke: Serveren kunne ikke nås, eller posten hører allerede til en anden. Intet er blevet tilknyttet."
+      "failed": "Det lykkedes ikke: Serveren kunne ikke nås, eller posten hører allerede til en anden. Intet er blevet tilknyttet.",
+      "is": "Din post i teamet: {{name}}",
+      "isNobody": "Der er ingen post for dig i teamet.",
+      "wrong": "Det passer ikke",
+      "wrongHint": "Passer det ikke, sætter KYDON synkroniseringen af dine helbredsdata på pause og spørger igen. Det, der ligger på denne enhed, bliver bevaret: Med dit svar flytter det til den rigtige post eller til profilen som sikkerhedskopi. Se bagefter efter, om noget af det hører til en anden. Andre enheder skal du selv rette dér."
     },
     "key": {
       "title": "Nøgle og andenkopi",
@@ -1771,7 +1777,10 @@
     },
     "selfNotice": "Din egen profil hører til holdets data: trænere på holdet kan se dine egne præstationsdata.",
     "selfConfirm": "Jeg vil dele det.",
-    "selfCarry": "Tager du dine data med, kan holdet også se din egen profil."
+    "selfCarry": "Tager du dine data med, kan holdet også se din egen profil.",
+    "removeTitle": "Slet personer permanent",
+    "removeHint": "Kun du som ejer kan slette personer fra teamets data. Vil du bare skjule nogen, er arkivet nok.",
+    "removePick": "Vælg person"
   },
   "metric": {
     "algorithm": "Beregning: {{algorithm}} · version {{version}}",

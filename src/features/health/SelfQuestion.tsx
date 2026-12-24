@@ -5,19 +5,21 @@ import { useLocale } from '@/features/shared/useLocale'
 import { formatDate } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { selfCandidates } from '@/lib/supabase/healthSelf'
-import { chooseSelf } from '@/lib/supabase/sync'
+import { teamPool } from '@/lib/supabase/healthRowId'
+import { readSyncState } from '@/lib/supabase/syncState'
+import { chooseSelf, disputeSelf } from '@/lib/supabase/sync'
 
 const NOBODY = ' '
 
 /**
  * «Welcher Eintrag im Team bist du?», solange es nicht belegt ist (`healthSelf.ts`). Vorausgewählt ist nichts, und es steht
- * auch nirgends eine Vermutung: Die Antwort legt fest, wem Befunde und Widerrufe gehören, und gilt danach auf jedem Gerät.
+ * auch nirgends eine Vermutung: Die Antwort legt fest, wem Befunde und Widerrufe gehören. Sie lässt sich berichtigen (`SelfStands`).
  */
 export function SelfQuestion({ busy, answered }: { busy: boolean; answered: () => void }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const name = useId()
-  const { store } = useAppData()
+  const { store, syncTarget } = useAppData()
   const [chosen, setChosen] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -25,7 +27,7 @@ export function SelfQuestion({ busy, answered }: { busy: boolean; answered: () =
   const send = async () => {
     setSending(true)
     setFailed(false)
-    const done = await chooseSelf(chosen === NOBODY ? null : chosen).catch(() => false)
+    const done = await chooseSelf(syncTarget, chosen === NOBODY ? null : chosen).catch(() => false)
     setSending(false)
     setFailed(!done)
     if (done) answered()
@@ -49,5 +51,34 @@ export function SelfQuestion({ busy, answered }: { busy: boolean; answered: () =
         {t('health.self.confirm')}
       </Button>
     </fieldset>
+  )
+}
+
+/** Als wer man im Team geführt wird, und der Weg, das zu bestreiten. Danach steht die Frage wieder da, und bis zur Antwort ruht der Abgleich. */
+export function SelfStands({ busy, disputed }: { busy: boolean; disputed: () => void }) {
+  const { t } = useTranslation()
+  const { store } = useAppData()
+  const [failed, setFailed] = useState(false)
+  if (!teamPool()) return null
+  const { self } = readSyncState()
+  const name = self ? store.athletes.find((a) => a.id === self)?.name : undefined
+  return (
+    <div className="space-y-1 border border-line p-3" data-testid="health-self-stands">
+      <p className="text-[12px] text-ink">{self ? t('health.self.is', { name: name || '—' }) : t('health.self.isNobody')}</p>
+      <p className="text-[12px] text-ink-muted">{t('health.self.wrongHint')}</p>
+      {failed && <p role="alert" className="text-[12px] text-ink">{t('syncAttention.held')}</p>}
+      <Button
+        type="button"
+        size="sm"
+        variant="outline"
+        disabled={busy}
+        onClick={() => {
+          setFailed(false)
+          void disputeSelf().catch(() => false).then((done) => (done ? disputed() : setFailed(true)))
+        }}
+      >
+        {t('health.self.wrong')}
+      </Button>
+    </div>
   )
 }

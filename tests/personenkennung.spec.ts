@@ -91,8 +91,10 @@ test('Von früher im Team: Nichts wird geraten, auch nicht aus Name und Zeitpunk
   expect(await b.syncHealth(key)).toMatchObject({ ok: false, reason: 'self_unknown' })
   expect(server.health).toEqual(vorher)
   expect(b.data.athletes.flatMap((a) => a.health.labs)).toEqual([])
-  expect(await b.k.chooseSelf('x1')).toBe(true)
-  expect(zeile(server, TRAINER, 'x1')!.person_uid).toBe(zeile(server, USER, 'athlete-1')!.person_uid)
+  expect(await b.binIch('x1')).toBe(true)
+  // Eine Antwort schreibt keine Kennung: Sie liesse sich nicht zurücknehmen (Betreiberentscheidung 2 vom 24.12.).
+  expect(zeile(server, TRAINER, 'x1')!.person_uid).toBeNull()
+  expect(zeile(server, USER, 'athlete-1')!.person_uid).toBeNull()
   expect(zeile(server, TRAINER, 'x2')!.person_uid).toBeNull()
   await lauf(b)
   expect((await b.syncHealth(key)).ok).toBe(true)
@@ -102,9 +104,11 @@ test('Von früher im Team: Nichts wird geraten, auch nicht aus Name und Zeitpunk
   tut(b, 'Ada', (h) => withdrawConsent(h, 'lab', now()))
   for (let i = 0; i < 2; i++) expect((await b.syncHealth(key)).ok).toBe(true)
   expect(await aufServer(server, key, 'adas')).toBe(false)
-  // Ein weiteres Gerät findet sie jetzt von selbst.
+  // Ein weiteres Gerät rät nicht: Es hält an und fragt selbst.
   const c = await neu(server, USER)
   await lauf(c)
+  expect(await c.syncHealth(key)).toMatchObject({ ok: false, reason: 'self_unknown' })
+  expect(await c.binIch('x1')).toBe(true)
   expect((await c.syncHealth(key)).ok).toBe(true)
   expect(c.k.nebenwege.selfUnknown()).toBe(false)
 })
@@ -113,9 +117,9 @@ test('Eine Antwort, die der Kennung widerspricht oder nicht ankommt, ordnet nich
   const { server, b } = await vonFrueher()
   zeile(server, TRAINER, 'x2')!.person_uid = 'uid-von-cem'
   zeile(server, USER, 'athlete-1')!.person_uid = 'uid-von-ada'
-  expect(await b.k.chooseSelf('x2')).toBe(false)
+  expect(await b.binIch('x2')).toBe(false)
   b.plan = (_n, _m, url) => (url.includes('athlete_documents') ? 500 : undefined)
-  expect(await b.k.chooseSelf('x1')).toBe(false)
+  expect(await b.binIch('x1')).toBe(false)
   b.plan = null
   expect(zeile(server, TRAINER, 'x1')!.person_uid).toBeNull()
   expect(await b.syncHealth(key)).toMatchObject({ ok: false, reason: 'self_unknown' })

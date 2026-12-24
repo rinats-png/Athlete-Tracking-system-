@@ -717,7 +717,9 @@
       "people_one": "{{count}} persoon",
       "people_other": "{{count}} personen",
       "mixedAxes": "De selectie bevat verschillende sporten: vergeleken wordt op de algemene assen."
-    }
+    },
+    "deleteTeamOwner": "Personen definitief verwijderen kan hieronder in het teambeheer.",
+    "deleteTeamMember": "Alleen de eigenaar kan personen in het team verwijderen, in het teambeheer. Archiveren kun je ze hier."
   },
   "profile": {
     "title": "Profiel",
@@ -1476,11 +1478,15 @@
     },
     "self": {
       "title": "Welke vermelding in het team ben jij?",
-      "body": "Dit bepaalt bij wie je gezondheidsgegevens en ingetrokken toestemmingen horen. Je antwoord geldt voor al je apparaten en kan niet worden gewijzigd. Weet je het niet zeker, laat de vraag dan open en vraag het na in het team.",
+      "body": "Dit bepaalt bij wie je gezondheidsgegevens en ingetrokken toestemmingen horen. Je antwoord geldt op dit apparaat en je kunt het later corrigeren. Weet je het niet zeker, laat de vraag dan open en vraag het na in het team.",
       "since": "aangemaakt op {{date}}",
       "nobody": "Geen van deze",
       "confirm": "Antwoord opslaan",
-      "failed": "Dat lukte niet: de server was niet bereikbaar, of deze vermelding hoort al bij iemand anders. Er is niets toegewezen."
+      "failed": "Dat lukte niet: de server was niet bereikbaar, of deze vermelding hoort al bij iemand anders. Er is niets toegewezen.",
+      "is": "Jouw vermelding in het team: {{name}}",
+      "isNobody": "In het team is er geen vermelding voor jou.",
+      "wrong": "Dit klopt niet",
+      "wrongHint": "Klopt dit niet, dan pauzeert KYDON de synchronisatie van je gezondheidsgegevens en vraagt het opnieuw. Wat op dit apparaat staat, blijft bewaard: met je antwoord gaat het naar de juiste vermelding, of als back-up naar je profiel. Kijk daarna of er iets bij zit dat van iemand anders is. Andere apparaten corrigeer je daar zelf."
     },
     "key": {
       "title": "Sleutel en tweede kopie",
@@ -1771,7 +1777,10 @@
     },
     "selfNotice": "Je eigen profiel hoort bij de gegevens van het team: trainers in het team zien je eigen prestatiegegevens.",
     "selfConfirm": "Ik wil dit delen.",
-    "selfCarry": "Neem je je gegevens mee, dan ziet het team ook je eigen profiel."
+    "selfCarry": "Neem je je gegevens mee, dan ziet het team ook je eigen profiel.",
+    "removeTitle": "Personen definitief verwijderen",
+    "removeHint": "Alleen jij als eigenaar kunt personen uit de teamgegevens verwijderen. Om iemand te verbergen is het archief genoeg.",
+    "removePick": "Persoon kiezen"
   },
   "metric": {
     "algorithm": "Berekening: {{algorithm}} · versie {{version}}",

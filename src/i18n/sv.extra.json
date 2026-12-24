@@ -717,7 +717,9 @@
       "people_one": "{{count}} person",
       "people_other": "{{count}} personer",
       "mixedAxes": "Urvalet innehåller olika idrotter, så jämförelsen görs på de allmänna axlarna."
-    }
+    },
+    "deleteTeamOwner": "Du kan radera personer permanent i laghanteringen längre ned.",
+    "deleteTeamMember": "Bara ägaren kan radera personer i laget, i laghanteringen. Du kan arkivera dem här."
   },
   "profile": {
     "title": "Profil",
@@ -1476,11 +1478,15 @@
     },
     "self": {
       "title": "Vilken post i laget är du?",
-      "body": "Det avgör vem dina hälsodata och återkallade samtycken hör till. Ditt svar gäller på alla dina enheter och kan inte ändras. Är du osäker, låt frågan stå öppen och hör med laget.",
+      "body": "Det avgör vem dina hälsodata och återkallade samtycken hör till. Ditt svar gäller på den här enheten och du kan rätta det senare. Är du osäker, låt frågan stå öppen och hör med laget.",
       "since": "skapad {{date}}",
       "nobody": "Ingen av dem",
       "confirm": "Spara svaret",
-      "failed": "Det gick inte: Servern kunde inte nås, eller så hör posten redan till någon annan. Inget har kopplats."
+      "failed": "Det gick inte: Servern kunde inte nås, eller så hör posten redan till någon annan. Inget har kopplats.",
+      "is": "Din post i laget: {{name}}",
+      "isNobody": "Det finns ingen post för dig i laget.",
+      "wrong": "Det stämmer inte",
+      "wrongHint": "Stämmer det inte pausar KYDON synkroniseringen av dina hälsodata och frågar igen. Det som finns på den här enheten finns kvar: med ditt svar flyttas det till rätt post eller till profilen som säkerhetskopia. Kontrollera sedan om något av det hör till någon annan. Andra enheter rättar du där."
     },
     "key": {
       "title": "Nyckel och andrakopia",
@@ -1771,7 +1777,10 @@
     },
     "selfNotice": "Din egen profil ingår i lagets data: tränare i laget kan se dina egna prestationsdata.",
     "selfConfirm": "Jag vill dela det.",
-    "selfCarry": "Tar du med dina data ser laget även din egen profil."
+    "selfCarry": "Tar du med dina data ser laget även din egen profil.",
+    "removeTitle": "Radera personer permanent",
+    "removeHint": "Bara du som ägare kan radera personer ur lagets data. Vill du bara dölja någon räcker arkivet.",
+    "removePick": "Välj person"
   },
   "metric": {
     "algorithm": "Beräkning: {{algorithm}} · version {{version}}",

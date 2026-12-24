@@ -1,11 +1,13 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { birthsIn, type Born } from '@/domain/birth'
-import { newId, type StoredAthlete } from '@/lib/store/localStore'
+import { birthsIn, birthsOf, type Born } from '@/domain/birth'
+import { emptyHealth, joinHealth } from '@/domain/moveHealth'
+import { newId, type StoredAthlete, type StoredData } from '@/lib/store/localStore'
+import { keepUnsent } from '@/lib/store/unsent'
 import { FIRST, standing, teamPool } from './healthRowId'
 import { claimUid, lacksUid, uidOf } from './personUid'
 import { storedUser } from './session'
 import { readSyncBase } from './syncBase'
-import { readSyncState, writeSyncState } from './syncState'
+import { printOf, readSyncState, writeSyncState } from './syncState'
 
 /**
  * Wer im Team die eigene erste Person ist (`SyncState.self`).
@@ -14,8 +16,11 @@ import { readSyncState, writeSyncState } from './syncState'
  * dieselbe wie im eigenen Konto. Verglichen wird nichts sonst, kein Zeitpunkt und kein Name.
  *
  * FRÜHER MITGENOMMENE tragen keine. Steht im Team jemand ohne Kennung, kann es die eigene Person sein, und aus den Daten
- * ist es nicht zu belegen: Dann ruht der Gesundheitsabgleich, und das Gesundheitsprofil fragt (`answerSelf`). Die Antwort
- * schreibt die Kennung an beide Zeilen; andere Geräte finden sie danach von selbst.
+ * ist es nicht zu belegen: Dann ruht der Gesundheitsabgleich, und das Gesundheitsprofil fragt (`answerSelf`).
+ *
+ * DIE ANTWORT IST NIE ENDGÜLTIG: Sie steht nur auf diesem Gerät und schreibt keine Kennung, denn die liesse sich nicht
+ * zurücknehmen. Wer sie bestreitet (`disputeSelf`), hält den Gesundheitsabgleich an und antwortet neu. Für alle Geräte
+ * gilt sie erst, wenn der Server die Zuordnung führt (docs/sprint/SERVERVERTRAG-ZUORDNUNG.md).
  *
  * VOR JEDEM LAUF NACHGESEHEN: Unter ihrer Kennung kann inzwischen jemand
  * anderes stehen, und das Gerät, das den Bestand mitnimmt, kommt vielleicht erst
@@ -30,22 +35,23 @@ export type SelfLook = 'ok' | 'failed' | 'unsure'
 export async function findSelf(supabase: SupabaseClient, uid: string, read: () => { athletes: StoredAthlete[] }): Promise<SelfLook> {
   const pool = teamPool()
   if (!pool) return 'ok'
+  if (readSyncState().selfWrong) return 'unsure'
   dropWrongSelf(read().athletes)
-  const { self, selfUid, selfNobody } = readSyncState()
+  const { self, selfUid, selfNobody, selfNot } = readSyncState()
   if (self && read().athletes.some((a) => a.id === self)) return 'ok'
   const before = standing()
-  const found = await look(supabase, uid, pool, selfUid, selfNobody, self === '')
+  const found = await look(supabase, uid, pool, selfUid, selfNobody, self === '', selfNot)
   if (storedUser()?.id !== uid || standing() !== before || found === 'failed') return 'failed'
   const next = found === 'unsure' ? { self: null, selfUid } : found
   if (next.self !== self || next.selfUid !== selfUid) writeSyncState({ ...readSyncState(), ...next })
   return found === 'unsure' ? 'unsure' : 'ok'
 }
 
-async function look(supabase: SupabaseClient, me: string, pool: string, known: string | null, nobody: boolean, settled: boolean): Promise<{ self: string; selfUid: string | null } | 'failed' | 'unsure'> {
+async function look(supabase: SupabaseClient, me: string, pool: string, known: string | null, nobody: boolean, settled: boolean, not: string | null): Promise<{ self: string; selfUid: string | null } | 'failed' | 'unsure'> {
   const own = await uidOf(supabase, me, FIRST)
   if (!own.ok && own.why === 'failed') return 'failed'
   const selfUid = known ?? (own.ok && !own.gone ? own.value : null)
-  if (selfUid) {
+  if (selfUid && selfUid !== not) {
     const self = await namedInTeam(supabase, pool, selfUid)
     if (self == null) return 'failed'
     if (self) return { self, selfUid }
@@ -76,46 +82,75 @@ async function look(supabase: SupabaseClient, me: string, pool: string, known: s
 }
 
 /** Ruht der Gesundheitsabgleich, weil im Team offen ist, wer die eigene Person ist? Der Bildschirm fragt dann. */
-export const selfUnknown = (): boolean => teamPool() != null && readSyncState().self == null
+export const selfUnknown = (): boolean => teamPool() != null && (readSyncState().self == null || readSyncState().selfWrong)
 
 /** Wer es sein kann: wer im Team schon steht (Ungesendetes kann noch eine andere Kennung bekommen) und keine Personenkennung trägt; ohne solche jeder. */
 export function selfCandidates<T extends Born & { id: string }>(athletes: T[]): T[] {
   const base = readSyncBase()
   const there = athletes.filter((a) => base?.pool === teamPool() && base?.documents[a.id])
   const unclear = there.filter((a) => !a.uid)
-  return unclear.length > 0 ? unclear : there
+  // Wer die Zuordnung bestreitet, wählt unter allen.
+  return unclear.length > 0 && !readSyncState().selfWrong ? unclear : there
+}
+
+/** Was hiervon am Bestand zu tun ist (`SyncTarget`). */
+interface Store {
+  read: () => StoredData
+  write: (next: StoredData) => boolean
 }
 
 /**
- * Die Antwort auf diese Frage; `null`: niemand davon. Erst wenn die Kennung an beiden Zeilen steht, gilt sie. `false`: Das
- * ging nicht, oder dort steht belegt jemand anderes. Dann bleibt die Frage offen.
+ * Die Antwort auf diese Frage; `null`: niemand davon. `false`: Das ging nicht, oder dort steht belegt jemand anderes. Dann
+ * bleibt die Frage offen. An den Server geht nichts als eine fehlende Kennung der eigenen Zeile im eigenen Konto.
+ *
+ * WAR SIE BESTRITTEN, lagen die eigenen Gesundheitsangaben auf diesem Gerät bei jemand anderem. Sie gehen mit der Antwort
+ * zum richtigen Eintrag; bei «niemand davon» kommen sie als Sicherung ins Profil, denn hier steht dann niemand, zu dem sie
+ * gehören. Im eigenen Konto ändert sich nichts.
  */
-export async function answerSelf(supabase: SupabaseClient, me: string, athleteId: string | null): Promise<boolean> {
+export async function answerSelf(supabase: SupabaseClient, me: string, store: Store, athleteId: string | null): Promise<boolean> {
   const pool = teamPool()
   if (!pool || storedUser()?.id !== me) return false
   const before = standing()
   const here = () => storedUser()?.id === me && standing() === before
+  const { selfWrong, self, selfUid, selfNot } = readSyncState()
+  if (selfWrong && self && athleteId === self) {
+    writeSyncState({ ...readSyncState(), selfWrong: false })
+    return true
+  }
+  const wrong = selfWrong && self ? store.read().athletes.find((a) => a.id === self) : undefined
+  // Belegt durch die Kennung und trotzdem falsch: Sie gilt für diese Frage nicht mehr.
+  const not = selfWrong && self && selfUid ? selfUid : selfNot
   if (athleteId == null) {
-    writeSyncState({ ...readSyncState(), self: '', selfNobody: true })
+    if (wrong && carriesHealth(wrong)) {
+      const at = new Date().toISOString()
+      const data = { ...store.read(), athletes: [wrong], testDays: [], deletions: [], activeAthleteId: wrong.id }
+      if (!(await keepUnsent({ at, count: 1, user: me, owner: printOf(me) }, data)) || !here()) return false
+    }
+    if (!settle(store, { self: '', selfNobody: true, selfWrong: false, selfNot: not, selfSince: null }, wrong, null)) return false
     // Damit die Frage auf den anderen Geräten ausbleibt, wo sonst nichts unklar ist. Misslingt es, fragen sie auch.
     await claimUid(supabase, me, me, FIRST, newId())
     return true
   }
   const [own, there] = [await uidOf(supabase, me, FIRST), await uidOf(supabase, pool, athleteId)]
-  if (!there.ok || there.gone || (!own.ok && own.why !== 'missing')) return false
-  const mine = own.ok && !own.gone ? own : null
-  if (mine?.value && there.value && mine.value !== there.value) return false
-  let uid = mine?.value ?? there.value ?? newId()
-  if (!here()) return false
-  if (mine && !mine.value) {
-    const claimed = await claimUid(supabase, me, me, FIRST, uid)
-    if (!claimed || (there.value && claimed !== there.value)) return false
-    uid = claimed
-  }
-  if (!there.value && (!here() || (await claimUid(supabase, me, pool, athleteId, uid)) !== uid)) return false
-  if (!here()) return false
-  writeSyncState({ ...readSyncState(), self: athleteId, selfUid: uid, selfNobody: false, selfLoose: !own.ok })
-  return true
+  if (!there.ok || there.gone || (!own.ok && own.why !== 'missing') || !here()) return false
+  const chosen = store.read().athletes.find((a) => a.id === athleteId)
+  const mine = own.ok && !own.gone ? own.value : null
+  if (!chosen || (mine && there.value && mine !== there.value)) return false
+  return settle(store, { self: athleteId, selfUid: there.value, selfNobody: false, selfWrong: false, selfNot: there.value === not ? null : not, selfSince: there.value ? null : chosen.createdAt, selfLoose: false }, wrong, chosen)
+}
+
+const carriesHealth = (a: StoredAthlete): boolean => JSON.stringify({ ...a.health, updatedAt: null }) !== JSON.stringify(emptyHealth())
+
+/** Antwort und Bestand gehören zusammen: Geht das eine nicht, bleibt auch das andere. */
+function settle(store: Store, answer: Partial<ReturnType<typeof readSyncState>>, from: StoredAthlete | undefined, to: StoredAthlete | null): boolean {
+  const old = readSyncState()
+  writeSyncState({ ...old, ...answer })
+  if (!from || !carriesHealth(from)) return true
+  const data = store.read()
+  const moved = data.athletes.map((a) => (a.id === from.id ? { ...a, health: emptyHealth() } : a.id === to?.id ? { ...a, health: joinHealth(a.health, from.health) } : a))
+  if (store.write({ ...data, athletes: moved })) return true
+  writeSyncState(old)
+  return false
 }
 
 /**
@@ -160,8 +195,11 @@ export async function namedInTeam(supabase: SupabaseClient, pool: string, uid: s
 export function dropWrongSelf(athletes: StoredAthlete[]): void {
   const state = readSyncState()
   const here = state.self ? athletes.find((a) => a.id === state.self) : undefined
+  if (here && !state.selfUid && state.selfSince && !birthsOf(here).includes(state.selfSince)) return writeSyncState({ ...state, self: null, selfSince: null })
   if (!here || !state.selfUid || here.uid === state.selfUid) return
   // Ohne Kennung zählt nur, wer schon mit dem Team abgeglichen ist: Eben Mitgenommene bekommen sie erst im ersten Lauf.
   const base = readSyncBase()
+  // Eben mitgenommen, nach einer bestrittenen Zuordnung: Die neue Kennung bekommt sie im ersten Lauf (`separate`).
+  if (here.id === FIRST && here.uid === state.selfNot && !base?.documents[FIRST]) return
   if (here.uid || (base?.pool === teamPool() && base?.documents[here.id])) writeSyncState({ ...state, self: null })
 }

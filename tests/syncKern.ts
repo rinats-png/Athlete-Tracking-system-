@@ -390,6 +390,11 @@ export class Geraet {
     return this.k.resolveConflict(this.target, c, choice)
   }
 
+  /** Die Antwort auf «Welcher Eintrag im Team bist du?». */
+  binIch(athleteId: string | null) {
+    return this.k.chooseSelf(this.target, athleteId)
+  }
+
   get conflicts() {
     return this.k.readSyncBase()?.conflicts ?? []
   }

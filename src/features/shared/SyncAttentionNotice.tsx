@@ -3,6 +3,8 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
 import { updateNow } from '@/lib/pwaUpdate'
+import { remindLater, resting } from '@/lib/supabase/remindLater'
+import { readSyncState } from '@/lib/supabase/syncState'
 import type { SyncAttention } from './useAutoSync'
 
 /**
@@ -16,7 +18,8 @@ import type { SyncAttention } from './useAutoSync'
 export function SyncAttentionNotice({ attention }: { attention: SyncAttention }) {
   const { t } = useTranslation()
   const [updating, setUpdating] = useState(false)
-  if (!attention) return null
+  const [, setLater] = useState(0)
+  if (!attention || (attention === 'conflict' && resting(readSyncState().conflicts))) return null
 
   const signInAgain = async () => {
     const [{ signOut }, { clearAccount }] = await Promise.all([
@@ -61,6 +64,20 @@ export function SyncAttentionNotice({ attention }: { attention: SyncAttention })
         >
           {t(attention === 'plans' ? 'syncAttention.openPlans' : 'syncAttention.open')}
         </Link>
+      )}
+      {attention === 'conflict' && (
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          data-testid="sync-later"
+          onClick={() => {
+            remindLater(readSyncState().conflicts)
+            setLater((n) => n + 1)
+          }}
+        >
+          {t('syncAttention.later')}
+        </Button>
       )}
     </div>
   )

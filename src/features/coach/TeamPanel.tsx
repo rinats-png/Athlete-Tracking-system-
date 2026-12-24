@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { useLocale } from '@/features/shared/useLocale'
+import { useAthleteNames } from './useAthleteNames'
 import { useBoth } from '@/features/auth/useBoth'
 import { formatDate } from '@/lib/format'
 import {
@@ -272,6 +273,57 @@ function Members({ canRemove }: { canRemove: boolean }) {
   )
 }
 
+/** Personen endgültig aus dem Teambestand löschen: nur hier und nur der Inhaber. Gelöscht wird eine aufs Mal, nach Rückfrage. */
+function RemovePeople() {
+  const { t } = useTranslation()
+  const { athletes, deleteAthlete } = useAppData()
+  const nameOf = useAthleteNames()
+  const [picked, setPicked] = useState('')
+  const [asking, setAsking] = useState(false)
+  const athlete = athletes.find((a) => a.id === picked)
+  if (athletes.length < 2) return null
+  return (
+    <div className="space-y-2 border-t border-line pt-4" data-testid="team-remove-people">
+      <p className="label-tag">{t('team.removeTitle')}</p>
+      <p className="text-ink-secondary">{t('team.removeHint')}</p>
+      <div className="flex flex-wrap gap-2">
+        <select
+          className="min-h-11 min-w-0 flex-1 border border-line bg-surface-sunken px-3 text-[16px]"
+          aria-label={t('team.removePick')}
+          value={athlete ? picked : ''}
+          onChange={(e) => {
+            setPicked(e.target.value)
+            setAsking(false)
+          }}
+        >
+          <option value="">{t('team.removePick')}</option>
+          {athletes.map((a) => (
+            <option key={a.id} value={a.id}>{nameOf(a.id)}</option>
+          ))}
+        </select>
+        <Button size="sm" variant="ghost" disabled={!athlete || asking} onClick={() => setAsking(true)}>
+          {t('coach.delete')}
+        </Button>
+      </div>
+      {athlete && asking && (
+        <div className="space-y-2 border border-critical p-3" role="alertdialog" aria-label={t('team.removeTitle')}>
+          <p>{t('coach.deleteHint', { count: athlete.results.length, name: nameOf(athlete.id) })}</p>
+          <div className="flex gap-2">
+            <Button size="sm" variant="outline" onClick={() => {
+              deleteAthlete(athlete.id)
+              setPicked('')
+              setAsking(false)
+            }}>
+              {t('coach.deleteConfirm')}
+            </Button>
+            <Button size="sm" variant="ghost" onClick={() => setAsking(false)}>{t('actions.cancel')}</Button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
 function OwnerView() {
   const { t } = useTranslation()
   const locale = useLocale()
@@ -311,6 +363,7 @@ function OwnerView() {
       </div>
 
       <Members canRemove />
+      <RemovePeople />
 
       <div className="space-y-2 border-t border-line pt-4">
         <p className="label-tag">{t('team.invite')}</p>

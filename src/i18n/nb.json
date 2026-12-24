@@ -1886,7 +1886,7 @@
   "syncAttention": {
     "signedOut": "Innloggingen din er utløpt. Du kan fortsatt måle på denne enheten; synkronisering skjer først etter ny innlogging.",
     "otherAccount": "Dataene til en annen konto ligger fortsatt på denne enheten. De kunne ikke legges til side, så her er det ikke plass til dine. Det du skriver inn, blir liggende på enheten som en lagret kopi for deg. Ingenting synkroniseres her.",
-    "conflict": "En oppføring er endret ulikt på to enheter. Begge versjonene er beholdt — bestem i profilen.",
+    "conflict": "Noe venter på avgjørelsen din: Minst én oppføring finnes i to versjoner. Begge er beholdt, og ingenting blir brukt eller slettet uten deg.",
     "signIn": "Logg inn igjen",
     "open": "Til synkronisering",
     "unreadable": "En del av dataene i kontoen din kunne ikke leses og mangler på denne enheten. Den ligger uendret der; alt annet er synkronisert.",
@@ -1902,11 +1902,14 @@
     "unsentDeleted": "En utøver ble slettet på en annen enhet. Data som bare fantes her, er lagret på denne enheten.",
     "older": "Eldre app",
     "olderBody": "Endringen kom fra en enhet med en eldre app. Den gjelder ikke i kontoen ennå: Avgjør om den skal brukes.",
-    "olderGone": "Oppføringen finnes ikke lenger her, men en enhet med en eldre app har endret den. «Min versjon» lar den være slettet, «den andre versjonen» henter den tilbake med denne endringen.",
-    "olderPartly": "Til denne versjonen hører helserelaterte opplysninger. Uten ditt samtykke viser KYDON dem ikke her, og «den andre versjonen» tar dem ikke med. Vil du se dem, må du først tillate synkronisering av dem i profilen under «Data».",
-    "olderUnknown": "Hører dette til denne personen? Oppføringen kom fra en enhet med en eldre app og finnes ikke i kontoen. Kanskje hørte den til noen som er slettet her. «Den andre versjonen» legger den til, «min versjon» forkaster den.",
+    "olderGone": "Oppføringen finnes ikke lenger her, men en enhet med en eldre app har endret den. «Forkast» lar den være slettet, «Bruk den» henter den tilbake med denne endringen.",
+    "olderPartly": "Til denne versjonen hører helserelaterte opplysninger. Uten ditt samtykke viser KYDON dem ikke her, og «Bruk den» tar dem ikke med. Vil du se dem, må du først tillate synkronisering av dem i profilen under «Data».",
+    "olderUnknown": "Hører dette til denne personen? Oppføringen kom fra en enhet med en eldre app og finnes ikke i kontoen. Kanskje hørte den til noen som er slettet her. «Bruk den» legger den til, «Forkast» utelater den.",
     "ownerOnly": "«{{name}}» er slettet på denne enheten, men finnes fortsatt i laget: Bare lagets eier kan slette denne personen for godt. Alt annet synkroniseres videre.",
-    "bringBack": "Hent tilbake hit"
+    "bringBack": "Hent tilbake hit",
+    "take": "Bruk den",
+    "drop": "Forkast",
+    "later": "Bestem senere"
   },
   "quickStart": {
     "title": "Kom i gang nå — uten plan",

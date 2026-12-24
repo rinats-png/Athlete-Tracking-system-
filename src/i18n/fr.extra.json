@@ -717,7 +717,9 @@
       "people_one": "{{count}} personne",
       "people_other": "{{count}} personnes",
       "mixedAxes": "La sélection réunit des sports différents : la comparaison porte sur les axes généraux."
-    }
+    },
+    "deleteTeamOwner": "Tu peux supprimer définitivement des personnes dans la gestion de l’équipe, plus bas.",
+    "deleteTeamMember": "Seul le propriétaire peut supprimer des personnes de l’équipe, dans la gestion de l’équipe. Ici, tu peux les archiver."
   },
   "profile": {
     "title": "Profil",
@@ -1476,11 +1478,15 @@
     },
     "self": {
       "title": "Quelle fiche de l'équipe est la tienne ?",
-      "body": "Cela détermine à qui sont rattachés tes données de santé et tes retraits de consentement. Ta réponse vaut pour tous tes appareils et ne peut pas être modifiée. En cas de doute, laisse la question ouverte et renseigne-toi auprès de l'équipe.",
+      "body": "Cela détermine à qui sont rattachés tes données de santé et tes retraits de consentement. Ta réponse vaut sur cet appareil et tu peux la corriger plus tard. En cas de doute, laisse la question ouverte et renseigne-toi auprès de l'équipe.",
       "since": "créée le {{date}}",
       "nobody": "Aucune de ces fiches",
       "confirm": "Enregistrer la réponse",
-      "failed": "Cela n'a pas fonctionné : le serveur était injoignable, ou cette fiche appartient déjà à quelqu'un d'autre. Rien n'a été rattaché."
+      "failed": "Cela n'a pas fonctionné : le serveur était injoignable, ou cette fiche appartient déjà à quelqu'un d'autre. Rien n'a été rattaché.",
+      "is": "Ta fiche dans l'équipe : {{name}}",
+      "isNobody": "Il n'y a pas de fiche pour toi dans l'équipe.",
+      "wrong": "C'est faux",
+      "wrongHint": "Si c'est faux, KYDON suspend la synchronisation de tes données de santé et repose la question. Ce qui se trouve sur cet appareil est conservé : avec ta réponse, cela passe à la bonne fiche, ou dans ton profil comme sauvegarde. Vérifie ensuite si une partie appartient à quelqu'un d'autre. Les autres appareils doivent être corrigés sur place."
     },
     "key": {
       "title": "Clé et seconde copie",
@@ -1771,7 +1777,10 @@
     },
     "selfNotice": "Ton propre profil fait partie des données de l’équipe : les entraîneurs de l’équipe voient tes données de performance.",
     "selfConfirm": "Je veux partager cela.",
-    "selfCarry": "Si tu emportes tes données, l’équipe verra aussi ton propre profil."
+    "selfCarry": "Si tu emportes tes données, l’équipe verra aussi ton propre profil.",
+    "removeTitle": "Supprimer définitivement des personnes",
+    "removeHint": "Toi seul, en tant que propriétaire, peux supprimer des personnes des données de l’équipe. Pour masquer quelqu’un, l’archive suffit.",
+    "removePick": "Choisir une personne"
   },
   "metric": {
     "algorithm": "Calcul : {{algorithm}} · version {{version}}",

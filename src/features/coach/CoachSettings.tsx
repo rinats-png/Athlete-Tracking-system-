@@ -17,6 +17,8 @@ import { BulkAddAthletes } from './BulkAddAthletes'
 import { RosterFilter, ShowMore } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
 import { ConsentForm, ConsentPanel } from './ConsentPanel'
+import { useBilling } from '@/features/billing/BillingProvider'
+import { teamPool } from '@/lib/supabase/healthRowId'
 import type { HandoverOutcome } from '@/lib/store/handover'
 import type { AppLocale } from '@/types/domain'
 import { importFileTooBig } from '@/domain/fileLimits'
@@ -68,6 +70,9 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
     void chooseRole(on || role === 'coach' ? 'coach' : 'athlete', on)
     if (on) switchArea(role === 'coach' ? 'coach' : 'athlete')
   }
+  // Im Team löscht nur der Inhaber, und zwar in der Teamverwaltung (`TeamPanel`).
+  const team = useBilling().coach?.team
+  const inTeam = team != null || teamPool() != null
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null)
   const [handover, setHandover] = useState<HandoverOutcome | null>(null)
   const [handoverTooBig, setHandoverTooBig] = useState(false)
@@ -122,6 +127,7 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
             </div>
             <BulkAddAthletes />
             <RosterFilter filter={filter} className="mt-2" />
+            {inTeam && <p className="mt-2 text-[12px] text-ink-muted" data-testid="coach-delete-team">{t(team?.role === 'owner' ? 'coach.deleteTeamOwner' : 'coach.deleteTeamMember')}</p>}
 
             <ul className="mt-2 divide-y divide-line border border-line">
               {shown.map((athlete) => (
@@ -161,16 +167,18 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                         <Archive size={14} aria-hidden />
                       )}
                     </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="ml-3 shrink-0"
-                      aria-label={t('coach.delete')}
-                      disabled={athletes.length < 2}
-                      onClick={() => setConfirmDelete(athlete.id)}
-                    >
-                      <Trash2 size={14} aria-hidden />
-                    </Button>
+                    {!inTeam && (
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="ml-3 shrink-0"
+                        aria-label={t('coach.delete')}
+                        disabled={athletes.length < 2}
+                        onClick={() => setConfirmDelete(athlete.id)}
+                      >
+                        <Trash2 size={14} aria-hidden />
+                      </Button>
+                    )}
                   </div>
 
                   <ConsentPanel
@@ -209,7 +217,7 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                     {nameOf(athlete.id) !== (athlete.name.trim() || athlete.profile.firstName) && ` · ${nameOf(athlete.id)}`}
                   </p>
 
-                  {confirmDelete === athlete.id && (
+                  {!inTeam && confirmDelete === athlete.id && (
                     <div className="mt-2 border-l-2 border-critical bg-critical/10 px-3 py-2">
                       <p className="text-[12px] leading-snug text-ink-secondary">
                         {t('coach.deleteHint', {

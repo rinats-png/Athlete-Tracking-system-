@@ -717,7 +717,9 @@
       "people_one": "{{count}} Person",
       "people_other": "{{count}} Personen",
       "mixedAxes": "Verschiedene Sportarten in der Auswahl: verglichen wird auf den allgemeinen Achsen."
-    }
+    },
+    "deleteTeamOwner": "Endgültig löschen kannst du Personen in der Teamverwaltung weiter unten.",
+    "deleteTeamMember": "Personen im Team löscht nur der Inhaber, in der Teamverwaltung. Archivieren kannst du sie hier."
   },
   "profile": {
     "title": "Profil",
@@ -1476,11 +1478,15 @@
     },
     "self": {
       "title": "Welcher Eintrag im Team bist du?",
-      "body": "Danach richtet sich, wem deine Gesundheitsangaben und Widerrufe zugeordnet werden. Deine Antwort gilt für alle deine Geräte und lässt sich nicht ändern. Bist du nicht sicher, lass die Frage offen und kläre es im Team.",
+      "body": "Danach richtet sich, wem deine Gesundheitsangaben und Widerrufe zugeordnet werden. Deine Antwort gilt auf diesem Gerät, und du kannst sie später berichtigen. Bist du nicht sicher, lass die Frage offen und kläre es im Team.",
       "since": "angelegt am {{date}}",
       "nobody": "Keiner davon",
       "confirm": "Antwort speichern",
-      "failed": "Das ging nicht: Der Server war nicht erreichbar, oder dieser Eintrag gehört bereits zu jemand anderem. Es wurde nichts zugeordnet."
+      "failed": "Das ging nicht: Der Server war nicht erreichbar, oder dieser Eintrag gehört bereits zu jemand anderem. Es wurde nichts zugeordnet.",
+      "is": "Dein Eintrag im Team: {{name}}",
+      "isNobody": "Im Team gibt es keinen Eintrag für dich.",
+      "wrong": "Das stimmt nicht",
+      "wrongHint": "Stimmt das nicht, hält KYDON den Abgleich deiner Gesundheitsdaten an und fragt neu. Was auf diesem Gerät liegt, bleibt erhalten und geht mit deiner Antwort zum richtigen Eintrag oder als Sicherung ins Profil. Sieh danach nach, ob etwas dabei ist, das jemand anderem gehört. Andere Geräte musst du dort selbst berichtigen."
     },
     "key": {
       "title": "Schlüssel und Zweitschrift",
@@ -1771,7 +1777,10 @@
     },
     "selfNotice": "Dein eigenes Profil gehört zum Teambestand: Trainer im Team sehen deine eigenen Leistungsdaten.",
     "selfConfirm": "Ich will das teilen.",
-    "selfCarry": "Nimmst du deinen Bestand mit, sieht das Team auch dein eigenes Profil."
+    "selfCarry": "Nimmst du deinen Bestand mit, sieht das Team auch dein eigenes Profil.",
+    "removeTitle": "Personen endgültig löschen",
+    "removeHint": "Nur du als Inhaber kannst Personen aus dem Teambestand löschen. Zum Ausblenden genügt das Archiv.",
+    "removePick": "Person wählen"
   },
   "metric": {
     "algorithm": "Rechnung: {{algorithm}} · Fassung {{version}}",

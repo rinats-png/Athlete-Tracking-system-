@@ -717,7 +717,9 @@
       "people_one": "{{count}} person",
       "people_other": "{{count}} people",
       "mixedAxes": "The selection covers different sports, so the comparison uses the general axes."
-    }
+    },
+    "deleteTeamOwner": "You can delete people permanently in the team section below.",
+    "deleteTeamMember": "Only the team owner can delete people in the team, in the team section. You can archive them here."
   },
   "profile": {
     "title": "Profile",
@@ -1476,11 +1478,15 @@
     },
     "self": {
       "title": "Which entry in the team are you?",
-      "body": "This decides who your health data and withdrawals of consent belong to. Your answer applies to all your devices and cannot be changed. If you are not sure, leave the question open and ask your team.",
+      "body": "This decides who your health data and withdrawals of consent belong to. Your answer applies on this device, and you can correct it later. If you are not sure, leave the question open and ask your team.",
       "since": "created on {{date}}",
       "nobody": "None of these",
       "confirm": "Save answer",
-      "failed": "That did not work: the server could not be reached, or this entry already belongs to someone else. Nothing was assigned."
+      "failed": "That did not work: the server could not be reached, or this entry already belongs to someone else. Nothing was assigned.",
+      "is": "Your entry in the team: {{name}}",
+      "isNobody": "There is no entry for you in the team.",
+      "wrong": "This is wrong",
+      "wrongHint": "If this is wrong, KYDON pauses the sync of your health data and asks again. What is on this device is kept: with your answer it moves to the right entry, or to your profile as a backup. Then check whether any of it belongs to someone else. Other devices have to be corrected there."
     },
     "key": {
       "title": "Key and second copy",
@@ -1771,7 +1777,10 @@
     },
     "selfNotice": "Your own profile is part of the team data: coaches in the team can see your own performance data.",
     "selfConfirm": "I want to share this.",
-    "selfCarry": "If you bring your data along, the team will also see your own profile."
+    "selfCarry": "If you bring your data along, the team will also see your own profile.",
+    "removeTitle": "Delete people permanently",
+    "removeHint": "Only you as the owner can delete people from the team’s data. To hide someone, the archive is enough.",
+    "removePick": "Choose a person"
   },
   "metric": {
     "algorithm": "Calculation: {{algorithm}} · version {{version}}",

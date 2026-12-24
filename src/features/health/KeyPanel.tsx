@@ -10,7 +10,7 @@ import { selfUnknown } from '@/lib/supabase/healthSelf'
 import { retractShares } from '@/lib/supabase/shareRetraction'
 import { cn } from '@/lib/utils'
 import { MissingQuestion } from './MissingQuestion'
-import { SelfQuestion } from './SelfQuestion'
+import { SelfQuestion, SelfStands } from './SelfQuestion'
 
 /**
  * Schlüssel und Zweitschrift der Gesundheitsschicht.
@@ -161,7 +161,7 @@ export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
 
         {state?.state === 'unlocked' && (
           <>
-            {selfUnknown() && (
+            {!selfUnknown() ? <SelfStands busy={busy} disputed={refresh} /> : (
               <>
                 <p role="status" className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]" data-testid="health-self-unknown">
                   {t('health.key.selfUnknown')}

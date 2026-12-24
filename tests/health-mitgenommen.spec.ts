@@ -274,7 +274,7 @@ for (const [wie, dort] of LAGEN) {
         // Ohne Personenkennung kann Cem jeder sein: Der Abgleich der Gesundheitsangaben ruht, bis jemand antwortet.
         expect(x.k.nebenwege.selfUnknown()).toBe(true)
         expect(await x.syncHealth(key)).toMatchObject({ ok: false, reason: 'self_unknown' })
-        expect(await x.k.chooseSelf(null)).toBe(true)
+        expect(await x.binIch(null)).toBe(true)
         await ok(x)
         const cem = x.data.athletes.find((a) => a.name === 'Cem')
         expect(cem?.health.labs ?? []).toEqual([])

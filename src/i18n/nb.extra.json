@@ -717,7 +717,9 @@
       "people_one": "{{count}} person",
       "people_other": "{{count}} personer",
       "mixedAxes": "Utvalget har ulike idretter, så sammenligningen bruker de generelle aksene."
-    }
+    },
+    "deleteTeamOwner": "Du kan slette personer permanent i lagadministrasjonen lenger ned.",
+    "deleteTeamMember": "Bare eieren kan slette personer i laget, i lagadministrasjonen. Du kan arkivere dem her."
   },
   "profile": {
     "title": "Profil",
@@ -1476,11 +1478,15 @@
     },
     "self": {
       "title": "Hvilken oppføring i laget er du?",
-      "body": "Det avgjør hvem helsedataene dine og tilbaketrukne samtykker hører til. Svaret gjelder på alle enhetene dine og kan ikke endres. Er du usikker, la spørsmålet stå åpent og hør med laget.",
+      "body": "Det avgjør hvem helsedataene dine og tilbaketrukne samtykker hører til. Svaret gjelder på denne enheten, og du kan rette det senere. Er du usikker, la spørsmålet stå åpent og hør med laget.",
       "since": "opprettet {{date}}",
       "nobody": "Ingen av dem",
       "confirm": "Lagre svaret",
-      "failed": "Det gikk ikke: Serveren kunne ikke nås, eller oppføringen hører allerede til noen andre. Ingenting er tilknyttet."
+      "failed": "Det gikk ikke: Serveren kunne ikke nås, eller oppføringen hører allerede til noen andre. Ingenting er tilknyttet.",
+      "is": "Din oppføring i laget: {{name}}",
+      "isNobody": "Det finnes ingen oppføring for deg i laget.",
+      "wrong": "Dette stemmer ikke",
+      "wrongHint": "Stemmer det ikke, setter KYDON synkroniseringen av helsedataene dine på pause og spør på nytt. Det som ligger på denne enheten, blir bevart: Med svaret ditt flyttes det til riktig oppføring eller til profilen som sikkerhetskopi. Se etterpå om noe av det hører til en annen. Andre enheter må du rette der."
     },
     "key": {
       "title": "Nøkkel og andrekopi",
@@ -1771,7 +1777,10 @@
     },
     "selfNotice": "Din egen profil er en del av lagets data: trenere i laget kan se dine egne prestasjonsdata.",
     "selfConfirm": "Jeg vil dele dette.",
-    "selfCarry": "Tar du med deg dataene dine, ser laget også din egen profil."
+    "selfCarry": "Tar du med deg dataene dine, ser laget også din egen profil.",
+    "removeTitle": "Slett personer permanent",
+    "removeHint": "Bare du som eier kan slette personer fra lagets data. Vil du bare skjule noen, holder det med arkivet.",
+    "removePick": "Velg person"
   },
   "metric": {
     "algorithm": "Beregning: {{algorithm}} · versjon {{version}}",

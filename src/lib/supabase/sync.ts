@@ -398,7 +398,10 @@ async function syncUnlocked(target: SyncTarget, deletions: string | null, again 
     // Ihre Personenkennung reist mit: Nur an ihr findet ein anderes Gerät sie im Team wieder.
     const own = first ? await ownUid(supabase, me, first) : { selfUid: '', selfLoose: false }
     if (!own) return fail('unknown')
-    const { selfUid, selfLoose } = own
+    const { selfNot } = state
+    // Wurde bestritten, dass der Eintrag mit dieser Kennung im Team sie ist, geht sie dort unter einer neuen ein. Zusammengelegt wird nichts.
+    const selfUid = own.selfUid && own.selfUid === selfNot ? newId() : own.selfUid
+    const { selfLoose } = own
     const before = selfUid ? await namedInTeam(supabase, uid, selfUid) : ''
     if (before == null) return fail('unknown')
     earlier = before
@@ -409,7 +412,7 @@ async function syncUnlocked(target: SyncTarget, deletions: string | null, again 
     // Mitgenommen: Die eigene erste Person ist im Team keine andere (`healthRowId.ts`).
     // Gleich festhalten: nach einem Abbruch darf der Wechsel nicht ein zweites Mal räumen.
     writeSyncBase(emptyBase(uid))
-    writeSyncState({ lastSyncedAt: null, conflicts: [], pool: uid, deleted: {}, legacy: null, halfway: false, self: first ? FIRST : null, selfUid: selfUid || null, selfNobody: false, selfLoose, born: [] })
+    writeSyncState({ lastSyncedAt: null, conflicts: [], pool: uid, deleted: {}, legacy: null, halfway: false, self: first ? FIRST : null, selfUid: selfUid || null, selfNobody: false, selfWrong: false, selfNot, selfSince: null, selfLoose, born: [] })
   } else if (!poolError) {
     // Kein Wechsel: eine Wahl von einem Beitritt, der nicht zustande kam, gilt nicht für den nächsten.
     clearCarryChoice()
@@ -1545,7 +1548,8 @@ class Run {
     const { base } = this
     this.check()
     const by = deletedBy(this.device, this.readTo, health.upTo)
-    let done = direct || !Number.isFinite(this.readTo) ? null : await this.deletePerson(id, expected, health, by, held)
+    // Im Team löscht eine Person nur der Inhaber, in der Teamverwaltung. Der Server muss das auch selbst durchsetzen.
+    let done = this.uid !== this.me ? 'owner' as const : direct || !Number.isFinite(this.readTo) ? null : await this.deletePerson(id, expected, health, by, held)
     if (done === 'owner') {
       // Kein Fehler und nichts, was dieses Gerät noch tun könnte: Die Löschung bleibt vorgemerkt, alles andere geht weiter.
       base.ownerOnly[id] = name
@@ -2315,10 +2319,19 @@ export async function takeBackDeletion(id: string): Promise<boolean> {
 }
 
 /** «Wer bist du in diesem Team?» beantworten; `null`: niemand davon. `false`: Das ging nicht, die Frage bleibt. Wirft {@link SyncHeld}. */
-export async function chooseSelf(athleteId: string | null): Promise<boolean> {
+export async function chooseSelf(target: SyncTarget, athleteId: string | null): Promise<boolean> {
   return withSyncLock(() => asRun(async () => {
     const supabase = await getSupabase()
     const me = storedUser()?.id
-    return supabase != null && me != null && !storeIsForeign() && answerSelf(supabase, me, athleteId)
+    return supabase != null && me != null && !storeIsForeign() && answerSelf(supabase, me, target, athleteId)
+  }))
+}
+
+/** «Das stimmt nicht»: Bis zur neuen Antwort ruht der Gesundheitsabgleich. Ohne Netz möglich. Wirft {@link SyncHeld}. */
+export async function disputeSelf(): Promise<boolean> {
+  return withSyncLock(() => asRun(async () => {
+    if (isWriteLocked() || storeIsForeign() || readSyncState().self == null) return false
+    writeSyncState({ ...readSyncState(), selfWrong: true })
+    return readSyncState().selfWrong
   }))
 }
