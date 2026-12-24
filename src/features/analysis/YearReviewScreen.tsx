@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, Download } from 'lucide-react'
+import { ArrowLeft, Download, Image as ImageIcon } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
+import { SportHero } from '@/components/ui/SportHero'
+import { StatTile } from '@/components/ui/StatTile'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
@@ -155,21 +157,25 @@ export function YearReviewScreen() {
         </div>
       )}
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <Panel>
-          <PanelHeader title={t('year.numbers')} />
-          <dl className="space-y-1 px-4 py-4 text-[14px]">
-            <Row label={t('year.results')} value={String(review.results)} />
-            <Row label={t('year.testsUsed')} value={String(review.testsUsed)} />
-            <Row label={t('year.assessments')} value={String(review.assessments)} />
-            <Row label={t('year.personalBests')} value={String(review.personalBests)} />
-            <Row
-              label={t('year.activeMonths')}
-              value={t('year.ofTwelve', { count: review.activeMonths })}
-            />
-          </dl>
-        </Panel>
+      <SportHero
+        testId="year-hero"
+        className="mb-3"
+        disciplineId={data.profile.disciplineId}
+        categoryId={data.profile.sportCategoryId}
+        chip={[pick(sport?.name, locale), review.year].filter(Boolean).join(' · ')}
+        title={`${review.results} ${t('year.results')}`}
+        sub={`${review.testsUsed} ${t('year.testsUsed')} · ${review.assessments} ${t('year.assessments')}`}
+      />
+      <div className="mb-3 grid grid-cols-2 gap-3 [&>*]:rounded-[var(--radius-card)] [&>*]:bg-surface-sunken">
+        <StatTile label={t('year.personalBests')} value={String(review.personalBests)} />
+        <StatTile label={t('year.activeMonths')} value={t('year.ofTwelve', { count: review.activeMonths })} />
+      </div>
+      <Button variant="primary" size="md" className="mb-4 w-full sm:w-auto" onClick={() => canvasRef.current?.scrollIntoView({ block: 'center' })}>
+        {t('year.toCard')}
+        <ImageIcon size={16} aria-hidden />
+      </Button>
 
+      <div className="grid gap-4">
         <Panel>
           <PanelHeader title={t('year.development')} note={t('year.developmentHint')} />
           <div className="px-4 py-4 text-[14px] leading-relaxed" data-testid="year-development">
@@ -241,14 +247,5 @@ export function YearReviewScreen() {
         </div>
       </Panel>
     </>
-  )
-}
-
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex justify-between gap-3">
-      <dt className="text-ink-muted">{label}</dt>
-      <dd className="readout text-right tabular-nums">{value}</dd>
-    </div>
   )
 }

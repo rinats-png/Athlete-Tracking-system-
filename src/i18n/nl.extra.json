@@ -8338,11 +8338,21 @@
     "ruhend": "Nu niet te beoordelen"
   },
   "year": {
-    "noGainHeld": "Vergeleken met de eerste meting van het jaar laat geen beoordeelde test een verandering zien die groter is dan je gebruikelijke variatie."
+    "noGainHeld": "Vergeleken met de eerste meting van het jaar laat geen beoordeelde test een verandering zien die groter is dan je gebruikelijke variatie.",
+    "toCard": "Jaarkaart bekijken"
   },
   "history": {
     "valuesTitle": "Je meetwaarden",
     "filter": "Filters",
     "quick": "Snelkeuze"
+  },
+  "community": {
+    "groups": "Vergelijkingsgroepen",
+    "heroTitle": "Samen inschatten",
+    "now": "Nu al mogelijk",
+    "remind": "Hertests plannen"
+  },
+  "csvImport": {
+    "next": "Volgende stappen"
   }
 }

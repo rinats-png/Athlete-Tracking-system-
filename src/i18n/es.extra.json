@@ -8338,11 +8338,21 @@
     "ruhend": "Ahora no se puede valorar"
   },
   "year": {
-    "noGainHeld": "En comparación con la primera medición del año, ningún test evaluado muestra un cambio superior a tu variación habitual."
+    "noGainHeld": "En comparación con la primera medición del año, ningún test evaluado muestra un cambio superior a tu variación habitual.",
+    "toCard": "Ver la tarjeta del año"
   },
   "history": {
     "valuesTitle": "Tus mediciones",
     "filter": "Filtros",
     "quick": "Selección rápida"
+  },
+  "community": {
+    "groups": "Grupos de comparación",
+    "heroTitle": "Situarse en conjunto",
+    "now": "Ya disponible",
+    "remind": "Planificar repeticiones"
+  },
+  "csvImport": {
+    "next": "Siguientes pasos"
   }
 }

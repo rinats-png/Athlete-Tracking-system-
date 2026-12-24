@@ -8338,11 +8338,21 @@
     "ruhend": "Kan inte bedömas just nu"
   },
   "year": {
-    "noGainHeld": "Jämfört med årets första mätning visar inget bedömt test en förändring utöver din vanliga variation."
+    "noGainHeld": "Jämfört med årets första mätning visar inget bedömt test en förändring utöver din vanliga variation.",
+    "toCard": "Visa årskortet"
   },
   "history": {
     "valuesTitle": "Dina mätvärden",
     "filter": "Filter",
     "quick": "Snabbval"
+  },
+  "community": {
+    "groups": "Jämförelsegrupper",
+    "heroTitle": "Jämför tillsammans",
+    "now": "Möjligt redan nu",
+    "remind": "Planera omtester"
+  },
+  "csvImport": {
+    "next": "Nästa steg"
   }
 }

@@ -8338,11 +8338,21 @@
     "ruhend": "Nicht aktuell beurteilbar"
   },
   "year": {
-    "noGainHeld": "Gegenüber der ersten Messung des Jahres liegt bei keinem beurteilten Test eine Veränderung über deiner üblichen Schwankung."
+    "noGainHeld": "Gegenüber der ersten Messung des Jahres liegt bei keinem beurteilten Test eine Veränderung über deiner üblichen Schwankung.",
+    "toCard": "Jahreskarte ansehen"
   },
   "history": {
     "valuesTitle": "Deine Messwerte",
     "filter": "Filter",
     "quick": "Schnellwahl"
+  },
+  "community": {
+    "groups": "Vergleichsgruppen",
+    "heroTitle": "Gemeinsam einordnen",
+    "now": "Schon jetzt möglich",
+    "remind": "Wiederholungen planen"
+  },
+  "csvImport": {
+    "next": "Nächste Schritte"
   }
 }

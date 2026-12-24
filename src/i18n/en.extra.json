@@ -8338,11 +8338,21 @@
     "ruhend": "Cannot be judged at present"
   },
   "year": {
-    "noGainHeld": "Compared with the first measurement of the year, no judged test shows a change beyond your usual variation."
+    "noGainHeld": "Compared with the first measurement of the year, no judged test shows a change beyond your usual variation.",
+    "toCard": "View your year card"
   },
   "history": {
     "valuesTitle": "Your results",
     "filter": "Filters",
     "quick": "Quick filter"
+  },
+  "community": {
+    "groups": "Comparison groups",
+    "heroTitle": "Put it in context together",
+    "now": "Possible already",
+    "remind": "Plan retests"
+  },
+  "csvImport": {
+    "next": "Next steps"
   }
 }

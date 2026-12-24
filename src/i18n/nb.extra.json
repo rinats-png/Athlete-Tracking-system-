@@ -8338,11 +8338,21 @@
     "ruhend": "Kan ikke vurderes nå"
   },
   "year": {
-    "noGainHeld": "Sammenlignet med årets første måling viser ingen vurdert test en endring utover din vanlige variasjon."
+    "noGainHeld": "Sammenlignet med årets første måling viser ingen vurdert test en endring utover din vanlige variasjon.",
+    "toCard": "Se årskortet"
   },
   "history": {
     "valuesTitle": "Dine målinger",
     "filter": "Filtre",
     "quick": "Hurtigvalg"
+  },
+  "community": {
+    "groups": "Sammenligningsgrupper",
+    "heroTitle": "Sammenlign sammen",
+    "now": "Allerede mulig",
+    "remind": "Planlegg gjentakelser"
+  },
+  "csvImport": {
+    "next": "Neste steg"
   }
 }
