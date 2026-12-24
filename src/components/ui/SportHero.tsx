@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { MotivImage } from '@/components/ui/CoverImage'
+import { motivFuer } from '@/data/motive'
 import { heroArt } from '@/data/sportArt'
 import { cn } from '@/lib/utils'
 
@@ -28,9 +30,12 @@ export function SportHero({ disciplineId, categoryId, chip, title, titleAs: Titl
   testId?: string
   goTestId?: string
 }) {
-  const art = heroArt(disciplineId, categoryId)
+  // Freigegebenes Foto der Sportart zuerst; bis dahin bleibt das bisherige Motiv.
+  const motiv = motivFuer({ sport: disciplineId, ansicht: 'held' })
+  const art = motiv.art === 'foto' ? null : heroArt(disciplineId, categoryId)
   return (
-    <div data-testid={testId} className={cn('sport-hero', className)}>
+    <div data-testid={testId} className={cn(motiv.art === 'foto' ? 'photo-hero justify-between' : 'sport-hero', className)}>
+      <MotivImage motiv={motiv} className="photo-hero__img" lazy={false} />
       {art && <img src={art.dark} alt="" decoding="async" className="sport-hero__img" />}
       <p className="hero-chip">{chip}</p>
       <div className="hero-copy">
