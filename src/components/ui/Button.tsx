@@ -8,25 +8,32 @@ const button = cva(
   // unbeteiligt — man tippt und weiss nicht, ob es angekommen ist.
   // Kein whitespace-nowrap (R7): bei großer Systemschrift bricht die
   // Beschriftung um und der Knopf wächst in die Höhe, statt über den Rand
-  // zu laufen; einzeilig bleibt er bei 44 bzw. 48 px.
-  'inline-flex max-w-full items-center justify-center gap-2 text-center leading-tight rounded-pill font-semibold transition-[background-color,color,border-color,transform,box-shadow] duration-[var(--motion-fast)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45',
+  // zu laufen; einzeilig bleibt er bei 44 bzw. 49 px.
+  'inline-flex max-w-full items-center justify-center gap-2.5 text-center leading-tight rounded-pill font-[690] transition-[background-color,color,border-color,transform,box-shadow] duration-[var(--motion-fast)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45',
   {
     variants: {
       variant: {
-        // Aktion (17B): auf hellem Grund Dunkelgrün, auf dunklen Karten und im Dunkelmodus Limette.
+        // Aktion (17B): auf hellem Grund Waldgrün, auf dunklen Karten und im Dunkelmodus Limette.
         primary:
-          '[background:var(--k-action)] text-[color:var(--k-action-ink)] shadow-[inset_0_1px_0_var(--k-action-edge),var(--elev-1)] hover:brightness-[1.06]',
+          '[background:var(--k-action)] text-[color:var(--k-action-ink)] hover:brightness-[1.06]',
+        // Zweite Möglichkeit: leise Fläche mit grüner Schrift, kein Rahmen (Kit «alt»).
+        // `outline` heisst nur noch so, damit bestehende Aufrufe gültig bleiben.
+        secondary:
+          'bg-[var(--k-second)] text-[color:var(--k-second-ink)] hover:brightness-[0.97] forced-colors:border',
         outline:
-          'border border-line bg-surface-raised text-ink hover:bg-accent-quiet',
+          'bg-[var(--k-second)] text-[color:var(--k-second-ink)] hover:brightness-[0.97] forced-colors:border',
+        // Endgültiges (löschen, verwerfen): Rot nur hier und bei Sicherheit.
+        danger:
+          'bg-[var(--k-tone-stop)] text-[color:var(--k-tone-stop-ink)] hover:brightness-[0.97] forced-colors:border',
         ghost: 'text-ink-secondary hover:text-ink hover:bg-accent-quiet',
       },
       // Alle Grössen halten die 44-px-Untergrenze für Trefferflächen ein.
       // Ein optisch kleinerer Knopf mit unsichtbar vergrösserter Fläche wäre
       // für Tastatur und Screenreader nicht dasselbe.
       size: {
-        sm: 'min-h-11 px-4 py-1.5 text-[14px]',
-        md: 'min-h-11 px-5 py-1.5 text-[15px]',
-        lg: 'min-h-12 px-6 py-1.5 text-[16px]',
+        sm: 'min-h-11 px-4 py-2 text-[13px]',
+        md: 'min-h-11 px-4 py-2 text-[14px]',
+        lg: 'min-h-[49px] px-[15px] py-2.5 text-[14px] lg:text-[15px]',
         icon: 'h-[44px] w-[44px]',
       },
     },
