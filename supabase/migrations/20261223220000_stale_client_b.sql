@@ -10,8 +10,7 @@
 --
 --   B1  Dokument: Hat, wer schreibt, die Einwilligung in gesundheitsnahe Angaben widerrufen, kommen keine neuen dazu.
 --       Was unverändert dort steht, bleibt; ein geänderter Wert bleibt der alte.
---   B2  Entscheidungen: Anlass und Metrik nach derselben Regel. Ein Widerruf räumt beides auch aus den aufgehobenen
---       Eingaben alter Geräte (`athlete_series_held`); der Rest der Eingabe bleibt.
+--   B2  Entscheidungen: Anlass und Metrik nach derselben Regel (`decision_without_new` aus Stufe A).
 --   B3  Gesundheitszeilen und Abschriften: Ist der Nachweis dieser Person widerrufen (`health_layer_consents`, SRV-1),
 --       wird die Zeile übersprungen. Der Inhalt ist verschlüsselt, mehr kann der Server nicht prüfen. Ohne SRV-1 gibt es
 --       die Tabelle nicht, und B3 tut nichts.
@@ -32,7 +31,7 @@ begin
   if to_regprocedure('public.series_day_lists()') is null then
     raise exception 'Zuerst 20261223100000_series_day_lists einspielen (Schutz des Tagebuchs)';
   end if;
-  if to_regclass('public.athlete_series_held') is null then
+  if to_regprocedure('public.decision_without_new(jsonb, jsonb)') is null then
     raise exception 'Zuerst 20261223200000_stale_client_a einspielen';
   end if;
 end;
@@ -168,27 +167,6 @@ create trigger a_stale_health before insert or update on public.athlete_document
   for each row execute function public.stale_document_clean();
 
 -- B2 --------------------------------------------------------------------------
-create or replace function public.decision_without_new(p_new jsonb, p_old jsonb)
-returns jsonb
-language plpgsql immutable set search_path = ''
-as $$
-declare
-  v_out jsonb := p_new;
-  v_triggers constant text[] := array['sleep_below_baseline', 'energy_below_baseline', 'stress_above_baseline'];
-begin
-  if v_out ->> 'trigger' = any (v_triggers) and v_out -> 'trigger' is distinct from p_old -> 'trigger' then
-    v_out := jsonb_set(v_out, '{trigger}', coalesce(p_old -> 'trigger', '"other"'));
-  end if;
-  if v_out -> 'metric' ->> 'kind' = 'diary'
-     and v_out -> 'metric' ->> 'key' = any (array['sleepHours', 'sleepQuality', 'energy', 'stress', 'soreness'])
-     and v_out -> 'metric' is distinct from p_old -> 'metric' then
-    v_out := jsonb_set(v_out, '{metric}', coalesce(p_old -> 'metric', 'null'));
-  end if;
-  return v_out;
-end;
-$$;
-revoke execute on function public.decision_without_new(jsonb, jsonb) from public, anon, authenticated;
-
 create or replace function public.stale_decision_clean()
 returns trigger
 language plpgsql security definer set search_path = ''
@@ -212,30 +190,6 @@ drop trigger if exists a_stale_health on public.athlete_series;
 create trigger a_stale_health before insert or update on public.athlete_series
   for each row execute function public.stale_decision_clean();
 
--- Der eigene Bestand dessen, der widerruft. Werden zwei Eingaben dadurch gleich, bleibt eine.
-create or replace function public.withdrawal_cleans_held()
-returns trigger
-language plpgsql security definer set search_path = ''
-as $$
-declare h record; v_clean jsonb;
-begin
-  for h in select x.id, x.payload from public.athlete_series_held x where x.owner_id = new.user_id and x.kind = 'decision' for update loop
-    v_clean := public.decision_without_new(h.payload, '{}'::jsonb);
-    continue when v_clean = h.payload;
-    begin
-      update public.athlete_series_held x set payload = v_clean where x.id = h.id;
-    exception when unique_violation then
-      delete from public.athlete_series_held x where x.id = h.id;
-    end;
-  end loop;
-  return null;
-end;
-$$;
-revoke execute on function public.withdrawal_cleans_held() from public, anon, authenticated;
-drop trigger if exists z_clean_held on public.sensitive_consents;
-create trigger z_clean_held after insert or update on public.sensitive_consents for each row
-  when (new.withdrawn_at is not null) execute function public.withdrawal_cleans_held();
-
 -- B3 --------------------------------------------------------------------------
 -- Widerrufen heisst: keine offene Zusage, und das letzte Ende ist ein Widerruf. Ohne Nachweis bleibt alles wie bisher.
 create or replace function public.stale_health_skip()
@@ -244,6 +198,9 @@ language plpgsql security definer set search_path = ''
 as $$
 declare v_row jsonb := to_jsonb(new) - 'payload'; v_ended boolean;
 begin
+  -- Zuerst der Zugriff: Auslöser laufen VOR der Zeilenregel. Ein Überspringen antwortete 201 statt 403 und verriete
+  -- Fremden den Widerruf. Diese Zeilen schreibt nur der Inhaber, auch im Team.
+  if auth.uid() is distinct from new.owner_id then return new; end if;
   if not public.writer_is_stale() or v_row ->> 'deleted_at' is not null
      or to_regclass('public.health_layer_consents') is null then
     return new;
@@ -284,12 +241,11 @@ drop trigger if exists a_stale_withdrawal on public.ai_consents;
 create trigger a_stale_withdrawal before update on public.ai_consents for each row
   when (old.withdrawn_at is not null and new.withdrawn_at is null) execute function public.stale_consent_skip();
 
--- RÜCKBAU, ohne Datenverlust:
+-- RÜCKBAU, ohne Datenverlust. Folge: …230000, …220000, …210000, …200000; die erste Anweisung erzwingt sie. In EINER Transaktion ausführen.
+--   do $$ begin if to_regprocedure('public.stale_without_document(uuid, text)') is not null then raise exception 'Zuerst 20261223230000 zurückbauen'; end if; end $$;
 --   drop trigger a_stale_health on public.athlete_documents;  drop trigger a_stale_health on public.athlete_series;
 --   drop trigger a_stale_health on public.health_entries;     drop trigger a_stale_health on public.health_shares;
 --   drop trigger a_stale_withdrawal on public.sensitive_consents;  drop trigger a_stale_withdrawal on public.ai_consents;
---   drop trigger z_clean_held on public.sensitive_consents;
---   drop function public.withdrawal_cleans_held(), public.decision_without_new(jsonb, jsonb);
 --   drop function public.stale_document_clean(), public.stale_decision_clean(), public.stale_health_skip(),
 --                 public.stale_consent_skip(), public.stale_writer_withdrew(), public.without_new_sensitive(jsonb, jsonb),
 --                 public.keep_fields(jsonb, jsonb, text[], jsonb), public.as_list(jsonb), public.writer_is_stale();

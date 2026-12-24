@@ -13,7 +13,14 @@
 --   C1  Beides trifft zu, der Schreiber ist alt und die Person hat hier kein Dokument: Das Einfügen des Dokuments wird
 --       ABGEWIESEN. Die alte App meldet dann «Abweichender Stand» für diese Person und gleicht die übrigen weiter ab.
 --       (Überspringen hiesse hier: Sie meldet Erfolg, gespeichert ist nichts.)
---   C2  Zeilen zu einer Person ohne Dokument werden in einem solchen Bestand übersprungen; C1 hat sie gemeldet.
+--   C2  Zeilen zu einer Person ohne Dokument, in einem solchen Bestand: Trainingszeilen werden übersprungen, die Person ist
+--       durch C1 gemeldet. Gesundheitszeilen werden ABGEWIESEN: Die alte App schickt sie auch zu Personen, deren Dokument
+--       sie nie sendet, und meldete sonst Erfolg. Ihr Gesundheitsabgleich bleibt stehen, bis das Dokument da ist.
+--   C3  Trägt eine NEUE Person die Kennung einer geräumten, gehören Trainingszeilen, die älter sind als sie, nicht zu ihr und
+--       werden übersprungen. Verglichen wird das Anlagedatum der Zeile mit dem der Person.
+--
+-- FREMDE erfahren nichts: Auslöser laufen vor der Zeilenregel. Wer im Bestand nicht schreiben darf, wird darum hier zuerst
+-- aussortiert und bekommt dieselbe Antwort wie ohne diese Datei (403).
 --
 -- Eine neue Person mit wiederverwendeter Kennung (`athlete-1`) ist jünger und geht durch.
 --
@@ -40,7 +47,8 @@ create or replace function public.stale_without_document(p_owner uuid, p_athlete
 returns boolean
 language sql stable security definer set search_path = ''
 as $$
-  select public.writer_is_stale()
+  select public.can_use_pool(p_owner) is true
+     and public.writer_is_stale()
      and exists (select 1 from public.sync_revisions s where s.owner_id = p_owner and s.purged_through > 0)
      and not exists (select 1 from public.athlete_documents d where d.owner_id = p_owner and d.athlete_id = p_athlete_id);
 $$;
@@ -66,28 +74,60 @@ drop trigger if exists a_stale_person on public.athlete_documents;
 create trigger a_stale_person before insert on public.athlete_documents
   for each row execute function public.stale_person_insert();
 
--- C2 --------------------------------------------------------------------------
-create or replace function public.stale_person_row()
+-- C2, C3 ----------------------------------------------------------------------
+-- Nur der direkte Weg: `push_series` meldete sonst «ok» für etwas, das nicht gespeichert ist.
+create or replace function public.stale_series_insert()
+returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+declare v_born text; v_made text := coalesce(new.payload ->> 'createdAt', new.payload ->> 'updatedAt');
+begin
+  if current_setting('request.path', true) is distinct from '/athlete_series' or public.can_use_pool(new.owner_id) is not true
+     or not public.writer_is_stale()
+     or not exists (select 1 from public.sync_revisions s where s.owner_id = new.owner_id and s.purged_through > 0) then
+    return new;
+  end if;
+  select coalesce(d.document ->> 'createdAt', '') into v_born from public.athlete_documents d
+   where d.owner_id = new.owner_id and d.athlete_id = new.athlete_id;
+  if not found then return null; end if;
+  -- Was schon dort steht, gehört zu dieser Person. Eine Zeile ohne Datum gilt bei einer jungen Person als fremd.
+  if coalesce(v_made < v_born, v_born > to_char((now() - interval '89 days') at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS'))
+     and not exists (select 1 from public.athlete_series s where s.owner_id = new.owner_id and s.athlete_id = new.athlete_id
+                        and s.kind = new.kind and s.entry_id = new.entry_id) then
+    return null;
+  end if;
+  return new;
+end;
+$$;
+revoke execute on function public.stale_series_insert() from public, anon, authenticated;
+drop trigger if exists a_stale_person on public.athlete_series;
+create trigger a_stale_person before insert on public.athlete_series
+  for each row execute function public.stale_series_insert();
+
+-- Diese Zeilen schreibt nur der Inhaber, auch im Team; alle anderen bekommen ihre Antwort von der Zeilenregel.
+create or replace function public.stale_health_insert()
 returns trigger
 language plpgsql security definer set search_path = ''
 as $$
 begin
-  if public.stale_without_document(new.owner_id, new.athlete_id) then return null; end if;
+  if auth.uid() = new.owner_id and public.stale_without_document(new.owner_id, new.athlete_id) then
+    raise exception 'Zu dieser Person gibt es hier kein Dokument; zuerst die App aktualisieren' using errcode = 'PT409';
+  end if;
   return new;
 end;
 $$;
-revoke execute on function public.stale_person_row() from public, anon, authenticated;
+revoke execute on function public.stale_health_insert() from public, anon, authenticated;
 do $$
 declare t text;
 begin
-  foreach t in array array['athlete_series', 'health_entries', 'health_shares'] loop
+  foreach t in array array['health_entries', 'health_shares'] loop
     execute format('drop trigger if exists a_stale_person on public.%I', t);
-    execute format('create trigger a_stale_person before insert on public.%I for each row execute function public.stale_person_row()', t);
+    execute format('create trigger a_stale_person before insert on public.%I for each row execute function public.stale_health_insert()', t);
   end loop;
 end;
 $$;
 
--- RÜCKBAU, ohne Datenverlust:
+-- RÜCKBAU, ohne Datenverlust. Folge: …230000, …220000, …210000, …200000; diese Datei zuerst.
 --   drop trigger a_stale_person on public.athlete_documents;  drop trigger a_stale_person on public.athlete_series;
 --   drop trigger a_stale_person on public.health_entries;     drop trigger a_stale_person on public.health_shares;
---   drop function public.stale_person_insert(), public.stale_person_row(), public.stale_without_document(uuid, text);
+--   drop function public.stale_person_insert(), public.stale_series_insert(), public.stale_health_insert(), public.stale_without_document(uuid, text);

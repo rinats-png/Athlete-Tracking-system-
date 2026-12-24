@@ -150,7 +150,7 @@ drop trigger if exists z_after_person on public.athlete_series;
 create trigger z_after_person before insert or update on public.athlete_series
   for each row execute function public.series_after_person();
 
--- RÜCKBAU (vorher eine App ausliefern, die delete_person nicht mehr ruft):
+-- RÜCKBAU. Folge: …230000, …220000, …210000, …200000 (vorher eine App ausliefern, die delete_person nicht mehr ruft):
 --   drop trigger health_entries_after_person on public.health_entries;  drop function public.health_after_person();
 --   drop trigger z_after_person on public.athlete_series;              drop function public.series_after_person();
 --   drop function public.delete_person(uuid, text, bigint, bigint, jsonb, text);

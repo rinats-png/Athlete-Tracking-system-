@@ -4,25 +4,24 @@ Auftrag: Betreiberentscheidung 3 vom 24.12.
 Zweig `cloud/serverschutz-alte-apps`, von `cloud/integration` (Schema 52) abgezweigt.
 **Migrationsentwurf.** Nichts ist produktiv eingespielt, nichts ist abgenommen.
 
-Die Nachprüfung (`cloud/abnahme-serverschutz`, `d44fe507`, Stand `152d0c98`) hat mit **Nein** geurteilt. Danach sind
-N1 bis N4 und der Testausfall bearbeitet; diese Änderungen sind **noch nicht** unabhängig geprüft. N2 ist erst mit einer
-Änderung in der App ganz geschlossen (unten, «Was die App tun muss»).
+Die zweite Nachprüfung (`cloud/abnahme-serverschutz`, `7dff8718`, Stand `a86dfa0d`) hat mit **Nein** geurteilt. Danach sind
+B1 bis B5 und B7 bis B12 bearbeitet, B6 ist eine Grenze der alten App. Diese Änderungen sind **noch nicht** unabhängig geprüft.
 
 Grundsatz: eine Zeile überspringen oder bereinigen, nicht abweisen. Ein abgewiesener Stapel würde bei der alten App
-den ganzen Abgleich anhalten. Eine Ausnahme: das Einfügen eines Personendokuments (`…230000`). Dort liest die alte App
-«keine Zeile» als Erfolg, einen Fehler dagegen als Konflikt dieser einen Person.
+den ganzen Abgleich anhalten. Zwei Ausnahmen in `…230000`, weil die alte App «keine Zeile» dort als Erfolg liest: das Einfügen eines
+Personendokuments (ein Fehler gilt ihr als Konflikt dieser einen Person) und Gesundheitszeilen zu einer Person ohne Dokument.
 
 ## Was gebaut ist
 
 | Datei | Inhalt |
 |---|---|
-| `supabase/migrations/20261223200000_stale_client_a.sql` | **Stufe A.** Eine Änderung am Sportlerdokument entfällt, wenn sie aus einem älteren Schema kommt oder einen Grabstein wieder mit Inhalt füllt. Eine Trainings-, Entscheidungs- oder Mahlzeitenzeile einer neueren App wird auf dem direkten Tabellenweg nicht überschrieben. **Neu (N1):** Die Eingabe des alten Geräts bleibt in `athlete_series_held` stehen, bis jemand entscheidet |
+| `supabase/migrations/20261223200000_stale_client_a.sql` | **Stufe A.** Eine Änderung am Sportlerdokument entfällt, wenn sie aus einem älteren Schema kommt oder einen Grabstein wieder mit Inhalt füllt. Eine Trainings-, Entscheidungs- oder Mahlzeitenzeile einer neueren App wird auf dem direkten Tabellenweg nicht überschrieben. **Neu (N1):** Die Eingabe des alten Geräts bleibt in `athlete_series_held` stehen, bis jemand entscheidet. Ein Widerruf räumt Anlass und Metrik auch dort, ohne Stufe B |
 | `supabase/migrations/20261223210000_delete_person.sql` | **Migration B, SQL-Seite:** `delete_person`, `series_after_person`, `health_after_person`. Den Aufruf in der App baut P0-A5. Neu (F2): `person_health_unseen` sieht im Team auch die Gesundheitszeilen des Inhabers und antwortet nur mit ja oder nein. Neu: `conflict`, `held`, solange zu der Person etwas unentschieden ist |
-| `supabase/migrations/20261223220000_stale_client_b.sql` | **Stufe B.** Für Schreiber ohne Kopf `kydon-schema/<n>`: neue sensible Werte entfallen aus Dokument und Reihen; nach einem Widerruf entfällt das Hochladen der Gesundheitsschicht; ein zurückgezogenes Ja wird nicht wiederbelebt. Neu: Ein Widerruf räumt Anlass und Metrik auch aus `athlete_series_held` |
+| `supabase/migrations/20261223220000_stale_client_b.sql` | **Stufe B.** Für Schreiber ohne Kopf `kydon-schema/<n>`: neue sensible Werte entfallen aus Dokument und Reihen; nach einem Widerruf entfällt das Hochladen der Gesundheitsschicht; ein zurückgezogenes Ja wird nicht wiederbelebt. |
 | `supabase/migrations/20261223230000_purged_person.sql` | **Stufe C, ersetzt den Merker (N2 bis N4).** Speichert nichts. Eine alte App kann eine geräumte Person nicht unbemerkt neu anlegen: Ist die Person vor mehr als 89 Tagen angelegt, wurde im Bestand schon etwas geräumt und fehlt ihr Dokument, wird das Einfügen abgewiesen, und die alte App meldet «Abweichender Stand» |
 
-Neue Tabelle nur `athlete_series_held`, mit RLS: lesen und löschen darf, wer im Bestand arbeiten darf; schreiben kann nur
-der Auslöser. `deleted_persons` gibt es nicht mehr. Jede Datei trägt am Ende ihren Rückbau; der von `…200000` entfernt
+Neue Tabellen, beide mit RLS: `athlete_series_held` (lesen und löschen darf, wer im Bestand arbeiten darf; schreiben kann nur
+der Auslöser) und `athlete_series_settled` (Prüfwerte entschiedener Eingaben, kein Inhalt, kein Zugriff für Nutzer). `deleted_persons` gibt es nicht mehr. Jede Datei trägt am Ende ihren Rückbau; der von `…200000` entfernt
 auch offene Eingaben, vorher also nachsehen.
 Nicht gebaut: B3 aus Migration B (Sperre beim Löschen des Kontos).
 
@@ -41,6 +40,12 @@ Nicht gebaut: B3 aus Migration B (Sperre beim Löschen des Kontos).
 `…210000` bricht ohne `lock_sync_revision` oder `…200000` ab, `…220000` ohne `series_day_lists` oder `…200000`,
 `…230000` ohne `…220000`.
 
+**Rückbau** in der Folge `…230000`, `…220000`, `…210000`, `…200000`, jede Datei in einer Transaktion. `…220000` und `…200000`
+brechen sonst ab und lassen alles stehen; `…210000` hängt an keiner anderen.
+
+**Nummern:** `20261223100000` gibt es über alle Zweige zweimal, `series_day_lists` und `personal_profile`
+(`cloud/s-supabase-rolle`). Vor dem Zusammenführen umnummerieren.
+
 ## Aufgehobene Eingaben (`athlete_series_held`)
 
 - Die Zeile der neuen App gilt weiter. Die Fassung des alten Geräts liegt unverändert daneben, jede andere Eingabe für
@@ -50,6 +55,10 @@ Nicht gebaut: B3 aus Migration B (Sperre beim Löschen des Kontos).
 - **Ein Vermerk endet**, wenn die Zeile denselben Inhalt bekommt, wenn jemand ihn löscht, wenn die gelöschte Zeile nach
   90 Tagen geräumt wird, mit der Person oder mit dem Konto. Für Unentschiedenes gibt es keine Frist: Sie wäre ein stiller
   Verlust.
+- **«Behalten» hält:** Dieselbe Sendung fragt nicht wieder. Gemerkt wird nur ein Prüfwert; er fällt mit dem Löschen der Zeile.
+  Wer dasselbe neu eingibt, wird wieder gefragt.
+- **Gleichzeitig:** Aufheben, `delete_person` und Widerruf nehmen dieselbe Sperre. Eine Löschung, die auf eine laufende Eingabe
+  trifft, antwortet `conflict`, `held`.
 - Kein Vermerk entsteht, wenn das alte Gerät nichts geändert hat, nur Felder nicht kennt oder die Zeile wiederbelebt.
 
 ## Was die App tun muss (nicht gebaut, `src/**` gehört einem anderen Paket)
@@ -95,11 +104,13 @@ Stapel: Datenbank, Anmeldedienst und PostgREST in einem internen Docker-Netz. Ze
 | Lauf | Ergebnis |
 |---|---|
 | Unveränderter Stand `152d0c98`, echte Apps, Abschnitte 7 bis 9 | 5 von 10: N1, N2 und N3 nachgestellt |
-| Stapelprüfung (`pruefung.mjs`) ohne SRV-1, sechsmal auf frischem Stapel | je 19 bestanden, 0 Fehler, 1 übersprungen (nur mit SRV-1) |
-| Stapelprüfung mit SRV-1 darüber | 19 bestanden, 0 Fehler, 1 übersprungen (nur ohne SRV-1) |
-| Gegenprobe: Zeilenschutz, Stufe C und Räumen nach Widerruf entfernt | 6 Fälle rot |
+| Stapelprüfung (`pruefung.mjs`) ohne SRV-1, zweimal auf frischem Stapel | je 22 bestanden, 0 Fehler, 1 übersprungen (nur mit SRV-1) |
+| Stapelprüfung mit SRV-1 darüber | 22 bestanden, 0 Fehler, 1 übersprungen (nur ohne SRV-1) |
+| Fälle der zweiten Nachprüfung, unverändert übernommen (`fremdpruefung/`) | ohne SRV-1 13 von 14, mit SRV-1 14 von 15; rot nur B6 |
+| `fremdpruefung/migrationen.sh` | Rückbau vollständig (91, 36, 45, 100); falsche Folge bricht ab, Widerruf, `delete_person` und neue Daten gehen weiter |
+| Gegenprobe am Stand `a86dfa0d`: Zeilenschutz, Stufe C und Räumen nach Widerruf entfernt | 6 Fälle rot, seither nicht wiederholt |
 | Echte Apps (`echte-app.mjs`, alte App `fcb5f5c8` und `p0-a5` `52fe778a`, ohne SRV-1) | 38 von 39; offen nur N2 nach der Aktualisierung |
-| Abschnitt 8 mit der Änderung aus «Was die App tun muss», Punkt 2 (Wegwerf-Bau) | 4 von 4, Frage steht offen |
+| Abschnitt 8 mit der Änderung aus «Was die App tun muss», Punkt 2 (Wegwerf-Bau, Stand `a86dfa0d`) | 4 von 4, Frage steht offen |
 | Migrationen zweimal erneut angewendet; Rückbau; zweimal erneut | ohne Fehler, danach gleich viele Funktionen, Auslöser und Tabellen |
 | `npm run lint`, `npm run security` | bestanden |
 
@@ -139,8 +150,19 @@ Die fünf Messungen aus der Architekturprüfung:
 - **Stufe C schliesst aus dem Anlagedatum.** Auch eine alte, noch nie hochgeladene Person (etwa aus einer Sicherung) wird
   einer alten App abgewiesen, wenn im Bestand schon etwas geräumt wurde: sichtbar, bis zur Aktualisierung. Eine falsch
   gehende Geräteuhr beim Anlegen kann die Erkennung umgehen.
-- Trainings- und Gesundheitszeilen einer abgewiesenen Person entfallen; gemeldet ist die Person, nicht jede Zeile.
-- Auf dem alten Gerät selbst ersetzt der neuere Stand weiterhin die eigene Eingabe; sie liegt dann nur noch im Konto.
+- Trainingszeilen einer abgewiesenen Person entfallen; gemeldet ist die Person, nicht jede Zeile.
+- **Gesundheitszeilen zu einer Person ohne Dokument** werden abgewiesen, wenn im Bestand schon etwas geräumt wurde. Der
+  Gesundheitsabgleich der alten App hält dann an dieser Person an, auch für die folgenden, bis das Dokument da ist oder die App
+  aktualisiert wird. Dokumente und Training laufen weiter.
+- **Wiederverwendete Kennung:** Trainingszeilen, die älter sind als die neue Person, werden übersprungen (Anlagedatum). Das trifft
+  auch eine echte ältere Zeile, wenn ein altes Gerät sie erstmals schickt. Gesundheitszeilen sind verschlüsselt und tragen kein
+  Datum: Die einer geräumten Person können weiter unter der neuen Person gleicher Kennung ankommen.
+- **Eingabe, die der Server nie sieht (B6):** Ändert die neue App eine Zeile, bevor das alte Gerät seine ältere Eingabe sendet,
+  ersetzt die alte App sie beim Holen auf dem Gerät. Das kann kein Server verhindern. Hat das alte Gerät zuerst gesendet, liegt
+  die Eingabe im Konto, auch wenn das Gerät danach den neueren Stand zeigt.
+- Widerruft ein Trainer, räumt das seine aufgehobenen Eingaben im Bestand des Inhabers nicht; neue werden bereinigt.
+- **Ausserhalb dieses Pakets:** Ein Einfügen für eine Kontokennung, die es nicht gibt, antwortet 409 statt 403. Das kommt aus
+  `20261222100000_sync_revisions` (Zähler vor der Zeilenregel) und verrät, ob ein Konto zu einer Kennung besteht.
 - Der alte Löschweg (F5) nimmt offene Vermerke ohne Frage mit; erst `delete_person` prüft sie.
 - Einzelne geräumte Trainingszeilen lebender Personen bleiben ungeschützt.
 - `health_after_person` lässt den Chiffretext in den als gelöscht markierten Zeilen stehen.
@@ -153,7 +175,7 @@ Die fünf Messungen aus der Architekturprüfung:
 - Der gehostete Dienst und die Produktion.
 - SRV-1 zusammen mit den echten Apps.
 - Gesundheitsschicht in den echten Apps (Passphrase, Verschlüsselung).
-- Entscheiden über einen Vermerk in der App (nur über PostgREST), und Gleichzeitigkeit beim Aufheben.
+- Entscheiden über einen Vermerk in der App (nur über PostgREST). Gleichzeitigkeit nur mit gedehnter Anfrage, je ein Paar.
 - Löschen und Wiederherstellen einer Person über die Oberfläche der neuen App.
 - Widerruf und Einwilligung über die Oberfläche (beides per SQL nachgestellt).
 - Team-Abläufe in der App, Gleichzeitigkeit, Sperrkonflikte, Last (die Teamprüfung oben läuft nur über PostgREST).
@@ -166,6 +188,8 @@ D=<leerer Ordner ausserhalb des Repos>; mkdir -p $D/mig   # alle Migrationen sam
 tests/real/serverschutz/stapel.sh $D
 set -a; . $D/stapel.env; set +a
 node --test tests/real/serverschutz/pruefung.mjs     # mit SRV-1 im Stapel: SSZ_SRV1=1
+node --experimental-strip-types --test tests/real/serverschutz/fremdpruefung/zweite-nachpruefung.mjs
+tests/real/serverschutz/fremdpruefung/migrationen.sh $D   # verändert den Stapel
 ```
 
 `echte-app.mjs` braucht zusätzlich je einen Bau der alten und der neuen App; die Variablen stehen im Kopf der Datei.

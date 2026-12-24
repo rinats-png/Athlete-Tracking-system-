@@ -400,18 +400,76 @@ test('C: Geräumtes legt die alte App nicht neu an und erfährt es; neue Persone
   const einfuegen = (id, document, app = 'alt') => rest(k, 'POST', 'athlete_documents', { body: doc(k, id, app === 'alt' ? 42 : 56, document), app })
   assert.equal((await einfuegen('athlete-1', { name: 'alt', createdAt: vor(200) })).status, 409)
   await reihe(k, [zeile(k, 'athlete-1', 'workout', 'w1', { n: 1 }), zeile(k, 'bleibt', 'workout', 'w2', { n: 2 })])
-  await akte(k, [gesund(k, 'athlete-1', 'h1'), gesund(k, 'bleibt', 'h2')])
+  // Gesundheitszeilen ohne Person werden nicht mit Erfolg verschluckt: Das Paket scheitert ganz und sichtbar.
+  const paket = await rest(k, 'POST', 'health_entries?on_conflict=owner_id,athlete_id,entry_id', { body: [gesund(k, 'bleibt', 'h2'), gesund(k, 'athlete-1', 'h1')], prefer: UPSERT })
+  assert.equal(paket.status, 409)
+  assert.equal(sql(`select count(*) from public.health_entries where owner_id='${k.id}'`), '0')
+  await akte(k, [gesund(k, 'bleibt', 'h2')])
   assert.equal(sql(`select string_agg(entry_id, ',') from public.athlete_series where owner_id='${k.id}'`), 'w2')
   assert.equal(sql(`select string_agg(entry_id, ',') from public.health_entries where owner_id='${k.id}'`), 'h2')
   // Vorhandene Dokumente alter Personen bleiben für die alte App schreibbar.
   assert.equal((await einfuegenErsetzen(k, 'bleibt', 56, { name: 'y', createdAt: vor(300) })).length, 1)
   // Eine andere, neue Person unter derselben Kennung.
   okay(await einfuegen('athlete-1', { name: 'Neu', createdAt: vor(0) }))
-  await reihe(k, [zeile(k, 'athlete-1', 'workout', 'w9', { n: 9 })])
+  await reihe(k, [zeile(k, 'athlete-1', 'workout', 'w9', { n: 9, createdAt: vor(0) }), zeile(k, 'athlete-1', 'workout', 'w1', { n: 1, createdAt: vor(150), updatedAt: vor(0) })])
+  assert.equal(inhalt(k, 'w1'), '', 'die Zeile ist älter als diese Person')
+  await reihe(k, [zeile(k, 'athlete-1', 'workout', 'w9', { n: 10 })])
   assert.equal((await lesen(k, 'athlete-1')).document.name, 'Neu')
-  assert.equal(inhalt(k, 'w9'), '9|t')
+  assert.equal(inhalt(k, 'w9'), '10|t')
   // Die neue App darf Altes zurückholen, und ein Bestand ohne Geräumtes ist nicht betroffen.
   okay(await einfuegen('sicherung', { createdAt: vor(400) }, 'neu'))
   const l = await konto()
   okay(await rest(l, 'POST', 'athlete_documents', { body: doc(l, 'athlete-1', 42, { createdAt: vor(400) }) }))
+})
+
+test('Entschiedenes: dieselbe Sendung fragt nicht wieder, eine neue Eingabe schon; der Prüfwert ist unlesbar und fällt mit der Zeile', async () => {
+  const k = await konto()
+  await anlegen(k, 'p', 56, {})
+  await hochladen(k, [neueZeile('p', 'w1', { n: 'neu' })])
+  const senden = (updatedAt) => reihe(k, [zeile(k, 'p', 'workout', 'w1', { n: 'alt', updatedAt })])
+  await senden('1')
+  await entschieden(k, (await offene(k))[0].id)
+  await senden('1')
+  assert.deepEqual(await offene(k), [])
+  await senden('2')
+  assert.equal((await offene(k)).length, 1)
+  const werte = () => sql(`select count(*) from public.athlete_series_settled where owner_id='${k.id}'`)
+  assert.equal(werte(), '1')
+  for (const m of ['GET', 'DELETE']) assert.equal((await rest(k, m, 'athlete_series_settled?kind=eq.workout', {})).status, 403)
+  okay(await rest(k, 'PATCH', 'athlete_series?entry_id=eq.w1', { body: { deleted_at: new Date().toISOString() } }))
+  assert.equal(werte(), '0')
+  // Räumen mit der Person ist keine Entscheidung.
+  okay(await rest(k, 'PATCH', 'athlete_documents?athlete_id=eq.p', { body: { deleted_at: new Date().toISOString() }, app: 'neu' }))
+  assert.equal(werte(), '0')
+})
+
+test('Widerruf wirkt auf Aufgehobenes auch, wenn das alte Gerät erst danach sendet', async () => {
+  const k = await konto()
+  await anlegen(k, 'p', 56, {})
+  await hochladen(k, [{ ...neueZeile('p', 'e1', { decision: 'neu', trigger: 'plateau' }), kind: 'decision' }])
+  await widerrufen(k)
+  await reihe(k, [zeile(k, 'p', 'decision', 'e1', { trigger: 'sleep_below_baseline', metric: { kind: 'diary', key: 'stress' }, decision: 'alt' })])
+  assert.deepEqual((await offene(k)).map((h) => h.payload), [{ trigger: 'plateau', metric: null, decision: 'alt' }])
+})
+
+test('Fremde und Trainer erfahren aus dem Einfügen nichts: gleiche Antwort mit und ohne Dokument, Räumung oder Konto', async () => {
+  const { inhaber, trainer } = await team()
+  const fremd = await konto()
+  const leer = await konto()
+  await anlegen(inhaber, 'da', 56, { createdAt: '2020-01-01T00:00:00.000Z' })
+  await anlegen(inhaber, 'weg', 56, {})
+  assert.equal((await loeschen(inhaber, inhaber.id, 'weg')).status, 'ok')
+  sql(`update public.athlete_documents set deleted_at = now() - interval '91 days' where owner_id='${inhaber.id}' and athlete_id='weg'; select public.purge_expired()`)
+  const antwort = async (k, owner, id) => {
+    const r = [
+      ...(k === trainer ? [] : [await rest(k, 'POST', 'athlete_documents', { body: doc(owner, id, 42, {}) }), await rest(k, 'POST', 'athlete_series', { body: zeile(owner, id, 'workout', 'x', {}) })]),
+      await rest(k, 'POST', 'health_entries', { body: gesund(owner, id, 'x') }),
+    ]
+    return r.map((x) => [x.status, x.data])
+  }
+  for (const k of [fremd, trainer]) {
+    const alle = [await antwort(k, inhaber, 'da'), await antwort(k, inhaber, 'weg'), await antwort(k, leer, 'da')]
+    assert.ok(alle.flat().every(([status]) => status === 403), JSON.stringify(alle))
+    assert.deepEqual([alle[1], alle[2]], [alle[0], alle[0]])
+  }
 })
