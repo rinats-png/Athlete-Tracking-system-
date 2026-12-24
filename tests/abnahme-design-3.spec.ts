@@ -36,23 +36,26 @@ async function oeffne(page: Page, pfad: string) {
   await page.locator('h1').first().waitFor()
 }
 
-// Jede Messung eines Tages wird mit 12:00 Uhr gespeichert (TestRunScreen): zwei heutige haben dieselbe Zeit.
-const zweiHeute: Fall[] = [
-  ['countermovement_jump', '2026-12-23T12:00:00.000Z', 38],
-  ['countermovement_jump', '2026-12-23T12:00:00.000Z', 40],
-]
-
-test('N1 Start: von zwei heutigen Messungen steht die zuletzt erfasste, nicht die erste als «Erste Messung»', async ({ page }) => {
-  await bestand(page, zweiHeute)
-  await oeffne(page, '/')
-  await expect(page.getByTestId('today-changes')).toContainText('40 cm')
-})
-
-test('N1 Ergebnis: die zweite heutige Messung ist nicht noch einmal der Ausgangswert', async ({ page }) => {
-  await bestand(page, zweiHeute)
-  await oeffne(page, '/ergebnis/nach-1')
-  await expect(page.getByTestId('result-core')).toBeVisible()
-  await expect(page.getByTestId('result-value-card')).not.toContainText('Ausgangswert')
+// Neue Messungen desselben Tages bekommen einen späteren Zeitpunkt (tests/gleicher-tag.spec.ts).
+// Das nachträgliche Ändern des Messtags behält dagegen die Uhrzeit: beide stehen dann auf 12:00.
+test('N1 Datum ändern auf einen belegten Tag: nur eine der beiden Messungen ist der Ausgangswert', async ({ page }) => {
+  await bestand(page, [
+    ['countermovement_jump', '2026-12-23T11:00:00.000Z', 40],
+    ['countermovement_jump', '2026-12-22T11:00:00.000Z', 38],
+  ])
+  await oeffne(page, '/ergebnis/nach-0')
+  await page.getByRole('button', { name: 'Wert korrigieren' }).click()
+  await page.getByLabel('Messtag').fill('2026-12-22')
+  await page.getByRole('button', { name: 'Korrektur speichern' }).click()
+  await expect(page.getByText('Gespeichert.').first()).toBeVisible()
+  let ausgangswerte = 0
+  for (const id of ['nach-0', 'nach-1']) {
+    await oeffne(page, `/ergebnis/${id}`)
+    const karte = page.getByTestId('result-value-card')
+    await expect(karte).toBeVisible()
+    if ((await karte.textContent())!.includes('Ausgangswert')) ausgangswerte++
+  }
+  expect(ausgangswerte).toBe(1)
 })
 
 const nurAbbruch: Fall[] = [['back_squat_1rm', '2026-12-23T12:00:00.000Z', 22, { protocol: ABBRUCH }]]
@@ -91,4 +94,14 @@ test('M14 Leistungsprofil: eine hervorgehobene Hauptaktion', async ({ page }) =>
   await oeffne(page, '/performance')
   await expect(page.getByTestId('perf-trend')).toBeVisible()
   await expect(page.locator('main .k-action, main [class*="var(--k-action)"]').first()).toBeVisible()
+})
+
+test('N5 Testvorbereitung: der Abbruchsatz eines früheren Versuchs steht nicht bezugslos unter dem gültigen Wert', async ({ page }) => {
+  await bestand(page, [
+    ['back_squat_1rm', '2026-12-22T11:00:00.000Z', 30, { protocol: ABBRUCH }],
+    ['back_squat_1rm', '2026-12-20T11:00:00.000Z', 100, { protocol: { ...ABBRUCH, abortReason: '' } }],
+  ])
+  await oeffne(page, '/tests/back_squat_1rm/details')
+  await expect(page.getByTestId('test-last')).toContainText('100')
+  await expect(page.getByTestId('test-last').getByText('Der Versuch wurde abgebrochen.', { exact: true })).toHaveCount(0)
 })
