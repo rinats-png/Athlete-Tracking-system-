@@ -94,3 +94,12 @@ samt Zusammenführen mit dem Kern (nach dessen offenen Punkten).
 An Design-Leitung: Entscheidungen 5 und 6, acht Vergleiche bis 12:30 Europe/Berlin.
 Noch nicht vergeben: Serverschutz gegen alte Clients (nach der Architekturprüfung), Nachprüfung der vorgemerkten
 Löschung (mit der nächsten unabhängigen Prüfung), unabhängige Prüfung der Sofortkorrektur.
+
+## Nach der Architekturprüfung (24.12., ca. 06:07 UTC)
+Ergebnis (`cloud/architekturpruefung-abgleich` 9cbf8272): kein Neubau, keine Abnahme.
+- P0-A5: zwei Kennungen je Körperwert, Startpaket, Sperrfrist, Aufruf `delete_person`, Zusammenführen. TW-i/TW-j warten.
+- Neue Sitzung `session_01CYuuHhefPwStUwJP24gWPq`: Serverschutz Stufe A/B und SQL-Seite Migration B (Entwurf,
+  `cloud/serverschutz-alte-apps`).
+- Fremdprüfung 5: Nachprüfung `97e5a7a2`.
+- **Offen beim Betreiber:** (1) Stufe A hält Dokumentänderungen alter Geräte bis zur Aktualisierung zurück – annehmen?
+  (2) Feste Personenkennung vor der ersten Auslieferung oder Zwischenlösung mit Nachfrage? Empfehlung: ja; feste Kennung.
