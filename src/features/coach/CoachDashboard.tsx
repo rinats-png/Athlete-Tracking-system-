@@ -69,19 +69,7 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
   }
 
   return (
-    <div className="flex flex-col gap-3">
-      {/* Am Telefon steht die Liste vor den Kennzahlen: die Personen sollen ohne Wischen sichtbar sein. */}
-      <div className="order-1 grid grid-cols-2 gap-3 sm:order-none lg:grid-cols-4">
-        <Stat label={t('coachDash.athletes')} value={summary.athletes} />
-        <Stat label={t('coachDash.thisMonth')} value={summary.assessmentsThisMonth} />
-        <Stat
-          label={t('coachDash.needsAttention')}
-          value={summary.needsAttention}
-          tone={summary.needsAttention > 0 ? 'warn' : 'neutral'}
-        />
-        <Stat label={t('coachDash.testsImproving')} value={`${summary.improvingTests} / ${summary.judgedTests}`} />
-      </div>
-
+    <>
       <Panel>
         <PanelHeader
           className="flex-wrap [&>div:first-child]:min-w-[min(10rem,100%)]"
@@ -136,10 +124,22 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
         </div>
       </Panel>
 
-      <p className="order-2 mt-1 max-w-[70ch] text-[12px] leading-relaxed text-ink-muted sm:order-none">
+      {/* Die Liste steht vor den Kennzahlen: die Personen sollen ohne Wischen sichtbar sein. */}
+      <div className="my-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat label={t('coachDash.athletes')} value={summary.athletes} />
+        <Stat label={t('coachDash.thisMonth')} value={summary.assessmentsThisMonth} />
+        <Stat
+          label={t('coachDash.needsAttention')}
+          value={summary.needsAttention}
+          tone={summary.needsAttention > 0 ? 'warn' : 'neutral'}
+        />
+        <Stat label={t('coachDash.testsImproving')} value={`${summary.improvingTests} / ${summary.judgedTests}`} />
+      </div>
+
+      <p className="max-w-[70ch] text-[12px] leading-relaxed text-ink-muted">
         {t('coachDash.method')}
       </p>
-    </div>
+    </>
   )
 }
 
