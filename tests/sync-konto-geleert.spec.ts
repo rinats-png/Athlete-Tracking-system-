@@ -112,3 +112,28 @@ for (const zuerst of ['Dokumente', 'Gesundheit'] as const)
     expect(b.athlete('athlete-1')!.health.labs).toHaveLength(1)
     expect(server.health.filter((r) => !r.deleted_at)).toHaveLength(zeilen)
   })
+
+for (const wahl of ['mine', 'theirs'] as const)
+  test(`über 80 Tage weg, das eigene Konto ist ganz leer (L1d): je Person wird gefragt, «${wahl}» gilt für jede`, async () => {
+    const server = new KernServer()
+    server.ohneB = true
+    const a = await Geraet.neu(server, storeOf(person('p1', 'Ada'), person('p2', 'Bea'), person('p3', 'Cleo')))
+    await a.sync()
+    const b = await Geraet.neu(server)
+    for (const g of [b, a, b]) await g.sync()
+    leere(server)
+    b.lagAus(100)
+    for (let i = 0; i < 3; i++) await b.sync()
+    expect(b.data.athletes.map((x) => x.id).sort()).toEqual(['p1', 'p2', 'p3'])
+    expect(b.conflicts.map((c) => [c.area, c.id]).sort()).toEqual([['person', 'p1'], ['person', 'p2'], ['person', 'p3']])
+    // Nach der ersten Antwort ist das Konto nicht mehr leer. Die übrigen Fragen bleiben, bis jemand antwortet.
+    for (let n = 2; n >= 0; n--) {
+      await b.decide(b.conflicts[0], wahl)
+      await b.sync()
+      await b.sync()
+      expect(b.conflicts).toHaveLength(n)
+    }
+    const da = wahl === 'mine' ? ['p1', 'p2', 'p3'] : []
+    expect(b.data.athletes.map((x) => x.id).filter((id) => /^p\d$/.test(id)).sort()).toEqual(da)
+    expect(server.documents.filter((d) => !d.deleted_at).map((d) => d.athlete_id).filter((id) => /^p\d$/.test(String(id))).sort()).toEqual(da)
+  })

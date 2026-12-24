@@ -1004,7 +1004,10 @@ class Run {
               unsentDays(mine, base.series[id] ?? {}).length === 0 &&
               reconcileSeries(mine, [], base.series[id] ?? {}, [], { full: false, purgedThrough: 0 }).pushes.length === 0
             : legacy?.base[id] !== undefined && legacy.base[id] === this.legacyPrint(athlete) && !this.legacyChanged(athlete, legacy)
-        if (untouched && !unseen) {
+        // Nach langer Abwesenheit ist das eigene Konto ganz leer: Gelöscht und geräumt sieht dann genauso aus wie eine halbe
+        // Kontolöschung oder ein Verlust auf dem Server (`wiped`). Das entscheidet ein Mensch, für jede Person bis zur Antwort.
+        const emptied = !head && this.uid === this.me && (heads.size === 0 || base.conflicts.some((c) => c.area === 'person' && c.id === id && !c.mineGone))
+        if (untouched && !unseen && !emptied) {
           // Zurückgehaltenes und was das Gerät nie verlässt, stand dort nie: es geht nicht still mit.
           const rest = onlyHere(store, athlete, mine)
           const print = rest ? fingerprint(athlete) : ''
