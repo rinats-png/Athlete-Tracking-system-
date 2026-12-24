@@ -71,6 +71,8 @@ export function WeekReviewScreen() {
           <p className="mt-3 text-[14px] leading-snug opacity-85">
             {review.load.previousWeeklyMean != null ? t('week.load.compare', { mean: formatNumber(review.load.previousWeeklyMean, locale, 0) }) : t('week.load.noBaseline')}
           </p>
+          <div className="mt-3 h-1.5 overflow-hidden rounded-pill bg-white/20" aria-hidden><div className="h-full rounded-pill bg-[var(--k-deep-accent)]" style={{ width: `${checkFrac * 100}%` }} /></div>
+          <p className="mt-1.5 text-[12px] opacity-85">{t('week.days', { count: review.checkinDays })}</p>
         </section>
 
         {/* Asymmetrisches Paar (≈ 56 : 44) mit gegenläufigen Konturen: belegte Veränderung links, Check-ins als Ring rechts. */}
