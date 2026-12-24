@@ -208,8 +208,11 @@ async function spiele(seed: number): Promise<string[]> {
     const felder = c.area === 'diary' ? ['weightKg'] : c.area === 'biometrics' ? ['bodyWeightKg'] : c.area === 'athlete' ? ['notes'] : c.area === 'profile' ? ['goal', 'position'] : ['wert']
     const dort: Knoten[] = []
     const hier: Knoten[] = []
+    /** Gefragt, und auf der gewählten Seite stand in diesem Feld nie etwas: die andere Fassung unterlag trotzdem. */
+    const unterlegen: Knoten[] = []
     for (const f of felder) {
       if (c.fields.length > 0 && !c.fields.includes(f)) continue
+      const [d0, h0] = [dort.length, hier.length]
       const key = `${c.area}/${c.area === 'athlete' || c.area === 'profile' ? c.area : tag}/${f}`
       const w = wertVon(c.area as Bereich, f, c.theirs)
       if (w != null && knoten(key, w)) dort.push(knoten(key, w)!)
@@ -217,6 +220,8 @@ async function spiele(seed: number): Promise<string[]> {
       const m = fassungen(a).get(key)
       if (m != null) hier.push(knoten(key, m)!)
       else hier.push(...[...(alle.get(key)?.values() ?? [])].filter((k) => k.geloescht))
+      const [gewaehlt, andere] = wahl === 'mine' ? [hier.slice(h0), dort.slice(d0)] : [dort.slice(d0), hier.slice(h0)]
+      if (gewaehlt.length === 0) unterlegen.push(...andere)
     }
     const [bleibt, geht] = wahl === 'mine' ? [hier, dort] : [dort, hier]
     if (!(await mitUhr(p, () => p.g.decide(c, wahl)))) { log(`${p.name} Antwort auf ${c.area}/${c.id} nicht angenommen`); return }
@@ -224,6 +229,7 @@ async function spiele(seed: number): Promise<string[]> {
     // Wer gewinnt, hat die andere Fassung gesehen — auch wenn später anderswo wieder anders entschieden wird.
     for (const k of bleibt) geht.forEach((g) => k.eltern.add(g))
     if (bleibt.length === 0) for (const k of geht) k.entschieden = true
+    for (const k of unterlegen) k.entschieden = true
   }
 
   const frei = (p: Platz) => !plaetze.some((q) => q.speicher === p.speicher && q.laeuft)

@@ -1613,3 +1613,29 @@ Kein Mangel, zur Kenntnis: Steht zur eigenen Person noch die Frage «im Team gel
 
 **Startpaket:** 1 536 345 Byte = 1500,3 KB. `loading.spec.ts` ist nur grün, weil es rundet; der nächste Zusatz macht es rot. Seitenfälle 131 grün, 5 übersprungen. Die neue Abfrage (`document->>createdAt`) antwortet am echten lokalen Server
 richtig: Mitglieder sehen die Zeile, Fremde nichts. **Nicht geprüft:** der ganze Ablauf am echten Stapel.
+
+## Zusammenführung @ `d9d67c59`: INT-1 bis INT-3 behoben, neu GZ-1 im Kern
+
+**Berichtigung:** Die Endmeldung «0 offene Verlustfälle, 9200 Zufallsläufe ohne Verlust» gilt nicht mehr. **Offen ist 1 (GZ-1).** Er steckt wiederholbar schon in `a044ecf4d` und `5de3852d`; die früheren Reihen trafen ihn nicht.
+
+| Nr. | Schwere | Mangel | Nachstellen |
+|---|---|---|---|
+| GZ-1 | **hoch, still, Art. 9** | Ging beim Anlegen einer Gesundheitsangabe eine Uhr vor (zehn Minuten genügen), liegt ihr Stempel in der Zukunft. `later` (`healthConsent.ts`) gibt jeder Änderung «letzter Stempel + 1 ms», auf jedem Gerät denselben. A schreibt 101, B 102. Ändert oder löscht A danach noch einmal, hält `knewRow` (`bothVersions.ts`: `version === last.mine`) die Fassung von B für die bekannte. 102 ist überall weg, ohne Sicherung, der Lauf meldet «ok» | `fremdpruefung-stempel`: 4 rot, Gegenprobe mit richtiger Uhr 2 grün. `gesundheit-zufall` Saaten 70082, 80187, 80228, 80296 |
+
+Belegt: Bekommt der Folgestempel probeweise einen zufälligen Abstand, sind alle vier Saaten und alle sechs festen Fälle grün. Das ist der Nachweis der Ursache, kein Vorschlag. Ansatz: Gleicher Stempel gilt nur als bekannt,
+wenn auch der Inhalt gleich ist.
+
+| Punkt | Urteil | Beleg |
+|---|---|---|
+| INT-1 Kasse | behoben | `97fee6d5` ist enthalten, `kasse-echt` am lokalen Stapel: 0 verletzt |
+| INT-2 KL-1 | behoben | `4fb61e28` ist enthalten, Sperre `begin_account_deletion` erhalten. `kl1-echt`: E9 beendet, E17 bei 150 und 1999 fremden Kassen geschlossen, bei 2001 sauberes Nein ohne Löschung, E18 beendet |
+| INT-3 Vermerk | behoben | E6: Antwort 409 mit `subscriptions_ended`, kein Vermerk, Konto und Daten da; die App sagt es |
+
+520 Seitenfälle grün, 10 übersprungen; `npm run security` Ausgang 0; Startpaket 1497,9 KB. Eigene Reihen am Stand: 480 (Y1) und 300 Saaten `sync-zufall` ohne Befund; `gesundheit-zufall` 400 Saaten «alle Geräte ändern» mit
+3 Verlusten, alle GZ-1. Dessen Lagen «Widerruf» und «nur ein Gerät» liefen in die Zeitgrenze und zählen nicht.
+
+**Prüffälle:** Die Anpassungen sind zulässig, eine nur mit Vermerk: B3b («nach halber Löschung weiter genutzt») ist ohne Migration B jetzt als erwartet rot markiert. Dort bleibt der Abgleich aus, bis ihn jemand von Hand einschaltet. Der Fall
+verlangte das vorher auch ohne B; es spricht dafür, Migration B vor der App einzuspielen. **Mein Massstab** in `fremdpruefung-zufall` hatte eine Lücke (Saat 70236): Ein gefragtes und bewusst verworfenes Feld zählte als still verloren, wenn die andere
+Seite dort nie etwas hatte. Berichtigt.
+
+Bekannte Reste unverändert: KL-g (E16), Dateiablage und echte Edge-Laufzeit nicht geprüft. `srv-1-app` und der Kontowechsel sind nicht enthalten.

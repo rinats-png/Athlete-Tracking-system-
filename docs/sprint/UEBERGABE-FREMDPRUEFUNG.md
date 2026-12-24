@@ -1,4 +1,4 @@
-# Übergabe Fremdprüfung (24.12., 02:55 UTC)
+# Übergabe Fremdprüfung (24.12., 04:20 UTC)
 
 **Ziel:** Fehler finden, nicht bestätigen. Keine Behebung; Push nur auf `cloud/abnahme-abgleich`. Bericht: `FREMDPRUEFUNG-P0.md`.
 
@@ -8,21 +8,22 @@
 |---|---|---|---|
 | Stufe 1 | `e850eea8`, dann `e0bb0b35` | Nein | «setzt zurück» (`fremdpruefung-tag-zugleich`), S1a (`fremdpruefung-person-frage`), Zeile 3 der Resteliste |
 | Tagesregel, Migration | `34e9f059` | TR1 behoben, kein bekannter Mangel | auf echtem Stapel nur mit einem Konto geprüft (`fremdpruefung-tagesregel-echt`) |
-| Tagesregel, Einbau (Abgleichkern) | `a044ecf4d`, zusammengeführt `5de3852d8` | Ja, kein offener Verlustfall in den Läufen | Prüfhilfe `changeHere` (`sync-besitz:117`, `:139` rot); leicht: ZP, ZL |
+| Tagesregel, Einbau (Abgleichkern) | `a044ecf4d`, zusammengeführt `5de3852d8` | Ja für Training und Tagebuch; Gesundheit siehe GZ-1 unten | Prüfhilfe `changeHere` (`sync-besitz:117`, `:139` rot); leicht: ZP, ZL |
 | Zweitschrift | `44650b0b` | Ja, ZN-a bis ZN-d behoben | keine |
 | Nachladen | `330f12f5` | Ja, V9 behoben | leicht: V9a (HTML mit 200), V9b (Stil) (`fremdpruefung-startpaket`) |
 | Kasse | `97fee6d5` | K6 behoben | echter Anbieter ungeprüft (`scripts/fremdpruefung/kasse-echt.mjs`) |
 | Löschschutz | `a1a482ff` | Nein | L1c (`fremdpruefung-loeschen-echt`) |
 | P0-B2 | `5de3852d8` | L1c und L1d behoben | Löschfunktion selbst lief nicht mit |
 | Rückfrage ohne Besitzer, Kontowechsel | `d1a57039` | Nein | TW-c behoben; TW-d hoch, TW-e mittel (`fremdpruefung-teamzufall` TW4, TW1) |
-| Zusammenführung, Serverteil | `5de3852d` | Nein | INT-1 Kasse alt (`97fee6d5` fehlt), INT-2 KL-1 fehlt; `npm run security` ohne Fehler |
+| Zusammenführung, Serverteil | `d9d67c59` | Ja | INT-1 bis INT-3 behoben |
+| Abgleichkern, Gesundheitsschicht | `d9d67c59` (auch `a044ecf4d`) | **Nein** | GZ-1 offen, gleicher Stempel für zwei Fassungen (`fremdpruefung-stempel`) |
 | Kontolöschung KL-1 | `4fb61e28` | Ja mit Rest | KL-g und KL-h (`scripts/fremdpruefung/kl1-echt.mjs` E16, E15), KL-j wackelnder Prüffall |
 | Gesundheit | `a044ecf4d` | H1 und H2 behoben, nur im Nachbau | echter Stapel (`fremdpruefung-gesundheit-*`) |
 | SRV-1, App-Teil | `0b8a24213` | Ja | `alte-app.real.ts` A3 anzupassen |
 | Trainerfreigabe TRF-1 | `53094dfef` | Ja, TRF-a behoben | Rechtstext, `npm run security` |
 | Kennung | `e850eea8` | Ja mit Rest | U1a, U1b (`fremdpruefung-kennung`) |
 
-**Noch offen:** neue Stände für Kontowechsel (TW-d, TW-e), KL-1, Stufe 1 und Kennung; jeder wird von der Koordination gemeldet.
+**Noch offen:** GZ-1 im Kern, neue Stände für Kontowechsel (TW-d, TW-e), KL-1, Stufe 1 und Kennung; jeder wird von der Koordination gemeldet.
 SRV-1 prüft die Supabase-Sitzung, nicht doppeln.
 
 **KL-1 nachstellen:** `aufbau.sh` auf `ccae8b3d` mit Stand `4fb61e28`; dessen `anbieter.mjs` beenden und `kl1-anbieter.mjs` starten (kennt
