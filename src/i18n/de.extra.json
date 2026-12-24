@@ -972,6 +972,7 @@
     "plan": "Testplan",
     "planHint": "Jeden Test einzeln starten. Zwischenstände bleiben erhalten.",
     "progress": "Fortschritt",
+    "continue": "Weitermessen",
     "measure": "Messen",
     "addTest": "Weiteren Test hinzufügen",
     "unplanned": "nicht geplant",

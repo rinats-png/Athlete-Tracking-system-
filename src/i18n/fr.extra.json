@@ -972,6 +972,7 @@
     "plan": "Plan de tests",
     "planHint": "Lance chaque test individuellement. La progression partielle est conservée.",
     "progress": "Progression",
+    "continue": "Continuer les mesures",
     "measure": "Mesurer",
     "addTest": "Ajouter un autre test",
     "unplanned": "non planifié",

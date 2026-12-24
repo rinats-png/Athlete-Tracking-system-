@@ -3,6 +3,7 @@ import { useRef } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Circle, CircleCheck, Play } from 'lucide-react'
+import { HeroProgress, TrainingHero } from '@/features/plan/TrainingHero'
 import { Panel } from '@/components/ui/Panel'
 import { TestThumb } from '@/features/shared/TestRows'
 import { Button } from '@/components/ui/Button'
@@ -93,24 +94,25 @@ export function BatteryScreen() {
       </Button>
       <ScreenHeader eyebrow={t('battery.eyebrow')} title={pick(battery.name, locale)} intro={pick(battery.description, locale) ?? rationale(battery.slug.replace(/^discipline:/, ''))} />
 
-      <div className="max-w-2xl">
-        <Panel className="p-[18px]">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-            <h2 className="text-[17px] font-bold">{t('battery.progress', { done: doneCount, total: rows.length })}</h2>
-            <span className="text-[13px] text-ink-secondary">{t('battery.duration', { minutes: battery.durationMinutes })}</span>
+      <div className="grid grid-cols-1 items-start gap-x-8 gap-y-4 lg:grid-cols-2 [&>*]:min-w-0">
+        <div className="flex flex-col gap-4">
+          <TrainingHero
+            testId="battery-hero"
+            sport={battery.disciplineIds?.[0] ?? (decoded.startsWith('discipline:') ? decoded.slice('discipline:'.length) : null)}
+            chip={t('battery.duration', { minutes: battery.durationMinutes })}
+            title={t('battery.progress', { done: doneCount, total: rows.length })}
+            onGo={start}
+            go={t('battery.start')}
+          >
+            <HeroProgress done={doneCount} total={rows.length} label={t('battery.progress', { done: doneCount, total: rows.length })} />
+          </TrainingHero>
+          <div className="px-1">
+            <p className="text-[13px] leading-relaxed text-ink-secondary">{t('battery.startHint')} {t('battery.summary')}</p>
+            <p className="mt-1 text-[12px] text-ink-muted">{t('battery.doneWithin', { days: DEFAULT_RETEST_DAYS })}</p>
           </div>
-          <div role="progressbar" aria-label={t('battery.progress', { done: doneCount, total: rows.length })} aria-valuenow={doneCount} aria-valuemin={0} aria-valuemax={rows.length} className="mt-3 h-2 overflow-hidden rounded-pill bg-[var(--k-progress-track)]">
-            <div className="h-full rounded-pill bg-[var(--k-progress)]" style={{ width: `${(doneCount / Math.max(1, rows.length)) * 100}%` }} />
-          </div>
-          <p className="mt-3 text-[13px] text-ink-secondary">{t('battery.startHint')} {t('battery.summary')}</p>
-          <p className="mt-1 text-[12px] text-ink-muted">{t('battery.doneWithin', { days: DEFAULT_RETEST_DAYS })}</p>
-          <Button variant="primary" size="lg" className="mt-4 min-h-[52px] w-full" onClick={start}>
-            <Play size={16} strokeWidth={2.5} aria-hidden />
-            {t('battery.start')}
-          </Button>
-        </Panel>
+        </div>
 
-        <ul className="mt-3 divide-y divide-line border-b border-line">
+        <ul className="panel divide-y divide-line px-4">
           {rows.map(({ testSlug, latest, done }) => {
             const test = getTest(testSlug)
             if (!test) return null

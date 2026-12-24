@@ -14,6 +14,7 @@ import { provenanceOf } from '@/data/documentCoverage'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { formatDate } from '@/lib/format'
 import { SportSelector } from './SportSelector'
+import { HeroProgress } from '@/features/plan/TrainingHero'
 import { readOwnedEquipment, writeOwnedEquipment } from './EquipmentFilter'
 import { CatalogFilter } from './CatalogFilter'
 import { QUICK_FILTERS, matchesQuick, type QuickFilter } from '@/domain/testFilter'
@@ -251,7 +252,10 @@ export function TestCatalogScreen() {
 
   const filterProps = { keys, counts, active: quick, onToggle: toggleQuick, onClear: () => setQuick([]), owned, onOwned: chooseOwned, locale }
   const activeCount = quick.length + (owned.size > 0 ? 1 : 0)
-  const list = (items: TestDefinition[], limit: number) => <MoreList grid items={items} limit={limit} render={row} />
+  // Weisse Karte mit Zeilen, ab Tablet zweispaltig.
+  const list = (items: TestDefinition[], limit: number) => (
+    <div className="panel mt-2 px-4 [&>div>div>:last-child]:border-b-0"><MoreList grid items={items} limit={limit} render={row} /></div>
+  )
   const heading = (title: string, hint: string) => (
     <div className="flex items-baseline justify-between gap-3">
       <h2 className="section-title">{title}</h2>
@@ -270,11 +274,9 @@ export function TestCatalogScreen() {
             <SportSelector
               progress={
                 discipline && core.length > 0 ? (
-                  <div className="w-full" data-testid="tests-hero">
-                    <p className="text-[14px] font-semibold text-accent-text">{t('look.tests.measured', { measured: measuredCore, total: core.length })}</p>
-                    <div className="mt-1.5 h-2 overflow-hidden rounded-pill bg-[var(--k-progress-track)]" aria-hidden>
-                      <span className="block h-full rounded-pill bg-[var(--k-progress)]" style={{ width: `${(measuredCore / core.length) * 100}%` }} />
-                    </div>
+                  <div data-testid="tests-hero">
+                    <p className="mt-1.5 text-[15px] leading-snug text-ink-secondary">{t('look.tests.measured', { measured: measuredCore, total: core.length })}</p>
+                    <HeroProgress done={measuredCore} total={core.length} label={t('look.tests.measured', { measured: measuredCore, total: core.length })} />
                   </div>
                 ) : null
               }
