@@ -838,7 +838,7 @@
     "reasons": {
       "never_measured": "Este test aún falta en el perfil.",
       "overdue": "La última medición es más antigua que el intervalo: tu ajuste o, si no, el valor predeterminado de KYDON.",
-      "feeds_weak_axis": "El test alimenta el eje con mayor necesidad de información.",
+      "feeds_weak_axis": "La prueba cubre un área de tu perfil que aún no tiene ninguna medición.",
       "questionable_last": "El último resultado está con reservas.",
       "reference": "Existe una referencia para ti — el valor se puede valorar.",
       "goal_fit": "Encaja con tu objetivo.",

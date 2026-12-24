@@ -100,7 +100,7 @@ test.describe('Nächster Test', () => {
   })
 })
 
-test('10 km: eine Achse ohne Messwert verdrängt die gemessene Ausdauer nicht', () => {
+test('10 km: eine Achse ohne Messwert zählt nicht, eine gemessene wird nicht als schwach gewählt', () => {
   // «Laufökonomie» speichert kein Test (Vorschlag 19). Die Ausdauer braucht einen Vergleichswert, sonst hat sie kein Perzentil.
   withReference(
     { testSlug: 'cooper_12min', metricKey: 'vo2max_ml_kg_min', method: 'percentiles', values: [40, 50, 60], percentileAnchors: [25, 50, 90], disciplineIds: ['run_10k_discipline'] },
@@ -108,7 +108,8 @@ test('10 km: eine Achse ohne Messwert verdrängt die gemessene Ausdauer nicht', 
       const cooper = { ...result('cooper_12min', daysAgo(100), { distanceM: 2800 }), metrics: { vo2max_ml_kg_min: 45 } }
       const list = nextTests({ ...base, disciplineId: 'run_10k_discipline', results: [cooper] }, asOf)
       expect(list.filter((s) => s.weakAxisId === 'run_economy')).toEqual([])
-      expect(list.find((s) => s.slug === 'threshold_run_30min')).toMatchObject({ weakAxisId: 'endurance' })
+      // Kein Schwerpunkt aus dem Gruppenvergleich: die Ausdauer ist gemessen und zieht keinen Vorschlag nach vorn.
+      expect(list.find((s) => s.slug === 'threshold_run_30min')).toMatchObject({ weakAxisId: null })
     },
   )
 })

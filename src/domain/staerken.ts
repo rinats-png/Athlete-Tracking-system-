@@ -6,7 +6,7 @@ import { axisIdsFor } from '@/lib/scoring'
 import { daysSince } from '@/domain/diary'
 import type { Confirmation } from '@/domain/change'
 import { evaluateResult, type ComparisonEvaluation, type ResultEvaluation } from '@/domain/evaluation'
-import { incomparableReason } from '@/domain/protocolMatch'
+import { incomparableReason, latestStand } from '@/domain/protocolMatch'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { OPEN_AXIS_MIN_REQUIREMENT } from '@/domain/requirementGap'
 import { cleanMaxAgeSettings, resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
@@ -97,22 +97,9 @@ export function staerkenProfil(
   const alt = new Map<string, string>()
   const unbrauchbar = new Set<string>()
 
-  for (const result of neueste(results)) {
+  /** Entwicklung, Ziel und Vergleich einer Messung. */
+  function befunde(result: StoredResult, out: Aussage[]) {
     const { testSlug, performedAt } = result
-    // Zu alt gemessen: weder Stärke noch Möglichkeit, die Anforderung unten nennt es.
-    if (daysSince(performedAt, asOf) > resolveMaxAge(testSlug, maxAge).days) {
-      alt.set(testSlug, performedAt)
-      continue
-    }
-    const hinweis = incomparableReason(result)
-    // Abgebrochen: die Zahl gibt weder Ziel- noch Entwicklungsbefund.
-    const abbruch = !!result.protocol?.abortReason?.trim()
-    if (result.score == null || hinweis || abbruch) {
-      unbrauchbar.add(testSlug)
-      out.push({ grundlage: 'entwicklung', art: 'nicht_vergleichbar', testSlug, performedAt, hinweis: abbruch ? 'staerken.abgebrochen' : hinweis })
-      continue
-    }
-    frisch.add(testSlug)
     const evaluation = evaluateResult(results, result, { context, goal: profile.testGoals?.[testSlug], maxAge })
     const { development, goal } = evaluation
     if (development.available) {
@@ -136,6 +123,33 @@ export function staerkenProfil(
     if (vergleich) {
       out.push({ grundlage: 'vergleich', art: etikettAusVergleich(vergleich) ?? 'lage', testSlug, performedAt, vergleich })
     }
+  }
+
+  for (const result of neueste(results)) {
+    const { testSlug, performedAt } = result
+    // Zu alt gemessen: weder Stärke noch Möglichkeit, die Anforderung unten nennt es.
+    if (daysSince(performedAt, asOf) > resolveMaxAge(testSlug, maxAge).days) {
+      alt.set(testSlug, performedAt)
+      continue
+    }
+    const hinweis = incomparableReason(result)
+    // Abgebrochen: die Zahl gibt weder Ziel- noch Entwicklungsbefund.
+    const abbruch = !!result.protocol?.abortReason?.trim()
+    if (result.score == null || hinweis || abbruch) {
+      unbrauchbar.add(testSlug)
+      out.push({ grundlage: 'entwicklung', art: 'nicht_vergleichbar', testSlug, performedAt, hinweis: abbruch ? 'staerken.abgebrochen' : hinweis })
+      // Ein Abbruch löscht nichts Offenes: Rückschritt und offenes Ziel des Stands davor
+      // bleiben stehen (`latestStand`). Eine Stärke entsteht daraus nicht.
+      const stand = abbruch ? latestStand(results.filter((r) => r.testSlug === testSlug && r.score != null).sort((a, b) => b.performedAt.localeCompare(a.performedAt))) : null
+      if (stand && !stand.protocol?.abortReason?.trim() && !incomparableReason(stand) && daysSince(stand.performedAt, asOf) <= resolveMaxAge(testSlug, maxAge).days) {
+        const davor: Aussage[] = []
+        befunde(stand, davor)
+        out.push(...davor.filter((a) => a.art === 'moeglichkeit' || a.art === 'gehalten'))
+      }
+      continue
+    }
+    frisch.add(testSlug)
+    befunde(result, out)
   }
 
   const discipline = disciplineById(profile.disciplineId ?? null)

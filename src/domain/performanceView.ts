@@ -9,10 +9,9 @@ import { blockingGaps, BLOCKING_GAPS, testGaps, type GapKind, type TestGaps } fr
 import { resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
 import { EMPTY_MAX_AGE } from '@/domain/testMaxAgeEdit'
 import { nextTests, type NextTestSuggestion } from '@/domain/nextTest'
-import { OPEN_AXIS_MAX_SCORE, requirementGap, type RequirementRow } from '@/domain/requirementGap'
+import { requirementGap, type RequirementRow } from '@/domain/requirementGap'
 import { radarProfile } from '@/lib/scoring'
 import type { StoredAthlete, StoredResult, StoredWorkout } from '@/lib/store/localStore'
-import { axesByBasis } from '@/domain/comparisonBasis'
 import type { AxisBasis, RadarAxis } from '@/types/domain'
 import { localDay } from '@/domain/diary'
 import { ratingContextOf } from '@/domain/referenceSelection'
@@ -193,8 +192,6 @@ export interface AthleteToday {
   /** Mindestens eine Achse ist eingestuft. Ohne sie ist «keine Lücke» keine Aussage. */
   anyRated: boolean
   openGaps: RequirementRow[]
-  /** Höchstes Perzentil INNERHALB der Gruppe, gegen die die meisten Achsen stehen; ohne zweite Achse dort kein Vergleich. */
-  strongest: (RequirementRow & { basis: AxisBasis | null }) | null
   nextTest: NextTestSuggestion | null
   event: { name: string; on: string; daysLeft: number } | null
   workoutToday: StoredWorkout | null
@@ -213,12 +210,6 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
   const gapAll = requirementGap(axes, profile.disciplineId)
   const openGaps = gapAll.ranked.filter((r) => r.open)
   const gap = openGaps.length === 1 ? openGaps[0] : null
-  const group = axesByBasis(axes.filter((a) => gapAll.ranked.some((r) => r.axisId === a.axisId)))[0] ?? []
-  const highest = group.length >= 2 ? [...group].sort((a, b) => b.score - a.score)[0] : null
-  // Unter der Referenzmitte ist auch der höchste Stand keine Stärke.
-  const top = highest && highest.score >= OPEN_AXIS_MAX_SCORE ? highest : null
-  const topRow = top ? gapAll.ranked.find((r) => r.axisId === top.axisId) : null
-  const strongest = top && topRow ? { ...topRow, basis: top.basis ?? null } : null
   const today = dayOf(asOf)
   const comp = profile.competition
   const event = comp && comp.on >= today ? { name: comp.name, on: comp.on, daysLeft: Math.round(dayNumber(comp.on) - dayNumber(today)) } : null
@@ -244,7 +235,6 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
     changeCounts: changeCounts(changes),
     gap,
     openGaps,
-    strongest,
     nextTest: suggestions[0] ?? null,
     event,
     workoutToday: athlete.workouts.find((w) => w.day === today) ?? null,

@@ -21,6 +21,7 @@ import {
 import { coverageByDimension } from '@/domain/benchmark'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { flagsFor, largestRegression } from '@/domain/flags'
+import { useStaerken } from '@/features/shared/StaerkenListe'
 import { buildInsights } from '@/domain/insights'
 import { adviceMode } from '@/lib/adviceMode'
 import { radarProfile } from '@/lib/scoring'
@@ -67,10 +68,14 @@ export function AnalysisDeepDive() {
   )
   // Achsen, für die KYDON keinen Messwert hat, sind keine versäumte Messung.
   const open = axes.filter((a) => a.score == null && !a.hasData && !isPendingAxis(a.axisId)).map((a) => a.axisId)
+  const profil = useStaerken()
+  const regression = useMemo(
+    () => largestRegression(data.results, ratingContextOf(data.profile), new Set(profil.moeglichkeiten.flatMap((a) => (a.grundlage === 'entwicklung' ? [a.testSlug] : [])))),
+    [data.results, data.profile, profil],
+  )
   const unmeasured = open.filter((id) => !unvaluedAxis(data.results, id))
   const unvalued = open.filter((id) => unvaluedAxis(data.results, id))
   const comparisons = useMemo(() => baselineComparisons(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
-  const regression = useMemo(() => largestRegression(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
 
   const completed = useMemo(
     () =>

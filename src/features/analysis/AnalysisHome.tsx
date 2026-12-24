@@ -102,7 +102,7 @@ export function AnalysisHome() {
         {profil.naechsterSchritt && unrated > 0 && <p className="px-4 pb-3 text-[13px] text-ink-secondary">{t('overview.unrated', { count: unrated })}</p>}
       </section>
 
-      <Schwerpunkte className="mb-3" />
+      <Schwerpunkte neben className="mb-3" />
 
       <div className="grid gap-3 md:grid-cols-2 md:items-start md:gap-4">
         <Panel>

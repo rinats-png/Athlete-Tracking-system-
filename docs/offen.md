@@ -35,7 +35,7 @@ Acht vorrangige Ansichten und der Trainingsbereich gebaut, noch keine in der Int
 |---|---|
 | Start, Leistungsprofil und Satzerfassung hatten die unabhängige Prüfung nicht bestanden; Behebungen sind im Designstand | Nachprüfung durch Nichterbauer (läuft) |
 | Fachliche Gegenprüfung nicht bestanden: abgebrochene Messung als Ausgangswert, verschwundener Rückschritt, verdecktes Ziel (Bericht auf `cloud/s-design-fachpruefung`) | behoben im Designstand, Nachprüfung läuft |
-| «Schwerpunkte» und Stärkenliste zeigen dasselbe doppelt; Vorschlag: Stärken-Analyse als einzige Quelle | Betreiber |
+| Stärken und Schwerpunkte kommen aus einer Quelle (`staerken.ts`, `cloud/design-behebung-6`); Doppelung auf Analyse und Übersicht entfernt, M5–M7 erledigt. Offen: Startseiten-Ziel (`openGoal`) und «Offen zur Anforderung» rechnen weiter eigenständig | Nachprüfung durch Nichterbauer |
 | Testvorbereitung noch nicht unabhängig geprüft | Prüfsitzung (läuft) |
 | Trainingsansichten gebaut, Prüfung wegen Kontingent zurückgestellt | Kontingent |
 | Acht Diagnostik-Ansichten als Rohbau auf `cloud/design-diagnostik-2`, ungesehen und ungeprüft; bei «Tests auswählen» könnte die klebende Karte Eingaben verdecken | Kontingent |
@@ -47,7 +47,6 @@ Acht vorrangige Ansichten und der Trainingsbereich gebaut, noch keine in der Int
 | Vier Fälle in `abnahme-ladezeit` erwarten die alte Startüberschrift; vom Prüfer bestätigt, Vorschlag in `NACHPRUEFUNG-DESIGN-1.md` (`cloud/s-design-nachpruefung-1`) | Freigabe Koordination |
 | Sechs bekannte Mängel der Barrierefreiheit bestehen im Designstand weiter (Seitentitel, Fokus nach Seitenwechsel, Athletenwahl, Beleg- und Neuigkeiten-Fenster; in `abnahme-a11y` als erwartet rot markiert). Behoben nur auf `cloud/b-bedienung` (`0e9c5ae2`) | Übernahme von `b-bedienung` (Koordination) |
 | Gruppentest und Kiosk speichern mehrere Messungen eines Tages mit gleicher Uhrzeit; früher gespeicherte Messungen ebenso | Koordination (Trainerbereich) |
-| Stärkenliste nennt nach einem Abbruch «abgebrochen» statt des früheren Rückschritts (`staerken.ts`) | Koordination |
 | Fachänderungen und mitgeführte Zweige im Designstand ([Liste](design/FACHAENDERUNGEN-DESIGNZWEIG.md)) | Fachliche Gegenprüfung |
 
 ## Stand 23.12. abends — Design gesamt (`cloud/s-design-basis12`)

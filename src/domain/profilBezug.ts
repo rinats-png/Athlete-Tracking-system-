@@ -2,20 +2,21 @@ import { latestStand } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
 import { axisById, isPendingAxis } from '@/data/profileAxes'
 import { baselineComparisons } from '@/domain/analytics'
-import { changeReport, type ChangeJudgement, type ChangeReport } from '@/domain/change'
+import { changeReport, type ChangeJudgement, type ChangeReport, type HeldChange } from '@/domain/change'
 import { evaluateResult, isUndefinedMeasure } from '@/domain/evaluation'
 import { dueTests, type DueTest, type ReminderSettings } from '@/domain/reminders'
 import type { RatingContext } from '@/domain/referenceSelection'
+import { staerkenProfil, type StaerkenProfil } from '@/domain/staerken'
 import { goalProgress, type GoalProgress } from '@/domain/testGoal'
 import { axisIdsFor } from '@/lib/scoring'
-import type { StoredResult } from '@/lib/store/localStore'
+import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 
 /**
  * Das Leistungsprofil ohne Fremdvergleich (Betreiberentscheidung 23.12., Abschnitt 2).
  *
  * Diese Datei RECHNET NICHTS SELBST: die Entwicklung gegen den Ausgangswert
  * und das Urteil gegen den Messfehler
- * kommen aus `evaluation.ts`, der Rückschritt aus `change.ts`, der Zielstand aus `goalProgress`, die Fälligkeit aus
+ * kommen aus `evaluation.ts`, was Rückschritt und offenes Ziel ist, aus `staerken.ts`, der Zielstand aus `goalProgress`, die Fälligkeit aus
  * `dueTests`. Sie ordnet das nur den Profilachsen zu.
  *
  * Drei Bezugsgrössen, nie gemischt:
@@ -165,16 +166,6 @@ export function axisGoal(rows: GoalRow[], axisId: string): { percent: number | n
   return { percent: lead?.progress?.percent ?? null, open: open.length > 0, lead, rows: own }
 }
 
-/**
- * «Grösste Stärke» nur nach derselben Regel wie die Stärkenliste (`staerken.ts`,
- * dort entsteht aus einem Vergleich erst bei geprüfter Norm im oberen Viertel
- * eine Stärke): die Achse braucht einen Test mit dieser Aussage.
- */
-export function provenStrength<T extends { axisId: string }>(strongest: T | null, staerken: { grundlage: string; testSlug?: string }[], results: StoredResult[], disciplineId: string | null): T | null {
-  if (!strongest) return null
-  return staerken.some((a) => a.grundlage === 'vergleich' && axesOfTest(results, a.testSlug!, disciplineId).includes(strongest.axisId)) ? strongest : null
-}
-
 export interface Regression {
   testSlug: string
   result: StoredResult
@@ -182,9 +173,11 @@ export interface Regression {
 }
 
 export interface FocusWithoutComparison {
-  /** Jüngste Messung schlechter als der Stand davor, über dem Messfehler. Neueste zuerst. */
+  /** Entwicklungsmöglichkeiten «Entwicklung» aus `staerken.ts`, neueste zuerst. */
   regressions: Regression[]
-  /** Noch nicht erreichte eigene Ziele, der grösste Anteil des Wegs offen zuerst. */
+  /** Ein gemeldeter Rückgang, der anhält (`staerken.ts`, «gehalten»). */
+  held: { testSlug: string; held: HeldChange }[]
+  /** Entwicklungsmöglichkeiten «Ziel» aus `staerken.ts`, der grösste Anteil des Wegs offen zuerst. */
   openGoals: GoalRow[]
   /** Ziele ohne Messung: kein Abstand bekannt. */
   goalsWithoutMeasurement: GoalRow[]
@@ -192,10 +185,17 @@ export interface FocusWithoutComparison {
   due: DueTest[]
 }
 
+/** Ohne Angaben zur Person: gilt nur, wo kein fertiges Stärkenprofil mitgegeben wird. */
+const ohnePerson = (goals: Record<string, number>, disciplineId: string | null) =>
+  ({ sex: null, birthDate: null, disciplineId, additionalDisciplineIds: [], testGoals: goals }) as unknown as StoredAthlete['profile']
+
 /**
  * Drei getrennte Listen, KEINE Gesamtrangfolge: ein Rückschritt, ein offenes
  * Ziel und eine alte Messung sind keine vergleichbaren Grössen. Sortiert wird
  * nur innerhalb einer Liste nach einer Grösse, die dort dieselbe Bedeutung hat.
+ *
+ * WAS Rückschritt und offenes Ziel ist, entscheidet allein `staerken.ts`; hier
+ * kommen nur die Zahlen zur Anzeige dazu.
  */
 export function focusWithoutComparison(
   results: StoredResult[],
@@ -203,24 +203,23 @@ export function focusWithoutComparison(
   disciplineId: string | null,
   reminders: ReminderSettings,
   asOf: Date = new Date(),
+  profil: StaerkenProfil = staerkenProfil({ profile: ohnePerson(goals, disciplineId), results }, asOf),
 ): FocusWithoutComparison {
   const usable = defined(results)
-  const regressions = measuredSlugs(usable)
-    .map((testSlug) => {
-      const result = latestOf(usable, testSlug)
-      return { testSlug, result, report: changeReport(usable, result) }
-    })
-    .filter((r) => r.report.verdict === 'worse')
-    .sort((a, b) => b.result.performedAt.localeCompare(a.result.performedAt))
-
-  const all = goalRows(results, goals, disciplineId)
+  const regressions = profil.moeglichkeiten.flatMap((a) => {
+    if (a.grundlage !== 'entwicklung') return []
+    const result = latestOf(usable, a.testSlug)
+    return [{ testSlug: a.testSlug, result, report: changeReport(usable, result) }]
+  })
+  const openGoals = profil.moeglichkeiten.flatMap((a) =>
+    a.grundlage !== 'ziel' ? [] : [{ testSlug: a.testSlug, goal: a.progress.goal, axisIds: axesOfTest(results, a.testSlug, disciplineId), progress: a.progress, withinNoise: a.knapp }],
+  )
   return {
     regressions,
-    openGoals: all
-      .filter((r) => r.progress && !r.progress.reached)
-      // Ohne Anteil (Ausgangswert gleich Ziel) lässt sich nichts einreihen: ans Ende.
-      .sort((a, b) => (a.progress!.percent ?? 101) - (b.progress!.percent ?? 101)),
-    goalsWithoutMeasurement: all.filter((r) => !r.progress),
+    held: profil.verlauf.flatMap((a) => (a.grundlage === 'entwicklung' && a.art === 'gehalten' && a.held.verdict === 'worse' ? [{ testSlug: a.testSlug, held: a.held }] : [])),
+    // Ohne Anteil (Ausgangswert gleich Ziel) lässt sich nichts einreihen: ans Ende.
+    openGoals: openGoals.sort((a, b) => (a.progress.percent ?? 101) - (b.progress.percent ?? 101)),
+    goalsWithoutMeasurement: goalRows(results, goals, disciplineId).filter((r) => !r.progress),
     due: dueTests(results, reminders, asOf).filter((d) => d.overdueDays >= 0),
   }
 }
