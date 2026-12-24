@@ -98,3 +98,16 @@ Prüfbau `scripts/cloud/bau.sh` (Vorschau), `phone`, ein Arbeiter, 20 betroffene
 **Geänderte Erwartungen `planTorAblauf`:** nicht abgeschwächt. Die Dosis-Erwartung ist durch «keine Dosis», Grundlage und Wahl ersetzt. Die Block-Ansicht prüft niemand (ergänzt: P2).
 
 **Lauf** (Prüfbau Vorschau, ein Arbeiter): `planTorAblauf`, `trainingPlan`, `abnahme-diagnostik` 58/58 grün (P1, P2 als `test.fail`); `diagnostik-planen`, `coachRecommend` ohne Browser grün; `checkLocale` sauber. `tsc -b` bei überlastetem Rechner nicht abgeschlossen.
+
+## Nachprüfung d40c45b89 (P1, P2, Häufigkeit, Bibliothekspläne)
+
+**Ergebnis: integrierbar.** Der Befund betrifft nur diese Punkte und ist keine Abnahme.
+
+- **P1 behoben:** Aus einer Orientierung plant nur die Vorschau (`planBlock`, `openDimensions`, `focusDimension`), auch bei geprüfter Regel.
+- **P2 behoben:** Der Block nennt Art und Gruppe der Grundlage und behauptet keine Dosierung aus der Regel. Längste Notiz über alle Referenzen und 8 Sprachen: 178 von 200 Zeichen, nichts wird abgeschnitten.
+- **Häufigkeit:** Sie ist leer voreingestellt, die Regel schlägt nur vor; ohne Wahl entsteht keine Einheit.
+- **Bibliothekspläne:** Die Hauptempfehlung aus Orientierung ist als eigene Wahl gekennzeichnet.
+
+Geprüft mit Vorschaubau: `planTorAblauf`, `trainingPlan`, `abnahme-diagnostik`, `diagnostik-planen`, `coachRecommend` 75/75 grün; `checkLocale` für 7 Sprachen und `tsc -b` ohne Fehler.
+
+Hinweise, nicht blockierend: Die Alternativkarten tragen den Satz zur eigenen Wahl nicht (sie nennen auch keine Begründung). Gruppennamen liegen nur deutsch und englisch vor, in den übrigen Sprachen steht der deutsche Name (bestand schon).
