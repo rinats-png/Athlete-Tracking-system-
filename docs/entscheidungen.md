@@ -200,3 +200,24 @@ Muay Thai fehlt im Katalog der App. Eine neue Disziplin braucht Anforderungshöh
 ## Wie du antwortest
 
 Am einfachsten: diese Datei kopieren, Kreuze setzen, zurückschicken, oder mir im Chat eine Nummer und die Antwort nennen («B3: Pulsfreigabe unter 18 aus»). Ich setze danach um, was sich im Code lösen lässt, und lege zu jedem Punkt, der eine Fachperson oder einen Anwalt braucht, eine Prüfliste an.
+
+## 24.12.2026, 13:00 – acht Betreiberentscheidungen
+
+1. **Erstabgleich:** Export, Einlesen, Bestätigen nur vorübergehend für bestehende, nie abgeglichene und nicht zuordenbare
+   Bestände. Neukunden und eindeutig zuordenbare Bestände: einfacher geführter Erstabgleich ohne Dateien. Nie fremde Daten
+   automatisch übernehmen.
+2. **Personenzuordnung:** nie unwiderruflich durch Nutzer. Kennung unveränderlich; falsche Kontozuordnung über abgesicherten,
+   nachvollziehbaren, berechtigungsgeprüften Weg korrigierbar. Bei Unklarheit Abgleich anhalten, nie fremde Personen
+   zusammenführen.
+3. **Datenschutzerklärung:** Berichtigung freigegeben. Löschung und Widerruf trennen; beide müssen wirken und serverseitig
+   nachweisbar sein. Offene Fehler dazu sind P0.
+4. **Löschvermerke:** minimal, ohne Inhalts- oder Gesundheitsdaten. Frist offen bis Rechtsprüfung; keine produktive
+   Verlängerung.
+5. **Unentschiedene Eingaben:** keine automatische Löschung; Erinnerung in der App: prüfen, übernehmen, verwerfen, später.
+6. **Endgültiges Löschen im Team:** nur Inhaber in der Teamverwaltung, serverseitig durchgesetzt; eigene Datenschutzrechte
+   bleiben.
+7. **Designreferenzen:** keine öffentliche Linkfreigabe; vorhandene Dateien über private Wege wiederverwenden.
+8. **Monatsrecherche:** läuft über die zentrale Sitzung, ohne Doppelausführung.
+
+Zusätzlich: interne Arbeit so breit wie sinnvoll parallel führen; Wochenkontingent setzt Sonntagabend zurück; 2000
+Zufallsläufe verbindlich; keine Auslieferung ohne gesonderte Freigabe.
