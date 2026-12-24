@@ -5,17 +5,19 @@ Für eine frische Sitzung. Grundlagen: `docs/masterauftraege/13-DESIGN-UX-2312.m
 
 ## Stand
 
-- Arbeitszweig `cloud/design-stand`, geprüfter Kandidat `13031b78`. **Nicht integriert, nichts abgenommen.**
+- Arbeitszweig `cloud/design-stand`, geprüfter Bau `13031b78`. **Nicht integriert, nichts abgenommen.**
 - 14 von 106 Ansichten umgebaut: die acht mit Vorrang (001, 002, 007, 013, 056, 098, 102, 104) und sechs Trainingsansichten
   (027, 037, 038, 039, 045, 046). Die Trainingsansichten sind noch nicht unabhängig geprüft.
-- Urteile der Nichterbauer: `FACHPRUEFUNG-DESIGN.md`, `NACHPRUEFUNG-DESIGN-1.md`, `-2.md`; `-3.md` ist in Arbeit
-  (Zweig `cloud/s-design-nachpruefung-3`: 001, 007, 013, 056 und die gemeinsame Quelle für Stärken und Schwerpunkte).
+- Urteile der Nichterbauer (`FACHPRUEFUNG-DESIGN.md`, `NACHPRUEFUNG-DESIGN-1.md` bis `-3.md`): 013 und 098 bestanden;
+  001, 002, 007, 102, 104 bestanden mit Mängeln; **056 nicht bestanden** (E1, E2). Behebung: `cloud/design-behebung-7` (WIP, ungeprüft).
+- Vergleiche neu erzeugen: `tools/galerie/vergleich/README.md`.
 - Die acht Vergleiche Vorher/Referenz/Ist sind dem Betreiber geschickt. Sie enthalten die Referenz und gehören nicht ins Repository.
 
 ## Stärken und Schwerpunkte (Entscheid 5)
 
-`src/domain/staerken.ts` sagt allein, was Stärke, Rückschritt und offenes Ziel ist; `profilBezug.ts` ergänzt nur Zahlen zur
+`src/domain/staerken.ts` soll allein sagen, was Stärke, Rückschritt und offenes Ziel ist; `profilBezug.ts` ergänzt nur Zahlen zur
 Anzeige. Testvorschläge (`nextTest.ts`) kennen keinen Gruppenvergleich mehr. Eigener Commit für die Quelle: `3c03ede3`.
+Noch nicht erfüllt: `openGoal`, `recentChanges`, `goalRows` und `requirementGap` rechnen selbst (Nachprüfung 3, E1 bis E5).
 Für Nutzer anders: Ein offenes Ziel zählt nicht mehr als Schwerpunkt, wenn die letzte Messung veraltet oder unbrauchbar ist.
 
 ## Offen
