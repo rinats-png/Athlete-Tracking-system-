@@ -103,7 +103,7 @@ export function TestDetailScreen() {
   const category = t(`categories.${test.category}`)
   const dimension = t(`dimensions.${test.dimension}`)
   // Kennung «Bereich / Ort», nie zweimal dasselbe Wort.
-  const eyebrow = [category, dimension !== category ? dimension : null, test.setting === 'lab' ? t('tests.labSetting') : null]
+  const eyebrow = [category, !category.split(' / ').includes(dimension) ? dimension : null, test.setting === 'lab' ? t('tests.labSetting') : null]
     .filter(Boolean)
     .join(' / ')
   const image = testImageUrl(test.slug)
