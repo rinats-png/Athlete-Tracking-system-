@@ -3474,9 +3474,39 @@
     "block": "Bloque de entrenamiento: semana {{week}} de {{weeks}}, {{done}} de {{planned}} sesiones de esta semana completadas."
   },
   "plan": {
+    "basis": {
+      "note": "Base: comparación de grupo (orientación). Sin carga personal prescrita.",
+      "noDose": "Sin series, carga ni pulso personales y sin progresión automática: KYDON no deduce ninguna carga de una comparación de grupo. Las cifras del nombre del método describen el método estudiado.",
+      "line": "Base: {{art}} — {{group}}",
+      "norm": "Norma revisada",
+      "empirical": "Comparación de grupo empírica (orientación)",
+      "orientation": "Comparación de grupo (orientación)",
+      "modelled": "Referencia modelada (orientación)",
+      "own_one": "Tu propia evolución, aparte: {{count}} medición, la última el {{date}}.",
+      "own_other": "Tu propia evolución, aparte: {{count}} mediciones, la última el {{date}}."
+    },
+    "factors": {
+      "title": "Qué entra en esta propuesta",
+      "used": "Tenido en cuenta",
+      "noted": "Registrado pero no calculado; compruébalo tú",
+      "missing": "No registrado",
+      "name": {
+        "sport": "deporte",
+        "age": "edad",
+        "trainingAge": "años de entrenamiento",
+        "days": "días de entrenamiento",
+        "time": "tiempo por sesión",
+        "level": "nivel",
+        "goal": "objetivo personal",
+        "load": "carga reciente",
+        "equipment": "material",
+        "complaints": "molestias y limitaciones",
+        "competition": "competición prevista"
+      }
+    },
     "eyebrow": "Plan",
     "title": "Plan de entrenamiento (vista previa)",
-    "intro": "Una propuesta a partir de reglas guardadas y respaldadas por evidencia para tus lagunas. El entrenador tiene la última palabra.",
+    "intro": "Una propuesta basada en reglas con fuente para tu prioridad. El entrenador tiene la última palabra.",
     "preview": "Vista previa: las reglas aún no han sido revisadas por una persona cualificada y se marcan como no revisadas.",
     "off": "El plan de entrenamiento no está activado en esta versión.",
     "noDiscipline": "Elige tu disciplina en el perfil para que KYDON busque reglas para tus lagunas.",
@@ -4076,7 +4106,7 @@
         "why": "Un bloque limitado en el tiempo de la biblioteca y después medir de nuevo. Aún no hay ninguna carencia demostrada; comprueba que el plan encaje con tu deporte.",
         "whyGap": "Un bloque limitado porque hay una brecha demostrada en {{dimension}}. Comprueba que el plan encaje con tu deporte y vuelve a medir.",
         "whyOrientation": "Un bloque limitado para {{dimension}}: valor medido, orientación por comparación de grupo. Comprueba que el plan encaje con tu deporte y vuelve a medir.",
-        "whySeveral": "Un bloque limitado y después vuelve a medir. Hay varios ejes abiertos: comprueba que el plan encaje con tu prioridad."
+        "whySeveral": "Un bloque limitado y después vuelve a medir. Hay varios ejes para elegir: comprueba que el plan encaje con tu prioridad."
       },
       "external": {
         "name": "Asesoramiento externo",
@@ -5745,7 +5775,7 @@
   },
   "coachRec": {
     "title": "Coach KYDON: plan adecuado",
-    "subtitle": "Según deporte, objetivo y fase, brecha demostrada, tiempo y material",
+    "subtitle": "A partir del deporte, el objetivo y la fase, tu prioridad, el tiempo y el material",
     "testsTitle": "Tests obligatorios del perfil ({{n}})",
     "test": {
       "ok": "hace {{days}} días (como máximo {{max}})",
