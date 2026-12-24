@@ -98,9 +98,13 @@ export function measuredAt(day: string, taken: { performedAt: string }[]): strin
   return (localDay(next) === day ? next : new Date(last)).toISOString()
 }
 
-/** Zeitpunkt auf einen anderen Ortstag legen; die Ortsuhrzeit bleibt. */
-export function moveToDay(iso: string, day: string): string {
+/**
+ * Zeitpunkt auf einen anderen Ortstag legen; die Ortsuhrzeit bleibt. Hat der Tag
+ * schon eine Messung (`others`: ohne die verschobene), gilt {@link measuredAt}.
+ */
+export function moveToDay(iso: string, day: string, others: { performedAt: string }[] = []): string {
   if (day === resultDay(iso)) return iso
+  if (others.some((r) => resultDay(r.performedAt) === day)) return measuredAt(day, others)
   const at = new Date(iso)
   if (iso.length <= 10 || Number.isNaN(at.getTime())) return day
   const [y, m, d] = day.split('-').map(Number)

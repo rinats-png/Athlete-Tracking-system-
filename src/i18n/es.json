@@ -223,6 +223,8 @@
     "manageHint": "Borrar resultados individuales",
     "dropped_one": "{{count}} medición no tiene valor con la regla actual. Figura con el motivo en «Mis valores».",
     "dropped_other": "{{count}} mediciones no tienen valor con la regla actual. Figuran con el motivo en «Mis valores».",
+    "leftOut_one": "Otra medición ({{count}}) no cuenta aquí.",
+    "leftOut_other": "Otras {{count}} mediciones no cuentan aquí.",
     "deleteResult": "Borrar {{test}}",
     "search": "Buscar",
     "searchPlaceholder": "Nombre del test o nota",

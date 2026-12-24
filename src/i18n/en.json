@@ -223,6 +223,8 @@
     "manageHint": "Delete individual results",
     "dropped_one": "{{count}} measurement has no value under today’s rule. It is listed with the reason under “My values”.",
     "dropped_other": "{{count}} measurements have no value under today’s rule. They are listed with the reason under “My values”.",
+    "leftOut_one": "{{count}} other measurement is not counted here.",
+    "leftOut_other": "{{count}} other measurements are not counted here.",
     "deleteResult": "Delete {{test}}",
     "search": "Search",
     "searchPlaceholder": "Test name or note",

@@ -223,6 +223,8 @@
     "manageHint": "Slet enkelte resultater",
     "dropped_one": "{{count}} måling har ingen værdi efter den nuværende regel. Den står med begrundelse under «Mine værdier».",
     "dropped_other": "{{count}} målinger har ingen værdi efter den nuværende regel. De står med begrundelse under «Mine værdier».",
+    "leftOut_one": "{{count}} anden måling tæller ikke med her.",
+    "leftOut_other": "{{count}} andre målinger tæller ikke med her.",
     "deleteResult": "Slet {{test}}",
     "search": "Søg",
     "searchPlaceholder": "Testnavn eller note",

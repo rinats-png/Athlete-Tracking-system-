@@ -18,6 +18,7 @@ import {
 } from '@/lib/csvImport'
 import { pick } from '@/i18n/pick'
 import { importFileTooBig } from '@/domain/fileLimits'
+import { measuredAt } from '@/domain/diary'
 import { ScrollRegion } from '@/components/ui/ScrollRegion'
 
 /**
@@ -32,7 +33,7 @@ export function CsvImportScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { recordResult, activeAthleteId } = useAppData()
+  const { data, recordResult, activeAthleteId } = useAppData()
   const blocked = useImportBlocked()
 
   const [table, setTable] = useState<CsvTable | null>(null)
@@ -67,18 +68,23 @@ export function CsvImportScreen() {
   const apply = () => {
     if (!preview || blocked) return
     let count = 0
+    // Auch die eben geschriebenen Zeilen zählen: gleicher Tag, spätere Zeit.
+    const taken = [...data.results]
     for (const row of preview.rows) {
       const test = getTest(row.testSlug)
       if (!test) continue
       const result = recordResult({
         testSlug: row.testSlug,
-        performedAt: new Date(`${row.day}T12:00:00`).toISOString(),
+        performedAt: measuredAt(row.day, taken),
         values: { ...row.variants, [row.metric ?? test.primaryMetric]: row.value },
         notes: row.note ?? t('csvImport.noteMarker'),
         // Nach welcher Anleitung die Datei gemessen wurde, ist unbekannt.
         protocol: { version: null, ...(row.method ? { method: row.method } : {}) },
       })
-      if (result) count++
+      if (result) {
+        taken.push(result)
+        count++
+      }
     }
     setWrittenFor((current) => ({ ...current, [activeAthleteId]: count }))
   }

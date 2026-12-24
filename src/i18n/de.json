@@ -223,6 +223,8 @@
     "manageHint": "Einzelne Ergebnisse löschen",
     "dropped_one": "{{count}} Messung hat nach heutiger Regel keinen Wert. Sie steht unter «Meine Werte» mit Grund.",
     "dropped_other": "{{count}} Messungen haben nach heutiger Regel keinen Wert. Sie stehen unter «Meine Werte» mit Grund.",
+    "leftOut_one": "{{count}} andere Messung zählt hier nicht mit.",
+    "leftOut_other": "{{count}} andere Messungen zählen hier nicht mit.",
     "deleteResult": "{{test}} löschen",
     "search": "Suche",
     "searchPlaceholder": "Testname oder Notiz",

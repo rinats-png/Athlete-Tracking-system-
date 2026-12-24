@@ -223,6 +223,8 @@
     "manageHint": "Radera enskilda resultat",
     "dropped_one": "{{count}} mätning saknar värde enligt dagens regel. Den står med skäl under «Mina värden».",
     "dropped_other": "{{count}} mätningar saknar värde enligt dagens regel. De står med skäl under «Mina värden».",
+    "leftOut_one": "{{count}} annan mätning räknas inte med här.",
+    "leftOut_other": "{{count}} andra mätningar räknas inte med här.",
     "deleteResult": "Radera {{test}}",
     "search": "Sök",
     "searchPlaceholder": "Testnamn eller anteckning",

@@ -25,7 +25,10 @@ export function ExcludedNote({ results, comparable, className }: { results: Stor
   return (
     <div className={className}>
       {dropped > 0 && <p data-testid="history-dropped">{t('history.dropped', { count: dropped })}</p>}
-      {reasons.map((k) => <p key={k} data-testid="history-incomparable">{t(k)}</p>)}
+      {reasons.map((k) => (
+        // Mit Anzahl: der Grund allein läse sich, als gälte er dem gezeigten Wert.
+        <p key={k} data-testid="history-incomparable">{t('history.leftOut', { count: left.filter((r) => incomparableReason(r) === k).length })} {t(k)}</p>
+      ))}
       {outdated > 0 && <p data-testid="protocol-excluded">{t('protocol.excluded')}</p>}
       {rest.length > outdated && <p data-testid="history-protocol">{t('historyHome.otherProtocol', { count: rest.length - outdated })}</p>}
     </div>

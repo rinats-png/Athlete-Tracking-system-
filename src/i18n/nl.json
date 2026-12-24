@@ -223,6 +223,8 @@
     "manageHint": "Losse resultaten verwijderen",
     "dropped_one": "{{count}} meting heeft volgens de huidige regel geen waarde. Ze staat met reden onder «Mijn waarden».",
     "dropped_other": "{{count}} metingen hebben volgens de huidige regel geen waarde. Ze staan met reden onder «Mijn waarden».",
+    "leftOut_one": "{{count}} andere meting telt hier niet mee.",
+    "leftOut_other": "{{count}} andere metingen tellen hier niet mee.",
     "deleteResult": "{{test}} verwijderen",
     "search": "Zoeken",
     "searchPlaceholder": "Testnaam of notitie",

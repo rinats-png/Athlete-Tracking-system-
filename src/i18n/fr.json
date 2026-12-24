@@ -223,6 +223,8 @@
     "manageHint": "Supprimer des résultats individuels",
     "dropped_one": "{{count}} mesure n’a pas de valeur selon la règle actuelle. Elle figure avec le motif sous « Mes valeurs ».",
     "dropped_other": "{{count}} mesures n’ont pas de valeur selon la règle actuelle. Elles figurent avec le motif sous « Mes valeurs ».",
+    "leftOut_one": "{{count}} autre mesure n’est pas prise en compte ici.",
+    "leftOut_other": "{{count}} autres mesures ne sont pas prises en compte ici.",
     "deleteResult": "Supprimer {{test}}",
     "search": "Rechercher",
     "searchPlaceholder": "Nom du test ou note",
