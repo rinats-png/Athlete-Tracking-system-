@@ -8246,7 +8246,10 @@
       "all": "Tout sur la performance",
       "more_one": "et {{count}} autre",
       "more_other": "et {{count}} autres",
-      "dueLinePreset": "Dernière fois le {{date}}. {{days}} jours sont le réglage par défaut de KYDON, pas un intervalle établi."
+      "dueLinePreset": "Dernière fois le {{date}}. {{days}} jours sont le réglage par défaut de KYDON, pas un intervalle établi.",
+      "ruht_zu_alt": "Pas à jour : la mesure du {{date}} est trop ancienne.",
+      "ruht_nicht_vergleichbar": "Comparaison incertaine : mesure du {{date}}. D’autres mesures ont été saisies autrement ou sont inutilisables.",
+      "ruhtRueckschritt": "Recul établi auparavant."
     },
     "group": {
       "development": "Chaque personne par rapport à sa propre valeur de départ. Personne n’est comparé aux autres ici.",
@@ -8301,7 +8304,8 @@
       "messen": "Mesure d’abord un test.",
       "wiederholen": "Répète un test : un changement n’apparaît qu’ensuite.",
       "ziel": "Fixe un objectif sur un test.",
-      "veraltet": "Tes mesures sont trop anciennes. Répète un test."
+      "veraltet": "Tes mesures sont trop anciennes. Répète un test.",
+      "ruhend": "Refaites les tests signalés comme pas à jour ou non comparables."
     },
     "keine": "Rien d’établi ici pour le moment.",
     "weitere": "{{count}} de plus dans l’analyse",
@@ -8324,7 +8328,8 @@
       "vergleich": "position"
     },
     "abgebrochen": "La dernière mesure a été interrompue.",
-    "verlaufGehalten": "Évolution"
+    "verlaufGehalten": "Évolution",
+    "ruhend": "Non évaluable actuellement"
   },
   "year": {
     "noGainHeld": "Par rapport à la première mesure de l'année, aucun test évalué ne montre un changement au-delà de ta variation habituelle."

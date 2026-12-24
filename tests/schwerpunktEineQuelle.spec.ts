@@ -4,7 +4,8 @@ import { emptyData } from '../src/lib/store/schema'
 import { messung } from './trainerDemo'
 import { getTest } from '../src/data/testCatalog'
 import { focusWithoutComparison } from '../src/domain/profilBezug'
-import { staerkenProfil } from '../src/domain/staerken'
+import { offeneZiele, staerkenProfil } from '../src/domain/staerken'
+import { openGoal } from '../src/domain/startFocus'
 import { nextTests } from '../src/domain/nextTest'
 
 /**
@@ -41,11 +42,52 @@ test('Testvorschlag: weder Gruppenvergleich noch Profilreihenfolge wählen eine 
   expect(new Set(list.map((s) => s.weakAxisId).filter(Boolean)).size).toBeGreaterThan(1)
 })
 
-async function seed(page: Page) {
+/** Altes offenes Ziel (10 m) und zwei Messverfahren (30 m). */
+const alt = () => [messung('sprint_10m', { durationSeconds: 2.2 }, 160, 'y1'), messung('sprint_10m', { durationSeconds: 2.1 }, 130, 'y2')]
+const mit = (s: number, tage: number, id: string, method: string) => {
+  const r = sprint(s, tage, id)
+  r.protocol = { ...r.protocol!, method: method as never }
+  return r
+}
+const verfahren = () => [mit(4.2, 10, 'v1', 'light_gate'), mit(4.4, 5, 'v2', 'hand')]
+const person = (testGoals: Record<string, number>) => ({ ...emptyData().athletes[0].profile, testGoals })
+
+test('alte Messung und zwei Verfahren: ruhend mit Grund, weder Stärke noch Schwerpunkt, am Start weiter da', () => {
+  const testGoals = { sprint_10m: 1.8, sprint_30m: 3.9 }
+  const alle = [...alt(), ...verfahren()]
+  const profil = staerkenProfil({ profile: person(testGoals), results: alle })
+  expect([...profil.staerken, ...profil.moeglichkeiten]).toEqual([])
+  expect(profil.ruhend.map((r) => `${r.art}:${r.testSlug}:${r.grund}`)).toEqual(['ziel:sprint_30m:nicht_vergleichbar', 'ziel:sprint_10m:zu_alt'])
+  expect(profil.naechsterSchritt).not.toBe('ziel')
+  expect(offeneZiele(profil).map((z) => z.testSlug)).toEqual(['sprint_30m', 'sprint_10m'])
+  expect(openGoal({ results: alle, goals: testGoals })).toMatchObject({ slug: 'sprint_30m', ruht: 'nicht_vergleichbar' })
+  expect(openGoal({ results: alt(), goals: testGoals })).toMatchObject({ slug: 'sprint_10m', ruht: 'zu_alt' })
+})
+
+test('Rückschritt vor einem Wechsel des Messverfahrens bleibt als Hinweis stehen', () => {
+  const reihe = [4.0, 4.01, 4.0, 4.01, 4.8].map((s, i) => mit(s, 60 - i * 10, `l${i}`, 'light_gate'))
+  const profil = staerkenProfil({ profile: person({}), results: [...reihe, mit(4.3, 2, 'h', 'hand')] })
+  expect(profil.moeglichkeiten).toEqual([])
+  expect(profil.ruhend.map((r) => `${r.art}:${r.grund}`)).toEqual(['rueckschritt:nicht_vergleichbar'])
+})
+
+test('Start, Leistungsprofil, Analyse und Übersicht nennen das ruhende Ziel mit Grund', async ({ page }) => {
+  await seed(page, alt(), { sprint_10m: 1.8 })
+  const zeile = /zu alt/
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('athlete-today')).toContainText(zeile)
+  for (const route of ['/performance', '/analyse', '/uebersicht']) {
+    await page.goto(route, { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('ruhend-ziel-sprint_10m'), route).toContainText(zeile)
+    await expect(page.locator('main'), route).not.toContainText(/Keine offenen Ziele|Setze bei einem Test ein Ziel/)
+  }
+})
+
+async function seed(page: Page, werte = results(), testGoals: Record<string, number> = goals) {
   await resetState(page)
   const data = emptyData()
-  Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '1995-01-01', testGoals: goals })
-  data.athletes[0].results = results()
+  Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '1995-01-01', testGoals })
+  data.athletes[0].results = werte
   await page.evaluate((store) => {
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
     localStorage.setItem('kydon.mode', 'guest')

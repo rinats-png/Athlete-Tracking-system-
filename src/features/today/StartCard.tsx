@@ -16,6 +16,7 @@ import { resultMark } from '@/domain/resultCaveats'
 import { incomparableReason, latestStand } from '@/domain/protocolMatch'
 import { pick } from '@/i18n/pick'
 import { BigValue } from '@/features/shared/TestHead'
+import { ruhtText } from '@/features/shared/StaerkenListe'
 
 type Props = {
   focus: Exclude<StartFocus, { kind: 'first' | 'training' }>
@@ -125,6 +126,7 @@ export function StartCard({ focus, nextSlug }: Props) {
     chip = t('athleteToday.start.goal.chip')
     title = testName(slug)
     sub = t('athleteToday.start.goal.sub', { goal: value(slug, progress.goal), current: value(slug, progress.current) })
+    if (focus.ruht) sub = `${sub}. ${ruhtText(focus.ruht, focus.performedAt, t, locale)}`
     to = `/tests/${slug}`
     go = t('athleteToday.start.comeback.go')
   } else {

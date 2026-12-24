@@ -8246,7 +8246,10 @@
       "all": "Alles zur Leistung",
       "more_one": "und {{count}} weiterer",
       "more_other": "und {{count}} weitere",
-      "dueLinePreset": "Zuletzt am {{date}}. {{days}} Tage sind die KYDON-Vorgabe, kein belegter Abstand."
+      "dueLinePreset": "Zuletzt am {{date}}. {{days}} Tage sind die KYDON-Vorgabe, kein belegter Abstand.",
+      "ruht_zu_alt": "Nicht aktuell: Die Messung vom {{date}} ist zu alt.",
+      "ruht_nicht_vergleichbar": "Nicht eindeutig vergleichbar: Messung vom {{date}}. Daneben liegen anders erfasste oder nicht verwertbare Messungen.",
+      "ruhtRueckschritt": "Früher belegter Rückschritt."
     },
     "group": {
       "development": "Jede Person gegen ihren eigenen Ausgangswert. Niemand wird hier mit anderen verglichen.",
@@ -8301,7 +8304,8 @@
       "messen": "Miss zuerst einen Test.",
       "wiederholen": "Wiederhole einen Test: Erst dann zeigt sich eine Veränderung.",
       "ziel": "Setze bei einem Test ein Ziel.",
-      "veraltet": "Deine Messungen sind zu alt. Wiederhole einen Test."
+      "veraltet": "Deine Messungen sind zu alt. Wiederhole einen Test.",
+      "ruhend": "Wiederhole die Tests, die als nicht aktuell oder nicht vergleichbar gekennzeichnet sind."
     },
     "keine": "Hier gibt es zurzeit nichts Belegtes.",
     "weitere": "Noch {{count}} weitere in der Analyse",
@@ -8324,7 +8328,8 @@
       "vergleich": "Lage"
     },
     "abgebrochen": "Die neueste Messung wurde abgebrochen.",
-    "verlaufGehalten": "Verlauf"
+    "verlaufGehalten": "Verlauf",
+    "ruhend": "Nicht aktuell beurteilbar"
   },
   "year": {
     "noGainHeld": "Gegenüber der ersten Messung des Jahres liegt bei keinem beurteilten Test eine Veränderung über deiner üblichen Schwankung."

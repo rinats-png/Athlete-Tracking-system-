@@ -6,7 +6,7 @@ import { changeReport, type ChangeJudgement, type ChangeReport, type HeldChange 
 import { evaluateResult, isUndefinedMeasure } from '@/domain/evaluation'
 import { dueTests, type DueTest, type ReminderSettings } from '@/domain/reminders'
 import type { RatingContext } from '@/domain/referenceSelection'
-import { staerkenProfil, type StaerkenProfil } from '@/domain/staerken'
+import { staerkenProfil, type Ruhend, type StaerkenProfil } from '@/domain/staerken'
 import { goalProgress, type GoalProgress } from '@/domain/testGoal'
 import { axisIdsFor } from '@/lib/scoring'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
@@ -183,6 +183,8 @@ export interface FocusWithoutComparison {
   goalsWithoutMeasurement: GoalRow[]
   /** Nach dem Wiederholungsabstand fällig, am längsten her zuerst. */
   due: DueTest[]
+  /** Offene Ziele und Rückschritte, die heute nicht gewertet werden (`staerken.ts`). */
+  ruhend: Ruhend[]
 }
 
 /** Ohne Angaben zur Person: gilt nur, wo kein fertiges Stärkenprofil mitgegeben wird. */
@@ -221,6 +223,7 @@ export function focusWithoutComparison(
     openGoals: openGoals.sort((a, b) => (a.progress.percent ?? 101) - (b.progress.percent ?? 101)),
     goalsWithoutMeasurement: goalRows(results, goals, disciplineId).filter((r) => !r.progress),
     due: dueTests(results, reminders, asOf).filter((d) => d.overdueDays >= 0),
+    ruhend: profil.ruhend,
   }
 }
 

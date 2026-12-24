@@ -1,5 +1,6 @@
 import { unvaluedAxis } from '@/domain/uncounted'
-import { incomparableReason, notAborted } from '@/domain/protocolMatch'
+import { notAborted } from '@/domain/protocolMatch'
+import { brauchbareStaende, ruhtGrund, type RuhtGrund } from '@/domain/staerken'
 import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedChange, type JudgedChange } from '@/domain/performanceAssessment'
 import { disciplineById, coreSlugs } from '@/data/sportProfiles'
@@ -114,6 +115,8 @@ export interface RecentChange {
   slug: string
   result: StoredResult
   report: JudgedChange
+  /** Der Stand dieser Veränderung gilt nicht mehr als aktuell (`staerken.ts`). */
+  ruht: RuhtGrund | null
 }
 
 /**
@@ -121,15 +124,9 @@ export interface RecentChange {
  * Belegte Veränderungen («besser», «schlechter») stehen vor «im Rauschen»;
  * Erstmessungen erscheinen nicht, weil es nichts zu vergleichen gibt.
  */
-export function recentChanges(results: StoredResult[], limit = 3, context?: RatingContext): RecentChange[] {
-  const latest = new Map<string, StoredResult>()
-  for (const r of results) {
-    if (r.score == null || incomparableReason(r)) continue
-    const cur = latest.get(r.testSlug)
-    if (!cur || r.performedAt > cur.performedAt) latest.set(r.testSlug, r)
-  }
-  const all = [...latest.entries()]
-    .map(([slug, result]) => ({ slug, result, report: judgedChange(results, result, context) }))
+export function recentChanges(results: StoredResult[], limit = 3, context?: RatingContext, maxAge?: MaxAgeSettings, asOf: Date = new Date()): RecentChange[] {
+  const all = [...brauchbareStaende(results).entries()]
+    .map(([slug, result]) => ({ slug, result, report: judgedChange(results, result, context), ruht: ruhtGrund(results, result, asOf, maxAge) }))
     .filter((c) => c.report.verdict !== 'first')
   const rank = (c: RecentChange) => (c.report.verdict === 'better' || c.report.verdict === 'worse' ? 0 : 1)
   return all.sort((a, b) => rank(a) - rank(b) || b.result.performedAt.localeCompare(a.result.performedAt)).slice(0, limit)
@@ -225,7 +222,7 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
     },
     asOf,
   )
-  const changes = recentChanges(results, Infinity, ratingContextOf(profile))
+  const changes = recentChanges(results, Infinity, ratingContextOf(profile), maxAge, asOf)
   return {
     hasData: scored.length > 0,
     basis: basisSummary(profile.disciplineId, results, ratingContextOf(profile), asOf, maxAge),

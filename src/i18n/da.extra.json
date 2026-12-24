@@ -8246,7 +8246,10 @@
       "all": "Alt om præstationen",
       "more_one": "og {{count}} mere",
       "more_other": "og {{count}} flere",
-      "dueLinePreset": "Sidst {{date}}. {{days}} dage er KYDONs standard, ikke et dokumenteret interval."
+      "dueLinePreset": "Sidst {{date}}. {{days}} dage er KYDONs standard, ikke et dokumenteret interval.",
+      "ruht_zu_alt": "Ikke aktuel: målingen fra {{date}} er for gammel.",
+      "ruht_nicht_vergleichbar": "Ikke entydigt sammenlignelig: måling fra {{date}}. Der er også målinger, der er registreret anderledes eller ikke kan bruges.",
+      "ruhtRueckschritt": "Tidligere påvist tilbagegang."
     },
     "group": {
       "development": "Hver person mod sin egen udgangsværdi. Ingen sammenlignes her med andre.",
@@ -8301,7 +8304,8 @@
       "messen": "Mål først en test.",
       "wiederholen": "Gentag en test: først da viser en ændring sig.",
       "ziel": "Sæt et mål for en test.",
-      "veraltet": "Dine målinger er for gamle. Gentag en test."
+      "veraltet": "Dine målinger er for gamle. Gentag en test.",
+      "ruhend": "Gentag de test, der er markeret som ikke aktuelle eller ikke sammenlignelige."
     },
     "keine": "Intet dokumenteret her lige nu.",
     "weitere": "{{count}} mere i analysen",
@@ -8324,7 +8328,8 @@
       "vergleich": "placering"
     },
     "abgebrochen": "Den nyeste måling blev afbrudt.",
-    "verlaufGehalten": "Udvikling"
+    "verlaufGehalten": "Udvikling",
+    "ruhend": "Kan ikke vurderes lige nu"
   },
   "year": {
     "noGainHeld": "Sammenlignet med årets første måling viser ingen vurderet test en ændring ud over din sædvanlige variation."

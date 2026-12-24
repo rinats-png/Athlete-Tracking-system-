@@ -20,6 +20,7 @@ import { openGoal, startFocus, type StartFocus } from '@/domain/startFocus'
 import type { StoredResult } from '@/lib/store/localStore'
 import { CheckInPanel } from './CheckInPanel'
 import { athleteToday, recentChanges } from '@/domain/performanceView'
+import { ruhtText, useStaerken } from '@/features/shared/StaerkenListe'
 import { basisGaps } from '@/features/shared/basisLine'
 import { axisLabel } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
@@ -68,6 +69,7 @@ export function AthleteToday() {
   }, [block, day])
   const today = useMemo(() => athleteToday({ profile: data.profile, results: data.results, workouts }, new Date(), coachMaxAge), [data.profile, data.results, workouts, coachMaxAge])
   const context = ratingContextOf(data.profile)
+  const profil = useStaerken()
   const focus = startFocus({
     assessments: data.assessments,
     results: data.results,
@@ -77,6 +79,7 @@ export function AthleteToday() {
     workoutDays: workouts.map((w) => w.day),
     goals: data.profile.testGoals,
     context,
+    profil,
   })
 
   // Ohne ein Ergebnis mit Wert: erster Besuch, auch wenn eine Messung offen ist.
@@ -138,7 +141,8 @@ function TodayWithData({ today, focus, plan, block, locked, day }: {
   const heroSlug = focus.kind === 'retest' ? focus.due.slug : focus.kind === 'goal' ? focus.slug : null
   const nextSlug = today.nextTest?.slug ?? null
   const nextTest = today.nextTest ? getTest(today.nextTest.slug) : null
-  const goal = focus.kind === 'goal' ? null : openGoal({ results: data.results, goals: data.profile.testGoals, context: ratingContextOf(data.profile) })
+  const staerken = useStaerken()
+  const goal = focus.kind === 'goal' ? null : openGoal({ results: data.results, goals: data.profile.testGoals, profil: staerken })
   const singles = useMemo(() => {
     const newest = [...data.results].filter((r) => r.score != null && getTest(r.testSlug)).sort((a, b) => b.performedAt.localeCompare(a.performedAt))
     const latest = newest.filter((r, i) => newest.findIndex((x) => x.testSlug === r.testSlug) === i).map((r) => latestStand(newest.filter((x) => x.testSlug === r.testSlug))!)
@@ -300,7 +304,7 @@ function TodayWithData({ today, focus, plan, block, locked, day }: {
                 to={`/tests/${goal.slug}`}
                 lead={<RowThumb><Target aria-hidden /></RowThumb>}
                 title={testName(goal.slug)}
-                sub={t('athleteToday.start.goal.sub', { goal: value(goal.slug, goal.progress.goal), current: value(goal.slug, goal.progress.current) })}
+                sub={[t('athleteToday.start.goal.sub', { goal: value(goal.slug, goal.progress.goal), current: value(goal.slug, goal.progress.current) }), goal.ruht && ruhtText(goal.ruht, goal.performedAt, t, locale)].filter(Boolean).join('. ')}
               />
             )}
           </div>
