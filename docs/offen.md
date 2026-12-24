@@ -34,7 +34,7 @@ Acht vorrangige Ansichten und der Trainingsbereich gebaut, noch keine in der Int
 | Offen | Wartet auf |
 |---|---|
 | Start, Leistungsprofil und Satzerfassung hatten die unabhängige Prüfung nicht bestanden; Behebungen sind im Designstand | Nachprüfung durch Nichterbauer (läuft) |
-| Fachliche Gegenprüfung nicht bestanden: abgebrochene Messung als Ausgangswert, verschwundener Rückschritt, verdecktes Ziel (Bericht auf `cloud/s-design-fachpruefung`) | Behebung auf `cloud/design-behebung-3`, danach Nachprüfung |
+| Fachliche Gegenprüfung nicht bestanden: abgebrochene Messung als Ausgangswert, verschwundener Rückschritt, verdecktes Ziel (Bericht auf `cloud/s-design-fachpruefung`) | behoben im Designstand, Nachprüfung läuft |
 | «Schwerpunkte» und Stärkenliste zeigen dasselbe doppelt; Vorschlag: Stärken-Analyse als einzige Quelle | Betreiber |
 | Testvorbereitung noch nicht unabhängig geprüft | Prüfsitzung (läuft) |
 | Trainingsansichten gebaut, Prüfung wegen Kontingent zurückgestellt | Kontingent |
@@ -44,7 +44,10 @@ Acht vorrangige Ansichten und der Trainingsbereich gebaut, noch keine in der Int
 | Firefox, WebKit, echte Geräte und Vorlesesoftware ungeprüft | Abnahme |
 | Referenzbilder ausser den sechs gesehenen fehlen in der Cloud (Archiv zu gross für den Zugriff) | Betreiber |
 | Herkunft der Sportmotive, Kennzeichnung erzeugter Bilder und Szenenfotos ([Bildliste](design/BILDPRODUKTION-13.md)) | Betreiber |
-| Vier Fälle in `abnahme-ladezeit` erwarten die alte Startüberschrift | Nichterbauer, nach der Nachprüfung |
+| Vier Fälle in `abnahme-ladezeit` erwarten die alte Startüberschrift; vom Prüfer bestätigt, Vorschlag in `NACHPRUEFUNG-DESIGN-1.md` (`cloud/s-design-nachpruefung-1`) | Freigabe Koordination |
+| Sechs bekannte Mängel der Barrierefreiheit bestehen im Designstand weiter (Seitentitel, Fokus nach Seitenwechsel, Athletenwahl, Beleg- und Neuigkeiten-Fenster; in `abnahme-a11y` als erwartet rot markiert). Behoben nur auf `cloud/b-bedienung` (`0e9c5ae2`) | Übernahme von `b-bedienung` (Koordination) |
+| Gruppentest und Kiosk speichern mehrere Messungen eines Tages mit gleicher Uhrzeit; früher gespeicherte Messungen ebenso | Koordination (Trainerbereich) |
+| Stärkenliste nennt nach einem Abbruch «abgebrochen» statt des früheren Rückschritts (`staerken.ts`) | Koordination |
 | Fachänderungen und mitgeführte Zweige im Designstand ([Liste](design/FACHAENDERUNGEN-DESIGNZWEIG.md)) | Fachliche Gegenprüfung |
 
 ## Stand 23.12. abends — Design gesamt (`cloud/s-design-basis12`)
