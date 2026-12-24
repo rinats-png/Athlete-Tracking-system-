@@ -55,7 +55,8 @@
   "src/lib/store/restorePoints.ts",
   "src/lib/store/trackedActions.ts",
   "tests/fremdpruefung-nachloeschung.spec.ts",
-  "src/lib/supabase/healthKnown.ts"
+  "src/lib/supabase/healthKnown.ts",
+  "src/lib/supabase/healthMemory.ts"
  ],
  "haengtAb": [
   "P0-S1"
@@ -70,7 +71,7 @@
  "wer": "P0-C Nachfolge",
  "uebergaben": 1,
  "seit": "2026-12-23T17:39Z",
- "aktiv": "2026-12-24T00:04Z",
+ "aktiv": "2026-12-24T00:05Z",
  "verdichtungen": 6,
  "ergebnis": "ZN-a bis ZN-d bearbeitet; wartet auf Fremdprüfung",
  "gleich": 0,
