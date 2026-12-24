@@ -47,3 +47,28 @@ Prüfbau `scripts/cloud/bau.sh` (Vorschau), `phone`, ein Arbeiter, 20 betroffene
 | `umbau-w3-diagnostikpfad.spec.ts:66`, `:165` | rot | vorbestehend bzw. Bauart |
 
 `abnahme-methodenklassen.spec.ts` braucht andere Bauten und wurde nicht fertig geprüft. a11y-Fälle nicht gelaufen. Kein Bildschirmabgleich.
+
+## Nachprüfung 46707a0a2
+
+### Urteil: nicht bestanden (ein neuer Befund N1)
+
+| Befund | Stand |
+|---|---|
+| B1 «offen» überall aus | behoben: Lücke, Muster und Plan laufen als «Orientierung aus Gruppenvergleich» (unter P50), getrennt von `open` |
+| B2 Referenzmitte | behoben, 8 Sprachen. Rest: `coachDash.heatmap.intro` sagt weiter «unter der Anforderung» |
+| B3 «Kein Muster» ohne Norm | behoben |
+| B4 Messalter | behoben (`requirementGapOf`, `zuAlt`). Angezeigt werden weiter Stand und Gruppe aus allen Messungen, eingestuft wird nur aus frischen |
+| B5 Messfehler der Person | offen, siehe unten |
+| B6 Rangfolgen | Wortlaute behoben; Auswahl nach Prozent bleibt, in `docs/offen.md` genannt |
+
+**N1 — Planweg nennt die Orientierung «belegte Lücke» (schwer, 8 Sprachen).** `openDimensions`/`focusDimension` enthalten jetzt auch Orientierungsachsen. `PlanGateScreen` gibt sie an `gate.alt.block.whyGap` weiter: «weil eine belegte Lücke bei … liegt». Abhilfe wie bei `gap_orientation` in `coachRecommend.ts`. Daneben unscharf: `coachRec` Untertitel «belegter Lücke», `plan.intro` «für deine Lücken», `whySeveral` «Achsen sind offen».
+
+**Kennzeichnung** sonst vorhanden: Lever-Panel, Heute, Performance, Heatmap (△ statt ▲), Trainer-Muster, Planvorschau, Plan-Empfehlung.
+
+**Zur Entscheidung des Nutzers:** Aus der Orientierung entstehen wieder Planeinheiten. `staerken.ts` leitet aus demselben Vergleich nichts ab, die Doktrin verlangt «Ohne gemessene Lücke … wird nichts geplant», und der alte Satz «Orientierung reicht dafür nicht» wurde gestrichen. `docs/offen.md` beschreibt das, führt es aber nicht als offene Entscheidung.
+
+**B5:** kein Hindernis, solange keine Norm im Bestand ist und die Orientierung so heisst. Die Schwelle P50 hat keinen Rand: 49,9 gilt, 50 nicht. Vor der ersten Norm entscheiden.
+
+**Geänderte Erwartungen:** keine Abschwächung bei `requirementGap`, `mathematik-a`, `coachSignals`, `advantage` (nur fester Tag). `trainerGruppe` prüft die neuen Wortlaute und schliesst «offen» aus. Der Norm-Weg der Heatmap war danach ohne Fall; ergänzt.
+
+**Lauf:** 7 betroffene Dateien: 61 bestanden, 6 übersprungen; 2 rot: mein neuer Fall (Testdaten, korrigiert) und `advantage.spec.ts:180` (bei Wiederholung grün, wackelig). Danach `abnahme-diagnostik` und dieser Fall 19/19 grün. `checkLocale` und `tsc -b` ohne Befund. Die übrigen Dateien des ersten Laufs nicht erneut gelaufen.

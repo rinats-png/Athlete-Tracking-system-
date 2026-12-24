@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { focusDimension } from '../src/domain/coachRecommend'
 import { expect, test } from '@playwright/test'
 import { REFERENCES } from '../src/data/references'
 import { kindOfEntry } from '../src/domain/evaluation'
@@ -100,4 +101,20 @@ for (const lang of ['de', 'en', 'es', 'fr', 'nl', 'sv', 'da', 'nb']) {
 
 test('B6: Wochenrückblick und Coach-Nachweis behaupten keine «grösste» Veränderung über Tests hinweg', () => {
   for (const key of ['week.win.title', 'week.drop.title', 'coachDash.proof.bestGain']) expect(text('de', key), key).not.toMatch(GROESSTE)
+})
+
+test('N1: aus blosser Orientierung wird keine «belegte Lücke» im Planweg', () => {
+  test.fail()
+  const gap = withReference(VO2_POPULATION, () => requirementGapOf([cooper('2026-05-01T10:00:00.000Z', 30)], 'run_10k_discipline', { sex: 'male', birthDate: '1998-01-01', disciplineIds: ['run_10k_discipline'] }, asOf))
+  expect(gap.openCount).toBe(0)
+  // PlanGateScreen reicht diesen Schwerpunkt an `gate.alt.block.whyGap` («belegte Lücke») weiter.
+  expect(focusDimension(gap) == null || !/belegte Lücke/.test(text('de', 'gate.alt.block.whyGap'))).toBe(true)
+})
+
+test('Heatmap mit geprüfter Norm: Befund, keine Orientierung, «kein Muster» ist eine Aussage', () => {
+  const athletes = Array.from({ length: 4 }, (_, i) => ({ id: `a${i}`, name: `A${i}`, profile: { ...profile, firstName: `A${i}`, lastName: '' }, results: [cooper('2026-05-01T10:00:00.000Z')], archivedAt: null }) as unknown as StoredAthlete)
+  const [group] = withReference({ ...NORM_EINTRAG }, () => groupHeatmap(athletes, asOf))
+  expect(group.patterns[0]).toMatchObject({ axisId: 'endurance', openCount: 4, orientation: false })
+  expect(group.cells.filter((c) => c.open).map((c) => c.orientation)).toEqual([false, false, false, false])
+  expect(patternKnown(group)).toBe(true)
 })
