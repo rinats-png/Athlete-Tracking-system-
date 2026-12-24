@@ -1,6 +1,8 @@
+import { Link } from 'react-router-dom'
+import { Activity, BarChart3, BookOpen, Calendar, CalendarCheck, Circle, Clipboard, Dumbbell, FileText, Gauge, HeartPulse, Info, Lightbulb, LineChart, ListChecks, Lock, MessageCircle, ScanLine, Search, Share2, ShieldCheck, Tag, Timer, Trophy, User, Users, Utensils, type LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Row, RowGroup } from '@/components/ui/Row'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { navPick, navSoundEnabled, primeNavSound, setNavSoundEnabled } from '@/lib/navSound'
@@ -73,12 +75,23 @@ const GROUPS: { key: string; items: MoreItem[] }[] = [
   },
 ]
 
+const ICONS: Record<string, LucideIcon> = {
+  testday: CalendarCheck, catalog: ScanLine, diagnostics: Activity, observation: Clipboard, brief: Calendar, weeklyReport: FileText, week: BarChart3, ask: MessageCircle,
+  history: LineChart, analysis: Gauge, runs: Timer, report: FileText, hints: Lightbulb, plan: ListChecks, diary: BookOpen, training: Dumbbell, load: Activity, cockpit: Gauge,
+  fuel: Utensils, hrv: HeartPulse, health: ShieldCheck, peakweek: Trophy, athletes: Users, coachTeam: Users, shares: Share2, profile: User, pricing: Tag,
+  imprint: Info, privacy: Lock, terms: FileText, dpa: FileText,
+}
+
 export function MoreScreen() {
   const { t } = useTranslation()
   const { role } = useAppData()
   return (
     <div data-testid="more-screen">
       <ScreenHeader eyebrow={t('more.eyebrow')} title={t('more.title')} intro={t('more.intro')} />
+      <Link to="/suche" data-testid="more-search" className="mb-4 flex min-h-[52px] items-center gap-2.5 rounded-pill border border-line bg-surface px-5 text-[15px] text-ink-secondary shadow-[var(--elev-1)]">
+        <Search size={18} aria-hidden />
+        {t('more.search')}
+      </Link>
       <div className="grid gap-4 lg:grid-cols-2">
         <SettingsPanel />
         {GROUPS.map((group) => {
@@ -92,7 +105,10 @@ export function MoreScreen() {
           if (items.length === 0) return null
           return (
             <RowGroup key={group.key} testId={`more-${group.key}`} title={group.key === 'team' ? t('nav.short.coachTeam') : t(`more.group.${group.key}`)}>
-              {items.map((item) => <Row key={item.key} to={item.to} title={t(item.label ?? `more.item.${item.key}`)} />)}
+              {items.map((item) => {
+                const Icon = ICONS[item.key] ?? Circle
+                return <Row key={item.key} to={item.to} lead={<RowThumb><Icon aria-hidden /></RowThumb>} title={t(item.label ?? `more.item.${item.key}`)} />
+              })}
             </RowGroup>
           )
         })}
