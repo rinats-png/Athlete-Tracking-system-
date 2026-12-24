@@ -23,7 +23,7 @@ import { heatSensitive, needsEffortConfirmation } from './preparation'
  * gekennzeichnet. Ohne diese Kennzeichnung läse sich ein allgemeiner
  * Hinweis wie ein geprüftes Protokoll.
  */
-export function ProcedurePanel({ test, bare = false }: { test: TestDefinition; bare?: boolean }) {
+export function ProcedurePanel({ test, bare = false, stepsAbove = false }: { test: TestDefinition; bare?: boolean; /** Die Schritte stehen schon offen darüber (`ProcedureSteps`). */ stepsAbove?: boolean }) {
   // `bare`: in der Aufklappkarte. Die ausführliche Vorschrift bleibt darin noch
   // einmal zugeklappt — vor der ersten Messung steht die Karte offen, und Zweck,
   // Aufbau und Abbruch stehen schon darüber.
@@ -49,7 +49,7 @@ export function ProcedurePanel({ test, bare = false }: { test: TestDefinition; b
       {source === 'generic' && (
         <p className="border-b border-line px-4 py-2 text-[12px] text-ink-muted">{t('procedure.genericHint')}</p>
       )}
-      <ProcedureBody test={test} />
+      <ProcedureBody test={test} stepsAbove={stepsAbove} />
     </Frame>
   )
 }
@@ -151,10 +151,48 @@ export function SafetyNotice({ test, part, field = false, inGuide = false }: {
 /** Hat eine Variante dieses Tests einen eigenen Ablauf, der von der Anleitung abweicht? */
 export function useVariantSteps(test: TestDefinition): boolean {
   const { i18n } = useTranslation()
-  return test.fields.some((f) => f.choices?.some((c) => i18n.exists(`variantSteps.${f.key}.${c}`)))
+  return variantSteps(test, i18n)
 }
 
-function ProcedureBody({ test }: { test: TestDefinition }) {
+const variantSteps = (test: TestDefinition, i18n: { exists: (key: string) => boolean }) =>
+  test.fields.some((f) => f.choices?.some((c) => i18n.exists(`variantSteps.${f.key}.${c}`)))
+
+/**
+ * «So geht es»: die nummerierten Schritte offen auf der Vorbereitungsseite,
+ * samt dem Vorbehalt, unter dem sie stehen. `null`, wo die Vorschrift keine
+ * Schritte hat oder eine Variante ihren eigenen Ablauf führt: dann bleibt alles
+ * in der Aufklappkarte.
+ */
+export function useOpenSteps(test: TestDefinition | undefined): Bilingual[] | null {
+  const { i18n } = useTranslation()
+  if (!test || variantSteps(test, i18n)) return null
+  const { steps } = procedureFor(test).procedure
+  return steps?.length ? steps : null
+}
+
+export function ProcedureSteps({ test, steps }: { test: TestDefinition; steps: Bilingual[] }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  return (
+    <section data-testid="test-steps">
+      <h2 className="section-title">{t('procedure.steps')}</h2>
+      {procedureFor(test).source === 'generic' && <p className="mt-1 text-[12px] text-ink-muted">{t('procedure.genericHint')}</p>}
+      <ol className="mt-2 divide-y divide-line border-y border-line">
+        {steps.map((item, i) => (
+          <li key={i} className="flex items-start gap-3 py-3 text-[15px] leading-snug">
+            <span aria-hidden className="readout grid size-7 shrink-0 place-items-center rounded-pill bg-accent-quiet text-[13px] font-bold text-accent-text">{i + 1}</span>
+            <span className="min-w-0 flex-1 pt-1 break-words hyphens-auto">{pick(item, locale)}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-2 text-[12px] leading-relaxed text-ink-muted" data-testid="procedure-house-rule">
+        {t('procedure.houseRule')}
+      </p>
+    </section>
+  )
+}
+
+function ProcedureBody({ test, stepsAbove }: { test: TestDefinition; stepsAbove: boolean }) {
   const { procedure } = procedureFor(test)
   const locale = useLocale()
   const { t } = useTranslation()
@@ -167,10 +205,12 @@ function ProcedureBody({ test }: { test: TestDefinition }) {
           {t('procedure.variantRule')}
         </p>
       )}
-      <ProcedureContent procedure={procedure} image={{ id: test.slug, name: pick(test.name, locale) }} />
-      <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted" data-testid="procedure-house-rule">
-        {t('procedure.houseRule')}
-      </p>
+      <ProcedureContent procedure={stepsAbove ? { ...procedure, steps: undefined } : procedure} image={{ id: test.slug, name: pick(test.name, locale) }} />
+      {!stepsAbove && (
+        <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted" data-testid="procedure-house-rule">
+          {t('procedure.houseRule')}
+        </p>
+      )}
     </>
   )
 }

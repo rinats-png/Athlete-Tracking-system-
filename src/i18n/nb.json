@@ -692,7 +692,10 @@
     "guide": "Veiledning",
     "guideOpen": "Åpne",
     "guideHint": "Veiledning, sammenligning og gjennomføring.",
-    "prepareStart": "Forbered start"
+    "prepareStart": "Forbered start",
+    "needHead": "Dette trenger du",
+    "lastHead": "Din siste verdi",
+    "historyFold": "Utvikling og analyse"
   },
   "emphasis": {
     "title": "Vektlegging",

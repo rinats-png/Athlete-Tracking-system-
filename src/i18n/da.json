@@ -692,7 +692,10 @@
     "guide": "Vejledning",
     "guideOpen": "Åbn",
     "guideHint": "Vejledning, sammenligning og udførelse.",
-    "prepareStart": "Forbered start"
+    "prepareStart": "Forbered start",
+    "needHead": "Det skal du bruge",
+    "lastHead": "Din seneste værdi",
+    "historyFold": "Udvikling og analyse"
   },
   "emphasis": {
     "title": "Fokus",

@@ -692,7 +692,10 @@
     "guide": "Uitleg",
     "guideOpen": "Openen",
     "guideHint": "Uitleg, vergelijking en uitvoering.",
-    "prepareStart": "Start voorbereiden"
+    "prepareStart": "Start voorbereiden",
+    "needHead": "Dit heb je nodig",
+    "lastHead": "Je laatste waarde",
+    "historyFold": "Verloop en analyse"
   },
   "emphasis": {
     "title": "Accent",

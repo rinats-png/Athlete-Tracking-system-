@@ -18,7 +18,7 @@ Stufen: **offen**, **in Arbeit**, **gebaut** (vom Erbauer geprüft), **integrier
 | 010 | Diagnostik | Deine Ergebnisse | `/diagnostik/:id/abschluss` | fehlt | offen |  |
 | 011 | Diagnostik | Testkatalog | `/tests` | fehlt | offen |  |
 | 012 | Diagnostik | Griffkraft messen | `/tests/:slug` | fehlt | offen |  |
-| 013 | Diagnostik | Cooper-Test vorbereiten | `/tests/:slug/details` | fehlt | in Arbeit | zuerst |
+| 013 | Diagnostik | Cooper-Test vorbereiten | `/tests/:slug/details` | fehlt | gebaut | zuerst |
 | 014 | Ergebnisse | Testverlauf | `/verlauf` | fehlt | offen |  |
 | 015 | Ergebnisse | Verlauf im Cooper-Test | `/verlauf/test/:slug` | fehlt | offen |  |
 | 016 | Ergebnisse | Deine Messwerte | `/verlauf/werte` | fehlt | offen |  |

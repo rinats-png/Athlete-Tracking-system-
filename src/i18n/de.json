@@ -692,7 +692,10 @@
     "guide": "Anleitung",
     "guideOpen": "Öffnen",
     "guideHint": "Anleitung, Einordnung und Durchführung.",
-    "prepareStart": "Start vorbereiten"
+    "prepareStart": "Start vorbereiten",
+    "needHead": "Das brauchst du",
+    "lastHead": "Dein letzter Wert",
+    "historyFold": "Verlauf und Auswertung"
   },
   "emphasis": {
     "title": "Schwerpunkt",
