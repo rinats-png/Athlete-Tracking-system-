@@ -1,5 +1,7 @@
 # Marke 17B – Umsetzung in der App
 
+> **Masse, Farben und Bausteine sind abgelöst durch [DESIGN.md](DESIGN.md).** Bei Widerspruch gilt DESIGN.md.
+
 Stand: 22.12.2026. Grundlage sind sechs verbindliche Produktvorschauen (Start, Messung, Diagnostik, Vergleich, Leistungsprofil, Coach). Die Bilder liegen bewusst nicht im Repository; hier stehen ihre Werte in eigenen Worten. Zahlen und Namen in den Vorschauen sind Beispiele und keine Inhalte der App.
 
 Vorrang: Wo eine Vorschau einer harten Regel widerspricht (keine Referenz ohne Quelle, keine Einstufung ohne Messfehler, Kontrast AA, Ziele ab 44 px), gilt die Regel. Solche Stellen sind unten mit «Abweichung» markiert.

@@ -59,7 +59,7 @@ Inter. Die Klassen stehen in rem und wachsen mit der Grundschrift. Breit gilt ab
 
 | | Telefon | breit |
 |---|---|---|
-| Seitenrand | 18 px | 24 px |
+| Seitenrand (`--k-gutter`, auch für randlose Leisten: `-mx-[var(--k-gutter)]`) | 18 px | 24 px |
 | Abstand zwischen Karten / Kacheln | 12 / 10 px | 16 / 16 px |
 | Abschnittstitel: davor / danach | 21 / 11 px | 23 / 11 px |
 | Innenabstand Karte / Zeilenkarte / Bildkarte | 17 / 3 × 15 / 18 px | 23 / 6 × 20 / 27 px |
