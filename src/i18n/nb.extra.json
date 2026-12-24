@@ -5632,7 +5632,31 @@
       "more": "{{field}} mer",
       "invalid": "{{field}}: kun heltall fra {{min}} til {{max}}.",
       "invalidDistance": "{{field}}: kun {{min}} til {{max}} km."
-    }
+    },
+    "kicker": "Timer",
+    "ofRounds": "av {{total}}",
+    "remaining": "Igjen",
+    "elapsed": "Tid",
+    "unitMin": "Minutter",
+    "unitSec": "Sekunder",
+    "next": "Deretter · {{phase}}",
+    "lastPhase": "Siste fase",
+    "ph": {
+      "prep": "Forberedelse",
+      "work": "Arbeid",
+      "rest": "Pause",
+      "cooldown": "Nedjogg",
+      "done": "Ferdig",
+      "end": "Slutt"
+    },
+    "pause": "Sett på pause",
+    "resume": "Fortsett",
+    "plus10Short": "+10 sek.",
+    "holdClock": "Hold inne for å avslutte",
+    "holdHint": "Uten å holde inne: Enter-tasten eller skjermleseren åpner avslutningen, der du kan avbryte.",
+    "totalLabel": "Total varighet",
+    "totalMaxLabel": "Varer høyst",
+    "completeBelow": "Fyll ut feltene nedenfor først."
   },
   "ownAdapt": {
     "mark": "Egne grenser, ingen kontrollert regel. Trinnene ±10/20/30 er et endringsønske fra produktkonseptet, ikke en studieregel. Økter fra en regel holder seg innenfor dens intervall; egne økter innenfor grensene du setter – ellers høyst ±30 % rundt den opprinnelig planlagte verdien (tak uten regel).",

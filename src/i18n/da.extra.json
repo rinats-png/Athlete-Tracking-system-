@@ -5632,7 +5632,31 @@
       "more": "{{field}} mere",
       "invalid": "{{field}}: kun hele tal fra {{min}} til {{max}}.",
       "invalidDistance": "{{field}}: kun {{min}} til {{max}} km."
-    }
+    },
+    "kicker": "Timer",
+    "ofRounds": "af {{total}}",
+    "remaining": "Tilbage",
+    "elapsed": "Tid",
+    "unitMin": "Minutter",
+    "unitSec": "Sekunder",
+    "next": "Derefter · {{phase}}",
+    "lastPhase": "Sidste fase",
+    "ph": {
+      "prep": "Forberedelse",
+      "work": "Arbejde",
+      "rest": "Pause",
+      "cooldown": "Nedkøling",
+      "done": "Færdig",
+      "end": "Slut"
+    },
+    "pause": "Sæt på pause",
+    "resume": "Fortsæt",
+    "plus10Short": "+10 sek.",
+    "holdClock": "Hold for at afslutte",
+    "holdHint": "Uden at holde: Enter-tasten eller skærmlæseren åbner afslutningen, hvor du kan annullere.",
+    "totalLabel": "Samlet varighed",
+    "totalMaxLabel": "Varer højst",
+    "completeBelow": "Udfyld først felterne nedenfor."
   },
   "ownAdapt": {
     "mark": "Egne grænser, ingen kontrolleret regel. Trinnene ±10/20/30 er et ændringsønske fra produktkonceptet, ikke en studieregel. Pas fra en regel bliver inden for dens interval; egne pas inden for de grænser, du sætter – ellers højst ±30 % omkring den oprindeligt planlagte værdi (loft uden regel).",

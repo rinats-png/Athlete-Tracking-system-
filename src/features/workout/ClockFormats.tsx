@@ -10,7 +10,7 @@ import { adviceMode } from '@/lib/adviceMode'
 import { cn } from '@/lib/utils'
 import { CLOCK_CAUTIONS } from '@/data/clockFormats'
 
-const chip = (on: boolean) => cn('min-h-11 rounded-pill border px-4 text-[14px]', on ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface')
+const chip = (on: boolean) => cn('min-h-11 rounded-pill border px-3.5 text-[13.5px] font-medium', on ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface-raised')
 const selectable = (f: { klass: Parameters<typeof methodSelectable>[0] }) => methodSelectable(f.klass, adviceMode())
 /** Obere Reihe: neutrale Zeitgeber und die benannten Voreinstellungen. */
 export const clockPresetIds = (): string[] => [...Object.keys(CLOCK_TIMERS), ...NAMED_PRESETS.filter(selectable).map((f) => f.id)]

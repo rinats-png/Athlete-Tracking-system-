@@ -202,3 +202,22 @@ img[data-cutout] {
 @media (prefers-reduced-motion: reduce) {
   .kt-btn { transition: none; }
 }
+
+/* --- Wertkarte der laufenden Uhr (ClockDial) ------------------------------ */
+.kt-dial { padding: clamp(14px, 3.2dvh, 28px) 20px clamp(12px, 2.4dvh, 20px); }
+.kt-dial-ring { inline-size: min(100%, 320px, 37dvh); aspect-ratio: 1; container-type: inline-size; }
+.kt-dial .k-value.kt-dial-time { font-size: 30cqw; color: var(--k-deep-ink); }
+.kt-dial .k-value.kt-dial-time.text-ink-secondary { color: var(--k-deep-soft); }
+.kt-dial .k-value.kt-dial-long { font-size: 21cqw; }
+@media (max-height: 680px) {
+  .kt-dial { padding: 10px 16px; }
+  .kt-dial > div + div { margin-top: 6px; }
+  .kt-dial-ring { inline-size: min(100%, 28dvh); }
+}
+/* Telefon quer: kein Ring, nur Phase und Zahl — so gross wie möglich. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .kt-dial { padding: 8px 16px; }
+  .kt-dial-ring { inline-size: 100%; aspect-ratio: auto; container-type: normal; }
+  .kt-dial .k-value.kt-dial-time { font-size: min(46vh, 26vw); }
+  .kt-dial .k-value.kt-dial-long { font-size: min(40vh, 18vw); }
+}

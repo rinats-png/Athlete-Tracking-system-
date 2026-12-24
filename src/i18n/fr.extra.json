@@ -5632,7 +5632,31 @@
       "more": "{{field}} plus",
       "invalid": "{{field}} : nombres entiers de {{min}} à {{max}} uniquement.",
       "invalidDistance": "{{field}} : de {{min}} à {{max}} km uniquement."
-    }
+    },
+    "kicker": "Minuteur",
+    "ofRounds": "sur {{total}}",
+    "remaining": "Reste",
+    "elapsed": "Temps",
+    "unitMin": "Minutes",
+    "unitSec": "Secondes",
+    "next": "Ensuite · {{phase}}",
+    "lastPhase": "Dernière phase",
+    "ph": {
+      "prep": "Préparation",
+      "work": "Effort",
+      "rest": "Pause",
+      "cooldown": "Retour au calme",
+      "done": "Terminé",
+      "end": "Fin"
+    },
+    "pause": "Mettre en pause",
+    "resume": "Reprendre",
+    "plus10Short": "+10 s",
+    "holdClock": "Maintenir pour terminer",
+    "holdHint": "Sans maintenir : la touche Entrée ou le lecteur d’écran ouvre le bilan, où vous pouvez annuler.",
+    "totalLabel": "Durée totale",
+    "totalMaxLabel": "Durée maximale",
+    "completeBelow": "Complétez d’abord les champs ci-dessous."
   },
   "ownAdapt": {
     "mark": "Tes propres limites, pas une règle vérifiée. Les paliers ±10/20/30 sont une demande de modification issue du concept produit, pas une règle d’étude. Les séances issues d’une règle restent dans sa plage ; tes propres séances dans les limites que tu fixes – sinon au plus ±30 % autour de la valeur prévue au départ (plafond sans règle).",

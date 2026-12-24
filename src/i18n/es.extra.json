@@ -5632,7 +5632,31 @@
       "more": "{{field}} más",
       "invalid": "{{field}}: solo números enteros de {{min}} a {{max}}.",
       "invalidDistance": "{{field}}: solo de {{min}} a {{max}} km."
-    }
+    },
+    "kicker": "Temporizador",
+    "ofRounds": "de {{total}}",
+    "remaining": "Quedan",
+    "elapsed": "Tiempo",
+    "unitMin": "Minutos",
+    "unitSec": "Segundos",
+    "next": "Después · {{phase}}",
+    "lastPhase": "Última fase",
+    "ph": {
+      "prep": "Preparación",
+      "work": "Trabajo",
+      "rest": "Descanso",
+      "cooldown": "Vuelta a la calma",
+      "done": "Terminado",
+      "end": "Fin"
+    },
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "plus10Short": "+10 s",
+    "holdClock": "Mantén para terminar",
+    "holdHint": "Sin mantener: la tecla Intro o el lector de pantalla abre el resumen, donde puedes cancelar.",
+    "totalLabel": "Duración total",
+    "totalMaxLabel": "Dura como máximo",
+    "completeBelow": "Primero completa los datos de abajo."
   },
   "ownAdapt": {
     "mark": "Límites propios, no una regla revisada. Los pasos ±10/20/30 son un deseo de cambio del concepto del producto, no una regla de estudio. Las sesiones de una regla se quedan en su rango; las tuyas, en los límites que fijes – si no, como máximo ±30 % del valor planificado originalmente (tope sin regla).",

@@ -5632,7 +5632,31 @@
       "more": "{{field}} mehr",
       "invalid": "{{field}}: nur ganze Zahlen von {{min}} bis {{max}}.",
       "invalidDistance": "{{field}}: nur {{min}} bis {{max}} km."
-    }
+    },
+    "kicker": "Timer",
+    "ofRounds": "von {{total}}",
+    "remaining": "Noch",
+    "elapsed": "Zeit",
+    "unitMin": "Minuten",
+    "unitSec": "Sekunden",
+    "next": "Danach · {{phase}}",
+    "lastPhase": "Letzte Phase",
+    "ph": {
+      "prep": "Vorbereitung",
+      "work": "Arbeit",
+      "rest": "Pause",
+      "cooldown": "Auslaufen",
+      "done": "Fertig",
+      "end": "Ende"
+    },
+    "pause": "Pausieren",
+    "resume": "Fortsetzen",
+    "plus10Short": "+10 Sek.",
+    "holdClock": "Zum Beenden halten",
+    "holdHint": "Ohne Halten: Die Eingabetaste oder der Vorleser öffnet den Abschluss. Dort kannst du abbrechen.",
+    "totalLabel": "Dauer insgesamt",
+    "totalMaxLabel": "Dauert höchstens",
+    "completeBelow": "Vervollständige zuerst die Angaben unten."
   },
   "ownAdapt": {
     "mark": "Eigene Grenzen, keine geprüfte Regel. Die Stufen ±10/20/30 sind ein Änderungswunsch aus dem Produktkonzept, keine Studienregel. Einheiten aus einer Regel bleiben in deren Spanne; eigene Einheiten in den Grenzen, die du festlegst – sonst höchstens ±30 % um den ursprünglich geplanten Wert (Kappung ohne Regel).",

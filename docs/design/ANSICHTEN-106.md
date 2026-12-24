@@ -18,7 +18,7 @@ Stufen: **offen**, **in Arbeit**, **gebaut** (vom Erbauer geprüft), **integrier
 | 010 | Diagnostik | Deine Ergebnisse | `/diagnostik/:id/abschluss` | fehlt | offen |  |
 | 011 | Diagnostik | Testkatalog | `/tests` | fehlt | offen |  |
 | 012 | Diagnostik | Griffkraft messen | `/tests/:slug` | fehlt | offen |  |
-| 013 | Diagnostik | Cooper-Test vorbereiten | `/tests/:slug/details` | fehlt | offen | zuerst |
+| 013 | Diagnostik | Cooper-Test vorbereiten | `/tests/:slug/details` | fehlt | in Arbeit | zuerst |
 | 014 | Ergebnisse | Testverlauf | `/verlauf` | fehlt | offen |  |
 | 015 | Ergebnisse | Verlauf im Cooper-Test | `/verlauf/test/:slug` | fehlt | offen |  |
 | 016 | Ergebnisse | Deine Messwerte | `/verlauf/werte` | fehlt | offen |  |
@@ -107,7 +107,7 @@ Stufen: **offen**, **in Arbeit**, **gebaut** (vom Erbauer geprüft), **integrier
 | 099 | Start & profil | Anmeldung |  | fehlt | offen |  |
 | 100 | Start & profil | Registrierung |  | fehlt | offen |  |
 | 101 | Start & profil | Ersteinrichtung | `/ (Einrichtung 1/6)` | fehlt | offen |  |
-| 102 | Training | Laufender Rundentimer | /plan/uhr | gesehen | in Arbeit | zuerst |
+| 102 | Training | Laufender Rundentimer | /plan/uhr | gesehen | gebaut | zuerst |
 | 103 | Start & profil | Willkommen | `/ (Willkommen)` | fehlt | offen |  |
 | 104 | Training | Satz erfassen |  | gesehen | in Arbeit | zuerst |
 | 105 | Start & profil | Passwort zurücksetzen | `/ (Passwort-Link)` | fehlt | offen |  |
