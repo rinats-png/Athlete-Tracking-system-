@@ -14,3 +14,5 @@ Voraussetzung: Stapel aus `../stapel.sh`, `stapel.env` geladen, warten bis Postg
   `stapel.sh` und die vier Migrationen dafür vom Zweig `cloud/serverschutz-alte-apps` nehmen, die übrigen vier aus
   `cloud/p0-a5-koerperwerte`.
 - Stand `4414968d`: `node --experimental-strip-types --test dritte-nachpruefung.mjs`, gleiche Lesart und Voraussetzungen.
+- Stand `3653db6f`: `node --experimental-strip-types --test vierte-pruefung.mjs`, gleiche Lesart. Der Lasttest läuft nur mit `SSZ_LAST=1` und
+  schaltet dabei `a0_lock_pool` zeitweise ab: nicht abbrechen, sonst den Stapel neu aufbauen.

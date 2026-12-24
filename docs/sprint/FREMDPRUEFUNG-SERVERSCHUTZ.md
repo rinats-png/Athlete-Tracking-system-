@@ -1,6 +1,109 @@
 # Fremdprüfung: Serverschutz vor alten Apps
 
-**Neuester Stand: dritte Nachprüfung von `4414968d`, gleich hier. Die früheren Prüfungen stehen unverändert darunter.**
+**Neuester Stand: vierte Prüfung von `3653db6f`, gleich hier. Die früheren Prüfungen stehen unverändert darunter.**
+
+## Vierte Prüfung vom 24.12.2026, Stand `3653db6f`
+
+Nur geprüft, nichts behoben. Lokaler Stapel ohne Netz nach aussen, ohne und mit SRV-1. Echte Apps und die gehostete Datenbank liefen **nicht**.
+Fälle: `fremdpruefung/vierte-pruefung.mjs`. Vergleich mit der **Basis**: dieselben Migrationen ohne die vier Dateien dieses Pakets.
+
+**Urteil: D1 bis D6 sind behoben. Im SQL fand sich nichts mehr, das vor dem Einspielen geändert werden muss.** Zwingend bleiben zwei
+Voraussetzungen ausserhalb der vier Dateien. Das ist keine Abnahme.
+
+### Zwingend vor dem Einspielen
+
+1. **Eine App, die Aufgehobenes zeigt.** Die alte App bekommt für aufgehobene Zeilen 201 und zählt sie als abgeglichen. Verloren ist nichts,
+   aber solange keine App `athlete_series_held` liest, erfährt es niemand, und andere Geräte sehen die Einträge nicht. Mit Stufe C trifft das
+   auch neue Zeilen von `athlete-1`. Der Entwurf nennt die Aufgabe; gebaut ist sie nicht.
+2. **Reihenfolge und Nummern** wie im Entwurf: B und C erst nach der App mit Kopf. `20261223100000` ist über alle Zweige weiter doppelt
+   vergeben; vor dem Zusammenführen umnummerieren.
+
+### D1 bis D6
+
+| Fund | Stand |
+|---|---|
+| D1 «Behalten» gegen «Übernehmen» | behoben, erzwungen und in 15 Durchgängen |
+| D2 Widerruf und Tagebuch in Aufgehobenem | behoben; Trainer im Team siehe E3 |
+| D3, D4 Trainings mit Erfolgsmeldung entfallen | behoben: geschrieben oder aufgehoben |
+| D5 eine Person hält andere auf | behoben; Preis siehe E6 und E7 |
+| D6 Widerruf verklemmt | behoben, mit SRV-1 und eingeschalteter Regel |
+
+### Gehalten
+
+- **`athlete-1`:** Ältere und undatierte Zeilen werden aufgehoben, jüngere geschrieben, Wiederholungen verdoppeln nichts. Fremde sehen und löschen nichts.
+- **Aufgehobenes ohne Zeile und Prüfwerte** enden mit Person (neuer und alter Löschweg), Räumung, `delete_account_data` und Auth-Löschung.
+- **Löschen einer Person gegen Aufheben**, 25 Durchgänge: entweder `ok` und nichts bleibt, oder `conflict`, `held` und alles bleibt.
+- **`purge_expired`** gegen alte App, neue App, Löschen, Gesundheitszeilen und Widerruf, 20 Durchgänge mit je drei Beständen: keine Verklemmung.
+  Gegenprobe mit abgeschaltetem `a0_lock_pool`: viele Verklemmungen. Der Fall misst also, was er soll.
+- **Kontolöschung:** Nach der Auth-Löschung war nie etwas übrig, auch nicht bei gleichzeitigem Schreiben.
+- **Einwilligungsregel aus SRV-1:** Mit angeschlossener Fassungsgrenze bekommt die alte App 426, aufgehoben wird nichts. Ohne die Grenze käme
+  eine Schlafangabe ohne Zusage ins Aufgehobene; `set_consent_rule` lässt diesen Zustand nicht zu.
+
+### Bekannter Rest (kein Hindernis, aber zu beschreiben oder später zu beheben)
+
+- **E1 · mittel · Beschreibung zu eng.** Führt das alte Gerät die geräumte Person `athlete-1` weiter, landet jedes dort **nach** Anlage der neuen
+  Person erfasste Training bei der neuen Person, mit 201. Dafür muss keine Uhr vorgehen, wie der Entwurf schreibt. Laut Quelltext meldet die
+  alte App für die Person einen Dokumentkonflikt, die Zeilen nennt sie nicht. Das Paket verschlechtert hier nichts.
+- **E4 · mittel · bestand schon vorher.** Schreibt ein Gerät gleichzeitig viele Zeilen, scheitert die Kontolöschung fast immer mit `40P01`: 33 bis 39 von 40,
+  **an der Basis 31 von 40**. Der zweite Anlauf gelang immer. `delete-account` beendet das Abo aber **vorher**; der Mensch steht
+  dann ohne Abo und mit Konto da, bis er es wiederholt. Kleinster Weg: `delete_account_data` nimmt zuerst den Zähler.
+- **E5 · niedrig · neu.** Der Zweig für das Räumen in `a0_lock_pool` greift bei jedem Löschen ohne angemeldeten Nutzer, also auch bei der Kontolöschung.
+  Sie sperrt dann alle Bestände mit abgelaufenen Grabsteinen und wartet auf fremde (gemessen 2,2 s, solange der fremde Bestand gesperrt war).
+- **Räumen hält auf · niedrig.** `purge_expired` hält alle betroffenen Zähler bis zum Ende. Ein langsamer Bestand liess einen unbeteiligten rund 3 s warten.
+- **E2 · niedrig.** Zwanzig Änderungen derselben Zeile ergeben zwanzig offene Fragen, ohne Obergrenze. Die App sollte sie je Zeile bündeln.
+- **E3 · niedrig · beschrieben.** Der Widerruf eines Trainers räumt seine aufgehobenen Schlafangaben im Bestand des Inhabers nicht.
+- B6 bleibt eine Grenze der alten App.
+
+### Entscheidung des Betreibers
+
+- **E6 · Gesundheitszeilen ohne Person haben keine Frist.** Sie kommen verschlüsselt wieder an; nur der Inhaber sieht sie.
+
+  | Weg | räumt sie? |
+  |---|---|
+  | Räumen nach 90 Tagen | nein |
+  | `delete_person` | nein, antwortet `gone` |
+  | allgemeiner Widerruf (`sensitive_consents`) | nein |
+  | Widerruf der Gesundheitsschicht für diese Person (nur SRV-1) | ja, und sie kommen von alten Apps nicht wieder |
+  | Zweitschrift ausschalten, Kontolöschung | ja |
+
+  Der gezielte Widerruf braucht die Kennung einer Person, die es nicht mehr gibt.
+- **E7 · Gesundheitszeilen der geräumten Person liegen unter der neuen**, wenn beide `athlete-1` heissen. Die neue App kann sie dann der falschen Person
+  zuordnen (aus dem Quelltext gelesen, nicht in der App gemessen). An der Basis ebenso.
+- Beides löst ein länger behaltener leerer Grabstein. Für künftige Bestände löst E1 und E7 auch eine zufällige Kennung statt `athlete-1`.
+
+### Grober Lasttest
+
+200 Zeilen je Paket, zwei Pakete je Schreiber, vier Wiederholungen, frischer Stapel, PostgREST mit zehn Verbindungen. Mitte / 95 %, in ms.
+
+| Schreiber, Bestände, Zeilen | Basis | Paket ohne Sperre | Paket mit Sperre |
+|---|---|---|---|
+| 1, 1, 200 | 27 / 38 | 129 / 207 | 161 / 222 |
+| 8, 1, 200 | 139 / 292 | 620 / 1343 | 958 / 2090 |
+| 8, 8, 200 | 58 / 97 | 377 / 661 | 500 / 835 |
+| 40, 1, 200 | 785 / 2355 | 3055 / 8160 | 4232 / 11068, **17 von 320 mit 504** |
+| 40, 1, 1 | 63 / 182 | 142 / 348 | 158 / 408 |
+
+- **Die Sperre ist nicht der Hauptpreis.** Ein Paket dauert rund fünf- bis sechsmal so lang wie an der Basis, auch ohne sie. Am meisten kosten
+  `z_after_person` und `z_settle_held`, je rund 0,2 ms pro Zeile.
+- Für einzelne Menschen und kleine Teams unkritisch. Vierzig grosse Pakete zugleich in einen Bestand scheitern teils sichtbar mit 504 (in einem
+  früheren Lauf auch 500 wegen Zeitlimit).
+- Andere Last auf dem Rechner war nicht ausgeschlossen. Die Zahlen taugen zum Vergleich, nicht als Zusage für den gehosteten Dienst.
+
+### Zahlen
+
+| Lauf | ohne SRV-1 | mit SRV-1 |
+|---|---|---|
+| `pruefung.mjs` des Erbauers | 25 bestanden, 0 rot, 1 übersprungen | 25, 0, 1 |
+| `zweite-nachpruefung.mjs` | 13, 1 (B6), 1 | 14, 1 (B6), 0 |
+| `dritte-nachpruefung.mjs` | 9, 0, 2 | 11, 0, 0 |
+| `vierte-pruefung.mjs` | 7, 7 (E1 bis E7), 2 | 7, 8, 1; davon K5 ein Testfehler, berichtigt und einzeln grün |
+| `migrationen.sh` | Rückbau 91, 36, 45, 100; falsche Folge bricht ab | falsche Folge bricht ab |
+
+- **Eigene Messfehler:** Ein abgebrochener Lasttest liess `a0_lock_pool` ausgeschaltet; K4 und K6 waren dadurch einmal zu Unrecht rot. Wiederholt: grün.
+  K5 schaltete zuerst die Regel ohne die Fassungsgrenze ein. Der Lasttest läuft jetzt nur mit `SSZ_LAST=1`.
+- Ein letzter Wiederholungslauf der vierten Datei mit SRV-1 erreichte das Zeitlimit nach E4; bis dahin gleiches Ergebnis.
+- **Fall «C» des Erbauers ist erneut geändert:** Gesundheitszeilen einer geräumten Person kommen jetzt an, statt abgewiesen zu werden. Das folgt aus D5, nimmt
+  aber einen früheren Schutz zurück (E6, E7).
 
 ## Dritte Nachprüfung vom 24.12.2026, Stand `4414968d`
 
