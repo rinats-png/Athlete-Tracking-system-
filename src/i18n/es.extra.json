@@ -4599,8 +4599,7 @@
     "invalid": "{{field}}: solo de {{min}} a {{max}}. No se ha cambiado nada, la serie sigue abierta.",
     "missing": "Falta un dato ({{field}}). La serie sigue abierta y solo cuenta cuando lo añadas.",
     "title": "Registro de series",
-    "count": "Series registradas: {{n}}",
-    "note": "Marca la serie cuando esté hecha. Los valores precargados solo cuentan al marcarlos.",
+    "note": "Con línea discontinua: previsto; relleno: confirmado. Aquí puedes completar y marcar.",
     "rest": "Descanso",
     "restSkip": "Saltar",
     "last": "La última vez ({{day}}): {{sets}}",
@@ -4710,6 +4709,19 @@
       "exercise": "Como máximo {{max}} series por ejercicio.",
       "delete": "Para añadir una serie, borra antes otra.",
       "session": "Como máximo {{max}} series por entrenamiento. Empieza un entrenamiento nuevo para las demás series."
+    },
+    "confirm": "Confirmar serie",
+    "today": "Registrado hoy",
+    "ofTotal": "de {{n}}",
+    "prefilled": "Las cifras vienen rellenadas. La serie solo cuenta cuando la confirmas.",
+    "all": "Todas las series",
+    "fl": {
+      "weightKg": "Peso en kg",
+      "reps": "Repeticiones",
+      "rir": "Reserva (RIR)",
+      "rpe": "Esfuerzo (RPE)",
+      "durationS": "Duración en s",
+      "distanceM": "Distancia en m"
     }
   },
   "fit": {

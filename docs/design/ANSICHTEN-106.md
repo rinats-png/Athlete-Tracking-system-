@@ -109,6 +109,6 @@ Stufen: **offen**, **in Arbeit**, **gebaut** (vom Erbauer geprüft), **integrier
 | 101 | Start & profil | Ersteinrichtung | `/ (Einrichtung 1/6)` | fehlt | offen |  |
 | 102 | Training | Laufender Rundentimer | /plan/uhr | gesehen | gebaut | zuerst |
 | 103 | Start & profil | Willkommen | `/ (Willkommen)` | fehlt | offen |  |
-| 104 | Training | Satz erfassen |  | gesehen | in Arbeit | zuerst |
+| 104 | Training | Satz erfassen |  | gesehen | gebaut | zuerst |
 | 105 | Start & profil | Passwort zurücksetzen | `/ (Passwort-Link)` | fehlt | offen |  |
 | 106 | Start & profil | Sportart wählen |  | fehlt | offen |  |

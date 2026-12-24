@@ -3,7 +3,7 @@ import { defaultRestS } from '@/lib/workoutPrefs'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Umbruch } from '@/components/ui/Umbruch'
-import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
+import { Camera, Check, Copy, Info, Maximize2, Minus, Pencil, Plus, Repeat2, Trash2 } from 'lucide-react'
 import { fieldsForDose, plannedDose, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
 import { readGear, writeGear } from '@/features/plan/gear'
 import { brokenSet, invalidSetFields, lastSetsAnywhere, MAX_SETS_PER_EXERCISE, MAX_SETS_PER_SESSION, maxRowsFor, missingCount, previousSet, reopenUncounted, rowsAfterSwap, rowsWithFields, SET_LIMITS, withUnreadable, withValue, type LoggedExercise, type SetLogEntry } from '@/domain/setLog'
@@ -210,7 +210,7 @@ function applyOverride(rows: Row[], o: SetOverrides[number]): Row[] {
 const readable = (v: number | null | undefined): number | null => (v == null || Number.isNaN(v) ? null : v)
 const STEP: Record<SetField, number> = { weightKg: 2.5, reps: 1, rir: 1, rpe: 0.5, durationS: 5, distanceM: 10 }
 
-export function SetLogger({ session, exercises, planSubs, blocks, workouts = [], onChange, canKeep = true, initial = null, autoCamera = false, elapsedS = null, startStage = false, overrides = null, stageRequest = 0, minor = false, warmParts }: {
+export function SetLogger({ session, exercises, planSubs, blocks, workouts = [], onChange, canKeep = true, initial = null, autoCamera = false, elapsedS = null, kopf, startStage = false, overrides = null, stageRequest = 0, minor = false, warmParts }: {
   session: StoredPlannedSession
   /** Trainingslog, für «letztes Mal» auch aus freiem Training. */
   workouts?: StoredWorkout[]
@@ -237,6 +237,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   warmParts?: number[]
   /** Laufzeit der Einheit (oben in Vollbild und Pause). */
   elapsedS?: number | null
+  /** Kopf des Bildschirms: bekommt die Übung im Fokus als Titel (freies Training). */
+  kopf?: (uebung: string | null) => React.ReactNode
 }) {
   const { t } = useTranslation()
   const [swaps, setSwaps] = useState<Swap[]>(initial?.swaps ?? [])
@@ -615,21 +617,23 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     return [v.weightKg != null ? `${kg(v.weightKg)} kg` : null, work].filter(Boolean).join(' × ') || null
   })()
 
+  /** «80 kg × 8»: was in einer Zeile steht. */
+  const rowText = (v: Row['values']) => [readable(v.weightKg) != null ? `${kg(v.weightKg!)} kg` : '', readable(v.reps) != null ? `× ${v.reps}` : '', readable(v.durationS) != null ? `${v.durationS} s` : '', readable(v.distanceM) != null ? `${v.distanceM} m` : ''].filter(Boolean).join(' ')
+  const confirmed = parts.flatMap(({ p, i }) => (rows[i] ?? []).flatMap((r, n) => (r.done ? [{ key: `${i}-${n}`, name: (r.was ?? current(i, p)).name, n: n + 1, kind: r.kind, text: rowText(r.values) }] : [])))
+
   return (
-    <section className="mt-4" data-testid="set-logger" aria-label={t('setlog.title')}>
-      <div className="mb-2 flex items-center justify-between">
-        <h3 className="font-display text-[16px] font-semibold">{t('setlog.title')}</h3>
-        <span className="text-[12px] text-ink-secondary" data-testid="setlog-count">{t('setlog.count', { n: doneCount })}</span>
-      </div>
-      <p className="mb-3 text-[12px] text-ink-secondary">{t('setlog.note')}</p>
-      {(rowCount > MAX_SETS_PER_SESSION || doneCount >= MAX_SETS_PER_SESSION) && (
-        <p role="alert" className="mb-3 text-[13px] text-warning" data-testid="setlog-max-session">{t('setlog.max.session', { max: MAX_SETS_PER_SESSION })}</p>
-      )}
+    // Ab 1024 px zwei Spalten: links der nächste Satz, rechts das Erfasste. Auf dem Telefon
+    // bleiben die Spalten `contents`, damit die Haupttaste über die ganze Liste kleben kann.
+    <section className="mt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-x-8" data-testid="set-logger" aria-label={t('setlog.title')}>
+      {kopf && <div className="lg:col-span-2">{kopf(focus?.name ?? null)}</div>}
+      <div className="contents lg:col-span-2 lg:block">
       <SafetyNote ids={parts.map(({ p, i }) => current(i, p).id)} className="mb-3" />
+      </div>
+      <div className="contents lg:block">
       {focus ? (
         <div
           data-testid="setlog-focus"
-          className="mb-4 rounded-2xl border border-line bg-surface p-4"
+          className="mb-3 [@media(orientation:landscape)_and_(max-height:500px)]:grid [@media(orientation:landscape)_and_(max-height:500px)]:grid-cols-2 [@media(orientation:landscape)_and_(max-height:500px)]:content-start [@media(orientation:landscape)_and_(max-height:500px)]:gap-x-3 [&>p]:col-span-full"
           // Nach links wischen öffnet das Vollbild (Ansatz C → A).
           onTouchStart={(e) => { swipeX.current = e.touches[0]?.clientX ?? null }}
           onTouchEnd={(e) => {
@@ -639,45 +643,59 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
             if (x0 != null && x1 != null && x0 - x1 > 70) setStage(true)
           }}
         >
-          <div className="flex gap-1" aria-hidden>
-            {parts.map(({ i }) => {
-              const list = rows[i] ?? []
-              const all = list.length > 0 && list.every((r) => r.done)
-              return <span key={i} className={cn('h-1.5 flex-1 rounded-pill', all ? 'bg-accent' : i === focus.i ? 'bg-accent/50' : 'bg-line')} />
-            })}
-          </div>
-          <div className="mt-3 flex items-center gap-3">
-            {focus.image && <img {...pictureProps(focus.image, 64)} alt="" decoding="async" className="size-16 shrink-0 rounded-xl object-cover" />}
-            <div className="min-w-0">
-              <p className="label-tag">
-                {t('workout.focus.exercise', { n: focus.order, of: parts.length })}
-                {focus.superset && <span className="ml-2 rounded-pill bg-accent-quiet px-2 text-accent-text" data-testid="setlog-focus-superset">{t('setlog.superset', { letter: focus.superset })}</span>}
+          {/* Dunkle Karte: welche Übung, welcher Satz, was zuletzt ging — noch nichts davon ist eingetragen. */}
+          <div className="deep-card relative flex min-h-[172px] flex-col justify-between gap-3 overflow-hidden rounded-[28px] p-4 [@media(max-height:700px)]:min-h-0 [@media(max-height:700px)]:gap-1 [@media(max-height:700px)]:py-3">
+            {focus.image && (
+              <>
+                <img {...pictureProps(focus.image, 240)} alt="" decoding="async" className="pointer-events-none absolute inset-y-0 right-0 h-full w-[46%] object-contain object-right-bottom" />
+                <span aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,var(--k-deep)_34%,transparent_82%)]" />
+              </>
+            )}
+            <div className="relative flex flex-wrap items-start justify-between gap-2">
+              <span className="hero-chip max-w-full" data-testid="setlog-focus-set">
+                {t('workout.focus.set', { n: focus.n + 1, of: focus.of })}
+                {focus.kind && ` · ${t(`setlog.kind.${focus.kind}`)}`}
+              </span>
+              <button type="button" onClick={() => setStage(true)} data-testid="setlog-stage-open" aria-label={t('stage.fullscreen')} title={t('stage.fullscreen')} className="ml-auto grid size-[48px] shrink-0 place-items-center rounded-pill border border-white/20 bg-black/35 text-white"><Maximize2 size={19} aria-hidden /></button>
+            </div>
+            <div className="relative">
+              <p className="text-[12.5px] text-ink-secondary">
+                {parts.length > 1 && t('workout.focus.exercise', { n: focus.order, of: parts.length })}
+                {focus.superset && <span className="ml-2 rounded-pill bg-white/15 px-2" data-testid="setlog-focus-superset">{t('setlog.superset', { letter: focus.superset })}</span>}
               </p>
-              <p className="font-display text-[22px] leading-[1.15] font-bold hyphens-auto [overflow-wrap:anywhere]" data-testid="setlog-focus-name"><Umbruch text={focus.name} /></p>
+              <p className={cn('font-display text-[23px] leading-[1.15] font-bold hyphens-auto [overflow-wrap:anywhere]', focus.image && 'max-w-[64%]')} data-testid="setlog-focus-name"><Umbruch text={focus.name} /></p>
+              {(focus.last || focus.target) && (
+                <p className="mt-1 text-[13px] text-ink-secondary">
+                  {[focus.last, focus.target ? t('workout.focus.target', { target: focus.target }) : null].filter(Boolean).join(' · ')}
+                </p>
+              )}
+              {parts.length > 1 && (
+                <div className="mt-2 flex gap-1" aria-hidden>
+                  {parts.map(({ i }) => {
+                    const list = rows[i] ?? []
+                    const all = list.length > 0 && list.every((r) => r.done)
+                    return <span key={i} className={cn('h-1 flex-1 rounded-pill', all ? 'bg-accent-text' : i === focus.i ? 'bg-white/55' : 'bg-white/20')} />
+                  })}
+                </div>
+              )}
             </div>
           </div>
-          <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
-            <span className="label-tag !text-accent-text" data-testid="setlog-focus-set">
-              {t('workout.focus.set', { n: focus.n + 1, of: focus.of })}
-              {focus.kind && ` · ${t(`setlog.kind.${focus.kind}`)}`}
-            </span>
-            {focus.target && <span className="label-tag">{t('workout.focus.target', { target: focus.target })}</span>}
-          </div>
-          <div className={cn('mt-3 grid gap-3', focus.fields.length > 1 ? 'grid-cols-2' : 'grid-cols-1')}>
+          <div className={cn('mt-3 grid gap-2.5 [@media(orientation:landscape)_and_(max-height:500px)]:mt-0', focus.fields.length > 1 ? 'grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))]' : 'grid-cols-1')}>
             {focus.fields.map((f) => {
               const v = readable(rows[focus.i]?.[focus.n]?.values[f])
               const step = STEP[f]
+              const taste = 'grid h-12 min-w-[48px] flex-1 place-items-center rounded-[14px] bg-plane'
               return (
-                <div key={f} className="@container text-center">
-                  <p className="label-tag mb-1.5">{t(`setlog.f.${f}`)}</p>
-                  {/* R11.8: In schmalen Spalten (zwei Felder bei 320–390 px) blieben
-                      neben den beiden 44-px-Knöpfen ~21 px für die Zahl — «100» las
-                      sich als «1». Unter 14rem steht der Wert deshalb über den Knöpfen,
-                      und die Schrift folgt der Spaltenbreite (28–40 px), damit «102,5» passt. */}
-                  <div className="flex flex-wrap items-center justify-between gap-x-1 gap-y-1.5 rounded-xl bg-plane p-1.5 @max-[14rem]:p-1">
-                    <button type="button" aria-label={t('workout.focus.less', { field: t(`setlog.f.${f}`) })} onClick={() => stepFocus(f, () => String(Math.max(SET_LIMITS[f].min, (v ?? 0) - step)))} data-testid={`setlog-focus-minus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line @max-[14rem]:w-auto @max-[14rem]:flex-1"><Minus size={18} aria-hidden /></button>
-                    <DecimalInput draft={rows[focus.i]?.[focus.n]?.text?.[f]} value={v} step={STEP[f]} min={SET_LIMITS[f].min} max={SET_LIMITS[f].max} onValue={(x, unreadable, raw) => setValue(focus.i, focus.n, f, unreadable ? 'NaN' : x == null ? '' : String(x), false, raw)} aria-label={`${focus.name} ${t('setlog.set')} ${focus.n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-focus-${f}`} className="readout w-full min-w-0 flex-1 @max-[14rem]:order-first @max-[14rem]:basis-full [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent text-center font-display text-[clamp(28px,calc((100cqi_-_12px)/2.7),40px)] leading-none font-semibold outline-none" />
-                    <button type="button" aria-label={t('workout.focus.more', { field: t(`setlog.f.${f}`) })} onClick={() => stepFocus(f, () => String(Math.min(SET_LIMITS[f].max, (v ?? 0) + step)))} data-testid={`setlog-focus-plus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line @max-[14rem]:w-auto @max-[14rem]:flex-1"><Plus size={18} aria-hidden /></button>
+                <div key={f} className="@container min-w-0 rounded-[20px] border border-line bg-surface p-2.5 shadow-[var(--elev-1)]">
+                  <p className="label-tag flex items-center justify-between gap-1 px-1">
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{t(`setlog.fl.${f}`)}</span>
+                    <Pencil size={13} aria-hidden className="shrink-0 text-ink-muted @max-[8.5rem]:hidden" />
+                  </p>
+                  {/* R11.8: die Zahl hat die ganze Feldbreite (28–40 px, folgt der Spalte), damit «102,5» bei 320 px passt. */}
+                  <DecimalInput draft={rows[focus.i]?.[focus.n]?.text?.[f]} value={v} step={STEP[f]} min={SET_LIMITS[f].min} max={SET_LIMITS[f].max} onValue={(x, unreadable, raw) => setValue(focus.i, focus.n, f, unreadable ? 'NaN' : x == null ? '' : String(x), false, raw)} aria-label={`${focus.name} ${t('setlog.set')} ${focus.n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-focus-${f}`} className="readout block min-h-12 w-full min-w-0 rounded-[10px] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent px-1 font-display text-[clamp(28px,calc((100cqi_-_8px)/3.2),40px)] leading-none font-bold" />
+                  <div className="mt-1.5 flex gap-1.5">
+                    <button type="button" aria-label={t('workout.focus.less', { field: t(`setlog.f.${f}`) })} onClick={() => stepFocus(f, () => String(Math.max(SET_LIMITS[f].min, (v ?? 0) - step)))} data-testid={`setlog-focus-minus-${f}`} className={taste}><Minus size={20} aria-hidden /></button>
+                    <button type="button" aria-label={t('workout.focus.more', { field: t(`setlog.f.${f}`) })} onClick={() => stepFocus(f, () => String(Math.min(SET_LIMITS[f].max, (v ?? 0) + step)))} data-testid={`setlog-focus-plus-${f}`} className={taste}><Plus size={20} aria-hidden /></button>
                   </div>
                 </div>
               )
@@ -702,32 +720,57 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
               </p>
             )
           })()}
-          {focus.last && <p className="mt-2.5 text-[13px] text-ink-secondary">{focus.last}</p>}
-          {focus.progression && <LoadHintCard hint={focus.progression} />}
-          <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" onClick={() => setStage(true)} data-testid="setlog-stage-open" className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-4 text-[13px]"><Maximize2 size={15} aria-hidden />{t('stage.fullscreen')}</button>
-            {focus.countable && (
-              <button type="button" onClick={() => setCamera(true)} data-testid="setlog-camera" className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-4 text-[13px]"><Camera size={15} aria-hidden />{t('workout.camera.chip')}</button>
-            )}
-            {focus.swappable && (
-              <button type="button" onClick={() => { setPicking(focus.i); document.querySelector(`[data-testid="setlog-part-${focus.i}"]`)?.scrollIntoView({ block: 'center' }) }} className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-4 text-[13px]"><Repeat2 size={15} aria-hidden />{t('setlog.swap')}</button>
-            )}
-          </div>
         </div>
       ) : doneCount > 0 ? (
         <p className="mb-4 rounded-2xl border border-accent bg-accent-quiet px-4 py-3 text-[14px]" data-testid="setlog-all-done">{t('workout.focus.allDone')}</p>
       ) : null}
       {focus && (
-        <div className="sticky bottom-[calc(var(--bottom-nav-h,0px)+env(safe-area-inset-bottom)+0.75rem)] z-[55] mb-4">
-          <button type="button" onClick={() => tick(focus.i, focus.n, focus.p, true)} data-testid="setlog-done-set" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold">
+        <div className="sticky bottom-[calc(var(--bottom-nav-h,0px)+env(safe-area-inset-bottom)+0.75rem)] z-[55] mb-2 [@media(max-height:34em)]:static lg:static">
+          <button type="button" onClick={() => tick(focus.i, focus.n, focus.p, true)} data-testid="setlog-done-set" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold [@media(max-height:500px)]:min-h-12">
             <Check size={22} aria-hidden className="shrink-0" />
             <span>
-              {t('workout.focus.done')}
+              {t('setlog.confirm')}
               {/* Die Taste klebt unten, die Felder können unter dem Falz liegen: sie sagt, was sie abhakt. */}
               {focusDose && <span className="block text-[13px] leading-tight font-medium tabular-nums" data-testid="setlog-done-dose">{focusDose}</span>}
             </span>
           </button>
         </div>
+      )}
+      {focus && (focus.countable || focus.swappable) && (
+        <div className="mb-1 flex flex-wrap justify-center gap-x-2">
+          {focus.countable && (
+            <button type="button" onClick={() => setCamera(true)} data-testid="setlog-camera" className="inline-flex min-h-12 items-center gap-1.5 rounded-pill px-4 text-[14px] text-ink-secondary"><Camera size={16} aria-hidden />{t('workout.camera.chip')}</button>
+          )}
+          {focus.swappable && (
+            <button type="button" onClick={() => { setPicking(focus.i); document.querySelector(`[data-testid="setlog-part-${focus.i}"]`)?.scrollIntoView({ block: 'center' }) }} className="inline-flex min-h-12 items-center gap-1.5 rounded-pill px-4 text-[14px] text-ink-secondary"><Repeat2 size={16} aria-hidden />{t('setlog.swap')}</button>
+          )}
+        </div>
+      )}
+      {focus?.progression && <LoadHintCard hint={focus.progression} />}
+      </div>
+      <div className="contents lg:block">
+      {/* Nur Bestätigtes steht hier: Vorgaben oben sind noch kein Eintrag. */}
+      <div className="mt-4 mb-2 flex flex-wrap items-baseline justify-between gap-x-3 lg:mt-0">
+        <h3 className="section-title">{t('setlog.today')}</h3>
+        <p className="text-[15px] font-bold text-accent-text tabular-nums"><span data-testid="setlog-count">{doneCount}</span> {t('setlog.ofTotal', { n: rowCount })}</p>
+      </div>
+      {confirmed.length > 0 ? (
+        <ul className="mb-4 divide-y divide-line border-y border-line" data-testid="setlog-confirmed">
+          {confirmed.map((c) => (
+            <li key={c.key} className="flex min-h-12 items-center gap-3 py-1.5">
+              <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-accent-ink"><Check size={16} /></span>
+              <span className="min-w-0 flex-1 text-[13px] text-ink-secondary [overflow-wrap:anywhere]">{parts.length > 1 && `${c.name} · `}{t('setlog.set')} {c.n}{c.kind && ` · ${t(`setlog.kind.${c.kind}`)}`}</span>
+              <span className="text-[16px] font-bold tabular-nums">{c.text}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mb-4 flex items-start gap-3 rounded-[20px] bg-[var(--k-tone-note)] px-4 py-3 text-[14px] text-[var(--k-tone-note-ink)]" data-testid="setlog-prefilled">
+          <Info size={18} aria-hidden className="mt-0.5 shrink-0" />{t('setlog.prefilled')}
+        </p>
+      )}
+      {(rowCount > MAX_SETS_PER_SESSION || doneCount >= MAX_SETS_PER_SESSION) && (
+        <p role="alert" className="mb-3 text-[13px] text-warning" data-testid="setlog-max-session">{t('setlog.max.session', { max: MAX_SETS_PER_SESSION })}</p>
       )}
       {stage && focus && restEnd == null && (() => {
         const all = fieldsOf(focus.i, focus.p)
@@ -783,7 +826,9 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         </Suspense>
       )}
       {(warmParts?.length ?? 0) > 0 && <BuiltInMethodNotes ids={['warmup']} testId="setlog-method" className="mb-3" />}
-      <ol className="space-y-3">
+      <h3 className="text-[15px] font-bold">{t('setlog.all')}</h3>
+      <p className="mb-1 text-[13px] text-ink-secondary">{t('setlog.note')}</p>
+      <ol className="divide-y divide-line">
         {parts.map(({ p, i }) => {
           const c = current(i, p)
           const sw = swaps.find((s) => s.part === i)
@@ -796,7 +841,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
           // Zur Auswahl stehen die Geräte, die bei dieser Übung und ihren Ersatzübungen vorkommen, und die schon gewählten.
           const gearChoices = [...new Set([...(target?.equipment ?? []), ...unfiltered.flatMap((o) => o.exercise.equipment), ...gear])].filter((q) => q !== 'eq_bodyweight').sort()
           return (
-            <li key={i} className="rounded-md border border-line p-3" data-testid={`setlog-part-${i}`}>
+            <li key={i} className="py-3" data-testid={`setlog-part-${i}`}>
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="hyphens-auto font-display text-[15px] font-semibold" data-testid={`setlog-name-${i}`}>
@@ -875,7 +920,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                       <td className="py-1 text-right"><span role="img" aria-label={t('setlog.tick', { n: n + 1 })} className="inline-grid min-h-11 min-w-11 place-items-center text-accent-text"><Check size={18} aria-hidden /></span></td>
                     </tr>,
                   ] : [
-                    <tr key={n} className={cn(r.done && 'text-accent-text')}>
+                    <tr key={n} className={cn(r.done ? 'bg-[var(--k-tone-ok)] font-semibold text-[var(--k-tone-ok-ink)]' : 'text-ink-secondary')}>
                       <td className="py-1 font-semibold">
                         <button
                           type="button"
@@ -883,19 +928,19 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                           aria-expanded={menu?.i === i && menu.n === n}
                           aria-label={t('setlog.menu', { n: n + 1 })}
                           data-testid={`setlog-menu-${i}-${n}`}
-                          className={cn('grid min-h-11 min-w-11 place-items-center rounded-md', r.kind && 'text-[12px] text-ink-secondary')}
+                          className={cn('grid min-h-[48px] min-w-[44px] place-items-center rounded-md', r.kind && 'text-[12px] text-ink-secondary')}
                         >
                           {r.kind ? t(`setlog.kindShort.${r.kind}`) : n + 1}
                         </button>
                       </td>
                       {fields.map((f) => (
                         <td key={f} className="py-1 pr-1.5">
-                          <DecimalInput data-ticked={(brokenSet(r) && invalidSetFields(r.values).includes(f)) || undefined} draft={r.text?.[f]} value={readable(r.values[f])} step={STEP[f]} min={SET_LIMITS[f].min} max={SET_LIMITS[f].max} onValue={(x, unreadable, raw) => setValue(i, n, f, unreadable ? 'NaN' : x == null ? '' : String(x), true, raw)} aria-label={`${t('setlog.set')} ${n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-${i}-${n}-${f}`} className="min-h-11 w-full min-w-0 rounded-[12px] border border-line-strong bg-surface-raised px-2 text-[16px]" />
+                          <DecimalInput data-ticked={(brokenSet(r) && invalidSetFields(r.values).includes(f)) || undefined} draft={r.text?.[f]} value={readable(r.values[f])} step={STEP[f]} min={SET_LIMITS[f].min} max={SET_LIMITS[f].max} onValue={(x, unreadable, raw) => setValue(i, n, f, unreadable ? 'NaN' : x == null ? '' : String(x), true, raw)} aria-label={`${t('setlog.set')} ${n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-${i}-${n}-${f}`} className={cn('min-h-12 w-full min-w-0 rounded-[12px] border px-2 text-[16px]', r.done ? 'border-transparent bg-surface text-ink' : 'border-dashed border-line-strong bg-transparent')} />
                         </td>
                       ))}
                       <td className="py-1 text-right">
-                        <button type="button" onClick={() => tick(i, n, p)} aria-pressed={r.done} aria-label={t('setlog.tick', { n: n + 1 })} data-testid={`setlog-tick-${i}-${n}`} className={cn('grid min-h-11 min-w-11 place-items-center rounded-full border', r.done ? 'border-accent bg-accent text-accent-ink' : 'border-line')}>
-                          {r.done ? <Check size={18} aria-hidden /> : <X size={14} aria-hidden className="opacity-30" />}
+                        <button type="button" onClick={() => tick(i, n, p)} aria-pressed={r.done} aria-label={t('setlog.tick', { n: n + 1 })} data-testid={`setlog-tick-${i}-${n}`} className={cn('grid min-h-[48px] min-w-[48px] place-items-center rounded-full border', r.done ? 'border-accent bg-accent text-accent-ink' : 'border-dashed border-line-strong')}>
+                          <Check size={18} aria-hidden className={cn(!r.done && 'opacity-35')} />
                         </button>
                       </td>
                     </tr>,
@@ -959,6 +1004,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
           )
         })}
       </ol>
+      </div>
     </section>
   )
 }

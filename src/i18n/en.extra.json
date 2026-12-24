@@ -4599,8 +4599,7 @@
     "invalid": "{{field}}: only {{min}} to {{max}}. Nothing was changed, the set is still open.",
     "missing": "One entry is missing ({{field}}). The set is still open and only counts once you add it.",
     "title": "Set log",
-    "count": "Sets logged: {{n}}",
-    "note": "Tick a set once it is done. Prefilled numbers only count once ticked.",
+    "note": "Dashed is planned, filled is confirmed. Add or tick off sets here.",
     "rest": "Rest",
     "restSkip": "Skip",
     "last": "Last time ({{day}}): {{sets}}",
@@ -4710,6 +4709,19 @@
       "exercise": "No more than {{max}} sets per exercise.",
       "delete": "To add a set, delete one first.",
       "session": "No more than {{max}} sets per workout. Start a new workout for further sets."
+    },
+    "confirm": "Confirm set",
+    "today": "Logged today",
+    "ofTotal": "of {{n}}",
+    "prefilled": "The numbers are pre-filled. The set only counts once you confirm it.",
+    "all": "All sets",
+    "fl": {
+      "weightKg": "Weight in kg",
+      "reps": "Repetitions",
+      "rir": "Reserve (RIR)",
+      "rpe": "Effort (RPE)",
+      "durationS": "Duration in s",
+      "distanceM": "Distance in m"
     }
   },
   "fit": {
