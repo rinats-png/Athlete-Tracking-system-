@@ -27,7 +27,7 @@ Frist für unentschiedene Eingaben · Löschung bei abgewiesener alter App · Ei
 
 ## Stand 24.12., 07:00
 
-Ausführlich in [sprint/berichte/2026-12-24_0700.md](sprint/berichte/2026-12-24_0700.md).
+Letzter Bericht: [sprint/berichte/2026-12-24_1300.md](sprint/berichte/2026-12-24_1300.md).
 
 | Offen | Wer |
 |---|---|
