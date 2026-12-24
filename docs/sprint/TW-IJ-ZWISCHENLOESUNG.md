@@ -1,5 +1,7 @@
 # Zwischenlösung zu TW-i und TW-j (nicht eingebaut)
 
+**Überholt am 24.12.:** Die feste Personenkennung ist auf `cloud/abgleich-abschluss` gebaut (Schema 58). Der Patch passt dort nicht mehr und wird nicht gebraucht.
+
 Der Betreiber hat die feste Personenkennung bestätigt. Dieser Patch ist nur die Rückfallebene, falls sie sich verzögert.
 
 - **Datei:** `tw-ij-zwischenloesung.patch`. Sie passt auf den Kern **mit** dem Kontowechsel (`cloud/p0-kontowechsel` ccabc333, Schema 57), nicht auf `32037fca` allein: `git apply --3way docs/sprint/tw-ij-zwischenloesung.patch`.

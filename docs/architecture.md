@@ -167,6 +167,17 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   unter `felder`, was gilt und was abgelöst ist. Zusammenführen heisst vereinigen; gelten
   verschiedene Werte, wird auf allen Geräten gefragt. Ein geleerter Tag bleibt als leere
   Zeile stehen. Die Listen reisen nie im Dokument.
+- **Personenkennung** (`domain/birth.ts`, `supabase/personUid.ts`, Spalte `athlete_documents.person_uid`, Migration
+  `20261223240000`, ab Schema 58): eine Zufallszahl je Person, vergeben beim ersten Eintrag, am Server unveränderlich und
+  je Bestand eindeutig. Sie steht neben dem Dokument, nie darin, und reist beim Mitnehmen mit ins Team. Nur sie
+  belegt, dass zwei Einträge dieselbe Person sind; Anlagezeitpunkte trennen, sie verbinden nicht. Zeilen von früher
+  tragen keine: Dann ruht der Gesundheitsabgleich im Team, und `SelfQuestion` fragt. Im eigenen Konto gilt eine
+  lebende Zeile mit derselben Bestandskennung weiter als dieselbe Person. Fehlt die Spalte, gleicht die App ohne sie ab.
+- **Aufgehobenes** (`domain/heldEntries.ts`, `athlete_series_held`): Was eine ältere App an einer neueren Zeile ändern
+  wollte oder was der Server keiner Person sicher zuordnen kann, liest jeder Lauf und fragt je Eintrag. Der Vermerk
+  geht erst, wenn die Antwort im Konto steht. `athlete_series_settled` ist für Nutzer gesperrt; der Server führt sie selbst.
+- **Eine Person hält die anderen nicht auf:** Weist der Server Dokument oder Gesundheitszeilen einer Person ab (`PT409`),
+  wartet nur sie. Kann ein Teammitglied eine Person nicht endgültig löschen, steht sie in `ownerOnly`, und die App sagt es.
 - **Zwei laufende Pläne** bleiben beide; der Nutzer wählt, der andere pausiert.
 - **Löschungen** stehen als Marken im Bestand (`deletions`, zentral gesetzt von
   `markDeletions`). Was ohne Marke fehlt, gilt nicht als gelöscht.
