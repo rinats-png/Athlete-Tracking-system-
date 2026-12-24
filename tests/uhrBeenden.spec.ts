@@ -36,3 +36,12 @@ test('Tastatur: Eingabetaste öffnet den Abschluss, der sich abbrechen lässt; d
   await expect(page.getByTestId('finish-sheet')).toHaveCount(0)
   await expect(page.getByTestId('clock-run')).toBeVisible()
 })
+
+test('Escape schliesst das Abschlussblatt und beendet nichts', async ({ page }) => {
+  await laeuft(page)
+  await page.getByTestId('clock-finish-hold').press('Enter')
+  await expect(page.getByTestId('finish-sheet')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByTestId('finish-sheet')).toHaveCount(0)
+  await expect(page.getByTestId('clock-run')).toBeVisible()
+})

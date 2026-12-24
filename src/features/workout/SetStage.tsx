@@ -105,7 +105,8 @@ export function SetStage({ safety = null, name, order, ofParts, setN, setOf, don
       {/* Ring mit Glasscheibe; − und + in den freien Ecken des Ringfelds. */}
       <StageRing
         fraction={fraction}
-        className="my-auto shrink-0"
+        // Querformat: kleiner, damit «Satz bestätigen» ganz sichtbar bleibt.
+        className="my-auto shrink-0 [@media(orientation:landscape)_and_(max-height:540px)]:![inline-size:min(56vh,46vw)]"
         controls={<>
           <button type="button" aria-label={t('workout.focus.less', { field: t(`setlog.f.${active.field}`) })} onClick={() => step1(-1)} data-testid={`setlog-stage-minus-${active.field}`} className={cn(STAGE_BTN, 'kt-at-start size-[56px]', LAND_HIDE)}><Minus size={24} aria-hidden /></button>
           <button type="button" aria-label={t('workout.focus.more', { field: t(`setlog.f.${active.field}`) })} onClick={() => step1(1)} data-testid={`setlog-stage-plus-${active.field}`} className={cn(STAGE_BTN, 'kt-at-end size-[56px]', LAND_HIDE)}><Plus size={24} aria-hidden /></button>

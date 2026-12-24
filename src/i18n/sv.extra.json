@@ -4722,7 +4722,8 @@
       "rpe": "Ansträngning (RPE)",
       "durationS": "Tid i sek.",
       "distanceM": "Sträcka i m"
-    }
+    },
+    "notNumber": "{{field}}: det är inte ett tal. Inget har ändrats, setet är fortfarande öppet."
   },
   "fit": {
     "match": "Passar {{sport}}",

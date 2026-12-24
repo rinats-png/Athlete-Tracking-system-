@@ -4722,7 +4722,8 @@
       "rpe": "Anstrengelse (RPE)",
       "durationS": "Varighet i sek.",
       "distanceM": "Distanse i m"
-    }
+    },
+    "notNumber": "{{field}}: det er ikke et tall. Ingenting ble endret, settet er fortsatt åpent."
   },
   "fit": {
     "match": "Passer for {{sport}}",

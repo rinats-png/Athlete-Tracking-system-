@@ -4722,7 +4722,8 @@
       "rpe": "Anstrengung (RPE)",
       "durationS": "Dauer in Sek.",
       "distanceM": "Strecke in m"
-    }
+    },
+    "notNumber": "{{field}}: das ist keine Zahl. Nichts wurde geändert, der Satz ist noch offen."
   },
   "fit": {
     "match": "Passt zu {{sport}}",

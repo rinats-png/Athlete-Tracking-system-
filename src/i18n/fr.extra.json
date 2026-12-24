@@ -4722,7 +4722,8 @@
       "rpe": "Effort (RPE)",
       "durationS": "Durée en s",
       "distanceM": "Distance en m"
-    }
+    },
+    "notNumber": "{{field}} : ce n’est pas un nombre. Rien n’a été modifié, la série reste ouverte."
   },
   "fit": {
     "match": "Adapté à : {{sport}}",

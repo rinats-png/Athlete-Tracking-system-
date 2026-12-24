@@ -2323,7 +2323,8 @@
       "priority_other": "Look at {{count}} athletes first.",
       "status": "{{current}} current, {{review}} to review, {{overdue}} overdue, out of {{total}} athletes.",
       "sub": "KYDON writes drafts, you send them yourself.",
-      "testDay": "Next test day: {{title}} on {{on}} with {{athletes}} athletes.",
+      "testDay_one": "Next test day: {{title}} on {{on}} with {{count}} athlete.",
+      "testDay_other": "Next test day: {{title}} on {{on}} with {{count}} athletes.",
       "title": "Summary and drafts"
     },
     "eyebrow": "Team overview",
@@ -2361,13 +2362,15 @@
       "overdue": "Overdue",
       "review": "To review",
       "title": "Team status",
-      "heading": "Measurement status"
+      "heading": "Measurement status",
+      "caveat": "Not a judgement about a person."
     },
     "testDay": {
-      "body": "{{athletes}} athletes · {{stations}} stations",
       "none": "No test day planned.",
       "open": "Open test day",
-      "title": "Next test day"
+      "title": "Next test day",
+      "stations_one": "{{count}} station",
+      "stations_other": "{{count}} stations"
     },
     "title": "Today",
     "week": "Week {{from}} to {{to}}",

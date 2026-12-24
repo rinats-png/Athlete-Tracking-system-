@@ -2323,7 +2323,8 @@
       "priority_other": "Se først på {{count}} atleter.",
       "status": "{{current}} opdateret, {{review}} at gennemgå, {{overdue}} forfaldne, af {{total}} atleter.",
       "sub": "KYDON skriver udkast, du sender dem selv.",
-      "testDay": "Næste testdag: {{title}} den {{on}} med {{athletes}} atleter.",
+      "testDay_one": "Næste testdag: {{title}} den {{on}} med {{count}} atlet.",
+      "testDay_other": "Næste testdag: {{title}} den {{on}} med {{count}} atleter.",
       "title": "Oversigt og udkast"
     },
     "eyebrow": "Holdoversigt",
@@ -2361,13 +2362,15 @@
       "overdue": "Overskredet",
       "review": "Bør gennemgås",
       "title": "Holdstatus",
-      "heading": "Målestatus"
+      "heading": "Målestatus",
+      "caveat": "Ikke en vurdering af en person."
     },
     "testDay": {
-      "body": "{{athletes}} atleter · {{stations}} stationer",
       "none": "Ingen testdag planlagt.",
       "open": "Åbn testdagen",
-      "title": "Næste testdag"
+      "title": "Næste testdag",
+      "stations_one": "{{count}} station",
+      "stations_other": "{{count}} stationer"
     },
     "title": "I dag",
     "week": "Uge {{from}} til {{to}}",

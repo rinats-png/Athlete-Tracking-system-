@@ -4722,7 +4722,8 @@
       "rpe": "Effort (RPE)",
       "durationS": "Duration in s",
       "distanceM": "Distance in m"
-    }
+    },
+    "notNumber": "{{field}}: that is not a number. Nothing was changed, the set is still open."
   },
   "fit": {
     "match": "Fits {{sport}}",

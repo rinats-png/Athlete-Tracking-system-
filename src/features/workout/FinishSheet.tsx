@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Minus, Plus } from 'lucide-react'
 import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
@@ -35,6 +35,14 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
   const { t } = useTranslation()
   const [rpe, setRpe] = useState<number | null>(null)
   const [confirmDiscard, setConfirmDiscard] = useState(false)
+  // Esc schliesst wie «Weiter»: nichts wird beendet oder verworfen.
+  const cancel = useRef(onCancel)
+  cancel.current = onCancel
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && cancel.current()
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
   const [result, setResult] = useState<WorkoutResult>(() => clampResult({ ...EMPTY_RESULT, ...initial }))
   const [note, setNote] = useState('')
   // Getipptes bleibt stehen, wie es dasteht: Ungültiges wird nicht begrenzt oder

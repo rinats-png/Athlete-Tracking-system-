@@ -2323,7 +2323,8 @@
       "priority_other": "Regarder d'abord {{count}} athlètes.",
       "status": "{{current}} à jour, {{review}} à examiner, {{overdue}} en retard, sur {{total}} athlètes.",
       "sub": "KYDON écrit des brouillons, vous les envoyez vous-même.",
-      "testDay": "Prochaine journée de tests : {{title}} le {{on}} avec {{athletes}} athlètes.",
+      "testDay_one": "Prochaine journée de tests : {{title}} le {{on}} avec {{count}} athlète.",
+      "testDay_other": "Prochaine journée de tests : {{title}} le {{on}} avec {{count}} athlètes.",
       "title": "Résumé et brouillons"
     },
     "eyebrow": "Vue de l'équipe",
@@ -2361,13 +2362,15 @@
       "overdue": "En retard",
       "review": "À examiner",
       "title": "État de l'équipe",
-      "heading": "État des mesures"
+      "heading": "État des mesures",
+      "caveat": "Aucun jugement sur une personne."
     },
     "testDay": {
-      "body": "{{athletes}} athlètes · {{stations}} stations",
       "none": "Aucune journée de tests prévue.",
       "open": "Ouvrir la journée de tests",
-      "title": "Prochaine journée de tests"
+      "title": "Prochaine journée de tests",
+      "stations_one": "{{count}} poste",
+      "stations_other": "{{count}} postes"
     },
     "title": "Aujourd'hui",
     "week": "Semaine du {{from}} au {{to}}",
