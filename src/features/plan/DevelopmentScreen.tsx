@@ -17,6 +17,28 @@ import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
 import { formatDate } from '@/lib/format'
 import { localDay } from '@/domain/diary'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
+import { testThumbImage } from '@/data/testImages'
+import { formatResultValue } from '@/lib/resultView'
+
+/** Ohne Block steht hier, was schon gemessen ist: je Test der letzte Wert, neueste zuerst. */
+function Measurements() {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const { data } = useAppData()
+  const latest = [...data.results]
+    .sort((a, b) => b.performedAt.localeCompare(a.performedAt))
+    .filter((r, i, all) => getTest(r.testSlug) && all.findIndex((x) => x.testSlug === r.testSlug) === i)
+    .slice(0, 3)
+  if (latest.length === 0) return null
+  return (
+    <RowGroup className="mt-6" testId="dev-measurements" title={t('dev.measurements')}>
+      {latest.map((r) => (
+        <Row key={r.testSlug} to={`/tests/${r.testSlug}/details`} lead={<RowThumb image={testThumbImage(r.testSlug)} />} title={pick(getTest(r.testSlug)?.name, locale) ?? r.testSlug} sub={formatDate(r.performedAt, locale)} value={formatResultValue(r, locale)} />
+      ))}
+    </RowGroup>
+  )
+}
 
 /** Langzeitentwicklung (Trainingsbereich Etappe 14): Blöcke nebeneinander, Beständigkeit je Woche. Keine Prognose. */
 export function DevelopmentScreen() {
@@ -27,7 +49,7 @@ export function DevelopmentScreen() {
   const dev = useMemo(() => developmentOf(trainingBlocks, data.results, today, ratingContextOf(data.profile)), [trainingBlocks, data.results, today, data.profile])
 
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
-  if (trainingBlocks.length === 0) return <EmptyScreen eyebrow={t('planHub.eyebrow')} title={t('dev.title')} body={t('dev.none')} to="/plan/waehlen" go={t('planHub.empty.cta')} />
+  if (trainingBlocks.length === 0) return <EmptyScreen eyebrow={t('planHub.eyebrow')} title={t('dev.title')} body={t('dev.none')} to="/plan/waehlen" go={t('planHub.empty.cta')}><Measurements /></EmptyScreen>
   const max = Math.max(1, ...dev.weeks.map((w) => w.done))
   const testName = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
 
