@@ -8,7 +8,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { cockpitOverview, cockpitSignals, decisionEffect, GEWICHTSTREND_SIGNAL_AKTIV, overdueDecisions, type Signal } from '@/domain/cockpit'
-import { localDay, busyDays } from '@/domain/diary'
+import { localDay, busyDays, window as diaryWindow } from '@/domain/diary'
 import { exerciseByKey } from '@/data/exercises'
 import { getTest } from '@/data/testCatalog'
 import type { StoredDecision } from '@/lib/store/localStore'
@@ -41,6 +41,8 @@ export function CockpitScreen() {
   const [reviewing, setReviewing] = useState<{ id: string; actual: string } | null>(null)
 
   const overview = useMemo(() => cockpitOverview(diary, today, busyDays(activities, workouts)), [diary, today, activities, workouts])
+  // Ohne Eintrag in sieben Tagen ist die Last unbekannt, nicht null.
+  const logged = diaryWindow(diary, today, 7).some((w) => w.entry)
   const signals = useMemo(() => cockpitSignals(diary, cockpit, today), [diary, cockpit, today])
   const overdue = useMemo(() => overdueDecisions(decisions, today), [decisions, today])
   const sorted = useMemo(
@@ -68,7 +70,7 @@ export function CockpitScreen() {
       <section className="deep-card mb-3 p-5" data-testid="cockpit-load">
         <h2 className="eyebrow">{t('cockpit.overview.load')}</h2>
         <p className="readout mt-2 text-[48px] leading-none font-bold tracking-[-0.03em]">
-          {formatNumber(overview.load.recent, locale, 0)} <span className="text-[22px] font-semibold tracking-normal">AU</span>
+          {logged ? <>{formatNumber(overview.load.recent, locale, 0)} <span className="text-[22px] font-semibold tracking-normal">AU</span></> : '—'}
         </p>
         <p className="mt-2 text-[13px] text-[var(--k-deep-soft)]">{t('cockpit.overview.completeness', { pct: Math.round(overview.completeness * 100) })}</p>
       </section>
@@ -85,7 +87,7 @@ export function CockpitScreen() {
               [t('cockpit.overview.weight'), formatNumber(overview.weight.recent.mean, locale, 1), 'kg', pair(overview.weight, 1)],
               [
                 t('cockpit.overview.load'),
-                formatNumber(overview.load.recent, locale, 0),
+                logged ? formatNumber(overview.load.recent, locale, 0) : '—',
                 'AU',
                 overview.load.baseWeekly != null && overview.load.baseWeekly > 0 ? t('cockpit.overview.vs28', { value: formatNumber(overview.load.baseWeekly, locale, 0) }) : t('cockpit.overview.noBase'),
               ],

@@ -46,10 +46,17 @@ export function BriefScreen() {
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="deep-card p-5 lg:col-span-2" data-testid="brief-load">
           <h2 className="eyebrow">{t('brief.load.title')}</h2>
-          <p className="readout mt-2 text-[48px] leading-none font-bold tracking-[-0.03em]">{num(load.params.week, 0)} <span className="text-[22px] font-semibold tracking-normal">AU</span></p>
-          <p className="mt-3 text-[14px]">{load.key === 'load' ? t('brief.load.compare', { week: num(load.params.week, 0), mean: num(load.params.mean, 0) }) : t('brief.load.noBaseline', { week: num(load.params.week, 0) })}</p>
-          <p className="mt-1 text-[14px] text-[var(--k-deep-soft)]">{t('brief.checkins', { count: Number(checkins.params.days) })}</p>
-          <p className="mt-2 text-[12px] text-[var(--k-deep-soft)]">{t('brief.load.note')}</p>
+          {/* Ohne jeden Eintrag ist die Last unbekannt, nicht null. */}
+          {Number(load.params.week) === 0 && Number(checkins.params.days) === 0 ? (
+            <p className="mt-2 text-[15px]">{t('brief.load.empty')}</p>
+          ) : (
+            <>
+              <p className="readout mt-2 text-[48px] leading-none font-bold tracking-[-0.03em]">{num(load.params.week, 0)} <span className="text-[22px] font-semibold tracking-normal">AU</span></p>
+              <p className="mt-3 text-[14px]">{load.key === 'load' ? t('brief.load.compare', { week: num(load.params.week, 0), mean: num(load.params.mean, 0) }) : t('brief.load.noBaseline', { week: num(load.params.week, 0) })}</p>
+              <p className="mt-1 text-[14px] text-[var(--k-deep-soft)]">{t('brief.checkins', { count: Number(checkins.params.days) })}</p>
+              <p className="mt-2 text-[12px] text-[var(--k-deep-soft)]">{t('brief.load.note')}</p>
+            </>
+          )}
         </section>
         <Panel data-testid="brief-form">
           <PanelHeader title={t('brief.form.title')} />
