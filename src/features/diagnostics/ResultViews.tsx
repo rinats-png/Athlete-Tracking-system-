@@ -31,7 +31,7 @@ import type { ReferenceComparison } from '@/data/references'
 import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
 import { formatDifference, formatResultValue, isFineDistance } from '@/lib/resultView'
-import { chartScale, formatDate, formatSigned } from '@/lib/format'
+import { chartScale, formatSigned } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { pick } from '@/i18n/pick'
 
