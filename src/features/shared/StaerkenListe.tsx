@@ -107,6 +107,9 @@ export function leerText(profil: StaerkenProfil, t: TFunction): string {
   return profil.naechsterSchritt ? `${t('staerken.leer')} ${t(`staerken.schritt.${profil.naechsterSchritt}`)}` : t('staerken.keine')
 }
 
+/** «Ohne Befund» gilt nicht, wenn darin eine anhaltende Veränderung steht. */
+export const verlaufTitel = (profil: StaerkenProfil) => (profil.verlauf.some((a) => a.art === 'gehalten') ? 'staerken.verlaufGehalten' : 'staerken.verlauf')
+
 /** Alle Gruppen untereinander, jede mit Überschrift; leere entfallen. */
 export function StaerkenAlle({ profil }: { profil: StaerkenProfil }) {
   const { t } = useTranslation()
@@ -116,7 +119,7 @@ export function StaerkenAlle({ profil }: { profil: StaerkenProfil }) {
     ['staerken.moeglichkeiten', profil.moeglichkeiten],
     ['staerken.fortschritte', profil.fortschritte],
     ['staerken.lagen', profil.lagen],
-    ['staerken.verlauf', profil.verlauf],
+    [verlaufTitel(profil), profil.verlauf],
     ['staerken.offen', profil.offen],
   ] as const
   return (

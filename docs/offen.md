@@ -83,8 +83,9 @@ Gebaut, nicht abgenommen. «Powerlifting Peaking» und «HYROX Performance» las
 Nachtrag (zweite Runde): Prüfbefunde 2–6 behoben; nicht abgenommen. Offen:
 - Befund 1 angeschlossen: eine anhaltende Veränderung steht im Verlauf mit dem Satz aus `heldText` und zählt weder als Stärke noch als Möglichkeit.
 - Gegenprüfung aa5fa86b: Ja. Nachprüfung 58a8b5df: Widerspruch zwischen Rückgangskarte und Zielschwerpunkt, behoben, erneute Prüfung offen. Integration (formkurve-Stand) erneut eingemischt; Neuzugänge nennen die Vergleichsgruppe, ein offenes Ziel bekommt neben dem Rückgang eine eigene Empfehlung; nur sie trägt den Schwerpunkt.
+- Nachprüfung 6f193809a: Hinweise bei 10 000 Einheiten wieder unter der Grenze (Profil einmal je Lauf, `held` aus der Auswertung); Überschrift und nächster Schritt bei gehaltenem Verlauf geändert. Erneute Prüfung offen.
 - Die Empfehlungsliste zeigt nur sechs (Bericht fünf) Einträge; bei vielen Datenlücken fällt eine Ziel-Empfehlung samt Schwerpunkt hinten heraus.
-- `profile-context:252` war veraltet (Prozentanzeige seit 783229885 entfernt) und prüft jetzt die Anzahlen. Unter Last gelegentlich rot: `umbau-w3-nav:178`, `r11Performance:67`.
+- `profile-context:252` war veraltet (Prozentanzeige seit 783229885 entfernt) und prüft jetzt die Anzahlen. Unter Last gelegentlich rot: `umbau-w3-nav:178`.
 - Empfehlung der Prüfung, offen: Die Hebel-Liste nummeriert weiter über verschiedene Vergleichsgruppen.
 
 ## Stand 23.12. — Rechenwege S-4, S-5, S-8 und S-11 (`cloud/b-stichprobe`)

@@ -1,4 +1,3 @@
-import { judgedChange } from '@/domain/performanceAssessment'
 import type { HeldChange } from '@/domain/change'
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
@@ -121,7 +120,7 @@ export function staerkenProfil(
       if (reliable.verdict === 'worse' || reliable.verdict === 'better') {
         out.push({ grundlage: 'entwicklung', art: reliable.verdict === 'worse' ? 'moeglichkeit' : 'fortschritt', testSlug, performedAt, bestaetigung: confirmation })
       } else if (reliable.reason !== 'first') {
-        const held = judgedChange(results, result, context).held
+        const { held } = development.assessment
         if (held) out.push({ grundlage: 'entwicklung', art: 'gehalten', testSlug, performedAt, held })
         else out.push({ grundlage: 'entwicklung', art: reliable.verdict === 'within_noise' ? 'unveraendert' : 'ohne_urteil', testSlug, performedAt })
       }
@@ -175,7 +174,8 @@ export function staerkenProfil(
     naechsterSchritt:
       staerken.length || moeglichkeiten.length ? null
         : frisch.size === 0 ? (unbrauchbar.size ? 'wiederholen' : alt.size ? 'veraltet' : 'messen')
-          : [...frisch].some((slug) => (counts.get(slug) ?? 0) < 2) ? 'wiederholen' : 'ziel',
+          // Hält eine Veränderung an, stünde «erst dann zeigt sich eine Veränderung» dagegen.
+          : !out.some((a) => a.art === 'gehalten') && [...frisch].some((slug) => (counts.get(slug) ?? 0) < 2) ? 'wiederholen' : 'ziel',
   }
 }
 

@@ -172,3 +172,10 @@ test('Vorschau: der Schwerpunkt steht auf /analyse an der Karte, die das Ziel ne
   await expect(karten.nth(1)).toContainText('Dein eigenes Ziel')
   await expect(karten.nth(1)).toContainText('Schwellenbereich')
 })
+
+test('ein gehaltener Verlauf rät nicht dazu, erst eine Veränderung abzuwarten', () => {
+  const results = [150, 151, 149, 150, 120, 121].map((v, i) => r('back_squat_1rm', `2026-0${i < 4 ? 3 : 4}-${String(10 + i).padStart(2, '0')}`, v)).concat(r('pull_up_max_reps', '2026-04-20', 10))
+  const p = staerkenProfil({ profile: { sex: 'male', birthDate: '1996-01-01' } as never, results }, asOf)
+  expect(p.verlauf.map((a) => a.art)).toContain('gehalten')
+  expect(p.naechsterSchritt).toBe('ziel')
+})
