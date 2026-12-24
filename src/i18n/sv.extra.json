@@ -415,7 +415,8 @@
     "changeNoBasis": "Den här gången går det inte att säga om skillnaden är mer än din vanliga variation. Orsaken står under ”Din utveckling”.",
     "rankBetween": "I gruppen ”{{group}}” presterar mellan {{from}} och {{to}} av 100 personer sämre än du.",
     "rankAbove": "I gruppen ”{{group}}” presterar minst {{from}} av 100 personer sämre än du. Källan är inte mer exakt.",
-    "rankBelow": "I gruppen ”{{group}}” presterar högst {{to}} av 100 personer sämre än du. Källan är inte mer exakt."
+    "rankBelow": "I gruppen ”{{group}}” presterar högst {{to}} av 100 personer sämre än du. Källan är inte mer exakt.",
+    "changeNoiseHeld": "{{change}} skillnad mot dina mätningar innan. Först mer än {{limit}} vore mer än din vanliga variation."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Medelhastighet över distansen. I korta sprinter från stående start innehåller den också accelerationsfasen.",
@@ -627,7 +628,14 @@
     "incomparable": "Ingen jämförelse möjlig – tester: {{count}}, till exempel för att det är den första mätningen eller förhållandena var annorlunda.",
     "noResult": "Ingen mätning med resultat den här veckan.",
     "repeat": "Att upprepa testet en annan dag hjälper till att klargöra om den består: En enstaka nedgång kan också vara slump.",
-    "declined": "{{name}}: {{amount}} {{unit}} sämre, över mätfelet (belagt från {{limit}} {{unit}})."
+    "declined": "{{name}}: {{amount}} {{unit}} sämre, över mätfelet (belagt från {{limit}} {{unit}}).",
+    "held": {
+      "above": "Från {{from}} till {{to}} låg varje jämförbar mätning (den sista per dag) tydligt över medelvärdet av de {{n}} mätningarna före {{from}}.",
+      "below": "Från {{from}} till {{to}} låg varje jämförbar mätning (den sista per dag) tydligt under medelvärdet av de {{n}} mätningarna före {{from}}.",
+      "aboveLower": "Från {{from}} till {{to}} låg varje jämförbar mätning (den sista per dag) tydligt över medelvärdet av de {{n}} mätningarna före {{from}}. I det här testet är lägre bättre.",
+      "belowLower": "Från {{from}} till {{to}} låg varje jämförbar mätning (den sista per dag) tydligt under medelvärdet av de {{n}} mätningarna före {{from}}. I det här testet är lägre bättre."
+    },
+    "otherWithin": "Övriga bedömda tester: ingen förändring utöver mätfelet ({{count}})."
   },
   "coachDash": {
     "intro": "En rad per atlet, sorterad efter vem som behöver uppmärksamhet. Listan ska styra arbetet, inte alfabetet.",
@@ -3600,13 +3608,14 @@
       "title": "Blockrapport",
       "count": "{{done}} av {{planned}} planerade pass avslutade",
       "noMetrics": "Det här blocket har ingen mätning i slutet.",
-      "note": "Rapporten ställer plan och mätning bredvid varandra. Den säger inte om planen orsakade en förändring."
+      "note": "Rapporten ställer plan och mätning bredvid varandra. Den säger inte om planen orsakade en förändring.",
+      "noiseHeld": "Förändring på {{change}}, inom mätfelet (belagd från {{limit}})."
     },
     "close": "Avsluta block",
     "next": {
       "title": "Nästa block",
       "phase": "”{{phase}}” föreslås som fas för nästa block. Du kan ändra den.",
-      "unproven": "För dessa test är ingen förbättring över mätfelet belagd: {{tests}}.",
+      "unproven": "För dessa test är i det här blocket ingen förbättring över mätfelet belagd: {{tests}}.",
       "missing": "Dessa mätningar vid blockets slut saknas ännu: {{tests}}.",
       "note": "Vilka luckor som är öppna framgår av de nya mätningarna när du planerar. Rapporten föreslår inget träningsinnehåll.",
       "button": "Planera nästa block"
@@ -3643,7 +3652,10 @@
     "startNote": "Efteråt kommer du tillbaka hit; passet registreras här, en gång.",
     "goNext": "Vidare: nästa block",
     "goOn": "Fortsätt i helskärm",
-    "switchLocked": "Set är avbockade eller tiden uppmätt: avsluta passet först, eller ta bort bockarna, för att byta."
+    "switchLocked": "Set är avbockade eller tiden uppmätt: avsluta passet först, eller ta bort bockarna, för att byta.",
+    "viewedPain": "Besvär är ikryssade för ”{{title}}” och det passet är inte sparat än. KYDON för inte över dem till passet som visas.",
+    "viewedPainKeep": "Notera besvären ändå",
+    "viewedPainKept": "Noterad utan pass, bara på den här enheten. Ökningar är spärrade här i 14 dagar."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4137,8 +4149,12 @@
     "sharesSub": "Vad tränaren får se av den här planen.",
     "minor": "Du är under 18. Ta bara emot planen om dina föräldrar har samtyckt; din tränare klarar det med dem. Du kan inte dela din puls.",
     "shareDetails": "Flyttar och set: tränaren ser när du flyttar ett pass (dag, tid) och de set du loggar per pass",
-    "detailsNote": "På som standard tillsammans med ”Klart”. Stänger du av det stoppas framtida rapporter och det tränaren redan kunde se raderas.",
-    "detailsFailed": "Planen är accepterad, men ”Flyttar och set” gick inte att stänga av. Stäng av det vid planen när du är uppkopplad igen.",
+    "detailsNote": "Av tills du själv slår på det. Stänger du av det stoppas framtida rapporter och det tränaren redan kunde se raderas.",
+    "basis": "Varje kryss är ett eget samtycke (GDPR art. 6.1 a; för puls art. 9.2 a). Du kan godkänna planen utan att kryssa i något. Ditt val sparas som bevis med tidpunkt och version av den här texten.",
+    "unclear": "”Flyttar och set” var tidigare förvalt. Tills du svarar ser tränaren inget av det och inget nytt läggs till. Vill du dela det?",
+    "unclearYes": "Ja, dela",
+    "unclearNo": "Nej, radera det som skickats",
+    "detailsFailed": "Planen är accepterad, men dina delningsval kunde inte sparas helt. Kontrollera dem vid planen när du är uppkopplad igen.",
     "emptyUnits_one": "{{count}} pass skulle komma fram tomt eftersom regeln inte gäller för dig eller inte är granskad än. Kontrollera din idrott och dina träningsår i profilen eller be om en annan plan.",
     "emptyUnits_other": "{{count}} pass skulle komma fram tomma eftersom reglerna inte gäller för dig eller inte är granskade än. Kontrollera din idrott och dina träningsår i profilen eller be om en annan plan."
   },
@@ -4952,7 +4968,8 @@
       "title": "Pågår redan: {{title}}",
       "body": "Fortsätt där — eller släng det och börja om här.",
       "continue": "Fortsätt där",
-      "replace": "Släng och starta här"
+      "replace": "Släng och starta här",
+      "absent": "Det tillhör en person som inte finns här just nu. ”Släng och starta här” raderar personens set och uppgifter, även ikryssade besvär."
     },
     "focus": {
       "exercise": "Övning {{n}} av {{of}}",
@@ -5180,12 +5197,12 @@
         "combat": "Kampsport"
       },
       "about": {
-        "steady_60_60": "Alla rundor i samma tempo. Studien gjordes på cykel.",
+        "steady_60_60": "Experimentell, inte fackgranskad. Undersökt på 12 friska, aktiva män mellan 18 och 28 år, på cykel och under uppsikt. Det är inte undersökt för andra. Bara på cykel eller ergometer. Cykla först lugnt i ungefär 10 minuter. Cykla hårt, men så att du klarar alla rundor lika, och fortsätt mycket lätt i vilan. Nytt för dig? Börja med färre rundor.",
         "max_60_60": "Så mycket som möjligt varje runda. Inte samma som 60/60 jämnt.",
         "four_by_four": "Fyra långa intervaller med tre lugna minuter emellan. De här tiderna förekommer i studier.",
         "sit_30_240": "Fyra sprinter med lång vila. Mycket hårt, värm upp väl först. De här tiderna förekommer i studier.",
         "blocks_30_15": "Kort arbete, kortare vila. 30/15 och tre minuter mellan blocken förekommer i studier. Rundor och block är vårt startvärde.",
-        "sprints_30m": "Tryck efter varje sprint, sedan startar vilan. Längsta tiden per sprint är vårt startvärde.",
+        "sprints_30m": "Experimentell, inte fackgranskad. Nästan bara undersökt på tränade lagidrottare. Det är inte undersökt för otränade. Bara om du redan tränar sprint. Värm först upp ordentligt, med flera löpningar som blir snabbare. Jämnt underlag med bra grepp och mer än 10 meter att bromsa på efter målet. Starta växelvis från båda hållen. Lägg undan mobilen eller låt någon annan trycka: Tryck efter varje sprint, sedan startar vilan. Du kan förlänga den. Längsta tiden per sprint är vårt startvärde.",
         "for_time": "Klockan räknar upp tills alla varv är markerade.",
         "ladder": "En övning, repetitionerna ökar och minskar igen.",
         "box_bursts": "Fem sekunder snabba slag på säcken, femton sekunder lugnt.",
@@ -5262,7 +5279,23 @@
       "tapRun": "Löpning klar",
       "runMetres": "Löpsträcka per varv (m)",
       "openWork": "Arbetet avslutas med ett tryck (sprint)",
-      "sprintMetres": "Sträcka per sprint (m)"
+      "sprintMetres": "Sträcka per sprint (m)",
+      "guard": {
+        "alsoPain": "Sluta också direkt vid yrsel eller smärta.",
+        "notToday": "Inte vid feber, infektion eller besvär. Vid hjärtsjukdom, graviditet eller läkares träningsförbud: rådgör med läkare först. Allt här gäller den som tränar; KYDON kontrollerar bara den valda profilen.",
+        "ask": "Har du haft besvär de senaste 14 dagarna? Utan ditt samtycke till hälsouppgifter vet KYDON inte det. Ditt svar sparas inte.",
+        "confirm": {
+          "steady": "Jag är uppvärmd och har inga besvär.",
+          "sprint": "Jag är uppvärmd, har inga besvär och tränar sprint regelbundet."
+        },
+        "block": {
+          "birthDate": "Mallen startar bara om din profil visar en ålder på minst 18 år. Ange ditt födelsedatum. KYDON-regel, inte vetenskapligt granskad.",
+          "minor": "Mallen finns först från 18 år. KYDON-regel, inte vetenskapligt granskad.",
+          "pain": "Spärrat: det har funnits besvär de senaste 14 dagarna. KYDON-regel, inte vetenskapligt granskad. Inte heller efteråt säger KYDON om du tål belastning igen.",
+          "ask": "Svara först på frågan.",
+          "confirm": "Bekräfta först, sedan kan du starta."
+        }
+      }
     },
     "punch": {
       "enable": "Räkna slag (mikrofon, förhandsvisning)",
@@ -5369,7 +5402,14 @@
       "noSets": "Avslutat utan avbockade set; dagboken visar {{min}} min.",
       "askTitle": "Ansträngning saknas: {{title}} den {{day}}",
       "askBody": "Du har angett besvär eller återkoppling för det här passet. Med ansträngningen sparas de i planen.",
-      "later": "Senare"
+      "later": "Senare",
+      "unansweredTitle": "Inte besvarad: {{title}} den {{day}}",
+      "unansweredPain": "Du hade kryssat i besvär. Spärren för ökningar gällde i 14 dagar från den dagen och har upphört. Om besvären håller i sig, låt en läkare undersöka dem.",
+      "unansweredNoPain": "Inga besvär var ikryssade. Det betyder inte att det inte fanns några.",
+      "unansweredBody": "Ansträngningen har saknats i mer än 14 dagar; KYDON frågar inte igen. Dina uppgifter är inte sparade i planen, och passet räknas inte som besvärsfritt.",
+      "understood": "Jag förstår",
+      "loose": "Besvär var ikryssade, men det finns inget sparat pass: KYDON kopplar dem inte till något pass. De är noterade på den här enheten; ökningar är spärrade här i 14 dagar.",
+      "looseTitle": "Öppnat pass avslutat: {{title}}"
     },
     "unitSave": {
       "unread": "Inte medtaget, eftersom det inte är ett giltigt tal: {{sets}}.",
@@ -7556,7 +7596,7 @@
       "studied": "Det här upplägget förekommer i minst en studie vi har läst. Det säger inget om huruvida det fungerar.",
       "practice": "En metod från idrotten eller ett regelverk, eller vår egen sammanställning; då står det ”vårt startvärde” vid ursprunget. Därmed är inte sagt att den fungerar.",
       "configurable": "Ett neutralt verktyg med startvärden. Appen föreskriver ingen metod, du ställer in allt själv.",
-      "experimental": "En mall efter en studie, inte fackgranskad. Därför håller operatören den tillbaka tills den har granskats."
+      "experimental": "En mall efter en studie, inte fackgranskad. Operatören avgör för varje mall om du själv kan välja den."
     },
     "origin": {
       "study": "från källan",
@@ -8284,5 +8324,8 @@
       "vergleich": "placering"
     },
     "abgebrochen": "Den senaste mätningen avbröts."
+  },
+  "year": {
+    "noGainHeld": "Jämfört med årets första mätning visar inget bedömt test en förändring utöver din vanliga variation."
   }
 }

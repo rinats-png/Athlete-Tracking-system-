@@ -13,6 +13,7 @@ import { disciplineById } from '@/data/sportProfiles'
 import { axisLabel } from '@/data/profileAxes'
 import { radarProfile } from '@/lib/scoring'
 import { situationHeadline } from '@/domain/changeSituation'
+import { heldText } from '@/features/shared/situationText'
 import { yearOf, yearReview } from '@/domain/yearReview'
 import { CARD_HEIGHT, CARD_WIDTH, drawPerformanceCard } from '@/lib/performanceCard'
 import { formatChange } from '@/lib/resultView'
@@ -62,6 +63,8 @@ export function YearReviewScreen() {
     [data.results, year, data.profile],
   )
   const headline = situationHeadline(review.situations)
+  const heldChanges = review.changes.flatMap((c) => (c.held ? [{ slug: c.testSlug, held: c.held }] : []))
+  const named = ({ slug, held }: (typeof heldChanges)[number]) => `${pick(getTest(slug)?.name, locale) ?? slug}: ${heldText(slug, held, t, locale)}`
   const sport = data.profile.disciplineId ? disciplineById(data.profile.disciplineId) : null
 
   /**
@@ -77,7 +80,7 @@ export function YearReviewScreen() {
     const belegt = ([['year.cardSentenceGain', review.biggestGain], ['year.cardSentenceDrop', review.biggestDrop]] as const).flatMap(([key, c]) =>
       c ? [t(key, { test: pick(getTest(c.testSlug)?.shortName, locale) ?? c.testSlug, change: formatChange(c.testSlug, c, locale) })] : [],
     )
-    const sentence = headline === 'changed' ? belegt.join(' ') : t(CARD_SENTENCE[headline])
+    const sentence = headline === 'changed' ? belegt.join(' ') : heldChanges[0] ? named(heldChanges[0]) : t(CARD_SENTENCE[headline])
     drawPerformanceCard(canvas, {
       locale,
       title: pick(sport?.name, locale) ?? t('year.generalProfile'),
@@ -180,7 +183,7 @@ export function YearReviewScreen() {
             )}
             {headline !== 'changed' && (
               <p className="text-ink-secondary">
-                {t(headline === 'all_within' || headline === 'judged_within' ? 'year.noGain' : CARD_SENTENCE[headline])}
+                {t(headline === 'all_within' || headline === 'judged_within' ? (heldChanges.length > 0 ? 'year.noGainHeld' : 'year.noGain') : CARD_SENTENCE[headline])}
               </p>
             )}
             {review.biggestDrop && (
@@ -192,6 +195,9 @@ export function YearReviewScreen() {
                 {t('change.repeat')}
               </p>
             )}
+            {heldChanges.map((h) => (
+              <p key={h.slug} className="mt-2 text-ink" data-testid="year-held">{named(h)}</p>
+            ))}
             {review.situations.judged > 0 && (
               <p className="mt-2 text-[13px] text-ink-secondary" data-testid="year-counts">
                 {t('change.counts', { better: review.situations.gain, worse: review.situations.drop, count: review.situations.judged })}

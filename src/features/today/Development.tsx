@@ -13,6 +13,7 @@ import { recentChanges, type RecentChange } from '@/domain/performanceView'
 import type { StoredResult } from '@/lib/store/localStore'
 import { formatDate } from '@/lib/format'
 import { formatChange } from '@/lib/resultView'
+import { heldText } from '@/features/shared/situationText'
 import { resultMark } from '@/domain/resultCaveats'
 import { cn } from '@/lib/utils'
 
@@ -93,6 +94,7 @@ function TestRow({ result, change }: { result: StoredResult; change: RecentChang
           )}
           <span className={v === 'better' || v === 'worse' ? tone : 'text-ink-secondary'}>{reason}</span>
         </span>
+        {report?.held && <span className="mt-1 block text-[13px] leading-snug text-ink-secondary" data-testid={`today-held-${slug}`}>{heldText(slug, report.held, t, locale)}</span>}
         {report && <DirectionNote slug={slug} short />}
       </button>
       {open && (

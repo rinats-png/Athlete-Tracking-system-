@@ -415,7 +415,8 @@
     "changeNoBasis": "Whether the difference is more than your usual variation cannot be said this time. You will find the reason under “Your development”.",
     "rankBetween": "In the group “{{group}}”, between {{from}} and {{to}} out of 100 people perform worse than you.",
     "rankAbove": "In the group “{{group}}”, at least {{from}} out of 100 people perform worse than you. The source is no more precise.",
-    "rankBelow": "In the group “{{group}}”, at most {{to}} out of 100 people perform worse than you. The source is no more precise."
+    "rankBelow": "In the group “{{group}}”, at most {{to}} out of 100 people perform worse than you. The source is no more precise.",
+    "changeNoiseHeld": "{{change}} difference from your measurements before. Only more than {{limit}} would be more than your usual variation."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Mean velocity over the distance. In short sprints from a standing start it also contains the acceleration phase.",
@@ -627,7 +628,14 @@
     "incomparable": "No comparison possible – tests: {{count}}, for example because it is the first measurement or the conditions were different.",
     "noResult": "No measurement with a result this week.",
     "repeat": "Repeating the test on another day helps to clarify whether it lasts: a single drop can also be chance.",
-    "declined": "{{name}}: {{amount}} {{unit}} worse, beyond measurement error (proven from {{limit}} {{unit}})."
+    "declined": "{{name}}: {{amount}} {{unit}} worse, beyond measurement error (proven from {{limit}} {{unit}}).",
+    "held": {
+      "above": "From {{from}} to {{to}}, every comparable measurement (the last of each day) was clearly above the average of the {{n}} measurements before {{from}}.",
+      "below": "From {{from}} to {{to}}, every comparable measurement (the last of each day) was clearly below the average of the {{n}} measurements before {{from}}.",
+      "aboveLower": "From {{from}} to {{to}}, every comparable measurement (the last of each day) was clearly above the average of the {{n}} measurements before {{from}}. In this test, lower is better.",
+      "belowLower": "From {{from}} to {{to}}, every comparable measurement (the last of each day) was clearly below the average of the {{n}} measurements before {{from}}. In this test, lower is better."
+    },
+    "otherWithin": "Other judged tests: no change beyond the measurement error ({{count}})."
   },
   "coachDash": {
     "intro": "One row per athlete, sorted by who needs attention. The list should set the work, not the alphabet.",
@@ -3600,13 +3608,14 @@
       "title": "Block report",
       "count": "{{done}} of {{planned}} planned sessions completed",
       "noMetrics": "This block has no measurement at its end.",
-      "note": "The report sets plan and measurement side by side. It does not say whether the plan caused a change."
+      "note": "The report sets plan and measurement side by side. It does not say whether the plan caused a change.",
+      "noiseHeld": "Change of {{change}}, within measurement error (proven from {{limit}})."
     },
     "close": "Close block",
     "next": {
       "title": "Next block",
       "phase": "\"{{phase}}\" is suggested as the phase for the next block. You can change it.",
-      "unproven": "For these tests no improvement beyond the measurement error is proven: {{tests}}.",
+      "unproven": "For these tests no improvement beyond the measurement error is proven in this block: {{tests}}.",
       "missing": "These measurements at the end of the block are still missing: {{tests}}.",
       "note": "Which gaps are open follows from the new measurements when you plan. The report does not suggest training content.",
       "button": "Plan next block"
@@ -3643,7 +3652,10 @@
     "startNote": "You come back here afterwards; the session is logged here, once.",
     "goNext": "Next: following block",
     "goOn": "Continue full screen",
-    "switchLocked": "Sets ticked or duration measured: to switch, finish this session first or untick the sets."
+    "switchLocked": "Sets ticked or duration measured: to switch, finish this session first or untick the sets.",
+    "viewedPain": "A complaint is ticked for “{{title}}”, and that session is not saved yet. KYDON does not carry it over to the session shown.",
+    "viewedPainKeep": "Record the complaint anyway",
+    "viewedPainKept": "Recorded without a session, on this device only. Increases are blocked here for 14 days."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4137,8 +4149,12 @@
     "sharesSub": "What the coach may see of this plan.",
     "minor": "You are under 18. Only accept the plan if your parents have agreed; your coach clears that with them. You cannot share your heart rate.",
     "shareDetails": "Moves and sets: your coach sees when you move a session (day, time) and the sets you log per session",
-    "detailsNote": "On by default together with “Completed”. Switching it off stops future reports and deletes what your coach could already see.",
-    "detailsFailed": "The plan was accepted, but “Moves and sets” could not be switched off. Switch it off on the plan once you are back online.",
+    "detailsNote": "Off until you switch it on yourself. Switching it off stops future reports and deletes what your coach could already see.",
+    "basis": "Each tick is a separate consent (Art. 6(1)(a) GDPR, for heart rate Art. 9(2)(a)). You can accept the plan without any tick. Your choice is stored as proof with the time and the version of this text.",
+    "unclear": "“Moves and sets” used to be preselected. Until you answer, your coach sees none of it and nothing new is added. Do you want to share it?",
+    "unclearYes": "Yes, share",
+    "unclearNo": "No, delete what was reported",
+    "detailsFailed": "The plan was accepted, but your sharing choices could not be saved completely. Check them on the plan once you are back online.",
     "emptyUnits_one": "{{count}} session would arrive empty because its rule does not apply to you or has not been reviewed yet. Check your sport and training years in your profile, or ask for a different plan.",
     "emptyUnits_other": "{{count}} sessions would arrive empty because their rules do not apply to you or have not been reviewed yet. Check your sport and training years in your profile, or ask for a different plan."
   },
@@ -4952,7 +4968,8 @@
       "title": "Already running: {{title}}",
       "body": "Carry on there — or discard it and start fresh here.",
       "continue": "Carry on there",
-      "replace": "Discard and start here"
+      "replace": "Discard and start here",
+      "absent": "It belongs to a person who is not available here right now. “Discard and start here” deletes their sets and entries, including a ticked complaint."
     },
     "focus": {
       "exercise": "Exercise {{n}} of {{of}}",
@@ -5180,12 +5197,12 @@
         "combat": "Combat sports"
       },
       "about": {
-        "steady_60_60": "Every round at the same pace. The study was done on a bike.",
+        "steady_60_60": "Experimental, not reviewed by experts. Studied in 12 healthy, active men aged 18 to 28, on a bike and under supervision. It has not been studied for others. Only on a bike or ergometer. Ride easily for about 10 minutes first. Ride hard, but so that you can keep every round the same, and keep pedalling very lightly in the rest. New to this? Start with fewer rounds.",
         "max_60_60": "As much as you can every round. Not the same as 60/60 steady.",
         "four_by_four": "Four long intervals with three easy minutes between. These times appear in studies.",
         "sit_30_240": "Four sprints with long rests. Very hard, warm up well first. These times appear in studies.",
         "blocks_30_15": "Short effort, shorter rest. 30/15 and three minutes between blocks appear in studies. Rounds and blocks are our starting values.",
-        "sprints_30m": "Tap after each sprint, then the rest starts. The maximum time per sprint is our starting value.",
+        "sprints_30m": "Experimental, not reviewed by experts. Studied almost only in trained team-sport athletes. It has not been studied for untrained people. Only if you already train sprints. Warm up thoroughly first, with several runs that get faster. Level ground with good grip and more than 10 metres to slow down after the finish. Start from alternate ends. Put the phone down or let someone else tap: tap after each sprint, then the rest starts. You can make it longer. The maximum time per sprint is our starting value.",
         "for_time": "The clock counts up until every round is tapped.",
         "ladder": "One exercise, the reps go up and back down.",
         "box_bursts": "Five seconds of fast punches on the bag, fifteen seconds easy.",
@@ -5262,7 +5279,23 @@
       "tapRun": "Run done",
       "runMetres": "Run distance per round (m)",
       "openWork": "Work ends with a tap (sprint)",
-      "sprintMetres": "Distance per sprint (m)"
+      "sprintMetres": "Distance per sprint (m)",
+      "guard": {
+        "alsoPain": "Also stop immediately if you feel dizzy or have pain.",
+        "notToday": "Not with a fever, an infection or symptoms. With a heart condition, pregnancy or a medical ban on exercise, get medical clearance first. Everything here applies to the person who is training; KYDON only checks the selected profile.",
+        "ask": "Have you had any symptoms or pain in the last 14 days? Without your consent to health data, KYDON does not know. Your answer is not saved.",
+        "confirm": {
+          "steady": "I am warmed up and have no symptoms or pain.",
+          "sprint": "I am warmed up, have no symptoms or pain, and train sprints regularly."
+        },
+        "block": {
+          "birthDate": "This template only starts if your profile shows an age of 18 or over. Enter your date of birth. KYDON rule, not scientifically reviewed.",
+          "minor": "This template is only available from age 18. KYDON rule, not scientifically reviewed.",
+          "pain": "Locked: there were symptoms or pain in the last 14 days. KYDON rule, not scientifically reviewed. Even afterwards, KYDON does not tell you whether you are fit for load again.",
+          "ask": "Answer the question first.",
+          "confirm": "Confirm first, then you can start."
+        }
+      }
     },
     "punch": {
       "enable": "Count punches (microphone, preview)",
@@ -5369,7 +5402,14 @@
       "noSets": "Ended without ticked sets; the diary shows {{min}} min.",
       "askTitle": "Effort missing: {{title}} on {{day}}",
       "askBody": "You entered a complaint or feedback for this session. With your effort rating they are saved to the plan.",
-      "later": "Later"
+      "later": "Later",
+      "unansweredTitle": "Not answered: {{title}} on {{day}}",
+      "unansweredPain": "You had ticked a complaint. The block on increases applied for 14 days from that day and has ended. If the complaint persists, have it checked by a doctor.",
+      "unansweredNoPain": "No complaint was ticked. That does not mean there was none.",
+      "unansweredBody": "The effort rating has been missing for more than 14 days; KYDON will not ask again. Your entries are not saved in the plan, and the session does not count as complaint-free.",
+      "understood": "Got it",
+      "loose": "A complaint was ticked, but there is no saved session: KYDON does not assign it to any session. It is recorded on this device; increases are blocked here for 14 days.",
+      "looseTitle": "Opened session ended: {{title}}"
     },
     "unitSave": {
       "unread": "Not included because the entry is not a valid number: {{sets}}.",
@@ -7556,7 +7596,7 @@
       "studied": "This format appears in at least one study we read. That says nothing about whether it works.",
       "practice": "A method from sport or a rule book, or our own compilation; in that case the origin reads “our starting value”. This does not say that it works.",
       "configurable": "A neutral tool with starting values. The app prescribes no method, you set everything yourself.",
-      "experimental": "A template based on a study, not reviewed by experts. The operator therefore holds it back until it has been reviewed."
+      "experimental": "A template based on a study, not reviewed by experts. The operator decides for each one whether you can choose it yourself."
     },
     "origin": {
       "study": "from the source",
@@ -8284,5 +8324,8 @@
       "vergleich": "standing"
     },
     "abgebrochen": "The latest measurement was aborted."
+  },
+  "year": {
+    "noGainHeld": "Compared with the first measurement of the year, no judged test shows a change beyond your usual variation."
   }
 }

@@ -3,7 +3,7 @@ import { judgedChange } from '@/domain/performanceAssessment'
 import { getTest } from '@/data/testCatalog'
 import { procedureFor } from '@/data/testProcedure'
 import { disciplineById } from '@/data/sportProfiles'
-import { MIN_POINTS_FOR_VERDICT } from '@/domain/change'
+import { heldKey, MIN_POINTS_FOR_VERDICT } from '@/domain/change'
 import { gapKey } from '@/domain/gapKey'
 
 export { gapKey }
@@ -12,7 +12,7 @@ import type { NextTestInput, NextTestSuggestion } from '@/domain/nextTest'
 import type { Rating } from '@/domain/rating'
 import { shownRank } from '@/domain/rankDisplay'
 import type { RatingContext } from '@/domain/referenceSelection'
-import { formatDuration } from '@/lib/format'
+import { formatDate, formatDuration } from '@/lib/format'
 import { formatChange, formatLimit } from '@/lib/resultView'
 import type { UnitSystem } from '@/lib/format'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -145,13 +145,17 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
     lines.push(change.points < MIN_POINTS_FOR_VERDICT ? { key: 'changeUnknown', params: { points: change.points } } : { key: 'changeNoBasis' })
   } else {
     lines.push({
-      key: `${change.verdict === 'within_noise' ? 'changeNoise' : change.verdict === 'better' ? 'changeBetter' : 'changeWorse'}${change.basis === 'published' ? 'Published' : ''}`,
+      // Hält eine frühere Meldung an, fällt der Satz «zählt nicht als Veränderung» weg.
+      key: change.verdict === 'within_noise' && change.held && change.basis !== 'published'
+        ? 'changeNoiseHeld'
+        : `${change.verdict === 'within_noise' ? 'changeNoise' : change.verdict === 'better' ? 'changeBetter' : 'changeWorse'}${change.basis === 'published' ? 'Published' : ''}`,
       params: {
         change: formatChange(result.testSlug, change, locale, { signed: false, units: input.units }),
         // Dieselbe Grenze wie unter «Deine Entwicklung».
         limit: formatLimit(result.testSlug, change, locale, input.units),
       },
     })
+    if (change.held) lines.push({ key: 'held', fullKey: heldKey(result.testSlug, change.held), params: { from: formatDate(change.held.since, locale), to: formatDate(change.held.until, locale), n: change.held.base.count } })
   }
 
   // --- 3. Was der Wert nicht sagt -----------------------------------------

@@ -57,6 +57,16 @@ Netz für Entwicklung und eigene Ziele, drei getrennte Schwerpunktlisten, Gruppe
 | Trainerliste, Export, Teilbild und Trainingsschwerpunkte zeigen ohne Einstufung weiter nichts | Koordination |
 | Die neuen Texte sind nicht muttersprachlich geprüft | Prüfung |
 
+## TRF-1 — Trainerfreigabe (`cloud/b-trainerfreigabe`, gebaut, nicht abgenommen)
+
+| Offen | Wartet auf |
+|---|---|
+| Unabhängige Gegenprüfung nach der Behebung von TRF-a (nur der berührte Haken wird gesendet); Lauf gegen den echten lokalen Stack (bisher nur Postgres mit Gerüst) | Abnahme |
+| Menschliche Rechtsprüfung des Texts zu den vier Freigaben (de, en; die Erklärung in der App in 8 Sprachen ist maschinell formuliert) | Betreiber |
+| Wie lange der Nachweis (`plan_share_events`) aufbewahrt wird: heute so lange wie die Zuweisung (180 Tage / 30 Tage, Kontolöschung nimmt ihn mit) | Rechtsprüfung |
+| Migration `20261223190000` nicht eingespielt; vor der App einspielen | Freigabe |
+| Migration B (`a_refuse_deleted`) darf den Widerruf nicht blockieren | Sitzung Supabase / Architektur |
+
 ## Stand 23.12., 19:00 — was offen ist ([Bericht](sprint/berichte/2026-12-23_1900.md))
 
 | Offen | Wartet auf |
@@ -270,6 +280,7 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Schutzregeln, Hitze: `wall_balls_75`, `fran`, `grace` und `burpee_test_3min` haben keinen Hitzehinweis (`cindy_20min_amrap` hat ihn). Nicht geändert, Entscheidung einer Fachperson | Fachperson |
 | Schutzregeln, Warnhinweise an Übungen (Nacken, Partner, Sturz, Höhe, Schwangerschaft) umgesetzt, KI-Zuordnung in `src/domain/exerciseCaution.ts`, im Zweifel mit Hinweis, keine Fachfreigabe. Für die Fachperson unklar: Nacken nur beim Pike-/Handstand-Liegestütz (Shrugs, Crunches ohne); Medizinball-Brustwurf und reaktive Agilität als Partnerübung; Maximal- und Bergsprints, Sprintstart nur mit Schwangerschaftshinweis; Schwangerschaft bei Hyperextension, brustgestütztem Rudern, Pigeon Pose, Inverted Row, Beinpresse, Hackenschmidt, Russian Twist, Zercher; Sturz bei Laufband, Stepper, einbeinigem RDL, Bulgarian Split Squat, Overhead Squat, Reissen und Stossen. Ohne Hinweis: Kamera- und Sprungbildschirme, Trainingslog, Trainer-Zuweisung, Tests, frei benannte Übungen. Übersetzungen nicht muttersprachlich geprüft | Fachperson, Sitzung Schutzregeln |
 | Schutzregeln, kleine Reste aus der letzten Nachprüfung: die Übungsdatenbank-Liste lässt den Schwangerschaftshinweis weg und hat keinen Sammelhinweis (das Detail nennt ihn); die Regelkarte sagt «1 bis 2,5 Stunden 30–60 g», Code und `docs/fuel.md` setzen ab 75 min ein | Sitzung Schutzregeln |
+| Schutzregeln, Beschwerden (Nr. 31/32) auf `cloud/b-beschwerden`: «nicht gefragt» und «keine Beschwerden» sind in der Erledigung nicht unterscheidbar (`pain: false` als Vorgabe, braucht Schemaänderung); gemerkte Meldungen liegen nur auf dem Gerät; Meldungen ohne Nachfrage zeigen nach Ablauf der Sperre keinen Hinweis; verlassene Einheit nur mit Haken (ohne Dauer) bleibt ohne Einheit, weil je Einheit keine Zeit gemessen wird; zwei Tabs gleichzeitig können selten doppelt melden (B9, nur beim selben Stand unterdrückt); «Sperre ist abgelaufen» gilt nur für die eine Meldung; Nachprüfung steht aus | Sitzung Schutzregeln, Wissenschaft 1 |
 | 19 Fragen zu Schwellen (Mindestalter, Protein-Spanne, Wort «Frisch», Schmerzsperre auf dem zweiten Gerät …), gesammelt am Anfang von [vorschlaege.md](forschung/schwellen/vorschlaege.md). Bis dahin gilt der vorsichtigere Vorschlag | Betreiber, Recht, Fachperson |
 | Gruppentest (Trainingsnachbesserung, bereits integriert): falsches Messverfahren nach Datumswechsel, Eingabe «8-10» wird zu 100 | Sitzung Training, läuft |
 | Wiedereinstieg nach Verletzung: 8 Wege nur teilweise belegt, Kreuzband-Karte falsch; nur Entwurf, keine Oberfläche. Speicherort, Einwilligung, Sichtbarkeit und rechtliche Einordnung offen | Betreiber, Fachperson |
@@ -309,7 +320,8 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Einwilligung auf einem Gerät, Widerruf auf einem anderen ohne Netz, Reihenfolge nicht feststellbar: Gebaut wird die vorsichtige Fassung (nichts löschen, nichts senden, einmal nachfragen). Einverstanden? | Betreiber |
 | Auslieferung (`netlify.toml`) bleibt `preview`: Nach Betreiberentscheidung 08 Nr. 10 sind automatische Empfehlungen aus ungeprüften Regeln dort durch einen eigenen Schalter aus ([Wege](training/EMPFEHLUNGSWEGE.md)). Offen: unbeteiligte Gegenprüfung | Entwicklung |
 | Planvorlagen anpassen: Dosis und Auswahl nach Alter und Trainingsjahren sind in der Auslieferung aus; die Vorlage bleibt nutzbar und von Hand zu füllen ([Wege](training/EMPFEHLUNGSWEGE.md)) | Betreiber (zur Kenntnis) |
-| Methoden 17, 20 und 63 ([Einzelbewertung](training/EINZELBEWERTUNG-17-20-63.md), Freigabe je Nummer). In der Auslieferung bis zum Entscheid nicht neu wählbar. Empfehlung: 17 und 20 als einstellbare Uhr mit Hinweis freigeben, 63 bis zur Fachprüfung zurückhalten | Betreiber |
+| Methoden 17 und 20: Studienprotokoll, **nur in der Vorschau wählbar** (strengere Stufe bis zur Betreiberentscheidung, ob die Öffnung aus 09 Nr. 13 weiter gilt). Hinweis und Startsperre gebaut; der Haken «Beschwerden» liegt sofort je Athlet im Gerät (MET-1, nur zusammen mit `cloud/b-beschwerden` ausliefern, dort Widerruf der Einwilligung mitprüfen). 63 bleibt bis zur Fachprüfung zurück | Betreiber |
+| `max_60_60` (Nr. 18) hat dieselben Zeiten wie 17, verlangt aber «so viel wie möglich», ohne Quelle und ohne Startsperre. Auch absichern? | Wissenschaft 1 |
 | Persönliche Trainingsaussagen ausserhalb der 37 Regeln ([Tabelle](training/EMPFEHLUNGSWEGE.md)): «Lockeres Tempo» in der Auslieferung aus, Wirkungsversprechen bei der «Anforderungslücke» gestrichen. das Wochenziel heisst «Schnitt der letzten vier Wochen». Offen: 70 % am Original bei Daniels prüfen, Rang und «Hebel»-Zahl entfernen (Sitzung Profil, in Arbeit) | Entwicklung |
 | Preistext zur «Anforderungslücke»: «Welche Achse für deine Disziplin am meisten bringt» verspricht eine Wirkung. Vorschlag: «Anforderung deiner Disziplin gegen dein Profil». Ändern? | Betreiber (Preistext) |
 | Technikstufe je Übung (Methode Nr. 14) braucht ein neues Datenfeld. Aufnehmen? | Betreiber |
@@ -345,6 +357,7 @@ M1, M2, M5, L1 bis L10, N1 bis N4 und E2 sind bearbeitet, nicht neu abgenommen. 
 | Eine **laufende** Einheit (`kydon.workout.active.v1`) samt angekreuzten Beschwerden sieht auch ein anderes Konto am selben Gerät und kann sie beenden oder verwerfen; gebunden ist erst die daraus entstandene Meldung | Betreiber |
 | Eine gemerkte Frage ohne Antwort verfällt nie. Passend wäre das Fenster der Schmerzsperre (14 Tage): danach sperrt die Meldung nichts mehr | Betreiber |
 | Entfernt der **Abgleich** einen Athleten (auf anderem Gerät gelöscht, Team verlassen), bleiben seine gemerkten Meldungen ohne Anzeige auf dem Gerät liegen | Betreiber |
+| Meldung und laufende Einheit gelten nur für die Person (Kennung **und** `createdAt`). Liegt sie nicht vor (Team beigetreten, «bleibt bei mir»), bleibt die Einheit liegen; «Verwerfen» im Konflikthinweis löscht sie weiterhin, ohne die Person zu nennen. Eine zurückgespielte Sicherung derselben Person mit anderem `createdAt` wird von ihren Meldungen nicht gesperrt | Betreiber |
 | «Verwerfen und hier starten» verwirft auch angekreuzte Beschwerden einer begonnenen Einheit | Betreiber |
 | Hinweis zu Nr. 31 und 34 im Planentwurf `/plan/neu`: mit ausgeliefertem Bestand nicht erreichbar (keine Referenz trägt eine Stufe), geprüft nur mit nachgebauten Daten | Sitzung Methoden |
 | Neue Texte und geänderte Übungstexte in sieben Sprachen ohne muttersprachliche Prüfung | Betreiber |
@@ -1015,6 +1028,15 @@ Bestand vorher 578 bis 699, jetzt 574 ms. Ursache beim Trainer: Die Teile kommen
 Millisekunden aus dem Vorrat, der Platzhalter wurde aber erst rund 0,3 s später
 aufgedeckt. «Heute» wird jetzt vor dem ersten Bild geholt. Die Werte der Regression
 für Athleten (643 → 810) liessen sich so nicht nachstellen.
+
+## Veränderung hält an (Zweig `cloud/b-gestuetzt`, 23.12.)
+
+- Gebaut nach der Regel der Gegenprüfung VER-3: Bestätigt die Wiederholung einen Rückgang oder Fortschritt, sagt die App das mit Datum, statt nur «innerhalb der Schwankung». Urteile und Zählungen unverändert. Umfang: `docs/sprint/GESTUETZTE-VERAENDERUNG.md`.
+- Zweite Prüfung am Stand 30761603: Nein (Satz bei alten Ergebnissen und Blöcken falsch, Widerspruch daneben, Wortlaut). Behoben: Der Satz nennt Anfang und Ende, vergleichbare Messungen und das Mittel als Vergleichswert. Dritte Prüfung (3b791fbd): Nein in drei Punkten (Vergleichswert zweideutig, Verneinung im Leistungsprofil, Verbesserung von vor dem Block). Behoben, vierte Prüfung (01352a5b): Ja, übernommen in `cloud/integration` 484f7cab. Rest daraus: Der Blockvorschlag sagt «in diesem Block». Offen: Gesamtlauf, Durchsicht der Übersetzungen.
+- Der Formulierungsdienst (`supabase/functions/_shared/phrase.ts`) lässt die neuen Angaben `heldAbove`, `heldBelow` und `otherWithin` durch, seine Anweisung erklärt sie dem Sprachmodell aber nicht. Änderung und Auslieferung nur mit Freigabe des Betreibers.
+- Bekannte Grenze (Entscheid Koordination): Die Trainer-Übersicht zählt je Test den Verlauf über alle Messungen (`trendCounts`) und nennt die Zeitraumangabe nicht. Sie kann «Keine klare Veränderung» melden, während beim Athleten eine Veränderung anhält. Mitzählen schliesst Auflage 2 der Gegenprüfung aus.
+- Trainernachweis und Testziel zeigen die Angabe nicht. Stärken und Entwicklungsmöglichkeiten (`cloud/b-staerken`) können `heldChange` nach der Übernahme lesen.
+- Die Regel ist eine KYDON-Regel ohne wissenschaftliche Quelle.
 
 ## Lagen einer Veränderung (Zweig `cloud/b-veraenderung-lagen`, 23.12.)
 

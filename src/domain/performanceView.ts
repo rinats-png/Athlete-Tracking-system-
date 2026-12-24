@@ -1,14 +1,13 @@
 import { unvaluedAxis } from '@/domain/uncounted'
 import { incomparableReason } from '@/domain/protocolMatch'
 import type { RatingContext } from '@/domain/referenceSelection'
-import { judgedChange } from '@/domain/performanceAssessment'
+import { judgedChange, type JudgedChange } from '@/domain/performanceAssessment'
 import { disciplineById, coreSlugs } from '@/data/sportProfiles'
 import { unratedAxesBlocking } from '@/domain/performanceScore'
 import { RECENCY_FULL_DAYS } from '@/domain/analytics'
 import { blockingGaps, BLOCKING_GAPS, testGaps, type GapKind, type TestGaps } from '@/domain/testGaps'
 import { resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
 import { EMPTY_MAX_AGE } from '@/domain/testMaxAgeEdit'
-import { type ChangeReport } from '@/domain/change'
 import { nextTests, type NextTestSuggestion } from '@/domain/nextTest'
 import { OPEN_AXIS_MAX_SCORE, requirementGap, type RequirementRow } from '@/domain/requirementGap'
 import { radarProfile } from '@/lib/scoring'
@@ -115,7 +114,7 @@ export const basisFacts = (b: BasisSummary) => ({ sport: b.sport ? 1 : 0, measur
 export interface RecentChange {
   slug: string
   result: StoredResult
-  report: ChangeReport
+  report: JudgedChange
 }
 
 /**
@@ -184,6 +183,8 @@ export interface AthleteToday {
   basis: BasisSummary
   coverage: Coverage | null
   changes: RecentChange[]
+  /** Der jüngste Test, bei dem eine Veränderung anhält, auch wenn er nicht unter `changes` steht. */
+  held: RecentChange | null
   changeCounts: ReturnType<typeof changeCounts>
   /** Die einzige offene Achse; bei mehreren wird keine vorgewählt (`openGaps`). */
   gap: RequirementRow | null
@@ -239,6 +240,7 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
     basis: basisSummary(profile.disciplineId, results, ratingContextOf(profile), asOf, maxAge),
     coverage: assessmentCoverage(profile.disciplineId, results, asOf),
     changes: changes.slice(0, 3),
+    held: changes.find((c) => c.report.held) ?? null,
     changeCounts: changeCounts(changes),
     gap,
     openGaps,

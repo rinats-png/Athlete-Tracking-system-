@@ -43,7 +43,7 @@ export function mondayBrief(input: BriefInput, asOf: Date = new Date()): MondayB
   }
   // Ein belegter Rückgang wird genannt, und Offenes heisst offen: nie «keine Veränderung» (Regel 7).
   if (review.drop) facts.push(fact('declined', { slug: review.drop.slug, ...changeNumbers(review.drop.slug, review.drop.report) }))
-  facts.push(...situationFacts(review.situations))
+  facts.push(...situationFacts(review.situations, review.held))
 
   facts.push(
     review.load.previousWeeklyMean != null

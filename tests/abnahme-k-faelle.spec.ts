@@ -16,7 +16,7 @@ import { resultFields, totalReps } from '../src/domain/workoutResult'
 import { deriveMetrics } from '../src/lib/metrics/derive'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { SENSITIVE_CONSENT_VERSION } from '../src/lib/sensitiveConsent'
-import { openGuest, querBlickDannHochkant, uhr20zu10 } from './helpers'
+import { openGuest, uhr20zu10, querBlickDannHochkant } from './helpers'
 import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, syncRun, withResult } from './syncServer'
 import { netz } from './ohneNetz'
 

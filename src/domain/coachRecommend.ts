@@ -1,7 +1,7 @@
 import { coreSlugs, type Discipline } from '@/data/sportProfiles'
 import { MAX_REQUIRED_TESTS } from '@/data/coachSettings'
 import { EMPTY_MAX_AGE, resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
-import { DIMS_OF_GOAL, FIT_ORDER, hasGear, heldRules, libraryPlanUsable, planFit, planReviewed, type PlanFit } from '@/domain/library'
+import { DIMS_OF_GOAL, FIT_ORDER, hasGear, heldRules, libraryPlanUsable, planFit, planReviewed, ruleReviewed, type PlanFit } from '@/domain/library'
 import type { LibraryExercise, MethodRule, PlanHead, PlanWeek } from '@/domain/libraryTypes'
 import type { GateResult } from '@/domain/planGate'
 import type { RequirementGap } from '@/domain/requirementGap'
@@ -234,7 +234,7 @@ export function coachRecommendation(input: CoachInput): CoachResult {
       if (beginnerPlan) reasons.push({ code: 'level_beginner', params: {} })
       else warnings.push({ code: 'level_high', params: {} })
     }
-    const unreviewedRules = plan.method_rule_ids.filter((id) => input.rules.find((r) => r.rule_id === id)?.review_status !== 'REVIEWED').length
+    const unreviewedRules = plan.method_rule_ids.filter((id) => !ruleReviewed(input.rules.find((r) => r.rule_id === id))).length
     candidates.push({ plan, fit, reasons, warnings, trainsGap, reviewed: planReviewed(plan, input.rules), unreviewedRules, totalRules: plan.method_rule_ids.length, penalty: warnings.reduce((n, w) => n + (w.code === 'phase_other' ? 2 : 1), 0) })
   }
   if (candidates.length === 0) return { ...base, status: 'no_plan' }

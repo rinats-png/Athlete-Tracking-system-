@@ -26,7 +26,7 @@ const weeksOf = (id: string) => read<PlanWeek[]>(`plans/${id}.json`)
 const planOf = (id: string) => index.plans.find((p) => p.plan_id === id)!
 const libOf = (id: string, i: ProgramIndex = index) => ({ plan: i.plans.find((p) => p.plan_id === id)!, weeks: weeksOf(id), index: i, exercises })
 /** Dieselbe Bibliothek, als wären alle Methodenregeln fachlich geprüft. */
-const reviewedIndex: ProgramIndex = { ...index, methodRules: index.methodRules.map((r) => ({ ...r, review_status: 'REVIEWED', evidence_refs: r.evidence_refs?.length ? r.evidence_refs : [{ cite: 'Prüffall' }] })) as ProgramIndex['methodRules'] }
+const reviewedIndex: ProgramIndex = { ...index, methodRules: index.methodRules.map((r) => ({ ...r, review_status: 'REVIEWED', reviewed_role: 'Sportwissenschaft', reviewed_on: '2026-12-01', evidence_refs: r.evidence_refs?.length ? r.evidence_refs : [{ cite: 'Prüffall' }] })) as ProgramIndex['methodRules'] }
 
 const NOW = '2026-10-27T10:00:00.000Z'
 const AID = '11111111-2222-4333-8444-555555555555'

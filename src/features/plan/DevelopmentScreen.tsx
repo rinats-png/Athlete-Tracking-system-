@@ -12,6 +12,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { planMode } from '@/domain/planMode'
 import { developmentOf } from '@/domain/development'
 import { verdictLine } from '@/features/plan/planText'
+import { heldText } from '@/features/shared/situationText'
 import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
 import { formatDate } from '@/lib/format'
@@ -64,7 +65,7 @@ export function DevelopmentScreen() {
               ) : (
                 <ul className="mt-1 text-[13px]">
                   {report.metrics.map((m) => (
-                    <li key={m.metric} data-testid={`dev-metric-${block.id}-${m.metric}`}><span className="font-medium">{testName(m.metric)}</span>: {verdictLine(m, report.finished, t, locale)}</li>
+                    <li key={m.metric} data-testid={`dev-metric-${block.id}-${m.metric}`}><span className="font-medium">{testName(m.metric)}</span>: {verdictLine(m, report.finished, t, locale)}{m.report?.held && ` ${heldText(m.metric, m.report.held, t, locale)}`}</li>
                   ))}
                 </ul>
               )}

@@ -2,8 +2,8 @@ import { type WorkoutKind, type ActiveWorkout, validPlannedMin, workoutElapsedS 
 
 /** Teil von `activeWorkout.ts`, den der Start nicht braucht. Von dort weitergereicht. */
 
-export function startWorkout(input: { kind: WorkoutKind; title: string; path: string; now: number; data?: unknown; plannedMin?: number | null; athleteId?: string }): ActiveWorkout {
-  return { v: 1, kind: input.kind, title: input.title.slice(0, 80), path: input.path, startedAt: input.now, pausedMs: 0, pausedAt: null, restEnd: null, data: input.data ?? null, lastActiveAt: input.now, ...(validPlannedMin(input.plannedMin) ? { plannedMin: input.plannedMin } : {}), ...(input.athleteId ? { athleteId: input.athleteId } : {}) }
+export function startWorkout(input: { kind: WorkoutKind; title: string; path: string; now: number; data?: unknown; plannedMin?: number | null; athleteId?: string; athleteCreatedAt?: string }): ActiveWorkout {
+  return { v: 1, kind: input.kind, title: input.title.slice(0, 80), path: input.path, startedAt: input.now, pausedMs: 0, pausedAt: null, restEnd: null, data: input.data ?? null, lastActiveAt: input.now, ...(validPlannedMin(input.plannedMin) ? { plannedMin: input.plannedMin } : {}), ...(input.athleteId ? { athleteId: input.athleteId } : {}), ...(input.athleteCreatedAt ? { athleteCreatedAt: input.athleteCreatedAt } : {}) }
 }
 
 /** Aktivität vermerken (nie rückwärts). */

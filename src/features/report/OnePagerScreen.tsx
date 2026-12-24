@@ -21,6 +21,7 @@ import { athleteNames } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { formatDate, formatNumber } from '@/lib/format'
+import { heldText } from '@/features/shared/situationText'
 import { formatChange, formatResultValue } from '@/lib/resultView'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
@@ -205,6 +206,7 @@ export function OnePagerScreen() {
                         : change.verdict === 'first'
                         ? t('onePager.noChange')
                         : `${formatChange(result.testSlug, change, locale)} ${comparedToText(t, change)} · ${t(`athleteToday.changes.verdict.${change.verdict}`)}`}
+                      {!unusable && change.held && <span className="block text-[11px]">{heldText(result.testSlug, change.held, t, locale)}</span>}
                       {!unusable && change.verdict !== 'first' && <JudgedLimit result={result} judged={change} short />}
                     </td>
                   </tr>

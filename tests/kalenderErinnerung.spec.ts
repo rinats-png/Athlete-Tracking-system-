@@ -382,7 +382,7 @@ async function signedIn(page: Page, h: { offers?: unknown[]; coachRows?: unknown
     const json = (b: unknown) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(b) })
     calls.push({ url, body: route.request().postData() })
     if (url.includes('/auth/v1/user')) return json(USER)
-    if (/\/rpc\/(respond_plan_assignment|set_plan_assignment_share|set_plan_assignment_details|report_plan_completion|report_plan_moves|withdraw_plan_assignment)/.test(url)) return json(true)
+    if (/\/rpc\/(respond_plan_assignment|set_plan_assignment_share|set_plan_assignment_details|set_plan_shares|report_plan_completion|report_plan_moves|withdraw_plan_assignment)/.test(url)) return json(true)
     if (url.includes('/rpc/coach_plan_progress')) return json(h.progress ?? [])
     if (url.includes('/rpc/coach_plan_moves')) return json(h.moves ?? [])
     if (url.includes('/rest/v1/coach_athlete_links')) return json(h.links ?? [])
@@ -417,8 +417,8 @@ test.describe('Zuweisung: Verschiebungen und Sätze — Bildschirme', () => {
     await page.goto('/plan/block', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('share-details').click()
     await expect(page.getByTestId('share-details')).not.toBeChecked()
-    const rpc = calls.filter((c) => c.url.includes('/rpc/set_plan_assignment_details')).pop()!
-    expect(JSON.parse(rpc.body!)).toEqual({ p_id: AID, p_on: false })
+    const rpc = calls.filter((c) => c.url.includes('/rpc/set_plan_shares')).pop()!
+    expect(JSON.parse(rpc.body!)).toMatchObject({ p_id: AID, p_done: null, p_results: null, p_hr: null, p_details: false })
   })
 
   test('Athlet: ohne Freigabe gehen keine Sätze und keine Verschiebungen raus', async ({ page }) => {
@@ -446,7 +446,7 @@ test.describe('Zuweisung: Verschiebungen und Sätze — Bildschirme', () => {
     expect(JSON.stringify(body.p_sets)).not.toContain('EX_X')
   })
 
-  test('Angebot: «Verschiebungen und Sätze» mit «erledigt» vorausgewählt; abgewählt wird es nach dem Annehmen ausgeschaltet', async ({ page }) => {
+  test('Angebot: «Verschiebungen und Sätze» nie vorausgewählt (TRF-1); nach dem Annehmen wird die Wahl «aus» ausdrücklich gemeldet', async ({ page }) => {
     const calls = await signedIn(page, { offers: [row({ status: 'offered', share_done: false, share_results: false })] })
     await openDemo(page)
     await page.evaluate(() => {
@@ -458,13 +458,12 @@ test.describe('Zuweisung: Verschiebungen und Sätze — Bildschirme', () => {
     await page.getByTestId(`offer-open-${AID}`).click()
     await expect(page.getByTestId('offer-share-details')).toBeDisabled()
     await page.getByTestId('offer-share-done').check()
-    await expect(page.getByTestId('offer-share-details')).toBeChecked()
+    await expect(page.getByTestId('offer-share-details')).not.toBeChecked()
     await expect(page.getByTestId('offer-details-note')).toBeVisible()
-    await page.getByTestId('offer-share-details').uncheck()
     await page.getByTestId(`offer-accept-${AID}`).click()
     await expect(page.getByTestId(`offer-${AID}`)).toHaveCount(0)
-    await expect.poll(() => calls.filter((c) => c.url.includes('/rpc/set_plan_assignment_details')).length).toBe(1)
-    expect(JSON.parse(calls.find((c) => c.url.includes('/rpc/set_plan_assignment_details'))!.body!)).toEqual({ p_id: AID, p_on: false })
+    await expect.poll(() => calls.filter((c) => c.url.includes('/rpc/set_plan_shares')).length).toBe(1)
+    expect(JSON.parse(calls.find((c) => c.url.includes('/rpc/set_plan_shares'))!.body!)).toMatchObject({ p_id: AID, p_done: true, p_details: false })
   })
 
   test('Trainer: Fortschritt mit geplantem Tag und Sätzen, verschobene Termine mit Uhrzeit; ohne Freigabe keine Abfrage', async ({ page }) => {

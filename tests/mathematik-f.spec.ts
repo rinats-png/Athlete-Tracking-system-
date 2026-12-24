@@ -614,10 +614,12 @@ test.describe('D-87 Übungs- und Plankatalog', () => {
   })
 
   test('D-87 Prüfstand, strengste Autonomie, Übernahme eines Plans, Montag', () => {
-    const rule = (rule_id: string, o: Any = {}) => ({ rule_id, review_status: 'REVIEWED', evidence_refs: ['q'], autonomy_ceiling: 'AUTO_WITH_RULES', dose_bounds: {}, ...o }) as Any
+    const rule = (rule_id: string, o: Any = {}) => ({ rule_id, review_status: 'REVIEWED', reviewed_role: 'Sportwissenschaft', reviewed_on: '2026-01-15', evidence_refs: ['q'], autonomy_ceiling: 'AUTO_WITH_RULES', dose_bounds: {}, ...o }) as Any
     const plan = (ids: string[], o: Any = {}) => ({ plan_id: 'PL', title: 'T'.repeat(80), version: '4', weeks: 2, goal: 'X', category: 'FOUNDATION', autonomy: 'AUTO_WITH_RULES', method_rule_ids: ids, retest: { test_ids: [] }, ...o }) as Any
     const rules = [rule('a'), rule('b', { autonomy_ceiling: 'COACH_TEMPLATE' }), rule('c', { evidence_refs: [] }), rule('d', { review_status: 'DRAFT_UNREVIEWED', autonomy_ceiling: 'COACH_ONLY' })]
     expect([['a', 'b'], ['a', 'c'], ['a', 'd'], [], ['zz']].map((ids) => planReviewed(plan(ids), rules))).toEqual([true, false, false, false, false])
+    // «Geprüft» braucht Quelle, Rolle und gültigen Tag; fehlt eines, ist der Plan ungeprüft.
+    expect([{ reviewed_role: undefined }, { reviewed_role: ' ' }, { reviewed_on: undefined }, { reviewed_on: '2026-02-30' }].map((o) => planReviewed(plan(['a']), [rule('a', o)]))).toEqual([false, false, false, false])
     expect([strictestAutonomy(plan(['a', 'b']), rules), strictestAutonomy(plan(['b', 'd', 'a']), rules), strictestAutonomy(plan([]), rules)]).toEqual(['COACH_TEMPLATE', 'COACH_ONLY', 'AUTO_WITH_RULES'])
     expect([libraryBlockReviewed(plan(['a']), '4', rules), libraryBlockReviewed(plan(['a']), '3', rules), libraryBlockReviewed(plan(['a']), null, rules)]).toEqual([true, false, false])
     expect((['off', 'preview', 'live'] as const).map((m) => [libraryPlanUsable(plan(['a']), rules, m), libraryPlanUsable(plan(['d']), rules, m)])).toEqual([[false, false], [true, true], [true, false]])

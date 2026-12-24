@@ -2,7 +2,7 @@ import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { checkinsOf } from '@/domain/checkin'
 import { type ChangeReport } from '@/domain/change'
-import { changeSituation, countSituations, type SituationCounts } from '@/domain/changeSituation'
+import { changeSituation, countSituations, type HeldTest, type SituationCounts } from '@/domain/changeSituation'
 import { busyDays, fullLoadMean, knownDayLoad, loadDiary, loadSum, localDay, window as diaryWindow, resultDay } from '@/domain/diary'
 import { overdueTests, type DueTest, type ReminderSettings } from '@/domain/reminders'
 import type { StoredDiaryEntry, StoredResult } from '@/lib/store/localStore'
@@ -27,6 +27,8 @@ export interface WeekReview {
   drop: { slug: string; report: ChangeReport } | null
   /** Tests dieses Fensters, je die letzte Messung, nach Lage. */
   situations: SituationCounts
+  /** Tests, bei denen eine frühere Meldung bis zur letzten Messung anhält. */
+  held: HeldTest[]
   overdue: DueTest[]
 }
 
@@ -76,6 +78,7 @@ export function weekReview(
     win: wins[0] ?? null,
     drop: drops[0] ?? null,
     situations: countSituations(judged.map((c) => changeSituation(c.report))),
+    held: judged.flatMap(({ slug, report }) => (report.held ? [{ slug, held: report.held, situation: changeSituation(report) }] : [])),
     overdue: overdueTests(input.results, input.reminders, asOf),
   }
 }

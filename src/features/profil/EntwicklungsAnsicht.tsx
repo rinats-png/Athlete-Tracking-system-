@@ -6,6 +6,8 @@ import { axisDevelopment, developmentRows, periodOf, type AxisDevelopment, type 
 import type { RatingContext } from '@/domain/referenceSelection'
 import { useLocale } from '@/features/shared/useLocale'
 import { GoalBlock } from '@/features/shared/GoalBlock'
+import { heldText } from '@/features/shared/situationText'
+import { notAborted } from '@/domain/testGoal'
 import { PlanRetest } from '@/features/history/PlanRetest'
 import { intervalFor, type ReminderSettings } from '@/domain/reminders'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
@@ -98,10 +100,13 @@ function FirstMeasurement({ row, settings, open }: { row: DevelopmentRow; settin
   const { t } = useTranslation()
   const locale = useLocale()
   const name = pick(getTest(row.testSlug)?.name, locale) ?? row.testSlug
+  // Das Ziel hängt an der jüngsten gültigen Messung, nicht an einem Abbruch danach.
+  const { data } = useAppData()
+  const goalResult = data.results.filter((r) => r.testSlug === row.testSlug && r.score != null && notAborted(r)).sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0] ?? row.current
   return (
     <Disclosure title={t('profilBezug.first.offer', { test: name })} defaultOpen={open} testId={`bezug-erste-${row.testSlug}`}>
       {/* Der Zielblock bringt seinen Rand mit; so stehen alle Angaben auf einer Kante. */}
-      <div className="-mx-4"><GoalBlock result={row.current} /></div>
+      <div className="-mx-4"><GoalBlock result={goalResult} /></div>
       <div className="border-t border-line pt-3">
         <PlanRetest slug={row.testSlug} embedded />
         <p className="text-[12px] leading-relaxed text-ink-secondary" data-testid="bezug-abstand">
@@ -142,6 +147,7 @@ function DevelopmentLine({ row, units }: { row: DevelopmentRow; units: UnitSyste
               ? t('analysis.noVerdict')
               : t(row.verdict === 'within_noise' ? 'analysis.withinNoise' : 'analysis.beyondNoise', { limit: formatLimit(row.testSlug, judged, locale) })}
           </p>
+          {row.comparison?.held && <p data-testid={`bezug-held-${row.testSlug}`}>{heldText(row.testSlug, row.comparison.held, t, locale)}</p>}
         </>
       )}
       <OutdatedMark result={row.current} />

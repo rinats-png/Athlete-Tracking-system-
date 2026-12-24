@@ -19,6 +19,7 @@ import { heatSensitive, matchingReferences, needsEffortConfirmation } from './pr
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { GoalBlock } from '@/features/shared/GoalBlock'
+import { notAborted } from '@/domain/testGoal'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf } from '@/features/shared/profileContext'
@@ -75,6 +76,8 @@ export function TestDetailScreen() {
   }
   const { test } = model
   const latest = history[0] ?? null
+  // Das Ziel hängt an der jüngsten gültigen Messung, nicht an einem Abbruch danach.
+  const goalResult = history.find(notAborted) ?? latest
   const rating = latest ? rateResult(latest, context) : null
   const comparable = comparableResults(data.results, slug ?? '')
   // Alte Messungen behalten die Einheit ihrer Fassung.
@@ -203,7 +206,7 @@ export function TestDetailScreen() {
                 </Button>
               </div>
               {/* Ziel und Entwicklung stehen hier wie am Ergebnis. */}
-              <GoalBlock key={latest.testSlug} result={latest} />
+              <GoalBlock key={goalResult.testSlug} result={goalResult} />
             </Panel>
           )}
 

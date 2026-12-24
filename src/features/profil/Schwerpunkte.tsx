@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { getTest } from '@/data/testCatalog'
+import { heldChange } from '@/domain/change'
 import { focusWithoutComparison } from '@/domain/profilBezug'
+import { heldText } from '@/features/shared/situationText'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { useLocale } from '@/features/shared/useLocale'
 import { pick } from '@/i18n/pick'
@@ -31,6 +33,13 @@ export function Schwerpunkte({ compact = false, fold = false, className }: { com
   const cut = <T,>(list: T[]) => (compact ? list.slice(0, COMPACT) : list)
   const name = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
   const link = (slug: string) => <TestLink slug={slug} name={name(slug)} />
+  // Hält ein gemeldeter Rückgang an, darf hier nicht «kein belegter Rückschritt» stehen.
+  const heldDown = [...new Set(results.map((r) => r.testSlug))].flatMap((slug) => {
+    if (focus.regressions.some((r) => r.testSlug === slug)) return []
+    const latest = results.filter((r) => r.testSlug === slug && r.score != null).sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
+    const held = latest ? heldChange(results, latest) : null
+    return held?.verdict === 'worse' ? [{ slug, held }] : []
+  })
   const dueRow = (d: (typeof focus.due)[number]) => (
     <li key={d.slug} className="text-[13px] leading-relaxed text-ink-secondary">
       {link(d.slug)}
@@ -41,13 +50,19 @@ export function Schwerpunkte({ compact = false, fold = false, className }: { com
   return (
     <Panel className={className} data-testid="schwerpunkte">
       <PanelHeader title={t('profilBezug.focus.title')} subtitle={t('profilBezug.focus.sub')} />
-      <Block testId="fokus-rueckschritt" title={t('profilBezug.focus.regression')} empty={t('profilBezug.focus.regressionNone')} count={focus.regressions.length} shown={compact ? COMPACT : undefined}>
+      <Block testId="fokus-rueckschritt" title={t('profilBezug.focus.regression')} empty={t('profilBezug.focus.regressionNone')} count={focus.regressions.length + heldDown.length} shown={compact ? COMPACT : undefined}>
         {cut(focus.regressions).map((r) => (
           <li key={r.testSlug} className="text-[13px] leading-relaxed text-ink-secondary">
             {link(r.testSlug)}
             <p>
               {formatChange(r.testSlug, r.report, locale)} · {t(`athleteToday.changes.sub_${r.report.comparedTo}`)} · {formatDate(r.result.performedAt, locale)}
             </p>
+          </li>
+        ))}
+        {cut(heldDown).slice(0, compact ? Math.max(0, COMPACT - focus.regressions.length) : undefined).map((h) => (
+          <li key={h.slug} className="text-[13px] leading-relaxed text-ink-secondary">
+            {link(h.slug)}
+            <p>{heldText(h.slug, h.held, t, locale)}</p>
           </li>
         ))}
       </Block>

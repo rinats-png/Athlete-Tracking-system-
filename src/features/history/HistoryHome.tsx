@@ -22,12 +22,13 @@ import { PlanRetest } from './PlanRetest'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest, testOf } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
-import { comparableDevice, comparableResults } from '@/domain/change'
+import { comparableDevice, comparableResults, heldChange } from '@/domain/change'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { rateRenamed, sameDevice } from '@/domain/reactionTime'
 import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
 import { chartScale, formatDate, formatMeasurement } from '@/lib/format'
+import { heldText } from '@/features/shared/situationText'
 import { formatChange, formatDifference, formatLimit, isFineDistance } from '@/lib/resultView'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
@@ -113,6 +114,7 @@ export function HistoryHome() {
   // Erste gegen letzte Messung im Zeitraum, geurteilt nach der einen Regel aus change.ts.
   const context = ratingContextOf(data.profile)
   const judged = shown.length >= 2 ? judgedBetween(data.results, latestShown!, [shown[0]], context) : null
+  const held = judged ? heldChange(data.results, latestShown!) : null
   // Schwankung: dieselbe Quelle wie das Urteil über die jüngste Messung.
   const latestVerdict = latestShown ? judgedChange(data.results, latestShown, context).verdict : null
   const scatter = scatterOf(data.results, latestShown, context)
@@ -201,6 +203,7 @@ export function HistoryHome() {
               {(change ?? (last ? fmt(last.value) : '—')).replace(/\u00a0/g, ' ')}
             </p>
             <p className="mt-1 text-[13px] text-ink-muted">{change && `${t('change.firstToLast')} · `}{t(`historyHome.range.${range}`)}</p>
+            {test && held && <p className="mt-1 text-[13px] text-ink-secondary" data-testid="history-held">{heldText(test.slug, held, t, locale)}</p>}
             {test && <DirectionNote slug={test.slug} />}
             <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line pt-3 text-[13px] sm:grid-cols-4 [&>div]:min-w-0 [&>div]:[overflow-wrap:anywhere]">
               <div>
