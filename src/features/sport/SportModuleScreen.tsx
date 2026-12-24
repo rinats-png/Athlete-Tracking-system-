@@ -1,3 +1,4 @@
+import { disciplineById } from '@/data/sportProfiles'
 import { SportHero } from '@/components/ui/SportHero'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -89,12 +90,13 @@ export function SportModuleScreen() {
         disciplineId={data.profile.disciplineId}
         categoryId={category}
         chip={t('sportModule.eyebrow')}
-        title={t('sportModule.coverage', { measured: readout.measured, total: readout.metrics.length })}
+        title={pick(disciplineById(data.profile.disciplineId)?.name, locale) ?? t('sportModule.title')}
       />
 
       <Panel data-testid="sport-module">
         <PanelHeader
           title={t('sportModule.figures')}
+          subtitle={t('sportModule.coverage', { measured: readout.measured, total: readout.metrics.length })}
         />
         <div className="mx-4 h-1.5 overflow-hidden rounded-pill bg-surface-sunken" aria-hidden>
           <div className="h-full bg-[var(--k-green)]" style={{ width: `${(readout.measured / Math.max(1, readout.metrics.length)) * 100}%` }} />

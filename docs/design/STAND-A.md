@@ -18,7 +18,7 @@ Nur Chromium, Demobestand. Referenzen liegen privat.
 | 003, 004, 005, 006, 008, 011 | übernommen, gesichtet (390 px hell), `design-a.spec.ts` grün. Aufbau weicht teils von der Referenz ab; 008: klebende Karte verdeckt beim ersten Blick Testzeilen |
 | 009, 010 | übernommen, gesichtet (390 px hell). Offen: Ergebniszeilen ohne Vorschaubild, 010 «Nächster Termin» zeigt ein Vorschlagsdatum in der Vergangenheit (Demo-Uhr) |
 | 014, 015 | nahe an der Referenz (vorhanden), Messungsliste liegt tiefer |
-| 012, 017, 019, 025, 026, 054, 057, 058, 068, 071, 082, 086, 087 | offen: Grundgestaltung, Aufbau weicht von der Referenz ab |
+| 012, 019, 054, 058 | offen: Aufbau weicht von der Referenz ab (012: Angaben stehen als Tabelle; 019: kein Diagramm mit Schwerpunktwahl; 054/058: nahe genug, nicht angepasst) |
 | 055 | offen: Demo zeigt das Blatt statt der Seite |
 | 007 Ergebnis | M14 umgesetzt: «Wiederholung planen» steht auf dem Telefon direkt unter Wertkarte und Vorbehalten |
 | 002 Testauswahl | M13 umgesetzt: Hinweis je Fähigkeit sichtbar, Linkname unverändert |
@@ -44,3 +44,9 @@ Nur Chromium, Demobestand. Referenzen liegen privat.
 | 068, 083 Bericht | umgesetzt (Titelkarte am Bildschirm); Ausgabezeilen der Referenz offen |
 | 017 Kalender | umgesetzt (heute gewählt, Weg zum Tagebuch); Raster unverändert |
 | 071 Tagebuch | umgesetzt (Tagesleiste) |
+| 076, 085 | nicht geändert: nahe an der Referenz |
+| 069, 070, 075, 077, 080 | offen: Formulare mit Einwilligung bzw. Kontozustand, nicht umgebaut |
+| 089, 091–094 | nicht geändert: Preise und Rechtstexte nur nach Rückfrage |
+| 020, 072, 073, 081, 088, 095, 097, 099–106 | nicht gesichtet oder nicht Teil A |
+
+Prüflauf Runde 2 (betroffene Fälle): 207 grün, 3 rot; die drei behoben und nachgeprüft (48/48). `design-a.spec.ts` 22/22 Ansichten, Kalender und Tagebuch nachgeprüft.
