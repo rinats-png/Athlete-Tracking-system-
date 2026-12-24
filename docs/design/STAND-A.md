@@ -38,3 +38,4 @@ Nur Chromium, Demobestand. Referenzen liegen privat.
 | 079 Sportmodul | umgesetzt (Titelkarte, Fortschritt); Trennung vorhanden/offen als Liste offen |
 | 084 Sportanalyse | umgesetzt (leerer Zustand); Umschalter HYROX/Kampfsport offen: beide Wege bleiben sichtbar |
 | 082 Einseiter | umgesetzt (Titelkarte); Blatt unverändert |
+| 087 Profil | umgesetzt (Sportarten-Zeilen); Formular bleibt auf der Seite |
