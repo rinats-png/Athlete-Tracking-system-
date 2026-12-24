@@ -411,7 +411,7 @@ export default function App() {
   // 1. Das Tor. Ohne Konto kommt niemand weiter — auch kein Gerätekonto
   // ohne Anmeldung beim Dienst. Hat der Dienst eine Sitzung beendet, bleibt
   // die App offen und bittet um eine neue Anmeldung (SyncAttentionNotice).
-  if (!inside) {
+  if (!account || !(hasStoredSession() || sessionLost())) {
     return (
       <ChunkBoundary><Suspense fallback={null}>
         <AuthScreen onSignedIn={signedIn} />

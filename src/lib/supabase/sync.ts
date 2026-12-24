@@ -453,7 +453,10 @@ async function runIn(supabase: SupabaseClient, target: SyncTarget, binding: Bind
     for (let round = 0; round < ROUNDS && !settled; round++) settled = await run.round()
   } catch (error) {
     if (!(error instanceof Interrupted)) throw error
-    if (holds(binding)) run.saveState(false)
+    if (holds(binding)) {
+      run.dropAnswered()
+      run.saveState(false)
+    }
     if (error instanceof PoolChanged) throw error
     if (versionRefusals() > refused) {
       // Misslingt auch das, bleibt die Löschung vorgemerkt; der Grund dieses Laufs ist die Abweisung.
@@ -464,6 +467,7 @@ async function runIn(supabase: SupabaseClient, target: SyncTarget, binding: Bind
     return { ...run.counts(), ok: false, reason: error instanceof StorageFull ? 'storage_full' : 'unknown' }
   }
   if (!holds(binding)) return { ...run.counts(), ok: false, reason: 'unknown' }
+  run.dropAnswered()
   run.saveState(settled && !run.unsaved)
   const counts = run.counts()
   if (!settled) return { ...counts, ok: false, reason: 'unknown' }
@@ -620,6 +624,31 @@ class Run {
 
   counts(): Omit<SyncReport, 'ok' | 'reason'> {
     return { pushed: this.pushed, pulled: this.pulled, seriesPushed: this.seriesPushed, seriesPulled: this.seriesPulled, conflicts: [...new Set(this.base.conflicts.map((c) => c.athleteId))] }
+  }
+
+  /**
+   * Wurde ein Eintrag gelöscht, während der Lauf nach ihm fragte, und fehlt er auch dort, ist die Frage beantwortet: Gemeinsam
+   * ist, dass es ihn nicht gibt. Bliebe sie, stünde sie ohne Inhalt da; bliebe nur der offene Stand, gälte ein neuer Eintrag
+   * unter derselben Kennung als strittig und ginge nie hinaus.
+   */
+  dropAnswered(): void {
+    const { base } = this
+    const store = this.target.read()
+    const open = base.conflicts.filter((c) => {
+      if (c.theirs || c.mineGone || c.held || c.area === 'person' || c.area === 'diary' || mineOf(store, c) || !store.athletes.some((a) => a.id === c.athleteId)) return true
+      const key = `${c.area}/${c.id}`
+      const document = base.documents[c.athleteId]
+      if ((SERIES_AREAS as readonly string[]).includes(c.area)) (base.series[c.athleteId] ??= {})[key] = [base.series[c.athleteId]?.[key]?.[0] ?? c.revision ?? 0, GONE]
+      else if (document) {
+        delete document.items[key]
+        document.mine = ''
+      }
+      return false
+    })
+    if (open.length === base.conflicts.length) return
+    base.conflicts = open
+    // Nimmt der Speicher es nicht an, bleibt der Stand davor: Der nächste Lauf räumt es.
+    writeSyncBase(base)
   }
 
   saveState(complete: boolean): void {
@@ -1127,9 +1156,11 @@ class Run {
         : known !== undefined
           ? purgedThrough >= known.revision
           : legacy?.seen[id] !== undefined || base.conflicts.some((c) => c.area === 'person' && c.id === id && !c.mineGone)
-      // Unter ihrer Kennung steht im Team inzwischen jemand anderes: Sie wurde dort gelöscht und die Kennung neu vergeben,
-      // ehe dieses Gerät davon erfuhr. Zusammengeführt stünden ihre Angaben bei ihm.
-      if (known && head && !goneThere && this.uid !== this.me && bornAnew(athlete, head, contents.get(id))) {
+      // Unter ihrer Kennung steht inzwischen jemand anderes: Sie wurde dort gelöscht und die Kennung neu vergeben, ehe dieses
+      // Gerät davon erfuhr. Zusammengeführt stünden ihre Angaben bei ihm. Im eigenen Konto zählt dafür nur die
+      // Personenkennung: Anlagezeitpunkte trennen dort auch zwei Geräte desselben Menschen.
+      const another = athlete.uid !== undefined && head?.person_uid !== undefined && athlete.uid !== head.person_uid
+      if (known && head && !goneThere && (another || (this.uid !== this.me && bornAnew(athlete, head, contents.get(id))))) {
         const rest = unsentOnly({ ...store, athletes: [athlete], testDays: [] }, base)
         const print = rest ? fingerprint(athlete) : ''
         if (rest && !readUnsent(this.me).some((c) => c.deleted?.id === id && c.deleted.print === print)) {

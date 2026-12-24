@@ -212,3 +212,33 @@ test.describe('Migration in echtem Postgres', () => {
     expect(steht('p1')).toBe('leer')
   })
 })
+
+for (const ungesendet of [false, true])
+  test(`Eine ältere App belegt den Grabstein im eigenen Konto neu, ein Gerät erfuhr nichts von der Löschung${ungesendet ? ' und hat noch Ungesendetes' : ''}: Die beiden werden nicht zusammengelegt`, async () => {
+    const server = new KernServer()
+    const a = await neu(server, USER, ada(), person('b2', 'Bea'))
+    await lauf(a)
+    const b = await neu(server, USER)
+    await lauf(b)
+    if (ungesendet) b.edit('athlete-1', (x) => ({ notes: 'nur hier', workouts: [...x.workouts, workout('w-offen', 'Nur auf B')] }))
+    a.removeAthlete('athlete-1')
+    await lauf(a)
+    const row = zeile(server, USER, 'athlete-1')!
+    // Was der Auslöser aus der Migration tut, wenn eine App unter Schema 58 den Grabstein überschreibt.
+    server.stamp(Object.assign(row, { person_uid: null, schema_version: 57, document: JSON.parse(JSON.stringify(person('athlete-1', 'Cem', { createdAt: '2026-10-09T07:00:00.000Z' }))), deleted_at: null }))
+    for (const g of [b, a, b]) await lauf(g)
+    for (const g of [a, b]) {
+      const cem = g.athlete('athlete-1')!
+      expect([cem.name, cem.notes, cem.origins ?? [], cem.workouts.map((w) => w.id)]).toEqual(['Cem', '', [], []])
+      expect(g.conflicts).toEqual([])
+    }
+    expect(JSON.stringify(zeile(server, USER, 'athlete-1')!.document)).not.toMatch(/Ada|nur hier/)
+    expect(server.live('workout').map((r) => r.entry_id)).toEqual([])
+    // Was nur auf B stand, liegt als Sicherung da und ist nicht verloren.
+    const kopien = b.k.readUnsent(USER)
+    expect(kopien.map((c) => c.deleted?.name)).toEqual(ungesendet ? ['Ada'] : [])
+    // Ab hier ist es ein gewöhnlicher Eintrag.
+    b.edit('athlete-1', () => ({ notes: 'von Cem' }))
+    await lauf(b); await lauf(a)
+    expect(a.athlete('athlete-1')!.notes).toBe('von Cem')
+  })

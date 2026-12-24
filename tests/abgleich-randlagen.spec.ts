@@ -314,3 +314,32 @@ for (const eigenes of [false, true])
     expect(lebend(server, 'w')).toHaveLength(1)
     expect(lebend(server, 'neu')).toHaveLength(eigenes ? 1 : 0)
   })
+
+for (const was of ['Körperwert', 'Einheit'] as const)
+  test(`${was}: dort gelöscht, hier geändert und während des Laufs auch hier gelöscht: Danach steht keine Frage ohne Inhalt da, und ein neuer Eintrag kommt an`, async () => {
+    const wert = (kg: number) => ({ id: 'k', measuredOn: '2026-12-05', bodyWeightKg: kg, bodyFatPercent: null, restingHr: null, createdAt: '2026-12-05T06:00:00.000Z' })
+    const leer = was === 'Körperwert' ? { biometrics: [] } : { workouts: [] }
+    const voll = (n: number) => (was === 'Körperwert' ? { biometrics: [wert(n)] } : { workouts: [workout('w', `T${n}`)] })
+    const { server, alle: [a, b] } = await geraete(2, voll(80))
+    b.edit('athlete-1', () => voll(81))
+    a.edit('athlete-1', () => leer)
+    await a.sync()
+    let gefragt = false
+    b.vor = async () => {
+      if (gefragt || b.conflicts.length === 0) return
+      gefragt = true
+      b.edit('athlete-1', () => leer)
+    }
+    // Etwas zum Senden: So gibt es nach dem Vergleich noch eine Anfrage, vor der gelöscht wird.
+    b.edit('athlete-1', () => ({ notes: 'dazu' }))
+    await b.sync()
+    b.vor = null
+    expect(gefragt, 'die Lage ist eingetreten').toBe(true)
+    expect(b.conflicts).toEqual([])
+    b.edit('athlete-1', () => voll(82))
+    await ruhe(server, [a, b])
+    for (const g of [a, b]) {
+      expect(g.conflicts).toEqual([])
+      expect(was === 'Körperwert' ? ich(g).biometrics.map((e) => e.bodyWeightKg) : ich(g).workouts.map((w) => w.title)).toEqual(was === 'Körperwert' ? [82] : ['T82'])
+    }
+  })

@@ -127,18 +127,44 @@ test.describe('Ausschalten nur mit Blick auf die Folgen', () => {
 })
 
 test.describe('Was der Abgleich nicht allein lösen kann, wird gesagt', () => {
-  test('ein fremder Bestand wandert nie in ein anderes Konto', async ({ page }) => {
-    const calls = await fakeServer(page)
-    await openGuest(page)
-    await measure(page)
-    await page.evaluate(() => {
-      localStorage.removeItem('kydon.sync.enabled')
-      localStorage.setItem('kydon.sync.user', '00000000-0000-4000-8000-0000000000ff')
+  /*
+   * Seit K-043 legt die App einen fremden Bestand beim Start auf den Platz seines Kontos (`lib/store/place.ts`). Ungelöst,
+   * und damit zu melden, ist nur noch, wenn das misslingt.
+   */
+  for (const platz of [false, true])
+    test(`ein fremder Bestand wandert nie in ein anderes Konto${platz ? ': er liegt beiseite' : ', und wird gemeldet, wenn er sich nicht beiseite legen lässt'}`, async ({ page }) => {
+      const calls = await fakeServer(page)
+      const bodies: string[] = []
+      page.on('request', (r) => void (r.url().includes('/rest/') && r.method() !== 'GET' && bodies.push(r.postData() ?? '')))
+      await openGuest(page)
+      await measure(page)
+      expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1'))).toContain('3200')
+      await page.evaluate(() => {
+        localStorage.removeItem('kydon.sync.enabled')
+        localStorage.setItem('kydon.sync.user', '00000000-0000-4000-8000-0000000000ff')
+      })
+      if (!platz)
+        await page.addInitScript(() => {
+          const put = IDBObjectStore.prototype.put
+          IDBObjectStore.prototype.put = function (v: unknown, k?: IDBValidKey) { if (String(k).startsWith('parked:')) throw new DOMException('voll', 'QuotaExceededError'); return put.call(this, v, k) }
+        })
+      await page.reload({ waitUntil: 'domcontentloaded' })
+      if (!platz) await expect(page.getByTestId('sync-attention')).toHaveAttribute('data-kind', 'otherAccount', { timeout: 10_000 })
+      else await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.data.v1') ?? ''), { timeout: 10_000 }).not.toContain('3200')
+      await page.waitForTimeout(4000)
+      expect(pushes(calls), 'nichts geschrieben').toEqual([])
+      expect(bodies.join(), 'nichts davon gesendet').not.toContain('3200')
+      const parked = await page.evaluate(() => new Promise<string>((resolve, reject) => {
+        const open = indexedDB.open('kydon')
+        open.onerror = () => reject(open.error)
+        open.onsuccess = () => {
+          const all = open.result.transaction('snapshots').objectStore('snapshots').get('parked:00000000-0000-4000-8000-0000000000ff')
+          all.onsuccess = () => (open.result.close(), resolve(JSON.stringify(all.result ?? null)))
+        }
+      }))
+      const here = await page.evaluate(() => localStorage.getItem('kydon.data.v1') ?? '')
+      expect((platz ? parked : here).includes('3200'), 'nichts ging verloren').toBe(true)
     })
-    await page.reload({ waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('sync-attention')).toHaveAttribute('data-kind', 'otherAccount', { timeout: 10_000 })
-    expect(pushes(calls), 'nichts geschrieben').toEqual([])
-  })
 
   test('eine abgelaufene Anmeldung bittet um eine neue', async ({ page }) => {
     await fakeServer(page, { user: false })
