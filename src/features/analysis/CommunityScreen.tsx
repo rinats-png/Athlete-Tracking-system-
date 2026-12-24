@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import { Users } from 'lucide-react'
-import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { ChartLine, Target, Users } from 'lucide-react'
+import { Disclosure, Row, RowGroup, RowThumb } from '@/components/ui/Row'
+import { SportHero } from '@/components/ui/SportHero'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { useAppData } from '@/lib/store/AppDataProvider'
 
 /**
  * Community-Benchmark (Konzept §28) — als Platzhalter, der sagt, was er ist.
@@ -12,29 +14,35 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
  */
 export function CommunityScreen() {
   const { t } = useTranslation()
+  const { data } = useAppData()
   return (
     <>
       <ScreenHeader eyebrow={t('community.eyebrow')} title={t('community.title')} intro={t('community.body')} />
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Panel>
-          <PanelHeader title={t('community.status')} />
-          <div className="flex gap-3 px-4 py-4">
-            <Users size={22} className="shrink-0 text-ink-muted" aria-hidden />
-            <p className="text-[14px] leading-relaxed text-ink-secondary">{t('community.statusBody')}</p>
+      <div className="max-w-2xl space-y-4">
+        <SportHero disciplineId={data.profile.disciplineId} categoryId={data.profile.sportCategoryId} chip={t('community.groups')} title={t('community.heroTitle')} />
+        <section className="panel flex gap-3 p-4">
+          <RowThumb><Users aria-hidden /></RowThumb>
+          <div className="min-w-0">
+            <h2 className="text-[16px] font-bold">{t('community.status')}</h2>
+            <p className="mt-0.5 text-[13px] leading-relaxed text-ink-secondary">{t('community.statusBody')}</p>
           </div>
-        </Panel>
-        <Panel>
-          <PanelHeader title={t('community.example')} />
-          <p className="readout px-4 py-4 text-[15px] text-ink-secondary">{t('community.exampleLine')}</p>
-        </Panel>
-        <Panel className="lg:col-span-2">
-          <PanelHeader title={t('community.principles')} />
-          <ul className="space-y-2 px-4 py-4 text-[13px] leading-relaxed text-ink-secondary">
-            <li>{t('community.principle1')}</li>
-            <li>{t('community.principle2')}</li>
-            <li>{t('community.principle3')}</li>
-          </ul>
-        </Panel>
+        </section>
+        <RowGroup title={t('community.now')}>
+          <Row to="/verlauf" lead={<RowThumb><ChartLine aria-hidden /></RowThumb>} title={t('nav.history')} />
+          <Row to="/verlauf/erinnerungen" lead={<RowThumb><Target aria-hidden /></RowThumb>} title={t('community.remind')} />
+        </RowGroup>
+        <div className="panel divide-y divide-line px-4">
+          <Disclosure title={t('community.example')}>
+            <p className="readout pb-3 text-[15px] text-ink-secondary">{t('community.exampleLine')}</p>
+          </Disclosure>
+          <Disclosure title={t('community.principles')}>
+            <ul className="space-y-2 pb-3 text-[13px] leading-relaxed text-ink-secondary">
+              <li>{t('community.principle1')}</li>
+              <li>{t('community.principle2')}</li>
+              <li>{t('community.principle3')}</li>
+            </ul>
+          </Disclosure>
+        </div>
       </div>
     </>
   )

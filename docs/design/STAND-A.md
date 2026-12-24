@@ -29,3 +29,4 @@ Nur Chromium, Demobestand. Referenzen liegen privat.
 | Nr. | Zustand |
 |---|---|
 | 021 Jahresrückblick | umgesetzt |
+| 022 Community | umgesetzt; Beispiel und Grundsätze eingeklappt |
