@@ -9,7 +9,7 @@ Für eine frische Sitzung. Grundlagen: `docs/masterauftraege/13-DESIGN-UX-2312.m
 - 14 von 106 Ansichten umgebaut: die acht mit Vorrang (001, 002, 007, 013, 056, 098, 102, 104) und sechs Trainingsansichten
   (027, 037, 038, 039, 045, 046). Die Trainingsansichten sind noch nicht unabhängig geprüft.
 - Urteile der Nichterbauer (`FACHPRUEFUNG-DESIGN.md`, `NACHPRUEFUNG-DESIGN-1.md` bis `-3.md`): 013 und 098 bestanden;
-  001, 002, 007, 102, 104 bestanden mit Mängeln; **056 nicht bestanden** (E1, E2). Behebung: `cloud/design-behebung-7` (WIP, ungeprüft).
+  001, 002, 007, 102, 104 bestanden mit Mängeln; **056 nicht bestanden** (E1, E2). Behebung: `cloud/design-behebung-7` (`3294224e`, E1 bis E4 gebaut, gezielte Fälle grün, unabhängig ungeprüft, noch nicht im Designstand).
 - Vergleiche neu erzeugen: `tools/galerie/vergleich/README.md`.
 - Die acht Vergleiche Vorher/Referenz/Ist sind dem Betreiber geschickt. Sie enthalten die Referenz und gehören nicht ins Repository.
 
