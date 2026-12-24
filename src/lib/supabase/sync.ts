@@ -24,7 +24,6 @@ import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, isOpen
 import { KIND_OF, markPending, reconcileSeries, type ReadRow, type SeriesBase, type SeriesPush } from '@/domain/syncSeries'
 import { onlyHere, unsentKeys, unsentOnly } from '@/domain/unsent'
 import { nextActive, withIds } from '@/domain/goneAthletes'
-import { samePerson } from '@/domain/samePerson'
 import { dropUnsent, keepUnsent, readUnsent, type UnsentCopy } from '@/lib/store/unsent'
 import { carriesSeries, stripSeries } from './series'
 import { meansSignedOut } from './authError'
@@ -37,7 +36,7 @@ import { deviceId } from './device'
 import { NOTHING, healthAfter, healthSeen, type HealthSeen } from './healthKnown'
 import { clearGonePeople } from './healthPerson'
 import { FIRST } from './healthRowId'
-import { findSelf } from './healthSelf'
+import { dropWrongSelf, findSelf, namedInTeam } from './healthSelf'
 import { storedUser } from './session'
 import { claimStore, foreignHere, leaveDeletions, printOf, readEpoch, readSyncOwner, readSyncState, renewEpoch, storeIsForeign, writeSyncState, type LegacyState } from './syncState'
 import { dropLeftMarks, leaveTeamMarks, leftMarks, takeBackDeletions } from './leftDeletions'
@@ -298,6 +297,8 @@ async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncRepor
   // samt allem, was noch nicht oben ist.
   if (poolError && state.pool != null && state.pool !== me) return fail('unknown')
   let poolSwitched = false
+  /** Bei einem früheren Beitritt mitgenommen: So heisst die eigene erste Person im Team seither. */
+  let earlier = ''
   const previous = state.pool ?? me
   if (previous !== uid) {
     // Aus einem fremden Bestand heraus (previous ≠ ich): nie mitnehmen.
@@ -313,27 +314,29 @@ async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncRepor
       if (last.reason === 'unknown' || last.reason === 'storage_full') return last
     }
     if (!carry && !(await leavePool(target, { me, uid: previous, epoch }, state.lastSyncedAt, strayed))) return fail('unknown')
+    const first = carry ? target.read().athletes.find((a) => a.id === FIRST && !isBlankPlaceholder(a)) : undefined
+    const before = first && (await namedInTeam(supabase, me, uid, first.createdAt))
+    if (typeof before === 'string') earlier = before
     // Mit «mitnehmen» räumt niemand, also prüft auch niemand: seit dem letzten Wartepunkt kann das Gerät geleert sein.
     if (!holds({ me, uid: previous, epoch })) return fail('unknown')
     clearCarryChoice()
     poolSwitched = true
     // Mitgenommen: Die eigene erste Person ist im Team keine andere (`healthRowId.ts`).
-    const self = carry && target.read().athletes.some((a) => a.id === FIRST && !isBlankPlaceholder(a)) ? FIRST : null
     // Gleich festhalten: nach einem Abbruch darf der Wechsel nicht ein zweites Mal räumen.
     writeSyncBase(emptyBase(uid))
-    writeSyncState({ lastSyncedAt: null, conflicts: [], pool: uid, deleted: {}, legacy: null, halfway: false, self })
+    writeSyncState({ lastSyncedAt: null, conflicts: [], pool: uid, deleted: {}, legacy: null, halfway: false, self: first ? FIRST : null, born: first?.createdAt ?? null })
   } else if (!poolError) {
     // Kein Wechsel: eine Wahl von einem Beitritt, der nicht zustande kam, gilt nicht für den nächsten.
     clearCarryChoice()
   }
 
   // Ohne Antwort sieht der nächste Lauf nach, spätestens der Gesundheitsabgleich.
-  await findSelf(supabase, me)
+  await findSelf(supabase, me, target.read)
   if (!holds({ me, uid, epoch })) return fail('unknown')
   takeBackDeletions(me, uid, target.read().athletes.map((a) => a.id))
 
   try {
-    const report = await runIn(supabase, target, { me, uid, epoch }, consent)
+    const report = await runIn(supabase, target, { me, uid, epoch }, consent, earlier)
     return { ...report, poolSwitched }
   } catch (error) {
     if (!(error instanceof PoolChanged)) throw error
@@ -343,7 +346,7 @@ async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncRepor
 }
 
 /** Ein ganzer Lauf gegen einen Bestand. Wechselt der Bestand dabei, wirft er {@link PoolChanged}. */
-async function runIn(supabase: SupabaseClient, target: SyncTarget, binding: Binding, consent: ConsentState): Promise<SyncReport> {
+async function runIn(supabase: SupabaseClient, target: SyncTarget, binding: Binding, consent: ConsentState, earlier = ''): Promise<SyncReport> {
   const mine = binding.uid === binding.me
   const rule = sensitiveRule(consent.answer, mine, consent.cleared ?? readSensitiveMode() === 'without')
   // Ab dem ersten Schreibvorgang können dort Angaben von diesem Gerät liegen.
@@ -357,7 +360,7 @@ async function runIn(supabase: SupabaseClient, target: SyncTarget, binding: Bind
     if (!holds(binding)) return fail('unknown')
     if (!left) writeSensitiveMode('without')
   }
-  const run = new Run(supabase, target, binding, rule)
+  const run = new Run(supabase, target, binding, rule, earlier)
   let settled = false
   try {
     for (let round = 0; round < ROUNDS && !settled; round++) settled = await run.round()
@@ -447,6 +450,12 @@ interface PushPlan {
   leaving: Leaving[]
 }
 
+/** Trägt diese Kennung dort jemand anderes? Der Anlagezeitpunkt reist mit der Person und bleibt, auch wenn sie umbenannt wird. */
+function bornAnew(here: StoredAthlete, there: DocumentRow | undefined): boolean {
+  const at = (there?.document as { createdAt?: unknown } | undefined)?.createdAt
+  return typeof at === 'string' && at !== here.createdAt
+}
+
 interface Leaving {
   deleted: NonNullable<UnsentCopy['deleted']>
   data: StoredData
@@ -483,6 +492,8 @@ class Run {
     private readonly target: SyncTarget,
     private readonly binding: Binding,
     private readonly rule: SensitiveRule,
+    /** Unter welcher Kennung die eigene erste Person schon einmal ins Team mitging. */
+    private readonly earlier = '',
   ) {
     this.me = binding.me
     this.uid = binding.uid
@@ -781,6 +792,7 @@ class Run {
     const series = new Map<string, SeriesPush[]>()
     const embedded = new Map<string, StoredAthlete>()
     const leaving: Leaving[] = []
+    const replaced = new Set<string>()
     const conflicts: Conflict[] = []
     // Eine offene Frage hält die dortige Fassung fest, wie sie beim Fragen war. Gilt die Einwilligung inzwischen
     // nicht mehr, darf dieses Gerät ihre gesundheitsnahen Angaben nicht noch einmal ins Konto schreiben.
@@ -922,6 +934,24 @@ class Run {
       }
 
       const goneThere = head ? head.deleted_at != null : known !== undefined && purgedThrough >= known.revision
+      // Unter ihrer Kennung steht im Team inzwischen jemand anderes: Sie wurde dort gelöscht und die Kennung neu vergeben,
+      // ehe dieses Gerät davon erfuhr. Zusammengeführt stünden ihre Angaben bei ihm.
+      if (known && head && !goneThere && this.uid !== this.me && bornAnew(athlete, contents.get(id))) {
+        const rest = unsentOnly({ ...store, athletes: [athlete], testDays: [] }, base)
+        const print = rest ? fingerprint(athlete) : ''
+        if (rest && !readUnsent(this.me).some((c) => c.deleted?.id === id && c.deleted.print === print)) {
+          leaving.push({ deleted: { id, name: athlete.name || athlete.profile.firstName, print }, ...rest })
+          kept.push(athlete)
+          continue
+        }
+        // Wer dort jetzt steht, kommt im nächsten Durchgang samt allen Zeilen.
+        delete base.documents[id]
+        delete base.series[id]
+        replaced.add(id)
+        changed = repeat = true
+        continue
+      }
+
       if (goneThere) {
         const mark = deletions.find((m) => m.area === 'person' && m.id === id)
         if (mark && !mark.gone && !known) {
@@ -1051,7 +1081,7 @@ class Run {
     const local = new Set(kept.map((a) => a.id))
     let arrived = false
     for (const [id, head] of heads) {
-      if (local.has(id)) continue
+      if (local.has(id) || replaced.has(id)) continue
       if (id in pending) {
         if (head.deleted_at) {
           delete pending[id]
@@ -1160,6 +1190,7 @@ class Run {
       // Nicht dauerhaft gespeichert (Speicher voll): dann darf der gemeinsame
       // Stand nicht behaupten, dieses Gerät habe die neuen Einträge.
       announceSyncBase(base, { athletes, deletions })
+      if (this.uid !== this.me) dropWrongSelf(athletes)
       const put = () => this.target.write({ ...store, athletes, activeAthleteId, deletions })
       if (!put()) {
         // Vielleicht fehlt der Platz nur, weil der Vermerk ihn braucht: Er hilft, nötig ist er nicht.
@@ -1202,14 +1233,13 @@ class Run {
    */
   private separate(store: StoredData, heads: Map<string, DocumentHead>, contents: Map<string, DocumentRow>, legacy: LegacyState | null): StoredData {
     const renamed = new Map<string, string>()
-    /** Schon bei einem früheren Beitritt mitgenommen: Dann heisst sie wieder wie damals und steht nicht zweimal da. */
-    const earlier = (a: StoredAthlete) => [...contents.values()].find((row) => !row.deleted_at && !store.athletes.some((x) => x.id === row.athlete_id) && samePerson(a, row.document))?.athlete_id
+    // Schon einmal mitgenommen: Dann heisst sie wieder wie damals und steht nicht zweimal da.
+    const again = contents.get(this.earlier) && !store.athletes.some((a) => a.id === this.earlier) ? this.earlier : ''
     for (const a of store.athletes) {
       const head = heads.get(a.id)
       if (!head || this.base.documents[a.id] || legacy?.seen[a.id] !== undefined || isBlankPlaceholder(a)) continue
       if (store.deletions.some((m) => m.area === 'person' && m.id === a.id)) continue
-      const createdThere = (contents.get(a.id)?.document as { createdAt?: unknown } | undefined)?.createdAt
-      if (head.deleted_at ? a.createdAt > head.deleted_at : this.uid !== this.me && typeof createdThere === 'string' && createdThere !== a.createdAt) renamed.set(a.id, (this.uid !== this.me && earlier(a)) || newId())
+      if (head.deleted_at ? a.createdAt > head.deleted_at : this.uid !== this.me && bornAnew(a, contents.get(a.id))) renamed.set(a.id, (a.id === FIRST && again) || newId())
     }
     if (renamed.size === 0) return store
     // Vor dem Bestand festgehalten: Unter ihrer alten Kennung steht hier gleich jemand anderes.

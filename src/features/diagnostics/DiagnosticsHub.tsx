@@ -132,7 +132,7 @@ export function DiagnosticsHub() {
 const AREA_IMAGE: Record<Area, string> = DIAG_AREA_IMAGES
 
 /** Sportkarte (Konzept §8): Name, Zahl der Tests, eigene Ergebnisse, offene Tests. */
-export function SportCard({ sport, isMain }: { sport: Discipline; isMain: boolean }) {
+function SportCard({ sport, isMain }: { sport: Discipline; isMain: boolean }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data } = useAppData()

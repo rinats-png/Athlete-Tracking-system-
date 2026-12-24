@@ -166,3 +166,36 @@ test('mit Stufe lassen sich auch einzelne Tage von Symptomen, Zyklus und Körper
   }
   expect(await ids(page, 'labs')).toEqual(['l1', 'l2'])
 })
+
+test('im Team ist offen, wer die eigene Person ist: Der Abgleich ruht, und der Bildschirm sagt es, bis es feststeht', async ({ browser }) => {
+  const { server, page } = await open(browser, start(), true)
+  const key = page.getByTestId('health-key')
+  await key.getByRole('button', { name: 'Phrase erzeugen' }).click({ timeout: 20_000 })
+  await key.getByRole('checkbox').check()
+  await key.getByRole('button', { name: 'Schlüssel anlegen' }).click()
+  await key.getByRole('button', { name: 'Jetzt abgleichen' }).click()
+  await expect(key.getByText('hochgeladen')).toBeVisible({ timeout: 20_000 })
+  await expect(key.getByTestId('health-self-unknown')).toHaveCount(0)
+  await expect.poll(() => server.documents.some((d) => d.owner_id === USER), { timeout: 20_000 }).toBe(true)
+  // Im Team, und das eigene Konto sagt nicht, wer sie dort ist.
+  await page.goto('about:blank')
+  const eigenes = server.documents.filter((d) => d.owner_id === USER)
+  server.documents = [server.stamp({ ...structuredClone(eigenes[0]), owner_id: TRAINER, athlete_id: 'n1' })]
+  server.pools[USER] = TRAINER
+  const zeilen = structuredClone(server.health)
+  await page.addInitScript(([owner, me]) => {
+    const state = JSON.parse(localStorage.getItem('kydon.sync.v1') ?? '{}')
+    if (state.pool === me) localStorage.setItem('kydon.sync.v1', JSON.stringify({ ...state, pool: owner, self: null, born: null }))
+  }, [TRAINER, USER] as const)
+  await page.goto('/gesundheit', { waitUntil: 'domcontentloaded' })
+  const hinweis = key.getByTestId('health-self-unknown')
+  await expect(hinweis).toContainText('Darum ruht der Abgleich deiner Gesundheitsdaten', { timeout: 20_000 })
+  await key.getByRole('button', { name: 'Jetzt abgleichen' }).click()
+  await expect(key.getByRole('button', { name: 'Jetzt abgleichen' })).toBeEnabled({ timeout: 20_000 })
+  await expect(hinweis).toBeVisible()
+  await expect(key.getByRole('alert'), 'gesagt wird es einmal').toHaveCount(0)
+  expect(server.health).toEqual(zeilen)
+  server.documents.push(...eigenes)
+  await key.getByRole('button', { name: 'Jetzt abgleichen' }).click()
+  await expect(hinweis).toHaveCount(0, { timeout: 20_000 })
+})

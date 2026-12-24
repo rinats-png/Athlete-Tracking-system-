@@ -385,5 +385,7 @@ export class Geraet {
   }
 }
 
-export const person = (id: string, name: string, extra: Partial<StoredAthlete> = {}): StoredAthlete => ({ ...blankStore().athletes[0], id, name, isSelf: id === 'athlete-1', createdAt: '2026-12-01T10:00:00.000Z', ...extra })
+/** Wie in der App hat jede Person ihren eigenen Anlagezeitpunkt, hier fest aus Kennung und Name: An ihm erkennt der Abgleich sie wieder. */
+const angelegt = (wer: string) => new Date(Date.parse('2026-12-01T10:00:00.000Z') + [...wer].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 59_999, 7)).toISOString()
+export const person = (id: string, name: string, extra: Partial<StoredAthlete> = {}): StoredAthlete => ({ ...blankStore().athletes[0], id, name, isSelf: id === 'athlete-1', createdAt: angelegt(`${id}/${name}`), ...extra })
 export const storeOf = (...athletes: StoredAthlete[]): StoredData => ({ ...blankStore(), athletes, activeAthleteId: athletes[0].id })

@@ -80,7 +80,7 @@ async function retract(store: () => Store): Promise<boolean> {
   const out = await outgoing('account')
   if (!out.ok || out.userId !== userId) return false
   // Wer im Team die eigene Person ist, steht vielleicht erst jetzt fest: Danach heisst sie im Vorgemerkten anders.
-  if (own() && !(await findSelf(out.supabase, userId))) return false
+  if (own() && (await findSelf(out.supabase, userId, store)) !== 'ok') return false
   asked = readRetractions(userId)
   const { data, error } = await out.supabase.from('health_shares').select('coach_id, athlete_id, category, envelope, updated_at').eq('owner_id', userId)
   if (error || !Array.isArray(data)) return false

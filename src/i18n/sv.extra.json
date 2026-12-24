@@ -1438,6 +1438,7 @@
       "phraseInput": "Fras",
       "unlock": "Lås upp",
       "wrongPhrase": "Frasen stämmer inte med den här kopian.",
+      "selfUnknown": "I laget går det inte att säkert se vilken post som är din. Därför är synkroniseringen av dina hälsodata pausad: Inget skickas, hämtas eller raderas, och återkallade samtycken väntar också. Inget är förlorat på den här enheten. KYDON kontrollerar igen vid varje synkronisering.",
       "unlocked": "Upplåst. Hälsouppgifter synkas krypterat.",
       "unlockedHint": "Servern ser en identifierare, en tidsstämpel och ett block krypterad text. Ingen kategori, inget datum, inget värde.",
       "syncNow": "Synka nu",

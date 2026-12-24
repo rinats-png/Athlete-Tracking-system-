@@ -1438,6 +1438,7 @@
       "phraseInput": "Phrase",
       "unlock": "Unlock",
       "wrongPhrase": "That phrase does not match this copy.",
+      "selfUnknown": "In the team it is not certain which entry is yours. The sync of your health data is therefore paused: nothing is sent, fetched or deleted, and withdrawals of consent wait too. Nothing is lost on this device. KYDON checks again with every sync.",
       "unlocked": "Unlocked. Health data is synchronised encrypted.",
       "unlockedHint": "The server sees an identifier, a timestamp and a block of ciphertext. No category, no date, no value.",
       "syncNow": "Sync now",

@@ -4,7 +4,6 @@ import { applyPendingUpdate } from '@/lib/pwaUpdate'
 import { AppShell } from '@/routes/AppShell'
 import { WindowCover } from '@/features/shared/WindowCover'
 import { AthleteToday } from '@/features/today/AthleteToday'
-import { DiagnosticsHub } from '@/features/diagnostics/DiagnosticsHub'
 import { OutdatedWindow } from '@/features/shared/OutdatedWindow'
 import { ChunkBoundary, RouteError } from '@/routes/RouteError'
 
@@ -124,7 +123,7 @@ import { Gate } from '@/features/billing/Gate'
 function screen<T extends Record<string, ComponentType>>(
   load: () => Promise<T>,
   name: keyof T & string,
-  /** Nur für Startseiten: alle ihre Texte stehen im Hauptwörterbuch. */
+  /** Nur für Startseiten und Diagnostik: alle ihre Texte stehen im Hauptwörterbuch. */
   texte: () => Promise<void> = loadExtra,
 ) {
   // Der Zusatzteil des Wörterbuchs kommt mit dem ersten nachgeladenen
@@ -190,7 +189,7 @@ const router = createBrowserRouter([
         errorElement: <RouteError />,
         children: [
           { index: true, element: <HomeRoute /> },
-          { path: 'diagnostik', element: <DiagnosticsHub /> },
+          { path: 'diagnostik', element: screen(() => import('@/features/diagnostics/DiagnosticsHub'), 'DiagnosticsHub', () => Promise.resolve()) },
           { path: 'diagnostik/bereich/:area', element: screen(() => import('@/features/diagnostics/AreaScreen'), 'AreaScreen') },
           { path: 'diagnostik/termine', element: screen(() => import('@/features/assessments/AssessmentListScreen'), 'AssessmentListScreen') },
           { path: 'sport/:id', element: screen(() => import('@/features/diagnostics/SportScreen'), 'SportScreen') },

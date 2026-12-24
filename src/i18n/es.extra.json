@@ -1438,6 +1438,7 @@
       "phraseInput": "Frase",
       "unlock": "Desbloquear",
       "wrongPhrase": "Esa frase no coincide con esta copia.",
+      "selfUnknown": "En el equipo no se puede saber con certeza qué registro es el tuyo. Por eso la sincronización de tus datos de salud está en pausa: no se envía, recibe ni borra nada, y las retiradas de consentimiento también esperan. En este dispositivo no se ha perdido nada. KYDON lo comprueba de nuevo en cada sincronización.",
       "unlocked": "Desbloqueado. Los datos de salud se sincronizan cifrados.",
       "unlockedHint": "El servidor ve un identificador, una marca de tiempo y un bloque cifrado. Ninguna categoría, ninguna fecha, ningún valor.",
       "syncNow": "Sincronizar ahora",

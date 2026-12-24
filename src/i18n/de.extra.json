@@ -1438,6 +1438,7 @@
       "phraseInput": "Phrase",
       "unlock": "Entsperren",
       "wrongPhrase": "Die Phrase passt nicht zu dieser Zweitschrift.",
+      "selfUnknown": "Im Team ist nicht sicher zu erkennen, unter welchem Eintrag du geführt wirst. Darum ruht der Abgleich deiner Gesundheitsdaten: Nichts wird gesendet, geholt oder gelöscht, auch Widerrufe warten. Auf diesem Gerät ist nichts verloren. KYDON sieht bei jedem Abgleich neu nach.",
       "unlocked": "Entsperrt. Gesundheitsdaten werden verschlüsselt abgeglichen.",
       "unlockedHint": "Der Server sieht eine Kennung, einen Zeitstempel und einen Block Chiffrat. Keine Kategorie, keinen Tag, keinen Wert.",
       "syncNow": "Jetzt abgleichen",

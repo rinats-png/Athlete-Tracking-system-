@@ -38,9 +38,11 @@ export interface SyncState {
   halfway: boolean
   /**
    * Im Bestand eines Teams: wer dort die eigene erste Person ist, weil der Bestand mitgenommen wurde (`healthRowId.ts`).
-   * `''`: niemand, `null`: noch nicht nachgesehen (`healthSelf.ts`).
+   * `''`: niemand, `null`: nicht sicher bekannt, dann ruht der Gesundheitsabgleich (`healthSelf.ts`).
    */
   self: string | null
+  /** Dazu: wann sie angelegt wurde. Daran ist sie zu erkennen. */
+  born: string | null
 }
 
 export interface LegacyState {
@@ -55,7 +57,7 @@ export interface LegacyState {
   deletedEntries: { athlete_id: string; kind: 'diary' | 'workout' | 'decision' | 'meal'; entry_id: string; at: string }[]
 }
 
-export const EMPTY: SyncState = { lastSyncedAt: null, conflicts: [], pool: null, deleted: {}, legacy: null, halfway: false, self: null }
+export const EMPTY: SyncState = { lastSyncedAt: null, conflicts: [], pool: null, deleted: {}, legacy: null, halfway: false, self: null, born: null }
 
 const strings = (v: unknown): Record<string, string> =>
   typeof v === 'object' && v ? (Object.fromEntries(Object.entries(v).filter(([, x]) => typeof x === 'string')) as Record<string, string>) : {}
@@ -88,6 +90,7 @@ export function readSyncState(): SyncState {
       legacy: legacyOf(parsed),
       halfway: parsed.halfway === true,
       self: text(parsed.self),
+      born: text(parsed.born),
     }
   } catch {
     return EMPTY

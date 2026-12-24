@@ -230,7 +230,7 @@ export interface HealthSyncReport {
    * `locked`: am Konto gilt inzwischen ein anderer Schlüssel oder keiner.
    * `update_required`: der Server nimmt von dieser App-Fassung nichts mehr an.
    */
-  reason: null | 'unavailable' | 'not_signed_in' | 'locked' | 'failed' | 'other_account' | 'update_required'
+  reason: null | 'unavailable' | 'not_signed_in' | 'locked' | 'failed' | 'other_account' | 'update_required' | 'self_unknown'
 }
 
 const fail = (reason: HealthSyncReport['reason']): HealthSyncReport => ({ ok: false, pushed: 0, pulled: 0, unreadable: 0, reason })
@@ -299,7 +299,8 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
   claimStore(uid)
   // Abgemeldet oder alles gelöscht, während der Lauf wartet: dann rührt er nichts mehr an.
   const epoch = readEpoch() ?? renewEpoch()
-  if (!(await findSelf(supabase, uid))) return fail('failed')
+  const look = await findSelf(supabase, uid, read)
+  if (look !== 'ok') return fail(look === 'unsure' ? 'self_unknown' : 'failed')
   const people = standing()
   // Auch nicht, wenn inzwischen ein anderer Bestand hier liegt: dort heisst die erste Person gleich.
   const holds = () => readEpoch() === epoch && storedUser()?.id === uid && standing() === people

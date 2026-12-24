@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { generatePhrase, isCompletePhrase, normalizePhrase, type HealthKeys } from '@/lib/health/crypto'
 import { createHealthKey, dropHealthOnServer, keyState, resetHealthKey, syncHealthOnce, unlockHealthKey, type HealthSyncReport, type KeyState } from '@/lib/supabase/healthSync'
+import { selfUnknown } from '@/lib/supabase/healthSelf'
 import { retractShares } from '@/lib/supabase/shareRetraction'
 import { cn } from '@/lib/utils'
 import { MissingQuestion } from './MissingQuestion'
@@ -63,7 +64,8 @@ export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
       // Was der Abgleich an Freigaben beanstandet, geht gleich mit.
       void retractShares(syncTarget.read)
       if (r.reason === 'locked') refresh()
-      else if (!r.ok && r.reason) say(r.reason)
+      // Dass er ruht, steht schon da.
+      else if (!r.ok && r.reason && r.reason !== 'self_unknown') say(r.reason)
     })
 
   const say = (reason: string) => setError(reason === 'other_account' ? t('syncAttention.otherAccount') : reason === 'update_required' ? t('syncAttention.updateRequired') : t(`health.key.${reason === 'wrong_phrase' ? 'wrongPhrase' : reason === 'not_signed_in' ? 'signedOut' : reason === 'unavailable' ? 'unavailable' : 'failed'}`))
@@ -158,6 +160,11 @@ export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
 
         {state?.state === 'unlocked' && (
           <>
+            {selfUnknown() && (
+              <p role="status" className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]" data-testid="health-self-unknown">
+                {t('health.key.selfUnknown')}
+              </p>
+            )}
             <p className="flex items-center gap-2 text-ink">
               <ShieldCheck size={15} className="text-accent-text" aria-hidden />
               {t('health.key.unlocked')}

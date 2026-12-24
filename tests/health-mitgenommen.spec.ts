@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test'
 import { changeHealth, grantConsent, withdrawConsent } from '../src/domain/health'
-import { samePerson } from '../src/domain/samePerson'
 import { deriveKey, newSalt, type HealthKeys } from '../src/lib/health/crypto'
 import { generateEnvelopeKeys } from '../src/lib/health/envelope'
 import type { StoredAthlete, StoredLabEntry } from '../src/lib/store/localStore'
@@ -55,11 +54,11 @@ async function vorher(dort: StoredAthlete[]) {
   server.pools[TRAINER] = TRAINER
   const t = await Geraet.neu(server, storeOf(...dort), TRAINER)
   expect((await t.sync()).ok).toBe(true)
-  const mitnehmen = async () => {
+  const mitnehmen = async (...mehr: string[]) => {
     g.speicher.setItem('kydon.team.carry', 'carry')
     server.pools[USER] = TRAINER
     await wechsel(g)
-    expect(g.data.athletes.map((a) => a.name).sort()).toEqual([...dort.map((a) => a.name), 'Ada'].sort())
+    expect(g.data.athletes.map((a) => a.name).sort()).toEqual([...dort.map((a) => a.name), 'Ada', ...mehr].sort())
   }
   const zurueck = async (...geraete: Geraet[]) => {
     server.pools[USER] = USER
@@ -74,7 +73,7 @@ async function vorher(dort: StoredAthlete[]) {
 const eigeneZeilen = (server: KernServer) => [...new Set(server.health.filter((r) => !r.deleted_at).map((r) => String(r.athlete_id)))]
 /** Der Stand, wie ihn eine Fassung ohne das Merkmal hinterliess. */
 const ohneMerkmal = (g: Geraet) => {
-  const { self: _, ...state } = JSON.parse(g.speicher.getItem('kydon.sync.v1')!)
+  const { self: _, born: __, ...state } = JSON.parse(g.speicher.getItem('kydon.sync.v1')!)
   g.speicher.setItem('kydon.sync.v1', JSON.stringify(state))
 }
 
@@ -212,6 +211,80 @@ for (const [wie, dort] of LAGEN) {
       expect(await aufServer(server, key, 'adas')).toBe(false)
     })
 
+    test('im Team umbenannt: Das zweite Gerät erkennt sie, ihr Widerruf gilt, und zu Hause auch', async () => {
+      const { server, g, t, mitnehmen } = await vorher(dort())
+      const b = await neuesGeraet(server)
+      await wechsel(b)
+      await ok(b)
+      await mitnehmen()
+      await t.sync()
+      t.edit(wer(g).id, () => ({ name: 'Ada M.', workouts: [] }))
+      await t.sync()
+      await wechsel(b)
+      await ok(b)
+      expect(labs(b, 'Ada M.')).toEqual(['adas', 'zwei'])
+      await pause()
+      tut(b, (h) => withdrawConsent(h, 'lab', now()), 'Ada M.')
+      await ok(b)
+      for (const id of ['adas', 'zwei']) expect(await aufServer(server, key, id)).toBe(false)
+      server.pools[USER] = USER
+      for (const x of [b, g]) {
+        await wechsel(x)
+        await ok(x)
+        expect(x.data.athletes.map((a) => [a.id, a.health.labs])).toEqual([['athlete-1', []]])
+      }
+    })
+
+    test('ihr eigenes Dokument fehlt im Konto: Der Abgleich ruht, sagt es, rührt nichts an und läuft weiter, sobald sie feststeht', async () => {
+      const { server, g, mitnehmen } = await vorher(dort())
+      await mitnehmen()
+      const b = await neuesGeraet(server)
+      const eigenes = server.documents.filter((d) => d.owner_id === USER)
+      server.documents = server.documents.filter((d) => d.owner_id !== USER)
+      const zeilen = structuredClone(server.health)
+      await wechsel(b)
+      expect(b.k.nebenwege.selfUnknown()).toBe(true)
+      expect(await b.syncHealth(key)).toMatchObject({ ok: false, reason: 'self_unknown' })
+      expect(b.data.athletes.flatMap((a) => a.health.labs)).toEqual([])
+      expect(server.health).toEqual(zeilen)
+      server.documents.push(...eigenes)
+      await ok(b)
+      expect(b.k.nebenwege.selfUnknown()).toBe(false)
+      expect(labs(b)).toEqual(labs(g))
+      expect(labs(b)).toEqual(['adas', 'zwei'])
+    })
+
+    test('aus dem Team gelöscht, ihre Kennung hat jemand anderes: Sein Widerruf und seine Löschung lassen ihre Zeilen in Ruhe, auch auf dem zweiten Gerät', async () => {
+      const { server, g, t, mitnehmen, zurueck } = await vorher(dort())
+      await mitnehmen()
+      const b = await neuesGeraet(server)
+      await wechsel(b)
+      for (const x of [g, b]) await ok(x)
+      const { id } = wer(g)
+      await t.sync()
+      t.removeAthlete(id)
+      await t.sync()
+      const row = server.documents.find((d) => d.owner_id === TRAINER && d.athlete_id === id)!
+      server.stamp(Object.assign(row, { document: { ...(row.document as object), ...JSON.parse(JSON.stringify(person(id, 'Cem', { createdAt: '2026-10-01T07:00:00.000Z' }))) }, deleted_at: null }))
+      for (const x of [g, b]) {
+        await wechsel(x)
+        for (const c of x.conflicts) await x.decide(c, 'theirs')
+        await wechsel(x)
+        await ok(x)
+        const cem = x.data.athletes.find((a) => a.name === 'Cem')
+        expect(cem?.health.labs ?? []).toEqual([])
+        if (!cem) continue
+        tut(x, (h) => grantConsent(h, 'lab', now()), 'Cem')
+        await pause()
+        tut(x, (h) => withdrawConsent(h, 'lab', now()), 'Cem')
+        await ok(x)
+        for (const l of ['adas', 'zwei']) expect(await aufServer(server, key, l)).toBe(true)
+      }
+      expect([g, b].some((x) => x.data.athletes.some((a) => a.name === 'Cem'))).toBe(true)
+      await zurueck(g, b)
+      for (const x of [g, b]) expect(labs(x)).toEqual(['adas', 'zwei'])
+    })
+
     test('jemand löscht sie aus dem Team: Ihre Befunde im eigenen Konto bleiben', async () => {
       const { server, g, t, mitnehmen, zurueck } = await vorher(dort())
       await mitnehmen()
@@ -249,12 +322,14 @@ test('die Trainerin im selben Team: Einwilligung und Widerruf für sie lassen Ad
   expect(labs(g)).toEqual(['adas', 'zwei'])
 })
 
-test('dieselbe Person: gleich angelegt und gleicher Name, oder umbenannt mit einem gemeinsamen Eintrag', () => {
-  const a = ada()
-  expect(samePerson(a, { ...a, id: 'x' })).toBe(true)
-  expect(samePerson(a, { ...a, name: 'Ada M.' })).toBe(true)
-  expect(samePerson(a, { ...a, name: 'Bea', workouts: [] })).toBe(false)
-  expect(samePerson(a, { ...a, createdAt: '2026-11-03T08:15:00.123Z' })).toBe(false)
-  expect(samePerson(null, a)).toBe(false)
-  expect(samePerson({ name: 'Ada' }, { name: 'Ada' })).toBe(false)
+test('mit einer zweiten Person aus demselben Import ins Team: Das zweite Gerät verwechselt sie nicht', async () => {
+  const { server, g, mitnehmen } = await vorher([trainerin()])
+  // Im selben Augenblick angelegt wie Ada, aber unter einer eigenen Kennung.
+  g.speicher.setItem('kydon.data.v1', JSON.stringify({ ...g.data, athletes: [...g.data.athletes, person('eva', 'Eva', { createdAt: wer(g).createdAt })] }))
+  await wechsel(g)
+  await mitnehmen('Eva')
+  const b = await neuesGeraet(server)
+  await wechsel(b)
+  await ok(b)
+  expect([labs(b), labs(b, 'Eva'), labs(b, 'Trainerin')]).toEqual([['adas', 'zwei'], [], []])
 })
