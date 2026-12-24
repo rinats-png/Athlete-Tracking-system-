@@ -50,7 +50,7 @@ export function MeaningPanel({ result, rating }: { result: StoredResult; rating:
 
   return (
     <Panel className="lg:col-span-2">
-      <PanelHeader title={t('meaning.title')} subtitle={t('meaning.hint')} />
+      <PanelHeader title={t('meaning.title')} note={t('meaning.hint')} />
       <ol className="divide-y divide-line">
         {lines.map((line) => (
           <li key={line.key} className="px-4 py-3">

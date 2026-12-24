@@ -1111,7 +1111,18 @@
     "rangeAbove": "por encima del percentil {{percentile}}",
     "rangeBelow": "por debajo del percentil {{percentile}}",
     "rangeBetween": "entre los percentiles {{from}} y {{to}}",
-    "readByAi": "Valores leídos dos veces de la fuente por una IA, aún sin revisar por un especialista."
+    "readByAi": "Valores leídos dos veces de la fuente por una IA, aún sin revisar por un especialista.",
+    "viewLabel": "Vista",
+    "viewOwn": "Mi historial",
+    "viewAge": "Grupo de edad",
+    "viewSport": "Deporte",
+    "noChecked": "Todavía no hay una comparación verificada para esta vista.",
+    "howCompared": "¿Cómo se compara?",
+    "details": "Detalles",
+    "retestTitle": "Volver a medir",
+    "retestBody": "También puedes entrenar fuera de KYDON y añadir tu resultado más tarde.",
+    "errorBars": "Barras en los puntos: error de medición ±{{error}} %",
+    "measurement": "Sobre la medición"
   },
   "reminders": {
     "eyebrow": "Historial",

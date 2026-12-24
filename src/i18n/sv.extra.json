@@ -1111,7 +1111,18 @@
     "rangeAbove": "över percentil {{percentile}}",
     "rangeBelow": "under percentil {{percentile}}",
     "rangeBetween": "mellan percentil {{from}} och {{to}}",
-    "readByAi": "Värdena har lästs två gånger ur källan av en AI, ännu inte granskade av en fackperson."
+    "readByAi": "Värdena har lästs två gånger ur källan av en AI, ännu inte granskade av en fackperson.",
+    "viewLabel": "Vy",
+    "viewOwn": "Min historik",
+    "viewAge": "Åldersgrupp",
+    "viewSport": "Idrott",
+    "noChecked": "Det finns ännu ingen kontrollerad jämförelse för den här vyn.",
+    "howCompared": "Hur jämförs det?",
+    "details": "Detaljer",
+    "retestTitle": "Mät igen",
+    "retestBody": "Du kan också träna utanför KYDON och lägga till resultatet senare.",
+    "errorBars": "Staplar vid punkterna: mätfel ±{{error}} %",
+    "measurement": "Om mätningen"
   },
   "reminders": {
     "eyebrow": "Historik",
