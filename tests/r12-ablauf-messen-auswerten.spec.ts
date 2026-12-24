@@ -120,3 +120,20 @@ test.describe('Zusammenfassung nur ab drei Achsen (E05) und Datenlage (E11)', ()
     await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
   })
 })
+
+/**
+ * Gespeichert wird «12 Uhr» des Messtags. Wer vorher misst, darf in der
+ * Datenlage trotzdem sofort zählen (Kalendertag, nicht Uhrzeit).
+ */
+test.describe('Datenlage zählt die heutige Messung zu jeder Uhrzeit (E11)', () => {
+  test.use({ timezoneId: 'UTC' })
+  for (const uhr of ['00:30', '08:00', '13:00'])
+    test(`Messung um ${uhr} steht sofort in der Datenlage`, async ({ page }) => {
+      await page.clock.install({ time: new Date(`${new Date().toISOString().slice(0, 10)}T${uhr}:00Z`) })
+      await page.clock.resume()
+      await openGuest(page)
+      await messen(page, 'countermovement_jump', [40])
+      await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button', { name: 'Leistung' }).click()
+      await expect(page.getByTestId('perf-confidence')).toContainText(/Datenlage: 1 Tests? gemessen/)
+    })
+})

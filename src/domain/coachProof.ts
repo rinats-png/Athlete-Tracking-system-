@@ -143,8 +143,9 @@ export function coachProof(
   asOf: Date = new Date(),
   windowDays: number = PROOF_WINDOW_DAYS,
 ): CoachProof {
-  const to = asOf.getTime()
-  const from = to - windowDays * 86_400_000
+  const from = asOf.getTime() - windowDays * 86_400_000
+  // Bis Ende des heutigen Tages: gespeichert wird 12 Uhr des Messtags, auch wer früher misst zählt.
+  const to = new Date(asOf).setHours(23, 59, 59, 999)
   const names = athleteNames(athletes)
 
   const perAthlete: AthleteProof[] = teamRoster(athletes)
