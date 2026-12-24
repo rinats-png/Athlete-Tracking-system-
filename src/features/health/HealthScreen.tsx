@@ -1,6 +1,7 @@
+import { RowThumb } from '@/components/ui/Row'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Info } from 'lucide-react'
+import { ArrowRight, Info, Lock, ShieldCheck } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -62,7 +63,16 @@ export function HealthScreen() {
         </Panel>
       ) : (
         <div className="space-y-4">
-          <ConsentPanel />
+          <section className="panel mb-4 p-[18px]" data-testid="health-choice">
+            <RowThumb><Lock aria-hidden /></RowThumb>
+            <h2 className="mt-3 text-[19px] leading-snug font-bold">{t('health.choice.title')}</h2>
+            <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">{t('health.choice.body')}</p>
+            <Button variant="primary" size="md" className="mt-3 w-full" onClick={() => document.getElementById('health-consent')?.scrollIntoView({ block: 'start' })}>
+              {t('health.choice.go')}
+              <ShieldCheck size={16} aria-hidden />
+            </Button>
+          </section>
+          <div id="health-consent" className="scroll-mt-20"><ConsentPanel /></div>
           <KeyPanel />
           {hasConsent(health, 'lab') && <LabPanel />}
           {hasConsent(health, 'symptoms') && <SymptomPanel />}
