@@ -12,7 +12,7 @@ import { checkStore, claimStore } from '@/lib/supabase/storeClaim'
  * (domain/storeOwner.ts, mayClaim). Sonst gibt es hier keinen Knopf. Die Namen
  * stehen dabei, damit auf einem geteilten Gerät niemand blind bestätigt.
  */
-export function StoreOwnerNotice() {
+export function StoreOwnerNotice({ onClaim }: { onClaim?: () => void }) {
   const { t } = useTranslation()
   const { store } = useAppData()
   const [status, setStatus] = useState<Awaited<ReturnType<typeof checkStore>>>(null)
@@ -46,6 +46,7 @@ export function StoreOwnerNotice() {
           onClick={async () => {
             await claimStore(store)
             setStatus(await checkStore(store))
+            onClaim?.()
           }}
         >
           {t('storeOwner.confirm')}

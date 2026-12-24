@@ -8,6 +8,8 @@ import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
 import { categoryOf, healthRecords, mayLeave, mergeHealth, planHealthPush, type IncomingHealth, type RemoteHealthRow } from '@/lib/health/sync'
 import { consentFor, mergeConsents } from '@/domain/health'
+import { callHealth, erasedId, eraseHealth, eraseRows, pendingErasures, readErased, settleAllHealth, writeErased, type EraseResult } from './healthErase'
+import { openDeletions } from '@/lib/store/deletions'
 import type { StoredData, StoredHealthConsent } from '@/lib/store/localStore'
 
 /**
@@ -22,9 +24,8 @@ import type { StoredData, StoredHealthConsent } from '@/lib/store/localStore'
  * Server steht dort der HMAC davon. Sonst verriete schon die Tabelle, dass
  * jemand Körperfotos oder Zyklusdaten führt — selbst ein Datum nach Art. 9.
  * Weil ein HMAC nicht umkehrbar ist, reist die lokale Kennung IM Chiffrat
- * mit: verschlüsselt wird `{ e: Kennung, d: Datensatz }`. Auch ein Grabstein
- * behält deshalb seine Nutzlast — ohne sie wüsste kein zweites Gerät, was
- * gelöscht wurde.
+ * mit: verschlüsselt wird `{ e: Kennung, d: Datensatz }`. Ein Löschvermerk
+ * trägt nur noch die Kennung, nie den Inhalt (healthErase.ts).
  *
  * OHNE SCHLÜSSEL PASSIERT NICHTS. Kein Teilabgleich, kein «wir schieben schon
  * mal die Metadaten hoch». Wer die Phrase nicht eingegeben hat, gleicht
@@ -51,8 +52,8 @@ const STATE_KEY = 'kydon.health.sync.v1'
 export type KeyState =
   | { state: 'unavailable' }
   | { state: 'not_signed_in' }
-  /** Noch kein Schlüssel angelegt. */
-  | { state: 'none' }
+  /** Noch kein Schlüssel angelegt. `withdrawnAt`: Die Zweitschrift ist gelöscht und gesperrt, bis der Mensch sie wieder erlaubt. */
+  | { state: 'none'; withdrawnAt?: string }
   /** Auf dem Server liegt ein Salz, auf diesem Gerät kein Schlüssel. */
   | { state: 'locked'; salt: string }
   | { state: 'unlocked'; key: HealthKeys; userId: string }
@@ -61,6 +62,8 @@ interface Account {
   id: string
   salt: string | null
   verifier: string | null
+  /** Falsch: Die Zeile liess sich nicht lesen, das Fehlen des Salzes sagt nichts. */
+  known: boolean
 }
 
 async function account(): Promise<Account | null> {
@@ -69,12 +72,48 @@ async function account(): Promise<Account | null> {
   if (!supabase) return null
   const { data: auth } = await supabase.auth.getUser()
   if (!auth.user) return null
-  const { data } = await supabase.from('accounts').select('health_salt, health_verifier').eq('id', auth.user.id).maybeSingle()
+  const { data, error } = await supabase.from('accounts').select('health_salt, health_verifier').eq('id', auth.user.id).maybeSingle()
   return {
     id: auth.user.id,
+    known: !error,
     salt: typeof data?.health_salt === 'string' ? data.health_salt : null,
     verifier: typeof data?.health_verifier === 'string' ? data.health_verifier : null,
   }
+}
+
+/**
+ * Was der Server nach einem Widerruf nicht mehr annimmt: für '' das ganze
+ * Konto, sonst eine Person. Er überspringt solche Zeilen, ohne einen Fehler zu
+ * melden; darum fragt der Abgleich vorher. Null: Es liess sich nicht feststellen.
+ */
+async function serverLocks(supabase: NonNullable<Awaited<ReturnType<typeof getSupabase>>>): Promise<((athleteId: string) => string | null) | 'unsupported' | null> {
+  const { data, error } = await supabase.rpc('my_health_state')
+  if (error) return error.code === 'PGRST202' ? 'unsupported' : null
+  const list = (data as { withdrawals?: { athlete_id: string; withdrawn_at: string; lifted_at: string | null }[] } | null)?.withdrawals
+  if (!Array.isArray(list)) return null
+  const all = list.find((w) => w.athlete_id === '' && !w.lifted_at)?.withdrawn_at ?? null
+  // Dieselbe Regel wie `health_withdrawn_at`: Eine jüngere Erlaubnis für die Person geht vor.
+  return (athleteId) => {
+    const own = athleteId === '' ? undefined : list.find((w) => w.athlete_id === athleteId)
+    if (own && !own.lifted_at) return all && Date.parse(all) > Date.parse(own.withdrawn_at) ? all : own.withdrawn_at
+    return all && (!own?.lifted_at || Date.parse(all) > Date.parse(own.lifted_at)) ? all : null
+  }
+}
+
+/**
+ * Nach einem Widerruf wieder erlauben. Nur für das Anlegen eines neuen
+ * Schlüssels nach «Zweitschrift löschen», nie als eigener Knopf: Was vor dem
+ * Widerruf gelöscht wurde, hat danach keinen Vermerk mehr.
+ */
+export async function allowHealthAgain(locks: { athleteId: string; at: string }[]): Promise<boolean> {
+  const supabase = await getSupabase()
+  if (!supabase) return false
+  for (const l of locks) {
+    if ((await callHealth(supabase, 'allow_health', { p_athlete_id: l.athleteId || null, p_seen: l.at })).state !== 'ok') return false
+  }
+  // Der Server hat davon nichts mehr: Der nächste Abgleich schreibt alles neu.
+  writeHealthSyncedAt(null)
+  return true
 }
 
 /** Wo steht der Schlüssel gerade? Fragt Server und Gerät, in dieser Reihenfolge. */
@@ -82,13 +121,17 @@ export async function keyState(): Promise<KeyState> {
   if (!isSupabaseConfigured()) return { state: 'unavailable' }
   const acc = await account()
   if (!acc) return { state: 'not_signed_in' }
-  if (!acc.salt || !acc.verifier) return { state: 'none' }
+  if (!acc.salt || !acc.verifier) {
+    const supabase = await getSupabase()
+    const locks = supabase && (await serverLocks(supabase))
+    return { state: 'none', ...(locks && locks !== 'unsupported' && locks('') ? { withdrawnAt: locks('')! } : {}) }
+  }
   const key = await getHealthKey(acc.id)
   if (key && (await checkVerifier(key, acc.verifier))) return { state: 'unlocked', key, userId: acc.id }
   return { state: 'locked', salt: acc.salt }
 }
 
-export type KeyOutcome = { ok: true; key: HealthKeys } | { ok: false; reason: 'unavailable' | 'not_signed_in' | 'wrong_phrase' | 'exists' | 'team' | 'foreign' | 'unknown_store' | 'failed' }
+export type KeyOutcome = { ok: true; key: HealthKeys } | { ok: false; reason: 'unavailable' | 'not_signed_in' | 'wrong_phrase' | 'exists' | 'withdrawn' | 'team' | 'foreign' | 'unknown_store' | 'failed' }
 
 /**
  * Einen Schlüssel anlegen: Salz erzeugen, ableiten, Probe schreiben.
@@ -98,7 +141,7 @@ export type KeyOutcome = { ok: true; key: HealthKeys } | { ok: false; reason: 'u
  * wären damit unlesbar. Wer neu anfangen will, nimmt `resetHealthKey`, und
  * das verschlüsselt alles neu.
  */
-export async function createHealthKey(phrase: string): Promise<KeyOutcome> {
+export async function createHealthKey(phrase: string, seen?: string): Promise<KeyOutcome> {
   const acc = await account()
   if (!acc) return { ok: false, reason: isSupabaseConfigured() ? 'not_signed_in' : 'unavailable' }
   if (acc.salt && acc.verifier) return { ok: false, reason: 'exists' }
@@ -111,6 +154,10 @@ export async function createHealthKey(phrase: string): Promise<KeyOutcome> {
 
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, reason: 'unavailable' }
+  // Nach einem Widerruf nur, wenn der Mensch ihn gesehen hat: Der neue Schlüssel ist die neue Erlaubnis.
+  const locks = await serverLocks(supabase)
+  if (!locks) return { ok: false, reason: 'failed' }
+  if (locks !== 'unsupported' && locks('') && (!seen || !(await allowHealthAgain([{ athleteId: '', at: seen }])))) return { ok: false, reason: 'withdrawn' }
   const { error } = await supabase.from('accounts').update({ health_salt: salt, health_verifier: verifier }).eq('id', acc.id)
   if (error) return { ok: false, reason: 'failed' }
   await putHealthKey(acc.id, key)
@@ -182,15 +229,54 @@ export async function resetHealthKey(phrase: string): Promise<KeyOutcome> {
   return { ok: true, key }
 }
 
-/** Alle verschlüsselten Zeilen auf dem Server löschen — ohne Phrase möglich. */
-export async function dropHealthOnServer(): Promise<boolean> {
-  const acc = await account()
-  if (!acc) return false
+const DROP_KEY = 'kydon.health.drop'
+
+/** Für welches Konto die ganze Zweitschrift noch weg muss. */
+function pendingDrop(): string | null {
+  try {
+    return localStorage.getItem(DROP_KEY)
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Die ganze Zweitschrift löschen und widerrufen, samt Abschriften für Trainer.
+ * Ohne Phrase möglich. Der Server nimmt danach nichts mehr an, bis der Mensch
+ * einen neuen Schlüssel anlegt. Klappt es nicht, bleibt es vorgemerkt.
+ */
+export async function dropHealthOnServer(store: StoredData): Promise<boolean> {
   const supabase = await getSupabase()
-  if (!supabase) return false
-  const { error } = await supabase.from('health_entries').delete().eq('owner_id', acc.id)
+  const uid = (await supabase?.auth.getSession())?.data.session?.user.id
+  if (!supabase || !uid) return false
+  try {
+    localStorage.setItem(DROP_KEY, uid)
+  } catch {
+    /* Dann gilt es nur für diesen Versuch. */
+  }
+  const r = await callHealth(supabase, 'withdraw_health', { p_athlete_id: null })
+  if (r.state === 'failed') return false
+  if (r.state === 'unsupported') {
+    // Wie bisher unmittelbar. Alles auf einmal darf das Konto auch ohne die Funktion löschen.
+    for (const table of ['health_shares', 'health_entries']) {
+      const { error } = await supabase.from(table).delete().eq('owner_id', uid)
+      if (error) return false
+    }
+  }
+  // Nachgesehen, nicht geglaubt.
+  for (const table of ['health_shares', 'health_entries']) {
+    const { data, error } = await supabase.from(table).select('athlete_id').eq('owner_id', uid).limit(1)
+    if (error || (data ?? []).length > 0) return false
+  }
+  const { error } = await supabase.from('accounts').update({ health_salt: null, health_verifier: null }).eq('id', uid)
   if (error) return false
-  await supabase.from('accounts').update({ health_salt: null, health_verifier: null }).eq('id', acc.id)
+  try {
+    localStorage.removeItem(DROP_KEY)
+  } catch {
+    /* Ein zweites Mal schadet nicht. */
+  }
+  // Offene Löschungen und Widerrufe dieses Bestands sind damit vollzogen.
+  if (!(await blockedStore(supabase, uid))) settleAllHealth(uid, store)
   writeHealthSyncedAt(null)
   return true
 }
@@ -215,6 +301,38 @@ function writeHealthSyncedAt(at: string | null, withheld: string[] = [], absent:
   }
 }
 
+export type EraseNow = { pending: number; state: 'idle' | EraseResult['state'] | 'offline' | 'blocked'; erased: number; shares: number }
+
+/**
+ * Löschungen und Widerrufe gleich vollziehen, ohne sonst etwas zu übertragen.
+ * Ruft der Gesundheitsbereich nach jeder Änderung auf.
+ */
+export async function eraseHealthNow(store: StoredData): Promise<EraseNow | null> {
+  if (!isSupabaseConfigured()) return null
+  const supabase = await getSupabase()
+  const uid = (await supabase?.auth.getSession())?.data.session?.user.id
+  if (!supabase || !uid) return null
+  const drop = pendingDrop() === uid
+  if (drop && (await dropHealthOnServer(store).catch(() => false))) return { pending: 0, state: 'done', erased: 0, shares: 0 }
+  const pending = pendingErasures(uid, store) + (drop ? 1 : 0)
+  if (drop) return { pending, state: 'offline', erased: 0, shares: 0 }
+  const idle = { pending, erased: 0, shares: 0 }
+  if (pending === 0) return { ...idle, state: 'idle' }
+  const acc = await account().catch(() => null)
+  if (!acc) return { ...idle, state: 'offline' }
+  const blocked = await blockedStore(supabase, uid)
+  if (blocked) return { ...idle, state: blocked === 'failed' ? 'offline' : 'blocked' }
+  const stored = acc.salt && acc.verifier ? await getHealthKey(uid) : null
+  const key = stored && acc.verifier && (await checkVerifier(stored, acc.verifier)) ? stored : null
+  const r = await eraseHealth(supabase, uid, store, key)
+  if (r.state === 'locked' && acc.known && !acc.salt) {
+    // Nie eine Zweitschrift angelegt oder sie schon gelöscht: Dort liegt nichts.
+    settleAllHealth(uid, store)
+    return { pending: 0, state: r.shares > 0 ? 'done' : 'idle', erased: 0, shares: r.shares }
+  }
+  return { pending: pendingErasures(uid, store), state: r.state, erased: r.erased, shares: r.shares }
+}
+
 export interface HealthSyncReport {
   ok: boolean
   pushed: number
@@ -223,10 +341,15 @@ export interface HealthSyncReport {
   unreadable: number
   /** Einträge ohne gültige Einwilligung — auf dem Gerät geblieben. */
   withheld: number
-  reason: null | 'unavailable' | 'not_signed_in' | 'locked' | 'team' | 'foreign' | 'unknown_store' | 'failed'
+  /** Vom Server nach einem Widerruf gesperrt, mit dessen Zeitpunkt. '' = ganzes Konto. */
+  locks: { athleteId: string; at: string }[]
+  /** Auf dem Server gelöschte Einträge und entfernte Abschriften für Trainer. */
+  erased: number
+  shares: number
+  reason: null | 'unavailable' | 'not_signed_in' | 'withdrawn' | 'locked' | 'team' | 'foreign' | 'unknown_store' | 'failed'
 }
 
-const fail = (reason: HealthSyncReport['reason']): HealthSyncReport => ({ ok: false, pushed: 0, pulled: 0, unreadable: 0, withheld: 0, reason })
+const fail = (reason: HealthSyncReport['reason']): HealthSyncReport => ({ ok: false, pushed: 0, pulled: 0, unreadable: 0, withheld: 0, erased: 0, shares: 0, locks: [], reason })
 
 /**
  * Einmal abgleichen — holen, einarbeiten, schreiben.
@@ -246,6 +369,24 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   // Vor dem ersten Holen: weder lesen noch schreiben.
   const blocked = await blockedStore(supabase, uid)
   if (blocked) return fail(blocked)
+
+  // Vor dem Holen, sonst käme das hier Gelöschte gleich wieder herein.
+  const erasure = await eraseHealth(supabase, uid, store, key)
+  if (erasure.state !== 'done' && erasure.state !== 'unsupported') return { ...fail('failed'), erased: erasure.erased, shares: erasure.shares }
+  let erased = erasure.erased
+  // Kennt der Server die Funktion nicht, stehen Löschungen noch aus: Sie kommen trotzdem nicht wieder herein.
+  const waitingMarks = openDeletions(uid, store)
+
+  const serverLock = await serverLocks(supabase)
+  if (!serverLock) return { ...fail('failed'), erased, shares: erasure.shares }
+  const lockOf = (id: string) => (serverLock === 'unsupported' ? null : serverLock(id))
+  if (lockOf('')) return { ...fail('withdrawn'), erased, shares: erasure.shares, locks: [{ athleteId: '', at: lockOf('')! }] }
+  const locks = store.athletes.flatMap((a) => (lockOf(a.id) ? [{ athleteId: a.id, at: lockOf(a.id)! }] : []))
+
+  // Löschvermerke vor dem Holen gelesen: Was danach dazukommt, gilt hier noch nicht als gesehen.
+  const { data: tombs, error: tombError } = await supabase.from('health_entries').select('athlete_id, entry_id').eq('owner_id', uid).gt('deleted_at', '1970-01-01')
+  if (tombError) return { ...fail('failed'), erased, shares: erasure.shares }
+  const buried = new Set((tombs ?? []).map((r: { athlete_id: string; entry_id: string }) => `${r.athlete_id}/${r.entry_id}`))
 
   const { at: since, withheld: before, caughtUp, absent } = readHealthState()
   const here = (id: string) => store.athletes.some((a) => a.id === id)
@@ -297,6 +438,8 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   for (const row of [...missed, ...remote.filter((r) => !r.device_id || r.device_id !== device)]) {
     const plain = await decryptJson(key, row.payload)
     const envelope = plain as { e?: unknown; d?: unknown } | null
+    // Ein ganz geleerter Vermerk nennt nicht einmal die Kennung: kein Schaden.
+    if (row.deleted_at && row.payload === 'v1.') continue
     if (!envelope || typeof envelope.e !== 'string') {
       // Ein fremder Schlüssel oder ein beschädigter Block. Nicht abbrechen:
       // die übrigen Zeilen sind davon unberührt, und der Bildschirm nennt
@@ -331,22 +474,40 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
     // Was widerrufen ist, kommt nicht vom Server zurück: Der Widerruf hat es hier gelöscht.
     const athlete = store.athletes.find((a) => a.id === athleteId)
     const health = athlete && mergeHealth(athlete, incoming.filter((r) => r.entryId === 'meta')).athlete.health
+    const erasedHere = readErased()
+    const entriesHere = new Set(athlete ? healthRecords(athlete).map((r) => r.entryId) : [])
     const allowed = incoming.filter((r) => {
       const category = categoryOf(r.entryId)
+      if (waitingMarks.some((m) => m.a === athleteId && m.k === r.entryId)) return false
+      // Hier gelöscht und danach neu erfasst: Der eigene Vermerk nimmt es nicht wieder weg.
+      if (r.deleted && entriesHere.has(r.entryId) && erasedHere.includes(erasedId(uid, athleteId, r.entryId))) return false
       if (late.has(r) && (!category || own.some((c) => c.category === category))) return false
       return r.deleted || !health || !category || consentFor(health, category).state !== 'withdrawn'
     })
+    // Von einem Gerät, das den Widerruf noch nicht kannte: Es gehört auch dort nicht mehr hin.
+    for (const category of new Set(incoming.map((r) => categoryOf(r.entryId)))) {
+      if (!health || !category || consentFor(health, category).state !== 'withdrawn') continue
+      const rows = incoming.filter((r) => !r.deleted && categoryOf(r.entryId) === category)
+      if (rows.length === 0) continue
+      const r = await eraseRows(supabase, key, athleteId, rows, 'withdrawn', category)
+      erased += r.erased
+      if (r.state === 'failed') return { ...fail('failed'), erased, shares: erasure.shares }
+    }
     byAthlete.set(athleteId, allowed)
     pulled += onMerge(athleteId, allowed)
   }
 
+  const stop = (): HealthSyncReport => ({ ok: false, pushed, pulled, unreadable, withheld, erased, shares: erasure.shares, locks, reason: 'failed' })
+
   // --- 3. Schreiben ---------------------------------------------------------
-  for (const athlete of store.athletes) {
+  // Auf einem anderen Gerät gelöschte Personen: Bis der Mensch hier entschieden hat, geht nichts wieder hinauf.
+  const { gone } = readSyncState()
+  for (const athlete of store.athletes.filter((a) => !gone.includes(a.id) && !locks.some((l) => l.athleteId === a.id))) {
     const merged = mergeHealth(athlete, byAthlete.get(athlete.id) ?? []).athlete
     const records = []
     for (const record of healthRecords(merged)) {
       const remoteId = await opaqueId(key, record.entryId)
-      if (!remoteId) return { ok: false, pushed, pulled, unreadable, withheld, reason: 'failed' }
+      if (!remoteId) return stop()
       records.push({ ...record, remoteId })
     }
     const plan = planHealthPush(records, remote, athlete.id, since)
@@ -368,25 +529,22 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
         continue
       }
       const payload = await encryptJson(key, { e: record.entryId, d: record.data })
-      if (!payload) return { ok: false, pushed, pulled, unreadable, withheld, reason: 'failed' }
+      if (!payload) return stop()
       batch.push({ owner_id: uid, athlete_id: athlete.id, entry_id: record.remoteId ?? record.entryId, payload, device_id: device, deleted_at: null })
     }
-    for (let i = 0; i < batch.length; i += 100) {
-      const { error: upsertError } = await supabase.from('health_entries').upsert(batch.slice(i, i + 100), { onConflict: 'owner_id,athlete_id,entry_id' })
-      if (upsertError) return { ok: false, pushed, pulled, unreadable, withheld, reason: 'failed' }
-      pushed += Math.min(100, batch.length - i)
+    // Neu erfasst unter einer Kennung, die auf dem Server als gelöscht steht (manche heissen nach dem Tag).
+    const reentered = batch.map((r) => r.entry_id).filter((id) => buried.has(`${athlete.id}/${id}`))
+    if (reentered.length > 0) {
+      if ((await callHealth(supabase, 'reopen_health_entries', { p_athlete_id: athlete.id, p_ids: reentered })).state === 'failed') return stop()
+      const back = records.filter((r) => reentered.includes(r.remoteId)).map((r) => erasedId(uid, athlete.id, r.entryId))
+      writeErased(readErased().filter((id) => !back.includes(id)))
     }
-    for (const entryId of plan.tombstones) {
-      const { error: tombError } = await supabase
-        .from('health_entries')
-        // Auch der Grabstein braucht eine Nutzlast, die der Form genügt —
-        // der Inhalt ist bedeutungslos, die Zeile ist die Nachricht.
-        .update({ deleted_at: new Date().toISOString(), device_id: device })
-        .eq('owner_id', uid)
-        .eq('athlete_id', athlete.id)
-        .eq('entry_id', entryId)
-      if (tombError) return { ok: false, pushed, pulled, unreadable, withheld, reason: 'failed' }
-      pushed += 1
+    for (let i = 0; i < batch.length; i += 100) {
+      const part = batch.slice(i, i + 100)
+      const { data: written, error: upsertError } = await supabase.from('health_entries').upsert(part, { onConflict: 'owner_id,athlete_id,entry_id' }).select('entry_id')
+      pushed += written?.length ?? 0
+      // Der Server überspringt Gesperrtes ohne Fehler. Was er nicht bestätigt, gilt nicht als hochgeladen.
+      if (upsertError || (written?.length ?? 0) < part.length) return stop()
     }
   }
 
@@ -400,5 +558,5 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   const waiting = new Set([...absent, ...remote.filter((r) => !r.deleted_at).map((r) => r.athlete_id)])
   writeHealthSyncedAt(newest?.updated_at ?? since, later, [...waiting].filter((id) => !here(id)))
 
-  return { ok: true, pushed, pulled, unreadable, withheld, reason: null }
+  return { ok: true, pushed, pulled, unreadable, withheld, erased, shares: erasure.shares, locks, reason: null }
 }

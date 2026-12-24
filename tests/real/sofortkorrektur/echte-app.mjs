@@ -19,6 +19,9 @@ const SERVER = 'kydon-pruefung-platzhalter.supabase.co'
 const an = (n) => !process.env.NUR || process.env.NUR.split(',').includes(n)
 const sql = (q) => execFileSync('docker', ['exec', '-i', 'nps_db', 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-Atq'], { input: q }).toString().trim()
 
+/** Liegt 20261224130000_health_delete_withdraw.sql auf diesem Stapel? */
+const MIT = sql("select to_regprocedure('public.delete_health_entries(text,jsonb,text,text)') is not null") === 't'
+
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' }
 const statisch = http.createServer((req, res) => {
   const wurzel = /fassung=alt/.test(req.headers.cookie ?? '') ? ALT : NEU
@@ -126,10 +129,13 @@ const person = (name) => (a) => { a.name = name; a.profile.birthDate = '1990-01-
 /** Eindeutige Kennung statt «athlete-1», das jedes frische Gerät selbst trägt (Abschnitt 8). */
 const kennung = (id) => (p, s) => { if (s.activeAthleteId === p.id) s.activeAthleteId = id; p.id = id }
 const symptom = (id, note) => ({ id, day: '2026-12-01', items: [], note, createdAt: jetzt(), updatedAt: jetzt() })
+/** Der Knopf heisst erst wieder so und ist frei, wenn der Abgleich fertig ist; auf einem ausgelasteten Rechner dauert das. */
+const fertig = (g) => g.page.waitForFunction(() => [...document.querySelectorAll('button')].some((b) => /Jetzt abgleichen/i.test(b.textContent) && !b.disabled), null, { timeout: 30_000 }).catch(() => {})
 async function abgleichen(g) {
   await g.page.goto('/profil')
   await g.page.getByRole('button', { name: 'Jetzt abgleichen' }).first().click({ timeout: 20_000 })
   await g.page.waitForTimeout(2500)
+  await fertig(g)
 }
 const feld = (g) => g.page.getByTestId('health-key')
 async function gesundheit(g) { await g.page.goto('/gesundheit'); await feld(g).waitFor({ timeout: 20_000 }); await g.page.waitForTimeout(1500) }
@@ -152,6 +158,7 @@ async function gesundheitAbgleichen(g) {
   await gesundheit(g)
   await feld(g).getByRole('button', { name: 'Jetzt abgleichen' }).click()
   await g.page.waitForTimeout(2500)
+  await fertig(g)
   return feld(g).innerText()
 }
 async function einwilligen(g, kategorie) {
@@ -168,6 +175,7 @@ async function widerrufen(g, kategorie) {
 }
 const gilt = async (g, kategorie) => { const c = (await bestand(g)).athletes[0].health.consents.find((x) => x.category === kategorie); return Boolean(c && c.grantedAt && !c.withdrawnAt) }
 const zeilen = (tabelle, k) => Number(sql(`select count(*) from public.${tabelle} where owner_id='${k.id}'`))
+const lebend = (tabelle, k) => Number(sql(`select count(*) from public.${tabelle} where owner_id='${k.id}' and deleted_at is null`))
 const allesVon = (k) => ['athlete_documents', 'athlete_series', 'health_entries', 'health_shares', 'shared_checkins'].map((t) => zeilen(t, k))
 const hinweis = (g) => g.page.getByTestId('store-owner').first()
 const knopf = (g) => hinweis(g).getByRole('button', { name: 'Ja, das sind meine Daten' })
@@ -227,8 +235,7 @@ await abschnitt('2', 'Gesundheits-Zweitschrift, Widerruf, Uhr', async () => {
   await widerrufen(eins, 'lab')
   for (const g of [eins, zwei, eins]) await gesundheitAbgleichen(g)
   pruefe('beide Widerrufe gelten auf beiden Geräten', [await gilt(eins, 'symptoms'), await gilt(eins, 'lab'), await gilt(zwei, 'symptoms'), await gilt(zwei, 'lab')], [false, false, false, false])
-  pruefe('der Text sagt, dass die Zweitschrift bleibt', /bleibt dort, bis du die Zweitschrift löschst/.test(await eins.page.getByTestId('consent-symptoms').innerText()), true)
-  console.log(`       (Rest R1: Zeilen in health_entries nach dem Widerruf: ${zeilen('health_entries', a)})`)
+  pruefe('nach beiden Widerrufen liegt nur noch der Einwilligungsstand unter den lebenden Zeilen', lebend('health_entries', a), 1)
   await einwilligen(eins, 'symptoms')
   for (const g of [eins, zwei]) await gesundheitAbgleichen(g)
   pruefe('neue Einwilligung gilt auf beiden', [await gilt(eins, 'symptoms'), await gilt(zwei, 'symptoms')], [true, true])
@@ -589,6 +596,249 @@ await abschnitt('11', 'Der letzte Eintrag eines namenlosen Athleten gelöscht', 
     await abgleichen(eins)
     befund(`${alt ? 'ausgeliefert' : 'neu'}: gelöscht bleibt hier gelöscht`, [zeilen('athlete_documents', a), (await bestand(eins)).athletes[0].biometrics.length], [1, 0])
   }
+})
+
+/** Eine Laborzeile, wie sie der Bildschirm anlegt; dort hat jede ihren eigenen Knopf «Löschen». */
+const labor = (id, value) => ({ id, marker: 'ferritin', day: '2026-12-01', value, unit: 'µg/l', createdAt: jetzt(), updatedAt: jetzt() })
+const einheit = (id, title) => ({ id, day: '2026-12-01', title, exercises: [], durationMin: 60, rpe: 5, createdAt: jetzt(), updatedAt: jetzt() })
+const status = (g) => g.page.getByTestId('erase-status')
+
+await abschnitt('12', 'Löschung und Widerruf auf dem Server, jede für sich', async () => {
+  for (const alt of ALT ? [false, true] : [false]) {
+    const app = alt ? 'ausgeliefert' : 'neu'
+    const melde = alt ? befund : pruefe
+    const a = await konto('A')
+    const t = await konto('T')
+    const g = await geraet({ alt })
+    await anmelden(g, a)
+    await aendern(g, (p, s) => { person('Person A')(p); kennung('person-a')(p, s) })
+    for (const k of ['lab', 'symptoms']) await einwilligen(g, k)
+    await aendern(g, (p) => { p.health.labs = [labor('l1', 41), labor('l2', 42)]; p.health.symptoms = [symptom('s1', 'geheim')]; p.workouts = [einheit('w1', 'Erste'), einheit('w2', 'Zweite')] })
+    await abgleichen(g)
+    const phrase = await schluesselAnlegen(g)
+    await gesundheitAbgleichen(g)
+    pruefe(`${app}: Ausgang`, [lebend('athlete_series', a), lebend('health_entries', a)], [2, 4])
+    // Eine Abschrift je Kategorie, wie sie eine Freigabe hinterlässt.
+    for (const k of ['lab', 'symptoms']) sql(`insert into public.health_shares(owner_id, coach_id, athlete_id, category, envelope, payload) values ('${a.id}','${t.id}','person-a','${k}','v1.${'a'.repeat(400)}','v1.${'a'.repeat(60)}')`)
+    const zwei = await geraet({ alt, extra: { 'kydon.device': 'zweites' } })
+    await anmelden(zwei, a)
+    await aendern(zwei, (p) => { p.profile.onboardingCompletedAt = jetzt() })
+    await abgleichen(zwei)
+    await entsperren(zwei, phrase)
+    await gesundheitAbgleichen(zwei)
+
+    // Löschung über den Bildschirm.
+    await g.page.goto('/training')
+    await g.page.getByRole('button', { name: 'Löschen: Erste' }).click({ timeout: 20_000 })
+    await abgleichen(g)
+    melde(`${app}: gelöschte Einheit: Zeile ohne Inhalt und ohne Tag`, sql(`select payload::text||' '||day||' '||(deleted_at is not null) from public.athlete_series where owner_id='${a.id}' and entry_id='w1'`), '{} 1970-01-01 true')
+    await gesundheit(g)
+    const groesse = sql(`select max(length(payload)) from public.health_entries where owner_id='${a.id}'`)
+    await g.page.getByTestId('lab-ferritin').getByRole('button').first().click()
+    await g.page.getByTestId('lab-ferritin').getByRole('button', { name: 'Löschen', exact: true }).first().click()
+    await g.page.waitForTimeout(3500)
+    if (alt) await gesundheitAbgleichen(g)
+    melde(`${app}: gelöschter Laborwert ohne weiteren Knopfdruck vom Server, Abschrift «lab» weg, «symptoms» bleibt`, [lebend('health_entries', a), sql(`select string_agg(category, ',') from public.health_shares where owner_id='${a.id}'`)], [3, 'symptoms'])
+    pruefe(`${app}: die Einwilligung gilt nach der Löschung weiter`, await gilt(g, 'lab'), true)
+    if (!alt) {
+      pruefe('die App sagt es erst nach der Bestätigung des Servers', /Auf dem Server gelöscht: 1/.test(await status(g).innerText()), true)
+      console.log(`       (längste Zeile vorher ${groesse}, Löschvermerk ${sql(`select max(length(payload)) from public.health_entries where owner_id='${a.id}' and deleted_at is not null`)} Zeichen)`)
+    }
+
+    // Widerruf: Gerät zwei hat einen Eintrag, den Gerät eins nie sah.
+    await aendern(zwei, (_p, s) => { s.athletes.find((x) => x.name === 'Person A').health.symptoms.push(symptom('nur-dort', 'geheim-zwei')) })
+    await gesundheitAbgleichen(zwei)
+    const text = async (x) => (await status(x).count()) ? status(x).innerText() : ''
+    await widerrufen(g, 'symptoms')
+    await g.page.waitForTimeout(3500)
+    if (alt) await gesundheitAbgleichen(g)
+    melde(`${app}: nach dem Widerruf bleiben nur Laborwert und Einwilligungsstand, keine Abschrift`, [lebend('health_entries', a), zeilen('health_shares', a)], [2, 0])
+    if (!alt && MIT) pruefe('der Server führt beides getrennt', sql(`select string_agg(reason||' '||entries||' '||shares, ', ' order by at) from public.health_deletions where owner_id='${a.id}' and entries > 0`), 'deleted 1 1, withdrawn 1 1, withdrawn 1 0')
+    if (!alt) pruefe('nichts steht mehr aus', /Noch nicht/.test(await text(g)), false)
+    await abgleichen(zwei)
+    await gesundheitAbgleichen(zwei)
+    const auf2 = (await bestand(zwei)).athletes.find((x) => x.name === 'Person A')
+    melde(`${app}: das zweite Gerät folgt`, [auf2.workouts.map((w) => w.id), auf2.health.labs.length, auf2.health.symptoms.length], [['w2'], 1, 0])
+
+    // «Alle Daten löschen» holt Gelöschtes nicht zurück.
+    await g.page.goto('/profil')
+    await g.page.getByRole('button', { name: 'Alle Daten löschen' }).click()
+    await g.page.getByRole('button', { name: 'Ja, löschen' }).click()
+    await g.page.waitForTimeout(800)
+    await aendern(g, (p) => { p.profile.onboardingCompletedAt = jetzt() })
+    await abgleichen(g)
+    await gesundheitAbgleichen(g)
+    const wieder = (await bestand(g)).athletes.find((x) => x.name === 'Person A')
+    melde(`${app}: nach «Alle Daten löschen» kommt nur Ungelöschtes zurück`, [wieder?.workouts.map((w) => w.id), wieder?.health.labs.length, wieder?.health.symptoms.length], [['w2'], 1, 0])
+    pruefe(`${app}: keine Seitenfehler`, [...g.fehler, ...zwei.fehler], [])
+  }
+})
+
+await abschnitt('13', 'Ohne Verbindung und ohne Phrase, eine Person, der ganze Serverstand', async () => {
+  const a = await konto('A')
+  const g = await geraet()
+  await anmelden(g, a)
+  await aendern(g, (p, s) => { person('Person A')(p); kennung('person-a')(p, s); p.workouts = [einheit('w1', 'Erste')]; const b = structuredClone(p); person('Person B')(b); b.id = 'person-b'; s.athletes.push(b); s.role = 'coach' })
+  await einwilligen(g, 'symptoms')
+  await aendern(g, (p) => { p.health.symptoms = [symptom('s1', 'geheim')] })
+  await abgleichen(g)
+  await schluesselAnlegen(g)
+  await gesundheitAbgleichen(g)
+  const zwei = await geraet()
+  await anmelden(zwei, a)
+  await aendern(zwei, (p) => { p.profile.onboardingCompletedAt = jetzt() })
+  await abgleichen(zwei)
+  // Ohne Netz widerrufen: sichtbar offen, übersteht den Neustart, wird nachgeholt.
+  await gesundheit(g)
+  await g.context.setOffline(true)
+  const z = g.page.getByTestId('consent-symptoms')
+  await z.getByRole('button', { name: 'Widerrufen', exact: true }).click()
+  await z.getByRole('button', { name: 'Widerrufen und löschen' }).click()
+  await status(g).getByText('Noch nicht auf dem Server gelöscht').waitFor({ timeout: 30_000 })
+  const vorher = lebend('health_entries', a)
+  await g.context.setOffline(false)
+  await gesundheit(g)
+  await g.page.waitForTimeout(3000)
+  pruefe('Widerruf ohne Netz: offen angezeigt, nach der Rückkehr vollzogen', [vorher > lebend('health_entries', a), await status(g).getByText('Noch nicht auf dem Server gelöscht').count()], [true, 0])
+  // Eine Person löschen.
+  await g.page.goto('/profil')
+  await g.page.getByRole('button', { name: 'Athlet löschen' }).first().click({ timeout: 20_000 })
+  await g.page.getByRole('button', { name: /^(Endgültig löschen|Ja, löschen|Löschen)$/ }).last().click()
+  await abgleichen(g)
+  const je = (t) => sql(`select coalesce(string_agg(distinct athlete_id, ','), '') from public.${t} where owner_id='${a.id}'`)
+  const weg = (await bestand(g)).athletes[0].id === 'person-b' ? 'person-a' : 'person-b'
+  for (let i = 0; i < 20 && je('athlete_documents').includes(weg); i++) await g.page.waitForTimeout(500) // der Rechner ist manchmal langsam
+  pruefe('gelöschte Person: Dokument und Zeitreihen weg, Gesundheit weg oder nur noch Vermerk ohne Inhalt', [...['athlete_documents', 'athlete_series'].map((t) => je(t).includes(weg)), Number(sql(`select count(*) from public.health_entries where owner_id='${a.id}' and athlete_id='${weg}' and (deleted_at is null or length(payload) > 120)`))], [false, false, 0])
+  await abgleichen(zwei)
+  pruefe('anderes Gerät: fragt, lädt nicht wieder hoch', [await zwei.page.getByTestId('sync-gone').count(), je('athlete_documents').includes(weg), (await bestand(zwei)).athletes.some((x) => x.id === weg)], [1, false, true])
+  await zwei.page.getByRole('button', { name: 'Auch hier löschen' }).click()
+  await zwei.page.waitForTimeout(500)
+  await abgleichen(zwei)
+  pruefe('«Auch hier löschen»', [await zwei.page.getByTestId('sync-gone').count(), (await bestand(zwei)).athletes.some((x) => x.id === weg)], [0, false])
+  // Ausschalten ist Widerruf, nicht Löschung.
+  const stand = [zeilen('athlete_documents', a), zeilen('athlete_series', a)]
+  await g.page.goto('/profil')
+  await g.page.getByRole('button', { name: 'Synchronisierung ausschalten' }).or(g.page.getByRole('button', { name: 'Ausschalten' })).first().click()
+  g.geschrieben.length = 0
+  await g.page.goto('/heute').catch(() => {})
+  await g.page.waitForTimeout(1500)
+  pruefe('ausgeschaltet: nichts geht hinaus, der Serverstand bleibt', [g.geschrieben, zeilen('athlete_documents', a), zeilen('athlete_series', a)], [[], ...stand])
+  await g.page.goto('/profil')
+  await g.page.getByRole('button', { name: 'Serverstand löschen' }).click()
+  await g.page.getByRole('button', { name: 'Vom Server löschen' }).click()
+  await g.page.getByText('Der Serverstand ist gelöscht.').waitFor({ timeout: 20_000 })
+  pruefe('«Serverstand löschen»: Server leer, Gerät unverändert', [zeilen('athlete_documents', a), zeilen('athlete_series', a), (await bestand(g)).athletes.length], [0, 0, 1])
+  pruefe('keine Seitenfehler', [...g.fehler, ...zwei.fehler], [])
+})
+
+await abschnitt('14', 'Geführter Erstabgleich ohne Dateien', async () => {
+  const a = await konto('A')
+  const g = await geraet({ extra: { 'kydon.sync.enabled': '' } })
+  await anmelden(g, a)
+  await aendern(g, (p, s) => { person('Person A')(p); kennung('person-a')(p, s) })
+  await g.page.goto('/profil')
+  const karte = g.page.getByTestId('first-sync')
+  await karte.getByText('In deinem Konto auf dem Server liegt noch nichts.').waitFor({ timeout: 20_000 })
+  pruefe('neues Konto: zeigt, was hier liegt; vor dem Knopf geht nichts hinaus', [/Person A/.test(await karte.innerText()), allesVon(a)], [true, [0, 0, 0, 0, 0]])
+  await g.page.getByRole('button', { name: 'Ersten Abgleich starten' }).click()
+  await g.page.waitForTimeout(3000)
+  pruefe('ein Knopf genügt', [zeilen('athlete_documents', a), await karte.count()], [1, 0])
+  const zwei = await geraet({ extra: { 'kydon.sync.enabled': '' } })
+  await anmelden(zwei, a)
+  await aendern(zwei, (p) => { p.profile.onboardingCompletedAt = jetzt() })
+  await zwei.page.goto('/profil')
+  await zwei.page.getByText('In deinem Konto auf dem Server: Person A').waitFor({ timeout: 20_000 })
+  await zwei.page.getByRole('button', { name: 'Ersten Abgleich starten' }).click()
+  await zwei.page.waitForTimeout(3000)
+  pruefe('zweites Gerät: nennt und holt den Serverstand', (await bestand(zwei)).athletes.map((x) => x.name), ['Person A'])
+  // Löschen steht nicht hinter der Bezahlstufe.
+  await zwei.page.evaluate(() => localStorage.setItem('kydon.billing.mode', 'on'))
+  await zwei.page.goto('/profil')
+  const vorStufe = await zwei.page.getByRole('button', { name: 'Jetzt abgleichen' }).count()
+  await zwei.page.getByRole('button', { name: 'Serverstand löschen' }).click({ timeout: 20_000 })
+  await zwei.page.getByRole('button', { name: 'Vom Server löschen' }).click()
+  await zwei.page.getByText('Der Serverstand ist gelöscht.').waitFor({ timeout: 20_000 })
+  pruefe('ohne passende Stufe: kein Abgleich, aber Löschen geht', [vorStufe, zeilen('athlete_documents', a)], [0, 0])
+  // Fremder Bestand: keine Karte, nichts übertragen.
+  const b = await konto('B')
+  await abmelden(g)
+  await anmelden(g, b)
+  await g.page.goto('/profil')
+  await hinweis(g).waitFor({ timeout: 20_000 })
+  await g.page.waitForTimeout(1500)
+  pruefe('fremder Bestand: kein Erstabgleich angeboten, nichts übertragen', [await karte.count(), await g.page.getByRole('button', { name: 'Ersten Abgleich starten' }).count(), allesVon(b)], [0, 0, [0, 0, 0, 0, 0]])
+  pruefe('keine Seitenfehler', [...g.fehler, ...zwei.fehler], [])
+})
+
+if (MIT) await abschnitt('15', 'Die ganze Zweitschrift: gelöscht, gesperrt, wieder erlaubt; ein Eintrag neu erfasst', async () => {
+  const a = await konto('A')
+  const g = await geraet()
+  await anmelden(g, a)
+  await aendern(g, (p, s) => { person('Person A')(p); kennung('person-a')(p, s) })
+  await einwilligen(g, 'symptoms')
+  await aendern(g, (p) => { p.health.symptoms = [symptom('s1', 'eins'), symptom('s2', 'zwei')] })
+  await abgleichen(g)
+  const phrase = await schluesselAnlegen(g)
+  await gesundheitAbgleichen(g)
+  const zwei = await geraet({ extra: { 'kydon.device': 'zweites' } })
+  await anmelden(zwei, a)
+  await aendern(zwei, (p) => { p.profile.onboardingCompletedAt = jetzt() })
+  await abgleichen(zwei)
+  await entsperren(zwei, phrase)
+  await gesundheitAbgleichen(zwei)
+  const alle = zeilen('health_entries', a)
+  // Ohne Verbindung: vorgemerkt, nichts vorgetäuscht, nach dem Neustart nachgeholt.
+  await gesundheit(g)
+  await feld(g).getByRole('button', { name: 'Zweitschrift löschen' }).click()
+  await g.context.setOffline(true)
+  await feld(g).getByRole('button', { name: /^(Ja, löschen|Vom Server löschen|Endgültig löschen|Löschen)$/ }).click()
+  await status(g).getByText('Noch nicht auf dem Server gelöscht').waitFor({ timeout: 30_000 })
+  const offen = zeilen('health_entries', a)
+  await g.context.setOffline(false)
+  await gesundheit(g)
+  await g.page.getByTestId('health-withdrawn').waitFor({ timeout: 20_000 }).catch(() => g.page.reload())
+  await g.page.getByTestId('health-withdrawn').waitFor({ timeout: 20_000 })
+  pruefe('ohne Verbindung vorgemerkt, danach leer, mit Nachweis', [offen === alle && alle > 0, zeilen('health_entries', a), sql(`select reason||' '||(entries=${alle}) from public.health_deletions where owner_id='${a.id}' order by at desc limit 1`)], [true, 0, 'withdrawn true'])
+  await gesundheit(zwei)
+  await aendern(zwei, (p) => { p.health.symptoms.push(symptom('s3', 'drei')) })
+  await gesundheit(zwei)
+  pruefe('das zweite Gerät lädt nichts wieder hoch', [zeilen('health_entries', a), (await bestand(zwei)).athletes[0].health.symptoms.length], [0, 3])
+  await schluesselAnlegen(g)
+  await gesundheitAbgleichen(g)
+  pruefe('neuer Schlüssel erlaubt es wieder', [lebend('health_entries', a) >= 3, sql(`select lifted_at is not null from public.health_withdrawals where owner_id='${a.id}'`)], [true, 't'])
+  // Unter derselben Kennung neu erfasst.
+  const vor = lebend('health_entries', a)
+  await aendern(g, (p, s) => { p.health.symptoms = p.health.symptoms.filter((x) => x.id !== 's1') })
+  await g.page.evaluate((u) => localStorage.setItem('kydon.deletions.v1', JSON.stringify([{ o: u, a: 'person-a', k: 'symptom:s1', c: JSON.parse(localStorage.getItem('kydon.data.v1')).athletes[0].createdAt }])), a.id)
+  await gesundheitAbgleichen(g)
+  const danach = lebend('health_entries', a)
+  await aendern(g, (p) => { p.health.symptoms.push(symptom('s1', 'neu')) })
+  await gesundheitAbgleichen(g)
+  pruefe('gelöscht, neu erfasst: bleibt hier und liegt wieder oben', [danach - vor, lebend('health_entries', a) - vor, (await bestand(g)).athletes[0].health.symptoms.map((x) => x.note).sort()], [-1, 0, ['neu', 'zwei']])
+  pruefe('keine Seitenfehler', [...g.fehler, ...zwei.fehler], [])
+})
+
+if (!MIT) await abschnitt('16', 'Ein Server ohne die Löschfunktion', async () => {
+  const a = await konto('A')
+  const g = await geraet()
+  await anmelden(g, a)
+  await aendern(g, (p, s) => { person('Person A')(p); kennung('person-a')(p, s) })
+  await einwilligen(g, 'symptoms')
+  await aendern(g, (p) => { p.health.symptoms = [symptom('s1', 'eins')] })
+  await abgleichen(g)
+  await schluesselAnlegen(g)
+  await gesundheitAbgleichen(g)
+  const vor = lebend('health_entries', a)
+  await widerrufen(g, 'symptoms')
+  await status(g).getByText('Der Server unterstützt das Löschen einzelner Gesundheitseinträge noch nicht').waitFor({ timeout: 30_000 })
+  pruefe('ehrlich gesagt, nichts als gelöscht gemeldet, der Eintrag kommt nicht zurück', [vor, lebend('health_entries', a), /Auf dem Server gelöscht/.test(await status(g).innerText()), (await bestand(g)).athletes[0].health.symptoms.length], [2, 2, false, 0])
+  await gesundheitAbgleichen(g)
+  pruefe('auch nach einem weiteren Abgleich', [(await bestand(g)).athletes[0].health.symptoms.length, await status(g).getByText('unterstützt das Löschen').count()], [0, 1])
+  await feld(g).getByRole('button', { name: 'Zweitschrift löschen' }).click()
+  await feld(g).getByRole('button', { name: /^(Ja, löschen|Vom Server löschen|Endgültig löschen|Löschen)$/ }).click()
+  await feld(g).getByRole('button', { name: 'Phrase erzeugen' }).waitFor({ timeout: 20_000 })
+  pruefe('«Zweitschrift löschen» wirkt auch dort', zeilen('health_entries', a), 0)
+  pruefe('keine Seitenfehler', g.fehler, [])
 })
 
 await browser.close()

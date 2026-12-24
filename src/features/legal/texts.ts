@@ -36,8 +36,8 @@ export interface LegalDocument {
 const STAND_DE = 'Stand: 24. September 2026'
 const STAND_EN = 'Last updated: 24 September 2026'
 // Die Datenschutzerklärung ist neuer (Pläne vom Trainer, Testphase).
-const PRIVACY_STAND_DE = 'Stand: 5. Oktober 2026'
-const PRIVACY_STAND_EN = 'Last updated: 5 October 2026'
+const PRIVACY_STAND_DE = 'Stand: 24. Dezember 2026'
+const PRIVACY_STAND_EN = 'Last updated: 24 December 2026'
 
 // --- Datenschutz -------------------------------------------------------------
 
@@ -77,7 +77,9 @@ const privacyDe: LegalDocument = {
         'Die Synchronisierung ist ausgeschaltet, bis du sie im Profil einschaltest. Schaltest du sie ein, übertragen wir je Athlet den vollständigen Datensatz als verschlüsselte Verbindung an unseren Dienstleister: Messwerte, Profilangaben, Körperwerte, Notizen, Trainingsschwerpunkte und gegebenenfalls Belegbilder.',
         'Zweck ist ausschliesslich, dass diese Daten einen Geräteverlust überstehen und auf einem zweiten Gerät erscheinen. Sie werden nicht ausgewertet, nicht aggregiert und nicht mit Daten anderer Nutzer zusammengeführt.',
         'Der Zugriff ist auf dein Konto beschränkt; das setzen Zugriffsregeln in der Datenbank durch (Row Level Security), nicht nur die App.',
-        'Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO — deine Einwilligung, die du jederzeit widerrufen kannst, indem du die Synchronisierung wieder ausschaltest.',
+        'Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO — deine Einwilligung.',
+        'Widerrufen: Du kannst die Einwilligung jederzeit widerrufen, indem du die Synchronisierung ausschaltest. Ab dann wird nichts mehr übertragen. Was bis dahin auf dem Server liegt, löscht das Ausschalten nicht.',
+        'Löschen: Unter «Synchronisierung» löschst du mit «Serverstand löschen» deine Datensätze auf dem Server; dein Gerät behält sie. Löschst du in der App einen einzelnen Eintrag oder eine Person, wird das mit dem nächsten Abgleich auch auf dem Server gelöscht. Solange ein Team mit deinem Bestand arbeitet, kannst du ihn nicht als Ganzes löschen. Personen löscht in einem Team nur der Inhaber.',
       ],
     },
     {
@@ -109,7 +111,8 @@ const privacyDe: LegalDocument = {
       heading: 'Aufbewahrung',
       body: [
         'Daten auf deinem Gerät bleiben, bis du sie löschst.',
-        'Kontodaten bleiben, bis du das Konto löschen lässt. Synchronisierte Datensätze werden mit dem Konto gelöscht.',
+        'Kontodaten bleiben, bis du das Konto löschst. Synchronisierte Datensätze bleiben, bis du sie löschst, spätestens bis zur Löschung des Kontos.',
+        'Löschst du einen einzelnen Eintrag auf dem Server, bleibt dort ein Löschvermerk, damit deine anderen Geräte ihn ebenfalls entfernen. Er enthält keine Messwerte und keine Gesundheitsangaben, nur technische Kennungen, die Art des Eintrags und den Zeitpunkt der Löschung. Mit deinem Konto wird er gelöscht. Für den Gesundheitsbereich halten wir ausserdem fest, wann wie viele Einträge und Abschriften gelöscht wurden und ob durch Löschung oder Widerruf, ohne Inhalt und ohne Kategorie; Angaben, die älter als 90 Tage sind, fallen beim nächsten solchen Vorgang weg. Wann du die Zweitschrift widerrufen oder wieder erlaubt hast, bleibt bis zur Löschung des Kontos gespeichert. Eine kürzere Frist legen wir nach rechtlicher Prüfung fest und nennen sie hier.',
         'Ereignisse der Nutzungsstatistik: 90 Tage, danach automatisch gelöscht. Mit deinem Konto werden auch die ihm zugeordneten Ereignisse gelöscht.',
         'Push-Abonnements und das nächste Fälligkeitsdatum: bis du Push ausschaltest oder dein Konto löschst; nicht mehr erreichbare Geräte entfernen wir automatisch. Das Versandprotokoll (wer wann wem eine Nachricht geschickt hat, ohne Inhalt): 90 Tage.',
         'Serverseitige Zugriffsprotokolle unseres Hosters werden nach dessen Vorgaben kurzfristig gelöscht.',
@@ -120,7 +123,7 @@ const privacyDe: LegalDocument = {
       body: [
         'Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Ausserdem kannst du dich bei einer Aufsichtsbehörde beschweren.',
         'Die Datenübertragbarkeit löst die App unmittelbar ein: der vollständige Export im Profil ist kostenlos, in jeder Stufe verfügbar und maschinenlesbar. Er steht nie hinter einer Bezahlschranke.',
-        'Für Auskunft und Löschung genügt eine Nachricht an die im Impressum genannte Adresse.',
+        'Löschen kannst du selbst: einzelne Einträge und Personen in der App, den Serverstand unter «Synchronisierung», das ganze Konto im Profil. Für Auskunft und Löschung genügt auch eine Nachricht an die im Impressum genannte Adresse.',
       ],
     },
     {
@@ -171,8 +174,11 @@ const privacyDe: LegalDocument = {
       heading: 'Keine medizinische Datenverarbeitung',
       body: [
         'KYDON ist kein Medizinprodukt. Die App stellt keine Diagnosen, bewertet keine Krankheiten und leitet aus keinem Wert eine gesundheitliche Aussage ab. Die erfassten Werte sind sportliche Leistungsdaten und werden zu keinem medizinischen Zweck verarbeitet.',
-        'Einzelne Angaben können dennoch Gesundheitsdaten im Sinne von Art. 9 DSGVO sein oder werden — etwa die Herzratenvariabilität, die Körperzusammensetzung oder ein Verlauf von Schlaf, Stress und Muskelkater über längere Zeit. Solche Angaben trägst du freiwillig ein; sie bleiben auf deinem Gerät und verlassen es nur, wenn du die Synchronisierung einschaltest. Diese Verarbeitung beruht auf deiner Einwilligung (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO), die du jederzeit widerrufst, indem du die Angaben löschst oder die Synchronisierung ausschaltest.',
-        'Laborwerte nimmt die App derzeit nicht entgegen. Die Erfassung der Kreatinkinase ist ausgesetzt, bis eine ausdrückliche Einwilligung je Datenkategorie eingeführt ist; bereits eingetragene Werte bleiben für dich sichtbar und im Export enthalten. Die Selbsteinschätzung vor einem Testtermin und die Hinweise im Cockpit sind Statistik über deine eigenen Trainingsdaten, keine Aussage über deinen Gesundheitszustand.',
+        'Einzelne Angaben können dennoch Gesundheitsdaten im Sinne von Art. 9 DSGVO sein oder werden — etwa die Herzratenvariabilität, die Körperzusammensetzung oder ein Verlauf von Schlaf, Stress und Muskelkater über längere Zeit. Solche Angaben trägst du freiwillig ein; sie bleiben auf deinem Gerät und verlassen es nur, wenn du die Synchronisierung einschaltest. Die Übertragung beruht auf deiner Einwilligung (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO), die du jederzeit widerrufst, indem du die Synchronisierung ausschaltest. Bereits Übertragenes löschst du getrennt davon, wie im Abschnitt «Synchronisierung» beschrieben.',
+        'Im Gesundheitsbereich (etwa Laborwerte, Medikamente, Symptome) kannst du nur eintragen, wozu du für die jeweilige Kategorie ausdrücklich eingewilligt hast (Art. 9 Abs. 2 lit. a DSGVO). Diese Angaben sind von der übrigen Synchronisierung getrennt. Auf den Server gelangen sie nur als Zweitschrift, die auf deinem Gerät mit deiner Phrase verschlüsselt wird; wir können sie nicht lesen. Gibst du eine Kategorie einem Trainer frei, entsteht eine Abschrift, die nur er entschlüsseln kann.',
+        'Widerrufen: Du kannst die Einwilligung je Kategorie jederzeit widerrufen. Danach verarbeitet die App diese Kategorie nicht mehr. Ihre Einträge werden auf deinem Gerät sofort gelöscht, danach in der Zweitschrift, ebenso die Abschriften für Trainer. Fehlt die Verbindung oder die Phrase, wird das auf dem Server nachgeholt; bis dahin zeigt die App an, dass es aussteht.',
+        'Löschen: Unabhängig davon kannst du einzelne Einträge löschen oder mit «Zweitschrift löschen» die ganze Zweitschrift auf dem Server samt den Abschriften für Trainer. Damit widerrufst du auch die Zweitschrift: Der Server nimmt nichts mehr an, bis du einen neuen Schlüssel anlegst. Die Einträge auf deinem Gerät bleiben bestehen.',
+        'Die Kreatinkinase nimmt die App ausserhalb des Gesundheitsbereichs nicht mehr entgegen; bereits eingetragene Werte bleiben für dich sichtbar und im Export enthalten. Die Selbsteinschätzung vor einem Testtermin und die Hinweise im Cockpit sind Statistik über deine eigenen Trainingsdaten, keine Aussage über deinen Gesundheitszustand.',
       ],
     },
   ],
@@ -214,7 +220,9 @@ const privacyEn: LegalDocument = {
         'Sync is off until you turn it on in your profile. If you do, we transmit the complete record per athlete over an encrypted connection to our processor: measurements, profile details, body values, notes, training focuses and any evidence photos.',
         'The sole purpose is that this data survives a lost device and appears on a second one. It is not analysed, not aggregated and not combined with other users’ data.',
         'Access is limited to your account, enforced by database access rules (row level security), not only by the app.',
-        'The legal basis is Art. 6(1)(a) GDPR — your consent, which you can withdraw at any time by turning sync off again.',
+        'The legal basis is Art. 6(1)(a) GDPR — your consent.',
+        'Withdrawing: you can withdraw consent at any time by turning sync off. From then on nothing more is transmitted. Turning it off does not delete what is on the server by then.',
+        'Deleting: under “Sync”, “Delete server copy” deletes your records on the server; your device keeps them. If you delete a single entry or a person in the app, the next sync also deletes it on the server. While a team works with your data, you cannot delete it as a whole. In a team only the owner deletes people.',
       ],
     },
     {
@@ -241,7 +249,8 @@ const privacyEn: LegalDocument = {
       heading: 'Retention',
       body: [
         'Data on your device stays until you delete it.',
-        'Account data stays until you have the account deleted. Synced records are deleted with the account.',
+        'Account data stays until you delete the account. Synced records stay until you delete them, at the latest until the account is deleted.',
+        'If you delete a single entry on the server, a deletion marker stays there so that your other devices remove the entry too. It contains no measurements and no health information, only technical identifiers, the type of entry and the time of deletion. It is deleted with your account. For the health area we also record when how many entries and copies were deleted and whether by deletion or withdrawal, without content and without the category; records older than 90 days are dropped at the next such operation. When you withdrew the second copy or allowed it again is kept until the account is deleted. We will set a shorter period after legal review and state it here.',
         'Usage statistics events: 90 days, then deleted automatically. Events linked to your account are deleted together with the account.',
         'Push subscriptions and the next due date: until you turn push off or delete your account; unreachable devices are removed automatically. The send log (who sent a message to whom and when, without content): 90 days.',
         'Server-side access logs of our host are deleted shortly, per their policy.',
@@ -252,7 +261,7 @@ const privacyEn: LegalDocument = {
       body: [
         'You have the right to access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction (Art. 18), data portability (Art. 20) and objection (Art. 21). You may also complain to a supervisory authority.',
         'The app fulfils portability directly: the complete export in your profile is free, available in every tier and machine-readable. It is never behind a paywall.',
-        'For access and erasure a message to the address in the imprint is enough.',
+        'You can delete data yourself: single entries and people in the app, the server copy under “Sync”, the whole account in your profile. For access and erasure a message to the address in the imprint is also enough.',
       ],
     },
     {
@@ -303,8 +312,11 @@ const privacyEn: LegalDocument = {
       heading: 'No medical data processing',
       body: [
         'KYDON is not a medical device. The app makes no diagnoses, assesses no illnesses and derives no health statement from any value. The values recorded are sports performance data and are not processed for any medical purpose.',
-        'Some entries can nevertheless be, or become, health data within the meaning of Art. 9 GDPR — for example heart rate variability, body composition, or a long-term record of sleep, stress and soreness. You enter such details voluntarily; they stay on your device and only leave it if you switch on synchronisation. This processing is based on your consent (Art. 6(1)(a) and Art. 9(2)(a) GDPR), which you withdraw at any time by deleting the entries or switching synchronisation off.',
-        'The app currently does not accept laboratory values. Entry of creatine kinase is suspended until explicit consent per data category has been introduced; values already entered remain visible to you and included in your export. The pre-test self-assessment and the cockpit signals are statistics about your own training data, not statements about your health.',
+        'Some entries can nevertheless be, or become, health data within the meaning of Art. 9 GDPR — for example heart rate variability, body composition, or a long-term record of sleep, stress and soreness. You enter such details voluntarily; they stay on your device and only leave it if you switch on synchronisation. The transfer is based on your consent (Art. 6(1)(a) and Art. 9(2)(a) GDPR), which you withdraw at any time by switching synchronisation off. You delete what has already been transferred separately, as described under “Sync”.',
+        'In the health area (for example lab values, medication, symptoms) you can only enter what you have explicitly consented to for that category (Art. 9(2)(a) GDPR). These entries are separate from the other sync. They reach the server only as a second copy that is encrypted on your device with your phrase; we cannot read it. If you share a category with a coach, a copy is created that only that coach can decrypt.',
+        'Withdrawing: you can withdraw consent for each category at any time. The app then no longer processes that category. Its entries are deleted on your device immediately, then in the second copy, along with the copies for coaches. If the connection or the phrase is missing, this is done on the server later; until then the app shows that it is pending.',
+        'Deleting: independently of that, you can delete single entries, or use “Delete second copy” to delete the whole second copy on the server including the copies for coaches. This also withdraws the second copy: the server accepts nothing more until you create a new key. The entries on your device remain.',
+        'The app no longer accepts creatine kinase outside the health area; values already entered remain visible to you and included in your export. The pre-test self-assessment and the cockpit signals are statistics about your own training data, not statements about your health.',
       ],
     },
   ],

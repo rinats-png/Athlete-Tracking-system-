@@ -647,7 +647,7 @@
     "importFailed": "Le fichier n'a pas pu être lu.",
     "loadDemo": "Charger les données de démo",
     "reset": "Supprimer toutes les données",
-    "resetConfirm": "Vraiment tout supprimer ? Ce qui se trouve déjà sur le serveur y reste et revient avec « Synchroniser maintenant », y compris les entrées de santé supprimées une à une.",
+    "resetConfirm": "Vraiment tout supprimer ? Cela vide seulement cet appareil. Ce qui se trouve sur le serveur y reste et revient avec « Synchroniser maintenant » ; ce que tu as supprimé une à une ne revient pas. Tu supprimes la copie du serveur sous « Synchronisation ».",
     "resetYes": "Oui, supprimer",
     "importError": {
       "invalid_json": "Le fichier n'est pas un JSON valide. Choisis le fichier d'export non modifié.",
@@ -1132,15 +1132,15 @@
     "consent": {
       "title": "Consentement",
       "subtitle": "Version {{version}}",
-      "intro": "Pour chaque catégorie séparément, jamais en bloc. Sans coche, la catégorie n'est pas là — elle n'est pas grisée. Tu peux retirer chaque consentement ; le retrait supprime immédiatement les entrées de cette catégorie sur cet appareil. Ce qui se trouve déjà dans la seconde copie sur le serveur y reste jusqu’à ce que tu supprimes la seconde copie.",
+      "intro": "Pour chaque catégorie séparément, jamais en bloc. Sans coche, la catégorie n'est pas là — elle n'est pas grisée. Tu peux retirer chaque consentement. Le retrait met fin à l’utilisation de cette catégorie et supprime ses entrées : tout de suite sur cet appareil, et dans ta seconde copie sur le serveur dès que la connexion et la phrase sont là.",
       "granted": "Donné le {{date}}",
       "missing": "Non donné",
-      "withdrawn": "Retiré. Ce qui se trouve déjà dans la seconde copie sur le serveur y reste jusqu’à ce que tu supprimes la seconde copie.",
+      "withdrawn": "Retiré. Les nouvelles entrées de cette catégorie ne sont ni enregistrées ni transférées.",
       "outdated": "Le texte a changé. Merci de consentir à nouveau.",
       "grant": "Consentir",
       "withdraw": "Retirer",
-      "confirm": "Cela supprime {{count}} entrées de cette catégorie sur cet appareil. Ce qui se trouve déjà dans la seconde copie sur le serveur y reste, chiffré, jusqu’à ce que tu choisisses « Supprimer la seconde copie ». Les accès donnés aux entraîneurs se retirent séparément. Si tu veux garder les entrées, exporte-les avant.",
-      "confirmYes": "Retirer et supprimer ici",
+      "confirm": "Après le retrait, KYDON ne peut plus traiter cette catégorie. {{count}} entrées sur cet appareil sont supprimées tout de suite. KYDON les supprime ensuite aussi dans ta seconde copie sur le serveur et retire les copies de cette catégorie visibles par des entraîneurs. S’il manque la connexion ou la phrase, cela se fait plus tard ; d’ici là, une note reste affichée ici. Si tu veux garder les entrées, exporte-les avant.",
+      "confirmYes": "Retirer et supprimer",
       "local": "Ces données restent sur ton appareil. Elles ne rejoignent la copie de sécurité que chiffrées de bout en bout avec ta phrase — sans la phrase, rien ne quitte cet appareil. Ton export les contient intégralement."
     },
     "categories": {
@@ -1342,11 +1342,15 @@
       "resetConfirm": "Une nouvelle phrase est générée, tout est rechiffré sur cet appareil et l'ancienne copie est remplacée. Les données sur d'autres appareils que tu ne peux plus déverrouiller seront perdues.",
       "resetYes": "Générer une nouvelle phrase",
       "drop": "Supprimer la seconde copie",
-      "dropConfirm": "La seconde copie chiffrée est entièrement retirée du serveur, avec le sel et la valeur de contrôle. Tes données sur cet appareil restent intactes.",
+      "dropConfirm": "La seconde copie chiffrée est entièrement supprimée du serveur, avec le sel, la valeur de contrôle et toutes les copies destinées aux entraîneurs. Tu la retires en même temps : le serveur n’accepte plus rien d’aucun appareil jusqu’à ce que tu crées une nouvelle clé. Tes données sur cet appareil restent intactes.",
       "dropYes": "Supprimer du serveur",
       "failed": "Cela n'a pas fonctionné. Réessaie.",
       "foreign": "Les données de cet appareil appartiennent à un autre compte. Rien n’a été transféré.",
-      "withheld": "{{count}} entrées sans consentement valide sont restées sur cet appareil."
+      "withheld": "{{count}} entrées sans consentement valide sont restées sur cet appareil.",
+      "withdrawn": "La seconde copie est bloquée sur le serveur. Lis la note ci-dessus, puis crée la clé à nouveau.",
+      "withdrawnSince": "Tu as supprimé et retiré la seconde copie le {{date}}. Depuis, le serveur n’accepte plus rien. Une nouvelle clé l’autorise à nouveau.",
+      "lockedSince": "{{name}} : la seconde copie de cette personne est bloquée sur le serveur depuis le {{date}}. Ses entrées restent sur cet appareil.",
+      "lockedSinceAll": "La seconde copie est bloquée sur le serveur depuis le {{date}}. Toutes les entrées restent sur cet appareil."
     },
     "poses": {
       "frontRelaxed": "Face, détendu",
@@ -3989,5 +3993,39 @@
     "unnamed": "sans nom",
     "confirm": "Oui, ce sont mes données",
     "nothingSent": "Rien n’a été transféré."
+  },
+  "serverErase": {
+    "pending": "Pas encore supprimé sur le serveur : {{count}}.",
+    "locked": "Pour cela, cet appareil a besoin de ta phrase. Déverrouille la seconde copie et KYDON supprime de lui-même.",
+    "offline": "Le serveur ne l’a pas encore confirmé. KYDON réessaie quand tu ouvres cette rubrique.",
+    "blocked": "Il n’est pas certain que les données de cet appareil appartiennent à ton compte. Rien n’a été supprimé sur le serveur.",
+    "retry": "Réessayer",
+    "done": "Supprimé sur le serveur : {{count}}.",
+    "shares": "Les copies de ces catégories pour les entraîneurs ont été retirées. Si tu veux continuer à les partager, partage-les à nouveau.",
+    "wipe": "Pas encore supprimé sur le serveur : {{count}}. Synchronise d’abord, sinon ces entrées y restent.",
+    "person": "À la prochaine synchronisation, cette personne est aussi supprimée sur le serveur, avec ses données de santé. Dans une équipe, seul le titulaire peut le faire.",
+    "syncPending": "À la prochaine synchronisation seront supprimés sur le serveur : {{count}}.",
+    "goneTitle": "Supprimé sur un autre appareil",
+    "goneBody": "Cette personne a été supprimée sur le serveur, mais elle est encore ici. KYDON n’a rien renvoyé.",
+    "goneLast": "C’est la seule personne sur cet appareil. « Supprimer toutes les données » la retire.",
+    "goneKeep": "Garder et renvoyer",
+    "goneDelete": "Supprimer ici aussi",
+    "offKeeps": "Désactiver met fin au transfert. Ce qui se trouve déjà sur le serveur y reste jusqu’à ce que tu le supprimes.",
+    "drop": "Supprimer la copie du serveur",
+    "dropConfirm": "Sont supprimés du serveur les profils, mesures, journal, séances, décisions et repas de ton compte. La synchronisation est désactivée. Tout reste sur cet appareil. La seconde copie chiffrée de tes données de santé se supprime dans la rubrique santé.",
+    "dropYes": "Supprimer du serveur",
+    "dropDone": "La copie du serveur est supprimée.",
+    "dropTeam": "Impossible tant qu’une équipe travaille avec ces données.",
+    "dropFailed": "Cela n'a pas fonctionné. Réessaie.",
+    "unsupported": "Le serveur ne sait pas encore supprimer des entrées de santé une à une. Rien de tout cela n’est supprimé sur le serveur. KYDON le fera dès que ce sera possible."
+  },
+  "firstSync": {
+    "title": "Première synchronisation",
+    "here": "Sur cet appareil : {{names}}",
+    "hereNone": "Rien n’est encore saisi sur cet appareil.",
+    "server": "Dans ton compte sur le serveur : {{names}}",
+    "serverNone": "Il n’y a encore rien dans ton compte sur le serveur.",
+    "safe": "Les deux côtés sont réunis. S’ils diffèrent pour une personne, KYDON demande avant de remplacer quoi que ce soit.",
+    "start": "Lancer la première synchronisation"
   }
 }

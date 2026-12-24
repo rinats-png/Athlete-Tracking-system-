@@ -2,9 +2,9 @@ import { DERIVE_VERSION } from '@/domain/metricContract'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { clearBackup, recoverFromBackup, writeBackup } from './backup'
 import { healthListOf, newlyWithdrawn } from '@/domain/health'
+import { noteDeletions } from './deletions'
 import { dropQuarantine, dropQuarantinedHealth, setAsideEntries } from './quarantine'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
-import { buildDemoData } from '@/data/demoSeed'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
 import { exportAthlete, importAthlete } from '@/lib/store/handover'
 import type { HandoverOutcome } from '@/lib/store/handover'
@@ -367,7 +367,7 @@ export function writeMode(mode: AppMode | null) {
   }
 }
 
-export function AppDataProvider({ mode, children }: { mode: AppMode; children: React.ReactNode }) {
+export function AppDataProvider({ mode, seed, children }: { mode: AppMode; /** Der Beispielsatz, nur im Demomodus und nur dort geladen (App.tsx). */ seed?: () => StoredData; children: React.ReactNode }) {
   /**
    * Beim ersten Betreten des Demomodus einmalig befüllen — synchron beim
    * ersten Rendern, nicht nachgeladen. Ein nachgereichter Bestand liesse erst
@@ -376,7 +376,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
    */
   const [initial] = useState(() => loadData())
   const [store, setStore] = useState<StoredData>(() =>
-    mode === 'demo' && countResults(initial.data) === 0 ? buildDemoData() : initial.data,
+    seed && countResults(initial.data) === 0 ? seed() : initial.data,
   )
   const [storageBlocked, setStorageBlocked] = useState(initial.unavailable)
   /**
@@ -434,7 +434,9 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   }, [mode])
 
   const commitStore = useCallback(
-    (next: StoredData) => {
+    /** `replaced`: vom Abgleich oder als ganzer Satz. Was dabei fehlt, hat niemand gelöscht. */
+    (next: StoredData, replaced = false) => {
+      if (!replaced && mode !== 'demo') noteDeletions(storeRef.current, next)
       storeRef.current = next
       setStore(next)
       if (!saveData(next)) setStorageBlocked(true)
@@ -884,7 +886,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         })
         // Nur schreiben, wenn wirklich etwas anders ist: sonst entstuende bei
         // jedem Abgleich ein neuer Stand ohne Aenderung.
-        if (total > 0) commitStore({ ...current, athletes })
+        if (total > 0) commitStore({ ...current, athletes }, true)
         return total
       },
       deletePeakWeek: (id) => {
@@ -1201,11 +1203,11 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         setStore(fresh)
         setStorageBlocked(false)
       },
-      loadDemo: () => commitStore(buildDemoData()),
+      loadDemo: () => void import('@/data/demoSeed').then((m) => commitStore(m.buildDemoData(), true)),
       store,
       mergeAthletes: (incoming, adopt) => {
         const { store: next, refused } = adopt(storeRef.current, incoming)
-        if (next !== storeRef.current) commitStore(next)
+        if (next !== storeRef.current) commitStore(next, true)
         return refused
       },
       replacePool: () => {
@@ -1213,7 +1215,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         // Branding und Exportdatum bleiben, sie gehören dem Gerät.
         const current = storeRef.current
         const fresh = { ...emptyData(), role: current.role, branding: current.branding, lastExportAt: current.lastExportAt }
-        commitStore(fresh)
+        commitStore(fresh, true)
         return fresh
       },
       mergeSeriesRows: (rows) => {
@@ -1224,7 +1226,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           changed += r.changed
           return r.athlete
         })
-        if (changed > 0) commitStore({ ...current, athletes })
+        if (changed > 0) commitStore({ ...current, athletes }, true)
         return changed
       },
       focuses: active.focuses,
@@ -1280,7 +1282,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
 }
 
 /** Messungen über alle Athleten — nur zur Frage «ist der Bestand leer?». */
-function countResults(store: StoredData): number {
+export function countResults(store: StoredData): number {
   return store.athletes.reduce((sum, athlete) => sum + athlete.results.length, 0)
 }
 

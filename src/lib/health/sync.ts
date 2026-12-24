@@ -100,9 +100,8 @@ export interface RemoteHealthRow {
  *               die lokal fehlen. Was er NACH dem letzten Abgleich bekam und
  *               lokal fehlt, ist neu von einem anderen Gerät.
  *
- * Der Grabstein ist hier besonders wichtig: Ein Widerruf der Einwilligung
- * löscht die Kategorie lokal, und genau dieser Vergleich trägt die Löschung
- * zum Server und von dort auf jedes andere Gerät.
+ * Der Abgleich benutzt nur `upserts`. Was hier fehlt, muss nicht gelöscht
+ * sein; Löschung und Widerruf trägt supabase/healthErase.ts zum Server.
  */
 export function planHealthPush(
   records: HealthRecord[],

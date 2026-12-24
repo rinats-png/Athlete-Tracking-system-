@@ -191,7 +191,7 @@ export function clearData(): void {
     // Konto abgeglichen wurde, bleibt: Das belegt, wem das Neue gehört.
     // Ausser es war seither ein anderes Konto angemeldet (Vermerk unbelegt).
     const { pool } = JSON.parse(localStorage.getItem('kydon.sync.v1') ?? '{}')
-    for (const key of ['sync.v1', 'health.sync.v1', 'device']) localStorage.removeItem(`kydon.${key}`)
+    for (const key of ['sync.v1', 'sync.known', 'health.sync.v1', 'health.purged', 'health.erased', 'device']) localStorage.removeItem(`kydon.${key}`)
     const owner = JSON.parse(localStorage.getItem(OWNER_KEY) ?? 'null')
     if (pool && owner?.proven !== false) localStorage.setItem('kydon.sync.v1', JSON.stringify({ pool }))
   } catch {
