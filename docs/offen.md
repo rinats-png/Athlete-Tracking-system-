@@ -22,7 +22,7 @@ Bericht: [sprint/berichte/2026-12-25_1900.md](sprint/berichte/2026-12-25_1900.md
   und Auftragsverarbeitungsvertrag; Kontolöschung beendet in der ausgelieferten App kein Abo (im gemeinsamen Stand
   behoben); Gesundheitsangaben ausserhalb des Filters; Trainerhinweis voreingestellt an.
 - Rechtekorrektur: Vorprüfungen und Sicherung bestätigt,
-  Verträglichkeit mit der heutigen Migrationskette wird geprüft.
+  Verträglichkeit mit der heutigen Migrationskette bestätigt: einspielbereit, wartet auf die Datenbank-Bestätigung.
 - Wissenschaft: keine neue Recherche; neue Erkenntnisse kommen gesondert zur Prüfung.
 - Design: 11 von 106 umgesetzt, Richtung freigegeben, keine Abnahme; 95 weitere nach den beiden Punkten davor.
 - Betreiber: eigene Bilder (Bedarfsliste im Designzweig), rechtliches Lesen der Datenschutzerklärung.
