@@ -153,6 +153,30 @@ test('trägt das Gerät inzwischen einen anderen Bestand, endet die Freigabe, un
   expect(a.k.nebenwege.endedShares()).toEqual([{ athleteId: 'athlete-1', category: 'lab', coachId: TRAINER, why: 'entry' }])
 })
 
+test('offen, wer die eigene Person im Team ist: ein Widerruf von vorher wirkt sofort, Unbetroffenes und Freigaben anderer bleiben', async () => {
+  const { server, a } = await shared()
+  const anderer = '00000000-0000-4000-8000-0000000000c3'
+  const vorlage = server.shares[0]
+  server.shares.push({ ...vorlage, category: 'symptoms' }, { ...vorlage, athlete_id: 'x7' }, { ...vorlage, owner_id: anderer })
+  change(a, (h) => withdrawConsent(h, 'lab', now()))
+  server.pools[USER] = TRAINER
+  expect((await a.sync()).poolSwitched).toBe(true)
+  expect(await look(a)).toBe(true)
+  expect(server.shares.map((s) => [s.owner_id, s.athlete_id, s.category]).sort()).toEqual([[USER, 'athlete-1', 'symptoms'], [USER, 'x7', 'lab'], [anderer, 'athlete-1', 'lab']].sort())
+})
+
+test('offen, wer die eigene Person im Team ist: was dort jemand anderem widerrufen wird, trifft die eigene Freigabe nicht', async () => {
+  const { server, a } = await shared()
+  server.pools[USER] = TRAINER
+  expect((await a.sync()).poolSwitched).toBe(true)
+  change(a, (h) => grantConsent(h, 'lab', now()))
+  change(a, (h) => withdrawConsent(h, 'lab', now()))
+  // Es bleibt vorgemerkt: Vielleicht ist es doch die eigene Person, das zeigt erst die Antwort.
+  expect(await look(a)).toBe(false)
+  expect(server.shares).toHaveLength(1)
+  expect(await entries(server)).toEqual(['l1=11', 'l2=22', 'l3=33'])
+})
+
 test('auf einem anderen Gerät gelöscht, das die Freigabe nicht erteilt hat', async () => {
   const { server, a, was } = await shared()
   const b = ownTab(await Geraet.neu(server, storeOf(person('athlete-1', 'Ada'))))
