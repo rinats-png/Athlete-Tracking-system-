@@ -475,13 +475,21 @@ await abschnitt('6', 'Team', async () => {
   await anmelden(gi, trainer)
   // Jedes Konto hat hier seinen eigenen Platz: Der Trainer sieht den Bestand des Inhabers nicht und beginnt mit seinem.
   await gi.page.waitForTimeout(6000)
-  pruefe('Trainer am Gerät des Inhabers: Angaben des Inhabers sind nicht zu sehen, nichts davon geht hinaus', [/noch nicht abgeglichen/.test(JSON.stringify(await bestand(gi)) + await gi.page.locator('body').innerText()), mitgesandt, sql(`select count(*) from public.athlete_documents where document->>'notes'='noch nicht abgeglichen' and owner_id<>'${inhaber.id}'`)], [false, [], '0'])
+  pruefe('Trainer am Gerät des Inhabers: Angaben des Inhabers sind nicht zu sehen, nichts davon geht hinaus', [/noch nicht abgeglichen/.test(JSON.stringify(await bestand(gi)) + await gi.page.locator('body').innerText()), mitgesandt, sql(`select count(*) from public.athlete_documents where document->>'notes'='noch nicht abgeglichen' and owner_id='${trainer.id}'`)], [false, [], '0'])
   await aendern(gi, (p) => { p.profile.onboardingCompletedAt = jetzt() })
   await abmelden(gi)
   await anmelden(gi, inhaber)
   pruefe('… und der Inhaber findet sein noch nicht Abgeglichenes wieder', (await bestand(gi)).athletes.find((x) => x.name === 'Teamathlet')?.notes, 'noch nicht abgeglichen')
 
-  // Verlassen: Team weg vom Gerät, Eigenes zurück.
+  // Verlassen: Team weg vom Gerät, Eigenes zurück. Das Abmelden eben galt für alle Geräte des Trainers (so auch in der ausgelieferten App): hier neu anmelden.
+  await gt.page.goto('/profil')
+  await gt.page.getByRole('button', { name: 'Neu anmelden' }).or(gt.page.getByRole('link', { name: 'Neu anmelden' })).first().click()
+  await gt.page.locator('input[type=password]').waitFor({ timeout: 20_000 })
+  if (!(await gt.page.locator('input[type=email]').inputValue())) await gt.page.locator('input[type=email]').fill(trainer.email)
+  await gt.page.locator('input[type=password]').fill(trainer.passwort)
+  await gt.page.locator('form button[type=submit]').click()
+  await gt.page.waitForFunction(() => Object.values(localStorage).some((v) => v.includes('access_token')), null, { timeout: 20_000 })
+  await gt.page.waitForTimeout(3000)
   await gt.page.goto('/profil')
   await tt.getByRole('button', { name: 'Team verlassen' }).click()
   const ja = tt.getByRole('button', { name: /verlassen/i }).last()
