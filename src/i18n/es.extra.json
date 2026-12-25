@@ -8452,5 +8452,46 @@
       "gruppentest": "Grupo haciendo una prueba conjunta",
       "messstation": "Estación de medición montada en un pabellón"
     }
+  },
+  "messen": {
+    "areaEyebrow": "Medir / {{area}}",
+    "areaTitle": {
+      "strength": "Tests de fuerza",
+      "endurance": "Tests de resistencia",
+      "power": "Tests de potencia",
+      "speed": "Tests de velocidad"
+    },
+    "allArea": {
+      "strength": "Todos los tests de fuerza",
+      "endurance": "Todos los tests de resistencia",
+      "power": "Todos los tests de potencia",
+      "speed": "Todos los tests de velocidad"
+    },
+    "forSport": "Para {{sport}}",
+    "allTests": "Todos los tests",
+    "allShort": "Todos",
+    "fitting": "Adecuados para {{sport}}",
+    "selection": "Tu selección de tests",
+    "measuredOf": "{{done}} de {{total}} tests medidos",
+    "choose": "Elegir test",
+    "coreTitle": "Tests clave: {{sport}}",
+    "coreOpen": "Pendiente · {{names}}",
+    "coreDone": "Todos los tests clave están medidos.",
+    "batteryEyebrow": "Serie de tests / {{sport}}",
+    "testsAbout": "{{count}} tests · aprox. {{minutes}} min",
+    "lastValues": "Tus últimos valores",
+    "pickEyebrow": "Diagnóstico / Nueva cita",
+    "pickTitle": "Elegir tests",
+    "addTest": "Añadir test",
+    "suggestions": "Sugerencias para {{sport}}",
+    "chooseBattery": "Elegir serie de tests",
+    "sport": "Deporte",
+    "withoutGear": "Sin material",
+    "moduleEyebrow": "Módulo deportivo / {{sport}}",
+    "moduleTitle": "Tus valores",
+    "captured": "Valores registrados",
+    "present": "Disponibles",
+    "openMeasurements": "Mediciones pendientes",
+    "measureTitle": "Medir: {{test}}"
   }
 }

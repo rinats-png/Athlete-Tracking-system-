@@ -73,7 +73,7 @@ test.describe('Diagnostik', () => {
     await openDemo(page)
     await page.goto('/sport/functional_fitness', { waitUntil: 'domcontentloaded' })
     await expect(page.getByRole('heading', { level: 1, name: 'Functional Fitness' })).toBeVisible()
-    await expect(page.getByText('Dein aktueller Stand')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Deine Werte' })).toBeVisible()
     await expect(page.getByText('Empfohlene Tests')).toBeVisible()
     await page.getByRole('radio', { name: 'Kraft' }).click()
     await expect(page.locator('article').first()).toBeVisible()

@@ -8452,5 +8452,46 @@
       "gruppentest": "Groupe passant un test ensemble",
       "messstation": "Poste de mesure installé en salle"
     }
+  },
+  "messen": {
+    "areaEyebrow": "Mesurer / {{area}}",
+    "areaTitle": {
+      "strength": "Tests de force",
+      "endurance": "Tests d’endurance",
+      "power": "Tests de puissance",
+      "speed": "Tests de vitesse"
+    },
+    "allArea": {
+      "strength": "Tous les tests de force",
+      "endurance": "Tous les tests d’endurance",
+      "power": "Tous les tests de puissance",
+      "speed": "Tous les tests de vitesse"
+    },
+    "forSport": "Pour {{sport}}",
+    "allTests": "Tous les tests",
+    "allShort": "Tous",
+    "fitting": "Adapté à {{sport}}",
+    "selection": "Ta sélection de tests",
+    "measuredOf": "{{done}} tests sur {{total}} mesurés",
+    "choose": "Choisir un test",
+    "coreTitle": "Tests clés : {{sport}}",
+    "coreOpen": "Encore à faire · {{names}}",
+    "coreDone": "Tous les tests clés sont mesurés.",
+    "batteryEyebrow": "Série de tests / {{sport}}",
+    "testsAbout": "{{count}} tests · env. {{minutes}} min",
+    "lastValues": "Tes dernières valeurs",
+    "pickEyebrow": "Diagnostic / Nouveau rendez-vous",
+    "pickTitle": "Choisir les tests",
+    "addTest": "Ajouter un test",
+    "suggestions": "Propositions pour {{sport}}",
+    "chooseBattery": "Choisir une série de tests",
+    "sport": "Sport",
+    "withoutGear": "Sans matériel",
+    "moduleEyebrow": "Module sport / {{sport}}",
+    "moduleTitle": "Tes valeurs",
+    "captured": "Valeurs saisies",
+    "present": "Disponibles",
+    "openMeasurements": "Mesures à faire",
+    "measureTitle": "Mesurer : {{test}}"
   }
 }

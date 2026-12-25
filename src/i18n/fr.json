@@ -909,7 +909,7 @@
   },
   "sport": {
     "eyebrow": "Sport",
-    "standing": "Ta position actuelle",
+    "standing": "Tes valeurs",
     "noStanding": "Pas encore de résultat pour ce sport.",
     "recommended": "Tests recommandés",
     "recommendedHint": "Classés par ce qui t'en dit le plus maintenant.",

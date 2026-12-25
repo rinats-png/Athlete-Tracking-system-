@@ -8452,5 +8452,46 @@
       "gruppentest": "Group taking a test together",
       "messstation": "Measuring station set up in a sports hall"
     }
+  },
+  "messen": {
+    "areaEyebrow": "Test / {{area}}",
+    "areaTitle": {
+      "strength": "Strength tests",
+      "endurance": "Endurance tests",
+      "power": "Power tests",
+      "speed": "Speed tests"
+    },
+    "allArea": {
+      "strength": "All strength tests",
+      "endurance": "All endurance tests",
+      "power": "All power tests",
+      "speed": "All speed tests"
+    },
+    "forSport": "For {{sport}}",
+    "allTests": "All tests",
+    "allShort": "All",
+    "fitting": "Suited to {{sport}}",
+    "selection": "Your tests",
+    "measuredOf": "{{done}} of {{total}} tests measured",
+    "choose": "Choose a test",
+    "coreTitle": "Core tests: {{sport}}",
+    "coreOpen": "Still open · {{names}}",
+    "coreDone": "All core tests are measured.",
+    "batteryEyebrow": "Test series / {{sport}}",
+    "testsAbout": "{{count}} tests · approx. {{minutes}} min",
+    "lastValues": "Your latest values",
+    "pickEyebrow": "Diagnostics / New session",
+    "pickTitle": "Choose tests",
+    "addTest": "Add a test",
+    "suggestions": "Suggestions for {{sport}}",
+    "chooseBattery": "Choose a test series",
+    "sport": "Sport",
+    "withoutGear": "No equipment",
+    "moduleEyebrow": "Sport module / {{sport}}",
+    "moduleTitle": "Your values",
+    "captured": "Recorded values",
+    "present": "Recorded",
+    "openMeasurements": "Open measurements",
+    "measureTitle": "Measure {{test}}"
   }
 }

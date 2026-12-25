@@ -10,16 +10,16 @@ Prüfberichte: `PRUEFUNG-DESIGN-1.md` (001, 002, 007, 056) auf `cloud/s-design-p
 |---|---|---|---|---|---|---|
 | 001 | Start & profil | Start für Athleten | / | gesehen | geprüft | nicht bestanden: «Erste Messung» trotz früherer; behoben, Nachprüfung läuft. Motiv statt Foto, Testzeilen höher |
 | 002 | Diagnostik | Testauswahl | /diagnostik | gesehen | geprüft | bestanden mit Mängeln; behoben, Nachprüfung läuft. Motive statt Personenfotos |
-| 003 | Diagnostik | Krafttests | `/diagnostik/bereich/:area` | fehlt | zurückgestellt | Rohbau auf `cloud/design-diagnostik-2` (17351aa4), nicht angesehen, keine Prüffälle gelaufen |
+| 003 | Diagnostik | Krafttests | `/diagnostik/bereich/:area` | vorhanden (after) | umgesetzt, ungeprüft | Nach Entwurf; Fotos Platzhalter; Funktionen der bisherigen Ansicht behalten |
 | 004 | Diagnostik | Deine Termine | `/diagnostik/termine` | fehlt | zurückgestellt | Rohbau auf `cloud/design-diagnostik-2` (17351aa4), nicht angesehen, keine Prüffälle gelaufen |
-| 005 | Diagnostik | Sportprofil Judo | `/sport/:id` | fehlt | zurückgestellt | Rohbau auf `cloud/design-diagnostik-2` (17351aa4), nicht angesehen, keine Prüffälle gelaufen |
-| 006 | Diagnostik | Judo Performance Check | `/batterie/:slug` | fehlt | zurückgestellt | Rohbau auf `cloud/design-diagnostik-2` (17351aa4), nicht angesehen, keine Prüffälle gelaufen |
+| 005 | Diagnostik | Sportprofil Judo | `/sport/:id` | vorhanden (after) | umgesetzt, ungeprüft | Nach Entwurf; Fotos Platzhalter; Funktionen der bisherigen Ansicht behalten |
+| 006 | Diagnostik | Judo Performance Check | `/batterie/:slug` | vorhanden (after) | umgesetzt, ungeprüft | Nach Entwurf; Fotos Platzhalter; Funktionen der bisherigen Ansicht behalten |
 | 007 | Diagnostik | Ergebnis der Griffkraftmessung | Ergebnisseite | fehlt | geprüft | bestanden mit Mängeln; behoben, Nachprüfung läuft. Referenzbild fehlt |
-| 008 | Diagnostik | Tests auswählen | `/diagnostik/neu` | fehlt | zurückgestellt | Rohbau auf `cloud/design-diagnostik-2` (17351aa4), nicht angesehen, keine Prüffälle gelaufen |
+| 008 | Diagnostik | Tests auswählen | `/diagnostik/neu` | vorhanden (after) | umgesetzt, ungeprüft | Nach Entwurf; Fotos Platzhalter; Funktionen der bisherigen Ansicht behalten |
 | 009 | Diagnostik | Abgeschlossener Testtag | `/diagnostik/:id` | fehlt | zurückgestellt | Rohbau auf `cloud/design-diagnostik-2` (17351aa4), nicht angesehen, keine Prüffälle gelaufen |
 | 010 | Diagnostik | Deine Ergebnisse | `/diagnostik/:id/abschluss` | fehlt | zurückgestellt | Rohbau auf `cloud/design-diagnostik-2` (17351aa4), nicht angesehen, keine Prüffälle gelaufen |
-| 011 | Diagnostik | Testkatalog | `/tests` | fehlt | zurückgestellt | Rohbau auf `cloud/design-diagnostik-2` (17351aa4), nicht angesehen, keine Prüffälle gelaufen |
-| 012 | Diagnostik | Griffkraft messen | `/tests/:slug` | fehlt | offen |  |
+| 011 | Diagnostik | Testkatalog | `/tests` | vorhanden (after) | umgesetzt, ungeprüft | Nach Entwurf; Fotos Platzhalter; Funktionen der bisherigen Ansicht behalten |
+| 012 | Diagnostik | Griffkraft messen | `/tests/:slug` | vorhanden (after) | umgesetzt, ungeprüft | Nach Entwurf; Fotos Platzhalter; Funktionen der bisherigen Ansicht behalten |
 | 013 | Diagnostik | Cooper-Test vorbereiten | `/tests/:slug/details` | fehlt | gebaut | erste Prüfung läuft. Referenzbild fehlt, aus den anderen Ansichten abgeleitet |
 | 014 | Ergebnisse | Testverlauf | `/verlauf` | fehlt | offen |  |
 | 015 | Ergebnisse | Verlauf im Cooper-Test | `/verlauf/test/:slug` | fehlt | offen |  |
@@ -86,7 +86,7 @@ Prüfberichte: `PRUEFUNG-DESIGN-1.md` (001, 002, 007, 056) auf `cloud/s-design-p
 | 076 | Tagebuch | Fuel | `/fuel` | fehlt | offen |  |
 | 077 | Tagebuch | Gesundheit | `/gesundheit` | fehlt | offen |  |
 | 078 | Tagebuch | Wettkampfwoche | `/peakweek` | fehlt | offen |  |
-| 079 | Diagnostik | Deine Judowerte | `/sportmodul` | fehlt | offen |  |
+| 079 | Diagnostik | Deine Judowerte | `/sportmodul` | vorhanden (after) | umgesetzt, ungeprüft | Nach Entwurf; Fotos Platzhalter; Funktionen der bisherigen Ansicht behalten |
 | 080 | Konto & recht | Für mich freigegeben | `/freigaben` | fehlt | offen |  |
 | 081 | Konto & recht | Geschützter Bereich |  | fehlt | offen |  |
 | 082 | Ergebnisse | Leistung auf einer Seite | `/einseiter` | fehlt | offen |  |

@@ -909,7 +909,7 @@
   },
   "sport": {
     "eyebrow": "Idrett",
-    "standing": "Din nåværende status",
+    "standing": "Dine verdier",
     "noStanding": "Ingen resultat for denne idretten ennå.",
     "recommended": "Anbefalte tester",
     "recommendedHint": "Prioritert etter hva som sier deg mest akkurat nå.",

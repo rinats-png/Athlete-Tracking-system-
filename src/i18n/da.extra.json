@@ -8452,5 +8452,46 @@
       "gruppentest": "Gruppe der tester sammen",
       "messstation": "Opstillet målestation i en hal"
     }
+  },
+  "messen": {
+    "areaEyebrow": "Mål / {{area}}",
+    "areaTitle": {
+      "strength": "Styrketests",
+      "endurance": "Udholdenhedstests",
+      "power": "Eksplosivitetstests",
+      "speed": "Hurtighedstests"
+    },
+    "allArea": {
+      "strength": "Alle styrketests",
+      "endurance": "Alle udholdenhedstests",
+      "power": "Alle eksplosivitetstests",
+      "speed": "Alle hurtighedstests"
+    },
+    "forSport": "Til {{sport}}",
+    "allTests": "Alle tests",
+    "allShort": "Alle",
+    "fitting": "Passer til {{sport}}",
+    "selection": "Dit testvalg",
+    "measuredOf": "{{done}} af {{total}} tests målt",
+    "choose": "Vælg test",
+    "coreTitle": "Kernetests: {{sport}}",
+    "coreOpen": "Mangler · {{names}}",
+    "coreDone": "Alle kernetests er målt.",
+    "batteryEyebrow": "Testserie / {{sport}}",
+    "testsAbout": "{{count}} tests · ca. {{minutes}} min",
+    "lastValues": "Dine seneste værdier",
+    "pickEyebrow": "Diagnostik / Ny aftale",
+    "pickTitle": "Vælg tests",
+    "addTest": "Tilføj test",
+    "suggestions": "Forslag til {{sport}}",
+    "chooseBattery": "Vælg testserie",
+    "sport": "Sportsgren",
+    "withoutGear": "Uden udstyr",
+    "moduleEyebrow": "Sportsmodul / {{sport}}",
+    "moduleTitle": "Dine værdier",
+    "captured": "Registrerede værdier",
+    "present": "Registreret",
+    "openMeasurements": "Åbne målinger",
+    "measureTitle": "Mål {{test}}"
   }
 }

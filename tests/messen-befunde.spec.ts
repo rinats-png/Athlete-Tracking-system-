@@ -67,7 +67,8 @@ test('Anzahl «mit deiner Ausrüstung» zählt nur Zeilen ohne «fehlt»', async
   await openDemo(page)
   await page.evaluate(() => localStorage.setItem('kydon.equipment', JSON.stringify(['screen_device'])))
   await page.goto('/tests', { waitUntil: 'domcontentloaded' })
-  const filter = page.getByTestId('tests-filterbar').getByRole('radio')
+  // Die Fähigkeiten stehen beim Katalog; die Leiste trägt den Umschalter des Entwurfs.
+  const filter = page.getByRole('radiogroup', { name: /Kategorie/ }).getByRole('radio')
   const section = page.getByTestId('catalog-rest')
   for (const index of [1, 2, 3]) {
     await filter.nth(index).click()
@@ -96,7 +97,7 @@ test('Filterwechsel in der klebenden Leiste führt an den Anfang der neuen Liste
   await expect(section).toBeAttached()
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
   const bar = page.getByTestId('tests-filterbar')
-  await bar.getByRole('radio', { name: 'Ausdauer', exact: true }).click()
+  await section.getByRole('radio', { name: 'Ausdauer', exact: true }).click()
   await expect.poll(async () => {
     const top = (await section.boundingBox())!.y
     const end = await bar.boundingBox()

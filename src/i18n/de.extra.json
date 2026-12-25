@@ -8452,5 +8452,46 @@
       "gruppentest": "Gruppe beim gemeinsamen Test",
       "messstation": "Aufgebaute Messstation in der Halle"
     }
+  },
+  "messen": {
+    "areaEyebrow": "Messen / {{area}}",
+    "areaTitle": {
+      "strength": "Krafttests",
+      "endurance": "Ausdauertests",
+      "power": "Explosivitätstests",
+      "speed": "Schnelligkeitstests"
+    },
+    "allArea": {
+      "strength": "Alle Krafttests",
+      "endurance": "Alle Ausdauertests",
+      "power": "Alle Explosivitätstests",
+      "speed": "Alle Schnelligkeitstests"
+    },
+    "forSport": "Für {{sport}}",
+    "allTests": "Alle Tests",
+    "allShort": "Alle",
+    "fitting": "Passend zu {{sport}}",
+    "selection": "Deine Testauswahl",
+    "measuredOf": "{{done}} von {{total}} Tests gemessen",
+    "choose": "Test auswählen",
+    "coreTitle": "Kerntests im {{sport}}",
+    "coreOpen": "Noch offen · {{names}}",
+    "coreDone": "Alle Kerntests sind gemessen.",
+    "batteryEyebrow": "Testreihe / {{sport}}",
+    "testsAbout": "{{count}} Tests · ca. {{minutes}} Min.",
+    "lastValues": "Deine letzten Werte",
+    "pickEyebrow": "Diagnostik / Neuer Termin",
+    "pickTitle": "Tests auswählen",
+    "addTest": "Test hinzufügen",
+    "suggestions": "Vorschläge für {{sport}}",
+    "chooseBattery": "Testreihe auswählen",
+    "sport": "Sportart",
+    "withoutGear": "Ohne Geräte",
+    "moduleEyebrow": "Sportmodul / {{sport}}",
+    "moduleTitle": "Deine Werte",
+    "captured": "Erfasste Werte",
+    "present": "Vorhanden",
+    "openMeasurements": "Offene Messungen",
+    "measureTitle": "{{test}} messen"
   }
 }

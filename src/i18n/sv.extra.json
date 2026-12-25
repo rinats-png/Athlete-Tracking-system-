@@ -8452,5 +8452,46 @@
       "gruppentest": "Grupp som testar tillsammans",
       "messstation": "Uppställd mätstation i en hall"
     }
+  },
+  "messen": {
+    "areaEyebrow": "Mät / {{area}}",
+    "areaTitle": {
+      "strength": "Styrketester",
+      "endurance": "Uthållighetstester",
+      "power": "Explosivitetstester",
+      "speed": "Snabbhetstester"
+    },
+    "allArea": {
+      "strength": "Alla styrketester",
+      "endurance": "Alla uthållighetstester",
+      "power": "Alla explosivitetstester",
+      "speed": "Alla snabbhetstester"
+    },
+    "forSport": "För {{sport}}",
+    "allTests": "Alla tester",
+    "allShort": "Alla",
+    "fitting": "Passar {{sport}}",
+    "selection": "Ditt testurval",
+    "measuredOf": "{{done}} av {{total}} tester mätta",
+    "choose": "Välj test",
+    "coreTitle": "Kärntester: {{sport}}",
+    "coreOpen": "Återstår · {{names}}",
+    "coreDone": "Alla kärntester är mätta.",
+    "batteryEyebrow": "Testserie / {{sport}}",
+    "testsAbout": "{{count}} tester · ca {{minutes}} min",
+    "lastValues": "Dina senaste värden",
+    "pickEyebrow": "Diagnostik / Nytt tillfälle",
+    "pickTitle": "Välj tester",
+    "addTest": "Lägg till test",
+    "suggestions": "Förslag för {{sport}}",
+    "chooseBattery": "Välj testserie",
+    "sport": "Idrott",
+    "withoutGear": "Utan utrustning",
+    "moduleEyebrow": "Idrottsmodul / {{sport}}",
+    "moduleTitle": "Dina värden",
+    "captured": "Registrerade värden",
+    "present": "Registrerat",
+    "openMeasurements": "Öppna mätningar",
+    "measureTitle": "Mät {{test}}"
   }
 }

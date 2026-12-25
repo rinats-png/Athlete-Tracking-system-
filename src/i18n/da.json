@@ -909,7 +909,7 @@
   },
   "sport": {
     "eyebrow": "Sport",
-    "standing": "Hvor du står nu",
+    "standing": "Dine værdier",
     "noStanding": "Intet resultat for denne sport endnu.",
     "recommended": "Anbefalede tests",
     "recommendedHint": "Prioriteret efter, hvad der fortæller dig mest lige nu.",

@@ -4,7 +4,11 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Circle, CircleCheck, Play } from 'lucide-react'
 import { Panel } from '@/components/ui/Panel'
-import { TestThumb } from '@/features/shared/TestRows'
+import { ProgressBar } from '@/components/ui/Progress'
+import { abilityList, TestThumb } from '@/features/shared/TestRows'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { motivFuer } from '@/data/motive'
+import { disciplineById } from '@/data/sportProfiles'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
@@ -62,6 +66,9 @@ export function BatteryScreen() {
     return { testSlug, latest, done }
   })
   const doneCount = rows.filter((r) => r.done).length
+  const sportId = battery.slug.startsWith('discipline:') ? battery.slug.slice('discipline:'.length) : data.profile.disciplineId
+  const sport = disciplineById(battery.disciplineIds?.includes(sportId ?? '') || battery.slug.startsWith('discipline:') ? sportId : null)
+  const chip = t('messen.testsAbout', { count: rows.length, minutes: battery.durationMinutes })
 
   const start = () => {
     if (startedRef.current) return
@@ -91,26 +98,29 @@ export function BatteryScreen() {
           {t('diag.eyebrow')}
         </Link>
       </Button>
-      <ScreenHeader eyebrow={t('battery.eyebrow')} title={pick(battery.name, locale)} intro={pick(battery.description, locale) ?? rationale(battery.slug.replace(/^discipline:/, ''))} />
+      <ScreenHeader
+        eyebrow={sport ? t('messen.batteryEyebrow', { sport: pick(sport.name, locale) }) : t('battery.eyebrow')}
+        title={pick(battery.name, locale)}
+        intro={`${pick(battery.description, locale) ?? rationale(battery.slug.replace(/^discipline:/, ''))} ${t('battery.summary')}`}
+      />
 
       <div className="max-w-2xl">
-        <Panel className="p-[18px]">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-            <h2 className="text-[17px] font-bold">{t('battery.progress', { done: doneCount, total: rows.length })}</h2>
-            <span className="text-[13px] text-ink-secondary">{t('battery.duration', { minutes: battery.durationMinutes })}</span>
-          </div>
-          <div role="progressbar" aria-label={t('battery.progress', { done: doneCount, total: rows.length })} aria-valuenow={doneCount} aria-valuemin={0} aria-valuemax={rows.length} className="mt-3 h-2 overflow-hidden rounded-pill bg-[var(--k-progress-track)]">
-            <div className="h-full rounded-pill bg-[var(--k-progress)]" style={{ width: `${(doneCount / Math.max(1, rows.length)) * 100}%` }} />
-          </div>
-          <p className="mt-3 text-[13px] text-ink-secondary">{t('battery.startHint')} {t('battery.summary')}</p>
-          <p className="mt-1 text-[12px] text-ink-muted">{t('battery.doneWithin', { days: DEFAULT_RETEST_DAYS })}</p>
-          <Button variant="primary" size="lg" className="mt-4 min-h-[52px] w-full" onClick={start}>
-            <Play size={16} strokeWidth={2.5} aria-hidden />
-            {t('battery.start')}
-          </Button>
+        <PhotoHero short className="mb-3" testId="battery-hero" motiv={motivFuer({ sport: sport?.id ?? null, ansicht: 'held' })} chip={chip} title={abilityList(battery.testSlugs, t, locale)} />
+
+        <Panel className="p-[17px]">
+          <h2 className="k-h3 text-ink">{t('battery.progress', { done: doneCount, total: rows.length })}</h2>
+          <ProgressBar done={doneCount} total={rows.length} label={t('battery.progress', { done: doneCount, total: rows.length })} className="mt-[13px] mb-2" />
+          <p className="k-small">{t('battery.startHint')}</p>
+          <p className="k-small mt-1">{t('battery.doneWithin', { days: DEFAULT_RETEST_DAYS })}</p>
         </Panel>
 
-        <ul className="mt-3 divide-y divide-line border-b border-line">
+        <Button variant="primary" size="lg" className="mt-3 min-h-[52px] w-full" onClick={start}>
+          <Play size={16} strokeWidth={2.5} aria-hidden />
+          {t('battery.start')}
+        </Button>
+
+        <h2 className="section-title mt-5 mb-[11px]">{t('messen.lastValues')}</h2>
+        <ul className="panel divide-y divide-line px-[15px] py-[3px]">
           {rows.map(({ testSlug, latest, done }) => {
             const test = getTest(testSlug)
             if (!test) return null

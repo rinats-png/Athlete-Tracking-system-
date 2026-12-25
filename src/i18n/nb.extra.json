@@ -8452,5 +8452,46 @@
       "gruppentest": "Gruppe som testes sammen",
       "messstation": "Oppsatt målestasjon i en hall"
     }
+  },
+  "messen": {
+    "areaEyebrow": "Mål / {{area}}",
+    "areaTitle": {
+      "strength": "Styrketester",
+      "endurance": "Utholdenhetstester",
+      "power": "Spensttester",
+      "speed": "Hurtighetstester"
+    },
+    "allArea": {
+      "strength": "Alle styrketester",
+      "endurance": "Alle utholdenhetstester",
+      "power": "Alle spensttester",
+      "speed": "Alle hurtighetstester"
+    },
+    "forSport": "For {{sport}}",
+    "allTests": "Alle tester",
+    "allShort": "Alle",
+    "fitting": "Passer til {{sport}}",
+    "selection": "Ditt testutvalg",
+    "measuredOf": "{{done}} av {{total}} tester målt",
+    "choose": "Velg test",
+    "coreTitle": "Kjernetester: {{sport}}",
+    "coreOpen": "Gjenstår · {{names}}",
+    "coreDone": "Alle kjernetester er målt.",
+    "batteryEyebrow": "Testserie / {{sport}}",
+    "testsAbout": "{{count}} tester · ca. {{minutes}} min",
+    "lastValues": "Dine siste verdier",
+    "pickEyebrow": "Diagnostikk / Ny avtale",
+    "pickTitle": "Velg tester",
+    "addTest": "Legg til test",
+    "suggestions": "Forslag for {{sport}}",
+    "chooseBattery": "Velg testserie",
+    "sport": "Idrett",
+    "withoutGear": "Uten utstyr",
+    "moduleEyebrow": "Idrettsmodul / {{sport}}",
+    "moduleTitle": "Dine verdier",
+    "captured": "Registrerte verdier",
+    "present": "Registrert",
+    "openMeasurements": "Åpne målinger",
+    "measureTitle": "Mål {{test}}"
   }
 }

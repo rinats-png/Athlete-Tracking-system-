@@ -8452,5 +8452,46 @@
       "gruppentest": "Groep doet samen een test",
       "messstation": "Opgesteld meetstation in een sporthal"
     }
+  },
+  "messen": {
+    "areaEyebrow": "Meten / {{area}}",
+    "areaTitle": {
+      "strength": "Krachttests",
+      "endurance": "Uithoudingstests",
+      "power": "Explosiviteitstests",
+      "speed": "Snelheidstests"
+    },
+    "allArea": {
+      "strength": "Alle krachttests",
+      "endurance": "Alle uithoudingstests",
+      "power": "Alle explosiviteitstests",
+      "speed": "Alle snelheidstests"
+    },
+    "forSport": "Voor {{sport}}",
+    "allTests": "Alle tests",
+    "allShort": "Alle",
+    "fitting": "Past bij {{sport}}",
+    "selection": "Jouw testkeuze",
+    "measuredOf": "{{done}} van {{total}} tests gemeten",
+    "choose": "Test kiezen",
+    "coreTitle": "Kerntests: {{sport}}",
+    "coreOpen": "Nog open · {{names}}",
+    "coreDone": "Alle kerntests zijn gemeten.",
+    "batteryEyebrow": "Testreeks / {{sport}}",
+    "testsAbout": "{{count}} tests · ca. {{minutes}} min",
+    "lastValues": "Je laatste waarden",
+    "pickEyebrow": "Diagnostiek / Nieuwe afspraak",
+    "pickTitle": "Tests kiezen",
+    "addTest": "Test toevoegen",
+    "suggestions": "Voorstellen voor {{sport}}",
+    "chooseBattery": "Testreeks kiezen",
+    "sport": "Sport",
+    "withoutGear": "Zonder materiaal",
+    "moduleEyebrow": "Sportmodule / {{sport}}",
+    "moduleTitle": "Jouw waarden",
+    "captured": "Vastgelegde waarden",
+    "present": "Aanwezig",
+    "openMeasurements": "Open metingen",
+    "measureTitle": "{{test}} meten"
   }
 }
