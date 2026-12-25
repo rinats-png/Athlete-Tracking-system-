@@ -720,10 +720,10 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
             {focus.fields.map((f) => {
               const v = readable(rows[focus.i]?.[focus.n]?.values[f])
               const step = STEP[f]
-              const taste = 'grid h-11 min-w-[44px] flex-1 place-items-center rounded-[var(--radius-field)] bg-plane @[9.25rem]:w-11 @[9.25rem]:flex-none'
+              const taste = 'grid h-11 min-w-[44px] flex-1 place-items-center rounded-[var(--radius-field)] text-ink-secondary active:bg-plane @max-[9.25rem]:bg-plane @[9.25rem]:w-11 @[9.25rem]:flex-none'
               return (
-                <div key={f} data-zahlfeld className="@container min-w-0 rounded-[var(--radius-field)] border border-line bg-surface p-1.5 pt-1 shadow-[var(--elev-1)] scroll-mt-[112px]">
-                  <p className="label-tag flex items-center justify-between gap-1 px-1">
+                <div key={f} data-zahlfeld className="@container min-w-0 rounded-[18px] bg-surface p-1.5 pt-2.5 shadow-[var(--elev-1)] scroll-mt-[112px]">
+                  <p className="flex items-center justify-between gap-1 px-2.5 text-[13px] leading-snug text-ink-secondary">
                     <span className="min-w-0 [overflow-wrap:anywhere]">{t(`setlog.fl.${f}`)}</span>
                     <Pencil size={13} aria-hidden className="shrink-0 text-ink-muted @max-[8.5rem]:hidden" />
                   </p>
@@ -745,10 +745,26 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       ) : doneCount > 0 ? (
         <p className="mb-4 rounded-2xl border border-accent bg-accent-quiet px-4 py-3 text-[14px]" data-testid="setlog-all-done">{t('workout.focus.allDone')}</p>
       ) : null}
+      {focus?.barbell && (() => {
+            const kg = rows[focus.i]?.[focus.n]?.values.weightKg ?? null
+            // Dieselbe Grenze wie die Eingabeprüfung: zu Ungültigem gibt es keine Scheiben.
+            if (kg == null || !(kg > 0) || invalidSetFields({ weightKg: kg }).length > 0) return null
+            const load = plateLoad(kg, barKg)
+            const fmt = (v: number) => formatNumber(v, locale, v % 1 === 0 ? 0 : 2)
+            return (
+              <p className="-mt-1 -mb-0.5 flex flex-wrap items-center gap-x-1.5 px-1.5 text-[13px] text-ink-secondary" data-testid="setlog-plates">
+                <button type="button" onClick={cycleBar} data-testid="setlog-bar" className="min-h-11 underline decoration-dotted underline-offset-4">
+                  {t('setlog.plates.bar', { kg: barKg })}
+                </button>
+                <span className="text-ink-secondary">{load.perSide.length > 0 ? t('setlog.plates.perSide', { plates: plateLine(load, fmt) }) : kg < barKg ? t('setlog.plates.belowBar') : t('setlog.plates.barOnly')}</span>
+                {load.remainderKg > 0 && <span className="text-warning">{t('setlog.plates.rest', { rest: fmt(load.remainderKg) })}</span>}
+              </p>
+            )
+          })()}
       {focus && (
         // Im Inhaltsfluss, nie klebend: eine schwebende Taste läge über Wiederholungen, ± und Stangenwahl (130 %, 320 px).
-        // Vorbelegtes steht vor der Bestätigung als solches da (Abweichung vom Entwurf, der den Hinweis darunter führt).
-        <ActionArea className="mb-2 !gap-1.5" before={confirmed.length === 0 ? <Notice testId="setlog-prefilled" className="!-mt-1 !px-3 !py-1 !text-[0.71875rem] !leading-tight">{t('setlog.prefilled')}</Notice> : null}>
+        // Die eingetragenen Werte stehen auf der Taste; der Vorbelegt-Hinweis folgt unter «Heute erfasst» (Entwurf 104).
+        <ActionArea className="mb-2 !gap-1.5">
           <Button variant="primary" size="lg" className="!min-h-[49px] !py-1.5" onClick={() => tick(focus.i, focus.n, focus.p, true)} data-testid="setlog-done-set">
             <span>
               {t('setlog.confirm')}
@@ -759,32 +775,6 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
           </Button>
         </ActionArea>
       )}
-      {focus?.barbell && (() => {
-            const kg = rows[focus.i]?.[focus.n]?.values.weightKg ?? null
-            // Dieselbe Grenze wie die Eingabeprüfung: zu Ungültigem gibt es keine Scheiben.
-            if (kg == null || !(kg > 0) || invalidSetFields({ weightKg: kg }).length > 0) return null
-            const load = plateLoad(kg, barKg)
-            const fmt = (v: number) => formatNumber(v, locale, v % 1 === 0 ? 0 : 2)
-            return (
-              <p className="-my-1 flex flex-wrap items-center gap-x-2 text-[13px]" data-testid="setlog-plates">
-                <button type="button" onClick={cycleBar} data-testid="setlog-bar" className="min-h-11 text-[12px] text-accent-text underline underline-offset-2">
-                  {t('setlog.plates.bar', { kg: barKg })}
-                </button>
-                <span className="text-ink-secondary">{load.perSide.length > 0 ? t('setlog.plates.perSide', { plates: plateLine(load, fmt) }) : kg < barKg ? t('setlog.plates.belowBar') : t('setlog.plates.barOnly')}</span>
-                {load.remainderKg > 0 && <span className="text-warning">{t('setlog.plates.rest', { rest: fmt(load.remainderKg) })}</span>}
-              </p>
-            )
-          })()}
-      {focus && (focus.countable || focus.swappable) && (
-        <div className="mb-1 flex flex-wrap justify-center gap-x-2">
-          {focus.countable && (
-            <button type="button" onClick={() => setCamera(true)} data-testid="setlog-camera" className="inline-flex min-h-12 items-center gap-1.5 rounded-pill px-4 text-[14px] text-ink-secondary"><Camera size={16} aria-hidden />{t('workout.camera.chip')}</button>
-          )}
-          {focus.swappable && (
-            <button type="button" onClick={() => { setPicking(focus.i); document.querySelector(`[data-testid="setlog-part-${focus.i}"]`)?.scrollIntoView({ block: 'center' }) }} className="inline-flex min-h-12 items-center gap-1.5 rounded-pill px-4 text-[14px] text-ink-secondary"><Repeat2 size={16} aria-hidden />{t('setlog.swap')}</button>
-          )}
-        </div>
-      )}
       {focus?.progression && <LoadHintCard hint={focus.progression} />}
       </div>
       <div className="contents lg:block">
@@ -793,6 +783,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         <h2 className="section-title">{t('setlog.today')}</h2>
         <p className="text-[15px] font-bold text-accent-text tabular-nums"><span data-testid="setlog-count">{doneCount}</span> {t('setlog.ofTotal', { n: rowCount })}</p>
       </div>
+      {focus && confirmed.length === 0 && <Notice testId="setlog-prefilled" className="mb-3">{t('setlog.prefilled')}</Notice>}
       {confirmed.length > 0 && (
         <ul className="mb-4 divide-y divide-line border-y border-line" data-testid="setlog-confirmed">
           {confirmed.map((c) => (
@@ -805,10 +796,20 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         </ul>
       )}
       {onFinish && (
-        <button type="button" onClick={onFinish} data-testid="setlog-end" className="mb-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-pill bg-[var(--segment-track)] px-6 text-[15px] font-bold text-accent-text">
+        <button type="button" onClick={onFinish} data-testid="setlog-end" className="mb-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-pill bg-[var(--segment-track)] px-6 text-[0.9375rem] font-bold text-accent-text">
           {t('setlog.endUnit')}
           <Square size={16} aria-hidden />
         </button>
+      )}
+      {focus && (focus.countable || focus.swappable) && (
+        <div className="-mt-2 mb-3 flex flex-wrap justify-center gap-x-2">
+          {focus.countable && (
+            <button type="button" onClick={() => setCamera(true)} data-testid="setlog-camera" className="inline-flex min-h-12 items-center gap-1.5 rounded-pill px-4 text-[13px] text-ink-secondary"><Camera size={16} aria-hidden />{t('workout.camera.chip')}</button>
+          )}
+          {focus.swappable && (
+            <button type="button" onClick={() => { setPicking(focus.i); document.querySelector(`[data-testid="setlog-part-${focus.i}"]`)?.scrollIntoView({ block: 'center' }) }} className="inline-flex min-h-12 items-center gap-1.5 rounded-pill px-4 text-[13px] text-ink-secondary"><Repeat2 size={16} aria-hidden />{t('setlog.swap')}</button>
+          )}
+        </div>
       )}
       {(rowCount > MAX_SETS_PER_SESSION || doneCount >= MAX_SETS_PER_SESSION) && (
         <p role="alert" className="mb-3 text-[13px] text-warning" data-testid="setlog-max-session">{t('setlog.max.session', { max: MAX_SETS_PER_SESSION })}</p>

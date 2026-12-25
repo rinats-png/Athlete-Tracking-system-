@@ -7,6 +7,13 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 24. Dezember 2026
 
+## Stand 25.12. — Design 17B, gemeinsame Bausteine (`cloud/design-17b-gesamt`, gebaut, nicht abgenommen)
+
+- Nach der Betreiberbewertung geändert: 001, 007, 098, 102, 104, dazu Schrift der Knöpfe in rem und Tastaturfolge auf 002 bei niedrigem Schirm. Eine gemeinsame Empfehlungsregel für 001, 007, 056.
+- Offen beim Betreiber: Designabnahme; eigener Bildbestand nach [BILDBEDARF-106](design/BILDBEDARF-106.md) (Platzhalter bleiben, nichts wird beschafft).
+- Bildschirmtastatur nur in Emulation geprüft (390×420), nicht am Gerät.
+- Die übrigen Ansichten folgen in Funktionsgruppen; nächste: Diagnostik.
+
 ## Stand 24.12., 19:00
 
 Bericht: [sprint/berichte/2026-12-24_1900.md](sprint/berichte/2026-12-24_1900.md). Offen beim Betreiber: Planen aus

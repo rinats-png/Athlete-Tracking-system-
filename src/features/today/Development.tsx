@@ -90,7 +90,7 @@ function TestRow({ result, change }: { result: StoredResult; change: RecentChang
   const proven = v === 'better' || v === 'worse'
   // Zwei Zeilen: Name und Wert, darunter Datum und in wenigen Worten, wie
   // sicher die Veränderung ist. Betrag, Bezug und Urteil stehen aufgeklappt.
-  const short = report ? t(`athleteToday.development.short.${proven || v === 'within_noise' ? v : 'open'}`) : null
+  const short = proven ? t(`athleteToday.development.short.${v}`) : null
   return (
     <div data-testid={report ? `change-${slug}` : `today-single-${slug}`} className="py-2.5">
       <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex min-h-[52px] w-full min-w-0 items-center gap-3 text-left" data-testid={report ? `change-${slug}-toggle` : undefined}>
@@ -99,18 +99,16 @@ function TestRow({ result, change }: { result: StoredResult; change: RecentChang
           : <RowThumb image={testThumbImage(slug)} motiv={motiv.art === 'platzhalter' ? undefined : motiv} />}
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-baseline justify-between gap-x-3">
-            <span className="k-h3 min-w-0 flex-[1_1_7rem] hyphens-auto [overflow-wrap:anywhere]">{(pick(test?.name, locale) ?? slug).replace(/\s*\([^)]*\)$/, '')}</span>
+            <span className="k-h3 min-w-0 flex-[1_1_7rem] hyphens-auto [overflow-wrap:anywhere]">{t(`performance.shortName.${slug}`, { defaultValue: (pick(test?.name, locale) ?? slug).replace(/\s*\([^)]*\)$/, '') })}</span>
             <BigValue result={result} className="ml-auto text-[16px]" />
           </span>
           <span className="k-small mt-0.5 block">
             {formatDate(result.performedAt, locale)}{resultMark(result) ? ` · ${t(resultMark(result)!)}` : ''}
-            {report && (
+            {/* Entwurf 001: nur das Datum. Ein belegtes Urteil steht dabei; Betrag, Bezug und «noch offen» stehen aufgeklappt. */}
+            {proven && (
               <>
                 {' · '}
-                {/* Der Betrag steht schon in der Zeile (Prüfung 17B, 001); Bezug und Urteil bleiben aufgeklappt. */}
-                <span className="whitespace-nowrap tabular-nums">{formatChange(slug, report, locale)}</span>
-                {' · '}
-                <span className={cn(proven && `whitespace-nowrap inline-flex items-center gap-0.5 font-semibold ${tone}`)}>
+                <span className={cn('whitespace-nowrap inline-flex items-center gap-0.5 font-semibold', tone)}>
                   {Icon && <Icon size={13} aria-hidden />}
                   {short}
                 </span>

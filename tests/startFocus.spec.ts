@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { COMEBACK_AFTER_DAYS, COMPETITION_NEAR_DAYS, openGoal, startFocus, type StartInput } from '../src/domain/startFocus'
+import { COMEBACK_AFTER_DAYS, COMPETITION_NEAR_DAYS, empfohlenerTest, openGoal, startFocus, type StartInput } from '../src/domain/startFocus'
 import { dueTests } from '../src/domain/reminders'
 import type { StoredAssessment, StoredResult } from '../src/lib/store/localStore'
 
@@ -83,4 +83,19 @@ test('abgebrochen: nie Ausgangswert oder Stand; nur Abbrüche führen zur Wieder
   expect(focus({ results: [ab(two[1])] })).toMatchObject({ kind: 'repeat', result: { id: 'b' } })
   expect(focus({ results: [two[0], ab(two[1])] })).toMatchObject({ kind: 'baseline', result: { id: 'a' } })
   expect(focus({ results: [...two, ab(result('c', 'grip_strength', 1, 9))] })).toMatchObject({ kind: 'state', result: { id: 'b' } })
+})
+
+/** Die gemeinsame Regel für Übersicht, Ergebnis und Leistungsprofil (`empfohlenerTest`, Eingaben aus `useStartFocus`). */
+test('Empfehlung: eine heute geplante Einheit hebt das offene Ziel auch für Ergebnis und Profil auf', () => {
+  const vorschlag = { slug: 'countermovement_jump', reasons: ['missing'] }
+  const goals = { grip_strength: 70 }
+  expect(empfohlenerTest(focus({ goals }), vorschlag)).toEqual({ slug: 'grip_strength', reasons: ['goal_fit'] })
+  expect(empfohlenerTest(focus({ goals, plannedToday: true }), vorschlag)).toEqual(vorschlag)
+})
+
+test('Empfehlung: nach einer einzigen Messung zählt ein offenes Ziel nicht, nur eine fällige Wiederholung', () => {
+  const vorschlag = { slug: 'countermovement_jump', reasons: ['missing'] }
+  const goals = { grip_strength: 70 }
+  expect(empfohlenerTest(focus({ results: [result('a', 'grip_strength', 3)], goals }), vorschlag)).toEqual(vorschlag)
+  expect(empfohlenerTest(focus({ results: [result('a', 'grip_strength', 120)], goals }), vorschlag)).toEqual({ slug: 'grip_strength', reasons: ['overdue'] })
 })

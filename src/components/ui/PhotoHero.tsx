@@ -48,7 +48,7 @@ export function PhotoHero({ motiv, motivName, image, position, chip, title, titl
   goTestId?: string
 }) {
   const whole = !!to && !go
-  const button = 'k-action inline-flex min-h-11 w-fit max-w-full items-center gap-2.5 rounded-pill px-4 py-2 text-[13px] leading-tight font-[690]'
+  const button = 'k-action inline-flex min-h-11 w-fit max-w-full items-center gap-2.5 rounded-pill px-4 py-2 text-[0.8125rem] leading-tight font-[690]'
   const inner = (
     <>
       <div className="flex items-start justify-between gap-2.5">
@@ -63,7 +63,7 @@ export function PhotoHero({ motiv, motivName, image, position, chip, title, titl
           <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-1">
             {go && to && <Link to={to} data-testid={goTestId} className={button}>{go}<ArrowRight size={18} aria-hidden /></Link>}
             {go && !to && <button type="button" onClick={onGo} data-testid={goTestId} className={button}>{go}<ArrowRight size={18} aria-hidden /></button>}
-            {second && <Link to={second.to} className="inline-flex min-h-11 items-center text-[13px] font-semibold text-white underline-offset-4 hover:underline">{second.label}</Link>}
+            {second && <Link to={second.to} className="inline-flex min-h-11 items-center text-[0.8125rem] font-semibold text-white underline-offset-4 hover:underline">{second.label}</Link>}
           </div>
         )}
       </div>

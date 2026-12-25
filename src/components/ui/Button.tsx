@@ -31,9 +31,9 @@ const button = cva(
       // Ein optisch kleinerer Knopf mit unsichtbar vergrösserter Fläche wäre
       // für Tastatur und Screenreader nicht dasselbe.
       size: {
-        sm: 'min-h-11 px-4 py-2 text-[13px]',
-        md: 'min-h-11 px-4 py-2 text-[14px]',
-        lg: 'min-h-[49px] px-[15px] py-2.5 text-[14px] lg:text-[15px]',
+        sm: 'min-h-11 px-4 py-2 text-[0.8125rem]',
+        md: 'min-h-11 px-4 py-2 text-[0.875rem]',
+        lg: 'min-h-[49px] px-[15px] py-2.5 text-[0.875rem] lg:text-[0.9375rem]',
         icon: 'h-[44px] w-[44px]',
       },
     },

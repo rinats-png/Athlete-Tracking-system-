@@ -1,14 +1,18 @@
 import { useSyncExternalStore } from 'react'
 
-/** Ab 1024 px gibt es Seitenspalten. Was dort anders steht, steht so nur einmal im Baum. */
-const WIDE = '(min-width: 1024px)'
-
-export const useWide = () =>
-  useSyncExternalStore(
+function useQuery(media: string) {
+  return useSyncExternalStore(
     (onChange) => {
-      const query = window.matchMedia(WIDE)
+      const query = window.matchMedia(media)
       query.addEventListener('change', onChange)
       return () => query.removeEventListener('change', onChange)
     },
-    () => window.matchMedia(WIDE).matches,
+    () => window.matchMedia(media).matches,
   )
+}
+
+/** Ab 1024 px gibt es Seitenspalten. Was dort anders steht, steht so nur einmal im Baum. */
+export const useWide = () => useQuery('(min-width: 1024px)')
+
+/** Niedriger Schirm (etwa 320×568): was zuerst sichtbar sein muss, steht dann auch im Baum zuerst. */
+export const useLow = () => useQuery('(max-height: 600px)')

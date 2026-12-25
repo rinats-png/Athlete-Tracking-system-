@@ -7,8 +7,8 @@ import { ChevronRight, Flag, Target } from 'lucide-react'
 import { Disclosure, Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { sessionName } from '@/features/plan/planText'
 import { planMode } from '@/domain/planMode'
-import { catchUpOccurrences, occurrences, openOccurrencesOn, shownBlock } from '@/domain/trainingBlock'
-import { lockedPlan, openPlan } from '@/domain/selfMadePlan'
+import { occurrences, shownBlock } from '@/domain/trainingBlock'
+import { lockedPlan } from '@/domain/selfMadePlan'
 import { PlanLockedNotice } from '@/features/plan/PlanLockedNotice'
 import { sessionThumbImage } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
@@ -17,7 +17,8 @@ import { SportHero } from '@/components/ui/SportHero'
 import { ProgressCard } from '@/components/ui/Progress'
 import { Development } from './Development'
 import { StartCard } from './StartCard'
-import { openGoal, startFocus, type StartFocus } from '@/domain/startFocus'
+import { openGoal, type StartFocus } from '@/domain/startFocus'
+import { useStartFocus } from './useEmpfohlen'
 import type { StoredResult } from '@/lib/store/localStore'
 import { CheckInPanel } from './CheckInPanel'
 import { athleteToday, recentChanges } from '@/domain/performanceView'
@@ -28,12 +29,10 @@ import { disciplineById } from '@/data/sportProfiles'
 import { getTest } from '@/data/testCatalog'
 import { testThumbImage } from '@/data/testImages'
 import { formatResultValue } from '@/lib/resultView'
-import { dueTests } from '@/domain/reminders'
-import { ratingContextOf, reminderSettingsOf } from '@/features/shared/profileContext'
+import { ratingContextOf } from '@/features/shared/profileContext'
 import { pick } from '@/i18n/pick'
 import { weekMinutes, weekStrip } from '@/domain/weekStrip'
 import { TodayFocus, TodayWeek } from './TodayHero'
-import { localDay } from '@/domain/diary'
 
 // Das Kennzeichen «fachlich noch nicht geprüft» samt Regelregister wird
 // nachgeladen — «Heute» liegt im Startpaket (Grenze 1100 KB).
@@ -55,33 +54,10 @@ const quickFallback = (className: string) => <div className={`${className} h-[10
  * Grundlage; keine sagt, was zu trainieren ist.
  */
 export function AthleteToday() {
-  const { data, coachMaxAge, workouts, trainingBlocks } = useAppData()
-  const day = localDay()
+  const { data, trainingBlocks } = useAppData()
   const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
-  const active = trainingBlocks.find((b) => b.status === 'active') ?? null
-  const block = openPlan(active, mode)
+  const { focus, plan, block, active, today, day } = useStartFocus()
   const locked = lockedPlan(active ?? shownBlock(trainingBlocks), mode)
-  const plan = useMemo(() => {
-    if (!block) return null
-    const open = openOccurrencesOn(block, day)[0] ?? null
-    const missed = catchUpOccurrences(block, day).at(-1) ?? null
-    const upcoming = occurrences(block, day).find((o) => !o.done && o.date > day) ?? null
-    return { open, missed, upcoming }
-  }, [block, day])
-  const today = useMemo(() => athleteToday({ profile: data.profile, results: data.results, workouts }, new Date(), coachMaxAge), [data.profile, data.results, workouts, coachMaxAge])
-  const context = ratingContextOf(data.profile)
-  const profil = useStaerken()
-  const focus = startFocus({
-    assessments: data.assessments,
-    results: data.results,
-    due: dueTests(data.results, reminderSettingsOf(data.profile)),
-    event: today.event,
-    plannedToday: !!plan?.open,
-    workoutDays: workouts.map((w) => w.day),
-    goals: data.profile.testGoals,
-    context,
-    profil,
-  })
 
   // Ohne ein Ergebnis mit Wert: erster Besuch, auch wenn eine Messung offen ist.
   if (!data.results.some((r) => r.score != null))
@@ -116,7 +92,7 @@ function Header() {
   // Kurzer Wochentag ohne Punkt: die Zeile steht in Versalien.
   const date = new Date().toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'long' }).replace(/^(\p{L}+)\./u, '$1')
   return (
-    <header className="mb-4 pt-1">
+    <header className="mb-4">
       <p className="eyebrow">{date}{discipline && ` · ${pick(discipline.name, locale)}`}</p>
       <h1 className="k-h1 mt-1.5 [overflow-wrap:anywhere]">{t(`athleteToday.greeting.${greeting}`, { name: name ? `, ${name}` : '' })}</h1>
     </header>
@@ -130,7 +106,7 @@ function TodayWithData({ today, focus, plan, block, locked, day }: {
   today: ReturnType<typeof athleteToday>
   focus: Exclude<StartFocus, { kind: 'first' }>
   plan: Plan
-  block: ReturnType<typeof openPlan>
+  block: ReturnType<typeof useStartFocus>['block']
   locked: ReturnType<typeof lockedPlan>
   day: string
 }) {

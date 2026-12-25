@@ -1279,16 +1279,9 @@
     "sinceLast": "Sedan förra mätningen",
     "previousWas": "Den {{date}} var ditt värde {{value}}.",
     "differenceMeans": "Vad säger skillnaden?",
-    "openDay": "Om det är mer än dagsformen är ännu oklart.",
     "needMore": "För ett säkert besked om din förändring saknas fler jämförbara mätningar.",
     "methodRow": "Mätmetod",
-    "allComparisons": "Alla jämförelser",
-    "moreMonth": "{{amount}} mer än i {{when}}.",
-    "lessMonth": "{{amount}} mindre än i {{when}}.",
-    "sameMonth": "Samma värde som i {{when}}.",
-    "moreDate": "{{amount}} mer än den {{when}}.",
-    "lessDate": "{{amount}} mindre än den {{when}}.",
-    "sameDate": "Samma värde som den {{when}}."
+    "allComparisons": "Alla jämförelser"
   },
   "reminders": {
     "eyebrow": "Historik",

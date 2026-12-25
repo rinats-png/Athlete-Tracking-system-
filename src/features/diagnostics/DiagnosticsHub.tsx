@@ -12,7 +12,7 @@ import { testImageUrl } from '@/data/testImages'
 import { NEUTRAL_IMAGE, pictureProps } from '@/data/exerciseImages'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
-import { useWide } from '@/features/shared/useWide'
+import { useLow, useWide } from '@/features/shared/useWide'
 import { disciplineIdsOf } from '@/features/shared/profileContext'
 import { durationLabel, equipmentLabel } from '@/features/shared/testMeta'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -95,6 +95,7 @@ export function DiagnosticsHub() {
   // passt es nicht in die halbe Breite, steht eine Spalte.
   const longest = Math.max(...areaTiles.map((tile) => tile.name.length))
   const wide = useWide()
+  const niedrig = useLow()
   const sportsList = (
     <RowGroup flat className="mt-8 lg:mt-0" title={t('diag.sports')} testId="diag-sports">
       {sports.map((sport) => <SportCard key={sport.id} sport={sport} isMain={sport.id === main?.id} />)}
@@ -103,6 +104,34 @@ export function DiagnosticsHub() {
   )
   const entryImages = new Set<string | null>()
 
+  const titelkarte = (
+    <SportHero
+      testId="diag-hero"
+      goTestId="diag-my-sport"
+      disciplineId={main?.id ?? null}
+      categoryId={main?.categoryId ?? null}
+      chip={t(main ? 'tests.yourSport' : 'diag.eyebrow')}
+      title={main ? pick(main.name, locale) : t('diag.noSportHint')}
+      sub={main ? t('shelf.sportMeasured', { n: mainMeasured, of: mainSlugs.length }) : undefined}
+      to={main ? `/sport/${main.id}` : '/profil'}
+      go={t(main ? 'shelf.seeTests' : 'tests.chooseSport')}
+    />
+  )
+  const faehigkeiten = (
+    <section className={niedrig ? 'mb-3' : 'mt-4'} data-testid="diag-abilities">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3">
+        <h2 className="section-title">{t('shelf.abilities')}</h2>
+        <Link to="/tests" data-testid="diag-all-tests" className="inline-flex min-h-11 items-center text-[15px] font-semibold text-accent-text">{t('tests.catalog')}</Link>
+      </div>
+      <ul className="grid gap-3 text-[1rem]" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${(longest * 0.58 + 1.6).toFixed(1)}em), 1fr))` }}>
+        {areaTiles.map(({ area, name }) => (
+          <li key={area} className="grid min-w-0">
+            <PhotoTile motiv={motivFuer({ bereich: area, ansicht: 'kachel' })} title={name} to={`/diagnostik/bereich/${area}`} testId={`diag-area-${area}`} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
   return (
     <>
       <ScreenHeader
@@ -124,32 +153,8 @@ export function DiagnosticsHub() {
 
       <div className="grid grid-cols-1 gap-x-10 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="flex min-w-0 flex-col">
-          <SportHero
-            testId="diag-hero"
-            goTestId="diag-my-sport"
-            disciplineId={main?.id ?? null}
-            categoryId={main?.categoryId ?? null}
-            chip={t(main ? 'tests.yourSport' : 'diag.eyebrow')}
-            title={main ? pick(main.name, locale) : t('diag.noSportHint')}
-            sub={main ? t('shelf.sportMeasured', { n: mainMeasured, of: mainSlugs.length }) : undefined}
-            to={main ? `/sport/${main.id}` : '/profil'}
-            go={t(main ? 'shelf.seeTests' : 'tests.chooseSport')}
-          />
-
-          {/* Am niedrigen Schirm (320×568) stehen die Fähigkeiten vor der Titelkarte, damit Kacheln ohne Scrollen zu sehen sind. */}
-          <section className="mt-4 [@media(max-height:600px)]:-order-1 [@media(max-height:600px)]:mt-0 [@media(max-height:600px)]:mb-3" data-testid="diag-abilities">
-            <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3">
-              <h2 className="section-title">{t('shelf.abilities')}</h2>
-              <Link to="/tests" data-testid="diag-all-tests" className="inline-flex min-h-11 items-center text-[15px] font-semibold text-accent-text">{t('tests.catalog')}</Link>
-            </div>
-            <ul className="grid gap-3 text-[1rem]" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${(longest * 0.58 + 1.6).toFixed(1)}em), 1fr))` }}>
-              {areaTiles.map(({ area, name }) => (
-                <li key={area} className="grid min-w-0">
-                  <PhotoTile motiv={motivFuer({ bereich: area, ansicht: 'kachel' })} title={name} to={`/diagnostik/bereich/${area}`} testId={`diag-area-${area}`} />
-                </li>
-              ))}
-            </ul>
-          </section>
+          {/* Am niedrigen Schirm stehen die Fähigkeiten vor der Titelkarte — im Baum, also auch für Tastatur und Vorlesehilfe. */}
+          {niedrig ? <>{faehigkeiten}{titelkarte}</> : <>{titelkarte}{faehigkeiten}</>}
 
           {!wide && sportsList}
 

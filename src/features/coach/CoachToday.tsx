@@ -112,9 +112,10 @@ export function CoachToday() {
               title={t('coachToday.status.heading')}
               total={<span className="inline-flex items-center gap-3">{t('coachToday.status.athletes', { count: status.total })}<InfoNote text={t('coachToday.status.note')} title={t('coachToday.status.heading')} testId="today-status-info" className="-my-3" /></span>}
               parts={([['ok', 'current'], ['check', 'review'], ['due', 'overdue']] as const).map(([tone, key]) => ({ tone, count: status[key], label: t(`coachToday.status.${key}`).toLocaleLowerCase(locale) }))}
+              // Der Vorbehalt steht sichtbar (Prüfbefund M4), in der Karte: er verschiebt nichts Eigenes.
+              note={t('coachToday.status.caveat')}
+              noteTestId="today-status-caveat"
             />
-            {/* Der Vorbehalt steht sichtbar (Prüfbefund M4). */}
-            <p className="mt-1 -mb-1.5 px-px text-[12px] text-ink-secondary" data-testid="today-status-caveat">{t('coachToday.status.caveat')}</p>
           </section>
 
           <section data-testid="today-priority">

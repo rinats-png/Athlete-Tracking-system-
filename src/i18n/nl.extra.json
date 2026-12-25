@@ -1279,16 +1279,9 @@
     "sinceLast": "Sinds de vorige meting",
     "previousWas": "Op {{date}} was je waarde {{value}}.",
     "differenceMeans": "Wat zegt het verschil?",
-    "openDay": "Of dit meer is dan je vorm van de dag, is nog open.",
     "needMore": "Voor een betrouwbare uitspraak over je verandering ontbreken nog vergelijkbare metingen.",
     "methodRow": "Meetmethode",
-    "allComparisons": "Alle vergelijkingen",
-    "moreMonth": "{{amount}} meer dan in {{when}}.",
-    "lessMonth": "{{amount}} minder dan in {{when}}.",
-    "sameMonth": "Dezelfde waarde als in {{when}}.",
-    "moreDate": "{{amount}} meer dan op {{when}}.",
-    "lessDate": "{{amount}} minder dan op {{when}}.",
-    "sameDate": "Dezelfde waarde als op {{when}}."
+    "allComparisons": "Alle vergelijkingen"
   },
   "reminders": {
     "eyebrow": "Historie",

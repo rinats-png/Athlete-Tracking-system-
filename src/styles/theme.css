@@ -606,7 +606,7 @@ main { overflow-wrap: break-word; }
   overflow-wrap: anywhere;
   hyphens: auto;
   /* Kurze Wörter («Gemessen») rutschen ganz in die nächste Zeile. */
-  hyphenate-limit-chars: 12 4 4;
+  hyphenate-limit-chars: 10 4 4;
 }
 /* Kleiner Strich davor: Schmuck als Pseudoelement, für Vorleser leer. */
 .eyebrow::before {

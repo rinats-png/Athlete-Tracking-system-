@@ -204,7 +204,7 @@ img[data-cutout] {
 }
 
 /* --- Wertkarte der laufenden Uhr (ClockDial) ------------------------------ */
-.kt-dial { padding: clamp(14px, 3.2dvh, 28px) 20px clamp(12px, 2.4dvh, 20px); }
+.kt-dial { padding: clamp(14px, 2.8dvh, 24px) 20px clamp(12px, 1.9dvh, 16px); }
 .kt-dial-ring { inline-size: min(100%, 264px, 37dvh); aspect-ratio: 1; container-type: inline-size; }
 .kt-dial .k-value.kt-dial-time { font-size: 30cqw; color: var(--k-deep-ink); }
 .kt-dial .k-value.kt-dial-time.text-ink-secondary { color: var(--k-deep-soft); }
@@ -214,6 +214,13 @@ img[data-cutout] {
   .kt-dial > div + div { margin-top: 6px; }
   .kt-dial-ring { inline-size: min(100%, 28dvh); }
 }
+/* Sperre und Schliessen in den oberen Ecken der Karte: ohne eigene Fläche, 44 px Treffer. */
+.kt-corners { container-type: inline-size; }
+@container (max-width: 10rem) {
+  .kt-corners .kt-dial { padding-top: 52px; }
+}
+.kt-corner { position: absolute; top: 4px; z-index: 1; }
+.kt-corners .kt-corner > * { background: transparent; border-color: transparent; box-shadow: none; backdrop-filter: none; color: var(--k-deep-soft); }
 /* Telefon quer: kein Ring, nur Phase und Zahl — so gross wie möglich. */
 @media (orientation: landscape) and (max-height: 540px) {
   .kt-dial { padding: 8px 16px; }

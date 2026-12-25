@@ -82,7 +82,7 @@ const phaseOf = (s: ClockState | null): StagePhase =>
 const presetChip = (on: boolean) => cn('min-h-11 rounded-pill border px-3.5 text-[13.5px] font-medium', on ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface-raised')
 
 /** Ruhige Nebentaste unter der Haupttaste. */
-const SOFT = 'flex min-h-13 items-center justify-center gap-2 rounded-pill bg-accent-quiet px-3 text-[15px] font-semibold text-accent-text disabled:opacity-45 [@media(max-height:680px)]:min-h-12'
+const SOFT = 'flex min-h-13 items-center justify-center gap-2 rounded-pill bg-accent-quiet px-3 text-[0.9375rem] font-semibold text-accent-text disabled:opacity-45 [@media(max-height:680px)]:min-h-12'
 const MAIN = 'k-action flex min-h-14 w-full items-center justify-center gap-2 text-[17px] font-semibold disabled:opacity-45 [@media(max-height:680px)]:min-h-12'
 
 /** Welche Ergebnisfelder der Abschluss je Uhrform abfragt. */
@@ -486,12 +486,11 @@ export function ClockScreen() {
         {/* Abbruchzeichen bleiben die ganze Uhr über stehen: kein Sprung der Tasten zwischen Runde und Pause.
             Im niedrigen Querformat ist nur in Pause und Vorlauf Platz dafür. */}
         {clockFormat(data?.preset)?.guard && !state?.done && <p className={cn('mb-1 shrink-0 text-[12.5px] leading-snug text-ink-secondary', !(resting || paused) && LAND_HIDE)} data-testid="clock-run-stop">{t('prep.warningSigns')} {t('workout.clock.guard.alsoPain')}</p>}
-        <div className="flex flex-wrap items-center justify-between gap-x-3">
-        <div className="min-w-0 flex-[1_1_9rem]">
+        <div className="min-w-0">
         <p className="eyebrow">
           {t('stage.kicker')} / {restPhase ? <span data-testid="clock-phase">{phaseLabel}</span> : t(`stage.ph.${kind}`)}
         </p>
-        <h2 className="mt-0.5 text-[clamp(24px,8vw,34px)] leading-[1.1] font-bold tracking-tight text-[var(--title)] hyphens-auto [overflow-wrap:break-word]">
+        <h2 className="k-h1 mt-1 text-[var(--title)] hyphens-auto [overflow-wrap:break-word]">
           {rounds && state ? <>
             {restPhase ? <span>{t('workout.clock.round', { n: state.round })}</span> : <span data-testid="clock-phase">{phaseLabel}</span>}
             {' '}<span>{t('stage.ofRounds', { total })}</span>
@@ -499,12 +498,10 @@ export function ClockScreen() {
         </h2>
         <p className="hidden text-[13px] text-ink-secondary [@media(orientation:landscape)_and_(max-height:540px)]:block" data-testid="clock-elapsed-quer">{t('stage.passed')} <StageTotal seconds={elapsed} testId="clock-elapsed-zahl" compact /></p>
         </div>
-        <div className="ml-auto flex gap-2 [&>*]:size-[44px]">
-          <LockButton onLock={() => setLocked(true)} />
-          <Link to="/plan" aria-label={t('workout.minimize')} data-testid="clock-close" className={STAGE_ICON}><X size={20} aria-hidden /></Link>
-        </div>
-        </div>
-        <div className="mt-2.5 [@media(max-height:600px)]:mt-2">
+        {/* Sperre und Schliessen sitzen leise in den Ecken der Karte (Entwurf 102): sie verschieben den Timer nicht. */}
+        <div className="kt-corners relative mt-[18px] [@media(max-height:600px)]:mt-2">
+          <div className="kt-corner left-1"><LockButton onLock={() => setLocked(true)} /></div>
+          <div className="kt-corner right-1"><Link to="/plan" aria-label={t('workout.minimize')} data-testid="clock-close" className={STAGE_ICON}><X size={20} aria-hidden /></Link></div>
           {/* Ring: Anteil der verbleibenden Phase (Dauer bekannt); ohne Phase nur die Spur. */}
           <ClockDial
             mode={mode}
@@ -570,8 +567,8 @@ export function ClockScreen() {
           )}
           {punchOn && planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'preview' && data && !tapped && !counting && <PunchCounter running={!paused && !state?.done && state?.phase?.kind === 'work'} round={state?.round ?? 0} counts={data.punches} onCount={(round, n) => { const punches = [...data.punches]; punches[round] = n; run.setData({ ...data, punches }) }} />}
         </div>
-        {/* Entwurf 102: unter dem Titel beginnt gleich die Karte; Stand, Einordnung und Balken folgen unter den Tasten. */}
-        <div className="mt-1 flex flex-wrap items-baseline gap-x-3">
+        {/* Entwurf 102: unter dem Titel beginnt gleich die Karte; Stand, Einordnung und Balken folgen leise, mit Abstand zu den Tasten. */}
+        <div className="mt-6 flex flex-wrap items-baseline gap-x-3 [@media(max-height:680px)]:mt-2 [&_p]:text-[0.75rem] [&_p]:text-ink-muted">
         <p className={cn('line-clamp-2 text-[13px] leading-snug text-ink-secondary hyphens-auto [overflow-wrap:break-word]', clockFormat(data?.preset)?.guard && 'shrink-0', paused && '[@media(max-height:600px)]:hidden', LAND_HIDE)} title={headline}>{headline}</p>
           <p className={cn('text-[13px] leading-snug text-ink-secondary', LAND_HIDE)}><span data-testid="stage-total-label">{t('stage.passed')}</span> <StageTotal seconds={elapsed} testId="clock-elapsed" compact /></p>
         {/* Einordnung der laufenden Methode: während der Uhr nur der Name (höchstens sechs Bedienelemente), in Pause und am Ende mit Quellen. */}

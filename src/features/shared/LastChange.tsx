@@ -5,14 +5,13 @@ import { formatDifference } from '@/lib/resultView'
 import type { UnitSystem } from '@/lib/format'
 import type { ChangeJudgement, NoVerdictReason } from '@/domain/change'
 import { useLocale } from './useLocale'
-import { formatDate } from '@/lib/format'
 
 /** Kennung der dunklen Wertkarte mit dem Zeichen zum ganzen Verlauf (Entwurf 007/056). */
 export function CardHead({ name, to }: { name: string; to?: string }) {
   const { t } = useTranslation()
   return (
     <span className="flex items-start justify-between gap-3">
-      <span className="eyebrow min-w-0">{name}</span>
+      <span className="eyebrow min-w-0 hyphens-auto [overflow-wrap:anywhere]">{name}</span>
       {to ? (
         <Link to={to} aria-label={t('result.toHistory')} className="-m-3 grid size-11 shrink-0 place-items-center rounded-pill text-white">
           <ChartNoAxesCombined size={20} aria-hidden />
@@ -47,19 +46,4 @@ export function verdictSentence(t: ReturnType<typeof useTranslation>['t'], { ver
   if (verdict === 'better' || verdict === 'worse' || verdict === 'within_noise') return t(`performance.trend.${verdict}`, { against })
   if (reason === 'equipment' || reason === 'attempts' || reason === 'same_day') return t(`development.unknown.${reason}`)
   return t('result.needMore')
-}
-
-/**
- * «1,5 kg mehr als im Januar.» — der blosse Abstand in Worten, direkt unter dem
- * Wert. Ein Urteil steckt nicht darin. Der Monatsname nur, wo er eindeutig ist
- * (anderer Monat, weniger als elf Monate her); sonst das Datum.
- */
-export function ChangeSentence({ slug, diff, near, units, since, at, className }: { slug: string; diff: number; near: number; units: UnitSystem; since: string; at: string; className?: string }) {
-  const { t } = useTranslation()
-  const locale = useLocale()
-  const month = since.slice(0, 7) !== at.slice(0, 7) && Date.parse(at) - Date.parse(since) < 330 * 86_400_000
-  const amount = formatDifference(slug, diff, locale, { near, signed: false, units })
-  const when = month ? new Date(since).toLocaleDateString(locale, { month: 'long' }) : formatDate(since, locale)
-  const key = diff === 0 ? 'same' : diff > 0 ? 'more' : 'less'
-  return <p className={className} data-testid="result-change-sentence">{t(`result.${key}${month ? 'Month' : 'Date'}`, { amount, when })}</p>
 }

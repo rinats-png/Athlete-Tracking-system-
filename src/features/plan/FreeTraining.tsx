@@ -367,8 +367,8 @@ function FreePlayer() {
               const grund = zusatz ? titel.slice(0, titel.lastIndexOf('(')).trim() : titel
               return (
                 <>
-                  <header className="mb-4 flex items-start justify-between gap-3 [@media(max-height:700px)]:mb-2">
-                    <div className="min-w-0">
+                  <header className="relative mb-4 [@media(max-height:700px)]:mb-2">
+                    <div className="min-w-0 pr-11">
                       <p className="eyebrow">
                         {titel === name || name === t('free.defaultTitle') ? t('free.eyebrow') : name}
                         {run.workout && <span className="tabular-nums" data-testid="player-elapsed">{` / ${formatClock(run.elapsedS)}`}</span>}
@@ -378,7 +378,7 @@ function FreePlayer() {
                         {zusatz && <span className="sr-only">{` (${zusatz})`}</span>}
                       </h1>
                     </div>
-                    <Link to="/plan/start" aria-label={t('look.player.close')} className="inline-flex size-[48px] shrink-0 items-center justify-center rounded-pill border border-line bg-surface text-ink shadow-[var(--elev-1)]">
+                    <Link to="/plan/start" aria-label={t('look.player.close')} className="absolute -top-2 -right-2 inline-flex size-[48px] items-center justify-center rounded-pill text-ink-muted hover:text-ink">
                       <X size={20} aria-hidden />
                     </Link>
                   </header>

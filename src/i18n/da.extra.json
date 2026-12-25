@@ -1279,16 +1279,9 @@
     "sinceLast": "Siden sidste måling",
     "previousWas": "Den {{date}} var din værdi {{value}}.",
     "differenceMeans": "Hvad siger forskellen?",
-    "openDay": "Om det er mere end dagsformen, er endnu uvist.",
     "needMore": "Der mangler stadig sammenlignelige målinger for et sikkert udsagn om din ændring.",
     "methodRow": "Målemetode",
-    "allComparisons": "Alle sammenligninger",
-    "moreMonth": "{{amount}} mere end i {{when}}.",
-    "lessMonth": "{{amount}} mindre end i {{when}}.",
-    "sameMonth": "Samme værdi som i {{when}}.",
-    "moreDate": "{{amount}} mere end den {{when}}.",
-    "lessDate": "{{amount}} mindre end den {{when}}.",
-    "sameDate": "Samme værdi som den {{when}}."
+    "allComparisons": "Alle sammenligninger"
   },
   "reminders": {
     "eyebrow": "Historik",

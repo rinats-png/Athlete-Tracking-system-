@@ -6,7 +6,7 @@ import { ArrowDownRight, ArrowRight, ArrowUpRight, ChevronRight, ScanLine, Spark
 import { Panel } from '@/components/ui/Panel'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { Disclosure } from '@/components/ui/Row'
-import { CardHead, ChangeSentence, LastPill, verdictSentence } from '@/features/shared/LastChange'
+import { CardHead, LastPill, verdictSentence } from '@/features/shared/LastChange'
 import { Fold } from '@/features/profil/Zeilen'
 import { DeepChart } from '@/components/charts/DeepChart'
 import { scatterLine } from '@/features/shared/scatterLine'
@@ -159,28 +159,15 @@ export function ResultViews({
         {pace && (
           <p className="mt-2 text-[14px] text-[var(--k-deep-soft)]" data-testid="result-pace">{t('result.pace', { pace: pace.pace, unit: pace.unit })}</p>
         )}
-        {/* Direkt unter dem Wert: der Abstand in Worten, darunter was er bedeutet (Fachlogik). */}
-        {previous?.score != null && result.score != null && (
-          <ChangeSentence className="mt-1.5 text-[0.75rem] leading-snug text-[var(--k-deep-soft)]" slug={result.testSlug} diff={result.score - previous.score} near={previous.score} units={units} since={previous.performedAt} at={result.performedAt} />
-        )}
-        {core && (
-          <p key={result.id} className={`mt-0.5 flex items-start gap-2 text-[0.8125rem] leading-snug font-semibold text-balance ${core.celebrate ? 'k-feier' : ''}`} data-testid="result-core" data-key={core.key}>
-            {core.celebrate && <Sparkles size={18} aria-hidden className="mt-[2px] shrink-0 text-[var(--k-deep-accent)]" />}
-            <span className="min-w-0">{t(`result.core.${core.key}`, core.key === 'conditions' ? { context: a.reliable.reason ?? undefined } : core.key === 'notComparable' && !notAborted(result) ? { context: 'aborted' } : undefined)}</span>
-          </p>
-        )}
-        {core?.key === 'best' && a.reliable.verdict == null && a.reliable.reason !== 'equipment' && a.reliable.reason !== 'attempts' && (
-          <p className="mt-0.5 text-[0.75rem] leading-snug text-[var(--k-deep-soft)]" data-testid="result-open-day">{t('result.openDay')}</p>
-        )}
         {past.length >= 2 && (
-          <div className="-mt-1 -mb-1">
+          <div className="-mt-1 -mb-1 sm:mt-1">
             <DeepChart
               testId="development-chart"
               points={past.map((r) => ({ performedAt: r.performedAt, value: (r.score as number) * scale.factor, testSlug: r.testSlug, protocol: r.protocol }))}
               unit={scale.unit}
               locale={locale}
               label={t('development.chart', { test: pick(test.name, locale) })}
-              height={80}
+              height={128}
               monthDates
               line={a.stage === 'established' ? a.trend?.line?.map((p) => ({ ...p, value: p.value * scale.factor })) : null}
               errorPercent={scatter.percent}
@@ -190,8 +177,16 @@ export function ResultViews({
           </div>
         )}
       </div>
-      {/* Richtung und Messschwankung: leise unter der Karte. */}
-      <p className="mt-1.5 px-1 text-[0.75rem] leading-snug text-ink-secondary">{direction}</p>
+      {/* Unter der Karte, damit der Verlauf sie beherrscht (Entwurf 007): Kernsatz, dann leise Richtung und Messschwankung. */}
+      <div className="mt-1.5 px-1 text-[0.75rem] leading-snug text-ink-secondary">
+        {core && (
+          <p key={result.id} className={`flex items-start gap-1.5 font-semibold text-ink ${core.celebrate ? 'k-feier' : ''}`} data-testid="result-core" data-key={core.key}>
+            {core.celebrate && <Sparkles size={15} aria-hidden className="mt-px shrink-0 text-accent-text" />}
+            <span className="min-w-0">{t(`result.core.${core.key}`, core.key === 'conditions' ? { context: a.reliable.reason ?? undefined } : core.key === 'notComparable' && !notAborted(result) ? { context: 'aborted' } : undefined)}</span>
+          </p>
+        )}
+        <p>{direction}</p>
+      </div>
     </div>
   )
 
@@ -216,9 +211,9 @@ export function ResultViews({
     </section>
   )
   const meaning = observed && (
-    <Panel className="flex items-start gap-3 px-[18px] py-3.5" data-testid="result-meaning">
+    <Panel className="flex flex-wrap items-start gap-3 px-[18px] py-3.5" data-testid="result-meaning">
       <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-accent-quiet text-accent-text"><ScanLine size={20} /></span>
-      <div className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">
+      <div className="min-w-[8rem] flex-1 hyphens-auto [overflow-wrap:anywhere]">
         <h2 className="text-[0.9375rem] leading-snug font-bold">{t('result.differenceMeans')}</h2>
         <p className="mt-1 text-[0.75rem] leading-snug text-ink-secondary">
           {verdictSentence(t, { verdict: a.reliable.verdict, reason: a.reliable.reason }, a.reliable.comparedTo === 'average' ? t('result.vsAverage', { count: a.reliable.base!.count }) : t('result.vsPrevious'))}

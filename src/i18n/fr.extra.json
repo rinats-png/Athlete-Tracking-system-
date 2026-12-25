@@ -1279,16 +1279,9 @@
     "sinceLast": "Depuis la dernière mesure",
     "previousWas": "Le {{date}}, ta valeur était de {{value}}.",
     "differenceMeans": "Que dit la différence ?",
-    "openDay": "On ne sait pas encore si cela dépasse ta forme du jour.",
     "needMore": "Pour juger ton évolution de façon fiable, il manque encore des mesures comparables.",
     "methodRow": "Méthode de mesure",
-    "allComparisons": "Toutes les comparaisons",
-    "moreMonth": "{{amount}} de plus qu’en {{when}}.",
-    "lessMonth": "{{amount}} de moins qu’en {{when}}.",
-    "sameMonth": "Même valeur qu’en {{when}}.",
-    "moreDate": "{{amount}} de plus que le {{when}}.",
-    "lessDate": "{{amount}} de moins que le {{when}}.",
-    "sameDate": "Même valeur que le {{when}}."
+    "allComparisons": "Toutes les comparaisons"
   },
   "reminders": {
     "eyebrow": "Historique",
