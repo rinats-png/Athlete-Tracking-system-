@@ -216,7 +216,7 @@ export function DiagnosticsHub() {
           {wide && <div className="mb-7">{sportsList}</div>}
           <MoreList
             title={t('diag.batteries')}
-            action={<InfoNote text={t('diag.batteriesHint')} title={t('diag.batteries')} />}
+            action={<InfoNote className="[&>button]:mr-0" text={t('diag.batteriesHint')} title={t('diag.batteries')} />}
             items={batteries}
             limit={3}
             render={(battery) => (
@@ -229,7 +229,7 @@ export function DiagnosticsHub() {
             )}
           />
 
-          <RowGroup flat className="mt-7" title={t('diag.sessions')} action={<InfoNote text={t('diag.sessionsHint')} title={t('diag.sessions')} />}>
+          <RowGroup flat className="mt-7" title={t('diag.sessions')} action={<InfoNote className="[&>button]:mr-0" text={t('diag.sessionsHint')} title={t('diag.sessions')} />}>
             <Row to="/diagnostik/termine" lead={<RowThumb><CalendarDays aria-hidden /></RowThumb>} title={t('assessments.all')} />
           </RowGroup>
         </aside>
