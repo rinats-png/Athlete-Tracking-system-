@@ -3232,6 +3232,7 @@
     }
   },
   "performance": {
+    "shortName": { "special_judo_fitness_test": "Judo-fitnesstest" },
     "eyebrow": "Prestatie",
     "title": "Prestatieprofiel",
     "intro": "Wat je metingen laten zien: ontwikkeling, doelen en vergelijking – per weergave één referentie. Geen totaalscore.",

@@ -3232,6 +3232,7 @@
     }
   },
   "performance": {
+    "shortName": { "special_judo_fitness_test": "Test de aptitud de judo" },
     "eyebrow": "Rendimiento",
     "title": "Perfil de rendimiento",
     "intro": "Lo que muestran tus mediciones: evolución, objetivos y comparación, con una sola referencia por vista. Sin puntuación global.",

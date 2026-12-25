@@ -193,7 +193,6 @@ export function TestDetailScreen() {
                   inGuide={inGuide}
                   rows={{
                     only: ['material', 'duration'],
-                    materialTo: `#${SAFETY}`,
                     icons: { material: onTrack(test) ? <MapPin size={20} /> : <Package size={20} />, duration: <Timer size={20} /> },
                     labels: { material: onTrack(test) ? t('testDetail.track') : undefined, duration: t('testDetail.schedule') },
                   }}

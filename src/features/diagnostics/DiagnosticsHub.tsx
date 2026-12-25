@@ -123,7 +123,7 @@ export function DiagnosticsHub() {
       </div>
 
       <div className="grid grid-cols-1 gap-x-10 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="min-w-0">
+        <div className="flex min-w-0 flex-col">
           <SportHero
             testId="diag-hero"
             goTestId="diag-my-sport"
@@ -136,7 +136,8 @@ export function DiagnosticsHub() {
             go={t(main ? 'shelf.seeTests' : 'tests.chooseSport')}
           />
 
-          <section className="mt-4" data-testid="diag-abilities">
+          {/* Am niedrigen Schirm (320×568) stehen die Fähigkeiten vor der Titelkarte, damit Kacheln ohne Scrollen zu sehen sind. */}
+          <section className="mt-4 [@media(max-height:600px)]:-order-1 [@media(max-height:600px)]:mt-0 [@media(max-height:600px)]:mb-3" data-testid="diag-abilities">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3">
               <h2 className="section-title">{t('shelf.abilities')}</h2>
               <Link to="/tests" data-testid="diag-all-tests" className="inline-flex min-h-11 items-center text-[15px] font-semibold text-accent-text">{t('tests.catalog')}</Link>

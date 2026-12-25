@@ -34,7 +34,7 @@ function RowBody({ title, sub, value, lead, chevron }: { title: ReactNode; sub?:
       {lead}
       <span className="min-w-0 flex-1">
         {/* Kein truncate (R6): Testnamen sind die Aussage der Zeile und brechen um, statt bei 390 px mit «…» zu enden. */}
-        <span className="k-h3 block text-ink hyphens-auto [hyphenate-limit-chars:12] [overflow-wrap:anywhere]">{title}</span>
+        <span className="k-h3 block text-ink hyphens-auto [hyphenate-limit-chars:8_4_4] [overflow-wrap:anywhere]">{title}</span>
         {sub && <span className="k-small mt-[3px] block">{sub}</span>}
       </span>
       {value != null && <span className="max-w-[45%] shrink-0 text-right text-[14px] font-[690] text-ink tabular-nums lg:max-w-[180px]">{value}</span>}

@@ -128,7 +128,8 @@ test.describe('Leistungsprofil mit Demodaten (V10)', () => {
     // Griffhang und Gi-Griffhang haben keine geprüfte Referenz mehr: gemessen,
     // aber ohne Perzentil — und das steht so da.
     await expect(page.getByTestId('perf-change')).toContainText('Noch keine belegte Veränderung.')
-    await expect(page.getByTestId('perf-next')).toContainText('Countermovement Jump')
+    // Dieselbe Empfehlung wie auf der Startseite: die fällige Wiederholung.
+    await expect(page.getByTestId('perf-next')).toContainText('Klimmzüge')
     await page.getByRole('radio', { name: 'Vergleich' }).click()
     await expect(page.getByTestId('dim-strength_endurance')).toContainText('ohne Einstufung')
     await expect(page.getByTestId('dim-strength_endurance')).not.toContainText(/P\d/)

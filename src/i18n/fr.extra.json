@@ -3232,6 +3232,7 @@
     }
   },
   "performance": {
+    "shortName": { "special_judo_fitness_test": "Test de fitness judo" },
     "eyebrow": "Performance",
     "title": "Profil de performance",
     "intro": "Ce que montrent tes mesures : évolution, objectifs et comparaison – une seule référence par vue. Pas de note globale.",

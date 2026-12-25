@@ -1,3 +1,4 @@
+import { useEmpfohlen } from '@/features/today/useEmpfohlen'
 import { droppedKeys } from '@/domain/storedRules'
 import { resultCaveats } from '@/domain/resultCaveats'
 import { isApproachWatt, outdatedMetric } from '@/domain/metricContract'
@@ -96,6 +97,9 @@ export function ResultScreen() {
     [result, data.profile, data.results],
   )
 
+  // Dieselbe Empfehlung wie auf der Startseite; der gezeigte Test selbst wird nie vorgeschlagen.
+  const empfohlen = useEmpfohlen(next)
+
   if (!result || !test || !rating) {
     return (
       <Panel className="p-6">
@@ -110,7 +114,8 @@ export function ResultScreen() {
   const assessment = assessPerformance(data.results, result, { context, maxAge: coachMaxAge })
   const primary = rating.comparison
   const all = [...(primary ? [primary] : []), ...rating.alternatives]
-  const nextTest = next ? getTest(next.slug) : null
+  const weiter = empfohlen && empfohlen.slug !== result.testSlug ? empfohlen : next
+  const nextTest = weiter ? getTest(weiter.slug) : null
   const value = (key: string) => result.metrics[key] ?? result.values[key] ?? null
   const [title, titleNote] = splitTitle(pick(test.name, locale))
   const reclassified = reclassification(result, context)

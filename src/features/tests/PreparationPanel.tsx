@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { IconTile } from '@/components/ui/Row'
 import { cn } from '@/lib/utils'
@@ -96,7 +95,7 @@ export function PreparationPanel({ test, measuredOn, part, inGuide = false, rows
         {variantRule && !inGuide && show('purpose') && <div className="px-4 pt-2.5 pb-1 text-[13px] leading-relaxed">{variantRule}</div>}
         {show('purpose') && <Field {...row('purpose')}>{rows?.purposeHead}<span className="block">{purpose}</span>{rows?.purposeTail}</Field>}
         {show('material') && (
-          <Field {...row('material')} to={rows?.materialTo}>
+          <Field {...row('material')}>
             {material.map((line) => (
               <span key={line} className="block">
                 {line}
@@ -212,21 +211,19 @@ interface Rows {
   icons: Partial<Record<RowName, ReactNode>>
   labels?: Partial<Record<RowName, string>>
   /** Die ganze Materialzeile führt dorthin. */
-  materialTo?: string
   /** Über und unter dem Zweck: Messgrösse und Kurzbeschreibung. */
   purposeHead?: ReactNode
   purposeTail?: ReactNode
 }
 
-function Field({ name, icon, label, to, children }: { name: string; icon?: ReactNode; label?: string; to?: string; children: ReactNode }) {
+function Field({ name, icon, label, children }: { name: string; icon?: ReactNode; label?: string; children: ReactNode }) {
   const { t } = useTranslation()
   // In <dl> darf neben <dt> und <dd> nichts stehen: das Zeichen sitzt darum im Begriff.
   return (
     <div className={icon ? 'relative min-h-[58px] py-2 pr-6 pl-[54px] max-[359px]:pl-0' : 'px-4 py-2.5'} data-field={name}>
       <dt className={icon ? 'text-[0.9375rem] leading-snug font-bold hyphens-auto [overflow-wrap:anywhere]' : 'label-tag'}>
         {icon && <span aria-hidden className="absolute top-2 left-0 max-[359px]:hidden"><IconTile>{icon}</IconTile></span>}
-        {to ? <Link to={to} className="after:absolute after:inset-0">{label ?? t(`prep.${name}`)}</Link> : label ?? t(`prep.${name}`)}
-        {to && <ChevronRight size={18} aria-hidden className="absolute top-1/2 right-0 -translate-y-1/2 text-ink-muted" />}
+        {label ?? t(`prep.${name}`)}
       </dt>
       <dd className={cn('mt-1 break-words hyphens-auto text-ink-secondary', icon ? 'text-[0.75rem] leading-snug' : 'text-[13px] leading-relaxed')}>{children}</dd>
     </div>

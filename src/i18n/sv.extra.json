@@ -3232,6 +3232,7 @@
     }
   },
   "performance": {
+    "shortName": { "special_judo_fitness_test": "Judo-fitnesstest" },
     "eyebrow": "Prestation",
     "title": "Prestationsprofil",
     "intro": "Vad dina mätningar visar: utveckling, mål och jämförelse – en referens per vy. Ingen totalpoäng.",

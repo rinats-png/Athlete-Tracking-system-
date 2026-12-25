@@ -218,7 +218,7 @@ img[data-cutout] {
 @media (orientation: landscape) and (max-height: 540px) {
   .kt-dial { padding: 8px 16px; }
   .kt-dial-ring { inline-size: 100%; aspect-ratio: auto; container-type: normal; }
-  .kt-dial .k-value.kt-dial-time { font-size: min(46vh, 26vw); }
+  .kt-dial .k-value.kt-dial-time { font-size: min(38vh, 26vw); }
   .kt-dial .k-value.kt-dial-long { font-size: min(40vh, 18vw); }
   /* Uhr mit Abbruchzeichen (17, 20), Pause: die Zeichen stehen ganz da, die Zahl macht Platz. */
   .kt-guarded { max-width: none; }

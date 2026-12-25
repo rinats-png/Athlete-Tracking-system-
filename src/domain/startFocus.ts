@@ -90,3 +90,15 @@ export function startFocus(input: StartInput, asOf: Date = new Date()): StartFoc
   if (goal) return { kind: 'goal', ...goal }
   return { kind: 'state', result: latest }
 }
+
+/**
+ * Der Test, den die Hauptkarte der Startseite empfiehlt — dieselbe Quelle für
+ * Übersicht, Ergebnis und Leistungsprofil. Führt die Hauptkarte zu keinem
+ * Test (Wettkampf, Training, Stand …), gilt `vorschlag` aus `nextTests`.
+ */
+export function empfohlenerTest<V extends { slug: string; reasons: string[] }>(focus: StartFocus, vorschlag: V | null): { slug: string; reasons: string[] } | null {
+  if (focus.kind === 'retest') return { slug: focus.due.slug, reasons: ['overdue'] }
+  if (focus.kind === 'baseline' && focus.due) return { slug: focus.due.slug, reasons: ['overdue'] }
+  if (focus.kind === 'goal') return { slug: focus.slug, reasons: ['goal_fit'] }
+  return vorschlag
+}

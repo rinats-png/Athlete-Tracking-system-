@@ -216,8 +216,12 @@ export const nameZusatz = (name: string): string | null => /\(([^()]+)\)\s*$/.ex
 function feldInSicht(e: React.FocusEvent<HTMLElement>) {
   if (!(e.target instanceof HTMLInputElement)) return
   const block = e.currentTarget
+  const feld = e.target.closest('[data-zahlfeld]')
   setTimeout(() => {
-    if ((window.visualViewport?.height ?? window.innerHeight) < 500 && block.contains(document.activeElement)) block.scrollIntoView({ block: 'start' })
+    if ((window.visualViewport?.height ?? window.innerHeight) >= 500 || !block.contains(document.activeElement)) return
+    // Stehen die Felder untereinander (grosse Schrift), zählt das Feld mit dem Fokus, nicht der Anfang beider.
+    const gestapelt = new Set([...block.children].map((k) => (k as HTMLElement).offsetTop)).size > 1
+    ;(gestapelt && feld ? feld : block).scrollIntoView({ block: 'start' })
   }, 300)
 }
 
@@ -652,7 +656,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   return (
     // Ab 1024 px zwei Spalten: links der nächste Satz, rechts das Erfasste. Auf dem Telefon
     // bleiben die Spalten `contents`, damit die Haupttaste über die ganze Liste kleben kann.
-    <section className="mt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-x-8" data-testid="set-logger" aria-label={t('setlog.title')}>
+    <section className={cn('lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-x-8', !kopf && 'mt-4')} data-testid="set-logger" aria-label={t('setlog.title')}>
       {kopf && <div className="lg:col-span-2">{kopf(focus?.name ?? null)}</div>}
       <div className="contents lg:col-span-2 lg:block">
       <div>
@@ -718,8 +722,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
               const step = STEP[f]
               const taste = 'grid h-11 min-w-[44px] flex-1 place-items-center rounded-[var(--radius-field)] bg-plane @[9.25rem]:w-11 @[9.25rem]:flex-none'
               return (
-                <div key={f} data-zahlfeld className="@container min-w-0 rounded-[var(--radius-field)] border border-line bg-surface p-1.5 shadow-[var(--elev-1)]">
-                  <p className="label-tag flex items-center justify-between gap-1 px-1 pb-1">
+                <div key={f} data-zahlfeld className="@container min-w-0 rounded-[var(--radius-field)] border border-line bg-surface p-1.5 pt-1 shadow-[var(--elev-1)] scroll-mt-[112px]">
+                  <p className="label-tag flex items-center justify-between gap-1 px-1">
                     <span className="min-w-0 [overflow-wrap:anywhere]">{t(`setlog.fl.${f}`)}</span>
                     <Pencil size={13} aria-hidden className="shrink-0 text-ink-muted @max-[8.5rem]:hidden" />
                   </p>
@@ -744,8 +748,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       {focus && (
         // Im Inhaltsfluss, nie klebend: eine schwebende Taste läge über Wiederholungen, ± und Stangenwahl (130 %, 320 px).
         // Vorbelegtes steht vor der Bestätigung als solches da (Abweichung vom Entwurf, der den Hinweis darunter führt).
-        <ActionArea className="mb-2 !gap-2" before={confirmed.length === 0 ? <Notice testId="setlog-prefilled" className="!px-3 !py-2 !text-[12px]">{t('setlog.prefilled')}</Notice> : null}>
-          <Button variant="primary" size="lg" onClick={() => tick(focus.i, focus.n, focus.p, true)} data-testid="setlog-done-set">
+        <ActionArea className="mb-2 !gap-1.5" before={confirmed.length === 0 ? <Notice testId="setlog-prefilled" className="!-mt-1 !px-3 !py-1 !text-[0.71875rem] !leading-tight">{t('setlog.prefilled')}</Notice> : null}>
+          <Button variant="primary" size="lg" className="!min-h-[49px] !py-1.5" onClick={() => tick(focus.i, focus.n, focus.p, true)} data-testid="setlog-done-set">
             <span>
               {t('setlog.confirm')}
               {/* Die Felder können über dem Ausschnitt liegen: die Taste sagt, was sie abhakt. */}

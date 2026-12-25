@@ -110,7 +110,7 @@ function TestRow({ result, change }: { result: StoredResult; change: RecentChang
                 {/* Der Betrag steht schon in der Zeile (Prüfung 17B, 001); Bezug und Urteil bleiben aufgeklappt. */}
                 <span className="whitespace-nowrap tabular-nums">{formatChange(slug, report, locale)}</span>
                 {' · '}
-                <span className={cn('whitespace-nowrap', proven && `inline-flex items-center gap-0.5 font-semibold ${tone}`)}>
+                <span className={cn(proven && `whitespace-nowrap inline-flex items-center gap-0.5 font-semibold ${tone}`)}>
                   {Icon && <Icon size={13} aria-hidden />}
                   {short}
                 </span>

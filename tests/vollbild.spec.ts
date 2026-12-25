@@ -87,14 +87,16 @@ test.describe('Vollbild-Workout', () => {
     expect(session.note).toContain('Burpees')
   })
 
-  test('Querformat: nur Phase und Zahl', async ({ page }) => {
+  test('Querformat: Phase, Zahl, verstrichene Zeit und die drei Tasten', async ({ page }) => {
     await openDemo(page)
     await page.goto('/plan/uhr', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('clock-start').click()
     await page.setViewportSize({ width: 844, height: 390 })
     await expect(page.getByTestId('clock-time')).toBeVisible()
     await expect(page.getByTestId('clock-phase')).toBeVisible()
-    await expect(page.getByTestId('clock-skip')).toBeHidden()
+    // Entscheidung zur Nachprüfung 17B (102): Zeit, Pause, Weiter und Beenden bleiben auch quer erreichbar.
+    for (const id of ['clock-elapsed-quer', 'clock-pause', 'clock-skip', 'clock-finish-hold']) await expect(page.getByTestId(id), id).toBeInViewport({ ratio: 1 })
+    await expect(page.getByTestId('clock-rewind')).toBeHidden()
     await expect(page.getByTestId('clock-chip-round')).toBeHidden()
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/vollbild-quer.png` })
   })
