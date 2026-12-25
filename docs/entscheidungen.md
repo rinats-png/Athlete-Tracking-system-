@@ -239,3 +239,14 @@ Zufallsläufe verbindlich; keine Auslieferung ohne gesonderte Freigabe.
 8. **Weiterarbeit:** autonom, ohne neue Chats, mit Modellwahl und Sparmassnahmen; geprüfte Pakete zuerst integrieren;
    die acht Designvergleiche im nächsten Bericht als Bilder; 2000 Läufe verbindlich; keine Zusatzkosten; keine
    Veröffentlichung der neuen App ohne Freigabe.
+
+## 25.12. – Betreiberentscheidungen (Auslieferung, Fotos, Design, Abgleich, Kontingent)
+
+1. Auslieferung der Sofortkorrektur `ca0cc5796` freigegeben: Sicherung und Rückfall vorher, Migration zuerst, danach Funktionstests, nichts Ungeprüftes mitliefern.
+   **Stand:** nicht ausgeführt. Ausgeliefert ist `d951eec9` (Zweig `claude/sports-diagnostics-pwa-jnqy42`, Schema 48); `ca0cc5796` baut auf `main` (Schema 42) und würde die App zurücksetzen. Wird auf den ausgelieferten Stand übertragen und neu geprüft.
+2. Berechtigungskorrektur zeitnah einspielen, wenn technisch geprüft und rücknehmbar; Ergebnis dokumentieren.
+3. Fotos des Entwurfs sind gewünscht; ins öffentliche Repository nur mit belegten Nutzungs- und Weitergaberechten, sonst Platzhalter. Bildflächen und Ausschnitte schon jetzt nach Entwurf.
+4. Entwurf bleibt für alle 106 Ansichten verbindlich. Reihenfolge 104, 013, 007, 102, 056/098, 001/002. Die übrigen 98 erst, wenn die acht überzeugen; Mindestnote 9,0, Fotomängel getrennt, keine Abnahme durch den Ersteller.
+5. Nach «Alle Daten löschen» fragt ein zweites Gerät vor erneutem Hochladen ausdrücklich nach; keine automatische Wiederherstellung.
+6. Kontingent muss bis zum Zurücksetzen am 29.12. reichen (10 % Reserve), mindestens 60 % langsamer; keine bezahlte Mehrnutzung; Qualität unverändert.
+7. Berichte 07/13/19 zusätzlich mit Kontingent, Verbrauch je Stunde, Erschöpfungsprognose, belegter Einsparung, Agenten je Modell.
