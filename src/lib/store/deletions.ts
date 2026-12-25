@@ -125,6 +125,16 @@ export function noteDeletions(before: StoredData, after: StoredData): void {
   write([...list.filter((x) => !marks.some((m) => same(x, { ...m, o }))), ...marks.map((m) => ({ ...m, o }))])
 }
 
+/** Die Einträge jeder Person im GESPEICHERTEN Bestand, unter Kennung und Anlagezeitpunkt. null: nicht lesbar. */
+function storedKeys(): Map<string, Set<string>> | null {
+  try {
+    const raw = JSON.parse(localStorage.getItem('kydon.data.v1') ?? 'null') as StoredData | null
+    return raw ? new Map(raw.athletes.map((a) => [`${a.id}/${a.createdAt}`, new Set(entryKeys(a))])) : null
+  } catch {
+    return null
+  }
+}
+
 /** Offene Löschungen dieses Kontos. Was wieder da ist, etwa aus einem Export, gilt nicht mehr als gelöscht. */
 export function openDeletions(owner: string, store: StoredData): DeletionMark[] {
   const list = readAll()
@@ -134,7 +144,20 @@ export function openDeletions(owner: string, store: StoredData): DeletionMark[] 
     if (m.w) return a != null && a.createdAt === m.c && a.health.consents.some((c) => c.category === m.w!.category && c.withdrawnAt == null && (c.grantedAt ?? '') > (m.w!.withdrawnAt ?? ''))
     return a != null && a.createdAt === m.c && (m.k === 'person' || entryKeys(a).includes(m.k))
   }
-  const rest = list.filter((m) => m.o !== owner || !back(m))
+  let stored: ReturnType<typeof storedKeys> | undefined
+  /**
+   * `store` ist der Stand, mit dem der Lauf begann. Löscht jemand währenddessen,
+   * steht der Eintrag dort noch. «Wieder da» ist er nur, wenn er auch jetzt
+   * gespeichert ist; sonst ginge der Vermerk verloren und das Gelöschte käme zurück.
+   */
+  const now = (m: DeletionMark) => {
+    if (m.w) return true
+    if (stored === undefined) stored = storedKeys()
+    if (stored == null) return true
+    const keys = stored.get(`${m.a}/${m.c}`)
+    return keys != null && (m.k === 'person' || keys.has(m.k))
+  }
+  const rest = list.filter((m) => m.o !== owner || !back(m) || !now(m))
   if (rest.length !== list.length) write(rest)
   return rest.filter((m) => m.o === owner)
 }

@@ -181,6 +181,22 @@ const hinweis = (g) => g.page.getByTestId('store-owner').first()
 const knopf = (g) => hinweis(g).getByRole('button', { name: 'Ja, das sind meine Daten' })
 const freischalten = (k, produkt) => sql(`insert into public.entitlements(user_id, product, source) values ('${k.id}','${produkt}','manual')`)
 
+/** Der Schalter steht am Ende des Check-ins: Antworten, speichern, teilen. */
+async function zumTeilen(g) {
+  await g.page.goto('/checkin'); await g.page.waitForTimeout(1500)
+  const schalter = g.page.getByTestId('checkin-share-toggle')
+  for (let i = 0; i < 12 && !(await schalter.count()); i++) {
+    const wahl = g.page.getByRole('radio').first()
+    if (await wahl.count()) await wahl.click({ force: true }).catch(() => {})
+    const weiter = g.page.getByTestId('checkin-next'); const sichern = g.page.getByTestId('checkin-save')
+    if (await weiter.count()) await weiter.click(); else if (await sichern.count()) await sichern.click()
+    await g.page.waitForTimeout(400)
+  }
+  if (!(await schalter.count())) return false
+  await schalter.click(); await g.page.waitForTimeout(2500)
+  return true
+}
+
 await abschnitt('1', 'Abgleich über zwei Geräte', async () => {
   const a = await konto('A')
   const eins = await geraet()
@@ -215,7 +231,8 @@ await abschnitt('2', 'Gesundheits-Zweitschrift, Widerruf, Uhr', async () => {
   await aendern(eins, (p) => { p.health.symptoms = [symptom('s1', 'geheim-eins')] })
   const phrase = await schluesselAnlegen(eins)
   await gesundheitAbgleichen(eins)
-  pruefe('zwei verschlüsselte Zeilen (Eintrag, Einwilligungen), kein Dokument', allesVon(a).slice(0, 3), [0, 0, 2])
+  // Die Fassung 48 gleicht das Dokument schon von selbst ab; Gesundheitsangaben stehen darin nie.
+  pruefe('zwei verschlüsselte Zeilen (Eintrag, Einwilligungen), im Dokument nichts davon', [zeilen('health_entries', a), sql(`select count(*) from public.athlete_documents where owner_id='${a.id}' and document::text like '%geheim%'`)], [2, '0'])
   pruefe('kein Klartext auf dem Server', sql(`select count(*) from public.health_entries where owner_id='${a.id}' and (payload like '%geheim%' or entry_id like '%symptom%' or entry_id='meta')`), '0')
   const zwei = await geraet({ extra: { 'kydon.device': 'zweites' } }) // ohne Gerätekennung: Abschnitt 8
   await anmelden(zwei, a)
@@ -418,9 +435,7 @@ await abschnitt('6', 'Team', async () => {
   const text = await gesundheitAbgleichen(gt)
   pruefe('Gesundheitsangaben aus dem Team gehen in kein Konto', [/Team-Bestand/.test(text), zeilen('health_entries', trainer), zeilen('health_entries', inhaber)], [true, 0, 0])
   await aendern(gt, (_p, st) => { const x = st.athletes.find((y) => y.name === 'Teamathlet'); x.diary = [{ id: 'dt', day: new Date().toISOString().slice(0, 10), energy: 1, soreness: 5, stress: 5, createdAt: jetzt(), updatedAt: jetzt() }] })
-  await gt.page.goto('/checkin')
-  await gt.page.getByTestId('checkin-share-toggle').click({ timeout: 20_000 })
-  await gt.page.waitForTimeout(2500)
+  await zumTeilen(gt)
   pruefe('Check-ins aus dem Team werden nicht als eigene geteilt', [await gt.page.getByTestId('checkin-share-toggle').isChecked(), zeilen('shared_checkins', trainer)], [true, 0])
   await gt.page.evaluate(() => localStorage.setItem('kydon.billing.mode', 'on'))
 
@@ -472,7 +487,7 @@ await abschnitt('7', 'Trainerfreigabe', async () => {
   await gt.page.waitForTimeout(3000)
   pruefe('der Trainer kann sie öffnen', /geheim-a/.test(await gt.page.locator('body').innerText()), true)
   await aendern(g, (p) => { p.diary = [{ id: 'd1', day: new Date().toISOString().slice(0, 10), energy: 2, soreness: 4, stress: 3, createdAt: jetzt(), updatedAt: jetzt() }] })
-  const teilen = async () => { await g.page.goto('/checkin'); await g.page.getByTestId('checkin-share-toggle').click({ timeout: 20_000 }); await g.page.waitForTimeout(2500) }
+  const teilen = async () => zumTeilen(g)
   await teilen()
   pruefe('A teilt den eigenen Check-in', zeilen('shared_checkins', a), 1)
   await abmelden(g)
@@ -708,16 +723,14 @@ await abschnitt('13', 'Ohne Verbindung und ohne Phrase, eine Person, der ganze S
   await g.page.getByRole('button', { name: 'Athlet löschen' }).first().click({ timeout: 20_000 })
   await g.page.getByRole('button', { name: /^(Endgültig löschen|Ja, löschen|Löschen)$/ }).last().click()
   await abgleichen(g)
-  const je = (t) => sql(`select coalesce(string_agg(distinct athlete_id, ','), '') from public.${t} where owner_id='${a.id}'`)
+  // Diese Fassung lässt eine leere Zeile als Vermerk stehen, damit andere Geräte die Löschung erfahren. Gezählt wird Inhalt.
+  const je = (t) => sql(`select coalesce(string_agg(distinct athlete_id, ','), '') from public.${t} where owner_id='${a.id}' and ${t === 'athlete_series' ? 'payload' : 'document'}::text <> '{}'`)
   const weg = (await bestand(g)).athletes[0].id === 'person-b' ? 'person-a' : 'person-b'
   for (let i = 0; i < 20 && je('athlete_documents').includes(weg); i++) await g.page.waitForTimeout(500) // der Rechner ist manchmal langsam
   pruefe('gelöschte Person: Dokument und Zeitreihen weg, Gesundheit weg oder nur noch Vermerk ohne Inhalt', [...['athlete_documents', 'athlete_series'].map((t) => je(t).includes(weg)), Number(sql(`select count(*) from public.health_entries where owner_id='${a.id}' and athlete_id='${weg}' and (deleted_at is null or length(payload) > 120)`))], [false, false, 0])
   await abgleichen(zwei)
-  pruefe('anderes Gerät: fragt, lädt nicht wieder hoch', [await zwei.page.getByTestId('sync-gone').count(), je('athlete_documents').includes(weg), (await bestand(zwei)).athletes.some((x) => x.id === weg)], [1, false, true])
-  await zwei.page.getByRole('button', { name: 'Auch hier löschen' }).click()
-  await zwei.page.waitForTimeout(500)
-  await abgleichen(zwei)
-  pruefe('«Auch hier löschen»', [await zwei.page.getByTestId('sync-gone').count(), (await bestand(zwei)).athletes.some((x) => x.id === weg)], [0, false])
+  // Der Vermerk belegt die Löschung: Das Gerät folgt. Gefragt wird, wo er fehlt (sofortkorrektur-Prüffälle zu «sync-gone»).
+  pruefe('anderes Gerät: folgt der Löschung, lädt nicht wieder hoch', [await zwei.page.getByTestId('sync-gone').count(), je('athlete_documents').includes(weg), (await bestand(zwei)).athletes.some((x) => x.id === weg)], [0, false, false])
   // Ausschalten ist Widerruf, nicht Löschung.
   const stand = [zeilen('athlete_documents', a), zeilen('athlete_series', a)]
   await g.page.goto('/profil')
@@ -734,26 +747,21 @@ await abschnitt('13', 'Ohne Verbindung und ohne Phrase, eine Person, der ganze S
   pruefe('keine Seitenfehler', [...g.fehler, ...zwei.fehler], [])
 })
 
-await abschnitt('14', 'Geführter Erstabgleich ohne Dateien', async () => {
+await abschnitt('14', 'Erstabgleich von selbst, ohne Dateien', async () => {
+  // Die ausgelieferte Fassung kennt keinen geführten Erstabgleich; sie gleicht nach dem Anmelden von selbst ab.
   const a = await konto('A')
   const g = await geraet({ extra: { 'kydon.sync.enabled': '' } })
   await anmelden(g, a)
   await aendern(g, (p, s) => { person('Person A')(p); kennung('person-a')(p, s) })
   await g.page.goto('/profil')
-  const karte = g.page.getByTestId('first-sync')
-  await karte.getByText('In deinem Konto auf dem Server liegt noch nichts.').waitFor({ timeout: 20_000 })
-  pruefe('neues Konto: zeigt, was hier liegt; vor dem Knopf geht nichts hinaus', [/Person A/.test(await karte.innerText()), allesVon(a)], [true, [0, 0, 0, 0, 0]])
-  await g.page.getByRole('button', { name: 'Ersten Abgleich starten' }).click()
-  await g.page.waitForTimeout(3000)
-  pruefe('ein Knopf genügt', [zeilen('athlete_documents', a), await karte.count()], [1, 0])
+  for (let i = 0; i < 40 && !zeilen('athlete_documents', a); i++) await g.page.waitForTimeout(500)
+  pruefe('neues Konto: der eigene Bestand geht von selbst ins eigene Konto', zeilen('athlete_documents', a), 1)
   const zwei = await geraet({ extra: { 'kydon.sync.enabled': '' } })
   await anmelden(zwei, a)
   await aendern(zwei, (p) => { p.profile.onboardingCompletedAt = jetzt() })
   await zwei.page.goto('/profil')
-  await zwei.page.getByText('In deinem Konto auf dem Server: Person A').waitFor({ timeout: 20_000 })
-  await zwei.page.getByRole('button', { name: 'Ersten Abgleich starten' }).click()
-  await zwei.page.waitForTimeout(3000)
-  pruefe('zweites Gerät: nennt und holt den Serverstand', (await bestand(zwei)).athletes.map((x) => x.name), ['Person A'])
+  await zwei.page.waitForFunction(() => (localStorage.getItem('kydon.data.v1') ?? '').includes('Person A'), null, { timeout: 30_000 })
+  pruefe('zweites Gerät holt den Serverstand', (await bestand(zwei)).athletes.map((x) => x.name), ['Person A'])
   // Löschen steht nicht hinter der Bezahlstufe.
   await zwei.page.evaluate(() => localStorage.setItem('kydon.billing.mode', 'on'))
   await zwei.page.goto('/profil')
@@ -762,14 +770,14 @@ await abschnitt('14', 'Geführter Erstabgleich ohne Dateien', async () => {
   await zwei.page.getByRole('button', { name: 'Vom Server löschen' }).click()
   await zwei.page.getByText('Der Serverstand ist gelöscht.').waitFor({ timeout: 20_000 })
   pruefe('ohne passende Stufe: kein Abgleich, aber Löschen geht', [vorStufe, zeilen('athlete_documents', a)], [0, 0])
-  // Fremder Bestand: keine Karte, nichts übertragen.
+  // Fremder Bestand: nichts übertragen.
   const b = await konto('B')
   await abmelden(g)
   await anmelden(g, b)
   await g.page.goto('/profil')
   await hinweis(g).waitFor({ timeout: 20_000 })
   await g.page.waitForTimeout(1500)
-  pruefe('fremder Bestand: kein Erstabgleich angeboten, nichts übertragen', [await karte.count(), await g.page.getByRole('button', { name: 'Ersten Abgleich starten' }).count(), allesVon(b)], [0, 0, [0, 0, 0, 0, 0]])
+  pruefe('fremder Bestand: nichts übertragen', allesVon(b), [0, 0, 0, 0, 0])
   pruefe('keine Seitenfehler', [...g.fehler, ...zwei.fehler], [])
 })
 
@@ -879,8 +887,7 @@ await abschnitt('17', 'Siebte Prüfung: Der Widerruf einer anderen Person, die g
   await zwei.page.goto('/profil')
   await zwei.page.waitForTimeout(1500)
   if (await knopf(zwei).count()) await knopf(zwei).click()
-  await zwei.page.getByRole('button', { name: 'Ersten Abgleich starten' }).click({ timeout: 20_000 })
-  await zwei.page.waitForTimeout(3000)
+  await abgleichen(zwei)
   pruefe('Ausgang: zwei verschiedene Personen, Rückfrage offen', [JSON.parse(await lager(zwei, 'kydon.sync.v1')).conflicts, (await bestand(zwei)).athletes.map((x) => x.name), vor], [['athlete-1'], ['Person B'], 3])
   await einwilligen(zwei, 'symptoms')
   await entsperren(zwei, phrase)
@@ -939,8 +946,7 @@ async function andererMensch(a, phrase) {
   await zwei.page.goto('/profil')
   await zwei.page.waitForTimeout(1500)
   if (await knopf(zwei).count()) await knopf(zwei).click()
-  await zwei.page.getByRole('button', { name: 'Ersten Abgleich starten' }).click({ timeout: 20_000 })
-  await zwei.page.waitForTimeout(3000)
+  await abgleichen(zwei)
   await einwilligen(zwei, 'symptoms')
   await entsperren(zwei, phrase)
   return zwei

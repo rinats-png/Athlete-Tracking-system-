@@ -333,6 +333,23 @@ test.describe('Löschung', () => {
     expect([r.ok, g.d.athletes[0].name, s.tabellen.athlete_documents[0].deleted_at, s.tabellen.athlete_documents[0].document.name]).toEqual([true, 'Person A', null, 'Person A'])
   })
 
+  test('während eines Laufs gelöscht: Der ältere Stand des Laufs nimmt den Vermerk nicht zurück', async () => {
+    const { s, g } = await abgeglichen()
+    const beimStart = structuredClone(g.d)
+    const id = `diary:${g.d.athletes[0].diary[0].id}`
+    handeln(g, (d) => d.athletes[0].diary.shift())
+    localStorage.setItem('kydon.data.v1', JSON.stringify(g.d))
+    expect(modul.openDeletions('a', beimStart).map((m: any) => m.k)).toEqual([id])
+    expect(modul.countDeletions()).toBe(1)
+    const vorher = lebend(s, 'athlete_series')
+    expect((await dokumente(g)).ok).toBe(true)
+    expect(lebend(s, 'athlete_series')).toBe(vorher - 1)
+    // Wirklich wieder da, etwa aus einer Datei: gilt nicht mehr als gelöscht.
+    handeln(g, (d) => d.athletes[0].diary.shift())
+    localStorage.setItem('kydon.data.v1', JSON.stringify(beimStart))
+    expect(modul.openDeletions('a', beimStart)).toEqual([])
+  })
+
   test('Vermerke eines Bestands gelten nie im Konto einer anderen Person', async () => {
     const { s, g } = await abgeglichen()
     handeln(g, (d) => d.athletes[0].diary.shift())
