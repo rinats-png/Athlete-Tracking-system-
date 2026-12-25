@@ -12,7 +12,8 @@ Stand: 25. Dezember 2026
 Serverschutz (`161bc6a9`), Abgleich-Abschluss (`320347102`) und Sofortkorrektur (`ca0cc5796`, samt R5) sind zusammengeführt. **Nicht ausgeliefert,
 nicht eingespielt, nicht abgenommen**; die unabhängige Prüfung des gemeinsamen Stands fehlt. Was woher kam: [SOFORTKORREKTUR](sprint/SOFORTKORREKTUR.md), Abschnitt 00.
 
-@@NACHWEIS@@
+**Zwischenstand, Nachweise laufen noch.** Erledigt: 2.000 Zufallsläufe des Abgleichs (4 Saaten) ohne Fehler, Typprüfung, Texte in allen Sprachen.
+Teil 1 von 6 der Telefonreihe: 1496 bestanden, 5 Fehler (4 Prüffälle angepasst, 1 in Klärung). Die übrigen Teile und die letzte Probe am echten Stapel stehen aus.
 
 | Offen | Wer |
 |---|---|

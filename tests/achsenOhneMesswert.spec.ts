@@ -21,7 +21,8 @@ test('die Frage nach dem Fehlenden zählt eine Achse ohne Messwert nicht als ung
 test('die neuen Zeilen stehen in allen Sprachen', () => {
   for (const sprache of ['de', 'en', 'es', 'fr', 'nl', 'sv', 'da', 'nb']) {
     const lies = (name: string) => JSON.parse(readFileSync(new URL(`../src/i18n/${name}.json`, import.meta.url), 'utf-8')) as { lever?: { pending?: string }; performance?: { dimensions?: { pending?: string } } }
-    expect.soft(lies(sprache).lever?.pending, sprache).toBeTruthy()
+    // Seit der Startpaketgrenze im Nachladeteil; wo sie liegt, ist gleich, fehlen darf sie nirgends.
+    expect.soft(lies(sprache).lever?.pending ?? lies(`${sprache}.extra`).lever?.pending, sprache).toBeTruthy()
     expect.soft(lies(`${sprache}.extra`).performance?.dimensions?.pending, sprache).toBeTruthy()
   }
 })

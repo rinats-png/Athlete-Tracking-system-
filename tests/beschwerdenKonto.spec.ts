@@ -70,7 +70,11 @@ test.describe('Beschwerden auf dem Gerät gehören einem Konto und einem Athlete
     await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
     await expect(page.getByTestId('report-ask')).toHaveCount(0)
     await expect(page.getByTestId('forgotten-notice')).toHaveCount(0)
-    await blocked(page, false)
+    // Der Bestand gehört dem ersten Konto: Das andere hat seinen eigenen Platz und sieht den Plan gar nicht.
+    await page.goto('/plan/block')
+    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
+    await expect(page.getByText(/Eigenplan|Krafttag/)).toHaveCount(0)
+    await expect(page.getByTestId('own-adjust-10')).toHaveCount(0)
     await signIn(page)
     await expect(page.getByTestId('report-ask')).toBeVisible()
     await blocked(page, true)
@@ -85,8 +89,15 @@ test.describe('Beschwerden auf dem Gerät gehören einem Konto und einem Athlete
     await expect(page.getByTestId('report-ask')).toHaveCount(0)
     await expect(page.getByTestId('forgotten-notice')).toHaveCount(0)
     await blocked(page, false)
+    // Der noch unbelegte Bestand gehört jetzt B; A bekommt beim Anmelden einen eigenen Platz. Die Meldung trägt weiter A und geht nicht an B über.
+    const vonA = await read(page, REPORTS)
+    expect(vonA.map((r: Any) => r.owner)).toEqual(['00000000-0000-4000-8000-000000000001'])
     await signIn(page)
-    await expect(page.getByTestId('report-ask')).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
+    expect(await read(page, REPORTS)).toEqual(vonA)
+    await signIn(page, OTHER)
+    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
+    await expect(page.getByTestId('report-ask')).toHaveCount(0)
   })
 
   test('Begonnen wird mit Konto: die laufende Einheit merkt sich, wer sie startete', async ({ page }) => {
