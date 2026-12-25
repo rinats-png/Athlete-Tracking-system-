@@ -1,5 +1,18 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
+import { Bell } from 'lucide-react'
+import { Button } from '@/components/ui/Button'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { RowGroup } from '@/components/ui/Row'
+import { TestValueRow } from '@/features/shared/TestRows'
+import { useLocale } from '@/features/shared/useLocale'
+import { reminderSettingsOf } from '@/features/shared/profileContext'
+import { dueTests } from '@/domain/reminders'
+import { getTest } from '@/data/testCatalog'
+import { motivFuer } from '@/data/motive'
+import { formatResultValue } from '@/lib/resultView'
+import { pick } from '@/i18n/pick'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { CoachSegments } from './CoachSegments'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -22,7 +35,14 @@ import { useInsightRun } from './useInsightRun'
 export function InsightsScreen() {
   const { t } = useTranslation()
   const { run, act } = useInsightRun()
-  const { role } = useAppData()
+  const { role, data } = useAppData()
+  const locale = useLocale()
+  // Die fälligen Messungen oben (dieselbe Fälligkeit wie unter «Erinnerungen»).
+  const due = dueTests(data.results, reminderSettingsOf(data.profile))
+  const overdue = due.filter((d) => d.overdueDays >= 0 && reminderSettingsOf(data.profile).remindersEnabled).sort((a, b) => b.overdueDays - a.overdueDays)
+  const top = overdue[0] ?? null
+  const latestOf = (slug: string) => data.results.filter((r) => r.testSlug === slug).reduce<(typeof data.results)[number] | null>((a, r) => (a == null || r.performedAt > a.performedAt ? r : a), null)
+  const topResult = top ? latestOf(top.slug) : null
 
   // Einmal je Aufruf: alles, was neu angezeigt wird, gilt als gesehen.
   const marked = useRef(false)
@@ -41,8 +61,24 @@ export function InsightsScreen() {
 
   return (
     <>
-      <ScreenHeader eyebrow={t('hints.eyebrow')} title={t('hints.title')} intro={t('hints.intro')} />
+      <ScreenHeader eyebrow={t('v17.reminders')} title={t('v17.hints')} />
+
+      {top && (
+        <PhotoHero className="mb-3" motiv={motivFuer({ bewegung: top.slug, ansicht: 'held' })} chip={t('v17.dueSince', { count: top.overdueDays })} title={pick(getTest(top.slug)?.name, locale) ?? top.slug} sub={topResult ? t('v17.lastValue', { value: formatResultValue(topResult, locale, data.profile.unitSystem) }) : undefined} to={`/verlauf/erinnerungen?test=${top.slug}`} go={t('v17.planRepeat')} />
+      )}
+      {overdue.length > 1 && (
+        <RowGroup className="mb-3" title={t('v17.moreTests')}>
+          {overdue.slice(1, 3).map((d) => <TestValueRow key={d.slug} slug={d.slug} result={latestOf(d.slug)} />)}
+        </RowGroup>
+      )}
+      <Button asChild variant="secondary" size="lg" className="mb-5 w-full">
+        <Link to="/verlauf/erinnerungen">
+          {t('v17.manage')}
+          <Bell size={18} aria-hidden />
+        </Link>
+      </Button>
       {role !== 'coach' && <CoachSegments active="/hinweise" />}
+      <p className="mb-3 max-w-[62ch] text-[13px] text-ink-secondary">{t('hints.intro')}</p>
 
       {run.active.length === 0 ? (
         <EmptyState title={t('hints.emptyTitle')} body={t('hints.emptyBody')} />

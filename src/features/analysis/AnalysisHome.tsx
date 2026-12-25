@@ -4,7 +4,11 @@ import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, CalendarRange, Gauge, Play, Users, Activity, Lightbulb, Timer } from 'lucide-react'
+import { ArrowRight, CalendarRange, Gauge, Play, Users, Activity, Lightbulb, Target, Timer } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { Tabs } from '@/components/ui/SegmentedControl'
+import { LatestTrend } from '@/features/performance/LatestTrend'
+import { TestValueRow } from '@/features/shared/TestRows'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
@@ -44,6 +48,7 @@ export function AnalysisHome() {
   const locale = useLocale()
   const { data, coachMaxAge } = useAppData()
   const profile = data.profile
+  const navigate = useNavigate()
   const context = ratingContextOf(profile)
   const sports = disciplineIdsOf(profile).map((id) => disciplineById(id)).filter((d): d is NonNullable<typeof d> => d != null)
 
@@ -92,7 +97,29 @@ export function AnalysisHome() {
   const unrated = unratedAxesBlocking(axes, 1)
   return (
     <>
-      <ScreenHeader eyebrow={t('analysisHome.eyebrow')} title={t('analysisHome.title')} intro={t('analysisHome.intro')} />
+      <ScreenHeader eyebrow={sports[0] ? t('v17.analyseEyebrow', { sport: pick(sports[0].name, locale) }) : t('analysisHome.eyebrow')} title={t('v17.analyseTitle')} />
+      {/* Ziele und Vergleich liegen im Leistungsprofil: der Reiter führt dorthin, nichts steht doppelt. */}
+      <Tabs<'entwicklung' | 'ziele' | 'vergleich'>
+        className="mb-4"
+        label={t('v17.analyseTitle')}
+        value="entwicklung"
+        onChange={(v) => { if (v !== 'entwicklung') navigate(`/performance?ansicht=${v}`) }}
+        tabs={[
+          { value: 'entwicklung', label: t('profilBezug.option.development') },
+          { value: 'ziele', label: t('profilBezug.option.goal') },
+          { value: 'vergleich', label: t('profilBezug.option.population') },
+        ]}
+      >
+        {() => (
+          <>
+            <LatestTrend results={data.results} asCard />
+            <RowGroup className="mt-4" title={t('v17.chooseFocus')}>
+              {suggestedTest && <TestValueRow slug={suggestedTest.slug} to={`/tests/${suggestedTest.slug}`} detail={t('v17.dueAgain')} />}
+              <Row to="/performance?ansicht=ziele" lead={<RowThumb><Target aria-hidden /></RowThumb>} title={t('v17.addGoal')} />
+            </RowGroup>
+          </>
+        )}
+      </Tabs>
       <AnalysisTabs active="profile" />
 
       {/* Ein Blickfang: die Entwicklungsmöglichkeiten. Darunter Stärken und Empfehlung. */}

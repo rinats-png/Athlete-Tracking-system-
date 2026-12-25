@@ -5,6 +5,11 @@ import { JudgedLimit } from '@/features/shared/JudgedLimit'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Printer } from 'lucide-react'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { Notice } from '@/components/ui/Notice'
+import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { TestValueRow, MoreList } from '@/features/shared/TestRows'
+import { motivFuer } from '@/data/motive'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { comparedToText } from '@/features/shared/comparedTo'
@@ -96,13 +101,17 @@ export function OnePagerScreen() {
 
   return (
     <>
-      <div className="no-print mb-3 flex flex-wrap items-center gap-2">
-        <BackLink />
-        <Button variant="primary" size="sm" onClick={() => window.print()}>
-          <Printer size={14} aria-hidden />
-          {t('onePager.print')}
+      <div className="no-print">
+        <ScreenHeader eyebrow={discipline ? t('v17.onePagerEyebrow', { sport: pick(discipline.name, locale) }) : t('onePager.title')} title={name} />
+        <PhotoHero short className="mb-3" motiv={motivFuer({ sport: data.profile.disciplineId, ansicht: 'held' })} chip={t('v17.profile')} title={t('v17.overview')} to="/performance" />
+        <Button variant="primary" size="lg" className="mb-4 w-full" onClick={() => window.print()}>
+          {t('v17.printPdf')}
+          <Printer size={18} aria-hidden />
         </Button>
-        <span className="text-[12px] text-ink-muted">{t('onePager.intro')}</span>
+        {latest.length > 0 && <MoreList className="mb-3" title={t('v17.latest')} limit={3} items={latest} render={(r) => <TestValueRow key={r.id} slug={r.testSlug} result={r} />} />}
+        <Notice className="mb-3">{t('v17.noGrade')}</Notice>
+        <p className="mb-2 text-[13px] text-ink-secondary">{t('onePager.intro')}</p>
+        <BackLink />
       </div>
 
       <article className="report-sheet onepager-sheet mx-auto max-w-[820px] rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-6 print:rounded-none print:border-0 print:p-0">
@@ -111,7 +120,7 @@ export function OnePagerScreen() {
           <p className="text-[12px] font-medium text-ink-muted">
             KYDON · {t('onePager.title')}
           </p>
-          <h1 className="report-name font-display mt-1 text-[30px] leading-none font-semibold">{name}</h1>
+          <h2 className="report-name font-display mt-1 text-[30px] leading-none font-semibold">{name}</h2>
           <dl className="mt-2 grid grid-cols-2 gap-x-6 gap-y-1 text-[12px] sm:grid-cols-3">
             <Fact label={t('onePager.date')} value={formatDate(new Date().toISOString(), locale)} />
             <Fact label={t('onePager.discipline')} value={pick(discipline?.name, locale) ?? '—'} />

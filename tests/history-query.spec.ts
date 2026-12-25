@@ -175,6 +175,7 @@ test.describe("In der Oberfläche", () => {
     await page.goto("/verlauf/werte", { waitUntil: "domcontentloaded" });
 
     await expect(page.getByLabel("Suche")).toBeVisible();
+    await page.getByTestId("history-filter-toggle").click();
     await expect(page.getByLabel("Kategorie")).toBeVisible();
     await expect(page.getByLabel("Sortierung")).toBeVisible();
     await expect(page.getByText("Bestleistungen")).toBeVisible();

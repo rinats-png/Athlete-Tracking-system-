@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { CardHead, LastPill } from '@/features/shared/LastChange'
 import { MarkedTrend } from './MarkedTrend'
+import { InfoCard } from '@/features/shared/InfoCard'
 import { comparableResults } from '@/domain/change'
 import { standingOf } from '@/domain/coreStatement'
 import { incomparableReason } from '@/domain/protocolMatch'
@@ -44,7 +45,7 @@ export function trendOf(results: StoredResult[]): { last: StoredResult; series: 
  * das Urteil aus `domain/change.ts` (Messfehler). Die Punkte liegen nach Datum,
  * nicht gleichmäßig — eine Pause bleibt als Pause sichtbar.
  */
-export function LatestTrend({ results }: { results: StoredResult[] }) {
+export function LatestTrend({ results, asCard = false }: { results: StoredResult[]; /** Die Sätze unter der Wertkarte als Hinweiskarte «Was sagt der Unterschied?». */ asCard?: boolean }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const profile = useAppData().data.profile
@@ -66,6 +67,24 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
   const notComparable = incomparableReason(last)
   const against = report && (report.comparedTo === 'average' ? t('result.vsAverage', { count: report.base!.count }) : t('result.vsPrevious'))
 
+  const sentences = (
+    <>
+      <p className="mt-2 px-1 text-[13px] leading-snug text-ink-secondary">
+        {t(`testDetail.${test.direction}`)}.{' '}
+        {!report
+          ? notComparable ? t(notComparable) : t(`performance.trend.${standing === 'firstConditions' ? 'firstConditions' : 'first'}`)
+          : verdict
+            ? t(`performance.trend.${verdict}`, { against })
+            // Gerät, Versuche, derselbe Tag: der Grund selbst; sonst ist es die noch unbekannte Messschwankung.
+            : report.reason === 'equipment' || report.reason === 'attempts' || report.reason === 'same_day'
+              ? t(`development.unknown.${report.reason}`)
+              : t('performance.trend.unknown_error')}
+        {report && (verdict || scatter!.basis) && ` ${scatterLine(t, locale, scatter!, last, units)}.`}
+      </p>
+      {report?.held && <p className="mt-1 px-1 text-[15px] leading-relaxed text-ink-secondary" data-testid="perf-trend-held">{heldText(test.slug, report.held, t, locale)}</p>}
+    </>
+  )
+
   return (
     <div data-testid="perf-trend" className="min-w-0">
       <Link to={`/verlauf/test/${test.slug}`} className="deep-card block min-w-0 px-[18px] pt-4 pb-3">
@@ -85,19 +104,7 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
           <span className="mt-3 block text-[13px] text-[var(--k-deep-soft)]">{formatDate(last.performedAt, locale)}</span>
         )}
       </Link>
-      <p className="mt-2 px-1 text-[13px] leading-snug text-ink-secondary">
-        {t(`testDetail.${test.direction}`)}.{' '}
-        {!report
-          ? notComparable ? t(notComparable) : t(`performance.trend.${standing === 'firstConditions' ? 'firstConditions' : 'first'}`)
-          : verdict
-            ? t(`performance.trend.${verdict}`, { against })
-            // Gerät, Versuche, derselbe Tag: der Grund selbst; sonst ist es die noch unbekannte Messschwankung.
-            : report.reason === 'equipment' || report.reason === 'attempts' || report.reason === 'same_day'
-              ? t(`development.unknown.${report.reason}`)
-              : t('performance.trend.unknown_error')}
-        {report && (verdict || scatter!.basis) && ` ${scatterLine(t, locale, scatter!, last, units)}.`}
-      </p>
-      {report?.held && <p className="mt-1 px-1 text-[15px] leading-relaxed text-ink-secondary" data-testid="perf-trend-held">{heldText(test.slug, report.held, t, locale)}</p>}
+      {asCard ? <InfoCard className="mt-3" title={t('result.differenceMeans')}>{sentences}</InfoCard> : sentences}
     </div>
   )
 }

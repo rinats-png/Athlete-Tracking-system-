@@ -28,7 +28,10 @@ export function HistoryFilters({
   onChange,
   assessments,
   resultCount,
+  searchAbove = false,
 }: {
+  /** Das Suchfeld steht schon über dem Filterblatt. */
+  searchAbove?: boolean
   query: HistoryQuery
   onChange: (patch: Partial<HistoryQuery>) => void
   assessments: StoredAssessment[]
@@ -40,7 +43,7 @@ export function HistoryFilters({
   return (
     <div className="panel mb-4 p-[18px]">
       <div className="grid grid-cols-2 items-end gap-3 sm:flex sm:flex-wrap">
-        {searchWorthwhile() && (
+        {!searchAbove && searchWorthwhile() && (
           <label className="col-span-2 min-w-0 sm:min-w-[180px] sm:flex-1">
             <span className="label-tag flex items-center gap-1">
               <Search size={12} aria-hidden />

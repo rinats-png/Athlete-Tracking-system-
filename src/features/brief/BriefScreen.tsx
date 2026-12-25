@@ -1,6 +1,12 @@
 import { basisLineOfFacts } from '@/features/shared/basisLine'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
+import { CalendarDays } from 'lucide-react'
+import { IconTile, Row, RowGroup } from '@/components/ui/Row'
+import { InfoCard } from '@/features/shared/InfoCard'
+import { LoadCard } from '@/features/shared/LoadCard'
+import { TestValueRow } from '@/features/shared/TestRows'
+import { dueTests } from '@/domain/reminders'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -38,11 +44,27 @@ export function BriefScreen() {
   const next = f('nextOverdue') ?? f('nextMissing') ?? f('nextNone')!
   const checkins = f('checkins')!
   const plan = f('plan')
+  // Die nächsten fälligen Messungen mit ihrem letzten Wert (dieselbe Fälligkeit wie unter «Erinnerungen»).
+  const soon = dueTests(data.results, reminderSettingsOf(data.profile)).sort((a, b) => a.dueOn.localeCompare(b.dueOn)).slice(0, 2)
+  const latestOf = (slug: string) => data.results.filter((r) => r.testSlug === slug).reduce<(typeof data.results)[number] | null>((a, r) => (a == null || r.performedAt > a.performedAt ? r : a), null)
   const countdown = f('countdown')
 
   return (
     <div data-testid="monday-brief">
-      <ScreenHeader eyebrow={t('brief.eyebrow')} title={t('brief.title')} intro={t('brief.range', { from: d(brief.from), to: d(brief.to) })} />
+      <ScreenHeader eyebrow={t('v17.weekStart')} title={t('brief.title')} />
+      <LoadCard className="mb-3" load={Number(load.params.week)} days={Number(checkins.params.days)} />
+      {load.key !== 'load' && <InfoCard className="mb-3" title={t('v17.compareOpen')} icon={<CalendarDays aria-hidden />}>{t('v17.compareOpenBody')}</InfoCard>}
+      {soon.length > 0 && (
+        <RowGroup className="mb-3" title={t('v17.soonAgain')}>
+          {soon.map((o) => <TestValueRow key={o.slug} slug={o.slug} result={latestOf(o.slug)} />)}
+        </RowGroup>
+      )}
+      {countdown && (
+        <RowGroup className="mb-5" title={t('v17.competition')}>
+          <Row lead={<IconTile><CalendarDays aria-hidden /></IconTile>} title={String(countdown.params.name || t('v17.competition'))} value={t('v17.days', { count: Number(countdown.params.days) })} />
+        </RowGroup>
+      )}
+      <p className="mb-3 text-[13px] text-ink-secondary">{t('brief.range', { from: d(brief.from), to: d(brief.to) })}</p>
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel data-testid="brief-form">
           <PanelHeader title={t('brief.form.title')} />

@@ -2,9 +2,11 @@ import { ratingContextOf } from '@/domain/referenceSelection'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, ChevronRight, TrendingDown, TrendingUp } from 'lucide-react'
+import { ArrowRight, CalendarDays, ChevronRight, ClipboardList, TrendingDown, TrendingUp } from 'lucide-react'
+import { IconTile, Row, RowGroup } from '@/components/ui/Row'
+import { InfoCard } from '@/features/shared/InfoCard'
+import { LoadCard } from '@/features/shared/LoadCard'
 import { CoachSegments } from '@/features/insights/CoachSegments'
-import { KydonArc } from '@/components/kydon/KydonFormen'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { InfoNote } from '@/components/ui/InfoNote'
@@ -52,29 +54,28 @@ export function WeekReviewScreen() {
       <ScreenHeader className="mb-3" eyebrow={t('week.range', { from: d(review.from), to: d(review.to) })} title={t('week.title')} />
       <CoachSegments active="/woche" />
 
-      {/* Persönlicher Coach nach der rechten Ansicht von 63461/63462 (R6):
-          kompakte Bilanz mit kräftiger Innenwelle, darunter ein asymmetrisches
-          Paar und die Fotofläche — so, dass sie bei 390 × 844 über dem Dock
-          vollständig sichtbar bleibt. Daten wie bisher aus weekReview(). */}
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
-        {/* Wochenbilanz: Text links (≈ 62 %), die Welle steigt rechts an (Dekoration, keine Messkurve). */}
-        <section data-testid="week-load" className="deep-card p-[22px] lg:col-span-2">
-          <div className="flex items-center gap-2">
-            <p className="eyebrow min-w-0">{t('week.coach.balance')}</p>
-            <InfoNote text={t('week.load.note')} className="-my-3 ml-auto inline-block" />
-          </div>
-          <p className="mt-1.5 text-[15px] font-medium">{t('week.load.title')}</p>
-          <p className="readout mt-1 text-[clamp(38px,12vw,52px)] leading-none font-bold tracking-[-0.03em]">
-            {formatNumber(review.load.week, locale, 0)} <span className="text-[22px] font-semibold tracking-normal">AU</span>
-          </p>
-          <p className="mt-3 text-[14px] leading-snug opacity-85">
-            {review.load.previousWeeklyMean != null ? t('week.load.compare', { mean: formatNumber(review.load.previousWeeklyMean, locale, 0) }) : t('week.load.noBaseline')}
-          </p>
-        </section>
+      <div data-testid="week-load">
+      <LoadCard className="mb-3" load={review.load.week} days={review.checkinDays} action={<InfoNote text={t('week.load.note')} className="-my-3 ml-auto inline-block" />} />
+      {review.load.previousWeeklyMean != null
+        ? <p className="mb-3 px-px text-[13px] text-ink-secondary">{t('week.load.compare', { mean: formatNumber(review.load.previousWeeklyMean, locale, 0) })}</p>
+        : <InfoCard className="mb-3" title={t('v17.compareOpen')} icon={<CalendarDays aria-hidden />}>{t('week.load.noBaseline')}</InfoCard>}
+      </div>
 
-        {/* Asymmetrisches Paar (≈ 56 : 44) mit gegenläufigen Konturen: belegte Veränderung links, Check-ins als Ring rechts. */}
-        <div className="grid grid-cols-[minmax(0,1.28fr)_minmax(0,1fr)] gap-3 lg:col-span-2">
-          <section data-testid="week-win" className="panel relative flex flex-col p-4 pb-3">
+      <section className="mb-3" data-testid="week-activity">
+        <h2 className="section-title mb-[11px]">{t('v17.diary')}</h2>
+        <Panel className="px-[18px] py-3.5">
+          <p className="flex items-baseline justify-between gap-3 text-[15px] font-bold"><span>{t('v17.checkins')}</span><span className="tabular-nums">{review.checkinDays}/7</span></p>
+          <span aria-hidden className="mt-3 block h-1.5 overflow-hidden rounded-pill bg-surface-sunken"><span className="block h-full rounded-pill bg-[var(--series-1)]" style={{ width: `${checkFrac * 100}%` }} /></span>
+          <p className="mt-2 text-[13px] text-ink-secondary">{review.checkinDays >= 7 ? t('v17.everyDay') : t('v17.someDays', { count: review.checkinDays })} {t('week.coach.results', { count: review.results })}</p>
+        </Panel>
+      </section>
+      <RowGroup className="mb-3">
+        <Row to="/verlauf" lead={<IconTile><CalendarDays aria-hidden /></IconTile>} title={t('v17.weekHistory')} />
+        <Row to="/hinweise" lead={<IconTile><ClipboardList aria-hidden /></IconTile>} title={t('v17.allHints')} />
+      </RowGroup>
+
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
+          <section data-testid="week-win" className="panel relative flex flex-col p-4 pb-3 lg:col-span-2">
             {/* Fortschritt und Rückgang stehen gleich da: sachlich, ohne Warnfarbe. */}
             {proven.map(({ kind, slug, report }) => (
               <div key={kind} data-testid={`week-${kind}`} className="mb-3">
@@ -96,15 +97,6 @@ export function WeekReviewScreen() {
             {proven.length > 0 && <InfoNote text={t('week.win.note')} />}
             <Link to="/verlauf" aria-label={t('athleteToday.changes.all')} className="k-chip mt-auto ml-auto grid size-11 place-items-center rounded-full text-ink"><ArrowRight size={18} aria-hidden /></Link>
           </section>
-          <section data-testid="week-activity" className="panel flex flex-col items-center px-2 pt-3 pb-3 text-center hyphens-auto [overflow-wrap:anywhere]">
-            <p className="text-[14px] font-medium text-ink">{t('week.coach.ring')}</p>
-            <span className="relative isolate mt-1.5 grid aspect-square w-[78%] max-w-[150px] place-items-center">
-              <KydonArc fraction={checkFrac} variant="nutrition" />
-              <span className="block text-[26px] leading-none font-semibold tabular-nums text-ink">{review.checkinDays}/7</span>
-            </span>
-            <p className="mt-1.5 text-[12.5px] leading-snug text-ink-secondary">{t('week.coach.results', { count: review.results })}</p>
-          </section>
-        </div>
 
         {/* Breite Fotofläche: der fällige Test mit seinem Bild — oder ein ruhiger Hinweis. */}
         <section data-testid="week-review-due" className="lg:col-span-2">

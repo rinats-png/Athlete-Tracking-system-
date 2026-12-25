@@ -70,7 +70,7 @@ test('Etikett nennt seinen Bezug, das Urteil auf /performance den seinen', async
   await open(page, `/ergebnis/${JUMP}-4`, series(JUMP, [40, 41, 40, 41, 52]))
   await expect(card(page)).toContainText('zuletzt')
   await page.goto('/verlauf')
-  await expect(page.getByTestId('history-trend').locator('.deep-card')).toContainText('seit der ersten')
+  await expect(page.getByTestId('history-trend')).toContainText('seit der ersten')
   await page.goto('/performance')
   await expect(page.getByTestId('perf-trend')).toContainText('zum Mittel der 4 davor')
   await expect(page.getByTestId('perf-trend-diff')).toContainText('zuletzt')

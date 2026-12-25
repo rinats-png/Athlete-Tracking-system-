@@ -1,8 +1,9 @@
 import { basisLineOfFacts } from '@/features/shared/basisLine'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ArrowRight, ChevronRight, CircleHelp } from 'lucide-react'
+import { IconTile, RowGroup } from '@/components/ui/Row'
 import { useTranslation } from 'react-i18next'
-import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
@@ -56,21 +57,8 @@ export function AskScreen() {
 
   return (
     <div data-testid="ask-screen">
-      <ScreenHeader eyebrow={t('ask.eyebrow')} title={t('ask.title')} intro={t('ask.intro')} />
-      <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('ask.title')}>
-        {QUESTIONS.map((q) => (
-          <button
-            key={q.key}
-            type="button"
-            data-testid={`ask-q-${q.key}`}
-            aria-pressed={question === q.key}
-            onClick={() => setQuestion(q.key)}
-            className={cn('min-h-11 rounded-pill border px-4 text-[13px]', question === q.key ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line hover:bg-surface-sunken')}
-          >
-            {t(`ask.q.${q.key}`)}
-          </button>
-        ))}
-      </div>
+      <ScreenHeader eyebrow={t('v17.fromData')} title={t('ask.title')} />
+      <p className="mb-3 w-fit max-w-full rounded-[var(--radius-card)] bg-[var(--k-second)] px-4 py-3 text-[15px] text-[color:var(--k-second-ink)]">{t(`ask.q.${question}`)}</p>
 
       {needsTest && (
         <div className="mb-4">
@@ -91,23 +79,42 @@ export function AskScreen() {
         </div>
       )}
 
-      <Panel data-testid="ask-answer">
-        <PanelHeader title={t(`ask.q.${question}`)} />
-        <ul className="space-y-2 px-4 pb-3 text-[14px] leading-relaxed">
+      <section className="deep-card mb-5 min-w-0 p-5" data-testid="ask-answer">
+        <h2 className="eyebrow">{t('v17.yourMeasurements')}</h2>
+        <ul className="mt-3 space-y-2 text-[15px] leading-relaxed">
           {result.facts.map((f, i) => (
             <li key={`${f.key}-${i}`}>{text(f)}</li>
           ))}
         </ul>
         {!result.empty && <PhraseButton kind="answer" facts={result.facts} />}
         {result.link && (
-          <p className="px-4 pb-3">
-            <Link to={result.link} className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">
-              {t('ask.details')}
-            </Link>
-          </p>
+          <Link to={result.link} className="k-action mt-4 inline-flex min-h-11 items-center gap-2.5 rounded-pill px-5 py-2 text-[14px] font-bold">
+            {t('ask.details')}
+            <ArrowRight size={18} aria-hidden />
+          </Link>
         )}
-        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('ask.note')}</p>
-      </Panel>
+      </section>
+
+      <RowGroup title={t('v17.moreQuestions')} className="mb-3">
+        <div className="divide-y divide-line" role="group" aria-label={t('ask.title')}>
+          {QUESTIONS.map((q) => (
+            <button
+              key={q.key}
+              type="button"
+              data-testid={`ask-q-${q.key}`}
+              aria-pressed={question === q.key}
+              onClick={() => setQuestion(q.key)}
+              className={cn('flex min-h-14 w-full items-center gap-3 py-2 text-left text-[15px] font-bold', question === q.key && 'text-accent-text')}
+            >
+              <IconTile><CircleHelp aria-hidden /></IconTile>
+              <span className="min-w-0 flex-1 hyphens-auto [overflow-wrap:anywhere]">{t(`ask.q.${q.key}`)}</span>
+              <ChevronRight size={17} aria-hidden className="shrink-0 text-ink-muted" />
+            </button>
+          ))}
+        </div>
+      </RowGroup>
+      <p className="px-px text-[13px] text-ink-secondary">{t('ask.note')}</p>
+      <p className="mt-1 px-px text-[13px] text-ink-secondary">{t('ask.intro')}</p>
     </div>
   )
 }

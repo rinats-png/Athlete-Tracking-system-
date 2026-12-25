@@ -248,7 +248,7 @@ test.describe('Analyse-Bildschirm', () => {
     await openDemo(page)
     await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
 
-    await expect(page.getByRole('heading', { level: 1, name: /Wo bin ich stark/ })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'Deine Entwicklung' })).toBeVisible()
 
     // Datenlage als zählbare Angaben, ohne Gesamtzahl und ohne Messbalken.
     const panel = page.getByTestId('basis-panel')

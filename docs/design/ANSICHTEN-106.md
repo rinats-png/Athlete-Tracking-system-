@@ -21,19 +21,19 @@ Prüfberichte: `PRUEFUNG-DESIGN-1.md` (001, 002, 007, 056) auf `cloud/s-design-p
 | 011 | Diagnostik | Testkatalog | `/tests` | vorhanden (after) | umgesetzt, ungeprüft | Nach Entwurf; Fotos Platzhalter; Funktionen der bisherigen Ansicht behalten |
 | 012 | Diagnostik | Griffkraft messen | `/tests/:slug` | vorhanden (after) | umgesetzt, ungeprüft | Nach Entwurf; Fotos Platzhalter; Funktionen der bisherigen Ansicht behalten |
 | 013 | Diagnostik | Cooper-Test vorbereiten | `/tests/:slug/details` | fehlt | gebaut | erste Prüfung läuft. Referenzbild fehlt, aus den anderen Ansichten abgeleitet |
-| 014 | Ergebnisse | Testverlauf | `/verlauf` | fehlt | offen |  |
-| 015 | Ergebnisse | Verlauf im Cooper-Test | `/verlauf/test/:slug` | fehlt | offen |  |
-| 016 | Ergebnisse | Deine Messwerte | `/verlauf/werte` | fehlt | offen |  |
-| 017 | Ergebnisse | Kalender | `/verlauf/kalender` | fehlt | offen |  |
-| 018 | Ergebnisse | Erinnerungen | `/verlauf/erinnerungen` | fehlt | offen |  |
-| 019 | Ergebnisse | Deine Entwicklung | `/analyse` | fehlt | offen |  |
+| 014 | Ergebnisse | Testverlauf | `/verlauf` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten; Zeitraumwahl bleibt fünfstufig |
+| 015 | Ergebnisse | Verlauf im Cooper-Test | `/verlauf/test/:slug` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten; Zeitraumwahl bleibt fünfstufig |
+| 016 | Ergebnisse | Deine Messwerte | `/verlauf/werte` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten |
+| 017 | Ergebnisse | Kalender | `/verlauf/kalender` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten; keine Trainingseinheiten im Kalender (neue Funktion) |
+| 018 | Ergebnisse | Erinnerungen | `/verlauf/erinnerungen` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten; bisherige Felder darunter |
+| 019 | Ergebnisse | Deine Entwicklung | `/analyse` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten; bisherige Inhalte darunter |
 | 020 | Kamera & bewegung | Läufe | `/analyse/laeufe` | fehlt | offen |  |
-| 021 | Ergebnisse | Dein Jahr 2026 | `/analyse/jahr` | fehlt | offen |  |
-| 022 | Ergebnisse | Mit anderen vergleichen | `/community` | fehlt | offen |  |
+| 021 | Ergebnisse | Dein Jahr 2026 | `/analyse/jahr` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten; Zahlen und Jahreskarte darunter |
+| 022 | Ergebnisse | Mit anderen vergleichen | `/community` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten |
 | 023 | Coach & team | Deine Athleten | `/trainer` | fehlt | offen |  |
 | 024 | Coach & team | Team | `/trainer/team` | fehlt | offen |  |
-| 025 | Ergebnisse | Fragen an KYDON | `/fragen` | fehlt | offen |  |
-| 026 | Ergebnisse | Dein Montagsbrief | `/brief` | fehlt | offen |  |
+| 025 | Ergebnisse | Fragen an KYDON | `/fragen` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten; ohne erfundene Kurzüberschrift in der Antwort |
+| 026 | Ergebnisse | Dein Montagsbrief | `/brief` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten |
 | 027 | Training | Training planen | `/plan` | fehlt | gebaut | ungeprüft, Prüfung zurückgestellt. Referenzbild fehlt, aus dem Designsystem abgeleitet |
 | 028 | Training | Dein Weg zum Plan | `/plan/waehlen` | fehlt | offen |  |
 | 029 | Training | Planbibliothek | `/plan/vorlagen` | fehlt | offen |  |
@@ -61,7 +61,7 @@ Prüfberichte: `PRUEFUNG-DESIGN-1.md` (001, 002, 007, 056) auf `cloud/s-design-p
 | 051 | Kamera & bewegung | Kamera zählt | `/plan/kamera` | fehlt | offen |  |
 | 052 | Kamera & bewegung | Hantelweg | `/plan/hantelweg` | fehlt | offen |  |
 | 053 | Training | Zusammenfassung | `/plan/fertig` | fehlt | offen |  |
-| 054 | Ergebnisse | Deine Woche | `/woche` | fehlt | offen |  |
+| 054 | Ergebnisse | Deine Woche | `/woche` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten; Umschalter führt weiter «Hinweise» |
 | 055 | Tagebuch | Dein Check-in | `/checkin` | fehlt | offen |  |
 | 056 | Ergebnisse | Persönliches Leistungsprofil | /performance | gesehen | geprüft | nicht bestanden: «Erste Messung» trotz früherer; behoben, Nachprüfung läuft. Sonst übereinstimmend |
 | 057 | Start & profil | Athletenübersicht | `/uebersicht` | fehlt | offen |  |
@@ -75,7 +75,7 @@ Prüfberichte: `PRUEFUNG-DESIGN-1.md` (001, 002, 007, 056) auf `cloud/s-design-p
 | 065 | Coach & team | Gruppenbericht | `/trainer/gruppenbericht` | fehlt | offen |  |
 | 066 | Coach & team | Messabdeckung im Team | `/trainer/heatmap` | fehlt | offen |  |
 | 067 | Coach & team | Entwicklung im Team | `/trainer/nachweis` | fehlt | offen |  |
-| 068 | Ergebnisse | Bericht erstellen | `/bericht` | fehlt | offen |  |
+| 068 | Ergebnisse | Bericht erstellen | `/bericht` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten; ohne Zeitraumwahl (neue Funktion) |
 | 069 | Tagebuch | HRV messen | `/hrv-messung` | fehlt | offen |  |
 | 070 | Tagebuch | Beobachtungswerte | `/beobachtung` | fehlt | offen |  |
 | 071 | Tagebuch | Tagebuch | `/tagebuch` | fehlt | offen |  |
@@ -89,11 +89,11 @@ Prüfberichte: `PRUEFUNG-DESIGN-1.md` (001, 002, 007, 056) auf `cloud/s-design-p
 | 079 | Diagnostik | Deine Judowerte | `/sportmodul` | vorhanden (after) | umgesetzt, ungeprüft | Nach Entwurf; Fotos Platzhalter; Funktionen der bisherigen Ansicht behalten |
 | 080 | Konto & recht | Für mich freigegeben | `/freigaben` | fehlt | offen |  |
 | 081 | Konto & recht | Geschützter Bereich |  | fehlt | offen |  |
-| 082 | Ergebnisse | Leistung auf einer Seite | `/einseiter` | fehlt | offen |  |
-| 083 | Ergebnisse | Testtag im Überblick | `/bericht/:id` | fehlt | offen |  |
-| 084 | Ergebnisse | Sportanalyse | `/sportanalyse` | fehlt | offen |  |
+| 082 | Ergebnisse | Leistung auf einer Seite | `/einseiter` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten; Druckblatt darunter |
+| 083 | Ergebnisse | Testtag im Überblick | `/bericht/:id` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten; Druckblatt darunter |
+| 084 | Ergebnisse | Sportanalyse | `/sportanalyse` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten |
 | 085 | Tagebuch | Trainingslast | `/belastung` | fehlt | offen |  |
-| 086 | Ergebnisse | Deine Hinweise | `/hinweise` | fehlt | offen |  |
+| 086 | Ergebnisse | Deine Hinweise | `/hinweise` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten |
 | 087 | Start & profil | Persönliches Profil | `/profil` | fehlt | offen |  |
 | 088 | Coach & team | Team beitreten | `/team/beitreten` | fehlt | offen |  |
 | 089 | Konto & recht | Tarife | `/preise` | fehlt | offen |  |

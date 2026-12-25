@@ -31,7 +31,7 @@ test.describe('Einseiter', () => {
     await page.goto('/bericht', { waitUntil: 'domcontentloaded' })
     // Nichts wird ersetzt (§89) — der Einseiter kommt dazu.
     await expect(page.getByRole('link', { name: 'Einseiter' })).toBeVisible()
-    await expect(page.getByRole('button', { name: /Bericht drucken|Drucken/ })).toBeVisible()
+    await expect(page.getByRole('button', { name: /PDF oder Ausdruck/ })).toBeVisible()
   })
 
   test('er sagt, dass er keine medizinische Diagnostik ist', async ({ page }) => {

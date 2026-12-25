@@ -8,10 +8,13 @@ import { useTranslation } from 'react-i18next'
 import { Activity, Bell, CalendarDays, ListOrdered } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
-import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
+import { IconTile, Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { ChangePill } from '@/components/charts/ChangePill'
+import { InfoCard } from '@/features/shared/InfoCard'
+import { CardHead, LastPill, verdictSentence } from '@/features/shared/LastChange'
+import { MoreList } from '@/features/shared/TestRows'
 import { DeepChart } from '@/components/charts/DeepChart'
 import { scatterLine } from '@/features/shared/scatterLine'
 import { scatterOf } from '@/domain/scatter'
@@ -125,6 +128,10 @@ export function HistoryHome() {
   const change = judged && test ? formatChange(test.slug, judged, locale, { units: data.profile.unitSystem }) : null
   const improved =
     judged == null ? null : judged.verdict === 'better' ? 'improved' : judged.verdict === 'worse' ? 'declined' : judged.verdict === 'within_noise' ? 'withinNoise' : 'noVerdict'
+  // «zuletzt»: gegen die vergleichbare Messung davor; die Zahl ist neutral, das Urteil kommt aus `domain`.
+  const previousShown = shown.length >= 2 ? shown[shown.length - 2] : null
+  const lastJudged = previousShown ? judgedChange(data.results, latestShown!, context) : null
+  const name = test ? pick(test.name, locale) : ''
   const fmt = (v: number) => {
     if (!test) return String(v)
     const m = formatMeasurement(v, test.primaryUnit, locale, data.profile.unitSystem, isFineDistance(test.slug))
@@ -133,24 +140,10 @@ export function HistoryHome() {
 
   return (
     <>
-      <ScreenHeader eyebrow={t('historyHome.eyebrow')} title={t('historyHome.title')} intro={t('historyHome.intro')} />
-
-      {measured.length > 1 && (
-        <label className="mb-3 block">
-          <span className="sr-only">{t('historyHome.chooseTest')}</span>
-          <select
-            aria-label={t('historyHome.chooseTest')}
-            value={activeSlug ?? ''}
-            onChange={(e) => setSelected(e.target.value)}
-            className="h-12 w-full rounded-pill border border-line bg-surface px-4 text-[16px] font-semibold sm:w-auto sm:min-w-[320px]"
-          >
-            {measured.map((m) => (
-              <option key={m.slug} value={m.slug}>
-                {pick(m.name, locale)}
-              </option>
-            ))}
-          </select>
-        </label>
+      {routeSlug && test ? (
+        <ScreenHeader eyebrow={t('v17.historyEyebrow', { area: t(`dimensions.${test.dimension}`) })} title={t(`performance.shortName.${test.slug}`, { defaultValue: (name ?? test.slug).replace(/\s*\([^)]*\)$/, '') })} />
+      ) : (
+        <ScreenHeader eyebrow={t('performance.title')} title={t('historyHome.title')} />
       )}
 
       <div tabIndex={0} className="mb-3 overflow-x-auto">
@@ -171,20 +164,18 @@ export function HistoryHome() {
             <WithoutValueList results={unrankedInRange} profile={data.profile} unranked />
           </Panel>
         ) : (
-        <div className="deep-card min-w-0 p-5">
-          <h2 className="eyebrow">{pick(test?.name, locale) ?? ''}</h2>
+        <div className="deep-card min-w-0 px-[18px] pt-4 pb-3">
+          <CardHead name={name ?? ''} heading />
           {points.length === 0 ? (
             <p className="mt-3 text-[14px] text-[var(--k-deep-soft)]">{t('historyHome.noneInRange')}</p>
           ) : (
             <>
-              <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                <span className="font-display text-[clamp(34px,12vw,46px)] leading-none font-bold tracking-[-0.03em] tabular-nums">{fmt(last!.value).replace(/\u00a0/g, ' ')}</span>
-                {judged && test && (
-                  <ChangePill slug={test.slug} diff={judged.difference} near={first!.value} locale={locale} units={data.profile.unitSystem} reference={t('result.refFirst')} />
-                )}
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                <span className="font-display text-[clamp(40px,11.5vw,52px)] leading-none font-bold tracking-[-0.03em] tabular-nums">{fmt(last!.value).replace(/\u00a0/g, ' ')}</span>
+                {lastJudged && test && previousShown && <LastPill neutral={lastJudged.verdict !== 'better'} slug={test.slug} diff={(latestShown!.score as number) - (previousShown.score as number)} near={previousShown.score as number} units={data.profile.unitSystem} />}
               </div>
               {last && <OutdatedMark result={last} className="mt-1 text-[var(--k-deep-soft)]" />}
-              {test && <DeepChart points={points.map((p) => ({ ...p, value: p.value * scale.factor }))} unit={scale.unit} locale={locale} label={pick(test.name, locale)} height={200} line={line?.map((p) => ({ ...p, value: p.value * scale.factor }))} errorPercent={scatter.percent} errorAbsolute={scatter.absolute == null ? null : scatter.absolute * scale.factor} />}
+              {test && <DeepChart points={points.map((p) => ({ ...p, value: p.value * scale.factor }))} unit={scale.unit} locale={locale} label={name!} height={150} line={line?.map((p) => ({ ...p, value: p.value * scale.factor }))} errorPercent={scatter.percent} errorAbsolute={scatter.absolute == null ? null : scatter.absolute * scale.factor} />}
               <p className="mt-2 text-[12px] leading-snug text-[var(--k-deep-soft)]">
                 {test && !(scale.unit === 's' && points.some((p) => p.value >= 60)) && scale.unit && `${scale.unit} · `}
                 {test && `${t(`testDetail.${test.direction}`)} · `}
@@ -193,6 +184,43 @@ export function HistoryHome() {
             </>
           )}
         </div>
+        )}
+        {test && (
+          <section data-testid="history-list">
+            <div className="mb-[11px] flex flex-wrap items-baseline justify-between gap-x-3 px-px">
+              <h2 className="section-title">{t('v17.measurements', { count: points.length })}</h2>
+              {measured.length > 1 && (
+                // Sichtbar «Test wechseln», darunter die unveränderte Auswahlliste: Tastatur und Vorlesehilfe bekommen dieselbe.
+                <span className="relative inline-flex min-h-11 items-center rounded-pill text-[14px] font-bold text-accent-text focus-within:outline-2 focus-within:outline-accent">
+                  <span aria-hidden>{t('v17.changeTest')}</span>
+                  <select
+                    aria-label={t('historyHome.chooseTest')}
+                    value={activeSlug ?? ''}
+                    onChange={(e) => setSelected(e.target.value)}
+                    className="absolute inset-0 w-full text-[16px] text-ink opacity-0"
+                  >
+                    {measured.map((m) => (
+                      <option key={m.slug} value={m.slug}>
+                        {pick(m.name, locale)}
+                      </option>
+                    ))}
+                  </select>
+                </span>
+              )}
+            </div>
+            <MoreList
+              limit={3}
+              items={[...shown].reverse().map((r, i) => ({ r, no: shown.length - i }))}
+              render={({ r, no }) => (
+                <Row key={r.id} to={`/ergebnis/${r.id}`} lead={<IconTile>{String(no).padStart(2, '0')}</IconTile>} title={formatDate(r.performedAt, locale)} value={<span className="readout">{fmt(r.score as number)}</span>} />
+              )}
+            />
+          </section>
+        )}
+        {routeSlug && lastJudged && (
+          <InfoCard title={t('result.differenceMeans')} testId="history-meaning">
+            {verdictSentence(t, { verdict: lastJudged.verdict, reason: lastJudged.reason } as Parameters<typeof verdictSentence>[1], lastJudged.comparedTo === 'average' ? t('result.vsAverage', { count: lastJudged.base!.count }) : t('result.vsPrevious'))}
+          </InfoCard>
         )}
         {points.length > 0 && (
           <Panel className="p-[18px]">
@@ -203,6 +231,7 @@ export function HistoryHome() {
               {(change ?? (last ? fmt(last.value) : '—')).replace(/\u00a0/g, ' ')}
             </p>
             <p className="mt-1 text-[13px] text-ink-muted">{change && `${t('change.firstToLast')} · `}{t(`historyHome.range.${range}`)}</p>
+            {judged && test && <p className="mt-1"><ChangePill slug={test.slug} diff={judged.difference} near={first!.value} locale={locale} units={data.profile.unitSystem} reference={t('result.refFirst')} /></p>}
             {test && held && <p className="mt-1 text-[13px] text-ink-secondary" data-testid="history-held">{heldText(test.slug, held, t, locale)}</p>}
             {test && <DirectionNote slug={test.slug} />}
             <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line pt-3 text-[13px] sm:grid-cols-4 [&>div]:min-w-0 [&>div]:[overflow-wrap:anywhere]">

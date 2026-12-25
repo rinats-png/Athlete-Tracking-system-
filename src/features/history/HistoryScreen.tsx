@@ -3,7 +3,10 @@ import { comparableResults } from '@/domain/change'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Trash2, TrendingUp } from 'lucide-react'
+import { Search, SlidersHorizontal, Trash2, TrendingUp } from 'lucide-react'
+import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { MoreList, TestValueRow } from '@/features/shared/TestRows'
+import { searchWorthwhile } from '@/domain/historyQuery'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { TrendChart } from '@/components/charts/TrendChart'
@@ -36,6 +39,27 @@ export function HistoryScreen() {
   /** Gefilterte Auswahl. Dieselbe Funktion nutzt auch der Bericht. */
   const filtered = useMemo(() => queryHistory(data, query, locale), [data, query, locale])
 
+  // Schnellwahl des Entwurfs über der Liste; die feinen Filter liegen hinter dem Filterzeichen.
+  const [area, setArea] = useState<'all' | 'strength' | 'endurance'>('all')
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const listed = useMemo(() => {
+    const inArea = (slug: string) => {
+      const category = getTest(slug)?.category
+      return area === 'all' || (area === 'strength' ? category === 'max_strength' || category === 'strength_endurance' : category === 'endurance')
+    }
+    return filtered.filter((r) => inArea(r.testSlug))
+  }, [filtered, area])
+  const months = useMemo(() => {
+    const groups: [string, typeof listed][] = []
+    for (const r of listed) {
+      const key = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(new Date(r.performedAt))
+      const last = groups[groups.length - 1]
+      if (last?.[0] === key) last[1].push(r)
+      else groups.push([key, [r]])
+    }
+    return groups
+  }, [listed, locale])
+
   const summaries = useMemo(() => toSummaries(filtered, locale), [filtered, locale])
 
   /** Nur Tests mit mindestens zwei Messungen ergeben einen Verlauf. */
@@ -63,28 +87,39 @@ export function HistoryScreen() {
 
   return (
     <>
-      <ScreenHeader
-        eyebrow={t('nav.history')}
-        title={t('history.title')}
-        // Der Verlauf zeigt einzelne Messungen, die Analyse ihre
-        // Entwicklung — zwei Fragen, zwei Bildschirme.
-        action={
-          <Button asChild variant="outline" size="md">
-            <Link to="/analyse">
-              <TrendingUp size={15} aria-hidden />
-              {t('analysis.title')}
-            </Link>
-          </Button>
-        }
-      />
-      <p className="-mt-3 mb-4 text-[13px] text-ink-secondary">{t('history.count', { count: data.results.length })}</p>
+      <ScreenHeader eyebrow={`${t('nav.history')} / ${t('history.count', { count: data.results.length })}`} title={t('v17.valuesTitle')} />
 
-      <HistoryFilters
-        query={query}
-        onChange={(patch) => setQuery((q) => ({ ...q, ...patch }))}
-        assessments={data.assessments}
-        resultCount={filtered.length}
+      <div className="mb-3 flex items-center gap-2 rounded-[var(--radius-card)] bg-surface px-3 shadow-[var(--elev-1)] focus-within:outline-2 focus-within:outline-accent">
+        <Search size={18} aria-hidden className="shrink-0 text-ink-muted" />
+        {searchWorthwhile() ? (
+          <input type="search" aria-label={t('history.search')} value={query.search} placeholder={t('v17.searchValues')} onChange={(e) => setQuery((q) => ({ ...q, search: e.target.value }))} className="h-12 min-w-0 flex-1 bg-transparent text-[16px] outline-none" />
+        ) : <span className="h-12 flex-1" />}
+        <button type="button" aria-label={t('v17.filter')} aria-expanded={filtersOpen} data-testid="history-filter-toggle" onClick={() => setFiltersOpen((v) => !v)} className="-mr-2 grid size-11 shrink-0 place-items-center rounded-pill text-ink-secondary">
+          <SlidersHorizontal size={18} aria-hidden />
+        </button>
+      </div>
+      {filtersOpen && (
+        <HistoryFilters
+          searchAbove
+          query={query}
+          onChange={(patch) => setQuery((q) => ({ ...q, ...patch }))}
+          assessments={data.assessments}
+          resultCount={filtered.length}
+        />
+      )}
+      <SegmentedControl<'all' | 'strength' | 'endurance'>
+        label={t('v17.valuesTitle')}
+        value={area}
+        onChange={setArea}
+        className="mb-4"
+        options={[{ value: 'all', label: t('tests.all') }, { value: 'strength', label: t('diag.areaTitle.strength') }, { value: 'endurance', label: t('dimensions.endurance') }]}
       />
+
+      <div className="mb-4 space-y-4" data-testid="history-months">
+        {months.map(([month, rows]) => (
+          <MoreList key={month} title={month} limit={5} items={rows} render={(r) => <TestValueRow key={r.id} slug={r.testSlug} result={r} />} />
+        ))}
+      </div>
 
       <PersonalBests results={data.results} locale={locale} />
 
@@ -135,6 +170,13 @@ export function HistoryScreen() {
           <RecentTests tests={summaries} locale={locale} />
           <WithoutValueList results={filtered} profile={data.profile} className="border-t border-line" />
         </Panel>
+
+        <Button asChild variant="outline" size="md" className="lg:col-span-5">
+          <Link to="/analyse">
+            <TrendingUp size={15} aria-hidden />
+            {t('analysis.title')}
+          </Link>
+        </Button>
 
         <Panel className="lg:col-span-5">
           <PanelHeader title={t('history.manage')} subtitle={t('history.manageHint')} />

@@ -7,26 +7,28 @@ import type { ChangeJudgement, NoVerdictReason } from '@/domain/change'
 import { useLocale } from './useLocale'
 
 /** Kennung der dunklen Wertkarte mit dem Zeichen zum ganzen Verlauf (Entwurf 007/056). */
-export function CardHead({ name, to }: { name: string; to?: string }) {
+export function CardHead({ name, to, heading = false }: { name: string; to?: string; /** Die Kennung ist die Überschrift der Karte (Verlauf). */ heading?: boolean }) {
   const { t } = useTranslation()
+  const Name = heading ? 'h2' : 'span'
+  const Box = heading ? 'div' : 'span'
   return (
-    <span className="flex items-start justify-between gap-3">
-      <span className="eyebrow min-w-0 hyphens-auto [overflow-wrap:anywhere]">{name}</span>
+    <Box className="flex items-start justify-between gap-3">
+      <Name className="eyebrow min-w-0 flex-1 hyphens-auto [overflow-wrap:anywhere]">{name}</Name>
       {to ? (
         <Link to={to} aria-label={t('result.toHistory')} className="-m-3 grid size-11 shrink-0 place-items-center rounded-pill text-white">
           <ChartNoAxesCombined size={20} aria-hidden />
         </Link>
       ) : <ChartNoAxesCombined size={20} aria-hidden className="shrink-0" />}
-    </span>
+    </Box>
   )
 }
 
 /** «+1,5 kg zuletzt»: der Abstand zur vergleichbaren Messung davor, ohne Urteil (das steht darunter, aus `domain`). */
-export function LastPill({ slug, diff, near, units, testId }: { slug: string; diff: number; near: number; units: UnitSystem; testId?: string }) {
+export function LastPill({ slug, diff, near, units, testId, neutral = false }: { slug: string; diff: number; near: number; units: UnitSystem; testId?: string; /** Ohne Urteil «besser» steht das Etikett grau (Regel 7). */ neutral?: boolean }) {
   const { t } = useTranslation()
   const locale = useLocale()
   return (
-    <span className="ml-auto inline-block rounded-pill bg-white/10 px-3 py-1.5 text-[13px] font-bold text-[var(--k-deep-accent)] tabular-nums" data-testid={testId}>
+    <span className={`ml-auto inline-block rounded-pill px-3 py-1.5 text-[13px] font-bold tabular-nums ${neutral ? 'bg-[#EDEFEE] text-[#1F2A24]' : 'bg-white/10 text-[var(--k-deep-accent)]'}`} data-testid={testId}>
       {/* Entwurf 056: beim Index ohne Einheit, sie steht schon am Wert. */}
       {t('result.pillLast', { amount: formatDifference(slug, diff, locale, { near, units }).replace(/\s+Index$/, '') })}
     </span>

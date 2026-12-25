@@ -12,6 +12,8 @@ Stand: 24. Dezember 2026
 - Nach der Betreiberbewertung geändert: 001, 007, 098, 102, 104, dazu Schrift der Knöpfe in rem und Tastaturfolge auf 002 bei niedrigem Schirm. Eine gemeinsame Empfehlungsregel für 001, 007, 056.
 - Offen beim Betreiber: Designabnahme; eigener Bildbestand nach [BILDBEDARF-106](design/BILDBEDARF-106.md) (Platzhalter bleiben, nichts wird beschafft).
 - Bildschirmtastatur nur in Emulation geprüft (390×420), nicht am Gerät.
+- Gruppe 3 «Ergebnisse» (014–019, 021, 022, 025, 026, 054, 068, 082–084, 086) nach Entwurf gebaut, ungeprüft durch Dritte; a11y-axe nur für «athlet hell 390». Offen: Zeitraumwahl im Verlauf (fünf statt vier Stufen), Trainingseinheiten im Kalender und Zeitraumwahl im Bericht (neue Funktionen); `tests/checkin.spec.ts:105` scheitert zwischen 23 und 24 Uhr UTC (Prüffall rechnet den Tag in UTC).
+- Hitzehinweis: auf dem ausgelieferten Stand fehlt der allgemeine Hinweis für hitzeempfindliche Tests ganz (Betreiber).
 - Erste Funktionsgruppe «Testtermine» (004, 009, 010) nach Entwurf gebaut. a11y-axe lief dafür nicht (Laufzeit). Nächste: 003, 005, 006, 008, 011, 012, 079; der Rohbau `cloud/design-diagnostik-2` weicht vom Entwurf ab und ist nicht übernommen.
 - 003: Der Entwurf zeigt schlanke Zeilen; bestehende Prüffälle verlangen Testkarten mit Status und Startknopf. Vor dem Umbau zu entscheiden.
 - Zwei Prüffälle scheitern schon am Stand davor: `leistungsbewertungAnsicht` (Kurve bei 320 px), `playerTools` (2-für-2-Hinweis).
