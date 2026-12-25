@@ -17,6 +17,7 @@ Bericht: [sprint/berichte/2026-12-25_1900.md](sprint/berichte/2026-12-25_1900.md
   schon vorher; am Laufende die jüngste geholte Serverzeit merken).
   Im gemeinsamen Kandidaten tritt das nicht auf (`tests/sync-im-lauf.spec.ts`, nachgestellter Server).
 - Unabhängige Prüfung des gemeinsamen Kandidaten (20452b2c6): nicht bestanden. Zwei Wege mit mittlerem Gewicht nach «Alle Daten löschen» (stiller Verlust nach über 80 Tagen Abwesenheit; ungefragtes Hochladen nach Aktualisierung von der alten App); Behebung läuft, danach gezielte Nachprüfung. Design-Gruppe 3 läuft.
+- Ergänzungspaket Produktverbesserung (13 Pakete, 39 Abnahmefälle) angenommen: Bestandsabgleich und K02–K05 laufen, Stand in [PRODUKTPAKET.md](sprint/PRODUKTPAKET.md) (Zweig cloud/produktpaket).
 - Sicherheit (ausgelieferter Stand d951eec9): Es gibt keinen allgemeinen Hitzehinweis, nur «Wetter notieren» je Test (Codevergleich). Betreiber: in die Sofortkorrektur aufnehmen oder mit der nächsten Auslieferung.
 - Design-Gruppe 3 (Ergebnisse) umgesetzt (263cde8e1), Hitze-Etikett behoben (6695b9b2a); ungeprüft. Gruppe 4 startet erst nach der laufenden Behebung (Verbrauchsgrenze).
 - Design Gruppe 2 (Diagnostik) umgesetzt und gepusht (e8669514d), von Dritten ungeprüft; Gruppe 3 (Ergebnisse) läuft, zuerst der rote Hitzehinweis-Prüffall beim Cooper-Test.
