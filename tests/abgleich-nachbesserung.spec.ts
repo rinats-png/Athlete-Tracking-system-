@@ -162,3 +162,21 @@ test('«Beide behalten» und danach geändert gegen «Übernehmen»: in jeder Re
     expect(server.held).toEqual([])
   }
 })
+
+test('Sicherung nach einer Umbenennung: Der Regelfall bleibt eine Person, auch bei zusammen Angelegten mit Kennung', () => {
+  const p = (id: string, name: string, createdAt: string, uid?: string) => ({ ...person(id, name, { workouts: [workout(`w-${id}`, id)] }), uid, createdAt })
+  const [t1, t2] = ['2026-10-01T08:00:00.000Z', '2026-10-02T08:00:00.000Z']
+  for (const [hier, dort] of [
+    [[p('x1', 'Ada Neu', t1), p('x2', 'Bea', t2)], [p('x1', 'Ada', t1), p('x2', 'Bea', t2)]],
+    [[p('x1', 'Ada Neu', t1, 'u-ada-1'), p('x2', 'Bea', t1, 'u-bea-1')], [p('x1', 'Ada', t1, 'u-ada-1'), p('x2', 'Bea', t1, 'u-bea-1')]],
+    [[p('x1', 'Ada', t1), p('x2', 'Bea', t1)], [p('x1', 'Ada', t1), p('x2', 'Bea', t1)]],
+     // Auf einem zweiten Gerät angelegt, die Datei ist älter als das Merken beider Zeitpunkte
+    [[p('x1', 'Ada', t1, 'u-ada-1')], [p('x1', 'Ada', t2)]],
+  ]) {
+    const datei = storeOf(...dort)
+    expect(byPerson(storeOf(...hier), datei)).toBe(datei)
+  }
+  // Zwei Fenster desselben Bestands: Umbenannt ist umbenannt, auch bei zusammen Angelegten ohne Kennung.
+  const alt = storeOf(p('x1', 'Ada', t1), p('x2', 'Bea', t1))
+  expect(byPerson(storeOf(p('x1', 'Ada Neu', t1), p('x2', 'Bea', t1)), alt, true)).toBe(alt)
+})

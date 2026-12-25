@@ -112,7 +112,7 @@ function keptOf(from: StoredAthlete, at: string, seen: StoredData[]): Kept[] {
  * `seen` sind Stände, die dieser Reiter schon kennt ({@link keptOf}).
  */
 export function joinOlder(mine: StoredData, older: StoredData, at: string, seen: StoredData[] = []): { data: StoredData; other: StoredData | null } {
-  const theirs = byPerson(mine, older)
+  const theirs = byPerson(mine, older, true)
   const there = new Map(theirs.athletes.map((a) => [a.id, a]))
   const left = goneBy(theirs.deletions, mine.deletions)
   const consents = new Map(mine.athletes.map((a) => [a.id, mergeConsents(a.health.consents, there.get(a.id)?.health.consents ?? [])]))
@@ -141,7 +141,7 @@ export function joinOlder(mine: StoredData, older: StoredData, at: string, seen:
     }),
   }
   const theirsNow = { ...theirs, athletes: theirs.athletes.map(clean) }
-  const plan = planRestore(base, theirsNow, { createdAt: null })
+  const plan = planRestore(base, theirsNow, { createdAt: null, sameStore: true })
 
   /** Beide haben den Eintrag, und nichts belegt, dass der hiesige der jüngere ist. */
   const differing = plan.items.filter((i) => i.state === 'changed' && !(touched(i.backup) !== '' && touched(i.mine!) > touched(i.backup)))
