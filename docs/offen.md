@@ -16,7 +16,7 @@ Bericht: [sprint/berichte/2026-12-25_1900.md](sprint/berichte/2026-12-25_1900.md
 - Nach der Sofortkorrektur: Ein Gerät erfährt nie, was ein anderes zwischen Holen und Laufende geändert hat (bestand
   schon vorher; am Laufende die jüngste geholte Serverzeit merken).
   Im gemeinsamen Kandidaten tritt das nicht auf (`tests/sync-im-lauf.spec.ts`, nachgestellter Server).
-- Zusammenführung, volle Testreihe, 2000 Läufe, Nachfrage auf dem zweiten Gerät: umgesetzt, unabhängige Prüfung offen (nächster Abschnitt).
+- Unabhängige Prüfung des gemeinsamen Kandidaten (20452b2c6): nicht bestanden. Zwei Wege mit mittlerem Gewicht nach «Alle Daten löschen» (stiller Verlust nach über 80 Tagen Abwesenheit; ungefragtes Hochladen nach Aktualisierung von der alten App); Behebung läuft, danach gezielte Nachprüfung. Design-Gruppe 3 läuft.
 - Design Gruppe 2 (Diagnostik) umgesetzt und gepusht (e8669514d), von Dritten ungeprüft; Gruppe 3 (Ergebnisse) läuft, zuerst der rote Hitzehinweis-Prüffall beim Cooper-Test.
 - P0: Datenschutzprüfung fertig, Textberichtigungen auf `cloud/datenschutz-pruefung` `19ac836e3` (ungeprüft, nicht
   gemergt). Offen: Angaben zum Verantwortlichen, Verträge und Regionen, Sicherungen, Mindestalter, Einwilligungstext
