@@ -5719,6 +5719,8 @@
     }
   },
   "stage": {
+    "passed": "Verstreken",
+    "totalLeft": "nog {{time}} totaal",
     "locked": "Vergrendeld – vasthouden om te ontgrendelen",
     "lock": "Scherm vergrendelen",
     "holdToFinish": "Beëindigen – ingedrukt houden",

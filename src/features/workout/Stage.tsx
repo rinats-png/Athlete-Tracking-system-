@@ -208,7 +208,7 @@ export function StageTotal({ seconds, testId = 'stage-total', compact = false }:
 }
 
 /** Kopfzeile jeder Bühne: links ✕, mittig die Gesamtzeit, rechts die Sperre. */
-export function StageHeader({ onClose, closeLabel, closeTestId, elapsedS, onLock, totalTestId }: { onClose: (() => void) | string; closeLabel: string; closeTestId?: string; elapsedS: number | null; onLock: () => void; totalTestId?: string }) {
+export function StageHeader({ onClose, closeLabel, closeTestId, elapsedS, onLock, totalTestId, totalLabel }: { onClose: (() => void) | string; closeLabel: string; closeTestId?: string; elapsedS: number | null; onLock: () => void; totalTestId?: string; /** Sichtbare Beschriftung der Zeit in der Mitte. */ totalLabel?: string }) {
   const cls = STAGE_ICON
   return (
     <div className={cn('relative z-10 grid shrink-0 grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2', STAGE_COL)}>
@@ -217,7 +217,10 @@ export function StageHeader({ onClose, closeLabel, closeTestId, elapsedS, onLock
       ) : (
         <button type="button" onClick={onClose} aria-label={closeLabel} data-testid={closeTestId} className={cls}><X size={20} aria-hidden /></button>
       )}
-      <div className="flex justify-center">{elapsedS != null && <StageTotal seconds={elapsedS} testId={totalTestId} />}</div>
+      <div className="flex flex-col items-center">
+        {elapsedS != null && totalLabel && <span className="text-[12px] leading-tight font-medium text-ink-secondary" data-testid="stage-total-label">{totalLabel}</span>}
+        {elapsedS != null && <StageTotal seconds={elapsedS} testId={totalTestId} />}
+      </div>
       <LockButton onLock={onLock} />
     </div>
   )

@@ -5719,6 +5719,8 @@
     }
   },
   "stage": {
+    "passed": "Transcurrido",
+    "totalLeft": "quedan {{time}} en total",
     "locked": "Bloqueado – mantén para desbloquear",
     "lock": "Bloquear pantalla",
     "holdToFinish": "Terminar – mantén pulsado",

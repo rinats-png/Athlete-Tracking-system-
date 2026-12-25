@@ -370,7 +370,7 @@ function FreePlayer() {
                         {titel === name || name === t('free.defaultTitle') ? t('free.eyebrow') : name}
                         {run.workout && <span className="tabular-nums" data-testid="player-elapsed">{` / ${formatClock(run.elapsedS)}`}</span>}
                       </p>
-                      <h1 className="mt-1 font-display text-[clamp(24px,7.2vw,36px)] leading-[1.1] [@media(max-height:500px)]:text-[24px] font-bold hyphens-auto [overflow-wrap:anywhere]"><Umbruch text={titel} /></h1>
+                      <h1 className="k-h1 mt-1 [@media(max-height:500px)]:text-[24px] hyphens-auto [overflow-wrap:anywhere]"><Umbruch text={titel} /></h1>
                     </div>
                     <Link to="/plan/start" aria-label={t('look.player.close')} className="inline-flex size-[48px] shrink-0 items-center justify-center rounded-pill border border-line bg-surface text-ink shadow-[var(--elev-1)]">
                       <X size={20} aria-hidden />

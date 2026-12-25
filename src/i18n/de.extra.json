@@ -5719,6 +5719,8 @@
     }
   },
   "stage": {
+    "passed": "Verstrichen",
+    "totalLeft": "gesamt noch {{time}}",
     "locked": "Gesperrt – zum Entsperren halten",
     "lock": "Bildschirm sperren",
     "holdToFinish": "Beenden – gedrückt halten",

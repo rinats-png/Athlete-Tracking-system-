@@ -98,6 +98,23 @@ const RESULT_FIELDS: Record<ClockSpec['kind'], ResultField[]> = {
 /** Platz in der Notiz der Einheit (`logFreeSession`: «frei:Titel · …», 200 Zeichen). */
 const NOTE_ROOM = 200 - 'frei:'.length
 
+/** Gerätevorliebe wie die Stange im Satz-Log: kein Datum über den Athleten. */
+const PUNCH_KEY = 'kydon.punch'
+const readPunchOn = () => {
+  try {
+    return localStorage.getItem(PUNCH_KEY) === 'on'
+  } catch {
+    return false
+  }
+}
+const writePunchOn = (on: boolean) => {
+  try {
+    localStorage.setItem(PUNCH_KEY, on ? 'on' : 'off')
+  } catch {
+    /* ohne Speicher gilt die Wahl bis zum Neuladen */
+  }
+}
+
 export function ClockScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
@@ -132,6 +149,8 @@ export function ClockScreen() {
   const patchData = (part: Partial<ClockData>, activity = true) => run.mergeData(part, activity)
   const prev = useRef<ClockState | null>(null)
   const [voice, setVoice] = useState(voiceEnabled)
+  /** Schlagzählung (Vorschau) wird vor dem Start gewählt; die laufende Uhr zeigt sie nur dann. */
+  const [punchOn, setPunchOn] = useState(readPunchOn)
   const [finishing, setFinishing] = useState(false)
   const sheetDraft = useRef<SheetDraft | null>(null)
   const [locked, setLocked] = useState(false)
@@ -390,6 +409,12 @@ export function ClockScreen() {
           <input type="checkbox" checked={voice} onChange={(e) => { setVoice(e.target.checked); setVoiceEnabled(e.target.checked) }} className="size-5" data-testid="clock-voice" />
           {t('workout.voice')}
         </label>
+        {planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'preview' && !isTapped(spec.kind) && (
+          <label className="flex min-h-11 items-center gap-3 text-[14px]">
+            <input type="checkbox" checked={punchOn} onChange={(e) => { setPunchOn(e.target.checked); writePunchOn(e.target.checked) }} className="size-5" data-testid="punch-option" />
+            {t('workout.punch.enable')}
+          </label>
+        )}
         </div>
       </div>
     )
@@ -423,7 +448,7 @@ export function ClockScreen() {
   // «+10 s»: die laufende Phase verlängern, nie über ihren Anfang hinaus.
   const rewindMs = state?.phase ? Math.min(10_000, Math.max(0, (elapsed - state.phase.startS) * 1000)) : 0
   const method = clockMethod(data?.preset)
-  const headline = `${run.workout.title}${state && !state.done ? ` · ${t('stage.left', { time: formatClock(Math.max(0, state.totalS - state.elapsedS)) })}` : ''}`
+  const headline = `${run.workout.title}${state && !state.done ? ` · ${t('stage.totalLeft', { time: formatClock(Math.max(0, state.totalS - state.elapsedS)) })}` : ''}`
   const kind = state?.done ? 'done' : state?.phase?.kind ?? 'work'
   const mode: DialMode = state?.done ? 'done' : paused ? 'paused' : state?.warn ? 'warn' : kind === 'done' ? 'done' : kind
   // Runde n von m nur für die Formen mit festen Runden; sonst trägt das Phasenwort die Überschrift.
@@ -443,7 +468,7 @@ export function ClockScreen() {
     <div data-testid="clock-run" data-phase={state?.done ? 'done' : state?.warn ? 'warn' : state?.phase?.kind} data-paused={paused ? 'true' : 'false'} onPointerDown={() => unlockCues()} className={STAGE_SCENE}>
       <StageBackdrop image={clockImage(data?.preset)} phase={paused ? null : phaseOf(state)} />
       {/* Kopf (A5/A6): ✕, Gesamtzeit oben mittig, Sperre. Ton und Stimme stellt man vor dem Start bzw. unter Mehr → Einstellungen. */}
-      <StageHeader onClose="/plan" closeLabel={t('workout.minimize')} elapsedS={elapsed} totalTestId="clock-elapsed" onLock={() => setLocked(true)} />
+      <StageHeader onClose="/plan" closeLabel={t('workout.minimize')} elapsedS={elapsed} totalTestId="clock-elapsed" totalLabel={t('stage.passed')} onLock={() => setLocked(true)} />
       <div className={cn('my-auto flex shrink-0 flex-col pt-2', STAGE_COL, clockFormat(data?.preset)?.guard && (resting || paused) && 'kt-guarded')}>
         {/* Abbruchzeichen bleiben die ganze Uhr über stehen: kein Sprung der Tasten zwischen Runde und Pause.
             Im niedrigen Querformat ist nur in Pause und Vorlauf Platz dafür. */}
@@ -532,7 +557,7 @@ export function ClockScreen() {
               <span id="clock-hold-hint" className="sr-only">{t('stage.holdHint')}</span>
             </>
           )}
-          {planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'preview' && data && !tapped && !counting && <PunchCounter running={!paused && !state?.done && state?.phase?.kind === 'work'} round={state?.round ?? 0} counts={data.punches} onCount={(round, n) => { const punches = [...data.punches]; punches[round] = n; run.setData({ ...data, punches }) }} />}
+          {punchOn && planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'preview' && data && !tapped && !counting && <PunchCounter running={!paused && !state?.done && state?.phase?.kind === 'work'} round={state?.round ?? 0} counts={data.punches} onCount={(round, n) => { const punches = [...data.punches]; punches[round] = n; run.setData({ ...data, punches }) }} />}
         </div>
       </div>
       {locked && <LockLayer onUnlock={() => setLocked(false)} />}

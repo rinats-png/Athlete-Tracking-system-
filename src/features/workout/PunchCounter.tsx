@@ -10,11 +10,12 @@ import { calibrate, startOnsets, stepOnsets, type OnsetState } from '@/domain/pu
  * aufgenommen oder gespeichert, nur der Pegel je Bild gerechnet.
  * Steht als «Schätzung»; geht in kein Urteil und keinen Bericht.
  */
-type Stage = 'off' | 'calibrating' | 'on' | 'denied'
+type Stage = 'calibrating' | 'on' | 'denied'
 
 export function PunchCounter({ running, round, counts, onCount }: { running: boolean; round: number; counts: number[]; onCount: (round: number, n: number) => void }) {
   const { t } = useTranslation()
-  const [stage, setStage] = useState<Stage>('off')
+  // Eingeschaltet wird vor dem Start der Uhr: die Probe beginnt ohne weiteren Knopf.
+  const [stage, setStage] = useState<Stage>('calibrating')
   const [probe, setProbe] = useState(0)
   const [live, setLive] = useState(counts[round] ?? 0)
   const refs = useRef({ running, round, state: null as OnsetState | null, onCount, base: counts[round] ?? 0 })
@@ -31,7 +32,7 @@ export function PunchCounter({ running, round, counts, onCount }: { running: boo
   }, [round, counts])
 
   useEffect(() => {
-    if (stage !== 'calibrating' && stage !== 'on') return
+    if (stage === 'denied') return
     let stream: MediaStream | null = null
     let ctx: AudioContext | null = null
     let raf = 0
@@ -97,12 +98,6 @@ export function PunchCounter({ running, round, counts, onCount }: { running: boo
     }
   }, [stage])
 
-  if (stage === 'off')
-    return (
-      <button type="button" onClick={() => setStage('calibrating')} data-testid="punch-enable" className="col-span-2 min-h-12 rounded-[var(--radius-md)] border border-dashed border-line-strong text-[14px] text-ink-secondary">
-        {t('workout.punch.enable')}
-      </button>
-    )
   return (
     <div className="k-glass col-span-2 rounded-[var(--radius-md)] px-4 py-3 text-left text-ink" data-testid="punch-counter">
       <p className="text-[13px] font-medium text-ink-secondary">{t('workout.punch.title')}</p>

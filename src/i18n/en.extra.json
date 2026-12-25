@@ -5719,6 +5719,8 @@
     }
   },
   "stage": {
+    "passed": "Elapsed",
+    "totalLeft": "{{time}} left in total",
     "locked": "Locked – hold to unlock",
     "lock": "Lock screen",
     "holdToFinish": "Finish – press and hold",
