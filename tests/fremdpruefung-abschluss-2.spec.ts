@@ -78,3 +78,11 @@ test('FB2 Sicherung, in der zwei Personen ihre Plätze getauscht haben: Jede bek
   const { data } = applyRestore(jetzt, datei, planRestore(jetzt, datei, { createdAt: now() }), defaultSelection(planRestore(jetzt, datei, { createdAt: now() })), now())
   for (const a of data.athletes) expect(a.workouts.map((w) => w.title)).toEqual([a.name])
 })
+
+test('FB3 Sicherung ohne Personenkennungen, alle im selben Augenblick angelegt, Plätze getauscht: Niemand bekommt still Einheiten eines anderen', () => {
+  const p = (id: string, name: string) => ({ ...person(id, name, { workouts: [workout(`w-${name}`, name)] }), createdAt: '2026-10-01T08:00:00.000Z' }) as StoredAthlete
+  const jetzt = storeOf(p('x1', 'Ada'), p('x2', 'Bea'))
+  const datei = storeOf(p('x2', 'Ada'), p('x1', 'Bea'))
+  const plan = planRestore(jetzt, datei, { createdAt: now() })
+  for (const a of applyRestore(jetzt, datei, plan, defaultSelection(plan), now()).data.athletes) expect(new Set(a.workouts.map((w) => w.title)).size).toBe(1)
+})

@@ -1,6 +1,6 @@
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
-import { birthsOf, isSomeoneElse, sameHere } from './birth'
+import { birthsOf, sameHere, samePerson } from './birth'
 import { withdrawnLists } from './healthConsent'
 import { LIST_AREAS, entriesOf, fieldsOf, hashOf, isFieldArea, listOf, markKey, twinKey, valueOf, type Entry, type FieldArea } from './syncRecords'
 import { KEPT, isEmpty, type RestoreArea, type RestoreItem, type RestorePlan } from '@/domain/restoreApply'
@@ -46,8 +46,9 @@ function combined(area: RestoreArea, mine: Entry, backup: Entry): Entry {
  * Kennungen werden neu vergeben, Personenkennungen nie: Wo beide eine tragen, entscheidet sie. Wer hier unter einer anderen
  * Kennung steht, wird mit sich selbst verglichen; steht unter seiner jemand anderes, kommt er als eigene Person dazu.
  * Ein zweites Mal angewandt ändert sich nichts.
+ * `sameStore`: zwei Stände desselben Bestands, etwa aus zwei Fenstern. Dort hat niemand den Platz getauscht.
  */
-export function byPerson(current: StoredData, backup: StoredData): StoredData {
+export function byPerson(current: StoredData, backup: StoredData, sameStore = false): StoredData {
   const here = new Map(current.athletes.filter((a) => !isEmpty(a)).map((a) => [a.id, a]))
   const placeOf = new Map([...here.values()].flatMap((a) => (a.uid ? [[a.uid, a.id] as const] : [])))
   const places = new Map<string, string>()
@@ -64,10 +65,16 @@ export function byPerson(current: StoredData, backup: StoredData): StoredData {
   // Dann die übrigen: am eigenen Platz, ausser er ist eben vergeben worden oder dort steht hier belegt jemand anderes. Sie kommen als
   // eigene Person dazu, auch ohne Personenkennung: Eine Person zu viel sieht man, vermischte Einheiten nicht.
   const own = new Set(backup.athletes.map((a) => a.id))
+  // Trägt eine Seite keine Personenkennung, zählt der Zweifel: Er heisst anders, und auch der Anlagezeitpunkt belegt nicht, dass er es ist
+  // (keiner gemeinsam, oder mehrfach vergeben). Heisst er gleich, bleibt es der Regelfall. Der Name trennt nur, verbunden wird nach ihm nie.
+  const everyone = [...here.values(), ...backup.athletes]
+  const other = (there: StoredAthlete, a: StoredAthlete): boolean =>
+    there.uid && a.uid ? there.uid !== a.uid
+      : !sameStore && there.name.trim() !== a.name.trim() && (!sameHere(there, a) || everyone.some((x) => x.id !== a.id && samePerson(x, birthsOf(a))))
   for (const a of backup.athletes) {
     if (places.has(a.id)) continue
     const there = here.get(a.id)
-    if (!taken.has(a.id) && !(there && isSomeoneElse(there, a.uid, birthsOf(a)))) {
+    if (!taken.has(a.id) && !(there && other(there, a))) {
       settle(a.id, a.id)
       continue
     }
@@ -91,9 +98,11 @@ export function planRestore(
     open?: ReadonlySet<string>
     /** Gelöschte Athleten, deren Löschung noch nicht beim Konto ist. */
     deletedAthletes?: ReadonlySet<string>
+    /** Zwei Stände desselben Bestands ({@link byPerson}). */
+    sameStore?: boolean
   },
 ): RestorePlan {
-  const backup = byPerson(current, file)
+  const backup = byPerson(current, file, options.sameStore)
   const items: RestoreItem[] = []
   const known = new Map(current.athletes.filter((a) => !isBlankPlaceholder(a)).map((a) => [a.id, a]))
   const goneTop = new Set(current.deletions.filter((m) => m.gone).map(markKey))
