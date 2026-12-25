@@ -1,5 +1,14 @@
 # Fremdprüfung: Abschluss des Abgleichs (Schema 58)
 
+## Kurze Nachprüfung vom 25.12.2026: 4e2d79d85
+
+- **FB3 behoben:** Dieselben 2304 Lagen (mit, ohne und mit teils fehlenden Personenkennungen, gleiche und verschiedene Anlagezeitpunkte) ohne Vermischung und ohne Verlust. Grenze: In allen Lagen heissen die Personen verschieden; zwei Gleichnamige ohne Kennung gelten weiter als dieselbe. Reine Fachlogik.
+- **`freigabe-eintrag:139` ist ein Produktfehler (FB4), mittel, enge Lage.** Rot seit 10fc5953, nicht erst seit 2842915d; auf e4caaf1c grün. Nachbau.
+  - **Lage:** Gesundheitsangaben standen im Konto, das Dokument der Person aber nie. Ein Eintrag wird gelöscht, und bevor die Abschrift beim Trainer gekürzt ist, wechselt das Gerät in den Bestand des Teams.
+  - **Folge:** `findSelf` meldet `unsure`, und `retractShares` bricht vor jeder Freigabe ab. Der Trainer liest den gelöschten Eintrag weiter, bis jemand die Frage «Wer bin ich im Team» beantwortet oder das Gerät in den eigenen Bestand zurückkehrt und die Gesundheitsangaben abgleicht. Dann wird es nachgeholt (beides gemessen). Nach dem Code wartet auch ein vorgemerkter Widerruf so.
+  - **Regelfall nicht betroffen:** Steht das Dokument im eigenen Konto, endet die Freigabe sofort.
+  - **Vorschlag:** Was vor dem Wechsel im eigenen Bestand vorgemerkt wurde, nennt die Person eindeutig. Das kann ohne die Antwort hinaus; warten muss nur, was im Team vorgemerkt wird. Die Erwartung des Prüffalls bleibt.
+
 ## Kurze Nachprüfung vom 25.12.2026: 16f795185, nur FB1 und FB2
 
 - **FB1 behoben:** 180 Abfolgen (nach «Beide behalten» Eintrag, Kopie oder beides geändert, Kopie gelöscht; alle Antworten des anderen Geräts, auch dort geändert): nichts doppelt, nichts still verloren. Nachbau.
