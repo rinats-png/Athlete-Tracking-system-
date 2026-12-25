@@ -24,10 +24,15 @@ nicht abgenommen.** Reihenfolge unverändert: zuerst die Migration, dann die App
 | Datenschutzerklärung | Beide Fassungen zusammengeführt, Stand 25.12.2026. **Vor der Auslieferung zu lesen.** |
 
 **Nachweise (25.12.):** Telefonreihe in vier Teilen; rote Fälle einzeln geklärt (Vermerk der Zugehörigkeit im Prüflauf, Adresse und Ordner des
-Prüfbaus) und nachgeholt. Echter lokaler Stapel mit den Migrationen von `d951eec9` plus `20261224130000`, ausgelieferte App und diese Fassung: 102 von 102.
+Prüfbaus) und nachgeholt. Echter lokaler Stapel mit den Migrationen von `d951eec9` plus `20261224130000`, ausgelieferte App und diese Fassung: 106 von 106 (nach der zehnten Prüfung wiederholt, dazu 315 betroffene Prüffälle im Telefonprofil).
 Zwei Fehler dabei gefunden und behoben: Wer löschte, während ein Lauf unterwegs war, konnte den Löschvermerk verlieren; der Hinweis auf geleerte Einzelwerte
 erschien nicht. `npm run security` endet mit Fehler, allein wegen `npm audit` (Werkzeuge und `react-router`, unverändert seit `d951eec9`);
 Rechteprüfung und Geheimnissuche ohne Befund.
+
+**Nach der zehnten Fremdprüfung behoben:** Was jemand während eines Laufs löscht, lädt derselbe Lauf nicht wieder hoch (B1). Was währenddessen
+erfasst wird, geht beim nächsten Lauf hinauf (B2). Beides auch in der Gesundheits-Zweitschrift, dort bei der Behebung gefunden. Nicht nachgeholt wird, was schon
+die ausgelieferte App auf diese Weise ausliess: Es geht erst hinauf, wenn es geändert wird. Der Fall «in der alten App nie abgeglichen» ist im Stapelskript
+jetzt fest eingestellt (Abschnitt 5, dreimal hintereinander erfüllt), dazu der Fall «von selbst abgeglichen, dann abgemeldet».
 
 Rest: «Serverstand löschen» hinterlässt keinen Grabstein. Ein zweites Gerät mit der alten App lädt dann von selbst wieder hoch;
 mit der neuen fragt es.

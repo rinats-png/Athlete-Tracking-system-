@@ -372,12 +372,16 @@ await abschnitt('5', 'Aktualisierung von der ausgelieferten App', async () => {
   // b) in der alten App nie abgeglichen und abgemeldet; danach B, dann A mit Export und Einlesen
   const c = await konto('C')
   const d = await konto('D')
-  const zwei = await geraet({ alt: true })
+  // Der Abgleich ist dort aus: Sonst gleicht die alte App von selbst ab, und der Fall hinge vom Zeitablauf ab.
+  const zwei = await geraet({ alt: true, extra: { 'kydon.sync.enabled': 'off' } })
   await anmelden(zwei, c)
   await aendern(zwei, person('Person C'))
   await einwilligen(zwei, 'symptoms')
   await aendern(zwei, (p) => { p.health.symptoms = [symptom('s1', 'geheim-c')] })
   await abmelden(zwei)
+  pruefe('Ausgang: die alte App hat für C nie abgeglichen', allesVon(c), [0, 0, 0, 0, 0])
+  await zwei.page.goto('/icon-192.png')
+  await zwei.page.evaluate(() => localStorage.setItem('kydon.sync.enabled', 'on'))
   await zwei.fassung('neu')
   await anmelden(zwei, d)
   await abgleichen(zwei)
@@ -393,7 +397,24 @@ await abschnitt('5', 'Aktualisierung von der ausgelieferten App', async () => {
   await zwei.page.waitForTimeout(800)
   await abgleichen(zwei)
   pruefe('nach Export, Einlesen, Bestätigen: im Konto von C, Gesundheit noch da, D leer', [zeilen('athlete_documents', c), (await bestand(zwei)).athletes[0].health.symptoms.length, allesVon(d)], [1, 1, [0, 0, 0, 0, 0]])
-  pruefe('keine Seitenfehler', [...eins.fehler, ...zwei.fehler], [])
+  // c) die alte App hat von selbst abgeglichen, dann abgemeldet: der Vermerk ist weg, das Konto kennt den Bestand
+  const e = await konto('E')
+  const drei = await geraet({ alt: true })
+  await anmelden(drei, e)
+  await aendern(drei, person('Person E'))
+  await abgleichen(drei)
+  await abmelden(drei)
+  pruefe('Ausgang: die alte App hat für E abgeglichen', zeilen('athlete_documents', e), 1)
+  await drei.fassung('neu')
+  await anmelden(drei, d)
+  await abgleichen(drei)
+  pruefe('fremde Person: Hinweis, nichts übertragen', [await hinweis(drei).count(), allesVon(d)], [1, [0, 0, 0, 0, 0]])
+  await abmelden(drei)
+  await anmelden(drei, e)
+  await abgleichen(drei)
+  if (await knopf(drei).count()) { await knopf(drei).click(); await drei.page.waitForTimeout(800); await abgleichen(drei) }
+  pruefe('E gleicht weiter ab, nichts doppelt, nichts verloren', [await hinweis(drei).count(), sql(`select string_agg(document->>'name', ',') from public.athlete_documents where owner_id='${e.id}'`), (await bestand(drei)).athletes.map((a) => a.name)], [0, 'Person E', ['Person E']])
+  pruefe('keine Seitenfehler', [...eins.fehler, ...zwei.fehler, ...drei.fehler], [])
 })
 
 await abschnitt('6', 'Team', async () => {
