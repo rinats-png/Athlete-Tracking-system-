@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { byPerson, defaultSelection, planRestore } from '../src/domain/restore'
+import { applyRestore, byPerson, defaultSelection, planRestore } from '../src/domain/restore'
 import type { StoredAthlete } from '../src/lib/store/localStore'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
 import { TRAINER, USER, workout } from './syncServer'
@@ -117,4 +117,48 @@ test('Im Team ohne Mitnehmen: Legt eine ältere App jemanden mit einem Anlagezei
   server.documents.find((d) => d.owner_id === TRAINER && d.athlete_id === 'x9')!.person_uid = null
   await lauf(b)
   expect((await b.syncHealth(key)).reason).toBe('self_unknown')
+})
+
+test('Sicherung mit getauschten, fremden und kennungslosen Personen: Niemand bekommt Einheiten eines anderen, und zweimal ändert nichts', () => {
+  const p = (id: string, uid: string | undefined, name: string, tag: string) => ({ ...person(id, name, { workouts: [workout(`w-${name}`, name)] }), uid, createdAt: `2026-10-${tag}T08:00:00.000Z` })
+  const lagen = [
+    // Drei im Kreis getauscht
+    [[p('a', 'u-ada-1', 'Ada', '01'), p('b', 'u-bea-1', 'Bea', '02'), p('c', 'u-cem-1', 'Cem', '03')], [p('b', 'u-ada-1', 'Ada', '01'), p('c', 'u-bea-1', 'Bea', '02'), p('a', 'u-cem-1', 'Cem', '03')]],
+    // Am Platz des Umgezogenen steht in der Datei jemand, den hier niemand kennt, mit und ohne Kennung
+    [[p('a', 'u-ada-1', 'Ada', '01'), p('b', 'u-bea-1', 'Bea', '02')], [p('b', 'u-ada-1', 'Ada', '01'), p('a', 'u-dora-1', 'Dora', '04')]],
+    [[p('a', 'u-ada-1', 'Ada', '01'), p('b', 'u-bea-1', 'Bea', '02')], [p('b', 'u-ada-1', 'Ada', '01'), p('a', undefined, 'Dora', '04')]],
+    // Getauscht in einer Datei von früher, ohne Kennungen
+    [[p('a', 'u-ada-1', 'Ada', '01'), p('b', 'u-bea-1', 'Bea', '02')], [p('b', undefined, 'Ada', '01'), p('a', undefined, 'Bea', '02')]],
+  ]
+  for (const [hier, dort] of lagen) {
+    let jetzt = storeOf(...hier)
+    const datei = storeOf(...dort)
+    for (let i = 0; i < 2; i++) {
+      const plan = planRestore(jetzt, datei, { createdAt: null })
+      jetzt = applyRestore(jetzt, datei, plan, defaultSelection(plan), '2026-12-25T08:00:00.000Z').data
+      for (const a of jetzt.athletes) expect(a.workouts.map((w) => w.title)).toEqual([a.name])
+      if (i === 0) expect(new Set(jetzt.athletes.map((a) => a.id)).size).toBe(jetzt.athletes.length)
+      else expect(plan.items.filter((x) => x.state === 'new')).toEqual([])
+    }
+  }
+})
+
+test('«Beide behalten» und danach geändert gegen «Übernehmen»: in jeder Reihenfolge überall einmal alt und einmal geändert, ohne offene Frage', async () => {
+  const alt = { ...workout('w1', 'Alt'), updatedAt: '2026-12-02T08:00:00.000Z' }
+  for (const folge of ['ab', 'ba', 'aabb', 'bbaa', 'abba', 'baab']) {
+    const server = new KernServer()
+    server.holdsStale = true
+    const a = await neu(server, USER, person('athlete-1', 'Ada', { workouts: [workout('w1', 'Neu')] }))
+    await lauf(a)
+    const b = await neu(server, USER)
+    await lauf(b)
+    await server.request(USER, 'https://x.supabase.co/rest/v1/athlete_series?on_conflict=owner_id,athlete_id,kind,entry_id', { method: 'POST', body: JSON.stringify([{ owner_id: USER, athlete_id: 'athlete-1', kind: 'workout', entry_id: 'w1', day: '2026-12-01', payload: alt, device_id: 'alt', deleted_at: null }]) })
+    await a.sync(); await b.sync()
+    await a.decide(a.conflicts[0], 'both')
+    a.edit('athlete-1', (p) => ({ workouts: p.workouts.map((w) => (w.id === 'w1' ? { ...w, title: 'Danach' } : w)) }))
+    await b.decide(b.conflicts[0], 'theirs')
+    for (const g of [...folge, ...folge, ...folge]) await lauf(g === 'a' ? a : b, 1)
+    for (const g of [a, b]) expect([folge, g.athlete('athlete-1')!.workouts.map((w) => w.title).sort(), g.conflicts.length]).toEqual([folge, ['Alt', 'Danach'], 0])
+    expect(server.held).toEqual([])
+  }
 })
