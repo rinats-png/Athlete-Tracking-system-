@@ -40,8 +40,8 @@ export function SportHero({ disciplineId, categoryId, chip, title, titleAs: Titl
       <p className="hero-chip">{chip}</p>
       <div className="hero-copy">
         <div className="sm:max-w-[26rem]">
-          <Title className="k-h1 text-balance hyphens-auto [hyphenate-limit-chars:12] [overflow-wrap:anywhere]">{title}</Title>
-          {sub && <p className="k-text mt-[7px]">{sub}</p>}
+          <Title className="photo-hero__title hyphens-auto [hyphenate-limit-chars:12] [overflow-wrap:anywhere]">{title}</Title>
+          {sub && <p className="photo-hero__sub">{sub}</p>}
           {children}
         </div>
         {(to || second) && (

@@ -233,7 +233,8 @@ export function TrendChart({
           <g key={p.performedAt + i}>
             <title>{`${formatDate(p.performedAt, locale)}: ${formatValue(p.value)} ${unit === 's' ? '' : unit}`}</title>
             {(i === pair || (pair >= 0 && i === last) || (emphasizeLast && i === last)) && (
-              <circle cx={x(i)} cy={y(p.value)} r={11} fill="var(--series-1)" fillOpacity={0.2} stroke={i === pair ? 'var(--series-1)' : 'none'} strokeWidth={1.5} data-testid={i === pair ? 'trend-compared' : undefined} />
+              // Hof als Ellipse: er ist kein Messpunkt.
+              <ellipse cx={x(i)} cy={y(p.value)} rx={11} ry={11} fill="var(--series-1)" fillOpacity={0.2} stroke={i === pair ? 'var(--series-1)' : 'none'} strokeWidth={1.5} data-testid={i === pair ? 'trend-compared' : undefined} />
             )}
             {(!band || i === last || i === pair) && <circle cx={x(i)} cy={y(p.value)} r={emphasizeLast && i === last ? 6 : band ? 4.5 : dense ? 2.5 : 4.5} fill="var(--series-1)" stroke="var(--surface-raised)" strokeWidth={dense && !band ? 1 : 2} />}
             {dated.has(i) && (
