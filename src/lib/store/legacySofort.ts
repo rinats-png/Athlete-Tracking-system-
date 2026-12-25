@@ -7,7 +7,8 @@ import { STORAGE_KEY } from './localStore'
 import { CURRENT_SCHEMA_VERSION, parseStoredData } from './schema'
 
 /**
- * Was die Sofortkorrektur (Dezember 2026, Bestandsfassung 42) neben dem Bestand
+ * Was die Sofortkorrektur (Dezember 2026, Bestandsfassung 42 oder,
+ * auf der ausgelieferten Fassung, 48) neben dem Bestand
  * hinterliess, geht hier einmal in die Stellen über, an denen diese Fassung
  * dasselbe führt: wem der Bestand gehört, was gelöscht und widerrufen ist und
  * der Server noch nicht weiss, was schon einmal im Konto stand.
@@ -71,6 +72,7 @@ export function takeOverSofort(now = new Date().toISOString()): void {
     const user = isUnowned(readSyncOwner()) ? null : (readSyncOwner() ?? (team || pool == null ? null : pool))
 
     takeKnown(pool)
+    takeGone(pool)
     takeQuarantine()
     const drop = localStorage.getItem(DROP)
     if (drop) setWithReserve(`${DROP_PENDING}:${drop}`, now)
@@ -93,6 +95,15 @@ function takeKnown(pool: string | null): void {
   const state = readSyncState()
   const legacy = state.legacy ?? NONE
   writeSyncState({ ...state, pool: state.pool ?? pool, legacy: { ...legacy, seen: { ...Object.fromEntries(seen.map(([id]) => [id, ''])), ...legacy.seen } } })
+}
+/** Anderswo verschwunden, hier noch unbeantwortet (`gone` am alten Abgleichstand): Danach fragt der Abgleich weiter, statt sie neu anzulegen. */
+function takeGone(pool: string | null): void {
+  const raw = json('kydon.sync.v1')
+  const gone = isRaw(raw) && Array.isArray(raw.gone) ? raw.gone.filter((id): id is string => typeof id === 'string') : []
+  if (gone.length === 0) return
+  const state = readSyncState()
+  const legacy = state.legacy ?? NONE
+  writeSyncState({ ...state, pool: state.pool ?? pool, legacy: { ...legacy, seen: { ...Object.fromEntries(gone.map((id) => [id, ''])), ...legacy.seen } } })
 }
 const NONE: LegacyState = { seen: {}, base: {}, seriesSyncedAt: null, seriesPushedAt: null, deletedEntries: [] }
 
@@ -184,17 +195,21 @@ function rememberWithdrawal(user: string, row: string, m: Mark): void {
   setWithReserve(key, JSON.stringify({ ...all, [row]: { ...old, consents: mergeConsents(old.consents, consents) } }))
 }
 
-/** Dort trug ein Eintrag `path` und `at`; hier Art, Kennung und Fassung (`quarantine.ts`). Zurückgeholt wird daraus nichts von selbst. */
-const isOld = (e: Raw): boolean => typeof e.path === 'string' && e.kind == null
+/** Dort trug ein Eintrag `path` und `at`, auf Fassung 48 dazu schon Art und Kennung; hier Art, Kennung und Fassung (`quarantine.ts`). Zurückgeholt wird daraus nichts von selbst. */
+const isOld = (e: Raw): boolean => typeof e.path === 'string' && typeof e.savedAt !== 'string'
 const quarantineIsOld = (): boolean => list(json(QUARANTINE_KEY)).some(isOld)
 function takeQuarantine(): void {
   const held = list(json(QUARANTINE_KEY))
   if (!held.some(isOld)) return
+  const data = json(STORAGE_KEY)
+  const schemaVersion = isRaw(data) && typeof data.version === 'number' ? Math.min(data.version, CURRENT_SCHEMA_VERSION) : 42
   const next = held.map((e) => {
     if (!isOld(e)) return e
+    const rest = { reason: String(e.reason ?? ''), raw: e.raw, savedAt: String(e.at ?? ''), schemaVersion }
+    if (typeof e.kind === 'string' && typeof e.id === 'string') return { kind: e.kind, id: e.id, ...rest }
     const id = isRaw(e.raw) && typeof e.raw.id === 'string' ? `/${e.raw.id}` : ''
     const kind = String(e.path).split('.').filter((step) => !/^\d+$/.test(step) && step !== 'athletes').join('.')
-    return { kind: kind || 'athletes', id: `${String(e.athleteId ?? '')}${id}`, reason: String(e.reason ?? ''), raw: e.raw, savedAt: String(e.at ?? ''), schemaVersion: 42 }
+    return { kind: kind || 'athletes', id: `${String(e.athleteId ?? '')}${id}`, ...rest }
   })
   setWithReserve(QUARANTINE_KEY, JSON.stringify(next))
 }

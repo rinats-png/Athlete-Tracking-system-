@@ -123,6 +123,16 @@ test.describe('Übernahme von einem Gerät der Sofortkorrektur', () => {
     expect(b.athlete('b2')).toBeTruthy()
   })
 
+  test('Fassung 48: Wer dort als verschwunden gemeldet und noch unbeantwortet war, wird weiter gefragt und nicht neu angelegt', async () => {
+    const { server } = await konto(ada())
+    const bea = person('b2', 'Bea')
+    const b = await aktualisiert(server, storeOf(ada(), bea), { 'kydon.store.owner': { id: USER, proven: true }, 'kydon.sync.v1': { ...abgeglichen, gone: ['b2'], kept: [] } })
+    await b.sync()
+    expect(server.documents.map((d) => d.athlete_id)).toEqual(['athlete-1'])
+    expect(b.conflicts.filter((c) => c.area === 'person').map((c) => c.id)).toEqual(['b2'])
+    expect(b.athlete('b2')).toBeTruthy()
+  })
+
   test('ein belegt fremder Bestand bleibt der des anderen: nichts wird gezeigt und nichts gesendet', async () => {
     const server = new KernServer()
     const b = await aktualisiert(server, storeOf(ada()), { 'kydon.store.owner': { id: TRAINER, proven: true } })
@@ -188,6 +198,15 @@ test.describe('Übernahme von einem Gerät der Sofortkorrektur', () => {
     const server = new KernServer()
     const b = await aktualisiert(server, storeOf(ada()), { 'kydon.quarantine.v1': [{ athleteId: 'athlete-1', path: 'athletes.0.health.labs.2', reason: 'zu lang', raw: { id: 'l-9', value: 1e9 }, at: ALT }] })
     expect(JSON.parse(b.speicher.getItem('kydon.quarantine.v1')!)).toEqual([{ kind: 'health.labs', id: 'athlete-1/l-9', reason: 'zu lang', raw: { id: 'l-9', value: 1e9 }, savedAt: ALT, schemaVersion: 42 }])
+  })
+
+  test('Fassung 48: Zurückgelegtes behält Art und Kennung und bleibt lesbar', async () => {
+    const server = new KernServer()
+    const raw = { id: 'l-9', value: 1e9 }
+    const b = await aktualisiert(server, storeOf(ada()), { 'kydon.quarantine.v1': [{ athleteId: 'athlete-1', path: 'athletes.0.health.labs.2', kind: 'health.labs', id: 'athlete-1/l-9', reason: 'zu lang', raw, at: ALT }] })
+    const [e, ...rest] = JSON.parse(b.speicher.getItem('kydon.quarantine.v1')!)
+    expect(rest).toEqual([])
+    expect(e).toMatchObject({ kind: 'health.labs', id: 'athlete-1/l-9', reason: 'zu lang', raw, savedAt: ALT })
   })
 })
 
