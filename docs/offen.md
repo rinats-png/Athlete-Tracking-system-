@@ -16,7 +16,7 @@ Bericht: [sprint/berichte/2026-12-25_1900.md](sprint/berichte/2026-12-25_1900.md
 - Nach der Sofortkorrektur: Ein Gerät erfährt nie, was ein anderes zwischen Holen und Laufende geändert hat (bestand
   schon vorher; am Laufende die jüngste geholte Serverzeit merken).
 - Zusammenführung, volle Testreihe, 2000 Läufe, Nachfrage auf dem zweiten Gerät.
-- Design Gruppe 2 läuft wieder.
+- Design Gruppe 2 (Diagnostik) umgesetzt und gepusht (e8669514d), von Dritten ungeprüft; Gruppe 3 (Ergebnisse) läuft, zuerst der rote Hitzehinweis-Prüffall beim Cooper-Test.
 - P0: Datenschutzprüfung fertig, Textberichtigungen auf `cloud/datenschutz-pruefung` `19ac836e3` (ungeprüft, nicht
   gemergt). Offen: Angaben zum Verantwortlichen, Verträge und Regionen, Sicherungen, Mindestalter, Einwilligungstext
   und Auftragsverarbeitungsvertrag; Kontolöschung beendet in der ausgelieferten App kein Abo (im gemeinsamen Stand
