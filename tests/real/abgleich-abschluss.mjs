@@ -17,7 +17,7 @@ const { ALT, NEU, TLS, LEER, SSZ_AUTH, SSZ_REST } = process.env
 const APP = 'http://127.0.0.1:4461'
 const SERVER = 'kydon-pruefung-platzhalter.supabase.co'
 const an = (n) => !process.env.NUR || process.env.NUR.split(',').includes(n)
-const sql = (q) => execFileSync('docker', ['exec', '-i', 'apa_db', 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-Atq'], { input: q }).toString().trim()
+const sql = (q) => execFileSync('docker', ['exec', '-i', process.env.DB ?? 'apa_db', 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-Atq'], { input: q }).toString().trim()
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' }
 let wurzel = ALT
@@ -144,6 +144,9 @@ if (an('A')) for (const weg of ['geraeumt', 'Zeilen geloescht']) {
        update public.athlete_documents set deleted_at = now() - interval '91 days' where owner_id='${k.id}';
        update public.athlete_series set deleted_at = now() - interval '91 days' where owner_id='${k.id}';
        select public.purge_expired()`)
+  // Trifft `DB` nicht den Stapel, mit dem die App spricht, ist nichts geraeumt und der Fall sagt nichts.
+  const rest = sql(`select (select count(*) from auth.users where id='${k.id}') || '|' || (select count(*) from public.athlete_documents where owner_id='${k.id}')`)
+  if (rest !== '1|0') throw new Error(`A: DB=${process.env.DB ?? 'apa_db'} passt nicht zum Stapel (Konto|Dokumente ${rest})`)
   const bea = await geraet(k, NEU)
   await aendern(bea, (a) => { a.name = 'Bea'; a.profile.firstName = 'Bea'; a.workouts = [einheit('w-bea', 'Beas Rad')] })
   await abgleichen(bea)
@@ -155,6 +158,19 @@ if (an('A')) for (const weg of ['geraeumt', 'Zeilen geloescht']) {
   console.log('   Gewicht bei Bea', JSON.stringify((await bestand(bea)).athletes.map((a) => [a.name, a.biometrics.map((b) => b.bodyWeightKg)])), 'Kennungen im Konto', sql(`select right(person_uid, 4), document->>'name' from public.athlete_documents where owner_id='${k.id}'`))
   console.log('   danach Ada-Geraet', JSON.stringify(await leute(ada)), JSON.stringify(await fragen(ada)), 'Bea-Geraet', JSON.stringify(await leute(bea)))
   console.log('   Meldung', (await ada.page.locator('body').innerText()).match(/.*(abgeglichen|Abgeglichen|entscheiden).*/g)?.slice(0, 4))
+  // Verzeichnis im Gerätespeicher, Inhalt in IndexedDB: Beides muss da sein, und das Profil muss es zeigen.
+  const abgelegt = await ada.page.evaluate(() => new Promise((fertig) => {
+    const liste = JSON.parse(localStorage.getItem('kydon.unsent.v1') ?? '[]')
+    const auf = indexedDB.open('kydon')
+    auf.onsuccess = () => {
+      const namen = [...auf.result.objectStoreNames]
+      let offen = namen.length, text = ''
+      for (const n of namen) { const r = auf.result.transaction(n).objectStore(n).getAll(); r.onsuccess = () => { text += JSON.stringify(r.result); if (--offen === 0) fertig([liste.length, text.includes('Adas neue Einheit')]) } }
+    }
+  }))
+  await ada.page.goto('/profil')
+  await ada.page.getByTestId('sync-unsent').first().waitFor({ timeout: 20000 }).catch(() => {})
+  pruefe('A ' + weg + ': Adas Ungesendetes liegt als Sicherung im Profil', [...abgelegt, await ada.page.getByTestId('sync-unsent').count()], [1, true, 1])
   pruefe('A ' + weg + ': keine Person traegt Einheiten beider', [...await leute(ada), ...await leute(bea)].some((x) => x[3].length > 1), false)
 }
 if (an('B')) for (const [eins, zwei] of [['theirs', 'mine'], ['mine', 'theirs'], ['both', 'theirs']]) {

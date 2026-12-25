@@ -200,8 +200,14 @@ test.describe('23 Kontobindung, eigenes Gegenbeispiel', () => {
     await page.goto('/')
     await expect(page.getByTestId('report-ask')).toBeVisible()
     const [a] = await read(page, REPORTS)
+    const bestand = await read(page, STORE)
     await signIn(page, OTHER)
-    // Der Bestand gehört jetzt Konto B. Über dem von A sichert die App keine Einheit von B, sie bleibt liegen.
+    // Beim Kontowechsel kommt der Bestand von A auf seinen eigenen Platz, B findet keinen vor. Sonst sähe B die Daten von A.
+    await expect.poll(() => read(page, STORE)).toBeNull()
+    // B legt einen eigenen an, mit demselben Plan; ohne ihn sichert die App keine Einheit, sie bleibt liegen.
+    await page.getByRole('button', { name: /Eigenen Bestand anlegen/ }).click()
+    await page.getByRole('heading', { level: 1, name: 'Was KYDON ist' }).waitFor()
+    await put(page, STORE, bestand)
     await page.evaluate((id) => localStorage.setItem('kydon.sync.user', id), OTHER)
     await put(page, REPORTS, [a, ...Array.from({ length: 25 }, (_, i) => ({ ...a, id: `b-${i}`, owner: OTHER }))])
     await put(page, ACTIVE, { ...unit({ feedback: 5 }, VERGESSEN), user: OTHER })
