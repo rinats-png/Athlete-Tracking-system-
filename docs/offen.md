@@ -27,6 +27,14 @@ Teil 1 von 6 der Telefonreihe: 1496 bestanden, 5 Fehler (4 Prüffälle angepasst
 Nur gegen `main` statt gegen die ausgelieferte App (`d951eec9`, Schema 48) liefen: die Durchgänge mit echten Apps auf den drei Quellzweigen und die erste
 Probe der Migrationsreihenfolge. Beides ist hier gegen `d951eec9` wiederholt.
 
+## Stand 25.12., 13:00
+
+Bericht: [sprint/berichte/2026-12-25_1300.md](sprint/berichte/2026-12-25_1300.md).
+- Berechtigungskorrektur einspielen (freigegeben; Bestätigung der Datenbankverbindung steht aus).
+- Sofortkorrektur auf dem ausgelieferten Stand: unabhängig prüfen, dann erneut zur Freigabe vorlegen.
+- Zusammenführung, 2000 Läufe, Nachfrage auf dem zweiten Gerät.
+- Design: Fotorechte; Umbrüche bei grosser Schrift (013, 056, 098, 104); eigener Prüffall für die Empfehlungsregel.
+
 ## Stand 24.12., 19:00
 
 Bericht: [sprint/berichte/2026-12-24_1900.md](sprint/berichte/2026-12-24_1900.md). Offen beim Betreiber: Planen aus

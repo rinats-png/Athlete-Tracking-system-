@@ -43,3 +43,8 @@ um 07:00, 13:00 und 19:00 Uhr: Ansichten gesamt · nach Originalvorlage umgesetz
 abgenommen · Bewertung der acht Referenzansichten · offene Bildmotive · offene Abweichungen · aktive interne Aufträge · Durchsatz ·
 voraussichtliche Fertigstellung. Der Verbrauch steht nur im Chat, nicht in der Datei. Vergleichstafeln als Dateien an den Betreiber, dazu
 ein mobil nutzbares HTML und ein PDF, je unter 10 MB.
+
+**Kontingent** (seit den Betreiberentscheidungen vom 25.12., nur im Chat und in der PushNotification, nicht in der Datei):
+verbleibendes Wochenkontingent in Prozent (nicht ablesbar, dann «unbekannt») · Verbrauch seit dem letzten Bericht ·
+zulässiger und tatsächlicher Verbrauch je Stunde · voraussichtlicher Erschöpfungszeitpunkt · belegte Einsparung ·
+aktive Agenten je Modell · Fortschritt und neue Fertigstellungsprognose.
