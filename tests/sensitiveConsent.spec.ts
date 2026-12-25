@@ -111,12 +111,14 @@ async function fakeServer(page: Page, consent: { version: string; kind: string; 
 async function seed(page: Page, extra: Record<string, string> = {}) {
   await openGuest(page)
   await page.evaluate(
-    ({ store, extra }) => {
+    ({ store, extra, user }) => {
       localStorage.setItem('kydon.data.v1', JSON.stringify(store))
       localStorage.removeItem('kydon.sync.enabled')
+      // Der Prüflauf legt Sitzung und Bestand nur ab. Beim echten Anmelden vermerkt die App, wem der Bestand gehört; ohne den Vermerk fragt sie vor dem ersten Hochladen.
+      localStorage.setItem('kydon.store.owner', JSON.stringify({ id: user, proven: true }))
       for (const [k, v] of Object.entries(extra)) localStorage.setItem(k, v)
     },
-    { store: athleteWithEverything(), extra },
+    { store: athleteWithEverything(), extra, user: USER.id },
   )
   await page.reload({ waitUntil: 'domcontentloaded' })
 }

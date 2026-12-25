@@ -114,7 +114,7 @@ export function AppShell() {
             {t('storage.blocked')}
           </p>
         )}
-        {(loadReport.migratedFrom != null || loadReport.fromNewerVersion || loadReport.rejected.length > 0) && (
+        {(loadReport.migratedFrom != null || loadReport.fromNewerVersion || loadReport.rejected.length > 0 || (loadReport.repaired?.length ?? 0) > 0) && (
           <Suspense fallback={null}>
             <DataLoadNotice />
           </Suspense>

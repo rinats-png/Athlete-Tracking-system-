@@ -23,6 +23,12 @@ nicht abgenommen.** Reihenfolge unverändert: zuerst die Migration, dann die App
 | Zahlenfelder | Auch die seit `main` dazugekommenen mit Nachkommastellen (Sätze, Startblatt, Ergebnis) verstehen das Komma. Offen: reine Ganzzahlfelder in Uhr, Intervallen, Höchstalter und Grenzen. |
 | Datenschutzerklärung | Beide Fassungen zusammengeführt, Stand 25.12.2026. **Vor der Auslieferung zu lesen.** |
 
+**Nachweise (25.12.):** Telefonreihe in vier Teilen; rote Fälle einzeln geklärt (Vermerk der Zugehörigkeit im Prüflauf, Adresse und Ordner des
+Prüfbaus) und nachgeholt. Echter lokaler Stapel mit den Migrationen von `d951eec9` plus `20261224130000`, ausgelieferte App und diese Fassung: 102 von 102.
+Zwei Fehler dabei gefunden und behoben: Wer löschte, während ein Lauf unterwegs war, konnte den Löschvermerk verlieren; der Hinweis auf geleerte Einzelwerte
+erschien nicht. `npm run security` endet mit Fehler, allein wegen `npm audit` (Werkzeuge und `react-router`, unverändert seit `d951eec9`);
+Rechteprüfung und Geheimnissuche ohne Befund.
+
 Rest: «Serverstand löschen» hinterlässt keinen Grabstein. Ein zweites Gerät mit der alten App lädt dann von selbst wieder hoch;
 mit der neuen fragt es.
 
