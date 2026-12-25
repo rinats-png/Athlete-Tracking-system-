@@ -99,6 +99,7 @@ test.describe('Bildschirm', () => {
       if (!r.ok) throw new Error(r.error)
       b = r.block
     }
+    // Beide Tage vor dem Block: Fällt einer auf den Plantermin (freitags war es so), gilt die Einheit als erledigt.
     const reps = Math.max(...((o.session.blocks[0] as { reps: string }).reps.match(/\d+/g) ?? []).map(Number)) + 2
     const full = (day: string) => ({ ...done(day, 3), sessionId: o.session.id, feedback: null, sets: [{ part: 0, exerciseId: 'EX_STR_BAR_001_KNIEBEUGE', name: 'Kniebeuge', set: 1, reps, weightKg: 100, rir: null, rpe: null, durationS: null, distanceM: null }] })
     await openDemo(page)
@@ -110,7 +111,7 @@ test.describe('Bildschirm', () => {
       // Ein späteres freies Training mit der Übung liesse den Hinweis schweigen.
       d.athletes[0].workouts = []
       localStorage.setItem('kydon.data.v1', JSON.stringify(d))
-    }, { ...b, completions: [full(past(7)), full(past(4))] })
+    }, { ...b, completions: [full(past(wd + 7)), full(past(wd + 3))] })
     await page.goto(`/plan/heute?s=${encodeURIComponent(o.session.id)}&d=${o.planned}&auto=1`, { waitUntil: 'domcontentloaded' })
     const sheet = page.getByTestId('start-sheet')
     await expect(sheet.locator('[data-testid^="start-sheet-progression"]').first()).toBeVisible()

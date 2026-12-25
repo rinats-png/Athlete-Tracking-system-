@@ -130,3 +130,28 @@ export async function openStore(page: Page, store: StoredData) {
 export async function openTrainerDemo(page: Page) {
   await openStore(page, trainerDemo())
 }
+
+/** Entwürfe des Gruppentests liegen je Konto (features/coach/groupDraft.ts); hier das der nachgestellten Anmeldung. Ohne Konto: Fassung davor. */
+export const ENTWURF_ALT = 'kydon.draft.group.'
+export const ENTWURF = `${ENTWURF_ALT}00000000-0000-4000-8000-000000000001|`
+
+/**
+ * Bis die Zweitschrift den Stand hat, den der volle Speicher nicht mehr nahm. Der Vermerk
+ * steht seit dem 23.12.2026 neben ihr (lib/store/backup.ts, OVERTAKEN), nicht mehr im `localStorage`.
+ */
+export const zweitschriftVorn = (page: Page) =>
+  page.waitForFunction(
+    () =>
+      new Promise<boolean>((fertig) => {
+        const auf = indexedDB.open('kydon')
+        auf.onerror = () => fertig(false)
+        auf.onsuccess = () => {
+          const get = auf.result.transaction('snapshots').objectStore('snapshots').get('overtaken')
+          get.onsuccess = () => {
+            auf.result.close()
+            fertig(get.result != null)
+          }
+          get.onerror = () => fertig(false)
+        }
+      }),
+  )

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { emptyAthlete, emptyData, parseStoredData } from '../src/lib/store/schema'
 import { openGuest } from './helpers'
+import { ENTWURF } from './trainerDemo'
 
 /**
  * Funde der Gegenprüfung im Trainer-Alltag: Was angelegt oder eingetippt ist,
@@ -70,7 +71,7 @@ test('Gruppentest: der Wechsel des Testtags löscht keine eingetippten Werte', a
   await go(page, `/trainer/gruppentest?test=grip_strength&tag=${DAY}&testtag=a`)
   const field = page.getByLabel('Person 0', { exact: true })
   const session = () =>
-    page.evaluate((d) => ['a', 'a#meta', 'b'].map((k) => sessionStorage.getItem(`kydon.draft.group.grip_strength|${d}|${k}`)), DAY)
+    page.evaluate((p) => ['a', 'a#meta', 'b'].map((k) => sessionStorage.getItem(p + k)), `${ENTWURF}grip_strength|${DAY}|`)
   await field.fill('40')
   const before = await session()
   expect(JSON.parse(before[0]!)).toEqual({ 'p-0': 40 })

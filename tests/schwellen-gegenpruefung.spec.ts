@@ -25,7 +25,8 @@ for (const [lang, soll] of Object.entries(SOLL)) {
   })
 
   test(`${lang}: Blockvergleich nennt zwei Tage im jüngsten Block und etwa 3 %`, () => {
-    const { best } = read(lang).training
+    // Der Bereich liegt im nachgeladenen Teil der Sprachdatei.
+    const { best } = read(`${lang}.extra`).training
     expect(best.block.within_noise).toBe(soll.block)
     expect(best.why).toContain('3 %')
   })

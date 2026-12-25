@@ -70,8 +70,8 @@ export function TrainingStartScreen() {
   const first = todo?.today[0] ?? null
   const nothing = !todo || todo.today.length + todo.missed.length + todo.upcoming.length === 0
   const running = !locked && block != null
-  // Ohne Einheit für heute trägt der häufigste Weg — selbst zusammenstellen — die Karte.
-  const buildLeads = !first && !off
+  // Ohne laufenden Plan trägt der häufigste Weg — selbst zusammenstellen — die Karte. Sonst steht er unten als Zeile.
+  const buildLeads = !first && !off && !locked && !running
 
   return (
     <div data-testid="training-start">

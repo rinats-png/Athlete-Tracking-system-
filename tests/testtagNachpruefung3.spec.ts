@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import type { StoredData, StoredTestDay } from '../src/lib/store/localStore'
-import { openStore, trainerDemo } from './trainerDemo'
+import { ENTWURF, openStore, trainerDemo, zweitschriftVorn } from './trainerDemo'
 
 /** Dritte Nachprüfung: Verwerfen, Neuladen bei vollem Speicher, Testtagwahl, Kiosk. */
 
@@ -48,7 +48,7 @@ const full = (page: Page) => page.evaluate(() => sessionStorage.setItem('test.vo
 const free = (page: Page) => page.evaluate(() => sessionStorage.removeItem('test.voll'))
 /** Die Zweitschrift läuft nebenher; die Marke steht erst, wenn sie den Stand hat. */
 const backedUp = async (page: Page) => {
-  await page.waitForFunction(() => !!localStorage.getItem('kydon.data.backupNewer'))
+  await zweitschriftVorn(page)
   await page.waitForTimeout(500)
 }
 
@@ -210,7 +210,7 @@ test('N4 die Testtagwahl nimmt nur gemeinsame Personen mit und lässt den Zielta
   await method.selectOption('hand_stopwatch')
   await page.getByLabel('Tim Berger').fill('4.1')
   await page.getByLabel('Jonas Weber').fill('5.1')
-  await page.evaluate((d) => sessionStorage.setItem(`kydon.draft.group.sprint_30m|${d}|d2`, '{"kader-jonas":4.9}'), TODAY)
+  await page.evaluate((k) => sessionStorage.setItem(k, '{"kader-jonas":4.9}'), `${ENTWURF}sprint_30m|${TODAY}|d2`)
   await page.getByTestId('testday-select').selectOption('d2')
   await expect(page.getByLabel('Jonas Weber')).toHaveValue(/^4[.,]9$/)
   await expect(method).toHaveValue('light_gate')
@@ -229,7 +229,7 @@ test('N4 wer nicht im Zieltag steht, behält den Entwurf, und dessen Verfahren b
   await method.selectOption('hand_stopwatch')
   await page.getByLabel('Tim Berger').fill('4.1')
   await page.getByLabel('Jonas Weber').fill('5.1')
-  const draft = (id: string) => page.evaluate((key) => JSON.parse(sessionStorage.getItem(key) ?? '{}') as unknown, `kydon.draft.group.sprint_30m|${TODAY}|${id}`)
+  const draft = (id: string) => page.evaluate((key) => JSON.parse(sessionStorage.getItem(key) ?? '{}') as unknown, `${ENTWURF}sprint_30m|${TODAY}|${id}`)
   const stays = async () => {
     expect(await draft('d1')).toEqual({ 'kader-tim': 4.1, 'kader-jonas': 5.1 })
     expect(await draft('d1#meta')).toEqual({ method: 'hand_stopwatch', variant: {} })

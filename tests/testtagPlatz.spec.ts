@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import type { StoredData, StoredTestDay } from '../src/lib/store/localStore'
-import { openStore, trainerDemo } from './trainerDemo'
+import { ENTWURF, openStore, trainerDemo } from './trainerDemo'
 
 /**
  * REGEL: Eine Eingabe wechselt ihren Platz (Station, Datum, Testtag oder «ohne Testtag»)
@@ -32,16 +32,17 @@ const results = (page: Page) =>
     const data = JSON.parse(localStorage.getItem('kydon.data.v1')!) as { athletes: { id: string; results: { testSlug: string; values: Record<string, number>; context?: { surface?: string }; protocol?: { method?: string | null } }[] }[] }
     return data.athletes.flatMap((a) => a.results.filter((r) => r.testSlug === slug && [33, 44].includes(Object.values(r.values)[0])).map((r) => `${a.id}:${Object.values(r.values)[0]}:${r.protocol?.method}:${r.context?.surface ?? ''}`)).sort()
   }, SLUG)
-/** Alle Entwürfe dieser Sitzung: wo liegt welche Zahl, mit welchem Gerät. */
+/** Alle Entwürfe dieser Sitzung: wo liegt welche Zahl, mit welchem Gerät. Ein Schlüssel ohne das Konto bliebe hier ungekürzt stehen und fiele auf. */
 const drafts = (page: Page) =>
-  page.evaluate(() =>
+  page.evaluate((konto) =>
     Object.keys(sessionStorage)
       .filter((k) => k.startsWith('kydon.draft.group.') && !k.endsWith('#meta'))
       .map((k) => {
         const meta = JSON.parse(sessionStorage.getItem(`${k}#meta`) ?? '{}') as { method?: string | null }
-        return `${k.slice('kydon.draft.group.'.length)} ${sessionStorage.getItem(k)} ${meta.method ?? '-'}`
+        return `${k.startsWith(konto) ? k.slice(konto.length) : k} ${sessionStorage.getItem(k)} ${meta.method ?? '-'}`
       })
       .sort(),
+    ENTWURF,
   )
 
 /** Ein zweites Fenster ändert den Bestand. */
@@ -176,7 +177,7 @@ test('Entwurf ohne Kennung zählt als «ohne Testtag»; gelöschter Testtag heis
   await go(page, at('d2'))
   await expect(mira(page)).toHaveValue('')
   await expect(note(page)).toContainText('«Ohne Testtag»')
-  await page.evaluate((base) => sessionStorage.removeItem(`kydon.draft.group.${base}`), BASE)
+  await page.evaluate((k) => sessionStorage.removeItem(k), ENTWURF + BASE)
   await go(page, at('d2'))
   await expect(note(page)).toContainText('gelöschter Testtag')
 })

@@ -165,8 +165,10 @@ test.describe('Progression: 2-für-2-Regel', () => {
     const done = (day: string) => ({ sessionId: o.session.id, day, durationMin: 50, rpe: 7, diarySessionId: null, avgHr: null, maxHr: null, feedback: null, pain: false, planDay: null, swaps: [], sets: [
       { part: 0, exerciseId: 'EX_STR_BAR_001_KNIEBEUGE', name: 'Kniebeuge', set: 1, reps: target + 2, weightKg: 100, rir: null, rpe: null, durationS: null, distanceM: null },
     ] })
+    // Beide Tage vor dem Block: Fällt einer auf den Plantermin (freitags war es so), gilt die Einheit als erledigt.
+    const wd = (new Date().getUTCDay() + 6) % 7
     const past = (d: number) => new Date(Date.now() - d * 86_400_000).toISOString().slice(0, 10)
-    block = { ...block, completions: [done(past(7)), done(past(4))] }
+    block = { ...block, completions: [done(past(wd + 7)), done(past(wd + 3))] }
     await openDemo(page)
     await page.evaluate((b) => {
       const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -175,7 +177,8 @@ test.describe('Progression: 2-für-2-Regel', () => {
       d.athletes[0].workouts = []
       localStorage.setItem('kydon.data.v1', JSON.stringify(d))
     }, block)
-    await page.goto('/plan/heute', { waitUntil: 'domcontentloaded' })
+    // Mit der Kennung: Liegt heute (je nach Wochentag) noch eine andere Einheit des Plans, öffnete sonst sie.
+    await page.goto(`/plan/heute?s=${encodeURIComponent(o.session.id)}&d=${o.planned}`, { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('setlog-progression')).toContainText('ungeprüft')
     await expect(page.getByTestId('setlog-progression')).toContainText(`(${target})`)
     await expect(page.getByTestId('setlog-progression')).toContainText('NSCA')

@@ -1,6 +1,6 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test'
 import type { StoredData, StoredTestDay } from '../src/lib/store/localStore'
-import { openStore, trainerDemo } from './trainerDemo'
+import { ENTWURF, openStore, trainerDemo, zweitschriftVorn } from './trainerDemo'
 
 /** Vierte Nachprüfung: zweites Fenster, Entwürfe zweier Testtage, Löschen, erledigte Entwürfe. */
 
@@ -48,7 +48,7 @@ const full = (page: Page) => page.evaluate(() => sessionStorage.setItem('test.vo
 const free = (page: Page) => page.evaluate(() => sessionStorage.removeItem('test.voll'))
 /** Die Zweitschrift läuft nebenher; die Marke steht erst, wenn sie den Stand hat. */
 const backedUp = async (page: Page) => {
-  await page.waitForFunction(() => !!localStorage.getItem('kydon.data.backupNewer'))
+  await zweitschriftVorn(page)
   await page.waitForTimeout(500)
 }
 
@@ -71,16 +71,17 @@ async function saveJonasOnCard(page: Page) {
   await expect.poll(() => values(page, 'kader-jonas')).toEqual([55])
 }
 
-/** Die Werte von Tim in der Zweitschrift. */
+/** Die Werte von Tim in der Zweitschrift; sie liegt je Bestandsfassung (`current:58`), hier gibt es genau eine. */
 const inBackup = (page: Page) =>
   page.evaluate(
     (day) =>
       new Promise<number[]>((resolve) => {
         const request = indexedDB.open('kydon')
         request.onsuccess = () => {
-          const get = request.result.transaction('snapshots').objectStore('snapshots').get('current')
+          const get = request.result.transaction('snapshots').objectStore('snapshots').getAll(IDBKeyRange.bound('current:', 'current:~'))
           get.onsuccess = () => {
-            const tim = (get.result.data.athletes as { id: string; results: { testSlug: string; performedAt: string; values: Record<string, number> }[] }[]).find((a) => a.id === 'kader-tim')!
+            if (get.result.length !== 1) throw new Error(`Zweitschriften: ${get.result.length}`)
+            const tim = (get.result[0].data.athletes as { id: string; results: { testSlug: string; performedAt: string; values: Record<string, number> }[] }[]).find((a) => a.id === 'kader-tim')!
             request.result.close()
             resolve(tim.results.filter((r) => r.testSlug === 'grip_strength' && r.performedAt.slice(0, 10) === day).map((r) => r.values.gripKg))
           }
@@ -172,12 +173,12 @@ test.describe('S1 das zweite Fenster hat den Wert gesichert und berichtigt', () 
 test('S2 ein Entwurf des anderen Testtags wandert nicht mit', async ({ page }) => {
   const sprint = (id: string) => ({ ...day(id), testSlugs: ['sprint_30m'] })
   await open(page, '/trainer', store([sprint('d1'), sprint('d2')]))
-  await page.evaluate((d) => {
-    sessionStorage.setItem(`kydon.draft.group.sprint_30m|${d}|d2`, '{"kader-tim":3.3}')
-    sessionStorage.setItem(`kydon.draft.group.sprint_30m|${d}|d2#meta`, '{"method":"contact_mat","variant":{}}')
-  }, TODAY)
+  await page.evaluate((k) => {
+    sessionStorage.setItem(k, '{"kader-tim":3.3}')
+    sessionStorage.setItem(`${k}#meta`, '{"method":"contact_mat","variant":{}}')
+  }, `${ENTWURF}sprint_30m|${TODAY}|d2`)
   await go(page, `/trainer/gruppentest?test=sprint_30m&tag=${TODAY}&testtag=d1`)
-  const draft = (id: string) => page.evaluate((key) => JSON.parse(sessionStorage.getItem(key) ?? '{}') as Record<string, number>, `kydon.draft.group.sprint_30m|${TODAY}|${id}`)
+  const draft = (id: string) => page.evaluate((key) => JSON.parse(sessionStorage.getItem(key) ?? '{}') as Record<string, number>, `${ENTWURF}sprint_30m|${TODAY}|${id}`)
   const select = (id: string) => page.getByTestId('testday-select').selectOption(id)
   const method = page.getByTestId('method-field').locator('select')
   await method.selectOption('light_gate')
@@ -224,7 +225,7 @@ test.describe('Testtag löschen', () => {
     yes(page)
     await remove(page)
     await expect.poll(() => days(page)).toBe(0)
-    expect(await page.evaluate(() => Object.keys(sessionStorage).filter((k) => k.startsWith('kydon.draft.group.grip_strength') && !k.endsWith('#meta')))).toEqual([])
+    expect(await page.evaluate(() => Object.keys(sessionStorage).filter((k) => k.startsWith('kydon.draft.group.') && k.includes('grip_strength|') && !k.endsWith('#meta')))).toEqual([])
   })
 
   test('nach gescheitertem Speichern kommt der Wert nicht nachträglich in den Bestand', async ({ page }) => {

@@ -167,6 +167,17 @@ test.describe('Bildschirme', () => {
     expect(day.sessions).toContainEqual(expect.objectContaining({ durationMin: 40, rpe: 7, note: 'frei:Beine frei', id: w.diarySessionId }))
   })
 
+  // Fremdbefund der Zusammenführung: An einem Tag ohne geplante Einheit stand der Weg zur eigenen Einheit nirgends.
+  for (const [wann, tag] of [['mit', 0], ['ohne', 1]] as const) {
+    test(`Plan läuft, heute ${wann} Einheit: der Weg zur eigenen Einheit steht genau einmal da`, async ({ page }) => {
+      const heute = ((new Date().getUTCDay() + 6) % 7) + 1
+      await seed(page, [mk({ startDay: mondayOfToday(), sessions: [mkSession('a', ((heute - 1 + tag) % 7) + 1)] })])
+      await page.goto('/plan/start', { waitUntil: 'domcontentloaded' })
+      await expect(page.getByTestId('start-log')).toBeVisible()
+      await expect(page.getByTestId('start-build')).toHaveCount(1)
+    })
+  }
+
   test('Einheit aus dem Katalog starten; ohne Einheit erklärt der Player den Weg zurück', async ({ page }) => {
     await seed(page, [])
     await page.goto('/plan/frei/katalog', { waitUntil: 'domcontentloaded' })

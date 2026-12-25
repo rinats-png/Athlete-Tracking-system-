@@ -52,6 +52,8 @@ test('R3-7: «Deine Entwicklung» zählt auch die Messung ohne Wert', async ({ p
 })
 
 test('320 px: Zeitraumliste, Testseite und Zählung ohne Überlauf, in allen Sprachen', async ({ page }) => {
+  // 32 Seitenaufrufe; die Vorgabe von 30 s reicht dafür auf einem ausgelasteten Rechner nicht. Geprüft wird unverändert.
+  test.setTimeout(120_000)
   await page.setViewportSize({ width: 320, height: 700 })
   await mit(page, '/verlauf', [...gut, css('b', vorTagen(5), { time400S: 340 }, 70), css('e', vorTagen(6), { time400S: 300, time200S: 160 }, 70)])
   const breit = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

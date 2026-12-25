@@ -1,6 +1,6 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test'
 import type { StoredData, StoredTestDay } from '../src/lib/store/localStore'
-import { openStore, trainerDemo } from './trainerDemo'
+import { ENTWURF, ENTWURF_ALT, openStore, trainerDemo } from './trainerDemo'
 
 /** Fünfte Nachprüfung: jeder Entwurf bleibt bei seinem Testtag; unter dem Finger wird nichts erledigt. */
 
@@ -43,7 +43,7 @@ const at = (slug: string, testDayId?: string, tag = TODAY) => `/trainer/gruppent
 const select = (page: Page, id: string) => page.getByTestId('testday-select').selectOption(id)
 const methodOf = (page: Page) => page.getByTestId('method-field').locator('select')
 const session = (page: Page, key: string) =>
-  page.evaluate((k) => JSON.parse(sessionStorage.getItem(`kydon.draft.group.${k}`) ?? '{}') as Record<string, unknown>, key)
+  page.evaluate((k) => JSON.parse(sessionStorage.getItem(k) ?? '{}') as Record<string, unknown>, ENTWURF + key)
 const rows = (page: Page, id = 'kader-tim') => page.getByTestId(`group-row-${id}`).locator('input')
 const EARLIER = '2026-03-01'
 
@@ -132,7 +132,7 @@ test.describe('der Zieltag hat schon ein anderes Gerät gewählt', () => {
 
   test('dann bleibt das Getippte beim Datum ohne Testtag', async ({ page }) => {
     await open(page, at(slug, undefined, EARLIER), store([of(slug, 'd1')]))
-    await page.evaluate(([k, v]) => sessionStorage.setItem(k, v), [`kydon.draft.group.${slug}|${TODAY}|d1#meta`, meta])
+    await page.evaluate(([k, v]) => sessionStorage.setItem(k, v), [`${ENTWURF}${slug}|${TODAY}|d1#meta`, meta])
     await methodOf(page).selectOption('force_plate')
     await page.getByLabel('Mira Kaya').fill('44')
     await page.locator('input[type="date"]').fill(TODAY)
@@ -151,7 +151,7 @@ test.describe('der Zieltag hat schon ein anderes Gerät gewählt', () => {
         sessionStorage.setItem(`${key}#meta`, '{"method":"force_plate","variant":{}}')
         sessionStorage.setItem(`${key}|d1#meta`, m)
       },
-      [`kydon.draft.group.${slug}|${TODAY}`, meta],
+      [`${ENTWURF_ALT}${slug}|${TODAY}`, meta],
     )
     await go(page, at(slug, 'd1'))
     await expect(methodOf(page)).toHaveValue('contact_mat')

@@ -25,8 +25,16 @@ Bericht: [sprint/berichte/2026-12-25_1900.md](sprint/berichte/2026-12-25_1900.md
 Serverschutz (`161bc6a9`), Abgleich-Abschluss (`320347102`) und Sofortkorrektur (`ca0cc5796`, samt R5) sind zusammengeführt. **Nicht ausgeliefert,
 nicht eingespielt, nicht abgenommen**; die unabhängige Prüfung des gemeinsamen Stands fehlt. Was woher kam: [SOFORTKORREKTUR](sprint/SOFORTKORREKTUR.md), Abschnitt 00.
 
-**Zwischenstand, Nachweise laufen noch.** Erledigt: 2.000 Zufallsläufe des Abgleichs (4 Saaten) ohne Fehler, Typprüfung, Texte in allen Sprachen.
-Teil 1 von 6 der Telefonreihe: 1496 bestanden, 5 Fehler (4 Prüffälle angepasst, 1 in Klärung). Die übrigen Teile und die letzte Probe am echten Stapel stehen aus.
+**Nachweise** (Stand 25./26.12., vom Zusammenführenden selbst gefahren):
+
+- Zufallsläufe des Abgleichs: 2.000 (4 Saaten zu 500), 0 Fehler. Typprüfung und Texte aller Sprachen ohne Fehler; `npm run security` endet mit 0 (4 mässige Hinweise zu Paketen).
+- Echter lokaler Stapel ohne Netz nach aussen: alle fünf Skripte bestanden, die Sofortkorrektur gegen die ausgelieferte App `d951eec9`.
+- Volle Telefonreihe in 6 Teilen: 9.108 bestanden, 124 ausgelassen, 70 rot. Jeder rote Fall ist einzeln geklärt und nachgefahren, die ganze Reihe danach nicht noch einmal:
+NACHLAUF
+- Ein echter Fehler der App darunter, behoben: Lief ein Plan und stand heute keine Einheit an, fehlte unter «Training starten» der Weg zur eigenen Einheit.
+- Angepasste Prüffälle, keiner abgeschwächt: Kontolöschung (der Serverschutz löscht die Daten vor dem Abo, verlangt wird die genaue Antwort);
+  Entwürfe des Gruppentests (Schlüssel je Konto); Vermerk und Ablage der Zweitschrift (IndexedDB, je Fassung); ausgelagerte Sprachtexte;
+  2-für-2-Hinweis (scheiterte nur freitags am eigenen Datum); Fokus nach dem Seitenwechsel (wartet auf die Seite); 32 Seitenaufrufe (mehr Zeit).
 
 | Offen | Wer |
 |---|---|
