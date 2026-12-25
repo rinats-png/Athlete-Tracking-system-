@@ -264,8 +264,12 @@
       "assessment": "Testsessie",
       "biometric": "Biometrische invoer",
       "profile": "Profiel",
-      "file": "Bestand"
-    }
+      "file": "Bestand",
+      "testDay": "Testdag",
+      "entry": "Item"
+    },
+    "repaired": "Onmogelijke getallen zijn verwijderd, al het andere is behouden. Vul ze opnieuw in:",
+    "setAside": "Niets is verwijderd: de oorspronkelijke waarden staan apart op dit apparaat."
   },
   "tests": {
     "title": "Testcatalogus",
@@ -553,7 +557,8 @@
     "future": "Datum ligt in de toekomst",
     "noBodyWeight": "Relatieve kracht kan zonder lichaamsgewicht niet worden berekend.",
     "repsUnreliable": "Boven {{limit}} herhalingen varieert de 1RM-schatting aanzienlijk.",
-    "deviceRequired": "Bij deze test hangt het resultaat af van het apparaat. Leg vast wat is gebruikt — anders is de waarde later niet vergelijkbaar."
+    "deviceRequired": "Bij deze test hangt het resultaat af van het apparaat. Leg vast wat is gebruikt — anders is de waarde later niet vergelijkbaar.",
+    "notANumber": "Voer een getal in, bijvoorbeeld {{example}}"
   },
   "attempts": {
     "title": "Pogingen",
@@ -1932,7 +1937,7 @@
   "analytics": {
     "consent": {
       "title": "Help je ons KYDON beter te maken?",
-      "body": "Als je ja zegt, tellen we welke schermen je opent, hoe lang je blijft en welke functies je gebruikt. Nooit je meetwaarden, nooit je gezondheidsgegevens, geen IP-adres, geen reclame. Na 90 dagen wordt alles gewist. Je kunt het altijd wijzigen in je profiel.",
+      "body": "Als je ja zegt, tellen we welke schermen je opent, hoe lang je blijft en welke functies je gebruikt. Nooit je meetwaarden, nooit je gezondheidsgegevens, geen IP-adres, geen reclame. Je kunt het altijd wijzigen in je profiel.",
       "yes": "Ja, graag",
       "no": "Nee, bedankt",
       "more": "Privacy"
@@ -2143,5 +2148,9 @@
   "sheet": {
     "close": "Sluiten",
     "infoTitle": "Uitleg"
+  },
+  "sync": {
+    "conflictNameless": "Op de server staat al een atleet van dit account en hier staat iets anders. KYDON heeft niets overschreven. Als je die ophaalt, vervangt die wat je hier in het profiel, de notities en de plannen hebt ingevuld. Gezondheidsgegevens op dit apparaat blijven.",
+    "conflictTakeServer": "Atleet van de server ophalen"
   }
 }

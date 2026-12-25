@@ -23,7 +23,9 @@ import { readSyncState } from '@/lib/supabase/syncState'
  * Zurück kommt, was der Mensch wissen muss — und nur das. Ein fehlendes Netz
  * ist kein Hinweis wert, es ist der Normalfall in der Halle.
  */
-export type SyncAttention = null | 'signedOut' | 'conflict' | 'otherAccount'
+export type SyncAttention = null | 'signedOut' | 'conflict' | 'gone' | 'held' | 'otherAccount'
+
+const openQuestion = (s: { conflicts: string[]; gone: string[] }): SyncAttention => (s.conflicts.length > 0 ? 'conflict' : s.gone.length > 0 ? 'gone' : null)
 
 const START_DELAY_MS = 2_000
 const AFTER_CHANGE_MS = 12_000
@@ -33,7 +35,7 @@ export function useAutoSync(): SyncAttention {
   const { mode, store, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes } = useAppData()
   const [enabled, setEnabled] = useState(syncEnabled)
   const [attention, setAttention] = useState<SyncAttention>(() =>
-    readSyncState().conflicts.length > 0 ? 'conflict' : null,
+    openQuestion(readSyncState()),
   )
 
   // Immer der jüngste Stand, ohne den Zeitplan bei jedem Bestand neu zu bauen.
@@ -59,11 +61,12 @@ export function useAutoSync(): SyncAttention {
     try {
       const { syncOnce } = await import('@/lib/supabase/sync')
       const l = latest.current
-      const report = await syncOnce(l.store, l.mergeAthletes, l.mergeSeriesRows, l.replacePool, l.dropAthletes)
+      const report = await syncOnce(l.store, l.mergeAthletes, l.mergeSeriesRows, l.replacePool, undefined, l.dropAthletes)
       lastRun.current = Date.now()
       if (report.reason === 'not_signed_in') setAttention('signedOut')
-      else if (report.reason === 'other_account') setAttention('otherAccount')
-      else if (report.ok) setAttention(report.conflicts.length > 0 ? 'conflict' : null)
+      else if (report.reason === 'foreign') setAttention('otherAccount')
+      else if (report.reason === 'unknown_store' || report.reason === 'team' || report.reason === 'unsaved') setAttention('held')
+      else if (report.reason === null) setAttention(openQuestion(report))
       // offline / unknown: still weiterarbeiten, beim nächsten Anlass erneut.
     } catch {
       /* Ein Fehler im Abgleich darf die App nicht stören. */

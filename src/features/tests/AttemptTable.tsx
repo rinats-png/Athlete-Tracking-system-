@@ -1,3 +1,4 @@
+import { NumberInput } from '@/components/ui/NumberInput'
 import { useTranslation } from 'react-i18next'
 import { Plus, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -63,18 +64,12 @@ export function AttemptTable({
                 <span className="w-6 shrink-0 text-[12px] text-ink-muted tabular-nums">
                   {index + 1}.
                 </span>
-                <input
-                  type="number"
-                  inputMode="decimal"
-                  value={Number.isFinite(attempt[valueKey]) ? attempt[valueKey] : ''}
+                <NumberInput
+                  value={Number.isFinite(attempt[valueKey]) ? attempt[valueKey] : null}
                   aria-label={t('attempts.value', { index: index + 1 })}
-                  onChange={(e) => {
-                    const parsed = e.target.value === '' ? null : Number(e.target.value)
+                  onValue={(parsed) => {
                     const next = [...attempts]
-                    next[index] =
-                      parsed == null || !Number.isFinite(parsed)
-                        ? {}
-                        : { ...next[index], [valueKey]: parsed }
+                    next[index] = parsed == null ? {} : { ...next[index], [valueKey]: parsed }
                     onChange(next)
                   }}
                   className="h-11 min-w-0 flex-1 border border-line bg-surface-sunken px-3 text-[16px]"

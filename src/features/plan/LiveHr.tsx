@@ -1,3 +1,4 @@
+import { NumberInput } from '@/components/ui/NumberInput'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { HeartPulse } from 'lucide-react'
@@ -14,7 +15,7 @@ import { cn } from '@/lib/utils'
 export function LiveHr({ hrMax, target, running, onSummary }: { hrMax: number | null; target: { min: number; max: number } | null; running: boolean; onSummary: (s: HrSummary | null) => void }) {
   const { t } = useTranslation()
   const [bpm, setBpm] = useState<number | null>(null)
-  const [manual, setManual] = useState('')
+  const [manual, setManual] = useState<number | null>(null)
   const [device, setDevice] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const samples = useRef<number[]>([])
@@ -62,10 +63,10 @@ export function LiveHr({ hrMax, target, running, onSummary }: { hrMax: number | 
         ) : (
           <p className="text-[12px] text-ink-secondary" data-testid="hr-unsupported">{t('hr.unsupported')}</p>
         )}
-        <form className="flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); const v = Number(manual); if (plausibleHr(v)) { push(Math.round(v)); setManual('') } else setError(t('hr.implausible')) }}>
+        <form className="flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); const v = manual ?? NaN; if (plausibleHr(v)) { push(Math.round(v)); setManual(null) } else setError(t('hr.implausible')) }}>
           <label className="text-[13px]">
             <span className="label-tag">{t('hr.manual')}</span>
-            <input type="number" inputMode="numeric" value={manual} onChange={(e) => setManual(e.target.value)} data-testid="hr-manual" className="mt-1.5 block min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />
+            <NumberInput value={manual} onValue={setManual} data-testid="hr-manual" className="mt-1.5 block min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />
           </label>
           <button type="submit" data-testid="hr-manual-add" className="min-h-11 rounded-pill border border-line px-4 text-[13px]">{t('hr.add')}</button>
         </form>

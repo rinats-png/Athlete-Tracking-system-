@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { NumberInput } from '@/components/ui/NumberInput'
 import { useTranslation } from 'react-i18next'
 import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
 import { firstNumber, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
@@ -332,8 +333,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
 
   if (parts.length === 0) return null
 
-  const setValue = (i: number, n: number, f: SetField, v: string) =>
-    setRows((r) => ({ ...r, [i]: r[i].map((row, k) => (k === n ? { ...row, edited: true, values: { ...row.values, [f]: v === '' ? null : Math.min(LIMITS[f].max, Math.max(LIMITS[f].min, Number(v))) } } : row)) }))
+  const setValue = (i: number, n: number, f: SetField, v: number | null) =>
+    setRows((r) => ({ ...r, [i]: r[i].map((row, k) => (k === n ? { ...row, edited: true, values: { ...row.values, [f]: v } } : row)) }))
   /**
    * Haken setzen oder lösen. Die Pause startet nur aus dem Fokus («Satz
    * fertig»): die Liste ist zum Nachtragen da, und wer nachträgt, will keinen
@@ -512,9 +513,9 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                 <div key={f} className="text-center">
                   <p className="label-tag mb-1.5">{t(`setlog.f.${f}`)}</p>
                   <div className="flex items-center justify-between rounded-xl bg-plane p-1.5">
-                    <button type="button" aria-label={t('workout.focus.less', { field: t(`setlog.f.${f}`) })} onClick={() => setValue(focus.i, focus.n, f, String(Math.max(LIMITS[f].min, (v ?? 0) - step)))} data-testid={`setlog-focus-minus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line"><Minus size={18} aria-hidden /></button>
-                    <input type="number" inputMode="decimal" min={LIMITS[f].min} max={LIMITS[f].max} step={LIMITS[f].step} value={v ?? ''} onChange={(e) => setValue(focus.i, focus.n, f, e.target.value)} aria-label={`${focus.name} ${t('setlog.set')} ${focus.n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-focus-${f}`} className="readout w-full min-w-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent text-center font-display text-[40px] leading-none font-bold outline-none" />
-                    <button type="button" aria-label={t('workout.focus.more', { field: t(`setlog.f.${f}`) })} onClick={() => setValue(focus.i, focus.n, f, String(Math.min(LIMITS[f].max, (v ?? 0) + step)))} data-testid={`setlog-focus-plus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line"><Plus size={18} aria-hidden /></button>
+                    <button type="button" aria-label={t('workout.focus.less', { field: t(`setlog.f.${f}`) })} onClick={() => setValue(focus.i, focus.n, f, Math.max(LIMITS[f].min, (v ?? 0) - step))} data-testid={`setlog-focus-minus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line"><Minus size={18} aria-hidden /></button>
+                    <NumberInput strict min={LIMITS[f].min} max={LIMITS[f].max} step={LIMITS[f].step} value={v} onValue={(n) => setValue(focus.i, focus.n, f, n)} aria-label={`${focus.name} ${t('setlog.set')} ${focus.n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-focus-${f}`} className="readout w-full min-w-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent text-center font-display text-[40px] leading-none font-bold outline-none" />
+                    <button type="button" aria-label={t('workout.focus.more', { field: t(`setlog.f.${f}`) })} onClick={() => setValue(focus.i, focus.n, f, Math.min(LIMITS[f].max, (v ?? 0) + step))} data-testid={`setlog-focus-plus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line"><Plus size={18} aria-hidden /></button>
                   </div>
                 </div>
               )
@@ -587,7 +588,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
             last={focus.last}
             nextName={focus.nextName}
             elapsedS={elapsedS}
-            onValue={(f, v) => setValue(focus.i, focus.n, f, String(v))}
+            onValue={(f, v) => setValue(focus.i, focus.n, f, v)}
             onDone={() => tick(focus.i, focus.n, focus.p, true)}
             onClose={() => setStage(false)}
           />
@@ -602,7 +603,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
             target={focus.targetReps}
             onClose={() => setCamera(false)}
             onSet={(reps) => {
-              setValue(focus.i, focus.n, 'reps', String(reps))
+              setValue(focus.i, focus.n, 'reps', reps)
               setCamera(false)
               tick(focus.i, focus.n, focus.p, true)
             }}
@@ -707,7 +708,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                       </td>
                       {fields.map((f) => (
                         <td key={f} className="py-1 pr-1.5">
-                          <input type="number" inputMode="decimal" min={LIMITS[f].min} max={LIMITS[f].max} step={LIMITS[f].step} value={r.values[f] ?? ''} onChange={(e) => setValue(i, n, f, e.target.value)} aria-label={`${t('setlog.set')} ${n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-${i}-${n}-${f}`} className="min-h-11 w-full min-w-0 rounded-md border border-line bg-surface px-2 text-[16px]" />
+                          <NumberInput strict whole={f !== 'weightKg' && f !== 'rpe'} min={LIMITS[f].min} max={LIMITS[f].max} step={LIMITS[f].step} value={r.values[f]} onValue={(v) => setValue(i, n, f, v)} aria-label={`${t('setlog.set')} ${n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-${i}-${n}-${f}`} className="min-h-11 w-full min-w-0 rounded-md border border-line bg-surface px-2 text-[16px]" />
                         </td>
                       ))}
                       <td className="py-1 text-right">

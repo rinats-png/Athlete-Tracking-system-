@@ -79,7 +79,11 @@ test.describe('Schema 48: Fachlogik', () => {
     expect(dayLoad(ok.data!.athletes[0].diary[0])).toBe(150)
     const zero = emptyData() as any
     zero.athletes[0].diary = [day([{ id: 'z', kind: 'strength', durationMin: 50, rpe: 0, note: '' }])]
-    expect(parseStoredData(zero).report.rejected.length).toBeGreaterThan(0)
+    // Seit der Rettung je Stelle kostet die 0 nicht mehr den ganzen Tag: Sie wird geleert, gemeldet und aufbewahrt.
+    const salvaged = parseStoredData(zero)
+    expect(salvaged.data!.athletes[0].diary[0].sessions[0].rpe).toBeNull()
+    expect(salvaged.report.repaired).toMatchObject([{ field: 'rpe', value: 0 }])
+    expect(salvaged.report.quarantine).toMatchObject([{ kind: 'diary.sessions.rpe', raw: 0 }])
   })
 
   test('Laufanalyse: Eintrag nur mit Kennzahlen, fest «nicht validiert», mit Fassung; Ausgelassenes bleibt leer', () => {

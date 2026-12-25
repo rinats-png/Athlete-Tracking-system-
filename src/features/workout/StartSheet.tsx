@@ -1,3 +1,4 @@
+import { NumberInput } from '@/components/ui/NumberInput'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Play, X } from 'lucide-react'
@@ -110,12 +111,12 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
                     {p.load && (
                       <label className="text-[12px]">
                         <span className="label-tag">{t('setlog.f.weightKg')}</span>
-                        <input type="number" inputMode="decimal" min={0} max={1000} step={0.5} value={p.weightKg ?? ''} onChange={(e) => setPart(i, 'weightKg', e.target.value)} data-testid={`start-sheet-weight-${p.part}`} className={input} />
+                        <NumberInput strict min={0} max={1000} step={0.5} value={p.weightKg} onValue={(v) => setPart(i, 'weightKg', v == null ? '' : String(v))} data-testid={`start-sheet-weight-${p.part}`} className={input} />
                       </label>
                     )}
                     <label className="text-[12px]">
                       <span className="label-tag">{t('setlog.f.reps')}</span>
-                      <input type="number" inputMode="numeric" min={0} max={300} value={p.reps ?? ''} onChange={(e) => setPart(i, 'reps', e.target.value)} data-testid={`start-sheet-reps-${p.part}`} className={input} />
+                      <NumberInput whole strict min={0} max={300} value={p.reps} onValue={(v) => setPart(i, 'reps', v == null ? '' : String(v))} data-testid={`start-sheet-reps-${p.part}`} className={input} />
                     </label>
                     <label className="text-[12px]">
                       <span className="label-tag">{t('startSheet.sets')}</span>

@@ -1,3 +1,4 @@
+import { NumberInput } from '@/components/ui/NumberInput'
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -135,20 +136,12 @@ export function TestDayDetailScreen() {
           </label>
           <label className="text-[13px]">
             <span className="label-tag">{t('testDay.temperature')}</span>
-            <input
-              type="number"
+            <NumberInput
+              strict
               min={-30}
               max={55}
-              value={day.conditions.temperatureC ?? ''}
-              onChange={(e) =>
-                saveTestDay({
-                  ...day,
-                  conditions: {
-                    ...day.conditions,
-                    temperatureC: e.target.value === '' ? null : Number(e.target.value),
-                  },
-                })
-              }
+              value={day.conditions.temperatureC}
+              onValue={(temperatureC) => saveTestDay({ ...day, conditions: { ...day.conditions, temperatureC } })}
               className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
             />
           </label>

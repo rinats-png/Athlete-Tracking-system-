@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { salvage, type SetAside } from './salvage'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
 
@@ -2284,6 +2285,10 @@ export interface LoadReport {
    * kostet: nach einer Korrektur lassen sie sich wieder einlesen.
    */
   quarantine: QuarantineEntry[]
+  /** Unmögliche Zahlen, die geleert wurden, damit alles andere lesbar bleibt. */
+  repaired?: { where: string; field: string; value: number }[]
+  /** Ursprungswerte zum Aufbewahren (quarantine.ts) — nichts davon ist gelöscht. */
+  setAside?: SetAside[]
 }
 
 export interface QuarantineEntry {
@@ -2393,161 +2398,34 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   const whole = storedDataSchema.safeParse(working)
   if (whole.success) return { data: whole.data, report }
 
-  // Ab hier: Bereich für Bereich retten. Jedes Feld des Bestands und jedes
-  // Feld eines Athleten wird einzeln geprüft, Listen Eintrag für Eintrag.
-  // Was nicht passt, landet mit Rohwert im Bericht (`quarantine`) — der
-  // Ladeweg legt es auf dem Gerät ab, statt es beim nächsten Speichern zu
-  // verlieren. Ein kaputter Eintrag im Tagebuch kostet so genau diesen
-  // Eintrag, nicht den Trainingsplan daneben.
-  const source: Record<string, unknown> = isPlainObject(working) ? working : {}
+  // Nur die beanstandete Stelle anfassen (salvage.ts); der Rest bleibt, wie er ist.
+  const saved = salvage<ValidatedData>(working, storedDataSchema, () => emptyAthlete())
+  if (!saved) return { data: null, report }
 
-  // Athletenweise retten. Ein beschädigter Datensatz bei einem Kunden darf
-  // weder dessen übrige Historie noch die der anderen Kunden kosten.
-  const rawAthletes: unknown[] = Array.isArray(source.athletes) ? source.athletes : []
-  const athletes: ValidatedAthlete[] = []
+  const data = saved.data
+  if (!data.athletes.some((a) => a.id === data.activeAthleteId)) data.activeAthleteId = data.athletes[0].id
 
-  for (const [index, raw] of rawAthletes.entries()) {
-    const entry: Record<string, unknown> = isPlainObject(raw) ? raw : {}
-    const id = typeof entry.id === 'string' && entry.id ? entry.id : `athlete-${index + 1}`
-    const fields: Record<string, unknown> = { id }
-    for (const [key, field] of Object.entries(athleteSchema.shape) as [string, z.ZodTypeAny][]) {
-      if (key === 'id' || !(key in entry)) continue
-      // Ein zu langer Name wird gekürzt statt verworfen: ihn zu verlieren
-      // hiesse, den Athleten nicht wiederzuerkennen.
-      const value = key === 'name' && typeof entry.name === 'string' ? entry.name.slice(0, 120) : entry[key]
-      const part = salvage(field, value, key, id, report)
-      if (part.ok) fields[key] = part.value
-    }
-    if (!('profile' in fields)) fields.profile = profileSchema.parse({})
-    if (typeof fields.createdAt !== 'string') fields.createdAt = new Date().toISOString()
-    // Über das Schema geparst statt zusammengesetzt: nur so greifen die
-    // Vorgabewerte der einzelnen Felder, und der Typ ist wirklich erfüllt.
-    const athlete = athleteSchema.safeParse(fields)
-    if (athlete.success) athletes.push(athlete.data)
-    else {
-      reject(report, 'athlete', id, firstIssue(athlete.error), raw)
-      athletes.push({ ...emptyAthlete(id), name: typeof fields.name === 'string' ? fields.name : '' })
-    }
+  const setAside = [...saved.removed, ...saved.emptied].map((e) => ({
+    ...e,
+    kind: kindOf(e.path),
+    id: `${e.athleteId ?? '-'}/${String((e.raw as { id?: unknown } | null)?.id ?? e.path.split('.').pop())}`,
+  }))
+  const named = setAside.map(({ kind, id, reason, raw }) => ({ kind, id, reason, raw }))
+  return {
+    data,
+    report: {
+      ...report,
+      repaired: saved.repaired,
+      rejected: named.slice(0, saved.removed.length).map(({ kind, id, reason }) => ({ kind, id, reason })),
+      quarantine: named,
+      setAside,
+    },
   }
-
-  // Ein Bestand ohne Athleten wäre nicht darstellbar — lieber ein leerer
-  // Athlet als eine App, die auf einer weissen Seite stehen bleibt.
-  if (athletes.length === 0) athletes.push(emptyAthlete())
-
-  const activeId =
-    typeof source.activeAthleteId === 'string' && athletes.some((a) => a.id === source.activeAthleteId)
-      ? source.activeAthleteId
-      : athletes[0].id
-
-  // Die übrigen Felder des Bestands (Testtage, Branding, Rolle, Exportdatum)
-  // auf dieselbe Weise; fällt eines ganz aus, gilt seine Vorgabe.
-  const top: Record<string, unknown> = {}
-  for (const [key, field] of Object.entries(storedDataSchema.shape) as [string, z.ZodTypeAny][]) {
-    if (key === 'version' || key === 'athletes' || key === 'activeAthleteId' || !(key in source)) continue
-    const part = salvage(field, source[key], key, '-', report)
-    if (part.ok) top[key] = part.value
-  }
-
-  const salvaged = storedDataSchema.safeParse({
-    ...top,
-    version: CURRENT_SCHEMA_VERSION,
-    athletes,
-    activeAthleteId: activeId,
-  })
-  if (salvaged.success) return { data: salvaged.data, report }
-
-  // Bleibt der Bestand trotz allem ungültig (eine Regel über mehrere Felder),
-  // dann nur mit den Athleten — die Felder oben sind im Bericht benannt.
-  reject(report, 'store', '-', firstIssue(salvaged.error), top)
-  return { data: { ...emptyData(), athletes, activeAthleteId: activeId }, report }
 }
 
-/** Die Form hinter `.default()`, `.optional()` und `.nullable()`. */
-function core(schema: z.ZodTypeAny): z.ZodTypeAny {
-  let s = schema
-  while (s instanceof z.ZodDefault || s instanceof z.ZodOptional || s instanceof z.ZodNullable) {
-    s = s._def.innerType as z.ZodTypeAny
-  }
-  return s
-}
-
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return value != null && typeof value === 'object' && !Array.isArray(value)
-}
-
-function entryId(entry: unknown, index: number): string {
-  const id = isPlainObject(entry) ? entry.id : undefined
-  return typeof id === 'string' && id ? id : `#${index + 1}`
-}
-
-function reject(report: LoadReport, kind: string, id: string, reason: string, raw: unknown) {
-  report.rejected.push({ kind, id, reason })
-  report.quarantine.push({ kind, id, reason, raw })
-}
-
-/**
- * Einen Wert so weit retten, wie er sich retten lässt.
- *
- * Listen werden Eintrag für Eintrag geprüft, Objekte Feld für Feld (eine
- * Ebene je Aufruf, rekursiv). Ein Listeneintrag wird dagegen nur ganz oder
- * gar nicht übernommen: ein halbes Ergebnis — Wert da, Einheit weg — wäre
- * schlimmer als ein fehlendes, weil es aussieht wie ein gültiges.
- *
- * `ok: false` heisst: nichts Brauchbares, der Aufrufer nimmt die Vorgabe.
- * Alles Verworfene steht mit Rohwert im Bericht.
- */
-function salvage(
-  schema: z.ZodTypeAny,
-  value: unknown,
-  kind: string,
-  owner: string,
-  report: LoadReport,
-): { ok: true; value: unknown } | { ok: false } {
-  const whole = schema.safeParse(value)
-  if (whole.success) return { ok: true, value: whole.data }
-
-  const shape = core(schema)
-  if (shape instanceof z.ZodArray && Array.isArray(value)) {
-    const element = shape.element as z.ZodTypeAny
-    const kept: unknown[] = []
-    value.forEach((entry, index) => {
-      const parsed = element.safeParse(entry)
-      if (parsed.success) kept.push(parsed.data)
-      else reject(report, kind, `${owner}/${entryId(entry, index)}`, firstIssue(parsed.error), entry)
-    })
-    // zod 4: die Höchstzahl steht als Prüfung «max_length» am Schema.
-    const maxCheck = (shape._zod.def.checks ?? []).map((c) => c._zod.def as { check?: string; maximum?: number }).find((d) => d.check === 'max_length')
-    const max: number | undefined = maxCheck?.maximum
-    if (max != null && kept.length > max) {
-      for (const [index, entry] of kept.slice(max).entries()) {
-        reject(report, kind, `${owner}/${entryId(entry, max + index)}`, `mehr als ${max} Einträge`, entry)
-      }
-      kept.length = max
-    }
-    const again = schema.safeParse(kept)
-    if (again.success) return { ok: true, value: again.data }
-    reject(report, kind, owner, firstIssue(again.error), kept)
-    return { ok: false }
-  }
-
-  if (shape instanceof z.ZodObject && isPlainObject(value)) {
-    const out: Record<string, unknown> = {}
-    for (const [key, field] of Object.entries(shape.shape as Record<string, z.ZodTypeAny>)) {
-      if (!(key in value)) continue
-      const part = salvage(field, value[key], `${kind}.${key}`, owner, report)
-      if (part.ok) out[key] = part.value
-    }
-    const again = schema.safeParse(out)
-    if (again.success) return { ok: true, value: again.data }
-    reject(report, kind, owner, firstIssue(again.error), out)
-    return { ok: false }
-  }
-
-  reject(report, kind, owner, firstIssue(whole.error), value)
-  return { ok: false }
-}
-
-function firstIssue(error: z.ZodError): string {
-  const issue = error.issues[0]
-  return issue ? `${issue.path.join('.') || '(Wurzel)'}: ${issue.message}` : 'unbekannt'
+/** Der Bereich eines beiseitegelegten Eintrags, etwa «diary» oder «health.labs». */
+function kindOf(path: string): string {
+  const steps = path.split('.')
+  const inAthlete = steps[0] === 'athletes' && steps.length > 2
+  return (inAthlete ? steps.slice(2) : steps).filter((s) => !/^\d+$/.test(s)).join('.') || 'store'
 }

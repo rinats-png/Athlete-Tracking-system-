@@ -1,6 +1,8 @@
-import { useEffect, useId, useState } from 'react'
+import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ValidationIssue } from '@/domain/validation'
+import { joinDuration, splitDuration } from '@/domain/numberInput'
+import { NumberInput } from './NumberInput'
 
 /**
  * Zeiteingabe in Minuten und Sekunden.
@@ -25,24 +27,15 @@ export function DurationField({
   const id = useId()
   const { t } = useTranslation()
   const errors = issues.filter((issue) => issue.severity === 'error')
-  const [minutes, setMinutes] = useState('')
-  const [seconds, setSeconds] = useState('')
+  const [parts, setParts] = useState(() => splitDuration(value))
 
   // Von aussen gesetzte Werte (z. B. Zurücksetzen) in die Felder spiegeln.
-  useEffect(() => {
-    if (value == null) {
-      setMinutes('')
-      setSeconds('')
-      return
-    }
-    setMinutes(String(Math.floor(value / 60)))
-    setSeconds((value % 60).toFixed(value % 1 === 0 ? 0 : 2))
-  }, [value])
+  // Nie während des Tippens umverteilen: 600 Sekunden bleiben 600 Sekunden.
+  if (joinDuration(parts.minutes, parts.seconds) !== value) setParts(splitDuration(value))
 
-  const push = (m: string, s: string) => {
-    if (m === '' && s === '') return onChange(null)
-    const total = (Number(m) || 0) * 60 + (Number(s) || 0)
-    onChange(Number.isFinite(total) && total > 0 ? total : null)
+  const push = (minutes: number | null, seconds: number | null) => {
+    setParts({ minutes, seconds })
+    onChange(joinDuration(minutes, seconds))
   }
 
   return (
@@ -52,32 +45,22 @@ export function DurationField({
         {required && <span aria-hidden> *</span>}
       </label>
       <div className="mt-1.5 flex items-center gap-2">
-        <input
+        <NumberInput
           id={id}
-          type="number"
-          inputMode="numeric"
           placeholder="min"
-          value={minutes}
+          value={parts.minutes}
           min={0}
-          onChange={(e) => {
-            setMinutes(e.target.value)
-            push(e.target.value, seconds)
-          }}
+          onValue={(v) => push(v, parts.seconds)}
           className="readout h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
         />
         <span className="readout text-ink-muted">:</span>
-        <input
-          type="number"
-          inputMode="decimal"
+        <NumberInput
           placeholder="sek"
-          value={seconds}
+          value={parts.seconds}
           min={0}
           max={59.99}
           step={0.01}
-          onChange={(e) => {
-            setSeconds(e.target.value)
-            push(minutes, e.target.value)
-          }}
+          onValue={(v) => push(parts.minutes, v)}
           className="readout h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
         />
       </div>

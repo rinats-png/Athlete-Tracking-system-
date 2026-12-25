@@ -112,7 +112,7 @@ export function SensitiveConsentSetting() {
     // Gleich abgleichen: nach einem Widerruf sollen die Angaben nicht erst
     // beim nächsten Anlass vom Server verschwinden.
     // Ist der Abgleich ausgeschaltet, bleibt er es: dann gilt die Wahl beim Wiedereinschalten.
-    if (syncEnabled()) await syncOnce(store, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes).catch(() => null)
+    if (syncEnabled()) await syncOnce(store, mergeAthletes, mergeSeriesRows, replacePool, undefined, dropAthletes).catch(() => null)
     setBusy(false)
     setAsking(false)
     setAge(false)

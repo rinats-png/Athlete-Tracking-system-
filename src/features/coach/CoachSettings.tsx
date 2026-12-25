@@ -152,7 +152,8 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                         {t('coach.deleteHint', {
                           count: athlete.results.length,
                           name: athlete.name || t('coach.unnamed'),
-                        })}
+                        })}{' '}
+                        {t('serverErase.person')}
                       </p>
                       <div className="mt-2 flex gap-2">
                         <Button

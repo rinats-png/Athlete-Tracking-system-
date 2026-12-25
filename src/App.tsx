@@ -42,7 +42,8 @@ const OnboardingFlow = lazy(() =>
     default: m.OnboardingFlow,
   })),
 )
-import { AppDataProvider, readMode, writeMode, useAppData, type AppMode } from '@/lib/store/AppDataProvider'
+import { loadData } from '@/lib/store/localStore'
+import { AppDataProvider, countResults, readMode, writeMode, useAppData, type AppMode } from '@/lib/store/AppDataProvider'
 import { loadExtra } from '@/i18n'
 import { IntroSequence } from '@/features/intro/IntroSequence'
 import { introEnabled, markIntroSeen } from '@/features/intro/introPreference'
@@ -104,6 +105,28 @@ function screen<T extends Record<string, ComponentType>>(
     // aufblitzender Ladehinweis wäre unruhiger als ein kurzer Moment Leere.
     <Suspense fallback={<div aria-busy="true" className="min-h-[50vh]" />}>
       <Lazy />
+    </Suspense>
+  )
+}
+
+/** Der Beispielsatz kommt erst, wenn ihn jemand öffnet. */
+const DemoData = lazy(() =>
+  import('@/data/demoSeed').then(({ buildDemoData }) => ({
+    default: ({ children }: { children: React.ReactNode }) => (
+      <AppDataProvider mode="demo" seed={buildDemoData}>
+        {children}
+      </AppDataProvider>
+    ),
+  })),
+)
+
+/** Liegt der Beispielsatz schon hier, steht die App sofort, auch nach einem Neuladen. */
+function DemoStart({ children }: { children: React.ReactNode }) {
+  const [filled] = useState(() => countResults(loadData().data) > 0)
+  if (filled) return <AppDataProvider mode="demo">{children}</AppDataProvider>
+  return (
+    <Suspense fallback={null}>
+      <DemoData>{children}</DemoData>
     </Suspense>
   )
 }
@@ -298,14 +321,14 @@ export default function App() {
     )
   }
 
-  return (
-    <AppDataProvider mode={mode}>
-      <BillingProvider>
-        <RoleFromAccount role={account.role} />
-        <OnboardingGate />
-      </BillingProvider>
-    </AppDataProvider>
+  const app = (
+    <BillingProvider>
+      <RoleFromAccount role={account.role} />
+      <OnboardingGate />
+    </BillingProvider>
   )
+  if (mode === 'demo') return <DemoStart>{app}</DemoStart>
+  return <AppDataProvider mode={mode}>{app}</AppDataProvider>
 }
 
 /**

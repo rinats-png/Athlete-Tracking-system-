@@ -264,8 +264,12 @@
       "assessment": "Assessment",
       "biometric": "Biometric entry",
       "profile": "Profile",
-      "file": "File"
-    }
+      "file": "File",
+      "testDay": "Test day",
+      "entry": "Entry"
+    },
+    "repaired": "Impossible numbers were removed, everything else is kept. Please enter them again:",
+    "setAside": "Nothing has been deleted: the original values are set aside on this device."
   },
   "tests": {
     "title": "Test catalog",
@@ -553,7 +557,8 @@
     "future": "Date is in the future",
     "noBodyWeight": "Relative strength cannot be computed without body weight.",
     "repsUnreliable": "Above {{limit}} repetitions the 1RM estimate varies considerably.",
-    "deviceRequired": "For this test the result depends on the device. Record what was used — otherwise the value is not comparable later."
+    "deviceRequired": "For this test the result depends on the device. Record what was used — otherwise the value is not comparable later.",
+    "notANumber": "Please enter a number, for example {{example}}"
   },
   "attempts": {
     "title": "Attempts",
@@ -1932,7 +1937,7 @@
   "analytics": {
     "consent": {
       "title": "Will you help us make KYDON better?",
-      "body": "If you say yes, we count which screens you open, how long you stay and which features you use. Never your measurements, never your health data, no IP address, no advertising. Everything is deleted after 90 days. You can change this in your profile at any time.",
+      "body": "If you say yes, we count which screens you open, how long you stay and which features you use. Never your measurements, never your health data, no IP address, no advertising. You can change this in your profile at any time.",
       "yes": "Yes, happy to",
       "no": "No, thanks",
       "more": "Privacy"
@@ -2143,5 +2148,9 @@
   "sheet": {
     "close": "Close",
     "infoTitle": "Explanation"
+  },
+  "sync": {
+    "conflictNameless": "The server already holds an athlete of this account, and something else is entered here. KYDON overwrote nothing. If you fetch the athlete, it replaces what you entered here in the profile, notes and plans. Health entries on this device stay.",
+    "conflictTakeServer": "Fetch athlete from server"
   }
 }

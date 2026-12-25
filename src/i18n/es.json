@@ -264,8 +264,12 @@
       "assessment": "Evaluación",
       "biometric": "Entrada biométrica",
       "profile": "Perfil",
-      "file": "Archivo"
-    }
+      "file": "Archivo",
+      "testDay": "Día de pruebas",
+      "entry": "Entrada"
+    },
+    "repaired": "Se han eliminado números imposibles; todo lo demás se conserva. Vuelve a introducirlos:",
+    "setAside": "No se ha borrado nada: los valores originales están apartados en este dispositivo."
   },
   "tests": {
     "title": "Catálogo de tests",
@@ -553,7 +557,8 @@
     "future": "La fecha está en el futuro",
     "noBodyWeight": "La fuerza relativa no se puede calcular sin peso corporal.",
     "repsUnreliable": "Por encima de {{limit}} repeticiones la estimación del 1RM varía considerablemente.",
-    "deviceRequired": "En este test el resultado depende del dispositivo. Anota cuál se usó — si no, el valor no será comparable después."
+    "deviceRequired": "En este test el resultado depende del dispositivo. Anota cuál se usó — si no, el valor no será comparable después.",
+    "notANumber": "Introduce un número, por ejemplo {{example}}"
   },
   "attempts": {
     "title": "Intentos",
@@ -1932,7 +1937,7 @@
   "analytics": {
     "consent": {
       "title": "¿Nos ayudas a mejorar KYDON?",
-      "body": "Si aceptas, contamos qué pantallas abres, cuánto tiempo te quedas y qué funciones usas. Nunca tus mediciones, nunca tus datos de salud, sin dirección IP, sin publicidad. Todo se borra a los 90 días. Puedes cambiarlo en el perfil cuando quieras.",
+      "body": "Si aceptas, contamos qué pantallas abres, cuánto tiempo te quedas y qué funciones usas. Nunca tus mediciones, nunca tus datos de salud, sin dirección IP, sin publicidad. Puedes cambiarlo en el perfil cuando quieras.",
       "yes": "Sí, claro",
       "no": "No, gracias",
       "more": "Privacidad"
@@ -2143,5 +2148,9 @@
   "sheet": {
     "close": "Cerrar",
     "infoTitle": "Explicación"
+  },
+  "sync": {
+    "conflictNameless": "En el servidor ya hay un atleta de esta cuenta y aquí figura otra cosa. KYDON no ha sobrescrito nada. Si lo descargas, sustituye lo que has introducido aquí en el perfil, las notas y los planes. Los datos de salud de este dispositivo se conservan.",
+    "conflictTakeServer": "Descargar atleta del servidor"
   }
 }

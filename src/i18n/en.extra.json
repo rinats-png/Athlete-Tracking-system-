@@ -650,7 +650,7 @@
     "importFailed": "The file could not be read.",
     "loadDemo": "Load demo data",
     "reset": "Delete all data",
-    "resetConfirm": "Really delete everything?",
+    "resetConfirm": "Really delete everything? This only empties this device. What is on the server stays there and comes back with “Sync now”; what you deleted individually does not. You delete the server copy under “Sync”.",
     "resetYes": "Yes, delete",
     "importError": {
       "invalid_json": "The file is not valid JSON. Please choose the unmodified export file.",
@@ -1150,14 +1150,14 @@
     "consent": {
       "title": "Consent",
       "subtitle": "Version {{version}}",
-      "intro": "For each category separately, never in bulk. Without a tick the category is not there — not greyed out. You can withdraw each one; withdrawal deletes that category’s entries immediately.",
+      "intro": "For each category separately, never in bulk. Without a tick the category is not there — not greyed out. You can withdraw each one. Withdrawal ends the use of that category and deletes its entries: on this device immediately, in your second copy on the server as soon as connection and phrase are available.",
       "granted": "Granted on {{date}}",
       "missing": "Not granted",
-      "withdrawn": "Withdrawn — the entries were deleted",
+      "withdrawn": "Withdrawn. New entries in this category are neither stored nor transferred.",
       "outdated": "The text has changed. Please consent again.",
       "grant": "Consent",
       "withdraw": "Withdraw",
-      "confirm": "This permanently deletes {{count}} entries in this category. An export beforehand is your only copy.",
+      "confirm": "After withdrawal KYDON may no longer process this category. {{count}} entries on this device are deleted immediately. KYDON then also deletes them in your second copy on the server and removes copies of this category that coaches can see. If the connection or the phrase is missing, this is done later; until then a note stays here. If you want to keep the entries, export them first.",
       "confirmYes": "Withdraw and delete",
       "local": "This data stays on your device. It only reaches the second copy end-to-end encrypted with your phrase — without the phrase none of it leaves this device. Your export contains it in full."
     },
@@ -1358,9 +1358,17 @@
       "resetConfirm": "A new phrase is generated, everything on this device is re-encrypted and the old copy is replaced. Data on other devices that you can no longer unlock will be lost.",
       "resetYes": "Generate a new phrase",
       "drop": "Delete second copy",
-      "dropConfirm": "The encrypted second copy is removed from the server entirely, along with the salt and check value. Your data on this device is untouched.",
+      "dropConfirm": "The encrypted second copy is deleted from the server entirely, along with the salt, the check value and all copies for coaches. You also withdraw it: the server accepts nothing more from any device until you create a new key. Your data on this device is untouched.",
       "dropYes": "Delete from server",
-      "failed": "That did not work. Please try again."
+      "failed": "That did not work. Please try again.",
+      "unknownStore": "Not possible yet: it is not clear whether the data on this device belongs to your account. Nothing was transferred. See above for what you can do.",
+      "team": "This device holds a team’s data. Health entries are not synced here; nothing was transferred.",
+      "foreign": "The data on this device belongs to another account. Nothing was transferred.",
+      "withheld": "{{count}} entries without valid consent stayed on this device.",
+      "withdrawn": "The second copy is locked on the server. Read the note above, then create the key again.",
+      "withdrawnSince": "You deleted and withdrew the second copy on {{date}}. The server has accepted nothing since. Creating a new key allows it again.",
+      "lockedSince": "{{name}}: this person’s second copy has been locked on the server since {{date}}. Their entries stay on this device.",
+      "lockedSinceAll": "The second copy has been locked on the server since {{date}}. All entries stay on this device."
     },
     "poses": {
       "frontRelaxed": "Front, relaxed",
@@ -5090,5 +5098,45 @@
       "lossNoise": "Velocity loss within measurement error (±{{band}})",
       "velocity": "m/s, unverified: {{values}}"
     }
+  },
+  "storeOwner": {
+    "title": "This data is not being transferred",
+    "unknown": "There is data on this device and it is not clear which account it belongs to. Nothing was transferred and the data stays here. If it is yours: export it in your profile and import the file there again. After that you can confirm it.",
+    "claimable": "This data was imported from a file, or another account was signed in here after you and may have added something. Nothing was transferred. Check the entries and confirm only if all of it is your data or you are allowed to manage it. Confirming does not transfer anything by itself.",
+    "foreign": "The data on this device belongs to another account. It stays here and does not go into yours. Only someone signed in to the other account can sync it. For your own data, it is best to use another device. Only clear this one after the other person has signed in here and exported their data in the profile: clearing deletes it here.",
+    "team": "This device still holds the data of a team you are not currently working in. It stays here and does not go into your account.",
+    "names": "Stored here: {{names}}",
+    "unnamed": "no name",
+    "confirm": "Yes, this is my data",
+    "nothingSent": "Nothing was transferred."
+  },
+  "serverErase": {
+    "pending": "Not yet deleted on the server: {{count}}.",
+    "locked": "This device needs your phrase for that. Unlock the second copy and KYDON deletes on its own.",
+    "offline": "The server has not confirmed this yet. KYDON tries again when you open this area.",
+    "blocked": "It is not certain that the data on this device belongs to your account. Nothing was deleted on the server.",
+    "retry": "Try again",
+    "done": "Deleted on the server: {{count}}.",
+    "shares": "Copies of these categories for coaches were removed. If you want to keep sharing them, share them again.",
+    "wipe": "Not yet deleted on the server: {{count}}. Sync first, otherwise these entries stay there.",
+    "person": "With the next sync this person is also deleted on the server, including health entries. In a team only the owner can do that.",
+    "syncPending": "With the next sync these are deleted on the server: {{count}}.",
+    "goneTitle": "Deleted on another device",
+    "goneBody": "This person was deleted on the server but is still here. KYDON has not uploaded anything again.",
+    "goneLast": "This is the only person on this device. “Delete all data” removes them.",
+    "goneKeep": "Keep and upload again",
+    "goneDelete": "Delete here too",
+    "offKeeps": "Turning sync off ends the transfer. What is already on the server stays there until you delete it.",
+    "drop": "Delete server copy",
+    "dropConfirm": "This deletes your account’s profiles, measurements, diary, sessions, decisions, shared check-ins and meals on the server. Sync is turned off. Everything stays on this device. You delete the encrypted second copy of your health entries in the health area.",
+    "dropYes": "Delete from server",
+    "dropDone": "The server copy is deleted.",
+    "dropTeam": "Not possible while a team works with this data.",
+    "dropFailed": "That did not work. Please try again.",
+    "unsupported": "The server cannot delete individual health entries yet. None of this has been deleted on the server. KYDON will do it as soon as the server can.",
+    "refused": "Not accepted: {{names}}. The server rejected the change. Everything there stays as it was; your change stays on this device.",
+    "unclear": "KYDON has stopped: the server may hold another person’s health data under the same identifier. Until this is clear, nothing is transferred and nothing is deleted for this person. If it is the same person, enter the same name on both devices, sync in your profile and answer the question there. If it is someone else, add the person here as a new athlete.",
+    "unsaved": "Stopped: the data on this device is not in your account yet, and switching to the team would replace it. Leave the team, sync and join again. Or export your data and then delete it here.",
+    "otherPerson": "Careful: the server may hold a different person under this identifier. Only upload if it is the same person: their profile on the server is replaced, and the diary and sessions of both sides are combined. If it is someone else, do not upload; add the person here as a new athlete."
   }
 }

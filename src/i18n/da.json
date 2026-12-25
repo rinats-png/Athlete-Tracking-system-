@@ -264,8 +264,12 @@
       "assessment": "Testrunde",
       "biometric": "Biometrisk post",
       "profile": "Profil",
-      "file": "Fil"
-    }
+      "file": "Fil",
+      "testDay": "Testdag",
+      "entry": "Post"
+    },
+    "repaired": "Umulige tal er fjernet, alt andet er bevaret. Indtast dem igen:",
+    "setAside": "Intet er slettet: de oprindelige værdier er lagt til side på denne enhed."
   },
   "tests": {
     "title": "Testkatalog",
@@ -553,7 +557,8 @@
     "future": "Datoen ligger i fremtiden",
     "noBodyWeight": "Relativ styrke kan ikke beregnes uden kropsvægt.",
     "repsUnreliable": "Over {{limit}} gentagelser varierer 1RM-estimatet betydeligt.",
-    "deviceRequired": "I denne test afhænger resultatet af apparatet. Notér, hvad der blev brugt — ellers er værdien ikke sammenlignelig senere."
+    "deviceRequired": "I denne test afhænger resultatet af apparatet. Notér, hvad der blev brugt — ellers er værdien ikke sammenlignelig senere.",
+    "notANumber": "Indtast et tal, for eksempel {{example}}"
   },
   "attempts": {
     "title": "Forsøg",
@@ -1932,7 +1937,7 @@
   "analytics": {
     "consent": {
       "title": "Vil du hjælpe os med at gøre KYDON bedre?",
-      "body": "Siger du ja, tæller vi, hvilke skærme du åbner, hvor længe du bliver, og hvilke funktioner du bruger. Aldrig dine måleværdier, aldrig dine sundhedsdata, ingen IP-adresse, ingen reklamer. Alt slettes efter 90 dage. Du kan ændre det i profilen når som helst.",
+      "body": "Siger du ja, tæller vi, hvilke skærme du åbner, hvor længe du bliver, og hvilke funktioner du bruger. Aldrig dine måleværdier, aldrig dine sundhedsdata, ingen IP-adresse, ingen reklamer. Du kan ændre det i profilen når som helst.",
       "yes": "Ja, gerne",
       "no": "Nej tak",
       "more": "Privatliv"
@@ -2143,5 +2148,9 @@
   "sheet": {
     "close": "Luk",
     "infoTitle": "Forklaring"
+  },
+  "sync": {
+    "conflictNameless": "Der ligger allerede en atlet fra denne konto på serveren, og her står noget andet. KYDON har intet overskrevet. Henter du atleten, erstatter den det, du har indtastet her i profil, noter og planer. Sundhedsoplysninger på denne enhed bliver.",
+    "conflictTakeServer": "Hent atlet fra serveren"
   }
 }

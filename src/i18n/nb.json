@@ -264,8 +264,12 @@
       "assessment": "Testøkt",
       "biometric": "Biometrisk oppføring",
       "profile": "Profil",
-      "file": "Fil"
-    }
+      "file": "Fil",
+      "testDay": "Testdag",
+      "entry": "Oppføring"
+    },
+    "repaired": "Umulige tall er fjernet, alt annet er beholdt. Legg dem inn på nytt:",
+    "setAside": "Ingenting er slettet: de opprinnelige verdiene er lagt til side på denne enheten."
   },
   "tests": {
     "title": "Testkatalog",
@@ -553,7 +557,8 @@
     "future": "Datoen ligger i framtiden",
     "noBodyWeight": "Relativ styrke kan ikke beregnes uten kroppsvekt.",
     "repsUnreliable": "Over {{limit}} repetisjoner varierer 1RM-estimatet betydelig.",
-    "deviceRequired": "For denne testen avhenger resultatet av apparatet. Noter hva som ble brukt — ellers er verdien ikke sammenlignbar senere."
+    "deviceRequired": "For denne testen avhenger resultatet av apparatet. Noter hva som ble brukt — ellers er verdien ikke sammenlignbar senere.",
+    "notANumber": "Skriv inn et tall, for eksempel {{example}}"
   },
   "attempts": {
     "title": "Forsøk",
@@ -1932,7 +1937,7 @@
   "analytics": {
     "consent": {
       "title": "Vil du hjelpe oss å gjøre KYDON bedre?",
-      "body": "Sier du ja, teller vi hvilke skjermer du åpner, hvor lenge du blir og hvilke funksjoner du bruker. Aldri måleverdiene dine, aldri helsedataene dine, ingen IP-adresse, ingen reklame. Alt slettes etter 90 dager. Du kan endre det i profilen når som helst.",
+      "body": "Sier du ja, teller vi hvilke skjermer du åpner, hvor lenge du blir og hvilke funksjoner du bruker. Aldri måleverdiene dine, aldri helsedataene dine, ingen IP-adresse, ingen reklame. Du kan endre det i profilen når som helst.",
       "yes": "Ja, gjerne",
       "no": "Nei takk",
       "more": "Personvern"
@@ -2143,5 +2148,9 @@
   "sheet": {
     "close": "Lukk",
     "infoTitle": "Forklaring"
+  },
+  "sync": {
+    "conflictNameless": "Det ligger allerede en utøver fra denne kontoen på serveren, og her står det noe annet. KYDON har ikke overskrevet noe. Henter du utøveren, erstatter den det du har skrevet inn her i profil, notater og planer. Helseopplysninger på denne enheten blir.",
+    "conflictTakeServer": "Hent utøver fra serveren"
   }
 }

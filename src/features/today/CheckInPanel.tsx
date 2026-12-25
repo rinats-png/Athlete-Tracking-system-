@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Sheet } from '@/components/ui/Sheet'
@@ -6,8 +6,12 @@ import { cn } from '@/lib/utils'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { checkinsOf, CHECKIN_FIELDS, type CheckinField } from '@/domain/checkin'
 import { entryOn, toDay } from '@/domain/diary'
+import { loadExtra } from '@/i18n'
 import { checkinShareEnabled } from '@/lib/checkinShare'
 import { publishCheckins, withdrawCheckins, type ShareResult } from '@/lib/supabase/checkinShare'
+
+// Nachgeladen samt Zusatztexten: Der Hinweis ist selten, das Startpaket trägt ihn nicht mit.
+const StoreOwnerNotice = lazy(() => Promise.all([import('@/features/shared/StoreOwnerNotice'), loadExtra()]).then(([m]) => ({ default: m.StoreOwnerNotice })))
 
 /**
  * Der 15-Sekunden-Check-in (Produktdoktrin §4, §32).
@@ -119,7 +123,12 @@ export function CheckInPanel({ className, autoOpen = false }: { className?: stri
                   <span>{t('checkin.share.label')}</span>
                 </label>
                 <p className="mt-1 text-[12.5px] leading-relaxed text-ink-secondary">{t('checkin.share.hint')}</p>
-                {shareNote && shareNote !== 'ok' && (
+                {shareNote === 'not_own_store' && (
+                  <Suspense fallback={null}>
+                    <StoreOwnerNotice />
+                  </Suspense>
+                )}
+                {shareNote && shareNote !== 'ok' && shareNote !== 'not_own_store' && (
                   <p role="status" className="mt-1 text-[12.5px] text-ink-secondary" data-testid="checkin-share-note">
                     {t(`checkin.share.note.${shareNote}`)}
                   </p>

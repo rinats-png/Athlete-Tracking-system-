@@ -264,8 +264,12 @@
       "assessment": "Bilan",
       "biometric": "Entrée biométrique",
       "profile": "Profil",
-      "file": "Fichier"
-    }
+      "file": "Fichier",
+      "testDay": "Journée de tests",
+      "entry": "Entrée"
+    },
+    "repaired": "Des nombres impossibles ont été retirés, tout le reste est conservé. Veuillez les saisir à nouveau :",
+    "setAside": "Rien n’a été supprimé : les valeurs d’origine sont mises de côté sur cet appareil."
   },
   "tests": {
     "title": "Catalogue de tests",
@@ -553,7 +557,8 @@
     "future": "La date est dans le futur",
     "noBodyWeight": "La force relative ne peut pas être calculée sans poids de corps.",
     "repsUnreliable": "Au-delà de {{limit}} répétitions, l'estimation du 1RM varie considérablement.",
-    "deviceRequired": "Pour ce test, le résultat dépend de l'appareil. Note lequel a été utilisé — sinon la valeur ne sera pas comparable plus tard."
+    "deviceRequired": "Pour ce test, le résultat dépend de l'appareil. Note lequel a été utilisé — sinon la valeur ne sera pas comparable plus tard.",
+    "notANumber": "Veuillez saisir un nombre, par exemple {{example}}"
   },
   "attempts": {
     "title": "Tentatives",
@@ -1932,7 +1937,7 @@
   "analytics": {
     "consent": {
       "title": "Nous aides-tu à améliorer KYDON ?",
-      "body": "Si tu acceptes, nous comptons les écrans que tu ouvres, le temps que tu y passes et les fonctions que tu utilises. Jamais tes mesures, jamais tes données de santé, pas d’adresse IP, pas de publicité. Tout est supprimé après 90 jours. Tu peux changer d’avis à tout moment dans le profil.",
+      "body": "Si tu acceptes, nous comptons les écrans que tu ouvres, le temps que tu y passes et les fonctions que tu utilises. Jamais tes mesures, jamais tes données de santé, pas d’adresse IP, pas de publicité. Tu peux changer d’avis à tout moment dans le profil.",
       "yes": "Oui, volontiers",
       "no": "Non, merci",
       "more": "Confidentialité"
@@ -2143,5 +2148,9 @@
   "sheet": {
     "close": "Fermer",
     "infoTitle": "Explication"
+  },
+  "sync": {
+    "conflictNameless": "Le serveur contient déjà un athlète de ce compte, et autre chose est saisi ici. KYDON n'a rien écrasé. Si tu le récupères, il remplace ce que tu as saisi ici dans le profil, les notes et les plans. Les données de santé de cet appareil sont conservées.",
+    "conflictTakeServer": "Récupérer l'athlète du serveur"
   }
 }

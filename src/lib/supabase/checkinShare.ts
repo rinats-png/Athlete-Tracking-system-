@@ -1,4 +1,6 @@
 import { getSupabase, isSupabaseConfigured } from './client'
+import { isProvenOwn } from '@/lib/store/storeOwner'
+import { readSyncState } from './syncState'
 import { sharedRows } from '@/lib/checkinShare'
 import type { CheckIn } from '@/domain/checkin'
 
@@ -10,7 +12,7 @@ import type { CheckIn } from '@/domain/checkin'
  * Check-in bleibt auf dem Gerät, und die Funktion sagt nur «nicht geklappt».
  */
 
-export type ShareResult = 'ok' | 'not_signed_in' | 'unavailable' | 'failed'
+export type ShareResult = 'ok' | 'not_signed_in' | 'unavailable' | 'failed' | 'not_own_store'
 
 async function client() {
   if (!isSupabaseConfigured()) return null
@@ -24,6 +26,8 @@ export async function publishCheckins(checkins: CheckIn[]): Promise<ShareResult>
   const { data } = await supabase.auth.getUser()
   const uid = data.user?.id
   if (!uid) return 'not_signed_in'
+  // Der Schalter steht im Bestand: Er gilt nicht für das Konto, das sich als Nächstes anmeldet.
+  if (!isProvenOwn(uid, readSyncState().pool)) return 'not_own_store'
   const rows = sharedRows(checkins).map((r) => ({ owner_id: uid, ...r, updated_at: new Date().toISOString() }))
   if (rows.length === 0) return 'ok'
   const { error } = await supabase.from('shared_checkins').upsert(rows, { onConflict: 'owner_id,day' })

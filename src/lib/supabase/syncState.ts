@@ -3,6 +3,8 @@
  * Supabase-Client, damit der Bestand ihn im Startpaket nutzen kann.
  */
 
+import { SYNC_USER_KEY } from '@/lib/store/teamOrigin'
+
 const STATE_KEY = 'kydon.sync.v1'
 
 export interface SyncState {
@@ -20,9 +22,13 @@ export interface SyncState {
    * (Kennung → Zeitpunkt). Bis dahin darf der Abgleich sie nicht zurückholen.
    */
   deleted: Record<string, string>
+  /** Hier vorhanden, im Konto ohne Grabstein verschwunden. Geht nicht von selbst wieder hinauf. */
+  gone: string[]
+  /** Anderswo gelöscht, hier ausdrücklich behalten: geht beim nächsten Abgleich wieder hinauf. */
+  kept: string[]
 }
 
-export const EMPTY: SyncState = { seen: {}, lastSyncedAt: null, seriesSyncedAt: null, conflicts: [], pool: null, deleted: {} }
+export const EMPTY: SyncState = { seen: {}, lastSyncedAt: null, seriesSyncedAt: null, conflicts: [], gone: [], kept: [], pool: null, deleted: {} }
 
 export function readSyncState(): SyncState {
   try {
@@ -34,6 +40,8 @@ export function readSyncState(): SyncState {
       lastSyncedAt: typeof parsed.lastSyncedAt === 'string' ? parsed.lastSyncedAt : null,
       seriesSyncedAt: typeof parsed.seriesSyncedAt === 'string' ? parsed.seriesSyncedAt : null,
       conflicts: Array.isArray(parsed.conflicts) ? parsed.conflicts.filter((c) => typeof c === 'string') : [],
+      gone: Array.isArray(parsed.gone) ? parsed.gone.filter((c) => typeof c === 'string') : [],
+      kept: Array.isArray(parsed.kept) ? parsed.kept.filter((c) => typeof c === 'string') : [],
       pool: typeof parsed.pool === 'string' ? parsed.pool : null,
       deleted:
         typeof parsed.deleted === 'object' && parsed.deleted
@@ -72,15 +80,7 @@ export function markAthleteDeleted(athleteId: string, at = new Date().toISOStrin
  * in dieses Konto wandern. Die Marke überlebt das Abmelden (der Bestand bleibt
  * ja liegen) und geht erst mit dem Räumen des Geräts (`wipeDevice`).
  */
-const OWNER_KEY = 'kydon.sync.user'
-
-export function readSyncOwner(): string | null {
-  try {
-    return localStorage.getItem(OWNER_KEY)
-  } catch {
-    return null
-  }
-}
+const OWNER_KEY = SYNC_USER_KEY
 
 export function writeSyncOwner(userId: string): void {
   try {

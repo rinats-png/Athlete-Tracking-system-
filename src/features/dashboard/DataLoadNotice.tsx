@@ -40,9 +40,10 @@ export function DataLoadNotice() {
     }
   }, [hasRejects])
 
-  if (!loadReport.migratedFrom && !loadReport.fromNewerVersion && !hasRejects) return null
+  const repaired = loadReport.repaired ?? []
+  if (!loadReport.migratedFrom && !loadReport.fromNewerVersion && !hasRejects && repaired.length === 0) return null
 
-  const critical = loadReport.fromNewerVersion || hasRejects
+  const critical = loadReport.fromNewerVersion || hasRejects || repaired.length > 0
   // Der Bereich ist das erste Glied der Art: «health.labs» gehört zu «health».
   const area = (kind: string) => {
     const head = kind.split('.')[0]
@@ -70,9 +71,22 @@ export function DataLoadNotice() {
           </Button>
         </div>
       )}
+      {repaired.length > 0 && (
+        <div data-testid="repaired-notice">
+          <p>{t('storage.repaired')}</p>
+          <ul className="mt-1 list-disc pl-4">
+            {repaired.slice(0, 5).map((entry, i) => (
+              <li key={i} className="break-words">
+                {[entry.where, `${entry.field}: ${entry.value}`].filter(Boolean).join(' · ')}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {hasRejects && (
         <div data-testid="rejected-notice">
           <p>{t('storage.rejected', { count: loadReport.rejected.length })}</p>
+          <p>{t('storage.setAside')}</p>
           <ul className="mt-1 list-disc pl-4">
             {loadReport.rejected.slice(0, LISTED).map((entry, i) => (
               <li key={`${entry.kind}-${entry.id}-${i}`}>

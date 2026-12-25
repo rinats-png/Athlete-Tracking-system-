@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { StoreOwnerNotice } from '@/features/shared/StoreOwnerNotice'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
+import { isBlankPlaceholder } from '@/lib/store/placeholder'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate } from '@/lib/format'
 import { isSupabaseConfigured } from '@/lib/supabase/client'
 import { currentUser } from '@/lib/supabase/auth'
-import { readSyncState, resolveWithLocal, syncOnce, type SyncReport } from '@/lib/supabase/sync'
+import { dropDocumentsOnServer, keepGone, readSyncState, resolveWithLocal, settleGone, syncOnce, type SyncReport } from '@/lib/supabase/sync'
 import { onSyncPreferenceChange, setSyncEnabled, syncEnabled, syncPausedAt } from '@/lib/supabase/syncPreference'
+import { FIRST_ID, isHealthMark, openDeletions } from '@/lib/store/deletions'
+import { teamOfStore } from '@/lib/store/teamOrigin'
 
 /**
  * Der Abgleich mit dem Konto.
@@ -20,7 +24,13 @@ import { onSyncPreferenceChange, setSyncEnabled, syncEnabled, syncPausedAt } fro
  * AUSSCHALTEN NUR MIT BLICK AUF DIE FOLGEN. Vor dem Ausschalten öffnet sich ein
  * Fenster, das sagt, was danach nicht mehr geht: keine Sicherung, kein zweites
  * Gerät, der Trainer sieht nur noch den alten Stand. Die Kopie auf dem Server
- * bleibt dabei liegen, wie sie ist — gelöscht wird sie nur mit dem Konto.
+ * bleibt dabei liegen, wie sie ist, bis sie ausdrücklich gelöscht wird.
+ *
+ * LÖSCHEN ist etwas anderes als Ausschalten und steht daneben: Es entfernt,
+ * was schon auf dem Server liegt.
+ *
+ * ABGEGLICHEN WIRD NUR, was belegt zu diesem Konto gehört. Steht das nicht
+ * fest, sagt StoreOwnerNotice, was zu tun ist, und nichts wird übertragen.
  *
  * KONFLIKTE WERDEN GEZEIGT, NICHT GELÖST. Wenn ein anderes Gerät denselben
  * Athleten geändert hat, schreibt die App nicht — sie sagt es. Beide Stände
@@ -32,7 +42,7 @@ import { onSyncPreferenceChange, setSyncEnabled, syncEnabled, syncPausedAt } fro
 export function SyncPanel() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { mode, store, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes, athletes } = useAppData()
+  const { mode, store, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes, athletes, deleteAthlete } = useAppData()
   const [enabled, setEnabled] = useState(syncEnabled)
   const [pausedAt, setPausedAt] = useState(syncPausedAt)
   const [signedIn, setSignedIn] = useState<boolean | null>(null)
@@ -41,6 +51,7 @@ export function SyncPanel() {
   const [state, setState] = useState(readSyncState)
   const [confirming, setConfirming] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
+  const [dropping, setDropping] = useState<'ask' | 'ok' | 'team' | 'blocked' | 'failed' | null>(null)
 
   useEffect(() => {
     let alive = true
@@ -75,21 +86,62 @@ export function SyncPanel() {
   // nie ab — Beispieldaten gehören in kein Konto.
   if (!isSupabaseConfigured() || mode === 'demo') return null
 
-  const run = async () => {
+  const run = async (take?: string) => {
     setBusy(true)
-    const outcome = await syncOnce(store, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes)
+    const outcome = await syncOnce(store, mergeAthletes, mergeSeriesRows, replacePool, take, dropAthletes)
     setBusy(false)
     setReport(outcome)
     setState(readSyncState())
   }
 
+  const waiting = state.pool ? openDeletions(state.pool, store).filter((m) => !isHealthMark(m)).length : 0
   const nameOf = (id: string) => athletes.find((a) => a.id === id)?.name || id
   const frozenAt = state.lastSyncedAt ? formatDate(state.lastSyncedAt, locale) : null
+  // Namenlos: Hochladen ersetzte einen ganzen Athleten durch fast nichts.
+  const isNameless = (id: string) => store.athletes.some((a) => a.id === id && isBlankPlaceholder(a))
+
+  const drop = signedIn === true && (
+    <div className="border-t border-line pt-2">
+      <Button type="button" size="sm" variant="ghost" className="-ml-3" disabled={busy} onClick={() => setDropping(dropping === 'ask' ? null : 'ask')}>
+        {t('serverErase.drop')}
+      </Button>
+      {dropping === 'ask' && (
+        <div role="alert" className="mt-1 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
+          <p>{t('serverErase.dropConfirm')}</p>
+          <Button
+            type="button"
+            size="sm"
+            variant="primary"
+            className="mt-2"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true)
+              const outcome = await dropDocumentsOnServer(store).catch(() => 'failed' as const)
+              setBusy(false)
+              setDropping(outcome)
+              setReport(null)
+              setState(readSyncState())
+              if (outcome === 'ok') setSyncEnabled(false)
+            }}
+          >
+            {t('serverErase.dropYes')}
+          </Button>
+        </div>
+      )}
+      {dropping && dropping !== 'ask' && (
+        <p role="status" className="text-[12px]" data-testid="sync-dropped">
+          {t(`serverErase.${dropping === 'ok' ? 'dropDone' : dropping === 'team' ? 'dropTeam' : dropping === 'blocked' ? 'blocked' : 'dropFailed'}`)}
+        </p>
+      )}
+    </div>
+  )
+
 
   return (
     <Panel id="sync" data-testid="sync-panel">
       <PanelHeader title={t('sync.title')} subtitle={t('sync.hint')} />
       <div className="space-y-3 px-4 py-4 text-[13px] leading-relaxed">
+        <StoreOwnerNotice onClaim={() => void run()} />
         {signedIn === false && <p className="text-ink-secondary">{t('sync.signedOut')}</p>}
 
         {!enabled ? (
@@ -104,6 +156,7 @@ export function SyncPanel() {
               variant="primary"
               onClick={() => {
                 setSyncEnabled(true)
+                setDropping(null)
                 setReport(null)
               }}
             >
@@ -119,41 +172,76 @@ export function SyncPanel() {
             </p>
             <p className="text-[12px] text-ink-muted">{t('sync.auto')}</p>
 
-            {report?.reason === 'offline' && <p className="text-ink-secondary">{t('sync.offline')}</p>}
             {report?.reason === 'newer_version' && <p className="text-ink-secondary">{t('storage.newerTitle')}</p>}
-            {report?.reason === 'other_account' && <p className="text-ink-secondary">{t('syncAttention.otherAccount')}</p>}
+            {waiting > 0 && <p className="text-ink-secondary" data-testid="sync-deletions">{t('serverErase.syncPending', { count: waiting })}</p>}
+
+            {report?.reason === 'offline' && <p className="text-ink-secondary">{t('sync.offline')}</p>}
+            {(report?.reason === 'unknown_store' || report?.reason === 'foreign' || report?.reason === 'team') && (
+              <p role="status" className="text-warning">{t('storeOwner.nothingSent')}</p>
+            )}
+            {report?.reason === 'unsaved' && <p role="status" data-testid="sync-unsaved" className="text-warning">{t('serverErase.unsaved')}</p>}
             {report && report.reason == null && (
               <p className="text-ink-secondary">
                 {t('sync.result', { pushed: report.pushed, pulled: report.pulled, series: report.seriesPushed + report.seriesPulled })}
+                {report.erased > 0 && ` ${t('serverErase.done', { count: report.erased })}`}
               </p>
             )}
+
+            {(report?.refused.length ?? 0) > 0 && (
+              <p role="status" className="text-warning" data-testid="sync-refused">{t('serverErase.refused', { names: report!.refused.map((id) => (isNameless(id) ? t('storeOwner.unnamed') : nameOf(id))).join(', ') })}</p>
+            )}
+
+            {state.gone.filter((id) => athletes.some((a) => a.id === id)).map((id) => (
+              <div key={id} data-testid="sync-gone" className="border-l-2 border-warning bg-warning/10 px-3 py-2">
+                <p className="font-medium">{t('serverErase.goneTitle')} — {nameOf(id)}</p>
+                <p className="mt-1 text-[12px] leading-relaxed">{t('serverErase.goneBody')}</p>
+                {athletes.length < 2 && <p className="mt-1 text-[12px] leading-relaxed">{t('serverErase.goneLast')}</p>}
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {athletes.length > 1 && (
+                    <Button type="button" size="sm" variant="outline" onClick={() => { deleteAthlete(id); settleGone(id); setState(readSyncState()) }}>
+                      {t('serverErase.goneDelete')}
+                    </Button>
+                  )}
+                  {/* Im Team löscht nur der Inhaber endgültig; wieder hochladen darf es dort niemand sonst. */}
+                  {teamOfStore() == null && (
+                    <Button type="button" size="sm" variant="ghost" onClick={async () => { keepGone(id); await run() }}>
+                      {t('serverErase.goneKeep')}
+                    </Button>
+                  )}
+                </div>
+              </div>
+            ))}
 
             {state.conflicts.map((id) => (
               <div key={id} className="border-l-2 border-warning bg-warning/10 px-3 py-2">
                 <p className="font-medium">
-                  {t('sync.conflictTitle')} — {nameOf(id)}
+                  {t('sync.conflictTitle')}{isNameless(id) ? '' : ` — ${nameOf(id)}`}
                 </p>
-                <p className="mt-1 text-[12px] leading-relaxed">{t('sync.conflictBody')}</p>
-                <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
-                  {t('sync.conflictExplain')}
-                </p>
+                <p className="mt-1 text-[12px] leading-relaxed">{t(isNameless(id) ? 'sync.conflictNameless' : 'sync.conflictBody')}</p>
+                {!isNameless(id) && id === FIRST_ID && <p className="mt-1 text-[12px] font-medium leading-relaxed" data-testid="sync-other-person">{t('serverErase.otherPerson')}</p>}
+                {!isNameless(id) && (
+                  <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
+                    {t('sync.conflictExplain')}
+                  </p>
+                )}
                 <Button
                   type="button"
                   size="sm"
                   variant="outline"
                   className="mt-2"
                   onClick={async () => {
+                    if (isNameless(id)) return run(id)
                     await resolveWithLocal(id)
                     await run()
                   }}
                 >
-                  {t('sync.conflictKeepLocal')}
+                  {t(isNameless(id) ? 'sync.conflictTakeServer' : 'sync.conflictKeepLocal')}
                 </Button>
               </div>
             ))}
 
             <div className="flex flex-wrap gap-2">
-              <Button type="button" size="sm" variant="outline" disabled={busy || signedIn === false} onClick={run}>
+              <Button type="button" size="sm" variant="outline" disabled={busy || signedIn === false} onClick={() => run()}>
                 {busy ? t('sync.working') : t('sync.now')}
               </Button>
               <Button type="button" size="sm" variant="ghost" onClick={() => setConfirming(true)}>
@@ -161,8 +249,11 @@ export function SyncPanel() {
               </Button>
             </div>
             <p className="text-[12px] text-ink-muted">{t('sync.whatLeaves')}</p>
+            <p className="text-[12px] text-ink-muted">{t('serverErase.offKeeps')}</p>
           </>
         )}
+
+        {drop}
       </div>
 
       {confirming && (

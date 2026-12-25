@@ -1,3 +1,4 @@
+import { NumberInput } from '@/components/ui/NumberInput'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -87,8 +88,8 @@ function Exercises({ block, session, onResult }: { block: import('@/lib/store/lo
       )}
       {picked && (
         <div className="mt-2 grid grid-cols-3 gap-3">
-          <label className="block text-[13px]"><span className="label-tag">{t('own.ex.sets')}</span><input type="number" min={1} max={20} value={sets} onChange={(e) => setSets(e.target.value)} data-testid={`own-ex-sets-${session.id}`} className={field} /></label>
-          <label className="block text-[13px]"><span className="label-tag">{t('own.ex.reps')}</span><input type="number" min={1} max={100} value={reps} onChange={(e) => setReps(e.target.value)} data-testid={`own-ex-reps-${session.id}`} className={field} /></label>
+          <label className="block text-[13px]"><span className="label-tag">{t('own.ex.sets')}</span><NumberInput whole strict min={1} max={20} value={sets === '' ? null : Number(sets)} onValue={(v) => setSets(v == null ? '' : String(v))} data-testid={`own-ex-sets-${session.id}`} className={field} /></label>
+          <label className="block text-[13px]"><span className="label-tag">{t('own.ex.reps')}</span><NumberInput whole strict min={1} max={100} value={reps === '' ? null : Number(reps)} onValue={(v) => setReps(v == null ? '' : String(v))} data-testid={`own-ex-reps-${session.id}`} className={field} /></label>
           <label className="block text-[13px]"><span className="label-tag">{t('own.ex.load')}</span><input value={load} maxLength={30} onChange={(e) => setLoad(e.target.value)} data-testid={`own-ex-load-${session.id}`} className={field} /></label>
           <button type="button" data-testid={`own-ex-add-${session.id}`} onClick={() => { onResult(addExercise(block, session.id, { exerciseKey: picked.key, name: picked.name, sets: Number(sets), reps: reps ? Number(reps) : null, load }, now())); setPicked(null); setQuery(''); setReps(''); setLoad('') }} className="col-span-3 min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">{t('own.ex.add')}</button>
         </div>
@@ -134,7 +135,7 @@ export function OwnPlanScreen() {
         <Panel>
           <div className="space-y-4 px-4 py-4">
             <label className="block text-[13px]"><span className="label-tag">{t('own.name')}</span><input value={name} maxLength={60} onChange={(e) => setName(e.target.value)} data-testid="own-name" className={field} /></label>
-            <label className="block text-[13px]"><span className="label-tag">{t('own.weeks')}</span><input type="number" min={1} max={26} value={weeks} onChange={(e) => setWeeks(Number(e.target.value))} data-testid="own-weeks" className={field} /></label>
+            <label className="block text-[13px]"><span className="label-tag">{t('own.weeks')}</span><NumberInput whole strict required min={1} max={26} value={weeks} onValue={(v) => v != null && setWeeks(v)} data-testid="own-weeks" className={field} /></label>
             <label className="block text-[13px]"><span className="label-tag">{t('plan.phase.label')}</span>
               <select value={phase} onChange={(e) => setPhase(e.target.value as Phase)} data-testid="own-phase" className={field}>{PHASES.map((p) => <option key={p} value={p}>{t(`plan.phase.${p}`)}</option>)}</select>
             </label>
@@ -182,10 +183,10 @@ export function OwnPlanScreen() {
             <label className="block text-[13px]"><span className="label-tag">{block.rotation ? t('own.slotLabel') : t('own.day')}</span>
               <select value={day} onChange={(e) => setDay(Number(e.target.value))} data-testid="own-day" className={field}>{[1, 2, 3, 4, 5, 6, 7].map((n) => <option key={n} value={n}>{slot(n)}</option>)}</select>
             </label>
-            <label className="block text-[13px]"><span className="label-tag">{t('own.fromWeek')}</span><input type="number" min={1} max={block.weeks} value={from} onChange={(e) => setFrom(Number(e.target.value))} data-testid="own-from" className={field} /></label>
-            <label className="block text-[13px]"><span className="label-tag">{t('own.toWeek')}</span><input type="number" min={1} max={block.weeks} value={to ?? ''} placeholder={String(block.weeks)} onChange={(e) => setTo(e.target.value === '' ? null : Number(e.target.value))} data-testid="own-to" className={field} /></label>
+            <label className="block text-[13px]"><span className="label-tag">{t('own.fromWeek')}</span><NumberInput whole strict required min={1} max={block.weeks} value={from} onValue={(v) => v != null && setFrom(v)} data-testid="own-from" className={field} /></label>
+            <label className="block text-[13px]"><span className="label-tag">{t('own.toWeek')}</span><NumberInput whole strict min={1} max={block.weeks} value={to} onValue={setTo} placeholder={String(block.weeks)} data-testid="own-to" className={field} /></label>
           </div>
-          <label className="block text-[13px]"><span className="label-tag">{t('own.minutes')}</span><input type="number" min={1} max={600} value={minutes} onChange={(e) => setMinutes(e.target.value)} data-testid="own-minutes" className={field} /></label>
+          <label className="block text-[13px]"><span className="label-tag">{t('own.minutes')}</span><NumberInput whole strict min={1} max={600} value={minutes === '' ? null : Number(minutes)} onValue={(v) => setMinutes(v == null ? '' : String(v))} data-testid="own-minutes" className={field} /></label>
           <label className="block text-[13px]"><span className="label-tag">{t('own.noteLabel')}</span><input value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} data-testid="own-note" className={field} /></label>
           <button type="button" data-testid="own-add-button" onClick={() => apply(addOwnSession(block, { id: newId(), day, intent, title, note, minutes: minutes ? Number(minutes) : null, weekFrom: from, weekTo: to, highIntensity: false }, now()))} className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">
             {t('own.add')}
@@ -228,8 +229,8 @@ export function OwnPlanScreen() {
       <Panel className="mb-4" data-testid="own-copyweek">
         <PanelHeader title={t('own.copyWeek')} />
         <div className="flex flex-wrap items-end gap-3 px-4 pb-4">
-          <label className="text-[13px]"><span className="label-tag">{t('own.copyFrom')}</span><input type="number" min={1} max={block.weeks} value={copyFrom} onChange={(e) => setCopyFrom(Number(e.target.value))} data-testid="own-copy-from" className={cn(field, 'w-24')} /></label>
-          <label className="text-[13px]"><span className="label-tag">{t('own.copyTo')}</span><input type="number" min={1} max={block.weeks} value={copyTo} onChange={(e) => setCopyTo(Number(e.target.value))} data-testid="own-copy-to" className={cn(field, 'w-24')} /></label>
+          <label className="text-[13px]"><span className="label-tag">{t('own.copyFrom')}</span><NumberInput whole strict required min={1} max={block.weeks} value={copyFrom} onValue={(v) => v != null && setCopyFrom(v)} data-testid="own-copy-from" className={cn(field, 'w-24')} /></label>
+          <label className="text-[13px]"><span className="label-tag">{t('own.copyTo')}</span><NumberInput whole strict required min={1} max={block.weeks} value={copyTo} onValue={(v) => v != null && setCopyTo(v)} data-testid="own-copy-to" className={cn(field, 'w-24')} /></label>
           <button type="button" data-testid="own-copy-button" disabled={copyFrom === copyTo || copyFrom < 1 || copyTo < 1 || copyFrom > block.weeks || copyTo > block.weeks} onClick={() => { const r = copyWeek(block, copyFrom, copyTo, newId, now()); if (r.copied > 0) saveTrainingBlock(r.block); setMessage(t('own.copied', { copied: r.copied, skipped: r.skipped })) }} className="min-h-11 rounded-pill border border-accent px-5 text-[13px] font-semibold text-accent-text disabled:opacity-45">
             {t('own.copy')}
           </button>

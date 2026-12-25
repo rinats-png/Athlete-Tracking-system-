@@ -1,4 +1,6 @@
 import { getSupabase, isSupabaseConfigured } from './client'
+import { isProvenOwn } from '@/lib/store/storeOwner'
+import { readSyncState } from './syncState'
 import type { HealthKeys } from '@/lib/health/crypto'
 import {
   generateEnvelopeKeys,
@@ -11,6 +13,7 @@ import {
   unwrapPrivateKey,
   wrapPrivateKey,
 } from '@/lib/health/envelope'
+import { hasConsent } from '@/domain/health'
 import { readSharePayload, sharePayload, type SharePayload } from '@/lib/health/share'
 import type { HealthCategory } from '@/lib/store/schema'
 import type { StoredHealth } from '@/lib/store/localStore'
@@ -35,7 +38,7 @@ import type { StoredHealth } from '@/lib/store/localStore'
 
 export type ShareOutcome =
   | { ok: true }
-  | { ok: false; reason: 'unavailable' | 'not_signed_in' | 'no_envelope' | 'no_coach_key' | 'failed' }
+  | { ok: false; reason: 'unavailable' | 'not_signed_in' | 'no_envelope' | 'no_coach_key' | 'failed' | 'not_own_store' }
 
 async function userId(): Promise<string | null> {
   if (!isSupabaseConfigured()) return null
@@ -122,6 +125,10 @@ export async function shareCategory(
   if (!uid) return { ok: false, reason: isSupabaseConfigured() ? 'not_signed_in' : 'unavailable' }
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, reason: 'unavailable' }
+
+  // Freigegeben wird nur, was belegt zu diesem Konto gehört und wofür eine Einwilligung gilt.
+  if (!isProvenOwn(uid, readSyncState().pool)) return { ok: false, reason: 'not_own_store' }
+  if (!hasConsent(health, category)) return { ok: false, reason: 'failed' }
 
   const { data: coachKey } = await supabase.rpc('envelope_public_of', { p_coach_id: coachId })
   if (typeof coachKey !== 'string' || !coachKey) return { ok: false, reason: 'no_coach_key' }

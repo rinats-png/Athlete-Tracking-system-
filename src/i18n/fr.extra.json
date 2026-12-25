@@ -650,7 +650,7 @@
     "importFailed": "Le fichier n'a pas pu être lu.",
     "loadDemo": "Charger les données de démo",
     "reset": "Supprimer toutes les données",
-    "resetConfirm": "Vraiment tout supprimer ?",
+    "resetConfirm": "Vraiment tout supprimer ? Cela vide seulement cet appareil. Ce qui se trouve sur le serveur y reste et revient avec « Synchroniser maintenant » ; ce que tu as supprimé une à une ne revient pas. Tu supprimes la copie du serveur sous « Synchronisation ».",
     "resetYes": "Oui, supprimer",
     "importError": {
       "invalid_json": "Le fichier n'est pas un JSON valide. Choisis le fichier d'export non modifié.",
@@ -1150,14 +1150,14 @@
     "consent": {
       "title": "Consentement",
       "subtitle": "Version {{version}}",
-      "intro": "Pour chaque catégorie séparément, jamais en bloc. Sans coche, la catégorie n'est pas là — elle n'est pas grisée. Tu peux retirer chaque consentement ; le retrait supprime immédiatement les entrées de cette catégorie.",
+      "intro": "Pour chaque catégorie séparément, jamais en bloc. Sans coche, la catégorie n'est pas là — elle n'est pas grisée. Tu peux retirer chaque consentement. Le retrait met fin à l’utilisation de cette catégorie et supprime ses entrées : tout de suite sur cet appareil, et dans ta seconde copie sur le serveur dès que la connexion et la phrase sont là.",
       "granted": "Donné le {{date}}",
       "missing": "Non donné",
-      "withdrawn": "Retiré — les entrées ont été supprimées",
+      "withdrawn": "Retiré. Les nouvelles entrées de cette catégorie ne sont ni enregistrées ni transférées.",
       "outdated": "Le texte a changé. Merci de consentir à nouveau.",
       "grant": "Consentir",
       "withdraw": "Retirer",
-      "confirm": "Cela supprime définitivement {{count}} entrées de cette catégorie. Un export préalable est ta seule copie.",
+      "confirm": "Après le retrait, KYDON ne peut plus traiter cette catégorie. {{count}} entrées sur cet appareil sont supprimées tout de suite. KYDON les supprime ensuite aussi dans ta seconde copie sur le serveur et retire les copies de cette catégorie visibles par des entraîneurs. S’il manque la connexion ou la phrase, cela se fait plus tard ; d’ici là, une note reste affichée ici. Si tu veux garder les entrées, exporte-les avant.",
       "confirmYes": "Retirer et supprimer",
       "local": "Ces données restent sur ton appareil. Elles ne rejoignent la copie de sécurité que chiffrées de bout en bout avec ta phrase — sans la phrase, rien ne quitte cet appareil. Ton export les contient intégralement."
     },
@@ -1358,9 +1358,17 @@
       "resetConfirm": "Une nouvelle phrase est générée, tout est rechiffré sur cet appareil et l'ancienne copie est remplacée. Les données sur d'autres appareils que tu ne peux plus déverrouiller seront perdues.",
       "resetYes": "Générer une nouvelle phrase",
       "drop": "Supprimer la seconde copie",
-      "dropConfirm": "La seconde copie chiffrée est entièrement retirée du serveur, avec le sel et la valeur de contrôle. Tes données sur cet appareil restent intactes.",
+      "dropConfirm": "La seconde copie chiffrée est entièrement supprimée du serveur, avec le sel, la valeur de contrôle et toutes les copies destinées aux entraîneurs. Tu la retires en même temps : le serveur n’accepte plus rien d’aucun appareil jusqu’à ce que tu crées une nouvelle clé. Tes données sur cet appareil restent intactes.",
       "dropYes": "Supprimer du serveur",
-      "failed": "Cela n'a pas fonctionné. Réessaie."
+      "failed": "Cela n'a pas fonctionné. Réessaie.",
+      "unknownStore": "Pas encore possible : on ne sait pas si les données de cet appareil appartiennent à ton compte. Rien n’a été transféré. Ce que tu peux faire est indiqué ci-dessus.",
+      "team": "Cet appareil contient les données d’une équipe. Les données de santé ne sont pas synchronisées ici ; rien n’a été transmis.",
+      "foreign": "Les données de cet appareil appartiennent à un autre compte. Rien n’a été transféré.",
+      "withheld": "{{count}} entrées sans consentement valide sont restées sur cet appareil.",
+      "withdrawn": "La seconde copie est bloquée sur le serveur. Lis la note ci-dessus, puis crée la clé à nouveau.",
+      "withdrawnSince": "Tu as supprimé et retiré la seconde copie le {{date}}. Depuis, le serveur n’accepte plus rien. Une nouvelle clé l’autorise à nouveau.",
+      "lockedSince": "{{name}} : la seconde copie de cette personne est bloquée sur le serveur depuis le {{date}}. Ses entrées restent sur cet appareil.",
+      "lockedSinceAll": "La seconde copie est bloquée sur le serveur depuis le {{date}}. Toutes les entrées restent sur cet appareil."
     },
     "poses": {
       "frontRelaxed": "Face, détendu",
@@ -5090,5 +5098,45 @@
       "lossNoise": "Perte de vitesse dans l'erreur de mesure (±{{band}})",
       "velocity": "m/s, non vérifié : {{values}}"
     }
+  },
+  "storeOwner": {
+    "title": "Ces données ne sont pas transférées",
+    "unknown": "Cet appareil contient des données dont on ne sait pas à quel compte elles appartiennent. Rien n’a été transféré et les données restent ici. Si ce sont les tiennes : exporte-les dans ton profil, puis réimporte le fichier au même endroit. Tu pourras ensuite les confirmer.",
+    "claimable": "Ces données ont été importées depuis un fichier, ou un autre compte s’est connecté ici après toi et a pu ajouter quelque chose. Rien n’a été transféré. Vérifie les entrées et confirme seulement si toutes ces données sont les tiennes ou si tu as le droit de les gérer. La confirmation seule ne transfère rien.",
+    "foreign": "Les données de cet appareil appartiennent à un autre compte. Elles restent ici et ne vont pas dans le tien. Seule une personne connectée à l’autre compte peut les synchroniser. Pour tes propres données, utilise de préférence un autre appareil. Ne vide celui-ci qu’une fois que l’autre personne s’est connectée ici et a exporté ses données dans le profil : elles sont perdues ici lorsque tu le vides.",
+    "team": "Cet appareil contient encore les données d’une équipe dans laquelle tu ne travailles pas actuellement. Elles restent ici et ne vont pas dans ton compte.",
+    "names": "Présent ici : {{names}}",
+    "unnamed": "sans nom",
+    "confirm": "Oui, ce sont mes données",
+    "nothingSent": "Rien n’a été transféré."
+  },
+  "serverErase": {
+    "pending": "Pas encore supprimé sur le serveur : {{count}}.",
+    "locked": "Pour cela, cet appareil a besoin de ta phrase. Déverrouille la seconde copie et KYDON supprime de lui-même.",
+    "offline": "Le serveur ne l’a pas encore confirmé. KYDON réessaie quand tu ouvres cette rubrique.",
+    "blocked": "Il n’est pas certain que les données de cet appareil appartiennent à ton compte. Rien n’a été supprimé sur le serveur.",
+    "retry": "Réessayer",
+    "done": "Supprimé sur le serveur : {{count}}.",
+    "shares": "Les copies de ces catégories pour les entraîneurs ont été retirées. Si tu veux continuer à les partager, partage-les à nouveau.",
+    "wipe": "Pas encore supprimé sur le serveur : {{count}}. Synchronise d’abord, sinon ces entrées y restent.",
+    "person": "À la prochaine synchronisation, cette personne est aussi supprimée sur le serveur, avec ses données de santé. Dans une équipe, seul le titulaire peut le faire.",
+    "syncPending": "À la prochaine synchronisation seront supprimés sur le serveur : {{count}}.",
+    "goneTitle": "Supprimé sur un autre appareil",
+    "goneBody": "Cette personne a été supprimée sur le serveur, mais elle est encore ici. KYDON n’a rien renvoyé.",
+    "goneLast": "C’est la seule personne sur cet appareil. « Supprimer toutes les données » la retire.",
+    "goneKeep": "Garder et renvoyer",
+    "goneDelete": "Supprimer ici aussi",
+    "offKeeps": "Désactiver met fin au transfert. Ce qui se trouve déjà sur le serveur y reste jusqu’à ce que tu le supprimes.",
+    "drop": "Supprimer la copie du serveur",
+    "dropConfirm": "Sont supprimés du serveur les profils, mesures, journal, séances, décisions, check-ins partagés et repas de ton compte. La synchronisation est désactivée. Tout reste sur cet appareil. La seconde copie chiffrée de tes données de santé se supprime dans la rubrique santé.",
+    "dropYes": "Supprimer du serveur",
+    "dropDone": "La copie du serveur est supprimée.",
+    "dropTeam": "Impossible tant qu’une équipe travaille avec ces données.",
+    "dropFailed": "Cela n'a pas fonctionné. Réessaie.",
+    "unsupported": "Le serveur ne sait pas encore supprimer des entrées de santé une à une. Rien de tout cela n’est supprimé sur le serveur. KYDON le fera dès que ce sera possible.",
+    "refused": "Non repris : {{names}}. Le serveur a refusé la modification. Rien n’y change ; ta modification reste sur cet appareil.",
+    "unclear": "KYDON s’est arrêté : le serveur contient peut-être, sous le même identifiant, les données de santé d’une autre personne. Tant que ce n’est pas clair, rien n’est transmis ni supprimé pour cette personne. S’il s’agit de la même personne, saisis le même nom sur les deux appareils, synchronise dans le profil et réponds à la question. Sinon, ajoute la personne ici comme nouvel athlète.",
+    "unsaved": "Arrêté : les données de cet appareil ne sont pas encore dans ton compte, et le passage à l’équipe les remplacerait. Quitte l’équipe, synchronise, puis rejoins-la. Ou exporte tes données, puis supprime-les ici.",
+    "otherPerson": "Attention : sous cet identifiant, le serveur contient peut-être une autre personne. N’envoie que s’il s’agit de la même : son profil sur le serveur est remplacé, le journal et les séances des deux côtés sont réunis. Sinon, n’envoie rien et ajoute la personne ici comme nouvel athlète."
   }
 }

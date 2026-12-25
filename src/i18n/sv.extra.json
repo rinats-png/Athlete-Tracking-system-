@@ -650,7 +650,7 @@
     "importFailed": "Filen kunde inte läsas.",
     "loadDemo": "Ladda demodata",
     "reset": "Radera alla data",
-    "resetConfirm": "Verkligen radera allt?",
+    "resetConfirm": "Verkligen radera allt? Det tömmer bara den här enheten. Det som finns på servern ligger kvar där och kommer tillbaka med ”Synkronisera nu”; det du har raderat en och en gör det inte. Kopian på servern raderar du under ”Synkronisering”.",
     "resetYes": "Ja, radera",
     "importError": {
       "invalid_json": "Filen är inte giltig JSON. Välj den oförändrade exportfilen.",
@@ -1150,14 +1150,14 @@
     "consent": {
       "title": "Samtycke",
       "subtitle": "Version {{version}}",
-      "intro": "För varje kategori separat, aldrig samlat. Utan bock finns kategorin inte — den är inte nedtonad. Du kan återkalla varje enskilt; återkallelsen raderar kategorins poster omedelbart.",
+      "intro": "För varje kategori separat, aldrig samlat. Utan bock finns kategorin inte — den är inte nedtonad. Du kan återkalla varje enskilt. Återkallelsen avslutar användningen av kategorin och raderar dess poster: på den här enheten omedelbart, i din andrakopia på servern så snart anslutning och fras finns.",
       "granted": "Lämnat den {{date}}",
       "missing": "Inte lämnat",
-      "withdrawn": "Återkallat — posterna raderades",
+      "withdrawn": "Återkallat. Nya poster i den här kategorin varken sparas eller överförs.",
       "outdated": "Texten har ändrats. Samtyck på nytt.",
       "grant": "Samtyck",
       "withdraw": "Återkalla",
-      "confirm": "Därmed raderas {{count}} poster i den här kategorin slutgiltigt. Exporten dessförinnan är din enda kopia.",
+      "confirm": "Efter återkallelsen får KYDON inte längre behandla den här kategorin. {{count}} poster på den här enheten raderas omedelbart. Därefter raderar KYDON dem även i din andrakopia på servern och tar bort kopior av kategorin som tränare kan se. Saknas anslutningen eller frasen sker det senare; tills dess står ett meddelande här. Vill du behålla posterna, exportera dem först.",
       "confirmYes": "Återkalla och radera",
       "local": "De här uppgifterna stannar på din enhet. De når andrakopian bara totalsträckskrypterade med din fras — utan frasen lämnar ingenting den här enheten. Din export innehåller dem fullständigt."
     },
@@ -1358,9 +1358,17 @@
       "resetConfirm": "En ny fras skapas, allt på den här enheten krypteras om och den gamla kopian ersätts. Uppgifter på andra enheter som du inte längre kan låsa upp går förlorade.",
       "resetYes": "Skapa en ny fras",
       "drop": "Radera andrakopian",
-      "dropConfirm": "Den krypterade andrakopian tas bort helt från servern, tillsammans med salt och kontrollvärde. Dina uppgifter på den här enheten rörs inte.",
+      "dropConfirm": "Den krypterade andrakopian raderas helt från servern, tillsammans med salt, kontrollvärde och alla kopior till tränare. Samtidigt återkallar du den: servern tar inte emot något mer från någon enhet förrän du skapar en ny nyckel. Dina uppgifter på den här enheten rörs inte.",
       "dropYes": "Radera från servern",
-      "failed": "Det gick inte. Försök igen."
+      "failed": "Det gick inte. Försök igen.",
+      "unknownStore": "Inte möjligt än: det är oklart om uppgifterna på den här enheten hör till ditt konto. Inget har överförts. Ovan står vad du kan göra.",
+      "team": "Den här enheten innehåller ett lags data. Hälsouppgifter synkroniseras inte här; ingenting har överförts.",
+      "foreign": "Uppgifterna på den här enheten hör till ett annat konto. Inget har överförts.",
+      "withheld": "{{count}} poster utan giltigt samtycke har stannat på den här enheten.",
+      "withdrawn": "Andrakopian är spärrad på servern. Läs meddelandet ovan och skapa sedan nyckeln igen.",
+      "withdrawnSince": "Du raderade och återkallade andrakopian {{date}}. Sedan dess tar servern inte emot något. Med en ny nyckel tillåter du den igen.",
+      "lockedSince": "{{name}}: Personens andrakopia har varit spärrad på servern sedan {{date}}. Posterna finns kvar på den här enheten.",
+      "lockedSinceAll": "Andrakopian har varit spärrad på servern sedan {{date}}. Alla poster finns kvar på den här enheten."
     },
     "poses": {
       "frontRelaxed": "Framifrån, avslappnad",
@@ -5090,5 +5098,45 @@
       "lossNoise": "Hastighetsförlust inom mätfelet (±{{band}})",
       "velocity": "m/s, ej kontrollerat: {{values}}"
     }
+  },
+  "storeOwner": {
+    "title": "De här uppgifterna överförs inte",
+    "unknown": "På den här enheten finns uppgifter och det är oklart vilket konto de hör till. Inget har överförts och uppgifterna ligger kvar här. Är de dina: exportera dem i profilen och importera filen på samma ställe igen. Därefter kan du bekräfta dem.",
+    "claimable": "De här uppgifterna har importerats från en fil, eller så har ett annat konto varit inloggat här efter dig och kan ha lagt till något. Inget har överförts. Gå igenom posterna och bekräfta bara om allt är dina uppgifter eller om du får hantera dem. Bekräftelsen överför inget i sig.",
+    "foreign": "Uppgifterna på den här enheten hör till ett annat konto. De ligger kvar här och hamnar inte i ditt. Bara den som loggar in med det andra kontot kan synka dem. Använd helst en annan enhet för egna uppgifter. Töm den här först när den andra personen har loggat in här och exporterat sina uppgifter i profilen: när enheten töms går de förlorade här.",
+    "team": "På den här enheten ligger fortfarande uppgifterna från ett team som du inte arbetar i just nu. De ligger kvar här och hamnar inte i ditt konto.",
+    "names": "Här finns: {{names}}",
+    "unnamed": "utan namn",
+    "confirm": "Ja, det är mina uppgifter",
+    "nothingSent": "Inget har överförts."
+  },
+  "serverErase": {
+    "pending": "Ännu inte raderat på servern: {{count}}.",
+    "locked": "För det behöver den här enheten din fras. Lås upp andrakopian så raderar KYDON av sig själv.",
+    "offline": "Servern har inte bekräftat det ännu. KYDON försöker igen när du öppnar det här området.",
+    "blocked": "Det är inte säkert att uppgifterna på den här enheten hör till ditt konto. Inget har raderats på servern.",
+    "retry": "Försök igen",
+    "done": "Raderat på servern: {{count}}.",
+    "shares": "Kopior av de här kategorierna för tränare har tagits bort. Vill du fortsätta dela dem, dela dem på nytt.",
+    "wipe": "Ännu inte raderat på servern: {{count}}. Synkronisera först, annars ligger posterna kvar där.",
+    "person": "Vid nästa synkronisering raderas personen även på servern, inklusive hälsouppgifter. I ett team kan bara ägaren göra det.",
+    "syncPending": "Vid nästa synkronisering raderas på servern: {{count}}.",
+    "goneTitle": "Raderad på en annan enhet",
+    "goneBody": "Personen har raderats på servern men finns kvar här. KYDON har inte laddat upp något igen.",
+    "goneLast": "Det är den enda personen på den här enheten. ”Radera alla data” tar bort personen.",
+    "goneKeep": "Behåll och ladda upp igen",
+    "goneDelete": "Radera även här",
+    "offKeeps": "När du stänger av upphör överföringen. Det som redan finns på servern ligger kvar där tills du raderar det.",
+    "drop": "Radera kopian på servern",
+    "dropConfirm": "Profiler, mätvärden, dagbok, pass, beslut, delade incheckningar och måltider i ditt konto raderas på servern. Synkroniseringen stängs av. På den här enheten finns allt kvar. Den krypterade andrakopian av dina hälsouppgifter raderar du i hälsoområdet.",
+    "dropYes": "Radera från servern",
+    "dropDone": "Kopian på servern är raderad.",
+    "dropTeam": "Det går inte så länge ett team arbetar med de här uppgifterna.",
+    "dropFailed": "Det gick inte. Försök igen.",
+    "unsupported": "Servern kan ännu inte radera enskilda hälsoposter. Inget av detta har raderats på servern. KYDON gör det så snart det går.",
+    "refused": "Inte övertaget: {{names}}. Servern avvisade ändringen. Där är allt oförändrat; din ändring finns kvar på den här enheten.",
+    "unclear": "KYDON har stoppat: servern har kanske en annan persons hälsouppgifter under samma kod. Tills det är klart överförs och raderas ingenting för den här personen. Är det samma person, ange samma namn på båda enheterna, synkronisera i profilen och svara på frågan där. Är det någon annan, lägg till personen här som ny atlet.",
+    "unsaved": "Stoppat: uppgifterna på den här enheten finns ännu inte i ditt konto, och bytet till teamet skulle ersätta dem. Lämna teamet, synkronisera och gå med igen. Eller exportera dina uppgifter och radera dem sedan här.",
+    "otherPerson": "Obs: servern har kanske en annan person under den här koden. Ladda bara upp om det är samma person: profilen på servern ersätts, och dagbok och pass från båda sidor förs samman. Är det någon annan, ladda inte upp utan lägg till personen här som ny atlet."
   }
 }

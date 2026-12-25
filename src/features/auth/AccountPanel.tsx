@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button'
 import { clearAccount, plansForRole, readAccount } from './account'
 import { deleteAccount, signOut } from '@/lib/supabase/auth'
 import { clearSyncState } from '@/lib/supabase/sync'
+import { countDeletions } from '@/lib/store/deletions'
 import { wipeDevice } from '@/lib/store/wipeDevice'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { openBillingPortal } from '@/lib/billing'
@@ -186,6 +187,7 @@ export function AccountPanel() {
           <div className="panel mt-3 space-y-3 border border-line p-3" role="alertdialog" aria-live="polite">
             <p className="text-[13px] font-semibold">{t('auth.wipeConfirmTitle')}</p>
             <p className="text-[12px] text-ink-secondary">{t('auth.wipeConfirmBody')}</p>
+            {countDeletions() > 0 && <p className="text-[12px] text-warning">{t('serverErase.wipe', { count: countDeletions() })}</p>}
             <div className="flex flex-wrap gap-2">
               <Button
                 type="button"

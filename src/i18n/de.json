@@ -264,8 +264,12 @@
       "assessment": "Testtermin",
       "biometric": "Körperwert",
       "profile": "Profil",
-      "file": "Datei"
-    }
+      "file": "Datei",
+      "testDay": "Testtag",
+      "entry": "Eintrag"
+    },
+    "repaired": "Unmögliche Zahlen wurden entfernt, alles andere ist erhalten. Bitte nachtragen:",
+    "setAside": "Nichts davon ist gelöscht: Die ursprünglichen Werte liegen beiseite auf diesem Gerät."
   },
   "tests": {
     "title": "Testkatalog",
@@ -553,7 +557,8 @@
     "future": "Datum liegt in der Zukunft",
     "noBodyWeight": "Ohne Körpergewicht lässt sich die Relativkraft nicht berechnen.",
     "repsUnreliable": "Ab {{limit}} Wiederholungen streut die 1RM-Schätzung deutlich.",
-    "deviceRequired": "Bei diesem Test hängt das Ergebnis am Messgerät. Trage ein, womit gemessen wurde — sonst ist der Wert später nicht vergleichbar."
+    "deviceRequired": "Bei diesem Test hängt das Ergebnis am Messgerät. Trage ein, womit gemessen wurde — sonst ist der Wert später nicht vergleichbar.",
+    "notANumber": "Bitte eine Zahl eingeben, zum Beispiel {{example}}"
   },
   "attempts": {
     "title": "Versuche",
@@ -1932,7 +1937,7 @@
   "analytics": {
     "consent": {
       "title": "Hilfst du uns, KYDON besser zu machen?",
-      "body": "Mit deinem Ja zählen wir, welche Bildschirme du öffnest, wie lange du bleibst und welche Funktionen du nutzt. Nie deine Messwerte, nie deine Gesundheitsdaten, keine IP-Adresse, keine Werbung. Nach 90 Tagen wird alles gelöscht. Du kannst es im Profil jederzeit ändern.",
+      "body": "Mit deinem Ja zählen wir, welche Bildschirme du öffnest, wie lange du bleibst und welche Funktionen du nutzt. Nie deine Messwerte, nie deine Gesundheitsdaten, keine IP-Adresse, keine Werbung. Du kannst es im Profil jederzeit ändern.",
       "yes": "Ja, gerne",
       "no": "Nein, danke",
       "more": "Datenschutz"
@@ -2143,5 +2148,9 @@
   "sheet": {
     "close": "Schließen",
     "infoTitle": "Erklärung"
+  },
+  "sync": {
+    "conflictNameless": "Auf dem Server liegt schon ein Athlet dieses Kontos, hier steht etwas anderes. KYDON hat nichts überschrieben. Holst du ihn, ersetzt er, was du hier im Profil, in Notizen und Plänen eingetragen hast. Gesundheitsangaben auf diesem Gerät bleiben.",
+    "conflictTakeServer": "Athleten vom Server holen"
   }
 }

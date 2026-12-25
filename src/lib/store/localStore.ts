@@ -46,6 +46,9 @@ import {
   type ValidatedData,
   type ValidatedResult,
 } from './schema'
+import { clearQuarantine, flushQuarantine, setAsideEntries, snapshotQuarantine } from './quarantine'
+import { noteOpenWithdrawals } from './deletions'
+import { OWNER_KEY, forgetOwner, markImported, markTeamStore } from './teamOrigin'
 
 /**
  * Lokaler Speicher für den Gastmodus.
@@ -162,7 +165,7 @@ export function loadData(): LoadResult {
     parsedJson = JSON.parse(raw)
   } catch {
     const entry: QuarantineEntry = { kind: 'file', id: '-', reason: 'Kein gültiges JSON', raw }
-    quarantineLater([entry])
+    setAsideEntries([{ kind: entry.kind, id: entry.id, athleteId: null, path: '', reason: entry.reason, raw }])
     return {
       data: emptyData(),
       report: { ...emptyReport(), rejected: [{ kind: entry.kind, id: entry.id, reason: entry.reason }], quarantine: [entry] },
@@ -177,7 +180,9 @@ export function loadData(): LoadResult {
   const parsed = parseStoredData(parsedJson)
   const report = parsed.report
   let data = parsed.data
-  if (report.quarantine.length > 0) quarantineLater(report.quarantine)
+  // Vor dem ersten Speichern aufbewahren; gelingt das nicht, sperrt saveData.
+  setAsideEntries(report.setAside)
+  if (data) noteOpenWithdrawals(data)
   // Neuere Fassung: nicht «abwesend» — sonst spränge die (ältere)
   // Zweitschrift ein und das nächste Speichern überschriebe den Bestand.
   writeLocked = report.fromNewerVersion
@@ -209,14 +214,14 @@ function adoptLegacySettings(data: StoredData): StoredData {
   return merged.data
 }
 
-/**
- * Abgewiesenes in die Quarantäne (`quarantine.ts`), nachgeladen: das Modul
- * gehört nicht ins Startpaket. Sicher ist das trotzdem — die Rohwerte liegen
- * bis dahin im Bericht im Speicher, und die Quarantäne hat einen eigenen
- * Schlüssel, den kein Speichern des Bestands berührt.
- */
-function quarantineLater(entries: QuarantineEntry[]): void {
-  void import('./quarantine').then((m) => m.keepInQuarantine(entries))
+/** Bevor der gespeicherte Bestand verschwindet: Offene Widerrufe daraus gelten weiter. */
+function noteStoredWithdrawals(): void {
+  try {
+    const { data } = parseStoredData(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null'))
+    if (data) noteOpenWithdrawals(data)
+  } catch {
+    /* Kein lesbarer Bestand, kein Widerruf darin. */
+  }
 }
 
 function emptyReport(): LoadReport {
@@ -226,9 +231,20 @@ function emptyReport(): LoadReport {
 export function saveData(data: StoredData): boolean {
   // Ein Bestand aus einer neueren Fassung wird nicht überschrieben (s. o.).
   if (writeLocked) return false
+  const next = JSON.stringify({ ...data, version: CURRENT_SCHEMA_VERSION })
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...data, version: CURRENT_SCHEMA_VERSION }))
-    return true
+    // Den Bestand erst überschreiben, wenn das Beiseitegelegte sicher liegt.
+    if (flushQuarantine()) {
+      localStorage.setItem(STORAGE_KEY, next)
+      return true
+    }
+    // Kein Platz für beides nebeneinander: Der gerettete Bestand ist kleiner
+    // und macht ihn frei. Reicht es trotzdem nicht, steht der alte wieder da.
+    const before = localStorage.getItem(STORAGE_KEY)
+    localStorage.setItem(STORAGE_KEY, next)
+    if (flushQuarantine()) return true
+    if (before != null) localStorage.setItem(STORAGE_KEY, before)
+    return false
   } catch {
     // Quota überschritten oder Speicher gesperrt. Der Aufrufer meldet das;
     // die laufende Sitzung bleibt benutzbar.
@@ -240,11 +256,24 @@ export function clearData(): void {
   // Ausdrückliches Löschen hebt die Sperre auf: danach gibt es nichts mehr,
   // das eine neuere Fassung geschrieben hätte.
   writeLocked = false
+  noteStoredWithdrawals()
+  clearQuarantine()
+  markTeamStore(null)
+  markImported(null)
   try {
     localStorage.removeItem(STORAGE_KEY)
+    // Ohne Bestand gilt auch kein Abgleichstand mehr: Sonst käme beim nächsten
+    // Abgleich nur, was seither neu ist, und Eigenes gar nicht. Gegen welches
+    // Konto abgeglichen wurde, bleibt: Das belegt, wem das Neue gehört.
+    // Ausser es war seither ein anderes Konto angemeldet (Vermerk unbelegt).
+    const { pool } = JSON.parse(localStorage.getItem('kydon.sync.v1') ?? '{}')
+    for (const key of ['sync.v1', 'sync.known', 'health.sync.v1', 'health.purged', 'health.erased', 'health.who', 'device']) localStorage.removeItem(`kydon.${key}`)
+    const owner = JSON.parse(localStorage.getItem(OWNER_KEY) ?? 'null')
+    if (pool && owner?.proven !== false) localStorage.setItem('kydon.sync.v1', JSON.stringify({ pool }))
   } catch {
     /* Der Speicher war ohnehin nicht verfügbar. */
   }
+  forgetOwner()
 }
 
 /**
@@ -334,9 +363,17 @@ export function importData(json: string): ImportOutcome {
     }
   }
 
-  if (!saveData(data)) {
+  noteStoredWithdrawals()
+  const undo = snapshotQuarantine()
+  if (!setAsideEntries(report.setAside) || !saveData(data)) {
+    // Beiseitegelegtes einer abgelehnten Datei darf das Speichern nicht aufhalten.
+    undo()
     return { ok: false, data: null, report, error: 'storage_full' }
   }
+  // Eine Datei sagt nicht, zu welchem Konto ihr Inhalt gehört. Auch ein
+  // früherer Abgleich belegt nur den Bestand, den sie eben ersetzt hat.
+  forgetOwner()
+  markImported('1')
   return { ok: true, data, report, error: null }
 }
 

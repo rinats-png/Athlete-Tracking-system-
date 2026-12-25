@@ -650,7 +650,7 @@
     "importFailed": "Filen kunne ikke læses.",
     "loadDemo": "Indlæs demodata",
     "reset": "Slet alle data",
-    "resetConfirm": "Vil du virkelig slette alt?",
+    "resetConfirm": "Vil du virkelig slette alt? Det tømmer kun denne enhed. Det, der ligger på serveren, bliver der og kommer tilbage med “Synkronisér nu”; det, du har slettet enkeltvis, gør ikke. Kopien på serveren sletter du under “Synkronisering”.",
     "resetYes": "Ja, slet",
     "importError": {
       "invalid_json": "Filen er ikke gyldig JSON. Vælg venligst den uændrede eksportfil.",
@@ -1150,14 +1150,14 @@
     "consent": {
       "title": "Samtykke",
       "subtitle": "Version {{version}}",
-      "intro": "For hver kategori enkeltvis, aldrig samlet. Uden flueben er kategorien der ikke — den er ikke nedtonet. Du kan tilbagekalde hver enkelt; tilbagekaldelsen sletter kategoriens poster med det samme.",
+      "intro": "For hver kategori enkeltvis, aldrig samlet. Uden flueben er kategorien der ikke — den er ikke nedtonet. Du kan tilbagekalde hver enkelt. Tilbagekaldelsen afslutter brugen af kategorien og sletter dens poster: på denne enhed med det samme, i din andenkopi på serveren, så snart der er forbindelse og frase.",
       "granted": "Givet den {{date}}",
       "missing": "Ikke givet",
-      "withdrawn": "Tilbagekaldt — posterne blev slettet",
+      "withdrawn": "Tilbagekaldt. Nye poster i denne kategori bliver hverken gemt eller overført.",
       "outdated": "Teksten er ændret. Samtyk venligst igen.",
       "grant": "Samtyk",
       "withdraw": "Tilbagekald",
-      "confirm": "Dermed slettes {{count}} poster i denne kategori endeligt. Eksporten forinden er din eneste kopi.",
+      "confirm": "Efter tilbagekaldelsen må KYDON ikke længere behandle denne kategori. {{count}} poster på denne enhed slettes med det samme. Derefter sletter KYDON dem også i din andenkopi på serveren og fjerner kopier af kategorien, som trænere kan se. Mangler forbindelsen eller frasen, sker det senere; indtil da står der en besked her. Vil du beholde posterne, så eksportér dem først.",
       "confirmYes": "Tilbagekald og slet",
       "local": "Disse data bliver på din enhed. De når kun frem til andenkopien totalsikret krypteret med din frase — uden frasen forlader intet af det denne enhed. Din eksport indeholder dem fuldstændigt."
     },
@@ -1358,9 +1358,17 @@
       "resetConfirm": "Der oprettes en ny frase, alt på denne enhed krypteres igen, og den gamle kopi erstattes. Data på andre enheder, som du ikke længere kan låse op, går tabt.",
       "resetYes": "Opret en ny frase",
       "drop": "Slet andenkopien",
-      "dropConfirm": "Den krypterede andenkopi fjernes helt fra serveren sammen med salt og kontrolværdi. Dine data på denne enhed røres ikke.",
+      "dropConfirm": "Den krypterede andenkopi slettes helt fra serveren sammen med salt, kontrolværdi og alle kopier til trænere. Samtidig tilbagekalder du den: Serveren tager ikke imod mere fra nogen enhed, før du opretter en ny nøgle. Dine data på denne enhed røres ikke.",
       "dropYes": "Slet fra serveren",
-      "failed": "Det lykkedes ikke. Prøv igen."
+      "failed": "Det lykkedes ikke. Prøv igen.",
+      "unknownStore": "Ikke muligt endnu: Det er uklart, om dataene på denne enhed hører til din konto. Intet er overført. Ovenfor står der, hvad du kan gøre.",
+      "team": "Denne enhed indeholder et holds data. Sundhedsoplysninger synkroniseres ikke her; intet er blevet overført.",
+      "foreign": "Dataene på denne enhed hører til en anden konto. Intet er overført.",
+      "withheld": "{{count}} poster uden gyldigt samtykke er blevet på denne enhed.",
+      "withdrawn": "Andenkopien er spærret på serveren. Læs beskeden ovenfor, og opret så nøglen igen.",
+      "withdrawnSince": "Du slettede og tilbagekaldte andenkopien den {{date}}. Siden da tager serveren ikke imod noget. Med en ny nøgle tillader du den igen.",
+      "lockedSince": "{{name}}: Personens andenkopi har været spærret på serveren siden {{date}}. Posterne bliver på denne enhed.",
+      "lockedSinceAll": "Andenkopien har været spærret på serveren siden {{date}}. Alle poster bliver på denne enhed."
     },
     "poses": {
       "frontRelaxed": "Forfra, afslappet",
@@ -5090,5 +5098,45 @@
       "lossNoise": "Hastighedstab inden for målefejlen (±{{band}})",
       "velocity": "m/s, ikke kontrolleret: {{values}}"
     }
+  },
+  "storeOwner": {
+    "title": "Disse data overføres ikke",
+    "unknown": "Der ligger data på denne enhed, og det er uklart, hvilken konto de hører til. Intet er overført, og dataene bliver her. Er de dine: Eksportér dem i profilen, og importér filen samme sted igen. Derefter kan du bekræfte dem.",
+    "claimable": "Disse data er importeret fra en fil, eller en anden konto har været logget ind her efter dig og kan have tilføjet noget. Intet er overført. Gennemgå posterne, og bekræft kun, hvis det hele er dine data, eller du må administrere dem. Bekræftelsen overfører ikke noget i sig selv.",
+    "foreign": "Dataene på denne enhed hører til en anden konto. De bliver liggende her og kommer ikke ind i din. Kun den, der logger ind med den anden konto, kan synkronisere dem. Brug helst en anden enhed til dine egne data. Tøm først denne, når den anden person har logget ind her og eksporteret sine data i profilen: Når enheden tømmes, går de tabt her.",
+    "team": "På denne enhed ligger stadig data fra et team, som du ikke arbejder i lige nu. De bliver liggende her og kommer ikke ind i din konto.",
+    "names": "Her ligger: {{names}}",
+    "unnamed": "uden navn",
+    "confirm": "Ja, det er mine data",
+    "nothingSent": "Intet er overført."
+  },
+  "serverErase": {
+    "pending": "Endnu ikke slettet på serveren: {{count}}.",
+    "locked": "Det kræver din frase på denne enhed. Lås andenkopien op, så sletter KYDON af sig selv.",
+    "offline": "Serveren har ikke bekræftet det endnu. KYDON prøver igen, når du åbner dette område.",
+    "blocked": "Det er ikke sikkert, at dataene på denne enhed hører til din konto. Intet er slettet på serveren.",
+    "retry": "Prøv igen",
+    "done": "Slettet på serveren: {{count}}.",
+    "shares": "Kopier af disse kategorier til trænere er fjernet. Vil du fortsat dele dem, så del dem igen.",
+    "wipe": "Endnu ikke slettet på serveren: {{count}}. Synkronisér først, ellers bliver posterne der.",
+    "person": "Ved næste synkronisering slettes personen også på serveren, inklusive sundhedsoplysninger. I et team kan kun ejeren gøre det.",
+    "syncPending": "Ved næste synkronisering slettes på serveren: {{count}}.",
+    "goneTitle": "Slettet på en anden enhed",
+    "goneBody": "Personen er slettet på serveren, men ligger her endnu. KYDON har ikke uploadet noget igen.",
+    "goneLast": "Det er den eneste person på denne enhed. “Slet alle data” fjerner personen.",
+    "goneKeep": "Behold og upload igen",
+    "goneDelete": "Slet også her",
+    "offKeeps": "Når du slår fra, stopper overførslen. Det, der allerede ligger på serveren, bliver der, indtil du sletter det.",
+    "drop": "Slet kopien på serveren",
+    "dropConfirm": "Profiler, målinger, dagbog, træningspas, beslutninger, delte check-ins og måltider i din konto slettes på serveren. Synkroniseringen slås fra. På denne enhed bliver alt. Den krypterede andenkopi af dine sundhedsoplysninger sletter du i sundhedsområdet.",
+    "dropYes": "Slet fra serveren",
+    "dropDone": "Kopien på serveren er slettet.",
+    "dropTeam": "Det kan ikke lade sig gøre, så længe et team arbejder med disse data.",
+    "dropFailed": "Det lykkedes ikke. Prøv igen.",
+    "unsupported": "Serveren kan endnu ikke slette enkelte sundhedsposter. Intet af dette er slettet på serveren. KYDON gør det, så snart det er muligt.",
+    "refused": "Ikke overtaget: {{names}}. Serveren afviste ændringen. Dér forbliver alt, som det var; din ændring bliver på denne enhed.",
+    "unclear": "KYDON er stoppet: Serveren har måske en anden persons sundhedsdata under samme kode. Indtil det er klart, overføres og slettes intet for denne person. Er det samme person, så skriv samme navn på begge enheder, synkronisér i profilen, og besvar spørgsmålet dér. Er det en anden, så opret personen her som ny atlet.",
+    "unsaved": "Stoppet: Dataene på denne enhed ligger endnu ikke i din konto, og skiftet til teamet ville erstatte dem. Forlad teamet, synkronisér, og tilslut dig igen. Eller eksportér dine data, og slet dem derefter her.",
+    "otherPerson": "Bemærk: Serveren har måske en anden person under denne kode. Upload kun, hvis det er samme person: Profilen på serveren erstattes, og dagbog og træningspas fra begge sider samles. Er det en anden, så upload ikke, og opret personen her som ny atlet."
   }
 }

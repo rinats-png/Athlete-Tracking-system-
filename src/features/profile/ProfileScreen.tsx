@@ -15,6 +15,7 @@ import { SyncPanel } from './SyncPanel'
 import { TrainingSettings } from './TrainingSettings'
 import { downloadFile } from '@/lib/export/csv'
 import { useTranslation } from 'react-i18next'
+import { countDeletions } from '@/lib/store/deletions'
 import { Download, ShieldCheck, Trash2, Upload } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
@@ -28,6 +29,7 @@ import { SensitiveConsentSetting } from '@/features/shared/SensitiveConsent'
 import { AdminLink } from '@/features/admin/AdminLink'
 import { CoachPushPanel } from '@/features/push/CoachPushPanel'
 import { provisionalFormulas } from '@/domain/formulaRegistry'
+import { noteCleared } from '@/lib/supabase/storeClaim'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { SportArt } from '@/components/signature/SportArt'
@@ -437,11 +439,13 @@ export function ProfileScreen() {
                     <span className="text-[13px] text-ink-secondary">
                       {t('profile.resetConfirm')}
                     </span>
+                    {countDeletions() > 0 && <span className="text-[12px] text-warning">{t('serverErase.wipe', { count: countDeletions() })}</span>}
                     <Button
                       variant="outline"
                       size="sm"
                       onClick={() => {
                         resetAll()
+                        void noteCleared().catch(() => {})
                         setConfirmReset(false)
                       }}
                     >

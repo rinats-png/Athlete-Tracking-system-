@@ -15,6 +15,7 @@ import { hasConsent, peakSummary, photosOfDay } from '@/domain/health'
 import { PEAK_STAGES } from '@/lib/store/schema'
 import type { StoredPeakDay, StoredPeakWeek } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
+import { EraseStatus } from './EraseStatus'
 
 /**
  * Peak Week als PROTOKOLL.
@@ -51,6 +52,7 @@ export function PeakWeekScreen() {
 
   return (
     <>
+      <EraseStatus />
       <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
         <Link to="/gesundheit">
           <ArrowLeft size={14} aria-hidden />

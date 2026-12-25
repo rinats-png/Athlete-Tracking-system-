@@ -650,7 +650,7 @@
     "importFailed": "Het bestand kon niet worden gelezen.",
     "loadDemo": "Demodata laden",
     "reset": "Alle gegevens verwijderen",
-    "resetConfirm": "Werkelijk alles verwijderen?",
+    "resetConfirm": "Werkelijk alles verwijderen? Dit maakt alleen dit apparaat leeg. Wat op de server staat, blijft daar en komt terug met “Nu synchroniseren”; wat je afzonderlijk hebt verwijderd niet. De serverkopie verwijder je onder “Synchronisatie”.",
     "resetYes": "Ja, verwijderen",
     "importError": {
       "invalid_json": "Het bestand is geen geldige JSON. Kies het ongewijzigde exportbestand.",
@@ -1150,14 +1150,14 @@
     "consent": {
       "title": "Toestemming",
       "subtitle": "Versie {{version}}",
-      "intro": "Voor elke categorie afzonderlijk, niet in één keer. Zonder vinkje is de categorie er niet — niet grijs weergegeven. Je kunt elke toestemming afzonderlijk intrekken; het intrekken verwijdert de gegevens van die categorie onmiddellijk.",
+      "intro": "Voor elke categorie afzonderlijk, niet in één keer. Zonder vinkje is de categorie er niet — niet grijs weergegeven. Je kunt elke toestemming afzonderlijk intrekken. Intrekken beëindigt het gebruik van die categorie en verwijdert de gegevens ervan: op dit apparaat onmiddellijk, in je tweede kopie op de server zodra er verbinding is en de zin er is.",
       "granted": "Gegeven op {{date}}",
       "missing": "Niet gegeven",
-      "withdrawn": "Ingetrokken — de gegevens zijn verwijderd",
+      "withdrawn": "Ingetrokken. Nieuwe gegevens in deze categorie worden niet opgeslagen en niet overgedragen.",
       "outdated": "De tekst is veranderd. Geef opnieuw toestemming.",
       "grant": "Toestemming geven",
       "withdraw": "Intrekken",
-      "confirm": "Daarmee worden {{count}} gegevens van deze categorie definitief verwijderd. De export vooraf is je enige kopie.",
+      "confirm": "Na het intrekken mag KYDON deze categorie niet meer verwerken. {{count}} gegevens op dit apparaat worden onmiddellijk verwijderd. Daarna verwijdert KYDON ze ook in je tweede kopie op de server en haalt het kopieën van deze categorie weg die trainers zien. Ontbreekt de verbinding of de zin, dan gebeurt dat later; tot dan blijft hier een melding staan. Wil je de gegevens bewaren, exporteer ze dan eerst.",
       "confirmYes": "Intrekken en verwijderen",
       "local": "Deze gegevens blijven op je apparaat. Ze bereiken de tweede kopie alleen end-to-end versleuteld met jouw zin — zonder die zin verlaat er niets dit apparaat. Je export bevat ze volledig."
     },
@@ -1358,9 +1358,17 @@
       "resetConfirm": "Er wordt een nieuwe zin gegenereerd, alles op dit apparaat wordt opnieuw versleuteld en de oude kopie wordt vervangen. Gegevens op andere apparaten die je niet meer kunt ontgrendelen, gaan verloren.",
       "resetYes": "Nieuwe zin genereren",
       "drop": "Tweede kopie verwijderen",
-      "dropConfirm": "De versleutelde tweede kopie wordt volledig van de server verwijderd, samen met salt en controlewaarde. Je gegevens op dit apparaat blijven onaangeroerd.",
+      "dropConfirm": "De versleutelde tweede kopie wordt volledig van de server verwijderd, samen met salt, controlewaarde en alle kopieën voor trainers. Tegelijk trek je haar in: de server neemt van geen enkel apparaat meer iets aan tot je een nieuwe sleutel aanmaakt. Je gegevens op dit apparaat blijven onaangeroerd.",
       "dropYes": "Van de server verwijderen",
-      "failed": "Dat is niet gelukt. Probeer het opnieuw."
+      "failed": "Dat is niet gelukt. Probeer het opnieuw.",
+      "unknownStore": "Nog niet mogelijk: het staat niet vast of de gegevens op dit apparaat bij jouw account horen. Er is niets overgedragen. Hierboven staat wat je kunt doen.",
+      "team": "Op dit apparaat staan de gegevens van een team. Gezondheidsgegevens worden hier niet gesynchroniseerd; er is niets verzonden.",
+      "foreign": "De gegevens op dit apparaat horen bij een ander account. Er is niets overgedragen.",
+      "withheld": "{{count}} items zonder geldige toestemming zijn op dit apparaat gebleven.",
+      "withdrawn": "De tweede kopie is op de server geblokkeerd. Lees de melding hierboven en maak de sleutel dan opnieuw aan.",
+      "withdrawnSince": "Je hebt de tweede kopie op {{date}} verwijderd en ingetrokken. Sindsdien neemt de server niets aan. Met een nieuwe sleutel sta je haar weer toe.",
+      "lockedSince": "{{name}}: de tweede kopie van deze persoon is sinds {{date}} op de server geblokkeerd. De gegevens blijven op dit apparaat.",
+      "lockedSinceAll": "De tweede kopie is sinds {{date}} op de server geblokkeerd. Alle gegevens blijven op dit apparaat."
     },
     "poses": {
       "frontRelaxed": "Voorkant, ontspannen",
@@ -5090,5 +5098,45 @@
       "lossNoise": "Snelheidsverlies binnen de meetfout (±{{band}})",
       "velocity": "m/s, niet gecontroleerd: {{values}}"
     }
+  },
+  "storeOwner": {
+    "title": "Deze gegevens worden niet overgedragen",
+    "unknown": "Op dit apparaat staan gegevens waarvan niet duidelijk is bij welk account ze horen. Er is niets overgedragen en de gegevens blijven hier. Zijn ze van jou: exporteer ze in je profiel en importeer het bestand daar opnieuw. Daarna kun je ze bevestigen.",
+    "claimable": "Deze gegevens zijn uit een bestand geïmporteerd, of na jou was hier een ander account ingelogd dat iets kan hebben toegevoegd. Er is niets overgedragen. Controleer de gegevens en bevestig alleen als alles van jou is of je ze mag beheren. De bevestiging zelf draagt nog niets over.",
+    "foreign": "De gegevens op dit apparaat horen bij een ander account. Ze blijven hier staan en gaan niet naar het jouwe. Alleen wie met het andere account inlogt, kan ze synchroniseren. Gebruik voor je eigen gegevens het liefst een ander apparaat. Maak dit pas leeg als de ander hier heeft ingelogd en de gegevens in het profiel heeft geëxporteerd: bij het leegmaken gaan ze hier verloren.",
+    "team": "Op dit apparaat staan nog de gegevens van een team waarin je nu niet werkt. Ze blijven hier staan en gaan niet naar jouw account.",
+    "names": "Hier staan: {{names}}",
+    "unnamed": "zonder naam",
+    "confirm": "Ja, dit zijn mijn gegevens",
+    "nothingSent": "Er is niets overgedragen."
+  },
+  "serverErase": {
+    "pending": "Nog niet op de server verwijderd: {{count}}.",
+    "locked": "Daarvoor heeft dit apparaat je zin nodig. Ontgrendel de tweede kopie, dan verwijdert KYDON vanzelf.",
+    "offline": "De server heeft het nog niet bevestigd. KYDON probeert het opnieuw als je dit onderdeel opent.",
+    "blocked": "Het staat niet vast dat de gegevens op dit apparaat bij je account horen. Op de server is niets verwijderd.",
+    "retry": "Opnieuw proberen",
+    "done": "Op de server verwijderd: {{count}}.",
+    "shares": "Kopieën van deze categorieën voor trainers zijn verwijderd. Wil je ze blijven delen, geef ze dan opnieuw vrij.",
+    "wipe": "Nog niet op de server verwijderd: {{count}}. Synchroniseer eerst, anders blijven deze gegevens daar.",
+    "person": "Met de volgende synchronisatie wordt deze persoon ook op de server verwijderd, met de gezondheidsgegevens. In een team kan alleen de eigenaar dat.",
+    "syncPending": "Met de volgende synchronisatie worden op de server verwijderd: {{count}}.",
+    "goneTitle": "Op een ander apparaat verwijderd",
+    "goneBody": "Deze persoon is op de server verwijderd, maar staat hier nog. KYDON heeft niets opnieuw geüpload.",
+    "goneLast": "Het is de enige persoon op dit apparaat. “Alle gegevens verwijderen” haalt die weg.",
+    "goneKeep": "Behouden en opnieuw uploaden",
+    "goneDelete": "Ook hier verwijderen",
+    "offKeeps": "Uitschakelen beëindigt de overdracht. Wat al op de server staat, blijft daar tot je het verwijdert.",
+    "drop": "Serverkopie verwijderen",
+    "dropConfirm": "Van de server verwijderd worden de profielen, metingen, het dagboek, sessies, beslissingen, gedeelde check-ins en maaltijden van je account. De synchronisatie wordt uitgeschakeld. Op dit apparaat blijft alles staan. De versleutelde tweede kopie van je gezondheidsgegevens verwijder je in het gezondheidsonderdeel.",
+    "dropYes": "Van de server verwijderen",
+    "dropDone": "De serverkopie is verwijderd.",
+    "dropTeam": "Dat kan niet zolang een team met deze gegevens werkt.",
+    "dropFailed": "Dat is niet gelukt. Probeer het opnieuw.",
+    "unsupported": "De server kan afzonderlijke gezondheidsgegevens nog niet verwijderen. Op de server is hiervan niets verwijderd. KYDON doet het zodra het kan.",
+    "refused": "Niet overgenomen: {{names}}. De server heeft de wijziging geweigerd. Daar blijft alles zoals het was; je wijziging blijft op dit apparaat.",
+    "unclear": "KYDON is gestopt: de server heeft onder dezelfde code misschien gezondheidsgegevens van iemand anders. Zolang dat niet duidelijk is, wordt voor deze persoon niets verzonden en niets verwijderd. Is het dezelfde persoon, vul dan op beide apparaten dezelfde naam in, synchroniseer in je profiel en beantwoord daar de vraag. Is het iemand anders, voeg de persoon hier dan toe als nieuwe atleet.",
+    "unsaved": "Gestopt: de gegevens op dit apparaat staan nog niet in je account, en de overstap naar het team zou ze vervangen. Verlaat het team, synchroniseer en word weer lid. Of exporteer je gegevens en verwijder ze daarna hier.",
+    "otherPerson": "Let op: onder deze code staat op de server misschien iemand anders. Upload alleen als het dezelfde persoon is: het profiel op de server wordt vervangen, dagboek en sessies van beide kanten komen samen. Is het iemand anders, upload dan niet en voeg de persoon hier toe als nieuwe atleet."
   }
 }

@@ -1,3 +1,4 @@
+import { NumberInput } from '@/components/ui/NumberInput'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -128,12 +129,14 @@ export function TestDayScreen() {
             </label>
             <label className="text-[13px]">
               <span className="label-tag">{t('testDay.stationMinutes')}</span>
-              <input
-                type="number"
+              <NumberInput
+                whole
+                strict
+                required
                 min={5}
                 max={120}
                 value={stationMinutes}
-                onChange={(e) => setStationMinutes(Number(e.target.value) || 20)}
+                onValue={(v) => v != null && setStationMinutes(v)}
                 className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
               />
             </label>
@@ -149,12 +152,13 @@ export function TestDayScreen() {
             </label>
             <label className="text-[13px]">
               <span className="label-tag">{t('testDay.breakMinutes')}</span>
-              <input
-                type="number"
+              <NumberInput
+                whole
+                strict
                 min={0}
                 max={60}
                 value={breakMinutes}
-                onChange={(e) => setBreakMinutes(Math.max(0, Math.min(60, Number(e.target.value) || 0)))}
+                onValue={(v) => setBreakMinutes(v ?? 0)}
                 data-testid="testday-break"
                 className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
               />

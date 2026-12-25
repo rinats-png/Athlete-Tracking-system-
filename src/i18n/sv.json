@@ -264,8 +264,12 @@
       "assessment": "Testtillfälle",
       "biometric": "Biometrisk post",
       "profile": "Profil",
-      "file": "Fil"
-    }
+      "file": "Fil",
+      "testDay": "Testdag",
+      "entry": "Post"
+    },
+    "repaired": "Omöjliga tal har tagits bort, allt annat finns kvar. Ange dem igen:",
+    "setAside": "Inget har raderats: de ursprungliga värdena har lagts åt sidan på den här enheten."
   },
   "tests": {
     "title": "Testkatalog",
@@ -553,7 +557,8 @@
     "future": "Datumet ligger i framtiden",
     "noBodyWeight": "Relativ styrka kan inte beräknas utan kroppsvikt.",
     "repsUnreliable": "Över {{limit}} repetitioner varierar 1RM-skattningen avsevärt.",
-    "deviceRequired": "I det här testet beror resultatet på utrustningen. Ange vad som användes — annars är värdet inte jämförbart senare."
+    "deviceRequired": "I det här testet beror resultatet på utrustningen. Ange vad som användes — annars är värdet inte jämförbart senare.",
+    "notANumber": "Ange ett tal, till exempel {{example}}"
   },
   "attempts": {
     "title": "Försök",
@@ -1932,7 +1937,7 @@
   "analytics": {
     "consent": {
       "title": "Vill du hjälpa oss att göra KYDON bättre?",
-      "body": "Säger du ja räknar vi vilka skärmar du öppnar, hur länge du stannar och vilka funktioner du använder. Aldrig dina mätvärden, aldrig dina hälsouppgifter, ingen IP-adress, ingen reklam. Allt raderas efter 90 dagar. Du kan ändra det i profilen när som helst.",
+      "body": "Säger du ja räknar vi vilka skärmar du öppnar, hur länge du stannar och vilka funktioner du använder. Aldrig dina mätvärden, aldrig dina hälsouppgifter, ingen IP-adress, ingen reklam. Du kan ändra det i profilen när som helst.",
       "yes": "Ja, gärna",
       "no": "Nej tack",
       "more": "Integritet"
@@ -2143,5 +2148,9 @@
   "sheet": {
     "close": "Stäng",
     "infoTitle": "Förklaring"
+  },
+  "sync": {
+    "conflictNameless": "På servern finns redan en atlet från det här kontot, och här står något annat. KYDON har inte skrivit över något. Hämtar du atleten ersätter den det du har fyllt i här i profil, anteckningar och planer. Hälsouppgifter på den här enheten blir kvar.",
+    "conflictTakeServer": "Hämta atleten från servern"
   }
 }
