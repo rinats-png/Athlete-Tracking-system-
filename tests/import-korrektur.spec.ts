@@ -195,7 +195,9 @@ test('checkLocale meldet einen doppelten Schlüssel; in allen acht Sprachen steh
   const dir = mkdtempSync(join(tmpdir(), 'kydon-locale-'))
   cpSync('src/i18n', join(dir, 'src/i18n'), { recursive: true })
   cpSync('scripts/checkLocale.mjs', join(dir, 'scripts/checkLocale.mjs'))
-  const file = join(dir, 'src/i18n/fr.json')
+  // Der Bereich liegt seit der Zusammenführung im nachgeladenen Teil; er muss getroffen werden, sonst prüfte der Fall nichts.
+  const file = join(dir, 'src/i18n/fr.extra.json')
+  expect(readFileSync(file, 'utf-8')).toContain('"csvImport": {')
   writeFileSync(file, readFileSync(file, 'utf-8').replace('"csvImport": {', '"csvImport": {\n    "title": "x",'))
   const result = run(dir, 'fr')
   expect(result.code).toBe(1)

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { build } from 'vite'
 import { signForTest } from '../supabase/functions/_shared/stripe'
@@ -35,11 +36,11 @@ async function load(name: string, params: string[]) {
 }
 
 /** Eine Function mit Bestand beim Anbieter und in der Datenbank. */
-async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userGone = false, deletedHere = undefined as boolean | undefined, down = '', offline = false, markFails = false, key = 'sk', authErrors = 0, authGone = false, teamOthers = 0, noTeamTable = false, customers = [] as string[], lock = null as { code: string; message: string } | null, downStatus = 500 }) {
+async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userGone = false, deletedHere = undefined as boolean | undefined, down = '', offline = false, markFails = false, key = 'sk', authErrors = 0, authGone = false, teamOthers = 0, noTeamTable = false, customers = [] as string[], dataErrors = [] as string[], downStatus = 500 }) {
   const stripe = new Map(subs.map((s) => [s.id, { ...s }]))
   const calls: string[] = []
   const logged: Record<string, unknown>[] = []
-  const state = { deleted: false }
+  const state = { deleted: false, accountGone: false }
   const flags: unknown[] = []
   const rpcs: string[] = []
   const order: string[] = []
@@ -142,7 +143,7 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
       if (fn === 'log_security_event' && !markFails) logged.push(args)
       rpcs.push(fn)
       order.push(fn)
-      if (fn === 'begin_account_deletion') return { data: null, error: lock }
+      if (fn === 'delete_account_data' && dataErrors.length) return { data: null, error: { code: dataErrors.shift(), message: 'abgebrochen' } }
       if (fn === 'delete_account_data') state.deleted = true
       return { data: {}, error: null }
     },
@@ -150,7 +151,11 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
       getUser: async () => ({ data: { user: { id: 'u1' } }, error: null }),
       admin: {
         updateUserById: async (_: string, change: unknown) => { flags.push(change); order.push('vermerk'); return { error: null } },
-        deleteUser: async () => ({ error: authGone || authErrors-- > 0 ? { message: 'auth' } : null }),
+        deleteUser: async () => {
+          if (authGone || authErrors-- > 0) return { error: { message: 'auth' } }
+          state.accountGone = true
+          return { error: null }
+        },
         getUserById: async () => (authGone ? { data: { user: null }, error: { code: 'user_not_found' } } : { data: { user: { id: 'u1' } }, error: null }),
       },
     },
@@ -351,13 +356,16 @@ test.describe('Stripe gestört beim Löschen', () => {
     })
   }
 
-  test('bricht es zwischen zwei Abos ab, bleibt das Konto ganz und der zweite Versuch beendet den Rest', async () => {
+  test('bricht es zwischen zwei Abos ab, bleibt das Anmeldekonto, die Antwort sagt es, und der zweite Versuch beendet den Rest', async () => {
     const f = await run('delete-account', { subs: [sub('sub_1', 'active'), sub('sub_2', 'active')], rows: [row('sub_1', 'active'), row('sub_2', 'active')], down: 'DELETE subscriptions/sub_2' })
-    expect((await remove(f.serve)).status).toBe(502)
-    expect(f.state.deleted).toBe(false)
+    // Seit dem Serverschutz gehen die Daten vor dem Abo (docs/sprint/SERVERSCHUTZ.md): Was bleibt, ist der Weg zum zweiten Anlauf.
+    const erste = await remove(f.serve)
+    expect([erste.status, await erste.json()]).toEqual([502, { error: 'auth_delete_failed', billing: 'cancel_failed', data_deleted: true, subscriptions_ended: true }])
+    expect(f.state).toEqual({ deleted: true, accountGone: false })
     expect(f.status()).toEqual({ sub_1: 'canceled', sub_2: 'active' })
     f.online()
     expect((await remove(f.serve)).status).toBe(200)
+    expect(f.state.accountGone).toBe(true)
     expect(f.status()).toEqual({ sub_1: 'canceled', sub_2: 'canceled' })
   })
 })
@@ -420,30 +428,41 @@ test.describe('Ungültige Angaben an der Kasse (ZK-2)', () => {
   }
 })
 
-test.describe('Löschschutz in eigener Anfrage (Entwurf, Migration B)', () => {
-  test('der Vermerk kommt vor dem Löschen', async () => {
+// Seit dem Serverschutz sperrt `delete_account_data` das Konto selbst, in derselben Transaktion (Migration 20261224140000).
+test.describe('Löschschutz: Sperre und Löschen in einem Schritt', () => {
+  test('die Datenbank sperrt vor dem Löschen, die Function braucht keine eigene Anfrage', async () => {
+    const sql = readFileSync('supabase/migrations/20261224140000_account_deletion_guard.sql', 'utf8')
+    const rumpf = sql.slice(sql.indexOf('function public.delete_account_data(')).split('$function$')[1]
+    expect(rumpf.indexOf('perform public.begin_account_deletion(p_user_id)')).toBeGreaterThan(0)
+    expect(rumpf.indexOf('perform public.begin_account_deletion(p_user_id)')).toBeLessThan(rumpf.indexOf('delete from'))
     const f = await run('delete-account', {})
     expect((await remove(f.serve)).status).toBe(200)
-    expect(f.rpcs.filter((n) => n !== 'log_security_event')).toEqual(['begin_account_deletion', 'delete_account_data'])
+    expect(f.rpcs.filter((n) => n !== 'log_security_event')).toEqual(['delete_account_data'])
+    expect(f.state).toEqual({ deleted: true, accountGone: true })
   })
 
-  test('ohne die Funktion wird wie bisher vollständig gelöscht', async () => {
-    const f = await run('delete-account', { lock: { code: 'PGRST202', message: 'fehlt' } })
+  test('Verklemmung oder abgelaufene Frist: der nächste Anlauf löscht vollständig', async () => {
+    const f = await run('delete-account', { dataErrors: ['40P01', '57014'] })
     expect((await remove(f.serve)).status).toBe(200)
-    expect(f.state.deleted).toBe(true)
+    expect(f.state).toEqual({ deleted: true, accountGone: true })
   })
 
-  test('jeder andere Fehler: nichts löschen', async () => {
-    const f = await run('delete-account', { lock: { code: '57014', message: 'abgebrochen' } })
-    const res = await remove(f.serve)
-    expect([res.status, (await res.json()).error]).toEqual([500, 'delete_failed'])
-    expect([f.state.deleted, f.removedFiles]).toEqual([false, []])
-  })
+  for (const [label, dataErrors] of [['die Verklemmung bleibt', ['40P01', '40P01', '40P01', '40P01']], ['ein anderer Fehler', ['42501']]] as const) {
+    test(`${label}: nichts löschen, das Abo läuft weiter`, async () => {
+      const f = await run('delete-account', { subs: [sub('sub_1', 'active')], rows: [row('sub_1', 'active')], dataErrors: [...dataErrors] })
+      const res = await remove(f.serve)
+      expect([res.status, (await res.json()).error]).toEqual([500, 'delete_failed'])
+      expect([f.state, f.removedFiles, f.status()]).toEqual([{ deleted: false, accountGone: false }, [], { sub_1: 'active' }])
+    })
+  }
 
-  test('Abo nicht beendet: kein Vermerk, das Konto bleibt offen', async () => {
+  test('Abo nicht beendet: das Anmeldekonto bleibt, und der zweite Versuch genügt', async () => {
     const f = await run('delete-account', { subs: [sub('sub_1', 'active')], rows: [row('sub_1', 'active')], down: 'DELETE' })
     expect((await remove(f.serve)).status).toBe(502)
-    expect(f.rpcs).not.toContain('begin_account_deletion')
+    expect([f.state.accountGone, f.status()]).toEqual([false, { sub_1: 'active' }])
+    f.online()
+    expect((await remove(f.serve)).status).toBe(200)
+    expect([f.state.accountGone, f.status()]).toEqual([true, { sub_1: 'canceled' }])
   })
 })
 
@@ -482,10 +501,11 @@ test.describe('Befunde der Gegenprüfung an der Kasse', () => {
     })
   }
 
-  test('429 beim Schliessen einer offenen Kasse: nichts wird gelöscht', async () => {
+  test('429 beim Schliessen einer offenen Kasse: das Anmeldekonto bleibt, die Antwort sagt es', async () => {
     const f = await run('delete-account', { customers: ['cus_1'], down: 'POST checkout/sessions/cs_1/expire', downStatus: 429 })
     f.sessions.set('cs_1', { id: 'cs_1', status: 'open', created: 1, customer: 'cus_1', metadata: { user_id: 'u1', product: 'athlete_plus' } })
-    expect((await remove(f.serve)).status).toBe(502)
-    expect(f.state.deleted).toBe(false)
+    const res = await remove(f.serve)
+    expect([res.status, await res.json()]).toEqual([502, { error: 'auth_delete_failed', billing: 'cancel_failed', data_deleted: true }])
+    expect(f.state.accountGone).toBe(false)
   })
 })

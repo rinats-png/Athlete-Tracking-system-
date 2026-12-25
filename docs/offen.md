@@ -7,6 +7,19 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 25. Dezember 2026
 
+## Stand 25.12., 19:00
+
+Bericht: [sprint/berichte/2026-12-25_1900.md](sprint/berichte/2026-12-25_1900.md).
+- Berechtigungskorrektur einspielen (freigegeben; Bestätigung der Datenbankverbindung steht aus).
+- Sofortkorrektur `bcfc40785`: elfte Fremdprüfung «auslieferbar ja, Migration zuerst»; wartet auf die Freigabe des
+  Betreibers. Vorher Backup und Migrationsstand der Produktion prüfen.
+- Nach der Sofortkorrektur: Ein Gerät erfährt nie, was ein anderes zwischen Holen und Laufende geändert hat (bestand
+  schon vorher; am Laufende die jüngste geholte Serverzeit merken).
+- Zusammenführung, volle Testreihe, 2000 Läufe, Nachfrage auf dem zweiten Gerät.
+- Design Gruppe 2 (Diagnostik: 003, 005, 006, 008, 011, 012, 079) läuft; höchstens zwei Arbeiter gleichzeitig.
+- Design: 11 von 106 umgesetzt, Richtung freigegeben, keine Abnahme; 95 weitere nach den beiden Punkten davor.
+- Betreiber: eigene Bilder (Bedarfsliste im Designzweig), rechtliches Lesen der Datenschutzerklärung.
+
 ## Stand 25.12. — Gemeinsamer Kandidat (`cloud/integration`)
 
 Serverschutz (`161bc6a9`), Abgleich-Abschluss (`320347102`) und Sofortkorrektur (`ca0cc5796`, samt R5) sind zusammengeführt. **Nicht ausgeliefert,

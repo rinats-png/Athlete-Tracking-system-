@@ -44,7 +44,7 @@ async function run({ authFails = false, joins = false, missing = [] as string[],
     return new Response(JSON.stringify(url.includes('/subscriptions/') ? { id: 'sub_1', status: 'active' } : { data: [] }), { status: 200 })
   }
   for (const t of WIRKT) db[t] = [{ user_id: 'u1' }, { user_id: 'u2' }]
-  const state = { dataDeleted: false }
+  const state = { dataDeleted: false, accountGone: false }
   const client = () => ({
     from: (table: string) => {
       const where: [string, unknown, boolean][] = []
@@ -75,7 +75,7 @@ async function run({ authFails = false, joins = false, missing = [] as string[],
       getUser: async () => ({ data: { user: { id: 'u1' } }, error: null }),
       admin: {
         updateUserById: async () => ({ error: null }),
-        deleteUser: async () => ({ error: authFails ? { message: 'weg' } : null }),
+        deleteUser: async () => ((state.accountGone = !authFails), { error: authFails ? { message: 'weg' } : null }),
         getUserById: async () => ({ error: null }),
       },
     },
@@ -106,15 +106,15 @@ test('tritt während der Löschung jemand dem Team bei, wird nichts gelöscht', 
   expect(f.db.calendar_feeds.length).toBe(2)
 })
 
-test('spätes 409 nach beendeten Abos: die Antwort sagt es', async () => {
+test('tritt jemand dem Team bei, läuft das Abo weiter: das 409 kommt vor dem Abo', async () => {
   const f = await run({ joins: true, paid: true })
-  expect([f.status, f.ended.length, f.body.subscriptions_ended]).toEqual([409, 1, true])
-  expect((await run({ joins: true })).body.subscriptions_ended).toBeUndefined()
+  // Seit dem Serverschutz endet das Abo erst nach den Daten. Zu sagen gibt es hier nichts mehr: Es ist nichts beendet.
+  expect([f.status, f.ended, f.state.dataDeleted, f.body]).toEqual([409, [], false, { error: 'team_has_members' }])
 })
 
-test('Fehler beim Löschen der Daten nach beendetem Abo: die Antwort sagt es', async () => {
+test('Fehler beim Löschen der Daten: das Abo läuft unverändert weiter', async () => {
   const f = await run({ dataFails: true, paid: true })
-  expect([f.status, f.body.error, f.body.subscriptions_ended]).toEqual([500, 'delete_failed', true])
+  expect([f.status, f.body, f.ended]).toEqual([500, { error: 'delete_failed' }, []])
 })
 
 test('offene und eben bezahlte Kasse ohne Kunden: beides endet mit der Löschung, Fremdes bleibt', async () => {
@@ -124,9 +124,10 @@ test('offene und eben bezahlte Kasse ohne Kunden: beides endet mit der Löschung
   expect(f.ended.map((u) => u.split('/').at(-1))).toEqual(['sub_neu'])
 })
 
-test('sind die Kassen nicht lesbar, wird nichts gelöscht', async () => {
+test('sind die Kassen nicht lesbar, bleibt das Anmeldekonto, und die Antwort sagt es', async () => {
   const f = await run({ checkout: true, listFails: true })
-  expect([f.status, f.body.error, f.state.dataDeleted]).toEqual([502, 'billing_cancel_failed', false])
+  expect([f.status, f.body]).toEqual([502, { error: 'auth_delete_failed', billing: 'cancel_failed', data_deleted: true }])
+  expect([f.state, f.ended]).toEqual([{ dataDeleted: true, accountGone: false }, []])
 })
 
 test('spätes 409: kein Löschvermerk für ein Konto, das weiterlebt', async () => {
