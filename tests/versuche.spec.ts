@@ -85,7 +85,7 @@ async function measure(page: Page, slug: string, values: Record<string, string>)
   await page.goto(`/tests/${slug}`, { waitUntil: 'domcontentloaded' })
   const form = page.locator('#ergebnis-erfassen')
   await expect(form.getByRole('button', { name: 'Ergebnis speichern' })).toBeVisible()
-  await expect(form.getByRole('button', { name: de.attempts.add, exact: true })).toHaveCount(0)
+  await expect(form.getByRole('button', { name: extra.attempts.add, exact: true })).toHaveCount(0)
   for (const [key, value] of Object.entries(values)) {
     await form.getByRole('spinbutton', { name: fieldLabels[key], exact: true }).fill(value)
   }

@@ -272,7 +272,11 @@ export function ClockScreen() {
     const reps = result ? totalReps(result) : null
     const note = [autoNote, extra?.note.trim()].filter(Boolean).join(' · ')
     // Aus dem Player: die Einheit trägt dort die Last — hier kein zweiter Tagebucheintrag.
-    if (!home && !logFreeSession({ day: localDay(), title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : { rounds }, note })) return
+    if (!home && !logFreeSession({ day: localDay(), title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : { rounds }, note })) {
+      // Abgewiesen: nach «Weiter» muss derselbe Knopf noch speichern.
+      booked.current = false
+      return
+    }
     run.clear()
     if (home) {
       navigate(home, { state: { fromWorkout: { durationMin, rpe, distanceM: result?.distanceM ?? null, rounds, reps, note } } })

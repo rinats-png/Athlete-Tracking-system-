@@ -113,6 +113,7 @@ const tagebuch = (page: Page, feld: string) => page.evaluate((f) => JSON.parse(l
 test('der Widerruf nimmt auch beiseitegelegte Einträge der Kategorie mit', async ({ page }) => {
   const d = mitZusage()
   d.athletes[0].profile.birthDate = '1996-01-15'
+  d.athletes[0].profile.onboardingCompletedAt = AT
   d.athletes[0].health.symptoms[0].day = 'gestern'
   await openGuest(page)
   await page.evaluate(() => {

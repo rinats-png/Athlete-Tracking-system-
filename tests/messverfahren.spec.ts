@@ -14,6 +14,7 @@ import { isPersonalBest } from '../src/lib/scoring'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
 import de from '../src/i18n/de.json' with { type: 'json' }
+import extra from '../src/i18n/de.extra.json' with { type: 'json' }
 import { openGuest } from './helpers'
 
 /** Messverfahren je Ergebnis: Sprung, Zeitnahme, VO₂max-Modus. Fiktive Werte. */
@@ -36,7 +37,7 @@ test.describe('Fachlogik', () => {
       const spec = PROTOCOL_V1[slug]
       if (spec) expect(spec.methods, slug).toEqual(methods)
     }
-    for (const m of MEASUREMENT_METHODS) expect(Object.keys(de.protocol.methods)).toContain(m)
+    for (const m of MEASUREMENT_METHODS) expect(Object.keys(extra.protocol.methods)).toContain(m)
     expect(methodChoicesFor('vo2max_ergospirometry')).toEqual(['treadmill', 'cycle_ergometer'])
     expect(methodChoicesFor('grip_strength')).toEqual([])
   })

@@ -44,9 +44,13 @@ test('Ergebnisse, aber noch kein bewertetes: der Titel steht, auch wenn die Übe
     d.athletes[0].results = [{ id: 'r1', testSlug: 'grip-strength', performedAt: '2026-12-01T10:00:00.000Z', values: { value: 48 }, metrics: {}, score: null, createdAt: '2026-12-01T10:00:00.000Z' }]
     localStorage.setItem('kydon.data.v1', JSON.stringify(d))
   })
-  await page.route(/\/assets\/OverviewScreen-[^/]*\.js$/, () => {})
+  // Seit dem neuen Startbildschirm braucht er die Übersicht nicht mehr: Er steht fertig da, nicht nur ihr Lade-Platzhalter.
+  const geholt: string[] = []
+  await page.route(/\/assets\/OverviewScreen-[^/]*\.js$/, (route) => { geholt.push(route.request().url()) })
   await page.goto('/', { waitUntil: 'domcontentloaded' })
-  await expect(page.locator('main [aria-busy="true"] h1')).toBeVisible({ timeout: 10_000 })
+  await expect(page.locator('main h1').first()).toBeVisible({ timeout: 10_000 })
+  await expect(page.locator('main [aria-busy="true"]')).toHaveCount(0)
+  expect(geholt).toEqual([])
 })
 
 for (const [was, locale, coach, erwartet] of [

@@ -619,7 +619,101 @@
   "cockpit": {
     "effect": {
       "observed": "før snitt {{before}}, etter snitt {{after}} ({{pct}} % forskjell). Disse verdiene henger sammen fra dag til dag. Det er en observasjon, ikke bevis for en effekt.",
-      "no_scatter": "før alltid {{before}}, etter snitt {{after}} ({{pct}} % forskjell). Alle verdiene før var like, så den vanlige variasjonen din kan ikke beregnes. Om det er en effekt, er uvisst."
+      "no_scatter": "før alltid {{before}}, etter snitt {{after}} ({{pct}} % forskjell). Alle verdiene før var like, så den vanlige variasjonen din kan ikke beregnes. Om det er en effekt, er uvisst.",
+      "insufficient": "Effekt kan ikke regnes ennå: {{before}} verdier før, {{after}} etter (krever 4 og 2).",
+      "within_noise": "før snitt {{before}}, etter snitt {{after}} — {{pct}} %, innenfor variasjonen (±{{noise}} %).",
+      "above_noise_up": "før snitt {{before}}, etter snitt {{after}} — +{{pct}} %, utenfor variasjonen (±{{noise}} %).",
+      "above_noise_down": "før snitt {{before}}, etter snitt {{after}} — −{{pct}} %, utenfor variasjonen (±{{noise}} %)."
+    },
+    "eyebrow": "Sju dager mot tjueåtte",
+    "title": "Cockpit",
+    "intro": "Hva som har flyttet seg, og hva du besluttet som svar — med effekten, regnet mot din egen variasjon. Ingenting her er et råd.",
+    "introCoach": "Cockpiten til den aktive utøveren. Signaler å se på, beslutninger med effekt.",
+    "overview": {
+      "title": "Sju mot tjueåtte",
+      "why": "Ukesnittet ved siden av fireukersnittet. Beskrevet, ikke vurdert.",
+      "sleep": "Snittsøvn 7 d",
+      "energy": "Snittenergi 7 d",
+      "weight": "Snittvekt 7 d",
+      "load": "Belastning 7 d",
+      "vs28": "Snitt av de 4 ukene før: {{value}}",
+      "noBase": "ingen sammenligning: det mangler opplysninger i de 4 ukene før",
+      "completeness": "{{pct}} % av de siste 14 dagene registrert"
+    },
+    "signals": {
+      "title": "Verdt en titt",
+      "why": "Reglene fra trener-cockpiten: sju dager mot tjueåtte, hver terskel setter du selv nedenfor. Et signal betyr se — ikke handle.",
+      "none": "Ingenting over tersklene. Det er en beskrivelse, ikke ros.",
+      "noAdvice": "Ingen signaler er en anbefaling. Det som følger, bestemmer du — og noterer det nedenfor.",
+      "reviewDue": "Oppfølging forfalt siden {{date}}: «{{decision}}»",
+      "sleep_below_baseline": "Søvn: snitt7 {{recent}} t ligger {{pct}} % under snitt28 {{base}} t.",
+      "energy_below_baseline": "Energi: snitt7 {{recent}} ligger {{pct}} % under snitt28 {{base}}.",
+      "stress_above_baseline": "Stress: snitt7 {{recent}} ligger {{pct}} % over snitt28 {{base}}.",
+      "weight_change_fast": "Vekt: {{kg}} kg på sju dager ({{pct}} %), utenfor den satte rammen på {{limit}} % per uke.",
+      "adherence_low": "Planetterlevelse: snitt7 {{recent}} av 5, under den satte terskelen {{limit}}.",
+      "data_thin": "Fullstendighet {{pct}} % av de siste 14 dagene, under de satte {{limit}} %."
+    },
+    "decision": {
+      "new": "Ny beslutning",
+      "record": "Noter beslutning",
+      "trigger": "Anledning",
+      "area": "Område",
+      "observation": "Observasjon",
+      "decision": "Beslutning",
+      "rationale": "Begrunnelse",
+      "expected": "Forventet effekt",
+      "actual": "Faktisk effekt",
+      "decidedOn": "Besluttet den",
+      "reviewOn": "Følg opp den",
+      "metric": "Mål",
+      "noMetric": "ingen — bare notere",
+      "metricWhy": "Oppgir du et mål, regner appen etter oppfølgingsdatoen snittet etter mot snittet før — mot din egen variasjon, med samme faktor som ved et testresultat. Om beslutningen var årsaken, sier den ikke.",
+      "save": "Lagre beslutning",
+      "edit": "Rediger",
+      "review": "Følg opp",
+      "markReviewed": "Arkiver som fulgt opp",
+      "discard": "Forkast"
+    },
+    "log": {
+      "title": "Beslutninger",
+      "why": "Åpne først. Forkastes, slettes aldri — en logg som mister oppføringer, beviser ingenting.",
+      "empty": "Ingen beslutning ennå. Den første kommer fra et signal ovenfor eller for hånd."
+    },
+    "status": {
+      "open": "åpen",
+      "reviewed": "fulgt opp",
+      "discarded": "forkastet"
+    },
+    "triggers": {
+      "sleep_below_baseline": "Søvn under basis",
+      "energy_below_baseline": "Energi under basis",
+      "stress_above_baseline": "Stress over basis",
+      "weight_change_fast": "Vekt endrer seg raskt",
+      "adherence_low": "Lav etterlevelse",
+      "plateau": "e1RM uendret",
+      "data_thin": "Tynt datagrunnlag",
+      "test_result": "Testresultat",
+      "competition": "Konkurranse",
+      "other": "Annet"
+    },
+    "areas": {
+      "nutrition": "Ernæring",
+      "training": "Trening",
+      "cardio": "Kondisjon",
+      "recovery": "Restitusjon",
+      "competition": "Konkurranse",
+      "organisation": "Organisering",
+      "other": "Annet"
+    },
+    "thresholds": {
+      "title": "Terskler",
+      "why": "KYDON-regel, ikke vitenskapelig vurdert: Alle startverdier er valgt, ikke dokumentert; still dem inn så de passer denne personen. Ingen signal betyr ikke at alt er i orden.",
+      "sleepDropPct": "Søvn under basis fra",
+      "energyDropPct": "Energi under basis fra",
+      "stressRisePct": "Stress over basis fra",
+      "weightChangePctWeek": "Vektendring per uke fra",
+      "adherenceBelow": "Etterlevelse under",
+      "minCompletenessPct": "Fullstendighet under"
     }
   },
   "change": {
@@ -5711,7 +5805,33 @@
         "distance": "Distanse"
       },
       "seconds": "Sekunder",
-      "meters": "Meter"
+      "meters": "Meter",
+      "title": "Navn",
+      "titlePlaceholder": "f.eks. Overkropp A",
+      "day": "Dag",
+      "addExercise": "Legg til øvelse",
+      "searchPlaceholder": "Søk: benkpress, squat, roing …",
+      "results": "Treff",
+      "custom": "Egen øvelse",
+      "customName": "Eget navn",
+      "addCustom": "Legg til som egen",
+      "removeExercise": "Fjern øvelse",
+      "set": "Sett",
+      "weight": "Vekt",
+      "reps": "Rep",
+      "fewerReps": "færre repetisjoner",
+      "moreReps": "flere repetisjoner",
+      "removeSet": "Fjern sett",
+      "repeatSet": "Gjenta sett",
+      "newSet": "Tomt sett",
+      "e1rmUnsure": "(usikker over 10 rep + RIR, ikke en rekord)",
+      "rirOver5": "Mer enn 5 i reserve: ingen e1RM-anslag",
+      "noReserve": "Reserve ikke oppgitt, beregnet til grensen",
+      "duration": "Varighet",
+      "rpe": "Anstrengelse (RPE 1–10)",
+      "toDiary": "Går inn i dagens dagbok som økt med {{load}} AU.",
+      "toDiaryHint": "Med varighet og anstrengelse vises økten som belastning i dagboken — uten begge blir den bare her.",
+      "save": "Lagre økt"
     },
     "map": {
       "front": "Forside",
@@ -5722,6 +5842,64 @@
       "less": "lite",
       "more": "mye",
       "relative": "Målt mot den mest belastede muskelen din denne uka, ikke et mål."
+    },
+    "eyebrow": "Sett, vekt, repetisjoner",
+    "title": "Trening",
+    "intro": "Det som skjedde: øvelse, vekt, repetisjoner, reserve. e1RM er et anslag og kalles det. Ingenting her er en plan.",
+    "introCoach": "Treningsloggen til den aktive utøveren. Bytt utøver i toppfeltet.",
+    "new": "Ny økt",
+    "untitled": "Økt",
+    "list": {
+      "title": "Økter",
+      "why": "Nyeste først. Trykk for å åpne.",
+      "empty": "Ingen økt ennå. Den første tar ett minutt: finn øvelsen, vekt, repetisjoner, ferdig.",
+      "edit": "Rediger",
+      "delete": "Slett",
+      "more": "Vis eldre økter ({{count}})",
+      "sets_one": "{{count}} sett",
+      "sets_other": "{{count}} sett"
+    },
+    "best": {
+      "title": "Rekorder",
+      "why": "Beste e1RM per øvelse, med forløp. Anslått etter Epley med RIR — ikke en målt 1RM. KYDON-regel, ikke vitenskapelig vurdert: reserven (RIR) teller som repetisjoner. De siste 4 ukene sammenlignes med de 4 før, fra fire treningsdager i den tidligere blokken og to i den siste. En forskjell teller først utover din vanlige variasjon, og minst rundt 3 % (én repetisjon).",
+      "empty": "Rekorder oppstår med første økt.",
+      "sessions_one": "{{count}} økt",
+      "sessions_other": "{{count}} økter",
+      "trend": "e1RM per økt",
+      "block": {
+        "up": "siste 4 uker {{delta}} % over de 4 før",
+        "down": "siste 4 uker {{delta}} % under de 4 før",
+        "within_noise": "siste 4 uker: ingen påviselig forskjell fra de 4 før"
+      }
+    },
+    "week": {
+      "title": "Denne uken",
+      "why": "Sju dager, telt, ikke vurdert.",
+      "sets": "Arbeidssett",
+      "volume": "Volum"
+    },
+    "muscles": {
+      "title": "Sett per muskelgruppe",
+      "none": "Ingen sett ennå denne uken.",
+      "names": {
+        "legs": "Bein",
+        "glutes": "Sete",
+        "calves": "Legger",
+        "back": "Rygg",
+        "lower_back": "Korsrygg",
+        "chest": "Bryst",
+        "shoulders": "Skuldre",
+        "neck": "Nakke",
+        "biceps": "Biceps",
+        "triceps": "Triceps",
+        "core": "Kjerne",
+        "full_body": "Hele kroppen",
+        "cardio": "Kondisjon"
+      }
+    },
+    "diaryLink": {
+      "why": "Søvn, vekt og energi står i dagboken — dit går også belastningen fra disse øktene.",
+      "open": "Åpne dagboken"
     }
   },
   "quickTimer": {
@@ -7839,7 +8017,82 @@
     "reference": {
       "minor": "KYDON-regel, ikke vitenskapelig vurdert: Under 18 år eller uten fødselsdato i profilen viser KYDON ikke noe kaloriforbruk. Barn og unge vokser fortsatt; ta spørsmål om mat med foreldrene dine og en lege.",
       "observedRule": "KYDON-regel, ikke vitenskapelig vurdert: Grovt anslag med 7700 kcal per kg vektendring. Vann, lite kroppsfett eller manglende måltider kan forskyve det mye.",
-      "palRule": "KYDON-regel, ikke vitenskapelig vurdert: De fem nivåene er en grov inndeling. Med mye trening kan behovet ditt være klart høyere."
+      "palRule": "KYDON-regel, ikke vitenskapelig vurdert: De fem nivåene er en grov inndeling. Med mye trening kan behovet ditt være klart høyere.",
+      "title": "Referanse, ikke mål",
+      "why": "Begge forbrukstallene er anslag. Tallet fra oppføringene dine står først, tallet fra formelen ved siden av.",
+      "observed": "Observert forbruk",
+      "observedMeta": "fra {{days}} dager med måltider og {{delta}} kg forskjell mellom første og siste uke (21 dagers avstand)",
+      "observedNeeds": "krever {{days}} dager med måltider og vekt i start og slutt",
+      "tdee": "Beregnet forbruk",
+      "tdeeMeta": "BMR {{bmr}} kcal × PAL {{pal}}",
+      "missing": "krever vekt (dagbok), høyde, fødselsdato og kjønn (profil)",
+      "intake": "Snittinntak 28 d",
+      "intakeMeta": "på {{n}} dager med måltider",
+      "pal": "Aktivitetsnivå (PAL), selvrapportert",
+      "palLevels": {
+        "1_2": "Stillesittende",
+        "1_375": "Lett aktiv",
+        "1_55": "Moderat aktiv",
+        "1_725": "Svært aktiv",
+        "1_9": "Ekstremt aktiv"
+      },
+      "formula": "Hvilestoffskifte etter Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·år ± konstant. I studier med voksne idrettsutøvere lå formelen bare for omtrent halvparten innenfor ±10 % av målt verdi (O’Neill mfl. 2023, CC BY 4.0). Bruk den som et grovt anslag. PAL er din egen oppgave, ikke en måling.",
+      "noTarget": "Dette er en målestokk, ikke et mål. Appen sier ikke hva du skal spise."
+    },
+    "eyebrow": "Det som ble spist",
+    "title": "Kosthold",
+    "intro": "Måltider med gram og energi. Under det en referanse med formel, kilde og feil — ikke et mål. Hva du spiser, bestemmer du.",
+    "introCoach": "Måltidene til den aktive utøveren. Referansen er en beregning, ikke en instruks.",
+    "slots": {
+      "breakfast": "Frokost",
+      "lunch": "Lunsj",
+      "dinner": "Middag",
+      "snack": "Mellommåltid",
+      "pre": "Før økten",
+      "intra": "Under økten",
+      "post": "Etter økten"
+    },
+    "macros": {
+      "protein": "Protein",
+      "carbs": "Karbohydrater",
+      "fat": "Fett"
+    },
+    "day": {
+      "kcal": "Energi i dag",
+      "fiber": "Fiber {{g}} g",
+      "coverage": "Mikronæringsstoffer dokumentert for {{covered}} av {{total}} poster — et utsagn om dataene, ikke om maten.",
+      "empty": "Ingenting registrert ennå."
+    },
+    "meal": {
+      "sum": "{{kcal}} kcal · P {{protein}} · K {{carbs}} · F {{fat}}",
+      "addFood": "Legg til matvare",
+      "remove": "Fjern",
+      "newSlot": "Legg til måltid"
+    },
+    "search": {
+      "label": "Søk matvare",
+      "placeholder": "havregryn, skyr, ris … eller strekkode",
+      "core": "Fra kjernen",
+      "noneCore": "Ingenting i kjernen — søk på nett eller stav annerledes.",
+      "online": "Søk på nett (Open Food Facts)",
+      "loading": "Søker hos Open Food Facts …",
+      "offline": "Ingen forbindelse — kjernen blir, Open Food Facts ikke.",
+      "error": "Open Food Facts er ikke tilgjengelig akkurat nå.",
+      "offResults": "Fra Open Food Facts",
+      "noneOff": "Ingenting der heller.",
+      "offQuality": "Brukerdata, delvis ufullstendige — uten mikronæringsstoffer.",
+      "grams": "Gram",
+      "preview": "{{kcal}} kcal · protein {{protein}} g · karbohydrater {{carbs}} g · fett {{fat}} g",
+      "add": "Legg til",
+      "portion": "Porsjon"
+    },
+    "source": {
+      "core": "kjerne",
+      "off": "Open Food Facts",
+      "custom": "egen"
+    },
+    "links": {
+      "why": "Vekten kommer fra dagboken; en kostholdsbeslutning noteres i cockpiten."
     }
   },
   "method": {
@@ -8274,7 +8527,37 @@
     }
   },
   "competition": {
-    "houseRule": "KYDON-regel, ikke vitenskapelig vurdert: Testdatoene 12, 6 og 2 uker før konkurransen er et forslag."
+    "houseRule": "KYDON-regel, ikke vitenskapelig vurdert: Testdatoene 12, 6 og 2 uker før konkurransen er et forslag.",
+    "title": "Din konkurranse",
+    "noneBody": "Med en dato blir diagnostikken en ramme: tre kontrollpunkter regnet bakover fra dagen, og målingene dine projisert på den.",
+    "setInProfile": "Legg inn konkurransen i profilen din",
+    "daysToGo_one": "om {{count}} dag",
+    "daysToGo_other": "om {{count}} dager",
+    "past": "er passert",
+    "kind": {
+      "foundation": "Grunnlag",
+      "specific": "Spesifikk",
+      "form": "Formsjekk"
+    },
+    "weeksBefore_one": "{{count}} uke før",
+    "weeksBefore_other": "{{count}} uker før",
+    "status": {
+      "done": "målt",
+      "due": "forfaller nå",
+      "upcoming": "planlagt",
+      "missed": "hoppet over"
+    },
+    "projection": "Form på konkurransedagen",
+    "latest": "siste",
+    "points": "fra {{count}} målinger over {{days}} dager",
+    "goalOutlook": {
+      "reaches": "Mål {{goal}} innen rekkevidde",
+      "misses": "Mål {{goal}} utenfor rekkevidde",
+      "unclear": "Mål {{goal}} åpent — båndet krysser det"
+    },
+    "noProjection": "En framskriving krever fire målinger over tid per test — og dagen kan ikke ligge lenger unna enn målingene rekker.",
+    "assumption": "Projeksjonen forutsetter at ingenting endrer seg. Det er nøyaktig dens utsagn: her ender det hvis ingenting endrer seg. Båndet kommer fra din egen variasjon: jo lenger unna dagen er, og jo færre målinger som finnes, desto bredere blir det. Søylen viser hvor målingen din på dagen trolig vil ligge; streken i den er bare midten av området, den prikkede linjen er målet ditt. Ingenting av dette er et løfte.",
+    "bandLabel": "Område {{low}} til {{high}} {{unit}}, midt {{value}} {{unit}}"
   },
   "sportModule": {
     "eurNoMethod": "CMJ/SJ: målemetoden er ikke oppgitt, derfor ikke noe forhold.",
@@ -8290,17 +8573,25 @@
   },
   "variants": {
     "lineRule": {
+      "1": "Begge føtter over linjen",
+      "2": "Linjen bare berørt",
       "3": "Begge føttene over linjen, innendørs"
     },
     "stopRule": {
+      "1": "Første fall i hoftene",
+      "2": "Én korreksjon tillatt",
       "3": "Med bånd, én advarsel",
       "4": "Hver holdningsfeil teller, én korreksjon"
     },
     "pressExercise": {
+      "1": "Benkpress med vektstang",
+      "2": "Annen pressøvelse",
       "3": "Benkpress, fast opptrapping",
       "4": "Sittende frontpress, fast opptrapping"
     },
     "jumpForm": {
+      "1": "Gjennomsnitt av alle 10 hopp",
+      "2": "Gjennomsnitt av de 5 beste av 10 hopp",
       "3": "5 beste hopp, beste av 3 runder"
     },
     "runDistance": {
@@ -8324,6 +8615,111 @@
       "2": "Frontbøy",
       "3": "Gobletbøy",
       "4": "Annen knebøy"
+    },
+    "title": "Utførelse",
+    "hint": "Utførelsen endrer verdien. Bare det som er utført likt, sammenlignes; uten angivelse bare med målinger uten angivelse.",
+    "changed": "Utført annerledes sist. Verdien sammenlignes ikke med de tidligere.",
+    "firstStated": "Tidligere målinger oppgir ikke utførelsen og sammenlignes ikke med denne. Var den lik, legg den til der under «Korriger verdi».",
+    "withReference": "referanseverdier finnes",
+    "suggestion": "Forslag: {{variant}}. Det finnes dokumenterte referanseverdier for dette.",
+    "posture": {
+      "1": "Sittende",
+      "2": "Stående",
+      "3": "Stående, strak arm"
+    },
+    "holdSeconds": {
+      "2": "2 s",
+      "3": "3 s",
+      "4": "4 s"
+    },
+    "takeOff": {
+      "1": "Fra stillestående",
+      "2": "Med tilløpssteg"
+    },
+    "punchType": {
+      "1": "Jab",
+      "2": "Cross",
+      "3": "Krok",
+      "4": "Uppercut"
+    },
+    "bodySide": {
+      "1": "Venstre",
+      "2": "Høyre"
+    },
+    "pullGrip": {
+      "1": "Overhåndsgrep",
+      "2": "Nøytralt grep",
+      "3": "Underhåndsgrep"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Offisiell konkurranse",
+      "2": "Test eller trening"
+    },
+    "brakeLoad": {
+      "75": "7,5 % av kroppsvekten",
+      "90": "9 % av kroppsvekten",
+      "100": "10 % av kroppsvekten"
+    },
+    "workoutLoad": {
+      "1": "Som foreskrevet",
+      "2": "Tilpasset"
+    },
+    "liftEvent": {
+      "1": "Konkurranse, tre løft",
+      "2": "Konkurranse, bare dette løftet",
+      "3": "Test eller trening"
+    },
+    "liftGear": {
+      "1": "Raw (knesleeves tillatt)",
+      "2": "Med knebind eller støttedrakt"
+    },
+    "dopingTested": {
+      "1": "Dopingtestet kategori",
+      "2": "Ikke oppført som testet"
+    },
+    "pushUpForm": {
+      "1": "40 s, strak kropp",
+      "2": "40 s, på knærne",
+      "3": "Uten tidsgrense, strak kropp",
+      "4": "Uten tidsgrense, på knærne"
+    },
+    "broncoForm": {
+      "1": "Gress, sko med knotter, fot på linjen ved hver vending",
+      "2": "Annet"
+    },
+    "rugbyPosition": {
+      "1": "Første rekke (props, hooker)",
+      "2": "Andre rekke",
+      "3": "Tredje rekke",
+      "4": "Halvbacker",
+      "5": "Sentere",
+      "6": "Vinger og fullback"
+    },
+    "rowForm": {
+      "1": "Stang i hoftehøyde, hælene i gulvet",
+      "2": "Modifisert pull-up: brystet til et bånd 20 cm under stangen"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, lov å sette ned",
+      "2": "Annen vekt eller strekning"
+    },
+    "fvForm": {
+      "1": "Friksjonsergometer, 4 × 7 s mot 2, 3, 4 og 5 kg",
+      "2": "Annet"
+    },
+    "lactateForm": {
+      "1": "Tredemølle 0 %, fra 7,2 km/t, +1,8 km/t hvert 3. min, terskel 4 mmol/l",
+      "2": "Tredemølle 1 %, fra 8,6 km/t, +1,4 km/t hvert 5. min, terskel etter modifisert Dmax",
+      "3": "Annet"
+    },
+    "flyingRunUp": {
+      "1": "20 m fra stående",
+      "2": "30 m fra stående",
+      "3": "Annet tilløp"
     }
   },
   "variantSteps": {
@@ -8399,7 +8795,24 @@
   },
   "lever": {
     "requirementOf": "{{value}} av 1",
-    "requirementSource": "Fastsatt av KYDON, uten studiekilde"
+    "requirementSource": "Fastsatt av KYDON, uten studiekilde",
+    "title": "Kravgap",
+    "intro": "Kravet i disiplinen din mot din målte profil, akse for akse.",
+    "requirement": "Krav",
+    "yours": "Ditt nivå",
+    "open": "åpent",
+    "evidence_one": "fra {{count}} måling",
+    "evidence_other": "fra {{count}} målinger",
+    "noDiscipline": "Uten valgt disiplin finnes det ikke noe krav å lese profilen mot. Velg én i profilen din.",
+    "tooFew": "Så snart én akse i disiplinen din er dekket, vises sammenligningen her.",
+    "unmeasured": "Ikke målt ennå — åpent, ikke et funn:",
+    "pending": "KYDON har ennå ingen måleverdi for dette:",
+    "unweighted": "Metriske akser uten kravnivå, derfor ikke rangert:",
+    "where": "Hva som følger av det, er ditt valg — sammen med treneren din.",
+    "all": "Alle akser",
+    "method": "Rekkefølgen er profilens, ikke en rangering: persentiler fra ulike sammenligningsgrupper kan ikke rangeres mot hverandre. «Åpen» er en regel fra KYDON uten studiekilde: krav fra {{req}} og en vurdert norm som plasserer verdien i nedre fjerdedel. Uten vurdert norm vises en akse under midten av sammenligningsgruppen som «orientering fra gruppesammenligning», ikke som åpen.",
+    "unrated": "Målt, men uten nivå:",
+    "group": "Sammenligningsgruppe: {{group}}"
   },
   "entryDraft": {
     "restored": "Den påbegynte registreringen din er gjenopprettet.",
@@ -8411,7 +8824,59 @@
     "areaNotFound": "Dette området finnes ikke."
   },
   "tests": {
-    "fromAttempts": "Beregnet ut fra forsøkene."
+    "fromAttempts": "Beregnet ut fra forsøkene.",
+    "fromLast": "Overført fra forrige måling, sjekk gjerne.",
+    "title": "Testkatalog",
+    "intro": "Standardiserte tester med innebygd protokoll. Etter hver gjennomføring beregnes 1RM, VO2max, relativ styrke og fart automatisk.",
+    "filter": "Kategori",
+    "all": "Alle",
+    "count": "{{count}} tester",
+    "notFound": "Denne testen finnes ikke.",
+    "protocol": "Protokoll",
+    "enterResult": "Registrer resultat",
+    "performedOn": "Dato",
+    "derived": "Beregnet fra dette",
+    "save": "Lagre resultat",
+    "saved": "Lagret",
+    "missing": "Mangler fortsatt: {{fields}}",
+    "needBodyWeight": "Kroppsvekt mangler for relativ styrke.",
+    "addBodyWeight": "Legg den inn i profilen",
+    "repsWarning": "Over {{limit}} repetisjoner blir 1RM-estimatet markant mindre nøyaktig.",
+    "timer": "Tidtaker",
+    "start": "Start",
+    "pause": "Pause",
+    "reset": "Nullstill",
+    "fixErrors": "Rett de markerte feltene",
+    "notes": "Notat (valgfritt)",
+    "notesHint": "Forhold, avvik, fravik fra protokollen.",
+    "provisional": "foreløpig",
+    "provisionalHint": "Dette tallet bygger på en definisjon gjort av denne appen, ikke på en publisert formel. Det erstattes når dokumenterte referanseverdier finnes.",
+    "changeSport": "Endre",
+    "chooseSportHint": "Testene som måles for den disiplinen vises da her. Uten valg beholdes hele katalogen.",
+    "searchSport": "Søk idrett",
+    "searchSportPlaceholder": "Søk — f.eks. judo, maraton, brannkonstabel",
+    "coreCount_one": "{{count}} kjernetest",
+    "coreCount_other": "{{count}} kjernetester",
+    "noSportMatch": "Ingen idrett funnet for «{{query}}». Hele katalogen står nedenfor.",
+    "coreFor": "Kjernetester for {{sport}}",
+    "optionalFor": "Flere tester for {{sport}}",
+    "optionalHint": "Nyttige, men ikke nødvendige for en komplett profil.",
+    "otherTests": "Resten av katalogen",
+    "labSetting": "lab",
+    "equipmentFilter": "Det jeg har",
+    "equipmentFilterHint": "Velg utstyret ditt — katalogen viser da hva det kan måle. Uten valg vises alt.",
+    "equipmentShow": "Velg utstyr",
+    "equipmentHide": "Lukk utstyrsvalg",
+    "equipmentSelected": "{{count}} av {{total}} valgt",
+    "equipmentClear": "Tøm valg",
+    "equipmentMissing": "mangler: {{items}}",
+    "equipmentDoable": "{{count}} av dem med ditt utstyr",
+    "equipmentNoneDoable": "Ingenting her kan måles med dette utstyret. Én ting til, og katalogen fylles igjen.",
+    "attachToOpen": "Tell med i den åpne økten «{{title}}». Uten avkrysning forblir resultatet en enkelttest og økten forblir åpen.",
+    "phaseSet": "Serie {{n}} av {{of}}",
+    "phaseRest": "Pause",
+    "splitTime": "Målestrekning ut fra mellomtidene: {{time}} s",
+    "splitHint": "Legg inn enten tiden for målestrekningen eller begge mellomtidene fra en 40 m sprint."
   },
   "athleteToday": {
     "gap": {
@@ -8566,11 +9031,92 @@
     "ruhend": "Kan ikke vurderes nå"
   },
   "year": {
-    "noGainHeld": "Sammenlignet med årets første måling viser ingen vurdert test en endring utover din vanlige variasjon."
+    "noGainHeld": "Sammenlignet med årets første måling viser ingen vurdert test en endring utover din vanlige variasjon.",
+    "title": "Ditt {{year}}",
+    "intro": "Hva som ble målt i år — og hva av det som kan fastslås.",
+    "emptyTitle": "Ingen år å se tilbake på ennå",
+    "emptyBody": "Når du har målt, vises en gjennomgang av året ditt her.",
+    "numbers": "I tall",
+    "results": "målinger",
+    "testsUsed": "ulike tester",
+    "assessments": "fullførte økter",
+    "personalBests": "personlige rekorder",
+    "activeMonths": "måneder med måling",
+    "ofTwelve": "{{count}} av 12",
+    "development": "Utvikling",
+    "developmentHint": "Bare det som overstiger din egen variasjon, telles.",
+    "gain": "Framgang utover din vanlige variasjon: {{test}}, {{change}}.",
+    "drop": "Nedgang utover din vanlige variasjon: {{test}}, {{change}}.",
+    "noGain": "I ingen av de vurderte testene overstiger endringen din vanlige variasjon. Det betyr ikke at ingenting skjedde — bare at disse målingene ikke kan fastslå det.",
+    "withinNoise": "{{count}} tester til endret seg, men innenfor din vanlige variasjon.",
+    "generalProfile": "Generell profil",
+    "card": "Kort til å dele",
+    "cardHint": "Uten navn og fødselsdato — kortet bærer prestasjonsverdier, ikke personopplysninger.",
+    "cardAlt": "Prestasjonskortet ditt som bilde",
+    "cardDownload": "Last ned kort",
+    "cardFooter": "{{results}} målinger i {{year}}",
+    "cardCaveat": "Ingen medisinsk uttalelse og ikke sammenlignbart på tvers av idretter.",
+    "cardPrivacy": "Bildet lages på enheten din og lastes ikke opp noe sted. Hva du gjør med det, er opp til deg.",
+    "cardSentenceGain": "{{test}}: {{change}} — utover din egen variasjon.",
+    "cardSentenceNone": "Ingen endring utover din egen variasjon. Og ingen oppdiktet.",
+    "cardProven": "utover variasjonen",
+    "cardWithinNoise": "innenfor variasjonen",
+    "cardProfile": "Profil",
+    "noVerdict": "Ingen vurdering for {{count}} tester til: det krever minst fem sammenlignbare målinger på ulike dager.",
+    "cardAxesNote": "Bare vurderte akser har en lengde.",
+    "cardOpen": "variasjon ennå ukjent",
+    "cardSentenceOpen": "Om en endring overstiger din egen variasjon, er fortsatt åpent.",
+    "notCompared": "Ingen sammenligning mulig i år – tester: {{count}}. Det krever to sammenlignbare målinger i samme år.",
+    "cardSentenceDrop": "{{test}}: {{change}} — nedgang utover din egen variasjon.",
+    "cardSentenceJudged": "Ingen endring utover din egen variasjon i de vurderte testene.",
+    "cardSentenceNoComparison": "I år er ingen sammenligning mulig ennå."
   },
   "push": {
     "offer": "Push har vært av på denne enheten siden du logget ut her. Du kan også slå det på senere under «Påminnelser».",
-    "offerLater": "Ikke nå"
+    "offerLater": "Ikke nå",
+    "title": "Push-varsler",
+    "hint": "Minner deg på nye målinger også når KYDON er lukket, og leverer meldinger fra treneren din. Serveren får bare vite datoen for neste måling – ingen tester, ingen verdier. Leveringen går via nettleserens push-tjeneste (f.eks. Google, Apple eller Mozilla).",
+    "enable": "Slå på push",
+    "disable": "Slå av push",
+    "test": "Send testvarsel",
+    "testSent": "Testvarsel sendt.",
+    "on": "Push er slått på for denne enheten.",
+    "failed": "Det gikk ikke. Prøv igjen senere.",
+    "state": {
+      "unsupported": "Denne nettleseren støtter ikke push-varsler.",
+      "unavailable": "Push-statusen kan ikke leses av i denne nettleseren akkurat nå. Last inn siden på nytt for å prøve igjen.",
+      "needs_install": "På iPhone fungerer push bare fra den installerte appen: i Safari «Del → Legg til på Hjem-skjerm», og åpne KYDON derfra.",
+      "signed_out": "Push krever en konto. Logg inn, så kan du slå det på her.",
+      "denied": "Varsler er blokkert i nettleseren. Tillat dem i nettstedsinnstillingene."
+    },
+    "coach": {
+      "title": "Melding til utøverne dine",
+      "hint": "Sendes som push til tilknyttede utøvere med egen konto. Maks tre meldinger per utøver per dag.",
+      "message": "Melding",
+      "placeholder": "f.eks. Testdag lørdag kl. 9, hall 2",
+      "noPush": "ingen push",
+      "send": "Send",
+      "sent_one": "Sendt til {{count}} utøver.",
+      "sent_other": "Sendt til {{count}} utøvere.",
+      "limit": "Dagsgrensen er nådd for disse utøverne."
+    },
+    "topics": {
+      "title": "Hva du får som push",
+      "due": "Nye målinger som er på tide",
+      "dueHint": "Serveren får bare vite datoen for neste måling.",
+      "agenda": "Avtaler",
+      "agendaHint": "Konkurranse dagen før, testtidspunkt på selve dagen. Serveren får bare vite datoen.",
+      "release": "Appoppdateringer",
+      "releaseHint": "Et varsel når KYDON har fått nye funksjoner.",
+      "activity": "Aktiviteten til utøverne dine",
+      "activityHint": "Et varsel om at tilknyttede utøvere har registrert noe — uten navn, uten verdier, høyst én gang i timen.",
+      "weekly": "Mandagsbrev",
+      "weeklyHint": "På mandag et varsel om at brevet ditt er klart. Uten innhold, bare at det finnes.",
+      "plan": "Planer fra treneren din",
+      "planHint": "Et varsel om at en trener har tilbudt deg en plan. Uten navn og innhold, høyst én gang i timen."
+    },
+    "notifyCoach": "Varsle treneren min om aktiviteten min",
+    "notifyCoachHint": "Er du knyttet til en trener, får han vite via push AT du har registrert noe — ikke hva. Du kan slå det av her."
   },
   "wrongPerson": {
     "title": "Person i feil konto",
@@ -8638,5 +9184,394 @@
     "dropTeam": "Det går ikke så lenge et team arbeider med disse dataene.",
     "dropFailed": "Det gikk ikke. Prøv igjen.",
     "dropConfirm": "Profiler, målinger, dagbok, økter, beslutninger, delte innsjekkinger og måltider i kontoen din slettes på serveren. Synkroniseringen slås av. På denne enheten blir alt værende. Den krypterte andrekopien av helseopplysningene dine sletter du i helseområdet. Andre enheter som fortsatt synkroniserer, laster opp dataene sine igjen; slå det av der først."
+  },
+  "history": {
+    "title": "Historikk",
+    "count": "{{count}} resultater",
+    "emptyTitle": "Ingen historikk ennå",
+    "emptyBody": "Når du registrerer tester, vises hvert resultat og trenden per test her.",
+    "allResults": "Alle resultater",
+    "chooseTest": "Velg test",
+    "manage": "Administrer oppføringer",
+    "manageHint": "Slett enkeltresultater",
+    "dropped_one": "{{count}} måling har ingen verdi etter dagens regel. Den står med begrunnelse under «Mine verdier».",
+    "dropped_other": "{{count}} målinger har ingen verdi etter dagens regel. De står med begrunnelse under «Mine verdier».",
+    "leftOut_one": "{{count}} annen måling teller ikke med her.",
+    "leftOut_other": "{{count}} andre målinger teller ikke med her.",
+    "deleteResult": "Slett {{test}}",
+    "search": "Søk",
+    "searchPlaceholder": "Testnavn eller notat",
+    "category": "Kategori",
+    "from": "Fra",
+    "to": "Til",
+    "sort": "Sorter",
+    "sortBy": {
+      "newest": "Nyeste først",
+      "oldest": "Eldste først",
+      "best": "Beste først",
+      "worst": "Svakeste først"
+    },
+    "sortNote": "«Beste» måler avstanden til din egen rekord i den testen — råverdier fra ulike tester er ikke én skala.",
+    "reset": "Nullstill",
+    "matching_one": "{{count}} måling",
+    "matching_other": "{{count}} målinger",
+    "personalBests": "Personlige rekorder",
+    "personalBestsCount_one": "{{count}} test",
+    "personalBestsCount_other": "{{count}} tester",
+    "staleBest": "over ett år gammel",
+    "attempts_one": "{{count}} måling",
+    "attempts_other": "{{count}} målinger",
+    "showAll": "Vis alle {{count}}",
+    "showFewer": "Vis færre"
+  },
+  "attempts": {
+    "title": "Forsøk",
+    "add": "Forsøk",
+    "hint": "Uten oppføringer lagres enkeltverdien over. Med forsøk utledes den tellende verdien fra dem — hvert forsøk beholdes.",
+    "value": "Forsøk {{index}}",
+    "remove": "Fjern forsøk {{index}}",
+    "selection": "Telling",
+    "explain": {
+      "best": "Det beste forsøket teller, med alle sekundærverdier fra det forsøket.",
+      "worst": "Det svakeste forsøket teller — nyttig når repeterbarhet er det som betyr noe.",
+      "mean": "Prestasjonsverdien er et gjennomsnitt. Sekundærverdier hentes fra forsøket nærmest snittet i stedet for å finnes opp.",
+      "median": "Det midterste forsøket teller. Mer robust mot ett avvikende forsøk enn snittet."
+    },
+    "valid": "Gyldig",
+    "validity": "Gyldighet forsøk {{index}}",
+    "invalid": {
+      "depth": "Ugyldig: dybde",
+      "technique": "Ugyldig: teknikk",
+      "assisted": "Ugyldig: med hjelp",
+      "false_start": "Ugyldig: tyvstart",
+      "line_missed": "Ugyldig: linje ikke nådd",
+      "equipment": "Ugyldig: utstyr",
+      "other": "Ugyldig: annen årsak"
+    },
+    "hintSides": "Hver rad er ett forsøk per side (forsøk 1, 2, 3). For hver side teller det beste eller gjennomsnittet, og alle forsøk beholdes. Er bare den ene siden ugyldig, la feltet stå tomt."
+  },
+  "benchmark": {
+    "band": "Prestasjonsbånd",
+    "bandFrom": "fra persentil {{percentile}}",
+    "bandCaveat": "Båndet er en annen framstilling av samme persentil, ikke ny innsikt. Grensene (35 / 60 / 80 / 95) er fastsatt, ikke utledet fra dataene.",
+    "population": "Sammenligningsgruppe",
+    "mismatch": "Sammenligningen er mot trente voksne. Etter egen oppgave tilhører du en annen gruppe — les persentilen med det i mente.",
+    "missing": {
+      "no_sex": "Uten kjønn finnes ingen referansesammenligning.",
+      "no_age": "Uten fødselsdato finnes ingen referansesammenligning.",
+      "no_reference": "Det finnes ingen referanse for denne testen."
+    },
+    "notValidated": "Eksperimentell referanse — ikke avstemt mot et publisert normutvalg.",
+    "method": "Metode",
+    "sampleUnknown": "utvalg ikke innhentet"
+  },
+  "emphasis": {
+    "title": "Vektlegging",
+    "volume": "KYDON-regel, ikke vitenskapelig vurdert: mål på nytt etter {{minWeeks}}–{{maxWeeks}} uker.",
+    "verifyWith": "Kontroller med: {{tests}}",
+    "confidence": {
+      "high": "Aksen målt minst tre ganger",
+      "medium": "Aksen målt to ganger",
+      "low": "Aksen målt høyst én gang"
+    },
+    "disclaimer": "En prestasjonsanbefaling, ikke medisinsk råd eller treningsplan. Bare aksens egenskaper nevnes, ingen mengde, øvelser, sett eller repetisjoner."
+  },
+  "notes": {
+    "title": "Notater",
+    "hint": "Fritekst om denne personen. Analyseres ikke av appen.",
+    "placeholder": "f.eks. treningsfokus, avtaler, observasjoner",
+    "audit": "Siste endringer",
+    "auditEmpty": "Ingen endringer registrert ennå.",
+    "auditNote": "Loggen fanger opp når noe skjedde — ikke hva som sto der før. En historikk over alle tidligere tilstander ville vært et andre datalager med de samme personopplysningene.",
+    "action": {
+      "created": "Opprettet",
+      "edited": "Redigert",
+      "deleted": "Slettet",
+      "imported": "Importert",
+      "exported": "Eksportert"
+    },
+    "entity": {
+      "result": "Måling",
+      "assessment": "Testøkt",
+      "biometric": "Biometri",
+      "profile": "Profil",
+      "athlete": "Utøver",
+      "data": "Data",
+      "focus": "Fokus"
+    }
+  },
+  "ageClass": {
+    "u20": "U20",
+    "20s": "20–29",
+    "30s": "30–39",
+    "40s": "40–49",
+    "50s": "50–59",
+    "60plus": "60+"
+  },
+  "community": {
+    "eyebrow": "Fellesskap",
+    "title": "Anonymisert sammenligning",
+    "body": "Her vil det stå hvor mange utøvere som har gjennomført en test og hvilken persentil resultatet ditt ligger i — anonymisert og bare med ditt uttrykkelige samtykke.",
+    "status": "Ingen sammenligningsdata ennå",
+    "statusBody": "En fellesskapssammenligning trenger nok målinger som er uttrykkelig delt til formålet — det finnes ikke ennå. Inntil da står det ærlig her: ingen data — i stedet for et oppdiktet tall.",
+    "example": "Slik vil det se ut",
+    "exampleLine": "«1 284 utøvere gjennomførte denne testen. Ditt resultat: 72. persentil.»",
+    "principles": "Prinsipper",
+    "principle1": "Ingen feed, ingen likes, ingen flammer — en sammenligning, ikke noe annet.",
+    "principle2": "Sammenligningsdata håndteres atskilt fra dataene dine og deles bare etter samtykke.",
+    "principle3": "En fellesskapspersentil erstatter ingen publisert referanse; begge står side om side, med opphav."
+  },
+  "stages": {
+    "up": "Ett trinn opp",
+    "down": "Ett trinn tilbake",
+    "reset": "Nullstill",
+    "hint": "Telleren følger trinnene som er nådd og starter fra det første. Signaltonene kommer fra lydsporet til protokollen din — appen setter bevisst ingen egen takt, som ville vært en annen belastning under samme navn."
+  },
+  "csvImport": {
+    "title": "Importer fra et regneark",
+    "intro": "Fører du allerede en tabell med målinger, trenger du ikke starte på nytt. CSV fra Excel, Numbers eller Google Sheets.",
+    "step1": "1. Velg en fil",
+    "step1Hint": "Én rad per måledag, én kolonne per test, pluss en kolonne med dato.",
+    "choose": "Velg CSV-fil",
+    "unreadable": "Denne filen kunne ikke leses som tabell. Forventet en overskriftsrad og minst én datarad, skilt med semikolon, komma eller tabulator.",
+    "step2": "2. Tilordne kolonner",
+    "step2Hint": "Foreslått ut fra kolonnenavnene. Ingenting gjettes — det som står her, er det som importeres.",
+    "unnamedColumn": "(uten navn)",
+    "roleOf": "Betydning av kolonne {{column}}",
+    "roleIgnore": "ikke importer",
+    "roleDate": "Dato",
+    "roleTestColumn": "Test (per rad)",
+    "roleValue": "Verdi (per rad)",
+    "roleNote": "Notat",
+    "step3": "3. Forhåndsvisning",
+    "step3Hint": "Først etter dette skrives noe.",
+    "willImport": "{{count}} verdier importeres.",
+    "willSkip": "{{count}} rader utelates — vanligvis mangler datoen, eller raden inneholder ikke noe tall.",
+    "outside": "Ikke overført fordi verdien ligger utenfor testens grenser, eller datoen ligger i fremtiden: {{count}}",
+    "unclear": "Ikke overført: {{count}}. Målet for {{tests}} er definert på nytt, og filen sier ikke hvilket som menes. Legg inn disse verdiene for hånd.",
+    "needDate": "Uten datokolonne kan ingenting importeres: en måling uten tidspunkt har ingen historikk.",
+    "day": "Dato",
+    "value": "Verdi",
+    "andMore": "og {{count}} til",
+    "apply": "Importer verdier",
+    "done": "{{count}} verdier importert.",
+    "noteMarker": "importert fra regneark"
+  },
+  "journey": {
+    "title": "Din reise",
+    "hint": "Hva som skjedde — starten, personlige rekorder, fullførte økter, i dag.",
+    "kind": {
+      "start": "Første måling",
+      "personal_best": "Personlig rekord",
+      "assessment": "Økt",
+      "now": "I dag"
+    }
+  },
+  "focus": {
+    "title": "Treningsfokus",
+    "hint": "Et funn fra diagnostikken, en prioritet og din setning om det. Ikke en treningsplan.",
+    "empty": "Ingen fokus satt ennå. Et fokus dokumenterer hva det jobbes med og når det måles igjen.",
+    "add": "Sett et fokus",
+    "limit": "Høyst {{count}} åpne fokus. En liste med tolv prioriteter har ingen.",
+    "closed": "Lukket ({{count}})",
+    "close": "Lukk",
+    "reopen": "Gjenåpne",
+    "delete": "Slett",
+    "axis": "Område",
+    "unmeasured": "ikke målt ennå",
+    "allAxesTaken": "Alle områder har allerede et åpent fokus.",
+    "priorityLabel": "Prioritet",
+    "priority": {
+      "1": "Først",
+      "2": "Deretter",
+      "3": "Ved siden av"
+    },
+    "note": "Din instruks",
+    "notePlaceholder": "Med egne ord: hva det jobbes med og hva det skal ses etter.",
+    "reviewAt": "Mål igjen den",
+    "reviewOn": "Gjennomgang {{date}}",
+    "save": "Lagre fokus",
+    "cancel": "Avbryt",
+    "notYetMeasured": "Ikke målt igjen siden.",
+    "firstMeasure": "Målt {{date}} — ingen tidligere måling å sammenligne med.",
+    "noTests": "Ingen tester er knyttet til dette området. Du bestemmer oppfølgingsmålingen selv.",
+    "verdict": {
+      "better": "Målt {{change}} bedre siden ({{date}}) — mer enn din egen variasjon.",
+      "worse": "Målt {{change}} dårligere siden ({{date}}) — mer enn din egen variasjon.",
+      "within_noise": "{{change}} forskjell siden ({{date}}) — innenfor din egen variasjon.",
+      "unknown_error": "Målt igjen {{date}}: {{change}} forskjell. Om det er mer enn variasjon, er fortsatt åpent.",
+      "first": "Målt {{date}} — ingen tidligere måling å sammenligne med."
+    },
+    "notATrainingPlan": "KYDON måler og klassifiserer. Øvelser, sett og treningsplaner er bevisst utelatt — setningen over er din, appen legger ikke til noe og analyserer den ikke.",
+    "reportTitle": "Treningsfokus",
+    "reportIntro": "Satt av treneren. Vurderingen ved siden av er målt, ikke anslått."
+  },
+  "between": {
+    "title": "Mellom testene",
+    "recent_one": "{{count}} oppføring de siste 14 dagene",
+    "recent_other": "{{count}} oppføringer de siste 14 dagene",
+    "none": "Ingen oppføring ennå.",
+    "last": "sist {{date}}",
+    "add": "Legg til",
+    "why": "Søvn, belastning, kropp: ikke prestasjon, men de gjør neste måling lesbar. Et hopp med tre kilo mer kroppsvekt betyr noe annet. Ingenting vurderes."
+  },
+  "diary": {
+    "eyebrow": "Hver kveld",
+    "title": "Dagbok",
+    "intro": "Vekt, søvn, energi, økter. Ingen vurdering — bare tallene som gjør neste testdag lesbar.",
+    "introCoach": "Dagboken til den aktive utøveren. Bytt utøver i toppfeltet.",
+    "today": "I dag",
+    "yesterday": "I går",
+    "backToToday": "Tilbake til i dag",
+    "prevDay": "Forrige dag",
+    "nextDay": "Neste dag",
+    "fields": {
+      "weightKg": "Vekt",
+      "sleepHours": "Søvn",
+      "sleepQuality": "Søvnkvalitet",
+      "stress": "Stress",
+      "soreness": "Stølhet",
+      "steps": "Skritt",
+      "adherence": "Plan fulgt",
+      "note": "Notat"
+    },
+    "scale": {
+      "poor": "urolig",
+      "deep": "dyp",
+      "calm": "rolig",
+      "tense": "anspent",
+      "none": "ingen",
+      "strong": "sterk",
+      "offPlan": "utenfor planen",
+      "onPlan": "som planlagt",
+      "easy": "lett",
+      "maximal": "maksimal"
+    },
+    "sessions": {
+      "title": "Økter",
+      "new": "Legg til økt",
+      "add": "Lagre økt",
+      "remove": "Fjern økt",
+      "kind": "Type",
+      "duration": "Varighet",
+      "rpe": "Anstrengelse (RPE 1–10)",
+      "rpeHint": "Hvor hard var økten som helhet? Velg først, lagre så.",
+      "loadPreview": "Øktbelastning: {{load}} AU — varighet ganger anstrengelse (Foster, sRPE).",
+      "dayLoad": "Dagsbelastning {{load}} AU",
+      "kinds": {
+        "strength": "Styrke",
+        "endurance": "Utholdenhet",
+        "sport": "Sport",
+        "mobility": "Bevegelighet",
+        "other": "Annet"
+      },
+      "toTraining": "Sett i treningsloggen",
+      "rpeNotRecorded": "RPE ikke registrert"
+    },
+    "more": {
+      "title": "Registrer mer",
+      "why": "Kjernen forblir liten. Det du slår på her, ser du hver dag — det du ikke slår på, aldri."
+    },
+    "strip": {
+      "title": "Fjorten dager",
+      "why": "Prikker er dagsverdier, søyler er belastning. Skravert er en dag uten oppføring — den mangler, den er ikke null.",
+      "summary": "{{n}} av {{days}} dager registrert",
+      "none": "ingenting registrert ennå",
+      "gap": "ingen oppføring"
+    },
+    "metrics": {
+      "load": "Dagsbelastning (AU)",
+      "weightKg": "Vekt (kg)",
+      "sleepHours": "Søvn (t)",
+      "energy": "Energi (1–5)",
+      "stress": "Stress (1–5)",
+      "soreness": "Stølhet (1–5)",
+      "steps": "Skritt"
+    },
+    "stats": {
+      "title": "Nøkkeltall",
+      "why": "Sju dager, beskrevet, ikke vurdert.",
+      "weight7": "Snittvekt 7 dager",
+      "sleep7": "Snittsøvn 7 dager",
+      "load7": "Ukebelastning",
+      "trend": "Vekttrend",
+      "onDays": "på {{n}} dager",
+      "noData": "ingen verdier ennå",
+      "trendMeta": "7-dagers snitt mot de 7 før",
+      "trendNeeds": "krever 3 veiinger i hver av to uker",
+      "ratio": "Belastningsforhold {{ratio}} (7 mot 28 dager)",
+      "ratioNeeds": "forhold etter fire fullt registrerte uker; en hviledag er en oppføring uten økt",
+      "completeness": "{{pct}} % av de siste 14 dagene registrert",
+      "noJudgement": "Ingenting her er en anbefaling."
+    }
+  },
+  "protocol": {
+    "title": "Protokoll",
+    "version": "Protokoll v{{version}}",
+    "unknown": "Protokoll ukjent — målt før protokoll v1.0 ble innført.",
+    "undocumented": "Det er ennå ikke dokumentert en protokoll for denne testen.",
+    "tester": "Testleder",
+    "testerPlaceholder": "Navn på personen som målte",
+    "deviation": "Avvik fra protokollen",
+    "deviationPlaceholder": "La stå tomt hvis det ble målt etter protokollen",
+    "abortReason": "Årsak til avbrudd",
+    "abortPlaceholder": "Fyll bare ut hvis testen ble avbrutt",
+    "invalidCount_one": "{{count}} ugyldig forsøk, telles ikke",
+    "invalidCount_other": "{{count}} ugyldige forsøk, telles ikke",
+    "methods": {
+      "direct_1rm": "Direkte testet (makslast)",
+      "estimated_e1rm": "Estimert 1RM (Epley)",
+      "hand_stopwatch": "Håndtidtaking",
+      "light_gate": "Fotocelle",
+      "ergometer_display": "Ergometervisning",
+      "tape_measure": "Målebånd",
+      "audio_protocol": "Lydprotokoll",
+      "rep_count": "Repetisjoner telt",
+      "contact_mat": "Kontaktmatte (hoppmatte)",
+      "force_plate": "Kraftplate",
+      "optical_system": "Optisk system",
+      "video_app": "App / videoanalyse",
+      "reach_height": "Rekkehøyde (veggmarkering, Vertec)",
+      "timing_app": "Tidtaking med app",
+      "treadmill": "Tredemølle",
+      "cycle_ergometer": "Sykkelergometer"
+    },
+    "outdated": "Målt etter en tidligere instruksjon; utførelsen av denne testen er siden rettet. Verdien beholdes, men sammenlignes ikke med nyere målinger eller referanseverdier.",
+    "excluded": "Eldre målinger etter en tidligere instruksjon mangler i denne sammenligningen: de kan ikke sammenlignes med de nye.",
+    "methodUnstated": "Ikke oppgitt",
+    "methodHint": "Målemetoden endrer verdien. Bare det som er målt på samme måte, sammenlignes; uten angivelse bare med målinger uten angivelse.",
+    "methodChanged": "Sist målt på en annen måte ({{method}}). Denne verdien sammenlignes ikke med de tidligere.",
+    "methodUnknown": "Målemetode ikke oppgitt. Sammenlignes bare med målinger der den også mangler; en forskjell kan også skyldes metoden.",
+    "methodPreset": "Målemetoden er ikke bekreftet: «{{method}}» var forhåndsutfylt den gangen. Resultatet regnes derfor som uten angivelse; du kan legge til metoden når du retter verdien."
+  },
+  "whatsNew": {
+    "close": "Forstått",
+    "eyebrow": "Hva er nytt",
+    "items": {
+      "reactionRate": "Reaksjonstest: skjermer med 50 eller 75 Hz oppgis nå riktig (tidligere 48 eller 72 Hz). På slike enheter begynner sammenligningsserien på nytt; tidligere målinger beholdes.",
+      "account": "Konto og synkronisering: KYDON synkroniserer nå av seg selv med kontoen din. Dataene dine er sikret på servere i EU og oppdatert på alle enhetene dine. Du kan slå det av i profilen — først ser du hva som da ikke lenger virker.",
+      "design": "Nytt design: kort av frostet glass med nivåer, monotall for måleverdier og roligere overganger — lyst og mørkt.",
+      "energy": "Dagbok: nytt felt «Energi under økten» (1–5) ved siden av kosthold og magebesvær.",
+      "fuel": "Nytt område Fuel i nedre felt: regelen for grenen din (utholdenhet, kampsport, lagidrett) med kilder og evidensmerker, en plan for en økt og for konkurranse, svetteraten din og magegrensen din.",
+      "images": "Bilder av testoppsettene i beskrivelsene i stedet for skisser.",
+      "pro": "Kosthold og Fuel er en del av Pro.",
+      "protein": "Proteinspenn nå 1,6–2,2 g/kg per dag (tidligere 1,2–2,0).",
+      "search": "Søk: forstørrelsesglasset øverst finner idretter, tester, økter, planer og øvelser, for eksempel «Norwegian 4×4», «Cooper» eller «Judo». Eller velg hva du vil trene: utholdenhet, VO2max, styrke, styrkeutholdenhet, gripestyrke og mer. En økt du har funnet, starter du direkte.",
+      "sensitive": "Helserelaterte opplysninger — søvn, stress, puls, kroppsfett, plager — synkroniserer KYDON nå bare med ditt uttrykkelige samtykke. Uten blir de på enheten. Du bestemmer i profilen under «Data».",
+      "supplements": "Informasjonsside om kosttilskudd med evidens, kildelenker og antidopingvarsel — uten dosering og uten merker.",
+      "tests": "Testbibliotek etter protokoll 1.0: 126 tester i 29 områder, hver med mål, oppsett, trinn og vurdering.",
+      "tournament": "Konkurransedagsplanlegger for kampsport: mat og væske mellom kampene."
+    },
+    "title": "Nytt i KYDON:"
+  },
+  "shelf": {
+    "measuredCount_one": "{{count}} allerede målt",
+    "measuredCount_other": "{{count}} allerede målt",
+    "clear": "Nullstill filtre",
+    "apply": "Vis tester",
+    "remove": "Fjern filteret «{{name}}»",
+    "matches": "Passende tester",
+    "none": "Ingen test passer til alle valgte filtre.",
+    "showAll": "Vis hele katalogen ({{count}} tester)"
   }
 }

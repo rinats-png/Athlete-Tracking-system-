@@ -554,8 +554,11 @@ function SessionPlayer() {
       result: fromWorkout ? { rounds: fromWorkout.rounds ?? null, reps: fromWorkout.reps ?? null, distanceM: fromWorkout.distanceM } : null,
       note: fromWorkout?.note,
     })
-    // Nicht angenommen: die Einheit bleibt stehen, der Hinweis sagt, wo sie liegt.
-    if (!accepted) return
+    // Nicht angenommen: die Einheit bleibt stehen, der Hinweis sagt, wo sie liegt, und nach «Weiter» geht es noch einmal.
+    if (!accepted) {
+      booked.current = false
+      return
+    }
     // Zugewiesener Block: Fortschritt nachmelden (best effort, ohne Netz geht es später).
     if (block.assignmentId) void syncAssignedCompletions({ ...block, completions: [...block.completions, { sessionId: session.id, day: today, durationMin, rpe, diarySessionId: null, avgHr: pulse?.avg ?? null, maxHr: pulse?.max ?? null, feedback, pain, planDay, sets: log.sets, swaps }] })
     const athlete = athletes.find((a) => a.id === activeAthleteId)

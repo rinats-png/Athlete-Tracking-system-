@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import { openGuest } from './helpers'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import de from '../src/i18n/de.json' with { type: 'json' }
+import extra from '../src/i18n/de.extra.json' with { type: 'json' }
 
 /**
  * Unabhängige Abnahme, Nachprüfung der Versuchstabelle.
@@ -46,7 +47,7 @@ for (const slug of AFFECTED) {
     const form = page.locator('#ergebnis-erfassen')
     await expect(form.getByRole('button', { name: 'Ergebnis speichern' })).toBeVisible()
     // Der Einbeinsprung hat seit K-025-1 eine Versuchstabelle; die Einzelfelder gelten ohne Versuche weiter.
-    await expect(form.getByRole('button', { name: de.attempts.add, exact: true })).toHaveCount(slug === 'single_leg_hop' ? 1 : 0)
+    await expect(form.getByRole('button', { name: extra.attempts.add, exact: true })).toHaveCount(slug === 'single_leg_hop' ? 1 : 0)
     for (const f of numeric) {
       await form.getByRole('spinbutton', { name: labels[f.key], exact: true }).fill(String(want[f.key]))
     }

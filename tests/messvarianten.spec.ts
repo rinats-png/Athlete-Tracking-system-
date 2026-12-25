@@ -102,7 +102,7 @@ test.describe('Fachlogik', () => {
     // Neuere Varianten stehen im nachgeladenen Zusatzwörterbuch; doppelt steht keine da.
     const namen = (d: unknown, key: string) => Object.keys((d as Record<string, object | undefined>)[key] ?? {})
     for (const [key, codes] of Object.entries(VARIANT_CODES))
-      expect([...namen(de.variants, key), ...namen(extra.variants, key)].sort(), key).toEqual(Object.keys(codes).sort())
+      expect(namen(extra.variants, key).sort(), key).toEqual(Object.keys(codes).sort())
     // Was nur im Zusatzwörterbuch steht, legt einen ganzen Ablauf fest: Er steht unter der Auswahl.
     for (const key of ['stopRule', 'pressExercise', 'jumpForm', 'lineRule']) expect(namen(extra.variantSteps, key), key).toEqual(namen(extra.variants, key))
   })

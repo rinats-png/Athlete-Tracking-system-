@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import de from '../src/i18n/de.json' with { type: 'json' }
+import extra from '../src/i18n/de.extra.json' with { type: 'json' }
 import { getTest } from '../src/data/testCatalog'
 import { ARCHIVED_REFERENCES } from '../src/data/referencesArchive'
 import { WITHHELD_REFERENCES } from '../src/data/references'
@@ -331,8 +331,8 @@ test.describe('K-025 Mittelwert und Bestwert', () => {
     await open(page, '/tests/five_bound_test')
     const form = page.locator('#ergebnis-erfassen')
     for (const [i, w] of ['11,2', '12,1', '12,7'].entries()) {
-      await form.getByRole('button', { name: de.attempts.add, exact: true }).click()
-      await form.getByLabel(de.attempts.value.replace('{{index}}', String(i + 1)), { exact: true }).fill(w)
+      await form.getByRole('button', { name: extra.attempts.add, exact: true }).click()
+      await form.getByLabel(extra.attempts.value.replace('{{index}}', String(i + 1)), { exact: true }).fill(w)
     }
     await form.getByRole('button', { name: 'Ergebnis speichern' }).click()
     await expect.poll(async () => (await activeAthlete(page)).results.length).toBe(1)
