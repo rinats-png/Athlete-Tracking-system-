@@ -86,7 +86,9 @@ test('Berichtigt: die Angaben gehen zum richtigen Eintrag, beim anderen bleibt n
   expect(labs(b, 'x1')).toEqual(['adas'])
   expect(b.athlete('x2')!.health).toMatchObject({ consents: [], labs: [] })
   const beiCem = await Promise.all(server.health.filter((h) => h.athlete_id === 'x2').map((h) => decryptJson(key, h.payload as string)))
-  for (const d of beiCem) expect(d, 'von Ada steht dort nichts').toEqual({ e: 'meta', d: { consents: [], trainingKcalPerDay: null } })
+  // Seit der Zusammenführung nennt der Umschlag, wessen Angaben es sind (Schutz vor Verwechslung): Cems, nicht Adas.
+  for (const d of beiCem) expect(d, 'von Ada steht dort nichts').toEqual({ e: 'meta', d: { consents: [], trainingKcalPerDay: null, who: { name: 'Cem', createdAt: expect.any(String), origins: expect.any(Array) } } })
+  expect(JSON.stringify(beiCem)).not.toContain('Ada')
   expect(server.documents.map((d) => d.person_uid)).toEqual(kennungen)
   expect(b.athlete('x2')!.workouts.map((w) => w.title)).toEqual(['Sprint'])
   await pause()
