@@ -117,3 +117,12 @@ Die Zweige der Tabelle sind hier zusammengeführt. **94 Ansichten: 79 einzeln ge
 - Abschnittsnummern im Bericht und Ergebnis-Skala jetzt mindestens 12 px. In der Skala steht der eigene Wert unter der Achse, die Gruppenmitte eine Zeile höher.
 - Offen: Lauf im Profil desktop, Ansichten mit Platzhalter-Adresse, die im Alltag nur mit Daten erreichbar sind.
 
+
+## 098 Trainerstart: Abweichungen vom Entwurf
+
+- Trainerfoto und Motive der Kacheln fehlen (Bildregister: Rechte offen); dort steht die neutrale Fläche.
+- Die Kopfzeile zeigt den Namen der aktiven Person statt nur des Kürzels; die Auswahl ist ein Blatt.
+- Unter dem Messstand steht sichtbar «Kein Urteil über eine Person»; dazu das ⓘ mit der Erklärung.
+- Die Begrüssung erscheint ab 900 px Höhe oder auf breiten Schirmen, sonst gingen die Kacheln unter die Leiste.
+- Am niedrigen Telefon steht nur der dringendste Fall, die Zahl der Markierten neben dem Titel.
+- Ohne Scrollen sind die Kacheln bei 390 × 844 und 100 % Schrift geprüft, nicht bei 320 × 640 oder 130 %.
