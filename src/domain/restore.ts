@@ -1,6 +1,6 @@
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
-import { sameHere } from './birth'
+import { birthsOf, isSomeoneElse, sameHere } from './birth'
 import { withdrawnLists } from './healthConsent'
 import { LIST_AREAS, entriesOf, fieldsOf, hashOf, isFieldArea, listOf, markKey, twinKey, valueOf, type Entry, type FieldArea } from './syncRecords'
 import { KEPT, isEmpty, type RestoreArea, type RestoreItem, type RestorePlan } from '@/domain/restoreApply'
@@ -49,15 +49,35 @@ function combined(area: RestoreArea, mine: Entry, backup: Entry): Entry {
  */
 export function byPerson(current: StoredData, backup: StoredData): StoredData {
   const here = new Map(current.athletes.filter((a) => !isEmpty(a)).map((a) => [a.id, a]))
-  const taken = new Set(backup.athletes.map((a) => a.id))
-  const renamed = new Map<string, string>()
-  for (const { id, uid } of backup.athletes) {
-    if (!uid || here.get(id)?.uid === uid) continue
-    const there = [...here.values()].find((a) => a.uid === uid)?.id ?? (here.get(id)?.uid ? uid : undefined)
-    if (there === undefined || taken.has(there)) continue
-    taken.add(there)
-    renamed.set(id, there)
+  const placeOf = new Map([...here.values()].flatMap((a) => (a.uid ? [[a.uid, a.id] as const] : [])))
+  const places = new Map<string, string>()
+  const taken = new Set<string>()
+  const settle = (id: string, place: string) => {
+    places.set(id, place)
+    taken.add(place)
   }
+  // Zuerst alle, die hier schon stehen: Sie können ihre Plätze untereinander getauscht haben.
+  for (const { id, uid } of backup.athletes) {
+    const place = uid ? placeOf.get(uid) : undefined
+    if (place !== undefined && !taken.has(place)) settle(id, place)
+  }
+  // Dann die übrigen: am eigenen Platz, ausser er ist eben vergeben worden oder dort steht hier belegt jemand anderes. Sie kommen als
+  // eigene Person dazu, auch ohne Personenkennung: Eine Person zu viel sieht man, vermischte Einheiten nicht.
+  const own = new Set(backup.athletes.map((a) => a.id))
+  for (const a of backup.athletes) {
+    if (places.has(a.id)) continue
+    const there = here.get(a.id)
+    if (!taken.has(a.id) && !(there && isSomeoneElse(there, a.uid, birthsOf(a)))) {
+      settle(a.id, a.id)
+      continue
+    }
+    // Frei, oder aus derselben Datei schon einmal dorthin gekommen.
+    const free = (place: string) => !taken.has(place) && !own.has(place) && (!here.has(place) || sameHere(here.get(place)!, a))
+    let place = a.uid ?? `${a.id.slice(0, 60)}~datei`
+    for (let n = 2; !free(place); n++) place = `${a.id.slice(0, 60)}~datei${n}`
+    settle(a.id, place)
+  }
+  const renamed = new Map([...places].filter(([id, place]) => id !== place))
   return renamedIn(backup, renamed, (id) => here.has(id))
 }
 

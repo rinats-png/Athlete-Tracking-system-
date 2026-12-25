@@ -223,6 +223,15 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
           pulled += 1
           pushes.push({ area, id: String(copy.id), value: copy, expected: read.get(String(copy.id))?.revision ?? null, shared: sharedOf(area, copy) })
         }
+      } else if (answer) {
+        // Seit der Antwort ist eine Seite weiter geändert, die andere ist noch die aufgehobene Fassung. Steht diese schon als Kopie daneben
+        // («Beide behalten»), gehört der Platz der geänderten: Sonst stünde die alte Fassung doppelt da.
+        const held = hashOf(m) === answer.held ? m! : hashOf(row.value) === answer.held ? row.value! : null
+        const copy = held && String(copyOf({ area, id, theirs: held }).id)
+        if (copy && (mine.has(copy) || (read.get(copy)?.value && !marks.get(`${area}/${copy}`)?.gone))) {
+          const winner = held === m ? row.value! : m!
+          v = { local: winner, server: winner, conflict: null }
+        }
       }
       const same = m && v.local && isShared(area, v.local, sharedOf(area, m))
       if (!same && (m || v.local)) pulled += 1
