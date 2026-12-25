@@ -388,8 +388,8 @@ test.describe('Aktionsfläche', () => {
       const step = page.getByTestId('diary-focus').getByRole('radio', { name: /: 3$/ })
       if ((await step.getAttribute('aria-checked')) !== 'true') await step.click()
       await expect(step).toHaveAttribute('aria-checked', 'true')
-      const bg = await step.evaluate((el) => getComputedStyle(el).backgroundColor)
-      expect(bg).toBe(scheme === 'light' ? 'rgb(17, 102, 64)' : 'rgb(186, 251, 135)')
+      // Wartet den Farbübergang ab.
+      await expect(step).toHaveCSS('background-color', scheme === 'light' ? 'rgb(17, 102, 64)' : 'rgb(186, 251, 135)')
     })
   }
 })
