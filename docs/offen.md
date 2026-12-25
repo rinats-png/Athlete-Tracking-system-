@@ -64,6 +64,14 @@ Die Testseite zeigt neben der Entwicklung nun auch das eigene Ziel (wie am Ergeb
 
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
+## Stand 25.12. — `cloud/diagnostik` (bis `d40c45b89`) in der Integration
+
+Die ganze Telefonreihe fand 15 rote Fälle, die schon auf dem Diagnostikzweig allein rot waren. Behoben im Code: Abbruch heisst nicht «erste Messung» (`performanceAssess.ts`), Kohortenbeitrag nennt ihn «Abweichung» statt «unbekannt», eine jüngere abgebrochene HYROX-Simulation bleibt sichtbar, Wortlaut der Offen-Regel (de). Prüffälle an neuen Stand angepasst: `score`, `sessionWhy`, `abnahme-methodenklassen` Nr. 19, `langzeit-ui` (Schwerpunkt und Häufigkeit wählt der Mensch).
+
+| Offen | Wartet auf |
+|---|---|
+| Diese Korrekturen und angepassten Prüffälle | Nachprüfung durch Nichterbauer |
+
 ## Stand 24.12. mittags — Diagnostik (`cloud/diagnostik`)
 
 «Offen zur Anforderung» nur bei geprüfter Norm im unteren Viertel. Da der Bestand keine Norm hat, laufen Lücke, Heatmap-Muster und Planeinheiten als «Orientierung aus Gruppenvergleich» (unter P50) weiter und heissen überall so. Eingestuft wird nur aus Messungen innerhalb ihres Höchstalters. Fremdprüfung (`cloud/abnahme-diagnostik`): B1–B4 und B6 (Wortlaut) behoben.
@@ -93,7 +101,7 @@ Acht vorrangige Ansichten und der Trainingsbereich gebaut, mit `cloud/diagnostik
 | Firefox, WebKit, echte Geräte und Vorlesesoftware ungeprüft | Abnahme |
 | Referenzbilder ausser den sechs gesehenen fehlen in der Cloud (Archiv zu gross für den Zugriff) | Betreiber |
 | Herkunft der Sportmotive, Kennzeichnung erzeugter Bilder und Szenenfotos ([Bildliste](design/BILDPRODUKTION-13.md)) | Betreiber |
-| Vier Fälle in `abnahme-ladezeit` erwarten die alte Startüberschrift; vom Prüfer bestätigt, Vorschlag in `NACHPRUEFUNG-DESIGN-1.md` (`cloud/s-design-nachpruefung-1`) | Freigabe Koordination |
+| `abnahme-ladezeit`: vier Fälle erwarten jetzt den französischen Gruss statt der alten Startüberschrift (Vorschlag aus `NACHPRUEFUNG-DESIGN-1.md`, bei der Integration übernommen) | Bestätigung durch Nachprüfung |
 | Sechs bekannte Mängel der Barrierefreiheit bestehen im Designstand weiter (Seitentitel, Fokus nach Seitenwechsel, Athletenwahl, Beleg- und Neuigkeiten-Fenster; in `abnahme-a11y` als erwartet rot markiert). Behoben nur auf `cloud/b-bedienung` (`0e9c5ae2`) | Übernahme von `b-bedienung` (Koordination) |
 | Gruppentest und Kiosk speichern mehrere Messungen eines Tages mit gleicher Uhrzeit; früher gespeicherte Messungen ebenso | Koordination (Trainerbereich) |
 | Fachänderungen und mitgeführte Zweige im Designstand ([Liste](design/FACHAENDERUNGEN-DESIGNZWEIG.md)) | Fachliche Gegenprüfung |

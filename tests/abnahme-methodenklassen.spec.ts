@@ -1198,6 +1198,9 @@ test.describe('19 /plan/neu mit Kraft und Ausdauer zugleich', () => {
     const n = await wahl.count()
     expect(n).toBeGreaterThan(1)
     for (let k = 0; k < n; k++) { await wahl.nth(k).click(); await expect(wahl.nth(k)).toHaveAttribute('aria-pressed', 'true') }
+    // Orientierung: auch die Häufigkeit setzt der Mensch.
+    const haeufig = page.locator('[data-testid^="plan-frequency-"]')
+    for (let k = 0; k < (await haeufig.count()); k++) await haeufig.nth(k).selectOption('1')
     await expect(page.locator('[data-testid^="plan-session-"]').first()).toBeVisible()
     for (const id of ['running_strength', 'concurrent']) {
       await expect(page.getByTestId(`plan-method-${id}`)).toBeVisible()

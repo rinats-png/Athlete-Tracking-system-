@@ -47,8 +47,11 @@ test.describe('Leertexte und Jahreskarte versprechen nichts', () => {
     for (const sprache of ['de', 'en', 'es', 'fr', 'nl', 'da', 'nb', 'sv']) {
       const extra = JSON.parse(readFileSync(`src/i18n/${sprache}.extra.json`, 'utf8'))
       // Früher: «Keine Achse liegt deutlich über oder unter den anderen … drei Achsen mit Messwerten».
-      expect(extra.insights.noFindings, sprache).not.toMatch(/Keine Achse|No axis|Ningún eje|Aucun axe|Geen as|Ingen aks|Ingen axel/)
-      expect(extra.insights.noFindings, sprache).toMatch(/Einstufung|level|nivel|niveau|nivå/)
+      // Den Satz führt heute die Stärkenliste (`staerken.leer`, `staerken.keine`).
+      for (const text of [extra.staerken.leer, extra.staerken.keine] as string[]) {
+        expect(text, sprache).not.toMatch(/Keine Achse|No axis|Ningún eje|Aucun axe|Geen as|Ingen aks|Ingen axel|Vergleich|compar|vergelijk|sammenlign|jämför/i)
+        expect(text, sprache).toMatch(/belegen|Belegtes|shown|substantiated|demostr|établi|aan te tonen|onderbouwd|dokument|beläggas|belagt/i)
+      }
     }
   })
 

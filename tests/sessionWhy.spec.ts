@@ -16,7 +16,7 @@ test('Block: Regeleinheit zeigt Regel, Evidenz, Prüfstatus, Grenzen, Quellen, M
     const monday = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - (wd - 1))).toISOString().slice(0, 10)
     data.athletes[0].trainingBlocks = [{ id: 'b', name: '', family: 'hybrid', disciplineId: 'hyrox', phase: 'BUILD', startDay: monday, weeks: 6, retestMetrics: ['countermovement_jump'], templateId: 'hyrox_prep', eventDay: null, completions: [], status: 'active', createdAt: now, updatedAt: now,
       sessions: [
-        { ...b, id: 'r', day: 1, kind: 'rule', ruleId: 'vo2_4x4', ruleVersion: '1.0.0', primaryIntent: 'VO2MAX', evidenceStrength: 'HIGH', evidenceSpecificity: 'EXTRAPOLATED', plannedDurationMin: 25, retestMetric: 'countermovement_jump', coachModified: true, coachModificationReason: 'Wettkampf am Samstag' },
+        { ...b, blocks: [{ type: 'interval', modality: 'run', repetitions: 4, workSeconds: 240, recoverySeconds: 180, intensity: { type: 'hr_percent_max', min: 85, max: 95 } }], id: 'r', day: 1, kind: 'rule', ruleId: 'vo2_4x4', ruleVersion: '1.0.0', primaryIntent: 'VO2MAX', evidenceStrength: 'HIGH', evidenceSpecificity: 'EXTRAPOLATED', plannedDurationMin: 25, retestMetric: 'countermovement_jump', coachModified: true, coachModificationReason: 'Wettkampf am Samstag' },
         { ...b, id: 'o', day: 3, kind: 'open', ruleId: null, ruleVersion: null, primaryIntent: 'HYROX_STATIONS', evidenceStrength: null, evidenceSpecificity: null, plannedDurationMin: null },
         { ...b, id: 'e', day: 5, kind: 'own', title: 'Mein Lauf', ruleId: null, ruleVersion: null, primaryIntent: 'AEROBIC_BASE', evidenceStrength: null, evidenceSpecificity: null, plannedDurationMin: null },
       ] }]

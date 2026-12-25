@@ -1,3 +1,4 @@
+import { notAborted } from '@/domain/protocolMatch'
 import type { StoredResult } from '@/lib/store/localStore'
 import { type RatingContext, type RatingGap, selectForResult, type Candidate, ratable } from '@/domain/referenceSelection'
 import { type PublishedError, PUBLISHED_ERRORS } from '@/data/measurementError'
@@ -90,7 +91,8 @@ export function assessPerformance(results: StoredResult[], result: StoredResult,
     reliable: {
       verdict: decided,
       basis: report.basis,
-      reason: !previous ? 'first' : report.reason,
+      // Ein abgebrochener Versuch ist keine «erste Messung»: er wird mit nichts verglichen.
+      reason: previous ? report.reason : notAborted(result) ? 'first' : 'too_few',
       missing: Math.max(0, MIN_POINTS_FOR_VERDICT - count),
       comparedTo: report.comparedTo,
       base: report.base,

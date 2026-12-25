@@ -169,7 +169,7 @@ test.describe('vorab.js', () => {
     let n = 0
     await page.route(/\/assets\/fr-[^/]*\.js$/, (r) => (n++ === 0 ? r.abort() : r.continue()))
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect(page.locator('main h1').first()).toHaveText(/Aperçu|Vue|ensemble/)
+    await expect(page.locator('main h1').first()).toHaveText(/^(Bonjour|Bonne journée|Bonsoir)/)
   })
   for (const ms of [300, 2_000])
   test(`ist der erste Abruf der Sprachdatei noch unterwegs, wenn die App sie braucht, und bricht nach ${ms} ms ab, kommt die Sprache trotzdem`, async ({ page }) => {
@@ -183,7 +183,7 @@ test.describe('vorab.js', () => {
       await r.abort()
     })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect(page.locator('main h1').first()).toHaveText(/Aperçu|Vue|ensemble/, { timeout: 10_000 })
+    await expect(page.locator('main h1').first()).toHaveText(/^(Bonjour|Bonne journée|Bonsoir)/, { timeout: 10_000 })
     expect(gesehen.size).toBeGreaterThan(0)
   })
   test('reisst auf einem ausgelasteten Gerät das Wörterbuch ab, kommt die Sprache trotzdem gleich', async ({ page }) => {
@@ -204,7 +204,7 @@ test.describe('vorab.js', () => {
     })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     await expect(page.locator('main h1').first()).toBeVisible({ timeout: 10_000 })
-    await expect(page.locator('main h1').first()).toHaveText(/Aperçu|Vue|ensemble/)
+    await expect(page.locator('main h1').first()).toHaveText(/^(Bonjour|Bonne journée|Bonsoir)/)
     expect(abgerissen).toBe(1)
   })
   test('antwortet vorab.js nicht, startet die App trotzdem', async ({ page }) => {

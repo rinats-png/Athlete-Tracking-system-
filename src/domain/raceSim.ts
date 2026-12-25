@@ -1,3 +1,4 @@
+import { notAborted } from '@/domain/protocolMatch'
 import { HYROX_STATIONS, type HyroxStation } from '@/data/testCatalogRaceSim'
 import { detectionLimit, ownScatter } from '@/domain/change'
 import { assessQuality } from '@/domain/dataQuality'
@@ -92,9 +93,12 @@ function hyroxValues(r: StoredResult): { runs: number[]; stations: number[]; rox
 
 /** Die jüngste vollständige Simulation, gegen die vergleichbaren davor (gleiche Vorgaben, nicht fraglich). */
 export function hyroxBreakdown(results: StoredResult[]): HyroxBreakdown | null {
-  const sims = comparableSims(results)
-    .map((r) => ({ r, v: hyroxValues(r) }))
-    .filter((x): x is { r: StoredResult; v: NonNullable<ReturnType<typeof hyroxValues>> } => x.v != null)
+  const complete = (list: StoredResult[]) =>
+    list.map((r) => ({ r, v: hyroxValues(r) })).filter((x): x is { r: StoredResult; v: NonNullable<ReturnType<typeof hyroxValues>> } => x.v != null)
+  let sims = complete(comparableSims(results))
+  // Eine jüngere abgebrochene Simulation bleibt sichtbar: für sich, ohne Bezug und ohne Urteil.
+  const abbruch = complete(results.filter((r) => r.testSlug === 'hyrox_simulation' && r.score != null && !notAborted(r)).sort((a, b) => a.performedAt.localeCompare(b.performedAt))).at(-1)
+  if (abbruch && (!sims.length || abbruch.r.performedAt > sims.at(-1)!.r.performedAt)) sims = [abbruch]
   const last = sims.at(-1)
   if (!last) return null
   // Eine fragliche frühere Simulation ist kein Bezug; die jüngste bleibt immer sichtbar, dann ohne Urteil.

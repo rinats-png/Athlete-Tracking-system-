@@ -558,6 +558,12 @@ test.describe('Berechneter Plan über zwölf Wochen', () => {
     }, SCHWACH)
 
     const uebernehmen = async () => {
+      // Orientierung aus Gruppenvergleich: Schwerpunkt und Häufigkeit setzt der Mensch.
+      await expect(page.getByTestId('plan-adopt-button')).toBeVisible()
+      const wahl = page.getByTestId('focus-chips').getByRole('button')
+      for (let k = 0; k < (await wahl.count()); k++) if ((await wahl.nth(k).getAttribute('aria-pressed')) !== 'true') await wahl.nth(k).click()
+      const haeufig = page.locator('[data-testid^="plan-frequency-"]')
+      for (let k = 0; k < (await haeufig.count()); k++) await haeufig.nth(k).selectOption('2')
       await page.getByTestId('plan-adopt-button').click()
       const aktiv = async () => (await athlete(page)).trainingBlocks.filter((b: { status: string }) => b.status === 'active').length
       if ((await aktiv()) === 0) await page.getByTestId('plan-adopt-button').click()
