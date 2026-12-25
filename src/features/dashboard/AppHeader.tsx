@@ -115,7 +115,7 @@ export function AppHeader({
               data-testid="header-profile"
               className={cn('inline-flex size-[44px] shrink-0 items-center justify-center rounded-pill', profile.inDock && 'max-lg:hidden')}
             >
-              <span aria-hidden className={cn('grid size-9 place-items-center rounded-pill bg-[#143D2F] text-[12px] font-bold text-white shadow-[0_0_0_2px_var(--avatar-ring)]', profile.active && 'ring-2 ring-[var(--focus)] ring-offset-2 ring-offset-[var(--plane)]')}>
+              <span aria-hidden className={cn('grid size-[36px] place-items-center rounded-pill bg-[#143D2F] text-[12px] font-bold text-white shadow-[0_0_0_2px_var(--avatar-ring)]', profile.active && 'ring-2 ring-[var(--focus)] ring-offset-2 ring-offset-[var(--plane)]')}>
                 {kuerzel || <User size={18} />}
               </span>
             </Link>

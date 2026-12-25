@@ -373,15 +373,14 @@ test('Leiste: jeder Eintrag führt auf seine eigene Adresse, für Athlet und Tra
   }
 })
 
-test.describe('Aktionsfläche als Verlauf', () => {
+test.describe('Aktionsfläche', () => {
   /*
-   * --k-action ist ein Verlauf, keine Farbe. Als background-color gesetzt
-   * (bg-[var(--k-action)]) ist er ungültig und die Fläche durchsichtig — die
-   * gewählte Stufe einer Skala sah dann aus wie keine, im Dunkeln stand
-   * dunkle Schrift auf dunklem Glas.
+   * Die gewählte Stufe einer Skala war einmal durchsichtig (Verlauf als
+   * background-color) und sah aus wie keine. Der Entwurf 17B füllt Aktionen
+   * einfarbig: geprüft wird die tatsächlich gemalte Farbe.
    */
   for (const scheme of ['light', 'dark'] as const) {
-    test(`die gewählte Stufe der Tagebuchskala trägt den Verlauf (${scheme})`, async ({ page }) => {
+    test(`die gewählte Stufe der Tagebuchskala ist gefüllt (${scheme})`, async ({ page }) => {
       await openDemo(page)
       await page.emulateMedia({ colorScheme: scheme })
       await page.evaluate((s) => localStorage.setItem('kydon.theme', s), scheme)
@@ -389,8 +388,8 @@ test.describe('Aktionsfläche als Verlauf', () => {
       const step = page.getByTestId('diary-focus').getByRole('radio', { name: /: 3$/ })
       if ((await step.getAttribute('aria-checked')) !== 'true') await step.click()
       await expect(step).toHaveAttribute('aria-checked', 'true')
-      const bg = await step.evaluate((el) => getComputedStyle(el).backgroundImage)
-      expect(bg).toContain('gradient')
+      const bg = await step.evaluate((el) => getComputedStyle(el).backgroundColor)
+      expect(bg).toBe(scheme === 'light' ? 'rgb(17, 102, 64)' : 'rgb(186, 251, 135)')
     })
   }
 })
