@@ -15,7 +15,8 @@ Bericht: [sprint/berichte/2026-12-25_1900.md](sprint/berichte/2026-12-25_1900.md
   Betreibers. Vorher Backup und Migrationsstand der Produktion prüfen.
 - Nach der Sofortkorrektur: Ein Gerät erfährt nie, was ein anderes zwischen Holen und Laufende geändert hat (bestand
   schon vorher; am Laufende die jüngste geholte Serverzeit merken).
-- Zusammenführung, volle Testreihe, 2000 Läufe, Nachfrage auf dem zweiten Gerät.
+  Im gemeinsamen Kandidaten tritt das nicht auf (`tests/sync-im-lauf.spec.ts`, nachgestellter Server).
+- Zusammenführung, volle Testreihe, 2000 Läufe, Nachfrage auf dem zweiten Gerät: umgesetzt, unabhängige Prüfung offen (nächster Abschnitt).
 - Design Gruppe 2 läuft wieder.
 - P0: Datenschutzprüfung fertig, Textberichtigungen auf `cloud/datenschutz-pruefung` `19ac836e3` (ungeprüft, nicht
   gemergt). Offen: Angaben zum Verantwortlichen, Verträge und Regionen, Sicherungen, Mindestalter, Einwilligungstext
@@ -36,8 +37,7 @@ nicht eingespielt, nicht abgenommen**; die unabhängige Prüfung des gemeinsamen
 
 - Zufallsläufe des Abgleichs: 2.000 (4 Saaten zu 500), 0 Fehler. Typprüfung und Texte aller Sprachen ohne Fehler; `npm run security` endet mit 0 (4 mässige Hinweise zu Paketen).
 - Echter lokaler Stapel ohne Netz nach aussen: alle fünf Skripte bestanden, die Sofortkorrektur gegen die ausgelieferte App `d951eec9`.
-- Volle Telefonreihe in 6 Teilen: 9.108 bestanden, 124 ausgelassen, 70 rot. Jeder rote Fall ist einzeln geklärt und nachgefahren, die ganze Reihe danach nicht noch einmal:
-NACHLAUF
+- Volle Telefonreihe in 6 Teilen: 9.108 bestanden, 124 ausgelassen, 70 rot. Jeder rote Fall ist einzeln geklärt und nachgefahren, die ganze Reihe danach nicht noch einmal. Im Nachlauf sind alle grün.
 - Ein echter Fehler der App darunter, behoben: Lief ein Plan und stand heute keine Einheit an, fehlte unter «Training starten» der Weg zur eigenen Einheit.
 - Angepasste Prüffälle, keiner abgeschwächt: Kontolöschung (der Serverschutz löscht die Daten vor dem Abo, verlangt wird die genaue Antwort);
   Entwürfe des Gruppentests (Schlüssel je Konto); Vermerk und Ablage der Zweitschrift (IndexedDB, je Fassung); ausgelagerte Sprachtexte;
