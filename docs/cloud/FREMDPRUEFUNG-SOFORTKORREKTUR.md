@@ -2,6 +2,55 @@
 
 Der Prüfer hat den Code nicht gebaut und nichts daran geändert. Frühere Prüfungen: `docs/sprint/FREMDPRUEFUNG-SOFORTKORREKTUR.md`.
 
+# Zehnte Prüfung (`a1664c47`)
+
+**Urteil: auslieferbar gegenüber dem ausgelieferten Stand `d951eec9`, die Migration zuerst.** Kein zwingender Befund: Nichts, was ich gefunden
+habe, ist schlechter als heute in Betrieb. Eine behauptete Behebung ist nur zum Teil erreicht (B1). Rechtlich ist nichts geprüft.
+
+| Frage | Ergebnis | Nachweis |
+|---|---|---|
+| Migration `20261224130000` zuerst, alte App läuft weiter | Ja. Auf die 46 Migrationen von `d951eec9` eingespielt, dazu zweimal hintereinander, zurückgebaut und erneut. Zwei Geräte nur mit der alten App: Abgleich, Gesundheitsabgleich, Person löschen, «Zweitschrift löschen» und neu anlegen gehen. `purge_expired` läuft. Die Migration ist seit `ca0cc579` unverändert. | Stapel 40, Datenbank |
+| Alte und neue App nebeneinander | Löschungen der neuen App (Person, Eintrag) kommen beim alten Gerät an und werden von ihm nicht wiederbelebt. Neues vom alten Gerät kommt an. | Stapel 41 |
+| Aktualisierung | Keine Rückfrage, alles oben. Eine Person, die in der alten App ohne Netz gelöscht wurde, bleibt gelöscht. | Stapel 5, 42, 43 |
+| Rückfall auf `d951eec9` | Die alte App liest den Bestand, gleicht ab und überträgt nichts in ein fremdes Konto. Danach wieder vorwärts ohne Verlust; nach einem Kontowechsel dazwischen stellt die App die übliche Rückfrage je Person. | Stapel 42 |
+| Schemaweg 48 | Die Fassung bleibt 48. 1200 zufällig beschädigte Bestände der Fassung 48, alt gegen neu: nie weniger Einträge als bisher, 333-mal mehr. Einzige Abweichung: Steht als Fassung `true` statt einer Zahl, liest die neue App den Bestand nicht mehr; die App schreibt das nie. Der Weg von älteren Fassungen lief nur über den Stapel (42 auf 48) und die Prüffälle. | Vergleichslauf, `storeSchema48` |
+| Datenverlust beim Abgleich | Auf dem Gerät keiner. Auf dem Server siehe B1 und B2. | nachgestellter Server, Stapel |
+
+## Befunde: keiner blockiert
+
+- **B1. Löschen während eines Laufs, Lücke bleibt.** Behoben ist das Löschen, nachdem die Löschvermerke gelesen sind, auch für Gesundheit und ganze
+  Personen. Fällt die Löschung eines **Eintrags** aber zwischen Start des Laufs und das Lesen der Vermerke, wird der Vermerk als erledigt gestrichen, und
+  derselbe Lauf lädt den Eintrag aus dem alten Stand hoch. Er bleibt auf dem Server und käme auf andere Geräte, auch nach drei weiteren
+  Läufen. Betroffen sind seit dem letzten Abgleich neue oder geänderte Einträge, beim ersten Abgleich alle. Am nachgestellten Server belegt, nicht an
+  der gebauten App. Kein Rückschritt: In der ausgelieferten App erreicht keine Eintragslöschung den Server.
+  Kleinste Behebung in `sync.ts`: die Einträge der gelesenen `marks` in Schritt 4 nicht hochladen.
+- **B2. Eintrag, der während eines Laufs entsteht, geht nicht hinauf.** Der Lauf merkt sich danach eine Serverzeit, die jünger ist als der Eintrag. Er
+  bleibt auf dem Gerät, fehlt aber auf dem Server, bis er geändert wird oder alles neu hochgeht. Geht das Gerät vorher verloren oder wird es geleert, ist er weg.
+  Am nachgestellten Server belegt. **Vorbestehend:** `planSeriesPush` ist in `d951eec9` wortgleich und benutzt denselben Zeitstempel; dort nur gelesen. Bald beheben.
+- **B3. Person in der alten App gelöscht:** Nach der Aktualisierung bleiben ihre verschlüsselten Gesundheitszeilen auf dem Server (2 von 2), weil die alte
+  App dafür keinen Vermerk schreibt. Vorbestehend, für den Betreiber nicht lesbar. In der neuen App gelöscht, sind sie weg (Stapel 13).
+
+## Reste
+
+- Offen aus der neunten Prüfung, hier nicht erneut geprüft: Reste 1 und 1b (zwei Menschen in einem Konto), W3, R4.
+- Vom Erbauer genannt: «Serverstand löschen» hinterlässt keinen Grabstein; ein Gerät mit der alten App lädt danach wieder hoch.
+- Nicht prüfbar: ob in der Produktion wirklich genau die 46 Migrationen von `d951eec9` eingespielt sind. **Vor dem Einspielen nachsehen.**
+- Der Rückbau der Migration ist erst sinnvoll, wenn keine neue App mehr läuft; er löscht die Nachweise über Löschung und Widerruf.
+
+## Lauf
+
+Eigene Bauten beider Fassungen, mit den hier installierten Paketen; deren Sperrdatei weicht von der in `d951eec9` ab, der Auslieferungsbau kann
+sich also in Paketständen unterscheiden. Stapel ohne Netz nach aussen und ohne Zeitpläne nach aussen.
+
+- Stapel mit Migration: 12, 13, 19, 20, 21, 23 sowie eigene 40 bis 43 erfüllt. In 40, 41 und 43 wählte mein Skript zuerst die falsche oder keine Person; berichtigt und wiederholt.
+- **Abschnitt 5 des Erbauers ist hier in drei von drei Läufen an einer Stelle rot** (5 von 6). Ursache ist die Annahme im Skript, die alte App habe Person C nie
+  abgeglichen: Sie gleicht von selbst ab, der Bestand liegt schon im Konto von C. Dann fragt die neue App C zu Recht mit Knopf. Kein Fehler der App, aber
+  der angegebene Nachweis «102 von 102» hängt hier vom Zeitablauf ab. Der Fall «nie abgeglichen» ist damit in diesem Lauf nicht nachgewiesen.
+- Telefonprofil, gezielt (`*sofortkorrektur*`, `loeschung-widerruf`, `autoSync`, `sync*`, `sensitiveConsent`, `storeSchema48`, `legal`): 231 bestanden, 0 rot. `npm run lint` ohne Befund.
+- **Nicht wiederholt:** die Telefonreihe des Erbauers, die übrigen Stapelabschnitte (darunter Team, 6), der Stapel ohne Migration, `checkLocale`, `npm run security`, Tablet, Desktop, Safari und Firefox.
+
+Skripte: `tests/real/sofortkorrektur/zehnte-abschnitte.txt`, `zehnte-rennen.txt`.
+
 # Neunte Prüfung (`ca0cc579`)
 
 **Urteil: auslieferbar, die Migration zuerst.** A1 bis A3 sind behoben, kein zwingender Befund. Rechtlich ist nichts geprüft.

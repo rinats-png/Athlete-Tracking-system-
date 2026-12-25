@@ -1,0 +1,39 @@
+// Bausteine der zehnten Prüfung (a1664c47): Handlung während eines Laufs. Benutzt den nachgestellten Server aus achtpruefung-sofortkorrektur.spec.ts;
+// darin muss order(..., { ascending: false }) absteigend sortieren, sonst bleibt «neu erfasst» fälschlich grün.
+import * as x from '../src/lib/store/schema'
+/** Während eines Laufs beim n-ten Zugriff auf eine Tabelle handelt der Mensch. Der Bestand wird gespeichert wie in der App. */
+async function lauf(erst: boolean, tabelle: string, nr: number, tat: (d: any) => void, art='dok') {
+  const s = server('a'); stelle(s); neuesGeraet(); speicher.set('kydon.device','dieses')
+  const d = bestand() as any; d.athletes[0].id = d.activeAthleteId = 'person-a'
+  d.athletes[0].diary = [tagebuch('d1'), tagebuch('d2')]; d.athletes[0].health.symptoms = [beschwerde('s1'), beschwerde('s2')]
+  const g = { d }; const key = await schluessel('A'); modul.saveData(g.d)
+  if (!erst) { await dokumente(g); await gesundheit(g, key); modul.saveData(g.d); await new Promise(r=>setTimeout(r,5))
+    // d3 / s3 sind neu und noch nicht oben
+  }
+  const spaet = new Date().toISOString()
+  g.d = structuredClone(g.d); g.d.athletes[0].diary.push({ ...tagebuch('d3'), day:'2026-12-03', createdAt: spaet, updatedAt: spaet }); g.d.athletes[0].health.symptoms.push({ ...beschwerde('s3'), createdAt: spaet, updatedAt: spaet }); modul.saveData(g.d)
+  await new Promise(r=>setTimeout(r,5))
+  let n = 0; const alt = s.from.bind(s); let getan = false
+  s.from = ((name: string) => { if (name === tabelle && ++n === nr && !getan) { getan = true; const nach = structuredClone(g.d); tat(nach); modul.noteDeletions(g.d, nach); g.d = nach; modul.saveData(nach) } return alt(name) }) as any
+  const einmal = async () => { art==='dok' ? await dokumente(g) : await gesundheit(g, key); modul.saveData(g.d) }
+  await einmal(); s.from = alt as any
+  for (let i=0;i<3;i++){ await einmal() }
+  const live = (t: string) => s.tabellen[t].filter((z) => !z.deleted_at).length
+  return { s, g, key, live, getan }
+}
+const weg3 = (d: any) => { d.athletes[0].diary = d.athletes[0].diary.filter((x: any) => x.id !== 'd3') }
+const weg1 = (d: any) => { d.athletes[0].diary = d.athletes[0].diary.filter((x: any) => x.id !== 'd1') }
+const tb = (s: any) => s.tabellen.athlete_series.filter((z: any) => !z.deleted_at).map((z: any) => z.entry_id).sort()
+for (const erst of [false, true]) for (const [n, t, nr] of [['vor den Vermerken','athlete_documents',1],['Zeitreihen holen','athlete_series',1],['Zeitreihen schreiben','athlete_series',2]] as const) {
+  for (const [wer, fn, soll] of [['neuer Eintrag d3', weg3, ['d1','d2']], ['alter Eintrag d1', weg1, ['d2','d3']]] as const) {
+    const r = await lauf(erst, t, nr, fn)
+    zeig(`${erst?'erster':'späterer'} Lauf, gelöscht bei «${n}», ${wer}: Server${r.getan?'':' (nicht ausgelöst)'}`, [tb(r.s), r.g.d.athletes[0].diary.map((x:any)=>x.id).sort()], [soll, soll])
+  }
+}
+for (const erst of [false, true]) for (const nr of [1,2,3,4]) { const r = await lauf(erst,'health_entries',nr,(d)=>{d.athletes[0].health.symptoms=d.athletes[0].health.symptoms.filter((x:any)=>x.id!=='s3')},'ges')
+  zeig(`Gesundheit ${erst?'erster':'späterer'} Lauf, Zugriff ${nr}: s3 gelöscht`, [r.live('health_entries'), r.g.d.athletes[0].health.symptoms.length], [3,2]) }
+for (const nr of [1,2]) { const r = await lauf(false,nr===1?'athlete_documents':'athlete_series',1,(d)=>{ const {emptyAthlete}=x; d.athletes=[{...emptyAthlete('neu-1'),name:'N'}]; d.activeAthleteId='neu-1' })
+  zeig(`Person während des Laufs gelöscht (${nr})`, [r.s.tabellen.athlete_documents.filter((z:any)=>!z.deleted_at).map((z:any)=>z.athlete_id), tb(r.s), r.g.d.athletes.map((a:any)=>a.id)], [['neu-1'],[],['neu-1']]) }
+{ // Neu erfasst während des Laufs: geht es beim nächsten Mal hinauf?
+  for (const t of ['athlete_documents','athlete_series']) { const r = await lauf(false,t,1,(d)=>{const at=new Date().toISOString();d.athletes[0].diary.push({...tagebuch('d4'),day:'2026-12-04',createdAt:at,updatedAt:at})})
+  zeig(`während des Laufs (${t}) neu erfasst: kommt hinauf`, tb(r.s), ['d1','d2','d3','d4']) } }
