@@ -1,5 +1,14 @@
 # Fremdprüfung: Abschluss des Abgleichs (Schema 58)
 
+## Letzte Nachprüfung vom 25.12.2026: 320347102
+
+**Urteil: integrierbar.** Kein zwingender Fund offen. Integrierbar heisst nicht abgenommen: Einspielen, echtes Supabase, Firefox und Safari bleiben ungeprüft.
+
+- **FB4 behoben:** Vorgemerktes von vor dem Wechsel wirkt sofort, auch solange offen oder bestritten ist, wer die eigene Person im Team ist.
+- **Nie fremde Freigaben:** 12 eigene Lagen (offen oder bestritten, Widerruf oder Löschen, vor dem Wechsel oder im Team). Freigaben anderer Konten blieben immer stehen, ebenso eigene für andere Personen und Kategorien. Gemessen im Nachbau; jede Abfrage und Löschung ist zudem auf das angemeldete Konto beschränkt.
+- **Hinweis, kein Fund:** Ist die Zuordnung bestritten und wird im Team für diesen Eintrag widerrufen, endet auch die eigene Freigabe, mit Hinweis im Gesundheitsprofil. Das irrt zur sicheren Seite.
+- **Zahlen:** Freigaben im Browser 40 von 40. Der Kernlauf ohne Browserbau: 143 grün; 10 rot, weil sie den Bau brauchen, darin alle grün.
+
 ## Kurze Nachprüfung vom 25.12.2026: 4e2d79d85
 
 - **FB3 behoben:** Dieselben 2304 Lagen (mit, ohne und mit teils fehlenden Personenkennungen, gleiche und verschiedene Anlagezeitpunkte) ohne Vermischung und ohne Verlust. Grenze: In allen Lagen heissen die Personen verschieden; zwei Gleichnamige ohne Kennung gelten weiter als dieselbe. Reine Fachlogik.
