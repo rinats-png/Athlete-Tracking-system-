@@ -174,7 +174,6 @@ const handeln = (g: { d: any }, fn: (d: any) => void) => {
   g.d = nachher
 }
 const tagebuch = (id: string) => ({ id, day: '2026-12-01', energy: 3, createdAt: AT, updatedAt: AT })
-const abschrift = (category: string) => ({ owner_id: 'a', coach_id: 'trainer', athlete_id: 'person-a', category, payload: 'x' })
 
 /** Ein Gerät mit Tagebuch und Gesundheitsangaben, alles auf dem Server. */
 async function abgeglichen() {
@@ -223,7 +222,6 @@ test('S1: Solange die Rückfrage offen ist, bleibt alles von Person A stehen', a
 })
 
 test('S1: Der angehaltene Widerruf trifft Person A auch nicht, nachdem die Rückfrage beantwortet ist', async () => {
-  test.fail()
   const { s, key, zwei } = await zweiMenschen()
   const vorher = lebend(s, 'health_entries')
   await dokumente(zwei)
@@ -237,7 +235,6 @@ test('S1: Der angehaltene Widerruf trifft Person A auch nicht, nachdem die Rück
 })
 
 test('S1: Ohne Widerruf: Nach der Antwort bekommt Person B nicht die Gesundheitsangaben von Person A', async () => {
-  test.fail()
   const { key, zwei } = await zweiMenschen()
   await dokumente(zwei)
   await modul.resolveWithLocal('athlete-1')
@@ -247,10 +244,11 @@ test('S1: Ohne Widerruf: Nach der Antwort bekommt Person B nicht die Gesundheits
 })
 
 test('S2: Ein Widerruf aus der ausgelieferten Fassung steht nur im Bestand und übersteht «Alle Daten löschen»', async () => {
-  test.fail()
   const { g, key } = await abgeglichen()
   // Die ausgelieferte Fassung vermerkt den Widerruf nur am Bestand.
   g.d.athletes[0].health = withdrawConsent(g.d.athletes[0].health, 'symptoms', jetzt())
+  // Dort liegt er auch: Ohne gespeicherten Bestand wüsste niemand von dem Widerruf.
+  modul.saveData(g.d)
   expect(modul.countDeletions()).toBe(0)
   modul.clearData()
   await modul.noteCleared()
@@ -272,4 +270,106 @@ test('S2: Widerruf, geleert, unter einem anderen Konto angemeldet: Er wirkt nie 
   const vorher = lebend(s, 'health_entries')
   await gesundheit({ d: emptyData() }, fremd)
   expect([lebend(s, 'health_entries'), modul.countDeletions() > 0]).toEqual([vorher, true])
+})
+
+test('S1: Hat die ausgelieferte Fassung den Einwilligungsstand geschrieben, trifft es Person A nach der Antwort auch nicht', async () => {
+  const { s, key, zwei } = await zweiMenschen()
+  const meta = await modul.opaqueId(key, 'meta')
+  const zeile = s.tabellen.health_entries.find((z) => z.entry_id === meta)!
+  const inhalt: any = await modul.decryptJson(key, zeile.payload)
+  delete inhalt.d.who
+  zeile.payload = await modul.encryptJson(key, inhalt)
+  const vorher = lebend(s, 'health_entries')
+  await dokumente(zwei)
+  widerrufe(zwei)
+  await modul.resolveWithLocal('athlete-1')
+  await dokumente(zwei)
+  await gesundheit(zwei, key)
+  expect(lebend(s, 'health_entries')).toBe(vorher)
+})
+
+test('S1: Nach der Antwort löscht «Person löschen» am zweiten Gerät nicht die Gesundheitszeilen von Person A', async () => {
+  const { s, zwei } = await zweiMenschen()
+  const vorher = lebend(s, 'health_entries')
+  await dokumente(zwei)
+  await modul.resolveWithLocal('athlete-1')
+  await dokumente(zwei)
+  handeln(zwei, (d) => { d.athletes = emptyData().athletes })
+  // Eine andere Person rückt nach: Die gelöschte steht nur noch im Vermerk.
+  zwei.d.athletes[0].id = zwei.d.activeAthleteId = 'jemand'
+  modul.settleDeletions([])
+  speicher.set('kydon.deletions.v1', JSON.stringify([{ o: 'a', a: 'athlete-1', c: '2026-12-20T08:00:00.000Z', k: 'person' }]))
+  await dokumente(zwei)
+  expect([lebend(s, 'health_entries'), s.tabellen.athlete_documents.filter((z) => z.athlete_id === 'athlete-1').length]).toEqual([vorher, 0])
+})
+
+test('S1: Solange die Rückfrage offen ist, wandert kein Tagebuch zwischen den beiden Personen; danach fehlt nichts', async () => {
+  const { s, zwei } = await zweiMenschen()
+  zwei.d.athletes[0].diary = [{ ...tagebuch('b1'), day: '2026-12-02' }]
+  await dokumente(zwei)
+  await dokumente(zwei)
+  expect([zwei.d.athletes[0].diary.map((x: any) => x.id), s.tabellen.athlete_series.map((z) => z.entry_id).sort()]).toEqual([['b1'], ['d1', 'd2']])
+  // «Es ist dieselbe Person»: Jetzt gehen beide Seiten zusammen.
+  await modul.resolveWithLocal('athlete-1')
+  await dokumente(zwei)
+  expect([zwei.d.athletes[0].diary.map((x: any) => x.id).sort(), s.tabellen.athlete_series.map((z) => z.entry_id).sort()]).toEqual([['b1', 'd1', 'd2'], ['b1', 'd1', 'd2']])
+})
+
+test('Frisches Gerät ohne Dokumente: Nach dem ersten Holen bleibt es dieselbe Person, auch für das erste Gerät', async () => {
+  const s = server('a')
+  stelle(s)
+  neuesGeraet()
+  const key = await schluessel('A')
+  const eins = { d: bestand() as any }
+  await gesundheit(eins, key)
+  const speicherEins = speicher
+  neuesGeraet()
+  speicher.set('kydon.device', 'zweites')
+  const zwei = { d: emptyData() as any }
+  zwei.d.athletes[0].createdAt = '2026-12-20T08:00:00.000Z'
+  await gesundheit(zwei, key)
+  widerrufe(zwei)
+  const r = await gesundheit(zwei, key)
+  expect([r.apart, lebend(s, 'health_entries')]).toEqual([[], 1])
+  speicher = speicherEins
+  expect((await gesundheit(eins, key)).apart).toEqual([])
+  expect(eins.d.athletes[0].health.symptoms).toEqual([])
+})
+
+test('Der Einwilligungsstand der ausgelieferten Fassung wird beim ersten Abgleich des eigenen Geräts benannt', async () => {
+  const s = server('a')
+  stelle(s)
+  neuesGeraet()
+  const key = await schluessel('A')
+  const g = { d: bestand() as any }
+  await gesundheit(g, key)
+  const meta = await modul.opaqueId(key, 'meta')
+  const zeile = () => s.tabellen.health_entries.find((z) => z.entry_id === meta)!
+  const inhalt: any = await modul.decryptJson(key, zeile().payload)
+  delete inhalt.d.who
+  zeile().payload = await modul.encryptJson(key, inhalt)
+  await gesundheit(g, key)
+  expect(((await modul.decryptJson(key, zeile().payload)) as any).d.who.n).toBe('Person A')
+})
+
+test('S2: Auch das Einlesen einer Datei nimmt den alten Widerruf nicht zurück', async () => {
+  const { g, key } = await abgeglichen()
+  const datei = JSON.stringify(g.d)
+  g.d.athletes[0].health = withdrawConsent(g.d.athletes[0].health, 'symptoms', jetzt())
+  modul.saveData(g.d)
+  g.d = modul.importData(datei).data
+  expect(modul.countDeletions()).toBe(1)
+  modul.markOwner('a', true)
+  await gesundheit(g, key)
+  const a = g.d.athletes[0]
+  expect([hasConsent(a.health, 'symptoms'), a.health.symptoms.length]).toEqual([false, 0])
+})
+
+test('S2: Ein schon vollzogener Widerruf wird beim Laden nicht wieder als offen vermerkt', async () => {
+  const { g, key } = await abgeglichen()
+  widerrufe(g)
+  await gesundheit(g, key)
+  modul.saveData(g.d)
+  modul.loadData()
+  expect(modul.countDeletions()).toBe(0)
 })

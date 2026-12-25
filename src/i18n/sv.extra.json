@@ -4019,8 +4019,9 @@
     "dropFailed": "Det gick inte. Försök igen.",
     "unsupported": "Servern kan ännu inte radera enskilda hälsoposter. Inget av detta har raderats på servern. KYDON gör det så snart det går.",
     "refused": "Inte övertaget: {{names}}. Servern avvisade ändringen. Där är allt oförändrat; din ändring finns kvar på den här enheten.",
-    "unclear": "KYDON har stoppat: servern har kanske någon annan under samma kod. Synkronisera i profilen och svara på frågan där. Till dess överförs och raderas ingenting för den här personen.",
-    "unsaved": "Stoppat: uppgifterna på den här enheten finns ännu inte i ditt konto, och bytet till teamet skulle ersätta dem. Lämna teamet, synkronisera och gå med igen. Eller exportera dina uppgifter och radera dem sedan här."
+    "unclear": "KYDON har stoppat: servern har kanske en annan persons hälsouppgifter under samma kod. Tills det är klart överförs och raderas ingenting för den här personen. Är det samma person, ange samma namn på båda enheterna, synkronisera i profilen och svara på frågan där. Är det någon annan, lägg till personen här som ny atlet.",
+    "unsaved": "Stoppat: uppgifterna på den här enheten finns ännu inte i ditt konto, och bytet till teamet skulle ersätta dem. Lämna teamet, synkronisera och gå med igen. Eller exportera dina uppgifter och radera dem sedan här.",
+    "otherPerson": "Obs: servern har kanske en annan person under den här koden. Ladda bara upp om det är samma person: profilen på servern ersätts, och dagbok och pass från båda sidor förs samman. Är det någon annan, ladda inte upp utan lägg till personen här som ny atlet."
   },
   "firstSync": {
     "title": "Första synkroniseringen",

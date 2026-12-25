@@ -674,8 +674,10 @@ DSGVO. Für dieses Dokument die drei Punkte, die zählen:
 - **Einwilligung je Kategorie, Widerruf löscht.** Sechs Kategorien, jede
   mit Zeitpunkt und Textfassung. Der Widerruf entfernt die Einträge der
   Kategorie sofort aus dem Bestand auf diesem Gerät; der Vermerk bleibt als
-  Nachweis. Schon übertragene verschlüsselte Zeilen bleiben auf dem Server,
-  bis «Zweitschrift löschen» sie entfernt; der Bildschirm sagt das.
+  Nachweis. Schon übertragene verschlüsselte Zeilen werden auf dem Server
+  geleert, sobald Verbindung und Phrase da sind; bis dahin zeigt der
+  Bildschirm, dass es aussteht. Steht nicht fest, dass sie derselben Person
+  gehören, wird angehalten.
 - **Vergleichsfotos (seit 22.09.2026).** Die sechste Kategorie und die
   empfindlichste: eigene Einwilligung, längste Kante 900 px, höchstens
   160.000 Zeichen Data-URL — kleiner als beim Belegbild, damit das Chiffrat

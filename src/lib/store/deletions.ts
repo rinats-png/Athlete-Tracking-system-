@@ -65,6 +65,45 @@ export function entryKeys(a: StoredAthlete): string[] {
 
 const LISTS = ['diary', 'workouts', 'decisions', 'meals', 'health', 'peakWeeks'] as const
 
+function ownerNow(): string | null {
+  try {
+    return JSON.parse(localStorage.getItem('kydon.sync.v1') ?? '{}').pool ?? teamOfStore() ?? JSON.parse(localStorage.getItem(OWNER_KEY) ?? 'null')?.id ?? null
+  } catch {
+    return null
+  }
+}
+
+export const PURGED_KEY = 'kydon.health.purged'
+/** Widerrufe, die auf dem Server schon vollzogen sind: Person, Kategorie, Zeitpunkt. */
+export function readPurged(): string[] {
+  try {
+    const list = JSON.parse(localStorage.getItem(PURGED_KEY) ?? '[]')
+    return Array.isArray(list) ? list : []
+  } catch {
+    return []
+  }
+}
+
+/**
+ * Widerrufe aus einer früheren Fassung stehen nur am Bestand. Beim Laden, und
+ * damit vor jedem Leeren und Einlesen, bekommen sie ihren Vermerk: Sonst holte
+ * der nächste Abgleich Einwilligung und Einträge zurück.
+ */
+export function noteOpenWithdrawals(store: StoredData): void {
+  if (teamOfStore() != null) return
+  const o = ownerNow()
+  const purged = readPurged()
+  const list = readAll()
+  const fresh = store.athletes.flatMap((a) =>
+    a.health.consents
+      .filter((w) => w.grantedAt != null && w.withdrawnAt != null)
+      .filter((w) => !purged.some((p) => (o == null ? p.endsWith(`/${a.id}/${w.category}/${w.withdrawnAt}`) : p === `${o}/${a.id}/${w.category}/${w.withdrawnAt}`)))
+      .map((w): DeletionMark => ({ o, a: a.id, c: a.createdAt, k: `withdrawal:${w.category}`, w })),
+  )
+  const missing = fresh.filter((m) => !list.some((x) => same(x, m)))
+  if (missing.length) write([...list.filter((x) => !(x.o == null && missing.some((m) => same({ ...x, o: m.o }, m)))), ...missing])
+}
+
 /** Vergleicht zwei Stände derselben Sitzung. Nur für Handlungen des Menschen aufrufen, nie nach einem Abgleich. */
 export function noteDeletions(before: StoredData, after: StoredData): void {
   const marks: Omit<DeletionMark, 'o'>[] = []
@@ -80,12 +119,7 @@ export function noteDeletions(before: StoredData, after: StoredData): void {
     for (const k of entryKeys(a)) if (!left.has(k)) add(k)
   }
   if (!marks.length) return
-  let o: string | null = null
-  try {
-    o = JSON.parse(localStorage.getItem('kydon.sync.v1') ?? '{}').pool ?? teamOfStore() ?? JSON.parse(localStorage.getItem(OWNER_KEY) ?? 'null')?.id ?? null
-  } catch {
-    /* Dann steht es nicht fest. */
-  }
+  const o = ownerNow()
   const list = readAll()
   // Vom selben Widerruf gilt der jüngste.
   write([...list.filter((x) => !marks.some((m) => same(x, { ...m, o }))), ...marks.map((m) => ({ ...m, o }))])

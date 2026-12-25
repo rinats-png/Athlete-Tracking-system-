@@ -4019,8 +4019,9 @@
     "dropFailed": "Cela n'a pas fonctionné. Réessaie.",
     "unsupported": "Le serveur ne sait pas encore supprimer des entrées de santé une à une. Rien de tout cela n’est supprimé sur le serveur. KYDON le fera dès que ce sera possible.",
     "refused": "Non repris : {{names}}. Le serveur a refusé la modification. Rien n’y change ; ta modification reste sur cet appareil.",
-    "unclear": "KYDON s’est arrêté : le serveur a peut-être une autre personne sous le même identifiant. Synchronise dans le profil et réponds à la question. D’ici là, rien n’est transmis ni supprimé pour cette personne.",
-    "unsaved": "Arrêté : les données de cet appareil ne sont pas encore dans ton compte, et le passage à l’équipe les remplacerait. Quitte l’équipe, synchronise, puis rejoins-la. Ou exporte tes données, puis supprime-les ici."
+    "unclear": "KYDON s’est arrêté : le serveur contient peut-être, sous le même identifiant, les données de santé d’une autre personne. Tant que ce n’est pas clair, rien n’est transmis ni supprimé pour cette personne. S’il s’agit de la même personne, saisis le même nom sur les deux appareils, synchronise dans le profil et réponds à la question. Sinon, ajoute la personne ici comme nouvel athlète.",
+    "unsaved": "Arrêté : les données de cet appareil ne sont pas encore dans ton compte, et le passage à l’équipe les remplacerait. Quitte l’équipe, synchronise, puis rejoins-la. Ou exporte tes données, puis supprime-les ici.",
+    "otherPerson": "Attention : sous cet identifiant, le serveur contient peut-être une autre personne. N’envoie que s’il s’agit de la même : son profil sur le serveur est remplacé, le journal et les séances des deux côtés sont réunis. Sinon, n’envoie rien et ajoute la personne ici comme nouvel athlète."
   },
   "firstSync": {
     "title": "Première synchronisation",

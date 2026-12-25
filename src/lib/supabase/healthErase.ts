@@ -4,7 +4,7 @@ import { samePerson } from './healthPerson'
 import { decryptJson, encryptJson, opaqueId, type HealthKeys } from '@/lib/health/crypto'
 import { categoryOf } from '@/lib/health/sync'
 import { consentFor, mergeConsents } from '@/domain/health'
-import { FIRST_ID, isHealthMark, openDeletions, settleDeletions, type DeletionMark } from '@/lib/store/deletions'
+import { FIRST_ID, isHealthMark, openDeletions, settleDeletions, type DeletionMark, PURGED_KEY, readPurged } from '@/lib/store/deletions'
 import { HEALTH_CATEGORIES, type HealthCategory } from '@/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredHealthConsent } from '@/lib/store/localStore'
 
@@ -38,18 +38,6 @@ export interface EraseResult {
   erased: number
   /** Entfernte Abschriften für Trainer. */
   shares: number
-}
-
-const PURGED_KEY = 'kydon.health.purged'
-
-/** Widerrufe, die auf dem Server schon vollzogen sind: Person, Kategorie, Zeitpunkt. */
-function readPurged(): string[] {
-  try {
-    const list = JSON.parse(localStorage.getItem(PURGED_KEY) ?? '[]')
-    return Array.isArray(list) ? list : []
-  } catch {
-    return []
-  }
 }
 
 const withdrawnAt = (a: StoredAthlete, c: HealthCategory) => a.health.consents.find((x) => x.category === c)?.withdrawnAt

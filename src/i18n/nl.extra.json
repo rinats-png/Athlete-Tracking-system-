@@ -4019,8 +4019,9 @@
     "dropFailed": "Dat is niet gelukt. Probeer het opnieuw.",
     "unsupported": "De server kan afzonderlijke gezondheidsgegevens nog niet verwijderen. Op de server is hiervan niets verwijderd. KYDON doet het zodra het kan.",
     "refused": "Niet overgenomen: {{names}}. De server heeft de wijziging geweigerd. Daar blijft alles zoals het was; je wijziging blijft op dit apparaat.",
-    "unclear": "KYDON is gestopt: de server heeft onder dezelfde code misschien iemand anders. Synchroniseer in je profiel en beantwoord daar de vraag. Tot dan wordt voor deze persoon niets verzonden en niets verwijderd.",
-    "unsaved": "Gestopt: de gegevens op dit apparaat staan nog niet in je account, en de overstap naar het team zou ze vervangen. Verlaat het team, synchroniseer en word weer lid. Of exporteer je gegevens en verwijder ze daarna hier."
+    "unclear": "KYDON is gestopt: de server heeft onder dezelfde code misschien gezondheidsgegevens van iemand anders. Zolang dat niet duidelijk is, wordt voor deze persoon niets verzonden en niets verwijderd. Is het dezelfde persoon, vul dan op beide apparaten dezelfde naam in, synchroniseer in je profiel en beantwoord daar de vraag. Is het iemand anders, voeg de persoon hier dan toe als nieuwe atleet.",
+    "unsaved": "Gestopt: de gegevens op dit apparaat staan nog niet in je account, en de overstap naar het team zou ze vervangen. Verlaat het team, synchroniseer en word weer lid. Of exporteer je gegevens en verwijder ze daarna hier.",
+    "otherPerson": "Let op: onder deze code staat op de server misschien iemand anders. Upload alleen als het dezelfde persoon is: het profiel op de server wordt vervangen, dagboek en sessies van beide kanten komen samen. Is het iemand anders, upload dan niet en voeg de persoon hier toe als nieuwe atleet."
   },
   "firstSync": {
     "title": "Eerste synchronisatie",

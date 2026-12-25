@@ -43,6 +43,7 @@ import {
   type ValidatedResult,
 } from './schema'
 import { clearQuarantine, flushQuarantine, setAsideEntries, snapshotQuarantine } from './quarantine'
+import { noteOpenWithdrawals } from './deletions'
 import { OWNER_KEY, forgetOwner, markImported, markTeamStore } from './teamOrigin'
 
 /**
@@ -151,7 +152,18 @@ export function loadData(): LoadResult {
   const { data, report } = parseStoredData(parsedJson)
   // Vor dem ersten Speichern aufbewahren; gelingt das nicht, sperrt saveData.
   setAsideEntries(report.setAside)
+  if (data) noteOpenWithdrawals(data)
   return { data: data ?? emptyData(), report, unavailable: false, absent: data == null }
+}
+
+/** Bevor der gespeicherte Bestand verschwindet: Offene Widerrufe daraus gelten weiter. */
+function noteStoredWithdrawals(): void {
+  try {
+    const { data } = parseStoredData(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null'))
+    if (data) noteOpenWithdrawals(data)
+  } catch {
+    /* Kein lesbarer Bestand, kein Widerruf darin. */
+  }
 }
 
 function emptyReport(): LoadReport {
@@ -181,6 +193,7 @@ export function saveData(data: StoredData): boolean {
 }
 
 export function clearData(): void {
+  noteStoredWithdrawals()
   clearQuarantine()
   markTeamStore(null)
   markImported(null)
@@ -191,7 +204,7 @@ export function clearData(): void {
     // Konto abgeglichen wurde, bleibt: Das belegt, wem das Neue gehört.
     // Ausser es war seither ein anderes Konto angemeldet (Vermerk unbelegt).
     const { pool } = JSON.parse(localStorage.getItem('kydon.sync.v1') ?? '{}')
-    for (const key of ['sync.v1', 'sync.known', 'health.sync.v1', 'health.purged', 'health.erased', 'device']) localStorage.removeItem(`kydon.${key}`)
+    for (const key of ['sync.v1', 'sync.known', 'health.sync.v1', 'health.purged', 'health.erased', 'health.who', 'device']) localStorage.removeItem(`kydon.${key}`)
     const owner = JSON.parse(localStorage.getItem(OWNER_KEY) ?? 'null')
     if (pool && owner?.proven !== false) localStorage.setItem('kydon.sync.v1', JSON.stringify({ pool }))
   } catch {
@@ -283,6 +296,7 @@ export function importData(json: string): ImportOutcome {
     }
   }
 
+  noteStoredWithdrawals()
   const undo = snapshotQuarantine()
   if (!setAsideEntries(report.setAside) || !saveData(data)) {
     // Beiseitegelegtes einer abgelehnten Datei darf das Speichern nicht aufhalten.
