@@ -5,7 +5,15 @@ Wird am Ende jeder Antwort in einer Zeile pro Punkt wiederholt und hier
 nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 `docs/entscheidungen.md`.
 
-Stand: 24. Dezember 2026
+Stand: 25. Dezember 2026
+
+## Stand 25.12., 13:00
+
+Bericht: [sprint/berichte/2026-12-25_1300.md](sprint/berichte/2026-12-25_1300.md).
+- Berechtigungskorrektur einspielen (freigegeben; Bestätigung der Datenbankverbindung steht aus).
+- Sofortkorrektur auf dem ausgelieferten Stand: unabhängig prüfen, dann erneut zur Freigabe vorlegen.
+- Zusammenführung, 2000 Läufe, Nachfrage auf dem zweiten Gerät.
+- Design: Fotorechte; Umbrüche bei grosser Schrift (013, 056, 098, 104); eigener Prüffall für die Empfehlungsregel.
 
 ## Stand 24.12., 19:00
 
