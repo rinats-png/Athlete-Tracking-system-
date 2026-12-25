@@ -25,6 +25,13 @@
 der Zusage und des Widerrufs; Export, Einlesen und Bestätigen bei unbelegter Herkunft, jetzt die Frage «Sind das deine Daten?»; Karte zum
 Erstabgleich, jetzt derselbe Weg wie jeder Abgleich mit Rückfrage bei Widerspruch; Halt beim Teambeitritt, jetzt die Wahl, wer mitgeht.
 
+**Anders als in der Sofortkorrektur, zur Kenntnis:** Widerruft ein Gerät eine Kategorie und trägt ein anderes, das davon noch nichts
+weiss, dort noch etwas ein, entfernt der Widerruf beim nächsten Abgleich auch diesen Eintrag. Die Sofortkorrektur behielt ihn auf dem
+Gerät und nannte ihn. Am echten Stapel gemessen; die Regel stammt aus dem neuen Abgleich und ist hier nicht geändert.
+
+**Beim Zusammenführen verloren und am echten Stapel gefunden, behoben:** Wer im Bestand seines Teams arbeitet, teilte dort Eingetragenes
+als eigenen Check-in. Fall in `tests/ausgehend.spec.ts`.
+
 **Prüffälle.** Die neun Dateien der Sofortkorrektur bauten auf Bausteine, die es hier nicht mehr gibt (`adopt`, `storeOwner`, `deletions`,
 `healthErase`, `healthPerson`, `syncOnce`, `syncHealthOnce`). Keiner entfiel ohne Gegenstück: Übertragenes steht in `tests/sofort-uebernahme.spec.ts`
 (U) und `tests/sofort-rettung.spec.ts` (R), der Rest war hier schon abgedeckt.
