@@ -939,6 +939,11 @@
     }
   },
   "assessments": {
+    "yourDates": "Dine aftaler",
+    "dayEyebrow": "Aftale",
+    "yourDay": "Din testdag",
+    "planNext": "Planlæg næste måling",
+    "yourResults": "Dine resultater",
     "title": "Testrunder",
     "intro": "En testsession med defineret omfang. Kun det gør to tidspunkter reelt sammenlignelige.",
     "new": "Ny testrunde",

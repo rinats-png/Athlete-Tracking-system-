@@ -1,13 +1,16 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, Check, CircleCheck, Circle, Play, Trash2 } from 'lucide-react'
+import { ArrowRight, Check, CircleCheck, Circle, Play, Trash2 } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ReadinessForm } from './ReadinessForm'
 import { readinessScore } from '@/domain/readiness'
 import { ageAt } from '@/domain/age'
 import { ReadinessBreakdown } from './ReadinessBreakdown'
 import { Button } from '@/components/ui/Button'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { motivFuer } from '@/data/motive'
+import { disciplineById } from '@/data/sportProfiles'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import {
   assessmentProgress,
@@ -52,6 +55,7 @@ export function AssessmentDetailScreen() {
     )
   }
 
+  const sport = disciplineById(data.profile.disciplineId)
   const results = resultsForAssessment(data, assessment.id)
   const progress = assessmentProgress(assessment, results)
   const covered = coveredDimensions(results)
@@ -72,27 +76,44 @@ export function AssessmentDetailScreen() {
 
   const rows = [...progress.planned, ...progress.additional]
 
+  const selbsteinschaetzung = (
+    <div className="mb-4">
+      {readinessOpen ? (
+        <div className="mb-4">
+          <ReadinessForm
+            value={assessment.readiness}
+            onSave={(readiness) => {
+              saveAssessment({ ...assessment, readiness })
+              setReadinessOpen(false)
+            }}
+            onSkip={() => setReadinessOpen(false)}
+          />
+        </div>
+      ) : (
+        <ReadinessSummary
+          readiness={assessment.readiness}
+          ageYears={ageAt(data.profile.birthDate, assessment.performedOn)}
+          onOpen={() => setReadinessOpen(true)}
+        />
+      )}
+    </div>
+  )
+
   return (
     <>
-      <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
-        <Link to="/diagnostik">
-          <ArrowLeft size={14} aria-hidden />
-          {t('assessments.back')}
-        </Link>
-      </Button>
-
-      <header className="mb-4">
-        <span className="eyebrow block">{t(`assessments.status.${assessment.status}`)}</span>
+      <header className="mb-3">
+        <span className="eyebrow block">{t('assessments.dayEyebrow')} / {t(`assessments.status.${assessment.status}`)}</span>
         <h1 className="font-display text-[32px] leading-[1.12] font-bold hyphens-auto [overflow-wrap:anywhere] sm:text-[40px]">
           {assessment.title ?? formatDate(assessment.performedOn, locale)}
         </h1>
       </header>
 
-      {/* Fortschritt als Balken: die einzige Zahl, die während des Termins
-          laufend gebraucht wird. */}
-      <Panel className="mb-4 p-[18px]">
-        <p className="text-[14px] font-semibold">
-          {formatDate(assessment.performedOn, locale)} ·{' '}
+      {/* Entwurf 009: Bildband, Stand, Auswertung. */}
+      <PhotoHero short className="mb-3" motiv={motivFuer({ sport: data.profile.disciplineId, ansicht: 'held' })} chip={sport ? pick(sport.name, locale) : undefined} title={t('assessments.yourDay')} />
+
+      <Panel className="mb-3 p-[18px]">
+        <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-[14px] font-semibold">
+          {formatDate(assessment.performedOn, locale)}
           <span className="text-accent-text">
             {t('assessments.testsDone', {
               done: progress.completed.length + progress.additional.length,
@@ -112,29 +133,19 @@ export function AssessmentDetailScreen() {
         </div>
       </Panel>
 
-      {/* Selbsteinschätzung vor dem Testen. Sie steht vor dem Testplan,
-          weil sie danach nicht mehr ehrlich erhebbar ist — wer schon
-          gemessen hat, weiss, wie der Tag gelaufen ist. */}
-      {readinessOpen ? (
-        <div className="mb-4">
-          <ReadinessForm
-            value={assessment.readiness}
-            onSave={(readiness) => {
-              saveAssessment({ ...assessment, readiness })
-              setReadinessOpen(false)
-            }}
-            onSkip={() => setReadinessOpen(false)}
-          />
-        </div>
-      ) : (
-        <ReadinessSummary
-          readiness={assessment.readiness}
-          ageYears={ageAt(data.profile.birthDate, assessment.performedOn)}
-          onOpen={() => setReadinessOpen(true)}
-        />
+      {assessment.status === 'completed' && (
+        <Button asChild variant="primary" size="lg" className="mb-5 w-full">
+          <Link to={`/diagnostik/${assessment.id}/abschluss`}>
+            {t('assessments.showSummary')}
+            <ArrowRight size={18} aria-hidden />
+          </Link>
+        </Button>
       )}
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+      {/* Selbsteinschätzung vor dem Testen: offen steht sie vor dem Testplan (danach nicht mehr ehrlich erhebbar), abgeschlossen dahinter. */}
+      {assessment.status !== 'completed' && selbsteinschaetzung}
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5 [&>*]:min-w-0">
         <Panel className="md:col-span-2 lg:col-span-3">
           <PanelHeader title={t('assessments.plan')} note={t('assessments.planHint')} />
           <ul>
@@ -209,11 +220,6 @@ export function AssessmentDetailScreen() {
               {assessment.status === 'completed' ? (
                 <>
                   <p className="text-[13px] text-ink-secondary">{t('assessments.finishedHint')}</p>
-                  <Button asChild variant="primary" size="md" className="w-full">
-                    <Link to={`/diagnostik/${assessment.id}/abschluss`}>
-                      {t('assessments.showSummary')}
-                    </Link>
-                  </Button>
                   <Button variant="ghost" size="sm" className="w-full" onClick={reopen}>
                     {t('assessments.reopen')}
                   </Button>
@@ -273,6 +279,7 @@ export function AssessmentDetailScreen() {
               )}
             </div>
           </Panel>
+          {assessment.status === 'completed' && selbsteinschaetzung}
         </div>
       </div>
     </>

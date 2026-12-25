@@ -939,6 +939,11 @@
     }
   },
   "assessments": {
+    "yourDates": "Your dates",
+    "dayEyebrow": "Date",
+    "yourDay": "Your test day",
+    "planNext": "Plan next measurement",
+    "yourResults": "Your results",
     "title": "Assessments",
     "intro": "A test session with a defined scope. Only that makes two points in time genuinely comparable.",
     "new": "New assessment",

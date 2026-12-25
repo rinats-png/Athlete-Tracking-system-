@@ -939,6 +939,11 @@
     }
   },
   "assessments": {
+    "yourDates": "Dina tider",
+    "dayEyebrow": "Tid",
+    "yourDay": "Din testdag",
+    "planNext": "Planera nästa mätning",
+    "yourResults": "Dina resultat",
     "title": "Testtillfällen",
     "intro": "Ett testtillfälle med definierad omfattning. Först det gör två tidpunkter verkligt jämförbara.",
     "new": "Nytt testtillfälle",

@@ -12,7 +12,9 @@ Stand: 24. Dezember 2026
 - Nach der Betreiberbewertung geändert: 001, 007, 098, 102, 104, dazu Schrift der Knöpfe in rem und Tastaturfolge auf 002 bei niedrigem Schirm. Eine gemeinsame Empfehlungsregel für 001, 007, 056.
 - Offen beim Betreiber: Designabnahme; eigener Bildbestand nach [BILDBEDARF-106](design/BILDBEDARF-106.md) (Platzhalter bleiben, nichts wird beschafft).
 - Bildschirmtastatur nur in Emulation geprüft (390×420), nicht am Gerät.
-- Die übrigen Ansichten folgen in Funktionsgruppen; nächste: Diagnostik.
+- Erste Funktionsgruppe «Testtermine» (004, 009, 010) nach Entwurf gebaut. a11y-axe lief dafür nicht (Laufzeit). Nächste: 003, 005, 006, 008, 011, 012, 079; der Rohbau `cloud/design-diagnostik-2` weicht vom Entwurf ab und ist nicht übernommen.
+- 003: Der Entwurf zeigt schlanke Zeilen; bestehende Prüffälle verlangen Testkarten mit Status und Startknopf. Vor dem Umbau zu entscheiden.
+- Zwei Prüffälle scheitern schon am Stand davor: `leistungsbewertungAnsicht` (Kurve bei 320 px), `playerTools` (2-für-2-Hinweis).
 
 ## Stand 24.12., 19:00
 

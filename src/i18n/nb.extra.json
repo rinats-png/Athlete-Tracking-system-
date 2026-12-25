@@ -939,6 +939,11 @@
     }
   },
   "assessments": {
+    "yourDates": "Dine avtaler",
+    "dayEyebrow": "Avtale",
+    "yourDay": "Din testdag",
+    "planNext": "Planlegg neste måling",
+    "yourResults": "Dine resultater",
     "title": "Testøkter",
     "intro": "En testøkt med definert omfang. Bare det gjør to tidspunkter reelt sammenlignbare.",
     "new": "Ny testøkt",

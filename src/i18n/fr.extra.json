@@ -939,6 +939,11 @@
     }
   },
   "assessments": {
+    "yourDates": "Tes rendez-vous",
+    "dayEyebrow": "Rendez-vous",
+    "yourDay": "Ta journée de test",
+    "planNext": "Planifier la prochaine mesure",
+    "yourResults": "Tes résultats",
     "title": "Bilans",
     "intro": "Une session de tests avec un périmètre défini. C'est la seule façon de rendre deux instants réellement comparables.",
     "new": "Nouveau bilan",

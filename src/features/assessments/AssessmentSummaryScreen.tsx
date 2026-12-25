@@ -25,6 +25,7 @@ import { rankShort } from '@/domain/rankDisplay'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
+import { LatestTrend } from '@/features/performance/LatestTrend'
 import { ScrollRegion } from '@/components/ui/ScrollRegion'
 
 /**
@@ -70,25 +71,30 @@ export function AssessmentSummaryScreen() {
         </Link>
       </Button>
 
-      <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div>
-        <span className="eyebrow block">{t('assessments.summary')}</span>
+      <header className="mb-4">
+        <span className="eyebrow block">{t('assessments.summary')} / {formatDate(assessment.performedOn, locale)}</span>
         <h1 className="font-display text-[32px] leading-[1.12] font-bold hyphens-auto [overflow-wrap:anywhere] sm:text-[40px]">
-          {assessment.title ?? formatDate(assessment.performedOn, locale)}
+          {t('assessments.yourResults')}
         </h1>
         <p className="mt-1.5 text-[14px] text-ink-secondary">
-          {formatDate(assessment.performedOn, locale)} ·{' '}
+          {assessment.title && `${assessment.title} · `}
           {t('assessments.testCount', { count: results.length })} ·{' '}
           {t('assessments.axisCount', { count: covered.length })}
         </p>
-        </div>
-        <Button asChild variant="outline" size="md">
-          <Link to={`/bericht/${assessment.id}`}>
-            <FileText size={15} aria-hidden />
-            {t('report.open')}
-          </Link>
-        </Button>
       </header>
+
+      {/* Entwurf 010: Verlauf, darunter der Bericht. Verglichen wird nur mit dem, was bis zu diesem Termin gemessen war. */}
+      {results.length > 0 && (
+        <div className="mb-3">
+          <LatestTrend results={data.results.filter((r) => results.some((x) => x.testSlug === r.testSlug && r.performedAt <= x.performedAt))} />
+        </div>
+      )}
+      <Button asChild variant="primary" size="lg" className="mb-4 w-full">
+        <Link to={`/bericht/${assessment.id}`}>
+          {t('report.open')}
+          <FileText size={18} aria-hidden />
+        </Link>
+      </Button>
 
       {missing.some((d) => unvaluedAxis(results, d)) && (
         <p className="mb-4 rounded-[var(--radius-card)] bg-[var(--k-tone-note)] px-[18px] py-3 text-[13px] leading-snug text-[color:var(--k-tone-note-ink)]">

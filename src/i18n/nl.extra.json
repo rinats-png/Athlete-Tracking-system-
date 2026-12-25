@@ -939,6 +939,11 @@
     }
   },
   "assessments": {
+    "yourDates": "Je afspraken",
+    "dayEyebrow": "Afspraak",
+    "yourDay": "Jouw testdag",
+    "planNext": "Volgende meting plannen",
+    "yourResults": "Je resultaten",
     "title": "Diagnostiek",
     "intro": "Een testsessie met een vaste omvang. Alleen zo zijn twee tijdstippen werkelijk vergelijkbaar.",
     "new": "Nieuwe testsessie",

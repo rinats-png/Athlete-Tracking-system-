@@ -939,6 +939,11 @@
     }
   },
   "assessments": {
+    "yourDates": "Tus citas",
+    "dayEyebrow": "Cita",
+    "yourDay": "Tu día de test",
+    "planNext": "Planificar la próxima medición",
+    "yourResults": "Tus resultados",
     "title": "Evaluaciones",
     "intro": "Una sesión de tests con un alcance definido. Solo así dos momentos son realmente comparables.",
     "new": "Nueva evaluación",

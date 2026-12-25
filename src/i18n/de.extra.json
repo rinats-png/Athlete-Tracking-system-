@@ -939,6 +939,11 @@
     }
   },
   "assessments": {
+    "yourDates": "Deine Termine",
+    "dayEyebrow": "Termin",
+    "yourDay": "Dein Testtag",
+    "planNext": "Nächste Messung planen",
+    "yourResults": "Deine Ergebnisse",
     "title": "Diagnostik",
     "intro": "Ein Testtermin mit festem Umfang. Nur so lassen sich zwei Zeitpunkte später wirklich vergleichen.",
     "new": "Neue Diagnostik",
