@@ -6,7 +6,7 @@ import { hashOf } from '@/domain/syncRecords'
 import { sha256Hex } from './calendarFeed'
 import { readMemory } from './healthMemory'
 import { readServerMeta } from './healthMetaRow'
-import { localId, rowId } from './healthRowId'
+import { FIRST, localId, rowId } from './healthRowId'
 import { findSelf } from './healthSelf'
 import { mayLeave, outgoing } from './outgoing'
 import { noteEnded, readRetractions, removedSoFar, withdrawalsOf, writeRetractions } from './retractionQueue'
@@ -80,7 +80,12 @@ async function retract(store: () => Store): Promise<boolean> {
   const out = await outgoing('account')
   if (!out.ok || out.userId !== userId) return false
   // Wer im Team die eigene Person ist, steht vielleicht erst jetzt fest: Danach heisst sie im Vorgemerkten anders.
-  if (own() && (await findSelf(out.supabase, userId, store)) !== 'ok') return false
+  const look = own() ? await findSelf(out.supabase, userId, store) : 'ok'
+  if (look === 'failed') return false
+  // Ist es offen, gilt trotzdem, was vorgemerkt ist: Es steht unter der Kennung des eigenen Kontos, und angefasst werden nur dessen Freigaben.
+  // Darauf zu warten hiesse, dass der Trainer Gelöschtes weiter liest. Warten muss nur der Vergleich mit dem Bestand des Teams.
+  const sure = look === 'ok'
+  const comparable = () => sure && own()
   asked = readRetractions(userId)
   const { data, error } = await out.supabase.from('health_shares').select('coach_id, athlete_id, category, envelope, updated_at').eq('owner_id', userId)
   if (error || !Array.isArray(data)) return false
@@ -97,8 +102,8 @@ async function retract(store: () => Store): Promise<boolean> {
   const judge = async (share: ShareHead): Promise<Verdict | null> => {
     const { athlete_id: athleteId, category } = share
     const pending = readRetractions(userId).find((p) => p.athleteId === athleteId && p.category === category)
-    const athlete = own() ? store().athletes.find((a) => a.id === athleteId) : undefined
-    if (own() && !athlete && store().deletions.some((m) => m.area === 'person' && m.id === athleteId && m.gone)) return 'end'
+    const athlete = comparable() ? store().athletes.find((a) => a.id === athleteId) : undefined
+    if (comparable() && !athlete && store().deletions.some((m) => m.area === 'person' && m.id === athleteId && m.gone)) return 'end'
     if (!athlete && !pending) return 'stays'
     const memory = readMemory(userId)[athleteId]
     let consents = mergeConsents(athlete?.health.consents ?? [], memory?.consents ?? [])
@@ -140,7 +145,7 @@ async function retract(store: () => Store): Promise<boolean> {
   const shorten = async (share: ShareHead, { e, has, at }: ShareNote): Promise<'done' | 'open' | 'end'> => {
     const from = await outgoing('store')
     // Wie die Person jetzt dasteht: seit dem Nachsehen kann noch etwas gelöscht worden sein.
-    const athlete = own() ? store().athletes.find((a) => a.id === share.athlete_id) : undefined
+    const athlete = comparable() ? store().athletes.find((a) => a.id === share.athlete_id) : undefined
     if (!athlete || !at) return 'end'
     if (!from.ok || from.userId !== userId) return 'open'
     const category = share.category as HealthCategory
@@ -179,6 +184,9 @@ async function retract(store: () => Store): Promise<boolean> {
   }
   // Erledigt ist, was beim Lesen der Freigaben schon vorgemerkt war und wovon nichts offen blieb.
   const before = new Set(asked.map((p) => JSON.stringify(p)))
-  writeRetractions(userId, readRetractions(userId).filter((p) => open.has(`${p.athleteId}/${p.category}`) || !before.has(JSON.stringify(p))))
+  // Im Team vorgemerkt, solange offen ist, wer die eigene Person ist: Vielleicht meint es sie, dann gilt es nach der Antwort.
+  const waits = (p: { athleteId: string }) => !sure && rowId(p.athleteId) !== FIRST
+  writeRetractions(userId, readRetractions(userId).filter((p) => waits(p) || open.has(`${p.athleteId}/${p.category}`) || !before.has(JSON.stringify(p))))
+  if (!sure && withdrawalsOf(store()) !== '') return false
   return done && readRetractions(userId).length === 0
 }
