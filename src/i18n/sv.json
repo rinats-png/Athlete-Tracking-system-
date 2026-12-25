@@ -2327,6 +2327,7 @@
   },
   "coachToday": {
     "actions": {
+      "team": "Hantera laget",
       "report": "Grupprapport",
       "review": "Granska atleter",
       "testDay": "Planera testdag",

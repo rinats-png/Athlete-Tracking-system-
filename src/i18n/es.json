@@ -2327,6 +2327,7 @@
   },
   "coachToday": {
     "actions": {
+      "team": "Gestionar equipo",
       "report": "Informe de grupo",
       "review": "Revisar atletas",
       "testDay": "Planificar jornada de tests",

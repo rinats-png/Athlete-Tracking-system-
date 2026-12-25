@@ -1001,14 +1001,12 @@ async function athletenwahl(page: Page) {
 }
 
 test('Athletenwahl: Escape schliesst die Liste', async ({ page }) => {
-  test.fail(true, 'Mangel A14-3a: die Liste der Athletenwahl reagiert nicht auf Escape')
   await athletenwahl(page)
   await page.keyboard.press('Escape')
   await expect(page.getByRole('listbox')).toBeHidden({ timeout: 2000 })
 })
 
 test('Athletenwahl: gültige ARIA-Struktur im offenen Zustand', async ({ page }) => {
-  test.fail(true, 'Mangel A14-3b: listbox mit li als Kindern, option ohne listbox-Elternteil (axe critical)')
   await athletenwahl(page)
   const f: Fund[] = []
   await axeLauf(page, 'athletenwahl', 'dark', f, {})

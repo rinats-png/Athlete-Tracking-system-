@@ -130,7 +130,7 @@ test('Wochenbericht: kein Vergleich mit lückenhaften Vorwochen, wie auf «Belas
 })
 
 /** Bildschirme, die mehrere Personen nebeneinander zeigen. */
-const GRUPPE = [['/trainer', 'Berta'], ['/trainer/heatmap', 'Berta'], ['/trainer/vergleich', 'Berta'], ['/trainer/gruppenbericht', 'Judo'], ['/trainer/wochenbericht', 'Berta'], ['/', 'Teamstatus']]
+const GRUPPE = [['/trainer', 'Berta'], ['/trainer/heatmap', 'Berta'], ['/trainer/vergleich', 'Berta'], ['/trainer/gruppenbericht', 'Judo'], ['/trainer/wochenbericht', 'Berta'], ['/', 'Messstand']]
 for (const [pfad, marke] of GRUPPE) {
   test(`Gruppe ${pfad}: der alte Zirkelwert erscheint nicht`, async ({ page }) => {
     await team(page)

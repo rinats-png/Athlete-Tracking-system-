@@ -47,7 +47,7 @@ test.describe('Trainer: Kader, Rang, Heute, Vergleich', () => {
 
     // C01: Trainer-Heute über die Navigation.
     await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button', { name: /Heute/ }).click()
-    await expect(page.getByText('Teamstatus', { exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Messstand' })).toBeVisible()
     await expect(page.getByText('3 Athleten').first()).toBeVisible()
     // Mit einer Messung je Athlet fehlt die Wiederholung oder der Kerntest: «Zu prüfen» statt Urteil.
     await expect(page.getByText(/^(Tests ohne Wiederholung|Kerntests ohne Wiederholung|Kerntests nicht gemessen)$/)).toHaveCount(3)
