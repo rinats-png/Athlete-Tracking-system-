@@ -111,3 +111,17 @@ Prüfbau `scripts/cloud/bau.sh` (Vorschau), `phone`, ein Arbeiter, 20 betroffene
 Geprüft mit Vorschaubau: `planTorAblauf`, `trainingPlan`, `abnahme-diagnostik`, `diagnostik-planen`, `coachRecommend` 75/75 grün; `checkLocale` für 7 Sprachen und `tsc -b` ohne Fehler.
 
 Hinweise, nicht blockierend: Die Alternativkarten tragen den Satz zur eigenen Wahl nicht (sie nennen auch keine Begründung). Gruppennamen liegen nur deutsch und englisch vor, in den übrigen Sprachen steht der deutsche Name (bestand schon).
+
+## Nachprüfung der Integration 1d8266bd1 (Korrekturen des Integrators)
+
+**Ergebnis: kein Prüffall abgeschwächt. `abnahme-ladezeit` ist freigabefähig.** Keine Abnahme.
+
+- `abnahme-ladezeit`: geändert sind nur drei Zeilen mit der erwarteten Überschrift (französischer Gruss, enger gefasst als vorher); Zeit- und Größengrenzen unverändert.
+- `score`: `insights.noFindings` wird von keinem Bildschirm mehr gezeigt; geprüft werden jetzt die gezeigten Leertexte.
+- `sessionWhy`: Die Regeleinheit trägt nun eine Vorgabe, wie sie jede der fünf Regeln erzeugt. Der Zweig ohne Dosis (`why-nodose`) wird nirgends ausdrücklich erwartet.
+- `abnahme-methodenklassen` Nr. 19 und `langzeit-ui`: nur die Eingaben des Menschen (Schwerpunkt, Häufigkeit) ergänzt, keine Erwartung entfernt.
+- Code (`performanceAssess`, `communityCohort`, `raceSim`, Offen-Wortlaut de): kein Fehler gefunden. Ein Abbruch wird weiter nicht in die Kohorte gezählt und bekommt weder Bezug noch Urteil.
+
+Lauf mit Vorschaubau (Browser unter Sperre): die fünf Fälle sowie `raceSim`, `schwellen-wettkampf`, `abnahme-design-5`, `r12-funktionen`, `formelklaerung`, `messalter`: 192 grün, 30 übersprungen (andere Bauschalter); Kohortenfälle aus `mathematik-a` 6/6. Die Schalterstellungen `off` und `on` liefen nicht.
+
+Hinweis (Produkt, nicht durch diese Korrektur entstanden): Die HYROX-Analyse zeigt eine abgebrochene jüngste Simulation ohne Abbruchvermerk.
