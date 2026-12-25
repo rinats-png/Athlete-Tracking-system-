@@ -51,3 +51,15 @@ export function birthsIn(document: unknown): string[] {
   const { createdAt, origins } = (document ?? {}) as { createdAt?: unknown; origins?: unknown }
   return [createdAt, ...(Array.isArray(origins) ? origins : [])].filter((at): at is string => typeof at === 'string' && at !== '')
 }
+
+/**
+ * Ohne Personenkennung und ohne je gemeinsamen Stand: Stehen auf beiden Seiten verschiedene Namen und ist kein Anlagezeitpunkt
+ * gemeinsam, sind es zwei Menschen, etwa zwei Geräte einer Familie unter einem Konto. Jeder frische Bestand nennt seine erste
+ * Person gleich; ohne diese Regel flössen Messwerte und Gesundheitsangaben beider in eine zusammen, und ein Widerruf der einen
+ * träfe die andere. Zwei Einträge für denselben Menschen sind sichtbar und zu beheben, das Vermischte nicht.
+ */
+export function namedOther(here: Born & { name: string }, document: unknown): boolean {
+  const there = (document as { name?: unknown } | null | undefined)?.name
+  const plain = (name: string) => name.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase()
+  return typeof there === 'string' && plain(there) !== '' && plain(here.name) !== '' && plain(there) !== plain(here.name) && birthsIn(document).length > 0 && !samePerson(here, birthsIn(document))
+}

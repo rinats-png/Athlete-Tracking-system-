@@ -34,7 +34,13 @@ export { loadData } from '../src/lib/store/localStore'
 export { emptyData, parseStoredData } from '../src/lib/store/schema'
 export { chooseSensitiveConsent, readSensitiveConsent, readSensitiveMode, removalOpen } from '../src/lib/sensitiveConsent'
 export { fromFile } from '../src/domain/health'
-export { keepMemory } from '../src/lib/supabase/healthMemory'
+export { keepMemory, readMemory, rememberWithdrawals } from '../src/lib/supabase/healthMemory'
+export { takeOverSofort } from '../src/lib/store/legacySofort'
+export { dropPending } from '../src/lib/supabase/healthSync'
+export { dropServerCopy } from '../src/lib/supabase/serverCopy'
+export { noteUnowned, placeDue } from '../src/lib/store/place'
+export { arrive, answer } from '../src/lib/store/unowned'
+export { isUnowned, occupant, readLeft } from '../src/lib/supabase/syncState'
 
 /** Die Antwort auf «Gilt diese Einwilligung noch?», wie der Knopf im Gesundheitsprofil (`updateHealth`). */
 export function beantworteZusage(athleteId: string, category: HealthCategory, gilt: boolean): void {

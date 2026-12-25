@@ -1633,7 +1633,7 @@
       "resetConfirm": "A new phrase is generated, everything on this device is re-encrypted and the old copy is replaced. Data on other devices that you can no longer unlock will be lost.",
       "resetYes": "Generate a new phrase",
       "drop": "Delete second copy",
-      "dropConfirm": "The encrypted second copy is removed from the server entirely, along with the salt and check value. Your data on this device is untouched.",
+      "dropConfirm": "The encrypted second copy is deleted from the server entirely, along with the salt, the check value and all copies for coaches. You also withdraw it: the server accepts nothing more from any device until you create a new key. Your data on this device is untouched.",
       "dropYes": "Delete from server",
       "failed": "That did not work. Please try again.",
       "kept_one": "Not fully synced yet: one saved copy needs your decision (Profile, Sync)",
@@ -1642,7 +1642,9 @@
       "withdrawnEmpty": "Confirmed by the server: none of it is stored there any more.",
       "withdrawnLeft": "Entries or shares still on the server: {{count}}",
       "allow": "Consent again and allow the server copy",
-      "withdrawnMarkers": "Of entries deleted earlier the server keeps only an identifier without content, so that they do not reappear: {{count}}"
+      "withdrawnMarkers": "Of entries deleted earlier the server keeps only an identifier without content, so that they do not reappear: {{count}}",
+      "dropPending": "The second copy has not been deleted from the server yet. KYDON tries again when you open this area. Until then nothing new is uploaded.",
+      "personOther": "Paused: your account holds another person’s health data under the same ID. Nothing is sent or received for this person; everyone else is synced. If it is the same person, enter the same name on both devices. If it is someone else, sync in your profile first: this gives the person here their own ID."
     },
     "poses": {
       "frontRelaxed": "Front, relaxed",
@@ -3572,7 +3574,10 @@
     "block": "Training block: week {{week}} of {{weeks}}, {{done}} of {{planned}} sessions of this week completed."
   },
   "plan": {
-    "frequency": {"label": "Sessions per week for {{dimension}} — you set them", "pick": "Choose yourself (rule suggests {{n}})"},
+    "frequency": {
+      "label": "Sessions per week for {{dimension}} — you set them",
+      "pick": "Choose yourself (rule suggests {{n}})"
+    },
     "basis": {
       "note": "No personal load prescription.",
       "noDose": "No personal sets, load or heart-rate target and no automatic progression: KYDON derives no load from a group comparison. Numbers in the method name describe the studied method.",
@@ -5036,7 +5041,7 @@
       "devices": "Your other devices get no new values, and changes made there do not arrive here.",
       "coach": "Your coach sees only the last synced state. New measurements, check-ins and sessions do not reach them.",
       "plans": "Plans and adjustments from your coach no longer arrive on this device.",
-      "server": "The copy in your account stays as it is — it is not deleted. You can remove it completely with “Delete account permanently”.",
+      "server": "The copy in your account stays as it is — it is not deleted. You can remove it here with “Delete server copy”, or completely with “Delete account permanently”.",
       "local": "Measuring works as before, even offline. You can turn sync back on at any time; it then catches up on what is missing.",
       "confirm": "Turn off anyway",
       "keep": "Keep sync on"
@@ -8625,5 +8630,13 @@
       "rejected": "rejected, nothing was changed",
       "expired": "expired without a decision, nothing was changed"
     }
+  },
+  "serverErase": {
+    "drop": "Delete server copy",
+    "dropYes": "Delete from server",
+    "dropDone": "The server copy is deleted.",
+    "dropTeam": "Not possible while a team works with this data.",
+    "dropFailed": "That did not work. Please try again.",
+    "dropConfirm": "This deletes your account’s profiles, measurements, diary, sessions, decisions, shared check-ins and meals on the server. Sync is turned off. Everything stays on this device. You delete the encrypted second copy of your health entries in the health area. Other devices that still sync will upload their data again; turn sync off there first."
   }
 }

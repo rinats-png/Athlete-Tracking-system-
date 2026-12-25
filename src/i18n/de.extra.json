@@ -1633,7 +1633,7 @@
       "resetConfirm": "Es wird eine neue Phrase erzeugt, alles auf diesem Gerät neu verschlüsselt und die alte Zweitschrift ersetzt. Daten auf anderen Geräten, die du nicht mehr entsperren kannst, gehen dabei verloren.",
       "resetYes": "Neue Phrase erzeugen",
       "drop": "Zweitschrift löschen",
-      "dropConfirm": "Die verschlüsselte Zweitschrift wird vollständig vom Server entfernt, samt Salz und Probe. Deine Daten auf diesem Gerät bleiben unberührt.",
+      "dropConfirm": "Die verschlüsselte Zweitschrift wird vollständig vom Server gelöscht, samt Salz, Probe und allen Abschriften für Trainer. Zugleich widerrufst du sie: Der Server nimmt von keinem Gerät mehr etwas an, bis du einen neuen Schlüssel anlegst. Deine Daten auf diesem Gerät bleiben unberührt.",
       "dropYes": "Vom Server löschen",
       "failed": "Das hat nicht geklappt. Versuch es noch einmal.",
       "kept_one": "Noch nicht alles abgeglichen: Zu einer Sicherung fehlt deine Entscheidung (Profil, Abgleich)",
@@ -1642,7 +1642,9 @@
       "withdrawnEmpty": "Vom Server bestätigt: Dort liegt nichts mehr davon.",
       "withdrawnLeft": "Am Server liegen noch Einträge oder Freigaben: {{count}}",
       "allow": "Wieder einwilligen und Zweitschrift erlauben",
-      "withdrawnMarkers": "Von früher gelöschten Einträgen behält der Server nur eine Kennung ohne Inhalt, damit sie nicht wieder auftauchen: {{count}}"
+      "withdrawnMarkers": "Von früher gelöschten Einträgen behält der Server nur eine Kennung ohne Inhalt, damit sie nicht wieder auftauchen: {{count}}",
+      "dropPending": "Die Zweitschrift ist auf dem Server noch nicht gelöscht. KYDON versucht es wieder, wenn du diesen Bereich öffnest. Bis dahin geht nichts Neues hinauf.",
+      "personOther": "Angehalten: Unter derselben Kennung liegen im Konto die Gesundheitsangaben einer anderen Person. Für diese Person geht nichts hinaus und nichts herein; die übrigen sind abgeglichen. Ist es dieselbe Person, trage auf beiden Geräten denselben Namen ein. Ist es jemand anderes, gleiche zuerst im Profil ab: Dabei bekommt die Person hier eine eigene Kennung."
     },
     "poses": {
       "frontRelaxed": "Vorne, entspannt",
@@ -3572,7 +3574,10 @@
     "block": "Trainingsblock: Woche {{week}} von {{weeks}}, {{done}} von {{planned}} Einheiten dieser Woche abgeschlossen."
   },
   "plan": {
-    "frequency": {"label": "Einheiten je Woche für {{dimension}} — du setzt sie", "pick": "Selbst wählen (Vorschlag der Regel: {{n}})"},
+    "frequency": {
+      "label": "Einheiten je Woche für {{dimension}} — du setzt sie",
+      "pick": "Selbst wählen (Vorschlag der Regel: {{n}})"
+    },
     "basis": {
       "note": "Ohne persönliche Belastungsvorgabe.",
       "noDose": "Keine persönliche Satz-, Last- oder Pulsvorgabe und keine automatische Steigerung: Aus einem Gruppenvergleich leitet KYDON keine Belastung ab. Zahlen im Methodennamen beschreiben die Studienmethode.",
@@ -5036,7 +5041,7 @@
       "devices": "Deine anderen Geräte bekommen keine neuen Werte mehr, und Änderungen von dort kommen hier nicht an.",
       "coach": "Dein Trainer sieht nur noch den zuletzt abgeglichenen Stand. Neue Messungen, Check-ins und Einheiten erreichen ihn nicht.",
       "plans": "Pläne und Anpassungen von deinem Trainer kommen auf diesem Gerät nicht mehr an.",
-      "server": "Die Kopie in deinem Konto bleibt, wie sie ist — sie wird nicht gelöscht. Ganz entfernen lässt sie sich mit «Konto endgültig löschen».",
+      "server": "Die Kopie in deinem Konto bleibt, wie sie ist — sie wird nicht gelöscht. Entfernen lässt sie sich hier mit «Serverstand löschen» oder ganz mit «Konto endgültig löschen».",
       "local": "Messen geht weiter wie bisher, auch ohne Netz. Du kannst den Abgleich jederzeit wieder einschalten; dann wird nachgeholt, was fehlt.",
       "confirm": "Trotzdem ausschalten",
       "keep": "Abgleich anlassen"
@@ -8625,5 +8630,13 @@
       "rejected": "abgelehnt, es ist nichts geändert",
       "expired": "abgelaufen ohne Entscheid, es ist nichts geändert"
     }
+  },
+  "serverErase": {
+    "drop": "Serverstand löschen",
+    "dropYes": "Vom Server löschen",
+    "dropDone": "Der Serverstand ist gelöscht.",
+    "dropTeam": "Das geht nicht, solange ein Team mit diesem Bestand arbeitet.",
+    "dropFailed": "Das hat nicht geklappt. Versuch es noch einmal.",
+    "dropConfirm": "Gelöscht werden Profile, Messwerte, Tagebuch, Einheiten, Entscheidungen, Mahlzeiten und geteilte Check-ins deines Kontos auf dem Server. Die Synchronisierung wird ausgeschaltet. Auf diesem Gerät bleibt alles. Die verschlüsselte Zweitschrift deiner Gesundheitsangaben löschst du im Gesundheitsbereich. Andere Geräte, auf denen der Abgleich noch an ist, laden ihren Stand wieder hoch; schalte ihn dort zuerst aus."
   }
 }

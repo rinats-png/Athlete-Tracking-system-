@@ -5,7 +5,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { generatePhrase, isCompletePhrase, normalizePhrase, type HealthKeys } from '@/lib/health/crypto'
-import { createHealthKey, dropHealthOnServer, keyState, resetHealthKey, syncHealthOnce, unlockHealthKey, type HealthSyncReport, type KeyState } from '@/lib/supabase/healthSync'
+import { createHealthKey, dropHealthOnServer, dropPending, forgetDrop, keyState, resetHealthKey, syncHealthOnce, unlockHealthKey, type HealthSyncReport, type KeyState } from '@/lib/supabase/healthSync'
 import { allowHealth, readHealthProof, type HealthProof } from '@/lib/supabase/healthWithdrawal'
 import { selfUnknown } from '@/lib/supabase/healthSelf'
 import { readSyncState } from '@/lib/supabase/syncState'
@@ -46,12 +46,15 @@ export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
   const [report, setReport] = useState<HealthSyncReport | null>(null)
   const [proof, setProof] = useState<HealthProof | null>(null)
   const [asking, setAsking] = useState<'reset' | 'drop' | null>(null)
+  const [pending, setPending] = useState(false)
 
   const refresh = () => {
     void keyState().then(setState)
     void readHealthProof().then(setProof).catch(() => setProof(null))
+    setPending(dropPending())
   }
-  useEffect(refresh, [])
+  // Was beim letzten Mal nicht bis zum Server kam, geht jetzt.
+  useEffect(() => void (dropPending() ? dropHealthOnServer().catch(() => false) : Promise.resolve(true)).then(refresh), [])
 
   const withdrawn = proof?.at ?? null
   if (existingOnly && !withdrawn && state?.state !== 'locked' && state?.state !== 'unlocked') return null
@@ -74,7 +77,7 @@ export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
       else if (!r.ok && r.reason && r.reason !== 'self_unknown') say(r.reason)
     })
 
-  const say = (reason: string) => setError(reason === 'other_account' ? t('syncAttention.otherAccount') : reason === 'update_required' ? t('syncAttention.updateRequired') : reason === 'person_waits' ? t('health.key.personWaits') : t(`health.key.${reason === 'wrong_phrase' ? 'wrongPhrase' : reason === 'not_signed_in' ? 'signedOut' : reason === 'unavailable' ? 'unavailable' : 'failed'}`))
+  const say = (reason: string) => setError(reason === 'other_account' ? t('syncAttention.otherAccount') : reason === 'update_required' ? t('syncAttention.updateRequired') : reason === 'person_waits' ? t('health.key.personWaits') : reason === 'person_other' ? t('health.key.personOther') : t(`health.key.${reason === 'wrong_phrase' ? 'wrongPhrase' : reason === 'not_signed_in' ? 'signedOut' : reason === 'unavailable' ? 'unavailable' : 'failed'}`))
 
   return (
     <Panel ticked data-testid="health-key">
@@ -83,6 +86,8 @@ export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
         {state == null && <p className="text-ink-muted">{t('health.key.checking')}</p>}
         {state?.state === 'unavailable' && <p className="text-ink-secondary">{t('health.key.unavailable')}</p>}
         {state?.state === 'not_signed_in' && <p className="text-ink-secondary">{t('health.key.signedOut')}</p>}
+
+        {pending && <p role="status" data-testid="health-drop-pending" className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]">{t('health.key.dropPending')}</p>}
 
         {withdrawn && proof && (
           <div role="status" className="space-y-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]" data-testid="health-withdrawn">
@@ -96,8 +101,10 @@ export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
                 size="sm"
                 disabled={busy}
                 onClick={() => run(async () => {
-                  if (await allowHealth(withdrawn)) refresh()
-                  else {
+                  if (await allowHealth(withdrawn)) {
+                    forgetDrop()
+                    refresh()
+                  } else {
                     refresh()
                     say('failed')
                   }
@@ -288,8 +295,8 @@ export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
                 run(async () => {
                   const ok = await dropHealthOnServer()
                   setAsking(null)
-                  if (ok) refresh()
-                  else say('failed')
+                  refresh()
+                  if (!ok) say('failed')
                 })
               }
             >

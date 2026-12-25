@@ -24,6 +24,7 @@ const REMOVED_LABEL: Record<string, string> = {
   elevM: 'runs.role.elev',
   calories: 'runs.role.calories',
   cadence: 'runs.role.cadence',
+  photo: 'result.photoAlt',
 }
 
 const at = (value: unknown, path: string): unknown => path.split('.').reduce<unknown>((v, key) => (v as Record<string, unknown> | null | undefined)?.[key], value)
@@ -48,19 +49,19 @@ export function useRepaired(repaired: QuarantineEntry[]) {
     return day && day.conditions.temperatureC == null ? [{ day, value: String(value) }] : []
   })
   const results = repaired.flatMap((e) => {
-    const owner = e.kind === 'results' ? athletes.find((a) => a.id === e.id.slice(0, e.id.lastIndexOf('/'))) : undefined
+    const owner = e.kind === 'results' && e.removed?.includes('context.temperatureC') !== false ? athletes.find((a) => a.id === e.id.slice(0, e.id.lastIndexOf('/'))) : undefined
     const value = (e.raw as { context?: { temperatureC?: unknown } } | null)?.context?.temperatureC
     return owner?.results.some((r) => r.id === idOf(e.id) && r.context.temperatureC == null) ? [String(value)] : []
   })
   const others = repaired.flatMap((e) => {
-    if (e.kind === 'testDays' || e.kind === 'results' || !e.removed?.length) return []
+    if (e.kind === 'testDays' || (e.kind === 'results' && !e.removed?.includes('photo')) || !e.removed?.length) return []
     const owner = athletes.find((a) => a.id === e.id.slice(0, e.id.lastIndexOf('/')))
     const area = e.kind.slice(e.kind.lastIndexOf('.') + 1) as ListArea
     const entry = owner && listOf(owner, area).find((x) => x.id === idOf(e.id))
     if (!entry || e.removed.some((path) => at(entry, path) != null)) return []
-    const raw = e.raw as { day?: string; eventDate?: string }
-    const what = e.removed.map((path) => `${t(REMOVED_LABEL[path.slice(path.lastIndexOf('.') + 1)])} ${String(at(e.raw, path))}`).join(', ')
-    return [{ key: `${e.kind}|${e.id}`, kind: e.kind, day: raw.day ?? raw.eventDate ?? '', what }]
+    const raw = e.raw as { day?: string; eventDate?: string; performedOn?: string }
+    const what = e.removed.map((path) => path === 'photo' ? t(REMOVED_LABEL.photo) : `${t(REMOVED_LABEL[path.slice(path.lastIndexOf('.') + 1)])} ${String(at(e.raw, path))}`).join(', ')
+    return [{ key: `${e.kind}|${e.id}`, kind: e.kind, day: raw.day ?? raw.eventDate ?? raw.performedOn ?? '', what }]
   })
   return { days, results, others, any: days.length > 0 || results.length > 0 || others.length > 0 }
 }

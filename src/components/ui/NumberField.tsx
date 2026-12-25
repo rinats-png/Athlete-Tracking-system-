@@ -22,6 +22,7 @@ export function NumberField({
   min,
   max,
   step,
+  whole,
   required = false,
   issues = [],
   className,
@@ -36,6 +37,8 @@ export function NumberField({
   max?: number
   /** Schritt für Pfeil hoch/runter (Standard 1). */
   step?: number
+  /** Feld ohne Nachkommastellen: «10.000» ist dort keine eindeutige Zahl. */
+  whole?: boolean
   required?: boolean
   /** Meldungen zu genau diesem Feld. */
   issues?: ValidationIssue[]
@@ -73,6 +76,7 @@ export function NumberField({
           min={min}
           max={max}
           step={step}
+          whole={whole}
           required={required}
           aria-invalid={errors.length > 0 || unclear || undefined}
           aria-describedby={[(errors.length > 0 || unclear) && errorId, hints.length > 0 && `${id}-hint`].filter(Boolean).join(' ') || undefined}
@@ -93,7 +97,7 @@ export function NumberField({
         // niemanden, der die Seite vorgelesen bekommt.
         <p id={errorId} role="alert" className="mt-1 text-[12px] text-critical" data-testid={unclear ? 'number-hint' : undefined}>
           {unclear
-            ? t('validation.notANumber', { example: formatInputNumber(7.5, toAppLocale(i18n.resolvedLanguage)) })
+            ? t('validation.notANumber', { example: formatInputNumber(whole ? 10 : 7.5, toAppLocale(i18n.resolvedLanguage)) })
             : errors.map((issue) => t(issue.messageKey, issue.values)).join(' · ')}
         </p>
       ) : (

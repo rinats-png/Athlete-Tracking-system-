@@ -2,7 +2,7 @@ import { NEXT_KEY } from '@/lib/store/nextSyncBase'
 import { parkHealthRun } from './healthRun'
 import { rowId } from './healthRowId'
 import { fingerprint } from '@/domain/fingerprint'
-import { LOCAL_AREAS, type DeletionMark } from '@/domain/syncRecords'
+import { LIST_AREAS, LOCAL_AREAS, type DeletionMark } from '@/domain/syncRecords'
 import type { StoredAthlete } from '@/lib/store/localStore'
 import { setWithReserve, signedOut, storedUser } from './session'
 
@@ -419,7 +419,8 @@ export function forgetQuarantine(): void {
  *   deleted  Personen, gelöscht im Bestand `pool` ({@link SyncState.deleted});
  *   marks    je Person die Löschmarken der Angaben, die nicht mit dem Bestand
  *            abgeglichen werden, vor allem der Gesundheitseinträge. Nur Kennung
- *            und Zeitpunkt.
+ *            und Zeitpunkt. Aus der Sofortkorrektur auch die der Zeitreihen
+ *            (`store/legacySofort.ts`).
  *
  * DER FEHLER, DEN DAS BEHEBT: eine Löschung steht in keiner Sicherung. Kam das
  * Konto zurück, holte der Abgleich das Gelöschte still wieder, und auf dem
@@ -431,11 +432,12 @@ interface Left {
   deleted: Record<string, string>
   marks: Record<string, DeletionMark[]>
 }
-const isLocalMark = (m: DeletionMark): boolean => (LOCAL_AREAS as readonly string[]).includes(m.area) && typeof m.id === 'string' && typeof m.at === 'string' && Number.isInteger(m.n) && typeof m.gone === 'boolean'
+const isMark = (m: DeletionMark): boolean => (LIST_AREAS as readonly string[]).includes(m.area) && typeof m.id === 'string' && typeof m.at === 'string' && Number.isInteger(m.n) && typeof m.gone === 'boolean'
+const isLocalMark = (m: DeletionMark): boolean => (LOCAL_AREAS as readonly string[]).includes(m.area) && isMark(m)
 export function readLeft(user: string): Left {
   try {
     const left = JSON.parse(localStorage.getItem(`${LEFT_KEY}:${user}`) ?? '{}') as Record<string, unknown> | null
-    const marks = Object.entries((left?.marks ?? {}) as Record<string, DeletionMark[]>).map(([id, list]) => [id, list.filter(isLocalMark)] as const)
+    const marks = Object.entries((left?.marks ?? {}) as Record<string, DeletionMark[]>).map(([id, list]) => [id, list.filter(isMark)] as const)
     return { pool: text(left?.pool), deleted: strings(left?.deleted), marks: Object.fromEntries(marks) }
   } catch {
     return { pool: null, deleted: {}, marks: {} }

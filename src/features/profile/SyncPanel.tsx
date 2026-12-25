@@ -9,6 +9,7 @@ import { isSupabaseConfigured } from '@/lib/supabase/client'
 import { currentUser } from '@/lib/supabase/auth'
 import { countPending, onSyncStateChange, readConflicts, readSyncState, resolveConflict, SyncHeld, syncOnce, takeBackDeletion, waitingForOwner, type SyncReport } from '@/lib/supabase/sync'
 import type { Choice, Conflict } from '@/domain/syncMerge'
+import { dropServerCopy } from '@/lib/supabase/serverCopy'
 import { UnsentCopies } from './UnsentCopies'
 import { ConflictList } from './ConflictList'
 import { SyncAfterDelete } from '@/features/shared/SyncAfterDelete'
@@ -30,7 +31,8 @@ const NOTHING_DONE = { ok: false, pushed: 0, pulled: 0, seriesPushed: 0, seriesP
  * AUSSCHALTEN NUR MIT BLICK AUF DIE FOLGEN. Vor dem Ausschalten öffnet sich ein
  * Fenster, das sagt, was danach nicht mehr geht: keine Sicherung, kein zweites
  * Gerät, der Trainer sieht nur noch den alten Stand. Die Kopie auf dem Server
- * bleibt dabei liegen, wie sie ist — gelöscht wird sie nur mit dem Konto.
+ * bleibt dabei liegen, wie sie ist. Löschen ist etwas anderes und steht
+ * daneben: «Serverstand löschen» (`serverCopy.ts`), oder mit dem Konto.
  *
  * KONFLIKTE ENTSCHEIDET EIN MENSCH, Eintrag für Eintrag: beide Fassungen
  * stehen nebeneinander (`ConflictList`). Alles andere gleicht weiter ab.
@@ -55,6 +57,7 @@ export function SyncPanel() {
   const [removal, setRemoval] = useState(removalOpen)
   const [confirming, setConfirming] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
+  const [dropping, setDropping] = useState<'ask' | 'ok' | 'team' | 'failed' | null>(null)
 
   useEffect(() => {
     let alive = true
@@ -125,6 +128,13 @@ export function SyncPanel() {
     }
     setReport(outcome)
     setState(readSyncState())
+  }
+
+  const eraseServerCopy = async () => {
+    setBusy(true)
+    setDropping(await dropServerCopy().catch(() => 'failed' as const))
+    setBusy(false)
+    setReport(null)
   }
 
   const resolve = async (c: Conflict, choice: Choice) => {
@@ -235,6 +245,27 @@ export function SyncPanel() {
             </div>
             <p className="text-[12px] text-ink-muted">{t('sync.whatLeaves')}</p>
           </>
+        )}
+
+        {signedIn === true && !foreign && (
+          <div className="border-t border-line pt-2">
+            <Button type="button" size="sm" variant="ghost" className="-ml-3" disabled={busy} onClick={() => setDropping(dropping === 'ask' ? null : 'ask')}>
+              {t('serverErase.drop')}
+            </Button>
+            {dropping === 'ask' && (
+              <div role="alert" className="mt-1 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
+                <p>{t('serverErase.dropConfirm')}</p>
+                <Button type="button" size="sm" variant="primary" className="mt-2" disabled={busy} onClick={() => void eraseServerCopy()}>
+                  {t('serverErase.dropYes')}
+                </Button>
+              </div>
+            )}
+            {dropping != null && dropping !== 'ask' && (
+              <p role="status" data-testid="server-erase" className="text-[12px] text-ink-secondary">
+                {t(dropping === 'ok' ? 'serverErase.dropDone' : dropping === 'team' ? 'serverErase.dropTeam' : 'serverErase.dropFailed')}
+              </p>
+            )}
+          </div>
         )}
       </div>
 

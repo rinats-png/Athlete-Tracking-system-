@@ -49,18 +49,21 @@ export function packAthletes(athletes: unknown): unknown {
   })
 }
 
+/** Aus dem Speicher kommt auch Kaputtes; das prüft danach das Schema. */
+const isLists = (d: unknown): d is Packed => d != null && typeof d === 'object'
+
 /** Gegenstück; Ausgeschriebenes bleibt, wie es ist. Fehlt der Eintrag eines kurzen Tages, fehlt auch der Tag. */
 export function unpackAthletes(athletes: unknown): unknown {
   if (!Array.isArray(athletes)) return athletes
   return (athletes as ({ tage?: Record<string, Packed> | null; diary?: unknown } | null)[]).map((a) => {
     const tage = a?.tage
-    if (!tage || typeof tage !== 'object' || !Object.values(tage).some((d) => d && REST in d)) return a
+    if (!tage || typeof tage !== 'object' || !Object.values(tage).some((d) => isLists(d) && REST in d)) return a
     const entries = byDay(a.diary)
     return {
       ...a,
       tage: Object.fromEntries(
         Object.entries(tage).flatMap(([day, lists]) => {
-          if (!lists || !(REST in lists)) return [[day, lists]]
+          if (!isLists(lists) || !(REST in lists)) return [[day, lists]]
           const { [REST]: id, ...rest } = lists
           const entry = entries.get(day)
           if (!entry) return []

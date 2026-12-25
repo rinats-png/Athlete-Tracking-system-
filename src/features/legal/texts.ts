@@ -85,7 +85,8 @@ const privacyDe: LegalDocument = {
         'Zweck ist, dass deine Daten einen Geräteverlust überstehen und auf deinen weiteren Geräten erscheinen; arbeitest du als Trainer in einem Team, ist es der gemeinsame Bestand des Teams. Die Daten werden nicht für andere Zwecke ausgewertet, nicht aggregiert und nicht mit Daten anderer Nutzer zusammengeführt.',
         'Der Zugriff ist auf dein Konto beschränkt — in einem Team auf die Trainer dieses Teams; das setzen Zugriffsregeln in der Datenbank durch (Row Level Security), nicht nur die App. Ein Trainer, mit dem du verbunden bist, sieht nur, was du ihm ausdrücklich freigibst (siehe «Pläne vom Trainer»).',
         'Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO — der Abgleich ist Teil des Dienstes, den du mit deinem Konto nutzt. Für gesundheitsnahe Angaben gilt zusätzlich deine ausdrückliche Einwilligung (siehe «Keine medizinische Datenverarbeitung»); ohne sie filtert die App diese Angaben heraus, bevor sie etwas überträgt.',
-        'Du kannst den Abgleich im Profil jederzeit ausschalten; vorher zeigt die App, was dann nicht mehr geht. Ausgeschaltet überträgt die App nichts mehr. Die Kopie in deinem Konto bleibt auf dem letzten Stand, bis du den Abgleich wieder einschaltest, dein Konto löschst oder uns um Löschung bittest.',
+        'Du kannst den Abgleich im Profil jederzeit ausschalten; vorher zeigt die App, was dann nicht mehr geht. Ausgeschaltet überträgt die App nichts mehr. Die Kopie in deinem Konto bleibt auf dem letzten Stand, bis du den Abgleich wieder einschaltest, sie mit «Serverstand löschen» entfernst, dein Konto löschst oder uns um Löschung bittest.',
+        '«Serverstand löschen» im Profil entfernt deine abgeglichenen Datensätze und die geteilten Check-ins vom Server und schaltet den Abgleich auf diesem Gerät aus; dein Gerät behält alles. Ein weiteres Gerät, auf dem der Abgleich noch an ist, lädt seinen Stand wieder hoch: Schalte ihn dort zuerst aus. Die verschlüsselte Zweitschrift der Gesundheitsschicht löschst du getrennt im Gesundheitsprofil. Solange ein Team mit deinem Bestand arbeitet, lässt er sich nicht als Ganzes löschen.',
       ],
     },
     {
@@ -108,6 +109,13 @@ const privacyDe: LegalDocument = {
       ],
     },
     {
+      heading: 'Check-ins für deinen Trainer (freiwillig)',
+      body: [
+        'Nur wenn du es einschaltest, übertragen wir aus deinem Tagebuch je Tag drei Angaben von 1 bis 5: Energie, Muskelkater und Stress. Notizen und andere Einträge gehen nicht mit. Lesen kann sie nur ein Trainer, mit dem du verbunden bist.',
+        'Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), und soweit diese Angaben Gesundheitsdaten sind, deine ausdrückliche Einwilligung (Art. 9 Abs. 2 lit. a DSGVO). Schaltest du die Freigabe aus, werden alle geteilten Check-ins auf dem Server gelöscht.',
+      ],
+    },
+    {
       heading: 'Empfänger',
       body: [
         'Wir setzen die unten genannten Auftragsverarbeiter ein. Mit jedem besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. Anthropic erhält nur dann Daten, wenn du in die Formulierung durch ein Sprachmodell eingewilligt hast (siehe dort).',
@@ -118,6 +126,8 @@ const privacyDe: LegalDocument = {
       body: [
         'Daten auf deinem Gerät bleiben, bis du sie löschst.',
         'Kontodaten und abgeglichene Datensätze bleiben, bis du das Konto löschst; dann werden sie entfernt. Schaltest du nur den Abgleich aus, bleibt die Kopie auf dem letzten Stand bestehen.',
+        'Löschst du einen Eintrag, bleibt auf dem Server ein Löschvermerk ohne Inhalt, damit deine anderen Geräte ihn ebenfalls entfernen: technische Kennungen, Art des Eintrags und Zeitpunkt, 90 Tage. Löscht in einem Team ein Trainer einen Trainings- oder Testeintrag, kann der Inhaber ihn 90 Tage lang zurückholen. Im Gesundheitsbereich halten wir ausserdem 90 Tage fest, wann wie viele Einträge und Abschriften gelöscht wurden und ob durch Löschung oder Widerruf, ohne Inhalt und ohne Kategorie. Der Stand deiner Einwilligungen für die Gesundheitsschicht bleibt mit Name und Anlagezeitpunkt der Person verschlüsselt in der Zweitschrift, damit deine anderen Geräte einem Widerruf folgen und er keine andere Person trifft. Wann du die Zweitschrift widerrufen oder wieder erlaubt hast, bleibt bis zur Löschung des Kontos gespeichert.',
+        'Check-ins, die du für deinen Trainer freigibst: bis du die Freigabe zurücknimmst, den Serverstand oder dein Konto löschst, höchstens 90 Tage.',
         'Ereignisse der Nutzungsstatistik: 90 Tage, danach automatisch gelöscht. Mit deinem Konto werden auch die ihm zugeordneten Ereignisse gelöscht.',
         'Push-Abonnements und das nächste Fälligkeitsdatum: bis du Push ausschaltest oder dein Konto löschst; nicht mehr erreichbare Geräte entfernen wir automatisch. Das Versandprotokoll (wer wann wem eine Nachricht geschickt hat, ohne Inhalt): 90 Tage.',
         'Serverseitige Zugriffsprotokolle unseres Hosters werden nach dessen Vorgaben kurzfristig gelöscht.',
@@ -136,7 +146,7 @@ const privacyDe: LegalDocument = {
       body: [
         'Widerruf heisst: Du nimmst eine Einwilligung zurück. Ab dann verarbeiten wir die Angaben, für die sie galt, nicht mehr. Du musst dafür nichts löschen, und das Löschen einzelner Einträge ist kein Widerruf: Die Einwilligung gilt dann weiter.',
         'Widerrufst du den Abgleich gesundheitsnaher Angaben, entfernt der nächste Abgleich sie vom Server; auf deinem Gerät bleiben sie. Widerrufst du eine Kategorie der Gesundheitsschicht, löscht die App deren Einträge auf dem Gerät, und der nächste Abgleich der Zweitschrift löscht sie auf dem Server. Bis dahin liegt dort noch die verschlüsselte Fassung. Vor dem Widerruf sagt dir die App, was dabei gelöscht wird.',
-        'Löschung heisst: Angaben werden entfernt. Einzelne Einträge löschst du dort, wo sie stehen, die Zweitschrift der Gesundheitsschicht im Gesundheitsprofil, alles zusammen mit deinem Konto im Profil. Eine erteilte Einwilligung endet durch das Löschen einzelner Einträge nicht.',
+        'Löschung heisst: Angaben werden entfernt. Einzelne Einträge löschst du dort, wo sie stehen, die Zweitschrift der Gesundheitsschicht im Gesundheitsprofil, die abgeglichenen Datensätze mit «Serverstand löschen» im Profil, alles zusammen mit deinem Konto im Profil. Eine erteilte Einwilligung endet durch das Löschen einzelner Einträge nicht.',
         'In einem Team löscht eine Person nur der Inhaber des Teams. Deine Rechte nach Art. 15 bis 21 DSGVO bleiben davon unberührt; wende dich dafür an den Trainer oder an uns.',
       ],
     },
@@ -264,7 +274,8 @@ const privacyEn: LegalDocument = {
         'The purpose is that your data survives a lost device and appears on your other devices; if you work as a coach in a team, it is the team’s shared records. The data is not analysed for other purposes, not aggregated and not combined with other users’ data.',
         'Access is limited to your account — in a team, to that team’s coaches; this is enforced by database access rules (row level security), not only by the app. A coach you are connected with sees only what you explicitly share (see «Plans from your coach»).',
         'The legal basis is Art. 6(1)(b) GDPR — sync is part of the service you use with your account. Health-related details additionally require your explicit consent (see «No medical data processing»); without it the app filters these details out before transmitting anything.',
-        'You can turn sync off in your profile at any time; the app first shows what will stop working. Once off, the app transmits nothing. The copy in your account stays at its last state until you turn sync back on, delete your account or ask us to delete it.',
+        'You can turn sync off in your profile at any time; the app first shows what will stop working. Once off, the app transmits nothing. The copy in your account stays at its last state until you turn sync back on, remove it with «Delete server copy», delete your account or ask us to delete it.',
+        '«Delete server copy» in your profile removes your synced records and the shared check-ins from the server and turns sync off on this device; your device keeps everything. Another device that still has sync turned on uploads its data again: turn it off there first. You delete the encrypted second copy of the health layer separately in the health profile. While a team works with your data, it cannot be deleted as a whole.',
       ],
     },
     {
@@ -286,6 +297,13 @@ const privacyEn: LegalDocument = {
         'This feature is in its test phase. The plan is a suggestion from stored rules and templates that have not yet been reviewed by a qualified person; KYDON does not replace medical or coaching advice.',
       ],
     },
+    {
+      heading: 'Check-ins for your coach (optional)',
+      body: [
+        'Only if you switch it on do we transfer three values from 1 to 5 per day from your diary: energy, soreness and stress. Notes and other entries are not included. Only a coach you are connected with can read them.',
+        'The legal basis is your consent (Art. 6(1)(a) GDPR) and, where these values are health data, your explicit consent (Art. 9(2)(a) GDPR). If you switch sharing off, all shared check-ins on the server are deleted.',
+      ],
+    },
     { heading: 'Recipients', body: ['We use the processors listed below. A data processing agreement under Art. 28 GDPR is in place with each. Anthropic only receives data if you have consented to phrasing by a language model (see there).'] },
     {
       heading: 'Texts from a language model (only with consent)',
@@ -304,6 +322,8 @@ const privacyEn: LegalDocument = {
       body: [
         'Data on your device stays until you delete it.',
         'Account data and synced records stay until you delete the account; then they are removed. If you only turn sync off, the copy remains at its last state.',
+        'If you delete an entry, a deletion marker without content stays on the server so that your other devices remove it too: technical identifiers, the type of entry and the time, for 90 days. If a coach in a team deletes a training or test entry, the owner can restore it for 90 days. For the health area we also record for 90 days when how many entries and copies were deleted and whether by deletion or withdrawal, without content and without the category. The state of your consents for the health layer stays encrypted in the second copy together with the person’s name and creation time, so that your other devices follow a withdrawal and it affects no other person. When you withdrew the second copy or allowed it again is kept until the account is deleted.',
+        'Check-ins you share with your coach: until you withdraw sharing, delete the server copy or delete your account, at most 90 days.',
         'Usage statistics events: 90 days, then deleted automatically. Events linked to your account are deleted together with the account.',
         'Push subscriptions and the next due date: until you turn push off or delete your account; unreachable devices are removed automatically. The send log (who sent a message to whom and when, without content): 90 days.',
         'Server-side access logs of our host are deleted shortly, per their policy.',
@@ -322,7 +342,7 @@ const privacyEn: LegalDocument = {
       body: [
         'Withdrawal means: you take back a consent. From then on we no longer process the details it covered. You do not have to delete anything for that, and deleting individual entries is not a withdrawal: the consent then still applies.',
         'If you withdraw the sync of health-related details, the next sync removes them from the server; they stay on your device. If you withdraw a category of the health layer, the app deletes its entries on the device, and the next sync of the second copy deletes them on the server. Until then the encrypted version is still there. Before you withdraw, the app tells you what will be deleted.',
-        'Deletion means: details are removed. You delete individual entries where they are shown, the second copy of the health layer in the health profile, and everything together with your account in your profile. Deleting individual entries does not end a consent you have given.',
+        'Deletion means: details are removed. You delete individual entries where they are shown, the second copy of the health layer in the health profile, the synced records with «Delete server copy» in your profile, and everything together with your account in your profile. Deleting individual entries does not end a consent you have given.',
         'In a team only the team owner deletes a person. Your rights under Art. 15 to 21 GDPR are unaffected; contact the coach or us.',
       ],
     },

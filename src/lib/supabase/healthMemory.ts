@@ -1,5 +1,5 @@
 import type { StoredData, StoredHealth } from '@/lib/store/localStore'
-import { confirmGrants, mergeConsents, recognised, sameConsents, waitsFromFile, withoutWithdrawn } from '@/domain/healthConsent'
+import { confirmGrants, mergeConsents, recognised, sameConsents, waitsFromFile, wasEverWithdrawn, withoutWithdrawn } from '@/domain/healthConsent'
 import { mergeNotes, sameNotes, type ShareNote } from '@/lib/health/shareNotes'
 import { localId, rowId } from './healthRowId'
 import { mayLeave } from './outgoing'
@@ -52,6 +52,17 @@ export function remember(athleteId: string, news: Partial<HealthMemory>, userId 
   const next = { ...old, ...(news.key ? { key: news.key } : {}), consents: mergeConsents(old.consents, news.consents ?? []), shares: mergeNotes(old.shares, news.shares) }
   if (all[athleteId] && next.key === old.key && sameConsents(next.consents, old.consents) && sameNotes(next.shares, old.shares)) return
   write(userId, { ...all, [athleteId]: next })
+}
+
+/**
+ * Vor «Alle Daten löschen»: Ein Widerruf aus einer älteren Fassung steht nur am Bestand und erreichte den Server vielleicht
+ * nie. Ohne das hier wäre er mit dem Bestand weg, und der nächste Abgleich holte Zusage und Einträge zurück.
+ */
+export function rememberWithdrawals(athletes: StoredData['athletes'], userId: string): void {
+  for (const a of athletes) {
+    const consents = a.health.consents.filter(wasEverWithdrawn)
+    if (consents.length > 0) remember(a.id, { consents }, userId)
+  }
 }
 
 /** Dieses Gerät wechselt den Schlüssel: was ihm als gültig bekannt ist, gilt weiter, ohne dass die anderen nachfragen. */

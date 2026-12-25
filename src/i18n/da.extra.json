@@ -1633,7 +1633,7 @@
       "resetConfirm": "Der oprettes en ny frase, alt på denne enhed krypteres igen, og den gamle kopi erstattes. Data på andre enheder, som du ikke længere kan låse op, går tabt.",
       "resetYes": "Opret en ny frase",
       "drop": "Slet andenkopien",
-      "dropConfirm": "Den krypterede andenkopi fjernes helt fra serveren sammen med salt og kontrolværdi. Dine data på denne enhed røres ikke.",
+      "dropConfirm": "Den krypterede andenkopi slettes helt fra serveren sammen med salt, kontrolværdi og alle kopier til trænere. Samtidig tilbagekalder du den: Serveren tager ikke imod mere fra nogen enhed, før du opretter en ny nøgle. Dine data på denne enhed røres ikke.",
       "dropYes": "Slet fra serveren",
       "failed": "Det lykkedes ikke. Prøv igen.",
       "kept_one": "Ikke alt er synkroniseret endnu: én kopi venter på din beslutning (Profil, Synkronisering)",
@@ -1642,7 +1642,9 @@
       "withdrawnEmpty": "Bekræftet af serveren: der ligger intet tilbage.",
       "withdrawnLeft": "Poster eller delinger tilbage på serveren: {{count}}",
       "allow": "Giv samtykke igen og tillad serverkopien",
-      "withdrawnMarkers": "Af tidligere slettede poster beholder serveren kun en kode uden indhold, så de ikke dukker op igen: {{count}}"
+      "withdrawnMarkers": "Af tidligere slettede poster beholder serveren kun en kode uden indhold, så de ikke dukker op igen: {{count}}",
+      "dropPending": "Andenkopien er endnu ikke slettet fra serveren. KYDON prøver igen, når du åbner dette område. Indtil da uploades intet nyt.",
+      "personOther": "Sat på pause: På din konto ligger en anden persons helbredsdata under samme id. For denne person sendes og hentes intet; de øvrige er synkroniseret. Er det samme person, så skriv samme navn på begge enheder. Er det en anden, så synkronisér først i din profil: Så får personen her sit eget id."
     },
     "poses": {
       "frontRelaxed": "Forfra, afslappet",
@@ -3572,7 +3574,10 @@
     "block": "Træningsblok: uge {{week}} af {{weeks}}, {{done}} af {{planned}} sessioner i denne uge afsluttet."
   },
   "plan": {
-    "frequency": {"label": "Pas om ugen for {{dimension}} — du bestemmer", "pick": "Vælg selv (reglen foreslår {{n}})"},
+    "frequency": {
+      "label": "Pas om ugen for {{dimension}} — du bestemmer",
+      "pick": "Vælg selv (reglen foreslår {{n}})"
+    },
     "basis": {
       "note": "Uden personlig belastning.",
       "noDose": "Ingen personlige sæt, belastning eller pulsmål og ingen automatisk øgning: KYDON udleder ingen belastning af en gruppesammenligning. Tal i metodens navn beskriver den undersøgte metode.",
@@ -5036,7 +5041,7 @@
       "devices": "Dine andre enheder får ingen nye værdier, og ændringer derfra kommer ikke frem hertil.",
       "coach": "Din træner ser kun den senest synkroniserede tilstand. Nye målinger, check-ins og træningspas når ikke frem.",
       "plans": "Planer og justeringer fra din træner kommer ikke længere frem til denne enhed.",
-      "server": "Kopien på din konto forbliver, som den er — den slettes ikke. Du kan fjerne den helt med »Slet konto permanent«.",
+      "server": "Kopien på din konto forbliver, som den er — den slettes ikke. Du kan fjerne den her med »Slet kopien på serveren« eller helt med »Slet konto permanent«.",
       "local": "Måling fungerer som før, også uden net. Du kan altid slå synkroniseringen til igen; så indhentes det, der mangler.",
       "confirm": "Slå fra alligevel",
       "keep": "Behold synkronisering"
@@ -8625,5 +8630,13 @@
       "rejected": "afvist, intet er ændret",
       "expired": "udløbet uden afgørelse, intet er ændret"
     }
+  },
+  "serverErase": {
+    "drop": "Slet kopien på serveren",
+    "dropYes": "Slet fra serveren",
+    "dropDone": "Kopien på serveren er slettet.",
+    "dropTeam": "Det kan ikke lade sig gøre, så længe et team arbejder med disse data.",
+    "dropFailed": "Det lykkedes ikke. Prøv igen.",
+    "dropConfirm": "Profiler, målinger, dagbog, træningspas, beslutninger, delte check-ins og måltider i din konto slettes på serveren. Synkroniseringen slås fra. På denne enhed bliver alt. Den krypterede andenkopi af dine sundhedsoplysninger sletter du i sundhedsområdet. Andre enheder, der stadig synkroniserer, uploader deres data igen; slå det fra der først."
   }
 }

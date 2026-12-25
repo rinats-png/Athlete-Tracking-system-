@@ -1633,7 +1633,7 @@
       "resetConfirm": "En ny fras skapas, allt på den här enheten krypteras om och den gamla kopian ersätts. Uppgifter på andra enheter som du inte längre kan låsa upp går förlorade.",
       "resetYes": "Skapa en ny fras",
       "drop": "Radera andrakopian",
-      "dropConfirm": "Den krypterade andrakopian tas bort helt från servern, tillsammans med salt och kontrollvärde. Dina uppgifter på den här enheten rörs inte.",
+      "dropConfirm": "Den krypterade andrakopian raderas helt från servern, tillsammans med salt, kontrollvärde och alla kopior till tränare. Samtidigt återkallar du den: servern tar inte emot något mer från någon enhet förrän du skapar en ny nyckel. Dina uppgifter på den här enheten rörs inte.",
       "dropYes": "Radera från servern",
       "failed": "Det gick inte. Försök igen.",
       "kept_one": "Allt är inte synkroniserat än: en kopia väntar på ditt beslut (Profil, Synkronisering)",
@@ -1642,7 +1642,9 @@
       "withdrawnEmpty": "Bekräftat av servern: där finns inget kvar.",
       "withdrawnLeft": "Poster eller delningar kvar på servern: {{count}}",
       "allow": "Samtyck igen och tillåt serverkopian",
-      "withdrawnMarkers": "Av tidigare raderade poster behåller servern bara en kod utan innehåll, så att de inte dyker upp igen: {{count}}"
+      "withdrawnMarkers": "Av tidigare raderade poster behåller servern bara en kod utan innehåll, så att de inte dyker upp igen: {{count}}",
+      "dropPending": "Andrakopian är ännu inte raderad från servern. KYDON försöker igen när du öppnar det här området. Tills dess laddas inget nytt upp.",
+      "personOther": "Pausat: I ditt konto finns en annan persons hälsodata under samma id. För den här personen skickas och hämtas inget; övriga är synkroniserade. Är det samma person, skriv samma namn på båda enheterna. Är det någon annan, synkronisera först i din profil: då får personen här ett eget id."
     },
     "poses": {
       "frontRelaxed": "Framifrån, avslappnad",
@@ -3572,7 +3574,10 @@
     "block": "Träningsblock: vecka {{week}} av {{weeks}}, {{done}} av {{planned}} pass den här veckan avslutade."
   },
   "plan": {
-    "frequency": {"label": "Pass per vecka för {{dimension}} — du bestämmer", "pick": "Välj själv (regeln föreslår {{n}})"},
+    "frequency": {
+      "label": "Pass per vecka för {{dimension}} — du bestämmer",
+      "pick": "Välj själv (regeln föreslår {{n}})"
+    },
     "basis": {
       "note": "Utan personlig belastning.",
       "noDose": "Inga personliga set, ingen belastning eller pulsgräns och ingen automatisk stegring: KYDON härleder ingen belastning ur en gruppjämförelse. Siffror i metodens namn beskriver den studerade metoden.",
@@ -5036,7 +5041,7 @@
       "devices": "Dina andra enheter får inga nya värden, och ändringar där kommer inte fram hit.",
       "coach": "Din tränare ser bara det senast synkade läget. Nya mätningar, incheckningar och pass når inte fram.",
       "plans": "Planer och justeringar från din tränare kommer inte längre fram till den här enheten.",
-      "server": "Kopian i ditt konto förblir som den är — den raderas inte. Du kan ta bort den helt med ”Radera kontot permanent”.",
+      "server": "Kopian i ditt konto förblir som den är — den raderas inte. Du kan ta bort den här med ”Radera kopian på servern” eller helt med ”Radera kontot permanent”.",
       "local": "Mätningen fungerar som förut, även utan nät. Du kan slå på synkningen igen när som helst; då hämtas det som saknas in.",
       "confirm": "Stäng av ändå",
       "keep": "Behåll synkningen"
@@ -8625,5 +8630,13 @@
       "rejected": "avslagen, inget har ändrats",
       "expired": "gick ut utan beslut, inget har ändrats"
     }
+  },
+  "serverErase": {
+    "drop": "Radera kopian på servern",
+    "dropYes": "Radera från servern",
+    "dropDone": "Kopian på servern är raderad.",
+    "dropTeam": "Det går inte så länge ett team arbetar med de här uppgifterna.",
+    "dropFailed": "Det gick inte. Försök igen.",
+    "dropConfirm": "Profiler, mätvärden, dagbok, pass, beslut, delade incheckningar och måltider i ditt konto raderas på servern. Synkroniseringen stängs av. På den här enheten finns allt kvar. Den krypterade andrakopian av dina hälsouppgifter raderar du i hälsoområdet. Andra enheter som fortfarande synkroniserar laddar upp sina data igen; stäng av det där först."
   }
 }

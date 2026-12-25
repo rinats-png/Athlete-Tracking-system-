@@ -53,6 +53,7 @@ const WEGE: Weg[] = [
   ['Phrase anlegen', 'account', (w) => w.createHealthKey('ABCD-EFGH-JKLM-NPQR-STUV-WXYZ')],
   ['Phrase ersetzen: leert den Serverstand', 'store', (w) => w.resetHealthKey('ABCD-EFGH-JKLM-NPQR-STUV-WXYZ')],
   ['Gesundheit vom Server löschen', 'account', (w) => w.dropHealthOnServer()],
+  ['Serverstand löschen', 'store', (w) => w.dropServerCopy()],
   ['Gesundheitsangaben: einwilligen', 'account', (w) => w.setSensitiveConsent(true, 'self', true)],
   ['Gesundheitsangaben: widerrufen', 'account', (w) => w.setSensitiveConsent(false, 'self', false)],
   ['Sprachmodell: einwilligen', 'account', (w) => w.grantAiConsent(true)],

@@ -86,15 +86,17 @@ export function decimalSeparator(locale: AppLocale): ',' | '.' {
  * - fremde Zeichen («92;5», «92 kg»),
  * - mit Sprache: das fremde Trennzeichen vor genau drei Ziffern («1.234» auf
  *   Deutsch, «1,234» auf Englisch) — das kann Tausendertrennung sein.
+ * - `whole` (Feld ohne Nachkommastellen, etwa Schritte): dort in jeder Sprache
+ *   und mit beiden Zeichen, sonst würden aus «10,000» Schritten 10.
  */
-export function readInputNumber(raw: string, locale?: AppLocale): { value: number | null; state: InputNumberState } {
+export function readInputNumber(raw: string, locale?: AppLocale, whole = false): { value: number | null; state: InputNumberState } {
   const text = raw.trim()
   if (text === '') return { value: null, state: 'empty' }
   if (/^[-+]?[.,]?$/.test(text)) return { value: null, state: 'partial' }
   const m = /^([-+]?)(\d*)([.,]?)(\d*)$/.exec(text)
   if (!m || (m[2] === '' && m[4] === '')) return { value: null, state: 'invalid' }
   const [, sign, int, sep, frac] = m
-  if (locale && sep && sep !== decimalSeparator(locale) && /^[1-9]\d{0,2}$/.test(int) && /^\d{3}$/.test(frac)) {
+  if (sep && (whole || (locale && sep !== decimalSeparator(locale))) && /^[1-9]\d{0,2}$/.test(int) && /^\d{3}$/.test(frac)) {
     return { value: null, state: 'invalid' }
   }
   const value = Number(`${sign}${int || '0'}.${frac || '0'}`)

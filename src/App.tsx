@@ -81,6 +81,7 @@ import { introEnabled, markIntroSeen } from '@/features/intro/introPreference'
 import { recoveryLinkOf, type RecoveryLink } from '@/lib/supabase/session'
 import { isBoth, readAccount, type Account } from '@/features/auth/account'
 import { hasStoredSession, sessionLost } from '@/lib/supabase/session'
+import { takeOverSofort } from '@/lib/store/legacySofort'
 import { noteUnowned, placeDue } from '@/lib/store/place'
 import { BillingProvider } from '@/features/billing/BillingProvider'
 import { Gate } from '@/features/billing/Gate'
@@ -356,6 +357,7 @@ export default function App() {
 
   /** Vor dem ersten Lesen des Bestands: gehört er dem, der hier arbeitet (`lib/store/place.ts`)? */
   const [unsettled, setUnsettled] = useState(() => {
+    takeOverSofort()
     noteUnowned(readAccount() != null)
     return placeDue()
   })

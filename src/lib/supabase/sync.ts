@@ -7,7 +7,7 @@ import { readAthlete } from '@/lib/store/readAthlete'
 import { followRenamedAthletes } from '@/lib/pendingReports'
 import { isWriteLocked, newId, type StoredAthlete, type StoredData } from '@/lib/store/localStore'
 import { isBlankPlaceholder, isDemoOnly, isFreshSetup } from '@/lib/store/placeholder'
-import { birthsIn, birthsOf, isSomeoneElse, joinBirths, withUid } from '@/domain/birth'
+import { birthsIn, birthsOf, isSomeoneElse, joinBirths, namedOther, withUid } from '@/domain/birth'
 import { canonicalJson, fingerprint, sameDocument } from '@/domain/fingerprint'
 import { adoptRemote, keepHidden, withPrivateDecision } from '@/domain/documentMerge'
 import { enterFields, restamp, stampId } from '@/domain/entryStamps'
@@ -43,6 +43,7 @@ import { emptyBase, readSyncBase, writeSyncBase, type SyncBase } from './syncBas
 import { deviceId } from './device'
 import { NOTHING, healthAfter, healthSeen, type HealthSeen } from './healthKnown'
 import { clearGonePeople } from './healthPerson'
+import { rememberWithdrawals } from './healthMemory'
 import { FIRST } from './healthRowId'
 import { answerSelf, dropWrongSelf, findSelf, namedInTeam, ownUid, rootSelf } from './healthSelf'
 import { lacksUid } from './personUid'
@@ -518,7 +519,10 @@ async function leavePool(target: SyncTarget, binding: Binding, lastSyncedAt: str
     const at = new Date().toISOString()
     if (unsent && !(await keepUnsent({ at, count: unsent.count, user: me, owner: strayed ? '' : printOf(previous) }, unsent.data))) return false
     if (holds(binding) && target.read() === store) {
-      if (previous === me && !strayed) leaveDeletions(me, store.athletes)
+      if (previous === me && !strayed) {
+        rememberWithdrawals(store.athletes, me)
+        leaveDeletions(me, store.athletes)
+      }
       else if (previous !== me) leaveTeamMarks(me, store.athletes)
       target.switchPool()
       return true
@@ -1518,7 +1522,7 @@ class Run {
         ? a.createdAt > head.deleted_at || isSomeoneElse(a, head.person_uid, [])
         : this.uid !== this.me
           ? bornAnew(a, head, contents.get(a.id)) || (carried && a.id === FIRST && (!a.uid || a.uid !== head.person_uid))
-          : a.uid !== undefined && head.person_uid !== undefined && isSomeoneElse(a, head.person_uid, birthsIn(contents.get(a.id)?.document))
+          : (a.uid !== undefined && head.person_uid !== undefined && isSomeoneElse(a, head.person_uid, birthsIn(contents.get(a.id)?.document))) || namedOther(a, contents.get(a.id)?.document)
       if (other) renamed.set(a.id, elsewhere(a) ?? ((a.id === FIRST && again) || newId()))
     }
     if (renamed.size === 0) return store
@@ -1676,6 +1680,13 @@ class Run {
       // vorgemerkt, bis wieder etwas dasteht; die anderen Personen gleichen weiter ab.
       if (hint === 'owner_only') {
         this.settle(d.id)
+        missed.add(d.id)
+        continue
+      }
+      // Diese eine Person passt dem Server nicht (Wert oder Bedingung): Ihre Änderung bleibt hier und offen, die übrigen gleichen weiter ab.
+      if (code !== '23505' && /^2[23]\w{3}$/.test(code ?? '')) {
+        this.settle(d.id)
+        clean = false
         missed.add(d.id)
         continue
       }

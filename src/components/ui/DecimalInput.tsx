@@ -53,13 +53,13 @@ export function DecimalInput({
     // zweiten Durchlauf. Eigenes Tippen ändert den Text nicht noch einmal.
     setSeen({ value: current, locale, draft })
     if (current == null && seen.draft !== draft) setText(draft ?? '')
-    else if (seen.locale !== locale || readInputNumber(text, locale).value !== current) setText(formatInputNumber(current, locale))
+    else if (seen.locale !== locale || readInputNumber(text, locale, whole).value !== current) setText(formatInputNumber(current, locale))
   }
 
   const min = rest.min != null && rest.min !== '' ? Number(rest.min) : undefined
   const max = rest.max != null && rest.max !== '' ? Number(rest.max) : undefined
   const step = rest.step != null && rest.step !== 'any' && Number(rest.step) > 0 ? Number(rest.step) : 1
-  const read = readInputNumber(text, locale)
+  const read = readInputNumber(text, locale, whole)
   const outOfRange = read.value != null && ((min != null && read.value < min) || (max != null && read.value > max))
   const invalid = read.state === 'invalid'
   const outerInvalid = rest['aria-invalid'] === true || rest['aria-invalid'] === 'true'
@@ -94,7 +94,7 @@ export function DecimalInput({
           // Fremde Zeichen bleiben stehen und werden markiert: still gestrichen würde aus «1'5» 15 und aus «1:30» 130.
           const raw = e.target.value
           setText(raw)
-          const next = readInputNumber(raw, locale)
+          const next = readInputNumber(raw, locale, whole)
           onValue(next.value, next.value == null && next.state !== 'empty', raw)
         }}
         onKeyDown={(e) => {

@@ -268,6 +268,7 @@ export function DiaryScreen() {
               issues={rangeIssues('steps', 0, 200000, '')}
               min={0}
               max={200000}
+              whole
               step={100}
             />
           )}

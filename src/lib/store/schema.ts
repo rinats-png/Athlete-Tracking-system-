@@ -3092,14 +3092,17 @@ function quarantineOverfullDays(working: any, report: LoadReport): void {
  */
 const SIDE_VALUES: Record<string, { schema: z.ZodTypeAny; paths: readonly string[] }> = {
   testDays: { schema: testDaySchema, paths: ['conditions.temperatureC'] },
-  results: { schema: resultSchema, paths: ['context.temperatureC'] },
+  results: { schema: resultSchema, paths: ['context.temperatureC', 'photo'] },
   diary: { schema: diaryEntrySchema, paths: ['weightKg', 'sleepHours', 'steps', 'sessions.*.carbsG', 'sessions.*.fluidMl', 'sessions.*.massBeforeKg', 'sessions.*.massAfterKg'] },
   peakWeeks: { schema: peakWeekSchema, paths: ['days.*.weightKg', 'days.*.posingMin'] },
   'health.labs': { schema: labEntrySchema, paths: ['refLow', 'refHigh'] },
   activities: { schema: activitySchema, paths: ['elevM', 'calories', 'cadence'] },
 }
 
-export const isSideValue = (kind: string, path: string): boolean => SIDE_VALUES[kind]?.paths.includes(path.replace(/\.\d+\./g, '.*.')) ?? false
+/** Ein Belegfoto entfällt ganz: Angeschnittene Bilddaten wären kein Beleg. */
+const sidePath = <T extends PropertyKey>(kind: string, path: T[]): T[] => (kind === 'results' && path[0] === 'photo' ? path.slice(0, 1) : path)
+
+export const isSideValue = (kind: string, path: string): boolean => SIDE_VALUES[kind]?.paths.includes(sidePath(kind, path.split('.')).join('.').replace(/\.\d+\./g, '.*.')) ?? false
 
 /** Kopie mit `null` an der Stelle `path`. */
 function cleared(value: unknown, path: readonly PropertyKey[]): unknown {
@@ -3127,7 +3130,7 @@ function repairSideValues(working: any, report: LoadReport): any {
     const next = list.map((entry: unknown, index) => {
       const parsed = schema.safeParse(entry)
       if (parsed.success) return entry
-      const paths = parsed.error.issues.map((issue) => issue.path)
+      const paths = parsed.error.issues.map((issue) => sidePath(kind, issue.path))
       if (!paths.every((path) => isSideValue(kind, path.join('.')))) return entry
       const fixed = paths.reduce((e: unknown, path) => cleared(e, path), entry)
       if (!schema.safeParse(fixed).success) return entry
@@ -3251,8 +3254,12 @@ function salvage(
     const kept: unknown[] = []
     value.forEach((entry, index) => {
       const parsed = element.safeParse(entry)
+      const doubtful = !parsed.success && element === healthConsentSchema ? doubtfulConsent(entry) : null
       if (parsed.success) kept.push(parsed.data)
-      else reject(report, kind, `${owner}/${entryId(entry, index)}`, firstIssue(parsed.error), entry)
+      else if (doubtful) {
+        kept.push(doubtful)
+        reject(report, kind, `${owner}/${entryId(entry, index)}`, firstIssue(parsed.error), entry)
+      } else reject(report, kind, `${owner}/${entryId(entry, index)}`, firstIssue(parsed.error), entry)
     })
     // zod 4: die Höchstzahl steht als Prüfung «max_length» am Schema.
     const maxCheck = (shape._zod.def.checks ?? []).map((c) => c._zod.def as { check?: string; maximum?: number }).find((d) => d.check === 'max_length')
@@ -3269,7 +3276,8 @@ function salvage(
     return { ok: false }
   }
 
-  if (shape instanceof z.ZodObject && isPlainObject(value)) {
+  // Eine Einwilligung gilt ganz oder gar nicht: Fiele nur ihr unlesbares Ende weg, stünde sie als gültig da.
+  if (shape instanceof z.ZodObject && isPlainObject(value) && kind !== 'consent') {
     const out: Record<string, unknown> = {}
     for (const [key, field] of Object.entries(shape.shape as Record<string, z.ZodTypeAny>)) {
       if (!(key in value)) continue
@@ -3285,6 +3293,29 @@ function salvage(
   reject(report, kind, owner, firstIssue(whole.error), value)
   return { ok: false }
 }
+
+/**
+ * Eine unlesbare Einwilligung der Gesundheitsschicht könnte widerrufen sein. Fiele sie einfach weg, brächte der nächste
+ * Abgleich die alte Zusage vom Server als gültig zurück. Darum bleibt sie als unklar stehen (`domain/healthConsent.ts`):
+ * Nichts wird gesendet, freigegeben oder gelöscht, bis der Mensch antwortet. `null`: Auch die Kategorie ist nicht zu lesen.
+ */
+function doubtfulConsent(entry: unknown): z.infer<typeof healthConsentSchema> | null {
+  if (!isPlainObject(entry)) return null
+  const { grantedAt } = healthConsentSchema.shape
+  const at = grantedAt.safeParse(entry.grantedAt).data ?? null
+  const doubt = {
+    category: entry.category,
+    grantedAt: at,
+    withdrawnAt: null,
+    version: typeof entry.version === 'string' ? entry.version.slice(0, 20) : '',
+    // Ein Widerruf, der keine Zusage nennt: Jede, die von ihm nichts wusste, ist unklar, auch eine von einem anderen Gerät.
+    withdrawals: [{ at: UNREADABLE_AT, grants: [] }],
+    grants: at ? [{ at, version: typeof entry.version === 'string' ? entry.version.slice(0, 20) : '', knew: [], doubts: ['unlesbar'] }] : [],
+  }
+  return healthConsentSchema.safeParse(doubt).data ?? null
+}
+/** Trägt mehr als drei Stellen, also die Kennung einer neuen Fassung: Die Zeit entscheidet dann nichts. */
+const UNREADABLE_AT = '1970-01-01T00:00:00.0000001Z'
 
 function firstIssue(error: z.ZodError): string {
   const issue = error.issues[0]

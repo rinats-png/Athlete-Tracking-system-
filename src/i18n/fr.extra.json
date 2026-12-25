@@ -1633,7 +1633,7 @@
       "resetConfirm": "Une nouvelle phrase est générée, tout est rechiffré sur cet appareil et l'ancienne copie est remplacée. Les données sur d'autres appareils que tu ne peux plus déverrouiller seront perdues.",
       "resetYes": "Générer une nouvelle phrase",
       "drop": "Supprimer la seconde copie",
-      "dropConfirm": "La seconde copie chiffrée est entièrement retirée du serveur, avec le sel et la valeur de contrôle. Tes données sur cet appareil restent intactes.",
+      "dropConfirm": "La seconde copie chiffrée est entièrement supprimée du serveur, avec le sel, la valeur de contrôle et toutes les copies destinées aux entraîneurs. Tu la retires en même temps : le serveur n’accepte plus rien d’aucun appareil jusqu’à ce que tu crées une nouvelle clé. Tes données sur cet appareil restent intactes.",
       "dropYes": "Supprimer du serveur",
       "failed": "Cela n'a pas fonctionné. Réessaie.",
       "kept_one": "Synchronisation incomplète : une copie attend ta décision (Profil, Synchronisation)",
@@ -1642,7 +1642,9 @@
       "withdrawnEmpty": "Confirmé par le serveur : il n’y reste rien.",
       "withdrawnLeft": "Entrées ou partages encore sur le serveur : {{count}}",
       "allow": "Consentir à nouveau et autoriser la copie",
-      "withdrawnMarkers": "Des entrées supprimées auparavant, le serveur ne garde qu’un identifiant sans contenu, pour qu’elles ne réapparaissent pas : {{count}}"
+      "withdrawnMarkers": "Des entrées supprimées auparavant, le serveur ne garde qu’un identifiant sans contenu, pour qu’elles ne réapparaissent pas : {{count}}",
+      "dropPending": "La seconde copie n’est pas encore supprimée du serveur. KYDON réessaie quand tu ouvres cette rubrique. D’ici là, rien de nouveau n’est envoyé.",
+      "personOther": "Suspendu : ton compte contient, sous le même identifiant, les données de santé d’une autre personne. Rien n’est envoyé ni reçu pour cette personne ; les autres sont synchronisées. S’il s’agit de la même personne, saisis le même nom sur les deux appareils. Sinon, synchronise d’abord dans ton profil : la personne reçoit alors ici son propre identifiant."
     },
     "poses": {
       "frontRelaxed": "Face, détendu",
@@ -3572,7 +3574,10 @@
     "block": "Bloc d'entraînement : semaine {{week}} sur {{weeks}}, {{done}} séances sur {{planned}} de cette semaine terminées."
   },
   "plan": {
-    "frequency": {"label": "Séances par semaine pour {{dimension}} — c’est toi qui fixes", "pick": "À choisir (la règle propose {{n}})"},
+    "frequency": {
+      "label": "Séances par semaine pour {{dimension}} — c’est toi qui fixes",
+      "pick": "À choisir (la règle propose {{n}})"
+    },
     "basis": {
       "note": "Sans charge personnelle prescrite.",
       "noDose": "Pas de séries, de charge ni de fréquence cardiaque personnelles, et aucune progression automatique : KYDON ne déduit aucune charge d’une comparaison de groupe. Les chiffres du nom de la méthode décrivent la méthode étudiée.",
@@ -5036,7 +5041,7 @@
       "devices": "Tes autres appareils ne reçoivent plus de nouvelles valeurs, et leurs modifications n’arrivent plus ici.",
       "coach": "Ton entraîneur ne voit plus que le dernier état synchronisé. Les nouvelles mesures, check-ins et séances ne lui parviennent pas.",
       "plans": "Les plans et ajustements de ton entraîneur n’arrivent plus sur cet appareil.",
-      "server": "La copie dans ton compte reste telle quelle — elle n’est pas supprimée. Tu peux la supprimer entièrement avec « Supprimer définitivement le compte ».",
+      "server": "La copie dans ton compte reste telle quelle — elle n’est pas supprimée. Tu peux la supprimer ici avec « Supprimer la copie du serveur », ou entièrement avec « Supprimer définitivement le compte ».",
       "local": "La mesure continue comme avant, même hors ligne. Tu peux réactiver la synchronisation à tout moment ; elle rattrape alors ce qui manque.",
       "confirm": "Désactiver quand même",
       "keep": "Garder la synchronisation"
@@ -8625,5 +8630,13 @@
       "rejected": "refusé, rien n’a été modifié",
       "expired": "expiré sans décision, rien n’a été modifié"
     }
+  },
+  "serverErase": {
+    "drop": "Supprimer la copie du serveur",
+    "dropYes": "Supprimer du serveur",
+    "dropDone": "La copie du serveur est supprimée.",
+    "dropTeam": "Impossible tant qu’une équipe travaille avec ces données.",
+    "dropFailed": "Cela n'a pas fonctionné. Réessaie.",
+    "dropConfirm": "Sont supprimés du serveur les profils, mesures, journal, séances, décisions, check-ins partagés et repas de ton compte. La synchronisation est désactivée. Tout reste sur cet appareil. La seconde copie chiffrée de tes données de santé se supprime dans la rubrique santé. Les autres appareils encore synchronisés enverront à nouveau leurs données ; désactive d’abord la synchronisation là-bas."
   }
 }

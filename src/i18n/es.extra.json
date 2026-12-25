@@ -1633,7 +1633,7 @@
       "resetConfirm": "Se genera una nueva frase, se vuelve a cifrar todo en este dispositivo y se sustituye la copia anterior. Los datos en otros dispositivos que ya no puedas desbloquear se perderán.",
       "resetYes": "Generar una nueva frase",
       "drop": "Eliminar la segunda copia",
-      "dropConfirm": "La segunda copia cifrada se elimina por completo del servidor, junto con la sal y el valor de comprobación. Tus datos en este dispositivo no se tocan.",
+      "dropConfirm": "La segunda copia cifrada se borra por completo del servidor, junto con la sal, el valor de comprobación y todas las copias para entrenadores. A la vez la retiras: el servidor no acepta nada más de ningún dispositivo hasta que crees una clave nueva. Tus datos en este dispositivo no se tocan.",
       "dropYes": "Eliminar del servidor",
       "failed": "No ha funcionado. Inténtalo de nuevo.",
       "kept_one": "Aún no está todo sincronizado: una copia espera tu decisión (Perfil, Sincronización)",
@@ -1642,7 +1642,9 @@
       "withdrawnEmpty": "Confirmado por el servidor: allí ya no queda nada.",
       "withdrawnLeft": "Entradas o permisos aún en el servidor: {{count}}",
       "allow": "Consentir de nuevo y permitir la copia",
-      "withdrawnMarkers": "De las entradas eliminadas antes, el servidor conserva solo un identificador sin contenido, para que no reaparezcan: {{count}}"
+      "withdrawnMarkers": "De las entradas eliminadas antes, el servidor conserva solo un identificador sin contenido, para que no reaparezcan: {{count}}",
+      "dropPending": "La segunda copia aún no se ha borrado del servidor. KYDON lo vuelve a intentar cuando abras esta sección. Hasta entonces no se sube nada nuevo.",
+      "personOther": "En pausa: tu cuenta contiene, con el mismo identificador, los datos de salud de otra persona. Para esta persona no se envía ni se recibe nada; las demás están sincronizadas. Si es la misma persona, pon el mismo nombre en ambos dispositivos. Si es otra, sincroniza primero en tu perfil: así la persona recibe aquí su propio identificador."
     },
     "poses": {
       "frontRelaxed": "Frente, relajado",
@@ -3572,7 +3574,10 @@
     "block": "Bloque de entrenamiento: semana {{week}} de {{weeks}}, {{done}} de {{planned}} sesiones de esta semana completadas."
   },
   "plan": {
-    "frequency": {"label": "Sesiones por semana para {{dimension}}: las fijas tú", "pick": "Elígelo tú (la regla sugiere {{n}})"},
+    "frequency": {
+      "label": "Sesiones por semana para {{dimension}}: las fijas tú",
+      "pick": "Elígelo tú (la regla sugiere {{n}})"
+    },
     "basis": {
       "note": "Sin carga personal prescrita.",
       "noDose": "Sin series, carga ni pulso personales y sin progresión automática: KYDON no deduce ninguna carga de una comparación de grupo. Las cifras del nombre del método describen el método estudiado.",
@@ -5036,7 +5041,7 @@
       "devices": "Tus otros dispositivos ya no reciben valores nuevos, y sus cambios no llegan aquí.",
       "coach": "Tu entrenador solo ve el último estado sincronizado. Las nuevas mediciones, check-ins y sesiones no le llegan.",
       "plans": "Los planes y ajustes de tu entrenador ya no llegan a este dispositivo.",
-      "server": "La copia de tu cuenta se queda como está: no se borra. Puedes eliminarla por completo con «Eliminar la cuenta definitivamente».",
+      "server": "La copia de tu cuenta se queda como está: no se borra. Puedes eliminarla aquí con «Borrar la copia del servidor» o por completo con «Eliminar la cuenta definitivamente».",
       "local": "Medir funciona igual que antes, también sin conexión. Puedes volver a activar la sincronización cuando quieras; entonces se recupera lo que falta.",
       "confirm": "Desactivar de todos modos",
       "keep": "Mantener la sincronización"
@@ -8625,5 +8630,13 @@
       "rejected": "rechazado, no se ha cambiado nada",
       "expired": "caducado sin decisión, no se ha cambiado nada"
     }
+  },
+  "serverErase": {
+    "drop": "Borrar la copia del servidor",
+    "dropYes": "Eliminar del servidor",
+    "dropDone": "La copia del servidor está borrada.",
+    "dropTeam": "No es posible mientras un equipo trabaje con estos datos.",
+    "dropFailed": "No ha funcionado. Inténtalo de nuevo.",
+    "dropConfirm": "Se borran del servidor los perfiles, mediciones, diario, sesiones, decisiones, check-ins compartidos y comidas de tu cuenta. La sincronización se desactiva. En este dispositivo se queda todo. La segunda copia cifrada de tus datos de salud se elimina en la sección de salud. Otros dispositivos que sigan sincronizando volverán a subir sus datos; desactívala primero allí."
   }
 }

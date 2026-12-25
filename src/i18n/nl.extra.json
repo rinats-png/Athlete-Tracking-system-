@@ -1633,7 +1633,7 @@
       "resetConfirm": "Er wordt een nieuwe wachtzin gegenereerd, alles op dit apparaat wordt opnieuw versleuteld en de oude kopie wordt vervangen. Gegevens op andere apparaten die je niet meer kunt ontgrendelen, gaan verloren.",
       "resetYes": "Nieuwe wachtzin genereren",
       "drop": "Tweede kopie verwijderen",
-      "dropConfirm": "De versleutelde tweede kopie wordt volledig van de server verwijderd, samen met salt en controlewaarde. Je gegevens op dit apparaat blijven onaangeroerd.",
+      "dropConfirm": "De versleutelde tweede kopie wordt volledig van de server verwijderd, samen met salt, controlewaarde en alle kopieën voor trainers. Tegelijk trek je haar in: de server neemt van geen enkel apparaat meer iets aan tot je een nieuwe sleutel aanmaakt. Je gegevens op dit apparaat blijven onaangeroerd.",
       "dropYes": "Van de server verwijderen",
       "failed": "Dat is niet gelukt. Probeer het opnieuw.",
       "kept_one": "Nog niet alles gesynchroniseerd: één kopie wacht op je beslissing (Profiel, Synchronisatie)",
@@ -1642,7 +1642,9 @@
       "withdrawnEmpty": "Bevestigd door de server: daar staat er niets meer van.",
       "withdrawnLeft": "Nog items of delingen op de server: {{count}}",
       "allow": "Opnieuw toestemmen en serverkopie toestaan",
-      "withdrawnMarkers": "Van eerder verwijderde items bewaart de server alleen een kenmerk zonder inhoud, zodat ze niet terugkomen: {{count}}"
+      "withdrawnMarkers": "Van eerder verwijderde items bewaart de server alleen een kenmerk zonder inhoud, zodat ze niet terugkomen: {{count}}",
+      "dropPending": "De tweede kopie is nog niet van de server verwijderd. KYDON probeert het opnieuw als je dit onderdeel opent. Tot dan wordt er niets nieuws geüpload.",
+      "personOther": "Gepauzeerd: in je account staan onder dezelfde kenmerkcode de gezondheidsgegevens van iemand anders. Voor deze persoon wordt niets verzonden of ontvangen; de andere personen zijn gesynchroniseerd. Is het dezelfde persoon, vul dan op beide apparaten dezelfde naam in. Is het iemand anders, synchroniseer dan eerst in je profiel: de persoon krijgt hier dan een eigen kenmerkcode."
     },
     "poses": {
       "frontRelaxed": "Voorkant, ontspannen",
@@ -3572,7 +3574,10 @@
     "block": "Trainingsblok: week {{week}} van {{weeks}}, {{done}} van {{planned}} trainingen van deze week afgerond."
   },
   "plan": {
-    "frequency": {"label": "Sessies per week voor {{dimension}} — jij bepaalt ze", "pick": "Zelf kiezen (de regel stelt {{n}} voor)"},
+    "frequency": {
+      "label": "Sessies per week voor {{dimension}} — jij bepaalt ze",
+      "pick": "Zelf kiezen (de regel stelt {{n}} voor)"
+    },
     "basis": {
       "note": "Zonder persoonlijke belasting.",
       "noDose": "Geen persoonlijke sets, belasting of hartslagdoel en geen automatische opbouw: KYDON leidt uit een groepsvergelijking geen belasting af. Getallen in de naam van de methode beschrijven de onderzochte methode.",
@@ -5036,7 +5041,7 @@
       "devices": "Je andere apparaten krijgen geen nieuwe waarden meer, en wijzigingen van daar komen hier niet aan.",
       "coach": "Je trainer ziet alleen nog de laatst gesynchroniseerde stand. Nieuwe metingen, check-ins en trainingen bereiken hem niet.",
       "plans": "Plannen en aanpassingen van je trainer komen niet meer op dit apparaat aan.",
-      "server": "De kopie in je account blijft zoals ze is — ze wordt niet verwijderd. Volledig verwijderen kan met ‘Account definitief verwijderen’.",
+      "server": "De kopie in je account blijft zoals ze is — ze wordt niet verwijderd. Verwijderen kan hier met ‘Serverkopie verwijderen’, of volledig met ‘Account definitief verwijderen’.",
       "local": "Meten werkt zoals altijd, ook zonder netwerk. Je kunt de synchronisatie op elk moment weer inschakelen; dan wordt ingehaald wat ontbreekt.",
       "confirm": "Toch uitschakelen",
       "keep": "Synchronisatie aanhouden"
@@ -8625,5 +8630,13 @@
       "rejected": "afgewezen, er is niets gewijzigd",
       "expired": "verlopen zonder beslissing, er is niets gewijzigd"
     }
+  },
+  "serverErase": {
+    "drop": "Serverkopie verwijderen",
+    "dropYes": "Van de server verwijderen",
+    "dropDone": "De serverkopie is verwijderd.",
+    "dropTeam": "Dat kan niet zolang een team met deze gegevens werkt.",
+    "dropFailed": "Dat is niet gelukt. Probeer het opnieuw.",
+    "dropConfirm": "Van de server verwijderd worden de profielen, metingen, het dagboek, sessies, beslissingen, gedeelde check-ins en maaltijden van je account. De synchronisatie wordt uitgeschakeld. Op dit apparaat blijft alles staan. De versleutelde tweede kopie van je gezondheidsgegevens verwijder je in het gezondheidsonderdeel. Andere apparaten die nog synchroniseren, uploaden hun gegevens opnieuw; schakel het daar eerst uit."
   }
 }

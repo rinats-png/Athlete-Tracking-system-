@@ -76,7 +76,7 @@ import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
 import { isRepeatSave } from '@/domain/kiosk'
 import { isEmptyEntry, resultDay } from '@/domain/diary'
 import { changeHealth, withdrawalsOf, withoutHeld } from '@/domain/healthConsent'
-import { keepMemory } from '@/lib/supabase/healthMemory'
+import { keepMemory, rememberWithdrawals } from '@/lib/supabase/healthMemory'
 import type { MissingEntry, noteMissingDropped } from '@/lib/supabase/healthMissing'
 import { noteHealthChange } from '@/lib/supabase/retractionQueue'
 import { cleanBounds, type OwnBounds } from '@/domain/ownBounds'
@@ -2105,7 +2105,10 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
           // Gerät ist leer, das Konto nicht: der nächste Abgleich holt es wieder.
           forgetSharedState()
           const owner = readSyncOwner()
-          if (owner) leaveDeletions(owner, before)
+          if (owner) {
+            rememberWithdrawals(before, owner)
+            leaveDeletions(owner, before)
+          }
           // Nur mit dem eigenen Bestand: Meldungen und angefangene Gruppentests eines anderen Kontos gehören ihm.
           forgetReports()
           clearData()

@@ -11,10 +11,12 @@ import { changedSinceDrop, endSeenBefore, leftHere, notePeople, readHealthRun, s
 import type { HealthCategory } from '@/lib/store/schema'
 import { noteRetraction } from './retractionQueue'
 import { claimStore, foreignHere, readEpoch, renewEpoch } from './syncState'
-import { storedUser } from './session'
+import { setWithReserve, storedUser } from './session'
 import { deviceId } from './device'
+import { DROP_PENDING } from '@/lib/store/legacySofort'
 import { getHealthKey, putHealthKey } from '@/lib/store/healthKeyStore'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
+import { birthsOf, namedOther } from '@/domain/birth'
 import { doubtMissing, doubtUnconfirmed, labelled, mergeConsents, recognised, rewritten, waitsFromFile } from '@/domain/healthConsent'
 import { asStored, categoryOf, dayOf, deletedEntries, forServer, healthRecords, lacksGrant, mergeHealth, metaData, metaOf, planHealthPush, recordStanding, restoredEntries, sameContent, sameMeta, settleMeta, type HealthRecord, type IncomingHealth, type ServerMeta } from '@/lib/health/sync'
 import { purgeWithdrawn, type HealthTable } from '@/lib/health/withdrawn'
@@ -109,6 +111,8 @@ export async function createHealthKey(phrase: string): Promise<KeyOutcome> {
   const { error } = await out.send((supabase) => supabase.from('accounts').update({ health_salt: salt, health_verifier: verifier }).eq('id', acc.id))
   if (error) return { ok: false, reason: 'failed' }
   await putHealthKey(acc.id, key)
+  // Ausdrücklich neu begonnen: Ein früheres «löschen» gilt nicht der neuen Zweitschrift.
+  noteDrop(acc.id, false)
   await confirmHere(acc.id, key)
   return { ok: true, key }
 }
@@ -192,6 +196,7 @@ export async function resetHealthKey(phrase: string): Promise<KeyOutcome> {
   if (error) return { ok: false, reason: 'failed' }
   await sweepOld(out)
   await putHealthKey(out.userId, key)
+  noteDrop(out.userId, false)
   await confirmHere(out.userId, key)
   // Der nächste Abgleich schreibt alles neu: ohne Stand gilt «alles ist neu».
   writeHealthRun(null)
@@ -203,6 +208,8 @@ export async function resetHealthKey(phrase: string): Promise<KeyOutcome> {
  * den Widerruf (`healthWithdrawal.ts`), nimmt er danach von keinem Gerät mehr etwas an; sonst wird nur gelöscht.
  */
 export async function dropHealthOnServer(): Promise<boolean> {
+  // Vorgemerkt, bis es bestätigt ist: Ohne Netz holt es der nächste Lauf nach, statt danach wieder hochzuladen.
+  noteDrop(storedUser()?.id, true)
   const out = await outgoing('account')
   if (!out.ok || !(await keepConsents(out.supabase, out.userId))) return false
   if ((await withdrawHealth(out)) === false) return false
@@ -211,7 +218,28 @@ export async function dropHealthOnServer(): Promise<boolean> {
   await out.send((supabase) => supabase.from('accounts').update({ health_salt: null, health_verifier: null }).eq('id', out.userId))
   await sweepOld(out)
   writeHealthRun(null)
+  noteDrop(out.userId, false)
   return true
+}
+
+/** Hat dieses Konto hier gesagt, die Zweitschrift solle weg, und der Server hat es noch nicht bestätigt? */
+export function dropPending(userId = storedUser()?.id): boolean {
+  try {
+    return userId != null && localStorage.getItem(`${DROP_PENDING}:${userId}`) != null
+  } catch {
+    return false
+  }
+}
+/** Wieder erlaubt: Was vorgemerkt war, gilt nicht mehr. */
+export const forgetDrop = (): void => noteDrop(storedUser()?.id, false)
+function noteDrop(userId: string | undefined, open: boolean): void {
+  if (!userId) return
+  try {
+    if (open) setWithReserve(`${DROP_PENDING}:${userId}`, new Date().toISOString())
+    else localStorage.removeItem(`${DROP_PENDING}:${userId}`)
+  } catch {
+    /* Dann gilt es nur für diesen Versuch. */
+  }
 }
 
 /** Der Inhalt einzelner Zeilen, nur zum Anzeigen: nichts davon kommt auf das Gerät. `null`: der Server hat nicht geantwortet. */
@@ -240,9 +268,10 @@ export interface HealthSyncReport {
    * `locked`: am Konto gilt inzwischen ein anderer Schlüssel oder keiner.
    * `update_required`: der Server nimmt von dieser App-Fassung nichts mehr an.
    * `withdrawn`: die Zweitschrift ist widerrufen, für das Konto oder eine Person. Dafür geht nichts hinaus und nichts herein.
+   * `person_other`: unter der Kennung einer Person liegen dort die Angaben eines anderen Menschen. Für sie ruht es, alle anderen sind abgeglichen.
    * `person_waits`: zu einer Person nimmt das Konto nichts an, weil es sie dort nicht gibt. Alle anderen sind abgeglichen.
    */
-  reason: null | 'unavailable' | 'not_signed_in' | 'locked' | 'failed' | 'other_account' | 'update_required' | 'self_unknown' | 'person_waits' | 'withdrawn'
+  reason: null | 'unavailable' | 'not_signed_in' | 'locked' | 'failed' | 'other_account' | 'update_required' | 'self_unknown' | 'person_waits' | 'person_other' | 'withdrawn'
 }
 
 const keptHere = (): number => readUnsent().filter(isVersionCopy).length
@@ -313,6 +342,8 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
   if (!uid) return fail('not_signed_in')
   if (foreignHere()) return fail('other_account')
   if (await halfDeleted(supabase, auth.user)) return fail('failed')
+  // Zuerst, was der Mensch schon gesagt hat.
+  if (dropPending(uid)) return fail((await dropHealthOnServer()) ? 'locked' : 'failed')
   // Auf einem anderen Gerät neu angelegt oder gelöscht: mit dem alten Schlüssel Geschriebenes könnte niemand mehr lesen.
   if ((await keyStands(supabase, uid, key)) === false) return fail('locked')
   // Fehlen dort Zeilen, weil jemand widerrufen hat, hat sie niemand «dort gelöscht»: Hier bleibt alles, und es geht nichts hinaus.
@@ -345,6 +376,8 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
   let stuck = false
   /** Personen, zu denen der Server nichts annimmt, solange ihr Dokument dort fehlt (409). Hier bleibt alles, wie es ist. */
   const refusedPeople = new Set<string>()
+  /** Davon: Unter ihrer Kennung liegen dort die Angaben eines anderen Menschen. Zu ihr geht nichts hinaus und nichts herein. */
+  const otherPeople = new Set<string>()
 
   const scope = scopeOf(supabase, uid, read, holds)
   const table = () => supabase.from('health_entries')
@@ -452,6 +485,11 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
 
   type Step = 'ok' | 'again' | 'failed'
 
+  /** Von wem der Datensatz ist, verschlüsselt darin mitgeführt: Name und Anlagezeitpunkte. */
+  const whoOf = (data: unknown): unknown => (data as { who?: unknown } | null)?.who ?? null
+  /** Personen, deren Datensatz das noch nicht sagt. */
+  const unsigned = new Set<string>()
+
   /** Einwilligungen und Einstellungen eines Athleten: überall derselbe Stand, bevor ein Eintrag gelesen oder geschrieben wird. */
   const settle = async (athleteId: string, heads: ReadonlyMap<string, Head>): Promise<Step> => {
     const head = heads.get(metaId)
@@ -475,7 +513,25 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       if (!rows) return 'failed'
       if (!rows[0]) return 'again'
       seen = rows[0].at
-      const meta = metaOf(((await decryptJson(key, rows[0].payload)) as { d?: unknown } | null)?.d)
+      const data = ((await decryptJson(key, rows[0].payload)) as { d?: unknown } | null)?.d
+      const meta = metaOf(data)
+      // Dieses Gerät hatte mit der Zeile noch nichts gemeinsam: Gehört sie derselben Person? Jeder frische Bestand nennt seine
+      // erste gleich. Steht es nicht dabei (ältere App), sagt es das Dokument im Konto, falls es eines gibt.
+      const now = last ? undefined : athlete(athleteId)
+      if (now) {
+        let owner = whoOf(data)
+        if (!owner) {
+          const { data: found, error } = await supabase.from('athlete_documents').select('document').eq('owner_id', uid).eq('athlete_id', rowId(athleteId)).maybeSingle()
+          if (error) return 'failed'
+          owner = (found as { document?: unknown } | null)?.document ?? null
+          unsigned.add(athleteId)
+        }
+        if (namedOther(now, owner)) {
+          refusedPeople.add(athleteId)
+          otherPeople.add(athleteId)
+          return 'ok'
+        }
+      }
       // Beschädigt: was hier steht, ersetzt es.
       if (!meta) {
         if (rows[0].payload !== EMPTIED) unreadable.add(`${athleteId}/${metaId}`)
@@ -522,14 +578,16 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     }
     // Auch, wenn nur eine zurückgeholte Person noch als gelöscht vermerkt ist.
     const shared = forServer(next)
-    if (!theirs || !asStored(shared, theirs) || head?.deleted_at) {
-      const payload = await seal('meta', metaData(shared))
+    if (!theirs || !asStored(shared, theirs) || head?.deleted_at || unsigned.has(athleteId)) {
+      const person = athlete(athleteId) ?? mine
+      const payload = await seal('meta', { ...metaData(shared), who: { name: person.name, createdAt: person.createdAt, origins: birthsOf(person) } })
       if (!payload) return 'failed'
       const at = seen ? await rewrite(athleteId, metaId, seen, { payload, deleted_at: null }) : ((await insert(athleteId, [{ entry_id: metaId, payload }])) ?? 'failed')
       if (at === 'failed') return at
       const written = typeof at === 'string' ? at : at?.get(metaId)
       if (!written) return 'again'
       seen = written
+      unsigned.delete(athleteId)
       report.pushed += 1
       moved = true
     }
@@ -906,6 +964,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     const athletes = here.filter((id) => !gone.has(id) && !proof?.of(id))
     let again = false
     refusedPeople.clear()
+    otherPeople.clear()
     /** Eine abgewiesene Person hält die übrigen nicht auf. Was dieser Lauf über sie gelernt hätte, gilt nicht. */
     const each = async (id: string, work: typeof settle | typeof exchange) => {
       const before = structuredClone(known[id])
@@ -945,6 +1004,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       await tidyCopies()
     }
     if (step === 'ok' && stuck) break
+    if (step === 'ok' && otherPeople.size > 0) return { ok: false, ...report, unreadable: unreadable.size, kept: keptHere(), reason: 'person_other' }
     if (step === 'ok' && refusedPeople.size > 0) return { ok: false, ...report, unreadable: unreadable.size, kept: keptHere(), reason: 'person_waits' }
     if (step === 'ok' && read().athletes.some((a) => proof?.of(a.id))) return { ok: false, ...report, unreadable: unreadable.size, kept: keptHere(), reason: 'withdrawn' }
     if (step === 'ok') return { ok: true, ...report, unreadable: unreadable.size, kept: keptHere(), reason: null }
