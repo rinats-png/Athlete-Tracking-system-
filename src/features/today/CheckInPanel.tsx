@@ -7,7 +7,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { checkinsOf, CHECKIN_FIELDS, type CheckinField } from '@/domain/checkin'
 import { entryOn, localDay } from '@/domain/diary'
 import { checkinShareEnabled } from '@/lib/checkinShare'
-import { inputDraftKey, readInputDraft, writeInputDraft } from '@/features/tests/runDraft'
+import { draftPerson, inputDraftKey, readInputDraft, writeInputDraft } from '@/features/tests/runDraft'
 import { publishCheckins, withdrawCheckins, type ShareResult } from '@/lib/supabase/checkinShare'
 
 /**
@@ -25,13 +25,13 @@ import { publishCheckins, withdrawCheckins, type ShareResult } from '@/lib/supab
  */
 export function CheckInPanel({ className, autoOpen = false }: { className?: string; autoOpen?: boolean }) {
   const { t } = useTranslation()
-  const { diary, saveDiaryEntry, shareCheckins, setShareCheckins, activeAthleteId } = useAppData()
+  const { diary, saveDiaryEntry, shareCheckins, setShareCheckins, activeAthleteId, gone } = useAppData()
   const day = localDay()
   const saved = entryOn(diary, day)
   const stored = { energy: saved?.energy ?? null, soreness: saved?.soreness ?? null, stress: saved?.stress ?? null }
   // Begonnene Antworten überleben das Neuladen. `base` ist der Stand, auf dem
   // sie begonnen wurden: hat er sich geändert, wird nichts gemischt.
-  const draftKey = inputDraftKey('checkin', activeAthleteId, day)
+  const draftKey = inputDraftKey('checkin', draftPerson(gone, activeAthleteId), day)
   const base = JSON.stringify(stored)
   const readDraft = () => {
     const draft = readInputDraft<{ base: string; values: Record<CheckinField, number | null>; step: number }>(draftKey)

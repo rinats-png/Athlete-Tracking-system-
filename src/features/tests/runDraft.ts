@@ -1,4 +1,5 @@
 import { storedUser } from '@/lib/supabase/session'
+import type { Gone } from '@/domain/goneAthletes'
 import type { AttemptSelection, ProtocolInfo, ValidatedContext } from '@/lib/store/schema'
 
 /**
@@ -32,8 +33,13 @@ export interface RunDraft {
 
 const PREFIX = 'kydon.draft.test.'
 
-export const runDraftKey = (athleteId: string, slug: string, assessmentId: string | null) =>
-  `${PREFIX}${[storedUser()?.id ?? '', athleteId, slug, assessmentId ?? ''].join('|')}`
+export const draftAccount = (): string => storedUser()?.id ?? ''
+
+/** Unter wem eine Eingabe liegt. Ist noch offen, wem sie gehört (`gone.unsure`), bleibt sie beim gewichenen Platzhalter. */
+export const draftPerson = (gone: Gone, activeAthleteId: string): string => gone.unsure ?? activeAthleteId
+
+export const runDraftKey = (athleteId: string, slug: string, assessmentId: string | null, account = draftAccount()) =>
+  `${PREFIX}${[account, athleteId, slug, assessmentId ?? ''].join('|')}`
 
 export function readRunDraft(key: string): Partial<RunDraft> | null {
   try {
@@ -81,7 +87,7 @@ export function clearRunDrafts(
  * Person (beim Check-in auch an den Tag), nur in diesem Tab.
  */
 export const inputDraftKey = (kind: 'checkin' | 'observation', ...parts: string[]) =>
-  `kydon.draft.${kind}.${[storedUser()?.id ?? '', ...parts].join('|')}`
+  `kydon.draft.${kind}.${[draftAccount(), ...parts].join('|')}`
 
 export function readInputDraft<T>(key: string): T | null {
   return readRunDraft(key) as T | null

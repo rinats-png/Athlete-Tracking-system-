@@ -17,7 +17,7 @@ import type { LibraryProcedure } from '@/data/testProcedureLibrary'
 import type { TestProcedure } from '@/data/testProcedure'
 import { localDay } from '@/domain/diary'
 import { ageAt } from '@/domain/age'
-import { inputDraftKey, readInputDraft, writeInputDraft } from '@/features/tests/runDraft'
+import { draftPerson, inputDraftKey, readInputDraft, writeInputDraft } from '@/features/tests/runDraft'
 
 interface ObservationDraft { key: string; value: string; observedAt: string; device: string; note: string }
 
@@ -40,10 +40,10 @@ const GROUPS: ObservationGroup[] = ['recovery', 'load', 'environment', 'sensor',
 export function ObservationScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, observations, addObservation, deleteObservation, activeAthleteId } = useAppData()
+  const { data, observations, addObservation, deleteObservation, activeAthleteId, gone } = useAppData()
 
   // Begonnene Eingabe überlebt das Neuladen (je Konto und Person, nur dieser Tab).
-  const draftKey = inputDraftKey('observation', activeAthleteId)
+  const draftKey = inputDraftKey('observation', draftPerson(gone, activeAthleteId))
   const [draft] = useState(() => {
     const stored = readInputDraft<ObservationDraft>(draftKey)
     return stored && ACTIVE_OBSERVATIONS.some((o) => o.key === stored.key) ? stored : null

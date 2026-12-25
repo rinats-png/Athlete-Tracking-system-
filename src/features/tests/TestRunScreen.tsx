@@ -33,7 +33,7 @@ import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { deriveMetrics } from '@/lib/metrics/derive'
 import { formatNumber } from '@/lib/format'
 import { formatMetric } from '@/features/shared/metricUnit'
-import { clearRunDrafts, readRunDraft, runDraftKey, writeRunDraft } from './runDraft'
+import { clearRunDrafts, draftAccount, draftPerson, readRunDraft, runDraftKey, writeRunDraft } from './runDraft'
 import { ageAt } from '@/domain/age'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { formulaFor } from '@/domain/formulaRegistry'
@@ -63,15 +63,17 @@ import { localDay, measuredAt } from '@/domain/diary'
  */
 export function TestRunScreen() {
   const { slug = '' } = useParams()
-  const { activeAthleteId } = useAppData()
   const [searchParams] = useSearchParams()
   // Nach dem Wechsel weg ein neues Formular: Lädt der nächste Bildschirm noch,
   // behält React diesen unsichtbar samt «Gespeichert», und «Zurück» holte ihn
   // gesperrt wieder hervor.
   const [round, setRound] = useState(0)
-  // Anderer Test, andere Person, anderer Termin: neuer Bildschirm. Sonst
-  // blieben Werte stehen und gingen an den Falschen.
-  const key = `${activeAthleteId}|${slug}|${searchParams.get('diagnostik') ?? ''}|${round}`
+  // Anderer Test, anderer Termin: neuer Bildschirm. Sonst blieben Werte stehen
+  // und gingen an den Falschen. Für eine andere Person sorgt der Rahmen
+  // (routes/screenKey.ts): Weicht nur der leere Platzhalter eines frischen
+  // Geräts, bleibt stehen, was schon getippt ist. Ein eigener Schlüssel je
+  // Person nähme es ohne Hinweis mit.
+  const key = `${slug}|${searchParams.get('diagnostik') ?? ''}|${round}`
   return <TestRun key={key} onLeave={() => setRound((r) => r + 1)} />
 }
 
@@ -80,7 +82,7 @@ function TestRun({ onLeave }: { onLeave: () => void }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { data, recordResult, bodyWeightAt, role, athletes, activeAthleteId, storageBlocked, switchAthlete } = useAppData()
+  const { data, recordResult, bodyWeightAt, role, athletes, activeAthleteId, storageBlocked, switchAthlete, gone } = useAppData()
   const [searchParams] = useSearchParams()
 
   // Läuft dieser Test innerhalb einer Diagnostik? Dann gehört das Ergebnis
@@ -108,7 +110,10 @@ function TestRun({ onLeave }: { onLeave: () => void }) {
       : null
   // Der Entwurf hängt am Termin aus der Adresse, nie am vorgeschlagenen (runDraft.ts).
   // Beim Öffnen festgehalten: endet die Sitzung, bleibt es derselbe Entwurf.
-  const [draftKey] = useState(() => runDraftKey(activeAthleteId, slug, namedAssessment?.id ?? null))
+  // Nur die Person kann eine neue Kennung bekommen haben; der Entwurf zieht mit (lib/draftMove.ts).
+  const [draftOwner] = useState(draftAccount)
+  const [draftDate] = useState(namedAssessment?.id ?? null)
+  const draftKey = runDraftKey(draftPerson(gone, activeAthleteId), slug, draftDate, draftOwner)
   const [draft] = useState(() => {
     const stored = readRunDraft(draftKey)
     if (!stored?.recorded || !data.results.some((r) => r.id === stored.recorded!.resultId)) return stored

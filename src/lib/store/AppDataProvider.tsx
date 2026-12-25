@@ -76,6 +76,7 @@ import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
 import { isRepeatSave } from '@/domain/kiosk'
 import { isEmptyEntry, resultDay } from '@/domain/diary'
 import { changeHealth, withdrawalsOf, withoutHeld } from '@/domain/healthConsent'
+import { moveDrafts } from '@/lib/draftMove'
 import { keepMemory, rememberWithdrawals } from '@/lib/supabase/healthMemory'
 import type { MissingEntry, noteMissingDropped } from '@/lib/supabase/healthMissing'
 import { noteHealthChange } from '@/lib/supabase/retractionQueue'
@@ -626,6 +627,7 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
     const run = moves.length > 0 ? readActiveWorkout() : null
     const next = run && moves.reduce((w, [from, to]) => claimedWorkout(w, from, to), run)
     if (next !== run) writeActiveWorkout(next)
+    moveDrafts(moves)
   }, [])
   useEffect(() => {
     if (goneRef.current.people.length > 0) void loadKeep().catch(() => undefined)
@@ -643,6 +645,7 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
     const run = readActiveWorkout()
     const open = run?.undecided ? run : run?.parent?.undecided ? run.parent : null
     if (run && open?.athleteId) writeActiveWorkout(claimedWorkout(run, open.athleteId, chosen))
+    if (goneRef.current.yielded) moveDrafts([[goneRef.current.yielded.from, goneRef.current.yielded.to]])
     settle()
   }, [setGone, settle])
   /** Ein neuer Bildschirm: was dort steht, ist für die Person begonnen, die er zeigt. */

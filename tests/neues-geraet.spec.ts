@@ -69,6 +69,35 @@ test('zwei kommen an: der Wert steht noch da; wer gewählt ist, bekommt ihn erst
   await expect.poll(() => scores(page)).toEqual({ ada: [2222], bea: [] })
 })
 
+test('neu geladen, bevor eine Person ankommt, und noch einmal danach: der Entwurf zieht mit ihr', async ({ browser }) => {
+  const { page, arrive } = await fresh(browser, '/tests/cooper_12min', [bea])
+  await field(page).fill('2222')
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect(field(page)).toHaveValue('2222')
+  // Seit dem Neuladen hat niemand etwas angetippt: der Bildschirm beginnt neu und findet den Entwurf.
+  await arrive()
+  await expect(field(page)).toHaveValue('2222')
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect(field(page)).toHaveValue('2222')
+  await save(page).click()
+  await expect.poll(() => scores(page)).toEqual({ bea: [2222] })
+})
+
+test('neu geladen, dann kommen zwei an: der Entwurf bleibt sichtbar und gehört erst nach «Weiter» der gewählten Person', async ({ browser }) => {
+  const { page, arrive } = await fresh(browser, '/tests/cooper_12min', [ada, bea])
+  await field(page).fill('2222')
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect(field(page)).toHaveValue('2222')
+  await arrive()
+  await expect(field(page)).toHaveValue('2222')
+  await save(page).click()
+  await expect(page.getByTestId('gone-refused')).toBeVisible()
+  expect(await scores(page)).toEqual({ ada: [], bea: [] })
+  await page.getByTestId('gone-next').click()
+  await save(page).click()
+  await expect.poll(() => scores(page)).toEqual({ ada: [2222], bea: [] })
+})
+
 test('danach jemand anderen gewählt: der Bildschirm beginnt neu, der Wert steht nicht bei der anderen Person', async ({ browser }) => {
   const { page, arrive } = await fresh(browser, '/tests/cooper_12min', [ada, bea])
   await field(page).fill('2222')

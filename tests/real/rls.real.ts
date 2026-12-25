@@ -93,8 +93,13 @@ test('Schreibschutz im eigenen Bestand: Revision und Löschmarken', async () => 
   const a = await bestueckt('rls-rev')
   const alt = await rpc(a.token, 'push_series', { p_owner: a.id, p_rows: [{ ...reihe('eigen', 'd1', 99), expected: 0 }] })
   pruefen('R1 veraltete Revision überschreibt nicht', kurz(alt), (alt.body as { status: string }[])[0].status === 'conflict' && reihen(a.id)[0].payload.weightKg === 80)
-  const gleich = await rpc(a.token, 'push_series', { p_owner: a.id, p_rows: [reihe('eigen')] })
-  pruefen('R2 dieselbe Zeile noch einmal: nichts neu geschrieben', kurz(gleich), (gleich.body as { status: string }[])[0].status === 'same')
+  // Seit 20261223100000 ergänzt der Server Zeilen ohne `felder`. Wiederholt wird darum, was gespeichert ist; die Zeile
+  // im alten Format gilt dagegen als Widerspruch und darf erst recht nichts schreiben.
+  const vorher = reihen(a.id)[0]
+  const alterForm = await rpc(a.token, 'push_series', { p_owner: a.id, p_rows: [reihe('eigen')] })
+  pruefen('R2a altes Format noch einmal: Zeile und Revision bleiben', kurz(alterForm), ['same', 'conflict'].includes((alterForm.body as { status: string }[])[0].status) && JSON.stringify(reihen(a.id)[0]) === JSON.stringify(vorher))
+  const gleich = await rpc(a.token, 'push_series', { p_owner: a.id, p_rows: [{ ...reihe('eigen'), payload: vorher.payload }] })
+  pruefen('R2 dieselbe Zeile noch einmal: nichts neu geschrieben', kurz(gleich), (gleich.body as { status: string }[])[0].status === 'same' && JSON.stringify(reihen(a.id)[0]) === JSON.stringify(vorher))
   const rev = dokumente(a.id)[0].revision
   const veraltet = await anfrage(a.token, 'PATCH', `/rest/v1/athlete_documents?owner_id=eq.${a.id}&athlete_id=eq.eigen&revision=eq.${rev - 1}`, { device_id: 'alt' })
   pruefen('R3 Dokument mit veralteter Revision', kurz(veraltet), leer(veraltet))
