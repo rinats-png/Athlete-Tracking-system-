@@ -1,5 +1,11 @@
 # Fremdprüfung: Abschluss des Abgleichs (Schema 58)
 
+## Kurze Nachprüfung vom 25.12.2026: 16f795185, nur FB1 und FB2
+
+- **FB1 behoben:** 180 Abfolgen (nach «Beide behalten» Eintrag, Kopie oder beides geändert, Kopie gelöscht; alle Antworten des anderen Geräts, auch dort geändert): nichts doppelt, nichts still verloren. Nachbau.
+- **FB2 behoben,** wo Personenkennungen oder verschiedene Anlagezeitpunkte vorliegen: 1152 Lagen ohne Vermischung, zweimal einspielen ändert nichts. Reine Fachlogik.
+- **FB3, leicht, offen:** Gleicher Anlagezeitpunkt, und mindestens eine Seite trägt keine Personenkennung: Steht in der Datei unter derselben `id` jemand anderes, vermischt die Vorauswahl die Einheiten weiterhin still. Tragen alle eine Kennung, nicht. Ein natürlicher Weg ist nicht gefunden: Ausser `athlete-1` sind die `id` zufällig. Roter Fall in `tests/fremdpruefung-abschluss-2.spec.ts`.
+
 ## Nachprüfung vom 24.12.2026: f9b588192 mit Serverstand 161bc6a9
 
 **Urteil: Kein schwerer Fund offen.** FA1 bis FA7 und L3 sind behoben. Stiller Verlust fand sich auf keinem Weg, den die Oberfläche anbietet (eine Lage ohne solchen Weg steht unter «Grenzen»). Das ist keine Abnahme: Der Serverstand ist nicht eingespielt, und echtes Supabase, Firefox und Safari sind nicht geprüft.
