@@ -119,7 +119,13 @@ export function CoachToday() {
 
           <section data-testid="today-priority">
             <div className="flex flex-wrap items-center justify-between gap-x-3 px-px">
-              <h2 className="section-title">{t('coachToday.priority.title')}</h2>
+              <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+                <h2 className="section-title">{t('coachToday.priority.title')}</h2>
+                {/* Alle mit Grund, auch die nicht gezeigten; neben dem Titel, damit die Liste keine Zeile Höhe kostet. */}
+                {flagged > 1 && (
+                  <span className={cn('text-[13px] text-ink-secondary', flagged <= today.priority.length && 'lg:hidden [@media(min-height:1000px)]:hidden')} data-testid="today-priority-count">{t('coachToday.priority.flagged', { count: flagged })}</span>
+                )}
+              </div>
               <Link to="/trainer" className="-my-1.5 inline-flex min-h-11 min-w-11 items-center justify-end text-[14px] font-semibold text-accent-text underline-offset-4 hover:underline">
                 {t('coachToday.priority.all')}
               </Link>
@@ -141,9 +147,6 @@ export function CoachToday() {
                     />
                   ))}
                 </RowGroup>
-                {flagged > 1 && (
-                  <p className={cn('mt-1.5 px-1 text-[13px] text-ink-secondary', flagged <= today.priority.length && 'lg:hidden [@media(min-height:1000px)]:hidden')} data-testid="today-priority-count">{t('coachToday.priority.flagged', { count: flagged })}</p>
-                )}
               </>
             )}
           </section>
