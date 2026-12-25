@@ -55,7 +55,7 @@ async function team(page: Page, sprache = 'de') {
 async function wechsle(page: Page, name: string) {
   const wahl = page.locator('header button[aria-haspopup=listbox]')
   await wahl.click()
-  await page.locator('header').getByRole('option', { name: new RegExp(name) }).click()
+  await page.getByTestId('athlete-sheet').getByRole('option', { name: new RegExp(name) }).click()
   await expect(wahl).toContainText(name)
 }
 const haupt = (page: Page) => page.locator('main')
