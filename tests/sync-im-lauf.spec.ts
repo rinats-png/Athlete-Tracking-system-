@@ -82,3 +82,51 @@ for (const { name, ids, dazu, weg, lauf } of ARTEN) {
     }
   }
 }
+
+/**
+ * Befund B4 der elften Fremdprüfung: Ein ANDERES Gerät ändert etwas, nachdem dieser
+ * Lauf geholt hat und bevor er endet. Merkte er sich danach die jüngste vorhandene
+ * statt der jüngsten geholten Fassung, erführe dieses Gerät es nie.
+ */
+for (const { name, ids, dazu, weg, lauf } of ARTEN) {
+  for (const schreibt of [true, false]) {
+    for (const [was, tat, soll] of [
+      ['gelöscht', (g: Geraet) => weg(g, 'x1'), ['x2']],
+      ['neu erfasst', (g: Geraet) => dazu(g, 'x4'), ['x1', 'x2', 'x4']],
+    ] as const) {
+      test(`${name}, an einem anderen Gerät ${was}, während dieses ${schreibt ? 'schreibt' : 'nur liest'}: kommt aus jeder Lücke an`, async () => {
+        const falsch: string[] = []
+        let anzahl = 0
+        for (let luecke = 0, anfragen = 1; luecke < anfragen; luecke++) {
+          const server = new KernServer()
+          server.consentOf(USER, true)
+          const ada = person('athlete-1', 'Ada')
+          const dort = await Geraet.neu(server, storeOf({ ...ada, workouts: [einheit('x1', AT), einheit('x2', AT)], health: { ...grantConsent(ada.health, 'lab', AT), labs: [lab('x1', AT), lab('x2', AT)] } }))
+          await lauf(dort)
+          const hier = await Geraet.neu(server, name === 'Laborwert' ? storeOf(person('athlete-1', 'Ada')) : undefined)
+          for (const g of [hier, dort, hier]) await lauf(g)
+          expect(ids(hier.athlete('athlete-1')!), 'Ausgang').toEqual(['x1', 'x2'])
+          if (schreibt) dazu(hier, 'x9')
+          let n = 0
+          hier.vor = async () => {
+            if (n++ !== luecke) return
+            tat(dort)
+            await lauf(dort)
+          }
+          await lauf(hier)
+          hier.vor = null
+          anfragen = n
+          if (n <= luecke) break
+          anzahl += 1
+          for (let i = 0; i < 3; i++) for (const g of [hier, dort]) await lauf(g)
+          for (const [wo, g] of [['hier', hier], ['dort', dort]] as const) {
+            const ist = JSON.stringify(ids(g.athlete('athlete-1')!))
+            if (ist !== JSON.stringify(schreibt ? [...soll, 'x9'] : soll)) falsch.push(`Lücke ${luecke}, ${wo}: ${ist}`)
+          }
+        }
+        expect(anzahl, 'Lücken geprüft').toBeGreaterThan(1)
+        expect(falsch).toEqual([])
+      })
+    }
+  }
+}
