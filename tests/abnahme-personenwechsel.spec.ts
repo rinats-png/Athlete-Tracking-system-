@@ -36,7 +36,7 @@ async function zwei(page: Page, beides = false) {
 async function wechsle(page: Page) {
   const wahl = page.locator('header button[aria-haspopup=listbox]')
   await wahl.click()
-  await page.locator('header').getByRole('option', { name: /Zweite Person/ }).click()
+  await page.getByTestId('athlete-sheet').getByRole('option', { name: /Zweite Person/ }).click()
   await expect(wahl).toContainText('Zweite')
 }
 const geh = (page: Page, pfad: string) => page.goto(pfad, { waitUntil: 'domcontentloaded' })
