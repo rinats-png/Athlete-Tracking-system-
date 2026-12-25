@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredResult } from '../src/lib/store/localStore'
-import { blockFonts, openDemo, openGuest, openComparisons } from './helpers'
+import { blockFonts, openDemo, openGuest } from './helpers'
 import { doddsMitStufe } from './referenceFixture'
 
 /**
@@ -171,7 +171,8 @@ test.describe('Das Berichtsangebot im Moment der Veränderung', () => {
     const jump = result('grip_strength', '2026-05-05', 62)
     await openSeeded(page, [...steady, jump])
     await page.goto(`/ergebnis/${jump.id}`, { waitUntil: 'domcontentloaded' })
-    await openComparisons(page)
+    // Das Angebot steht unter «Alle Vergleiche»; ein Hinweisfenster darf den Klick nicht fangen.
+    await page.getByTestId('result-development').evaluate((e) => e.setAttribute('open', ''))
     const offer = page.getByTestId('proven-offer')
     await expect(offer).toBeVisible()
     await expect(offer.getByRole('link', { name: 'Im Bericht festhalten' })).toHaveAttribute('href', '/bericht')
@@ -182,7 +183,8 @@ test.describe('Das Berichtsangebot im Moment der Veränderung', () => {
     const same = result('grip_strength', '2026-05-05', 50.5)
     await openSeeded(page, [...steady, same])
     await page.goto(`/ergebnis/${same.id}`, { waitUntil: 'domcontentloaded' })
-    await openComparisons(page)
+    // Das Angebot steht unter «Alle Vergleiche»; ein Hinweisfenster darf den Klick nicht fangen.
+    await page.getByTestId('result-development').evaluate((e) => e.setAttribute('open', ''))
     // Der Ergebnisbildschirm lädt nach: unter Last reicht die Standardfrist nicht.
     await expect(page.getByTestId('noise-advantage')).toBeVisible({ timeout: 20_000 })
     await expect(page.getByTestId('proven-offer')).toHaveCount(0)

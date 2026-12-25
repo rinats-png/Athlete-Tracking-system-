@@ -97,9 +97,11 @@ test('Vorbehalte stehen direkt unter der Wertkarte, in jeder Ansicht; ohne Einst
   for (const view of ['Entwicklung', 'Ziele', 'Vergleich']) {
     await page.getByRole('radio', { name: view }).click()
     await expect(note).toBeVisible()
-    // Die Reiter stehen oben, der Vorbehalt vor allem Weiteren.
-    const [n, views] = [(await note.boundingBox())!, (await page.getByRole('radiogroup', { name: 'Ansicht' }).first().boundingBox())!]
-    expect(n.y).toBeGreaterThan(views.y)
+    // Die Reiter stehen oben, der Vorbehalt vor allem Weiteren. Beim Reiterwechsel wird neu gezeichnet: warten.
+    await expect(async () => {
+      const [n, views] = [await note.boundingBox(), await page.getByRole('radiogroup', { name: 'Ansicht' }).first().boundingBox()]
+      expect(n!.y).toBeGreaterThan(views!.y)
+    }).toPass()
   }
   // Ohne Vergleichsgruppe gibt es keine Stufenskala; der Grund ist ohne Aufklappen zu lesen.
   await page.getByRole('radio', { name: 'Entwicklung' }).click()
