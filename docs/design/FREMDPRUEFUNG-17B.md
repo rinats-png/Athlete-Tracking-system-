@@ -1,6 +1,6 @@
 # Fremdprüfung 17B: acht Referenzansichten
 
-> Der untere Abschnitt «Nachprüfung» bewertet den neueren Stand `5b90a6aa6`. Alles davor gilt für `cf8ba826b`.
+> Neuester Stand: Abschnitt «Zweite Nachprüfung» am Ende (`05bdb9042`). «Nachprüfung» gilt für `5b90a6aa6`, alles davor für `cf8ba826b`.
 
 Geprüfter Stand: `cloud/design-17b-gesamt`, Commit `cf8ba826b`. Die prüfende Sitzung hat an diesem Stand nichts gebaut.
 Verbindlich war allein der Entwurf (Spalte B der Vergleichstafeln). Referenzbilder und Tafeln liegen nicht im Repository.
@@ -228,3 +228,59 @@ Proportion und Lage stimmen mit dem Entwurf überein: Bildkarten 354×156 (013, 
 75 Aufnahmen in denselben Grössen, dazu eigene Bedienläufe für alle acht Ansichten. Zwei Läufe zu 102 im Querformat brachen ab, weil es dort keine Pause-Taste gibt; das ist der Befund oben. Kein Querscrollen, keine Skriptfehler, kein Überlauf der Seite in Dunkel und Desktop. Im Textvergleich mit `cf8ba826b` bei 390 px ging kein Inhalt verloren, der nicht an anderer Stelle steht.
 
 Nicht gelaufen: die Prüffälle des Repositorys. Nicht geprüft: echte Geräte und echte Bildschirmtastatur, Safari und Firefox, Vorlesehilfe, die übrigen Sprachen samt dem neu übersetzten Text. Das ist keine Abnahme.
+
+## Zweite Nachprüfung
+
+Geprüfter Stand: `cloud/design-17b-gesamt`, Commit `05bdb9042`. Geprüft wurden nur die offenen Punkte und mögliche Folgefehler. 007 behält 9,0.
+
+**Alle sieben Ansichten erreichen ohne Fotomangel mindestens 9,0. Mit Fotomangel besteht von ihnen nur 102.**
+
+| Ansicht | Gesamt | Ohne Fotos | Urteil |
+|---|---|---|---|
+| 104 Satz erfassen | 8,7 | 9,0 | nur ohne Fotos bestanden |
+| 013 Testdetail | 8,6 | 9,1 | nur ohne Fotos bestanden |
+| 102 Uhr | 9,1 | 9,1 | bestanden |
+| 056 Leistungsprofil | 8,8 | 9,2 | nur ohne Fotos bestanden |
+| 098 Trainer heute | 8,6 | 9,2 | nur ohne Fotos bestanden |
+| 001 Übersicht | 8,5 | 9,0 | nur ohne Fotos bestanden |
+| 002 Diagnostik | 8,4 | 9,1 | nur ohne Fotos bestanden |
+
+### Offene Punkte und Befund
+
+| Punkt | Befund | Messung |
+|---|---|---|
+| 104 Feld bei 200 % und Tastatur | behoben | «Wiederholungen» bei 154 bis 242 in 420 px, vorher 400 bis 488; in allen 18 geprüften Fällen frei |
+| 104 Lage der Bestätigung | behoben | 441 bis 490, Entwurf ca. 429 bis 478 |
+| 104 Tabellenköpfe abgeschnitten | **offen** | 320 px ab 130 %, 390 px bei 200 % |
+| 104 Bestätigung bei 320×568 | teilweise | oberer Teil sichtbar, unten von der Leiste verdeckt |
+| 013 «Strecke» führt falsch | behoben | Pfeil und Link sind weg, die Zeile ist reine Angabe |
+| 013 Umbruch «5 / min» | **offen** | unverändert bei 390 px |
+| 102 Karte zu tief | behoben | «Pausieren» bei 496, Entwurf ca. 495 |
+| 102 Querformat | behoben | Zeit, Pausieren, Weiter und Beenden ganz sichtbar bei 844×390 und 568×320; Pausieren wirkt |
+| 056 Testname | behoben | «Judo-Fitnesstest» auf der Karte |
+| 098 «verwalte / n» | **offen** | unverändert bei 320 px/200 % |
+| 001 Textüberlauf | behoben | «Änderung offen» bricht um und bleibt in der Karte |
+| Widerspruch beim nächsten Test | behoben | 001, 007 und 056 nennen Klimmzüge |
+| 002 Kacheln bei 320×568 | behoben | «Kraft» ganz sichtbar, zweite Kachel angeschnitten |
+
+Zu 098: Die neue Trennregel verlangt vor und nach der Trennstelle je vier Zeichen. «verwalten» lässt sich so weder als «ver-walten» noch als «verwal-ten» trennen. Sonst zeigt die Sichtprüfung bei 390 und 320 px sowie 200 % keine neue Abweichung.
+
+### Neue Kleinigkeiten
+
+- 056: «JUDO-FITNESSTES|T» bricht bei 320 px/200 % ohne Trennstrich.
+- 056 und 001: Derselbe Test heisst auf der Karte «Judo-Fitnesstest», in der Übersicht weiter «Special Judo Fitness Test».
+- 104: Bei 200 % berührt der Fokusrahmen die Beschriftung «Wiederholungen».
+- 002: Auf niedrigen Schirmen stehen die Fähigkeiten nur optisch vor der Sportkarte. Mit Tastatur oder Vorlesehilfe kommt die Sportkarte weiter zuerst.
+- Empfehlung: 007 und 056 rechnen ohne die heute geplante Einheit. Steht eine Einheit an, ist nichts fällig und ein Ziel offen, zeigt 001 das Training, die anderen beiden den Zieltest. Das ist aus dem Code gelesen, nicht nachgestellt.
+
+### Geänderte Prüffälle
+
+- **`vollbild`: nicht abgeschwächt.** Die alte Erwartung «Weiter ist quer verborgen» ist umgekehrt. Neu müssen Zeit, Pause, Weiter und Beenden im Querformat vollständig im Bild sein; das ist strenger als vorher. Die Prüfungen auf Zahl, Phase und verborgene Rundenzahl bestehen weiter. Der Fall prüft nur 844×390 und nur die Sichtbarkeit.
+- **`inhalteDemo`: gleich streng, aber mit Lücke.** Der erwartete Test wechselt von Countermovement Jump zu Klimmzüge, passend zur gewollten Änderung. Der Kommentar nennt Gleichheit mit der Startseite, geprüft wird aber nur ein fester Name. Für die neue gemeinsame Regel fehlt ein eigener Prüffall (Ziel offen, eine einzige Messung, heute geplante Einheit).
+- Beide Dateien liefen am geprüften Stand: 11 von 11 bestanden.
+
+### Umfang
+
+65 Aufnahmen und gezielte Bedienläufe. Zwei meiner Läufe zu 102 im Querformat brachen nach der Pause ab, weil «+10 Sek.» dort absichtlich fehlt. Sperre, Weiter und Beenden sind im Querformat deshalb nicht durchgespielt, im Hochformat schon. Kein Querscrollen, keine Skriptfehler, im Textvergleich bei 390 px kein verlorener Inhalt.
+
+Weiter nicht geprüft: echte Geräte und echte Bildschirmtastatur, Safari und Firefox, Vorlesehilfe, übrige Sprachen, volle Testreihe. Das ist keine Abnahme.
