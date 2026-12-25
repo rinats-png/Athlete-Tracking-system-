@@ -1,5 +1,7 @@
 # Fremdprüfung 17B: acht Referenzansichten
 
+> Der untere Abschnitt «Nachprüfung» bewertet den neueren Stand `5b90a6aa6`. Alles davor gilt für `cf8ba826b`.
+
 Geprüfter Stand: `cloud/design-17b-gesamt`, Commit `cf8ba826b`. Die prüfende Sitzung hat an diesem Stand nichts gebaut.
 Verbindlich war allein der Entwurf (Spalte B der Vergleichstafeln). Referenzbilder und Tafeln liegen nicht im Repository.
 
@@ -138,3 +140,91 @@ In den geprüften Wegen ging keine Funktion verloren. Umgezogen sind:
 - 001: Die Veränderungszahlen stehen nur noch in den Einzelansichten.
 
 Der Textvergleich erfasst sichtbaren Text im Grundzustand mit einem Datensatz. Leere Zustände und Fehlerzustände sind damit nicht abgedeckt.
+
+## Nachprüfung
+
+Geprüfter Stand: `cloud/design-17b-gesamt`, Commit `5b90a6aa6`, gleiche Massstäbe, Mindestnote 9,0. Alle Werte sind neu gemessen; Angaben des Erbauers wurden nicht übernommen.
+
+### Ergebnis der Nachprüfung
+
+**Nur 007 besteht ganz.** 013, 056, 098 und 002 erreichen 9,0 allein in der Wertung ohne Fotos. 104, 102 und 001 bleiben auch dort darunter.
+
+| Ansicht | Gesamt vorher | Gesamt neu | Ohne Fotos vorher | Ohne Fotos neu | Urteil | Was fehlt |
+|---|---|---|---|---|---|---|
+| 104 Satz erfassen | 6,5 | 8,3 | 7,0 | 8,5 | nicht bestanden | Feld bei 200 % und Tastatur ausser Sicht |
+| 013 Testdetail | 6,5 | 8,5 | 7,0 | 9,0 | nur ohne Fotos bestanden | Foto |
+| 007 Ergebnis | 7,0 | 9,0 | 7,0 | 9,0 | bestanden | Kleinigkeiten |
+| 102 Uhr | 8,0 | 8,7 | 8,0 | 8,7 | nicht bestanden | Karte zu tief, Zeit fehlt im Querformat |
+| 056 Leistungsprofil | 8,0 | 8,8 | 8,0 | 9,2 | nur ohne Fotos bestanden | Fotos |
+| 098 Trainer heute | 8,5 | 8,6 | 9,0 | 9,2 | nur ohne Fotos bestanden | Fotos |
+| 001 Übersicht | 8,5 | 8,4 | 9,0 | 8,8 | nicht bestanden | neuer Textüberlauf bei 320 px/200 % |
+| 002 Diagnostik | 8,0 | 8,3 | 8,8 | 9,0 | nur ohne Fotos bestanden | Fotos |
+
+### Drei neue Fehler durch die Überarbeitung
+
+1. **104, 200 % Schrift, Tastatur offen:** Tippt man auf «Wiederholungen», rollt die Seite auf den Anfang beider Felder. Das Feld mit dem Fokus liegt dann bei 400 bis 488 in einem 420 px hohen Fenster, also unter dem Rand. Ebenso bei 320×330 (399 bis 487) und 375×370 (499 bis 587). Vorher war es frei. Zu rollen ist auf das Feld mit dem Fokus, wenn die Felder untereinander stehen.
+2. **102, Telefon quer:** Die verstrichene Zeit ist nicht mehr sichtbar. Vorher stand sie oben. Pause, Weiter und Beenden fehlen dort weiterhin.
+3. **001, 320 px/200 %:** «Änderung offen» ragt etwa 14 px über den Kartenrand (298 gegen 284), weil der Text nicht umbrechen darf.
+
+### Je Ansicht
+
+**104**
+
+- Behoben: Bestätigen liegt bei 481 bis 538 statt 713 bis 770 (Entwurf ca. 429 bis 478). Bildkarte 156 px wie im Entwurf, «Einheit beenden» ist da und springt zum Abschluss, die unklare «3» heisst «3 Sätze».
+- Tastatur nachgestellt (Feld antippen, dann Fenster verkleinern): Bei 100 % sind Feld und Bestätigung bei 390×420 und 320×330 zugleich frei, bei 130 % nur bei 390×420. Die untere Leiste weicht jetzt.
+- Offen: neuer Fehler 1. Tabellenköpfe bei 320 px ab 130 % und bei 390 px/200 % weiter abgeschnitten. Bei 320×568 liegt Bestätigen ohne Tastatur weiter unter dem ersten Bild.
+
+**013**
+
+- Behoben: «Sicherheit und Ablauf» liegt bei 694 bis 743 und ist ganz sichtbar (Entwurf ca. 684 bis 734). Die Doppelung der KYDON-Regel ist weg. Die Vorbereitungszeilen reagieren auf der ganzen Fläche; der Zeitplan klappt die Herkunft auf.
+- Sicherheitshinweise: weiter vollständig, offen und vor «Start vorbereiten»; der Sprung stimmt bei 390 px, 320 px und 200 %.
+- Offen: «Strecke» führt zu den Sicherheitshinweisen, nicht zu Angaben über die Strecke; Pfeil und Beschriftung versprechen etwas anderes. «5 | min» bricht um. Bei 320×568 liegt die Haupttaste bei 710, also nach Scrollen.
+
+**007**
+
+- Behoben: Wertkarte 249 statt 374 px (Entwurf ca. 243). «Was sagt der Unterschied?» ist mit Text ganz sichtbar und endet bei etwa 750. Achse mit kurzen Monaten.
+- Offen: «GRIFFKRAF|T» bricht bei 320 px/200 % ohne Trennstrich.
+
+**102**
+
+- Behoben: Kopf mit Marke, Suche, Plus und Profil wie im Entwurf. «1/3» ist nicht mehr sichtbar doppelt, der Ring hat die Entwurfsgrösse, bei 320 px/200 % überlappt nichts mehr.
+- Die neuen Kopftasten sind bei Sperre nicht antippbar. Über das Plus verlässt man die Uhr, sie läuft weiter, «Training läuft» führt zurück.
+- Offen: neuer Fehler 2. Zwischen Kopf und Titel bleiben etwa 60 px leer: Die Karte beginnt bei 238 statt ca. 151, «Pausieren» bei 591 statt ca. 495. «Individuell konfigurierbar» steht weiter da. Bei 320 px/200 % endet «Beenden» bei 823, also erst nach Scrollen.
+
+**056**
+
+- Behoben: drei Testwerte ganz sichtbar (dritter endet bei 750). Karte 233 statt 265 px. Das Informationszeichen und die drei Links unter «Wieder zu testen» sind auf voller Höhe frei.
+- Offen: «Special Judo Fitness Test» statt «Judo-Fitnesstest».
+
+**098**
+
+- Behoben: «Alle Athleten» ist in allen sechs geprüften Grössen auf voller Höhe frei. «Judoteam», «Gruppentest» und «Messstation» brechen nicht mehr mitten im Wort.
+- Offen: «verwalte|n» bricht bei 320 px/200 % ohne Trennstrich.
+
+**001 und 002**
+
+- 001 behoben: Die Veränderung steht wieder in der Zeile. Offen: neuer Fehler 3.
+- 002 behoben: Aus der Diagnostik stehen die Tests in der Suche zuerst (y = 491 statt 1377 bei «judo»). Offen: Bei 320×568 sieht man nur die Überschrift «Nach Fähigkeit», keine Kachel.
+
+**Alle Ansichten**
+
+- Titel, Reiter und viele Texte wachsen jetzt mit der Schriftgrösse. Mehrere Tasten und Abschnittstitel bleiben klein, zum Beispiel «Erneut messen», «Testtag öffnen» und «Pausieren» in 88 bis 96 px hohen Flächen. Das Logo steht bei 200 % weiter fast am oberen Rand.
+- Der Widerspruch beim nächsten Test bleibt: 001 nennt Klimmzüge, 007 und 056 den Countermovement Jump.
+
+### Bildflächen mit Platzhaltern
+
+Proportion und Lage stimmen mit dem Entwurf überein: Bildkarten 354×156 (013, 104) und 354×214 (001, 002, 098), Kacheln 171×131 (002), Vorschaubilder 51×52. Fotos lassen sich dort ohne Umbau einsetzen. Ausschnitt und Verlauf eines Fotos sind erst mit dem Foto prüfbar.
+
+| Fläche | Befund | Ohne Foto behebbar |
+|---|---|---|
+| 013, 098 Bildkarten, 098 Kacheln | ruhiger Verlauf, Text gut lesbar, aber leer | nein |
+| 104 Bildkarte | Figur ganz im Bild, frei von Text und Vollbildtaste | nein |
+| 001 Bildkarte | Titel läuft über die Figur, bei 320 px quer über den Körper | ja, Figur nach rechts oder ausblenden |
+| 002 Kacheln | Figuren klein und dunkel; «Ausdauer» und «Schnelligkeit» berühren die Figur; Ausdauer zeigt ein Rudergerät | teilweise |
+| 002 Judo, Vorschaubilder | Lichtwellen, Sportart kaum erkennbar | nein |
+
+### Umfang der Nachprüfung
+
+75 Aufnahmen in denselben Grössen, dazu eigene Bedienläufe für alle acht Ansichten. Zwei Läufe zu 102 im Querformat brachen ab, weil es dort keine Pause-Taste gibt; das ist der Befund oben. Kein Querscrollen, keine Skriptfehler, kein Überlauf der Seite in Dunkel und Desktop. Im Textvergleich mit `cf8ba826b` bei 390 px ging kein Inhalt verloren, der nicht an anderer Stelle steht.
+
+Nicht gelaufen: die Prüffälle des Repositorys. Nicht geprüft: echte Geräte und echte Bildschirmtastatur, Safari und Firefox, Vorlesehilfe, die übrigen Sprachen samt dem neu übersetzten Text. Das ist keine Abnahme.
