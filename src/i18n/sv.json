@@ -695,9 +695,27 @@
     "guideOpen": "Öppna",
     "guideHint": "Instruktion, jämförelse och genomförande.",
     "prepareStart": "Förbered start",
-    "needHead": "Det här behöver du",
+    "needHead": "Förberedelse",
     "lastHead": "Ditt senaste värde",
-    "historyFold": "Utveckling och analys"
+    "historyFold": "Utveckling och analys",
+    "fieldTest": "Fälttest",
+    "total": "Totalt",
+    "lastDistance": "Senaste sträcka",
+    "track": "Bana",
+    "schedule": "Tidsplan",
+    "warmup": "Uppvärmning och uppställning",
+    "safetyAndSteps": "Säkerhet och genomförande",
+    "noteHeat": "Skjut upp vid stark värme.",
+    "noteSpotter": "Kräver en andra person som säkrar.",
+    "noteRead": "Läs säkerhets- och avbrottsanvisningarna före start.",
+    "question": {
+      "distance": "Hur långt kommer du?",
+      "time": "Hur snabb är du?",
+      "hold": "Hur länge håller du?",
+      "weight": "Hur mycket vikt klarar du?",
+      "reps": "Hur många repetitioner klarar du?",
+      "height": "Hur högt hoppar du?"
+    }
   },
   "emphasis": {
     "title": "Tyngdpunkt",

@@ -189,11 +189,11 @@ for (const theme of ['light', 'dark']) {
 }
 
 for (const width of [320, 390]) {
-  test(`CMJ-Detail bei ${width}: das Bild ist nicht zum Streifen beschnitten`, async ({ page }) => {
+  test(`CMJ-Detail bei ${width}: die Bildkarte wird nicht zum Streifen`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 })
     await open(page, '/tests/countermovement_jump/details')
     const box = (await page.getByTestId('test-detail-hero').boundingBox())!
-    // Die Aufnahmen sind 1024 × 620: mindestens neun Zehntel der Höhe bleiben.
-    expect(box.height / box.width).toBeGreaterThanOrEqual(0.55)
+    // Entwurf: flache Bildkarte von 156 px Höhe.
+    expect(box.height).toBeGreaterThanOrEqual(150)
   })
 }

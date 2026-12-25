@@ -695,9 +695,27 @@
     "guideOpen": "Open",
     "guideHint": "Instructions, comparison and procedure.",
     "prepareStart": "Prepare to start",
-    "needHead": "What you need",
+    "needHead": "Preparation",
     "lastHead": "Your latest value",
-    "historyFold": "History and analysis"
+    "historyFold": "History and analysis",
+    "fieldTest": "Field test",
+    "total": "In total",
+    "lastDistance": "Last distance",
+    "track": "Course",
+    "schedule": "Schedule",
+    "warmup": "Warm-up and set-up",
+    "safetyAndSteps": "Safety and steps",
+    "noteHeat": "Postpone in great heat.",
+    "noteSpotter": "Needs a second person as a spotter.",
+    "noteRead": "Read the safety and stop instructions before you start.",
+    "question": {
+      "distance": "How far can you go?",
+      "time": "How fast are you?",
+      "hold": "How long can you hold?",
+      "weight": "How much weight can you lift?",
+      "reps": "How many reps can you do?",
+      "height": "How high do you jump?"
+    }
   },
   "emphasis": {
     "title": "Emphasis",

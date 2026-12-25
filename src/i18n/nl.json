@@ -695,9 +695,27 @@
     "guideOpen": "Openen",
     "guideHint": "Uitleg, vergelijking en uitvoering.",
     "prepareStart": "Start voorbereiden",
-    "needHead": "Dit heb je nodig",
+    "needHead": "Voorbereiding",
     "lastHead": "Je laatste waarde",
-    "historyFold": "Verloop en analyse"
+    "historyFold": "Verloop en analyse",
+    "fieldTest": "Veldtest",
+    "total": "In totaal",
+    "lastDistance": "Laatste afstand",
+    "track": "Parcours",
+    "schedule": "Tijdschema",
+    "warmup": "Warming-up en opstelling",
+    "safetyAndSteps": "Veiligheid en verloop",
+    "noteHeat": "Stel uit bij grote hitte.",
+    "noteSpotter": "Vereist een tweede persoon als spotter.",
+    "noteRead": "Lees vóór de start de veiligheids- en stopaanwijzingen.",
+    "question": {
+      "distance": "Hoe ver kom je?",
+      "time": "Hoe snel ben je?",
+      "hold": "Hoe lang houd je vol?",
+      "weight": "Hoeveel gewicht kun je aan?",
+      "reps": "Hoeveel herhalingen haal je?",
+      "height": "Hoe hoog spring je?"
+    }
   },
   "emphasis": {
     "title": "Accent",

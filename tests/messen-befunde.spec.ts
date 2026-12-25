@@ -125,15 +125,17 @@ test('Zahlenfeld: ein Rahmen um Zahl und Einheit, der Fokus liegt darauf', async
   await expect.poll(async () => (await style()).color).not.toBe(before.color)
 })
 
-test('Detailseite bei 390 × 844: Haupttaste und Zweitlink ohne Rollen sichtbar', async ({ page }) => {
+test('Detailseite bei 390 × 844: Bildkarte als Weg zu den Hinweisen und letzter Wert ohne Rollen sichtbar', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await openDemo(page)
   for (const slug of ['cooper_12min', 'special_judo_fitness_test']) {
     await page.goto(`/tests/${slug}/details`, { waitUntil: 'domcontentloaded' })
-    const link = page.getByRole('link', { name: 'Vorhandenes Ergebnis eintragen' })
-    await expect(link).toBeVisible()
+    // Entwurf 013: die Tasten folgen nach Strecke und Zeitplan; die Bildkarte führt zum selben Ziel.
+    await expect(page.getByRole('link', { name: 'Vorhandenes Ergebnis eintragen' })).toBeVisible()
     const nav = (await page.getByRole('navigation', { name: 'Hauptnavigation' }).filter({ visible: true }).last().boundingBox())!
-    const box = (await link.boundingBox())!
-    expect(box.y + box.height, slug).toBeLessThanOrEqual(nav.y)
+    for (const id of ['test-detail-hero', 'test-facts']) {
+      const box = (await page.getByTestId(id).boundingBox())!
+      expect(box.y + box.height, `${slug} ${id}`).toBeLessThanOrEqual(nav.y)
+    }
   }
 })

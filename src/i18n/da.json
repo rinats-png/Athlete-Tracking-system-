@@ -695,9 +695,27 @@
     "guideOpen": "Åbn",
     "guideHint": "Vejledning, sammenligning og udførelse.",
     "prepareStart": "Forbered start",
-    "needHead": "Det skal du bruge",
+    "needHead": "Forberedelse",
     "lastHead": "Din seneste værdi",
-    "historyFold": "Udvikling og analyse"
+    "historyFold": "Udvikling og analyse",
+    "fieldTest": "Felttest",
+    "total": "I alt",
+    "lastDistance": "Seneste distance",
+    "track": "Bane",
+    "schedule": "Tidsplan",
+    "warmup": "Opvarmning og opstilling",
+    "safetyAndSteps": "Sikkerhed og forløb",
+    "noteHeat": "Udskyd ved stærk varme.",
+    "noteSpotter": "Kræver en ekstra person som sikring.",
+    "noteRead": "Læs sikkerheds- og afbrydelsesanvisningerne før start.",
+    "question": {
+      "distance": "Hvor langt kommer du?",
+      "time": "Hvor hurtig er du?",
+      "hold": "Hvor længe kan du holde?",
+      "weight": "Hvor meget vægt kan du klare?",
+      "reps": "Hvor mange gentagelser kan du klare?",
+      "height": "Hvor højt springer du?"
+    }
   },
   "emphasis": {
     "title": "Fokus",

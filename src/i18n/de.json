@@ -695,9 +695,27 @@
     "guideOpen": "Öffnen",
     "guideHint": "Anleitung, Einordnung und Durchführung.",
     "prepareStart": "Start vorbereiten",
-    "needHead": "Das brauchst du",
+    "needHead": "Vorbereitung",
     "lastHead": "Dein letzter Wert",
-    "historyFold": "Verlauf und Auswertung"
+    "historyFold": "Verlauf und Auswertung",
+    "fieldTest": "Feldtest",
+    "total": "Insgesamt",
+    "lastDistance": "Letzte Distanz",
+    "track": "Strecke",
+    "schedule": "Zeitplan",
+    "warmup": "Aufwärmen und Aufbau",
+    "safetyAndSteps": "Sicherheit und Ablauf",
+    "noteHeat": "Bei grosser Hitze verschieben.",
+    "noteSpotter": "Braucht eine zweite Person zur Sicherung.",
+    "noteRead": "Lies vor dem Start die Sicherheits- und Abbruchhinweise.",
+    "question": {
+      "distance": "Wie weit kommst du?",
+      "time": "Wie schnell bist du?",
+      "hold": "Wie lange hältst du?",
+      "weight": "Wie viel Gewicht schaffst du?",
+      "reps": "Wie viele Wiederholungen schaffst du?",
+      "height": "Wie hoch springst du?"
+    }
   },
   "emphasis": {
     "title": "Schwerpunkt",

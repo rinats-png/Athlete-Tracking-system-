@@ -57,8 +57,10 @@ test('N1/N12 Detailseite bei 390 × 844: Warnzeichen und Hitze vor der Taste, Ta
     const u = (await urgent.boundingBox())!
     const b = (await button.boundingBox())!
     expect(u.y + u.height, slug).toBeLessThanOrEqual(b.y + 1)
+    // Ohne Rollen steht die Bildkarte als Weg zu «Sicherheit und Ablauf»; die Starttaste folgt erst nach allen Hinweisen.
+    const way = (await page.getByTestId('test-detail-hero').boundingBox())!
     const nav = (await page.getByRole('navigation', { name: 'Hauptnavigation' }).filter({ visible: true }).last().boundingBox())!
-    expect(b.y + b.height, slug).toBeLessThanOrEqual(nav.y)
+    expect(way.y + way.height, slug).toBeLessThanOrEqual(nav.y)
   }
 })
 

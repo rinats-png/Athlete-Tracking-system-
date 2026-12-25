@@ -44,6 +44,14 @@ Letzter Bericht: [sprint/berichte/2026-12-24_1300.md](sprint/berichte/2026-12-24
 | Ausgelieferte App: Einwilligung im Team wird überschrieben | Betreiber (Entscheidung), Entwicklung |
 | Fragen I.1–I.5 aus dem Bericht | Betreiber |
 
+## Stand 24.12. — Testvorbereitung 013 (`cloud/design-r-013`, gebaut, nicht abgenommen)
+
+| Offen | Wer |
+|---|---|
+| Läuferfoto fehlt: Bildregister führt `bahnlauf` als offen, die Bildkarte zeigt die ruhige Fläche | Betreiber (Bildrechte) |
+| Abweichungen vom Entwurf: alle Hinweise stehen offen unter «Sicherheit und Ablauf» auf derselben Seite (Entwurf zeigt nur den Kurzhinweis); die Taste liegt bei 390 × 844 unter dem ersten Bildschirm (Zeitangabe mit Herkunft); Kennung «Test 12 min» statt «12 Minuten»; kein Rücklink (Reiter «Messen» führt zum selben Ziel) | Abnahme |
+| Unabhängige Prüfung; Firefox/WebKit und echte Geräte nicht geprüft | Abnahme |
+
 ## Nachladen auf `cloud/basis-17` (Teilübernahme aus `cloud/b-nachladen-v9`)
 
 | Offen | Wer |

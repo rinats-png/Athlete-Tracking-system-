@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { IconTile } from '@/components/ui/Row'
+import { cn } from '@/lib/utils'
 import type { TFunction } from 'i18next'
 import { methodChoicesFor } from '@/data/protocolTexts'
 import { procedureFor } from '@/data/testProcedure'
@@ -34,7 +36,7 @@ export function ownSummary(test: TestDefinition, locale: AppLocale): string | un
  * leitet `domain/testPreparation` aus der Anleitung ab; gibt sie nichts her,
  * entfällt die Zeile. Ein ausgefüllter Platzhalter wäre eine Erfindung.
  */
-export function PreparationPanel({ test, measuredOn, part, inGuide = false }: {
+export function PreparationPanel({ test, measuredOn, part, inGuide = false, rows }: {
   test: TestDefinition
   measuredOn?: string
   /** `short` steht immer offen, `more` in der Aufklappkarte. Die Abbruchhinweise
@@ -42,6 +44,8 @@ export function PreparationPanel({ test, measuredOn, part, inGuide = false }: {
   part: 'short' | 'more'
   /** Die Anleitung steht gerade offen da (beide Teile). */
   inGuide?: boolean
+  /** Vorbereitungsseite (nur `short`): Angaben als Zeilen mit Zeichen, in Gruppen verteilbar. */
+  rows?: Rows
 }) {
   const { t } = useTranslation()
   const locale = useLocale()
@@ -82,31 +86,35 @@ export function PreparationPanel({ test, measuredOn, part, inGuide = false }: {
   const material = [pick(procedure.setup, locale) || pick(test.equipment, locale)].filter(Boolean)
 
   if (part === 'short') {
+    const show = (name: RowName) => !rows || rows.only.includes(name)
+    const row = (name: RowName) => ({ name, icon: rows?.icons[name], label: rows?.labels?.[name] })
     return (
       <dl className="divide-y divide-line">
         {/* Offen und vor allem anderen: Wer erst nach dem Messen wählt, hat nach dem falschen Ablauf gemessen. */}
-        {variantRule && !inGuide && <div className="px-4 pt-2.5 pb-1 text-[13px] leading-relaxed">{variantRule}</div>}
-        <Field name="purpose">{purpose}</Field>
-        <Field name="material">
-          {material.map((line) => (
-            <span key={line} className="block">
-              {line}
-            </span>
-          ))}
-        </Field>
-        {time && (
-          <Field name="duration">
+        {variantRule && !inGuide && show('purpose') && <div className="px-4 pt-2.5 pb-1 text-[13px] leading-relaxed">{variantRule}</div>}
+        {show('purpose') && <Field {...row('purpose')}>{rows?.purposeHead}<span className="block">{purpose}</span>{rows?.purposeTail}</Field>}
+        {show('material') && (
+          <Field {...row('material')}>
+            {material.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </Field>
+        )}
+        {time && show('duration') && (
+          <Field {...row('duration')}>
             <TimeLines time={time} />
           </Field>
         )}
-        {timeSpec && (
-          <Field name="duration">
+        {timeSpec && show('duration') && (
+          <Field {...row('duration')}>
             {/* Steht der Satz schon offen in der Anleitung, hier nur der Verweis. */}
             {inGuide && pick(test.instructions, locale)?.includes(timeSpec) ? t('prep.inInstructions') : timeSpec}
           </Field>
         )}
-        {fit && (
-          <Field name="suitability">
+        {fit && show('suitability') && (
+          <Field {...row('suitability')}>
             {suitabilityLines(fit, t, locale).map((line) => (
               <span key={line} className="block">
                 {line}
@@ -179,17 +187,26 @@ function suitabilityLines(fit: Suitability, t: TFunction, locale: ReturnType<typ
   ]
 }
 
-function Field({ name, tag, children }: { name: string; tag?: string; children: ReactNode }) {
+type RowName = 'purpose' | 'material' | 'duration' | 'suitability'
+interface Rows {
+  only: RowName[]
+  icons: Partial<Record<RowName, ReactNode>>
+  labels?: Partial<Record<RowName, string>>
+  /** Über und unter dem Zweck: Messgrösse und Kurzbeschreibung. */
+  purposeHead?: ReactNode
+  purposeTail?: ReactNode
+}
+
+function Field({ name, icon, label, children }: { name: string; icon?: ReactNode; label?: string; children: ReactNode }) {
   const { t } = useTranslation()
+  // In <dl> darf neben <dt> und <dd> nichts stehen: das Zeichen sitzt darum im Begriff.
   return (
-    <div className="px-4 py-2.5" data-field={name}>
-      <dt className="label-tag">
-        {t(`prep.${name}`)}
-        {tag && <span className="ml-2">({tag})</span>}
+    <div className={icon ? 'relative min-h-[62px] py-2.5 pl-[54px] max-[359px]:pl-0' : 'px-4 py-2.5'} data-field={name}>
+      <dt className={icon ? 'text-[16px] leading-snug font-bold hyphens-auto [overflow-wrap:anywhere]' : 'label-tag'}>
+        {icon && <span aria-hidden className="absolute top-2.5 left-0 max-[359px]:hidden"><IconTile>{icon}</IconTile></span>}
+        {label ?? t(`prep.${name}`)}
       </dt>
-      <dd className="mt-1 text-[13px] leading-relaxed break-words text-ink-secondary">
-        {children}
-      </dd>
+      <dd className={cn('mt-1 text-[13px] break-words hyphens-auto text-ink-secondary', icon ? 'leading-snug' : 'leading-relaxed')}>{children}</dd>
     </div>
   )
 }
