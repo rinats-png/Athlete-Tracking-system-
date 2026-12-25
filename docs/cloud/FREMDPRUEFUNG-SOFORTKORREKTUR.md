@@ -1,6 +1,51 @@
-# Fremdprüfung der Sofortkorrektur, achte Prüfung (`ed208b39`)
+# Fremdprüfung der Sofortkorrektur
 
 Der Prüfer hat den Code nicht gebaut und nichts daran geändert. Frühere Prüfungen: `docs/sprint/FREMDPRUEFUNG-SOFORTKORREKTUR.md`.
+
+# Neunte Prüfung (`ca0cc579`)
+
+**Urteil: auslieferbar, die Migration zuerst.** A1 bis A3 sind behoben, kein zwingender Befund. Rechtlich ist nichts geprüft.
+
+| Nr. | Stand | Nachweis |
+|---|---|---|
+| A1 | Behoben. Nach «Diesen Bestand hochladen» trifft der Widerruf von Person B die Angaben von Person A nicht, auch wenn B das Gerät danach leert und das Profil neu holt oder ein drittes Gerät benutzt. Ausnahme: Rest 1. Dieselbe Person auf zwei Geräten wird nicht dauerhaft angehalten. | Stapel 20, 23, eigene 24 bis 26 und 30 |
+| A2 | Behoben. Ein Widerruf aus der ausgelieferten App übersteht Leeren und Einlesen, mit Warnung, und wird vollzogen. Wer seither auf einem anderen Gerät neu eingewilligt hat, verliert nichts; es bleibt kein offener Vermerk zurück. | Stapel 21, eigene 28 und 29 |
+| A3 | Behoben, deutsch und englisch; stimmt mit dem Code überein. | gelesen |
+
+## Geänderte Prüfungen: nicht abgeschwächt
+
+- **Abschnitt 6** wartet jetzt, bis der eigene Bestand nach dem Verlassen des Teams geholt ist. Das hätte einen Verlust verdecken können, darum eigens
+  geprüft (31 ausgelieferte, 32 neue App): Seite sofort verlassen, in der Einführung etwas anderes eingegeben, abgeglichen. Der eigene Bestand
+  liegt unversehrt im Konto, und die App fragt, statt zu überschreiben. Die leere Einführung zeigt sich im Lauf mit der ausgelieferten App; im Lauf
+  mit der neuen war der Bestand schon da. Kein Rückschritt.
+- **Abschnitt 23** ist neu. Das Warten auf den Knopf fängt Zeitüberschreitungen ab, die Prüfung danach zählt trotzdem streng.
+- **A2-Fall:** `saveData` vor dem Leeren entspricht der App. Derselbe Ablauf ist an der gebauten App ohne diesen Eingriff erfüllt (21).
+- Die drei `test.fail` sind normale Fälle, die Abschnitte 20 bis 22 zählen als Prüfung: strenger als vorher.
+
+## Reste: keiner blockiert
+
+| Rest | Urteil |
+|---|---|
+| 1. Drittes Gerät, Person A noch in der ausgelieferten App (27) | Bestätigt: Das Gerät zeigt Person B die Angaben von A, und ihr Widerruf leert sie auf dem Server (3 Zeilen → 1). Person A behält Einwilligung und Einträge auf dem eigenen Gerät. Nötig sind zwei Menschen in einem Konto mit gemeinsamer Phrase und ein Hochladen trotz Warnung. Endet mit dem ersten Gesundheitsabgleich von A in der neuen App. |
+| 1b. **Neu gefunden**, gleiche Ursache (33) | Hat B die Rückfrage noch in der **ausgelieferten** App mit «Hochladen» beantwortet, fehlt der Vermerk darüber. Dann genügt schon das zweite Gerät, und eine Warnung gab es nicht. Gleiche Folge, A behält ihr Gerät. Das Gerät kann es nicht erkennen. In die Liste der Reste aufnehmen. |
+| W3, neue Einwilligung am Gerät mit vorgehender Uhr gilt nicht | Sichere Richtung: Es wird zu wenig übertragen, nichts gelöscht. |
+| R4, Person B führt den Bestand von A über Export und Einlesen selbst ins eigene Konto | Verlangt drei bewusste Schritte und eine Bestätigung am fremden Gerät. |
+| R5, Bestand aus neuerer Fassung, dann Kontowechsel | Tritt nur nach einem Rückschritt der App auf. **Vor jedem Zurücksetzen auf eine ältere Fassung und vor der nächsten Schemaänderung beheben.** |
+
+Nicht geprüft: ob die Zweitschrift von A nach Rest 1 oder 1b von selbst wieder vollständig wird.
+
+## Lauf
+
+Eigener Bau mit `scripts/cloud/bau.sh` (nicht eingecheckt), Stapel ohne Netz nach aussen und ohne Zeitpläne mit Produktionsadresse.
+
+- Stapel mit Migration: Abschnitte 1 bis 15 und 17 bis 32 erfüllt, 27 und 33 mit den genannten Befunden, W3 offen. Die eigenen Abschnitte 24 und 25 brachen
+  zuerst ab, weil mein Skript nach dem Leeren die Einführung nicht übersprang; berichtigt und wiederholt, erfüllt.
+- Nach dem Rückbau der Migration: 5, 6, 16, 20, 21 und 23 erfüllt.
+- Telefonprofil, `*sofortkorrektur*`, `loeschung-widerruf`, `health*`, `sync*`, `legal*`: 258 bestanden, 0 rot, darin R4 und R5 als `test.fail`.
+- `npm run lint` und `checkLocale` (7 Sprachen) ohne Befund. Die Migration ist seit der achten Prüfung unverändert.
+- **Nicht wiederholt:** die ganze Telefonreihe (Angabe des Erbauers: 1783 bestanden, 0 rot), Tablet, Querformat, Desktop, Safari und Firefox.
+
+# Achte Prüfung (`ed208b39`)
 
 **Urteil: noch nicht ausliefern.** S3 bis S6 sind behoben, S1 und S2 nur zum Teil. Beide Lücken sind an der gebauten App und am echten
 lokalen Stapel mit der Migration nachgewiesen.
