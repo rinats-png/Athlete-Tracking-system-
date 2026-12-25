@@ -183,7 +183,11 @@ async function widerrufen(g, kategorie) {
   await g.page.waitForTimeout(400)
 }
 /** Je Kategorie stehen mehrere Zusagen im Bestand, auch widerrufene: Eine offene genügt. */
-const gilt = async (g, kategorie) => (await bestand(g)).athletes[0].health.consents.some((c) => c.category === kategorie && c.grantedAt && !c.withdrawnAt)
+const gilt = async (g, kategorie) => (await bestand(g)).athletes[0].health.consents.some((c) => c.category === kategorie && (c.grants
+  // Seit Bestandsfassung 58 stehen Zusagen und Widerrufe als Listen: Es gilt, was kein Widerruf nennt.
+  // Steht zu einer Zusage eine Frage offen oder kannte sie einen Widerruf nicht, gilt sie nicht: Die App fragt.
+  ? c.grants.some((z) => (z.doubts ?? []).length === 0 && (c.withdrawals ?? []).every((w) => !w.grants.includes(z.at) && z.knew.includes(w.at)))
+  : c.grantedAt && !c.withdrawnAt))
 const zeilen = (tabelle, k) => Number(sql(`select count(*) from public.${tabelle} where owner_id='${k.id}'`))
 const lebend = (tabelle, k) => Number(sql(`select count(*) from public.${tabelle} where owner_id='${k.id}' and deleted_at is null`))
 const allesVon = (k) => ['athlete_documents', 'athlete_series', 'health_entries', 'health_shares', 'shared_checkins'].map((t) => zeilen(t, k))
@@ -273,14 +277,15 @@ await abschnitt('2', 'Gesundheits-Zweitschrift, Widerruf, Uhr', async () => {
   await aendern(eins, (p) => { p.health.symptoms.push(symptom('s2', 'neu-eins')) })
   const text = await gesundheitAbgleichen(eins)
   console.log('       ', text.replace(/\s+/g, ' ').slice(0, 900), JSON.stringify((await bestand(eins)).athletes[0].health.symptoms.map((x) => x.id)))
-  pruefe('Widerruf kommt auf Gerät eins an, der neue Eintrag bleibt dort und wird genannt', [await gilt(eins, 'symptoms'), /ohne gültige Einwilligung/.test(text)], [false, true])
+  // Anders als in der Sofortkorrektur für sich: Der Widerruf beendet hier alles, was unter der widerrufenen Zusage steht, auch
+  // was dieses Gerät erst danach und noch ohne Kenntnis davon eintrug (docs/sprint/SOFORTKORREKTUR.md, 00).
+  pruefe('Widerruf kommt auf Gerät eins an und trifft auch den dort inzwischen neuen Eintrag', [await gilt(eins, 'symptoms'), (await bestand(eins)).athletes[0].health.symptoms.length], [false, 0])
   await widerrufen(eins, 'lab')
   for (const g of [eins, zwei, eins]) await gesundheitAbgleichen(g)
   pruefe('beide Widerrufe gelten auf beiden Geräten', [await gilt(eins, 'symptoms'), await gilt(eins, 'lab'), await gilt(zwei, 'symptoms'), await gilt(zwei, 'lab')], [false, false, false, false])
   pruefe('nach beiden Widerrufen liegt nur noch der Einwilligungsstand unter den lebenden Zeilen', lebend('health_entries', a), 1)
   await einwilligen(eins, 'symptoms')
   for (const g of [eins, zwei]) await gesundheitAbgleichen(g)
-  if (process.env.ZEIGE) for (const g of [eins, zwei]) console.log('ZEIGE', JSON.stringify((await bestand(g)).athletes[0].health.consents), (await g.page.getByTestId('health-consent').innerText()).slice(0, 700))
   pruefe('neue Einwilligung gilt auf beiden', [await gilt(eins, 'symptoms'), await gilt(zwei, 'symptoms')], [true, true])
   await feld(eins).getByRole('button', { name: 'Zweitschrift löschen' }).click()
   await feld(eins).getByRole('button', { name: 'Vom Server löschen' }).click()
@@ -318,6 +323,7 @@ await abschnitt('3', 'Falsch gehende Uhr', async () => {
   await einwilligen(vor, 'lab')
   await widerrufen(recht, 'lab')
   for (const g of [recht, vor, recht, vor]) await gesundheitAbgleichen(g)
+  console.log('       ', JSON.stringify([await bestand(recht), await bestand(vor)].map((b) => b.athletes[0].health.consents.find((c) => c.category === 'lab'))))
   pruefe('unbekannte Erteilung mit falscher Uhr hebt den Widerruf nicht auf (Sicht des richtigen Geräts)', await gilt(recht, 'lab'), false)
   pruefe('… und beide Geräte sind sich einig', await gilt(vor, 'lab'), false)
   // Bewusst neu einwilligen auf dem Gerät, dessen Uhr vorgeht.
@@ -455,11 +461,20 @@ await abschnitt('6', 'Team', async () => {
 
   // Trainer am Gerät des Inhabers: dessen noch nicht Abgeglichenes bleibt.
   await abgleichen(gi)
+  // Der Server ist währenddessen nicht erreichbar, sonst geht die Änderung noch vor dem Abmelden ins Konto des Inhabers.
+  const taub = (r) => r.abort()
+  await gi.context.route(`https://${SERVER}/rest/**`, taub)
   await aendern(gi, (p, s) => { s.athletes.find((x) => x.name === 'Teamathlet').notes = 'noch nicht abgeglichen' })
   await abmelden(gi)
+  await gi.context.unroute(`https://${SERVER}/rest/**`, taub)
   await anmelden(gi, trainer)
-  await abgleichen(gi)
-  pruefe('Trainer am Gerät des Inhabers: Bestand bleibt, nichts geht hinaus', [(await bestand(gi)).athletes.find((x) => x.name === 'Teamathlet')?.notes, sql(`select document->>'notes' from public.athlete_documents where owner_id='${inhaber.id}'`)], ['noch nicht abgeglichen', 'vom Trainer'])
+  // Jedes Konto hat hier seinen eigenen Platz: Der Trainer sieht den Bestand des Inhabers nicht und beginnt mit seinem.
+  await gi.page.waitForTimeout(6000)
+  pruefe('Trainer am Gerät des Inhabers: Angaben des Inhabers sind nicht zu sehen, nichts davon geht hinaus', [/noch nicht abgeglichen/.test(JSON.stringify(await bestand(gi)) + await gi.page.locator('body').innerText()), sql(`select count(*) from public.athlete_documents where document->>'notes'='noch nicht abgeglichen'`)], [false, '0'])
+  await aendern(gi, (p) => { p.profile.onboardingCompletedAt = jetzt() })
+  await abmelden(gi)
+  await anmelden(gi, inhaber)
+  pruefe('… und der Inhaber findet sein noch nicht Abgeglichenes wieder', (await bestand(gi)).athletes.find((x) => x.name === 'Teamathlet')?.notes, 'noch nicht abgeglichen')
 
   // Verlassen: Team weg vom Gerät, Eigenes zurück.
   await gt.page.goto('/profil')
@@ -562,7 +577,8 @@ await abschnitt('9', '«Alle Daten löschen» ohne Abmelden, Profil auf frischem
     await aendern(eins, (p) => { p.profile.onboardingCompletedAt = jetzt(); p.profile.birthDate = '1990-01-01' })
     const text = await gesundheitAbgleichen(eins)
     befund(`${app}: nach dem Löschen geht der Gesundheitsabgleich im eigenen Konto`, [/Es steht nicht fest/.test(text), await hinweis(eins).count()], [false, 0])
-    await aendern(eins, (p, s) => { person('neu getippt')(p); kennung('neu')(p, s) })
+    // Der Abgleich davor hat Person A schon geholt; umbenannt wäre sie, nicht neu.
+    await aendern(eins, (p, s) => { const q = structuredClone(leer.athletes[0]); person('neu getippt')(q); q.id = 'neu'; delete q.uid; q.isSelf = false; q.createdAt = jetzt(); s.athletes.push(q) })
     await abgleichen(eins)
     befund(`${app}: nach dem Löschen neu Eingetragenes geht ins eigene Konto`, [await hinweis(eins).count(), zeilen('athlete_documents', a)], [0, 2])
     // Eigenes Konto mit genau einem Athleten: Kommen weitere, wich der namenlose Platzhalter schon auf main.
