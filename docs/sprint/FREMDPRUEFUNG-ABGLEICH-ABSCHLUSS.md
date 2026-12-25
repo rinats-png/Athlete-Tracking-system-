@@ -1,5 +1,54 @@
 # Fremdprüfung: Abschluss des Abgleichs (Schema 58)
 
+## Nachprüfung vom 24.12.2026: f9b588192 mit Serverstand 161bc6a9
+
+**Urteil: Kein schwerer Fund offen.** FA1 bis FA7 und L3 sind behoben. Stiller Verlust fand sich auf keinem Weg, den die Oberfläche anbietet (eine Lage ohne solchen Weg steht unter «Grenzen»). Das ist keine Abnahme: Der Serverstand ist nicht eingespielt, und echtes Supabase, Firefox und Safari sind nicht geprüft.
+
+### Funde
+
+| Nr. | Schwere | Fund | Echt |
+|---|---|---|---|
+| FB1 | leicht | Ein Gerät wählt «Beide behalten» und ändert den Eintrag danach, das andere wählt «Übernehmen»: Dort steht die alte Fassung doppelt. Die Änderung ist erfragt, nichts fehlt. | nein |
+| FB2 | leicht | Sicherung, in der zwei Personen gegenüber heute ihre Plätze (`id`) getauscht haben: `byPerson` überspringt sie, die Einheiten beider mischen sich still. Ausser `athlete-1` sind die Kennungen zufällig; ein natürlicher Weg dorthin ist nicht gefunden. | nein (reine Fachlogik) |
+
+Beide sind rote Fälle in `tests/fremdpruefung-abschluss-2.spec.ts`.
+
+### Die zwei roten Fälle
+
+- **`abnahme-methodenklassen-dritte:198`: der Prüffall, nicht das Produkt.** Er meldet Konto B an und schreibt ihm dann den Bestand von A zu. Seit jedes Konto seinen eigenen Platz hat, liegt dieser Bestand da schon bei A. B sieht zu Recht den leeren Start, und ohne Bestand sichert die App keine Einheit. Die Vorlage ist angepasst (B legt einen eigenen Bestand an), die Erwartungen sind unverändert. Danach grün, mit der Rückkehr zu Konto A.
+- **«abschluss Fall A»: das Prüfskript, nicht das Produkt.** Am Stapel mit 161bc6a9 ist er in 4 Läufen mit je 2 Lagen immer grün. Das Skript sprach fest den Datenbankcontainer `apa_db` dieser Prüfung an. Läuft die App gegen einen anderen Stapel, räumt es dort nichts, und Ada lebt im Konto weiter. Ohne das Räumen liess sich das rote Ergebnis nachstellen; dass der gemeldete rote Lauf daran lag, ist wahrscheinlich, aber nicht belegt. Jetzt gilt `DB`, und ein falscher Stapel bricht mit einer Meldung ab. Neu geprüft: Adas Ungesendetes liegt als Sicherung im Profil, mit Inhalt.
+
+### Betreiberentscheidungen und Serverteile
+
+| Punkt | Ergebnis | Nachweis |
+|---|---|---|
+| 1 Erstabgleich, Bestand ohne Besitzer | nur gelesen, kein eigener Fall | `OwnerQuestion` |
+| 2 Zuordnung bestreiten | hält; je Gerät, bis der Server sie führt | Nachbau |
+| 3 Widerruf mit Nachweis | hält; Zweitschrift und Kategorie sind danach am Server leer | echter Stapel |
+| 4 | in `offen.md` nicht genannt, nicht geprüft | |
+| 5 Unentschiedenes, «Später» | hält | Browser, Nachbau |
+| 6 Personen löscht nur der Inhaber | hält; ein Mitglied entfernt niemanden | echter Stapel |
+| Umzug | nur Antrag; vor dem Entscheid zieht nichts um. Ungesendetes auf einem zweiten Gerät des alten Kontos bleibt und wird erfragt | echter Stapel |
+| Teamverwaltung | Zurückholen stimmt auf beiden Geräten, auch wenn der Trainer gleichzeitig Neues einträgt. Hat der Inhaber einen gelöschten Eintrag geändert, wird gefragt | echter Stapel |
+
+### Zahlen
+
+- Eigene Fälle der ersten Runde: 18 von 18 grün (vorher 6). Mit neun weiteren Dateien: 174 von 174, Nachbau.
+- Neue Fälle: 2 grün (drei Geräte in 81 Abfolgen, Tagebuch mit verschiedenen Antworten), 2 rot (FB1, FB2).
+- Browser, neun Dateien mit L3, `autoSync` und Teamverwaltung: 68 von 68.
+- Echter Stapel: `schnittstellen.mjs` 23 von 23, `abgleich-abschluss.mjs` 16 von 16 (Fall A seither um zwei Punkte erweitert, 4 von 4), `abgleich-gegenfaelle.mjs` (neu) 10 von 10.
+
+### Grenzen
+
+- Nach «Alle Daten löschen» und «Konto weiter nutzen» lädt ein anderes Gerät seinen Bestand wieder hoch. Das ist so gebaut und als Prüffall festgehalten (`loeschen-zeitpunkt`), für Betroffene aber überraschend: Entscheidung des Betreibers.
+- `delete_health_entries` vergleicht die Fassung nicht (vom Erbauer genannt, nicht nachgestellt).
+- Personen ohne Personenkennung lassen sich in einer Sicherung nicht unterscheiden (bekannt).
+- Löscht ein Mitglied eine Person am Gerät, fehlt danach Ungesendetes zu ihr auch nach dem Zurückholen. Die Oberfläche bietet Mitgliedern das Löschen nicht mehr an; im Nachbau gemessen.
+
+---
+
+## Erste Prüfung
+
 Geprüft: `cloud/abgleich-abschluss`, zuerst 10fc5953, dann 2842915d. Vergleich: e4caaf1c. Die Prüfung hat nichts davon gebaut und keinen Produktcode geändert.
 
 **Urteil: keine Abnahme.** F1 (80→77 kg), die Abgleichsperre, das Mitnehmen und die Wiederholung nach Störungen halten. Offen sind stille Zusammenlegungen auf zwei Wegen, ein stiller Verlust bei widersprechenden Antworten und zwei Lagen, in denen der Abgleich ohne brauchbaren Hinweis hängt.
