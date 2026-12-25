@@ -77,8 +77,8 @@ export const PROCESSORS: Processor[] = [
   {
     name: 'Supabase',
     purpose: {
-      de: 'Anmeldung und, sofern eingeschaltet, die Zweitschrift deiner Messwerte.',
-      en: 'Sign-in and, if enabled, the second copy of your measurements.',
+      de: 'Anmeldung, Datenbank und Serverfunktionen: Abgleich mit deinem Konto und die hier beschriebenen Funktionen.',
+      en: 'Sign-in, database and server functions: sync with your account and the features described here.',
     },
     location: { de: 'Rechenzentrum Frankfurt am Main (eu-central-1)', en: 'Frankfurt data centre (eu-central-1)' },
     privacyUrl: 'https://supabase.com/privacy',
@@ -95,8 +95,8 @@ export const PROCESSORS: Processor[] = [
   {
     name: 'Anthropic',
     purpose: {
-      de: 'Nur mit deiner Einwilligung: Formulierung von Antworten und Wochenbrief durch das Sprachmodell Claude. Es gehen nur Kennwörter und Zahlen raus, kein Name, kein Freitext.',
-      en: 'Only with your consent: phrasing of answers and the weekly brief by the language model Claude. Only keywords and numbers are sent, no name, no free text.',
+      de: 'Nur mit deiner Einwilligung: Formulierung von Antworten und Wochenbrief durch das Sprachmodell Claude. Es gehen nur vordefinierte technische Bezeichnungen, Datumsangaben und numerische Trainingskennzahlen raus, kein Name, kein Freitext.',
+      en: 'Only with your consent: phrasing of answers and the weekly brief by the language model Claude. Only predefined technical labels, dates and numerical training metrics are sent, no name, no free text.',
     },
     location: { de: 'Vereinigte Staaten, mit Standardvertragsklauseln', en: 'United States, under standard contractual clauses' },
     privacyUrl: 'https://www.anthropic.com/legal/privacy',
