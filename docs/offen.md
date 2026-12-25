@@ -11,7 +11,10 @@ Stand: 25. Dezember 2026
 
 Bericht: [sprint/berichte/2026-12-25_1900.md](sprint/berichte/2026-12-25_1900.md).
 - Berechtigungskorrektur einspielen (freigegeben; Bestätigung der Datenbankverbindung steht aus).
-- Sofortkorrektur `bcfc40785`: Nachprüfung läuft, dann erneut zur Freigabe; Migration zuerst, vorher Backup.
+- Sofortkorrektur `bcfc40785`: elfte Fremdprüfung «auslieferbar ja, Migration zuerst»; wartet auf die Freigabe des
+  Betreibers. Vorher Backup und Migrationsstand der Produktion prüfen.
+- Nach der Sofortkorrektur: Ein Gerät erfährt nie, was ein anderes zwischen Holen und Laufende geändert hat (bestand
+  schon vorher; am Laufende die jüngste geholte Serverzeit merken).
 - Zusammenführung, volle Testreihe, 2000 Läufe, Nachfrage auf dem zweiten Gerät.
 - Design: 11 von 106 umgesetzt, Richtung freigegeben, keine Abnahme; 95 weitere nach den beiden Punkten davor.
 - Betreiber: eigene Bilder (Bedarfsliste im Designzweig), rechtliches Lesen der Datenschutzerklärung.
