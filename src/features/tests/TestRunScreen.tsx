@@ -51,7 +51,7 @@ import { NEUTRAL_IMAGE } from '@/data/exerciseImages'
 import { Fold } from './Fold'
 import { Sheet } from '@/components/ui/Sheet'
 import { ReactionRunner } from './ReactionRunner'
-import { localDay, measuredAt } from '@/domain/diary'
+import { localDay, measuredAt, resultDay } from '@/domain/diary'
 
 /**
  * Geführte Testdurchführung.
@@ -336,7 +336,9 @@ function TestRun({ onLeave }: { onLeave: () => void }) {
       return
     }
     if (blocked || savingRef.current || focusUnreadable()) return
-    const performedAt = measuredAt(performedOn, data.results)
+    // Noch einmal gespeichert für jemanden, den es hier nicht mehr gibt: derselbe Wert behält seinen Zeitpunkt, sonst läge er doppelt in der Sicherung.
+    const again = gone.shown == null ? undefined : data.results.find((r) => r.testSlug === test.slug && resultDay(r.performedAt) === performedOn && JSON.stringify(r.values) === JSON.stringify(numericValues))
+    const performedAt = again?.performedAt ?? measuredAt(performedOn, data.results)
     savingRef.current = true
     // Gespeichert werden nur ausgefüllte Versuche; die Markierung der
     // ungültigen folgt ihrem neuen Index.

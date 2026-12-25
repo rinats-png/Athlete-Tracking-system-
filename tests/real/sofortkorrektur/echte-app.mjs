@@ -114,8 +114,9 @@ const abmelden = async (g) => {
   // Ein leerer Bestand beginnt auch angemeldet beim Einstieg.
   const knopf = g.page.getByRole('button', { name: 'Abmelden', exact: true })
   const beginn = g.page.getByRole('button', { name: 'Eigenen Bestand anlegen' })
-  await knopf.or(beginn).first().waitFor({ timeout: 20_000 })
-  if (await beginn.count()) { await beginn.click(); await g.page.waitForTimeout(1500); await g.page.goto('/profil') }
+  await knopf.or(beginn).or(g.page.getByText(/^Schritt 1 von/)).first().waitFor({ timeout: 20_000 })
+  if (await beginn.count()) { await beginn.click(); await g.page.waitForTimeout(1500) }
+  if (!(await knopf.count())) { await aendern(g, (p) => { p.profile.onboardingCompletedAt = jetzt() }); await g.page.goto('/profil') }
   await knopf.click()
   // Liegt noch etwas nur hier, fragt die neue App vorher.
   const trotzdem = g.page.getByTestId('sign-out-go')
@@ -355,11 +356,13 @@ await abschnitt('4', 'Gemeinsames Gerät und fremdes Konto', async () => {
   await abmelden(g)
   await anmelden(g, b)
   g.geschrieben.length = 0
-  await g.page.goto('/profil'); await hinweis(g).waitFor({ timeout: 20_000 })
-  pruefe('B sieht «anderes Konto»', await hinweis(g).count(), 1)
+  // Jedes Konto hat seinen eigenen Platz: B beginnt leer. Lag noch etwas nur hier, steht stattdessen der Hinweis «anderes Konto».
+  await g.page.goto('/profil'); await hinweis(g).or(g.page.getByRole('button', { name: 'Eigenen Bestand anlegen' })).first().waitFor({ timeout: 20_000 })
+  const eigenerPlatz = (await hinweis(g).count()) === 0
+  pruefe('B sieht den Bestand von A nicht', [/Person A/.test(await g.page.locator('body').innerText()), eigenerPlatz && ((await lager(g, 'kydon.data.v1')) ?? '').includes('Person A')], [false, false])
   await g.page.goto('/gesundheit'); await g.page.waitForTimeout(4000)
   pruefe('B sieht keine Gesundheitsangabe von A', /geheim-a/.test(await g.page.locator('body').innerText()), false)
-  await aendern(g, () => {})
+  if (!eigenerPlatz) await aendern(g, () => {})
   await g.page.goto('/profil'); await g.page.waitForTimeout(6000)
   pruefe('im Konto von B liegt nichts', allesVon(b), [0, 0, 0, 0, 0])
   pruefe('B hat keine Datentabelle beschrieben', g.geschrieben.filter((x) => !/accounts|profiles/.test(x) && x !== 'DELETE health_shares'), [])
@@ -467,10 +470,12 @@ await abschnitt('6', 'Team', async () => {
   await aendern(gi, (p, s) => { s.athletes.find((x) => x.name === 'Teamathlet').notes = 'noch nicht abgeglichen' })
   await abmelden(gi)
   await gi.context.unroute(`https://${SERVER}/rest/**`, taub)
+  const mitgesandt = []
+  gi.page.on('request', (r) => { if ((r.postData() ?? '').includes('noch nicht abgeglichen')) mitgesandt.push(`${r.method()} ${r.url()}`) })
   await anmelden(gi, trainer)
   // Jedes Konto hat hier seinen eigenen Platz: Der Trainer sieht den Bestand des Inhabers nicht und beginnt mit seinem.
   await gi.page.waitForTimeout(6000)
-  pruefe('Trainer am Gerät des Inhabers: Angaben des Inhabers sind nicht zu sehen, nichts davon geht hinaus', [/noch nicht abgeglichen/.test(JSON.stringify(await bestand(gi)) + await gi.page.locator('body').innerText()), sql(`select count(*) from public.athlete_documents where document->>'notes'='noch nicht abgeglichen'`)], [false, '0'])
+  pruefe('Trainer am Gerät des Inhabers: Angaben des Inhabers sind nicht zu sehen, nichts davon geht hinaus', [/noch nicht abgeglichen/.test(JSON.stringify(await bestand(gi)) + await gi.page.locator('body').innerText()), mitgesandt, sql(`select count(*) from public.athlete_documents where document->>'notes'='noch nicht abgeglichen' and owner_id<>'${inhaber.id}'`)], [false, [], '0'])
   await aendern(gi, (p) => { p.profile.onboardingCompletedAt = jetzt() })
   await abmelden(gi)
   await anmelden(gi, inhaber)
@@ -784,6 +789,7 @@ await abschnitt('23', 'Betreiberentscheid 25.12.2026: Nach dem Löschen wird gef
   await abgleichen(eins)
   const zwei = await geraet()
   await anmelden(zwei, a)
+  await aendern(zwei, (p) => { p.profile.onboardingCompletedAt = jetzt() })
   await abgleichen(zwei)
   const dort = () => [zeilen('athlete_documents', a), zeilen('athlete_series', a)]
   pruefe('Ausgang: beide Geräte tragen die Person', [(await bestand(eins)).athletes[0].name, (await bestand(zwei)).athletes[0].name, ...dort()], ['Person A', 'Person A', 1, 1])

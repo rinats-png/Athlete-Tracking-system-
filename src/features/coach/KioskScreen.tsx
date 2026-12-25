@@ -56,7 +56,7 @@ export function KioskScreen() {
   const { t, i18n } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { role, athletes, testDays, recordKioskResult, saveTestDay, storageBlocked, unsavedResults, unsavedOf, discardUnsaved, gone } = useAppData()
+  const { role, athletes, testDays, recordKioskResult, saveTestDay, storageBlocked, unsavedResults, unsavedOf, discardUnsaved, gone, refusedGone } = useAppData()
   const confirmDraftLoss = useDraftGuard()
   const billing = useBilling()
   const [params] = useSearchParams()
@@ -151,7 +151,10 @@ export function KioskScreen() {
   const read = fields.map((f) => readInputNumber(f.text, locale2).value)
   const unreadable = fields.map((f, i) => f.text.trim() !== '' && read[i] == null)
   const inputs: AttemptInput[] = fields.map((f, i) => ({ value: read[i], valid: f.valid }))
-  const started = fields.some((f) => f.text.trim() !== '')
+  // Für jemanden, den es hier nicht mehr gibt, liegt genau das schon in der Sicherung: dann ist nichts mehr zu verwerfen.
+  const [handed, setHanded] = useState<string | null>(null)
+  const typedNow = JSON.stringify([selected, slug, day, fields])
+  const started = fields.some((f) => f.text.trim() !== '') && !(stray && refusedGone === 'kept' && handed === typedNow)
   const discard = () => {
     if (selectedAthlete) discardUnsaved(selectedAthlete.id, slug, day)
   }
@@ -204,7 +207,7 @@ export function KioskScreen() {
     const performedAt = new Date(`${day}T12:00:00`).toISOString()
     const measured = { ...preview, values: { ...preview.values, ...variantValues(slug, variant) } }
     const ok = recordKioskResult(selectedAthlete.id, slug, performedAt, measured, dayPlan?.conditions, method)
-    if (!ok) return
+    if (!ok) return setHanded(typedNow)
     // Der angefangene Wert aus Testtag oder Gruppentest ist damit überholt.
     writeDraftEntry(draftKeyFor(slug, day, dayPlan?.id), selectedAthlete.id, null)
     const value = Object.values(preview.values)[0]

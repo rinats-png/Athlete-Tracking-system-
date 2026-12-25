@@ -109,7 +109,8 @@ test('ohne Netz lässt sich im Konto nichts löschen: es steht da, und die Frage
   await b.close()
   const oben = dort(server)
   await allesLoeschen(a)
-  await a.context().setOffline(true)
+  // `setOffline` hielte den nachgestellten Server nicht auf: Seine Antworten kommen nicht aus dem Netz.
+  await a.route('**/*.supabase.co/**', (route) => route.abort())
   await a.getByTestId('restore-erase').click()
   await a.getByTestId('restore-erase-yes').click()
   await expect(a.getByTestId('restore-failed')).toBeVisible({ timeout: 60_000 })
