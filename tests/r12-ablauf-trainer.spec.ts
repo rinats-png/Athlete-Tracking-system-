@@ -40,7 +40,7 @@ test.describe('Trainer: Kader, Rang, Heute, Vergleich', () => {
     const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
     const cemId = b.athletes[2].results[0].id
     // Die Ergebnisseite ist der Ort, an dem man nach dem Speichern landet — hier wiederöffnen über den Verlauf: Mehr → Meine Werte.
-    await page.goto(`/ergebnis/${cemId}`, { waitUntil: 'domcontentloaded' })
+    await page.goto(`/ergebnis/${cemId}?ansicht=vergleich`, { waitUntil: 'domcontentloaded' })
     await expect(page.getByText('Rang 1 von 3')).toBeVisible()
     await expect(page.getByText('Median der Gruppe: 44 cm')).toBeVisible()
     void nav
