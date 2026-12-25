@@ -250,3 +250,17 @@ Zufallsläufe verbindlich; keine Auslieferung ohne gesonderte Freigabe.
 5. Nach «Alle Daten löschen» fragt ein zweites Gerät vor erneutem Hochladen ausdrücklich nach; keine automatische Wiederherstellung.
 6. Kontingent muss bis zum Zurücksetzen am 29.12. reichen (10 % Reserve), mindestens 60 % langsamer; keine bezahlte Mehrnutzung; Qualität unverändert.
 7. Berichte 07/13/19 zusätzlich mit Kontingent, Verbrauch je Stunde, Erschöpfungsprognose, belegter Einsparung, Agenten je Modell.
+
+## 25.12., nachmittags – Design: Richtung freigegeben, Umsetzung der 98 Ansichten
+
+Unabhängige Fremdbewertung des Betreibers (ohne Fotomangel): 001 8,8 · 002 9,3 · 007 8,0 · 013 9,2 · 056 9,0 ·
+098 8,8 · 102 7,5 · 104 7,8. Keine Endabnahme.
+
+- Nachbessern: 007 Diagramm dominant, Erläuterungen darunter oder aufklappbar; 102 Kopf und Lage wie Entwurf, Zusätze
+  zurücknehmen, Schloss und Schliessen integrieren, Timer nicht verschieben; 104 weniger Komplexität, Felder,
+  Hauptaktion und erfasste Sätze vorrangig, mit offener Tastatur prüfen; 001 und 098 weniger Text und Verschiebung;
+  alle bekannten Fehler bei grosser Schrift und schmalen Bildschirmen.
+- Vorerst Platzhalter; keine eigene Beschaffung von Motiven. Bedarfsliste aller Fotomotive für 106 Ansichten.
+- Die 98 weiteren Ansichten sind freigegeben: erst gemeinsame Bausteine, dann Funktionsgruppen; Entwurf je Ansicht
+  verbindlich; keine Funktion oder Sicherheitsangabe entfernen, Barrierefreiheit nicht verschlechtern.
+- Je Gruppe automatische Aufnahmen und Vergleiche; Bewertung gebündelt nach Gruppen. Endabnahme beim Betreiber.
