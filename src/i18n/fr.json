@@ -1150,7 +1150,8 @@
     "bringBack": "Rétablir sur cet appareil",
     "take": "Reprendre",
     "drop": "Écarter",
-    "later": "Décider plus tard"
+    "later": "Décider plus tard",
+    "askFirst": "Tes données dans le compte sont supprimées, mais elles sont encore sur cet appareil. Rien n’est renvoyé automatiquement. Décide de ce qu’il faut en faire."
   },
   "quickStart": {
     "title": "C’est parti — sans plan",

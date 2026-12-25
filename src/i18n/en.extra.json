@@ -9070,7 +9070,7 @@
     "dropDone": "The server copy is deleted.",
     "dropTeam": "Not possible while a team works with this data.",
     "dropFailed": "That did not work. Please try again.",
-    "dropConfirm": "This deletes your account’s profiles, measurements, diary, sessions, decisions, shared check-ins and meals on the server. Sync is turned off. Everything stays on this device. You delete the encrypted second copy of your health entries in the health area. Other devices that still sync will upload their data again; turn sync off there first."
+    "dropConfirm": "This deletes your account’s profiles, measurements, diary, sessions, decisions, shared check-ins and meals on the server. Sync is turned off. Everything stays on this device. You delete the encrypted second copy of your health entries in the health area. Other devices ask you before they upload their data again. Devices with an older app do not ask; turn sync off there first."
   },
   "history": {
     "title": "History",
@@ -9466,6 +9466,28 @@
       "note": {
         "not_own_store": "Sharing is not possible while you are working with your team’s data. The check-in is saved but not shared."
       }
+    }
+  },
+  "askFirst": {
+    "upload": {
+      "title": "Upload this data to your account again?",
+      "body": "Your data in the account has been deleted; this device still holds an earlier copy. Syncing pauses until you answer: what you enter here stays on this device only.",
+      "sure": "Everything on this device will be deleted. First export what you want to keep. After that, this device syncs with your account again.",
+      "yes": "Yes, upload again",
+      "drop": "Delete it here too",
+      "dropYes": "Yes, delete here"
+    },
+    "restore": {
+      "title": "Everything on this device has been deleted",
+      "body": "There may still be a copy in your account. Without your answer, none of it comes back to this device.",
+      "empty": "Continue empty",
+      "emptyHint": "Syncing is then off. The copy in your account stays as it is. New entries stay on this device until you turn syncing on again in your profile; the copy then comes back too.",
+      "erase": "Delete it in the account too",
+      "eraseHint": "The copy in your account is removed and syncing is then off. Other devices ask you before they upload their data again. Devices with an older app do not ask.",
+      "sure": "This deletes the profiles, measurements, diary, sessions, decisions, meals and shared check-ins of your account on the server. It cannot be undone. You delete the encrypted second copy of your health data in the health section.",
+      "eraseYes": "Yes, delete in the account",
+      "fetch": "Bring it back from the account",
+      "fetchHint": "Everything in your account comes back to this device."
     }
   }
 }

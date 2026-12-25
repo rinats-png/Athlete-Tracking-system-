@@ -456,6 +456,8 @@ test('B löscht alle eigenen Daten, dann sein Konto: der Platz von A bleibt', as
   await page.getByRole('button', { name: 'Alle Daten löschen', exact: true }).click()
   await page.getByRole('button', { name: 'Ja, löschen' }).click()
   await expect.poll(async () => JSON.stringify(await storeOf(page)) ?? '').not.toContain('Tomke')
+  // Die Frage, was mit der Kopie im Konto geschieht; ohne Antwort geht es hier nicht weiter.
+  await page.getByTestId('restore-fetch').click()
   await page.waitForTimeout(1_000)
   expect(Object.keys(await slots(page))).toContain(`parked:${USER}`)
   await context.route('**/functions/v1/delete-account', (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' }))

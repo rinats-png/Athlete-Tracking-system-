@@ -9070,7 +9070,7 @@
     "dropDone": "La copie du serveur est supprimée.",
     "dropTeam": "Impossible tant qu’une équipe travaille avec ces données.",
     "dropFailed": "Cela n'a pas fonctionné. Réessaie.",
-    "dropConfirm": "Sont supprimés du serveur les profils, mesures, journal, séances, décisions, check-ins partagés et repas de ton compte. La synchronisation est désactivée. Tout reste sur cet appareil. La seconde copie chiffrée de tes données de santé se supprime dans la rubrique santé. Les autres appareils encore synchronisés enverront à nouveau leurs données ; désactive d’abord la synchronisation là-bas."
+    "dropConfirm": "Sont supprimés du serveur les profils, mesures, journal, séances, décisions, check-ins partagés et repas de ton compte. La synchronisation est désactivée. Tout reste sur cet appareil. La seconde copie chiffrée de tes données de santé se supprime dans la rubrique santé. Les autres appareils te demandent avant de renvoyer leurs données. Les appareils avec une ancienne version de l’app ne demandent pas ; désactive d’abord la synchronisation là-bas."
   },
   "history": {
     "title": "Historique",
@@ -9466,6 +9466,28 @@
       "note": {
         "not_own_store": "Le partage n’est pas possible tant que tu travailles avec les données de ton équipe. Le check-in est enregistré, mais pas partagé."
       }
+    }
+  },
+  "askFirst": {
+    "upload": {
+      "title": "Renvoyer ces données vers ton compte ?",
+      "body": "Tes données dans le compte sont supprimées ; cet appareil garde encore un état antérieur. La synchronisation est en pause jusqu’à ta réponse : ce que tu saisis ici reste uniquement sur cet appareil.",
+      "sure": "Tout ce qui se trouve sur cet appareil sera supprimé. Exporte d’abord ce que tu veux garder. Ensuite, cet appareil se synchronise à nouveau avec ton compte.",
+      "yes": "Oui, renvoyer",
+      "drop": "Supprimer ici aussi",
+      "dropYes": "Oui, supprimer ici"
+    },
+    "restore": {
+      "title": "Tout est supprimé sur cet appareil",
+      "body": "Une copie peut encore se trouver dans ton compte. Sans ta réponse, rien n’en revient sur cet appareil.",
+      "empty": "Continuer à vide",
+      "emptyHint": "La synchronisation est ensuite désactivée. La copie dans le compte reste telle quelle. Les nouvelles saisies restent sur cet appareil jusqu’à ce que tu réactives la synchronisation dans le profil ; la copie revient alors aussi.",
+      "erase": "Supprimer aussi dans le compte",
+      "eraseHint": "La copie dans le compte disparaît et la synchronisation est ensuite désactivée. Les autres appareils te demandent avant de renvoyer leurs données. Les appareils avec une ancienne version de l’app ne demandent pas.",
+      "sure": "Sont supprimés sur le serveur : profils, mesures, journal, séances, décisions, repas et check-ins partagés de ton compte. C’est irréversible. Tu supprimes la seconde copie chiffrée de tes données de santé dans l’espace santé.",
+      "eraseYes": "Oui, supprimer dans le compte",
+      "fetch": "Récupérer depuis le compte",
+      "fetchHint": "Tout ce qui se trouve dans le compte revient sur cet appareil."
     }
   }
 }

@@ -135,6 +135,16 @@ export function onSyncStateChange(listener: () => void): () => void {
 /** Letzter gemeinsamer Stand je Datensatz; Aufbau und Zugriff in `syncBase.ts`. */
 export const BASE_KEY = 'kydon.sync.base.v1'
 
+/** War dieser Bestand schon einmal mit einem Konto abgeglichen? Vor {@link forgetSharedState} zu fragen. */
+export function hasSynced(): boolean {
+  try {
+    const { lastSyncedAt, legacy } = readSyncState()
+    return lastSyncedAt != null || legacy != null || localStorage.getItem(BASE_KEY) != null
+  } catch {
+    return false
+  }
+}
+
 /**
  * Den gemeinsamen Stand vergessen.
  *

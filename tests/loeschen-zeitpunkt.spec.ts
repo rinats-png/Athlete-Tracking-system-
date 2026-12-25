@@ -21,7 +21,15 @@ const leeren = (server: FakeServer) => {
   server.purgedThrough = 1_000_000
 }
 
-test('das zweite Gerät war beim Löschen offline: es behält alles und bringt es zurück', async ({ browser }) => {
+/** Bis zur Antwort bleibt hier alles, und dort liegt nichts (Betreiberentscheid 25.12.2026). Dann: «Ja, wieder hochladen». */
+async function hochladen(page: Page, server: FakeServer, vorher: number) {
+  await expect(page.getByTestId('upload-question')).toBeVisible({ timeout: 30_000 })
+  await page.waitForTimeout(3_000)
+  expect([await stand(page), server.documents.length, server.series.length]).toEqual([vorher, 0, 0])
+  await page.getByTestId('upload-yes').click()
+}
+
+test('das zweite Gerät war beim Löschen offline: es behält alles, fragt und bringt es erst auf Antwort zurück', async ({ browser }) => {
   const { server, a, b } = await zwei(browser)
   const vorher = await stand(b.page)
   const zeilen = [server.documents.length, server.series.length]
@@ -30,22 +38,22 @@ test('das zweite Gerät war beim Löschen offline: es behält alles und bringt e
   server.deletedAt = '2030-01-01T00:00:00Z'
   await a.page.close()
   await b.context.setOffline(false)
-  await syncRun(b.page, '/profil')
-  await b.page.waitForTimeout(3_000)
-  expect([await stand(b.page), server.documents.length, server.series.length]).toEqual([vorher, ...zeilen])
+  await b.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await hochladen(b.page, server, vorher)
+  await expect.poll(async () => [await stand(b.page), server.documents.length, server.series.length], { timeout: 30_000 }).toEqual([vorher, ...zeilen])
   expect(await b.page.evaluate(() => localStorage.getItem('kydon.sync.enabled'))).not.toBe('off')
 })
 
-test('das auslösende Gerät: nach dem Zeitpunkt wird hochgeladen, nichts entfernt; die alte Einwilligung gilt nicht mehr', async ({ browser }) => {
+test('das auslösende Gerät: nach dem Zeitpunkt wird gefragt, dann hochgeladen, nichts entfernt; die alte Einwilligung gilt nicht mehr', async ({ browser }) => {
   const { server, a } = await zwei(browser)
   const vorher = await stand(a.page)
   await a.page.evaluate((id) => localStorage.setItem(`kydon.ai.consent.v1:${id}`, JSON.stringify({ state: 'granted', version: 1 })), USER)
   leeren(server)
   server.deletedAt = '2030-01-02T00:00:00Z'
-  await syncRun(a.page, '/profil')
-  await a.page.waitForTimeout(3_000)
+  await a.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await hochladen(a.page, server, vorher)
+  await expect.poll(() => server.documents.length, { timeout: 30_000 }).toBeGreaterThan(0)
   expect(await stand(a.page)).toBe(vorher)
-  expect(server.documents.length).toBeGreaterThan(0)
   expect(await a.page.evaluate((id) => localStorage.getItem(`kydon.ai.consent.v1:${id}`), USER)).toBeNull()
 })
 

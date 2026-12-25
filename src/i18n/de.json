@@ -1150,7 +1150,8 @@
     "bringBack": "Hierher zurückholen",
     "take": "Übernehmen",
     "drop": "Verwerfen",
-    "later": "Später entscheiden"
+    "later": "Später entscheiden",
+    "askFirst": "Deine Daten im Konto sind gelöscht, auf diesem Gerät liegen sie noch. Von selbst wird nichts davon wieder hochgeladen. Entscheide, was damit geschieht."
   },
   "quickStart": {
     "title": "Sofort los — ohne Plan",

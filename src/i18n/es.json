@@ -1150,7 +1150,8 @@
     "bringBack": "Recuperar en este dispositivo",
     "take": "Adoptar",
     "drop": "Descartar",
-    "later": "Decidir más tarde"
+    "later": "Decidir más tarde",
+    "askFirst": "Tus datos en la cuenta se han eliminado, pero siguen en este dispositivo. Nada se vuelve a subir por sí solo. Decide qué hacer con ellos."
   },
   "quickStart": {
     "title": "Empieza ya — sin plan",

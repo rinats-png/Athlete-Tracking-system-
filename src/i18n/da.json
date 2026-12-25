@@ -1150,7 +1150,8 @@
     "bringBack": "Hent tilbage hertil",
     "take": "Overtag",
     "drop": "Kassér",
-    "later": "Beslut senere"
+    "later": "Beslut senere",
+    "askFirst": "Dine data i kontoen er slettet, men ligger stadig på denne enhed. Intet uploades igen af sig selv. Beslut, hvad der skal ske med dem."
   },
   "quickStart": {
     "title": "Kom i gang nu — uden plan",

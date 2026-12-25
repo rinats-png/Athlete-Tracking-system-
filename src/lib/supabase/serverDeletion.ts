@@ -6,9 +6,10 @@
  * Funktion (PGRST202) bleibt alles beim Vermerk `app_metadata.data_deleted`.
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { AI_CONSENT_KEY, aiConsentKey, forgetSharedState, readSyncOwner } from './syncState'
+import { AI_CONSENT_KEY, aiConsentKey, forgetSharedState, hasSynced, readSyncOwner, readSyncState } from './syncState'
 import { readSensitiveConsent, writeSensitiveConsent } from '@/lib/sensitiveConsent'
 import { storedUser } from './session'
+import { askFirst } from './askFirst'
 
 const KEY = 'kydon.data.deletedAt.v1'
 let missing = false
@@ -54,7 +55,7 @@ function dropConsents(user: string): void {
  * der Lauf dafür später noch einmal, hielte er eine Löschung dazwischen für bekannt und leerte das Gerät. `stamp: null`:
  * Ohne Migration B sagt erst die Anmeldung etwas; dann fragt der Lauf selbst.
  */
-export async function heedServerDeletion(supabase: SupabaseClient): Promise<{ stamp: string | null } | null> {
+export async function heedServerDeletion(supabase: SupabaseClient, holdsData: () => boolean): Promise<{ stamp: string | null } | null> {
   const user = storedUser()?.id
   const owner = readSyncOwner()
   if (!user || (owner && owner !== user)) return { stamp: null }
@@ -66,6 +67,10 @@ export async function heedServerDeletion(supabase: SupabaseClient): Promise<{ st
   if (!seen.fresh || seen.at == null) return known
   // Ist das Konto noch gesperrt, ruht der Abgleich und der Zeitpunkt bleibt neu: erst entscheidet ein Mensch.
   if ((await supabase.rpc('my_account_deletion')).data === true) return null
+  // Hier liegt noch, was dort gelöscht wurde: Von selbst geht es nicht wieder hinauf. Im Bestand eines Teams ist es nicht das
+  // eigene, und was nie abgeglichen war, stand dort nie.
+  const pool = readSyncState().pool
+  if ((pool == null || pool === user) && hasSynced() && holdsData() && !askFirst(user, 'server')) return null
   forgetSharedState()
   dropConsents(user)
   try {

@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { askFirst, askingFirst } from './askFirst'
 import { syncEnabled } from './syncPreference'
 import { deletionStamp, heedServerDeletion } from './serverDeletion'
 import { REFUSED, asRun, getSupabase, runStopped, versionRefusals } from './client'
@@ -139,10 +140,13 @@ export interface SyncReport {
    * `update_required`: der Server nimmt von dieser App-Fassung nichts mehr an.
    * Hier bleibt alles vorgemerkt und geht nach dem Aktualisieren hinaus.
    *
+   * `ask_first`: nach einer Löschung ist offen, ob dieses Gerät hochladen oder
+   * holen soll (`askFirst.ts`). Bis zur Antwort geschieht beides nicht.
+   *
    * `held`: ein anderes Fenster hält den Abgleich seit über zwei Minuten. Hier
    * wurde nichts gesendet und nichts geholt.
    */
-  reason: null | 'held' | 'update_required' | 'offline' | 'not_signed_in' | 'newer_version' | 'other_account' | 'unreadable' | 'storage_full' | 'unknown'
+  reason: null | 'ask_first' | 'held' | 'update_required' | 'offline' | 'not_signed_in' | 'newer_version' | 'other_account' | 'unreadable' | 'storage_full' | 'unknown'
   /** Der Bestand hat gewechselt (Team beigetreten oder verlassen). */
   poolSwitched?: boolean
 }
@@ -264,12 +268,16 @@ export async function syncOnce(target: SyncTarget): Promise<SyncReport> {
   return withSyncLock(() => asRun(async (): Promise<SyncReport> => {
     // Wer auf die Sperre gewartet hat, während gelöscht wurde, findet den Abgleich ausgeschaltet vor.
     if (!syncEnabled()) return fail('unknown')
+    if (askingFirst()) return fail('ask_first')
     const client = await getSupabase()
     const before = versionRefusals()
     // Auch diese erste Frage kann an einer zu alten Fassung scheitern: dann gehört das gesagt.
-    const seen = client ? await heedServerDeletion(client) : { stamp: null }
+    const seen = client ? await heedServerDeletion(client, () => target.read().athletes.some((a) => !isBlankPlaceholder(a) && !isDemoOnly(a))) : { stamp: null }
     if (!seen) return fail(versionRefusals() > before ? 'update_required' : 'unknown')
+    if (askingFirst()) return fail('ask_first')
     const report = await syncUnlocked(target, seen.stamp)
+    // Erst der Lauf selbst sah, dass das Konto geleert ist.
+    if (askingFirst()) return fail('ask_first')
     // Wen das Konto nicht mehr hat, von dem bleiben auch keine Gesundheitszeilen. Misslingt es, dann beim nächsten Mal.
     if (report.reason == null) await clearGonePeople(target.read).catch(() => false)
     // Eine Abweisung sieht an ihrer Stelle aus wie ein Serverfehler oder eine abgelaufene Anmeldung.
@@ -834,7 +842,8 @@ class Run {
   /**
    * Das eigene Konto ist geleert: Ein Athlet, den es eben noch hatte, fehlt ohne Grabstein. Eine gelöschte Person steht
    * dort 90 Tage als gelöscht; nur wer länger weg war, trifft auf ihr geräumtes Fehlen. Alles andere ist die Löschung der
-   * Daten oder ein Verlust auf dem Server, und beides leert kein Gerät: Es vergisst den gemeinsamen Stand und behält alles.
+   * Daten oder ein Verlust auf dem Server, und beides leert kein Gerät: Es vergisst den gemeinsamen Stand, behält alles und
+   * fragt, ehe es etwas davon wieder hochlädt (`askFirst.ts`).
    *
    * Der Stand der Löschungen (`stampNow`) allein genügt nicht: Ohne Migration B folgt der Vermerk erst NACH dem Löschen.
    */
@@ -897,6 +906,8 @@ class Run {
     // Ebenso nach einer Löschung der eigenen Daten auf einem anderen Gerät: erst der nächste Lauf vergleicht wieder.
     if (this.uid === this.me && (await this.stampNow()) !== this.stamp) throw new Interrupted()
     if (this.wiped(heads)) {
+      // Zuerst die Frage: Ohne sie lüde der nächste Lauf alles wieder hoch.
+      if (!askFirst(this.me, 'server')) throw new StorageFull()
       forgetSharedState()
       throw new Superseded()
     }

@@ -88,7 +88,8 @@ import { continueBlock, isRecordedCompletion, planDayFor, putBlock } from '@/dom
 import { markDeletions } from '@/domain/syncRecords'
 import { trackDays } from '@/domain/trackDays'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restoreApply'
-import { adoptOwnership, claimStore, foreignHere, forgetQuarantine, forgetSharedState, leaveDeletions, markAthleteDeleted, noteDemo, onSyncStateChange, ownerPrint, readSyncOwner, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
+import { answeredFirst, askFirst, askingFirst } from '@/lib/supabase/askFirst'
+import { adoptOwnership, claimStore, foreignHere, forgetQuarantine, forgetSharedState, hasSynced, leaveDeletions, markAthleteDeleted, noteDemo, onSyncStateChange, ownerPrint, readSyncOwner, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
 import { olderEntries } from '@/lib/supabase/syncBase'
 import { storedUser } from '@/lib/supabase/session'
 import { copiesOfOthers, dropUnsent, forgetUnsent, readUnsent, setAside, slotsOf } from './unsent'
@@ -2105,12 +2106,17 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
         } else {
           // Zuerst: ein Abgleich, der gerade läuft — auch in einem anderen Tab —,
           // hielte den leeren Bestand sonst für lauter gelöschte Angaben. Das
-          // Gerät ist leer, das Konto nicht: der nächste Abgleich holt es wieder.
+          // Gerät ist leer, das Konto nicht.
+          const synced = hasSynced()
           forgetSharedState()
           const owner = readSyncOwner()
           if (owner) {
             rememberWithdrawals(before, owner)
             leaveDeletions(owner, before)
+            // Von selbst kommt nichts zurück: erst sagt jemand, was mit der Kopie im Konto geschieht. Ist sie es, die schon
+            // gelöscht ist, war das hier die Antwort.
+            if (askingFirst(owner) === 'server') answeredFirst(owner)
+            else if (synced) askFirst(owner, 'device')
           }
           // Nur mit dem eigenen Bestand: Meldungen und angefangene Gruppentests eines anderen Kontos gehören ihm.
           forgetReports()

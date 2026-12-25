@@ -9070,7 +9070,7 @@
     "dropDone": "De serverkopie is verwijderd.",
     "dropTeam": "Dat kan niet zolang een team met deze gegevens werkt.",
     "dropFailed": "Dat is niet gelukt. Probeer het opnieuw.",
-    "dropConfirm": "Van de server verwijderd worden de profielen, metingen, het dagboek, sessies, beslissingen, gedeelde check-ins en maaltijden van je account. De synchronisatie wordt uitgeschakeld. Op dit apparaat blijft alles staan. De versleutelde tweede kopie van je gezondheidsgegevens verwijder je in het gezondheidsonderdeel. Andere apparaten die nog synchroniseren, uploaden hun gegevens opnieuw; schakel het daar eerst uit."
+    "dropConfirm": "Van de server verwijderd worden de profielen, metingen, het dagboek, sessies, beslissingen, gedeelde check-ins en maaltijden van je account. De synchronisatie wordt uitgeschakeld. Op dit apparaat blijft alles staan. De versleutelde tweede kopie van je gezondheidsgegevens verwijder je in het gezondheidsonderdeel. Andere apparaten vragen het je voordat ze hun gegevens weer uploaden. Apparaten met een oudere app vragen niets; schakel het daar eerst uit."
   },
   "history": {
     "title": "Historie",
@@ -9466,6 +9466,28 @@
       "note": {
         "not_own_store": "Delen kan niet zolang je met de gegevens van je team werkt. De check-in is opgeslagen, maar wordt niet gedeeld."
       }
+    }
+  },
+  "askFirst": {
+    "upload": {
+      "title": "Deze gegevens weer naar je account uploaden?",
+      "body": "Je gegevens in het account zijn verwijderd; op dit apparaat staat nog een eerdere stand. Tot je antwoordt, is de synchronisatie gepauzeerd: wat je hier invoert, blijft alleen op dit apparaat.",
+      "sure": "Alles op dit apparaat wordt verwijderd. Exporteer eerst wat je wilt bewaren. Daarna synchroniseert dit apparaat weer met je account.",
+      "yes": "Ja, weer uploaden",
+      "drop": "Ook hier verwijderen",
+      "dropYes": "Ja, hier verwijderen"
+    },
+    "restore": {
+      "title": "Op dit apparaat is alles verwijderd",
+      "body": "In je account kan nog een kopie staan. Zonder je antwoord komt daar niets van terug op dit apparaat.",
+      "empty": "Leeg verdergaan",
+      "emptyHint": "De synchronisatie staat daarna uit. De kopie in het account blijft zoals die is. Nieuwe invoer blijft op dit apparaat tot je de synchronisatie in je profiel weer inschakelt; dan komt ook de kopie terug.",
+      "erase": "Ook in het account verwijderen",
+      "eraseHint": "De kopie in het account verdwijnt en de synchronisatie staat daarna uit. Andere apparaten vragen het je voordat ze hun gegevens weer uploaden. Apparaten met een oudere app vragen niets.",
+      "sure": "Op de server worden profielen, meetwaarden, dagboek, trainingen, beslissingen, maaltijden en gedeelde check-ins van je account verwijderd. Dit kan niet ongedaan worden gemaakt. De versleutelde tweede kopie van je gezondheidsgegevens verwijder je in het gezondheidsgedeelte.",
+      "eraseYes": "Ja, in het account verwijderen",
+      "fetch": "Terughalen uit het account",
+      "fetchHint": "Alles wat in het account staat, komt weer op dit apparaat."
     }
   }
 }

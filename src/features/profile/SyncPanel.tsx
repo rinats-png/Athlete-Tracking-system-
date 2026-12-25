@@ -10,7 +10,9 @@ import { currentUser } from '@/lib/supabase/auth'
 import { countPending, onSyncStateChange, readConflicts, readSyncState, resolveConflict, SyncHeld, syncOnce, takeBackDeletion, waitingForOwner, type SyncReport } from '@/lib/supabase/sync'
 import type { Choice, Conflict } from '@/domain/syncMerge'
 import { dropServerCopy } from '@/lib/supabase/serverCopy'
+import { useAskingFirst } from '@/features/shared/useAskingFirst'
 import { UnsentCopies } from './UnsentCopies'
+import { UploadQuestion } from './UploadQuestion'
 import { ConflictList } from './ConflictList'
 import { SyncAfterDelete } from '@/features/shared/SyncAfterDelete'
 import { deletionOpen } from '@/lib/supabase/deletionNote'
@@ -56,6 +58,7 @@ export function SyncPanel() {
   const pending = useMemo(() => countPending(store), [store, state])
   const [removal, setRemoval] = useState(removalOpen)
   const [confirming, setConfirming] = useState(false)
+  const asking = useAskingFirst()
   const dialog = useRef<HTMLDialogElement>(null)
   const [dropping, setDropping] = useState<'ask' | 'ok' | 'team' | 'failed' | null>(null)
 
@@ -196,6 +199,8 @@ export function SyncPanel() {
           <p className="rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-ink-secondary" data-testid="sync-foreign" role="status">
             {t('syncAttention.otherAccount')}
           </p>
+        ) : asking === 'server' ? (
+          <UploadQuestion onUpload={() => void run()} />
         ) : (
           <>
             <p className="font-medium" role="status" data-testid="sync-status" data-state={status} data-pending={pending}>

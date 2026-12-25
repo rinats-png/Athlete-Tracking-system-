@@ -9070,7 +9070,7 @@
     "dropDone": "Kopien på serveren er slettet.",
     "dropTeam": "Det kan ikke lade sig gøre, så længe et team arbejder med disse data.",
     "dropFailed": "Det lykkedes ikke. Prøv igen.",
-    "dropConfirm": "Profiler, målinger, dagbog, træningspas, beslutninger, delte check-ins og måltider i din konto slettes på serveren. Synkroniseringen slås fra. På denne enhed bliver alt. Den krypterede andenkopi af dine sundhedsoplysninger sletter du i sundhedsområdet. Andre enheder, der stadig synkroniserer, uploader deres data igen; slå det fra der først."
+    "dropConfirm": "Profiler, målinger, dagbog, træningspas, beslutninger, delte check-ins og måltider i din konto slettes på serveren. Synkroniseringen slås fra. På denne enhed bliver alt. Den krypterede andenkopi af dine sundhedsoplysninger sletter du i sundhedsområdet. Andre enheder spørger dig, før de uploader deres data igen. Enheder med en ældre app spørger ikke; slå det fra der først."
   },
   "history": {
     "title": "Historik",
@@ -9466,6 +9466,28 @@
       "note": {
         "not_own_store": "Du kan ikke dele, mens du arbejder med dit teams data. Check-in er gemt, men deles ikke."
       }
+    }
+  },
+  "askFirst": {
+    "upload": {
+      "title": "Uploade disse data til kontoen igen?",
+      "body": "Dine data i kontoen er slettet; på denne enhed ligger der stadig en tidligere version. Synkroniseringen er sat på pause, indtil du svarer: Det, du indtaster her, bliver kun på denne enhed.",
+      "sure": "Alt på denne enhed bliver slettet. Eksportér først det, du vil beholde. Derefter synkroniserer enheden med din konto igen.",
+      "yes": "Ja, upload igen",
+      "drop": "Slet også her",
+      "dropYes": "Ja, slet her"
+    },
+    "restore": {
+      "title": "Alt på denne enhed er slettet",
+      "body": "Der kan stadig ligge en kopi i din konto. Uden dit svar kommer intet af den tilbage til denne enhed.",
+      "empty": "Fortsæt tomt",
+      "emptyHint": "Synkroniseringen er derefter slået fra. Kopien i kontoen bliver, som den er. Nyt bliver på denne enhed, indtil du slår synkroniseringen til igen i profilen; så kommer kopien også tilbage.",
+      "erase": "Slet også i kontoen",
+      "eraseHint": "Kopien i kontoen forsvinder, og synkroniseringen er derefter slået fra. Andre enheder spørger dig, før de uploader deres data igen. Enheder med en ældre app spørger ikke.",
+      "sure": "Profiler, måleværdier, dagbog, træningspas, beslutninger, måltider og delte check-ins i din konto slettes på serveren. Det kan ikke fortrydes. Den krypterede andenkopi af dine sundhedsoplysninger sletter du i sundhedsdelen.",
+      "eraseYes": "Ja, slet i kontoen",
+      "fetch": "Hent tilbage fra kontoen",
+      "fetchHint": "Alt, hvad der ligger i kontoen, kommer tilbage til denne enhed."
     }
   }
 }

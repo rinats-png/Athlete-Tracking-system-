@@ -1150,7 +1150,8 @@
     "bringBack": "Hämta tillbaka hit",
     "take": "Använd den",
     "drop": "Förkasta",
-    "later": "Bestäm senare"
+    "later": "Bestäm senare",
+    "askFirst": "Dina data i kontot är raderade men finns kvar på den här enheten. Inget laddas upp igen av sig självt. Bestäm vad som ska hända med dem."
   },
   "quickStart": {
     "title": "Kör direkt — utan plan",

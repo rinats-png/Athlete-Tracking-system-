@@ -9070,7 +9070,7 @@
     "dropDone": "Kopian på servern är raderad.",
     "dropTeam": "Det går inte så länge ett team arbetar med de här uppgifterna.",
     "dropFailed": "Det gick inte. Försök igen.",
-    "dropConfirm": "Profiler, mätvärden, dagbok, pass, beslut, delade incheckningar och måltider i ditt konto raderas på servern. Synkroniseringen stängs av. På den här enheten finns allt kvar. Den krypterade andrakopian av dina hälsouppgifter raderar du i hälsoområdet. Andra enheter som fortfarande synkroniserar laddar upp sina data igen; stäng av det där först."
+    "dropConfirm": "Profiler, mätvärden, dagbok, pass, beslut, delade incheckningar och måltider i ditt konto raderas på servern. Synkroniseringen stängs av. På den här enheten finns allt kvar. Den krypterade andrakopian av dina hälsouppgifter raderar du i hälsoområdet. Andra enheter frågar dig innan de laddar upp sina data igen. Enheter med en äldre app frågar inte; stäng av det där först."
   },
   "history": {
     "title": "Historik",
@@ -9466,6 +9466,28 @@
       "note": {
         "not_own_store": "Det går inte att dela medan du arbetar med ditt teams data. Incheckningen är sparad men delas inte."
       }
+    }
+  },
+  "askFirst": {
+    "upload": {
+      "title": "Ladda upp de här uppgifterna till kontot igen?",
+      "body": "Dina data i kontot är raderade; på den här enheten finns fortfarande en tidigare version. Synkroniseringen pausas tills du svarar: det du anger här stannar bara på den här enheten.",
+      "sure": "Allt på den här enheten raderas. Exportera först det du vill behålla. Därefter synkroniserar enheten med ditt konto igen.",
+      "yes": "Ja, ladda upp igen",
+      "drop": "Radera här också",
+      "dropYes": "Ja, radera här"
+    },
+    "restore": {
+      "title": "Allt på den här enheten är raderat",
+      "body": "I ditt konto kan det finnas en kopia kvar. Utan ditt svar kommer inget av den tillbaka till den här enheten.",
+      "empty": "Fortsätt tomt",
+      "emptyHint": "Synkroniseringen är sedan avstängd. Kopian i kontot förblir som den är. Nytt stannar på den här enheten tills du slår på synkroniseringen igen i profilen; då kommer även kopian tillbaka.",
+      "erase": "Radera i kontot också",
+      "eraseHint": "Kopian i kontot försvinner och synkroniseringen är sedan avstängd. Andra enheter frågar dig innan de laddar upp sina data igen. Enheter med en äldre app frågar inte.",
+      "sure": "Profiler, mätvärden, dagbok, pass, beslut, måltider och delade incheckningar i ditt konto raderas på servern. Det går inte att ångra. Den krypterade andrakopian av dina hälsouppgifter raderar du i hälsodelen.",
+      "eraseYes": "Ja, radera i kontot",
+      "fetch": "Hämta tillbaka från kontot",
+      "fetchHint": "Allt som finns i kontot kommer tillbaka till den här enheten."
     }
   }
 }

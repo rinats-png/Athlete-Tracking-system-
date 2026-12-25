@@ -3,12 +3,12 @@ import { grantConsent } from '../src/domain/health'
 import { deriveKey, newSalt } from '../src/lib/health/crypto'
 import type { StoredLabEntry } from '../src/lib/store/localStore'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
-import { filledStore } from './syncServer'
+import { filledStore, USER } from './syncServer'
 
 /**
  * L1c: Während ein Gerät abgleicht, löscht ein anderes alle Daten des Kontos, und das Anmeldekonto bleibt stehen
- * (halbe Löschung). Die Löschung steht der Reihe nach vor jeder Anfrage des Laufs. Das Gerät leert sich nie, und
- * nach «Konto weiter nutzen» bringt es alles zurück.
+ * (halbe Löschung). Die Löschung steht der Reihe nach vor jeder Anfrage des Laufs. Das Gerät leert sich nie. Wieder
+ * hinauf geht erst etwas, wenn jemand am Gerät zugestimmt hat (Betreiberentscheid 25.12.2026, `askFirst.ts`).
  */
 async function paar(ohneB: boolean) {
   const server = new KernServer()
@@ -27,10 +27,14 @@ const leere = (server: KernServer) => {
   server.health = []
   if (!server.ohneB) server.deletedAt = '2030-01-01T00:00:00Z'
 }
+const FRAGE = `kydon.sync.askFirst.v1:${USER}`
+const frage = (g: Geraet) => g.speicher.getItem(FRAGE)
+/** «Ja, wieder hochladen». */
+const zugestimmt = (g: Geraet) => g.speicher.removeItem(FRAGE)
 const bild = (g: Geraet) => g.data.athletes.map((x) => ({ ...x, deletions: [], tage: null }))
 
 for (const ohneB of [false, true])
-  test(`halb gelöscht, während ein Gerät liest (${ohneB ? 'ohne' : 'mit'} Migration B): es behält alles und bringt es zurück`, async () => {
+  test(`halb gelöscht, während ein Gerät liest (${ohneB ? 'ohne' : 'mit'} Migration B): es behält alles, fragt und bringt es auf Antwort zurück`, async () => {
     const leer: string[] = []
     let ende = false
     let traf = 0
@@ -53,6 +57,13 @@ for (const ohneB of [false, true])
       traf += 1
       if (JSON.stringify(bild(b)) !== JSON.stringify(vorher)) leer.push(`vor Anfrage ${bei}: gleich`)
       for (let i = 0; i < 3; i++) await b.sync()
+      // Traf es erst nach dem letzten Lesen, lud der Lauf selbst noch hinauf, was er schon vorhatte; danach geht nichts mehr von selbst.
+      const oben = server.documents.length
+      if (frage(b) !== 'server') leer.push(`vor Anfrage ${bei}: keine Frage`)
+      for (let i = 0; i < 2; i++) await b.sync()
+      if (server.documents.length !== oben) leer.push(`vor Anfrage ${bei}: ohne Antwort hochgeladen`)
+      zugestimmt(b)
+      for (let i = 0; i < 3; i++) await b.sync()
       if (JSON.stringify(bild(b)) !== JSON.stringify(vorher)) leer.push(`vor Anfrage ${bei}: danach`)
       if (server.documents.filter((d) => !d.deleted_at).length !== 1 || b.conflicts.length > 0) leer.push(`vor Anfrage ${bei}: im Konto ${server.documents.length}, Fragen ${b.conflicts.length}`)
     }
@@ -60,11 +71,15 @@ for (const ohneB of [false, true])
     expect(leer).toEqual([])
   })
 
-test('schon vor dem Lauf geleert, ohne jeden Vermerk: das Gerät behält alles', async () => {
+test('schon vor dem Lauf geleert, ohne jeden Vermerk: das Gerät behält alles und lädt erst auf Antwort hoch', async () => {
   const { server, b } = await paar(true)
   const vorher = bild(b)
   leere(server)
   for (let i = 0; i < 3; i++) await b.sync()
+  expect(bild(b)).toEqual(vorher)
+  expect([server.documents.length, server.series.length, frage(b)]).toEqual([0, 0, 'server'])
+  zugestimmt(b)
+  for (let i = 0; i < 2; i++) await b.sync()
   expect(bild(b)).toEqual(vorher)
   expect(server.documents).toHaveLength(1)
 })
@@ -105,6 +120,12 @@ for (const zuerst of ['Dokumente', 'Gesundheit'] as const)
     expect(b.athlete('athlete-1')!.health.labs).toHaveLength(1)
     leere(server)
     if (zuerst === 'Gesundheit') await b.syncHealth(key)
+    await b.sync()
+    // Auch der Gesundheitsabgleich lädt nichts mehr hoch, solange die Frage offen ist.
+    const vorAntwort = server.health.length
+    await b.syncHealth(key)
+    expect([frage(b), server.health.length]).toEqual(['server', vorAntwort])
+    zugestimmt(b)
     for (let i = 0; i < 3; i++) {
       await b.sync()
       await b.syncHealth(key)

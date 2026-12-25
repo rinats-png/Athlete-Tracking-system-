@@ -1150,7 +1150,8 @@
     "bringBack": "Bring back to this device",
     "take": "Use it",
     "drop": "Discard",
-    "later": "Decide later"
+    "later": "Decide later",
+    "askFirst": "Your data in the account has been deleted, but it is still on this device. None of it is uploaded again by itself. Decide what should happen to it."
   },
   "quickStart": {
     "title": "Go now — no plan needed",

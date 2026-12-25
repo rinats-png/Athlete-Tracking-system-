@@ -9070,7 +9070,7 @@
     "dropDone": "Der Serverstand ist gelöscht.",
     "dropTeam": "Das geht nicht, solange ein Team mit diesem Bestand arbeitet.",
     "dropFailed": "Das hat nicht geklappt. Versuch es noch einmal.",
-    "dropConfirm": "Gelöscht werden Profile, Messwerte, Tagebuch, Einheiten, Entscheidungen, Mahlzeiten und geteilte Check-ins deines Kontos auf dem Server. Die Synchronisierung wird ausgeschaltet. Auf diesem Gerät bleibt alles. Die verschlüsselte Zweitschrift deiner Gesundheitsangaben löschst du im Gesundheitsbereich. Andere Geräte, auf denen der Abgleich noch an ist, laden ihren Stand wieder hoch; schalte ihn dort zuerst aus."
+    "dropConfirm": "Gelöscht werden Profile, Messwerte, Tagebuch, Einheiten, Entscheidungen, Mahlzeiten und geteilte Check-ins deines Kontos auf dem Server. Die Synchronisierung wird ausgeschaltet. Auf diesem Gerät bleibt alles. Die verschlüsselte Zweitschrift deiner Gesundheitsangaben löschst du im Gesundheitsbereich. Andere Geräte fragen dich, bevor sie ihren Stand wieder hochladen. Geräte mit einer älteren App fragen nicht; schalte den Abgleich dort zuerst aus."
   },
   "history": {
     "title": "Verlauf",
@@ -9466,6 +9466,28 @@
       "note": {
         "not_own_store": "Das Teilen geht nicht, solange du im Bestand deines Teams arbeitest. Der Check-in ist gespeichert, geteilt wird er nicht."
       }
+    }
+  },
+  "askFirst": {
+    "upload": {
+      "title": "Diese Daten wieder ins Konto hochladen?",
+      "body": "Im Konto sind deine Daten gelöscht, auf diesem Gerät liegt noch ein Stand von vorher. Bis du antwortest, ruht der Abgleich: Was du hier einträgst, bleibt nur auf diesem Gerät.",
+      "sure": "Alles, was auf diesem Gerät liegt, wird gelöscht. Sichere vorher, was du behalten willst. Danach gleicht dieses Gerät wieder mit deinem Konto ab.",
+      "yes": "Ja, wieder hochladen",
+      "drop": "Auch hier löschen",
+      "dropYes": "Ja, hier löschen"
+    },
+    "restore": {
+      "title": "Auf diesem Gerät ist alles gelöscht",
+      "body": "In deinem Konto kann noch eine Kopie liegen. Ohne deine Antwort kommt nichts davon auf dieses Gerät zurück.",
+      "empty": "Leer weitermachen",
+      "emptyHint": "Der Abgleich ist danach aus. Die Kopie im Konto bleibt, wie sie ist. Neues bleibt auf diesem Gerät, bis du den Abgleich im Profil wieder einschaltest; dann kommt auch die Kopie zurück.",
+      "erase": "Auch im Konto löschen",
+      "eraseHint": "Die Kopie im Konto verschwindet, der Abgleich ist danach aus. Andere Geräte fragen dich, bevor sie ihren Stand wieder hochladen. Geräte mit einer älteren App fragen nicht.",
+      "sure": "Gelöscht werden Profile, Messwerte, Tagebuch, Einheiten, Entscheidungen, Mahlzeiten und geteilte Check-ins deines Kontos auf dem Server. Das lässt sich nicht rückgängig machen. Die verschlüsselte Zweitschrift deiner Gesundheitsangaben löschst du im Gesundheitsbereich.",
+      "eraseYes": "Ja, im Konto löschen",
+      "fetch": "Aus dem Konto zurückholen",
+      "fetchHint": "Alles, was im Konto liegt, kommt wieder auf dieses Gerät."
     }
   }
 }

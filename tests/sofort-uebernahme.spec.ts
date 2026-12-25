@@ -341,7 +341,7 @@ test.describe('«Serverstand löschen»', () => {
     expect(server.documents.length).toBe(0)
   })
 
-  test('ein zweites Gerät hält das geleerte Konto nicht für gelöscht: Es behält alles', async () => {
+  test('ein zweites Gerät hält das geleerte Konto nicht für gelöscht: Es behält alles und fragt', async () => {
     const { server, g } = await konto(ada())
     const b = await Geraet.neu(server, null)
     b.k.claimStore(USER)
@@ -349,6 +349,8 @@ test.describe('«Serverstand löschen»', () => {
     expect(await g.k.dropServerCopy()).toBe('ok')
     for (let i = 0; i < 2; i++) await b.sync()
     expect(b.athlete('athlete-1')!.workouts.map((w) => w.id).sort()).toEqual(['w-1', 'w-2'])
+    // Und es lädt nichts davon hoch, ehe jemand geantwortet hat (`askFirst.ts`).
+    expect([(await b.sync()).reason, server.documents.length, server.series.length]).toEqual(['ask_first', 0, 0])
   })
 
   test('im Team, vor fremdem Bestand und ohne Netz geschieht nichts', async () => {

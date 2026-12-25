@@ -4,7 +4,7 @@ import { isBlankPlaceholder } from '@/lib/store/placeholder'
 import { readSyncState } from '@/lib/supabase/syncState'
 
 /**
- * Holt einen unterbrochenen Bestandswechsel nach.
+ * Holt einen unterbrochenen Bestandswechsel nach, oder nach «Alle Daten löschen» auf Wunsch die Kopie aus dem Konto.
  *
  * Beim Wechsel (Beitritt zu einem Team, Austritt) räumt das Gerät zuerst und
  * holt dann. Wird die App dazwischen geschlossen, liegt nur der leere

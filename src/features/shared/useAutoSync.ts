@@ -1,3 +1,4 @@
+import { askingFirst, onAskFirst } from '@/lib/supabase/askFirst'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { isSupabaseConfigured } from '@/lib/supabase/client'
@@ -24,7 +25,7 @@ import { onSyncStateChange, readSyncState, storeIsForeign } from '@/lib/supabase
  * Zurück kommt, was der Mensch wissen muss — und nur das. Ein fehlendes Netz
  * ist kein Hinweis wert, es ist der Normalfall in der Halle.
  */
-export type SyncAttention = null | 'signedOut' | 'conflict' | 'otherAccount' | 'unreadable' | 'newerVersion' | 'updateRequired' | 'storageFull' | 'held' | 'plans' | 'unsent' | 'unsentDeleted'
+export type SyncAttention = null | 'signedOut' | 'conflict' | 'otherAccount' | 'unreadable' | 'newerVersion' | 'updateRequired' | 'storageFull' | 'held' | 'askFirst' | 'plans' | 'unsent' | 'unsentDeleted'
 
 /** Was zuletzt gesichert wurde: ein gewechselter Bestand oder ein anderswo gelöschter Athlet. */
 function unsentKind(): 'unsent' | 'unsentDeleted' | null {
@@ -75,9 +76,20 @@ export function useAutoSync(): SyncAttention {
     [],
   )
 
+  const [rechecked, setRechecked] = useState(0)
+  // Gefragt wird auch ohne Netz; nach der Antwort läuft der Abgleich gleich an.
+  useEffect(() => {
+    const look = () => {
+      const asking = askingFirst() === 'server'
+      setAttention((now) => (asking ? 'askFirst' : now === 'askFirst' ? null : now))
+      if (!asking) setRechecked((n) => n + 1)
+    }
+    if (askingFirst() === 'server') setAttention('askFirst')
+    return onAskFirst(look)
+  }, [])
+
   useEffect(() => onSyncPreferenceChange(() => setEnabled(syncEnabled())), [])
   // Nach «Konto weiter nutzen» wieder anlaufen.
-  const [rechecked, setRechecked] = useState(0)
   useEffect(() => {
     const again = () => setRechecked((n) => n + 1)
     window.addEventListener('kydon.deletion.pending', again)
@@ -108,6 +120,7 @@ export function useAutoSync(): SyncAttention {
       else if (report.reason === 'newer_version') setAttention('newerVersion')
       else if (report.reason === 'update_required') setAttention('updateRequired')
       else if (report.reason === 'unreadable') setAttention('unreadable')
+      else if (report.reason === 'ask_first') setAttention('askFirst')
       // `ok` ist bei einem Konflikt falsch — der Lauf ist trotzdem durch, und
       // genau dann muss der Hinweis erscheinen.
       else if (report.reason == null) setAttention(report.conflicts.length > 0 ? 'conflict' : null)

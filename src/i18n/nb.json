@@ -1150,7 +1150,8 @@
     "bringBack": "Hent tilbake hit",
     "take": "Bruk den",
     "drop": "Forkast",
-    "later": "Bestem senere"
+    "later": "Bestem senere",
+    "askFirst": "Dataene dine i kontoen er slettet, men ligger fortsatt på denne enheten. Ingenting lastes opp igjen av seg selv. Bestem hva som skal skje med dem."
   },
   "quickStart": {
     "title": "Kom i gang nå — uten plan",

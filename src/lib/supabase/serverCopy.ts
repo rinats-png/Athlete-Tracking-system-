@@ -12,7 +12,7 @@ import { forgetSharedState, readSyncState, writeSyncState } from './syncState'
  * Nur der eigene Bestand, und nicht, solange ein Team damit arbeitet: Dort
  * stehen auch die Eintragungen anderer. Ein zweites Gerät, das noch abgleicht,
  * hält ein geleertes Konto nicht für «dort gelöscht» (`wiped` in `sync.ts`): Es
- * behält alles und lädt seinen Stand wieder hoch. Das sagt der Text davor.
+ * behält alles und fragt, ehe es seinen Stand wieder hochlädt (`askFirst.ts`).
  */
 export async function dropServerCopy(): Promise<'ok' | 'team' | 'failed'> {
   try {

@@ -3,6 +3,7 @@ import { getSupabase } from './client'
 import { halfDeleted } from './deletionNote'
 import { storedUser } from './session'
 import { foreignHere } from './syncState'
+import { askingFirst } from './askFirst'
 
 /**
  * Das Tor für alles, was dieses Gerät neben dem Abgleich an den Dienst schreibt.
@@ -49,7 +50,8 @@ export type Closed = { ok: false; reason: 'unavailable' | 'not_signed_in' | 'for
 export function mayLeave(carries: Carries, userId = storedUser()?.id): boolean {
   if (storedUser()?.id !== userId) return false
   const foreign = foreignHere()
-  return carries === 'store' ? foreign == null : foreign !== 'window'
+  // Im Konto gelöscht, hier noch da: nichts davon geht hinauf, ehe jemand geantwortet hat.
+  return carries === 'store' ? foreign == null && askingFirst(userId) !== 'server' : foreign !== 'window'
 }
 
 /** Schreiben für dieses Konto, unmittelbar vor jeder Anfrage geprüft. Für Wege, die ihr Konto schon kennen; sonst `outgoing`. */

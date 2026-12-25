@@ -9070,7 +9070,7 @@
     "dropDone": "La copia del servidor está borrada.",
     "dropTeam": "No es posible mientras un equipo trabaje con estos datos.",
     "dropFailed": "No ha funcionado. Inténtalo de nuevo.",
-    "dropConfirm": "Se borran del servidor los perfiles, mediciones, diario, sesiones, decisiones, check-ins compartidos y comidas de tu cuenta. La sincronización se desactiva. En este dispositivo se queda todo. La segunda copia cifrada de tus datos de salud se elimina en la sección de salud. Otros dispositivos que sigan sincronizando volverán a subir sus datos; desactívala primero allí."
+    "dropConfirm": "Se borran del servidor los perfiles, mediciones, diario, sesiones, decisiones, check-ins compartidos y comidas de tu cuenta. La sincronización se desactiva. En este dispositivo se queda todo. La segunda copia cifrada de tus datos de salud se elimina en la sección de salud. Los demás dispositivos te preguntan antes de volver a subir sus datos. Los dispositivos con una app anterior no preguntan; desactívala primero allí."
   },
   "history": {
     "title": "Historial",
@@ -9466,6 +9466,28 @@
       "note": {
         "not_own_store": "No se puede compartir mientras trabajas con los datos de tu equipo. El check-in está guardado, pero no se comparte."
       }
+    }
+  },
+  "askFirst": {
+    "upload": {
+      "title": "¿Volver a subir estos datos a tu cuenta?",
+      "body": "Tus datos en la cuenta se han eliminado; este dispositivo aún guarda un estado anterior. La sincronización queda en pausa hasta que respondas: lo que registres aquí se queda solo en este dispositivo.",
+      "sure": "Se eliminará todo lo que hay en este dispositivo. Exporta antes lo que quieras conservar. Después, este dispositivo vuelve a sincronizarse con tu cuenta.",
+      "yes": "Sí, volver a subir",
+      "drop": "Eliminar también aquí",
+      "dropYes": "Sí, eliminar aquí"
+    },
+    "restore": {
+      "title": "Todo se ha eliminado en este dispositivo",
+      "body": "Puede que en tu cuenta quede una copia. Sin tu respuesta, nada de ella vuelve a este dispositivo.",
+      "empty": "Continuar vacío",
+      "emptyHint": "La sincronización queda desactivada. La copia de la cuenta se queda como está. Lo nuevo permanece en este dispositivo hasta que vuelvas a activar la sincronización en el perfil; entonces también vuelve la copia.",
+      "erase": "Eliminar también en la cuenta",
+      "eraseHint": "La copia de la cuenta desaparece y la sincronización queda desactivada. Los demás dispositivos te preguntan antes de volver a subir sus datos. Los dispositivos con una app anterior no preguntan.",
+      "sure": "Se eliminan del servidor los perfiles, mediciones, diario, sesiones, decisiones, comidas y check-ins compartidos de tu cuenta. No se puede deshacer. La segunda copia cifrada de tus datos de salud se elimina en el área de salud.",
+      "eraseYes": "Sí, eliminar en la cuenta",
+      "fetch": "Recuperar de la cuenta",
+      "fetchHint": "Todo lo que hay en la cuenta vuelve a este dispositivo."
     }
   }
 }

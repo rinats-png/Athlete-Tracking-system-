@@ -2,6 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useRef, useState, type Componen
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { applyPendingUpdate } from '@/lib/pwaUpdate'
 import { AppShell } from '@/routes/AppShell'
+import { useAskingFirst } from '@/features/shared/useAskingFirst'
 import { WindowCover } from '@/features/shared/WindowCover'
 import { AthleteToday } from '@/features/today/AthleteToday'
 import { ResumeSync } from '@/features/onboarding/ResumeSync'
@@ -36,6 +37,9 @@ const LEGAL_ROUTES: Record<string, 'ImprintScreen' | 'PrivacyScreen' | 'TermsScr
 
 const OwnerQuestion = lazy(() =>
   Promise.all([import('@/features/auth/OwnerQuestion'), loadExtra()]).then(([m]) => ({ default: m.OwnerQuestion })),
+)
+const RestoreQuestion = lazy(() =>
+  Promise.all([import('@/features/auth/RestoreQuestion'), loadExtra()]).then(([m]) => ({ default: m.RestoreQuestion })),
 )
 const WelcomeScreen = lazy(() =>
   Promise.all([import('@/features/auth/WelcomeScreen'), loadExtra()]).then(([m]) => ({ default: m.WelcomeScreen })),
@@ -363,6 +367,8 @@ export default function App() {
   })
   /** Ein Bestand ohne Konto: erst die Antwort, dann der Platz (`lib/store/unowned.ts`). */
   const [unowned, setUnowned] = useState<string | null>(null)
+  /** Nach «Alle Daten löschen»: erst die Antwort, dann holt der Abgleich etwas aus dem Konto. */
+  const askingFirst = useAskingFirst()
   const inside = account != null && (hasStoredSession() || sessionLost())
   useEffect(() => {
     if (!inside || !unsettled || unowned) return
@@ -449,6 +455,14 @@ export default function App() {
     )
   }
   if (unsettled) return <div aria-busy="true" data-testid="settling" className="min-h-dvh" />
+
+  if (askingFirst === 'device' && mode !== 'demo') {
+    return (
+      <ChunkBoundary><Suspense fallback={null}>
+        <RestoreQuestion />
+      </Suspense></ChunkBoundary>
+    )
+  }
 
   // 4. Welcher Bestand: der eigene oder der Beispielsatz.
   if (!mode) {

@@ -96,6 +96,9 @@ test('Ohne gemeinsamen Stand, und im eigenen Konto steht unter der Kennung jeman
     await lauf(b)
     for (const d of server.documents) d.person_uid = null
     await lauf(a)
+    // Nach der Löschung fragt A zuerst (`askFirst.ts`); hier antwortet jemand «wieder hochladen».
+    a.speicher.removeItem(`kydon.sync.askFirst.v1:${USER}`)
+    await lauf(a)
     expect([wer, a.data.athletes.length], wer).toEqual([wer, wer === 'dieselbe' ? 1 : 2])
   }
 })

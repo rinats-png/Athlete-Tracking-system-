@@ -255,7 +255,9 @@ test.describe('Mitten im Abgleich geleert', () => {
     gate.release()
     await page.waitForTimeout(5_000)
     expect(there()).toEqual(before)
-    // Der nächste Lauf holt den Bestand wieder, wie angekündigt.
+    // Von selbst kommt nichts zurück; auf Wunsch holt der nächste Lauf den Bestand wieder (Betreiberentscheid 25.12.2026).
+    expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1') ?? '')).not.toContain('Ada')
+    await page.getByTestId('restore-fetch').click()
     await setKeys(page, { 'kydon.data.v1': JSON.stringify(blankStore()) })
     await settle(page)
     expect([(await athlete(page)).name, height(await athlete(page))]).toEqual(['Ada', 184])

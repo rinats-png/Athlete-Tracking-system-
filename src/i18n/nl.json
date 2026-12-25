@@ -1150,7 +1150,8 @@
     "bringBack": "Terughalen naar dit apparaat",
     "take": "Overnemen",
     "drop": "Verwerpen",
-    "later": "Later beslissen"
+    "later": "Later beslissen",
+    "askFirst": "Je gegevens in het account zijn verwijderd, maar staan nog op dit apparaat. Niets daarvan wordt vanzelf opnieuw geüpload. Beslis wat ermee gebeurt."
   },
   "quickStart": {
     "title": "Meteen beginnen — zonder plan",
