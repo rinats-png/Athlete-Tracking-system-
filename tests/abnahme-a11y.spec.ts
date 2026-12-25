@@ -862,6 +862,8 @@ test('Nach Seitenwechsel steht der Fokus nicht im Nichts und der Wechsel wird an
   await link.focus()
   await page.keyboard.press('Enter')
   await page.waitForURL(/\/tests\/.+/)
+  // Die neue Seite steht wirklich da: Lädt sie noch, hält der alte Verweis den Fokus, und der Mangel sähe behoben aus.
+  await page.locator('#ergebnis-erfassen').waitFor({ state: 'attached' })
   await lade(page, null)
   expect(await page.evaluate(() => document.activeElement !== document.body)).toBe(true)
 })

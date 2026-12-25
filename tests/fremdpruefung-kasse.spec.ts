@@ -240,11 +240,13 @@ test.describe('Fremdprüfung Kasse', () => {
     expect(f.db.map((r) => [r.stripe_subscription_id, r.status])).toEqual([['sub_b', 'active']])
   })
 
-  test('K10: Konto löschen, während zwei Kassen offen sind und die zweite 503 gibt: nichts gelöscht, der zweite Versuch genügt', async () => {
+  test('K10: Konto löschen, während zwei Kassen offen sind und die zweite 503 gibt: das Konto bleibt, die Antwort sagt es, der zweite Versuch genügt', async () => {
     const f = await run('delete-account', { subs: [sub('sub_1', 'active')], rows: [row('sub_1', 'active')], customers: ['cus_1'], down: 'POST checkout/sessions/cs_2/expire', downStatus: 503 })
     for (const id of ['cs_1', 'cs_2']) f.sessions.set(id, { id, status: 'open', created: 1, customer: 'cus_1', metadata: { user_id: 'u1', product: 'athlete_plus' } })
-    expect((await remove(f.serve)).status).toBe(502)
-    expect([f.state.deleted, f.status()]).toEqual([false, { sub_1: 'active' }])
+    // Seit dem Serverschutz gehen die Daten vor dem Abo: Das Anmeldekonto bleibt und mit ihm der Weg zum zweiten Anlauf.
+    const erste = await remove(f.serve)
+    expect([erste.status, await erste.json()]).toEqual([502, { error: 'auth_delete_failed', billing: 'cancel_failed', data_deleted: true }])
+    expect([f.state.deleted, f.status()]).toEqual([true, { sub_1: 'active' }])
     f.online()
     expect((await remove(f.serve)).status).toBe(200)
     expect([f.state.deleted, f.status(), offen(f.sessions)]).toEqual([true, { sub_1: 'canceled' }, []])

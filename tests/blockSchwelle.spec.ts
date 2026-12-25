@@ -168,15 +168,16 @@ const SPRACHEN = {
 test('Texte in allen 8 Sprachen: eigene Regel gekennzeichnet, keine Plateau-Meldung, kein «unverändert»', () => {
   for (const [l, marke] of Object.entries(SPRACHEN)) {
     const read = (f: string) => JSON.parse(readFileSync(new URL(`../src/i18n/${f}`, import.meta.url), 'utf8'))
-    const [base, extra] = [read(`${l}.json`), read(`${l}.extra.json`)]
-    expect(base.training.best.why, l).toContain(marke)
-    expect(base.training.best.block.within_noise, l).toBeTruthy()
-    expect(base.training.best.block.unchanged, l).toBeUndefined()
-    expect(base.cockpit.signals.plateau, l).toBeUndefined()
+    // Welcher Bereich im Startpaket liegt, ist Sache der Paketgrösse: Geprüft wird, was die App daraus zusammensetzt.
+    const alle = { ...read(`${l}.json`), ...read(`${l}.extra.json`) }
+    expect(alle.training.best.why, l).toContain(marke)
+    expect(alle.training.best.block.within_noise, l).toBeTruthy()
+    expect(alle.training.best.block.unchanged, l).toBeUndefined()
+    expect(alle.cockpit.signals.plateau, l).toBeUndefined()
     // Der Anlass bleibt: gespeicherte Entscheidungen tragen ihn.
-    expect(base.cockpit.triggers.plateau, l).toBeTruthy()
-    expect(extra.hints.rule.strength_plateau, l).toBeUndefined()
-    expect(extra.hints.why.e1rm_flat_two_blocks, l).toBeUndefined()
+    expect(alle.cockpit.triggers.plateau, l).toBeTruthy()
+    expect(alle.hints.rule.strength_plateau, l).toBeUndefined()
+    expect(alle.hints.why.e1rm_flat_two_blocks, l).toBeUndefined()
   }
 })
 
