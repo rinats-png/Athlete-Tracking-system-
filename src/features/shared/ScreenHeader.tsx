@@ -18,6 +18,7 @@ import { cn } from '@/lib/utils'
 export function ScreenHeader({
   eyebrow,
   title,
+  sub,
   intro,
   introLink,
   action,
@@ -27,6 +28,8 @@ export function ScreenHeader({
 }: {
   eyebrow: string
   title: string
+  /** Kurze Angabe unter dem Titel, etwa das Messgerät. */
+  sub?: string
   intro?: string
   /** Weg weiter, unter der Einleitung im selben Blatt. */
   introLink?: { to: string; label: string }
@@ -42,7 +45,7 @@ export function ScreenHeader({
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   return (
-    <header className={cn('mb-5 flex flex-wrap items-center justify-between gap-3', className)} data-testid={image ? 'screen-hero' : undefined}>
+    <header className={cn('mb-[19px] flex flex-wrap items-center justify-between gap-3', className)} data-testid={image ? 'screen-hero' : undefined}>
       {art}
       {image && <img {...pictureProps(image, 56)} alt="" decoding="async" className="size-[56px] shrink-0 rounded-[var(--radius-md)] bg-surface-sunken object-cover shadow-[var(--elev-1)]" data-testid="screen-thumb" />}
       <div className="min-w-0 flex-[1_1_8rem]">
@@ -63,7 +66,8 @@ export function ScreenHeader({
             </button>
           )}
         </div>
-        <h1 className="mt-1 min-w-0 hyphens-auto [overflow-wrap:anywhere] font-display text-[clamp(28px,7.7vw,40px)] leading-[1.1] font-bold"><Umbruch text={title} /></h1>
+        <h1 className="k-h1 mt-[7px] min-w-0 hyphens-auto [overflow-wrap:anywhere]"><Umbruch text={title} /></h1>
+        {sub && <p className="k-text mt-[7px]">{sub}</p>}
       </div>
       {action && <div className="flex w-full shrink-0 flex-wrap gap-2 sm:w-auto">{action}</div>}
       {intro && (

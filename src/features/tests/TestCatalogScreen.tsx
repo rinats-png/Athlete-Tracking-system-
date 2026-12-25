@@ -291,7 +291,7 @@ export function TestCatalogScreen() {
         <div className="min-w-0">
           {/* Suche, Filter und Fähigkeit bleiben beim Scrollen erreichbar. */}
           <div ref={mark} aria-hidden className="scroll-mt-[calc(env(safe-area-inset-top)+64px)] lg:scroll-mt-[77px]" />
-          <div data-testid="tests-filterbar" className={`${stuck ? 'bg-plane' : ''} sticky top-[calc(env(safe-area-inset-top)+64px)] z-10 -mx-5 mb-5 space-y-2 px-5 py-2 sm:-mx-6 sm:px-6 lg:top-[77px] lg:mx-0 lg:px-0 [@media(max-height:560px)]:static`}>
+          <div data-testid="tests-filterbar" className={`${stuck ? 'bg-plane' : ''} sticky top-[calc(env(safe-area-inset-top)+66px)] z-10 -mx-[var(--k-gutter)] mb-5 space-y-2 px-[var(--k-gutter)] py-2 sm:-mx-6 sm:px-6 lg:top-[90px] lg:mx-0 lg:px-0 [@media(max-height:560px)]:static`}>
             <div className="flex items-stretch gap-2">
               <div className="min-w-0 flex-1"><SearchEntry testId="tests-search" /></div>
               <Button variant="outline" className="shrink-0 self-center !px-3.5 lg:hidden" data-testid="catalog-filter-open" aria-haspopup="dialog" aria-label={t('shelf.filter')} onClick={() => setSheet(true)}>

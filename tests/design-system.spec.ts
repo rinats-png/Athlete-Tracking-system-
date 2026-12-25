@@ -17,13 +17,13 @@ const theme = () => readFileSync(new URL('../src/styles/theme.css', import.meta.
 test.describe('Farbwelt der Marke 17B', () => {
   test('Markengrün, helle Gründe und dunkelgrüne Fassung stehen im System', () => {
     const css = theme()
-    for (const hex of ['#16A34A', '#F4F4EF', '#212A25', '#B8F694', '#176A45', '#153D30', '#101813', '#F1F4EF']) {
+    for (const hex of ['#16A34A', '#F4F5EF', '#142B22', '#BAFB87', '#116640', '#10392C', '#0E1915', '#F4F7F0']) {
       expect(css, `${hex} fehlt`).toContain(hex)
     }
   })
 
   test('der Schatten ist grün getönt, keine erfundene Grauabstufung', () => {
-    expect(theme()).toContain('--shadow-hue: 35 52 40')
+    expect(theme()).toContain('--shadow-hue: 20 61 43')
   })
 
   for (const mode of ['light', 'dark'] as const) {
@@ -42,12 +42,12 @@ test.describe('Farbwelt der Marke 17B', () => {
         return out
       })
       if (mode === 'light') {
-        expect(roles.plane).toBe('rgb(244, 244, 239)')
-        expect(roles.ink).toBe('rgb(33, 42, 37)')
+        expect(roles.plane).toBe('rgb(244, 245, 239)')
+        expect(roles.ink).toBe('rgb(20, 43, 34)')
         expect(roles.green).toBe('rgb(22, 163, 74)')
       } else {
-        expect(roles.plane).toBe('rgb(16, 24, 19)')
-        expect(roles.ink).toBe('rgb(241, 244, 239)')
+        expect(roles.plane).toBe('rgb(14, 25, 21)')
+        expect(roles.ink).toBe('rgb(244, 247, 240)')
         expect(roles.green).toBe('rgb(34, 197, 94)')
       }
       expect(roles.body, 'der Grund ist die Fläche des Modus').toBe(roles.plane)
@@ -373,15 +373,14 @@ test('Leiste: jeder Eintrag führt auf seine eigene Adresse, für Athlet und Tra
   }
 })
 
-test.describe('Aktionsfläche als Verlauf', () => {
+test.describe('Aktionsfläche', () => {
   /*
-   * --k-action ist ein Verlauf, keine Farbe. Als background-color gesetzt
-   * (bg-[var(--k-action)]) ist er ungültig und die Fläche durchsichtig — die
-   * gewählte Stufe einer Skala sah dann aus wie keine, im Dunkeln stand
-   * dunkle Schrift auf dunklem Glas.
+   * Die gewählte Stufe einer Skala war einmal durchsichtig (Verlauf als
+   * background-color) und sah aus wie keine. Der Entwurf 17B füllt Aktionen
+   * einfarbig: geprüft wird die tatsächlich gemalte Farbe.
    */
   for (const scheme of ['light', 'dark'] as const) {
-    test(`die gewählte Stufe der Tagebuchskala trägt den Verlauf (${scheme})`, async ({ page }) => {
+    test(`die gewählte Stufe der Tagebuchskala ist gefüllt (${scheme})`, async ({ page }) => {
       await openDemo(page)
       await page.emulateMedia({ colorScheme: scheme })
       await page.evaluate((s) => localStorage.setItem('kydon.theme', s), scheme)
@@ -389,8 +388,8 @@ test.describe('Aktionsfläche als Verlauf', () => {
       const step = page.getByTestId('diary-focus').getByRole('radio', { name: /: 3$/ })
       if ((await step.getAttribute('aria-checked')) !== 'true') await step.click()
       await expect(step).toHaveAttribute('aria-checked', 'true')
-      const bg = await step.evaluate((el) => getComputedStyle(el).backgroundImage)
-      expect(bg).toContain('gradient')
+      // Wartet den Farbübergang ab.
+      await expect(step).toHaveCSS('background-color', scheme === 'light' ? 'rgb(17, 102, 64)' : 'rgb(186, 251, 135)')
     })
   }
 })

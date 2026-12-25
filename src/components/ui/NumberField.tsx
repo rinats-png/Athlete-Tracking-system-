@@ -5,6 +5,7 @@ import type { ValidationIssue } from '@/domain/validation'
 import { toAppLocale } from '@/i18n/locales'
 import { formatInputNumber } from '@/lib/format'
 import { DecimalInput } from './DecimalInput'
+import { FieldCard, fieldInput } from './FieldCard'
 import { FieldHints } from './FieldHints'
 
 /**
@@ -55,17 +56,14 @@ export function NumberField({
 
   return (
     <div className={className}>
-      <label htmlFor={id} className="label-tag">
-        {label}
-        {required && <span aria-hidden> *</span>}
-      </label>
-      <div
-        className={cn(
-          'field-box mt-1.5 flex items-center rounded-[14px] border bg-surface-raised focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-[var(--focus)]',
-        )}
+      <FieldCard
+        label={label}
+        htmlFor={id}
+        required={required}
+        unit={unit}
         // Roter Rahmen erst bei einem eingetragenen Wert: ein noch leeres
         // Pflichtfeld meldet sich durch den Text darunter, nicht als Fehler.
-        data-invalid={(errors.length > 0 && value != null) || unclear || undefined}
+        invalid={(errors.length > 0 && value != null) || unclear}
       >
         <DecimalInput
           id={id}
@@ -81,13 +79,9 @@ export function NumberField({
             onChange(v)
           }}
           readOnly={readOnly}
-          className={cn(
-            'readout h-12 w-full min-w-0 bg-transparent px-3.5 text-[16px] outline-none!',
-            // 16 px verhindert den Auto-Zoom von iOS Safari beim Fokus.
-          )}
+          className={cn('readout', fieldInput)}
         />
-        {unit && <span className="px-3 text-[12px] text-ink-muted">{unit}</span>}
-      </div>
+      </FieldCard>
       {errors.length > 0 || unclear ? (
         // role="alert" statt stiller roter Rahmen: Farbe allein erreicht
         // niemanden, der die Seite vorgelesen bekommt.
