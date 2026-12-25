@@ -31,6 +31,18 @@ Alle früheren Sitzungen haben gesichert und die Arbeit eingestellt. Eine Ausnah
 Sofortkorrektur: genügt «das sind meine Daten» bei unbekannter Herkunft? · Personen-Löschvermerke länger als 90 Tage? ·
 Frist für unentschiedene Eingaben · Löschung bei abgewiesener alter App · Einträge der Trainerin nach Widerruf.
 
+## Stand 24.12. — Serverschutz vor alten Apps (`cloud/serverschutz-alte-apps`)
+
+Migrationsentwurf, nicht eingespielt, nicht abgenommen. Ausführlich in [sprint/SERVERSCHUTZ.md](sprint/SERVERSCHUTZ.md).
+
+| Offen | Wer |
+|---|---|
+| Fremdprüfung sagte Nein; F2–F4 nachgebessert, erneute unabhängige Prüfung offen | Prüfung |
+| F1: nach «Diesen Bestand hochladen» und Aktualisierung geht der neuere Wert ohne Frage verloren (Fehler der neuen App) | Entwicklung (P0-A5) |
+| Löschmerker `20261223230000`: Kennungen über 90 Tage hinaus behalten, ja oder nein? Danach Rechtstexte prüfen | Betreiber |
+| Offene Messungen: SRV-1 mit echten Apps, Gesundheitsschicht, Gleichzeitigkeit | Prüfung |
+| Stufe B erst nach Auslieferung einer App mit Kopf `kydon-schema/<n>` einspielen | Betreiber, Entwicklung |
+
 ## Stand 24.12., 07:00
 
 Letzter Bericht: [sprint/berichte/2026-12-24_1300.md](sprint/berichte/2026-12-24_1300.md).

@@ -26,12 +26,52 @@
 
 // @ts-expect-error — Deno-Modulauflösung.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { mayTakeOverRow, planWebhook, stripeGet, subscriptionState, verifyStripeSignature, type WebhookEvent } from '../_shared/stripe.ts'
+import { accountMark, isEnded, isMissing, isOurs, isRunning, listFor, liveSubscriptions, mayTakeOverRow, planFamily, planWebhook, stripeDelete, stripeGet, stripePost, subscriptionState, verifyStripeSignature, type WebhookEvent, findCustomers } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno-Laufzeit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
 
 const reply = (body: unknown, status: number) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
+
+/** Wurde dieses Konto hier gelöscht? Im Zweifel — auch bei Lesefehler — null. */
+async function deletedHere(admin: ReturnType<typeof createClient>, userId: string): Promise<boolean | null> {
+  const { data, error } = await admin.from('security_events').select('id').eq('event', 'account_deleted').eq('detail->>account', await accountMark(userId)).limit(1)
+  if (error) return null
+  return (data?.length ?? 0) > 0
+}
+
+/**
+ * Bezahlt, aber das Konto gibt es nicht mehr. Erstattet wird nicht von selbst:
+ * Der Fall wird für den Betreiber festgehalten, hier im Protokoll und als
+ * Vermerk bei Stripe. Nur Kennungen von Stripe.
+ */
+async function noteOrphan(admin: { rpc: (name: string, args: Record<string, unknown>) => PromiseLike<{ error: { message: string } | null }> }, detail: Record<string, unknown>) {
+  console.error('stripe-webhook: Zahlung ohne Konto, Erstattung prüfen', JSON.stringify(detail))
+  const { error } = await admin.rpc('log_security_event', { p_event: 'billing_without_account', p_detail: detail })
+  if (error) console.error('stripe-webhook: Protokoll', error.message)
+}
+/**
+ * Zwei laufende Abos derselben Familie (ZK-1): festhalten, damit der Betreiber es klärt. Beendet und erstattet wird
+ * nichts von selbst. Scheitert das Lesen, läuft die Freischaltung trotzdem.
+ */
+async function noteDuplicate(admin: ReturnType<typeof createClient>, subscription: Record<string, unknown>, userId: string | null | undefined, product: string | null | undefined, customer: unknown, secretKey: string) {
+  const family = planFamily(product)
+  if (!family || !userId || isEnded(subscription.status)) return
+  const { data: rows } = await admin.from('entitlements').select('stripe_customer_id').eq('user_id', userId)
+  const customers = [...new Set([customer, ...((rows ?? []) as { stripe_customer_id?: unknown }[]).map((r) => r.stripe_customer_id)].filter((c): c is string => typeof c === 'string' && c !== ''))]
+  const subs = await listFor('subscriptions?status=all', customers, secretKey)
+  if (!subs) return console.error('stripe-webhook: Abos des Kunden nicht lesbar')
+  const ids = liveSubscriptions(subs, userId, family, env).map((s) => s.id).sort()
+  if (ids.length < 2) return
+  const key = ids.join(',')
+  const known = await admin.from('security_events').select('id').eq('event', 'billing_duplicate_subscription').eq('detail->>subscriptions', key).limit(1)
+  if (known.data?.length) return
+  console.error('stripe-webhook: zweites laufendes Abo, bitte klären', key)
+  const { error } = await admin.rpc('log_security_event', { p_event: 'billing_duplicate_subscription', p_detail: { subscriptions: key, customers: customers.join(',') } })
+  if (error) console.error('stripe-webhook: Protokoll', error.message)
+}
+
+const ORPHAN_NOTE = 'KYDON: Konto gelöscht, Erstattung prüfen'
 
 // @ts-expect-error — Deno-Laufzeit.
 Deno.serve(async (req: Request) => {
@@ -78,6 +118,21 @@ Deno.serve(async (req: Request) => {
       billing_interval: plan.interval,
     }
     const { error } = await admin.from('entitlements').upsert(row, { onConflict: 'user_id,product' })
+    // Fremdschlüssel verletzt: dieses Konto gibt es hier nicht.
+    if (error?.code === '23503') {
+      const object = (event.data?.object ?? {}) as Record<string, unknown>
+      const deleted = await deletedHere(admin, plan.userId)
+      if (deleted === null) return reply({ error: 'read_failed' }, 500)
+      const proven = deleted && isOurs(object, env)
+      const intent = typeof object.payment_intent === 'string' ? object.payment_intent : null
+      const secretKey = env('STRIPE_SECRET_KEY')
+      if (proven && intent && secretKey) {
+        const marked = await stripePost(`payment_intents/${encodeURIComponent(intent)}`, secretKey, { 'metadata[kydon]': ORPHAN_NOTE })
+        if (!marked.ok && marked.status !== 404) return reply({ error: 'stripe_unavailable' }, 500)
+      }
+      await noteOrphan(admin, { product: plan.product, customer: plan.customer, payment_intent: intent, proven })
+      return reply({ ok: true, ignored: 'unknown_user' }, 200)
+    }
     if (error) {
       console.error('stripe-webhook: upsert', error.message)
       return reply({ error: 'write_failed' }, 500)
@@ -119,6 +174,29 @@ Deno.serve(async (req: Request) => {
       patch.scheduled_at = null
     }
   }
+  await noteDuplicate(admin, fresh.body, userId, product, customer, secretKey)
+  // Bucht das eingetragene Abo nicht mehr (beendet, unbezahlt, pausiert) und läuft ein zweites derselben Stufe weiter
+  // (bezahlt), geht die Zeile darauf über.
+  if (userId && product && !isRunning(state.status)) {
+    const { data: held } = await admin.from('entitlements').select('id').eq('stripe_subscription_id', plan.subscriptionId).maybeSingle()
+    const family = planFamily(product)
+    if (held && family) {
+      // Alle Kunden dieses Kontos: ein älteres zweites Abo hängt womöglich an einem anderen als das beendete.
+      const { data: rows, error: rowsError } = await admin.from('entitlements').select('stripe_customer_id').eq('user_id', userId)
+      const found = await findCustomers(userId, secretKey)
+      if (rowsError || typeof found === 'number') return reply({ error: 'stripe_unavailable' }, 500)
+      const customers = [...new Set([customer, ...((rows ?? []) as { stripe_customer_id?: unknown }[]).map((r) => r.stripe_customer_id), ...found].filter((c): c is string => typeof c === 'string' && c !== ''))]
+      const subs = await listFor('subscriptions?status=all', customers, secretKey)
+      // 500: Stripe wiederholt, sonst stünde jemand, der zahlt, ohne Zugang da.
+      if (!subs) return reply({ error: 'stripe_unavailable' }, 500)
+      const next = liveSubscriptions(subs, userId, family, env).find((s) => s.id !== plan.subscriptionId && s.metadata?.product === product && isRunning(subscriptionState(s as unknown as Record<string, unknown>).status))
+      if (next) {
+        const { error } = await admin.from('entitlements').update({ ...subscriptionState(next as unknown as Record<string, unknown>).patch, stripe_subscription_id: next.id, stripe_customer_id: subscriptionState(next as unknown as Record<string, unknown>).customer, scheduled_product: null, scheduled_at: null }).eq('stripe_subscription_id', plan.subscriptionId)
+        if (error) return reply({ error: 'write_failed' }, 500)
+        return reply({ ok: true, moved: true }, 200)
+      }
+    }
+  }
   // Zuerst über die Abo-Kennung; ein Abo, das der Webhook noch nicht kennt
   // (erstes Ereignis nach der Kasse), über die Metadaten.
   const { data: updated, error } = await admin.from('entitlements').update(patch).eq('stripe_subscription_id', plan.subscriptionId).select('id')
@@ -139,9 +217,25 @@ Deno.serve(async (req: Request) => {
       { user_id: userId, product, source: 'stripe', stripe_subscription_id: plan.subscriptionId, stripe_customer_id: customer, ...patch },
       { onConflict: 'user_id,product' },
     )
-    // Fremdschlüssel verletzt: den Nutzer gibt es nicht mehr (Konto
-    // gelöscht). Kein Grund für Wiederholungen.
-    if (upsertError?.code === '23503') return reply({ ok: true, ignored: 'unknown_user' }, 200)
+    // Fremdschlüssel verletzt: den Nutzer gibt es hier nicht. Beendet wird nur,
+    // was nachweislich von uns ist UND zu einem hier gelöschten Konto gehört —
+    // sonst buchte es weiter, ohne dass jemand kündigen könnte. Alles andere
+    // wird nur festgehalten.
+    if (upsertError?.code === '23503') {
+      if (!isEnded(fresh.body.status)) {
+        const deleted = await deletedHere(admin, userId)
+        if (deleted === null) return reply({ error: 'read_failed' }, 500)
+        if (!deleted || !isOurs(fresh.body, env)) {
+          await noteOrphan(admin, { product, customer, subscription: plan.subscriptionId, proven: false })
+          return reply({ ok: true, ignored: 'unknown_user' }, 200)
+        }
+        const ended = await stripeDelete(`subscriptions/${encodeURIComponent(plan.subscriptionId)}`, secretKey, { 'cancellation_details[comment]': ORPHAN_NOTE })
+        // 500: Stripe wiederholt das Ereignis, und wir versuchen es wieder.
+        if (!ended.ok && !isMissing(ended)) return reply({ error: 'stripe_unavailable' }, 500)
+        await noteOrphan(admin, { product, customer, subscription: plan.subscriptionId, proven: true })
+      }
+      return reply({ ok: true, ignored: 'unknown_user' }, 200)
+    }
     if (upsertError) {
       console.error('stripe-webhook: upsert', upsertError.message)
       return reply({ error: 'write_failed' }, 500)
