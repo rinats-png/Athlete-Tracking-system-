@@ -40,14 +40,14 @@ export function TestValues({ results, without }: { results: StoredResult[]; with
   if (rows.length === 0) return null
   return (
     <section className="min-w-0" data-testid="perf-values">
-      <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
         <h2 className="section-title">{t('performance.values.title')}</h2>
         <Link to="/verlauf" className="inline-flex min-h-11 items-center text-[14px] font-semibold text-accent-text">{t('performance.links.history')}</Link>
       </div>
       <ul className="panel divide-y divide-line px-4">
         {rows.map(({ result, previous, standing }) => (
           <li key={result.id}>
-            <Link to={`/verlauf/test/${result.testSlug}`} className="block min-w-0 py-2.5">
+            <Link to={`/verlauf/test/${result.testSlug}`} className="block min-w-0 py-2">
               {/* Entwurf 056: kompakt — Kurzname ohne Gerätezusatz, eine Unterzeile, der Wert rechts. */}
               <span className="flex items-center gap-3">
                 <RowThumb image={testThumbImage(result.testSlug)} />

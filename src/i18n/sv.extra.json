@@ -4671,6 +4671,7 @@
     "painUnknown": "KYDON-regel, inte vetenskapligt granskad: Smärtrapporter från andra enheter syns inte här. Öka inte om du har haft ont de senaste 14 dagarna."
   },
   "setlog": {
+    "endUnit": "Avsluta passet",
     "invalid": "{{field}}: endast {{min}} till {{max}}. Inget har ändrats, setet är fortfarande öppet.",
     "missing": "Ett värde saknas ({{field}}). Setet är fortfarande öppet och räknas först när du fyller i det.",
     "title": "Setlogg",

@@ -3,7 +3,8 @@ import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { lockedUnitPath } from '@/domain/selfMadePlan'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Pause, Play, Plus, SkipForward, Square, X } from 'lucide-react'
+import { Pause, Play, Plus, Search, SkipForward, Square, User, X } from 'lucide-react'
+import { BrandMark } from '@/components/kydon/BrandMark'
 import { CLOCK_LIMITS, clockAt, clockCues, clockPhases, countsUp, formatClock, isTapped, legTimes, normalizeClock, parseSteps, tapProgress, totalRounds, type ClockSpec, type ClockState } from '@/domain/workoutClock'
 import { workoutElapsedS } from '@/domain/activeWorkout'
 import { planMode } from '@/domain/planMode'
@@ -23,7 +24,7 @@ import { useTypedNumbers } from './useTypedNumbers'
 import { useWorkoutSession } from './useWorkoutSession'
 import { WorkoutConflict } from './WorkoutConflict'
 import { FinishSheet, type SheetDraft, type ResultField } from './FinishSheet'
-import { HoldButton, LAND_HIDE, LockLayer, Segments, STAGE_SCENE, STAGE_COL, StageBackdrop, type StagePhase, StageChip, StageHeader, StagePortal } from './Stage'
+import { HoldButton, LAND_HIDE, LockLayer, Segments, STAGE_SCENE, STAGE_COL, StageBackdrop, type StagePhase, StageChip, LockButton, STAGE_ICON, StagePortal, StageTotal } from './Stage'
 import { ClockDial, type DialMode } from './ClockDial'
 import { PunchCounter } from './PunchCounter'
 import { ClockFormats, clockPresetIds, FightFields, selectableClockIds } from './ClockFormats'
@@ -460,6 +461,7 @@ export function ClockScreen() {
     value: !next ? t('stage.lastPhase') : next.kind === 'work' && active && countsUp(active) ? null : `${formatClock(next.durationS)}${next.durationS >= 60 ? ' min' : ''}`,
     testId: 'clock-then',
   }
+  const kuerzel = [profileData.profile.firstName, profileData.profile.lastName].map((n) => [...(n?.trim() ?? '')][0] ?? '').join('').toLocaleUpperCase()
   const tapRow = tapped && active && progress && !state?.done && state?.phase?.kind !== 'prep'
   const confirmRow = !!active && (active.openWork || active.kind === 'emom') && working && !!state
   const finishOpen = () => { run.pause(); setFinishing(true) }
@@ -468,11 +470,24 @@ export function ClockScreen() {
     <div data-testid="clock-run" data-phase={state?.done ? 'done' : state?.warn ? 'warn' : state?.phase?.kind} data-paused={paused ? 'true' : 'false'} onPointerDown={() => unlockCues()} className={STAGE_SCENE}>
       <StageBackdrop image={clockImage(data?.preset)} phase={paused ? null : phaseOf(state)} />
       {/* Kopf (A5/A6): ✕, Gesamtzeit oben mittig, Sperre. Ton und Stimme stellt man vor dem Start bzw. unter Mehr → Einstellungen. */}
-      <StageHeader onClose="/plan" closeLabel={t('workout.minimize')} elapsedS={elapsed} totalTestId="clock-elapsed" totalLabel={t('stage.passed')} onLock={() => setLocked(true)} />
+      {/* Entwurf 102: oben die Kopfzeile der App (Marke, Suche, Training, Profil); ✕ und Sperre stehen beim Titel.
+          Ton und Stimme stellt man vor dem Start bzw. unter Mehr → Einstellungen. */}
+      <header className={cn('relative z-10 -mt-2 flex min-h-[58px] shrink-0 flex-wrap items-center justify-between gap-x-2', STAGE_COL, LAND_HIDE)}>
+        <BrandMark size={30} />
+        <div className="ml-auto flex gap-0.5">
+          <Link to="/suche" aria-label={t('search.open')} className="header-orb grid size-[44px] place-items-center rounded-full"><Search size={20} aria-hidden /></Link>
+          <Link to="/plan" aria-label={t('nav.athletePlan')} className="header-orb grid size-[44px] place-items-center rounded-full"><Plus size={20} aria-hidden /></Link>
+          <Link to="/profil" aria-label={t('nav.short.dockProfile')} className="grid size-[44px] place-items-center rounded-full">
+            <span aria-hidden className="grid size-[36px] place-items-center rounded-full bg-[#143D2F] text-[12px] font-bold text-white">{kuerzel || <User size={18} />}</span>
+          </Link>
+        </div>
+      </header>
       <div className={cn('my-auto flex shrink-0 flex-col pt-2', STAGE_COL, clockFormat(data?.preset)?.guard && (resting || paused) && 'kt-guarded')}>
         {/* Abbruchzeichen bleiben die ganze Uhr über stehen: kein Sprung der Tasten zwischen Runde und Pause.
             Im niedrigen Querformat ist nur in Pause und Vorlauf Platz dafür. */}
         {clockFormat(data?.preset)?.guard && !state?.done && <p className={cn('mb-1 shrink-0 text-[12.5px] leading-snug text-ink-secondary', !(resting || paused) && LAND_HIDE)} data-testid="clock-run-stop">{t('prep.warningSigns')} {t('workout.clock.guard.alsoPain')}</p>}
+        <div className="flex flex-wrap items-center justify-between gap-x-3">
+        <div className="min-w-0 flex-[1_1_9rem]">
         <p className="eyebrow">
           {t('stage.kicker')} / {restPhase ? <span data-testid="clock-phase">{phaseLabel}</span> : t(`stage.ph.${kind}`)}
         </p>
@@ -482,15 +497,25 @@ export function ClockScreen() {
             {' '}<span>{t('stage.ofRounds', { total })}</span>
           </> : <span data-testid="clock-phase">{phaseLabel}</span>}
         </h2>
-        <p className={cn('mt-1 line-clamp-2 text-[13px] leading-snug text-ink-secondary hyphens-auto [overflow-wrap:break-word]', clockFormat(data?.preset)?.guard && 'shrink-0', paused && '[@media(max-height:600px)]:hidden', LAND_HIDE)} title={headline}>{headline}</p>
+        </div>
+        <div className="ml-auto flex gap-2 [&>*]:size-[44px]">
+          <LockButton onLock={() => setLocked(true)} />
+          <Link to="/plan" aria-label={t('workout.minimize')} data-testid="clock-close" className={STAGE_ICON}><X size={20} aria-hidden /></Link>
+        </div>
+        </div>
+        {/* Titel und Einordnung in einer Zeile, wenn sie passen (Entwurf 102: ruhiger Kopf). */}
+        <div className="mt-1 flex flex-wrap items-baseline gap-x-3">
+        <p className={cn('line-clamp-2 text-[13px] leading-snug text-ink-secondary hyphens-auto [overflow-wrap:break-word]', clockFormat(data?.preset)?.guard && 'shrink-0', paused && '[@media(max-height:600px)]:hidden', LAND_HIDE)} title={headline}>{headline}</p>
+          <p className={cn('text-[13px] leading-snug text-ink-secondary', LAND_HIDE)}><span data-testid="stage-total-label">{t('stage.passed')}</span> <StageTotal seconds={elapsed} testId="clock-elapsed" compact /></p>
         {/* Einordnung der laufenden Methode: während der Uhr nur der Name (höchstens sechs Bedienelemente), in Pause und am Ende mit Quellen. */}
         {method && (paused || state?.done
           ? <MethodClassInfo name={t(`workout.clock.preset.${data?.preset}`)} method={method} planned={data?.preset === 'intervals' && (fromPlan || !!back)} testId="clock-run-class" className={cn('shrink-0', LAND_HIDE)} />
           : <p className={cn('shrink-0 text-[12.5px] text-ink-muted', LAND_HIDE)} data-testid="clock-run-class">{t(`method.class.${method.klass}`)}</p>)}
+        </div>
         {active && !tapped && (
           <div className={cn('mt-2 flex items-center gap-3 [@media(max-height:600px)]:hidden', LAND_HIDE)}>
             <Segments className="min-w-0 flex-1" total={total} done={state?.done ? total : Math.max(0, (state?.round ?? 1) - 1)} current={state && state.phase?.kind !== 'prep' && !state.done ? state.round - 1 : null} />
-            <p className="ml-auto text-[13px] font-semibold tabular-nums text-ink-secondary" data-testid="clock-chip-round">{Math.min(total, state?.round ?? 0)}/{total}<span className="sr-only"> {t('stage.round')}</span></p>
+            <p className={rounds && state ? 'sr-only' : 'ml-auto text-[13px] font-semibold tabular-nums text-ink-secondary'} data-testid="clock-chip-round">{Math.min(total, state?.round ?? 0)}/{total}<span className="sr-only"> {t('stage.round')}</span></p>
           </div>
         )}
         <div className="mt-2.5 [@media(max-height:600px)]:mt-2">

@@ -205,7 +205,7 @@ img[data-cutout] {
 
 /* --- Wertkarte der laufenden Uhr (ClockDial) ------------------------------ */
 .kt-dial { padding: clamp(14px, 3.2dvh, 28px) 20px clamp(12px, 2.4dvh, 20px); }
-.kt-dial-ring { inline-size: min(100%, 320px, 37dvh); aspect-ratio: 1; container-type: inline-size; }
+.kt-dial-ring { inline-size: min(100%, 264px, 37dvh); aspect-ratio: 1; container-type: inline-size; }
 .kt-dial .k-value.kt-dial-time { font-size: 30cqw; color: var(--k-deep-ink); }
 .kt-dial .k-value.kt-dial-time.text-ink-secondary { color: var(--k-deep-soft); }
 .kt-dial .k-value.kt-dial-long { font-size: 21cqw; }

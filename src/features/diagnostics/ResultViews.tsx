@@ -138,12 +138,16 @@ export function ResultViews({
   const compare = groups[group]
   const range = compare ? shownRank(compare).range : null
 
+  const direction = past.length >= 2
+    ? <>{t(`testDetail.${test.direction}`)} · {scatterLine(t, locale, scatter, result, units)}</>
+    : t(`testDetail.${test.direction}`)
+
   const valueCard = (
     <div data-testid="result-value-card">
-      <div className="deep-card relative p-5 sm:p-6">
+      <div className="deep-card relative px-[18px] pt-4 pb-3 sm:p-6">
         <h2><CardHead name={name} to={`/verlauf/test/${test.slug}`} /></h2>
         {/* Wert und Differenz stehen für sich; ob die Änderung gesichert ist, sagt erst der Satz darunter. */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <p className="readout font-display leading-[0.95] font-bold tracking-[-0.035em] tabular-nums">
             <span className="text-[clamp(44px,13.5vw,56px)] whitespace-nowrap">{number}</span>
             {unit && <> <span className="text-[22px] font-semibold tracking-normal text-[var(--k-deep-soft)]">{unit}</span></>}
@@ -157,26 +161,27 @@ export function ResultViews({
         )}
         {/* Direkt unter dem Wert: der Abstand in Worten, darunter was er bedeutet (Fachlogik). */}
         {previous?.score != null && result.score != null && (
-          <ChangeSentence className="mt-2 text-[15px] leading-snug text-[var(--k-deep-soft)]" slug={result.testSlug} diff={result.score - previous.score} near={previous.score} units={units} since={previous.performedAt} at={result.performedAt} />
+          <ChangeSentence className="mt-1.5 text-[0.75rem] leading-snug text-[var(--k-deep-soft)]" slug={result.testSlug} diff={result.score - previous.score} near={previous.score} units={units} since={previous.performedAt} at={result.performedAt} />
         )}
         {core && (
-          <p key={result.id} className={`mt-1 flex items-start gap-2 text-[16px] leading-snug font-semibold text-balance ${core.celebrate ? 'k-feier' : ''}`} data-testid="result-core" data-key={core.key}>
+          <p key={result.id} className={`mt-0.5 flex items-start gap-2 text-[0.8125rem] leading-snug font-semibold text-balance ${core.celebrate ? 'k-feier' : ''}`} data-testid="result-core" data-key={core.key}>
             {core.celebrate && <Sparkles size={18} aria-hidden className="mt-[2px] shrink-0 text-[var(--k-deep-accent)]" />}
             <span className="min-w-0">{t(`result.core.${core.key}`, core.key === 'conditions' ? { context: a.reliable.reason ?? undefined } : core.key === 'notComparable' && !notAborted(result) ? { context: 'aborted' } : undefined)}</span>
           </p>
         )}
         {core?.key === 'best' && a.reliable.verdict == null && a.reliable.reason !== 'equipment' && a.reliable.reason !== 'attempts' && (
-          <p className="mt-1 text-[14px] leading-snug text-[var(--k-deep-soft)]" data-testid="result-open-day">{t('result.openDay')}</p>
+          <p className="mt-0.5 text-[0.75rem] leading-snug text-[var(--k-deep-soft)]" data-testid="result-open-day">{t('result.openDay')}</p>
         )}
         {past.length >= 2 && (
-          <div className="mt-3">
+          <div className="-mt-1 -mb-1">
             <DeepChart
               testId="development-chart"
               points={past.map((r) => ({ performedAt: r.performedAt, value: (r.score as number) * scale.factor, testSlug: r.testSlug, protocol: r.protocol }))}
               unit={scale.unit}
               locale={locale}
               label={t('development.chart', { test: pick(test.name, locale) })}
-              height={136}
+              height={80}
+              monthDates
               line={a.stage === 'established' ? a.trend?.line?.map((p) => ({ ...p, value: p.value * scale.factor })) : null}
               errorPercent={scatter.percent}
               errorAbsolute={scatter.absolute == null ? null : scatter.absolute * scale.factor}
@@ -186,11 +191,7 @@ export function ResultViews({
         )}
       </div>
       {/* Richtung und Messschwankung: leise unter der Karte. */}
-      <p className="mt-2 px-1 text-[13px] leading-snug text-ink-secondary">
-        {past.length >= 2
-          ? <>{t(`testDetail.${test.direction}`)} · {scatterLine(t, locale, scatter, result, units)}</>
-          : t(`testDetail.${test.direction}`)}
-      </p>
+      <p className="mt-1.5 px-1 text-[0.75rem] leading-snug text-ink-secondary">{direction}</p>
     </div>
   )
 
@@ -199,9 +200,9 @@ export function ResultViews({
   const percent = observed && test.direction === 'higher_is_better' ? observed.changePercent : null
   const SinceIcon = !observed || observed.difference === 0 ? ArrowRight : observed.difference > 0 ? ArrowUpRight : ArrowDownRight
   const since = observed && (
-    <section className="min-w-0 space-y-2" data-testid="result-since">
+    <section className="-mt-1 min-w-0 space-y-2" data-testid="result-since">
       <h2 className="section-title">{t('result.sinceLast')}</h2>
-      <Panel className="p-[18px]">
+      <Panel className="px-[18px] py-3.5">
         <div className="flex items-start justify-between gap-3">
           <p className="readout min-w-0 text-[34px] leading-none font-bold tracking-[-0.03em] whitespace-nowrap tabular-nums">
             {percent != null
@@ -210,16 +211,16 @@ export function ResultViews({
           </p>
           <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-accent-quiet text-accent-text"><SinceIcon size={20} /></span>
         </div>
-        <p className="mt-3 text-[14px] leading-relaxed text-ink-secondary">{t('result.previousWas', { date: new Date(previous!.performedAt).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: previous!.performedAt.slice(0, 4) === result.performedAt.slice(0, 4) ? undefined : 'numeric' }), value: formatResultValue(previous!, locale, units) })}</p>
+        <p className="mt-1.5 text-[0.8125rem] leading-snug text-ink-secondary">{t('result.previousWas', { date: new Date(previous!.performedAt).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: previous!.performedAt.slice(0, 4) === result.performedAt.slice(0, 4) ? undefined : 'numeric' }), value: formatResultValue(previous!, locale, units) })}</p>
       </Panel>
     </section>
   )
   const meaning = observed && (
-    <Panel className="flex items-start gap-3 p-[18px]" data-testid="result-meaning">
+    <Panel className="flex items-start gap-3 px-[18px] py-3.5" data-testid="result-meaning">
       <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-accent-quiet text-accent-text"><ScanLine size={20} /></span>
       <div className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">
-        <h2 className="text-[16px] leading-snug font-bold">{t('result.differenceMeans')}</h2>
-        <p className="mt-1 text-[14px] leading-relaxed text-ink-secondary">
+        <h2 className="text-[0.9375rem] leading-snug font-bold">{t('result.differenceMeans')}</h2>
+        <p className="mt-1 text-[0.75rem] leading-snug text-ink-secondary">
           {verdictSentence(t, { verdict: a.reliable.verdict, reason: a.reliable.reason }, a.reliable.comparedTo === 'average' ? t('result.vsAverage', { count: a.reliable.base!.count }) : t('result.vsPrevious'))}
         </p>
       </div>

@@ -68,7 +68,7 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
 
   return (
     <div data-testid="perf-trend" className="min-w-0">
-      <Link to={`/verlauf/test/${test.slug}`} className="deep-card block min-w-0 p-5">
+      <Link to={`/verlauf/test/${test.slug}`} className="deep-card block min-w-0 px-[18px] pt-4 pb-3">
         <CardHead name={name} />
         <span className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <BigValue result={last} className="text-[clamp(40px,11.5vw,52px)] tracking-[-0.03em]" />

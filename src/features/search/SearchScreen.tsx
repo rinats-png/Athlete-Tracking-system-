@@ -57,6 +57,8 @@ export function SearchScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.key])
   const searched = useDeferredValue(query)
+  // Aus der Diagnostik kommend stehen die Tests zuoberst; sonst die Einheiten.
+  const [testsFirst] = useState(() => (location.state as { zuerst?: string } | null)?.zuerst === 'test')
   const chip = (TRAINING_FOCI as readonly string[]).includes(params.get('ziel') ?? '') ? (params.get('ziel') as TrainingFocus) : null
   const [open, setOpen] = useState<Partial<Record<SearchKind, boolean>>>({})
   const { data } = useAppData()
@@ -108,7 +110,7 @@ export function SearchScreen() {
     else if (query) next.set('q', query)
     if (value) next.set(key, value)
     else next.delete(key)
-    setParams(next, { replace: true, state: { typed: true } })
+    setParams(next, { replace: true, state: { typed: true, zuerst: testsFirst ? 'test' : undefined } })
     setOpen({})
   }
 
@@ -253,7 +255,7 @@ export function SearchScreen() {
 
       {sessionsLoading && <p className="mb-3 text-[13px] text-ink-muted" data-testid="search-loading">{t('search.loadingSessions')}</p>}
 
-      {groups.map((g) => {
+      {(testsFirst ? [...groups].sort((a, b) => Number(b.kind === 'test') - Number(a.kind === 'test')) : groups).map((g) => {
         const shown = open[g.kind] ? g.hits : g.hits.slice(0, PREVIEW)
         return (
           <Panel key={g.kind} className="mb-4" data-testid={`search-group-${g.kind}`}>

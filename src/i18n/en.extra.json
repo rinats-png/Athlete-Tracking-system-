@@ -4671,6 +4671,7 @@
     "painUnknown": "KYDON rule, not scientifically reviewed: Pain reports from other devices are not visible here. Do not increase if you had pain in the last 14 days."
   },
   "setlog": {
+    "endUnit": "End session",
     "invalid": "{{field}}: only {{min}} to {{max}}. Nothing was changed, the set is still open.",
     "missing": "One entry is missing ({{field}}). The set is still open and only counts once you add it.",
     "title": "Set log",

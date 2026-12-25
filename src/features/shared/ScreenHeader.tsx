@@ -60,7 +60,7 @@ export function ScreenHeader({
               aria-label={t('look.info')}
               onClick={() => setOpen(true)}
               data-testid="header-info"
-              className={cn('-my-[13px] inline-flex size-[44px] shrink-0 items-center justify-center rounded-pill', open ? 'text-accent-text' : 'text-ink-muted')}
+              className={cn('relative z-[1] -my-[13px] inline-flex size-[44px] shrink-0 items-center justify-center rounded-pill', open ? 'text-accent-text' : 'text-ink-muted')}
             >
               <Info size={16} aria-hidden />
             </button>

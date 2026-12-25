@@ -587,7 +587,7 @@ main { overflow-wrap: break-word; }
 .label-tag {
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.38;
   letter-spacing: -0.01em;
   color: var(--ink-secondary);
@@ -597,7 +597,7 @@ main { overflow-wrap: break-word; }
 /* Kennung über dem Seitentitel und über Wertkarten (Vorschau 17B):
    gesperrte Versalien, leise grün. */
 .eyebrow {
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 750;
   line-height: 1.3;
   letter-spacing: 0.115em;
@@ -786,7 +786,7 @@ main { overflow-wrap: break-word; }
   padding: 6px 10px; border-radius: var(--radius-pill);
   border: 1px solid rgb(255 255 255 / 0.25); background: rgb(17 35 25 / 0.68);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  color: #fff; font-size: 12px; font-weight: 660; line-height: 1.35; overflow-wrap: anywhere; hyphens: auto;
+  color: #fff; font-size: 0.75rem; font-weight: 660; line-height: 1.35; overflow-wrap: anywhere; hyphens: auto;
 }
 .hero-chip::before { content: ""; width: 6px; height: 6px; flex: none; border-radius: 50%; background: #A1F46B; }
 @media (forced-colors: active) { .hero-chip { border-color: CanvasText; } .hero-chip::before { background: CanvasText; } }
@@ -865,12 +865,14 @@ h2.font-display { letter-spacing: -0.025em; }
 }
 .photo-hero { min-height: 214px; gap: 14px; padding: 18px; border-radius: var(--radius-card); }
 .photo-hero[data-short] { min-height: 156px; }
+/* Niedriger Schirm (320×568): die Titelkarte rückt zusammen, damit darunter noch etwas zu sehen ist. */
+@media (max-height: 600px) { .photo-hero { min-height: 156px; gap: 8px; padding: 14px; } }
 .photo-tile { min-height: 131px; gap: 10px; padding: 14px; border-radius: var(--radius-tile); }
 .photo-hero__img, .photo-tile__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .photo-hero::before, .photo-tile::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--k-photo-shade); }
 .photo-tile::before { background: var(--k-tile-shade); }
-.photo-hero__title { font-size: 1.625rem; font-weight: 690; letter-spacing: -0.038em; line-height: 1.05; text-wrap: balance; }
-.photo-hero[data-short] .photo-hero__title { font-size: 1.4375rem; }
+.photo-hero__title { font-size: min(1.625rem, 12vw); font-weight: 690; letter-spacing: -0.038em; line-height: 1.05; text-wrap: balance; }
+.photo-hero[data-short] .photo-hero__title { font-size: min(1.4375rem, 12vw); }
 .photo-hero__sub { margin-top: 6px; font-size: 0.8125rem; line-height: 1.45; color: var(--k-deep-soft); }
 .photo-orb { display: grid; place-items: center; flex: none; border-radius: 50%; background: rgb(17 35 25 / 0.56); color: #fff; }
 @media (min-width: 640px) and (max-width: 1023px) { .photo-hero:not([data-short]) { min-height: 290px; } }

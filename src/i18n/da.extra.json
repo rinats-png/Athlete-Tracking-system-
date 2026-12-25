@@ -4671,6 +4671,7 @@
     "painUnknown": "KYDON-regel, ikke videnskabeligt efterprøvet: Smertemeldinger fra andre enheder kan ikke ses her. Øg ikke, hvis du har haft smerter de seneste 14 dage."
   },
   "setlog": {
+    "endUnit": "Afslut træningen",
     "invalid": "{{field}}: kun {{min}} til {{max}}. Intet er ændret, sættet er stadig åbent.",
     "missing": "Der mangler en værdi ({{field}}). Sættet er stadig åbent og tæller først, når du udfylder den.",
     "title": "Sætlog",

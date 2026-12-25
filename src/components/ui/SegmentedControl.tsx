@@ -26,7 +26,7 @@ const bahn = 'flex w-full flex-wrap items-stretch rounded-[22px] bg-[var(--segme
 const segment = (on: boolean) =>
   cn(
     // Mindestens 44 px breit: der leere Streifen hält auch «1M» offen. Ein Wort, das allein nicht in die Bahn passt, bricht an der Wortgrenze um.
-    "relative isolate min-h-11 min-w-fit flex-1 basis-0 px-3 py-2 text-[12.5px] leading-[1.3] transition-colors before:absolute before:inset-1 before:-z-10 before:rounded-pill before:content-[''] after:block after:h-0 after:w-5 after:content-[''] lg:text-[14px]",
+    "relative isolate min-h-11 min-w-fit flex-1 basis-0 px-3 py-2 text-[0.78125rem] leading-[1.3] transition-colors before:absolute before:inset-1 before:-z-10 before:rounded-pill before:content-[''] after:block after:h-0 after:w-5 after:content-[''] lg:text-[0.875rem]",
     on
       ? 'font-bold text-[color:var(--segment-on-ink)] before:bg-[var(--segment-on)] before:shadow-[0_1px_6px_rgb(25_55_33/0.07)] forced-colors:before:border-2 forced-colors:before:border-[CanvasText]'
       : 'font-[570] text-ink-secondary hover:text-ink',

@@ -126,7 +126,7 @@ export function CoachToday() {
                   <span className={cn('text-[13px] text-ink-secondary', flagged <= today.priority.length && 'lg:hidden [@media(min-height:1000px)]:hidden')} data-testid="today-priority-count">{t('coachToday.priority.flagged', { count: flagged })}</span>
                 )}
               </div>
-              <Link to="/trainer" className="-my-1.5 inline-flex min-h-11 min-w-11 items-center justify-end text-[14px] font-semibold text-accent-text underline-offset-4 hover:underline">
+              <Link to="/trainer" className="relative z-[1] -my-1.5 inline-flex min-h-11 min-w-11 items-center justify-end text-[14px] font-semibold text-accent-text underline-offset-4 hover:underline">
                 {t('coachToday.priority.all')}
               </Link>
             </div>
@@ -155,7 +155,7 @@ export function CoachToday() {
         <div className="flex min-w-0 flex-col gap-4">
           <section data-testid="today-actions">
             <h2 className="section-title mb-[11px] px-px">{t('coachToday.actions.title')}</h2>
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-2.5">
               <PhotoTile to="/trainer/gruppentest" motiv={motivFuer({ thema: 'gruppentest', ansicht: 'kachel' })} title={t('coachToday.actions.group')} className="max-lg:!min-h-[116px]" />
               <PhotoTile to="/trainer/kiosk" motiv={motivFuer({ thema: 'messstation', ansicht: 'kachel' })} title={t('coachToday.actions.station')} className="max-lg:!min-h-[116px]" />
             </div>

@@ -47,12 +47,12 @@ export function SportHero({ disciplineId, categoryId, chip, title, titleAs: Titl
         {(to || second) && (
           <div className="mt-[11px] flex flex-wrap items-center gap-x-4 gap-y-1">
             {to && go && (
-              <Link to={to} data-testid={goTestId} className="k-action inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-pill px-[15px] py-2 text-[13px] leading-tight font-[690]">
+              <Link to={to} data-testid={goTestId} className="k-action inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-pill px-[15px] py-2 text-[0.8125rem] leading-tight font-[690]">
                 {go}
                 <ArrowRight size={18} aria-hidden className="shrink-0" />
               </Link>
             )}
-            {second && <Link to={second.to} className="inline-flex min-h-11 items-center text-[13px] font-[640] text-ink-secondary underline-offset-4 hover:underline">{second.label}</Link>}
+            {second && <Link to={second.to} className="inline-flex min-h-11 items-center text-[0.8125rem] font-[640] text-ink-secondary underline-offset-4 hover:underline">{second.label}</Link>}
           </div>
         )}
       </div>

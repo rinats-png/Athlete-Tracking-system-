@@ -4671,6 +4671,7 @@
     "painUnknown": "KYDON-Regel, nicht wissenschaftlich geprüft: Schmerzmeldungen von anderen Geräten sind hier nicht sichtbar. Steigere nicht, wenn du in den letzten 14 Tagen Schmerzen hattest."
   },
   "setlog": {
+    "endUnit": "Einheit beenden",
     "invalid": "{{field}}: nur {{min}} bis {{max}}. Nichts wurde geändert, der Satz ist noch offen.",
     "missing": "Eine Angabe fehlt ({{field}}). Der Satz ist noch offen und zählt erst damit.",
     "title": "Satz-Log",

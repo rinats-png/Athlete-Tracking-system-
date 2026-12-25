@@ -4671,6 +4671,7 @@
     "painUnknown": "Regla de KYDON, sin revisión científica: Aquí no se ven los avisos de dolor de otros dispositivos. No aumentes si has tenido dolor en los últimos 14 días."
   },
   "setlog": {
+    "endUnit": "Terminar la sesión",
     "invalid": "{{field}}: solo de {{min}} a {{max}}. No se ha cambiado nada, la serie sigue abierta.",
     "missing": "Falta un dato ({{field}}). La serie sigue abierta y solo cuenta cuando lo añadas.",
     "title": "Registro de series",

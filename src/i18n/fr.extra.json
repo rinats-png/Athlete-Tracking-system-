@@ -4671,6 +4671,7 @@
     "painUnknown": "Règle KYDON, non vérifiée scientifiquement : Les douleurs signalées sur d’autres appareils ne sont pas visibles ici. N’augmente pas si tu as eu des douleurs ces 14 derniers jours."
   },
   "setlog": {
+    "endUnit": "Terminer la séance",
     "invalid": "{{field}} : uniquement de {{min}} à {{max}}. Rien n’a été modifié, la série reste ouverte.",
     "missing": "Il manque une donnée ({{field}}). La série reste ouverte et ne compte qu’avec elle.",
     "title": "Journal des séries",

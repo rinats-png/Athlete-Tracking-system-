@@ -45,6 +45,7 @@ export function TrendChart({
   errorAbsolute = null,
   emphasizeLast = false,
   compareWith = null,
+  monthDates = false,
 }: {
   points: TrendPoint[]
   unit: string
@@ -65,6 +66,8 @@ export function TrendChart({
    * Bezug von «+1,5 kg seit Januar» zu sehen ist.
    */
   compareWith?: string | null
+  /** Achse in der Kurzform «Aug. 25» (Wertkarte); das volle Datum steht an jedem Punkt. */
+  monthDates?: boolean
 }) {
   const { t } = useTranslation()
   const hatch = useHatchId()
@@ -140,7 +143,7 @@ export function TrendChart({
   const room = W - PAD_L - PAD_R
   const short = last > 0 && room < 2 * DATE_W
   const staggered = last > 0 && room < DATE_W + 16
-  const dateText = (at: string) => (short ? new Date(at).toLocaleDateString(locale, { month: '2-digit', year: '2-digit' }) : formatDate(at, locale))
+  const dateText = (at: string) => (monthDates && !short ? new Date(at).toLocaleDateString(locale, { month: 'short', year: '2-digit' }) : short ? new Date(at).toLocaleDateString(locale, { month: '2-digit', year: '2-digit' }) : formatDate(at, locale))
   const dated = new Set([0, last])
   const pair = compareWith == null ? -1 : sorted.findIndex((p) => p.performedAt === compareWith)
   // Der Bezugspunkt geht vor; steht er zu nah am Rand, weicht das Datum des ersten Punkts.
@@ -245,7 +248,7 @@ export function TrendChart({
                 // über die Kante hinaus und wurde abgeschnitten.
                 textAnchor={i === 0 ? 'start' : i === last ? 'end' : x(i) - DATE_W / 2 < PAD_L - 20 ? 'start' : 'middle'}
                 className="readout"
-                fontSize={9}
+                fontSize={monthDates ? 11 : 9}
                 fill="var(--ink-muted)"
               >
                 {dateText(p.performedAt)}

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import { CalendarRange, ChartNoAxesCombined, CircleUserRound, ClipboardCheck, Dumbbell, Ellipsis, House, Layers, ScanLine, Users } from 'lucide-react'
@@ -160,6 +161,28 @@ export function dockKeyForPath(pathname: string, items: readonly NavItem[]): Nav
   return items[0].alsoMatches.some((p) => pathname.startsWith(p)) ? items[0].key : null
 }
 
+const TEXTFELD = 'textarea, input:not([type=checkbox], [type=radio], [type=button], [type=range], [type=file])'
+
+/** Ein Textfeld hat den Fokus und der sichtbare Ausschnitt ist niedrig: Bildschirmtastatur (oder sehr flaches Fenster). */
+function useTippt(): boolean {
+  const [tippt, setTippt] = useState(false)
+  useEffect(() => {
+    // Erst nach dem Fokuswechsel lesen: beim Verlassen steht sonst noch das alte Feld.
+    const pruefe = () => setTimeout(() => setTippt((window.visualViewport?.height ?? window.innerHeight) < 500 && !!document.activeElement?.matches(TEXTFELD)))
+    document.addEventListener('focusin', pruefe)
+    document.addEventListener('focusout', pruefe)
+    window.visualViewport?.addEventListener('resize', pruefe)
+    window.addEventListener('resize', pruefe)
+    return () => {
+      document.removeEventListener('focusin', pruefe)
+      document.removeEventListener('focusout', pruefe)
+      window.visualViewport?.removeEventListener('resize', pruefe)
+      window.removeEventListener('resize', pruefe)
+    }
+  }, [])
+  return tippt
+}
+
 export function BottomNav({
   active,
   onNavigate,
@@ -171,6 +194,8 @@ export function BottomNav({
 }) {
   const { t } = useTranslation()
   const visualInset = useVisualViewportInset()
+  // Offene Tastatur: die Leiste gäbe hier nur Höhe weg, die Feld und Bestätigung brauchen.
+  const tippt = useTippt()
   const { pathname } = useLocation()
   const choose = (key: NavKey) => {
     // Aktiver Reiter: zurück zur Startseite des Bereichs (wie die Kopfzeile),
@@ -202,7 +227,7 @@ export function BottomNav({
             >
               <Icon size={20} strokeWidth={isActive ? 2.4 : 1.85} />
             </span>
-            <span className={cn('max-w-full text-center text-[10px] leading-[1.3] tracking-[-0.02em] hyphens-auto [overflow-wrap:anywhere] min-[390px]:text-[10.5px]', isActive ? 'font-[750] text-accent-text' : 'font-[550] text-ink-muted')}>
+            <span className={cn('max-w-full text-center text-[clamp(10px,0.625rem,13px)] leading-[1.3] tracking-[-0.02em] hyphens-auto [overflow-wrap:anywhere] min-[390px]:text-[clamp(10.5px,0.65625rem,13px)]', isActive ? 'font-[750] text-accent-text' : 'font-[550] text-ink-muted')}>
               {t(`nav.short.${key}`)}
             </span>
           </button>
@@ -211,6 +236,7 @@ export function BottomNav({
   }
   return (
     <nav
+      hidden={tippt}
       aria-label={t('nav.primary')}
       style={visualInset > 0 ? { bottom: visualInset } : undefined}
       data-visual-inset={visualInset || undefined}

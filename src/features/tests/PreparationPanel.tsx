@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
+import { ChevronRight } from 'lucide-react'
 import { IconTile } from '@/components/ui/Row'
 import { cn } from '@/lib/utils'
 import type { TFunction } from 'i18next'
@@ -94,7 +96,7 @@ export function PreparationPanel({ test, measuredOn, part, inGuide = false, rows
         {variantRule && !inGuide && show('purpose') && <div className="px-4 pt-2.5 pb-1 text-[13px] leading-relaxed">{variantRule}</div>}
         {show('purpose') && <Field {...row('purpose')}>{rows?.purposeHead}<span className="block">{purpose}</span>{rows?.purposeTail}</Field>}
         {show('material') && (
-          <Field {...row('material')}>
+          <Field {...row('material')} to={rows?.materialTo}>
             {material.map((line) => (
               <span key={line} className="block">
                 {line}
@@ -104,7 +106,7 @@ export function PreparationPanel({ test, measuredOn, part, inGuide = false, rows
         )}
         {time && show('duration') && (
           <Field {...row('duration')}>
-            <TimeLines time={time} />
+            {rows ? <TimeFold time={time} /> : <TimeLines time={time} />}
           </Field>
         )}
         {timeSpec && show('duration') && (
@@ -174,6 +176,23 @@ function TimeLines({ time }: { time: TimeNeeded }) {
   )
 }
 
+/** Vorbereitungsseite: eine Zeile mit den Teilen neben der Testdauer; Summe und Herkunft klappen auf. */
+function TimeFold({ time }: { time: TimeNeeded }) {
+  const { t } = useTranslation()
+  const kurz = time.parts.filter((p) => p.key !== 'test').map(({ key, span }) => t(`prep.time.part.${key}`, { time: showSpan(span, t) }))
+  return (
+    <details className="group">
+      <summary className="list-none after:absolute after:inset-0 [&::-webkit-details-marker]:hidden">
+        {kurz.length > 0 ? kurz.join(' · ') : timeSummary(time, t)}
+        <ChevronRight size={18} aria-hidden className="absolute top-1/2 right-0 -translate-y-1/2 text-ink-muted group-open:top-5 group-open:rotate-90" />
+      </summary>
+      <div className="mt-1.5">
+        <TimeLines time={time} />
+      </div>
+    </details>
+  )
+}
+
 /** Für wen der Test gedacht ist, dann, wann er nicht passt. */
 function suitabilityLines(fit: Suitability, t: TFunction, locale: ReturnType<typeof useLocale>): string[] {
   const sports = (fit.sports ?? []).map((id) => pick(disciplineById(id)?.name, locale)).filter(Boolean)
@@ -192,21 +211,24 @@ interface Rows {
   only: RowName[]
   icons: Partial<Record<RowName, ReactNode>>
   labels?: Partial<Record<RowName, string>>
+  /** Die ganze Materialzeile führt dorthin. */
+  materialTo?: string
   /** Über und unter dem Zweck: Messgrösse und Kurzbeschreibung. */
   purposeHead?: ReactNode
   purposeTail?: ReactNode
 }
 
-function Field({ name, icon, label, children }: { name: string; icon?: ReactNode; label?: string; children: ReactNode }) {
+function Field({ name, icon, label, to, children }: { name: string; icon?: ReactNode; label?: string; to?: string; children: ReactNode }) {
   const { t } = useTranslation()
   // In <dl> darf neben <dt> und <dd> nichts stehen: das Zeichen sitzt darum im Begriff.
   return (
-    <div className={icon ? 'relative min-h-[62px] py-2.5 pl-[54px] max-[359px]:pl-0' : 'px-4 py-2.5'} data-field={name}>
-      <dt className={icon ? 'text-[16px] leading-snug font-bold hyphens-auto [overflow-wrap:anywhere]' : 'label-tag'}>
-        {icon && <span aria-hidden className="absolute top-2.5 left-0 max-[359px]:hidden"><IconTile>{icon}</IconTile></span>}
-        {label ?? t(`prep.${name}`)}
+    <div className={icon ? 'relative min-h-[58px] py-2 pr-6 pl-[54px] max-[359px]:pl-0' : 'px-4 py-2.5'} data-field={name}>
+      <dt className={icon ? 'text-[0.9375rem] leading-snug font-bold hyphens-auto [overflow-wrap:anywhere]' : 'label-tag'}>
+        {icon && <span aria-hidden className="absolute top-2 left-0 max-[359px]:hidden"><IconTile>{icon}</IconTile></span>}
+        {to ? <Link to={to} className="after:absolute after:inset-0">{label ?? t(`prep.${name}`)}</Link> : label ?? t(`prep.${name}`)}
+        {to && <ChevronRight size={18} aria-hidden className="absolute top-1/2 right-0 -translate-y-1/2 text-ink-muted" />}
       </dt>
-      <dd className={cn('mt-1 text-[13px] break-words hyphens-auto text-ink-secondary', icon ? 'leading-snug' : 'leading-relaxed')}>{children}</dd>
+      <dd className={cn('mt-1 break-words hyphens-auto text-ink-secondary', icon ? 'text-[0.75rem] leading-snug' : 'text-[13px] leading-relaxed')}>{children}</dd>
     </div>
   )
 }

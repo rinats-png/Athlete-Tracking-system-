@@ -22,7 +22,7 @@ import type { StoredPlannedSession } from '@/lib/store/localStore'
 import { exerciseThumbImage, goalImage } from '@/data/visuals'
 import { useLibrary, usePlanWeeks } from '@/features/library/useLibrary'
 import { UnreviewedBanner } from '@/features/library/bits'
-import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
+import { nameZusatz, SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
 import { PairMethodNotes } from '@/features/plan/PairMethodNotes'
 import { useWorkoutSession } from '@/features/workout/useWorkoutSession'
 import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
@@ -362,6 +362,9 @@ function FreePlayer() {
               const name = sessionName(session, t)
               // Gemischt oder nur Ausdauer: die Einheit ist der Titel; sonst die Übung im Fokus.
               const titel = ausdauer.length > 0 ? name : (uebung ?? name)
+              // Klammerzusatz der Übung («Back Squat») steht in der Bildkarte.
+              const zusatz = ausdauer.length === 0 && uebung === titel ? nameZusatz(titel) : null
+              const grund = zusatz ? titel.slice(0, titel.lastIndexOf('(')).trim() : titel
               return (
                 <>
                   <header className="mb-4 flex items-start justify-between gap-3 [@media(max-height:700px)]:mb-2">
@@ -370,7 +373,10 @@ function FreePlayer() {
                         {titel === name || name === t('free.defaultTitle') ? t('free.eyebrow') : name}
                         {run.workout && <span className="tabular-nums" data-testid="player-elapsed">{` / ${formatClock(run.elapsedS)}`}</span>}
                       </p>
-                      <h1 className="k-h1 mt-1 [@media(max-height:500px)]:text-[24px] hyphens-auto [overflow-wrap:anywhere]"><Umbruch text={titel} /></h1>
+                      <h1 className="k-h1 mt-1 [@media(max-height:500px)]:text-[24px] hyphens-auto [overflow-wrap:anywhere]">
+                        <Umbruch text={grund} />
+                        {zusatz && <span className="sr-only">{` (${zusatz})`}</span>}
+                      </h1>
                     </div>
                     <Link to="/plan/start" aria-label={t('look.player.close')} className="inline-flex size-[48px] shrink-0 items-center justify-center rounded-pill border border-line bg-surface text-ink shadow-[var(--elev-1)]">
                       <X size={20} aria-hidden />
@@ -387,6 +393,7 @@ function FreePlayer() {
             blocks={lockBlocks}
             canKeep={false}
             warmParts={warmParts}
+            onFinish={() => document.querySelector('[data-testid="free-finish"]')?.scrollIntoView({ block: 'start' })}
             workouts={workouts}
             initial={resumed?.logger ?? null}
             autoCamera={navState?.camera === true && !resumed}
@@ -400,7 +407,7 @@ function FreePlayer() {
           />
       </div>
       {/* Zweitrangig: die Haupttaste dieses Bildschirms gehört dem Satz. */}
-      <section data-testid="free-finish" className="border-t border-line pt-4 lg:max-w-[560px]">
+      <section data-testid="free-finish" className="scroll-mt-[74px] border-t border-line pt-4 lg:max-w-[560px]">
         <h2 className="section-title">{t('player.finish')}</h2>
         <p className="mt-1 text-[13px] text-ink-secondary">{sessionName(session, t)} · {sessionSource(session, t)}. {t('free.noSlot')}</p>
         <div className="mt-3 space-y-3">

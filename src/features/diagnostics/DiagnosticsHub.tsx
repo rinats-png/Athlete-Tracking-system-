@@ -113,7 +113,7 @@ export function DiagnosticsHub() {
 
       {/* Ein Feld: Tippen sucht, das Symbol rechts führt zu den Filtern. */}
       <div className="mb-3 flex min-h-[48px] items-center rounded-[16px] border border-line bg-surface shadow-[var(--elev-1)]">
-        <Link to="/suche" className="flex min-h-[46px] min-w-0 flex-1 items-center gap-2.5 rounded-[16px] pl-5 text-[15px] text-ink-secondary" data-testid="diag-search">
+        <Link to="/suche" state={{ zuerst: 'test' }} className="flex min-h-[46px] min-w-0 flex-1 items-center gap-2.5 rounded-[16px] pl-5 text-[15px] text-ink-secondary" data-testid="diag-search">
           <Search size={18} aria-hidden className="shrink-0" />
           {t('diag.search')}
         </Link>

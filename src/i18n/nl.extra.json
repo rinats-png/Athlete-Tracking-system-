@@ -4671,6 +4671,7 @@
     "painUnknown": "KYDON-regel, niet wetenschappelijk getoetst: Pijnmeldingen van andere apparaten zijn hier niet zichtbaar. Verhoog niet als je de afgelopen 14 dagen pijn had."
   },
   "setlog": {
+    "endUnit": "Sessie beëindigen",
     "invalid": "{{field}}: alleen {{min}} tot {{max}}. Er is niets gewijzigd, de set staat nog open.",
     "missing": "Er ontbreekt een waarde ({{field}}). De set staat nog open en telt pas mee als je die invult.",
     "title": "Setlog",

@@ -1,7 +1,7 @@
 import { useMeasuredWidth } from '@/components/charts/marks'
 import type { AppLocale } from '@/types/domain'
 
-const H = 92
+const H = 78
 const PAD = 8
 /** Platz je Monatsangabe; engere werden ausgelassen, die verglichenen nie zuerst. */
 const LABEL_W = 62
@@ -43,7 +43,7 @@ export function MarkedTrend({
   }
 
   return (
-    <span className="mt-3 block">
+    <span className="mt-2 block">
       <div ref={box} className="w-full">
         <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="block max-w-full overflow-visible" aria-hidden>
           {[PAD, H / 2, H - PAD].map((g) => <line key={g} x1={PAD} x2={W - PAD} y1={g} y2={g} stroke="currentColor" strokeOpacity="0.18" strokeDasharray="3 5" />)}
@@ -61,7 +61,7 @@ export function MarkedTrend({
           ))}
         </svg>
       </div>
-      <span className="relative mt-2 block text-[13px] leading-5 text-[var(--k-deep-soft)] tabular-nums" style={{ height: 20 }}>
+      <span className="relative mt-1.5 block text-[13px] leading-5 text-[var(--k-deep-soft)] tabular-nums" style={{ height: 20 }}>
         {labelled.map((i) => (
           <span key={points[i].id} className={`absolute top-0 whitespace-nowrap ${points[i].compared ? 'font-bold text-white' : ''}`} style={i === 0 ? { left: 0 } : i === last ? { right: 0 } : { left: left(i), width: LABEL_W, textAlign: 'center' }}>
             {label(points[i].at)}

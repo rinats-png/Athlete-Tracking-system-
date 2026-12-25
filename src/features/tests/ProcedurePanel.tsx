@@ -62,6 +62,12 @@ export function ProcedurePanel({ test, bare = false, stepsAbove = false, prepare
  * `part` teilt sie auf der Detailseite: das Dringende (`urgent`) steht vor der
  * Starttaste, der Rest darunter.
  */
+/** Beginnen zwei Sätze untereinander mit demselben Etikett («KYDON-Regel, …:»), steht es sichtbar nur einmal; vorgelesen wird es weiter. */
+function ohneZweitesEtikett(satz: string, davor: string) {
+  const kopf = satz.slice(0, satz.indexOf(':') + 1)
+  return kopf && davor.startsWith(kopf) ? <><span className="sr-only">{kopf} </span>{satz.slice(kopf.length).trim()}</> : satz
+}
+
 export function SafetyNotice({ test, part, field = false, inGuide = false }: {
   test: TestDefinition
   part?: 'urgent' | 'rest'
@@ -95,7 +101,7 @@ export function SafetyNotice({ test, part, field = false, inGuide = false }: {
       {spotter && <p className="font-semibold">{t('prep.spotter')}</p>}
       {spotting.map((item) => <p key={item.de} className="font-semibold">{pick(item, locale)}</p>)}
       {gated && <p className="font-semibold">{t('prep.warningSigns')}</p>}
-      {hot && <p className="mt-1.5">{t('prep.heat')}</p>}
+      {hot && <p className="mt-1.5">{gated ? ohneZweitesEtikett(t('prep.heat'), t('prep.warningSigns')) : t('prep.heat')}</p>}
     </>
   )
 
