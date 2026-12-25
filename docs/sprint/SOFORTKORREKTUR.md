@@ -176,7 +176,30 @@ Ausschalten löscht nichts und sagt das. Die Datenschutzerklärung ist vorbereit
 - Wer nur die Zweitschrift nutzt (Synchronisierung aus) und auf zwei Geräten verschiedene oder keine Namen führt, wird angehalten, ebenso
   solange der Einwilligungsstand von einem Gerät mit der alten Fassung stammt. Ausweg: im Profil abgleichen.
 - Gleicher Name auf zwei Geräten ohne Dokumentenabgleich gilt als dieselbe Person.
-- Liegt eine Rückfrage zwischen zwei verschiedenen `athlete-1` offen, fliessen Tagebuch und andere Zeitreihen weiter wie auf `main`.
+
+## 0h. Nach der achten Prüfung (`ed208b39`)
+
+Alles zuerst rot nachgestellt (`tests/achtpruefung-sofortkorrektur.spec.ts`), auch die Fälle, die über die Prüfung hinausgehen.
+
+- **A1, nach «Diesen Bestand hochladen» traf der Widerruf doch die andere Person:** Das Profil auf dem Server ist kein Beleg mehr dafür, wem die
+  Gesundheitszeilen gehören. Zuerst zählt, wen der Einwilligungsstand nennt. Nennt er niemanden (ausgelieferte Fassung), merkt sich das Gerät, dass
+  es das Profil ersetzt hat, und hält an.
+  - Dieselbe Lücke hatte «Person löschen»: Auch das trifft die fremden Gesundheitszeilen nicht mehr.
+  - Solange die Rückfrage offen ist, wandern auch Tagebuch, Einheiten, Entscheidungen und Mahlzeiten nicht mehr zwischen zwei `athlete-1`. Nach der
+    Antwort kommen beide Seiten einmal ganz zusammen.
+  - Die Rückfrage sagt jetzt, dass auf dem Server vielleicht jemand anderes liegt, und nennt beide Auswege: gleicher Name, oder neuer Athlet.
+- **A2, Widerrufe aus der ausgelieferten Fassung:** Beim Laden, vor dem Leeren und vor dem Einlesen bekommt jeder noch nicht vollzogene Widerruf im
+  Bestand seinen Vermerk. Er wird mitgezählt, es wird gewarnt, und nichts kommt zurück.
+- **A3:** Die Erklärung sagt, was nach dem Widerruf einer Kategorie bleibt und was nach «Zweitschrift löschen».
+- **Zusätzlich gefunden:** Ein frisches Gerät ohne Dokumentenabgleich hielt beim zweiten Mal an, weil es sich nicht merkte, wen es übernommen hatte.
+- «Serverstand löschen» scheitert nicht mehr, wenn der Server keine geteilten Check-ins kennt. `docs/sicherheit.md` nachgeführt.
+
+**Reste:**
+- Ein **drittes** Gerät, das das ersetzte Profil nur geholt hat, erkennt die andere Person nicht, solange deren Einwilligungsstand noch von der
+  ausgelieferten Fassung stammt. Beim ersten Gesundheitsabgleich ihres Geräts mit der neuen Fassung wird er benannt.
+- Wer ein Team verlässt und die App schliesst, bevor der eigene Bestand geholt ist, sieht zuerst die Einführung. Der eigene Bestand liegt
+  unversehrt auf dem Server und kommt mit dem nächsten Abgleich. Beim Lauf am echten Stapel aufgefallen, nicht geändert.
+- Wer die Rückfrage mit «Hochladen» beantwortet, ersetzt weiter das Profil auf dem Server. Das ist seine ausdrückliche Wahl, jetzt mit Warnung.
 
 ## 1. Wem der Bestand gehört
 
@@ -246,10 +269,11 @@ darum ausdrückliche Vermerke.
 
 Keine Selbstabnahme; eine erneute unabhängige Prüfung steht aus.
 
-- Ganze Telefonreihe auf dem endgültigen Stand, `--trace off`: **Exitcode 1, 1768 bestanden, 3 rot, 7 übersprungen.** Rot sind drei
-  Fälle in `sofortkorrektur.spec.ts`: Klick auf dem Startbildschirm nach 30 s abgelaufen, die Maschine war mit fremden Läufen überlastet
-  (Last über 30 auf 4 Kernen). Einzeln zweimal wiederholt: 9 von 9. Der Lauf davor hatte vier andere rote Fälle gleicher Art, einzeln ebenfalls
-  grün. **Ein ganzer Lauf mit Exitcode 0 steht für diesen Stand aus.** Zwei der bestandenen Fälle sind offene Reste als `test.fail` (R4, R5).
+- Ganze Telefonreihe auf dem endgültigen Stand, `--trace off`: **Exitcode 0, 1783 bestanden, 0 rot, 7 übersprungen.** Zwei der bestandenen Fälle
+  sind offene Reste als `test.fail` (R4, R5).
+- **Geänderte Prüffälle der achten Prüfung:** Die drei `test.fail` sind normale Fälle. Der Fall zu A2 speichert den Bestand vor dem Leeren, wie es die
+  App tut; ohne gespeicherten Bestand wüsste niemand vom Widerruf. Am Stapel zählen die Abschnitte 20 bis 22 jetzt als Prüfung, 23 ist neu.
+  Abschnitt 6 wartet nach dem Verlassen des Teams, bis der eigene Bestand geholt ist.
 - **Geänderte Prüffälle nach der siebten Prüfung:** `abnahme…`: zwei Fälle erlauben jetzt das Lesen des Dokuments (geschrieben wird weiter nichts), einer
   vermerkt den eigenen Bestand als abgeglichen (S6). `nachpruefung…`: der nachgestellte Einwilligungsstand nennt die Person (S1). Abschnitt 19 am echten
   Stapel: ohne die Löschfunktion bleiben die Zeilen auf dem Server liegen.
@@ -260,10 +284,10 @@ Keine Selbstabnahme; eine erneute unabhängige Prüfung steht aus.
 - `scripts/cloud/bau.sh` fehlt hier und wurde nur benutzt, nicht eingecheckt. Server: Platzhalter-Adresse, nachgestellt.
 - `npm run lint`, `checkLocale` (7 Sprachen gegen Deutsch): ohne Befund.
 - `npm run security` ist **rot**: `npm audit` meldet Funde in Abhängigkeiten, die dieser Zweig nicht ändert.
-- Echter lokaler Stapel (Netz ohne Ausgang) mit der korrigierten Migration: Abschnitte 1 bis 15 und 17 bis 19 erfüllt, W3 bleibt offen. Abschnitt 6 brach
-  zweimal ab, weil ein Knopf nicht binnen 20 s erschien, und lief sonst fünfmal ganz durch; die Ursache ist nicht belegt. Nach der letzten Änderung
-  liefen 1, 6, 12, 15, 17 und 19 noch einmal. Ohne die Migration: 1, 4, 6, 14 und 16 bis 19 erfüllt.
+- Echter lokaler Stapel (Netz ohne Ausgang), Endstand, mit der Migration: Abschnitte 1 bis 15 und 17 bis 23 gelaufen und erfüllt; 8, 9 und 11 zeigen für
+  den neuen Stand nur Behobenes. W3 bleibt offen. Zwei Abschnitte waren beim ersten Mal rot und nach einer Änderung am Prüfskript grün: 6 (verliess die
+  Seite mitten im Holen; siehe Reste in 0h) und 23 (las die Rückfrage, bevor sie erschien). Ohne die Migration: 5, 6, 16, 20, 21 und 23 erfüllt.
   Die Gegenprobe mit der Fassung von `main` zeigt fünf Mängel bei Löschung und Widerruf.
-- Startpaket: 1 119 379 Bytes, Grenze 1 126 400.
+- Startpaket: 1 120 172 Bytes, Grenze 1 126 400.
 - Nicht geprüft: Tablet, Quer- und Desktopprofil, Safari, Firefox, Handy-Tastaturen, Edge Functions, Dateiablage.
   Die neuen Texte hat niemand muttersprachlich gelesen.

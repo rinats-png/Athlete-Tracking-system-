@@ -462,9 +462,12 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
     byAthlete.set(row.athlete_id, list)
   }
   const consentsOnServer = new Map<string, StoredHealthConsent[]>()
+  // Von diesem Gerät, aber aus der Fassung, die noch nicht dazuschrieb, wem er gehört: einmal nachtragen.
+  const unnamed = new Set<string>()
   for (const row of metaRows.filter((r) => !r.deleted_at)) {
-    const data = ((await decryptJson(key, row.payload)) as { d?: { consents?: unknown } } | null)?.d
+    const data = ((await decryptJson(key, row.payload)) as { d?: { consents?: unknown; who?: unknown } } | null)?.d
     if (!Array.isArray(data?.consents)) continue
+    if (data.who == null && row.device_id === device) unnamed.add(row.athlete_id)
     consentsOnServer.set(row.athlete_id, data.consents as StoredHealthConsent[])
     byAthlete.set(row.athlete_id, [...(byAthlete.get(row.athlete_id) ?? []), { entryId: 'meta', deleted: false, data: { consents: data.consents } }])
   }
@@ -529,7 +532,7 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
     const mark = (r: { remoteId?: string; entryId: string }) => `${athlete.id}/${r.remoteId ?? r.entryId}`
     const known = consentsOnServer.get(athlete.id)
     const outdated = known != null && mergeConsents(known, merged.health.consents) !== known
-    const again = records.filter((r) => !plan.upserts.includes(r) && (before.includes(mark(r)) || (r.kind === 'meta' && outdated)))
+    const again = records.filter((r) => !plan.upserts.includes(r) && (before.includes(mark(r)) || (r.kind === 'meta' && (outdated || (unnamed.has(athlete.id) && whoIs(uid, athlete) != null)))))
 
     const batch: { owner_id: string; athlete_id: string; entry_id: string; payload: string; device_id: string; deleted_at: null }[] = []
     for (const record of [...plan.upserts, ...again]) {
@@ -543,7 +546,7 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
         later.push(mark(record))
         continue
       }
-      const payload = await encryptJson(key, { e: record.entryId, d: record.kind === 'meta' ? { ...(record.data as object), who: whoIs(athlete) } : record.data })
+      const payload = await encryptJson(key, { e: record.entryId, d: record.kind === 'meta' ? { ...(record.data as object), who: whoIs(uid, athlete) } : record.data })
       if (!payload) return stop()
       batch.push({ owner_id: uid, athlete_id: athlete.id, entry_id: record.remoteId ?? record.entryId, payload, device_id: device, deleted_at: null })
     }

@@ -9,6 +9,7 @@ import { carriesSeries, mergeSeries, planSeriesPush, stripSeries, type SeriesRow
 import { clearCarryChoice, readCarryChoice } from '@/lib/coachStatus'
 import { clearKnown, FIRST_ID, isSeriesMark, openDeletions, readKnown, settleDeletions, writeKnown } from '@/lib/store/deletions'
 import { erasePerson } from './healthErase'
+import { noteReplaced, samePerson } from './healthPerson'
 import { checkStore } from './storeClaim'
 import { clearSyncState, EMPTY, readSyncState, writeSyncState, type SyncState } from './syncState'
 import { deviceId } from './device'
@@ -187,7 +188,9 @@ export async function syncOnce(
     // Nur dieselbe Person, und nur der Inhaber des Bestands. Alles andere bleibt auf dem Server.
     if (uid === me && (row ? createdAt === m.c : m.a !== FIRST_ID)) {
       // Das Dokument zuletzt: Bricht es vorher ab, ist die Person beim nächsten Mal noch erkennbar.
-      if (!(await erasePerson(supabase, uid, m.a))) return fail('unknown')
+      // Die Gesundheitszeilen nur, wenn sie derselben Person gehören: Ihr Profil kann hier ersetzt worden sein.
+      const owner = await samePerson(supabase, uid, null, m.a, m.c)
+      if (owner === null || (owner === 'same' && !(await erasePerson(supabase, uid, m.a)))) return fail('unknown')
       for (const table of ['athlete_series', 'athlete_documents']) {
         const { error } = await supabase.from(table).delete().eq('owner_id', uid).eq('athlete_id', m.a)
         if (error) return fail('unknown')
@@ -221,12 +224,19 @@ export async function syncOnce(
   const again = new Set<string>()
   // Hier steht jemand anderes unter derselben Kennung: Zeitreihen nicht mischen.
   const apart = new Set<string>()
+  // Eben als dieselbe Person bestätigt: Beide Seiten kommen einmal ganz zusammen.
+  const joined = new Set<string>()
   for (const [id, row] of remote) {
     // Der leere Platzhalter heisst wie der erste Athlet jedes Kontos. Er ist
     // kein Stand, den es zu schützen gälte. In ein Team geht er nur ohne
     // eigene Gesundheitsangaben: Die gehören dort zu niemandem.
     const mine = local.get(id)
-    if (mine && !isBlankPlaceholder(mine)) continue
+    if (mine && !isBlankPlaceholder(mine)) {
+      // Die erste Person heisst überall gleich. Solange der Mensch nicht gesagt hat, dass es dieselbe ist, mischt sich nichts.
+      const other = id === FIRST_ID && mine.createdAt !== (row.document as { createdAt?: unknown } | null)?.createdAt
+      if (other) (seen[id] === row.updated_at ? joined : apart).add(id)
+      continue
+    }
     // Schon geholt und mit demselben Anlagezeitpunkt: derselbe Athlet, hier geleert.
     // Ihn zu holen brächte den zuletzt gelöschten Eintrag zurück.
     if (mine && take !== id && seen[id] && mine.createdAt === (row.document as { createdAt?: unknown } | null)?.createdAt) continue
@@ -272,21 +282,22 @@ export async function syncOnce(
   //
   // Alles seit dem letzten Mal — über alle Athleten in einer Abfrage. Ohne
   // Stand (erster Abgleich, neues Gerät) kommt alles; das ist beabsichtigt.
+  const whole = new Set([...again, ...joined])
   let seriesQuery = supabase
     .from('athlete_series')
     .select('athlete_id, kind, entry_id, day, payload, device_id, updated_at, deleted_at')
     .eq('owner_id', uid)
-  if (state.seriesSyncedAt && again.size === 0) seriesQuery = seriesQuery.gt('updated_at', state.seriesSyncedAt)
+  if (state.seriesSyncedAt && whole.size === 0) seriesQuery = seriesQuery.gt('updated_at', state.seriesSyncedAt)
   const { data: seriesRowsRemote, error: seriesError } = await seriesQuery
   if (seriesError) return { ok: false, pushed, pulled, seriesPushed, seriesPulled, conflicts, erased, gone, refused, reason: 'unknown' }
-  const remoteSeries = ((seriesRowsRemote ?? []) as SeriesRow[]).filter((r) => !apart.has(r.athlete_id) && (again.has(r.athlete_id) || (r.updated_at ?? '') > (state.seriesSyncedAt ?? '')))
+  const remoteSeries = ((seriesRowsRemote ?? []) as SeriesRow[]).filter((r) => !apart.has(r.athlete_id) && (whole.has(r.athlete_id) || (r.updated_at ?? '') > (state.seriesSyncedAt ?? '')))
 
   let newestServerTime = state.seriesSyncedAt
   for (const r of remoteSeries) if (r.updated_at && (!newestServerTime || r.updated_at > newestServerTime)) newestServerTime = r.updated_at
 
   // Zeilen, die NICHT von diesem Gerät stammen, in den Bestand einarbeiten.
   // Eigene Zeilen kämen unverändert zurück — nur Arbeit, keine Information.
-  const foreign = remoteSeries.filter((r) => r.device_id !== device || again.has(r.athlete_id))
+  const foreign = remoteSeries.filter((r) => r.device_id !== device || whole.has(r.athlete_id))
   if (foreign.length > 0) seriesPulled = onSeries(foreign)
 
   // --- 3. Dokumente schreiben -------------------------------------------------
@@ -366,12 +377,13 @@ export async function syncOnce(
   // Nur Geänderte, in Paketen; Gelöschtes ist oben schon erledigt. Auch
   // für Athleten mit Dokumentkonflikt: eine Tagebuchzeile hat keinen
   // Streitfall, und sie zurückzuhalten hiesse, sie zu verlieren, wenn der
-  // Konflikt zugunsten des Servers aufgelöst wird.
-  for (const athlete of athletesNow) {
+  // Konflikt zugunsten des Servers aufgelöst wird. Ausser unter der Kennung
+  // steht vielleicht jemand anderes: Dann wartet sie auf die Antwort.
+  for (const athlete of athletesNow.filter((a) => !apart.has(a.id))) {
     // Der Bestand nach dem Einarbeiten der fremden Zeilen — sonst würden
     // eben geholte Einträge gleich wieder hochgeschrieben.
     const merged = mergeSeries(athlete, foreign).athlete
-    const plan = planSeriesPush(merged, remoteSeries, state.seriesSyncedAt, device)
+    const plan = planSeriesPush(merged, remoteSeries, joined.has(athlete.id) ? null : state.seriesSyncedAt, device)
     for (let i = 0; i < plan.upserts.length; i += 200) {
       const batch = plan.upserts.slice(i, i + 200).map((r) => ({ owner_id: uid, ...r, deleted_at: null }))
       const { error } = await supabase.from('athlete_series').upsert(batch, { onConflict: 'owner_id,athlete_id,kind,entry_id' })
@@ -416,11 +428,12 @@ export async function resolveWithLocal(athleteId: string): Promise<boolean> {
 
   const { data } = await supabase
     .from('athlete_documents')
-    .select('updated_at')
+    .select('updated_at, document')
     .eq('owner_id', uid)
     .eq('athlete_id', athleteId)
     .maybeSingle()
   if (!data?.updated_at) return false
+  if (athleteId === FIRST_ID) noteReplaced(uid, (data.document as { createdAt?: unknown } | null)?.createdAt)
 
   const state = readSyncState()
   writeSyncState({
@@ -471,6 +484,8 @@ export async function dropDocumentsOnServer(store: StoredData): Promise<'ok' | '
   if ((members ?? []).some((m) => m.user_id !== uid)) return 'team'
   for (const table of ['shared_checkins', 'athlete_series', 'athlete_documents']) {
     const { error } = await supabase.from(table).delete().eq('owner_id', uid)
+    // Auf diesem Server gibt es keine geteilten Check-ins: Dann liegt dort auch keiner.
+    if (error?.code === 'PGRST205' && table === 'shared_checkins') continue
     if (error) return 'failed'
     // Nachgesehen, nicht geglaubt.
     const { data: left, error: leftError } = await supabase.from(table).select('owner_id').eq('owner_id', uid).limit(1)

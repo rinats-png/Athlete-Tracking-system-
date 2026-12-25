@@ -4019,8 +4019,9 @@
     "dropFailed": "That did not work. Please try again.",
     "unsupported": "The server cannot delete individual health entries yet. None of this has been deleted on the server. KYDON will do it as soon as the server can.",
     "refused": "Not accepted: {{names}}. The server rejected the change. Everything there stays as it was; your change stays on this device.",
-    "unclear": "KYDON has stopped: the server may hold someone else under the same identifier. Sync in your profile and answer the question there. Until then nothing is transferred and nothing is deleted for this person.",
-    "unsaved": "Stopped: the data on this device is not in your account yet, and switching to the team would replace it. Leave the team, sync and join again. Or export your data and then delete it here."
+    "unclear": "KYDON has stopped: the server may hold another person’s health data under the same identifier. Until this is clear, nothing is transferred and nothing is deleted for this person. If it is the same person, enter the same name on both devices, sync in your profile and answer the question there. If it is someone else, add the person here as a new athlete.",
+    "unsaved": "Stopped: the data on this device is not in your account yet, and switching to the team would replace it. Leave the team, sync and join again. Or export your data and then delete it here.",
+    "otherPerson": "Careful: the server may hold a different person under this identifier. Only upload if it is the same person: their profile on the server is replaced, and the diary and sessions of both sides are combined. If it is someone else, do not upload; add the person here as a new athlete."
   },
   "firstSync": {
     "title": "First sync",

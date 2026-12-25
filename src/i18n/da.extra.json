@@ -4019,8 +4019,9 @@
     "dropFailed": "Det lykkedes ikke. Prøv igen.",
     "unsupported": "Serveren kan endnu ikke slette enkelte sundhedsposter. Intet af dette er slettet på serveren. KYDON gør det, så snart det er muligt.",
     "refused": "Ikke overtaget: {{names}}. Serveren afviste ændringen. Dér forbliver alt, som det var; din ændring bliver på denne enhed.",
-    "unclear": "KYDON er stoppet: Serveren har måske en anden person under samme kode. Synkronisér i profilen, og besvar spørgsmålet dér. Indtil da overføres og slettes intet for denne person.",
-    "unsaved": "Stoppet: Dataene på denne enhed ligger endnu ikke i din konto, og skiftet til teamet ville erstatte dem. Forlad teamet, synkronisér, og tilslut dig igen. Eller eksportér dine data, og slet dem derefter her."
+    "unclear": "KYDON er stoppet: Serveren har måske en anden persons sundhedsdata under samme kode. Indtil det er klart, overføres og slettes intet for denne person. Er det samme person, så skriv samme navn på begge enheder, synkronisér i profilen, og besvar spørgsmålet dér. Er det en anden, så opret personen her som ny atlet.",
+    "unsaved": "Stoppet: Dataene på denne enhed ligger endnu ikke i din konto, og skiftet til teamet ville erstatte dem. Forlad teamet, synkronisér, og tilslut dig igen. Eller eksportér dine data, og slet dem derefter her.",
+    "otherPerson": "Bemærk: Serveren har måske en anden person under denne kode. Upload kun, hvis det er samme person: Profilen på serveren erstattes, og dagbog og træningspas fra begge sider samles. Er det en anden, så upload ikke, og opret personen her som ny atlet."
   },
   "firstSync": {
     "title": "Første synkronisering",

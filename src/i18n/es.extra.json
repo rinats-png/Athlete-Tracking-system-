@@ -4019,8 +4019,9 @@
     "dropFailed": "No ha funcionado. Inténtalo de nuevo.",
     "unsupported": "El servidor aún no puede borrar entradas de salud una a una. Nada de esto se ha borrado en el servidor. KYDON lo hará en cuanto sea posible.",
     "refused": "No aceptado: {{names}}. El servidor ha rechazado el cambio. Allí todo queda como estaba; tu cambio se queda en este dispositivo.",
-    "unclear": "KYDON se ha detenido: puede que el servidor tenga a otra persona con el mismo identificador. Sincroniza en el perfil y responde allí a la pregunta. Hasta entonces no se transmite ni se borra nada de esta persona.",
-    "unsaved": "Detenido: los datos de este dispositivo aún no están en tu cuenta y el cambio al equipo los sustituiría. Sal del equipo, sincroniza y vuelve a unirte. O exporta tus datos y bórralos después aquí."
+    "unclear": "KYDON se ha detenido: puede que el servidor tenga, con el mismo identificador, los datos de salud de otra persona. Hasta que esté claro, no se transmite ni se borra nada de esta persona. Si es la misma persona, escribe el mismo nombre en ambos dispositivos, sincroniza en el perfil y responde allí a la pregunta. Si es otra, añade a la persona aquí como nuevo atleta.",
+    "unsaved": "Detenido: los datos de este dispositivo aún no están en tu cuenta y el cambio al equipo los sustituiría. Sal del equipo, sincroniza y vuelve a unirte. O exporta tus datos y bórralos después aquí.",
+    "otherPerson": "Atención: con este identificador puede haber otra persona en el servidor. Sube los datos solo si es la misma: su perfil en el servidor se sustituye, y el diario y las sesiones de ambos lados se unen. Si es otra, no subas nada y añade a la persona aquí como nuevo atleta."
   },
   "firstSync": {
     "title": "Primera sincronización",

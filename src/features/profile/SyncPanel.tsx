@@ -13,7 +13,7 @@ import { isSupabaseConfigured } from '@/lib/supabase/client'
 import { currentUser } from '@/lib/supabase/auth'
 import { dropDocumentsOnServer, keepGone, readSyncState, resolveWithLocal, settleGone, syncOnce, type SyncReport } from '@/lib/supabase/sync'
 import { checkStore, peopleOnServer } from '@/lib/supabase/storeClaim'
-import { isHealthMark, openDeletions } from '@/lib/store/deletions'
+import { FIRST_ID, isHealthMark, openDeletions } from '@/lib/store/deletions'
 import { teamOfStore } from '@/lib/store/teamOrigin'
 
 /**
@@ -247,6 +247,7 @@ export function SyncPanel() {
                   {t('sync.conflictTitle')}{isNameless(id) ? '' : ` — ${nameOf(id)}`}
                 </p>
                 <p className="mt-1 text-[12px] leading-relaxed">{t(isNameless(id) ? 'sync.conflictNameless' : 'sync.conflictBody')}</p>
+                {!isNameless(id) && id === FIRST_ID && <p className="mt-1 text-[12px] font-medium leading-relaxed" data-testid="sync-other-person">{t('serverErase.otherPerson')}</p>}
                 {!isNameless(id) && (
                   <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
                     {t('sync.conflictExplain')}

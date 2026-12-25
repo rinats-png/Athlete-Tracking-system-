@@ -4019,8 +4019,9 @@
     "dropFailed": "Das hat nicht geklappt. Versuch es noch einmal.",
     "unsupported": "Der Server unterstützt das Löschen einzelner Gesundheitseinträge noch nicht. Auf dem Server ist nichts davon gelöscht. KYDON holt es nach, sobald er es kann.",
     "refused": "Nicht übernommen: {{names}}. Der Server hat die Änderung abgewiesen. Dort bleibt alles, wie es war; deine Änderung bleibt auf diesem Gerät.",
-    "unclear": "KYDON hat angehalten: Der Server führt unter derselben Kennung vielleicht jemand anderen. Gleiche im Profil ab und beantworte dort die Rückfrage. Bis dahin wird für diese Person nichts übertragen und nichts gelöscht.",
-    "unsaved": "Angehalten: Der Bestand auf diesem Gerät liegt noch nicht in deinem Konto, und der Wechsel ins Team würde ihn ersetzen. Verlass das Team, gleiche ab und tritt wieder bei. Oder exportiere deine Daten und lösche sie dann hier."
+    "unclear": "KYDON hat angehalten: Unter derselben Kennung liegen auf dem Server vielleicht die Gesundheitsangaben einer anderen Person. Bis das klar ist, wird für diese Person nichts übertragen und nichts gelöscht. Ist es dieselbe Person, trage auf beiden Geräten denselben Namen ein, gleiche im Profil ab und beantworte dort die Rückfrage. Ist es jemand anderes, lege die Person hier als neuen Athleten an.",
+    "unsaved": "Angehalten: Der Bestand auf diesem Gerät liegt noch nicht in deinem Konto, und der Wechsel ins Team würde ihn ersetzen. Verlass das Team, gleiche ab und tritt wieder bei. Oder exportiere deine Daten und lösche sie dann hier.",
+    "otherPerson": "Achtung: Auf dem Server liegt unter dieser Kennung vielleicht eine andere Person. Lade nur hoch, wenn es dieselbe ist: Ihr Profil auf dem Server wird ersetzt, Tagebuch und Einheiten beider Seiten kommen zusammen. Ist es jemand anderes, lade nicht hoch und lege die Person hier als neuen Athleten an."
   },
   "firstSync": {
     "title": "Erster Abgleich",
