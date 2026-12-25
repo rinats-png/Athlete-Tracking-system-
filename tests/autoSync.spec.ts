@@ -64,6 +64,9 @@ test.describe('Mit Konto gleicht die App von selbst ab', () => {
     const calls = await fakeServer(page)
     await openGuest(page)
     await syncDefault(page)
+    // Der Prüflauf legt die Sitzung nur ab. Beim echten Anmelden auf einem leeren Gerät vermerkt die App, wem gehört, was ab
+    // jetzt entsteht (`noteSignedIn`); ohne den Vermerk fragt sie vor dem ersten Hochladen.
+    await page.evaluate((id) => localStorage.setItem('kydon.store.owner', JSON.stringify({ id, proven: true })), USER.id)
     await measure(page)
     await page.reload({ waitUntil: 'domcontentloaded' })
     await expect.poll(() => pushes(calls).length, { timeout: 15_000 }).toBeGreaterThan(0)
