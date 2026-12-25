@@ -1,0 +1,307 @@
+diff --git a/src/features/health/KeyPanel.tsx b/src/features/health/KeyPanel.tsx
+index 4f43976b7..edc63c512 100644
+--- a/src/features/health/KeyPanel.tsx
++++ b/src/features/health/KeyPanel.tsx
+@@ -180,6 +180,7 @@ export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
+               <p role="status" className="text-[12px] text-ink-secondary">
+                 {t('health.key.result', { pushed: report.pushed, pulled: report.pulled })}
+                 {report.unreadable > 0 ? ` · ${t('health.key.unreadable', { count: report.unreadable })}` : ''}
++                {report.kept > 0 && <span className="mt-1 block text-warning" data-testid="health-kept">{t('health.key.kept', { count: report.kept })}</span>}
+               </p>
+             )}
+             <LostPath />
+diff --git a/src/features/profile/UnsentCopies.tsx b/src/features/profile/UnsentCopies.tsx
+index e75aaa028..ec21d5bb8 100644
+--- a/src/features/profile/UnsentCopies.tsx
++++ b/src/features/profile/UnsentCopies.tsx
+@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/Button'
+ import { useLocale } from '@/features/shared/useLocale'
+ import { formatDate } from '@/lib/format'
+ import { downloadFile } from '@/lib/export/csv'
++import { isVersionCopy } from '@/lib/health/bothVersions'
++import { dayOf, healthRecords } from '@/lib/health/sync'
+ import { exportData } from '@/lib/store/localStore'
+ import { dropUnsent, onUnsentChange, readUnsent, unsentData, type UnsentCopy } from '@/lib/store/unsent'
+ 
+@@ -18,6 +20,17 @@ export function UnsentCopies() {
+   const [asking, setAsking] = useState<string | null>(null)
+   const [failed, setFailed] = useState(false)
+   useEffect(() => onUnsentChange(() => setCopies(readUnsent())), [])
++  // Der Tag steht nur im Inhalt der Sicherung: mit einem Widerruf geht er mit.
++  const [days, setDays] = useState<Record<string, string[]>>({})
++  useEffect(() => {
++    let gone = false
++    void Promise.all(copies.filter(isVersionCopy).map(async (c) => [c.at, [...new Set((await unsentData(c.at))?.athletes.flatMap(healthRecords).map((r) => dayOf(r.data)).filter(Boolean) ?? [])].sort()] as const)).then((found) => {
++      if (!gone) setDays(Object.fromEntries(found))
++    })
++    return () => {
++      gone = true
++    }
++  }, [copies])
+ 
+   const save = async (c: UnsentCopy) => {
+     const data = await unsentData(c.at)
+@@ -30,7 +43,9 @@ export function UnsentCopies() {
+       <p className="text-ink-secondary">
+         {c.deleted
+           ? t('sync.unsentDeleted', { count: c.count, date: formatDate(c.at, locale), name: c.deleted.name || t('coach.unnamed') })
+-          : t(c.kind === 'store' ? 'sync.unsentStore' : c.kind === 'entered' ? 'sync.unsentEntered' : c.kind === 'gone' ? 'sync.unsentGone' : c.owner ? 'sync.unsent' : 'sync.unsentUnknown', { count: c.count, date: formatDate(c.at, locale) })}
++          : isVersionCopy(c)
++            ? t('sync.unsentHealth', { date: formatDate(c.at, locale), days: (days[c.at] ?? []).map((day) => formatDate(day, locale)).join(', ') || '–' })
++            : t(c.kind === 'store' ? 'sync.unsentStore' : c.kind === 'entered' ? 'sync.unsentEntered' : c.kind === 'gone' ? 'sync.unsentGone' : c.owner ? 'sync.unsent' : 'sync.unsentUnknown', { count: c.count, date: formatDate(c.at, locale) })}
+       </p>
+       {!c.deleted && c.who && (
+         <p className="font-medium" data-testid="sync-unsent-who">
+diff --git a/src/i18n/da.extra.json b/src/i18n/da.extra.json
+index 3dabec893..812ebe090 100644
+--- a/src/i18n/da.extra.json
++++ b/src/i18n/da.extra.json
+@@ -1444,6 +1444,8 @@
+       "syncing": "Synkroniserer …",
+       "result": "{{pushed}} sendt, {{pulled}} hentet.",
+       "unreadable": "{{count}} rækker kan ikke læses",
++      "kept_one": "Ikke alt er synkroniseret endnu: én kopi venter på din beslutning (Profil, Synkronisering)",
++      "kept_other": "Ikke alt er synkroniseret endnu: {{count}} kopier venter på din beslutning (Profil, Synkronisering)",
+       "lostHint": "Mistet frasen? Så længe denne enhed har dataene, er intet tabt.",
+       "reset": "Ny frase",
+       "resetConfirm": "Der oprettes en ny frase, alt på denne enhed krypteres igen, og den gamle kopi erstattes. Data på andre enheder, som du ikke længere kan låse op, går tabt.",
+@@ -4741,6 +4743,7 @@
+     "unsentStore": "Den {{date}} begyndte en anden konto på denne enhed. Siden da ligger dine data her som en gemt kopi, poster: {{count}}. Det, der allerede var synkroniseret, kommer tilbage fra din konto. For alt andet skal du gemme kopien som fil og importere den i profilen.",
+     "unsentEntered": "Indtastet den {{date}}, da enheden ikke kunne gemme noget, fordi dataene hørte til en anden konto. Poster: {{count}}. De findes kun her: Gem dem som fil, og importér dem i dine egne data.",
+     "unsentGone": "Indtastet den {{date}} for en person, der ikke længere var i dine data. Poster: {{count}}. De findes kun her: Gem dem som fil, og importér dem i profilen, hvis du vil beholde dem.",
++    "unsentHealth": "Den {{date}} viste synkroniseringen, at to enheder havde ændret den samme sundhedspost forskelligt. Postens dag: {{days}}. Du ser denne enheds version; den anden findes kun her. Sammenlign dem, tilføj det, der mangler, og kassér derefter kopien.",
+     "removalOpen": "Der kan stadig ligge helbredsrelaterede oplysninger i din konto. KYDON fjerner dem ved næste synkronisering og prøver igen, indtil serveren bekræfter det.",
+     "consentOverruled": "Dit samtykke fra denne enhed gælder ikke: det var i mellemtiden trukket tilbage i din konto. Oplysningerne bliver på denne enhed. Vil du give samtykke, så gør det igen her.",
+     "removalTeam": "Der kan stadig ligge helbredsrelaterede oplysninger i din egen konto. KYDON fjerner dem, så snart denne enhed igen arbejder med dine egne data i stedet for holdets.",
+diff --git a/src/i18n/de.extra.json b/src/i18n/de.extra.json
+index b2c32613f..c8c335e58 100644
+--- a/src/i18n/de.extra.json
++++ b/src/i18n/de.extra.json
+@@ -1444,6 +1444,8 @@
+       "syncing": "Gleicht ab …",
+       "result": "{{pushed}} hochgeladen, {{pulled}} übernommen.",
+       "unreadable": "{{count}} Zeilen nicht lesbar",
++      "kept_one": "Noch nicht alles abgeglichen: Zu einer Sicherung fehlt deine Entscheidung (Profil, Abgleich)",
++      "kept_other": "Noch nicht alles abgeglichen: Zu {{count}} Sicherungen fehlt deine Entscheidung (Profil, Abgleich)",
+       "lostHint": "Phrase verloren? Solange dieses Gerät die Daten trägt, ist nichts verloren.",
+       "reset": "Neue Phrase",
+       "resetConfirm": "Es wird eine neue Phrase erzeugt, alles auf diesem Gerät neu verschlüsselt und die alte Zweitschrift ersetzt. Daten auf anderen Geräten, die du nicht mehr entsperren kannst, gehen dabei verloren.",
+@@ -4741,6 +4743,7 @@
+     "unsentStore": "Am {{date}} hat auf diesem Gerät ein anderes Konto begonnen. Dein Bestand liegt seither als Sicherung hier, Einträge: {{count}}. Was schon abgeglichen war, kommt aus deinem Konto zurück. Für alles andere speichere die Sicherung als Datei und importiere sie im Profil.",
+     "unsentEntered": "Am {{date}} eingetragen, als dieses Gerät nichts in den Bestand speichern konnte, weil er zu einem anderen Konto gehörte. Einträge: {{count}}. Sie liegen nur hier: Speichere sie als Datei und importiere sie in deinem Bestand.",
+     "unsentGone": "Am {{date}} eingetragen für eine Person, die nicht mehr in deinem Bestand war. Einträge: {{count}}. Sie liegen nur hier: Speichere sie als Datei und importiere sie im Profil, wenn du sie behalten willst.",
++    "unsentHealth": "Am {{date}} zeigte der Abgleich, dass zwei Geräte denselben Gesundheitseintrag verschieden geändert hatten. Tag des Eintrags: {{days}}. Sichtbar ist die Fassung dieses Geräts, die andere liegt nur hier. Vergleiche sie, trage nach, was fehlt, und verwirf die Sicherung dann.",
+     "removalOpen": "In deinem Konto können noch gesundheitsnahe Angaben liegen. KYDON entfernt sie beim nächsten Abgleich und versucht es weiter, bis der Server es bestätigt.",
+     "consentOverruled": "Deine Zustimmung von diesem Gerät gilt nicht: In deinem Konto war inzwischen widerrufen. Die Angaben bleiben auf diesem Gerät. Willst du zustimmen, tu es hier noch einmal.",
+     "removalTeam": "In deinem eigenen Konto können noch gesundheitsnahe Angaben liegen. KYDON entfernt sie, sobald dieses Gerät wieder mit deinen eigenen Daten arbeitet statt mit denen deines Teams.",
+diff --git a/src/i18n/en.extra.json b/src/i18n/en.extra.json
+index 96fd964d2..8c78e7ae4 100644
+--- a/src/i18n/en.extra.json
++++ b/src/i18n/en.extra.json
+@@ -1444,6 +1444,8 @@
+       "syncing": "Syncing …",
+       "result": "{{pushed}} uploaded, {{pulled}} taken over.",
+       "unreadable": "{{count}} rows unreadable",
++      "kept_one": "Not fully synced yet: one saved copy needs your decision (Profile, Sync)",
++      "kept_other": "Not fully synced yet: {{count}} saved copies need your decision (Profile, Sync)",
+       "lostHint": "Lost the phrase? As long as this device holds the data, nothing is lost.",
+       "reset": "New phrase",
+       "resetConfirm": "A new phrase is generated, everything on this device is re-encrypted and the old copy is replaced. Data on other devices that you can no longer unlock will be lost.",
+@@ -4741,6 +4743,7 @@
+     "unsentStore": "On {{date}} another account started on this device. Your records have been here as a saved copy since then, entries: {{count}}. Whatever was already synced comes back from your account. For everything else, save the copy as a file and import it in your profile.",
+     "unsentEntered": "Entered on {{date}}, when this device could not save to the records because they belonged to another account. Entries: {{count}}. They exist only here: save them as a file and import them into your own records.",
+     "unsentGone": "Entered on {{date}} for a person who was no longer in your records. Entries: {{count}}. They exist only here: save them as a file and import them in your profile if you want to keep them.",
++    "unsentHealth": "On {{date}} the sync found that two devices had changed the same health entry differently. Day of the entry: {{days}}. You see this device’s version; the other one exists only here. Compare them, add what is missing, then discard the saved copy.",
+     "removalOpen": "Your account may still hold health-related data. KYDON removes it with the next sync and keeps trying until the server confirms it.",
+     "consentOverruled": "Your consent from this device does not apply: it had since been withdrawn in your account. The data stays on this device. If you want to consent, please do so again here.",
+     "removalTeam": "Your own account may still hold health-related data. KYDON removes it as soon as this device works with your own data again instead of your team’s.",
+diff --git a/src/i18n/es.extra.json b/src/i18n/es.extra.json
+index c56ee9c4f..ef18dba0d 100644
+--- a/src/i18n/es.extra.json
++++ b/src/i18n/es.extra.json
+@@ -1444,6 +1444,8 @@
+       "syncing": "Sincronizando …",
+       "result": "{{pushed}} subidos, {{pulled}} incorporados.",
+       "unreadable": "{{count}} filas ilegibles",
++      "kept_one": "Aún no está todo sincronizado: una copia espera tu decisión (Perfil, Sincronización)",
++      "kept_other": "Aún no está todo sincronizado: {{count}} copias esperan tu decisión (Perfil, Sincronización)",
+       "lostHint": "¿Has perdido la frase? Mientras este dispositivo tenga los datos, no se ha perdido nada.",
+       "reset": "Nueva frase",
+       "resetConfirm": "Se genera una nueva frase, se vuelve a cifrar todo en este dispositivo y se sustituye la copia anterior. Los datos en otros dispositivos que ya no puedas desbloquear se perderán.",
+@@ -4741,6 +4743,7 @@
+     "unsentStore": "El {{date}} empezó otra cuenta en este dispositivo. Desde entonces tus datos están aquí como copia, entradas: {{count}}. Lo que ya estaba sincronizado vuelve desde tu cuenta. Para lo demás, guarda la copia como archivo e impórtala en tu perfil.",
+     "unsentEntered": "Registrado el {{date}}, cuando este dispositivo no podía guardar nada porque los datos pertenecían a otra cuenta. Entradas: {{count}}. Solo están aquí: guárdalas como archivo e impórtalas en tus propios datos.",
+     "unsentGone": "Registrado el {{date}} para una persona que ya no estaba en tus datos. Entradas: {{count}}. Solo están aquí: guárdalas como archivo e impórtalas en tu perfil si quieres conservarlas.",
++    "unsentHealth": "El {{date}} la sincronización detectó que dos dispositivos habían cambiado de forma distinta la misma entrada de salud. Día de la entrada: {{days}}. Ves la versión de este dispositivo; la otra solo está aquí. Compáralas, añade lo que falte y descarta después la copia.",
+     "removalOpen": "En tu cuenta puede haber todavía datos relacionados con la salud. KYDON los elimina en la próxima sincronización y sigue intentándolo hasta que el servidor lo confirme.",
+     "consentOverruled": "Tu consentimiento desde este dispositivo no es válido: mientras tanto se había retirado en tu cuenta. Los datos se quedan en este dispositivo. Si quieres consentir, hazlo aquí de nuevo.",
+     "removalTeam": "En tu propia cuenta puede haber todavía datos relacionados con la salud. KYDON los elimina en cuanto este dispositivo vuelva a trabajar con tus propios datos y no con los de tu equipo.",
+diff --git a/src/i18n/fr.extra.json b/src/i18n/fr.extra.json
+index 92b9d5546..fa573a93c 100644
+--- a/src/i18n/fr.extra.json
++++ b/src/i18n/fr.extra.json
+@@ -1444,6 +1444,8 @@
+       "syncing": "Synchronisation …",
+       "result": "{{pushed}} envoyés, {{pulled}} repris.",
+       "unreadable": "{{count}} lignes illisibles",
++      "kept_one": "Synchronisation incomplète : une copie attend ta décision (Profil, Synchronisation)",
++      "kept_other": "Synchronisation incomplète : {{count}} copies attendent ta décision (Profil, Synchronisation)",
+       "lostHint": "Phrase perdue ? Tant que cet appareil contient les données, rien n'est perdu.",
+       "reset": "Nouvelle phrase",
+       "resetConfirm": "Une nouvelle phrase est générée, tout est rechiffré sur cet appareil et l'ancienne copie est remplacée. Les données sur d'autres appareils que tu ne peux plus déverrouiller seront perdues.",
+@@ -4741,6 +4743,7 @@
+     "unsentStore": "Le {{date}}, un autre compte a commencé sur cet appareil. Depuis, tes données s’y trouvent dans une copie, entrées : {{count}}. Ce qui était déjà synchronisé revient depuis ton compte. Pour le reste, enregistre la copie dans un fichier et importe-la dans ton profil.",
+     "unsentEntered": "Saisi le {{date}}, alors que cet appareil ne pouvait rien enregistrer parce que ses données appartenaient à un autre compte. Entrées : {{count}}. Elles n’existent qu’ici : enregistre-les dans un fichier et importe-les dans tes propres données.",
+     "unsentGone": "Saisi le {{date}} pour une personne qui ne faisait plus partie de tes données. Entrées : {{count}}. Elles n’existent qu’ici : enregistre-les dans un fichier et importe-les dans ton profil si tu veux les garder.",
++    "unsentHealth": "Le {{date}}, la synchronisation a constaté que deux appareils avaient modifié différemment la même entrée de santé. Jour de l’entrée : {{days}}. Tu vois la version de cet appareil ; l’autre n’existe qu’ici. Compare-les, ajoute ce qui manque, puis supprime la copie.",
+     "removalOpen": "Ton compte peut encore contenir des données liées à la santé. KYDON les supprime à la prochaine synchronisation et réessaie jusqu’à ce que le serveur le confirme.",
+     "consentOverruled": "Ton accord donné sur cet appareil ne s’applique pas : il avait entre-temps été retiré dans ton compte. Les données restent sur cet appareil. Si tu veux donner ton accord, fais-le de nouveau ici.",
+     "removalTeam": "Ton propre compte peut encore contenir des données liées à la santé. KYDON les supprime dès que cet appareil travaille à nouveau avec tes propres données et non avec celles de ton équipe.",
+diff --git a/src/i18n/nb.extra.json b/src/i18n/nb.extra.json
+index 6db247550..7dc0ce286 100644
+--- a/src/i18n/nb.extra.json
++++ b/src/i18n/nb.extra.json
+@@ -1444,6 +1444,8 @@
+       "syncing": "Synkroniserer …",
+       "result": "{{pushed}} lastet opp, {{pulled}} hentet.",
+       "unreadable": "{{count}} rader kan ikke leses",
++      "kept_one": "Ikke alt er synkronisert ennå: én kopi venter på avgjørelsen din (Profil, Synkronisering)",
++      "kept_other": "Ikke alt er synkronisert ennå: {{count}} kopier venter på avgjørelsen din (Profil, Synkronisering)",
+       "lostHint": "Mistet frasen? Så lenge denne enheten har dataene, er ingenting tapt.",
+       "reset": "Ny frase",
+       "resetConfirm": "Det lages en ny frase, alt på denne enheten krypteres på nytt og den gamle kopien erstattes. Data på andre enheter som du ikke lenger kan låse opp, går tapt.",
+@@ -4741,6 +4743,7 @@
+     "unsentStore": "{{date}} begynte en annen konto på denne enheten. Siden da ligger dataene dine her som en lagret kopi, oppføringer: {{count}}. Det som allerede var synkronisert, kommer tilbake fra kontoen din. For alt annet lagrer du kopien som fil og importerer den i profilen.",
+     "unsentEntered": "Skrevet inn {{date}}, da enheten ikke kunne lagre noe fordi dataene tilhørte en annen konto. Oppføringer: {{count}}. De finnes bare her: Lagre dem som fil, og importer dem i dine egne data.",
+     "unsentGone": "Skrevet inn {{date}} for en person som ikke lenger var i dataene dine. Oppføringer: {{count}}. De finnes bare her: Lagre dem som fil, og importer dem i profilen hvis du vil beholde dem.",
++    "unsentHealth": "{{date}} viste synkroniseringen at to enheter hadde endret den samme helseoppføringen ulikt. Oppføringens dag: {{days}}. Du ser versjonen på denne enheten; den andre finnes bare her. Sammenlign dem, legg til det som mangler, og forkast deretter kopien.",
+     "removalOpen": "Det kan fortsatt ligge helserelaterte opplysninger i kontoen din. KYDON fjerner dem ved neste synkronisering og prøver igjen til serveren bekrefter det.",
+     "consentOverruled": "Samtykket ditt fra denne enheten gjelder ikke: det var i mellomtiden trukket tilbake i kontoen din. Opplysningene blir på denne enheten. Vil du samtykke, gjør det på nytt her.",
+     "removalTeam": "Det kan fortsatt ligge helserelaterte opplysninger i din egen konto. KYDON fjerner dem så snart denne enheten igjen arbeider med dine egne data i stedet for teamets.",
+diff --git a/src/i18n/nl.extra.json b/src/i18n/nl.extra.json
+index 7622653a0..302c3a605 100644
+--- a/src/i18n/nl.extra.json
++++ b/src/i18n/nl.extra.json
+@@ -1444,6 +1444,8 @@
+       "syncing": "Synchroniseren …",
+       "result": "{{pushed}} geüpload, {{pulled}} overgenomen.",
+       "unreadable": "{{count}} rijen onleesbaar",
++      "kept_one": "Nog niet alles gesynchroniseerd: één kopie wacht op je beslissing (Profiel, Synchronisatie)",
++      "kept_other": "Nog niet alles gesynchroniseerd: {{count}} kopieën wachten op je beslissing (Profiel, Synchronisatie)",
+       "lostHint": "Zin kwijt? Zolang dit apparaat de gegevens heeft, is er niets verloren.",
+       "reset": "Nieuwe zin",
+       "resetConfirm": "Er wordt een nieuwe zin gegenereerd, alles op dit apparaat wordt opnieuw versleuteld en de oude kopie wordt vervangen. Gegevens op andere apparaten die je niet meer kunt ontgrendelen, gaan verloren.",
+@@ -4741,6 +4743,7 @@
+     "unsentStore": "Op {{date}} is op dit apparaat een ander account begonnen. Sindsdien staan je gegevens hier als kopie, items: {{count}}. Wat al gesynchroniseerd was, komt terug uit je account. Sla de kopie voor al het andere op als bestand en importeer die in je profiel.",
+     "unsentEntered": "Ingevoerd op {{date}}, toen dit apparaat niets kon opslaan omdat de gegevens bij een ander account hoorden. Items: {{count}}. Ze staan alleen hier: sla ze op als bestand en importeer ze in je eigen gegevens.",
+     "unsentGone": "Ingevoerd op {{date}} voor een persoon die niet meer in je gegevens stond. Items: {{count}}. Ze staan alleen hier: sla ze op als bestand en importeer ze in je profiel als je ze wilt bewaren.",
++    "unsentHealth": "Op {{date}} bleek bij het synchroniseren dat twee apparaten hetzelfde gezondheidsitem verschillend hadden gewijzigd. Dag van het item: {{days}}. Je ziet de versie van dit apparaat; de andere staat alleen hier. Vergelijk ze, vul aan wat ontbreekt en verwijder daarna de kopie.",
+     "removalOpen": "In je account kunnen nog gezondheidsgerelateerde gegevens staan. KYDON verwijdert ze bij de volgende synchronisatie en blijft het proberen tot de server het bevestigt.",
+     "consentOverruled": "Je toestemming vanaf dit apparaat geldt niet: die was intussen in je account ingetrokken. De gegevens blijven op dit apparaat. Wil je toestemming geven, doe dat hier dan opnieuw.",
+     "removalTeam": "In je eigen account kunnen nog gezondheidsgerelateerde gegevens staan. KYDON verwijdert ze zodra dit apparaat weer met je eigen gegevens werkt in plaats van die van je team.",
+diff --git a/src/i18n/sv.extra.json b/src/i18n/sv.extra.json
+index 5d92772eb..b1a4d786d 100644
+--- a/src/i18n/sv.extra.json
++++ b/src/i18n/sv.extra.json
+@@ -1444,6 +1444,8 @@
+       "syncing": "Synkar …",
+       "result": "{{pushed}} uppladdade, {{pulled}} hämtade.",
+       "unreadable": "{{count}} rader kan inte läsas",
++      "kept_one": "Allt är inte synkroniserat än: en kopia väntar på ditt beslut (Profil, Synkronisering)",
++      "kept_other": "Allt är inte synkroniserat än: {{count}} kopior väntar på ditt beslut (Profil, Synkronisering)",
+       "lostHint": "Tappat frasen? Så länge den här enheten har uppgifterna är inget förlorat.",
+       "reset": "Ny fras",
+       "resetConfirm": "En ny fras skapas, allt på den här enheten krypteras om och den gamla kopian ersätts. Uppgifter på andra enheter som du inte längre kan låsa upp går förlorade.",
+@@ -4741,6 +4743,7 @@
+     "unsentStore": "Den {{date}} började ett annat konto på den här enheten. Sedan dess finns din data här som en sparad kopia, poster: {{count}}. Det som redan var synkat kommer tillbaka från ditt konto. För allt annat sparar du kopian som fil och importerar den i profilen.",
+     "unsentEntered": "Inmatat den {{date}}, när enheten inte kunde spara något eftersom datan hörde till ett annat konto. Poster: {{count}}. De finns bara här: spara dem som fil och importera dem i din egen data.",
+     "unsentGone": "Inmatat den {{date}} för en person som inte längre fanns i din data. Poster: {{count}}. De finns bara här: spara dem som fil och importera dem i profilen om du vill behålla dem.",
++    "unsentHealth": "Den {{date}} visade synkroniseringen att två enheter hade ändrat samma hälsopost på olika sätt. Postens dag: {{days}}. Du ser den här enhetens version; den andra finns bara här. Jämför dem, lägg till det som saknas och kasta sedan kopian.",
+     "removalOpen": "I ditt konto kan det fortfarande finnas hälsorelaterade uppgifter. KYDON tar bort dem vid nästa synkronisering och försöker igen tills servern bekräftar det.",
+     "consentOverruled": "Ditt samtycke från den här enheten gäller inte: det hade under tiden återkallats i ditt konto. Uppgifterna stannar på den här enheten. Vill du samtycka, gör det här igen.",
+     "removalTeam": "I ditt eget konto kan det fortfarande finnas hälsorelaterade uppgifter. KYDON tar bort dem så snart den här enheten arbetar med dina egna data igen i stället för teamets.",
+diff --git a/tests/datenregeln.spec.ts b/tests/datenregeln.spec.ts
+index d0a616ba0..a02f280e7 100644
+--- a/tests/datenregeln.spec.ts
++++ b/tests/datenregeln.spec.ts
+@@ -93,7 +93,6 @@ test.describe('Gesundheitsschicht: gleichzeitige Änderungen', () => {
+   }
+ 
+   test('beide ändern denselben Eintrag: keine Fassung verschwindet still', async () => {
+-    test.fail()
+     const { a, b, key } = await paarG()
+     // Die Uhr von B geht einen Tag vor; A ändert in Wahrheit zuletzt.
+     notiz(b, 'von B', '2026-12-11T10:00:00.000Z')
+@@ -103,7 +102,6 @@ test.describe('Gesundheitsschicht: gleichzeitige Änderungen', () => {
+   })
+ 
+   test('hier gelöscht, dort geändert: die Änderung verschwindet nicht still', async () => {
+-    test.fail()
+     const { a, b, key } = await paarG()
+     notiz(b, 'von B', '2026-12-10T10:00:00.000Z')
+     a.edit(ID, (x) => ({ health: { ...x.health, symptoms: [] } }))
+diff --git a/tests/gesundheit-anzeige.spec.ts b/tests/gesundheit-anzeige.spec.ts
+new file mode 100644
+index 000000000..b2b3c160b
+--- /dev/null
++++ b/tests/gesundheit-anzeige.spec.ts
+@@ -0,0 +1,36 @@
++import { expect, test } from '@playwright/test'
++import { grantConsent } from '../src/domain/health'
++import type { StoredData } from '../src/lib/store/localStore'
++import { FakeServer, USER, device } from './syncServer'
++import { person, storeOf } from './syncKern'
++
++/** Die andere Fassung eines Gesundheitseintrags, wie sie im Profil steht. Nur synthetische Daten. */
++const AT = '2026-12-01T08:00:00.000Z'
++
++test('eine Sicherung aus dem Gesundheitsabgleich nennt den Tag des Eintrags und lässt sich verwerfen', async ({ browser }) => {
++  test.setTimeout(90_000)
++  const a = person('athlete-1', 'Ada')
++  const ada = { ...a, profile: { ...a.profile, birthDate: '1998-04-02', onboardingCompletedAt: AT } }
++  const { page } = await device(browser, new FakeServer(), storeOf(ada))
++  const lab = { id: 'l1', day: '2026-11-28', marker: 'ferritin', value: 22, unit: 'µg/l', refLow: 30, refHigh: 400, lab: 'Labor', time: '07:40', fasting: true, trainingDayBefore: false, cyclePhase: null, infection: false, note: '', createdAt: AT, updatedAt: AT }
++  const copy: StoredData = storeOf({ ...ada, health: { ...grantConsent(a.health, 'lab', AT), labs: [lab] } } as typeof ada)
++  await page.goto('/profil', { waitUntil: 'domcontentloaded' })
++  await expect.poll(() => page.evaluate(async () => (await indexedDB.databases()).some((d) => d.name === 'kydon')), { timeout: 15_000 }).toBe(true)
++  await page.evaluate(async ({ copy, at, user }) => {
++    const db = await new Promise<IDBDatabase>((done) => { const o = indexedDB.open('kydon'); o.onsuccess = () => done(o.result) })
++    await new Promise<void>((done) => {
++      const tx = db.transaction('snapshots', 'readwrite')
++      tx.objectStore('snapshots').put(copy, `unsent:${at}`)
++      tx.oncomplete = () => done()
++    })
++    db.close()
++    localStorage.setItem('kydon.unsent.v1', JSON.stringify([{ at, count: 1, user, owner: '', health: true, who: { names: ['Ada'], more: 0 } }]))
++  }, { copy, at: '2026-12-10T08:00:00.000Z', user: USER })
++  await page.reload({ waitUntil: 'domcontentloaded' })
++  const row = page.getByTestId('sync-unsent')
++  await expect(row).toContainText('zwei Geräte denselben Gesundheitseintrag', { timeout: 20_000 })
++  await expect(row).toContainText(/28\.\s?(11\.|Nov)/)
++  await row.getByTestId('sync-unsent-ask').click()
++  await row.getByTestId('sync-unsent-drop').click()
++  await expect(row).toHaveCount(0)
++})
+diff --git a/tests/sync-gesundheit.spec.ts b/tests/sync-gesundheit.spec.ts
+index 26f85a47e..d3a4a68f6 100644
+--- a/tests/sync-gesundheit.spec.ts
++++ b/tests/sync-gesundheit.spec.ts
+@@ -105,13 +105,16 @@ test('jede Art: Befund, Symptom, Zyklus, Körperbild, Supplement, Foto, Peak Wee
+ })
+ 
+ for (const order of ['zuerst das ändernde Gerät', 'zuerst das löschende Gerät']) {
+-  test(`gelöscht hier, inzwischen dort geändert, ${order}: die Löschung gilt`, async () => {
++  test(`gelöscht hier, inzwischen dort geändert, ${order}: die Änderung bleibt, denn wer löschte, kannte sie nicht`, async () => {
+     const { server, a, b } = await pair()
+     drop(a, 'l1')
+     change(b, (h) => ({ ...h, labs: h.labs.map((l) => (l.id === 'l1' ? lab('l1', 99, new Date().toISOString()) : l)) }))
+     await ok(order.includes('ändernde') ? b : a)
+     await ok(order.includes('ändernde') ? a : b)
+-    await gone(server, a, b)
++    await ok(a)
++    await ok(b)
++    for (const g of [a, b]) expect(g.athlete('athlete-1')!.health.labs.find((l) => l.id === 'l1')?.value).toBe(99)
++    expect((await onServer(server)).get('lab:l1')).toMatchObject({ deleted: false, data: { value: 99 } })
+   })
+ }
+ 

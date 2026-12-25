@@ -141,7 +141,9 @@ test.describe(() => {
     expect(await gesammelt(page)).toEqual([])
     const spaet = await page.locator('main').innerText()
     await page.reload({ waitUntil: 'domcontentloaded' })
-    await page.waitForTimeout(4500)
+    // Bis zu fünf Dateien nacheinander, je nach Reihenfolge knapp unter oder über 4,5 s: warten, bis etwas dasteht.
+    await expect.poll(async () => (await page.locator('main').innerText().catch(() => '')).length, { timeout: 15_000 }).toBeGreaterThan(0)
+    await page.waitForTimeout(1000)
     expect((await page.locator('main').innerText()).split('\n')).toEqual(spaet.split('\n'))
   })
 })
@@ -213,4 +215,16 @@ test.describe('vorab.js', () => {
     await page.goto('/', { waitUntil: 'commit' })
     await expect(page.locator('main h1').first()).toBeVisible({ timeout: 8000 })
   })
+})
+
+test('Die Lizenztexte öffnen sich auch mit laufendem Service Worker und ohne Netz, nicht die App', async ({ page, context }) => {
+  await openGuest(page)
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller)
+  await netz(context, false)
+  await page.goto('/third-party-notices.txt', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('body')).toContainText('MuscleMap')
+  await expect(page.locator('#root')).toHaveCount(0)
+  await netz(context, true)
 })

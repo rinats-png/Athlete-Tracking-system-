@@ -97,6 +97,36 @@ test.describe('Team', () => {
     await expect(panel.getByRole('button', { name: 'Team auflösen' })).toBeVisible()
   })
 
+  const team = (role: 'owner' | 'coach') => status({
+    is_owner: role === 'owner', product: 'coach_team', limit: 30, seats: 2, measured: 2, over_limit_since: null,
+    team: { id: 't1', name: 'Halle Nord', role, open_invites: 0, members: [{ user_id: 'owner-1', role: 'owner', name: 'Inhaber', joined_at: new Date().toISOString() }] },
+  })
+  /** Zwei Personen anlegen, ehe die Verwaltung gezeigt wird. */
+  async function zuZweit(page: Page, role: 'owner' | 'coach') {
+    await asCoachWith(page, team(role))
+    await page.getByRole('button', { name: 'Athlet hinzufügen', exact: true }).or(page.getByRole('button', { name: 'Hinzufügen', exact: true })).first().click()
+    await expect(page.getByRole('button', { name: 'Archivieren' })).toHaveCount(2)
+  }
+
+  test('Personen löscht der Inhaber in der Teamverwaltung, nach Rückfrage', async ({ page }) => {
+    await zuZweit(page, 'owner')
+    await expect(page.getByTestId('coach-delete-team')).toContainText('Teamverwaltung')
+    const box = page.getByTestId('team-remove-people')
+    await expect(page.getByRole('button', { name: 'Athlet löschen' })).toHaveCount(1)
+    await box.getByRole('combobox').selectOption({ index: 2 })
+    await box.getByRole('button', { name: 'Athlet löschen' }).click()
+    await expect(page.getByRole('button', { name: 'Archivieren' })).toHaveCount(2)
+    await box.getByRole('button', { name: 'Endgültig löschen' }).click()
+    await expect(page.getByRole('button', { name: 'Archivieren' })).toHaveCount(1)
+  })
+
+  test('ein Trainer im Team kann niemanden löschen, nur archivieren', async ({ page }) => {
+    await zuZweit(page, 'coach')
+    await expect(page.getByTestId('coach-delete-team')).toContainText('nur der Inhaber')
+    await expect(page.getByTestId('team-remove-people')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Athlet löschen' })).toHaveCount(0)
+  })
+
   test('ein Trainer im Team sieht das Team, aber keine Verwaltung', async ({ page }) => {
     await asCoachWith(
       page,
@@ -126,4 +156,20 @@ test.describe('Team', () => {
     await expect(panel.getByRole('button', { name: 'Entfernen' })).toHaveCount(0)
     await expect(page.getByTestId('coach-plan')).toContainText('Die Stufe gehört dem Team')
   })
+})
+
+test('nach begonnener Löschung schaltet der Team-Weg den Abgleich erst nach der Warnung ein', async ({ page }) => {
+  await asCoachWith(page, status({ is_owner: false, team: { id: 't1', name: 'Halle Nord', role: 'coach', open_invites: 0, members: [] } }))
+  await page.evaluate(() => {
+    const user = JSON.parse(localStorage.getItem('kydon.auth')!).user.id
+    localStorage.setItem('kydon.account.deleting.v1', JSON.stringify({ user, at: 0, partial: true }))
+    localStorage.setItem('kydon.sync.enabled', 'off')
+  })
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  const note = page.getByTestId('team-panel').getByTestId('sync-after-delete')
+  await expect(note).toContainText('nichts entfernt')
+  expect(await page.evaluate(() => localStorage.getItem('kydon.sync.enabled'))).toBe('off')
+  await note.getByTestId('sync-after-delete-confirm').click()
+  await expect(note).toHaveCount(0)
+  expect(await page.evaluate(() => localStorage.getItem('kydon.sync.enabled'))).toBe('on')
 })

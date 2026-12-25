@@ -42,10 +42,10 @@ function Saved({ v }: { v: AutoSaved }) {
   return (
     <div role="status" data-testid="forgotten-notice" className={box}>
       <div className="min-w-0 flex-1">
-        <p className="font-semibold">{t(v.report === 'loose' && v.body === 'none' ? 'workout.report.looseTitle' : v.manual ? 'workout.unitSave.done' : 'workout.forgotten.title', { title: v.title })}</p>
-        {body && <p className="mt-0.5 text-ink-secondary">{t(body, { min: v.minutes })}</p>}
+        <p className="font-semibold">{t(v.empty ? 'workout.forgotten.emptyTitle' : v.report === 'loose' && v.body === 'none' ? 'workout.report.looseTitle' : v.manual ? 'workout.unitSave.done' : 'workout.forgotten.title', { title: v.title })}</p>
+        {v.empty ? <p className="mt-0.5 text-ink-secondary">{`${v.empty === 'deleted' ? `${t('workout.forgotten.deleted')} ` : ''}${t('workout.forgotten.emptyBody')}`}</p> : body && <p className="mt-0.5 text-ink-secondary">{t(body, { min: v.minutes })}</p>}
         {v.report && <p className="mt-0.5 text-ink-secondary" data-testid="forgotten-report">{t(`workout.report.${v.report}`)}</p>}
-        <Link to="/training" onClick={() => writeAutoSaved(null)} className="mt-1 inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">{t('workout.forgotten.open')}</Link>
+        {!v.empty && <Link to="/training" onClick={() => writeAutoSaved(null)} className="mt-1 inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">{t('workout.forgotten.open')}</Link>}
       </div>
       <button type="button" onClick={() => writeAutoSaved(null)} aria-label={t('workout.forgotten.close')} data-testid="forgotten-close" className="grid size-11 shrink-0 place-items-center rounded-full"><X size={16} aria-hidden /></button>
     </div>

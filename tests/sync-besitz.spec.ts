@@ -2,7 +2,7 @@ import { expect, test, type Browser, type Page } from '@playwright/test'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { SENSITIVE_CONSENT_VERSION } from '../src/lib/sensitiveConsent'
-import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, ids, openRestore, seriesRow, syncRun, syncState, workout } from './syncServer'
+import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, ids, openRestore, seriesRow, syncRun, syncState, workout, storeOf } from './syncServer'
 
 /**
  * Wem gehört was, und wer darf es löschen? Die Befunde der unabhängigen
@@ -12,6 +12,9 @@ import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device,
  * Gegen den gefälschten Server aus `syncServer.ts` — das belegt die
  * Entscheidungen der App, nicht das Verhalten der echten Datenbank.
  */
+
+/** 7,5 h Schlaf als Wert. Der blosse Text «7.5» steht zufällig auch in Zeitstempeln wie «…:07.552Z». */
+const SCHLAF = /[:[,]"?7\.5\b/
 
 test.beforeEach(() => { test.setTimeout(180_000) })
 
@@ -53,7 +56,6 @@ const expectSleep = (list: StoredAthlete['diary'], where: string) => {
   expect(list.find((e) => e.id === 'd2'), `${where}: Tag nur mit Schlaf`).toMatchObject({ sleepHours: 8 })
 }
 
-const storeOf = (page: Page): Promise<StoredData> => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!))
 const editStore = (page: Page, change: (d: StoredData) => StoredData) =>
   storeOf(page).then((d) => page.evaluate((next) => localStorage.setItem('kydon.data.v1', JSON.stringify(next)), change(d)))
 
@@ -106,7 +108,7 @@ test.describe('Was ein Gerät nicht senden darf, darf es auch nie löschen', () 
     // Das Gerät des Trainers hat sie nie bekommen.
     const seen = await athlete(trainer)
     expect(seen.profile.restingHr).toBeNull()
-    expect(JSON.stringify(seen.diary)).not.toContain('7.5')
+    expect(JSON.stringify(seen.diary)).not.toMatch(SCHLAF)
     expect(seen.diary.map((e) => e.id), 'ein Tag nur mit Schlaf erscheint nicht als leerer').toEqual(['d1'])
     expect((await syncState(trainer)).conflicts).toEqual([])
   })
@@ -493,10 +495,28 @@ test.describe('Zweitschrift nach einer Räumung', () => {
       localStorage.setItem('kydon.auth', JSON.stringify({ ...auth, user: { ...auth.user, id } }))
     }, TRAINER)
     await a.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect.poll(async () => a.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') ?? '{"athletes":[{"workouts":[]}]}').athletes[0].workouts.length), { timeout: 20_000 }).toBe(2)
+    // Sie wartet auf dem Platz ihres Kontos; das andere sieht nichts davon.
+    const platz = () => a.evaluate((user) => new Promise<string>((resolve) => {
+      const open = indexedDB.open('kydon')
+      open.onsuccess = () => {
+        const get = open.result.transaction('snapshots').objectStore('snapshots').get(`parked:${user}`)
+        get.onsuccess = () => { open.result.close(); resolve(JSON.stringify(get.result ?? null)) }
+      }
+    }), USER)
+    await expect.poll(platz, { timeout: 20_000 }).toContain('Erste Einheit')
     await a.waitForTimeout(5_000)
+    expect(await a.evaluate(() => localStorage.getItem('kydon.data.v1') ?? ''), 'nichts davon offen auf dem Gerät').not.toContain('Erste Einheit')
     expect(server.documents.filter((d) => d.owner_id === TRAINER), 'nichts vom ersten Konto im zweiten').toEqual([])
     expect(server.documents.filter((d) => d.owner_id === USER)).toHaveLength(1)
+    // Kommt das erste Konto zurück, ist alles wieder da.
+    await context.unroute('**/*.supabase.co/**')
+    await server.attach(context, USER)
+    await a.evaluate((id) => {
+      const auth = JSON.parse(localStorage.getItem('kydon.auth')!)
+      localStorage.setItem('kydon.auth', JSON.stringify({ ...auth, user: { ...auth.user, id } }))
+    }, USER)
+    await a.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect.poll(async () => a.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') ?? '{"athletes":[{"workouts":[]}]}').athletes[0].workouts.length), { timeout: 20_000 }).toBe(2)
     expect(await a.evaluate(() => localStorage.getItem('kydon.sync.user'))).toBe(USER)
   })
 })

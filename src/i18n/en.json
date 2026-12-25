@@ -9,7 +9,8 @@
       "offline": "This section isn't on this device yet and needs a connection once. Measuring and every section you've already opened keep working.",
       "generic": "Something went wrong here. Your saved data is kept.",
       "reload": "Reload",
-      "home": "Go to home"
+      "home": "Go to home",
+      "part": "This part could not be loaded. Your entries stay on screen. Save them first, then reload."
     }
   },
   "nav": {
@@ -149,7 +150,8 @@
       "biometric": "Biometric entry",
       "profile": "Profile",
       "file": "File"
-    }
+    },
+    "overtaken": "A newer KYDON version is already running in another window. Nothing more is saved in this window. Note down anything still open here, then reload."
   },
   "tests": {
     "fromLast": "Taken from the last measurement, please check.",
@@ -1593,7 +1595,10 @@
     "offline": "No connection. Buying needs a network.",
     "refresh": "Check status",
     "stripeNote": "Payment runs through Stripe; KYDON never sees card details. Subscriptions can be cancelled any time and run until the end of the paid period.",
-    "current": "current"
+    "current": "current",
+    "paymentFailed": "Your last payment failed. Please check your payment method.",
+    "paymentGraceUntil": "Your plan stays available until {{date}}.",
+    "paymentPaused": "The affected plan is paused until the payment succeeds. Your data stays."
   },
   "sportModule": {
     "eyebrow": "Sport module",
@@ -1921,15 +1926,31 @@
   },
   "syncAttention": {
     "signedOut": "Your sign-in has expired. Measuring continues on this device; syncing resumes after you sign in again.",
-    "otherAccount": "The records on this device belong to another account, so they are not synced. Sign in with that account or clear the device in your profile.",
-    "conflict": "An entry was changed differently on two devices. Both versions are kept — decide in your profile.",
+    "otherAccount": "Another account’s records are still on this device. They could not be set aside, so there is no room for yours here. Whatever you enter stays on this device as a saved copy for you. Nothing is synced here.",
+    "conflict": "Something is waiting for your decision: at least one entry has two versions. Both are kept, and nothing is used or deleted without you.",
     "signIn": "Sign in again",
     "open": "Open sync",
     "unreadable": "Part of the data in your account could not be read and is missing on this device. It is unchanged there; everything else is synced.",
     "newerVersion": "Your account holds data from a newer KYDON version. It stays untouched. Update the app to see it here.",
     "plans": "Two training plans are running at once. Both are kept — choose which one continues.",
     "openPlans": "Open plans",
-    "unsent": "Some entries had not been synced when the data on this device changed. They are saved on this device."
+    "unsent": "This device holds a saved copy with entries that are not being synced.",
+    "updateRequired": "This version of KYDON is too old to sync. Your entries stay on this device and reach your account after the update. First save anything you are entering right now.",
+    "update": "Update now",
+    "updating": "Updating …",
+    "storageFull": "There is too little storage on this device to sync. Nothing is lost here, but new entries do not reach your account. Back up your data in your profile and free up space.",
+    "held": "Another KYDON window is holding up syncing. Nothing is lost here, but new entries do not reach your account. Close the other KYDON windows and tabs. It will be tried again automatically.",
+    "unsentDeleted": "An athlete was deleted on another device. Data that existed only here is saved on this device.",
+    "older": "Older app",
+    "olderBody": "This change came from a device with an older app. It does not apply in your account yet: decide whether to use it.",
+    "olderGone": "The entry no longer exists here, but a device with an older app changed it. “Discard” keeps it deleted, “Use it” brings it back with that change.",
+    "olderPartly": "This version includes health-related details. Without your consent KYDON does not show them here, and “Use it” does not carry them over. To see them, first allow syncing them in your profile under “Data”.",
+    "olderUnknown": "Does this belong to this person? The entry came from a device with an older app, and your account does not have it. It may have belonged to someone who was deleted here. “Use it” adds it, “Discard” leaves it out.",
+    "ownerOnly": "“{{name}}” is deleted on this device but still in the team: only the team owner can delete this person for good. Everything else keeps syncing.",
+    "bringBack": "Bring back to this device",
+    "take": "Use it",
+    "drop": "Discard",
+    "later": "Decide later"
   },
   "quickStart": {
     "title": "Go now — no plan needed",

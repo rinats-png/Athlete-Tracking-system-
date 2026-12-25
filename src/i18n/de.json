@@ -9,7 +9,8 @@
       "offline": "Dieser Bereich liegt auf diesem Gerät noch nicht vor und braucht einmal eine Verbindung. Messen und alle schon geöffneten Bereiche funktionieren weiter.",
       "generic": "Hier ist ein Fehler aufgetreten. Deine gespeicherten Daten bleiben erhalten.",
       "reload": "Neu laden",
-      "home": "Zur Startseite"
+      "home": "Zur Startseite",
+      "part": "Dieser Teil konnte nicht geladen werden. Deine Eingaben bleiben stehen. Speichere sie zuerst und lade dann neu."
     }
   },
   "nav": {
@@ -149,7 +150,8 @@
       "biometric": "Körperwert",
       "profile": "Profil",
       "file": "Datei"
-    }
+    },
+    "overtaken": "In einem anderen Fenster läuft schon eine neuere KYDON-Version. In diesem Fenster wird nichts mehr gespeichert. Notiere, was hier noch offen steht, und lade dann neu."
   },
   "tests": {
     "fromLast": "Aus der letzten Messung übernommen, bitte prüfen.",
@@ -1593,7 +1595,10 @@
     "offline": "Keine Verbindung. Zum Kaufen braucht es Netz.",
     "refresh": "Stand prüfen",
     "stripeNote": "Die Zahlung läuft bei Stripe; Kartendaten sieht KYDON nie. Abos sind jederzeit kündbar und laufen bis zum Ende des bezahlten Zeitraums.",
-    "current": "aktuell"
+    "current": "aktuell",
+    "paymentFailed": "Deine letzte Zahlung ist gescheitert. Prüfe dein Zahlungsmittel.",
+    "paymentGraceUntil": "Deine Stufe bleibt bis {{date}} erhalten.",
+    "paymentPaused": "Bis die Zahlung gelingt, ruht die betroffene Stufe. Deine Daten bleiben."
   },
   "sportModule": {
     "eyebrow": "Sportmodul",
@@ -1921,15 +1926,31 @@
   },
   "syncAttention": {
     "signedOut": "Deine Anmeldung ist abgelaufen. Gemessen wird weiter auf diesem Gerät, abgeglichen erst nach einer neuen Anmeldung.",
-    "otherAccount": "Der Bestand auf diesem Gerät gehört zu einem anderen Konto und wird deshalb nicht abgeglichen. Melde dich mit jenem Konto an oder leere das Gerät im Profil.",
-    "conflict": "Ein Eintrag wurde auf zwei Geräten verschieden geändert. Beide Fassungen sind erhalten — entscheide im Profil.",
+    "otherAccount": "Auf diesem Gerät liegt noch der Bestand eines anderen Kontos. Er liess sich nicht beiseitelegen, deshalb gibt es hier keinen Platz für deinen. Was du einträgst, bleibt als Sicherung für dich auf diesem Gerät. Abgeglichen wird hier nichts.",
+    "conflict": "Hier wartet etwas auf deine Entscheidung: Zu mindestens einem Eintrag gibt es zwei Fassungen. Beide sind erhalten, und nichts wird ohne dich übernommen oder gelöscht.",
     "signIn": "Neu anmelden",
     "open": "Zum Abgleich",
     "unreadable": "Ein Teil deiner Daten im Konto liess sich nicht lesen und fehlt auf diesem Gerät. Er liegt dort unverändert; alles Übrige ist abgeglichen.",
     "newerVersion": "Im Konto liegen Daten aus einer neueren KYDON-Version. Sie bleiben unberührt. Aktualisiere die App, damit sie hier erscheinen.",
     "plans": "Zwei Trainingspläne laufen gleichzeitig. Beide sind erhalten — wähle, welcher weiterläuft.",
     "openPlans": "Zu den Plänen",
-    "unsent": "Beim Wechsel des Bestands waren Einträge noch nicht übertragen. Sie sind auf diesem Gerät gesichert."
+    "unsent": "Auf diesem Gerät liegt eine Sicherung mit Einträgen, die nicht abgeglichen werden.",
+    "updateRequired": "Diese KYDON-Version ist zu alt für den Abgleich. Deine Einträge bleiben auf diesem Gerät und gehen nach dem Aktualisieren ins Konto. Speichere zuerst, was du gerade eingibst.",
+    "update": "Jetzt aktualisieren",
+    "updating": "Wird aktualisiert …",
+    "storageFull": "Auf diesem Gerät ist zu wenig Speicher für den Abgleich. Hier geht nichts verloren, aber Neues kommt nicht ins Konto. Sichere deine Daten im Profil und schaffe Platz.",
+    "held": "Ein anderes Fenster von KYDON hält den Abgleich an. Hier geht nichts verloren, aber Neues kommt nicht ins Konto. Schliesse die anderen Fenster und Tabs von KYDON. Es wird von selbst erneut versucht.",
+    "unsentDeleted": "Ein Athlet wurde auf einem anderen Gerät gelöscht. Angaben, die nur hier standen, sind auf diesem Gerät gesichert.",
+    "older": "Ältere App",
+    "olderBody": "Diese Änderung kam von einem Gerät mit einer älteren App. Im Konto gilt sie noch nicht: Entscheide, ob sie übernommen wird.",
+    "olderGone": "Hier gibt es den Eintrag nicht mehr, ein Gerät mit einer älteren App hat ihn noch geändert. «Verwerfen» lässt ihn gelöscht, «Übernehmen» holt ihn mit dieser Änderung zurück.",
+    "olderPartly": "Zu dieser Fassung gehören gesundheitsnahe Angaben. Ohne deine Einwilligung zeigt KYDON sie hier nicht, und «Übernehmen» lässt sie weg. Willst du sie sehen, erlaube zuerst im Profil unter «Daten» ihren Abgleich.",
+    "olderUnknown": "Gehört das zu dieser Person? Der Eintrag kam von einem Gerät mit einer älteren App, und im Konto gibt es ihn nicht. Vielleicht gehörte er zu jemandem, der hier gelöscht wurde. «Übernehmen» fügt ihn hinzu, «Verwerfen» lässt ihn weg.",
+    "ownerOnly": "«{{name}}» ist auf diesem Gerät gelöscht, im Team aber noch da: Endgültig löschen kann diese Person nur der Inhaber des Teams. Alles andere gleicht weiter ab.",
+    "bringBack": "Hierher zurückholen",
+    "take": "Übernehmen",
+    "drop": "Verwerfen",
+    "later": "Später entscheiden"
   },
   "quickStart": {
     "title": "Sofort los — ohne Plan",

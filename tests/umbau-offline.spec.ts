@@ -32,7 +32,7 @@ test.describe('Löschen einzelner Einträge', () => {
     await b.context.close()
   })
 
-  test('ein geleerter Tagebuchtag bekommt einen Grabstein', async ({ browser }) => {
+  test('ein geleerter Tagebuchtag ist auch im Konto leer', async ({ browser }) => {
     const server = new FakeServer()
     const store = filledStore()
     const a = await device(browser, server, store)
@@ -48,7 +48,9 @@ test.describe('Löschen einzelner Einträge', () => {
     await weight.blur()
     await expect.poll(async () => (await athlete(a.page)).diary.length).toBe(0)
     await syncRun(a.page, '/tagebuch')
-    expect(server.live('diary')).toHaveLength(0)
+    // Die Zeile bleibt leer stehen, damit andere Geräte wissen, dass der Wert abgelöst ist.
+    expect(server.days()).toHaveLength(0)
+    expect(JSON.stringify(server.live('diary'))).not.toContain('"v":80')
     await a.context.close()
   })
 })

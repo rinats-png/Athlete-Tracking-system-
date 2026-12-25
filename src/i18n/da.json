@@ -9,7 +9,8 @@
       "offline": "Dette område findes endnu ikke på enheden og kræver forbindelse én gang. Måling og alle områder, du allerede har åbnet, virker fortsat.",
       "generic": "Der opstod en fejl her. Dine gemte data bevares.",
       "reload": "Genindlæs",
-      "home": "Til forsiden"
+      "home": "Til forsiden",
+      "part": "Denne del kunne ikke indlæses. Dine indtastninger bliver stående. Gem dem først, og genindlæs derefter."
     }
   },
   "nav": {
@@ -149,7 +150,8 @@
       "biometric": "Biometrisk post",
       "profile": "Profil",
       "file": "Fil"
-    }
+    },
+    "overtaken": "En nyere KYDON-version kører allerede i et andet vindue. I dette vindue gemmes der ikke mere. Notér det, der stadig er åbent her, og genindlæs derefter."
   },
   "tests": {
     "fromLast": "Overført fra den seneste måling, tjek venligst.",
@@ -1593,7 +1595,10 @@
     "offline": "Ingen forbindelse. Køb kræver netværk.",
     "refresh": "Tjek status",
     "stripeNote": "Betalingen foregår hos Stripe; KYDON ser aldrig kortoplysninger. Abonnementer kan opsiges når som helst og løber til udgangen af den betalte periode.",
-    "current": "nuværende"
+    "current": "nuværende",
+    "paymentFailed": "Din seneste betaling mislykkedes. Tjek din betalingsmetode.",
+    "paymentGraceUntil": "Dit abonnementsniveau bevares indtil {{date}}.",
+    "paymentPaused": "Niveauet er sat på pause, indtil betalingen lykkes. Dine data bevares."
   },
   "sportModule": {
     "eyebrow": "Sportmodul",
@@ -1921,15 +1926,31 @@
   },
   "syncAttention": {
     "signedOut": "Dit login er udløbet. Du kan stadig måle på denne enhed; synkronisering sker først efter et nyt login.",
-    "otherAccount": "Dataene på denne enhed hører til en anden konto og synkroniseres derfor ikke. Log ind med den konto, eller ryd enheden i profilen.",
-    "conflict": "En post er ændret forskelligt på to enheder. Begge versioner er bevaret — beslut i profilen.",
+    "otherAccount": "En anden kontos data ligger stadig på denne enhed. De kunne ikke lægges til side, så her er ikke plads til dine. Det, du indtaster, bliver på enheden som en gemt kopi til dig. Her synkroniseres intet.",
+    "conflict": "Noget venter på din beslutning: Mindst én post findes i to versioner. Begge er bevaret, og intet bliver overtaget eller slettet uden dig.",
     "signIn": "Log ind igen",
     "open": "Til synkronisering",
     "unreadable": "En del af dine data i kontoen kunne ikke læses og mangler på denne enhed. Den ligger uændret der; alt andet er synkroniseret.",
     "newerVersion": "I kontoen ligger data fra en nyere KYDON-version. De forbliver urørte. Opdater appen for at se dem her.",
     "plans": "To træningsplaner kører samtidig. Begge er bevaret — vælg, hvilken der fortsætter.",
     "openPlans": "Til planerne",
-    "unsent": "Da data skiftede, var nogle poster ikke synkroniseret. De er gemt på denne enhed."
+    "unsent": "På denne enhed ligger en gemt kopi med poster, der ikke synkroniseres.",
+    "updateRequired": "Denne version af KYDON er for gammel til at synkronisere. Dine poster bliver på denne enhed og kommer på kontoen efter opdateringen. Gem først det, du er ved at indtaste.",
+    "update": "Opdater nu",
+    "updating": "Opdaterer …",
+    "storageFull": "Der er for lidt hukommelse på denne enhed til at synkronisere. Intet går tabt her, men nye poster når ikke frem til kontoen. Sikkerhedskopiér dine data i profilen, og frigør plads.",
+    "held": "Et andet KYDON-vindue holder synkroniseringen tilbage. Intet går tabt her, men nye poster når ikke frem til kontoen. Luk de andre KYDON-vinduer og faner. Der prøves automatisk igen.",
+    "unsentDeleted": "En atlet blev slettet på en anden enhed. Data, der kun fandtes her, er gemt på denne enhed.",
+    "older": "Ældre app",
+    "olderBody": "Ændringen kom fra en enhed med en ældre app. Den gælder endnu ikke i kontoen: Afgør, om den skal bruges.",
+    "olderGone": "Posten findes ikke længere her, men en enhed med en ældre app har ændret den. »Kassér« lader den være slettet, »Overtag« henter den tilbage med denne ændring.",
+    "olderPartly": "Til denne version hører helbredsrelaterede oplysninger. Uden dit samtykke viser KYDON dem ikke her, og »Overtag« udelader dem. Vil du se dem, så tillad først synkronisering af dem i profilen under »Data«.",
+    "olderUnknown": "Hører dette til denne person? Posten kom fra en enhed med en ældre app og findes ikke i kontoen. Måske hørte den til en person, der er slettet her. »Overtag« tilføjer den, »Kassér« udelader den.",
+    "ownerOnly": "»{{name}}« er slettet på denne enhed, men findes stadig i teamet: Kun teamets ejer kan slette denne person endeligt. Alt andet synkroniseres fortsat.",
+    "bringBack": "Hent tilbage hertil",
+    "take": "Overtag",
+    "drop": "Kassér",
+    "later": "Beslut senere"
   },
   "quickStart": {
     "title": "Kom i gang nu — uden plan",

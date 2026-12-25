@@ -1,4 +1,5 @@
-import { QUARANTINE_KEY, QUARANTINE_MAX_CHARS, repairKey, writeHeld } from './reviveQuarantine'
+import { QUARANTINE_KEY, foreignHere } from '@/lib/supabase/syncState'
+import { QUARANTINE_MAX_CHARS, repairKey, writeHeld } from './reviveQuarantine'
 import { CURRENT_SCHEMA_VERSION, type QuarantineEntry } from './schema'
 
 export interface StoredQuarantineEntry extends QuarantineEntry {
@@ -26,6 +27,11 @@ export interface StoredQuarantineEntry extends QuarantineEntry {
  * solange nichts gespeichert wurde, scheitert derselbe Eintrag bei jedem
  * Start. Passt die Quarantäne nicht mehr in den Speicher, bleibt sie, wie sie
  * war — lieber die älteren Einträge behalten als alle verlieren.
+ *
+ * SIE GEHÖRT ZUM BESTAND auf diesem Gerät. Geht er, geht sie; macht er dem eines
+ * anderen Kontos Platz, kommt sie mit beiseite (`place.ts`). Ausgegeben wird sie
+ * nur dem, dem der Bestand gehört: in den Rohwerten steht auch, was auf den
+ * Bildschirmen verborgen ist.
  */
 export function keepInQuarantine(entries: QuarantineEntry[], now = new Date()): number {
   const existing = readQuarantine()
@@ -87,14 +93,6 @@ export function confirmRepaired(now = new Date()): void {
   }
 }
 
-export function clearQuarantine(): void {
-  try {
-    localStorage.removeItem(QUARANTINE_KEY)
-  } catch {
-    /* Der Speicher war ohnehin nicht verfügbar. */
-  }
-}
-
 /** Die Quarantäne als Datei, lesbar ohne die App. */
 export function exportQuarantine(appVersion = __APP_VERSION__): string {
   return JSON.stringify(
@@ -103,7 +101,7 @@ export function exportQuarantine(appVersion = __APP_VERSION__): string {
       schemaVersion: CURRENT_SCHEMA_VERSION,
       appVersion,
       createdAt: new Date().toISOString(),
-      entries: readQuarantine(),
+      entries: foreignHere() ? [] : readQuarantine(),
     },
     null,
     2,

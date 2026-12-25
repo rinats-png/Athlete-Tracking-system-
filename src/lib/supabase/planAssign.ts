@@ -1,4 +1,6 @@
-import { getSupabase, isSupabaseConfigured } from './client'
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { isSupabaseConfigured } from './client'
+import { outgoing, type Carries, type Outgoing } from './outgoing'
 import { parseReportedSets, type ReportedMove, type ReportedSet } from '@/domain/assignmentReport'
 
 /**
@@ -57,16 +59,10 @@ export interface ProgressRow {
   sets: ReportedSet[]
 }
 
-type Client = NonNullable<Awaited<ReturnType<typeof getSupabase>>>
-type Ready = { supabase: Client; error?: undefined } | { supabase: null; error: 'unavailable' | 'not_signed_in' }
-
-async function ready(): Promise<Ready> {
-  if (!isSupabaseConfigured()) return { supabase: null, error: 'unavailable' }
-  const supabase = await getSupabase()
-  if (!supabase) return { supabase: null, error: 'unavailable' }
-  const { data } = await supabase.auth.getUser()
-  if (!data.user) return { supabase: null, error: 'not_signed_in' }
-  return { supabase }
+async function ready(carries: Carries): Promise<Outgoing | { ok: false; reason: 'unavailable' | 'not_signed_in' | 'failed' }> {
+  if (!isSupabaseConfigured()) return fail('unavailable')
+  const out = await outgoing(carries)
+  return out.ok ? out : fail(out.reason === 'foreign' ? 'failed' : out.reason)
 }
 
 const fail = (reason: 'unavailable' | 'not_signed_in' | 'failed'): { ok: false; reason: typeof reason } => ({ ok: false, reason })
@@ -83,7 +79,7 @@ const COLUMNS = 'id, athlete_id, name, status, share_done, share_results, share_
  * Server die Spalte noch nicht (Migration nicht eingespielt), noch einmal
  * ohne sie — sonst fiele die ganze Liste aus.
  */
-async function selectAssignments(supabase: Client, columns: string, filter: (q: any) => any, limit: number): Promise<Row[] | null> {
+async function selectAssignments(supabase: SupabaseClient, columns: string, filter: (q: any) => any, limit: number): Promise<Row[] | null> {
   for (const cols of [`${columns}, share_details, share_details_confirmed_at`, `${columns}, share_details`, columns]) {
     const { data, error } = await filter(supabase.from('plan_assignments').select(cols)).order('created_at', { ascending: false }).limit(limit)
     if (!error && Array.isArray(data)) return data as Row[]
@@ -93,23 +89,23 @@ async function selectAssignments(supabase: Client, columns: string, filter: (q: 
 
 /** Athlet: Zuweisungen an mich (Angebote und angenommene). */
 export async function fetchMyAssignments(): Promise<AssignResult<Assignment[]>> {
-  const r = await ready()
-  if (!r.supabase) return fail(r.error)
+  const r = await ready('account')
+  if (!r.ok) return r
   const rows = await selectAssignments(r.supabase, `${COLUMNS}, payload`, (q) => q.in('status', ['offered', 'accepted']), 20)
   return rows ? { ok: true, value: rows.map((x) => toAssignment(x, true)) } : fail('failed')
 }
 
 export async function respondAssignment(id: string, accept: boolean, shares: Shares): Promise<AssignResult<boolean>> {
-  const r = await ready()
-  if (!r.supabase) return fail(r.error)
-  const { data, error } = await r.supabase.rpc('respond_plan_assignment', { p_id: id, p_accept: accept, p_share_done: shares.done, p_share_results: shares.results, p_share_hr: shares.hr })
+  const r = await ready(accept ? 'store' : 'account')
+  if (!r.ok) return r
+  const { data, error } = await r.send((supabase) => supabase.rpc('respond_plan_assignment', { p_id: id, p_accept: accept, p_share_done: shares.done, p_share_results: shares.results, p_share_hr: shares.hr }))
   return error ? fail('failed') : { ok: true, value: data === true }
 }
 
 export async function setShares(id: string, shares: Shares): Promise<AssignResult<boolean>> {
-  const r = await ready()
-  if (!r.supabase) return fail(r.error)
-  const { data, error } = await r.supabase.rpc('set_plan_assignment_share', { p_id: id, p_done: shares.done, p_results: shares.results, p_hr: shares.hr })
+  const r = await ready('account')
+  if (!r.ok) return r
+  const { data, error } = await r.send((supabase) => supabase.rpc('set_plan_assignment_share', { p_id: id, p_done: shares.done, p_results: shares.results, p_hr: shares.hr }))
   return error ? fail('failed') : { ok: true, value: data === true }
 }
 
@@ -124,11 +120,11 @@ export const SHARE_TEXT_VERSION = '2026-12-23'
  * nicht, gehen die alten Aufrufe raus, ergänzt um den frisch gelesenen Stand.
  */
 export async function setAllShares(id: string, shares: SharesSaid, details: boolean | null): Promise<AssignResult<boolean>> {
-  const r = await ready()
-  if (!r.supabase) return fail(r.error)
-  const { data, error } = await r.supabase.rpc('set_plan_shares', { p_id: id, p_done: shares.done, p_results: shares.results, p_hr: shares.hr, p_details: details, p_text: SHARE_TEXT_VERSION })
+  const out = await ready('account')
+  if (!out.ok) return out
+  const { data, error } = await out.send((supabase) => supabase.rpc('set_plan_shares', { p_id: id, p_done: shares.done, p_results: shares.results, p_hr: shares.hr, p_details: details, p_text: SHARE_TEXT_VERSION }))
   if (!error) return { ok: true, value: data === true }
-  if (error.code !== 'PGRST202') return fail('failed')
+  if ((error as { code?: string }).code !== 'PGRST202') return fail('failed')
   const { done, results, hr } = shares
   const baseSaid = done !== null || results !== null || hr !== null
   let full: Shares
@@ -154,33 +150,33 @@ export async function setAllShares(id: string, shares: SharesSaid, details: bool
  * den auch ein Server ohne Migration 20261027100000 versteht.
  */
 export async function reportCompletion(id: string, c: { key: string; day: string; durationMin: number; rpe: number; avgHr: number | null; maxHr: number | null }, details?: { plannedDay: string | null; sets: ReportedSet[] }): Promise<AssignResult<boolean>> {
-  const r = await ready()
-  if (!r.supabase) return fail(r.error)
+  const r = await ready('store')
+  if (!r.ok) return r
   const base = { p_id: id, p_key: c.key, p_day: c.day, p_duration: c.durationMin, p_rpe: c.rpe, p_avg: c.avgHr, p_max: c.maxHr }
-  const { data, error } = await r.supabase.rpc('report_plan_completion', details ? { ...base, p_planned: details.plannedDay, p_sets: details.sets } : base)
+  const { data, error } = await r.send((supabase) => supabase.rpc('report_plan_completion', details ? { ...base, p_planned: details.plannedDay, p_sets: details.sets } : base))
   return error ? fail('failed') : { ok: true, value: data === true }
 }
 
 /** Athlet: Freigabe «Verschiebungen und Sätze» ein/aus. Aus löscht auf dem Server, was schon gemeldet war. */
 export async function setDetailsShare(id: string, on: boolean): Promise<AssignResult<boolean>> {
-  const r = await ready()
-  if (!r.supabase) return fail(r.error)
-  const { data, error } = await r.supabase.rpc('set_plan_assignment_details', { p_id: id, p_on: on })
+  const r = await ready('account')
+  if (!r.ok) return r
+  const { data, error } = await r.send((supabase) => supabase.rpc('set_plan_assignment_details', { p_id: id, p_on: on }))
   return error ? fail('failed') : { ok: true, value: data === true }
 }
 
 /** Athlet: alle Verschiebungen des Blocks melden (ersetzt die vorige Liste). */
 export async function reportMoves(id: string, moves: ReportedMove[]): Promise<AssignResult<boolean>> {
-  const r = await ready()
-  if (!r.supabase) return fail(r.error)
-  const { data, error } = await r.supabase.rpc('report_plan_moves', { p_id: id, p_moves: moves })
+  const r = await ready('store')
+  if (!r.ok) return r
+  const { data, error } = await r.send((supabase) => supabase.rpc('report_plan_moves', { p_id: id, p_moves: moves }))
   return error ? fail('failed') : { ok: true, value: data === true }
 }
 
 /** Trainer: verschobene Termine einer Zuweisung (nur mit Freigabe «Verschiebungen und Sätze»). */
 export async function fetchMoves(id: string): Promise<AssignResult<ReportedMove[]>> {
-  const r = await ready()
-  if (!r.supabase) return fail(r.error)
+  const r = await ready('account')
+  if (!r.ok) return r
   const { data, error } = await r.supabase.rpc('coach_plan_moves', { p_id: id })
   if (error || !Array.isArray(data)) return fail('failed')
   return { ok: true, value: (data as { session_key: string; from_day: string; to_day: string; time: string | null }[]).map((x) => ({ key: x.session_key, from: x.from_day, to: x.to_day, time: x.time ?? null })) }
@@ -188,8 +184,8 @@ export async function fetchMoves(id: string): Promise<AssignResult<ReportedMove[
 
 /** Trainer: die mit mir aktiv verbundenen Athleten, die ein Konto haben. */
 export async function fetchLinkedAthletes(): Promise<AssignResult<LinkedAthlete[]>> {
-  const r = await ready()
-  if (!r.supabase) return fail(r.error)
+  const r = await ready('account')
+  if (!r.ok) return r
   const { data, error } = await r.supabase.from('coach_athlete_links').select('athlete_id, athletes(first_name, last_name, user_id)').eq('status', 'active')
   if (error || !Array.isArray(data)) return fail('failed')
   const list: LinkedAthlete[] = []
@@ -202,30 +198,30 @@ export async function fetchLinkedAthletes(): Promise<AssignResult<LinkedAthlete[
 }
 
 export async function fetchCoachAssignments(): Promise<AssignResult<Assignment[]>> {
-  const r = await ready()
-  if (!r.supabase) return fail(r.error)
+  const r = await ready('account')
+  if (!r.ok) return r
   const rows = await selectAssignments(r.supabase, COLUMNS, (q) => q, 50)
   return rows ? { ok: true, value: rows.map((x) => toAssignment(x, false)) } : fail('failed')
 }
 
 /** `consentAttested`: der Trainer bestätigt, dass der Athlet volljährig ist oder die Einwilligung der Eltern vorliegt. */
 export async function offerAssignment(athleteId: string, name: string, payload: unknown, consentAttested: boolean): Promise<AssignResult<string>> {
-  const r = await ready()
-  if (!r.supabase) return fail(r.error)
-  const { data, error } = await r.supabase.rpc('offer_plan_assignment', { p_athlete_id: athleteId, p_name: name, p_payload: payload, p_consent_attested: consentAttested })
+  const r = await ready('store')
+  if (!r.ok) return r
+  const { data, error } = await r.send((supabase) => supabase.rpc('offer_plan_assignment', { p_athlete_id: athleteId, p_name: name, p_payload: payload, p_consent_attested: consentAttested }))
   return error || typeof data !== 'string' ? fail('failed') : { ok: true, value: data }
 }
 
 export async function withdrawAssignment(id: string): Promise<AssignResult<boolean>> {
-  const r = await ready()
-  if (!r.supabase) return fail(r.error)
-  const { data, error } = await r.supabase.rpc('withdraw_plan_assignment', { p_id: id })
+  const r = await ready('account')
+  if (!r.ok) return r
+  const { data, error } = await r.send((supabase) => supabase.rpc('withdraw_plan_assignment', { p_id: id }))
   return error ? fail('failed') : { ok: true, value: data === true }
 }
 
 export async function fetchProgress(id: string): Promise<AssignResult<ProgressRow[]>> {
-  const r = await ready()
-  if (!r.supabase) return fail(r.error)
+  const r = await ready('account')
+  if (!r.ok) return r
   const { data, error } = await r.supabase.rpc('coach_plan_progress', { p_id: id })
   if (error || !Array.isArray(data)) return fail('failed')
   return { ok: true, value: (data as { session_key: string; day: string; duration_min: number | null; rpe: number | null; avg_hr: number | null; max_hr: number | null; planned_day?: string | null; sets?: unknown }[]).map((x) => ({ key: x.session_key, day: x.day, durationMin: x.duration_min, rpe: x.rpe, avgHr: x.avg_hr, maxHr: x.max_hr, plannedDay: x.planned_day ?? null, sets: parseReportedSets(x.sets) })) }

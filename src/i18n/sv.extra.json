@@ -786,7 +786,9 @@
       "people_one": "{{count}} person",
       "people_other": "{{count}} personer",
       "mixedAxes": "Urvalet innehåller olika idrotter, så jämförelsen görs på de allmänna axlarna."
-    }
+    },
+    "deleteTeamOwner": "Du kan radera personer permanent i laghanteringen längre ned.",
+    "deleteTeamMember": "Bara ägaren kan radera personer i laget, i laghanteringen. Du kan arkivera dem här."
   },
   "profile": {
     "title": "Profil",
@@ -815,7 +817,6 @@
     "export": "Exportera",
     "import": "Importera",
     "importFailed": "Filen kunde inte läsas.",
-    "loadDemo": "Ladda demodata",
     "reset": "Radera alla data",
     "resetWhat": "Mätvärden, profiler och inställningar försvinner från den här enheten. Spara först det du vill behålla.",
     "resetConfirm": "Verkligen radera allt?",
@@ -1404,7 +1405,18 @@
       "withdraw": "Återkalla",
       "confirm": "Därmed raderas {{count}} poster i den här kategorin slutgiltigt. Exporten dessförinnan är din enda kopia.",
       "confirmYes": "Återkalla och radera",
-      "local": "De här uppgifterna stannar på din enhet. De når andrakopian bara totalsträckskrypterade med din fras — utan frasen lämnar ingenting den här enheten. Din export innehåller dem fullständigt."
+      "local": "De här uppgifterna stannar på din enhet. De når andrakopian bara totalsträckskrypterade med din fras — utan frasen lämnar ingenting den här enheten. Din export innehåller dem fullständigt.",
+      "open": {
+        "state": "Oklart om det fortfarande gäller",
+        "question": "Appen vet inte om samtycket fortfarande gäller: det har skett en återkallelse på en annan enhet, en ny fras, uppgifter från en fil, eller så saknas dess poster på den här enheten. Tills du säger till visas, överförs och delas inget av det.",
+        "count": "{{category}}, berörda poster på den här enheten: {{count}}. ”Nej” raderar dem slutgiltigt.",
+        "none": "På den här enheten finns inga sådana poster.",
+        "keep": "Ja, det gäller",
+        "drop": "Nej, radera",
+        "no": "Nej",
+        "missing_one": "I kontot finns fortfarande {{count}} sådan post som saknas här. ”Nej” raderar den slutgiltigt.",
+        "missing_other": "I kontot finns fortfarande {{count}} sådana poster som saknas här. ”Nej” raderar dem slutgiltigt."
+      }
     },
     "categories": {
       "lab": "Labbvärden",
@@ -1576,6 +1588,20 @@
       "metabolic": "Ämnesomsättning",
       "muscle": "Muskel, lever, njure"
     },
+    "self": {
+      "title": "Vilken post i laget är du?",
+      "body": "Det avgör vem dina hälsouppgifter och återkallelser kopplas till. Du kan inte ändra svaret själv efteråt, bara anmäla att det är fel. Är du osäker, lämna frågan öppen och red ut det i laget.",
+      "since": "skapad {{date}}",
+      "nobody": "Ingen av dem",
+      "confirm": "Spara svaret",
+      "failed": "Det gick inte: Servern kunde inte nås, eller så hör posten redan till någon annan. Inget har kopplats.",
+      "is": "Din post i laget: {{name}}",
+      "isNobody": "Det finns ingen post för dig i laget.",
+      "wrong": "Det stämmer inte",
+      "wrongHint": "Stämmer det inte pausar KYDON synkroniseringen av dina hälsodata på den här enheten. Bara operatören kan rätta det, efter att ha kontrollerat vem du är. Inget går förlorat på den här enheten.",
+      "disputed": "Du har sagt att det inte stämmer. Synkroniseringen av dina hälsodata är pausad på den här enheten: inget skickas, hämtas eller raderas, och även återkallelser väntar.",
+      "right": "Det stämmer ändå"
+    },
     "key": {
       "title": "Nyckel och andrakopia",
       "subtitle": "Totalsträckskrypterat — operatören kan inte läsa dessa uppgifter",
@@ -1594,6 +1620,8 @@
       "phraseInput": "Fras",
       "unlock": "Lås upp",
       "wrongPhrase": "Frasen stämmer inte med den här kopian.",
+      "personWaits": "För minst en person tar kontot inte emot hälsodata, eftersom personen inte finns där. Inget är förlorat på den här enheten. Övriga personer är synkroniserade.",
+      "selfUnknown": "I laget går det inte att säkert se vilken post som är din. Därför är synkroniseringen av dina hälsodata pausad: Inget skickas, hämtas eller raderas, och återkallade samtycken väntar också. Inget är förlorat på den här enheten. KYDON kontrollerar igen vid varje synkronisering.",
       "unlocked": "Upplåst. Hälsouppgifter synkas krypterat.",
       "unlockedHint": "Servern ser en identifierare, en tidsstämpel och ett block krypterad text. Ingen kategori, inget datum, inget värde.",
       "syncNow": "Synka nu",
@@ -1607,7 +1635,14 @@
       "drop": "Radera andrakopian",
       "dropConfirm": "Den krypterade andrakopian tas bort helt från servern, tillsammans med salt och kontrollvärde. Dina uppgifter på den här enheten rörs inte.",
       "dropYes": "Radera från servern",
-      "failed": "Det gick inte. Försök igen."
+      "failed": "Det gick inte. Försök igen.",
+      "kept_one": "Allt är inte synkroniserat än: en kopia väntar på ditt beslut (Profil, Synkronisering)",
+      "kept_other": "Allt är inte synkroniserat än: {{count}} kopior väntar på ditt beslut (Profil, Synkronisering)",
+      "withdrawn": "Serverkopian återkallad {{date}}. Sedan dess tar servern inte emot något från någon enhet. Dina data på den här enheten finns kvar.",
+      "withdrawnEmpty": "Bekräftat av servern: där finns inget kvar.",
+      "withdrawnLeft": "Poster eller delningar kvar på servern: {{count}}",
+      "allow": "Samtyck igen och tillåt serverkopian",
+      "withdrawnMarkers": "Av tidigare raderade poster behåller servern bara en kod utan innehåll, så att de inte dyker upp igen: {{count}}"
     },
     "poses": {
       "frontRelaxed": "Framifrån, avslappnad",
@@ -1641,7 +1676,7 @@
     "share": {
       "title": "Dela med en tränare",
       "subtitle": "Per kategori, en i taget, går att dra tillbaka när som helst.",
-      "intro": "En delning är en avskrift av dagens läge, krypterad för just den tränaren. Nya poster når hen först när du uppdaterar den.",
+      "intro": "En delning är en avskrift av dagens läge, krypterad för just den tränaren. Nya poster når hen först när du uppdaterar den. Raderar du en post försvinner den även ur avskriften.",
       "checking": "Kontrollerar …",
       "locked": "Skriv in din fras först. Utan den kan appen inte kryptera något som någon annan kan öppna.",
       "noCoach": "Inget tränarkonto kopplat. En delning går bara till någon du är kopplad till.",
@@ -1661,8 +1696,16 @@
         "not_signed_in": "Inte inloggad.",
         "no_envelope": "Ditt nyckelpar kunde inte skapas.",
         "no_coach_key": "Den här tränarens nyckel går inte att nå.",
-        "failed": "Det gick inte."
-      }
+        "failed": "Det gick inte.",
+        "changed": "Samtycket för den här kategorin har ändrats, kanske på en annan enhet. Inget har delats."
+      },
+      "someCoach": "ett tränarkonto",
+      "ended": "{{category}} till {{coach}}: appen har dragit tillbaka delningen eftersom det är oklart om samtycket bakom den fortfarande gäller.",
+      "endedEntry": "{{category}} till {{coach}}: du har raderat en post. Appen kunde inte ta bort den enskilt ur avskriften och har därför dragit tillbaka hela delningen.",
+      "endedAgain": "Du kan dela på nytt.",
+      "endedSeen": "Uppfattat",
+      "elsewhere": "Andra delningar från det här kontot",
+      "unknownPerson": "Personen finns inte på den här enheten"
     },
     "shared": {
       "eyebrow": "Tränarområde",
@@ -1675,6 +1718,34 @@
       "unreadable": "Den här delningen hör till ett tidigare nyckelpar och går inte längre att öppna. Idrottaren måste ge den på nytt.",
       "takenAt": "Avskrift från {{date}}",
       "reload": "Ladda om"
+    },
+    "entries": {
+      "title": "Dina poster",
+      "closed": "Du kan alltid se, exportera och ta bort dem.",
+      "open": "Se och ta bort enskilda dagar."
+    },
+    "lost": {
+      "title_one": "{{count}} post finns på den här enheten men inte längre i kontot.",
+      "title_other": "{{count}} poster finns på den här enheten men inte längre i kontot.",
+      "why": "Troligen raderade du detta på en annan enhet för mer än 90 dagar sedan; så länge minns kontot en radering. Tills du svarar stannar allt här och går varken till kontot eller in i en delning.",
+      "hint": "”Radera slutgiltigt” tar bort ikryssade poster på alla enheter; resten stannar och kommer tillbaka till kontot.",
+      "alike": "{{count}} poster ser likadana ut här och kan bara väljas tillsammans.",
+      "keep": "Behåll"
+    },
+    "missing": {
+      "title_one": "På den här enheten saknas {{count}} post som fortfarande finns i kontot.",
+      "title_other": "På den här enheten saknas {{count}} poster som fortfarande finns i kontot.",
+      "why": "Du kanske raderade något här innan appen uppdaterades: den tidigare versionen meddelade inte kontot. Tills du svarar ligger allt kvar i kontot, visas inte här och skickas inte vidare till någon från den här enheten. ”Radera slutgiltigt” gäller på alla enheter. Om du är osäker: återställ och radera sedan posterna en i taget.",
+      "unsure_one": "{{count}} post laddades upp av en annan enhet efter den senaste synkroniseringen här. Den kan vara ny och är därför inte ikryssad.",
+      "unsure_other": "{{count}} poster laddades upp av en annan enhet efter den senaste synkroniseringen här. De kan vara nya och är därför inte ikryssade.",
+      "each": "Visa och välj en i taget",
+      "hint": "”Radera slutgiltigt” raderar de ikryssade posterna på alla enheter, övriga kommer tillbaka.",
+      "uploaded": "uppladdad {{date}}",
+      "alike": "{{count}} poster ser likadana ut här. De är därför inte ikryssade och kan bara väljas tillsammans. ”Visa innehåll” skiljer dem åt.",
+      "show": "Visa innehåll",
+      "unread": "Innehållet går inte att läsa just nu.",
+      "restore": "Återställ",
+      "drop": "Radera slutgiltigt"
     }
   },
   "peak": {
@@ -1825,7 +1896,33 @@
     },
     "selfNotice": "Din egen profil ingår i lagets data: tränare i laget kan se dina egna prestationsdata.",
     "selfConfirm": "Jag vill dela det.",
-    "selfCarry": "Tar du med dina data ser laget även din egen profil."
+    "selfCarry": "Tar du med dina data ser laget även din egen profil.",
+    "removeTitle": "Radera personer permanent",
+    "removeHint": "Bara du som ägare kan radera personer ur lagets data. Vill du bara dölja någon räcker arkivet.",
+    "removePick": "Välj person",
+    "deleted": {
+      "title": "Raderat av tränare",
+      "hint": "Träningsposter, resultat, tester och planer som en tränare raderar i lagets data sparas i {{count}} dagar för dig som ägare. Fritext, foton och hälsouppgifter sparas inte: de försvinner direkt.",
+      "unread": "Det gick inte att kontrollera om något finns här.",
+      "retry": "Kontrollera igen",
+      "entry": "Post",
+      "dates": "Raderat {{from}}, sparas till {{until}}",
+      "hidden": "Hälsorelaterade uppgifter ingår. Utan ditt samtycke visar KYDON dem inte här.",
+      "waits": "Det hör till en post som själv är raderad. Återställ den först.",
+      "restore": "Återställ",
+      "restoreAll": "Återställ allt",
+      "finalize": "Radera för gott …",
+      "finalizeAll": "Radera allt för gott …",
+      "ask": "Innehållet raderas direkt och kan sedan inte återställas.",
+      "askAll": "Allt som tränare har raderat för den här personen tas bort direkt och kan sedan inte återställas.",
+      "restored": "Återställt. Det som har matats in under tiden är oförändrat.",
+      "finalized": "Raderat för gott.",
+      "none": "Här fanns inget kvar. Inget har ändrats.",
+      "gone": "Personen är raderad. Det går att återställa först när personen finns igen.",
+      "failed": "Inget tydligt svar från servern. Se vad som står kvar nedan innan du försöker igen.",
+      "more": "Fler, visas inte här: {{count}}",
+      "pages": "Det finns mer. Resten visas när du har bestämt här."
+    }
   },
   "metric": {
     "algorithm": "Beräkning: {{algorithm}} · version {{version}}",
@@ -3146,7 +3243,8 @@
       "no_time": "utan tidsstämplar, längden går inte att bestämma",
       "out_of_range": "orimlig starttid (före 2000 eller i framtiden)",
       "unsafe_xml": "innehåller deklarationer som av säkerhetsskäl inte läses"
-    }
+    },
+    "notTaken": "Inte importerat. Meddelandet på den här sidan säger vad som hände med det."
   },
   "more": {
     "eyebrow": "Mer",
@@ -4961,7 +5059,8 @@
       "offline_one": "Offline: en ändring väntar på den här enheten",
       "offline_other": "Offline: {{count}} ändringar väntar på den här enheten",
       "conflicts_one": "En post behöver ditt beslut",
-      "conflicts_other": "{{count}} poster behöver ditt beslut"
+      "conflicts_other": "{{count}} poster behöver ditt beslut",
+      "removal": "Ditt återkallande är inte helt genomfört än"
     },
     "unsent_one": "Den {{date}} bytte den här enheten till andra data. En post var ännu inte synkroniserad. Den finns bara här: spara den som fil, så kan den importeras i de tidigare uppgifterna.",
     "unsent_other": "Den {{date}} bytte den här enheten till andra data. {{count}} poster var ännu inte synkroniserade. De finns bara här: spara dem som fil, så kan de importeras i de tidigare uppgifterna.",
@@ -4969,7 +5068,45 @@
     "unsentDrop": "Kasta",
     "unsentAsk": "Vill du verkligen kasta? Det går inte att ångra.",
     "unsentDropNow": "Kasta för gott",
-    "unsentFailed": "Den sparade kopian gick inte att läsa."
+    "unsentFailed": "Den sparade kopian gick inte att läsa.",
+    "unsentUnknown_one": "På den här enheten fanns en sparad kopia från {{date}} med en post. Det är inte känt vilket konto den hör till. Den har därför inte tagits över och synkroniseras inte. Är den din, spara den som fil och importera den i din profil.",
+    "unsentUnknown_other": "På den här enheten fanns en sparad kopia från {{date}} med {{count}} poster. Det är inte känt vilket konto den hör till. Den har därför inte tagits över och synkroniseras inte. Är den din, spara den som fil och importera den i din profil.",
+    "foreign": {
+      "window": "Det här fönstret är fortfarande öppet för det tidigare kontot, men nu är ett annat konto inloggat. Därför är innehållet dolt. Något du har börjat skriva in finns kvar bakom och kommer tillbaka så snart det tidigare kontot loggar in. Det går förlorat om du trycker på ”Ladda om”.",
+      "signedOut": "Du loggades ut i ett annat fönster. Därför är innehållet dolt här. Något du har börjat skriva in finns kvar bakom och kommer tillbaka så snart samma konto loggar in igen. Det går förlorat om du trycker på ”Ladda om”.",
+      "begin": "Försök igen",
+      "beginHint": "Den andra datan blir kvar oförändrad på enheten och är tillbaka så snart dess konto loggar in.",
+      "copies": "Till dina sparade kopior",
+      "reload": "Ladda om",
+      "kept": "Inte sparat i den här datan. Det du skrev in finns som en sparad kopia på enheten. Du hittar den i profilen under synkronisering.",
+      "lost": "Inte sparat, inte heller som kopia. Låt sidan vara öppen och skriv upp värdet.",
+      "blocked": "Inget ändrat: datan hör till ett annat konto.",
+      "failed": "Det gick inte den här gången heller. Inget har ändrats. Frigör utrymme på enheten och försök igen.",
+      "accountStays": "På enheten finns också data från ett annat konto. Den blir kvar här oförändrad.",
+      "wipeTakes": "På enheten finns också data från ett annat konto. Den tas också bort, även det som inte har synkats än."
+    },
+    "gone": {
+      "shown": "”{{name}}” finns inte längre i din data, till exempel för att personen har raderats på en annan enhet. Det du skriver in här hamnar inte hos någon annan. Det blir kvar som en sparad kopia på enheten.",
+      "unnamed": "Den här personen",
+      "absent": "Det du skrev in för {{names}} hör inte längre till någon i din data.",
+      "unsure": "Det går inte längre att se vem det här var för. Kontrollera vem som är vald, tryck på ”Fortsätt” och skriv in det där igen.",
+      "blocked": "Inget ändrat: personen finns inte längre i din data.",
+      "next": "Fortsätt med {{name}}",
+      "go": "Fortsätt",
+      "unit": "Det pågående passet startade innan uppgifterna från ditt konto hade kommit till den här enheten. Kontrollera vem som är vald och tryck på ”Fortsätt”: då hör det till den personen."
+    },
+    "unsentStore": "Från {{date}}: data på den här enheten som inte hörde till något konto, poster: {{count}}. Spara den som fil och importera det som är ditt i profilen.",
+    "unsentEntered": "Inmatat den {{date}}, när enheten inte kunde spara något eftersom datan hörde till ett annat konto. Poster: {{count}}. De finns bara här: spara dem som fil och importera dem i din egen data.",
+    "unsentGone": "Inmatat den {{date}} för en person som inte längre fanns i din data. Poster: {{count}}. De finns bara här: spara dem som fil och importera dem i profilen om du vill behålla dem.",
+    "unsentHealth": "Den {{date}} visade synkroniseringen att två enheter hade ändrat samma hälsopost på olika sätt. Postens dag: {{days}}. Du ser den här enhetens version; den andra finns bara här. Jämför dem, lägg till det som saknas och kasta sedan kopian.",
+    "removalOpen": "I ditt konto kan det fortfarande finnas hälsorelaterade uppgifter. KYDON tar bort dem vid nästa synkronisering och försöker igen tills servern bekräftar det.",
+    "consentOverruled": "Ditt samtycke från den här enheten gäller inte: det hade under tiden återkallats i ditt konto. Uppgifterna stannar på den här enheten. Vill du samtycka, gör det här igen.",
+    "removalTeam": "I ditt eget konto kan det fortfarande finnas hälsorelaterade uppgifter. KYDON tar bort dem så snart den här enheten arbetar med dina egna data igen i stället för teamets.",
+    "unsentDeleted_one": "{{name}} togs bort på en annan enhet och även här den {{date}}. En post fanns bara på den här enheten. Spara den som fil om du vill behålla den.",
+    "unsentDeleted_other": "{{name}} togs bort på en annan enhet och även här den {{date}}. {{count}} poster fanns bara på den här enheten. Spara dem som fil om du vill behålla dem.",
+    "unsentFor": "För: {{names}}",
+    "unsentForMore_one": "För: {{names}} och en person till",
+    "unsentForMore_other": "För: {{names}} och {{count}} personer till"
   },
   "sensitiveConsent": {
     "title": "Synka hälsorelaterade uppgifter",
@@ -5000,7 +5137,9 @@
     "grant": "Samtyck uttryckligen",
     "grantCoach": "Bekräfta och synka",
     "withdrawButton": "Återkalla samtycke",
-    "cancel": "Avbryt"
+    "cancel": "Avbryt",
+    "proofEmpty": "Bekräftat av servern: inget av det finns kvar i dina data.",
+    "proofLeft": "Kvar på servern: {{count}}. Nästa synkronisering tar bort det."
   },
   "workout": {
     "running": "Pågår · {{time}}",
@@ -5447,7 +5586,10 @@
       "close": "Stäng meddelandet",
       "note": "Sparat automatiskt: avslutat efter 3 timmar utan inmatning, tid fram till sista inmatningen.",
       "bodyPlanned": "Planerat för mer än 3 timmar: avslutat först efter den planerade tiden plus 1 timme utan inmatning och sparat i träningsloggen med {{min}} min – tiden fram till den planerade längden är antagen, kontrollera den. Ansträngningen saknas – fyll i den där, så räknas passet in i belastningen.",
-      "notePlanned": "Sparat automatiskt: planerat {{min}} min, avslutat efter den planerade tiden plus 1 timme utan inmatning; tid fram till den planerade längden antagen – kontrollera den."
+      "notePlanned": "Sparat automatiskt: planerat {{min}} min, avslutat efter den planerade tiden plus 1 timme utan inmatning; tid fram till den planerade längden antagen – kontrollera den.",
+      "emptyTitle": "Pass avslutat: {{title}}",
+      "emptyBody": "Det fanns inget att spara än: inget set och mindre än en minut.",
+      "deleted": "Personen som passet startades för har raderats."
     },
     "say": {
       "restOver": "Vilan är slut"
@@ -7599,15 +7741,44 @@
     "deleteConfirmBody": "Kontot, serverkopian och alla mätvärden tas bort. Adepter du hanterar utan eget konto raderas också; de med eget konto behåller sina data. Steget går inte att ångra.",
     "deleteConfirm": "Radera permanent",
     "deleteFailed": {
+      "subscriptionEnded": "En pågående prenumeration har redan avslutats.",
       "not_configured": "Ingen tjänst är konfigurerad för den här versionen; det finns inget att radera på en server.",
       "offline": "Ingen anslutning. Försök igen senare.",
       "unauthorized": "Sessionen har gått ut. Logga in igen och försök på nytt.",
-      "failed": "Raderingen misslyckades. Inget togs bort."
+      "failed": "Raderingen misslyckades. Ditt konto finns kvar. Försök igen.",
+      "billing": "Det gick inte att säkerställa hos betaltjänsten att inget abonnemang fortsätter. Därför har ingenting raderats och ditt konto finns kvar. Försök igen senare.",
+      "partial": "Bara delvis raderat: dina data på servern togs bort, ditt inloggningskonto finns kvar. Det som synkroniserats sedan dess finns där igen. Radera en gång till.",
+      "partialSync": "Synkroniseringen är avstängd på den här enheten. Även på varje ny enhet måste du slå på den själv.",
+      "partialBilling": "Bara delvis raderat: dina data på servern togs bort, ditt inloggningskonto finns kvar. Det som synkroniserats sedan dess finns där igen. Radera en gång till. Ett abonnemang kunde inte säkert avslutas.",
+      "team": "Du leder ett team med andra medlemmar, så ditt konto kan inte raderas så här. Ta först bort medlemmarna eller upplös teamet. Idrottarna i teamets data raderas tillsammans med ditt konto.",
+      "uncertain": "Raderingen misslyckades. Det är inte känt om ett tidigare försök redan har raderat data. Försök igen. Synkroniseringen är avstängd på den här enheten; du kan slå på den igen i profilen.",
+      "uncertainBilling": "Ett abonnemang kunde inte avslutas säkert. Det är inte känt om ett tidigare försök redan har raderat data. Försök igen senare. Synkroniseringen är avstängd på den här enheten; du kan slå på den igen i profilen."
     },
     "signedInAs": "Inloggad som {{name}}",
     "planChosen": "Vald nivå: {{plan}}",
     "planNone": "Ingen nivå vald ännu.",
-    "signOutKeepsData": "Logga ut avslutar inloggningen på den här enheten. Dina mätningar ligger kvar här och säkrade i ditt konto — efter nästa inloggning fortsätter du där du var.",
+    "signOutKeepsData": "Logga ut avslutar inloggningen på den här enheten. Dina mätningar ligger kvar här och säkrade i ditt konto — efter nästa inloggning fortsätter du där du var. Om ett annat konto loggar in under tiden visar appen inget av detta för det.",
+    "owner": {
+      "title": "Är det här dina data?",
+      "what": "På den här enheten finns data från en tidigare version av KYDON. Det framgår inte vilket konto de hör till.",
+      "until": "Tills du svarar visar och överför KYDON ingenting av dem.",
+      "yes": "Ja, de är mina",
+      "no": "Nej, inte mina",
+      "yesHint": "Med ”Ja” hamnar de i ditt konto och synkas där om synkningen är på. Svara bara ”Ja” om det var du som senast använde KYDON här.",
+      "noHint": "Med ”Nej” ligger de kvar dolda på enheten. Inget raderas. Varje gång någon loggar in här på nytt frågar KYDON igen, även dig. Då kan du rätta ett felaktigt ”Nej”.",
+      "failed": "Det gick inte. Inget har raderats. Frigör utrymme på enheten och försök igen."
+    },
+    "leave": {
+      "title": "Något blir kvar på den här enheten",
+      "pending_one": "{{count}} post finns ännu inte i ditt konto.",
+      "pending_other": "{{count}} poster finns ännu inte i ditt konto.",
+      "run": "Ditt pågående träningspass är inte sparat än.",
+      "health": "Hälsouppgifter finns bara i ditt konto om du har synkat dem dit krypterat.",
+      "copies": "Här finns också sparade kopior med poster som inte ingår i någon data.",
+      "kept": "Allt detta blir kvar på enheten, och appen visar det bara för ditt konto. Det skickas först när du loggar in här igen.",
+      "sync": "Synka först",
+      "go": "Logga ut ändå"
+    },
     "backendNote": "KYDON kräver ett konto. Mätningen sker först på din enhet, även utan nät; när du loggar in säkerhetskopieras dina data automatiskt på servrar i EU. Det som redan finns på enheten behålls.",
     "passwordRule": "Minst {{count}} tecken.",
     "confirmTitle": "Bekräfta din e-post",
@@ -7626,7 +7797,8 @@
       "too_many_attempts": "För många misslyckade försök. Vänta en stund och försök igen.",
       "offline": "Ingen anslutning. KYDON behöver nät en gång för att logga in — sedan kan du mäta även offline.",
       "not_configured": "Inget projekt är konfigurerat för den här enheten.",
-      "unknown": "Det gick inte. Försök igen senare."
+      "unknown": "Det gick inte. Försök igen senare.",
+      "storage_full": "Appens lagring är full, så inloggningen kan inte sparas. Dina data på den här enheten finns kvar. Stäng andra öppna fönster med appen och försök igen. Radera inte webbplatsdata: då försvinner även dina mätningar här."
     },
     "recovery": {
       "title": "Nytt lösenord",
@@ -7635,6 +7807,27 @@
       "save": "Spara lösenord",
       "expired": "Länken har gått ut eller har redan använts. Begär en ny via ”Glömt lösenordet?” på inloggningsskärmen.",
       "samePassword": "Det nya lösenordet måste skilja sig från det tidigare."
+    },
+    "deleteSubscription": "En löpande prenumeration upphör direkt. Tid som du redan har betalat för återbetalas inte proportionellt.",
+    "deletionPending": {
+      "title": "Raderingen slutfördes inte",
+      "kept": "Ditt konto finns kvar. Så långt appen kan se finns dina data kvar på servern, men kontot tar för närvarande inte emot något nytt. Allt på den här enheten finns kvar och du kan fortsätta mäta. Ett abonnemang som avslutades vid raderingen förblir avslutat.",
+      "gone": "Dina data på servern är raderade, bara inloggningen finns kvar. Det som finns på den här enheten är kvar. Radera igen för att ta bort kontot helt, eller fortsätt använda det utan data på servern.",
+      "syncOff": "Automatisk synkronisering är avstängd. Efter «Fortsätt använda kontot» kan du själv slå på den igen i profilen.",
+      "retry": "Radera igen",
+      "resume": "Fortsätt använda kontot",
+      "resumeFailed": "Det gick inte. Kontrollera anslutningen och försök igen.",
+      "unclear": "Inget svar kom. Om det raderades är oklart."
+    },
+    "syncAfterDelete": {
+      "warning": "En radering har påbörjats för det här kontot; dina data kan saknas på servern. Slår du på synkroniseringen laddas det som finns på den här enheten upp igen. Inget tas bort från enheten. Om du ville radera allt, låt den vara avstängd.",
+      "confirm": "Slå på och ladda upp"
+    },
+    "deleteUnclear": {
+      "body": "Appen vet inte om ditt konto redan är raderat: serverns svar kom inte fram. Försök igen eller logga in på nytt. Om inget av det fungerar längre finns kontot förmodligen inte kvar. Då kan du ta bort allt som hör till det från den här enheten.",
+      "syncOff": "Synkroniseringen är avstängd på den här enheten; du kan slå på den igen i profilen.",
+      "wipe": "Ta bort kontots data från enheten",
+      "warning": "Det som bara finns på den här enheten är sedan borta för gott. Om kontot ändå finns kvar behålls det, och du loggas ut här."
     }
   },
   "nutrition": {
@@ -8369,5 +8562,68 @@
   },
   "year": {
     "noGainHeld": "Jämfört med årets första mätning visar inget bedömt test en förändring utöver din vanliga variation."
+  },
+  "push": {
+    "offer": "Push är av på den här enheten sedan du loggade ut här. Du kan också slå på det senare under ”Påminnelser”.",
+    "offerLater": "Inte nu"
+  },
+  "wrongPerson": {
+    "title": "Person i fel konto",
+    "intro": "Finns någon här som hör till ett annat konto? Bara operatören kan rätta det, efter att ha kontrollerat identitet och behörighet. Appen flyttar ingen och slår inte ihop någon.",
+    "open": "Ingen åtkomst till det andra kontot? Anmäl",
+    "pauseHint": "Pausa synkroniseringen först. Då ändrar den här enheten inget mer i kontot förrän det är utrett. Inget raderas, och det går att fortsätta mäta.",
+    "pause": "Pausa synkroniseringen på den här enheten",
+    "paused": "Synkroniseringen är avstängd på den här enheten. Kopian i kontot förblir som den är. Slå på den igen ovan under synkronisering när det är utrett.",
+    "pick": "Välj person",
+    "report": "Skicka de här uppgifterna till operatören. De innehåller inget namn och inget om hälsa. Operatören återkommer för att kontrollera din identitet och behörighet.",
+    "subject": "Fel personkoppling",
+    "account": "Kontots id: {{id}}",
+    "person": "Personens id: {{id}}",
+    "copy": "Kopiera uppgifterna",
+    "copied": "Kopierat.",
+    "mail": "Skriv e-post",
+    "contact": "Kontakt i impressum"
+  },
+  "personMove": {
+    "intro": "Om båda kontona är åtkomliga ansöker ni om flytten här: det nuvarande kontot ger en kod, det rätta lämnar in ansökan. Sedan kontrollerar och beslutar operatören. Fram till dess ändras inget.",
+    "offerTitle": "Lämna från det här kontot",
+    "pick": "Välj person",
+    "health": "Hälsouppgifter följer inte med. Efter flytten försvinner personen från det här kontots enheter: exportera först det du vill behålla.",
+    "dropHealth": "Radera samtidigt personens hälsouppgifter på servern. Utan den här bocken stoppas flytten så länge det finns några där.",
+    "offer": "Skapa kod",
+    "codeHint": "Ge koden bara till rätt konto. Den gäller en gång, till {{date}}. Inget ändras förrän operatören har beslutat.",
+    "cancel": "Dra tillbaka erbjudandet",
+    "code": "Kod från det andra kontot",
+    "look": "Visa",
+    "found": "”{{name}}”, träningsposter: {{count}}. Ansök om flytten bara om personen hör till det här kontot.",
+    "done": "Ansökt: ”{{name}}”. Operatören kontrollerar nu. Inget har flyttats ännu.",
+    "problem": {
+      "sync": "Synkroniseringen måste först bli klar utan öppna punkter. Inget har ändrats.",
+      "gone": "Personen finns inte längre där. Inget har ändrats.",
+      "code": "Koden är fel, har gått ut eller är redan använd.",
+      "same": "Det är ditt eget erbjudande. Koden hör hemma i det andra kontot.",
+      "team": "Du arbetar i ett lags data. Bara den som arbetar i sina egna data kan ansöka.",
+      "person": "Samma person finns redan här. Inget slås ihop: bestäm först vilken post som gäller.",
+      "health": "Det andra kontot har fortfarande hälsouppgifter om personen. Någon där måste avgöra om de ska raderas.",
+      "held": "I det andra kontot är något om personen fortfarande obeslutat. Det måste redas ut där först.",
+      "consent": "Till personen hör hälsorelaterade uppgifter, och det finns inget giltigt samtycke för det här kontot. Inget har ändrats.",
+      "place": "Det fanns ingen ledig plats här. Försök igen.",
+      "unavailable": "Servern erbjuder inte detta ännu. Inget har ändrats.",
+      "failed": "Inget tydligt svar från servern. Synkronisera och kontrollera innan du försöker igen."
+    },
+    "onlyHere": "Efter flytten finns personen bara i det här kontot. Raderas det finns personen ingenstans.",
+    "sensitive": "Till personen hör hälsorelaterade uppgifter. Du kan bara ansöka om du samtycker för det här kontot.",
+    "requestTitle": "Ansök för det här kontot",
+    "request": "Ansök om flytt",
+    "status": "Flyttar",
+    "someone": "Person från ett annat konto",
+    "takeBack": "Dra tillbaka",
+    "state": {
+      "offered": "Kod skapad, gäller till {{date}}",
+      "waiting": "väntar på operatörens kontroll, senast till {{date}}",
+      "moved": "flyttad",
+      "rejected": "avslagen, inget har ändrats",
+      "expired": "gick ut utan beslut, inget har ändrats"
+    }
   }
 }

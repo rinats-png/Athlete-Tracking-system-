@@ -1,4 +1,9 @@
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
+import { outgoing } from '@/lib/supabase/outgoing'
+import { storedUser } from '@/lib/supabase/session'
+import { FLAG_KEY, PUSH_LEAVING_KEY, changed, leavePush, pushFlag, pushRowGone, pushSupported, read, readLeft, write, writeLeft, type Flag } from '@/lib/pushDevice'
+
+export * from '@/lib/pushDevice'
 
 /**
  * Push-Benachrichtigungen (Web Push).
@@ -13,6 +18,12 @@ import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
  *
  * Auf dem iPhone geht Web Push nur aus der installierten App (Home-Bildschirm),
  * nicht aus Safari heraus.
+ *
+ * PUSH GEHÖRT DEM KONTO, DAS ES EINGESCHALTET HAT. Die Anmeldung beim Browser
+ * gehört dagegen dem Gerät. Blieb sie nach dem Abmelden stehen, erschienen die
+ * Nachrichten des ersten Kontos vor den Augen des zweiten, und das zweite
+ * konnte Push nicht einschalten: am Server gehörte die Adresse schon jemandem.
+ * Darum endet sie mit dem Abmelden ({@link leavePush}).
  */
 
 /** Öffentlicher VAPID-Schlüssel. Öffentlich und darf es sein; der private liegt im Vault. */
@@ -24,10 +35,6 @@ export const PUSH_TOPICS = ['due', 'agenda', 'release', 'activity', 'weekly', 'p
 export type PushTopic = (typeof PUSH_TOPICS)[number]
 /** Vorgabe ohne Angabe: Montagsbrief und Hinweis auf Pläne vom Trainer sind Angebote und bleiben aus, bis jemand sie einschaltet. */
 export const DEFAULT_PUSH_TOPICS: readonly PushTopic[] = ['due', 'agenda', 'release', 'activity']
-
-const FLAG_KEY = 'kydon.push.v1'
-/** Ereignis, sobald Push eingeschaltet wurde — dann wird das Datum gemeldet. */
-export const PUSH_CHANGED = 'kydon-push-changed'
 
 export type PushState = 'unsupported' | 'needs_install' | 'signed_out' | 'denied' | 'off' | 'on' | 'unavailable'
 
@@ -42,35 +49,11 @@ function isStandalone(): boolean {
   )
 }
 
-export function pushSupported(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    'serviceWorker' in navigator &&
-    'PushManager' in window &&
-    'Notification' in window
-  )
-}
-
-function readFlag(): boolean {
-  try {
-    return localStorage.getItem(FLAG_KEY) === 'on'
-  } catch {
-    return false
-  }
-}
-
-function writeFlag(on: boolean) {
-  try {
-    if (on) localStorage.setItem(FLAG_KEY, 'on')
-    else localStorage.removeItem(FLAG_KEY)
-  } catch {
-    /* ohne Speicher gilt Push als aus */
-  }
-}
-
-/** Nur die lokale Merkung — schnell, ohne Netz. */
-export function pushFlag(): boolean {
-  return readFlag()
+/** Angebot beantwortet: eingeschaltet oder nicht gewollt. */
+export function dropPushOffer(): void {
+  const user = storedUser()?.id
+  if (user) writeLeft(user, { endpoint: readLeft(user)?.endpoint, offer: false })
+  changed()
 }
 
 async function currentUserId(): Promise<string | null> {
@@ -87,7 +70,7 @@ export async function pushState(): Promise<PushState> {
   if (Notification.permission === 'denied') return 'denied'
   // Ohne lokale Merkung ist Push in jedem Fall aus: dann den Browser gar nicht
   // erst fragen — in WebKit kann schon diese Abfrage die Seite festsetzen (F05).
-  if (!readFlag()) return 'off'
+  if (!pushFlag()) return 'off'
   // Die Abfrage beim Browser kann scheitern (Firefox) oder nie antworten:
   // dann ehrlich «nicht verfügbar», statt ohne Zustand stehen zu bleiben.
   let timer: ReturnType<typeof setTimeout> | undefined
@@ -122,6 +105,11 @@ export async function enablePush(locale: string): Promise<PushState> {
   if (permission !== 'granted') return permission === 'denied' ? 'denied' : 'off'
 
   const registration = await navigator.serviceWorker.ready
+  // Was hier von einem anderen Konto angemeldet ist, lässt sich nicht übernehmen: am Server gehört die Adresse ihm.
+  if (read<Flag>(FLAG_KEY) && read<Flag>(FLAG_KEY)?.user !== userId) leavePush()
+  const before = await registration.pushManager.getSubscription()
+  if (before && !pushFlag()) await before.unsubscribe()
+  write(PUSH_LEAVING_KEY, null)
   const subscription =
     (await registration.pushManager.getSubscription()) ??
     (await registration.pushManager.subscribe({
@@ -129,100 +117,40 @@ export async function enablePush(locale: string): Promise<PushState> {
       applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
     }))
   const json = subscription.toJSON()
-  const supabase = await getSupabase()
-  if (!supabase || !json.endpoint || !json.keys?.p256dh || !json.keys?.auth) return 'off'
-  const { error } = await supabase.from('push_subscriptions').upsert(
-    {
-      user_id: userId,
-      endpoint: json.endpoint,
-      p256dh: json.keys.p256dh,
-      auth: json.keys.auth,
-      locale: locale.slice(0, 2),
-    },
-    { onConflict: 'endpoint' },
-  )
+  const out = await outgoing('new')
+  if (!out.ok || out.userId !== userId || !json.endpoint || !json.keys?.p256dh || !json.keys?.auth) return 'off'
+  const row = {
+    user_id: userId,
+    endpoint: json.endpoint,
+    p256dh: json.keys.p256dh,
+    auth: json.keys.auth,
+    locale: locale.slice(0, 2),
+  }
+  const { error } = await out.send((supabase) => supabase.from('push_subscriptions').upsert(row, { onConflict: 'endpoint' }))
   if (error) return 'off'
-  writeFlag(true)
-  window.dispatchEvent(new Event(PUSH_CHANGED))
+  write(FLAG_KEY, { user: userId, endpoint: json.endpoint })
+  // Gibt der Browser dieselbe Adresse noch einmal aus, ist die Zeile wieder richtig.
+  pushRowGone(userId, json.endpoint)
+  dropPushOffer()
   return 'on'
 }
 
 export async function disablePush(): Promise<PushState> {
-  writeFlag(false)
+  const out = await outgoing('account')
+  write(FLAG_KEY, null)
   if (!pushSupported()) return 'unsupported'
   const registration = await navigator.serviceWorker.getRegistration()
   const subscription = await registration?.pushManager.getSubscription()
   if (subscription) {
-    const supabase = await getSupabase()
-    await supabase?.from('push_subscriptions').delete().eq('endpoint', subscription.endpoint)
+    if (out.ok) await out.send((supabase) => supabase.from('push_subscriptions').delete().eq('endpoint', subscription.endpoint))
     await subscription.unsubscribe().catch(() => false)
   }
-  const supabase = await getSupabase()
-  const userId = await currentUserId()
-  if (supabase && userId) {
-    await supabase.from('push_due').delete().eq('user_id', userId)
-    await supabase.from('push_agenda').delete().eq('user_id', userId)
-    await supabase.from('push_training').delete().eq('user_id', userId)
+  if (out.ok) {
+    await out.send((supabase) => supabase.from('push_due').delete().eq('user_id', out.userId))
+    await out.send((supabase) => supabase.from('push_agenda').delete().eq('user_id', out.userId))
+    await out.send((supabase) => supabase.from('push_training').delete().eq('user_id', out.userId))
   }
   return 'off'
-}
-
-/**
- * Das nächste Fälligkeitsdatum an den Server melden (oder löschen).
- * Gemeldet wird 9 Uhr Ortszeit am Tag der Fälligkeit.
- */
-export async function syncPushDue(dueOn: string | null): Promise<void> {
-  if (!readFlag()) return
-  const userId = await currentUserId()
-  const supabase = await getSupabase()
-  if (!userId || !supabase) return
-  if (!dueOn) {
-    await supabase.from('push_due').delete().eq('user_id', userId)
-    return
-  }
-  const dueAt = new Date(`${dueOn}T09:00:00`).toISOString()
-  const { data } = await supabase.from('push_due').select('due_at').eq('user_id', userId).maybeSingle()
-  if (data && new Date(data.due_at).toISOString() === dueAt) return
-  await supabase.from('push_due').upsert({ user_id: userId, due_at: dueAt, sent_for: null })
-}
-
-/**
- * Einen Termin an den Server melden (oder löschen): Wettkampf am Vortag,
- * Testtermin am Tag, jeweils 9 Uhr Ortszeit. Nur das Datum geht raus.
- */
-export async function syncPushAgenda(kind: 'competition' | 'assessment', notifyOn: string | null): Promise<void> {
-  if (!readFlag()) return
-  const userId = await currentUserId()
-  const supabase = await getSupabase()
-  if (!userId || !supabase) return
-  if (!notifyOn) {
-    await supabase.from('push_agenda').delete().eq('user_id', userId).eq('kind', kind)
-    return
-  }
-  const dueAt = new Date(`${notifyOn}T09:00:00`).toISOString()
-  const { data } = await supabase.from('push_agenda').select('due_at').eq('user_id', userId).eq('kind', kind).maybeSingle()
-  if (data && new Date(data.due_at).toISOString() === dueAt) return
-  await supabase.from('push_agenda').upsert({ user_id: userId, kind, due_at: dueAt, sent_for: null })
-}
-
-/**
- * Erinnerungen an Trainingstermine an den Server melden (Schema 47,
- * Migration 20261027110000_push_training.sql). Es gehen NUR Zeitpunkte
- * raus — keine Einheit, kein Plan, kein Inhalt; höchstens 20 in den nächsten
- * 14 Tagen. Die Liste ersetzt die bisherige; leer löscht alles. Gesendet wird
- * mit dem Thema «Termine» (`agenda`).
- */
-export async function syncPushTraining(instants: Date[]): Promise<boolean> {
-  if (!readFlag()) return false
-  const userId = await currentUserId()
-  const supabase = await getSupabase()
-  if (!userId || !supabase) return false
-  const wanted = [...new Set(instants.filter((d) => !Number.isNaN(d.getTime())).map((d) => d.toISOString()))].sort().slice(0, 20)
-  const { error: delError } = await supabase.from('push_training').delete().eq('user_id', userId)
-  if (delError) return false
-  if (wanted.length === 0) return true
-  const { error } = await supabase.from('push_training').insert(wanted.map((due_at) => ({ user_id: userId, due_at })))
-  return !error
 }
 
 /** Die Themen dieses Geräts. Ohne Abonnement: alle (Vorgabe). */
@@ -237,11 +165,11 @@ export async function readTopics(): Promise<PushTopic[]> {
 }
 
 export async function saveTopics(topics: PushTopic[]): Promise<boolean> {
-  const supabase = await getSupabase()
+  const out = await outgoing('account')
   const registration = await navigator.serviceWorker?.getRegistration()
   const subscription = await registration?.pushManager.getSubscription()
-  if (!supabase || !subscription) return false
-  const { error } = await supabase.from('push_subscriptions').update({ topics }).eq('endpoint', subscription.endpoint)
+  if (!out.ok || !subscription) return false
+  const { error } = await out.send((supabase) => supabase.from('push_subscriptions').update({ topics }).eq('endpoint', subscription.endpoint))
   return !error
 }
 
@@ -255,19 +183,18 @@ export async function readNotifyCoach(): Promise<boolean> {
 }
 
 export async function saveNotifyCoach(on: boolean): Promise<boolean> {
-  const supabase = await getSupabase()
-  const userId = await currentUserId()
-  if (!supabase || !userId) return false
-  const { error } = await supabase.from('push_prefs').upsert({ user_id: userId, notify_coach: on })
+  const out = await outgoing('new')
+  if (!out.ok) return false
+  const { error } = await out.send((supabase) => supabase.from('push_prefs').upsert({ user_id: out.userId, notify_coach: on }))
   return !error
 }
 
 type SendResult = { ok: boolean; status: number; sent?: number; recipients?: number; skipped?: string }
 
 async function invoke(body: Record<string, unknown>): Promise<SendResult> {
-  const supabase = await getSupabase()
-  if (!supabase) return { ok: false, status: 0 }
-  const { data, error } = await supabase.functions.invoke('push', { body })
+  const out = await outgoing('account')
+  if (!out.ok) return { ok: false, status: 0 }
+  const { data, error } = await out.send((supabase) => supabase.functions.invoke('push', { body }))
   if (error) {
     const status = (error as { context?: { status?: number } }).context?.status ?? 0
     return { ok: false, status }

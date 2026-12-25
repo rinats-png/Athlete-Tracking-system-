@@ -56,7 +56,7 @@ export function KioskScreen() {
   const { t, i18n } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { role, athletes, testDays, recordKioskResult, saveTestDay, storageBlocked, unsavedResults, unsavedOf, discardUnsaved } = useAppData()
+  const { role, athletes, testDays, recordKioskResult, saveTestDay, storageBlocked, unsavedResults, unsavedOf, discardUnsaved, gone } = useAppData()
   const confirmDraftLoss = useDraftGuard()
   const billing = useBilling()
   const [params] = useSearchParams()
@@ -68,7 +68,9 @@ export function KioskScreen() {
     const wanted = params.get('tag') ?? ''
     return isDay(wanted) ? wanted : localDay()
   })
-  const [selected, setSelected] = useState<string | null>(null)
+  const [chosen, setSelected] = useState<string | null>(null)
+  // Bekam sie inzwischen eine neue Kennung, ist es noch dieselbe Person.
+  const selected = chosen && (gone.renamed[chosen] ?? chosen)
   const [fields, setFields] = useState(blank)
   const { home, setHome, follow, dayPlan, dayPlans, lost, draftKey } = useStationDay(testDays, slug, day, params.get('testtag'))
   /** Einmal je Station gewählt, gilt für alle — auch die Wahl vom Testtag; ohne Wahl unbekannt. */
@@ -116,13 +118,16 @@ export function KioskScreen() {
     return () => clearTimeout(timer)
   }, [saveHeld])
   const order = useMemo(() => roster.map((a) => a.id), [roster])
+  // Auf einem anderen Gerät gelöscht, während sie hier an der Reihe ist: die
+  // Versuche bleiben stehen, bis jemand weitergeht (`domain/goneAthletes.ts`).
+  const stray = gone.people.find((p) => p.id === selected && !order.includes(p.id)) ?? null
   const listed = roster.find((a) => a.id === selected)
   // Wird die Person im anderen Fenster herausgenommen, bleibt die Karte, solange etwas offen ist.
   const open = !!selected && (fields.some((f) => f.text.trim() !== '') || unsavedOf(selected, slug, day).length > 0)
   // Einmal so gezeigt, bleibt sie bis zu einer Wahl — auch mit geleertem Feld.
   const [kept, setKept] = useState<string | null>(null)
   if (selected && !listed && open && kept !== selected) setKept(selected)
-  const selectedAthlete = listed ?? (open || (!!selected && kept === selected) ? (athletes.find((a) => a.id === selected) ?? null) : null)
+  const selectedAthlete = listed ?? stray ?? (open || (!!selected && kept === selected) ? (athletes.find((a) => a.id === selected) ?? null) : null)
   const existing = selectedAthlete
     ? savedOnly([selectedAthlete], unsavedResults)[0]
         .results.filter((r) => r.testSlug === slug && resultDay(r.performedAt) === day)

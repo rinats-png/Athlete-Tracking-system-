@@ -1,4 +1,5 @@
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
+import { emptyAthlete } from '@/lib/store/schema'
 import { fingerprint } from './fingerprint'
 
 /**
@@ -29,6 +30,9 @@ export type RecordArea = ListArea | 'profile' | 'athlete' | 'person'
 
 export type DeletionMark = StoredData['deletions'][number]
 export type Entry = Record<string, unknown>
+
+/** Unter diesem Namen stehen an einem Datensatz die Kennungen seiner Einträge (`entryStamps.ts`). Kein Inhalt: Der Fingerabdruck übergeht sie. */
+export const STAMPS = 'eintrag'
 
 const HEALTH = new Set<string>(['labs', 'symptoms', 'cycle', 'selfImage', 'meds', 'photos'])
 
@@ -83,7 +87,7 @@ function essence(value: unknown, top: boolean): unknown {
     const out: Entry = {}
     let any = false
     for (const [key, v] of Object.entries(value)) {
-      if (top && (key === 'createdAt' || key === 'updatedAt')) continue
+      if (key === STAMPS || (top && (key === 'createdAt' || key === 'updatedAt'))) continue
       // `compactWorkoutsMotion` verdichtet ältere Sätze — eine Speicherfrage, keine Änderung.
       const e = key === 'motion' && v && typeof v === 'object' ? essence({ ...(v as Entry), reps: null, cmp: null }, false) : essence(v, false)
       if (e === undefined) continue
@@ -138,7 +142,9 @@ export const isFieldArea = (area: RecordArea): area is FieldArea => area === 'di
 /** Angaben am Athleten, die es nur einmal gibt. */
 export const ATHLETE_FIELDS = ['name', 'notes', 'isSelf', 'shareCheckins', 'archived', 'consent', 'cockpit', 'nutrition', 'coachMaxAge', 'diaryFields'] as const
 
-const BOOKKEEPING = new Set(['id', 'day', 'measuredOn', 'createdAt', 'updatedAt'])
+/** Je Test eine eigene Angabe: Ziele für zwei verschiedene Tests widersprechen sich nicht. */
+const PER_TEST = ['testGoals', 'reminderIntervalDays'] as const
+const BOOKKEEPING = new Set(['id', 'day', 'measuredOn', 'createdAt', 'updatedAt', STAMPS])
 type Completion = StoredAthlete['trainingBlocks'][number]['completions'][number]
 type Move = StoredAthlete['trainingBlocks'][number]['moves'][number]
 
@@ -155,7 +161,7 @@ export function fieldsOf(area: FieldArea, value: Entry): Map<string, unknown> {
     if (hashOf(v) !== '') out.set(k, v)
   }
   if (area === 'trainingBlocks') {
-    const { completions, moves, ...core } = value
+    const { completions, moves, [STAMPS]: _stamps, ...core } = value
     put('core', core)
     for (const c of (completions ?? []) as Completion[]) put(`c:${c.sessionId}|${c.planDay ?? c.day}`, c)
     for (const m of (moves ?? []) as Move[]) put(`m:${m.sessionId}|${m.from}`, m)
@@ -166,7 +172,11 @@ export function fieldsOf(area: FieldArea, value: Entry): Map<string, unknown> {
     return out
   }
   for (const [key, v] of Object.entries(value)) {
-    if (area !== 'profile' && BOOKKEEPING.has(key)) continue
+    if (key === STAMPS || (area !== 'profile' && BOOKKEEPING.has(key))) continue
+    if (area === 'profile' && PER_TEST.some((k) => k === key)) {
+      for (const [slug, own] of Object.entries((v ?? {}) as Entry)) put(`${key}:${slug}`, own)
+      continue
+    }
     if (area === 'diary' && key === 'sessions') {
       for (const s of v as Entry[]) put(`s:${String(s.id)}`, s)
       continue
@@ -184,12 +194,16 @@ export function valueOf(area: FieldArea, fields: Map<string, unknown>, like: Ent
     return { ...like, ...core, completions: pick('c:'), moves: pick('m:') }
   }
   const out: Entry = { ...like }
+  // Leer ist, was im leeren Bestand steht: Ein '' in einer Auswahl oder einem Datum macht den ganzen Athleten unlesbar, und der Abgleich steht.
+  const blank: Entry | null = area === 'athlete' ? (emptyAthlete() as unknown as Entry) : area === 'profile' ? (emptyAthlete().profile as unknown as Entry) : null
   const keys = area === 'athlete' ? [...ATHLETE_FIELDS] : [...new Set([...Object.keys(like), ...fields.keys()])]
   for (const key of keys) {
-    if (key.startsWith('s:') || (area !== 'profile' && area !== 'athlete' && BOOKKEEPING.has(key))) continue
+    if (key === STAMPS || key.startsWith('s:') || (area !== 'profile' && area !== 'athlete' && BOOKKEEPING.has(key))) continue
     if (area === 'diary' && key === 'sessions') continue
-    out[key] = fields.has(key) ? fields.get(key) : emptyLike(like[key])
+    if (area === 'profile' && PER_TEST.some((k) => key === k || key.startsWith(`${k}:`))) continue
+    out[key] = fields.has(key) ? fields.get(key) : blank && key in blank ? blank[key] : emptyLike(like[key])
   }
+  if (area === 'profile') for (const key of PER_TEST) out[key] = Object.fromEntries([...fields].filter(([k]) => k.startsWith(`${key}:`)).map(([k, v]) => [k.slice(key.length + 1), v]))
   if (area === 'diary') out.sessions = pick('s:')
   return out
 }
@@ -204,21 +218,50 @@ function emptyLike(value: unknown): unknown {
 
 // --- Löschmarken ---------------------------------------------------------------
 
-/** Mehr Marken hält ein Athlet nicht; die ältesten fallen zuerst heraus. */
+/** So viele erledigte Marken hält ein Athlet; die ältesten fallen zuerst heraus. */
 export const DELETIONS_KEEP = 2000
+/** Mehr nimmt der Bestand nicht an (`schema.ts`): erst dann fällt auch heraus, was noch offen ist. */
+const DELETIONS_MAX = 5000
 
 export const markKey = (m: { area: string; id: string }): string => `${m.area}/${m.id}`
 
-/** Der Zähler entscheidet, nicht die Uhr; bei Gleichstand gilt die Löschung. */
+/**
+ * Der Zähler entscheidet, nicht die Uhr; bei Gleichstand gilt die Löschung.
+ *
+ * Haben zwei Geräte denselben Eintrag gelöscht, unterscheiden sich die Marken
+ * nur noch im Zeitpunkt. Welcher bleibt, ist einerlei — aber beide Seiten
+ * müssen denselben wählen, sonst schreibt jeder Lauf seine Marke zurück und
+ * kein Gerät kommt zur Ruhe. Deshalb darf nie zählen, welche Marke «die
+ * eigene» ist.
+ */
 export function newerMark(a: DeletionMark | undefined, b: DeletionMark | undefined): DeletionMark | undefined {
   if (!a || !b) return a ?? b
   if (a.n !== b.n) return a.n > b.n ? a : b
-  return a.gone ? a : b
+  if (a.gone !== b.gone) return a.gone ? a : b
+  return a.at >= b.at ? a : b
 }
 
-export function packMarks(marks: Iterable<DeletionMark>): DeletionMark[] {
+/** Was mit dem Abgleich reist. Der Rest bleibt auf dem Gerät und dient nur der Vorschau beim Wiederherstellen. */
+const TRAVELS = new Set<string>([...DOC_AREAS, ...SERIES_AREAS, 'person'])
+
+/**
+ * Die Liste kürzen, ohne eine Löschung zu vergessen, die noch nicht im Konto
+ * ist (`open`): sonst holte der nächste Abgleich den Eintrag zurück. Nach dem
+ * Alter wird nur unter dem Erledigten gewählt — es ist die Uhr dieses Geräts,
+ * und geht sie nach, sind gerade die frischen Marken die ältesten.
+ *
+ * `group`: nur diese Marken beurteilt der Aufrufer; die übrigen bleiben stehen
+ * und zählen nicht mit.
+ */
+export function packMarks(marks: Iterable<DeletionMark>, open: (m: DeletionMark) => boolean = () => false, group: (m: DeletionMark) => boolean = () => true): DeletionMark[] {
   const list = [...marks]
-  return list.length <= DELETIONS_KEEP ? list : list.sort((a, b) => b.at.localeCompare(a.at)).slice(0, DELETIONS_KEEP)
+  if (list.length <= DELETIONS_KEEP) return list
+  const byAge = (a: DeletionMark, b: DeletionMark) => b.at.localeCompare(a.at) || markKey(a).localeCompare(markKey(b))
+  const own = list.filter(group)
+  const done = own.filter((m) => !open(m)).sort(byAge)
+  const drop = new Set(done.slice(Math.max(0, DELETIONS_KEEP - (own.length - done.length))))
+  const kept = drop.size === 0 ? list : list.filter((m) => !drop.has(m))
+  return kept.length <= DELETIONS_MAX ? kept : kept.sort(byAge).slice(0, DELETIONS_MAX)
 }
 
 /** Marken nachführen: `removed` sind gelöscht, `added` (falls früher gelöscht) wieder da. */
@@ -238,7 +281,8 @@ export function remark(marks: DeletionMark[], area: RecordArea, removed: string[
     map.set(key, { area, id, at, n: known.n + 1, gone: false })
     changed = true
   }
-  return changed ? packMarks(map.values()) : marks
+  // Was schon im Konto ist, weiss erst der Abgleich: hier gilt alles als offen, was dorthin gehört.
+  return changed ? packMarks(map.values(), (m) => TRAVELS.has(m.area)) : marks
 }
 
 /**

@@ -53,8 +53,10 @@ test.describe('Bildschirm', () => {
       Object.assign(data.athletes[0].profile, { disciplineId: 'judo', trainingAgeYears: 6, maxHr: 195 })
       data.athletes[0].trainingBlocks = []
       localStorage.setItem('kydon.data.v1', JSON.stringify(data))
-      if (granted) localStorage.setItem('kydon.sensitive.consent.v1', JSON.stringify({ state: 'granted', kind: 'self', pending: false, ageConfirmed: true, email: null, at: '2026-10-13T09:00:00.000Z', version: '2026-10-13' }))
-      else localStorage.removeItem('kydon.sensitive.consent.v1')
+      // Die Einwilligung gehört dem Konto, das sie gegeben hat (`consentKey`).
+      const key = `kydon.sensitive.consent.v1:${JSON.parse(localStorage.getItem('kydon.auth')!).user.id}`
+      if (granted) localStorage.setItem(key, JSON.stringify({ state: 'granted', kind: 'self', pending: false, ageConfirmed: true, email: null, at: '2026-10-13T09:00:00.000Z', version: '2026-10-13' }))
+      else localStorage.removeItem(key)
     }, consent)
     await page.goto('/plan/vorlagen/grappling_gpp/anpassen', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('fit-adopt').click()

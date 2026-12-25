@@ -434,12 +434,15 @@ test.describe('Sicherung zurückspielen und zurücknehmen', () => {
 test.describe('Unbekannte Kennung (langzeit-ui, «vergessen mit unbekannter Kennung»)', () => {
   const sets = [{ part: 0, exerciseId: null, name: 'Kreuzheben', set: 1, reps: 5, weightKg: 100, rir: 2 }]
   for (const old of [true, false]) {
-    test(old ? 'Altbestand ohne Anlagezeitpunkt: beim gewählten Athleten gesichert wie bisher' : 'Mit Anlagezeitpunkt einer Person, die es hier nicht gibt: nicht gesichert, aber auch nicht gelöscht, und der Hinweis nennt sie', async ({ page }) => {
+    test(old ? 'Altbestand ohne Anlagezeitpunkt: als Sicherung abgelegt, nicht bei jemand anderem eingetragen' : 'Mit Anlagezeitpunkt einer Person, die es hier nicht gibt: nicht gesichert, aber auch nicht gelöscht, und der Hinweis nennt sie', async ({ page }) => {
       await seed(page)
       const w = { ...unit(await athlete(page), 30, { sets, finish: undefined }, 's-kraft'), athleteId: 'gibt-es-nicht', ...(old ? { athleteCreatedAt: undefined } : {}) }
       await put(page, ACTIVE, w)
       await home(page)
-      if (old) await expect.poll(async () => (await athlete(page)).workouts.length).toBe(1)
+      if (old) {
+        await expect(page.getByTestId('gone-refused')).toHaveAttribute('data-kept', 'yes', { timeout: 20_000 })
+        expect((await athlete(page)).workouts).toEqual([])
+      }
       else {
         await page.waitForTimeout(2_000)
         expect((await athlete(page)).workouts).toEqual([])

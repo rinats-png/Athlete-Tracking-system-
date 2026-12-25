@@ -1,6 +1,6 @@
 import { flushSync } from 'react-dom'
 import { defaultRestS } from '@/lib/workoutPrefs'
-import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Umbruch } from '@/components/ui/Umbruch'
 import { Camera, Check, Copy, Info, Maximize2, Minus, Pencil, Plus, Repeat2, Trash2 } from 'lucide-react'
@@ -36,6 +36,7 @@ import { nextPart, restAfter, supersetGroups } from '@/domain/superset'
 import { formatAmount, formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
 import { DecimalInput } from '@/components/ui/DecimalInput'
+import { LoadablePart } from '@/features/shared/LoadablePart'
 import { methodsForExercise } from '@/domain/builtInMethods'
 import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 
@@ -837,7 +838,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       })()}
       {restEnd != null && <RestRing leftS={restLeft} totalS={restTotal} next={focus ? `${focus.name} · ${t('workout.focus.set', { n: focus.n + 1, of: focus.of })}${focus.summary ? ` · ${focus.summary}` : ''}` : null} nextImage={focus ? focus.image : null} elapsedS={elapsedS} onAdjust={(d) => setRestEnd((e) => (e == null ? e : Math.max(Date.now() + 1000, e + d * 1000)))} onSkip={() => setRestEnd(null)} />}
       {camera && focus && (
-        <Suspense fallback={null}>
+        <LoadablePart onDismiss={() => setCamera(false)}>
           <CameraCounter
             rule={focus.countable as NonNullable<typeof focus.countable>}
             name={focus.name}
@@ -856,7 +857,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
               tick(focus.i, focus.n, focus.p, true, reps)
             }}
           />
-        </Suspense>
+        </LoadablePart>
       )}
       {(warmParts?.length ?? 0) > 0 && <BuiltInMethodNotes ids={['warmup']} testId="setlog-method" className="mb-3" />}
       <h2 className="text-[15px] font-bold">{t('setlog.all')}</h2>

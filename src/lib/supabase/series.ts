@@ -29,9 +29,15 @@ export function stripHealth(athlete: StoredAthlete): StoredAthlete {
   }
 }
 
-/** Das Dokument OHNE Zeitreihen und OHNE Gesundheitsschicht — das, was in athlete_documents liegt. */
+/**
+ * Das Dokument OHNE Zeitreihen und OHNE Gesundheitsschicht — das, was in athlete_documents liegt.
+ *
+ * Auch ohne die Listen des Tagebuchs (`tage`): Darin stehen Schlaf und Befinden noch einmal, samt früheren und strittigen
+ * Werten. Sie reisen nur in der Zeile ihres Tages, und dort nur mit Einwilligung. Das Feld fehlt ganz, statt leer zu sein.
+ */
 export function stripSeries(athlete: StoredAthlete): StoredAthlete {
-  return stripHealth({ ...athlete, diary: [], workouts: [], decisions: [], meals: [], activities: [] })
+  const { tage: _lists, uid: _column, ...rest } = athlete
+  return stripHealth({ ...rest, diary: [], workouts: [], decisions: [], meals: [], activities: [] } as unknown as StoredAthlete)
 }
 
 /** Ob ein Dokument vom Server noch Zeitreihen trägt — aus der Zeit vor dieser Trennung. */

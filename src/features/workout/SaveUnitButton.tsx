@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { personAbsent, type ActiveWorkout } from '@/domain/activeWorkout'
 import { reportedFinish, setsOf } from '@/domain/forgottenWorkout'
+import { onceAcrossWindows } from '@/lib/personShown'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { unitPlan } from './bookUnit'
 import { saveForgotten } from './saveForgotten'
@@ -30,8 +31,9 @@ export function SaveUnitButton({ unit, onSaved, why }: { unit: ActiveWorkout; on
     if (busy.current) return
     if (needsRpe && !rated && rpe == null) return setAsk(true)
     busy.current = true
-    void saveForgotten(unit, app.saveWorkout, { manual: true, rpe, app })
-      .then(onSaved)
+    // Dieselbe Sperre wie beim Sichern von selbst: sonst speicherten beide.
+    void onceAcrossWindows(`kydon-forgotten:${unit.startedAt}`, () => saveForgotten(unit, app.saveWorkout, { manual: true, rpe, app }))
+      .then((ok) => { if (ok) onSaved?.() })
       .finally(() => {
         busy.current = false
       })

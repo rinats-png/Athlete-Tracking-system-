@@ -7,13 +7,13 @@ import {
   planStimuli,
   refreshHz,
   REACTION_PROTOCOL,
-  sameDevice,
   summarizeTrials,
   TIMEOUT_MS,
   type ReactionMode,
   type ReactionSummary,
   type Trial,
 } from '@/domain/reactionTime'
+import { sameDevice } from '@/domain/sameDevice'
 import type { StoredResult } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
 

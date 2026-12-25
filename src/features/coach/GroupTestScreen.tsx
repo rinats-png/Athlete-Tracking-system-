@@ -1,4 +1,5 @@
 import { PersonName } from './PersonName'
+import { ownValues } from '@/domain/goneAthletes'
 import { focusUnreadable } from '@/lib/focusUnreadable'
 import { useAthleteNames } from './useAthleteNames'
 import { lastDistance } from '@/domain/distancePrefill'
@@ -55,6 +56,8 @@ import { useRosterFilter } from './useRosterFilter'
 import type { TestDefinition } from '@/data/testCatalog'
 
 const FIELD = 'mt-1 min-h-11 w-full rounded-[14px] border border-line bg-surface px-3 text-[16px]'
+/** Zu wem ein Feld gehört: `id` oder `id|Rohwert`. */
+const personOf = (key: string): string => key.split('|')[0]
 
 /**
  * Ein Test, alle Athleten nacheinander (Konzept §37).
@@ -76,7 +79,7 @@ const load = (key: string): Station => ({ key, values: readDraft(key), ...readMe
 export function GroupTestScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { role, athletes, testDays, data, unsavedResults, discardUnsaved } = useAppData()
+  const { role, athletes, testDays, data, unsavedResults, discardUnsaved, gone, foreign, refused, refusedGone } = useAppData()
   const stationSave = useStationSave()
   const sportName = useSportName()
 
@@ -98,18 +101,33 @@ export function GroupTestScreen() {
   // Am Schlüssel geprüft: wechselt er, auf welchem Weg auch immer, wird alles neu gelesen.
   const station = held.key === draftKey ? held : load(draftKey)
   if (station !== held) setStation(station)
-  const { values: entries, method, variant } = station
+  const { method, variant } = station
+  /** Wer inzwischen eine neue Kennung hat, behält seine Werte. */
+  const entries = useMemo(() => ownValues(gone, station.values), [gone, station.values])
   const change = useCallback(
     (patch: (base: Station) => Partial<Station>) =>
       setStation((current) => {
-        const base = current.key === draftKey ? current : load(draftKey)
+        const read = current.key === draftKey ? current : load(draftKey)
+        const base = { ...read, values: ownValues(gone, read.values) }
         const next = { ...base, ...patch(base) }
-        if (next.values !== base.values) writeDraft(draftKey, next.values)
+        if (next.values !== read.values) writeDraft(draftKey, next.values)
         if (next.method !== base.method || next.variant !== base.variant) writeMeta(draftKey, { method: next.method, variant: next.variant })
         return next
       }),
-    [draftKey],
+    [draftKey, gone],
   )
+  /** Werte wegnehmen, die ihren Platz gefunden haben; der Rest bleibt stehen. */
+  const drop = useCallback(
+    (ids: string[]) => change((base) => ({ values: Object.fromEntries(Object.entries(base.values).filter(([key]) => !ids.includes(personOf(key)))) })),
+    [change],
+  )
+  // Abgewiesen und als Sicherung abgelegt: dann hat der Wert hier ausgedient.
+  const [waiting, setWaiting] = useState<string[]>([])
+  useEffect(() => {
+    if (waiting.length === 0 || (foreign ? refused : refusedGone) == null) return
+    if ((foreign ? refused : refusedGone) === 'kept') drop(waiting)
+    setWaiting([])
+  }, [waiting, foreign, refused, refusedGone, drop])
   /** Ein Messverfahren für die ganze Station; ohne Wahl bleibt es unbekannt. */
   const setMethod = (next: string | null) => change(() => ({ method: next }))
   /** Eine Messvariante für die ganze Station; ohne Wahl bleibt sie unbekannt. */
@@ -134,20 +152,22 @@ export function GroupTestScreen() {
   const team = useMemo(() => {
     return dayPlan ? dayPlan.athleteIds.flatMap((id) => athletes.find((a) => a.id === id && !a.archived) ?? []) : teamRoster(athletes)
   }, [athletes, dayPlan])
-  // Wer aus dem Testtag (oder Team) genommen wurde, behält die Zeile, solange etwas eingetippt ist.
-  const typedFor = Object.keys(entries).map((key) => key.split('|')[0]).join()
+  // Wer aus dem Testtag (oder Team) genommen oder auf einem anderen Gerät gelöscht wurde
+  // (`domain/goneAthletes.ts`), behält die Zeile, solange etwas eingetippt ist.
+  const typedFor = Object.entries(entries).filter(([, v]) => v != null).map(([key]) => personOf(key)).join()
   const active = useMemo(() => {
     const typed = new Set(lost ? [] : typedFor.split(','))
-    const strays = athletes.filter((a) => typed.has(a.id) && !team.includes(a))
+    const known = [...athletes, ...gone.people.filter((p) => !athletes.some((a) => a.id === p.id))]
+    const strays = known.filter((a) => typed.has(a.id) && !team.some((x) => x.id === a.id))
     return strays.length ? [...team, ...strays] : team
-  }, [athletes, team, typedFor, lost])
+  }, [athletes, gone.people, team, typedFor, lost])
   const inTeam = new Set(team.map((a) => a.id))
   const nameOf = useAthleteNames()
   const filter = useRosterFilter(active, nameOf)
   const setEntry = useCallback(
     (id: string, value: number | null) => {
       // Ein geleertes Feld verwirft auch den nicht gesicherten Wert.
-      if (value == null) discardUnsaved(id.split('|')[0], slug, day)
+      if (value == null) discardUnsaved(personOf(id), slug, day)
       change((base) => ({ values: { ...base.values, [id]: value } }))
     },
     [change, slug, day, discardUnsaved],
@@ -268,16 +288,18 @@ export function GroupTestScreen() {
     const chosen = active.filter((a) => again || !measuredValue.has(a.id))
     const ready = chosen.filter((a) => entryOf(a.id) != null && !locked.has(a.id))
     const count = stationSave.save(ready, test, day, Object.fromEntries(ready.map((a) => [a.id, entryOf(a.id)])), dayPlan, method, variant)
+    const ids = ready.map((a) => a.id)
+    // Was der Bestand nicht annimmt (Person gelöscht, fremdes Konto), bleibt stehen, bis es als Sicherung daliegt.
+    const open = foreign ? ids : ids.filter((id) => gone.people.some((p) => p.id === id))
+    setWaiting(open)
     // Nichts geschrieben (Speicher voll): Felder und Entwurf bleiben.
     if (count === 0) return
     setWritten(count)
     setAgain(false)
-    const saved = new Set(ready.map((a) => a.id))
     // Gespeichert ist gespeichert: die Felder leeren, damit «nächste Station»
     // oder ein zweites Tippen dieselben Werte nicht noch einmal anlegt.
     // Was nicht geschrieben wurde (anderer Testtag am selben Tag), bleibt stehen.
-    const rest = Object.fromEntries(Object.entries(entries).filter(([key]) => !saved.has(key.split('|')[0])))
-    change(() => ({ values: rest }))
+    drop(ids.filter((id) => !open.includes(id)))
   }
 
   // Kennung als Brotkrumen: Organisation (falls gesetzt), gemeinsame Sportart, Termin.

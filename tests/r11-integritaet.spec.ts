@@ -1,9 +1,10 @@
+import { trackDays } from '../src/domain/trackDays'
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
 import { canonicalJson, sameDocument } from '../src/domain/fingerprint'
-import { FakeServer } from './syncServer'
+import { FakeServer, storeOf } from './syncServer'
 import { openDemo, openGuest, PLAN_ON, stubAuth } from './helpers'
 
 /**
@@ -550,7 +551,7 @@ test.describe('Zwei Tabs', () => {
           const open = indexedDB.open('kydon')
           open.onsuccess = () => {
             try {
-              const get = open.result.transaction('snapshots', 'readonly').objectStore('snapshots').get('current')
+              const get = open.result.transaction('snapshots', 'readonly').objectStore('snapshots').get(IDBKeyRange.bound('current:', 'current:~'))
               get.onsuccess = () => resolve(JSON.stringify(get.result ?? null))
               get.onerror = () => resolve('')
             } catch {
@@ -613,12 +614,12 @@ test.describe('Abgleich mit Störungen (gestubbter Server)', () => {
     expect(server.series.length).toBe(3)
 
     // 3. Serverfehler beim Schreiben der Zeitreihen, dann Wiederholung.
-    await page.evaluate((key) => {
-      const d = JSON.parse(localStorage.getItem(key) as string)
-      d.athletes[0].diary[0].weightKg = 79
-      d.athletes[0].diary[0].updatedAt = new Date(Date.now() + 60_000).toISOString()
-      localStorage.setItem(key, JSON.stringify(d))
-    }, DATA)
+    // Durch `trackDays`, wie jede Eingabe in der App: So steht die Änderung auch in den Listen des Tages.
+    const before = await storeOf(page)
+    const edited = structuredClone(before)
+    edited.athletes[0].diary[0].weightKg = 79
+    edited.athletes[0].diary[0].updatedAt = new Date(Date.now() + 60_000).toISOString()
+    await page.evaluate(([key, d]) => localStorage.setItem(key, d), [DATA, JSON.stringify(trackDays(before, edited, () => crypto.randomUUID()))] as const)
     await page.reload({ waitUntil: 'domcontentloaded' })
     server.faults.push({ match: (_m, url) => url.includes('push_series'), status: 500 })
     await page.getByRole('button', { name: 'Jetzt abgleichen' }).click()

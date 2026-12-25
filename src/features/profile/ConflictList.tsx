@@ -21,22 +21,27 @@ export function ConflictList({ conflicts, busy, onChoose }: { conflicts: Conflic
       {conflicts.map((c) => {
         const mine = mineOf(store, c)
         const { title } = describeRecord(c.area, (mine ?? c.theirs)!, t, locale)
-        const deleted = !mine || c.mineGone || !c.theirs
+        const older = c.held !== undefined && c.area !== 'person'
+        // Hier nie dagewesen: Dann ist der Inhalt zu zeigen und zu fragen, ob er zu dieser Person gehört.
+        const unknown = older && !mine && c.theirs != null && !store.athletes.find((a) => a.id === c.athleteId)?.deletions.some((m) => m.gone && m.area === c.area && m.id === c.id)
+        const deleted = !unknown && (!mine || c.mineGone || !c.theirs)
         const { rows, more } = deleted ? { rows: [], more: false } : differences(c.area, mine, c.theirs, t, locale)
         const name = several && c.area !== 'person' ? store.athletes.find((a) => a.id === c.athleteId)?.name : null
         return (
           <li key={conflictKey(c)} className="rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-3" data-testid="conflict" data-area={c.area}>
             <p className="label-tag">{[areaLabel(c.area, t), name].filter(Boolean).join(' · ')}</p>
             <p className="font-medium">{title}</p>
+            {older && !deleted && <p className="mt-1 text-ink-secondary" data-testid="conflict-older">{t(unknown ? 'syncAttention.olderUnknown' : 'syncAttention.olderBody')}</p>}
+            {c.partly && <p className="mt-1 text-ink-secondary" data-testid="conflict-partly">{t('syncAttention.olderPartly')}</p>}
             {deleted ? (
-              <p className="mt-1">{t(c.mineGone || !mine ? 'sync.deletedHere' : 'sync.deletedThere')}</p>
+              <p className="mt-1">{t(older ? 'syncAttention.olderGone' : c.mineGone || !mine ? 'sync.deletedHere' : 'sync.deletedThere')}</p>
             ) : (
               <table className="mt-2 w-full table-fixed text-left text-[13px]">
                 <thead>
                   <tr className="text-ink-muted">
                     <th scope="col" className="w-[30%] py-1 pr-2 font-normal"><span className="sr-only">{t('sync.detail')}</span></th>
                     <th scope="col" className="py-1 pr-2 font-medium">{t('sync.mine')}</th>
-                    <th scope="col" className="py-1 font-medium">{t('sync.theirs')}</th>
+                    <th scope="col" className="py-1 font-medium">{t(older ? 'syncAttention.older' : 'sync.theirs')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -53,10 +58,10 @@ export function ConflictList({ conflicts, busy, onChoose }: { conflicts: Conflic
             {more && <p className="mt-1 text-ink-secondary">{t('sync.otherDiffer')}</p>}
             <div className="mt-3 flex flex-wrap gap-2">
               <Button type="button" size="sm" variant="outline" disabled={busy} data-testid="conflict-keep-local" onClick={() => onChoose(c, 'mine')}>
-                {t('sync.keepMine')}
+                {t(older ? 'syncAttention.drop' : 'sync.keepMine')}
               </Button>
               <Button type="button" size="sm" variant="outline" disabled={busy} data-testid="conflict-keep-server" onClick={() => onChoose(c, 'theirs')}>
-                {t('sync.keepTheirs')}
+                {t(older ? 'syncAttention.take' : 'sync.keepTheirs')}
               </Button>
               {canKeepBoth(c, mine) && (
                 <Button type="button" size="sm" variant="outline" disabled={busy} data-testid="conflict-keep-both" onClick={() => onChoose(c, 'both')}>

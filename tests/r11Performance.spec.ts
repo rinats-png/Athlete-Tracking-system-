@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { FakeServer, device, filledStore, syncRun } from './syncServer'
 import { blockFonts, offlineServer, stubSession } from './helpers'
 import { buildPerfData, PERF_END_DAY } from './perfData'
 import { bestE1rmInWorkout, blockCompare, e1rmHistory, exerciseSummary } from '../src/domain/training'
@@ -124,7 +125,7 @@ async function readBackupText(page: Page): Promise<string> {
         const open = indexedDB.open('kydon')
         open.onsuccess = () => {
           try {
-            const get = open.result.transaction('snapshots', 'readonly').objectStore('snapshots').get('current')
+            const get = open.result.transaction('snapshots', 'readonly').objectStore('snapshots').get(IDBKeyRange.bound('current:', 'current:~'))
             get.onsuccess = () => resolve(JSON.stringify(get.result ?? null))
             get.onerror = () => resolve('')
           } catch {
@@ -179,6 +180,22 @@ test.describe('R11.7 Trainingslog mit 1 000 Einheiten', () => {
   })
 })
 
+/** In der Seite: den localStorage auffüllen, bis nichts mehr passt; danach `frei` Zeichen Luft lassen. */
+function auffuellen(frei: number) {
+  let text = localStorage.getItem('r11.filler') ?? ''
+  for (let schritt = 1 << 22; schritt >= 1; schritt = Math.floor(schritt / 2)) {
+    for (;;) {
+      try {
+        localStorage.setItem('r11.filler', text + 'x'.repeat(schritt))
+        text += 'x'.repeat(schritt)
+      } catch {
+        break
+      }
+    }
+  }
+  if (frei) localStorage.setItem('r11.filler', text.slice(frei))
+}
+
 test.describe('R11.7 Zweitschrift und Speichergrenze', () => {
   test('schnelles Tippen: die Zweitschrift bekommt den letzten Stand nachgereicht', async ({ page }) => {
     const { data } = buildPerfData({ workouts: 100 })
@@ -227,8 +244,7 @@ test.describe('R11.7 Zweitschrift und Speichergrenze', () => {
       }
       return lo + 1
     })
-    // Rest bis auf rund 120 Zeichen füllen: die Marke (≈ 45) passt noch, der
-    // Eintrag (≈ 300) nicht.
+    // Rest bis auf rund 120 Zeichen füllen: der Eintrag (≈ 300) passt nicht mehr.
     const filler = quota - 'r11.filler'.length - 120
     await page.evaluate((n) => localStorage.setItem('r11.filler', 'x'.repeat(n)), filler)
     expect(used).toBeGreaterThan(4_000_000)
@@ -237,7 +253,7 @@ test.describe('R11.7 Zweitschrift und Speichergrenze', () => {
     await page.getByLabel('Gewicht', { exact: true }).fill('77.7')
     await page.getByLabel('Gewicht', { exact: true }).blur()
     await expect(page.getByText(/Gerätespeicher ist voll oder nicht verfügbar/)).toBeVisible()
-    await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.data.backupNewer') != null), { timeout: 10_000 }).toBe(true)
+    await expect.poll(() => readBackupText(page), { timeout: 10_000 }).toContain('77.7')
     expect(await page.evaluate(() => (localStorage.getItem('kydon.data.v1') ?? '').includes('77.7'))).toBe(false)
 
     await page.reload()
@@ -246,19 +262,179 @@ test.describe('R11.7 Zweitschrift und Speichergrenze', () => {
     await expect(page.getByText(/Gerätespeicher ist voll oder nicht verfügbar/)).toBeVisible()
   })
 
-  test('ohne Marke bleibt der localStorage die Wahrheit, auch wenn eine Zweitschrift existiert', async ({ page }) => {
+  for (const [name, luft] of [['bis aufs letzte Zeichen', 0], ['bis auf 20 Zeichen', 20]] as const)
+    test(`Gerätespeicher ${name} voll: Die Eingabe übersteht zwei Neustarts, beim ersten und beim zweiten Mal`, async ({ page }) => {
+      const { data } = buildPerfData({ workouts: 50 })
+      await openWith(page, data)
+      await page.goto('/tagebuch')
+      await expect(page.getByLabel('Gewicht', { exact: true })).toBeVisible()
+      await page.waitForTimeout(500)
+      const voll = () => page.evaluate(auffuellen, luft)
+      await voll()
+      // Schon vor dem ersten Start der neuen Fassung voll: nichts darf darauf bauen, dass vorher noch Platz war.
+      await page.reload()
+
+      await page.getByLabel('Gewicht', { exact: true }).fill('77.75')
+      await page.getByLabel('Gewicht', { exact: true }).blur()
+      await expect(page.getByText(/Gerätespeicher ist voll oder nicht verfügbar/)).toBeVisible()
+      await expect.poll(() => readBackupText(page), { timeout: 10_000 }).toContain('77.75')
+      await page.waitForTimeout(300)
+      for (let i = 0; i < 2; i += 1) {
+        await page.reload()
+        await expect(page.getByLabel('Gewicht', { exact: true })).toHaveValue('77,75', { timeout: 20_000 })
+      }
+
+      // Platz da: Der localStorage nimmt den Stand wieder auf, und die Zweitschrift gilt nicht mehr als neuer.
+      await page.evaluate(() => localStorage.removeItem('r11.filler'))
+      await page.reload()
+      await expect.poll(() => page.evaluate(() => (localStorage.getItem('kydon.data.v1') ?? '').includes('77.75')), { timeout: 20_000 }).toBe(true)
+      await voll()
+      await page.getByLabel('Gewicht', { exact: true }).fill('108.25')
+      await page.getByLabel('Gewicht', { exact: true }).blur()
+      await expect.poll(() => readBackupText(page), { timeout: 10_000 }).toContain('108.25')
+      await page.waitForTimeout(300)
+      await page.reload()
+      await expect(page.getByLabel('Gewicht', { exact: true })).toHaveValue('108,25', { timeout: 20_000 })
+    })
+
+  test('Gerätespeicher voll, zwei Fenster: Was im einen eingetragen wird, geht durch eine Eingabe im anderen nicht verloren', async ({ page }) => {
+    const { data } = buildPerfData({ workouts: 50 })
+    await openWith(page, data)
+    await page.goto('/tagebuch')
+    await expect(page.getByLabel('Gewicht', { exact: true })).toBeVisible()
+    const zwei = await page.context().newPage()
+    await zwei.goto('/tagebuch')
+    await expect(zwei.getByLabel('Gewicht', { exact: true })).toBeVisible()
+    await page.waitForTimeout(500)
+    await page.evaluate(auffuellen, 0)
+    await page.getByLabel('Gewicht', { exact: true }).fill('77.75')
+    await page.getByLabel('Gewicht', { exact: true }).blur()
+    await expect(zwei.getByLabel('Gewicht', { exact: true })).toHaveValue('77,75', { timeout: 10_000 })
+    await zwei.getByLabel('Schlaf', { exact: true }).fill('6.35')
+    await zwei.getByLabel('Schlaf', { exact: true }).blur()
+    await expect.poll(() => readBackupText(page), { timeout: 10_000 }).toContain('6.35')
+    await page.reload()
+    await expect(page.getByLabel('Gewicht', { exact: true })).toHaveValue('77,75', { timeout: 20_000 })
+    await expect(page.getByLabel('Schlaf', { exact: true })).toHaveValue('6,35')
+  })
+
+  for (const uhr of ['', ', auch wenn die Uhr dazwischen zurückgeht'])
+  test(`Gerätespeicher voll: Eine Auswahl, die man gleich zurücknimmt, bleibt auch nach dem Neustart zurückgenommen${uhr}`, async ({ page }) => {
+    const { data } = buildPerfData({ workouts: 50 })
+    data.athletes[0].diaryFields = ['stress']
+    await openWith(page, data)
+    await page.goto('/tagebuch')
+    const feld = page.getByRole('button', { name: 'Notiz', exact: true })
+    // Einmal hin und zurück: Danach steht im localStorage der Text, wie ihn die App selbst schreibt.
+    await feld.click()
+    await feld.click()
+    await page.waitForTimeout(2000)
+    await page.evaluate(auffuellen, 0)
+    await page.reload()
+    const vorher = await page.evaluate(() => localStorage.getItem('kydon.data.v1'))
+    await feld.click()
+    await expect(page.getByText(/Gerätespeicher ist voll oder nicht verfügbar/)).toBeVisible()
+    await expect(page.getByLabel('Notiz', { exact: true })).toBeVisible()
+    await expect.poll(async () => JSON.parse(await readBackupText(page)).data.athletes[0].diaryFields).toContain('note')
+    if (uhr) await page.evaluate(() => {
+      const echt = Date.now
+      Date.now = () => echt() - 3_600_000
+    })
+    // Zurück: Der Text im localStorage gleicht jetzt wieder dem überholten, bis auf die Kennung.
+    await feld.click()
+    await expect(page.getByText(/Gerätespeicher ist voll oder nicht verfügbar/)).toHaveCount(0)
+    // Auch das Zurücknehmen ist eine Eingabe und trägt eine eigene Kennung (`domain/entryStamps.ts`). Alles andere gleicht dem überholten.
+    const ohneKennung = (text: string | null) => {
+      const d = JSON.parse(text as string)
+      delete d.athletes[0].eintrag
+      return JSON.stringify(d)
+    }
+    expect(ohneKennung(await page.evaluate(() => localStorage.getItem('kydon.data.v1'))), 'sonst prüft der Fall nichts').toBe(ohneKennung(vorher))
+    // Nicht erst nach der Drosselung (1,5 s): Neu geladen wird oft gleich danach.
+    await page.waitForTimeout(300)
+    await page.reload()
+    await expect(feld).toHaveAttribute('aria-pressed', 'false')
+    await page.waitForTimeout(1500)
+    await expect(feld).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  test('Gerätespeicher voll, zwei Fenster, die Uhr geht eine Stunde zurück: Der zurückgehaltene Stand des einen überschreibt die Eingabe im anderen nicht', async ({ page }) => {
+    const { data } = buildPerfData({ workouts: 50 })
+    await openWith(page, data)
+    await page.goto('/tagebuch')
+    await expect(page.getByLabel('Gewicht', { exact: true })).toBeVisible()
+    const zwei = await page.context().newPage()
+    await zwei.goto('/tagebuch')
+    const feld = zwei.getByRole('button', { name: 'Notiz', exact: true })
+    await expect(feld).toBeVisible()
+    await zwei.waitForTimeout(2000)
+    // Der zweite Klick fällt in die Drosselung: Diesen Stand hält das Fenster zurück.
+    await feld.click()
+    await feld.click()
+    await page.evaluate(auffuellen, 0)
+    await page.evaluate(() => {
+      const echt = Date.now
+      Date.now = () => echt() - 3_600_000
+    })
+    await page.getByLabel('Gewicht', { exact: true }).fill('77.75')
+    await page.getByLabel('Gewicht', { exact: true }).blur()
+    await expect(page.getByText(/Gerätespeicher ist voll oder nicht verfügbar/)).toBeVisible()
+    await page.waitForTimeout(2500)
+    await page.reload()
+    await expect(page.getByLabel('Gewicht', { exact: true })).toHaveValue('77,75', { timeout: 20_000 })
+  })
+
+  test('Gerätespeicher voll: Ändert sich danach nur, wem der Bestand gehört, bleibt die neuere Zweitschrift stehen', async ({ browser }) => {
+    const { context, page } = await device(browser, new FakeServer(), filledStore())
+    await syncRun(page, '/tagebuch')
+    const gewicht = page.getByLabel('Gewicht', { exact: true })
+    await expect(gewicht).toBeVisible()
+    await page.waitForTimeout(2000)
+    await context.route('**/rest/v1/**', (route) => route.abort())
+    await page.evaluate(auffuellen, 0)
+    await gewicht.fill('77.75')
+    await gewicht.blur()
+    await expect.poll(() => readBackupText(page), { timeout: 10_000 }).toContain('77.75')
+    await page.evaluate((name) => {
+      const state = JSON.parse(localStorage.getItem('kydon.sync.v1')!)
+      localStorage.setItem('kydon.sync.v1', JSON.stringify({ ...state, lastSyncedAt: null }))
+      window.dispatchEvent(new Event(name))
+    }, 'kydon:sync-state')
+    await page.waitForTimeout(500)
+    await page.reload()
+    await expect(gewicht).toHaveValue('77,75', { timeout: 20_000 })
+  })
+
+  test('ein Vermerk der bisherigen Fassung im localStorage gilt weiter', async ({ page }) => {
     const { data } = buildPerfData({ workouts: 50 })
     await openWith(page, data)
     await page.goto('/tagebuch')
     await page.getByLabel('Gewicht', { exact: true }).fill('70.1')
     await page.getByLabel('Gewicht', { exact: true }).blur()
     await expect.poll(() => readBackupText(page), { timeout: 10_000 }).toContain('70.1')
-    // Absichtlich zurückgesetzter Wert im localStorage: ohne Marke gilt er.
     await page.evaluate(() => {
       const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
       for (const e of s.athletes[0].diary) if (e.weightKg === 70.1) e.weightKg = 71.2
       localStorage.setItem('kydon.data.v1', JSON.stringify(s))
-      localStorage.removeItem('kydon.data.backupNewer')
+      localStorage.setItem('kydon.data.backupNewer', new Date().toISOString())
+    })
+    await page.reload()
+    await expect(page.getByLabel('Gewicht', { exact: true })).toHaveValue('70,1', { timeout: 20_000 })
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.data.backupNewer'))).toBe(null)
+  })
+
+  test('ohne Vermerk bleibt der localStorage die Wahrheit, auch wenn eine Zweitschrift existiert', async ({ page }) => {
+    const { data } = buildPerfData({ workouts: 50 })
+    await openWith(page, data)
+    await page.goto('/tagebuch')
+    await page.getByLabel('Gewicht', { exact: true }).fill('70.1')
+    await page.getByLabel('Gewicht', { exact: true }).blur()
+    await expect.poll(() => readBackupText(page), { timeout: 10_000 }).toContain('70.1')
+    // Absichtlich zurückgesetzter Wert im localStorage: ohne Vermerk gilt er.
+    await page.evaluate(() => {
+      const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      for (const e of s.athletes[0].diary) if (e.weightKg === 70.1) e.weightKg = 71.2
+      localStorage.setItem('kydon.data.v1', JSON.stringify(s))
     })
     await page.reload()
     await expect(page.getByLabel('Gewicht', { exact: true })).toHaveValue('71,2')

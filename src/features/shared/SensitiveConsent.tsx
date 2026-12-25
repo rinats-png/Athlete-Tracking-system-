@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
 import { SENSITIVE_CATEGORIES } from '@/domain/sensitiveData'
-import { onSensitiveConsentChange, readSensitiveConsent, type SensitiveConsentKind } from '@/lib/sensitiveConsent'
+import { onSensitiveConsentChange, readSensitiveConsent, removalOpen, type SensitiveConsentKind } from '@/lib/sensitiveConsent'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { syncEnabled } from '@/lib/supabase/syncPreference'
 
@@ -93,10 +93,29 @@ export function SensitiveConsentSetting() {
   const { t } = useTranslation()
   const { mode, role, syncTarget } = useAppData()
   const [record, setRecord] = useState(readSensitiveConsent)
-  const [asking, setAsking] = useState(false)
+  const [removal, setRemoval] = useState(removalOpen)
+  // Galt eine Zusage von hier nicht, steht die Frage gleich wieder da.
+  const [asking, setAsking] = useState(() => readSensitiveConsent().overruled === true)
   const [age, setAge] = useState(false)
   const [busy, setBusy] = useState(false)
-  useEffect(() => onSensitiveConsentChange(() => setRecord(readSensitiveConsent())), [])
+  useEffect(
+    () =>
+      onSensitiveConsentChange(() => {
+        const now = readSensitiveConsent()
+        setRecord(now)
+        setRemoval(removalOpen())
+        if (now.overruled) setAsking(true)
+      }),
+    [],
+  )
+  const [left, setLeft] = useState<number | null>(null)
+  const check = mode !== 'demo' && record.state === 'withdrawn' && !record.pending && !busy
+  useEffect(() => {
+    let stale = false
+    setLeft(null)
+    if (check) void import('@/lib/supabase/sensitiveConsent').then((m) => m.sensitiveLeft()).then((n) => !stale && setLeft(n)).catch(() => null)
+    return () => void (stale = true)
+  }, [check])
   // Die Demo gleicht nie ab — hier gibt es nichts einzuwilligen.
   if (mode === 'demo') return null
 
@@ -114,7 +133,7 @@ export function SensitiveConsentSetting() {
     // Ist der Abgleich ausgeschaltet, bleibt er es: dann gilt die Wahl beim Wiedereinschalten.
     if (syncEnabled()) await syncOnce(syncTarget).catch(() => null)
     setBusy(false)
-    setAsking(false)
+    setAsking(readSensitiveConsent().overruled === true)
     setAge(false)
   }
 
@@ -124,7 +143,10 @@ export function SensitiveConsentSetting() {
       <p className="mt-1 text-ink-muted" data-testid="sensitive-setting-state" data-state={record.state}>
         {t(`sensitiveConsent.state.${record.state}`)}
       </p>
+      {record.overruled && !busy && <p className="mt-1" role="status" data-testid="sensitive-overruled">{t('sync.consentOverruled')}</p>}
       {record.pending && <p className="mt-1 text-ink-muted">{t('sensitiveConsent.pending')}</p>}
+      {removal && !busy && <p className="mt-1 text-ink-muted" data-testid="sensitive-removal">{t(removal === 'team' ? 'sync.removalTeam' : 'sync.removalOpen')}</p>}
+      {check && left != null && <p className="mt-1 text-ink-muted" data-testid="sensitive-proof">{left === 0 ? t('sensitiveConsent.proofEmpty') : t('sensitiveConsent.proofLeft', { count: left })}</p>}
       {record.state === 'granted' ? (
         <Button type="button" variant="outline" size="sm" className="mt-2" disabled={busy} data-testid="sensitive-withdraw" onClick={() => void change(false)}>
           {t('sensitiveConsent.withdrawButton')}

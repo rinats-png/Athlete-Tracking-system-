@@ -9,7 +9,8 @@
       "offline": "Dit onderdeel staat nog niet op dit apparaat en heeft één keer een verbinding nodig. Meten en alle al geopende onderdelen blijven werken.",
       "generic": "Hier is een fout opgetreden. Je opgeslagen gegevens blijven behouden.",
       "reload": "Opnieuw laden",
-      "home": "Naar de startpagina"
+      "home": "Naar de startpagina",
+      "part": "Dit onderdeel kon niet worden geladen. Je invoer blijft staan. Sla die eerst op en laad daarna opnieuw."
     }
   },
   "nav": {
@@ -149,7 +150,8 @@
       "biometric": "Biometrische invoer",
       "profile": "Profiel",
       "file": "Bestand"
-    }
+    },
+    "overtaken": "In een ander venster draait al een nieuwere KYDON-versie. In dit venster wordt niets meer opgeslagen. Noteer wat hier nog openstaat en laad daarna opnieuw."
   },
   "tests": {
     "fromLast": "Overgenomen van de vorige meting, controleer even.",
@@ -1593,7 +1595,10 @@
     "offline": "Geen verbinding. Kopen vereist netwerk.",
     "refresh": "Status controleren",
     "stripeNote": "De betaling loopt via Stripe; KYDON ziet nooit kaartgegevens. Abonnementen zijn altijd opzegbaar en lopen tot het einde van de betaalde periode.",
-    "current": "huidig"
+    "current": "huidig",
+    "paymentFailed": "Je laatste betaling is mislukt. Controleer je betaalmiddel.",
+    "paymentGraceUntil": "Je abonnement blijft beschikbaar tot {{date}}.",
+    "paymentPaused": "Het betreffende abonnement is gepauzeerd tot de betaling lukt. Je gegevens blijven bewaard."
   },
   "sportModule": {
     "eyebrow": "Sportmodule",
@@ -1921,15 +1926,31 @@
   },
   "syncAttention": {
     "signedOut": "Je aanmelding is verlopen. Meten gaat door op dit apparaat; synchroniseren pas na opnieuw inloggen.",
-    "otherAccount": "De gegevens op dit apparaat horen bij een ander account en worden daarom niet gesynchroniseerd. Log in met dat account of leeg het apparaat in je profiel.",
-    "conflict": "Een item is op twee apparaten verschillend gewijzigd. Beide versies zijn bewaard — beslis in je profiel.",
+    "otherAccount": "Op dit apparaat staan nog de gegevens van een ander account. Ze konden niet opzij worden gezet, dus er is hier geen plaats voor die van jou. Wat je invoert, blijft als kopie voor jou op dit apparaat staan. Hier wordt niets gesynchroniseerd.",
+    "conflict": "Er wacht iets op jouw beslissing: van minstens één item zijn er twee versies. Beide zijn bewaard, en zonder jou wordt niets overgenomen of verwijderd.",
     "signIn": "Opnieuw inloggen",
     "open": "Naar synchronisatie",
     "unreadable": "Een deel van je gegevens in je account kon niet worden gelezen en ontbreekt op dit apparaat. Het staat daar ongewijzigd; al het andere is gesynchroniseerd.",
     "newerVersion": "In je account staan gegevens uit een nieuwere KYDON-versie. Die blijven onaangeroerd. Werk de app bij om ze hier te zien.",
     "plans": "Er lopen twee trainingsplannen tegelijk. Beide zijn bewaard — kies welk plan doorloopt.",
     "openPlans": "Naar de plannen",
-    "unsent": "Bij het wisselen van gegevens waren er items nog niet gesynchroniseerd. Ze zijn op dit apparaat bewaard."
+    "unsent": "Op dit apparaat staat een kopie met items die niet worden gesynchroniseerd.",
+    "updateRequired": "Deze versie van KYDON is te oud om te synchroniseren. Je items blijven op dit apparaat en gaan na het bijwerken naar je account. Sla eerst op wat je nu invoert.",
+    "update": "Nu bijwerken",
+    "updating": "Wordt bijgewerkt …",
+    "storageFull": "Er is te weinig opslagruimte op dit apparaat om te synchroniseren. Hier gaat niets verloren, maar nieuwe items komen niet in je account. Maak in je profiel een back-up van je gegevens en maak ruimte vrij.",
+    "held": "Een ander venster van KYDON houdt het synchroniseren op. Hier gaat niets verloren, maar nieuwe items komen niet in je account. Sluit de andere vensters en tabbladen van KYDON. Het wordt vanzelf opnieuw geprobeerd.",
+    "unsentDeleted": "Een atleet is op een ander apparaat verwijderd. Gegevens die alleen hier stonden, zijn op dit apparaat bewaard.",
+    "older": "Oudere app",
+    "olderBody": "Deze wijziging komt van een apparaat met een oudere app. In je account geldt ze nog niet: beslis of ze wordt overgenomen.",
+    "olderGone": "Het item bestaat hier niet meer, maar een apparaat met een oudere app heeft het gewijzigd. ‘Verwerpen’ laat het verwijderd, ‘Overnemen’ haalt het met deze wijziging terug.",
+    "olderPartly": "Bij deze versie horen gezondheidsgerelateerde gegevens. Zonder je toestemming toont KYDON ze hier niet en laat ‘Overnemen’ ze weg. Wil je ze zien, sta dan eerst in je profiel onder ‘Gegevens’ de synchronisatie toe.",
+    "olderUnknown": "Hoort dit bij deze persoon? De invoer kwam van een apparaat met een oudere app en staat niet in het account. Misschien hoorde hij bij iemand die hier is verwijderd. ‘Overnemen’ voegt hem toe, ‘Verwerpen’ verwijdert hem.",
+    "ownerOnly": "‘{{name}}’ is op dit apparaat verwijderd, maar staat nog in het team: alleen de eigenaar van het team kan deze persoon definitief verwijderen. Al het andere wordt verder gesynchroniseerd.",
+    "bringBack": "Terughalen naar dit apparaat",
+    "take": "Overnemen",
+    "drop": "Verwerpen",
+    "later": "Later beslissen"
   },
   "quickStart": {
     "title": "Meteen beginnen — zonder plan",

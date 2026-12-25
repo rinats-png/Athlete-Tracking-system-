@@ -9,7 +9,8 @@
       "offline": "Cette section n'est pas encore sur cet appareil et a besoin d'une connexion une fois. Les mesures et toutes les sections déjà ouvertes continuent de fonctionner.",
       "generic": "Une erreur s'est produite ici. Tes données enregistrées sont conservées.",
       "reload": "Recharger",
-      "home": "Aller à l'accueil"
+      "home": "Aller à l'accueil",
+      "part": "Cette partie n’a pas pu être chargée. Tes saisies restent affichées. Enregistre-les d’abord, puis recharge."
     }
   },
   "nav": {
@@ -149,7 +150,8 @@
       "biometric": "Entrée biométrique",
       "profile": "Profil",
       "file": "Fichier"
-    }
+    },
+    "overtaken": "Une version plus récente de KYDON est déjà ouverte dans une autre fenêtre. Plus rien n’est enregistré dans celle-ci. Note ce qui est encore en cours ici, puis recharge."
   },
   "tests": {
     "fromLast": "Repris de la dernière mesure, à vérifier.",
@@ -1593,7 +1595,10 @@
     "offline": "Pas de connexion. Acheter nécessite le réseau.",
     "refresh": "Vérifier l'état",
     "stripeNote": "Le paiement passe par Stripe ; KYDON ne voit jamais les données de carte. Les abonnements sont résiliables à tout moment et courent jusqu'à la fin de la période payée.",
-    "current": "actuelle"
+    "current": "actuelle",
+    "paymentFailed": "Ton dernier paiement a échoué. Vérifie ton moyen de paiement.",
+    "paymentGraceUntil": "Ta formule reste disponible jusqu’au {{date}}.",
+    "paymentPaused": "La formule concernée est suspendue jusqu’à ce que le paiement aboutisse. Tes données sont conservées."
   },
   "sportModule": {
     "eyebrow": "Module sport",
@@ -1921,15 +1926,31 @@
   },
   "syncAttention": {
     "signedOut": "Ta connexion a expiré. La mesure continue sur cet appareil ; la synchronisation reprend après une nouvelle connexion.",
-    "otherAccount": "Les données de cet appareil appartiennent à un autre compte et ne sont donc pas synchronisées. Connecte-toi avec ce compte-là ou vide l’appareil dans le profil.",
-    "conflict": "Une entrée a été modifiée différemment sur deux appareils. Les deux versions sont conservées — décide dans le profil.",
+    "otherAccount": "Les données d’un autre compte se trouvent encore sur cet appareil. Elles n’ont pas pu être mises de côté, il n’y a donc pas de place ici pour les tiennes. Ce que tu saisis reste sur cet appareil dans une copie pour toi. Rien n’est synchronisé ici.",
+    "conflict": "Une décision t’attend : au moins une entrée existe en deux versions. Les deux sont conservées, et rien n’est repris ni supprimé sans toi.",
     "signIn": "Se reconnecter",
     "open": "Voir la synchronisation",
     "unreadable": "Une partie des données de ton compte n’a pas pu être lue et manque sur cet appareil. Elle y reste inchangée ; tout le reste est synchronisé.",
     "newerVersion": "Ton compte contient des données d’une version plus récente de KYDON. Elles restent intactes. Mets l’app à jour pour les voir ici.",
     "plans": "Deux plans d’entraînement sont en cours en même temps. Les deux sont conservés — choisis celui qui continue.",
     "openPlans": "Voir les plans",
-    "unsent": "Certaines entrées n’étaient pas synchronisées lors du changement de données. Elles sont enregistrées sur cet appareil."
+    "unsent": "Cet appareil contient une copie avec des entrées qui ne sont pas synchronisées.",
+    "updateRequired": "Cette version de KYDON est trop ancienne pour la synchronisation. Tes entrées restent sur cet appareil et rejoindront ton compte après la mise à jour. Enregistre d’abord ce que tu es en train de saisir.",
+    "update": "Mettre à jour",
+    "updating": "Mise à jour …",
+    "storageFull": "Il n’y a pas assez de mémoire sur cet appareil pour synchroniser. Rien n’est perdu ici, mais les nouvelles entrées n’arrivent pas dans ton compte. Sauvegarde tes données dans le profil et libère de l’espace.",
+    "held": "Une autre fenêtre de KYDON bloque la synchronisation. Rien n’est perdu ici, mais les nouvelles entrées n’arrivent pas dans ton compte. Ferme les autres fenêtres et onglets de KYDON. Un nouvel essai se fera automatiquement.",
+    "unsentDeleted": "Un athlète a été supprimé sur un autre appareil. Les données qui n’existaient qu’ici sont enregistrées sur cet appareil.",
+    "older": "Ancienne app",
+    "olderBody": "Cette modification vient d’un appareil avec une ancienne version de l’app. Elle ne s’applique pas encore dans ton compte : décide si elle doit être reprise.",
+    "olderGone": "L’entrée n’existe plus ici, mais un appareil avec une ancienne version de l’app l’a modifiée. « Écarter » la laisse supprimée, « Reprendre » la rétablit avec cette modification.",
+    "olderPartly": "Cette version comporte des données liées à la santé. Sans ton consentement, KYDON ne les affiche pas ici et « Reprendre » les laisse de côté. Pour les voir, autorise d’abord leur synchronisation dans ton profil, sous « Données ».",
+    "olderUnknown": "Est-ce que cela appartient à cette personne ? L’entrée vient d’un appareil avec une ancienne version de l’app et n’existe pas dans le compte. Elle appartenait peut-être à une personne supprimée ici. « Reprendre » l’ajoute, « Écarter » la supprime.",
+    "ownerOnly": "« {{name}} » est supprimé sur cet appareil, mais existe encore dans l’équipe : seul le propriétaire de l’équipe peut supprimer définitivement cette personne. Tout le reste continue à se synchroniser.",
+    "bringBack": "Rétablir sur cet appareil",
+    "take": "Reprendre",
+    "drop": "Écarter",
+    "later": "Décider plus tard"
   },
   "quickStart": {
     "title": "C’est parti — sans plan",

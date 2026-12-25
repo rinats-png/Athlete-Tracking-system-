@@ -3,6 +3,9 @@ import { emptyData, parseAthlete, parseStoredData, CURRENT_SCHEMA_VERSION } from
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { carriesSeries, stripSeries } from '../src/lib/supabase/series'
 import { canKeepBoth, changedInDocument, copyOf, mergeDocuments, settleShared, sharedDocument, takeTheirs } from '../src/domain/syncMerge'
+import { reconcileDays, type DayRow } from '../src/domain/syncDays'
+import { LISTS, enter, listsOfRow, type DayLists } from '../src/domain/syncDay'
+import { trackDays } from '../src/domain/trackDays'
 import { reconcileSeries, type ReadRow, type SeriesBase } from '../src/domain/syncSeries'
 import { DELETIONS_KEEP, entriesOf, hashOf, markDeletions, newerMark, packMarks, type DeletionMark, type Entry } from '../src/domain/syncRecords'
 import { applyRestore, defaultSelection, planRestore, separatePersons, undoRestore } from '../src/domain/restore'
@@ -30,7 +33,7 @@ const diary = (id: string, day: string, patch: object = {}) =>
 const session = (id: string) => ({ id, kind: 'strength', durationMin: 60, rpe: 7, note: '' })
 const weight = (id: string, kg: number, day = '2026-12-20') => ({ id, measuredOn: day, bodyWeightKg: kg, bodyFatPercent: null, restingHr: null, createdAt: AT })
 const block = (id: string, status: 'active' | 'paused' | 'closed', done: string[], patch: object = {}) =>
-  ({ id, name: id, phase: 'base', startDay: '2026-11-30', weeks: 4, status, sessions: [], moves: [], completions: done.map((day) => ({ sessionId: 's', day, planDay: null, pain: false })), ...patch }) as unknown as StoredAthlete['trainingBlocks'][number]
+  ({ id, name: id, family: null, phase: 'GPP', startDay: '2026-11-30', createdAt: AT, updatedAt: AT, closedAt: null, weeks: 4, status, sessions: [], moves: [], completions: done.map((day) => ({ sessionId: 's', day, durationMin: 60, rpe: 5, planDay: null, pain: false })), ...patch }) as unknown as StoredAthlete['trainingBlocks'][number]
 const gone = (area: DeletionMark['area'], id: string, n = 1): DeletionMark => ({ area, id, at: AT, n, gone: true })
 const one = (patch: Partial<StoredAthlete> = {}): StoredAthlete => ({ ...emptyData().athletes[0], createdAt: AT, ...patch })
 const ids = (list: { id: string }[]) => list.map((e) => e.id).sort()
@@ -177,72 +180,22 @@ test.describe('Einen Konflikt entscheiden', () => {
 })
 
 test.describe('Zeitreihen', () => {
-  const row = (e: { id: string }, revision: number, area: ReadRow['area'] = 'diary'): ReadRow => ({ area, id: e.id, revision, value: e as unknown as Entry, own: false })
   const run = (own: StoredAthlete, rows: ReadRow[], base: SeriesBase = {}, full = false) => reconcileSeries(own, rows, base, [], { full, purgedThrough: 0 })
 
   test('Neues geht hoch, Unverändertes nicht, Gelöschtes als Löschung', () => {
-    const first = run(one({ diary: [diary('d1', '2026-12-01', { weightKg: 80 })] }), [], {}, true)
-    expect(first.pushes).toMatchObject([{ id: 'd1', expected: null }])
-    const base: SeriesBase = { 'diary/d1': [7, first.pushes[0].shared!] }
-    expect(run(one({ diary: [diary('d1', '2026-12-01', { weightKg: 80, updatedAt: LATER })] }), [], base).pushes, 'nur der Zeitstempel ist keine Änderung').toEqual([])
-    expect(run(one({ deletions: [gone('diary', 'd1')] }), [], base).pushes).toMatchObject([{ id: 'd1', value: null, expected: 7 }])
+    const meal = (patch: object = {}) => ({ id: 'm1', day: '2026-12-01', name: 'Reis', createdAt: AT, updatedAt: AT, ...patch }) as never
+    const first = run(one({ meals: [meal()] }), [], {}, true)
+    expect(first.pushes).toMatchObject([{ id: 'm1', expected: null }])
+    const base: SeriesBase = { 'meals/m1': [7, first.pushes[0].shared!] }
+    expect(run(one({ meals: [meal({ updatedAt: LATER })] }), [], base).pushes, 'nur der Zeitstempel ist keine Änderung').toEqual([])
+    expect(run(one({ deletions: [gone('meals', 'm1')] }), [], base).pushes).toMatchObject([{ id: 'm1', value: null, expected: 7 }])
   })
 
-  test('derselbe Tag unter zwei Kennungen: hat das andere Gerät ihn schon zusammengeführt und entschieden, wird hier nicht noch einmal gefragt', () => {
-    const mine = diary('x2', '2026-12-01', { weightKg: 80, note: 'gemeinsam' })
-    const base = { 'diary/x2': [7, run(one({ diary: [mine] }), [], {}, true).pushes[0].shared!] } as SeriesBase
-    const merged: ReadRow[] = [row(diary('x1', '2026-12-01', { weightKg: 81, note: 'gemeinsam' }), 9), { area: 'diary', id: 'x2', revision: 10, value: null, own: false }]
-    const plan = run(one({ diary: [mine] }), merged, base)
-    expect(plan.conflicts).toEqual([])
-    expect(plan.local.diary.map((e) => [e.id, e.weightKg, e.note])).toEqual([['x1', 81, 'gemeinsam']])
-    // Hat dieses Gerät seither selbst geändert, entscheidet weiter ein Mensch.
-    expect(run(one({ diary: [{ ...mine, weightKg: 82 }] }), merged, base).conflicts).toMatchObject([{ id: 'x1', fields: ['weightKg'] }])
-    // Ist der Grabstein der alten Kennung schon abgeräumt, gilt dasselbe.
-    expect(reconcileSeries(one({ diary: [mine] }), merged.slice(0, 1), base, [], { full: true, purgedThrough: 8 }).conflicts).toEqual([])
-  })
-
-  test('derselbe Tag unter zwei Kennungen, beide stehen noch da: was nur hier steht, gilt nicht als dort gelöscht', () => {
-    const mine = diary('x2', '2026-12-01', { weightKg: 80 })
-    const base = { 'diary/x2': [7, run(one({ diary: [mine] }), [], {}, true).pushes[0].shared!] } as SeriesBase
-    const plan = run(one({ diary: [mine] }), [row(diary('x1', '2026-12-01', { steps: 9000 }), 9)], base)
-    expect(plan.conflicts).toEqual([])
-    expect(plan.local.diary.map((e) => [e.id, e.weightKg, e.steps])).toEqual([['x1', 80, 9000]])
-  })
-
-  test('die Uhr entscheidet nicht: die jüngere Änderung ohne Konflikt gilt, auch mit älterem Zeitstempel', () => {
-    const old = diary('d1', '2026-12-01', { weightKg: 80, updatedAt: LATER })
-    const base = { 'diary/d1': [7, run(one({ diary: [old] }), [], {}, true).pushes[0].shared!] } as SeriesBase
-    const plan = run(one({ diary: [old] }), [row(diary('d1', '2026-12-01', { weightKg: 81, updatedAt: '2020-01-01T00:00:00.000Z' }), 9)], base)
-    expect(plan.local.diary[0].weightKg).toBe(81)
-    expect(plan.conflicts).toEqual([])
-  })
-
-  test('zwei Ergänzungen am selben Tag: beide bleiben', () => {
-    const start = diary('d1', '2026-12-01', { note: 'x' })
-    const base = { 'diary/d1': [1, run(one({ diary: [start] }), [], {}, true).pushes[0].shared!] } as SeriesBase
-    const plan = run(one({ diary: [{ ...start, weightKg: 80 }] }), [row({ ...start, sessions: [session('sB')] } as never, 2)], base)
-    expect(plan.local.diary[0]).toMatchObject({ weightKg: 80, sessions: [{ id: 'sB' }], note: 'x' })
-    expect(plan.pushes[0].value).toMatchObject({ weightKg: 80, sessions: [{ id: 'sB' }] })
-    expect(plan.conflicts).toEqual([])
-  })
-
-  test('derselbe Tag auf zwei Geräten angelegt: ein Eintrag mit allem, auf beiden derselbe', () => {
-    const a = diary('dA', '2026-12-01', { weightKg: 80 })
-    const b = diary('dB', '2026-12-01', { sessions: [session('sB')] })
-    const plan = run(one({ diary: [b] }), [row(a, 3)], {}, true)
-    expect(plan.local.diary).toHaveLength(1)
-    expect(plan.local.diary[0]).toMatchObject({ id: 'dA', weightKg: 80, sessions: [{ id: 'sB' }] })
-  })
-
-  test('dort gelöscht: unverändert geht mit, hier geändert wird gefragt', () => {
-    const start = diary('d1', '2026-12-01', { note: 'x' })
-    const base = { 'diary/d1': [1, run(one({ diary: [start] }), [], {}, true).pushes[0].shared!] } as SeriesBase
-    const grave: ReadRow = { area: 'diary', id: 'd1', revision: 2, value: null, own: false }
-    expect(run(one({ diary: [start] }), [grave], base).local.diary).toEqual([])
-    const kept = run(one({ diary: [{ ...start, note: 'y' }] }), [grave], base)
-    expect(kept.local.diary).toHaveLength(1)
-    expect(kept.pushes).toEqual([])
-    expect(kept.conflicts).toMatchObject([{ area: 'diary', id: 'd1', theirs: null }])
+  test('das Tagebuch gehört nicht hierher: Den Tag vergleicht `syncDays.ts`', () => {
+    const own = one({ diary: [diary('d1', '2026-12-01', { weightKg: 80 })] })
+    const plan = run(own, [], {}, true)
+    expect(plan.pushes).toEqual([])
+    expect(plan.local.diary).toBe(own.diary)
   })
 
   test('stripSeries und carriesSeries: das Dokument geht ohne Zeitreihen hoch', () => {
@@ -253,6 +206,83 @@ test.describe('Zeitreihen', () => {
     expect(carriesSeries({ diary: [{ id: 'x' }] })).toBe(true)
     expect(carriesSeries({ diary: [], workouts: [], decisions: [], meals: [] })).toBe(false)
     expect(carriesSeries(null)).toBe(false)
+  })
+})
+
+test.describe('Tagebuch: ein Tag ist der Datensatz', () => {
+  const OWNER = 'konto-0001'
+  const DAY = '2026-12-01'
+  let n = 0
+  type Row = { id: string; day: string }
+  const row = (e: Row, revision: number, lists?: DayLists): DayRow => ({ id: e.id, revision, day: e.day, entry: e as unknown as Entry, lists: lists ?? listsOfRow(e as unknown as Entry, OWNER, revision), own: false })
+  const grave = (id: string, revision: number): DayRow => ({ id, revision, day: DAY, entry: null, lists: {}, own: false })
+  const run = (own: StoredAthlete, rows: DayRow[], base: SeriesBase = {}, full = false) =>
+    reconcileDays(own, rows, base, { owner: OWNER, now: LATER, newId: () => `n${++n}`, full, purgedThrough: 0, visible: () => true })
+  /** Ein Gerät mit diesem Tag, abgeglichen: sein Bestand, der gemeinsame Stand und die Zeile im Konto. */
+  function synced(e: ReturnType<typeof diary>, revision: number) {
+    const plan = run(one({ diary: [e], tage: null }), [], {}, true)
+    const [push] = plan.pushes
+    return { own: one({ diary: plan.diary, tage: plan.tage }), base: { [`diary/${push.id}`]: [revision, push.shared!] } as SeriesBase, there: row(push.value as never, revision, (push.value as Record<string, DayLists>)[LISTS]) }
+  }
+  /** Eine Eingabe, wie der Bestand sie einträgt. */
+  const edit = (own: StoredAthlete, list: StoredAthlete['diary']): StoredAthlete => {
+    const before: StoredData = { ...emptyData(), athletes: [own], activeAthleteId: own.id }
+    return trackDays(before, markDeletions(before, { ...before, athletes: [{ ...own, diary: list }] }), () => `n${++n}`).athletes[0]
+  }
+
+  test('Neues geht hoch, Unverändertes nicht, ein gelöschter Tag als geleert', () => {
+    const e = diary('d1', DAY, { weightKg: 80 })
+    expect(run(one({ diary: [e], tage: null }), [], {}, true).pushes).toMatchObject([{ id: 'd1', expected: null }])
+    const { own, base } = synced(e, 7)
+    expect(run({ ...own, diary: [{ ...own.diary[0], updatedAt: LATER }] }, [], base).pushes, 'nur der Zeitstempel ist keine Änderung').toEqual([])
+    expect(run(edit(own, []), [], base).pushes).toMatchObject([{ id: 'd1', value: { weightKg: null }, expected: 7 }])
+  })
+
+  test('derselbe Tag unter zwei Kennungen: hat das andere Gerät ihn schon zusammengeführt und entschieden, wird hier nicht noch einmal gefragt', () => {
+    const { own, base, there } = synced(diary('x2', DAY, { weightKg: 80, note: 'gemeinsam' }), 7)
+    const answered = enter(there.lists, 'weightKg', 81, there.lists.weightKg.live.map((x) => x.id), 'antwort')
+    const rows = [row(diary('x1', DAY, { weightKg: 81, note: 'gemeinsam' }), 9, answered), grave('x2', 10)]
+    const plan = run(own, rows, base)
+    expect(plan.conflicts).toEqual([])
+    expect(plan.diary.map((e) => [e.id, e.weightKg, e.note])).toEqual([['x1', 81, 'gemeinsam']])
+    // Hat dieses Gerät seither selbst geändert, entscheidet weiter ein Mensch.
+    expect(run(edit(own, [{ ...own.diary[0], weightKg: 82 }]), rows, base).conflicts).toMatchObject([{ id: 'x1', fields: ['weightKg'] }])
+  })
+
+  test('derselbe Tag unter zwei Kennungen, beide stehen noch da: was nur hier steht, gilt nicht als dort gelöscht', () => {
+    const { own, base } = synced(diary('x2', DAY, { weightKg: 80 }), 7)
+    const plan = run(own, [row(diary('x1', DAY, { steps: 9000 }), 9)], base)
+    expect(plan.conflicts).toEqual([])
+    expect(plan.diary.map((e) => [e.id, e.weightKg, e.steps])).toEqual([['x1', 80, 9000]])
+  })
+
+  test('die Uhr entscheidet nicht: die jüngere Änderung ohne Konflikt gilt, auch mit älterem Zeitstempel', () => {
+    const { own, base, there } = synced(diary('d1', DAY, { weightKg: 80, updatedAt: LATER }), 7)
+    const plan = run(own, [row(diary('d1', DAY, { weightKg: 81, updatedAt: '2020-01-01T00:00:00.000Z' }), 9, enter(there.lists, 'weightKg', 81, there.lists.weightKg.live.map((x) => x.id), 'dort'))], base)
+    expect(plan.diary[0].weightKg).toBe(81)
+    expect(plan.conflicts).toEqual([])
+  })
+
+  test('zwei Ergänzungen am selben Tag: beide bleiben', () => {
+    const { own, base, there } = synced(diary('d1', DAY, { note: 'x' }), 1)
+    const plan = run(edit(own, [{ ...own.diary[0], weightKg: 80 }]), [row(diary('d1', DAY, { note: 'x', sessions: [session('sB')] }), 2, enter(there.lists, 's:sB', session('sB'), [], 'dort'))], base)
+    expect(plan.diary[0]).toMatchObject({ weightKg: 80, sessions: [{ id: 'sB' }], note: 'x' })
+    expect(plan.pushes[0].value).toMatchObject({ weightKg: 80, sessions: [{ id: 'sB' }] })
+    expect(plan.conflicts).toEqual([])
+  })
+
+  test('derselbe Tag auf zwei Geräten angelegt: ein Eintrag mit allem, auf beiden derselbe', () => {
+    const plan = run(one({ diary: [diary('dB', DAY, { sessions: [session('sB')] })], tage: null }), [row(diary('dA', DAY, { weightKg: 80 }), 3)], {}, true)
+    expect(plan.diary).toHaveLength(1)
+    expect(plan.diary[0]).toMatchObject({ id: 'dA', weightKg: 80, sessions: [{ id: 'sB' }] })
+  })
+
+  test('dort von einer App ohne Listen gelöscht: unverändert geht mit, hier geändert wird gefragt', () => {
+    const { own, base } = synced(diary('d1', DAY, { note: 'x' }), 1)
+    expect(run(own, [grave('d1', 2)], base).diary).toEqual([])
+    const kept = run(edit(own, [{ ...own.diary[0], note: 'y' }]), [grave('d1', 2)], base)
+    expect(kept.diary.map((e) => e.note)).toEqual(['y'])
+    expect(kept.conflicts).toMatchObject([{ area: 'diary', id: 'd1', theirs: null }])
   })
 })
 

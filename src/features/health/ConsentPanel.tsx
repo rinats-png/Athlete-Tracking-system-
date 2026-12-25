@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Check, Lock } from 'lucide-react'
+import { Check, CircleHelp, Lock } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { allConsents, entryCount, grantConsent, withdrawConsent } from '@/domain/health'
+import { allConsents, answerConsent, entryCount, grantConsent, openConsents, withdrawConsent } from '@/domain/health'
 import { HEALTH_CONSENT_VERSION, type HealthCategory } from '@/lib/store/schema'
 import { cn } from '@/lib/utils'
+import { useMissing } from './useMissing'
 
 /**
  * Einwilligung je Kategorie — der Eingang zur Gesundheitsschicht.
@@ -23,13 +24,26 @@ import { cn } from '@/lib/utils'
  *      verschwinden, und danach sind sie weg. Nicht ausgeblendet: weg.
  *   3. DIE FASSUNG ZÄHLT MIT. Ändert sich der Text, gilt die alte Zustimmung
  *      nicht weiter — die App fragt erneut.
+ *
+ * UND EINE FRAGE: gab es einen Widerruf, von dem eine Einwilligung nichts
+ * wusste, kann nur der Mensch sagen, was gilt (`domain/healthConsent.ts`). Bis
+ * dahin sind ihre Einträge auf keinem Bildschirm; hier steht, wie viele es sind.
+ *
+ * `withdrawOnly`: der Bereich ist zu (Stufe, Alter). Widerrufen lässt sich, was
+ * erteilt ist, neu erteilen nichts.
  */
-export function ConsentPanel() {
+export function ConsentPanel({ withdrawOnly = false }: { withdrawOnly?: boolean }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { health, updateHealth } = useAppData()
+  const { health: shown, store, activeAthleteId, updateHealth } = useAppData()
+  const { all: missing } = useMissing()
   const [confirming, setConfirming] = useState<HealthCategory | null>(null)
-  const rows = allConsents(health)
+  // Der Bestand selbst: `shown` lässt weg, wonach hier gefragt wird.
+  const health = store.athletes.find((a) => a.id === activeAthleteId)?.health ?? shown
+  const rows = allConsents(health).filter((row) => !withdrawOnly || row.state === 'granted' || row.state === 'open' || entryCount(health, row.category) > 0)
+  const unclear = new Map(openConsents(health).map((o) => [o.category, o.count]))
+  if (rows.length === 0) return null
+  const answer = (category: HealthCategory, keeps: boolean) => updateHealth((h) => answerConsent(h, category, keeps, new Date().toISOString()))
 
   return (
     <Panel ticked data-testid="health-consent">
@@ -40,12 +54,14 @@ export function ConsentPanel() {
           {rows.map((row) => {
             const count = entryCount(health, row.category)
             const granted = row.state === 'granted'
+            const waiting = unclear.get(row.category)
+            const away = waiting == null ? 0 : missing.filter((m) => m.category === row.category && !m.lost).length
             return (
               <li key={row.category} className="py-3" data-testid={`consent-${row.category}`}>
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="flex items-center gap-2 text-[14px]">
-                      {granted ? <Check size={15} className="shrink-0 text-accent-text" aria-hidden /> : <Lock size={14} className="shrink-0 text-ink-muted" aria-hidden />}
+                      {waiting != null ? <CircleHelp size={15} className="shrink-0 text-warning" aria-hidden /> : granted ? <Check size={15} className="shrink-0 text-accent-text" aria-hidden /> : <Lock size={14} className="shrink-0 text-ink-muted" aria-hidden />}
                       {t(`health.categories.${row.category}`)}
                     </p>
                     <p className="mt-0.5 max-w-[56ch] text-[13px] leading-snug text-ink-muted">{t(`health.consentText.${row.category}`)}</p>
@@ -54,9 +70,10 @@ export function ConsentPanel() {
                       {row.state === 'missing' && t('health.consent.missing')}
                       {row.state === 'withdrawn' && t('health.consent.withdrawn')}
                       {row.state === 'outdated' && t('health.consent.outdated')}
+                      {row.state === 'open' && t('health.consent.open.state')}
                     </p>
                   </div>
-                  {granted ? (
+                  {granted || (withdrawOnly && row.state !== 'open') ? (
                     <Button
                       type="button"
                       variant="outline"
@@ -65,7 +82,7 @@ export function ConsentPanel() {
                     >
                       {t('health.consent.withdraw')}
                     </Button>
-                  ) : (
+                  ) : row.state === 'open' ? null : (
                     <Button
                       type="button"
                       variant="outline"
@@ -76,6 +93,21 @@ export function ConsentPanel() {
                     </Button>
                   )}
                 </div>
+                {waiting != null && (
+                  <div className="mt-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed" role="alert" data-testid={`consent-open-${row.category}`}>
+                    <p className="max-w-[62ch]">{t('health.consent.open.question')}</p>
+                    {(waiting > 0 || away === 0) && <p className="mt-1">{waiting > 0 ? t('health.consent.open.count', { category: t(`health.categories.${row.category}`), count: waiting }) : t('health.consent.open.none')}</p>}
+                    {away > 0 && <p className="mt-1">{t('health.consent.open.missing', { count: away })}</p>}
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      <Button type="button" variant="primary" size="sm" data-testid="consent-open-keep" onClick={() => answer(row.category, true)}>
+                        {t('health.consent.open.keep')}
+                      </Button>
+                      <Button type="button" variant="outline" size="sm" data-testid="consent-open-drop" onClick={() => answer(row.category, false)}>
+                        {t(waiting + away > 0 ? 'health.consent.open.drop' : 'health.consent.open.no')}
+                      </Button>
+                    </div>
+                  </div>
+                )}
                 {confirming === row.category && (
                   <div className={cn('mt-2 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px] leading-snug')} role="alert">
                     <p>{t('health.consent.confirm', { count })}</p>

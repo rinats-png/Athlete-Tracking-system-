@@ -9,7 +9,8 @@
       "offline": "Den här delen finns inte på enheten än och behöver anslutning en gång. Mätning och alla delar du redan har öppnat fungerar fortfarande.",
       "generic": "Ett fel uppstod här. Dina sparade data finns kvar.",
       "reload": "Ladda om",
-      "home": "Till startsidan"
+      "home": "Till startsidan",
+      "part": "Den här delen kunde inte laddas. Det du har skrivit står kvar. Spara det först och ladda sedan om."
     }
   },
   "nav": {
@@ -149,7 +150,8 @@
       "biometric": "Biometrisk post",
       "profile": "Profil",
       "file": "Fil"
-    }
+    },
+    "overtaken": "En nyare KYDON-version körs redan i ett annat fönster. I det här fönstret sparas inget mer. Anteckna det som fortfarande är öppet här och ladda sedan om."
   },
   "tests": {
     "fromLast": "Hämtat från den senaste mätningen, kontrollera gärna.",
@@ -1593,7 +1595,10 @@
     "offline": "Ingen anslutning. Köp kräver nätverk.",
     "refresh": "Kontrollera status",
     "stripeNote": "Betalningen sker hos Stripe; KYDON ser aldrig kortuppgifter. Prenumerationer kan sägas upp när som helst och löper till slutet av den betalda perioden.",
-    "current": "nuvarande"
+    "current": "nuvarande",
+    "paymentFailed": "Din senaste betalning misslyckades. Kontrollera ditt betalningssätt.",
+    "paymentGraceUntil": "Din nivå finns kvar till {{date}}.",
+    "paymentPaused": "Nivån är pausad tills betalningen går igenom. Dina uppgifter finns kvar."
   },
   "sportModule": {
     "eyebrow": "Sportmodul",
@@ -1921,15 +1926,31 @@
   },
   "syncAttention": {
     "signedOut": "Din inloggning har gått ut. Du kan fortsätta mäta på den här enheten; synkningen sker först efter en ny inloggning.",
-    "otherAccount": "Datan på den här enheten hör till ett annat konto och synkas därför inte. Logga in med det kontot eller töm enheten i profilen.",
-    "conflict": "En post har ändrats olika på två enheter. Båda versionerna finns kvar — bestäm i profilen.",
+    "otherAccount": "Ett annat kontos data finns fortfarande kvar på den här enheten. Den gick inte att lägga åt sidan, så här finns ingen plats för din. Det du skriver in stannar på enheten som en sparad kopia för dig. Inget synkas här.",
+    "conflict": "Något väntar på ditt beslut: minst en post finns i två versioner. Båda finns kvar, och inget används eller raderas utan dig.",
     "signIn": "Logga in igen",
     "open": "Till synkningen",
     "unreadable": "En del av dina data i kontot kunde inte läsas och saknas på den här enheten. Den ligger oförändrad kvar där; allt annat är synkroniserat.",
     "newerVersion": "I kontot finns data från en nyare KYDON-version. De lämnas orörda. Uppdatera appen så visas de här.",
     "plans": "Två träningsplaner pågår samtidigt. Båda finns kvar — välj vilken som ska fortsätta.",
     "openPlans": "Till planerna",
-    "unsent": "När data byttes fanns poster som inte var synkroniserade. De är sparade på den här enheten."
+    "unsent": "På den här enheten finns en sparad kopia med poster som inte synkroniseras.",
+    "updateRequired": "Den här versionen av KYDON är för gammal för att synkronisera. Dina poster stannar på den här enheten och når kontot efter uppdateringen. Spara först det du håller på att skriva in.",
+    "update": "Uppdatera nu",
+    "updating": "Uppdaterar …",
+    "storageFull": "Det finns för lite minne på den här enheten för att synkronisera. Inget går förlorat här, men nya poster når inte kontot. Säkerhetskopiera dina data i profilen och frigör utrymme.",
+    "held": "Ett annat KYDON-fönster håller upp synkroniseringen. Inget går förlorat här, men nya poster når inte kontot. Stäng de andra KYDON-fönstren och flikarna. Ett nytt försök görs automatiskt.",
+    "unsentDeleted": "En idrottare togs bort på en annan enhet. Uppgifter som bara fanns här är sparade på den här enheten.",
+    "older": "Äldre app",
+    "olderBody": "Ändringen kom från en enhet med en äldre app. Den gäller inte i kontot ännu: bestäm om den ska användas.",
+    "olderGone": "Posten finns inte längre här, men en enhet med en äldre app har ändrat den. ”Förkasta” låter den vara raderad, ”Använd den” hämtar tillbaka den med ändringen.",
+    "olderPartly": "Till den här versionen hör hälsorelaterade uppgifter. Utan ditt samtycke visar KYDON dem inte här, och ”Använd den” tar inte med dem. Vill du se dem, tillåt först synkronisering av dem i profilen under ”Data”.",
+    "olderUnknown": "Hör detta till den här personen? Posten kom från en enhet med en äldre app och finns inte i kontot. Den kan ha tillhört någon som har raderats här. ”Använd den” lägger till den, ”Förkasta” utelämnar den.",
+    "ownerOnly": "”{{name}}” är borttagen på den här enheten men finns kvar i laget: bara lagets ägare kan ta bort personen för gott. Allt annat fortsätter att synkroniseras.",
+    "bringBack": "Hämta tillbaka hit",
+    "take": "Använd den",
+    "drop": "Förkasta",
+    "later": "Bestäm senare"
   },
   "quickStart": {
     "title": "Kör direkt — utan plan",

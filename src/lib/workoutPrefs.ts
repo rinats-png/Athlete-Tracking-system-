@@ -91,6 +91,8 @@ export interface AutoSaved {
   sets: number
   /** Lange geplante Einheit ohne Tipp: Zeit bis zur geplanten Dauer angenommen. */
   planned?: boolean
+  /** Es gab nichts zu sichern: kein Satz und weniger als eine Minute. `deleted`: beendet, weil die Person gelöscht wurde. */
+  empty?: 'idle' | 'deleted'
   /** Vom Athleten selbst gesichert (`SaveUnitButton`); `rated`: mit Anstrengung. */
   manual?: boolean
   rated?: boolean
@@ -105,7 +107,7 @@ export interface AutoSaved {
 export function readAutoSaved(): AutoSaved | null {
   try {
     const v = JSON.parse(localStorage.getItem(AUTOSAVED_KEY) ?? 'null') as AutoSaved | null
-    return v && typeof v.title === 'string' && typeof v.minutes === 'number' ? { title: v.title.slice(0, 80), minutes: v.minutes, sets: typeof v.sets === 'number' ? v.sets : 0, ...(v.planned === true ? { planned: true } : {}), ...(v.manual === true ? { manual: true, rated: v.rated === true } : {}), ...(v.report && ['done', 'noted', 'ask', 'gone', 'loose'].includes(v.report) ? { report: v.report } : {}), ...(v.body === 'noSets' || v.body === 'none' ? { body: v.body } : {}), ...(typeof v.owner === 'string' ? { owner: v.owner } : {}) } : null
+    return v && typeof v.title === 'string' && typeof v.minutes === 'number' ? { title: v.title.slice(0, 80), minutes: v.minutes, sets: typeof v.sets === 'number' ? v.sets : 0, ...(v.planned === true ? { planned: true } : {}), ...(v.empty === 'idle' || v.empty === 'deleted' ? { empty: v.empty } : {}), ...(v.manual === true ? { manual: true, rated: v.rated === true } : {}), ...(v.report && ['done', 'noted', 'ask', 'gone', 'loose'].includes(v.report) ? { report: v.report } : {}), ...(v.body === 'noSets' || v.body === 'none' ? { body: v.body } : {}), ...(typeof v.owner === 'string' ? { owner: v.owner } : {}) } : null
   } catch {
     return null
   }
@@ -122,8 +124,15 @@ export function writeAutoSaved(v: AutoSaved | null): void {
 }
 
 export function onAutoSavedChange(fn: () => void): () => void {
+  const storage = (e: StorageEvent) => {
+    if (e.key === AUTOSAVED_KEY) fn()
+  }
   window.addEventListener(EVENT, fn)
+  window.addEventListener('storage', storage)
   // Auch gleich: ein Schreiben zwischen erstem Zeichnen und Zuhören ginge sonst verloren.
   fn()
-  return () => window.removeEventListener(EVENT, fn)
+  return () => {
+    window.removeEventListener(EVENT, fn)
+    window.removeEventListener('storage', storage)
+  }
 }

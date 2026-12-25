@@ -5,6 +5,7 @@ import { useDialogFocus } from '@/components/ui/Sheet'
 import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { clampResult, EMPTY_RESULT, invalidResultFields, RESULT_LIMITS, type WorkoutResult } from '@/domain/workoutResult'
 import { cn } from '@/lib/utils'
+import { GoneNotice, useGoneNotice } from '@/features/shared/GoneNotice'
 
 export type ResultField = 'rounds' | 'repsPerRound' | 'extraReps' | 'distanceM'
 /** Selbst Eingegebenes: bleibt beim Schliessen erhalten (nur im Speicher des Bildschirms). */
@@ -38,6 +39,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
   keep: { current: SheetDraft | null }
 }) {
   const { t } = useTranslation()
+  const someoneGone = useGoneNotice()
   const [rpe, setRpe] = useState<number | null>(keep.current?.rpe ?? null)
   const [confirmDiscard, setConfirmDiscard] = useState(false)
   // Esc schliesst wie «Weiter»: nichts wird beendet oder verworfen.
@@ -151,6 +153,8 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
           <span className="sr-only">{t('stage.result.note')}</span>
           <textarea value={note} maxLength={noteMax} rows={2} onChange={(e) => setNote(e.target.value)} placeholder={t('stage.result.note')} data-testid="finish-note" className="block w-full rounded-2xl border border-line bg-surface-raised px-4 py-3 text-[15px]" />
         </label>
+        {/* Das Vollbild verdeckt den Hinweis über der Seite: hier wird gespeichert, hier muss er stehen. */}
+        {someoneGone && <div className="mt-3"><GoneNotice onTop /></div>}
         <button type="button" disabled={rpe == null || invalid.length > 0} onClick={() => rpe != null && invalid.length === 0 && onSave(rpe, { result: clampResult(result), note: note.trim() })} data-testid="finish-save" className="k-action mt-4 min-h-14 w-full text-[17px] font-semibold disabled:opacity-45">{t('workout.save')}</button>
         <div className="mt-2 flex flex-wrap justify-between gap-2">
           <button type="button" onClick={onCancel} data-testid="finish-continue" className="min-h-11 px-2 text-[14px] text-ink-secondary">{t('workout.continue')}</button>

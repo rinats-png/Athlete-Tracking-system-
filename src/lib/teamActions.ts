@@ -1,4 +1,5 @@
 import { isSupabaseConfigured, getSupabase } from '@/lib/supabase/client'
+import { outgoing } from '@/lib/supabase/outgoing'
 import { KEY, type SwitchablePlan, type PlanChangePreview, type PlanChangeError, invokeChange, str, type TeamError, type TeamInvite } from './coachStatus'
 
 /** Teil von `coachStatus.ts`, den der Start nicht braucht. Von dort weitergereicht. */
@@ -37,11 +38,9 @@ const TEAM_ERRORS: TeamError[] = ['already_in_team', 'plan_without_team', 'seats
 
 async function rpc<T>(name: string, args?: Record<string, unknown>): Promise<{ ok: true; data: T } | { ok: false; reason: TeamError }> {
   if (!isSupabaseConfigured()) return { ok: false, reason: 'offline' }
-  const supabase = await getSupabase()
-  if (!supabase) return { ok: false, reason: 'offline' }
-  const { data: auth } = await supabase.auth.getUser()
-  if (!auth.user) return { ok: false, reason: 'not_signed_in' }
-  const { data, error } = await supabase.rpc(name, args)
+  const out = await outgoing('account')
+  if (!out.ok) return { ok: false, reason: out.reason === 'unavailable' ? 'offline' : 'not_signed_in' }
+  const { data, error } = await out.send((supabase) => supabase.rpc(name, args))
   if (error) {
     const known = TEAM_ERRORS.find((code) => error.message?.includes(code))
     return { ok: false, reason: known ?? 'failed' }

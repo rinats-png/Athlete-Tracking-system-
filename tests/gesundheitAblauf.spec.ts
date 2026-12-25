@@ -52,6 +52,31 @@ test.describe('Gesundheitskategorien im Verlauf (G02)', () => {
     await expect(page.getByTestId('lab-ferritin')).toContainText('2 Messungen')
   })
 
+  test('Laborbefund: nach der Zyklusphase fragt die App erst mit der Einwilligung für den Zyklus', async ({ page }) => {
+    await asElite(page)
+    await page.goto('/gesundheit', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('consent-lab').getByRole('button', { name: 'Einwilligen' }).click()
+    const form = page.getByTestId('lab-form')
+    const enter = async (value: string, phase?: string) => {
+      await page.getByRole('button', { name: 'Befund eintragen' }).click()
+      await form.getByLabel('Wert', { exact: true }).fill(value)
+      const ask = form.getByRole('group', { name: 'Zyklusphase' })
+      if (phase) await ask.getByRole('button').first().click()
+      else await expect(ask).toHaveCount(0)
+      await form.getByRole('button', { name: 'Speichern' }).click()
+    }
+    const phases = () => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].health.labs.map((l: { value: number; cyclePhase: string | null }) => [l.value, l.cyclePhase != null]))
+    await enter('48')
+    await page.getByTestId('consent-cycle').getByRole('button', { name: 'Einwilligen' }).click()
+    await enter('50', 'erste')
+    await expect.poll(phases).toEqual([[48, false], [50, true]])
+    // Widerrufen: neu gefragt wird nicht, und die gespeicherte Angabe am Befund bleibt.
+    await page.getByTestId('consent-cycle').getByRole('button', { name: 'Widerrufen' }).click()
+    await page.getByRole('button', { name: 'Widerrufen und löschen' }).click()
+    await enter('52')
+    await expect.poll(phases).toEqual([[48, false], [50, true], [52, false]])
+  })
+
   test('Symptome, Zyklus und Medikation: je ein Eintrag, nach dem Neuladen unverändert', async ({ page }) => {
     await asElite(page)
     await page.goto('/gesundheit', { waitUntil: 'domcontentloaded' })

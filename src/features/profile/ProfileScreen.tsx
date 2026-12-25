@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { lazy, Suspense, useState } from 'react'
+import { lazy, useState } from 'react'
 import { AthleteContext } from './AthleteContext'
 import { SportsPanel } from './SportsPanel'
 import { GoalPanel } from './GoalPanel'
@@ -42,10 +42,13 @@ import { useLocale } from '@/features/shared/useLocale'
 import { importFileTooBig } from '@/domain/fileLimits'
 import { localDay } from '@/domain/diary'
 import type { ImportOutcome } from '@/lib/store/localStore'
+import { LoadablePart } from '@/features/shared/LoadablePart'
 import { RestoreUndo } from './RestoreUndo'
+import { hasStoredSession } from '@/lib/supabase/session'
 import type { QuarantineEntry } from '@/lib/store/schema'
 
 const RepairedNotice = lazy(() => import('@/features/dashboard/RepairedNotice').then((m) => ({ default: m.RepairedNotice })))
+const WrongPersonPanel = lazy(() => import('./WrongPersonPanel').then((m) => ({ default: m.WrongPersonPanel })))
 const RestoreSheet = lazy(() => import('./RestoreSheet').then((m) => ({ default: m.RestoreSheet })))
 
 /** Abschnitte der Seite, in der Reihenfolge des Aufbaus. */
@@ -128,7 +131,7 @@ function BirthDateField({ value, onSave }: { value: string | null; onSave: (v: s
 export function ProfileScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, saveProfile, saveBiometric, resetAll, loadDemo, exportJson, mode, backupDue, markExported, recoveredAt, athletes, activeAthleteId } =
+  const { mode, data, saveProfile, saveBiometric, resetAll, exportJson, backupDue, markExported, recoveredAt, athletes, activeAthleteId } =
     useAppData()
   // Beim Trainer steht der Name auch dann im Kopf, wenn nur die Athletenliste ihn kennt.
   const athleteName = athletes.find((a) => a.id === activeAthleteId)?.name.trim()
@@ -465,6 +468,7 @@ export function ProfileScreen() {
           <AccountPanel />
 
           <SyncPanel />
+          {mode !== 'demo' && hasStoredSession() && <LoadablePart><WrongPersonPanel /></LoadablePart>}
 
           <AdminLink />
           </Section>
@@ -590,15 +594,9 @@ export function ProfileScreen() {
                     {t('profile.import')}
                   </span>
                 </label>
-
-                {mode === 'own' && data.results.length === 0 && (
-                  <Button variant="ghost" size="sm" onClick={loadDemo}>
-                    {t('profile.loadDemo')}
-                  </Button>
-                )}
               </div>
 
-              <Suspense fallback={null}>
+              <LoadablePart onDismiss={() => setRestoring(null)}>
                 <RestoreUndo version={restored} />
                 {restoring && (
                   <RestoreSheet
@@ -616,7 +614,7 @@ export function ProfileScreen() {
                     <RepairedNotice entries={repaired} onConfirm={() => setRepaired([])} />
                   </div>
                 )}
-              </Suspense>
+              </LoadablePart>
 
               {importError && (
                 <p role="alert" className="text-[12px] text-critical">

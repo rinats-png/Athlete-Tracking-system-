@@ -2,7 +2,10 @@ import { Suspense, lazy, useCallback, useEffect, useRef, useState, type Componen
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { applyPendingUpdate } from '@/lib/pwaUpdate'
 import { AppShell } from '@/routes/AppShell'
+import { WindowCover } from '@/features/shared/WindowCover'
 import { AthleteToday } from '@/features/today/AthleteToday'
+import { ResumeSync } from '@/features/onboarding/ResumeSync'
+import { OutdatedWindow } from '@/features/shared/OutdatedWindow'
 import { ChunkBoundary, RouteError } from '@/routes/RouteError'
 
 /*
@@ -31,6 +34,9 @@ const LEGAL_ROUTES: Record<string, 'ImprintScreen' | 'PrivacyScreen' | 'TermsScr
   '/nutzungsbedingungen': 'TermsScreen',
 }
 
+const OwnerQuestion = lazy(() =>
+  Promise.all([import('@/features/auth/OwnerQuestion'), loadExtra()]).then(([m]) => ({ default: m.OwnerQuestion })),
+)
 const WelcomeScreen = lazy(() =>
   Promise.all([import('@/features/auth/WelcomeScreen'), loadExtra()]).then(([m]) => ({ default: m.WelcomeScreen })),
 )
@@ -53,15 +59,29 @@ function mitTexten<T>(load: () => Promise<T>): Promise<T> {
 }
 const AuthScreen = lazy(() => mitTexten(() => import('@/features/auth/AuthScreen')).then((m) => ({ default: m.AuthScreen })))
 const RecoveryScreen = lazy(() => mitTexten(() => import('@/features/auth/RecoveryScreen')).then((m) => ({ default: m.RecoveryScreen })))
+/** Nur falls der Beispielsatz beim Start nicht rechtzeitig ankam (main.tsx, `enter`): dann wartet das erste Bild auf ihn. */
+type DemoProps = Pick<AppDataProviderProps, 'areaPerWindow' | 'children'>
+const DemoDataProvider = lazy(() => ladeDemo().then((satz) => ({ default: (props: DemoProps) => <AppDataProvider mode="demo" demo={satz} {...props} /> })))
+function DemoStart(props: DemoProps) {
+  // Einmal entschieden: Trifft der Satz später ein, darf der Bestand nicht neu beginnen.
+  const [satz] = useState(demo)
+  if (satz) return <AppDataProvider mode="demo" demo={satz} {...props} />
+  return (
+    <ChunkBoundary><Suspense fallback={null}>
+      <DemoDataProvider {...props} />
+    </Suspense></ChunkBoundary>
+  )
+}
 const IntroSequence = lazy(() => mitTexten(() => import('@/features/intro/IntroSequence')).then((m) => ({ default: m.IntroSequence })))
-import { AppDataProvider, readMode, writeMode, useAppData, type AppMode } from '@/lib/store/AppDataProvider'
+import { AppDataProvider, readMode, writeMode, useAppData, type AppDataProviderProps, type AppMode } from '@/lib/store/AppDataProvider'
 import i18n, { loadExtra } from '@/i18n'
-import { ladeDemo } from '@/data/demo'
+import { demo, ladeDemo } from '@/data/demo'
 import { coachStart } from '@/features/coach/coachStart'
 import { introEnabled, markIntroSeen } from '@/features/intro/introPreference'
 import { recoveryLinkOf, type RecoveryLink } from '@/lib/supabase/session'
 import { isBoth, readAccount, type Account } from '@/features/auth/account'
 import { hasStoredSession, sessionLost } from '@/lib/supabase/session'
+import { noteUnowned, placeDue } from '@/lib/store/place'
 import { BillingProvider } from '@/features/billing/BillingProvider'
 import { Gate } from '@/features/billing/Gate'
 
@@ -104,7 +124,7 @@ import { Gate } from '@/features/billing/Gate'
 function screen<T extends Record<string, ComponentType>>(
   load: () => Promise<T>,
   name: keyof T & string,
-  /** Nur für Startseiten: alle ihre Texte stehen im Hauptwörterbuch. */
+  /** Nur für Startseiten und Diagnostik: alle ihre Texte stehen im Hauptwörterbuch. */
   texte: () => Promise<void> = loadExtra,
 ) {
   // Der Zusatzteil des Wörterbuchs kommt mit dem ersten nachgeladenen
@@ -255,9 +275,10 @@ const router = createBrowserRouter([
           { path: 'ernaehrung', element: <Gate feature="nutrition">{screen(() => import('@/features/nutrition/NutritionScreen'), 'NutritionScreen')}</Gate> },
           { path: 'fuel', element: <Gate feature="nutrition">{screen(() => import('@/features/fuel/FuelScreen'), 'FuelScreen')}</Gate> },
           // Die Gesundheitsschicht hat drei Tore: die Stufe hier, das Alter im
-          // Bildschirm, die Einwilligung je Kategorie darin (S5, Art. 9).
-          { path: 'gesundheit', element: <Gate feature="health">{screen(() => import('@/features/health/HealthScreen'), 'HealthScreen')}</Gate> },
-          { path: 'peakweek', element: <Gate feature="peakWeek">{screen(() => import('@/features/health/PeakWeekScreen'), 'PeakWeekScreen')}</Gate> },
+          // Bildschirm, die Einwilligung je Kategorie darin (S5, Art. 9). Widerrufen,
+          // entziehen, löschen und ausgeben hängt an keinem davon (`own`).
+          { path: 'gesundheit', element: <Gate feature="health" own={screen(() => import('@/features/health/OwnHealth'), 'OwnHealth')}>{screen(() => import('@/features/health/HealthScreen'), 'HealthScreen')}</Gate> },
+          { path: 'peakweek', element: <Gate feature="peakWeek" own={screen(() => import('@/features/health/PeakWeekScreen'), 'OwnPeakWeeks')}>{screen(() => import('@/features/health/PeakWeekScreen'), 'PeakWeekScreen')}</Gate> },
           { path: 'sportmodul', element: <Gate feature="sportModule">{screen(() => import('@/features/sport/SportModuleScreen'), 'SportModuleScreen')}</Gate> },
           // Die Trainerseite der Gesundheitsschicht. KEINE Bezahlschranke: Der
           // Trainer liest hier nur, was ein Athlet ihm ausdrücklich freigegeben
@@ -303,6 +324,9 @@ router.subscribe((state) => {
   applyPendingUpdate()
 })
 
+/** «Beides»: jedes Fenster bleibt in seinem Bereich, auch wenn ein anderes wechselt. */
+const areaPerWindow = () => isBoth(readAccount())
+
 export default function App() {
   const [account, setAccount] = useState<Account | null>(() => readAccount())
   const [mode, setMode] = useState<AppMode | null>(() => readMode())
@@ -330,8 +354,32 @@ export default function App() {
     void ladeDemo().then(weiter, () => {})
   }, [])
 
+  /** Vor dem ersten Lesen des Bestands: gehört er dem, der hier arbeitet (`lib/store/place.ts`)? */
+  const [unsettled, setUnsettled] = useState(() => {
+    noteUnowned(readAccount() != null)
+    return placeDue()
+  })
+  /** Ein Bestand ohne Konto: erst die Antwort, dann der Platz (`lib/store/unowned.ts`). */
+  const [unowned, setUnowned] = useState<string | null>(null)
+  const inside = account != null && (hasStoredSession() || sessionLost())
+  useEffect(() => {
+    if (!inside || !unsettled || unowned) return
+    let ended = false
+    // Geht es nicht, sagt es die App selbst: Der fremde Bestand bleibt dann zu, eingeben lässt sich trotzdem.
+    void import('@/lib/store/unowned').then((m) => m.arrive()).catch(() => null).then((ask) => {
+      if (ended) return
+      if (ask) return setUnowned(ask)
+      setMode(readMode())
+      setUnsettled(false)
+    })
+    return () => {
+      ended = true
+    }
+  }, [inside, unsettled, unowned])
+
   const signedIn = useCallback((next: Account) => {
     setAccount(next)
+    setUnsettled(placeDue())
     setIntro(introEnabled())
   }, [])
 
@@ -390,7 +438,17 @@ export default function App() {
     )
   }
 
-  // 3. Welcher Bestand: der eigene oder der Beispielsatz.
+  // 3. Der Platz dieses Kontos auf dem Gerät.
+  if (unsettled && unowned) {
+    return (
+      <ChunkBoundary><Suspense fallback={null}>
+        <OwnerQuestion key={unowned} id={unowned} onAnswered={() => setUnowned(null)} />
+      </Suspense></ChunkBoundary>
+    )
+  }
+  if (unsettled) return <div aria-busy="true" data-testid="settling" className="min-h-dvh" />
+
+  // 4. Welcher Bestand: der eigene oder der Beispielsatz.
   if (!mode) {
     return (
       <ChunkBoundary><Suspense fallback={null}>
@@ -399,14 +457,15 @@ export default function App() {
     )
   }
 
-  return (
-    <AppDataProvider mode={mode}>
-      <BillingProvider>
-        <RoleFromAccount role={account.role} both={isBoth(account)} />
-        <OnboardingGate />
-      </BillingProvider>
-    </AppDataProvider>
+  const app = (
+    <BillingProvider>
+      <RoleFromAccount role={account.role} both={isBoth(account)} />
+      <OnboardingGate />
+      <WindowCover />
+    </BillingProvider>
   )
+  if (mode === 'demo') return <DemoStart areaPerWindow={areaPerWindow}>{app}</DemoStart>
+  return <AppDataProvider mode={mode} areaPerWindow={areaPerWindow}>{app}</AppDataProvider>
 }
 
 /**
@@ -437,7 +496,7 @@ function RoleFromAccount({ role, both }: { role: Account['role']; both: boolean 
  * und «alles löschen» führt ehrlich wieder durch den Einstieg.
  */
 function OnboardingGate() {
-  const { data, loadReport } = useAppData()
+  const { data, loadReport, foreign } = useAppData()
   const [target, setTarget] = useState<string | null>(null)
 
   // Die Rolle wird IM Einstieg gewählt — er läuft deshalb für beide. Ein
@@ -447,10 +506,13 @@ function OnboardingGate() {
   // Liegt ein Bestand aus einer neueren Fassung auf dem Gerät, ist der leere
   // Bestand dieser Sitzung nur ein Platzhalter: kein Einstieg, sondern die
   // App mit der Meldung, dass sie zu alt ist (DataLoadNotice).
-  if (data.profile.onboardingCompletedAt == null && !loadReport.fromNewerVersion) {
+  // Ebenso, wenn der Bestand eines anderen Kontos im Weg steht: Der Einstieg liesse
+  // sich nicht speichern, eine Eingabe in der App dagegen schon, als Sicherung.
+  if (data.profile.onboardingCompletedAt == null && !loadReport.fromNewerVersion && foreign !== 'store') {
     return (
       <ChunkBoundary><Suspense fallback={null}>
         <OnboardingFlow onDone={setTarget} />
+        <ResumeSync />
       </Suspense></ChunkBoundary>
     )
   }
@@ -459,5 +521,10 @@ function OnboardingGate() {
     // gesetzt, bevor der Router übernimmt.
     window.history.replaceState(null, '', target)
   }
-  return <RouterProvider router={router} />
+  return (
+    <>
+      <OutdatedWindow />
+      <RouterProvider router={router} />
+    </>
+  )
 }

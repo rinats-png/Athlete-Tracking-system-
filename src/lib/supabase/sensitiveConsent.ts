@@ -1,11 +1,14 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { getSupabase } from './client'
+import { writeGrant } from './consentGrant'
+import { mayLeave, outgoing, through } from './outgoing'
 import {
   SENSITIVE_CONSENT_VERSION,
   chooseSensitiveConsent,
   readSensitiveConsent,
   writeSensitiveConsent,
   type SensitiveConsentKind,
+  type SensitiveConsentRecord,
 } from '@/lib/sensitiveConsent'
 import type { SensitiveConsentAnswer } from '@/domain/sensitiveData'
 
@@ -25,73 +28,120 @@ interface ConsentRow {
   version: string
   kind: string
   withdrawn_at: string | null
+  /** Der Widerruf, für den der eigene Bestand geräumt ist (20261222130000_consent_cleared.sql). Fehlt vor der Migration. */
+  cleared_withdrawal?: string | null
 }
 
-async function pushPending(supabase: SupabaseClient, userId: string, email: string | null): Promise<void> {
-  const local = readSensitiveConsent()
-  if (!local.pending) return
-  // Eine Wahl aus der Registrierung gilt nur für das Konto, für das sie
-  // getroffen wurde — nicht für den, der sich danach zufällig anmeldet.
-  if (local.email && email && local.email !== email.trim().toLowerCase()) {
-    writeSensitiveConsent({ ...local, state: 'unset', pending: false })
-    return
+export interface ConsentState {
+  answer: SensitiveConsentAnswer
+  /** Der Widerruf, wie er auf dem Server steht. */
+  withdrawnAt: string | null
+  /**
+   * Ob der eigene Bestand für DIESEN Widerruf schon geräumt ist — von welchem
+   * Gerät auch immer. `null`: der Server sagt es nicht (noch nie geräumt oder
+   * Spalte unbekannt), dann gilt, was dieses Gerät von sich weiss.
+   */
+  cleared: boolean | null
+  /** Ob der Server es sich merken kann. */
+  remembers: boolean
+}
+
+const state = (answer: SensitiveConsentAnswer): ConsentState => ({ answer, withdrawnAt: null, cleared: null, remembers: false })
+
+/**
+ * Die eigene Wahl, die noch zum Server muss. `userId` ist das Konto, für das der
+ * Server antwortet: nur dessen Wahl geht hinaus, nie die eines anderen, der
+ * dieses Gerät benutzt hat. Deren offener Widerruf wartet auf sein Konto.
+ */
+export async function pushPending(supabase: SupabaseClient, userId: string, email: string | null): Promise<void> {
+  const mine = () => readSensitiveConsent({ id: userId, email })
+  const local = mine()
+  if (!local.pending || !mayLeave('account', userId)) return
+  const send = through('account', supabase, userId)
+  // Während der Antwort neu gewählt: das ist noch nicht oben und geht als Nächstes hinaus.
+  const settle = (next: Partial<SensitiveConsentRecord>) => {
+    const now = mine()
+    if (now.at !== local.at || now.state !== local.state) return
+    const { knew: _knew, overruled: _overruled, ...rest } = local
+    writeSensitiveConsent({ ...rest, pending: false, email: null, ...next }, userId)
   }
+  const sent = () => settle({})
   if (local.state === 'granted') {
-    const { error } = await supabase.from('sensitive_consents').upsert(
-      {
-        user_id: userId,
-        version: SENSITIVE_CONSENT_VERSION,
-        kind: local.kind,
-        granted_at: local.at ?? new Date().toISOString(),
-        withdrawn_at: null,
-        age_confirmed: true,
-      },
-      { onConflict: 'user_id' },
-    )
-    if (!error) writeSensitiveConsent({ ...local, pending: false, email: null })
+    const grant = { version: SENSITIVE_CONSENT_VERSION, kind: local.kind, granted_at: local.at ?? new Date().toISOString(), age_confirmed: true }
+    const done = await writeGrant(send, 'sensitive_consents', userId, grant, local.knew ?? [])
+    if (done.result === 'granted') sent()
+    if (done.result === 'withdrawn') settle({ state: 'withdrawn', ageConfirmed: false, at: done.at, overruled: true })
     return
   }
   if (local.state === 'withdrawn') {
     // Ohne Zeile gibt es nichts zu widerrufen; das Update trifft dann nichts.
-    const { error } = await supabase
-      .from('sensitive_consents')
-      .update({ withdrawn_at: local.at ?? new Date().toISOString() })
-      .eq('user_id', userId)
-      .is('withdrawn_at', null)
-    if (!error) writeSensitiveConsent({ ...local, pending: false, email: null })
+    const { error } = await send((db) => db.from('sensitive_consents').update({ withdrawn_at: local.at ?? new Date().toISOString() }).eq('user_id', userId).is('withdrawn_at', null))
+    if (!error) sent()
   }
 }
 
-export async function resolveSensitiveConsent(supabase: SupabaseClient, userId: string, email: string | null): Promise<SensitiveConsentAnswer> {
+export async function resolveSensitiveConsent(supabase: SupabaseClient, userId: string, email: string | null): Promise<ConsentState> {
   try {
     await pushPending(supabase, userId, email)
-    const local = readSensitiveConsent()
-    // Ein Widerruf, der noch nicht oben ist, gilt hier schon; eine Einwilligung erst, wenn sie dort steht.
-    if (local.pending) return local.state === 'withdrawn' ? 'withdrawn' : 'none'
+    // Eine Wahl, die noch nicht oben ist: zurückgehalten wird sofort, geräumt erst, wenn der Server
+    // den Widerruf kennt — vorher könnte sich niemand merken, für welchen geräumt ist.
+    if (readSensitiveConsent({ id: userId, email }).pending) return state('none')
 
-    const { data, error } = await supabase
-      .from('sensitive_consents')
-      .select('version, kind, withdrawn_at')
-      .eq('user_id', userId)
-      .maybeSingle()
-    if (error) return null
+    // Alle Spalten: eine, die der Server noch nicht kennt, wäre sonst ein Fehler.
+    const { data, error } = await supabase.from('sensitive_consents').select('*').eq('user_id', userId).maybeSingle()
+    if (error) return state(null)
     const row = data as ConsentRow | null
     const valid = row != null && row.version === SENSITIVE_CONSENT_VERSION && row.withdrawn_at == null
     const kind: SensitiveConsentKind = row?.kind === 'coach' ? 'coach' : 'self'
+    const local = readSensitiveConsent({ id: userId, email })
+    // Während der Antwort neu gewählt: die Antwort ist überholt.
+    if (local.pending) return state('none')
     // Der Server ist die Wahrheit — auch für eine Wahl, die ein anderes Gerät getroffen hat.
     if (valid) {
-      if (local.state !== 'granted') writeSensitiveConsent({ state: 'granted', kind, pending: false, ageConfirmed: true, email: null, at: local.at })
+      if (local.state !== 'granted') writeSensitiveConsent({ state: 'granted', kind, pending: false, ageConfirmed: true, email: null, at: local.at }, userId)
     } else if (row?.withdrawn_at) {
-      if (local.state !== 'withdrawn') writeSensitiveConsent({ state: 'withdrawn', kind, pending: false, ageConfirmed: false, email: null, at: row.withdrawn_at })
+      // Der Zeitpunkt des Servers gilt, auch wenn hier schon widerrufen war: an ihm erkennt eine spätere Zusage, was sie ablöst.
+      if (local.state !== 'withdrawn' || local.at !== row.withdrawn_at) writeSensitiveConsent({ state: 'withdrawn', kind, pending: false, ageConfirmed: false, email: null, at: row.withdrawn_at, ...(local.overruled ? { overruled: true } : {}) }, userId)
     } else if (local.state === 'granted') {
       // Auf dem Server steht keine (gültige) Einwilligung mehr — etwa eine neue Fassung.
-      writeSensitiveConsent({ ...local, state: 'unset', pending: false })
+      writeSensitiveConsent({ ...local, state: 'unset', pending: false }, userId)
     }
-    if (valid) return 'granted'
-    return row?.withdrawn_at || local.state === 'withdrawn' ? 'withdrawn' : 'none'
+    if (valid) return state('granted')
+    if (!row?.withdrawn_at) return state(local.state === 'withdrawn' ? 'withdrawn' : 'none')
+    const cleared = row.cleared_withdrawal
+    return { answer: 'withdrawn', withdrawnAt: row.withdrawn_at, cleared: cleared == null ? null : Date.parse(cleared) === Date.parse(row.withdrawn_at), remembers: cleared !== undefined }
   } catch {
-    return null
+    return state(null)
   }
+}
+
+/**
+ * Was der Server nach einem Widerruf im eigenen Bestand noch hält (`my_sensitive_state`): «entfernt» sagt die App erst, wenn
+ * er selbst nichts mehr zählt. `null`: er sagt es nicht.
+ */
+export async function sensitiveLeft(): Promise<number | null> {
+  const out = await outgoing('account')
+  if (!out.ok) return null
+  const { data, error } = await out.send((db) => db.rpc('my_sensitive_state'))
+  const seen = (data ?? {}) as { withdrawn_at?: string | null; documents?: number; series?: number; held?: number }
+  if (error || !seen.withdrawn_at) return null
+  const left = Number(seen.documents) + Number(seen.series) + Number(seen.held)
+  return Number.isFinite(left) ? left : null
+}
+
+/** Festhalten, dass der eigene Bestand für diesen Widerruf geräumt ist. `false`: der nächste Lauf räumt noch einmal. */
+export async function markCleared(supabase: SupabaseClient, userId: string, consent: ConsentState): Promise<boolean> {
+  if (!consent.remembers || !consent.withdrawnAt) return true
+  // Nur für den Widerruf, der geräumt wurde: kam inzwischen ein neuer, gilt der.
+  // Dann trifft der Vermerk keine Zeile — auch das ist kein Erfolg.
+  const { data, error } = await supabase
+    .from('sensitive_consents')
+    .update({ cleared_withdrawal: consent.withdrawnAt })
+    .eq('user_id', userId)
+    .eq('withdrawn_at', consent.withdrawnAt)
+    .select('user_id')
+    .maybeSingle()
+  return !error && data != null
 }
 
 /**

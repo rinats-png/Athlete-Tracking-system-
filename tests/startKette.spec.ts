@@ -37,6 +37,18 @@ for (const [locale, start] of [['de', openGuest], ['fr', openGuest], ['de', open
   })
 }
 
+test('Ergebnisse, aber noch kein bewertetes: der Titel steht, auch wenn die Übersicht nicht nachkommt', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate(() => {
+    const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    d.athletes[0].results = [{ id: 'r1', testSlug: 'grip-strength', performedAt: '2026-12-01T10:00:00.000Z', values: { value: 48 }, metrics: {}, score: null, createdAt: '2026-12-01T10:00:00.000Z' }]
+    localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+  })
+  await page.route(/\/assets\/OverviewScreen-[^/]*\.js$/, () => {})
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('main [aria-busy="true"] h1')).toBeVisible({ timeout: 10_000 })
+})
+
 for (const [was, locale, coach, erwartet] of [
   ['Trainer', 'de', true, ['CoachToday']],
   ['Französisch', 'fr', false, ['fr', 'testProcedureLibrary']],

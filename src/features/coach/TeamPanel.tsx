@@ -1,14 +1,16 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { useLocale } from '@/features/shared/useLocale'
+import { useAthleteNames } from './useAthleteNames'
 import { useBoth } from '@/features/auth/useBoth'
 import { formatDate } from '@/lib/format'
 import {
   acceptTeamInvite,
+  clearCarryChoice,
   createTeam,
   createTeamInvite,
   dissolveTeam,
@@ -23,9 +25,15 @@ import {
   type TeamError,
   type TeamInvite,
 } from '@/lib/coachStatus'
-import { syncOnce } from '@/lib/supabase/sync'
-import { setSyncEnabled } from '@/lib/supabase/syncPreference'
+import { SyncHeld, syncOnce, withSyncLock } from '@/lib/supabase/sync'
+import { onSyncPreferenceChange, setSyncEnabled, syncEnabled } from '@/lib/supabase/syncPreference'
+import { deletionOpen } from '@/lib/supabase/deletionNote'
+import { storedUser } from '@/lib/supabase/session'
+import { SyncAfterDelete } from '@/features/shared/SyncAfterDelete'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
+
+/** Auch ohne Team zu sehen: Wer es auflöst, soll danach noch zurückholen können. */
+const TeamDeleted = lazy(() => import('./TeamDeleted').then((m) => ({ default: m.TeamDeleted })))
 
 /**
  * Ein Team: mehrere Trainer, ein Bestand.
@@ -53,10 +61,25 @@ export function TeamPanel() {
     <Panel data-testid="team-panel">
       <PanelHeader title={t('team.title')} note={t('team.subtitle')} />
       <div className="space-y-4 px-4 py-4 text-[13px] leading-relaxed">
+        {coach.team && <ResumeSync />}
         {coach.team ? coach.team.role === 'owner' ? <OwnerView /> : <MemberView /> : <NoTeamView />}
+        {coach.team?.role !== 'coach' && (
+          <Suspense fallback={null}>
+            <TeamDeleted />
+          </Suspense>
+        )}
       </div>
     </Panel>
   )
+}
+
+/** Im Team, aber der Abgleich ist wegen einer begonnenen Löschung aus. */
+function ResumeSync() {
+  const { syncTarget } = useAppData()
+  const [on, setOn] = useState(syncEnabled)
+  useEffect(() => onSyncPreferenceChange(() => setOn(syncEnabled())), [])
+  if (on || !deletionOpen(storedUser()?.id)) return null
+  return <SyncAfterDelete onDone={() => void syncOnce(syncTarget)} />
 }
 
 function useAfterTeamChange() {
@@ -65,7 +88,8 @@ function useAfterTeamChange() {
   return async () => {
     // Ein Team gibt es nur auf dem Server — war der Abgleich ausgeschaltet,
     // ist er damit wieder an. Der Beitrittstext sagt das vorher (team.joinPrivacy).
-    setSyncEnabled(true)
+    // Nach einer begonnenen Löschung bleibt er aus, bis die Warnung bestätigt ist (unten im Kasten).
+    if (!deletionOpen(storedUser()?.id)) setSyncEnabled(true)
     await billing.refresh()
     // Gleich abgleichen, damit dieses Gerät im richtigen Bestand steht — und
     // nicht erst beim nächsten Tipp auf «Abgleichen».
@@ -73,12 +97,12 @@ function useAfterTeamChange() {
   }
 }
 
-function ErrorLine({ error }: { error: TeamError | null }) {
+function ErrorLine({ error }: { error: TeamError | 'held' | null }) {
   const { t } = useTranslation()
   if (!error) return null
   return (
     <p role="alert" className="text-[12px] text-warning">
-      {t(`team.error.${error}`)}
+      {t(error === 'held' ? 'syncAttention.held' : `team.error.${error}`)}
     </p>
   )
 }
@@ -141,7 +165,7 @@ export function JoinTeam({ initialCode = '' }: { initialCode?: string }) {
   const [carry, setCarry] = useState<'carry' | 'keep' | null>(null)
   const both = useBoth()
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<TeamError | null>(null)
+  const [error, setError] = useState<TeamError | 'held' | null>(null)
   const [joined, setJoined] = useState<string | null>(null)
   const own = athletes.filter((a) => !isBlankPlaceholder(a)).length
   const token = tokenFromInput(code)
@@ -187,8 +211,19 @@ export function JoinTeam({ initialCode = '' }: { initialCode?: string }) {
         onClick={async () => {
           setBusy(true)
           setError(null)
-          writeCarryChoice(own > 0 && carry === 'carry' ? 'carry' : 'keep')
-          const r = await acceptTeamInvite(token)
+          // Unter der Sperre des Abgleichs: ein Lauf dazwischen sähe die Wahl
+          // ohne den Beitritt. Kommt er nicht zustande, gilt sie nicht weiter —
+          // sonst nähme ein späterer Beitritt mit, was bleiben sollte.
+          const r = await withSyncLock(async () => {
+            writeCarryChoice(own > 0 && carry === 'carry' ? 'carry' : 'keep')
+            const answer = await acceptTeamInvite(token)
+            if (!answer.ok) clearCarryChoice()
+            return answer
+          }).catch((error: unknown) => {
+            // Ein anderes Fenster hält den Abgleich: beigetreten ist noch niemand.
+            if (error instanceof SyncHeld) return { ok: false as const, reason: 'held' as const }
+            throw error
+          })
           if (!r.ok) {
             setError(r.reason)
             setBusy(false)
@@ -246,6 +281,57 @@ function Members({ canRemove }: { canRemove: boolean }) {
   )
 }
 
+/** Personen endgültig aus dem Teambestand löschen: nur hier und nur der Inhaber. Gelöscht wird eine aufs Mal, nach Rückfrage. */
+function RemovePeople() {
+  const { t } = useTranslation()
+  const { athletes, deleteAthlete } = useAppData()
+  const nameOf = useAthleteNames()
+  const [picked, setPicked] = useState('')
+  const [asking, setAsking] = useState(false)
+  const athlete = athletes.find((a) => a.id === picked)
+  if (athletes.length < 2) return null
+  return (
+    <div className="space-y-2 border-t border-line pt-4" data-testid="team-remove-people">
+      <p className="label-tag">{t('team.removeTitle')}</p>
+      <p className="text-ink-secondary">{t('team.removeHint')}</p>
+      <div className="flex flex-wrap gap-2">
+        <select
+          className="min-h-11 min-w-0 flex-1 border border-line bg-surface-sunken px-3 text-[16px]"
+          aria-label={t('team.removePick')}
+          value={athlete ? picked : ''}
+          onChange={(e) => {
+            setPicked(e.target.value)
+            setAsking(false)
+          }}
+        >
+          <option value="">{t('team.removePick')}</option>
+          {athletes.map((a) => (
+            <option key={a.id} value={a.id}>{nameOf(a.id)}</option>
+          ))}
+        </select>
+        <Button size="sm" variant="ghost" disabled={!athlete || asking} onClick={() => setAsking(true)}>
+          {t('coach.delete')}
+        </Button>
+      </div>
+      {athlete && asking && (
+        <div className="space-y-2 border border-critical p-3" role="alertdialog" aria-label={t('team.removeTitle')}>
+          <p>{t('coach.deleteHint', { count: athlete.results.length, name: nameOf(athlete.id) })}</p>
+          <div className="flex gap-2">
+            <Button size="sm" variant="outline" onClick={() => {
+              deleteAthlete(athlete.id)
+              setPicked('')
+              setAsking(false)
+            }}>
+              {t('coach.deleteConfirm')}
+            </Button>
+            <Button size="sm" variant="ghost" onClick={() => setAsking(false)}>{t('actions.cancel')}</Button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
 function OwnerView() {
   const { t } = useTranslation()
   const locale = useLocale()
@@ -285,6 +371,7 @@ function OwnerView() {
       </div>
 
       <Members canRemove />
+      <RemovePeople />
 
       <div className="space-y-2 border-t border-line pt-4">
         <p className="label-tag">{t('team.invite')}</p>

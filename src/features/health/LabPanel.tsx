@@ -9,6 +9,7 @@ import { formatDate, formatNumber } from '@/lib/format'
 import { newId } from '@/lib/store/localStore'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { labMarkers, labSeries } from '@/domain/health'
+import { hasConsent } from '@/domain/healthConsent'
 import { CYCLE_PHASES } from '@/lib/store/schema'
 import { LAB_GROUPS, LAB_MARKERS, labMarkerByKey } from '@/data/labMarkers'
 import type { StoredLabEntry } from '@/lib/store/localStore'
@@ -162,7 +163,9 @@ export function LabPanel() {
 /** Steht auf Modulebene, damit eine Änderung im Bestand Getipptes nicht verwirft; der Schlüssel je Person sitzt am Aufruf. */
 function LabForm({ onDone }: { onDone: () => void }) {
   const { t } = useTranslation()
-  const { updateHealth } = useAppData()
+  const { updateHealth, health } = useAppData()
+  // Eine Angabe zum Zyklus fragt die App nur mit der Einwilligung dafür.
+  const askPhase = hasConsent(health, 'cycle')
   const today = localDay()
   const [day, setDay] = useState(today)
   const [key, setKey] = useState(LAB_MARKERS[0].key)
@@ -196,7 +199,7 @@ function LabForm({ onDone }: { onDone: () => void }) {
       time: time.slice(0, 5),
       fasting,
       trainingDayBefore: trained,
-      cyclePhase: phase,
+      cyclePhase: askPhase ? phase : null,
       infection,
       note: note.trim().slice(0, 400),
       createdAt: at,
@@ -275,7 +278,7 @@ function LabForm({ onDone }: { onDone: () => void }) {
         <Tri label={t('health.lab.fastingQ')} value={fasting} onChange={setFasting} />
         <Tri label={t('health.lab.trainedQ')} value={trained} onChange={setTrained} />
         <Tri label={t('health.lab.infectionQ')} value={infection} onChange={setInfection} />
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t('health.lab.phaseQ')}>
+        {askPhase && <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t('health.lab.phaseQ')}>
           <span className="label-tag">{t('health.lab.phaseQ')}</span>
           {CYCLE_PHASES.map((p) => (
             <button
@@ -288,7 +291,7 @@ function LabForm({ onDone }: { onDone: () => void }) {
               {t(`health.cyclePhases.${p}`)}
             </button>
           ))}
-        </div>
+        </div>}
       </div>
 
       <label className="mt-3 block text-[13px]">

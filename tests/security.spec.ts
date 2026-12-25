@@ -6,6 +6,7 @@ import { auditPolicies } from '../scripts/auditPolicies.mjs'
 // @ts-expect-error — siehe oben.
 import { scanSecrets } from '../scripts/scanSecrets.mjs'
 import { openGuest, readDict, openProfileViaNav } from './helpers'
+import { leaveAnyway } from './syncServer'
 import {
   FREE_ATTEMPTS,
   MAX_DELAY_MS,
@@ -204,8 +205,10 @@ test.describe('Gerät leeren beim Abmelden', () => {
     // Neustart die Sprache des Browsers hinein. Das ist kein Rückstand des
     // vorherigen Nutzers, sondern eine Eigenschaft des Geräts — und sie
     // enthält nichts über ihn. Alles andere muss weg sein.
-    expect(left.filter((k) => k !== 'kydon.locale'), 'diese Schlüssel haben das Löschen überlebt')
+    // `kydon.reserve` ist freigehaltener Platz für die nächste Anmeldung (`session.ts`): nur Füllzeichen, wird gleich geprüft.
+    expect(left.filter((k) => k !== 'kydon.locale' && k !== 'kydon.reserve'), 'diese Schlüssel haben das Löschen überlebt')
       .toEqual([])
+    expect(await page.evaluate(() => localStorage.getItem('kydon.reserve')) ?? '', 'der Platzhalter enthält nichts').toMatch(/^x*$/)
     const locale = await page.evaluate(() => localStorage.getItem('kydon.locale'))
     expect(locale, 'die verbliebene Sprachmarke ist ein reines Sprachkürzel').toMatch(/^[a-z]{2}$/)
   })
@@ -216,6 +219,7 @@ test.describe('Gerät leeren beim Abmelden', () => {
     await openGuest(page)
     await openProfileViaNav(page)
     await page.getByRole('button', { name: readDict('de').auth.signOut, exact: true }).click()
+    await leaveAnyway(page)
     await page.waitForURL('**/')
     expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1'))).not.toBeNull()
   })

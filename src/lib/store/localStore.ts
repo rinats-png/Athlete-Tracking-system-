@@ -1,7 +1,11 @@
+import { settleSyncBase } from './nextSyncBase'
+import { heldEntries, type HeldEntries } from '@/domain/healthConsent'
+import { packAthletes } from '@/domain/dayPack'
 import { resultDay } from '@/domain/diary'
 import { OFF_NOTICE } from '@/lib/offNotice'
 import { GROUP_DRAFT_PREFIX, TARGETS_KEY } from '@/lib/personKeys'
-import { QUARANTINE_KEY, reviveFromQuarantine } from './reviveQuarantine'
+import { reviveFromQuarantine } from './reviveQuarantine'
+import { storeIsForeign } from '@/lib/supabase/syncState'
 import { mergeLegacySettings, readLegacySettings, removeLegacySettings } from './legacySettings'
 import {
   CURRENT_SCHEMA_VERSION,
@@ -85,6 +89,11 @@ export function isWriteLocked(): boolean {
   return writeLocked
 }
 
+/** Der neuere Stand einer neueren Fassung steht nur in der Zweitschrift (voller Speicher, backup.ts): dieselbe Sperre. */
+export function lockWrites(): void {
+  writeLocked = true
+}
+
 export type StoredData = ValidatedData
 /**
  * Bestand EINES Athleten. Alle Auswertungen und Screens arbeiten hierauf und
@@ -159,12 +168,16 @@ export interface LoadResult {
  */
 export function loadData(): LoadResult {
   writeLocked = false
+  // Der Bestand eines anderen Kontos, der sich nicht beiseitelegen liess (`place.ts`): er wird gar nicht erst gelesen.
+  if (storeIsForeign()) return { data: emptyData(), report: emptyReport(), unavailable: false, absent: false, locked: false }
   let raw: string | null
   try {
     raw = localStorage.getItem(STORAGE_KEY)
   } catch {
     return { data: emptyData(), report: emptyReport(), unavailable: true, absent: true, locked: false }
   }
+  // Vor allem anderen: Schloss die Seite mitten im Abgleich, gehört dazu ein vorgemerkter gemeinsamer Stand.
+  settleSyncBase(raw)
 
   if (!raw) return { data: emptyData(), report: emptyReport(), unavailable: false, absent: true, locked: false }
 
@@ -246,11 +259,14 @@ export function readRaw(): string | null {
   }
 }
 
+/** Der Bestand, wie er im Gerätespeicher steht. */
+export const storedText = (data: StoredData): string => JSON.stringify({ ...data, athletes: packAthletes(data.athletes), version: CURRENT_SCHEMA_VERSION })
+
 export function saveData(data: StoredData): boolean {
   // Ein Bestand aus einer neueren Fassung wird nicht überschrieben (s. o.).
-  if (writeLocked) return false
+  if (writeLocked || storeIsForeign()) return false
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...data, version: CURRENT_SCHEMA_VERSION }))
+    localStorage.setItem(STORAGE_KEY, storedText(data))
     return true
   } catch {
     // Quota überschritten oder Speicher gesperrt. Der Aufrufer meldet das;
@@ -265,10 +281,20 @@ export function clearData(): void {
   writeLocked = false
   try {
     localStorage.removeItem(STORAGE_KEY)
-    // Auch Abgewiesenes: es sind dieselben Messwerte, und die nächste Person heisst wieder «athlete-1».
-    localStorage.removeItem(QUARANTINE_KEY)
-    // Zielwerte der letzten Einheiten und angefangene Gruppentests hängen ebenfalls an der Person.
+    // Zielwerte der letzten Einheiten hängen an der Person, und die nächste heisst wieder «athlete-1».
     localStorage.removeItem(TARGETS_KEY)
+  } catch {
+    /* Der Speicher war ohnehin nicht verfügbar. */
+  }
+}
+
+/**
+ * «Alle Daten löschen»: auch angefangene Gruppentests. NICHT in `clearData`:
+ * macht der Bestand nur dem eines anderen Kontos Platz, warten sie (wie das
+ * Abgewiesene, `forgetQuarantine`) auf das Konto, dem sie gehören.
+ */
+export function forgetGroupDrafts(): void {
+  try {
     for (const k of Object.keys(sessionStorage)) if (k.startsWith(GROUP_DRAFT_PREFIX)) sessionStorage.removeItem(k)
   } catch {
     /* Der Speicher war ohnehin nicht verfügbar. */
@@ -293,16 +319,30 @@ export interface ExportEnvelope {
   createdAt: string
   /** Fingerabdruck der Kontokennung: beim Einlesen in ein anderes Konto wird gewarnt. */
   owner?: string
+  /** Die eigene Sicherung enthält auch, was die App zurückhält. Hier steht, was das ist; der Import fragt selbst nach. */
+  consentUnclear?: ({ note: 'Einwilligung ungeklärt'; athleteId: string } & HeldEntries)[]
+  /** Änderungen einer älteren App, die im Konto noch auf eine Entscheidung warten. Der Import übergeht sie. */
+  olderApp?: OlderEntry[]
   data: StoredData
 }
+export interface OlderEntry {
+  athleteId: string
+  area: string
+  id: string
+  entry: unknown
+}
 
-export function exportData(data: StoredData, appVersion = __APP_VERSION__, owner: string | null = null): string {
+/** `older`: Eingaben älterer Apps, über die noch niemand entschieden hat (`domain/heldEntries.ts`). Sie stehen in keinem Bestand. */
+export function exportData(data: StoredData, appVersion = __APP_VERSION__, owner: string | null = null, older: OlderEntry[] = []): string {
+  const unclear = data.athletes.flatMap((a) => heldEntries(a.health).map((held) => ({ note: 'Einwilligung ungeklärt' as const, athleteId: a.id, ...held })))
   const envelope: ExportEnvelope = {
     format: EXPORT_FORMAT,
     schemaVersion: CURRENT_SCHEMA_VERSION,
     appVersion,
     createdAt: new Date().toISOString(),
     ...(owner ? { owner } : {}),
+    ...(unclear.length > 0 ? { consentUnclear: unclear } : {}),
+    ...(older.length > 0 ? { olderApp: older } : {}),
     data,
   }
   // Namensnennung nach ODbL §4.3, sobald eine Mahlzeit einen Wert aus Open

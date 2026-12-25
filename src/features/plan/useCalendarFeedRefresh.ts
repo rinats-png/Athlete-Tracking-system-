@@ -20,7 +20,7 @@ const SETTLE_MS = 15_000
  */
 export function useCalendarFeedRefresh(): void {
   const { t } = useTranslation()
-  const { trainingBlocks, mode } = useAppData()
+  const { trainingBlocks, mode, foreign } = useAppData()
   const [active, setActive] = useState(feedActiveHere)
   useEffect(() => {
     const bump = () => setActive(feedActiveHere())
@@ -31,7 +31,7 @@ export function useCalendarFeedRefresh(): void {
   const block = openPlan(trainingBlocks.find((b) => b.status === 'active') ?? null, planMode(import.meta.env?.VITE_TRAINING_PLAN))
 
   useEffect(() => {
-    if (!active || mode === 'demo' || !isSupabaseConfigured() || !hasStoredSession()) return
+    if (!active || foreign || mode === 'demo' || !isSupabaseConfigured() || !hasStoredSession()) return
     let alive = true
     let timer: number | null = null
     const run = async () => {
@@ -57,5 +57,5 @@ export function useCalendarFeedRefresh(): void {
       if (timer != null) window.clearTimeout(timer)
       window.removeEventListener('online', online)
     }
-  }, [active, mode, block, t])
+  }, [active, foreign, mode, block, t])
 }

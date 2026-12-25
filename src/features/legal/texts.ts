@@ -35,8 +35,8 @@ export interface LegalDocument {
 
 // Datenschutz und Nutzungsbedingungen: Konto ist Pflicht, der Abgleich läuft
 // automatisch (13.10.2026). Beide tragen denselben Stand.
-const PRIVACY_STAND_DE = 'Stand: 23. Dezember 2026'
-const PRIVACY_STAND_EN = 'Last updated: 23 December 2026'
+const PRIVACY_STAND_DE = 'Stand: 24. Dezember 2026'
+const PRIVACY_STAND_EN = 'Last updated: 24 December 2026'
 
 // --- Datenschutz -------------------------------------------------------------
 
@@ -128,7 +128,16 @@ const privacyDe: LegalDocument = {
       body: [
         'Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Ausserdem kannst du dich bei einer Aufsichtsbehörde beschweren.',
         'Die Datenübertragbarkeit löst die App unmittelbar ein: der vollständige Export im Profil ist kostenlos, in jeder Stufe verfügbar und maschinenlesbar. Er steht nie hinter einer Bezahlschranke.',
-        'Für Auskunft und Löschung genügt eine Nachricht an die im Impressum genannte Adresse.',
+        'Für Auskunft und Löschung genügt eine Nachricht an die im Impressum genannte Adresse. Dein Konto löschst du auch selbst im Profil.',
+      ],
+    },
+    {
+      heading: 'Widerruf und Löschung sind zweierlei',
+      body: [
+        'Widerruf heisst: Du nimmst eine Einwilligung zurück. Ab dann verarbeiten wir die Angaben, für die sie galt, nicht mehr. Du musst dafür nichts löschen, und das Löschen einzelner Einträge ist kein Widerruf: Die Einwilligung gilt dann weiter.',
+        'Widerrufst du den Abgleich gesundheitsnaher Angaben, entfernt der nächste Abgleich sie vom Server; auf deinem Gerät bleiben sie. Widerrufst du eine Kategorie der Gesundheitsschicht, löscht die App deren Einträge auf dem Gerät, und der nächste Abgleich der Zweitschrift löscht sie auf dem Server. Bis dahin liegt dort noch die verschlüsselte Fassung. Vor dem Widerruf sagt dir die App, was dabei gelöscht wird.',
+        'Löschung heisst: Angaben werden entfernt. Einzelne Einträge löschst du dort, wo sie stehen, die Zweitschrift der Gesundheitsschicht im Gesundheitsprofil, alles zusammen mit deinem Konto im Profil. Eine erteilte Einwilligung endet durch das Löschen einzelner Einträge nicht.',
+        'In einem Team löscht eine Person nur der Inhaber des Teams. Deine Rechte nach Art. 15 bis 21 DSGVO bleiben davon unberührt; wende dich dafür an den Trainer oder an uns.',
       ],
     },
     {
@@ -305,7 +314,16 @@ const privacyEn: LegalDocument = {
       body: [
         'You have the right to access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction (Art. 18), data portability (Art. 20) and objection (Art. 21). You may also complain to a supervisory authority.',
         'The app fulfils portability directly: the complete export in your profile is free, available in every tier and machine-readable. It is never behind a paywall.',
-        'For access and erasure a message to the address in the imprint is enough.',
+        'For access and erasure a message to the address in the imprint is enough. You can also delete your account yourself in your profile.',
+      ],
+    },
+    {
+      heading: 'Withdrawal and deletion are two different things',
+      body: [
+        'Withdrawal means: you take back a consent. From then on we no longer process the details it covered. You do not have to delete anything for that, and deleting individual entries is not a withdrawal: the consent then still applies.',
+        'If you withdraw the sync of health-related details, the next sync removes them from the server; they stay on your device. If you withdraw a category of the health layer, the app deletes its entries on the device, and the next sync of the second copy deletes them on the server. Until then the encrypted version is still there. Before you withdraw, the app tells you what will be deleted.',
+        'Deletion means: details are removed. You delete individual entries where they are shown, the second copy of the health layer in the health profile, and everything together with your account in your profile. Deleting individual entries does not end a consent you have given.',
+        'In a team only the team owner deletes a person. Your rights under Art. 15 to 21 GDPR are unaffected; contact the coach or us.',
       ],
     },
     {

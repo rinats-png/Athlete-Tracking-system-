@@ -29,6 +29,7 @@ const athlete = (id: string, name: string, results: number): StoredAthlete =>
     notes: '',
     focuses: [],
     audit: [],
+    health: { consents: [], labs: [], symptoms: [], cycle: [], selfImage: [], meds: [], photos: [], trainingKcalPerDay: null, updatedAt: null },
     createdAt: '2026-01-01T00:00:00.000Z',
   }) as unknown as StoredAthlete
 

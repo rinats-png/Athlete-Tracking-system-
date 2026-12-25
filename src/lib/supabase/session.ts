@@ -9,7 +9,35 @@
 export const AUTH_KEY = 'kydon.auth'
 /** Der Dienst hat die Sitzung beendet, nicht der Mensch. */
 const LOST_KEY = 'kydon.auth.lost'
+/** Der Mensch hat sich abgemeldet, vielleicht in einem anderen Fenster. */
+const LEFT_KEY = 'kydon.auth.left'
 const LOST_EVENT = 'kydon:session-lost'
+
+/**
+ * Platz, den der Bestand nicht bekommt. Ist der Gerätespeicher bis aufs letzte
+ * Zeichen voll, liess sich die Anmeldung nicht mehr ablegen, und ohne sie kommt
+ * niemand an seine Daten. Gehalten wird er ab dem Start und ab dem Abmelden.
+ */
+const RESERVE_KEY = 'kydon.reserve'
+export function holdReserve(): void {
+  for (const size of [12_000, 6_000]) {
+    try {
+      if ((localStorage.getItem(RESERVE_KEY)?.length ?? 0) >= size) return
+      localStorage.setItem(RESERVE_KEY, 'x'.repeat(size))
+      return
+    } catch {
+      /* Dann der kleinere, oder keiner. */
+    }
+  }
+}
+export function setWithReserve(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value)
+  } catch {
+    localStorage.removeItem(RESERVE_KEY)
+    localStorage.setItem(key, value)
+  }
+}
 
 interface StoredSession {
   access_token?: unknown
@@ -61,8 +89,17 @@ export function leaveSession(): void {
   leaving = true
   try {
     localStorage.removeItem(LOST_KEY)
+    setWithReserve(LEFT_KEY, '1')
   } catch {
     /* Ohne Speicher gibt es keine Marke. */
+  }
+}
+
+export function signedOut(): boolean {
+  try {
+    return localStorage.getItem(LEFT_KEY) != null && !hasStoredSession()
+  } catch {
+    return false
   }
 }
 
@@ -92,14 +129,16 @@ export const sessionStorageAdapter = {
     if (key !== AUTH_KEY) return localStorage.setItem(key, value)
     leaving = false
     localStorage.removeItem(LOST_KEY)
+    localStorage.removeItem(LEFT_KEY)
     const session = parse(value)
     const fresh = session != null && session.access_token !== parse(localStorage.getItem(key))?.access_token
     const local = fresh && typeof session.expires_in === 'number' ? JSON.stringify({ ...session, expires_at: Math.floor(Date.now() / 1000) + session.expires_in }) : value
-    localStorage.setItem(key, local)
+    setWithReserve(key, local)
   },
   removeItem(key: string): void {
     const lost = key === AUTH_KEY && !leaving && hasStoredSession()
     localStorage.removeItem(key)
+    if (key === AUTH_KEY) holdReserve()
     if (!lost) return
     try {
       localStorage.setItem(LOST_KEY, new Date().toISOString())
@@ -108,6 +147,16 @@ export const sessionStorageAdapter = {
     }
     window.dispatchEvent(new Event(LOST_EVENT))
   },
+}
+
+/** Der Zugangsschlüssel der gespeicherten Sitzung — ohne Netz, ungeprüft. */
+export function storedToken(): string | null {
+  try {
+    const token = parse(localStorage.getItem(AUTH_KEY))?.access_token
+    return typeof token === 'string' ? token : null
+  } catch {
+    return null
+  }
 }
 
 /** Der Nutzer aus der gespeicherten Sitzung — ohne Netz, ungeprüft. */

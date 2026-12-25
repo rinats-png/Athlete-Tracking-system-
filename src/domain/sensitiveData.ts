@@ -1,4 +1,8 @@
-import type { StoredAthlete, StoredDiaryEntry } from '@/lib/store/localStore'
+import type { StoredAthlete, StoredDecision, StoredDiaryEntry } from '@/lib/store/localStore'
+import { dropKept, dropKeptFields, dropStamps } from './entryStamps'
+import { SENSITIVE_DIARY_FIELDS, completionWithoutPrivate, decisionWithoutPrivate } from './travelling'
+export { SENSITIVE_DECISION_TRIGGERS, SENSITIVE_DIARY_FIELDS, sensitiveMetric } from './travelling'
+import { isSensitiveKey, only } from './syncDay'
 import { fieldsOf, type Entry } from './syncRecords'
 
 /**
@@ -43,6 +47,13 @@ export const SENSITIVE_OBSERVATION_KEYS: readonly string[] = [
   'rmr_kcal_day',
 ]
 
+/**
+ * Hinweise, deren Auslöser gesundheitsnah ist (`INSIGHT_RULES`): dass «Schlaf
+ * weicht ab» an diesem Tag galt, verrät dasselbe wie der Schlafwert. Geführt
+ * wird im Bestand nur der Merkstand (gesehen, verworfen) — auch der bleibt hier.
+ */
+export const SENSITIVE_INSIGHT_RULES: readonly string[] = ['sleep_deviation', 'hrv_deviation', 'rhr_deviation', 'load_plus_recovery', 'gi_issue_pattern']
+
 /** Für Texte und Prüffälle: die Bereiche, in einer festen Reihenfolge. */
 export const SENSITIVE_CATEGORIES = ['wellbeing', 'heart', 'body', 'complaints'] as const
 export type SensitiveCategory = (typeof SENSITIVE_CATEGORIES)[number]
@@ -51,14 +62,18 @@ export type SensitiveCategory = (typeof SENSITIVE_CATEGORIES)[number]
 export function diaryWithoutSensitive(entry: StoredDiaryEntry): StoredDiaryEntry {
   return {
     ...entry,
-    sleepHours: null,
-    sleepQuality: null,
-    energy: null,
-    stress: null,
-    soreness: null,
+    ...(Object.fromEntries(SENSITIVE_DIARY_FIELDS.map((key) => [key, null])) as Record<(typeof SENSITIVE_DIARY_FIELDS)[number], null>),
     sessions: entry.sessions.map((s) => ({ ...s, giScore: null, energyFeel: null })),
   }
 }
+
+export const sensitiveInsight = (state: { ruleId: string }): boolean => SENSITIVE_INSIGHT_RULES.includes(state.ruleId)
+/** Wie `decisionWithoutPrivate`, auch ohne die Hälfte der Kennung, die davon handelt. */
+export const decisionWithoutSensitive = (d: StoredDecision): StoredDecision => dropKept(decisionWithoutPrivate(d))
+
+/** Die gesundheitsnahen Felder eines Körperwerts und des Profils. */
+export const SENSITIVE_BIOMETRICS = ['bodyFatPercent', 'restingHr'] as const
+export const SENSITIVE_PROFILE = ['restingHr'] as const
 
 /** Ob an einem Tagebuchtag oder Körperwert nach dem Filtern noch etwas steht. */
 export const showsNothing = (area: 'diary' | 'biometrics', entry: object): boolean => fieldsOf(area, entry as Entry).size === 0
@@ -73,15 +88,16 @@ export function athleteWithoutSensitive(athlete: StoredAthlete): StoredAthlete {
   const sensitive = new Set(SENSITIVE_OBSERVATION_KEYS)
   return {
     ...athlete,
-    profile: { ...athlete.profile, restingHr: null },
-    biometrics: athlete.biometrics.map((b) => ({ ...b, bodyFatPercent: null, restingHr: null })).filter((b) => !showsNothing('biometrics', b)),
-    assessments: athlete.assessments.map((a) => ({ ...a, readiness: null })),
+    // Auch ihre Kennungen bleiben hier.
+    profile: dropStamps('profile', { ...athlete.profile, restingHr: null }, athlete.profile, SENSITIVE_PROFILE),
+    biometrics: athlete.biometrics.map((b) => dropStamps('biometrics', { ...b, bodyFatPercent: null, restingHr: null }, b, SENSITIVE_BIOMETRICS)).filter((b) => !showsNothing('biometrics', b)),
+    assessments: athlete.assessments.map((a) => dropKept({ ...a, readiness: null })),
     observations: athlete.observations.filter((o) => !sensitive.has(o.key)),
     diary: athlete.diary.map(diaryWithoutSensitive),
-    trainingBlocks: athlete.trainingBlocks.map((b) => ({
-      ...b,
-      completions: b.completions.map((c) => ({ ...c, avgHr: null, maxHr: null, pain: false })),
-    })),
+    tage: athlete.tage && Object.fromEntries(Object.entries(athlete.tage).map(([day, lists]) => [day, only(lists, (key) => !isSensitiveKey(key))])),
+    decisions: athlete.decisions.map(decisionWithoutSensitive),
+    insightState: athlete.insightState.filter((s) => !sensitiveInsight(s)),
+    trainingBlocks: athlete.trainingBlocks.map((b) => dropKeptFields('trainingBlocks', { ...b, completions: b.completions.map(completionWithoutPrivate) })),
   }
 }
 
@@ -102,8 +118,9 @@ export type SensitiveConsentAnswer = 'granted' | 'withdrawn' | 'none' | null
  * andere Fassung, keine Auskunft oder ein fremder Bestand heisst deshalb
  * `hold` — eine fehlende Einwilligung ist kein Auftrag zu löschen, und im Team
  * hängen an demselben Bestand auch Angaben, für die ein anderer eingewilligt
- * hat. Geräumt wird je Gerät einmal (`cleaned`): was danach dort steht, hat
- * jemand mit gültiger Einwilligung geschrieben.
+ * hat. Geräumt wird je WIDERRUF einmal (`cleaned`), egal von welchem Gerät: was
+ * danach dort steht, hat jemand mit gültiger Einwilligung geschrieben — ein
+ * zweites Gerät des Inhabers darf es nicht löschen.
  */
 export type SensitiveRule = 'with' | 'hold' | 'strip'
 

@@ -30,6 +30,7 @@ function athlete(id: string, name: string, values: number[]): StoredAthlete {
     archived: false,
     observations: [],
     diary: [],
+    tage: {},
     diaryFields: [],
     workouts: [],
     trainingBlocks: [],

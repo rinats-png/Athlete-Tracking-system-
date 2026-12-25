@@ -3,6 +3,7 @@ import { OFFLINE_GRACE_DAYS, accessFor, activeProducts, billingModeFrom, type En
 import { subscriptionsToCancel } from '../supabase/functions/_shared/stripe'
 import { recoveryLinkOf } from '../src/lib/supabase/session'
 import { blockFonts, openGuest, stubAuth } from './helpers'
+import { leaveAnyway } from './syncServer'
 
 /**
  * R11.10 / R11.11 — Befunde der Sicherheits- und Bezahlwegprüfung, je einer
@@ -53,7 +54,7 @@ test.describe('Bezahlweg: Funkloch am Verlängerungstag (M-05, Regel 8)', () => 
 })
 
 test.describe('Kontolöschung beendet laufende Abos (S-01)', () => {
-  test('laufend, in Probe und in Verzug werden beendet; beendet und Einmalkauf nicht; jedes nur einmal', () => {
+  test('alles ausser «canceled» ist Anwärter — auch «expired» (unpaid, paused, incomplete); jedes nur einmal', () => {
     expect(
       subscriptionsToCancel([
         { status: 'active', stripe_subscription_id: 'sub_a' },
@@ -65,7 +66,7 @@ test.describe('Kontolöschung beendet laufende Abos (S-01)', () => {
         { status: 'active', stripe_subscription_id: null },
         { status: 'active', stripe_subscription_id: '' },
       ]),
-    ).toEqual(['sub_a', 'sub_b', 'sub_c'])
+    ).toEqual(['sub_a', 'sub_b', 'sub_c', 'sub_e'])
   })
 })
 
@@ -140,6 +141,7 @@ test.describe('Abmelden nimmt die Freischaltungen des Kontos mit (S-04)', () => 
     })
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
+    await leaveAnyway(page)
     await expect(page.getByRole('button', { name: 'Passwort vergessen?' })).toBeVisible()
     const left = await page.evaluate(() => [localStorage.getItem('kydon.billing.v1'), localStorage.getItem('kydon.coachStatus.v1')])
     expect(left).toEqual([null, null])

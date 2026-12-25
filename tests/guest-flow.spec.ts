@@ -67,7 +67,9 @@ test.describe('Gastmodus', () => {
       const isFont = url.hostname.includes('fonts.g')
       // Der eigene Dienst (Anmeldung) ist kein Dritter. Daten gehen dorthin
       // nur über den Abgleich — und der ist im Prüflauf aus (helpers.ts).
-      const ownService = url.hostname.endsWith('.supabase.co') && url.pathname.startsWith('/auth/')
+      // Ob dieses Konto gerade gelöscht wird, fragt die App dort auch ohne Abgleich, ohne etwas mitzugeben.
+      const deletionAsked = url.pathname === '/rest/v1/rpc/my_account_deletion' && (request.postData() ?? '{}') === '{}'
+      const ownService = url.hostname.endsWith('.supabase.co') && (url.pathname.startsWith('/auth/') || deletionAsked)
       if (!ownHost && !isFont && !ownService) external.push(request.url())
     })
 

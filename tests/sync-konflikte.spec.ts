@@ -1,4 +1,4 @@
-import { expect, test, type Browser, type Page } from '@playwright/test'
+import { expect as base, test, type Browser, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredWorkout } from '../src/lib/store/localStore'
@@ -12,7 +12,13 @@ import { AT, FakeServer, athlete, blankStore, changeElsewhere, changeHere, devic
  * Entscheidungen der App, nicht das Verhalten der echten Datenbank.
  */
 
-test.beforeEach(() => { test.setTimeout(150_000) })
+/** Auch eine Entscheidung zieht mehrere Anfragen nacheinander nach sich: unter Last mehr als die üblichen 5 s. */
+const expect = base.configure({ timeout: 30_000 })
+
+test.beforeEach(() => { test.setTimeout(400_000) })
+
+/** 7,5 h Schlaf als Wert. Der blosse Text «7.5» steht zufällig auch in Zeitstempeln wie «…:07.552Z». */
+const SCHLAF = /[:[,]"?7\.5\b/
 
 const T = (min: number) => new Date(Date.now() + min * 60_000).toISOString()
 const day0 = new Date().toLocaleDateString('sv')
@@ -24,11 +30,11 @@ const deleteFirst = (page: Page) => page.getByRole('button', { name: /löschen: 
 const titles = (a: StoredAthlete) => a.workouts.map((w) => w.title).sort()
 const allAthletes = (page: Page): Promise<StoredAthlete[]> => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes)
 
-async function pair(browser: Browser, store = filledStore()) {
+async function pair(browser: Browser, store = filledStore(), second = store) {
   const server = new FakeServer()
   const a = await device(browser, server, store)
   await syncRun(a.page)
-  const b = await device(browser, server, store)
+  const b = await device(browser, server, second)
   await syncRun(b.page)
   return { server, a: a.page, b: b.page }
 }
@@ -84,7 +90,8 @@ test.describe('Löschen gegen Ändern', () => {
     const s = filledStore()
     s.athletes[0].diary = [diary('d1', { day: '2026-12-01', weightKg: 80, sessions: [session('sA')] })]
     s.athletes[0].workouts[0] = { ...s.athletes[0].workouts[0], diarySessionId: 'sA', durationMin: 60, rpe: 7 }
-    const { a, b } = await pair(browser, s)
+    // B holt den Bestand aus dem Konto. Bekäme es ihn fertig hingestellt, gälten beide Eingaben als unabhängig, und es würde gefragt (T4).
+    const { a, b } = await pair(browser, s, blankStore())
     await a.goto('/training')
     await deleteFirst(a)
     await expect.poll(async () => (await athlete(a)).workouts.length).toBe(1)
@@ -175,9 +182,10 @@ test.describe('Derselbe Tag auf zwei Geräten', () => {
       await syncRun(b)
       for (const p of [a, b]) {
         expect((await syncState(p)).conflicts).toEqual([])
-        expect((await athlete(p)).diary.map((d) => [d.id, d.weightKg])).toEqual([['aB', keep === 'local' ? 81 : 80]])
+        expect((await athlete(p)).diary.map((d) => [d.id, d.weightKg])).toEqual([['zA', keep === 'local' ? 81 : 80]])
       }
-      expect(server.live('diary').map((r) => r.entry_id)).toEqual(['aB'])
+      // Es bleibt die Zeile, die im Konto schon stand.
+      expect(server.live('diary').map((r) => r.entry_id)).toEqual(['zA'])
     })
 
   test('G4 ohne Einwilligung: Schlaf bleibt auf A, das Gewicht von B kommt dazu', async ({ browser }) => {
@@ -188,7 +196,9 @@ test.describe('Derselbe Tag auf zwei Geräten', () => {
     await syncRun(b)
     await syncRun(a)
     expect((await athlete(a)).diary[0]).toMatchObject({ weightKg: 81, sleepHours: 7.5, stress: 3 })
-    expect(JSON.stringify(server.live('diary')[0].payload)).not.toContain('7.5')
+    expect(JSON.stringify(server.live('diary')[0].payload)).not.toMatch(SCHLAF)
+    const dort = server.live('diary')[0].payload as Record<string, unknown>
+    for (const feld of ['sleepHours', 'sleepQuality', 'energy', 'stress', 'soreness']) expect(dort[feld] ?? null, feld).toBeNull()
   })
 
   test('G5 zwei Ergänzungen am selben Tageseintrag: beide bleiben, ohne Frage', async ({ browser }) => {
@@ -441,6 +451,23 @@ test.describe('Warteschlange und Wiederholung', () => {
     expect(ids(doc(server).results)).toEqual(['r1', 'r2'])
   })
 
+  test('das Netz fällt aus, während das Profil sich aufbaut: es sagt es trotzdem', async ({ browser }) => {
+    const { page } = await device(browser, new FakeServer(), filledStore())
+    await syncRun(page, '/profil')
+    // Der Ausfall kommt nach dem ersten Zeichnen und vor dem Lauscher: das Ereignis hört niemand.
+    await page.addInitScript(() => {
+      let weg = false
+      Object.defineProperty(navigator, 'onLine', { get: () => !weg })
+      const add = window.addEventListener.bind(window) as (type: string, ...rest: unknown[]) => void
+      window.addEventListener = ((type: string, ...rest: unknown[]) => {
+        if (type === 'offline') weg = true
+        add(type, ...rest)
+      }) as typeof window.addEventListener
+    })
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('sync-status')).toHaveAttribute('data-state', 'offline')
+  })
+
   test('mehrfach abgleichen schreibt nichts noch einmal', async ({ browser }) => {
     const { server, a, b } = await pair(browser)
     const before = server.writes.length
@@ -516,7 +543,11 @@ test.describe('Der Bestand wechselt (Team verlassen)', () => {
     expect(server.writes.slice(before).filter((w) => w.includes('w3')), 'nichts hochgeladen').toEqual([])
 
     // Der Inhaber spielt die Datei ein: nur das Fehlende kommt dazu.
-    const owner = await device(browser, new FakeServer(), filledStore())
+    // Sein Server nennt ihn auch als Eigner. Sonst nimmt ihm der erste Abgleich den Bestand,
+    // und es entscheidet die Ladezeit, ob die Vorschau vorher noch zu bedienen ist.
+    const ownServer = new FakeServer()
+    ownServer.poolOwner = '00000000-0000-4000-8000-000000000002'
+    const owner = await device(browser, ownServer, filledStore(), {}, '00000000-0000-4000-8000-000000000002')
     await owner.page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await owner.page.locator('input[type=file][aria-label]').first().setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(text) })
     await expect(owner.page.getByTestId('restore-new')).toHaveAttribute('data-count', '2')

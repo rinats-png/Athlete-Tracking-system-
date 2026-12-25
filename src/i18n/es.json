@@ -9,7 +9,8 @@
       "offline": "Esta sección aún no está en este dispositivo y necesita conexión una vez. Las mediciones y todas las secciones ya abiertas siguen funcionando.",
       "generic": "Aquí se ha producido un error. Tus datos guardados se conservan.",
       "reload": "Recargar",
-      "home": "Ir al inicio"
+      "home": "Ir al inicio",
+      "part": "No se pudo cargar esta parte. Lo que has escrito sigue en pantalla. Guárdalo primero y luego recarga."
     }
   },
   "nav": {
@@ -149,7 +150,8 @@
       "biometric": "Entrada biométrica",
       "profile": "Perfil",
       "file": "Archivo"
-    }
+    },
+    "overtaken": "En otra ventana ya hay una versión más reciente de KYDON. En esta ventana ya no se guarda nada. Anota lo que tengas pendiente aquí y recarga."
   },
   "tests": {
     "fromLast": "Tomado de la última medición, compruébalo.",
@@ -1593,7 +1595,10 @@
     "offline": "Sin conexión. Para comprar hace falta red.",
     "refresh": "Comprobar estado",
     "stripeNote": "El pago se realiza en Stripe; KYDON nunca ve los datos de la tarjeta. Las suscripciones se pueden cancelar en cualquier momento y duran hasta el final del periodo pagado.",
-    "current": "actual"
+    "current": "actual",
+    "paymentFailed": "Tu último pago ha fallado. Revisa tu medio de pago.",
+    "paymentGraceUntil": "Tu plan se mantiene hasta el {{date}}.",
+    "paymentPaused": "El plan afectado queda en pausa hasta que el pago se realice. Tus datos se conservan."
   },
   "sportModule": {
     "eyebrow": "Módulo de deporte",
@@ -1921,15 +1926,31 @@
   },
   "syncAttention": {
     "signedOut": "Tu sesión ha caducado. Sigues midiendo en este dispositivo; la sincronización se reanuda al iniciar sesión de nuevo.",
-    "otherAccount": "Los datos de este dispositivo pertenecen a otra cuenta y por eso no se sincronizan. Inicia sesión con esa cuenta o vacía el dispositivo en el perfil.",
-    "conflict": "Una entrada se modificó de forma distinta en dos dispositivos. Se conservan ambas versiones: decide en el perfil.",
+    "otherAccount": "En este dispositivo siguen estando los datos de otra cuenta. No se han podido apartar, así que aquí no hay sitio para los tuyos. Lo que introduzcas se queda en este dispositivo como copia para ti. Aquí no se sincroniza nada.",
+    "conflict": "Hay algo pendiente de tu decisión: al menos una entrada tiene dos versiones. Se conservan ambas y nada se adopta ni se borra sin ti.",
     "signIn": "Iniciar sesión de nuevo",
     "open": "Ir a la sincronización",
     "unreadable": "Una parte de los datos de tu cuenta no se pudo leer y falta en este dispositivo. Allí sigue intacta; todo lo demás está sincronizado.",
     "newerVersion": "Tu cuenta contiene datos de una versión más nueva de KYDON. Quedan intactos. Actualiza la app para verlos aquí.",
     "plans": "Hay dos planes de entrenamiento en curso a la vez. Se conservan ambos: elige cuál continúa.",
     "openPlans": "Ir a los planes",
-    "unsent": "Al cambiar los datos había entradas sin sincronizar. Están guardadas en este dispositivo."
+    "unsent": "Este dispositivo guarda una copia con entradas que no se sincronizan.",
+    "updateRequired": "Esta versión de KYDON es demasiado antigua para sincronizar. Tus entradas se quedan en este dispositivo y llegarán a tu cuenta después de actualizar. Guarda antes lo que estés introduciendo.",
+    "update": "Actualizar ahora",
+    "updating": "Actualizando …",
+    "storageFull": "No hay suficiente memoria en este dispositivo para sincronizar. Aquí no se pierde nada, pero lo nuevo no llega a tu cuenta. Guarda una copia de tus datos en el perfil y libera espacio.",
+    "held": "Otra ventana de KYDON está deteniendo la sincronización. Aquí no se pierde nada, pero lo nuevo no llega a tu cuenta. Cierra las demás ventanas y pestañas de KYDON. Se volverá a intentar automáticamente.",
+    "unsentDeleted": "Se eliminó un atleta en otro dispositivo. Los datos que solo estaban aquí están guardados en este dispositivo.",
+    "older": "App anterior",
+    "olderBody": "Este cambio viene de un dispositivo con una versión anterior de la app. Todavía no se aplica en tu cuenta: decide si se adopta.",
+    "olderGone": "La entrada ya no existe aquí, pero un dispositivo con una versión anterior de la app la modificó. «Descartar» la deja eliminada; «Adoptar» la recupera con ese cambio.",
+    "olderPartly": "Esta versión incluye datos relacionados con la salud. Sin tu consentimiento, KYDON no los muestra aquí y «Adoptar» los omite. Para verlos, permite antes su sincronización en tu perfil, en «Datos».",
+    "olderUnknown": "¿Pertenece esto a esta persona? La entrada llegó de un dispositivo con una app más antigua y no existe en la cuenta. Quizá pertenecía a alguien que se eliminó aquí. «Adoptar» la añade, «Descartar» la omite.",
+    "ownerOnly": "«{{name}}» está eliminado en este dispositivo, pero sigue en el equipo: solo el propietario del equipo puede eliminar definitivamente a esta persona. Todo lo demás se sigue sincronizando.",
+    "bringBack": "Recuperar en este dispositivo",
+    "take": "Adoptar",
+    "drop": "Descartar",
+    "later": "Decidir más tarde"
   },
   "quickStart": {
     "title": "Empieza ya — sin plan",

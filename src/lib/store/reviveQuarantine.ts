@@ -1,10 +1,8 @@
 import type { StoredQuarantineEntry as Held } from './quarantine'
 import { consentFor } from '@/domain/health'
+import { QUARANTINE_KEY } from '@/lib/supabase/syncState'
 import { arrange, idOf, listOf, withList, type Entry, type ListArea } from '@/domain/syncRecords'
 import { CURRENT_SCHEMA_VERSION, isSideValue, parseStoredData, REPAIRED, type LoadReport, type ValidatedData } from './schema'
-
-/** Abgewiesene Rohdaten auf dem Gerät (`quarantine.ts`). */
-export const QUARANTINE_KEY = 'kydon.quarantine.v1'
 
 /** Mehr als das hält die Quarantäne nicht — sie darf den Bestand nicht verdrängen. */
 export const QUARANTINE_MAX_CHARS = 1_500_000

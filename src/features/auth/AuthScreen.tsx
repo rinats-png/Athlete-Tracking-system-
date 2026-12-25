@@ -118,9 +118,10 @@ export function AuthScreen({ onSignedIn }: { onSignedIn: (account: Account) => v
         // sonst stünde Schrift in einem Rahmen, den es nicht mehr gibt.
         className={`relative w-full max-w-[26rem] transition-opacity duration-700 ${
           leaving || !formed ? 'opacity-0' : 'opacity-100'
-        }`}
+        } ${formed ? '' : 'invisible'}`}
         // Solange die Fläche unsichtbar ist, ist sie auch nicht bedienbar:
         // ein Feld, in das man tippen kann, ohne es zu sehen, wäre eine Falle.
+        // Durchsichtig allein gilt Hilfsmitteln als sichtbar; was sie dort eintrügen, ginge verloren.
         inert={!formed || leaving}
         // Für Prüfungen und Aufnahmen: der Zustand des Übergangs ist von
         // aussen ablesbar, ohne auf eine Zeitspanne zu wetten.
@@ -523,13 +524,14 @@ function RegisterDetails({
     // Die Wahl gilt für genau dieses Konto. Sie steht zuerst auf dem Gerät und
     // geht mit dem ersten Abgleich auf den Server — oft gibt es jetzt noch
     // keine Sitzung, weil erst die E-Mail bestätigt werden muss. Ohne Haken
-    // gilt «nicht eingewilligt»; eine alte Wahl eines anderen Kontos fällt weg.
+    // gilt «nicht eingewilligt». Was andere Konten an diesem Gerät gewählt
+    // haben, bleibt ihres.
     // (Nachgeladen wie das Feld selbst — das Startpaket trägt es nicht.)
     const consent = await import('@/lib/sensitiveConsent')
     if (sensitive.granted && sensitive.ageConfirmed) {
       consent.chooseSensitiveConsent({ granted: true, kind: role === 'coach' ? 'coach' : 'self', ageConfirmed: true, email })
-    } else if (consent.readSensitiveConsent().state !== 'unset') {
-      consent.writeSensitiveConsent({ ...consent.readSensitiveConsent(), state: 'unset', pending: false })
+    } else {
+      consent.dropRegistrationConsent()
     }
 
     setBusy(true)

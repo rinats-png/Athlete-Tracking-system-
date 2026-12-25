@@ -1,5 +1,5 @@
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
-import { billingModeFrom, coachGrantAfterRead, type Entitlement } from '@/domain/entitlement'
+import { PAYMENT_GRACE_DAYS, billingModeFrom, coachGrantAfterRead, type Entitlement } from '@/domain/entitlement'
 import { type EntitlementProduct } from '@/data/pricing'
 
 /**
@@ -53,6 +53,12 @@ export function billingEnabled(): boolean {
   return billingModeFrom(stored, import.meta.env?.VITE_BILLING === 'on')
 }
 
+/** Kulanz nach gescheiterter Zahlung: aus, ausser der Bau setzt `VITE_PAYMENT_GRACE=on` (Tage: `VITE_PAYMENT_GRACE_DAYS`). */
+export function paymentGraceDays(): number {
+  if (import.meta.env?.VITE_PAYMENT_GRACE !== 'on') return 0
+  return Number(import.meta.env.VITE_PAYMENT_GRACE_DAYS) || PAYMENT_GRACE_DAYS
+}
+
 const PRODUCTS: EntitlementProduct[] = ['athlete_plus', 'athlete_pro', 'athlete_elite', 'athlete_termin', 'coach_start', 'coach_team', 'coach_pro', 'coach_club']
 const STATUSES = ['active', 'trialing', 'past_due', 'canceled', 'expired'] as const
 
@@ -64,7 +70,8 @@ function parseEntitlement(raw: unknown): Entitlement | null {
   if (typeof product !== 'string' || !PRODUCTS.includes(product as EntitlementProduct)) return null
   if (typeof status !== 'string' || !(STATUSES as readonly string[]).includes(status)) return null
   const end = r.currentPeriodEnd ?? r.current_period_end
-  return { product: product as EntitlementProduct, status: status as Entitlement['status'], currentPeriodEnd: typeof end === 'string' ? end : null }
+  const start = r.currentPeriodStart ?? r.current_period_start
+  return { product: product as EntitlementProduct, status: status as Entitlement['status'], currentPeriodEnd: typeof end === 'string' ? end : null, currentPeriodStart: typeof start === 'string' ? start : null }
 }
 
 export function readBillingState(): BillingState {
@@ -102,7 +109,7 @@ export async function refreshBillingState(): Promise<BillingState | null> {
   if (!supabase) return null
   const { data: auth } = await supabase.auth.getUser()
   if (!auth.user) return null
-  const { data, error } = await supabase.from('entitlements').select('product, status, current_period_end')
+  const { data, error } = await supabase.from('entitlements').select('product, status, current_period_end, current_period_start')
   if (error) return null
   const grant = await supabase.rpc('my_coach_plan_grant')
   const state: BillingState = {

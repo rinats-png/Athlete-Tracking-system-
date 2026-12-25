@@ -1,10 +1,11 @@
 import { z } from 'zod'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
-import { CALIBRATION_KEYS_MAX, CALIBRATION_MAX, MOTION_FEATURE_MAX, MOTION_REP_DETAIL_MAX } from '@/domain/motionRecord'
+import { CALIBRATION_KEYS_MAX, CALIBRATION_MAX, MOTION_FEATURE_MAX, MOTION_REP_DETAIL_MAX } from '@/domain/motionLimits'
 import { REFERENCE_LIMITS, REFERENCE_MAX } from '@/domain/referenceRecord'
 import { mislabelledEnduranceIds } from '@/domain/activeWorkout'
 import { MERGE_ROOM } from '@/domain/listLimit'
+import { unpackAthletes } from '@/domain/dayPack'
 import { MAX_SETS_PER_EXERCISE, MAX_SETS_PER_SESSION } from '@/domain/setLog'
 
 /**
@@ -23,7 +24,7 @@ import { MAX_SETS_PER_EXERCISE, MAX_SETS_PER_SESSION } from '@/domain/setLog'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 52
+export const CURRENT_SCHEMA_VERSION = 58
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -79,7 +80,16 @@ export const goalKeySchema = z.enum([
 ])
 export const GOAL_KEYS = goalKeySchema.options
 
+/**
+ * Kennungen der Einträge an den Feldern eines Datensatzes (ab Version 55, `domain/entryStamps.ts`). Fehlt, was vorher
+ * entstand. Unlesbares kostet nur die Kennungen, nie den Datensatz.
+ */
+const stampsSchema = z.record(z.string().max(200), z.string().max(400)).optional().catch(undefined)
+/** Dasselbe für einen Datensatz, der als Ganzes verglichen wird: eine einzige Kennung (ab Version 56). */
+const stampSchema = z.string().max(400).optional().catch(undefined)
+
 const profileSchema = z.object({
+  eintrag: stampsSchema,
   firstName: z.string().max(80).default(''),
   lastName: z.string().max(80).nullable().default(null),
   sex: sexSchema.nullable().default(null),
@@ -235,6 +245,7 @@ const activitySchema = z.object({
 })
 
 const biometricSchema = z.object({
+  eintrag: stampsSchema,
   id: z.string().min(1),
   measuredOn: dayString,
   bodyWeightKg: finite.min(20).max(400).nullable().default(null),
@@ -329,6 +340,7 @@ const readinessSchema = z.object({
 export const MAX_PHOTO_CHARS = 340_000
 
 const resultSchema = z.object({
+  eintrag: stampSchema,
   id: z.string().min(1),
   testSlug: z.string().min(1),
   performedAt: isoDate,
@@ -380,6 +392,7 @@ const resultSchema = z.object({
 })
 
 const assessmentSchema = z.object({
+  eintrag: stampSchema,
   id: z.string().min(1),
   title: z.string().max(120).nullable().default(null),
   batterySlug: z.string().nullable().default(null),
@@ -480,6 +493,7 @@ const auditSchema = z.object({
  * Selbstauskunft, und Punkte oder Serien wären künstliche Gamification.
  */
 const trainingFocusSchema = z.object({
+  eintrag: stampSchema,
   id: z.string().min(1),
   /**
    * Profilachse, auf die sich der Befund bezieht. Kennung aus
@@ -564,6 +578,7 @@ const testDaySchema = z.object({
  * davon — läge er im selben Topf, würde er früher oder später mitgerechnet.
  */
 const observationSchema = z.object({
+  eintrag: stampSchema,
   id: z.string().min(1),
   /** Kennung aus `src/data/observations.ts`. */
   key: z.string().min(1).max(60),
@@ -663,6 +678,24 @@ const diaryEntrySchema = z.object({
   createdAt: isoDate,
   updatedAt: isoDate,
 })
+
+/**
+ * Die Tagesregel (ab Version 54): je Tag und Feld, welche Einträge gelten und welche abgelöst sind (`domain/syncDay.ts`).
+ * `diary` zeigt, was daraus folgt. `null`: Dieses Gerät hat seine Tage aus der Zeit davor noch nicht mit dem Konto
+ * verglichen; bis dahin entstehen keine Listen (`docs/sync/TAGESREGEL.md`).
+ */
+const dayListsSchema = z.record(
+  z.string().max(120),
+  z.object({
+    live: z.array(z.object({ id: z.string().min(1).max(80), v: z.unknown().transform((v): unknown => v ?? null), fresh: z.literal(true).optional() })),
+    over: z.array(z.string().max(80)),
+  }),
+)
+const daysSchema = z.record(dayString, dayListsSchema)
+/** Die Listen aus einer Zeile des Kontos; `null` = unlesbar. */
+export const parseDayLists = (raw: unknown): z.infer<typeof dayListsSchema> | null => dayListsSchema.safeParse(raw).data ?? null
+/** Ob der Bestand diesen Tagebuchtag annimmt. */
+export const isDiaryDay = (raw: unknown): boolean => diaryEntrySchema.safeParse(raw).success
 
 /**
  * Welche freiwilligen Felder dieser Athlet im Tagebuch sehen will.
@@ -876,6 +909,7 @@ const workoutExerciseSchema = z.object({
  * Session-Last im Tagebuch — an genau einer Stelle, nicht an zweien.
  */
 const workoutSchema = z.object({
+  eintrag: stampSchema,
   id: z.string().min(1),
   day: dayString,
   title: z.string().max(60).default(''),
@@ -1058,6 +1092,7 @@ const planAdjustmentSchema = z.object({
  */
 /** Eigene Übung der Übungsbibliothek (Trainingsbereich Etappe 15): Name und Muskelgruppe vom Menschen. */
 const customExerciseSchema = z.object({
+  eintrag: stampSchema,
   id: z.string().min(1).max(80),
   name: z.string().min(1).max(60),
   muscle: z.enum(['legs', 'glutes', 'calves', 'back', 'lower_back', 'chest', 'shoulders', 'neck', 'biceps', 'triceps', 'core', 'full_body', 'cardio']).nullable().default(null),
@@ -1069,6 +1104,7 @@ const planTemplateVersionSchema = z.object({
   content: z.string().min(2).max(60_000),
 })
 const planTemplateSchema = z.object({
+  eintrag: stampSchema,
   id: z.string().min(1).max(80),
   name: z.string().min(1).max(60),
   weeks: z.number().int().min(1).max(26),
@@ -1083,6 +1119,7 @@ const ownBoundEntrySchema = z.object({
 })
 
 const trainingBlockSchema = z.object({
+  eintrag: stampsSchema,
   id: z.string().min(1),
   /** `null` bei eigenen Plänen einer Sportart ohne Pilotfamilie. */
   family: z.enum(['combat_grappling', 'combat_striking', 'hybrid']).nullable(),
@@ -1181,6 +1218,7 @@ const decisionMetricSchema = z.object({
 })
 
 const decisionSchema = z.object({
+  eintrag: stampSchema,
   id: z.string().min(1),
   decidedOn: dayString,
   trigger: z.enum(DECISION_TRIGGERS).default('other'),
@@ -1234,6 +1272,7 @@ const mealItemSchema = z.object({
 })
 
 const mealSchema = z.object({
+  eintrag: stampSchema,
   id: z.string().min(1),
   day: dayString,
   /** Pre/Intra/Post: an Einheiten gebunden, wie im Client-Tracker v4. */
@@ -1298,7 +1337,7 @@ export const HEALTH_CONSENT_VERSION = '2026-09-22'
 /** Ab diesem Alter ist die Gesundheitsschicht freigeschaltet. */
 export const HEALTH_MIN_AGE = 18
 
-const healthConsentSchema = z.object({
+export const healthConsentSchema = z.object({
   category: z.enum(HEALTH_CATEGORIES),
   /** Null = nie erteilt. */
   grantedAt: isoDate.nullable().default(null),
@@ -1306,7 +1345,19 @@ const healthConsentSchema = z.object({
   withdrawnAt: isoDate.nullable().default(null),
   /** Welche Fassung des Textes angenommen wurde. */
   version: z.string().max(20).default(''),
+  /**
+   * Jede Zusage und jeder Widerruf, den dieses Gerät kennt, mit Kennung
+   * (`domain/healthConsent.ts`). `knew`: Widerrufe, von denen die Zusage wusste.
+   * `doubts`: warum sonst unklar ist, ob sie gilt. Die Felder oben sagen
+   * dasselbe für ältere Fassungen; fehlen die Listen, gilt, was dort steht.
+   */
+  grants: z
+    .array(z.object({ at: isoDate, version: z.string().max(20).default(''), knew: z.array(z.string()).default([]), doubts: z.array(z.string()).default([]) }))
+    .optional(),
+  withdrawals: z.array(z.object({ at: isoDate, grants: z.array(z.string()).default([]) })).optional(),
 })
+/** Unter welcher Zusage ein Eintrag entstand: die Kennung aus `consents[].grants`. Fehlt sie, stammt er aus einer älteren Fassung. */
+const underGrant = z.string().max(40).optional().catch(undefined)
 
 /** Phase des Zyklus — Selbstangabe, nie berechnet und nie vorhergesagt. */
 export const CYCLE_PHASES = ['menstruation', 'follicular', 'ovulation', 'luteal', 'unknown'] as const
@@ -1336,6 +1387,7 @@ const labEntrySchema = z.object({
   cyclePhase: z.enum(CYCLE_PHASES).nullable().default(null),
   infection: z.boolean().nullable().default(null),
   note: z.string().max(400).default(''),
+  grant: underGrant,
   createdAt: isoDate,
   updatedAt: isoDate,
 })
@@ -1363,6 +1415,7 @@ const symptomEntrySchema = z.object({
     .max(SYMPTOM_KEYS.length)
     .default([]),
   note: z.string().max(400).default(''),
+  grant: underGrant,
   createdAt: isoDate,
   updatedAt: isoDate,
 })
@@ -1374,6 +1427,7 @@ const cycleEntrySchema = z.object({
   /** Blutungsstaerke 0–3, Selbstangabe. */
   bleeding: z.number().int().min(0).max(3).nullable().default(null),
   note: z.string().max(400).default(''),
+  grant: underGrant,
   createdAt: isoDate,
   updatedAt: isoDate,
 })
@@ -1390,6 +1444,7 @@ const selfImageEntrySchema = z.object({
   bodyImage: z.number().int().min(1).max(10).nullable().default(null),
   libido: z.number().int().min(1).max(10).nullable().default(null),
   note: z.string().max(400).default(''),
+  grant: underGrant,
   createdAt: isoDate,
   updatedAt: isoDate,
 })
@@ -1407,6 +1462,7 @@ const medEntrySchema = z.object({
   from: dayString,
   to: dayString.nullable().default(null),
   note: z.string().max(400).default(''),
+  grant: underGrant,
   createdAt: isoDate,
   updatedAt: isoDate,
 })
@@ -1454,6 +1510,7 @@ const photoEntrySchema = z.object({
   pose: z.enum(PHOTO_POSES).default('frontRelaxed'),
   dataUrl: z.string().min(1).max(MAX_HEALTH_PHOTO_CHARS),
   note: z.string().max(400).default(''),
+  grant: underGrant,
   createdAt: isoDate,
   updatedAt: isoDate,
 })
@@ -1684,6 +1741,7 @@ const jumpSummarySchema = z.object({
   warnings: z.array(z.string().max(40)).max(20).default([]),
 })
 const motionEntryBase = {
+  eintrag: stampSchema,
   id: z.string().min(1),
   /** Zeitpunkt der Auswertung. */
   measuredAt: isoDate,
@@ -1708,6 +1766,7 @@ const motionEntrySchema = z.discriminatedUnion('kind', [
 const calibrationTable = <T extends z.ZodTypeAny>(value: T) =>
   z.record(z.string().max(60), value).refine((o) => Object.keys(o).length <= CALIBRATION_KEYS_MAX, { message: `höchstens ${CALIBRATION_KEYS_MAX} Einträge` })
 const calibrationSchema = z.object({
+  eintrag: stampSchema,
   v: z.literal(1),
   id: z.string().min(1).max(60),
   createdAt: isoDate,
@@ -1732,6 +1791,7 @@ const calibrationSchema = z.object({
  */
 const referenceStatSchema = z.object({ mean: finite, u: finite.min(0) })
 const referenceRepsSchema = z.object({
+  eintrag: stampSchema,
   v: z.literal(1),
   id: z.string().min(1).max(60),
   createdAt: isoDate,
@@ -1783,6 +1843,8 @@ const deletionMarkSchema = z.object({
 const deletionsSchema = z.array(deletionMarkSchema).max(5000)
 
 const athleteSchema = z.object({
+  /** Für die Angaben am Athleten selbst; Profil, Körperwerte und Pläne tragen ihre eigenen. */
+  eintrag: stampsSchema,
   id: z.string().min(1),
   name: z.string().max(120).default(''),
   /** Das Eigenprofil des Geräts — zählt in keiner Teamzahl, solange es namenlos ist. */
@@ -1798,6 +1860,8 @@ const athleteSchema = z.object({
   observations: z.array(observationSchema).default([]),
   /** Tagebuch, ein Eintrag je Tag. Zeitlich sortiert wird beim Lesen, nie beim Schreiben. */
   diary: z.array(diaryEntrySchema).default([]),
+  /** Dieselben Tage mit ihren Listen, je Tag. Verlässt das Gerät nur in den Zeilen des Tagebuchs. */
+  tage: daysSchema.nullable().default(null),
   /** Freiwillige Tagebuchfelder, die dieser Athlet eingeschaltet hat. */
   diaryFields: z.array(diaryFieldSchema).default([]),
   /** Importierte Aktivitäten (Strava, Garmin …) für den Bereich «Läufe». Nur auf dem Gerät. */
@@ -1876,6 +1940,10 @@ const athleteSchema = z.object({
   /** Löschmarken der Einträge dieses Athleten (ab Version 51). */
   deletions: deletionsSchema.default([]),
   createdAt: isoDate,
+  /** Weitere Anlagezeitpunkte derselben Person aus zusammengeführten Geräten (ab Version 57, `domain/birth.ts`). Fehlt, solange es nur einen gibt. */
+  origins: z.array(isoDate).optional(),
+  /** Personenkennung, wie sie am Server steht (ab Version 58, `domain/birth.ts`). Fehlt, bis die Person im Konto ist, und bei Zeilen von früher. */
+  uid: z.string().min(1).max(80).optional().catch(undefined),
 })
 
 export const storedDataSchema = z.object({
@@ -2698,7 +2766,63 @@ export const MIGRATIONS: Migration[] = [
     // Das Feld ist optional; bestehende Sätze bleiben, wie sie sind.
     run: (data: any) => ({ ...data, version: 52 }),
   },
+  {
+    from: 52,
+    to: 53,
+    describe: 'Einwilligungen der Gesundheitsschicht mit Kennung je Zusage: die Listen entstehen aus den bisherigen zwei Zeitpunkten (domain/healthConsent.ts)',
+    run: (data: any) => ({
+      ...data,
+      version: 53,
+      athletes: (data.athletes ?? []).map((athlete: any) => (Array.isArray(athlete?.health?.consents) ? { ...athlete, health: { ...athlete.health, consents: athlete.health.consents.map((c: any) => regranted(athlete.health, c)) } } : athlete)),
+    }),
+  },
+  {
+    from: 53,
+    to: 54,
+    describe: 'Tagesregel: Platz für die Listen je Tag. Sie entstehen beim ersten Vergleich mit dem Konto, nicht hier (domain/syncDays.ts)',
+    run: (data: any) => ({ ...data, version: 54, athletes: (data.athletes ?? []).map((athlete: any) => ({ ...athlete, tage: athlete?.tage ?? null })) }),
+  },
+  {
+    from: 54,
+    to: 55,
+    describe: 'Kennung je Eintrag an Körperwerten, Profil, Athlet und Plänen. Bestehendes trägt keine und bleibt, wie es ist (domain/entryStamps.ts)',
+    run: (data: any) => ({ ...data, version: 55 }),
+  },
+  {
+    from: 55,
+    to: 56,
+    describe: 'Eine Kennung je Messergebnis, Einheit, Termin und allem Übrigen, das als Ganzes verglichen wird. Bestehendes trägt keine und bleibt, wie es ist (domain/entryStamps.ts)',
+    run: (data: any) => ({ ...data, version: 56 }),
+  },
+  {
+    from: 56,
+    to: 57,
+    describe: 'Eine Person behält alle Anlagezeitpunkte ihrer zusammengeführten Geräte (domain/birth.ts)',
+    // Das Feld ist optional; bestehende Personen haben den einen, den sie tragen.
+    run: (data: any) => ({ ...data, version: 57 }),
+  },
+  {
+    from: 57,
+    to: 58,
+    describe: 'Eine Person trägt ihre feste Kennung vom Server (domain/birth.ts)',
+    // Bestehende bekommen hier keine: Welche es ist, weiss nur das Konto. Sie kommt mit dem nächsten Abgleich.
+    run: (data: any) => ({ ...data, version: 58 }),
+  },
 ]
+
+/**
+ * Stand der Widerruf VOR der Einwilligung und gibt es Einträge, dann galt sie:
+ * das Löschen beim Widerruf hatte die Liste geleert, erfasst wurde danach. Ab
+ * 53 sagt das die Schreibweise von `withdrawnAt`. Ohne Einträge bleibt offen, ob
+ * nur die Uhr nachging: das ist dann unklar, und es wird gefragt.
+ */
+function regranted(health: any, c: any): unknown {
+  const list = health[({ lab: 'labs', symptoms: 'symptoms', cycle: 'cycle', selfImage: 'selfImage', meds: 'meds', photos: 'photos' } as Record<string, string>)[c?.category] ?? '']
+  // Mehr als drei Stellen schrieb schon die neue Fassung: dort steht es richtig.
+  const ms = (at: unknown) => (typeof at === 'string' ? Date.parse(at.replace(/(\.\d{3})\d+Z$/, '$1Z')) : NaN)
+  const again = !/\.\d{4,}Z$/.test(String(c?.withdrawnAt)) && ms(c?.grantedAt) > ms(c?.withdrawnAt)
+  return again && Array.isArray(list) && list.length > 0 ? { ...c, withdrawnAt: new Date(ms(c.withdrawnAt)).toISOString().replace('Z', '000000Z') } : c
+}
 
 /** Was der Änderungsnachweis als gelöscht führt und was nicht wieder da ist. */
 function deletionsFromAudit(athlete: any): unknown[] {
@@ -2776,6 +2900,7 @@ export function emptyAthlete(id = 'athlete-1'): ValidatedAthlete {
     results: [],
     observations: [],
     diary: [],
+    tage: {},
     diaryFields: [],
     workouts: [],
     trainingBlocks: [],
@@ -2848,6 +2973,9 @@ export function parseStoredData(raw: unknown): ParseOutcome {
     }
   }
 
+  // Im Gerätespeicher stehen die Listen der Tagesregel kurz (`dayPack.ts`).
+  working = { ...working, athletes: unpackAthletes(working.athletes) }
+
   // Bewegungsdaten an Trainingssätzen (ab Version 49) vorab prüfen: eine
   // beschädigte Zusammenfassung kommt mit Rohwert in den Bericht und fällt
   // allein weg, statt das ganze Training mitzunehmen.
@@ -2876,10 +3004,17 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   // weder dessen übrige Historie noch die der anderen Kunden kosten.
   const rawAthletes: unknown[] = Array.isArray(source.athletes) ? source.athletes : []
   const athletes: ValidatedAthlete[] = []
+  /** Personen, deren Kennung nicht zu lesen war und die eine neue bekommen. */
+  const renamed: string[] = []
 
   for (const [index, raw] of rawAthletes.entries()) {
     const entry: Record<string, unknown> = isPlainObject(raw) ? raw : {}
-    const id = typeof entry.id === 'string' && entry.id ? entry.id : `athlete-${index + 1}`
+    const readable = typeof entry.id === 'string' && entry.id !== ''
+    const id = readable ? (entry.id as string) : `athlete-${index + 1}`
+    if (!readable) {
+      renamed.push(id)
+      reject(report, 'athlete', id, 'id_unreadable', { id: entry.id ?? null })
+    }
     const fields: Record<string, unknown> = { id }
     for (const [key, field] of Object.entries(athleteSchema.shape) as [string, z.ZodTypeAny][]) {
       if (key === 'id' || !(key in entry)) continue
@@ -2905,10 +3040,14 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   // Athlet als eine App, die auf einer weissen Seite stehen bleibt.
   if (athletes.length === 0) athletes.push(emptyAthlete())
 
+  // Passt die gewählte Kennung zu niemandem und war genau eine unlesbar, dann war es
+  // diese Person. Sonst stünde still die erste der Liste da.
   const activeId =
     typeof source.activeAthleteId === 'string' && athletes.some((a) => a.id === source.activeAthleteId)
       ? source.activeAthleteId
-      : athletes[0].id
+      : renamed.length === 1
+        ? renamed[0]
+        : athletes[0].id
 
   // Die übrigen Felder des Bestands (Testtage, Branding, Rolle, Exportdatum)
   // auf dieselbe Weise; fällt eines ganz aus, gilt seine Vorgabe.

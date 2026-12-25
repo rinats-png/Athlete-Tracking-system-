@@ -1,18 +1,25 @@
 import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
+import { updateNow } from '@/lib/pwaUpdate'
+import { remindLater, resting } from '@/lib/supabase/remindLater'
+import { readSyncState } from '@/lib/supabase/syncState'
 import type { SyncAttention } from './useAutoSync'
 
 /**
  * Was der automatische Abgleich nicht allein lösen kann — als schmale Zeile
  * über dem Inhalt: abgelaufene Anmeldung, fremder Bestand, zwei Fassungen
- * desselben Eintrags, zwei laufende Pläne, oder etwas im Konto, das diese App
- * nicht lesen kann. Alles andere (kein Netz, Server kurz weg) holt der
+ * desselben Eintrags, zwei laufende Pläne, ein voller Gerätespeicher, oder
+ * etwas im Konto, das diese App nicht lesen kann, oder eine App-Fassung, die der
+ * Server nicht mehr annimmt. Alles andere (kein Netz, Server kurz weg) holt der
  * Abgleich von selbst nach.
  */
 export function SyncAttentionNotice({ attention }: { attention: SyncAttention }) {
   const { t } = useTranslation()
-  if (!attention) return null
+  const [updating, setUpdating] = useState(false)
+  const [, setLater] = useState(0)
+  if (!attention || (attention === 'conflict' && resting(readSyncState().conflicts))) return null
 
   const signInAgain = async () => {
     const [{ signOut }, { clearAccount }] = await Promise.all([
@@ -37,6 +44,19 @@ export function SyncAttentionNotice({ attention }: { attention: SyncAttention })
         <Button type="button" size="sm" variant="outline" onClick={() => void signInAgain()}>
           {t('syncAttention.signIn')}
         </Button>
+      ) : attention === 'updateRequired' ? (
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={updating}
+          onClick={() => {
+            setUpdating(true)
+            void updateNow()
+          }}
+        >
+          {t(updating ? 'syncAttention.updating' : 'syncAttention.update')}
+        </Button>
       ) : (
         <Link
           to={attention === 'plans' ? '/plan' : '/profil#sync'}
@@ -44,6 +64,20 @@ export function SyncAttentionNotice({ attention }: { attention: SyncAttention })
         >
           {t(attention === 'plans' ? 'syncAttention.openPlans' : 'syncAttention.open')}
         </Link>
+      )}
+      {attention === 'conflict' && (
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          data-testid="sync-later"
+          onClick={() => {
+            remindLater(readSyncState().conflicts)
+            setLater((n) => n + 1)
+          }}
+        >
+          {t('syncAttention.later')}
+        </Button>
       )}
     </div>
   )

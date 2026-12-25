@@ -1,7 +1,7 @@
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
 import { incomparableReason, notAborted, protocolKey, sameProtocol } from '@/domain/protocolMatch'
-import { sameDevice } from '@/domain/reactionTime'
+import { sameDevice } from '@/domain/sameDevice'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { resultDay } from '@/domain/diary'
 import { studentT975, studentT975At } from '@/domain/studentT'

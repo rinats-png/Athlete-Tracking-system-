@@ -25,6 +25,8 @@ const useOnline = () => {
     const off = () => setOnline(false)
     window.addEventListener('online', on)
     window.addEventListener('offline', off)
+    // Was zwischen dem ersten Zeichnen und hier geschah, meldet kein Ereignis mehr.
+    setOnline(navigator.onLine !== false)
     return () => {
       window.removeEventListener('online', on)
       window.removeEventListener('offline', off)
@@ -35,7 +37,7 @@ const useOnline = () => {
 
 export function CalendarFeedPanel({ block }: { block: StoredTrainingBlock | null }) {
   const { t } = useTranslation()
-  const { mode } = useAppData()
+  const { mode, foreign } = useAppData()
   const online = useOnline()
   const [local, setLocal] = useState(readFeedLocal)
   const [busy, setBusy] = useState(false)
@@ -45,6 +47,8 @@ export function CalendarFeedPanel({ block }: { block: StoredTrainingBlock | null
 
   const canAccount = mode !== 'demo' && isSupabaseConfigured() && hasStoredSession()
   const usable = canAccount && online
+  // Der Plan eines anderen Kontos geht nicht in das Abo des angemeldeten; beenden lässt sich das eigene trotzdem.
+  const mine = usable && !foreign
 
   useEffect(() => {
     const bump = () => setLocal(readFeedLocal())
@@ -55,8 +59,9 @@ export function CalendarFeedPanel({ block }: { block: StoredTrainingBlock | null
   // Beim Öffnen des Plankalenders: nachführen (gedrosselt) oder nachsehen, ob es auf dem Server ein Abo gibt.
   useEffect(() => {
     if (!usable) return
-    if (readFeedLocal().active) void refreshCalendarFeed(block, t).catch(() => undefined)
-    else void feedServerStatus().catch(() => undefined)
+    if (readFeedLocal().active) {
+      if (mine) void refreshCalendarFeed(block, t).catch(() => undefined)
+    } else void feedServerStatus().catch(() => undefined)
     // Nur beim Öffnen; Planänderungen führt `useCalendarFeedRefresh` nach.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [usable])
@@ -85,7 +90,7 @@ export function CalendarFeedPanel({ block }: { block: StoredTrainingBlock | null
     updateFeedLocal((p) => ({ ...p, titles }))
     setLocal(readFeedLocal())
     // Gleich übertragen, damit der Kalender beim nächsten Laden die Wahl schon hat.
-    if (usable && readFeedLocal().active) void refreshCalendarFeed(block, t).catch(() => undefined)
+    if (mine && readFeedLocal().active) void refreshCalendarFeed(block, t).catch(() => undefined)
   }
   const copy = async () => {
     if (!urls) return
@@ -121,7 +126,7 @@ export function CalendarFeedPanel({ block }: { block: StoredTrainingBlock | null
         {canAccount && !online && <p className="text-[13px]" data-testid="cal-feed-offline">{t('calFeed.offline')}</p>}
 
         {!active && (
-          <button type="button" onClick={() => void enable()} disabled={!usable || busy} data-testid="cal-feed-enable" className={cn(btn, 'border-accent bg-accent font-semibold text-accent-ink')}>
+          <button type="button" onClick={() => void enable()} disabled={!mine || busy} data-testid="cal-feed-enable" className={cn(btn, 'border-accent bg-accent font-semibold text-accent-ink')}>
             <CalendarSync size={16} aria-hidden />
             {t('calFeed.enable')}
           </button>
@@ -158,13 +163,13 @@ export function CalendarFeedPanel({ block }: { block: StoredTrainingBlock | null
               <div className="space-y-2 rounded-md border border-warning p-3" data-testid={`cal-feed-confirm-${confirm}`}>
                 <p className="text-[13px]">{t(confirm === 'renew' ? 'calFeed.renewConfirm' : 'calFeed.stopConfirm')}</p>
                 <div className="flex flex-wrap gap-2">
-                  <button type="button" onClick={() => void (confirm === 'renew' ? enable() : stop())} disabled={!usable || busy} data-testid="cal-feed-confirm-yes" className={cn(btn, 'border-accent bg-accent font-semibold text-accent-ink')}>{t(confirm === 'renew' ? 'calFeed.renew' : 'calFeed.stop')}</button>
+                  <button type="button" onClick={() => void (confirm === 'renew' ? enable() : stop())} disabled={!(confirm === 'renew' ? mine : usable) || busy} data-testid="cal-feed-confirm-yes" className={cn(btn, 'border-accent bg-accent font-semibold text-accent-ink')}>{t(confirm === 'renew' ? 'calFeed.renew' : 'calFeed.stop')}</button>
                   <button type="button" onClick={() => setConfirm(null)} data-testid="cal-feed-confirm-no" className="min-h-11 px-3 text-[13px] text-ink-secondary underline underline-offset-2">{t('calFeed.cancel')}</button>
                 </div>
               </div>
             ) : (
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => setConfirm('renew')} disabled={!usable || busy} data-testid="cal-feed-renew" className={cn(btn, 'border-line')}>
+                <button type="button" onClick={() => setConfirm('renew')} disabled={!mine || busy} data-testid="cal-feed-renew" className={cn(btn, 'border-line')}>
                   <RefreshCw size={16} aria-hidden />
                   {t('calFeed.renew')}
                 </button>

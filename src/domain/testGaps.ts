@@ -4,7 +4,7 @@ import { incomparableReason } from '@/domain/protocolMatch'
 import { comparableResults, missingForError } from '@/domain/change'
 import { publishedErrorFor } from '@/domain/performanceAssessment'
 import { selectForResult, type RatingContext } from '@/domain/referenceSelection'
-import { sameDevice } from '@/domain/reactionTime'
+import { sameDevice } from '@/domain/sameDevice'
 import { daysSince, localDay } from '@/domain/diary'
 import type { StoredResult } from '@/lib/store/localStore'
 

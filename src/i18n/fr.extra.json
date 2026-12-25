@@ -786,7 +786,9 @@
       "people_one": "{{count}} personne",
       "people_other": "{{count}} personnes",
       "mixedAxes": "La sélection réunit des sports différents : la comparaison porte sur les axes généraux."
-    }
+    },
+    "deleteTeamOwner": "Tu peux supprimer définitivement des personnes dans la gestion de l’équipe, plus bas.",
+    "deleteTeamMember": "Seul le propriétaire peut supprimer des personnes de l’équipe, dans la gestion de l’équipe. Ici, tu peux les archiver."
   },
   "profile": {
     "title": "Profil",
@@ -815,7 +817,6 @@
     "export": "Exporter",
     "import": "Importer",
     "importFailed": "Le fichier n'a pas pu être lu.",
-    "loadDemo": "Charger les données de démo",
     "reset": "Supprimer toutes les données",
     "resetWhat": "Les mesures, les profils et les réglages disparaissent de cet appareil. Sauvegarde d'abord ce que tu veux garder.",
     "resetConfirm": "Vraiment tout supprimer ?",
@@ -1404,7 +1405,18 @@
       "withdraw": "Retirer",
       "confirm": "Cela supprime définitivement {{count}} entrées de cette catégorie. Un export préalable est ta seule copie.",
       "confirmYes": "Retirer et supprimer",
-      "local": "Ces données restent sur ton appareil. Elles ne rejoignent la copie de sécurité que chiffrées de bout en bout avec ta phrase — sans la phrase, rien ne quitte cet appareil. Ton export les contient intégralement."
+      "local": "Ces données restent sur ton appareil. Elles ne rejoignent la copie de sécurité que chiffrées de bout en bout avec ta phrase — sans la phrase, rien ne quitte cet appareil. Ton export les contient intégralement.",
+      "open": {
+        "state": "On ne sait pas s’il est encore valable",
+        "question": "L’application ne sait pas si ce consentement est encore valable : il y a eu un retrait sur un autre appareil, une nouvelle phrase, des données venant d’un fichier, ou ses entrées manquent sur cet appareil. Tant que tu ne l’as pas dit, rien n’est affiché, transmis ni partagé.",
+        "count": "{{category}}, entrées concernées sur cet appareil : {{count}}. « Non » les supprime définitivement.",
+        "none": "Il n’y a pas d’entrées correspondantes sur cet appareil.",
+        "keep": "Oui, il est valable",
+        "drop": "Non, supprimer",
+        "no": "Non",
+        "missing_one": "Ton compte contient encore {{count}} entrée correspondante qui manque ici. « Non » la supprime définitivement.",
+        "missing_other": "Ton compte contient encore {{count}} entrées correspondantes qui manquent ici. « Non » les supprime définitivement."
+      }
     },
     "categories": {
       "lab": "Valeurs de laboratoire",
@@ -1576,6 +1588,20 @@
       "metabolic": "Métabolisme",
       "muscle": "Muscle, foie, rein"
     },
+    "self": {
+      "title": "Quelle fiche de l'équipe est la tienne ?",
+      "body": "Cela détermine à qui vos données de santé et vos retraits sont attribués. Vous ne pourrez pas modifier la réponse vous-même ensuite, seulement signaler qu’elle est fausse. En cas de doute, laissez la question ouverte et clarifiez-la dans l’équipe.",
+      "since": "créée le {{date}}",
+      "nobody": "Aucune de ces fiches",
+      "confirm": "Enregistrer la réponse",
+      "failed": "Cela n'a pas fonctionné : le serveur était injoignable, ou cette fiche appartient déjà à quelqu'un d'autre. Rien n'a été rattaché.",
+      "is": "Ta fiche dans l'équipe : {{name}}",
+      "isNobody": "Il n'y a pas de fiche pour toi dans l'équipe.",
+      "wrong": "C'est faux",
+      "wrongHint": "Si c’est faux, KYDON suspend la synchronisation de vos données de santé sur cet appareil. Seul l’exploitant peut corriger, après avoir vérifié votre identité. Rien n’est perdu sur cet appareil.",
+      "disputed": "Vous avez indiqué que c’est faux. La synchronisation de vos données de santé est suspendue sur cet appareil : rien n’est envoyé, récupéré ni supprimé, et les retraits attendent aussi.",
+      "right": "C’est finalement correct"
+    },
     "key": {
       "title": "Clé et seconde copie",
       "subtitle": "Chiffré de bout en bout — l'exploitant ne peut pas lire ces données",
@@ -1594,6 +1620,8 @@
       "phraseInput": "Phrase",
       "unlock": "Déverrouiller",
       "wrongPhrase": "Cette phrase ne correspond pas à cette copie.",
+      "personWaits": "Pour au moins une personne, ton compte n’accepte pas de données de santé, car cette personne n’y existe pas. Rien n’est perdu sur cet appareil. Les autres personnes sont synchronisées.",
+      "selfUnknown": "Dans l'équipe, impossible de savoir avec certitude quelle fiche est la tienne. La synchronisation de tes données de santé est donc en pause : rien n'est envoyé, récupéré ni supprimé, et les retraits de consentement attendent aussi. Rien n'est perdu sur cet appareil. KYDON vérifie à nouveau à chaque synchronisation.",
       "unlocked": "Déverrouillé. Les données de santé sont synchronisées chiffrées.",
       "unlockedHint": "Le serveur voit un identifiant, un horodatage et un bloc chiffré. Aucune catégorie, aucune date, aucune valeur.",
       "syncNow": "Synchroniser",
@@ -1607,7 +1635,14 @@
       "drop": "Supprimer la seconde copie",
       "dropConfirm": "La seconde copie chiffrée est entièrement retirée du serveur, avec le sel et la valeur de contrôle. Tes données sur cet appareil restent intactes.",
       "dropYes": "Supprimer du serveur",
-      "failed": "Cela n'a pas fonctionné. Réessaie."
+      "failed": "Cela n'a pas fonctionné. Réessaie.",
+      "kept_one": "Synchronisation incomplète : une copie attend ta décision (Profil, Synchronisation)",
+      "kept_other": "Synchronisation incomplète : {{count}} copies attendent ta décision (Profil, Synchronisation)",
+      "withdrawn": "Copie sur le serveur révoquée le {{date}}. Depuis, le serveur n’accepte plus rien d’aucun appareil. Vos données sur cet appareil restent.",
+      "withdrawnEmpty": "Confirmé par le serveur : il n’y reste rien.",
+      "withdrawnLeft": "Entrées ou partages encore sur le serveur : {{count}}",
+      "allow": "Consentir à nouveau et autoriser la copie",
+      "withdrawnMarkers": "Des entrées supprimées auparavant, le serveur ne garde qu’un identifiant sans contenu, pour qu’elles ne réapparaissent pas : {{count}}"
     },
     "poses": {
       "frontRelaxed": "Face, détendu",
@@ -1641,7 +1676,7 @@
     "share": {
       "title": "Partage avec un entraîneur",
       "subtitle": "Par catégorie, une à une, révocable à tout moment.",
-      "intro": "Un partage est une copie de l’état du jour, chiffrée pour cet entraîneur précis. Les nouvelles entrées ne lui parviennent qu’après actualisation.",
+      "intro": "Un partage est une copie de l’état du jour, chiffrée pour cet entraîneur précis. Les nouvelles entrées ne lui parviennent qu’après actualisation. Si tu supprimes une entrée, elle disparaît aussi de la copie.",
       "checking": "Vérification …",
       "locked": "Saisis d’abord ta phrase. Sans elle, l’app ne peut rien chiffrer qu’un autre pourrait ouvrir.",
       "noCoach": "Aucun compte entraîneur lié. Un partage ne va qu’à quelqu’un avec qui tu es lié.",
@@ -1661,8 +1696,16 @@
         "not_signed_in": "Non connecté.",
         "no_envelope": "Ta paire de clés n’a pas pu être créée.",
         "no_coach_key": "La clé de cet entraîneur est inaccessible.",
-        "failed": "Cela n’a pas fonctionné."
-      }
+        "failed": "Cela n’a pas fonctionné.",
+        "changed": "Le consentement pour cette catégorie a changé, peut-être sur un autre appareil. Rien n’a été partagé."
+      },
+      "someCoach": "un compte entraîneur",
+      "ended": "{{category}} à {{coach}} : l’application a retiré ce partage, car on ne sait pas si le consentement correspondant est encore valable.",
+      "endedEntry": "{{category}} à {{coach}} : tu as supprimé une entrée. L’application n’a pas pu la retirer seule de la copie et a donc retiré tout le partage.",
+      "endedAgain": "Tu peux partager à nouveau.",
+      "endedSeen": "Compris",
+      "elsewhere": "Autres partages de ce compte",
+      "unknownPerson": "Personne absente de cet appareil"
     },
     "shared": {
       "eyebrow": "Espace entraîneur",
@@ -1675,6 +1718,34 @@
       "unreadable": "Ce partage appartient à une paire de clés antérieure et ne peut plus être ouvert. L’athlète doit le réaccorder.",
       "takenAt": "Copie du {{date}}",
       "reload": "Recharger"
+    },
+    "entries": {
+      "title": "Tes saisies",
+      "closed": "Tu peux toujours les consulter, les exporter et les supprimer.",
+      "open": "Consulter et supprimer des jours isolés."
+    },
+    "lost": {
+      "title_one": "{{count}} entrée se trouve sur cet appareil, mais plus dans le compte.",
+      "title_other": "{{count}} entrées se trouvent sur cet appareil, mais plus dans le compte.",
+      "why": "Tu as probablement supprimé cela sur un autre appareil il y a plus de 90 jours ; le compte ne garde pas la trace d'une suppression plus longtemps. Tant que tu n'as pas répondu, tout reste ici et ne va ni dans le compte ni dans un partage.",
+      "hint": "« Supprimer définitivement » efface les entrées cochées sur tous les appareils ; les autres restent et reviennent dans le compte.",
+      "alike": "{{count}} entrées se ressemblent ici et ne peuvent être sélectionnées qu'ensemble.",
+      "keep": "Conserver"
+    },
+    "missing": {
+      "title_one": "Il manque sur cet appareil {{count}} entrée qui se trouve encore dans ton compte.",
+      "title_other": "Il manque sur cet appareil {{count}} entrées qui se trouvent encore dans ton compte.",
+      "why": "Tu as peut-être supprimé quelque chose ici avant la mise à jour de l’application : la version précédente ne l’a pas signalé à ton compte. Tant que tu n’as pas répondu, tout reste dans ton compte, n’apparaît pas ici et n’est transmis à personne depuis cet appareil. « Supprimer définitivement » vaut pour tous les appareils. En cas de doute : restaure, puis supprime les entrées une par une.",
+      "unsure_one": "{{count}} entrée a été envoyée par un autre appareil après la dernière synchronisation ici. Elle est peut-être nouvelle et n’est donc pas cochée.",
+      "unsure_other": "{{count}} entrées ont été envoyées par un autre appareil après la dernière synchronisation ici. Elles sont peut-être nouvelles et ne sont donc pas cochées.",
+      "each": "Voir et choisir une par une",
+      "hint": "« Supprimer définitivement » supprime les entrées cochées sur tous les appareils ; les autres reviennent.",
+      "uploaded": "envoyée le {{date}}",
+      "alike": "{{count}} entrées se ressemblent ici. Elles ne sont donc pas cochées et ne peuvent être sélectionnées qu'ensemble. « Afficher le contenu » permet de les distinguer.",
+      "show": "Afficher le contenu",
+      "unread": "Le contenu ne peut pas être lu pour le moment.",
+      "restore": "Restaurer",
+      "drop": "Supprimer définitivement"
     }
   },
   "peak": {
@@ -1825,7 +1896,33 @@
     },
     "selfNotice": "Ton propre profil fait partie des données de l’équipe : les entraîneurs de l’équipe voient tes données de performance.",
     "selfConfirm": "Je veux partager cela.",
-    "selfCarry": "Si tu emportes tes données, l’équipe verra aussi ton propre profil."
+    "selfCarry": "Si tu emportes tes données, l’équipe verra aussi ton propre profil.",
+    "removeTitle": "Supprimer définitivement des personnes",
+    "removeHint": "Toi seul, en tant que propriétaire, peux supprimer des personnes des données de l’équipe. Pour masquer quelqu’un, l’archive suffit.",
+    "removePick": "Choisir une personne",
+    "deleted": {
+      "title": "Supprimé par des entraîneurs",
+      "hint": "Les entrées d’entraînement, résultats, tests et plans qu’un entraîneur supprime dans les données de l’équipe restent conservés {{count}} jours pour vous, le propriétaire. Les textes libres, photos et données de santé ne sont pas conservés : ils disparaissent immédiatement.",
+      "unread": "Impossible de vérifier s’il y a quelque chose ici.",
+      "retry": "Vérifier à nouveau",
+      "entry": "Entrée",
+      "dates": "Supprimé le {{from}}, conservé jusqu’au {{until}}",
+      "hidden": "Des données proches de la santé en font partie. Sans votre consentement, KYDON ne les affiche pas ici.",
+      "waits": "Cela appartient à une entrée elle-même supprimée. Récupérez-la d’abord.",
+      "restore": "Récupérer",
+      "restoreAll": "Tout récupérer",
+      "finalize": "Supprimer définitivement…",
+      "finalizeAll": "Tout supprimer définitivement…",
+      "ask": "Le contenu est supprimé immédiatement et ne pourra plus être récupéré.",
+      "askAll": "Tout ce que des entraîneurs ont supprimé pour cette personne est effacé immédiatement et ne pourra plus être récupéré.",
+      "restored": "Récupéré. Ce qui a été saisi entre-temps est inchangé.",
+      "finalized": "Supprimé définitivement.",
+      "none": "Il n’y avait plus rien ici. Rien n’a été modifié.",
+      "gone": "Cette personne est supprimée. La récupération n’est possible que si elle est de retour.",
+      "failed": "Pas de réponse claire du serveur. Vérifiez ce qui figure encore ci-dessous avant de réessayer.",
+      "more": "Autres, non affichés ici : {{count}}",
+      "pages": "Il y en a d’autres. Le reste apparaît dès que vous avez décidé ici."
+    }
   },
   "metric": {
     "algorithm": "Calcul : {{algorithm}} · version {{version}}",
@@ -3146,7 +3243,8 @@
       "no_time": "sans horodatage, la durée ne peut pas être déterminée",
       "out_of_range": "heure de début peu plausible (avant 2000 ou dans le futur)",
       "unsafe_xml": "contient des déclarations non lues pour des raisons de sécurité"
-    }
+    },
+    "notTaken": "Non repris. L’avis sur cette page indique ce qu’il en est advenu."
   },
   "more": {
     "eyebrow": "Plus",
@@ -4961,7 +5059,8 @@
       "offline_one": "Hors ligne : une modification attend sur cet appareil",
       "offline_other": "Hors ligne : {{count}} modifications attendent sur cet appareil",
       "conflicts_one": "Une entrée attend ta décision",
-      "conflicts_other": "{{count}} entrées attendent ta décision"
+      "conflicts_other": "{{count}} entrées attendent ta décision",
+      "removal": "Ton retrait n’est pas encore entièrement appliqué"
     },
     "unsent_one": "Le {{date}}, cet appareil est passé à d’autres données. Une entrée n’était pas encore synchronisée. Elle n’existe qu’ici : enregistre-la dans un fichier pour pouvoir l’importer dans les données précédentes.",
     "unsent_other": "Le {{date}}, cet appareil est passé à d’autres données. {{count}} entrées n’étaient pas encore synchronisées. Elles n’existent qu’ici : enregistre-les dans un fichier pour pouvoir les importer dans les données précédentes.",
@@ -4969,7 +5068,45 @@
     "unsentDrop": "Supprimer",
     "unsentAsk": "Vraiment supprimer ? C’est irréversible.",
     "unsentDropNow": "Supprimer définitivement",
-    "unsentFailed": "La copie enregistrée n’a pas pu être lue."
+    "unsentFailed": "La copie enregistrée n’a pas pu être lue.",
+    "unsentUnknown_one": "Cet appareil contenait une copie du {{date}} avec une entrée. On ne sait pas à quel compte elle appartient : elle n’a donc pas été reprise et n’est pas synchronisée. Si elle est à toi, enregistre-la dans un fichier et importe-la dans ton profil.",
+    "unsentUnknown_other": "Cet appareil contenait une copie du {{date}} avec {{count}} entrées. On ne sait pas à quel compte elle appartient : elle n’a donc pas été reprise et n’est pas synchronisée. Si elle est à toi, enregistre-la dans un fichier et importe-la dans ton profil.",
+    "foreign": {
+      "window": "Cette fenêtre est encore ouverte pour le compte précédent, alors qu’un autre compte est maintenant connecté. Son contenu est donc masqué. Une saisie commencée reste derrière et réapparaît dès que le compte précédent se reconnecte. Elle est perdue si tu touches « Recharger ».",
+      "signedOut": "La déconnexion a eu lieu dans une autre fenêtre. Le contenu est donc masqué ici. Une saisie commencée reste derrière et réapparaît dès que le même compte se reconnecte. Elle est perdue si tu touches « Recharger ».",
+      "begin": "Réessayer",
+      "beginHint": "Les autres données restent inchangées sur cet appareil et réapparaissent dès que leur compte se connecte.",
+      "copies": "Voir tes copies",
+      "reload": "Recharger",
+      "kept": "Non enregistré dans ces données. Ta saisie est conservée dans une copie sur cet appareil. Tu la trouveras dans ton profil, à la rubrique synchronisation.",
+      "lost": "Non enregistré, même pas dans une copie. Laisse cette page ouverte et note la valeur.",
+      "blocked": "Aucune modification : ces données appartiennent à un autre compte.",
+      "failed": "Cela n’a pas marché non plus. Rien n’a été modifié. Libère de la place sur l’appareil et réessaie.",
+      "accountStays": "Cet appareil contient aussi des données d’un autre compte. Elles y restent inchangées.",
+      "wipeTakes": "Cet appareil contient aussi des données d’un autre compte. Elles sont supprimées aussi, même ce qui n’est pas encore synchronisé."
+    },
+    "gone": {
+      "shown": "« {{name}} » ne fait plus partie de tes données, par exemple parce que cette personne a été supprimée sur un autre appareil. Ce que tu saisis encore ici n’est attribué à personne d’autre. C’est conservé dans une copie sur cet appareil.",
+      "unnamed": "Cette personne",
+      "absent": "La saisie pour {{names}} ne correspond plus à personne dans tes données.",
+      "unsure": "Impossible de savoir pour qui était cette saisie. Vérifie qui est sélectionné, touche « Continuer » et saisis-la de nouveau.",
+      "blocked": "Aucune modification : cette personne ne fait plus partie de tes données.",
+      "next": "Continuer avec {{name}}",
+      "go": "Continuer",
+      "unit": "La séance en cours a commencé avant l’arrivée des données de ton compte sur cet appareil. Vérifie qui est sélectionné et touche « Continuer » : elle appartiendra alors à cette personne."
+    },
+    "unsentStore": "Du {{date}} : des données de cet appareil qui n’étaient associées à aucun compte, entrées : {{count}}. Enregistre-les dans un fichier et importe dans ton profil ce qui t’appartient.",
+    "unsentEntered": "Saisi le {{date}}, alors que cet appareil ne pouvait rien enregistrer parce que ses données appartenaient à un autre compte. Entrées : {{count}}. Elles n’existent qu’ici : enregistre-les dans un fichier et importe-les dans tes propres données.",
+    "unsentGone": "Saisi le {{date}} pour une personne qui ne faisait plus partie de tes données. Entrées : {{count}}. Elles n’existent qu’ici : enregistre-les dans un fichier et importe-les dans ton profil si tu veux les garder.",
+    "unsentHealth": "Le {{date}}, la synchronisation a constaté que deux appareils avaient modifié différemment la même entrée de santé. Jour de l’entrée : {{days}}. Tu vois la version de cet appareil ; l’autre n’existe qu’ici. Compare-les, ajoute ce qui manque, puis supprime la copie.",
+    "removalOpen": "Ton compte peut encore contenir des données liées à la santé. KYDON les supprime à la prochaine synchronisation et réessaie jusqu’à ce que le serveur le confirme.",
+    "consentOverruled": "Ton accord donné sur cet appareil ne s’applique pas : il avait entre-temps été retiré dans ton compte. Les données restent sur cet appareil. Si tu veux donner ton accord, fais-le de nouveau ici.",
+    "removalTeam": "Ton propre compte peut encore contenir des données liées à la santé. KYDON les supprime dès que cet appareil travaille à nouveau avec tes propres données et non avec celles de ton équipe.",
+    "unsentDeleted_one": "{{name}} a été supprimé sur un autre appareil et retiré ici le {{date}}. Une entrée n’existait que sur cet appareil. Enregistre-la dans un fichier si tu veux la garder.",
+    "unsentDeleted_other": "{{name}} a été supprimé sur un autre appareil et retiré ici le {{date}}. {{count}} entrées n’existaient que sur cet appareil. Enregistre-les dans un fichier si tu veux les garder.",
+    "unsentFor": "Pour : {{names}}",
+    "unsentForMore_one": "Pour : {{names}} et une autre personne",
+    "unsentForMore_other": "Pour : {{names}} et {{count}} autres personnes"
   },
   "sensitiveConsent": {
     "title": "Synchroniser les données liées à la santé",
@@ -5000,7 +5137,9 @@
     "grant": "Consentir explicitement",
     "grantCoach": "Confirmer et synchroniser",
     "withdrawButton": "Retirer le consentement",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "proofEmpty": "Confirmé par le serveur : il n’en reste rien dans vos données.",
+    "proofLeft": "Encore sur le serveur : {{count}}. La prochaine synchronisation les retire."
   },
   "workout": {
     "running": "En cours · {{time}}",
@@ -5447,7 +5586,10 @@
       "close": "Fermer l’avis",
       "note": "Enregistrée automatiquement : terminée après 3 heures sans saisie, durée jusqu’à la dernière saisie.",
       "bodyPlanned": "Prévue pour plus de 3 heures : terminée seulement après la durée prévue plus 1 heure sans saisie et enregistrée dans le journal d’entraînement avec {{min}} min – le temps jusqu’à la durée prévue est supposé, à vérifier. L’effort manque – ajoute-le là-bas, la séance comptera alors dans la charge.",
-      "notePlanned": "Enregistrée automatiquement : prévue {{min}} min, terminée après la durée prévue plus 1 heure sans saisie ; temps jusqu’à la durée prévue supposé – à vérifier."
+      "notePlanned": "Enregistrée automatiquement : prévue {{min}} min, terminée après la durée prévue plus 1 heure sans saisie ; temps jusqu’à la durée prévue supposé – à vérifier.",
+      "emptyTitle": "Séance terminée : {{title}}",
+      "emptyBody": "Il n’y avait encore rien à enregistrer : aucune série et moins d’une minute.",
+      "deleted": "La personne pour laquelle elle a été commencée a été supprimée."
     },
     "say": {
       "restOver": "Fin du repos"
@@ -7599,15 +7741,44 @@
     "deleteConfirmBody": "Le compte, la copie sur le serveur et toutes les mesures seront supprimés. Les clients que vous suivez sans compte propre sont supprimés également ; ceux qui ont leur propre compte conservent leurs données. Cette étape est irréversible.",
     "deleteConfirm": "Supprimer définitivement",
     "deleteFailed": {
+      "subscriptionEnded": "Un abonnement en cours a déjà été résilié.",
       "not_configured": "Aucun service n’est configuré pour cette version ; il n’y a rien à supprimer sur un serveur.",
       "offline": "Pas de connexion. Veuillez réessayer plus tard.",
       "unauthorized": "La session a expiré. Reconnectez-vous puis réessayez.",
-      "failed": "La suppression a échoué. Rien n'a été supprimé."
+      "failed": "La suppression a échoué. Ton compte existe toujours. Réessaie.",
+      "billing": "Le service de paiement n’a pas permis de garantir qu’aucun abonnement ne continue. Rien n’a donc été supprimé et votre compte existe toujours. Réessayez plus tard.",
+      "partial": "Suppression partielle : vos données sur le serveur ont été retirées, votre compte de connexion existe encore. Ce qui a été synchronisé depuis s’y trouve à nouveau. Veuillez supprimer encore une fois.",
+      "partialSync": "La synchronisation est désactivée sur cet appareil. Sur chaque nouvel appareil aussi, vous devrez la réactiver vous-même.",
+      "partialBilling": "Suppression partielle : vos données sur le serveur ont été retirées, votre compte de connexion existe encore. Ce qui a été synchronisé depuis s’y trouve à nouveau. Veuillez supprimer encore une fois. Un abonnement n’a pas pu être résilié de façon sûre.",
+      "team": "Tu diriges une équipe avec d’autres membres, ton compte ne peut donc pas être supprimé ainsi. Retire d’abord les membres ou dissous l’équipe. Les athlètes des données de l’équipe sont supprimés avec ton compte.",
+      "uncertain": "La suppression a échoué. On ignore si une tentative précédente a déjà supprimé des données. Veuillez réessayer. La synchronisation est désactivée sur cet appareil ; vous pouvez la réactiver dans le profil.",
+      "uncertainBilling": "Un abonnement n’a pas pu être résilié de manière sûre. On ignore si une tentative précédente a déjà supprimé des données. Réessayez plus tard. La synchronisation est désactivée sur cet appareil ; vous pouvez la réactiver dans le profil."
     },
     "signedInAs": "Connecté en tant que {{name}}",
     "planChosen": "Offre choisie : {{plan}}",
     "planNone": "Aucune offre choisie pour l'instant.",
-    "signOutKeepsData": "Te déconnecter met fin à la connexion sur cet appareil. Tes mesures restent ici et sauvegardées dans ton compte — à ta prochaine connexion, tu reprends là où tu en étais.",
+    "signOutKeepsData": "Te déconnecter met fin à la connexion sur cet appareil. Tes mesures restent ici et sauvegardées dans ton compte — à ta prochaine connexion, tu reprends là où tu en étais. Si un autre compte se connecte entre-temps, l’app ne lui en montre rien.",
+    "owner": {
+      "title": "Ces données sont-elles à toi ?",
+      "what": "Cet appareil contient des données d’une version antérieure de KYDON. Rien n’indique à quel compte elles appartiennent.",
+      "until": "Tant que tu n’as pas répondu, KYDON n’en affiche et n’en transmet rien.",
+      "yes": "Oui, elles sont à moi",
+      "no": "Non, pas à moi",
+      "yesHint": "Avec « Oui », elles passent dans ton compte et y sont synchronisées si la synchronisation est activée. Ne réponds « Oui » que si tu es la dernière personne à avoir utilisé KYDON ici.",
+      "noHint": "Avec « Non », elles restent masquées sur cet appareil. Rien n’est supprimé. À chaque nouvelle connexion ici, KYDON repose la question, à toi aussi. Tu peux ainsi corriger un « Non » donné par erreur.",
+      "failed": "Cela n’a pas fonctionné. Rien n’a été supprimé. Libère de l’espace sur l’appareil et réessaie."
+    },
+    "leave": {
+      "title": "Des données restent sur cet appareil",
+      "pending_one": "{{count}} entrée n’est pas encore dans ton compte.",
+      "pending_other": "{{count}} entrées ne sont pas encore dans ton compte.",
+      "run": "Ta séance en cours n’est pas encore enregistrée.",
+      "health": "Les informations de santé ne sont dans ton compte que si tu les y as synchronisées de façon chiffrée.",
+      "copies": "Il y a aussi ici des copies avec des entrées qui ne figurent dans aucune donnée.",
+      "kept": "Tout cela reste sur cet appareil, et l’app ne le montre qu’à ton compte. L’envoi n’a lieu que lorsque tu te reconnectes ici.",
+      "sync": "Synchroniser d’abord",
+      "go": "Me déconnecter quand même"
+    },
     "backendNote": "KYDON a besoin d’un compte. La mesure se fait d’abord sur ton appareil, même hors ligne ; une fois connecté, tes données sont sauvegardées automatiquement sur des serveurs dans l’UE. Ce qui est déjà sur cet appareil est conservé.",
     "passwordRule": "Au moins {{count}} caractères.",
     "confirmTitle": "Confirme ton e-mail",
@@ -7626,7 +7797,8 @@
       "too_many_attempts": "Trop de tentatives échouées. Patientez un instant, puis réessayez.",
       "offline": "Pas de connexion. KYDON a besoin du réseau une fois pour la connexion — ensuite tu mesures aussi hors ligne.",
       "not_configured": "Aucun projet n'est configuré pour cet appareil.",
-      "unknown": "Cela n'a pas fonctionné. Réessaie plus tard."
+      "unknown": "Cela n'a pas fonctionné. Réessaie plus tard.",
+      "storage_full": "Le stockage de cette app est plein, la connexion ne peut pas être enregistrée. Tes données sur cet appareil sont toujours là. Ferme les autres fenêtres ouvertes de l’app et réessaie. N’efface pas les données du site : tes mesures ici seraient perdues aussi."
     },
     "recovery": {
       "title": "Nouveau mot de passe",
@@ -7635,6 +7807,27 @@
       "save": "Enregistrer le mot de passe",
       "expired": "Ce lien a expiré ou a déjà été utilisé. Demandes-en un nouveau via « Mot de passe oublié ? » sur l’écran de connexion.",
       "samePassword": "Le nouveau mot de passe doit être différent de l’ancien."
+    },
+    "deleteSubscription": "Un abonnement en cours prend fin immédiatement. La période déjà payée n’est pas remboursée au prorata.",
+    "deletionPending": {
+      "title": "Suppression inachevée",
+      "kept": "Votre compte existe toujours. D’après ce que l’application peut constater, vos données sont encore sur le serveur, mais le compte n’accepte rien de nouveau pour le moment. Tout reste sur cet appareil et vous pouvez continuer à mesurer. Un abonnement résilié pendant la suppression reste résilié.",
+      "gone": "Vos données sur le serveur sont supprimées, seule la connexion existe encore. Ce qui se trouve sur cet appareil est toujours là. Supprimez à nouveau pour retirer entièrement le compte, ou continuez à l’utiliser sans données sur le serveur.",
+      "syncOff": "La synchronisation automatique est désactivée. Après « Garder le compte », vous pouvez la réactiver vous-même dans votre profil.",
+      "retry": "Supprimer à nouveau",
+      "resume": "Garder le compte",
+      "resumeFailed": "Cela n’a pas fonctionné. Vérifiez la connexion et réessayez.",
+      "unclear": "Aucune réponse n’est arrivée. On ne sait pas si la suppression a eu lieu."
+    },
+    "syncAfterDelete": {
+      "warning": "Une suppression a été lancée pour ce compte ; vos données peuvent manquer sur le serveur. Si vous activez la synchronisation, ce qui se trouve sur cet appareil est renvoyé sur le serveur. Rien n’est retiré de l’appareil. Si vous vouliez tout supprimer, laissez-la désactivée.",
+      "confirm": "Activer et envoyer"
+    },
+    "deleteUnclear": {
+      "body": "L’application ne sait pas si ton compte est déjà supprimé : la réponse du serveur n’est pas arrivée. Réessaie ou reconnecte-toi. Si plus rien ne fonctionne, le compte n’existe probablement plus. Tu peux alors retirer de cet appareil tout ce qui lui appartient.",
+      "syncOff": "La synchronisation est désactivée sur cet appareil ; vous pouvez la réactiver dans le profil.",
+      "wipe": "Retirer les données de ce compte de l’appareil",
+      "warning": "Ce qui n’existe que sur cet appareil est ensuite définitivement perdu. Si le compte existe encore, il reste, et ta session est fermée ici."
     }
   },
   "nutrition": {
@@ -8369,5 +8562,68 @@
   },
   "year": {
     "noGainHeld": "Par rapport à la première mesure de l'année, aucun test évalué ne montre un changement au-delà de ta variation habituelle."
+  },
+  "push": {
+    "offer": "Le push est désactivé sur cet appareil depuis que tu t’y es déconnecté. Tu peux aussi l’activer plus tard sous « Rappels ».",
+    "offerLater": "Pas maintenant"
+  },
+  "wrongPerson": {
+    "title": "Personne dans le mauvais compte",
+    "intro": "Une personne figurant ici appartient à un autre compte ? Seul l’exploitant peut corriger, après avoir vérifié l’identité et l’autorisation. L’application ne déplace ni ne fusionne personne.",
+    "open": "Pas d’accès à l’autre compte ? Signaler",
+    "pauseHint": "Suspendez d’abord la synchronisation. Cet appareil ne modifie alors plus rien dans le compte jusqu’à ce que ce soit réglé. Rien n’est supprimé et vous pouvez continuer à mesurer.",
+    "pause": "Suspendre la synchronisation sur cet appareil",
+    "paused": "La synchronisation est désactivée sur cet appareil. La copie dans le compte reste telle quelle. Réactivez-la plus haut, dans la section de synchronisation, une fois la question réglée.",
+    "pick": "Choisir une personne",
+    "report": "Envoyez ces indications à l’exploitant. Elles ne contiennent ni nom ni donnée de santé. Il reviendra vers vous pour vérifier votre identité et votre autorisation.",
+    "subject": "Mauvaise attribution d’une personne",
+    "account": "Identifiant du compte : {{id}}",
+    "person": "Identifiant de la personne : {{id}}",
+    "copy": "Copier les indications",
+    "copied": "Copié.",
+    "mail": "Écrire un e-mail",
+    "contact": "Contact dans les mentions légales"
+  },
+  "personMove": {
+    "intro": "Si les deux comptes sont accessibles, demandez le transfert ici : le compte actuel donne un code, le bon compte dépose la demande. L’exploitant vérifie ensuite et décide. D’ici là, rien ne change.",
+    "offerTitle": "Céder depuis ce compte",
+    "pick": "Choisir une personne",
+    "health": "Les données de santé ne suivent pas. Après le transfert, la personne disparaît des appareils de ce compte : exportez d’abord ce que vous voulez garder.",
+    "dropHealth": "Supprimer en même temps les données de santé de cette personne sur le serveur. Sans cette case, le transfert s’arrête tant qu’il y en a.",
+    "offer": "Créer un code",
+    "codeHint": "Ne donnez le code qu’au bon compte. Il est valable une fois, jusqu’au {{date}}. Rien ne change tant que l’exploitant n’a pas décidé.",
+    "cancel": "Retirer l’offre",
+    "code": "Code de l’autre compte",
+    "look": "Voir",
+    "found": "« {{name}} », entrées d’entraînement : {{count}}. Ne demandez le transfert que si cette personne appartient à ce compte.",
+    "done": "Demandé : « {{name}} ». L’exploitant vérifie à présent. Rien n’a encore été transféré.",
+    "problem": {
+      "sync": "La synchronisation doit d’abord aboutir sans point ouvert. Rien n’a été modifié.",
+      "gone": "Cette personne n’y est plus. Rien n’a été modifié.",
+      "code": "Le code est faux, expiré ou déjà utilisé.",
+      "same": "C’est votre propre offre. Le code est destiné à l’autre compte.",
+      "team": "Vous travaillez dans les données d’une équipe. Seule une personne travaillant dans ses propres données peut faire la demande.",
+      "person": "La même personne est déjà ici. Rien n’est fusionné : décidez d’abord quelle fiche vaut.",
+      "health": "L’autre compte contient encore des données de santé de cette personne. Quelqu’un doit y décider de leur suppression.",
+      "held": "Dans l’autre compte, un point concernant cette personne reste à décider. Il faut d’abord le régler là-bas.",
+      "consent": "Des données proches de la santé font partie de cette personne, et ce compte n’a pas de consentement valable. Rien n’a été modifié.",
+      "place": "Aucune place libre ici. Réessayez.",
+      "unavailable": "Le serveur ne propose pas encore cette fonction. Rien n’a été modifié.",
+      "failed": "Pas de réponse claire du serveur. Synchronisez et vérifiez avant de réessayer."
+    },
+    "onlyHere": "Après le transfert, la personne n’existe plus que dans ce compte. S’il est supprimé, elle n’existe plus nulle part.",
+    "sensitive": "Des données proches de la santé font partie de cette personne. Vous ne pouvez faire la demande qu’en consentant pour ce compte.",
+    "requestTitle": "Demander pour ce compte",
+    "request": "Demander le transfert",
+    "status": "Transferts",
+    "someone": "Personne d’un autre compte",
+    "takeBack": "Retirer",
+    "state": {
+      "offered": "Code créé, valable jusqu’au {{date}}",
+      "waiting": "en attente de la vérification de l’exploitant, au plus tard le {{date}}",
+      "moved": "transférée",
+      "rejected": "refusé, rien n’a été modifié",
+      "expired": "expiré sans décision, rien n’a été modifié"
+    }
   }
 }

@@ -1,3 +1,5 @@
+import { birthsOf } from './birth'
+
 /**
  * Die laufende Einheit: was gerade trainiert wird, seit wann, mit welchen
  * Pausen — und genug Zustand, um nach Neuladen, Wegwischen oder einem
@@ -59,6 +61,12 @@ export interface ActiveWorkout {
    */
   user?: string
   /**
+   * Auf einem frischen Gerät begonnen, und dann kamen mehrere Personen an: für
+   * wen sie ist, hat noch niemand gesagt. Bis dahin darf jede gewählte Person
+   * sie weiterführen, gespeichert wird sie erst danach (`claimedWorkout`).
+   */
+  undecided?: true
+  /**
    * Die Plan-Einheit, aus der Lauf oder Rundenuhr gestartet wurden (gemischte
    * Einheit): sie ruht hier mit ihren Sätzen und kommt beim Speichern oder
    * Verwerfen zurück. Ihre Laufzeit zählt weiter. Nie tiefer als eine Stufe.
@@ -113,6 +121,7 @@ export function parseActiveWorkout(raw: unknown): ActiveWorkout | null {
     ...(num(o.lastActiveAt) ? { lastActiveAt: o.lastActiveAt } : {}),
     ...(validPlannedMin(o.plannedMin) ? { plannedMin: o.plannedMin } : {}),
     ...(typeof o.athleteId === 'string' && o.athleteId ? { athleteId: o.athleteId.slice(0, 80) } : {}),
+    ...(o.undecided === true ? { undecided: true as const } : {}),
     ...(typeof o.user === 'string' && o.user ? { user: o.user.slice(0, 80) } : {}),
     ...(typeof o.athleteCreatedAt === 'string' && o.athleteCreatedAt ? { athleteCreatedAt: o.athleteCreatedAt.slice(0, 40) } : {}),
     ...parentOf(o.parent),
@@ -128,22 +137,41 @@ function parentOf(raw: unknown): { parent?: ActiveWorkout } {
 /** Geplante Dauer in Minuten, 1..24 h. */
 /** Wem eine laufende Einheit oder eine gemerkte Meldung gehört. */
 export type Owned = { athleteId?: string; athleteCreatedAt?: string }
-export type Person = { id: string; createdAt: string }
+export type Person = { id: string; createdAt: string; origins?: string[] }
 
 /**
- * Dieselbe Person: Kennung UND Anlagezeitpunkt. Die Kennung allein genügt nicht
+ * Dieselbe Person: Kennung UND einer ihrer Anlagezeitpunkte (`birth.ts`). Die Kennung allein genügt nicht
  * (jeder frische Bestand heisst `athlete-1`). Ältere Einträge ohne
  * `athleteCreatedAt` gelten weiter nach der Kennung.
  */
-export const samePerson = (x: Owned, a: Person): boolean => x.athleteId === a.id && (!x.athleteCreatedAt || x.athleteCreatedAt === a.createdAt)
+export const samePerson = (x: Owned, a: Person): boolean => x.athleteId === a.id && (!x.athleteCreatedAt || birthsOf(a).includes(x.athleteCreatedAt))
 
 /** Die Person des Eintrags liegt gerade nicht vor (anderer Bestand): nichts von ihm geht an jemand anderen. */
 export const personAbsent = (x: Owned, athletes: Person[]): boolean => !!x.athleteCreatedAt && !athletes.some((a) => samePerson(x, a))
 
-/** Setzt der gewählte Athlet diese Einheit fort? Ohne Kennung oder mit einer, die es nicht mehr gibt (Abgleich): ja. */
-export const continuedBy = (w: Owned, athleteId: string | null | undefined, athletes: Person[]): boolean => !personAbsent(w, athletes) && (w.athleteId == null || w.athleteId === athleteId || !athletes.some((a) => a.id === w.athleteId))
+/**
+ * Setzt der gewählte Athlet diese Einheit fort? Ohne Kennung: ja, ebenso, solange offen ist, wem sie gehört.
+ * Gibt es ihre Person nicht mehr, führt sie niemand anderes weiter: sie wird gesichert (`useForgottenWorkout`).
+ */
+export const continuedBy = (w: Owned & { undecided?: true }, athleteId: string | null | undefined, athletes: Person[]): boolean => !personAbsent(w, athletes) && (w.athleteId == null || w.athleteId === athleteId || w.undecided === true)
 
 export const validPlannedMin = (v: unknown): v is number => num(v) && v >= 1 && v <= MAX_PLANNED_MIN
+
+/**
+ * Die Einheit nach einem Wechsel, den niemand an diesem Gerät wollte: was unter
+ * `from` lief, gehört `to`; `null`, wenn noch offen ist, wem. Unverändert, wenn
+ * nichts davon `from` gehört.
+ */
+export function claimedWorkout(w: ActiveWorkout, from: string, to: string | null): ActiveWorkout {
+  const one = (x: ActiveWorkout): ActiveWorkout => {
+    if (x.athleteId !== from || (to == null && x.undecided)) return x
+    // Der Anlagezeitpunkt gehört zur alten Person: bliebe er stehen, gälte die neue als abwesend (`personAbsent`).
+    const { undecided: _open, athleteCreatedAt: _since, ...rest } = x
+    return to == null ? { ...rest, undecided: true } : { ...rest, athleteId: to }
+  }
+  const [unit, parent] = [one(w), w.parent && one(w.parent)]
+  return unit === w && parent === w.parent ? w : { ...unit, ...(parent ? { parent } : {}) }
+}
 
 /** Laufzeit in Sekunden ohne Pausen. */
 export function workoutElapsedS(w: Pick<ActiveWorkout, 'startedAt' | 'pausedMs' | 'pausedAt'>, now: number): number {

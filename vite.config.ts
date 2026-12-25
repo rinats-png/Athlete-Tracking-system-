@@ -67,9 +67,9 @@ export default defineConfig({
       // Bildschirmwechsel übernommen, nie mitten in einer Eingabe
       // (src/lib/pwaUpdate.ts, R11.6).
       registerType: 'prompt',
-      // Die mitgelieferte Registrierung ruft nur einmal `register()` auf und
-      // fragt nie wieder nach einer neuen Fassung. Wir registrieren selbst,
-      // siehe src/lib/pwaUpdate.ts.
+      // Die mitgelieferte Registrierung fragt nach dem Start nie wieder nach einer
+      // neuen Fassung und lädt fremde Fenster mitten in einer Eingabe neu. Wir
+      // registrieren selbst, siehe src/lib/pwaUpdate.ts.
       injectRegister: null,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'],
       manifest: {
@@ -95,7 +95,7 @@ export default defineConfig({
       workbox: {
         // Testdurchführung muss auch im Funkloch der Halle funktionieren.
         // webp gehörte anfangs nicht dazu — die Körperansicht fehlte offline.
-        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2,webmanifest}'],
+        globPatterns: ['third-party-notices.txt', '**/*.{js,css,html,svg,png,webp,woff2,webmanifest}'],
         // Die Testbilder (rund 9 MB) gehören nicht in den Vorab-Zwischenspeicher:
         // sie sind Beiwerk, die Vorschrift steht auch ohne sie. Sie werden beim
         // ersten Ansehen gespeichert und danach offline gezeigt.
@@ -136,7 +136,8 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         // Empfang und Anzeige von Push-Nachrichten (public/push-sw.js).
         // Keine HTML-Seite an der Stelle einer Datei, gemerktes 404 umgehen (public/sw-vorrat.js).
-        importScripts: ['sw-vorrat.js', 'push-sw.js'],
+        // Einmalige Ablösung der alten, selbst aktivierenden Fassung (public/sw-uebernahme.js).
+        importScripts: ['sw-vorrat.js', 'push-sw.js', 'sw-uebernahme.js'],
       },
     }),
   ],

@@ -27,6 +27,7 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
   // Ein Zwischenstand einer anderen Einheit ist dann ein Konflikt, nicht «meiner».
   const { path, unit, parentPath } = input
   // Trainer: derselbe Plan bei zwei Athleten hat dieselbe Adresse — die Einheit gehört nur einem.
+  // Gibt es die Person nicht mehr, führt sie niemand anderes weiter: sie wird gesichert (`useForgottenWorkout`).
   const { activeAthleteId: athleteId, athletes } = useAppData()
   const sameAthlete = useCallback((w: ActiveWorkout) => continuedBy(w, athleteId, athletes), [athleteId, athletes])
   const athleteCreatedAt = athletes.find((a) => a.id === athleteId)?.createdAt

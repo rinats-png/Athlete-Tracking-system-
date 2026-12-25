@@ -786,7 +786,9 @@
       "people_one": "{{count}} person",
       "people_other": "{{count}} people",
       "mixedAxes": "The selection covers different sports, so the comparison uses the general axes."
-    }
+    },
+    "deleteTeamOwner": "You can delete people permanently in the team section below.",
+    "deleteTeamMember": "Only the team owner can delete people in the team, in the team section. You can archive them here."
   },
   "profile": {
     "title": "Profile",
@@ -815,7 +817,6 @@
     "export": "Export",
     "import": "Import",
     "importFailed": "The file could not be read.",
-    "loadDemo": "Load demo data",
     "reset": "Delete all data",
     "resetWhat": "Readings, profiles and settings disappear from this device. Back up what you want to keep first.",
     "resetConfirm": "Really delete everything?",
@@ -1404,7 +1405,18 @@
       "withdraw": "Withdraw",
       "confirm": "This permanently deletes {{count}} entries in this category. An export beforehand is your only copy.",
       "confirmYes": "Withdraw and delete",
-      "local": "This data stays on your device. It only reaches the second copy end-to-end encrypted with your phrase — without the phrase none of it leaves this device. Your export contains it in full."
+      "local": "This data stays on your device. It only reaches the second copy end-to-end encrypted with your phrase — without the phrase none of it leaves this device. Your export contains it in full.",
+      "open": {
+        "state": "Unclear whether it still applies",
+        "question": "The app does not know whether this consent still applies: there was a withdrawal on another device, a new phrase, data from a file, or its entries are missing on this device. Until you say so, none of it is shown, transferred or shared.",
+        "count": "{{category}}, entries affected on this device: {{count}}. “No” deletes them permanently.",
+        "none": "There are no entries for it on this device.",
+        "keep": "Yes, it applies",
+        "drop": "No, delete",
+        "no": "No",
+        "missing_one": "Your account still holds {{count}} entry for it that is missing here. “No” deletes it permanently.",
+        "missing_other": "Your account still holds {{count}} entries for it that are missing here. “No” deletes them permanently."
+      }
     },
     "categories": {
       "lab": "Laboratory values",
@@ -1576,6 +1588,20 @@
       "metabolic": "Metabolism",
       "muscle": "Muscle, liver, kidney"
     },
+    "self": {
+      "title": "Which entry in the team are you?",
+      "body": "This decides who your health details and withdrawals are assigned to. You cannot change the answer yourself afterwards, only report that it is wrong. If you are not sure, leave the question open and clarify it in the team.",
+      "since": "created on {{date}}",
+      "nobody": "None of these",
+      "confirm": "Save answer",
+      "failed": "That did not work: the server could not be reached, or this entry already belongs to someone else. Nothing was assigned.",
+      "is": "Your entry in the team: {{name}}",
+      "isNobody": "There is no entry for you in the team.",
+      "wrong": "This is wrong",
+      "wrongHint": "If this is wrong, KYDON stops syncing your health data on this device. Only the operator can correct it, after checking who you are. Nothing is lost on this device.",
+      "disputed": "You said this is wrong. Syncing of your health data is on hold on this device: nothing is sent, fetched or deleted, and withdrawals wait too.",
+      "right": "It is right after all"
+    },
     "key": {
       "title": "Key and second copy",
       "subtitle": "End-to-end encrypted — the operator cannot read this data",
@@ -1594,6 +1620,8 @@
       "phraseInput": "Phrase",
       "unlock": "Unlock",
       "wrongPhrase": "That phrase does not match this copy.",
+      "personWaits": "For at least one person, your account does not accept health data because the person does not exist there. Nothing is lost on this device. Everyone else is synced.",
+      "selfUnknown": "In the team it is not certain which entry is yours. The sync of your health data is therefore paused: nothing is sent, fetched or deleted, and withdrawals of consent wait too. Nothing is lost on this device. KYDON checks again with every sync.",
       "unlocked": "Unlocked. Health data is synchronised encrypted.",
       "unlockedHint": "The server sees an identifier, a timestamp and a block of ciphertext. No category, no date, no value.",
       "syncNow": "Sync now",
@@ -1607,7 +1635,14 @@
       "drop": "Delete second copy",
       "dropConfirm": "The encrypted second copy is removed from the server entirely, along with the salt and check value. Your data on this device is untouched.",
       "dropYes": "Delete from server",
-      "failed": "That did not work. Please try again."
+      "failed": "That did not work. Please try again.",
+      "kept_one": "Not fully synced yet: one saved copy needs your decision (Profile, Sync)",
+      "kept_other": "Not fully synced yet: {{count}} saved copies need your decision (Profile, Sync)",
+      "withdrawn": "Server copy withdrawn on {{date}}. Since then the server accepts nothing from any device. Your data on this device stays.",
+      "withdrawnEmpty": "Confirmed by the server: none of it is stored there any more.",
+      "withdrawnLeft": "Entries or shares still on the server: {{count}}",
+      "allow": "Consent again and allow the server copy",
+      "withdrawnMarkers": "Of entries deleted earlier the server keeps only an identifier without content, so that they do not reappear: {{count}}"
     },
     "poses": {
       "frontRelaxed": "Front, relaxed",
@@ -1641,7 +1676,7 @@
     "share": {
       "title": "Sharing with a coach",
       "subtitle": "Per category, one at a time, revocable whenever.",
-      "intro": "Sharing means a copy of today’s state, encrypted for this one coach. New entries only reach them once you refresh it.",
+      "intro": "Sharing means a copy of today’s state, encrypted for this one coach. New entries only reach them once you refresh it. If you delete an entry, it also disappears from the copy.",
       "checking": "Checking …",
       "locked": "Enter your phrase first. Without it the app cannot encrypt anything another person could open.",
       "noCoach": "No coach account linked. Sharing only goes to someone you are linked with.",
@@ -1661,8 +1696,16 @@
         "not_signed_in": "Not signed in.",
         "no_envelope": "Your key pair could not be created.",
         "no_coach_key": "This coach’s key is not reachable.",
-        "failed": "That did not work."
-      }
+        "failed": "That did not work.",
+        "changed": "The consent for this category has changed, perhaps on another device. Nothing was shared."
+      },
+      "someCoach": "a coach account",
+      "ended": "{{category}} to {{coach}}: the app withdrew this share because it is unclear whether the consent behind it still applies.",
+      "endedEntry": "{{category}} to {{coach}}: you deleted an entry. The app could not remove it from the copy on its own, so it withdrew the whole share.",
+      "endedAgain": "You can share it again.",
+      "endedSeen": "Understood",
+      "elsewhere": "Other shares from this account",
+      "unknownPerson": "Person not on this device"
     },
     "shared": {
       "eyebrow": "Coach area",
@@ -1675,6 +1718,34 @@
       "unreadable": "This share belongs to an earlier key pair and can no longer be opened. The athlete has to grant it again.",
       "takenAt": "Copy from {{date}}",
       "reload": "Reload"
+    },
+    "entries": {
+      "title": "Your entries",
+      "closed": "You can always view, export and delete them.",
+      "open": "View and delete individual days."
+    },
+    "lost": {
+      "title_one": "{{count}} entry is on this device but no longer in your account.",
+      "title_other": "{{count}} entries are on this device but no longer in your account.",
+      "why": "You probably deleted this on another device more than 90 days ago; that is how long the account remembers a deletion. Until you answer, everything stays here and goes neither to the account nor into a share.",
+      "hint": "“Delete permanently” removes ticked entries on all devices; the rest stays and goes back to your account.",
+      "alike": "{{count}} entries look the same here and can only be selected together.",
+      "keep": "Keep"
+    },
+    "missing": {
+      "title_one": "{{count}} entry that is still in your account is missing on this device.",
+      "title_other": "{{count}} entries that are still in your account are missing on this device.",
+      "why": "Perhaps you deleted something here before the app was updated: the earlier version did not tell your account. Until you answer, everything stays in your account, is not shown here and is not passed on to anyone from this device. “Delete permanently” applies on all devices. If in doubt: restore, then delete entries one by one.",
+      "unsure_one": "{{count}} entry was uploaded by another device after the last sync here. It may be new, so it is not ticked.",
+      "unsure_other": "{{count}} entries were uploaded by another device after the last sync here. They may be new, so they are not ticked.",
+      "each": "View and choose individually",
+      "hint": "“Delete permanently” deletes the ticked entries on all devices; the others come back.",
+      "uploaded": "uploaded on {{date}}",
+      "alike": "{{count}} entries look the same here. They are therefore not ticked and can only be selected together. “Show content” tells them apart.",
+      "show": "Show content",
+      "unread": "The content cannot be read right now.",
+      "restore": "Restore",
+      "drop": "Delete permanently"
     }
   },
   "peak": {
@@ -1825,7 +1896,33 @@
     },
     "selfNotice": "Your own profile is part of the team data: coaches in the team can see your own performance data.",
     "selfConfirm": "I want to share this.",
-    "selfCarry": "If you bring your data along, the team will also see your own profile."
+    "selfCarry": "If you bring your data along, the team will also see your own profile.",
+    "removeTitle": "Delete people permanently",
+    "removeHint": "Only you as the owner can delete people from the team’s data. To hide someone, the archive is enough.",
+    "removePick": "Choose a person",
+    "deleted": {
+      "title": "Deleted by coaches",
+      "hint": "Training entries, results, tests and plans a coach deletes from the team’s data are kept for you as the owner for {{count}} days. Free text, photos and health details are not kept: they are gone immediately.",
+      "unread": "Could not check whether anything is here.",
+      "retry": "Check again",
+      "entry": "Entry",
+      "dates": "Deleted on {{from}}, kept until {{until}}",
+      "hidden": "This includes health-related details. Without your consent KYDON does not show them here.",
+      "waits": "This belongs to an entry that is itself deleted. Restore that one first.",
+      "restore": "Restore",
+      "restoreAll": "Restore everything",
+      "finalize": "Delete for good …",
+      "finalizeAll": "Delete everything for good …",
+      "ask": "The content is deleted immediately and cannot be restored afterwards.",
+      "askAll": "Everything coaches deleted for this person is removed immediately and cannot be restored afterwards.",
+      "restored": "Restored. Anything entered in the meantime is unchanged.",
+      "finalized": "Deleted for good.",
+      "none": "There was nothing left here. Nothing was changed.",
+      "gone": "This person is deleted. Restoring only works once they are back.",
+      "failed": "No clear answer from the server. Check what is still listed below before you try again.",
+      "more": "More, not shown here: {{count}}",
+      "pages": "There is more. The rest appears once you have decided here."
+    }
   },
   "metric": {
     "algorithm": "Calculation: {{algorithm}} · version {{version}}",
@@ -3146,7 +3243,8 @@
       "no_time": "no timestamps, so the duration cannot be determined",
       "out_of_range": "implausible start time (before 2000 or in the future)",
       "unsafe_xml": "contains declarations that are not read for security reasons"
-    }
+    },
+    "notTaken": "Not imported. The notice on this page says what happened to it."
   },
   "more": {
     "eyebrow": "More",
@@ -4961,7 +5059,8 @@
       "offline_one": "Offline: one change is waiting on this device",
       "offline_other": "Offline: {{count}} changes are waiting on this device",
       "conflicts_one": "One entry needs your decision",
-      "conflicts_other": "{{count}} entries need your decision"
+      "conflicts_other": "{{count}} entries need your decision",
+      "removal": "Your withdrawal is not fully carried out yet"
     },
     "unsent_one": "On {{date}} this device switched to different data. One entry had not been synced yet. It exists only here: save it as a file, then it can be imported into the previous data.",
     "unsent_other": "On {{date}} this device switched to different data. {{count}} entries had not been synced yet. They exist only here: save them as a file, then they can be imported into the previous data.",
@@ -4969,7 +5068,45 @@
     "unsentDrop": "Discard",
     "unsentAsk": "Really discard? This cannot be undone.",
     "unsentDropNow": "Discard for good",
-    "unsentFailed": "The saved copy could not be read."
+    "unsentFailed": "The saved copy could not be read.",
+    "unsentUnknown_one": "This device held a saved copy from {{date}} with one entry. It is not known which account it belongs to, so it was not used and is not synced. If it is yours, save it as a file and import it in your profile.",
+    "unsentUnknown_other": "This device held a saved copy from {{date}} with {{count}} entries. It is not known which account it belongs to, so it was not used and is not synced. If it is yours, save it as a file and import it in your profile.",
+    "foreign": {
+      "window": "This window is still open for the previous account, but a different one is signed in now. That is why its content is covered. An entry you had started is still behind it and comes back as soon as the previous account signs in. It is lost if you tap “Reload”.",
+      "signedOut": "You were signed out in another window. That is why the content here is covered. An entry you had started is still behind it and comes back as soon as the same account signs in again. It is lost if you tap “Reload”.",
+      "begin": "Try again",
+      "beginHint": "The other records stay unchanged on this device and are back as soon as their account signs in.",
+      "copies": "Go to your saved copies",
+      "reload": "Reload",
+      "kept": "Not saved to these records. Your entry is kept as a saved copy on this device. You will find it in your profile under sync.",
+      "lost": "Not saved, not even as a copy. Keep this page open and write the value down.",
+      "blocked": "Not changed: these records belong to another account.",
+      "failed": "It did not work this time either. Nothing was changed. Free up space on the device and try again.",
+      "accountStays": "This device also holds data of another account. It stays here unchanged.",
+      "wipeTakes": "This device also holds data of another account. It is deleted too, including anything not yet synced."
+    },
+    "gone": {
+      "shown": "“{{name}}” is no longer in your records, for example deleted on another device. Anything you still enter here is not added to anyone else. It stays on this device as a saved copy.",
+      "unnamed": "This person",
+      "absent": "The entry for {{names}} no longer belongs to anyone in your records.",
+      "unsure": "It is no longer clear who this entry was for. Check who is selected, tap “Continue” and enter it again there.",
+      "blocked": "Not changed: this person is no longer in your records.",
+      "next": "Continue with {{name}}",
+      "go": "Continue",
+      "unit": "The running session started before your account’s data arrived on this device. Check who is selected and tap “Continue”: it then belongs to that person."
+    },
+    "unsentStore": "From {{date}}: data on this device that was not assigned to any account, entries: {{count}}. Save it as a file and import whatever is yours in your profile.",
+    "unsentEntered": "Entered on {{date}}, when this device could not save to the records because they belonged to another account. Entries: {{count}}. They exist only here: save them as a file and import them into your own records.",
+    "unsentGone": "Entered on {{date}} for a person who was no longer in your records. Entries: {{count}}. They exist only here: save them as a file and import them in your profile if you want to keep them.",
+    "unsentHealth": "On {{date}} the sync found that two devices had changed the same health entry differently. Day of the entry: {{days}}. You see this device’s version; the other one exists only here. Compare them, add what is missing, then discard the saved copy.",
+    "removalOpen": "Your account may still hold health-related data. KYDON removes it with the next sync and keeps trying until the server confirms it.",
+    "consentOverruled": "Your consent from this device does not apply: it had since been withdrawn in your account. The data stays on this device. If you want to consent, please do so again here.",
+    "removalTeam": "Your own account may still hold health-related data. KYDON removes it as soon as this device works with your own data again instead of your team’s.",
+    "unsentDeleted_one": "{{name}} was deleted on another device and removed here on {{date}}. One entry existed only on this device. Save it as a file if you want to keep it.",
+    "unsentDeleted_other": "{{name}} was deleted on another device and removed here on {{date}}. {{count}} entries existed only on this device. Save them as a file if you want to keep them.",
+    "unsentFor": "For: {{names}}",
+    "unsentForMore_one": "For: {{names}} and one more person",
+    "unsentForMore_other": "For: {{names}} and {{count}} more people"
   },
   "sensitiveConsent": {
     "title": "Sync health-related details",
@@ -5000,7 +5137,9 @@
     "grant": "Explicitly consent",
     "grantCoach": "Confirm and sync",
     "withdrawButton": "Withdraw consent",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "proofEmpty": "Confirmed by the server: none of it is left in your data.",
+    "proofLeft": "Still on the server: {{count}}. The next sync removes it."
   },
   "workout": {
     "running": "Running · {{time}}",
@@ -5447,7 +5586,10 @@
       "close": "Close notice",
       "note": "Saved automatically: ended after 3 hours without input, time up to the last input.",
       "bodyPlanned": "Planned for more than 3 hours: ended only after the planned duration plus 1 hour without input and saved to the training log with {{min}} min – the time up to the planned duration is assumed, please check. The effort is missing – add it there and the session counts towards your load.",
-      "notePlanned": "Saved automatically: planned {{min}} min, ended after the planned duration plus 1 hour without input; time up to the planned duration assumed – please check."
+      "notePlanned": "Saved automatically: planned {{min}} min, ended after the planned duration plus 1 hour without input; time up to the planned duration assumed – please check.",
+      "emptyTitle": "Session ended: {{title}}",
+      "emptyBody": "There was nothing to save yet: no set and less than one minute.",
+      "deleted": "The person it was started for has been deleted."
     },
     "say": {
       "restOver": "Rest is over"
@@ -7599,15 +7741,44 @@
     "deleteConfirmBody": "The account, the server copy and all measurements will be removed. Clients you manage without their own account are deleted too; clients with their own account keep their data. This step cannot be undone.",
     "deleteConfirm": "Delete permanently",
     "deleteFailed": {
+      "subscriptionEnded": "A running subscription has already been cancelled.",
       "not_configured": "No service is configured for this build; there is nothing on a server to delete.",
       "offline": "No connection. Please try again later.",
       "unauthorized": "The session has expired. Please sign in again and retry.",
-      "failed": "Deletion failed. Nothing was removed."
+      "failed": "Deletion failed. Your account still exists. Please try again.",
+      "billing": "We could not make sure with the payment service that no subscription keeps running. So nothing was deleted and your account still exists. Please try again later.",
+      "partial": "Only partly deleted: your data on the server was removed, your sign-in account still exists. Whatever has been synced since is there again. Please delete once more.",
+      "partialSync": "Sync is off on this device. On every new device, too, you have to turn it on again by hand.",
+      "partialBilling": "Only partly deleted: your data on the server was removed, your sign-in account still exists. Whatever has been synced since is there again. Please delete once more. We could not safely end a subscription.",
+      "team": "You lead a team with other members, so your account cannot be deleted like this. First remove the members or dissolve the team. The athletes in the team’s data are deleted with your account.",
+      "uncertain": "Deletion failed. We do not know whether an earlier attempt has already deleted data. Please try again. Sync is switched off on this device; you can switch it on again in your profile.",
+      "uncertainBilling": "A subscription could not be ended reliably. We do not know whether an earlier attempt has already deleted data. Please try again later. Sync is switched off on this device; you can switch it on again in your profile."
     },
     "signedInAs": "Signed in as {{name}}",
     "planChosen": "Chosen tier: {{plan}}",
     "planNone": "No tier chosen yet.",
-    "signOutKeepsData": "Signing out ends the sign-in on this device. Your measurements stay here and backed up in your account — after your next sign-in you carry on where you left off.",
+    "signOutKeepsData": "Signing out ends the sign-in on this device. Your measurements stay here and backed up in your account — after your next sign-in you carry on where you left off. If another account signs in meanwhile, the app shows it none of this.",
+    "owner": {
+      "title": "Is this data yours?",
+      "what": "This device holds data from an earlier version of KYDON. There is no record of which account it belongs to.",
+      "until": "Until you answer, KYDON shows and sends none of it.",
+      "yes": "Yes, it is mine",
+      "no": "No, not mine",
+      "yesHint": "If you choose “Yes”, it goes into your account and is synced there if sync is on. Only choose “Yes” if you were the last person to use KYDON here.",
+      "noHint": "If you choose “No”, it stays hidden on this device. Nothing is deleted. Whenever someone signs in here again, KYDON asks once more, including you. That lets you correct a mistaken “No”.",
+      "failed": "That did not work. Nothing was deleted. Free up space on the device and try again."
+    },
+    "leave": {
+      "title": "Something stays behind on this device",
+      "pending_one": "{{count}} entry is not in your account yet.",
+      "pending_other": "{{count}} entries are not in your account yet.",
+      "run": "Your workout in progress is not saved yet.",
+      "health": "Health details are only in your account if you synced them there encrypted.",
+      "copies": "There are also saved copies here with entries that are not in any records.",
+      "kept": "All of this stays on this device, and the app shows it only to your account. It is not sent until you sign in here again.",
+      "sync": "Sync first",
+      "go": "Sign out anyway"
+    },
     "backendNote": "KYDON needs an account. Measuring happens on your device first, even offline; once you sign in, your data is backed up automatically on servers in the EU. Anything already on this device is kept.",
     "passwordRule": "At least {{count}} characters.",
     "confirmTitle": "Confirm your email",
@@ -7626,7 +7797,8 @@
       "too_many_attempts": "Too many failed attempts. Please wait a moment and try again.",
       "offline": "No connection. KYDON needs the network once to sign in — after that you can measure offline.",
       "not_configured": "No project is configured for this device.",
-      "unknown": "That did not work. Please try again later."
+      "unknown": "That did not work. Please try again later.",
+      "storage_full": "This app's storage is full, so your sign-in cannot be saved. Your data on this device is still there. Close other open windows of the app and try again. Do not delete the website data: that would remove your measurements here too."
     },
     "recovery": {
       "title": "New password",
@@ -7635,6 +7807,27 @@
       "save": "Save password",
       "expired": "This link has expired or has already been used. Request a new one via “Forgot your password?” on the sign-in screen.",
       "samePassword": "The new password must differ from the previous one."
+    },
+    "deleteSubscription": "A running subscription ends immediately. Time you have already paid for is not refunded pro rata.",
+    "deletionPending": {
+      "title": "Deletion not completed",
+      "kept": "Your account still exists. As far as the app can tell, your data is still on the server, but the account does not accept anything new at the moment. Everything on this device stays and you can keep measuring. A subscription ended during deletion stays ended.",
+      "gone": "Your data on the server has been deleted; only the sign-in still exists. What is on this device is still here. Delete again to remove the account completely, or keep using it with nothing on the server.",
+      "syncOff": "Automatic sync is off. After “Keep using account” you can turn it on again yourself in your profile.",
+      "retry": "Delete again",
+      "resume": "Keep using account",
+      "resumeFailed": "That did not work. Check your connection and try again.",
+      "unclear": "No answer arrived. Whether it was deleted is open."
+    },
+    "syncAfterDelete": {
+      "warning": "A deletion was started for this account; your data may be missing on the server. If you turn sync on, what is on this device is uploaded again. Nothing is removed from the device. If you meant to delete everything, leave it off.",
+      "confirm": "Turn on and upload"
+    },
+    "deleteUnclear": {
+      "body": "The app does not know whether your account has already been deleted: the server’s answer did not arrive. Try again or sign in again. If neither works any more, the account probably no longer exists. You can then remove everything that belongs to it from this device.",
+      "syncOff": "Sync is switched off on this device; you can switch it on again in your profile.",
+      "wipe": "Remove this account’s data from the device",
+      "warning": "Anything stored only on this device is then gone for good. If the account still exists after all, it stays, and you are signed out here."
     }
   },
   "nutrition": {
@@ -8369,5 +8562,68 @@
   },
   "year": {
     "noGainHeld": "Compared with the first measurement of the year, no judged test shows a change beyond your usual variation."
+  },
+  "push": {
+    "offer": "Push has been off on this device since you signed out here. You can also turn it on later under “Reminders”.",
+    "offerLater": "Not now"
+  },
+  "wrongPerson": {
+    "title": "Person in the wrong account",
+    "intro": "Is someone listed here who belongs in another account? Only the operator can correct this, after checking identity and permission. The app does not move or merge anyone.",
+    "open": "No access to the other account? Report",
+    "pauseHint": "Stop syncing first. This device then changes nothing more in the account until it is resolved. Nothing is deleted, and measuring keeps working.",
+    "pause": "Stop syncing on this device",
+    "paused": "Syncing is switched off on this device. The copy in the account stays as it is. Switch it back on above in the sync section once this is resolved.",
+    "pick": "Choose person",
+    "report": "Send these details to the operator. They contain no name and nothing about health. The operator will get back to you to check your identity and permission.",
+    "subject": "Wrong person assignment",
+    "account": "Account identifier: {{id}}",
+    "person": "Person identifier: {{id}}",
+    "copy": "Copy details",
+    "copied": "Copied.",
+    "mail": "Write an e-mail",
+    "contact": "Contact in the imprint"
+  },
+  "personMove": {
+    "intro": "If both accounts are available, request the move here: the current account provides a code, the right one files the request. The operator then checks and decides. Until then nothing changes.",
+    "offerTitle": "Hand over from this account",
+    "pick": "Choose a person",
+    "health": "Health details do not move. After the move the person disappears from this account’s devices: export what you want to keep first.",
+    "dropHealth": "Delete this person’s health details on the server in the process. Without this tick the move stops while any are stored there.",
+    "offer": "Create code",
+    "codeHint": "Give the code only to the right account. It works once, until {{date}}. Nothing changes until the operator has decided.",
+    "cancel": "Withdraw offer",
+    "code": "Code from the other account",
+    "look": "Preview",
+    "found": "“{{name}}”, training entries: {{count}}. Request the move only if this person belongs in this account.",
+    "done": "Requested: “{{name}}”. The operator is now checking. Nothing has moved yet.",
+    "problem": {
+      "sync": "Sync must first finish with nothing open. Nothing was changed.",
+      "gone": "This person is no longer there. Nothing was changed.",
+      "code": "The code is wrong, expired or already used.",
+      "same": "This is your own offer. The code belongs in the other account.",
+      "team": "You are working in a team’s data. Only someone working in their own data can request this.",
+      "person": "The same person is already here. Nothing is merged: first decide which entry counts.",
+      "health": "The other account still holds health details for this person. Someone there must decide whether to delete them.",
+      "held": "Something about this person is still undecided in the other account. It must be settled there first.",
+      "consent": "This person’s data includes health-related details, and there is no valid consent for this account. Nothing was changed.",
+      "place": "There was no free place here. Try again.",
+      "unavailable": "The server does not offer this yet. Nothing was changed.",
+      "failed": "No clear answer from the server. Sync and check before you try again."
+    },
+    "onlyHere": "After the move the person exists only in this account. If it is deleted, they are gone everywhere.",
+    "sensitive": "This person’s data includes health-related details. You can request the move only if you consent for this account.",
+    "requestTitle": "Request for this account",
+    "request": "Request the move",
+    "status": "Moves",
+    "someone": "Person from another account",
+    "takeBack": "Withdraw",
+    "state": {
+      "offered": "Code created, valid until {{date}}",
+      "waiting": "waiting for the operator’s check, until {{date}} at the latest",
+      "moved": "moved",
+      "rejected": "rejected, nothing was changed",
+      "expired": "expired without a decision, nothing was changed"
+    }
   }
 }

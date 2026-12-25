@@ -1,8 +1,9 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { plansForRole, planBelongsToRole } from '../src/features/auth/account'
 import { COACH_TIERS, TERMIN_PASS_IM_VERKAUF, verkaufsPlaene } from '../src/data/pricing'
 import { openColdStart, stubAuth } from './helpers'
+import { leaveAnyway } from './syncServer'
 
 /**
  * Warten, bis die Punkte den Umriss erreicht haben und der Inhalt steht.
@@ -187,6 +188,7 @@ test.describe('Abmelden', () => {
     // geteilte Geräte. Ohne die genaue Übereinstimmung träfe die Suche beide,
     // und ausgerechnet dieser Fall prüft, dass der Bestand bleibt.
     await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
+    await leaveAnyway(page)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('KYDON')
 
     const konto = await page.evaluate(() => localStorage.getItem('kydon.account.v1'))
@@ -265,5 +267,44 @@ test.describe('Der Anmeldedienst', () => {
     // Antwort wie bei einer erfolgreichen Registrierung.
     await expect(page.getByRole('heading', { name: /Bestätige deine E-Mail/ })).toBeVisible()
     await expect(page.locator('body')).not.toContainText('schon ein Konto')
+  })
+})
+
+test.describe('Anmelden bei vollem Gerätespeicher', () => {
+  const fuellen = (behalten: boolean) => {
+    if (!behalten) localStorage.removeItem('kydon.reserve')
+    let text = ''
+    for (let n = 1 << 22; n >= 1; n = Math.floor(n / 2))
+      for (;;) {
+        try {
+          localStorage.setItem('fuellung', text + 'x'.repeat(n))
+          text += 'x'.repeat(n)
+        } catch {
+          break
+        }
+      }
+  }
+  const anmelden = async (page: Page, behalten: boolean) => {
+    await stubAuth(page)
+    await openColdStart(page)
+    await expect(page.locator('[data-state="formed"]')).toBeVisible({ timeout: 8000 })
+    await page.evaluate(fuellen, behalten)
+    await page.getByLabel('E-Mail').fill('pruef@baseline.test')
+    await page.getByLabel('Passwort').fill('einLangesPasswort')
+    await page.getByRole('button', { name: 'Anmelden' }).click()
+  }
+
+  test('bis aufs letzte Zeichen voll: Die Anmeldung gelingt und übersteht das Neuladen', async ({ page }) => {
+    await anmelden(page, true)
+    const weiter = page.getByRole('button', { name: /Eigenen Bestand anlegen/ })
+    await expect(weiter).toBeVisible({ timeout: 10_000 })
+    await page.reload()
+    await expect(weiter).toBeVisible({ timeout: 10_000 })
+  })
+
+  test('fehlt auch der freigehaltene Platz, steht der Grund da und der Knopf ist wieder frei', async ({ page }) => {
+    await anmelden(page, false)
+    await expect(page.getByRole('alert')).toContainText('Der Speicher dieser App ist voll', { timeout: 10_000 })
+    await expect(page.getByRole('button', { name: 'Anmelden' })).toBeEnabled()
   })
 })

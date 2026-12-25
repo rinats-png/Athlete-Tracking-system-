@@ -33,10 +33,14 @@ export function CsvImportScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { data, recordResult, activeAthleteId } = useAppData()
+  const { data, recordResult, activeAthleteId, athletes } = useAppData()
   const blocked = useImportBlocked()
 
-  const [table, setTable] = useState<CsvTable | null>(null)
+  // Die Datei ist für jemanden gewählt. Ein anderes Ziel wählt nur ein Mensch (oben
+  // oder in der Kopfzeile); ist die Person weg, geht die Vorschau an niemand anderen.
+  const [chosen, setChosen] = useState<{ table: CsvTable; person: string } | null>(null)
+  if (chosen && chosen.person !== activeAthleteId && athletes.some((a) => a.id === chosen.person)) setChosen({ ...chosen, person: activeAthleteId })
+  const table = chosen?.person === activeAthleteId ? chosen.table : null
   const [roles, setRoles] = useState<ColumnRole[]>([])
   const [error, setError] = useState<string | null>(null)
   // Je Zielperson: nach einem Wechsel darf dieselbe Datei für die nächste übernommen werden.
@@ -44,20 +48,21 @@ export function CsvImportScreen() {
   const written = writtenFor[activeAthleteId] ?? null
 
   const read = (file: File) => {
+    const person = activeAthleteId
     if (importFileTooBig(file.size)) {
-      setTable(null)
+      setChosen(null)
       setError('file.err.too_big')
       return
     }
     void file.text().then((text) => {
       const parsed = parseCsv(text)
       if (!parsed) {
-        setTable(null)
+        setChosen(null)
         setError('csvImport.unreadable')
         return
       }
       setError(null)
-      setTable(parsed)
+      setChosen({ table: parsed, person })
       setRoles(suggestRoles(parsed.headers))
       setWrittenFor({})
     })

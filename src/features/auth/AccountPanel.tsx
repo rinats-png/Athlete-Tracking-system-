@@ -1,29 +1,32 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { clearAccount, isBoth, plansForRole, readAccount } from './account'
-import { deleteAccount, signOut } from '@/lib/supabase/auth'
-import { clearAllRunDrafts } from '@/features/tests/runDraft'
-import { clearSyncState } from '@/lib/supabase/sync'
-import { wipeDevice } from '@/lib/store/wipeDevice'
+import { currentUser, deleteAccount, signOut } from '@/lib/supabase/auth'
+import { RESUMED } from '@/lib/supabase/accountDeletion'
+import { readDeletion, unclearDeletion } from '@/lib/supabase/deletionNote'
+import { onSyncPreferenceChange, syncEnabled } from '@/lib/supabase/syncPreference'
+import { othersHere, wipeAccount, wipeDevice } from '@/lib/store/wipeDevice'
+import { storedUser } from '@/lib/supabase/session'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { openBillingPortal } from '@/lib/billing'
 import { athletePlan, coachTier } from '@/data/pricing'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
+import { SignOutStep } from './SignOutStep'
 
 /**
  * Wer angemeldet ist — und der Weg hinaus.
  *
- * Das gewöhnliche Abmelden räumt NUR das Konto. Der Bestand bleibt: die
- * Messwerte gehören dem Gerät und dem Menschen, nicht der Anmeldung (§32).
- * Wer sich abmeldet und wieder anmeldet, findet seine Werte vor.
+ * Das gewöhnliche Abmelden (`SignOutStep.tsx`) räumt NUR das Konto. Der Bestand
+ * bleibt: die Messwerte gehören dem Gerät und dem Menschen, nicht der Anmeldung
+ * (§32). Wer sich abmeldet und wieder anmeldet, findet seine Werte vor; ein
+ * anderes Konto bekommt sie nicht zu sehen (`lib/store/place.ts`).
  *
  * DANEBEN STEHT DER ZWEITE WEG, und er ist kein Zusatz, sondern die Antwort
  * auf ein Gerät, das nicht einem gehört: das Tablet in der Halle, der
- * Rechner im Vereinsheim. Dort ist «der Bestand bleibt» kein Entgegenkommen,
- * sondern eine Weitergabe an den Nächsten, der sich anmeldet.
+ * Rechner im Vereinsheim. Dort soll vielleicht gar nichts liegen bleiben.
  *
  * Die Rückfrage davor ist keine Höflichkeit. Der Weg ist unumkehrbar, und er
  * sieht dem harmlosen Weg zum Verwechseln ähnlich — zwei Knöpfe nebeneinander,
@@ -40,6 +43,22 @@ export function AccountPanel() {
   const locale = useLocale()
   const [portalError, setPortalError] = useState<string | null>(null)
   const account = readAccount()
+  /** Ein Löschversuch ohne klare Antwort, von dem Konto, das hier arbeitet oder dessen Sitzung verloren ging. */
+  const [unclear, setUnclear] = useState(unclearDeletion)
+  // Meist kam die Anfrage gar nicht erst an, und es gibt das Konto noch: dann fällt der Hinweis weg.
+  useEffect(() => {
+    if (unclearDeletion()) void currentUser().then(() => setUnclear(unclearDeletion()))
+  }, [])
+  const unclearHere = unclear != null && (storedUser()?.id ?? unclear) === unclear ? unclear : null
+  useEffect(() => {
+    const clear = () => setDeleteError(null)
+    window.addEventListener(RESUMED, clear)
+    return () => window.removeEventListener(RESUMED, clear)
+  }, [])
+  const [syncOn, setSyncOn] = useState(syncEnabled)
+  useEffect(() => onSyncPreferenceChange(() => setSyncOn(syncEnabled())), [])
+  const half = readDeletion()
+  const partialHere = half?.partial === true && !half.resumed && (storedUser()?.id ?? half.user) === half.user
   if (!account) return null
 
   // Die tatsächliche Stufe kommt aus den Freischaltungen, nicht aus der
@@ -90,25 +109,7 @@ export function AccountPanel() {
         )}
         <p className="text-[12px] text-ink-muted">{t('auth.signOutKeepsData')}</p>
         <div className="flex flex-wrap gap-2 pt-1">
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            onClick={async () => {
-              // Auch die Sitzung beim Dienst beenden, nicht nur die lokale
-              // Marke: sonst wäre man beim nächsten Start wieder angemeldet,
-              // ohne es gewollt zu haben.
-              clearAllRunDrafts()
-              await signOut()
-              clearSyncState()
-              clearAccount()
-              // Neu laden statt den Zustand zu drehen: der Ablauf beginnt beim
-              // Tor, und das ist ein Programmstart, kein Bildschirmwechsel.
-              window.location.assign('/')
-            }}
-          >
-            {t('auth.signOut')}
-          </Button>
+          <SignOutStep />
           <Button
             type="button"
             size="sm"
@@ -138,17 +139,30 @@ export function AccountPanel() {
           >
             {t('auth.deleteAccount')}
           </Button>
+          {unclearHere && !askDelete && <DeletionUnclear user={unclearHere} />}
+          {partialHere && !askDelete && (
+            <p role="status" className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed" data-testid="delete-partial">
+              {t('auth.deleteFailed.partial')}
+              {!syncOn && <> {t('auth.deleteFailed.partialSync')}</>}
+            </p>
+          )}
         </div>
 
         {askDelete && (
           <div className="panel mt-3 space-y-3 border border-critical p-3" role="alertdialog">
             <p className="text-[13px] font-semibold">{t('auth.deleteConfirmTitle')}</p>
             <p className="text-[12px] text-ink-secondary">{t('auth.deleteConfirmBody')}</p>
+            {billing.enabled && <p className="text-[12px] text-ink-secondary" data-testid="delete-subscription">{t('auth.deleteSubscription')}</p>}
+            {billing.coach?.team?.role === 'owner' && billing.coach.team.members.length > 1 && (
+              <p className="text-[12px] font-semibold" data-testid="delete-team">{t('auth.deleteFailed.team')}</p>
+            )}
+            {othersHere() && <p className="text-[12px] text-ink-secondary">{t('sync.foreign.accountStays')}</p>}
             {deleteError && (
               <p role="alert" className="text-[12px] text-critical">
                 {deleteError}
               </p>
             )}
+            {unclearHere && !busy && <DeletionUnclear user={unclearHere} answer={!deleteError} />}
             <div className="flex flex-wrap gap-2">
               <Button
                 type="button"
@@ -159,17 +173,21 @@ export function AccountPanel() {
                 onClick={async () => {
                   setBusy(true)
                   setDeleteError(null)
+                  // Vorher gemerkt: danach ist die Anmeldung vielleicht schon weg.
+                  const user = storedUser()?.id
                   const outcome = await deleteAccount()
                   if (!outcome.ok) {
                     // Nichts lokal anfassen, solange der Server nicht bestätigt
                     // hat: sonst stünde jemand ohne seine Daten da, dessen
                     // Konto noch existiert.
                     setBusy(false)
-                    setDeleteError(t(`auth.deleteFailed.${outcome.reason}`))
+                    setUnclear(unclearDeletion())
+                    void import('@/lib/supabase/accountDeletion').then((m) => m.recheckDeletion())
+                    setDeleteError(outcome.reason === 'unclear' ? null : t(`auth.deleteFailed.${outcome.reason}`) + (outcome.reason.startsWith('partial') ? ` ${t('auth.deleteFailed.partialSync')}` : '') + (outcome.subscriptionsEnded ? ` ${t('auth.deleteFailed.subscriptionEnded')}` : ''))
                     return
                   }
-                  await wipeDevice()
-                  clearSyncState()
+                  if (user) await wipeAccount(user)
+                  else await wipeDevice()
                   clearAccount()
                   window.location.assign('/')
                 }}
@@ -187,6 +205,7 @@ export function AccountPanel() {
           <div className="panel mt-3 space-y-3 border border-line p-3" role="alertdialog" aria-live="polite">
             <p className="text-[13px] font-semibold">{t('auth.wipeConfirmTitle')}</p>
             <p className="text-[12px] text-ink-secondary">{t('auth.wipeConfirmBody')}</p>
+            {othersHere() && <p className="text-[12px] font-semibold">{t('sync.foreign.wipeTakes')}</p>}
             <div className="flex flex-wrap gap-2">
               <Button
                 type="button"
@@ -200,7 +219,6 @@ export function AccountPanel() {
                   // räumen. Andersherum könnte ein fehlgeschlagenes Abmelden
                   // ein geräumtes Gerät zurücklassen, auf dem noch jemand
                   // angemeldet ist.
-                  clearAllRunDrafts()
                   await signOut()
                   await wipeDevice()
                   window.location.assign('/')
@@ -216,5 +234,51 @@ export function AccountPanel() {
         )}
       </div>
     </Panel>
+  )
+}
+
+/**
+ * Niemand weiss, ob das Konto schon gelöscht ist: die Antwort kam nicht an. Das
+ * Gerät räumt die App dann nicht von selbst, bietet es aber an, denn mit einem
+ * gelöschten Konto käme niemand mehr an die Daten heran.
+ */
+/** `answer`: die Antwort auf den eben versuchten Schritt, gleich vorgelesen. */
+function DeletionUnclear({ user, answer = false }: { user: string; answer?: boolean }) {
+  const { t } = useTranslation()
+  const [asking, setAsking] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [syncOn, setSyncOn] = useState(syncEnabled)
+  useEffect(() => onSyncPreferenceChange(() => setSyncOn(syncEnabled())), [])
+  return (
+    <div role={answer ? 'alert' : 'status'} className="mt-3 space-y-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed" data-testid="delete-unclear">
+      <p>
+        {t('auth.deleteUnclear.body')}
+        {!syncOn && <> {t('auth.deleteUnclear.syncOff')}</>}
+      </p>
+      {asking && <p className="font-semibold">{t('auth.deleteUnclear.warning')}</p>}
+      <div className="flex flex-wrap gap-2">
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={busy}
+          data-testid={asking ? 'delete-unclear-confirm' : 'delete-unclear-wipe'}
+          onClick={async () => {
+            if (!asking) return setAsking(true)
+            setBusy(true)
+            await wipeAccount(user)
+            clearAccount()
+            window.location.assign('/')
+          }}
+        >
+          {t(asking ? 'auth.wipeConfirm' : 'auth.deleteUnclear.wipe')}
+        </Button>
+        {asking && (
+          <Button type="button" size="sm" variant="ghost" onClick={() => setAsking(false)}>
+            {t('auth.wipeCancel')}
+          </Button>
+        )}
+      </div>
+    </div>
   )
 }

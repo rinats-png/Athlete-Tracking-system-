@@ -4,9 +4,15 @@ import { KeyRound, RefreshCw, ShieldCheck } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { generatePhrase, isCompletePhrase, normalizePhrase } from '@/lib/health/crypto'
+import { generatePhrase, isCompletePhrase, normalizePhrase, type HealthKeys } from '@/lib/health/crypto'
 import { createHealthKey, dropHealthOnServer, keyState, resetHealthKey, syncHealthOnce, unlockHealthKey, type HealthSyncReport, type KeyState } from '@/lib/supabase/healthSync'
+import { allowHealth, readHealthProof, type HealthProof } from '@/lib/supabase/healthWithdrawal'
+import { selfUnknown } from '@/lib/supabase/healthSelf'
+import { readSyncState } from '@/lib/supabase/syncState'
+import { retractShares } from '@/lib/supabase/shareRetraction'
 import { cn } from '@/lib/utils'
+import { MissingQuestion } from './MissingQuestion'
+import { SelfQuestion, SelfStands } from './SelfQuestion'
 
 /**
  * Schlüssel und Zweitschrift der Gesundheitsschicht.
@@ -24,10 +30,13 @@ import { cn } from '@/lib/utils'
  * nichts verloren. «Neue Phrase» verschlüsselt alles neu und ersetzt den
  * Serverstand. Ohne Gerät bleibt nur «Zweitschrift löschen» — ehrlicher als
  * ein Wiederherstellungsversprechen, das niemand einlösen kann.
+ *
+ * `existingOnly`: der Bereich ist zu. Wer schon eine Zweitschrift hat, führt sie
+ * nach, damit Gelöschtes auch dort geht, oder löscht sie; neu entsteht keine.
  */
-export function KeyPanel() {
-  const { t } = useTranslation()
-  const { store, mergeHealthRecords } = useAppData()
+export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
+  const { t, i18n } = useTranslation()
+  const { syncTarget, mergeHealthRecords, activeAthleteId } = useAppData()
   const [state, setState] = useState<KeyState | null>(null)
   const [phrase, setPhrase] = useState<string | null>(null)
   const [noted, setNoted] = useState(false)
@@ -35,12 +44,17 @@ export function KeyPanel() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [report, setReport] = useState<HealthSyncReport | null>(null)
+  const [proof, setProof] = useState<HealthProof | null>(null)
   const [asking, setAsking] = useState<'reset' | 'drop' | null>(null)
 
   const refresh = () => {
     void keyState().then(setState)
+    void readHealthProof().then(setProof).catch(() => setProof(null))
   }
   useEffect(refresh, [])
+
+  const withdrawn = proof?.at ?? null
+  if (existingOnly && !withdrawn && state?.state !== 'locked' && state?.state !== 'unlocked') return null
 
   const run = async (fn: () => Promise<void>) => {
     setBusy(true)
@@ -49,7 +63,18 @@ export function KeyPanel() {
     setBusy(false)
   }
 
-  const say = (reason: string) => setError(t(`health.key.${reason === 'wrong_phrase' ? 'wrongPhrase' : reason === 'not_signed_in' ? 'signedOut' : reason === 'unavailable' ? 'unavailable' : 'failed'}`))
+  const sync = (key: HealthKeys) =>
+    run(async () => {
+      const r = await syncHealthOnce(syncTarget.read, key, mergeHealthRecords)
+      setReport(r)
+      // Was der Abgleich an Freigaben beanstandet, geht gleich mit.
+      void retractShares(syncTarget.read)
+      if (r.reason === 'locked' || r.reason === 'withdrawn') refresh()
+      // Dass er ruht, steht schon da.
+      else if (!r.ok && r.reason && r.reason !== 'self_unknown') say(r.reason)
+    })
+
+  const say = (reason: string) => setError(reason === 'other_account' ? t('syncAttention.otherAccount') : reason === 'update_required' ? t('syncAttention.updateRequired') : reason === 'person_waits' ? t('health.key.personWaits') : t(`health.key.${reason === 'wrong_phrase' ? 'wrongPhrase' : reason === 'not_signed_in' ? 'signedOut' : reason === 'unavailable' ? 'unavailable' : 'failed'}`))
 
   return (
     <Panel ticked data-testid="health-key">
@@ -59,7 +84,32 @@ export function KeyPanel() {
         {state?.state === 'unavailable' && <p className="text-ink-secondary">{t('health.key.unavailable')}</p>}
         {state?.state === 'not_signed_in' && <p className="text-ink-secondary">{t('health.key.signedOut')}</p>}
 
-        {state?.state === 'none' && (
+        {withdrawn && proof && (
+          <div role="status" className="space-y-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]" data-testid="health-withdrawn">
+            <p>{t('health.key.withdrawn', { date: new Date(withdrawn).toLocaleString(i18n.language) })}</p>
+            <p>{proof.live + proof.shares === 0 ? t('health.key.withdrawnEmpty') : t('health.key.withdrawnLeft', { count: proof.live + proof.shares })}</p>
+            {proof.markers > 0 && <p>{t('health.key.withdrawnMarkers', { count: proof.markers })}</p>}
+            {!existingOnly && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={busy}
+                onClick={() => run(async () => {
+                  if (await allowHealth(withdrawn)) refresh()
+                  else {
+                    refresh()
+                    say('failed')
+                  }
+                })}
+              >
+                {t('health.key.allow')}
+              </Button>
+            )}
+          </div>
+        )}
+
+        {state?.state === 'none' && !withdrawn && (
           <>
             <p className="text-ink-secondary">{t('health.key.none')}</p>
             <p className="text-[12px] text-ink-muted">{t('health.key.noneHint')}</p>
@@ -141,24 +191,27 @@ export function KeyPanel() {
 
         {state?.state === 'unlocked' && (
           <>
+            {!selfUnknown() || readSyncState().selfWrong ? <SelfStands busy={busy} changed={refresh} /> : (
+              <>
+                <p role="status" className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]" data-testid="health-self-unknown">
+                  {t('health.key.selfUnknown')}
+                </p>
+                <SelfQuestion busy={busy} answered={() => void sync(state.key)} />
+              </>
+            )}
             <p className="flex items-center gap-2 text-ink">
               <ShieldCheck size={15} className="text-accent-text" aria-hidden />
               {t('health.key.unlocked')}
             </p>
             <p className="text-[12px] text-ink-muted">{t('health.key.unlockedHint')}</p>
+            <MissingQuestion key={activeAthleteId} keys={state.key} busy={busy} answered={() => void sync(state.key)} />
             <div className="flex flex-wrap gap-2 pt-1">
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
-                disabled={busy}
-                onClick={() =>
-                  run(async () => {
-                    const r = await syncHealthOnce(store, state.key, mergeHealthRecords)
-                    setReport(r)
-                    if (!r.ok && r.reason) say(r.reason)
-                  })
-                }
+                disabled={busy || withdrawn != null}
+                onClick={() => void sync(state.key)}
               >
                 <RefreshCw size={13} aria-hidden />
                 {busy ? t('health.key.syncing') : t('health.key.syncNow')}
@@ -168,6 +221,7 @@ export function KeyPanel() {
               <p role="status" className="text-[12px] text-ink-secondary">
                 {t('health.key.result', { pushed: report.pushed, pulled: report.pulled })}
                 {report.unreadable > 0 ? ` · ${t('health.key.unreadable', { count: report.unreadable })}` : ''}
+                {report.kept > 0 && <span className="mt-1 block text-warning" data-testid="health-kept">{t('health.key.kept', { count: report.kept })}</span>}
               </p>
             )}
             <LostPath />
