@@ -1172,6 +1172,129 @@
     "close": "Luk",
     "infoTitle": "Forklaring"
   },
+  "variants": {
+    "title": "Udførelse",
+    "hint": "Udførelsen ændrer værdien. Kun det, der er udført ens, sammenlignes; uden angivelse kun med målinger uden angivelse.",
+    "changed": "Udført anderledes sidste gang. Værdien sammenlignes ikke med de tidligere.",
+    "firstStated": "Tidligere målinger angiver ikke udførelsen og sammenlignes ikke med denne. Var den den samme, så tilføj den dér under »Ret værdi«.",
+    "withReference": "referenceværdier findes",
+    "suggestion": "Forslag: {{variant}}. Der findes dokumenterede referenceværdier for det.",
+    "posture": {
+      "1": "Siddende",
+      "2": "Stående",
+      "3": "Stående, strakt arm"
+    },
+    "holdSeconds": {
+      "2": "2 s",
+      "3": "3 s",
+      "4": "4 s"
+    },
+    "takeOff": {
+      "1": "Fra stående",
+      "2": "Med tilløbsskridt"
+    },
+    "punchType": {
+      "1": "Jab",
+      "2": "Cross",
+      "3": "Hook",
+      "4": "Uppercut"
+    },
+    "bodySide": {
+      "1": "Venstre",
+      "2": "Højre"
+    },
+    "pullGrip": {
+      "1": "Overhåndsgreb",
+      "2": "Neutralt greb",
+      "3": "Underhåndsgreb"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Officiel konkurrence",
+      "2": "Test eller træning"
+    },
+    "brakeLoad": {
+      "75": "7,5 % af kropsvægten",
+      "90": "9 % af kropsvægten",
+      "100": "10 % af kropsvægten"
+    },
+    "stopRule": {
+      "1": "Første fald i hofterne",
+      "2": "Én korrektion tilladt"
+    },
+    "workoutLoad": {
+      "1": "Som foreskrevet",
+      "2": "Tilpasset"
+    },
+    "liftEvent": {
+      "1": "Konkurrence, tre løft",
+      "2": "Konkurrence, kun dette løft",
+      "3": "Test eller træning"
+    },
+    "liftGear": {
+      "1": "Raw (knæsleeves tilladt)",
+      "2": "Med knæbind eller støttedragt"
+    },
+    "dopingTested": {
+      "1": "Dopingtestet kategori",
+      "2": "Ikke angivet som testet"
+    },
+    "pushUpForm": {
+      "1": "40 s, strakt krop",
+      "2": "40 s, på knæene",
+      "3": "Uden tidsgrænse, strakt krop",
+      "4": "Uden tidsgrænse, på knæene"
+    },
+    "broncoForm": {
+      "1": "Græs, støvler med knopper, fod på linjen ved hver vending",
+      "2": "Andet"
+    },
+    "rugbyPosition": {
+      "1": "Første række (props, hooker)",
+      "2": "Anden række",
+      "3": "Tredje række",
+      "4": "Halvbacks",
+      "5": "Centre",
+      "6": "Wings og fullback"
+    },
+    "lineRule": {
+      "1": "Begge fødder over linjen",
+      "2": "Linjen kun berørt"
+    },
+    "rowForm": {
+      "1": "Stang i hoftehøjde, hæle på gulvet",
+      "2": "Modificeret pull-up: brystet til et bånd 20 cm under stangen"
+    },
+    "pressExercise": {
+      "1": "Bænkpres med vægtstang",
+      "2": "Anden presøvelse"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, tilladt at stille ned",
+      "2": "Anden vægt eller strækning"
+    },
+    "jumpForm": {
+      "1": "Gennemsnit af alle 10 hop",
+      "2": "Gennemsnit af de 5 bedste af 10 hop"
+    },
+    "fvForm": {
+      "1": "Friktionsergometer, 4 × 7 s mod 2, 3, 4 og 5 kg",
+      "2": "Andet"
+    },
+    "lactateForm": {
+      "1": "Løbebånd 0 %, fra 7,2 km/t, +1,8 km/t hvert 3. min, tærskel 4 mmol/l",
+      "2": "Løbebånd 1 %, fra 8,6 km/t, +1,4 km/t hvert 5. min, tærskel efter modificeret Dmax",
+      "3": "Andet"
+    },
+    "flyingRunUp": {
+      "1": "20 m fra stående",
+      "2": "30 m fra stående",
+      "3": "Andet tilløb"
+    }
+  },
   "assessments": {
     "all": "Alle sessioner"
   },

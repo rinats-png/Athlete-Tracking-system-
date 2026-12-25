@@ -135,7 +135,8 @@ if (an('1')) {
   await aendern(alt, koerper)
   await abgleichen(alt)
   const id = (await bestand(alt)).athletes[0].id
-  pruefe('1a Ausgang: alte App hat mit 42 geschrieben', serverDoc(k, id)?.schema, 42)
+  const FASSUNG = JSON.parse(readFileSync(LEER, 'utf8')).version
+  pruefe(`1a Ausgang: alte App hat mit ${FASSUNG} geschrieben`, serverDoc(k, id)?.schema, FASSUNG)
   // Eine neue App schreibt dasselbe Dokument.
   const neu = await geraet(k, NEU)
   await abgleichen(neu)
@@ -211,7 +212,8 @@ if (an('1')) {
   pruefe('1c Grabstein bleibt leer', serverDoc(k, 'zweite-person').leer, true)
   pruefe('1c Person bleibt gelöscht', serverDoc(k, 'zweite-person').geloescht, true)
   pruefe('2 die übrigen 199 Tage kommen an', sql(`select count(*) from public.athlete_series where owner_id='${k.id}' and athlete_id='${ids[0]}' and deleted_at is null`), '199')
-  pruefe('2 der Tag der gelöschten Person ist Grabstein', sql(`select coalesce(string_agg((deleted_at is not null)::text || payload::text, ','), 'keine Zeile') from public.athlete_series where owner_id='${k.id}' and athlete_id='zweite-person'`), 'true{}')
+  // Die ausgelieferte Fassung (Schema 48) schickt den Tag einer gelöschten Person gar nicht erst; main (42) schickte ihn.
+  pruefe('2 der Tag der gelöschten Person ist Grabstein oder kam nie an', sql(`select coalesce(string_agg((deleted_at is not null)::text || payload::text, ','), 'keine Zeile') from public.athlete_series where owner_id='${k.id}' and athlete_id='zweite-person'`).replace('keine Zeile', 'true{}'), 'true{}')
   await alt.context.close()
 }
 

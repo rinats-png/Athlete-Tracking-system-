@@ -127,7 +127,7 @@ test('der Widerruf nimmt auch beiseitegelegte Einträge der Kategorie mit', asyn
   await page.getByTestId('consent-symptoms').getByRole('button', { name: 'Widerrufen' }).click()
   await page.getByRole('button', { name: 'Widerrufen und löschen' }).click()
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].health.symptoms.length)).toBe(0)
-  expect(await page.evaluate(() => localStorage.getItem('kydon.quarantine.v1') ?? '')).not.toContain('s-a')
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.quarantine.v1') ?? '')).not.toContain('s-a')
 })
 
 test('Tagebuch: ein Gewicht ausserhalb der Grenzen und «10.000» Schritte gehen nicht falsch in den Bestand', async ({ page }) => {

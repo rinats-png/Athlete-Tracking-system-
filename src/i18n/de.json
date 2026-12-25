@@ -1172,6 +1172,129 @@
     "close": "Schließen",
     "infoTitle": "Erklärung"
   },
+  "variants": {
+    "title": "Ausführung",
+    "hint": "Die Ausführung ändert den Wert. Verglichen wird nur, was gleich ausgeführt wurde; ohne Angabe nur mit Messungen ohne Angabe.",
+    "changed": "Zuletzt anders ausgeführt. Dieser Wert wird nicht mit den früheren verglichen.",
+    "firstStated": "Frühere Messungen nennen keine Ausführung und werden mit dieser nicht verglichen. War sie gleich, trag sie dort unter «Wert korrigieren» nach.",
+    "withReference": "Vergleichswerte vorhanden",
+    "suggestion": "Vorschlag: {{variant}}. Dafür gibt es belegte Vergleichswerte.",
+    "posture": {
+      "1": "Sitzend",
+      "2": "Stehend",
+      "3": "Stehend, Arm gestreckt"
+    },
+    "holdSeconds": {
+      "2": "2 s",
+      "3": "3 s",
+      "4": "4 s"
+    },
+    "takeOff": {
+      "1": "Aus dem Stand",
+      "2": "Mit Anlaufschritt"
+    },
+    "punchType": {
+      "1": "Jab",
+      "2": "Cross",
+      "3": "Hook (Haken)",
+      "4": "Uppercut (Aufwärtshaken)"
+    },
+    "bodySide": {
+      "1": "Links",
+      "2": "Rechts"
+    },
+    "pullGrip": {
+      "1": "Obergriff",
+      "2": "Neutralgriff",
+      "3": "Untergriff"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Offizieller Wettkampf",
+      "2": "Test oder Training"
+    },
+    "brakeLoad": {
+      "75": "7,5 % des Körpergewichts",
+      "90": "9 % des Körpergewichts",
+      "100": "10 % des Körpergewichts"
+    },
+    "stopRule": {
+      "1": "Erstes Absinken der Hüfte",
+      "2": "Eine Korrektur erlaubt"
+    },
+    "workoutLoad": {
+      "1": "Wie vorgeschrieben",
+      "2": "Angepasst"
+    },
+    "liftEvent": {
+      "1": "Wettkampf, Dreikampf",
+      "2": "Wettkampf, nur diese Übung",
+      "3": "Test oder Training"
+    },
+    "liftGear": {
+      "1": "Raw (Kniehülsen erlaubt)",
+      "2": "Mit Kniebandagen oder Stützanzug"
+    },
+    "dopingTested": {
+      "1": "Dopinggeprüfte Kategorie",
+      "2": "Nicht als geprüft geführt"
+    },
+    "pushUpForm": {
+      "1": "40 s, gestreckter Körper",
+      "2": "40 s, auf den Knien",
+      "3": "Ohne Zeitgrenze, gestreckter Körper",
+      "4": "Ohne Zeitgrenze, auf den Knien"
+    },
+    "broncoForm": {
+      "1": "Rasen, Stollenschuhe, Fuss bei jeder Wende auf der Linie",
+      "2": "Anders"
+    },
+    "rugbyPosition": {
+      "1": "Erste Reihe (Pfeiler, Hakler)",
+      "2": "Zweite Reihe",
+      "3": "Dritte Reihe",
+      "4": "Halbspieler",
+      "5": "Innendreiviertel",
+      "6": "Aussendreiviertel und Schlussspieler"
+    },
+    "lineRule": {
+      "1": "Beide Füsse über die Linie",
+      "2": "Linie nur berühren"
+    },
+    "rowForm": {
+      "1": "Hüfthohe Stange, Fersen am Boden",
+      "2": "Modifizierter Klimmzug: Brust zum Band 20 cm unter der Stange"
+    },
+    "pressExercise": {
+      "1": "Bankdrücken mit der Langhantel",
+      "2": "Andere Drückübung"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, Absetzen erlaubt",
+      "2": "Andere Last oder Strecke"
+    },
+    "jumpForm": {
+      "1": "Mittel aller 10 Sprünge",
+      "2": "Mittel der 5 besten von 10 Sprüngen"
+    },
+    "fvForm": {
+      "1": "Reibungsergometer, 4 × 7 s gegen 2, 3, 4 und 5 kg",
+      "2": "Anders"
+    },
+    "lactateForm": {
+      "1": "Laufband 0 %, ab 7,2 km/h, +1,8 km/h je 3 min, Schwelle 4 mmol/l",
+      "2": "Laufband 1 %, ab 8,6 km/h, +1,4 km/h je 5 min, Schwelle nach modifiziertem Dmax",
+      "3": "Anders"
+    },
+    "flyingRunUp": {
+      "1": "20 m aus dem Stand",
+      "2": "30 m aus dem Stand",
+      "3": "Anderer Anlauf"
+    }
+  },
   "assessments": {
     "all": "Alle Termine"
   },

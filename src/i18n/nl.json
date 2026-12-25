@@ -1172,6 +1172,129 @@
     "close": "Sluiten",
     "infoTitle": "Uitleg"
   },
+  "variants": {
+    "title": "Uitvoering",
+    "hint": "De uitvoering verandert de waarde. Alleen wat gelijk is uitgevoerd, wordt vergeleken; zonder opgave alleen met metingen zonder opgave.",
+    "changed": "Vorige keer anders uitgevoerd. Deze waarde wordt niet met de eerdere vergeleken.",
+    "firstStated": "Eerdere metingen vermelden de uitvoering niet en worden niet met deze vergeleken. Was die gelijk, vul haar daar aan onder ‘Waarde corrigeren’.",
+    "withReference": "vergelijkingswaarden beschikbaar",
+    "suggestion": "Voorstel: {{variant}}. Daarvoor bestaan onderbouwde vergelijkingswaarden.",
+    "posture": {
+      "1": "Zittend",
+      "2": "Staand",
+      "3": "Staand, arm gestrekt"
+    },
+    "holdSeconds": {
+      "2": "2 s",
+      "3": "3 s",
+      "4": "4 s"
+    },
+    "takeOff": {
+      "1": "Uit stand",
+      "2": "Met aanlooppas"
+    },
+    "punchType": {
+      "1": "Jab",
+      "2": "Cross",
+      "3": "Hoek",
+      "4": "Uppercut"
+    },
+    "bodySide": {
+      "1": "Links",
+      "2": "Rechts"
+    },
+    "pullGrip": {
+      "1": "Bovenhands",
+      "2": "Neutrale greep",
+      "3": "Onderhands"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Officiële wedstrijd",
+      "2": "Test of training"
+    },
+    "brakeLoad": {
+      "75": "7,5 % van het lichaamsgewicht",
+      "90": "9 % van het lichaamsgewicht",
+      "100": "10 % van het lichaamsgewicht"
+    },
+    "stopRule": {
+      "1": "Eerste daling van de heupen",
+      "2": "Eén correctie toegestaan"
+    },
+    "workoutLoad": {
+      "1": "Zoals voorgeschreven",
+      "2": "Aangepast"
+    },
+    "liftEvent": {
+      "1": "Wedstrijd, drie lifts",
+      "2": "Wedstrijd, alleen deze lift",
+      "3": "Test of training"
+    },
+    "liftGear": {
+      "1": "Raw (kniesleeves toegestaan)",
+      "2": "Met kniebandages of ondersteunend pak"
+    },
+    "dopingTested": {
+      "1": "Categorie met dopingcontrole",
+      "2": "Niet als gecontroleerd vermeld"
+    },
+    "pushUpForm": {
+      "1": "40 s, gestrekt lichaam",
+      "2": "40 s, op de knieën",
+      "3": "Zonder tijdslimiet, gestrekt lichaam",
+      "4": "Zonder tijdslimiet, op de knieën"
+    },
+    "broncoForm": {
+      "1": "Gras, schoenen met noppen, bij elke keer een voet op de lijn",
+      "2": "Anders"
+    },
+    "rugbyPosition": {
+      "1": "Eerste rij (props, hooker)",
+      "2": "Tweede rij",
+      "3": "Derde rij",
+      "4": "Halfbacks (scrumhalf, flyhalf)",
+      "5": "Centers",
+      "6": "Wings en fullback"
+    },
+    "lineRule": {
+      "1": "Beide voeten over de lijn",
+      "2": "Lijn alleen aangeraakt"
+    },
+    "rowForm": {
+      "1": "Stang op heuphoogte, hielen op de vloer",
+      "2": "Aangepaste pull-up: borst tot een band 20 cm onder de stang"
+    },
+    "pressExercise": {
+      "1": "Bankdrukken met de halterstang",
+      "2": "Andere drukoefening"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, neerzetten toegestaan",
+      "2": "Ander gewicht of andere afstand"
+    },
+    "jumpForm": {
+      "1": "Gemiddelde van alle 10 sprongen",
+      "2": "Gemiddelde van de 5 beste van 10 sprongen"
+    },
+    "fvForm": {
+      "1": "Wrijvingsergometer, 4 × 7 s tegen 2, 3, 4 en 5 kg",
+      "2": "Anders"
+    },
+    "lactateForm": {
+      "1": "Loopband 0%, vanaf 7,2 km/u, +1,8 km/u per 3 min, drempel 4 mmol/l",
+      "2": "Loopband 1%, vanaf 8,6 km/u, +1,4 km/u per 5 min, drempel volgens aangepaste Dmax",
+      "3": "Anders"
+    },
+    "flyingRunUp": {
+      "1": "20 m uit stand",
+      "2": "30 m uit stand",
+      "3": "Andere aanloop"
+    }
+  },
   "assessments": {
     "all": "Alle sessies"
   },

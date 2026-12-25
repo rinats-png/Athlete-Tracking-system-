@@ -138,6 +138,7 @@ const loesche = (s, name, id) => { const c = s.athletes.find((x) => x.name === n
     with t as (insert into public.teams (owner_id) values ('${a.id}') returning id) insert into public.team_members (team_id, user_id, role) select id, u::uuid, r from t, (values ('${a.id}', 'owner'), ('${b.id}', 'coach')) v(u, r)`)
   await mal(ga); await gb.page.evaluate(() => localStorage.setItem('kydon.team.carry', 'keep')); await mal(gb, gb)
   pruefe('T der Trainer hat Cem', await titel(gb, 'Cem'), ['Sprint', 'Zug'])
+  await ga.page.goto('/icon-192.png') // ohne Netz: Die offene Seite holte die Löschung sonst selbst, ehe hier geändert wird
   await aendern(gb, (_x, s) => { loesche(s, 'Cem', 'w1'); loesche(s, 'Cem', 'w2') }); await mal(gb)
   await aendern(ga, (_x, s) => { Object.assign(s.athletes.find((x) => x.name === 'Cem').workouts.find((w) => w.id === 'w1'), { title: 'Sprint geändert', updatedAt: jetzt() }) }); await mal(ga)
   console.log('   A', JSON.stringify([await titel(ga, 'Cem'), await fragen(ga)]))

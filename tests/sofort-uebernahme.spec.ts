@@ -395,3 +395,33 @@ test.describe('R5: Bestand aus einer neueren Fassung, dann ein anderes Konto', (
     expect(g.k.occupant()).toBe(TRAINER)
   })
 })
+
+test.describe('Frisches Gerät, im Profil schon Eigenes eingetragen', () => {
+  const profil = (ziel: string) => ({ ...person('x', '').profile, onboardingCompletedAt: ALT, goal: ziel })
+  const zwei = async (imKonto: string, hier: string) => {
+    const { server, g } = await konto(ada({ profile: profil(imKonto) }))
+    const b = await Geraet.neu(server, storeOf(person('athlete-1', '', { profile: profil(hier) })))
+    for (let i = 0; i < 2; i++) await b.sync()
+    return { server, g, b, fragen: b.k.readSyncBase()?.conflicts.map((c) => [c.area, c.id]) ?? [] }
+  }
+
+  test('fehlt es im Konto, geht es mit; gefragt wird nicht', async () => {
+    const { b, fragen } = await zwei('', 'Marathon')
+    expect(b.data.athletes.map((a) => [a.name, a.profile.goal, a.workouts.length])).toEqual([['Ada', 'Marathon', 2]])
+    expect(fragen).toEqual([])
+  })
+
+  test('steht dort etwas anderes, wird gefragt, und keines von beidem ist weg', async () => {
+    const { server, b, fragen } = await zwei('Halbmarathon', 'Marathon')
+    expect(b.data.athletes.map((a) => [a.name, a.workouts.length])).toEqual([['Ada', 2]])
+    expect(fragen).toEqual([['profile', '']])
+    expect(JSON.stringify([b.data, b.k.readSyncBase()])).toContain('"Marathon"')
+    expect(JSON.stringify(server.documents)).toContain('Halbmarathon')
+  })
+
+  test('steht dort dasselbe, wird nicht gefragt', async () => {
+    const { b, fragen } = await zwei('Marathon', 'Marathon')
+    expect(b.data.athletes.map((a) => [a.name, a.profile.goal])).toEqual([['Ada', 'Marathon']])
+    expect(fragen).toEqual([])
+  })
+})

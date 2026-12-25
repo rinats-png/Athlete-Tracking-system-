@@ -6,7 +6,7 @@ import { CURRENT_SCHEMA_VERSION, emptyAthlete, parseAthlete, parseDayLists } fro
 import { readAthlete } from '@/lib/store/readAthlete'
 import { followRenamedAthletes } from '@/lib/pendingReports'
 import { isWriteLocked, newId, type StoredAthlete, type StoredData } from '@/lib/store/localStore'
-import { isBlankPlaceholder, isDemoOnly, isFreshSetup } from '@/lib/store/placeholder'
+import { SETUP, isBlankPlaceholder, isDemoOnly, isFreshSetup, sameAs } from '@/lib/store/placeholder'
 import { birthsIn, birthsOf, isSomeoneElse, joinBirths, namedOther, withUid } from '@/domain/birth'
 import { canonicalJson, fingerprint, sameDocument } from '@/domain/fingerprint'
 import { adoptRemote, keepHidden, withPrivateDecision } from '@/domain/documentMerge'
@@ -1137,7 +1137,10 @@ class Run {
       // ein nur eingerichteter weicht, wenn dieses Gerät den Athleten noch
       // nicht vom Konto kennt — und nur im eigenen Bestand: im Team ist
       // `athlete-1` eine andere Person, ihre Körpermasse gehören nicht dorthin.
-      if (isBlankPlaceholder(athlete) && !known) {
+      // Steht im Profil schon Eigenes und im Konto jemand unter dieser Kennung, weicht er nicht still: Dann vergleicht der
+      // Lauf wie sonst und fragt, wo beide etwas anderes sagen.
+      const own = head && !head.deleted_at && this.uid === this.me && !sameAs(emptyAthlete().profile, athlete.profile, SETUP)
+      if (isBlankPlaceholder(athlete) && !known && !own) {
         yielding.set(id, athlete)
         continue
       }
@@ -1148,7 +1151,7 @@ class Run {
       }
       // Was schon einmal abgeglichen war, ist nicht frisch — es hat nur seinen gemeinsamen Stand verloren.
       const fresh = state.lastSyncedAt == null || athlete.createdAt > state.lastSyncedAt
-      if (head && !head.deleted_at && this.uid === this.me && !seen && fresh && isFreshSetup(athlete)) {
+      if (head && !head.deleted_at && this.uid === this.me && !seen && fresh && !own && isFreshSetup(athlete)) {
         yielding.set(id, athlete)
         continue
       }

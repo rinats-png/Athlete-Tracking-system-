@@ -1172,6 +1172,129 @@
     "close": "Cerrar",
     "infoTitle": "Explicación"
   },
+  "variants": {
+    "title": "Variante",
+    "hint": "La forma de ejecución cambia el valor. Solo se compara lo que se ha ejecutado igual; sin indicación, solo con mediciones que tampoco la tienen.",
+    "changed": "La última vez se ejecutó de otra forma. Este valor no se compara con los anteriores.",
+    "firstStated": "Las mediciones anteriores no indican la ejecución y no se comparan con esta. Si fue igual, añádela allí en «Corregir valor».",
+    "withReference": "valores de referencia disponibles",
+    "suggestion": "Sugerencia: {{variant}}. Para ello hay valores de referencia documentados.",
+    "posture": {
+      "1": "Sentado",
+      "2": "De pie",
+      "3": "De pie, brazo estirado"
+    },
+    "holdSeconds": {
+      "2": "2 s",
+      "3": "3 s",
+      "4": "4 s"
+    },
+    "takeOff": {
+      "1": "Desde parado",
+      "2": "Con un paso de impulso"
+    },
+    "punchType": {
+      "1": "Jab",
+      "2": "Cross",
+      "3": "Gancho (hook)",
+      "4": "Uppercut"
+    },
+    "bodySide": {
+      "1": "Izquierda",
+      "2": "Derecha"
+    },
+    "pullGrip": {
+      "1": "Agarre prono",
+      "2": "Agarre neutro",
+      "3": "Agarre supino"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Competición oficial",
+      "2": "Test o entrenamiento"
+    },
+    "brakeLoad": {
+      "75": "7,5 % del peso corporal",
+      "90": "9 % del peso corporal",
+      "100": "10 % del peso corporal"
+    },
+    "stopRule": {
+      "1": "Primera caída de la cadera",
+      "2": "Una corrección permitida"
+    },
+    "workoutLoad": {
+      "1": "Según lo prescrito",
+      "2": "Adaptada"
+    },
+    "liftEvent": {
+      "1": "Competición, tres levantamientos",
+      "2": "Competición, solo este levantamiento",
+      "3": "Test o entrenamiento"
+    },
+    "liftGear": {
+      "1": "Raw (rodilleras permitidas)",
+      "2": "Con vendas de rodilla o traje de soporte"
+    },
+    "dopingTested": {
+      "1": "Categoría con control",
+      "2": "No consta como controlada"
+    },
+    "pushUpForm": {
+      "1": "40 s, cuerpo recto",
+      "2": "40 s, sobre las rodillas",
+      "3": "Sin límite de tiempo, cuerpo recto",
+      "4": "Sin límite de tiempo, sobre las rodillas"
+    },
+    "broncoForm": {
+      "1": "Césped, botas con tacos, pie en la línea en cada giro",
+      "2": "Otra"
+    },
+    "rugbyPosition": {
+      "1": "Primera línea",
+      "2": "Segunda línea",
+      "3": "Tercera línea",
+      "4": "Medios",
+      "5": "Centros",
+      "6": "Alas y zaguero"
+    },
+    "lineRule": {
+      "1": "Los dos pies más allá de la línea",
+      "2": "Solo tocar la línea"
+    },
+    "rowForm": {
+      "1": "Barra a la altura de la cadera, talones en el suelo",
+      "2": "Dominada modificada: pecho hasta una banda 20 cm bajo la barra"
+    },
+    "pressExercise": {
+      "1": "Press de banca con barra",
+      "2": "Otro ejercicio de empuje"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, se permite apoyar",
+      "2": "Otra carga o recorrido"
+    },
+    "jumpForm": {
+      "1": "Media de los 10 saltos",
+      "2": "Media de los 5 mejores de 10 saltos"
+    },
+    "fvForm": {
+      "1": "Ergómetro de fricción, 4 × 7 s contra 2, 3, 4 y 5 kg",
+      "2": "Otro"
+    },
+    "lactateForm": {
+      "1": "Cinta 0 %, desde 7,2 km/h, +1,8 km/h cada 3 min, umbral 4 mmol/l",
+      "2": "Cinta 1 %, desde 8,6 km/h, +1,4 km/h cada 5 min, umbral por Dmax modificado",
+      "3": "Otro"
+    },
+    "flyingRunUp": {
+      "1": "20 m desde parado",
+      "2": "30 m desde parado",
+      "3": "Otra carrera previa"
+    }
+  },
   "assessments": {
     "all": "Todas las sesiones"
   },

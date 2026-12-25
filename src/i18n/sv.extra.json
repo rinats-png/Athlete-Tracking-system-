@@ -8573,25 +8573,17 @@
   },
   "variants": {
     "lineRule": {
-      "1": "Båda fötterna över linjen",
-      "2": "Linjen bara vidrörd",
       "3": "Båda fötterna över linjen, inomhus"
     },
     "stopRule": {
-      "1": "Första sänkningen av höfterna",
-      "2": "En korrigering tillåten",
       "3": "Med band, en varning",
       "4": "Varje hållningsfel räknas, en rättelse"
     },
     "pressExercise": {
-      "1": "Bänkpress med skivstång",
-      "2": "Annan pressövning",
       "3": "Bänkpress, fast upptrappning",
       "4": "Sittande frontpress, fast upptrappning"
     },
     "jumpForm": {
-      "1": "Medelvärde av alla 10 hopp",
-      "2": "Medelvärde av de 5 bästa av 10 hopp",
       "3": "5 bästa hopp, bästa av 3 omgångar"
     },
     "runDistance": {
@@ -8615,111 +8607,6 @@
       "2": "Frontböj",
       "3": "Gobletböj",
       "4": "Annan knäböj"
-    },
-    "title": "Utförande",
-    "hint": "Utförandet ändrar värdet. Bara det som utförts på samma sätt jämförs; utan uppgift endast med mätningar utan uppgift.",
-    "changed": "Utfördes annorlunda förra gången. Värdet jämförs inte med de tidigare.",
-    "firstStated": "Tidigare mätningar anger inte utförandet och jämförs inte med den här. Var det samma, lägg till det där under ”Rätta värde”.",
-    "withReference": "referensvärden finns",
-    "suggestion": "Förslag: {{variant}}. För det finns belagda referensvärden.",
-    "posture": {
-      "1": "Sittande",
-      "2": "Stående",
-      "3": "Stående, rak arm"
-    },
-    "holdSeconds": {
-      "2": "2 s",
-      "3": "3 s",
-      "4": "4 s"
-    },
-    "takeOff": {
-      "1": "Från stillastående",
-      "2": "Med ansatssteg"
-    },
-    "punchType": {
-      "1": "Jab",
-      "2": "Cross",
-      "3": "Krok",
-      "4": "Uppercut"
-    },
-    "bodySide": {
-      "1": "Vänster",
-      "2": "Höger"
-    },
-    "pullGrip": {
-      "1": "Överhandsgrepp",
-      "2": "Neutralt grepp",
-      "3": "Underhandsgrepp"
-    },
-    "poolLengthM": {
-      "25": "25 m",
-      "50": "50 m"
-    },
-    "raceTime": {
-      "1": "Officiell tävling",
-      "2": "Test eller träning"
-    },
-    "brakeLoad": {
-      "75": "7,5 % av kroppsvikten",
-      "90": "9 % av kroppsvikten",
-      "100": "10 % av kroppsvikten"
-    },
-    "workoutLoad": {
-      "1": "Enligt föreskrift",
-      "2": "Anpassad"
-    },
-    "liftEvent": {
-      "1": "Tävling, tre lyft",
-      "2": "Tävling, bara detta lyft",
-      "3": "Test eller träning"
-    },
-    "liftGear": {
-      "1": "Raw (knäsleeves tillåtna)",
-      "2": "Med knälindor eller stöddräkt"
-    },
-    "dopingTested": {
-      "1": "Dopningstestad kategori",
-      "2": "Inte angiven som testad"
-    },
-    "pushUpForm": {
-      "1": "40 s, rak kropp",
-      "2": "40 s, på knä",
-      "3": "Utan tidsgräns, rak kropp",
-      "4": "Utan tidsgräns, på knä"
-    },
-    "broncoForm": {
-      "1": "Gräs, dobbskor, fot på linjen vid varje vändning",
-      "2": "Annat"
-    },
-    "rugbyPosition": {
-      "1": "Första raden (props, hooker)",
-      "2": "Andra raden",
-      "3": "Tredje raden",
-      "4": "Halvbackar",
-      "5": "Centrar",
-      "6": "Wingar och fullback"
-    },
-    "rowForm": {
-      "1": "Stång i höfthöjd, hälarna i golvet",
-      "2": "Modifierat räckhäv: bröstet till ett band 20 cm under stången"
-    },
-    "carryForm": {
-      "1": "2 × 18 kg, 4 × 22,86 m, tillåtet att ställa ned",
-      "2": "Annan vikt eller sträcka"
-    },
-    "fvForm": {
-      "1": "Friktionsergometer, 4 × 7 s mot 2, 3, 4 och 5 kg",
-      "2": "Annat"
-    },
-    "lactateForm": {
-      "1": "Löpband 0 %, från 7,2 km/h, +1,8 km/h var 3:e min, tröskel 4 mmol/l",
-      "2": "Löpband 1 %, från 8,6 km/h, +1,4 km/h var 5:e min, tröskel enligt modifierad Dmax",
-      "3": "Annat"
-    },
-    "flyingRunUp": {
-      "1": "20 m från stillastående",
-      "2": "30 m från stillastående",
-      "3": "Annan ansats"
     }
   },
   "variantSteps": {

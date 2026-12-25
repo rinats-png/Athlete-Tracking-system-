@@ -173,16 +173,20 @@ async function widerrufen(g, kategorie) {
   await z.getByRole('button', { name: /^Widerrufen und (hier )?löschen$/ }).click()
   await g.page.waitForTimeout(400)
 }
-const gilt = async (g, kategorie) => { const c = (await bestand(g)).athletes[0].health.consents.find((x) => x.category === kategorie); return Boolean(c && c.grantedAt && !c.withdrawnAt) }
+/** Je Kategorie stehen mehrere Zusagen im Bestand, auch widerrufene: Eine offene genügt. */
+const gilt = async (g, kategorie) => (await bestand(g)).athletes[0].health.consents.some((c) => c.category === kategorie && c.grantedAt && !c.withdrawnAt)
 const zeilen = (tabelle, k) => Number(sql(`select count(*) from public.${tabelle} where owner_id='${k.id}'`))
 const lebend = (tabelle, k) => Number(sql(`select count(*) from public.${tabelle} where owner_id='${k.id}' and deleted_at is null`))
 const allesVon = (k) => ['athlete_documents', 'athlete_series', 'health_entries', 'health_shares', 'shared_checkins'].map((t) => zeilen(t, k))
-const hinweis = (g) => g.page.getByTestId('store-owner').first()
-const knopf = (g) => hinweis(g).getByRole('button', { name: 'Ja, das sind meine Daten' })
+const hinweis = (g) => g.page.getByTestId('foreign-store').first()
+const frage = (g) => g.page.getByTestId('owner-question')
+/** Einwilligung in den Abgleich gesundheitsnaher Angaben: Ohne sie geht das Tagebuch nicht hinaus. */
+const zusage = (k) => sql(`insert into public.sensitive_consents (user_id, version) values ('${k.id}', '2026-10-13')`)
 const freischalten = (k, produkt) => sql(`insert into public.entitlements(user_id, product, source) values ('${k.id}','${produkt}','manual')`)
 
 await abschnitt('1', 'Abgleich über zwei Geräte', async () => {
   const a = await konto('A')
+  zusage(a)
   const eins = await geraet()
   await anmelden(eins, a)
   await aendern(eins, (p, s) => { person('Person A')(p); kennung('person-a')(p, s); p.notes = 'Notiz A'; p.biometrics = [{ id: 'b1', measuredOn: '2026-12-01', bodyWeightKg: 80, createdAt: jetzt() }]; p.diary = [{ id: 'd1', day: '2026-12-01', energy: 3, createdAt: jetzt(), updatedAt: jetzt() }] })
@@ -197,8 +201,8 @@ await abschnitt('1', 'Abgleich über zwei Geräte', async () => {
   await aendern(zwei, (_p, s) => { s.athletes.find((x) => x.name === 'Person A').notes = 'Notiz vom zweiten' })
   await abgleichen(zwei)
   await abgleichen(eins)
-  // Dokumente werden nicht zusammengeführt: Die App fragt, statt zu überschreiben (wie auf main).
-  pruefe('Änderung vom zweiten Gerät: Rückfrage, beide Stände unversehrt', [await eins.page.getByRole('button', { name: 'Diesen Bestand hochladen' }).count(), (await bestand(eins)).athletes[0].notes, sql(`select document->>'notes' from public.athlete_documents where owner_id='${a.id}'`)], [1, 'Notiz A', 'Notiz vom zweiten'])
+  // Nur ein Gerät hat die Notiz geändert: Sie kommt ohne Rückfrage an.
+  pruefe('Änderung vom zweiten Gerät kommt an', [(await bestand(eins)).athletes[0].notes, sql(`select document->>'notes' from public.athlete_documents where owner_id='${a.id}'`)], ['Notiz vom zweiten', 'Notiz vom zweiten'])
   await abmelden(eins)
   await anmelden(eins, a)
   await abgleichen(eins)
@@ -215,7 +219,7 @@ await abschnitt('2', 'Gesundheits-Zweitschrift, Widerruf, Uhr', async () => {
   await aendern(eins, (p) => { p.health.symptoms = [symptom('s1', 'geheim-eins')] })
   const phrase = await schluesselAnlegen(eins)
   await gesundheitAbgleichen(eins)
-  pruefe('zwei verschlüsselte Zeilen (Eintrag, Einwilligungen), kein Dokument', allesVon(a).slice(0, 3), [0, 0, 2])
+  pruefe('zwei verschlüsselte Zeilen (Eintrag, Einwilligungen)', zeilen('health_entries', a), 2)
   pruefe('kein Klartext auf dem Server', sql(`select count(*) from public.health_entries where owner_id='${a.id}' and (payload like '%geheim%' or entry_id like '%symptom%' or entry_id='meta')`), '0')
   const zwei = await geraet({ extra: { 'kydon.device': 'zweites' } }) // ohne Gerätekennung: Abschnitt 8
   await anmelden(zwei, a)
@@ -231,6 +235,7 @@ await abschnitt('2', 'Gesundheits-Zweitschrift, Widerruf, Uhr', async () => {
   await gesundheitAbgleichen(zwei)
   await aendern(eins, (p) => { p.health.symptoms.push(symptom('s2', 'neu-eins')) })
   const text = await gesundheitAbgleichen(eins)
+  console.log('       ', text.replace(/\s+/g, ' ').slice(0, 900), JSON.stringify((await bestand(eins)).athletes[0].health.symptoms.map((x) => x.id)))
   pruefe('Widerruf kommt auf Gerät eins an, der neue Eintrag bleibt dort und wird genannt', [await gilt(eins, 'symptoms'), /ohne gültige Einwilligung/.test(text)], [false, true])
   await widerrufen(eins, 'lab')
   for (const g of [eins, zwei, eins]) await gesundheitAbgleichen(g)

@@ -8573,25 +8573,17 @@
   },
   "variants": {
     "lineRule": {
-      "1": "Both feet over the line",
-      "2": "Line only touched",
       "3": "Both feet over the line, indoors"
     },
     "stopRule": {
-      "1": "First drop of the hips",
-      "2": "One correction allowed",
       "3": "With band, one warning",
       "4": "Every form fault counts, one correction"
     },
     "pressExercise": {
-      "1": "Barbell bench press",
-      "2": "Another press",
       "3": "Bench press, set build-up",
       "4": "Seated front press, set build-up"
     },
     "jumpForm": {
-      "1": "Mean of all 10 jumps",
-      "2": "Mean of the best 5 of 10 jumps",
       "3": "5 best jumps, best of 3 rounds"
     },
     "runDistance": {
@@ -8615,111 +8607,6 @@
       "2": "Front squat",
       "3": "Goblet squat",
       "4": "Other squat"
-    },
-    "title": "Variant",
-    "hint": "The way the test is performed changes the value. Only like is compared with like; without a statement, only with others that have none.",
-    "changed": "Performed differently last time. This value is not compared with the earlier ones.",
-    "firstStated": "Earlier measurements do not state how the test was performed and are not compared with this one. If it was the same, add it there under “Correct value”.",
-    "withReference": "reference values available",
-    "suggestion": "Suggestion: {{variant}}. Documented reference values exist for it.",
-    "posture": {
-      "1": "Seated",
-      "2": "Standing",
-      "3": "Standing, arm straight"
-    },
-    "holdSeconds": {
-      "2": "2 s",
-      "3": "3 s",
-      "4": "4 s"
-    },
-    "takeOff": {
-      "1": "From standing",
-      "2": "With an approach step"
-    },
-    "punchType": {
-      "1": "Jab",
-      "2": "Cross",
-      "3": "Hook",
-      "4": "Uppercut"
-    },
-    "bodySide": {
-      "1": "Left",
-      "2": "Right"
-    },
-    "pullGrip": {
-      "1": "Overhand grip",
-      "2": "Neutral grip",
-      "3": "Underhand grip"
-    },
-    "poolLengthM": {
-      "25": "25 m",
-      "50": "50 m"
-    },
-    "raceTime": {
-      "1": "Official competition",
-      "2": "Test or training"
-    },
-    "brakeLoad": {
-      "75": "7.5% of body weight",
-      "90": "9% of body weight",
-      "100": "10% of body weight"
-    },
-    "workoutLoad": {
-      "1": "As prescribed",
-      "2": "Scaled"
-    },
-    "liftEvent": {
-      "1": "Competition, full meet",
-      "2": "Competition, this lift only",
-      "3": "Test or training"
-    },
-    "liftGear": {
-      "1": "Raw (knee sleeves allowed)",
-      "2": "With knee wraps or supportive suit"
-    },
-    "dopingTested": {
-      "1": "Drug-tested category",
-      "2": "Not listed as tested"
-    },
-    "pushUpForm": {
-      "1": "40 s, straight body",
-      "2": "40 s, on the knees",
-      "3": "No time limit, straight body",
-      "4": "No time limit, on the knees"
-    },
-    "broncoForm": {
-      "1": "Grass, studded boots, foot on the line at every turn",
-      "2": "Other"
-    },
-    "rugbyPosition": {
-      "1": "Front row (props, hooker)",
-      "2": "Second row",
-      "3": "Back row",
-      "4": "Half-backs",
-      "5": "Centres",
-      "6": "Wings and full-back"
-    },
-    "rowForm": {
-      "1": "Hip-height bar, heels on the floor",
-      "2": "Modified pull-up: chest to a band 20 cm below the bar"
-    },
-    "carryForm": {
-      "1": "2 × 18 kg, 4 × 22.86 m, setting down allowed",
-      "2": "Another load or course"
-    },
-    "fvForm": {
-      "1": "Friction ergometer, 4 × 7 s against 2, 3, 4 and 5 kg",
-      "2": "Other"
-    },
-    "lactateForm": {
-      "1": "Treadmill 0%, from 7.2 km/h, +1.8 km/h every 3 min, threshold 4 mmol/l",
-      "2": "Treadmill 1%, from 8.6 km/h, +1.4 km/h every 5 min, threshold by modified Dmax",
-      "3": "Other"
-    },
-    "flyingRunUp": {
-      "1": "20 m from standing",
-      "2": "30 m from standing",
-      "3": "Other run-up"
     }
   },
   "variantSteps": {

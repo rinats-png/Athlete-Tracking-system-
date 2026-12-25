@@ -1172,6 +1172,129 @@
     "close": "Fermer",
     "infoTitle": "Explication"
   },
+  "variants": {
+    "title": "Variante",
+    "hint": "La façon d’exécuter le test change la valeur. Seules des exécutions identiques sont comparées ; sans indication, uniquement avec d’autres mesures sans indication.",
+    "changed": "Exécuté autrement la dernière fois. Cette valeur n’est pas comparée aux précédentes.",
+    "firstStated": "Les mesures précédentes n’indiquent pas l’exécution et ne sont pas comparées à celle-ci. Si elle était identique, ajoute-la sous « Corriger la valeur ».",
+    "withReference": "valeurs de référence disponibles",
+    "suggestion": "Suggestion : {{variant}}. Des valeurs de référence documentées existent pour cette variante.",
+    "posture": {
+      "1": "Assis",
+      "2": "Debout",
+      "3": "Debout, bras tendu"
+    },
+    "holdSeconds": {
+      "2": "2 s",
+      "3": "3 s",
+      "4": "4 s"
+    },
+    "takeOff": {
+      "1": "Sans élan",
+      "2": "Avec un pas d’élan"
+    },
+    "punchType": {
+      "1": "Jab",
+      "2": "Cross",
+      "3": "Crochet",
+      "4": "Uppercut"
+    },
+    "bodySide": {
+      "1": "Gauche",
+      "2": "Droite"
+    },
+    "pullGrip": {
+      "1": "Pronation",
+      "2": "Prise neutre",
+      "3": "Supination"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Compétition officielle",
+      "2": "Test ou entraînement"
+    },
+    "brakeLoad": {
+      "75": "7,5 % du poids de corps",
+      "90": "9 % du poids de corps",
+      "100": "10 % du poids de corps"
+    },
+    "stopRule": {
+      "1": "Première chute des hanches",
+      "2": "Une correction permise"
+    },
+    "workoutLoad": {
+      "1": "Comme prescrit",
+      "2": "Adaptée"
+    },
+    "liftEvent": {
+      "1": "Compétition, trois mouvements",
+      "2": "Compétition, ce mouvement seul",
+      "3": "Test ou entraînement"
+    },
+    "liftGear": {
+      "1": "Raw (genouillères souples autorisées)",
+      "2": "Avec bandes de genoux ou combinaison de soutien"
+    },
+    "dopingTested": {
+      "1": "Catégorie contrôlée",
+      "2": "Non indiquée comme contrôlée"
+    },
+    "pushUpForm": {
+      "1": "40 s, corps tendu",
+      "2": "40 s, sur les genoux",
+      "3": "Sans limite de temps, corps tendu",
+      "4": "Sans limite de temps, sur les genoux"
+    },
+    "broncoForm": {
+      "1": "Herbe, chaussures à crampons, pied sur la ligne à chaque demi-tour",
+      "2": "Autre"
+    },
+    "rugbyPosition": {
+      "1": "Première ligne",
+      "2": "Deuxième ligne",
+      "3": "Troisième ligne",
+      "4": "Demis",
+      "5": "Centres",
+      "6": "Ailiers et arrière"
+    },
+    "lineRule": {
+      "1": "Les deux pieds au-delà de la ligne",
+      "2": "Ligne seulement touchée"
+    },
+    "rowForm": {
+      "1": "Barre à hauteur de hanche, talons au sol",
+      "2": "Traction modifiée : poitrine jusqu’à une bande 20 cm sous la barre"
+    },
+    "pressExercise": {
+      "1": "Développé couché à la barre",
+      "2": "Autre exercice de poussée"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, poser autorisé",
+      "2": "Autre charge ou parcours"
+    },
+    "jumpForm": {
+      "1": "Moyenne des 10 sauts",
+      "2": "Moyenne des 5 meilleurs sauts sur 10"
+    },
+    "fvForm": {
+      "1": "Ergomètre à friction, 4 × 7 s contre 2, 3, 4 et 5 kg",
+      "2": "Autre"
+    },
+    "lactateForm": {
+      "1": "Tapis 0 %, dès 7,2 km/h, +1,8 km/h toutes les 3 min, seuil 4 mmol/l",
+      "2": "Tapis 1 %, dès 8,6 km/h, +1,4 km/h toutes les 5 min, seuil par Dmax modifié",
+      "3": "Autre"
+    },
+    "flyingRunUp": {
+      "1": "20 m départ arrêté",
+      "2": "30 m départ arrêté",
+      "3": "Autre élan"
+    }
+  },
   "assessments": {
     "all": "Toutes les sessions"
   },
