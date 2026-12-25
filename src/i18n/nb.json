@@ -856,7 +856,6 @@
   "diag": {
     "eyebrow": "Diagnostikk",
     "title": "Hva vil du teste?",
-    "intro": "Velg først, så listen. Databasen har {{count}} tester — de som er relevante for deg kommer først.",
     "noSportHint": "Ingen hovedidrett valgt ennå.",
     "sports": "Dine idretter",
     "addSport": "Legg til en idrett",
@@ -881,7 +880,7 @@
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tester",
     "openSport": "Åpne idrett",
-    "search": "Søk test, idrett eller mål",
+    "search": "Test, idrett eller mål",
     "measured": "{{n}} av {{of}} målt",
     "areaHints": {
       "strength": "Relevante styrketester.",
@@ -1765,7 +1764,8 @@
     "next": {
       "title": "Neste test",
       "open": "Åpne testen",
-      "none": "Ingen test foreslått."
+      "none": "Ingen test foreslått.",
+      "alternative": "Alternativ"
     },
     "event": {
       "title": "Konkurranse",
@@ -1874,7 +1874,13 @@
       "open": "Ingen vurdering mulig ennå",
       "line": "Forløp over {{count}} målinger",
       "all": "Alle verdier",
-      "baselineConditions": "Utgangsverdi under disse forholdene"
+      "baselineConditions": "Utgangsverdi under disse forholdene",
+      "short": {
+        "better": "bedre",
+        "worse": "dårligere",
+        "within_noise": "innenfor svingningen",
+        "open": "endring åpen"
+      }
     },
     "dataTitle": "Målingene dine hittil",
     "coverageIn": "Kjernetester · {{sport}}"

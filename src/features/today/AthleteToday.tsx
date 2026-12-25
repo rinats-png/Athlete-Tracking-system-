@@ -14,6 +14,7 @@ import { sessionThumbImage } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { SportHero } from '@/components/ui/SportHero'
+import { ProgressCard } from '@/components/ui/Progress'
 import { Development } from './Development'
 import { StartCard } from './StartCard'
 import { openGoal, startFocus, type StartFocus } from '@/domain/startFocus'
@@ -115,9 +116,9 @@ function Header() {
   // Kurzer Wochentag ohne Punkt: die Zeile steht in Versalien.
   const date = new Date().toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'long' }).replace(/^(\p{L}+)\./u, '$1')
   return (
-    <header className="mb-5 pt-1">
+    <header className="mb-4 pt-1">
       <p className="eyebrow">{date}{discipline && ` · ${pick(discipline.name, locale)}`}</p>
-      <h1 className="mt-1.5 font-display text-[32px] leading-[1.12] font-bold [overflow-wrap:anywhere] sm:text-[40px]">{t(`athleteToday.greeting.${greeting}`, { name: name ? `, ${name}` : '' })}</h1>
+      <h1 className="k-h1 mt-1.5 [overflow-wrap:anywhere]">{t(`athleteToday.greeting.${greeting}`, { name: name ? `, ${name}` : '' })}</h1>
     </header>
   )
 }
@@ -140,7 +141,7 @@ function TodayWithData({ today, focus, plan, block, locked, day }: {
   const { data, workouts } = useAppData()
   const testName = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
   // Der nächste Test nur, wenn die Hauptkarte nicht schon zu ihm führt.
-  const heroSlug = focus.kind === 'retest' ? focus.due.slug : focus.kind === 'goal' ? focus.slug : null
+  const heroSlug = focus.kind === 'retest' ? focus.due.slug : focus.kind === 'goal' ? focus.slug : focus.kind === 'baseline' && !focus.due ? today.nextTest?.slug ?? null : null
   const nextSlug = today.nextTest?.slug ?? null
   const nextTest = today.nextTest ? getTest(today.nextTest.slug) : null
   const staerken = useStaerken()
@@ -169,7 +170,7 @@ function TodayWithData({ today, focus, plan, block, locked, day }: {
       <Header />
 
       <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:grid-rows-[auto_1fr] lg:gap-x-8">
-        <div className="min-w-0 space-y-4 lg:col-start-1 lg:row-start-1">
+        <div className="min-w-0 space-y-3 lg:col-start-1 lg:row-start-1">
           {trainingIsHero ? (
             <div data-testid="today-measure" data-state="training">
               <div data-testid="today-session">
@@ -193,20 +194,28 @@ function TodayWithData({ today, focus, plan, block, locked, day }: {
             <StartCard focus={focus.kind === 'training' ? { kind: 'state', result: singles[0] } : focus} nextSlug={nextSlug} />
           )}
           {today.coverage && today.coverage.total > 0 && (
-            <Link to="/diagnostik" data-testid="today-coverage" className="panel block min-w-0 p-[18px]">
-              <span className="flex items-baseline justify-between gap-3">
-                <span className="min-w-0 text-[16px] font-bold tracking-[-0.015em]">{t('athleteToday.coverageIn', { sport: pick(discipline?.name, locale) })}</span>
-                <span className="text-[16px] font-bold whitespace-nowrap tabular-nums">{today.coverage.measured} / {today.coverage.total}</span>
-              </span>
-              <span aria-hidden className="mt-3 block h-[7px] overflow-hidden rounded-pill bg-[var(--k-progress-track)]">
-                <span className="block h-full rounded-pill bg-[var(--k-progress)]" style={{ width: `${(today.coverage.measured / today.coverage.total) * 100}%` }} />
-              </span>
-              <span className="mt-2.5 block text-[13px] leading-snug text-ink-secondary">
-                {today.coverage.missing.length > 0 ? t('athleteToday.coverageMissing', { names: today.coverage.missing.map(testName).join(', ') }) : t('athleteToday.coverageComplete')}
-              </span>
+            <Link to="/diagnostik" data-testid="today-coverage" className="block min-w-0">
+              <ProgressCard
+                title={t('athleteToday.coverageIn', { sport: pick(discipline?.name, locale) })}
+                done={today.coverage.measured}
+                total={today.coverage.total}
+                note={today.coverage.missing.length > 0 ? t('athleteToday.coverageMissing', { names: today.coverage.missing.map(testName).join(', ') }) : t('athleteToday.coverageComplete')}
+              />
             </Link>
           )}
           <Development latest={singles} />
+          {/* Die Hauptkarte empfiehlt; ein weiterer Test ist ausdrücklich die Alternative. */}
+          {nextSlug !== heroSlug && (
+            <RowGroup testId="today-timeline">
+              <Row
+                to={nextSlug ? `/tests/${nextSlug}` : '/diagnostik'}
+                testId="today-next"
+                lead={<RowThumb image={nextSlug ? testThumbImage(nextSlug) : null} />}
+                title={<><span className="eyebrow mb-0.5 block">{t(focus.kind === 'state' ? 'athleteToday.next.title' : 'athleteToday.next.alternative')}</span>{nextTest ? pick(nextTest.name, locale) : t('athleteToday.next.none')}</>}
+                sub={nextTest && today.nextTest ? t(`overview.reasons.${today.nextTest.reasons[0] ?? 'core'}`) : undefined}
+              />
+            </RowGroup>
+          )}
         </div>
 
         <div className="min-w-0 space-y-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
@@ -272,18 +281,6 @@ function TodayWithData({ today, focus, plan, block, locked, day }: {
           )}
 
           <TodayWeek strip={strip} />
-
-          {nextSlug !== heroSlug && (
-            <RowGroup testId="today-timeline">
-              <Row
-                to={nextSlug ? `/tests/${nextSlug}` : '/diagnostik'}
-                testId="today-next"
-                lead={<RowThumb image={nextSlug ? testThumbImage(nextSlug) : null} />}
-                title={<><span className="eyebrow mb-0.5 block">{t('athleteToday.next.title')}</span>{nextTest ? pick(nextTest.name, locale) : t('athleteToday.next.none')}</>}
-                sub={nextTest && today.nextTest ? t(`overview.reasons.${today.nextTest.reasons[0] ?? 'core'}`) : undefined}
-              />
-            </RowGroup>
-          )}
 
           <div className="divide-y divide-line border-b border-line">
             {today.event ? (

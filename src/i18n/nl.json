@@ -856,7 +856,6 @@
   "diag": {
     "eyebrow": "Diagnostiek",
     "title": "Wat wil je testen?",
-    "intro": "Kies eerst, dan de lijst. De database bevat {{count}} tests — de voor jou relevante komen eerst.",
     "noSportHint": "Nog geen hoofdsport gekozen.",
     "sports": "Je sporten",
     "addSport": "Nog een sport toevoegen",
@@ -881,7 +880,7 @@
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tests",
     "openSport": "Sport openen",
-    "search": "Zoek test, sport of doel",
+    "search": "Test, sport of doel",
     "measured": "{{n}} van {{of}} gemeten",
     "areaHints": {
       "strength": "Relevante krachttests.",
@@ -1765,7 +1764,8 @@
     "next": {
       "title": "Volgende test",
       "open": "Test openen",
-      "none": "Geen test voorgesteld."
+      "none": "Geen test voorgesteld.",
+      "alternative": "Alternatief"
     },
     "event": {
       "title": "Wedstrijd",
@@ -1874,7 +1874,13 @@
       "open": "Nog geen oordeel mogelijk",
       "line": "Verloop van {{count}} metingen",
       "all": "Alle waarden",
-      "baselineConditions": "Uitgangswaarde onder deze omstandigheden"
+      "baselineConditions": "Uitgangswaarde onder deze omstandigheden",
+      "short": {
+        "better": "beter",
+        "worse": "slechter",
+        "within_noise": "binnen de schommeling",
+        "open": "verschil open"
+      }
     },
     "dataTitle": "Je metingen tot nu toe",
     "coverageIn": "Kerntests · {{sport}}"

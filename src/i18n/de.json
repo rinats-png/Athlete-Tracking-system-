@@ -856,7 +856,6 @@
   "diag": {
     "eyebrow": "Diagnostik",
     "title": "Was möchtest du testen?",
-    "intro": "Erst die Auswahl, dann die Liste. Die Datenbank hat {{count}} Tests — hier stehen zuerst die, die für dich relevant sind.",
     "noSportHint": "Noch keine Hauptsportart gewählt.",
     "sports": "Deine Sportarten",
     "addSport": "Weitere Sportart hinzufügen",
@@ -881,7 +880,7 @@
     "testCount_one": "{{count}} Test",
     "testCount_other": "{{count}} Tests",
     "openSport": "Sport öffnen",
-    "search": "Test, Sportart oder Ziel suchen",
+    "search": "Test, Sportart oder Ziel",
     "measured": "{{n}} von {{of}} gemessen",
     "areaHints": {
       "strength": "Relevante Krafttests.",
@@ -1765,7 +1764,8 @@
     "next": {
       "title": "Nächster Test",
       "open": "Test öffnen",
-      "none": "Kein Test vorgeschlagen."
+      "none": "Kein Test vorgeschlagen.",
+      "alternative": "Alternative"
     },
     "event": {
       "title": "Wettkampf",
@@ -1874,7 +1874,13 @@
       "open": "Noch kein Urteil möglich",
       "line": "Verlauf aus {{count}} Messungen",
       "all": "Alle Werte",
-      "baselineConditions": "Ausgangswert unter diesen Bedingungen"
+      "baselineConditions": "Ausgangswert unter diesen Bedingungen",
+      "short": {
+        "better": "besser",
+        "worse": "schlechter",
+        "within_noise": "in der Schwankung",
+        "open": "Änderung offen"
+      }
     },
     "dataTitle": "Deine bisherigen Messungen",
     "coverageIn": "Kerntests · {{sport}}"

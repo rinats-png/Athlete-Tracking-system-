@@ -1232,3 +1232,11 @@ Kein Pmax, F0 und v0, wenn die schwerste Zusatzlast unter **50 % der Körpermass
 - Kein Oberflächentext nennt die Schwelle oder fordert zu einer Last auf. Die Testanleitung nennt weiter «z. B. 25 % und 50 % der Körpermasse».
 - **Frage an die Fachperson:** Sind 50 % (und das Beispiel in der Anleitung) für Jugendliche und Ungeübte vertretbar?
 - Gespeicherte Werte bleiben unverändert.
+
+## Stand 24.12. — Referenzansichten 001 und 002 (`cloud/design-r-001-002`)
+
+| Offen | Wer |
+|---|---|
+| Unabhängige Prüfung von 001/002; Firefox, WebKit und echte Geräte nicht geprüft | Abnahme |
+| Keine freigegebenen Fotos: Judo-Hauptkarte zeigt das bisherige Motiv, Klimmzug und Fähigkeiten zeigen Freisteller, Cooper und Judo-Fitnesstest in Listen das bisherige Testbild | Bildproduktion |
+| Startzeile nennt nur Datum und kurzes Urteil, Betrag und Bezug stehen aufgeklappt (Designprüfung 001); Prüffälle `design-reste` und `coach-mobil` entsprechend angepasst | Abnahme bestätigt |
