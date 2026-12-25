@@ -237,7 +237,8 @@ export function TestDetailScreen() {
                   only: ['purpose', 'suitability'],
                   icons: { purpose: <Target size={20} />, suitability: <UserCheck size={20} /> },
                   labels: { purpose: t('testDetail.measuredHead') },
-                  purposeHead: <span className="block text-[17px] leading-snug font-bold text-ink">{measured}</span>,
+                  // Ohne Frage in der Bildkarte steht die Messgrösse schon dort.
+                  purposeHead: question && <span className="block text-[17px] leading-snug font-bold text-ink">{measured}</span>,
                   purposeTail: ownSummary(test, locale) && <span className="block">{ownSummary(test, locale)}</span>,
                 }}
               />

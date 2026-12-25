@@ -7,6 +7,15 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+## Stand 24.12. — Testvorbereitung 013 (`cloud/design-r-013`, gebaut, nicht abgenommen)
+
+| Offen | Wer |
+|---|---|
+| Läuferfoto fehlt: Bildregister führt `bahnlauf` als offen, die Bildkarte zeigt die ruhige Fläche | Betreiber (Bildrechte) |
+| Abweichungen vom Entwurf: alle Hinweise stehen offen unter «Sicherheit und Ablauf» auf derselben Seite (Entwurf zeigt nur den Kurzhinweis); die Taste liegt bei 390 × 844 unter dem ersten Bildschirm (Zeitangabe mit Herkunft); Kennung «Test 12 min» statt «12 Minuten»; kein Rücklink (Reiter «Messen» führt zum selben Ziel) | Abnahme |
+| Unabhängige Prüfung; Firefox/WebKit und echte Geräte nicht geprüft | Abnahme |
+| `messen-befunde` «Zahlenfeld: ein Rahmen» schlägt schon auf `cloud/design-17b` (53e50fe61) fehl (Eckenradius 0 statt 14 px) | Designsystem |
+
 ## Nachladen auf `cloud/basis-17` (Teilübernahme aus `cloud/b-nachladen-v9`)
 
 | Offen | Wer |
