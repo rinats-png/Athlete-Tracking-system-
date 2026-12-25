@@ -1,0 +1,50 @@
+// Eigene Fälle der elften Prüfung (bcfc4078), mit dem nachgestellten Server aus achtpruefung-sofortkorrektur.spec.ts. Der Fall «anderes Gerät» (2, 3) ist rot: B4.
+import { emptyAthlete } from '../src/lib/store/schema'
+const oben = (s: any, t='athlete_series') => s.tabellen[t].filter((z: any) => !z.deleted_at).map((z: any) => z.entry_id).sort()
+const zugriff = (s: any, nr: number, name0: string | null, tat: () => void) => { const e = s.from.bind(s); let n = 0; s.from = ((name: string) => { if ((!name0 || name === name0) && ++n === nr) tat(); return e(name) }) as any; return () => { s.from = e; return n >= nr } }
+const nur = async (tab: string, s: any, f: () => Promise<any>) => { let n = 0; const e = s.from.bind(s); s.from = ((name: string) => { const q = e(name); const u = q.upsert; q.upsert = (z: any, ...r: any[]) => { if (name === tab) n += z.length; return u(z, ...r) }; return q }) as any; await f(); s.from = e; return n }
+// 1 Widerruf während eines Gesundheitslaufs
+{ let aus: any[] = []
+  for (let nr = 1; nr < 25; nr++) { const { s, g, key } = await abgeglichen(); const at = jetzt()
+    handeln(g, (d) => d.athletes[0].health.symptoms.push({ ...beschwerde('s3'), createdAt: at, updatedAt: at })); modul.saveData(g.d); await warten()
+    const ende = zugriff(s, nr, null, () => { widerrufe(g); modul.saveData(g.d) })
+    await gesundheit(g, key); const fiel = ende(); modul.saveData(g.d); if (!fiel) break
+    for (let i = 0; i < 3; i++) { await gesundheit(g, key); modul.saveData(g.d) }
+    aus.push([nr, lebend(s, 'health_entries'), g.d.athletes[0].health.symptoms.length, modul.countDeletions()]) }
+  zeig('Widerruf an jeder Stelle: Server nur Einwilligungsstand, Gerät leer, nichts offen', aus.filter((x) => x[1] !== 1 || x[2] !== 0 || x[3] !== 0), []); console.log('  Stellen', aus.length) }
+// 2 Person im Gesundheitslauf gelöscht
+{ const aus: any[] = []
+  for (let nr = 1; nr < 25; nr++) { const { s, g, key } = await abgeglichen(); const at = jetzt()
+    handeln(g, (d) => d.athletes[0].health.symptoms.push({ ...beschwerde('s3'), createdAt: at, updatedAt: at })); modul.saveData(g.d); await warten()
+    const ende = zugriff(s, nr, null, () => { handeln(g, (d) => { d.athletes = [{ ...emptyAthlete('neu-1'), name: 'N' }]; d.activeAthleteId = 'neu-1' }); modul.saveData(g.d) })
+    await gesundheit(g, key); if (!ende()) break
+    for (let i = 0; i < 3; i++) { await dokumente(g); await gesundheit(g, key); modul.saveData(g.d) }
+    aus.push([nr, s.tabellen.health_entries.filter((z: any) => !z.deleted_at && z.athlete_id === 'person-a').length, s.tabellen.athlete_documents.filter((z: any) => !z.deleted_at).map((z: any) => z.athlete_id).join()]) }
+  zeig('Person an jeder Stelle gelöscht: keine Gesundheitszeilen von ihr', aus.filter((x) => x[1] !== 0 || x[2] !== 'neu-1'), []); console.log('  Stellen', aus.length) }
+// 3 ruhige Läufe laden nichts erneut hoch; mit vorgehender Uhr des Eintrags
+for (const [n, versatz] of [['normal', 0], ['Eintrag 1 h voraus', 3600e3], ['Eintrag 1 h zurück', -3600e3]] as const) {
+  const { s, g, key } = await abgeglichen(); const at = new Date(Date.now() + versatz).toISOString()
+  handeln(g, (d) => { d.athletes[0].diary.push({ ...tagebuch('d3'), day: '2026-12-03', createdAt: at, updatedAt: at }); d.athletes[0].health.symptoms.push({ ...beschwerde('s3'), createdAt: at, updatedAt: at }) }); await warten()
+  const z: number[] = []; for (let i = 0; i < 3; i++) z.push(await nur('athlete_series', s, () => dokumente(g)), await nur('health_entries', s, () => gesundheit(g, key)))
+  console.log('      hochgeladen je Lauf (Reihen, Gesundheit)', n, z.join(' '), 'Server', oben(s).join()) }
+// 4 zwei Geräte: B löscht, während A läuft bzw. danach; A trägt den Eintrag noch
+{ for (const wann of ['danach', 1, 2, 3, 4] as const) {
+  const { s, g: A } = await abgeglichen(); const at = jetzt()
+  handeln(A, (d) => d.athletes[0].diary.push({ ...tagebuch('d3'), day: '2026-12-03', createdAt: at, updatedAt: at })); await warten(); await dokumente(A)
+  const spA = speicher; neuesGeraet(); speicher.set('kydon.device', 'zweites'); const spB = speicher; const B = { d: emptyData() as any }; await dokumente(B); await dokumente(B)
+  const bHat = B.d.athletes.flatMap((a: any) => a.diary.map((x: any) => x.id)).sort().join()
+  const at4 = jetzt(); speicher = spA; handeln(A, (d) => d.athletes[0].diary.push({ ...tagebuch('d4'), day: '2026-12-04', createdAt: at4, updatedAt: at4 })); await warten()
+  const loesche = () => { for (const z of s.tabellen.athlete_series) if (z.entry_id === 'd3') Object.assign(z, { payload: {}, day: '1970-01-01', deleted_at: jetzt(), updated_at: jetzt(), device_id: 'zweites' })
+    s.tabellen.athlete_series.push({ owner_id: 'a', athlete_id: 'person-a', kind: 'diary', entry_id: 'b9', day: '2026-12-09', payload: { ...tagebuch('b9'), day: '2026-12-09', updatedAt: jetzt() }, device_id: 'zweites', updated_at: jetzt(), deleted_at: null }) }
+  if (wann === 'danach') { await dokumente(A); loesche() } else { const ende = zugriff(s, wann, 'athlete_series', loesche); await dokumente(A); if (!ende()) { console.log('  nicht ausgelöst', wann); continue } }
+  await warten(); for (let i = 0; i < 3; i++) await dokumente(A)
+  zeig(`anderes Gerät löscht d3 und legt b9 an (${wann}); B hatte ${bHat}: Server / Gerät A`, [oben(s), A.d.athletes[0].diary.map((x: any) => x.id).sort()], [['b9', 'd1', 'd2', 'd4'], ['b9', 'd1', 'd2', 'd4']]) } }
+// 5 geändert während des Laufs; gelöscht und neu angelegt
+for (const nr of [1, 2]) { const { s, g } = await abgeglichen(); const at = jetzt(); handeln(g, (d) => d.athletes[0].diary.push({ ...tagebuch('d3'), day: '2026-12-03', createdAt: at, updatedAt: at })); await warten()
+  const ende = zugriff(s, nr, 'athlete_series', () => handeln(g, (d) => { const x = d.athletes[0].diary.find((y: any) => y.id === 'd1'); x.energy = 5; x.updatedAt = jetzt() })); await dokumente(g); ende(); for (let i = 0; i < 2; i++) await dokumente(g)
+  zeig(`während des Laufs geändert (${nr}): Server/Gerät`, [s.tabellen.athlete_series.find((z: any) => z.entry_id === 'd1')!.payload.energy, g.d.athletes[0].diary.find((y: any) => y.id === 'd1').energy], [5, 5]) }
+// 6 Geräteuhr eine Stunde hinter dem Server
+{ const echt = Date.now; const { s, g, key } = await abgeglichen(); const D = Date as any; const Alt = globalThis.Date
+  const vor = (f: any) => { class V extends Alt { constructor(...a: any[]) { a.length ? super(...(a as [any])) : super(Alt.now() - 3600e3) } static now() { return Alt.now() - 3600e3 } } globalThis.Date = V as any; try { return f() } finally { globalThis.Date = Alt } }
+  const at = vor(() => new Date().toISOString()); handeln(g, (d) => { d.athletes[0].diary.push({ ...tagebuch('d3'), day: '2026-12-03', createdAt: at, updatedAt: at }); d.athletes[0].health.symptoms.push({ ...beschwerde('s3'), createdAt: at, updatedAt: at }) }); await warten(); await dokumente(g); await gesundheit(g, key)
+  console.log('      Uhr 1 h zurück, ein Eintrag nach dem Abgleich: Reihen', oben(s).join(), 'Gesundheit', lebend(s, 'health_entries')) }

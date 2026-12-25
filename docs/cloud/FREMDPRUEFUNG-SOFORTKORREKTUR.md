@@ -2,6 +2,39 @@
 
 Der Prüfer hat den Code nicht gebaut und nichts daran geändert. Frühere Prüfungen: `docs/sprint/FREMDPRUEFUNG-SOFORTKORREKTUR.md`.
 
+# Elfte Prüfung (`bcfc4078`)
+
+**Urteil: auslieferbar, die Migration zuerst.** B1 und B2 sind behoben, auch in der Gesundheits-Zweitschrift. Aus der Behebung ist kein neuer Fehler
+gefunden. Geprüft ist nur der Unterschied zu `a1664c47`; Server und Migrationen sind darin unverändert.
+
+| Frage | Ergebnis | Nachweis |
+|---|---|---|
+| B1, Löschen während eines Laufs | Behoben. Dieselbe Bedienung an der gebauten App: vorher lag die gelöschte Einheit auf dem Server, jetzt nicht. | Stapel 50 gegen beide Fassungen, nachgestellter Server |
+| B2, Erfassen während eines Laufs | Behoben, auch für Änderungen. Vorher fehlte der Check-in auf dem Server, jetzt ist er da. Nebenbei behoben: Bei nachgehender Geräteuhr blieben Einträge liegen. | ebenso |
+| Gesundheits-Zweitschrift | Löschen und Erfassen zu jedem Zeitpunkt eines Laufs gehalten; auch ein Widerruf und das Löschen der ganzen Person (eigene Fälle; die beiden hielten schon vorher). | nur nachgestellter Server |
+| Doppeltes Hochladen | Keines: Ruhige Läufe schreiben nichts neu. Ein Eintrag mit vorgehender Uhr geht bei jedem Lauf erneut hinauf, bis die Zeit erreicht ist; das war schon vorher so und verdoppelt nichts. | Stapel 50, nachgestellter Server |
+| Wiederbelebung | Auf dem Server keine, auch nicht, wenn ein anderes Gerät während des Laufs löscht, und auch nicht durch ein Gerät mit der alten App. | Stapel 41, nachgestellter Server |
+| Rückfall und wieder vorwärts | Unverändert in Ordnung; das neue Feld im Abgleichstand stört die alte App nicht. | Stapel 42 |
+
+## Restrisiken
+
+- **B4, neu gefunden, vorbestehend, blockiert nicht:** Löscht oder erfasst ein **anderes** Gerät etwas, nachdem dieser Lauf geholt hat und bevor er endet, bekommt dieses
+  Gerät es nicht mehr mit, auch nach drei weiteren Läufen. Der Server ist richtig; dieses Gerät zeigt den gelöschten Eintrag weiter, der neue fehlt ihm. Ändert
+  jemand den gelöschten Eintrag hier, ginge er wieder hinauf (aus dem Code gelesen). Ursache: Der Lauf merkt sich am Ende die jüngste Serverzeit statt der jüngsten geholten.
+  Belegt am nachgestellten Server, gleich in `a1664c47`; in `d951eec9` und in der Gesundheits-Zweitschrift steht dieselbe Zeile, dort nur gelesen. Bald beheben.
+- Was die ausgelieferte App oder `a1664c47` nach B2 schon ausgelassen hat, wird nicht nachgeholt. Es geht erst hinauf, wenn es geändert wird. Vom Erbauer genannt, stimmt mit dem Code überein.
+- Unverändert offen: B3 und die Reste der zehnten Prüfung, darunter der Blick auf die in der Produktion eingespielten Migrationen.
+
+## Lauf
+
+- Stapel mit den 46 Migrationen von `d951eec9` und `20261224130000`: Abschnitte 5 (zweimal), 12, 13, 21, 40, 41, 42 und 50 ohne Fehler. Abschnitt 5 ist jetzt fest
+  eingestellt und weist «nie abgeglichen» wirklich nach. **Die übrigen Abschnitte habe ich nicht gefahren; «106 von 106» ist die Angabe des Erbauers.**
+- Abschnitt 50 war zuerst wirkungslos: Er bestand auch gegen `a1664c47`, weil nichts mehr offen war. Berichtigt; danach dort 3 von 8 rot, hier 8 von 8 erfüllt.
+- Telefonprofil, gezielt (`*sofortkorrektur*`, `loeschung-widerruf`, `autoSync`, `sync*`): 216 bestanden, 0 rot.
+- Nicht gelaufen: volle Telefonreihe, `npm run lint`, `npm run security`, Tablet, Desktop, Safari und Firefox.
+
+Skripte: `tests/real/sofortkorrektur/elfte-abschnitt.txt`, `elfte-faelle.txt`.
+
 # Zehnte Prüfung (`a1664c47`)
 
 **Urteil: auslieferbar gegenüber dem ausgelieferten Stand `d951eec9`, die Migration zuerst.** Kein zwingender Befund: Nichts, was ich gefunden

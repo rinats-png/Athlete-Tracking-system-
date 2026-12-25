@@ -1,0 +1,56 @@
+// Baustein der elften Prüfung (bcfc4078): in echte-app.mjs nach den Abschnitten aus zehnte-abschnitte.txt einfügen.
+/** In der laufenden App weiterblättern, ohne neu zu laden: Der Lauf geht weiter. */
+const blaettern = (g, pfad) => g.page.evaluate((p) => { history.pushState({ idx: 99 }, '', p); dispatchEvent(new PopStateEvent('popstate', { state: { idx: 99 } })) }, pfad)
+/** Den ersten Lauf nach dem Öffnen an einer Tabelle anhalten, handeln, loslassen. Offene Änderungen sind da noch nicht oben. */
+async function mitten(g, tabelle, fn, methode = 'GET') {
+  let los; const frei = new Promise((r) => (los = r)); let gehalten = false
+  const muster = `https://${SERVER}/rest/v1/${tabelle}*`
+  await g.page.route(muster, async (r) => { if (!gehalten && r.request().method() === methode) { gehalten = true; await frei } await r.continue() })
+  await g.page.goto('/profil')
+  for (let i = 0; i < 100 && !gehalten; i++) await g.page.waitForTimeout(100)
+  if (!gehalten) throw new Error('Lauf nicht angehalten')
+  await fn()
+  await g.page.waitForTimeout(700)
+  los()
+  await g.page.waitForTimeout(4000)
+  await g.page.unroute(muster)
+}
+async function antworten(g) {
+  for (let i = 0; i < 14 && !(await bestand(g)).athletes[0].diary.length; i++) {
+    const wahl = g.page.getByRole('radio').first()
+    if (await wahl.count()) await wahl.click({ force: true }).catch(() => {})
+    const weiter = g.page.getByTestId('checkin-next'); const sichern = g.page.getByTestId('checkin-save')
+    if (await weiter.count()) await weiter.click(); else if (await sichern.count()) await sichern.click()
+    await g.page.waitForTimeout(400)
+  }
+}
+const loeschen = (g, titel) => async () => { await blaettern(g, '/training'); await g.page.getByRole('button', { name: `Löschen: ${titel}` }).click({ timeout: 20_000 }) }
+
+await abschnitt('50', 'Elfte Prüfung: am Bildschirm löschen und erfassen, während ein Lauf hängt', async () => {
+  for (const tabelle of ['athlete_documents', 'athlete_series']) {
+    const a = await konto('A')
+    const g = await geraet()
+    await anmelden(g, a)
+    await aendern(g, (p, s) => { person('Person A')(p); kennung('person-a')(p, s); p.workouts = [einheit('w1', 'Erste'), einheit('w2', 'Zweite')] })
+    await abgleichen(g)
+    await aendern(g, (p) => { p.workouts.push(einheit('w3', 'Dritte')) })
+    await mitten(g, tabelle, loeschen(g, 'Dritte'))
+    await abgleichen(g)
+    await abgleichen(g)
+    pruefe(`${tabelle} hängt, neue Einheit gelöscht: weg auf Server und Gerät`, [reihen(a), (await bestand(g)).athletes[0].workouts.map((x) => x.id).sort()], ['w1,w2', ['w1', 'w2']])
+    await aendern(g, (p) => { p.workouts.push(einheit('w4', 'Vierte')) })
+    await mitten(g, tabelle, async () => {
+      await blaettern(g, '/checkin'); await g.page.waitForTimeout(1500)
+      await antworten(g)
+    })
+    const da = (await bestand(g)).athletes[0].diary.length
+    await abgleichen(g)
+    await abgleichen(g)
+    pruefe(`${tabelle} hängt, Check-in erfasst: auf Gerät und Server`, [da, Number(sql(`select count(*) from public.athlete_series where owner_id='${a.id}' and kind='diary' and deleted_at is null`))], [1, 1])
+    const davor = sql(`select string_agg(entry_id||updated_at, ',' order by entry_id) from public.athlete_series where owner_id='${a.id}'`)
+    await abgleichen(g)
+    pruefe('ein ruhiger Lauf schreibt nichts neu', sql(`select string_agg(entry_id||updated_at, ',' order by entry_id) from public.athlete_series where owner_id='${a.id}'`) === davor, true)
+    pruefe('keine Seitenfehler', g.fehler, [])
+  }
+})
+
