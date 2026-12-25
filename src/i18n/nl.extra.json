@@ -9460,5 +9460,12 @@
     "matches": "Passende tests",
     "none": "Geen test past bij alle gekozen filters.",
     "showAll": "Hele catalogus tonen ({{count}} tests)"
+  },
+  "checkin": {
+    "share": {
+      "note": {
+        "not_own_store": "Delen kan niet zolang je met de gegevens van je team werkt. De check-in is opgeslagen, maar wordt niet gedeeld."
+      }
+    }
   }
 }

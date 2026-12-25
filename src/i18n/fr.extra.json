@@ -9460,5 +9460,12 @@
     "matches": "Tests correspondants",
     "none": "Aucun test ne correspond à tous les filtres choisis.",
     "showAll": "Afficher tout le catalogue ({{count}} tests)"
+  },
+  "checkin": {
+    "share": {
+      "note": {
+        "not_own_store": "Le partage n’est pas possible tant que tu travailles avec les données de ton équipe. Le check-in est enregistré, mais pas partagé."
+      }
+    }
   }
 }

@@ -9460,5 +9460,12 @@
     "matches": "Passande tester",
     "none": "Inget test passar alla valda filter.",
     "showAll": "Visa hela katalogen ({{count}} tester)"
+  },
+  "checkin": {
+    "share": {
+      "note": {
+        "not_own_store": "Det går inte att dela medan du arbetar med ditt teams data. Incheckningen är sparad men delas inte."
+      }
+    }
   }
 }

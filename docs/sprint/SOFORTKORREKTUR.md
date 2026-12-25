@@ -18,6 +18,7 @@
 | Zu grosses Belegfoto kostet das Bild, nicht das Ergebnis | `SIDE_VALUES` in `schema.ts`, mit Meldung und Rohwert |
 | «10.000» in Feldern ohne Nachkommastellen | `readInputNumber(…, whole)`; Schritte im Tagebuch |
 | Weist der Server eine Person ab, gehen die übrigen hinauf | `sync.ts`; die abgewiesene bleibt offen |
+| Eigene Profilangaben auf einem frischen Gerät weichen nicht still | `sync.ts`: Was im Konto fehlt, geht mit; steht dort etwas anderes, wird gefragt |
 | Datenschutzerklärung: geteilte Check-ins, Löschvermerke, Serverstand löschen | `legal/texts.ts`. Die 90 Tage der Statistik bleiben genannt: `purge_expired` ist hier täglich eingeplant (`20261011100000`) |
 
 **Nicht übertragen, weil der neue Abgleich es anders löst:** Zeitvergleich der Einwilligungen (`mergeConsents`), jetzt über Kennungen
@@ -75,6 +76,17 @@ Erstabgleich, jetzt derselbe Weg wie jeder Abgleich mit Rückfrage bei Widerspru
 3. War vor dem Aktualisieren abgemeldet worden, fragt der Abgleich bei einzeln Gelöschtem nach, statt still zu löschen.
 4. R4: Wer das entsperrte Gerät in der Hand hat, kann eine Datei exportieren und einlesen und die Frage mit «Ja» beantworten. Angenommen.
 5. Die Migration muss vor der App auf den Server.
+6. **Gesundheitsangaben von Teamathleten.** Die Sofortkorrektur schickte im Team nichts in die verschlüsselte Zweitschrift. Hier führt sie der
+   Trainer in seinem eigenen Konto, verschlüsselt mit seiner Phrase und je Person des Teams; beim Inhaber und bei der eigenen Person des
+   Trainers liegt davon nichts. Ob sie dort nach dem Austritt bleiben dürfen, entscheidet der Betreiber.
+7. Der Löschvermerk eines Trainings- oder Tagebucheintrags behält hier dessen Tag: Der Abgleich ordnet ihn darüber zu. Die Sofortkorrektur
+   schrieb einen Ersatztag. Beim Lesen der Datenschutzerklärung mitprüfen.
+
+**Echter Stapel** (`tests/real/sofortkorrektur/echte-app.mjs`, gegen die ausgelieferte App `d951eec9`, Schema 48). Die Abschnitte 13 bis 18, 20 und 23
+entfielen, weil sie Bedienteile der Sofortkorrektur prüften, die es hier nicht gibt (Löschstand, Karte zum Erstabgleich, «Diesen Bestand
+hochladen», Bestätigen nach dem Einlesen, Server ohne Löschfunktion). Dieselben Lagen prüfen am Stapel `abgleich-abschluss.mjs` (Personen gleicher
+Kennung, Widerruf, Aktualisierung), `abgleich-gegenfaelle.mjs` und `serverschutz/konto-funktion.mjs`. Geändert sind 1 (die Notiz kommt ohne
+Rückfrage an), 4 und 5 (Frage zur Herkunft statt Export und Einlesen), 6 (Rest 6), 10 und 11 (Löschung mit Vermerk, wie die App sie schreibt), 12 (Rest 7).
 
 Zweig `cloud/sofortkorrektur`, abgezweigt von `main` (`fcb5f5c8`). Vorbereitet, **nicht ausgeliefert, nicht
 eingemischt, nicht abgenommen**. Kein Wechsel des lokalen Schemas, keine neue Bibliothek. **Braucht

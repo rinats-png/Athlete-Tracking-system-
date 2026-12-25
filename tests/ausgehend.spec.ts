@@ -241,6 +241,15 @@ test('halb gelöschtes Konto mit Migration B: der alte Vermerk sperrt nach «wei
   expect(server.geschrieben.length).toBe(1)
 })
 
+test('Check-ins aus dem Bestand des Teams gehen nicht als eigene hinaus, zurücknehmen geht', async () => {
+  const { server, a } = await vonA()
+  a.speicher.setItem('kydon.sync.v1', JSON.stringify({ ...JSON.parse(a.speicher.getItem('kydon.sync.v1') ?? '{}'), pool: 'inhaber' }))
+  expect(await a.k.nebenwege.publishCheckins([{ day: HEUTE, energy: 3, soreness: 3, stress: 3 }])).toBe('not_own_store')
+  expect(server.geschrieben).toEqual([])
+  expect(await a.k.nebenwege.withdrawCheckins()).toBe('ok')
+  expect(server.geschrieben.length).toBe(1)
+})
+
 test('die geheime Adresse des Abos von A sieht B nicht', async () => {
   const { a } = await vonA()
   anmelden(a, TRAINER)

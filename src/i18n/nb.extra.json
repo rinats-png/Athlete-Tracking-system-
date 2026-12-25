@@ -9460,5 +9460,12 @@
     "matches": "Passende tester",
     "none": "Ingen test passer til alle valgte filtre.",
     "showAll": "Vis hele katalogen ({{count}} tester)"
+  },
+  "checkin": {
+    "share": {
+      "note": {
+        "not_own_store": "Du kan ikke dele mens du jobber med teamets data. Innsjekken er lagret, men deles ikke."
+      }
+    }
   }
 }

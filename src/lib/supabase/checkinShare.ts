@@ -1,5 +1,6 @@
 import { getSupabase, isSupabaseConfigured } from './client'
 import { outgoing } from './outgoing'
+import { readSyncState } from './syncState'
 import { sharedRows } from '@/lib/checkinShare'
 import type { CheckIn } from '@/domain/checkin'
 
@@ -11,7 +12,7 @@ import type { CheckIn } from '@/domain/checkin'
  * Check-in bleibt auf dem Gerät, und die Funktion sagt nur «nicht geklappt».
  */
 
-export type ShareResult = 'ok' | 'not_signed_in' | 'unavailable' | 'failed'
+export type ShareResult = 'ok' | 'not_signed_in' | 'unavailable' | 'failed' | 'not_own_store'
 
 async function client() {
   if (!isSupabaseConfigured()) return null
@@ -23,6 +24,9 @@ export async function publishCheckins(checkins: CheckIn[]): Promise<ShareResult>
   // Das Tagebuch eines anderen Kontos teilt niemand unter seinem Namen.
   const out = await outgoing('store')
   if (!out.ok) return out.reason === 'foreign' ? 'failed' : out.reason
+  // Im Team liegt der Bestand des Inhabers hier: Was dort jemand einträgt, ist nicht der eigene Check-in.
+  const pool = readSyncState().pool
+  if (pool != null && pool !== out.userId) return 'not_own_store'
   const rows = sharedRows(checkins).map((r) => ({ owner_id: out.userId, ...r, updated_at: new Date().toISOString() }))
   if (rows.length === 0) return 'ok'
   const { error } = await out.send((supabase) => supabase.from('shared_checkins').upsert(rows, { onConflict: 'owner_id,day' }))

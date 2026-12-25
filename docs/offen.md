@@ -5,7 +5,26 @@ Wird am Ende jeder Antwort in einer Zeile pro Punkt wiederholt und hier
 nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 `docs/entscheidungen.md`.
 
-Stand: 24. Dezember 2026
+Stand: 25. Dezember 2026
+
+## Stand 25.12. — Gemeinsamer Kandidat (`cloud/integration`)
+
+Serverschutz (`161bc6a9`), Abgleich-Abschluss (`320347102`) und Sofortkorrektur (`ca0cc5796`, samt R5) sind zusammengeführt. **Nicht ausgeliefert,
+nicht eingespielt, nicht abgenommen**; die unabhängige Prüfung des gemeinsamen Stands fehlt. Was woher kam: [SOFORTKORREKTUR](sprint/SOFORTKORREKTUR.md), Abschnitt 00.
+
+@@NACHWEIS@@
+
+| Offen | Wer |
+|---|---|
+| Unabhängige Prüfung des gemeinsamen Kandidaten | Prüfung |
+| Nach «Alle Daten löschen» muss ein zweites Gerät vor dem Hochladen ausdrücklich fragen, nichts kommt von selbst zurück (Betreiberentscheid 25.12.) | Entwicklung, nächster Schritt |
+| Einspielen: alle Migrationen vor der App. Geht `20261224130000` allein voraus, werden die kleineren Nummern danach nachgeholt (`--include-all`); das Ergebnis ist dasselbe | Betreiber |
+| Gesundheitsangaben von Teamathleten in der verschlüsselten Zweitschrift des Trainers: nach dem Austritt behalten? | Betreiber |
+| Datenschutzerklärung lesen: geteilte Check-ins, Löschvermerke 90 Tage samt Tag des Eintrags | Betreiber |
+| Beim Neuladen unentschiedene Entwürfe laufender Tests, wenn die Person gerade wechselt | Entwicklung |
+
+Nur gegen `main` statt gegen die ausgelieferte App (`d951eec9`, Schema 48) liefen: die Durchgänge mit echten Apps auf den drei Quellzweigen und die erste
+Probe der Migrationsreihenfolge. Beides ist hier gegen `d951eec9` wiederholt.
 
 ## Stand 24.12., 19:00
 
@@ -15,20 +34,18 @@ Gruppenvergleich; Einspielen der Rechtekorrektur nach Prüfung; Fristen für Ver
 
 ## Stand 24.12., 08:30 UTC — eine zentrale Sitzung
 
+SRV, HOT, APP und INT sind im gemeinsamen Kandidaten aufgegangen (oben).
+
 Alle früheren Sitzungen haben gesichert und die Arbeit eingestellt. Eine Ausnahme: ein Zusammenführungsstand zu
 `basis-14` (4aa73f2f) liegt nur noch im Container der Sitzung «Trainingspläne 2». Nichts ist abgenommen oder ausgeliefert.
 
 | ID | Ziel | Schreibbereich | Basis | Stand | Nachweis | Nächster Schritt |
 |---|---|---|---|---|---|---|
-| SRV | Serverschutz alte Apps | `supabase/migrations`, `tests/real/serverschutz` | `cloud/serverschutz-alte-apps` 3653db6f | SQL geprüft, nicht abgenommen | vierte Fremdprüfung: kein zwingender SQL-Fund (`cloud/abnahme-serverschutz` 01f0eb78) | Einspielen erst mit App; Stufen B/C nach App mit Kopf; Kontolöschung bei gleichzeitigem Schreiben (`40P01`, Abo schon beendet) beheben |
-| HOT | Sofortkorrektur ausgelieferte App | `cloud/sofortkorrektur` | 15ac2204 | Durchgang am lokalen Stapel läuft | dritte Fremdprüfung: ja mit Bedingungen (`cloud/abnahme-sofortkorrektur` da4e943b) | Betreiber: Weg für Nie-Abgeglichene; Datenschutzerklärung nennt Löschen als Widerruf |
-| APP | F1, aufgehobene Eingaben, feste Personenkennung, F2 | `src/**` → `cloud/abgleich-abschluss` | `cloud/p0-a5-koerperwerte` e4caaf1c | läuft | Ausgangsstand nur vom Erbauer geprüft, AZ5 rot | Fremdprüfung |
-| INT | Zusammenführen, 2000 Zufallsläufe, echter Stapel | `cloud/integration` | — | wartet auf SRV und APP | — | Migrationsnummer 20261223100000 (doppelt) klären |
 | DSG | 106 Ansichten; Vergleiche 001–104 | `cloud/design-stand` ef36417b, `design-behebung-7` | — | pausiert | 2 Ansichten bestanden, 5 mit Mängeln, 1 nicht | behebung-7 prüfen; Entwurfsspalte |
 | WIS | Diagnostik, Wissenschaft | — | — | nach P0 | — | Monatslauf |
 
 **Wartet auf den Betreiber:** Monatslauf in diesen Chat legen? · Referenzarchive kurz per Link freigeben ·
-Sofortkorrektur: genügt «das sind meine Daten» bei unbekannter Herkunft? · Personen-Löschvermerke länger als 90 Tage? ·
+Personen-Löschvermerke länger als 90 Tage? ·
 Frist für unentschiedene Eingaben · Löschung bei abgewiesener alter App · Einträge der Trainerin nach Widerruf.
 
 ## Stand 24.12. — Serverschutz vor alten Apps (`cloud/serverschutz-alte-apps`)
@@ -66,7 +83,6 @@ Im Nachbau und am lokalen Stapel mit echter alter und neuer App geprüft: **kein
 - Gebaut (TW-i, TW-j): feste Personenkennung, Schema 58, Migration `20261223240000_person_uid.sql`. **Nicht eingespielt.** AZ5 unverändert grün.
 - **Folge für den Betreiber:** Wer heute schon mit einem mitgenommenen Bestand im Team ist, wird einmal gefragt, welcher Eintrag er ist. Bis zur Antwort ruht sein Gesundheitsabgleich im Team, auch ein Widerruf wartet. Die Antwort gilt je Gerät und lässt sich berichtigen (Entscheidung 2 vom 24.12.); für alle Geräte und mit Protokoll erst, wenn der Server sie führt ([Vertrag](sprint/SERVERVERTRAG-ZUORDNUNG.md)).
 - **Reihenfolge:** Serverschutz A und B, `person_uid`, dann die App, danach Stufe B und C. Ohne die Spalte gleicht die App ab, vergibt aber keine Kennungen.
-- **Doppelte Nummer `20261223100000`** (`series_day_lists` und `personal_profile` auf `cloud/s-supabase-rolle`): vor dem Zusammenführen umnummerieren (Betreiber, Serverschutz).
 - Behoben: Belegt eine ältere App einen Grabstein im eigenen Konto neu, legt ein Gerät, das die Löschung nicht mitbekam, die alte und die neue Person nicht mehr zusammen; Ungesendetes liegt als Sicherung im Profil. **Grenze:** Das gilt für Personen mit Personenkennung. Wer von früher keine trägt, ist dort weiterhin nicht zu unterscheiden (Zeitpunkte trennen auch zwei Geräte desselben Menschen).
 - Behoben nach der Fremdprüfung (`f83eecbd`), eigene Prüfung, **keine Abnahme**: FA1 bis FA7. L3: Das noch unsichtbare Anmeldeformular nahm Eingaben an und verlor sie; jetzt ist es bis dahin auch für Hilfsmittel nicht da.
 - Betreiberentscheidungen vom 24.12., App-Seite gebaut, **keine Abnahme**:

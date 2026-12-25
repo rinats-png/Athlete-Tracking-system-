@@ -9460,5 +9460,12 @@
     "matches": "Tests que coinciden",
     "none": "Ningún test cumple todos los filtros elegidos.",
     "showAll": "Ver el catálogo completo ({{count}} tests)"
+  },
+  "checkin": {
+    "share": {
+      "note": {
+        "not_own_store": "No se puede compartir mientras trabajas con los datos de tu equipo. El check-in está guardado, pero no se comparte."
+      }
+    }
   }
 }

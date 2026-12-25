@@ -9460,5 +9460,12 @@
     "matches": "Passende Tests",
     "none": "Kein Test passt zu allen gewählten Filtern.",
     "showAll": "Ganzen Katalog zeigen ({{count}} Tests)"
+  },
+  "checkin": {
+    "share": {
+      "note": {
+        "not_own_store": "Das Teilen geht nicht, solange du im Bestand deines Teams arbeitest. Der Check-in ist gespeichert, geteilt wird er nicht."
+      }
+    }
   }
 }
