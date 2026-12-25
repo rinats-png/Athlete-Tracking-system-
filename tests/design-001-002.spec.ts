@@ -59,7 +59,8 @@ for (const [breite, hoehe, schrift] of [[320, 568, 100], [320, 640, 150], [390, 
         const r = el.getBoundingClientRect()
         return el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))
       })).toBe(true)
-      expect(await querScroll(page)).toBeLessThanOrEqual(0)
+      const zuBreit = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => { if (e.getBoundingClientRect().right <= document.documentElement.clientWidth + 1) return false; for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).overflowX !== 'visible') return false; return true }).slice(0, 8).map((e) => `${e.tagName}.${e.className} ${e.textContent?.slice(0, 30)}`))
+      expect(await querScroll(page), `${route}: ${zuBreit.join(' | ')}`).toBeLessThanOrEqual(0)
     }
   })
 }

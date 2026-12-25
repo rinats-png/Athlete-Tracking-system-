@@ -14,6 +14,7 @@ import { sessionThumbImage } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { SportHero } from '@/components/ui/SportHero'
+import { ProgressCard } from '@/components/ui/Progress'
 import { Development } from './Development'
 import { StartCard } from './StartCard'
 import { openGoal, startFocus, type StartFocus } from '@/domain/startFocus'
@@ -117,7 +118,7 @@ function Header() {
   return (
     <header className="mb-4 pt-1">
       <p className="eyebrow">{date}{discipline && ` · ${pick(discipline.name, locale)}`}</p>
-      <h1 className="mt-1.5 font-display text-[32px] leading-[1.12] font-bold [overflow-wrap:anywhere] sm:text-[40px]">{t(`athleteToday.greeting.${greeting}`, { name: name ? `, ${name}` : '' })}</h1>
+      <h1 className="k-h1 mt-1.5 [overflow-wrap:anywhere]">{t(`athleteToday.greeting.${greeting}`, { name: name ? `, ${name}` : '' })}</h1>
     </header>
   )
 }
@@ -193,17 +194,13 @@ function TodayWithData({ today, focus, plan, block, locked, day }: {
             <StartCard focus={focus.kind === 'training' ? { kind: 'state', result: singles[0] } : focus} nextSlug={nextSlug} />
           )}
           {today.coverage && today.coverage.total > 0 && (
-            <Link to="/diagnostik" data-testid="today-coverage" className="panel block min-w-0 p-4">
-              <span className="flex items-baseline justify-between gap-3">
-                <span className="min-w-0 text-[16px] font-bold tracking-[-0.015em]">{t('athleteToday.coverageIn', { sport: pick(discipline?.name, locale) })}</span>
-                <span className="text-[16px] font-bold whitespace-nowrap tabular-nums">{today.coverage.measured} / {today.coverage.total}</span>
-              </span>
-              <span aria-hidden className="mt-3 block h-[7px] overflow-hidden rounded-pill bg-[var(--k-progress-track)]">
-                <span className="block h-full rounded-pill bg-[var(--k-progress)]" style={{ width: `${(today.coverage.measured / today.coverage.total) * 100}%` }} />
-              </span>
-              <span className="mt-2.5 block text-[13px] leading-snug text-ink-secondary">
-                {today.coverage.missing.length > 0 ? t('athleteToday.coverageMissing', { names: today.coverage.missing.map(testName).join(', ') }) : t('athleteToday.coverageComplete')}
-              </span>
+            <Link to="/diagnostik" data-testid="today-coverage" className="block min-w-0">
+              <ProgressCard
+                title={t('athleteToday.coverageIn', { sport: pick(discipline?.name, locale) })}
+                done={today.coverage.measured}
+                total={today.coverage.total}
+                note={today.coverage.missing.length > 0 ? t('athleteToday.coverageMissing', { names: today.coverage.missing.map(testName).join(', ') }) : t('athleteToday.coverageComplete')}
+              />
             </Link>
           )}
           <Development latest={singles} />

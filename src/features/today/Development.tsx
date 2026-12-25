@@ -10,10 +10,9 @@ import { ratingContextOf } from '@/features/shared/profileContext'
 import { BigValue } from '@/features/shared/TestHead'
 import { RowThumb } from '@/components/ui/Row'
 import { testThumbImage } from '@/data/testImages'
-import { pictureProps } from '@/data/exerciseImages'
 import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
-import { testMotif } from './motive'
+import { motivFuer } from '@/data/motive'
 import { comparableResults, MIN_POINTS_FOR_VERDICT } from '@/domain/change'
 import { recentChanges, type RecentChange } from '@/domain/performanceView'
 import { standingOf } from '@/domain/coreStatement'
@@ -45,7 +44,7 @@ export function Development({ latest }: { latest: StoredResult[] }) {
         <h2 className="section-title">{t('athleteToday.development.title')}</h2>
         <Link to="/verlauf/werte" className="inline-flex min-h-11 items-center text-[14px] font-semibold text-accent-text">{t('athleteToday.development.all')}</Link>
       </div>
-      <div data-testid="today-singles" className="panel divide-y divide-line px-4">
+      <div data-testid="today-singles" className="panel divide-y divide-line px-[15px] py-[3px]">
         {latest.map((r) => <TestRow key={r.id} result={r} change={changes.find((c) => c.result.id === r.id) ?? null} />)}
       </div>
     </section>
@@ -87,7 +86,7 @@ function TestRow({ result, change }: { result: StoredResult; change: RecentChang
         ? t('athleteToday.development.tooFew', { count: Math.max(1, MIN_POINTS_FOR_VERDICT - report.points) })
         : t(`athleteToday.development.${report.reason ?? 'open'}`)
   const test = getTest(slug)
-  const motif = testMotif(slug)
+  const motiv = motivFuer({ bewegung: slug, ansicht: 'zeile' })
   const proven = v === 'better' || v === 'worse'
   // Zwei Zeilen: Name und Wert, darunter Datum und in wenigen Worten, wie
   // sicher die Veränderung ist. Betrag, Bezug und Urteil stehen aufgeklappt.
@@ -95,17 +94,15 @@ function TestRow({ result, change }: { result: StoredResult; change: RecentChang
   return (
     <div data-testid={report ? `change-${slug}` : `today-single-${slug}`} className="py-2.5">
       <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex min-h-[52px] w-full min-w-0 items-center gap-3 text-left" data-testid={report ? `change-${slug}-toggle` : undefined}>
-        {motif
-          ? <span aria-hidden className="size-[52px] shrink-0 overflow-hidden rounded-[var(--radius-sm)] bg-[var(--k-deep)]"><img {...pictureProps(motif, 52)} alt="" loading="lazy" decoding="async" className="size-full" /></span>
-          : slug === 'grip_strength'
-            ? <RowThumb><Hand aria-hidden /></RowThumb>
-            : <RowThumb image={testThumbImage(slug)} />}
+        {slug === 'grip_strength' && motiv.art === 'platzhalter'
+          ? <RowThumb><Hand aria-hidden /></RowThumb>
+          : <RowThumb image={testThumbImage(slug)} motiv={motiv.art === 'platzhalter' ? undefined : motiv} />}
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-baseline justify-between gap-x-3">
-            <span className="min-w-0 flex-[1_1_7rem] text-[15px] leading-snug font-semibold tracking-[-0.01em] hyphens-auto [overflow-wrap:anywhere]">{(pick(test?.name, locale) ?? slug).replace(/\s*\([^)]*\)$/, '')}</span>
-            <BigValue result={result} className="ml-auto text-[17px]" />
+            <span className="k-h3 min-w-0 flex-[1_1_7rem] hyphens-auto [overflow-wrap:anywhere]">{(pick(test?.name, locale) ?? slug).replace(/\s*\([^)]*\)$/, '')}</span>
+            <BigValue result={result} className="ml-auto text-[16px]" />
           </span>
-          <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary">
+          <span className="k-small mt-0.5 block">
             {formatDate(result.performedAt, locale)}{resultMark(result) ? ` · ${t(resultMark(result)!)}` : ''}
             {report && (
               <>

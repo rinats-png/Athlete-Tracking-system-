@@ -46,7 +46,8 @@ test.describe('Diagnostik', () => {
     // Ohne Sportart führt die Hauptkarte zur Wahl; die Fähigkeiten sind Bildkacheln.
     await expect(page.getByTestId('diag-my-sport')).toHaveText('Sportart wählen')
     for (const name of ['Kraft', 'Ausdauer', 'Explosivität', 'Schnelligkeit', 'Alle Tests']) {
-      await expect(page.getByRole('link', { name, exact: true })).toBeVisible()
+      // Kacheln tragen hinter dem Namen den Alternativtext ihres Motivs (Bildregister).
+      await expect(page.locator('[data-testid^="diag-area-"]').filter({ hasText: name })).toBeVisible()
     }
   })
 
