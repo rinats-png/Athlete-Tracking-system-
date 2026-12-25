@@ -55,9 +55,9 @@ export function BezugsProfil({ head, side, compare }: { head: ReactNode; side: R
         ]}
       />
       {reiter === 'entwicklung' ? (
-        <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8">
+        <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8">
           <div className="min-w-0 empty:hidden lg:col-start-1 lg:row-start-1">{results.length === 0 ? <Panel>{development()}</Panel> : head}</div>
-          <div className="min-w-0 space-y-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">{side}</div>
+          <div className="min-w-0 space-y-3 lg:col-start-2 lg:space-y-6 lg:row-span-2 lg:row-start-1">{side}</div>
           {results.length > 0 && (
             <div className="min-w-0 lg:col-start-1 lg:row-start-2">
               <Fold key={String(few)} title={t('performance.areas')} sub={t('profilBezug.against.development')} defaultOpen={few} testId="perf-areas">{development()}</Fold>

@@ -1273,7 +1273,22 @@
       "conditions_attempts": "Andere Zahl von Versuchen als zuvor, darum kein Urteil.",
       "notComparable_aborted": "Abgebrochene Messung: Sie ist kein Ausgangswert und wird mit keiner anderen verglichen. Miss den Test noch einmal.",
       "goalClose": "Ziel erreicht, aber nur knapp: Der Abstand liegt innerhalb der Messschwankung."
-    }
+    },
+    "headEyebrow": "Messung / {{date}}",
+    "pillLast": "{{amount}} zuletzt",
+    "sinceLast": "Seit der letzten Messung",
+    "previousWas": "Am {{date}} lag dein Messwert bei {{value}}.",
+    "differenceMeans": "Was sagt der Unterschied?",
+    "openDay": "Ob das mehr als Tagesform ist, ist noch offen.",
+    "needMore": "Für eine sichere Aussage über deine Veränderung fehlen noch vergleichbare Messungen.",
+    "methodRow": "Messverfahren",
+    "allComparisons": "Alle Vergleiche",
+    "moreMonth": "{{amount}} mehr als im {{when}}.",
+    "lessMonth": "{{amount}} weniger als im {{when}}.",
+    "sameMonth": "Gleicher Wert wie im {{when}}.",
+    "moreDate": "{{amount}} mehr als am {{when}}.",
+    "lessDate": "{{amount}} weniger als am {{when}}.",
+    "sameDate": "Gleicher Wert wie am {{when}}."
   },
   "reminders": {
     "eyebrow": "Verlauf",
@@ -3288,7 +3303,9 @@
       "first": "Ab der zweiten gleichen Messung siehst du hier deine Entwicklung.",
       "firstConditions": "Frühere Messungen entstanden unter anderen Bedingungen. Ab der nächsten gleichen Messung siehst du hier deine Entwicklung.",
       "unknown_error": "Die Messschwankung ist noch unbekannt, darum noch kein Urteil."
-    }
+    },
+    "noNorm": "Noch keine Gruppennorm",
+    "noNormBody": "Du siehst deine eigenen Werte."
   },
   "week": {
     "eyebrow": "Rückblick",

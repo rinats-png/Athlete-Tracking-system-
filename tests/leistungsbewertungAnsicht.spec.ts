@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { APP_LOCALES } from '../src/i18n/locales'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { emptyData } from '../src/lib/store/schema'
-import { resetState } from './helpers'
+import { resetState, openComparisons } from './helpers'
 
 /**
  * Gestufte Leistungsbewertung am Bildschirm
@@ -37,6 +37,7 @@ async function open(page: Page, results: StoredResult[], profile: Record<string,
     localStorage.setItem('kydon.mode', 'guest')
   }, data)
   await page.goto(`/ergebnis/${id}`, { waitUntil: 'domcontentloaded' })
+  await openComparisons(page)
   const block = page.getByTestId('development')
   await expect(block).toBeVisible()
   return block
@@ -169,6 +170,7 @@ test('320 px, acht Sprachen: kein Überlauf, kein Schlüssel, jede Stufe überse
     const texts = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf-8')).development
     for (const id of ['m0', 'm1', 'm2', 'm4']) {
       await page.goto(`/ergebnis/${id}`, { waitUntil: 'domcontentloaded' })
+  await openComparisons(page)
       const block = page.getByTestId('development')
       await expect(block.getByRole('heading', { name: texts.title }), `${lang} ${id}`).toBeVisible({ timeout: 15_000 })
       for (const radio of await block.getByRole('radio').all()) {
@@ -188,6 +190,7 @@ test('nächste Messung nicht über der Grenze: Satz mit Verweis auf die Richtung
   const all = series('cooper_12min', [2500, 2520, 2480, 2500, 2510, 2490, 2505, 2495, 2600, 2540, 2600, 2610, 2590])
   const at = async (id: string) => {
     await page.goto(`/ergebnis/${id}`, { waitUntil: 'domcontentloaded' })
+  await openComparisons(page)
     return page.getByTestId('development')
   }
   await open(page, all, {}, 'm8')

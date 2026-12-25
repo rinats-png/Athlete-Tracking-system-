@@ -6,7 +6,7 @@ import {
   typicalErrorPercent,
 } from '../src/domain/change'
 import type { StoredResult } from '../src/lib/store/localStore'
-import { openGuest } from './helpers'
+import { openGuest, openComparisons } from './helpers'
 
 /**
  * «+8 % gegenüber deinem letzten Test» ist ohne die eigene Streuung eine
@@ -121,6 +121,7 @@ test.describe('Veränderung im Bildschirm', () => {
       localStorage.setItem('kydon.data.v1', JSON.stringify(store))
     })
     await page.goto('/ergebnis/r1', { waitUntil: 'domcontentloaded' })
+    await openComparisons(page)
     await expect(page.getByTestId('development-baseline')).toContainText('Das ist dein Ausgangswert: 1:30 am')
     await expect(page.getByTestId('development-change')).toHaveCount(0)
   })
@@ -150,6 +151,7 @@ test.describe('Veränderung im Bildschirm', () => {
       localStorage.setItem('kydon.data.v1', JSON.stringify(store))
     })
     await page.goto('/ergebnis/r1', { waitUntil: 'domcontentloaded' })
+    await openComparisons(page)
     await expect(page.getByTestId('development-change')).toHaveText('+12,5 %')
     await expect(page.getByTestId('change-certainty'), 'die Prozentzahl allein wäre eine Behauptung').toHaveText('Noch offen')
   })

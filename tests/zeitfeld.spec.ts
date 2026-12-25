@@ -23,7 +23,7 @@ async function openGoal(page: Page, goal?: number) {
     if (goal != null) s.athletes[0].profile.testGoals = { plank_hold: goal }
     localStorage.setItem(k, JSON.stringify(s))
   }, { k: DATA, goal })
-  await page.goto('/ergebnis/z0', { waitUntil: 'domcontentloaded' })
+  await page.goto('/ergebnis/z0?ansicht=ziele', { waitUntil: 'domcontentloaded' })
   await page.getByRole('button', { name: goal == null ? 'Ziel setzen' : 'Ziel ändern' }).click()
   return { min: page.getByPlaceholder('min'), sek: page.getByPlaceholder('sek'), save: page.getByRole('button', { name: 'Speichern' }) }
 }

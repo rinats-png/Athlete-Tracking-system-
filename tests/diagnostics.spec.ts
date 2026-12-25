@@ -122,8 +122,8 @@ test.describe('Ergebnis', () => {
       store.athletes[0].results = [{ id: 'sprung', testSlug: 'countermovement_jump', performedAt: at, createdAt: at, values: { jumpHeightCm: 35 }, metrics: { jumpHeightCm: 35 }, score: 35, bodyWeightKg: 80, ageYears: 28, sex: 'male', assessmentId: null, photo: null, notes: '', attempts: [], attemptSelection: null, protocol: { version: null, method: 'contact_mat', tester: '', deviation: '', abortReason: '', invalidAttempts: [] }, context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' } }]
       localStorage.setItem('kydon.data.v1', JSON.stringify(store))
     })
-    await page.goto('/ergebnis/sprung', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByRole('heading', { name: 'Dein Ergebnis' })).toBeVisible()
+    await page.goto('/ergebnis/sprung?ansicht=vergleich', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('result-views')).toBeVisible()
     await expect(page.getByText('Mit wem du verglichen wirst')).toBeVisible()
     await expect(page.getByText('Deine Einordnung')).toBeVisible()
     await page.getByTestId('result-benchmarks').locator('summary').first().click()

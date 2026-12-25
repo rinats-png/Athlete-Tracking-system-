@@ -4,9 +4,8 @@ import { judgedChange } from '@/domain/performanceAssessment'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChartNoAxesCombined } from 'lucide-react'
-import { ChangePill } from '@/components/charts/ChangePill'
-import { DeepTrend } from '@/components/charts/DeepTrend'
+import { CardHead, LastPill } from '@/features/shared/LastChange'
+import { MarkedTrend } from './MarkedTrend'
 import { comparableResults } from '@/domain/change'
 import { standingOf } from '@/domain/coreStatement'
 import { incomparableReason } from '@/domain/protocolMatch'
@@ -70,26 +69,23 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
   return (
     <div data-testid="perf-trend" className="min-w-0">
       <Link to={`/verlauf/test/${test.slug}`} className="deep-card block min-w-0 p-5">
-        <span className="flex items-start justify-between gap-3">
-          <span className="eyebrow min-w-0">{name}</span>
-          <ChartNoAxesCombined size={20} aria-hidden className="shrink-0" />
-        </span>
+        <CardHead name={name} />
         <span className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-          <BigValue result={last} className="text-[48px] tracking-[-0.03em] max-[359px]:text-[40px] sm:text-[52px]" />
+          <BigValue result={last} className="text-[clamp(40px,11.5vw,52px)] tracking-[-0.03em]" />
           {previous ? (
-            <ChangePill deep slug={test.slug} diff={(last.score as number) - (previous.score as number)} near={previous.score as number} locale={locale} units={units} reference={t('result.refPrevious')} testId="perf-trend-diff" />
+            <LastPill slug={test.slug} diff={(last.score as number) - (previous.score as number)} near={previous.score as number} units={units} testId="perf-trend-diff" />
           ) : standing && standing !== 'notComparable' && (
             <span className="ml-auto rounded-pill bg-white/10 px-3 py-1 text-[13px] font-semibold text-[var(--k-deep-accent)]">{t(`performance.values.${standing}`)}</span>
           )}
         </span>
         <OutdatedMark result={last} className="mt-2 text-[var(--k-deep-soft)]" />
         {previous && scatter ? (
-          <DeepTrend points={series.map((r) => ({ id: r.id, at: r.performedAt, value: r.score as number }))} errorPercent={scatter.percent} errorAbsolute={scatter.absolute} locale={locale} dates="month" />
+          <MarkedTrend points={series.map((r) => ({ id: r.id, at: r.performedAt, value: r.score as number, compared: r.id === last.id || r.id === previous.id }))} errorPercent={scatter.percent} errorAbsolute={scatter.absolute} locale={locale} />
         ) : (
           <span className="mt-3 block text-[13px] text-[var(--k-deep-soft)]">{formatDate(last.performedAt, locale)}</span>
         )}
       </Link>
-      <p className="mt-3 px-1 text-[15px] leading-relaxed text-ink-secondary">
+      <p className="mt-2 px-1 text-[13px] leading-snug text-ink-secondary">
         {t(`testDetail.${test.direction}`)}.{' '}
         {!report
           ? notComparable ? t(notComparable) : t(`performance.trend.${standing === 'firstConditions' ? 'firstConditions' : 'first'}`)
@@ -102,7 +98,6 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
         {report && (verdict || scatter!.basis) && ` ${scatterLine(t, locale, scatter!, last, units)}.`}
       </p>
       {report?.held && <p className="mt-1 px-1 text-[15px] leading-relaxed text-ink-secondary" data-testid="perf-trend-held">{heldText(test.slug, report.held, t, locale)}</p>}
-      {previous && <p className="mt-1 px-1 text-[13px] text-ink-muted tabular-nums">{formatDate(previous.performedAt, locale)} → {formatDate(last.performedAt, locale)}</p>}
     </div>
   )
 }

@@ -261,7 +261,7 @@ test.describe('A03 Oberfläche', () => {
 
   test('Ergebnis im Trainermodus: Rang und Median nur innerhalb des Verfahrens', async ({ page }) => {
     await seedCoach(page, GRUPPE)
-    await page.goto('/ergebnis/m', { waitUntil: 'domcontentloaded' })
+    await page.goto('/ergebnis/m?ansicht=vergleich', { waitUntil: 'domcontentloaded' })
     const rang = page.getByRole('main').getByText(/Rang \d+ von \d+/)
     await expect(rang).toBeVisible()
     await shot(page, 'ergebnis-gruppenrang')

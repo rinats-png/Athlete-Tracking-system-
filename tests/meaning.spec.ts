@@ -105,6 +105,7 @@ test.describe('Einordnung in der Gruppe', () => {
 
     // Für Seilklettern gibt es keine publizierte Referenz — der Kadervergleich
     // trägt trotzdem.
+    await page.getByRole('radio', { name: 'Vergleich' }).click()
     await expect(page.getByText('In deiner Gruppe')).toBeVisible()
     await expect(page.getByText(/Rang 2 von 2/)).toBeVisible()
   })

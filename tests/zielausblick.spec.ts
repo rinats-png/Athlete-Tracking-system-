@@ -140,6 +140,7 @@ test.describe('Wie es weitergeht: Bildschirm', () => {
       await expect(outlook.getByTestId('outlook-training')).toHaveCount(0)
     }
 
+    await page.getByRole('radio', { name: 'Ziele' }).click()
     await page.getByRole('button', { name: 'Ziel setzen' }).click()
     await page.getByPlaceholder('min').fill('2')
     await page.getByPlaceholder('sek').fill('0')
@@ -159,7 +160,7 @@ test.describe('Zielanzeige: behobene Fehler', () => {
       store.athletes[0].profile.testGoals = goals
       localStorage.setItem('kydon.data.v1', JSON.stringify(store))
     }, { results, goals })
-    await page.goto(`/ergebnis/${id}`, { waitUntil: 'domcontentloaded' })
+    await page.goto(`/ergebnis/${id}?ansicht=ziele`, { waitUntil: 'domcontentloaded' })
     await expect(page.getByRole('button', { name: 'Ziel ändern' })).toBeVisible()
   }
 
@@ -186,6 +187,7 @@ test.describe('Zielanzeige: behobene Fehler', () => {
 
   test('was gemessen wurde steht am Ergebnis; ohne passende Trainingsinhalte sagt der Abschnitt das', async ({ page }) => {
     await zeige(page, series('reaction_simple_tap', [250]), { reaction_simple_tap: 200 }, 'reaction_simple_tap-0')
+    await page.getByRole('radio', { name: 'Entwicklung' }).click()
     await expect(page.getByTestId('result-measures')).not.toBeEmpty()
     await expect(page.getByTestId('outlook-training')).toContainText('keine Trainingsinhalte')
     await expect(page.getByTestId('outlook-training').getByRole('link')).toHaveCount(0)
@@ -193,6 +195,7 @@ test.describe('Zielanzeige: behobene Fehler', () => {
 
   test('ohne jede Vergleichsgruppe: Erklärung da, keine leere Stufenskala, Absage höchstens einmal', async ({ page }) => {
     await zeige(page, [40, 41].map((v, i) => mk('farmers_carry', v, i, { loadKg: 24, distanceM: 40 })), { farmers_carry: 60 }, 'farmers_carry-1')
+    await page.getByRole('radio', { name: 'Entwicklung' }).click()
     await expect(page.getByTestId('result-measures')).toContainText('Was diese Kennzahl ist', { ignoreCase: true })
     await expect(page.getByTestId('development-retest')).toBeVisible()
     const text = await page.locator('main').innerText()

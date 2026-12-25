@@ -1273,7 +1273,22 @@
       "conditions_attempts": "A different number of attempts than before, so no verdict.",
       "notComparable_aborted": "Aborted measurement: it is not a baseline and is not compared with any other. Measure the test again.",
       "goalClose": "Goal reached, but only just: the margin is within the measurement variation."
-    }
+    },
+    "headEyebrow": "Measurement / {{date}}",
+    "pillLast": "{{amount}} last",
+    "sinceLast": "Since your last measurement",
+    "previousWas": "On {{date}} your value was {{value}}.",
+    "differenceMeans": "What does the difference mean?",
+    "openDay": "Whether this is more than your form on the day is still open.",
+    "needMore": "A reliable statement about your change still needs more comparable measurements.",
+    "methodRow": "Measurement method",
+    "allComparisons": "All comparisons",
+    "moreMonth": "{{amount}} more than in {{when}}.",
+    "lessMonth": "{{amount}} less than in {{when}}.",
+    "sameMonth": "Same value as in {{when}}.",
+    "moreDate": "{{amount}} more than on {{when}}.",
+    "lessDate": "{{amount}} less than on {{when}}.",
+    "sameDate": "Same value as on {{when}}."
   },
   "reminders": {
     "eyebrow": "History",
@@ -3288,7 +3303,9 @@
       "first": "From the second identical measurement on, your development appears here.",
       "firstConditions": "Earlier measurements were taken under other conditions. From the next matching measurement on, you will see your development here.",
       "unknown_error": "The measurement variation is still unknown, so there is no verdict yet."
-    }
+    },
+    "noNorm": "No group norm yet",
+    "noNormBody": "You see your own values."
   },
   "week": {
     "eyebrow": "Review",

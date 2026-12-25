@@ -1273,7 +1273,22 @@
       "conditions_attempts": "Et andet antal forsøg end før, derfor ingen vurdering.",
       "notComparable_aborted": "Afbrudt måling: den er ikke en udgangsværdi og sammenlignes ikke med andre. Mål testen igen.",
       "goalClose": "Målet er nået, men kun lige: forskellen ligger inden for måleusikkerheden."
-    }
+    },
+    "headEyebrow": "Måling / {{date}}",
+    "pillLast": "{{amount}} senest",
+    "sinceLast": "Siden sidste måling",
+    "previousWas": "Den {{date}} var din værdi {{value}}.",
+    "differenceMeans": "Hvad siger forskellen?",
+    "openDay": "Om det er mere end dagsformen, er endnu uvist.",
+    "needMore": "Der mangler stadig sammenlignelige målinger for et sikkert udsagn om din ændring.",
+    "methodRow": "Målemetode",
+    "allComparisons": "Alle sammenligninger",
+    "moreMonth": "{{amount}} mere end i {{when}}.",
+    "lessMonth": "{{amount}} mindre end i {{when}}.",
+    "sameMonth": "Samme værdi som i {{when}}.",
+    "moreDate": "{{amount}} mere end den {{when}}.",
+    "lessDate": "{{amount}} mindre end den {{when}}.",
+    "sameDate": "Samme værdi som den {{when}}."
   },
   "reminders": {
     "eyebrow": "Historik",
@@ -3288,7 +3303,9 @@
       "first": "Fra den anden ens måling ser du din udvikling her.",
       "firstConditions": "Tidligere målinger blev taget under andre forhold. Fra næste ens måling ser du din udvikling her.",
       "unknown_error": "Måleusikkerheden er endnu ukendt, derfor ingen vurdering endnu."
-    }
+    },
+    "noNorm": "Endnu ingen gruppenorm",
+    "noNormBody": "Du ser dine egne værdier."
   },
   "week": {
     "eyebrow": "Tilbageblik",

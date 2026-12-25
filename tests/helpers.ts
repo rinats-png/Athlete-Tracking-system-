@@ -423,3 +423,10 @@ export async function uhrBestaetigen(page: Page) {
   if (await no.isVisible()) await no.click()
   await page.getByTestId('clock-guard-confirm').check()
 }
+
+/** Ergebnisansicht (Entwurf 007): die ausführlichen Vergleiche liegen zugeklappt unter «Alle Vergleiche». */
+export async function openComparisons(page: Page) {
+  const fold = page.getByTestId('result-development')
+  await fold.waitFor()
+  if ((await fold.getAttribute('open')) == null) await fold.locator('summary').first().click()
+}

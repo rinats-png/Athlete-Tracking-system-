@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { resetState } from './helpers'
+import { resetState, openComparisons } from './helpers'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredResult } from '../src/lib/store/localStore'
 
@@ -68,12 +68,12 @@ test('Kein Urteil aus einem Literaturwert, solange die App die Ausführung nicht
 
 test('Etikett nennt seinen Bezug, das Urteil auf /performance den seinen', async ({ page }) => {
   await open(page, `/ergebnis/${JUMP}-4`, series(JUMP, [40, 41, 40, 41, 52]))
-  await expect(card(page)).toContainText('zur letzten')
+  await expect(card(page)).toContainText('zuletzt')
   await page.goto('/verlauf')
   await expect(page.getByTestId('history-trend').locator('.deep-card')).toContainText('seit der ersten')
   await page.goto('/performance')
   await expect(page.getByTestId('perf-trend')).toContainText('zum Mittel der 4 davor')
-  await expect(page.getByTestId('perf-trend-diff')).toContainText('zur letzten')
+  await expect(page.getByTestId('perf-trend-diff')).toContainText('zuletzt')
   await expect(page.getByTestId('perf-trend')).toContainText('Mehr ist besser')
 })
 
@@ -85,6 +85,7 @@ test('Etikett rundet wie der Vergleichsblock', async ({ page }) => {
 
 test('Ein einziger Verlauf am Ergebnis, mit Achsenwerten', async ({ page }) => {
   await open(page, `/ergebnis/${JUMP}-4`, series(JUMP, [40, 41, 40, 41, 52]))
+  await openComparisons(page)
   await expect(page.getByTestId('development')).toBeVisible()
   await expect(page.locator('main svg[role="img"]:has(polygon), main .deep-card svg:has(polyline)')).toHaveCount(1)
   await expect(card(page).locator('svg text').first()).toBeVisible()
@@ -93,20 +94,24 @@ test('Ein einziger Verlauf am Ergebnis, mit Achsenwerten', async ({ page }) => {
 test('Vorbehalte stehen direkt unter der Wertkarte, in jeder Ansicht; ohne Einstufung steht der Grund genau einmal da', async ({ page }) => {
   await open(page, '/ergebnis/cooper_12min-0', series('cooper_12min', [2800]), { birthDate: null })
   const note = page.getByTestId('result-quality')
-  for (const view of ['Mein Verlauf', 'Altersgruppe', 'Sportart']) {
+  for (const view of ['Entwicklung', 'Ziele', 'Vergleich']) {
     await page.getByRole('radio', { name: view }).click()
     await expect(note).toBeVisible()
-    const [n, dev] = [(await note.boundingBox())!, (await page.getByTestId('development').boundingBox())!]
-    expect(n.y).toBeLessThan(dev.y)
+    // Die Reiter stehen oben, der Vorbehalt vor allem Weiteren. Beim Reiterwechsel wird neu gezeichnet: warten.
+    await expect(async () => {
+      const [n, views] = [await note.boundingBox(), await page.getByRole('radiogroup', { name: 'Ansicht' }).first().boundingBox()]
+      expect(n!.y).toBeGreaterThan(views!.y)
+    }).toPass()
   }
   // Ohne Vergleichsgruppe gibt es keine Stufenskala; der Grund ist ohne Aufklappen zu lesen.
-  await page.getByRole('radio', { name: 'Mein Verlauf' }).click()
+  await page.getByRole('radio', { name: 'Entwicklung' }).click()
   await expect(page.getByTestId('result-views').getByText(GRUND)).toHaveCount(1)
   await expect(page.locator('main').getByText(GRUND)).toBeVisible()
 })
 
 test('Altersgruppe: die Spanne der Quelle steht da', async ({ page }) => {
   await open(page, '/ergebnis/grip_strength-0', series('grip_strength', [52], GRIP))
+  await page.getByRole('radio', { name: 'Vergleich' }).click()
   await page.getByRole('radio', { name: 'Altersgruppe' }).click()
   await expect(page.getByTestId('age-range')).toHaveText(/\d+.*Jahre|keine Altersspanne/)
 })
@@ -121,6 +126,7 @@ test('Sekundenwerte als Zeit: keine Einheit «s» daneben, Überschriften ohne S
   await open(page, '/verlauf', series('grip_hang_time', [62, 71, 78]))
   await expect(page.getByTestId('history-trend').locator('.deep-card')).not.toContainText(/(^|\n)s ·/)
   await page.goto('/ergebnis/grip_hang_time-2')
+  await openComparisons(page)
   await expect(page.getByTestId('development')).toBeVisible()
   const levels = await page.locator('main :is(h1,h2,h3,h4)').evaluateAll((els) => els.map((e) => Number(e.tagName[1])))
   for (let i = 1; i < levels.length; i++) expect(levels[i] - levels[i - 1]).toBeLessThanOrEqual(1)
