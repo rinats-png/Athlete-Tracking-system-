@@ -17,11 +17,17 @@ nicht eingespielt, nicht abgenommen**; die unabhängige Prüfung des gemeinsamen
 | Offen | Wer |
 |---|---|
 | Unabhängige Prüfung des gemeinsamen Kandidaten | Prüfung |
-| Nach «Alle Daten löschen» muss ein zweites Gerät vor dem Hochladen ausdrücklich fragen, nichts kommt von selbst zurück (Betreiberentscheid 25.12.) | Entwicklung, nächster Schritt |
+| Umgesetzt, unabhängige Prüfung offen: Nach «Alle Daten löschen» kommt und geht nichts von selbst (siehe unten) | Prüfung |
+| Ausgelieferte Apps (Fassung 48) fragen nicht vor dem Hochladen; sie können ein geleertes Konto wieder füllen, bis sie aktualisiert sind | Betreiber: hinnehmen oder alte Apps abweisen |
 | Einspielen: alle Migrationen vor der App. Geht `20261224130000` allein voraus, werden die kleineren Nummern danach nachgeholt (`--include-all`); das Ergebnis ist dasselbe | Betreiber |
 | Gesundheitsangaben von Teamathleten in der verschlüsselten Zweitschrift des Trainers: nach dem Austritt behalten? | Betreiber |
 | Datenschutzerklärung lesen: geteilte Check-ins, Löschvermerke 90 Tage samt Tag des Eintrags | Betreiber |
 | Beim Neuladen unentschiedene Entwürfe laufender Tests, wenn die Person gerade wechselt | Entwicklung |
+
+**Nach einer Löschung wird gefragt** (Betreiberentscheid 25.12.). Am Gerät, das löscht: leer weitermachen, auch im Konto löschen oder zurückholen;
+ohne Antwort kommt nichts zurück. An jedem anderen Gerät, das noch Daten aus dem geleerten Konto trägt: wieder hochladen oder auch hier löschen; bis dahin
+ruht der Abgleich, gemessen werden kann weiter. Was am löschenden Gerät noch nicht übertragen war (Löschungen, Widerrufe), geht erst nach «zurückholen» hinaus.
+Die verschlüsselte Zweitschrift der Gesundheitsangaben wird wie bisher im Gesundheitsbereich gelöscht; der Text sagt es.
 
 Nur gegen `main` statt gegen die ausgelieferte App (`d951eec9`, Schema 48) liefen: die Durchgänge mit echten Apps auf den drei Quellzweigen und die erste
 Probe der Migrationsreihenfolge. Beides ist hier gegen `d951eec9` wiederholt.

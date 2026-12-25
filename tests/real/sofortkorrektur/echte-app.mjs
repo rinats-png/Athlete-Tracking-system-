@@ -209,6 +209,18 @@ async function zumTeilen(g) {
   return true
 }
 
+/** Löscht am Gerät alles. Diese Fassung fragt danach, was mit der Kopie im Konto geschieht (Betreiberentscheid 25.12.2026); `dann` ist die Antwort. */
+async function allesLoeschen(g, dann = 'restore-fetch') {
+  await g.page.goto('/profil')
+  await g.page.getByRole('button', { name: 'Alle Daten löschen' }).click()
+  await g.page.getByRole('button', { name: 'Ja, löschen' }).click()
+  await g.page.waitForTimeout(800)
+  if (dann && (await g.page.getByTestId('restore-question').count())) {
+    await g.page.getByTestId(dann).click()
+    await g.page.waitForTimeout(800)
+  }
+}
+
 await abschnitt('1', 'Abgleich über zwei Geräte', async () => {
   const a = await konto('A')
   zusage(a)
@@ -545,10 +557,7 @@ await abschnitt('9', '«Alle Daten löschen» ohne Abmelden, Profil auf frischem
     await abgleichen(eins)
     await schluesselAnlegen(eins)
     await gesundheitAbgleichen(eins)
-    await eins.page.goto('/profil')
-    await eins.page.getByRole('button', { name: 'Alle Daten löschen' }).click()
-    await eins.page.getByRole('button', { name: 'Ja, löschen' }).click()
-    await eins.page.waitForTimeout(800)
+    await allesLoeschen(eins)
     // Wie nach dem erneuten Einstieg: Geburtsdatum, noch kein Name.
     await aendern(eins, (p) => { p.profile.onboardingCompletedAt = jetzt(); p.profile.birthDate = '1990-01-01' })
     const text = await gesundheitAbgleichen(eins)
@@ -586,10 +595,7 @@ await abschnitt('10', 'Nach der fünften Prüfung: Rückfrage beantworten, Lösc
   const nie = await geraet()
   await anmelden(nie, d)
   await aendern(nie, person('Person D'))
-  await nie.page.goto('/profil')
-  await nie.page.getByRole('button', { name: 'Alle Daten löschen' }).click()
-  await nie.page.getByRole('button', { name: 'Ja, löschen' }).click()
-  await nie.page.waitForTimeout(800)
+  await allesLoeschen(nie)
   await aendern(nie, person('neu getippt'))
   await abgleichen(nie)
   pruefe('nie abgeglichen, gelöscht, neu begonnen: geht ins eigene Konto', [await hinweis(nie).count(), zeilen('athlete_documents', d)], [0, 1])
@@ -669,10 +675,7 @@ await abschnitt('12', 'Löschung und Widerruf auf dem Server, jede für sich', a
     melde(`${app}: das zweite Gerät folgt`, [auf2.workouts.map((w) => w.id), auf2.health.labs.length, auf2.health.symptoms.length], [['w2'], 1, 0])
 
     // «Alle Daten löschen» holt Gelöschtes nicht zurück.
-    await g.page.goto('/profil')
-    await g.page.getByRole('button', { name: 'Alle Daten löschen' }).click()
-    await g.page.getByRole('button', { name: 'Ja, löschen' }).click()
-    await g.page.waitForTimeout(800)
+    await allesLoeschen(g)
     await aendern(g, (p) => { p.profile.onboardingCompletedAt = jetzt() })
     await abgleichen(g)
     await gesundheitAbgleichen(g)
@@ -707,6 +710,7 @@ await abschnitt('19', 'Siebte Prüfung: Widerruf noch offen, dann «Alle Daten l
   console.log('       ', (await eins.page.getByRole('button', { name: 'Ja, löschen' }).locator('xpath=ancestor::*[3]').innerText()).replace(/\s+/g, ' ').slice(0, 500))
   await eins.page.getByRole('button', { name: 'Ja, löschen' }).click()
   await eins.page.waitForTimeout(800)
+  if (await eins.page.getByTestId('restore-question').count()) await eins.page.getByTestId('restore-fetch').click()
   await eins.page.unroute(`https://${SERVER}/**`)
   await aendern(eins, (p) => { p.profile.onboardingCompletedAt = jetzt() })
   await abgleichen(eins)
@@ -716,13 +720,6 @@ await abschnitt('19', 'Siebte Prüfung: Widerruf noch offen, dann «Alle Daten l
   // Ohne die Löschfunktion bleiben die Zeilen auf dem Server und der Widerruf offen; zurück kommt trotzdem nichts.
   pruefe('der Widerruf gilt weiter', [await gilt(eins, 'symptoms'), (await bestand(eins)).athletes[0].health.symptoms.length, lebend('health_entries', a)], [false, 0, MIT ? 1 : 3])
 })
-
-const allesLoeschen = async (g) => {
-  await g.page.goto('/profil')
-  await g.page.getByRole('button', { name: 'Alle Daten löschen' }).click()
-  await g.page.getByRole('button', { name: 'Ja, löschen' }).click()
-  await g.page.waitForTimeout(800)
-}
 
 await abschnitt('21', 'Achte Prüfung: Widerruf aus der ausgelieferten App, nach der Aktualisierung «Alle Daten löschen»', async () => {
   const a = await konto('A')
@@ -761,6 +758,38 @@ await abschnitt('22', 'Achte Prüfung: offener Widerruf, «Alle Daten löschen»
   await eins.page.waitForTimeout(2500)
   pruefe('es kommt nichts zurück', (await bestand(eins)).athletes[0].health.symptoms.length, 0)
   pruefe('der Widerruf wird vollzogen, sobald der Server wieder antwortet', lebend('health_entries', a), 1)
+})
+
+await abschnitt('23', 'Betreiberentscheid 25.12.2026: Nach dem Löschen wird gefragt, nichts kommt oder geht von selbst', async () => {
+  const a = await konto('A')
+  const eins = await geraet()
+  await anmelden(eins, a)
+  await aendern(eins, (p) => { person('Person A')(p); p.workouts = [einheit('w1', 'Lauf')] })
+  await abgleichen(eins)
+  const zwei = await geraet()
+  await anmelden(zwei, a)
+  await abgleichen(zwei)
+  const dort = () => [zeilen('athlete_documents', a), zeilen('athlete_series', a)]
+  pruefe('Ausgang: beide Geräte tragen die Person', [(await bestand(eins)).athletes[0].name, (await bestand(zwei)).athletes[0].name, ...dort()], ['Person A', 'Person A', 1, 1])
+
+  await allesLoeschen(eins, null)
+  await eins.page.reload()
+  await eins.page.waitForTimeout(4_000)
+  pruefe('hier gelöscht: gefragt, nichts zurückgeholt, im Konto unverändert', [await eins.page.getByTestId('restore-question').count(), JSON.stringify(await eins.page.evaluate(() => localStorage.getItem('kydon.data.v1') ?? '')).includes('Person A'), ...dort()], [1, false, 1, 1])
+  await eins.page.getByTestId('restore-erase').click()
+  await eins.page.getByTestId('restore-erase-yes').click()
+  await eins.page.getByTestId('restore-question').waitFor({ state: 'detached', timeout: 60_000 })
+  pruefe('auch im Konto gelöscht', dort(), [0, 0])
+
+  await zwei.page.goto('/profil')
+  await zwei.page.getByTestId('upload-question').waitFor({ timeout: 60_000 })
+  await zwei.page.reload()
+  await zwei.page.waitForTimeout(5_000)
+  pruefe('das zweite Gerät fragt, behält seine Daten und lädt nichts hoch', [await zwei.page.getByTestId('upload-question').count(), (await bestand(zwei)).athletes[0].name, ...dort()], [1, 'Person A', 0, 0])
+  await zwei.page.getByTestId('upload-yes').click()
+  for (let i = 0; i < 60 && dort().join() !== '1,1'; i++) await zwei.page.waitForTimeout(500)
+  pruefe('erst die ausdrückliche Antwort lädt hoch', dort(), [1, 1])
+  pruefe('keine Seitenfehler', [...eins.fehler, ...zwei.fehler], [])
 })
 
 await browser.close()
