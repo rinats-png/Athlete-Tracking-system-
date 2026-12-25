@@ -396,12 +396,16 @@ await abschnitt('5', 'Aktualisierung von der ausgelieferten App', async () => {
   // b) in der alten App nie abgeglichen und abgemeldet; danach B, dann A mit Export und Einlesen
   const c = await konto('C')
   const d = await konto('D')
-  const zwei = await geraet({ alt: true })
+  // Der Abgleich ist dort aus: Sonst gleicht die alte App von selbst ab, und der Fall hinge vom Zeitablauf ab.
+  const zwei = await geraet({ alt: true, extra: { 'kydon.sync.enabled': 'off' } })
   await anmelden(zwei, c)
   await aendern(zwei, person('Person C'))
   await einwilligen(zwei, 'symptoms')
   await aendern(zwei, (p) => { p.health.symptoms = [symptom('s1', 'geheim-c')] })
   await abmelden(zwei)
+  pruefe('Ausgang: die alte App hat für C nie abgeglichen', allesVon(c), [0, 0, 0, 0, 0])
+  await zwei.page.goto('/icon-192.png')
+  await zwei.page.evaluate(() => localStorage.setItem('kydon.sync.enabled', 'on'))
   await zwei.fassung('neu')
   await anmelden(zwei, d)
   await frage(zwei).waitFor({ timeout: 20_000 })
