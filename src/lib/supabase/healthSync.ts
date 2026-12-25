@@ -2,7 +2,7 @@ import { getSupabase, isSupabaseConfigured } from './client'
 import { markTeamStore } from '@/lib/store/teamOrigin'
 import { readOwner, verdictFor } from '@/lib/store/storeOwner'
 import { heldConsent } from '@/lib/store/quarantine'
-import { readSyncState } from './syncState'
+import { pushedThrough, readSyncState } from './syncState'
 import { deviceId } from './device'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
@@ -283,20 +283,20 @@ export async function dropHealthOnServer(store: StoredData): Promise<boolean> {
 }
 
 /** Zurückgehaltenes: Personenkennung und stumme Kennung. Muss später noch als «neu» gelten. */
-/** `absent`: Athleten, deren Angaben schon auf dem Server lagen, bevor es sie hier gab. */
-function readHealthState(): { at: string | null; withheld: string[]; caughtUp: boolean; absent: string[] } {
+/** `pushedAt`: bis zu welcher Zeit dieses Geräts Einträge hinaufgegangen sind (`pushedThrough`). `absent`: Athleten, deren Angaben schon auf dem Server lagen, bevor es sie hier gab. */
+function readHealthState(): { at: string | null; pushedAt: string | null; withheld: string[]; caughtUp: boolean; absent: string[] } {
   try {
-    const state = JSON.parse(localStorage.getItem(STATE_KEY) ?? '{}') as { at?: string; withheld?: string[]; caughtUp?: boolean; absent?: string[] }
-    return { at: state.at ?? null, withheld: Array.isArray(state.withheld) ? state.withheld : [], caughtUp: state.caughtUp === true, absent: Array.isArray(state.absent) ? state.absent : [] }
+    const state = JSON.parse(localStorage.getItem(STATE_KEY) ?? '{}') as { at?: string; pushedAt?: string; withheld?: string[]; caughtUp?: boolean; absent?: string[] }
+    return { at: state.at ?? null, pushedAt: state.pushedAt ?? null, withheld: Array.isArray(state.withheld) ? state.withheld : [], caughtUp: state.caughtUp === true, absent: Array.isArray(state.absent) ? state.absent : [] }
   } catch {
-    return { at: null, withheld: [], caughtUp: false, absent: [] }
+    return { at: null, pushedAt: null, withheld: [], caughtUp: false, absent: [] }
   }
 }
 
-function writeHealthSyncedAt(at: string | null, withheld: string[] = [], absent: string[] = []): void {
+function writeHealthSyncedAt(at: string | null, withheld: string[] = [], absent: string[] = [], pushedAt: string | null = null): void {
   try {
     if (at == null) localStorage.removeItem(STATE_KEY)
-    else localStorage.setItem(STATE_KEY, JSON.stringify({ at, caughtUp: true, ...(withheld.length ? { withheld } : {}), ...(absent.length ? { absent } : {}) }))
+    else localStorage.setItem(STATE_KEY, JSON.stringify({ at, ...(pushedAt ? { pushedAt } : {}), caughtUp: true, ...(withheld.length ? { withheld } : {}), ...(absent.length ? { absent } : {}) }))
   } catch {
     /* Ohne Speicher gilt der Stand für diese Sitzung. */
   }
@@ -363,6 +363,8 @@ const fail = (reason: HealthSyncReport['reason']): HealthSyncReport => ({ ok: fa
  */
 export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge: (athleteId: string, incoming: IncomingHealth[]) => number): Promise<HealthSyncReport> {
   if (!isSupabaseConfigured()) return fail('unavailable')
+  // Was später entsteht, kennt dieser Lauf nicht: Es geht beim nächsten hinauf.
+  const begun = new Date().toISOString()
   const supabase = await getSupabase()
   if (!supabase) return fail('unavailable')
   const { data: auth } = await supabase.auth.getUser()
@@ -374,11 +376,14 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   if (blocked) return fail(blocked)
 
   // Vor dem Holen, sonst käme das hier Gelöschte gleich wieder herein.
+  const marksBefore = openDeletions(uid, store)
   const erasure = await eraseHealth(supabase, uid, store, key)
   if (erasure.state === 'failed' || erasure.state === 'locked') return { ...fail('failed'), erased: erasure.erased, shares: erasure.shares }
   let erased = erasure.erased
   // Kennt der Server die Funktion nicht, stehen Löschungen noch aus: Sie kommen trotzdem nicht wieder herein.
   const waitingMarks = openDeletions(uid, store)
+  // Während dieses Laufs gelöscht: `store` ist älter und trägt es noch. Es geht nicht wieder hinauf.
+  const deletedHere = new Set([...marksBefore, ...waitingMarks].map((m) => `${m.a}/${m.c}/${m.k}`))
 
   const first = store.athletes.find((a) => a.id === FIRST_ID)
   const who = first ? await samePerson(supabase, uid, key, first.id, first.createdAt, first) : 'same'
@@ -396,7 +401,9 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   if (tombError) return { ...fail('failed'), erased, shares: erasure.shares }
   const buried = new Set((tombs ?? []).map((r: { athlete_id: string; entry_id: string }) => `${r.athlete_id}/${r.entry_id}`))
 
-  const { at: since, withheld: before, caughtUp, absent } = readHealthState()
+  const { at: since, pushedAt, withheld: before, caughtUp, absent } = readHealthState()
+  // Die Serverzeit am Ende eines Laufs ist jünger als alles, was währenddessen erfasst wurde.
+  const pushedUntil = since != null && pushedAt != null && pushedAt < since ? pushedAt : since
   const here = (id: string) => store.athletes.some((a) => a.id === id)
   const arrived = absent.filter(here)
   const later: string[] = []
@@ -516,19 +523,22 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   // --- 3. Schreiben ---------------------------------------------------------
   // Auf einem anderen Gerät gelöschte Personen: Bis der Mensch hier entschieden hat, geht nichts wieder hinauf.
   const { gone } = readSyncState()
+  const changedAt: unknown[] = []
   // Angehalten: Was hier liegt, muss danach noch als neu gelten.
   for (const athlete of store.athletes.filter((a) => apart.includes(a.id))) {
     for (const record of healthRecords(athlete)) later.push(`${athlete.id}/${await opaqueId(key, record.entryId)}`)
   }
-  for (const athlete of store.athletes.filter((a) => !gone.includes(a.id) && !apart.includes(a.id) && !locks.some((l) => l.athleteId === a.id))) {
+  for (const athlete of store.athletes.filter((a) => !gone.includes(a.id) && !apart.includes(a.id) && !deletedHere.has(`${a.id}/${a.createdAt}/person`) && !locks.some((l) => l.athleteId === a.id))) {
     const merged = mergeHealth(athlete, byAthlete.get(athlete.id) ?? []).athlete
     const records = []
+    changedAt.push(...healthRecords(merged).map((r) => r.updatedAt))
     for (const record of healthRecords(merged)) {
+      if (deletedHere.has(`${athlete.id}/${athlete.createdAt}/${record.entryId}`)) continue
       const remoteId = await opaqueId(key, record.entryId)
       if (!remoteId) return stop()
       records.push({ ...record, remoteId })
     }
-    const plan = planHealthPush(records, remote, athlete.id, since)
+    const plan = planHealthPush(records, remote, athlete.id, pushedUntil)
     const mark = (r: { remoteId?: string; entryId: string }) => `${athlete.id}/${r.remoteId ?? r.entryId}`
     const known = consentsOnServer.get(athlete.id)
     const outdated = known != null && mergeConsents(known, merged.health.consents) !== known
@@ -574,7 +584,7 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
     .limit(1)
     .maybeSingle()
   const waiting = new Set([...absent, ...remote.filter((r) => !r.deleted_at).map((r) => r.athlete_id)])
-  writeHealthSyncedAt(newest?.updated_at ?? since, later, [...waiting].filter((id) => !here(id) || apart.includes(id)))
+  writeHealthSyncedAt(newest?.updated_at ?? since, later, [...waiting].filter((id) => !here(id) || apart.includes(id)), pushedThrough(begun, changedAt))
 
   return { ok: true, pushed, pulled, unreadable, withheld, erased, shares: erasure.shares, locks, apart, reason: null }
 }

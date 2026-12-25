@@ -40,6 +40,7 @@ function server(ich: string) {
       const filter: ((z: Zeile) => boolean)[] = []
       let tun: () => Zeile[] = () => tabellen[name].filter((z) => filter.every((f) => f(z)))
       let eine = false
+      let ordnen = (z: Zeile[]) => z
       let grenze = Infinity
       const uhr = () => new Date().toISOString()
       const legen = (z: Zeile) => {
@@ -56,7 +57,11 @@ function server(ich: string) {
         eq: (k: string, v: unknown) => (filter.push((z) => z[k] === v), q),
         is: (k: string, v: unknown) => (filter.push((z) => (z[k] ?? null) === v), q),
         gt: (k: string, v: string) => (filter.push((z) => z[k] > v), q),
-        order: () => q,
+        order: (k: string, wie?: { ascending?: boolean }) => {
+          const richtung = wie?.ascending === false ? -1 : 1
+          ordnen = (z) => [...z].sort((x, y) => (x[k] === y[k] ? 0 : x[k] > y[k] ? richtung : -richtung))
+          return q
+        },
         limit: (n: number) => ((grenze = n), q),
         maybeSingle: () => ((eine = true), q),
         insert: (z: Zeile) => ((tun = () => [legen(z)]), q),
@@ -70,7 +75,7 @@ function server(ich: string) {
           return q
         },
         then: (fertig: (v: unknown) => void) => {
-          const r = tun().slice(0, grenze)
+          const r = ordnen(tun()).slice(0, grenze)
           fertig({ data: eine ? (r[0] ?? null) : r, error: null })
         },
       }
@@ -372,4 +377,134 @@ test('S2: Ein schon vollzogener Widerruf wird beim Laden nicht wieder als offen 
   modul.saveData(g.d)
   modul.loadData()
   expect(modul.countDeletions()).toBe(0)
+})
+
+/**
+ * Zehnte Fremdprüfung (a1664c47), B1 und B2: Der Mensch handelt, während ein Lauf unterwegs ist,
+ * beim n-ten Zugriff auf eine Tabelle. Der Bestand wird gespeichert wie in der App. Danach drei ruhige Läufe.
+ */
+async function waehrendDesLaufs(erster: boolean, tabelle: string, nr: number, tat: (d: any) => void) {
+  const s = server('a')
+  stelle(s)
+  neuesGeraet()
+  const d = bestand() as any
+  d.athletes[0].id = d.activeAthleteId = 'person-a'
+  d.athletes[0].diary = [tagebuch('d1'), tagebuch('d2')]
+  const g = { d }
+  modul.saveData(g.d)
+  const lauf = async () => {
+    await dokumente(g)
+    modul.saveData(g.d)
+  }
+  if (!erster) await lauf()
+  const at = jetzt()
+  handeln(g, (x) => x.athletes[0].diary.push({ ...tagebuch('d3'), day: '2026-12-03', createdAt: at, updatedAt: at }))
+  modul.saveData(g.d)
+  await warten()
+  const echt = s.from.bind(s)
+  let n = 0
+  let getan = false
+  s.from = ((name: string) => {
+    if (name === tabelle && ++n === nr) {
+      getan = true
+      handeln(g, tat)
+      modul.saveData(g.d)
+    }
+    return echt(name)
+  }) as typeof s.from
+  await lauf()
+  s.from = echt
+  expect(getan, 'die Handlung fiel in den Lauf').toBe(true)
+  for (let i = 0; i < 3; i++) await lauf()
+  const oben = s.tabellen.athlete_series.filter((z) => !z.deleted_at).map((z) => z.entry_id).sort()
+  return { oben, hier: (g.d.athletes[0]?.diary ?? []).map((x: any) => x.id).sort(), s }
+}
+
+for (const erster of [true, false]) {
+  const welcher = erster ? 'erster Lauf' : 'späterer Lauf'
+  for (const [wann, tabelle, nr] of [['vor den Löschvermerken', 'athlete_documents', 1], ['beim Holen der Einträge', 'athlete_series', 1], ['beim Schreiben der Einträge', 'athlete_series', 2]] as const) {
+    test(`B1, ${welcher}: ${wann} gelöscht, bleibt der Eintrag gelöscht`, async () => {
+      for (const id of ['d1', 'd3']) {
+        const r = await waehrendDesLaufs(erster, tabelle, nr, (d) => { d.athletes[0].diary = d.athletes[0].diary.filter((x: any) => x.id !== id) })
+        const soll = ['d1', 'd2', 'd3'].filter((x) => x !== id)
+        expect([r.oben, r.hier], id).toEqual([soll, soll])
+      }
+    })
+
+    test(`B2, ${welcher}: ${wann} erfasst, kommt der Eintrag hinauf`, async () => {
+      const at = () => new Date().toISOString()
+      const r = await waehrendDesLaufs(erster, tabelle, nr, (d) => d.athletes[0].diary.push({ ...tagebuch('d4'), day: '2026-12-04', createdAt: at(), updatedAt: at() }))
+      expect([r.oben, r.hier]).toEqual([['d1', 'd2', 'd3', 'd4'], ['d1', 'd2', 'd3', 'd4']])
+    })
+  }
+
+  test(`B1, ${welcher}: Eine währenddessen gelöschte Person kommt nicht zurück`, async () => {
+    const r = await waehrendDesLaufs(erster, 'athlete_documents', 1, (d) => {
+      const neu = structuredClone(bestand().athletes[0]) as any
+      d.athletes = [{ ...neu, id: 'neu-1', name: 'Person N', createdAt: AT.replace('08', '09') }]
+      d.activeAthleteId = 'neu-1'
+    })
+    expect(r.s.tabellen.athlete_documents.filter((z) => !z.deleted_at).map((z) => z.athlete_id)).toEqual(['neu-1'])
+    expect(r.oben).toEqual([])
+  })
+}
+
+test('B2: Kurz vor dem Lauf erfasst, vom Lauf aber noch nicht gesehen: kommt beim nächsten Mal hinauf', async () => {
+  const { s, g } = await abgeglichen()
+  const frueher = jetzt()
+  handeln(g, (d) => d.athletes[0].diary.push({ ...tagebuch('d8'), day: '2026-12-08', createdAt: frueher, updatedAt: frueher }))
+  await warten()
+  const at = jetzt()
+  await warten()
+  // Der Lauf beginnt mit dem Stand vor d9 und bringt selbst etwas hinauf.
+  await dokumente(g)
+  handeln(g, (d) => d.athletes[0].diary.push({ ...tagebuch('d9'), day: '2026-12-09', createdAt: at, updatedAt: at }))
+  await dokumente(g)
+  expect(s.tabellen.athlete_series.map((z) => z.entry_id).sort()).toEqual(['d1', 'd2', 'd8', 'd9'])
+})
+
+/** Dasselbe im Gesundheitsabgleich; der n-te Zugriff zählt über alle Tabellen. */
+async function waehrendDerGesundheit(nr: number, tat: (d: any) => void) {
+  const { s, g, key } = await abgeglichen()
+  const at = jetzt()
+  handeln(g, (d) => d.athletes[0].health.symptoms.push({ ...beschwerde('s3'), createdAt: at, updatedAt: at }))
+  modul.saveData(g.d)
+  await warten()
+  const echt = s.from.bind(s)
+  let n = 0
+  s.from = ((name: string) => {
+    if (++n === nr) {
+      handeln(g, tat)
+      modul.saveData(g.d)
+    }
+    return echt(name)
+  }) as typeof s.from
+  await gesundheit(g, key)
+  s.from = echt
+  modul.saveData(g.d)
+  for (let i = 0; i < 3; i++) await gesundheit(g, key)
+  return { fiel: n >= nr, oben: lebend(s, 'health_entries'), hier: g.d.athletes[0].health.symptoms.map((x: any) => x.id).sort() }
+}
+
+test('B1, Gesundheit: Zu jedem Zeitpunkt eines Laufs gelöscht, bleibt die Angabe gelöscht', async () => {
+  let faelle = 0
+  for (let nr = 1; nr < 20; nr++) {
+    const r = await waehrendDerGesundheit(nr, (d) => { d.athletes[0].health.symptoms = d.athletes[0].health.symptoms.filter((x: any) => x.id !== 's3') })
+    if (!r.fiel) break
+    faelle += 1
+    // Der Einwilligungsstand und zwei Angaben.
+    expect([r.oben, r.hier], `Zugriff ${nr}`).toEqual([3, ['s1', 's2']])
+  }
+  expect(faelle).toBeGreaterThan(3)
+})
+
+test('B2, Gesundheit: Zu jedem Zeitpunkt eines Laufs erfasst, kommt die Angabe hinauf', async () => {
+  let faelle = 0
+  for (let nr = 1; nr < 20; nr++) {
+    const r = await waehrendDerGesundheit(nr, (d) => { const at = jetzt(); d.athletes[0].health.symptoms.push({ ...beschwerde('s4'), createdAt: at, updatedAt: at }) })
+    if (!r.fiel) break
+    faelle += 1
+    expect([r.oben, r.hier], `Zugriff ${nr}`).toEqual([5, ['s1', 's2', 's3', 's4']])
+  }
+  expect(faelle).toBeGreaterThan(3)
 })

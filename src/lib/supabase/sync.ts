@@ -5,13 +5,13 @@ import { markTeamStore, teamOfStore } from '@/lib/store/teamOrigin'
 import { isUntouched, markOwner, readOwner, verdictFor } from '@/lib/store/storeOwner'
 import { CURRENT_SCHEMA_VERSION, parseAthlete } from '@/lib/store/schema'
 import { isWriteLocked, type StoredAthlete, type StoredData } from '@/lib/store/localStore'
-import { carriesSeries, mergeSeries, planSeriesPush, stripSeries, type SeriesRow } from './series'
+import { carriesSeries, mergeSeries, planSeriesPush, seriesRows, stripSeries, type SeriesRow } from './series'
 import { clearCarryChoice, readCarryChoice } from '@/lib/coachStatus'
 import { clearKnown, FIRST_ID, isSeriesMark, openDeletions, readKnown, settleDeletions, writeKnown } from '@/lib/store/deletions'
 import { erasePerson } from './healthErase'
 import { noteReplaced, samePerson } from './healthPerson'
 import { checkStore } from './storeClaim'
-import { markAthleteDeleted, readSyncState, clearSyncState, writeSyncState, writeSyncOwner, EMPTY, type SyncState } from './syncState'
+import { pushedThrough, markAthleteDeleted, readSyncState, clearSyncState, writeSyncState, writeSyncOwner, EMPTY, type SyncState } from './syncState'
 import { deviceId } from './device'
 import { adoptAthletes, carriesHealth, isReplaceable } from '@/lib/store/adopt'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
@@ -133,6 +133,8 @@ export async function syncOnce(
   /** Athleten, die ein anderes Gerät gelöscht hat: lokal entfernen. */
   onRemoteDelete: (athleteIds: string[]) => void = () => {},
 ): Promise<SyncReport> {
+  // Was später entsteht, kennt dieser Lauf nicht: Es geht beim nächsten hinauf.
+  const begun = new Date().toISOString()
   // Liegt auf dem Gerät ein Bestand aus einer neueren Fassung, ist der
   // Bestand dieser Sitzung ein leerer Platzhalter: ihn hochzuladen hiesse,
   // einen Leerathleten auf den Server zu schreiben.
@@ -292,6 +294,9 @@ export async function syncOnce(
     erased += data?.length ?? 0
   }
 
+  // Während dieses Laufs gelöscht: `store` ist älter und trägt es noch. Es geht nicht wieder hinauf.
+  const erasedHere = new Set(marks.map((m) => `${m.a}/${m.c}/${m.k}`))
+
   const incoming: StoredAthlete[] = []
   // Ersetzt einen Platzhalter: Seine Zeitreihen müssen ganz kommen, auch wenn
   // der Abgleichstand schon weiter ist.
@@ -354,7 +359,7 @@ export async function syncOnce(
   // Ein leerer Athlet geht nur hinauf, wenn er dort noch trägt, was hier gelöscht wurde.
   const emptiedHere = (a: StoredAthlete) => seen[a.id] != null && a.createdAt === (remote.get(a.id)?.document as { createdAt?: unknown } | null | undefined)?.createdAt
   // Was gerade ersetzt wurde, zählt nur noch in der geholten Fassung: Sonst ginge das Geleerte über den eben gewählten Stand.
-  const athletesNow: StoredAthlete[] = [...store.athletes.filter((a) => !again.has(a.id)), ...incoming].filter((a) => !gone.includes(a.id) && (!isBlankPlaceholder(a) || emptiedHere(a)))
+  const athletesNow: StoredAthlete[] = [...store.athletes.filter((a) => !again.has(a.id)), ...incoming].filter((a) => !gone.includes(a.id) && !erasedHere.has(`${a.id}/${a.createdAt}/person`) && (!isBlankPlaceholder(a) || emptiedHere(a)))
 
   // --- 2. Zeitreihen holen ----------------------------------------------------
   //
@@ -457,13 +462,20 @@ export async function syncOnce(
   // Streitfall, und sie zurückzuhalten hiesse, sie zu verlieren, wenn der
   // Konflikt zugunsten des Servers aufgelöst wird. Ausser unter der Kennung
   // steht vielleicht jemand anderes: Dann wartet sie auf die Antwort.
+  //
+  // Verglichen wird die Zeit dieses Geräts, nicht nur die des Servers: Die ist
+  // am Ende eines Laufs jünger als alles, was währenddessen erfasst wurde.
+  const pushedUntil = state.seriesSyncedAt != null && state.seriesPushedAt != null && state.seriesPushedAt < state.seriesSyncedAt ? state.seriesPushedAt : state.seriesSyncedAt
+  const changedAt: unknown[] = []
   for (const athlete of athletesNow.filter((a) => !apart.has(a.id))) {
     // Der Bestand nach dem Einarbeiten der fremden Zeilen — sonst würden
     // eben geholte Einträge gleich wieder hochgeschrieben.
     const merged = mergeSeries(athlete, foreign).athlete
-    const plan = planSeriesPush(shape(merged), remoteSeries, rewriteSeries || joined.has(athlete.id) || revived.has(athlete.id) ? null : state.seriesSyncedAt, device)
-    for (let i = 0; i < plan.upserts.length; i += 200) {
-      const batch = plan.upserts.slice(i, i + 200).map((r) => ({ owner_id: uid, ...r, deleted_at: null }))
+    changedAt.push(...seriesRows(merged, device).map((r) => (r.payload as { updatedAt?: unknown }).updatedAt))
+    const plan = planSeriesPush(shape(merged), remoteSeries, rewriteSeries || joined.has(athlete.id) || revived.has(athlete.id) ? null : pushedUntil, device)
+    const upserts = plan.upserts.filter((r) => !erasedHere.has(`${athlete.id}/${athlete.createdAt}/${r.kind}:${r.entry_id}`))
+    for (let i = 0; i < upserts.length; i += 200) {
+      const batch = upserts.slice(i, i + 200).map((r) => ({ owner_id: uid, ...r, deleted_at: null }))
       const { error } = await supabase.from('athlete_series').upsert(batch, { onConflict: 'owner_id,athlete_id,kind,entry_id' })
       if (error) return { ok: false, pushed, pulled, seriesPushed, seriesPulled, conflicts, erased, gone, refused, reason: 'unknown' }
       seriesPushed += batch.length
@@ -483,7 +495,7 @@ export async function syncOnce(
     .maybeSingle()
   const seriesSyncedAt = newest?.updated_at ?? newestServerTime ?? state.seriesSyncedAt
 
-  writeSyncState({ seen, lastSyncedAt: new Date().toISOString(), seriesSyncedAt, conflicts, gone, kept: state.kept.filter((id) => refused.includes(id) || conflicts.includes(id)), pool: uid, deleted: pendingDeleted })
+  writeSyncState({ seen, lastSyncedAt: new Date().toISOString(), seriesSyncedAt, seriesPushedAt: pushedThrough(begun, changedAt), conflicts, gone, kept: state.kept.filter((id) => refused.includes(id) || conflicts.includes(id)), pool: uid, deleted: pendingDeleted })
   writeSensitiveMode(sensitiveMode)
   writeKnown(uid, Object.fromEntries([...athletesNow.filter((a) => seen[a.id]).map((a) => [a.id, a.createdAt]), ...store.athletes.filter((a) => gone.includes(a.id) && !deletions.dropLocally.includes(a.id)).map((a) => [a.id, a.createdAt])]))
   return { ok: conflicts.length + gone.length === 0, pushed, pulled, seriesPushed, seriesPulled, conflicts, erased, gone, refused,

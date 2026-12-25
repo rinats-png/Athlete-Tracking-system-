@@ -7,12 +7,22 @@ import { SYNC_USER_KEY } from '@/lib/store/teamOrigin'
 
 const STATE_KEY = 'kydon.sync.v1'
 
+/**
+ * Bis wohin ein Lauf hinaufgebracht hat, in der Zeit dieses Geräts: die jüngste
+ * Änderung, die er kannte. Der Bestand, mit dem er begann, kann um eine Anzeige
+ * zurückliegen; was darin fehlt, ist jünger. Eine vorgehende Uhr zählt nicht.
+ */
+export const pushedThrough = (begun: string, known: unknown[]): string =>
+  known.reduce<string>((max, at) => (typeof at === 'string' && at <= begun && at > max ? at : max), '') || begun
+
 export interface SyncState {
   /** Zeitstempel des Servers je Athlet (Dokument), wie zuletzt gesehen. */
   seen: Record<string, string>
   lastSyncedAt: string | null
   /** Bis wann Zeitreihen-Zeilen zuletzt geholt UND geschrieben wurden (Serverzeit). */
   seriesSyncedAt: string | null
+  /** Bis zu welcher Zeit DIESES Geräts Einträge hinaufgegangen sind. Fehlt nach einer früheren Fassung: dann gilt `seriesSyncedAt`. */
+  seriesPushedAt: string | null
   /** Athleten, deren Serverstand fremd ist. Solange gesetzt: Dokument nicht schreiben. */
   conflicts: string[]
   /** Gegen welchen Bestand zuletzt abgeglichen wurde (owner_id). null = noch nie. */
@@ -28,7 +38,7 @@ export interface SyncState {
   kept: string[]
 }
 
-export const EMPTY: SyncState = { seen: {}, lastSyncedAt: null, seriesSyncedAt: null, conflicts: [], gone: [], kept: [], pool: null, deleted: {} }
+export const EMPTY: SyncState = { seen: {}, lastSyncedAt: null, seriesSyncedAt: null, seriesPushedAt: null, conflicts: [], gone: [], kept: [], pool: null, deleted: {} }
 
 export function readSyncState(): SyncState {
   try {
@@ -39,6 +49,7 @@ export function readSyncState(): SyncState {
       seen: typeof parsed.seen === 'object' && parsed.seen ? (parsed.seen as Record<string, string>) : {},
       lastSyncedAt: typeof parsed.lastSyncedAt === 'string' ? parsed.lastSyncedAt : null,
       seriesSyncedAt: typeof parsed.seriesSyncedAt === 'string' ? parsed.seriesSyncedAt : null,
+      seriesPushedAt: typeof parsed.seriesPushedAt === 'string' ? parsed.seriesPushedAt : null,
       conflicts: Array.isArray(parsed.conflicts) ? parsed.conflicts.filter((c) => typeof c === 'string') : [],
       gone: Array.isArray(parsed.gone) ? parsed.gone.filter((c) => typeof c === 'string') : [],
       kept: Array.isArray(parsed.kept) ? parsed.kept.filter((c) => typeof c === 'string') : [],
