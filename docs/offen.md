@@ -7,6 +7,15 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 26. Dezember 2026
 
+## Stand 26.12., abends — Design im gemeinsamen Zweig
+
+Design 17B Gruppen 1–4 sind in `cloud/integration` (`3d8edc1bf`), 69 von 106 Ansichten umgesetzt, **keine abgenommen**.
+Volle Handy-Testreihe auf dem ersten Zusammenführungsbau: 9400 bestanden, 37 rot (im Nachlauf alle grün), 124 ausgelassen;
+auf dem Endbau nur ein Teil-Nachlauf (1412 bestanden, 1 Prüffall angepasst). Startpaket 1493 von 1500 KB.
+
+- Offen: Gruppen 5, 7, 8 (37 Ansichten); unabhängige Sammelprüfung; Firefox, WebKit, echte Geräte.
+- Betreiber: Grenze des Startpakets; Reitername «Eigene» in der Übungsbibliothek (enthält auch alte Katalogübungen); Designabnahme, Fotos.
+
 ## Stand 26.12. — Produktion
 
 Berechtigungskorrektur und Sofortkorrektur sind eingespielt, App `e189058c8` ist live; unabhängig nachgeprüft, **nicht fachlich
