@@ -4996,7 +4996,17 @@
       "durationS": "Duration in s",
       "distanceM": "Distance in m"
     },
-    "notNumber": "{{field}}: that is not a number. Nothing was changed, the set is still open."
+    "notNumber": "{{field}}: that is not a number. Nothing was changed, the set is still open.",
+    "place": {
+      "title": "Where are you training?",
+      "gym": "Gym",
+      "home": "Home",
+      "travel": "Travelling"
+    },
+    "manual": "Choose yourself",
+    "skip": "Skip this exercise",
+    "skipped": "Skipped.",
+    "unskip": "Do it after all"
   },
   "fit": {
     "match": "Fits {{sport}}",

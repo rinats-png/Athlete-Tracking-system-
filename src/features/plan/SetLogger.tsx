@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Umbruch } from '@/components/ui/Umbruch'
 import { Camera, Check, Copy, Info, Maximize2, Minus, Pencil, Plus, Repeat2, Trash2 } from 'lucide-react'
 import { fieldsForDose, plannedDose, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
-import { readGear, writeGear } from '@/features/plan/gear'
+import { PLACES, readGear, readPlace, switchPlace, writeGear, type Place } from '@/features/plan/gear'
 import { brokenSet, invalidSetFields, lastSetsAnywhere, MAX_SETS_PER_EXERCISE, MAX_SETS_PER_SESSION, maxRowsFor, missingCount, previousSet, reopenUncounted, rowsAfterSwap, rowsWithFields, SET_LIMITS, withUnreadable, withValue, type LoggedExercise, type SetLogEntry } from '@/domain/setLog'
 import { motionHistory, type MotionSetSummaryV1 } from '@/domain/motionRecord'
 import type { LibraryExercise } from '@/domain/libraryTypes'
@@ -165,6 +165,8 @@ export interface SetLoggerState {
   stage?: boolean
   /** Abgehakte Sätze mit Ungültigem («Kniebeuge 1: 90kg»): stehen in der Notiz, wenn die Einheit ohne diesen Bildschirm gesichert wird. */
   unread?: string[]
+  /** Positionen, die der Athlet ausgelassen hat, weil nichts passt (K08). */
+  skipped?: number[]
 }
 
 /** Die zwei Felder, die der Fokus gross zeigt (das dritte bleibt in der Liste). */
@@ -262,6 +264,13 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     setGearState(next)
     writeGear(next)
   }
+  const [place, setPlace] = useState<Place>(readPlace)
+  const toPlace = (p: Place) => {
+    setGearState(switchPlace(p))
+    setPlace(p)
+  }
+  const [skipped, setSkipped] = useState<number[]>(initial?.skipped ?? [])
+  const [query, setQuery] = useState('')
   const [restEnd, setRestEnd] = useState<number | null>(initial?.restEnd != null && initial.restEnd > Date.now() ? initial.restEnd : null)
   const [restTotal, setRestTotal] = useState(initial?.restTotal ?? 0)
   // Pause abgelaufen (auch während das Fenster zu war): einmal sichtbar, ohne Ton-Nachholen.
@@ -355,9 +364,9 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       })
     }
     const unread = parts.flatMap(({ p, i }) => (rows[i] ?? []).flatMap((r, n) => (brokenSet(r) ? [`${current(i, p).name} ${n + 1}: ${invalidSetFields(r.values).map((f) => r.text?.[f] ?? String(r.values[f])).join(', ')}`] : [])))
-    onChange({ sets, swaps, logger: { rows, swaps, restEnd, restTotal, stage, ...(unread.length > 0 ? { unread } : {}) } })
+    onChange({ sets, swaps, logger: { rows, swaps, restEnd, restTotal, stage, ...(unread.length > 0 ? { unread } : {}), ...(skipped.length > 0 ? { skipped } : {}) } })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rows, swaps, restEnd, restTotal, stage])
+  }, [rows, swaps, restEnd, restTotal, stage, skipped])
 
   // Werte des Einstellungsblatts, die erst nach dem Anlegen der Zeilen kommen (Blatt über der Karte).
   useEffect(() => {
@@ -619,7 +628,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     const c = counts(rows)
     const held = pin && rows[pin.i]?.[pin.n]
     const pinned = held && !held.was && (held.done || held.lapsed) ? pin : null
-    const target = pinned ? pinned.i : nextPart(parts.map(({ i }) => i), groups, c.open, c.done, c.warm)
+    const active = parts.filter(({ i }) => !skipped.includes(i))
+    const target = pinned ? pinned.i : nextPart(active.map(({ i }) => i), groups, c.open, c.done, c.warm)
     for (const [k, { p, i }] of parts.entries()) {
       if (i !== target) continue
       const list = rows[i] ?? []
@@ -661,8 +671,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         ...(() => {
           // Im Supersatz ist der Partner dran, nicht die nächste in der Liste.
           const ahead = groups.has(i) ? counts({ ...rows, [i]: list.map((r, x) => (x === n ? { ...r, done: true } : r)) }) : null
-          const partner = ahead ? nextPart(parts.map((x) => x.i), groups, ahead.open, ahead.done, ahead.warm) : null
-          const after = parts.find((x) => partner != null && partner !== i && x.i === partner) ?? [...parts.slice(k + 1), ...parts.slice(0, k)].find(({ i: j }) => (rows[j] ?? []).some((r) => !r.done))
+          const partner = ahead ? nextPart(active.map((x) => x.i), groups, ahead.open, ahead.done, ahead.warm) : null
+          const after = parts.find((x) => partner != null && partner !== i && x.i === partner) ?? [...parts.slice(k + 1), ...parts.slice(0, k)].find(({ i: j }) => !skipped.includes(j) && (rows[j] ?? []).some((r) => !r.done))
           if (!after) return { nextName: null, nextImage: null }
           const nc = current(after.i, after.p)
           return { nextName: nc.name, nextImage: exerciseStageImage(nc.id ?? (after.p.type === 'strength' || after.p.type === 'exercise' ? after.p.exerciseKey : null)) }
@@ -931,17 +941,31 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                   {last && <p className="mt-1 text-[12px] text-ink-muted" data-testid={`setlog-last-${i}`}>{t('setlog.last', { day: `${last.day.slice(8, 10)}.${last.day.slice(5, 7)}.`, sets: last.sets.map((s) => [s.weightKg != null ? `${kg(s.weightKg)} kg` : '', s.reps != null ? `× ${s.reps}` : '', s.durationS != null ? `${s.durationS} s` : ''].filter(Boolean).join(' ')).join(' · ') })}</p>}
                 </div>
                 {p.type === 'library_exercise' && (
-                  <button type="button" onClick={() => setPicking(picking === i ? null : i)} aria-expanded={picking === i} disabled={!exercises} data-testid={`setlog-swap-${i}`} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-pill border border-line px-3 text-[12px] disabled:opacity-45">
+                  <button type="button" onClick={() => { setQuery(''); setPicking(picking === i ? null : i) }} aria-expanded={picking === i} disabled={!exercises} data-testid={`setlog-swap-${i}`} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-pill border border-line px-3 text-[12px] disabled:opacity-45">
                     <Repeat2 size={14} aria-hidden />{t('setlog.swap')}
                   </button>
                 )}
               </div>
 
+              {skipped.includes(i) && (
+                <p className="mt-1 flex flex-wrap items-center gap-2 text-[13px] text-ink-secondary" data-testid={`setlog-skipped-${i}`}>
+                  {t('setlog.skipped')}
+                  <button type="button" onClick={() => setSkipped((x) => x.filter((v) => v !== i))} data-testid={`setlog-unskip-${i}`} className="min-h-11 px-1 text-accent-text underline underline-offset-2">{t('setlog.unskip')}</button>
+                </p>
+              )}
               {c.id && <BuiltInMethodNotes ids={methodsForExercise(c.id).map((m) => m.id)} testId={`setlog-method-${i}`} className="mt-2" />}
 
               {picking === i && (
                 <div className="mt-2 rounded-md bg-surface-raised p-2" data-testid={`setlog-options-${i}`}>
                   <p className="mb-1 px-1 text-[12px] text-ink-secondary">{t('setlog.swapNote')}</p>
+                  <div className="mb-2 px-1" data-testid={`setlog-place-${i}`}>
+                    <p className="label-tag">{t('setlog.place.title')}</p>
+                    <div className="mt-1 flex flex-wrap gap-1.5">
+                      {PLACES.map((x) => (
+                        <button key={x} type="button" aria-pressed={place === x} onClick={() => toPlace(x)} data-testid={`setlog-place-${x}`} className={cn('min-h-11 rounded-pill border px-3 text-[12px]', place === x ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line text-ink-secondary')}>{t(`setlog.place.${x}`)}</button>
+                      ))}
+                    </div>
+                  </div>
                   {gearChoices.length > 0 && (
                     <div className="mb-2 px-1" data-testid={`setlog-gear-${i}`}>
                       <p className="label-tag">{t('setlog.gear')}</p>
@@ -971,6 +995,24 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                       ))}
                     </ul>
                   )}
+                  <div className="mt-2 px-1">
+                    <label className="block text-[12px] text-ink-secondary">{t('setlog.manual')}
+                      <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} data-testid={`setlog-manual-${i}`} className="mt-1 block min-h-11 w-full rounded-[12px] border border-line bg-surface px-3 text-[16px] text-ink" />
+                    </label>
+                    {query.trim().length >= 2 && (
+                      <ul>
+                        {(exercises ?? []).filter((e) => e.name.toLowerCase().includes(query.trim().toLowerCase()) && (e.coachGate !== 'COACH_REQUIRED' || target?.coachGate === 'COACH_REQUIRED')).slice(0, 8).map((e) => (
+                          <li key={e.id}>
+                            <button type="button" onClick={() => pick(i, p, e)} data-testid={`setlog-manual-${i}-${e.id}`} className="flex min-h-11 w-full items-center gap-2 rounded px-1 text-left text-[14px] hover:bg-accent-quiet">
+                              <ComplexityDot level={e.complexity} />
+                              <span className="min-w-0 flex-1">{e.name} <SafetyTags id={e.id} /></span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {!skipped.includes(i) && <button type="button" onClick={() => { setSkipped((x) => [...x, i]); setPin(null); setPicking(null) }} data-testid={`setlog-skip-${i}`} className="mt-1 min-h-11 text-[13px] text-ink-secondary underline underline-offset-2">{t('setlog.skip')}</button>}
+                  </div>
                   {sw && <button type="button" onClick={() => target && pick(i, p, target)} className="mt-1 min-h-11 px-1 text-[13px] text-accent-text underline underline-offset-2" data-testid={`setlog-unswap-${i}`}>{t('setlog.unswap')}</button>}
                 </div>
               )}

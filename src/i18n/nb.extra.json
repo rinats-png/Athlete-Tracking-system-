@@ -4996,7 +4996,17 @@
       "durationS": "Varighet i sek.",
       "distanceM": "Distanse i m"
     },
-    "notNumber": "{{field}}: det er ikke et tall. Ingenting ble endret, settet er fortsatt åpent."
+    "notNumber": "{{field}}: det er ikke et tall. Ingenting ble endret, settet er fortsatt åpent.",
+    "place": {
+      "title": "Hvor trener du?",
+      "gym": "Treningssenter",
+      "home": "Hjemme",
+      "travel": "På reise"
+    },
+    "manual": "Velg selv",
+    "skip": "Hopp over øvelsen",
+    "skipped": "Hoppet over.",
+    "unskip": "Gjør den likevel"
   },
   "fit": {
     "match": "Passer for {{sport}}",

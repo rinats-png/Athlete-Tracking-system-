@@ -4996,7 +4996,17 @@
       "durationS": "Duur in s",
       "distanceM": "Afstand in m"
     },
-    "notNumber": "{{field}}: dat is geen getal. Er is niets gewijzigd, de set staat nog open."
+    "notNumber": "{{field}}: dat is geen getal. Er is niets gewijzigd, de set staat nog open.",
+    "place": {
+      "title": "Waar train je?",
+      "gym": "Sportschool",
+      "home": "Thuis",
+      "travel": "Onderweg"
+    },
+    "manual": "Zelf kiezen",
+    "skip": "Oefening overslaan",
+    "skipped": "Overgeslagen.",
+    "unskip": "Toch doen"
   },
   "fit": {
     "match": "Past bij {{sport}}",

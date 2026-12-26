@@ -4996,7 +4996,17 @@
       "durationS": "Dauer in Sek.",
       "distanceM": "Strecke in m"
     },
-    "notNumber": "{{field}}: das ist keine Zahl. Nichts wurde geändert, der Satz ist noch offen."
+    "notNumber": "{{field}}: das ist keine Zahl. Nichts wurde geändert, der Satz ist noch offen.",
+    "place": {
+      "title": "Wo trainierst du?",
+      "gym": "Studio",
+      "home": "Zuhause",
+      "travel": "Unterwegs"
+    },
+    "manual": "Selbst wählen",
+    "skip": "Übung überspringen",
+    "skipped": "Übersprungen.",
+    "unskip": "Doch machen"
   },
   "fit": {
     "match": "Passt zu {{sport}}",

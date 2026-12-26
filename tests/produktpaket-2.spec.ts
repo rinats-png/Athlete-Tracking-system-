@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import registry from '../src/data/library/exerciseRegistry.json' with { type: 'json' }
 import { openDemo, openGuest } from './helpers'
 
 /**
@@ -137,5 +138,69 @@ test.describe('K07: Woche neu planen', () => {
     const b = await block(page)
     expect(b.moves).toHaveLength(1)
     expect(b.sessions[2].day).toBe(6)
+  })
+})
+
+async function freeExercise(page: Page, id: string, search: string) {
+  await page.goto('/plan/frei/neu', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('free-name')).not.toHaveValue('')
+  await page.getByTestId('free-search').fill(search)
+  await page.getByTestId(`free-add-${id}`).click()
+  await page.getByTestId('free-build-start').click()
+  await page.getByTestId('setlog-stage-close').click()
+}
+
+test.describe('K08: Gerät und Ort beim Training', () => {
+  test.skip(!['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? ''), 'Trainingsbereich in diesem Bau aus')
+
+  test('K08.1: ohne Langhantel werden nur verfügbare, freigegebene Alternativen angeboten, je Ort gemerkt', async ({ page }) => {
+    await openDemo(page)
+    await freeExercise(page, 'EX_STR_BAR_001_KNIEBEUGE', 'Back Squat')
+    await page.getByTestId('setlog-swap-0').click()
+    await page.getByTestId('setlog-place-home').click()
+    await page.getByTestId('setlog-gear-eq_dumbbell').click()
+    const options = page.locator('[data-testid^="setlog-option-"]')
+    await expect(options.first()).toBeVisible()
+    const ids = (await options.evaluateAll((l) => l.map((x) => x.getAttribute('data-testid')!.replace('setlog-option-', ''))))
+    for (const id of ids) {
+      const e = registry.find((x) => x.id === id)!
+      expect(e.equipment.some((q) => q === 'eq_dumbbell' || q === 'eq_bodyweight'), id).toBe(true)
+      expect(e.coachGate, id).not.toBe('COACH_REQUIRED')
+    }
+    await page.getByTestId('setlog-place-gym').click()
+    await expect(page.getByTestId('setlog-gear-eq_dumbbell')).toHaveAttribute('aria-pressed', 'false')
+    await page.getByTestId('setlog-place-home').click()
+    await expect(page.getByTestId('setlog-gear-eq_dumbbell')).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  test('K08.2: passt nichts, lässt sich die Übung überspringen oder selbst wählen', async ({ page }) => {
+    await openDemo(page)
+    await page.evaluate(() => localStorage.setItem('kydon.gear.v1', '["eq_none"]'))
+    await freeExercise(page, 'EX_STR_ACC_022_BEINPRESSE', 'Beinpresse')
+    await page.getByTestId('setlog-swap-0').click()
+    await expect(page.locator('[data-testid^="setlog-option-"]')).toHaveCount(0)
+    await page.getByTestId('setlog-skip-0').click()
+    await expect(page.getByTestId('setlog-skipped-0')).toBeVisible()
+    await expect(page.getByTestId('setlog-done-set')).toHaveCount(0)
+    await page.getByTestId('setlog-unskip-0').click()
+    await page.getByTestId('setlog-swap-0').click()
+    await page.getByTestId('setlog-manual-0').fill('Goblet')
+    await page.getByTestId('setlog-manual-0-EX_STR_ACC_021_GOBLET_SQUAT').click()
+    await expect(page.getByTestId('setlog-swapped-0')).toContainText('Beinpresse')
+  })
+
+  test('K08.3: ein Ortswechsel ändert keine vergangene Messung und übernimmt keine Last', async ({ page }) => {
+    await openDemo(page)
+    const before = await store(page)
+    await freeExercise(page, 'EX_STR_BAR_001_KNIEBEUGE', 'Back Squat')
+    await page.getByTestId('setlog-0-0-weightKg').fill('120')
+    await page.getByTestId('setlog-swap-0').click()
+    await page.getByTestId('setlog-place-travel').click()
+    await page.getByTestId('setlog-gear-eq_dumbbell').click()
+    await page.locator('[data-testid^="setlog-option-"]').first().click()
+    await expect(page.getByTestId('setlog-0-0-weightKg')).not.toHaveValue('120')
+    const after = await store(page)
+    expect(after.athletes[0].results).toEqual(before.athletes[0].results)
+    expect(after.athletes[0].workouts).toEqual(before.athletes[0].workouts)
   })
 })

@@ -4996,7 +4996,17 @@
       "durationS": "Tid i sek.",
       "distanceM": "Sträcka i m"
     },
-    "notNumber": "{{field}}: det är inte ett tal. Inget har ändrats, setet är fortfarande öppet."
+    "notNumber": "{{field}}: det är inte ett tal. Inget har ändrats, setet är fortfarande öppet.",
+    "place": {
+      "title": "Var tränar du?",
+      "gym": "Gym",
+      "home": "Hemma",
+      "travel": "På resa"
+    },
+    "manual": "Välj själv",
+    "skip": "Hoppa över övningen",
+    "skipped": "Överhoppad.",
+    "unskip": "Gör den ändå"
   },
   "fit": {
     "match": "Passar {{sport}}",

@@ -4996,7 +4996,17 @@
       "durationS": "Durée en s",
       "distanceM": "Distance en m"
     },
-    "notNumber": "{{field}} : ce n’est pas un nombre. Rien n’a été modifié, la série reste ouverte."
+    "notNumber": "{{field}} : ce n’est pas un nombre. Rien n’a été modifié, la série reste ouverte.",
+    "place": {
+      "title": "Où t'entraînes-tu ?",
+      "gym": "Salle",
+      "home": "Maison",
+      "travel": "En déplacement"
+    },
+    "manual": "Choisir toi-même",
+    "skip": "Passer cet exercice",
+    "skipped": "Exercice passé.",
+    "unskip": "Le faire quand même"
   },
   "fit": {
     "match": "Adapté à : {{sport}}",
