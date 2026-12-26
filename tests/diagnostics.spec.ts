@@ -45,9 +45,11 @@ test.describe('Diagnostik', () => {
     await expect(page.getByRole('heading', { name: 'Was möchtest du testen?' })).toBeVisible()
     // Ohne Sportart führt die Hauptkarte zur Wahl; die Fähigkeiten sind Bildkacheln.
     await expect(page.getByTestId('diag-my-sport')).toHaveText('Sportart wählen')
-    for (const name of ['Kraft', 'Ausdauer', 'Explosivität', 'Schnelligkeit', 'Alle Tests']) {
-      await expect(page.getByRole('link', { name, exact: true })).toBeVisible()
+    for (const name of ['Kraft', 'Ausdauer', 'Explosivität', 'Schnelligkeit']) {
+      // Kacheln tragen hinter dem Namen den Alternativtext ihres Motivs (Bildregister).
+      await expect(page.locator('[data-testid^="diag-area-"]').filter({ hasText: name })).toBeVisible()
     }
+    await expect(page.getByRole('link', { name: 'Alle Tests', exact: true })).toBeVisible()
   })
 
   test('ein Bereich zeigt Testkarten mit Status, Einordnung und Evidenz', async ({ page }) => {
@@ -71,7 +73,7 @@ test.describe('Diagnostik', () => {
     await openDemo(page)
     await page.goto('/sport/functional_fitness', { waitUntil: 'domcontentloaded' })
     await expect(page.getByRole('heading', { level: 1, name: 'Functional Fitness' })).toBeVisible()
-    await expect(page.getByText('Dein aktueller Stand')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Deine Werte' })).toBeVisible()
     await expect(page.getByText('Empfohlene Tests')).toBeVisible()
     await page.getByRole('radio', { name: 'Kraft' }).click()
     await expect(page.locator('article').first()).toBeVisible()
@@ -120,8 +122,8 @@ test.describe('Ergebnis', () => {
       store.athletes[0].results = [{ id: 'sprung', testSlug: 'countermovement_jump', performedAt: at, createdAt: at, values: { jumpHeightCm: 35 }, metrics: { jumpHeightCm: 35 }, score: 35, bodyWeightKg: 80, ageYears: 28, sex: 'male', assessmentId: null, photo: null, notes: '', attempts: [], attemptSelection: null, protocol: { version: null, method: 'contact_mat', tester: '', deviation: '', abortReason: '', invalidAttempts: [] }, context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' } }]
       localStorage.setItem('kydon.data.v1', JSON.stringify(store))
     })
-    await page.goto('/ergebnis/sprung', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByRole('heading', { name: 'Dein Ergebnis' })).toBeVisible()
+    await page.goto('/ergebnis/sprung?ansicht=vergleich', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('result-views')).toBeVisible()
     await expect(page.getByText('Mit wem du verglichen wirst')).toBeVisible()
     await expect(page.getByText('Deine Einordnung')).toBeVisible()
     await page.getByTestId('result-benchmarks').locator('summary').first().click()

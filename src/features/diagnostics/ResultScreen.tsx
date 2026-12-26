@@ -1,3 +1,4 @@
+import { useEmpfohlen } from '@/features/today/useEmpfohlen'
 import { droppedKeys } from '@/domain/storedRules'
 import { resultCaveats } from '@/domain/resultCaveats'
 import { isApproachWatt, outdatedMetric } from '@/domain/metricContract'
@@ -8,8 +9,9 @@ import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AsStored } from '@/domain/measurementAge'
-import { ArrowLeft, ArrowRight, Camera, ChevronDown, FileText, Play, Trash2 } from 'lucide-react'
+import { ArrowRight, BookOpen, Camera, ChevronDown, FileText, Play, Trash2 } from 'lucide-react'
 import { Panel } from '@/components/ui/Panel'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
@@ -95,6 +97,9 @@ export function ResultScreen() {
     [result, data.profile, data.results],
   )
 
+  // Dieselbe Empfehlung wie auf der Startseite; der gezeigte Test selbst wird nie vorgeschlagen.
+  const empfohlen = useEmpfohlen(next)
+
   if (!result || !test || !rating) {
     return (
       <Panel className="p-6">
@@ -109,7 +114,8 @@ export function ResultScreen() {
   const assessment = assessPerformance(data.results, result, { context, maxAge: coachMaxAge })
   const primary = rating.comparison
   const all = [...(primary ? [primary] : []), ...rating.alternatives]
-  const nextTest = next ? getTest(next.slug) : null
+  const weiter = empfohlen && empfohlen.slug !== result.testSlug ? empfohlen : next
+  const nextTest = weiter ? getTest(weiter.slug) : null
   const value = (key: string) => result.metrics[key] ?? result.values[key] ?? null
   const [title, titleNote] = splitTitle(pick(test.name, locale))
   const reclassified = reclassification(result, context)
@@ -119,17 +125,51 @@ export function ResultScreen() {
 
   return (
     <>
-      <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
-        <Link to={`/tests/${test.slug}/details`}>
-          <ArrowLeft size={14} aria-hidden />
-          {title}
-        </Link>
-      </Button>
-      <ScreenHeader eyebrow={`${t('nav.short.athletePerformance')} / ${t(`categories.${test.category}`)} · ${t('result.measuredOn', { date: formatDate(result.performedAt, locale) })}`} title={title} className={titleNote ? 'mb-1' : undefined} />
-      {/* Klammerzusatz (Gerät, Dauer) als Unterzeile; die Klammer steht nie allein in einer Zeile. */}
-      {titleNote && <p className="mb-5 text-[17px] leading-snug font-semibold text-ink-secondary sm:text-[19px]" data-testid="result-title-note">{titleNote}</p>}
+      {/* Entwurf 007: Kennung mit Datum, Testname einmal, das Gerät als Unterzeile. */}
+      <ScreenHeader eyebrow={t('result.headEyebrow', { date: formatDate(result.performedAt, locale) })} title={title} className={titleNote ? 'mb-1' : undefined} />
+      {titleNote && <p className="mb-5 text-[17px] leading-snug text-ink-secondary" data-testid="result-title-note">{titleNote.slice(1, -1)}</p>}
 
       <ResultViews
+        next={
+          <div className="space-y-2" data-testid="result-actions">
+            <OutlookPanel result={result} />
+            {nextTest && (
+              <Button asChild variant="outline" size="md" className="h-auto min-h-12 w-full py-2 text-center whitespace-normal">
+                <Link to={`/tests/${nextTest.slug}`}>
+                  <span className="min-w-0">{t('result.next')}: {pick(nextTest.name, locale)}</span>
+                  <ArrowRight size={15} aria-hidden />
+                </Link>
+              </Button>
+            )}
+            <div className="flex flex-wrap justify-center gap-x-2">
+              <Button asChild variant="ghost" size="sm">
+                <Link to={`/tests/${test.slug}`}>
+                  <Play size={13} aria-hidden />
+                  {t('result.again')}
+                </Link>
+              </Button>
+              <Button asChild variant="ghost" size="sm">
+                <Link to="/bericht">
+                  <FileText size={13} aria-hidden />
+                  {t('result.report')}
+                </Link>
+              </Button>
+              <Button asChild variant="ghost" size="sm">
+                <Link to={`/verlauf/test/${test.slug}`}>{t('result.toHistory')}</Link>
+              </Button>
+            </div>
+          </div>
+        }
+        after={
+          <>
+            <RowGroup testId="result-method-row">
+              <Row to={`/tests/${test.slug}/details`} title={t('result.methodRow')} sub={titleNote ? titleNote.slice(1, -1) : title} lead={<RowThumb><BookOpen aria-hidden /></RowThumb>} />
+            </RowGroup>
+            <div className="flex flex-wrap justify-center gap-2 [&_button]:min-h-12 [&_button]:flex-1">
+              <ShareLine result={result} test={test} rating={rating} />
+            </div>
+          </>
+        }
         sides={<SideBlock results={data.results} result={result} />}
         standing={
           <>
@@ -167,7 +207,6 @@ export function ResultScreen() {
               rating={rating}
               ownValue={rating.metricKey && value(rating.metricKey) != null ? value(rating.metricKey)! : (result.score ?? null)}
             />
-            <OutlookPanel result={result} />
           </>
         }
         result={result}
@@ -322,36 +361,7 @@ export function ResultScreen() {
         </Panel>
       </div>
 
-      {/* Aktionsleiste: eine Haupttaste, alles Weitere leise darunter. */}
-      <div className="mt-5 space-y-2" data-testid="result-actions">
-        {nextTest && (
-          <Button asChild variant="outline" size="md" className="h-auto min-h-12 w-full py-2 text-center whitespace-normal sm:w-auto">
-            <Link to={`/tests/${nextTest.slug}`}>
-              <span className="min-w-0">{t('result.next')}: {pick(nextTest.name, locale)}</span>
-              <ArrowRight size={15} aria-hidden />
-            </Link>
-          </Button>
-        )}
-        <div className="flex flex-wrap justify-center gap-x-2 sm:justify-start">
-          <Button asChild variant="ghost" size="sm">
-            <Link to={`/tests/${test.slug}`}>
-              <Play size={13} aria-hidden />
-              {t('result.again')}
-            </Link>
-          </Button>
-          <Button asChild variant="ghost" size="sm">
-            <Link to="/bericht">
-              <FileText size={13} aria-hidden />
-              {t('result.report')}
-            </Link>
-          </Button>
-          <Button asChild variant="ghost" size="sm">
-            <Link to={`/verlauf/test/${test.slug}`}>{t('result.toHistory')}</Link>
-          </Button>
-          <ShareLine result={result} test={test} rating={rating} />
-        </div>
-        <RawData result={result} />
-      </div>
+      <RawData result={result} />
     </>
   )
 }

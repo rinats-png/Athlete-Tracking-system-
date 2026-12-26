@@ -40,7 +40,7 @@ test.describe('Langzeitentwicklung: Bildschirm', () => {
       localStorage.setItem('kydon.data.v1', JSON.stringify(d))
     })
     await page.goto('/plan/entwicklung', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByText('Noch kein Block.')).toBeVisible()
+    await expect(page.getByText('Noch kein Trainingsblock')).toBeVisible()
     await page.evaluate(() => {
       const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
       const now = new Date()

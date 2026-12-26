@@ -1,7 +1,7 @@
 import { useDeferredValue, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronRight, Medal, Search, Timer } from 'lucide-react'
+import { Activity, ChevronRight, Hand, Medal, Target, Timer, Zap } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Thumb } from '@/components/ui/PhotoCard'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -20,6 +20,10 @@ import { selectableClockIds } from '@/features/workout/ClockFormats'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
+import { SearchField } from '@/components/ui/FieldCard'
+import { PhotoTile } from '@/components/ui/PhotoHero'
+import { IconTile, Row, RowGroup } from '@/components/ui/Row'
+import { motivFuer } from '@/data/motive'
 
 /**
  * Suche: Sportart, Test, Training oder Trainingsziel (`domain/search.ts`).
@@ -57,6 +61,8 @@ export function SearchScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.key])
   const searched = useDeferredValue(query)
+  // Aus der Diagnostik kommend stehen die Tests zuoberst; sonst die Einheiten.
+  const [testsFirst] = useState(() => (location.state as { zuerst?: string } | null)?.zuerst === 'test')
   const chip = (TRAINING_FOCI as readonly string[]).includes(params.get('ziel') ?? '') ? (params.get('ziel') as TrainingFocus) : null
   const [open, setOpen] = useState<Partial<Record<SearchKind, boolean>>>({})
   const { data } = useAppData()
@@ -108,7 +114,7 @@ export function SearchScreen() {
     else if (query) next.set('q', query)
     if (value) next.set(key, value)
     else next.delete(key)
-    setParams(next, { replace: true, state: { typed: true } })
+    setParams(next, { replace: true, state: { typed: true, zuerst: testsFirst ? 'test' : undefined } })
     setOpen({})
   }
 
@@ -205,30 +211,8 @@ export function SearchScreen() {
     }
   }
 
-  return (
-    <div data-testid="search-screen">
-      <ScreenHeader eyebrow={t('search.eyebrow')} title={t('search.title')} intro={t('search.intro')} />
-
-      <label className="mb-3 block">
-        <span className="sr-only">{t('search.label')}</span>
-        <span className="flex min-h-[52px] items-center gap-2.5 rounded-pill border border-glass-border bg-surface-raised px-4 shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)] focus-within:border-[var(--focus)] focus-within:shadow-[0_0_0_2px_var(--focus)]">
-          <Search size={18} aria-hidden className="shrink-0 text-ink-muted" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setParam('q', e.target.value)}
-            placeholder={t('search.placeholder')}
-            autoFocus
-            enterKeyHint="search"
-            data-testid="search-input"
-            className="min-h-11 w-full min-w-0 text-ellipsis bg-transparent text-[16px] outline-none placeholder:text-[clamp(13px,4vw,16px)] placeholder:text-ellipsis"
-            // Den Fokus zeigt die ganze Suchzeile (focus-within); der globale
-            // :focus-visible-Rahmen stünde sonst eckig in der runden Zeile.
-            style={{ outline: 'none' }}
-          />
-        </span>
-      </label>
-
+  const foci = (
+    <div>
       <p className="label-tag mb-1.5">{t('search.focusLabel')}</p>
       <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('search.focusLabel')} data-testid="search-foci">
         {TRAINING_FOCI.map((f) => (
@@ -244,8 +228,35 @@ export function SearchScreen() {
           </button>
         ))}
       </div>
+    </div>
+  )
 
-      {!active && <p className="text-[14px] text-ink-secondary" data-testid="search-hint">{t('search.hint')}</p>}
+  return (
+    <div data-testid="search-screen">
+      <ScreenHeader eyebrow={t('tr17.searchEyebrow')} title={t('tr17.searchTitle')} intro={t('search.intro')} />
+
+      <SearchField className="mb-3" label={t('tr17.searchPh')} value={query} onChange={(e) => setParam('q', e.target.value)} autoFocus enterKeyHint="search" data-testid="search-input" />
+
+      {/* Ansicht 044: ohne Eingabe stehen Kacheln und «Direkt finden» oben, die Zielchips darunter. */}
+      {active && foci}
+
+      {!active && (
+        <>
+          <div className="grid grid-cols-2 gap-3">
+            {([['endurance', 'endurance', 'endurance'], ['maxstrength', 'strength', 'strength']] as const).map(([focus, area, label]) => (
+              <PhotoTile key={area} onClick={() => setParam('ziel', TRAINING_FOCI.find((f) => f === focus) ?? TRAINING_FOCI.find((f) => f.includes('strength')) ?? null)} testId={`search-tile-${area}`} motiv={motivFuer({ bereich: area, ansicht: 'kachel' })} title={t(`tr17.${label}`)} />
+            ))}
+          </div>
+          <RowGroup title={t('tr17.direct')} className="mt-5">
+            <Row onClick={() => setParam('ziel', 'vo2max')} lead={<IconTile><Activity aria-hidden /></IconTile>} title="VO₂max" />
+            <Row onClick={() => setParam('q', t('tr17.grip'))} lead={<IconTile><Hand aria-hidden /></IconTile>} title={t('tr17.grip')} />
+            <Row onClick={() => setParam('q', t('tr17.speed'))} lead={<IconTile><Zap aria-hidden /></IconTile>} title={t('tr17.speed')} />
+            {discipline && <Row to={`/sport/${discipline.id}`} lead={<IconTile><Target aria-hidden /></IconTile>} title={pick(discipline.name, locale)} />}
+          </RowGroup>
+          <p className="mt-3 mb-4 text-[13px] text-ink-secondary" data-testid="search-hint">{t('search.hint')}</p>
+          {foci}
+        </>
+      )}
 
       {active && groups.length === 0 && !sessionsLoading && (
         <p className="text-[14px] text-ink-secondary" data-testid="search-none">{t('search.none')}</p>
@@ -253,7 +264,7 @@ export function SearchScreen() {
 
       {sessionsLoading && <p className="mb-3 text-[13px] text-ink-muted" data-testid="search-loading">{t('search.loadingSessions')}</p>}
 
-      {groups.map((g) => {
+      {(testsFirst ? [...groups].sort((a, b) => Number(b.kind === 'test') - Number(a.kind === 'test')) : groups).map((g) => {
         const shown = open[g.kind] ? g.hits : g.hits.slice(0, PREVIEW)
         return (
           <Panel key={g.kind} className="mb-4" data-testid={`search-group-${g.kind}`}>

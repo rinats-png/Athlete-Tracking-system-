@@ -40,14 +40,14 @@ test.describe('Trainer: Kader, Rang, Heute, Vergleich', () => {
     const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
     const cemId = b.athletes[2].results[0].id
     // Die Ergebnisseite ist der Ort, an dem man nach dem Speichern landet — hier wiederöffnen über den Verlauf: Mehr → Meine Werte.
-    await page.goto(`/ergebnis/${cemId}`, { waitUntil: 'domcontentloaded' })
+    await page.goto(`/ergebnis/${cemId}?ansicht=vergleich`, { waitUntil: 'domcontentloaded' })
     await expect(page.getByText('Rang 1 von 3')).toBeVisible()
     await expect(page.getByText('Median der Gruppe: 44 cm')).toBeVisible()
     void nav
 
     // C01: Trainer-Heute über die Navigation.
     await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button', { name: /Heute/ }).click()
-    await expect(page.getByText('Teamstatus', { exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Messstand' })).toBeVisible()
     await expect(page.getByText('3 Athleten').first()).toBeVisible()
     // Mit einer Messung je Athlet fehlt die Wiederholung oder der Kerntest: «Zu prüfen» statt Urteil.
     await expect(page.getByText(/^(Tests ohne Wiederholung|Kerntests ohne Wiederholung|Kerntests nicht gemessen)$/)).toHaveCount(3)

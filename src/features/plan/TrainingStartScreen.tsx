@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
-import { Library, PenLine, Wrench } from 'lucide-react'
+import { Library, PenLine, Timer, Video, Wrench } from 'lucide-react'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { Thumb } from '@/components/ui/PhotoCard'
 import { TrainingHero } from '@/features/plan/TrainingHero'
@@ -17,6 +17,8 @@ import { sessionThumbImage } from '@/data/visuals'
 import { sessionName } from '@/features/plan/planText'
 import { SearchEntry } from '@/features/search/SearchEntry'
 import { localDay } from '@/domain/diary'
+import { PhotoTile } from '@/components/ui/PhotoHero'
+import { motivFuer } from '@/data/motive'
 
 /**
  * Training starten: ein Ort für alles, was man heute tun kann.
@@ -75,7 +77,7 @@ export function TrainingStartScreen() {
 
   return (
     <div data-testid="training-start">
-      <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('start.title')} />
+      <ScreenHeader eyebrow={t('tr17.train')} title={t('tr17.howToday')} />
       <SearchEntry testId="start-search" className="mb-4" />
 
       <div className="lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start lg:gap-6">
@@ -104,15 +106,26 @@ export function TrainingStartScreen() {
             </div>
           ) : buildLeads ? (
             <div className="mb-3">
-              <TrainingHero chip={t('start.free')} title={t('start.build')} sub={t('start.buildSub')} to="/plan/frei/neu" go={t('player.start')} goTestId="start-build" />
+              <TrainingHero chip={t('tr17.noPlanChip')} title={t('tr17.weights')} sub={t('tr17.weightsSub')} to="/plan/frei/neu" go={t('tr17.createUnit')} goTestId="start-build" />
             </div>
           ) : null}
         </div>
 
         <div className="min-w-0">
+          <section className="mb-4">
+            <h2 className="section-title mb-[11px]">{t('tr17.quickStart')}</h2>
+            <div className="grid grid-cols-2 gap-3">
+              <PhotoTile to="/plan/lauf" testId="start-run" motiv={motivFuer({ sport: 'run_5k_discipline', ansicht: 'kachel' })} title={t('tr17.run')} />
+              <PhotoTile to="/plan/uhr" testId="start-rounds" motiv={motivFuer({ sport: 'boxing', ansicht: 'kachel' })} title={t('tr17.fightRounds')} />
+            </div>
+            <RowGroup className="mt-3">
+              <Row to="/plan/uhr?format=intervals" testId="start-timer" lead={<RowThumb><Timer aria-hidden /></RowThumb>} title={t('tr17.intervalTimer')} />
+              <Row to="/plan/kamera" testId="start-camera" lead={<RowThumb><Video aria-hidden /></RowThumb>} title={t('tr17.camera')} />
+            </RowGroup>
+          </section>
           {/* Die Wege, der häufigste zuerst. Was oben als Karte steht, fehlt hier. */}
           <RowGroup flat title={running ? t('start.free') : undefined} testId="start-free" className="mb-4">
-            {!buildLeads && <Row to="/plan/frei/neu" testId="start-build" lead={<RowThumb><Wrench aria-hidden /></RowThumb>} title={t('start.build')} sub={t('start.buildSub')} />}
+            {!(buildLeads && !locked && !(running && todo)) && <Row to="/plan/frei/neu" testId="start-build" lead={<RowThumb><Wrench aria-hidden /></RowThumb>} title={t('start.build')} sub={t('start.buildSub')} />}
             <Row to="/training?neu=1" testId="start-log" lead={<RowThumb><PenLine aria-hidden /></RowThumb>} title={t('start.log')} sub={t('start.logSub')} />
             {!off && <Row to="/plan/frei/katalog" testId="start-catalog" lead={<RowThumb><Library aria-hidden /></RowThumb>} title={t('start.catalog')} sub={t('start.catalogSub')} />}
           </RowGroup>

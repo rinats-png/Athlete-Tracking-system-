@@ -18,7 +18,7 @@ export function AxisHead({ index, name, state }: { index: number; name: string; 
 /** Testname als Zeile zum Verlauf. */
 export function TestLink({ slug, name }: { slug: string; name: string }) {
   return (
-    <Link to={`/verlauf/test/${slug}`} className="-mb-1.5 flex min-h-11 items-center justify-between gap-3 text-[14px] font-medium text-accent-text print:min-h-0">
+    <Link to={`/verlauf/test/${slug}`} className="relative z-[1] -mb-1.5 flex min-h-11 items-center justify-between gap-3 text-[14px] font-medium text-accent-text print:min-h-0">
       <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{name}</span>
       <ChevronRight size={16} aria-hidden className="shrink-0 text-ink-muted print:hidden" />
     </Link>

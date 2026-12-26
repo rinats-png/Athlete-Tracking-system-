@@ -1,16 +1,20 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { CalendarDays } from 'lucide-react'
+import { DeepCard, MetricValue } from '@/components/ui/DeepCard'
+import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { InfoCard } from '@/features/shared/InfoCard'
+import { dayLabel, shiftDay } from '@/features/shared/DayStrip'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { StatTile } from '@/components/ui/StatTile'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { AREA_IMAGES } from '@/data/visuals'
 import { MetricMeta } from '@/features/shared/MetricMeta'
 import { useLocale } from '@/features/shared/useLocale'
 import { Gate } from '@/features/billing/Gate'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { busyDays, loadGaps, localDay, restDays } from '@/domain/diary'
+import { busyDays, entryOn, loadGaps, localDay, restDays } from '@/domain/diary'
 import { gapText, restList } from '@/features/shared/loadGapText'
 import { LOAD_SPIKE_PCT, loadSpike, loadSummary, type LoadSummary } from '@/domain/load'
 import type { DerivedMetric } from '@/domain/metricContract'
@@ -33,6 +37,7 @@ import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 export function LoadScreen() {
   const { t } = useTranslation()
   const { diary, activities, workouts } = useAppData()
+  const locale = useLocale()
   const busy = useMemo(() => busyDays(activities, workouts), [activities, workouts])
   const today = localDay()
   const summary = useMemo(() => loadSummary(diary, today, busy), [diary, today, busy])
@@ -40,7 +45,7 @@ export function LoadScreen() {
 
   return (
     <>
-      <ScreenHeader eyebrow={t('load.eyebrow')} title={t('load.title')} intro={t('load.intro')} image={AREA_IMAGES.load} />
+      <ScreenHeader eyebrow={t('v17.tb.loadEyebrow', { date: dayLabel(today, locale, today, false) })} title={t('v17.tb.loadTitle')} intro={t('load.intro')} />
 
       {!hasLoad ? (
         <EmptyState
@@ -53,7 +58,12 @@ export function LoadScreen() {
           }
         />
       ) : (
-        <LoadPanels summary={summary} gaps={loadGaps(diary, today, busy)} rest={restDays(diary, today, busy, 35)} />
+        <LoadPanels
+          summary={summary}
+          gaps={loadGaps(diary, today, busy)}
+          rest={restDays(diary, today, busy, 35)}
+          logged={(days) => Array.from({ length: days }, (_, i) => entryOn(diary, shiftDay(today, -i))).filter(Boolean).length}
+        />
       )}
 
       <Gate feature="durability">
@@ -65,7 +75,8 @@ export function LoadScreen() {
   )
 }
 
-function LoadPanels({ summary, gaps, rest }: { summary: LoadSummary; gaps: ReturnType<typeof loadGaps>; rest: string[] }) {
+function LoadPanels({ summary, gaps, rest, logged }: { summary: LoadSummary; gaps: ReturnType<typeof loadGaps>; rest: string[]; logged: (days: number) => number }) {
+  const [range, setRange] = useState<'7' | '28'>('7')
   const { t } = useTranslation()
   const locale = useLocale()
   const spike = loadSpike(summary)
@@ -74,33 +85,56 @@ function LoadPanels({ summary, gaps, rest }: { summary: LoadSummary; gaps: Retur
 
   return (
     <>
-      {/* Blickfang: die Last der letzten sieben Tage groß auf dunkler Wertkarte; 28 und 90 Tage als Zeilen darunter. */}
-      <section className="panel mb-3 overflow-hidden" data-testid="load-sums">
-        <div className="deep-card !rounded-b-none px-[22px] py-5">
-          <h2 className="eyebrow">{t('load.sums.title')}</h2>
-          <p className="mt-1.5 text-[15px] font-medium">{t('load.sums.days', { days: '7' })}</p>
-          <p className="readout mt-1 text-[48px] leading-none font-bold tracking-[-0.03em]">
-            {n(summary.load7)} <span className="text-[22px] font-semibold tracking-normal">AU</span>
-          </p>
-          <MetricMeta metric={summary.load7} className="mt-2" />
-        </div>
-        <ul className="divide-y divide-line border-t border-line px-5">
-          {([
-            ['28', summary.load28],
-            ['90', summary.load90],
-          ] as const).map(([days, metric]) => (
-            <li key={days} className="py-3">
-              <p className="flex items-baseline justify-between gap-3">
-                <span className="text-[14px] text-ink-secondary">{t('load.sums.days', { days })}</span>
-                <span className="readout text-[20px] font-semibold text-ink">
-                  {n(metric)} <span className="text-[12px] font-normal text-ink-secondary">AU</span>
-                </span>
-              </p>
-              <MetricMeta metric={metric} className="mt-1" />
-            </li>
-          ))}
-        </ul>
-        <p className="border-t border-line px-5 py-3 text-[13px] leading-snug text-ink-secondary">{t('load.sums.why')}</p>
+      {/* Entwurf 085: Zeitraum wählen, die Summe als Wertkarte, darunter die erfassten Tage. */}
+      <section className="mb-3" data-testid="load-sums">
+        <SegmentedControl
+          className="mb-3 sm:!w-full"
+          label={t('load.sums.title')}
+          value={range}
+          onChange={setRange}
+          options={(['7', '28'] as const).map((days) => ({ value: days, label: t('load.sums.days', { days }) }))}
+        />
+        <DeepCard className="mb-3">
+          <h2 className="eyebrow">{range === '7' ? t('v17.load') : `${t('v17.tb.loadTitle')} · ${t('load.sums.days', { days: range })}`}</h2>
+          <MetricValue className="mt-2" size="giant" value={n(range === '7' ? summary.load7 : summary.load28)} unit="AU" />
+          <span aria-hidden className="mt-4 block h-1.5 overflow-hidden rounded-pill bg-white/15">
+            <span className="block h-full rounded-pill bg-[var(--k-deep-accent)]" style={{ width: `${(logged(Number(range)) / Number(range)) * 100}%` }} />
+          </span>
+          <p className="mt-2 text-[13px] text-[var(--k-deep-soft)]">{t('v17.tb.daysWithEntry')}: {logged(Number(range))} / {range}</p>
+          <MetricMeta metric={range === '7' ? summary.load7 : summary.load28} className="mt-2" />
+        </DeepCard>
+        {summary.typicalWeek == null && <InfoCard className="mb-3" title={t('v17.compareOpen')} icon={<CalendarDays aria-hidden />}>{t('v17.compareOpenBody')}</InfoCard>}
+
+        <h2 className="section-title mb-[11px]">{t('v17.tb.last28')}</h2>
+        <Panel className="mb-3 px-[18px] py-3.5">
+          <p className="flex items-baseline justify-between gap-3 text-[15px] font-bold"><span>{t('v17.tb.daysWithEntry')}</span><span className="tabular-nums">{logged(28)} / 28</span></p>
+          <span aria-hidden className="mt-3 block h-1.5 overflow-hidden rounded-pill bg-surface-sunken"><span className="block h-full rounded-pill bg-[var(--series-1)]" style={{ width: `${(logged(28) / 28) * 100}%` }} /></span>
+          <p className="mt-2 text-[13px] text-ink-secondary">{t('v17.tb.auDocumented', { value: n(summary.load28) })}</p>
+        </Panel>
+        <Link to="/tagebuch" className="k-action mb-3 flex min-h-12 w-full items-center justify-center gap-2.5 rounded-pill px-4 text-[14px] font-bold">
+          {t('v17.tb.checkMissing')}
+          <CalendarDays size={17} aria-hidden />
+        </Link>
+
+        <Panel>
+          <ul className="divide-y divide-line px-5">
+            {([
+              ['28', summary.load28],
+              ['90', summary.load90],
+            ] as const).map(([days, metric]) => (
+              <li key={days} className="py-3">
+                <p className="flex items-baseline justify-between gap-3">
+                  <span className="text-[14px] text-ink-secondary">{t('load.sums.days', { days })}</span>
+                  <span className="readout text-[20px] font-semibold text-ink">
+                    {n(metric)} <span className="text-[12px] font-normal text-ink-secondary">AU</span>
+                  </span>
+                </p>
+                <MetricMeta metric={metric} className="mt-1" />
+              </li>
+            ))}
+          </ul>
+          <p className="border-t border-line px-5 py-3 text-[13px] leading-snug text-ink-secondary">{t('load.sums.why')}</p>
+        </Panel>
       </section>
 
       <BuiltInMethodNotes ids={['session_load']} testId="load-method" className="mb-4" />

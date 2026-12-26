@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openDemo, openGuest } from './helpers'
+import { openDemo, openGuest, openComparisons } from './helpers'
 import { getTest } from '../src/data/testCatalog'
 import { changeReport, comparableResults } from '../src/domain/change'
 import { assessQuality } from '../src/domain/dataQuality'
@@ -144,6 +144,7 @@ test('Koppeltest mit unmöglicher Gesamtzeit: weder Bestleistung noch Bezug', ()
 test('Bildschirm: ein Ergebnis ohne Last heisst nicht Ausgangswert', async ({ page }) => {
   await seed(page, [{ ...stored('sled_push', { durationSeconds: 18 }, '2026-01-10'), id: 'ohne-last' }])
   await page.goto('/ergebnis/ohne-last', { waitUntil: 'domcontentloaded' })
+  await openComparisons(page)
   await expect(page.getByTestId('development-not-comparable')).toContainText('Eine Vorgabe fehlt')
   await expect(page.getByText(/Ausgangswert/)).toHaveCount(0)
 })
@@ -189,6 +190,7 @@ test('Bildschirm: Sprungprofil zeigt keine Bestleistung und erreicht kein Ziel',
   const profile = (sjHeight1Cm: number, day: string, id: string) => ({ ...stored('fv_profile_jump', { pushOffCm: 35, sjHeight0Cm: 35, load1Kg: 40, sjHeight1Cm }, day), id })
   await seed(page, [profile(25, '2026-01-10', 'fv-alt'), profile(28, '2026-02-10', 'fv-neu')])
   await page.goto('/ergebnis/fv-neu', { waitUntil: 'domcontentloaded' })
+  await openComparisons(page)
   await expect(page.getByTestId('development-not-comparable')).toContainText('deutet und vergleicht es nicht')
   await expect(page.getByText(/Bestleistung|704/)).toHaveCount(0)
 })

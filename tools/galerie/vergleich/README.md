@@ -1,27 +1,36 @@
-# Vergleich Vorher / Referenz / Ist
+# Vergleichstafeln der acht Referenzansichten
 
-Referenz und fertige Vergleiche gehören **nicht ins Repository**; alle Ausgaben in einen Ordner ausserhalb (`$A`).
-Vorher-Stand `566c7e11`, Ist-Stand der verschickten Bilder `1232db2c`. Daten: die eingebaute Demo, Uhr fest auf 23.12.2026, 09:30.
+Spalten: **A** ursprüngliche App (Referenzordner `before`), **B** Entwurf (`after`),
+**C** unabhängig bewerteter Stand (001–056 `de71aef61`, 098–104 `6925bdb06`),
+**D** korrigierter, wählbarer Stand. Dazu die Belastungsfälle (nur C und D):
+098 bei 130 % Grundschrift, 104 bei 130 % und auf 320×640.
+Referenz und Ausgaben gehören **nicht ins Repository**.
 
 ```bash
-# je Stand in einem eigenen Arbeitsbaum bauen (ergibt /tmp/dist-vorher, /tmp/dist-ist samt .env)
-bash bau.sh <baum-566c7e11> vorher && bash bau.sh <baum-ist> ist
-python3 -I entpacke.py $A/ref <teil1.zip> <teil2.zip> <teil3.zip>      # ergibt before/ und after/<nr>.webp
-for s in vorher ist; do
-  node tools/galerie/aufnahme.mjs /tmp/dist-$s $A/$s --port 4763 --nur start,diagnostik,ergebnis,testdetails,profil,trainer
-  # *.spec.ts.txt vorübergehend als tests/zz_*.spec.ts in den Arbeitsbaum des Stands legen, danach löschen
-  SHOT=$A/$s KYDON_DIST=/tmp/dist-$s KYDON_PORT=4763 npx playwright test tests/zz_satz.spec.ts tests/zz_uhr.spec.ts \
-    --project=phone --workers=1 --trace off
-done
-python3 -I vergleich.py 001 "Start Athlet" $A/vorher $A/ist $A/ref start $A/vergleich
+R=<referenzordner mit before/ und after/>  A=<ausgabe ausserhalb>
+tools/galerie/vergleich/lauf.sh $R $A                      # A–C
+OHNE_C=1 tools/galerie/vergleich/lauf.sh $R $A <stand>     # D ergänzen (Commit, Zweig oder fertiger Bau)
+NUR=104,104-130 OHNE_C=1 tools/galerie/vergleich/lauf.sh $R $A <stand>   # nur diese neu
 ```
 
-| Nr. | Aufnahme | Nr. | Aufnahme |
-|---|---|---|---|
-| 001 | start | 056 | profil |
-| 002 | diagnostik | 098 | trainer |
-| 007 | ergebnis | 102 | timer-laeuft |
-| 013 | testdetails | 104 | satz |
+Ergebnis: `001.png` … `104-320.png`, `vergleich.html` (mobil nutzbar, ohne Netz),
+`uebersicht.pdf`; jede Datei unter 10 MB. Zwischenstände liegen in `_arbeit/`
+(ein vorhandener Bau desselben Stands wird wiederverwendet). `_arbeit/<C|D>/<name>.json`
+listet Querscrollen, abgeschnittene Texte, verdeckte und zu kleine Ziele.
 
-Im Vorher-Stand fehlen einzelne Prüfkennungen der Satzerfassung und der Uhr; die Aufnahmeskripte dort bei Bedarf anpassen.
-Die Skripte wurden für die Ablage bereinigt (Pfade als Argumente) und in dieser Form nicht erneut ausgeführt.
+C und D bekommen denselben Bestand (`acht.aufnahme.ts`, aus dem Arbeitsbaum des
+Werkzeugs), dieselbe Uhr (23.12.2026, 19:00), 390×844, Deutsch, hell. A und B
+sind die Bilder der Referenz, ihr Bestand lässt sich nicht nachstellen.
+Ein Belastungsfall wird **rot**, solange sein bestätigter Bedienungsfehler besteht;
+der Vermerk steht auch auf der Tafel.
+
+## Layout-Helfer
+
+`tests/layoutPruefung.ts`: verdeckte Trefferflächen, Querscrollen,
+abgeschnittene Texte, mitten im Wort umbrochene Wörter, Zielgrössen; dazu
+Schriftvergrösserung und Bildschirmtastatur. Ein leerer Befund ist keine Abnahme.
+Selbsttest ohne Bau:
+
+```bash
+npx playwright test -c tools/galerie/vergleich/pw.config.ts layoutPruefung --workers=1
+```

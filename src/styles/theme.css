@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   KYDON — Designsystem (Marke 17B, 22.12.2026; löst die Tafeln 63461/63462 ab)
+   KYDON — Designsystem (Marke 17B, Werte aus dem Kit der freigegebenen
+   Entwurfsreferenz; Regeln und Abweichungen: docs/design/DESIGN.md)
    --------------------------------------------------------------------------
-   Skandinavisch ruhig: heller Grund mit grünem Lichtschimmer, weiße Karten
-   mit großen Radien und weichem Schatten, Markengrün #16A34A, Limette als
-   Aktionsfläche, eine dunkelgrüne Wertkarte. Dunkel: dieselben Rollen auf
-   tiefem Grüngraphit. Schriftrollen halten WCAG 2.1 AA (contrast.spec.ts
+   Warmer gebrochener Grund mit grünem Schein oben rechts, randlose helle
+   Karten mit 23 px Radius und kaum sichtbarem Schatten, Waldgrün für Schrift
+   und Haupttaste, Limette als Aktion auf Dunkel, eine dunkelgrüne Wertkarte.
+   Dunkel: dieselben Rollen auf tiefem Tannengrün. Schriftrollen halten WCAG 2.1 AA (contrast.spec.ts
    misst die gerenderten Werte). Signalfarben sind nie alleiniger Träger
    einer Aussage: Zahl, Text oder Symbol steht immer dabei.
 
@@ -22,56 +23,80 @@
   --k-green: #16A34A;
   --k-amber: #F59E0B;
   --k-red:   #EF4444;
-  --k-sand: #F4F4EF;
-  --k-stone: #E9EBE5;
-  --k-ink: #212A25;
+  --k-sand: #F4F5EF;
+  --k-stone: #E8EEE6;
+  --k-ink: #142B22;
+
+  /* Marke 17B, unmittelbar aus dem Kit (docs/design/DESIGN.md §2). */
+  --k-shade-glow: #DCEFD9;
+  --k-lime: #BAFB87;
+  --k-lime-ink: #123827;
+  --k-faint: #E8EEE6;
+  /* Wertkarte: ein Lichtschein oben rechts, sonst tiefes Waldgrün. */
+  --k-deep-field: radial-gradient(ellipse at 100% 0, #265A42, transparent 70%), #10392C;
+  /* Zweite Taste: leise Fläche, grüne Schrift, kein Rahmen. */
+  --k-second: #E8EEE6;
+  --k-second-ink: #116640;
+  /* Schleier der Bildkarten: von links und von unten, Bild bleibt sichtbar. */
+  --k-photo-shade: linear-gradient(90deg, rgb(6 25 17 / 0.71), transparent 90%), linear-gradient(0deg, rgb(7 29 20 / 0.8), transparent 71%);
+  --k-tile-shade: linear-gradient(0deg, rgb(6 22 13 / 0.91), transparent);
+  /* Messstand: aktuell, zu prüfen, überfällig. */
+  --k-meter-ok: #48A974;
+  --k-meter-check: #B9C6BD;
+  --k-meter-due: #EDA154;
+  /* Abbruch und Gefahr: ruhiger Rotton, nur für Sicherheit. */
+  --k-tone-stop: #FBE6E2;
+  --k-tone-stop-ink: #7A1F22;
+  --radius-tile: 20px;
+  --radius-field: 16px;
+  --radius-thumb: 14px;
 
   /* Dunkelgrüne Wertkarte: in beiden Themes dunkel, eigene Schriftrollen. */
-  --k-deep: #153D30;
+  --k-deep: #10392C;
   --k-deep-ink: #FFFFFF;
-  --k-deep-soft: #CFE4D5;
-  --k-deep-accent: #B8F694;
+  --k-deep-soft: #D7E6DB;
+  --k-deep-accent: #BAFB87;
   /* Gewähltes Segment: in beiden Modi hell mit dunkler Schrift (Vorschau). */
   --segment-on: #FFFFFF;
-  --segment-on-ink: #212A25;
+  --segment-on-ink: #142B22;
 
   /* Flächen: Sand als Grund, perliges Weiß als Fläche. */
   --plane:          var(--k-sand);
-  --plane-glow-1: #F9FAF6;
-  --plane-glow-2: #DCEADA;
-  --surface: #FEFEFD;
+  --plane-glow-1: #F4F5EF;
+  --plane-glow-2: #DCEFD9;
+  --surface: #FFFFFF;
   --surface-raised: #FFFFFF;
   --surface-sunken: var(--k-stone);
 
   /* Schrift. */
   --ink:            var(--k-ink);
-  --ink-secondary: #47524B;
-  --ink-muted: #59655E;
+  --ink-secondary: #58695F;
+  --ink-muted: #58695F;
   /* Kennung über Titeln (Messwert der Vorschau #527161, für AA auf allen Flächen leicht dunkler). */
-  --eyebrow: #146A43;
+  --eyebrow: #116640;
   /* Seiten- und Abschnittstitel: sehr dunkles Tannengrün. */
-  --title: #10291D;
-  --avatar-ring: #FFFFFF;
+  --title: #142B22;
+  --avatar-ring: #F4F5EF;
 
   /* Linien. */
-  --line: #E1E5DD;
-  --line-strong: #737B74;
-  --grid: #E1E5DD;
+  --line: #E4E9E2;
+  --line-strong: #6D7E74;
+  --grid: #E4E9E2;
 
   /* Aktion: das tiefe Grün trägt Schrift und die Haupttaste auf hellem
      Grund. Limette ist Aktionsfläche nur auf Dunkel (Wert-, Bildkarte,
      dunkler Modus) — so stehen nie zwei Aktionsfarben auf einem Grund. */
-  --accent-glow: #B8F694;
-  --accent: #176A45;
+  --accent-glow: #BAFB87;
+  --accent: #116640;
   --accent-ink:     #FFFFFF;
-  --accent-text: #146F40;
-  --accent-quiet:   rgb(22 163 74 / 0.10);
+  --accent-text: #116640;
+  --accent-quiet: #E8EEE6;
   --card-image-opacity: 0.42;
   --focus:          #15532F;
   --brand-bridge:   #7DBA4D;
 
   /* Diagrammreihen (Text- und Linienkontrast ≥ 3:1 gegen alle Flächen). */
-  --series-1:       #16733E;
+  --series-1: #116640;
   --series-2:       #8F5807;
   --series-3:       #994356;
   --reference:      #52595E;
@@ -96,10 +121,10 @@
   --display-raised: #141C21;
 
   /* Milchglas. */
-  --glass:        rgb(255 255 255 / 0.61);
-  --glass-strong: rgb(255 255 255 / 0.85);
-  --glass-border: rgb(255 255 255 / 0.86);
-  --glass-edge:   rgb(255 255 255 / 0.96);
+  --glass: #FFFFFF;
+  --glass-strong: #FFFFFF;
+  --glass-border: transparent;
+  --glass-edge: transparent;
 
   /* Karten als Glas. */
   --card:         var(--glass);
@@ -114,19 +139,19 @@
   --halo-plume-2: rgb(245 158 11 / 0.08);
 
   /* Formrollen der Vorlage. */
-  --k-action: linear-gradient(180deg, #1A7049, #176A45);
+  --k-action: #116640;
   --k-action-ink: #FFFFFF;
-  --k-action-edge: rgb(255 255 255 / 0.16);
+  --k-action-edge: transparent;
   /* Umschalter: Bahn hinter den Segmenten. */
-  --segment-track: #E5E9E1;
+  --segment-track: #EBEEE6;
   /* Fortschritt: Balken und Bahn. */
-  --k-progress: #1A9C59;
-  --k-progress-track: #E8EEE8;
+  --k-progress: #25A564;
+  --k-progress-track: #E8EEE6;
   /* Leise Hinweisflächen: bestätigend und warnend (Schrift --k-tone-*-ink). */
-  --k-tone-ok: #E4EEDF;
-  --k-tone-ok-ink: #17503A;
-  --k-tone-note: #FFF0D9;
-  --k-tone-note-ink: #73491C;
+  --k-tone-ok: #E8EEE6;
+  --k-tone-ok-ink: #116640;
+  --k-tone-note: #FFF1D9;
+  --k-tone-note-ink: #644013;
   --k-signal-ok: var(--k-green);
   --k-signal-note: var(--k-amber);
   --k-signal-error: var(--k-red);
@@ -135,10 +160,10 @@
   --k-ring-3: #15603A;
   --k-track: rgb(40 62 46 / 0.09);
   --k-wave: #5FB57A;
-  --k-halo: #B8F694;
+  --k-halo: #BAFB87;
   --k-opacity: 0.48;
-  --k-field: linear-gradient(180deg, #F4F4EF, #F4F4EF);
-  --k-glaze: linear-gradient(145deg, rgb(255 255 255 / 0.92), rgb(252 253 250 / 0.84));
+  --k-field: linear-gradient(#F4F5EF, #F4F5EF);
+  --k-glaze: linear-gradient(#FFFFFF, #FFFFFF);
   /* Material (R6): mehrere Schichten statt einer Glasur.
        fill   — Verlauf innerhalb der Karte (oben heller, unten wärmer)
        sheen  — lokale Lichtquelle oben links, läuft früh aus
@@ -147,31 +172,31 @@
                 Flanken fast null, unten rechts ein schwacher Gegenreflex
        inner  — innerer Reflex oben, Tiefe unten (eingelassene Schattenkante)
      Kein gleichmäßig weißer Rahmen, kein Leuchten nach außen. */
-  --k-fill: linear-gradient(180deg, rgb(255 255 255 / 0.94), rgb(254 254 251 / 0.90));
-  --k-fill-raised: linear-gradient(180deg, rgb(255 255 255 / 0.99), rgb(255 255 253 / 0.96));
-  --k-fill-focus: linear-gradient(180deg, rgb(255 255 255 / 0.90), rgb(253 254 251 / 0.94));
+  --k-fill: linear-gradient(#FFFFFF, #FFFFFF);
+  --k-fill-raised: linear-gradient(#FFFFFF, #FFFFFF);
+  --k-fill-focus: linear-gradient(#FFFFFF, #FFFFFF);
   --k-sheen: linear-gradient(transparent, transparent);
-  --k-tint: radial-gradient(95% 80% at 96% 112%, rgb(22 163 74 / 0.09), rgb(22 163 74 / 0) 68%);
-  --k-tint-warm: radial-gradient(90% 75% at 100% -10%, rgb(220 234 218 / 0.55), rgb(220 234 218 / 0) 62%);
+  --k-tint: linear-gradient(transparent, transparent);
+  --k-tint-warm: linear-gradient(transparent, transparent);
   /* R7: EINE Kontur. Die Lichtkante trägt allein die Oberkante (keine zweite
      1-px-Innenlinie mehr in --k-inner); unten rechts nur ein Hauch. */
-  --k-rim: linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.3));
-  --k-rim-stop-1: rgb(255 255 255 / 1);
-  --k-rim-stop-2: rgb(255 255 255 / 0.10);
+  --k-rim: linear-gradient(transparent, transparent);
+  --k-rim-stop-1: transparent;
+  --k-rim-stop-2: transparent;
   --k-inner: inset 0 0 0 0 transparent;
   --k-shade: rgb(30 55 40 / 0.16);
-  --k-veil: rgb(244 244 239 / 0.66);
-  --k-photo-base: radial-gradient(75% 95% at 96% 0%, rgb(184 246 148 / 0.16), transparent 62%), linear-gradient(135deg, #173228, #0D1F19 55%, #12261E);
+  --k-veil: rgb(244 245 239 / 0.66);
+  --k-photo-base: radial-gradient(75% 95% at 96% 0%, #2B5946, transparent 62%), #234837;
   /* Dunkle Bildkarte (SportHero, .measure-hero): in beiden Themen gleich. */
-  --k-sport-hero: radial-gradient(90% 100% at 85% 20%, #2A5C47, transparent 70%), linear-gradient(135deg, #17412F, #0C241B);
-  --k-veil-top: rgb(244 244 239 / 0.38);
-  --k-solid: #FDFDFB;
-  --k-cover: rgb(253 254 251 / 0.94);
+  --k-sport-hero: radial-gradient(90% 100% at 85% 20%, #2B5946, transparent 70%), #17392B;
+  --k-veil-top: rgb(244 245 239 / 0.38);
+  --k-solid: #FFFFFF;
+  --k-cover: rgb(255 255 255 / 0.94);
   --k-image-ink: #FFFFFF;
   --k-glass-blur: 16px;
   --k-gap: 12px;
-  --k-gutter: clamp(18px, 5vw, 24px);
-  --k-scale: 0.055;
+  --k-gutter: 1.125rem; /* 18 px; wächst mit der Schrift wie die Negativränder randloser Leisten */
+  --k-scale: 0.02;
   --k-reflex: transparent;
   /* Vier-Kachel-Marke (R8): Graphit mit grüner Akzentkachel. */
   --k-logo: #2A2E35;
@@ -185,38 +210,29 @@
   --k-ridge-lit: #F4CF9F;
 
   /* Hintergrund: ruhiger, durchgehender Lichtverlauf. */
-  --atmo: radial-gradient(110% 46% at 100% 0%, rgb(214 232 211 / 0.85), transparent 70%),
+  --atmo: radial-gradient(ellipse at 93% -2%, var(--k-shade-glow), transparent 36%),
     var(--k-field);
 
   /* Die schwebende Navigation hält sich aus dem Fluss; die Hülle reserviert
      ihren Platz über genau diesen Wert. */
-  --bottom-nav-h: 76px;
+  --bottom-nav-h: 73px;
 
   /* Radien: 8, 12, 16, 24, 32. */
   --radius-xs:    8px;
   --radius-sm:   12px;
   --radius-md:   16px;
   --radius:      16px;
-  --radius-card: 20px;
-  --radius-hero: 24px;
+  --radius-card: 23px;
+  --radius-hero: 23px;
   --radius-pill: 999px;
 
   /* Schatten: warm getönt, drei Stufen. Jede Stufe ist räumlich gebaut:
      eine enge Kontaktschattenkante, ein mittlerer Körperschatten und ein
      breiter, nach unten versetzter Umgebungsschatten (R6). */
-  --shadow-hue: 35 52 40;
-  --elev-1:
-    0 1px 2px rgb(var(--shadow-hue) / calc(var(--k-scale) * 0.35)),
-    0 6px 16px -6px rgb(var(--shadow-hue) / var(--k-scale)),
-    0 18px 34px -22px rgb(var(--shadow-hue) / calc(var(--k-scale) * 1.6));
-  --elev-2:
-    0 1px 3px rgb(var(--shadow-hue) / calc(var(--k-scale) * 0.45)),
-    0 14px 30px -10px rgb(var(--shadow-hue) / calc(var(--k-scale) * 1.45)),
-    0 30px 54px -30px rgb(var(--shadow-hue) / calc(var(--k-scale) * 1.9));
-  --elev-3:
-    0 2px 4px rgb(var(--shadow-hue) / calc(var(--k-scale) * 0.6)),
-    0 18px 40px -12px rgb(var(--shadow-hue) / calc(var(--k-scale) * 1.5)),
-    0 42px 70px -34px rgb(var(--shadow-hue) / calc(var(--k-scale) * 2.2));
+  --shadow-hue: 20 61 43;
+  --elev-1: 0 3px 14px rgb(var(--shadow-hue) / var(--k-scale));
+  --elev-2: 0 4px 18px rgb(var(--shadow-hue) / calc(var(--k-scale) * 2));
+  --elev-3: 0 18px 44px -8px rgb(var(--shadow-hue) / calc(var(--k-scale) * 8));
 
   --motion-fast: 200ms;
   --motion-base: 320ms;
@@ -230,31 +246,40 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --k-deep: #17382B;
-    --k-graphite: #101813;
+    --k-shade-glow: #203A2B;
+    --k-faint: #243E30;
+    --k-second: #243E30;
+    --k-second-ink: #BAFB87;
+    --segment-on: #192A22;
+    --segment-on-ink: #F4F7F0;
+    --k-meter-check: #7F9085;
+    --k-tone-stop: #4A2526;
+    --k-tone-stop-ink: #FFD3CC;
+    --k-deep: #10392C;
+    --k-graphite: #0E1915;
     --k-green: #22C55E;
     --plane: var(--k-graphite);
-    --plane-glow-1: #1C2B22;
-    --plane-glow-2: #12251A;
-    --surface: #17211B;
-    --surface-raised: #202D25;
-    --surface-sunken: #0B110D;
-    --ink: #F1F4EF;
-    --ink-secondary: #D8E0DA;
-    --ink-muted: #ADBAB1;
-    --eyebrow: #A9D9B8;
-  --title: #F1F4EF;
-  --avatar-ring: #5C7F6B;
-    --line: #2E3D33;
+    --plane-glow-1: #0E1915;
+    --plane-glow-2: #203A2B;
+    --surface: #192A22;
+    --surface-raised: #22352C;
+    --surface-sunken: #243E30;
+    --ink: #F4F7F0;
+    --ink-secondary: #B6C8BC;
+    --ink-muted: #B6C8BC;
+    --eyebrow: #BAFB87;
+  --title: #F4F7F0;
+  --avatar-ring: #0E1915;
+    --line: #33463B;
     --line-strong: #7F9085;
-    --grid: #26342B;
-    --accent: #B8F694;
-    --accent-ink: #10251A;
-    --accent-glow: #D3FBBC;
-    --accent-text: #ABEB8A;
-    --accent-quiet: rgb(184 246 148 / 0.12);
+    --grid: #33463B;
+    --accent: #BAFB87;
+    --accent-ink: #123827;
+    --accent-glow: #BAFB87;
+    --accent-text: #BAFB87;
+    --accent-quiet: #243E30;
     --card-image-opacity: 0.62;
-    --focus: #C6F8A8;
+    --focus: #BAFB87;
     --brand-bridge: #9ACA65;
     --series-1: #6FD391;
     --series-2: #E9B45C;
@@ -265,10 +290,10 @@
     --critical: #FF9E96;
     --delta-up: var(--good);
     --delta-down: var(--critical);
-    --glass: rgb(27 38 31 / 0.82);
-    --glass-strong: rgb(32 45 37 / 0.94);
-    --glass-border: rgb(225 244 230 / 0.10);
-    --glass-edge: rgb(235 255 238 / 0.14);
+    --glass: #192A22;
+    --glass-strong: #22352C;
+    --glass-border: transparent;
+    --glass-edge: transparent;
     --card: var(--glass);
     --card-raised: var(--glass-strong);
     --card-border: var(--glass-border);
@@ -277,48 +302,48 @@
     --headline-glow-strong: transparent;
     --halo-plume-1: rgb(34 197 94 / 0.14);
     --halo-plume-2: rgb(184 246 148 / 0.08);
-    --k-action: linear-gradient(142deg, #C3F8A3, #B2F08C);
-    --k-action-ink: #10251A;
-    --k-action-edge: rgb(255 255 255 / 0.4);
-    --segment-track: rgb(240 250 242 / 0.10);
-    --k-progress: #6FD391;
-    --k-progress-track: rgb(240 250 242 / 0.12);
-    --k-tone-ok: #1B3427;
-    --k-tone-ok-ink: #CDEFD7;
-    --k-tone-note: #3A2D16;
-    --k-tone-note-ink: #F4D49A;
+    --k-action: #BAFB87;
+    --k-action-ink: #123827;
+    --k-action-edge: transparent;
+    --segment-track: #22352C;
+    --k-progress: #25A564;
+    --k-progress-track: #243E30;
+    --k-tone-ok: #243E30;
+    --k-tone-ok-ink: #BAFB87;
+    --k-tone-note: #453621;
+    --k-tone-note-ink: #FFE4B6;
     --k-signal-ok: var(--k-green);
     --k-signal-note: #E9B45C;
     --k-signal-error: #EF4444;
-    --k-ring-1: #B8F694;
+    --k-ring-1: #BAFB87;
     --k-ring-2: #6FD391;
     --k-ring-3: #22C55E;
     --k-track: rgb(240 250 242 / 0.10);
     --k-wave: #23BB58;
-    --k-halo: #B8F694;
+    --k-halo: #BAFB87;
     --k-opacity: 0.56;
-    --k-field: linear-gradient(180deg, #101813, #101813);
-    --k-glaze: linear-gradient(149deg, rgb(240 250 242 / 0.08), rgb(240 250 242 / 0.03)), rgb(24 34 28 / 0.70);
-    --k-fill: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.025)), rgb(24 34 28 / 0.86);
-    --k-fill-raised: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.035)), rgb(30 43 35 / 0.94);
-    --k-fill-focus: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.03)), rgb(23 34 27 / 0.86);
+    --k-field: linear-gradient(#0E1915, #0E1915);
+    --k-glaze: linear-gradient(#192A22, #192A22);
+    --k-fill: linear-gradient(#192A22, #192A22);
+    --k-fill-raised: linear-gradient(#192A22, #192A22);
+    --k-fill-focus: linear-gradient(#192A22, #192A22);
     --k-sheen: linear-gradient(transparent, transparent);
-    --k-tint: radial-gradient(100% 90% at 0% 115%, rgb(34 197 94 / 0.22), rgb(34 197 94 / 0) 72%);
-    --k-tint-warm: radial-gradient(90% 80% at 100% -10%, rgb(184 246 148 / 0.09), rgb(184 246 148 / 0) 64%);
-    --k-rim: linear-gradient(180deg, rgb(235 255 238 / 0.14), rgb(235 255 238 / 0.04));
-    --k-rim-stop-1: rgb(235 255 238 / 0.35);
-    --k-rim-stop-2: rgb(235 255 238 / 0.04);
+    --k-tint: linear-gradient(transparent, transparent);
+    --k-tint-warm: linear-gradient(transparent, transparent);
+    --k-rim: linear-gradient(transparent, transparent);
+    --k-rim-stop-1: transparent;
+    --k-rim-stop-2: transparent;
     --k-inner: inset 0 0 0 0 transparent;
     --k-shade: rgb(0 0 0 / 0.55);
     --k-veil: rgb(12 19 15 / 0.58);
-    --k-photo-base: radial-gradient(75% 95% at 96% 0%, rgb(184 246 148 / 0.12), transparent 62%), linear-gradient(135deg, #173228, #0D1F19 55%, #12261E);
+    --k-photo-base: radial-gradient(75% 95% at 96% 0%, #2B5946, transparent 62%), #234837;
     --k-veil-top: rgb(12 19 15 / 0.42);
-    --k-solid: #1A251E;
-    --k-cover: rgb(20 29 23 / 0.93);
+    --k-solid: #192A22;
+    --k-cover: rgb(25 42 34 / 0.94);
     --k-image-ink: #FFFFFF;
-    --k-scale: 0.22;
+    --k-scale: 0.08;
     --k-reflex: transparent;
-  --k-logo: #F1F4EF;
+  --k-logo: #FFFFFF;
   --k-logo-accent: #16A34A;
   --k-sky-1: #16231B;
   --k-sky-2: #101813;
@@ -327,7 +352,7 @@
   --k-ridge-2: #101813;
   --k-ridge-lit: #3F7A52;
     --shadow-hue: 3 9 6;
-    --atmo: radial-gradient(110% 46% at 100% 0%, rgb(40 92 62 / 0.30), transparent 70%),
+    --atmo: radial-gradient(ellipse at 93% -2%, var(--k-shade-glow), transparent 36%),
       var(--k-field);
   }
 }
@@ -335,31 +360,40 @@
 :root[data-theme="dark"],
 .scope-dark {
   color-scheme: dark;
-  --k-deep: #17382B;
-  --k-graphite: #101813;
+  --k-shade-glow: #203A2B;
+  --k-faint: #243E30;
+  --k-second: #243E30;
+  --k-second-ink: #BAFB87;
+  --segment-on: #192A22;
+  --segment-on-ink: #F4F7F0;
+  --k-meter-check: #7F9085;
+  --k-tone-stop: #4A2526;
+  --k-tone-stop-ink: #FFD3CC;
+  --k-deep: #10392C;
+  --k-graphite: #0E1915;
   --k-green: #22C55E;
   --plane: var(--k-graphite);
-  --plane-glow-1: #1C2B22;
-  --plane-glow-2: #12251A;
-  --surface: #17211B;
-  --surface-raised: #202D25;
-  --surface-sunken: #0B110D;
-  --ink: #F1F4EF;
-  --ink-secondary: #D8E0DA;
-  --ink-muted: #ADBAB1;
-  --eyebrow: #A9D9B8;
-  --title: #F1F4EF;
-  --avatar-ring: #5C7F6B;
-  --line: #2E3D33;
+  --plane-glow-1: #0E1915;
+  --plane-glow-2: #203A2B;
+  --surface: #192A22;
+  --surface-raised: #22352C;
+  --surface-sunken: #243E30;
+  --ink: #F4F7F0;
+  --ink-secondary: #B6C8BC;
+  --ink-muted: #B6C8BC;
+  --eyebrow: #BAFB87;
+  --title: #F4F7F0;
+  --avatar-ring: #0E1915;
+  --line: #33463B;
   --line-strong: #7F9085;
-  --grid: #26342B;
-  --accent: #B8F694;
-  --accent-ink: #10251A;
-  --accent-glow: #D3FBBC;
-  --accent-text: #ABEB8A;
-  --accent-quiet: rgb(184 246 148 / 0.12);
+  --grid: #33463B;
+  --accent: #BAFB87;
+  --accent-ink: #123827;
+  --accent-glow: #BAFB87;
+  --accent-text: #BAFB87;
+  --accent-quiet: #243E30;
   --card-image-opacity: 0.62;
-  --focus: #C6F8A8;
+  --focus: #BAFB87;
   --brand-bridge: #9ACA65;
   --series-1: #6FD391;
   --series-2: #E9B45C;
@@ -370,10 +404,10 @@
   --critical: #FF9E96;
   --delta-up: var(--good);
   --delta-down: var(--critical);
-  --glass: rgb(27 38 31 / 0.82);
-  --glass-strong: rgb(32 45 37 / 0.94);
-  --glass-border: rgb(225 244 230 / 0.10);
-  --glass-edge: rgb(235 255 238 / 0.14);
+  --glass: #192A22;
+  --glass-strong: #22352C;
+  --glass-border: transparent;
+  --glass-edge: transparent;
   --card: var(--glass);
   --card-raised: var(--glass-strong);
   --card-border: var(--glass-border);
@@ -382,48 +416,48 @@
   --headline-glow-strong: transparent;
   --halo-plume-1: rgb(34 197 94 / 0.14);
   --halo-plume-2: rgb(184 246 148 / 0.08);
-  --k-action: linear-gradient(142deg, #C3F8A3, #B2F08C);
-  --k-action-ink: #10251A;
-  --k-action-edge: rgb(255 255 255 / 0.4);
-  --segment-track: rgb(240 250 242 / 0.10);
-  --k-progress: #6FD391;
-  --k-progress-track: rgb(240 250 242 / 0.12);
-  --k-tone-ok: #1B3427;
-  --k-tone-ok-ink: #CDEFD7;
-  --k-tone-note: #3A2D16;
-  --k-tone-note-ink: #F4D49A;
+  --k-action: #BAFB87;
+  --k-action-ink: #123827;
+  --k-action-edge: transparent;
+  --segment-track: #22352C;
+  --k-progress: #25A564;
+  --k-progress-track: #243E30;
+  --k-tone-ok: #243E30;
+  --k-tone-ok-ink: #BAFB87;
+  --k-tone-note: #453621;
+  --k-tone-note-ink: #FFE4B6;
   --k-signal-ok: var(--k-green);
   --k-signal-note: #E9B45C;
   --k-signal-error: #EF4444;
-  --k-ring-1: #B8F694;
+  --k-ring-1: #BAFB87;
   --k-ring-2: #6FD391;
   --k-ring-3: #22C55E;
   --k-track: rgb(240 250 242 / 0.10);
   --k-wave: #23BB58;
-  --k-halo: #B8F694;
+  --k-halo: #BAFB87;
   --k-opacity: 0.56;
-  --k-field: linear-gradient(180deg, #101813, #101813);
-  --k-glaze: linear-gradient(149deg, rgb(240 250 242 / 0.08), rgb(240 250 242 / 0.03)), rgb(24 34 28 / 0.70);
-  --k-fill: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.025)), rgb(24 34 28 / 0.86);
-  --k-fill-raised: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.035)), rgb(30 43 35 / 0.94);
-  --k-fill-focus: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.03)), rgb(23 34 27 / 0.86);
+  --k-field: linear-gradient(#0E1915, #0E1915);
+  --k-glaze: linear-gradient(#192A22, #192A22);
+  --k-fill: linear-gradient(#192A22, #192A22);
+  --k-fill-raised: linear-gradient(#192A22, #192A22);
+  --k-fill-focus: linear-gradient(#192A22, #192A22);
   --k-sheen: linear-gradient(transparent, transparent);
-  --k-tint: radial-gradient(100% 90% at 0% 115%, rgb(34 197 94 / 0.22), rgb(34 197 94 / 0) 72%);
-  --k-tint-warm: radial-gradient(90% 80% at 100% -10%, rgb(184 246 148 / 0.09), rgb(184 246 148 / 0) 64%);
-  --k-rim: linear-gradient(180deg, rgb(235 255 238 / 0.14), rgb(235 255 238 / 0.04));
-  --k-rim-stop-1: rgb(235 255 238 / 0.35);
-  --k-rim-stop-2: rgb(235 255 238 / 0.04);
+  --k-tint: linear-gradient(transparent, transparent);
+  --k-tint-warm: linear-gradient(transparent, transparent);
+  --k-rim: linear-gradient(transparent, transparent);
+  --k-rim-stop-1: transparent;
+  --k-rim-stop-2: transparent;
   --k-inner: inset 0 0 0 0 transparent;
   --k-shade: rgb(0 0 0 / 0.55);
     --k-veil: rgb(12 19 15 / 0.58);
-    --k-photo-base: radial-gradient(75% 95% at 96% 0%, rgb(184 246 148 / 0.12), transparent 62%), linear-gradient(135deg, #173228, #0D1F19 55%, #12261E);
+    --k-photo-base: radial-gradient(75% 95% at 96% 0%, #2B5946, transparent 62%), #234837;
     --k-veil-top: rgb(12 19 15 / 0.42);
-  --k-solid: #1A251E;
-  --k-cover: rgb(20 29 23 / 0.93);
+  --k-solid: #192A22;
+  --k-cover: rgb(25 42 34 / 0.94);
   --k-image-ink: #FFFFFF;
-  --k-scale: 0.22;
+  --k-scale: 0.08;
   --k-reflex: transparent;
-  --k-logo: #F1F4EF;
+  --k-logo: #FFFFFF;
   --k-logo-accent: #16A34A;
   --k-sky-1: #16231B;
   --k-sky-2: #101813;
@@ -432,7 +466,7 @@
   --k-ridge-2: #101813;
   --k-ridge-lit: #3F7A52;
   --shadow-hue: 3 9 6;
-  --atmo: radial-gradient(110% 46% at 100% 0%, rgb(40 92 62 / 0.30), transparent 70%),
+  --atmo: radial-gradient(ellipse at 93% -2%, var(--k-shade-glow), transparent 36%),
       var(--k-field);
 }
 
@@ -523,8 +557,9 @@ body {
   background-color: var(--plane);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
   font-feature-settings: "cv11", "ss01";
   /* Die Atmosphäre: kein flacher Grund, sondern eine geschichtete
@@ -558,8 +593,9 @@ main { overflow-wrap: break-word; }
 .label-tag {
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: 12.5px;
-  letter-spacing: 0.01em;
+  font-size: 0.75rem;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
   color: var(--ink-secondary);
   hyphens: auto;
 }
@@ -567,16 +603,16 @@ main { overflow-wrap: break-word; }
 /* Kennung über dem Seitentitel und über Wertkarten (Vorschau 17B):
    gesperrte Versalien, leise grün. */
 .eyebrow {
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: 0.08em;
+  font-size: 0.6875rem;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: 0.115em;
   text-transform: uppercase;
   color: var(--eyebrow-ink, var(--eyebrow));
   overflow-wrap: anywhere;
   hyphens: auto;
   /* Kurze Wörter («Gemessen») rutschen ganz in die nächste Zeile. */
-  hyphenate-limit-chars: 12 4 4;
+  hyphenate-limit-chars: 10 4 4;
 }
 /* Kleiner Strich davor: Schmuck als Pseudoelement, für Vorleser leer. */
 .eyebrow::before {
@@ -584,22 +620,30 @@ main { overflow-wrap: break-word; }
   display: inline-block;
   width: 14px;
   height: 3px;
-  margin-inline-end: 8px;
-  border-radius: 2px;
+  margin-inline-end: 7px;
+  border-radius: 3px;
   vertical-align: 0.2em;
   background: currentColor;
 }
 @media (forced-colors: active) { .eyebrow::before { background: CanvasText; } }
 
 /* Auf dunklen Karten ist die Aktionsfläche Limette (in beiden Modi). */
-.deep-card, .measure-hero, .photo-card, .sport-hero {
-  --k-action: linear-gradient(142deg, #BEF79C, #B2F08C);
-  --k-action-ink: #13261A;
-  --k-action-edge: rgb(255 255 255 / 0.4);
+.deep-card, .measure-hero, .photo-card, .photo-hero, .photo-tile, .sport-hero {
+  --k-action: var(--k-lime);
+  --k-action-ink: var(--k-lime-ink);
+  --k-action-edge: transparent;
+  --k-second: rgb(255 255 255 / 0.14);
+  --k-second-ink: var(--k-deep-accent);
+  --k-faint: rgb(255 255 255 / 0.09);
+  --k-progress: var(--k-lime);
+  --k-progress-track: rgb(255 255 255 / 0.13);
+  --k-tone-ok: rgb(255 255 255 / 0.1);
+  --k-tone-ok-ink: #C1FC9B;
+  --accent-quiet: rgb(255 255 255 / 0.1);
 }
 
 /* Dunkle Karten: Schriftrollen auf Tannengrün, Fokus in Limette. */
-.deep-card, .measure-hero, .sport-hero {
+.deep-card, .measure-hero, .photo-hero, .photo-tile, .sport-hero {
   --eyebrow-ink: var(--k-deep-accent);
   /* Schriftrollen auf dunklem Grund: gemeinsame Bausteine (InfoNote, MetricMeta) bleiben lesbar. */
   --ink: var(--k-deep-ink);
@@ -613,10 +657,10 @@ main { overflow-wrap: break-word; }
 }
 /* Dunkelgrüne Wertkarte (Vorschau 17B «Dein Ergebnis»): in beiden Themes dunkel. */
 .deep-card {
-  background: var(--k-deep);
+  background: var(--k-deep-field);
   color: var(--k-deep-ink);
   border-radius: var(--radius-card);
-  box-shadow: var(--elev-2);
+  box-shadow: var(--elev-1);
 }
 @media (forced-colors: active) { .deep-card { border: 1px solid CanvasText; } }
 
@@ -630,6 +674,17 @@ main { overflow-wrap: break-word; }
   --page-warning: var(--warning);
   --page-line: var(--line);
   --page-eyebrow: var(--eyebrow);
+  --page-k-action: var(--k-action);
+  --page-k-action-ink: var(--k-action-ink);
+  --page-k-second: var(--k-second);
+  --page-k-second-ink: var(--k-second-ink);
+  --page-k-faint: var(--k-faint);
+  --page-k-progress: var(--k-progress);
+  --page-k-progress-track: var(--k-progress-track);
+  --page-k-tone-ok: var(--k-tone-ok);
+  --page-k-tone-ok-ink: var(--k-tone-ok-ink);
+  --page-accent-quiet: var(--accent-quiet);
+  --page-title: var(--title);
 }
 .on-page {
   --ink: var(--page-ink);
@@ -639,6 +694,17 @@ main { overflow-wrap: break-word; }
   --warning: var(--page-warning);
   --line: var(--page-line);
   --eyebrow-ink: var(--page-eyebrow);
+  --k-action: var(--page-k-action);
+  --k-action-ink: var(--page-k-action-ink);
+  --k-second: var(--page-k-second);
+  --k-second-ink: var(--page-k-second-ink);
+  --k-faint: var(--page-k-faint);
+  --k-progress: var(--page-k-progress);
+  --k-progress-track: var(--page-k-progress-track);
+  --k-tone-ok: var(--page-k-tone-ok);
+  --k-tone-ok-ink: var(--page-k-tone-ok-ink);
+  --accent-quiet: var(--page-accent-quiet);
+  --title: var(--page-title);
 }
 
 /* Hauptkarte der Übersicht: dieselbe Bildsprache wie .sport-hero — Testbild
@@ -670,7 +736,7 @@ main { overflow-wrap: break-word; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgb(10 36 27 / 0.82), rgb(10 36 27 / 0.6) 45%, rgb(10 36 27 / 0) 85%);
+  background: var(--k-photo-shade);
   pointer-events: none;
 }
 @media (forced-colors: active) { .measure-hero { border: 1px solid CanvasText; } .measure-hero__img, .measure-hero::before { display: none; } }
@@ -681,7 +747,6 @@ main { overflow-wrap: break-word; }
 .k-testbild { mix-blend-mode: screen; filter: contrast(1.08) brightness(1.18); }
 .k-testbild-grund { background: var(--k-testbild-base); isolation: isolate; overflow: hidden; }
 .photo-card:has(> .k-testbild) { background: var(--k-testbild-base); }
-.photo-card:has(> .k-testbild)::before { background: linear-gradient(20deg, rgb(15 48 37 / 0.92) 10%, rgb(15 48 37 / 0.45) 55%, rgb(15 48 37 / 0)); }
 @media (forced-colors: active) { .k-testbild { mix-blend-mode: normal; filter: none; } }
 
 /* Dunkle Bildkarte mit Sportmotiv (components/ui/SportHero.tsx). Das Motiv
@@ -703,15 +768,15 @@ main { overflow-wrap: break-word; }
 }
 .sport-hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(90deg, rgb(10 36 27 / 0.55), rgb(10 36 27 / 0.28) 45%, rgb(10 36 27 / 0) 75%);
+  background: var(--k-photo-shade);
 }
 /* Schleier, der mit dem Textblock wächst: die Schrift steht auch über dem
-   hellsten Bildteil auf mindestens 0,68 Tannengrün (Kontrast über 4,5:1). */
+   hellsten Bildteil zusammen mit --k-photo-shade über 4,5:1. */
 .hero-copy { position: relative; align-self: stretch; }
 .hero-copy::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
   inset: -36px -18px -18px;
-  background: linear-gradient(rgb(10 36 27 / 0), rgb(10 36 27 / 0.68) 36px, rgb(10 36 27 / 0.84) 80%);
+  background: linear-gradient(rgb(7 29 20 / 0), rgb(7 29 20 / 0.34) 36px, rgb(7 29 20 / 0.48) 80%);
 }
 @media (min-width: 640px) {
   .sport-hero { min-height: 300px; padding: 28px; }
@@ -723,12 +788,13 @@ main { overflow-wrap: break-word; }
 
 /* Kennung auf Bildkarten: durchscheinende Pille mit Limettenpunkt. */
 .hero-chip {
-  display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
-  padding: 6px 14px; border-radius: var(--radius-pill);
-  border: 1px solid rgb(255 255 255 / 0.22); background: rgb(8 28 20 / 0.72);
-  color: #fff; font-size: 13px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; hyphens: auto;
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+  padding: 6px 10px; border-radius: var(--radius-pill);
+  border: 1px solid rgb(255 255 255 / 0.25); background: rgb(17 35 25 / 0.68);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  color: #fff; font-size: 0.75rem; font-weight: 660; line-height: 1.35; overflow-wrap: anywhere; hyphens: auto;
 }
-.hero-chip::before { content: ""; width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--k-deep-accent); }
+.hero-chip::before { content: ""; width: 6px; height: 6px; flex: none; border-radius: 50%; background: #A1F46B; }
 @media (forced-colors: active) { .hero-chip { border-color: CanvasText; } .hero-chip::before { background: CanvasText; } }
 
 /* Perzentil-Band (Vorschau 17B «Dein Vergleich»): Verlauf hell → Markengrün,
@@ -768,7 +834,66 @@ h2.font-display { letter-spacing: -0.025em; }
 /* Abschnittstitel der Vorschau: 21 px, fett, eng. */
 /* Zeichen schrumpfen in engen Zeilen nicht mit. */
 :where(svg.lucide) { flex-shrink: 0; }
-.section-title { font-size: 19px; line-height: 1.25; font-weight: 700; letter-spacing: -0.03em; color: var(--title); hyphens: auto; overflow-wrap: anywhere; }
+.section-title { font-size: 18px; line-height: 1.2; font-weight: 690; letter-spacing: -0.04em; color: var(--title); hyphens: auto; overflow-wrap: anywhere; }
+
+@media (min-width: 1024px) { .section-title { font-size: 21px; } }
+
+/* Schriftstufen des Kits, in rem: sie wachsen mit der Grundschrift des Geräts. `k-h1` Seitentitel, `k-h2` Titel in Karten,
+   `k-h3` Zeilen- und Kacheltitel, `k-text` Lauftext, `k-small` Nebentext,
+   `k-link` Textlink neben einem Abschnittstitel. */
+.k-h1 { font-size: clamp(1.625rem, 7.7vw, 1.875rem); font-weight: 730; letter-spacing: -0.048em; line-height: 1.09; text-wrap: balance; color: var(--title); }
+.k-h2 { font-size: 1.25rem; font-weight: 690; letter-spacing: -0.039em; line-height: 1.2; text-wrap: balance; }
+.k-h3 { font-size: 0.9375rem; font-weight: 650; letter-spacing: -0.025em; line-height: 1.37; }
+.k-text { font-size: 0.875rem; line-height: 1.45; color: var(--ink-secondary); text-wrap: pretty; }
+.k-small { font-size: 0.75rem; line-height: 1.38; letter-spacing: -0.012em; color: var(--ink-secondary); }
+.k-link { font-size: 0.8125rem; font-weight: 680; color: var(--accent-text); }
+/* Messwert: Zahl gross, Einheit klein und leicht. Stufen 25 / 32 / 50 px. */
+.k-wert { font-size: 2rem; font-weight: 690; letter-spacing: -0.047em; line-height: 1.12; font-variant-numeric: tabular-nums; }
+.k-wert[data-size='sm'] { font-size: 1.5625rem; letter-spacing: -0.044em; }
+.k-wert[data-size='giant'] { font-size: 3.125rem; letter-spacing: -0.054em; }
+.k-wert__unit { font-size: 0.5em; font-weight: 500; letter-spacing: -0.016em; }
+.k-wert[data-size='giant'] .k-wert__unit { font-size: 0.42em; }
+@media (min-width: 1024px) {
+  .k-h1 { font-size: 2.75rem; }
+  .k-h3 { font-size: 1.0625rem; }
+  .k-text { font-size: 1rem; }
+  .k-small { font-size: 0.875rem; }
+  .k-wert[data-size='giant'] { font-size: 4.0625rem; }
+}
+/* Leise Fläche in oder neben Karten (Kennzahl, Symbolgrund). */
+.k-quiet { background: var(--k-faint); border-radius: var(--radius-card); }
+
+/* Bildkarte des Kits (components/ui/PhotoHero.tsx): Foto füllt die Karte,
+   Kennung oben, Titel, Unterzeile und genau eine Taste unten. */
+.photo-hero, .photo-tile {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+  color: #fff; background: var(--k-photo-base); box-shadow: var(--elev-1);
+}
+.photo-hero { min-height: 214px; gap: 14px; padding: 18px; border-radius: var(--radius-card); }
+.photo-hero[data-short] { min-height: 156px; }
+/* Niedriger Schirm (320×568): die Titelkarte rückt zusammen, damit darunter noch etwas zu sehen ist. */
+@media (max-height: 600px) { .photo-hero { min-height: 156px; gap: 8px; padding: 14px; } }
+.photo-tile { min-height: 131px; gap: 10px; padding: 14px; border-radius: var(--radius-tile); }
+.photo-hero__img, .photo-tile__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.photo-hero::before, .photo-tile::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--k-photo-shade); }
+.photo-tile::before { background: var(--k-tile-shade); }
+.photo-hero__title { font-size: min(1.625rem, 12vw); font-weight: 690; letter-spacing: -0.038em; line-height: 1.05; text-wrap: balance; }
+.photo-hero[data-short] .photo-hero__title { font-size: min(1.4375rem, 12vw); }
+.photo-hero__sub { margin-top: 6px; font-size: 0.8125rem; line-height: 1.45; color: var(--k-deep-soft); }
+.photo-orb { display: grid; place-items: center; flex: none; border-radius: 50%; background: rgb(17 35 25 / 0.56); color: #fff; }
+@media (min-width: 640px) and (max-width: 1023px) { .photo-hero:not([data-short]) { min-height: 290px; } }
+@media (min-width: 1024px) {
+  .photo-hero { min-height: 350px; padding: 27px; }
+  .photo-hero[data-short] { min-height: 230px; }
+  .photo-hero__title { font-size: 2.1875rem; }
+  .photo-hero__sub { font-size: 0.9375rem; }
+  .photo-tile { min-height: 182px; padding: 23px; }
+}
+@media (forced-colors: active) { .photo-hero, .photo-tile { border: 1px solid CanvasText; } .photo-hero__img, .photo-tile__img, .photo-hero::before, .photo-tile::before { display: none; } }
+
+/* Lade-Platzhalter: ruhige Fläche, sanftes Atmen; ohne Bewegung steht sie. */
+@keyframes k-warten { 50% { opacity: 0.55; } }
+.k-warten { background: var(--k-faint); border-radius: var(--radius-thumb); animation: k-warten 1.6s ease-in-out infinite; }
 
 /* --- Flächen und Ebenen -------------------------------------------------
  *
@@ -1425,11 +1550,7 @@ h2.font-display { letter-spacing: -0.025em; }
 /* Fotokarte (Neugestaltung): Bild füllt die Karte, Text hell unten auf
    einem dunklen Verlauf — gleicher Kontrast hell wie dunkel. */
 .photo-card {
-  /* Breite, angeschnittene Fotofläche (Coach-Foto der Vorlage): Motiv
-     rechts, ruhiger Text links unten auf eigenem Kontrastverlauf; im
-     Dunkeln ein lokaler Bordeaux-Reflex links (--k-reflex). R6: Lichtkante
-     mit wechselnder Stärke (::after), räumlicher Schatten, organische
-     Kontur über --k-radius. */
+  /* Bild füllt die Karte, Schrift unten auf dem Schleier des Kits (--k-photo-shade). */
   position: relative; overflow: hidden; isolation: isolate;
   border-radius: var(--k-radius, var(--radius-card)); color: var(--k-image-ink); background: var(--k-photo-base);
   display: flex; flex-direction: column; justify-content: flex-end;
@@ -1442,8 +1563,7 @@ h2.font-display { letter-spacing: -0.025em; }
 .photo-card::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(70% 80% at 0% 30%, var(--k-reflex), transparent 70%),
-    linear-gradient(20deg, rgb(15 17 20 / 0.86) 8%, rgb(15 17 20 / 0.42) 52%, rgb(15 17 20 / 0.04) 82%);
+    var(--k-photo-shade);
 }
 /* Bildkarte ohne Schrift: kein Kontrastverlauf, das Bild bleibt hell. */
 .photo-card--plain::before { content: none; }
@@ -1451,13 +1571,6 @@ h2.font-display { letter-spacing: -0.025em; }
    weitere Einträge erkennt. */
 @media (max-width: 639px) {
   .rail-fade { padding-right: 28px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
-}
-.photo-card::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
-  background: linear-gradient(158deg, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.06) 30%, transparent 60%, rgb(255 255 255 / 0.12));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 .photo-card .label-tag { color: rgb(255 255 255 / 0.86); }
 
@@ -1469,7 +1582,7 @@ h2.font-display { letter-spacing: -0.025em; }
 }
 
 /* Kleines Vorschaubild in Listen (Pläne, Tests, Einheiten). */
-.thumb { width: 60px; height: 48px; border-radius: 14px; object-fit: cover; flex-shrink: 0; background: var(--surface-sunken); }
+.thumb { width: 51px; height: 52px; border-radius: var(--radius-thumb); object-fit: cover; flex-shrink: 0; background: var(--surface-sunken); }
 
 /* Übungsdatenbank (R10.4): Schnellmuster in einer Zeile, seitlich scrollbar
    ohne Balken; rechts blendet die Zeile weich aus, damit erkennbar ist, dass
@@ -1485,14 +1598,16 @@ h2.font-display { letter-spacing: -0.025em; }
 .nav-glass {
   background: var(--surface);
   border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 22px rgb(18 40 24 / 0.043);
 }
 /* Aktiver Bereich: weiche Pille hinter dem Symbol. */
 .nav-pill { border-radius: var(--radius-pill); }
 [aria-current='page'] > .nav-pill { background: var(--k-tone-ok); color: var(--k-tone-ok-ink); }
 @media (forced-colors: active) { [aria-current='page'] > .nav-pill { outline: 2px solid CanvasText; outline-offset: -2px; } }
 
-/* Runde Tasten der Kopfzeile: helle Fläche auf dem Grund. */
-.header-orb { background: var(--surface-raised); color: var(--ink); box-shadow: var(--elev-1); border: 1px solid transparent; }
+/* Runde Tasten der Kopfzeile: sichtbar 36 px wie im Kit, Ziel 44 px — der
+   durchsichtige Rand gehört zur Trefferfläche. */
+.header-orb { background: color-mix(in srgb, var(--surface) 74%, transparent) padding-box; color: var(--ink); border: 4px solid transparent; }
 @media (forced-colors: active) { .header-orb { border-color: CanvasText; } }
 @media (prefers-reduced-transparency: reduce) { .nav-glass { background: var(--k-solid); } }
 

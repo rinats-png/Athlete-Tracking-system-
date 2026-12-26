@@ -3,7 +3,7 @@ import { restList } from '@/features/shared/loadGapText'
 import { useTranslation } from 'react-i18next'
 import { GateNotice } from '@/features/billing/Gate'
 import { useBilling } from '@/features/billing/BillingProvider'
-import { ArrowRight, ChevronLeft, ChevronRight, Plus, Trash2 } from 'lucide-react'
+import { Activity, ArrowRight, Plus, Trash2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
@@ -13,7 +13,9 @@ import { RangeField } from '@/components/ui/RangeField'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { StatTile } from '@/components/ui/StatTile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { AREA_IMAGES } from '@/data/visuals'
+import { dayLabel, DayArrows, WeekStrip } from '@/features/shared/DayStrip'
+import { ScaleCard } from '@/features/shared/ScaleCard'
+import { IconTile } from '@/components/ui/Row'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { DIARY_OPTIONAL_FIELDS, type DiaryOptionalField } from '@/lib/store/schema'
@@ -32,11 +34,10 @@ import {
   localDay,
   rollingMean,
   sessionLoad,
-  toDay,
   weightTrend,
 } from '@/domain/diary'
 import { focusInvalid } from '@/lib/focusUnreadable'
-import { formatDate, formatNumber, formatSigned } from '@/lib/format'
+import { formatNumber, formatSigned } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { DiaryStrip } from './DiaryStrip'
 import { ReadinessContextPanel } from '@/features/readiness/ReadinessContextPanel'
@@ -44,10 +45,6 @@ import { sessionFueling } from '@/domain/fueling'
 import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 
 const SESSION_KINDS: StoredDiarySession['kind'][] = ['strength', 'endurance', 'sport', 'mobility', 'other']
-
-function shift(day: string, delta: number): string {
-  return toDay(new Date(Date.parse(`${day}T00:00:00Z`) + delta * 86_400_000))
-}
 
 /** Grenzen der Angaben zur Einheit, wie im Bestand (`diarySessionSchema`). */
 const FUEL_LIMITS = { carbsG: [0, 1000, 'g'], fluidMl: [0, 15000, 'ml'], massBeforeKg: [20, 400, 'kg'], massAfterKg: [20, 400, 'kg'] } as const
@@ -155,46 +152,21 @@ export function DiaryScreen() {
 
   return (
     <>
-      <ScreenHeader
-        eyebrow={t('diary.eyebrow')}
-        title={t('diary.title')}
-        intro={role === 'coach' ? t('diary.introCoach') : t('diary.intro')}
-        image={AREA_IMAGES.diary}
-      />
+      <div className="flex flex-wrap items-end gap-x-2" data-testid="diary-day">
+        <ScreenHeader
+          className="min-w-0 flex-[1_1_9rem] !mb-3"
+          eyebrow={dayLabel(day, locale, today)}
+          title={t('diary.title')}
+          intro={role === 'coach' ? t('diary.introCoach') : t('diary.intro')}
+        />
+        <div className="mb-2 ml-auto"><DayArrows day={day} today={today} onChange={setDay} /></div>
+      </div>
+      <WeekStrip day={day} today={today} onChange={setDay} />
 
-      {/* --- Der Tag -------------------------------------------------- */}
-      <Panel float className="mb-4 overflow-hidden">
-        {/* Datum als feste Orientierung: groß; darunter die Eingaben in ruhigen Gruppen. */}
-        <div className="relative isolate flex items-center justify-between gap-2 border-b border-line px-2 pt-3 pb-4">
-          <Button variant="ghost" size="icon" aria-label={t('diary.prevDay')} onClick={() => setDay(shift(day, -1))}>
-            <ChevronLeft size={18} aria-hidden />
-          </Button>
-          <div className="text-center" data-testid="diary-day">
-            <p className="text-[21px] leading-tight font-bold tracking-[-0.02em] text-ink">
-              {day === today ? t('diary.today') : day === shift(today, -1) ? t('diary.yesterday') : formatDate(`${day}T12:00:00Z`, locale)}
-            </p>
-            {(day === today || day === shift(today, -1)) && <p className="readout text-[13px] text-ink-secondary">{formatDate(`${day}T12:00:00Z`, locale)}</p>}
-            {day !== today && (
-              <button type="button" onClick={() => setDay(today)} className="min-h-11 px-2 text-[13px] text-accent-text underline-offset-2 hover:underline">
-                {t('diary.backToToday')}
-              </button>
-            )}
-          </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label={t('diary.nextDay')}
-            disabled={day >= today}
-            onClick={() => setDay(shift(day, 1))}
-          >
-            <ChevronRight size={18} aria-hidden />
-          </Button>
-        </div>
-
-        <div className="grid gap-4 px-4 py-4 sm:grid-cols-2">
-          {/* Die betonte Frage des Tages: wie ist die Energie? Eigene ruhige Fläche, volle Breite. */}
+      {/* --- Der Tag (Entwurf 071): Energie, Schlaf und Gewicht, dann Muskelkater und Stress. --- */}
+      <div className="mb-4 grid gap-3 sm:grid-cols-2">
           <div className="sm:col-span-2" data-testid="diary-focus">
-            <TapScale
+            <ScaleCard
               label={t('diary.fields.energy')}
               value={entry?.energy ?? null}
               onChange={(v) => patch({ energy: v })}
@@ -203,16 +175,6 @@ export function DiaryScreen() {
             />
           </div>
           <div className="grid grid-cols-2 gap-3 sm:col-span-2">
-            <NumberField
-              label={t('diary.fields.weightKg')}
-              unit="kg"
-              value={entry?.weightKg ?? null}
-              onChange={(v) => rangedPatch('weightKg', v, 20, 400)}
-              issues={rangeIssues('weightKg', 20, 400, 'kg')}
-              min={20}
-              max={400}
-              step={0.1}
-            />
             <NumberField
               label={t('diary.fields.sleepHours')}
               unit="h"
@@ -223,27 +185,19 @@ export function DiaryScreen() {
               max={24}
               step={0.25}
             />
+            <NumberField
+              label={t('diary.fields.weightKg')}
+              unit="kg"
+              value={entry?.weightKg ?? null}
+              onChange={(v) => rangedPatch('weightKg', v, 20, 400)}
+              issues={rangeIssues('weightKg', 20, 400, 'kg')}
+              min={20}
+              max={400}
+              step={0.1}
+            />
           </div>
-          {enabled('sleepQuality') && (
-            <TapScale
-              label={t('diary.fields.sleepQuality')}
-              value={entry?.sleepQuality ?? null}
-              onChange={(v) => patch({ sleepQuality: v })}
-              lowLabel={t('diary.scale.poor')}
-              highLabel={t('diary.scale.deep')}
-            />
-          )}
-          {enabled('stress') && (
-            <TapScale
-              label={t('diary.fields.stress')}
-              value={entry?.stress ?? null}
-              onChange={(v) => patch({ stress: v })}
-              lowLabel={t('diary.scale.calm')}
-              highLabel={t('diary.scale.tense')}
-            />
-          )}
           {enabled('soreness') && (
-            <TapScale
+            <ScaleCard
               label={t('diary.fields.soreness')}
               value={entry?.soreness ?? null}
               onChange={(v) => patch({ soreness: v })}
@@ -251,8 +205,26 @@ export function DiaryScreen() {
               highLabel={t('diary.scale.strong')}
             />
           )}
+          {enabled('stress') && (
+            <ScaleCard
+              label={t('diary.fields.stress')}
+              value={entry?.stress ?? null}
+              onChange={(v) => patch({ stress: v })}
+              lowLabel={t('diary.scale.calm')}
+              highLabel={t('diary.scale.tense')}
+            />
+          )}
+          {enabled('sleepQuality') && (
+            <ScaleCard
+              label={t('diary.fields.sleepQuality')}
+              value={entry?.sleepQuality ?? null}
+              onChange={(v) => patch({ sleepQuality: v })}
+              lowLabel={t('diary.scale.poor')}
+              highLabel={t('diary.scale.deep')}
+            />
+          )}
           {enabled('adherence') && (
-            <TapScale
+            <ScaleCard
               label={t('diary.fields.adherence')}
               value={entry?.adherence ?? null}
               onChange={(v) => patch({ adherence: v })}
@@ -285,12 +257,12 @@ export function DiaryScreen() {
               />
             </label>
           )}
-        </div>
+      </div>
 
-        {/* --- Einheiten ----------------------------------------------- */}
-        <div className="border-t border-line px-4 py-3">
-          <div className="flex items-center justify-between gap-3">
-            <span className="label-tag">{t('diary.sessions.title')}</span>
+      {/* --- Einheiten ----------------------------------------------- */}
+      <section className="mb-4">
+          <div className="mb-[11px] flex flex-wrap items-baseline justify-between gap-x-3">
+            <h2 className="section-title">{day === today ? t('v17.tb.trainedToday') : t('diary.sessions.title')}</h2>
             {(entry?.sessions.length ?? 0) > 0 && (
               <span className="readout text-[13px] text-ink-secondary">
                 {t('diary.sessions.dayLoad', { load: formatNumber(dayLoad(entry!), locale, 0) })}
@@ -298,30 +270,29 @@ export function DiaryScreen() {
             )}
           </div>
 
-          <BuiltInMethodNotes ids={['session_load']} testId="diary-method" className="mt-2" />
-
           {(entry?.sessions.length ?? 0) > 0 && (
-            <ul className="mt-2 flex flex-wrap gap-2" aria-label={t('diary.sessions.title')}>
+            <ul className="panel divide-y divide-line px-[15px] py-[3px]" aria-label={t('diary.sessions.title')}>
               {entry!.sessions.map((s) => (
-                <li
-                  key={s.id}
-                  className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-line bg-surface-sunken py-1 pr-1 pl-3 text-[13px]"
-                >
-                  <span>
-                    {t(`diary.sessions.kinds.${s.kind}`)} · {s.durationMin} min ·{' '}
-                    {s.rpe == null ? <span data-testid="session-rpe-missing">{t('diary.sessions.rpeNotRecorded')}</span> : `RPE ${s.rpe}`}
-                    {s.rpe != null && <span className="readout ml-2 text-ink-muted">{sessionLoad(s)} AU</span>}
-                    {s.carbsG != null && (
-                      <span className="readout ml-2 text-ink-muted" data-testid="session-carbs">
-                        {t('fueling.chip.carbs', { perHour: formatNumber(sessionFueling(s, day).perHourShown, locale, Number.isInteger(sessionFueling(s, day).perHourShown) ? 0 : 1) })}
-                      </span>
-                    )}
-                    {shownNote(s.note) && <span className="block text-[12px] text-ink-secondary [overflow-wrap:anywhere]" data-testid="session-note">{shownNote(s.note)}</span>}
+                <li key={s.id} className="flex min-h-16 items-center gap-[11px] py-2">
+                  <IconTile><Activity aria-hidden /></IconTile>
+                  <span className="min-w-0 flex-1">
+                    <span className="k-h3 block [overflow-wrap:anywhere]">{t(`diary.sessions.kinds.${s.kind}`)}</span>
+                    <span className="k-small mt-[3px] block">
+                      {s.durationMin} min ·{' '}
+                      {s.rpe == null ? <span data-testid="session-rpe-missing">{t('diary.sessions.rpeNotRecorded')}</span> : `RPE ${s.rpe}`}
+                      {s.carbsG != null && (
+                        <span className="readout ml-2" data-testid="session-carbs">
+                          {t('fueling.chip.carbs', { perHour: formatNumber(sessionFueling(s, day).perHourShown, locale, Number.isInteger(sessionFueling(s, day).perHourShown) ? 0 : 1) })}
+                        </span>
+                      )}
+                    </span>
+                    {shownNote(s.note) && <span className="k-small block [overflow-wrap:anywhere]" data-testid="session-note">{shownNote(s.note)}</span>}
                   </span>
+                  {s.rpe != null && <span className="shrink-0 text-[14px] font-bold tabular-nums">{sessionLoad(s)} AU</span>}
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="-my-1 size-11 shrink-0"
+                    className="size-11 shrink-0"
                     aria-label={`${t('diary.sessions.remove')}: ${t(`diary.sessions.kinds.${s.kind}`)} ${s.durationMin} min`}
                     onClick={() => removeSession(s.id)}
                   >
@@ -333,7 +304,7 @@ export function DiaryScreen() {
           )}
 
           {adding ? (
-            <div ref={sessionForm} className="mt-3 grid gap-4 rounded-[18px] bg-surface-sunken p-4 sm:grid-cols-2">
+            <div ref={sessionForm} className="panel mt-3 grid gap-4 p-4 sm:grid-cols-2">
               <SegmentedControl
                 label={t('diary.sessions.kind')}
                 value={kind}
@@ -420,10 +391,11 @@ export function DiaryScreen() {
               {t('diary.sessions.new')}
             </Button>
           )}
-        </div>
+          <BuiltInMethodNotes ids={['session_load']} testId="diary-method" className="mt-2" />
+      </section>
 
-        {/* --- Mehr erfassen ------------------------------------------- */}
-        <div className="border-t border-line px-4 py-3">
+      {/* --- Mehr erfassen ------------------------------------------- */}
+      <Panel className="mb-4 px-4 py-3">
           <span className="label-tag">{t('diary.more.title')}</span>
           <p className="mt-1 text-[12px] text-ink-secondary">{t('diary.more.why')}</p>
           <Button asChild variant="ghost" size="sm" className="mt-1 -ml-3">
@@ -453,7 +425,6 @@ export function DiaryScreen() {
               </button>
             ))}
           </div>
-        </div>
       </Panel>
 
       {/* --- Tageskontext: heute gegen die eigene Bandbreite ---------- */}

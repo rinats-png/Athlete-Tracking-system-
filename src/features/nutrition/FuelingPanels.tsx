@@ -1,4 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
+import { Info } from 'lucide-react'
+import { MetricValue } from '@/components/ui/DeepCard'
+import { Notice } from '@/components/ui/Notice'
+import { InfoCard } from '@/features/shared/InfoCard'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { EvidenceDrawer } from '@/components/ui/EvidenceDrawer'
@@ -300,39 +304,38 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
   const specificity = weakerSpecificity(match.specificity, ev.specificity)
   const badges = [t(`fueling.rule.evidence.strength.${ev.strength}`), t(`fueling.rule.evidence.type.${ev.type}`), t(`fueling.rule.evidence.specificity.${specificity}`), t(`fueling.rule.evidence.verification.${ev.verification}`)]
 
+  const carbs = `${formatNumber(rule.carbsPerKg[0], locale, 0)}–${formatNumber(rule.carbsPerKg[1], locale, 0)}`
+  const box = (label: string, grams: [number, number] | null | undefined, perKg: string) => (
+    <Panel className="px-[18px] py-4">
+      <p className="eyebrow">{label}</p>
+      <MetricValue className="mt-1" value={grams ? rangeText(grams, locale) : perKg} unit={grams ? 'g' : 'g/kg'} />
+      {grams && <p className="k-small mt-1">{perKg} g/kg</p>}
+    </Panel>
+  )
+
   return (
-    <Panel className="mb-4 overflow-hidden" data-testid="fuel-rule">
-      {/* Blickfang der Seite: die Tagesspanne der Disziplin, Kohlenhydrate betont, Protein daneben (≈ 54 : 46). */}
-      <div className="px-4 pt-4 pb-4">
-        <h2 className="text-[17px] font-bold tracking-[-0.015em] text-ink">{t('fueling.rule.title')}</h2>
-        <p className="text-[13.5px] text-ink-secondary">{pick(discipline.name, locale)}</p>
-        <div className="mt-3 grid grid-cols-[minmax(0,1.17fr)_minmax(0,1fr)] gap-4">
-          <div>
-            <p className="flex items-center gap-2 text-[13px] text-ink-secondary"><span aria-hidden className="size-2.5 rounded-full bg-[var(--k-signal-note)]" />{t('nutrition.macros.carbs')}</p>
-            <p className="readout mt-1 text-[28px] leading-tight font-bold tracking-[-0.02em] text-ink">
-              {formatNumber(rule.carbsPerKg[0], locale, 0)}–{formatNumber(rule.carbsPerKg[1], locale, 0)} <span className="text-[13px] font-normal text-ink-secondary">g/kg</span>
-            </p>
-            {need && <p className="readout text-[14px] text-ink-secondary">{formatNumber(need.carbsG[0], locale, 0)}–{formatNumber(need.carbsG[1], locale, 0)} g</p>}
-          </div>
-          <div>
-            <p className="flex items-center gap-2 text-[13px] text-ink-secondary"><span aria-hidden className="size-2.5 rounded-full bg-[var(--k-green)]" />{t('nutrition.macros.protein')}</p>
-            {adult ? (
-              <>
-                <p className="readout mt-1 text-[28px] leading-tight font-bold tracking-[-0.02em] text-ink">
-                  {rangeText(PROTEIN_BAND, locale, 1)} <span className="text-[13px] font-normal text-ink-secondary">g/kg</span>
-                </p>
-                {need?.proteinG && <p className="readout text-[14px] text-ink-secondary">{rangeText(need.proteinG, locale)} g</p>}
-                <p className="mt-1 text-[12px] leading-snug text-ink-muted">{t('fueling.need.proteinRule')}</p>
-              </>
-            ) : (
-              <p className="mt-1 text-[12px] leading-snug text-ink-muted">{t('fueling.need.proteinMinor')}</p>
-            )}
-          </div>
-        </div>
-        {houseBand && <p className="mt-2 max-w-[42ch] text-[12px] leading-snug text-ink-secondary">{t('fueling.rule.houseBand')}</p>}
-        <p className="mt-2 max-w-[42ch] text-[12.5px] leading-snug text-ink-secondary">{t('fueling.rule.carbsHow')}</p>
+    <div className="mb-4" data-testid="fuel-rule">
+      {/* Entwurf 076: erst der Vorbehalt, dann die Tagesspannen der Disziplin, dann der Hintergrund. */}
+      {houseBand && <Notice className="mb-3">{t('fueling.rule.houseBand')}</Notice>}
+      <div className="space-y-3">
+        {box(t('nutrition.macros.carbs'), need?.carbsG, carbs)}
+        {adult ? (
+          box(t('nutrition.macros.protein'), need?.proteinG, rangeText(PROTEIN_BAND, locale, 1))
+        ) : (
+          <Panel className="px-[18px] py-4">
+            <p className="eyebrow">{t('nutrition.macros.protein')}</p>
+            <p className="k-small mt-1">{t('fueling.need.proteinMinor')}</p>
+          </Panel>
+        )}
       </div>
-      <ul className="space-y-1.5 border-t border-line px-4 py-3 text-[13px] text-ink-secondary">
+      <h2 className="section-title mt-4 mb-[11px]">{t('v17.tb.background')}</h2>
+      <InfoCard className="mb-3" icon={<Info aria-hidden />} title={t('v17.tb.howRange')}>
+        {adult && <p>{t('fueling.need.proteinRule')}</p>}
+        <p className={adult ? 'mt-1' : undefined}>{t('fueling.rule.carbsHow')}</p>
+      </InfoCard>
+      <Panel className="overflow-hidden">
+      <h3 className="k-h3 px-4 pt-3">{t('fueling.rule.title')}</h3>
+      <ul className="space-y-1.5 px-4 py-3 text-[13px] text-ink-secondary">
         <li data-testid="fuel-rule-intra">{t(`fueling.rule.intra.${rule.intra}`)}</li>
         {(rule.intra === 'g30_90' || rule.intra === 'g60_90') && <li className="text-[12px] text-ink-muted">{t('fueling.rule.intra.advanced')}</li>}
         {rule.carbLoad && <li data-testid="fuel-rule-load">{t(`fueling.rule.carbLoad.${rule.carbLoad}`)}</li>}
@@ -387,7 +390,8 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
         </div>
       )}
       <p className="border-t border-line px-4 py-2 text-[13px] leading-snug text-ink-muted">{t('fueling.rule.scope')}</p>
-    </Panel>
+      </Panel>
+    </div>
   )
 }
 
@@ -396,10 +400,11 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
  * Disziplin, Plan, eigene Werte, Nahrungsergänzung. Die Ernährung behält den
  * Tagesbedarf, die Verpflegung je Einheit und das Gewichtsband.
  */
-export function FuelHub({ day, weightKg }: { day: string; weightKg: number | null }) {
+export function FuelHub({ day, weightKg, afterRule }: { day: string; weightKg: number | null; afterRule?: ReactNode }) {
   return (
     <>
       <FuelRulePanel weightKg={weightKg} />
+      {afterRule}
       <FuelPlanPanel day={day} weightKg={weightKg} />
       <FuelProfilePanel day={day} />
       <SupplementPanel />

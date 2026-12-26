@@ -1,7 +1,9 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, Check, Clock, TriangleAlert } from 'lucide-react'
+import { ArrowLeft, Check, ChevronDown, Clock, Layers, TriangleAlert } from 'lucide-react'
+import { SearchField, TextFieldCard } from '@/components/ui/FieldCard'
+import { TestThumb } from '@/features/shared/TestRows'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { splitLead } from '@/features/tests/preparation'
@@ -110,6 +112,10 @@ export function AssessmentCreateScreen() {
   // Aufgeklappt nur, wenn jemand danach fragt: der übrige Katalog ist lang,
   // und er ist hier nicht die Hauptsache.
   const [showOther, setShowOther] = useState(false)
+  const [query, setQuery] = useState('')
+  const needle = query.trim().toLocaleLowerCase()
+  // Die Suche fügt Tests hinzu: höchstens sechs Treffer, die Liste unten bleibt vollständig.
+  const found = needle ? TEST_CATALOG.filter((test) => pick(test.name, locale)?.toLocaleLowerCase().includes(needle)).slice(0, 6) : []
   const [allOptional, setAllOptional] = useState(false)
   const [filter, setFilter] = useState<Filter>('all')
 
@@ -184,27 +190,28 @@ export function AssessmentCreateScreen() {
     // Sichtbar ist der erste Satz; der Rest der Begründung steht hinter dem ⓘ.
     const [lead, rest] = splitLead(pick(why ?? test.summary, locale))
     return (
-      <li key={test.slug} className="flex items-start gap-2 border-t border-line pr-[18px] first:border-t-0">
-        <label className="flex min-w-0 flex-1 cursor-pointer gap-3 py-3 pl-[18px]">
-          <input
-            type="checkbox"
-            checked={checked}
-            onChange={() => toggleTest(test.slug)}
-            className="mt-0.5 size-5 shrink-0 accent-[var(--accent)]"
-          />
+      <li key={test.slug} className="flex items-center gap-1 border-t border-line pr-[15px] first:border-t-0">
+        <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-[11px] py-[11px] pl-[15px]">
+          <TestThumb slug={test.slug} category={test.category} />
           <span className="min-w-0 flex-1 hyphens-auto [overflow-wrap:anywhere]">
-            <span className="block text-[15px] leading-snug font-semibold">{pick(test.name, locale)}</span>
-            <span className="mt-0.5 block text-[12px] text-ink-muted">
+            <span className="k-h3 block text-ink">{pick(test.name, locale)}</span>
+            <span className="k-small mt-[3px] block">
               {t(`dimensions.${test.dimension}`)}
               {isCore && ` · ${t('assessments.core')}`}
               {origin(test.slug) === 'document' && ` · ${t('assessments.fromDocument')}`}
               {origin(test.slug) === 'addition' && ` · ${t('assessments.addedForDiscipline')}`}
               {test.setting === 'lab' && ` · ${t('tests.labSetting')}`}
             </span>
-            <span className="mt-1 block text-[13px] leading-snug text-ink-secondary">{lead}</span>
+            {why && <span className="k-small mt-[3px] block">{lead}</span>}
           </span>
+          <input
+            type="checkbox"
+            checked={checked}
+            onChange={() => toggleTest(test.slug)}
+            className="size-5 shrink-0 accent-[var(--accent)]"
+          />
         </label>
-        {rest && <InfoNote title={pick(test.name, locale)} text={`${lead} ${rest}`} className="mt-2 px-3" />}
+        {(rest || !why) && <InfoNote title={pick(test.name, locale)} text={[lead, rest].filter(Boolean).join(' ')} />}
       </li>
     )
   }
@@ -240,19 +247,40 @@ export function AssessmentCreateScreen() {
         </Link>
       </Button>
 
-      <ScreenHeader eyebrow={t('diag.eyebrow')} title={t('assessments.newTitle')} intro={t('assessments.newIntro')} />
+      <ScreenHeader eyebrow={t('messen.pickEyebrow')} title={t('messen.pickTitle')} intro={[t('assessments.newIntro'), discipline && rationale(discipline.id)].filter(Boolean).join(' ')} />
+
+      <div className="mb-4 max-w-2xl space-y-3">
+        <Link to="/tests" className="panel flex min-h-16 items-center gap-3 px-[15px] py-[11px]" data-testid="assessment-sport">
+          <span className="min-w-0 flex-1">
+            <span className="k-small block">{t('messen.sport')}</span>
+            <span className="block text-[16px] font-[690] text-ink [overflow-wrap:anywhere]">{discipline ? pick(discipline.name, locale) : t('tests.chooseSport')}</span>
+          </span>
+          <ChevronDown size={17} aria-hidden className="shrink-0 text-ink-secondary" />
+        </Link>
+        <TextFieldCard
+          label={t('assessments.date')}
+          type="date"
+          value={performedOn}
+          onChange={(e) => setPerformedOn(e.target.value)}
+          message={isDay(performedOn) ? null : t('validation.date')}
+        />
+        <SearchField label={t('messen.addTest')} value={query} onChange={(e) => setQuery(e.target.value)} />
+        {found.length > 0 && <ul className="panel py-[3px]" data-testid="assessment-found">{found.map((test) => testRow(test, false))}</ul>}
+      </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
         <div className="min-w-0 space-y-4 md:col-span-2 lg:col-span-3">
           {discipline ? (
             <>
-              <Panel>
-                <PanelHeader
-                  title={t('assessments.forSport', { sport: pick(discipline.name, locale) })}
-                  subtitle={rationale(discipline.id)}
-                />
-                <ul>{coreTests.map((test) => testRow(test, true))}</ul>
-              </Panel>
+              <section>
+                <h2 className="section-title mb-[11px]">{t('messen.suggestions', { sport: pick(discipline.name, locale) })}</h2>
+                <ul className="panel py-[3px]">{coreTests.map((test) => testRow(test, true))}</ul>
+              </section>
+
+              <Button variant="secondary" size="lg" className="min-h-[48px] w-full" onClick={() => document.getElementById('testreihen')?.scrollIntoView({ block: 'start' })}>
+                {t('messen.chooseBattery')}
+                <Layers size={17} aria-hidden />
+              </Button>
 
               {optionalTests.length > 0 && (
                 <Panel>
@@ -294,6 +322,11 @@ export function AssessmentCreateScreen() {
               </div>
             </Panel>
           )}
+
+          <Button variant="primary" size="lg" className="min-h-[52px] w-full" disabled={selected.length === 0 || !isDay(performedOn)} onClick={start}>
+                <Check size={15} strokeWidth={2.5} aria-hidden />
+                {t('assessments.start')}
+          </Button>
 
           {/* Was durch eine Batterie oder aus dem übrigen Katalog dazukam,
               steht hier. Ohne diese Liste wäre nach dem Antippen einer
@@ -350,7 +383,7 @@ export function AssessmentCreateScreen() {
           {/* Die allgemeinen Batterien bleiben vollwertig — für alle, die
               ihren Zustand über alle Achsen messen wollen statt für eine
               Disziplin. */}
-          <Panel>
+          <Panel id="testreihen" className="scroll-mt-24">
             <PanelHeader
               title={t('assessments.generalBatteries')}
               note={t('assessments.generalBatteriesHint')}
@@ -455,16 +488,6 @@ export function AssessmentCreateScreen() {
             <PanelHeader title={t('assessments.details')} />
             <div className="space-y-4 px-4 py-4">
               <label className="block">
-                <span className="label-tag">{t('assessments.date')}</span>
-                <input
-                  type="date"
-                  value={performedOn}
-                  onChange={(e) => setPerformedOn(e.target.value)}
-                  className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
-                />
-                {!isDay(performedOn) && <span role="alert" className="mt-1 block text-[12px] text-critical">{t('validation.date')}</span>}
-              </label>
-              <label className="block">
                 <span className="label-tag">{t('assessments.titleField')}</span>
                 <input
                   type="text"
@@ -478,16 +501,6 @@ export function AssessmentCreateScreen() {
               <p className="text-[12px] text-ink-muted">
                 {t('assessments.estimate', { count: estimatedMinutes })}
               </p>
-              <Button
-                variant="primary"
-                size="lg"
-                className="min-h-[52px] w-full"
-                disabled={selected.length === 0 || !isDay(performedOn)}
-                onClick={start}
-              >
-                <Check size={15} strokeWidth={2.5} aria-hidden />
-                {t('assessments.start')}
-              </Button>
             </div>
           </Panel>
         </div>

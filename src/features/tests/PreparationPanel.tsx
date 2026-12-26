@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ChevronRight } from 'lucide-react'
+import { IconTile } from '@/components/ui/Row'
+import { cn } from '@/lib/utils'
 import type { TFunction } from 'i18next'
 import { methodChoicesFor } from '@/data/protocolTexts'
 import { procedureFor } from '@/data/testProcedure'
@@ -34,7 +37,7 @@ export function ownSummary(test: TestDefinition, locale: AppLocale): string | un
  * leitet `domain/testPreparation` aus der Anleitung ab; gibt sie nichts her,
  * entfällt die Zeile. Ein ausgefüllter Platzhalter wäre eine Erfindung.
  */
-export function PreparationPanel({ test, measuredOn, part, inGuide = false }: {
+export function PreparationPanel({ test, measuredOn, part, inGuide = false, rows }: {
   test: TestDefinition
   measuredOn?: string
   /** `short` steht immer offen, `more` in der Aufklappkarte. Die Abbruchhinweise
@@ -42,6 +45,8 @@ export function PreparationPanel({ test, measuredOn, part, inGuide = false }: {
   part: 'short' | 'more'
   /** Die Anleitung steht gerade offen da (beide Teile). */
   inGuide?: boolean
+  /** Vorbereitungsseite (nur `short`): Angaben als Zeilen mit Zeichen, in Gruppen verteilbar. */
+  rows?: Rows
 }) {
   const { t } = useTranslation()
   const locale = useLocale()
@@ -82,31 +87,35 @@ export function PreparationPanel({ test, measuredOn, part, inGuide = false }: {
   const material = [pick(procedure.setup, locale) || pick(test.equipment, locale)].filter(Boolean)
 
   if (part === 'short') {
+    const show = (name: RowName) => !rows || rows.only.includes(name)
+    const row = (name: RowName) => ({ name, icon: rows?.icons[name], label: rows?.labels?.[name] })
     return (
       <dl className="divide-y divide-line">
         {/* Offen und vor allem anderen: Wer erst nach dem Messen wählt, hat nach dem falschen Ablauf gemessen. */}
-        {variantRule && !inGuide && <div className="px-4 pt-2.5 pb-1 text-[13px] leading-relaxed">{variantRule}</div>}
-        <Field name="purpose">{purpose}</Field>
-        <Field name="material">
-          {material.map((line) => (
-            <span key={line} className="block">
-              {line}
-            </span>
-          ))}
-        </Field>
-        {time && (
-          <Field name="duration">
-            <TimeLines time={time} />
+        {variantRule && !inGuide && show('purpose') && <div className="px-4 pt-2.5 pb-1 text-[13px] leading-relaxed">{variantRule}</div>}
+        {show('purpose') && <Field {...row('purpose')}>{rows?.purposeHead}<span className="block">{purpose}</span>{rows?.purposeTail}</Field>}
+        {show('material') && (
+          <Field {...row('material')}>
+            {material.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
           </Field>
         )}
-        {timeSpec && (
-          <Field name="duration">
+        {time && show('duration') && (
+          <Field {...row('duration')}>
+            {rows ? <TimeFold time={time} /> : <TimeLines time={time} />}
+          </Field>
+        )}
+        {timeSpec && show('duration') && (
+          <Field {...row('duration')}>
             {/* Steht der Satz schon offen in der Anleitung, hier nur der Verweis. */}
             {inGuide && pick(test.instructions, locale)?.includes(timeSpec) ? t('prep.inInstructions') : timeSpec}
           </Field>
         )}
-        {fit && (
-          <Field name="suitability">
+        {fit && show('suitability') && (
+          <Field {...row('suitability')}>
             {suitabilityLines(fit, t, locale).map((line) => (
               <span key={line} className="block">
                 {line}
@@ -166,6 +175,23 @@ function TimeLines({ time }: { time: TimeNeeded }) {
   )
 }
 
+/** Vorbereitungsseite: eine Zeile mit den Teilen neben der Testdauer; Summe und Herkunft klappen auf. */
+function TimeFold({ time }: { time: TimeNeeded }) {
+  const { t } = useTranslation()
+  const kurz = time.parts.filter((p) => p.key !== 'test').map(({ key, span }) => t(`prep.time.part.${key}`, { time: showSpan(span, t) }))
+  return (
+    <details className="group">
+      <summary className="list-none after:absolute after:inset-0 [&::-webkit-details-marker]:hidden">
+        {kurz.length > 0 ? kurz.join(' · ') : timeSummary(time, t)}
+        <ChevronRight size={18} aria-hidden className="absolute top-1/2 right-0 -translate-y-1/2 text-ink-muted group-open:top-5 group-open:rotate-90" />
+      </summary>
+      <div className="mt-1.5">
+        <TimeLines time={time} />
+      </div>
+    </details>
+  )
+}
+
 /** Für wen der Test gedacht ist, dann, wann er nicht passt. */
 function suitabilityLines(fit: Suitability, t: TFunction, locale: ReturnType<typeof useLocale>): string[] {
   const sports = (fit.sports ?? []).map((id) => pick(disciplineById(id)?.name, locale)).filter(Boolean)
@@ -179,17 +205,27 @@ function suitabilityLines(fit: Suitability, t: TFunction, locale: ReturnType<typ
   ]
 }
 
-function Field({ name, tag, children }: { name: string; tag?: string; children: ReactNode }) {
+type RowName = 'purpose' | 'material' | 'duration' | 'suitability'
+interface Rows {
+  only: RowName[]
+  icons: Partial<Record<RowName, ReactNode>>
+  labels?: Partial<Record<RowName, string>>
+  /** Die ganze Materialzeile führt dorthin. */
+  /** Über und unter dem Zweck: Messgrösse und Kurzbeschreibung. */
+  purposeHead?: ReactNode
+  purposeTail?: ReactNode
+}
+
+function Field({ name, icon, label, children }: { name: string; icon?: ReactNode; label?: string; children: ReactNode }) {
   const { t } = useTranslation()
+  // In <dl> darf neben <dt> und <dd> nichts stehen: das Zeichen sitzt darum im Begriff.
   return (
-    <div className="px-4 py-2.5" data-field={name}>
-      <dt className="label-tag">
-        {t(`prep.${name}`)}
-        {tag && <span className="ml-2">({tag})</span>}
+    <div className={icon ? 'relative min-h-[58px] py-2 pr-6 pl-[54px] max-[359px]:pl-0' : 'px-4 py-2.5'} data-field={name}>
+      <dt className={icon ? 'text-[0.9375rem] leading-snug font-bold hyphens-auto [overflow-wrap:anywhere]' : 'label-tag'}>
+        {icon && <span aria-hidden className="absolute top-2 left-0 max-[359px]:hidden"><IconTile>{icon}</IconTile></span>}
+        {label ?? t(`prep.${name}`)}
       </dt>
-      <dd className="mt-1 text-[13px] leading-relaxed break-words text-ink-secondary">
-        {children}
-      </dd>
+      <dd className={cn('mt-1 break-words hyphens-auto text-ink-secondary', icon ? 'text-[0.75rem] leading-snug' : 'text-[13px] leading-relaxed')}>{children}</dd>
     </div>
   )
 }

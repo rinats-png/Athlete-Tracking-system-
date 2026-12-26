@@ -18,6 +18,7 @@ Die Zeilen zu «Einspielen» und «Freigabe der Sofortkorrektur» weiter unten s
 - Technisch offen: 90-Tage-Aufräumen, `push` 401/503, `npm audit` (Prüfung `gate` rot).
 - Wissenschaft 2.2, Etappe 1 erledigt (`cloud/wissen22`, `docs/forschung/INTEGRATION-22.md`): zwei Fehler behoben (Grund bei «Divers»; Startvorschlag ohne Alter). Offen beim Betreiber: Zeittakt der SWFT-Anleitung (Puppenstudie, App verlangt Partner), Cindy-Hauptwert ohne Teilrunde, Serverdefinition `lactate_ramp`.
 - Wissenschaft 2.2, Etappe 2 umgesetzt (`cloud/wissen22`): Leistungsentwicklung im Verlauf mit Zeitraum, Tempo und nächster Messung. Befunde behoben und nachgeprüft (854c9649a). Nicht abgenommen; Durchsicht der Übersetzungen offen.
+- Design 17B Gruppen 1–4 in `cloud/integration` eingeführt (`cloud/design-17b-gesamt`, 9c149d04b), Funktionen der Integration behalten. **Nicht abgenommen.** Die Vermerke «Stand 25.12. — Design 17B» unten gelten weiter (Fotos, Designabnahme, Zeitraumwahl). Stand je Ansicht: [design/ANSICHTEN-106.md](design/ANSICHTEN-106.md).
 
 
 Bericht: [sprint/berichte/2026-12-25_1900.md](sprint/berichte/2026-12-25_1900.md).
@@ -133,6 +134,17 @@ Bericht: [sprint/berichte/2026-12-25_1300.md](sprint/berichte/2026-12-25_1300.md
 - Sofortkorrektur auf dem ausgelieferten Stand: unabhängig prüfen, dann erneut zur Freigabe vorlegen.
 - Zusammenführung, 2000 Läufe, Nachfrage auf dem zweiten Gerät.
 - Design: Fotorechte; Umbrüche bei grosser Schrift (013, 056, 098, 104); eigener Prüffall für die Empfehlungsregel.
+
+## Stand 25.12. — Design 17B, gemeinsame Bausteine (`cloud/design-17b-gesamt`, gebaut, nicht abgenommen)
+
+- Nach der Betreiberbewertung geändert: 001, 007, 098, 102, 104, dazu Schrift der Knöpfe in rem und Tastaturfolge auf 002 bei niedrigem Schirm. Eine gemeinsame Empfehlungsregel für 001, 007, 056.
+- Offen beim Betreiber: Designabnahme; eigener Bildbestand nach [BILDBEDARF-106](design/BILDBEDARF-106.md) (Platzhalter bleiben, nichts wird beschafft).
+- Bildschirmtastatur nur in Emulation geprüft (390×420), nicht am Gerät.
+- Gruppe 3 «Ergebnisse» (014–019, 021, 022, 025, 026, 054, 068, 082–084, 086) nach Entwurf gebaut, ungeprüft durch Dritte; a11y-axe nur für «athlet hell 390». Offen: Zeitraumwahl im Verlauf (fünf statt vier Stufen), Trainingseinheiten im Kalender und Zeitraumwahl im Bericht (neue Funktionen); `tests/checkin.spec.ts:105` scheitert zwischen 23 und 24 Uhr UTC (Prüffall rechnet den Tag in UTC).
+- Hitzehinweis: auf dem ausgelieferten Stand fehlt der allgemeine Hinweis für hitzeempfindliche Tests ganz (Betreiber).
+- Erste Funktionsgruppe «Testtermine» (004, 009, 010) nach Entwurf gebaut. a11y-axe lief dafür nicht (Laufzeit). Nächste: 003, 005, 006, 008, 011, 012, 079; der Rohbau `cloud/design-diagnostik-2` weicht vom Entwurf ab und ist nicht übernommen.
+- 003: Der Entwurf zeigt schlanke Zeilen; bestehende Prüffälle verlangen Testkarten mit Status und Startknopf. Vor dem Umbau zu entscheiden.
+- Zwei Prüffälle scheitern schon am Stand davor: `leistungsbewertungAnsicht` (Kurve bei 320 px), `playerTools` (2-für-2-Hinweis).
 
 ## Stand 24.12., 19:00
 
@@ -353,6 +365,14 @@ Behoben aus `docs/sprint/GEGENPRUEFUNG-ABGLEICH.md`: Nr. 3, 4, 7, 8, 9, 11 und d
 | Alte Fassungen am Server abweisen? Jede Anfrage trägt ab jetzt die Schemanummer (`X-Client-Info`). Abgewiesen wird nichts; Vorschlag und Grenzen in `ABGLEICH-REGRESSION.md` auf `cloud/s-supabase` | Betreiber |
 | Widerruf eines Trainers, der im Team arbeitet: sein eigenes Konto wird erst geräumt, wenn das Gerät wieder mit dem eigenen Bestand arbeitet. Reicht das (mit Hinweis im Profil), oder soll der Server sofort räumen? | Betreiber |
 | Beispielathleten und quittierte Gesundheitshinweise, die früher schon ins Konto gelangt sind, werden nicht von selbst entfernt (Hinweise: nur durch Widerruf) | Betreiber |
+
+## Stand 24.12. — Testvorbereitung 013 (`cloud/design-r-013`, gebaut, nicht abgenommen)
+
+| Offen | Wer |
+|---|---|
+| Läuferfoto fehlt: Bildregister führt `bahnlauf` als offen, die Bildkarte zeigt die ruhige Fläche | Betreiber (Bildrechte) |
+| Abweichungen vom Entwurf: alle Hinweise stehen offen unter «Sicherheit und Ablauf» auf derselben Seite (Entwurf zeigt nur den Kurzhinweis); die Taste liegt bei 390 × 844 unter dem ersten Bildschirm (Zeitangabe mit Herkunft); Kennung «Test 12 min» statt «12 Minuten»; kein Rücklink (Reiter «Messen» führt zum selben Ziel) | Abnahme |
+| Unabhängige Prüfung; Firefox/WebKit und echte Geräte nicht geprüft | Abnahme |
 
 ## Nachladen auf `cloud/basis-17` (Teilübernahme aus `cloud/b-nachladen-v9`)
 
@@ -1549,3 +1569,11 @@ Kein Pmax, F0 und v0, wenn die schwerste Zusatzlast unter **50 % der Körpermass
 - Kein Oberflächentext nennt die Schwelle oder fordert zu einer Last auf. Die Testanleitung nennt weiter «z. B. 25 % und 50 % der Körpermasse».
 - **Frage an die Fachperson:** Sind 50 % (und das Beispiel in der Anleitung) für Jugendliche und Ungeübte vertretbar?
 - Gespeicherte Werte bleiben unverändert.
+
+## Stand 24.12. — Referenzansichten 001 und 002 (`cloud/design-r-001-002`)
+
+| Offen | Wer |
+|---|---|
+| Unabhängige Prüfung von 001/002; Firefox, WebKit und echte Geräte nicht geprüft | Abnahme |
+| Keine freigegebenen Fotos: Judo-Hauptkarte zeigt das bisherige Motiv, Klimmzug und Fähigkeiten zeigen Freisteller, Cooper und Judo-Fitnesstest in Listen das bisherige Testbild | Bildproduktion |
+| Startzeile nennt nur Datum und kurzes Urteil, Betrag und Bezug stehen aufgeklappt (Designprüfung 001); Prüffälle `design-reste` und `coach-mobil` entsprechend angepasst | Abnahme bestätigt |

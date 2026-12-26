@@ -132,6 +132,7 @@ test.describe('Bibliothek in acht Sprachen: Bildschirm', () => {
     await page.goto(`/plan/uebungen/${e.id}`, { waitUntil: 'domcontentloaded' })
     const detail = page.getByTestId('exercise-detail')
     await expect(detail.getByRole('heading', { level: 1 })).toHaveText(en('exercises', e.name))
+    await page.getByTestId('ex-steps-toggle').click()
     await expect(page.getByTestId('ex-steps')).toContainText(en(`texts_${e.category}`, x.steps[0]))
     await expect(page.getByTestId('ex-steps')).not.toContainText(x.steps[0])
     await expect(page.getByTestId('ex-transfer')).toContainText(en(`texts_${e.category}`, x.transfer).slice(0, 60))
@@ -144,7 +145,7 @@ test.describe('Bibliothek in acht Sprachen: Bildschirm', () => {
     const plan = index.plans.find((p) => p.plan_id === 'PLN_RUN5K_BASE_8W')!
     const w1 = weeksOf(plan.plan_id)[0]
     await page.goto(`/plan/programme/${plan.plan_id}`, { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('prog-hero')).toContainText(en('index', plan.title))
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(en('index', plan.title))
     await expect(page.getByTestId('prog-session-0')).toContainText(en('plans', w1.sessions[0].name))
     await expect(page.getByTestId('prog-session-0')).not.toContainText(w1.sessions[0].name)
     await page.getByTestId('prog-background').locator('summary').click()

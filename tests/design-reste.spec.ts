@@ -73,8 +73,10 @@ test('Bezug: Einseiter', async ({ page }) => {
   await open(page, '/einseiter', SIX())
   await expect(page.locator('.report-sheet section').last().locator('tbody tr').first().locator('td').last()).toContainText(AGAINST)
 })
-test('Bezug: Start nennt ihn ohne Aufklappen', async ({ page }) => {
+// Die Startzeile nennt seit der Designprüfung 001 keinen Betrag mehr; wo er steht, steht der Bezug dabei.
+test('Bezug: Start nennt ihn zusammen mit dem Betrag', async ({ page }) => {
   await open(page, '/', SIX())
+  await page.getByTestId('change-grip_strength-toggle').click()
   await expect(page.getByTestId('change-base-grip_strength')).toBeVisible()
   await expect(page.getByTestId('change-base-grip_strength')).toHaveText(AGAINST)
 })

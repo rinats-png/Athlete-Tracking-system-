@@ -151,11 +151,11 @@ test.describe('Im Bildschirm', () => {
     await expect(page.getByTestId('set-e1rm').nth(1)).toContainText('e1RM 110,7 kg')
 
     await page.getByRole('button', { name: 'Einheit speichern' }).click()
-    await expect(page.getByText('2 Sätze')).toBeVisible()
+    await expect(page.getByTestId('training-list').getByText('2 Sätze')).toBeVisible()
     await expect(page.getByText(/1\.377 kg·Wdh/)).toBeVisible()
 
     await page.reload({ waitUntil: 'domcontentloaded' })
-    await expect(page.getByText('2 Sätze')).toBeVisible()
+    await expect(page.getByTestId('training-list').getByText('2 Sätze')).toBeVisible()
   })
 
   test('Dauer und Anstrengung fliessen als Einheit ins Tagebuch', async ({ page }) => {

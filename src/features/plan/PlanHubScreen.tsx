@@ -27,6 +27,12 @@ import { cn } from '@/lib/utils'
 import { QuickStarts } from '@/features/today/QuickStarts'
 import { TrainingHero } from './TrainingHero'
 import { PlanChoice } from './PlanChoice'
+import { PlanWays } from './design17'
+import { PhotoTile } from '@/components/ui/PhotoHero'
+import { IconTile } from '@/components/ui/Row'
+import { motivFuer } from '@/data/motive'
+import { openQuickTimer } from '@/lib/quickTimer'
+import { Camera, Hourglass } from 'lucide-react'
 import { PlanLockedNotice } from './PlanLockedNotice'
 import { WithheldPlanNote } from '@/features/plan/WithheldPlanNote'
 import { lockedPlan, openPlan } from '@/domain/selfMadePlan'
@@ -80,9 +86,12 @@ export function PlanHubScreen() {
   const weekday = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'short', timeZone: 'UTC' })
   const retestName = block?.retestMetrics[0] ? pick(getTest(block.retestMetrics[0])?.name, locale) ?? block.retestMetrics[0] : null
 
+  // Ansicht 027: ohne Plan stehen freie Einheit, Lauf, Runden, Wege und Bibliothek vorn.
+  const unplanned = !block && !locked
+
   return (
     <div data-testid="plan-hub">
-      <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('planHub.title')} intro={competition ? t('planHub.competition', { name: competition.name || t('planHub.competitionUnnamed') }) : undefined} />
+      <ScreenHeader eyebrow={t('tr17.devEyebrow')} title={t('tr17.devTitle')} intro={competition ? t('planHub.competition', { name: competition.name || t('planHub.competitionUnnamed') }) : undefined} />
 
       {/* Annehmen hiesse in `off` die Regeln verwerfen: Angebote bleiben unangetastet liegen. */}
       {!off && <PlanOffersPanel />}
@@ -99,12 +108,12 @@ export function PlanHubScreen() {
             <TrainingHero
               testId="hub-start-card"
               to={todays ? '/plan/heute?auto=1' : '/plan/start'}
-              go={todays ? t('planHub.start') : t('quickStart.start')}
+              go={todays ? t('planHub.start') : unplanned ? t('tr17.startUnit') : t('quickStart.start')}
               goTestId={todays ? 'hub-go' : 'hub-start-training'}
               goInnerTestId={todays ? undefined : 'hub-go'}
-              chip={todays ? t('planHub.today') : doneToday ? `${t('planHub.today')} · ${t('cal.done')}` : block ? t('planHub.todayNone') : t('quickStart.freeLabel')}
-              title={todays ? sessionName(todays, t) : t('quickStart.freeTitle')}
-              sub={todays && typeof view?.week === 'number' && block ? t('planHub.weekOf', { week: view.week, weeks: block.weeks, phase: t(`plan.phase.${block.phase}`) }) : undefined}
+              chip={todays ? t('planHub.today') : doneToday ? `${t('planHub.today')} · ${t('cal.done')}` : block ? t('planHub.todayNone') : t('tr17.noPlanChip')}
+              title={todays ? sessionName(todays, t) : unplanned ? t('tr17.freeTitle') : t('quickStart.freeTitle')}
+              sub={todays && typeof view?.week === 'number' && block ? t('planHub.weekOf', { week: view.week, weeks: block.weeks, phase: t(`plan.phase.${block.phase}`) }) : unplanned ? t('tr17.freeSub') : undefined}
             />
             {todays && (
               <Link to="/plan/start" data-testid="hub-start-training" className="mt-1 flex min-h-11 items-center justify-center text-[14px] font-semibold text-ink-secondary underline underline-offset-4">
@@ -114,7 +123,14 @@ export function PlanHubScreen() {
           </div>
         )
       })()}
-      <QuickStarts tiles className="mb-5" />
+      {unplanned ? (
+        <div className="mb-5 grid grid-cols-2 gap-3" data-testid="quick-starts">
+          <PhotoTile to="/plan/lauf" testId="quick-run" motiv={motivFuer({ sport: 'run_5k_discipline', ansicht: 'kachel' })} title={t('tr17.run')} />
+          <PhotoTile to="/plan/uhr" testId="quick-clock" motiv={motivFuer({ sport: 'boxing', ansicht: 'kachel' })} title={t('tr17.roundTimer')} />
+        </div>
+      ) : (
+        <QuickStarts tiles className="mb-5" />
+      )}
 
       {locked && <PlanLockedNotice block={locked} />}
 
@@ -206,34 +222,28 @@ export function PlanHubScreen() {
 
       <div className="min-w-0">
       {/* Ohne Plan zuerst die Wege zu einem Plan — flach auf dem Grund, keine leere Karte. */}
-      {!block && !locked && (
-        <RowGroup
-          flat
-          testId="hub-empty"
-          title={t('planHub.empty.title')}
-          action={<InfoNote text={t(off ? 'planOff.emptyBody' : 'planHub.empty.body')} title={t('planHub.empty.title')} />}
-        >
-          {off ? (
-            <Row to="/plan/eigen" testId="hub-build" lead={<RowThumb><PenLine aria-hidden /></RowThumb>} title={t('planOff.build')} />
-          ) : (
-            <>
-              <Row to="/plan/programme" testId="hub-ready" lead={<RowThumb><BookOpen aria-hidden /></RowThumb>} title={t('planHub.empty.ready')} />
-              <Row to="/plan/waehlen" testId="hub-choose" lead={<RowThumb><Route aria-hidden /></RowThumb>} title={t(adviceMode() === 'off' ? 'planWay.title' : 'planHub.empty.otherWays')} />
-            </>
-          )}
-        </RowGroup>
+      {unplanned && (
+        <div data-testid="hub-empty" className="mb-5">
+          <PlanWays title={t('tr17.planning')} readyId="hub-ready" ownId="hub-build" action={<InfoNote text={t(off ? 'planOff.emptyBody' : 'planHub.empty.body')} title={t('tr17.planning')} />}>
+            {!off && <Row to="/plan/waehlen" testId="hub-choose" lead={<RowThumb><Route aria-hidden /></RowThumb>} title={t(adviceMode() === 'off' ? 'planWay.title' : 'planHub.empty.otherWays')} />}
+          </PlanWays>
+        </div>
       )}
       {/* Pläne, Kalender, Übungen. Was oben schon als Weg steht, fehlt hier. */}
       <nav className="mb-6" aria-label={t('planHub.more')} data-testid="hub-links">
-        <RowGroup flat>
-          {(block || locked) && !off && <Row to="/plan/programme" testId="hub-to-programs" lead={<RowThumb><BookOpen aria-hidden /></RowThumb>} title={t('prog.title')} />}
-          {(block || locked) && <Row to="/plan/eigen" testId="hub-to-own" lead={<RowThumb><PenLine aria-hidden /></RowThumb>} title={t('look.hub.own')} />}
-          <Row to="/plan/kalender" testId="hub-to-calendar" lead={<RowThumb><CalendarDays aria-hidden /></RowThumb>} title={t('cal.link')} />
-          <Row to="/plan/uebungen" testId="hub-to-exercises" lead={<RowThumb><Dumbbell aria-hidden /></RowThumb>} title={t('look.hub.exercises')} />
+        <RowGroup flat title={unplanned ? t('tr17.library') : undefined}>
+          {!unplanned && !off && <Row to="/plan/programme" testId="hub-to-programs" lead={<RowThumb><BookOpen aria-hidden /></RowThumb>} title={t('prog.title')} />}
+          {!unplanned && <Row to="/plan/eigen" testId="hub-to-own" lead={<RowThumb><PenLine aria-hidden /></RowThumb>} title={t('look.hub.own')} />}
+          {!unplanned && <Row to="/plan/kalender" testId="hub-to-calendar" lead={<RowThumb><CalendarDays aria-hidden /></RowThumb>} title={t('cal.link')} />}
+          <Row to="/plan/uebungen" testId="hub-to-exercises" lead={<IconTile><Dumbbell aria-hidden /></IconTile>} title={t('tr17.exercises')} sub={t('tr17.exercisesSub')} />
         </RowGroup>
       </nav>
       {/* Weitere Wege als ruhige Zeilen. */}
       <RowGroup flat title={t('planHub.more')} testId="hub-shortcuts">
+        {unplanned && <Row to="/plan/kalender" testId="hub-to-calendar" lead={<RowThumb><CalendarDays aria-hidden /></RowThumb>} title={t('cal.link')} />}
+        {unplanned && <Row to="/plan/frei/neu" testId="quick-strength" lead={<RowThumb><Dumbbell aria-hidden /></RowThumb>} title={t('quickStart.strength')} />}
+        {unplanned && <Row to="/plan/kamera" testId="quick-camera" lead={<RowThumb><Camera aria-hidden /></RowThumb>} title={t('quickStart.camera')} />}
+        {unplanned && <Row onClick={openQuickTimer} testId="quick-timer" lead={<RowThumb><Hourglass aria-hidden /></RowThumb>} title={t('quickStart.timer')} />}
         {!off && <Row to="/plan/entwicklung" testId="hub-to-development" lead={<RowThumb><TrendingUp aria-hidden /></RowThumb>} title={t('dev.link')} />}
         {!off && <Row to="/plan/hantelweg" testId="hub-to-bar-path" lead={<RowThumb><Video aria-hidden /></RowThumb>} title={t('barPath.entry')} sub={t('barPath.entrySub')} />}
         {/* Sprung per Kamera: experimentell, nur im Vorschaubau (R12.12) */}

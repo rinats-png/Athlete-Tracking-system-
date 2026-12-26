@@ -22,6 +22,11 @@ import { CoachRecommendation } from '@/features/plan/CoachRecommendation'
 import { PlanAlternatives } from '@/features/plan/PlanAlternatives'
 import { focusDimension, openDimensions } from '@/domain/coachRecommend'
 import { ratingContextOf } from '@/domain/referenceSelection'
+import { ClipboardCheck } from 'lucide-react'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { InfoCard } from '@/features/shared/InfoCard'
+import { motivFuer } from '@/data/motive'
+import { PlanWays } from './design17'
 
 /**
  * Bewertungstor und Leistungsprofil vor dem Planvorschlag (Trainingsbereich Etappe 6).
@@ -59,9 +64,16 @@ export function PlanGateScreen() {
       <PlanAlternatives mode={mode} gap={null} />
     </>
   )
+  // Ansicht 034: ohne berechenbaren oder passenden Plan führt der Weg zur Auswahl.
   if (!discipline || (!supported && !hasLibrary)) return (
     <>
-      <EmptyState title={t('gate.title')} body={discipline ? t('gate.alt.noPlan', { sport }) : t('plan.noDiscipline')} />
+      <div data-testid="gate-choose" className="mb-4">
+        <ScreenHeader eyebrow={t('tr17.planEyebrow')} title={t('tr17.chooseTitle')} />
+        <PhotoHero short to="/plan/programme" motiv={motivFuer({ bereich: 'strength', ansicht: 'held' })} chip={t('tr17.yourTraining')} title={t('tr17.readyOrOwn')} />
+        <PlanWays className="mt-4" />
+        <InfoCard title={t('tr17.beforeStart')} icon={<ClipboardCheck aria-hidden />} className="mt-3">{t('tr17.beforeStartBody')}</InfoCard>
+        <p className="mt-3 text-[13px] text-ink-secondary">{discipline ? t('gate.alt.noPlan', { sport }) : t('plan.noDiscipline')}</p>
+      </div>
       <PlanAlternatives mode={mode} gap={focusDimension(gap, null, mode)} proven={gap.ranked.some((r) => r.open && r.dimension === focusDimension(gap, null, mode))} several={openDimensions(gap, mode).length > 1} />
     </>
   )

@@ -22,6 +22,10 @@ import { MethodField } from '@/features/shared/MethodField'
 import { methodChoicesFor, protocolSpecFor, protocolVersionFor } from '@/data/protocolTexts'
 import { ProcedurePanel, SafetyNotice } from './ProcedurePanel'
 import { ownSummary, PreparationPanel } from './PreparationPanel'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { motivFuer } from '@/data/motive'
+import { timeSummary } from './timeText'
+import { timeNeeded } from '@/domain/testPreparation'
 import { needsEffortConfirmation } from './preparation'
 import { aggregateAttempts, attemptContextFor, defaultSelectionFor } from '@/domain/assessment'
 import { hasStageLevel } from '@/domain/testModel'
@@ -44,10 +48,7 @@ import type { StoredResult } from '@/lib/store/localStore'
 import type { AttemptSelection, ProtocolInfo, ValidatedContext } from '@/lib/store/schema'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
-import { testImageUrl } from '@/data/testImages'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { CoverImage } from '@/components/ui/CoverImage'
-import { NEUTRAL_IMAGE } from '@/data/exerciseImages'
 import { Fold } from './Fold'
 import { Sheet } from '@/components/ui/Sheet'
 import { ReactionRunner } from './ReactionRunner'
@@ -293,8 +294,8 @@ function TestRun({ onLeave }: { onLeave: () => void }) {
     )
   }
 
-  const image = testImageUrl(test.slug)
   const gated = needsEffortConfirmation(test)
+  const time = timeNeeded(test.slug)
   const effortKey = `${slug}:${activeAthleteId}`
   const locked = gated && confirmedFor !== effortKey
 
@@ -425,14 +426,18 @@ function TestRun({ onLeave }: { onLeave: () => void }) {
         </p>
       )}
 
-      <ScreenHeader eyebrow={t(`dimensions.${test.dimension}`)} title={pick(test.name, locale) ?? test.slug} intro={ownSummary(test, locale)} />
+      <ScreenHeader eyebrow={[t(`dimensions.${test.dimension}`), pick(test.equipment, locale)].filter((x) => x && x.length < 32).join(' / ')} title={pick(test.name, locale) ?? test.slug} intro={ownSummary(test, locale)} />
 
-      {/* Das Testbild als ruhige Fläche; Material und Ablauf stehen darunter. */}
-      {image && image !== NEUTRAL_IMAGE && (
-        <div className="photo-card photo-card--plain mb-3 aspect-[350/140] w-full lg:aspect-[350/70]" data-testid="test-run-hero">
-          <CoverImage src={image} className="photo-card__img" lazy={false} />
-        </div>
-      )}
+      <PhotoHero
+        short
+        className="mb-3 lg:max-w-3xl"
+        testId="test-run-hero"
+        motiv={motivFuer({ bewegung: test.slug, ansicht: 'held' })}
+        motivName={pick(test.name, locale)}
+        chip={time?.total ? timeSummary(time, t) : undefined}
+        // Ohne Geräteangabe in Klammern: sie steht in der Kennung und im Titel.
+        title={t('messen.measureTitle', { test: pick(test.name, locale)?.replace(/\s*\([^)]*\)$/, '') })}
+      />
 
       <div className="grid items-start gap-3 lg:grid-cols-5 [&>*]:min-w-0">
         <div className="space-y-3 lg:col-span-3" data-testid="preparation">

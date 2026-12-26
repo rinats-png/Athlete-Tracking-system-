@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ChangePill } from '@/components/charts/ChangePill'
 import { Panel } from '@/components/ui/Panel'
 import { heldChange } from '@/domain/change'
 import { gapKey } from '@/domain/gapKey'
@@ -73,6 +74,7 @@ export function ProgressPanel({ progress, test, coloured, context, latest, child
         {(change ?? fmt(current)).replace(/\u00a0/g, ' ')}
       </p>
       <p className="mt-1 text-[13px] text-ink-muted">{change ? t('change.firstToLast') : currentLabel}</p>
+      {judged && <p className="mt-1"><ChangePill slug={slug} diff={judged.difference} near={baseline.score as number} locale={locale} units={units} reference={t('result.refFirst')} /></p>}
       {held && <p className="mt-1 text-[13px] text-ink-secondary" data-testid="history-held">{heldText(slug, held, t, locale)}</p>}
       <DirectionNote slug={slug} />
 

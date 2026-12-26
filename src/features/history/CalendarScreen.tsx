@@ -1,20 +1,18 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react'
-import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { ChevronLeft, ChevronRight, Plus } from 'lucide-react'
+import { Panel } from '@/components/ui/Panel'
+import { RowGroup } from '@/components/ui/Row'
+import { TestValueRow } from '@/features/shared/TestRows'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { monthCalendar } from '@/domain/calendar'
-import { getTest } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
-import { formatResultValue } from '@/lib/resultView'
-import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { cn } from '@/lib/utils'
-import { pick } from '@/i18n/pick'
 
 /** Kalender (Konzept §23): wann getestet wurde, was, und was fällig ist. */
 export function CalendarScreen() {
@@ -23,7 +21,7 @@ export function CalendarScreen() {
   const { data } = useAppData()
   const today = new Date()
   const [cursor, setCursor] = useState({ year: today.getFullYear(), month: today.getMonth() + 1 })
-  const [selectedDay, setSelectedDay] = useState<string | null>(null)
+  const [selectedDay, setSelectedDay] = useState<string | null>(() => `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`)
   const settings = reminderSettingsOf(data.profile)
   const month = useMemo(
     () => monthCalendar(cursor.year, cursor.month, data.results, data.assessments, settings, today),
@@ -42,31 +40,26 @@ export function CalendarScreen() {
   const day = selectedDay ? month.weeks.flat().find((d) => d.date === selectedDay) : null
   const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
 
+  const toToday = () => {
+    setCursor({ year: today.getFullYear(), month: today.getMonth() + 1 })
+    setSelectedDay(todayKey)
+  }
+
   return (
     <>
-      <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
-        <Link to="/verlauf">
-          <ArrowLeft size={14} aria-hidden />
-          {t('nav.history')}
-        </Link>
-      </Button>
       <ScreenHeader eyebrow={t('calendar.eyebrow')} title={t('calendar.title')} />
 
-      <Panel className="max-w-2xl max-[359px]:-mx-3.5">
-        <PanelHeader
-          title={monthLabel}
-          action={
-            <span className="flex gap-1">
-              <Button variant="ghost" size="icon" aria-label={t('calendar.prev')} onClick={() => shift(-1)}>
-                <ChevronLeft size={16} aria-hidden />
-              </Button>
-              <Button variant="ghost" size="icon" aria-label={t('calendar.next')} onClick={() => shift(1)}>
-                <ChevronRight size={16} aria-hidden />
-              </Button>
-            </span>
-          }
-        />
-        <div className="grid grid-cols-7 border-b border-line text-center">
+      <Panel className="max-w-2xl px-2 py-2 max-[359px]:-mx-3.5 max-[359px]:px-0">
+        <div className="flex items-center justify-between gap-2">
+          <Button variant="ghost" size="icon" aria-label={t('calendar.prev')} onClick={() => shift(-1)}>
+            <ChevronLeft size={18} aria-hidden />
+          </Button>
+          <h2 className="text-center text-[15px] font-bold">{monthLabel}</h2>
+          <Button variant="ghost" size="icon" aria-label={t('calendar.next')} onClick={() => shift(1)}>
+            <ChevronRight size={18} aria-hidden />
+          </Button>
+        </div>
+        <div className="grid grid-cols-7 text-center">
           {weekdays.map((w) => (
             <span key={w} className="label-tag py-1.5">{w}</span>
           ))}
@@ -79,16 +72,12 @@ export function CalendarScreen() {
                 type="button"
                 onClick={() => setSelectedDay(d.date)}
                 aria-pressed={selectedDay === d.date}
+                aria-current={d.date === todayKey ? 'date' : undefined}
                 aria-label={`${formatDate(d.date, locale)}: ${d.results.length} ${t('calendar.results')}, ${d.due.length} ${t('calendar.due')}`}
-                className={cn(
-                  'flex min-h-12 flex-col items-center justify-start gap-1 border-b border-r border-line py-1 text-[13px]',
-                  !d.inMonth && 'text-ink-muted',
-                  d.date === todayKey && 'font-semibold',
-                  selectedDay === d.date && 'bg-accent-quiet',
-                )}
+                className={cn('flex min-h-11 flex-col items-center justify-center gap-0.5 text-[13px]', !d.inMonth && 'invisible', d.date === todayKey && 'font-bold')}
               >
-                <span className="readout">{Number(d.date.slice(8))}</span>
-                <span className="flex gap-0.5">
+                <span className={cn('readout grid min-h-7 min-w-7 place-items-center rounded-pill px-1', selectedDay === d.date && 'bg-[var(--k-deep)] text-white forced-colors:border')}>{Number(d.date.slice(8))}</span>
+                <span className="flex h-1.5 gap-0.5">
                   {d.results.length > 0 && <span className="size-1.5 rounded-full bg-[var(--series-1)]" aria-hidden />}
                   {d.due.length > 0 && <span className="size-1.5 rounded-full bg-warning" aria-hidden />}
                 </span>
@@ -96,39 +85,35 @@ export function CalendarScreen() {
             ))}
           </div>
         ))}
-        <p className="flex gap-4 px-4 py-2 text-[12px] text-ink-muted">
-          <span><span className="mr-1 inline-block size-1.5 rounded-full bg-[var(--series-1)]" aria-hidden />{t('calendar.legendResult')}</span>
-          <span><span className="mr-1 inline-block size-1.5 rounded-full bg-warning" aria-hidden />{t('calendar.legendDue')}</span>
-        </p>
       </Panel>
 
       {day && (
-        <Panel className="mt-4 max-w-2xl">
-          <PanelHeader title={formatDate(day.date, locale)} />
+        <section className="mt-4 max-w-2xl">
+          <div className="mb-[11px] flex flex-wrap items-baseline justify-between gap-x-3 px-px">
+            <h2 className="section-title">{new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(new Date(`${day.date}T12:00:00`))}</h2>
+            <button type="button" onClick={toToday} className="min-h-11 text-[14px] font-bold text-accent-text">{t('calendar.today')}</button>
+          </div>
           {day.results.length === 0 && day.due.length === 0 ? (
-            <p className="px-4 py-3 text-[13px] text-ink-secondary">{t('calendar.dayEmpty')}</p>
+            <Panel><p className="px-4 py-3 text-[13px] text-ink-secondary">{t('calendar.dayEmpty')}</p></Panel>
           ) : (
-            <ul className="divide-y divide-line">
-              {day.results.map((r) => (
-                <li key={r.id}>
-                  <Link to={`/ergebnis/${r.id}`} className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-accent-quiet">
-                    <span className="text-[14px]">{pick(getTest(r.testSlug)?.name, locale) ?? r.testSlug}</span>
-                    <span className="readout text-right">{formatResultValue(r, locale)}<OutdatedMark result={r} /></span>
-                  </Link>
-                </li>
-              ))}
-              {day.due.map((slug) => (
-                <li key={slug}>
-                  <Link to={`/tests/${slug}`} className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-accent-quiet">
-                    <span className="text-[14px]">{pick(getTest(slug)?.name, locale) ?? slug}</span>
-                    <span className="label-tag !text-warning">{t('calendar.due')}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <RowGroup>
+              {day.results.map((r) => <TestValueRow key={r.id} slug={r.testSlug} result={r} />)}
+              {day.due.map((slug) => <TestValueRow key={slug} slug={slug} to={`/tests/${slug}`} detail={t('calendar.due')} />)}
+            </RowGroup>
           )}
-        </Panel>
+        </section>
       )}
+
+      <Button asChild variant="secondary" size="lg" className="mt-3 w-full max-w-2xl">
+        <Link to="/tagebuch">
+          {t('v17.addEntry')}
+          <Plus size={18} aria-hidden />
+        </Link>
+      </Button>
+      <p className="mt-3 flex flex-wrap gap-4 text-[12px] text-ink-muted">
+        <span><span className="mr-1 inline-block size-1.5 rounded-full bg-[var(--series-1)]" aria-hidden />{t('calendar.legendResult')}</span>
+        <span><span className="mr-1 inline-block size-1.5 rounded-full bg-warning" aria-hidden />{t('calendar.legendDue')}</span>
+      </p>
     </>
   )
 }

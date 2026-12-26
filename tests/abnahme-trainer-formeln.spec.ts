@@ -55,7 +55,7 @@ async function team(page: Page, sprache = 'de') {
 async function wechsle(page: Page, name: string) {
   const wahl = page.locator('header button[aria-haspopup=listbox]')
   await wahl.click()
-  await page.locator('header').getByRole('option', { name: new RegExp(name) }).click()
+  await page.getByTestId('athlete-sheet').getByRole('option', { name: new RegExp(name) }).click()
   await expect(wahl).toContainText(name)
 }
 const haupt = (page: Page) => page.locator('main')
@@ -130,7 +130,7 @@ test('Wochenbericht: kein Vergleich mit lückenhaften Vorwochen, wie auf «Belas
 })
 
 /** Bildschirme, die mehrere Personen nebeneinander zeigen. */
-const GRUPPE = [['/trainer', 'Berta'], ['/trainer/heatmap', 'Berta'], ['/trainer/vergleich', 'Berta'], ['/trainer/gruppenbericht', 'Judo'], ['/trainer/wochenbericht', 'Berta'], ['/', 'Teamstatus']]
+const GRUPPE = [['/trainer', 'Berta'], ['/trainer/heatmap', 'Berta'], ['/trainer/vergleich', 'Berta'], ['/trainer/gruppenbericht', 'Judo'], ['/trainer/wochenbericht', 'Berta'], ['/', 'Messstand']]
 for (const [pfad, marke] of GRUPPE) {
   test(`Gruppe ${pfad}: der alte Zirkelwert erscheint nicht`, async ({ page }) => {
     await team(page)

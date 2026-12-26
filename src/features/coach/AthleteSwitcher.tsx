@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Check, ChevronDown, LayoutList, Plus, Users } from 'lucide-react'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { Sheet } from '@/components/ui/Sheet'
 import { cn } from '@/lib/utils'
 
 /**
@@ -49,88 +50,66 @@ export function AthleteSwitcher() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="listbox"
-        className="flex min-h-11 w-full min-w-11 max-w-[46vw] items-center gap-1.5 rounded-pill header-orb pr-3 pl-1.5 max-[359px]:px-2 text-[13px] font-semibold sm:max-w-none"
+        title={active ? label(active) : undefined}
+        className="flex min-h-11 w-full min-w-11 max-w-[46vw] items-center gap-1.5 rounded-pill header-orb pr-2 pl-0.5 max-[359px]:px-1.5 text-[13px] font-semibold sm:max-w-none"
       >
         {/* Kürzel wie im Profilkreis; kein <span>, der Name bleibt der einzige. */}
-        <i aria-hidden className="grid size-[2.6em] shrink-0 place-items-center rounded-pill bg-[var(--k-deep)] text-[11.5px] font-bold text-[var(--k-deep-ink)] not-italic max-[359px]:hidden">
+        <i aria-hidden className="grid size-[32px] shrink-0 place-items-center rounded-pill bg-[var(--k-deep)] text-[11px] font-bold text-[var(--k-deep-ink)] not-italic max-[359px]:hidden">
           {initials(active ? label(active) : '') || <Users size={14} />}
         </i>
-        <span className="min-w-0 text-left leading-tight">
+        <span className="min-w-0 text-left leading-[1.2]">
           <PersonName name={active ? label(active) : t('coach.unnamed')} clip />
         </span>
         <ChevronDown size={14} className="shrink-0 text-ink-muted" aria-hidden />
       </button>
 
-      {open && (
-        <>
-          {/* Klick daneben schliesst — ohne Fokusfalle, die Tastaturnutzer
-              einsperrt. */}
-          <button
-            type="button"
-            aria-label={t('actions.close')}
-            className="fixed inset-0 z-30 cursor-default"
-            onClick={close}
-          />
-          <div className="absolute right-0 z-40 mt-1 flex max-h-[60vh] w-64 max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-[var(--radius-md)] border border-line bg-surface-raised shadow-elev-3">
-          <RosterFilter filter={filter} className="border-b border-line p-2" />
-          <ul role="listbox" aria-label={t('coach.athletes')} className="min-h-0 overflow-y-auto">
-            {filter.filtered.map((athlete) => (
-              <li key={athlete.id}>
-                <button
-                  type="button"
-                  role="option"
-                  aria-selected={athlete.id === activeAthleteId}
-                  onClick={() => {
-                    switchAthlete(athlete.id)
-                    close()
-                  }}
-                  className={cn(
-                    'flex min-h-11 w-full items-center gap-2 px-3 text-left text-[14px] transition-colors hover:bg-surface-sunken',
-                    athlete.id === activeAthleteId && 'bg-accent/10',
-                  )}
-                >
-                  <Check
-                    size={14}
-                    aria-hidden
-                    className={cn(
-                      'shrink-0',
-                      athlete.id === activeAthleteId ? 'text-accent-text' : 'invisible',
-                    )}
-                  />
-                  <span className="min-w-0 flex-1 py-1.5 [overflow-wrap:anywhere]"><PersonName name={label(athlete)} /></span>
-                  <span className="shrink-0 text-[12px] text-ink-muted tabular-nums">
-                    {athlete.results.length}
-                  </span>
-                </button>
-              </li>
-            ))}
-            <li className="border-t border-line">
-              <Link
-                to="/trainer"
-                onClick={close}
-                className="flex min-h-11 w-full items-center gap-2 px-3 text-left text-[14px] transition-colors hover:bg-surface-sunken"
-              >
-                <LayoutList size={14} className="shrink-0" aria-hidden />
-                {t('coachDash.title')}
-              </Link>
-            </li>
-            <li className="border-t border-line">
+      {/*
+        Die Auswahl ist ein Blatt: es passt bei jeder Schriftgrösse und Breite in den
+        Bildschirm, rollt als Ganzes, schliesst mit Escape und gibt den Fokus zurück.
+      */}
+      <Sheet open={open} onClose={close} title={t('coach.athletes')} testId="athlete-sheet">
+        <RosterFilter filter={filter} className="sticky top-0 z-10 bg-surface py-2" />
+        <ul role="listbox" aria-label={t('coach.athletes')}>
+          {filter.filtered.map((athlete) => (
+            <li key={athlete.id} role="presentation">
               <button
                 type="button"
+                role="option"
+                aria-selected={athlete.id === activeAthleteId}
                 onClick={() => {
-                  addAthlete('')
+                  switchAthlete(athlete.id)
                   close()
                 }}
-                className="flex min-h-11 w-full items-center gap-2 px-3 text-left text-[14px] transition-colors hover:bg-surface-sunken"
+                className={cn(
+                  'flex min-h-12 w-full items-center gap-2 rounded-[14px] px-2 text-left text-[0.9375rem] transition-colors hover:bg-surface-sunken',
+                  athlete.id === activeAthleteId && 'bg-accent/10 font-semibold',
+                )}
               >
-                <Plus size={14} className="shrink-0" aria-hidden />
-                {t('coach.addAthlete')}
+                <Check size={16} aria-hidden className={cn('shrink-0', athlete.id === activeAthleteId ? 'text-accent-text' : 'invisible')} />
+                <span className="min-w-0 flex-1 py-1.5 [overflow-wrap:anywhere]"><PersonName name={label(athlete)} /></span>
+                <span className="shrink-0 text-[0.75rem] text-ink-muted tabular-nums">{athlete.results.length}</span>
               </button>
             </li>
-          </ul>
-          </div>
-        </>
-      )}
+          ))}
+        </ul>
+        <div className="mt-2 border-t border-line pt-1">
+          <Link to="/trainer" onClick={close} className="flex min-h-12 w-full items-center gap-2 px-2 text-left text-[0.9375rem]">
+            <LayoutList size={16} className="shrink-0" aria-hidden />
+            {t('coachDash.title')}
+          </Link>
+          <button
+            type="button"
+            onClick={() => {
+              addAthlete('')
+              close()
+            }}
+            className="flex min-h-12 w-full items-center gap-2 px-2 text-left text-[0.9375rem]"
+          >
+            <Plus size={16} className="shrink-0" aria-hidden />
+            {t('coach.addAthlete')}
+          </button>
+        </div>
+      </Sheet>
     </div>
   )
 }

@@ -39,7 +39,10 @@ export function TestCard({
   reason,
   asOf = new Date(),
   className,
+  compact = false,
 }: {
+  /** Schmale Zeile des Entwurfs: Status, letztes Ergebnis, Start; Kategorie, Art und Evidenz stehen auf der Testseite. */
+  compact?: boolean
   slug: string
   results: StoredResult[]
   context: RatingContext
@@ -84,8 +87,7 @@ export function TestCard({
           >
             {t(`testCard.status.${status}`)}
           </span>
-          {' '}
-          {`·\u00a0${t(`categories.${test.category}`)} ·\u00a0${t(`testCard.mode.${model.mode}`)}`}
+          {!compact && <>{' '}{`·\u00a0${t(`categories.${test.category}`)} ·\u00a0${t(`testCard.mode.${model.mode}`)}`}</>}
         </p>
         {reason && <p className="mt-0.5 text-[13px] leading-snug text-ink-secondary">{reason}</p>}
         {latest && (
@@ -95,13 +97,17 @@ export function TestCard({
             <OutdatedMark result={latest} />
           </p>
         )}
-        <p className="flex flex-wrap items-center gap-x-1.5 text-[12px] leading-snug text-ink-muted">
-          {rating?.level && <RatingWord level={rating.level} />}
-          <span>
-            {rating?.level && '·\u00a0'}
-            {model.evidence.quality ? t('testCard.evidence', { quality: model.evidence.quality }) : t('testCard.noEvidence')}
-          </span>
-        </p>
+        {(!compact || rating?.level) && (
+          <p className="flex flex-wrap items-center gap-x-1.5 text-[12px] leading-snug text-ink-muted">
+            {rating?.level && <RatingWord level={rating.level} />}
+            {!compact && (
+              <span>
+                {rating?.level && '·\u00a0'}
+                {model.evidence.quality ? t('testCard.evidence', { quality: model.evidence.quality }) : t('testCard.noEvidence')}
+              </span>
+            )}
+          </p>
+        )}
         {latest && rating?.level && <Suspense fallback={null}><RuleStatusNote result={latest} context={context} /></Suspense>}
       </Link>
       <Link

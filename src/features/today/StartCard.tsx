@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { SportHero } from '@/components/ui/SportHero'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { motivFuer } from '@/data/motive'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { disciplineById } from '@/data/sportProfiles'
@@ -34,7 +36,8 @@ export function StartCard({ focus, nextSlug }: Props) {
   const locale = useLocale()
   const { data } = useAppData()
   const units = data.profile.unitSystem
-  const testName = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
+  // Ohne den Zusatz in Klammern («Griffkraft (Handdynamometer)»): er steht auf der Testseite.
+  const testName = (slug: string) => (pick(getTest(slug)?.name, locale) ?? slug).replace(/\s*\([^)]*\)$/, '')
   const value = (testSlug: string, score: number) => formatResultValue({ testSlug, values: {}, score } as unknown as StoredResult, locale, units)
   // Ohne eigene Farbe: die Karte bestimmt die Schrift, die Fussnote tritt nur zurück.
   const note = (text: ReactNode) => <p className="mt-1.5 text-[12px] leading-snug text-ink-secondary">{text}</p>
@@ -144,21 +147,15 @@ export function StartCard({ focus, nextSlug }: Props) {
   }
 
   const discipline = disciplineById(data.profile.disciplineId)
+  // Das Titelbild zeigt den Test, zu dem die Karte führt.
+  const motifSlug = focus.kind === 'retest' ? focus.due.slug : focus.kind === 'goal' ? focus.slug : focus.kind === 'repeat' || focus.kind === 'comeback' || focus.kind === 'state' ? focus.result.testSlug : focus.kind === 'baseline' ? nextSlug : null
+  const motiv = motifSlug ? motivFuer({ bewegung: motifSlug, ansicht: 'held' }) : null
+  const card = { testId: 'today-measure-card', goTestId: 'today-measure-go', chip, title, sub, to, go, children }
   return (
     <div data-testid="today-measure" data-state={focus.kind}>
-      <SportHero
-        testId="today-measure-card"
-        goTestId="today-measure-go"
-        disciplineId={discipline?.id ?? null}
-        categoryId={discipline?.categoryId ?? null}
-        chip={chip}
-        title={title}
-        sub={sub}
-        to={to}
-        go={go}
-      >
-        {children}
-      </SportHero>
+      {motiv && motiv.art !== 'platzhalter'
+        ? <PhotoHero {...card} motiv={motiv} motivName={testName(motifSlug!)} />
+        : <SportHero {...card} disciplineId={discipline?.id ?? null} categoryId={discipline?.categoryId ?? null} />}
     </div>
   )
 }

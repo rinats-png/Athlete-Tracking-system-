@@ -1,5 +1,11 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Plus, Timer } from 'lucide-react'
+import { Button } from '@/components/ui/Button'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { InfoCard } from '@/features/shared/InfoCard'
+import { motivFuer } from '@/data/motive'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { StatTile } from '@/components/ui/StatTile'
@@ -26,28 +32,39 @@ export function SportAnalysisScreen() {
   const hyrox = useMemo(() => hyroxBreakdown(data.results), [data.results])
   const combat = useMemo(() => combatBreakdown(data.results), [data.results])
 
+  const [sport, setSport] = useState<'hyrox' | 'combat'>(() => (!hyrox && combat ? 'combat' : 'hyrox'))
+  const slug = sport === 'hyrox' ? 'hyrox_simulation' : 'combat_rounds'
+  const breakdown = sport === 'hyrox' ? hyrox : combat
+
   return (
     <>
-      <ScreenHeader eyebrow={t('sportAnalysis.eyebrow')} title={t('sportAnalysis.title')} intro={t('sportAnalysis.intro')} />
-      {hyrox ? <HyroxPanels b={hyrox} /> : <StartPanel slug="hyrox_simulation" title={t('sportAnalysis.hyrox.title')} body={t('sportAnalysis.hyrox.empty')} />}
-      {combat ? <CombatPanel b={combat} /> : <StartPanel slug="combat_rounds" title={t('sportAnalysis.combat.title')} body={t('sportAnalysis.combat.empty')} />}
+      <ScreenHeader eyebrow={t('v17.competitionAnalysis')} title={t('v17.sportAnalysis')} />
+      <SegmentedControl<'hyrox' | 'combat'>
+        label={t('v17.sportAnalysis')}
+        value={sport}
+        onChange={setSport}
+        className="mb-3"
+        options={[{ value: 'hyrox', label: 'HYROX' }, { value: 'combat', label: t('v17.combat') }]}
+      />
+      <PhotoHero short className="mb-3" motiv={motivFuer({ bewegung: slug, ansicht: 'held' })} chip={sport === 'hyrox' ? 'HYROX' : t('sportAnalysis.combat.title')} title={breakdown ? t('v17.latestSim') : t('v17.firstSim')} to={`/tests/${slug}`} />
+      <Button asChild variant="primary" size="lg" className="mb-4 w-full">
+        <Link to={`/tests/${slug}`}>
+          {t('v17.recordSim')}
+          <Plus size={18} aria-hidden />
+        </Link>
+      </Button>
+      <h2 className="section-title mb-[11px]">{t('v17.history')}</h2>
+      {breakdown ? (
+        sport === 'hyrox' ? <HyroxPanels b={hyrox!} /> : <CombatPanel b={combat!} />
+      ) : (
+        <InfoCard className="mb-4" testId={`start-${slug}`} icon={<Timer aria-hidden />} title={t('v17.noSim')}>
+          <p>{t('v17.noSimBody')}</p>
+          <p className="mt-2">{sport === 'hyrox' ? t('sportAnalysis.hyrox.empty') : t('sportAnalysis.combat.empty')}</p>
+        </InfoCard>
+      )}
+      <p className="mb-3 max-w-[62ch] text-[13px] leading-snug text-ink-muted">{t('sportAnalysis.intro')}</p>
       <p className="mb-6 max-w-[62ch] text-[13px] leading-snug text-ink-muted">{t('sportAnalysis.noNorms')}</p>
     </>
-  )
-}
-
-function StartPanel({ slug, title, body }: { slug: string; title: string; body: string }) {
-  const { t } = useTranslation()
-  return (
-    <Panel className="mb-4" data-testid={`start-${slug}`}>
-      <PanelHeader title={title} />
-      <div className="px-4 py-4 text-[13px] leading-relaxed text-ink-secondary">
-        <p>{body}</p>
-        <Link to={`/tests/${slug}`} className="mt-2 inline-flex min-h-11 items-center rounded-pill border border-line bg-surface-raised px-4 text-[14px] font-semibold text-ink">
-          {t('sportAnalysis.start')}
-        </Link>
-      </div>
-    </Panel>
   )
 }
 

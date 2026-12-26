@@ -4,8 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { ExternalLink } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
-import { PhotoCard } from '@/components/ui/PhotoCard'
-import { goalImage } from '@/data/visuals'
+import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { libraryPlanUsable, materializePlan, nextMonday, planFit } from '@/domain/library'
 import { readableIds } from '@/domain/readableIds'
 import { withheldReason } from '@/domain/withheldPlans'
@@ -19,11 +18,14 @@ import { useLocale } from '@/features/shared/useLocale'
 import { cn } from '@/lib/utils'
 import { SEED_TEST_TO_SLUG } from '@/data/library/testMap'
 import { useLibrary, usePlanWeeks } from './useLibrary'
-import { FitTag, UnreviewedBanner, useMySport } from './bits'
+import { FitTag, useMySport } from './bits'
 import { localDay } from '@/domain/diary'
 import { SafetyNote, SafetyTags } from './SafetyNote'
-
-const field = 'mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]'
+import { Button } from '@/components/ui/Button'
+import { TextFieldCard } from '@/components/ui/FieldCard'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { motivFuer } from '@/data/motive'
+import { DraftNote } from '@/features/plan/design17'
 
 const bounds = (r: MethodRule) =>
   Object.entries(r.dose_bounds)
@@ -80,24 +82,20 @@ export function ProgramDetailScreen() {
 
   return (
     <div data-testid="program-detail">
-      <PhotoCard image={goalImage(plan.goal)} className="mb-4 min-h-[170px] gap-1 p-4" data-testid="prog-hero">
-        <span className="label-tag">{t(`prog.goals.${plan.goal}`)}</span>
-        <h1 className="font-display text-[30px] leading-none font-semibold">{plan.title}</h1>
-        <span className="text-[14px] opacity-85">{t('prog.meta', { weeks: plan.weeks, days: plan.sessions_per_week, sessions: plan.sessionCount })}</span>
-      </PhotoCard>
-      <div className="-mt-2 mb-3"><FitTag fit={planFit(plan.goal, discipline)} sport={sport} testId="prog-fit" /></div>
-      <UnreviewedBanner />
-      <Panel float className="mb-4 border-accent" data-testid="prog-adopt">
-        <div className="space-y-3 px-4 py-4">
-          <label className="block text-[13px]"><span className="label-tag">{t('prog.start')}</span><input type="date" value={startDay} min={today} onChange={(e) => setStartDay(e.target.value || today)} className={field} data-testid="prog-start" /></label>
-          <p className="text-[12px] text-ink-secondary">{t('prog.startNote', { day: formatDate(nextMonday(startDay), locale) })}</p>
-          {replace && <p className="text-[13px]" data-testid="prog-replace-note">{t('prog.replaceNote')}</p>}
-          <button type="button" onClick={adopt} data-testid="prog-adopt-button" className="k-action min-h-11 w-full px-5 text-[14px] font-semibold">{t(active ? (replace ? 'prog.replaceConfirm' : 'prog.replaceButton') : 'prog.adoptButton')}</button>
-        </div>
-      </Panel>
+      <ScreenHeader eyebrow={t(`prog.goals.${plan.goal}`)} title={plan.title} />
+      <PhotoHero short testId="prog-hero" motiv={motivFuer({ bereich: 'strength', ansicht: 'held' })} chip={t('tpl.weeksTotal', { n: plan.weeks })} title={t('prog.meta', { weeks: plan.weeks, days: plan.sessions_per_week, sessions: plan.sessionCount })} titleAs="p" />
+      <div className="mt-2 mb-3 empty:hidden"><FitTag fit={planFit(plan.goal, discipline)} sport={sport} testId="prog-fit" /></div>
+      <DraftNote className="mb-3" testId="lib-unreviewed" />
+      <section className="space-y-3" data-testid="prog-adopt">
+        <h2 className="section-title">{t('tr17.entry')}</h2>
+        <TextFieldCard label={t('prog.start')} type="date" value={startDay} min={today} onChange={(e) => setStartDay(e.target.value || today)} data-testid="prog-start" />
+        <p className="text-[12px] text-ink-secondary">{t('prog.startNote', { day: formatDate(nextMonday(startDay), locale) })}</p>
+        {replace && <p className="text-[13px]" data-testid="prog-replace-note">{t('prog.replaceNote')}</p>}
+        <Button type="button" variant="primary" size="lg" className="w-full" onClick={adopt} data-testid="prog-adopt-button">{t(active ? (replace ? 'prog.replaceConfirm' : 'prog.replaceButton') : 'prog.adoptButton')}</Button>
+      </section>
 
       <Panel className="mt-4" data-testid="prog-weeks">
-        <PanelHeader title={t('prog.weekView')} />
+        <PanelHeader title={t('tr17.weekOverview')} subtitle={t('tr17.weeksRange', { n: plan.weeks })} />
         <div className="px-4 pb-4">
           <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label={t('prog.weekView')}>
             {weeks.map((w) => (

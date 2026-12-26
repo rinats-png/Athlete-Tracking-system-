@@ -9,7 +9,13 @@ import { useMemo } from 'react'
 import { MethodLine } from '@/features/shared/MethodMark'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, Download, Printer } from 'lucide-react'
+import { ArrowLeft, FileText, Printer, Table2, UserRound } from 'lucide-react'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { Notice } from '@/components/ui/Notice'
+import { IconTile, Row, RowGroup } from '@/components/ui/Row'
+import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { TestValueRow } from '@/features/shared/TestRows'
+import { motivFuer } from '@/data/motive'
 import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { coreSlugs, disciplineById } from '@/data/sportProfiles'
@@ -149,6 +155,8 @@ export function ReportScreen() {
   // Alter zum Datum auf dem Deckblatt: das Messdatum des Termins, sonst heute.
   const age = ageAt(data.profile.birthDate, assessment?.performedOn ?? localDay())
 
+  const exportCsv = () => downloadFile(`kydon-${assessment?.performedOn ?? localDay()}.csv`, resultsToCsv(data, locale), 'text/csv')
+
   /*
    * Laufende Nummer der Abschnitte. Sie wird bei jedem Rendern neu bei null
    * begonnen und beim Ausgeben hochgezählt — ein Abschnitt, den der Bestand
@@ -158,35 +166,43 @@ export function ReportScreen() {
 
   return (
     <div className="report mx-auto max-w-[820px]">
-      {/* Bedienleiste — im Druck ausgeblendet. */}
-      <div className="no-print mb-5 flex flex-wrap items-center gap-2">
-        <Button asChild variant="ghost" size="sm" className="-ml-2">
+      {/* Kopf des Entwurfs und Bedienung — im Druck ausgeblendet. */}
+      <div className="no-print mb-5">
+        {assessment ? (
+          <>
+            <ScreenHeader eyebrow={t('v17.dayEyebrow', { date: formatDate(assessment.performedOn, locale) })} title={t('v17.dayTitle')} />
+            <PhotoHero short className="mb-3" motiv={motivFuer({ sport: data.profile.disciplineId, ansicht: 'held' })} chip={[athlete, pick(discipline?.name, locale)].filter(Boolean).join(' · ')} title={t('v17.dayTests', { count: testsMeasured })} to={`/diagnostik/${assessment.id}`} />
+            <Button variant="primary" size="lg" className="mb-4 w-full" onClick={() => window.print()}>
+              {t('v17.printReport')}
+              <Printer size={18} aria-hidden />
+            </Button>
+            {results.length > 0 && (
+              <RowGroup className="mb-3" title={t('v17.excerpt')} action={<Link to={`/diagnostik/${assessment.id}`} className="inline-flex min-h-11 items-center text-[14px] font-bold text-accent-text">{t('v17.allN', { count: testsMeasured })}</Link>}>
+                {results.slice(-3).reverse().map((r) => <TestValueRow key={r.id} slug={r.testSlug} result={r} />)}
+              </RowGroup>
+            )}
+            <RowGroup>
+              <Row onClick={exportCsv} lead={<IconTile><Table2 aria-hidden /></IconTile>} title={t('v17.csv')} sub={t('v17.csvSub')} />
+              <Row to="/einseiter" lead={<IconTile><UserRound aria-hidden /></IconTile>} title={t('onePager.title')} />
+            </RowGroup>
+          </>
+        ) : (
+          <>
+            <ScreenHeader eyebrow={t('v17.reportEyebrow', { name: athlete })} title={t('v17.reportTitle')} />
+            <PhotoHero short className="mb-4" motiv={motivFuer({ sport: data.profile.disciplineId, ansicht: 'held' })} chip={t('v17.profile')} title={athlete} titleAs="p" sub={pick(discipline?.name, locale)} to="/performance" />
+            <RowGroup className="mb-3" title={t('v17.chooseOutput')}>
+              <Row onClick={() => window.print()} lead={<IconTile><FileText aria-hidden /></IconTile>} title={t('v17.pdf')} sub={t('v17.pdfSub')} />
+              <Row onClick={exportCsv} lead={<IconTile><Table2 aria-hidden /></IconTile>} title={t('v17.csv')} sub={t('v17.csvSub')} />
+              <Row to="/einseiter" lead={<IconTile><UserRound aria-hidden /></IconTile>} title={t('onePager.title')} />
+            </RowGroup>
+            <Notice>{t('v17.personalCheck')}</Notice>
+          </>
+        )}
+        <Button asChild variant="ghost" size="sm" className="mt-2 -ml-2">
           <Link to={assessment ? `/diagnostik/${assessment.id}` : '/analyse'}>
             <ArrowLeft size={14} aria-hidden />
             {t('actions.back')}
           </Link>
-        </Button>
-        <span className="flex-1" />
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() =>
-            downloadFile(
-              `kydon-${assessment?.performedOn ?? localDay()}.csv`,
-              resultsToCsv(data, locale),
-              'text/csv',
-            )
-          }
-        >
-          <Download size={15} aria-hidden />
-          {t('report.csv')}
-        </Button>
-        <Button asChild variant="outline" size="sm">
-          <Link to="/einseiter">{t('onePager.title')}</Link>
-        </Button>
-        <Button variant="primary" size="sm" onClick={() => window.print()}>
-          <Printer size={15} aria-hidden />
-          {t('report.print')}
         </Button>
       </div>
 
@@ -247,11 +263,11 @@ export function ReportScreen() {
             las sich das Deckblatt wie ein Formular, und der Mensch, um den es
             geht, kam als Kleingedrucktes vor.
           */}
-          <h1 className="label-tag">
+          <h2 className="label-tag">
             {assessment
               ? (assessment.title ?? t('report.assessmentTitle'))
               : t('report.profileTitle')}
-          </h1>
+          </h2>
           <p className="report-name mt-1.5">{athlete}</p>
           <p className="mt-2 text-[13px] leading-relaxed text-ink-secondary">
             {[

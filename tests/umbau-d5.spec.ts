@@ -20,7 +20,7 @@ import { isPersonalBest, radarProfile } from '../src/lib/scoring'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { emptyData } from '../src/lib/store/schema'
 import type { AxisBasis, RadarAxis } from '../src/types/domain'
-import { resetState } from './helpers'
+import { resetState, openComparisons } from './helpers'
 import { revisedVersionOf } from '../src/domain/protocolRevision'
 import { VO2_POPULATION, withReference } from './referenceFixture'
 
@@ -172,6 +172,7 @@ test.describe('Persönlicher Vergleich ohne Norm', () => {
     const fits = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
 
     await page.goto('/ergebnis/p3', { waitUntil: 'domcontentloaded' })
+    await openComparisons(page)
     const own = page.getByTestId('development')
     await expect(own).toHaveAttribute('data-stage', 'early')
     await expect(own.getByTestId('development-best')).toContainText('2:05')
@@ -180,6 +181,7 @@ test.describe('Persönlicher Vergleich ohne Norm', () => {
     await fits()
 
     await page.goto('/ergebnis/p1', { waitUntil: 'domcontentloaded' })
+    await openComparisons(page)
     await expect(page.getByTestId('development-baseline')).toBeVisible()
 
     await page.goto('/tests/plank_hold/details', { waitUntil: 'domcontentloaded' })
@@ -287,11 +289,11 @@ test.describe('Abnahme M1 und M13', () => {
       Object.assign(data, { role: 'coach', activeAthleteId: activeId === 'own' ? own.id : activeId })
     }
     await seed(page, [], prepare('kim'))
-    await page.goto('/ergebnis/r-kim', { waitUntil: 'domcontentloaded' })
+    await page.goto('/ergebnis/r-kim?ansicht=vergleich', { waitUntil: 'domcontentloaded' })
     await expect(page.getByText('Rang 1 von 2')).toBeVisible()
     await seed(page, [], prepare('own'))
-    await page.goto('/ergebnis/own', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('result-actions')).toBeVisible()
+    await page.goto('/ergebnis/own?ansicht=vergleich', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('result-comparison')).toBeVisible()
     await expect(page.getByText(/Rang \d von/)).toHaveCount(0)
   })
 })

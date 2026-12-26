@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, Download } from 'lucide-react'
+import { Download, Image as ImageIcon } from 'lucide-react'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { Stat } from '@/components/ui/Row'
+import { InfoCard } from '@/features/shared/InfoCard'
+import { motivFuer } from '@/data/motive'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -128,17 +131,32 @@ export function YearReviewScreen() {
 
   return (
     <>
-      <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
-        <Link to="/analyse">
-          <ArrowLeft size={14} aria-hidden />
-          {t('nav.analysis')}
-        </Link>
-      </Button>
-      <ScreenHeader
-        eyebrow={t('nav.analysis')}
-        title={t('year.title', { year: review.year })}
-        intro={t('year.intro')}
+      <ScreenHeader eyebrow={t('v17.reviewEyebrow')} title={t('year.title', { year: review.year })} />
+      <PhotoHero
+        className="mb-3"
+        motiv={motivFuer({ sport: data.profile.disciplineId, ansicht: 'held' })}
+        chip={[pick(sport?.name, locale), review.year].filter(Boolean).join(' · ')}
+        title={t('v17.yearCount', { count: review.results })}
+        sub={t('v17.yearSub', { count: review.testsUsed, days: review.assessments })}
+        to="/analyse"
       />
+      <div className="mb-3 grid grid-cols-2 gap-3">
+        <Stat label={t('v17.bests')} value={review.personalBests} />
+        <Stat label={t('v17.months')} value={review.activeMonths} unit={t('year.ofTwelve', { count: review.activeMonths }).replace(String(review.activeMonths), '').trim()} />
+      </div>
+      <h2 className="section-title mb-[11px]">{t('v17.analyseTitle')}</h2>
+      <InfoCard title={t('result.differenceMeans')} className="mb-3">
+        {review.situations.judged > 0
+          ? t('change.counts', { better: review.situations.gain, worse: review.situations.drop, count: review.situations.judged })
+          : t('result.needMore')}
+      </InfoCard>
+      <Button asChild variant="primary" size="lg" className="w-full">
+        <a href="#karte">
+          {t('v17.yearCard')}
+          <ImageIcon size={18} aria-hidden />
+        </a>
+      </Button>
+      <p className="mt-2 mb-6 px-px text-[13px] text-ink-secondary">{t('v17.shareChoice')}</p>
 
       {years.length > 1 && (
         <div className="mb-4 flex flex-wrap gap-2">
@@ -223,6 +241,8 @@ export function YearReviewScreen() {
         </Panel>
       </div>
 
+      <p className="mt-3 text-[13px] text-ink-secondary">{t('year.intro')}</p>
+      <div id="karte" className="scroll-mt-20" />
       <Panel className="mt-4">
         <PanelHeader title={t('year.card')} subtitle={t('year.cardHint')} />
         <div className="px-4 py-4">

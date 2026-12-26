@@ -1,6 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Info } from 'lucide-react'
+import { ArrowRight, ClipboardList, FlaskConical, HeartPulse, LockKeyhole, ShieldCheck } from 'lucide-react'
+import { Notice } from '@/components/ui/Notice'
+import { IconTile, Row, RowGroup } from '@/components/ui/Row'
+import { InfoCard } from '@/features/shared/InfoCard'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -41,16 +44,37 @@ export function HealthScreen() {
   const { t } = useTranslation()
   const { data, health } = useAppData()
   const allowed = ageAllows(data.profile.birthDate)
+  // Sprung zum Abschnitt; ohne Einwilligung führt er zur Einwilligung dieser Kategorie.
+  const goTo = (...ids: string[]) => {
+    const el = ids.map((id) => document.querySelector<HTMLElement>(`[data-testid="${id}"]`)).find(Boolean)
+    if (!el) return
+    el.tabIndex = -1
+    el.scrollIntoView({ block: 'start' })
+    el.focus({ preventScroll: true })
+  }
 
   return (
     <>
-      <ScreenHeader eyebrow={t('health.eyebrow')} title={t('health.title')} intro={t('health.intro')} image={AREA_IMAGES.health} />
+      <ScreenHeader eyebrow={t('v17.tb.personalEyebrow')} title={t('health.title')} intro={t('health.intro')} />
 
-      {/* Fester Platz für den Grundsatzhinweis: immer oben, gleiche Form. */}
-      <p role="note" className="mb-4 flex gap-3 rounded-[20px] bg-[var(--k-tone-ok)] px-[18px] py-4 text-[14px] leading-snug text-ink" data-testid="health-scope">
-        <Info size={18} aria-hidden className="mt-0.5 shrink-0 text-accent-text" />
-        <span>{t('health.scope')}</span>
-      </p>
+      <InfoCard className="mb-3" icon={<LockKeyhole aria-hidden />} title={t('v17.tb.youDecide')}>{t('v17.tb.youDecideBody')}</InfoCard>
+      {allowed && (
+        <>
+          <Button variant="primary" size="lg" className="mb-4 min-h-12 w-full" onClick={() => goTo('health-consent')}>
+            {t('v17.tb.checkConsent')}
+            <ShieldCheck size={17} aria-hidden />
+          </Button>
+          <RowGroup title={t('v17.tb.yourAreas')} className="mb-3">
+            <Row testId="health-area-data" lead={<IconTile><HeartPulse aria-hidden /></IconTile>} title={t('v17.tb.areaHealth')} onClick={() => goTo('health-consent')} />
+            <Row testId="health-area-symptoms" lead={<IconTile><ClipboardList aria-hidden /></IconTile>} title={t('v17.tb.areaSymptoms')} onClick={() => goTo('symptom-panel', 'consent-symptoms')} />
+            <Row testId="health-area-lab" lead={<IconTile><FlaskConical aria-hidden /></IconTile>} title={t('v17.tb.areaLab')} onClick={() => goTo('lab-panel', 'consent-lab')} />
+          </RowGroup>
+        </>
+      )}
+      {/* Fester Platz für den Grundsatzhinweis: vor allen Eingaben, gleiche Form. */}
+      <div role="note" className="mb-4">
+        <Notice testId="health-scope">{t('health.scope')}</Notice>
+      </div>
 
       {!allowed ? (
         <>

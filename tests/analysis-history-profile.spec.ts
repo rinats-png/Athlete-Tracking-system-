@@ -9,7 +9,7 @@ test.describe('Analyse', () => {
   test('beantwortet: wo stark, wo Potenzial, was als Nächstes', async ({ page }) => {
     await openDemo(page)
     await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByRole('heading', { level: 1, name: /Wo bin ich stark/ })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'Deine Entwicklung' })).toBeVisible()
     await expect(page.getByText('Deine Stärken')).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Entwicklungsmöglichkeiten' }).first()).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Empfehlung', exact: true })).toBeVisible()

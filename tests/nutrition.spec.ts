@@ -111,6 +111,7 @@ test.describe('Im Bildschirm', () => {
   test('eine Mahlzeit aus dem Kern: suchen, Gramm antippen, sehen, speichern', async ({ page }) => {
     await openGuest(page)
     await page.goto('/ernaehrung', { waitUntil: 'domcontentloaded' })
+    await page.getByRole('button', { name: 'Mahlzeit eintragen' }).click()
     await page.getByRole('button', { name: '+ Frühstück' }).click()
     await page.getByLabel('Lebensmittel suchen').fill('hafer')
     await page.getByRole('option', { name: /Haferflocken \(zart\)/ }).click()
@@ -123,6 +124,7 @@ test.describe('Im Bildschirm', () => {
     await expect(page.getByTestId('meal-breakfast')).toContainText('80 g · 298 kcal')
     await expect(page.getByTestId('micro-coverage')).toContainText('1 von 1')
     await page.reload({ waitUntil: 'domcontentloaded' })
+    await page.getByTestId('meal-breakfast-toggle').click()
     await expect(page.getByTestId('meal-breakfast')).toContainText('Haferflocken (zart)')
   })
 
@@ -137,6 +139,7 @@ test.describe('Im Bildschirm', () => {
       return route.fulfill({ status: 500, body: 'nope' })
     })
     await page.goto('/ernaehrung', { waitUntil: 'domcontentloaded' })
+    await page.getByRole('button', { name: 'Mahlzeit eintragen' }).click()
     await page.getByRole('button', { name: '+ Snack' }).click()
     await page.getByLabel('Lebensmittel suchen').fill('skyr')
     // Erst der Kern; kein Aufruf nach draussen, bis jemand tippt.

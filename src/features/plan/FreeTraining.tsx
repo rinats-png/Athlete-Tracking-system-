@@ -1,7 +1,7 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronRight, Minus, Plus, X } from 'lucide-react'
+import { ArrowRight, ChevronRight, Dumbbell, Flame, ListPlus, Minus, Plus, X } from 'lucide-react'
 import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -21,8 +21,7 @@ import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
 import { exerciseThumbImage, goalImage } from '@/data/visuals'
 import { useLibrary, usePlanWeeks } from '@/features/library/useLibrary'
-import { UnreviewedBanner } from '@/features/library/bits'
-import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
+import { nameZusatz, SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
 import { PairMethodNotes } from '@/features/plan/PairMethodNotes'
 import { useWorkoutSession } from '@/features/workout/useWorkoutSession'
 import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
@@ -40,11 +39,14 @@ import { isMinor } from '@/domain/minor'
 import { MAX_SETS_PER_EXERCISE } from '@/domain/setLog'
 import { useLockBlocks } from '@/features/plan/useLockBlocks'
 import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
-import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
+import { IconTile, Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { useLocale } from '@/features/shared/useLocale'
-import { TrainingHero } from '@/features/plan/TrainingHero'
 import { exerciseByKey } from '@/data/exercises'
 import { pick } from '@/i18n/pick'
+import { Button } from '@/components/ui/Button'
+import { SearchField, TextFieldCard } from '@/components/ui/FieldCard'
+import { InfoCard } from '@/features/shared/InfoCard'
+import { DraftNote, PlanWays } from '@/features/plan/design17'
 
 /**
  * Freies Training: Einheiten ohne Termin im Plan (`domain/freeSession.ts`).
@@ -77,6 +79,7 @@ export function FreeCatalogScreen() {
   const { exercises, index } = useLibrary()
   const [planId, setPlanId] = useState<string | null>(null)
   const [week, setWeek] = useState(1)
+  const [query, setQuery] = useState('')
   const weeks = usePlanWeeks(planId ?? undefined)
   // Regel 11: nur Pläne, die im aktuellen Modus nutzbar sind — dieselbe
   // Sperre wie in der Bibliothek, sonst liesse sich hier eine Einheit aus
@@ -96,16 +99,19 @@ export function FreeCatalogScreen() {
 
   return (
     <div data-testid="free-catalog">
-      <ScreenHeader eyebrow={t('start.title')} title={t('free.catalogTitle')} intro={plans.length > 0 ? t('free.catalogIntro') : undefined} />
-      {plans.length > 0 && <UnreviewedBanner />}
+      <ScreenHeader eyebrow={t('tr17.freeTitle')} title={t('tr17.pickUnit')} intro={plans.length > 0 ? t('free.catalogIntro') : undefined} />
+      {plans.length > 0 && !plan && <SearchField className="mb-3" label={t('tr17.catalogSearch')} value={query} onChange={(e) => setQuery(e.target.value)} data-testid="free-catalog-search" />}
+      {plans.length > 0 && <DraftNote className="mb-3" testId="lib-unreviewed" />}
       {plans.length === 0 ? (
         <div data-testid="free-catalog-none">
           <p className="text-[14px] text-ink-secondary">{t('free.catalogNone')}</p>
           <Link to="/plan/frei/neu" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('start.build')}</Link>
         </div>
       ) : !plan ? (
-        <ul className="divide-y divide-line border-y border-line">
-          {plans.map((p) => (
+        <>
+        <h2 className="section-title mb-[11px]">{t('tr17.fromCatalog')}</h2>
+        <ul className="panel divide-y divide-line px-[15px] py-[3px]">
+          {plans.filter((p) => p.title.toLowerCase().includes(query.trim().toLowerCase())).map((p) => (
             <li key={p.plan_id}>
               <button type="button" onClick={() => { setPlanId(p.plan_id); setWeek(1) }} data-testid={`free-plan-${p.plan_id}`} className="flex min-h-16 w-full items-center gap-3 py-3 text-left">
                 <Thumb src={goalImage(p.goal)} />
@@ -118,6 +124,7 @@ export function FreeCatalogScreen() {
             </li>
           ))}
         </ul>
+        </>
       ) : (
         <Panel data-testid="free-sessions">
           <PanelHeader title={plan.title} subtitle={t('free.pickSession')} />
@@ -159,6 +166,16 @@ export function FreeBuildScreen() {
   const [title, setTitle] = useState(() => t('free.defaultTitle'))
   const [query, setQuery] = useState('')
   const [picks, setPicks] = useState<FreePick[]>([])
+  // Aus der Übungsansicht («Zur Einheit hinzufügen», 038): die Übung einmal vormerken.
+  const add = (useLocation().state as { add?: string } | null)?.add
+  const added = useRef(false)
+  const search = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    const e = add && !added.current ? exercises?.find((x) => x.id === add) : null
+    if (!e) return
+    added.current = true
+    setPicks((all) => [...all, { exerciseId: e.id, name: e.name, sets: 3, reps: null }])
+  }, [add, exercises])
 
   const hits = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -183,17 +200,10 @@ export function FreeBuildScreen() {
 
   return (
     <div data-testid="free-build">
-      <ScreenHeader eyebrow={t('start.title')} title={t('free.buildTitle')} intro={t('free.buildIntro')} />
-      <Panel className="mb-4">
-        <div className="space-y-3 px-4 py-4">
-          <label className="block text-[13px]">
-            <span className="label-tag">{t('free.name')}</span>
-            <input value={title} maxLength={60} onChange={(e) => setTitle(e.target.value)} data-testid="free-name" className={field} />
-          </label>
-          <label className="block text-[13px]">
-            <span className="label-tag">{t('free.search')}</span>
-            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} disabled={picks.length >= MAX_FREE_EXERCISES} data-testid="free-search" className={field} />
-          </label>
+      <ScreenHeader eyebrow={t('tr17.startTraining')} title={t('tr17.ownUnit')} intro={t('free.buildIntro')} />
+      <div className="mb-4 space-y-3">
+          <TextFieldCard label={t('tr17.unitName')} value={title} maxLength={60} onChange={(e) => setTitle(e.target.value)} data-testid="free-name" />
+          <SearchField ref={search} label={t('tr17.exSearch')} value={query} onChange={(e) => setQuery(e.target.value)} disabled={picks.length >= MAX_FREE_EXERCISES} data-testid="free-search" />
           {query.trim().length >= 2 && picks.length < MAX_FREE_EXERCISES && !picks.some((p) => p.name.toLowerCase() === query.trim().toLowerCase()) && (
             <button type="button" onClick={() => { setPicks([...picks, { exerciseId: '', name: query.trim().slice(0, 60), sets: 3, reps: null }]); setQuery('') }} data-testid="free-add-own" className="inline-flex min-h-11 items-center gap-2 text-[13px] text-accent-text underline underline-offset-2">
               <Plus size={14} aria-hidden />{t('free.addOwn', { name: query.trim().slice(0, 60) })}
@@ -201,10 +211,10 @@ export function FreeBuildScreen() {
           )}
           {warmup.length > 0 && picks.length + warmup.length <= MAX_FREE_EXERCISES && (
             <div data-testid="free-warmup">
-              <button type="button" onClick={() => setPicks([...warmup, ...picks])} data-testid="free-warmup-add" className="inline-flex min-h-11 items-center gap-2 text-[13px] text-accent-text underline underline-offset-2">
-                <Plus size={14} aria-hidden />{t('free.warmupAdd')}
-              </button>
-              <p className="text-[12px] text-ink-secondary">
+              <RowGroup>
+                <Row onClick={() => setPicks([...warmup, ...picks])} testId="free-warmup-add" lead={<IconTile><Flame aria-hidden /></IconTile>} title={t('tr17.warmup')} sub={t('tr17.beforeFirst')} value={t('tr17.off')} />
+              </RowGroup>
+              <p className="mt-2 text-[12px] text-ink-secondary">
                 {t('free.warmupAbout')} {t('lib.methodNote.warmup')}{' '}
                 {WARMUP_NOTE.sources.map((x) => <a key={x.url} href={x.url} target="_blank" rel="noopener noreferrer" className="text-accent-text underline underline-offset-2">{t('setlog.format.source', { name: x.label })}</a>)}
               </p>
@@ -228,14 +238,19 @@ export function FreeBuildScreen() {
               ))}
             </ul>
           )}
-        </div>
-      </Panel>
+      </div>
 
       <Panel className="mb-4" data-testid="free-picks">
-        <PanelHeader title={t('free.exercises')} subtitle={`${picks.length} / ${MAX_FREE_EXERCISES}`} />
+        <PanelHeader title={t('tr17.exercises')} subtitle={`${picks.length} / ${MAX_FREE_EXERCISES}`} />
         <div className="px-4 pb-4">
           <SafetyNote ids={picks.map((p) => p.exerciseId)} className="mb-2" />
-          {picks.length === 0 && <p className="text-[14px] text-ink-secondary">{t('free.empty')}</p>}
+          {picks.length === 0 && (
+            <div className="pb-1">
+              <p className="k-h3 flex items-center gap-2"><ListPlus size={18} aria-hidden className="text-accent-text" />{t('tr17.noExercise')}</p>
+              <p className="k-small mt-1">{t('tr17.noExerciseBody')}</p>
+              <Button type="button" variant="secondary" size="lg" className="mt-3 w-full" onClick={() => search.current?.focus()} data-testid="free-pick">{t('tr17.pickExercise')}<Plus size={18} aria-hidden /></Button>
+            </div>
+          )}
           <ul className="divide-y divide-line">
             {picks.map((p, i) => (
               <li key={p.exerciseId || `own-${p.name}`} className="flex flex-wrap items-center gap-2 py-2">
@@ -267,9 +282,9 @@ export function FreeBuildScreen() {
         </div>
       </Panel>
 
-      <button type="button" onClick={start} disabled={!canStartCustom(title, picks)} data-testid="free-build-start" className="k-action min-h-11 px-6 text-[13px] font-semibold disabled:opacity-45">
-        {t('free.start')}
-      </button>
+      <Button type="button" variant="primary" size="lg" className="w-full" onClick={start} disabled={!canStartCustom(title, picks)} data-testid="free-build-start">
+        {t('free.start')}<ArrowRight size={18} aria-hidden />
+      </Button>
     </div>
   )
 }
@@ -282,7 +297,12 @@ function FreeEmpty() {
   const recent = [...workouts].sort((a, b) => b.day.localeCompare(a.day) || b.createdAt.localeCompare(a.createdAt)).slice(0, 3)
   return (
     <div data-testid="free-empty" className="pt-2 lg:max-w-[720px]">
-      <TrainingHero titleAs="h1" chip={t('quickStart.freeLabel')} title={t('free.eyebrow')} sub={t('free.lost')} to="/plan/start" go={t('start.title')} />
+      <ScreenHeader eyebrow={t('tr17.train')} title={t('tr17.freeTitle')} />
+      <InfoCard title={t('tr17.noUnitYet')} icon={<Dumbbell aria-hidden />}>{t('tr17.noUnitYetBody')}</InfoCard>
+      <PlanWays className="mt-3" />
+      <Button asChild variant="primary" size="lg" className="mt-3 w-full">
+        <Link to="/plan/start">{t('tr17.chooseTraining')}<ArrowRight size={18} aria-hidden /></Link>
+      </Button>
       {recent.length > 0 && (
         <RowGroup flat className="mt-6" testId="free-recent" title={t('free.recent')} action={<Link to="/training" className="inline-flex min-h-11 items-center text-[14px] font-semibold text-accent-text">{t('free.allLog')}</Link>}>
           {recent.map((w) => (
@@ -363,17 +383,23 @@ function FreePlayer() {
               const name = sessionName(session, t)
               // Gemischt oder nur Ausdauer: die Einheit ist der Titel; sonst die Übung im Fokus.
               const titel = ausdauer.length > 0 ? name : (uebung ?? name)
+              // Klammerzusatz der Übung («Back Squat») steht in der Bildkarte.
+              const zusatz = ausdauer.length === 0 && uebung === titel ? nameZusatz(titel) : null
+              const grund = zusatz ? titel.slice(0, titel.lastIndexOf('(')).trim() : titel
               return (
                 <>
-                  <header className="mb-4 flex items-start justify-between gap-3 [@media(max-height:700px)]:mb-2">
-                    <div className="min-w-0">
+                  <header className="relative mb-4 [@media(max-height:700px)]:mb-2">
+                    <div className="min-w-0 pr-11">
                       <p className="eyebrow">
                         {titel === name || name === t('free.defaultTitle') ? t('free.eyebrow') : name}
                         {run.workout && <span className="tabular-nums" data-testid="player-elapsed">{` / ${formatClock(run.elapsedS)}`}</span>}
                       </p>
-                      <h1 className="mt-1 font-display text-[clamp(24px,7.2vw,36px)] leading-[1.1] [@media(max-height:500px)]:text-[24px] font-bold hyphens-auto [overflow-wrap:anywhere]"><Umbruch text={titel} /></h1>
+                      <h1 className="k-h1 mt-1 [@media(max-height:500px)]:text-[24px] hyphens-auto [overflow-wrap:anywhere]">
+                        <Umbruch text={grund} />
+                        {zusatz && <span className="sr-only">{` (${zusatz})`}</span>}
+                      </h1>
                     </div>
-                    <Link to="/plan/start" aria-label={t('look.player.close')} className="inline-flex size-[48px] shrink-0 items-center justify-center rounded-pill border border-line bg-surface text-ink shadow-[var(--elev-1)]">
+                    <Link to="/plan/start" aria-label={t('look.player.close')} className="absolute -top-2 -right-2 inline-flex size-[48px] items-center justify-center rounded-pill text-ink-muted hover:text-ink">
                       <X size={20} aria-hidden />
                     </Link>
                   </header>
@@ -388,6 +414,7 @@ function FreePlayer() {
             blocks={lockBlocks}
             canKeep={false}
             warmParts={warmParts}
+            onFinish={() => document.querySelector('[data-testid="free-finish"]')?.scrollIntoView({ block: 'start' })}
             workouts={workouts}
             initial={resumed?.logger ?? null}
             autoCamera={navState?.camera === true && !resumed}
@@ -401,7 +428,7 @@ function FreePlayer() {
           />
       </div>
       {/* Zweitrangig: die Haupttaste dieses Bildschirms gehört dem Satz. */}
-      <section data-testid="free-finish" className="border-t border-line pt-4 lg:max-w-[560px]">
+      <section data-testid="free-finish" className="scroll-mt-[74px] border-t border-line pt-4 lg:max-w-[560px]">
         <h2 className="section-title">{t('player.finish')}</h2>
         <p className="mt-1 text-[13px] text-ink-secondary">{sessionName(session, t)} · {sessionSource(session, t)}. {t('free.noSlot')}</p>
         <div className="mt-3 space-y-3">

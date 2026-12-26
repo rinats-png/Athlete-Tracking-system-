@@ -1,6 +1,11 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Check, Pencil, Plus, X } from 'lucide-react'
+import { BookOpen, CalendarDays, Check, Pencil, Plus, X } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { InfoNote } from '@/components/ui/InfoNote'
+import { Stat } from '@/components/ui/Row'
+import { InfoCard } from '@/features/shared/InfoCard'
+import { LoadCard } from '@/features/shared/LoadCard'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { RangeField } from '@/components/ui/RangeField'
@@ -8,12 +13,13 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { cockpitOverview, cockpitSignals, decisionEffect, GEWICHTSTREND_SIGNAL_AKTIV, overdueDecisions, type Signal } from '@/domain/cockpit'
-import { localDay, busyDays } from '@/domain/diary'
+import { entryOn, localDay, busyDays } from '@/domain/diary'
 import { exerciseByKey } from '@/data/exercises'
 import { getTest } from '@/data/testCatalog'
 import type { StoredDecision } from '@/lib/store/localStore'
 import { formatDate, formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
+import { shiftDay } from '@/features/shared/DayStrip'
 import { DecisionForm } from './DecisionForm'
 
 /**
@@ -48,6 +54,10 @@ export function CockpitScreen() {
     [decisions],
   )
 
+  // Tage mit Eintrag in den letzten sieben, für den Balken der Lastkarte.
+  const loggedDays = Array.from({ length: 7 }, (_, i) => entryOn(diary, shiftDay(today, -i))).filter(Boolean).length
+  const hasBase = overview.load.baseWeekly != null && overview.load.baseWeekly > 0
+
   const signalText = (s: Signal) => {
     const v = Object.fromEntries(Object.entries(s.values).map(([k, x]) => [k, typeof x === 'number' ? formatNumber(x, locale, k === 'kg' ? 1 : k.startsWith('pct') || k === 'limit' ? 1 : 1) : x]))
     return t(`cockpit.signals.${s.key}`, v)
@@ -63,44 +73,32 @@ export function CockpitScreen() {
 
   return (
     <>
-      <ScreenHeader eyebrow={t('cockpit.eyebrow')} title={t('cockpit.title')} intro={role === 'coach' ? t('cockpit.introCoach') : t('cockpit.intro')} />
+      <ScreenHeader eyebrow={t('v17.tb.reviewEyebrow')} title={t('cockpit.title')} intro={role === 'coach' ? t('cockpit.introCoach') : t('cockpit.intro')} />
 
-      {/* --- Sieben gegen achtundzwanzig --------------------------------- */}
-      <Panel className="mb-4">
-        <PanelHeader title={t('cockpit.overview.title')} note={t('cockpit.overview.why')} />
-        {/* Gerade Leselinien statt Kachelraster: Wert der letzten sieben Tage rechts, Vergleich darunter. */}
-        <ul className="divide-y divide-line px-4">
-          {(
-            [
-              [t('cockpit.overview.sleep'), formatNumber(overview.sleep.recent.mean, locale, 1), 'h', pair(overview.sleep, 1)],
-              [t('cockpit.overview.energy'), formatNumber(overview.energy.recent.mean, locale, 1), '', pair(overview.energy, 1)],
-              [t('cockpit.overview.weight'), formatNumber(overview.weight.recent.mean, locale, 1), 'kg', pair(overview.weight, 1)],
-              [
-                t('cockpit.overview.load'),
-                formatNumber(overview.load.recent, locale, 0),
-                'AU',
-                overview.load.baseWeekly != null && overview.load.baseWeekly > 0 ? t('cockpit.overview.vs28', { value: formatNumber(overview.load.baseWeekly, locale, 0) }) : t('cockpit.overview.noBase'),
-              ],
-            ] as const
-          ).map(([label, value, unit, meta]) => (
-            <li key={label} className="flex min-h-14 items-center justify-between gap-3 py-2.5">
-              <span className="min-w-0">
-                <span className="block text-[15px] text-ink">{label}</span>
-                <span className="block text-[12.5px] text-ink-secondary">{meta}</span>
-              </span>
-              <span className="readout shrink-0 text-[22px] font-semibold text-ink">
-                {value} {unit && <span className="text-[12px] font-normal text-ink-secondary">{unit}</span>}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">
-          {t('cockpit.overview.completeness', { pct: Math.round(overview.completeness * 100) })}
-          {overview.ratio != null
-            ? ` · ${t('diary.stats.ratio', { ratio: formatNumber(overview.ratio, locale, 2) })}${overview.restDays > 0 ? ` · ${t('load.restCount', { n: overview.restDays })}` : ''}`
-            : overview.loadGaps.days > 0 && ` · ${t('load.gapsShort', overview.loadGaps)}`}
-        </p>
-      </Panel>
+      {/* --- Sieben Tage (Entwurf 074): Last als Wertkarte, Schlaf, Energie und Gewicht als Kacheln. --- */}
+      <LoadCard className="mb-3" testId="cockpit-load" load={overview.load.recent} days={loggedDays} action={<InfoNote text={t('cockpit.overview.why')} title={t('cockpit.overview.title')} className="-my-3 ml-auto inline-block" />} />
+      <div className="mb-3 grid grid-cols-2 gap-3" data-testid="cockpit-overview">
+        <Stat label={t('cockpit.overview.sleep')} value={formatNumber(overview.sleep.recent.mean, locale, 1)} unit="h" note={pair(overview.sleep, 1)} />
+        <Stat label={t('cockpit.overview.energy')} value={formatNumber(overview.energy.recent.mean, locale, 1)} unit="/ 5" note={pair(overview.energy, 1)} />
+        <div className="col-span-2">
+          <Stat label={t('cockpit.overview.weight')} value={formatNumber(overview.weight.recent.mean, locale, 1)} unit="kg" note={pair(overview.weight, 1)} />
+        </div>
+      </div>
+      <h2 className="section-title mb-2">{t('v17.tb.compare')}</h2>
+      <p className="k-text mb-3">{t('v17.tb.compareBase')}</p>
+      {hasBase
+        ? <p className="mb-3 text-[14px]">{t('cockpit.overview.load')}: {t('cockpit.overview.vs28', { value: formatNumber(overview.load.baseWeekly!, locale, 0) })} AU</p>
+        : <InfoCard className="mb-3" title={t('v17.compareOpen')} icon={<CalendarDays aria-hidden />}>{t('v17.compareOpenBody')}</InfoCard>}
+      <Link to="/tagebuch" className="k-action mb-3 flex min-h-12 w-full items-center justify-center gap-2.5 rounded-pill px-4 text-[14px] font-bold">
+        {t('v17.tb.openDiary')}
+        <BookOpen size={17} aria-hidden />
+      </Link>
+      <p className="mb-4 text-[12px] text-ink-muted">
+        {t('cockpit.overview.completeness', { pct: Math.round(overview.completeness * 100) })}
+        {overview.ratio != null
+          ? ` · ${t('diary.stats.ratio', { ratio: formatNumber(overview.ratio, locale, 2) })}${overview.restDays > 0 ? ` · ${t('load.restCount', { n: overview.restDays })}` : ''}`
+          : overview.loadGaps.days > 0 && ` · ${t('load.gapsShort', overview.loadGaps)}`}
+      </p>
 
       {/* --- Zum Hinschauen ---------------------------------------------- */}
       <Panel className="mb-4" data-testid="cockpit-signals">

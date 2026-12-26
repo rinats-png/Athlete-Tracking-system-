@@ -515,10 +515,12 @@ test.describe('7 Keine Belastungsempfehlung aus Ungeprüftem ausserhalb der Vors
     await openGuest(page)
     await page.goto('/plan/uhr')
     await page.getByTestId('clock-preset-boxing').click()
+    // Die Wahl steht in den Optionen vor dem Start, nicht in der laufenden Uhr.
+    await expect(page.getByTestId('punch-option')).toHaveCount(PREVIEW ? 1 : 0)
     await page.getByTestId('clock-start').click()
     await page.getByTestId('clock-skip').click()
     await expect(page.getByTestId('clock-run')).toHaveAttribute('data-phase', 'work')
-    await expect(page.getByTestId('punch-enable')).toHaveCount(PREVIEW ? 1 : 0)
+    await expect(page.getByTestId('punch-counter')).toHaveCount(0)
   })
 })
 

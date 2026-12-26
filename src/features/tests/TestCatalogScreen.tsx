@@ -5,10 +5,11 @@ import { Info, SlidersHorizontal, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Sheet } from '@/components/ui/Sheet'
 import { InfoNote } from '@/components/ui/InfoNote'
-import { MoreList, TestThumb } from '@/features/shared/TestRows'
+import { CoreProgress, MoreList, TestThumb } from '@/features/shared/TestRows'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { TEST_CATALOG, getTest, type TestDefinition } from '@/data/testCatalog'
 import { disciplineById, coreSlugs, optionalSlugs } from '@/data/sportProfiles'
+import { formatResultValue } from '@/lib/resultView'
 import { useRationale } from '@/features/shared/useRationale'
 import { provenanceOf } from '@/data/documentCoverage'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -73,6 +74,8 @@ export function TestCatalogScreen() {
   // 1024 px stehen die Filter ohnehin daneben.
   const [sheet, setSheet] = useState(() => searchParams.has('filtern') && !wide)
   const [showAll, setShowAll] = useState(false)
+  // Umschalter des Entwurfs: «Alle» führt auch die Tests der eigenen Sportart im Katalog nach Fähigkeit.
+  const [alle, setAlle] = useState(false)
   // Verbraucht: «Zurück» und Neuladen öffnen das Blatt nicht wieder.
   useEffect(() => {
     if (!searchParams.has('filtern')) return
@@ -121,7 +124,7 @@ export function TestCatalogScreen() {
     if (!toStart.current) return
     toStart.current = false
     mark.current?.scrollIntoView({ block: 'start' })
-  }, [filter])
+  }, [filter, alle, param])
 
   const discipline = data.profile.disciplineId
     ? disciplineById(data.profile.disciplineId)
@@ -154,14 +157,14 @@ export function TestCatalogScreen() {
   const rest = useMemo(
     () =>
       TEST_CATALOG.filter((test) => filter === 'all' || test.category === filter)
-        .filter((test) => filter !== 'all' || !disciplineSlugs.has(test.slug))
+        .filter((test) => alle || filter !== 'all' || !disciplineSlugs.has(test.slug))
         // Der allgemeine Katalog richtet sich nach der Ausstattung. Die
         // Tests der eigenen Sportart bleiben dagegen stehen: sie zu
         // verstecken hiesse, jemandem seine Kernbatterie vorzuenthalten,
         // weil ihm heute ein Gerät fehlt.
         .filter((test) => disciplineSlugs.has(test.slug) || canPerform(test.equipmentIds, owned))
         .sort((a, b) => a.sortOrder - b.sortOrder),
-    [filter, disciplineSlugs, owned],
+    [filter, disciplineSlugs, owned, alle],
   )
 
   const context = useMemo(
@@ -184,10 +187,11 @@ export function TestCatalogScreen() {
     : rest
   // Wer noch nichts gemessen hat, sieht zuerst eine kurze Auswahl.
   const beginner = data.results.length === 0
-  const short = beginner && !showAll && !filtered && filter === 'all' && owned.size === 0
+  const short = beginner && !showAll && !alle && !filtered && filter === 'all' && owned.size === 0
   const starters = UNIVERSAL_TEST_SLUGS.map(getTest).filter((x): x is TestDefinition => x != null)
 
-  const row = (test: TestDefinition) => {
+  const row = (test: TestDefinition, core = false) => {
+    const stand = core ? data.results.filter((r) => r.testSlug === test.slug).sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0] : undefined
     const last = lastByTest.get(test.slug)
     const origin = discipline ? provenanceOf(discipline.id, test.slug) : 'unknown'
     const missing = missingFor(test.equipmentIds, owned)
@@ -198,7 +202,7 @@ export function TestCatalogScreen() {
       test.setting === 'lab' && t('tests.labSetting'),
     ].filter(Boolean)
     return (
-      <div key={test.slug} className="flex min-w-0 items-center gap-1 border-b border-line">
+      <div key={test.slug} className={core ? 'flex min-w-0 items-center gap-1' : 'flex min-w-0 items-center gap-1 border-b border-line'}>
         <Link
           to={`/tests/${test.slug}${assessmentQuery}`}
           className="flex min-h-16 min-w-0 flex-1 items-center gap-3 py-3.5"
@@ -206,12 +210,12 @@ export function TestCatalogScreen() {
           <TestThumb slug={test.slug} category={test.category} />
           <span className="min-w-0 flex-1">
             <span className="block text-[16px] leading-snug font-semibold tracking-[-0.01em] hyphens-auto [overflow-wrap:anywhere]">{pick(test.name, locale)}</span>
-            <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary">
-              {t(`dimensions.${test.dimension}`)}
-              {duration && ` · ${duration}`}
-              {notes.length > 0 && ` · ${notes.join(' · ')}`}
-            </span>
-            <span className="block text-[13px] leading-snug text-ink-secondary">{equipmentLabel(test, locale)}</span>
+            {(!core || notes.length > 0) && (
+              <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary">
+                {core ? notes.join(' · ') : [t(`dimensions.${test.dimension}`), duration, ...notes].filter(Boolean).join(' · ')}
+              </span>
+            )}
+            {!core && <span className="block text-[13px] leading-snug text-ink-secondary">{equipmentLabel(test, locale)}</span>}
             <span className={`mt-0.5 block text-[12px] leading-snug ${last ? 'font-semibold text-accent-text' : 'text-ink-muted'}`}>
               {last ? t('tests.lastRun', { date: formatDate(last, locale) }) : t('tests.neverRun')}
             </span>
@@ -227,6 +231,7 @@ export function TestCatalogScreen() {
               </span>
             )}
           </span>
+          {stand && <span className="readout max-w-[40%] shrink-0 text-right text-[14px] font-[690] text-ink">{formatResultValue(stand, locale)}</span>}
         </Link>
         {/* Der Weg zur Detailseite liegt neben dem Weg zur Messung und nicht
             dahinter: wer wissen will, wie ein Test geht, will ihn nicht schon
@@ -243,7 +248,6 @@ export function TestCatalogScreen() {
     )
   }
 
-  const measuredCore = core.filter((c) => lastByTest.has(c.slug)).length
   // Nach Fähigkeit gegliedert; mit gewähltem Filter steht die Gruppe ganz da.
   const groups = FILTERS.filter((key): key is TestCategory => key !== 'all')
     .map((key) => ({ key, tests: matches.filter((test) => test.category === key) }))
@@ -251,7 +255,27 @@ export function TestCatalogScreen() {
 
   const filterProps = { keys, counts, active: quick, onToggle: toggleQuick, onClear: () => setQuick([]), owned, onOwned: chooseOwned, locale }
   const activeCount = quick.length + (owned.size > 0 ? 1 : 0)
-  const list = (items: TestDefinition[], limit: number) => <MoreList grid items={items} limit={limit} render={row} />
+  const list = (items: TestDefinition[], limit: number, core = false) => <MoreList grid={!core} items={items} limit={limit} render={(test) => row(test, core)} />
+  const categories = (
+    <SegmentedControl<Filter>
+      label={t('tests.filter')}
+      value={filter}
+      onChange={chooseFilter}
+      className="rail-fade flex-nowrap overflow-x-auto sm:w-full"
+      options={FILTERS.map((key) => ({
+        value: key,
+        // Kurzform: die volle Kategoriebezeichnung bricht im Chip um.
+        label: key === 'all' ? t('tests.all') : t(`categoriesShort.${key}`),
+      }))}
+    />
+  )
+  const scope = quick.includes('noGear') ? 'gear' : alle || quick.length > 0 ? 'all' : 'sport'
+  const chooseScope = (next: 'sport' | 'all' | 'gear') => {
+    toStart.current = stuck
+    setAlle(next === 'all')
+    setFilter('all')
+    setQuick(next === 'gear' ? ['noGear'] : [])
+  }
   const heading = (title: string, hint: string) => (
     <div className="flex items-baseline justify-between gap-3">
       <h2 className="section-title">{title}</h2>
@@ -265,21 +289,8 @@ export function TestCatalogScreen() {
 
       <div className="lg:grid lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start lg:gap-x-10">
         <aside className="min-w-0">
-          {/* Sportart, Fortschritt und «Ändern» in einer Karte. */}
-          <div className="mb-3">
-            <SportSelector
-              progress={
-                discipline && core.length > 0 ? (
-                  <div className="w-full" data-testid="tests-hero">
-                    <p className="text-[14px] font-semibold text-accent-text">{t('look.tests.measured', { measured: measuredCore, total: core.length })}</p>
-                    <div className="mt-1.5 h-2 overflow-hidden rounded-pill bg-[var(--k-progress-track)]" aria-hidden>
-                      <span className="block h-full rounded-pill bg-[var(--k-progress)]" style={{ width: `${(measuredCore / core.length) * 100}%` }} />
-                    </div>
-                  </div>
-                ) : null
-              }
-            />
-          </div>
+          {/* Ohne Sportart steht die Wahl vorn; danach trägt die Karte den Stand, die Wahl steht am Ende. */}
+          {!discipline && <div className="mb-3"><SportSelector /></div>}
           {wide && (
             <div className="mt-5" data-testid="catalog-side">
               <h2 className="section-title mb-3">{t('shelf.filter')}</h2>
@@ -291,7 +302,7 @@ export function TestCatalogScreen() {
         <div className="min-w-0">
           {/* Suche, Filter und Fähigkeit bleiben beim Scrollen erreichbar. */}
           <div ref={mark} aria-hidden className="scroll-mt-[calc(env(safe-area-inset-top)+64px)] lg:scroll-mt-[77px]" />
-          <div data-testid="tests-filterbar" className={`${stuck ? 'bg-plane' : ''} sticky top-[calc(env(safe-area-inset-top)+64px)] z-10 -mx-5 mb-5 space-y-2 px-5 py-2 sm:-mx-6 sm:px-6 lg:top-[77px] lg:mx-0 lg:px-0 [@media(max-height:560px)]:static`}>
+          <div data-testid="tests-filterbar" className={`${stuck ? 'bg-plane' : ''} sticky top-[calc(env(safe-area-inset-top)+66px)] z-10 -mx-[var(--k-gutter)] mb-5 space-y-2 px-[var(--k-gutter)] py-2 sm:-mx-6 sm:px-6 lg:top-[90px] lg:mx-0 lg:px-0 [@media(max-height:560px)]:static`}>
             <div className="flex items-stretch gap-2">
               <div className="min-w-0 flex-1"><SearchEntry testId="tests-search" /></div>
               <Button variant="outline" className="shrink-0 self-center !px-3.5 lg:hidden" data-testid="catalog-filter-open" aria-haspopup="dialog" aria-label={t('shelf.filter')} onClick={() => setSheet(true)}>
@@ -300,17 +311,21 @@ export function TestCatalogScreen() {
                 {activeCount > 0 && <span className="grid size-5 place-items-center rounded-full bg-accent-quiet text-[12px] text-accent-text tabular-nums">{activeCount}</span>}
               </Button>
             </div>
-            <SegmentedControl<Filter>
-              label={t('tests.filter')}
-              value={filter}
-              onChange={chooseFilter}
-              className="rail-fade flex-nowrap overflow-x-auto sm:w-full"
-              options={FILTERS.map((key) => ({
-                value: key,
-                // Kurzform: die volle Kategoriebezeichnung bricht im Chip um.
-                label: key === 'all' ? t('tests.all') : t(`categoriesShort.${key}`),
-              }))}
-            />
+            {discipline ? (
+              <SegmentedControl<'sport' | 'all' | 'gear'>
+                label={t('tests.title')}
+                value={scope}
+                onChange={chooseScope}
+                className="sm:w-full"
+                options={[
+                  { value: 'sport', label: t('messen.forSport', { sport: pick(discipline.name, locale) }) },
+                  { value: 'all', label: t('messen.allShort') },
+                  { value: 'gear', label: t('messen.withoutGear') },
+                ]}
+              />
+            ) : (
+              categories
+            )}
           </div>
 
           {(quick.length > 0 || owned.size > 0) && (
@@ -329,12 +344,14 @@ export function TestCatalogScreen() {
             </div>
           )}
 
-          {!filtered && filter === 'all' && (
+          {discipline && !alle && !filtered && filter === 'all' && <CoreProgress sport={discipline} results={data.results} testId="tests-hero" className="mb-5" />}
+
+          {!filtered && !alle && filter === 'all' && (
             <>
               {discipline ? (
                 <div className="mb-7">
                   {heading(t('tests.coreFor', { sport: pick(discipline.name, locale) }), rationale(discipline.id))}
-                  {list(core, short ? 4 : 8)}
+                  {list(core, short ? 4 : 8, true)}
                 </div>
               ) : short ? (
                 <div className="mb-7" data-testid="catalog-starters">
@@ -357,7 +374,8 @@ export function TestCatalogScreen() {
             </Button>
           ) : (
             <section data-testid="catalog-rest">
-              <h2 className="section-title">{filtered ? t('shelf.matches') : discipline ? t('tests.otherTests') : t('tests.catalog')}</h2>
+              <h2 className="section-title">{filtered ? t('shelf.matches') : discipline && !alle ? t('tests.otherTests') : t('tests.catalog')}</h2>
+              {discipline && <div className="mt-2">{categories}</div>}
               <p className="mt-1 mb-4 text-[13px] text-ink-secondary" data-testid="catalog-count">
                 {owned.size > 0
                   ? t('tests.equipmentDoable', { count: matches.filter((test) => canPerform(test.equipmentIds, owned)).length })
@@ -380,6 +398,8 @@ export function TestCatalogScreen() {
           )}
         </div>
       </div>
+
+      {discipline && <div className="mt-6 max-w-2xl"><SportSelector /></div>}
 
       <Sheet open={sheet} onClose={() => setSheet(false)} title={t('shelf.filter')} testId="catalog-sheet">
         <CatalogFilter {...filterProps} />

@@ -44,6 +44,8 @@ export function TrendChart({
   errorPercent = null,
   errorAbsolute = null,
   emphasizeLast = false,
+  compareWith = null,
+  monthDates = false,
 }: {
   points: TrendPoint[]
   unit: string
@@ -56,8 +58,16 @@ export function TrendChart({
   errorPercent?: number | null
   /** Dieselbe Schwankung in der Einheit des Tests, wo Prozent nichts bedeuten. */
   errorAbsolute?: number | null
-  /** Jüngster Punkt grösser und leuchtend. */
+  /** Jüngster Punkt grösser und mit Hof. */
   emphasizeLast?: boolean
+  /**
+   * Zeitpunkt (`performedAt`), mit dem der jüngste Wert verglichen wird: beide
+   * Punkte tragen einen Ring und ihr Datum steht immer auf der Achse, damit der
+   * Bezug von «+1,5 kg seit Januar» zu sehen ist.
+   */
+  compareWith?: string | null
+  /** Achse in der Kurzform «Aug. 25» (Wertkarte); das volle Datum steht an jedem Punkt. */
+  monthDates?: boolean
 }) {
   const { t } = useTranslation()
   const hatch = useHatchId()
@@ -133,10 +143,17 @@ export function TrendChart({
   const room = W - PAD_L - PAD_R
   const short = last > 0 && room < 2 * DATE_W
   const staggered = last > 0 && room < DATE_W + 16
-  const dateText = (at: string) => (short ? new Date(at).toLocaleDateString(locale, { month: '2-digit', year: '2-digit' }) : formatDate(at, locale))
+  const dateText = (at: string) => (monthDates && !short ? new Date(at).toLocaleDateString(locale, { month: 'short', year: '2-digit' }) : short ? new Date(at).toLocaleDateString(locale, { month: '2-digit', year: '2-digit' }) : formatDate(at, locale))
   const dated = new Set([0, last])
+  const pair = compareWith == null ? -1 : sorted.findIndex((p) => p.performedAt === compareWith)
+  // Der Bezugspunkt geht vor; steht er zu nah am Rand, weicht das Datum des ersten Punkts.
+  if (pair > 0 && pair < last) {
+    dated.add(pair)
+    if (x(pair) - DATE_W / 2 < x(0) + DATE_W) dated.delete(0)
+  }
   let right = x(0) + DATE_W
   for (let i = 1; i < last; i++) {
+    if (pair > 0 && Math.abs(x(i) - x(pair)) < DATE_W) continue
     if (x(i) - DATE_W / 2 < right || x(i) + DATE_W / 2 > x(last) - DATE_W) continue
     dated.add(i)
     right = x(i) + DATE_W / 2
@@ -153,6 +170,12 @@ export function TrendChart({
         aria-label={label}
       >
         <HatchPattern id={hatch} />
+        <defs>
+          <linearGradient id={`${hatch}-flaeche`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="var(--series-1)" stopOpacity={0.24} />
+            <stop offset="1" stopColor="var(--series-1)" stopOpacity={0} />
+          </linearGradient>
+        </defs>
 
         {ticks.map((v, i) => (
           <g key={i}>
@@ -171,8 +194,7 @@ export function TrendChart({
         {sorted.length > 1 && (
           <polygon
             points={`${x(0)},${H - 26} ${sorted.map((p, i) => `${x(i)},${y(p.value)}`).join(' ')} ${x(sorted.length - 1)},${H - 26}`}
-            fill="var(--series-1)"
-            opacity={0.12}
+            fill={`url(#${hatch}-flaeche)`}
           />
         )}
 
@@ -213,16 +235,20 @@ export function TrendChart({
         {sorted.map((p, i) => (
           <g key={p.performedAt + i}>
             <title>{`${formatDate(p.performedAt, locale)}: ${formatValue(p.value)} ${unit === 's' ? '' : unit}`}</title>
-            {(!band || i === last) && <circle cx={x(i)} cy={y(p.value)} r={emphasizeLast && i === last ? 6 : band ? 4.5 : dense ? 2.5 : 4.5} style={emphasizeLast && i === last ? { filter: 'drop-shadow(0 0 6px var(--series-1))' } : undefined} fill="var(--series-1)" stroke="var(--surface-raised)" strokeWidth={dense && !band ? 1 : 2} />}
+            {(i === pair || (pair >= 0 && i === last) || (emphasizeLast && i === last)) && (
+              // Hof als Ellipse: er ist kein Messpunkt.
+              <ellipse cx={x(i)} cy={y(p.value)} rx={11} ry={11} fill="var(--series-1)" fillOpacity={0.2} stroke={i === pair ? 'var(--series-1)' : 'none'} strokeWidth={1.5} data-testid={i === pair ? 'trend-compared' : undefined} />
+            )}
+            {(!band || i === last || i === pair) && <circle cx={x(i)} cy={y(p.value)} r={emphasizeLast && i === last ? 6 : band ? 4.5 : dense ? 2.5 : 4.5} fill="var(--series-1)" stroke="var(--surface-raised)" strokeWidth={dense && !band ? 1 : 2} />}
             {dated.has(i) && (
               <text
                 x={x(i)}
                 y={staggered && i === last ? H + 3 : H - 8}
                 // Am Rand bündig, sonst mittig: das letzte Datum lief sonst
                 // über die Kante hinaus und wurde abgeschnitten.
-                textAnchor={i === 0 ? 'start' : i === sorted.length - 1 ? 'end' : 'middle'}
+                textAnchor={i === 0 ? 'start' : i === last ? 'end' : x(i) - DATE_W / 2 < PAD_L - 20 ? 'start' : 'middle'}
                 className="readout"
-                fontSize={9}
+                fontSize={monthDates ? 11 : 9}
                 fill="var(--ink-muted)"
               >
                 {dateText(p.performedAt)}

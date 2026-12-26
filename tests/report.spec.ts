@@ -88,7 +88,7 @@ test.describe('Bericht', () => {
     await openDemo(page)
     await page.goto('/bericht', { waitUntil: 'domcontentloaded' })
 
-    await expect(page.getByRole('heading', { name: 'Leistungsprofil', level: 1 })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Leistungsprofil', level: 2 }).first()).toBeVisible()
     await expect(page.getByText('Zur Methode')).toBeVisible()
 
     // Die vorläufige Startbelegung gibt es nicht mehr; der Bericht sagt, wogegen
@@ -123,7 +123,7 @@ test.describe('Bericht', () => {
     // Der Termin trägt den Titel aus seiner Vorlage; «Diagnostikbericht» ist
     // nur der Rückfall für Termine ohne Bezeichnung.
     await expect(
-      page.getByRole('heading', { name: /Maxkraft \(Big Three\)/, level: 1 }),
+      page.getByRole('heading', { name: /Maxkraft \(Big Three\)/, level: 2 }),
     ).toBeVisible()
   })
 
@@ -136,8 +136,8 @@ test.describe('Bericht', () => {
 
     await expect(page.getByRole('button', { name: /Drucken/ })).toBeHidden()
     await expect(page.getByRole('navigation')).toBeHidden()
-    await expect(page.getByRole('heading', { level: 1, name: 'Leistungsprofil' })).toBeVisible()
-    await expect(page.getByText('Messwerte').first()).toBeVisible()
+    await expect(page.getByRole('heading', { level: 2, name: 'Leistungsprofil' }).first()).toBeVisible()
+    await expect(page.getByText('Messwerte').filter({ visible: true }).first()).toBeVisible()
 
     /*
      * Gedruckt wird immer hell (Entscheidung des Auftraggebers, R6 Punkt 8).

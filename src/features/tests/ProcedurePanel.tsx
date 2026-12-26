@@ -24,7 +24,7 @@ import { heatKey, needsEffortConfirmation } from './preparation'
  * gekennzeichnet. Ohne diese Kennzeichnung läse sich ein allgemeiner
  * Hinweis wie ein geprüftes Protokoll.
  */
-export function ProcedurePanel({ test, bare = false, stepsAbove = false }: { test: TestDefinition; bare?: boolean; /** Die Schritte stehen schon offen darüber (`ProcedureSteps`). */ stepsAbove?: boolean }) {
+export function ProcedurePanel({ test, bare = false, stepsAbove = false, prepareAbove = false }: { test: TestDefinition; bare?: boolean; /** Die Schritte stehen schon offen darüber (`ProcedureSteps`). */ stepsAbove?: boolean; /** Aufwärmen steht als eigene Zeile darüber (`ProcedurePrepare`). */ prepareAbove?: boolean }) {
   // `bare`: in der Aufklappkarte. Die ausführliche Vorschrift bleibt darin noch
   // einmal zugeklappt — vor der ersten Messung steht die Karte offen, und Zweck,
   // Aufbau und Abbruch stehen schon darüber.
@@ -50,7 +50,7 @@ export function ProcedurePanel({ test, bare = false, stepsAbove = false }: { tes
       {source === 'generic' && (
         <p className="border-b border-line px-4 py-2 text-[12px] text-ink-muted">{t('procedure.genericHint')}</p>
       )}
-      <ProcedureBody test={test} stepsAbove={stepsAbove} />
+      <ProcedureBody test={test} stepsAbove={stepsAbove} prepareAbove={prepareAbove} />
     </Frame>
   )
 }
@@ -96,6 +96,7 @@ export function SafetyNotice({ test, part, field = false, inGuide = false }: {
       {spotter && <p className="font-semibold">{t('prep.spotter')}</p>}
       {spotting.map((item) => <p key={item.de} className="font-semibold">{pick(item, locale)}</p>)}
       {gated && <p className="font-semibold">{t('prep.warningSigns')}</p>}
+      {/* Jede KYDON-Regel trägt ihren Prüfstatus selbst und sichtbar, auch zweimal untereinander (Regel 11). */}
       {hot && <p className="mt-1.5">{t(hot)}</p>}
     </>
   )
@@ -199,7 +200,17 @@ export function ProcedureSteps({ test, steps }: { test: TestDefinition; steps: B
   )
 }
 
-function ProcedureBody({ test, stepsAbove }: { test: TestDefinition; stepsAbove: boolean }) {
+/** Aufwärmen und Vorbereitung aus der Vorschrift, als Inhalt einer eigenen Zeile. */
+export function ProcedurePrepare({ test }: { test: TestDefinition }) {
+  const locale = useLocale()
+  return (
+    <ul className="space-y-1.5 px-[18px] py-3 text-[13px] leading-relaxed text-ink-secondary">
+      {procedureFor(test).procedure.prepare.map((item) => <li key={item.de}>{pick(item, locale)}</li>)}
+    </ul>
+  )
+}
+
+function ProcedureBody({ test, stepsAbove, prepareAbove }: { test: TestDefinition; stepsAbove: boolean; prepareAbove: boolean }) {
   const { procedure } = procedureFor(test)
   const locale = useLocale()
   const { t } = useTranslation()
@@ -212,7 +223,7 @@ function ProcedureBody({ test, stepsAbove }: { test: TestDefinition; stepsAbove:
           {t('procedure.variantRule')}
         </p>
       )}
-      <ProcedureContent procedure={stepsAbove ? { ...procedure, steps: undefined } : procedure} image={{ id: test.slug, name: pick(test.name, locale) }} />
+      <ProcedureContent procedure={{ ...procedure, ...(stepsAbove && { steps: undefined }), ...(prepareAbove && { prepare: [] }) }} image={{ id: test.slug, name: pick(test.name, locale) }} />
       {!stepsAbove && (
         <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted" data-testid="procedure-house-rule">
           {t('procedure.houseRule')}

@@ -1,6 +1,11 @@
 import { Link, useParams } from 'react-router-dom'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, List } from 'lucide-react'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { motivFuer } from '@/data/motive'
+import { formatResultValue } from '@/lib/resultView'
 import { Button } from '@/components/ui/Button'
 import { Panel } from '@/components/ui/Panel'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -19,6 +24,7 @@ export function AreaScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data } = useAppData()
+  const [scope, setScope] = useState<'own' | 'all'>('own')
   if (!AREAS.includes(area as Area)) {
     return (
       <Panel className="p-6">
@@ -34,12 +40,16 @@ export function AreaScreen() {
   const all = testsForArea(key)
   const ownSlugs = new Set(main?.tests.map((entry) => entry.slug) ?? [])
   const own = all.filter((test) => ownSlugs.has(test.slug))
-  const rest = all.filter((test) => !ownSlugs.has(test.slug))
   const context = ratingContextOf(data.profile)
   const reminders = reminderSettingsOf(data.profile)
   const card = (test: (typeof all)[number]) => (
-    <TestCard key={test.slug} slug={test.slug} results={data.results} context={context} reminders={reminders} />
+    <TestCard key={test.slug} compact className="last:border-b-0" slug={test.slug} results={data.results} context={context} reminders={reminders} />
   )
+  // Hauptkarte: der zuletzt gemessene Test dieses Bereichs, sonst der erste der eigenen Sportart.
+  const latest = data.results.filter((r) => all.some((test) => test.slug === r.testSlug)).sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
+  const featured = all.find((test) => test.slug === latest?.testSlug) ?? own[0] ?? all[0]
+  const showOwn = scope === 'own' && own.length > 0
+  const sportName = main ? pick(main.name, locale) : ''
 
   return (
     <>
@@ -49,25 +59,49 @@ export function AreaScreen() {
           {t('diag.eyebrow')}
         </Link>
       </Button>
-      <ScreenHeader eyebrow={t('diag.eyebrow')} title={t(`diag.areaTitle.${key}`)} intro={`${t(`diag.areaHints.${key}`)} ${t('diag.areaIntro')}`} />
+      <ScreenHeader eyebrow={t('messen.areaEyebrow', { area: t(`diag.areaTitle.${key}`) })} title={t(`messen.areaTitle.${key}`)} intro={`${t(`diag.areaHints.${key}`)} ${t('diag.areaIntro')}`} />
 
-      {main && (
-        <section className="mb-7">
-          <h2 className="section-title">
-            {t('diag.forYourSport')} · {pick(main.name, locale)}
-          </h2>
-          {own.length === 0 ? (
-            <p className="mt-2 text-[13px] text-ink-secondary">{t('diag.noneInArea')}</p>
-          ) : (
-            <MoreList grid items={own} limit={6} render={card} />
-          )}
+      <div className="max-w-2xl">
+        {featured && (
+          <PhotoHero
+            short
+            className="mb-3"
+            testId="area-hero"
+            motiv={motivFuer({ bewegung: featured.slug, ansicht: 'held' })}
+            motivName={pick(featured.name, locale)}
+            chip={t(`categories.${featured.category}`)}
+            title={pick(featured.name, locale)}
+            sub={latest ? `${t('testCard.lastValue')} · ${formatResultValue(latest, locale)}` : undefined}
+            to={`/tests/${featured.slug}/details`}
+          />
+        )}
+
+        {main && own.length > 0 && (
+          <SegmentedControl<'own' | 'all'>
+            className="mb-4 sm:w-full"
+            label={t('tests.filter')}
+            value={scope}
+            onChange={setScope}
+            options={[
+              { value: 'own', label: t('messen.forSport', { sport: sportName }) },
+              { value: 'all', label: t('messen.allTests') },
+            ]}
+          />
+        )}
+
+        <section>
+          <h2 className="section-title mb-2.5">{showOwn ? t('messen.fitting', { sport: sportName }) : t('diag.allInArea')}</h2>
+          {main && own.length === 0 && <p className="mb-2 text-[13px] text-ink-secondary">{t('diag.noneInArea')}</p>}
+          <MoreList key={showOwn ? 'own' : 'all'} items={showOwn ? own : all} limit={6} render={card} />
         </section>
-      )}
 
-      <section>
-        <h2 className="section-title">{t('diag.allInArea')}</h2>
-        <MoreList grid items={rest} limit={6} render={card} />
-      </section>
+        {showOwn && (
+          <Button variant="primary" size="lg" className="mt-3 min-h-[52px] w-full" onClick={() => setScope('all')}>
+            {t(`messen.allArea.${key}`)}
+            <List size={17} aria-hidden />
+          </Button>
+        )}
+      </div>
     </>
   )
 }

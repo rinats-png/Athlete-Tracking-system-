@@ -256,8 +256,8 @@ test.describe('Ortstag statt UTC-Tag (R11.5)', () => {
 
     await page.goto('/tagebuch', { waitUntil: 'domcontentloaded' })
     const heading = page.getByTestId('diary-day')
-    await expect(heading).toContainText('Heute')
-    await expect(heading).toContainText('10. März 2026')
+    await expect(heading).toContainText('Di, 10. März')
+    await expect(heading.getByRole('button', { name: 'Zu heute' })).toHaveCount(0)
 
     await page.getByLabel('Gewicht', { exact: true }).fill('80')
     await page.getByRole('button', { name: 'Einheit hinzufügen' }).click()
@@ -273,7 +273,7 @@ test.describe('Ortstag statt UTC-Tag (R11.5)', () => {
 
     // Nach dem Neuladen steht die Eingabe weiter unter «Heute».
     await page.reload({ waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('diary-day')).toContainText('Heute')
+    await expect(page.getByTestId('diary-day')).toContainText('Di, 10. März')
     await expect(page.getByLabel('Gewicht', { exact: true })).toHaveValue('80')
   })
 

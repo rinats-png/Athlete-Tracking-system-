@@ -565,9 +565,27 @@
     "guideOpen": "Abrir",
     "guideHint": "Instrucciones, comparación y procedimiento.",
     "prepareStart": "Preparar inicio",
-    "needHead": "Lo que necesitas",
+    "needHead": "Preparación",
     "lastHead": "Tu último valor",
-    "historyFold": "Evolución y análisis"
+    "historyFold": "Evolución y análisis",
+    "fieldTest": "Prueba de campo",
+    "total": "En total",
+    "lastDistance": "Última distancia",
+    "track": "Recorrido",
+    "schedule": "Horario",
+    "warmup": "Calentamiento y montaje",
+    "safetyAndSteps": "Seguridad y desarrollo",
+    "noteHeat": "Con mucho calor, aplázala.",
+    "noteSpotter": "Necesita una segunda persona de apoyo.",
+    "noteRead": "Lee las indicaciones de seguridad y de interrupción antes de empezar.",
+    "question": {
+      "distance": "¿Hasta dónde llegas?",
+      "time": "¿Qué tan rápido eres?",
+      "hold": "¿Cuánto tiempo aguantas?",
+      "weight": "¿Cuánto peso puedes levantar?",
+      "reps": "¿Cuántas repeticiones logras?",
+      "height": "¿Qué altura saltas?"
+    }
   },
   "emphasis": {
     "focus": {
@@ -686,7 +704,6 @@
   "diag": {
     "eyebrow": "Diagnóstico",
     "title": "¿Qué quieres testar?",
-    "intro": "Elige primero, luego la lista. La base de datos contiene {{count}} tests — los relevantes para ti van primero.",
     "noSportHint": "Aún no has elegido deporte principal.",
     "sports": "Tus deportes",
     "addSport": "Añadir otro deporte",
@@ -711,7 +728,7 @@
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tests",
     "openSport": "Abrir deporte",
-    "search": "Buscar test, deporte u objetivo",
+    "search": "Test, deporte u objetivo",
     "measured": "{{n}} de {{of}} medidos",
     "areaHints": {
       "strength": "Tests de fuerza relevantes.",
@@ -722,7 +739,7 @@
   },
   "sport": {
     "eyebrow": "Deporte",
-    "standing": "Tu situación actual",
+    "standing": "Tus valores",
     "noStanding": "Aún sin resultado en este deporte.",
     "recommended": "Tests recomendados",
     "recommendedHint": "Priorizados por lo que más te dice ahora mismo.",
@@ -972,7 +989,8 @@
     "next": {
       "title": "Próximo test",
       "open": "Abrir test",
-      "none": "Ningún test propuesto."
+      "none": "Ningún test propuesto.",
+      "alternative": "Alternativa"
     },
     "event": {
       "title": "Competición",
@@ -1081,7 +1099,13 @@
       "open": "Aún no se puede valorar",
       "line": "Curva de {{count}} mediciones",
       "all": "Todos los valores",
-      "baselineConditions": "Valor de partida en estas condiciones"
+      "baselineConditions": "Valor de partida en estas condiciones",
+      "short": {
+        "better": "mejor",
+        "worse": "peor",
+        "within_noise": "dentro de la variación",
+        "open": "cambio abierto"
+      }
     },
     "dataTitle": "Tus mediciones hasta ahora",
     "coverageIn": "Tests principales · {{sport}}",
@@ -1512,6 +1536,7 @@
   },
   "coachToday": {
     "actions": {
+      "team": "Gestionar equipo",
       "report": "Informe de grupo",
       "review": "Revisar atletas",
       "testDay": "Planificar jornada de tests",

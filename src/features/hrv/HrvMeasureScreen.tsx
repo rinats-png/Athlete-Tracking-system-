@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Bluetooth, Check, HeartPulse, Square } from 'lucide-react'
+import { Bluetooth, Check, HeartPulse, Pencil, Square } from 'lucide-react'
+import { InfoCard } from '@/features/shared/InfoCard'
+import { IconTile } from '@/components/ui/Row'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Fold } from '@/features/tests/Fold'
 import { Button } from '@/components/ui/Button'
 import { KydonArc } from '@/components/kydon/KydonFormen'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { AREA_IMAGES } from '@/data/visuals'
 import { MetricMeta } from '@/features/shared/MetricMeta'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -175,18 +176,26 @@ export function HrvMeasureScreen() {
 
   return (
     <>
-      <ScreenHeader eyebrow={t('hrv.eyebrow')} title={t('hrv.title')} intro={t('hrv.intro')} image={AREA_IMAGES.hrv} />
+      <ScreenHeader className="mb-3" eyebrow={t('v17.tb.hrvEyebrow')} title={t('v17.tb.hrvTitle')} intro={t('hrv.intro')} />
+      <p className="k-text mb-4">{t('v17.tb.hrvLead')}</p>
 
       {support === 'unsupported' && (
-        <Panel className="mb-4" data-testid="hrv-unsupported">
-          <PanelHeader title={t('hrv.unsupported.title')} />
-          <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary">
-            {t('hrv.unsupported.body')}{' '}
-            <Link to="/beobachtung" className="underline underline-offset-2">
-              {t('hrv.unsupported.manual')}
-            </Link>
-          </p>
-        </Panel>
+        <div className="mb-4" data-testid="hrv-unsupported">
+          <InfoCard title={t('v17.tb.hrvNoBelt')} icon={<Bluetooth aria-hidden />}>{t('v17.tb.hrvNoBeltBody')}</InfoCard>
+          <Link to="/beobachtung" className="k-quiet mt-3 flex min-h-12 items-center justify-center gap-2.5 !rounded-pill px-4 text-[14px] font-bold text-accent-text">
+            {t('hrv.unsupported.manual')}
+            <Pencil size={17} aria-hidden />
+          </Link>
+          <h2 className="section-title mt-4 mb-[11px]">{t('v17.tb.hrvHow')}</h2>
+          <ol className="panel divide-y divide-line px-[15px] py-[3px]">
+            {(['hrvStep1', 'hrvStep2', 'hrvStep3'] as const).map((key, i) => (
+              <li key={key} className="flex min-h-16 items-center gap-3 py-2">
+                <IconTile>{i + 1}</IconTile>
+                <span className="k-h3 min-w-0">{t(`v17.tb.${key}`)}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
       )}
       {support === 'no_adapter' && (
         <p className="mb-4 text-[13px] text-warning" data-testid="hrv-no-adapter">
@@ -342,6 +351,7 @@ export function HrvMeasureScreen() {
         </ul>
         <p className="border-t border-line px-[18px] py-2 text-[12px] leading-relaxed text-ink-muted">{t('hrv.straps.unchecked')}</p>
         <p className="border-t border-line px-[18px] py-2 text-[12px] leading-relaxed text-ink-muted">{t('hrv.straps.browsers')}</p>
+        {support === 'unsupported' && <p className="border-t border-line px-[18px] py-2 text-[12px] leading-relaxed text-ink-muted">{t('hrv.unsupported.body')}</p>}
       </Fold>
 
       <p className="mb-6 max-w-[62ch] text-[12px] leading-relaxed text-ink-muted">{t('hrv.noAdvice')}</p>

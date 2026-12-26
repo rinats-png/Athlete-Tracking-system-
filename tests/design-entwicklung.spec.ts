@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { resetState } from './helpers'
+import { resetState, openComparisons } from './helpers'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredResult } from '../src/lib/store/localStore'
 
@@ -23,6 +23,7 @@ async function open(page: Page, values: number[]) {
     localStorage.setItem('kydon.mode', 'guest')
   }, data)
   await page.goto(`/ergebnis/${results[results.length - 1].id}`, { waitUntil: 'domcontentloaded' })
+  await openComparisons(page)
   const block = page.getByTestId('development')
   await expect(block).toBeVisible()
   return block

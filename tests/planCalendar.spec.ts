@@ -147,6 +147,6 @@ test.describe('Plankalender: Bildschirm', () => {
       localStorage.setItem('kydon.data.v1', JSON.stringify(data))
     })
     await page.goto('/plan/kalender', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByText('Es gibt keinen aktiven Block.')).toBeVisible()
+    await expect(page.getByText('Noch kein aktiver Plan')).toBeVisible()
   })
 })

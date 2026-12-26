@@ -103,9 +103,10 @@ test('SJFT: Übersicht und Verlauf zeigen dasselbe Vorzeichen und nennen die Ric
   const richtung = 'Weniger ist besser'
   await page.goto('/', { waitUntil: 'domcontentloaded' })
   const zeile = page.getByTestId('change-special_judo_fitness_test')
+  // Betrag und Richtung stehen aufgeklappt (Designprüfung 001: zwei Zeilen je Ergebnis).
+  await zeile.getByRole('button').click()
   await expect(zeile).toContainText(/−1,2\sIndex/)
   await expect(zeile).toContainText('Weniger ist besser')
-  await zeile.getByRole('button').click()
   await expect(zeile).not.toContainText('Plus =')
   await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
   const verlauf = page.getByTestId('history-trend')

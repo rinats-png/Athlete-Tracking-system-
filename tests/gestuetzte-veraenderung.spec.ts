@@ -14,7 +14,7 @@ import { changeReport, heldChange, heldKey } from '../src/domain/change'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredData, StoredResult } from '../src/lib/store/localStore'
 import { sanitizeFacts } from '../supabase/functions/_shared/phrase'
-import { ADVICE_OFF_REASON, PLAN_OFF_REASON, PLAN_ON, SKIP_ADVICE } from './helpers'
+import { ADVICE_OFF_REASON, PLAN_OFF_REASON, PLAN_ON, SKIP_ADVICE, openComparisons } from './helpers'
 import { messung, openStore } from './trainerDemo'
 
 /**
@@ -152,6 +152,7 @@ for (const [name, werte] of [['zweite', ZWEITE], ['dritte', DRITTE]] as const) {
       await page.goto('/performance')
       await expect(page.getByTestId('perf-change')).toContainText(satz)
       await page.goto(`/ergebnis/c-${werte.length - 1}`)
+      await openComparisons(page)
       await expect(page.getByTestId('development-held')).toContainText(satz)
       await expect(page.getByTestId('noise-advantage')).toHaveCount(0)
       await expect(page.locator('main')).not.toContainText(WIDERSPRUCH)
@@ -190,6 +191,7 @@ test.describe('Spätere Messungen wieder auf dem alten Niveau', () => {
     await page.clock.setFixedTime(HEUTE)
     await openStore(page, bestand(danach))
     await page.goto('/ergebnis/c-6')
+    await openComparisons(page)
     await expect(page.getByTestId('development-held')).toContainText(satzBis(1, 3))
     await expect(page.locator('main')).not.toContainText(/Seit [^.]*\. ?\S* ?2026 (liegt|liegen)/)
     await page.goto('/verlauf/test/cooper_12min')
@@ -224,6 +226,7 @@ for (const lang of ['de', 'en', 'fr', 'es', 'nl', 'sv', 'nb', 'da']) {
     await openStore(page, bestand(reihe(ZWEITE)))
     await page.evaluate((l) => localStorage.setItem('kydon.locale', l), lang)
     await page.goto('/ergebnis/c-6')
+    await openComparisons(page)
     const held = page.getByTestId('development-held')
     const anfang = (texte.change.held.below as string).split('{{from}}')[0]
     await expect(held).toContainText(anfang)

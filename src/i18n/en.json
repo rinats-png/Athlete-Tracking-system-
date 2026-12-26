@@ -565,9 +565,27 @@
     "guideOpen": "Open",
     "guideHint": "Instructions, comparison and procedure.",
     "prepareStart": "Prepare to start",
-    "needHead": "What you need",
+    "needHead": "Preparation",
     "lastHead": "Your latest value",
-    "historyFold": "History and analysis"
+    "historyFold": "History and analysis",
+    "fieldTest": "Field test",
+    "total": "In total",
+    "lastDistance": "Last distance",
+    "track": "Course",
+    "schedule": "Schedule",
+    "warmup": "Warm-up and set-up",
+    "safetyAndSteps": "Safety and steps",
+    "noteHeat": "Postpone in great heat.",
+    "noteSpotter": "Needs a second person as a spotter.",
+    "noteRead": "Read the safety and stop instructions before you start.",
+    "question": {
+      "distance": "How far can you go?",
+      "time": "How fast are you?",
+      "hold": "How long can you hold?",
+      "weight": "How much weight can you lift?",
+      "reps": "How many reps can you do?",
+      "height": "How high do you jump?"
+    }
   },
   "emphasis": {
     "focus": {
@@ -686,7 +704,6 @@
   "diag": {
     "eyebrow": "Diagnostics",
     "title": "What do you want to test?",
-    "intro": "Choose first, then the list. The database holds {{count}} tests — the ones relevant to you come first.",
     "noSportHint": "No main sport chosen yet.",
     "sports": "Your sports",
     "addSport": "Add another sport",
@@ -711,7 +728,7 @@
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tests",
     "openSport": "Open sport",
-    "search": "Search test, sport or goal",
+    "search": "Test, sport or goal",
     "measured": "{{n}} of {{of}} measured",
     "areaHints": {
       "strength": "Relevant strength tests.",
@@ -722,7 +739,7 @@
   },
   "sport": {
     "eyebrow": "Sport",
-    "standing": "Your current standing",
+    "standing": "Your values",
     "noStanding": "No result for this sport yet.",
     "recommended": "Recommended tests",
     "recommendedHint": "Prioritised by what tells you most right now.",
@@ -972,7 +989,8 @@
     "next": {
       "title": "Next test",
       "open": "Open test",
-      "none": "No test suggested."
+      "none": "No test suggested.",
+      "alternative": "Alternative"
     },
     "event": {
       "title": "Competition",
@@ -1081,7 +1099,13 @@
       "open": "No verdict possible yet",
       "line": "Trend of {{count}} measurements",
       "all": "All results",
-      "baselineConditions": "Baseline under these conditions"
+      "baselineConditions": "Baseline under these conditions",
+      "short": {
+        "better": "better",
+        "worse": "worse",
+        "within_noise": "within variation",
+        "open": "change open"
+      }
     },
     "dataTitle": "Your measurements so far",
     "coverageIn": "Core tests · {{sport}}",
@@ -1512,6 +1536,7 @@
   },
   "coachToday": {
     "actions": {
+      "team": "Manage team",
       "report": "Group report",
       "review": "Review athletes",
       "testDay": "Plan test day",

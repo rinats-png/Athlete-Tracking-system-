@@ -21,7 +21,7 @@ import { withheldGap } from '../src/features/tests/preparation'
 import { formatDuration, formatMeasurement, formatNumber } from '../src/lib/format'
 import { deriveMetrics, primaryValue } from '../src/lib/metrics/derive'
 import type { StoredResult } from '../src/lib/store/localStore'
-import { openGuest } from './helpers'
+import { openGuest, openComparisons } from './helpers'
 import { withReference } from './referenceFixture'
 
 /** Mängel der unabhängigen Abnahme vom 22.12.2026, je Mangel ein Regressionsfall. Fiktive Daten. */
@@ -167,6 +167,7 @@ async function seed(page: Page, results: StoredResult[], locale = 'de', discipli
 }
 const open = async (page: Page, r: StoredResult) => {
   await page.goto(`/ergebnis/${r.id}`, { waitUntil: 'domcontentloaded' })
+  await openComparisons(page)
   await page.getByTestId('result-actions').waitFor()
 }
 const LOCALES = ['de', 'en', 'fr', 'es', 'nl', 'da', 'sv', 'nb']

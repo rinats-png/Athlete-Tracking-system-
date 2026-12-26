@@ -1,19 +1,26 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Timer } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { pick } from '@/i18n/pick'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { ProgressCard } from '@/components/ui/Progress'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
+import { abilityList } from '@/features/shared/TestRows'
+import { motivFuer } from '@/data/motive'
+import { testThumbImage } from '@/data/testImages'
+import { NEUTRAL_IMAGE } from '@/data/exerciseImages'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { metricLabelKey } from '@/domain/metricLabel'
 import { CRITICAL_SPEED_SOURCE, criticalSpeed, criticalSpeedIssue, moduleReadout, type MetricReadout } from '@/domain/sportModule'
 import { getTest } from '@/data/testCatalog'
-import type { SportCategoryId } from '@/data/sportProfiles'
+import { disciplineById, SPORT_CATEGORIES, type SportCategoryId } from '@/data/sportProfiles'
 import { eurMethodMissing, eurReadout, speedReserveReadout } from '@/domain/combinedMetrics'
 import { csIntensityDomains } from '@/domain/fieldPhysiology'
 import { formulaFor } from '@/domain/formulaRegistry'
@@ -57,6 +64,9 @@ export function SportModuleScreen() {
   const eurNoMethod = useMemo(() => eurMethodMissing(data.results), [data.results])
   const domains = cs ? csIntensityDomains(cs.speed) : null
 
+  const discipline = disciplineById(data.profile.disciplineId)
+  const sportName = pick(discipline?.name ?? SPORT_CATEGORIES.find((c) => c.id === category)?.name, locale) ?? ''
+
   if (!readout) {
     return (
       <>
@@ -74,29 +84,32 @@ export function SportModuleScreen() {
     )
   }
 
+  const measured = readout.metrics.filter((metric) => metric.latest != null)
+  const unmeasured = readout.metrics.filter((metric) => metric.latest == null)
+  const sources = measured.map((metric) => metric.fromTest).filter((slug): slug is string => !!slug)
+
   return (
     <>
-      <ScreenHeader eyebrow={t('sportModule.eyebrow')} title={t('sportModule.title')} intro={t('sportModule.intro')} />
+      <ScreenHeader eyebrow={t('messen.moduleEyebrow', { sport: sportName })} title={t('messen.moduleTitle')} intro={t('sportModule.intro')} />
 
-      <p role="note" className="mb-4 rounded-[20px] bg-[var(--k-tone-ok)] px-[18px] py-4 text-[14px] leading-snug text-ink" data-testid="sport-module-scope">
-        {t('sportModule.scope')}
-      </p>
-
-      <Panel data-testid="sport-module">
-        <PanelHeader
-          title={t('sportModule.figures')}
-          subtitle={t('sportModule.coverage', { measured: readout.measured, total: readout.metrics.length })}
-        />
-        <div className="px-4 py-3">
-          <ul className="divide-y divide-line">
-            {readout.metrics.map((metric) => (
-              <li key={metric.key} className="py-3" data-testid={`metric-${metric.key}`}>
-                <Figure metric={metric} />
-              </li>
+      <div className="max-w-2xl" data-testid="sport-module">
+        <PhotoHero short className="mb-3" motiv={motivFuer({ sport: data.profile.disciplineId, ansicht: 'held' })} chip={sportName} title={abilityList(sources, t, locale) || t('sportModule.figures')} />
+        <ProgressCard className="mb-5" title={t('messen.captured')} done={readout.measured} total={readout.metrics.length} note={t('sportModule.coverage', { measured: readout.measured, total: readout.metrics.length })} />
+        {measured.length > 0 && (
+          <RowGroup title={t('messen.present')} className="mb-5">
+            {measured.map((metric) => (
+              <Figure key={metric.key} metric={metric} />
             ))}
-          </ul>
-        </div>
-      </Panel>
+          </RowGroup>
+        )}
+        {unmeasured.length > 0 && (
+          <RowGroup title={t('messen.openMeasurements')}>
+            {unmeasured.map((metric) => (
+              <Figure key={metric.key} metric={metric} />
+            ))}
+          </RowGroup>
+        )}
+      </div>
 
       {cs && (
         <Panel className="mt-4" data-testid="critical-speed">
@@ -205,6 +218,10 @@ export function SportModuleScreen() {
         </Panel>
       )}
 
+      <p role="note" className="mt-4 rounded-[20px] bg-[var(--k-tone-ok)] px-[18px] py-4 text-[14px] leading-snug text-ink" data-testid="sport-module-scope">
+        {t('sportModule.scope')}
+      </p>
+
       <Panel className="mt-4">
         <div className="px-4 py-3">
           <p className="max-w-[62ch] text-[13px] leading-relaxed text-ink-secondary">{t('sportModule.toHistory')}</p>
@@ -221,43 +238,39 @@ export function SportModuleScreen() {
 
   function Figure({ metric }: { metric: MetricReadout }) {
     const name = t(metricLabelKey(metric.fromTest ?? '', metric.key), { defaultValue: metric.key })
+    const slug = metric.fromTest
+    const image = slug ? testThumbImage(slug) : null
 
     if (metric.latest == null) {
       return (
-        <div className="flex flex-wrap items-baseline gap-x-3">
-          <span className="min-w-0 basis-48">{name}</span>
-          {/* Nicht gemessen ist nicht schwach — und keine Null. */}
-          <span className="text-[13px] text-ink-muted" data-testid={`unmeasured-${metric.key}`}>
-            {t(metric.outdated ? 'result.outdatedMetric' : 'sportModule.notMeasured')}
-          </span>
-          <Button asChild variant="ghost" size="sm" className="-ml-3">
-            <Link to="/diagnostik">{t('sportModule.measureIt')}</Link>
-          </Button>
-        </div>
+        // Nicht gemessen ist nicht schwach — und keine Null.
+        <Row
+          to="/diagnostik"
+          testId={`metric-${metric.key}`}
+          lead={<RowThumb><Timer aria-hidden /></RowThumb>}
+          title={name}
+          sub={<span data-testid={`unmeasured-${metric.key}`}>{t(metric.outdated ? 'result.outdatedMetric' : 'sportModule.notMeasured')}</span>}
+        />
       )
     }
 
+    // Gestalt der Wertzeile; im Dokument folgt die Zahl gleich auf ihren Namen.
     return (
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="min-w-0 basis-48">{name}</span>
-        <span className="readout text-[20px] tabular-nums">
-          {formatNumber(metric.latest, locale, metric.digits)}
-          {/_(percent|pct)$/.test(metric.key) && '\u00a0%'}
+      <div data-testid={`metric-${metric.key}`} className="grid min-h-16 grid-cols-[auto_minmax(0,1fr)_auto] content-center items-center gap-x-[11px] py-[11px]">
+        <span className="row-span-2 flex"><RowThumb image={image === NEUTRAL_IMAGE ? null : image} /></span>
+        <span className="k-h3 text-ink hyphens-auto [overflow-wrap:anywhere]">{name}</span>
+        <span className="readout row-span-2 text-right text-[14px] font-[690] text-ink">{formatNumber(metric.latest, locale, metric.digits)}{/_(percent|pct)$/.test(metric.key) && '\u00a0%'}</span>
+        <span className="k-small col-start-2 mt-[3px] block">
+          {metric.latestAt && <span className="block">{formatDate(metric.latestAt, locale)}{slug ? ` · ${testName(slug, locale)}` : ''}</span>}
+          {metric.change != null && metric.previousAt && (
+            // Die Differenz mit Vorzeichen. Keine Farbe, kein Pfeil, kein
+            // Urteil — ob sie über dem Messfehler liegt, sagt der Verlauf.
+            <span className="block tabular-nums" data-testid={`change-${metric.key}`}>
+              {formatSigned(metric.change, locale, metric.digits)}{' '}
+              {t('sportModule.sincePrevious', { date: formatDate(metric.previousAt, locale) })}
+            </span>
+          )}
         </span>
-        {metric.change != null && metric.previousAt && (
-          // Die Differenz mit Vorzeichen. Keine Farbe, kein Pfeil, kein
-          // Urteil — ob sie über dem Messfehler liegt, sagt der Verlauf.
-          <span className="text-[12px] tabular-nums text-ink-secondary" data-testid={`change-${metric.key}`}>
-            {formatSigned(metric.change, locale, metric.digits)}{' '}
-            {t('sportModule.sincePrevious', { date: formatDate(metric.previousAt, locale) })}
-          </span>
-        )}
-        {metric.latestAt && (
-          <span className="text-[12px] text-ink-muted">
-            {formatDate(metric.latestAt, locale)}
-            {metric.fromTest ? ` · ${testName(metric.fromTest, locale)}` : ''}
-          </span>
-        )}
       </div>
     )
   }

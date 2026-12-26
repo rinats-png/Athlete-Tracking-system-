@@ -5,12 +5,15 @@ import { thinKey } from '@/features/shared/basisLine'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowUpRight, ChevronRight, ClipboardList, FileText, Flag } from 'lucide-react'
+import { ClipboardList, FileText, Flag, Users } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
-import { SportHero } from '@/components/ui/SportHero'
+import { IconTile, Row, RowGroup, RowThumb } from '@/components/ui/Row'
+import { PhotoHero, PhotoTile } from '@/components/ui/PhotoHero'
+import { StatusMeter } from '@/components/ui/Progress'
+import { motivFuer } from '@/data/motive'
+import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { InfoNote } from '@/components/ui/InfoNote'
-import { disciplineById } from '@/data/sportProfiles'
+import { readAccount } from '@/features/auth/account'
 import { cn } from '@/lib/utils'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { useLocale } from '@/features/shared/useLocale'
@@ -20,7 +23,6 @@ import { axisLabel } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
 import type { AppLocale } from '@/i18n/locales'
-import { testThumbImage } from '@/data/testImages'
 import { formatDate, formatNumber } from '@/lib/format'
 import { checkinsOf, teamCheckins } from '@/domain/checkin'
 import { coachCopilot, type DraftSpec } from '@/domain/coachCopilot'
@@ -51,12 +53,6 @@ export function CoachToday() {
   // Bei gemischten Gruppen gilt Matrix und Muster nur für eine Sportart — sagen, für welche.
   const mixed = useMemo(() => hasMixedDisciplines(teamRoster(athletes)), [athletes])
   const d = (day: string) => formatDate(`${day}T12:00:00Z`, locale)
-  // Motiv der Bildkarte: die häufigste Sportart im Kader.
-  const discipline = useMemo(() => {
-    const counts = new Map<string, number>()
-    for (const a of teamRoster(athletes)) if (a.profile.disciplineId) counts.set(a.profile.disciplineId, (counts.get(a.profile.disciplineId) ?? 0) + 1)
-    return disciplineById([...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null)
-  }, [athletes])
 
   if (status.total === 0) {
     return <EmptyState title={t('coachDash.emptyTitle')} body={t('coachDash.emptyBody')} action={<AddAthleteButton />} />
@@ -69,31 +65,36 @@ export function CoachToday() {
   const now = new Date()
   const date = new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'long' }).format(now)
   const testDay = today.testDay
+  const hour = now.getHours()
+  const greeting = hour < 11 ? 'morning' : hour < 18 ? 'day' : 'evening'
+  // Begrüsst wird das Konto (der Trainer), nie die gerade betrachtete Person.
+  const coachName = readAccount()?.name.trim().split(/\s+/)[0] ?? ''
+  const longDay = (day: string) => new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(new Date(`${day}T12:00:00Z`))
   const isToday = testDay?.plannedOn === localDay(now)
   // Alle mit einem Grund, nicht nur die gezeigten.
   const flagged = status.total - status.current
-  // Farbe UND Zahl mit Wort: die Legende steht in derselben Reihenfolge wie der Balken.
-  const segments = [
-    ['current', status.current, 'var(--k-progress)'],
-    ['review', status.review, 'var(--ink-muted)'],
-    ['overdue', status.overdue, 'color-mix(in oklab, var(--k-signal-note) 72%, var(--ink))'],
-  ] as const
 
   return (
     <div data-testid="coach-today">
-      <header className="mb-4">
-        <p className="eyebrow">{data.branding.organisation || t('coachToday.area')} / {date}</p>
-        <h1 className="mt-1 font-display text-[32px] leading-[1.12] font-bold tracking-[-0.035em] [overflow-wrap:anywhere] hyphens-auto sm:text-[40px]">{t('coachToday.heading')}</h1>
-      </header>
+      <ScreenHeader
+        eyebrow={`${data.branding.organisation || t('coachToday.area')} / ${date}`}
+        title={t('coachToday.heading')}
+        sub={coachName ? t(`athleteToday.greeting.${greeting}`, { name: `, ${coachName}` }) : undefined}
+        // Am Telefon unter 900 px Höhe geht die Vorlage vor: die Begrüssung weicht dem Schnellzugriff.
+        className="max-lg:[@media(max-height:899px)]:[&_p]:hidden"
+      />
 
       <div className="grid grid-cols-1 gap-4 [overflow-wrap:anywhere] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start lg:gap-6">
-        <div className="flex min-w-0 flex-col gap-4">
-          {/* Blickfang: der nächste Testtag als Bildkarte mit einer Taste. */}
-          <SportHero
+        <div className="flex min-w-0 flex-col gap-3">
+          {/*
+            Blickfang: der nächste Testtag mit einer Taste. Das Trainer- und
+            Mannschaftsfoto kommt aus dem Bildregister; bis zur Freigabe steht dort
+            die neutrale Fläche, nie ein Bild, das eine Sportart behauptet.
+          */}
+          <PhotoHero
             testId="today-testday"
-            disciplineId={discipline?.id ?? null}
-            categoryId={discipline?.categoryId ?? null}
-            chip={testDay && isToday ? `${t('coachToday.title')} · ${d(testDay.plannedOn)}` : t('coachToday.testDay.title')}
+            motiv={motivFuer({ thema: 'team', ansicht: 'held' })}
+            chip={testDay && isToday ? `${t('coachToday.title')} · ${longDay(testDay.plannedOn)}` : t('coachToday.testDay.title')}
             title={testDay ? testDay.title || t('testDay.plural') : t('coachToday.testDay.none')}
             sub={testDay ? (
               <>
@@ -105,66 +106,48 @@ export function CoachToday() {
             go={t(testDay ? 'coachToday.testDay.open' : 'coachToday.actions.testDay')}
           />
 
-          {/* Messstand: ein Balken, drei beschriftete Zahlen. */}
-          <section data-testid="today-status" className="panel px-[18px] pt-2 pb-4">
-            <div className="flex flex-wrap items-center justify-between gap-x-3">
-              <div className="flex items-center gap-4">
-                <h2 className="section-title">{t('coachToday.status.heading')}</h2>
-                <InfoNote text={t('coachToday.status.note')} title={t('coachToday.status.heading')} testId="today-status-info" />
-              </div>
-              <p className="text-[13px] text-ink-secondary">
-                <span>{t('coachToday.status.title')}</span> · <span>{t('coachToday.status.athletes', { count: status.total })}</span>
-              </p>
-            </div>
-            <div className="mt-1 flex h-3 gap-0.5 overflow-hidden rounded-pill bg-[var(--k-progress-track)]" aria-hidden>
-              {segments.map(([key, n, color]) => (n > 0 ? <i key={key} data-segment={key} className="block h-full min-w-1.5" style={{ flex: `${n} 1 0%`, background: color }} /> : null))}
-            </div>
-            {/* Der Vorbehalt steht sichtbar; die Erklärung liegt hinter dem ⓘ. */}
-            <p className="mt-2 text-[12px] text-ink-secondary" data-testid="today-status-caveat">{t('coachToday.status.caveat')}</p>
-            {/* Umbricht als Ganzes: kein Wort wird in einer Drittelspalte getrennt. */}
-            <ul className="mt-3 flex flex-wrap justify-between gap-x-4 gap-y-3">
-              {segments.map(([key, n, color], i) => (
-                <li key={key} data-testid={`status-${key}`} className={cn(i === 1 && 'text-center', i === 2 && 'ml-auto text-right')}>
-                  <span className="readout block text-[28px] leading-none font-bold text-ink">{n}</span>
-                  <span className="mt-1 block text-[13px] leading-snug whitespace-nowrap text-ink-secondary">
-                    <i aria-hidden className="mr-1.5 inline-block size-2 rounded-full" style={{ background: color }} />
-                    {t(`coachToday.status.${key}`)}
-                  </span>
-                </li>
-              ))}
-            </ul>
+          {/* Messstand: eine Karte mit Balken und drei Zählern; die Erklärung liegt hinter dem ⓘ. */}
+          <section data-testid="today-status">
+            <StatusMeter
+              title={t('coachToday.status.heading')}
+              total={<span className="inline-flex items-center gap-3">{t('coachToday.status.athletes', { count: status.total })}<InfoNote text={t('coachToday.status.note')} title={t('coachToday.status.heading')} testId="today-status-info" className="-my-3" /></span>}
+              parts={([['ok', 'current'], ['check', 'review'], ['due', 'overdue']] as const).map(([tone, key]) => ({ tone, count: status[key], label: t(`coachToday.status.${key}`).toLocaleLowerCase(locale) }))}
+              // Der Vorbehalt steht sichtbar (Prüfbefund M4), in der Karte: er verschiebt nichts Eigenes.
+              note={t('coachToday.status.caveat')}
+              noteTestId="today-status-caveat"
+            />
           </section>
 
           <section data-testid="today-priority">
-            <div className="flex flex-wrap items-center justify-between gap-x-3 px-1">
-              <h2 className="section-title">{t('coachToday.priority.title')}</h2>
-              <Link to="/trainer" className="inline-flex min-h-11 min-w-11 items-center justify-end text-[14px] font-semibold text-accent-text underline-offset-4 hover:underline">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 px-px">
+              <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+                <h2 className="section-title">{t('coachToday.priority.title')}</h2>
+                {/* Alle mit Grund, auch die nicht gezeigten; neben dem Titel, damit die Liste keine Zeile Höhe kostet. */}
+                {flagged > 1 && (
+                  <span className={cn('text-[13px] text-ink-secondary', flagged <= today.priority.length && 'lg:hidden [@media(min-height:1000px)]:hidden')} data-testid="today-priority-count">{t('coachToday.priority.flagged', { count: flagged })}</span>
+                )}
+              </div>
+              <Link to="/trainer" className="relative z-[1] -my-1.5 inline-flex min-h-11 min-w-11 items-center justify-end text-[14px] font-semibold text-accent-text underline-offset-4 hover:underline">
                 {t('coachToday.priority.all')}
               </Link>
             </div>
             {today.priority.length === 0 ? (
-              <p className="px-1 text-[14px] text-ink-secondary">{t('coachToday.priority.none')}</p>
+              <p className="px-px text-[14px] text-ink-secondary">{t('coachToday.priority.none')}</p>
             ) : (
               <>
-                <ul className="panel divide-y divide-line px-3">
-                  {today.priority.map((p) => (
-                    <li key={p.id}>
-                      <button type="button" onClick={() => open(p.id)} className="flex min-h-16 w-full items-center gap-3 py-2 text-left">
-                        <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-accent-quiet font-display text-[14px] font-semibold text-accent-text">
-                          {initials(p.name)}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-[16px] font-semibold [overflow-wrap:anywhere]"><PersonName name={p.name || t('coach.unnamed')} /></span>
-                          <span className="block text-[13px] text-ink-secondary">{reasonText(p, t, locale)}</span>
-                        </span>
-                        <ChevronRight size={18} aria-hidden className="shrink-0 text-ink-muted" />
-                      </button>
-                    </li>
+                <RowGroup>
+                  {today.priority.map((p, i) => (
+                    <Row
+                      key={p.id}
+                      onClick={() => open(p.id)}
+                      lead={<IconTile><span aria-hidden>{initials(p.name)}</span></IconTile>}
+                      title={<PersonName name={p.name || t('coach.unnamed')} />}
+                      sub={reasonText(p, t, locale)}
+                      // Am niedrigen Schirm steht nur der dringendste Fall vorn; Gruppentest und Messstation bleiben ohne Scrollen erreichbar.
+                      className={cn(i > 0 && 'max-lg:[@media(max-height:999px)]:hidden')}
+                    />
                   ))}
-                </ul>
-                {flagged > today.priority.length && (
-                  <p className="mt-2 px-1 text-[13px] text-ink-secondary" data-testid="today-priority-count">{t('coachToday.priority.flagged', { count: flagged })}</p>
-                )}
+                </RowGroup>
               </>
             )}
           </section>
@@ -172,14 +155,15 @@ export function CoachToday() {
 
         <div className="flex min-w-0 flex-col gap-4">
           <section data-testid="today-actions">
-            <h2 className="section-title mb-2 px-1">{t('coachToday.actions.title')}</h2>
-            <div className="grid grid-cols-2 gap-3">
-              <ActionTile to="/trainer/gruppentest" slug="countermovement_jump" label={t('coachToday.actions.group')} />
-              <ActionTile to="/trainer/kiosk" slug="grip_strength" label={t('coachToday.actions.station')} />
+            <h2 className="section-title mb-[11px] px-px">{t('coachToday.actions.title')}</h2>
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-2.5">
+              <PhotoTile to="/trainer/gruppentest" motiv={motivFuer({ thema: 'gruppentest', ansicht: 'kachel' })} title={t('coachToday.actions.group')} className="max-lg:!min-h-[116px]" />
+              <PhotoTile to="/trainer/kiosk" motiv={motivFuer({ thema: 'messstation', ansicht: 'kachel' })} title={t('coachToday.actions.station')} className="max-lg:!min-h-[116px]" />
             </div>
-            <RowGroup flat className="mt-2">
+            <RowGroup className="mt-3">
               {(
                 [
+                  ['/profil#betreute-athleten', Users, 'team'] as const,
                   // Ohne Testtag trägt schon die Bildkarte «Testtag planen».
                   ...(testDay ? [['/trainer/testtag', ClipboardList, 'testDay'] as const] : []),
                   ['/trainer', Flag, 'review'] as const,
@@ -275,19 +259,6 @@ export function CoachToday() {
 }
 
 const initials = (name: string) => name.trim().split(/\s+/).slice(0, 2).map((w) => w.charAt(0)).join('').toUpperCase() || '?'
-
-/** Bildkachel im Schnellzugriff; das Testbild ist Schmuck, der Name steht darunter. */
-function ActionTile({ to, slug, label }: { to: string; slug: string; label: string }) {
-  const image = testThumbImage(slug)
-  return (
-    <Link to={to} className="k-testbild-grund relative flex min-h-[136px] min-w-0 items-end rounded-[var(--radius-card)] p-3 text-white">
-      {image && <img src={image} alt="" loading="lazy" decoding="async" className="k-testbild absolute inset-0 -z-10 size-full object-cover" />}
-      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[rgb(10_36_27/0.9)] via-[rgb(10_36_27/0.35)] to-transparent" />
-      <ArrowUpRight size={18} aria-hidden className="absolute top-3 right-3" />
-      <span className="min-w-0 text-[16px] leading-tight font-bold hyphens-auto [overflow-wrap:anywhere]">{label}</span>
-    </Link>
-  )
-}
 
 function reasonText(p: PriorityAthlete, t: (k: string, o?: Record<string, unknown>) => string, locale: AppLocale): string {
   // Ein fallender Test wird genannt, mehrere werden gezählt.

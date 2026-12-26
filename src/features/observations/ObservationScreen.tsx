@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChevronDown, HeartPulse, Plus, Trash2 } from 'lucide-react'
+import { Activity, Check, ChevronDown, HeartPulse, Moon, Pencil, Thermometer, Trash2, Wind } from 'lucide-react'
+import { PhotoHero } from '@/components/ui/PhotoHero'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { InfoNote } from '@/components/ui/InfoNote'
-import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
+import { IconTile, Row, RowGroup } from '@/components/ui/Row'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
@@ -20,6 +21,16 @@ import { ageAt } from '@/domain/age'
 import { draftPerson, inputDraftKey, readInputDraft, writeInputDraft } from '@/features/tests/runDraft'
 
 interface ObservationDraft { key: string; value: string; observedAt: string; device: string; note: string }
+
+/** Die vier Kurzwege des Entwurfs 070; alle Werte stehen weiter in der Auswahl. */
+const SHORTCUTS = [
+  { key: 'resting_hr_bpm', icon: HeartPulse },
+  { key: 'sleep_h', icon: Moon },
+  { key: 'wbgt_c', icon: Thermometer },
+  { key: 'mip_cm_h2o', icon: Wind },
+]
+
+const fieldBox = 'mt-1 w-full border-0 bg-transparent p-0 text-[16px] font-bold text-ink'
 
 const GROUPS: ObservationGroup[] = ['recovery', 'load', 'environment', 'sensor', 'body', 'screening', 'skill']
 
@@ -59,6 +70,8 @@ export function ObservationScreen() {
   }, [draftKey, touched, key, value, observedAt, device, note])
 
   const definition = observationByKey(key)
+  const [more, setMore] = useState(() => device !== '' || note !== '' || observedAt !== localDay())
+  const form = useRef<HTMLDivElement>(null)
 
   // Die Durchführungsbeschreibungen liegen im nachgeladenen Teil; sie gehören
   // nicht ins Startpaket und werden erst gebraucht, wenn ein Wert gewählt ist.
@@ -126,36 +139,23 @@ export function ObservationScreen() {
   return (
     <>
       <ScreenHeader
-        eyebrow={t('observation.title')}
+        eyebrow={t('diary.title')}
         title={t('observation.title')}
         intro={t('observation.intro')}
       />
 
-      <RowGroup flat className="mb-4">
-        <Row
-        to="/hrv-messung"
-          testId="hrv-link"
-          lead={<RowThumb><HeartPulse aria-hidden /></RowThumb>}
-          title={t('hrv.linkTitle')}
-          sub={t('hrv.linkBody')}
-        />
-      </RowGroup>
+      <PhotoHero short className="mb-3" testId="hrv-link" to="/hrv-messung" chip={t('v17.tb.restValues')} title={t('v17.tb.hrvBelt')} />
 
-      <Panel className="mb-4 p-[18px]">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-[17px] font-bold">{t('observation.add')}</h2>
-          <InfoNote text={t('observation.why')} title={t('observation.add')} />
-        </div>
-        <div className="mt-2 grid gap-3 sm:grid-cols-2">
-          {/* Die betonte Frage zuerst: welcher Wert, wie hoch. */}
-          <div className="grid gap-3 sm:col-span-2 sm:grid-cols-2" data-testid="observation-focus">
-          <label className="text-[13px]">
-            <span className="font-semibold text-ink-secondary">{t('observation.title')}</span>
+      <div className="mb-4 space-y-3" ref={form}>
+        {/* Die betonte Frage zuerst: welcher Wert, wie hoch. */}
+        <div className="space-y-3" data-testid="observation-focus">
+          <label className="panel block px-[17px] py-3 focus-within:outline-2 focus-within:outline-[var(--focus)]">
+            <span className="k-small block">{t('observation.title')}</span>
             <select
               aria-label={t('observation.title')}
               value={key}
               onChange={(e) => setKey(e.target.value)}
-              className="mt-1 min-h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
+              className={`${fieldBox} min-h-9`}
             >
               {GROUPS.map((group) => (
                 <optgroup key={group} label={t(`observation.groups.${group}`)}>
@@ -169,8 +169,8 @@ export function ObservationScreen() {
             </select>
           </label>
 
-          <label className="text-[13px]">
-            <span className="font-semibold text-ink-secondary">
+          <label className="panel relative block px-[17px] py-3 focus-within:outline-2 focus-within:outline-[var(--focus)]">
+            <span className="k-small block">
               {t('observation.value')}
               {definition ? ` (${definition.unit})` : ''}
             </span>
@@ -180,11 +180,19 @@ export function ObservationScreen() {
               aria-label={t('observation.value')}
               value={value}
               onChange={(e) => setValue(e.target.value)}
-              className="readout mt-1 min-h-14 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[26px] font-semibold"
+              className={`${fieldBox} readout min-h-11 pr-7 !text-[22px]`}
             />
+            <Pencil size={17} aria-hidden className="pointer-events-none absolute right-4 bottom-6" />
           </label>
-          </div>
+        </div>
 
+        {/* Datum, Gerät und Notiz: eine Ebene tiefer; offen, sobald etwas darin steht. */}
+        <details className="group panel px-[17px]" open={more} onToggle={(e) => setMore(e.currentTarget.open)} data-testid="observation-more">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-[14px] font-semibold [&::-webkit-details-marker]:hidden">
+            {`${t('observation.date')} · ${t('observation.device')} · ${t('observation.note')}`}
+            <ChevronDown size={18} aria-hidden className="shrink-0 text-accent-text transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="grid gap-3 pb-4 sm:grid-cols-2">
           <label className="text-[13px]">
             <span className="font-semibold text-ink-secondary">{t('observation.date')}</span>
             <input
@@ -220,6 +228,36 @@ export function ObservationScreen() {
               className="mt-1 min-h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
             />
           </label>
+          </div>
+        </details>
+
+        <Button variant="primary" size="lg" className="min-h-12 w-full" disabled={!valid} onClick={save}>
+          {t('observation.add')}
+          <Check size={17} aria-hidden />
+        </Button>
+      </div>
+
+      <h2 className="section-title mb-[11px]">{t('v17.tb.moreMetrics')}</h2>
+      <RowGroup className="mb-4">
+        {SHORTCUTS.map(({ key: shortcut, icon: Icon }) => (
+          <Row
+            key={shortcut}
+            testId={`observation-shortcut-${shortcut}`}
+            lead={<IconTile><Icon aria-hidden /></IconTile>}
+            title={t(`observation.keys.${shortcut}`)}
+            onClick={() => {
+              setKey(shortcut)
+              form.current?.scrollIntoView({ block: 'start' })
+              form.current?.querySelector('input')?.focus({ preventScroll: true })
+            }}
+          />
+        ))}
+      </RowGroup>
+
+      <Panel className="mb-4 p-[18px]">
+        <div className="flex items-center justify-between gap-2">
+          <p className="k-h3 flex min-w-0 items-center gap-2"><Activity size={18} aria-hidden className="shrink-0" /><span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{t(`observation.keys.${key}`)}</span></p>
+          <InfoNote text={t('observation.why')} title={t('observation.add')} />
         </div>
 
         {definition && (
@@ -265,17 +303,10 @@ export function ObservationScreen() {
           </details>
         )}
 
-        <div className="mt-4">
-          <Button variant="primary" size="lg" className="min-h-[52px] w-full" disabled={!valid} onClick={save}>
-            <Plus size={14} aria-hidden />
-            {t('observation.add')}
-          </Button>
-          <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">
-            {t('observation.noMedical')}
-          </p>
-        </div>
+        <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">
+          {t('observation.noMedical')}
+        </p>
       </Panel>
-
       {observations.length === 0 ? (
         <Panel>
           <p className="px-4 py-4 text-[13px] text-ink-secondary">{t('observation.empty')}</p>

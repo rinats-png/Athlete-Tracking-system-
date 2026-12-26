@@ -67,7 +67,8 @@ test('Anzahl «mit deiner Ausrüstung» zählt nur Zeilen ohne «fehlt»', async
   await openDemo(page)
   await page.evaluate(() => localStorage.setItem('kydon.equipment', JSON.stringify(['screen_device'])))
   await page.goto('/tests', { waitUntil: 'domcontentloaded' })
-  const filter = page.getByTestId('tests-filterbar').getByRole('radio')
+  // Die Fähigkeiten stehen beim Katalog; die Leiste trägt den Umschalter des Entwurfs.
+  const filter = page.getByRole('radiogroup', { name: /Kategorie/ }).getByRole('radio')
   const section = page.getByTestId('catalog-rest')
   for (const index of [1, 2, 3]) {
     await filter.nth(index).click()
@@ -96,7 +97,7 @@ test('Filterwechsel in der klebenden Leiste führt an den Anfang der neuen Liste
   await expect(section).toBeAttached()
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
   const bar = page.getByTestId('tests-filterbar')
-  await bar.getByRole('radio', { name: 'Ausdauer', exact: true }).click()
+  await section.getByRole('radio', { name: 'Ausdauer', exact: true }).click()
   await expect.poll(async () => {
     const top = (await section.boundingBox())!.y
     const end = await bar.boundingBox()
@@ -107,10 +108,10 @@ test('Filterwechsel in der klebenden Leiste führt an den Anfang der neuen Liste
 test('Zahlenfeld: ein Rahmen um Zahl und Einheit, der Fokus liegt darauf', async ({ page }) => {
   await open(page, '/tests/cooper_12min')
   const input = page.getByLabel(/^Distanz/)
-  const frame = input.locator('..')
+  const frame = input.locator('xpath=ancestor::*[contains(concat(" ", @class, " "), " field-box ")]')
   const style = () => frame.evaluate((n) => ({ radius: getComputedStyle(n).borderTopLeftRadius, color: getComputedStyle(n).borderTopColor }))
   const before = await style()
-  expect(before.radius).toBe('14px')
+  expect(before.radius).toBe('16px')
   // Rahmen mit 3:1 zur Karte (--line-strong), nicht die leise Trennlinie.
   const strong = await page.evaluate(() => {
     const probe = document.body.appendChild(document.createElement('i'))
@@ -125,15 +126,17 @@ test('Zahlenfeld: ein Rahmen um Zahl und Einheit, der Fokus liegt darauf', async
   await expect.poll(async () => (await style()).color).not.toBe(before.color)
 })
 
-test('Detailseite bei 390 × 844: Haupttaste und Zweitlink ohne Rollen sichtbar', async ({ page }) => {
+test('Detailseite bei 390 × 844: Bildkarte als Weg zu den Hinweisen und letzter Wert ohne Rollen sichtbar', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await openDemo(page)
   for (const slug of ['cooper_12min', 'special_judo_fitness_test']) {
     await page.goto(`/tests/${slug}/details`, { waitUntil: 'domcontentloaded' })
-    const link = page.getByRole('link', { name: 'Vorhandenes Ergebnis eintragen' })
-    await expect(link).toBeVisible()
+    // Entwurf 013: die Tasten folgen nach Strecke und Zeitplan; die Bildkarte führt zum selben Ziel.
+    await expect(page.getByRole('link', { name: 'Vorhandenes Ergebnis eintragen' })).toBeVisible()
     const nav = (await page.getByRole('navigation', { name: 'Hauptnavigation' }).filter({ visible: true }).last().boundingBox())!
-    const box = (await link.boundingBox())!
-    expect(box.y + box.height, slug).toBeLessThanOrEqual(nav.y)
+    for (const id of ['test-detail-hero', 'test-facts']) {
+      const box = (await page.getByTestId(id).boundingBox())!
+      expect(box.y + box.height, `${slug} ${id}`).toBeLessThanOrEqual(nav.y)
+    }
   }
 })

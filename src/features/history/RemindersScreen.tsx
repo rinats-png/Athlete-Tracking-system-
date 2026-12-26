@@ -1,7 +1,11 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, Bell, CalendarArrowDown } from 'lucide-react'
+import { Bell, CalendarArrowDown, CalendarPlus } from 'lucide-react'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { RowGroup } from '@/components/ui/Row'
+import { TestValueRow } from '@/features/shared/TestRows'
+import { motivFuer } from '@/data/motive'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { NumberField } from '@/components/ui/NumberField'
@@ -35,6 +39,11 @@ export function RemindersScreen() {
   const planSlug = params.get('test') ?? due.reduce<(typeof due)[number] | null>((a, d) => (a == null || d.lastPerformedAt > a.lastPerformedAt ? d : a), null)?.slug
   const [permission, setPermission] = useState<NotifyPermission>(() => notifyPermission())
 
+  // Bildkarte: der am längsten fällige Test; darunter die übrigen zuletzt gemessenen.
+  const top = [...overdue].sort((a, b) => b.overdueDays - a.overdueDays)[0] ?? null
+  const others = [...due].filter((d) => d.slug !== top?.slug).sort((a, b) => b.lastPerformedAt.localeCompare(a.lastPerformedAt)).slice(0, 3)
+  const latestOf = (slug: string) => data.results.filter((r) => r.testSlug === slug).reduce<(typeof data.results)[number] | null>((a, r) => (a == null || r.performedAt > a.performedAt ? r : a), null)
+
   const loadCalendar = () => {
     downloadFile('kydon-nachmessungen.ics', buildIcs(due, locale), 'text/calendar')
   }
@@ -48,15 +57,27 @@ export function RemindersScreen() {
 
   return (
     <>
-      <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
-        <Link to="/verlauf">
-          <ArrowLeft size={14} aria-hidden />
-          {t('nav.history')}
-        </Link>
-      </Button>
-      <ScreenHeader eyebrow={t('reminders.eyebrow')} title={t('reminders.title')} intro={t('reminders.intro')} />
+      <ScreenHeader eyebrow={t('reminders.eyebrow')} title={t('reminders.title')} />
 
-      {planSlug && <PlanRetest slug={planSlug} className="mb-4" />}
+      {top && (
+        <PhotoHero short className="mb-3" motiv={motivFuer({ bewegung: top.slug, ansicht: 'held' })} chip={t('v17.dueChip')} title={pick(getTest(top.slug)?.name, locale) ?? top.slug} sub={t('v17.lastOn', { date: formatDate(top.lastPerformedAt, locale) })} to={`/verlauf/test/${top.slug}`} />
+      )}
+      {planSlug && (
+        <Button asChild variant="primary" size="lg" className="mb-4 w-full">
+          <a href="#plan">
+            {t('v17.planRepeat')}
+            <CalendarPlus size={18} aria-hidden />
+          </a>
+        </Button>
+      )}
+      {others.length > 0 && (
+        <RowGroup title={t('v17.moreTests')} className="mb-3">
+          {others.map((d) => <TestValueRow key={d.slug} slug={d.slug} result={latestOf(d.slug)} />)}
+        </RowGroup>
+      )}
+      <p className="mb-4 px-px text-[13px] text-ink-secondary">{t('v17.ownIntervals')}</p>
+
+      {planSlug && <div id="plan" className="scroll-mt-20"><PlanRetest slug={planSlug} className="mb-4" /></div>}
 
       <Panel className="mb-4" data-testid="retest-list">
         <PanelHeader title={t('retest.listTitle')} subtitle={settings.remindersEnabled ? undefined : t('retest.off')} />
@@ -82,6 +103,7 @@ export function RemindersScreen() {
         )}
       </Panel>
 
+      <p className="mb-4 text-[13px] text-ink-secondary">{t('reminders.intro')}</p>
       <div className="grid gap-4 lg:grid-cols-2 hyphens-auto [overflow-wrap:anywhere] [&>*]:min-w-0">
         <Panel>
           <PanelHeader title={settings.remindersEnabled ? t('reminders.enabled') : t('reminders.disabled')} />

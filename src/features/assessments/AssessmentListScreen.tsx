@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { CalendarPlus, CircleDashed, CircleCheck, CirclePause } from 'lucide-react'
+import { CalendarCheck, CircleDashed, CirclePause, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -8,10 +8,11 @@ import { assessmentProgress, resultsForAssessment } from '@/domain/assessment'
 import { formatDate } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { Row, RowGroup } from '@/components/ui/Row'
-import { TestThumb } from '@/features/shared/TestRows'
-import { getTest } from '@/data/testCatalog'
-import { AREA_IMAGES } from '@/data/visuals'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { motivFuer } from '@/data/motive'
+import { disciplineById } from '@/data/sportProfiles'
+import { pick } from '@/i18n/pick'
 
 /**
  * Übersicht aller Diagnostiken.
@@ -25,26 +26,27 @@ export function AssessmentListScreen() {
   const locale = useLocale()
   const { data } = useAppData()
 
+  const sport = disciplineById(data.profile.disciplineId)
   const assessments = [...data.assessments].sort((a, b) =>
     b.performedOn.localeCompare(a.performedOn),
   )
 
   return (
     <>
-      <ScreenHeader
-        eyebrow={t('assessments.count', { count: assessments.length })}
-        title={t('assessments.title')}
-        intro={t('assessments.intro')}
-        image={AREA_IMAGES.testDay}
-        action={
-          <Button asChild variant="primary" size="md">
+      <ScreenHeader eyebrow={t('diag.eyebrow')} title={t('assessments.yourDates')} intro={t('assessments.intro')} className="!mb-4" />
+
+      {/* Entwurf 004: Bildband, darunter die Hauptaktion. */}
+      {assessments.length > 0 && (
+        <div className="mb-5 flex flex-col gap-3">
+          <PhotoHero short motiv={motivFuer({ sport: data.profile.disciplineId, ansicht: 'held' })} chip={sport ? pick(sport.name, locale) : undefined} title={t('assessments.planNext')} to="/diagnostik/neu" />
+          <Button asChild variant="primary" size="lg" className="w-full">
             <Link to="/diagnostik/neu">
-              <CalendarPlus size={15} aria-hidden />
               {t('assessments.new')}
+              <Plus size={18} aria-hidden />
             </Link>
           </Button>
-        }
-      />
+        </div>
+      )}
 
       {assessments.length === 0 ? (
         <EmptyState
@@ -57,32 +59,24 @@ export function AssessmentListScreen() {
           }
         />
       ) : (
-        <RowGroup flat title={t('assessments.all')}>
+        <RowGroup title={t('assessments.all')} action={<span className="text-[13px] font-bold text-accent-text">{t('assessments.count', { count: assessments.length })}</span>}>
           {assessments.map((assessment) => {
             const results = resultsForAssessment(data, assessment.id)
             const progress = assessmentProgress(assessment, results)
-            const slug = assessment.plannedTestSlugs[0] ?? results[0]?.testSlug
-            const test = slug ? getTest(slug) : null
             return (
               <Row
                 key={assessment.id}
                 to={`/diagnostik/${assessment.id}`}
-                lead={<TestThumb slug={slug ?? ''} category={test?.category ?? 'conditioning'} />}
+                lead={<RowThumb><StatusIcon status={assessment.status} /></RowThumb>}
                 title={assessment.title ?? formatDate(assessment.performedOn, locale)}
-                sub={
-                  <span className="flex items-start gap-1.5">
-                    <StatusIcon status={assessment.status} />
-                    <span>
-                      {t(`assessments.status.${assessment.status}`)} ·{' '}
-                      {formatDate(assessment.performedOn, locale)} ·{' '}
-                      {t('assessments.testsDone', {
-                        done: progress.completed.length + progress.additional.length,
-                        planned: progress.planned.length,
-                      })}
-                    </span>
+                sub={[sport ? pick(sport.name, locale) : null, t(`assessments.status.${assessment.status}`)].filter(Boolean).join(' · ')}
+                value={
+                  <span className="tabular-nums">
+                    {assessment.status === 'completed'
+                      ? t('assessments.testCount', { count: progress.completed.length + progress.additional.length })
+                      : t('assessments.testsDone', { done: progress.completed.length + progress.additional.length, planned: progress.planned.length })}
                   </span>
                 }
-                value={<span className="readout tabular-nums">{progress.percent}%</span>}
               />
             )
           })}
@@ -95,12 +89,12 @@ export function AssessmentListScreen() {
 function StatusIcon({ status }: { status: 'planned' | 'in_progress' | 'completed' | 'abandoned' }) {
   const { t } = useTranslation()
   const Icon =
-    status === 'completed' ? CircleCheck : status === 'abandoned' ? CirclePause : CircleDashed
+    status === 'completed' ? CalendarCheck : status === 'abandoned' ? CirclePause : CircleDashed
   return (
     <Icon
-      size={15}
+      size={20}
       aria-label={t(`assessments.status.${status}`)}
-      className={status === 'completed' ? 'mt-0.5 shrink-0 text-accent-text' : 'mt-0.5 shrink-0 text-ink-muted'}
+      className={status === 'completed' ? 'shrink-0 text-accent-text' : 'shrink-0 text-ink-muted'}
     />
   )
 }

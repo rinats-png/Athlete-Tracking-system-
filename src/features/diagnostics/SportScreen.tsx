@@ -3,17 +3,16 @@ import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, ChevronRight } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { CoverImage } from '@/components/ui/CoverImage'
+import { SportHero } from '@/components/ui/SportHero'
+import { InfoNote } from '@/components/ui/InfoNote'
 import { Row, RowGroup } from '@/components/ui/Row'
-import { MoreList } from '@/features/shared/TestRows'
-import { testImageUrl } from '@/data/testImages'
-import { NEUTRAL_IMAGE } from '@/data/exerciseImages'
+import { CoreProgress, MoreList, TestValueRow } from '@/features/shared/TestRows'
 import { TestCard } from '@/features/shared/TestCard'
 import { RatingWord } from '@/features/shared/RatingScale'
 import { useLocale } from '@/features/shared/useLocale'
@@ -30,8 +29,6 @@ import { RuleStatusNote } from '@/features/shared/RuleStatusNote'
 import { rateResult } from '@/domain/rating'
 import { radarProfile } from '@/lib/scoring'
 import { formatDate } from '@/lib/format'
-import { formatResultValue } from '@/lib/resultView'
-import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { pick } from '@/i18n/pick'
 
 /**
@@ -77,7 +74,8 @@ export function SportScreen() {
   }
 
   const isMain = data.profile.disciplineId === sport.id
-  const image = sport.tests.map((entry) => testImageUrl(entry.slug)).find((src) => src && src !== NEUTRAL_IMAGE)
+  const sportName = pick(sport.name, locale)
+  const measuredCount = sport.tests.filter((entry) => data.results.some((r) => r.testSlug === entry.slug)).length
   const standing = coreSlugs(sport)
     .map((slug) => latestStand(data.results.filter((r) => r.testSlug === slug && r.score != null)))
     .filter((r): r is NonNullable<typeof r> => r != null)
@@ -125,60 +123,56 @@ export function SportScreen() {
         }
       />
 
-      {image && (
-        <div className="photo-card photo-card--plain mb-4 aspect-[350/173] w-full lg:aspect-[350/90]">
-          <CoverImage src={image} className="photo-card__img" lazy={false} />
-        </div>
-      )}
+      <div className="max-w-2xl">
+        <SportHero
+          disciplineId={sport.id}
+          categoryId={sport.categoryId}
+          chip={sportName}
+          title={t('messen.selection')}
+          sub={t('messen.measuredOf', { done: measuredCount, total: sport.tests.length })}
+          to="/tests"
+          go={t('messen.choose')}
+          testId="sport-hero"
+          className="mb-3"
+        />
+        <CoreProgress sport={sport} results={data.results} testId="sport-core" className="mb-5" />
 
-      <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
-        <Panel>
-          <PanelHeader title={t('sport.standing')} />
+        <RowGroup
+          title={t('sport.standing')}
+          action={<Link to="/verlauf" className="inline-flex min-h-11 items-center text-[13px] font-[690] text-accent-text">{t('nav.history')}</Link>}
+        >
           {standing.length === 0 ? (
-            <p className="px-4 py-3 text-[13px] text-ink-secondary">{t('sport.noStanding')}</p>
+            <p className="py-3 text-[13px] text-ink-secondary">{t('sport.noStanding')}</p>
           ) : (
-            <ul className="divide-y divide-line">
-              {standing.map((result) => {
-                const test = getTest(result.testSlug)!
-                const rating = rateResult(result, { ...context, disciplineIds: [sport.id, ...context.disciplineIds] })
-                return (
-                  <li key={result.id}>
-                    <Link to={`/ergebnis/${result.id}`} className="flex min-h-14 items-center justify-between gap-3 px-4 py-2.5 hover:bg-accent-quiet">
-                      <span className="min-w-0">
-                        <span className="block text-[15px] leading-snug font-semibold [overflow-wrap:anywhere]">{pick(test.name, locale)}</span>
-                        <span className="block text-[12px] text-ink-muted">{formatDate(result.performedAt, locale)}</span>
-                        <OutdatedMark result={result} />
-                        {rating.level && <RuleStatusNote result={result} context={context} />}
-                      </span>
-                      <span className="flex shrink-0 items-center gap-3">
-                        <RatingWord level={rating.level} />
-                        <span className="readout text-[16px]">{formatResultValue(result, locale)}</span>
-                        <ChevronRight size={14} className="text-ink-muted" aria-hidden />
-                      </span>
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
+            standing.map((result) => {
+              const rating = rateResult(result, { ...context, disciplineIds: [sport.id, ...context.disciplineIds] })
+              return (
+                <TestValueRow
+                  key={result.id}
+                  slug={result.testSlug}
+                  result={result}
+                  detail={
+                    <>
+                      {formatDate(result.performedAt, locale)}
+                      {rating.level && <> · <RatingWord level={rating.level} /><RuleStatusNote result={result} context={context} /></>}
+                    </>
+                  }
+                />
+              )
+            })
           )}
-        </Panel>
-
-        <Panel>
-          <PanelHeader title={t('sport.profileTitle', { sport: pick(sport.name, locale) })} note={t('overview.profileHint')} />
-          {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
-          <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
-            <RadarProfile axes={axes} mode="population" locale={locale} disciplineWeights={sport.dimensionWeights} disciplineLabel={pick(sport.name, locale)} />
-          </div>
-          <OutdatedNote results={data.results} />
-        </Panel>
+        </RowGroup>
       </div>
 
       <section className="mt-7">
-        <h2 className="section-title">{t('sport.recommended')}</h2>
-        <p className="mt-0.5 text-[13px] text-ink-secondary">{t('sport.recommendedHint')}</p>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="section-title">{t('sport.recommended')}</h2>
+          <InfoNote title={t('sport.recommended')} text={t('sport.recommendedHint')} />
+        </div>
         <div className="grid grid-cols-1 gap-x-8 md:grid-cols-2">
           {recommended.map((suggestion) => (
             <TestCard
+              compact
               key={suggestion.slug}
               slug={suggestion.slug}
               results={data.results}
@@ -206,6 +200,7 @@ export function SportScreen() {
           limit={6}
           render={(test) => (
             <TestCard
+              compact
               key={test.slug}
               slug={test.slug}
               results={data.results}
@@ -216,6 +211,15 @@ export function SportScreen() {
           )}
         />
       </section>
+
+      <Panel className="mt-7 max-w-2xl">
+        <PanelHeader title={t('sport.profileTitle', { sport: sportName })} note={t('overview.profileHint')} />
+        {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
+        <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
+          <RadarProfile axes={axes} mode="population" locale={locale} disciplineWeights={sport.dimensionWeights} disciplineLabel={sportName} />
+        </div>
+        <OutdatedNote results={data.results} />
+      </Panel>
 
       {batteries.length > 0 && (
         <RowGroup flat className="mt-7" title={t('sport.batteries', { sport: pick(sport.name, locale) })}>

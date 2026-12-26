@@ -132,6 +132,7 @@ test.describe('Kampfsport-Runden', () => {
     await openGuest(page)
     await page.goto('/sportanalyse', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('start-hyrox_simulation')).toBeVisible()
+    await page.getByRole('radio', { name: 'Kampfsport' }).or(page.getByRole('button', { name: 'Kampfsport' })).click()
     await expect(page.getByTestId('start-combat_rounds')).toBeVisible()
 
     await page.goto('/tests/combat_rounds', { waitUntil: 'domcontentloaded' })

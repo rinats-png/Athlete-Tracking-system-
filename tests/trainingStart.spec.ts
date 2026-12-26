@@ -198,7 +198,7 @@ test.describe('Bildschirme', () => {
     await page.evaluate(() => localStorage.removeItem('kydon.workout.active.v1'))
     await page.goto('/plan/frei', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('free-player')).toHaveCount(0)
-    await expect(page.getByRole('link', { name: /Training starten/ })).toBeVisible()
+    await expect(page.getByRole('link', { name: /Training auswählen/ })).toBeVisible()
   })
 
   test('«Etwas eintragen» öffnet den Editor im Trainingslog', async ({ page }) => {

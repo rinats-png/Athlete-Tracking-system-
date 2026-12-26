@@ -19,7 +19,7 @@ test.describe('D-86 Zeiteingabe in Minuten und Sekunden', () => {
       if (goal != null) s.athletes[0].profile.testGoals = { plank_hold: goal }
       localStorage.setItem(k, JSON.stringify(s))
     }, { k: DATA, goal })
-    await page.goto('/ergebnis/p0', { waitUntil: 'domcontentloaded' })
+    await page.goto('/ergebnis/p0?ansicht=ziele', { waitUntil: 'domcontentloaded' })
     await page.getByRole('button', { name: goal == null ? 'Ziel setzen' : 'Ziel ändern' }).click()
     return { min: page.getByPlaceholder('min'), sek: page.getByPlaceholder('sek'), save: page.getByRole('button', { name: 'Speichern' }) }
   }

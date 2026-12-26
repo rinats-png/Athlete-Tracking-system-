@@ -1,13 +1,18 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowDown, ArrowUp } from 'lucide-react'
+import { ArrowDown, ArrowUp, Hand } from 'lucide-react'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { comparedToText } from '@/features/shared/comparedTo'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { ratingContextOf } from '@/features/shared/profileContext'
-import { TestHead } from '@/features/shared/TestHead'
+import { BigValue } from '@/features/shared/TestHead'
+import { RowThumb } from '@/components/ui/Row'
+import { testThumbImage } from '@/data/testImages'
+import { getTest } from '@/data/testCatalog'
+import { pick } from '@/i18n/pick'
+import { motivFuer } from '@/data/motive'
 import { comparableResults, MIN_POINTS_FOR_VERDICT } from '@/domain/change'
 import { recentChanges, type RecentChange } from '@/domain/performanceView'
 import { standingOf } from '@/domain/coreStatement'
@@ -24,9 +29,9 @@ const LINE_POINTS = 8
 
 /**
  * «Deine letzten Tests»: eine weisse Karte, höchstens drei Tests, die zuletzt
- * gemessenen zuerst. Je Zeile Bild, Name, Datum und Wert; darunter die
- * Veränderung mit dem Urteil der Fachlogik in Worten. Antippen öffnet die
- * eigene Verlaufslinie (nur vergleichbare Messungen, eigene Skala).
+ * gemessenen zuerst. Je Zeile Bild, Name und Wert, darunter Datum und ein
+ * kurzes Urteil. Antippen öffnet Betrag, Bezug, ausführliches Urteil und die
+ * eigene Verlaufslinie (nur vergleichbare Messungen).
  */
 export function Development({ latest }: { latest: StoredResult[] }) {
   const { t } = useTranslation()
@@ -39,7 +44,7 @@ export function Development({ latest }: { latest: StoredResult[] }) {
         <h2 className="section-title">{t('athleteToday.development.title')}</h2>
         <Link to="/verlauf/werte" className="inline-flex min-h-11 items-center text-[14px] font-semibold text-accent-text">{t('athleteToday.development.all')}</Link>
       </div>
-      <div data-testid="today-singles" className="panel divide-y divide-line px-4">
+      <div data-testid="today-singles" className="panel divide-y divide-line px-[15px] py-[3px]">
         {latest.map((r) => <TestRow key={r.id} result={r} change={changes.find((c) => c.result.id === r.id) ?? null} />)}
       </div>
     </section>
@@ -80,32 +85,51 @@ function TestRow({ result, change }: { result: StoredResult; change: RecentChang
       : report.reason === 'too_few'
         ? t('athleteToday.development.tooFew', { count: Math.max(1, MIN_POINTS_FOR_VERDICT - report.points) })
         : t(`athleteToday.development.${report.reason ?? 'open'}`)
+  const test = getTest(slug)
+  const motiv = motivFuer({ bewegung: slug, ansicht: 'zeile' })
+  const proven = v === 'better' || v === 'worse'
+  // Zwei Zeilen: Name und Wert, darunter Datum und in wenigen Worten, wie
+  // sicher die Veränderung ist. Betrag, Bezug und Urteil stehen aufgeklappt.
+  const short = proven ? t(`athleteToday.development.short.${v}`) : null
   return (
-    <div data-testid={report ? `change-${slug}` : `today-single-${slug}`} className="py-3.5">
-      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="block w-full min-w-0 text-left" data-testid={report ? `change-${slug}-toggle` : undefined}>
-        <TestHead result={result} sub={<>{formatDate(result.performedAt, locale)}{resultMark(result) ? ` · ${t(resultMark(result)!)}` : ''}</>} />
-        <span className="mt-2 block text-[13px] leading-snug">
-          {report && (
-            <>
-              <span className={cn('inline-flex items-center gap-1 font-semibold whitespace-nowrap', tone)}>
-                {Icon && <Icon size={14} aria-hidden />}
-                {formatChange(slug, report, locale)}
-              </span>
-              {' '}
-              <span className="text-ink-secondary" data-testid={`change-base-${slug}`}>{comparedToText(t, report)}</span>
-              {reason && ' · '}
-            </>
-          )}
-          <span className={v === 'better' || v === 'worse' ? tone : 'text-ink-secondary'}>{reason}</span>
+    <div data-testid={report ? `change-${slug}` : `today-single-${slug}`} className="py-2.5">
+      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex min-h-[52px] w-full min-w-0 items-center gap-3 text-left" data-testid={report ? `change-${slug}-toggle` : undefined}>
+        {slug === 'grip_strength' && motiv.art === 'platzhalter'
+          ? <RowThumb><Hand aria-hidden /></RowThumb>
+          : <RowThumb image={testThumbImage(slug)} motiv={motiv.art === 'platzhalter' ? undefined : motiv} />}
+        <span className="min-w-0 flex-1">
+          <span className="flex flex-wrap items-baseline justify-between gap-x-3">
+            <span className="k-h3 min-w-0 flex-[1_1_7rem] hyphens-auto [overflow-wrap:anywhere]">{t(`performance.shortName.${slug}`, { defaultValue: (pick(test?.name, locale) ?? slug).replace(/\s*\([^)]*\)$/, '') })}</span>
+            <BigValue result={result} className="ml-auto text-[16px]" />
+          </span>
+          <span className="k-small mt-0.5 block">
+            {formatDate(result.performedAt, locale)}{resultMark(result) ? ` · ${t(resultMark(result)!)}` : ''}
+            {/* Entwurf 001: nur das Datum. Ein belegtes Urteil steht dabei; Betrag, Bezug und «noch offen» stehen aufgeklappt. */}
+            {proven && (
+              <>
+                {' · '}
+                <span className={cn('whitespace-nowrap inline-flex items-center gap-0.5 font-semibold', tone)}>
+                  {Icon && <Icon size={13} aria-hidden />}
+                  {short}
+                </span>
+              </>
+            )}
+            {!report && reason && ` · ${reason}`}
+          </span>
+          {change?.ruht && proven && <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary" data-testid={`today-ruht-${slug}`}>{ruhtText(change.ruht, result.performedAt, t, locale)}</span>}
         </span>
-        {change?.ruht && (report?.verdict === 'worse' || report?.verdict === 'better') && <span className="mt-1 block text-[13px] leading-snug text-ink-secondary" data-testid={`today-ruht-${slug}`}>{ruhtText(change.ruht, result.performedAt, t, locale)}</span>}
-        {report?.held && <span className="mt-1 block text-[13px] leading-snug text-ink-secondary" data-testid={`today-held-${slug}`}>{heldText(slug, report.held, t, locale)}</span>}
-        {report && <DirectionNote slug={slug} short />}
       </button>
       {open && (
         <div className="pt-3">
           {values.length > 1 && <Sparkline values={values} label={t('athleteToday.development.line', { count: values.length })} />}
-          {report && <p className="text-[13px] text-ink-secondary">{t(`athleteToday.changes.verdict.${report.verdict}`)} · {t(`athleteToday.changes.sub_${report.comparedTo}`)}</p>}
+          {report && (
+            <p className="text-[13px] leading-snug text-ink-secondary">
+              <span className={cn('font-semibold whitespace-nowrap', tone)}>{formatChange(slug, report, locale)}</span>{' '}
+              <span data-testid={`change-base-${slug}`}>{comparedToText(t, report)}</span>
+              {' · '}{reason && `${reason} · `}{t(`athleteToday.changes.sub_${report.comparedTo}`)}
+            </p>
+          )}
+          {report?.held && <p className="mt-1 text-[13px] leading-snug text-ink-secondary" data-testid={`today-held-${slug}`}>{heldText(slug, report.held, t, locale)}</p>}
           {report && <DirectionNote slug={slug} />}
           <span className="mt-2 flex flex-wrap gap-2">
             {[[`/ergebnis/${result.id}`, 'athleteToday.start.baseline.result'], [`/tests/${slug}`, 'athleteToday.next.open'], ['/verlauf', 'athleteToday.changes.all']].map(([to, key]) => (

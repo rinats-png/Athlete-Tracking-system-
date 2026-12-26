@@ -565,9 +565,27 @@
     "guideOpen": "Openen",
     "guideHint": "Uitleg, vergelijking en uitvoering.",
     "prepareStart": "Start voorbereiden",
-    "needHead": "Dit heb je nodig",
+    "needHead": "Voorbereiding",
     "lastHead": "Je laatste waarde",
-    "historyFold": "Verloop en analyse"
+    "historyFold": "Verloop en analyse",
+    "fieldTest": "Veldtest",
+    "total": "In totaal",
+    "lastDistance": "Laatste afstand",
+    "track": "Parcours",
+    "schedule": "Tijdschema",
+    "warmup": "Warming-up en opstelling",
+    "safetyAndSteps": "Veiligheid en verloop",
+    "noteHeat": "Stel uit bij grote hitte.",
+    "noteSpotter": "Vereist een tweede persoon als spotter.",
+    "noteRead": "Lees vóór de start de veiligheids- en stopaanwijzingen.",
+    "question": {
+      "distance": "Hoe ver kom je?",
+      "time": "Hoe snel ben je?",
+      "hold": "Hoe lang houd je vol?",
+      "weight": "Hoeveel gewicht kun je aan?",
+      "reps": "Hoeveel herhalingen haal je?",
+      "height": "Hoe hoog spring je?"
+    }
   },
   "emphasis": {
     "focus": {
@@ -686,7 +704,6 @@
   "diag": {
     "eyebrow": "Diagnostiek",
     "title": "Wat wil je testen?",
-    "intro": "Kies eerst, dan de lijst. De database bevat {{count}} tests — de voor jou relevante komen eerst.",
     "noSportHint": "Nog geen hoofdsport gekozen.",
     "sports": "Je sporten",
     "addSport": "Nog een sport toevoegen",
@@ -711,7 +728,7 @@
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tests",
     "openSport": "Sport openen",
-    "search": "Zoek test, sport of doel",
+    "search": "Test, sport of doel",
     "measured": "{{n}} van {{of}} gemeten",
     "areaHints": {
       "strength": "Relevante krachttests.",
@@ -722,7 +739,7 @@
   },
   "sport": {
     "eyebrow": "Sport",
-    "standing": "Je huidige stand",
+    "standing": "Jouw waarden",
     "noStanding": "Nog geen resultaat voor deze sport.",
     "recommended": "Aanbevolen tests",
     "recommendedHint": "Geprioriteerd naar wat je nu het meest vertelt.",
@@ -972,7 +989,8 @@
     "next": {
       "title": "Volgende test",
       "open": "Test openen",
-      "none": "Geen test voorgesteld."
+      "none": "Geen test voorgesteld.",
+      "alternative": "Alternatief"
     },
     "event": {
       "title": "Wedstrijd",
@@ -1081,7 +1099,13 @@
       "open": "Nog geen oordeel mogelijk",
       "line": "Verloop van {{count}} metingen",
       "all": "Alle waarden",
-      "baselineConditions": "Uitgangswaarde onder deze omstandigheden"
+      "baselineConditions": "Uitgangswaarde onder deze omstandigheden",
+      "short": {
+        "better": "beter",
+        "worse": "slechter",
+        "within_noise": "binnen de schommeling",
+        "open": "verschil open"
+      }
     },
     "dataTitle": "Je metingen tot nu toe",
     "coverageIn": "Kerntests · {{sport}}",
@@ -1512,6 +1536,7 @@
   },
   "coachToday": {
     "actions": {
+      "team": "Team beheren",
       "report": "Groepsrapport",
       "review": "Atleten bekijken",
       "testDay": "Testdag plannen",

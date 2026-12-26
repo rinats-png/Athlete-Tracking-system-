@@ -565,9 +565,27 @@
     "guideOpen": "Öffnen",
     "guideHint": "Anleitung, Einordnung und Durchführung.",
     "prepareStart": "Start vorbereiten",
-    "needHead": "Das brauchst du",
+    "needHead": "Vorbereitung",
     "lastHead": "Dein letzter Wert",
-    "historyFold": "Verlauf und Auswertung"
+    "historyFold": "Verlauf und Auswertung",
+    "fieldTest": "Feldtest",
+    "total": "Insgesamt",
+    "lastDistance": "Letzte Distanz",
+    "track": "Strecke",
+    "schedule": "Zeitplan",
+    "warmup": "Aufwärmen und Aufbau",
+    "safetyAndSteps": "Sicherheit und Ablauf",
+    "noteHeat": "Bei grosser Hitze verschieben.",
+    "noteSpotter": "Braucht eine zweite Person zur Sicherung.",
+    "noteRead": "Lies vor dem Start die Sicherheits- und Abbruchhinweise.",
+    "question": {
+      "distance": "Wie weit kommst du?",
+      "time": "Wie schnell bist du?",
+      "hold": "Wie lange hältst du?",
+      "weight": "Wie viel Gewicht schaffst du?",
+      "reps": "Wie viele Wiederholungen schaffst du?",
+      "height": "Wie hoch springst du?"
+    }
   },
   "emphasis": {
     "focus": {
@@ -686,7 +704,6 @@
   "diag": {
     "eyebrow": "Diagnostik",
     "title": "Was möchtest du testen?",
-    "intro": "Erst die Auswahl, dann die Liste. Die Datenbank hat {{count}} Tests — hier stehen zuerst die, die für dich relevant sind.",
     "noSportHint": "Noch keine Hauptsportart gewählt.",
     "sports": "Deine Sportarten",
     "addSport": "Weitere Sportart hinzufügen",
@@ -711,7 +728,7 @@
     "testCount_one": "{{count}} Test",
     "testCount_other": "{{count}} Tests",
     "openSport": "Sport öffnen",
-    "search": "Test, Sportart oder Ziel suchen",
+    "search": "Test, Sportart oder Ziel",
     "measured": "{{n}} von {{of}} gemessen",
     "areaHints": {
       "strength": "Relevante Krafttests.",
@@ -722,7 +739,7 @@
   },
   "sport": {
     "eyebrow": "Sportart",
-    "standing": "Dein aktueller Stand",
+    "standing": "Deine Werte",
     "noStanding": "Noch kein Ergebnis für diese Sportart.",
     "recommended": "Empfohlene Tests",
     "recommendedHint": "Priorisiert nach dem, was jetzt am meisten Aussage bringt.",
@@ -972,7 +989,8 @@
     "next": {
       "title": "Nächster Test",
       "open": "Test öffnen",
-      "none": "Kein Test vorgeschlagen."
+      "none": "Kein Test vorgeschlagen.",
+      "alternative": "Alternative"
     },
     "event": {
       "title": "Wettkampf",
@@ -1081,7 +1099,13 @@
       "open": "Noch kein Urteil möglich",
       "line": "Verlauf aus {{count}} Messungen",
       "all": "Alle Werte",
-      "baselineConditions": "Ausgangswert unter diesen Bedingungen"
+      "baselineConditions": "Ausgangswert unter diesen Bedingungen",
+      "short": {
+        "better": "besser",
+        "worse": "schlechter",
+        "within_noise": "in der Schwankung",
+        "open": "Änderung offen"
+      }
     },
     "dataTitle": "Deine bisherigen Messungen",
     "coverageIn": "Kerntests · {{sport}}",
@@ -1512,6 +1536,7 @@
   },
   "coachToday": {
     "actions": {
+      "team": "Team verwalten",
       "report": "Gruppenbericht",
       "review": "Athleten prüfen",
       "testDay": "Testtag planen",

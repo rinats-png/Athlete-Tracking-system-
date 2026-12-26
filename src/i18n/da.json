@@ -565,9 +565,27 @@
     "guideOpen": "Åbn",
     "guideHint": "Vejledning, sammenligning og udførelse.",
     "prepareStart": "Forbered start",
-    "needHead": "Det skal du bruge",
+    "needHead": "Forberedelse",
     "lastHead": "Din seneste værdi",
-    "historyFold": "Udvikling og analyse"
+    "historyFold": "Udvikling og analyse",
+    "fieldTest": "Felttest",
+    "total": "I alt",
+    "lastDistance": "Seneste distance",
+    "track": "Bane",
+    "schedule": "Tidsplan",
+    "warmup": "Opvarmning og opstilling",
+    "safetyAndSteps": "Sikkerhed og forløb",
+    "noteHeat": "Udskyd ved stærk varme.",
+    "noteSpotter": "Kræver en ekstra person som sikring.",
+    "noteRead": "Læs sikkerheds- og afbrydelsesanvisningerne før start.",
+    "question": {
+      "distance": "Hvor langt kommer du?",
+      "time": "Hvor hurtig er du?",
+      "hold": "Hvor længe kan du holde?",
+      "weight": "Hvor meget vægt kan du klare?",
+      "reps": "Hvor mange gentagelser kan du klare?",
+      "height": "Hvor højt springer du?"
+    }
   },
   "emphasis": {
     "focus": {
@@ -686,7 +704,6 @@
   "diag": {
     "eyebrow": "Diagnostik",
     "title": "Hvad vil du teste?",
-    "intro": "Vælg først, derefter listen. Databasen rummer {{count}} tests — de relevante for dig kommer først.",
     "noSportHint": "Ingen hovedsport valgt endnu.",
     "sports": "Dine sportsgrene",
     "addSport": "Tilføj endnu en sport",
@@ -711,7 +728,7 @@
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tests",
     "openSport": "Åbn sport",
-    "search": "Søg test, sport eller mål",
+    "search": "Test, sportsgren eller mål",
     "measured": "{{n}} af {{of}} målt",
     "areaHints": {
       "strength": "Relevante styrketests.",
@@ -722,7 +739,7 @@
   },
   "sport": {
     "eyebrow": "Sport",
-    "standing": "Hvor du står nu",
+    "standing": "Dine værdier",
     "noStanding": "Intet resultat for denne sport endnu.",
     "recommended": "Anbefalede tests",
     "recommendedHint": "Prioriteret efter, hvad der fortæller dig mest lige nu.",
@@ -972,7 +989,8 @@
     "next": {
       "title": "Næste test",
       "open": "Åbn testen",
-      "none": "Ingen test foreslået."
+      "none": "Ingen test foreslået.",
+      "alternative": "Alternativ"
     },
     "event": {
       "title": "Konkurrence",
@@ -1081,7 +1099,13 @@
       "open": "Ingen vurdering mulig endnu",
       "line": "Forløb over {{count}} målinger",
       "all": "Alle værdier",
-      "baselineConditions": "Udgangsværdi under disse forhold"
+      "baselineConditions": "Udgangsværdi under disse forhold",
+      "short": {
+        "better": "bedre",
+        "worse": "dårligere",
+        "within_noise": "inden for udsvinget",
+        "open": "ændring åben"
+      }
     },
     "dataTitle": "Dine målinger indtil nu",
     "coverageIn": "Kernetests · {{sport}}",
@@ -1512,6 +1536,7 @@
   },
   "coachToday": {
     "actions": {
+      "team": "Administrer hold",
       "report": "Grupperapport",
       "review": "Gennemgå atleter",
       "testDay": "Planlæg testdag",
