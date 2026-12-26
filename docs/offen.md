@@ -7,6 +7,12 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 25. Dezember 2026
 
+## Stand 26.12. — Probe vor den zwei Datenbankdateien abgeschlossen
+
+- Vollständige Probe (Schemaabgleich, Wiederherstellung, beide Dateien, alte und neue App am echten lokalen Stapel, Rückbau): beide Dateien
+  freigabefähig. Ausführung wartet auf die ausdrückliche Freigabe des Betreibers. Neue App nie ohne die zweite Datei ausliefern.
+- Danach: Ablauf der Lösch-Nachweise nach 90 Tagen in `purge_expired` ergänzen.
+
 ## Stand 26.12. — Sofortkorrektur nach der W1-Behebung (`78371e8c8`)
 
 - Stand zur Vorlage: `e189058c8` (danach nur Datenschutztexte berichtigt, 14/14 Rechtstext-Fälle grün, Typprüfung grün). Auslieferung wartet auf den Betreiber.
