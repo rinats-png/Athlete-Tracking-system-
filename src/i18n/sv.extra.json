@@ -9575,5 +9575,36 @@
       "fetch": "Hämta tillbaka från kontot",
       "fetchHint": "Allt som finns i kontot kommer tillbaka till den här enheten."
     }
+  },
+  "teamGoals": {
+    "link": "Lagmål",
+    "eyebrow": "Tillsammans",
+    "title": "Lagmål",
+    "intro": "Ett frivilligt veckomål i avslutade pass. Bara det du slår på delas.",
+    "off": "Lagmål finns inte här.",
+    "failed": "Det gick inte. Kontrollera anslutningen och försök igen.",
+    "none": "Inget lagmål ännu. En ansluten tränare kan skapa ett.",
+    "recovery": "Den här veckan är en återhämtningsvecka",
+    "recoveryNote": "Återhämtningsvecka: inget mål, inget att ta igen.",
+    "target_one": "{{count}} pass i veckan",
+    "target_other": "{{count}} pass i veckan",
+    "own_one": "Du den här veckan: {{count}} pass",
+    "own_other": "Du den här veckan: {{count}} pass",
+    "units_one": "{{count}} pass",
+    "units_other": "{{count}} pass",
+    "joinNote": "Att vara med är frivilligt och först privat: ingen ser att du deltar.",
+    "join": "Gå med",
+    "displayName": "Namn i gruppen",
+    "visible": "Synlig i gruppen",
+    "visibleHint": "Gruppen och tränaren ser ditt namn och antalet pass den här veckan, inget annat. Det skickas när du öppnar sidan. Stänger du av raderas det.",
+    "leave": "Lämna",
+    "group": "Synlig grupp",
+    "groupEmpty": "Ingen är synlig.",
+    "unnamed": "Utan namn",
+    "new": "Nytt lagmål",
+    "name": "Målets namn",
+    "perWeek": "Pass i veckan",
+    "create": "Skapa",
+    "delete": "Radera målet"
   }
 }

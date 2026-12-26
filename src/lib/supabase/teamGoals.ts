@@ -1,0 +1,59 @@
+import { getSupabase, isSupabaseConfigured } from './client'
+import { outgoing, type Carries } from './outgoing'
+
+/**
+ * Teamziele über das Netz (K13, Migration 20261226100000). Geschrieben wird nur
+ * auf eine ausdrückliche Handlung; Einheiten gehen nur hinaus, wenn die eigene
+ * Teilnahme auf «sichtbar» steht (der Server verweigert es sonst ohnehin).
+ */
+export const teamGoalsEnabled = (): boolean => import.meta.env?.VITE_TEAM_GOALS === 'on' && isSupabaseConfigured()
+
+export interface TeamGoal {
+  id: string
+  name: string
+  target: number
+  mine: boolean
+  member: { visible: boolean; displayName: string } | null
+}
+export interface BoardRow { name: string; units: number | null }
+
+export async function fetchTeamGoals(): Promise<TeamGoal[] | null> {
+  const supabase = await getSupabase()
+  const user = supabase ? (await supabase.auth.getUser()).data.user : null
+  if (!supabase || !user) return null
+  const goals = await supabase.from('team_goals').select('id, coach_id, name, target_units').order('created_at')
+  const members = await supabase.from('team_goal_members').select('goal_id, visible, display_name').eq('user_id', user.id)
+  if (goals.error || members.error || !Array.isArray(goals.data) || !Array.isArray(members.data)) return null
+  const own = new Map((members.data as { goal_id: string; visible: boolean; display_name: string }[]).map((m) => [m.goal_id, m]))
+  return (goals.data as { id: string; coach_id: string; name: string; target_units: number }[]).map((g) => {
+    const m = own.get(g.id)
+    return { id: g.id, name: g.name, target: g.target_units, mine: g.coach_id === user.id, member: m ? { visible: m.visible, displayName: m.display_name } : null }
+  })
+}
+
+export async function fetchBoard(goalId: string, week: string): Promise<BoardRow[] | null> {
+  const supabase = await getSupabase()
+  if (!supabase) return null
+  const { data, error } = await supabase.rpc('team_goal_board', { p_goal: goalId, p_week: week })
+  if (error || !Array.isArray(data)) return null
+  return (data as { display_name: string; units: number | null }[]).map((r) => ({ name: r.display_name, units: r.units }))
+}
+
+type Client = NonNullable<Awaited<ReturnType<typeof getSupabase>>>
+async function write(carries: Carries, request: (supabase: Client, userId: string) => PromiseLike<{ error: unknown }>): Promise<boolean> {
+  const out = await outgoing(carries)
+  if (!out.ok) return false
+  const { error } = await out.send((supabase) => request(supabase, out.userId))
+  return !error
+}
+
+export const createTeamGoal = (name: string, target: number) => write('new', (s, uid) => s.from('team_goals').insert({ coach_id: uid, name, target_units: target }))
+export const deleteTeamGoal = (id: string) => write('account', (s) => s.from('team_goals').delete().eq('id', id))
+/** Beitreten ist privat: sichtbar wird erst, wer das eigens einschaltet. */
+export const joinTeamGoal = (id: string) => write('new', (s, uid) => s.from('team_goal_members').insert({ goal_id: id, user_id: uid }))
+export const leaveTeamGoal = (id: string) => write('account', (s, uid) => s.from('team_goal_members').delete().eq('goal_id', id).eq('user_id', uid))
+export const setTeamVisibility = (id: string, visible: boolean, displayName: string) =>
+  write(visible ? 'new' : 'account', (s, uid) => s.from('team_goal_members').update({ visible, display_name: displayName.trim().slice(0, 40) }).eq('goal_id', id).eq('user_id', uid))
+export const publishTeamUnits = (id: string, week: string, units: number) =>
+  write('store', (s, uid) => s.from('team_goal_weeks').upsert({ goal_id: id, user_id: uid, week_start: week, units }, { onConflict: 'goal_id,user_id,week_start' }))
+export const withdrawTeamUnits = (id: string, week: string) => write('account', (s, uid) => s.from('team_goal_weeks').delete().eq('goal_id', id).eq('user_id', uid).eq('week_start', week))

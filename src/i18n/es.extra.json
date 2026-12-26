@@ -9575,5 +9575,36 @@
       "fetch": "Recuperar de la cuenta",
       "fetchHint": "Todo lo que hay en la cuenta vuelve a este dispositivo."
     }
+  },
+  "teamGoals": {
+    "link": "Objetivos de equipo",
+    "eyebrow": "En equipo",
+    "title": "Objetivos de equipo",
+    "intro": "Un objetivo semanal voluntario en sesiones terminadas. Solo se comparte lo que tú actives.",
+    "off": "Los objetivos de equipo no están disponibles aquí.",
+    "failed": "No ha funcionado. Comprueba la conexión e inténtalo de nuevo.",
+    "none": "Aún no hay objetivo de equipo. Un entrenador conectado puede crear uno.",
+    "recovery": "Esta semana es de recuperación",
+    "recoveryNote": "Semana de recuperación: sin objetivo, nada que recuperar.",
+    "target_one": "{{count}} sesión por semana",
+    "target_other": "{{count}} sesiones por semana",
+    "own_one": "Tú esta semana: {{count}} sesión",
+    "own_other": "Tú esta semana: {{count}} sesiones",
+    "units_one": "{{count}} sesión",
+    "units_other": "{{count}} sesiones",
+    "joinNote": "Participar es voluntario y al principio privado: nadie ve que participas.",
+    "join": "Participar",
+    "displayName": "Nombre en el grupo",
+    "visible": "Visible en el grupo",
+    "visibleHint": "El grupo y el entrenador ven tu nombre y el número de sesiones de esta semana, nada más. Se envía al abrir esta página. Al desactivarlo se borra.",
+    "leave": "Salir",
+    "group": "Grupo visible",
+    "groupEmpty": "Nadie es visible.",
+    "unnamed": "Sin nombre",
+    "new": "Nuevo objetivo de equipo",
+    "name": "Nombre del objetivo",
+    "perWeek": "Sesiones por semana",
+    "create": "Crear",
+    "delete": "Eliminar objetivo"
   }
 }

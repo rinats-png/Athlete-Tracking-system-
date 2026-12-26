@@ -435,3 +435,86 @@ test.describe('K12: Ton, Bewegung, ohne Netz', () => {
     })
   })
 })
+
+/** Nachgebildeter Server für Teamziele: eine eigene Mitgliedschaft, eine Gruppe; `calls` hält die Schreibaufrufe fest. */
+async function teamServer(page: Page) {
+  const state = { member: null as null | { goal_id: string; visible: boolean; display_name: string }, weeks: new Map<string, number>(), calls: [] as string[] }
+  const GOAL = { id: 'g1', coach_id: 'coach', name: 'Dreimal', target_units: 3 }
+  await signIn(page)
+  await page.route('**/*.supabase.co/**', async (route) => {
+    const req = route.request()
+    const url = new URL(req.url())
+    const json = (body: unknown, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
+    if (url.pathname.includes('/auth/v1/user')) return json(USER)
+    const table = /\/rest\/v1\/(team_goal\w*)/.exec(url.pathname)?.[1]
+    if (table && req.method() !== 'GET') state.calls.push(`${req.method()} ${table} ${req.postData() ?? ''}`)
+    if (table === 'team_goals') return json([GOAL])
+    if (table === 'team_goal_members') {
+      if (req.method() === 'GET') return json(state.member ? [state.member] : [])
+      if (req.method() === 'POST') state.member = { goal_id: 'g1', visible: false, display_name: '' }
+      if (req.method() === 'PATCH') {
+        Object.assign(state.member!, req.postDataJSON())
+        if (!state.member!.visible) state.weeks.clear()
+      }
+      if (req.method() === 'DELETE') { state.member = null; state.weeks.clear() }
+      return json([], 201)
+    }
+    if (table === 'team_goal_weeks') {
+      if (req.method() === 'POST') { const r = [req.postDataJSON()].flat()[0]; state.weeks.set(r.user_id, r.units) }
+      if (req.method() === 'DELETE') state.weeks.clear()
+      return json([], 201)
+    }
+    if (url.pathname.endsWith('/rpc/team_goal_board')) return json(state.member?.visible ? [{ display_name: state.member.display_name, units: state.weeks.get(USER.id) ?? null }] : [])
+    return json([])
+  })
+  return state
+}
+
+test.describe('K13: Teamziele', () => {
+  const join = async (page: Page) => {
+    await page.goto('/team-ziel', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('team-goal-join-g1').click()
+    await expect(page.getByTestId('team-goal-visible-g1')).toBeVisible()
+  }
+  const share = async (page: Page) => {
+    await page.getByTestId('team-goal-name-g1').fill('Kim')
+    await page.getByTestId('team-goal-visible-g1').click()
+    await expect(page.getByTestId('team-goal-board-g1')).toContainText('Kim')
+  }
+
+  test('K13.1: beigetreten ist privat — nichts wird veröffentlicht', async ({ page }) => {
+    const state = await teamServer(page)
+    await openDemo(page)
+    await join(page)
+    await expect(page.getByTestId('team-goal-visible-g1')).not.toBeChecked()
+    await expect(page.getByTestId('team-goal-board-g1')).toContainText('Niemand ist sichtbar')
+    expect(state.calls.filter((c) => c.includes('team_goal_weeks'))).toEqual([])
+    await share(page)
+    const sent = state.calls.filter((c) => c.startsWith('POST team_goal_weeks')).at(-1)!
+    expect(Object.keys(JSON.parse(sent.slice(sent.indexOf('{')))).sort()).toEqual(['goal_id', 'units', 'user_id', 'week_start'])
+  })
+
+  test('K13.2: Austreten entfernt den Beitrag aus der sichtbaren Gruppe', async ({ page }) => {
+    const state = await teamServer(page)
+    await openDemo(page)
+    await join(page)
+    await share(page)
+    await page.getByTestId('team-goal-leave-g1').click()
+    await expect(page.getByTestId('team-goal-join-g1')).toBeVisible()
+    await expect(page.getByTestId('team-goal-board-g1')).toHaveCount(0)
+    expect(state.weeks.size).toBe(0)
+    expect(state.calls.some((c) => c.startsWith('DELETE team_goal_members'))).toBe(true)
+  })
+
+  test('K13.3: in der Erholungswoche kein Ziel, kein Verlust und kein Nachholen; nichts wird gemeldet', async ({ page }) => {
+    const state = await teamServer(page)
+    await openDemo(page)
+    await join(page)
+    await share(page)
+    await page.getByTestId('team-goals-recovery').check()
+    await expect(page.getByTestId('team-goal-own-g1')).toHaveText('Erholungswoche: kein Ziel, nichts nachzuholen.')
+    await expect(page.getByTestId('team-goal-g1')).not.toContainText(/je Woche|verpasst|verloren|fehlt|aufholen|Serie/i)
+    await expect.poll(() => state.weeks.size).toBe(0)
+    await expect(page.getByTestId('team-goal-board-g1')).toContainText('–')
+  })
+})

@@ -9575,5 +9575,36 @@
       "fetch": "Hent tilbage fra kontoen",
       "fetchHint": "Alt, hvad der ligger i kontoen, kommer tilbage til denne enhed."
     }
+  },
+  "teamGoals": {
+    "link": "Holdmål",
+    "eyebrow": "Sammen",
+    "title": "Holdmål",
+    "intro": "Et frivilligt ugemål i afsluttede pas. Kun det, du slår til, deles.",
+    "off": "Holdmål er ikke tilgængelige her.",
+    "failed": "Det lykkedes ikke. Tjek forbindelsen, og prøv igen.",
+    "none": "Intet holdmål endnu. En tilknyttet træner kan oprette et.",
+    "recovery": "Denne uge er en restitutionsuge",
+    "recoveryNote": "Restitutionsuge: intet mål, intet at indhente.",
+    "target_one": "{{count}} pas om ugen",
+    "target_other": "{{count}} pas om ugen",
+    "own_one": "Dig i denne uge: {{count}} pas",
+    "own_other": "Dig i denne uge: {{count}} pas",
+    "units_one": "{{count}} pas",
+    "units_other": "{{count}} pas",
+    "joinNote": "Det er frivilligt at være med og først privat: ingen kan se, at du deltager.",
+    "join": "Vær med",
+    "displayName": "Navn i gruppen",
+    "visible": "Synlig i gruppen",
+    "visibleHint": "Gruppen og træneren ser dit navn og antallet af dine pas i denne uge, intet andet. Det sendes, når du åbner siden. Slår du det fra, slettes det.",
+    "leave": "Forlad",
+    "group": "Synlig gruppe",
+    "groupEmpty": "Ingen er synlige.",
+    "unnamed": "Uden navn",
+    "new": "Nyt holdmål",
+    "name": "Målets navn",
+    "perWeek": "Pas om ugen",
+    "create": "Opret",
+    "delete": "Slet målet"
   }
 }

@@ -9575,5 +9575,36 @@
       "fetch": "Bring it back from the account",
       "fetchHint": "Everything in your account comes back to this device."
     }
+  },
+  "teamGoals": {
+    "link": "Team goals",
+    "eyebrow": "Together",
+    "title": "Team goals",
+    "intro": "A voluntary weekly goal counted in finished sessions. Only what you switch on is shared.",
+    "off": "Team goals are not available here.",
+    "failed": "That did not work. Check your connection and try again.",
+    "none": "No team goal yet. A connected coach can create one.",
+    "recovery": "This is a recovery week",
+    "recoveryNote": "Recovery week: no goal, nothing to make up.",
+    "target_one": "{{count}} session per week",
+    "target_other": "{{count}} sessions per week",
+    "own_one": "You this week: {{count}} session",
+    "own_other": "You this week: {{count}} sessions",
+    "units_one": "{{count}} session",
+    "units_other": "{{count}} sessions",
+    "joinNote": "Joining is voluntary and private at first: nobody can see that you take part.",
+    "join": "Join",
+    "displayName": "Name in the group",
+    "visible": "Visible in the group",
+    "visibleHint": "The group and the coach see your name and your number of sessions this week, nothing else. It is reported when you open this page. Switching off deletes it.",
+    "leave": "Leave",
+    "group": "Visible group",
+    "groupEmpty": "Nobody is visible.",
+    "unnamed": "No name",
+    "new": "New team goal",
+    "name": "Goal name",
+    "perWeek": "Sessions per week",
+    "create": "Create",
+    "delete": "Delete goal"
   }
 }

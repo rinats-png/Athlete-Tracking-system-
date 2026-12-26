@@ -9575,5 +9575,36 @@
       "fetch": "Récupérer depuis le compte",
       "fetchHint": "Tout ce qui se trouve dans le compte revient sur cet appareil."
     }
+  },
+  "teamGoals": {
+    "link": "Objectifs d'équipe",
+    "eyebrow": "Ensemble",
+    "title": "Objectifs d'équipe",
+    "intro": "Un objectif hebdomadaire facultatif en séances terminées. Seul ce que tu actives est partagé.",
+    "off": "Les objectifs d'équipe ne sont pas disponibles ici.",
+    "failed": "Cela n'a pas fonctionné. Vérifie la connexion et réessaie.",
+    "none": "Pas encore d'objectif d'équipe. Un entraîneur connecté peut en créer un.",
+    "recovery": "Cette semaine est une semaine de récupération",
+    "recoveryNote": "Semaine de récupération : pas d'objectif, rien à rattraper.",
+    "target_one": "{{count}} séance par semaine",
+    "target_other": "{{count}} séances par semaine",
+    "own_one": "Toi cette semaine : {{count}} séance",
+    "own_other": "Toi cette semaine : {{count}} séances",
+    "units_one": "{{count}} séance",
+    "units_other": "{{count}} séances",
+    "joinNote": "Participer est facultatif et d'abord privé : personne ne voit que tu participes.",
+    "join": "Participer",
+    "displayName": "Nom dans le groupe",
+    "visible": "Visible dans le groupe",
+    "visibleHint": "Le groupe et l'entraîneur voient ton nom et le nombre de tes séances de la semaine, rien d'autre. L'envoi a lieu à l'ouverture de cette page. Désactiver supprime ces données.",
+    "leave": "Quitter",
+    "group": "Groupe visible",
+    "groupEmpty": "Personne n'est visible.",
+    "unnamed": "Sans nom",
+    "new": "Nouvel objectif d'équipe",
+    "name": "Nom de l'objectif",
+    "perWeek": "Séances par semaine",
+    "create": "Créer",
+    "delete": "Supprimer l'objectif"
   }
 }

@@ -9575,5 +9575,36 @@
       "fetch": "Aus dem Konto zurückholen",
       "fetchHint": "Alles, was im Konto liegt, kommt wieder auf dieses Gerät."
     }
+  },
+  "teamGoals": {
+    "link": "Teamziele",
+    "eyebrow": "Gemeinsam",
+    "title": "Teamziele",
+    "intro": "Ein freiwilliges Wochenziel in abgeschlossenen Einheiten. Geteilt wird nur, was du einschaltest.",
+    "off": "Teamziele sind hier nicht verfügbar.",
+    "failed": "Das hat nicht geklappt. Prüfe die Verbindung und versuche es noch einmal.",
+    "none": "Noch kein Teamziel. Ein verbundener Trainer kann eines anlegen.",
+    "recovery": "Diese Woche ist eine Erholungswoche",
+    "recoveryNote": "Erholungswoche: kein Ziel, nichts nachzuholen.",
+    "target_one": "{{count}} Einheit je Woche",
+    "target_other": "{{count}} Einheiten je Woche",
+    "own_one": "Du diese Woche: {{count}} Einheit",
+    "own_other": "Du diese Woche: {{count}} Einheiten",
+    "units_one": "{{count}} Einheit",
+    "units_other": "{{count}} Einheiten",
+    "joinNote": "Mitmachen ist freiwillig und zuerst privat: niemand sieht, ob du dabei bist.",
+    "join": "Mitmachen",
+    "displayName": "Name in der Gruppe",
+    "visible": "In der Gruppe sichtbar",
+    "visibleHint": "Die Gruppe und der Trainer sehen deinen Namen und die Zahl deiner Einheiten dieser Woche, sonst nichts. Gemeldet wird beim Öffnen dieser Seite. Ausschalten löscht die Angaben.",
+    "leave": "Austreten",
+    "group": "Sichtbare Gruppe",
+    "groupEmpty": "Niemand ist sichtbar.",
+    "unnamed": "Ohne Namen",
+    "new": "Neues Teamziel",
+    "name": "Name des Ziels",
+    "perWeek": "Einheiten je Woche",
+    "create": "Anlegen",
+    "delete": "Ziel löschen"
   }
 }

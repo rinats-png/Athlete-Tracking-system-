@@ -9575,5 +9575,36 @@
       "fetch": "Terughalen uit het account",
       "fetchHint": "Alles wat in het account staat, komt weer op dit apparaat."
     }
+  },
+  "teamGoals": {
+    "link": "Teamdoelen",
+    "eyebrow": "Samen",
+    "title": "Teamdoelen",
+    "intro": "Een vrijwillig weekdoel in afgeronde trainingen. Alleen wat jij aanzet, wordt gedeeld.",
+    "off": "Teamdoelen zijn hier niet beschikbaar.",
+    "failed": "Dat is niet gelukt. Controleer de verbinding en probeer opnieuw.",
+    "none": "Nog geen teamdoel. Een verbonden coach kan er een aanmaken.",
+    "recovery": "Deze week is een herstelweek",
+    "recoveryNote": "Herstelweek: geen doel, niets in te halen.",
+    "target_one": "{{count}} training per week",
+    "target_other": "{{count}} trainingen per week",
+    "own_one": "Jij deze week: {{count}} training",
+    "own_other": "Jij deze week: {{count}} trainingen",
+    "units_one": "{{count}} training",
+    "units_other": "{{count}} trainingen",
+    "joinNote": "Meedoen is vrijwillig en eerst privé: niemand ziet dat je meedoet.",
+    "join": "Meedoen",
+    "displayName": "Naam in de groep",
+    "visible": "Zichtbaar in de groep",
+    "visibleHint": "De groep en de coach zien je naam en het aantal trainingen van deze week, verder niets. Dit wordt gemeld als je deze pagina opent. Uitzetten wist de gegevens.",
+    "leave": "Uittreden",
+    "group": "Zichtbare groep",
+    "groupEmpty": "Niemand is zichtbaar.",
+    "unnamed": "Zonder naam",
+    "new": "Nieuw teamdoel",
+    "name": "Naam van het doel",
+    "perWeek": "Trainingen per week",
+    "create": "Aanmaken",
+    "delete": "Doel verwijderen"
   }
 }

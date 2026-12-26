@@ -230,6 +230,7 @@ const router = createBrowserRouter([
           { path: 'plan/eigen', element: screen(() => import('@/features/plan/OwnPlanScreen'), 'OwnPlanScreen') },
           { path: 'plan/pruefung', element: screen(() => import('@/features/plan/PlanGateScreen'), 'PlanGateScreen') },
           { path: 'plan/zuweisen', element: screen(() => import('@/features/plan/AssignScreen'), 'AssignScreen') },
+          { path: 'team-ziel', element: screen(() => import('@/features/team/TeamGoalsScreen'), 'TeamGoalsScreen') },
           { path: 'plan/entwicklung', element: screen(() => import('@/features/plan/DevelopmentScreen'), 'DevelopmentScreen') },
           { path: 'plan/uebungen', element: screen(() => import('@/features/plan/ExerciseLibraryScreen'), 'ExerciseLibraryScreen') },
           { path: 'plan/uebungen/:id', element: screen(() => import('@/features/library/ExerciseDetailScreen'), 'ExerciseDetailScreen') },
