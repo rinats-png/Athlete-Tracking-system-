@@ -21,6 +21,8 @@ export interface UnsentCopy {
   owner: string
   /** Anderswo gelöscht: wer, und der Fingerabdruck des gesicherten Stands — ein zweiter Anlauf legt nichts doppelt ab. */
   deleted?: { id: string; name: string; print: string }
+  /** Einzelne Einträge, die im Konto samt Grabstein fehlten: Fingerabdruck, aus demselben Grund. */
+  print?: string
   /**
    * `store`: der ganze Bestand, beiseitegelegt, weil hier ein anderes Konto begonnen hat.
    * `entered`: eingetragen, während auf dem Gerät der Bestand eines anderen Kontos lag.

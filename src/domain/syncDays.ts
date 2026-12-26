@@ -28,7 +28,7 @@ const asEntry = (e: Diary | undefined): Entry | undefined => e as unknown as Ent
 /** Der gemeinsame Stand einer Zeile; Gesundheitsnahes noch einmal je Feld, damit ein Räumen danach erkennbar ist (`wasCleared`). */
 export const dayStamp = (day: string, lists: DayLists): string => [day, listsHash(lists), ...Object.keys(lists).filter(isSensitiveKey).sort().map((key) => fieldStamp(key, lists[key]))].join('|')
 const fieldStamp = (key: string, field: DayField): string => `${key}=${listsHash({ [key]: field })}`
-const stampDay = (shared: Shared | undefined): string | null => (typeof shared === 'string' && shared[10] === '|' ? shared.slice(0, 10) : null)
+export const stampDay = (shared: Shared | undefined): string | null => (typeof shared === 'string' && shared[10] === '|' ? shared.slice(0, 10) : null)
 const PREFIX = 'diary/'
 
 // --- Vergleichen ---------------------------------------------------------------------------
