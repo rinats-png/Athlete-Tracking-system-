@@ -7,6 +7,17 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 25. Dezember 2026
 
+## Stand 26.12. — Sicherungsprüfung, Wissenschaft 2.2, Berechtigungskorrektur
+
+- Berechtigungskorrektur: Sicherung außerhalb der Datenbank erstellt, zehn Vorprüfungen ohne Befund. **Nicht eingespielt**: die Rückfrage des
+  Datenbankdienstes blieb unbeantwortet. Voraussetzung jetzt zusätzlich: Wiederherstellungsprobe (läuft) und erneutes Ja des Betreibers.
+- Produktive Migrationen erst nach bestandener Wiederherstellungsprobe.
+- Aktualität: letzte Anmeldungserneuerung, Dokumentänderung und Nutzungsereignis 06.12., danach nichts. Nur lokal gespeicherte Daten lassen sich
+  vom Server aus nicht ausschließen.
+- Nutzungsstatistik: Die «Sitzungskennung» liegt dauerhaft im Gerätespeicher (`src/lib/analytics.ts`); «Sitzungen» zählt in der Verwaltung deshalb
+  Browser statt Besuche. Vorschlag: Beschriftung berichtigen; eine Kennung je Besuch wäre eine Datenschutzänderung (Betreiber).
+- Wissenschaft 2.2: Datei geprüft (178 Blätter, Prüfsumme stimmt), Auswertung läuft auf `cloud/wissen22`.
+
 ## Stand 25.12., 19:00
 
 Bericht: [sprint/berichte/2026-12-25_1900.md](sprint/berichte/2026-12-25_1900.md).
