@@ -4169,7 +4169,8 @@
       "event_close": "Nära tävlingen: planera det här passet medvetet.",
       "crowded": "Den dagen finns redan två pass.",
       "outside_block": "Dagen ligger utanför blocket; veckokontroll och rapport räknar ändå passet.",
-      "stacked": "Den dagen har redan ett ikapptaget pass."
+      "stacked": "Den dagen har redan ett ikapptaget pass.",
+      "back_to_back": "Precis intill ett annat ikapptaget pass."
     },
     "ev": {
       "competition": "Tävling",
@@ -4215,8 +4216,8 @@
       "open": "Fördela missade pass",
       "apply_one": "Verkställ ({{count}} datum)",
       "apply_other": "Verkställ ({{count}} datum)",
-      "unplaced_one": "{{count}} pass har ingen ledig dag och ligger kvar.",
-      "unplaced_other": "{{count}} pass har ingen ledig dag och ligger kvar.",
+      "unplaced_one": "{{count}} pass har ingen lämplig ledig dag och står kvar.",
+      "unplaced_other": "{{count}} pass har ingen lämplig ledig dag och står kvar.",
       "done": "Omfördelat.",
       "undo": "Ångra"
     },
@@ -5025,7 +5026,8 @@
     "manual": "Välj själv",
     "skip": "Hoppa över övningen",
     "skipped": "Överhoppad.",
-    "unskip": "Gör den ändå"
+    "unskip": "Gör den ändå",
+    "gearNoneAway": "Inget valt: bara övningar utan redskap."
   },
   "fit": {
     "match": "Passar {{sport}}",
@@ -9605,6 +9607,9 @@
     "name": "Målets namn",
     "perWeek": "Pass i veckan",
     "create": "Skapa",
-    "delete": "Radera målet"
+    "delete": "Radera målet",
+    "deleteNote": "Målet försvinner för alla, inklusive deltaganden.",
+    "deleteYes": "Ta bort permanent",
+    "dropNote": "Även dina lagmål och deltaganden tas bort."
   }
 }

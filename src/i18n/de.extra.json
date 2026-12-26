@@ -4169,7 +4169,8 @@
       "event_close": "Nah am Wettkampf: Diese Einheit bewusst planen.",
       "crowded": "An diesem Tag liegen schon zwei Einheiten.",
       "outside_block": "Der Tag liegt außerhalb des Blocks; Wochenprüfung und Bericht zählen die Einheit trotzdem.",
-      "stacked": "Dort liegt schon eine nachgeholte Einheit."
+      "stacked": "Dort liegt schon eine nachgeholte Einheit.",
+      "back_to_back": "Direkt neben einer anderen nachgeholten Einheit."
     },
     "ev": {
       "competition": "Wettkampf",
@@ -4215,8 +4216,8 @@
       "open": "Verpasste neu verteilen",
       "apply_one": "Übernehmen ({{count}} Termin)",
       "apply_other": "Übernehmen ({{count}} Termine)",
-      "unplaced_one": "{{count}} Einheit findet keinen freien Tag und bleibt stehen.",
-      "unplaced_other": "{{count}} Einheiten finden keinen freien Tag und bleiben stehen.",
+      "unplaced_one": "{{count}} Einheit findet keinen passenden freien Tag und bleibt stehen.",
+      "unplaced_other": "{{count}} Einheiten finden keinen passenden freien Tag und bleiben stehen.",
       "done": "Neu verteilt.",
       "undo": "Zurücknehmen"
     },
@@ -5025,7 +5026,8 @@
     "manual": "Selbst wählen",
     "skip": "Übung überspringen",
     "skipped": "Übersprungen.",
-    "unskip": "Doch machen"
+    "unskip": "Doch machen",
+    "gearNoneAway": "Nichts gewählt: nur Übungen ohne Gerät."
   },
   "fit": {
     "match": "Passt zu {{sport}}",
@@ -9605,6 +9607,9 @@
     "name": "Name des Ziels",
     "perWeek": "Einheiten je Woche",
     "create": "Anlegen",
-    "delete": "Ziel löschen"
+    "delete": "Ziel löschen",
+    "deleteNote": "Das Ziel verschwindet für alle, samt Teilnahmen.",
+    "deleteYes": "Endgültig löschen",
+    "dropNote": "Auch deine Teamziele und Teilnahmen werden gelöscht."
   }
 }

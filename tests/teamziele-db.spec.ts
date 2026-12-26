@@ -11,7 +11,13 @@ const ANNA = '00000000-0000-4000-8000-00000000000a'
 const BEN = '00000000-0000-4000-8000-00000000000b'
 const FREMD = '00000000-0000-4000-8000-00000000000f'
 const ZIEL = '10000000-0000-4000-8000-000000000001'
-const WOCHE = '2026-11-16'
+/** Montag der laufenden Woche (UTC): gemeldet und gezeigt wird nur sie. */
+const montag = (zurueck = 0) => {
+  const d = new Date()
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7) - 7 * zurueck)
+  return d.toISOString().slice(0, 10)
+}
+const WOCHE = montag()
 
 test.describe('K13: Datenbank', () => {
   test.skip(!hatPostgres, 'kein Postgres auf diesem Rechner')
@@ -79,10 +85,26 @@ test.describe('K13: Datenbank', () => {
     expect(board(COACH)).toEqual(['Anna:-'])
     db.sql(`update public.coach_athlete_links set status = 'ended' where athlete_id = '${ANNA}';`)
     expect(board(COACH)).toEqual([])
-    expect(als(ANNA, 'select count(*) from public.team_goals;')).toBe('0')
+    // M1: Das Ziel bleibt für das Mitglied sichtbar, sonst gäbe es kein «Austreten».
+    expect(als(ANNA, 'select count(*) from public.team_goals;')).toBe('1')
+    expect(() => als(ANNA, `update public.team_goal_members set visible = true where user_id = '${ANNA}';`)).toThrow(/row-level security/)
+    // Erneut verbunden: ohne neue Zustimmung nichts sichtbar.
+    db.sql(`update public.coach_athlete_links set status = 'active' where athlete_id = '${ANNA}';`)
+    expect(db.sql(`select visible from public.team_goal_members where user_id = '${ANNA}';`).trim()).toBe('f')
+    expect(board(COACH)).toEqual([])
+    db.sql(`delete from public.coach_athlete_links where athlete_id = '${ANNA}';`)
     // Austreten geht auch ohne Verbindung.
     als(ANNA, `delete from public.team_goal_members where user_id = '${ANNA}';`)
     expect(db.sql('select count(*) from public.team_goal_members;').trim()).toBe('0')
+  })
+
+  test('M2: nur die laufende Woche, alte Wochenwerte werden gelöscht', () => {
+    als(BEN, `insert into public.team_goal_members (goal_id, user_id, display_name) values ('${ZIEL}', '${BEN}', 'Ben'); update public.team_goal_members set visible = true where user_id = '${BEN}';`)
+    expect(() => als(BEN, `insert into public.team_goal_weeks values ('${ZIEL}', '${BEN}', '${montag(3)}', 2);`)).toThrow(/row-level security/)
+    db.sql(`insert into public.team_goal_weeks values ('${ZIEL}', '${BEN}', '${montag(3)}', 2), ('${ZIEL}', '${BEN}', '${WOCHE}', 1);`)
+    expect(als(COACH, `select coalesce(units::text, '-') from public.team_goal_board('${ZIEL}', '${montag(3)}');`)).toBe('')
+    db.sql('select public.purge_team_goal_weeks();')
+    expect(db.sql('select week_start from public.team_goal_weeks;').trim()).toBe(WOCHE)
   })
 
   test('Kontolöschung räumt Ziele ab', () => {

@@ -372,7 +372,7 @@ export function RunScreen() {
               <span className="readout text-[30px] leading-none font-semibold tabular-nums text-ink" data-testid="run-distance">{gps === 'off' && r.distanceM === 0 ? '–' : km(r.distanceM)}<span className="ml-1 text-[14px] font-normal text-ink-secondary">km</span></span>
             )}
           </button>
-          {hint && target?.limit && <p className={cn('mt-2 text-[17px] font-semibold text-warning', LAND_HIDE)} data-testid="run-pace-hint">{t(`workout.run.paceHint.${hint}`, { pace: formatPace(hint === 'slower' || target.limit.kind === 'floor' ? target.limit.paceS : (target.limit.slowS ?? target.limit.paceS)) })}</p>}
+          {hint && target?.limit && <p className="mt-2 text-[17px] font-semibold text-warning" data-testid="run-pace-hint">{t(`workout.run.paceHint.${hint}`, { pace: formatPace(hint === 'slower' || target.limit.kind === 'floor' ? target.limit.paceS : (target.limit.slowS ?? target.limit.paceS)) })}</p>}
           {(targetLine || toGo) && <p className={cn('mt-2 text-[14px] text-ink-secondary', LAND_HIDE)} data-testid="run-target">{[targetLine, toGo].filter(Boolean).join(' · ')}</p>}
           {r.splits.length > 0 && (() => {
             const x = r.splits[r.splits.length - 1]

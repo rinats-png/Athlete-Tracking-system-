@@ -334,8 +334,9 @@ export function PlanCalendarScreen() {
             {spread && (
               <div data-testid="cal-spread-preview" className="space-y-2">
                 <ul className="text-[13px]">
-                  {spread.placements.map((p) => <li key={`${p.sessionId}|${p.planned}`}>{nameOf(p.sessionId)}: {dm(p.from)} <MoveRight size={14} aria-hidden className="inline" /> {t(`plan.day.${weekdayOf(p.to)}`)} {dm(p.to)}</li>)}
+                  {spread.placements.map((p) => <li key={`${p.sessionId}|${p.planned}`}>{nameOf(p.sessionId)}: {dm(p.from)} <MoveRight size={14} aria-hidden className="inline" /> {t(`plan.day.${weekdayOf(p.to)}`)} {dm(p.to)}{p.warnings.map((w) => <span key={w} className="block text-[12px] text-warning" data-testid="cal-spread-warning">{t(`cal.warn.${w}`)}</span>)}</li>)}
                 </ul>
+                {spread.placements.some((p) => p.warnings.length > 0) && <p className="text-[12px] text-ink-muted">{t('cal.warnNote')}</p>}
                 {spread.unplaced > 0 && <p className="text-[12px] text-ink-secondary">{t('cal.spread.unplaced', { count: spread.unplaced })}</p>}
                 {spreadStale && <p role="alert" className="text-[13px] text-warning" data-testid="cal-spread-conflict">{t('cal.conflict.body')}</p>}
                 <div className="flex flex-wrap gap-2">

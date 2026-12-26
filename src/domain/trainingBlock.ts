@@ -202,14 +202,19 @@ export interface Placement {
   planned: string
   from: string
   to: string
+  /** Was die Vorschau dazu sagen muss. `back_to_back`: direkt neben einer anderen nachgeholten Einheit. */
+  warnings: (MoveWarning | 'back_to_back')[]
 }
 
 /**
  * Verpasste Termine neu verteilen (K07): jeder auf einen eigenen freien Tag ab
  * heute, der älteste zuerst. Frei heisst: dort liegt nichts und es ist nicht der
- * Wettkampftag; harte Einheiten möglichst nicht neben harte. Bestehende Termine
- * und Erledigtes bleiben, gestapelt wird nichts. Passt ein Termin nirgends hin,
- * bleibt er stehen (`unplaced`). Das Ergebnis ist EINE Änderung am Block.
+ * Wettkampftag. Tage, an denen `moveWarnings` warnt (harte neben harte, zu nah
+ * am Wettkampf), werden nicht belegt; nachgeholte Einheiten liegen möglichst
+ * nicht Tag an Tag und lieber im Block als danach — sonst steht es in der
+ * Vorschau. Bestehende Termine und Erledigtes bleiben, gestapelt wird nichts.
+ * Passt ein Termin nirgends hin, bleibt er stehen (`unplaced`). Das Ergebnis
+ * ist EINE Änderung am Block.
  */
 export function redistributeMissed(block: StoredTrainingBlock, today: string, now: string): { block: StoredTrainingBlock; placements: Placement[]; unplaced: number } {
   let next = block
@@ -220,15 +225,23 @@ export function redistributeMissed(block: StoredTrainingBlock, today: string, no
     const all = occurrences(next)
     const free: string[] = []
     for (let day = today; day <= last; day = addDays(day, 1)) if (day !== block.eventDay && !all.some((o) => o.date === day)) free.push(day)
-    const calm = (day: string) => !miss.session.highIntensity || !all.some((o) => o.session.highIntensity && o.session.id !== miss.session.id && Math.abs(dayNum(o.date) - dayNum(day)) === 1)
-    const to = free.find(calm) ?? free[0]
+    const choices = free.flatMap((day) => {
+      const warnings: Placement['warnings'] = moveWarnings(next, miss.session.id, miss.planned, day)
+      if (warnings.some((w) => w !== 'outside_block')) return []
+      if (all.some((o) => !o.done && o.planned < o.date && Math.abs(dayNum(o.date) - dayNum(day)) === 1)) warnings.push('back_to_back')
+      return [{ day, warnings }]
+    })
+    // Ohne Hinweis zuerst, dann «nur eng», dann nach dem Block; unter Gleichen der früheste Tag.
+    const rank = (c: (typeof choices)[number]) => (c.warnings.includes('outside_block') ? 2 : 0) + (c.warnings.includes('back_to_back') ? 1 : 0)
+    const best = [...choices].sort((a, b) => rank(a) - rank(b))[0]
+    const to = best?.day
     const moved = to ? moveOccurrence(next, miss.session.id, miss.planned, to, today, now) : null
     if (!moved?.ok) {
       unplaced++
       continue
     }
     next = moved.block
-    placements.push({ sessionId: miss.session.id, planned: miss.planned, from: miss.date, to: to! })
+    placements.push({ sessionId: miss.session.id, planned: miss.planned, from: miss.date, to: to!, warnings: best.warnings })
   }
   return { block: next, placements, unplaced }
 }

@@ -322,3 +322,10 @@ test.describe('K01 bis K05: Befunde der Lese-Prüfung', () => {
     }
   })
 })
+
+test('N4: der Tempo-Hinweis bleibt im Querformat sichtbar', async ({ page }) => {
+  await runAt(page, '?pace=360&paceKind=cap', 69)
+  await page.setViewportSize({ width: 844, height: 390 })
+  await expect(page.getByTestId('run-pace-hint')).toContainText('Langsamer')
+  await expect(page.getByTestId('run-pace-hint')).toBeInViewport({ ratio: 1 })
+})

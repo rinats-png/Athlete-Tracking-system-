@@ -4169,7 +4169,8 @@
       "event_close": "Dicht bij de wedstrijd: plan deze training bewust.",
       "crowded": "Op deze dag staan al twee sessies.",
       "outside_block": "De dag ligt buiten het blok; weekcontrole en verslag tellen de sessie toch mee.",
-      "stacked": "Op die dag staat al een ingehaalde training."
+      "stacked": "Op die dag staat al een ingehaalde training.",
+      "back_to_back": "Direct naast een andere ingehaalde training."
     },
     "ev": {
       "competition": "Wedstrijd",
@@ -4215,8 +4216,8 @@
       "open": "Gemiste trainingen verdelen",
       "apply_one": "Toepassen ({{count}} datum)",
       "apply_other": "Toepassen ({{count}} data)",
-      "unplaced_one": "{{count}} training heeft geen vrije dag en blijft staan.",
-      "unplaced_other": "{{count}} trainingen hebben geen vrije dag en blijven staan.",
+      "unplaced_one": "{{count}} training vindt geen passende vrije dag en blijft staan.",
+      "unplaced_other": "{{count}} trainingen vinden geen passende vrije dag en blijven staan.",
       "done": "Opnieuw verdeeld.",
       "undo": "Ongedaan maken"
     },
@@ -5025,7 +5026,8 @@
     "manual": "Zelf kiezen",
     "skip": "Oefening overslaan",
     "skipped": "Overgeslagen.",
-    "unskip": "Toch doen"
+    "unskip": "Toch doen",
+    "gearNoneAway": "Niets gekozen: alleen oefeningen zonder materiaal."
   },
   "fit": {
     "match": "Past bij {{sport}}",
@@ -9605,6 +9607,9 @@
     "name": "Naam van het doel",
     "perWeek": "Trainingen per week",
     "create": "Aanmaken",
-    "delete": "Doel verwijderen"
+    "delete": "Doel verwijderen",
+    "deleteNote": "Het doel verdwijnt voor iedereen, inclusief deelnames.",
+    "deleteYes": "Definitief verwijderen",
+    "dropNote": "Ook je teamdoelen en deelnames worden verwijderd."
   }
 }

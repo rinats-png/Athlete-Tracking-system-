@@ -4169,7 +4169,8 @@
       "event_close": "Tæt på konkurrencen: planlæg dette pas bevidst.",
       "crowded": "Der ligger allerede to pas den dag.",
       "outside_block": "Dagen ligger uden for blokken; ugetjek og rapport tæller stadig passet.",
-      "stacked": "Den dag har allerede et indhentet pas."
+      "stacked": "Den dag har allerede et indhentet pas.",
+      "back_to_back": "Lige ved siden af et andet indhentet pas."
     },
     "ev": {
       "competition": "Konkurrence",
@@ -4215,8 +4216,8 @@
       "open": "Fordel missede pas",
       "apply_one": "Anvend ({{count}} dato)",
       "apply_other": "Anvend ({{count}} datoer)",
-      "unplaced_one": "{{count}} pas har ingen ledig dag og bliver stående.",
-      "unplaced_other": "{{count}} pas har ingen ledig dag og bliver stående.",
+      "unplaced_one": "{{count}} pas har ingen passende ledig dag og bliver stående.",
+      "unplaced_other": "{{count}} pas har ingen passende ledig dag og bliver stående.",
       "done": "Fordelt på ny.",
       "undo": "Fortryd"
     },
@@ -5025,7 +5026,8 @@
     "manual": "Vælg selv",
     "skip": "Spring øvelsen over",
     "skipped": "Sprunget over.",
-    "unskip": "Lav den alligevel"
+    "unskip": "Lav den alligevel",
+    "gearNoneAway": "Intet valgt: kun øvelser uden udstyr."
   },
   "fit": {
     "match": "Passer til {{sport}}",
@@ -9605,6 +9607,9 @@
     "name": "Målets navn",
     "perWeek": "Pas om ugen",
     "create": "Opret",
-    "delete": "Slet målet"
+    "delete": "Slet målet",
+    "deleteNote": "Målet forsvinder for alle, inklusive deltagelser.",
+    "deleteYes": "Slet permanent",
+    "dropNote": "Dine holdmål og deltagelser slettes også."
   }
 }

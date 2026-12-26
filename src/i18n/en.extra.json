@@ -4169,7 +4169,8 @@
       "event_close": "Close to the competition: plan this session deliberately.",
       "crowded": "There are already two sessions on this day.",
       "outside_block": "The day lies outside the block; weekly check and report still count the session.",
-      "stacked": "That day already holds a caught-up session."
+      "stacked": "That day already holds a caught-up session.",
+      "back_to_back": "Right next to another caught-up session."
     },
     "ev": {
       "competition": "Competition",
@@ -4215,8 +4216,8 @@
       "open": "Spread missed sessions",
       "apply_one": "Apply ({{count}} date)",
       "apply_other": "Apply ({{count}} dates)",
-      "unplaced_one": "{{count}} session has no free day and stays where it is.",
-      "unplaced_other": "{{count}} sessions have no free day and stay where they are.",
+      "unplaced_one": "{{count}} session has no suitable free day and stays where it is.",
+      "unplaced_other": "{{count}} sessions have no suitable free day and stay where they are.",
       "done": "Sessions redistributed.",
       "undo": "Undo"
     },
@@ -5025,7 +5026,8 @@
     "manual": "Choose yourself",
     "skip": "Skip this exercise",
     "skipped": "Skipped.",
-    "unskip": "Do it after all"
+    "unskip": "Do it after all",
+    "gearNoneAway": "Nothing selected: only exercises without equipment."
   },
   "fit": {
     "match": "Fits {{sport}}",
@@ -9605,6 +9607,9 @@
     "name": "Goal name",
     "perWeek": "Sessions per week",
     "create": "Create",
-    "delete": "Delete goal"
+    "delete": "Delete goal",
+    "deleteNote": "The goal disappears for everyone, including participation.",
+    "deleteYes": "Delete for good",
+    "dropNote": "Your team goals and participation are deleted too."
   }
 }

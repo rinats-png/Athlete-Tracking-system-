@@ -25,7 +25,7 @@ import {
 import { localDay } from '@/domain/diary'
 import { newId } from '@/lib/store/localStore'
 import type { StoredWorkout } from '@/lib/store/localStore'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate, formatAmount, formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { WorkoutEditor } from './WorkoutEditor'
 import { MuscleBars } from './MuscleBars'
@@ -224,7 +224,7 @@ export function TrainingScreen() {
                             const r = rec[kind]
                             return r ? (
                               <button key={kind} type="button" onClick={() => openRecord(r.workoutId)} data-testid={`best-${kind}-${s.exerciseKey}`} className="min-h-11 text-left text-[12px] text-ink-secondary underline underline-offset-2">
-                                {t(`training.best.${kind}`, { reps, kg: formatNumber(r.weightKg, locale, r.weightKg % 1 ? 1 : 0), date: formatDate(`${r.day}T12:00:00Z`, locale) })}
+                                {t(`training.best.${kind}`, { reps, kg: formatAmount(r.weightKg, locale), date: formatDate(`${r.day}T12:00:00Z`, locale) })}
                               </button>
                             ) : (
                               <span key={kind} className="min-h-11 content-center text-[12px] text-ink-muted">{t(`training.best.${kind}None`, { reps })}</span>

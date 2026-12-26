@@ -4169,7 +4169,8 @@
       "event_close": "Proche de la compétition : planifie cette séance avec soin.",
       "crowded": "Il y a déjà deux séances ce jour-là.",
       "outside_block": "Le jour est hors du bloc ; le contrôle hebdo et le bilan comptent quand même la séance.",
-      "stacked": "Ce jour contient déjà une séance rattrapée."
+      "stacked": "Ce jour contient déjà une séance rattrapée.",
+      "back_to_back": "Juste à côté d'une autre séance rattrapée."
     },
     "ev": {
       "competition": "Compétition",
@@ -4215,8 +4216,8 @@
       "open": "Répartir les séances manquées",
       "apply_one": "Appliquer ({{count}} date)",
       "apply_other": "Appliquer ({{count}} dates)",
-      "unplaced_one": "{{count}} séance n'a pas de jour libre et reste en place.",
-      "unplaced_other": "{{count}} séances n'ont pas de jour libre et restent en place.",
+      "unplaced_one": "{{count}} séance n'a pas de jour libre adapté et reste en place.",
+      "unplaced_other": "{{count}} séances n'ont pas de jour libre adapté et restent en place.",
       "done": "Séances réparties.",
       "undo": "Annuler la répartition"
     },
@@ -5025,7 +5026,8 @@
     "manual": "Choisir toi-même",
     "skip": "Passer cet exercice",
     "skipped": "Exercice passé.",
-    "unskip": "Le faire quand même"
+    "unskip": "Le faire quand même",
+    "gearNoneAway": "Rien de sélectionné : uniquement des exercices sans matériel."
   },
   "fit": {
     "match": "Adapté à : {{sport}}",
@@ -9605,6 +9607,9 @@
     "name": "Nom de l'objectif",
     "perWeek": "Séances par semaine",
     "create": "Créer",
-    "delete": "Supprimer l'objectif"
+    "delete": "Supprimer l'objectif",
+    "deleteNote": "L'objectif disparaît pour tout le monde, participations comprises.",
+    "deleteYes": "Supprimer définitivement",
+    "dropNote": "Vos objectifs d'équipe et participations sont aussi supprimés."
   }
 }

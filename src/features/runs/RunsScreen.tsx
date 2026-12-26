@@ -46,9 +46,9 @@ function Runs() {
   /** Ähnliche Einheiten, die der Athlet weglässt. */
   const [leftOut, setLeftOut] = useState<string[]>([])
 
-  const show = (r: ImportReport | null) => {
+  const show = (r: ImportReport | null, keepChoice = false) => {
     setAdded(undefined)
-    setLeftOut([])
+    if (!keepChoice) setLeftOut([])
     if (!r || r.activities.length === 0) {
       setReport(null)
       setError(true)
@@ -84,17 +84,18 @@ function Runs() {
       ),
     )
   }
-  const take = (results: { name: string; result: ActivityFileResult }[]) => {
+  const take = (results: { name: string; result: ActivityFileResult }[], keepChoice = false) => {
     const { report: r, failed: bad } = reportFromFiles(results, deviceTimeZone())
     setFileResults(results)
     setFailed(bad)
-    show(r)
+    show(r, keepChoice)
   }
   /** Nur diese eine Datei noch einmal: die anderen Ergebnisse bleiben stehen. */
   const retry = (name: string, file: File) =>
     void parse([file]).then(([next]) => {
       const at = fileResults.findIndex((x) => x.name === name && !x.result.ok)
-      take(fileResults.map((x, i) => (i === at ? next : x)))
+      // Was schon abgewählt war, bleibt abgewählt.
+      take(fileResults.map((x, i) => (i === at ? next : x)), true)
     })
 
   const stored = useMemo(() => {

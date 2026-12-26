@@ -438,8 +438,8 @@ test.describe('K12: Ton, Bewegung, ohne Netz', () => {
 
 /** Nachgebildeter Server für Teamziele: eine eigene Mitgliedschaft, eine Gruppe; `calls` hält die Schreibaufrufe fest. */
 async function teamServer(page: Page) {
-  const state = { member: null as null | { goal_id: string; visible: boolean; display_name: string }, weeks: new Map<string, number>(), calls: [] as string[] }
-  const GOAL = { id: 'g1', coach_id: 'coach', name: 'Dreimal', target_units: 3 }
+  const state = { member: null as null | { goal_id: string; visible: boolean; display_name: string }, weeks: new Map<string, number>(), calls: [] as string[], coach: 'coach' }
+  const GOAL = () => ({ id: 'g1', coach_id: state.coach, name: 'Dreimal', target_units: 3 })
   await signIn(page)
   await page.route('**/*.supabase.co/**', async (route) => {
     const req = route.request()
@@ -448,7 +448,10 @@ async function teamServer(page: Page) {
     if (url.pathname.includes('/auth/v1/user')) return json(USER)
     const table = /\/rest\/v1\/(team_goal\w*)/.exec(url.pathname)?.[1]
     if (table && req.method() !== 'GET') state.calls.push(`${req.method()} ${table} ${req.postData() ?? ''}`)
-    if (table === 'team_goals') return json([GOAL])
+    if (table === 'team_goals') {
+      const owner = url.searchParams.get('coach_id')?.replace('eq.', '')
+      return json(req.method() === 'GET' && (!owner || owner === state.coach) ? [GOAL()] : [])
+    }
     if (table === 'team_goal_members') {
       if (req.method() === 'GET') return json(state.member ? [state.member] : [])
       if (req.method() === 'POST') state.member = { goal_id: 'g1', visible: false, display_name: '' }
@@ -464,14 +467,19 @@ async function teamServer(page: Page) {
       if (req.method() === 'DELETE') state.weeks.clear()
       return json([], 201)
     }
+    if (url.pathname.endsWith('/rpc/linked_to_coach')) return json(true)
     if (url.pathname.endsWith('/rpc/team_goal_board')) return json(state.member?.visible ? [{ display_name: state.member.display_name, units: state.weeks.get(USER.id) ?? null }] : [])
     return json([])
   })
   return state
 }
 
+/** Die Prüfläufe starten mit ausgeschaltetem Abgleich; gemeldet wird nur mit eingeschaltetem. */
+const abgleichAn = (page: Page) => page.evaluate(() => localStorage.setItem('kydon.sync.enabled', 'on'))
+
 test.describe('K13: Teamziele', () => {
   const join = async (page: Page) => {
+    await abgleichAn(page)
     await page.goto('/team-ziel', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('team-goal-join-g1').click()
     await expect(page.getByTestId('team-goal-visible-g1')).toBeVisible()
@@ -517,4 +525,122 @@ test.describe('K13: Teamziele', () => {
     await expect.poll(() => state.weeks.size).toBe(0)
     await expect(page.getByTestId('team-goal-board-g1')).toContainText('–')
   })
+})
+
+/* ---------- Befunde der unabhängigen Prüfung (26.12.) ---------- */
+
+/** Kontoinhaber (`isSelf`, ohne Namen) mit einer Einheit; gewählt ist eine betreute Person mit drei Einheiten und Übergangsblock. */
+async function zweiProfile(page: Page) {
+  await mutate(page, (data) => {
+    const now = new Date()
+    const day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+    const unit = (id: string) => ({ id, day, createdAt: now.toISOString(), updatedAt: now.toISOString() })
+    const self = data.athletes[0]
+    const other = data.athletes[1] ?? { ...JSON.parse(JSON.stringify(self)), id: 'betreut', name: 'Kim Beispiel' }
+    data.athletes = [self, other]
+    Object.assign(self, { isSelf: true, name: '', workouts: [unit('a')], trainingBlocks: [] })
+    Object.assign(other, { isSelf: false, workouts: [unit('b'), unit('c'), unit('d')], trainingBlocks: [{ id: 'bt', family: 'hybrid', disciplineId: 'hyrox', phase: 'TRANSITION', startDay: day, weeks: 2, retestMetrics: [], templateId: null, eventDay: null, sessions: [], completions: [], status: 'active', createdAt: now.toISOString(), updatedAt: now.toISOString() }] })
+    data.activeAthleteId = other.id
+    data.role = 'coach'
+  })
+}
+
+test.describe('Befunde: Teamziele', () => {
+  test('H1: gezählt und gemeldet wird der Kontoinhaber, nicht das gewählte Profil', async ({ page }) => {
+    const state = await teamServer(page)
+    state.member = { goal_id: 'g1', visible: true, display_name: 'Kim' }
+    await openDemo(page)
+    await zweiProfile(page)
+    await abgleichAn(page)
+    await page.goto('/team-ziel', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('team-goal-own-g1')).toHaveText('Du diese Woche: 1 Einheit')
+    await expect(page.getByTestId('team-goals-recovery')).not.toBeChecked()
+    await expect.poll(() => [...state.weeks.values()]).toEqual([1])
+  })
+
+  test('M3: bei ausgeschaltetem Abgleich wird nichts gemeldet', async ({ page }) => {
+    const state = await teamServer(page)
+    state.member = { goal_id: 'g1', visible: true, display_name: 'Kim' }
+    await openDemo(page)
+    await page.evaluate(() => localStorage.setItem('kydon.sync.enabled', 'off'))
+    await page.goto('/team-ziel', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('team-goal-board-g1')).toContainText('Kim')
+    expect(state.calls.filter((c) => c.startsWith('POST team_goal_weeks'))).toEqual([])
+  })
+
+  test('M3: «Serverstand löschen» nimmt auch Teamziele mit', async ({ page }) => {
+    const state = await teamServer(page)
+    await openGuest(page)
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    const panel = page.getByTestId('sync-panel')
+    await panel.getByRole('button', { name: 'Serverstand löschen', exact: true }).click()
+    state.member = { goal_id: 'g1', visible: true, display_name: 'Kim' }
+    state.weeks.set(USER.id, 2)
+    await panel.getByRole('alert').getByRole('button').click()
+    await expect(page.getByTestId('server-erase')).toBeVisible()
+    expect(state.member).toBeNull()
+    expect(state.weeks.size).toBe(0)
+    expect(state.calls.some((c) => c.startsWith('DELETE team_goals'))).toBe(true)
+  })
+
+  test('N3: Ziel löschen fragt nach; eine Namensänderung wird gespeichert', async ({ page }) => {
+    const state = await teamServer(page)
+    state.member = { goal_id: 'g1', visible: true, display_name: 'Kim' }
+    await openDemo(page)
+    await page.goto('/team-ziel', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('team-goal-name-g1').fill('Alex')
+    await page.getByTestId('team-goal-name-g1').blur()
+    await expect.poll(() => state.member?.display_name).toBe('Alex')
+    await expect(page.getByTestId('team-goal-board-g1')).toContainText('Alex')
+  })
+
+  test('N3: Trainer löscht erst nach Rückfrage', async ({ page }) => {
+    const state = await teamServer(page)
+    state.coach = USER.id
+    await openDemo(page)
+    await page.goto('/team-ziel', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('team-goal-delete-g1').click()
+    await expect(page.getByTestId('team-goal-delete-confirm-g1')).toBeVisible()
+    expect(state.calls.filter((c) => c.startsWith('DELETE'))).toEqual([])
+    await page.getByTestId('team-goal-delete-confirm-g1').click()
+    await expect.poll(() => state.calls.some((c) => c.startsWith('DELETE team_goals'))).toBe(true)
+  })
+})
+
+test('N1: «Zuhause» ohne Geräteangabe bietet nur Übungen ohne Gerät an', async ({ page }) => {
+  test.skip(!['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? ''), 'Trainingsbereich in diesem Bau aus')
+  await openDemo(page)
+  await freeExercise(page, 'EX_STR_BAR_001_KNIEBEUGE', 'Back Squat')
+  await page.getByTestId('setlog-swap-0').click()
+  const options = page.locator('[data-testid^="setlog-option-"]')
+  await expect(options.first()).toBeVisible()
+  await page.getByTestId('setlog-place-home').click()
+  const ids = await options.evaluateAll((l) => l.map((x) => x.getAttribute('data-testid')!.replace('setlog-option-', '')))
+  for (const id of ids) expect(registry.find((x) => x.id === id)!.equipment, id).toContain('eq_bodyweight')
+})
+
+test('N2: eine nachgereichte Datei lässt abgewählte Dubletten abgewählt', async ({ page }) => {
+  await openDemo(page)
+  await mutate(page, (data) => { data.athletes[0].activities = [] })
+  await page.goto('/analyse/laeufe', { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('runs-file').setInputFiles([WATCH])
+  await page.getByTestId('runs-apply').click()
+  await page.getByTestId('runs-file').setInputFiles([PHONE, { name: 'kaputt.gpx', mimeType: 'application/gpx+xml', buffer: Buffer.from('<gpx') }])
+  await page.getByTestId('runs-similar-0').uncheck()
+  await page.getByTestId('runs-retry-kaputt.gpx').setInputFiles(gpxFile('kaputt.gpx', 'Zweiter', [[48.9, 2.3, '18:00:00'], [48.901, 2.301, '18:03:00']]))
+  await expect(page.getByTestId('runs-failed')).toHaveCount(0)
+  await expect(page.getByTestId('runs-similar-0')).not.toBeChecked()
+  await page.getByTestId('runs-apply').click()
+  expect((await activitiesOf(page)).map((a) => a.name).sort()).toEqual(['Uhr', 'Zweiter'])
+})
+
+test('N4: 122,25 kg stehen als 122,25 da, nicht gerundet', async ({ page }) => {
+  await openGuest(page)
+  await mutate(page, (data) => {
+    const day = '2026-04-07'
+    data.athletes[0].workouts = [{ id: 'a', day, title: 'a', exercises: [{ id: 'a-1', exerciseKey: 'back_squat', customName: '', sets: [{ id: 's', reps: 3, weightKg: 122.25, rir: null }] }], durationMin: null, rpe: null, diarySessionId: null, note: '', createdAt: `${day}T10:00:00.000Z`, updatedAt: `${day}T10:00:00.000Z` }]
+  })
+  await page.goto('/training', { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('best-reps').selectOption('3')
+  await expect(page.getByTestId('best-exact-back_squat')).toContainText('122,25 kg')
 })

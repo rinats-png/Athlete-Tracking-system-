@@ -4,7 +4,7 @@ import { lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useStat
 import { useTranslation } from 'react-i18next'
 import { Umbruch } from '@/components/ui/Umbruch'
 import { Camera, Check, Copy, Info, Maximize2, Minus, Pencil, Plus, Repeat2, Trash2 } from 'lucide-react'
-import { fieldsForDose, plannedDose, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
+import { fieldsForDose, plannedDose, setFieldsFor, placeGear, substituteOptions, type SetField } from '@/domain/library'
 import { PLACES, readGear, readPlace, switchPlace, writeGear, type Place } from '@/features/plan/gear'
 import { brokenSet, invalidSetFields, lastSetsAnywhere, MAX_SETS_PER_EXERCISE, MAX_SETS_PER_SESSION, maxRowsFor, missingCount, previousSet, reopenUncounted, rowsAfterSwap, rowsWithFields, SET_LIMITS, withUnreadable, withValue, type LoggedExercise, type SetLogEntry } from '@/domain/setLog'
 import { motionHistory, type MotionSetSummaryV1 } from '@/domain/motionRecord'
@@ -922,8 +922,9 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
           const fields = fieldsOf(i, p)
           const target = p.type === 'library_exercise' ? byId.get(p.exerciseId) : undefined
           const last = lastOf(c.id, c.name)
-          const options = target && exercises ? substituteOptions(target, exercises, planSubs, gear) : []
-          const unfiltered = target && exercises && gear.length > 0 ? substituteOptions(target, exercises, planSubs) : options
+          const available = placeGear(place, gear)
+          const options = target && exercises ? substituteOptions(target, exercises, planSubs, available) : []
+          const unfiltered = target && exercises && available.length > 0 ? substituteOptions(target, exercises, planSubs) : options
           const hidden = unfiltered.filter((o) => !options.some((x) => x.exercise.id === o.exercise.id)).length
           // Zur Auswahl stehen die Geräte, die bei dieser Übung und ihren Ersatzübungen vorkommen, und die schon gewählten.
           const gearChoices = [...new Set([...(target?.equipment ?? []), ...unfiltered.flatMap((o) => o.exercise.equipment), ...gear])].filter((q) => q !== 'eq_bodyweight').sort()
@@ -977,7 +978,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                         ))}
                       </div>
                       <p className="mt-1 text-[12px] text-ink-muted" data-testid={`setlog-gear-note-${i}`}>
-                        {gear.length === 0 ? t('setlog.gearNone') : hidden > 0 ? t('setlog.gearHidden', { count: hidden }) : t('setlog.gearAll')}
+                        {gear.length === 0 ? t(place === 'gym' ? 'setlog.gearNone' : 'setlog.gearNoneAway') : hidden > 0 ? t('setlog.gearHidden', { count: hidden }) : t('setlog.gearAll')}
                         {gear.length > 0 && <button type="button" onClick={() => setGear([])} className="ml-2 underline underline-offset-2" data-testid={`setlog-gear-clear-${i}`}>{t('setlog.gearClear')}</button>}
                       </p>
                     </div>

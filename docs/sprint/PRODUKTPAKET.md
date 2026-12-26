@@ -85,6 +85,16 @@ der Ansagebereich steht vorab; «kostenlos» nur nach gelesenem Tarif ohne laufe
 - K13: umgesetzt nach Entscheid vom 26.12. Vor dem Einschalten: Datenschutztext, Migration 20261226100000 einspielen,
   `VITE_TEAM_GOALS=on`. Festgelegt wurde dabei: nur Sichtbare zählen in der Gruppe (auch keine anonyme Summe), Reihenfolge nach Namen.
 
+## Befunde der unabhängigen Prüfung (26.12.)
+
+H1, M1 bis M4 und N1 bis N4 behoben, je mit zuerst rotem Prüffall (`produktpaket-befunde.spec.ts`, `produktpaket-2.spec.ts`,
+`produktpaket.spec.ts`, `teamziele-db.spec.ts`). Festlegungen dabei:
+
+- Teamziele zählen nur den Kontoinhaber; bei ausgeschaltetem Abgleich wird nichts gemeldet; Wochenwerte nur für die laufende
+  Woche, ältere löscht ein täglicher Lauf. «Serverstand löschen» nimmt Teilnahmen und selbst angelegte Ziele mit.
+- «Neu verteilen» belegt keinen Tag, vor dem der Kalender warnen würde; Tag an Tag und nach dem Block nur mit Hinweis.
+- «Zuhause» und «Unterwegs» ohne Geräteangabe: nur Übungen ohne Gerät.
+
 ## Nicht geprüft
 
 Nur Chromium im Format «phone»; kein Firefox, kein WebKit, kein echtes Gerät, kein gedrosseltes Gerät. Ohne Web Locks im Browser

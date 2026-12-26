@@ -4169,7 +4169,8 @@
       "event_close": "Nær konkurransen: planlegg denne økten bevisst.",
       "crowded": "Det er allerede to økter denne dagen.",
       "outside_block": "Dagen ligger utenfor blokken; ukesjekk og rapport teller likevel økten.",
-      "stacked": "Den dagen har allerede en tatt igjen økt."
+      "stacked": "Den dagen har allerede en tatt igjen økt.",
+      "back_to_back": "Rett ved siden av en annen innhentet økt."
     },
     "ev": {
       "competition": "Konkurranse",
@@ -4215,8 +4216,8 @@
       "open": "Fordel tapte økter",
       "apply_one": "Bruk ({{count}} dato)",
       "apply_other": "Bruk ({{count}} datoer)",
-      "unplaced_one": "{{count}} økt har ingen ledig dag og blir stående.",
-      "unplaced_other": "{{count}} økter har ingen ledig dag og blir stående.",
+      "unplaced_one": "{{count}} økt har ingen passende ledig dag og blir stående.",
+      "unplaced_other": "{{count}} økter har ingen passende ledig dag og blir stående.",
       "done": "Fordelt på nytt.",
       "undo": "Angre"
     },
@@ -5025,7 +5026,8 @@
     "manual": "Velg selv",
     "skip": "Hopp over øvelsen",
     "skipped": "Hoppet over.",
-    "unskip": "Gjør den likevel"
+    "unskip": "Gjør den likevel",
+    "gearNoneAway": "Ingenting valgt: bare øvelser uten utstyr."
   },
   "fit": {
     "match": "Passer for {{sport}}",
@@ -9605,6 +9607,9 @@
     "name": "Navn på målet",
     "perWeek": "Økter i uken",
     "create": "Opprett",
-    "delete": "Slett målet"
+    "delete": "Slett målet",
+    "deleteNote": "Målet forsvinner for alle, inkludert deltakelser.",
+    "deleteYes": "Slett permanent",
+    "dropNote": "Lagmålene og deltakelsene dine slettes også."
   }
 }

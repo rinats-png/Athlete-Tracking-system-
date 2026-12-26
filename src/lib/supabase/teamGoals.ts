@@ -1,5 +1,6 @@
 import { getSupabase, isSupabaseConfigured } from './client'
 import { outgoing, type Carries } from './outgoing'
+import { syncEnabled } from './syncPreference'
 
 /**
  * Teamziele über das Netz (K13, Migration 20261226100000). Geschrieben wird nur
@@ -14,6 +15,8 @@ export interface TeamGoal {
   target: number
   mine: boolean
   member: { visible: boolean; displayName: string } | null
+  /** Noch mit dem Trainer des Ziels verbunden. Ohne Verbindung bleibt nur «Austreten». */
+  linked: boolean
 }
 export interface BoardRow { name: string; units: number | null }
 
@@ -25,10 +28,13 @@ export async function fetchTeamGoals(): Promise<TeamGoal[] | null> {
   const members = await supabase.from('team_goal_members').select('goal_id, visible, display_name').eq('user_id', user.id)
   if (goals.error || members.error || !Array.isArray(goals.data) || !Array.isArray(members.data)) return null
   const own = new Map((members.data as { goal_id: string; visible: boolean; display_name: string }[]).map((m) => [m.goal_id, m]))
-  return (goals.data as { id: string; coach_id: string; name: string; target_units: number }[]).map((g) => {
+  return Promise.all((goals.data as { id: string; coach_id: string; name: string; target_units: number }[]).map(async (g) => {
     const m = own.get(g.id)
-    return { id: g.id, name: g.name, target: g.target_units, mine: g.coach_id === user.id, member: m ? { visible: m.visible, displayName: m.display_name } : null }
-  })
+    const mine = g.coach_id === user.id
+    // Ein Ziel ohne Mitgliedschaft zeigt der Server ohnehin nur bei Verbindung.
+    const linked = !m || mine || (await supabase.rpc('linked_to_coach', { p_coach: g.coach_id })).data !== false
+    return { id: g.id, name: g.name, target: g.target_units, mine, linked, member: m ? { visible: m.visible, displayName: m.display_name } : null }
+  }))
 }
 
 export async function fetchBoard(goalId: string, week: string): Promise<BoardRow[] | null> {
@@ -54,7 +60,10 @@ export const joinTeamGoal = (id: string) => write('new', (o) => o.send((s) => s.
 export const leaveTeamGoal = (id: string) => write('account', (o) => o.send((s) => s.from('team_goal_members').delete().eq('goal_id', id).eq('user_id', o.userId)))
 export const setTeamVisibility = (id: string, visible: boolean, displayName: string) =>
   write(visible ? 'new' : 'account', (o) => o.send((s) => s.from('team_goal_members').update({ visible, display_name: displayName.trim().slice(0, 40) }).eq('goal_id', id).eq('user_id', o.userId)))
+/** Bei ausgeschaltetem Abgleich geht nichts aus dem Bestand hinaus, auch keine Anzahl. */
 export const publishTeamUnits = (id: string, week: string, units: number) =>
-  write('store', (o) => o.send((s) => s.from('team_goal_weeks').upsert({ goal_id: id, user_id: o.userId, week_start: week, units }, { onConflict: 'goal_id,user_id,week_start' })))
+  !syncEnabled()
+    ? Promise.resolve(true)
+    : write('store', (o) => o.send((s) => s.from('team_goal_weeks').upsert({ goal_id: id, user_id: o.userId, week_start: week, units }, { onConflict: 'goal_id,user_id,week_start' })))
 export const withdrawTeamUnits = (id: string, week: string) =>
   write('account', (o) => o.send((s) => s.from('team_goal_weeks').delete().eq('goal_id', id).eq('user_id', o.userId).eq('week_start', week)))

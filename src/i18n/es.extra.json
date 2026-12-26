@@ -4169,7 +4169,8 @@
       "event_close": "Cerca de la competición: planifica esta sesión con intención.",
       "crowded": "Ese día ya hay dos sesiones.",
       "outside_block": "El día está fuera del bloque; la revisión semanal y el informe cuentan igualmente la sesión.",
-      "stacked": "Ese día ya tiene una sesión recuperada."
+      "stacked": "Ese día ya tiene una sesión recuperada.",
+      "back_to_back": "Justo al lado de otra sesión recuperada."
     },
     "ev": {
       "competition": "Competición",
@@ -4215,8 +4216,8 @@
       "open": "Repartir las sesiones perdidas",
       "apply_one": "Aplicar ({{count}} fecha)",
       "apply_other": "Aplicar ({{count}} fechas)",
-      "unplaced_one": "{{count}} sesión no encuentra un día libre y se queda donde está.",
-      "unplaced_other": "{{count}} sesiones no encuentran un día libre y se quedan donde están.",
+      "unplaced_one": "{{count}} sesión no encuentra un día libre adecuado y se queda donde está.",
+      "unplaced_other": "{{count}} sesiones no encuentran un día libre adecuado y se quedan donde están.",
       "done": "Sesiones repartidas.",
       "undo": "Deshacer"
     },
@@ -5025,7 +5026,8 @@
     "manual": "Elegir tú",
     "skip": "Saltar este ejercicio",
     "skipped": "Saltado.",
-    "unskip": "Hacerlo de todos modos"
+    "unskip": "Hacerlo de todos modos",
+    "gearNoneAway": "Nada seleccionado: solo ejercicios sin material."
   },
   "fit": {
     "match": "Encaja con {{sport}}",
@@ -9605,6 +9607,9 @@
     "name": "Nombre del objetivo",
     "perWeek": "Sesiones por semana",
     "create": "Crear",
-    "delete": "Eliminar objetivo"
+    "delete": "Eliminar objetivo",
+    "deleteNote": "El objetivo desaparece para todos, incluidas las participaciones.",
+    "deleteYes": "Eliminar definitivamente",
+    "dropNote": "También se eliminan tus objetivos de equipo y participaciones."
   }
 }
