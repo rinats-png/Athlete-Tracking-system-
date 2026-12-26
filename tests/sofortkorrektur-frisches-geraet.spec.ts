@@ -72,7 +72,7 @@ function server(ich: string) {
   return s
 }
 
-type Module = typeof import('../src/lib/supabase/healthSync') & typeof import('../src/lib/supabase/sync') & typeof import('../src/lib/health/crypto') & typeof import('../src/lib/store/localStore') & typeof import('../src/lib/store/quarantine') & typeof import('../src/lib/store/storeOwner') & typeof import('../src/lib/store/teamOrigin') & typeof import('../src/lib/supabase/checkinShare') & typeof import('../src/lib/supabase/storeClaim')
+type Module = typeof import('../src/lib/supabase/healthSync') & typeof import('../src/lib/supabase/sync') & typeof import('../src/lib/health/crypto') & typeof import('../src/lib/store/localStore') & typeof import('../src/lib/store/quarantine') & typeof import('../src/lib/store/storeOwner') & typeof import('../src/lib/store/teamOrigin') & typeof import('../src/lib/supabase/checkinShare') & typeof import('../src/lib/supabase/storeClaim') & typeof import('../src/lib/store/replacedCopy')
 
 let modul: Module
 let speicher: Map<string, string>
@@ -83,7 +83,7 @@ test.beforeAll(async () => {
   const dir = mkdtempSync(path.join(tmpdir(), 'drittpruefung-'))
   const eingang = path.join(dir, 'eingang.ts')
   const aus = (p: string) => `export * from ${JSON.stringify(path.join(root, 'src/lib', p))}\n`
-  writeFileSync(eingang, ['supabase/healthSync.ts', 'supabase/sync.ts', 'health/crypto.ts', 'store/localStore.ts', 'store/quarantine.ts', 'store/storeOwner.ts', 'store/teamOrigin.ts', 'supabase/checkinShare.ts', 'supabase/storeClaim.ts'].map(aus).join(''))
+  writeFileSync(eingang, ['supabase/healthSync.ts', 'supabase/sync.ts', 'health/crypto.ts', 'store/localStore.ts', 'store/quarantine.ts', 'store/storeOwner.ts', 'store/teamOrigin.ts', 'supabase/checkinShare.ts', 'supabase/storeClaim.ts', 'store/replacedCopy.ts'].map(aus).join(''))
   await build({
     root, configFile: false, envFile: false, logLevel: 'error', publicDir: false,
     define: { __APP_VERSION__: '"pruefung"' },
@@ -239,6 +239,88 @@ test.describe('Frisches Gerät', () => {
     expect((await dokumente(g, 'athlete-1')).reason).toBe('foreign')
     expect(dokument(s).results).toHaveLength(1)
     expect(g.d.athletes[0].results).toEqual([])
+  })
+
+  /* Wer am neuen Gerät schon etwas eingetragen hat, darf hochladen – aber nichts geht ohne Kopie verloren. */
+  const KOPIE = 'kydon.sync.replaced.v1'
+  const EIGENES: [string, (a: any) => void][] = [
+    ['ein Ergebnis aus dem Einstieg', (a) => (a.results = [{ ...ergebnis, id: 'e-neu' }])],
+    ['ein Check-in', (a) => (a.diary = [{ id: 'd-neu', day: '2026-12-02', energy: 3, createdAt: AT, updatedAt: AT }])],
+    ['ein zweites Gewicht', (a) => a.biometrics.push(gewicht('g-zwei', 81))],
+    ['ein Name', (a) => (a.name = 'Person neu')],
+  ]
+  async function neuMit(eintragen: (a: any) => void) {
+    const s = await vollesKonto()
+    const g = eingerichtet()
+    eintragen(g.d.athletes[0])
+    expect((await dokumente(g)).conflicts).toEqual(['athlete-1'])
+    return { s, g }
+  }
+  const voll = () => {
+    const laden = speicher.set.bind(speicher)
+    globalThis.localStorage.setItem = (k: string, v: string) => {
+      if (k === KOPIE) throw new Error('voll')
+      laden(k, v)
+    }
+  }
+
+  for (const [was, eintragen] of EIGENES) {
+    test(`neues Gerät, ${was}: «hochladen» sichert zuerst den Serverstand`, async () => {
+      const { g } = await neuMit(eintragen)
+      await modul.resolveWithLocal('athlete-1')
+      await dokumente(g)
+      expect(speicher.get(KOPIE) ?? '').toContain('Person A')
+      const [kopie] = modul.readReplaced()
+      const datei = modul.importData(modul.replacedFile(kopie))
+      expect(datei.data!.athletes.map((a) => [a.name, a.results.map((r) => r.id)])).toEqual([['Person A', ['e-1']]])
+    })
+
+    test(`neues Gerät, ${was}: «vom Server holen» sichert zuerst den Stand hier`, async () => {
+      const { s, g } = await neuMit(eintragen)
+      const vorher = structuredClone(g.d.athletes[0])
+      expect(modul.keepBeforeTake(g.d.athletes[0])).toBe(true)
+      expect((await dokumente(g, 'athlete-1')).conflicts).toEqual([])
+      expect(g.d.athletes.map((a: any) => [a.name, a.results.map((r: any) => r.id)])).toEqual([['Person A', ['e-1']]])
+      expect(dokument(s).results.map((r: any) => r.id)).toEqual(['e-1'])
+      expect(modul.readReplaced().map((k) => [k.side, k.athlete])).toEqual([['local', vorher]])
+    })
+  }
+
+  test('Speicher voll: weder hochladen noch ersetzen', async () => {
+    const { s, g } = await neuMit(EIGENES[0][1])
+    voll()
+    expect(await modul.resolveWithLocal('athlete-1')).toBe('unsaved')
+    expect(modul.keepBeforeTake(g.d.athletes[0])).toBe(false)
+    expect((await dokumente(g, 'athlete-1')).conflicts).toEqual(['athlete-1'])
+    expect(g.d.athletes[0].results.map((r: any) => r.id)).toEqual(['e-neu'])
+    expect(dokument(s).results.map((r: any) => r.id)).toEqual(['e-1'])
+  })
+
+  test('im Team mit eigenen Gesundheitsangaben: «holen» wirkt, die Angaben liegen nur in der Kopie', async () => {
+    const s = await aufDemServer()
+    Object.assign(s.tabellen.athlete_documents[0], { owner_id: 'team' })
+    s.pool = 'team'
+    speicher.set('kydon.sync.v1', JSON.stringify({ pool: 'team' }))
+    speicher.set('kydon.team.store', 'team')
+    const g = eingerichtet()
+    g.d.athletes[0].health.symptoms = [beschwerde('eigen')]
+    expect((await dokumente(g)).conflicts).toEqual(['athlete-1'])
+    expect(modul.keepBeforeTake(g.d.athletes[0])).toBe(true)
+    expect((await dokumente(g, 'athlete-1')).conflicts).toEqual([])
+    expect(g.d.athletes.map((a: any) => [a.name, a.health.symptoms.length])).toEqual([['Person A', 0]])
+    expect(JSON.stringify(modul.readReplaced())).toContain('"eigen"')
+    // Aus dem Team heraus geht nichts davon mit.
+    s.pool = null
+    await dokumente(g)
+    expect(modul.readReplaced()).toEqual([])
+  })
+
+  test('die Kopie geht beim Kontowechsel und mit «Alle Daten löschen»', async () => {
+    const { g } = await neuMit(EIGENES[0][1])
+    modul.keepBeforeTake(g.d.athletes[0])
+    expect(KOPIE.startsWith('kydon.')).toBe(true)
+    await modul.noteSignedIn('b', null)
+    expect(modul.readReplaced()).toEqual([])
   })
 
   test('holt den ersten Athleten, obwohl der leere Platzhalter gleich heisst', async () => {

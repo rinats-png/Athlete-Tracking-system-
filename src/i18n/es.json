@@ -2150,7 +2150,7 @@
     "infoTitle": "Explicación"
   },
   "sync": {
-    "conflictNameless": "En el servidor ya hay un atleta de esta cuenta y aquí figura otra cosa. KYDON no ha sobrescrito nada. Si lo descargas, sustituye lo que has introducido aquí en el perfil, las notas y los planes. Los datos de salud de este dispositivo se conservan.",
+    "conflictNameless": "En el servidor ya hay un atleta de esta cuenta y aquí figura otra cosa. KYDON no ha sobrescrito nada. Si lo descargas, sustituye lo que has introducido aquí: perfil, peso corporal, día de test abierto, notas y planes. Los datos de salud de este dispositivo se conservan; en un equipo quedan después solo en la copia. El estado sustituido se guarda antes en este dispositivo y aquí puedes guardarlo como archivo.",
     "conflictTakeServer": "Descargar atleta del servidor"
   }
 }

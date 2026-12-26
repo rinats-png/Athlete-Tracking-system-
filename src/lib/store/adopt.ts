@@ -1,6 +1,8 @@
 import type { StoredAthlete, StoredData } from './localStore'
+import { isKept } from './replacedCopy'
 import { holdsNoRecords, isBlankPlaceholder, noneIn } from './placeholder'
 import { emptyAthlete } from './schema'
+import { teamOfStore } from './teamOrigin'
 
 /**
  * Athleten vom Server in den Bestand aufnehmen. Eigene Datei, damit sie erst
@@ -45,7 +47,10 @@ export function adoptAthletes(current: StoredData, incoming: StoredAthlete[], ta
   for (const a of incoming) {
     const mine = current.athletes.find((x) => x.id === a.id)
     if (!mine) fresh.push(a)
-    else if (isReplaceable(mine, a) || (take === a.id && (isBlankPlaceholder(mine) || holdsNoRecords(mine)))) fresh.push({ ...a, health: mine.health, peakWeeks: mine.peakWeeks })
+    else if (isReplaceable(mine, a) || (take === a.id && (isBlankPlaceholder(mine) || holdsNoRecords(mine) || isKept(mine)))) {
+      // In ein Team gehen eigene Gesundheitsangaben nie mit: Sie liegen dann nur in der Kopie.
+      fresh.push(teamOfStore() != null && carriesHealth(mine) ? a : { ...a, health: mine.health, peakWeeks: mine.peakWeeks })
+    }
     else refused.push(a.id)
   }
   if (fresh.length === 0) return { store: current, refused }

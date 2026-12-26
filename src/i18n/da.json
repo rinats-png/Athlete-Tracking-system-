@@ -2150,7 +2150,7 @@
     "infoTitle": "Forklaring"
   },
   "sync": {
-    "conflictNameless": "Der ligger allerede en atlet fra denne konto på serveren, og her står noget andet. KYDON har intet overskrevet. Henter du atleten, erstatter den det, du har indtastet her i profil, noter og planer. Sundhedsoplysninger på denne enhed bliver.",
+    "conflictNameless": "Der ligger allerede en atlet fra denne konto på serveren, og her står noget andet. KYDON har intet overskrevet. Henter du atleten, erstatter den det, du har indtastet her: profil, kropsvægt, åben testdag, noter og planer. Sundhedsoplysninger på denne enhed bliver; på et hold findes de bagefter kun i sikkerhedskopien. Den erstattede tilstand sikres først på denne enhed og kan gemmes her som fil.",
     "conflictTakeServer": "Hent atlet fra serveren"
   }
 }

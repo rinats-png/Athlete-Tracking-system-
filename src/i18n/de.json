@@ -2150,7 +2150,7 @@
     "infoTitle": "Erklärung"
   },
   "sync": {
-    "conflictNameless": "Auf dem Server liegt schon ein Athlet dieses Kontos, hier steht etwas anderes. KYDON hat nichts überschrieben. Holst du ihn, ersetzt er, was du hier im Profil, in Notizen und Plänen eingetragen hast. Gesundheitsangaben auf diesem Gerät bleiben.",
+    "conflictNameless": "Auf dem Server liegt schon ein Athlet dieses Kontos, hier steht etwas anderes. KYDON hat nichts überschrieben. Holst du ihn, ersetzt er, was du hier eingetragen hast: Profil, Körpergewicht, offenen Testtag, Notizen und Pläne. Gesundheitsangaben auf diesem Gerät bleiben; im Team liegen sie danach nur in der Sicherung. Der ersetzte Stand wird vorher auf diesem Gerät gesichert und lässt sich hier als Datei speichern.",
     "conflictTakeServer": "Athleten vom Server holen"
   }
 }

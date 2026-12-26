@@ -2150,7 +2150,7 @@
     "infoTitle": "Uitleg"
   },
   "sync": {
-    "conflictNameless": "Op de server staat al een atleet van dit account en hier staat iets anders. KYDON heeft niets overschreven. Als je die ophaalt, vervangt die wat je hier in het profiel, de notities en de plannen hebt ingevuld. Gezondheidsgegevens op dit apparaat blijven.",
+    "conflictNameless": "Op de server staat al een atleet van dit account en hier staat iets anders. KYDON heeft niets overschreven. Als je die ophaalt, vervangt die wat je hier hebt ingevuld: profiel, lichaamsgewicht, open testdag, notities en plannen. Gezondheidsgegevens op dit apparaat blijven; in een team staan ze daarna alleen nog in de kopie. De vervangen stand wordt eerst op dit apparaat bewaard en kun je hier als bestand opslaan.",
     "conflictTakeServer": "Atleet van de server ophalen"
   }
 }

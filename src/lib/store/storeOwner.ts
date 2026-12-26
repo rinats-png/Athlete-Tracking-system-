@@ -1,6 +1,7 @@
 import { IMPORT_OPEN, judgeStore, type StoreOwner, type StoreVerdict } from '@/domain/storeOwner'
 import { recoverFromBackup } from './backup'
 import { loadData, type StoredData } from './localStore'
+import { dropReplaced } from './replacedCopy'
 import { emptyAthlete, parseAthlete } from './schema'
 import { OWNER_KEY, SYNC_USER_KEY, importedBy, markImported, markTeamStore, teamOfStore } from './teamOrigin'
 
@@ -49,6 +50,8 @@ export function verdictFor(me: string, target: string, synced: string | null, bl
  * Vermerk gilt dem Bestand, nicht dem einzelnen Eintrag.
  */
 export async function noteSignedIn(me: string, synced: string | null): Promise<void> {
+  // Kontowechsel: Die Kopien des vorigen Kontos gehen.
+  dropReplaced((c) => c.owner === me)
   const loaded = loadData()
   // Aus einer neueren Fassung: Hier unlesbar, aber nicht leer. Nichts ändern.
   if (loaded.report.fromNewerVersion) return

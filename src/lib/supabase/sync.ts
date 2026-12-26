@@ -15,6 +15,7 @@ import { pushedThrough, markAthleteDeleted, readSyncState, clearSyncState, write
 import { deviceId } from './device'
 import { adoptAthletes, carriesHealth, isReplaceable } from '@/lib/store/adopt'
 import { holdsNoRecords, isBlankPlaceholder } from '@/lib/store/placeholder'
+import { dropReplaced, isKept, keepReplaced } from '@/lib/store/replacedCopy'
 import { planDeletions, type RemoteDocHead } from './deletions'
 import { resolveSensitiveConsent } from './sensitiveConsent'
 import { readSensitiveMode, writeSensitiveMode } from '@/lib/sensitiveConsent'
@@ -156,6 +157,8 @@ export async function syncOnce(
   let poolSwitched = false
   const verdict = verdictFor(me, uid, state.pool, isUntouched(store))
   if (verdict !== 'own') return fail(verdict === 'unknown' ? 'unknown_store' : verdict)
+  // Kopien fremder Konten und verlassener Teams bleiben nicht liegen.
+  dropReplaced((c) => c.owner === me && (c.pool === me || c.pool === uid))
 
   // Dürfen gesundheitsnahe Angaben in diesem Lauf mit? Nur mit Einwilligung
   // auf dem Server. Wechselt die Antwort gegenüber dem letzten Lauf, gehen
@@ -310,7 +313,9 @@ export async function syncOnce(
     // kein Stand, den es zu schützen gälte. In ein Team geht er nur ohne
     // eigene Gesundheitsangaben: Die gehören dort zu niemandem.
     const mine = local.get(id)
-    if (mine && !isBlankPlaceholder(mine) && !(take === id && holdsNoRecords(mine))) {
+    // Die Wahl «vom Server holen» ersetzt nur, was leer ist oder vorher gesichert wurde.
+    const kept = mine != null && take === id && isKept(mine)
+    if (mine && !isBlankPlaceholder(mine) && !(take === id && holdsNoRecords(mine)) && !kept) {
       // Die erste Person heisst überall gleich. Solange der Mensch nicht gesagt hat, dass es dieselbe ist, mischt sich nichts.
       const other = id === FIRST_ID && mine.createdAt !== (row.document as { createdAt?: unknown } | null)?.createdAt
       // Ein neues Gerät nach dem Einstieg ersetzt kein volles Dokument, auch nicht auf «hochladen»: Die Frage bleibt offen.
@@ -322,7 +327,7 @@ export async function syncOnce(
     // Schon geholt und mit demselben Anlagezeitpunkt: derselbe Athlet, hier geleert.
     // Ihn zu holen brächte den zuletzt gelöschten Eintrag zurück.
     if (mine && take !== id && seen[id] && mine.createdAt === (row.document as { createdAt?: unknown } | null)?.createdAt) continue
-    if (mine && uid !== me && carriesHealth(mine)) {
+    if (mine && uid !== me && carriesHealth(mine) && !kept) {
       apart.add(id)
       continue
     }
@@ -513,7 +518,7 @@ export async function syncOnce(
  * Der Weg in die andere Richtung ist der Export plus «alles löschen» plus
  * Abgleich; er steht im Profil und ist bewusst länger.
  */
-export async function resolveWithLocal(athleteId: string): Promise<boolean> {
+export async function resolveWithLocal(athleteId: string): Promise<boolean | 'unsaved'> {
   const supabase = await getSupabase()
   if (!supabase) return false
   const { data: auth } = await supabase.auth.getUser()
@@ -527,6 +532,8 @@ export async function resolveWithLocal(athleteId: string): Promise<boolean> {
     .eq('athlete_id', athleteId)
     .maybeSingle()
   if (!data?.updated_at) return false
+  // Erst die Kopie dessen, was gleich ersetzt wird. Ohne sie geht nichts hinauf.
+  if (!keepReplaced({ owner: auth.user.id, pool: uid, side: 'server', athlete: data.document })) return 'unsaved'
   if (athleteId === FIRST_ID) noteReplaced(uid, (data.document as { createdAt?: unknown } | null)?.createdAt)
 
   const state = readSyncState()
@@ -536,6 +543,12 @@ export async function resolveWithLocal(athleteId: string): Promise<boolean> {
     conflicts: state.conflicts.filter((c) => c !== athleteId),
   })
   return true
+}
+
+/** Vor «vom Server holen»: den Stand dieses Geräts sichern. `false`: nicht ersetzen. */
+export function keepBeforeTake(athlete: StoredAthlete): boolean {
+  const owner = readOwner()?.id
+  return owner != null && keepReplaced({ owner, pool: readSyncState().pool ?? owner, side: 'local', athlete })
 }
 
 /**

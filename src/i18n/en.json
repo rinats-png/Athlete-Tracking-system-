@@ -2150,7 +2150,7 @@
     "infoTitle": "Explanation"
   },
   "sync": {
-    "conflictNameless": "The server already holds an athlete of this account, and something else is entered here. KYDON overwrote nothing. If you fetch the athlete, it replaces what you entered here in the profile, notes and plans. Health entries on this device stay.",
+    "conflictNameless": "The server already holds an athlete of this account, and something else is entered here. KYDON overwrote nothing. If you fetch the athlete, it replaces what you entered here: profile, body weight, open test day, notes and plans. Health entries on this device stay; in a team they are afterwards only in the backup. The replaced state is backed up on this device first and can be saved here as a file.",
     "conflictTakeServer": "Fetch athlete from server"
   }
 }

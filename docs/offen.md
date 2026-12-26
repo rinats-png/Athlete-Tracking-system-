@@ -10,7 +10,8 @@ Stand: 28. Oktober 2026
 ## Sofortkorrektur W1 (26.12.2026)
 
 - Behoben: Ein neues Gerät nach dem Einstieg ersetzt kein volles Dokument mehr, auch nicht auf «Diesen Bestand hochladen»; angeboten wird nur «Athleten vom Server holen».
-- Offen: Wer auf dem neuen Gerät vorher selbst einen Namen oder ein Messergebnis einträgt, bekommt weiter die bisherige Rückfrage mit «hochladen» (ohne Sicherung des Serverstands).
+- Behoben: Wer am neuen Gerät schon etwas eingetragen hat, kann hochladen oder vom Server holen; der ersetzte Stand wird vorher gesichert (höchstens zehn Kopien) und lässt sich als Datei speichern.
+- Offen: Die Kopie enthält vom Server nur das Dokument (Tagebuch, Einheiten und Mahlzeiten bleiben als Zeilen auf dem Server). Geräte mit der ausgelieferten App sind bis zur Auslieferung betroffen.
 
 ## Beschlossen (eine Zeile: was und warum)
 

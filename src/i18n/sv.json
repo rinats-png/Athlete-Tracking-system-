@@ -2150,7 +2150,7 @@
     "infoTitle": "Förklaring"
   },
   "sync": {
-    "conflictNameless": "På servern finns redan en atlet från det här kontot, och här står något annat. KYDON har inte skrivit över något. Hämtar du atleten ersätter den det du har fyllt i här i profil, anteckningar och planer. Hälsouppgifter på den här enheten blir kvar.",
+    "conflictNameless": "På servern finns redan en atlet från det här kontot, och här står något annat. KYDON har inte skrivit över något. Hämtar du atleten ersätter den det du har fyllt i här: profil, kroppsvikt, öppen testdag, anteckningar och planer. Hälsouppgifter på den här enheten blir kvar; i ett lag finns de sedan bara i säkerhetskopian. Det ersatta tillståndet sparas först på den här enheten och kan sparas här som fil.",
     "conflictTakeServer": "Hämta atleten från servern"
   }
 }

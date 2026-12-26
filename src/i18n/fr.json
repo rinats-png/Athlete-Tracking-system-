@@ -2150,7 +2150,7 @@
     "infoTitle": "Explication"
   },
   "sync": {
-    "conflictNameless": "Le serveur contient déjà un athlète de ce compte, et autre chose est saisi ici. KYDON n'a rien écrasé. Si tu le récupères, il remplace ce que tu as saisi ici dans le profil, les notes et les plans. Les données de santé de cet appareil sont conservées.",
+    "conflictNameless": "Le serveur contient déjà un athlète de ce compte, et autre chose est saisi ici. KYDON n’a rien écrasé. Si tu le récupères, il remplace ce que tu as saisi ici : profil, poids, journée de test ouverte, notes et plans. Les données de santé de cet appareil sont conservées ; en équipe, elles ne se trouvent ensuite que dans la sauvegarde. L’état remplacé est d’abord sauvegardé sur cet appareil et peut être enregistré ici comme fichier.",
     "conflictTakeServer": "Récupérer l'athlète du serveur"
   }
 }

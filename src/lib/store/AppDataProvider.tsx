@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { clearBackup, recoverFromBackup, writeBackup } from './backup'
 import { healthListOf, newlyWithdrawn } from '@/domain/health'
 import { noteDeletions } from './deletions'
+import { dropReplaced } from './replacedCopy'
 import { dropQuarantine, dropQuarantinedHealth, setAsideEntries } from './quarantine'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
@@ -1308,6 +1309,7 @@ export function AppDataProvider({ mode, seed, children }: { mode: AppMode; /** D
       resetAll: () => {
         clearData()
         void clearBackup()
+        dropReplaced()
         const fresh = emptyData()
         storeRef.current = fresh
         setStore(fresh)

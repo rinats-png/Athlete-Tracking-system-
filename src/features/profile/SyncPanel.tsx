@@ -9,10 +9,13 @@ import { useLocale } from '@/features/shared/useLocale'
 import { formatDate } from '@/lib/format'
 import { isSupabaseConfigured } from '@/lib/supabase/client'
 import { currentUser } from '@/lib/supabase/auth'
-import { dropDocumentsOnServer, keepGone, readSyncState, resolveWithLocal, settleGone, syncOnce, type SyncReport } from '@/lib/supabase/sync'
+import { dropDocumentsOnServer, keepBeforeTake, keepGone, readSyncState, resolveWithLocal, settleGone, syncOnce, type SyncReport } from '@/lib/supabase/sync'
 import { onSyncPreferenceChange, setSyncEnabled, syncEnabled, syncPausedAt } from '@/lib/supabase/syncPreference'
 import { FIRST_ID, isHealthMark, openDeletions, readKnown } from '@/lib/store/deletions'
 import { teamOfStore } from '@/lib/store/teamOrigin'
+import { readReplaced, replacedFile } from '@/lib/store/replacedCopy'
+import { readOwner } from '@/lib/store/storeOwner'
+import { downloadFile } from '@/lib/export/csv'
 
 /**
  * Der Abgleich mit dem Konto.
@@ -47,6 +50,7 @@ export function SyncPanel() {
   const [pausedAt, setPausedAt] = useState(syncPausedAt)
   const [signedIn, setSignedIn] = useState<boolean | null>(null)
   const [busy, setBusy] = useState(false)
+  const [full, setFull] = useState(false)
   const [report, setReport] = useState<SyncReport | null>(null)
   const [state, setState] = useState(readSyncState)
   const [confirming, setConfirming] = useState(false)
@@ -102,6 +106,21 @@ export function SyncPanel() {
   // Auch nach dem Einstieg auf einem neuen Gerät: Hier gibt es nur den Weg zum Serverstand.
   const onlyTake = (id: string) =>
     isNameless(id) || store.athletes.some((a) => a.id === id && holdsNoRecords(a) && (state.pool ? readKnown(state.pool)[id] : undefined) !== a.createdAt)
+
+  const replaced = readReplaced().filter((c) => c.owner === readOwner()?.id && (c.pool === c.owner || c.pool === state.pool))
+
+  /** Beide Wege ersetzen einen Stand; ohne Kopie davon geschieht nichts. */
+  const takeServer = async (id: string) => {
+    const mine = store.athletes.find((a) => a.id === id)
+    if (!mine || !keepBeforeTake(mine)) return setFull(true)
+    setFull(false)
+    await run(id)
+  }
+  const keepLocal = async (id: string) => {
+    if ((await resolveWithLocal(id)) === 'unsaved') return setFull(true)
+    setFull(false)
+    await run()
+  }
 
   const drop = signedIn === true && (
     <div className="border-t border-line pt-2">
@@ -227,21 +246,20 @@ export function SyncPanel() {
                     {t('sync.conflictExplain')}
                   </p>
                 )}
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  className="mt-2"
-                  onClick={async () => {
-                    if (onlyTake(id)) return run(id)
-                    await resolveWithLocal(id)
-                    await run()
-                  }}
-                >
-                  {t(onlyTake(id) ? 'sync.conflictTakeServer' : 'sync.conflictKeepLocal')}
-                </Button>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {!onlyTake(id) && (
+                    <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => keepLocal(id)}>
+                      {t('sync.conflictKeepLocal')}
+                    </Button>
+                  )}
+                  <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => takeServer(id)}>
+                    {t('sync.conflictTakeServer')}
+                  </Button>
+                </div>
               </div>
             ))}
+
+            {full && <p role="alert" className="text-warning">{t('sync.replacedFull')}</p>}
 
             <div className="flex flex-wrap gap-2">
               <Button type="button" size="sm" variant="outline" disabled={busy || signedIn === false} onClick={() => run()}>
@@ -255,6 +273,19 @@ export function SyncPanel() {
             <p className="text-[12px] text-ink-muted">{t('serverErase.offKeeps')}</p>
           </>
         )}
+
+        {replaced.map((copy) => (
+          <Button
+            key={`${copy.at}-${copy.side}`}
+            type="button"
+            size="sm"
+            variant="outline"
+            data-testid="sync-replaced"
+            onClick={() => downloadFile(`kydon-export-${copy.at.slice(0, 19).replace(/:/g, '-')}.json`, replacedFile(copy), 'application/json')}
+          >
+            {t('sync.replacedSave', { date: formatDate(copy.at, locale) })}
+          </Button>
+        ))}
 
         {drop}
       </div>

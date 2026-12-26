@@ -2150,7 +2150,7 @@
     "infoTitle": "Forklaring"
   },
   "sync": {
-    "conflictNameless": "Det ligger allerede en utøver fra denne kontoen på serveren, og her står det noe annet. KYDON har ikke overskrevet noe. Henter du utøveren, erstatter den det du har skrevet inn her i profil, notater og planer. Helseopplysninger på denne enheten blir.",
+    "conflictNameless": "Det ligger allerede en utøver fra denne kontoen på serveren, og her står det noe annet. KYDON har ikke overskrevet noe. Henter du utøveren, erstatter den det du har skrevet inn her: profil, kroppsvekt, åpen testdag, notater og planer. Helseopplysninger på denne enheten blir; i et lag finnes de etterpå bare i sikkerhetskopien. Tilstanden som erstattes, sikres først på denne enheten og kan lagres her som fil.",
     "conflictTakeServer": "Hent utøver fra serveren"
   }
 }
