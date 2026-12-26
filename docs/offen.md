@@ -16,7 +16,10 @@ Bericht: [sprint/berichte/2026-12-25_1900.md](sprint/berichte/2026-12-25_1900.md
 - Nach der Sofortkorrektur: Ein Gerät erfährt nie, was ein anderes zwischen Holen und Laufende geändert hat (bestand
   schon vorher; am Laufende die jüngste geholte Serverzeit merken).
   Im gemeinsamen Kandidaten tritt das nicht auf (`tests/sync-im-lauf.spec.ts`, nachgestellter Server).
-- Zusammenführung, volle Testreihe, 2000 Läufe, Nachfrage auf dem zweiten Gerät: umgesetzt, unabhängige Prüfung offen (nächster Abschnitt).
+- Unabhängige Prüfung des gemeinsamen Kandidaten (20452b2c6): nicht bestanden. Beide Befunde nach «Alle Daten löschen» sind behoben (nächster Abschnitt), gezielte unabhängige Nachprüfung offen. Design-Gruppe 3 läuft.
+- Ergänzungspaket Produktverbesserung (13 Pakete, 39 Abnahmefälle) angenommen: Bestandsabgleich und K02–K05 laufen, Stand in [PRODUKTPAKET.md](sprint/PRODUKTPAKET.md) (Zweig cloud/produktpaket).
+- Sicherheit (ausgelieferter Stand d951eec9): Es gibt keinen allgemeinen Hitzehinweis, nur «Wetter notieren» je Test (Codevergleich). Betreiber: in die Sofortkorrektur aufnehmen oder mit der nächsten Auslieferung.
+- Design-Gruppe 3 (Ergebnisse) umgesetzt (263cde8e1), Hitze-Etikett behoben (6695b9b2a); ungeprüft. Gruppe 4 startet erst nach der laufenden Behebung (Verbrauchsgrenze).
 - Design Gruppe 2 (Diagnostik) umgesetzt und gepusht (e8669514d), von Dritten ungeprüft; Gruppe 3 (Ergebnisse) läuft, zuerst der rote Hitzehinweis-Prüffall beim Cooper-Test.
 - P0: Datenschutzprüfung fertig, Textberichtigungen auf `cloud/datenschutz-pruefung` `19ac836e3` (ungeprüft, nicht
   gemergt). Offen: Angaben zum Verantwortlichen, Verträge und Regionen, Sicherungen, Mindestalter, Einwilligungstext
@@ -57,6 +60,17 @@ nicht eingespielt, nicht abgenommen**; die unabhängige Prüfung des gemeinsamen
 ohne Antwort kommt nichts zurück. An jedem anderen Gerät, das noch Daten aus dem geleerten Konto trägt: wieder hochladen oder auch hier löschen; bis dahin
 ruht der Abgleich, gemessen werden kann weiter. Was am löschenden Gerät noch nicht übertragen war (Löschungen, Widerrufe), geht erst nach «zurückholen» hinaus.
 Die verschlüsselte Zweitschrift der Gesundheitsangaben wird wie bisher im Gesundheitsbereich gelöscht; der Text sagt es.
+
+**Nach der unabhängigen Prüfung behoben** (26.12., Nachprüfung offen; `tests/sync-lange-weg.spec.ts`, zuerst rot):
+
+- Lange weg (geprüft 0 bis 400 Tage), Konto geleert und neu begonnen: Lebt dort niemand Bekanntes mehr, wird je Person gefragt. Geht sonst eine Person oder
+  ein Eintrag, dessen Löschvermerk schon geräumt ist, liegt vorher alles davon als Sicherung im Profil. Wer nach über 90 Tagen zurückkommt, sieht diese
+  Sicherung auch bei gewöhnlichen alten Löschungen: Unterscheiden lässt sich das dort nicht mehr.
+- Gerät mit der ausgelieferten App, das nur Einheiten geholt hatte: Nach dem Aktualisieren fragt es, ehe etwas ins geleerte Konto geht. Dazu muss es das
+  Konto schon einmal abgeglichen haben und dort nachweislich etwas entfernt worden sein.
+- Angepasste Prüffälle: «Monate aus … endgültig entfernt» stellt das Gerät jetzt wirklich 91 Tage weg. `tests/real/abgleich-abschluss.mjs`, Fall «Zeilen
+  gelöscht», verlangt jetzt die Frage und danach beide Personen getrennt; vorher ging die Person dort und nur ihr Ungesendetes wurde gesichert.
+- Nicht berührt: Leert der Inhaber sein Konto, verschwindet der Teambestand wie bisher vom Gerät der Trainerin; Ungesendetes bleibt dort gesichert.
 
 Nur gegen `main` statt gegen die ausgelieferte App (`d951eec9`, Schema 48) liefen: die Durchgänge mit echten Apps auf den drei Quellzweigen und die erste
 Probe der Migrationsreihenfolge. Beides ist hier gegen `d951eec9` wiederholt.

@@ -65,6 +65,21 @@ for (const unter of ['p9', 'athlete-1'])
       expect(frage(b) === 'server' || b.conflicts.some((c) => c.area === 'person')).toBe(true)
     })
 
+test('3 Tage weg, geleert, eine Kennung trägt jemand anderes: Nach «wieder hochladen» stehen alle für sich', async () => {
+  const server = new KernServer()
+  const { b } = await zwei(server, ada(), bea())
+  await neuBegonnen(server, person('athlete-1', 'Cem', { workouts: [workout('w-c', 'Rudern')] }))
+  b.lagAus(3)
+  for (let i = 0; i < 2; i++) await b.sync()
+  expect(frage(b)).toBe('server')
+  zugestimmt(b)
+  for (let i = 0; i < 3; i++) await b.sync()
+  const je = Object.fromEntries(b.data.athletes.map((x) => [x.name, x.workouts.map((w) => w.title)]))
+  expect(je).toEqual({ Cem: ['Rudern'], Ada: ['Lauf'], Bea: ['Rad'] })
+  expect(server.documents.filter((d) => !d.deleted_at)).toHaveLength(3)
+  expect(b.conflicts).toEqual([])
+})
+
 test('85 Tage weg, die einzige Person, ihre Kennung trägt inzwischen jemand anderes: Sie bleibt wiederherstellbar', async () => {
   const server = new KernServer()
   const { b } = await zwei(server, ada())

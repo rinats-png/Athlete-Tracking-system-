@@ -48,3 +48,9 @@ ein mobil nutzbares HTML und ein PDF, je unter 10 MB.
 verbleibendes Wochenkontingent in Prozent (nicht ablesbar, dann «unbekannt») · Verbrauch seit dem letzten Bericht ·
 zulässiger und tatsächlicher Verbrauch je Stunde · voraussichtlicher Erschöpfungszeitpunkt · belegte Einsparung ·
 aktive Agenten je Modell · Fortschritt und neue Fertigstellungsprognose.
+
+**Ergänzungspaket Produktverbesserung** (seit 26.12., Stand je Fall in [PRODUKTPAKET.md](PRODUKTPAKET.md)), in jedem Regelbericht:
+Arbeitspakete abgeschlossen x/13 · Abnahmeszenarien bestanden x/39 (gegen die App, nicht gegen die Referenztests) · vorhanden /
+verbessert / neu · Eingaben je Trainingssatz · Zeit bis zum ersten bestätigten Satz · Wiederaufnahme abgebrochener Trainings ·
+Datenverluste und Abgleichfehler · Ergebnisse der unabhängigen Nutzerprüfung · Integrations- und Auslieferungsstand · Restaufwand
+und Prognose. Nicht Gemessenes heisst «nicht gemessen».
