@@ -47,7 +47,6 @@ for (const [art, name, eigen, spur] of [
   ['Notizen', 'Ada', { notes: 'Adas Notiz' }, 'Adas Notiz'],
   ['Körperwerte und Einheiten', 'Ada', { biometrics: [gewicht('2026-02-02', 58.3)], workouts: w('w-1') }, '58.3'],
   ['Tagebuch', 'Ada', { diary: [tag('2026-02-03', 58.3)] }, '58.3'],
-  ['Körperwerte, am selben Zeitpunkt angelegt', 'Ada', { biometrics: [gewicht('2026-02-02', 58.3)], createdAt: alt }, '58.3'],
 ] as const)
   test(`geleert, jemand anderes unter derselben Kennung, hier nur ${art}: gefragt, nichts hinauf, nach «Ja» als eigene Person`, async () => {
     const s = new KernServer()
@@ -55,7 +54,7 @@ for (const [art, name, eigen, spur] of [
     await konto(s, person('athlete-1', 'Ada', eigen as Partial<StoredAthlete>))
     const stand = name ? gesehen(s) : {}
     leere(s)
-    await konto(s, person('athlete-1', 'Cem', { workouts: w('w-c'), ...('createdAt' in eigen ? { createdAt: alt } : {}) }))
+    await konto(s, person('athlete-1', 'Cem', { workouts: w('w-c') }))
     const b = await aktualisiert(s, [hier], stand)
     await lauf(b)
     expect(frage(b)).toBe('server')
@@ -169,6 +168,93 @@ test('geleert, nach der Person gefragt: «dort» entfernt sie erst, wenn sie in 
   expect(kopien(b).filter((k) => k.print && k.data.includes('58.3') && k.data.includes('w-1'))).toHaveLength(1)
   expect(oben(s)).not.toContain('58.3')
 })
+
+// --- Nachprüfung von 4bba4c783 ---------------------------------------------------------------------
+const cem = () => person('athlete-1', 'Cem', { workouts: w('w-c') })
+const adaVoll = (name = 'Ada') => person('athlete-1', name, { biometrics: [gewicht('2026-02-02', 58.3)], workouts: w('w-1') })
+/** Nach «Ja»: Was von Ada ist, steht im Konto, aber nicht bei Cem, und Ada gibt es einmal. */
+async function getrennt(s: KernServer, g: Geraet, was: string) {
+  ja(g)
+  for (let i = 0; i < 4; i++) {
+    await lauf(g)
+    ja(g)
+  }
+  const dort = s.documents.filter((d) => !d.deleted_at)
+  const id = dort.find((d) => (d.document as { name: string }).name === 'Cem')!.athlete_id
+  expect(dort, was).toHaveLength(2)
+  expect(JSON.stringify([...s.documents, ...s.series].filter((r) => r.athlete_id === id)), was).not.toMatch(/58\.3|Einheit w-1/)
+  expect(oben(s), was).toContain('Einheit w-1')
+}
+
+for (const art of ['neue App', 'aktualisiert'])
+  for (const wie of ['voll', 'Abriss'])
+    test(`geleert, ${art}, ${wie} an jeder Stelle des Fragens: Ohne Antwort geht nichts hinauf, danach steht jede Person für sich`, async () => {
+      const stellen = new Set<string>()
+      for (let k = 1; k <= (wie === 'voll' ? 1 : 16); k++) {
+        const s = new KernServer()
+        const a = await konto(s, adaVoll())
+        let b = await Geraet.neu(s)
+        await lauf(b)
+        const stand = gesehen(s)
+        // Der Zähler steht über dem, was dieses Gerät zuletzt las.
+        a.edit('athlete-1', () => ({ notes: 'mehr' }))
+        await a.sync()
+        leere(s)
+        await konto(s, cem())
+        if (art === 'aktualisiert') b = await aktualisiert(s, [adaVoll()], stand)
+        if (wie === 'voll') {
+          b.speicher.gesperrt = FRAGE
+          await b.sync()
+          await b.sync()
+          expect(oben(s)).not.toContain('Einheit w-1')
+          b.speicher.gesperrt = null
+        } else {
+          b.seite.schritte = k
+          await Promise.race([b.sync(), new Promise((r) => { b.seite.beiZu = () => r(null) }), new Promise((r) => setTimeout(r, 3000))])
+          b.seite.zu = true
+          b = await b.neuGeladen()
+        }
+        stellen.add(String(frage(b)))
+        await lauf(b)
+        expect(frage(b), `Stelle ${k}`).toBe('server')
+        expect(oben(s), `Stelle ${k}`).not.toMatch(/58\.3|Einheit w-1/)
+        expect(da(b), `Stelle ${k}`).toContain('Einheit w-1')
+        await getrennt(s, b, `Stelle ${k}`)
+      }
+      // Die Abrisse trafen beide Seiten der gespeicherten Frage.
+      if (wie === 'Abriss') expect([...stellen].sort()).toEqual(['null', 'server'])
+    })
+
+for (const name of ['Ada', ''])
+  for (const spaet of [false, true])
+    test(`der Server meldet das Leeren, hier «${name}», jemand Neues beginnt ${spaet ? 'erst nach der Frage' : 'davor'}: nach «Ja» steht jede Person für sich`, async () => {
+      const s = new KernServer()
+      s.deletedAt = null
+      await konto(s, adaVoll())
+      const stand = name ? gesehen(s) : {}
+      leere(s)
+      s.deletedAt = s.now()
+      if (!spaet) await konto(s, cem())
+      const b = await aktualisiert(s, [adaVoll(name)], stand)
+      await lauf(b)
+      expect([frage(b), oben(s).includes('58.3')]).toEqual(['server', false])
+      if (spaet) await konto(s, cem())
+      await getrennt(s, b, name)
+    })
+
+for (const hier of [['w-1', 'w-neu'], ['w-x']])
+  test(`das Konto lebt, die Person ist dort umbenannt, hier ${hier.join(' und ')}: keine Löschmeldung, keine zweite Person`, async () => {
+    const s = new KernServer()
+    const a = await konto(s, person('athlete-1', 'Ada', { workouts: w('w-1', 'w-x') }))
+    a.edit('athlete-1', (p) => ({ name: 'Ada Muster', workouts: p.workouts.slice(0, 1) }))
+    await a.sync()
+    raeume(s)
+    const b = await aktualisiert(s, [person('athlete-1', 'Ada', { workouts: w(...hier) })], { seen: { 'athlete-1': '2026-02-01T00:00:00+00:00' } })
+    await lauf(b, 4)
+    expect([frage(b), b.data.athletes.map((p) => p.id), s.documents.length]).toEqual([null, ['athlete-1'], 1])
+    expect(b.conflicts.map((c) => c.id)).toContain(hier.at(-1))
+    expect(oben(s)).not.toContain(`Einheit ${hier.at(-1)}`)
+  })
 
 test('Gegenprobe: im Konto fehlte nie etwas, dann geht ein eingespielter Eintrag ohne Frage hinauf', async () => {
   const s = new KernServer()

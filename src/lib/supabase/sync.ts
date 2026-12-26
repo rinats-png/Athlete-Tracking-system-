@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { askFirst, askingFirst } from './askFirst'
+import { askFirst, askingFirst, forgetApart, setsApart } from './askFirst'
 import { syncEnabled } from './syncPreference'
 import { deletionStamp, heedServerDeletion } from './serverDeletion'
 import { REFUSED, asRun, getSupabase, runStopped, versionRefusals } from './client'
@@ -573,22 +573,11 @@ function bornAnew(here: StoredAthlete, head: DocumentHead, there: DocumentRow | 
   return isSomeoneElse(here, head.person_uid, birthsIn(there?.document)) || (here.uid !== undefined && head.person_uid === null)
 }
 
-/** Heisst sie dort gleich? `null`: Auf einer Seite steht kein Name. */
-function sameName(here: StoredAthlete, document: unknown): boolean | null {
+/** Heisst sie dort gleich? Ohne Namen auf einer Seite: nein. */
+function sameName(here: StoredAthlete, document: unknown): boolean {
   const plain = (name: unknown) => (typeof name === 'string' ? name.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase() : '')
   const [a, b] = [plain(here.name), plain((document as { name?: unknown } | null | undefined)?.name)]
-  return a && b ? a === b : null
-}
-
-/** Dieselben Personen unter neuen Kennungen, überall, wo der Bestand sie nennt. */
-function relabel(store: StoredData, renamed: ReadonlyMap<string, string>): StoredData {
-  const of = (id: string) => renamed.get(id) ?? id
-  return {
-    ...store,
-    activeAthleteId: of(store.activeAthleteId),
-    athletes: store.athletes.map((a) => (renamed.has(a.id) ? { ...a, id: of(a.id) } : a)),
-    testDays: store.testDays.map((d) => withIds(d, of)),
-  }
+  return a !== '' && a === b
 }
 
 interface Leaving {
@@ -688,6 +677,7 @@ class Run {
   }
 
   saveState(complete: boolean): void {
+    if (complete && this.uid === this.me) forgetApart(this.me)
     const now = readSyncState()
     writeSyncState({
       ...now,
@@ -898,8 +888,8 @@ class Run {
     const other = isSomeoneElse(athlete, head.person_uid, births)
     const { missing, present } = this.olderMissing(athlete, contents.get(id), rows, last)
     if (missing.length === 0) return other && present === 0 && (legacy.seen[id] !== undefined || births.every((at) => at > last))
-    // Ein einzelner Eintrag belegt nichts, solange nicht auch der Name ein anderer ist.
-    return missing.length > present && (missing.length > 1 || other || sameName(athlete, contents.get(id)?.document) === false)
+    // Ein einzelner Eintrag belegt nichts, solange es dieselbe Person ist. Ein anderer Name allein macht keine andere.
+    return missing.length > present && (missing.length > 1 || other)
   }
 
   /** Was beim letzten Lauf der ausgelieferten App schon hier stand: wie viel davon das Konto kennt, auch als gelöscht, und was dort fehlt. */
@@ -923,28 +913,6 @@ class Run {
         else missing.push({ area, entry })
       }
     return { present, missing }
-  }
-
-  /**
-   * Das Konto ist geleert, und unter der Kennung von jemandem hier steht dort belegt eine andere Person: Diese hier bekommt eine
-   * eigene Kennung, ehe jemand antwortet. Danach weiss das niemand mehr, und «wieder hochladen» mischte beide.
-   * Derselbe Name genügt, dass es dieselbe sein kann; dann bleibt sie. Ein anderer Name trennt auch bei gemeinsamem
-   * Anlagezeitpunkt, wenn von allem Früheren dort nichts steht: Zwei Einträge für einen Menschen sind zu beheben, Vermischtes nicht.
-   */
-  private setApart(heads: ReadonlyMap<string, DocumentHead>, contents: ReadonlyMap<string, DocumentRow>, rows: SeriesRow[] | null, legacy: LegacyState | null): void {
-    const store = this.target.read()
-    const { lastSyncedAt: last } = readSyncState()
-    const renamed = new Map(store.athletes.flatMap((a) => {
-      const head = heads.get(a.id)
-      const document = contents.get(a.id)?.document
-      if (!head || head.deleted_at || !document || isBlankPlaceholder(a) || isDemoOnly(a)) return []
-      const same = sameName(a, document)
-      const foreign = isSomeoneElse(a, head.person_uid, birthsIn(document)) ? same !== true : same === false && legacy != null && last != null && rows != null && this.olderMissing(a, contents.get(a.id), rows, last).present === 0
-      return foreign ? [[a.id, newId()] as const] : []
-    }))
-    if (renamed.size === 0) return
-    if (!this.target.write(relabel(store, renamed))) throw new StorageFull()
-    followRenamedAthletes(store.athletes, this.target.read().athletes, renamed, true)
   }
 
   /** Einträge, die hier stehen und dort samt ihrem Grabstein fehlen: gelöscht vor über 90 Tagen, oder das Konto ist geleert. */
@@ -1012,9 +980,7 @@ class Run {
     // Ebenso nach einer Löschung der eigenen Daten auf einem anderen Gerät: erst der nächste Lauf vergleicht wieder.
     if (this.uid === this.me && (await this.stampNow()) !== this.stamp) throw new Interrupted()
     if (this.wiped(heads, contents, full ? delta : null, purgedThrough, legacy)) {
-      this.check()
-      this.setApart(heads, contents, full ? delta : null, legacy)
-      // Zuerst die Frage: Ohne sie lüde der nächste Lauf alles wieder hoch.
+      // Zuerst die Frage: Ohne sie lüde der nächste Lauf alles wieder hoch. Mit ihr steht auch, dass danach getrennt wird (`separate`).
       if (!askFirst(this.me, 'server')) throw new StorageFull()
       forgetSharedState()
       throw new Superseded()
@@ -1657,6 +1623,7 @@ class Run {
     const mine = this.uid !== this.me && known.self && known.selfUid ? store.athletes.find((a) => a.id === known.self && a.uid === known.selfUid) : undefined
     if (mine && known.born.some((at) => !birthsOf(mine).includes(at))) store = { ...store, athletes: store.athletes.map((a) => (a === mine ? { ...a, ...joinBirths(a, known.born) } : a)) }
     const renamed = (this.renamed = new Map<string, string>())
+    const apart = this.uid === this.me && setsApart(this.me)
     // Schon einmal mitgenommen: Dann heisst sie wieder wie damals und steht nicht zweimal da.
     const again = contents.get(this.earlier) && !store.athletes.some((a) => a.id === this.earlier) ? this.earlier : ''
     /** Ein anderes Gerät war schneller und hat sie unter einer anderen Kennung eingetragen: belegt nur durch dieselbe Personenkennung. */
@@ -1680,6 +1647,8 @@ class Run {
         : this.uid !== this.me
           ? bornAnew(a, head, contents.get(a.id)) || (carried && a.id === FIRST && (!a.uid || a.uid !== head.person_uid))
           : (a.uid !== undefined && head.person_uid !== undefined && isSomeoneElse(a, head.person_uid, birthsIn(contents.get(a.id)?.document))) || namedOther(a, contents.get(a.id)?.document)
+            // Nach «Ja, wieder hochladen»: Das Konto war geleert, und unter der Kennung kann jemand Neues stehen. Nur derselbe Name lässt offen, dass sie es ist.
+            || (apart && isSomeoneElse(a, head.person_uid, birthsIn(contents.get(a.id)?.document)) && !sameName(a, contents.get(a.id)?.document))
       if (other) renamed.set(a.id, elsewhere(a) ?? ((a.id === FIRST && again) || newId()))
     }
     if (renamed.size === 0) return store
@@ -1687,7 +1656,13 @@ class Run {
     const { self } = readSyncState()
     const own = (self && renamed.get(self)) || (store.athletes.some((a) => a.id === self) ? undefined : renamed.get(FIRST))
     if (own && this.uid !== this.me && self) writeSyncState({ ...readSyncState(), self: own })
-    return relabel(store, renamed)
+    const of = (id: string) => renamed.get(id) ?? id
+    return {
+      ...store,
+      activeAthleteId: of(store.activeAthleteId),
+      athletes: store.athletes.map((a) => (renamed.has(a.id) ? { ...a, id: of(a.id) } : a)),
+      testDays: store.testDays.map((d) => withIds(d, of)),
+    }
   }
 
   // --- Schreiben --------------------------------------------------------------------------

@@ -88,7 +88,7 @@ import { continueBlock, isRecordedCompletion, planDayFor, putBlock } from '@/dom
 import { LIST_AREAS, listOf, markDeletions } from '@/domain/syncRecords'
 import { trackDays } from '@/domain/trackDays'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restoreApply'
-import { answeredFirst, askFirst, askingFirst } from '@/lib/supabase/askFirst'
+import { answeredFirst, askFirst, askingFirst, forgetApart } from '@/lib/supabase/askFirst'
 import { adoptOwnership, claimStore, foreignHere, forgetQuarantine, forgetSharedState, hasSynced, leaveDeletions, markAthleteDeleted, noteDemo, onSyncStateChange, ownerPrint, printOf, readSyncOwner, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
 import { olderEntries } from '@/lib/supabase/syncBase'
 import { storedUser } from '@/lib/supabase/session'
@@ -2140,6 +2140,8 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
             // gelöscht ist, war das hier die Antwort.
             if (askingFirst(owner) === 'server') answeredFirst(owner)
             else if (synced) askFirst(owner, 'device')
+            // Hier ist nun niemand mehr, der zu trennen wäre.
+            forgetApart(owner)
           }
           // Nur mit dem eigenen Bestand: Meldungen und angefangene Gruppentests eines anderen Kontos gehören ihm.
           forgetReports()

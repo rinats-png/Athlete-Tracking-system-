@@ -14,6 +14,25 @@ export type AskFirst = 'server' | 'device'
 const KEY = 'kydon.sync.askFirst.v1'
 const EVENT = 'kydon:ask-first'
 const keyOf = (user: string): string => `${KEY}:${user}`
+/**
+ * Mit der Frage «server» vorgemerkt und bis zum ersten vollständigen Abgleich nach der Antwort gültig: Das Konto war geleert.
+ * Unter einer Kennung von hier kann dort inzwischen jemand anderes stehen, auch jemand, der erst nach der Frage begann.
+ */
+const APART = 'kydon.sync.apart.v1'
+export function setsApart(user: string): boolean {
+  try {
+    return localStorage.getItem(`${APART}:${user}`) != null
+  } catch {
+    return false
+  }
+}
+export function forgetApart(user: string): void {
+  try {
+    localStorage.removeItem(`${APART}:${user}`)
+  } catch {
+    /* Dann steht es auch nicht. */
+  }
+}
 
 export function askingFirst(user: string | null | undefined = storedUser()?.id): AskFirst | null {
   if (!user) return null
@@ -28,6 +47,8 @@ export function askingFirst(user: string | null | undefined = storedUser()?.id):
 /** `false`: kein Platz, die Frage steht nicht. Dann darf auch nichts vergessen werden, was sie noch einmal auslöst. */
 export function askFirst(user: string, kind: AskFirst): boolean {
   try {
+    // Zuerst die Vormerkung: Steht die Frage, steht auch sie. Allein ändert sie nichts.
+    if (kind === 'server') setWithReserve(`${APART}:${user}`, '1')
     setWithReserve(keyOf(user), kind)
   } catch {
     return false

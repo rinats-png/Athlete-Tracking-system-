@@ -16,7 +16,7 @@ Bericht: [sprint/berichte/2026-12-25_1900.md](sprint/berichte/2026-12-25_1900.md
 - Nach der Sofortkorrektur: Ein Gerät erfährt nie, was ein anderes zwischen Holen und Laufende geändert hat (bestand
   schon vorher; am Laufende die jüngste geholte Serverzeit merken).
   Im gemeinsamen Kandidaten tritt das nicht auf (`tests/sync-im-lauf.spec.ts`, nachgestellter Server).
-- Unabhängige Prüfung des gemeinsamen Kandidaten (20452b2c6) und Nachprüfung der Behebung (4fbfe4f32): nicht bestanden. Auch deren Befunde sind behoben (nächster Abschnitt), erneute unabhängige Nachprüfung offen. Design-Gruppe 3 läuft.
+- Unabhängige Prüfung des gemeinsamen Kandidaten (20452b2c6) und Nachprüfungen der Behebung (4fbfe4f32, 4bba4c783): nicht bestanden. Auch deren Befunde sind behoben (nächster Abschnitt), erneute unabhängige Nachprüfung offen. Design-Gruppe 3 läuft.
 - Ergänzungspaket Produktverbesserung (13 Pakete, 39 Abnahmefälle) angenommen: Bestandsabgleich und K02–K05 laufen, Stand in [PRODUKTPAKET.md](sprint/PRODUKTPAKET.md) (Zweig cloud/produktpaket).
 - Sicherheit (ausgelieferter Stand d951eec9): Es gibt keinen allgemeinen Hitzehinweis, nur «Wetter notieren» je Test (Codevergleich). Betreiber: in die Sofortkorrektur aufnehmen oder mit der nächsten Auslieferung.
 - Design-Gruppe 3 (Ergebnisse) umgesetzt (263cde8e1), Hitze-Etikett behoben (6695b9b2a); ungeprüft. Gruppe 4 startet erst nach der laufenden Behebung (Verbrauchsgrenze).
@@ -74,11 +74,25 @@ Die verschlüsselte Zweitschrift der Gesundheitsangaben wird wie bisher im Gesun
   gelöscht», verlangt jetzt die Frage und danach beide Personen getrennt; vorher ging die Person dort und nur ihr Ungesendetes wurde gesichert.
 - Nicht berührt: Leert der Inhaber sein Konto, verschwindet der Teambestand wie bisher vom Gerät der Trainerin; Ungesendetes bleibt dort gesichert.
 
+**Nachprüfung von 4bba4c783 nicht bestanden, drei Befunde behoben** (26.12., erneute Nachprüfung offen; Fälle in `tests/sync-geraeumt-einzeln.spec.ts`, zuerst rot):
+
+- Abriss oder voller Speicher beim Fragen: Die Person hier galt danach als neu und ging ungefragt hinauf. Jetzt steht zuerst die Frage, zusammen mit
+  der Vormerkung «nach dem Ja trennen» (`askFirst.ts`); vorher wird nichts geändert. Geprüft mit Abriss an 16 Schreibstellen und vollem Speicher.
+- Am anderen Gerät umbenannt und ein Eintrag dort gelöscht: keine falsche Löschmeldung und keine doppelte Person mehr. Ein anderer Name allein macht
+  keine andere Person. Kehrseite: Zwei Personen mit genau gleichem Anlagezeitpunkt und ohne eigene Kennung gelten als dieselbe. Der bisherige
+  Prüffall dazu ist entfallen, er verlangte das Gegenteil.
+- Meldet der Server das Leeren (`my_data_deleted_at`), wird jetzt gleich getrennt, auch ohne Namen und auch, wenn jemand erst nach der Frage beginnt.
+- Weiterhin offen, schon vorher so: Fehlt die Spalte `person_uid`, können nach über 80 Tagen Angaben zweier Personen zusammenfliessen. Ein dort
+  gelöschter und nach über 90 Tagen geräumter Tagebucheintrag verschwindet hier ohne Sicherung.
+- `settled()` in `tests/syncServer.ts` war auf der noch leeren Seite sofort erfüllt und wartet nun auf sichtbaren Inhalt. Keine Zusicherung geändert.
+- Nachweise, selbst gefahren: 2.000 Zufallsläufe ohne Fehler, 1.278 Kernfälle grün, am Prüfbau 265 Browserläufe grün (10 übersprungen: Fälle mit
+  einer früheren Fassung, ohne deren Bau). Am echten lokalen Stapel alle fünf Skripte gegen `d951eec9` wie erwartet. Die volle Telefonreihe lief nicht.
+
 **Nachprüfung von 4fbfe4f32 nicht bestanden, behoben** (26.12., erneute Nachprüfung offen; `tests/sync-geraeumt-einzeln.spec.ts`, zuerst rot):
 
 - Aktualisiertes Gerät, Konto geleert, unter derselben Kennung steht jemand Neues: Gezählt werden jetzt alle Datenarten, auch Körperwerte und Ergebnisse. Es
-  wird gefragt, und die Person hier bekommt vorher eine eigene Kennung: Auch nach «wieder hochladen» landet nichts bei der anderen. Heissen beide
-  gleich, werden sie nach dem Ja wie bisher zusammengeführt.
+  wird gefragt. Getrennt wird erst nach dem Ja, beim ersten Abgleich (siehe nächster Abschnitt); die frühere Aussage, die Person bekomme ihre eigene
+  Kennung schon vor der Frage, galt nicht auf jedem Weg. Heissen beide gleich, werden sie nach dem Ja wie bisher zusammengeführt.
 - «Deine Daten im Konto sind gelöscht» steht auf diesem Gerät nur noch, wenn eine Person fehlt, dort belegt jemand anderes steht oder das meiste Frühere
   fehlt. Fehlt Einzelnes (eingespielt oder dort gelöscht), wird je Eintrag gefragt; bis dahin bleibt er hier und geht nicht hinauf.
 - «Auch hier löschen» und das Entfernen einer Person, die dort ohne Vermerk fehlt, legen zuerst eine Sicherung ins Profil; gelingt sie nicht, bleibt alles.
@@ -89,7 +103,7 @@ Die verschlüsselte Zweitschrift der Gesundheitsangaben wird wie bisher im Gesun
   80 Tagen Angaben zweier Personen zusammenfliessen. Nur festgehalten, nicht behoben.
 - Angepasster Prüffall: «B2 mit einem Tagebucheintrag am Tag einer Einheit» erwartet die Frage nach diesem Tag statt nach dem ganzen Konto.
 - Nachweise, selbst gefahren: 2.000 Zufallsläufe ohne Fehler, 1.269 Kernfälle grün, am Prüfbau 595 grün, einer rot (`kontobindung`, «geht der Wechsel nicht»: ein
-  Bestand war noch nicht beiseitegelegt; danach 12 von 12 Wiederholungen grün, Ursache nicht geklärt). Am echten lokalen Stapel alle fünf Skripte gegen
+  Bestand war noch nicht beiseitegelegt; danach 12 von 12 Wiederholungen grün; vermutlich ein Wettlauf im Prüffall, siehe oben). Am echten lokalen Stapel alle fünf Skripte gegen
   `d951eec9`, dort neu der Abschnitt G mit einem Gerät, das wirklich von der ausgelieferten App kommt. Volle Telefonreihe nicht wiederholt.
 
 Nur gegen `main` statt gegen die ausgelieferte App (`d951eec9`, Schema 48) liefen: die Durchgänge mit echten Apps auf den drei Quellzweigen und die erste
