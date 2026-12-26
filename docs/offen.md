@@ -68,6 +68,8 @@ Die verschlüsselte Zweitschrift der Gesundheitsangaben wird wie bisher im Gesun
   Sicherung auch bei gewöhnlichen alten Löschungen: Unterscheiden lässt sich das dort nicht mehr.
 - Gerät mit der ausgelieferten App, das nur Einheiten geholt hatte: Nach dem Aktualisieren fragt es, ehe etwas ins geleerte Konto geht. Dazu muss es das
   Konto schon einmal abgeglichen haben und dort nachweislich etwas entfernt worden sein.
+- Nachweise, selbst gefahren: 2.000 Zufallsläufe ohne Fehler, 1.251 Kernfälle und 596 Fälle am Prüfbau grün (nachgestellter Server); am echten lokalen
+  Stapel alle fünf Skripte und die Durchgänge der Prüfung zu beiden Befunden, gegen `d951eec9`. Volle Telefonreihe nicht wiederholt.
 - Angepasste Prüffälle: «Monate aus … endgültig entfernt» stellt das Gerät jetzt wirklich 91 Tage weg. `tests/real/abgleich-abschluss.mjs`, Fall «Zeilen
   gelöscht», verlangt jetzt die Frage und danach beide Personen getrennt; vorher ging die Person dort und nur ihr Ungesendetes wurde gesichert.
 - Nicht berührt: Leert der Inhaber sein Konto, verschwindet der Teambestand wie bisher vom Gerät der Trainerin; Ungesendetes bleibt dort gesichert.
