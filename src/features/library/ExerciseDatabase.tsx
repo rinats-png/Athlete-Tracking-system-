@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronDown, ChevronRight, ExternalLink, Search, SlidersHorizontal, X } from 'lucide-react'
+import { ChevronRight, ExternalLink, SlidersHorizontal, X } from 'lucide-react'
 import { RowThumb } from '@/components/ui/Row'
 import { EMPTY_FILTER, filterExercises, type ExerciseFilter } from '@/domain/library'
 import type { Complexity, LibraryExercise } from '@/domain/libraryTypes'
@@ -15,6 +15,9 @@ import { builtInMethod } from '@/domain/builtInMethods'
 import { MethodClassInfo } from '@/features/shared/MethodClassInfo'
 import { SafetyTags } from './SafetyNote'
 import { isSafetyKind } from '@/domain/exerciseCaution'
+import { SearchField } from '@/components/ui/FieldCard'
+import { PhotoTile } from '@/components/ui/PhotoHero'
+import { motivFuer } from '@/data/motive'
 
 const field = 'mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]'
 
@@ -28,7 +31,7 @@ const QUICK_PATTERNS = ['SQUAT_KNEE_DOMINANT', 'HINGE_HIP_EXTENSION', 'HORIZONTA
  * entfernbare Marken mit «Alle zurücksetzen». Die Filter entsprechen den Feldern der Datenbank — keine freie
  * Taxonomie. Belastungshinweise stehen als «prüfen», nie als «verboten».
  */
-export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }) {
+export function ExerciseDatabase({ exercises, tabs }: { exercises: LibraryExercise[]; tabs?: ReactNode }) {
   const { t } = useTranslation()
   const [f, setF] = useState<ExerciseFilter>(EMPTY_FILTER)
   const list = useMemo(() => filterExercises(exercises, f), [exercises, f])
@@ -56,21 +59,24 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
 
   return (
     <div data-testid="exdb">
-      {/* Suche bleibt immer direkt erreichbar (R10.4). */}
-      <label className="relative mb-2 block">
-        <span className="sr-only">{t('exlib.search')}</span>
-        <Search size={18} aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-ink-muted" />
-        <input type="search" value={f.query} onChange={(e) => set({ query: e.target.value })} placeholder={t('exlib.search')} data-testid="exdb-search" className={cn(field, 'mt-0 rounded-pill pl-10')} />
-      </label>
-      {/* Eine Zeile: Filtertaste und Schnellmuster, waagrecht scrollbar statt fünf Zeilen Umbruch. */}
+      {/* Suche bleibt immer direkt erreichbar (R10.4); die Filtertaste steht im Feld (Ansicht 037). */}
+      <SearchField className="mb-3" label={t('tr17.exSearch')} value={f.query} onChange={(e) => set({ query: e.target.value })} data-testid="exdb-search"
+        after={
+          <button type="button" aria-expanded={open} aria-controls="exdb-filters" aria-label={t('lib.filter.toggle')} onClick={() => setOpen((o) => !o)} data-testid="exdb-filter-toggle"
+            className={cn('inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-pill', open || active.length ? 'text-accent-text' : 'text-ink-secondary')}>
+            <SlidersHorizontal size={18} aria-hidden />
+            {active.length > 0 && <span className="grid min-w-5 place-items-center rounded-pill bg-accent px-1.5 text-[12px] leading-5 font-semibold text-accent-ink" data-testid="exdb-filter-count">{active.length}</span>}
+          </button>
+        }
+      />
+      {tabs}
+      <div className="mb-3 grid grid-cols-2 gap-3">
+        {([['eq_barbell', 'barbell'], ['eq_bodyweight', 'bodyweight']] as const).map(([eq, key]) => (
+          <PhotoTile key={eq} onClick={() => set({ equipment: f.equipment === eq ? null : eq })} testId={`exdb-tile-${eq}`} className="!min-h-[92px]" motiv={motivFuer({ bereich: eq === 'eq_barbell' ? 'strength' : 'power', ansicht: 'kachel' })} title={t(`tr17.${key}`)} />
+        ))}
+      </div>
+      {/* Schnellmuster, waagrecht scrollbar statt fünf Zeilen Umbruch. */}
       <div className="mb-2 flex items-center gap-2">
-        <button type="button" aria-expanded={open} aria-controls="exdb-filters" onClick={() => setOpen((o) => !o)} data-testid="exdb-filter-toggle"
-          className={cn('inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-pill border px-3.5 text-[13px] font-medium', open || active.length ? 'border-accent text-accent-text' : 'border-line')}>
-          <SlidersHorizontal size={16} aria-hidden />
-          {t('lib.filter.toggle')}
-          {active.length > 0 && <span className="grid min-w-5 place-items-center rounded-pill bg-accent px-1.5 text-[12px] leading-5 font-semibold text-accent-ink" data-testid="exdb-filter-count">{active.length}</span>}
-          <ChevronDown size={14} aria-hidden className={cn('transition-transform motion-reduce:transition-none', open && 'rotate-180')} />
-        </button>
         <div className="exdb-rail flex min-w-0 flex-1 gap-2 overflow-x-auto" role="group" aria-label={t('lib.filter.pattern')}>
           <button type="button" aria-pressed={f.pattern == null} onClick={() => set({ pattern: null })} className={chip(f.pattern == null)} data-testid="exdb-pattern-all">{t('tpl.goal.all')}</button>
           {QUICK_PATTERNS.filter((p) => patterns.includes(p)).map((p) => (
@@ -141,26 +147,29 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
 
       {/* Bildliste direkt auf dem Grund: Bild, Name, eine ruhige Unterzeile. */}
       <section data-testid="exdb-list">
-        <h2 className="section-title mt-4 mb-1">{t('exlib.count', { n: list.length })}</h2>
+        <div className="mt-4 mb-[11px] flex flex-wrap items-baseline justify-between gap-x-3">
+          <h2 className="section-title">{t('tr17.exercises')} <span className="k-small font-normal">{t('exlib.count', { n: list.length })}</span></h2>
+          <button type="button" onClick={() => setOpen((o) => !o)} aria-controls="exdb-filters" aria-expanded={open} className="inline-flex min-h-11 items-center text-[14px] font-semibold text-accent-text">{t('tr17.filter')}</button>
+        </div>
         {list.length === 0 ? (
           <p className="py-3 text-[14px] text-ink-secondary">{t('exlib.none')}</p>
         ) : (
-          <ul className="grid lg:grid-cols-2 lg:gap-x-8">
+          <ul className="panel grid px-[15px] py-[3px] lg:grid-cols-2 lg:gap-x-8">
             {list.map((e) => {
               const img = exerciseThumbUrl(e.id)
               // Belastungshinweise beschreiben (prüfen, Variante wählen) und stehen als Text; Sicherheitshinweise bleiben als Schild.
               const load = e.caution.filter((c) => !isSafetyKind(c))
               return (
                 <li key={e.id} className="border-b border-line">
-                  <Link to={`/plan/uebungen/${e.id}`} data-testid={`exdb-item-${e.id}`} className="flex h-full min-h-[88px] items-center gap-3.5 py-3">
+                  <Link to={`/plan/uebungen/${e.id}`} data-testid={`exdb-item-${e.id}`} className="flex h-full min-h-[72px] items-center gap-3.5 py-2">
                     <span className="grid w-[57px] shrink-0 place-items-center [--cutout-glow:radial-gradient(closest-side,light-dark(transparent,rgb(255_255_255/0.34)),light-dark(transparent,rgb(255_255_255/0.14))_72%,transparent)] min-[360px]:w-[66px]"><RowThumb image={img}><ComplexityDot level={e.complexity} /></RowThumb></span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-[16px] leading-snug font-semibold tracking-[-0.01em] hyphens-auto [overflow-wrap:anywhere]">{e.name}</span>
-                      <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary">
-                        {t(`lib.cat.${e.category}`)} · {t(`lib.complexity.${e.complexity}`)}{ROM_KIND[e.id] ? ` · ${t(`lib.rom.${ROM_KIND[e.id]}`)}` : ''}
-                      </span>
-                      {load.length > 0 && <span className="mt-0.5 block text-[13px] leading-snug text-ink-muted hyphens-auto">{t('lib.loadShort', { list: load.slice(0, 2).map((c) => t(`lib.cautionShort.${c}`)).join(', ') })}</span>}
-                      <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px] text-ink-secondary empty:hidden">
+                      <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary hyphens-auto">
+                          {t(`lib.cat.${e.category}`)} · {t(`lib.complexity.${e.complexity}`)}{ROM_KIND[e.id] ? ` · ${t(`lib.rom.${ROM_KIND[e.id]}`)}` : ''}
+                          {load.length > 0 && <> · {t('lib.loadShort', { list: load.slice(0, 2).map((c) => t(`lib.cautionShort.${c}`)).join(', ') })}</>}
+                        </span>
+                        <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px] text-ink-secondary empty:hidden">
                         <CoachPill gate={e.coachGate} />
                         <SafetyTags id={e.id} own={e.caution} pregnancy={false} />
                       </span>

@@ -28,6 +28,11 @@ import { FinishSheet, type SheetDraft } from './FinishSheet'
 import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, STAGE_COL, StageBackdrop, StageHeader, StagePortal, StageRing } from './Stage'
 import type { SummaryState } from './WorkoutSummaryScreen'
 import { localDay } from '@/domain/diary'
+import { MapPin } from 'lucide-react'
+import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { IconTile, Row, RowGroup } from '@/components/ui/Row'
+import { motivFuer } from '@/data/motive'
 
 /**
  * Lauf (Mockup «Zeit, Strecke, Tempo, Puls»): frei oder als Intervalle nach
@@ -239,13 +244,13 @@ export function RunScreen() {
     return (
       <div data-testid="run-setup">
         <Link to={back ?? '/plan'} className="mb-2 inline-flex min-h-11 items-center gap-1 text-[13px] text-accent-text"><X size={16} aria-hidden />{t('workout.close')}</Link>
-        <h1 className="font-display text-[34px] leading-none font-semibold">{t('workout.run.title')}</h1>
-        <p className="mt-1 text-[14px] text-ink-secondary">{t('workout.run.intro')}</p>
+        <ScreenHeader eyebrow={t('tr17.train')} title={t('tr17.recordRun')} intro={t('workout.run.intro')} />
+        <PhotoHero short motiv={motivFuer({ sport: 'run_5k_discipline', ansicht: 'held' })} chip={t('tr17.outside')} title={t('tr17.yourRun')} />
         {planText && <p className="mt-3 rounded-xl border border-accent px-3 py-2 text-[13px]" data-testid="run-plan">{t('workout.fromPlan', { text: planText })}</p>}
         {run.conflict && <div className="mt-4"><WorkoutConflict other={run.conflict} onReplace={start} /></div>}
         <div className="mt-4 flex gap-2" role="group" aria-label={t('workout.run.mode')}>
           {(['free', 'intervals'] as const).map((m) => (
-            <button key={m} type="button" aria-pressed={m === mode} onClick={() => setMode(m)} data-testid={`run-mode-${m}`} className={cn('min-h-11 flex-1 rounded-pill border px-4 text-[14px]', m === mode ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface')}>
+            <button key={m} type="button" aria-pressed={m === mode} onClick={() => setMode(m)} data-testid={`run-mode-${m}`} className={cn('min-h-11 flex-1 rounded-pill px-4 text-[14px]', m === mode ? 'bg-surface-raised font-bold shadow-[var(--elev-1)]' : 'bg-[var(--segment-track)] text-ink-secondary')}>
               {t(`workout.run.mode_${m}`)}
             </button>
           ))}
@@ -257,6 +262,14 @@ export function RunScreen() {
             {field('restS', t('workout.run.restS'))}
           </div>
         )}
+        <div className="deep-card mt-4 p-5" style={{ background: 'var(--k-sport-hero)' }}>
+          <p className="text-[13px] text-ink-secondary">{t('tr17.duration')}</p>
+          <p className="k-value text-[44px] leading-none tabular-nums">00:00 <span className="text-[14px]">min</span></p>
+          <p className="mt-2 flex flex-wrap gap-x-5 text-[13px] text-ink-secondary"><span>{t('tr17.distance')} {formatNumber(0, locale, 2)} km</span><span>{t('tr17.pace')} – /km</span></p>
+        </div>
+        <RowGroup className="mt-3">
+          <Row lead={<IconTile><MapPin aria-hidden /></IconTile>} title={t('tr17.location')} sub={t('tr17.checkFirst')} />
+        </RowGroup>
         <p className="mt-3 text-[13px] text-ink-secondary">{t('workout.run.privacy')}</p>
         <label className="mt-3 flex min-h-11 items-center gap-3 text-[14px]">
           <input type="checkbox" checked={voice} onChange={(e) => { setVoice(e.target.checked); setVoiceEnabled(e.target.checked) }} className="size-5" />

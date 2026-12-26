@@ -8640,6 +8640,7 @@
     }
   },
   "tr17": {
+    "pickPlan": "Sélectionner un plan",
     "weekAdjust": "Ajuster la semaine",
     "devEyebrow": "Progresser",
     "devTitle": "Ton entraînement",

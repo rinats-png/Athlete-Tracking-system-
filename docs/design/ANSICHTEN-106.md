@@ -34,33 +34,33 @@ Prüfberichte: `PRUEFUNG-DESIGN-1.md` (001, 002, 007, 056) auf `cloud/s-design-p
 | 024 | Coach & team | Team | `/trainer/team` | fehlt | offen |  |
 | 025 | Ergebnisse | Fragen an KYDON | `/fragen` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten; ohne erfundene Kurzüberschrift in der Antwort |
 | 026 | Ergebnisse | Dein Montagsbrief | `/brief` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten |
-| 027 | Training | Training planen | `/plan` | fehlt | gebaut | ungeprüft, Prüfung zurückgestellt. Referenzbild fehlt, aus dem Designsystem abgeleitet |
-| 028 | Training | Dein Weg zum Plan | `/plan/waehlen` | fehlt | offen |  |
-| 029 | Training | Planbibliothek | `/plan/vorlagen` | fehlt | offen |  |
-| 030 | Training | Grappling: Basis | `/plan/vorlagen/:id` | fehlt | offen |  |
-| 031 | Training | Woche anpassen | `/plan/vorlagen/:id/anpassen` | fehlt | offen |  |
-| 032 | Training | Plankalender | `/plan/kalender` | fehlt | offen |  |
-| 033 | Training | Eigener Plan | `/plan/eigen` | fehlt | offen |  |
-| 034 | Training | Planprüfung |  | fehlt | offen |  |
+| 027 | Training | Training planen | `/plan` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten; zusätzliche Zeilen (Kalender, Kraft, Kamera, Timer, «Plan wählen») |
+| 028 | Training | Dein Weg zum Plan | `/plan/waehlen` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten; berechneter Plan als zusätzliche Zeile |
+| 029 | Training | Planbibliothek | `/plan/vorlagen` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten; Prüfstatus auf der Karte, eigene Vorlagen darunter |
+| 030 | Training | Grappling: Basis | `/plan/vorlagen/:id` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten; Planbegründung hinter ⓘ |
+| 031 | Training | Woche anpassen | `/plan/vorlagen/:id/anpassen` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten; Geräte- und Datumsfelder bleiben |
+| 032 | Training | Plankalender | `/plan/kalender` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten |
+| 033 | Training | Eigener Plan | `/plan/eigen` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten; Einheiten und Wochentage erst nach dem Anlegen; Taste «Plan anlegen»; Import bleibt |
+| 034 | Training | Planprüfung |  | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten |
 | 035 | Coach & team | Plan zuweisen | `/plan/zuweisen` | fehlt | offen |  |
-| 036 | Training | Langzeitentwicklung | `/plan/entwicklung` | fehlt | offen |  |
-| 037 | Training | Übungsbibliothek | `/plan/uebungen` | fehlt | gebaut | ungeprüft, Prüfung zurückgestellt. Referenzbild fehlt, aus dem Designsystem abgeleitet |
-| 038 | Training | Übungsdetails | `/plan/uebungen/:id` | fehlt | gebaut | ungeprüft, Prüfung zurückgestellt. Referenzbild fehlt, aus dem Designsystem abgeleitet |
-| 039 | Training | Fertige Pläne | `/plan/programme` | fehlt | gebaut | ungeprüft, Prüfung zurückgestellt. Referenzbild fehlt, aus dem Designsystem abgeleitet |
-| 040 | Training | Ganzkörper · Basis | `/plan/programme/:id` | fehlt | offen |  |
-| 041 | Training | Neuer Plan |  | fehlt | offen |  |
-| 042 | Training | Trainingsblock | `/plan/block` | fehlt | offen |  |
-| 043 | Training | Heute trainieren | `/plan/heute` | fehlt | offen | nur die Satzerfassung darin (104) ist umgebaut |
-| 044 | Training | Was willst du trainieren? | `/suche` | fehlt | offen |  |
-| 045 | Training | Wie trainierst du heute? | `/plan/start` | fehlt | gebaut | ungeprüft, Prüfung zurückgestellt. Referenzbild fehlt, aus dem Designsystem abgeleitet |
-| 046 | Training | Freies Training | `/plan/frei` | fehlt | gebaut | ungeprüft, Prüfung zurückgestellt. Referenzbild fehlt, aus dem Designsystem abgeleitet |
-| 047 | Training | Einheit auswählen | `/plan/frei/katalog` | fehlt | offen |  |
-| 048 | Training | Eigene Einheit | `/plan/frei/neu` | fehlt | offen |  |
-| 049 | Training | Rundentimer einstellen | `/plan/uhr` | fehlt | offen |  |
-| 050 | Training | Lauf aufzeichnen | `/plan/lauf` | fehlt | offen |  |
+| 036 | Training | Langzeitentwicklung | `/plan/entwicklung` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten; mit Block bisherige Inhalte |
+| 037 | Training | Übungsbibliothek | `/plan/uebungen` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten; Schnellmuster-Leiste bleibt, Kacheln niedriger, Zeilen tragen Stufe und Belastung |
+| 038 | Training | Übungsdetails | `/plan/uebungen/:id` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten; Bild, Belastungs- und Sicherheitshinweise bleiben offen; weitere Abschnitte darunter |
+| 039 | Training | Fertige Pläne | `/plan/programme` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten; Filterchips statt vier Reiter; Voraussetzungen und Prüfmarke je Zeile |
+| 040 | Training | Ganzkörper · Basis | `/plan/programme/:id` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten; Start direkt auf der Seite, Wochen offen darunter |
+| 041 | Training | Neuer Plan |  | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten; Grund des fehlenden Plans darunter |
+| 042 | Training | Trainingsblock | `/plan/block` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten |
+| 043 | Training | Heute trainieren | `/plan/heute` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten |
+| 044 | Training | Was willst du trainieren? | `/suche` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten; Zielchips bleiben, darunter |
+| 045 | Training | Wie trainierst du heute? | `/plan/start` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten; weitere Wege darunter |
+| 046 | Training | Freies Training | `/plan/frei` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten |
+| 047 | Training | Einheit auswählen | `/plan/frei/katalog` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten |
+| 048 | Training | Eigene Einheit | `/plan/frei/neu` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten; Quellen zum Aufwärmen bleiben |
+| 049 | Training | Rundentimer einstellen | `/plan/uhr` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten; Formatwahl und Stimme bleiben |
+| 050 | Training | Lauf aufzeichnen | `/plan/lauf` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten; Datenschutz- und Tempohinweis bleiben |
 | 051 | Kamera & bewegung | Kamera zählt | `/plan/kamera` | fehlt | offen |  |
 | 052 | Kamera & bewegung | Hantelweg | `/plan/hantelweg` | fehlt | offen |  |
-| 053 | Training | Zusammenfassung | `/plan/fertig` | fehlt | offen |  |
+| 053 | Training | Zusammenfassung | `/plan/fertig` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten; mit offener Einheit bisherige Zusammenfassung |
 | 054 | Ergebnisse | Deine Woche | `/woche` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten; Umschalter führt weiter «Hinweise» |
 | 055 | Tagebuch | Dein Check-in | `/checkin` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Funktionen behalten; Antippen einer Skala öffnet das Frageblatt (einziger Speicherweg); das Blatt öffnet weiter von selbst |
 | 056 | Ergebnisse | Persönliches Leistungsprofil | /performance | gesehen | geprüft | nicht bestanden: «Erste Messung» trotz früherer; behoben, Nachprüfung läuft. Sonst übereinstimmend |
@@ -79,7 +79,7 @@ Prüfberichte: `PRUEFUNG-DESIGN-1.md` (001, 002, 007, 056) auf `cloud/s-design-p
 | 069 | Tagebuch | HRV messen | `/hrv-messung` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Funktionen behalten; Schritte ohne Pfeil (keine Ziele); Einwilligung, Gurtliste und Browserangaben darunter |
 | 070 | Tagebuch | Beobachtungswerte | `/beobachtung` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Funktionen behalten; Fotoplatz ohne Bild; Feldnamen wie bisher; Datum, Gerät, Notiz zugeklappt; Hintergrund und Verlauf darunter |
 | 071 | Tagebuch | Tagebuch | `/tagebuch` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Funktionen behalten; ohne Taste «Eintrag ändern» (Eingaben speichern sofort); Vor-/Folgetag neben dem Titel; Skalenenden und Feldgrenzen bleiben |
-| 072 | Training | Trainingsverlauf | `/training` | fehlt | offen |  |
+| 072 | Training | Trainingsverlauf | `/training` | vorhanden (after) | umgesetzt, ungeprüft | Nach Vorlage; Fotos Platzhalter; Funktionen behalten; Auswertungen darunter |
 | 073 | Kamera & bewegung | Laufanalyse | `/training/laufanalyse` | fehlt | offen |  |
 | 074 | Tagebuch | Cockpit | `/cockpit` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Funktionen behalten; Kacheln mit bisherigem Wortlaut (Ø 7 Tage / 4 Wochen davor); Signale, Entscheidungen, Schwellen darunter |
 | 075 | Tagebuch | Ernährung | `/ernaehrung` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Funktionen behalten; Mahlzeiten aufklappbar; Vor-/Folgetag neben dem Titel; Bedarf, Referenz und Bereichsumschalter darunter |

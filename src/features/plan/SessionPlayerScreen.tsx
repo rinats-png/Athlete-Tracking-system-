@@ -62,6 +62,7 @@ import { deviceAccount } from '@/lib/deviceAccount'
 import { onPendingReportsChange, ownPendingReports, readPendingReports, writePendingReports } from '@/lib/pendingReports'
 import { draftHasPain, hasPainTick, setPainTick, untickPain } from '@/features/plan/painTick'
 import type { TickUnit } from '@/domain/pendingReport'
+import { NoSessionToday } from './design17'
 
 /**
  * Session Player: führt durch die Einheit des Tages. Läuft ohne Netz. Für
@@ -377,7 +378,7 @@ function SessionPlayer() {
   const unfinished = heldUnit?.kind === 'plan' && trainingPlanMode() === 'off' ? <UnfinishedUnit unit={heldUnit} /> : null
   if (lockedStored) return <PlanLockedPage title={t('player.title')} block={lockedStored}>{unfinished}</PlanLockedPage>
   if (trainingPlanMode() === 'off' && !block) return <>{<NoPlanOff title={t('player.title')} stored={trainingBlocks.length > 0} />}{unfinished}</>
-  if (!block) return <EmptyState title={t('player.title')} body={t('player.noBlock')} action={<Link to="/plan/block" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('player.toBlock')}</Link>} />
+  if (!block) return <NoSessionToday />
   if (!session || !occurrence) return <EmptyState title={t('player.title')} body={t('player.none')} action={<Link to="/plan/block" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('player.toBlock')}</Link>} />
 
   const toggle = (openStage = true) => {

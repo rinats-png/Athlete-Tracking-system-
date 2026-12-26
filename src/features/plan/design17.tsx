@@ -5,11 +5,13 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { CalendarPlus, ChevronLeft, ChevronRight, Library, PenLine } from 'lucide-react'
+import { ArrowRight, BookOpen, CalendarDays, CalendarPlus, CheckCheck, ChevronLeft, ChevronRight, Layers, Library, PenLine, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { Notice } from '@/components/ui/Notice'
 import { Panel } from '@/components/ui/Panel'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { motivFuer } from '@/data/motive'
 import { IconTile, Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { InfoCard } from '@/features/shared/InfoCard'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -75,6 +77,42 @@ export function RecentWorkouts({ title, action, testId, className, count = 3, ch
   )
 }
 
+/** «Heute trainieren» ohne aktiven Block (043). */
+export function NoSessionToday() {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const date = new Date().toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'long' })
+  return (
+    <div data-testid="player-empty" className="lg:max-w-[640px]">
+      <ScreenHeader eyebrow={date} title={t('tr17.todayTitle')} />
+      <PhotoHero short to="/plan/start" motiv={motivFuer({ bereich: 'strength', ansicht: 'held' })} chip={t('tr17.today')} title={t('tr17.yourTraining')} />
+      <InfoCard title={t('tr17.noActiveBlock')} icon={<CalendarDays aria-hidden />} className="mt-3">{t('tr17.noUnitBody')}</InfoCard>
+      <Button asChild variant="primary" size="lg" className="mt-3 w-full">
+        <Link to="/plan/frei/neu">{t('tr17.createFree')}<Plus size={18} aria-hidden /></Link>
+      </Button>
+      <Button asChild variant="secondary" size="lg" className="mt-3 w-full">
+        <Link to="/plan/block">{t('tr17.seeBlock')}<Layers size={18} aria-hidden /></Link>
+      </Button>
+      <RecentWorkouts title={t('tr17.lastTrained')} className="mt-5" />
+    </div>
+  )
+}
+
+/** «Zusammenfassung» ohne offene Einheit (053). */
+export function NoOpenUnit() {
+  const { t } = useTranslation()
+  return (
+    <div data-testid="summary-empty" className="lg:max-w-[640px]">
+      <ScreenHeader eyebrow={t('tr17.train')} title={t('tr17.summary')} />
+      <InfoCard title={t('tr17.noOpenUnit')} icon={<CheckCheck aria-hidden />}>{t('tr17.noOpenUnitBody')}</InfoCard>
+      <Button asChild variant="primary" size="lg" className="mt-3 w-full">
+        <Link to="/tagebuch">{t('tr17.toDiary')}<BookOpen size={18} aria-hidden /></Link>
+      </Button>
+      <RecentWorkouts title={t('tr17.recentUnits')} className="mt-5" />
+    </div>
+  )
+}
+
 /** Plankalender ohne aktiven Plan (032): Monatsblatt, Hinweis, ein Weg. */
 export function NoBlockCalendar() {
   const { t } = useTranslation()
@@ -110,7 +148,7 @@ export function NoBlockCalendar() {
       </Panel>
       <InfoCard title={t('tr17.noActivePlan')} icon={<CalendarPlus aria-hidden />} className="mt-3">{t('tr17.noActivePlanBody')}</InfoCard>
       <Button asChild variant="primary" size="lg" className="mt-3 w-full">
-        <Link to="/plan/waehlen" data-testid="cal-choose">{t('tr17.choosePlan')}</Link>
+        <Link to="/plan/waehlen" data-testid="cal-choose">{t('tr17.choosePlan')}<ArrowRight size={18} aria-hidden /></Link>
       </Button>
     </div>
   )

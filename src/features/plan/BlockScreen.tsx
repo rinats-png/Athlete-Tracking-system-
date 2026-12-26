@@ -3,7 +3,6 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -33,6 +32,12 @@ import type { StoredPlannedSession } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
 import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
 import { safetyIdOfBlock } from '@/domain/exerciseCaution'
+import { ArrowRight, Layers, Plus } from 'lucide-react'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { InfoCard } from '@/features/shared/InfoCard'
+import { IconTile, Row, RowGroup } from '@/components/ui/Row'
+import { Button } from '@/components/ui/Button'
+import { motivFuer } from '@/data/motive'
 
 /**
  * Aktiver Trainingsblock: Wochenprüfung, Einheiten mit Coach Override (Grund
@@ -63,7 +68,19 @@ export function BlockScreen() {
     </PlanLockedPage>
   )
   if (off && !block) return <NoPlanOff title={t('block.title')} stored={false} />
-  if (!block || !report) return <EmptyState title={t('block.title')} body={t('block.none')} action={<Link to="/plan/waehlen" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('block.toPlan')}</Link>} />
+  if (!block || !report) return (
+    <div data-testid="block-empty" className="lg:max-w-[640px]">
+      <ScreenHeader eyebrow={t('tr17.devEyebrow')} title={t('block.title')} />
+      <PhotoHero short to="/plan/waehlen" motiv={motivFuer({ bereich: 'strength', ansicht: 'held' })} chip={t('tr17.yourPlanning')} title={t('tr17.firstBlock')} />
+      <InfoCard title={t('tr17.noActiveBlock')} icon={<Layers aria-hidden />} className="mt-3">{t('tr17.noActiveBlockBody')}</InfoCard>
+      <Button asChild variant="primary" size="lg" className="mt-3 w-full">
+        <Link to="/plan/waehlen">{t('tr17.toPlans')}<ArrowRight size={18} aria-hidden /></Link>
+      </Button>
+      <RowGroup title={t('tr17.alternative')} className="mt-5">
+        <Row to="/plan/start" lead={<IconTile><Plus aria-hidden /></IconTile>} title={t('tr17.freeTitle')} sub={t('tr17.freeNoPlan')} />
+      </RowGroup>
+    </div>
+  )
 
   const week = blockWeek(block, today)
   // Bibliothekspläne tragen jede Woche eigene Einheiten: gezeigt wird die laufende (vor dem Start Woche 1, danach die letzte).

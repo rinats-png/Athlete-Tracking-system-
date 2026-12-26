@@ -1,7 +1,7 @@
 import { lazy, Suspense, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, Pencil, Plus, Trash2, Video } from 'lucide-react'
+import { ArrowRight, Pencil, Timer, Trash2, Video } from 'lucide-react'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
@@ -31,6 +31,8 @@ import { MuscleBars } from './MuscleBars'
 import { E1rmTrend } from './E1rmTrend'
 import { WorkoutImportPanel } from './WorkoutImportPanel'
 import { MotionTrendPanel } from './MotionTrendPanel'
+import { PhotoHero, PhotoTile } from '@/components/ui/PhotoHero'
+import { motivFuer } from '@/data/motive'
 
 // Die Körperumrisse (rund 100 KB) kommen erst, wenn die Karte gezeigt wird.
 const MuscleMap = lazy(() => import('./MuscleMap'))
@@ -109,22 +111,33 @@ export function TrainingScreen() {
       .join(' · ') ||
     t('training.untitled')
 
+  const latest = sorted[0]
+
   return (
     <>
       <ScreenHeader
-        eyebrow={t('training.eyebrow')}
-        title={t('training.title')}
+        eyebrow={`${t('tr17.train')} / ${new Date().toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'long' })}`}
+        title={t('tr17.yourUnits')}
         intro={role === 'coach' ? t('training.introCoach') : t('training.intro')}
-        image={AREA_IMAGES.training}
-        action={
-          !editing && (
-            <Button variant="primary" size="md" onClick={() => setEditing(blank(today))}>
-              <Plus size={14} aria-hidden />
-              {t('training.new')}
-            </Button>
-          )
-        }
       />
+
+      {!editing && (
+        <>
+          <PhotoHero
+            className="mb-3"
+            motiv={motivFuer({ bereich: 'strength', ansicht: 'held' })}
+            chip={latest ? [latest.day === today ? t('tr17.today') : formatDate(`${latest.day}T12:00:00Z`, locale), latest.durationMin ? t('tr17.minutes', { n: latest.durationMin }) : null].filter(Boolean).join(' · ') : t('tr17.train')}
+            title={latest ? nameOf(latest) : t('tr17.freeTitle')}
+            sub={latest ? `${t('tr17.sets', { count: workoutSetCount(latest) })} · ${t('tr17.totalLoad', { kg: formatNumber(workoutVolume(latest), locale, 0) })}` : t('tr17.freeSub')}
+            onGo={() => setEditing(blank(today))}
+            go={t('training.new')}
+          />
+          <div className="mb-4 grid grid-cols-2 gap-3">
+            <PhotoTile to="/plan/frei/neu" motiv={motivFuer({ sport: 'powerlifting', ansicht: 'kachel' })} title={t('tr17.weights')} />
+            <PhotoTile to="/plan/lauf" motiv={motivFuer({ sport: 'run_5k_discipline', ansicht: 'kachel' })} title={t('tr17.run')} />
+          </div>
+        </>
+      )}
 
       {editing && (
         <Panel ticked float className="mb-4 px-4 py-4">
@@ -142,7 +155,7 @@ export function TrainingScreen() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div className="space-y-4">
           <Panel>
-            <PanelHeader title={t('training.list.title')} note={t('training.list.why')} />
+            <PanelHeader title={t('tr17.lastTrained')} note={t('training.list.why')} />
             {sorted.length === 0 ? (
               <p className="px-4 py-4 text-[13px] text-ink-secondary">{t('training.list.empty')}</p>
             ) : (
@@ -237,6 +250,7 @@ export function TrainingScreen() {
 
           {/* Laufanalyse aus einem Video (docs/laufanalyse-app.md) */}
           <RowGroup testId="training-gait-link">
+            <Row to="/plan/uhr" title={t('tr17.openTimer')} sub={t('tr17.timerTitle')} lead={<RowThumb><Timer aria-hidden /></RowThumb>} />
             <Row to="/training/laufanalyse" title={t('gait.entry.title')} sub={t('gait.entry.sub')} lead={<RowThumb><Video aria-hidden /></RowThumb>} />
           </RowGroup>
 

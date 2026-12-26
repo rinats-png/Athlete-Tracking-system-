@@ -35,6 +35,9 @@ import { clockStartBlock } from '@/domain/clockGuard'
 import { painKnownHere } from '@/features/plan/PainUnknownNote'
 import { useLockBlocks } from '@/features/plan/useLockBlocks'
 import { ClockGuardPanel, NO_ANSWERS } from './ClockGuardPanel'
+import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { PhotoTile } from '@/components/ui/PhotoHero'
+import { motivFuer } from '@/data/motive'
 
 /**
  * Rundenuhr (Mockup «Rundenuhr im Querformat lesbar»): ein Motor für Runden,
@@ -339,9 +342,7 @@ export function ClockScreen() {
       <div data-testid="clock-setup" className="mx-auto max-w-xl lg:grid lg:max-w-5xl lg:grid-cols-2 lg:items-start lg:gap-x-8">
         <div>
         <Link to={back ?? '/plan'} className="mb-2 inline-flex min-h-11 items-center gap-1 text-[13px] text-accent-text"><X size={16} aria-hidden />{t('workout.close')}</Link>
-        <p className="eyebrow">{t('stage.kicker')}</p>
-        <h1 className="mt-1 font-display text-[32px] leading-[1.05] font-semibold tracking-tight text-[var(--title)] hyphens-auto [overflow-wrap:break-word]">{t('workout.clock.title')}</h1>
-        <p className="mt-2 text-[14px] text-ink-secondary">{t('workout.clock.intro')}</p>
+        <ScreenHeader eyebrow={t('tr17.timerEyebrow')} title={t('tr17.timerTitle')} intro={t('workout.clock.intro')} />
         {planText && <p className="mt-3 rounded-xl border border-accent px-3 py-2 text-[13px]" data-testid="clock-plan">{t('workout.fromPlan', { text: planText })}</p>}
         {run.conflict && <div className="mt-4"><WorkoutConflict other={run.conflict} onReplace={start} /></div>}
         <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label={t('workout.clock.presets')}>
@@ -352,6 +353,11 @@ export function ClockScreen() {
           ))}
         </div>
         <ClockFormats preset={preset} planned={fromPlan && preset === 'intervals'} onPick={pick} />
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          {(['boxing', 'mma'] as const).map((p) => (
+            <PhotoTile key={p} onClick={() => pick(p)} testId={`clock-tile-${p}`} motiv={motivFuer({ sport: p === 'boxing' ? 'boxing' : 'mma', ansicht: 'kachel' })} title={t(`workout.clock.preset.${p}`)} />
+          ))}
+        </div>
         {guard && <ClockGuardPanel ref={guardBox} id={guardId} guard={guard} block={blocked} painKnown={painKnownHere()} value={answers} onChange={setAnswers} />}
         {/* Gesamtdauer und Start stehen über den Feldern: nichts klebt, nichts wird verdeckt. */}
         <div className="deep-card mt-4 p-5" style={{ background: 'var(--k-sport-hero)' }}>
@@ -360,12 +366,14 @@ export function ClockScreen() {
             <span className="k-value text-[44px] leading-none whitespace-nowrap tabular-nums">{formatClock(total)}</span>
           </p>
           <button type="button" onClick={start} disabled={!!run.conflict || !ready || typed.open || blocked != null} aria-describedby={guard ? guardId : undefined} data-testid="clock-start" className="k-action mt-4 flex min-h-14 w-full items-center justify-center gap-2 text-[18px] font-semibold disabled:opacity-45">
-            <Play size={20} aria-hidden />{t('workout.start')}
+            {t('tr17.startTimer')}<Play size={20} aria-hidden />
           </button>
+          <p className="mt-2 text-center text-[12px] text-ink-secondary">{t('tr17.soundHint')}</p>
           {(!ready || typed.open) && <p className="mt-2 text-center text-[13px] text-ink-secondary">{t('stage.completeBelow')}</p>}
         </div>
         </div>
         <div className="lg:pt-11">
+        <h2 className="section-title mt-4">{t('tr17.ownSettings')}</h2>
         <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-4 rounded-[var(--radius-card)] bg-surface-raised p-4 shadow-[var(--elev-1)]">
           {num('workS', t(spec.kind === 'amrap' ? 'workout.clock.total' : isTapped(spec.kind) || spec.openWork ? 'workout.clock.cap' : 'workout.clock.work'), true)}
           {!isTapped(spec.kind) && spec.kind !== 'emom' && num('restS', t('workout.clock.rest'), true)}

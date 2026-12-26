@@ -8640,6 +8640,7 @@
     }
   },
   "tr17": {
+    "pickPlan": "Select a plan",
     "weekAdjust": "Adjust week",
     "devEyebrow": "Develop",
     "devTitle": "Your training",

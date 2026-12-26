@@ -38,6 +38,9 @@ import { pick } from '@/i18n/pick'
 import type { Phase } from '@/domain/trainingTypes'
 import type { PerformanceDimension } from '@/types/domain'
 import { localDay } from '@/domain/diary'
+import { PhotoTile } from '@/components/ui/PhotoHero'
+import { motivFuer } from '@/data/motive'
+import { PlanWays } from './design17'
 
 /**
  * Trainingsplan, Vorschau (docs/training-engine.md). Nur mit Bau-Schalter.
@@ -122,7 +125,19 @@ export function PlanPreviewScreen() {
   // Ausserhalb der Entwicklervorschau bleibt ein gesperrtes Tor auch über die Adresse gesperrt.
   if (mode !== 'preview' && family && !gate.open) return <Navigate to={`/plan/pruefung${query}`} replace />
   const discipline = disciplineById(profile.disciplineId)
-  if (!family || !plan) return <EmptyState title={t('plan.title')} body={discipline ? t('plan.unsupported') : t('plan.noDiscipline')} />
+  // Ansicht 041: ohne berechenbaren Plan steht hier die Planwahl.
+  if (!family || !plan) return (
+    <div data-testid="plan-pick" className="lg:max-w-[640px]">
+      <ScreenHeader eyebrow={t('tr17.planningShort')} title={t('tr17.yourPlanTitle')} />
+      <div className="grid grid-cols-2 gap-3">
+        <PhotoTile to="/plan/programme" motiv={motivFuer({ bereich: 'strength', ansicht: 'kachel' })} title={t('tr17.strength')} />
+        <PhotoTile to="/plan/vorlagen" motiv={motivFuer({ sport: discipline?.id ?? null, ansicht: 'kachel' })} title={pick(discipline?.name, locale) ?? t('tr17.planLibrary')} />
+      </div>
+      <PlanWays className="mt-4" />
+      <p className="mt-3 text-[13px] text-ink-secondary">{t('tr17.calmHint')}</p>
+      <p className="mt-2 text-[13px] text-ink-secondary">{discipline ? t('plan.unsupported') : t('plan.noDiscipline')}</p>
+    </div>
+  )
 
   const testName = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
   return (

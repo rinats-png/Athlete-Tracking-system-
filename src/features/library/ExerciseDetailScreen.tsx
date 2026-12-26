@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { AlertTriangle, ExternalLink, Video } from 'lucide-react'
 import { EmptyState } from '@/components/ui/EmptyState'
-import { Row, RowThumb } from '@/components/ui/Row'
+import { Disclosure, IconTile, RowGroup, Row, RowThumb } from '@/components/ui/Row'
 import { barPathSuits } from '@/domain/barPath'
 import { planMode } from '@/domain/planMode'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -16,6 +16,10 @@ import { methodsForExercise } from '@/domain/builtInMethods'
 import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 import { SafetyNote } from './SafetyNote'
 import { isSafetyKind } from '@/domain/exerciseCaution'
+import { Dumbbell, ListOrdered, Plus, Repeat2 } from 'lucide-react'
+import { Button } from '@/components/ui/Button'
+import { Notice } from '@/components/ui/Notice'
+import { InfoCard } from '@/features/shared/InfoCard'
 
 /** Abschnitt direkt auf dem Grund, mit feiner Linie — keine Kartenwand. */
 function Section({ title, children, testId, className }: { title: string; children: ReactNode; testId?: string; className?: string }) {
@@ -59,7 +63,9 @@ export function ExerciseDetailScreen() {
 
   return (
     <div data-testid="exercise-detail">
-      <ScreenHeader eyebrow={t(`lib.cat.${e.category}`)} title={e.name} intro={e.section} />
+      <ScreenHeader eyebrow={[...new Set([e.equipment[0] ? t(`lib.eq.${e.equipment[0]}`) : t(`lib.cat.${e.category}`), t(`lib.cat.${e.category}`)])].join(' · ')} title={e.name} intro={e.section} />
+      <InfoCard title={t(`lib.complexity.${e.complexity}`)} icon={<Dumbbell aria-hidden />} className="mb-3">{e.patterns.map((p) => t(`lib.pattern.${p}`)).join(' · ')}</InfoCard>
+      <Notice className="mb-4">{t('tr17.exNote')}</Notice>
       {/* Ab 1024 px steht das Bild neben den Hinweisen. */}
       <div className={cn((img || cutout) && 'lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-start lg:gap-x-6')}>
       {(img || cutout) && (
@@ -95,19 +101,30 @@ export function ExerciseDetailScreen() {
       </div>
       </div>
 
-      <div className="grid gap-x-8 gap-y-2 lg:grid-cols-2">
-        <Section title={t('lib.execution')} testId="ex-steps">
+      <RowGroup title={t('tr17.preparation')} className="mb-3">
+          <Disclosure title={t('tr17.execution')} sub={t('tr17.stepByStep')} lead={<IconTile><ListOrdered aria-hidden /></IconTile>} testId="ex-steps">
             <ol className="space-y-3 text-[15px] leading-snug">
               {x.steps.map((s, i) => (
                 <li key={i} className="flex gap-3"><span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent-quiet text-[13px] font-bold text-accent-text tabular-nums">{i + 1}</span><span className="pt-1">{s}</span></li>
               ))}
             </ol>
             {x.cues && <p className="mt-3 text-[13px]"><span className="label-tag">{t('lib.cues')}</span><br />{x.cues}</p>}
-            {/* Winkel sind Technik, keine Dosis. */}
-            {/\d/.test(`${x.steps.join(' ')} ${x.cues ?? ''} ${x.errors ?? ''}`.replace(/\d[\d–-]*\s*°/g, '')) && <p className="mt-3 text-[12px] text-ink-secondary" data-testid="ex-dose-note">{t('lib.doseNote')}</p>}
             {x.errors && <p className="mt-3 text-[13px]"><span className="label-tag">{t('lib.errors')}</span><br />{x.errors}</p>}
-        </Section>
+        </Disclosure>
+          <Disclosure title={t('tr17.variants')} lead={<IconTile><Repeat2 aria-hidden /></IconTile>} testId="ex-variants">
+            <div className="space-y-2 text-[14px]">
+              <p><span className="label-tag">{t('lib.regression')}</span><br />{e.regressions.length ? e.regressions.map((r, i) => <span key={r}>{i > 0 && ' · '}{variant(r)}</span>) : '—'}</p>
+              <p><span className="label-tag">{t('lib.progression')}</span><br />{e.progressions.length ? e.progressions.map((r, i) => <span key={r}>{i > 0 && ' · '}{variant(r)}</span>) : '—'}</p>
+            </div>
+          </Disclosure>
+      </RowGroup>
+      {/* Winkel sind Technik, keine Dosis. */}
+      {/\d/.test(`${x.steps.join(' ')} ${x.cues ?? ''} ${x.errors ?? ''}`.replace(/\d[\d–-]*\s*°/g, '')) && <p className="-mt-1 mb-3 text-[12px] text-ink-secondary" data-testid="ex-dose-note">{t('lib.doseNote')}</p>}
+      <Button asChild variant="primary" size="lg" className="mb-4 w-full">
+        <Link to="/plan/frei/neu" state={{ add: e.id }} data-testid="ex-add-unit">{t('tr17.addToUnit')}<Plus size={18} aria-hidden /></Link>
+      </Button>
 
+      <div className="grid gap-x-8 gap-y-2 lg:grid-cols-2">
         <div className="space-y-2">
           <Section title={t('lib.muscles')}>
             <div className="space-y-2 text-[14px]"><p>{x.muscles}</p><p className="text-ink-secondary">{x.abilities}</p></div>
@@ -120,12 +137,6 @@ export function ExerciseDetailScreen() {
               <p className="mt-1 text-[12px] text-ink-secondary">{t('lib.patterns')}: {e.patterns.map((p) => t(`lib.pattern.${p}`)).join(', ')}</p>
           </Section>
 
-          <Section title={t('lib.variants')} testId="ex-variants">
-            <div className="space-y-2 text-[14px]">
-              <p><span className="label-tag">{t('lib.regression')}</span><br />{e.regressions.length ? e.regressions.map((r, i) => <span key={r}>{i > 0 && ' · '}{variant(r)}</span>) : '—'}</p>
-              <p><span className="label-tag">{t('lib.progression')}</span><br />{e.progressions.length ? e.progressions.map((r, i) => <span key={r}>{i > 0 && ' · '}{variant(r)}</span>) : '—'}</p>
-            </div>
-          </Section>
         </div>
       </div>
 

@@ -26,6 +26,9 @@ import { weekPlanMethods } from '@/domain/builtInMethods'
 import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
 import { safetyIdOfBlock } from '@/domain/exerciseCaution'
+import { ArrowRight, PenLine } from 'lucide-react'
+import { Button } from '@/components/ui/Button'
+import { FieldCard, SelectFieldCard, TextFieldCard, fieldInput } from '@/components/ui/FieldCard'
 
 /**
  * Eigener Plan (Trainingsbereich Etappe 4): Name, Länge, Phase, dann Einheiten
@@ -141,22 +144,27 @@ export function OwnPlanScreen() {
   }
 
   if (!block) {
+    const stepper = 'inline-grid size-11 shrink-0 place-items-center rounded-full text-[20px] text-ink disabled:opacity-40'
     return (
-      <div data-testid="own-create">
-        <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('own.title')} intro={t('own.intro')} />
-        <Panel>
-          <div className="space-y-4 px-4 py-4">
-            <label className="block text-[13px]"><span className="label-tag">{t('own.name')}</span><input value={name} maxLength={60} onChange={(e) => setName(e.target.value)} data-testid="own-name" className={field} /></label>
-            <label className="block text-[13px]"><span className="label-tag">{t('own.weeks')}</span><CheckedNumberInput whole required min={1} max={26} value={weeks} onValue={setWeeks} data-testid="own-weeks" className={field} /></label>
-            <label className="block text-[13px]"><span className="label-tag">{t('plan.phase.label')}</span>
-              <select value={phase} onChange={(e) => setPhase(e.target.value as Phase)} data-testid="own-phase" className={field}>{PHASES.map((p) => <option key={p} value={p}>{t(`plan.phase.${p}`)}</option>)}</select>
-            </label>
-            <label className="block text-[13px]"><span className="label-tag">{t('tpl.fit.start')}</span><input type="date" value={start} onChange={(e) => setStart(e.target.value)} data-testid="own-start" className={field} /></label>
-            <button type="button" data-testid="own-create-button" disabled={!name.trim() || !isWhole(weeks)} onClick={() => isWhole(weeks) && saveTrainingBlock(createOwnBlock({ id: newId(), name, family: familyOfDiscipline(data.profile.disciplineId), disciplineId: data.profile.disciplineId, phase, weeks, startDay: start, now: new Date().toISOString() }))} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">
-              {t('own.create')}
-            </button>
+      <div data-testid="own-create" className="lg:max-w-[640px]">
+        <ScreenHeader eyebrow={t('tr17.planEyebrow')} title={t('tr17.ownTitle')} intro={t('own.intro')} />
+        <div className="space-y-3">
+          <TextFieldCard label={t('tr17.nameLabel')} placeholder={t('tr17.namePh')} value={name} maxLength={60} onChange={(e) => setName(e.target.value)} data-testid="own-name" after={<PenLine size={17} aria-hidden className="shrink-0 text-ink-secondary" />} />
+          <div className="grid grid-cols-2 gap-3 max-[359px]:grid-cols-1">
+            <FieldCard label={t('tr17.weeks')} htmlFor="own-weeks"
+              before={<button type="button" className={stepper} aria-label={t('tr17.fewer')} disabled={!isWhole(weeks) || weeks <= 1} onClick={() => isWhole(weeks) && setWeeks(weeks - 1)}>−</button>}
+              after={<button type="button" className={stepper} aria-label={t('tr17.more')} disabled={!isWhole(weeks) || weeks >= 26} onClick={() => isWhole(weeks) && setWeeks(weeks + 1)}>+</button>}>
+              <CheckedNumberInput id="own-weeks" whole required min={1} max={26} value={weeks} onValue={setWeeks} data-testid="own-weeks" className={cn(fieldInput, 'text-center')} />
+            </FieldCard>
+            <TextFieldCard label={t('tr17.start')} type="date" value={start} onChange={(e) => setStart(e.target.value)} data-testid="own-start" />
           </div>
-        </Panel>
+          <SelectFieldCard label={t('plan.phase.label')} value={phase} onChange={(e) => setPhase(e.target.value as Phase)} data-testid="own-phase">
+            {PHASES.map((p) => <option key={p} value={p}>{t(`plan.phase.${p}`)}</option>)}
+          </SelectFieldCard>
+          <Button type="button" variant="primary" size="lg" className="w-full" data-testid="own-create-button" disabled={!name.trim() || !isWhole(weeks)} onClick={() => isWhole(weeks) && saveTrainingBlock(createOwnBlock({ id: newId(), name, family: familyOfDiscipline(data.profile.disciplineId), disciplineId: data.profile.disciplineId, phase, weeks, startDay: start, now: new Date().toISOString() }))}>
+            {t('own.create')}<ArrowRight size={18} aria-hidden />
+          </Button>
+        </div>
         <Panel className="mt-4">
           <div className="px-4 py-4"><PlanImportButton onImported={setImported} /></div>
         </Panel>

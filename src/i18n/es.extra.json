@@ -8640,6 +8640,7 @@
     }
   },
   "tr17": {
+    "pickPlan": "Seleccionar un plan",
     "weekAdjust": "Ajustar semana",
     "devEyebrow": "Desarrollo",
     "devTitle": "Tu entrenamiento",

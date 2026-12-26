@@ -17,6 +17,11 @@ import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
 import { formatDate } from '@/lib/format'
 import { localDay } from '@/domain/diary'
+import { ArrowRight, LineChart } from 'lucide-react'
+import { Button } from '@/components/ui/Button'
+import { RowGroup } from '@/components/ui/Row'
+import { InfoCard } from '@/features/shared/InfoCard'
+import { TestValueRow } from '@/features/shared/TestRows'
 
 /** Langzeitentwicklung (Trainingsbereich Etappe 14): Blöcke nebeneinander, Beständigkeit je Woche. Keine Prognose. */
 export function DevelopmentScreen() {
@@ -27,7 +32,24 @@ export function DevelopmentScreen() {
   const dev = useMemo(() => developmentOf(trainingBlocks, data.results, today, ratingContextOf(data.profile)), [trainingBlocks, data.results, today, data.profile])
 
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
-  if (trainingBlocks.length === 0) return <EmptyState title={t('dev.title')} body={t('dev.none')} action={<Link to="/plan/waehlen" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('planHub.empty.cta')}</Link>} />
+  if (trainingBlocks.length === 0) {
+    // Ansicht 036: Hinweis, ein Weg, die letzten Messungen je Test.
+    const latest = [...new Map([...data.results].sort((a, b) => a.performedAt.localeCompare(b.performedAt)).map((r) => [r.testSlug, r])).values()].sort((a, b) => b.performedAt.localeCompare(a.performedAt)).slice(0, 3)
+    return (
+      <div data-testid="dev-empty" className="lg:max-w-[640px]">
+        <ScreenHeader eyebrow={t('tr17.planEyebrow')} title={t('dev.title')} />
+        <InfoCard title={t('tr17.noBlock')} icon={<LineChart aria-hidden />}>{t('tr17.noBlockBody')}</InfoCard>
+        <Button asChild variant="primary" size="lg" className="mt-3 w-full">
+          <Link to="/plan/waehlen">{t('tr17.pickPlan')}<ArrowRight size={18} aria-hidden /></Link>
+        </Button>
+        {latest.length > 0 && (
+          <RowGroup title={t('tr17.yourMeasures')} className="mt-5">
+            {latest.map((r) => <TestValueRow key={r.id} slug={r.testSlug} result={r} />)}
+          </RowGroup>
+        )}
+      </div>
+    )
+  }
   const max = Math.max(1, ...dev.weeks.map((w) => w.done))
   const testName = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
 

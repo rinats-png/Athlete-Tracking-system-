@@ -46,25 +46,29 @@ export function ExerciseLibraryScreen() {
     setMessage(null)
   }
 
-  return (
-    <div data-testid="exercise-library">
-      <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('exlib.title')} intro={t('exlib.intro')} />
-      <SegmentedControl
-        className="mb-4"
+  const tabs = (
+    <SegmentedControl
+        className="mb-3 !w-full"
         label={t('exlib.title')}
         value={tab}
         onChange={setTab}
         options={[
           { value: 'db', label: t('lib.tabDb', { n: exercises?.length ?? 132 }) },
-          { value: 'mine', label: t('lib.tabMine') },
+          { value: 'mine', label: t('tr17.ownTab') },
         ]}
       />
+  )
+
+  return (
+    <div data-testid="exercise-library">
+      <ScreenHeader eyebrow={t('tr17.train')} title={t('tr17.exLibrary')} intro={t('exlib.intro')} />
       {tab === 'db' ? (
         <>
-          {exercises ? <ExerciseDatabase exercises={exercises} /> : <p className="text-[14px] text-ink-secondary" data-testid="lib-loading">{t('lib.loading')}</p>}
+          {exercises ? <ExerciseDatabase exercises={exercises} tabs={tabs} /> : <p className="text-[14px] text-ink-secondary" data-testid="lib-loading">{t('lib.loading')}</p>}
         </>
       ) : (
       <>
+      {tabs}
 
       <Panel className="mb-4" data-testid="exlib-add">
         <PanelHeader title={t('exlib.addTitle')} />
