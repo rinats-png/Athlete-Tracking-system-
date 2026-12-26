@@ -1030,7 +1030,10 @@
       "voiceHint": "Die Frauen- und die Männerstimme sind in die App eingebaut und klingen auf jedem Gerät gleich. Was sie nicht abdecken, spricht die Stimme des Geräts.",
       "rest": "Satzpause",
       "restOff": "Keine Pausenuhr",
-      "restHint": "Gilt, wo die Einheit keine eigene Pause nennt. Nur auf diesem Gerät."
+      "restHint": "Gilt, wo die Einheit keine eigene Pause nennt. Nur auf diesem Gerät.",
+      "sound": "Signaltöne",
+      "soundHint": "Gilt auch für das Ende eines Zeittests. Vibration und Anzeige bleiben.",
+      "animations": "Animationen"
     }
   },
   "assessments": {

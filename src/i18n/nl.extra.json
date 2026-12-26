@@ -1030,7 +1030,10 @@
       "voiceHint": "De vrouwen- en mannenstem zijn in de app ingebouwd en klinken op elk apparaat hetzelfde. Wat ze niet dekken, spreekt de stem van het apparaat uit.",
       "rest": "Rust tussen sets",
       "restOff": "Geen rusttimer",
-      "restHint": "Geldt als de training zelf geen rust aangeeft. Alleen op dit apparaat."
+      "restHint": "Geldt als de training zelf geen rust aangeeft. Alleen op dit apparaat.",
+      "sound": "Signaaltonen",
+      "soundHint": "Geldt ook voor het einde van een tijdtest. Trillen en weergave blijven.",
+      "animations": "Animaties"
     }
   },
   "assessments": {

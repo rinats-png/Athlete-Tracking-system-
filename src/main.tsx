@@ -7,6 +7,7 @@ import './lib/zodOhneEval'
 import { initWhatsNew } from './features/whatsNew/whatsNewState'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { applyAnimations } from '@/lib/animations'
 // Schriften lokal gebündelt statt von Google Fonts geladen.
 // Eine PWA, die in der Halle offline laufen soll, darf ihre Typografie nicht
 // von einem fremden Server holen — und ein externer Aufruf beim Start ist
@@ -63,6 +64,7 @@ try {
 }
 
 void Promise.all([i18nReady, deleted, beispiel, trainer ? ladeCoachStart() : null]).then(() => {
+  applyAnimations()
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <ThemeProvider>

@@ -1030,7 +1030,10 @@
       "voiceHint": "Kvinde- og mandsstemmen er indbygget i appen og lyder ens på alle enheder. Det, de ikke dækker, læses op af enhedens stemme.",
       "rest": "Pause mellem sæt",
       "restOff": "Intet pauseur",
-      "restHint": "Gælder, hvor træningen ikke selv angiver en pause. Kun på denne enhed."
+      "restHint": "Gælder, hvor træningen ikke selv angiver en pause. Kun på denne enhed.",
+      "sound": "Signaltoner",
+      "soundHint": "Gælder også for slutningen af en tidstest. Vibration og visning bevares.",
+      "animations": "Animationer"
     }
   },
   "assessments": {

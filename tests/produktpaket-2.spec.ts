@@ -374,3 +374,64 @@ test.describe('K11: Import', () => {
     expect((await activitiesOf(page)).map((a) => a.name).sort()).toEqual(['Uhr', 'Zweiter'])
   })
 })
+
+test.describe('K12: Ton, Bewegung, ohne Netz', () => {
+  test('K12.1: bei reduzierter Bewegung läuft keine Feieranimation; der Schalter wirkt genauso', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await openGuest(page)
+    await mutate(page, (data, rs) => { data.athletes[0].results = rs }, [result('a', 'sprint_30m', '2026-01-01', 4.6, 'light_gate')])
+    await page.goto('/ergebnis/a', { waitUntil: 'domcontentloaded' })
+    const core = page.getByTestId('result-core')
+    await expect(core).toHaveClass(/k-feier/)
+    expect(await core.evaluate((e) => getComputedStyle(e).animationName)).toBe('none')
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    expect(await core.evaluate((e) => getComputedStyle(e).animationName)).toBe('k-feier')
+    await page.evaluate(() => localStorage.setItem('kydon.anim', 'off'))
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    expect(await core.evaluate((e) => getComputedStyle(e).animationName)).toBe('none')
+  })
+
+  test.describe('Training', () => {
+    test.skip(!['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? ''), 'Trainingsbereich in diesem Bau aus')
+
+    test('K12.2: stumm geschaltet ertönt nichts, die Pausenzeit bleibt sichtbar', async ({ page }) => {
+      await page.addInitScript(() => {
+        const w = window as unknown as { __toene: number }
+        w.__toene = 0
+        const count = (proto: { start: (...a: never[]) => void }) => {
+          const start = proto.start
+          proto.start = function (this: unknown, ...a: never[]) {
+            w.__toene++
+            return start.apply(this as never, a)
+          }
+        }
+        count(OscillatorNode.prototype as never)
+        count(AudioBufferSourceNode.prototype as never)
+        window.speechSynthesis.speak = (u) => { if (u.text) w.__toene++ }
+      })
+      await page.clock.install()
+      await openDemo(page)
+      await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+      await page.evaluate(() => { localStorage.setItem('kydon.workout.sound', 'off'); localStorage.setItem('kydon.workout.voice', 'off') })
+      await freeExercise(page, 'EX_KB_082_GOBLET_SQUAT', 'Goblet')
+      await page.getByTestId('setlog-focus-reps').fill('8')
+      await page.getByTestId('setlog-done-set').click()
+      await expect(page.getByTestId('rest-clock')).toHaveText(/\d:\d\d/)
+      await page.clock.fastForward(600_000)
+      await page.clock.runFor(2000)
+      await expect(page.getByTestId('setlog-rest-over').or(page.getByTestId('setlog-rest'))).toBeVisible()
+      expect(await page.evaluate(() => (window as unknown as { __toene: number }).__toene)).toBe(0)
+    })
+
+    test('K12.3: ohne Netz und ohne Video bleiben Text und Satzprotokoll nutzbar', async ({ page, context }) => {
+      await page.route(/\.(mp4|webm|webp|jpg|jpeg|png|mp3|m4a|ogg)(\?.*)?$/, (r) => r.abort())
+      await openDemo(page)
+      await freeExercise(page, 'EX_KB_082_GOBLET_SQUAT', 'Goblet')
+      await context.setOffline(true)
+      await expect(page.getByTestId('setlog-focus-name')).toContainText('Goblet')
+      await page.getByTestId('setlog-focus-reps').fill('8')
+      await page.getByTestId('setlog-done-set').click()
+      await expect(page.getByTestId('setlog-count')).toHaveText('1')
+    })
+  })
+})

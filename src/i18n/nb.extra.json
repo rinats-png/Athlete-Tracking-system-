@@ -1030,7 +1030,10 @@
       "voiceHint": "Kvinne- og mannsstemmen er bygget inn i appen og høres likt ut på alle enheter. Det de ikke dekker, leses opp av enhetens stemme.",
       "rest": "Pause mellom sett",
       "restOff": "Ingen pauseklokke",
-      "restHint": "Gjelder der økten ikke selv angir en pause. Bare på denne enheten."
+      "restHint": "Gjelder der økten ikke selv angir en pause. Bare på denne enheten.",
+      "sound": "Signaltoner",
+      "soundHint": "Gjelder også slutten på en tidstest. Vibrasjon og visning beholdes.",
+      "animations": "Animasjoner"
     }
   },
   "assessments": {

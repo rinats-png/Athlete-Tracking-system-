@@ -1030,7 +1030,10 @@
       "voiceHint": "Les voix féminine et masculine sont intégrées à l’app et sonnent pareil sur chaque appareil. Ce qu’elles ne couvrent pas est lu par la voix de l’appareil.",
       "rest": "Repos entre les séries",
       "restOff": "Sans minuteur de repos",
-      "restHint": "S’applique quand la séance n’indique pas son propre repos. Sur cet appareil seulement."
+      "restHint": "S’applique quand la séance n’indique pas son propre repos. Sur cet appareil seulement.",
+      "sound": "Bips sonores",
+      "soundHint": "Vaut aussi pour la fin d'un test chronométré. La vibration et l'affichage restent.",
+      "animations": "Animations"
     }
   },
   "assessments": {

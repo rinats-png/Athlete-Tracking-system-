@@ -1030,7 +1030,10 @@
       "voiceHint": "Kvinno- och mansrösten är inbyggda i appen och låter likadant på alla enheter. Det de inte täcker läses upp av enhetens röst.",
       "rest": "Vila mellan set",
       "restOff": "Ingen vilotimer",
-      "restHint": "Gäller när passet inte anger en egen vila. Bara på den här enheten."
+      "restHint": "Gäller när passet inte anger en egen vila. Bara på den här enheten.",
+      "sound": "Signaltoner",
+      "soundHint": "Gäller även slutet på ett tidtest. Vibration och visning finns kvar.",
+      "animations": "Animationer"
     }
   },
   "assessments": {

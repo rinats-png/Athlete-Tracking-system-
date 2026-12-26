@@ -1030,7 +1030,10 @@
       "voiceHint": "The female and male voices are built into the app and sound the same on every device. Anything they do not cover is spoken by the device voice.",
       "rest": "Rest between sets",
       "restOff": "No rest timer",
-      "restHint": "Applies where the session sets no rest of its own. This device only."
+      "restHint": "Applies where the session sets no rest of its own. This device only.",
+      "sound": "Signal tones",
+      "soundHint": "Also applies to the end of a timed test. Vibration and display stay on.",
+      "animations": "Animations"
     }
   },
   "assessments": {

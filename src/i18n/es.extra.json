@@ -1030,7 +1030,10 @@
       "voiceHint": "Las voces femenina y masculina están integradas en la app y suenan igual en cualquier dispositivo. Lo que no cubren lo dice la voz del dispositivo.",
       "rest": "Descanso entre series",
       "restOff": "Sin cronómetro de descanso",
-      "restHint": "Se aplica cuando la sesión no indica su propio descanso. Solo en este dispositivo."
+      "restHint": "Se aplica cuando la sesión no indica su propio descanso. Solo en este dispositivo.",
+      "sound": "Señales sonoras",
+      "soundHint": "También vale para el final de una prueba cronometrada. La vibración y la pantalla siguen.",
+      "animations": "Animaciones"
     }
   },
   "assessments": {
