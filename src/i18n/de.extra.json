@@ -5923,7 +5923,12 @@
         "up": "letzte 4 Wochen {{delta}} % über den 4 davor",
         "down": "letzte 4 Wochen {{delta}} % unter den 4 davor",
         "within_noise": "letzte 4 Wochen: kein erkennbarer Unterschied zu den 4 davor"
-      }
+      },
+      "reps": "Wiederholungen für den Rekord",
+      "exact": "Genau {{reps}}: {{kg}} kg · {{date}}",
+      "atLeast": "Mindestens {{reps}}: {{kg}} kg · {{date}}",
+      "exactNone": "Genau {{reps}}: noch kein Satz",
+      "atLeastNone": "Mindestens {{reps}}: noch kein Satz"
     },
     "week": {
       "title": "Diese Woche",

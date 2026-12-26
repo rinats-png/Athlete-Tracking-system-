@@ -204,3 +204,43 @@ test.describe('K08: Gerät und Ort beim Training', () => {
     expect(after.athletes[0].workouts).toEqual(before.athletes[0].workouts)
   })
 })
+
+const result = (id: string, testSlug: string, date: string, score: number, method: string | null, ageYears = 25) => ({
+  id, testSlug, performedAt: `${date}T09:00:00.000Z`, values: { durationSeconds: score }, metrics: {}, score, notes: '',
+  protocol: { version: null, method, tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
+  bodyWeightKg: 75, ageYears, sex: 'male', assessmentId: null, attempts: [], attemptSelection: null, createdAt: `${date}T09:00:00.000Z`,
+})
+
+test.describe('K09: persönliche Rekorde', () => {
+  test('K09.1: 120 kg × 4 und 110 kg × 3: genau 3 sind 110, mindestens 3 sind 120', async ({ page }) => {
+    await openGuest(page)
+    await mutate(page, (data) => {
+      const set = (weightKg: number, reps: number, kind?: string) => ({ id: `${weightKg}x${reps}`, reps, weightKg, rir: null, ...(kind ? { kind } : {}) })
+      const unit = (id: string, day: string, sets: unknown[]) => ({ id, day, title: id, exercises: [{ id: `${id}-1`, exerciseKey: 'back_squat', customName: '', sets }], durationMin: null, rpe: null, diarySessionId: null, note: '', createdAt: `${day}T10:00:00.000Z`, updatedAt: `${day}T10:00:00.000Z` })
+      data.athletes[0].workouts = [unit('a', '2026-03-02', [set(140, 3, 'warmup'), set(120, 4)]), unit('b', '2026-04-07', [set(110, 3)])]
+    })
+    await page.goto('/training', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('best-reps').selectOption('3')
+    await expect(page.getByTestId('best-exact-back_squat')).toContainText('110 kg · 07. Apr. 2026')
+    await expect(page.getByTestId('best-atLeast-back_squat')).toContainText('120 kg · 02. März 2026')
+    await page.getByTestId('best-atLeast-back_squat').click()
+    await expect(page.getByRole('button', { name: 'Speichern' })).toBeVisible()
+  })
+
+  test('K09.2: Handzeit und Lichtschranke bleiben getrennte Reihen', async ({ page }) => {
+    await openGuest(page)
+    await mutate(page, (data, rs) => { data.athletes[0].results = rs }, [result('a', 'sprint_30m', '2026-01-01', 4.2, 'hand_stopwatch'), result('b', 'sprint_30m', '2026-02-01', 4.5, 'light_gate')])
+    await page.goto('/ergebnis/b', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('development')).toHaveAttribute('data-stage', 'first')
+    await expect(page.getByTestId('development-count')).toContainText('anders gemessen: 1')
+  })
+
+  test('K09.3: ohne passende Norm steht die eigene Veränderung da, kein Perzentil', async ({ page }) => {
+    await openGuest(page)
+    await mutate(page, (data, rs) => { data.athletes[0].results = rs }, [result('a', 'sprint_30m', '2026-01-01', 5.6, 'light_gate', 8), result('b', 'sprint_30m', '2026-02-01', 5.2, 'light_gate', 8)])
+    await page.goto('/ergebnis/b', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('development')).toContainText('0,4')
+    await expect(page.getByTestId('result-range')).toHaveCount(0)
+    await expect(page.locator('main')).not.toContainText(/Perzentil\s*\d|\d+\.\s*Perzentil/)
+  })
+})

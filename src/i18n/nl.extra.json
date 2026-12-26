@@ -5923,7 +5923,12 @@
         "up": "laatste 4 weken {{delta}} % boven de 4 ervoor",
         "down": "laatste 4 weken {{delta}} % onder de 4 ervoor",
         "within_noise": "laatste 4 weken: geen herkenbaar verschil met de 4 ervoor"
-      }
+      },
+      "reps": "Herhalingen voor het record",
+      "exact": "Precies {{reps}}: {{kg}} kg · {{date}}",
+      "atLeast": "Minstens {{reps}}: {{kg}} kg · {{date}}",
+      "exactNone": "Precies {{reps}}: nog geen set",
+      "atLeastNone": "Minstens {{reps}}: nog geen set"
     },
     "week": {
       "title": "Deze week",

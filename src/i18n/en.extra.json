@@ -5923,7 +5923,12 @@
         "up": "last 4 weeks {{delta}} % above the 4 before",
         "down": "last 4 weeks {{delta}} % below the 4 before",
         "within_noise": "last 4 weeks: no detectable difference from the 4 before"
-      }
+      },
+      "reps": "Reps for the record",
+      "exact": "Exactly {{reps}}: {{kg}} kg · {{date}}",
+      "atLeast": "At least {{reps}}: {{kg}} kg · {{date}}",
+      "exactNone": "Exactly {{reps}}: no set yet",
+      "atLeastNone": "At least {{reps}}: no set yet"
     },
     "week": {
       "title": "This week",

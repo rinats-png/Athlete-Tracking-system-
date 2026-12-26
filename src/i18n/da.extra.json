@@ -5923,7 +5923,12 @@
         "up": "seneste 4 uger {{delta}} % over de 4 før",
         "down": "seneste 4 uger {{delta}} % under de 4 før",
         "within_noise": "seneste 4 uger: ingen påviselig forskel til de 4 før"
-      }
+      },
+      "reps": "Gentagelser til rekorden",
+      "exact": "Præcis {{reps}}: {{kg}} kg · {{date}}",
+      "atLeast": "Mindst {{reps}}: {{kg}} kg · {{date}}",
+      "exactNone": "Præcis {{reps}}: intet sæt endnu",
+      "atLeastNone": "Mindst {{reps}}: intet sæt endnu"
     },
     "week": {
       "title": "Denne uge",

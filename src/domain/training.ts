@@ -123,6 +123,36 @@ export function e1rmHistory(workouts: StoredWorkout[], exerciseKey: string): Tre
     .filter((p): p is TrendPoint => p.value != null)
 }
 
+export interface RepRecord {
+  weightKg: number
+  reps: number
+  day: string
+  workoutId: string
+}
+
+/**
+ * Rekord nach Wiederholungen (K09): die schwerste Last bei genau `reps` und bei
+ * mindestens `reps` Wiederholungen, ohne Aufwärmsätze. Gemessen, nicht
+ * geschätzt; bei gleicher Last zählt das frühere Datum.
+ */
+export function repRecords(workouts: StoredWorkout[], exerciseKey: string, customName: string, reps: number): { exact: RepRecord | null; atLeast: RepRecord | null } {
+  let exact: RepRecord | null = null
+  let atLeast: RepRecord | null = null
+  const better = (a: RepRecord, b: RepRecord | null) => !b || a.weightKg > b.weightKg || (a.weightKg === b.weightKg && a.day < b.day)
+  for (const w of workouts) {
+    for (const ex of w.exercises) {
+      if (ex.exerciseKey !== exerciseKey || (exerciseKey === 'custom' && ex.customName !== customName)) continue
+      for (const set of ex.sets.filter(hasLoad)) {
+        if (set.reps! < reps) continue
+        const hit = { weightKg: set.weightKg!, reps: set.reps!, day: w.day, workoutId: w.id }
+        if (better(hit, atLeast)) atLeast = hit
+        if (set.reps === reps && better(hit, exact)) exact = hit
+      }
+    }
+  }
+  return { exact, atLeast }
+}
+
 /** Beruht der Bestwert nur auf Sätzen ohne Angabe der Reserve? Dann ist mit 0 gerechnet. */
 export function bestWithoutReserve(sets: Pick<StoredWorkoutSet, 'weightKg' | 'reps' | 'rir'>[], best: number): boolean {
   return sets.filter((s) => e1rm(s) === best).every((s) => s.rir == null)

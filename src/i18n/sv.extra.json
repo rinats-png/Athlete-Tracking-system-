@@ -5923,7 +5923,12 @@
         "up": "senaste 4 veckorna {{delta}} % över de 4 innan",
         "down": "senaste 4 veckorna {{delta}} % under de 4 innan",
         "within_noise": "senaste 4 veckorna: ingen urskiljbar skillnad mot de 4 innan"
-      }
+      },
+      "reps": "Repetitioner för rekordet",
+      "exact": "Exakt {{reps}}: {{kg}} kg · {{date}}",
+      "atLeast": "Minst {{reps}}: {{kg}} kg · {{date}}",
+      "exactNone": "Exakt {{reps}}: inget set ännu",
+      "atLeastNone": "Minst {{reps}}: inget set ännu"
     },
     "week": {
       "title": "Den här veckan",
