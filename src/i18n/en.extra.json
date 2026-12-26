@@ -5743,7 +5743,11 @@
       "local": "Saved on this device",
       "confirmed": "Confirmed in your account",
       "last": "Last confirmation: {{date}}",
-      "open": "View sync"
+      "open": "View sync",
+      "confirmedPartly": "Confirmed in your account, excluding health details",
+      "now": "Sync now",
+      "retry": "Try again",
+      "failed": "Sync did not succeed. The session stays on this device."
     }
   },
   "search": {

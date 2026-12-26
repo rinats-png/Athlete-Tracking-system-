@@ -5743,7 +5743,11 @@
       "local": "Lagret på denne enheten",
       "confirmed": "Bekreftet på kontoen din",
       "last": "Siste bekreftelse: {{date}}",
-      "open": "Se synkronisering"
+      "open": "Se synkronisering",
+      "confirmedPartly": "Bekreftet på kontoen din, uten helseopplysninger",
+      "now": "Synkroniser nå",
+      "retry": "Prøv igjen",
+      "failed": "Synkroniseringen mislyktes. Økten blir værende på denne enheten."
     }
   },
   "search": {

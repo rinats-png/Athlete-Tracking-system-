@@ -102,6 +102,17 @@ export function activeProducts(entitlements: readonly Entitlement[], now: Date =
 }
 
 /**
+ * Darf das Gerät «kostenlos» sagen? Nur, wenn es den Tarif je gelesen hat und
+ * beim letzten Lesen nichts Bezahltes mehr lief. Sonst hiesse ein langer
+ * Aufenthalt ohne Netz für Zahlende «kostenlos».
+ */
+export function freeConfirmed(entitlements: readonly Entitlement[], checkedAt: string | null): boolean {
+  const read = checkedAt ? Date.parse(checkedAt) : Number.NaN
+  if (!Number.isFinite(read)) return false
+  return !entitlements.some((e) => (e.status === 'active' || e.status === 'trialing' || e.status === 'past_due') && (!e.currentPeriodEnd || Date.parse(e.currentPeriodEnd) > read))
+}
+
+/**
  * Ob der Bezahlweg auf diesem Gerät scharf ist.
  *
  * Der Bau entscheidet (`VITE_BILLING=on`). Der Schalter im Gerätespeicher

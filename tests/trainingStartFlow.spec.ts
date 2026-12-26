@@ -398,6 +398,13 @@ test.describe('Training starten: Bildschirme', () => {
     await page.goto(url, { waitUntil: 'domcontentloaded' })
     await page.getByTestId('start-sheet-target').fill('4:30')
     await expect(page.getByTestId('start-sheet-pacekind-guide')).toHaveAttribute('aria-checked', 'true')
+    // Auswahlgruppe: die Pfeiltasten wandern und wählen.
+    await page.getByTestId('start-sheet-pacekind-guide').focus()
+    await page.keyboard.press('ArrowRight')
+    await expect(page.getByTestId('start-sheet-pacekind-cap')).toBeFocused()
+    await expect(page.getByTestId('start-sheet-pacekind-cap')).toHaveAttribute('aria-checked', 'true')
+    await page.keyboard.press('ArrowLeft')
+    await expect(page.getByTestId('start-sheet-pacekind-guide')).toBeFocused()
     await page.getByTestId('start-sheet-pacekind-range').click()
     await expect(page.getByTestId('start-sheet-go')).toBeDisabled()
     await page.getByTestId('start-sheet-pace-slow').fill('5:00')

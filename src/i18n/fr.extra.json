@@ -5743,7 +5743,11 @@
       "local": "Enregistré sur cet appareil",
       "confirmed": "Confirmé dans ton compte",
       "last": "Dernière confirmation : {{date}}",
-      "open": "Voir la synchronisation"
+      "open": "Voir la synchronisation",
+      "confirmedPartly": "Confirmé dans ton compte, sans les données de santé",
+      "now": "Synchroniser maintenant",
+      "retry": "Réessayer",
+      "failed": "La synchronisation a échoué. La séance reste sur cet appareil."
     }
   },
   "search": {

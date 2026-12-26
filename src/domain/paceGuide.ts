@@ -39,3 +39,33 @@ export function paceHint(limit: PaceLimit | null, actualS: number | null, reliab
   const slowest = limit.kind === 'floor' ? limit.paceS : limit.kind === 'range' ? (limit.slowS ?? null) : null
   return slowest != null && actualS > slowest + PACE_SLACK_S ? 'faster' : null
 }
+
+/** Fenster für das jetzige Tempo und Alter, ab dem die letzte Messung nichts mehr sagt (eigene Festlegungen). */
+export const PACE_WINDOW_S = 30
+export const PACE_STALE_S = 8
+const WINDOW_MIN_M = 20
+
+/** Eine Messung: Zeit der Einheit (s ohne Pausen) und Gesamtstrecke (m) zu dieser Zeit. */
+export interface PaceSample {
+  t: number
+  m: number
+}
+
+/** Neue Messung anhängen; aufgehoben wird nur, was für das Fenster noch gebraucht wird. */
+export function addSample(samples: readonly PaceSample[], next: PaceSample): PaceSample[] {
+  const from = samples.filter((s) => next.t - s.t >= PACE_WINDOW_S).length - 1
+  return [...samples.slice(Math.max(0, from)), next]
+}
+
+/**
+ * Jetziges Tempo in s/km aus den letzten rund 30 s — nicht der Schnitt seit dem
+ * Start. `null`, wenn die letzte Messung zu alt ist oder zu wenig Weg darin
+ * liegt: ohne neue Punkte wüchse nur die Zeit.
+ */
+export function currentPace(samples: readonly PaceSample[], nowS: number): number | null {
+  const last = samples.at(-1)
+  if (!last || nowS - last.t > PACE_STALE_S) return null
+  const base = [...samples].reverse().find((s) => last.t - s.t >= PACE_WINDOW_S) ?? samples[0]
+  const meters = last.m - base.m
+  return meters >= WINDOW_MIN_M ? ((last.t - base.t) / meters) * 1000 : null
+}

@@ -5743,7 +5743,11 @@
       "local": "Gemt på denne enhed",
       "confirmed": "Bekræftet på din konto",
       "last": "Seneste bekræftelse: {{date}}",
-      "open": "Se synkronisering"
+      "open": "Se synkronisering",
+      "confirmedPartly": "Bekræftet på din konto, uden helbredsoplysninger",
+      "now": "Synkroniser nu",
+      "retry": "Prøv igen",
+      "failed": "Synkroniseringen lykkedes ikke. Træningen bliver på denne enhed."
     }
   },
   "search": {

@@ -5743,7 +5743,11 @@
       "local": "Auf diesem Gerät gespeichert",
       "confirmed": "Im Konto bestätigt",
       "last": "Letzte Bestätigung: {{date}}",
-      "open": "Abgleich ansehen"
+      "open": "Abgleich ansehen",
+      "confirmedPartly": "Im Konto bestätigt, ohne Gesundheitsangaben",
+      "now": "Jetzt abgleichen",
+      "retry": "Erneut versuchen",
+      "failed": "Abgleich nicht gelungen. Die Einheit bleibt auf diesem Gerät."
     }
   },
   "search": {

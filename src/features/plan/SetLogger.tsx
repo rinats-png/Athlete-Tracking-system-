@@ -400,8 +400,18 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
 
   useEffect(() => {
     if (!restOver) return
-    const id = setTimeout(() => setRestOver(false), 8000)
-    return () => clearTimeout(id)
+    // Die acht Sekunden zählen erst, wenn jemand hinsehen kann.
+    let id: number | undefined
+    const seen = () => {
+      clearTimeout(id)
+      if (document.visibilityState !== 'hidden') id = window.setTimeout(() => setRestOver(false), 8000)
+    }
+    seen()
+    document.addEventListener('visibilitychange', seen)
+    return () => {
+      clearTimeout(id)
+      document.removeEventListener('visibilitychange', seen)
+    }
   }, [restOver])
 
   // «Rückgängig» steht sechs Sekunden, dann ist der Satz endgültig weg.
@@ -862,8 +872,11 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
           />
         )
       })()}
-      {restOver && restEnd == null && createPortal(
-        <p role="status" data-testid="setlog-rest-over" className="pointer-events-none fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-[75] mx-auto w-fit rounded-pill border border-accent bg-surface px-4 py-2 text-[15px] font-semibold text-ink shadow-lg">{t('workout.rest.over')}</p>,
+      {/* Der Ansagebereich steht immer: ein erst mit dem Text eingehängter wird oft nicht vorgelesen. */}
+      {createPortal(
+        <div role="status" data-testid="setlog-rest-live" className="pointer-events-none fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-[75] mx-auto w-fit">
+          {restOver && restEnd == null && <p data-testid="setlog-rest-over" className="rounded-pill border border-accent bg-surface px-4 py-2 text-[15px] font-semibold text-ink shadow-lg">{t('workout.rest.over')}</p>}
+        </div>,
         document.body,
       )}
       {restEnd != null && <RestRing leftS={restLeft} totalS={restTotal} next={focus ? `${focus.name} · ${t('workout.focus.set', { n: focus.n + 1, of: focus.of })}${focus.summary ? ` · ${focus.summary}` : ''}` : null} nextImage={focus ? focus.image : null} elapsedS={elapsedS} onAdjust={(d) => setRestEnd((e) => (e == null ? e : Math.max(Date.now() + 1000, e + d * 1000)))} onSkip={(e) => { if (!isSecondTap(e, confirmedAt.current)) setRestEnd(null) }} />}

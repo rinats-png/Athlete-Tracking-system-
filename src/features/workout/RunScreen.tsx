@@ -6,7 +6,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Flag, Pause, Play, X } from 'lucide-react'
 import { advanceRun, finishSegmentByHand, formatPace, lapRun, normalizeIntervals, paceSPerKm, RUN_LIMITS, startRun, tickRun, type RunIntervalSpec, type RunState } from '@/domain/runTrack'
-import { PACE_MIN_M, paceHint, paceLimit, type PaceLimit } from '@/domain/paceGuide'
+import { PACE_MIN_M, paceHint, paceLimit, type PaceLimit, addSample, currentPace, type PaceSample } from '@/domain/paceGuide'
 import { segmentTargetS } from '@/domain/targetPace'
 import { measuredMinutes, workoutElapsedS } from '@/domain/activeWorkout'
 import { safeBack } from '@/domain/sessionStart'
@@ -121,6 +121,8 @@ export function RunScreen() {
   const [locked, setLocked] = useState(false)
   const [sub, setSub] = useState<'pace' | 'distance'>('pace')
   const prev = useRef<RunState | null>(null)
+  // Messpunkte für das jetzige Tempo; je Abschnitt und nach einer Pause von vorn.
+  const samples = useRef<{ part: string; list: PaceSample[] }>({ part: '', list: [] })
 
   // Standort beobachten, solange die Einheit läuft.
   useEffect(() => {
@@ -136,6 +138,11 @@ export function RunScreen() {
         const t = workoutElapsedS(cur, Date.now())
         const next = advanceRun(d.run, { t, lat: pos.coords.latitude, lon: pos.coords.longitude, accuracyM: pos.coords.accuracy }, d.intervals)
         setGps(pos.coords.accuracy <= 30 ? 'ok' : 'weak')
+        if (pos.coords.accuracy <= 30) {
+          const part = `${next.phase}:${next.rep}:${cur.pausedMs}`
+          const list = samples.current.part === part ? samples.current.list : []
+          samples.current = { part, list: addSample(list, { t, m: next.distanceM }) }
+        }
         // Nur zurückgelegte Strecke zählt als Aktivität (3-h-Regel), nicht ein liegendes Telefon.
         if (next !== d.run) run.setData({ ...d, run: next }, { activity: next.distanceM - d.run.distanceM >= 5 })
       },
@@ -159,8 +166,7 @@ export function RunScreen() {
     if (!data || !target?.limit || paused || data.run.phase === 'rest') return null
     const free = data.run.phase === 'free'
     const meters = free ? data.run.distanceM : data.run.distanceM - data.run.segStartM
-    const seconds = free ? elapsed : elapsed - data.run.segStartT
-    return paceHint(target.limit, paceSPerKm(meters, seconds), gps === 'ok' && meters >= PACE_MIN_M)
+    return paceHint(target.limit, currentPace(samples.current.list, elapsed), gps === 'ok' && meters >= PACE_MIN_M)
   })()
   const saidAt = useRef(0)
   useEffect(() => {

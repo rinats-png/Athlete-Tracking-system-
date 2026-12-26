@@ -5743,7 +5743,11 @@
       "local": "Sparat på den här enheten",
       "confirmed": "Bekräftat i ditt konto",
       "last": "Senaste bekräftelsen: {{date}}",
-      "open": "Visa synkningen"
+      "open": "Visa synkningen",
+      "confirmedPartly": "Bekräftat i ditt konto, utan hälsouppgifter",
+      "now": "Synka nu",
+      "retry": "Försök igen",
+      "failed": "Synkningen misslyckades. Passet finns kvar på den här enheten."
     }
   },
   "search": {

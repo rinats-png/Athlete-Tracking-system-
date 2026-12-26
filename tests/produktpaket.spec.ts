@@ -212,3 +212,111 @@ test.describe('K05: Zugang', () => {
     expect(await workouts(page)).toBe(before)
   })
 })
+
+test.describe('K01 bis K05: Befunde der Lese-Prüfung', () => {
+  test('K02.3: ein leeres Fenster hält nichts fest; die neue Einheit läuft, wo sie beginnt', async ({ page, context }) => {
+    await openDemo(page)
+    await page.goto('/plan/uhr', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('clock-start')).toBeVisible()
+    const other = await context.newPage()
+    await other.goto('/plan/lauf', { waitUntil: 'domcontentloaded' })
+    await other.getByTestId('run-start').click()
+    await other.waitForTimeout(1500)
+    await expect(other.getByTestId('other-window')).toHaveCount(0)
+    await expect(other.getByTestId('run-active')).toBeVisible()
+    await expect(page.getByTestId('other-window')).toBeVisible()
+  })
+
+  test('K02.3: schliesst das schreibende Fenster, geht es im anderen von selbst weiter', async ({ page, context }) => {
+    await freeStrength(page)
+    const url = page.url()
+    const other = await context.newPage()
+    await other.goto(url, { waitUntil: 'domcontentloaded' })
+    await expect(other.getByTestId('other-window')).toBeVisible()
+    await page.close()
+    await expect(other.getByTestId('other-window')).toHaveCount(0)
+    await expect(other.getByTestId('free-player')).toBeVisible()
+  })
+
+  /** Freien Lauf starten; `step` meldet nach `seconds` die Gesamtstrecke `meters`. */
+  async function runSteps(page: Page, query: string) {
+    await page.context().grantPermissions(['geolocation'])
+    await page.context().setGeolocation({ latitude: 48.1, longitude: 11.5, accuracy: 5 })
+    await page.clock.install()
+    await openDemo(page)
+    await page.goto(`/plan/lauf${query}`, { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('run-start').click()
+    await expect(page.getByTestId('run-gps')).toContainText(/gut/i)
+    return async (seconds: number, meters: number) => {
+      await page.clock.fastForward(seconds * 1000)
+      await page.context().setGeolocation({ latitude: 48.1 + meters / 111_195, longitude: 11.5, accuracy: 5 })
+      await page.clock.runFor(1000)
+    }
+  }
+
+  test('K04: die Ansage folgt dem jetzigen Tempo, nicht dem Schnitt seit dem Start', async ({ page }) => {
+    const step = await runSteps(page, '?pace=360&paceKind=cap')
+    await step(300, 1000)
+    await expect(page.getByTestId('run-pace-hint')).toContainText('Langsamer')
+    await step(78, 1200)
+    await expect(page.getByTestId('run-pace')).toHaveText(/5:1\d/)
+    await expect(page.getByTestId('run-pace-hint')).toHaveCount(0)
+  })
+
+  test('K04: ohne neue Standortpunkte keine Ansage', async ({ page }) => {
+    const step = await runSteps(page, '?pace=360&paceKind=floor')
+    await step(69, 210)
+    await expect(page.getByTestId('run-pace')).toHaveText(/5:[23]\d/)
+    await page.clock.runFor(12_000)
+    await expect(page.getByTestId('run-gps')).toContainText(/gut/i)
+    await expect(page.getByTestId('run-pace-hint')).toHaveCount(0)
+  })
+
+  test('K02.2: läuft die Pause im verborgenen Fenster ab, wartet der Hinweis, bis man ihn sieht', async ({ page }) => {
+    await page.clock.install()
+    await freeStrength(page)
+    await page.getByTestId('setlog-done-set').click()
+    await expect(page.getByTestId('rest-clock')).toBeVisible()
+    const visibility = (state: string) => page.evaluate((s) => {
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => s })
+      document.dispatchEvent(new Event('visibilitychange'))
+    }, state)
+    await visibility('hidden')
+    await page.clock.fastForward(120_000)
+    await page.clock.runFor(1000)
+    await page.clock.fastForward(20_000)
+    await visibility('visible')
+    await expect(page.getByTestId('setlog-rest-over')).toBeVisible()
+    await page.clock.runFor(9000)
+    await expect(page.getByTestId('setlog-rest-over')).toHaveCount(0)
+  })
+
+  test('K02.2: der Ansagebereich steht schon während der Pause, damit er vorgelesen wird', async ({ page }) => {
+    await freeStrength(page)
+    await page.getByTestId('setlog-done-set').click()
+    await expect(page.getByTestId('rest-clock')).toBeVisible()
+    await expect(page.getByTestId('setlog-rest-live')).toHaveAttribute('role', 'status')
+    await expect(page.getByTestId('setlog-rest-live')).toBeEmpty()
+  })
+
+  test('K05.2: ohne gelesenen Tarif auch im Profil keine Gratiszusage', async ({ page }) => {
+    await openGuest(page)
+    await page.evaluate(() => localStorage.setItem('kydon.billing.mode', 'on'))
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByText('noch nicht bestätigt')).toBeVisible()
+    await expect(page.getByText('Deine Stufe: kostenlos')).toHaveCount(0)
+  })
+
+  test('K05.2: lange ohne Netz wird aus einem laufenden Abo nicht «kostenlos»', async ({ page }) => {
+    await openGuest(page)
+    await page.evaluate(() => {
+      localStorage.setItem('kydon.billing.mode', 'on')
+      localStorage.setItem('kydon.billing.v1', JSON.stringify({ entitlements: [{ product: 'athlete_plus', status: 'active', currentPeriodEnd: '2020-02-01T00:00:00Z' }], coachGrant: false, checkedAt: '2020-01-15T00:00:00Z' }))
+    })
+    for (const path of ['/preise', '/profil']) {
+      await page.goto(path, { waitUntil: 'domcontentloaded' })
+      await expect(page.getByText('noch nicht bestätigt')).toBeVisible()
+      await expect(page.getByText('Deine Stufe: kostenlos')).toHaveCount(0)
+    }
+  })
+})

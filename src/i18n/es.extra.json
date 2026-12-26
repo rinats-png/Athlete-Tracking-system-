@@ -5743,7 +5743,11 @@
       "local": "Guardado en este dispositivo",
       "confirmed": "Confirmado en tu cuenta",
       "last": "Última confirmación: {{date}}",
-      "open": "Ver sincronización"
+      "open": "Ver sincronización",
+      "confirmedPartly": "Confirmado en tu cuenta, sin los datos de salud",
+      "now": "Sincronizar ahora",
+      "retry": "Reintentar",
+      "failed": "La sincronización no se ha completado. La sesión sigue en este dispositivo."
     }
   },
   "search": {

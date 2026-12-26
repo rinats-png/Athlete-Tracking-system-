@@ -5743,7 +5743,11 @@
       "local": "Op dit apparaat opgeslagen",
       "confirmed": "In je account bevestigd",
       "last": "Laatste bevestiging: {{date}}",
-      "open": "Synchronisatie bekijken"
+      "open": "Synchronisatie bekijken",
+      "confirmedPartly": "In je account bevestigd, zonder gezondheidsgegevens",
+      "now": "Nu synchroniseren",
+      "retry": "Opnieuw proberen",
+      "failed": "Synchroniseren is niet gelukt. De training blijft op dit apparaat."
     }
   },
   "search": {

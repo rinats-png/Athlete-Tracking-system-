@@ -80,7 +80,12 @@ test('K01.2 in der App: nach dem Speichern steht, wo die Einheit liegt; bestäti
   await page.getByTestId('free-save').click()
   const quittung = page.getByTestId('save-receipt')
   await expect(quittung).toHaveAttribute('data-state', 'local')
+  // Fehler sichtbar, mit Wiederholen.
+  await quittung.getByTestId('save-receipt-retry').click()
+  await expect(quittung.getByRole('alert')).toBeVisible({ timeout: 60_000 })
   await context.unroute('**/rest/v1/**', weg)
-  await page.evaluate(() => window.dispatchEvent(new Event('online')))
+  await quittung.getByTestId('save-receipt-retry').click()
   await expect(quittung).toHaveAttribute('data-state', 'confirmed', { timeout: 60_000 })
+  // Was die Bestätigung nicht umfasst, steht dabei.
+  await expect(quittung).toContainText('ohne Gesundheitsangaben')
 })

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { PainUnknownNote } from '@/features/plan/PainUnknownNote'
@@ -114,6 +114,16 @@ export function StartSheet({ title, kind, review = null, distanceParts = [], tim
   }
 
   const input = 'mt-1 block min-h-12 w-full min-w-0 rounded-[14px] border border-line-strong bg-surface-raised px-3 text-[18px]'
+  // Auswahlgruppe: Pfeiltasten wandern und wählen, die Tabulatortaste trifft nur die gewählte.
+  const arrows = (e: KeyboardEvent<HTMLDivElement>) => {
+    const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
+    if (!step) return
+    e.preventDefault()
+    const all = [...e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]')]
+    const next = all[(all.indexOf(document.activeElement as HTMLButtonElement) + step + all.length) % all.length]
+    next.focus()
+    next.click()
+  }
   const chip = (on: boolean) => cn('min-h-11 rounded-pill border px-3 text-[13px]', on ? 'border-accent bg-accent-quiet font-semibold text-accent-text' : 'border-line')
   const rule = PACE_RULES[0]
   const source = PACE_SOURCES[rule.evidence.sourceIds[0]]
@@ -199,9 +209,9 @@ export function StartSheet({ title, kind, review = null, distanceParts = [], tim
               </label>
               {rv.mode === 'pace' && (
                 <div className="space-y-2" data-testid="start-sheet-pace-kind">
-                  <div role="radiogroup" aria-label={t('startSheet.paceKind.label')} className="flex flex-wrap gap-2">
+                  <div role="radiogroup" aria-label={t('startSheet.paceKind.label')} className="flex flex-wrap gap-2" onKeyDown={arrows}>
                     {([null, ...PACE_KINDS] as const).map((k) => (
-                      <button key={k ?? 'guide'} type="button" role="radio" aria-checked={paceKind === k} onClick={() => setRv({ ...rv, paceKind: k })} data-testid={`start-sheet-pacekind-${k ?? 'guide'}`} className={chip(paceKind === k)}>{t(`startSheet.paceKind.${k ?? 'guide'}`)}</button>
+                      <button key={k ?? 'guide'} type="button" role="radio" aria-checked={paceKind === k} tabIndex={paceKind === k ? 0 : -1} onClick={() => setRv({ ...rv, paceKind: k })} data-testid={`start-sheet-pacekind-${k ?? 'guide'}`} className={chip(paceKind === k)}>{t(`startSheet.paceKind.${k ?? 'guide'}`)}</button>
                     ))}
                   </div>
                   {paceKind === 'range' && (
