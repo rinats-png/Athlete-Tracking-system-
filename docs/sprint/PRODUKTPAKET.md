@@ -12,18 +12,18 @@ Pfade ohne Präfix liegen unter `src/`.
 | K01.1 Offline schliessen, zweimal senden → eine Einheit | A | Abgleich wird gerade bearbeitet (`lib/supabase/sync.ts`) | zuletzt | — | |
 | K01.2 alte Revision bestätigt → neue bleibt offen | A | Quittung je Revision fehlt in der Oberfläche | zuletzt | — | |
 | K01.3 Kontowechsel: keine fremden Entwürfe | A/v | Kontobindung vorhanden (`lib/activeWorkout.ts`, `tests/kontobindung.spec.ts`), nicht gegen diesen Fall geprüft | zuletzt | — | |
-| K02.1 90 s Pause, 40 s weg → etwa 50 s | v | `restEnd` absolut (`features/plan/SetLogger.tsx`), kein Prüffall | Nachweis | | |
-| K02.2 nach Ablauf keine Negativwerte, keine Signalserie | B | nach Rückkehr kein sichtbarer Hinweis «Pause vorbei» | Hinweis ergänzen | | |
-| K02.3 zwei Tabs: ein Schreiber, ein Abschluss | X | beide Fenster schreiben denselben Zwischenstand (`lib/activeWorkout.ts`), Abschluss in beiden möglich | Schreibsperre je Fenster | | |
-| K03.1 vorbelegter Satz: einmal tippen, Pause beginnt | V | — (`tests/workout.spec.ts` «Kraft frei») | — | vorhanden | |
-| K03.2 Doppeltipp: keine zweite Buchung | X | ohne Pause bucht der zweite Tipp den Folgesatz, mit Pause kann er sie überspringen | Sperre kurz nach dem Tipp | | |
-| K03.3 Eingabe bleibt beim Rendern | v | gespeichert im Zwischenstand, kein eigener Prüffall | Nachweis | | |
-| K04.1 höchstens 6:00/km, Ist 6:30: nicht beschleunigen | F | keine Zielart, keine Richtungsansage (`features/workout/RunScreen.tsx`) | Zielart + Regel | | |
-| K04.2 Ist 5:30: «langsamer» | F | s. o. | s. o. | | |
-| K04.3 ohne Signal / Altbestand: keine Ansage | v | heute gibt es gar keine Richtungsansage | mit K04.1 absichern | | |
-| K05.1 Planvorschau: ab welcher Woche Kosten | F | Vorschau sagt nichts zu Kosten (`features/plan/PlanPreviewScreen.tsx`); Pläne sind heute ohne Kauf | Zeile zum Bestehenden | | |
-| K05.2 offline unbekannter Tarif: keine Gratiszusage | X | ohne je gelesenen Stand steht der Gratis-Tarif da (`features/profile/PricingScreen.tsx`) | «noch nicht bestätigt» | | |
-| K05.3 nach Ablauf Verlauf und Export da | v | `FREE_CORE` enthält Verlauf und Export; kein Ablauf-Prüffall | Nachweis | | |
+| K02.1 90 s Pause, 40 s weg → etwa 50 s | v | `restEnd` absolut (`features/plan/SetLogger.tsx`), kein Prüffall | Nachweis: war vorhanden | `tests/produktpaket.spec.ts` (auch ohne Änderung grün) | f68dc8d93 |
+| K02.2 nach Ablauf keine Negativwerte, keine Signalserie | B | nach Rückkehr kein sichtbarer Hinweis «Pause vorbei» | Hinweis «Pause vorbei», einmalig | `tests/produktpaket.spec.ts` (ohne Änderung rot) | f68dc8d93 |
+| K02.3 zwei Tabs: ein Schreiber, ein Abschluss | X | beide Fenster schreiben denselben Zwischenstand (`lib/activeWorkout.ts`), Abschluss in beiden möglich | `features/workout/OneWriter.tsx`: Sperre je Fenster, Übernahme nur per Tipp | `tests/produktpaket.spec.ts` (ohne Änderung rot) | f68dc8d93 |
+| K03.1 vorbelegter Satz: einmal tippen, Pause beginnt | V | — (`tests/workout.spec.ts` «Kraft frei») | — | `tests/workout.spec.ts` | Bestand |
+| K03.2 Doppeltipp: keine zweite Buchung | X | ohne Pause bucht der zweite Tipp den Folgesatz, mit Pause kann er sie überspringen | zweiter Tipp eines Doppeltipps zählt nicht (`SetLogger.tsx`) | `tests/produktpaket.spec.ts` (ohne Pause: ohne Änderung rot; Pause überspringen war nicht nachstellbar) | f68dc8d93 |
+| K03.3 Eingabe bleibt beim Rendern | v | gespeichert im Zwischenstand, kein eigener Prüffall | Nachweis: war vorhanden | `tests/produktpaket.spec.ts`  | f68dc8d93 |
+| K04.1 höchstens 6:00/km, Ist 6:30: nicht beschleunigen | F | keine Zielart, keine Richtungsansage (`features/workout/RunScreen.tsx`) | `domain/paceGuide.ts`, Zielart am Startblatt | `tests/produktpaket.spec.ts` (ohne Änderung ebenfalls still) | f68dc8d93 |
+| K04.2 Ist 5:30: «langsamer» | F | s. o. | Hinweis am Lauf-Schirm und Sprachausgabe des Geräts | `tests/produktpaket.spec.ts` (ohne Änderung rot) | f68dc8d93 |
+| K04.3 ohne Signal / Altbestand: keine Ansage | v | heute gibt es gar keine Richtungsansage | ohne Zielart oder gutes Signal keine Ansage | `tests/produktpaket.spec.ts`  | f68dc8d93 |
+| K05.1 Planvorschau: ab welcher Woche Kosten | F | Vorschau sagt nichts zu Kosten (`features/plan/PlanPreviewScreen.tsx`); Pläne sind heute ohne Kauf | eine Zeile: alle Wochen ohne Kauf, Verweis Preise | `tests/produktpaket.spec.ts` (ohne Änderung rot) | f68dc8d93 |
+| K05.2 offline unbekannter Tarif: keine Gratiszusage | X | ohne je gelesenen Stand steht der Gratis-Tarif da (`features/profile/PricingScreen.tsx`) | «noch nicht bestätigt», solange nie gelesen | `tests/produktpaket.spec.ts` (ohne Änderung rot) | f68dc8d93 |
+| K05.3 nach Ablauf Verlauf und Export da | v | `FREE_CORE` enthält Verlauf und Export; kein Ablauf-Prüffall | Nachweis: war vorhanden | `tests/produktpaket.spec.ts`  | f68dc8d93 |
 | K06.1 Erststart: Einstieg ohne leere Liste | v | `domain/startFocus.ts` `first` → `features/today/FirstVisit.tsx` | — | `tests/athleteToday.spec.ts` (nicht neu gelaufen) | |
 | K06.2 laufendes Training zuerst, Retest Nebenaktion | T | «Heute» kennt die laufende Einheit nur über die Leiste (`features/workout/ActiveWorkoutBar.tsx`) | offen | — | |
 | K06.3 kein erfundener Bereitschaftswert | v | `domain/readiness.ts` | — | `tests/readiness.spec.ts` (nicht neu gelaufen) | |
@@ -48,3 +48,23 @@ Pfade ohne Präfix liegen unter `src/`.
 | K13.1 Teamziele standardmässig privat | F | keine Teamziele | offen (Servertabelle mit RLS nötig) | — | |
 | K13.2 Austritt entfernt den Beitrag | F | s. o. | offen | — | |
 | K13.3 Erholungswoche ohne Druck | F | s. o. | offen | — | |
+
+## Zählung nach der Umsetzung
+
+12 V (K02–K05), 10 v, 1 B, 8 T, 5 F, 3 A (K01). Zusammen 39.
+
+## Messwerte (aus den Abläufen der Prüffälle gezählt, nicht gestoppt)
+
+- Eingaben je Folgesatz: 1 Tipp («Satz fertig», Werte vorbelegt); bei Satzpause zusätzlich nach Ablauf keine.
+- Aktionen bis zum ersten bestätigten Satz einer Plan-Einheit: 3 (Training starten, Start am Blatt, Satz fertig).
+
+## Offene Betreiberfragen
+
+- K05.1: Die neue Zeile in der Planvorschau ist eine Aussage zum Preis («ohne Kauf nutzbar»). Sie gibt den heutigen Stand wieder
+  (keine Schranke vor Planbildschirmen). Bitte bestätigen. Probezeit und Verlängerung zeigt die Vorschau nicht, weil Pläne nichts kosten.
+- K13: Teamziele brauchen eine neue Servertabelle mit RLS; vor dem Bau Umfang und Sichtbarkeit festlegen.
+
+## Nicht geprüft
+
+Nur Chromium im Format «phone»; kein Firefox, kein WebKit, kein echtes Gerät, kein gedrosseltes Gerät. Ohne Web Locks im Browser
+gilt beim zweiten Fenster das bisherige Verhalten. Die neuen Texte sind nicht muttersprachlich gegengelesen. K01 ist nicht bearbeitet.

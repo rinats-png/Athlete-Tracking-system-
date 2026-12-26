@@ -7,6 +7,12 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 25. Dezember 2026
 
+## Stand 26.12. — Ergänzungspaket Produktverbesserung (Zweig `cloud/produktpaket`)
+
+K02 bis K05 umgesetzt, Stand je Fall in [sprint/PRODUKTPAKET.md](sprint/PRODUKTPAKET.md). Nicht in `cloud/integration` eingemergt.
+Offen: K01 (wartet auf die laufende Arbeit am Abgleich), K06–K13 nur abgeglichen, unabhängige Prüfung, Firefox/WebKit/echtes Gerät.
+Betreiber: Preisaussage in der Planvorschau bestätigen; Umfang der Teamziele (K13) festlegen.
+
 ## Stand 25.12., 19:00
 
 Bericht: [sprint/berichte/2026-12-25_1900.md](sprint/berichte/2026-12-25_1900.md).
