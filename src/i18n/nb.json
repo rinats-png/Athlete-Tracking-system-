@@ -880,7 +880,8 @@
     "current": "nåværende",
     "paymentFailed": "Den siste betalingen mislyktes. Kontroller betalingsmåten din.",
     "paymentGraceUntil": "Nivået ditt beholdes til {{date}}.",
-    "paymentPaused": "Nivået er satt på pause til betalingen går gjennom. Dataene dine beholdes."
+    "paymentPaused": "Nivået er satt på pause til betalingen går gjennom. Dataene dine beholdes.",
+    "yourPlanUnknown": "Planen din er ikke bekreftet på denne enheten ennå."
   },
   "sportModule": {
     "eyebrow": "Sportmodul",
@@ -1082,7 +1083,12 @@
       "baselineConditions": "Utgangsverdi under disse forholdene"
     },
     "dataTitle": "Målingene dine hittil",
-    "coverageIn": "Kjernetester · {{sport}}"
+    "coverageIn": "Kjernetester · {{sport}}",
+    "running": {
+      "chip": "Pågår",
+      "sub": "Økten din er ikke avsluttet.",
+      "alt": "Også forfalt: gjenta testen"
+    }
   },
   "performance": {
     "confidence": "Datagrunnlag: {{line}}",

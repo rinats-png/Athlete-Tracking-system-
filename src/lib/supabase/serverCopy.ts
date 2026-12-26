@@ -1,6 +1,7 @@
 import { outgoing } from './outgoing'
 import { SyncHeld, withSyncLock } from './sync'
 import { setSyncEnabled } from './syncPreference'
+import { teamGoalsEnabled } from './teamGoals'
 import { forgetSharedState, readSyncState, writeSyncState } from './syncState'
 
 /**
@@ -26,11 +27,13 @@ export async function dropServerCopy(): Promise<'ok' | 'team' | 'failed'> {
       const { data: members, error: unknown } = await supabase.from('team_members').select('user_id')
       if (unknown) return 'failed'
       if ((members ?? []).some((m) => m.user_id !== userId)) return 'team'
-      for (const table of ['shared_checkins', 'athlete_series', 'athlete_documents']) {
-        const { error } = await out.send((db) => db.from(table).delete().eq('owner_id', userId))
+      // Teamziele: eigene Teilnahmen (samt Wochenwerten) und selbst angelegte Ziele. Nur wo es sie gibt (Bau-Schalter).
+      const teamGoalRows: [string, string][] = teamGoalsEnabled() ? [['team_goal_members', 'user_id'], ['team_goals', 'coach_id']] : []
+      for (const [table, column] of [...teamGoalRows, ['shared_checkins', 'owner_id'], ['athlete_series', 'owner_id'], ['athlete_documents', 'owner_id']]) {
+        const { error } = await out.send((db) => db.from(table).delete().eq(column, userId))
         if (error) return 'failed'
         // Nachgesehen, nicht geglaubt.
-        const { data: left, error: unread } = await supabase.from(table).select('owner_id').eq('owner_id', userId).limit(1)
+        const { data: left, error: unread } = await supabase.from(table).select(column).eq(column, userId).limit(1)
         if (unread || (left ?? []).length > 0) return 'failed'
       }
       setSyncEnabled(false)

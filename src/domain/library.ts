@@ -458,6 +458,12 @@ export function hasGear(e: Pick<LibraryExercise, 'equipment'>, available: string
 }
 
 /**
+ * Gerätefilter je Ort: Im Studio heisst «nichts angegeben» kein Filter.
+ * Zuhause und unterwegs ist ohne Angabe kein Gerät vorausgesetzt.
+ */
+export const placeGear = (place: 'gym' | 'home' | 'travel', gear: string[]): string[] => (place !== 'gym' && gear.length === 0 ? ['eq_bodyweight'] : gear)
+
+/**
  * Ersatzübungen nach der Kette der Übungsdatenbank (Kap. 19): erst gleiches
  * Bewegungsmuster, dann vorhandenes Gerät, dann nicht komplexer, dann ohne
  * zusätzliche Belastungshinweise. Ein Muskel allein macht keinen Ersatz.

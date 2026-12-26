@@ -17,6 +17,7 @@ import {
   blockCompare,
   e1rmHistory,
   exerciseSummary,
+  repRecords,
   setsPerMuscle,
   workoutSetCount,
   workoutVolume,
@@ -24,7 +25,7 @@ import {
 import { localDay } from '@/domain/diary'
 import { newId } from '@/lib/store/localStore'
 import type { StoredWorkout } from '@/lib/store/localStore'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate, formatAmount, formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { WorkoutEditor } from './WorkoutEditor'
 import { MuscleBars } from './MuscleBars'
@@ -90,6 +91,8 @@ export function TrainingScreen() {
       }),
     [summary, workouts, today],
   )
+  const [reps, setReps] = useState(5)
+  const openRecord = (id: string) => setEditing(workouts.find((w) => w.id === id) ?? null)
   const muscles = useMemo(() => setsPerMuscle(workouts, today, 7), [workouts, today])
   const weekSets = Object.values(muscles).reduce((a, b) => a + b, 0)
   const weekVolume = useMemo(() => {
@@ -186,9 +189,17 @@ export function TrainingScreen() {
             {summary.length === 0 ? (
               <p className="px-4 py-4 text-[13px] text-ink-secondary">{t('training.best.empty')}</p>
             ) : (
+              <>
+              <label className="flex items-center gap-3 px-4 py-2 text-[13px] text-ink-secondary">
+                {t('training.best.reps')}
+                <select value={reps} onChange={(e) => setReps(Number(e.target.value))} data-testid="best-reps" className="min-h-11 rounded-[10px] border border-line bg-surface px-3 text-[16px] text-ink">
+                  {[1, 2, 3, 4, 5, 6, 8, 10, 12, 15].map((n) => <option key={n} value={n}>{n}</option>)}
+                </select>
+              </label>
               <ul className="divide-y divide-line">
                 {bests.map(({ s, def, history, block }) => {
                   const name = def ? pick(def.name, locale) : s.customName
+                  const rec = repRecords(workouts, s.exerciseKey, s.customName, reps)
                   return (
                     <li key={`${s.exerciseKey}:${s.customName}`} className="grid grid-cols-1 gap-2 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_10rem]">
                       <div className="flex min-w-0 items-center gap-3">
@@ -207,10 +218,25 @@ export function TrainingScreen() {
                         </div>
                       </div>
                       {/* Ein einzelner Punkt ist kein Verlauf. */ history.length > 1 && <E1rmTrend points={history} label={`${name}: ${t('training.best.trend')}`} />}
+                      {rec.atLeast && (
+                        <div className="flex flex-wrap gap-x-4 sm:col-span-2" data-testid={`best-records-${s.exerciseKey}`}>
+                          {(['exact', 'atLeast'] as const).map((kind) => {
+                            const r = rec[kind]
+                            return r ? (
+                              <button key={kind} type="button" onClick={() => openRecord(r.workoutId)} data-testid={`best-${kind}-${s.exerciseKey}`} className="min-h-11 text-left text-[12px] text-ink-secondary underline underline-offset-2">
+                                {t(`training.best.${kind}`, { reps, kg: formatAmount(r.weightKg, locale), date: formatDate(`${r.day}T12:00:00Z`, locale) })}
+                              </button>
+                            ) : (
+                              <span key={kind} className="min-h-11 content-center text-[12px] text-ink-muted">{t(`training.best.${kind}None`, { reps })}</span>
+                            )
+                          })}
+                        </div>
+                      )}
                     </li>
                   )
                 })}
               </ul>
+              </>
             )}
           </Panel>
 

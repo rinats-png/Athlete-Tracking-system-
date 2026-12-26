@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { setVoiceEnabled, voiceEnabled } from '@/lib/workoutCues'
+import { setSoundEnabled, soundEnabled } from '@/lib/endSignal'
+import { animationsEnabled, setAnimationsEnabled } from '@/lib/animations'
 import { setVoiceKind, voiceKind, type VoiceKind } from '@/lib/voiceClips'
 import { defaultRestS, REST_CHOICES, setDefaultRestS, setStartWithCard, startWithCard } from '@/lib/workoutPrefs'
 
@@ -17,6 +19,8 @@ import { defaultRestS, REST_CHOICES, setDefaultRestS, setStartWithCard, startWit
 export function TrainingSettings() {
   const { t } = useTranslation()
   const [voice, setVoice] = useState(voiceEnabled)
+  const [sound, setSound] = useState(soundEnabled)
+  const [motion, setMotion] = useState(animationsEnabled)
   const [card, setCard] = useState(startWithCard)
   const [rest, setRest] = useState(defaultRestS)
   const [kind, setKind] = useState<VoiceKind>(voiceKind)
@@ -43,6 +47,17 @@ export function TrainingSettings() {
             <p className="mt-1.5 text-[12px] text-ink-secondary">{t('profile.training.voiceHint')}</p>
           </fieldset>
         )}
+        <label className={row}>
+          <input type="checkbox" checked={sound} onChange={(e) => { setSound(e.target.checked); setSoundEnabled(e.target.checked) }} data-testid="settings-sound" className="mt-0.5 size-5 shrink-0" />
+          <span>
+            {t('profile.training.sound')}
+            <span className="mt-0.5 block text-[12px] text-ink-secondary">{t('profile.training.soundHint')}</span>
+          </span>
+        </label>
+        <label className={row}>
+          <input type="checkbox" checked={motion} onChange={(e) => { setMotion(e.target.checked); setAnimationsEnabled(e.target.checked) }} data-testid="settings-animations" className="mt-0.5 size-5 shrink-0" />
+          <span>{t('profile.training.animations')}</span>
+        </label>
         <label className={row}>
           <input type="checkbox" checked={card} onChange={(e) => { setCard(e.target.checked); setStartWithCard(e.target.checked) }} data-testid="settings-start-card" className="mt-0.5 size-5 shrink-0" />
           <span>

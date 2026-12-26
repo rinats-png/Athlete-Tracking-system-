@@ -1,6 +1,6 @@
 import { latestStand } from '@/domain/protocolMatch'
 import { levelText } from '@/features/shared/levelText'
-import { lazy, Suspense, useMemo } from 'react'
+import { lazy, Suspense, useMemo, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ChevronRight, Flag, Target } from 'lucide-react'
@@ -19,6 +19,7 @@ import { StartCard } from './StartCard'
 import { openGoal, startFocus, type StartFocus } from '@/domain/startFocus'
 import type { StoredResult } from '@/lib/store/localStore'
 import { CheckInPanel } from './CheckInPanel'
+import { useActiveWorkout } from '@/lib/activeWorkout'
 import { athleteToday, recentChanges } from '@/domain/performanceView'
 import { ruhtText, useStaerken } from '@/features/shared/StaerkenListe'
 import { basisGaps } from '@/features/shared/basisLine'
@@ -41,6 +42,8 @@ const ReviewChip = lazy(() => import('@/features/plan/ReviewMark').then((m) => (
 const QuickStarts = lazy(() => import('./QuickStarts'))
 // Der erste Besuch braucht Anleitungsangaben (Zeitbedarf): nachgeladen; deren Texte folgen, sobald da.
 const FirstVisit = lazy(() => import('./FirstVisit'))
+// Nur während einer laufenden Einheit nötig: nachgeladen (Startpaket).
+const RunningCard = lazy(() => import('./RunningCard'))
 const quickFallback = (className: string) => <div className={`${className} h-[106px]`} aria-hidden />
 
 /**
@@ -70,10 +73,18 @@ export function AthleteToday() {
   const today = useMemo(() => athleteToday({ profile: data.profile, results: data.results, workouts }, new Date(), coachMaxAge), [data.profile, data.results, workouts, coachMaxAge])
   const context = ratingContextOf(data.profile)
   const profil = useStaerken()
+  const running = useActiveWorkout()
+  const due = dueTests(data.results, reminderSettingsOf(data.profile))
+  const alternative = due.find((d) => d.overdueDays >= 0) ?? null
+  const runningCard = running && (
+    <Suspense fallback={<div aria-hidden className="min-h-[190px]" />}>
+      <RunningCard workout={running} due={alternative} />
+    </Suspense>
+  )
   const focus = startFocus({
     assessments: data.assessments,
     results: data.results,
-    due: dueTests(data.results, reminderSettingsOf(data.profile)),
+    due,
     event: today.event,
     plannedToday: !!plan?.open,
     workoutDays: workouts.map((w) => w.day),
@@ -87,7 +98,7 @@ export function AthleteToday() {
     return (
       <>
         <Header />
-        {focus.kind === 'resume' ? (
+        {running ? runningCard : focus.kind === 'resume' ? (
           <StartCard focus={focus} nextSlug={null} />
         ) : (
           <Suspense fallback={<div aria-hidden className="min-h-[340px]" />}>
@@ -101,7 +112,7 @@ export function AthleteToday() {
       </>
     )
 
-  return <TodayWithData today={today} focus={focus as Exclude<StartFocus, { kind: 'first' }>} plan={plan} block={block} locked={locked} day={day} />
+  return <TodayWithData today={today} focus={focus as Exclude<StartFocus, { kind: 'first' }>} plan={plan} block={block} locked={locked} day={day} running={runningCard || null} />
 }
 
 function Header() {
@@ -125,7 +136,9 @@ function Header() {
 type Plan = { open: Occurrence | null; missed: Occurrence | null; upcoming: Occurrence | null } | null
 type Occurrence = ReturnType<typeof occurrences>[number]
 
-function TodayWithData({ today, focus, plan, block, locked, day }: {
+function TodayWithData({ today, focus, plan, block, locked, day, running }: {
+  /** Die laufende Einheit: dann ist sie die Hauptaktion und nichts beginnt eine zweite. */
+  running: ReactNode
   today: ReturnType<typeof athleteToday>
   focus: Exclude<StartFocus, { kind: 'first' }>
   plan: Plan
@@ -170,7 +183,7 @@ function TodayWithData({ today, focus, plan, block, locked, day }: {
 
       <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:grid-rows-[auto_1fr] lg:gap-x-8">
         <div className="min-w-0 space-y-4 lg:col-start-1 lg:row-start-1">
-          {trainingIsHero ? (
+          {running ?? (trainingIsHero ? (
             <div data-testid="today-measure" data-state="training">
               <div data-testid="today-session">
                 {locked && <PlanLockedNotice block={locked} />}
@@ -191,7 +204,7 @@ function TodayWithData({ today, focus, plan, block, locked, day }: {
             </div>
           ) : (
             <StartCard focus={focus.kind === 'training' ? { kind: 'state', result: singles[0] } : focus} nextSlug={nextSlug} />
-          )}
+          ))}
           {today.coverage && today.coverage.total > 0 && (
             <Link to="/diagnostik" data-testid="today-coverage" className="panel block min-w-0 p-[18px]">
               <span className="flex items-baseline justify-between gap-3">
@@ -212,7 +225,7 @@ function TodayWithData({ today, focus, plan, block, locked, day }: {
         <div className="min-w-0 space-y-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <h2 className="section-title">{t('athleteToday.training.title')}</h2>
 
-          {!trainingIsHero && (
+          {!running && !trainingIsHero && (
             <div data-testid="today-session">
               {locked && <PlanLockedNotice block={locked} />}
               {open ? (

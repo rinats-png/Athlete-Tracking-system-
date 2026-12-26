@@ -1030,7 +1030,10 @@
       "voiceHint": "Kvinno- och mansrösten är inbyggda i appen och låter likadant på alla enheter. Det de inte täcker läses upp av enhetens röst.",
       "rest": "Vila mellan set",
       "restOff": "Ingen vilotimer",
-      "restHint": "Gäller när passet inte anger en egen vila. Bara på den här enheten."
+      "restHint": "Gäller när passet inte anger en egen vila. Bara på den här enheten.",
+      "sound": "Signaltoner",
+      "soundHint": "Gäller även slutet på ett tidtest. Vibration och visning finns kvar.",
+      "animations": "Animationer"
     }
   },
   "assessments": {
@@ -3037,7 +3040,10 @@
       "period": "{{n}} pass från {{from}} till {{to}}",
       "noHr": "{{n}} pass utan puls — det som saknas förblir saknat, inget fylls i.",
       "skipped": "{{n}} rader utan läsbart datum hoppades över.",
-      "apply": "Importera"
+      "apply": "Importera",
+      "similar_one": "{{count}} pass liknar ett du redan har. Avmarkera om det är en dubblett; inget tas bort.",
+      "similar_other": "{{count}} pass liknar sådana du redan har. Avmarkera dubbletter; inget tas bort.",
+      "similarLine": "{{day}}: {{name}} – liknar {{other}}"
     },
     "addedNone": "Inget nytt: alla pass fanns redan.",
     "stored": {
@@ -3090,7 +3096,8 @@
       "unreadable": "Filen gick inte att läsa: inga aktiviteter med läsbart datum hittades.",
       "fileFailed": "{{name}}: {{reason}}",
       "moreFailed_one": "… och {{count}} fil till",
-      "moreFailed_other": "… och {{count}} filer till"
+      "moreFailed_other": "… och {{count}} filer till",
+      "retry": "Välj filen igen"
     },
     "added_one": "1 nytt pass importerat.",
     "added_other": "{{count}} nya pass importerade.",
@@ -3808,7 +3815,9 @@
       "title": "Välj fokus",
       "hint": "Flera axlar finns att välja. KYDON väljer ingen, det bestämmer du.",
       "first": "Välj först ett fokus, så skapas förslaget."
-    }
+    },
+    "access": "Alla {{weeks}} veckor i denna plan kan användas utan köp.",
+    "accessPrices": "Se priser"
   },
   "block": {
     "eyebrow": "Block",
@@ -4130,7 +4139,8 @@
       "out_of_range": "Högst två veckor efter blockets slut.",
       "two_key": "Det finns redan ett nyckelpass den dagen — appen tar inte två samma dag.",
       "unknown_occurrence": "Datumet hittades inte.",
-      "bad_time": "Den här tiden är ogiltig."
+      "bad_time": "Den här tiden är ogiltig.",
+      "stacked": "Ett ikapptaget pass ligger redan i dag. Välj en annan dag så att inget hopar sig."
     },
     "link": "Kalender",
     "movedFrom": "flyttat från {{date}}",
@@ -4158,7 +4168,9 @@
       "key_adjacent": "Dagen före eller efter finns redan ett hårt pass — planera två hårda dagar i rad medvetet.",
       "event_close": "Nära tävlingen: planera det här passet medvetet.",
       "crowded": "Den dagen finns redan två pass.",
-      "outside_block": "Dagen ligger utanför blocket; veckokontroll och rapport räknar ändå passet."
+      "outside_block": "Dagen ligger utanför blocket; veckokontroll och rapport räknar ändå passet.",
+      "stacked": "Den dagen har redan ett ikapptaget pass.",
+      "back_to_back": "Precis intill ett annat ikapptaget pass."
     },
     "ev": {
       "competition": "Tävling",
@@ -4199,7 +4211,21 @@
       "done": "Filen är skapad. Öppna den nu så att kalendern tar över händelserna – vid en ny export ersätter den befintliga händelser i stället för att dubblera dem.",
       "cancelled": "Medskickade som inställda: {{count}}."
     },
-    "warnNote": "KYDON-regel, inte vetenskapligt granskad: de här påpekandena ska göra dig uppmärksam. De spärrar inget och godkänner inget."
+    "warnNote": "KYDON-regel, inte vetenskapligt granskad: de här påpekandena ska göra dig uppmärksam. De spärrar inget och godkänner inget.",
+    "spread": {
+      "open": "Fördela missade pass",
+      "apply_one": "Verkställ ({{count}} datum)",
+      "apply_other": "Verkställ ({{count}} datum)",
+      "unplaced_one": "{{count}} pass har ingen lämplig ledig dag och står kvar.",
+      "unplaced_other": "{{count}} pass har ingen lämplig ledig dag och står kvar.",
+      "done": "Omfördelat.",
+      "undo": "Ångra"
+    },
+    "conflict": {
+      "body": "Planen har ändrats på annat håll under tiden. Kontrollera igen innan du verkställer.",
+      "now": "Det här tillfället ligger nu den {{date}}.",
+      "again": "Kontrollera aktuellt läge"
+    }
   },
   "own": {
     "title": "Skapa en egen plan",
@@ -4417,7 +4443,7 @@
     "no": "nej",
     "progress": "Utveckling",
     "withdraw": "Återkalla",
-    "noProgress": "Inget rapporterat än.",
+    "noProgress": "Ingen rapport ännu. Enheten kan vara offline; inget räknas som missat.",
     "sessionN": "Pass {{n}}",
     "link": "Tilldela plan till idrottare",
     "status": {
@@ -4433,7 +4459,19 @@
     "moves": "Flyttade pass",
     "noMoves": "Inga flyttar.",
     "moveLine": "{{from}} → {{to}}",
-    "ruleNote": "Planen innehåller regelbaserade pass. De kommer bara fram om personens profil har idrott och träningsår och regeln gäller. Annars kan personen inte acceptera planen."
+    "ruleNote": "Planen innehåller regelbaserade pass. De kommer bara fram om personens profil har idrott och träningsår och regeln gäller. Annars kan personen inte acceptera planen.",
+    "need": {
+      "filter": "Filtrera efter behov",
+      "all": "Alla",
+      "waiting": "Väntar på svar",
+      "reporting": "Rapporter väntas",
+      "unknown": "Status okänd"
+    },
+    "needLine": {
+      "waiting": "Väntar på svar.",
+      "reporting": "Väntar: det enheten inte rapporterat ännu räknas inte som missat.",
+      "unknown": "Okänt: ”genomfört” är inte delat."
+    }
   },
   "lib": {
     "save": "Spara som mall",
@@ -4978,7 +5016,18 @@
       "durationS": "Tid i sek.",
       "distanceM": "Sträcka i m"
     },
-    "notNumber": "{{field}}: det är inte ett tal. Inget har ändrats, setet är fortfarande öppet."
+    "notNumber": "{{field}}: det är inte ett tal. Inget har ändrats, setet är fortfarande öppet.",
+    "place": {
+      "title": "Var tränar du?",
+      "gym": "Gym",
+      "home": "Hemma",
+      "travel": "På resa"
+    },
+    "manual": "Välj själv",
+    "skip": "Hoppa över övningen",
+    "skipped": "Överhoppad.",
+    "unskip": "Gör den ändå",
+    "gearNoneAway": "Inget valt: bara övningar utan redskap."
   },
   "fit": {
     "match": "Passar {{sport}}",
@@ -5284,7 +5333,8 @@
       "of": "av {{total}}",
       "next": "Härnäst",
       "sound": "Ljud vid 3-2-1 och i slutet · även utan nät",
-      "skip": "Hoppa över vilan"
+      "skip": "Hoppa över vilan",
+      "over": "Vilan är slut"
     },
     "camera": {
       "chip": "Kameran räknar",
@@ -5644,7 +5694,13 @@
       },
       "subSwitch": "Växla mellan tempo och distans",
       "segDone": "Intervall klart (utan position)",
-      "segDoneShort": "Klar"
+      "segDoneShort": "Klar",
+      "paceHint": {
+        "slower": "Saktare – gräns {{pace}} /km",
+        "faster": "Snabbare – gräns {{pace}} /km",
+        "say_slower": "Saktare",
+        "say_faster": "Snabbare"
+      }
     },
     "summary": {
       "title": "Sammanfattning",
@@ -5723,6 +5779,23 @@
       "body": "Avslutat och sparat i träningsloggen med {{min}} min, i dagboken som ”RPE ej angivet”. Lägg till ansträngningen i träningsloggen så räknas passet in i belastningen.",
       "bodyRated": "Avslutat och sparat i träningsloggen med {{min}} min, med din ansträngning.",
       "note": "Sparat och avslutat av dig."
+    },
+    "otherWindow": {
+      "title": "Träningen är öppen i ett annat fönster",
+      "body": "För att inget ska skrivas över skriver bara ett fönster i taget.",
+      "take": "Fortsätt här",
+      "ended": "Träningen avslutades i det andra fönstret",
+      "back": "Till träningen"
+    },
+    "receipt": {
+      "local": "Sparat på den här enheten",
+      "confirmed": "Bekräftat i ditt konto",
+      "last": "Senaste bekräftelsen: {{date}}",
+      "open": "Visa synkningen",
+      "confirmedPartly": "Bekräftat i ditt konto, utan hälsouppgifter",
+      "now": "Synka nu",
+      "retry": "Försök igen",
+      "failed": "Synkningen misslyckades. Passet finns kvar på den här enheten."
     }
   },
   "search": {
@@ -5871,7 +5944,12 @@
         "up": "senaste 4 veckorna {{delta}} % över de 4 innan",
         "down": "senaste 4 veckorna {{delta}} % under de 4 innan",
         "within_noise": "senaste 4 veckorna: ingen urskiljbar skillnad mot de 4 innan"
-      }
+      },
+      "reps": "Repetitioner för rekordet",
+      "exact": "Exakt {{reps}}: {{kg}} kg · {{date}}",
+      "atLeast": "Minst {{reps}}: {{kg}} kg · {{date}}",
+      "exactNone": "Exakt {{reps}}: inget set ännu",
+      "atLeastNone": "Minst {{reps}}: inget set ännu"
     },
     "week": {
       "title": "Den här veckan",
@@ -6337,7 +6415,16 @@
       "split_500": "Mål {{value}} /500 m",
       "split_100": "Mål {{value}} /100 m"
     },
-    "go": "Starta"
+    "go": "Starta",
+    "paceKind": {
+      "label": "Vad betyder tempot?",
+      "guide": "Riktvärde",
+      "cap": "Högst så snabbt",
+      "floor": "Minst så snabbt",
+      "range": "Intervall"
+    },
+    "paceSlow": "Långsammaste tempo (min/km)",
+    "paceRangeOpen": "Ett intervall behöver det snabba tempot ovan och en långsammare gräns."
   },
   "motionLog": {
     "title": "Sparade analyser",
@@ -9490,5 +9577,39 @@
       "fetch": "Hämta tillbaka från kontot",
       "fetchHint": "Allt som finns i kontot kommer tillbaka till den här enheten."
     }
+  },
+  "teamGoals": {
+    "link": "Lagmål",
+    "eyebrow": "Tillsammans",
+    "title": "Lagmål",
+    "intro": "Ett frivilligt veckomål i avslutade pass. Bara det du slår på delas.",
+    "off": "Lagmål finns inte här.",
+    "failed": "Det gick inte. Kontrollera anslutningen och försök igen.",
+    "none": "Inget lagmål ännu. En ansluten tränare kan skapa ett.",
+    "recovery": "Den här veckan är en återhämtningsvecka",
+    "recoveryNote": "Återhämtningsvecka: inget mål, inget att ta igen.",
+    "target_one": "{{count}} pass i veckan",
+    "target_other": "{{count}} pass i veckan",
+    "own_one": "Du den här veckan: {{count}} pass",
+    "own_other": "Du den här veckan: {{count}} pass",
+    "units_one": "{{count}} pass",
+    "units_other": "{{count}} pass",
+    "joinNote": "Att vara med är frivilligt och först privat: ingen ser att du deltar.",
+    "join": "Gå med",
+    "displayName": "Namn i gruppen",
+    "visible": "Synlig i gruppen",
+    "visibleHint": "Gruppen och tränaren ser ditt namn och antalet pass den här veckan, inget annat. Det skickas när du öppnar sidan. Stänger du av raderas det.",
+    "leave": "Lämna",
+    "group": "Synlig grupp",
+    "groupEmpty": "Ingen är synlig.",
+    "unnamed": "Utan namn",
+    "new": "Nytt lagmål",
+    "name": "Målets namn",
+    "perWeek": "Pass i veckan",
+    "create": "Skapa",
+    "delete": "Radera målet",
+    "deleteNote": "Målet försvinner för alla, inklusive deltaganden.",
+    "deleteYes": "Ta bort permanent",
+    "dropNote": "Även dina lagmål och deltaganden tas bort."
   }
 }

@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { PainUnknownNote } from '@/features/plan/PainUnknownNote'
 import type { SheetHint } from '@/features/plan/startFlow'
 import { Play, X } from 'lucide-react'
 import { PACE_RULES, PACE_SOURCES, type RiegelGroup } from '@/data/paceRules'
+import { PACE_KINDS, paceLimit, type PaceKind } from '@/domain/paceGuide'
 import { formatMinSec, formatTarget, parseRunTarget, parseTarget, type RunTargetMode, type TargetUnit } from '@/domain/targetPace'
 import type { SheetPart, StartKind } from '@/domain/trainingStart'
 import { cn } from '@/lib/utils'
@@ -44,6 +45,10 @@ export interface RunSheetValues {
   mode: RunMode
   /** Zielpace s/km (mode pace), Zielzeit je Abschnitt s (seg), Minuten (dur), Meter (dist). */
   value: number | null
+  /** Nur bei `pace`: was die Zahl bedeutet (ohne Angabe: Richtwert, keine Richtungsansage). */
+  paceKind?: PaceKind | null
+  /** Langsame Grenze im Bereich, s/km. */
+  paceSlow?: number | null
 }
 
 export type SheetResult =
@@ -82,6 +87,7 @@ export function StartSheet({ title, kind, review = null, distanceParts = [], tim
   const [list, setList] = useState<SheetPart[]>(parts ?? [])
   const [rv, setRv] = useState<RunSheetValues | null>(run ?? null)
   const [text, setText] = useState(() => (run?.value == null ? '' : run.mode === 'pace' || run.mode === 'seg' ? formatMinSec(run.value) : run.mode === 'dist' ? String(run.value / 1000) : String(run.value)))
+  const [slow, setSlow] = useState(() => (run?.paceSlow == null ? '' : formatMinSec(run.paceSlow)))
   const [cyc, setCyc] = useState(() => (cyclic?.value != null ? formatTarget(cyclic.unit, cyclic.value) : ''))
   const go = useRef<HTMLButtonElement>(null)
   useEffect(() => go.current?.focus(), [])
@@ -95,14 +101,29 @@ export function StartSheet({ title, kind, review = null, distanceParts = [], tim
   ]
   const blocked = list.some((p) => invalidOf(p).length > 0) || (kind === 'run_intervals' && rv != null && [rv.reps, rv.workM, rv.restS].some((v) => v != null && !Number.isInteger(v)))
 
+  const paceKind = rv?.mode === 'pace' ? (rv.paceKind ?? null) : null
+  const paceSlow = paceKind === 'range' ? parseRunTarget('pace', slow) : null
+  // Ein Bereich braucht zwei Grenzen, die langsame hinter der schnellen: sonst gäbe es still keine Ansage.
+  const rangeOpen = paceKind === 'range' && !paceLimit('range', parseRunTarget('pace', text), paceSlow)
   const start = () => {
+    if (rangeOpen) return
     if (blocked) return
     if (kind === 'strength' || kind === 'bodyweight' || kind === 'mixed') onStart({ kind: 'sets', parts: list })
-    else if (rv) onStart({ kind: 'run', values: { ...rv, value: parseRunTarget(rv.mode, text) } })
+    else if (rv) onStart({ kind: 'run', values: { ...rv, value: parseRunTarget(rv.mode, text), paceKind, paceSlow } })
     else if (cyclic) onStart({ kind: 'cyclic', unit: cyclic.unit, value: parseTarget(cyclic.unit, cyc) })
   }
 
   const input = 'mt-1 block min-h-12 w-full min-w-0 rounded-[14px] border border-line-strong bg-surface-raised px-3 text-[18px]'
+  // Auswahlgruppe: Pfeiltasten wandern und wählen, die Tabulatortaste trifft nur die gewählte.
+  const arrows = (e: KeyboardEvent<HTMLDivElement>) => {
+    const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
+    if (!step) return
+    e.preventDefault()
+    const all = [...e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]')]
+    const next = all[(all.indexOf(document.activeElement as HTMLButtonElement) + step + all.length) % all.length]
+    next.focus()
+    next.click()
+  }
   const chip = (on: boolean) => cn('min-h-11 rounded-pill border px-3 text-[13px]', on ? 'border-accent bg-accent-quiet font-semibold text-accent-text' : 'border-line')
   const rule = PACE_RULES[0]
   const source = PACE_SOURCES[rule.evidence.sourceIds[0]]
@@ -186,6 +207,22 @@ export function StartSheet({ title, kind, review = null, distanceParts = [], tim
                 <span className="label-tag">{t(`startSheet.field.${rv.mode}`)}</span>
                 <input type="text" inputMode={rv.mode === 'pace' || rv.mode === 'seg' ? 'text' : 'decimal'} placeholder={rv.mode === 'pace' ? '4:30' : rv.mode === 'seg' ? '3:36' : rv.mode === 'dur' ? '45' : '10'} value={text} onChange={(e) => setText(e.target.value)} data-testid="start-sheet-target" className={input} />
               </label>
+              {rv.mode === 'pace' && (
+                <div className="space-y-2" data-testid="start-sheet-pace-kind">
+                  <div role="radiogroup" aria-label={t('startSheet.paceKind.label')} className="flex flex-wrap gap-2" onKeyDown={arrows}>
+                    {([null, ...PACE_KINDS] as const).map((k) => (
+                      <button key={k ?? 'guide'} type="button" role="radio" aria-checked={paceKind === k} tabIndex={paceKind === k ? 0 : -1} onClick={() => setRv({ ...rv, paceKind: k })} data-testid={`start-sheet-pacekind-${k ?? 'guide'}`} className={chip(paceKind === k)}>{t(`startSheet.paceKind.${k ?? 'guide'}`)}</button>
+                    ))}
+                  </div>
+                  {paceKind === 'range' && (
+                    <label className="block text-[12px]">
+                      <span className="label-tag">{t('startSheet.paceSlow')}</span>
+                      <input type="text" inputMode="text" placeholder="6:00" value={slow} onChange={(e) => setSlow(e.target.value)} data-testid="start-sheet-pace-slow" className={input} />
+                    </label>
+                  )}
+                  {rangeOpen && <p className="text-[12px] text-warning" data-testid="start-sheet-pace-range-open">{t('startSheet.paceRangeOpen')}</p>}
+                </div>
+              )}
               {rv.mode === 'pace' && paceOffers && (paceOffers.plan != null || paceOffers.last != null || paceOffers.test) && (
                 <div className="space-y-2" data-testid="start-sheet-pace-offers">
                   <div className="flex flex-wrap gap-2">
@@ -212,7 +249,7 @@ export function StartSheet({ title, kind, review = null, distanceParts = [], tim
         </div>
         {/* «Start» immer an derselben Stelle: unten, volle Breite. */}
         <div className="border-t border-line px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
-          <button ref={go} type="button" onClick={start} disabled={blocked} data-testid="start-sheet-go" className="k-action disabled:opacity-45 flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold">
+          <button ref={go} type="button" onClick={start} disabled={blocked || rangeOpen} data-testid="start-sheet-go" className="k-action disabled:opacity-45 flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold">
             <Play size={20} aria-hidden />{t('startSheet.go')}
           </button>
         </div>

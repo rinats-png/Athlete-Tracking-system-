@@ -10,6 +10,7 @@ import { currentUser } from '@/lib/supabase/auth'
 import { countPending, onSyncStateChange, readConflicts, readSyncState, resolveConflict, SyncHeld, syncOnce, takeBackDeletion, waitingForOwner, type SyncReport } from '@/lib/supabase/sync'
 import type { Choice, Conflict } from '@/domain/syncMerge'
 import { dropServerCopy } from '@/lib/supabase/serverCopy'
+import { teamGoalsEnabled } from '@/lib/supabase/teamGoals'
 import { useAskingFirst } from '@/features/shared/useAskingFirst'
 import { UnsentCopies } from './UnsentCopies'
 import { UploadQuestion } from './UploadQuestion'
@@ -260,6 +261,7 @@ export function SyncPanel() {
             {dropping === 'ask' && (
               <div role="alert" className="mt-1 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
                 <p>{t('serverErase.dropConfirm')}</p>
+                {teamGoalsEnabled() && <p>{t('teamGoals.dropNote')}</p>}
                 <Button type="button" size="sm" variant="primary" className="mt-2" disabled={busy} onClick={() => void eraseServerCopy()}>
                   {t('serverErase.dropYes')}
                 </Button>

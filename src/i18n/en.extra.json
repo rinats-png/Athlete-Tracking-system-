@@ -1030,7 +1030,10 @@
       "voiceHint": "The female and male voices are built into the app and sound the same on every device. Anything they do not cover is spoken by the device voice.",
       "rest": "Rest between sets",
       "restOff": "No rest timer",
-      "restHint": "Applies where the session sets no rest of its own. This device only."
+      "restHint": "Applies where the session sets no rest of its own. This device only.",
+      "sound": "Signal tones",
+      "soundHint": "Also applies to the end of a timed test. Vibration and display stay on.",
+      "animations": "Animations"
     }
   },
   "assessments": {
@@ -3037,7 +3040,10 @@
       "period": "{{n}} sessions from {{from}} to {{to}}",
       "noHr": "{{n}} sessions without heart rate — missing stays missing, nothing is filled in.",
       "skipped": "{{n}} rows without a readable date skipped.",
-      "apply": "Import"
+      "apply": "Import",
+      "similar_one": "{{count}} session looks like one you already have. Untick it if it is a duplicate; nothing gets deleted.",
+      "similar_other": "{{count}} sessions look like ones you already have. Untick duplicates; nothing gets deleted.",
+      "similarLine": "{{day}}: {{name}} – similar to {{other}}"
     },
     "addedNone": "Nothing new: all sessions were already there.",
     "stored": {
@@ -3090,7 +3096,8 @@
       "unreadable": "This file could not be read: no activities with a readable date found.",
       "fileFailed": "{{name}}: {{reason}}",
       "moreFailed_one": "… and {{count}} more file",
-      "moreFailed_other": "… and {{count}} more files"
+      "moreFailed_other": "… and {{count}} more files",
+      "retry": "Choose the file again"
     },
     "added_one": "1 new session imported.",
     "added_other": "{{count}} new sessions imported.",
@@ -3808,7 +3815,9 @@
       "title": "Choose a focus",
       "hint": "Several axes are up for choice. KYDON picks none of them; you decide.",
       "first": "Choose a focus first, then the suggestion is built."
-    }
+    },
+    "access": "All {{weeks}} weeks of this plan can be used without buying anything.",
+    "accessPrices": "See prices"
   },
   "block": {
     "eyebrow": "Block",
@@ -4130,7 +4139,8 @@
       "out_of_range": "At most two weeks after the block ends.",
       "two_key": "There is already a key session that day — the app does not accept two on one day.",
       "unknown_occurrence": "Date not found.",
-      "bad_time": "This time is not valid."
+      "bad_time": "This time is not valid.",
+      "stacked": "A caught-up session is already on today. Pick another day so nothing piles up."
     },
     "link": "Calendar",
     "movedFrom": "moved from {{date}}",
@@ -4158,7 +4168,9 @@
       "key_adjacent": "A hard session is already on the day before or after — plan back-to-back hard days on purpose.",
       "event_close": "Close to the competition: plan this session deliberately.",
       "crowded": "There are already two sessions on this day.",
-      "outside_block": "The day lies outside the block; weekly check and report still count the session."
+      "outside_block": "The day lies outside the block; weekly check and report still count the session.",
+      "stacked": "That day already holds a caught-up session.",
+      "back_to_back": "Right next to another caught-up session."
     },
     "ev": {
       "competition": "Competition",
@@ -4199,7 +4211,21 @@
       "done": "File created. Open it now so your calendar takes over the events – on a later export it replaces existing events instead of duplicating them.",
       "cancelled": "Included as cancelled: {{count}}."
     },
-    "warnNote": "KYDON rule, not scientifically reviewed: these notes are meant to draw your attention. They block nothing and clear nothing."
+    "warnNote": "KYDON rule, not scientifically reviewed: these notes are meant to draw your attention. They block nothing and clear nothing.",
+    "spread": {
+      "open": "Spread missed sessions",
+      "apply_one": "Apply ({{count}} date)",
+      "apply_other": "Apply ({{count}} dates)",
+      "unplaced_one": "{{count}} session has no suitable free day and stays where it is.",
+      "unplaced_other": "{{count}} sessions have no suitable free day and stay where they are.",
+      "done": "Sessions redistributed.",
+      "undo": "Undo"
+    },
+    "conflict": {
+      "body": "The plan has been changed elsewhere in the meantime. Please check again before applying.",
+      "now": "This date is now {{date}}.",
+      "again": "Check the current plan"
+    }
   },
   "own": {
     "title": "Create your own plan",
@@ -4417,7 +4443,7 @@
     "no": "no",
     "progress": "Progress",
     "withdraw": "Withdraw",
-    "noProgress": "Nothing reported yet.",
+    "noProgress": "No report yet. The device may be offline; nothing counts as missed.",
     "sessionN": "Session {{n}}",
     "link": "Assign plan to athlete",
     "status": {
@@ -4433,7 +4459,19 @@
     "moves": "Moved sessions",
     "noMoves": "No moves.",
     "moveLine": "{{from}} → {{to}}",
-    "ruleNote": "This plan contains rule-based sessions. They only arrive if the person’s profile has a sport and training years and the rule applies to them. Otherwise they cannot accept the plan."
+    "ruleNote": "This plan contains rule-based sessions. They only arrive if the person’s profile has a sport and training years and the rule applies to them. Otherwise they cannot accept the plan.",
+    "need": {
+      "filter": "Filter by need",
+      "all": "All",
+      "waiting": "Awaiting reply",
+      "reporting": "Reports pending",
+      "unknown": "Status unknown"
+    },
+    "needLine": {
+      "waiting": "Waiting for a reply.",
+      "reporting": "Pending: whatever the device has not reported yet does not count as missed.",
+      "unknown": "Unknown: 'done' is not shared."
+    }
   },
   "lib": {
     "save": "Save as template",
@@ -4978,7 +5016,18 @@
       "durationS": "Duration in s",
       "distanceM": "Distance in m"
     },
-    "notNumber": "{{field}}: that is not a number. Nothing was changed, the set is still open."
+    "notNumber": "{{field}}: that is not a number. Nothing was changed, the set is still open.",
+    "place": {
+      "title": "Where are you training?",
+      "gym": "Gym",
+      "home": "Home",
+      "travel": "Travelling"
+    },
+    "manual": "Choose yourself",
+    "skip": "Skip this exercise",
+    "skipped": "Skipped.",
+    "unskip": "Do it after all",
+    "gearNoneAway": "Nothing selected: only exercises without equipment."
   },
   "fit": {
     "match": "Fits {{sport}}",
@@ -5284,7 +5333,8 @@
       "of": "of {{total}}",
       "next": "Up next",
       "sound": "Sound at 3-2-1 and at the end · works offline too",
-      "skip": "Skip rest"
+      "skip": "Skip rest",
+      "over": "Rest over"
     },
     "camera": {
       "chip": "Camera counts",
@@ -5644,7 +5694,13 @@
       },
       "subSwitch": "Switch between pace and distance",
       "segDone": "Segment done (no location)",
-      "segDoneShort": "Done"
+      "segDoneShort": "Done",
+      "paceHint": {
+        "slower": "Slow down – limit {{pace}} /km",
+        "faster": "Speed up – limit {{pace}} /km",
+        "say_slower": "Slow down",
+        "say_faster": "Speed up"
+      }
     },
     "summary": {
       "title": "Summary",
@@ -5723,6 +5779,23 @@
       "body": "Ended and saved to the training log with {{min}} min, in the diary as “RPE not recorded”. Add the effort in the training log so the session counts towards your load.",
       "bodyRated": "Ended and saved to the training log with {{min}} min, including your effort.",
       "note": "Saved and ended by you."
+    },
+    "otherWindow": {
+      "title": "Workout is open in another window",
+      "body": "To avoid overwriting anything, only one window writes at a time.",
+      "take": "Continue here",
+      "ended": "The workout was ended in the other window",
+      "back": "To training"
+    },
+    "receipt": {
+      "local": "Saved on this device",
+      "confirmed": "Confirmed in your account",
+      "last": "Last confirmation: {{date}}",
+      "open": "View sync",
+      "confirmedPartly": "Confirmed in your account, excluding health details",
+      "now": "Sync now",
+      "retry": "Try again",
+      "failed": "Sync did not succeed. The session stays on this device."
     }
   },
   "search": {
@@ -5871,7 +5944,12 @@
         "up": "last 4 weeks {{delta}} % above the 4 before",
         "down": "last 4 weeks {{delta}} % below the 4 before",
         "within_noise": "last 4 weeks: no detectable difference from the 4 before"
-      }
+      },
+      "reps": "Reps for the record",
+      "exact": "Exactly {{reps}}: {{kg}} kg · {{date}}",
+      "atLeast": "At least {{reps}}: {{kg}} kg · {{date}}",
+      "exactNone": "Exactly {{reps}}: no set yet",
+      "atLeastNone": "At least {{reps}}: no set yet"
     },
     "week": {
       "title": "This week",
@@ -6337,7 +6415,16 @@
       "split_500": "Target {{value}} /500 m",
       "split_100": "Target {{value}} /100 m"
     },
-    "go": "Start"
+    "go": "Start",
+    "paceKind": {
+      "label": "What does the pace mean?",
+      "guide": "Guide value",
+      "cap": "No faster than this",
+      "floor": "At least this fast",
+      "range": "Range"
+    },
+    "paceSlow": "Slowest pace (min/km)",
+    "paceRangeOpen": "A range needs the faster pace above and a slower limit."
   },
   "motionLog": {
     "title": "Saved analyses",
@@ -9490,5 +9577,39 @@
       "fetch": "Bring it back from the account",
       "fetchHint": "Everything in your account comes back to this device."
     }
+  },
+  "teamGoals": {
+    "link": "Team goals",
+    "eyebrow": "Together",
+    "title": "Team goals",
+    "intro": "A voluntary weekly goal counted in finished sessions. Only what you switch on is shared.",
+    "off": "Team goals are not available here.",
+    "failed": "That did not work. Check your connection and try again.",
+    "none": "No team goal yet. A connected coach can create one.",
+    "recovery": "This is a recovery week",
+    "recoveryNote": "Recovery week: no goal, nothing to make up.",
+    "target_one": "{{count}} session per week",
+    "target_other": "{{count}} sessions per week",
+    "own_one": "You this week: {{count}} session",
+    "own_other": "You this week: {{count}} sessions",
+    "units_one": "{{count}} session",
+    "units_other": "{{count}} sessions",
+    "joinNote": "Joining is voluntary and private at first: nobody can see that you take part.",
+    "join": "Join",
+    "displayName": "Name in the group",
+    "visible": "Visible in the group",
+    "visibleHint": "The group and the coach see your name and your number of sessions this week, nothing else. It is reported when you open this page. Switching off deletes it.",
+    "leave": "Leave",
+    "group": "Visible group",
+    "groupEmpty": "Nobody is visible.",
+    "unnamed": "No name",
+    "new": "New team goal",
+    "name": "Goal name",
+    "perWeek": "Sessions per week",
+    "create": "Create",
+    "delete": "Delete goal",
+    "deleteNote": "The goal disappears for everyone, including participation.",
+    "deleteYes": "Delete for good",
+    "dropNote": "Your team goals and participation are deleted too."
   }
 }

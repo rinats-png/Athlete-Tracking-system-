@@ -891,6 +891,9 @@ h2.font-display { letter-spacing: -0.025em; }
 }
 .k-feier { animation: k-feier 300ms var(--ease-out) 150ms backwards; transform-origin: left center; }
 @media (prefers-reduced-motion: reduce) { .k-feier { animation: none; } }
+/* Animationen in den Trainingseinstellungen aus (K12). */
+:root[data-anim='off'] .k-feier { animation: none; }
+:root[data-anim='off'] *, :root[data-anim='off'] *::before, :root[data-anim='off'] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 
 /* Das Referenzspektrum: die Achse zeichnet sich, dann erscheinen die Marken.
    Die Reihenfolge ist die Aussage — erst der Massstab, dann die Werte

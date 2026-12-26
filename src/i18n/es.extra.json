@@ -1030,7 +1030,10 @@
       "voiceHint": "Las voces femenina y masculina están integradas en la app y suenan igual en cualquier dispositivo. Lo que no cubren lo dice la voz del dispositivo.",
       "rest": "Descanso entre series",
       "restOff": "Sin cronómetro de descanso",
-      "restHint": "Se aplica cuando la sesión no indica su propio descanso. Solo en este dispositivo."
+      "restHint": "Se aplica cuando la sesión no indica su propio descanso. Solo en este dispositivo.",
+      "sound": "Señales sonoras",
+      "soundHint": "También vale para el final de una prueba cronometrada. La vibración y la pantalla siguen.",
+      "animations": "Animaciones"
     }
   },
   "assessments": {
@@ -3037,7 +3040,10 @@
       "period": "{{n}} sesiones del {{from}} al {{to}}",
       "noHr": "{{n}} sesiones sin frecuencia cardíaca — lo que falta sigue faltando, no se completa nada.",
       "skipped": "{{n}} filas sin fecha legible omitidas.",
-      "apply": "Importar"
+      "apply": "Importar",
+      "similar_one": "{{count}} sesión se parece a una que ya tienes. Desmárcala si está duplicada; no se borra nada.",
+      "similar_other": "{{count}} sesiones se parecen a otras que ya tienes. Desmarca las duplicadas; no se borra nada.",
+      "similarLine": "{{day}}: {{name}} – parecida a {{other}}"
     },
     "addedNone": "Nada nuevo: todas las sesiones ya estaban.",
     "stored": {
@@ -3090,7 +3096,8 @@
       "unreadable": "No se pudo leer este archivo: no se encontraron actividades con fecha legible.",
       "fileFailed": "{{name}}: {{reason}}",
       "moreFailed_one": "… y {{count}} archivo más",
-      "moreFailed_other": "… y {{count}} archivos más"
+      "moreFailed_other": "… y {{count}} archivos más",
+      "retry": "Elegir el archivo de nuevo"
     },
     "added_one": "1 sesión nueva importada.",
     "added_other": "{{count}} sesiones nuevas importadas.",
@@ -3808,7 +3815,9 @@
       "title": "Elige una prioridad",
       "hint": "Hay varios ejes para elegir. KYDON no elige ninguno, eso lo decides tú.",
       "first": "Elige primero una prioridad y entonces se crea la propuesta."
-    }
+    },
+    "access": "Las {{weeks}} semanas de este plan se pueden usar sin comprar nada.",
+    "accessPrices": "Ver precios"
   },
   "block": {
     "eyebrow": "Bloque",
@@ -4130,7 +4139,8 @@
       "out_of_range": "Como máximo dos semanas después del bloque.",
       "two_key": "Ese día ya hay una sesión clave; la app no acepta dos el mismo día.",
       "unknown_occurrence": "Fecha no encontrada.",
-      "bad_time": "Esta hora no es válida."
+      "bad_time": "Esta hora no es válida.",
+      "stacked": "Hoy ya hay una sesión recuperada. Elige otro día para que no se acumulen."
     },
     "link": "Calendario",
     "movedFrom": "movida del {{date}}",
@@ -4158,7 +4168,9 @@
       "key_adjacent": "Ya hay una sesión dura el día anterior o siguiente: planifica dos días duros seguidos a conciencia.",
       "event_close": "Cerca de la competición: planifica esta sesión con intención.",
       "crowded": "Ese día ya hay dos sesiones.",
-      "outside_block": "El día está fuera del bloque; la revisión semanal y el informe cuentan igualmente la sesión."
+      "outside_block": "El día está fuera del bloque; la revisión semanal y el informe cuentan igualmente la sesión.",
+      "stacked": "Ese día ya tiene una sesión recuperada.",
+      "back_to_back": "Justo al lado de otra sesión recuperada."
     },
     "ev": {
       "competition": "Competición",
@@ -4199,7 +4211,21 @@
       "done": "Archivo creado. Ábrelo ahora para que tu calendario adopte las citas: en una nueva exportación sustituye las citas existentes en lugar de duplicarlas.",
       "cancelled": "Incluidas como canceladas: {{count}}."
     },
-    "warnNote": "Regla de KYDON, sin revisión científica: estos avisos solo quieren llamar tu atención. No bloquean ni autorizan nada."
+    "warnNote": "Regla de KYDON, sin revisión científica: estos avisos solo quieren llamar tu atención. No bloquean ni autorizan nada.",
+    "spread": {
+      "open": "Repartir las sesiones perdidas",
+      "apply_one": "Aplicar ({{count}} fecha)",
+      "apply_other": "Aplicar ({{count}} fechas)",
+      "unplaced_one": "{{count}} sesión no encuentra un día libre adecuado y se queda donde está.",
+      "unplaced_other": "{{count}} sesiones no encuentran un día libre adecuado y se quedan donde están.",
+      "done": "Sesiones repartidas.",
+      "undo": "Deshacer"
+    },
+    "conflict": {
+      "body": "El plan se ha modificado en otro sitio mientras tanto. Revísalo antes de aplicar.",
+      "now": "Esta sesión está ahora el {{date}}.",
+      "again": "Revisar el estado actual"
+    }
   },
   "own": {
     "title": "Crear tu propio plan",
@@ -4417,7 +4443,7 @@
     "no": "no",
     "progress": "Progreso",
     "withdraw": "Retirar",
-    "noProgress": "Aún no hay nada comunicado.",
+    "noProgress": "Aún no hay avisos. El dispositivo puede estar sin conexión; nada cuenta como perdido.",
     "sessionN": "Sesión {{n}}",
     "link": "Asignar plan al atleta",
     "status": {
@@ -4433,7 +4459,19 @@
     "moves": "Sesiones movidas",
     "noMoves": "Sin cambios.",
     "moveLine": "{{from}} → {{to}}",
-    "ruleNote": "Este plan contiene sesiones basadas en reglas. Solo llegan si el perfil de la persona indica deporte y años de entrenamiento y la regla se le aplica. Si no, no puede aceptar el plan."
+    "ruleNote": "Este plan contiene sesiones basadas en reglas. Solo llegan si el perfil de la persona indica deporte y años de entrenamiento y la regla se le aplica. Si no, no puede aceptar el plan.",
+    "need": {
+      "filter": "Filtrar por necesidad",
+      "all": "Todos",
+      "waiting": "Esperando respuesta",
+      "reporting": "Avisos pendientes",
+      "unknown": "Estado desconocido"
+    },
+    "needLine": {
+      "waiting": "Esperando una respuesta.",
+      "reporting": "Pendiente: lo que el dispositivo aún no ha enviado no cuenta como perdido.",
+      "unknown": "Desconocido: «hecho» no está compartido."
+    }
   },
   "lib": {
     "save": "Guardar como plantilla",
@@ -4978,7 +5016,18 @@
       "durationS": "Duración en s",
       "distanceM": "Distancia en m"
     },
-    "notNumber": "{{field}}: no es un número. No se ha cambiado nada, la serie sigue abierta."
+    "notNumber": "{{field}}: no es un número. No se ha cambiado nada, la serie sigue abierta.",
+    "place": {
+      "title": "¿Dónde entrenas?",
+      "gym": "Gimnasio",
+      "home": "Casa",
+      "travel": "De viaje"
+    },
+    "manual": "Elegir tú",
+    "skip": "Saltar este ejercicio",
+    "skipped": "Saltado.",
+    "unskip": "Hacerlo de todos modos",
+    "gearNoneAway": "Nada seleccionado: solo ejercicios sin material."
   },
   "fit": {
     "match": "Encaja con {{sport}}",
@@ -5284,7 +5333,8 @@
       "of": "de {{total}}",
       "next": "A continuación",
       "sound": "Sonido en 3-2-1 y al final · también sin conexión",
-      "skip": "Saltar descanso"
+      "skip": "Saltar descanso",
+      "over": "Descanso terminado"
     },
     "camera": {
       "chip": "La cámara cuenta",
@@ -5644,7 +5694,13 @@
       },
       "subSwitch": "Cambiar entre ritmo y distancia",
       "segDone": "Tramo terminado (sin ubicación)",
-      "segDoneShort": "Listo"
+      "segDoneShort": "Listo",
+      "paceHint": {
+        "slower": "Más despacio: límite {{pace}} /km",
+        "faster": "Más rápido: límite {{pace}} /km",
+        "say_slower": "Más despacio",
+        "say_faster": "Más rápido"
+      }
     },
     "summary": {
       "title": "Resumen",
@@ -5723,6 +5779,23 @@
       "body": "Terminada y guardada en el registro de entrenamiento con {{min}} min, en el diario como «RPE no registrado». Añade el esfuerzo en el registro para que la sesión cuente en la carga.",
       "bodyRated": "Terminada y guardada en el registro de entrenamiento con {{min}} min, con tu esfuerzo.",
       "note": "Guardada y terminada por ti."
+    },
+    "otherWindow": {
+      "title": "El entrenamiento está abierto en otra ventana",
+      "body": "Para no sobrescribir nada, solo una ventana escribe a la vez.",
+      "take": "Continuar aquí",
+      "ended": "El entrenamiento se ha terminado en la otra ventana",
+      "back": "Ir a entrenamiento"
+    },
+    "receipt": {
+      "local": "Guardado en este dispositivo",
+      "confirmed": "Confirmado en tu cuenta",
+      "last": "Última confirmación: {{date}}",
+      "open": "Ver sincronización",
+      "confirmedPartly": "Confirmado en tu cuenta, sin los datos de salud",
+      "now": "Sincronizar ahora",
+      "retry": "Reintentar",
+      "failed": "La sincronización no se ha completado. La sesión sigue en este dispositivo."
     }
   },
   "search": {
@@ -5871,7 +5944,12 @@
         "up": "últimas 4 semanas {{delta}} % por encima de las 4 anteriores",
         "down": "últimas 4 semanas {{delta}} % por debajo de las 4 anteriores",
         "within_noise": "últimas 4 semanas: ninguna diferencia apreciable con las 4 anteriores"
-      }
+      },
+      "reps": "Repeticiones para el récord",
+      "exact": "Exactamente {{reps}}: {{kg}} kg · {{date}}",
+      "atLeast": "Al menos {{reps}}: {{kg}} kg · {{date}}",
+      "exactNone": "Exactamente {{reps}}: aún sin serie",
+      "atLeastNone": "Al menos {{reps}}: aún sin serie"
     },
     "week": {
       "title": "Esta semana",
@@ -6337,7 +6415,16 @@
       "split_500": "Objetivo {{value}} /500 m",
       "split_100": "Objetivo {{value}} /100 m"
     },
-    "go": "Empezar"
+    "go": "Empezar",
+    "paceKind": {
+      "label": "¿Qué significa el ritmo?",
+      "guide": "Orientativo",
+      "cap": "No más rápido",
+      "floor": "Al menos así de rápido",
+      "range": "Intervalo"
+    },
+    "paceSlow": "Ritmo más lento (min/km)",
+    "paceRangeOpen": "Un intervalo necesita el ritmo rápido arriba y un límite más lento."
   },
   "motionLog": {
     "title": "Análisis guardados",
@@ -9490,5 +9577,39 @@
       "fetch": "Recuperar de la cuenta",
       "fetchHint": "Todo lo que hay en la cuenta vuelve a este dispositivo."
     }
+  },
+  "teamGoals": {
+    "link": "Objetivos de equipo",
+    "eyebrow": "En equipo",
+    "title": "Objetivos de equipo",
+    "intro": "Un objetivo semanal voluntario en sesiones terminadas. Solo se comparte lo que tú actives.",
+    "off": "Los objetivos de equipo no están disponibles aquí.",
+    "failed": "No ha funcionado. Comprueba la conexión e inténtalo de nuevo.",
+    "none": "Aún no hay objetivo de equipo. Un entrenador conectado puede crear uno.",
+    "recovery": "Esta semana es de recuperación",
+    "recoveryNote": "Semana de recuperación: sin objetivo, nada que recuperar.",
+    "target_one": "{{count}} sesión por semana",
+    "target_other": "{{count}} sesiones por semana",
+    "own_one": "Tú esta semana: {{count}} sesión",
+    "own_other": "Tú esta semana: {{count}} sesiones",
+    "units_one": "{{count}} sesión",
+    "units_other": "{{count}} sesiones",
+    "joinNote": "Participar es voluntario y al principio privado: nadie ve que participas.",
+    "join": "Participar",
+    "displayName": "Nombre en el grupo",
+    "visible": "Visible en el grupo",
+    "visibleHint": "El grupo y el entrenador ven tu nombre y el número de sesiones de esta semana, nada más. Se envía al abrir esta página. Al desactivarlo se borra.",
+    "leave": "Salir",
+    "group": "Grupo visible",
+    "groupEmpty": "Nadie es visible.",
+    "unnamed": "Sin nombre",
+    "new": "Nuevo objetivo de equipo",
+    "name": "Nombre del objetivo",
+    "perWeek": "Sesiones por semana",
+    "create": "Crear",
+    "delete": "Eliminar objetivo",
+    "deleteNote": "El objetivo desaparece para todos, incluidas las participaciones.",
+    "deleteYes": "Eliminar definitivamente",
+    "dropNote": "También se eliminan tus objetivos de equipo y participaciones."
   }
 }

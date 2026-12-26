@@ -13,6 +13,7 @@ import { adviceMode } from '@/lib/adviceMode'
 import { planMode } from '@/domain/planMode'
 import { absoluteVisible } from '@/domain/barPath'
 import { JUMP_VALIDATION } from '@/data/jumpValidation'
+import { teamGoalsEnabled } from '@/lib/supabase/teamGoals'
 import { planAssignEnabled } from '@/lib/planAssign'
 import { PlanOffersPanel } from '@/features/plan/PlanOffersPanel'
 import { addDays, blockWeek, daysToRetest, mondayOf, occurrences, openSessionsOn, sessionInWeek, shownBlock, weekChecks } from '@/domain/trainingBlock'
@@ -241,6 +242,7 @@ export function PlanHubScreen() {
         <Row to="/diagnostik" lead={<RowThumb><ClipboardList aria-hidden /></RowThumb>} title={t('planHub.shortcut.tests')} />
         <Row to="/training" lead={<RowThumb><Library aria-hidden /></RowThumb>} title={t('planHub.shortcut.library')} />
         <Row to="/fragen" lead={<RowThumb><MessageSquareText aria-hidden /></RowThumb>} title={t('planHub.shortcut.ask')} />
+        {teamGoalsEnabled() && <Row to="/team-ziel" testId="hub-to-team-goals" lead={<RowThumb><Users aria-hidden /></RowThumb>} title={t('teamGoals.link')} />}
         {!off && role === 'coach' && planAssignEnabled() && <Row to="/plan/zuweisen" testId="hub-to-assign" lead={<RowThumb><Users aria-hidden /></RowThumb>} title={t('assign.link')} />}
       </RowGroup>
       </div>

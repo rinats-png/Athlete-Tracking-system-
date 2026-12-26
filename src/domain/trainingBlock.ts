@@ -4,7 +4,7 @@ import { judgedChange, type JudgedChange } from '@/domain/performanceAssessment'
 import type { BlockPlan } from '@/domain/trainingPlan'
 import type { SportFamily, Phase } from '@/domain/trainingTypes'
 import type { StoredPlanCompletion, StoredPlannedSession, StoredResult, StoredTrainingBlock } from '@/lib/store/localStore'
-import { MOVE_GRACE_DAYS, addDays, blockEndDay, blockWeek, completionKey, dayNum, dayStr, inheritedTime, isDone, occurrences, openOccurrencesOn, sessionDate, sessionInWeek, type Occurrence } from '@/domain/blockDays'
+import { MOVE_GRACE_DAYS, addDays, blockEndDay, blockWeek, completionKey, dayNum, catchUpOccurrences, dayStr, inheritedTime, isDone, occurrences, openOccurrencesOn, sessionDate, sessionInWeek, type Occurrence } from '@/domain/blockDays'
 
 export * from '@/domain/blockDays'
 
@@ -139,7 +139,7 @@ export function findOpenOccurrence(block: StoredTrainingBlock, sessionId: string
 }
 
 export type MoveError = 'unknown_occurrence' | 'done' | 'past' | 'out_of_range' | 'two_key' | 'nothing_changed' | 'bad_time'
-export type MoveWarning = 'key_adjacent' | 'event_close' | 'crowded' | 'outside_block'
+export type MoveWarning = 'key_adjacent' | 'event_close' | 'crowded' | 'outside_block' | 'stacked'
 
 /**
  * Hinweise zu einem Zieltag, bevor jemand verschiebt — sie sperren nicht, sie
@@ -156,6 +156,7 @@ export function moveWarnings(block: StoredTrainingBlock, sessionId: string, plan
   if (self.session.highIntensity && others.some((o) => o.session.highIntensity && o.date !== to && near(o.date, 1))) out.push('key_adjacent')
   if (block.eventDay && dayNum(to) <= dayNum(block.eventDay) && near(block.eventDay, self.session.highIntensity ? 2 : 0)) out.push('event_close')
   if (others.filter((o) => o.date === to).length >= 2) out.push('crowded')
+  if (self.planned !== to && self.date !== to && hasCaughtUp(others, to)) out.push('stacked')
   if (to < block.startDay || to > blockEndDay(block)) out.push('outside_block')
   return out
 }
@@ -192,6 +193,61 @@ export function moveOccurrence(block: StoredTrainingBlock, sessionId: string, pl
   const moves = to === planned && !('time' in ownTime) ? rest : [...rest, { sessionId, from: planned, to, at: now, ...ownTime }]
   return { ok: true, block: { ...block, moves: moves.slice(-400), updatedAt: now } }
 }
+
+/** Liegt an diesem Tag schon eine offene Einheit, die aus der Vergangenheit dorthin nachgeholt wurde? */
+export const hasCaughtUp = (all: Occurrence[], date: string): boolean => all.some((o) => !o.done && o.date === date && o.planned < date)
+
+export interface Placement {
+  sessionId: string
+  planned: string
+  from: string
+  to: string
+  /** Was die Vorschau dazu sagen muss. `back_to_back`: direkt neben einer anderen nachgeholten Einheit. */
+  warnings: (MoveWarning | 'back_to_back')[]
+}
+
+/**
+ * Verpasste Termine neu verteilen (K07): jeder auf einen eigenen freien Tag ab
+ * heute, der älteste zuerst. Frei heisst: dort liegt nichts und es ist nicht der
+ * Wettkampftag. Tage, an denen `moveWarnings` warnt (harte neben harte, zu nah
+ * am Wettkampf), werden nicht belegt; nachgeholte Einheiten liegen möglichst
+ * nicht Tag an Tag und lieber im Block als danach — sonst steht es in der
+ * Vorschau. Bestehende Termine und Erledigtes bleiben, gestapelt wird nichts.
+ * Passt ein Termin nirgends hin, bleibt er stehen (`unplaced`). Das Ergebnis
+ * ist EINE Änderung am Block.
+ */
+export function redistributeMissed(block: StoredTrainingBlock, today: string, now: string): { block: StoredTrainingBlock; placements: Placement[]; unplaced: number } {
+  let next = block
+  const placements: Placement[] = []
+  let unplaced = 0
+  const last = addDays(blockEndDay(block), MOVE_GRACE_DAYS)
+  for (const miss of catchUpOccurrences(block, today)) {
+    const all = occurrences(next)
+    const free: string[] = []
+    for (let day = today; day <= last; day = addDays(day, 1)) if (day !== block.eventDay && !all.some((o) => o.date === day)) free.push(day)
+    const choices = free.flatMap((day) => {
+      const warnings: Placement['warnings'] = moveWarnings(next, miss.session.id, miss.planned, day)
+      if (warnings.some((w) => w !== 'outside_block')) return []
+      if (all.some((o) => !o.done && o.planned < o.date && Math.abs(dayNum(o.date) - dayNum(day)) === 1)) warnings.push('back_to_back')
+      return [{ day, warnings }]
+    })
+    // Ohne Hinweis zuerst, dann «nur eng», dann nach dem Block; unter Gleichen der früheste Tag.
+    const rank = (c: (typeof choices)[number]) => (c.warnings.includes('outside_block') ? 2 : 0) + (c.warnings.includes('back_to_back') ? 1 : 0)
+    const best = [...choices].sort((a, b) => rank(a) - rank(b))[0]
+    const to = best?.day
+    const moved = to ? moveOccurrence(next, miss.session.id, miss.planned, to, today, now) : null
+    if (!moved?.ok) {
+      unplaced++
+      continue
+    }
+    next = moved.block
+    placements.push({ sessionId: miss.session.id, planned: miss.planned, from: miss.date, to: to!, warnings: best.warnings })
+  }
+  return { block: next, placements, unplaced }
+}
+
+/** Was eine Vorschau gesehen hat: ändert es sich, muss neu entschieden werden (Konflikt). */
+export const planStamp = (block: Pick<StoredTrainingBlock, 'sessions' | 'moves' | 'completions'>): string => JSON.stringify([block.sessions, block.moves ?? [], block.completions.length])
 
 /** Einen Termin ganz auf den Plan zurücksetzen: geplanter Tag, geerbte Uhrzeit. */
 export function resetOccurrence(block: StoredTrainingBlock, sessionId: string, planned: string, now: string): StoredTrainingBlock {

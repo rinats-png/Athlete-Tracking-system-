@@ -1030,7 +1030,10 @@
       "voiceHint": "Kvinde- og mandsstemmen er indbygget i appen og lyder ens på alle enheder. Det, de ikke dækker, læses op af enhedens stemme.",
       "rest": "Pause mellem sæt",
       "restOff": "Intet pauseur",
-      "restHint": "Gælder, hvor træningen ikke selv angiver en pause. Kun på denne enhed."
+      "restHint": "Gælder, hvor træningen ikke selv angiver en pause. Kun på denne enhed.",
+      "sound": "Signaltoner",
+      "soundHint": "Gælder også for slutningen af en tidstest. Vibration og visning bevares.",
+      "animations": "Animationer"
     }
   },
   "assessments": {
@@ -3037,7 +3040,10 @@
       "period": "{{n}} træninger fra {{from}} til {{to}}",
       "noHr": "{{n}} træninger uden puls — det, der mangler, forbliver manglende, intet udfyldes.",
       "skipped": "{{n}} rækker uden læsbar dato sprunget over.",
-      "apply": "Importer"
+      "apply": "Importer",
+      "similar_one": "{{count}} pas ligner et, du allerede har. Fjern fluebenet, hvis det er en dublet; intet slettes.",
+      "similar_other": "{{count}} pas ligner nogle, du allerede har. Fjern fluebenet ved dubletter; intet slettes.",
+      "similarLine": "{{day}}: {{name}} – ligner {{other}}"
     },
     "addedNone": "Intet nyt: alle træninger var der allerede.",
     "stored": {
@@ -3090,7 +3096,8 @@
       "unreadable": "Filen kunne ikke læses: fandt ingen aktiviteter med læsbar dato.",
       "fileFailed": "{{name}}: {{reason}}",
       "moreFailed_one": "… og {{count}} fil mere",
-      "moreFailed_other": "… og {{count}} filer mere"
+      "moreFailed_other": "… og {{count}} filer mere",
+      "retry": "Vælg filen igen"
     },
     "added_one": "1 ny træning importeret.",
     "added_other": "{{count}} nye træninger importeret.",
@@ -3808,7 +3815,9 @@
       "title": "Vælg fokus",
       "hint": "Flere akser står til valg. KYDON vælger ingen af dem, det bestemmer du.",
       "first": "Vælg først et fokus, så laves forslaget."
-    }
+    },
+    "access": "Alle {{weeks}} uger i denne plan kan bruges uden køb.",
+    "accessPrices": "Se priser"
   },
   "block": {
     "eyebrow": "Blok",
@@ -4130,7 +4139,8 @@
       "out_of_range": "Højst to uger efter blokkens afslutning.",
       "two_key": "Der er allerede et nøglepas den dag — appen accepterer ikke to samme dag.",
       "unknown_occurrence": "Datoen blev ikke fundet.",
-      "bad_time": "Dette klokkeslæt er ugyldigt."
+      "bad_time": "Dette klokkeslæt er ugyldigt.",
+      "stacked": "Der ligger allerede et indhentet pas i dag. Vælg en anden dag, så intet hober sig op."
     },
     "link": "Kalender",
     "movedFrom": "flyttet fra {{date}}",
@@ -4158,7 +4168,9 @@
       "key_adjacent": "Dagen før eller efter ligger der allerede et hårdt pas — planlæg to hårde dage i træk bevidst.",
       "event_close": "Tæt på konkurrencen: planlæg dette pas bevidst.",
       "crowded": "Der ligger allerede to pas den dag.",
-      "outside_block": "Dagen ligger uden for blokken; ugetjek og rapport tæller stadig passet."
+      "outside_block": "Dagen ligger uden for blokken; ugetjek og rapport tæller stadig passet.",
+      "stacked": "Den dag har allerede et indhentet pas.",
+      "back_to_back": "Lige ved siden af et andet indhentet pas."
     },
     "ev": {
       "competition": "Konkurrence",
@@ -4199,7 +4211,21 @@
       "done": "Fil oprettet. Åbn den nu, så din kalender overtager aftalerne – ved en ny eksport erstatter den eksisterende aftaler i stedet for at fordoble dem.",
       "cancelled": "Medtaget som aflyst: {{count}}."
     },
-    "warnNote": "KYDON-regel, ikke videnskabeligt efterprøvet: disse henvisninger skal gøre dig opmærksom. De spærrer intet og frigiver intet."
+    "warnNote": "KYDON-regel, ikke videnskabeligt efterprøvet: disse henvisninger skal gøre dig opmærksom. De spærrer intet og frigiver intet.",
+    "spread": {
+      "open": "Fordel missede pas",
+      "apply_one": "Anvend ({{count}} dato)",
+      "apply_other": "Anvend ({{count}} datoer)",
+      "unplaced_one": "{{count}} pas har ingen passende ledig dag og bliver stående.",
+      "unplaced_other": "{{count}} pas har ingen passende ledig dag og bliver stående.",
+      "done": "Fordelt på ny.",
+      "undo": "Fortryd"
+    },
+    "conflict": {
+      "body": "Planen er i mellemtiden ændret et andet sted. Tjek igen, før du anvender.",
+      "now": "Denne aftale ligger nu d. {{date}}.",
+      "again": "Tjek den aktuelle plan"
+    }
   },
   "own": {
     "title": "Lav din egen plan",
@@ -4417,7 +4443,7 @@
     "no": "nej",
     "progress": "Fremgang",
     "withdraw": "Træk tilbage",
-    "noProgress": "Intet rapporteret endnu.",
+    "noProgress": "Ingen melding endnu. Enheden kan være offline; intet tæller som misset.",
     "sessionN": "Session {{n}}",
     "link": "Tildel plan til atlet",
     "status": {
@@ -4433,7 +4459,19 @@
     "moves": "Flyttede træninger",
     "noMoves": "Ingen flytninger.",
     "moveLine": "{{from}} → {{to}}",
-    "ruleNote": "Planen indeholder regelbaserede pas. De ankommer kun, hvis personens profil har sportsgren og træningsår, og reglen gælder. Ellers kan personen ikke acceptere planen."
+    "ruleNote": "Planen indeholder regelbaserede pas. De ankommer kun, hvis personens profil har sportsgren og træningsår, og reglen gælder. Ellers kan personen ikke acceptere planen.",
+    "need": {
+      "filter": "Filtrér efter behov",
+      "all": "Alle",
+      "waiting": "Afventer svar",
+      "reporting": "Meldinger afventes",
+      "unknown": "Status ukendt"
+    },
+    "needLine": {
+      "waiting": "Venter på svar.",
+      "reporting": "Afventer: det, enheden ikke har meldt endnu, tæller ikke som misset.",
+      "unknown": "Ukendt: „gennemført“ er ikke delt."
+    }
   },
   "lib": {
     "save": "Gem som skabelon",
@@ -4978,7 +5016,18 @@
       "durationS": "Varighed i sek.",
       "distanceM": "Distance i m"
     },
-    "notNumber": "{{field}}: det er ikke et tal. Intet blev ændret, sættet er stadig åbent."
+    "notNumber": "{{field}}: det er ikke et tal. Intet blev ændret, sættet er stadig åbent.",
+    "place": {
+      "title": "Hvor træner du?",
+      "gym": "Fitnesscenter",
+      "home": "Hjemme",
+      "travel": "På farten"
+    },
+    "manual": "Vælg selv",
+    "skip": "Spring øvelsen over",
+    "skipped": "Sprunget over.",
+    "unskip": "Lav den alligevel",
+    "gearNoneAway": "Intet valgt: kun øvelser uden udstyr."
   },
   "fit": {
     "match": "Passer til {{sport}}",
@@ -5284,7 +5333,8 @@
       "of": "af {{total}}",
       "next": "Næste",
       "sound": "Lyd ved 3-2-1 og til sidst · også uden net",
-      "skip": "Spring pausen over"
+      "skip": "Spring pausen over",
+      "over": "Pausen er slut"
     },
     "camera": {
       "chip": "Kameraet tæller",
@@ -5644,7 +5694,13 @@
       },
       "subSwitch": "Skift mellem tempo og distance",
       "segDone": "Stykke færdigt (uden position)",
-      "segDoneShort": "Færdig"
+      "segDoneShort": "Færdig",
+      "paceHint": {
+        "slower": "Langsommere – grænse {{pace}} /km",
+        "faster": "Hurtigere – grænse {{pace}} /km",
+        "say_slower": "Langsommere",
+        "say_faster": "Hurtigere"
+      }
     },
     "summary": {
       "title": "Opsummering",
@@ -5723,6 +5779,23 @@
       "body": "Afsluttet og gemt i træningsloggen med {{min}} min, i dagbogen som »RPE ikke registreret«. Tilføj anstrengelsen i træningsloggen, så tæller passet med i belastningen.",
       "bodyRated": "Afsluttet og gemt i træningsloggen med {{min}} min, med din anstrengelse.",
       "note": "Gemt og afsluttet af dig."
+    },
+    "otherWindow": {
+      "title": "Træningen er åben i et andet vindue",
+      "body": "Så intet bliver overskrevet, skriver kun ét vindue ad gangen.",
+      "take": "Fortsæt her",
+      "ended": "Træningen blev afsluttet i det andet vindue",
+      "back": "Til træning"
+    },
+    "receipt": {
+      "local": "Gemt på denne enhed",
+      "confirmed": "Bekræftet på din konto",
+      "last": "Seneste bekræftelse: {{date}}",
+      "open": "Se synkronisering",
+      "confirmedPartly": "Bekræftet på din konto, uden helbredsoplysninger",
+      "now": "Synkroniser nu",
+      "retry": "Prøv igen",
+      "failed": "Synkroniseringen lykkedes ikke. Træningen bliver på denne enhed."
     }
   },
   "search": {
@@ -5871,7 +5944,12 @@
         "up": "seneste 4 uger {{delta}} % over de 4 før",
         "down": "seneste 4 uger {{delta}} % under de 4 før",
         "within_noise": "seneste 4 uger: ingen påviselig forskel til de 4 før"
-      }
+      },
+      "reps": "Gentagelser til rekorden",
+      "exact": "Præcis {{reps}}: {{kg}} kg · {{date}}",
+      "atLeast": "Mindst {{reps}}: {{kg}} kg · {{date}}",
+      "exactNone": "Præcis {{reps}}: intet sæt endnu",
+      "atLeastNone": "Mindst {{reps}}: intet sæt endnu"
     },
     "week": {
       "title": "Denne uge",
@@ -6337,7 +6415,16 @@
       "split_500": "Mål {{value}} /500 m",
       "split_100": "Mål {{value}} /100 m"
     },
-    "go": "Start"
+    "go": "Start",
+    "paceKind": {
+      "label": "Hvad betyder tempoet?",
+      "guide": "Vejledende",
+      "cap": "Højst så hurtigt",
+      "floor": "Mindst så hurtigt",
+      "range": "Interval"
+    },
+    "paceSlow": "Langsomste tempo (min/km)",
+    "paceRangeOpen": "Et interval kræver det hurtige tempo ovenfor og en langsommere grænse."
   },
   "motionLog": {
     "title": "Gemte analyser",
@@ -9490,5 +9577,39 @@
       "fetch": "Hent tilbage fra kontoen",
       "fetchHint": "Alt, hvad der ligger i kontoen, kommer tilbage til denne enhed."
     }
+  },
+  "teamGoals": {
+    "link": "Holdmål",
+    "eyebrow": "Sammen",
+    "title": "Holdmål",
+    "intro": "Et frivilligt ugemål i afsluttede pas. Kun det, du slår til, deles.",
+    "off": "Holdmål er ikke tilgængelige her.",
+    "failed": "Det lykkedes ikke. Tjek forbindelsen, og prøv igen.",
+    "none": "Intet holdmål endnu. En tilknyttet træner kan oprette et.",
+    "recovery": "Denne uge er en restitutionsuge",
+    "recoveryNote": "Restitutionsuge: intet mål, intet at indhente.",
+    "target_one": "{{count}} pas om ugen",
+    "target_other": "{{count}} pas om ugen",
+    "own_one": "Dig i denne uge: {{count}} pas",
+    "own_other": "Dig i denne uge: {{count}} pas",
+    "units_one": "{{count}} pas",
+    "units_other": "{{count}} pas",
+    "joinNote": "Det er frivilligt at være med og først privat: ingen kan se, at du deltager.",
+    "join": "Vær med",
+    "displayName": "Navn i gruppen",
+    "visible": "Synlig i gruppen",
+    "visibleHint": "Gruppen og træneren ser dit navn og antallet af dine pas i denne uge, intet andet. Det sendes, når du åbner siden. Slår du det fra, slettes det.",
+    "leave": "Forlad",
+    "group": "Synlig gruppe",
+    "groupEmpty": "Ingen er synlige.",
+    "unnamed": "Uden navn",
+    "new": "Nyt holdmål",
+    "name": "Målets navn",
+    "perWeek": "Pas om ugen",
+    "create": "Opret",
+    "delete": "Slet målet",
+    "deleteNote": "Målet forsvinder for alle, inklusive deltagelser.",
+    "deleteYes": "Slet permanent",
+    "dropNote": "Dine holdmål og deltagelser slettes også."
   }
 }

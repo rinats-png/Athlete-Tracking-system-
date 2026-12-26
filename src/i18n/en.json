@@ -880,7 +880,8 @@
     "current": "current",
     "paymentFailed": "Your last payment failed. Please check your payment method.",
     "paymentGraceUntil": "Your plan stays available until {{date}}.",
-    "paymentPaused": "The affected plan is paused until the payment succeeds. Your data stays."
+    "paymentPaused": "The affected plan is paused until the payment succeeds. Your data stays.",
+    "yourPlanUnknown": "Your plan is not yet confirmed on this device."
   },
   "sportModule": {
     "eyebrow": "Sport module",
@@ -1082,7 +1083,12 @@
       "baselineConditions": "Baseline under these conditions"
     },
     "dataTitle": "Your measurements so far",
-    "coverageIn": "Core tests · {{sport}}"
+    "coverageIn": "Core tests · {{sport}}",
+    "running": {
+      "chip": "In progress",
+      "sub": "Your session is not finished.",
+      "alt": "Also due: repeat this test"
+    }
   },
   "performance": {
     "confidence": "Data basis: {{line}}",

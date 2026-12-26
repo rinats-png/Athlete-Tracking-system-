@@ -88,6 +88,7 @@ import { hasStoredSession, sessionLost } from '@/lib/supabase/session'
 import { takeOverSofort } from '@/lib/store/legacySofort'
 import { noteUnowned, placeDue } from '@/lib/store/place'
 import { BillingProvider } from '@/features/billing/BillingProvider'
+import { OneWriter } from '@/features/workout/OneWriter'
 import { Gate } from '@/features/billing/Gate'
 
 /**
@@ -229,6 +230,7 @@ const router = createBrowserRouter([
           { path: 'plan/eigen', element: screen(() => import('@/features/plan/OwnPlanScreen'), 'OwnPlanScreen') },
           { path: 'plan/pruefung', element: screen(() => import('@/features/plan/PlanGateScreen'), 'PlanGateScreen') },
           { path: 'plan/zuweisen', element: screen(() => import('@/features/plan/AssignScreen'), 'AssignScreen') },
+          { path: 'team-ziel', element: screen(() => import('@/features/team/TeamGoalsScreen'), 'TeamGoalsScreen') },
           { path: 'plan/entwicklung', element: screen(() => import('@/features/plan/DevelopmentScreen'), 'DevelopmentScreen') },
           { path: 'plan/uebungen', element: screen(() => import('@/features/plan/ExerciseLibraryScreen'), 'ExerciseLibraryScreen') },
           { path: 'plan/uebungen/:id', element: screen(() => import('@/features/library/ExerciseDetailScreen'), 'ExerciseDetailScreen') },
@@ -236,17 +238,17 @@ const router = createBrowserRouter([
           { path: 'plan/programme/:id', element: screen(() => import('@/features/library/ProgramDetailScreen'), 'ProgramDetailScreen') },
           { path: 'plan/neu', element: screen(() => import('@/features/plan/PlanPreviewScreen'), 'PlanPreviewScreen') },
           { path: 'plan/block', element: screen(() => import('@/features/plan/BlockScreen'), 'BlockScreen') },
-          { path: 'plan/heute', element: screen(() => import('@/features/plan/SessionPlayerScreen'), 'SessionPlayerScreen') },
+          { path: 'plan/heute', element: <OneWriter>{screen(() => import('@/features/plan/SessionPlayerScreen'), 'SessionPlayerScreen')}</OneWriter> },
           { path: 'suche', element: screen(() => import('@/features/search/SearchScreen'), 'SearchScreen') },
           { path: 'plan/start', element: screen(() => import('@/features/plan/TrainingStartScreen'), 'TrainingStartScreen') },
-          { path: 'plan/frei', element: screen(() => import('@/features/plan/FreeTraining'), 'FreePlayerScreen') },
+          { path: 'plan/frei', element: <OneWriter>{screen(() => import('@/features/plan/FreeTraining'), 'FreePlayerScreen')}</OneWriter> },
           { path: 'plan/frei/katalog', element: screen(() => import('@/features/plan/FreeTraining'), 'FreeCatalogScreen') },
           { path: 'plan/frei/neu', element: screen(() => import('@/features/plan/FreeTraining'), 'FreeBuildScreen') },
           // Zähler (Training starten): Rundenuhr, Lauf, Kamera, Zusammenfassung. Ohne
           // Bezahlschranke und ohne Bau-Schalter — keiner davon enthält eine Trainingsregel.
-          { path: 'plan/uhr', element: screen(() => import('@/features/workout/ClockScreen'), 'ClockScreen') },
-          { path: 'plan/lauf', element: screen(() => import('@/features/workout/RunScreen'), 'RunScreen') },
-          { path: 'plan/kamera', element: screen(() => import('@/features/workout/CameraStartScreen'), 'CameraStartScreen') },
+          { path: 'plan/uhr', element: <OneWriter>{screen(() => import('@/features/workout/ClockScreen'), 'ClockScreen')}</OneWriter> },
+          { path: 'plan/lauf', element: <OneWriter>{screen(() => import('@/features/workout/RunScreen'), 'RunScreen')}</OneWriter> },
+          { path: 'plan/kamera', element: <OneWriter>{screen(() => import('@/features/workout/CameraStartScreen'), 'CameraStartScreen')}</OneWriter> },
           // Kalibrierung der Kamera (R12.7): freiwillig, überspringbar; keine Trainingsregel.
           { path: 'plan/kamera/kalibrierung', element: screen(() => import('@/features/workout/CalibrationScreen'), 'CalibrationScreen') },
           { path: 'plan/hantelweg', element: screen(() => import('@/features/motion/BarPathScreen'), 'BarPathScreen') },

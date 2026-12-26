@@ -1030,7 +1030,10 @@
       "voiceHint": "De vrouwen- en mannenstem zijn in de app ingebouwd en klinken op elk apparaat hetzelfde. Wat ze niet dekken, spreekt de stem van het apparaat uit.",
       "rest": "Rust tussen sets",
       "restOff": "Geen rusttimer",
-      "restHint": "Geldt als de training zelf geen rust aangeeft. Alleen op dit apparaat."
+      "restHint": "Geldt als de training zelf geen rust aangeeft. Alleen op dit apparaat.",
+      "sound": "Signaaltonen",
+      "soundHint": "Geldt ook voor het einde van een tijdtest. Trillen en weergave blijven.",
+      "animations": "Animaties"
     }
   },
   "assessments": {
@@ -3037,7 +3040,10 @@
       "period": "{{n}} trainingen van {{from}} tot {{to}}",
       "noHr": "{{n}} trainingen zonder hartslag — wat ontbreekt blijft ontbreken, er wordt niets aangevuld.",
       "skipped": "{{n}} regels zonder leesbare datum overgeslagen.",
-      "apply": "Importeren"
+      "apply": "Importeren",
+      "similar_one": "{{count}} training lijkt op een bestaande. Vink uit als het een dubbele is; er wordt niets verwijderd.",
+      "similar_other": "{{count}} trainingen lijken op bestaande. Vink dubbele uit; er wordt niets verwijderd.",
+      "similarLine": "{{day}}: {{name}} – lijkt op {{other}}"
     },
     "addedNone": "Niets nieuws: alle trainingen waren er al.",
     "stored": {
@@ -3090,7 +3096,8 @@
       "unreadable": "Dit bestand kon niet worden gelezen: geen activiteiten met leesbare datum gevonden.",
       "fileFailed": "{{name}}: {{reason}}",
       "moreFailed_one": "… en nog {{count}} bestand",
-      "moreFailed_other": "… en nog {{count}} bestanden"
+      "moreFailed_other": "… en nog {{count}} bestanden",
+      "retry": "Bestand opnieuw kiezen"
     },
     "added_one": "1 nieuwe training geïmporteerd.",
     "added_other": "{{count}} nieuwe trainingen geïmporteerd.",
@@ -3808,7 +3815,9 @@
       "title": "Kies een focus",
       "hint": "Meerdere assen staan ter keuze. KYDON kiest er geen, dat beslis jij.",
       "first": "Kies eerst een focus, dan wordt het voorstel gemaakt."
-    }
+    },
+    "access": "Alle {{weeks}} weken van dit plan zijn zonder aankoop te gebruiken.",
+    "accessPrices": "Prijzen bekijken"
   },
   "block": {
     "eyebrow": "Blok",
@@ -4130,7 +4139,8 @@
       "out_of_range": "Hoogstens twee weken na het einde van het blok.",
       "two_key": "Er staat al een sleutelsessie op die dag — twee op één dag neemt de app niet aan.",
       "unknown_occurrence": "Datum niet gevonden.",
-      "bad_time": "Deze tijd is ongeldig."
+      "bad_time": "Deze tijd is ongeldig.",
+      "stacked": "Vandaag staat er al een ingehaalde training. Kies een andere dag, zodat niets zich opstapelt."
     },
     "link": "Kalender",
     "movedFrom": "verplaatst van {{date}}",
@@ -4158,7 +4168,9 @@
       "key_adjacent": "Op de dag ervoor of erna staat al een zware sessie — plan twee zware dagen achter elkaar bewust.",
       "event_close": "Dicht bij de wedstrijd: plan deze training bewust.",
       "crowded": "Op deze dag staan al twee sessies.",
-      "outside_block": "De dag ligt buiten het blok; weekcontrole en verslag tellen de sessie toch mee."
+      "outside_block": "De dag ligt buiten het blok; weekcontrole en verslag tellen de sessie toch mee.",
+      "stacked": "Op die dag staat al een ingehaalde training.",
+      "back_to_back": "Direct naast een andere ingehaalde training."
     },
     "ev": {
       "competition": "Wedstrijd",
@@ -4199,7 +4211,21 @@
       "done": "Bestand gemaakt. Open het nu zodat je agenda de afspraken overneemt – bij een nieuwe export vervangt hij bestaande afspraken in plaats van ze te verdubbelen.",
       "cancelled": "Als geannuleerd meegeleverd: {{count}}."
     },
-    "warnNote": "KYDON-regel, niet wetenschappelijk getoetst: deze meldingen willen je alleen attent maken. Ze blokkeren niets en geven niets vrij."
+    "warnNote": "KYDON-regel, niet wetenschappelijk getoetst: deze meldingen willen je alleen attent maken. Ze blokkeren niets en geven niets vrij.",
+    "spread": {
+      "open": "Gemiste trainingen verdelen",
+      "apply_one": "Toepassen ({{count}} datum)",
+      "apply_other": "Toepassen ({{count}} data)",
+      "unplaced_one": "{{count}} training vindt geen passende vrije dag en blijft staan.",
+      "unplaced_other": "{{count}} trainingen vinden geen passende vrije dag en blijven staan.",
+      "done": "Opnieuw verdeeld.",
+      "undo": "Ongedaan maken"
+    },
+    "conflict": {
+      "body": "Het plan is intussen elders gewijzigd. Controleer opnieuw voordat je toepast.",
+      "now": "Deze afspraak staat nu op {{date}}.",
+      "again": "Huidige stand bekijken"
+    }
   },
   "own": {
     "title": "Eigen plan maken",
@@ -4417,7 +4443,7 @@
     "no": "nee",
     "progress": "Voortgang",
     "withdraw": "Intrekken",
-    "noProgress": "Nog niets gemeld.",
+    "noProgress": "Nog geen melding. Het toestel kan offline zijn; niets telt als gemist.",
     "sessionN": "Training {{n}}",
     "link": "Plan toewijzen aan atleet",
     "status": {
@@ -4433,7 +4459,19 @@
     "moves": "Verplaatste trainingen",
     "noMoves": "Geen verplaatsingen.",
     "moveLine": "{{from}} → {{to}}",
-    "ruleNote": "Dit plan bevat trainingen op basis van regels. Ze komen alleen aan als in het profiel van de persoon een sport en trainingsjaren staan en de regel van toepassing is. Anders kan die persoon het plan niet aannemen."
+    "ruleNote": "Dit plan bevat trainingen op basis van regels. Ze komen alleen aan als in het profiel van de persoon een sport en trainingsjaren staan en de regel van toepassing is. Anders kan die persoon het plan niet aannemen.",
+    "need": {
+      "filter": "Filteren op behoefte",
+      "all": "Alle",
+      "waiting": "Wacht op antwoord",
+      "reporting": "Meldingen volgen",
+      "unknown": "Status onbekend"
+    },
+    "needLine": {
+      "waiting": "Wacht op antwoord.",
+      "reporting": "In afwachting: wat het toestel nog niet heeft gemeld, telt niet als gemist.",
+      "unknown": "Onbekend: ‘gedaan’ is niet gedeeld."
+    }
   },
   "lib": {
     "save": "Opslaan als sjabloon",
@@ -4978,7 +5016,18 @@
       "durationS": "Duur in s",
       "distanceM": "Afstand in m"
     },
-    "notNumber": "{{field}}: dat is geen getal. Er is niets gewijzigd, de set staat nog open."
+    "notNumber": "{{field}}: dat is geen getal. Er is niets gewijzigd, de set staat nog open.",
+    "place": {
+      "title": "Waar train je?",
+      "gym": "Sportschool",
+      "home": "Thuis",
+      "travel": "Onderweg"
+    },
+    "manual": "Zelf kiezen",
+    "skip": "Oefening overslaan",
+    "skipped": "Overgeslagen.",
+    "unskip": "Toch doen",
+    "gearNoneAway": "Niets gekozen: alleen oefeningen zonder materiaal."
   },
   "fit": {
     "match": "Past bij {{sport}}",
@@ -5284,7 +5333,8 @@
       "of": "van {{total}}",
       "next": "Hierna",
       "sound": "Geluid bij 3-2-1 en aan het eind · ook zonder netwerk",
-      "skip": "Rust overslaan"
+      "skip": "Rust overslaan",
+      "over": "Rust voorbij"
     },
     "camera": {
       "chip": "Camera telt",
@@ -5644,7 +5694,13 @@
       },
       "subSwitch": "Wisselen tussen tempo en afstand",
       "segDone": "Stuk klaar (zonder locatie)",
-      "segDoneShort": "Klaar"
+      "segDoneShort": "Klaar",
+      "paceHint": {
+        "slower": "Rustiger – grens {{pace}} /km",
+        "faster": "Sneller – grens {{pace}} /km",
+        "say_slower": "Rustiger",
+        "say_faster": "Sneller"
+      }
     },
     "summary": {
       "title": "Samenvatting",
@@ -5723,6 +5779,23 @@
       "body": "Beëindigd en met {{min}} min in het trainingslogboek opgeslagen, in het dagboek als ‘RPE niet vastgelegd’. Vul de inspanning in het trainingslogboek aan, dan telt de training mee in de belasting.",
       "bodyRated": "Beëindigd en met {{min}} min in het trainingslogboek opgeslagen, met jouw inspanning.",
       "note": "Door jou opgeslagen en beëindigd."
+    },
+    "otherWindow": {
+      "title": "De training is in een ander venster geopend",
+      "body": "Om niets te overschrijven, schrijft steeds maar één venster.",
+      "take": "Hier verdergaan",
+      "ended": "De training is in het andere venster beëindigd",
+      "back": "Naar training"
+    },
+    "receipt": {
+      "local": "Op dit apparaat opgeslagen",
+      "confirmed": "In je account bevestigd",
+      "last": "Laatste bevestiging: {{date}}",
+      "open": "Synchronisatie bekijken",
+      "confirmedPartly": "In je account bevestigd, zonder gezondheidsgegevens",
+      "now": "Nu synchroniseren",
+      "retry": "Opnieuw proberen",
+      "failed": "Synchroniseren is niet gelukt. De training blijft op dit apparaat."
     }
   },
   "search": {
@@ -5871,7 +5944,12 @@
         "up": "laatste 4 weken {{delta}} % boven de 4 ervoor",
         "down": "laatste 4 weken {{delta}} % onder de 4 ervoor",
         "within_noise": "laatste 4 weken: geen herkenbaar verschil met de 4 ervoor"
-      }
+      },
+      "reps": "Herhalingen voor het record",
+      "exact": "Precies {{reps}}: {{kg}} kg · {{date}}",
+      "atLeast": "Minstens {{reps}}: {{kg}} kg · {{date}}",
+      "exactNone": "Precies {{reps}}: nog geen set",
+      "atLeastNone": "Minstens {{reps}}: nog geen set"
     },
     "week": {
       "title": "Deze week",
@@ -6337,7 +6415,16 @@
       "split_500": "Doel {{value}} /500 m",
       "split_100": "Doel {{value}} /100 m"
     },
-    "go": "Start"
+    "go": "Start",
+    "paceKind": {
+      "label": "Wat betekent het tempo?",
+      "guide": "Richtwaarde",
+      "cap": "Niet sneller dan dit",
+      "floor": "Minstens zo snel",
+      "range": "Bereik"
+    },
+    "paceSlow": "Langzaamste tempo (min/km)",
+    "paceRangeOpen": "Voor een bereik zijn het snelle tempo hierboven en een langzamere grens nodig."
   },
   "motionLog": {
     "title": "Opgeslagen analyses",
@@ -9490,5 +9577,39 @@
       "fetch": "Terughalen uit het account",
       "fetchHint": "Alles wat in het account staat, komt weer op dit apparaat."
     }
+  },
+  "teamGoals": {
+    "link": "Teamdoelen",
+    "eyebrow": "Samen",
+    "title": "Teamdoelen",
+    "intro": "Een vrijwillig weekdoel in afgeronde trainingen. Alleen wat jij aanzet, wordt gedeeld.",
+    "off": "Teamdoelen zijn hier niet beschikbaar.",
+    "failed": "Dat is niet gelukt. Controleer de verbinding en probeer opnieuw.",
+    "none": "Nog geen teamdoel. Een verbonden coach kan er een aanmaken.",
+    "recovery": "Deze week is een herstelweek",
+    "recoveryNote": "Herstelweek: geen doel, niets in te halen.",
+    "target_one": "{{count}} training per week",
+    "target_other": "{{count}} trainingen per week",
+    "own_one": "Jij deze week: {{count}} training",
+    "own_other": "Jij deze week: {{count}} trainingen",
+    "units_one": "{{count}} training",
+    "units_other": "{{count}} trainingen",
+    "joinNote": "Meedoen is vrijwillig en eerst privé: niemand ziet dat je meedoet.",
+    "join": "Meedoen",
+    "displayName": "Naam in de groep",
+    "visible": "Zichtbaar in de groep",
+    "visibleHint": "De groep en de coach zien je naam en het aantal trainingen van deze week, verder niets. Dit wordt gemeld als je deze pagina opent. Uitzetten wist de gegevens.",
+    "leave": "Uittreden",
+    "group": "Zichtbare groep",
+    "groupEmpty": "Niemand is zichtbaar.",
+    "unnamed": "Zonder naam",
+    "new": "Nieuw teamdoel",
+    "name": "Naam van het doel",
+    "perWeek": "Trainingen per week",
+    "create": "Aanmaken",
+    "delete": "Doel verwijderen",
+    "deleteNote": "Het doel verdwijnt voor iedereen, inclusief deelnames.",
+    "deleteYes": "Definitief verwijderen",
+    "dropNote": "Ook je teamdoelen en deelnames worden verwijderd."
   }
 }

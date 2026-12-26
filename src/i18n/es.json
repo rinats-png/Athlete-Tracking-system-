@@ -880,7 +880,8 @@
     "current": "actual",
     "paymentFailed": "Tu último pago ha fallado. Revisa tu medio de pago.",
     "paymentGraceUntil": "Tu plan se mantiene hasta el {{date}}.",
-    "paymentPaused": "El plan afectado queda en pausa hasta que el pago se realice. Tus datos se conservan."
+    "paymentPaused": "El plan afectado queda en pausa hasta que el pago se realice. Tus datos se conservan.",
+    "yourPlanUnknown": "Tu plan aún no está confirmado en este dispositivo."
   },
   "sportModule": {
     "eyebrow": "Módulo de deporte",
@@ -1082,7 +1083,12 @@
       "baselineConditions": "Valor de partida en estas condiciones"
     },
     "dataTitle": "Tus mediciones hasta ahora",
-    "coverageIn": "Tests principales · {{sport}}"
+    "coverageIn": "Tests principales · {{sport}}",
+    "running": {
+      "chip": "En curso",
+      "sub": "Tu sesión no está terminada.",
+      "alt": "También pendiente: repetir este test"
+    }
   },
   "performance": {
     "confidence": "Base de datos: {{line}}",

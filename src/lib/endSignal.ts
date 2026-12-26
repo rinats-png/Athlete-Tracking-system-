@@ -42,9 +42,28 @@ const BEEP_HZ = 880
 const BEEP_SECONDS = 0.18
 const BEEP_GAIN = 0.15
 
+const SOUND_KEY = 'kydon.workout.sound'
+
+/** Signaltöne ein oder aus (K12), getrennt von den Ansagen. Vibration und Anzeige bleiben. */
+export function soundEnabled(): boolean {
+  try {
+    return localStorage.getItem(SOUND_KEY) !== 'off'
+  } catch {
+    return true
+  }
+}
+
+export function setSoundEnabled(on: boolean): void {
+  try {
+    localStorage.setItem(SOUND_KEY, on ? 'on' : 'off')
+  } catch {
+    // privat: gilt für diese Sitzung nicht dauerhaft
+  }
+}
+
 /** Ein gerechneter Ton; ohne freigeschalteten Audiokontext still. */
 export function playTone(hz = BEEP_HZ, seconds = BEEP_SECONDS, gainValue = BEEP_GAIN): void {
-  if (!context) return
+  if (!context || !soundEnabled()) return
   try {
     const now = context.currentTime
     const osc = context.createOscillator()

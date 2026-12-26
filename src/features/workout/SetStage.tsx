@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, ChevronLeft, Layers, Minus, Plus, Repeat, Weight } from 'lucide-react'
 import { useTheme } from '@/lib/theme'
@@ -56,7 +56,7 @@ export function SetStage({ safety = null, name, order, ofParts, setN, setOf, don
   nextImage?: string | null
   elapsedS: number | null
   onValue: (field: Field, value: number) => void
-  onDone: () => void
+  onDone: (e: MouseEvent) => void
   onClose: () => void
 }) {
   const { t } = useTranslation()
@@ -167,7 +167,7 @@ export function SetStage({ safety = null, name, order, ofParts, setN, setOf, don
         {nextName && <StageNext label={t('workout.rest.next')} name={nextName} image={nextImage} testId="setlog-stage-next" className="kt-next-opt mt-3" />}
       </div>
 
-      <button type="button" onClick={() => { setOnSmall(false); onDone() }} data-testid="setlog-stage-done" className={cn('k-action mt-4 flex min-h-16 shrink-0 items-center justify-center gap-2 text-[18px] font-semibold', STAGE_COL)}>
+      <button type="button" onClick={(e) => { setOnSmall(false); onDone(e) }} data-testid="setlog-stage-done" className={cn('k-action mt-4 flex min-h-16 shrink-0 items-center justify-center gap-2 text-[18px] font-semibold', STAGE_COL)}>
         <Check size={22} aria-hidden />{t('setlog.confirm')}
       </button>
       {locked && <LockLayer onUnlock={() => setLocked(false)} />}

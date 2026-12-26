@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { freeConfirmed } from '@/domain/entitlement'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
@@ -85,7 +86,7 @@ export function AccountPanel() {
         <p>{t('auth.signedInAs', { name: account.name })}</p>
         {account.email && <p className="readout text-ink-secondary">{account.email}</p>}
         <p className="text-ink-secondary">
-          {billing.enabled ? (currentName ? t('billing.yourPlan', { plan: currentName }) : t('billing.yourPlanFree')) : plan ? t('auth.planChosen', { plan }) : t('auth.planNone')}
+          {billing.enabled ? (currentName ? t('billing.yourPlan', { plan: currentName }) : t(freeConfirmed(billing.state.entitlements, billing.state.checkedAt) ? 'billing.yourPlanFree' : 'billing.yourPlanUnknown')) : plan ? t('auth.planChosen', { plan }) : t('auth.planNone')}
         </p>
         {billing.enabled && hasPaid && (
           <div>

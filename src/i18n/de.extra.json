@@ -1030,7 +1030,10 @@
       "voiceHint": "Die Frauen- und die Männerstimme sind in die App eingebaut und klingen auf jedem Gerät gleich. Was sie nicht abdecken, spricht die Stimme des Geräts.",
       "rest": "Satzpause",
       "restOff": "Keine Pausenuhr",
-      "restHint": "Gilt, wo die Einheit keine eigene Pause nennt. Nur auf diesem Gerät."
+      "restHint": "Gilt, wo die Einheit keine eigene Pause nennt. Nur auf diesem Gerät.",
+      "sound": "Signaltöne",
+      "soundHint": "Gilt auch für das Ende eines Zeittests. Vibration und Anzeige bleiben.",
+      "animations": "Animationen"
     }
   },
   "assessments": {
@@ -3037,7 +3040,10 @@
       "period": "{{n}} Einheiten vom {{from}} bis {{to}}",
       "noHr": "{{n}} Einheiten ohne Puls — fehlend heißt fehlend, es wird nichts ergänzt.",
       "skipped": "{{n}} Zeilen ohne lesbares Datum übersprungen.",
-      "apply": "Übernehmen"
+      "apply": "Übernehmen",
+      "similar_one": "{{count}} Einheit sieht wie eine bereits vorhandene aus. Haken weg, wenn sie doppelt ist; gelöscht wird nichts.",
+      "similar_other": "{{count}} Einheiten sehen wie bereits vorhandene aus. Haken weg, wenn sie doppelt sind; gelöscht wird nichts.",
+      "similarLine": "{{day}}: {{name}} – ähnlich wie {{other}}"
     },
     "addedNone": "Nichts Neues: alle Einheiten waren schon da.",
     "stored": {
@@ -3090,7 +3096,8 @@
       "unreadable": "Diese Datei ließ sich nicht lesen: keine Aktivitäten mit lesbarem Datum gefunden.",
       "fileFailed": "{{name}}: {{reason}}",
       "moreFailed_one": "… und {{count}} weitere Datei",
-      "moreFailed_other": "… und {{count}} weitere Dateien"
+      "moreFailed_other": "… und {{count}} weitere Dateien",
+      "retry": "Datei neu wählen"
     },
     "added_one": "1 neue Einheit übernommen.",
     "added_other": "{{count}} neue Einheiten übernommen.",
@@ -3808,7 +3815,9 @@
       "title": "Schwerpunkt wählen",
       "hint": "Mehrere Achsen stehen zur Wahl. KYDON wählt keine davon aus, das entscheidest du.",
       "first": "Wähle zuerst einen Schwerpunkt, dann entsteht der Vorschlag."
-    }
+    },
+    "access": "Alle {{weeks}} Wochen dieses Plans sind ohne Kauf nutzbar.",
+    "accessPrices": "Preise ansehen"
   },
   "block": {
     "eyebrow": "Block",
@@ -4130,7 +4139,8 @@
       "out_of_range": "Höchstens zwei Wochen nach Blockende.",
       "two_key": "An diesem Tag liegt schon eine Schlüsseleinheit — zwei an einem Tag nimmt die App nicht an.",
       "unknown_occurrence": "Termin nicht gefunden.",
-      "bad_time": "Diese Uhrzeit ist ungültig."
+      "bad_time": "Diese Uhrzeit ist ungültig.",
+      "stacked": "Heute liegt schon eine nachgeholte Einheit. Wähle einen anderen Tag, damit sich nichts staut."
     },
     "link": "Kalender",
     "movedFrom": "verschoben vom {{date}}",
@@ -4158,7 +4168,9 @@
       "key_adjacent": "Am Tag davor oder danach liegt schon eine harte Einheit — zwei harte Tage hintereinander bewusst planen.",
       "event_close": "Nah am Wettkampf: Diese Einheit bewusst planen.",
       "crowded": "An diesem Tag liegen schon zwei Einheiten.",
-      "outside_block": "Der Tag liegt außerhalb des Blocks; Wochenprüfung und Bericht zählen die Einheit trotzdem."
+      "outside_block": "Der Tag liegt außerhalb des Blocks; Wochenprüfung und Bericht zählen die Einheit trotzdem.",
+      "stacked": "Dort liegt schon eine nachgeholte Einheit.",
+      "back_to_back": "Direkt neben einer anderen nachgeholten Einheit."
     },
     "ev": {
       "competition": "Wettkampf",
@@ -4199,7 +4211,21 @@
       "done": "Datei erstellt. Öffne sie jetzt, damit dein Kalender die Termine übernimmt – bei einem erneuten Export ersetzt er bestehende Termine, statt sie zu verdoppeln.",
       "cancelled": "Als abgesagt mitgeliefert: {{count}}."
     },
-    "warnNote": "KYDON-Regel, nicht wissenschaftlich geprüft: Diese Hinweise sollen dich aufmerksam machen. Sie sperren nichts und geben nichts frei."
+    "warnNote": "KYDON-Regel, nicht wissenschaftlich geprüft: Diese Hinweise sollen dich aufmerksam machen. Sie sperren nichts und geben nichts frei.",
+    "spread": {
+      "open": "Verpasste neu verteilen",
+      "apply_one": "Übernehmen ({{count}} Termin)",
+      "apply_other": "Übernehmen ({{count}} Termine)",
+      "unplaced_one": "{{count}} Einheit findet keinen passenden freien Tag und bleibt stehen.",
+      "unplaced_other": "{{count}} Einheiten finden keinen passenden freien Tag und bleiben stehen.",
+      "done": "Neu verteilt.",
+      "undo": "Zurücknehmen"
+    },
+    "conflict": {
+      "body": "Der Plan wurde inzwischen an anderer Stelle geändert. Bitte neu prüfen, bevor du übernimmst.",
+      "now": "Dieser Termin liegt jetzt am {{date}}.",
+      "again": "Aktuellen Stand prüfen"
+    }
   },
   "own": {
     "title": "Plan selbst erstellen",
@@ -4417,7 +4443,7 @@
     "no": "nein",
     "progress": "Fortschritt",
     "withdraw": "Zurückziehen",
-    "noProgress": "Noch nichts gemeldet.",
+    "noProgress": "Noch keine Meldung. Das Gerät kann offline sein; nichts gilt als ausgefallen.",
     "sessionN": "Einheit {{n}}",
     "link": "Plan an Athleten zuweisen",
     "status": {
@@ -4433,7 +4459,19 @@
     "moves": "Verschobene Termine",
     "noMoves": "Keine Verschiebungen.",
     "moveLine": "{{from}} → {{to}}",
-    "ruleNote": "Dieser Plan enthält Regel-Einheiten. Sie kommen nur an, wenn im Profil der Person Sportart und Trainingsjahre stehen und die Regel dafür gilt. Sonst kann sie den Plan nicht annehmen."
+    "ruleNote": "Dieser Plan enthält Regel-Einheiten. Sie kommen nur an, wenn im Profil der Person Sportart und Trainingsjahre stehen und die Regel dafür gilt. Sonst kann sie den Plan nicht annehmen.",
+    "need": {
+      "filter": "Nach Bedarf filtern",
+      "all": "Alle",
+      "waiting": "Wartet auf Antwort",
+      "reporting": "Meldungen ausstehend",
+      "unknown": "Status unbekannt"
+    },
+    "needLine": {
+      "waiting": "Wartet auf die Antwort.",
+      "reporting": "Ausstehend: Was das Gerät noch nicht gemeldet hat, gilt nicht als ausgefallen.",
+      "unknown": "Unbekannt: «Erledigt» ist nicht freigegeben."
+    }
   },
   "lib": {
     "save": "Als Vorlage speichern",
@@ -4978,7 +5016,18 @@
       "durationS": "Dauer in Sek.",
       "distanceM": "Strecke in m"
     },
-    "notNumber": "{{field}}: das ist keine Zahl. Nichts wurde geändert, der Satz ist noch offen."
+    "notNumber": "{{field}}: das ist keine Zahl. Nichts wurde geändert, der Satz ist noch offen.",
+    "place": {
+      "title": "Wo trainierst du?",
+      "gym": "Studio",
+      "home": "Zuhause",
+      "travel": "Unterwegs"
+    },
+    "manual": "Selbst wählen",
+    "skip": "Übung überspringen",
+    "skipped": "Übersprungen.",
+    "unskip": "Doch machen",
+    "gearNoneAway": "Nichts gewählt: nur Übungen ohne Gerät."
   },
   "fit": {
     "match": "Passt zu {{sport}}",
@@ -5284,7 +5333,8 @@
       "of": "von {{total}}",
       "next": "Als Nächstes",
       "sound": "Ton bei 3-2-1 und am Ende · auch ohne Netz",
-      "skip": "Pause überspringen"
+      "skip": "Pause überspringen",
+      "over": "Pause vorbei"
     },
     "camera": {
       "chip": "Kamera zählt",
@@ -5644,7 +5694,13 @@
       },
       "subSwitch": "Zwischen Pace und Strecke wechseln",
       "segDone": "Abschnitt fertig (ohne Standort)",
-      "segDoneShort": "Fertig"
+      "segDoneShort": "Fertig",
+      "paceHint": {
+        "slower": "Langsamer – Grenze {{pace}} /km",
+        "faster": "Schneller – Grenze {{pace}} /km",
+        "say_slower": "Langsamer",
+        "say_faster": "Schneller"
+      }
     },
     "summary": {
       "title": "Zusammenfassung",
@@ -5723,6 +5779,23 @@
       "body": "Beendet und mit {{min}} min ins Trainingslog gesichert, im Tagebuch mit «RPE nicht erfasst». Trag die Anstrengung im Trainingslog nach, dann zählt die Einheit in die Belastung.",
       "bodyRated": "Beendet und mit {{min}} min ins Trainingslog gesichert, mit deiner Anstrengung.",
       "note": "Von dir gesichert und beendet."
+    },
+    "otherWindow": {
+      "title": "Training läuft in einem anderen Fenster",
+      "body": "Damit nichts überschrieben wird, schreibt immer nur ein Fenster.",
+      "take": "Hier weitermachen",
+      "ended": "Das Training wurde im anderen Fenster beendet",
+      "back": "Zum Training"
+    },
+    "receipt": {
+      "local": "Auf diesem Gerät gespeichert",
+      "confirmed": "Im Konto bestätigt",
+      "last": "Letzte Bestätigung: {{date}}",
+      "open": "Abgleich ansehen",
+      "confirmedPartly": "Im Konto bestätigt, ohne Gesundheitsangaben",
+      "now": "Jetzt abgleichen",
+      "retry": "Erneut versuchen",
+      "failed": "Abgleich nicht gelungen. Die Einheit bleibt auf diesem Gerät."
     }
   },
   "search": {
@@ -5871,7 +5944,12 @@
         "up": "letzte 4 Wochen {{delta}} % über den 4 davor",
         "down": "letzte 4 Wochen {{delta}} % unter den 4 davor",
         "within_noise": "letzte 4 Wochen: kein erkennbarer Unterschied zu den 4 davor"
-      }
+      },
+      "reps": "Wiederholungen für den Rekord",
+      "exact": "Genau {{reps}}: {{kg}} kg · {{date}}",
+      "atLeast": "Mindestens {{reps}}: {{kg}} kg · {{date}}",
+      "exactNone": "Genau {{reps}}: noch kein Satz",
+      "atLeastNone": "Mindestens {{reps}}: noch kein Satz"
     },
     "week": {
       "title": "Diese Woche",
@@ -6337,7 +6415,16 @@
       "split_500": "Ziel {{value}} /500 m",
       "split_100": "Ziel {{value}} /100 m"
     },
-    "go": "Start"
+    "go": "Start",
+    "paceKind": {
+      "label": "Was bedeutet die Pace?",
+      "guide": "Richtwert",
+      "cap": "Höchstens so schnell",
+      "floor": "Mindestens so schnell",
+      "range": "Bereich"
+    },
+    "paceSlow": "Langsamste Pace (min/km)",
+    "paceRangeOpen": "Für einen Bereich braucht es die schnelle Pace oben und eine langsamere Grenze."
   },
   "motionLog": {
     "title": "Gespeicherte Auswertungen",
@@ -9490,5 +9577,39 @@
       "fetch": "Aus dem Konto zurückholen",
       "fetchHint": "Alles, was im Konto liegt, kommt wieder auf dieses Gerät."
     }
+  },
+  "teamGoals": {
+    "link": "Teamziele",
+    "eyebrow": "Gemeinsam",
+    "title": "Teamziele",
+    "intro": "Ein freiwilliges Wochenziel in abgeschlossenen Einheiten. Geteilt wird nur, was du einschaltest.",
+    "off": "Teamziele sind hier nicht verfügbar.",
+    "failed": "Das hat nicht geklappt. Prüfe die Verbindung und versuche es noch einmal.",
+    "none": "Noch kein Teamziel. Ein verbundener Trainer kann eines anlegen.",
+    "recovery": "Diese Woche ist eine Erholungswoche",
+    "recoveryNote": "Erholungswoche: kein Ziel, nichts nachzuholen.",
+    "target_one": "{{count}} Einheit je Woche",
+    "target_other": "{{count}} Einheiten je Woche",
+    "own_one": "Du diese Woche: {{count}} Einheit",
+    "own_other": "Du diese Woche: {{count}} Einheiten",
+    "units_one": "{{count}} Einheit",
+    "units_other": "{{count}} Einheiten",
+    "joinNote": "Mitmachen ist freiwillig und zuerst privat: niemand sieht, ob du dabei bist.",
+    "join": "Mitmachen",
+    "displayName": "Name in der Gruppe",
+    "visible": "In der Gruppe sichtbar",
+    "visibleHint": "Die Gruppe und der Trainer sehen deinen Namen und die Zahl deiner Einheiten dieser Woche, sonst nichts. Gemeldet wird beim Öffnen dieser Seite. Ausschalten löscht die Angaben.",
+    "leave": "Austreten",
+    "group": "Sichtbare Gruppe",
+    "groupEmpty": "Niemand ist sichtbar.",
+    "unnamed": "Ohne Namen",
+    "new": "Neues Teamziel",
+    "name": "Name des Ziels",
+    "perWeek": "Einheiten je Woche",
+    "create": "Anlegen",
+    "delete": "Ziel löschen",
+    "deleteNote": "Das Ziel verschwindet für alle, samt Teilnahmen.",
+    "deleteYes": "Endgültig löschen",
+    "dropNote": "Auch deine Teamziele und Teilnahmen werden gelöscht."
   }
 }

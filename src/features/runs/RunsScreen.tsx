@@ -9,7 +9,8 @@ import { AREA_IMAGES } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { deviceTimeZone, isImplausible, parseActivityExport, replacedActivities, type ActivitySport, type DecimalMark, type ImportReport } from '@/domain/activityImport'
-import { ACTIVITY_FILE_MAX_BYTES, parseActivityFile, reportFromFiles, type ActivityFileError } from '@/domain/activityFiles'
+import { ACTIVITY_FILE_MAX_BYTES, parseActivityFile, reportFromFiles, type ActivityFileError, type ActivityFileResult } from '@/domain/activityFiles'
+import { similarActivities } from '@/domain/activityReplace'
 import { formatDate, formatNumber } from '@/lib/format'
 import { AnalysisTabs } from './AnalysisTabs'
 import { RunsDashboard } from './RunsDashboard'
@@ -40,9 +41,14 @@ function Runs() {
   /** Text der CSV, solange nach dem Dezimalzeichen gefragt wird. */
   const [csvText, setCsvText] = useState<string | null>(null)
   const [confirmClear, setConfirmClear] = useState(false)
+  /** Gelesene Uhrdateien, damit eine fehlgeschlagene einzeln neu gewählt werden kann (K11). */
+  const [fileResults, setFileResults] = useState<{ name: string; result: ActivityFileResult }[]>([])
+  /** Ähnliche Einheiten, die der Athlet weglässt. */
+  const [leftOut, setLeftOut] = useState<string[]>([])
 
-  const show = (r: ImportReport | null) => {
+  const show = (r: ImportReport | null, keepChoice = false) => {
     setAdded(undefined)
+    if (!keepChoice) setLeftOut([])
     if (!r || r.activities.length === 0) {
       setReport(null)
       setError(true)
@@ -65,19 +71,32 @@ function Runs() {
       })
       return
     }
+    void parse(files.slice(0, 500)).then(take)
+  }
+
+  const parse = (files: File[]) => {
     const tz = deviceTimeZone()
-    void Promise.all(
-      files.slice(0, 500).map(async (f) =>
+    return Promise.all(
+      files.map(async (f) =>
         f.size > ACTIVITY_FILE_MAX_BYTES
           ? { name: f.name, result: { ok: false as const, error: 'too_large' as const } }
           : { name: f.name, result: parseActivityFile(f.name, new Uint8Array(await f.arrayBuffer()), tz) },
       ),
-    ).then((results) => {
-      const { report: r, failed: bad } = reportFromFiles(results, tz)
-      setFailed(bad)
-      show(r)
-    })
+    )
   }
+  const take = (results: { name: string; result: ActivityFileResult }[], keepChoice = false) => {
+    const { report: r, failed: bad } = reportFromFiles(results, deviceTimeZone())
+    setFileResults(results)
+    setFailed(bad)
+    show(r, keepChoice)
+  }
+  /** Nur diese eine Datei noch einmal: die anderen Ergebnisse bleiben stehen. */
+  const retry = (name: string, file: File) =>
+    void parse([file]).then(([next]) => {
+      const at = fileResults.findIndex((x) => x.name === name && !x.result.ok)
+      // Was schon abgewählt war, bleibt abgewählt.
+      take(fileResults.map((x, i) => (i === at ? next : x)), true)
+    })
 
   const stored = useMemo(() => {
     if (activities.length === 0) return null
@@ -92,6 +111,7 @@ function Runs() {
       .join(' · ')
   const choose = (mark: DecimalMark) => csvText != null && show(parseActivityExport(csvText, deviceTimeZone(), mark))
   const replaced = useMemo(() => (report ? replacedActivities(activities, report.activities).length : 0), [report, activities])
+  const similar = useMemo(() => (report ? similarActivities(activities, report.activities) : []), [report, activities])
   const suspicious = useMemo(() => activities.filter(isImplausible).length, [activities])
   const day = (d: string) => formatDate(`${d}T12:00:00Z`, locale)
 
@@ -130,7 +150,13 @@ function Runs() {
           {failed.length > 0 && (
             <ul className="mt-3 text-[12px] text-warning" data-testid="runs-failed">
               {failed.slice(0, 8).map((f) => (
-                <li key={f.name}>{t('runs.import.fileFailed', { name: f.name, reason: t(`runs.fileError.${f.error}`) })}</li>
+                <li key={f.name} className="flex flex-wrap items-center gap-2 py-0.5">
+                  <span>{t('runs.import.fileFailed', { name: f.name, reason: t(`runs.fileError.${f.error}`) })}</span>
+                  <label className="inline-flex min-h-11 cursor-pointer items-center rounded-pill border border-line px-3 text-ink">
+                    {t('runs.import.retry')}
+                    <input type="file" accept=".fit,.gpx,.tcx,application/gpx+xml,application/vnd.garmin.tcx+xml" className="sr-only" data-testid={`runs-retry-${f.name}`} onChange={(e) => { const file = e.target.files?.[0]; if (file) retry(f.name, file); e.target.value = '' }} />
+                  </label>
+                </li>
               ))}
               {failed.length > 8 && <li>{t('runs.import.moreFailed', { count: failed.length - 8 })}</li>}
             </ul>
@@ -171,6 +197,21 @@ function Runs() {
             {!report.ambiguousNumber && replaced > 0 && (
               <p className="mt-2 text-[13px]" data-testid="runs-replaced">{t('runs.preview.replaced', { count: replaced })}</p>
             )}
+            {!report.ambiguousNumber && similar.length > 0 && (
+              <div className="mt-2" data-testid="runs-similar">
+                <p className="text-[13px] text-warning" role="alert">{t('runs.preview.similar', { count: similar.length })}</p>
+                <ul>
+                  {similar.map(({ activity: a, other }) => (
+                    <li key={a.id}>
+                      <label className="flex min-h-11 items-center gap-3">
+                        <input type="checkbox" className="size-5" checked={!leftOut.includes(a.id)} data-testid={`runs-similar-${similar.findIndex((x) => x.activity.id === a.id)}`} onChange={(e) => setLeftOut((l) => (e.target.checked ? l.filter((x) => x !== a.id) : [...l, a.id]))} />
+                        <span>{t('runs.preview.similarLine', { name: a.name || t(`runs.sport.${a.sport}`), other: other.name || t(`runs.sport.${other.sport}`), day: day(a.day) })}</span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <div className="mt-3 flex gap-2">
               <Button
                 disabled={report.ambiguousNumber != null}
@@ -178,7 +219,7 @@ function Runs() {
                 size="sm"
                 data-testid="runs-apply"
                 onClick={() => {
-                  setAdded(importActivities(report.activities))
+                  setAdded(importActivities(report.activities.filter((a) => !leftOut.includes(a.id))))
                   setReport(null)
                 }}
               >

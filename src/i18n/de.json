@@ -880,7 +880,8 @@
     "current": "aktuell",
     "paymentFailed": "Deine letzte Zahlung ist gescheitert. Prüfe dein Zahlungsmittel.",
     "paymentGraceUntil": "Deine Stufe bleibt bis {{date}} erhalten.",
-    "paymentPaused": "Bis die Zahlung gelingt, ruht die betroffene Stufe. Deine Daten bleiben."
+    "paymentPaused": "Bis die Zahlung gelingt, ruht die betroffene Stufe. Deine Daten bleiben.",
+    "yourPlanUnknown": "Deine Stufe ist auf diesem Gerät noch nicht bestätigt."
   },
   "sportModule": {
     "eyebrow": "Sportmodul",
@@ -1082,7 +1083,12 @@
       "baselineConditions": "Ausgangswert unter diesen Bedingungen"
     },
     "dataTitle": "Deine bisherigen Messungen",
-    "coverageIn": "Kerntests · {{sport}}"
+    "coverageIn": "Kerntests · {{sport}}",
+    "running": {
+      "chip": "Läuft gerade",
+      "sub": "Deine Einheit ist nicht abgeschlossen.",
+      "alt": "Auch fällig: Test wiederholen"
+    }
   },
   "performance": {
     "confidence": "Datenlage: {{line}}",

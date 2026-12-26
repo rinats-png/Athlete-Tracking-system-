@@ -10,7 +10,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { planMode } from '@/domain/planMode'
 import { calendarEvents, type CalendarEvent } from '@/domain/calendarEvents'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
-import { addDays, blockEndDay, blockWeek, calendarDays, calendarWeek, catchUpOccurrences, mondayOf, moveOccurrence, moveWarnings, occurrences, overrideSession, resetOccurrence, weekdayOf, type CalendarDay, type Occurrence, shownBlock } from '@/domain/trainingBlock'
+import { addDays, blockEndDay, blockWeek, calendarDays, calendarWeek, catchUpOccurrences, mondayOf, hasCaughtUp, moveOccurrence, moveWarnings, occurrences, overrideSession, planStamp, redistributeMissed, resetOccurrence, weekdayOf, type CalendarDay, type Occurrence, shownBlock } from '@/domain/trainingBlock'
 import { lockedPlan } from '@/domain/selfMadePlan'
 import { PlanLockedPage } from '@/features/plan/PlanLockedPage'
 import { NoPlanOff } from '@/features/plan/NoPlanOff'
@@ -106,6 +106,11 @@ export function PlanCalendarScreen() {
   const [series, setSeries] = useState(false)
   const [reason, setReason] = useState('')
   const [error, setError] = useState<string | null>(null)
+  /** Stand des Plans, als gewählt wurde; weicht er ab, hat ihn jemand anderes geändert (K07). */
+  const [seen, setSeen] = useState<string | null>(null)
+  /** Vorschau «Neu verteilen», und die zuletzt übernommene Verteilung zum Zurücknehmen. */
+  const [spread, setSpread] = useState<(ReturnType<typeof redistributeMissed> & { seen: string }) | null>(null)
+  const [undo, setUndo] = useState<{ moves: StoredTrainingBlock['moves']; stamp: string } | null>(null)
   /** Uhrzeit für den gewählten Termin: `undefined` = unverändert, '' = ohne Uhrzeit. */
   const [timeDraft, setTimeDraft] = useState<string | undefined>(undefined)
   /** Gerade exportiert (Hinweis «Datei öffnen»); zugleich Anlass, den Merkzettel neu zu lesen. */
@@ -132,12 +137,16 @@ export function PlanCalendarScreen() {
     setReason('')
     setError(null)
     setTimeDraft(undefined)
+    setSeen(null)
   }
+  const stamp = planStamp(block)
+  const changed = seen != null && seen !== stamp
   const choose = (o: Occurrence) => {
     if (keyOf(o) === pickedKey) return reset()
     reset()
     if (o.done) return setError(t('cal.err.done'))
     setPickedKey(keyOf(o))
+    setSeen(stamp)
   }
   const pickTarget = (date: string) => {
     setTarget(date)
@@ -146,7 +155,7 @@ export function PlanCalendarScreen() {
   const timeValue = timeDraft === undefined ? undefined : timeDraft === '' ? null : timeDraft
   const timeChanged = picked != null && timeValue !== undefined && timeValue !== picked.time
   const confirm = () => {
-    if (!picked || (target == null && !timeChanged)) return
+    if (!picked || changed || (target == null && !timeChanged)) return
     const now = new Date().toISOString()
     if (target == null) {
       // Nur die Uhrzeit dieses Termins.
@@ -168,6 +177,8 @@ export function PlanCalendarScreen() {
     reset()
   }
   const catchUp = (o: Occurrence) => {
+    // Nichts stapeln: heute liegt schon eine nachgeholte Einheit (K07).
+    if (hasCaughtUp(all, today)) return setError(t('cal.err.stacked'))
     const r = moveOccurrence(block, o.session.id, o.planned, today, today, new Date().toISOString())
     if (!r.ok) return setError(t(`cal.err.${r.error}`))
     saveTrainingBlock(r.block)
@@ -182,8 +193,30 @@ export function PlanCalendarScreen() {
     const o = all.find((x) => keyOf(x) === key)
     if (!o || o.date === date) return
     setPickedKey(key)
+    setSeen(stamp)
     setSeries(false)
     pickTarget(date)
+  }
+  const spreadStale = spread != null && spread.seen !== stamp
+  const preview = () => {
+    reset()
+    setSpread({ ...redistributeMissed(block, today, new Date().toISOString()), seen: stamp })
+  }
+  const applySpread = () => {
+    if (!spread || spreadStale) return
+    setUndo({ moves: block.moves ?? [], stamp: planStamp(spread.block) })
+    saveTrainingBlock(spread.block)
+    setSpread(null)
+    setAnchor(spread.placements[0]?.to ?? today)
+  }
+  const undoSpread = () => {
+    if (!undo || undo.stamp !== stamp) return
+    saveTrainingBlock({ ...block, moves: undo.moves, updatedAt: new Date().toISOString() })
+    setUndo(null)
+  }
+  const nameOf = (id: string) => {
+    const s = block.sessions.find((x) => x.id === id)
+    return s ? sessionName(s, t) : id
   }
   // Kalenderdatei (Schema 47: Uhrzeit als Wanduhrzeit mit TZID der Gerätezeitzone, Alarm nach der Erinnerung des Blocks).
   // Feste UID je Termin, SEQUENCE/LAST-MODIFIED aus dem Merkzettel des letzten Exports (lib/export/icsSync.ts).
@@ -296,8 +329,34 @@ export function PlanCalendarScreen() {
               </li>
             ))}
           </ul>
+          <div className="space-y-2 border-t border-line px-4 py-3">
+            {!spread && <button type="button" data-testid="cal-spread" onClick={preview} className="min-h-11 rounded-pill border border-line px-4 text-[13px]">{t('cal.spread.open')}</button>}
+            {spread && (
+              <div data-testid="cal-spread-preview" className="space-y-2">
+                <ul className="text-[13px]">
+                  {spread.placements.map((p) => <li key={`${p.sessionId}|${p.planned}`}>{nameOf(p.sessionId)}: {dm(p.from)} <MoveRight size={14} aria-hidden className="inline" /> {t(`plan.day.${weekdayOf(p.to)}`)} {dm(p.to)}{p.warnings.map((w) => <span key={w} className="block text-[12px] text-warning" data-testid="cal-spread-warning">{t(`cal.warn.${w}`)}</span>)}</li>)}
+                </ul>
+                {spread.placements.some((p) => p.warnings.length > 0) && <p className="text-[12px] text-ink-muted">{t('cal.warnNote')}</p>}
+                {spread.unplaced > 0 && <p className="text-[12px] text-ink-secondary">{t('cal.spread.unplaced', { count: spread.unplaced })}</p>}
+                {spreadStale && <p role="alert" className="text-[13px] text-warning" data-testid="cal-spread-conflict">{t('cal.conflict.body')}</p>}
+                <div className="flex flex-wrap gap-2">
+                  {spreadStale
+                    ? <button type="button" data-testid="cal-spread-again" onClick={preview} className="min-h-11 rounded-pill border border-accent px-4 text-[13px]">{t('cal.conflict.again')}</button>
+                    : spread.placements.length > 0 && <button type="button" data-testid="cal-spread-apply" onClick={applySpread} className="k-action min-h-11 px-5 text-[13px] font-semibold">{t('cal.spread.apply', { count: spread.placements.length })}</button>}
+                  <button type="button" data-testid="cal-spread-cancel" onClick={() => setSpread(null)} className="min-h-11 px-3 text-[13px] text-ink-secondary underline underline-offset-2">{t('cal.cancel')}</button>
+                </div>
+              </div>
+            )}
+          </div>
         </Panel>
       )}
+      {undo?.stamp === stamp && (
+        <p role="status" className="mb-3 flex flex-wrap items-center gap-3 text-[13px]" data-testid="cal-spread-done">
+          {t('cal.spread.done')}
+          <button type="button" data-testid="cal-spread-undo" onClick={undoSpread} className="min-h-11 rounded-pill border border-line px-4">{t('cal.spread.undo')}</button>
+        </p>
+      )}
+      {error && !picked && missed.length > 0 && <p role="alert" className="mb-3 text-[13px] text-warning" data-testid="cal-catchup-error">{error}</p>}
 
       {view === 'week' && (
         <>
@@ -383,7 +442,7 @@ export function PlanCalendarScreen() {
       {/* Einordnung zum Wochenplan, einmal unter dem Kalender. */}
       <BuiltInMethodNotes ids={weekPlanMethods(block.sessions.filter((s) => !s.removed).map((s) => s.primaryIntent as Intent), { family: (block.family as SportFamily | null) ?? undefined })} testId="cal-method" className="mt-4" />
 
-      {(picked || error) && (
+      {(picked || error || changed) && (
         <div className="sticky bottom-[calc(var(--bottom-nav-h)+env(safe-area-inset-bottom)+0.5rem)] z-10 mt-4 lg:bottom-4 [@media(max-height:560px)]:static" data-testid="cal-move-frame">
         <Panel float className="border-accent" data-testid="cal-move">
           <div className="space-y-2 px-4 py-4">
@@ -400,6 +459,12 @@ export function PlanCalendarScreen() {
               <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t('cal.mode')}>
                 <button type="button" role="radio" aria-checked={!series} onClick={() => setSeries(false)} data-testid="cal-mode-single" className={cn('min-h-11 rounded-pill border px-4 text-[12px]', !series ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>{t('cal.modeSingle')}</button>
                 <button type="button" role="radio" aria-checked={series} onClick={() => setSeries(true)} data-testid="cal-mode-series" className={cn('min-h-11 rounded-pill border px-4 text-[12px]', series ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>{t('cal.modeSeries')}</button>
+              </div>
+            )}
+            {changed && (
+              <div role="alert" className="space-y-1.5" data-testid="cal-conflict">
+                <p className="text-[13px] text-warning">{t('cal.conflict.body')}{picked ? ` ${t('cal.conflict.now', { date: dm(picked.date) })}` : ''}</p>
+                {picked && <button type="button" data-testid="cal-conflict-again" onClick={() => setSeen(stamp)} className="min-h-11 rounded-pill border border-accent px-4 text-[13px]">{t('cal.conflict.again')}</button>}
               </div>
             )}
             {warnings.length > 0 && (
@@ -422,7 +487,7 @@ export function PlanCalendarScreen() {
               </label>
             )}
             <div className="flex flex-wrap gap-2">
-              {picked && (target != null || timeChanged) && <button type="button" data-testid="cal-confirm" onClick={confirm} className="k-action min-h-11 px-5 text-[13px] font-semibold">{t('cal.confirm')}</button>}
+              {!changed && picked && (target != null || timeChanged) && <button type="button" data-testid="cal-confirm" onClick={confirm} className="k-action min-h-11 px-5 text-[13px] font-semibold">{t('cal.confirm')}</button>}
               {picked && !picked.done && <Link to={`/plan/heute?s=${encodeURIComponent(picked.session.id)}&d=${picked.planned}`} data-testid="cal-do-now" className="inline-flex min-h-11 items-center rounded-pill border border-accent px-4 text-[13px] font-semibold text-accent-text">{t('start.doNow')}</Link>}
               {picked && !series && (block.moves ?? []).some((m) => m.sessionId === picked.session.id && m.from === picked.planned) && <button type="button" data-testid="cal-unmove" onClick={unmove} className="min-h-11 rounded-pill border border-line px-4 text-[13px]">{t('cal.unmove', { date: dm(picked.planned) })}</button>}
               <button type="button" onClick={reset} data-testid="cal-cancel" className="min-h-11 px-3 text-[13px] text-ink-secondary underline underline-offset-2">{t('cal.cancel')}</button>
