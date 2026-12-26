@@ -9,6 +9,7 @@ Stand: 25. Dezember 2026
 
 ## Stand 26.12. — Sofortkorrektur nach der W1-Behebung (`78371e8c8`)
 
+- Stand zur Vorlage: `e189058c8` (danach nur Datenschutztexte berichtigt, 14/14 Rechtstext-Fälle grün, Typprüfung grün). Auslieferung wartet auf den Betreiber.
 - Nachprüfung: auslieferbar ja (nachgestellter Server). Reste, keine Hindernisse: Passt das Dokument, aber nicht die Zeitreihen in den Speicher, rückt
   `seriesSyncedAt` trotzdem vor (Server unversehrt; Abhilfe: `mergeSeriesRows` meldet das Scheitern). Die Einwilligung steht in der Sicherungskopie
   weiter als erteilt, ohne Einträge.
