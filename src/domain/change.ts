@@ -1,5 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
+import { sameDevice } from '@/domain/reactionTime'
 
 /**
  * Ist eine Veränderung echt — oder Rauschen?
@@ -67,6 +68,32 @@ export interface ChangeReport {
   previous: StoredResult | null
 }
 
+/** Das Urteil über eine Veränderung, ohne «erste Messung». */
+export type ChangeJudgement = Exclude<ChangeVerdict, 'first'>
+
+/**
+ * DAS EINE URTEIL über eine Veränderung — besser, schlechter, im Rauschen
+ * oder unklar. Jede Stelle der App, die «besser» oder «schlechter» sagt,
+ * kommt hierher: der einzelne Vergleich (`changeReport`), der Verlauf über
+ * mehrere Messungen (`testTrend` in analytics.ts) und der Trainernachweis
+ * (`coachProof.ts`). Eine zweite Schwelle irgendwo anders hiesse, dass
+ * derselbe Wert an zwei Stellen verschieden beurteilt wird.
+ *
+ * Ohne bekannte Streuung gibt es kein Urteil (`unknown_error`) — auch keine
+ * feste Ersatzschwelle: ein erfundenes Band wäre genau die Behauptung, die
+ * diese Datei verhindern soll.
+ */
+export function judgeChange(
+  changePercent: number,
+  typicalError: number | null,
+): { verdict: ChangeJudgement; detectablePercent: number | null } {
+  if (typicalError == null) return { verdict: 'unknown_error', detectablePercent: null }
+  const threshold = typicalError * DETECTION_FACTOR
+  const verdict: ChangeJudgement =
+    Math.abs(changePercent) <= threshold ? 'within_noise' : changePercent > 0 ? 'better' : 'worse'
+  return { verdict, detectablePercent: Math.round(threshold * 10) / 10 }
+}
+
 const empty = (verdict: ChangeVerdict, points: number): ChangeReport => ({
   verdict,
   changePercent: null,
@@ -89,16 +116,63 @@ const empty = (verdict: ChangeVerdict, points: number): ChangeReport => ({
  * klein, und das ist die richtige Richtung: lieber eine Veränderung zu
  * vorsichtig als eine erfundene.
  */
-export function typicalErrorPercent(results: StoredResult[], testSlug: string): number | null {
-  const series = results
-    .filter((r) => r.testSlug === testSlug && r.score != null && r.score !== 0)
+export function typicalErrorPercent(results: StoredResult[], testSlug: string, device?: string | null): number | null {
+  return typicalErrorOfSeries(comparableResults(results, testSlug, device).filter((r) => r.score !== 0).map((r) => r.score as number))
+}
+
+/** Geräteangabe einer Messung (`context.equipment`), leer = null. */
+const deviceOf = (r: StoredResult): string | null => {
+  const d = (r.context?.equipment ?? '').trim()
+  return d === '' ? null : d
+}
+
+/**
+ * Das Gerät, auf das sich Vergleich und Messfehler eines gerätegebundenen
+ * Tests (`deviceBound: 'critical'`, z. B. Reaktionszeit am Bildschirm)
+ * beziehen: das der jüngsten Messung mit Geräteangabe. Andere Tests und
+ * Messreihen ganz ohne Geräteangabe: null (keine Trennung).
+ */
+export function comparableDevice(results: StoredResult[], testSlug: string): string | null {
+  if (getTest(testSlug)?.deviceBound !== 'critical') return null
+  let best: StoredResult | null = null
+  for (const r of results) {
+    if (r.testSlug !== testSlug || r.score == null || deviceOf(r) == null) continue
+    if (!best || r.performedAt > best.performedAt) best = r
+  }
+  return best ? deviceOf(best) : null
+}
+
+/**
+ * Die Messungen eines Tests, die miteinander verglichen werden dürfen, in
+ * zeitlicher Folge (nur mit Wert). Für gerätegebundene Tests nur die auf
+ * einem Gerät — sonst stünde der Unterschied zweier Telefone als
+ * «schneller» oder «langsamer» da (Regel 7), und der Messfehler enthielte
+ * den Geräteunterschied.
+ *
+ * `device`: weggelassen = {@link comparableDevice}; `null` oder leer = keine
+ * Trennung (Messung ohne Geräteangabe, wie vor der Geräteangabe).
+ */
+export function comparableResults(results: StoredResult[], testSlug: string, device?: string | null): StoredResult[] {
+  const on = device === undefined ? comparableDevice(results, testSlug) : (device ?? '').trim() || null
+  const split = on != null && getTest(testSlug)?.deviceBound === 'critical'
+  return results
+    .filter((r) => r.testSlug === testSlug && r.score != null && (!split || sameDevice(r.context?.equipment, on)))
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+}
+
+/**
+ * Dieselbe Rechnung für eine beliebige Messreihe in zeitlicher Folge (z. B.
+ * der beste geschätzte 1RM je Einheit im Training). Unter
+ * {@link MIN_POINTS_FOR_ERROR} Werten: null.
+ */
+export function typicalErrorOfSeries(values: number[]): number | null {
+  const series = values.filter((v) => Number.isFinite(v) && v !== 0)
   if (series.length < MIN_POINTS_FOR_ERROR) return null
 
   const diffs: number[] = []
   for (let i = 1; i < series.length; i++) {
-    const from = series[i - 1].score as number
-    const to = series[i].score as number
+    const from = series[i - 1]
+    const to = series[i]
     diffs.push(((to - from) / Math.abs(from)) * 100)
   }
   const mean = diffs.reduce((sum, d) => sum + d, 0) / diffs.length
@@ -116,6 +190,15 @@ export function typicalErrorPercent(results: StoredResult[], testSlug: string): 
  */
 export function changeReport(results: StoredResult[], result: StoredResult): ChangeReport {
   const test = getTest(result.testSlug)
+  // Gerätegebundene Tests (`deviceBound: 'critical'`, z. B. Reaktionszeit am
+  // Bildschirm): verglichen wird nur mit Messungen auf demselben Gerät
+  // (`context.equipment`), und auch der Messfehler stammt nur von dort. Ein
+  // anderes Gerät ist eine andere Messung, kein Fortschritt und kein Rückschritt.
+  // Ohne Geräteangabe an der Messung (ältere Ergebnisse, Tests ohne
+  // Pflichtangabe) bleibt es beim Vergleich über alle Messungen wie bisher.
+  if (test?.deviceBound === 'critical' && (result.context?.equipment ?? '').trim() !== '') {
+    results = results.filter((r) => r.testSlug !== result.testSlug || r.id === result.id || sameDevice(r.context?.equipment, result.context?.equipment))
+  }
   const series = results
     .filter((r) => r.testSlug === result.testSlug && r.score != null)
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
@@ -136,28 +219,14 @@ export function changeReport(results: StoredResult[], result: StoredResult): Cha
       86_400_000,
   )
 
-  const typical = typicalErrorPercent(results, result.testSlug)
-  if (typical == null) {
-    return {
-      verdict: 'unknown_error',
-      changePercent,
-      typicalErrorPercent: null,
-      detectablePercent: null,
-      points: series.length,
-      daysSincePrevious,
-      previous,
-    }
-  }
-
-  const threshold = typical * DETECTION_FACTOR
-  const verdict: ChangeVerdict =
-    Math.abs(changePercent) <= threshold ? 'within_noise' : changePercent > 0 ? 'better' : 'worse'
+  const typical = typicalErrorPercent(results, result.testSlug, test.deviceBound === 'critical' ? deviceOf(result) : null)
+  const { verdict, detectablePercent } = judgeChange(changePercent, typical)
 
   return {
     verdict,
     changePercent,
     typicalErrorPercent: typical,
-    detectablePercent: Math.round(threshold * 10) / 10,
+    detectablePercent,
     points: series.length,
     daysSincePrevious,
     previous,
@@ -168,7 +237,6 @@ export function changeReport(results: StoredResult[], result: StoredResult): Cha
  * Wie viele Messungen noch fehlen, bis die Streuung geschätzt werden kann.
  * Damit kann die App sagen, was sie braucht, statt nur zu schweigen.
  */
-export function missingForError(results: StoredResult[], testSlug: string): number {
-  const count = results.filter((r) => r.testSlug === testSlug && r.score != null).length
-  return Math.max(0, MIN_POINTS_FOR_ERROR - count)
+export function missingForError(results: StoredResult[], testSlug: string, device?: string | null): number {
+  return Math.max(0, MIN_POINTS_FOR_ERROR - comparableResults(results, testSlug, device).length)
 }

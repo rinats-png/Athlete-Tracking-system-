@@ -1,22 +1,44 @@
+import { NumberInput } from '@/components/ui/NumberInput'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
-import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { InfoNote } from '@/components/ui/InfoNote'
+import { sessionImage } from '@/data/visuals'
+import { Maximize2, Pause as PauseIcon, Play, SkipForward, Timer, X } from 'lucide-react'
+import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, StageBackdrop, StageHeader } from '@/features/workout/Stage'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { openOccurrencesOn } from '@/domain/trainingBlock'
+import { findOpenOccurrence, openOccurrencesOn } from '@/domain/trainingBlock'
 import { syncAssignedCompletions } from '@/lib/assignSync'
 import { LiveHr } from '@/features/plan/LiveHr'
 import type { HrSummary } from '@/domain/liveHr'
 import { SessionWhy } from '@/features/plan/SessionWhy'
+import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
 import { blockText, diaryKindOf, sessionName, sessionSource } from '@/features/plan/planText'
 import { trainingPlanMode } from '@/features/plan/PlanPreviewScreen'
 import { cn } from '@/lib/utils'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
-import { SetLogger, type Swap } from '@/features/plan/SetLogger'
+import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
+import { useWorkoutSession } from '@/features/workout/useWorkoutSession'
+import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
+import { measuredMinutes } from '@/domain/activeWorkout'
+import { formatClock } from '@/domain/workoutClock'
+import { summarizeSession } from '@/domain/workoutSummary'
+import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
+import { announce, cueDone, cueRest, cueWork, unlockCues } from '@/lib/workoutCues'
+import type { SummaryState } from '@/features/workout/WorkoutSummaryScreen'
 import { useLibrary } from '@/features/library/useLibrary'
 import type { SetLogEntry } from '@/domain/setLog'
+import { startSuggestions } from '@/domain/sessionStart'
+import { startPlanOf } from '@/domain/trainingStart'
+import { formatTarget } from '@/domain/targetPace'
+import { StartSheet, type SheetResult } from '@/features/workout/StartSheet'
+import { TimeStage } from '@/features/workout/TimeStage'
+import type { SetOverrides } from '@/features/plan/SetLogger'
+import { startWithCard, writeTargets } from '@/lib/workoutPrefs'
+import { useLocale } from '@/features/shared/useLocale'
+import { cyclicDefaults, paceOffers, runDefaults, sessionHasLoad, sheetParts, sheetProgression, startHref, targetKey } from '@/features/plan/startFlow'
 
 /**
  * Session Player: führt durch die Einheit des Tages. Läuft ohne Netz. Für
@@ -25,6 +47,19 @@ import type { SetLogEntry } from '@/domain/setLog'
  *
  * Übungen haben ein Satz-Log (was je Satz war) und lassen sich ersetzen
  * (`SetLogger`). Der Player zeigt die Termine des Tages — auch verschobene.
+ *
+ * Öffnen startet die Einheit (`useWorkoutSession`): die Laufzeit steht oben,
+ * der Bildschirm bleibt wach, und der Stand übersteht Neuladen. Die Dauer
+ * beim Abschluss ist die gemessene, nicht die geplante. Nach dem Speichern
+ * kommt die Zusammenfassung (`/plan/fertig`).
+ *
+ * TRAINING STARTEN (docs/training-starten.md): ein Hauptknopf je Einheit
+ * («Training starten», mit `auto=1` von Heute und Training sofort). Wo es
+ * nützt, kommt erst das Einstellungsblatt (`StartSheet`), dann das Vollbild
+ * der Art: Satz-Vollbild (Kraft, gemischt), Lauf, Rundenuhr, Schrittuhr
+ * (Intervallblöcke der Regel) oder Zeit-Vollbild (Mobilität, Rad, Rudern,
+ * Schwimmen). Die Karte ist der Weg zum Bearbeiten (✕). Mit «mit Karte
+ * starten» (Mehr → Einstellungen) bleibt der Player in der Karte.
  */
 
 interface Step {
@@ -57,18 +92,37 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, Math.cei
 export function SessionPlayerScreen() {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { data, trainingBlocks, completePlannedSession } = useAppData()
+  const { data, trainingBlocks, completePlannedSession, workouts } = useAppData()
+  const locale = useLocale()
   const block = trainingBlocks.find((b) => b.status === 'active') ?? null
   const today = new Date().toISOString().slice(0, 10)
-  const open = block ? openOccurrencesOn(block, today) : []
-  const [pickedKey, setPickedKey] = useState<string | null>(null)
+  // Gewählt über die Startauswahl oder den Kalender: auch eine Einheit eines anderen Tages.
+  const [params] = useSearchParams()
+  const wanted = block && params.get('s') && params.get('d') ? findOpenOccurrence(block, params.get('s') as string, params.get('d') as string) : null
   const keyOf = (o: { session: StoredPlannedSession; planned: string }) => `${o.session.id}|${o.planned}`
+  const todays = block ? openOccurrencesOn(block, today) : []
+  const open = wanted && !todays.some((o) => keyOf(o) === keyOf(wanted)) ? [wanted, ...todays] : todays
+  const [pickedKey, setPickedKey] = useState<string | null>(wanted ? keyOf(wanted) : null)
   const occurrence = open.find((o) => keyOf(o) === pickedKey) ?? open[0] ?? null
   const session = occurrence?.session ?? null
+  const review = useReviewState(block, session)
   const hasLibrary = session?.blocks.some((b) => b.type === 'library_exercise') ?? false
   const { exercises, index } = useLibrary(hasLibrary)
   const planSubs = index?.plans.find((p) => p.plan_id === block?.libraryPlanId)?.substitutions ?? {}
   const [log, setLog] = useState<{ sets: SetLogEntry[]; swaps: Swap[] }>({ sets: [], swaps: [] })
+  const path = session && occurrence ? `/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrence.planned}` : null
+  // «Training starten» (Heute, Training) mit `auto=1`: Art der Einheit, Blatt, Vollbild (domain/trainingStart).
+  const auto = params.get('auto') === '1'
+  const [card] = useState(startWithCard)
+  const byId = useMemo(() => (exercises ? new Map(exercises.map((e) => [e.id, e])) : null), [exercises])
+  const hasLoad = session ? sessionHasLoad(session, byId) : null
+  const plan = session ? startPlanOf(session, hasLoad ?? true) : null
+  // Lauf und Rundenuhr führen ihre eigene Einheit: der Player startet dann nicht selbst.
+  const elsewhere = auto && (plan?.target === 'run' || plan?.target === 'clock')
+  // Geplante Dauer: über drei Stunden verschiebt sie das automatische Sichern (domain/activeWorkout.ts).
+  const run = useWorkoutSession({ kind: 'plan', title: session ? sessionName(session, t) : '', path, autoStart: !elsewhere, plannedMin: session?.plannedDurationMin ?? null })
+  const saved = run.workout?.data as { logger?: SetLoggerState } | null
+  const [initial] = useState<SetLoggerState | null>(() => saved?.logger ?? null)
 
   const steps = useMemo(() => (session ? stepsOf(session) : []), [session])
   const [step, setStep] = useState(0)
@@ -81,13 +135,44 @@ export function SessionPlayerScreen() {
   const [hr, setHr] = useState<HrSummary | null>(null)
   const [feedback, setFeedback] = useState<number | null>(null)
   const [pain, setPain] = useState(false)
+  // Vollbild der Intervalle (Ansatz A): öffnet beim Start, ✕ führt zurück in die Einheit.
+  const [stage, setStage] = useState(false)
+  const [locked, setLocked] = useState(false)
+  // Training starten: Blatt, Werte des Blatts, Satz-Vollbild, Zeit-Vollbild.
+  const [sheet, setSheet] = useState(false)
+  const [overrides, setOverrides] = useState<SetOverrides | null>(null)
+  const [stageRequest, setStageRequest] = useState(0)
+  const [timeStage, setTimeStage] = useState(false)
+  const [timeSub, setTimeSub] = useState<string | null>(null)
+  const [openSets, setOpenSets] = useState<number | null>(null)
+  const begun = useRef(false)
+
+  // Zurück aus Lauf oder Rundenuhr: gemessene Dauer und Anstrengung übernehmen; gespeichert wird hier.
+  const location = useLocation()
+  const fromWorkout = (location.state as { fromWorkout?: { durationMin: number; rpe: number; distanceM: number | null; rounds?: number | null; reps?: number | null } } | null)?.fromWorkout ?? null
+  // Mit `auto=1` einmal je Öffnen starten — bei Kraft erst, wenn die Übungsdatenbank weiß, welche Übung eine Last trägt.
+  useEffect(() => {
+    if (!auto || begun.current || !session || !plan || fromWorkout) return
+    if ((plan.target === 'sets' || plan.kind === 'mixed') && hasLoad == null) return
+    begun.current = true
+    begin()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [auto, session?.id, hasLoad])
+
+  useEffect(() => {
+    if (!fromWorkout) return
+    setMinutes(fromWorkout.durationMin)
+    setRpe(fromWorkout.rpe)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.key])
 
   useEffect(() => {
     setStep(0)
     setRunning(false)
     setRemaining(steps[0]?.seconds ?? 0)
     startedAt.current = null
-    setMinutes(session?.plannedDurationMin ?? null)
+    // Leer = die gemessene Dauer (steht als Platzhalter im Feld).
+    setMinutes(null)
     setHr(null)
   }, [session?.id, steps])
 
@@ -99,18 +184,22 @@ export function SessionPlayerScreen() {
         setRemaining(left)
         return
       }
-      // Nächster Schritt; ein kurzes Vibrieren gibt den Wechsel an, wo das Gerät es kann.
-      try {
-        navigator.vibrate?.(200)
-      } catch {
-        // kein Vibrieren: der Wechsel bleibt sichtbar
-      }
+      // Nächster Schritt: Ton und Vibration (iOS kennt nur den Ton).
       setStep((i) => {
         const next = i + 1
         if (next >= steps.length) {
           setRunning(false)
           setRemaining(0)
+          cueDone()
+          announce({ phrase: 'done' }, t('workout.clock.say.done'), locale)
           return i
+        }
+        if (steps[next].kind === 'work') {
+          cueWork()
+          announce({ phrase: 'go' }, t('workout.clock.say.go'), locale)
+        } else {
+          cueRest()
+          announce({ phrase: 'rest' }, t('workout.clock.say.rest'), locale)
         }
         endAt.current = Date.now() + steps[next].seconds * 1000
         setRemaining(steps[next].seconds)
@@ -123,13 +212,97 @@ export function SessionPlayerScreen() {
   if (trainingPlanMode() === 'off' || !block) return <EmptyState title={t('player.title')} body={t('player.noBlock')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
   if (!session || !occurrence) return <EmptyState title={t('player.title')} body={t('player.none')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
 
-  const toggle = () => {
+  const toggle = (openStage = true) => {
     if (steps.length === 0) return
     if (!running) {
+      unlockCues(locale)
       if (startedAt.current == null) startedAt.current = Date.now()
       endAt.current = Date.now() + remaining * 1000
+      if (openStage) setStage(true)
     }
     setRunning((r) => !r)
+  }
+  /** Nächster Schritt sofort (Rest des laufenden überspringen). */
+  const skipStep = () => {
+    const next = step + 1
+    if (next >= steps.length) {
+      setRunning(false)
+      setRemaining(0)
+      return
+    }
+    if (steps[next].kind === 'work') cueWork()
+    else cueRest()
+    setStep(next)
+    setRemaining(steps[next].seconds)
+    endAt.current = Date.now() + steps[next].seconds * 1000
+  }
+  const back = `/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrence.planned}`
+  const starts = startSuggestions(session)
+  // Die Einheit im Player gibt den Platz frei, solange noch kein Satz erfasst ist — sonst fragt der Lauf, was gelten soll.
+  const leave = () => {
+    if (log.sets.length === 0) run.clear()
+  }
+  /**
+   * Training starten (A1–A4): Blatt, wo es nützt, sonst gleich das Vollbild
+   * der Art. Gemischt: nach dem Kraftblock führt derselbe Knopf zum nächsten Block.
+   */
+  function begin() {
+    if (!session || !plan) return
+    const setsLeft = openSets != null && openSets > 0
+    if ((plan.target === 'sets' || plan.kind === 'mixed') && openSets === 0 && log.sets.length > 0 && plan.suggestion) return launchNext()
+    if (plan.target === 'sets' || plan.kind === 'mixed') {
+      // Schon begonnen: zurück ins Vollbild, ohne Blatt.
+      if (log.sets.length > 0 || (setsLeft && overrides)) return openSetStage()
+      return plan.sheet ? setSheet(true) : openSetStage()
+    }
+    if (plan.target === 'clock' && plan.suggestion) {
+      leave()
+      navigate(startHref(plan.suggestion, `/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrence?.planned ?? ''}`, { go: '1' }), { replace: auto })
+      return
+    }
+    if (plan.target === 'steps') return toggle(!card)
+    if (plan.sheet) return setSheet(true)
+    openTimeStage(null)
+  }
+  function openSetStage() {
+    if (!card) setStageRequest((n) => n + 1)
+  }
+  function openTimeStage(sub: string | null) {
+    setTimeSub(sub)
+    if (!card) setTimeStage(true)
+  }
+  /** Gemischt, Kraftblock fertig: der nächste Block (Lauf oder Uhr mit den Zahlen des Plans). */
+  function launchNext() {
+    if (!plan?.suggestion || !session || !occurrence) return
+    navigate(startHref(plan.suggestion, `/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrence.planned}`, { go: '1' }))
+  }
+  function onSheet(r: SheetResult) {
+    setSheet(false)
+    if (!session || !occurrence || !plan) return
+    if (r.kind === 'sets') {
+      const o: SetOverrides = {}
+      for (const x of r.parts) o[x.part] = { weightKg: x.load ? x.weightKg : undefined, reps: x.reps, sets: x.sets }
+      setOverrides(o)
+      openSetStage()
+      return
+    }
+    if (r.kind === 'cyclic') {
+      const c = cyclicDefaults(session, plan)
+      if (c) writeTargets(targetKey(r.unit, c.text), { value: r.value })
+      openTimeStage(r.value != null ? t(`startSheet.sub.${r.unit}`, { value: formatTarget(r.unit, r.value) }) : null)
+      return
+    }
+    const sug = plan.suggestion
+    if (!sug || (sug.kind !== 'run_intervals' && sug.kind !== 'run_free')) return
+    const v = r.values
+    const modes = ['pace', 'seg', 'dur', 'dist'] as const
+    writeTargets(targetKey('run', sug.planText), { mode: modes.indexOf(v.mode), value: v.value, restS: v.restS, rest: v.rest ? (['jog', 'walk', 'stand'] as const).indexOf(v.rest) : null })
+    const extra: Record<string, string> = { go: '1' }
+    if (v.rest) extra.rest = v.rest
+    if (v.value != null) extra[v.mode === 'pace' ? 'pace' : v.mode === 'seg' ? 'segS' : v.mode === 'dur' ? 'durMin' : 'distM'] = String(v.value)
+    const x = sug.kind === 'run_intervals' ? { ...sug, reps: v.reps ?? sug.reps, workM: v.workM ?? sug.workM, restS: v.restS ?? sug.restS } : sug
+    leave()
+    navigate(startHref(x, `/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrence.planned}`, extra), { replace: auto })
   }
   const elapsedMin = startedAt.current ? Math.max(1, Math.round((Date.now() - startedAt.current) / 60000)) : null
   const current = steps[step]
@@ -137,7 +310,8 @@ export function SessionPlayerScreen() {
 
   const done = () => {
     if (rpe == null) return
-    const durationMin = Math.min(600, Math.max(1, minutes ?? elapsedMin ?? 30))
+    const durationMin = Math.min(600, Math.max(1, minutes ?? (run.workout ? measuredMinutes(run.workout, Date.now()) : null) ?? elapsedMin ?? 30))
+    const summary = summarizeSession(log.sets, workouts, (id) => REGISTRY_TO_LEGACY[id])
     const planDay = occurrence.planned === today ? null : occurrence.planned
     const swaps = log.swaps.map(({ part, from, to, toName }) => ({ part, from, to, toName }))
     completePlannedSession({
@@ -155,15 +329,34 @@ export function SessionPlayerScreen() {
       swaps,
       title: sessionName(session, t),
       substitutions: log.swaps.filter((x) => x.keep).map(({ from, fromName, to, toName }) => ({ from, fromName, to, toName })),
+      // Ergebnis aus Rundenuhr oder Lauf (Schema 47): Runden, Wdh, Strecke an der Erledigung.
+      result: fromWorkout ? { rounds: fromWorkout.rounds ?? null, reps: fromWorkout.reps ?? null, distanceM: fromWorkout.distanceM } : null,
     })
     // Zugewiesener Block: Fortschritt nachmelden (best effort, ohne Netz geht es später).
     if (block.assignmentId) void syncAssignedCompletions({ ...block, completions: [...block.completions, { sessionId: session.id, day: today, durationMin, rpe, diarySessionId: null, avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, feedback, pain, planDay, sets: log.sets, swaps }] })
-    navigate('/plan/block')
+    run.clear()
+    const state: SummaryState = { title: sessionName(session, t), kind: 'strength', durationMin, rpe, hr: hr ? { avg: hr.avg, max: hr.max } : null, summary, distanceM: null, rounds: null, back: '/plan/block' }
+    navigate('/plan/fertig', { state })
   }
 
   return (
-    <div data-testid="session-player">
-      <ScreenHeader eyebrow={t('player.eyebrow')} title={t('player.title')} intro={t('player.intro')} />
+    <div data-testid="session-player" className="scope-dark -mx-4 -mt-5 min-h-dvh px-4 pb-8 sm:mx-0 sm:mt-0 sm:min-h-0 sm:rounded-2xl sm:px-6">
+      {/* Fotokopf: die erste bebilderte Übung der Einheit, läuft in den dunklen Grund aus. */}
+      <div className="relative -mx-4 h-[220px] overflow-hidden sm:-mx-6 sm:rounded-t-2xl">
+        <img src={sessionImage(session)} alt="" decoding="async" className="size-full object-cover" />
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, var(--plane) 4%, rgba(11,16,20,.25) 60%, rgba(11,16,20,.6))' }} />
+        <Link to="/plan" aria-label={t('look.player.close')} className="absolute top-3 left-2 inline-flex size-11 items-center justify-center rounded-pill text-ink">
+          <X size={20} aria-hidden />
+        </Link>
+      </div>
+      <header className="relative -mt-16 mb-4">
+        {run.workout && <p className="label-tag mb-1 !text-accent-text" data-testid="player-elapsed">{t('workout.running', { time: formatClock(run.elapsedS) })}</p>}
+        <span className="label-tag">{t('player.eyebrow')} · {sessionSource(session, t)}</span>
+        <h1 className="mt-1 font-display text-[36px] leading-none font-bold">{sessionName(session, t)}</h1>
+        <span className="mt-2 block"><ReviewMark state={review} testId="player-unreviewed" /></span>
+        <InfoNote text={t('player.intro')} />
+      </header>
+      {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace()} />}
       {open.length > 1 && (
         <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('player.pick')}>
           {open.map((o) => (
@@ -173,23 +366,97 @@ export function SessionPlayerScreen() {
           ))}
         </div>
       )}
+      <Panel className="mb-4" data-testid="player-start">
+        <div className="space-y-2 px-4 py-4">
+          {/* A1: genau ein Hauptknopf. Die übrigen Wege stehen klein darunter. */}
+          <button type="button" onClick={begin} disabled={plan != null && (plan.target === 'sets' || plan.kind === 'mixed') && hasLoad == null} data-testid="player-go" className="flex min-h-14 w-full items-center justify-center gap-2 rounded-pill bg-accent px-5 text-[17px] font-semibold text-accent-ink disabled:opacity-60">
+            <Play size={18} aria-hidden fill="currentColor" />
+            {plan?.kind === 'mixed' && openSets === 0 && log.sets.length > 0 && plan.suggestion ? t('player.goNext') : log.sets.length > 0 ? t('player.goOn') : t('player.startTitle')}
+          </button>
+          {starts.map((x, i) => (
+            <Link key={i} to={startHref(x, back)} onClick={leave} data-testid={`player-start-${x.kind}`} className="flex min-h-11 items-center gap-3 rounded-pill border border-line px-5 text-[14px]">
+              <Play size={18} aria-hidden />
+              <span className="flex-1">
+                {x.kind === 'run_intervals' ? t('player.startRunIntervals', { reps: x.reps, m: x.workM }) : x.kind === 'clock_intervals' ? t('player.startClockIntervals', { rounds: x.rounds, s: x.workS }) : t('player.startRun')}
+              </span>
+            </Link>
+          ))}
+          <div className="flex flex-wrap gap-2">
+            <Link to={`/plan/uhr?${new URLSearchParams({ back })}`} onClick={leave} data-testid="player-start-clock" className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-line px-4 text-[13px]"><Timer size={15} aria-hidden />{t('player.startClock')}</Link>
+            <Link to={`/plan/lauf?${new URLSearchParams({ back })}`} onClick={leave} data-testid="player-start-run" className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-line px-4 text-[13px]"><Play size={15} aria-hidden />{t('player.startRun')}</Link>
+          </div>
+          {fromWorkout && <p className="text-[13px] text-accent-text" data-testid="player-from-workout">{fromWorkout.distanceM ? t('player.fromWorkoutDist', { min: fromWorkout.durationMin, km: (fromWorkout.distanceM / 1000).toFixed(2).replace('.', ',') }) : t('player.fromWorkout', { min: fromWorkout.durationMin })}{fromWorkout.rounds != null ? ` · ${t('stage.result.rounds')} ${fromWorkout.rounds}` : ''}{fromWorkout.reps != null ? ` · ${t('workout.summary.reps')} ${fromWorkout.reps}` : ''}</p>}
+          <p className="text-[11px] text-ink-muted">{t('player.startNote')}</p>
+        </div>
+      </Panel>
+
       <Panel className="mb-4">
-        <PanelHeader title={sessionName(session, t)} subtitle={sessionSource(session, t)} />
-        <div className="px-4 pb-4">
+        <div className="px-4 py-4">
+          {occurrence.date !== today && <p className="mb-2 text-[12px] text-ink-secondary" data-testid="player-other-day">{t('start.countsFor', { date: `${occurrence.date.slice(8, 10)}.${occurrence.date.slice(5, 7)}.` })}</p>}
           {occurrence.moved && <p className="mb-2 text-[12px] text-ink-secondary" data-testid="player-moved">{t('cal.movedFrom', { date: `${occurrence.planned.slice(8, 10)}.${occurrence.planned.slice(5, 7)}.` })}</p>}
           {session.blocks.map((b, i) => (b.type === 'library_exercise' || b.type === 'strength' || b.type === 'exercise' ? null : <p key={i} className="text-[14px]">{blockText(b, t)}</p>))}
-          <SetLogger session={session} exercises={exercises} planSubs={planSubs} blocks={trainingBlocks} onChange={setLog} />
+          <SetLogger
+            elapsedS={run.workout ? run.elapsedS : null}
+            session={session}
+            exercises={exercises}
+            planSubs={planSubs}
+            blocks={trainingBlocks}
+            workouts={workouts}
+            initial={initial}
+            overrides={overrides}
+            stageRequest={stageRequest}
+            onChange={(next) => {
+              setLog(next)
+              setOpenSets(Object.values(next.logger.rows).flat().filter((r) => !r.done).length)
+              // Die erfassten Sätze stehen mit im Zwischenstand: gesichert, falls die Einheit vergessen wird (A8).
+              if (run.workout) run.setData({ logger: next.logger, sets: next.sets })
+            }}
+          />
           <SessionWhy session={session} block={block} />
-          {steps.length > 0 && (
+          {steps.length > 0 && !stage && (
             <div className="mt-4 text-center" data-testid="player-timer">
               <p className="label-tag">{current ? t(current.kind === 'work' ? 'player.work' : 'player.rest', { index: current.index, of: current.of }) : ''}</p>
               <p className="readout text-[56px] leading-none" aria-live="off" data-testid="player-clock">{mmss(remaining)}</p>
               <div className="mt-3 flex justify-center gap-2">
-                <button type="button" onClick={toggle} data-testid="player-toggle" className="min-h-11 rounded-pill bg-accent px-6 text-[13px] font-semibold text-accent-ink">
+                <button type="button" onClick={() => toggle()} data-testid="player-toggle" className="min-h-11 rounded-pill bg-accent px-6 text-[13px] font-semibold text-accent-ink">
                   {running ? t('player.pause') : t('player.start')}
+                </button>
+                <button type="button" onClick={() => setStage(true)} data-testid="player-stage-open" className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-4 text-[13px]">
+                  <Maximize2 size={15} aria-hidden />{t('stage.fullscreen')}
                 </button>
               </div>
               <p className="mt-2 text-[12px] text-ink-secondary">{t('player.stepOf', { step: step + 1, of: steps.length })}</p>
+            </div>
+          )}
+          {steps.length > 0 && stage && (
+            <div data-testid="player-stage" data-phase={current?.kind ?? 'done'} className="fixed inset-0 z-[60] isolate flex flex-col bg-[#0B100E] px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#E9EFEB]">
+              <StageBackdrop image={sessionImage(session)} tint={finished ? 'rgba(11,16,14,.94)' : current?.kind === 'work' ? (remaining <= 5 && running ? 'rgba(58,42,14,.93)' : 'rgba(20,90,71,.9)') : 'rgba(11,16,14,.92)'} />
+              <StageHeader onClose={() => setStage(false)} closeLabel={t('stage.toCard')} closeTestId="player-stage-close" elapsedS={run.workout ? run.elapsedS : null} totalTestId="player-stage-total" onLock={() => setLocked(true)} />
+              <p className={`mt-2 truncate text-center text-[13px] text-[#C8F3DF] ${LAND_HIDE}`}>{sessionName(session, t)} · {t('player.stepOf', { step: step + 1, of: steps.length })}</p>
+              {current && <Segments className={`mt-3 ${LAND_HIDE}`} total={current.of} done={current.kind === 'rest' ? current.index : current.index - 1} current={current.kind === 'work' ? current.index - 1 : null} />}
+              <div className="my-auto text-center">
+                <p className="font-display text-[clamp(30px,9vw,44px)] leading-none font-bold text-[#F7D99A]">{finished ? t('player.allDone') : current ? t(current.kind === 'work' ? 'player.work' : 'player.rest', { index: current.index, of: current.of }) : ''}</p>
+                <p className={`font-display text-[clamp(120px,48vw,280px)] leading-[0.9] font-bold tracking-tight tabular-nums ${LAND_BIG}`} aria-live="off" data-testid="player-clock">{mmss(remaining)}</p>
+                {!running && !finished && <p className="mt-2 text-[16px] font-semibold">{t('workout.paused')}</p>}
+                {steps[step + 1] && <p className={`mt-2 text-[15px] text-[#C8F3DF] ${LAND_HIDE}`}>{steps[step + 1].kind === 'rest' ? t('stage.thenRest', { time: mmss(steps[step + 1].seconds) }) : t('stage.thenWork', { time: mmss(steps[step + 1].seconds) })}</p>}
+              </div>
+              <div className={LAND_HIDE}>
+                <div className="flex items-center justify-between px-4">
+                  <span className="size-16" />
+                  <button type="button" onClick={() => toggle()} disabled={finished} aria-label={running ? t('player.pause') : t('player.start')} data-testid="player-toggle" className="grid size-24 place-items-center rounded-full bg-[#E9EFEB] text-[#0B100E] disabled:opacity-40">
+                    {running ? <PauseIcon size={34} aria-hidden /> : <Play size={34} aria-hidden />}
+                  </button>
+                  <button type="button" onClick={skipStep} disabled={finished} aria-label={t('workout.clock.skip')} data-testid="player-skip" className="grid size-16 place-items-center rounded-full bg-white/12 disabled:opacity-40"><SkipForward size={22} aria-hidden /></button>
+                </div>
+                {running ? (
+                  <HoldButton onDone={() => { setRunning(false); setStage(false); setTimeout(() => document.querySelector('[data-testid="player-finish"]')?.scrollIntoView({ block: 'start' }), 50) }} testId="player-stage-finish-hold" className="mt-4 min-h-12 w-full rounded-pill border border-white/25 text-[15px] text-[#C8F3DF]">
+                    {t('stage.holdToFinish')}
+                  </HoldButton>
+                ) : (
+                  <button type="button" onClick={() => { setStage(false); setTimeout(() => document.querySelector('[data-testid="player-finish"]')?.scrollIntoView({ block: 'start' }), 50) }} data-testid="player-stage-finish" className="mt-4 min-h-14 w-full rounded-pill bg-[#7FE5B5] text-[17px] font-semibold text-[#08231A]">{t('workout.finish')}</button>
+                )}
+              </div>
+              {locked && <LockLayer onUnlock={() => setLocked(false)} />}
             </div>
           )}
         </div>
@@ -199,13 +466,45 @@ export function SessionPlayerScreen() {
         <Link to="/fuel" data-testid="player-to-fuel" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('fuelPlan.toFuel')}</Link>
       </p>
       <LiveHr hrMax={data.profile.maxHr} target={targetOf(session)} running={running} onSummary={setHr} />
+      {sheet && plan && (() => {
+        const sug = plan.suggestion
+        const isRun = sug != null && (sug.kind === 'run_intervals' || sug.kind === 'run_free') && plan.target === 'run'
+        const sets = plan.target === 'sets' || plan.kind === 'mixed'
+        const parts = sets ? sheetParts(session, plan, { byId, blocks: trainingBlocks, workouts, t }) : undefined
+        return (
+          <StartSheet
+            title={sessionName(session, t)}
+            kind={plan.kind}
+            parts={parts}
+            progression={parts ? sheetProgression(session, parts, trainingBlocks) : undefined}
+            run={isRun ? runDefaults(sug) : undefined}
+            paceOffers={isRun ? paceOffers(sug, data.results, locale, today, data.profile) : undefined}
+            cyclic={plan.kind === 'cyclic' ? (cyclicDefaults(session, plan) ?? undefined) : undefined}
+            onStart={onSheet}
+            onClose={() => setSheet(false)}
+          />
+        )
+      })()}
+      {timeStage && (
+        <TimeStage
+          title={sessionName(session, t)}
+          image={sessionImage(session)}
+          elapsedS={run.elapsedS}
+          paused={run.workout?.pausedAt != null}
+          sub={timeSub}
+          onPause={() => run.pause()}
+          onResume={() => run.resume()}
+          onFinish={() => { run.pause(); setTimeStage(false); setTimeout(() => document.querySelector('[data-testid="player-finish"]')?.scrollIntoView({ block: 'start' }), 50) }}
+          onClose={() => setTimeStage(false)}
+        />
+      )}
 
       <Panel data-testid="player-finish">
         <PanelHeader title={t('player.finish')} subtitle={finished ? t('player.allDone') : undefined} />
         <div className="space-y-3 px-4 pb-4">
           <label className="block text-[13px]">
             <span className="label-tag">{t('player.minutes')}</span>
-            <input type="number" inputMode="numeric" min={1} max={600} value={minutes ?? ''} onChange={(e) => setMinutes(e.target.value === '' ? null : Number(e.target.value))} data-testid="player-minutes" className="mt-1.5 min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />
+            <NumberInput whole strict min={1} max={600} value={minutes} placeholder={run.workout ? String(measuredMinutes(run.workout, run.now)) : undefined} onValue={setMinutes} data-testid="player-minutes" className="mt-1.5 min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />
           </label>
           <div role="radiogroup" aria-label={t('player.rpe')}>
             <span className="label-tag">{t('player.rpe')}</span>

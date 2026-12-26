@@ -19,6 +19,11 @@ import type { TrendPoint } from '@/types/domain'
  *   vergleich   nennt es «Plateau prüfen» — hier heisst es nur, was es ist:
  *               «unverändert», mit Zahl.
  *
+ * AUFWÄRMSÄTZE (Satzart `warmup`, ab Schema 43) zählen nirgends: nicht im
+ * Volumen, nicht als Satz je Muskel, nicht im e1RM. Sie stehen im Log, damit
+ * die Einheit vollständig ist, sind aber keine Arbeit im Sinn von v4.
+ * Drop-Sätze sind Arbeitssätze und zählen.
+ *
  * Ein e1RM ist eine SCHÄTZUNG, kein Messwert. Er steht deshalb nicht im
  * Leistungsprofil neben einem gemessenen 1RM und bekommt keine Referenz —
  * zwei Zahlen mit demselben Namen und verschiedener Herkunft wären ein
@@ -30,21 +35,29 @@ export const E1RM_RELIABLE_MAX_REPS = 12
 
 /** Epley mit RIR. Ein Satz mit 1 Wdh bei RIR 0 IST der 1RM — dann keine Formel. */
 export function e1rm(set: Pick<StoredWorkoutSet, 'weightKg' | 'reps' | 'rir'>): number {
-  const effort = set.reps + (set.rir ?? 0)
+  // Sätze auf Zeit oder Strecke haben keine Wiederholungen; `hasLoad` lässt sie nicht hierher.
+  const effort = (set.reps ?? 0) + (set.rir ?? 0)
   if (effort <= 1) return set.weightKg
   return set.weightKg * (1 + effort / 30)
 }
 
+/** Arbeitssatz: alles ausser Aufwärmen. Ein Satz ohne Satzart ist ein Arbeitssatz. */
+export function isWorkSet(set: Pick<StoredWorkoutSet, 'kind'>): boolean {
+  return set.kind !== 'warmup'
+}
+
+/** Gewicht × Wiederholungen. Ein Satz auf Zeit oder Strecke hat kein Volumen in kg·Wdh. */
 export function setVolume(set: Pick<StoredWorkoutSet, 'weightKg' | 'reps'>): number {
-  return set.weightKg * set.reps
+  return set.weightKg * (set.reps ?? 0)
 }
 
 export function workoutVolume(workout: Pick<StoredWorkout, 'exercises'>): number {
-  return workout.exercises.reduce((sum, ex) => sum + ex.sets.reduce((s, set) => s + setVolume(set), 0), 0)
+  return workout.exercises.reduce((sum, ex) => sum + ex.sets.filter(isWorkSet).reduce((s, set) => s + setVolume(set), 0), 0)
 }
 
+/** Arbeitssätze einer Einheit. */
 export function workoutSetCount(workout: Pick<StoredWorkout, 'exercises'>): number {
-  return workout.exercises.reduce((sum, ex) => sum + ex.sets.length, 0)
+  return workout.exercises.reduce((sum, ex) => sum + ex.sets.filter(isWorkSet).length, 0)
 }
 
 /**
@@ -53,8 +66,14 @@ export function workoutSetCount(workout: Pick<StoredWorkout, 'exercises'>): numb
  * Sätze zählen weiter als Sätze (Volumen je Muskel, Arbeitssätze), nur
  * nicht als Bestwert.
  */
-export function hasLoad(set: Pick<StoredWorkoutSet, 'weightKg'>): boolean {
-  return set.weightKg > 0
+export function hasLoad(set: Pick<StoredWorkoutSet, 'weightKg' | 'kind' | 'reps'>): boolean {
+  // Ein e1RM braucht Last UND Wiederholungen: ein Farmers Walk mit 2 × 32 kg über 40 m hat keinen.
+  return set.weightKg > 0 && set.reps != null && isWorkSet(set)
+}
+
+/** Satz auf Zeit oder Strecke statt Wiederholungen (ab Schema 45). */
+export function isTimedSet(set: Pick<StoredWorkoutSet, 'reps' | 'durationS' | 'distanceM'>): boolean {
+  return set.reps == null && ((set.durationS ?? 0) > 0 || (set.distanceM ?? 0) > 0)
 }
 
 /** Bester e1RM einer Übung innerhalb einer Einheit, oder null ohne belastete Sätze. */
@@ -117,7 +136,7 @@ export function setsPerMuscle(workouts: StoredWorkout[], endDay: string, days = 
     for (const ex of w.exercises) {
       const def = exerciseByKey(ex.exerciseKey)
       if (!def) continue
-      out[def.muscle] += ex.sets.length
+      out[def.muscle] += ex.sets.filter(isWorkSet).length
     }
   }
   return out

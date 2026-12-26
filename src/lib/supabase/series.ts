@@ -24,9 +24,9 @@ import type { StoredAthlete, StoredDecision, StoredDiaryEntry, StoredMeal, Store
  * Rechner das Gewicht, will beides sehen, nicht eine Rueckfrage.
  *
  * LOESCHEN: Ein Eintrag, der beim letzten Abgleich auf dem Server war und
- * jetzt lokal fehlt, wurde lokal geloescht — er bekommt einen Grabstein.
- * Dafuer braucht es keine lokale Loeschliste: der Vergleich mit dem
- * Serverstand seit dem letzten Abgleich sagt es.
+ * jetzt lokal fehlt, SCHEINT lokal geloescht. `tombstones` nennt ihn, aber der
+ * Abgleich benutzt das nicht: Fehlen kann vieles heissen. Geloescht wird nur,
+ * wofuer es einen Vermerk gibt (store/deletions.ts).
  */
 
 export type SeriesKind = 'diary' | 'workout' | 'decision' | 'meal'

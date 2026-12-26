@@ -1,4 +1,6 @@
-import type { StoredAthlete, StoredCycleEntry, StoredLabEntry, StoredMedEntry, StoredPeakWeek, StoredPhotoEntry, StoredSelfImageEntry, StoredSymptomEntry } from '@/lib/store/localStore'
+import { hasConsent, mergeConsents } from '@/domain/health'
+import type { HealthCategory } from '@/lib/store/schema'
+import type { StoredHealth, StoredAthlete, StoredCycleEntry, StoredLabEntry, StoredMedEntry, StoredPeakWeek, StoredPhotoEntry, StoredSelfImageEntry, StoredSymptomEntry } from '@/lib/store/localStore'
 
 /**
  * Der verschlüsselte Abgleich der Gesundheitsschicht — die reine Logik.
@@ -38,6 +40,21 @@ export interface HealthRecord {
   updatedAt: string | null
   data: unknown
 }
+
+const CATEGORY: Partial<Record<HealthKind, HealthCategory>> = { lab: 'lab', symptom: 'symptoms', cycle: 'cycle', self: 'selfImage', med: 'meds', photo: 'photos' }
+
+/**
+ * Ob ein Datensatz dieser Art das Gerät verlassen darf: nur mit gültiger
+ * Einwilligung in seine Kategorie. `meta` trägt die Einwilligungen selbst
+ * (auch den Widerruf), die Peak Week hat keine eigene Kategorie.
+ */
+export function mayLeave(kind: HealthKind, health: StoredHealth): boolean {
+  const category = CATEGORY[kind]
+  return !category || hasConsent(health, category)
+}
+
+/** Die Einwilligungskategorie zu einer lokalen Kennung, falls sie eine hat. */
+export const categoryOf = (entryId: string): HealthCategory | undefined => CATEGORY[entryId.split(':')[0] as HealthKind]
 
 const ID = (kind: HealthKind, id: string) => `${kind}:${id}`
 
@@ -83,9 +100,8 @@ export interface RemoteHealthRow {
  *               die lokal fehlen. Was er NACH dem letzten Abgleich bekam und
  *               lokal fehlt, ist neu von einem anderen Gerät.
  *
- * Der Grabstein ist hier besonders wichtig: Ein Widerruf der Einwilligung
- * löscht die Kategorie lokal, und genau dieser Vergleich trägt die Löschung
- * zum Server und von dort auf jedes andere Gerät.
+ * Der Abgleich benutzt nur `upserts`. Was hier fehlt, muss nicht gelöscht
+ * sein; Löschung und Widerruf trägt supabase/healthErase.ts zum Server.
  */
 export function planHealthPush(
   records: HealthRecord[],
@@ -136,6 +152,7 @@ type AnyEntry = StoredLabEntry | StoredSymptomEntry | StoredCycleEntry | StoredS
  *   Grabstein            → der Eintrag verschwindet lokal
  *   unbekannter Eintrag  → kommt dazu
  *   bekannter Eintrag    → der jüngere gewinnt; bei Gleichstand der lokale
+ *   Einwilligungen       → je Kategorie die jüngere Handlung (mergeConsents)
  *
  * Gibt denselben Athleten zurück, wenn nichts zu tun war.
  */
@@ -152,15 +169,12 @@ export function mergeHealth(athlete: StoredAthlete, incoming: IncomingHealth[]):
       if (row.deleted) continue
       const meta = row.data as { consents?: unknown; trainingKcalPerDay?: unknown; updatedAt?: unknown } | null
       if (!meta || typeof meta !== 'object' || !Array.isArray(meta.consents)) continue
-      // Der Zeitstempel des fremden Standes steckt im Datensatz selbst nicht
-      // — er kommt aus der Zeile. Deshalb gewinnt hier schlicht das, was der
-      // Server seit dem letzten Abgleich neu hat: aeltere Staende werden gar
-      // nicht erst geholt.
-      health = {
-        ...health,
-        consents: meta.consents as typeof health.consents,
-        trainingKcalPerDay: typeof meta.trainingKcalPerDay === 'number' ? meta.trainingKcalPerDay : null,
-      }
+      const consents = mergeConsents(health.consents, meta.consents as typeof health.consents)
+      // Die Einstellung trägt keinen eigenen Zeitstempel: Hier gilt, was der
+      // Server seit dem letzten Abgleich neu hat. Fehlt sie, bleibt die eigene.
+      const trainingKcalPerDay = !('trainingKcalPerDay' in meta) ? health.trainingKcalPerDay : typeof meta.trainingKcalPerDay === 'number' ? meta.trainingKcalPerDay : null
+      if (consents === health.consents && trainingKcalPerDay === health.trainingKcalPerDay) continue
+      health = { ...health, consents, trainingKcalPerDay }
       changed += 1
       continue
     }

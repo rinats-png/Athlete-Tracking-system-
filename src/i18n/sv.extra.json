@@ -393,7 +393,7 @@
       "reportPdf": "Utskriftsfärdig rapport",
       "requirementGap": "Vilken axel som ger din gren mest",
       "seasonPlan": "Kontrollpunkter fram till tävlingen",
-      "sync": "Synkronisering mellan enheter",
+      "sync": "Automatisk synkning: säkerhetskopia och alla dina enheter",
       "targetStandards": "Målvärden för det aktuella antagningstestet",
       "unlimitedReports": "Rapporter utan tak",
       "whiteLabel": "Egen logotyp i rapporten",
@@ -444,7 +444,10 @@
           "licence": "Fri (verk av en amerikansk federal myndighet); erkännande önskas.",
           "quality": "Analyserade värden med datum per post. Avser den amerikanska marknaden — ovidkommande för råvaror, inte för bearbetade livsmedel."
         }
-      }
+      },
+      "openSource": "Komponenter med öppen källkod",
+      "openSourceIntro": "Kod och data från andra projekt som KYDON använder, med deras licenser.",
+      "openSourceLink": "Visa meddelanden och licenstexter"
     },
     "privacy": {
       "title": "Integritet"
@@ -521,7 +524,7 @@
       "thin_data": "Tunna data",
       "no_assessment": "Ingen mätning ännu"
     },
-    "method": "Trenden är ett majoritetsbeslut över de tester för vilka en över huvud taget kan beräknas — medvetet inget medelvärde av lutningar, eftersom procent per 30 dagar inte kan medelvärdesbildas meningsfullt över olika tester. ”Behöver uppmärksamhet” är ingen bedömning av personen utan en hänvisning till ett av de angivna skälen.",
+    "method": "Trenden är ett majoritetsbeslut över de tester för vilka en över huvud taget kan beräknas — medvetet inget medelvärde av lutningar, eftersom procent per 30 dagar inte kan medelvärdesbildas meningsfullt över olika tester. ”Behöver uppmärksamhet” är ingen bedömning av personen utan en hänvisning till ett av de angivna skälen. Ett test räknas bara om förändringen är större än det egna mätfelet.",
     "emptyTitle": "Inga atleter ännu",
     "emptyBody": "Lägg till den första personen under ”Atleter du tränar” i din profil.",
     "soloTitle": "Tränarläget är av",
@@ -604,7 +607,7 @@
     "deleteHint_other": "”{{name}}” raderas permanent tillsammans med {{count}} mätningar. Det kan inte ångras. För att dölja någon utan att förlora data, använd arkivet.",
     "deleteConfirm": "Radera permanent",
     "meta": "{{results}} mätningar · {{assessments}} testtillfällen · sedan {{since}}",
-    "privacyNote": "KYDON lagrar bara det du anger om en tränad atlet. Inget konto, ingen e-postadress eller inbjudan krävs. Allt stannar på den här enheten.",
+    "privacyNote": "KYDON sparar bara det om en coachad idrottare som du själv matar in. Idrottaren behöver varken konto, e-postadress eller inbjudan. Med ditt konto säkerhetskopieras det automatiskt på servrar i EU; personuppgiftsbiträdesavtalet gäller.",
     "handover": "Överlämning",
     "handoverHint": "En atlet byter klubb eller tränare: historiken tillhör hen, inte den här enheten. Filen innehåller bara den atleten — utan din profilering och utan de andra.",
     "handoverExport": "Exportera atlet",
@@ -637,17 +640,17 @@
     "data": "Dina data",
     "recovered": "Dessa data kom tillbaka från enhetens andra kopia, sparad {{date}}. Webbläsaren hade rensat huvudlagringen.",
     "backupDue": {
-      "never_exported": "Du har {{count}} mätningar och har aldrig exporterat. Data finns bara på den här enheten — en export gör dem dina även utan den.",
+      "never_exported": "Du har {{count}} mätningar och har aldrig exporterat. Synkningen säkrar dem i ditt konto; en export är din egen kopia, oberoende av enhet och konto.",
       "many_new_results": "{{count}} mätningar har tillkommit sedan senaste exporten. En ny export tar ett klick.",
       "long_ago": "Senaste exporten gjordes för {{days}} dagar sedan, och {{count}} mätningar har tillkommit sedan dess."
     },
-    "privacy": "Dina mätningar finns i den här webbläsaren. De överförs bara om du slår på synkronisering. Att rensa webbläsardata tar bort det lokala registret — exporten eller synkroniseringen skyddar mot det.",
+    "privacy": "Dina mätningar ligger först på den här enheten och säkerhetskopieras automatiskt på servrar i EU med ditt konto. Stänger du av synkningen är exporten din enda säkerhetskopia.",
     "export": "Exportera",
     "import": "Importera",
     "importFailed": "Filen kunde inte läsas.",
     "loadDemo": "Ladda demodata",
     "reset": "Radera alla data",
-    "resetConfirm": "Verkligen radera allt?",
+    "resetConfirm": "Verkligen radera allt? Det tömmer bara den här enheten. Det som finns på servern ligger kvar där och kommer tillbaka med ”Synkronisera nu”; det du har raderat en och en gör det inte. Kopian på servern raderar du under ”Synkronisering”.",
     "resetYes": "Ja, radera",
     "importError": {
       "invalid_json": "Filen är inte giltig JSON. Välj den oförändrade exportfilen.",
@@ -752,6 +755,16 @@
       "hint": "Valfritt: hur många pass och hur mycket belastning du planerar per vecka. Du bestämmer, KYDON föreslår inget.",
       "sessions": "Mål pass",
       "load": "Mål belastning"
+    },
+    "training": {
+      "title": "Träning",
+      "startCard": "Starta med kortet",
+      "startCardHint": "För tränare, surfplatta eller kiosk: styrka och klockor öppnas i kortet i stället för helskärm.",
+      "voiceKind": "Röst för utrop",
+      "voiceF": "Kvinnoröst",
+      "voiceM": "Mansröst",
+      "voiceSystem": "Enhetens röst",
+      "voiceHint": "Kvinno- och mansrösten är inbyggda i appen och låter likadant på alla enheter. Det de inte täcker läses upp av enhetens röst."
     }
   },
   "assessments": {
@@ -933,12 +946,14 @@
     "overDays_other": "över {{count}} dagar",
     "trendLabel": {
       "improving": "Förbättras",
-      "stable": "Stabil",
+      "stable": "Ingen tydlig förändring",
       "declining": "Försämras",
+      "unclear": "Oklart",
       "insufficient_one": "{{count}} mätning",
       "insufficient_other": "{{count}} mätningar"
     },
     "trendInsufficientHint": "En regressionslinje beräknas från tre mätningar. Två punkter ger alltid en perfekt linje — det är ingen trend.",
+    "trendUnclearHint": "Mätfelet för det här testet är ännu inte känt — det kan uppskattas från fyra mätningar. Till dess säger KYDON varken ”förbättras” eller ”försämras”.",
     "trendBasis": "{{points}} mätningar, {{days}} dagar, R² {{r2}}",
     "compareAssessments": "Jämför två tillfällen",
     "compareHint": "Endast slutförda tillfällen. Tester som finns i bara ett av de två markeras i stället för att utelämnas.",
@@ -951,7 +966,10 @@
       "after": "mätt bara efter"
     },
     "beyondNoise": "bortom din variation på {{error}} %",
-    "withinNoise": "inom din variation på {{error}} %"
+    "withinNoise": "inom din variation på {{error}} %",
+    "noVerdict": "inget utlåtande – mätfelet ännu okänt",
+    "deviceOnly": "endast mätningar på {{device}}",
+    "otherDevice": "annan enhet – inte jämförbar"
   },
   "result": {
     "eyebrow": "Utvärdering",
@@ -995,7 +1013,7 @@
     "photoRemove": "Ta bort underlag",
     "photoAlt": "Underlag för mätningen",
     "photoAdded": "tillagt {{date}}",
-    "photoHint": "En bild per resultat — timerdisplayen, vågens avläsning. Den förminskas och stannar på den här enheten; den överförs inte och analyseras inte.",
+    "photoHint": "En bild per resultat — tidtagningens display, vågens visning. Den förminskas, sparas med mätningen och synkas med den. Den analyseras inte.",
     "photoError": {
       "not_an_image": "Det är ingen bildfil.",
       "unreadable": "Bilden kunde inte läsas.",
@@ -1013,8 +1031,8 @@
   "reminders": {
     "eyebrow": "Historik",
     "title": "Påminnelser",
-    "intro": "Appen vet när du senast mätte och räknar ut på din enhet vad som är dags. Påminnelser är av tills du slår på dem – med konto även via push.",
-    "noPush": "Påminnelsen visas i appen när du öppnar den. Med ett konto kan du också slå på push: då hör KYDON av sig även när appen är stängd. Servern får då bara veta datumet för nästa mätning. Utan konto är kalenderfilen fortfarande det pålitliga sättet.",
+    "intro": "Appen vet när du senast mätte och räknar ut när det är dags på din enhet. Påminnelser är avstängda tills du slår på dem — även som push om du vill.",
+    "noPush": "Påminnelsen visas i appen när du öppnar den. Du kan också slå på push: då hör KYDON av sig även när appen är stängd. Servern får bara veta datumet för nästa mätning. Kalenderfilen är fortfarande det mest pålitliga sättet.",
     "enable": "Aktivera påminnelser",
     "enabled": "Påminnelser är på",
     "disabled": "Påminnelser är av",
@@ -1030,7 +1048,7 @@
     "dueOn": "aktuellt {{date}}",
     "default": "Standard",
     "calendar": "Ladda ner kalenderfil",
-    "calendarHint": "En heldagshändelse per aktuellt omtest, med larm tre dagar i förväg. Fungerar i alla kalendrar, offline och utan konto — det är den tillförlitliga vägen.",
+    "calendarHint": "En heldagshändelse per förfallen ommätning, med påminnelse tre dagar innan. Fungerar i alla kalendrar och offline — det är den pålitliga vägen.",
     "calendarEmpty": "Inget omtest är aktuellt ännu. Så snart ett test ska upprepas finns filen klar här.",
     "notify": "Tillåt systemnotiser",
     "notifyOn": "Systemnotiser är tillåtna",
@@ -1132,14 +1150,14 @@
     "consent": {
       "title": "Samtycke",
       "subtitle": "Version {{version}}",
-      "intro": "För varje kategori separat, aldrig samlat. Utan bock finns kategorin inte — den är inte nedtonad. Du kan återkalla varje enskilt; återkallelsen raderar kategorins poster omedelbart.",
+      "intro": "För varje kategori separat, aldrig samlat. Utan bock finns kategorin inte — den är inte nedtonad. Du kan återkalla varje enskilt. Återkallelsen avslutar användningen av kategorin och raderar dess poster: på den här enheten omedelbart, i din andrakopia på servern så snart anslutning och fras finns.",
       "granted": "Lämnat den {{date}}",
       "missing": "Inte lämnat",
-      "withdrawn": "Återkallat — posterna raderades",
+      "withdrawn": "Återkallat. Nya poster i den här kategorin varken sparas eller överförs.",
       "outdated": "Texten har ändrats. Samtyck på nytt.",
       "grant": "Samtyck",
       "withdraw": "Återkalla",
-      "confirm": "Därmed raderas {{count}} poster i den här kategorin slutgiltigt. Exporten dessförinnan är din enda kopia.",
+      "confirm": "Efter återkallelsen får KYDON inte längre behandla den här kategorin. {{count}} poster på den här enheten raderas omedelbart. Därefter raderar KYDON dem även i din andrakopia på servern och tar bort kopior av kategorin som tränare kan se. Saknas anslutningen eller frasen sker det senare; tills dess står ett meddelande här. Vill du behålla posterna, exportera dem först.",
       "confirmYes": "Återkalla och radera",
       "local": "De här uppgifterna stannar på din enhet. De når andrakopian bara totalsträckskrypterade med din fras — utan frasen lämnar ingenting den här enheten. Din export innehåller dem fullständigt."
     },
@@ -1340,9 +1358,17 @@
       "resetConfirm": "En ny fras skapas, allt på den här enheten krypteras om och den gamla kopian ersätts. Uppgifter på andra enheter som du inte längre kan låsa upp går förlorade.",
       "resetYes": "Skapa en ny fras",
       "drop": "Radera andrakopian",
-      "dropConfirm": "Den krypterade andrakopian tas bort helt från servern, tillsammans med salt och kontrollvärde. Dina uppgifter på den här enheten rörs inte.",
+      "dropConfirm": "Den krypterade andrakopian raderas helt från servern, tillsammans med salt, kontrollvärde och alla kopior till tränare. Samtidigt återkallar du den: servern tar inte emot något mer från någon enhet förrän du skapar en ny nyckel. Dina uppgifter på den här enheten rörs inte.",
       "dropYes": "Radera från servern",
-      "failed": "Det gick inte. Försök igen."
+      "failed": "Det gick inte. Försök igen.",
+      "unknownStore": "Inte möjligt än: det är oklart om uppgifterna på den här enheten hör till ditt konto. Inget har överförts. Ovan står vad du kan göra.",
+      "team": "Den här enheten innehåller ett lags data. Hälsouppgifter synkroniseras inte här; ingenting har överförts.",
+      "foreign": "Uppgifterna på den här enheten hör till ett annat konto. Inget har överförts.",
+      "withheld": "{{count}} poster utan giltigt samtycke har stannat på den här enheten.",
+      "withdrawn": "Andrakopian är spärrad på servern. Läs meddelandet ovan och skapa sedan nyckeln igen.",
+      "withdrawnSince": "Du raderade och återkallade andrakopian {{date}}. Sedan dess tar servern inte emot något. Med en ny nyckel tillåter du den igen.",
+      "lockedSince": "{{name}}: Personens andrakopia har varit spärrad på servern sedan {{date}}. Posterna finns kvar på den här enheten.",
+      "lockedSinceAll": "Andrakopian har varit spärrad på servern sedan {{date}}. Alla poster finns kvar på den här enheten."
     },
     "poses": {
       "frontRelaxed": "Framifrån, avslappnad",
@@ -1516,7 +1542,7 @@
     "carryQuestion": "Det finns {{count}} idrottare på den här enheten. Vad ska hända med dem?",
     "carryYes": "Ta med dem in i teamet — då tillhör de teamet och räknas mot dess nivå.",
     "carryNo": "Behåll dem i mitt eget konto — de lämnar den här enheten och kommer tillbaka när jag lämnar teamet.",
-    "joinPrivacy": "När du går med slås synkroniseringen på: teamets idrottare lagras på servern, och alla tränare i teamet kan se dem. Lämnar du teamet stannar idrottarna kvar i teamet.",
+    "joinPrivacy": "Ett team fungerar bara med synkning: är den avstängd slår anslutningen på den igen. Teamets idrottare ligger på servern och alla tränare i teamet ser dem. Lämnar du teamet stannar idrottarna i teamet.",
     "joinButton": "Gå med",
     "joined": "Du är nu med i teamet ”{{name}}”.",
     "unnamed": "namnlöst",
@@ -2161,7 +2187,7 @@
     "consent": {
       "title": "Samtycke för hjärtdata",
       "agree": "Jag samtycker",
-      "storage": "Slagföljden stannar på enheten och kasseras efter mätningen. Bara de två resultaten sparas. Med konto och synkronisering finns de även i ditt konto. Du kan radera dem när som helst.",
+      "storage": "Slagsekvensen stannar på enheten och kasseras efter mätningen. Bara de två resultaten sparas; med synkning finns de även i ditt konto. Du kan radera dem när som helst.",
       "body": "Puls och hjärtfrekvensvariabilitet är hälsodata (art. 9 GDPR). KYDON mäter dem bara om du samtycker här, och använder dem bara för att visa dem för dig i historiken och i dagens sammanhang."
     },
     "beats_other": "{{count}} slag",
@@ -2240,6 +2266,9 @@
     "title": "Nytt i KYDON:",
     "close": "Uppfattat",
     "items": {
+      "search": "Sök: förstoringsglaset överst hittar idrotter, tester, pass, planer och övningar, till exempel ”Norwegian 4×4”, ”Cooper” eller ”Judo”. Eller välj vad du vill träna: uthållighet, VO2max, styrka, styrkeuthållighet, greppstyrka med mera. Ett pass du hittat startar du direkt.",
+      "sensitive": "Hälsorelaterade uppgifter — sömn, stress, puls, kroppsfett, besvär — synkar KYDON nu bara med ditt uttryckliga samtycke. Utan det stannar de på enheten. Du bestämmer i profilen under ”Data”.",
+      "account": "Konto och synkning: KYDON synkar nu av sig själv med ditt konto. Dina data är säkrade på servrar i EU och aktuella på alla dina enheter. Du kan stänga av det i profilen — först ser du vad som då slutar fungera.",
       "design": "Ny design: kort av frostat glas med nivåer, monosiffror för mätvärden och lugnare övergångar — ljust och mörkt.",
       "tests": "Testbibliotek enligt protokoll 1.0: 126 tester i 29 områden, vart och ett med mål, uppställning, steg och bedömning.",
       "images": "Foton av testuppställningarna i beskrivningarna i stället för skisser.",
@@ -2258,6 +2287,115 @@
     "mealsLabel": "Kost",
     "mealsLink": "Måltider, dagsbehov och intag under pass",
     "nutritionLink": "Regeln för din gren, plan för pass och tävling, kosttillskott"
+  },
+  "gait": {
+    "eyebrow": "Träning",
+    "title": "Löpanalys",
+    "intro": "Stegfrekvens, markkontakt och fotisättning från en video från sidan – analyserad på den här enheten.",
+    "privacy": "Videon stannar på enheten och laddas aldrig upp. Du kan bara spara nyckeltalen (knappen nedan), aldrig videon eller bilder.",
+    "again": "Ny video",
+    "cancel": "Avbryt",
+    "recordButton": "Spela in video",
+    "chooseButton": "Välj video",
+    "fpsLabel": "bilder per sekund",
+    "entry": {
+      "title": "Löpanalys med video",
+      "sub": "Stegfrekvens, markkontakt, fotisättning – på enheten"
+    },
+    "record": {
+      "title": "Så lyckas inspelningen",
+      "side": "Filma från sidan, löpriktningen tvärs genom bilden",
+      "hip": "Kameran i höfthöjd, hela kroppen med fötter i bild",
+      "tripod": "Telefonen står still (stativ eller nedlagd), bara en person i bild",
+      "distance": "Spring högst cirka 4 m från kameran",
+      "length": "Spring jämnt i minst {{seconds}} s; högst {{max}} s analyseras",
+      "fps": "Helst slow motion med 120 eller 240 bilder/s",
+      "fpsWhy": "Kontakttid och fotisättning först från {{fps}} bilder/s; därunder bara stegfrekvensen."
+    },
+    "speed": {
+      "label": "Hastighet (valfri)",
+      "why": "Från löpbandet eller klockan (GPS). Bara med den kan steglängden räknas ut; utan den utelämnas den."
+    },
+    "progress": {
+      "model": "Igenkänningen laddas …",
+      "reading": "Videon läses bild för bild …",
+      "band": "Felmarginalen beräknas …",
+      "onDevice": "Allt sker på den här enheten, även offline när igenkänningen väl har laddats."
+    },
+    "error": {
+      "unreadable": "Videon kunde inte läsas.",
+      "model": "Igenkänningen kunde inte laddas.",
+      "no_person": "Ingen person upptäcktes i videon.",
+      "too_few_frames": "För få bilder med en upptäckt person.",
+      "no_motion": "Ingen löprörelse upptäcktes.",
+      "too_few_contacts": "För få markkontakter upptäcktes.",
+      "hint": "Från sidan, i höfthöjd, hela kroppen i bild och minst 5 s löpning hjälper mest."
+    },
+    "result": {
+      "title": "Resultat"
+    },
+    "cadence": {
+      "unit": "steg/min",
+      "title": "Stegfrekvens",
+      "sub": "Fel ±{{band}}/min (95 %), från {{n}} isättningar med båda benen"
+    },
+    "contact": {
+      "title": "Kontakttid",
+      "sub": "Medel av {{n}} kontakter med benet närmast kameran, råvärde"
+    },
+    "strike": {
+      "title": "Fotisättningsvinkel",
+      "sub": "per steg ±{{step}}°, {{n}} steg",
+      "between": "Gränsområde {{a}}/{{b}}",
+      "class": {
+        "forefoot": "Framfot",
+        "midfoot": "Mellanfot",
+        "rearfoot": "Häl"
+      }
+    },
+    "step": {
+      "title": "Steglängd",
+      "sub": "från hastighet och stegfrekvens; hastighetens fel tillkommer"
+    },
+    "omit": {
+      "frame_rate": "Visas inte: kräver minst {{min}} bilder/s, den här videon har {{fps}}.",
+      "seek_timing": "Visas inte: den här webbläsaren ger inga tidsstämplar för bilderna.",
+      "too_few_contacts": "Visas inte: för få säkert upptäckta kontakter.",
+      "no_speed": "Bara med hastighet (löpband eller GPS) – fyll i ovan."
+    },
+    "how": {
+      "open": "Så mäts det",
+      "title": "Så mäts det",
+      "chain": "Igenkänningen hittar 33 kroppspunkter per bild. Isättningarna kommer från hälen i förhållande till bäckenet (Zeni 2008), stegfrekvensen från båda benen. Markkontakt och frånskjut kommer från hälens och fotspetsens höjd över marken, exakt mellan två bilder; fotisättningsvinkeln är fotlinjen vid isättning mot samma linje i platt stående (Altman & Davis 2012).",
+      "band": "Felmarginalen kommer från ett konstgjort test: samma beräkning körs på en konstgjord löpare med den här videons bildfrekvens och brus, vars sanna värden är kända. Visas gör den avvikelse som 95 % ligger under.",
+      "limits": "Det är en nedre gräns: igenkänningens fel mot ett markörsystem tillkommer, och kedjan är ännu inte prövad på riktiga videor med referensmätning. Bara sidoplanet är mätbart, bara benet närmast kameran räknas. Inget värde här är ett omdöme; klassen beskriver isättningen, den säger inte vad som vore bättre.",
+      "sources": "Källor: Zeni JA et al. (2008) Gait Posture 27:710–714. Altman AR, Davis IS (2012) Gait Posture 35:298–300 (klassgränser −1,6° och 8,0°)."
+    },
+    "warn": {
+      "title": "Om inspelningen",
+      "short": "Kortare än 5 s: värdena vilar på få steg.",
+      "oblique": "Kameran står snett mot löpriktningen; vinklar blir för små.",
+      "uncertain_legs": "Benet upptäcks osäkert i många bilder (ljus, skymning, avstånd).",
+      "feet_swapped": "Vänster och höger upptäcktes ofta förväxlade och rättades.",
+      "seek_timing": "Tidsstämplar bara uppskattade (söksteg, 30 per sekund).",
+      "dropped_frames": "Bilder hoppades över vid läsningen."
+    },
+    "video": {
+      "title": "Video",
+      "fps": "Bildfrekvens",
+      "timingFrame": "från bildernas tidsstämplar",
+      "timingSeek": "uppskattad från söksteg",
+      "duration": "Analyserat",
+      "contacts": "Kontakter hittade / räknade",
+      "contactsSub": "räknade: benet närmast kameran, säkert upptäckt",
+      "near": "Ben närmast kameran",
+      "side": {
+        "L": "vänster",
+        "R": "höger"
+      },
+      "band": "Konstgjort test",
+      "bandText": "{{runs}} konstgjorda lopp med {{fps}} bilder/s och {{noise}} px brus; {{found}} av {{expected}} isättningar hittade."
+    }
   },
   "runs": {
     "eyebrow": "Analys",
@@ -2288,7 +2426,11 @@
     "source": {
       "strava": "Strava",
       "garmin": "Garmin Connect",
-      "other": "annan lista"
+      "other": "annan lista",
+      "fit": "FIT-fil från klockan",
+      "gpx": "GPX-fil",
+      "tcx": "TCX-fil",
+      "files": "klockfiler"
     },
     "sport": {
       "run": "Löpning",
@@ -2316,9 +2458,12 @@
     "import": {
       "title": "Importera aktiviteter",
       "why": "Filen läses bara på din enhet. Inget sparas förrän du bekräftar.",
-      "choose": "Välj CSV-fil",
-      "formats": "Strava: activities.csv från dataexporten. Garmin Connect: aktiviteter som CSV. Andra listor med datum, typ, sträcka och tid fungerar också.",
-      "unreadable": "Filen gick inte att läsa: inga aktiviteter med läsbart datum hittades."
+      "choose": "Välj fil",
+      "formats": "Klockfiler: FIT, GPX eller TCX, även flera samtidigt. Listor: Strava activities.csv från dataexporten, Garmin Connect som CSV eller andra listor med datum, typ, sträcka och tid.",
+      "unreadable": "Filen gick inte att läsa: inga aktiviteter med läsbart datum hittades.",
+      "fileFailed": "{{name}}: {{reason}}",
+      "moreFailed_one": "… och {{count}} fil till",
+      "moreFailed_other": "… och {{count}} filer till"
     },
     "added_one": "1 nytt pass importerat.",
     "added_other": "{{count}} nya pass importerade.",
@@ -2536,6 +2681,15 @@
         "title": "Sko i bruk",
         "text": "{{name}} har {{km}} km. Från ungefär 600 till 800 km lönar det sig att kontrollera skicket."
       }
+    },
+    "fileError": {
+      "too_large": "för stor (högst 15 MB)",
+      "unknown_format": "ingen FIT-, GPX- eller TCX-fil",
+      "corrupt": "skadad eller ofullständig",
+      "no_activity": "innehåller ingen aktivitet",
+      "no_time": "utan tidsstämplar, längden går inte att bestämma",
+      "out_of_range": "orimlig starttid (före 2000 eller i framtiden)",
+      "unsafe_xml": "innehåller deklarationer som av säkerhetsskäl inte läses"
     }
   },
   "coachToday": {
@@ -2790,7 +2944,7 @@
     "saveNext": "Spara, nästa atlet",
     "backToList": "Tillbaka till listan",
     "rule": "Det bästa giltiga försöket räknas. Ogiltiga försök sparas men poängsätts inte.",
-    "offline": "Fungerar utan nät. Allt stannar på den här enheten."
+    "offline": "Fungerar utan nät. Sparas först på den här enheten och synkas så snart nätet är tillbaka."
   },
   "ask": {
     "eyebrow": "Frågor",
@@ -2897,7 +3051,8 @@
       "not_entitled": "Omformulering ingår i Pro. Det fasta svaret finns kvar.",
       "limit_reached": "Månadens 30 omformuleringar är förbrukade. Det fasta svaret finns kvar.",
       "rejected": "Texten klarade inte sifferkontrollen och visas inte. Det fasta svaret finns kvar.",
-      "failed": "Det gick inte. Det fasta svaret finns kvar."
+      "failed": "Det gick inte. Det fasta svaret finns kvar.",
+      "no_consent": "Utan ditt samtycke skickas inget till språkmodellen. Det fasta svaret står kvar."
     }
   },
   "weeklyReport": {
@@ -3022,7 +3177,7 @@
       "EXTRAPOLATED": "extrapolerad"
     },
     "review": {
-      "unreviewed": "Ogranskad",
+      "unreviewed": "Ännu inte fackgranskat",
       "reviewed": "Granskad av {{name}} den {{date}}"
     },
     "limits": "Beläggens gränser",
@@ -3162,11 +3317,21 @@
     "allDone": "Alla steg är klara.",
     "minutes": "Längd i minuter",
     "rpe": "Ansträngning (RPE 1–10)",
-    "save": "Registrera pass"
+    "save": "Registrera pass",
+    "startTitle": "Starta träning",
+    "startRunIntervals": "Starta intervaller: {{reps}} × {{m}} m",
+    "startClockIntervals": "Starta intervallklocka: {{rounds}} × {{s}} s",
+    "startRun": "Starta löpning",
+    "startClock": "Rondklocka",
+    "fromWorkout": "Överfört: {{min}} min och din ansträngning. Kontrollera och registrera nedan.",
+    "fromWorkoutDist": "Överfört: {{min}} min, {{km}} km och din ansträngning. Kontrollera och registrera nedan.",
+    "startNote": "Efteråt kommer du tillbaka hit; passet registreras här, en gång.",
+    "goNext": "Vidare: nästa block",
+    "goOn": "Fortsätt i helskärm"
   },
   "planHub": {
-    "eyebrow": "Träning",
-    "title": "Plan",
+    "eyebrow": "Plan",
+    "title": "Träning",
     "competition": "Mål: {{name}}",
     "competitionUnnamed": "din tävling",
     "empty": {
@@ -3243,7 +3408,7 @@
       "event": "Tävling"
     },
     "none": "Det finns ingen mall för det här urvalet.",
-    "unreviewed": "Ogranskad",
+    "unreviewed": "Ännu inte fackgranskat",
     "weeksTotal": "{{n}} veckor",
     "family": {
       "combat_grappling": "Kampsport grappling",
@@ -3330,6 +3495,41 @@
       }
     }
   },
+  "calFeed": {
+    "title": "Prenumerera på kalender",
+    "intro": "Dina pass som prenumeration i Apples, Googles eller Outlooks kalender. Bara åt ett håll: ändringar i KYDON kommer av sig själva, ändringar i kalendern kommer inte tillbaka. Kalendern laddar själv om med några timmars mellanrum; Google kan behöva upp till 24 timmar.",
+    "secret": "Den som känner till adressen ser dina pass. Dela den inte; «Förnya adress» gör den gamla ogiltig.",
+    "needAccount": "Prenumerationen kräver ett konto och uppkoppling: dina pass ligger då på vår server så att din kalender kan hämta dem. Plan och mätning på enheten fungerar fortfarande offline.",
+    "offline": "Utan uppkoppling kan prenumerationen inte slås på eller ändras.",
+    "titles": "Titel i kalendern",
+    "titleNeutral": "Neutral: «Träning»",
+    "titleNamed": "Med passets namn",
+    "titlesNote": "Prenumerationen innehåller bara dag, tid, längd och titel — inga anteckningar, inga värden, inga hälsodata.",
+    "neutralTitle": "Träning",
+    "enable": "Slå på prenumeration",
+    "active": "Prenumeration påslagen",
+    "address": "Prenumerationens adress",
+    "open": "Öppna i kalender",
+    "copy": "Kopiera adress",
+    "copied": "Adressen kopierad.",
+    "copyFailed": "Kopieringen fungerade inte — markera adressen ovan och kopiera den.",
+    "googleHint": "Google Kalender: «Andra kalendrar» → «Från webbadress» och klistra in adressen.",
+    "lost": "Prenumerationen är påslagen, men den här enheten känner inte till adressen (annan enhet eller rensad lagring). «Förnya adress» skapar en ny; den gamla blir ogiltig.",
+    "updated": "Senast skickad: {{time}}",
+    "renew": "Förnya adress",
+    "renewConfirm": "Skapa en ny adress? Den gamla slutar fungera direkt; du måste lägga till prenumerationen igen i din kalender.",
+    "stop": "Avsluta prenumeration",
+    "stopConfirm": "Avsluta prenumerationen? Dina pass raderas från servern. Ta bort den prenumererade kalendern i din kalenderapp.",
+    "cancel": "Avbryt",
+    "err": {
+      "unavailable": "Ingen server inställd — prenumerationen finns inte här.",
+      "offline": "Det går inte utan uppkoppling just nu.",
+      "not_signed_in": "Logga in, tack.",
+      "too_large": "Planen är för stor för prenumerationen (över 512 KB).",
+      "missing": "Det finns ingen prenumeration på servern längre. Slå på den igen.",
+      "failed": "Det fungerade inte. Försök igen senare."
+    }
+  },
   "cal": {
     "title": "Plankalender",
     "intro": "Dina pass med datum. Tryck eller dra och välj en dag — flytta enskilda pass fritt, även mellan veckor.",
@@ -3364,7 +3564,8 @@
       "past": "Inget kan flyttas bakåt i tiden.",
       "out_of_range": "Högst två veckor efter blockets slut.",
       "two_key": "Det finns redan ett nyckelpass den dagen — appen tar inte två samma dag.",
-      "unknown_occurrence": "Datumet hittades inte."
+      "unknown_occurrence": "Datumet hittades inte.",
+      "bad_time": "Den här tiden är ogiltig."
     },
     "link": "Kalender",
     "movedFrom": "flyttat från {{date}}",
@@ -3393,6 +3594,49 @@
       "event_close": "Nära tävlingen — hårda pass strax innan kostar fräschör.",
       "crowded": "Den dagen finns redan två pass.",
       "outside_block": "Dagen ligger utanför blocket; veckokontroll och rapport räknar ändå passet."
+    },
+    "ev": {
+      "competition": "Tävling",
+      "test_day": "Testdag",
+      "assessment": "Diagnostiktillfälle",
+      "retest": "{{n}} ommätning ska göras",
+      "retestOverdue": "{{n}} ommätning försenad"
+    },
+    "evNote": "Vid sidan av passen: tävling, testdagar, diagnostiktillfällen och ommätningar som ska göras.",
+    "time": {
+      "at": "kl. {{time}}",
+      "none": "heldag",
+      "clear": "Utan klockslag",
+      "occurrence": "Tid för detta pass",
+      "pickTarget": "{{intent}}: välj måldag eller ändra bara tiden."
+    },
+    "remind": {
+      "title": "Tid och påminnelse",
+      "blockTime": "Standardtid för alla pass",
+      "sessionTime": "Tid för detta pass",
+      "inheritAt": "Standard: kl. {{time}}",
+      "toggle": "Påminn mig på träningsdagar",
+      "lead": "Förvarning",
+      "lead0": "vid tiden",
+      "leadN": "{{n}} min före",
+      "dayAt": "Pass utan tid: påminn kl.",
+      "viaPush": "Push är på: påminnelsen kommer även när appen är stängd. Servern får bara veta tidpunkterna, inte passet eller innehållet.",
+      "viaLocal": "Push är av: påminnelser visas bara medan KYDON är öppen. Slå på push för att påminnas när appen är stängd.",
+      "denied": "Aviseringar är blockerade i webbläsaren. En påminnelse fungerar då bara via enhetens kalender (export med alarm).",
+      "unsupported": "Den här enheten kan inte visa aviseringar från webbläsaren. Använd exporten till kalendern med alarm.",
+      "askPermission": "Tillåt aviseringar",
+      "pushLink": "Ställ in push",
+      "icsNote": "”Till kalendern” tar med tid och påminnelse. Exporten är en ögonblicksbild: exportera igen efter ändringar i KYDON. Ändringar i enhetens kalender kommer inte tillbaka till KYDON.",
+      "notifyTitle": "Träning i dag",
+      "notifyBody": "I dag är ett träningspass planerat.",
+      "notifyBodyAt": "Träning kl. {{time}}."
+    },
+    "sync": {
+      "title": "Planen har ändrats sedan senaste exporten",
+      "note": "Din kalender visar fortfarande den gamla versionen. ”Uppdatera kalender” laddar ner en ny fil – öppna den sedan (t.ex. under Hämtade filer), annars ändras ingenting i kalendern. Befintliga händelser ersätts i stället för att dubbleras; strukna visas som inställda.",
+      "update": "Uppdatera kalender",
+      "done": "Filen är skapad. Öppna den nu så att kalendern tar över händelserna – vid en ny export ersätter den befintliga händelser i stället för att dubblera dem.",
+      "cancelled": "Medskickade som inställda: {{count}}."
     }
   },
   "own": {
@@ -3428,7 +3672,9 @@
       "unknown_session": "Passet hittades inte.",
       "no_name": "Ange ett namn.",
       "too_many": "Ett pass rymmer högst tio delar.",
-      "bad_sets": "Set eller repetitioner ligger utanför intervallet."
+      "bad_sets": "Set eller repetitioner ligger utanför intervallet.",
+      "not_linkable": "Bara övningar med set kan kopplas.",
+      "no_letter": "Alla sex superset (A–F) används redan."
     },
     "ex": {
       "search": "Sök eller skriv en övning",
@@ -3437,7 +3683,13 @@
       "reps": "Rep.",
       "load": "Belastning (text)",
       "add": "Lägg till övning"
-    }
+    },
+    "link": "Som superset med övningen innan",
+    "unlink": "Ta bort superset",
+    "rotation": "Ordning i stället för veckodagar",
+    "rotationWhy": "Pass A, B, C … efter varandra, oavsett vilken dag du tränar. Nästa pass är alltid nästa i ordningen.",
+    "slot": "Pass {{letter}}",
+    "slotLabel": "Plats i ordningen"
   },
   "gate": {
     "title": "Redo för ett planförslag?",
@@ -3536,7 +3788,10 @@
     "unreadable": "Den här planen går inte att läsa. Den togs inte emot.",
     "sharesTitle": "Delning med din tränare",
     "sharesSub": "Vad tränaren får se av den här planen.",
-    "minor": "Du är under 18. Ta bara emot planen om dina föräldrar har samtyckt; din tränare klarar det med dem. Du kan inte dela din puls."
+    "minor": "Du är under 18. Ta bara emot planen om dina föräldrar har samtyckt; din tränare klarar det med dem. Du kan inte dela din puls.",
+    "shareDetails": "Flyttar och set: tränaren ser när du flyttar ett pass (dag, tid) och de set du loggar per pass",
+    "detailsNote": "På som standard tillsammans med ”Klart”. Stänger du av det stoppas framtida rapporter och det tränaren redan kunde se raderas.",
+    "detailsFailed": "Planen är accepterad, men ”Flyttar och set” gick inte att stänga av. Stäng av det vid planen när du är uppkopplad igen."
   },
   "assign": {
     "off": "Tilldela plan",
@@ -3567,7 +3822,13 @@
       "declined": "Avvisad",
       "withdrawn": "Återkallad"
     },
-    "consent": "Jag bekräftigar: idrottaren är myndig, eller så har jag vårdnadshavarnas samtycke (bekräftat i appen eller inhämtat skriftligt)."
+    "consent": "Jag bekräftigar: idrottaren är myndig, eller så har jag vårdnadshavarnas samtycke (bekräftat i appen eller inhämtat skriftligt).",
+    "sharesDetails": "Flyttar och set {{details}}.",
+    "plannedOn": "planerat {{date}}",
+    "setsOf": "{{name}}: {{sets}}",
+    "moves": "Flyttade pass",
+    "noMoves": "Inga flyttar.",
+    "moveLine": "{{from}} → {{to}}"
   },
   "lib": {
     "save": "Spara som mall",
@@ -3594,7 +3855,6 @@
     "loading": "Biblioteket laddas …",
     "notFound": "Hittades inte",
     "notFoundBody": "Posten finns inte i biblioteket.",
-    "germanOnly": "Innehållet i träningsbiblioteket finns just nu bara på tyska. Översättningar kommer efter fackgranskningen.",
     "unreviewed": "Ännu inte fackgranskat – testfas. Doseringar kommer från regler som ingen granskning har godkänt ännu. Stäm av med en tränare om du är osäker.",
     "filter": {
       "pattern": "Rörelsemönster",
@@ -3967,12 +4227,923 @@
       "distanceM": "m"
     },
     "tick": "Set {{n}} klart",
-    "add": "Lägg till set"
+    "add": "Lägg till set",
+    "kind": {
+      "work": "Arbetsset",
+      "warmup": "Uppvärmning",
+      "drop": "Dropset"
+    },
+    "kindShort": {
+      "warmup": "U",
+      "drop": "D"
+    },
+    "kindLabel": "Settyp",
+    "menu": "Set {{n}}: alternativ",
+    "copy": "Kopiera",
+    "delete": "Ta bort",
+    "deleted": "Set {{n}} borttaget.",
+    "undo": "Ångra",
+    "plates": {
+      "perSide": "Per sida: {{plates}}",
+      "belowBar": "Lättare än stången",
+      "barOnly": "Bara stången",
+      "rest": "{{rest}} kg utan passande vikt",
+      "bar": "Stång {{kg}} kg"
+    },
+    "progression": {
+      "title": "Förhandsvisning · ej granskad: dags för mer vikt?",
+      "why": "Under dina senaste {{n}} pass låg du i sista setet minst {{over}} repetitioner över målet ({{target}}): {{reps}}. Hur mycket du ökar bestämmer du.",
+      "source": "2-för-2-regeln, NSCA (Haff & Triplett 2016). Ännu inte fackgranskad."
+    },
+    "superset": "Superset {{letter}}",
+    "gear": "Vad har du här?",
+    "gearNone": "Inget valt: alla ersättningsövningar.",
+    "gearAll": "Alla ersättningar fungerar med din utrustning.",
+    "gearHidden_one": "{{count}} ersättning dold, utrustning saknas.",
+    "gearHidden_other": "{{count}} ersättningar dolda, utrustning saknas.",
+    "gearClear": "Rensa val"
   },
   "fit": {
     "match": "Passar {{sport}}",
     "supports": "Stödjer {{sport}}",
     "other": "Annat fokus",
     "filter": "För {{sport}}"
+  },
+  "look": {
+    "info": "Mer info",
+    "today": {
+      "label": "Idag i planen",
+      "go": "Kör",
+      "toPlan": "Till planen",
+      "missed": "missad · ta igen?",
+      "percentile": "Percentil {{score}}"
+    },
+    "hub": {
+      "catchUp": "ta igen",
+      "exercises": "Övningar",
+      "own": "Egen plan"
+    },
+    "player": {
+      "close": "Stäng passet"
+    },
+    "tests": {
+      "measured": "{{measured}} av {{total}} mätta"
+    }
+  },
+  "start": {
+    "button": "Starta träning",
+    "title": "Starta träning",
+    "today": "I dag",
+    "missed": "Missade",
+    "upcoming": "Kommande två veckor",
+    "allDone": "Inget öppet pass i planen – allt klart.",
+    "countsHint": "Du kan göra varje pass en annan dag också. Det bockas då av för sitt planerade datum.",
+    "none": "Du har ingen aktiv plan. Du kan ändå träna – välj ett sätt nedan.",
+    "free": "Utan plan",
+    "log": "Logga något",
+    "logSub": "Skriv ett pass direkt i träningsloggen",
+    "catalog": "Från katalogen",
+    "catalogSub": "Ett pass ur en färdig plan, utan att ta över planen",
+    "build": "Sätt ihop själv",
+    "buildSub": "Välj övningar, bestäm set, kör",
+    "countsFor": "Planerat till {{date}} – räknas för det datumet.",
+    "doNow": "Gör nu"
+  },
+  "free": {
+    "eyebrow": "Fri träning",
+    "catalogTitle": "Pass från katalogen",
+    "catalogIntro": "Välj en plan och ett pass ur den. Planen tas inte över.",
+    "pickSession": "Välj ett pass",
+    "week": "Vecka",
+    "items": "Delar: {{n}}",
+    "otherPlan": "Välj en annan plan",
+    "buildTitle": "Eget pass",
+    "buildIntro": "För i dag, utan plan. Det sparas i träningsloggen.",
+    "name": "Passets namn",
+    "search": "Sök övning",
+    "exercises": "Övningar",
+    "empty": "Ingen övning än. Sök ovan och tryck på en.",
+    "sets": "Set",
+    "setsN": "{{n}} ×",
+    "fewer": "Ett set färre",
+    "more": "Ett set till",
+    "reps": "Rep./tid",
+    "remove": "Ta bort övning",
+    "start": "Starta pass",
+    "lost": "Inget pass är valt här. Välj ett under ”Starta träning”.",
+    "noSlot": "Fri träning: räknas som träning men bockar inte av något datum i planen.",
+    "save": "Spara i träningsloggen",
+    "defaultTitle": "Fri styrketräning"
+  },
+  "aiConsent": {
+    "title": "Samtycke: låt en språkmodell formulera texter",
+    "point": {
+      "what": "Vad som skickas: bara fakta i detta svar – fasta nyckelord och siffror, till exempel ”förändring +3,2 %, tröskel 2,8 %”. Språkmodellen formulerar en text av dem. KYDON kontrollerar varje siffra och visar annars det fasta svaret.",
+      "notSent": "Vad som inte skickas: ditt namn, din e-postadress, anteckningar, dagbok och annan fritext, data från hälsoskiktet och identifierare för ditt konto.",
+      "who": "Mottagare: Anthropic (språkmodellen Claude) som personuppgiftsbiträde. Behandlingen kan ske i USA; överföringen grundas på standardavtalsklausuler. Leverantören använder inte uppgifterna för att träna sina modeller. KYDON sparar varken fakta eller text – bara hur ofta du använt funktionen den här månaden, och detta samtycke.",
+      "label": "Texter från språkmodellen är märkta som sådana. Modellen formulerar bara om: den bedömer ingenting, ställer ingen diagnos och fattar inget träningsbeslut.",
+      "voluntary": "Frivilligt: utan samtycke fungerar KYDON fullt ut – svaren visas då som fasta texter. Den rättsliga grunden är ditt samtycke (art. 6.1 a GDPR)."
+    },
+    "withdraw": "Du kan när som helst återkalla ditt samtycke i profilen under ”Data”, med verkan för framtiden.",
+    "more": "Mer i integritetspolicyn",
+    "age": "Jag är minst 16 år.",
+    "accept": "Samtyck och formulera",
+    "decline": "Inte nu",
+    "failed": "Samtycket kunde inte sparas. Det krävs en anslutning och ett konto. Inget skickades.",
+    "settingTitle": "Texter från språkmodellen",
+    "state": {
+      "granted": "Samtycke givet. Vid tryck skickas fakta till Anthropic för att formuleras.",
+      "withdrawn": "Återkallat. Inget skickas längre.",
+      "unset": "Inget samtycke. Inget skickas."
+    },
+    "withdrawButton": "Återkalla samtycke",
+    "grantButton": "Ge samtycke …",
+    "withdrawnLocal": "På den här enheten gäller återkallelsen direkt. Servern får den så snart det finns en anslutning."
+  },
+  "storage": {
+    "newerTitle": "Nyare KYDON-version upptäckt",
+    "reload": "Ladda om appen",
+    "more_one": "… och en till.",
+    "more_other": "… och {{count}} till.",
+    "kept": "Allt annat har förts över i sin helhet.",
+    "quarantined": "De oläsbara posterna sparas på den här enheten och har inte raderats.",
+    "backup": "Det finns en säkerhetskopia på den här enheten (från {{date}}).",
+    "noBackup": "Det finns ingen säkerhetskopia på den här enheten. Exportera dina data regelbundet.",
+    "saveQuarantine": "Spara oläsbara poster som fil",
+    "kind": {
+      "results": "Resultat",
+      "assessments": "Testtillfällen",
+      "biometrics": "Kroppsvärden",
+      "observations": "Observationer",
+      "diary": "Dagbok",
+      "diaryFields": "Dagboksfält",
+      "activities": "Aktiviteter",
+      "workouts": "Träningslogg",
+      "trainingBlocks": "Träningsblock",
+      "planTemplates": "Planmallar",
+      "customExercises": "Egna övningar",
+      "decisions": "Beslut",
+      "meals": "Måltider",
+      "nutrition": "Kost",
+      "health": "Hälsa",
+      "peakWeeks": "Peak week",
+      "notes": "Anteckningar",
+      "consent": "Samtycke",
+      "focuses": "Fokusområden",
+      "audit": "Ändringslogg",
+      "testDays": "Testdagar",
+      "branding": "Varumärke",
+      "name": "Namn",
+      "athlete": "Idrottare",
+      "store": "Data",
+      "other": "Övrigt"
+    }
+  },
+  "sync": {
+    "title": "Synkning med kontot",
+    "hint": "Sker av sig själv: dina data som säkerhetskopia på servrar i EU och på varje enhet där du är inloggad. Hälsodata följer aldrig med.",
+    "signedOut": "Din inloggning har gått ut. Logga in igen, så fortsätter KYDON synka.",
+    "enable": "Slå på synkningen igen",
+    "disable": "Stäng av synkningen",
+    "now": "Synkronisera nu",
+    "working": "Synkroniserar …",
+    "last": "Senast synkroniserat: {{date}}",
+    "never": "Aldrig synkroniserat.",
+    "result": "{{pushed}} uppladdade, {{pulled}} hämtade, {{series}} poster synkade.",
+    "offline": "Ingen anslutning. Synkroniseringen kommer ikapp när du är online igen.",
+    "conflictTitle": "Avvikande tillstånd",
+    "conflictBody": "Den här atleten ändrades på en annan enhet. KYDON skrev inte över något — båda tillstånden är intakta. Spara din export först, bestäm sedan.",
+    "conflictKeepLocal": "Ladda upp den här posten",
+    "replacedSaveServer": "{{name}}, servern: spara som fil ({{date}})",
+    "replacedSaveLocal": "{{name}}, den här enheten: spara som fil ({{date}})",
+    "replacedRemove": "Ta bort",
+    "replacedRemoveYes": "Ta verkligen bort",
+    "replacedLimit": "Det finns redan tio kopior. Spara en som fil och ta bort den, så kan du fortsätta. Inget ersattes.",
+    "replacedHint": "En kopia från den här enheten innehåller även hälsouppgifterna, i ett lag även de som inte togs över. Vid inläsning ersätter filen alla data på den här enheten.",
+    "replacedFull": "Enhetens lagring är full: säkerhetskopian kunde inte skapas. Inget ersattes.",
+    "conflictExplain": "Uppladdning ersätter serverns tillstånd, hämtning ersätter tillståndet på den här enheten. Det ersatta tillståndet sparas först på den här enheten och kan sparas här som fil. Vid hämtning blir hälsouppgifterna kvar på den här enheten; i ett lag finns de sedan bara i kopian.",
+    "whatLeaves": "Synkas: mätningar, profiluppgifter, anteckningar, träningsprioriteringar, planer samt dagbok, pass, beslut och måltider. Inte med: ditt lösenord, importerade löprundor och hälsodata — de har en egen krypterad väg. Hälsorelaterade uppgifter (sömn, stress, puls, kroppsfett, besvär) bara med ditt uttryckliga samtycke.",
+    "auto": "KYDON synkar av sig själv: efter start, efter varje ändring och så snart nätet är tillbaka.",
+    "paused": "Synkningen har varit avstängd sedan {{date}}.",
+    "frozen": "Kopian i ditt konto är från {{date}}; det som tillkommit sedan finns bara på den här enheten och i exporten.",
+    "frozenNever": "Det finns ännu ingen kopia i ditt konto; allt finns bara på den här enheten och i exporten.",
+    "offDialog": {
+      "eyebrow": "Stäng av synkningen",
+      "title": "Det här slutar fungera",
+      "backup": "Ingen säkerhetskopia längre. Försvinner enheten eller töms webbläsaren är allt borta som tillkommit sedan du stängde av — om du inte har exporterat det.",
+      "devices": "Dina andra enheter får inga nya värden, och ändringar där kommer inte fram hit.",
+      "coach": "Din tränare ser bara det senast synkade läget. Nya mätningar, incheckningar och pass når inte fram.",
+      "plans": "Planer och justeringar från din tränare kommer inte längre fram till den här enheten.",
+      "server": "Kopian i ditt konto förblir som den är — den raderas inte. Du kan ta bort den helt med ”Radera kontot permanent”.",
+      "local": "Mätningen fungerar som förut, även utan nät. Du kan slå på synkningen igen när som helst; då hämtas det som saknas in.",
+      "confirm": "Stäng av ändå",
+      "keep": "Behåll synkningen"
+    }
+  },
+  "sensitiveConsent": {
+    "title": "Synka hälsorelaterade uppgifter",
+    "intro": "Frivilligt. Vissa uppgifter kan vara hälsouppgifter. De synkas bara med ditt uttryckliga samtycke:",
+    "introCoach": "Frivilligt. Vissa uppgifter om dina idrottare kan vara hälsouppgifter. De synkas bara om du bekräftar att idrottarna har gett uttryckligt samtycke:",
+    "cat": {
+      "wellbeing": "Sömn, energi, stress och träningsvärk (dagbok, testtillfälle)",
+      "heart": "Hjärtfrekvensvariabilitet, vilopuls och puls under pass",
+      "body": "Kroppsfett, fettfri massa och vilometabolism",
+      "complaints": "Mag-tarmbesvär, smärtmarkeringen för ett pass och CK-värdet"
+    },
+    "without": "Utan samtycke stannar just dessa uppgifter på den här enheten — allt annat synkas. En tränare ser dem då inte, och på en ny enhet saknas de.",
+    "healthLayer": "Labbvärden, symtom, cykel och medicinering ingår inte: hälsolagret har ett eget samtycke och är end-to-end-krypterat.",
+    "checkbox": {
+      "self": "Ja, jag samtycker uttryckligen till att dessa uppgifter säkerhetskopieras och synkas med mitt konto på servrar i EU (art. 9.2 a GDPR).",
+      "coach": "Ja, dessa uppgifter om mina idrottare ska synkas. Jag bekräftar att jag har idrottarnas uttryckliga samtycke — för minderåriga vårdnadshavarnas."
+    },
+    "age": "Jag är minst 16 år.",
+    "ageNeeded": "Bekräfta din ålder eller ta bort bocken igen.",
+    "withdraw": "Du kan när som helst återkalla samtycket i profilen under ”Data”; nästa synkning tar då bort uppgifterna från servern.",
+    "state": {
+      "granted": "Samtycke givet — dessa uppgifter synkas.",
+      "withdrawn": "Återkallat — dessa uppgifter stannar på den här enheten.",
+      "unset": "Inget samtycke — dessa uppgifter stannar på den här enheten."
+    },
+    "pending": "Har ännu inte nått servern; nästa synkning tar igen det.",
+    "ask": "Ge samtycke",
+    "grant": "Samtyck uttryckligen",
+    "grantCoach": "Bekräfta och synka",
+    "withdrawButton": "Återkalla samtycke",
+    "cancel": "Avbryt"
+  },
+  "workout": {
+    "running": "Pågår · {{time}}",
+    "start": "Starta",
+    "pause": "Pausa",
+    "paused": "Pausad",
+    "resume": "Fortsätt",
+    "finish": "Avsluta",
+    "save": "Spara",
+    "continue": "Träna vidare",
+    "discard": "Släng",
+    "discardConfirm": "Släng på riktigt",
+    "close": "Stäng",
+    "minimize": "Lämna, träningen fortsätter",
+    "voice": "Röstutrop",
+    "bar": {
+      "running": "Träning pågår · {{time}}",
+      "paused": "Träning pausad · {{time}}",
+      "rest": "Vila {{time}}",
+      "back": "Tillbaka"
+    },
+    "conflict": {
+      "title": "Pågår redan: {{title}}",
+      "body": "Fortsätt där — eller släng det och börja om här.",
+      "continue": "Fortsätt där",
+      "replace": "Släng och starta här"
+    },
+    "focus": {
+      "exercise": "Övning {{n}} av {{of}}",
+      "set": "Set {{n}} av {{of}}",
+      "target": "Mål {{target}}",
+      "last": "Förra gången: {{value}}",
+      "less": "Mindre {{field}}",
+      "more": "Mer {{field}}",
+      "done": "Set klart",
+      "allDone": "Alla set loggade. Avsluta nedan.",
+      "adjust": "Ändra {{field}} med − och +"
+    },
+    "rest": {
+      "title": "Vila",
+      "of": "av {{total}}",
+      "next": "Härnäst",
+      "sound": "Ljud vid 3-2-1 och i slutet · även utan nät",
+      "skip": "Hoppa över vilan"
+    },
+    "camera": {
+      "chip": "Kameran räknar",
+      "title": "Kameran räknar med",
+      "close": "Stäng kameran",
+      "onDevice": "Bara på enheten",
+      "loading": "Kamera och igenkänning laddas …",
+      "denied": "Ingen åtkomst till kameran.",
+      "unsupported": "Igenkänningen fungerar inte på den här enheten.",
+      "fallback": "Räkna själv som vanligt och fyll i repetitionerna.",
+      "back": "Tillbaka till setet",
+      "setupTitle": "Ställ in kameran",
+      "hint": {
+        "squat": "{{name}}: ställ den från sidan, hela kroppen i bild.",
+        "hinge": "{{name}}: ställ den från sidan, hela kroppen i bild.",
+        "push": "{{name}}: ställ den från sidan, axel, armbåge och hand i bild.",
+        "pull": "{{name}}: framifrån eller från sidan, axel, armbåge och hand i bild."
+      },
+      "check": {
+        "body": "Kroppen syns",
+        "light": "Tillräckligt ljus",
+        "still": "Telefonen står still",
+        "view": "Rätt vinkel"
+      },
+      "ok": "uppfyllt",
+      "waiting": "inte än",
+      "privacy": "Igenkänningen körs bara på din enhet. Ingen bild och ingen video lämnar telefonen eller sparas — bara siffrorna sparas.",
+      "ofTarget": "av {{target}} rep.",
+      "tempo": "Tempo per repetition · relativt",
+      "estimate": "Uppskattning",
+      "loss": "Tempoförlust i setet hittills −{{percent}} %. En jämförelse med andra dagar kommer först när ditt mätfel är känt.",
+      "lossNone": "Tempot visas från andra repetitionen.",
+      "startTitle": "Kameran räknar",
+      "startIntro": "Välj en övning. Telefonen på golvet, gör setet — kameran räknar repetitionerna.",
+      "pattern": {
+        "squat": "Knäböjsmönster",
+        "hinge": "Höftfällning",
+        "push": "Press",
+        "pull": "Drag"
+      },
+      "setupHint": {
+        "side": "{{name}}: ställ dig med sidan mot kameran, hela kroppen i bild.",
+        "front": "{{name}}: ställ dig med ansiktet mot kameran, hela kroppen i bild."
+      },
+      "missing": "Inte i bild: {{parts}}",
+      "part": {
+        "nose": "Huvud",
+        "shoulder": "Axlar",
+        "elbow": "Armbågar",
+        "wrist": "Händer",
+        "hip": "Höft",
+        "knee": "Knän",
+        "ankle": "Fötter"
+      },
+      "viewWrong": {
+        "side": "Kameran ser dig inte från sidan. Vänd sidan mot kameran.",
+        "front": "Kameran ser dig inte framifrån. Vänd ansiktet mot kameran."
+      },
+      "viewUnclear": "Vinkeln är inte igenkänd än — axlar och höft i bild.",
+      "startAnyway": "Räkna utan bockar",
+      "viewLabel": {
+        "side": "filma från sidan",
+        "front": "filma framifrån"
+      },
+      "ex": {
+        "sit_up": "Sit-up",
+        "crunch": "Crunch",
+        "jumping_jack": "Hampelmanhopp"
+      },
+      "rom": "Rörelseomfång {{deg}}°",
+      "phases": "excentrisk {{ecc}} s · koncentrisk {{con}} s",
+      "phasesPlain": "bort {{a}} s · tillbaka {{b}} s",
+      "lastRep": "Senaste rep: {{text}}",
+      "tally": "{{feature}}: {{yes}} av {{of}} rep",
+      "feature": {
+        "depthReached": "Höft lägre än knä",
+        "noseAboveWrists": "Näsa över händerna",
+        "wristsOverhead": "Händer över huvudet",
+        "flight": "Fötter från golvet"
+      },
+      "criterionTally": "{{criterion}}: nått i {{yes}} av {{of}} rep",
+      "criterion": {
+        "ipf_squat_depth": "Djup enligt IPF:s tävlingsregel"
+      },
+      "unreviewed": "Regel ej granskad · förhandsvisning",
+      "say": {
+        "ready": "Klar. Jag räknar.",
+        "count": "{{count}}",
+        "target": "{{count}}. Målet nått.",
+        "criterion": {
+          "ipf_squat_depth": "{{count}}. Tävlingsdjup inte nått."
+        }
+      }
+    },
+    "clock": {
+      "title": "Ronder och intervaller",
+      "intro": "En klocka för kampsportsronder, Tabata, EMOM, AMRAP och intervaller. Ljud, vibration och röst — skärmen förblir på.",
+      "presets": "Mallar",
+      "preset": {
+        "boxing": "Boxning 12 × 3:00",
+        "mma": "MMA 3 × 5:00",
+        "grappling": "Grappling 5 × 6:00",
+        "tabata": "Tabata",
+        "emom": "EMOM",
+        "amrap": "AMRAP",
+        "intervals": "Intervaller"
+      },
+      "work": "Arbete (sek)",
+      "total": "Total tid (sek)",
+      "rest": "Vila (sek)",
+      "rounds": "Ronder",
+      "warn": "Förvarning (sek)",
+      "totalTime": "Total längd: {{time}}",
+      "prep": "Snart kör vi",
+      "round": "Rond {{n}}",
+      "restPhase": "Vila",
+      "amrapLabel": "Så många varv som möjligt",
+      "amrapTap": "Varv klart · {{n}}",
+      "done": "Klart",
+      "lastSeconds": "Sista {{count}} sekunderna",
+      "elapsed": "Totalt {{time}}",
+      "skip": "Nästa",
+      "say": {
+        "round": "Rond {{n}}",
+        "go": "Kör",
+        "rest": "Vila",
+        "warn": "Sista {{count}} sekunderna",
+        "done": "Klart",
+        "lastRound": "Sista rundan"
+      }
+    },
+    "punch": {
+      "enable": "Räkna slag (mikrofon, förhandsvisning)",
+      "title": "Slag (mikrofon)",
+      "calibrate": "Prov: slå tio gånger — {{n}} av 10",
+      "denied": "Ingen åtkomst till mikrofonen.",
+      "estimate": "Uppskattning · förhandsvisning, inte validerad"
+    },
+    "run": {
+      "title": "Löpning",
+      "intro": "Tid, sträcka, tempo och puls. Fritt eller som intervaller efter sträcka.",
+      "mode": "Typ av löpning",
+      "mode_free": "Fritt",
+      "mode_intervals": "Intervaller",
+      "reps": "Repetitioner",
+      "workM": "Sträcka (m)",
+      "restS": "Joggvila (sek)",
+      "privacy": "Platsen används bara medan appen är öppen, och bara på enheten. Sträcka, tid och varv sparas — inget spår och ingen plats.",
+      "freeTitle": "Löpning",
+      "intervalsTitle": "Intervaller {{reps}} × {{m}} m",
+      "gps_wait": "Plats …",
+      "gps_ok": "Plats bra",
+      "gps_weak": "Plats osäker",
+      "gps_off": "Ingen plats",
+      "freeLabel": "Löptid",
+      "workLabel": "Intervall {{n}} av {{of}}",
+      "restLabel": "Joggvila efter {{n}}",
+      "doneLabel": "Alla intervaller klara",
+      "left": "{{m}} m kvar",
+      "pace": "Tempo",
+      "distance": "Sträcka",
+      "total": "Totalt",
+      "splitsN": "Varv",
+      "lap": "Varv",
+      "finishHint": "Pausa först för att avsluta.",
+      "say": {
+        "work": "Intervall {{n}}",
+        "rest": "Joggvila",
+        "last100": "Hundra meter kvar",
+        "done": "Alla intervaller klara"
+      },
+      "targetSeg": "Mål {{time}} per intervall",
+      "targetPace": "Mål {{pace}} /km",
+      "toGoDist": "{{km}} km kvar",
+      "restKind": {
+        "jog": "Jogga",
+        "walk": "Gå",
+        "stand": "Stå"
+      },
+      "subSwitch": "Växla mellan tempo och distans",
+      "segDone": "Intervall klart (utan position)",
+      "segDoneShort": "Klar"
+    },
+    "summary": {
+      "title": "Sammanfattning",
+      "lost": "Här finns inget pass. Sparade pass hittar du i dagboken.",
+      "toTraining": "Till träningen",
+      "saved": "Sparat · {{date}}",
+      "duration": "Uppmätt tid",
+      "sets": "Set",
+      "distance": "Sträcka",
+      "pace": "Tempo",
+      "rounds": "Ronder",
+      "hr": "Puls snitt / max",
+      "compare": "Jämfört med förra gången",
+      "e1rm": "{{name}} · e1RM {{value}} kg",
+      "reps": "Rep.",
+      "first": "Första gången med den här övningen — från och med nu finns en jämförelse.",
+      "unknown_one": "Förra gången {{previous}}. Mätfelet ännu okänt: {{count}} pass kvar till en bedömning.",
+      "unknown_other": "Förra gången {{previous}}. Mätfelet ännu okänt: {{count}} pass kvar till en bedömning.",
+      "v": {
+        "better": "Över ditt mätfel (från {{detectable}} %), bättre.",
+        "worse": "Över ditt mätfel (från {{detectable}} %), sämre.",
+        "within_noise": "Inom bruset, ingen belagd skillnad (tröskel {{detectable}} %)."
+      },
+      "estimate": "e1RM är en uppskattning.",
+      "note": "Jämförelsen görs med senaste passet med samma övning. ”Bättre” först när förändringen överstiger din egen variation — det kräver minst fyra pass.",
+      "splits": "Delsträckor",
+      "retest": "Nästa retest:",
+      "retestIn_one": "om {{count}} dag",
+      "retestIn_other": "om {{count}} dagar",
+      "view": "Visa",
+      "done": "Klar"
+    },
+    "fromPlan": "Från din plan: {{text}}",
+    "forgotten": {
+      "title": "Glömt pass sparat: {{title}}",
+      "body": "Avslutat efter 3 timmar utan inmatning och sparat i träningsloggen med {{min}} min (fram till sista inmatningen), i dagboken med ”RPE inte registrerad”. Fyll i ansträngningen i träningsloggen så räknas passet in i belastningen.",
+      "open": "Till träningsloggen",
+      "close": "Stäng meddelandet",
+      "note": "Sparat automatiskt: avslutat efter 3 timmar utan inmatning, tid fram till sista inmatningen.",
+      "bodyPlanned": "Planerat för mer än 3 timmar: avslutat först efter den planerade tiden plus 1 timme utan inmatning och sparat i träningsloggen med {{min}} min – tiden fram till den planerade längden är antagen, kontrollera den. Ansträngningen saknas – fyll i den där, så räknas passet in i belastningen.",
+      "notePlanned": "Sparat automatiskt: planerat {{min}} min, avslutat efter den planerade tiden plus 1 timme utan inmatning; tid fram till den planerade längden antagen – kontrollera den."
+    },
+    "say": {
+      "restOver": "Vilan är slut"
+    }
+  },
+  "search": {
+    "eyebrow": "Sök",
+    "title": "Hitta det du vill träna",
+    "intro": "Idrott, test, pass eller träningsmål: ett fält för allt.",
+    "label": "Sökord",
+    "placeholder": "Sök idrott, test, pass eller mål",
+    "focusLabel": "Vad vill du träna?",
+    "hint": "Skriv ett namn, till exempel Norwegian 4×4, Cooper eller Judo, eller välj ett mål.",
+    "none": "Inget hittades. Prova ett annat ord eller ett mål.",
+    "loadingSessions": "Passen laddas …",
+    "count": "Träffar: {{count}}",
+    "showAll": "Visa alla {{count}}",
+    "measure": "Mät",
+    "sessionSub": "{{plan}} · vecka {{week}}",
+    "sportSub": "Kärntester: {{count}}",
+    "kind": {
+      "session": "Pass",
+      "test": "Tester",
+      "sport": "Idrotter",
+      "plan": "Planer",
+      "exercise": "Övningar"
+    },
+    "focus": {
+      "endurance": "Uthållighet",
+      "vo2max": "VO2max",
+      "threshold": "Tröskel",
+      "max_strength": "Styrka",
+      "strength_endurance": "Styrkeuthållighet",
+      "power": "Explosivitet",
+      "speed": "Snabbhet",
+      "agility": "Smidighet",
+      "grip": "Greppstyrka",
+      "core": "Bål",
+      "hypertrophy": "Muskeluppbyggnad",
+      "mobility": "Rörlighet",
+      "conditioning": "Kondition"
+    },
+    "fit": {
+      "goals": "Mål: {{list}}",
+      "core": "{{sport}} mäter detta i ett kärntest ({{list}})",
+      "optional": "{{sport}} mäter detta i ett tilläggstest ({{list}})",
+      "none": "{{sport}}: inget test för detta i profilen"
+    }
+  },
+  "training": {
+    "import": {
+      "title": "Hämta från Strong eller Hevy",
+      "why": "Dina set från en annan app. Filen läses bara på din enhet; inget sparas förrän du bekräftar.",
+      "choose": "Välj CSV-export",
+      "formats": "Strong: Inställningar → Exportera data. Hevy: Profil → Inställningar → Exportera data (pass).",
+      "unreadable": "Filen är ingen export från Strong eller Hevy, eller så innehåller den inga set med repetitioner.",
+      "source": {
+        "strong": "Strong",
+        "hevy": "Hevy"
+      },
+      "summary": "{{source}}: {{n}} pass med {{sets}} set från {{from}} till {{to}}",
+      "pounds": "Vikter i pund, omräknade till kilogram.",
+      "matched_one": "{{count}} övning kopplad till en katalogövning",
+      "matched_other": "{{count}} övningar kopplade till katalogövningar",
+      "unmatched_one": "{{count}} övning förblir fri (namnet inte entydigt i katalogen)",
+      "unmatched_other": "{{count}} övningar förblir fria (namnet inte entydigt i katalogen)",
+      "noReps_one": "{{count}} set utan repetitioner, tid eller sträcka inte överfört.",
+      "noReps_other": "{{count}} set utan repetitioner, tid eller sträcka inte överförda.",
+      "invalid_one": "{{count}} rad utan läsbart datum eller med omöjliga värden hoppades över.",
+      "invalid_other": "{{count}} rader utan läsbart datum eller med omöjliga värden hoppades över.",
+      "trimmed_one": "{{count}} set eller övning över gränsen på 20 per pass togs bort.",
+      "trimmed_other": "{{count}} set eller övningar över gränsen på 20 per pass togs bort.",
+      "added_one": "{{count}} pass hämtat.",
+      "added_other": "{{count}} pass hämtade.",
+      "addedNone": "Inget nytt: alla pass fanns redan."
+    },
+    "editor": {
+      "kind": "Set {{n}}: {{kind}} – byt settyp",
+      "modeLabel": "Typ av set",
+      "mode": {
+        "reps": "Rep.",
+        "time": "Tid",
+        "distance": "Sträcka"
+      },
+      "seconds": "Sekunder",
+      "meters": "Meter"
+    },
+    "map": {
+      "front": "Framsida",
+      "back": "Baksida",
+      "region_one": "{{name}}: {{count}} arbetsset den här veckan",
+      "region_other": "{{name}}: {{count}} arbetsset den här veckan",
+      "hint": "Tryck på ett område för antalet.",
+      "less": "lite",
+      "more": "mycket",
+      "relative": "I förhållande till din mest belastade muskel den här veckan, inget mål."
+    }
+  },
+  "quickTimer": {
+    "title": "Timer",
+    "close": "Stäng timern (fortsätter)",
+    "countdown": "Nedräkning",
+    "stopwatch": "Stoppur",
+    "done": "Tiden är ute",
+    "pause": "Pausa",
+    "resume": "Fortsätt",
+    "stop": "Stoppa timern",
+    "toClock": "Rondklocka: ronder, Tabata, EMOM, AMRAP, intervaller"
+  },
+  "stage": {
+    "locked": "Låst – håll för att låsa upp",
+    "lock": "Lås skärmen",
+    "holdToFinish": "Avsluta – håll intryckt",
+    "thenRest": "sedan {{time}} vila",
+    "thenWork": "sedan {{time}} arbete",
+    "left": "{{time}} kvar",
+    "round": "Rond",
+    "rounds": "Ronder",
+    "punches": "Slag",
+    "total": "Totalt",
+    "plus10": "10 sekunder till",
+    "duration": "Tid",
+    "lastSplit": "Varv {{n}} · {{m}} m · {{time}} · {{pace}} /km",
+    "splitsN": "{{n}} varv",
+    "toCard": "Tillbaka till kortet",
+    "fullscreen": "Helskärm",
+    "nextExercise": "Nästa: {{name}}",
+    "result": {
+      "title": "Fyll i resultat",
+      "eyebrow": "Klart · {{title}}",
+      "rounds": "Ronder",
+      "repsPerRound": "Rep. per rond",
+      "extraReps": "Extra rep.",
+      "distanceM": "Sträcka",
+      "measured": "mätt",
+      "optional": "valfritt",
+      "note": "Anteckning – hur gick det?",
+      "less": "{{field}} mindre",
+      "more": "{{field}} mer"
+    }
+  },
+  "ownAdapt": {
+    "mark": "Egna gränser, ingen granskad regel. Stegen ±10/20/30 är en ändringsönskan från produktkonceptet, inte en studieregel. Pass från en regel stannar inom dess intervall; egna pass inom de gränser du sätter – annars högst ±30 % kring det ursprungligen planerade värdet (tak utan regel).",
+    "manualNote": "Procenten är en önskan, ingen multiplikator: ±10 ändrar repetitionerna med en, ±20 ett set, ±30 två set; intervaller ändrar repetitionerna, rena tidspass minuterna. Endast för kommande datum.",
+    "boundsTitle": "Egna gränser per position",
+    "boundsNote": "Lämnas tomt gäller taket utan regel (±{{pct}} % kring det ursprungliga värdet). Gränserna sparas med planen.",
+    "min": "min",
+    "max": "max",
+    "none": "Ingen ändring möjlig: {{n}} positioner är vid sin gräns, {{open}} har inget intervall i sin regel.",
+    "preview": "{{n}} ändringar; {{limit}} positioner blir kvar eftersom de är vid sin gräns.",
+    "bound": {
+      "rule": "intervall för regeln ”{{rule}}” {{min}}–{{max}}, ogranskad",
+      "own": "egen gräns {{min}}–{{max}}, ingen granskad regel",
+      "cap": "tak utan regel {{min}}–{{max}}"
+    },
+    "noRuleRange": "{{n}} positioner från regler blir kvar eftersom regeln inte anger något intervall (ingen dos utan regel)."
+  },
+  "coachRec": {
+    "title": "KYDON-coach: passande plan",
+    "subtitle": "Utifrån idrott, mål och fas, största uppmätta lucka, tid och utrustning",
+    "testsTitle": "Obligatoriska tester i profilen ({{n}})",
+    "test": {
+      "ok": "för {{days}} dagar sedan (högst {{max}})",
+      "stale": "för gammal: {{days}} dagar (högst {{max}})",
+      "missing": "inte uppmätt"
+    },
+    "maxAgeNote": "Högsta ålder för en mätning: {{days}} dagar, kan anges per test – en produktinställning (som bedömningsgrinden), ingen norm.",
+    "maxAgeOpen": "Ställ in högsta ålder",
+    "meta": "{{weeks}} veckor · {{n}} pass per vecka · {{level}}",
+    "why": "Varför den här planen",
+    "notFitting": "Vad som inte passar",
+    "reason": {
+      "fit_match": "Byggd för din idrott (programkatalogens tilldelning).",
+      "fit_supports": "Tränar en förmåga som din idrott kräver mycket.",
+      "gap": "Riktar sig mot din största uppmätta lucka: {{dimension}} (indelning, inget påstående om effekt).",
+      "phase_event": "Passar fasen före tävlingen ({{weeks}} veckor kvar).",
+      "phase_base": "Passar en uppbyggnads- eller grundfas (ingen tävling de närmaste 12 veckorna).",
+      "phase_other": "Avsedd för en annan fas än din nuvarande.",
+      "too_long": "Varar {{weeks}} veckor; tävlingen är om {{left}}.",
+      "time_ok": "{{n}} pass per vecka – du har angett {{have}}.",
+      "time_over": "Kräver {{n}} pass per vecka; du har angett {{have}}.",
+      "gear_ok": "Alla övningar går med utrustningen du har angett här.",
+      "gear_missing": "För {{n}} övningar saknas utrustning här (ersättning möjlig under träningen).",
+      "level_beginner": "Nybörjarplan – passar mindre än ett års träningsålder.",
+      "level_high": "För vana; du har angett mindre än ett års träningsålder."
+    },
+    "reviewed": "Alla regler i planen är fackgranskade.",
+    "unreviewed": "Ej fackgranskad – testfas: {{n}} av {{total}} regler är ännu inte granskade (syns bara i förhandsläge).",
+    "open": "Visa plan",
+    "alternatives": "Andra passande planer",
+    "noAuto": "KYDON tar inte över något av sig självt: en plan tas i bruk först på dess sida, med ditt tryck.",
+    "status": {
+      "gate_closed": "KYDON rekommenderar en plan först när bedömningsgrinden är passerad.",
+      "tests_missing": "För en rekommendation behöver varje obligatoriskt test en mätning inom sin högsta ålder.",
+      "no_plan": "Biblioteket har ännu ingen passande plan för din idrott.",
+      "unreviewed_hidden": "Det finns passande planer, men deras regler är ännu inte granskade. De visas efter granskningen."
+    }
+  },
+  "coachMaxAge": {
+    "title": "Högsta ålder för mätningar",
+    "intro": "Hur gammal en mätning högst får vara för att coachen ska använda den. Det är en produktinställning, ingen norm. Tillåtet: {{min}} till {{max}} dagar. Inställningen gäller för den här personen och sparas med personens data.",
+    "defaultTitle": "Standard",
+    "allTests": "Alla tester",
+    "perTestTitle": "Per obligatoriskt test",
+    "otherTitle": "Andra tester med eget värde",
+    "days": "{{n}} dagar",
+    "ownDefault": "Din standard (produkt: {{n}} dagar)",
+    "inputLabel": "Dagar ({{min}}–{{max}})",
+    "reset": "Återställ",
+    "resetAll": "Återställ allt till {{n}} dagar",
+    "gateNote": "Gäller coachens rekommendation. Bedömningsgrinden kontrollerar fortfarande med {{gate}} dagar.",
+    "source": {
+      "test": "Ditt värde för det här testet",
+      "product_test": "Förval för det här testet",
+      "default": "Din standard för alla tester",
+      "product": "Produktens standard"
+    }
+  },
+  "reaction": {
+    "device": "Enhet: {{device}}",
+    "sameDevice": "Bara mätningar på den här enheten är jämförbara: {{n}} av {{all}} hittills.",
+    "start": "Starta test ({{p}} övning, {{n}} räknas)",
+    "again": "Igen",
+    "measuring": "Uppdateringsfrekvens mäts …",
+    "practice": "Övning {{n}} av {{of}}",
+    "trial": "Försök {{n}} av {{of}}",
+    "box": "Ruta {{n}}",
+    "note": {
+      "early": "För tidigt – tjuvstart, försöket börjar om.",
+      "wrong": "Fel ruta – räknas som fel.",
+      "slow": "Inget tryck – försöket hoppades över."
+    },
+    "aborted": "Avbrutet efter {{n}} tjuvstarter i rad – inget resultat.",
+    "result": "Median {{median}} ms, spridning {{sd}} ms ({{valid}} av {{of}} giltiga). Värdena står i formuläret; spara som vanligt.",
+    "tooFew": "För få giltiga försök ({{valid}} av {{of}}) – inget resultat. Försök igen.",
+    "discarded": "Bortsorterat: {{early}} tjuvstarter, {{fast}} under 100 ms, {{slow}} överhoppade, {{wrong}} fel, {{out}} avvikare.",
+    "noNorms": "Millisekunder på en skärm beror på enheten (uppdateringsfrekvens, touch). Därför ingen bedömning mot normer och ingen jämförelse med andra enheter; snabbare eller långsammare bara utöver ditt eget mätfel."
+  },
+  "barPath": {
+    "eyebrow": "Träning",
+    "title": "Stångbana",
+    "intro": "Bana, repetitioner och tempo för skivstången ur en video – analyserat på din enhet. Viktskivan följs; dess diameter ger skalan.",
+    "exercise": "Övning: {{name}}",
+    "setup": {
+      "title": "Så filmar du",
+      "side": "Ställ dig från sidan, telefonen i stånghöjd och stilla (stativ eller stöttad).",
+      "axis": "Stången pekar mot kameran – skivan ser rund ut, inte oval.",
+      "plate": "Hela skivan stannar i bild under hela setet.",
+      "fps": "Filma med 60 bilder per sekund om du kan."
+    },
+    "privacy": "Videon stannar på din enhet och varken laddas upp eller sparas. Du kan bara spara nyckeltalen (knappen ovan), aldrig videon eller banan.",
+    "record": "Spela in",
+    "choose": "Välj video",
+    "loading": "Läser in video …",
+    "unreadable": "Webbläsaren kan inte öppna den här videon. Prova en annan inspelning.",
+    "tapTitle": "Tryck på skivan (valfritt)",
+    "tapHint": "Tryck på mitten av viktskivan. Utan tryck letar KYDON efter skivan som rör sig.",
+    "tapSet": "Skiva markerad.",
+    "tapClear": "Ta bort markering",
+    "plate": "Skivdiameter",
+    "plateNote": "Standard 45 cm (tävlingsskiva), tillåtet 20–60 cm. Den ger skalan för absoluta värden.",
+    "analyze": "Analysera",
+    "analyzing": "Analyserar … {{percent}} %",
+    "cancel": "Avbryt",
+    "again": "Annan video",
+    "entry": "Mät stångbanan",
+    "entrySub": "Ur en video filmad från sidan",
+    "result": {
+      "path": "Stångbana",
+      "reps": "Repetitioner",
+      "lossLabel": "Hastighetsförlust i setet",
+      "tempo": "Tempo per repetition",
+      "estimate": "i förhållande till den snabbaste · uppskattning",
+      "rep": "Rep {{n}}",
+      "loss": "Hastighetsförlust i setet: −{{percent}} % (snabbaste mot sista repetitionen).",
+      "lossBand": "Mätfel ±{{band}} procentenheter.",
+      "lossNoise": "Skillnaden ligger inom mätfelet (±{{band}} procentenheter) – ingen hastighetsförlust syns.",
+      "lossNone": "Hastighetsförlusten visas från två repetitioner.",
+      "noCompare": "En jämförelse med andra dagar kommer först när metoden har kontrollerats mot ett mätinstrument."
+    },
+    "abs": {
+      "title": "Absoluta värden",
+      "unreviewed": "ej granskat",
+      "note": "Bara i förhandsvisningen. Inte kontrollerat mot ett mätinstrument. Felbandet (±) kommer från syntetiska tester med renderade skivor och är en nedre gräns för riktiga videor.",
+      "rep": "Rep",
+      "mean": "Medel m/s",
+      "peak": "Topp m/s",
+      "travel": "Väg cm",
+      "lateral": "I sidled cm",
+      "meta": "{{fps}} bilder/s · skiva {{px}} px · skala ±{{scale}} %"
+    },
+    "hint": {
+      "notFound": "Ingen skiva hittades. Tryck på skivan i första bilden eller filma närmare.",
+      "fewDetections": "Skivan syntes inte i många bilder (skymd, suddig eller utanför bild).",
+      "tilted": "Skivan ser oval ut: kameran står snett mot stången. Läs värdena med försiktighet och filma exakt från sidan nästa gång.",
+      "lowFps": "Under 50 bilder per sekund blir början och slutet på varje repetition oprecisa. Filma med 60 bilder per sekund om du kan.",
+      "smallPlate": "Skivan är liten i bild. Går du närmare blir mätningen mer exakt.",
+      "edge": "Skivan når bildkanten. Hela skivan bör stanna i bild.",
+      "noReps": "Ingen repetition hittades (väg under 15 cm eller ingen lodrät rörelse).",
+      "tapMissed": "Det fanns ingen skiva där du tryckte; KYDON sökte själv.",
+      "dropped": "{{count}} bilder hoppades över vid inläsningen."
+    }
+  },
+  "startSheet": {
+    "eyebrow": "Före start",
+    "close": "Stäng utan att starta",
+    "onlyToday": "Gäller bara det här passet; planen förblir som den är.",
+    "sets": "Set",
+    "restS": "Vila (sek)",
+    "restKind": "Typ av vila",
+    "target": "Mål",
+    "mode": {
+      "pace": "Måltempo",
+      "seg": "Måltid per intervall",
+      "dur": "Mållängd",
+      "dist": "Måldistans"
+    },
+    "field": {
+      "pace": "Måltempo (min:s per km)",
+      "seg": "Måltid per intervall (min:s)",
+      "dur": "Mållängd (minuter)",
+      "dist": "Måldistans (km)"
+    },
+    "fromPlan": "Plan: {{pace}} /km",
+    "fromLast": "Förra gången: {{pace}} /km",
+    "fromTest": "Från test: {{pace}} /km",
+    "testWhy": "Tävlingstempo över den här distansen, förutsagt från {{test}} den {{day}}.",
+    "riegelGroup": "Exponent {{exp}} ({{group}}).",
+    "decimal": ",",
+    "riegel": {
+      "men": "män",
+      "women": "kvinnor",
+      "men_over_40": "män 40+",
+      "unknown": "kön ej angivet, approximation"
+    },
+    "unit": {
+      "watt": "Måleffekt (watt)",
+      "split_500": "Måltid per 500 m (min:s)",
+      "split_100": "Måltid per 100 m (min:s)"
+    },
+    "sub": {
+      "watt": "Mål {{value}} W",
+      "split_500": "Mål {{value}} /500 m",
+      "split_100": "Mål {{value}} /100 m"
+    },
+    "go": "Starta"
+  },
+  "motionLog": {
+    "title": "Sparade analyser",
+    "save": "Spara sammanfattning",
+    "saved": "Sparat",
+    "saveNote": "Bara nyckeltalen sparas, med datum – ingen video, ingen bild, inga kropps- eller banpunkter. Varje post är märkt ”inte validerad”; posterna jämförs inte med varandra.",
+    "unvalidated": "inte validerad",
+    "version": "Analys {{version}}",
+    "delete": "Radera post",
+    "fps": "{{fps}} bilder/s",
+    "gait": {
+      "cadence": "{{value}} ± {{band}} steg/min",
+      "contact": "Kontakt {{value}} ± {{band}} ms",
+      "strike": "Fotisättning {{value}} ± {{band}}°",
+      "step": "Steg {{value}} ± {{band}} m"
+    },
+    "bar": {
+      "reps": "Repetitioner: {{n}}",
+      "loss": "Hastighetsförlust −{{percent}} % (±{{band}})",
+      "lossNoise": "Hastighetsförlust inom mätfelet (±{{band}})",
+      "velocity": "m/s, ej kontrollerat: {{values}}"
+    }
+  },
+  "storeOwner": {
+    "title": "De här uppgifterna överförs inte",
+    "unknown": "På den här enheten finns uppgifter och det är oklart vilket konto de hör till. Inget har överförts och uppgifterna ligger kvar här. Är de dina: exportera dem i profilen och importera filen på samma ställe igen. Därefter kan du bekräfta dem.",
+    "claimable": "De här uppgifterna har importerats från en fil, eller så har ett annat konto varit inloggat här efter dig och kan ha lagt till något. Inget har överförts. Gå igenom posterna och bekräfta bara om allt är dina uppgifter eller om du får hantera dem. Bekräftelsen överför inget i sig.",
+    "foreign": "Uppgifterna på den här enheten hör till ett annat konto. De ligger kvar här och hamnar inte i ditt. Bara den som loggar in med det andra kontot kan synka dem. Använd helst en annan enhet för egna uppgifter. Töm den här först när den andra personen har loggat in här och exporterat sina uppgifter i profilen: när enheten töms går de förlorade här.",
+    "team": "På den här enheten ligger fortfarande uppgifterna från ett team som du inte arbetar i just nu. De ligger kvar här och hamnar inte i ditt konto.",
+    "names": "Här finns: {{names}}",
+    "unnamed": "utan namn",
+    "confirm": "Ja, det är mina uppgifter",
+    "nothingSent": "Inget har överförts."
+  },
+  "serverErase": {
+    "pending": "Ännu inte raderat på servern: {{count}}.",
+    "locked": "För det behöver den här enheten din fras. Lås upp andrakopian så raderar KYDON av sig själv.",
+    "offline": "Servern har inte bekräftat det ännu. KYDON försöker igen när du öppnar det här området.",
+    "blocked": "Det är inte säkert att uppgifterna på den här enheten hör till ditt konto. Inget har raderats på servern.",
+    "retry": "Försök igen",
+    "done": "Raderat på servern: {{count}}.",
+    "shares": "Kopior av de här kategorierna för tränare har tagits bort. Vill du fortsätta dela dem, dela dem på nytt.",
+    "wipe": "Ännu inte raderat på servern: {{count}}. Synkronisera först, annars ligger posterna kvar där.",
+    "person": "Vid nästa synkronisering raderas personen även på servern, inklusive hälsouppgifter. I ett team kan bara ägaren göra det.",
+    "syncPending": "Vid nästa synkronisering raderas på servern: {{count}}.",
+    "goneTitle": "Raderad på en annan enhet",
+    "goneBody": "Personen har raderats på servern men finns kvar här. KYDON har inte laddat upp något igen.",
+    "goneLast": "Det är den enda personen på den här enheten. ”Radera alla data” tar bort personen.",
+    "goneKeep": "Behåll och ladda upp igen",
+    "goneDelete": "Radera även här",
+    "offKeeps": "När du stänger av upphör överföringen. Det som redan finns på servern ligger kvar där tills du raderar det.",
+    "drop": "Radera kopian på servern",
+    "dropConfirm": "Profiler, mätvärden, dagbok, pass, beslut, delade incheckningar och måltider i ditt konto raderas på servern. Synkroniseringen stängs av. På den här enheten finns allt kvar. Den krypterade andrakopian av dina hälsouppgifter raderar du i hälsoområdet.",
+    "dropYes": "Radera från servern",
+    "dropDone": "Kopian på servern är raderad.",
+    "dropTeam": "Det går inte så länge ett team arbetar med de här uppgifterna.",
+    "dropFailed": "Det gick inte. Försök igen.",
+    "unsupported": "Servern kan ännu inte radera enskilda hälsoposter. Inget av detta har raderats på servern. KYDON gör det så snart det går.",
+    "refused": "Inte övertaget: {{names}}. Servern avvisade ändringen. Där är allt oförändrat; din ändring finns kvar på den här enheten.",
+    "unclear": "KYDON har stoppat: servern har kanske en annan persons hälsouppgifter under samma kod. Tills det är klart överförs och raderas ingenting för den här personen. Är det samma person, ange samma namn på båda enheterna, synkronisera i profilen och svara på frågan där. Är det någon annan, lägg till personen här som ny atlet.",
+    "unsaved": "Stoppat: uppgifterna på den här enheten finns ännu inte i ditt konto, och bytet till teamet skulle ersätta dem. Lämna teamet, synkronisera och gå med igen. Eller exportera dina uppgifter och radera dem sedan här.",
+    "otherPerson": "Obs: servern har kanske en annan person under den här koden. Ladda bara upp om det är samma person: profilen på servern ersätts, och dagbok och pass från båda sidor förs samman. Är det någon annan, ladda inte upp utan lägg till personen här som ny atlet."
   }
 }

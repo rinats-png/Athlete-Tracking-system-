@@ -212,3 +212,21 @@ Fünf Vorlagen, nur Struktur (Entscheidung des Inhabers): `grappling_taper`, `st
 adaptive Anpassung mit Planversionen, 7 neue Tests, Muay Thai, 800 m und
 1500 m. Regelkette, Entscheidungen und offene Bereiche:
 [trainingsbibliothek.md](trainingsbibliothek.md).
+
+## Progressionsregeln (27. Oktober 2026)
+
+Neben dem Regelregister für Einheiten gibt es ein kleines Register für die
+Laststeigerung im Krafttraining (`src/data/progressionRules.ts`), mit
+demselben Gate: Quelle, Evidenzangabe, Grenzen, Prüfstatus; ungeprüft nur im
+Vorschaubau.
+
+| Regel | Bedingung | Quelle | Stärke | Status |
+|---|---|---|---|---|
+| `two_for_two` | im letzten Arbeitssatz ≥ 2 Wdh über dem Ziel, in 2 Einheiten nacheinander | NSCA, Haff & Triplett 2016 (Lehrbuch) | LOW (Expertenempfehlung) | ungeprüft |
+
+Die Regel **dosiert nicht**: Der Player zeigt im Fokus des ersten Satzes
+einen Hinweis mit Bedingung, den beiden Werten und der Quelle. Um wie viel
+gesteigert wird, entscheidet der Mensch; die Steigerungsbeträge der Quelle
+sind nicht übernommen, solange der Volltext nicht gegengelesen ist.
+Ziel ist die obere Zahl der geplanten Wiederholungen («6–8» → 8),
+Aufwärmsätze zählen nicht (`src/domain/progression.ts`).

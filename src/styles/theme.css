@@ -35,7 +35,8 @@
   color-scheme: light;
 
   /* ------------------------------------------------------------------
-     MONDSTEIN — Mondlicht bei Tag.
+     MONDSTEIN — Mondlicht bei Tag. (Variante D, 27.10.: ruhiger, fast weisser
+     Grund ohne Nebelbecken; Einheit-Karte, Player und Workout bleiben dunkel.)
 
      Dieselbe kühle Präzision wie im Dunkeln, aber hell: silbriger Nebel
      wird zur Fläche, die Tinte bleibt kühl und dunkel. Sternkarten, bei
@@ -60,12 +61,12 @@
 
   /* Flächen. Der Grund ist silbriger Nebel, nie reines Weiss — reines
      Weiss ist den Karten vorbehalten, damit sie sich vom Nebel abheben. */
-  --plane:            #EAF1F0;
-  --plane-glow-1:     #E1EBEA;
-  --plane-glow-2:     #D6E3E2;
+  --plane:            #F2F5F3;
+  --plane-glow-1:     #EDF2EF;
+  --plane-glow-2:     #E5ECE8;
   --surface:          #FFFFFF;
   --surface-raised:   #FFFFFF;
-  --surface-sunken:   #D6E3E2;
+  --surface-sunken:   #E5ECE8;
 
   /* Schrift: kühle Tinte. Gegen die tiefste Fläche (#DFE7E9):
        Tinte        13,1:1
@@ -76,9 +77,9 @@
   --ink-muted:        #4B5E5A;
 
   /* Linien: silbrig, ohne Bedeutung. */
-  --line:             #C3D2CF;
+  --line:             #D2DDD9;
   --line-strong:      #93A8A3;
-  --grid:             #D3E0DE;
+  --grid:             #DEE6E3;
 
   /* Marke. Der tiefe Silbergrün-Ton trägt Fläche und Schrift, das helle
      Silber ist Verlaufsende und Glühen. */
@@ -140,11 +141,8 @@
   /* Die Atmosphäre: silbriges Aufblühen oben, zwei kühle Nebelbecken
      unten — der Grund ist nie eine flache Farbe. */
   --atmo:
-    radial-gradient(65% 50% at 50% 12%, rgba(255, 255, 255, 0.92), transparent 62%),
-    radial-gradient(42% 30% at 78% 6%, rgba(63, 191, 147, 0.34), transparent 68%),
-    radial-gradient(50% 40% at 20% 85%, rgba(63, 191, 147, 0.22), transparent 60%),
-    radial-gradient(45% 35% at 85% 75%, rgba(30, 125, 99, 0.18), transparent 58%),
-    linear-gradient(180deg, #E1EBEA, #D6E3E2 55%, #BFD5D2);
+    radial-gradient(110% 40% at 50% -6%, rgba(63, 191, 147, 0.16), transparent 70%),
+    linear-gradient(180deg, #F4F7F5, #F2F5F3 55%, #EBF0ED);
 
   /* Höhe der Navigationsleiste. Eine fixierte Leiste nimmt keinen Platz im
      Fluss ein — die App-Hülle reserviert ihn über genau diesen Wert, sonst
@@ -156,6 +154,7 @@
      gehalten: drei Werte, damit Grössenunterschiede zwischen Karten aus
      ihrer Fläche kommen und nicht aus verschiedenen Rundungen. */
   --radius:       16px;  /* Karten, Bildschirmrahmen (r-lg) */
+  --radius-card:  22px;  /* Flächen im ruhigen Design (Panel) */
   --radius-md:    10px;  /* innere Felder, Wertkarten (r-md) */
   --radius-sm:     4px;  /* Chips, kleine Felder (r-sm) */
   --radius-pill: 999px;  /* Navigation, Orb, Knöpfe */
@@ -199,31 +198,32 @@
     color-scheme: dark;
 
     /* ----------------------------------------------------------------
-       MONDLICHT — Mitternacht über dem Steingarten.
+       MONDLICHT — Mitternacht über dem Steingarten. (Variante A «Lichtschein», 27.10.:
+       grünlicher Grund statt Blauschwarz, grüner Schein oben, hellere Karten.)
 
        Kühle, blaugetönte Tinte als Grund, nie reines Schwarz; silbriger
        Nebel wird zur Lichtquelle und trägt fast alles — Werte, Diagramme,
        Akzente. Moos zieht sich in den Schatten zurück. Ruhig, präzise,
        fast klinisch: Daten wie Sternkarten.
        ---------------------------------------------------------------- */
-    --plane:          #0B1014;
-    --plane-glow-1:   #0E1418;
-    --plane-glow-2:   #070A0D;
-    --surface:        #141C21;
-    --surface-raised: #1B252B;
-    --surface-sunken: #070A0D;
+    --plane:          #0E1513;
+    --plane-glow-1:   #121C19;
+    --plane-glow-2:   #0A100E;
+    --surface:        #1C2622;
+    --surface-raised: #26322D;
+    --surface-sunken: #0A100E;
 
     /* Gegen die höchste Fläche (#1F282E):
          Nebelweiss   13,4:1
          zweite Stufe  8,0:1
          stille Stufe  4,9:1 */
     --ink:            #F2F7F8;
-    --ink-secondary:  #BFCCD0;
-    --ink-muted:      #90A0A4;
+    --ink-secondary:  #C3D1CC;
+    --ink-muted:      #9CADA7;
 
-    --line:           #2F3A3F;
-    --line-strong:    #46555B;
-    --grid:           #1B2429;
+    --line:           #34433D;
+    --line-strong:    #4C5E57;
+    --grid:           #1D2824;
 
     /* Silber trägt den Akzent: es glüht gegen den dunklen Grund. */
     --accent-glow:    #A6F0CE;
@@ -238,7 +238,7 @@
     --series-1:       #7FE5B5;
     --series-2:       #4FB6FF;
     --series-3:       #FF9448;
-    --reference:      #90A0A4;
+    --reference:      #9CADA7;
 
     /* Statusfarben, gemessen gegen den Akzent, nicht nach Gefühl gesetzt:
        seit der Akzent ein sattes Jade ist, war das frühere helle Grün
@@ -275,9 +275,9 @@
 
     /* Mondlichtbecken von oben, kühle Tiefe von unten. */
     --atmo:
-      radial-gradient(60% 45% at 50% 8%, rgba(127, 229, 181, 0.26), transparent 60%),
-      radial-gradient(70% 50% at 50% 115%, rgba(30, 125, 99, 0.26), transparent 60%),
-      linear-gradient(180deg, #0E1418, #0B1014 55%, #070A0D);
+      radial-gradient(120% 55% at 50% -8%, rgba(46, 160, 118, 0.42), transparent 70%),
+      radial-gradient(70% 50% at 50% 115%, rgba(30, 125, 99, 0.20), transparent 60%),
+      linear-gradient(180deg, #121C19, #0E1513 55%, #0A100E);
 
     --shadow-hue: 0 0 0;
     --elev-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 8px rgb(0 0 0 / 0.3), 0 0 40px -16px var(--glow);
@@ -287,35 +287,39 @@
 }
 
 /* Der Dunkelmodus über den Umschalter — dieselben Werte wie oben. */
-:root[data-theme="dark"] {
+/* `.scope-dark`: ein Bereich, der immer dunkel steht (Session Player),
+   unabhängig vom gewählten Erscheinungsbild. */
+:root[data-theme="dark"],
+.scope-dark {
     color-scheme: dark;
 
   /* ----------------------------------------------------------------
-     MONDLICHT — Mitternacht über dem Steingarten.
+     MONDLICHT — Mitternacht über dem Steingarten. (Variante A «Lichtschein», 27.10.:
+       grünlicher Grund statt Blauschwarz, grüner Schein oben, hellere Karten.)
 
      Kühle, blaugetönte Tinte als Grund, nie reines Schwarz; silbriger
      Nebel wird zur Lichtquelle und trägt fast alles — Werte, Diagramme,
      Akzente. Moos zieht sich in den Schatten zurück. Ruhig, präzise,
      fast klinisch: Daten wie Sternkarten.
      ---------------------------------------------------------------- */
-  --plane:          #0B1014;
-  --plane-glow-1:   #0E1418;
-  --plane-glow-2:   #070A0D;
-  --surface:        #141C21;
-  --surface-raised: #1B252B;
-  --surface-sunken: #070A0D;
+  --plane:          #0E1513;
+  --plane-glow-1:   #121C19;
+  --plane-glow-2:   #0A100E;
+  --surface:        #1C2622;
+  --surface-raised: #26322D;
+  --surface-sunken: #0A100E;
 
   /* Gegen die höchste Fläche (#1F282E):
        Nebelweiss   13,4:1
        zweite Stufe  8,0:1
        stille Stufe  4,9:1 */
   --ink:            #F2F7F8;
-  --ink-secondary:  #BFCCD0;
-  --ink-muted:      #90A0A4;
+  --ink-secondary:  #C3D1CC;
+  --ink-muted:      #9CADA7;
 
-  --line:           #2F3A3F;
-  --line-strong:    #46555B;
-  --grid:           #1B2429;
+  --line:           #34433D;
+  --line-strong:    #4C5E57;
+  --grid:           #1D2824;
 
   /* Silber trägt den Akzent: es glüht gegen den dunklen Grund. */
   --accent-glow:    #A6F0CE;
@@ -330,7 +334,7 @@
   --series-1:       #7FE5B5;
   --series-2:       #4FB6FF;
   --series-3:       #FF9448;
-  --reference:      #90A0A4;
+  --reference:      #9CADA7;
 
   /* Statusfarben, gemessen gegen den Akzent, nicht nach Gefühl gesetzt:
      seit der Akzent ein sattes Jade ist, war das frühere helle Grün
@@ -367,9 +371,9 @@
 
   /* Mondlichtbecken von oben, kühle Tiefe von unten. */
   --atmo:
-    radial-gradient(60% 45% at 50% 8%, rgba(127, 229, 181, 0.26), transparent 60%),
-    radial-gradient(70% 50% at 50% 115%, rgba(30, 125, 99, 0.26), transparent 60%),
-    linear-gradient(180deg, #0E1418, #0B1014 55%, #070A0D);
+    radial-gradient(120% 55% at 50% -8%, rgba(46, 160, 118, 0.42), transparent 70%),
+    radial-gradient(70% 50% at 50% 115%, rgba(30, 125, 99, 0.20), transparent 60%),
+    linear-gradient(180deg, #121C19, #0E1513 55%, #0A100E);
 
     --shadow-hue: 0 0 0;
   --elev-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 8px rgb(0 0 0 / 0.3), 0 0 40px -16px var(--glow);
@@ -461,13 +465,15 @@ body {
 /* --- Wiederkehrende Bausteine ------------------------------------------- */
 
 /* Gesperrte Versal-Kondensschrift: Achsen- und Feldbeschriftungen. */
+/* Kennung über Titeln und Feldern. Ruhiges Design (27.10.): ein leiser
+   Satz statt gesperrter Versalien — die Versalzeilen machten jede Fläche
+   laut, und zwanzig davon auf einem Bildschirm lesen sich wie Rauschen. */
 .label-tag {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  color: var(--ink-secondary);
 }
 
 /* Messwerte. Tabellenziffern, damit Spalten und Verläufe nicht springen. */
@@ -491,11 +497,13 @@ body {
  */
 .panel {
   /* `relative`, damit die Lichtkante von `.float` und der Akzentbalken von
-     `.panel-ticked` einen Bezugsrahmen haben. */
+     `.panel-ticked` einen Bezugsrahmen haben. Ruhiges Design: keine Kante,
+     größere Rundung — die Fläche hebt sich durch Ton und Abstand ab, nicht
+     durch einen Rahmen (keine Rahmen in Rahmen). */
   position: relative;
   background-color: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius);
+  border: 0;
+  border-radius: var(--radius-card);
   box-shadow: var(--elev-1);
 }
 
@@ -511,7 +519,7 @@ body {
   position: absolute;
   inset: 0 0 auto 0;
   height: 1px;
-  border-radius: var(--radius) var(--radius) 0 0;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
   background: linear-gradient(
     to right,
     transparent,
@@ -1177,6 +1185,34 @@ body {
   -webkit-mask-image: linear-gradient(to left, #000 0%, transparent 100%);
   mask-image: linear-gradient(to left, #000 0%, transparent 100%);
 }
+
+/* Fotokarte (Neugestaltung): Bild füllt die Karte, Text hell unten auf
+   einem dunklen Verlauf — gleicher Kontrast hell wie dunkel. */
+.photo-card {
+  position: relative; overflow: hidden; isolation: isolate;
+  border-radius: 18px; color: #F4FBF8; background: #0E1418;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  box-shadow: var(--elev-1);
+}
+.photo-card__img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: -2; pointer-events: none;
+}
+.photo-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(0deg, rgba(7, 10, 13, 0.9), rgba(7, 10, 13, 0.25) 65%, rgba(7, 10, 13, 0.1));
+}
+.photo-card .label-tag { color: #7FE5B5; }
+
+/* Der immer dunkle Bereich braucht seinen eigenen Grund und seine Schrift. */
+.scope-dark {
+  background-color: var(--plane);
+  background-image: var(--atmo);
+  color: var(--ink);
+}
+
+/* Kleines Vorschaubild in Listen (Pläne, Tests, Einheiten). */
+.thumb { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: var(--surface-sunken); }
 
 /* Lupen-Dock (BottomNav): seitlich scrollbar, ohne sichtbaren Balken. */
 .nav-dock { scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }

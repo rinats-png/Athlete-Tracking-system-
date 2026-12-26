@@ -6,6 +6,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { TapScale } from '@/components/ui/TapScale'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { AREA_IMAGES } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate, formatNumber } from '@/lib/format'
 import { newId } from '@/lib/store/localStore'
@@ -14,6 +15,7 @@ import { hasConsent, peakSummary, photosOfDay } from '@/domain/health'
 import { PEAK_STAGES } from '@/lib/store/schema'
 import type { StoredPeakDay, StoredPeakWeek } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
+import { EraseStatus } from './EraseStatus'
 
 /**
  * Peak Week als PROTOKOLL.
@@ -50,13 +52,14 @@ export function PeakWeekScreen() {
 
   return (
     <>
+      <EraseStatus />
       <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
         <Link to="/gesundheit">
           <ArrowLeft size={14} aria-hidden />
           {t('health.title')}
         </Link>
       </Button>
-      <ScreenHeader eyebrow={t('peak.eyebrow')} title={t('peak.title')} intro={t('peak.intro')} />
+      <ScreenHeader eyebrow={t('peak.eyebrow')} title={t('peak.title')} intro={t('peak.intro')} image={AREA_IMAGES.peak} />
 
       <Panel className="mb-4">
         <PanelHeader

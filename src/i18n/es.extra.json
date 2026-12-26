@@ -393,7 +393,7 @@
       "reportPdf": "Informe listo para imprimir",
       "requirementGap": "Qué eje aporta más a tu disciplina",
       "seasonPlan": "Puntos de control hasta la competición",
-      "sync": "Sincronización entre dispositivos",
+      "sync": "Sincronización automática: copia de seguridad y todos tus dispositivos",
       "targetStandards": "Valores objetivo de la prueba de acceso concreta",
       "unlimitedReports": "Informes sin límite",
       "whiteLabel": "Tu propio logotipo en el informe",
@@ -444,7 +444,10 @@
           "licence": "Dominio público (obra de una agencia federal de EE. UU.); se solicita atribución.",
           "quality": "Valores analizados con fecha de datos por entrada. Referidos al mercado estadounidense — irrelevante en alimentos crudos, no en procesados."
         }
-      }
+      },
+      "openSource": "Componentes de código abierto",
+      "openSourceIntro": "Código y datos de otros proyectos que usa KYDON, con sus licencias.",
+      "openSourceLink": "Ver avisos y textos de licencia"
     },
     "privacy": {
       "title": "Privacidad"
@@ -521,7 +524,7 @@
       "thin_data": "Datos escasos",
       "no_assessment": "Aún sin medición"
     },
-    "method": "La tendencia es una decisión por mayoría entre los tests para los que puede calcularse — deliberadamente no una media de pendientes, porque el porcentaje por 30 días no se puede promediar con sentido entre tests distintos. «Necesita atención» no es un juicio sobre la persona sino una indicación de uno de los motivos citados.",
+    "method": "La tendencia es una decisión por mayoría entre los tests para los que puede calcularse — deliberadamente no una media de pendientes, porque el porcentaje por 30 días no se puede promediar con sentido entre tests distintos. «Necesita atención» no es un juicio sobre la persona sino una indicación de uno de los motivos citados. Un test solo cuenta si su cambio supera el propio error de medición.",
     "emptyTitle": "Aún sin atletas",
     "emptyBody": "Añade a la primera persona en «Atletas que entrenas» en tu perfil.",
     "soloTitle": "El modo entrenador está desactivado",
@@ -604,7 +607,7 @@
     "deleteHint_other": "«{{name}}» se borrará definitivamente junto con {{count}} mediciones. No se puede deshacer. Para ocultar a alguien sin perder datos, usa el archivo.",
     "deleteConfirm": "Borrar definitivamente",
     "meta": "{{results}} mediciones · {{assessments}} evaluaciones · desde {{since}}",
-    "privacyNote": "KYDON guarda solo lo que introduces sobre un atleta entrenado. No hace falta cuenta, correo ni invitación. Todo se queda en este dispositivo.",
+    "privacyNote": "KYDON solo guarda de un atleta supervisado lo que tú introduces. El atleta no necesita cuenta, correo ni invitación. Con tu cuenta se guarda automáticamente en servidores de la UE; se aplica el contrato de encargo del tratamiento.",
     "handover": "Traspaso",
     "handoverHint": "Un atleta cambia de club o de entrenador: su historial le pertenece a él, no a este dispositivo. El archivo contiene solo a este atleta — sin tu marca y sin los demás.",
     "handoverExport": "Exportar atleta",
@@ -637,17 +640,17 @@
     "data": "Tus datos",
     "recovered": "Estos datos se recuperaron de la segunda copia del dispositivo, guardada el {{date}}. El navegador había borrado el almacenamiento principal.",
     "backupDue": {
-      "never_exported": "Tienes {{count}} mediciones y nunca has exportado. Los datos viven solo en este dispositivo — una exportación los hace tuyos sin él.",
+      "never_exported": "Tienes {{count}} mediciones y nunca has exportado. La sincronización las guarda en tu cuenta; una exportación es tu propia copia, independiente del dispositivo y de la cuenta.",
       "many_new_results": "Se han añadido {{count}} mediciones desde la última exportación. Una nueva exportación es un clic.",
       "long_ago": "La última exportación fue hace {{days}} días, y desde entonces se han añadido {{count}} mediciones."
     },
-    "privacy": "Tus mediciones viven en este navegador. Solo se transmiten si activas la sincronización. Borrar los datos del navegador elimina el registro local — la exportación o la sincronización protegen de eso.",
+    "privacy": "Tus mediciones están primero en este dispositivo y se guardan automáticamente en servidores de la UE con tu cuenta. Si desactivas la sincronización, la exportación es tu única copia de seguridad.",
     "export": "Exportar",
     "import": "Importar",
     "importFailed": "El archivo no pudo leerse.",
     "loadDemo": "Cargar datos de demo",
     "reset": "Borrar todos los datos",
-    "resetConfirm": "¿Borrar todo de verdad?",
+    "resetConfirm": "¿Borrar todo de verdad? Esto solo vacía este dispositivo. Lo que está en el servidor se queda allí y vuelve con «Sincronizar ahora»; lo que borraste una a una, no. La copia del servidor se elimina en «Sincronización».",
     "resetYes": "Sí, borrar",
     "importError": {
       "invalid_json": "El archivo no es JSON válido. Elige el archivo de exportación sin modificar.",
@@ -752,6 +755,16 @@
       "hint": "Opcional: cuántas sesiones y cuánta carga te propones por semana. Lo fijas tú, KYDON no propone ninguno.",
       "sessions": "Objetivo sesiones",
       "load": "Objetivo carga"
+    },
+    "training": {
+      "title": "Entrenamiento",
+      "startCard": "Empezar con la tarjeta",
+      "startCardHint": "Para entrenadores, tabletas o quioscos: fuerza y cronómetros se abren en la tarjeta en lugar de pantalla completa.",
+      "voiceKind": "Voz de los avisos",
+      "voiceF": "Voz femenina",
+      "voiceM": "Voz masculina",
+      "voiceSystem": "Voz del dispositivo",
+      "voiceHint": "Las voces femenina y masculina están integradas en la app y suenan igual en cualquier dispositivo. Lo que no cubren lo dice la voz del dispositivo."
     }
   },
   "assessments": {
@@ -933,12 +946,14 @@
     "overDays_other": "en {{count}} días",
     "trendLabel": {
       "improving": "Mejorando",
-      "stable": "Estable",
+      "stable": "Sin cambio claro",
       "declining": "Empeorando",
+      "unclear": "Incierto",
       "insufficient_one": "{{count}} medición",
       "insufficient_other": "{{count}} mediciones"
     },
     "trendInsufficientHint": "Una recta de regresión se calcula a partir de tres mediciones. Dos puntos siempre forman una recta perfecta — eso no es una tendencia.",
+    "trendUnclearHint": "El error de medición de este test aún no se conoce: se puede estimar a partir de cuatro mediciones. Hasta entonces KYDON no dice ni «mejorando» ni «empeorando».",
     "trendBasis": "{{points}} mediciones, {{days}} días, R² {{r2}}",
     "compareAssessments": "Comparar dos sesiones",
     "compareHint": "Solo sesiones completadas. Los tests presentes en solo una de las dos se marcan en lugar de omitirse.",
@@ -951,7 +966,10 @@
       "after": "medido solo después"
     },
     "beyondNoise": "por encima de tu variación del {{error}} %",
-    "withinNoise": "dentro de tu variación del {{error}} %"
+    "withinNoise": "dentro de tu variación del {{error}} %",
+    "noVerdict": "sin conclusión: error de medición aún desconocido",
+    "deviceOnly": "solo mediciones en {{device}}",
+    "otherDevice": "otro dispositivo: no comparable"
   },
   "result": {
     "eyebrow": "Valoración",
@@ -995,7 +1013,7 @@
     "photoRemove": "Quitar comprobante",
     "photoAlt": "Comprobante de la medición",
     "photoAdded": "añadido el {{date}}",
-    "photoHint": "Una imagen por resultado — la pantalla del cronómetro, la lectura de la báscula. Se reduce y se queda en este dispositivo; no se transmite ni se analiza.",
+    "photoHint": "Una imagen por resultado: la pantalla del cronómetro, la lectura de la báscula. Se reduce, se guarda con la medición y se sincroniza con ella. No se analiza.",
     "photoError": {
       "not_an_image": "Eso no es un archivo de imagen.",
       "unreadable": "La imagen no pudo leerse.",
@@ -1013,8 +1031,8 @@
   "reminders": {
     "eyebrow": "Historial",
     "title": "Recordatorios",
-    "intro": "La app sabe cuándo mediste por última vez y calcula el vencimiento en tu dispositivo. Los recordatorios están desactivados hasta que los actives; con una cuenta, también por push.",
-    "noPush": "El recordatorio aparece en la app cuando la abres. Con una cuenta también puedes activar el push: KYDON te avisa aunque la app esté cerrada. Para ello el servidor solo conoce la fecha del próximo vencimiento. Sin cuenta, el archivo de calendario sigue siendo la vía fiable.",
+    "intro": "La app sabe cuándo mediste por última vez y calcula el vencimiento en tu dispositivo. Los recordatorios están desactivados hasta que los actives, también por push si quieres.",
+    "noPush": "El recordatorio aparece en la app cuando la abres. También puedes activar el push: KYDON te avisa aunque la app esté cerrada. Para ello el servidor solo conoce la fecha del próximo vencimiento. El archivo de calendario sigue siendo la vía más fiable.",
     "enable": "Activar recordatorios",
     "enabled": "Recordatorios activados",
     "disabled": "Recordatorios desactivados",
@@ -1030,7 +1048,7 @@
     "dueOn": "pendiente el {{date}}",
     "default": "Predeterminado",
     "calendar": "Descargar archivo de calendario",
-    "calendarHint": "Un evento de día completo por retest pendiente, con alarma tres días antes. Funciona en cualquier calendario, sin conexión y sin cuenta — esta es la vía fiable.",
+    "calendarHint": "Un evento de día completo por cada retest pendiente, con aviso tres días antes. Funciona en cualquier calendario y sin conexión: es la vía fiable.",
     "calendarEmpty": "Aún no hay retest pendiente. En cuanto un test deba repetirse, el archivo estará listo aquí.",
     "notify": "Permitir notificaciones del sistema",
     "notifyOn": "Notificaciones del sistema permitidas",
@@ -1132,14 +1150,14 @@
     "consent": {
       "title": "Consentimiento",
       "subtitle": "Versión {{version}}",
-      "intro": "Para cada categoría por separado, nunca en bloque. Sin marca, la categoría no está ahí — no aparece atenuada. Puedes retirar cada uno por separado; la retirada borra de inmediato las entradas de esa categoría.",
+      "intro": "Para cada categoría por separado, nunca en bloque. Sin marca, la categoría no está ahí — no aparece atenuada. Puedes retirar cada consentimiento por separado. La retirada pone fin al uso de esa categoría y borra sus entradas: en este dispositivo de inmediato, en tu segunda copia del servidor en cuanto haya conexión y frase.",
       "granted": "Otorgado el {{date}}",
       "missing": "No otorgado",
-      "withdrawn": "Retirado — las entradas se han borrado",
+      "withdrawn": "Retirado. Las entradas nuevas de esta categoría no se guardan ni se transfieren.",
       "outdated": "El texto ha cambiado. Vuelve a dar tu consentimiento.",
       "grant": "Consentir",
       "withdraw": "Retirar",
-      "confirm": "Con esto se borran definitivamente {{count}} entradas de esta categoría. Exportar antes es tu única copia.",
+      "confirm": "Tras la retirada, KYDON ya no puede tratar esta categoría. {{count}} entradas de este dispositivo se borran de inmediato. Después KYDON las borra también en tu segunda copia del servidor y elimina las copias de esta categoría que ven los entrenadores. Si falta la conexión o la frase, se hace más tarde; hasta entonces queda aquí un aviso. Si quieres conservar las entradas, expórtalas antes.",
       "confirmYes": "Retirar y borrar",
       "local": "Estos datos se quedan en tu dispositivo. Solo llegan a la copia de seguridad cifrados de extremo a extremo con tu frase: sin la frase nada sale de este dispositivo. Tu exportación los contiene por completo."
     },
@@ -1340,9 +1358,17 @@
       "resetConfirm": "Se genera una nueva frase, se vuelve a cifrar todo en este dispositivo y se sustituye la copia anterior. Los datos en otros dispositivos que ya no puedas desbloquear se perderán.",
       "resetYes": "Generar una nueva frase",
       "drop": "Eliminar la segunda copia",
-      "dropConfirm": "La segunda copia cifrada se elimina por completo del servidor, junto con la sal y el valor de comprobación. Tus datos en este dispositivo no se tocan.",
+      "dropConfirm": "La segunda copia cifrada se borra por completo del servidor, junto con la sal, el valor de comprobación y todas las copias para entrenadores. A la vez la retiras: el servidor no acepta nada más de ningún dispositivo hasta que crees una clave nueva. Tus datos en este dispositivo no se tocan.",
       "dropYes": "Eliminar del servidor",
-      "failed": "No ha funcionado. Inténtalo de nuevo."
+      "failed": "No ha funcionado. Inténtalo de nuevo.",
+      "unknownStore": "Aún no es posible: no está claro si los datos de este dispositivo pertenecen a tu cuenta. No se ha transferido nada. Arriba verás qué puedes hacer.",
+      "team": "Este dispositivo contiene los datos de un equipo. Los datos de salud no se sincronizan aquí; no se ha transmitido nada.",
+      "foreign": "Los datos de este dispositivo pertenecen a otra cuenta. No se ha transferido nada.",
+      "withheld": "{{count}} entradas sin consentimiento válido se han quedado en este dispositivo.",
+      "withdrawn": "La segunda copia está bloqueada en el servidor. Lee el aviso de arriba y crea la clave otra vez.",
+      "withdrawnSince": "Eliminaste y retiraste la segunda copia el {{date}}. Desde entonces el servidor no acepta nada. Con una clave nueva la permites de nuevo.",
+      "lockedSince": "{{name}}: la segunda copia de esta persona está bloqueada en el servidor desde el {{date}}. Sus entradas se quedan en este dispositivo.",
+      "lockedSinceAll": "La segunda copia está bloqueada en el servidor desde el {{date}}. Todas las entradas se quedan en este dispositivo."
     },
     "poses": {
       "frontRelaxed": "Frente, relajado",
@@ -1516,7 +1542,7 @@
     "carryQuestion": "En este dispositivo hay {{count}} atletas. ¿Qué hacemos con ellos?",
     "carryYes": "Pasarlos al equipo: entonces pertenecen al equipo y cuentan para su nivel.",
     "carryNo": "Dejarlos en mi propia cuenta: salen de este dispositivo y vuelven cuando yo deje el equipo.",
-    "joinPrivacy": "Al unirte se activa la sincronización: los atletas del equipo se guardan en el servidor y todos los entrenadores del equipo pueden verlos. Si dejas el equipo, los atletas se quedan en el equipo.",
+    "joinPrivacy": "Un equipo solo funciona con sincronización: si está desactivada, al unirte se vuelve a activar. Los atletas del equipo están en el servidor y todos los entrenadores del equipo los ven. Si dejas el equipo, los atletas se quedan en el equipo.",
     "joinButton": "Unirse",
     "joined": "Ahora estás en el equipo «{{name}}».",
     "unnamed": "sin nombre",
@@ -2161,7 +2187,7 @@
     "consent": {
       "title": "Consentimiento para datos cardíacos",
       "agree": "Acepto",
-      "storage": "La secuencia de latidos se queda en el dispositivo y se descarta tras la medición. Solo se guardan los dos resultados. Con cuenta y sincronización, también quedan en tu cuenta. Puedes borrarlos en cualquier momento.",
+      "storage": "La secuencia de latidos se queda en el dispositivo y se descarta tras la medición. Solo se guardan los dos resultados; con la sincronización también están en tu cuenta. Puedes borrarlos en cualquier momento.",
       "body": "El pulso y la variabilidad de la frecuencia cardíaca son datos de salud (art. 9 RGPD). KYDON solo los mide si das tu consentimiento aquí, y solo los usa para mostrártelos en el historial y en el contexto del día."
     },
     "beats_other": "{{count}} latidos",
@@ -2240,6 +2266,9 @@
     "title": "Novedades en KYDON:",
     "close": "Entendido",
     "items": {
+      "search": "Búsqueda: la lupa de arriba encuentra deportes, tests, sesiones, planes y ejercicios, por ejemplo «Norwegian 4×4», «Cooper» o «Judo». O elige qué quieres entrenar: resistencia, VO2max, fuerza, resistencia a la fuerza, fuerza de agarre y más. Una sesión encontrada se inicia directamente.",
+      "sensitive": "Los datos relacionados con la salud (sueño, estrés, pulso, grasa corporal, molestias) ahora solo se sincronizan con tu consentimiento explícito. Sin él se quedan en el dispositivo. Puedes decidirlo en el perfil, en «Datos».",
+      "account": "Cuenta y sincronización: KYDON ahora se sincroniza solo con tu cuenta. Tus datos están guardados en servidores de la UE y al día en todos tus dispositivos. Puedes desactivarlo en el perfil; antes verás lo que deja de funcionar.",
       "design": "Nuevo diseño: tarjetas de cristal esmerilado con niveles, cifras mono para los valores medidos y transiciones más calmadas — claro y oscuro.",
       "tests": "Biblioteca de pruebas según el protocolo 1.0: 126 pruebas en 29 áreas, cada una con objetivo, montaje, pasos y valoración.",
       "images": "Fotos de los montajes de las pruebas en las descripciones en lugar de bocetos.",
@@ -2258,6 +2287,115 @@
     "mealsLabel": "Alimentación",
     "mealsLink": "Comidas, necesidad diaria y aporte durante las sesiones",
     "nutritionLink": "Regla de tu disciplina, plan para una sesión y la competición, suplementos"
+  },
+  "gait": {
+    "eyebrow": "Entrenamiento",
+    "title": "Análisis de carrera",
+    "intro": "Cadencia, contacto con el suelo y apoyo del pie a partir de un vídeo lateral, analizado en este dispositivo.",
+    "privacy": "El vídeo se queda en el dispositivo y nunca se sube. Solo puedes guardar los valores (botón de abajo), nunca el vídeo ni imágenes.",
+    "again": "Nuevo vídeo",
+    "cancel": "Cancelar",
+    "recordButton": "Grabar vídeo",
+    "chooseButton": "Elegir vídeo",
+    "fpsLabel": "fotogramas por segundo",
+    "entry": {
+      "title": "Análisis de carrera por vídeo",
+      "sub": "Cadencia, contacto con el suelo, apoyo del pie – en el dispositivo"
+    },
+    "record": {
+      "title": "Cómo grabar",
+      "side": "Grabar de lado, la carrera cruza la imagen",
+      "hip": "Cámara a la altura de la cadera, cuerpo entero con los pies en la imagen",
+      "tripod": "Teléfono fijo (trípode o apoyado), solo una persona en la imagen",
+      "distance": "Corre a no más de unos 4 m de la cámara",
+      "length": "Correr de forma constante al menos {{seconds}} s; se analizan como máximo {{max}} s",
+      "fps": "Si es posible, cámara lenta a 120 o 240 fotogramas/s",
+      "fpsWhy": "Tiempo de contacto y apoyo del pie a partir de {{fps}} fotogramas/s; por debajo, solo la cadencia."
+    },
+    "speed": {
+      "label": "Velocidad (opcional)",
+      "why": "De la cinta o del reloj (GPS). Solo con ella se calcula la longitud de paso; sin ella, no se muestra."
+    },
+    "progress": {
+      "model": "Cargando la detección …",
+      "reading": "Leyendo el vídeo fotograma a fotograma …",
+      "band": "Calculando el margen de error …",
+      "onDevice": "Todo se hace en este dispositivo, incluso sin conexión una vez cargada la detección."
+    },
+    "error": {
+      "unreadable": "No se pudo leer el vídeo.",
+      "model": "No se pudo cargar la detección.",
+      "no_person": "No se detectó ninguna persona en el vídeo.",
+      "too_few_frames": "Muy pocos fotogramas con una persona detectada.",
+      "no_motion": "No se detectó movimiento de carrera.",
+      "too_few_contacts": "Se detectaron muy pocos contactos con el suelo.",
+      "hint": "Lo que más ayuda: de lado, a la altura de la cadera, cuerpo entero en la imagen y al menos 5 s de carrera."
+    },
+    "result": {
+      "title": "Resultado"
+    },
+    "cadence": {
+      "unit": "pasos/min",
+      "title": "Cadencia",
+      "sub": "Error ±{{band}}/min (95 %), de {{n}} apoyos de ambas piernas"
+    },
+    "contact": {
+      "title": "Tiempo de contacto",
+      "sub": "Media de {{n}} contactos de la pierna cercana a la cámara, valor bruto"
+    },
+    "strike": {
+      "title": "Ángulo de apoyo del pie",
+      "sub": "por paso ±{{step}}°, {{n}} pasos",
+      "between": "Zona límite {{a}}/{{b}}",
+      "class": {
+        "forefoot": "Antepié",
+        "midfoot": "Mediopié",
+        "rearfoot": "Talón"
+      }
+    },
+    "step": {
+      "title": "Longitud de paso",
+      "sub": "a partir de la velocidad y la cadencia; se suma el error de la velocidad"
+    },
+    "omit": {
+      "frame_rate": "No se muestra: requiere al menos {{min}} fotogramas/s, este vídeo tiene {{fps}}.",
+      "seek_timing": "No se muestra: este navegador no da las marcas de tiempo de los fotogramas.",
+      "too_few_contacts": "No se muestra: muy pocos contactos detectados con fiabilidad.",
+      "no_speed": "Solo con velocidad (cinta o GPS): introdúcela arriba."
+    },
+    "how": {
+      "open": "Cómo se mide",
+      "title": "Cómo se mide",
+      "chain": "La detección encuentra 33 puntos del cuerpo por fotograma. Los apoyos salen del talón respecto a la pelvis (Zeni 2008), la cadencia de ambas piernas. El contacto y el despegue salen de la altura del talón y la punta del pie sobre el suelo, con precisión entre fotogramas; el ángulo de apoyo es la línea del pie al contacto frente a la misma línea con el pie plano (Altman & Davis 2012).",
+      "band": "El margen de error procede de una prueba sintética: el mismo cálculo se aplica a un corredor sintético con la frecuencia de imagen y el ruido de este vídeo, cuyos valores reales se conocen. Se muestra la desviación por debajo de la cual queda el 95 %.",
+      "limits": "Es un límite inferior: se suma el error de la detección frente a un sistema de marcadores, y la cadena aún no se ha comprobado con vídeos reales y medición de referencia. Solo se mide el plano sagital y solo cuenta la pierna cercana a la cámara. Ningún valor es una valoración; la clase describe el apoyo, no dice qué sería mejor.",
+      "sources": "Fuentes: Zeni JA et al. (2008) Gait Posture 27:710–714. Altman AR, Davis IS (2012) Gait Posture 35:298–300 (límites de clase −1,6° y 8,0°)."
+    },
+    "warn": {
+      "title": "Sobre la grabación",
+      "short": "Menos de 5 s: los valores se basan en pocos pasos.",
+      "oblique": "La cámara está en diagonal a la carrera; los ángulos salen demasiado pequeños.",
+      "uncertain_legs": "La pierna se detecta con inseguridad en muchos fotogramas (luz, ocultación, distancia).",
+      "feet_swapped": "Izquierda y derecha se detectaron a menudo intercambiadas y se corrigieron.",
+      "seek_timing": "Marcas de tiempo solo estimadas (pasos de búsqueda, 30 por segundo).",
+      "dropped_frames": "Se saltaron fotogramas durante la lectura."
+    },
+    "video": {
+      "title": "Vídeo",
+      "fps": "Frecuencia de imagen",
+      "timingFrame": "de las marcas de tiempo de los fotogramas",
+      "timingSeek": "estimada con pasos de búsqueda",
+      "duration": "Analizado",
+      "contacts": "Contactos encontrados / contados",
+      "contactsSub": "contados: pierna cercana a la cámara, detectada con fiabilidad",
+      "near": "Pierna cercana a la cámara",
+      "side": {
+        "L": "izquierda",
+        "R": "derecha"
+      },
+      "band": "Prueba sintética",
+      "bandText": "{{runs}} carreras sintéticas a {{fps}} fotogramas/s y {{noise}} px de ruido; {{found}} de {{expected}} apoyos encontrados."
+    }
   },
   "runs": {
     "eyebrow": "Análisis",
@@ -2288,7 +2426,11 @@
     "source": {
       "strava": "Strava",
       "garmin": "Garmin Connect",
-      "other": "otra lista"
+      "other": "otra lista",
+      "fit": "archivo FIT del reloj",
+      "gpx": "archivo GPX",
+      "tcx": "archivo TCX",
+      "files": "archivos del reloj"
     },
     "sport": {
       "run": "Carrera",
@@ -2316,9 +2458,12 @@
     "import": {
       "title": "Importar actividades",
       "why": "El archivo se lee solo en tu dispositivo. No se guarda nada hasta que lo confirmes.",
-      "choose": "Elegir archivo CSV",
-      "formats": "Strava: activities.csv de la exportación de datos. Garmin Connect: actividades como CSV. Otras listas con fecha, tipo, distancia y tiempo también sirven.",
-      "unreadable": "No se pudo leer este archivo: no se encontraron actividades con fecha legible."
+      "choose": "Elegir archivo",
+      "formats": "Archivos del reloj: FIT, GPX o TCX, varios a la vez. Listas: activities.csv de la exportación de Strava, Garmin Connect en CSV u otras listas con fecha, tipo, distancia y tiempo.",
+      "unreadable": "No se pudo leer este archivo: no se encontraron actividades con fecha legible.",
+      "fileFailed": "{{name}}: {{reason}}",
+      "moreFailed_one": "… y {{count}} archivo más",
+      "moreFailed_other": "… y {{count}} archivos más"
     },
     "added_one": "1 sesión nueva importada.",
     "added_other": "{{count}} sesiones nuevas importadas.",
@@ -2536,6 +2681,15 @@
         "title": "Zapatilla en uso",
         "text": "{{name}} lleva {{km}} km. A partir de unos 600 a 800 km conviene revisar su estado."
       }
+    },
+    "fileError": {
+      "too_large": "demasiado grande (15 MB como máximo)",
+      "unknown_format": "no es un archivo FIT, GPX o TCX",
+      "corrupt": "dañado o incompleto",
+      "no_activity": "no contiene ninguna actividad",
+      "no_time": "sin marcas de tiempo; no se puede determinar la duración",
+      "out_of_range": "hora de inicio inverosímil (antes de 2000 o en el futuro)",
+      "unsafe_xml": "contiene declaraciones que no se leen por motivos de seguridad"
     }
   },
   "coachToday": {
@@ -2790,7 +2944,7 @@
     "saveNext": "Guardar, siguiente atleta",
     "backToList": "Volver a la lista",
     "rule": "Cuenta el mejor intento válido. Los intentos no válidos quedan guardados pero no se puntúan.",
-    "offline": "Funciona sin red. Todo queda en este dispositivo."
+    "offline": "Funciona sin conexión. Se guarda primero en este dispositivo y se sincroniza en cuanto vuelve la red."
   },
   "ask": {
     "eyebrow": "Preguntas",
@@ -2897,7 +3051,8 @@
       "not_entitled": "La reformulación forma parte de Pro. La respuesta fija se mantiene.",
       "limit_reached": "Se han agotado las 30 reformulaciones de este mes. La respuesta fija se mantiene.",
       "rejected": "El texto no superó la comprobación de cifras y no se muestra. La respuesta fija se mantiene.",
-      "failed": "No ha funcionado. La respuesta fija se mantiene."
+      "failed": "No ha funcionado. La respuesta fija se mantiene.",
+      "no_consent": "Sin tu consentimiento no se envía nada al modelo de lenguaje. Se mantiene la respuesta fija."
     }
   },
   "weeklyReport": {
@@ -3022,7 +3177,7 @@
       "EXTRAPOLATED": "extrapolada"
     },
     "review": {
-      "unreviewed": "Sin revisar",
+      "unreviewed": "Aún sin revisión experta",
       "reviewed": "Revisado por {{name}} el {{date}}"
     },
     "limits": "Límites de la evidencia",
@@ -3162,11 +3317,21 @@
     "allDone": "Todos los pasos están hechos.",
     "minutes": "Duración en minutos",
     "rpe": "Esfuerzo (RPE 1–10)",
-    "save": "Registrar sesión"
+    "save": "Registrar sesión",
+    "startTitle": "Empezar entrenamiento",
+    "startRunIntervals": "Empezar intervalos: {{reps}} × {{m}} m",
+    "startClockIntervals": "Empezar temporizador: {{rounds}} × {{s}} s",
+    "startRun": "Empezar carrera",
+    "startClock": "Temporizador de rondas",
+    "fromWorkout": "Recogido: {{min}} min y tu esfuerzo. Revisa y registra abajo.",
+    "fromWorkoutDist": "Recogido: {{min}} min, {{km}} km y tu esfuerzo. Revisa y registra abajo.",
+    "startNote": "Después vuelves aquí; la sesión se registra aquí, una sola vez.",
+    "goNext": "Sigue: siguiente bloque",
+    "goOn": "Seguir en pantalla completa"
   },
   "planHub": {
-    "eyebrow": "Entrenamiento",
-    "title": "Plan",
+    "eyebrow": "Plan",
+    "title": "Entrenamiento",
     "competition": "Objetivo: {{name}}",
     "competitionUnnamed": "tu competición",
     "empty": {
@@ -3243,7 +3408,7 @@
       "event": "Competición"
     },
     "none": "No hay plantilla para esta selección.",
-    "unreviewed": "Sin revisar",
+    "unreviewed": "Aún sin revisión experta",
     "weeksTotal": "{{n}} semanas",
     "family": {
       "combat_grappling": "Deporte de combate, agarre",
@@ -3330,6 +3495,41 @@
       }
     }
   },
+  "calFeed": {
+    "title": "Suscribirse al calendario",
+    "intro": "Tus sesiones como suscripción en el calendario de Apple, Google u Outlook. En un solo sentido: los cambios en KYDON llegan solos, los cambios en el calendario no vuelven. El calendario se recarga solo cada pocas horas; Google puede tardar hasta 24 horas.",
+    "secret": "Quien conozca la dirección ve tus sesiones. No la compartas; «Renovar dirección» invalida la anterior.",
+    "needAccount": "La suscripción necesita una cuenta y conexión: tus sesiones se guardan entonces en nuestro servidor para que tu calendario pueda recogerlas. El plan y las mediciones en el dispositivo siguen funcionando sin conexión.",
+    "offline": "Sin conexión no se puede activar ni cambiar la suscripción.",
+    "titles": "Título en el calendario",
+    "titleNeutral": "Neutro: «Entrenamiento»",
+    "titleNamed": "Con el nombre de la sesión",
+    "titlesNote": "La suscripción solo contiene día, hora, duración y título — sin notas, sin valores, sin datos de salud.",
+    "neutralTitle": "Entrenamiento",
+    "enable": "Activar suscripción",
+    "active": "Suscripción activada",
+    "address": "Dirección de la suscripción",
+    "open": "Abrir en el calendario",
+    "copy": "Copiar dirección",
+    "copied": "Dirección copiada.",
+    "copyFailed": "No se pudo copiar — selecciona la dirección de arriba y cópiala.",
+    "googleHint": "Google Calendar: «Otros calendarios» → «Desde URL» y pega la dirección.",
+    "lost": "La suscripción está activada, pero este dispositivo no conoce la dirección (otro dispositivo o almacenamiento borrado). «Renovar dirección» crea una nueva; la anterior deja de ser válida.",
+    "updated": "Último envío: {{time}}",
+    "renew": "Renovar dirección",
+    "renewConfirm": "¿Crear una dirección nueva? La anterior deja de funcionar al instante; tendrás que añadir de nuevo la suscripción en tu calendario.",
+    "stop": "Terminar suscripción",
+    "stopConfirm": "¿Terminar la suscripción? Tus sesiones se borran del servidor. Elimina el calendario suscrito en tu app de calendario.",
+    "cancel": "Cancelar",
+    "err": {
+      "unavailable": "No hay servidor configurado — la suscripción no está disponible aquí.",
+      "offline": "Ahora mismo no funciona sin conexión.",
+      "not_signed_in": "Inicia sesión, por favor.",
+      "too_large": "El plan es demasiado grande para la suscripción (más de 512 KB).",
+      "missing": "Ya no hay suscripción en el servidor. Actívala de nuevo.",
+      "failed": "No ha funcionado. Inténtalo más tarde."
+    }
+  },
   "cal": {
     "title": "Calendario del plan",
     "intro": "Tus sesiones con fecha. Toca o arrastra y elige un día: mueve sesiones sueltas libremente, incluso entre semanas.",
@@ -3364,7 +3564,8 @@
       "past": "No se puede mover al pasado.",
       "out_of_range": "Como máximo dos semanas después del bloque.",
       "two_key": "Ese día ya hay una sesión clave; la app no acepta dos el mismo día.",
-      "unknown_occurrence": "Fecha no encontrada."
+      "unknown_occurrence": "Fecha no encontrada.",
+      "bad_time": "Esta hora no es válida."
     },
     "link": "Calendario",
     "movedFrom": "movida del {{date}}",
@@ -3393,6 +3594,49 @@
       "event_close": "Cerca de la competición: sesiones duras justo antes restan frescura.",
       "crowded": "Ese día ya hay dos sesiones.",
       "outside_block": "El día está fuera del bloque; la revisión semanal y el informe cuentan igualmente la sesión."
+    },
+    "ev": {
+      "competition": "Competición",
+      "test_day": "Día de pruebas",
+      "assessment": "Cita de diagnóstico",
+      "retest": "{{n}} repetición de medición pendiente",
+      "retestOverdue": "{{n}} repetición de medición atrasada"
+    },
+    "evNote": "Junto a las sesiones: competición, días de pruebas, citas de diagnóstico y repeticiones de medición pendientes.",
+    "time": {
+      "at": "{{time}}",
+      "none": "todo el día",
+      "clear": "Sin hora",
+      "occurrence": "Hora de esta sesión",
+      "pickTarget": "{{intent}}: elige el día de destino o cambia solo la hora."
+    },
+    "remind": {
+      "title": "Hora y recordatorio",
+      "blockTime": "Hora predeterminada para todas las sesiones",
+      "sessionTime": "Hora de esta sesión",
+      "inheritAt": "Predeterminada: {{time}}",
+      "toggle": "Recordarme los días de entrenamiento",
+      "lead": "Antelación",
+      "lead0": "a la hora",
+      "leadN": "{{n}} min antes",
+      "dayAt": "Sesiones sin hora: recordar a las",
+      "viaPush": "Push activado: el recordatorio llega también con la app cerrada. El servidor solo conoce las horas, no la sesión ni su contenido.",
+      "viaLocal": "Push desactivado: el recordatorio solo aparece mientras KYDON está abierto. Activa el push para recibirlo con la app cerrada.",
+      "denied": "Las notificaciones están bloqueadas en el navegador. El recordatorio solo funciona entonces con el calendario del dispositivo (exportar con alarma).",
+      "unsupported": "Este dispositivo no puede mostrar notificaciones desde el navegador. Usa la exportación al calendario con alarma.",
+      "askPermission": "Permitir notificaciones",
+      "pushLink": "Configurar push",
+      "icsNote": "«Añadir al calendario» incluye hora y recordatorio. La exportación es una instantánea: vuelve a exportar tras cambios en KYDON. Los cambios en el calendario del dispositivo no vuelven a KYDON.",
+      "notifyTitle": "Entrenamiento hoy",
+      "notifyBody": "Hoy tienes una sesión de entrenamiento.",
+      "notifyBodyAt": "Entrenamiento a las {{time}}."
+    },
+    "sync": {
+      "title": "El plan ha cambiado desde la última exportación",
+      "note": "Tu calendario todavía muestra la versión anterior. «Actualizar calendario» descarga un archivo nuevo: ábrelo después (p. ej. en Descargas); si no, nada cambia en el calendario. Las citas existentes se sustituyen en lugar de duplicarse; las sesiones eliminadas aparecen como canceladas.",
+      "update": "Actualizar calendario",
+      "done": "Archivo creado. Ábrelo ahora para que tu calendario adopte las citas: en una nueva exportación sustituye las citas existentes en lugar de duplicarlas.",
+      "cancelled": "Incluidas como canceladas: {{count}}."
     }
   },
   "own": {
@@ -3428,7 +3672,9 @@
       "unknown_session": "Sesión no encontrada.",
       "no_name": "Indica un nombre.",
       "too_many": "Una sesión admite como máximo diez partes.",
-      "bad_sets": "Series o repeticiones fuera de rango."
+      "bad_sets": "Series o repeticiones fuera de rango.",
+      "not_linkable": "Solo se pueden enlazar ejercicios con series.",
+      "no_letter": "Las seis superseries (A–F) ya están en uso."
     },
     "ex": {
       "search": "Buscar o escribir un ejercicio",
@@ -3437,7 +3683,13 @@
       "reps": "Rep.",
       "load": "Carga (texto)",
       "add": "Añadir ejercicio"
-    }
+    },
+    "link": "En superserie con el ejercicio anterior",
+    "unlink": "Quitar superserie",
+    "rotation": "Rotación en lugar de días de la semana",
+    "rotationWhy": "Sesión A, B, C … una tras otra, entrenes el día que entrenes. La siguiente es siempre la próxima de la rotación.",
+    "slot": "Sesión {{letter}}",
+    "slotLabel": "Posición en la rotación"
   },
   "gate": {
     "title": "¿Listo para una propuesta de plan?",
@@ -3536,7 +3788,10 @@
     "unreadable": "Este plan no se puede leer. No se ha aceptado.",
     "sharesTitle": "Compartir con tu entrenador",
     "sharesSub": "Lo que el entrenador puede ver de este plan.",
-    "minor": "Eres menor de 18 años. Acepta el plan solo si tus padres están de acuerdo; tu entrenador lo aclara con ellos. No puedes compartir tu pulso."
+    "minor": "Eres menor de 18 años. Acepta el plan solo si tus padres están de acuerdo; tu entrenador lo aclara con ellos. No puedes compartir tu pulso.",
+    "shareDetails": "Cambios y series: tu entrenador ve cuándo mueves una sesión (día, hora) y las series que registras",
+    "detailsNote": "Activado por defecto junto con «Hecho». Desactivarlo detiene los envíos futuros y borra lo que tu entrenador ya veía.",
+    "detailsFailed": "El plan se ha aceptado, pero «Cambios y series» no se pudo desactivar. Desactívalo en el plan en cuanto vuelvas a tener conexión."
   },
   "assign": {
     "off": "Asignar plan",
@@ -3567,7 +3822,13 @@
       "declined": "Rechazado",
       "withdrawn": "Retirado"
     },
-    "consent": "Confirmo: el atleta es mayor de edad, o dispongo del consentimiento de sus tutores legales (confirmado en la app o obtenido por escrito)."
+    "consent": "Confirmo: el atleta es mayor de edad, o dispongo del consentimiento de sus tutores legales (confirmado en la app o obtenido por escrito).",
+    "sharesDetails": "Cambios y series {{details}}.",
+    "plannedOn": "prevista el {{date}}",
+    "setsOf": "{{name}}: {{sets}}",
+    "moves": "Sesiones movidas",
+    "noMoves": "Sin cambios.",
+    "moveLine": "{{from}} → {{to}}"
   },
   "lib": {
     "save": "Guardar como plantilla",
@@ -3594,7 +3855,6 @@
     "loading": "Cargando biblioteca …",
     "notFound": "No encontrado",
     "notFoundBody": "Esta entrada no existe en la biblioteca.",
-    "germanOnly": "Por ahora, el contenido de la biblioteca solo está en alemán. Las traducciones llegarán tras la revisión experta.",
     "unreviewed": "Sin revisión experta – fase de prueba. Las dosis proceden de reglas que aún no ha aprobado ninguna revisión. En caso de duda, consúltalo con un entrenador.",
     "filter": {
       "pattern": "Patrón de movimiento",
@@ -3967,12 +4227,923 @@
       "distanceM": "m"
     },
     "tick": "Serie {{n}} hecha",
-    "add": "Añadir serie"
+    "add": "Añadir serie",
+    "kind": {
+      "work": "Serie efectiva",
+      "warmup": "Calentamiento",
+      "drop": "Serie descendente"
+    },
+    "kindShort": {
+      "warmup": "C",
+      "drop": "D"
+    },
+    "kindLabel": "Tipo de serie",
+    "menu": "Serie {{n}}: opciones",
+    "copy": "Copiar",
+    "delete": "Eliminar",
+    "deleted": "Serie {{n}} eliminada.",
+    "undo": "Deshacer",
+    "plates": {
+      "perSide": "Por lado: {{plates}}",
+      "belowBar": "Más ligero que la barra",
+      "barOnly": "Solo la barra",
+      "rest": "{{rest}} kg sin disco adecuado",
+      "bar": "Barra {{kg}} kg"
+    },
+    "progression": {
+      "title": "Vista previa · sin revisar: ¿hora de subir la carga?",
+      "why": "En tus últimas {{n}} sesiones, la última serie superó el objetivo ({{target}}) en al menos {{over}} repeticiones: {{reps}}. Cuánto subir lo decides tú.",
+      "source": "Regla 2 por 2, NSCA (Haff & Triplett 2016). Aún sin revisión experta."
+    },
+    "superset": "Superserie {{letter}}",
+    "gear": "¿Qué tienes aquí?",
+    "gearNone": "Nada elegido: todos los ejercicios de sustitución.",
+    "gearAll": "Todas las sustituciones funcionan con tu material.",
+    "gearHidden_one": "{{count}} sustitución oculta, falta el material.",
+    "gearHidden_other": "{{count}} sustituciones ocultas, falta el material.",
+    "gearClear": "Quitar selección"
   },
   "fit": {
     "match": "Encaja con {{sport}}",
     "supports": "Apoya {{sport}}",
     "other": "Otro enfoque",
     "filter": "Para {{sport}}"
+  },
+  "look": {
+    "info": "Más información",
+    "today": {
+      "label": "Hoy en tu plan",
+      "go": "Empezar",
+      "toPlan": "Ver el plan",
+      "missed": "perdida · ¿recuperarla?",
+      "percentile": "Percentil {{score}}"
+    },
+    "hub": {
+      "catchUp": "recuperar",
+      "exercises": "Ejercicios",
+      "own": "Plan propio"
+    },
+    "player": {
+      "close": "Cerrar la sesión"
+    },
+    "tests": {
+      "measured": "{{measured}} de {{total}} medidos"
+    }
+  },
+  "start": {
+    "button": "Empezar entrenamiento",
+    "title": "Empezar entrenamiento",
+    "today": "Hoy",
+    "missed": "Perdidas",
+    "upcoming": "Próximas dos semanas",
+    "allDone": "No hay sesiones pendientes en el plan: todo hecho.",
+    "countsHint": "Puedes hacer cualquier sesión otro día. Se marcará como hecha en su fecha prevista.",
+    "none": "No tienes un plan activo. Aun así puedes entrenar: elige una opción abajo.",
+    "free": "Sin plan",
+    "log": "Registrar algo",
+    "logSub": "Anotar un entrenamiento directamente en el registro",
+    "catalog": "Del catálogo",
+    "catalogSub": "Una sesión de un plan listo, sin adoptar el plan",
+    "build": "Crear la tuya",
+    "buildSub": "Elige ejercicios, fija las series y empieza",
+    "countsFor": "Prevista para el {{date}}: cuenta para esa fecha.",
+    "doNow": "Hacer ahora"
+  },
+  "free": {
+    "eyebrow": "Entrenamiento libre",
+    "catalogTitle": "Sesión del catálogo",
+    "catalogIntro": "Elige un plan y una sesión de él. El plan no se adopta.",
+    "pickSession": "Elige una sesión",
+    "week": "Semana",
+    "items": "Partes: {{n}}",
+    "otherPlan": "Elegir otro plan",
+    "buildTitle": "Tu propia sesión",
+    "buildIntro": "Para hoy, sin plan. Se guarda en el registro de entrenamiento.",
+    "name": "Nombre de la sesión",
+    "search": "Buscar ejercicio",
+    "exercises": "Ejercicios",
+    "empty": "Aún no hay ejercicios. Busca arriba y toca uno.",
+    "sets": "Series",
+    "setsN": "{{n}} ×",
+    "fewer": "Una serie menos",
+    "more": "Una serie más",
+    "reps": "Rep./tiempo",
+    "remove": "Quitar ejercicio",
+    "start": "Empezar sesión",
+    "lost": "Aquí no hay ninguna sesión elegida. Elige una en «Empezar entrenamiento».",
+    "noSlot": "Entrenamiento libre: cuenta como entrenamiento, pero no marca ninguna fecha del plan.",
+    "save": "Guardar en el registro",
+    "defaultTitle": "Entrenamiento de fuerza libre"
+  },
+  "aiConsent": {
+    "title": "Consentimiento: que un modelo de lenguaje redacte textos",
+    "point": {
+      "what": "Qué se envía: solo los hechos de esta respuesta – palabras clave fijas y cifras, por ejemplo «cambio +3,2 %, umbral 2,8 %». El modelo de lenguaje redacta un texto a partir de ellos. KYDON comprueba cada cifra y, si no coincide, muestra la respuesta fija.",
+      "notSent": "Qué no se envía: tu nombre, tu correo electrónico, notas, diario y otros textos libres, datos de la capa de salud e identificadores de tu cuenta.",
+      "who": "Destinatario: Anthropic (modelo de lenguaje Claude) como encargado del tratamiento. El tratamiento puede realizarse en Estados Unidos; la transferencia se basa en cláusulas contractuales tipo. El proveedor no usa los datos para entrenar sus modelos. KYDON no guarda ni hechos ni texto – solo cuántas veces usaste la función este mes y este consentimiento.",
+      "label": "Los textos del modelo de lenguaje se marcan como tales. El modelo solo reformula: no evalúa nada, no hace diagnósticos ni toma decisiones de entrenamiento.",
+      "voluntary": "Voluntario: sin consentimiento, KYDON funciona por completo – las respuestas aparecen entonces como textos fijos. La base jurídica es tu consentimiento (art. 6.1.a RGPD)."
+    },
+    "withdraw": "Puedes retirar tu consentimiento en cualquier momento en tu perfil, en «Datos», con efecto para el futuro.",
+    "more": "Más en la política de privacidad",
+    "age": "Tengo al menos 16 años.",
+    "accept": "Consentir y redactar",
+    "decline": "Ahora no",
+    "failed": "No se pudo guardar el consentimiento. Hace falta conexión y una cuenta. No se envió nada.",
+    "settingTitle": "Textos del modelo de lenguaje",
+    "state": {
+      "granted": "Consentimiento dado. Al pulsar, se envían hechos a Anthropic para redactarlos.",
+      "withdrawn": "Retirado. Ya no se envía nada.",
+      "unset": "Sin consentimiento. No se envía nada."
+    },
+    "withdrawButton": "Retirar consentimiento",
+    "grantButton": "Dar consentimiento …",
+    "withdrawnLocal": "En este dispositivo, la retirada se aplica al instante. El servidor la recibirá en cuanto haya conexión."
+  },
+  "storage": {
+    "newerTitle": "Versión más reciente de KYDON detectada",
+    "reload": "Recargar la app",
+    "more_one": "… y uno más.",
+    "more_other": "… y {{count}} más.",
+    "kept": "Todo lo demás se ha conservado por completo.",
+    "quarantined": "Las entradas ilegibles se guardan en este dispositivo y no se han borrado.",
+    "backup": "Hay una copia de seguridad en este dispositivo (del {{date}}).",
+    "noBackup": "No hay copia de seguridad en este dispositivo. Exporta tus datos con regularidad.",
+    "saveQuarantine": "Guardar las entradas ilegibles como archivo",
+    "kind": {
+      "results": "Resultados",
+      "assessments": "Sesiones de tests",
+      "biometrics": "Valores corporales",
+      "observations": "Observaciones",
+      "diary": "Diario",
+      "diaryFields": "Campos del diario",
+      "activities": "Actividades",
+      "workouts": "Registro de entrenamiento",
+      "trainingBlocks": "Bloques de entrenamiento",
+      "planTemplates": "Plantillas de plan",
+      "customExercises": "Ejercicios propios",
+      "decisions": "Decisiones",
+      "meals": "Comidas",
+      "nutrition": "Nutrición",
+      "health": "Salud",
+      "peakWeeks": "Peak week",
+      "notes": "Notas",
+      "consent": "Consentimiento",
+      "focuses": "Prioridades",
+      "audit": "Registro de cambios",
+      "testDays": "Días de tests",
+      "branding": "Marca",
+      "name": "Nombre",
+      "athlete": "Atleta",
+      "store": "Datos",
+      "other": "Otros"
+    }
+  },
+  "sync": {
+    "title": "Sincronización con la cuenta",
+    "hint": "Funciona sola: tus datos guardados en servidores de la UE y en cada dispositivo donde hayas iniciado sesión. Los datos de salud nunca se incluyen.",
+    "signedOut": "Tu sesión ha caducado. Vuelve a iniciar sesión y KYDON seguirá sincronizando.",
+    "enable": "Volver a activar la sincronización",
+    "disable": "Desactivar la sincronización",
+    "now": "Sincronizar ahora",
+    "working": "Sincronizando …",
+    "last": "Última sincronización: {{date}}",
+    "never": "Nunca sincronizado.",
+    "result": "{{pushed}} subidos, {{pulled}} descargados, {{series}} entradas sincronizadas.",
+    "offline": "Sin conexión. La sincronización se pondrá al día cuando vuelvas a estar en línea.",
+    "conflictTitle": "Estado divergente",
+    "conflictBody": "Este atleta se modificó en otro dispositivo. KYDON no ha sobrescrito nada — ambos estados están intactos. Guarda primero tu exportación y luego decide.",
+    "conflictKeepLocal": "Subir este registro",
+    "replacedSaveServer": "{{name}}, servidor: guardar como archivo ({{date}})",
+    "replacedSaveLocal": "{{name}}, este dispositivo: guardar como archivo ({{date}})",
+    "replacedRemove": "Eliminar",
+    "replacedRemoveYes": "Eliminar de verdad",
+    "replacedLimit": "Ya hay diez copias. Guarda una como archivo y elimínala para continuar. No se ha sustituido nada.",
+    "replacedHint": "Una copia de este dispositivo contiene también los datos de salud, en un equipo también los que no se han incorporado. Al importar el archivo se sustituyen todos los datos de este dispositivo.",
+    "replacedFull": "La memoria del dispositivo está llena: no se pudo crear la copia. No se ha sustituido nada.",
+    "conflictExplain": "Al subir se sustituye el estado del servidor; al descargar, el de este dispositivo. El estado sustituido se guarda antes en este dispositivo y aquí puedes guardarlo como archivo. Al descargar, los datos de salud siguen en este dispositivo; en un equipo quedan después solo en la copia.",
+    "whatLeaves": "Se sincronizan: mediciones, datos de perfil, notas, prioridades de entrenamiento, planes, además de diario, sesiones, decisiones y comidas. No se incluyen: tu contraseña, las actividades importadas ni los datos de salud, que tienen su propio canal cifrado. Los datos relacionados con la salud (sueño, estrés, pulso, grasa corporal, molestias), solo con tu consentimiento explícito.",
+    "auto": "KYDON sincroniza solo: al arrancar, tras cada cambio y en cuanto vuelve la conexión.",
+    "paused": "La sincronización está desactivada desde el {{date}}.",
+    "frozen": "La copia de tu cuenta corresponde al {{date}}; lo añadido después solo está en este dispositivo y en la exportación.",
+    "frozenNever": "Tu cuenta todavía no tiene ninguna copia; todo está solo en este dispositivo y en la exportación.",
+    "offDialog": {
+      "eyebrow": "Desactivar la sincronización",
+      "title": "Lo que deja de funcionar",
+      "backup": "Ya no hay copia de seguridad. Si pierdes este dispositivo o se borra el navegador, se pierde todo lo añadido desde la desactivación, salvo que lo hayas exportado.",
+      "devices": "Tus otros dispositivos ya no reciben valores nuevos, y sus cambios no llegan aquí.",
+      "coach": "Tu entrenador solo ve el último estado sincronizado. Las nuevas mediciones, check-ins y sesiones no le llegan.",
+      "plans": "Los planes y ajustes de tu entrenador ya no llegan a este dispositivo.",
+      "server": "La copia de tu cuenta se queda como está: no se borra. Puedes eliminarla por completo con «Eliminar la cuenta definitivamente».",
+      "local": "Medir funciona igual que antes, también sin conexión. Puedes volver a activar la sincronización cuando quieras; entonces se recupera lo que falta.",
+      "confirm": "Desactivar de todos modos",
+      "keep": "Mantener la sincronización"
+    }
+  },
+  "sensitiveConsent": {
+    "title": "Sincronizar datos relacionados con la salud",
+    "intro": "Opcional. Algunos datos pueden ser datos de salud. Solo se sincronizan con tu consentimiento explícito:",
+    "introCoach": "Opcional. Algunos datos de tus atletas pueden ser datos de salud. Solo se sincronizan si confirmas que los atletas han dado su consentimiento explícito:",
+    "cat": {
+      "wellbeing": "Sueño, energía, estrés y agujetas (diario, sesión de tests)",
+      "heart": "Variabilidad de la frecuencia cardiaca, pulso en reposo y pulso de las sesiones",
+      "body": "Grasa corporal, masa magra y metabolismo basal",
+      "complaints": "Molestias digestivas, la marca de dolor de una sesión y el valor de CK"
+    },
+    "without": "Sin consentimiento, exactamente estos datos se quedan en este dispositivo; todo lo demás se sincroniza. Un entrenador no los verá y faltarán en un dispositivo nuevo.",
+    "healthLayer": "Los análisis, síntomas, ciclo y medicación no forman parte de esto: la capa de salud tiene su propio consentimiento y está cifrada de extremo a extremo.",
+    "checkbox": {
+      "self": "Sí, consiento expresamente que estos datos se guarden y sincronicen con mi cuenta en servidores de la UE (art. 9.2.a RGPD).",
+      "coach": "Sí, estos datos de mis atletas deben sincronizarse. Confirmo que dispongo del consentimiento explícito de los atletas y, en el caso de menores, del de sus tutores legales."
+    },
+    "age": "Tengo al menos 16 años.",
+    "ageNeeded": "Confirma tu edad o vuelve a desmarcar la casilla.",
+    "withdraw": "Puedes retirar el consentimiento en cualquier momento en el perfil, en «Datos»; la siguiente sincronización elimina entonces estos datos del servidor.",
+    "state": {
+      "granted": "Consentido: estos datos se sincronizan.",
+      "withdrawn": "Retirado: estos datos se quedan en este dispositivo.",
+      "unset": "Sin consentimiento: estos datos se quedan en este dispositivo."
+    },
+    "pending": "Aún no ha llegado al servidor; la próxima sincronización lo recupera.",
+    "ask": "Dar consentimiento",
+    "grant": "Consentir expresamente",
+    "grantCoach": "Confirmar y sincronizar",
+    "withdrawButton": "Retirar el consentimiento",
+    "cancel": "Cancelar"
+  },
+  "workout": {
+    "running": "En curso · {{time}}",
+    "start": "Empezar",
+    "pause": "Pausa",
+    "paused": "En pausa",
+    "resume": "Seguir",
+    "finish": "Terminar",
+    "save": "Guardar",
+    "continue": "Seguir entrenando",
+    "discard": "Descartar",
+    "discardConfirm": "Descartar de verdad",
+    "close": "Cerrar",
+    "minimize": "Salir, el entrenamiento sigue",
+    "voice": "Avisos por voz",
+    "bar": {
+      "running": "Entrenamiento en curso · {{time}}",
+      "paused": "Entrenamiento en pausa · {{time}}",
+      "rest": "Descanso {{time}}",
+      "back": "Volver"
+    },
+    "conflict": {
+      "title": "Ya está en curso: {{title}}",
+      "body": "Sigue allí — o descártalo y empieza de nuevo aquí.",
+      "continue": "Seguir allí",
+      "replace": "Descartar y empezar aquí"
+    },
+    "focus": {
+      "exercise": "Ejercicio {{n}} de {{of}}",
+      "set": "Serie {{n}} de {{of}}",
+      "target": "Objetivo {{target}}",
+      "last": "La última vez: {{value}}",
+      "less": "Menos {{field}}",
+      "more": "Más {{field}}",
+      "done": "Serie hecha",
+      "allDone": "Todas las series registradas. Termina abajo.",
+      "adjust": "Cambiar {{field}} con − y +"
+    },
+    "rest": {
+      "title": "Descanso",
+      "of": "de {{total}}",
+      "next": "A continuación",
+      "sound": "Sonido en 3-2-1 y al final · también sin conexión",
+      "skip": "Saltar descanso"
+    },
+    "camera": {
+      "chip": "La cámara cuenta",
+      "title": "La cámara cuenta contigo",
+      "close": "Cerrar cámara",
+      "onDevice": "Solo en el dispositivo",
+      "loading": "Cargando cámara y detección …",
+      "denied": "Sin acceso a la cámara.",
+      "unsupported": "La detección no funciona en este dispositivo.",
+      "fallback": "Cuenta tú mismo como siempre y anota las repeticiones.",
+      "back": "Volver a la serie",
+      "setupTitle": "Colocar la cámara",
+      "hint": {
+        "squat": "{{name}}: colócalo de lado, cuerpo entero en la imagen.",
+        "hinge": "{{name}}: colócalo de lado, cuerpo entero en la imagen.",
+        "push": "{{name}}: colócalo de lado, hombro, codo y mano en la imagen.",
+        "pull": "{{name}}: de frente o de lado, hombro, codo y mano en la imagen."
+      },
+      "check": {
+        "body": "Cuerpo visible",
+        "light": "Luz suficiente",
+        "still": "Teléfono quieto",
+        "view": "Vista correcta"
+      },
+      "ok": "cumplido",
+      "waiting": "todavía no",
+      "privacy": "La detección funciona solo en tu dispositivo. Ninguna imagen ni vídeo sale del teléfono ni se guarda — solo se guardan los números.",
+      "ofTarget": "de {{target}} rep.",
+      "tempo": "Velocidad por repetición · relativa",
+      "estimate": "Estimación",
+      "loss": "Pérdida de velocidad en la serie hasta ahora −{{percent}} %. La comparación con otros días llega cuando se conozca tu error de medición.",
+      "lossNone": "La velocidad aparece a partir de la segunda repetición.",
+      "startTitle": "La cámara cuenta",
+      "startIntro": "Elige un ejercicio. Teléfono en el suelo, haz la serie — la cámara cuenta las repeticiones.",
+      "pattern": {
+        "squat": "Patrón de sentadilla",
+        "hinge": "Bisagra de cadera",
+        "push": "Empuje",
+        "pull": "Tracción"
+      },
+      "setupHint": {
+        "side": "{{name}}: colócate de lado a la cámara, cuerpo entero en la imagen.",
+        "front": "{{name}}: colócate de frente a la cámara, cuerpo entero en la imagen."
+      },
+      "missing": "Fuera de la imagen: {{parts}}",
+      "part": {
+        "nose": "Cabeza",
+        "shoulder": "Hombros",
+        "elbow": "Codos",
+        "wrist": "Manos",
+        "hip": "Cadera",
+        "knee": "Rodillas",
+        "ankle": "Pies"
+      },
+      "viewWrong": {
+        "side": "La cámara no te ve de lado. Gírate de lado a la cámara.",
+        "front": "La cámara no te ve de frente. Gírate hacia la cámara."
+      },
+      "viewUnclear": "Vista aún no reconocida: hombros y cadera en la imagen.",
+      "startAnyway": "Contar sin comprobaciones",
+      "viewLabel": {
+        "side": "grabar de lado",
+        "front": "grabar de frente"
+      },
+      "ex": {
+        "sit_up": "Abdominal (sit-up)",
+        "crunch": "Crunch",
+        "jumping_jack": "Jumping jack"
+      },
+      "rom": "Recorrido {{deg}}°",
+      "phases": "excéntrico {{ecc}} s · concéntrico {{con}} s",
+      "phasesPlain": "ida {{a}} s · vuelta {{b}} s",
+      "lastRep": "Última rep.: {{text}}",
+      "tally": "{{feature}}: {{yes}} de {{of}} rep.",
+      "feature": {
+        "depthReached": "Cadera por debajo de la rodilla",
+        "noseAboveWrists": "Nariz por encima de las manos",
+        "wristsOverhead": "Manos por encima de la cabeza",
+        "flight": "Pies despegados del suelo"
+      },
+      "criterionTally": "{{criterion}}: alcanzada en {{yes}} de {{of}} rep.",
+      "criterion": {
+        "ipf_squat_depth": "Profundidad según la regla de competición IPF"
+      },
+      "unreviewed": "Regla sin revisar · vista previa",
+      "say": {
+        "ready": "Listo. Voy contando.",
+        "count": "{{count}}",
+        "target": "{{count}}. Objetivo alcanzado.",
+        "criterion": {
+          "ipf_squat_depth": "{{count}}. Profundidad de competición no alcanzada."
+        }
+      }
+    },
+    "clock": {
+      "title": "Rounds e intervalos",
+      "intro": "Un reloj para rounds de deportes de combate, Tabata, EMOM, AMRAP e intervalos. Sonido, vibración y voz — la pantalla sigue encendida.",
+      "presets": "Plantillas",
+      "preset": {
+        "boxing": "Boxeo 12 × 3:00",
+        "mma": "MMA 3 × 5:00",
+        "grappling": "Grappling 5 × 6:00",
+        "tabata": "Tabata",
+        "emom": "EMOM",
+        "amrap": "AMRAP",
+        "intervals": "Intervalos"
+      },
+      "work": "Trabajo (s)",
+      "total": "Tiempo total (s)",
+      "rest": "Descanso (s)",
+      "rounds": "Rounds",
+      "warn": "Aviso previo (s)",
+      "totalTime": "Duración total: {{time}}",
+      "prep": "Prepárate",
+      "round": "Round {{n}}",
+      "restPhase": "Descanso",
+      "amrapLabel": "Tantas rondas como puedas",
+      "amrapTap": "Ronda hecha · {{n}}",
+      "done": "Hecho",
+      "lastSeconds": "Últimos {{count}} segundos",
+      "elapsed": "Total {{time}}",
+      "skip": "Siguiente",
+      "say": {
+        "round": "Round {{n}}",
+        "go": "Ya",
+        "rest": "Descanso",
+        "warn": "Últimos {{count}} segundos",
+        "done": "Hecho",
+        "lastRound": "Última ronda"
+      }
+    },
+    "punch": {
+      "enable": "Contar golpes (micrófono, vista previa)",
+      "title": "Golpes (micrófono)",
+      "calibrate": "Prueba: golpea diez veces — {{n}} de 10",
+      "denied": "Sin acceso al micrófono.",
+      "estimate": "Estimación · vista previa, no validada"
+    },
+    "run": {
+      "title": "Carrera",
+      "intro": "Tiempo, distancia, ritmo y pulso. Libre o en intervalos por distancia.",
+      "mode": "Tipo de carrera",
+      "mode_free": "Libre",
+      "mode_intervals": "Intervalos",
+      "reps": "Repeticiones",
+      "workM": "Distancia (m)",
+      "restS": "Pausa trotando (s)",
+      "privacy": "La ubicación solo se usa mientras la app está abierta, y solo en el dispositivo. Se guardan distancia, tiempo y vueltas — ningún recorrido y ningún lugar.",
+      "freeTitle": "Carrera",
+      "intervalsTitle": "Intervalos {{reps}} × {{m}} m",
+      "gps_wait": "Ubicación …",
+      "gps_ok": "Ubicación buena",
+      "gps_weak": "Ubicación imprecisa",
+      "gps_off": "Sin ubicación",
+      "freeLabel": "Tiempo de carrera",
+      "workLabel": "Intervalo {{n}} de {{of}}",
+      "restLabel": "Pausa trotando tras {{n}}",
+      "doneLabel": "Todos los intervalos hechos",
+      "left": "quedan {{m}} m",
+      "pace": "Ritmo",
+      "distance": "Distancia",
+      "total": "Total",
+      "splitsN": "Vueltas",
+      "lap": "Vuelta",
+      "finishHint": "Para terminar, pausa primero.",
+      "say": {
+        "work": "Intervalo {{n}}",
+        "rest": "Pausa trotando",
+        "last100": "Quedan cien metros",
+        "done": "Todos los intervalos hechos"
+      },
+      "targetSeg": "Objetivo {{time}} por tramo",
+      "targetPace": "Objetivo {{pace}} /km",
+      "toGoDist": "faltan {{km}} km",
+      "restKind": {
+        "jog": "Trotar",
+        "walk": "Caminar",
+        "stand": "De pie"
+      },
+      "subSwitch": "Cambiar entre ritmo y distancia",
+      "segDone": "Tramo terminado (sin ubicación)",
+      "segDoneShort": "Listo"
+    },
+    "summary": {
+      "title": "Resumen",
+      "lost": "Aquí no hay ninguna sesión. Las guardadas están en el diario.",
+      "toTraining": "Al entrenamiento",
+      "saved": "Guardado · {{date}}",
+      "duration": "Duración medida",
+      "sets": "Series",
+      "distance": "Distancia",
+      "pace": "Ritmo",
+      "rounds": "Rounds",
+      "hr": "Pulso medio / máx.",
+      "compare": "Respecto a la última vez",
+      "e1rm": "{{name}} · e1RM {{value}} kg",
+      "reps": "Rep.",
+      "first": "La primera vez con este ejercicio — a partir de ahora hay comparación.",
+      "unknown_one": "La última vez {{previous}}. Error de medición aún desconocido: falta {{count}} sesión para un veredicto.",
+      "unknown_other": "La última vez {{previous}}. Error de medición aún desconocido: faltan {{count}} sesiones para un veredicto.",
+      "v": {
+        "better": "Por encima de tu error de medición (desde {{detectable}} %), mejor.",
+        "worse": "Por encima de tu error de medición (desde {{detectable}} %), peor.",
+        "within_noise": "Dentro del ruido, sin diferencia demostrada (umbral {{detectable}} %)."
+      },
+      "estimate": "El e1RM es una estimación.",
+      "note": "Se compara con la última sesión del mismo ejercicio. «Mejor» solo cuando el cambio supera tu propia variación — para eso hacen falta al menos cuatro sesiones.",
+      "splits": "Parciales",
+      "retest": "Próximo retest:",
+      "retestIn_one": "en {{count}} día",
+      "retestIn_other": "en {{count}} días",
+      "view": "Ver",
+      "done": "Listo"
+    },
+    "fromPlan": "De tu plan: {{text}}",
+    "forgotten": {
+      "title": "Sesión olvidada guardada: {{title}}",
+      "body": "Terminada tras 3 horas sin entrada y guardada en el registro de entrenamiento con {{min}} min (hasta la última entrada), en el diario con «RPE no registrado». Añade el esfuerzo en el registro de entrenamiento y la sesión contará en la carga.",
+      "open": "Abrir el registro",
+      "close": "Cerrar aviso",
+      "note": "Guardada automáticamente: terminada tras 3 horas sin entradas, tiempo hasta la última entrada.",
+      "bodyPlanned": "Planificada para más de 3 horas: finalizada solo tras la duración prevista más 1 hora sin entradas y guardada en el registro de entrenamiento con {{min}} min; el tiempo hasta la duración prevista es supuesto, revísalo. Falta el esfuerzo: añádelo allí y la sesión contará en la carga.",
+      "notePlanned": "Guardada automáticamente: prevista {{min}} min, finalizada tras la duración prevista más 1 hora sin entradas; tiempo hasta la duración prevista supuesto, revísalo."
+    },
+    "say": {
+      "restOver": "Se acabó el descanso"
+    }
+  },
+  "search": {
+    "eyebrow": "Búsqueda",
+    "title": "Encuentra lo que quieres entrenar",
+    "intro": "Deporte, test, sesión u objetivo: un solo campo para todo.",
+    "label": "Término de búsqueda",
+    "placeholder": "Buscar deporte, test, sesión u objetivo",
+    "focusLabel": "¿Qué quieres entrenar?",
+    "hint": "Escribe un nombre, por ejemplo Norwegian 4×4, Cooper o Judo, o elige un objetivo.",
+    "none": "No se encontró nada. Prueba otro término u objetivo.",
+    "loadingSessions": "Cargando sesiones …",
+    "count": "Resultados: {{count}}",
+    "showAll": "Mostrar los {{count}}",
+    "measure": "Medir",
+    "sessionSub": "{{plan}} · semana {{week}}",
+    "sportSub": "Tests clave: {{count}}",
+    "kind": {
+      "session": "Sesiones",
+      "test": "Tests",
+      "sport": "Deportes",
+      "plan": "Planes",
+      "exercise": "Ejercicios"
+    },
+    "focus": {
+      "endurance": "Resistencia",
+      "vo2max": "VO2max",
+      "threshold": "Umbral",
+      "max_strength": "Fuerza",
+      "strength_endurance": "Resistencia a la fuerza",
+      "power": "Potencia",
+      "speed": "Velocidad",
+      "agility": "Agilidad",
+      "grip": "Fuerza de agarre",
+      "core": "Core",
+      "hypertrophy": "Hipertrofia",
+      "mobility": "Movilidad",
+      "conditioning": "Acondicionamiento"
+    },
+    "fit": {
+      "goals": "Objetivo: {{list}}",
+      "core": "{{sport}} lo mide en un test principal ({{list}})",
+      "optional": "{{sport}} lo mide en un test complementario ({{list}})",
+      "none": "{{sport}}: ningún test para esto en el perfil"
+    }
+  },
+  "training": {
+    "import": {
+      "title": "Importar desde Strong o Hevy",
+      "why": "Tus series de otra app. El archivo solo se lee en tu dispositivo; no se guarda nada hasta que lo confirmes.",
+      "choose": "Elegir exportación CSV",
+      "formats": "Strong: Ajustes → Exportar datos. Hevy: Perfil → Ajustes → Exportar datos (entrenamientos).",
+      "unreadable": "Este archivo no es una exportación de Strong o Hevy, o no contiene series con repeticiones.",
+      "source": {
+        "strong": "Strong",
+        "hevy": "Hevy"
+      },
+      "summary": "{{source}}: {{n}} sesiones con {{sets}} series del {{from}} al {{to}}",
+      "pounds": "Pesos en libras, convertidos a kilogramos.",
+      "matched_one": "{{count}} ejercicio asignado a un ejercicio del catálogo",
+      "matched_other": "{{count}} ejercicios asignados a ejercicios del catálogo",
+      "unmatched_one": "{{count}} ejercicio queda libre (nombre no inequívoco en el catálogo)",
+      "unmatched_other": "{{count}} ejercicios quedan libres (nombre no inequívoco en el catálogo)",
+      "noReps_one": "{{count}} serie sin repeticiones, tiempo ni distancia no importada.",
+      "noReps_other": "{{count}} series sin repeticiones, tiempo ni distancia no importadas.",
+      "invalid_one": "{{count}} fila sin fecha legible o con valores imposibles omitida.",
+      "invalid_other": "{{count}} filas sin fecha legible o con valores imposibles omitidas.",
+      "trimmed_one": "{{count}} serie o ejercicio por encima del límite de 20 por sesión recortado.",
+      "trimmed_other": "{{count}} series o ejercicios por encima del límite de 20 por sesión recortados.",
+      "added_one": "{{count}} sesión importada.",
+      "added_other": "{{count}} sesiones importadas.",
+      "addedNone": "Nada nuevo: todas las sesiones ya estaban."
+    },
+    "editor": {
+      "kind": "Serie {{n}}: {{kind}} – cambiar el tipo",
+      "modeLabel": "Tipo de serie",
+      "mode": {
+        "reps": "Rep.",
+        "time": "Tiempo",
+        "distance": "Distancia"
+      },
+      "seconds": "Segundos",
+      "meters": "Metros"
+    },
+    "map": {
+      "front": "Frente",
+      "back": "Espalda",
+      "region_one": "{{name}}: {{count}} serie efectiva esta semana",
+      "region_other": "{{name}}: {{count}} series efectivas esta semana",
+      "hint": "Toca una zona para ver el número.",
+      "less": "poco",
+      "more": "mucho",
+      "relative": "Relativo a tu músculo más trabajado esta semana, no es un objetivo."
+    }
+  },
+  "quickTimer": {
+    "title": "Temporizador",
+    "close": "Cerrar temporizador (sigue corriendo)",
+    "countdown": "Cuenta atrás",
+    "stopwatch": "Cronómetro",
+    "done": "Tiempo",
+    "pause": "Pausa",
+    "resume": "Seguir",
+    "stop": "Parar temporizador",
+    "toClock": "Temporizador de rondas: rondas, Tabata, EMOM, AMRAP, intervalos"
+  },
+  "stage": {
+    "locked": "Bloqueado – mantén para desbloquear",
+    "lock": "Bloquear pantalla",
+    "holdToFinish": "Terminar – mantén pulsado",
+    "thenRest": "luego {{time}} de descanso",
+    "thenWork": "luego {{time}} de trabajo",
+    "left": "quedan {{time}}",
+    "round": "Asalto",
+    "rounds": "Rondas",
+    "punches": "Golpes",
+    "total": "Total",
+    "plus10": "10 segundos más",
+    "duration": "Duración",
+    "lastSplit": "Vuelta {{n}} · {{m}} m · {{time}} · {{pace}} /km",
+    "splitsN": "{{n}} vueltas",
+    "toCard": "Volver a la tarjeta",
+    "fullscreen": "Pantalla completa",
+    "nextExercise": "Siguiente: {{name}}",
+    "result": {
+      "title": "Anotar resultado",
+      "eyebrow": "Hecho · {{title}}",
+      "rounds": "Rondas",
+      "repsPerRound": "Rep. por ronda",
+      "extraReps": "Rep. extra",
+      "distanceM": "Distancia",
+      "measured": "medido",
+      "optional": "opcional",
+      "note": "Nota – ¿cómo fue?",
+      "less": "{{field}} menos",
+      "more": "{{field}} más"
+    }
+  },
+  "ownAdapt": {
+    "mark": "Límites propios, no una regla revisada. Los pasos ±10/20/30 son un deseo de cambio del concepto del producto, no una regla de estudio. Las sesiones de una regla se quedan en su rango; las tuyas, en los límites que fijes – si no, como máximo ±30 % del valor planificado originalmente (tope sin regla).",
+    "manualNote": "El porcentaje es un deseo, no un multiplicador: ±10 cambia las repeticiones en una, ±20 una serie, ±30 dos series; los intervalos cambian las repeticiones, las sesiones solo de duración los minutos. Solo para fechas próximas.",
+    "boundsTitle": "Límites propios por posición",
+    "boundsNote": "Si se deja vacío, rige el tope sin regla (±{{pct}} % del valor original). Los límites se guardan con el plan.",
+    "min": "mín.",
+    "max": "máx.",
+    "none": "No es posible ningún cambio: {{n}} posiciones están en su límite, {{open}} no tienen rango en su regla.",
+    "preview": "{{n}} cambios; {{limit}} posiciones se mantienen porque están en su límite.",
+    "bound": {
+      "rule": "rango de la regla «{{rule}}» {{min}}–{{max}}, sin revisar",
+      "own": "límite propio {{min}}–{{max}}, no es una regla revisada",
+      "cap": "tope sin regla {{min}}–{{max}}"
+    },
+    "noRuleRange": "{{n}} posiciones de reglas se mantienen porque su regla no da rango (ninguna dosis sin regla)."
+  },
+  "coachRec": {
+    "title": "Coach KYDON: plan adecuado",
+    "subtitle": "Según deporte, objetivo y fase, mayor brecha medida, tiempo y material",
+    "testsTitle": "Tests obligatorios del perfil ({{n}})",
+    "test": {
+      "ok": "hace {{days}} días (como máximo {{max}})",
+      "stale": "demasiado antiguo: {{days}} días (como máximo {{max}})",
+      "missing": "no medido"
+    },
+    "maxAgeNote": "Antigüedad máxima de una medición: {{days}} días, configurable por test – un ajuste del producto (como la puerta de evaluación), no una norma.",
+    "maxAgeOpen": "Ajustar la antigüedad máxima",
+    "meta": "{{weeks}} semanas · {{n}} sesiones por semana · {{level}}",
+    "why": "Por qué este plan",
+    "notFitting": "Lo que no encaja",
+    "reason": {
+      "fit_match": "Hecho para tu deporte (asignación del catálogo de programas).",
+      "fit_supports": "Entrena una capacidad que tu deporte exige mucho.",
+      "gap": "Apunta a tu mayor brecha medida: {{dimension}} (clasificación, no una afirmación de efecto).",
+      "phase_event": "Encaja con la fase antes de la competición (quedan {{weeks}} semanas).",
+      "phase_base": "Encaja con una fase de base o desarrollo (sin competición en las próximas 12 semanas).",
+      "phase_other": "Pensado para otra fase distinta de la actual.",
+      "too_long": "Dura {{weeks}} semanas; la competición es en {{left}}.",
+      "time_ok": "{{n}} sesiones por semana – indicaste {{have}}.",
+      "time_over": "Necesita {{n}} sesiones por semana; indicaste {{have}}.",
+      "gear_ok": "Todos los ejercicios se pueden hacer con el material indicado aquí.",
+      "gear_missing": "Falta el material aquí para {{n}} ejercicios (sustitución posible en el entrenamiento).",
+      "level_beginner": "Plan de iniciación – adecuado para menos de un año de experiencia.",
+      "level_high": "Para avanzados; indicaste menos de un año de experiencia."
+    },
+    "reviewed": "Todas las reglas del plan han sido revisadas por un experto.",
+    "unreviewed": "Sin revisar – fase de prueba: {{n}} de {{total}} reglas aún no están revisadas (solo visible en modo vista previa).",
+    "open": "Ver plan",
+    "alternatives": "Otros planes adecuados",
+    "noAuto": "KYDON no adopta nada por su cuenta: el plan solo se adopta en su página, con tu toque.",
+    "status": {
+      "gate_closed": "KYDON solo recomienda un plan después de superar la puerta de evaluación.",
+      "tests_missing": "Para una recomendación, cada test obligatorio necesita una medición dentro de su antigüedad máxima.",
+      "no_plan": "La biblioteca aún no tiene un plan adecuado para tu deporte.",
+      "unreviewed_hidden": "Hay planes adecuados, pero sus reglas aún no están revisadas. Aparecerán tras la revisión."
+    }
+  },
+  "coachMaxAge": {
+    "title": "Antigüedad máxima de las mediciones",
+    "intro": "Antigüedad máxima de una medición para que el coach la use. Es un ajuste del producto, no una norma. Permitido: de {{min}} a {{max}} días. El ajuste vale para esta persona y se guarda con sus datos.",
+    "defaultTitle": "Predeterminado",
+    "allTests": "Todos los tests",
+    "perTestTitle": "Por test obligatorio",
+    "otherTitle": "Otros tests con valor propio",
+    "days": "{{n}} días",
+    "ownDefault": "Tu valor predeterminado (producto: {{n}} días)",
+    "inputLabel": "Días ({{min}}–{{max}})",
+    "reset": "Restablecer",
+    "resetAll": "Restablecer todo a {{n}} días",
+    "gateNote": "Se aplica a la recomendación del coach. La puerta de evaluación sigue comprobando con {{gate}} días.",
+    "source": {
+      "test": "Tu valor para este test",
+      "product_test": "Valor previsto para este test",
+      "default": "Tu valor predeterminado para todos los tests",
+      "product": "Valor predeterminado del producto"
+    }
+  },
+  "reaction": {
+    "device": "Dispositivo: {{device}}",
+    "sameDevice": "Solo son comparables las mediciones en este dispositivo: {{n}} de {{all}} hasta ahora.",
+    "start": "Iniciar test ({{p}} de práctica, {{n}} puntuados)",
+    "again": "Repetir",
+    "measuring": "Midiendo la frecuencia de refresco …",
+    "practice": "Práctica {{n}} de {{of}}",
+    "trial": "Intento {{n}} de {{of}}",
+    "box": "Casilla {{n}}",
+    "note": {
+      "early": "Demasiado pronto – salida en falso, el intento se repite.",
+      "wrong": "Casilla equivocada – cuenta como error.",
+      "slow": "Sin toque – intento omitido."
+    },
+    "aborted": "Interrumpido tras {{n}} salidas en falso seguidas – sin resultado.",
+    "result": "Mediana {{median}} ms, dispersión {{sd}} ms ({{valid}} de {{of}} válidos). Los valores están en el formulario; guarda como siempre.",
+    "tooFew": "Muy pocos intentos válidos ({{valid}} de {{of}}) – sin resultado. Inténtalo de nuevo.",
+    "discarded": "Descartados: {{early}} salidas en falso, {{fast}} por debajo de 100 ms, {{slow}} omitidos, {{wrong}} erróneos, {{out}} valores atípicos.",
+    "noNorms": "Los milisegundos en pantalla dependen del dispositivo (frecuencia de refresco, táctil). Por eso no hay valoración frente a normas ni comparación con otros dispositivos; más rápido o más lento solo por encima de tu propio error de medición."
+  },
+  "barPath": {
+    "eyebrow": "Entrenamiento",
+    "title": "Trayectoria de la barra",
+    "intro": "Trayectoria, repeticiones y velocidad de la barra a partir de un vídeo, analizadas en tu dispositivo. Se sigue el disco; su diámetro da la escala.",
+    "exercise": "Ejercicio: {{name}}",
+    "setup": {
+      "title": "Cómo grabar",
+      "side": "Colócate de lado, con el móvil a la altura de la barra y quieto (trípode o apoyado).",
+      "axis": "El eje de la barra apunta a la cámara: el disco se ve redondo, no ovalado.",
+      "plate": "El disco entero permanece en la imagen durante toda la serie.",
+      "fps": "Si puedes, graba a 60 fotogramas por segundo."
+    },
+    "privacy": "El vídeo se queda en tu dispositivo; no se sube ni se guarda. Solo puedes guardar los valores (botón de arriba), nunca el vídeo ni la trayectoria.",
+    "record": "Grabar",
+    "choose": "Elegir vídeo",
+    "loading": "Cargando vídeo …",
+    "unreadable": "El navegador no puede abrir este vídeo. Prueba con otra grabación.",
+    "tapTitle": "Tocar el disco (opcional)",
+    "tapHint": "Toca el centro del disco. Sin toque, KYDON busca el disco que se mueve.",
+    "tapSet": "Disco marcado.",
+    "tapClear": "Borrar marca",
+    "plate": "Diámetro del disco",
+    "plateNote": "Por defecto 45 cm (disco de competición), entre 20 y 60 cm. Da la escala de los valores absolutos.",
+    "analyze": "Analizar",
+    "analyzing": "Analizando … {{percent}} %",
+    "cancel": "Cancelar",
+    "again": "Otro vídeo",
+    "entry": "Medir la trayectoria de la barra",
+    "entrySub": "A partir de un vídeo grabado de lado",
+    "result": {
+      "path": "Trayectoria de la barra",
+      "reps": "Repeticiones",
+      "lossLabel": "Pérdida de velocidad en la serie",
+      "tempo": "Velocidad por repetición",
+      "estimate": "relativa a la más rápida · estimación",
+      "rep": "Rep. {{n}}",
+      "loss": "Pérdida de velocidad en la serie: −{{percent}} % (más rápida frente a la última repetición).",
+      "lossBand": "Error de medición ±{{band}} puntos porcentuales.",
+      "lossNoise": "La diferencia está dentro del error de medición (±{{band}} puntos porcentuales): no se aprecia pérdida de velocidad.",
+      "lossNone": "La pérdida de velocidad aparece a partir de dos repeticiones.",
+      "noCompare": "La comparación con otros días llegará cuando el método se haya comprobado con un dispositivo de medición."
+    },
+    "abs": {
+      "title": "Valores absolutos",
+      "unreviewed": "sin revisar",
+      "note": "Solo en la vista previa. No comprobado con un dispositivo de medición. La banda de error (±) procede de pruebas sintéticas con discos renderizados y es un límite inferior para vídeos reales.",
+      "rep": "Rep.",
+      "mean": "Media m/s",
+      "peak": "Pico m/s",
+      "travel": "Recorrido cm",
+      "lateral": "Lateral cm",
+      "meta": "{{fps}} fotogramas/s · disco {{px}} px · escala ±{{scale}} %"
+    },
+    "hint": {
+      "notFound": "No se ha encontrado ningún disco. Toca el disco en la primera imagen o graba más cerca.",
+      "fewDetections": "El disco no se veía en muchas imágenes (tapado, borroso o fuera de la imagen).",
+      "tilted": "El disco se ve ovalado: la cámara está en diagonal respecto a la barra. Lee los valores con cautela y graba exactamente de lado la próxima vez.",
+      "lowFps": "Por debajo de 50 fotogramas por segundo, el inicio y el final de cada repetición son imprecisos. Si puedes, graba a 60 fotogramas por segundo.",
+      "smallPlate": "El disco se ve pequeño. Acercarte hace la medición más precisa.",
+      "edge": "El disco toca el borde de la imagen. El disco entero debe quedar a la vista.",
+      "noReps": "No se ha detectado ninguna repetición (recorrido inferior a 15 cm o sin movimiento vertical).",
+      "tapMissed": "No había ningún disco donde tocaste; KYDON lo buscó por su cuenta.",
+      "dropped": "Se saltaron {{count}} fotogramas al leer."
+    }
+  },
+  "startSheet": {
+    "eyebrow": "Antes de empezar",
+    "close": "Cerrar sin empezar",
+    "onlyToday": "Solo vale para esta sesión; el plan no cambia.",
+    "sets": "Series",
+    "restS": "Descanso (s)",
+    "restKind": "Tipo de descanso",
+    "target": "Objetivo",
+    "mode": {
+      "pace": "Ritmo objetivo",
+      "seg": "Tiempo objetivo por tramo",
+      "dur": "Duración objetivo",
+      "dist": "Distancia objetivo"
+    },
+    "field": {
+      "pace": "Ritmo objetivo (min:s por km)",
+      "seg": "Tiempo objetivo por tramo (min:s)",
+      "dur": "Duración objetivo (minutos)",
+      "dist": "Distancia objetivo (km)"
+    },
+    "fromPlan": "Plan: {{pace}} /km",
+    "fromLast": "Última vez: {{pace}} /km",
+    "fromTest": "Según test: {{pace}} /km",
+    "testWhy": "Ritmo de competición en esta distancia, previsto a partir de {{test}} del {{day}}.",
+    "riegelGroup": "Exponente {{exp}} ({{group}}).",
+    "decimal": ",",
+    "riegel": {
+      "men": "hombres",
+      "women": "mujeres",
+      "men_over_40": "hombres de 40 o más",
+      "unknown": "sin sexo indicado, aproximación"
+    },
+    "unit": {
+      "watt": "Potencia objetivo (vatios)",
+      "split_500": "Tiempo objetivo por 500 m (min:s)",
+      "split_100": "Tiempo objetivo por 100 m (min:s)"
+    },
+    "sub": {
+      "watt": "Objetivo {{value}} W",
+      "split_500": "Objetivo {{value}} /500 m",
+      "split_100": "Objetivo {{value}} /100 m"
+    },
+    "go": "Empezar"
+  },
+  "motionLog": {
+    "title": "Análisis guardados",
+    "save": "Guardar resumen",
+    "saved": "Guardado",
+    "saveNote": "Solo se guardan los valores, con la fecha: ni vídeo, ni imagen, ni puntos del cuerpo o de la trayectoria. Cada entrada se marca como «no validado»; las entradas no se comparan entre sí.",
+    "unvalidated": "no validado",
+    "version": "Análisis {{version}}",
+    "delete": "Eliminar entrada",
+    "fps": "{{fps}} imágenes/s",
+    "gait": {
+      "cadence": "{{value}} ± {{band}} pasos/min",
+      "contact": "Contacto {{value}} ± {{band}} ms",
+      "strike": "Apoyo del pie {{value}} ± {{band}}°",
+      "step": "Paso {{value}} ± {{band}} m"
+    },
+    "bar": {
+      "reps": "Repeticiones: {{n}}",
+      "loss": "Pérdida de velocidad −{{percent}} % (±{{band}})",
+      "lossNoise": "Pérdida de velocidad dentro del error de medida (±{{band}})",
+      "velocity": "m/s, sin verificar: {{values}}"
+    }
+  },
+  "storeOwner": {
+    "title": "Estos datos no se transfieren",
+    "unknown": "En este dispositivo hay datos y no está claro a qué cuenta pertenecen. No se ha transferido nada y los datos se quedan aquí. Si son tuyos: expórtalos en el perfil y vuelve a importar allí el archivo. Después podrás confirmarlos.",
+    "claimable": "Estos datos se importaron de un archivo, o después de ti se inició sesión aquí con otra cuenta y puede haberse añadido algo. No se ha transferido nada. Revisa las entradas y confirma solo si todos los datos son tuyos o si puedes gestionarlos. La confirmación por sí sola no transfiere nada.",
+    "foreign": "Los datos de este dispositivo pertenecen a otra cuenta. Se quedan aquí y no pasan a la tuya. Solo puede sincronizarlos quien inicie sesión con la otra cuenta. Para tus propios datos, lo mejor es usar otro dispositivo. Vacía este solo cuando la otra persona haya iniciado sesión aquí y exportado sus datos en el perfil: al vaciarlo se pierden aquí.",
+    "team": "En este dispositivo siguen los datos de un equipo en el que ahora no trabajas. Se quedan aquí y no pasan a tu cuenta.",
+    "names": "Aquí hay: {{names}}",
+    "unnamed": "sin nombre",
+    "confirm": "Sí, son mis datos",
+    "nothingSent": "No se ha transferido nada."
+  },
+  "serverErase": {
+    "pending": "Aún no borrado en el servidor: {{count}}.",
+    "locked": "Para ello este dispositivo necesita tu frase. Desbloquea la segunda copia y KYDON borra por sí solo.",
+    "offline": "El servidor aún no lo ha confirmado. KYDON lo intenta de nuevo cuando abras esta sección.",
+    "blocked": "No es seguro que los datos de este dispositivo pertenezcan a tu cuenta. No se ha borrado nada en el servidor.",
+    "retry": "Intentar de nuevo",
+    "done": "Borrado en el servidor: {{count}}.",
+    "shares": "Se han eliminado las copias de estas categorías para entrenadores. Si quieres seguir compartiéndolas, compártelas de nuevo.",
+    "wipe": "Aún no borrado en el servidor: {{count}}. Sincroniza antes; si no, esas entradas se quedan allí.",
+    "person": "Con la próxima sincronización esta persona se borra también en el servidor, incluidos sus datos de salud. En un equipo solo puede hacerlo el titular.",
+    "syncPending": "Con la próxima sincronización se borran en el servidor: {{count}}.",
+    "goneTitle": "Borrado en otro dispositivo",
+    "goneBody": "Esta persona se borró en el servidor, pero aquí sigue. KYDON no ha vuelto a subir nada.",
+    "goneLast": "Es la única persona en este dispositivo. «Borrar todos los datos» la elimina.",
+    "goneKeep": "Conservar y volver a subir",
+    "goneDelete": "Borrar también aquí",
+    "offKeeps": "Al desactivarla termina la transferencia. Lo que ya está en el servidor se queda allí hasta que lo borres.",
+    "drop": "Borrar la copia del servidor",
+    "dropConfirm": "Se borran del servidor los perfiles, mediciones, diario, sesiones, decisiones, check-ins compartidos y comidas de tu cuenta. La sincronización se desactiva. En este dispositivo se queda todo. La segunda copia cifrada de tus datos de salud se elimina en la sección de salud.",
+    "dropYes": "Eliminar del servidor",
+    "dropDone": "La copia del servidor está borrada.",
+    "dropTeam": "No es posible mientras un equipo trabaje con estos datos.",
+    "dropFailed": "No ha funcionado. Inténtalo de nuevo.",
+    "unsupported": "El servidor aún no puede borrar entradas de salud una a una. Nada de esto se ha borrado en el servidor. KYDON lo hará en cuanto sea posible.",
+    "refused": "No aceptado: {{names}}. El servidor ha rechazado el cambio. Allí todo queda como estaba; tu cambio se queda en este dispositivo.",
+    "unclear": "KYDON se ha detenido: puede que el servidor tenga, con el mismo identificador, los datos de salud de otra persona. Hasta que esté claro, no se transmite ni se borra nada de esta persona. Si es la misma persona, escribe el mismo nombre en ambos dispositivos, sincroniza en el perfil y responde allí a la pregunta. Si es otra, añade a la persona aquí como nuevo atleta.",
+    "unsaved": "Detenido: los datos de este dispositivo aún no están en tu cuenta y el cambio al equipo los sustituiría. Sal del equipo, sincroniza y vuelve a unirte. O exporta tus datos y bórralos después aquí.",
+    "otherPerson": "Atención: con este identificador puede haber otra persona en el servidor. Sube los datos solo si es la misma: su perfil en el servidor se sustituye, y el diario y las sesiones de ambos lados se unen. Si es otra, no subas nada y añade a la persona aquí como nuevo atleta."
   }
 }

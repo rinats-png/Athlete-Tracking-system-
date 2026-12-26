@@ -1,13 +1,15 @@
 # CLAUDE.md
 
 KYDON — Leistungsdiagnostik als PWA für Athleten und Trainer.
-Local-first (React 19, Vite, Tailwind 4, localStorage) mit Supabase-Backend.
+Gerät zuerst (React 19, Vite, Tailwind 4, localStorage), Konto Pflicht,
+automatischer Abgleich mit Supabase (im Profil abschaltbar).
 
 Antworte dem Nutzer auf **Deutsch**. Code-Kommentare und Doku sind ebenfalls
 Deutsch, im Stil der umgebenden Dateien.
 
 ## Zuerst lesen
 
+- **[docs/offen.md](docs/offen.md)** — was noch offen ist und was auf wen wartet. Am Anfang jeder Sitzung lesen; am Ende jeder Antwort dem Nutzer die offenen Punkte kurz nennen und die Datei nachführen.
 - **[docs/architecture.md](docs/architecture.md)** — verbindlich, besonders:
   - §16 Zuständigkeiten: jede Aufgabe hat genau einen Ort
   - §17 Grenzen: was darf was importieren / aufrufen

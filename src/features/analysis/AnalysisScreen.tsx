@@ -84,7 +84,7 @@ export function AnalysisDeepDive() {
         <CoveragePanel coverage={coverage} />
 
         <Panel>
-          <PanelHeader title={t('analysis.balance')} subtitle={t('analysis.balanceHint')} />
+          <PanelHeader title={t('analysis.balance')} note={t('analysis.balanceHint')} />
           <div className="px-4 py-4">
             {balance.balance == null ? (
               <p className="text-[13px] text-ink-secondary">{t('analysis.balanceTooFew')}</p>
@@ -199,20 +199,28 @@ export function AnalysisDeepDive() {
                           {formatDate(row.current.performedAt, locale)}
                         </span>
                       </td>
-                      <td className="px-4 py-2.5">
-                        <ChangeBadge value={row.changePercent} />
+                      <td className="px-4 py-2.5" data-testid={`analysis-change-${row.testSlug}`}>
                         {/* Ohne dieses Mass sähe eine Tagesschwankung genauso
-                            aus wie eine Entwicklung über ein Jahr. */}
+                            aus wie eine Entwicklung über ein Jahr. Farbe nur,
+                            wenn die Veränderung über dem Messfehler liegt;
+                            ohne bekannten Messfehler «keine Aussage» (Regel 7). */}
                         {(() => {
-                          const error = typicalErrorPercent(data.results, row.testSlug)
-                          if (error == null || row.changePercent == null) return null
-                          const belegt = Math.abs(row.changePercent) > error * DETECTION_FACTOR
+                          const error = typicalErrorPercent(data.results, row.testSlug, row.device)
+                          const belegt = error != null && row.changePercent != null && Math.abs(row.changePercent) > error * DETECTION_FACTOR
                           return (
-                            <span className="mt-0.5 block text-[11px] text-ink-muted">
-                              {t(belegt ? 'analysis.beyondNoise' : 'analysis.withinNoise', {
-                                error: formatNumber(error, locale, 1),
-                              })}
-                            </span>
+                            <>
+                              <ChangeBadge value={row.changePercent} proven={belegt} />
+                              {row.changePercent != null && (
+                                <span className="mt-0.5 block text-[11px] text-ink-muted" data-testid={`analysis-noise-${row.testSlug}`}>
+                                  {error == null
+                                    ? t('analysis.noVerdict')
+                                    : t(belegt ? 'analysis.beyondNoise' : 'analysis.withinNoise', {
+                                        error: formatNumber(error, locale, 1),
+                                      })}
+                                </span>
+                              )}
+                              {row.device && <span className="mt-0.5 block text-[11px] text-ink-muted" data-testid={`analysis-device-${row.testSlug}`}>{t('analysis.deviceOnly', { device: row.device })}</span>}
+                            </>
                           )
                         })()}
                       </td>
@@ -235,7 +243,7 @@ export function AnalysisDeepDive() {
       <Panel className="mt-4">
         <PanelHeader
           title={t('analysis.compareAssessments')}
-          subtitle={t('analysis.compareHint')}
+          note={t('analysis.compareHint')}
         />
         {completed.length < 2 ? (
           <p className="px-4 py-6 text-[14px] text-ink-secondary">{t('analysis.needTwoAssessments')}</p>
@@ -302,13 +310,24 @@ export function AnalysisDeepDive() {
                             ? formatResultValue(row.after, locale, data.profile.unitSystem)
                             : '—'}
                         </td>
-                        <td className="px-4 py-2.5">
+                        <td className="px-4 py-2.5" data-testid={`analysis-pair-${row.testSlug}`}>
                           {row.onlyIn ? (
                             <span className="text-[12px] text-ink-muted">
                               {t(`analysis.onlyIn.${row.onlyIn}`)}
                             </span>
+                          ) : row.otherDevice ? (
+                            <span className="text-[12px] text-ink-muted">{t('analysis.otherDevice')}</span>
                           ) : (
-                            <ChangeBadge value={row.changePercent} />
+                            <>
+                              <ChangeBadge value={row.changePercent} proven={row.verdict === 'better' || row.verdict === 'worse'} />
+                              {row.changePercent != null && (
+                                <span className="mt-0.5 block text-[11px] text-ink-muted">
+                                  {row.typicalErrorPercent == null
+                                    ? t('analysis.noVerdict')
+                                    : t(row.verdict === 'within_noise' ? 'analysis.withinNoise' : 'analysis.beyondNoise', { error: formatNumber(row.typicalErrorPercent, locale, 1) })}
+                                </span>
+                              )}
+                            </>
                           )}
                         </td>
                       </tr>
@@ -332,9 +351,10 @@ export function AnalysisDeepDive() {
  * Veränderung in Prozent.
  *
  * Richtung über Pfeil UND Vorzeichen, nicht über Farbe allein — sonst ist die
- * Aussage für rot-grün-blinde Leser weg.
+ * Aussage für rot-grün-blinde Leser weg. Farbe (besser/schlechter) nur, wenn
+ * die Veränderung über dem eigenen Messfehler liegt (`proven`).
  */
-function ChangeBadge({ value }: { value: number | null }) {
+function ChangeBadge({ value, proven }: { value: number | null; proven: boolean }) {
   const { t } = useTranslation()
   if (value == null) return <span className="text-[12px] text-ink-muted">—</span>
 
@@ -343,7 +363,7 @@ function ChangeBadge({ value }: { value: number | null }) {
     <span
       className={cn(
         'inline-flex items-center gap-1 text-[13px] tabular-nums',
-        value > 0.05 ? 'text-accent-text' : value < -0.05 ? 'text-critical' : 'text-ink-secondary',
+        !proven ? 'text-ink-secondary' : value > 0.05 ? 'text-accent-text' : value < -0.05 ? 'text-critical' : 'text-ink-secondary',
       )}
       title={t('analysis.changeHint')}
     >
@@ -371,7 +391,7 @@ function TrendBadge({
   }
 
   return (
-    <span className="text-[12px]">
+    <span className="text-[12px]" title={trend.label === 'unclear' ? t('analysis.trendUnclearHint') : undefined}>
       {t(`analysis.trendLabel.${trend.label}`)}
       <span className="block text-ink-muted">
         {t('analysis.trendBasis', {

@@ -393,7 +393,7 @@
       "reportPdf": "Printklar rapport",
       "requirementGap": "Hvilken akse der giver din disciplin mest",
       "seasonPlan": "Kontrolpunkter frem til konkurrencen",
-      "sync": "Synkronisering på tværs af enheder",
+      "sync": "Automatisk synkronisering: sikkerhedskopi og alle dine enheder",
       "targetStandards": "Målværdier for den konkrete optagelsesprøve",
       "unlimitedReports": "Rapporter uden loft",
       "whiteLabel": "Eget logo i rapporten",
@@ -444,7 +444,10 @@
           "licence": "Offentligt ejendom (værk af en amerikansk føderal myndighed); kildeangivelse ønskes.",
           "quality": "Analyserede værdier med datastand pr. post. Baseret på det amerikanske marked — uden betydning for råvarer, ikke for forarbejdede fødevarer."
         }
-      }
+      },
+      "openSource": "Open source-komponenter",
+      "openSourceIntro": "Kode og data fra andre projekter, som KYDON bruger, med deres licenser.",
+      "openSourceLink": "Vis meddelelser og licenstekster"
     },
     "privacy": {
       "title": "Privatliv"
@@ -521,7 +524,7 @@
       "thin_data": "Tynde data",
       "no_assessment": "Ingen måling endnu"
     },
-    "method": "Tendensen er en flertalsafgørelse på tværs af de tests, hvor en overhovedet kan beregnes — bevidst ikke et gennemsnit af hældninger, fordi procent pr. 30 dage ikke meningsfuldt kan midles på tværs af forskellige tests. “Kræver opmærksomhed” er ikke en bedømmelse af personen, men en henvisning til en af de nævnte årsager.",
+    "method": "Tendensen er en flertalsafgørelse på tværs af de tests, hvor en overhovedet kan beregnes — bevidst ikke et gennemsnit af hældninger, fordi procent pr. 30 dage ikke meningsfuldt kan midles på tværs af forskellige tests. “Kræver opmærksomhed” er ikke en bedømmelse af personen, men en henvisning til en af de nævnte årsager. En test tæller kun, hvis ændringen er større end den egen målefejl.",
     "emptyTitle": "Ingen atleter endnu",
     "emptyBody": "Tilføj den første person under “Atleter, du træner” i din profil.",
     "soloTitle": "Trænertilstand er slået fra",
@@ -604,7 +607,7 @@
     "deleteHint_other": "“{{name}}” slettes permanent sammen med {{count}} målinger. Det kan ikke fortrydes. Brug arkivet for at skjule nogen uden at miste data.",
     "deleteConfirm": "Slet permanent",
     "meta": "{{results}} målinger · {{assessments}} testrunder · siden {{since}}",
-    "privacyNote": "KYDON gemmer kun det, du indtaster om en trænet atlet. Ingen konto, e-mailadresse eller invitation er nødvendig. Alt bliver på denne enhed.",
+    "privacyNote": "KYDON gemmer kun det om en tilknyttet atlet, som du selv indtaster. Atleten behøver hverken konto, e-mailadresse eller invitation. Med din konto sikkerhedskopieres det automatisk på servere i EU; databehandleraftalen gælder.",
     "handover": "Overdragelse",
     "handoverHint": "En atlet skifter klub eller træner: historikken tilhører atleten, ikke denne enhed. Filen indeholder kun denne ene atlet — uden din branding og uden de andre.",
     "handoverExport": "Eksportér atlet",
@@ -637,17 +640,17 @@
     "data": "Dine data",
     "recovered": "Disse data kom tilbage fra enhedens anden kopi, gemt den {{date}}. Browseren havde ryddet hovedlageret.",
     "backupDue": {
-      "never_exported": "Du har {{count}} målinger og har aldrig eksporteret. Dataene ligger kun på denne enhed — en eksport gør dem til dine uden den.",
+      "never_exported": "Du har {{count}} målinger og har aldrig eksporteret. Synkroniseringen sikrer dem på din konto; en eksport er din egen kopi, uafhængig af enhed og konto.",
       "many_new_results": "{{count}} målinger er kommet til siden seneste eksport. En ny eksport kræver ét klik.",
       "long_ago": "Seneste eksport var for {{days}} dage siden, og {{count}} målinger er kommet til siden."
     },
-    "privacy": "Dine målinger ligger i denne browser. De sendes kun, hvis du slår synkronisering til. Rydning af browserdata fjerner den lokale journal — eksporten eller synkroniseringen beskytter mod det.",
+    "privacy": "Dine målinger ligger først på denne enhed og sikkerhedskopieres automatisk på servere i EU med din konto. Slår du synkroniseringen fra, er eksporten din eneste sikkerhedskopi.",
     "export": "Eksportér",
     "import": "Importér",
     "importFailed": "Filen kunne ikke læses.",
     "loadDemo": "Indlæs demodata",
     "reset": "Slet alle data",
-    "resetConfirm": "Vil du virkelig slette alt?",
+    "resetConfirm": "Vil du virkelig slette alt? Det tømmer kun denne enhed. Det, der ligger på serveren, bliver der og kommer tilbage med “Synkronisér nu”; det, du har slettet enkeltvis, gør ikke. Kopien på serveren sletter du under “Synkronisering”.",
     "resetYes": "Ja, slet",
     "importError": {
       "invalid_json": "Filen er ikke gyldig JSON. Vælg venligst den uændrede eksportfil.",
@@ -752,6 +755,16 @@
       "hint": "Valgfrit: hvor mange sessioner og hvor meget belastning du planlægger pr. uge. Du bestemmer, KYDON foreslår intet.",
       "sessions": "Mål sessioner",
       "load": "Mål belastning"
+    },
+    "training": {
+      "title": "Træning",
+      "startCard": "Start med kortet",
+      "startCardHint": "Til trænere, tablet eller kiosk: styrke og ure åbner i kortet i stedet for fuld skærm.",
+      "voiceKind": "Stemme til meddelelser",
+      "voiceF": "Kvindestemme",
+      "voiceM": "Mandsstemme",
+      "voiceSystem": "Enhedens stemme",
+      "voiceHint": "Kvinde- og mandsstemmen er indbygget i appen og lyder ens på alle enheder. Det, de ikke dækker, læses op af enhedens stemme."
     }
   },
   "assessments": {
@@ -933,12 +946,14 @@
     "overDays_other": "over {{count}} dage",
     "trendLabel": {
       "improving": "I fremgang",
-      "stable": "Stabil",
+      "stable": "Ingen klar ændring",
       "declining": "Faldende",
+      "unclear": "Uklart",
       "insufficient_one": "{{count}} måling",
       "insufficient_other": "{{count}} målinger"
     },
     "trendInsufficientHint": "En regressionslinje beregnes fra tre målinger. To punkter giver altid en perfekt linje — det er ikke en tendens.",
+    "trendUnclearHint": "Målefejlen for denne test kendes endnu ikke — den kan estimeres fra fire målinger. Indtil da siger KYDON hverken „i fremgang“ eller „faldende“.",
     "trendBasis": "{{points}} målinger, {{days}} dage, R² {{r2}}",
     "compareAssessments": "Sammenlign to sessioner",
     "compareHint": "Kun afsluttede sessioner. Tests, der kun findes i den ene af de to, markeres frem for at udelades.",
@@ -951,7 +966,10 @@
       "after": "kun målt efter"
     },
     "beyondNoise": "ud over din variation på {{error}} %",
-    "withinNoise": "inden for din variation på {{error}} %"
+    "withinNoise": "inden for din variation på {{error}} %",
+    "noVerdict": "intet udsagn – målefejl endnu ukendt",
+    "deviceOnly": "kun målinger på {{device}}",
+    "otherDevice": "anden enhed – ikke sammenlignelig"
   },
   "result": {
     "eyebrow": "Evaluering",
@@ -995,7 +1013,7 @@
     "photoRemove": "Fjern dokumentation",
     "photoAlt": "Dokumentation af målingen",
     "photoAdded": "tilføjet den {{date}}",
-    "photoHint": "Ét billede pr. resultat — timerdisplayet, vægtens aflæsning. Det formindskes og bliver på denne enhed; det sendes ikke og analyseres ikke.",
+    "photoHint": "Ét billede pr. resultat — tidtagningens display, vægtens visning. Det formindskes, gemmes med målingen og synkroniseres med den. Det analyseres ikke.",
     "photoError": {
       "not_an_image": "Det er ikke en billedfil.",
       "unreadable": "Billedet kunne ikke læses.",
@@ -1013,8 +1031,8 @@
   "reminders": {
     "eyebrow": "Historik",
     "title": "Påmindelser",
-    "intro": "Appen ved, hvornår du sidst målte, og beregner på din enhed, hvad der er tid til. Påmindelser er slået fra, indtil du slår dem til – med en konto også via push.",
-    "noPush": "Påmindelsen vises i appen, når du åbner den. Med en konto kan du også slå push til: så giver KYDON besked, selv når appen er lukket. Serveren får kun datoen for den næste måling at vide. Uden konto er kalenderfilen stadig den pålidelige vej.",
+    "intro": "Appen ved, hvornår du sidst målte, og beregner forfaldet på din enhed. Påmindelser er slået fra, indtil du slår dem til — også som push, hvis du vil.",
+    "noPush": "Påmindelsen vises i appen, når du åbner den. Du kan også slå push til: så melder KYDON sig, selv når appen er lukket. Serveren får kun datoen for næste forfald at vide. Kalenderfilen er stadig den mest pålidelige vej.",
     "enable": "Slå påmindelser til",
     "enabled": "Påmindelser er slået til",
     "disabled": "Påmindelser er slået fra",
@@ -1030,7 +1048,7 @@
     "dueOn": "forfalder den {{date}}",
     "default": "Standard",
     "calendar": "Download kalenderfil",
-    "calendarHint": "Én heldagsbegivenhed pr. forfalden gentest, med alarm tre dage før. Virker i enhver kalender, offline og uden konto — det er den pålidelige vej.",
+    "calendarHint": "Én heldagsbegivenhed pr. forfalden genmåling med alarm tre dage før. Virker i enhver kalender og offline — det er den pålidelige vej.",
     "calendarEmpty": "Ingen gentest forfalder endnu. Så snart en test bør gentages, ligger filen klar her.",
     "notify": "Tillad systemnotifikationer",
     "notifyOn": "Systemnotifikationer er tilladt",
@@ -1132,14 +1150,14 @@
     "consent": {
       "title": "Samtykke",
       "subtitle": "Version {{version}}",
-      "intro": "For hver kategori enkeltvis, aldrig samlet. Uden flueben er kategorien der ikke — den er ikke nedtonet. Du kan tilbagekalde hver enkelt; tilbagekaldelsen sletter kategoriens poster med det samme.",
+      "intro": "For hver kategori enkeltvis, aldrig samlet. Uden flueben er kategorien der ikke — den er ikke nedtonet. Du kan tilbagekalde hver enkelt. Tilbagekaldelsen afslutter brugen af kategorien og sletter dens poster: på denne enhed med det samme, i din andenkopi på serveren, så snart der er forbindelse og frase.",
       "granted": "Givet den {{date}}",
       "missing": "Ikke givet",
-      "withdrawn": "Tilbagekaldt — posterne blev slettet",
+      "withdrawn": "Tilbagekaldt. Nye poster i denne kategori bliver hverken gemt eller overført.",
       "outdated": "Teksten er ændret. Samtyk venligst igen.",
       "grant": "Samtyk",
       "withdraw": "Tilbagekald",
-      "confirm": "Dermed slettes {{count}} poster i denne kategori endeligt. Eksporten forinden er din eneste kopi.",
+      "confirm": "Efter tilbagekaldelsen må KYDON ikke længere behandle denne kategori. {{count}} poster på denne enhed slettes med det samme. Derefter sletter KYDON dem også i din andenkopi på serveren og fjerner kopier af kategorien, som trænere kan se. Mangler forbindelsen eller frasen, sker det senere; indtil da står der en besked her. Vil du beholde posterne, så eksportér dem først.",
       "confirmYes": "Tilbagekald og slet",
       "local": "Disse data bliver på din enhed. De når kun frem til andenkopien totalsikret krypteret med din frase — uden frasen forlader intet af det denne enhed. Din eksport indeholder dem fuldstændigt."
     },
@@ -1340,9 +1358,17 @@
       "resetConfirm": "Der oprettes en ny frase, alt på denne enhed krypteres igen, og den gamle kopi erstattes. Data på andre enheder, som du ikke længere kan låse op, går tabt.",
       "resetYes": "Opret en ny frase",
       "drop": "Slet andenkopien",
-      "dropConfirm": "Den krypterede andenkopi fjernes helt fra serveren sammen med salt og kontrolværdi. Dine data på denne enhed røres ikke.",
+      "dropConfirm": "Den krypterede andenkopi slettes helt fra serveren sammen med salt, kontrolværdi og alle kopier til trænere. Samtidig tilbagekalder du den: Serveren tager ikke imod mere fra nogen enhed, før du opretter en ny nøgle. Dine data på denne enhed røres ikke.",
       "dropYes": "Slet fra serveren",
-      "failed": "Det lykkedes ikke. Prøv igen."
+      "failed": "Det lykkedes ikke. Prøv igen.",
+      "unknownStore": "Ikke muligt endnu: Det er uklart, om dataene på denne enhed hører til din konto. Intet er overført. Ovenfor står der, hvad du kan gøre.",
+      "team": "Denne enhed indeholder et holds data. Sundhedsoplysninger synkroniseres ikke her; intet er blevet overført.",
+      "foreign": "Dataene på denne enhed hører til en anden konto. Intet er overført.",
+      "withheld": "{{count}} poster uden gyldigt samtykke er blevet på denne enhed.",
+      "withdrawn": "Andenkopien er spærret på serveren. Læs beskeden ovenfor, og opret så nøglen igen.",
+      "withdrawnSince": "Du slettede og tilbagekaldte andenkopien den {{date}}. Siden da tager serveren ikke imod noget. Med en ny nøgle tillader du den igen.",
+      "lockedSince": "{{name}}: Personens andenkopi har været spærret på serveren siden {{date}}. Posterne bliver på denne enhed.",
+      "lockedSinceAll": "Andenkopien har været spærret på serveren siden {{date}}. Alle poster bliver på denne enhed."
     },
     "poses": {
       "frontRelaxed": "Forfra, afslappet",
@@ -1516,7 +1542,7 @@
     "carryQuestion": "Der ligger {{count}} atleter på denne enhed. Hvad skal der ske med dem?",
     "carryYes": "Overfør dem til teamet — så tilhører de teamet og tæller med i dets niveau.",
     "carryNo": "Behold dem på min egen konto — de forlader denne enhed og kommer tilbage, når jeg forlader teamet.",
-    "joinPrivacy": "Når du bliver medlem, slås synkronisering til: Teamets atleter ligger på serveren, og alle teamets trænere kan se dem. Forlader du teamet, bliver atleterne i teamet.",
+    "joinPrivacy": "Et team virker kun med synkronisering: er den slået fra, slår tilmeldingen den til igen. Teamets atleter ligger på serveren, og alle teamets trænere kan se dem. Forlader du teamet, bliver atleterne i teamet.",
     "joinButton": "Bliv medlem",
     "joined": "Du er nu med i teamet »{{name}}«.",
     "unnamed": "uden navn",
@@ -2161,7 +2187,7 @@
     "consent": {
       "title": "Samtykke til hjertedata",
       "agree": "Accepter",
-      "storage": "Slagrækken bliver på enheden og kasseres efter målingen. Kun de to resultater gemmes. Med konto og synkronisering ligger de også på din konto. Du kan altid slette dem.",
+      "storage": "Slagsekvensen bliver på enheden og kasseres efter målingen. Kun de to resultater gemmes; med synkronisering ligger de også på din konto. Du kan altid slette dem.",
       "body": "Puls og pulsvariabilitet er helbredsoplysninger (art. 9 GDPR). KYDON måler dem kun, hvis du giver samtykke her, og bruger dem kun til at vise dem for dig i historikken og i dagens kontekst."
     },
     "beats_other": "{{count}} slag",
@@ -2240,6 +2266,9 @@
     "title": "Nyt i KYDON:",
     "close": "Forstået",
     "items": {
+      "search": "Søg: luppen øverst finder sportsgrene, tests, pas, planer og øvelser, for eksempel »Norwegian 4×4«, »Cooper« eller »Judo«. Eller vælg, hvad du vil træne: udholdenhed, VO2max, styrke, styrkeudholdenhed, gribestyrke og mere. Et pas, du har fundet, starter du direkte.",
+      "sensitive": "Helbredsrelaterede oplysninger — søvn, stress, puls, kropsfedt, gener — synkroniserer KYDON nu kun med dit udtrykkelige samtykke. Uden bliver de på enheden. Du beslutter det i profilen under »Data«.",
+      "account": "Konto og synkronisering: KYDON synkroniserer nu af sig selv med din konto. Dine data er sikret på servere i EU og opdateret på alle dine enheder. Du kan slå det fra i profilen — først ser du, hvad der så ikke længere virker.",
       "design": "Nyt design: kort af matteret glas med niveauer, monotal til måleværdier og roligere overgange — lyst og mørkt.",
       "tests": "Testbibliotek efter protokol 1.0: 126 tests i 29 områder, hver med mål, opstilling, trin og vurdering.",
       "images": "Fotos af testopstillingerne i beskrivelserne i stedet for skitser.",
@@ -2258,6 +2287,115 @@
     "mealsLabel": "Kost",
     "mealsLink": "Måltider, dagsbehov og indtag i træninger",
     "nutritionLink": "Reglen for din disciplin, plan for træning og konkurrence, kosttilskud"
+  },
+  "gait": {
+    "eyebrow": "Træning",
+    "title": "Løbeanalyse",
+    "intro": "Skridtfrekvens, jordkontakt og fodisæt fra en video fra siden – analyseret på denne enhed.",
+    "privacy": "Videoen bliver på enheden og uploades aldrig. Du kan kun gemme nøgletallene (knappen nedenfor), aldrig videoen eller billeder.",
+    "again": "Ny video",
+    "cancel": "Annuller",
+    "recordButton": "Optag video",
+    "chooseButton": "Vælg video",
+    "fpsLabel": "billeder pr. sekund",
+    "entry": {
+      "title": "Løbeanalyse via video",
+      "sub": "Skridtfrekvens, jordkontakt, fodisæt – på enheden"
+    },
+    "record": {
+      "title": "Sådan lykkes optagelsen",
+      "side": "Film fra siden, løberetning på tværs af billedet",
+      "hip": "Kamera i hoftehøjde, hele kroppen med fødder i billedet",
+      "tripod": "Telefonen står fast (stativ eller lagt ned), kun én person i billedet",
+      "distance": "Løb højst ca. 4 m fra kameraet",
+      "length": "Løb jævnt i mindst {{seconds}} s; højst {{max}} s analyseres",
+      "fps": "Helst slowmotion med 120 eller 240 billeder/s",
+      "fpsWhy": "Kontakttid og fodisæt først fra {{fps}} billeder/s; derunder kun skridtfrekvensen."
+    },
+    "speed": {
+      "label": "Hastighed (valgfri)",
+      "why": "Fra løbebåndet eller uret (GPS). Kun med den kan skridtlængden beregnes; uden den udelades den."
+    },
+    "progress": {
+      "model": "Genkendelsen indlæses …",
+      "reading": "Videoen læses billede for billede …",
+      "band": "Fejlmargin beregnes …",
+      "onDevice": "Alt kører på denne enhed, også offline, når genkendelsen først er indlæst."
+    },
+    "error": {
+      "unreadable": "Videoen kunne ikke læses.",
+      "model": "Genkendelsen kunne ikke indlæses.",
+      "no_person": "Der blev ikke genkendt nogen person i videoen.",
+      "too_few_frames": "For få billeder med en genkendt person.",
+      "no_motion": "Ingen løbebevægelse genkendt.",
+      "too_few_contacts": "For få jordkontakter genkendt.",
+      "hint": "Fra siden, i hoftehøjde, hele kroppen i billedet og mindst 5 s løb hjælper mest."
+    },
+    "result": {
+      "title": "Resultat"
+    },
+    "cadence": {
+      "unit": "skridt/min",
+      "title": "Skridtfrekvens",
+      "sub": "Fejl ±{{band}}/min (95 %), fra {{n}} isæt med begge ben"
+    },
+    "contact": {
+      "title": "Kontakttid",
+      "sub": "Gennemsnit af {{n}} kontakter med benet nærmest kameraet, råværdi"
+    },
+    "strike": {
+      "title": "Fodisætsvinkel",
+      "sub": "pr. skridt ±{{step}}°, {{n}} skridt",
+      "between": "Grænseområde {{a}}/{{b}}",
+      "class": {
+        "forefoot": "Forfod",
+        "midfoot": "Mellemfod",
+        "rearfoot": "Hæl"
+      }
+    },
+    "step": {
+      "title": "Skridtlængde",
+      "sub": "fra hastighed og skridtfrekvens; hastighedens fejl kommer oveni"
+    },
+    "omit": {
+      "frame_rate": "Ikke vist: kræver mindst {{min}} billeder/s, denne video har {{fps}}.",
+      "seek_timing": "Ikke vist: denne browser giver ingen tidsstempler for billederne.",
+      "too_few_contacts": "Ikke vist: for få sikkert genkendte kontakter.",
+      "no_speed": "Kun med hastighed (løbebånd eller GPS) – indtast ovenfor."
+    },
+    "how": {
+      "open": "Sådan måles",
+      "title": "Sådan måles der",
+      "chain": "Genkendelsen finder 33 kropspunkter pr. billede. Isættene kommer fra hælen i forhold til bækkenet (Zeni 2008), skridtfrekvensen fra begge ben. Jordkontakt og afsæt kommer fra højden af hæl og fodspids over jorden, præcist mellem to billeder; fodisætsvinklen er fodlinjen ved isæt mod samme linje i flad stand (Altman & Davis 2012).",
+      "band": "Fejlmarginen kommer fra en kunstig prøve: samme beregning kører på en kunstig løber med denne videos billedfrekvens og støj, hvis sande værdier kendes. Vist er den afvigelse, som 95 % ligger under.",
+      "limits": "Det er en nedre grænse: genkendelsens fejl i forhold til et markørsystem kommer oveni, og kæden er endnu ikke afprøvet på rigtige videoer med referencemåling. Kun sideplanet kan måles, kun benet nærmest kameraet tæller. Ingen værdi her er en vurdering; klassen beskriver isættet, den siger ikke, hvad der ville være bedre.",
+      "sources": "Kilder: Zeni JA et al. (2008) Gait Posture 27:710–714. Altman AR, Davis IS (2012) Gait Posture 35:298–300 (klassegrænser −1,6° og 8,0°)."
+    },
+    "warn": {
+      "title": "Om optagelsen",
+      "short": "Kortere end 5 s: værdierne bygger på få skridt.",
+      "oblique": "Kameraet står skråt på løberetningen; vinkler bliver for små.",
+      "uncertain_legs": "Benet er usikkert genkendt i mange billeder (lys, tildækning, afstand).",
+      "feet_swapped": "Venstre og højre blev ofte genkendt byttet om og rettet.",
+      "seek_timing": "Tidsstempler kun anslået (søgetrin, 30 pr. sekund).",
+      "dropped_frames": "Der blev sprunget billeder over under læsningen."
+    },
+    "video": {
+      "title": "Video",
+      "fps": "Billedfrekvens",
+      "timingFrame": "fra billedernes tidsstempler",
+      "timingSeek": "anslået ud fra søgetrin",
+      "duration": "Analyseret",
+      "contacts": "Kontakter fundet / talt",
+      "contactsSub": "talt: benet nærmest kameraet, sikkert genkendt",
+      "near": "Ben nærmest kameraet",
+      "side": {
+        "L": "venstre",
+        "R": "højre"
+      },
+      "band": "Kunstig prøve",
+      "bandText": "{{runs}} kunstige løb med {{fps}} billeder/s og {{noise}} px støj; {{found}} af {{expected}} isæt fundet."
+    }
   },
   "runs": {
     "eyebrow": "Analyse",
@@ -2288,7 +2426,11 @@
     "source": {
       "strava": "Strava",
       "garmin": "Garmin Connect",
-      "other": "anden liste"
+      "other": "anden liste",
+      "fit": "FIT-fil fra uret",
+      "gpx": "GPX-fil",
+      "tcx": "TCX-fil",
+      "files": "urfiler"
     },
     "sport": {
       "run": "Løb",
@@ -2316,9 +2458,12 @@
     "import": {
       "title": "Importer aktiviteter",
       "why": "Filen læses kun på din enhed. Intet gemmes, før du bekræfter.",
-      "choose": "Vælg CSV-fil",
-      "formats": "Strava: activities.csv fra dataeksporten. Garmin Connect: aktiviteter som CSV. Andre lister med dato, type, distance og tid virker også.",
-      "unreadable": "Filen kunne ikke læses: fandt ingen aktiviteter med læsbar dato."
+      "choose": "Vælg fil",
+      "formats": "Urfiler: FIT, GPX eller TCX, også flere ad gangen. Lister: Strava activities.csv fra dataeksporten, Garmin Connect som CSV eller andre lister med dato, type, distance og tid.",
+      "unreadable": "Filen kunne ikke læses: fandt ingen aktiviteter med læsbar dato.",
+      "fileFailed": "{{name}}: {{reason}}",
+      "moreFailed_one": "… og {{count}} fil mere",
+      "moreFailed_other": "… og {{count}} filer mere"
     },
     "added_one": "1 ny træning importeret.",
     "added_other": "{{count}} nye træninger importeret.",
@@ -2536,6 +2681,15 @@
         "title": "Sko i brug",
         "text": "{{name}} har {{km}} km. Fra omkring 600 til 800 km kan det betale sig at tjekke stand."
       }
+    },
+    "fileError": {
+      "too_large": "for stor (højst 15 MB)",
+      "unknown_format": "ikke en FIT-, GPX- eller TCX-fil",
+      "corrupt": "beskadiget eller ufuldstændig",
+      "no_activity": "indeholder ingen aktivitet",
+      "no_time": "uden tidsstempler, varigheden kan ikke bestemmes",
+      "out_of_range": "usandsynligt starttidspunkt (før 2000 eller i fremtiden)",
+      "unsafe_xml": "indeholder erklæringer, der af sikkerhedshensyn ikke læses"
     }
   },
   "coachToday": {
@@ -2790,7 +2944,7 @@
     "saveNext": "Gem, næste atlet",
     "backToList": "Tilbage til listen",
     "rule": "Det bedste gyldige forsøg tæller. Ugyldige forsøg bliver gemt, men ikke vurderet.",
-    "offline": "Fungerer uden net. Alt bliver på denne enhed."
+    "offline": "Virker uden net. Der gemmes først på denne enhed og synkroniseres, så snart nettet er tilbage."
   },
   "ask": {
     "eyebrow": "Spørgsmål",
@@ -2897,7 +3051,8 @@
       "not_entitled": "Omformulering hører til Pro. Det faste svar bliver stående.",
       "limit_reached": "De 30 omformuleringer denne måned er brugt. Det faste svar bliver stående.",
       "rejected": "Teksten bestod ikke talkontrollen og vises ikke. Det faste svar bliver stående.",
-      "failed": "Det lykkedes ikke. Det faste svar bliver stående."
+      "failed": "Det lykkedes ikke. Det faste svar bliver stående.",
+      "no_consent": "Uden dit samtykke sendes intet til sprogmodellen. Det faste svar bliver stående."
     }
   },
   "weeklyReport": {
@@ -3022,7 +3177,7 @@
       "EXTRAPOLATED": "ekstrapoleret"
     },
     "review": {
-      "unreviewed": "Ukontrolleret",
+      "unreviewed": "Endnu ikke fagligt gennemgået",
       "reviewed": "Kontrolleret af {{name}} den {{date}}"
     },
     "limits": "Belægets grænser",
@@ -3162,11 +3317,21 @@
     "allDone": "Alle trin er gjort.",
     "minutes": "Varighed i minutter",
     "rpe": "Anstrengelse (RPE 1–10)",
-    "save": "Registrer session"
+    "save": "Registrer session",
+    "startTitle": "Start træning",
+    "startRunIntervals": "Start intervaller: {{reps}} × {{m}} m",
+    "startClockIntervals": "Start intervalur: {{rounds}} × {{s}} s",
+    "startRun": "Start løb",
+    "startClock": "Rundeur",
+    "fromWorkout": "Overført: {{min}} min og din anstrengelse. Tjek og registrér nedenfor.",
+    "fromWorkoutDist": "Overført: {{min}} min, {{km}} km og din anstrengelse. Tjek og registrér nedenfor.",
+    "startNote": "Bagefter kommer du tilbage hertil; passet registreres her, én gang.",
+    "goNext": "Videre: næste blok",
+    "goOn": "Fortsæt i fuld skærm"
   },
   "planHub": {
-    "eyebrow": "Træning",
-    "title": "Plan",
+    "eyebrow": "Plan",
+    "title": "Træning",
     "competition": "Mål: {{name}}",
     "competitionUnnamed": "din konkurrence",
     "empty": {
@@ -3243,7 +3408,7 @@
       "event": "Konkurrence"
     },
     "none": "Der er ingen skabelon til dette udvalg.",
-    "unreviewed": "Ugennemgået",
+    "unreviewed": "Endnu ikke fagligt gennemgået",
     "weeksTotal": "{{n}} uger",
     "family": {
       "combat_grappling": "Kampsport grappling",
@@ -3330,6 +3495,41 @@
       }
     }
   },
+  "calFeed": {
+    "title": "Abonner på kalender",
+    "intro": "Dine træningspas som abonnement i Apple-, Google- eller Outlook-kalenderen. Kun én vej: ændringer i KYDON kommer af sig selv, ændringer i kalenderen kommer ikke tilbage. Kalenderen henter selv igen med få timers mellemrum; Google kan bruge op til 24 timer.",
+    "secret": "Alle, der kender adressen, kan se dine træningspas. Del den ikke; «Forny adresse» gør den gamle ugyldig.",
+    "needAccount": "Abonnementet kræver en konto og forbindelse: dine træningspas ligger så på vores server, så din kalender kan hente dem. Plan og måling på enheden virker stadig offline.",
+    "offline": "Uden forbindelse kan abonnementet ikke slås til eller ændres.",
+    "titles": "Titel i kalenderen",
+    "titleNeutral": "Neutral: «Træning»",
+    "titleNamed": "Med passets navn",
+    "titlesNote": "Abonnementet indeholder kun dag, klokkeslæt, varighed og titel — ingen noter, ingen værdier, ingen helbredsdata.",
+    "neutralTitle": "Træning",
+    "enable": "Slå abonnement til",
+    "active": "Abonnement slået til",
+    "address": "Abonnementets adresse",
+    "open": "Åbn i kalender",
+    "copy": "Kopiér adresse",
+    "copied": "Adresse kopieret.",
+    "copyFailed": "Kopiering lykkedes ikke — markér adressen ovenfor og kopiér den.",
+    "googleHint": "Google Kalender: «Andre kalendere» → «Fra webadresse» og indsæt adressen.",
+    "lost": "Abonnementet er slået til, men denne enhed kender ikke adressen (anden enhed eller lager ryddet). «Forny adresse» laver en ny; den gamle bliver ugyldig.",
+    "updated": "Sidst sendt: {{time}}",
+    "renew": "Forny adresse",
+    "renewConfirm": "Lav en ny adresse? Den gamle holder straks op med at virke; du skal tilføje abonnementet igen i din kalender.",
+    "stop": "Afslut abonnement",
+    "stopConfirm": "Afslut abonnementet? Dine træningspas slettes fra serveren. Fjern den abonnerede kalender i din kalender-app.",
+    "cancel": "Annuller",
+    "err": {
+      "unavailable": "Ingen server sat op — abonnementet findes ikke her.",
+      "offline": "Det går ikke uden forbindelse lige nu.",
+      "not_signed_in": "Log venligst ind.",
+      "too_large": "Planen er for stor til abonnementet (over 512 KB).",
+      "missing": "Der er ikke længere et abonnement på serveren. Slå det til igen.",
+      "failed": "Det lykkedes ikke. Prøv igen senere."
+    }
+  },
   "cal": {
     "title": "Plankalender",
     "intro": "Dine pas med dato. Tryk eller træk og vælg en dag — flyt enkelte pas frit, også mellem uger.",
@@ -3364,7 +3564,8 @@
       "past": "Intet kan flyttes til fortiden.",
       "out_of_range": "Højst to uger efter blokkens afslutning.",
       "two_key": "Der er allerede et nøglepas den dag — appen accepterer ikke to samme dag.",
-      "unknown_occurrence": "Datoen blev ikke fundet."
+      "unknown_occurrence": "Datoen blev ikke fundet.",
+      "bad_time": "Dette klokkeslæt er ugyldigt."
     },
     "link": "Kalender",
     "movedFrom": "flyttet fra {{date}}",
@@ -3393,6 +3594,49 @@
       "event_close": "Tæt på konkurrencen — hårde pas lige før koster friskhed.",
       "crowded": "Der ligger allerede to pas den dag.",
       "outside_block": "Dagen ligger uden for blokken; ugetjek og rapport tæller stadig passet."
+    },
+    "ev": {
+      "competition": "Konkurrence",
+      "test_day": "Testdag",
+      "assessment": "Diagnostisk aftale",
+      "retest": "{{n}} gentest forfalden snart",
+      "retestOverdue": "{{n}} gentest overskredet"
+    },
+    "evNote": "Ved siden af træningspassene: konkurrence, testdage, diagnostiske aftaler og gentests, der skal tages.",
+    "time": {
+      "at": "kl. {{time}}",
+      "none": "hele dagen",
+      "clear": "Uden klokkeslæt",
+      "occurrence": "Tidspunkt for denne træning",
+      "pickTarget": "{{intent}}: vælg måldagen eller skift kun klokkeslættet."
+    },
+    "remind": {
+      "title": "Klokkeslæt og påmindelse",
+      "blockTime": "Standardtidspunkt for alle træninger",
+      "sessionTime": "Tidspunkt for denne træning",
+      "inheritAt": "Standard: kl. {{time}}",
+      "toggle": "Mind mig om på træningsdage",
+      "lead": "Varsel",
+      "lead0": "på tidspunktet",
+      "leadN": "{{n}} min. før",
+      "dayAt": "Træninger uden klokkeslæt: påmind kl.",
+      "viaPush": "Push er slået til: påmindelsen kommer også, når appen er lukket. Serveren kender kun tidspunkterne, ikke træningen eller indholdet.",
+      "viaLocal": "Push er slået fra: påmindelser vises kun, mens KYDON er åben. Slå push til for at blive mindet, når appen er lukket.",
+      "denied": "Notifikationer er blokeret i browseren. En påmindelse virker så kun via enhedens kalender (eksport med alarm).",
+      "unsupported": "Denne enhed kan ikke vise notifikationer fra browseren. Brug eksporten til kalenderen med alarm.",
+      "askPermission": "Tillad notifikationer",
+      "pushLink": "Indstil push",
+      "icsNote": "“Til kalender” medtager klokkeslæt og påmindelse. Eksporten er et øjebliksbillede: eksportér igen efter ændringer i KYDON. Ændringer i enhedens kalender kommer ikke tilbage til KYDON.",
+      "notifyTitle": "Træning i dag",
+      "notifyBody": "I dag er der planlagt en træning.",
+      "notifyBodyAt": "Træning kl. {{time}}."
+    },
+    "sync": {
+      "title": "Planen er ændret siden sidste eksport",
+      "note": "Din kalender viser stadig den gamle version. »Opdater kalender« henter en ny fil – åbn den bagefter (fx under Overførsler), ellers ændres intet i kalenderen. Eksisterende aftaler erstattes i stedet for at blive fordoblet; fjernede vises som aflyst.",
+      "update": "Opdater kalender",
+      "done": "Fil oprettet. Åbn den nu, så din kalender overtager aftalerne – ved en ny eksport erstatter den eksisterende aftaler i stedet for at fordoble dem.",
+      "cancelled": "Medtaget som aflyst: {{count}}."
     }
   },
   "own": {
@@ -3428,7 +3672,9 @@
       "unknown_session": "Sessionen blev ikke fundet.",
       "no_name": "Angiv et navn.",
       "too_many": "En session rummer højst ti dele.",
-      "bad_sets": "Sæt eller gentagelser er uden for området."
+      "bad_sets": "Sæt eller gentagelser er uden for området.",
+      "not_linkable": "Kun øvelser med sæt kan kobles.",
+      "no_letter": "Alle seks supersæt (A–F) er i brug."
     },
     "ex": {
       "search": "Søg eller skriv en øvelse",
@@ -3437,7 +3683,13 @@
       "reps": "Gentagelser",
       "load": "Belastning (tekst)",
       "add": "Tilføj øvelse"
-    }
+    },
+    "link": "Som supersæt med øvelsen før",
+    "unlink": "Fjern supersæt",
+    "rotation": "Rækkefølge i stedet for ugedage",
+    "rotationWhy": "Træning A, B, C … efter hinanden, uanset hvilken dag du træner. Den næste er altid den næste i rækken.",
+    "slot": "Træning {{letter}}",
+    "slotLabel": "Plads i rækken"
   },
   "gate": {
     "title": "Klar til et planforslag?",
@@ -3536,7 +3788,10 @@
     "unreadable": "Denne plan kan ikke læses. Den blev ikke taget imod.",
     "sharesTitle": "Deling med din træner",
     "sharesSub": "Hvad træneren må se af denne plan.",
-    "minor": "Du er under 18. Tag kun imod planen, hvis dine forældre har givet samtykke; din træner afklarer det med dem. Du kan ikke dele din puls."
+    "minor": "Du er under 18. Tag kun imod planen, hvis dine forældre har givet samtykke; din træner afklarer det med dem. Du kan ikke dele din puls.",
+    "shareDetails": "Flytninger og sæt: din træner ser, når du flytter en træning (dag, klokkeslæt), og de sæt, du registrerer",
+    "detailsNote": "Som standard slået til sammen med “Gennemført”. Slår du det fra, stopper fremtidige meldinger, og det, træneren allerede kunne se, slettes.",
+    "detailsFailed": "Planen er accepteret, men “Flytninger og sæt” kunne ikke slås fra. Slå det fra ved planen, når du er online igen."
   },
   "assign": {
     "off": "Tildel plan",
@@ -3567,7 +3822,13 @@
       "declined": "Afvist",
       "withdrawn": "Trukket tilbage"
     },
-    "consent": "Jeg bekræfter: atleten er myndig, eller jeg har samtykke fra de værger (bekræftet i appen eller indhentet skriftligt)."
+    "consent": "Jeg bekræfter: atleten er myndig, eller jeg har samtykke fra de værger (bekræftet i appen eller indhentet skriftligt).",
+    "sharesDetails": "Flytninger og sæt {{details}}.",
+    "plannedOn": "planlagt {{date}}",
+    "setsOf": "{{name}}: {{sets}}",
+    "moves": "Flyttede træninger",
+    "noMoves": "Ingen flytninger.",
+    "moveLine": "{{from}} → {{to}}"
   },
   "lib": {
     "save": "Gem som skabelon",
@@ -3594,7 +3855,6 @@
     "loading": "Biblioteket indlæses …",
     "notFound": "Ikke fundet",
     "notFoundBody": "Posten findes ikke i biblioteket.",
-    "germanOnly": "Indholdet i træningsbiblioteket findes indtil videre kun på tysk. Oversættelser følger efter den faglige gennemgang.",
     "unreviewed": "Endnu ikke fagligt gennemgået – testfase. Doseringerne stammer fra regler, som ingen gennemgang har godkendt endnu. Afstem med en træner ved tvivl.",
     "filter": {
       "pattern": "Bevægelsesmønster",
@@ -3967,12 +4227,923 @@
       "distanceM": "m"
     },
     "tick": "Sæt {{n}} færdigt",
-    "add": "Tilføj sæt"
+    "add": "Tilføj sæt",
+    "kind": {
+      "work": "Arbejdssæt",
+      "warmup": "Opvarmning",
+      "drop": "Dropsæt"
+    },
+    "kindShort": {
+      "warmup": "O",
+      "drop": "D"
+    },
+    "kindLabel": "Sættype",
+    "menu": "Sæt {{n}}: valg",
+    "copy": "Kopiér",
+    "delete": "Slet",
+    "deleted": "Sæt {{n}} slettet.",
+    "undo": "Fortryd",
+    "plates": {
+      "perSide": "Pr. side: {{plates}}",
+      "belowBar": "Lettere end stangen",
+      "barOnly": "Kun stangen",
+      "rest": "{{rest}} kg uden passende skive",
+      "bar": "Stang {{kg}} kg"
+    },
+    "progression": {
+      "title": "Forhåndsvisning · ikke gennemgået: tid til mere vægt?",
+      "why": "I dine seneste {{n}} træninger lå du i sidste sæt mindst {{over}} gentagelser over målet ({{target}}): {{reps}}. Hvor meget du øger, bestemmer du.",
+      "source": "2-for-2-reglen, NSCA (Haff & Triplett 2016). Endnu ikke fagligt gennemgået."
+    },
+    "superset": "Supersæt {{letter}}",
+    "gear": "Hvad har du her?",
+    "gearNone": "Intet valgt: alle erstatningsøvelser.",
+    "gearAll": "Alle erstatninger virker med dit udstyr.",
+    "gearHidden_one": "{{count}} erstatning skjult, udstyr mangler.",
+    "gearHidden_other": "{{count}} erstatninger skjult, udstyr mangler.",
+    "gearClear": "Ryd valg"
   },
   "fit": {
     "match": "Passer til {{sport}}",
     "supports": "Støtter {{sport}}",
     "other": "Andet fokus",
     "filter": "Til {{sport}}"
+  },
+  "look": {
+    "info": "Mere info",
+    "today": {
+      "label": "I dag i planen",
+      "go": "Kom i gang",
+      "toPlan": "Til planen",
+      "missed": "misset · indhente?",
+      "percentile": "Percentil {{score}}"
+    },
+    "hub": {
+      "catchUp": "indhent",
+      "exercises": "Øvelser",
+      "own": "Egen plan"
+    },
+    "player": {
+      "close": "Luk træningen"
+    },
+    "tests": {
+      "measured": "{{measured}} af {{total}} målt"
+    }
+  },
+  "start": {
+    "button": "Start træning",
+    "title": "Start træning",
+    "today": "I dag",
+    "missed": "Misset",
+    "upcoming": "De næste to uger",
+    "allDone": "Ingen åbne træninger i planen – alt er klaret.",
+    "countsHint": "Du kan også lave hver træning på en anden dag. Den bliver så krydset af for sin planlagte dato.",
+    "none": "Du har ingen aktiv plan. Du kan stadig træne – vælg en måde nedenfor.",
+    "free": "Uden plan",
+    "log": "Registrér noget",
+    "logSub": "Skriv en træning direkte i træningsloggen",
+    "catalog": "Fra kataloget",
+    "catalogSub": "En træning fra en færdig plan, uden at tage planen i brug",
+    "build": "Sæt selv sammen",
+    "buildSub": "Vælg øvelser, fastlæg sæt, gå i gang",
+    "countsFor": "Planlagt til {{date}} – tæller for den dato.",
+    "doNow": "Gør det nu"
+  },
+  "free": {
+    "eyebrow": "Fri træning",
+    "catalogTitle": "Træning fra kataloget",
+    "catalogIntro": "Vælg en plan og en træning fra den. Selve planen tages ikke i brug.",
+    "pickSession": "Vælg en træning",
+    "week": "Uge",
+    "items": "Dele: {{n}}",
+    "otherPlan": "Vælg en anden plan",
+    "buildTitle": "Egen træning",
+    "buildIntro": "Til i dag, uden plan. Den gemmes i træningsloggen.",
+    "name": "Træningens navn",
+    "search": "Søg øvelse",
+    "exercises": "Øvelser",
+    "empty": "Ingen øvelse endnu. Søg ovenfor og tryk på en.",
+    "sets": "Sæt",
+    "setsN": "{{n}} ×",
+    "fewer": "Et sæt mindre",
+    "more": "Et sæt mere",
+    "reps": "Gent./tid",
+    "remove": "Fjern øvelse",
+    "start": "Start træning",
+    "lost": "Der er ikke valgt nogen træning her. Vælg en under »Start træning«.",
+    "noSlot": "Fri træning: tæller som træning, men krydser ikke en dato af i planen.",
+    "save": "Gem i træningsloggen",
+    "defaultTitle": "Fri styrketræning"
+  },
+  "aiConsent": {
+    "title": "Samtykke: lad en sprogmodel formulere tekster",
+    "point": {
+      "what": "Hvad der sendes: kun fakta fra dette svar – faste nøgleord og tal, fx „ændring +3,2 %, tærskel 2,8 %“. Sprogmodellen formulerer en tekst ud fra dem. KYDON kontrollerer hvert tal og viser ellers det faste svar.",
+      "notSent": "Hvad der ikke sendes: dit navn, din e-mailadresse, noter, dagbog og anden fritekst, data fra sundhedslaget og id’er for din konto.",
+      "who": "Modtager: Anthropic (sprogmodellen Claude) som databehandler. Behandlingen kan finde sted i USA; overførslen bygger på standardkontraktbestemmelser. Udbyderen bruger ikke dataene til at træne sine modeller. KYDON gemmer hverken fakta eller tekst – kun hvor ofte du har brugt funktionen i måneden, og dette samtykke.",
+      "label": "Tekster fra sprogmodellen er markeret som sådan. Modellen omformulerer kun: den vurderer intet, stiller ingen diagnose og træffer ingen træningsbeslutning.",
+      "voluntary": "Frivilligt: uden samtykke fungerer KYDON fuldt ud – svarene vises da som faste tekster. Retsgrundlaget er dit samtykke (art. 6, stk. 1, litra a, GDPR)."
+    },
+    "withdraw": "Du kan til enhver tid trække dit samtykke tilbage i din profil under „Data“ med virkning for fremtiden.",
+    "more": "Mere i privatlivspolitikken",
+    "age": "Jeg er mindst 16 år.",
+    "accept": "Giv samtykke og formulér",
+    "decline": "Ikke nu",
+    "failed": "Samtykket kunne ikke gemmes. Det kræver forbindelse og en konto. Intet blev sendt.",
+    "settingTitle": "Tekster fra sprogmodellen",
+    "state": {
+      "granted": "Samtykke givet. Ved tryk sendes fakta til Anthropic for at blive formuleret.",
+      "withdrawn": "Trukket tilbage. Der sendes intet længere.",
+      "unset": "Intet samtykke. Der sendes intet."
+    },
+    "withdrawButton": "Træk samtykke tilbage",
+    "grantButton": "Giv samtykke …",
+    "withdrawnLocal": "På denne enhed gælder tilbagetrækningen straks. Serveren modtager den, så snart der er forbindelse."
+  },
+  "storage": {
+    "newerTitle": "Nyere KYDON-version fundet",
+    "reload": "Genindlæs appen",
+    "more_one": "… og én mere.",
+    "more_other": "… og {{count}} mere.",
+    "kept": "Alt andet er overført fuldt ud.",
+    "quarantined": "De ulæselige poster opbevares på denne enhed og er ikke slettet.",
+    "backup": "Der findes en sikkerhedskopi på denne enhed (fra {{date}}).",
+    "noBackup": "Der findes ingen sikkerhedskopi på denne enhed. Eksportér dine data regelmæssigt.",
+    "saveQuarantine": "Gem ulæselige poster som fil",
+    "kind": {
+      "results": "Resultater",
+      "assessments": "Testaftaler",
+      "biometrics": "Kropsværdier",
+      "observations": "Observationer",
+      "diary": "Dagbog",
+      "diaryFields": "Dagbogsfelter",
+      "activities": "Aktiviteter",
+      "workouts": "Træningslog",
+      "trainingBlocks": "Træningsblokke",
+      "planTemplates": "Planskabeloner",
+      "customExercises": "Egne øvelser",
+      "decisions": "Beslutninger",
+      "meals": "Måltider",
+      "nutrition": "Ernæring",
+      "health": "Sundhed",
+      "peakWeeks": "Peak week",
+      "notes": "Noter",
+      "consent": "Samtykke",
+      "focuses": "Fokusområder",
+      "audit": "Ændringslog",
+      "testDays": "Testdage",
+      "branding": "Branding",
+      "name": "Navn",
+      "athlete": "Atlet",
+      "store": "Data",
+      "other": "Andet"
+    }
+  },
+  "sync": {
+    "title": "Synkronisering med kontoen",
+    "hint": "Kører af sig selv: dine data som sikkerhedskopi på servere i EU og på hver enhed, hvor du er logget ind. Helbredsdata kommer aldrig med.",
+    "signedOut": "Dit login er udløbet. Log ind igen, så synkroniserer KYDON videre.",
+    "enable": "Slå synkronisering til igen",
+    "disable": "Slå synkronisering fra",
+    "now": "Synkronisér nu",
+    "working": "Synkroniserer …",
+    "last": "Senest synkroniseret: {{date}}",
+    "never": "Aldrig synkroniseret.",
+    "result": "{{pushed}} sendt, {{pulled}} hentet, {{series}} poster synkroniseret.",
+    "offline": "Ingen forbindelse. Synkroniseringen indhenter det, når du er online igen.",
+    "conflictTitle": "Afvigende tilstand",
+    "conflictBody": "Denne atlet blev ændret på en anden enhed. KYDON har intet overskrevet — begge tilstande er intakte. Gem først din eksport, og beslut derefter.",
+    "conflictKeepLocal": "Send denne journal",
+    "replacedSaveServer": "{{name}}, server: gem som fil ({{date}})",
+    "replacedSaveLocal": "{{name}}, denne enhed: gem som fil ({{date}})",
+    "replacedRemove": "Fjern",
+    "replacedRemoveYes": "Fjern virkelig",
+    "replacedLimit": "Der er allerede ti kopier. Gem en som fil og fjern den, så kan du fortsætte. Intet blev erstattet.",
+    "replacedHint": "En kopi fra denne enhed indeholder også sundhedsoplysningerne, på et hold også dem, der ikke blev overført. Ved indlæsning erstatter filen alle data på denne enhed.",
+    "replacedFull": "Enhedens lager er fuldt: Sikkerhedskopien kunne ikke oprettes. Intet blev erstattet.",
+    "conflictExplain": "Upload erstatter serverens tilstand, hentning erstatter tilstanden på denne enhed. Den erstattede tilstand sikres først på denne enhed og kan gemmes her som fil. Ved hentning bliver sundhedsoplysningerne på denne enhed; på et hold findes de bagefter kun i kopien.",
+    "whatLeaves": "Synkroniseres: målinger, profiloplysninger, noter, træningsprioriteter, planer samt dagbog, træningspas, beslutninger og måltider. Ikke med: din adgangskode, importerede løbeture og helbredsdata — de har deres egen krypterede vej. Helbredsrelaterede oplysninger (søvn, stress, puls, kropsfedt, gener) kun med dit udtrykkelige samtykke.",
+    "auto": "KYDON synkroniserer af sig selv: efter start, efter hver ændring og så snart nettet er tilbage.",
+    "paused": "Synkroniseringen har været slået fra siden {{date}}.",
+    "frozen": "Kopien på din konto er fra {{date}}; det, der er kommet til siden, findes kun på denne enhed og i eksporten.",
+    "frozenNever": "Der ligger endnu ingen kopi på din konto; alt findes kun på denne enhed og i eksporten.",
+    "offDialog": {
+      "eyebrow": "Slå synkronisering fra",
+      "title": "Hvad der så ikke længere virker",
+      "backup": "Ingen sikkerhedskopi længere. Hvis enheden mistes, eller browseren ryddes, er alt væk, der er kommet til siden, du slog det fra — medmindre du har eksporteret det.",
+      "devices": "Dine andre enheder får ingen nye værdier, og ændringer derfra kommer ikke frem hertil.",
+      "coach": "Din træner ser kun den senest synkroniserede tilstand. Nye målinger, check-ins og træningspas når ikke frem.",
+      "plans": "Planer og justeringer fra din træner kommer ikke længere frem til denne enhed.",
+      "server": "Kopien på din konto forbliver, som den er — den slettes ikke. Du kan fjerne den helt med »Slet konto permanent«.",
+      "local": "Måling fungerer som før, også uden net. Du kan altid slå synkroniseringen til igen; så indhentes det, der mangler.",
+      "confirm": "Slå fra alligevel",
+      "keep": "Behold synkronisering"
+    }
+  },
+  "sensitiveConsent": {
+    "title": "Synkronisér helbredsrelaterede oplysninger",
+    "intro": "Frivilligt. Nogle oplysninger kan være helbredsoplysninger. De synkroniseres kun med dit udtrykkelige samtykke:",
+    "introCoach": "Frivilligt. Nogle oplysninger om dine atleter kan være helbredsoplysninger. De synkroniseres kun, hvis du bekræfter, at atleterne har givet udtrykkeligt samtykke:",
+    "cat": {
+      "wellbeing": "Søvn, energi, stress og ømhed (dagbog, testdag)",
+      "heart": "Pulsvariabilitet, hvilepuls og puls under træningspas",
+      "body": "Kropsfedt, fedtfri masse og hvilestofskifte",
+      "complaints": "Mave-tarm-gener, smertemarkeringen for et træningspas og CK-værdien"
+    },
+    "without": "Uden samtykke bliver netop disse oplysninger på denne enhed — alt andet synkroniseres. En træner ser dem så ikke, og på en ny enhed mangler de.",
+    "healthLayer": "Laboratorieværdier, symptomer, cyklus og medicin hører ikke med: Helbredslaget har sit eget samtykke og er end-to-end-krypteret.",
+    "checkbox": {
+      "self": "Ja, jeg giver udtrykkeligt samtykke til, at disse oplysninger sikkerhedskopieres og synkroniseres med min konto på servere i EU (art. 9, stk. 2, litra a, GDPR).",
+      "coach": "Ja, disse oplysninger om mine atleter skal synkroniseres. Jeg bekræfter, at jeg har atleternes udtrykkelige samtykke — for mindreårige forældremyndighedens."
+    },
+    "age": "Jeg er mindst 16 år.",
+    "ageNeeded": "Bekræft din alder, eller fjern fluebenet igen.",
+    "withdraw": "Du kan til enhver tid trække samtykket tilbage i profilen under »Data«; næste synkronisering fjerner så oplysningerne fra serveren.",
+    "state": {
+      "granted": "Samtykke givet — disse oplysninger synkroniseres.",
+      "withdrawn": "Trukket tilbage — disse oplysninger bliver på denne enhed.",
+      "unset": "Intet samtykke — disse oplysninger bliver på denne enhed."
+    },
+    "pending": "Endnu ikke nået frem til serveren; næste synkronisering indhenter det.",
+    "ask": "Giv samtykke",
+    "grant": "Giv udtrykkeligt samtykke",
+    "grantCoach": "Bekræft og synkronisér",
+    "withdrawButton": "Træk samtykke tilbage",
+    "cancel": "Annuller"
+  },
+  "workout": {
+    "running": "I gang · {{time}}",
+    "start": "Start",
+    "pause": "Pause",
+    "paused": "Sat på pause",
+    "resume": "Fortsæt",
+    "finish": "Afslut",
+    "save": "Gem",
+    "continue": "Træn videre",
+    "discard": "Kassér",
+    "discardConfirm": "Kassér helt",
+    "close": "Luk",
+    "minimize": "Forlad, træningen fortsætter",
+    "voice": "Talte meddelelser",
+    "bar": {
+      "running": "Træning i gang · {{time}}",
+      "paused": "Træning på pause · {{time}}",
+      "rest": "Pause {{time}}",
+      "back": "Tilbage"
+    },
+    "conflict": {
+      "title": "Er allerede i gang: {{title}}",
+      "body": "Fortsæt dér — eller kassér det og start forfra her.",
+      "continue": "Fortsæt dér",
+      "replace": "Kassér og start her"
+    },
+    "focus": {
+      "exercise": "Øvelse {{n}} af {{of}}",
+      "set": "Sæt {{n}} af {{of}}",
+      "target": "Mål {{target}}",
+      "last": "Sidste gang: {{value}}",
+      "less": "Mindre {{field}}",
+      "more": "Mere {{field}}",
+      "done": "Sæt færdigt",
+      "allDone": "Alle sæt er registreret. Afslut nedenfor.",
+      "adjust": "Ændr {{field}} med − og +"
+    },
+    "rest": {
+      "title": "Pause",
+      "of": "af {{total}}",
+      "next": "Næste",
+      "sound": "Lyd ved 3-2-1 og til sidst · også uden net",
+      "skip": "Spring pausen over"
+    },
+    "camera": {
+      "chip": "Kameraet tæller",
+      "title": "Kameraet tæller med",
+      "close": "Luk kameraet",
+      "onDevice": "Kun på enheden",
+      "loading": "Kamera og genkendelse indlæses …",
+      "denied": "Ingen adgang til kameraet.",
+      "unsupported": "Genkendelsen virker ikke på denne enhed.",
+      "fallback": "Tæl selv som vanligt, og skriv gentagelserne ind.",
+      "back": "Tilbage til sættet",
+      "setupTitle": "Opsæt kameraet",
+      "hint": {
+        "squat": "{{name}}: stil det fra siden, hele kroppen i billedet.",
+        "hinge": "{{name}}: stil det fra siden, hele kroppen i billedet.",
+        "push": "{{name}}: stil det fra siden, skulder, albue og hånd i billedet.",
+        "pull": "{{name}}: forfra eller fra siden, skulder, albue og hånd i billedet."
+      },
+      "check": {
+        "body": "Kroppen er synlig",
+        "light": "Nok lys",
+        "still": "Telefonen står stille",
+        "view": "Rigtig vinkel"
+      },
+      "ok": "opfyldt",
+      "waiting": "ikke endnu",
+      "privacy": "Genkendelsen kører kun på din enhed. Intet billede og ingen video forlader telefonen eller gemmes — kun tallene gemmes.",
+      "ofTarget": "af {{target}} gent.",
+      "tempo": "Tempo pr. gentagelse · relativt",
+      "estimate": "Skøn",
+      "loss": "Tempotab i sættet indtil nu −{{percent}} %. En sammenligning med andre dage kommer først, når din målefejl er kendt.",
+      "lossNone": "Tempoet vises fra anden gentagelse.",
+      "startTitle": "Kameraet tæller",
+      "startIntro": "Vælg en øvelse. Telefonen på gulvet, lav sættet — kameraet tæller gentagelserne.",
+      "pattern": {
+        "squat": "Squatmønster",
+        "hinge": "Hoftebøj",
+        "push": "Pres",
+        "pull": "Træk"
+      },
+      "setupHint": {
+        "side": "{{name}}: stil dig med siden til kameraet, hele kroppen i billedet.",
+        "front": "{{name}}: stil dig med ansigtet mod kameraet, hele kroppen i billedet."
+      },
+      "missing": "Ikke i billedet: {{parts}}",
+      "part": {
+        "nose": "Hoved",
+        "shoulder": "Skuldre",
+        "elbow": "Albuer",
+        "wrist": "Hænder",
+        "hip": "Hofte",
+        "knee": "Knæ",
+        "ankle": "Fødder"
+      },
+      "viewWrong": {
+        "side": "Kameraet ser dig ikke fra siden. Drej dig med siden til kameraet.",
+        "front": "Kameraet ser dig ikke forfra. Drej dig med ansigtet mod kameraet."
+      },
+      "viewUnclear": "Vinklen er ikke genkendt endnu — skuldre og hofte i billedet.",
+      "startAnyway": "Tæl uden flueben",
+      "viewLabel": {
+        "side": "film fra siden",
+        "front": "film forfra"
+      },
+      "ex": {
+        "sit_up": "Sit-up",
+        "crunch": "Crunch",
+        "jumping_jack": "Sprællemand"
+      },
+      "rom": "Bevægeudslag {{deg}}°",
+      "phases": "excentrisk {{ecc}} s · koncentrisk {{con}} s",
+      "phasesPlain": "ud {{a}} s · tilbage {{b}} s",
+      "lastRep": "Sidste gentagelse: {{text}}",
+      "tally": "{{feature}}: {{yes}} af {{of}} gent.",
+      "feature": {
+        "depthReached": "Hofte lavere end knæ",
+        "noseAboveWrists": "Næse over hænderne",
+        "wristsOverhead": "Hænder over hovedet",
+        "flight": "Fødder fri af gulvet"
+      },
+      "criterionTally": "{{criterion}}: nået i {{yes}} af {{of}} gent.",
+      "criterion": {
+        "ipf_squat_depth": "Dybde efter IPF-konkurrenceregel"
+      },
+      "unreviewed": "Regel ikke gennemgået · forhåndsvisning",
+      "say": {
+        "ready": "Klar. Jeg tæller med.",
+        "count": "{{count}}",
+        "target": "{{count}}. Mål nået.",
+        "criterion": {
+          "ipf_squat_depth": "{{count}}. Konkurrencedybde ikke nået."
+        }
+      }
+    },
+    "clock": {
+      "title": "Runder og intervaller",
+      "intro": "Et ur til kampsportsrunder, Tabata, EMOM, AMRAP og intervaller. Lyd, vibration og stemme — skærmen forbliver tændt.",
+      "presets": "Skabeloner",
+      "preset": {
+        "boxing": "Boksning 12 × 3:00",
+        "mma": "MMA 3 × 5:00",
+        "grappling": "Grappling 5 × 6:00",
+        "tabata": "Tabata",
+        "emom": "EMOM",
+        "amrap": "AMRAP",
+        "intervals": "Intervaller"
+      },
+      "work": "Arbejde (sek)",
+      "total": "Samlet tid (sek)",
+      "rest": "Pause (sek)",
+      "rounds": "Runder",
+      "warn": "Forvarsel (sek)",
+      "totalTime": "Samlet varighed: {{time}}",
+      "prep": "Snart går det løs",
+      "round": "Runde {{n}}",
+      "restPhase": "Pause",
+      "amrapLabel": "Så mange runder som muligt",
+      "amrapTap": "Runde klaret · {{n}}",
+      "done": "Klaret",
+      "lastSeconds": "Sidste {{count}} sekunder",
+      "elapsed": "I alt {{time}}",
+      "skip": "Næste",
+      "say": {
+        "round": "Runde {{n}}",
+        "go": "Nu",
+        "rest": "Pause",
+        "warn": "Sidste {{count}} sekunder",
+        "done": "Klaret",
+        "lastRound": "Sidste runde"
+      }
+    },
+    "punch": {
+      "enable": "Tæl slag (mikrofon, forhåndsvisning)",
+      "title": "Slag (mikrofon)",
+      "calibrate": "Prøve: slå ti gange — {{n}} af 10",
+      "denied": "Ingen adgang til mikrofonen.",
+      "estimate": "Skøn · forhåndsvisning, ikke valideret"
+    },
+    "run": {
+      "title": "Løb",
+      "intro": "Tid, distance, tempo og puls. Frit eller som intervaller efter distance.",
+      "mode": "Type løb",
+      "mode_free": "Frit",
+      "mode_intervals": "Intervaller",
+      "reps": "Gentagelser",
+      "workM": "Distance (m)",
+      "restS": "Joggepause (sek)",
+      "privacy": "Placeringen bruges kun, mens appen er åben, og kun på enheden. Distance, tid og omgange gemmes — intet spor og intet sted.",
+      "freeTitle": "Løb",
+      "intervalsTitle": "Intervaller {{reps}} × {{m}} m",
+      "gps_wait": "Placering …",
+      "gps_ok": "Placering god",
+      "gps_weak": "Placering upræcis",
+      "gps_off": "Ingen placering",
+      "freeLabel": "Løbetid",
+      "workLabel": "Interval {{n}} af {{of}}",
+      "restLabel": "Joggepause efter {{n}}",
+      "doneLabel": "Alle intervaller klaret",
+      "left": "{{m}} m tilbage",
+      "pace": "Tempo",
+      "distance": "Distance",
+      "total": "I alt",
+      "splitsN": "Omgange",
+      "lap": "Omgang",
+      "finishHint": "Sæt på pause først for at afslutte.",
+      "say": {
+        "work": "Interval {{n}}",
+        "rest": "Joggepause",
+        "last100": "Hundrede meter tilbage",
+        "done": "Alle intervaller klaret"
+      },
+      "targetSeg": "Mål {{time}} pr. stykke",
+      "targetPace": "Mål {{pace}} /km",
+      "toGoDist": "{{km}} km tilbage",
+      "restKind": {
+        "jog": "Jog",
+        "walk": "Gå",
+        "stand": "Stå"
+      },
+      "subSwitch": "Skift mellem tempo og distance",
+      "segDone": "Stykke færdigt (uden position)",
+      "segDoneShort": "Færdig"
+    },
+    "summary": {
+      "title": "Opsummering",
+      "lost": "Her er ingen træning. Gemte træninger finder du i dagbogen.",
+      "toTraining": "Til træningen",
+      "saved": "Gemt · {{date}}",
+      "duration": "Målt varighed",
+      "sets": "Sæt",
+      "distance": "Distance",
+      "pace": "Tempo",
+      "rounds": "Runder",
+      "hr": "Puls gns. / maks.",
+      "compare": "Sammenlignet med sidste gang",
+      "e1rm": "{{name}} · e1RM {{value}} kg",
+      "reps": "Gent.",
+      "first": "Første gang med denne øvelse — fra nu af er der en sammenligning.",
+      "unknown_one": "Sidste gang {{previous}}. Målefejl endnu ukendt: {{count}} pas mere til en vurdering.",
+      "unknown_other": "Sidste gang {{previous}}. Målefejl endnu ukendt: {{count}} pas mere til en vurdering.",
+      "v": {
+        "better": "Over din målefejl (fra {{detectable}} %), bedre.",
+        "worse": "Over din målefejl (fra {{detectable}} %), dårligere.",
+        "within_noise": "Inden for støjen, ingen påvist forskel (tærskel {{detectable}} %)."
+      },
+      "estimate": "e1RM er et skøn.",
+      "note": "Der sammenlignes med det seneste pas med samme øvelse. »Bedre« først, når ændringen ligger over dit eget udsving — det kræver mindst fire pas.",
+      "splits": "Delstrækninger",
+      "retest": "Næste retest:",
+      "retestIn_one": "om {{count}} dag",
+      "retestIn_other": "om {{count}} dage",
+      "view": "Se",
+      "done": "Færdig"
+    },
+    "fromPlan": "Fra din plan: {{text}}",
+    "forgotten": {
+      "title": "Glemt træning gemt: {{title}}",
+      "body": "Afsluttet efter 3 timer uden input og gemt i træningsloggen med {{min}} min (frem til sidste input), i dagbogen med »RPE ikke registreret«. Tilføj anstrengelsen i træningsloggen, så tæller træningen med i belastningen.",
+      "open": "Til træningsloggen",
+      "close": "Luk besked",
+      "note": "Gemt automatisk: afsluttet efter 3 timer uden input, tid til sidste input.",
+      "bodyPlanned": "Planlagt til mere end 3 timer: først afsluttet efter den planlagte varighed plus 1 time uden input og gemt i træningsloggen med {{min}} min – tiden op til den planlagte varighed er antaget, tjek den. Anstrengelsen mangler – tilføj den der, så tæller træningen med i belastningen.",
+      "notePlanned": "Gemt automatisk: planlagt {{min}} min, afsluttet efter den planlagte varighed plus 1 time uden input; tid op til den planlagte varighed antaget – tjek den."
+    },
+    "say": {
+      "restOver": "Pausen er slut"
+    }
+  },
+  "search": {
+    "eyebrow": "Søg",
+    "title": "Find det, du vil træne",
+    "intro": "Sportsgren, test, pas eller træningsmål: ét felt til det hele.",
+    "label": "Søgeord",
+    "placeholder": "Søg sportsgren, test, pas eller mål",
+    "focusLabel": "Hvad vil du træne?",
+    "hint": "Skriv et navn, for eksempel Norwegian 4×4, Cooper eller Judo, eller vælg et mål.",
+    "none": "Intet fundet. Prøv et andet ord eller et mål.",
+    "loadingSessions": "Passene indlæses …",
+    "count": "Resultater: {{count}}",
+    "showAll": "Vis alle {{count}}",
+    "measure": "Mål",
+    "sessionSub": "{{plan}} · uge {{week}}",
+    "sportSub": "Kernetests: {{count}}",
+    "kind": {
+      "session": "Pas",
+      "test": "Tests",
+      "sport": "Sportsgrene",
+      "plan": "Planer",
+      "exercise": "Øvelser"
+    },
+    "focus": {
+      "endurance": "Udholdenhed",
+      "vo2max": "VO2max",
+      "threshold": "Tærskel",
+      "max_strength": "Styrke",
+      "strength_endurance": "Styrkeudholdenhed",
+      "power": "Eksplosivitet",
+      "speed": "Hurtighed",
+      "agility": "Smidighed",
+      "grip": "Gribestyrke",
+      "core": "Core",
+      "hypertrophy": "Muskelopbygning",
+      "mobility": "Bevægelighed",
+      "conditioning": "Kondition"
+    },
+    "fit": {
+      "goals": "Mål: {{list}}",
+      "core": "{{sport}} måler dette i en kernetest ({{list}})",
+      "optional": "{{sport}} måler dette i en ekstra test ({{list}})",
+      "none": "{{sport}}: ingen test for dette i profilen"
+    }
+  },
+  "training": {
+    "import": {
+      "title": "Hent fra Strong eller Hevy",
+      "why": "Dine sæt fra en anden app. Filen læses kun på din enhed; intet gemmes, før du bekræfter.",
+      "choose": "Vælg CSV-eksport",
+      "formats": "Strong: Indstillinger → Eksportér data. Hevy: Profil → Indstillinger → Eksportér data (træninger).",
+      "unreadable": "Filen er ikke en eksport fra Strong eller Hevy, eller den indeholder ingen sæt med gentagelser.",
+      "source": {
+        "strong": "Strong",
+        "hevy": "Hevy"
+      },
+      "summary": "{{source}}: {{n}} træninger med {{sets}} sæt fra {{from}} til {{to}}",
+      "pounds": "Vægte i pund, omregnet til kilogram.",
+      "matched_one": "{{count}} øvelse koblet til en katalogøvelse",
+      "matched_other": "{{count}} øvelser koblet til katalogøvelser",
+      "unmatched_one": "{{count}} øvelse forbliver fri (navnet er ikke entydigt i kataloget)",
+      "unmatched_other": "{{count}} øvelser forbliver frie (navnet er ikke entydigt i kataloget)",
+      "noReps_one": "{{count}} sæt uden gentagelser, tid eller distance ikke overført.",
+      "noReps_other": "{{count}} sæt uden gentagelser, tid eller distance ikke overført.",
+      "invalid_one": "{{count}} række uden læsbar dato eller med umulige værdier sprunget over.",
+      "invalid_other": "{{count}} rækker uden læsbar dato eller med umulige værdier sprunget over.",
+      "trimmed_one": "{{count}} sæt eller øvelse over grænsen på 20 pr. træning fjernet.",
+      "trimmed_other": "{{count}} sæt eller øvelser over grænsen på 20 pr. træning fjernet.",
+      "added_one": "{{count}} træning hentet.",
+      "added_other": "{{count}} træninger hentet.",
+      "addedNone": "Intet nyt: alle træninger var der allerede."
+    },
+    "editor": {
+      "kind": "Sæt {{n}}: {{kind}} – skift sættype",
+      "modeLabel": "Sættype",
+      "mode": {
+        "reps": "Gent.",
+        "time": "Tid",
+        "distance": "Distance"
+      },
+      "seconds": "Sekunder",
+      "meters": "Meter"
+    },
+    "map": {
+      "front": "Forside",
+      "back": "Bagside",
+      "region_one": "{{name}}: {{count}} arbejdssæt denne uge",
+      "region_other": "{{name}}: {{count}} arbejdssæt denne uge",
+      "hint": "Tryk på et område for antallet.",
+      "less": "lidt",
+      "more": "meget",
+      "relative": "I forhold til din mest belastede muskel denne uge, ikke et mål."
+    }
+  },
+  "quickTimer": {
+    "title": "Timer",
+    "close": "Luk timer (kører videre)",
+    "countdown": "Nedtælling",
+    "stopwatch": "Stopur",
+    "done": "Tiden er gået",
+    "pause": "Pause",
+    "resume": "Fortsæt",
+    "stop": "Stop timer",
+    "toClock": "Rundeur: runder, Tabata, EMOM, AMRAP, intervaller"
+  },
+  "stage": {
+    "locked": "Låst – hold for at låse op",
+    "lock": "Lås skærmen",
+    "holdToFinish": "Afslut – hold nede",
+    "thenRest": "derefter {{time}} pause",
+    "thenWork": "derefter {{time}} arbejde",
+    "left": "{{time}} tilbage",
+    "round": "Omgang",
+    "rounds": "Omgange",
+    "punches": "Slag",
+    "total": "I alt",
+    "plus10": "10 sekunder mere",
+    "duration": "Varighed",
+    "lastSplit": "Omgang {{n}} · {{m}} m · {{time}} · {{pace}} /km",
+    "splitsN": "{{n}} omg.",
+    "toCard": "Tilbage til kortet",
+    "fullscreen": "Fuld skærm",
+    "nextExercise": "Næste: {{name}}",
+    "result": {
+      "title": "Indtast resultat",
+      "eyebrow": "Færdig · {{title}}",
+      "rounds": "Omgange",
+      "repsPerRound": "Gent. pr. omgang",
+      "extraReps": "Ekstra gent.",
+      "distanceM": "Distance",
+      "measured": "målt",
+      "optional": "valgfrit",
+      "note": "Note – hvordan gik det?",
+      "less": "{{field}} mindre",
+      "more": "{{field}} mere"
+    }
+  },
+  "ownAdapt": {
+    "mark": "Egne grænser, ingen kontrolleret regel. Trinnene ±10/20/30 er et ændringsønske fra produktkonceptet, ikke en studieregel. Pas fra en regel bliver inden for dens interval; egne pas inden for de grænser, du sætter – ellers højst ±30 % omkring den oprindeligt planlagte værdi (loft uden regel).",
+    "manualNote": "Procenten er et ønske, ikke en multiplikator: ±10 ændrer gentagelser med én, ±20 ét sæt, ±30 to sæt; intervaller ændrer gentagelserne, rene varighedspas minutterne. Kun for kommende datoer.",
+    "boundsTitle": "Egne grænser pr. position",
+    "boundsNote": "Står feltet tomt, gælder loftet uden regel (±{{pct}} % omkring den oprindelige værdi). Grænserne gemmes sammen med planen.",
+    "min": "min.",
+    "max": "maks.",
+    "none": "Ingen ændring mulig: {{n}} positioner er ved deres grænse, {{open}} har intet interval i deres regel.",
+    "preview": "{{n}} ændringer; {{limit}} positioner bliver, fordi de er ved deres grænse.",
+    "bound": {
+      "rule": "interval for reglen »{{rule}}« {{min}}–{{max}}, ikke kontrolleret",
+      "own": "egen grænse {{min}}–{{max}}, ingen kontrolleret regel",
+      "cap": "loft uden regel {{min}}–{{max}}"
+    },
+    "noRuleRange": "{{n}} positioner fra regler bliver, fordi deres regel ikke angiver et interval (ingen dosis uden regel)."
+  },
+  "coachRec": {
+    "title": "KYDON-coach: passende plan",
+    "subtitle": "Ud fra sportsgren, mål og fase, største målte hul, tid og udstyr",
+    "testsTitle": "Obligatoriske test i profilen ({{n}})",
+    "test": {
+      "ok": "for {{days}} dage siden (højst {{max}})",
+      "stale": "for gammel: {{days}} dage (højst {{max}})",
+      "missing": "ikke målt"
+    },
+    "maxAgeNote": "Højeste alder for en måling: {{days}} dage, kan sættes pr. test – en produktindstilling (som vurderingsporten), ikke en norm.",
+    "maxAgeOpen": "Indstil højeste alder",
+    "meta": "{{weeks}} uger · {{n}} pas pr. uge · {{level}}",
+    "why": "Hvorfor denne plan",
+    "notFitting": "Hvad der ikke passer",
+    "reason": {
+      "fit_match": "Bygget til din sportsgren (programkatalogets tildeling).",
+      "fit_supports": "Træner en evne, som din sportsgren kræver meget.",
+      "gap": "Sigter mod dit største målte hul: {{dimension}} (indplacering, ikke et løfte om effekt).",
+      "phase_event": "Passer til fasen før konkurrencen ({{weeks}} uger tilbage).",
+      "phase_base": "Passer til en opbygnings- eller grundfase (ingen konkurrence de næste 12 uger).",
+      "phase_other": "Beregnet til en anden fase end din nuværende.",
+      "too_long": "Varer {{weeks}} uger; konkurrencen er om {{left}}.",
+      "time_ok": "{{n}} pas pr. uge – du har angivet {{have}}.",
+      "time_over": "Kræver {{n}} pas pr. uge; du har angivet {{have}}.",
+      "gear_ok": "Alle øvelser kan laves med det udstyr, du har angivet her.",
+      "gear_missing": "Til {{n}} øvelser mangler udstyret her (erstatning mulig under træningen).",
+      "level_beginner": "Begynderplan – passer til under et års træningsalder.",
+      "level_high": "For øvede; du har angivet under et års træningsalder."
+    },
+    "reviewed": "Alle planens regler er fagligt kontrolleret.",
+    "unreviewed": "Ikke fagligt kontrolleret – testfase: {{n}} af {{total}} regler er endnu ikke kontrolleret (kun synlig i forhåndsvisning).",
+    "open": "Se plan",
+    "alternatives": "Andre passende planer",
+    "noAuto": "KYDON overtager intet af sig selv: en plan tages først i brug på dens side, med dit tryk.",
+    "status": {
+      "gate_closed": "KYDON anbefaler først en plan, når vurderingsporten er bestået.",
+      "tests_missing": "En anbefaling kræver, at hver obligatorisk test har en måling inden for sin højeste alder.",
+      "no_plan": "Biblioteket har endnu ingen passende plan til din sportsgren.",
+      "unreviewed_hidden": "Der findes passende planer, men deres regler er endnu ikke kontrolleret. De vises efter kontrollen."
+    }
+  },
+  "coachMaxAge": {
+    "title": "Højeste alder for målinger",
+    "intro": "Hvor gammel en måling højst må være, for at coachen bruger den. Det er en produktindstilling, ikke en norm. Tilladt: {{min}} til {{max}} dage. Indstillingen gælder for denne person og gemmes med vedkommendes data.",
+    "defaultTitle": "Standard",
+    "allTests": "Alle tests",
+    "perTestTitle": "Pr. obligatorisk test",
+    "otherTitle": "Andre tests med egen værdi",
+    "days": "{{n}} dage",
+    "ownDefault": "Din standard (produkt: {{n}} dage)",
+    "inputLabel": "Dage ({{min}}–{{max}})",
+    "reset": "Nulstil",
+    "resetAll": "Nulstil alt til {{n}} dage",
+    "gateNote": "Gælder for coachens anbefaling. Vurderingsporten tjekker fortsat med {{gate}} dage.",
+    "source": {
+      "test": "Din værdi for denne test",
+      "product_test": "Forvalg for denne test",
+      "default": "Din standard for alle tests",
+      "product": "Produktets standard"
+    }
+  },
+  "reaction": {
+    "device": "Enhed: {{device}}",
+    "sameDevice": "Kun målinger på denne enhed kan sammenlignes: {{n}} af {{all}} indtil nu.",
+    "start": "Start test ({{p}} øvelse, {{n}} tæller)",
+    "again": "Igen",
+    "measuring": "Opdateringshastighed måles …",
+    "practice": "Øvelse {{n}} af {{of}}",
+    "trial": "Forsøg {{n}} af {{of}}",
+    "box": "Felt {{n}}",
+    "note": {
+      "early": "For tidligt – tyvstart, forsøget starter forfra.",
+      "wrong": "Forkert felt – tæller som fejl.",
+      "slow": "Intet tryk – forsøg sprunget over."
+    },
+    "aborted": "Afbrudt efter {{n}} tyvstarter i træk – intet resultat.",
+    "result": "Median {{median}} ms, spredning {{sd}} ms ({{valid}} af {{of}} gyldige). Værdierne står i formularen; gem som sædvanligt.",
+    "tooFew": "For få gyldige forsøg ({{valid}} af {{of}}) – intet resultat. Prøv igen.",
+    "discarded": "Kasseret: {{early}} tyvstarter, {{fast}} under 100 ms, {{slow}} sprunget over, {{wrong}} forkerte, {{out}} afvigere.",
+    "noNorms": "Millisekunder på en skærm afhænger af enheden (opdateringshastighed, touch). Derfor ingen vurdering mod normer og ingen sammenligning med andre enheder; hurtigere eller langsommere kun ud over din egen målefejl."
+  },
+  "barPath": {
+    "eyebrow": "Træning",
+    "title": "Stangbane",
+    "intro": "Bane, gentagelser og tempo for vægtstangen fra en video – analyseret på din enhed. Vægtskiven følges; dens diameter giver målestokken.",
+    "exercise": "Øvelse: {{name}}",
+    "setup": {
+      "title": "Sådan filmer du",
+      "side": "Stil dig fra siden, telefonen i stanghøjde og i ro (stativ eller støttet).",
+      "axis": "Stangen peger mod kameraet – skiven ser rund ud, ikke oval.",
+      "plate": "Hele skiven bliver i billedet i hele sættet.",
+      "fps": "Film med 60 billeder i sekundet, hvis du kan."
+    },
+    "privacy": "Videoen bliver på din enhed og hverken uploades eller gemmes. Du kan kun gemme nøgletallene (knappen ovenfor), aldrig videoen eller banen.",
+    "record": "Optag",
+    "choose": "Vælg video",
+    "loading": "Indlæser video …",
+    "unreadable": "Browseren kan ikke åbne denne video. Prøv en anden optagelse.",
+    "tapTitle": "Tryk på skiven (valgfrit)",
+    "tapHint": "Tryk på midten af vægtskiven. Uden tryk leder KYDON efter den skive, der bevæger sig.",
+    "tapSet": "Skive markeret.",
+    "tapClear": "Slet markering",
+    "plate": "Skivediameter",
+    "plateNote": "Standard 45 cm (konkurrenceskive), tilladt 20–60 cm. Den giver målestokken for absolutte værdier.",
+    "analyze": "Analysér",
+    "analyzing": "Analyserer … {{percent}} %",
+    "cancel": "Annullér",
+    "again": "Anden video",
+    "entry": "Mål stangbanen",
+    "entrySub": "Fra en video filmet fra siden",
+    "result": {
+      "path": "Stangbane",
+      "reps": "Gentagelser",
+      "lossLabel": "Hastighedstab i sættet",
+      "tempo": "Tempo pr. gentagelse",
+      "estimate": "i forhold til den hurtigste · skøn",
+      "rep": "Gt. {{n}}",
+      "loss": "Hastighedstab i sættet: −{{percent}} % (hurtigste mod sidste gentagelse).",
+      "lossBand": "Målefejl ±{{band}} procentpoint.",
+      "lossNoise": "Forskellen ligger inden for målefejlen (±{{band}} procentpoint) – der ses intet hastighedstab.",
+      "lossNone": "Hastighedstabet vises fra to gentagelser.",
+      "noCompare": "En sammenligning med andre dage kommer først, når metoden er kontrolleret mod et måleinstrument."
+    },
+    "abs": {
+      "title": "Absolutte værdier",
+      "unreviewed": "ikke kontrolleret",
+      "note": "Kun i forhåndsvisningen. Ikke kontrolleret mod et måleinstrument. Fejlbåndet (±) stammer fra syntetiske test med renderede skiver og er en nedre grænse for rigtige videoer.",
+      "rep": "Gt.",
+      "mean": "Gns. m/s",
+      "peak": "Top m/s",
+      "travel": "Vej cm",
+      "lateral": "Sideværts cm",
+      "meta": "{{fps}} billeder/s · skive {{px}} px · målestok ±{{scale}} %"
+    },
+    "hint": {
+      "notFound": "Ingen skive fundet. Tryk på skiven i det første billede, eller film tættere på.",
+      "fewDetections": "Skiven kunne ikke ses i mange billeder (dækket, uskarp eller uden for billedet).",
+      "tilted": "Skiven ser oval ud: kameraet står skråt i forhold til stangen. Læs værdierne med forsigtighed, og film præcis fra siden næste gang.",
+      "lowFps": "Under 50 billeder i sekundet bliver start og slut på hver gentagelse upræcise. Film med 60 billeder i sekundet, hvis du kan.",
+      "smallPlate": "Skiven er lille i billedet. Går du tættere på, bliver målingen mere præcis.",
+      "edge": "Skiven rører billedkanten. Hele skiven bør blive i billedet.",
+      "noReps": "Ingen gentagelse fundet (vej under 15 cm eller ingen lodret bevægelse).",
+      "tapMissed": "Der var ingen skive, hvor du trykkede; KYDON har selv søgt.",
+      "dropped": "{{count}} billeder blev sprunget over under læsningen."
+    }
+  },
+  "startSheet": {
+    "eyebrow": "Før start",
+    "close": "Luk uden at starte",
+    "onlyToday": "Gælder kun denne træning; planen forbliver uændret.",
+    "sets": "Sæt",
+    "restS": "Pause (sek.)",
+    "restKind": "Type pause",
+    "target": "Mål",
+    "mode": {
+      "pace": "Måltempo",
+      "seg": "Måltid pr. stykke",
+      "dur": "Målvarighed",
+      "dist": "Måldistance"
+    },
+    "field": {
+      "pace": "Måltempo (min:s pr. km)",
+      "seg": "Måltid pr. stykke (min:s)",
+      "dur": "Målvarighed (minutter)",
+      "dist": "Måldistance (km)"
+    },
+    "fromPlan": "Plan: {{pace}} /km",
+    "fromLast": "Sidste gang: {{pace}} /km",
+    "fromTest": "Fra test: {{pace}} /km",
+    "testWhy": "Konkurrencetempo over denne distance, forudsagt ud fra {{test}} den {{day}}.",
+    "riegelGroup": "Eksponent {{exp}} ({{group}}).",
+    "decimal": ",",
+    "riegel": {
+      "men": "mænd",
+      "women": "kvinder",
+      "men_over_40": "mænd 40+",
+      "unknown": "køn ikke angivet, tilnærmelse"
+    },
+    "unit": {
+      "watt": "Måleffekt (watt)",
+      "split_500": "Måltid pr. 500 m (min:s)",
+      "split_100": "Måltid pr. 100 m (min:s)"
+    },
+    "sub": {
+      "watt": "Mål {{value}} W",
+      "split_500": "Mål {{value}} /500 m",
+      "split_100": "Mål {{value}} /100 m"
+    },
+    "go": "Start"
+  },
+  "motionLog": {
+    "title": "Gemte analyser",
+    "save": "Gem resumé",
+    "saved": "Gemt",
+    "saveNote": "Kun nøgletallene gemmes, med dato – ingen video, intet billede, ingen krops- eller banepunkter. Hver post er markeret »ikke valideret«; posterne sammenlignes ikke med hinanden.",
+    "unvalidated": "ikke valideret",
+    "version": "Analyse {{version}}",
+    "delete": "Slet post",
+    "fps": "{{fps}} billeder/s",
+    "gait": {
+      "cadence": "{{value}} ± {{band}} skridt/min",
+      "contact": "Kontakt {{value}} ± {{band}} ms",
+      "strike": "Fodisætning {{value}} ± {{band}}°",
+      "step": "Skridt {{value}} ± {{band}} m"
+    },
+    "bar": {
+      "reps": "Gentagelser: {{n}}",
+      "loss": "Hastighedstab −{{percent}} % (±{{band}})",
+      "lossNoise": "Hastighedstab inden for målefejlen (±{{band}})",
+      "velocity": "m/s, ikke kontrolleret: {{values}}"
+    }
+  },
+  "storeOwner": {
+    "title": "Disse data overføres ikke",
+    "unknown": "Der ligger data på denne enhed, og det er uklart, hvilken konto de hører til. Intet er overført, og dataene bliver her. Er de dine: Eksportér dem i profilen, og importér filen samme sted igen. Derefter kan du bekræfte dem.",
+    "claimable": "Disse data er importeret fra en fil, eller en anden konto har været logget ind her efter dig og kan have tilføjet noget. Intet er overført. Gennemgå posterne, og bekræft kun, hvis det hele er dine data, eller du må administrere dem. Bekræftelsen overfører ikke noget i sig selv.",
+    "foreign": "Dataene på denne enhed hører til en anden konto. De bliver liggende her og kommer ikke ind i din. Kun den, der logger ind med den anden konto, kan synkronisere dem. Brug helst en anden enhed til dine egne data. Tøm først denne, når den anden person har logget ind her og eksporteret sine data i profilen: Når enheden tømmes, går de tabt her.",
+    "team": "På denne enhed ligger stadig data fra et team, som du ikke arbejder i lige nu. De bliver liggende her og kommer ikke ind i din konto.",
+    "names": "Her ligger: {{names}}",
+    "unnamed": "uden navn",
+    "confirm": "Ja, det er mine data",
+    "nothingSent": "Intet er overført."
+  },
+  "serverErase": {
+    "pending": "Endnu ikke slettet på serveren: {{count}}.",
+    "locked": "Det kræver din frase på denne enhed. Lås andenkopien op, så sletter KYDON af sig selv.",
+    "offline": "Serveren har ikke bekræftet det endnu. KYDON prøver igen, når du åbner dette område.",
+    "blocked": "Det er ikke sikkert, at dataene på denne enhed hører til din konto. Intet er slettet på serveren.",
+    "retry": "Prøv igen",
+    "done": "Slettet på serveren: {{count}}.",
+    "shares": "Kopier af disse kategorier til trænere er fjernet. Vil du fortsat dele dem, så del dem igen.",
+    "wipe": "Endnu ikke slettet på serveren: {{count}}. Synkronisér først, ellers bliver posterne der.",
+    "person": "Ved næste synkronisering slettes personen også på serveren, inklusive sundhedsoplysninger. I et team kan kun ejeren gøre det.",
+    "syncPending": "Ved næste synkronisering slettes på serveren: {{count}}.",
+    "goneTitle": "Slettet på en anden enhed",
+    "goneBody": "Personen er slettet på serveren, men ligger her endnu. KYDON har ikke uploadet noget igen.",
+    "goneLast": "Det er den eneste person på denne enhed. “Slet alle data” fjerner personen.",
+    "goneKeep": "Behold og upload igen",
+    "goneDelete": "Slet også her",
+    "offKeeps": "Når du slår fra, stopper overførslen. Det, der allerede ligger på serveren, bliver der, indtil du sletter det.",
+    "drop": "Slet kopien på serveren",
+    "dropConfirm": "Profiler, målinger, dagbog, træningspas, beslutninger, delte check-ins og måltider i din konto slettes på serveren. Synkroniseringen slås fra. På denne enhed bliver alt. Den krypterede andenkopi af dine sundhedsoplysninger sletter du i sundhedsområdet.",
+    "dropYes": "Slet fra serveren",
+    "dropDone": "Kopien på serveren er slettet.",
+    "dropTeam": "Det kan ikke lade sig gøre, så længe et team arbejder med disse data.",
+    "dropFailed": "Det lykkedes ikke. Prøv igen.",
+    "unsupported": "Serveren kan endnu ikke slette enkelte sundhedsposter. Intet af dette er slettet på serveren. KYDON gør det, så snart det er muligt.",
+    "refused": "Ikke overtaget: {{names}}. Serveren afviste ændringen. Dér forbliver alt, som det var; din ændring bliver på denne enhed.",
+    "unclear": "KYDON er stoppet: Serveren har måske en anden persons sundhedsdata under samme kode. Indtil det er klart, overføres og slettes intet for denne person. Er det samme person, så skriv samme navn på begge enheder, synkronisér i profilen, og besvar spørgsmålet dér. Er det en anden, så opret personen her som ny atlet.",
+    "unsaved": "Stoppet: Dataene på denne enhed ligger endnu ikke i din konto, og skiftet til teamet ville erstatte dem. Forlad teamet, synkronisér, og tilslut dig igen. Eller eksportér dine data, og slet dem derefter her.",
+    "otherPerson": "Bemærk: Serveren har måske en anden person under denne kode. Upload kun, hvis det er samme person: Profilen på serveren erstattes, og dagbog og træningspas fra begge sider samles. Er det en anden, så upload ikke, og opret personen her som ny atlet."
   }
 }

@@ -150,6 +150,7 @@ export async function disablePush(): Promise<PushState> {
   if (supabase && userId) {
     await supabase.from('push_due').delete().eq('user_id', userId)
     await supabase.from('push_agenda').delete().eq('user_id', userId)
+    await supabase.from('push_training').delete().eq('user_id', userId)
   }
   return 'off'
 }
@@ -190,6 +191,26 @@ export async function syncPushAgenda(kind: 'competition' | 'assessment', notifyO
   const { data } = await supabase.from('push_agenda').select('due_at').eq('user_id', userId).eq('kind', kind).maybeSingle()
   if (data && new Date(data.due_at).toISOString() === dueAt) return
   await supabase.from('push_agenda').upsert({ user_id: userId, kind, due_at: dueAt, sent_for: null })
+}
+
+/**
+ * Erinnerungen an Trainingstermine an den Server melden (Schema 47,
+ * Migration 20261027110000_push_training.sql). Es gehen NUR Zeitpunkte
+ * raus — keine Einheit, kein Plan, kein Inhalt; höchstens 20 in den nächsten
+ * 14 Tagen. Die Liste ersetzt die bisherige; leer löscht alles. Gesendet wird
+ * mit dem Thema «Termine» (`agenda`).
+ */
+export async function syncPushTraining(instants: Date[]): Promise<boolean> {
+  if (!readFlag()) return false
+  const userId = await currentUserId()
+  const supabase = await getSupabase()
+  if (!userId || !supabase) return false
+  const wanted = [...new Set(instants.filter((d) => !Number.isNaN(d.getTime())).map((d) => d.toISOString()))].sort().slice(0, 20)
+  const { error: delError } = await supabase.from('push_training').delete().eq('user_id', userId)
+  if (delError) return false
+  if (wanted.length === 0) return true
+  const { error } = await supabase.from('push_training').insert(wanted.map((due_at) => ({ user_id: userId, due_at })))
+  return !error
 }
 
 /** Die Themen dieses Geräts. Ohne Abonnement: alle (Vorgabe). */

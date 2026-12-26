@@ -8,7 +8,8 @@ import { computeRunMetrics, raceOutlook, shiftDay, weekStart, zoneBounds, type R
 import { findFinding, findInsights, type Insight } from '@/domain/runFinding'
 import { forecastWindow, msToKmh, type Place, type RaceWeather } from '@/domain/raceWeather'
 import { findPlaces, METEO_ATTRIBUTION, raceDayWeather, raceWeatherEnabled } from '@/lib/openMeteo'
-import { formatDate, formatNumber } from '@/lib/format'
+import { ageFromBirthDate, formatDate, formatNumber } from '@/lib/format'
+import { riegelExponent, riegelGroup } from '@/domain/riegel'
 import type { StoredActivity } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
 
@@ -37,7 +38,8 @@ const monthName = (locale: AppLocale, ym: string) => new Intl.DateTimeFormat(loc
 export function RunsDashboard({ activities }: { activities: StoredActivity[] }) {
   const { t } = useTranslation()
   const { data } = useAppData()
-  const m = useMemo(() => computeRunMetrics(activities, { restHr: data.profile.restingHr ?? null }), [activities, data.profile.restingHr])
+  const exponent = riegelExponent(riegelGroup(data.profile.sex, ageFromBirthDate(data.profile.birthDate)))
+  const m = useMemo(() => computeRunMetrics(activities, { restHr: data.profile.restingHr ?? null, riegelExponent: exponent }), [activities, data.profile.restingHr, exponent])
   if (!m || m.totals.runs === 0) return null
   return (
     <div data-testid="runs-dashboard">
@@ -120,7 +122,7 @@ function FormPanel({ m }: { m: RunMetrics }) {
   const sign = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${formatNumber(Math.abs(Math.round(n)), locale, 0)}`
   return (
     <Panel className="mb-4" data-testid="runs-form">
-      <PanelHeader title={t('runs.dash.form.title')} subtitle={t('runs.dash.form.sub')} />
+      <PanelHeader title={t('runs.dash.form.title')} note={t('runs.dash.form.sub')} />
       <div className="px-4 py-3">
         <div className="flex items-center justify-between gap-3">
           <p className="readout text-[44px] font-light leading-none">{sign(m.form.value)}</p>

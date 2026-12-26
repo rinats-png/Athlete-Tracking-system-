@@ -153,7 +153,7 @@ export function YearReviewScreen() {
         </Panel>
 
         <Panel>
-          <PanelHeader title={t('year.development')} subtitle={t('year.developmentHint')} />
+          <PanelHeader title={t('year.development')} note={t('year.developmentHint')} />
           <div className="px-4 py-4 text-[14px] leading-relaxed">
             {review.biggestGain ? (
               <p className="text-good">
@@ -177,6 +177,14 @@ export function YearReviewScreen() {
               <p className="mt-2 text-[13px] text-ink-muted">
                 {t('year.withinNoise', {
                   count: review.changes.filter((c) => c.proven === false).length,
+                })}
+              </p>
+            )}
+            {/* Ohne bekannten Messfehler kein Urteil (Regel 7) — gesagt, nicht verschwiegen. */}
+            {review.changes.some((c) => c.proven === null) && (
+              <p className="mt-2 text-[13px] text-ink-muted" data-testid="year-no-verdict">
+                {t('year.noVerdict', {
+                  count: review.changes.filter((c) => c.proven === null).length,
                 })}
               </p>
             )}

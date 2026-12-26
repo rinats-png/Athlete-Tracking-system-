@@ -2,7 +2,7 @@
  * Versand von Push-Benachrichtigungen (Web Push mit VAPID, Bibliothek
  * web-push).
  *
- * SIEBEN AKTIONEN
+ * ACHT AKTIONEN
  *   due        — stündlich aus pg_cron, nur mit dem Cron-Geheimnis. Meldet
  *                allen, deren nächstes Fälligkeitsdatum erreicht ist.
  *   test       — eine Probenachricht an die eigenen Geräte.
@@ -15,6 +15,8 @@
  *                ihnen einen Plan angeboten hat (ohne Namen und Inhalt).
  *   activity   — alle zehn Minuten aus pg_cron: meldet Trainern, dass
  *                verbundene Athleten etwas eingetragen haben (nur Anzahl).
+ *   training   — alle zehn Minuten aus pg_cron: Erinnerung an eine Trainingseinheit
+ *                zu den Zeitpunkten, die das Gerät gemeldet hat (push_training).
  *   (due meldet ausserdem Termine: Wettkampf am Vortag, Testtermin am Tag.)
  *
  * Jedes Gerät hat Themen (due, agenda, release, activity, weekly, plan); Meldungen gehen nur
@@ -45,6 +47,8 @@ import {
   duePayload,
   weeklyPayload,
   planOfferPayload,
+  trainingPayload,
+  dueTraining,
   weekStartUtc,
   testPayload,
   type PushKind,
@@ -189,6 +193,26 @@ Deno.serve(async (req: Request) => {
       agendaUsers += ids.length
     }
     return reply(req, 200, { ok: true, users, agendaUsers, ...result })
+  }
+
+  // --- Trainingserinnerung: alle zehn Minuten, nur Zeitpunkte ------------------------
+  // Fällig ist, was erreicht und höchstens zwei Stunden alt ist; Älteres verfällt ohne
+  // Nachricht (eine Erinnerung nach dem Training hilft niemandem). Je Konto und Lauf
+  // eine Nachricht; danach werden alle erreichten Zeitpunkte gelöscht.
+  if (body.action === 'training') {
+    const secret = req.headers.get('x-cron-secret') ?? ''
+    if (!config.cron_secret || secret !== config.cron_secret) return reply(req, 401)
+    const now = new Date()
+    const { data: rows } = await db.from('push_training').select('user_id, due_at').lte('due_at', now.toISOString()).limit(2000)
+    const ids = dueTraining(rows ?? [], now)
+    let result = { sent: 0, gone: 0, failed: 0 }
+    if (ids.length > 0) {
+      const { data: subs } = await db.from('push_subscriptions').select('*').in('user_id', ids)
+      result = await sendAll(db, forTopic(subs, 'agenda'), (s) => trainingPayload(s.locale))
+      await log(db, 'agenda', null, ids)
+    }
+    await db.from('push_training').delete().lte('due_at', now.toISOString())
+    return reply(req, 200, { ok: true, users: ids.length, ...result })
   }
 
   // --- Montagsbrief: zeitgesteuert, einmal je Woche und Konto -------------------------

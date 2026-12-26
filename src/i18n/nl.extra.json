@@ -393,7 +393,7 @@
       "reportPdf": "Drukklaar rapport",
       "requirementGap": "Welke as voor jouw discipline het meest oplevert",
       "seasonPlan": "Controlepunten tot aan de wedstrijd",
-      "sync": "Synchronisatie tussen apparaten",
+      "sync": "Automatische synchronisatie: back-up en al je apparaten",
       "targetStandards": "Streefwaarden van de concrete toelatingstest",
       "unlimitedReports": "Rapporten zonder limiet",
       "whiteLabel": "Eigen logo op het rapport",
@@ -444,7 +444,10 @@
           "licence": "Publiek domein (werk van een Amerikaanse federale instantie); naamsvermelding gevraagd.",
           "quality": "Geanalyseerde waarden met datum per vermelding. Gericht op de Amerikaanse markt — niet van belang bij rauwe producten, wel bij bewerkte."
         }
-      }
+      },
+      "openSource": "Opensourceonderdelen",
+      "openSourceIntro": "Code en gegevens van andere projecten die KYDON gebruikt, met hun licenties.",
+      "openSourceLink": "Vermeldingen en licentieteksten tonen"
     },
     "privacy": {
       "title": "Privacy"
@@ -521,7 +524,7 @@
       "thin_data": "Weinig data",
       "no_assessment": "Nog geen meting"
     },
-    "method": "De trend is een meerderheidsbeslissing over de tests waarvoor er überhaupt een te berekenen is — bewust geen gemiddelde van hellingen, omdat procent per 30 dagen over verschillende tests niet zinvol te middelen is. “Aandacht nodig” is geen oordeel over de persoon, maar een verwijzing naar een van de genoemde redenen.",
+    "method": "De trend is een meerderheidsbeslissing over de tests waarvoor er überhaupt een te berekenen is — bewust geen gemiddelde van hellingen, omdat procent per 30 dagen over verschillende tests niet zinvol te middelen is. “Aandacht nodig” is geen oordeel over de persoon, maar een verwijzing naar een van de genoemde redenen. Een test telt alleen mee als de verandering groter is dan de eigen meetfout.",
     "emptyTitle": "Nog geen atleten",
     "emptyBody": "Voeg de eerste persoon toe onder “Atleten die je traint” in je profiel.",
     "soloTitle": "Trainersmodus staat uit",
@@ -604,7 +607,7 @@
     "deleteHint_other": "“{{name}}” wordt definitief verwijderd samen met {{count}} metingen. Dit kan niet ongedaan worden gemaakt. Om iemand te verbergen zonder gegevens te verliezen, gebruik je het archief.",
     "deleteConfirm": "Definitief verwijderen",
     "meta": "{{results}} metingen · {{assessments}} testsessies · sinds {{since}}",
-    "privacyNote": "KYDON slaat alleen op wat jij over een getrainde atleet invoert. Geen account, e-mailadres of uitnodiging nodig. Alles blijft op dit apparaat.",
+    "privacyNote": "KYDON slaat over een begeleide atleet alleen op wat jij invoert. De atleet heeft geen account, e-mailadres of uitnodiging nodig. Met je account wordt het automatisch geback-upt op servers in de EU; daarvoor geldt de verwerkersovereenkomst.",
     "handover": "Overdracht",
     "handoverHint": "Een atleet wisselt van club of trainer: de historie is van hem of haar, niet van dit apparaat. Het bestand bevat alleen deze ene atleet — zonder jouw huisstijl en zonder de anderen.",
     "handoverExport": "Atleet exporteren",
@@ -637,17 +640,17 @@
     "data": "Je gegevens",
     "recovered": "Deze gegevens komen terug uit de tweede kopie op het apparaat, opgeslagen op {{date}}. De browser had de hoofdopslag gewist.",
     "backupDue": {
-      "never_exported": "Je hebt {{count}} metingen en nog nooit geëxporteerd. De gegevens staan alleen op dit apparaat — een export maakt ze van jou, ook zonder dit apparaat.",
+      "never_exported": "Je hebt {{count}} metingen en nog nooit geëxporteerd. De synchronisatie bewaart ze in je account; een export is je eigen kopie, los van apparaat en account.",
       "many_new_results": "Sinds de laatste export zijn {{count}} metingen toegevoegd. Een nieuwe export kost één klik.",
       "long_ago": "De laatste export was {{days}} dagen geleden, en sindsdien zijn {{count}} metingen toegevoegd."
     },
-    "privacy": "Je metingen staan in deze browser. Ze worden alleen verzonden als je synchronisatie inschakelt. Browsergegevens wissen verwijdert het lokale dossier — de export of synchronisatie beschermt daartegen.",
+    "privacy": "Je metingen staan eerst op dit apparaat en worden met je account automatisch geback-upt op servers in de EU. Schakel je de synchronisatie uit, dan is de export je enige back-up.",
     "export": "Exporteren",
     "import": "Importeren",
     "importFailed": "Het bestand kon niet worden gelezen.",
     "loadDemo": "Demodata laden",
     "reset": "Alle gegevens verwijderen",
-    "resetConfirm": "Werkelijk alles verwijderen?",
+    "resetConfirm": "Werkelijk alles verwijderen? Dit maakt alleen dit apparaat leeg. Wat op de server staat, blijft daar en komt terug met “Nu synchroniseren”; wat je afzonderlijk hebt verwijderd niet. De serverkopie verwijder je onder “Synchronisatie”.",
     "resetYes": "Ja, verwijderen",
     "importError": {
       "invalid_json": "Het bestand is geen geldige JSON. Kies het ongewijzigde exportbestand.",
@@ -752,6 +755,16 @@
       "hint": "Optioneel: hoeveel sessies en hoeveel belasting je per week voorneemt. Jij stelt het in, KYDON stelt er geen voor.",
       "sessions": "Doel sessies",
       "load": "Doel belasting"
+    },
+    "training": {
+      "title": "Training",
+      "startCard": "Starten met de kaart",
+      "startCardHint": "Voor trainers, tablet of kiosk: kracht en klokken openen in de kaart in plaats van op volledig scherm.",
+      "voiceKind": "Stem van de aankondigingen",
+      "voiceF": "Vrouwenstem",
+      "voiceM": "Mannenstem",
+      "voiceSystem": "Stem van het apparaat",
+      "voiceHint": "De vrouwen- en mannenstem zijn in de app ingebouwd en klinken op elk apparaat hetzelfde. Wat ze niet dekken, spreekt de stem van het apparaat uit."
     }
   },
   "assessments": {
@@ -933,12 +946,14 @@
     "overDays_other": "over {{count}} dagen",
     "trendLabel": {
       "improving": "Verbetert",
-      "stable": "Stabiel",
+      "stable": "Geen duidelijke verandering",
       "declining": "Daalt",
+      "unclear": "Onduidelijk",
       "insufficient_one": "{{count}} meting",
       "insufficient_other": "{{count}} metingen"
     },
     "trendInsufficientHint": "Een regressielijn wordt vanaf drie metingen berekend. Twee punten vormen altijd een perfecte lijn — dat is geen trend.",
+    "trendUnclearHint": "De meetfout voor deze test is nog niet bekend — vanaf vier metingen is die te schatten. Tot dan zegt KYDON niet „verbetert” of „daalt”.",
     "trendBasis": "{{points}} metingen, {{days}} dagen, R² {{r2}}",
     "compareAssessments": "Twee sessies vergelijken",
     "compareHint": "Alleen afgeronde sessies. Tests die in slechts één van de twee voorkomen, worden gemarkeerd in plaats van weggelaten.",
@@ -951,7 +966,10 @@
       "after": "alleen na gemeten"
     },
     "beyondNoise": "boven je variatie van {{error}} %",
-    "withinNoise": "binnen je variatie van {{error}} %"
+    "withinNoise": "binnen je variatie van {{error}} %",
+    "noVerdict": "geen uitspraak – meetfout nog onbekend",
+    "deviceOnly": "alleen metingen op {{device}}",
+    "otherDevice": "ander apparaat – niet vergelijkbaar"
   },
   "result": {
     "eyebrow": "Evaluatie",
@@ -995,7 +1013,7 @@
     "photoRemove": "Bewijs verwijderen",
     "photoAlt": "Bewijs van de meting",
     "photoAdded": "toegevoegd op {{date}}",
-    "photoHint": "Eén afbeelding per resultaat — het timerdisplay, de weergave van de weegschaal. Ze wordt verkleind en blijft op dit apparaat; ze wordt niet verzonden en niet geanalyseerd.",
+    "photoHint": "Eén afbeelding per resultaat — het display van de tijdmeting, de aflezing van de weegschaal. Ze wordt verkleind, met de meting opgeslagen en ermee gesynchroniseerd. Ze wordt niet geanalyseerd.",
     "photoError": {
       "not_an_image": "Dat is geen afbeeldingsbestand.",
       "unreadable": "De afbeelding kon niet worden gelezen.",
@@ -1013,8 +1031,8 @@
   "reminders": {
     "eyebrow": "Historie",
     "title": "Herinneringen",
-    "intro": "De app weet wanneer je het laatst hebt gemeten en berekent op je apparaat wat er gepland staat. Herinneringen staan uit tot je ze inschakelt — met een account ook via push.",
-    "noPush": "De herinnering verschijnt in de app wanneer je die opent. Met een account kun je ook push inschakelen: dan meldt KYDON zich ook als de app gesloten is. De server kent daarvoor alleen de datum van de volgende hermeting. Zonder account blijft het agendabestand de betrouwbare weg.",
+    "intro": "De app weet wanneer je voor het laatst hebt gemeten en berekent op je apparaat wanneer het weer zover is. Herinneringen staan uit tot je ze inschakelt — desgewenst ook via push.",
+    "noPush": "De herinnering verschijnt in de app wanneer je die opent. Je kunt ook push inschakelen: dan meldt KYDON zich ook als de app gesloten is. De server krijgt daarvoor alleen de datum van de volgende hertest. Het agendabestand blijft de betrouwbaarste weg.",
     "enable": "Herinneringen inschakelen",
     "enabled": "Herinneringen staan aan",
     "disabled": "Herinneringen staan uit",
@@ -1030,7 +1048,7 @@
     "dueOn": "verschuldigd op {{date}}",
     "default": "Standaard",
     "calendar": "Kalenderbestand downloaden",
-    "calendarHint": "Eén hele-dag-afspraak per verschuldigde hertest, met een alarm drie dagen vooraf. Werkt in elke kalender, offline en zonder account — dit is de betrouwbare weg.",
+    "calendarHint": "Eén afspraak voor de hele dag per verlopen hertest, met een melding drie dagen vooraf. Werkt in elke agenda en offline — dit is de betrouwbare weg.",
     "calendarEmpty": "Er is nog geen hertest verschuldigd. Zodra een test moet worden herhaald, staat het bestand hier klaar.",
     "notify": "Systeemmeldingen toestaan",
     "notifyOn": "Systeemmeldingen zijn toegestaan",
@@ -1132,14 +1150,14 @@
     "consent": {
       "title": "Toestemming",
       "subtitle": "Versie {{version}}",
-      "intro": "Voor elke categorie afzonderlijk, niet in één keer. Zonder vinkje is de categorie er niet — niet grijs weergegeven. Je kunt elke toestemming afzonderlijk intrekken; het intrekken verwijdert de gegevens van die categorie onmiddellijk.",
+      "intro": "Voor elke categorie afzonderlijk, niet in één keer. Zonder vinkje is de categorie er niet — niet grijs weergegeven. Je kunt elke toestemming afzonderlijk intrekken. Intrekken beëindigt het gebruik van die categorie en verwijdert de gegevens ervan: op dit apparaat onmiddellijk, in je tweede kopie op de server zodra er verbinding is en de zin er is.",
       "granted": "Gegeven op {{date}}",
       "missing": "Niet gegeven",
-      "withdrawn": "Ingetrokken — de gegevens zijn verwijderd",
+      "withdrawn": "Ingetrokken. Nieuwe gegevens in deze categorie worden niet opgeslagen en niet overgedragen.",
       "outdated": "De tekst is veranderd. Geef opnieuw toestemming.",
       "grant": "Toestemming geven",
       "withdraw": "Intrekken",
-      "confirm": "Daarmee worden {{count}} gegevens van deze categorie definitief verwijderd. De export vooraf is je enige kopie.",
+      "confirm": "Na het intrekken mag KYDON deze categorie niet meer verwerken. {{count}} gegevens op dit apparaat worden onmiddellijk verwijderd. Daarna verwijdert KYDON ze ook in je tweede kopie op de server en haalt het kopieën van deze categorie weg die trainers zien. Ontbreekt de verbinding of de zin, dan gebeurt dat later; tot dan blijft hier een melding staan. Wil je de gegevens bewaren, exporteer ze dan eerst.",
       "confirmYes": "Intrekken en verwijderen",
       "local": "Deze gegevens blijven op je apparaat. Ze bereiken de tweede kopie alleen end-to-end versleuteld met jouw zin — zonder die zin verlaat er niets dit apparaat. Je export bevat ze volledig."
     },
@@ -1340,9 +1358,17 @@
       "resetConfirm": "Er wordt een nieuwe zin gegenereerd, alles op dit apparaat wordt opnieuw versleuteld en de oude kopie wordt vervangen. Gegevens op andere apparaten die je niet meer kunt ontgrendelen, gaan verloren.",
       "resetYes": "Nieuwe zin genereren",
       "drop": "Tweede kopie verwijderen",
-      "dropConfirm": "De versleutelde tweede kopie wordt volledig van de server verwijderd, samen met salt en controlewaarde. Je gegevens op dit apparaat blijven onaangeroerd.",
+      "dropConfirm": "De versleutelde tweede kopie wordt volledig van de server verwijderd, samen met salt, controlewaarde en alle kopieën voor trainers. Tegelijk trek je haar in: de server neemt van geen enkel apparaat meer iets aan tot je een nieuwe sleutel aanmaakt. Je gegevens op dit apparaat blijven onaangeroerd.",
       "dropYes": "Van de server verwijderen",
-      "failed": "Dat is niet gelukt. Probeer het opnieuw."
+      "failed": "Dat is niet gelukt. Probeer het opnieuw.",
+      "unknownStore": "Nog niet mogelijk: het staat niet vast of de gegevens op dit apparaat bij jouw account horen. Er is niets overgedragen. Hierboven staat wat je kunt doen.",
+      "team": "Op dit apparaat staan de gegevens van een team. Gezondheidsgegevens worden hier niet gesynchroniseerd; er is niets verzonden.",
+      "foreign": "De gegevens op dit apparaat horen bij een ander account. Er is niets overgedragen.",
+      "withheld": "{{count}} items zonder geldige toestemming zijn op dit apparaat gebleven.",
+      "withdrawn": "De tweede kopie is op de server geblokkeerd. Lees de melding hierboven en maak de sleutel dan opnieuw aan.",
+      "withdrawnSince": "Je hebt de tweede kopie op {{date}} verwijderd en ingetrokken. Sindsdien neemt de server niets aan. Met een nieuwe sleutel sta je haar weer toe.",
+      "lockedSince": "{{name}}: de tweede kopie van deze persoon is sinds {{date}} op de server geblokkeerd. De gegevens blijven op dit apparaat.",
+      "lockedSinceAll": "De tweede kopie is sinds {{date}} op de server geblokkeerd. Alle gegevens blijven op dit apparaat."
     },
     "poses": {
       "frontRelaxed": "Voorkant, ontspannen",
@@ -1516,7 +1542,7 @@
     "carryQuestion": "Op dit apparaat staan {{count}} atleten. Wat moet er met ze gebeuren?",
     "carryYes": "Naar het team overzetten — ze horen dan bij het team en tellen mee voor zijn niveau.",
     "carryNo": "In mijn eigen account laten — ze verdwijnen van dit apparaat en komen terug als ik het team verlaat.",
-    "joinPrivacy": "Als je lid wordt, wordt synchronisatie ingeschakeld: de atleten van het team staan op de server, en alle trainers van het team kunnen ze zien. Verlaat je het team, dan blijven de atleten bij het team.",
+    "joinPrivacy": "Een team werkt alleen met synchronisatie: staat die uit, dan zet toetreden haar weer aan. De atleten van het team staan op de server en alle trainers van het team zien ze. Verlaat je het team, dan blijven de atleten bij het team.",
     "joinButton": "Lid worden",
     "joined": "Je zit nu in het team ‘{{name}}’.",
     "unnamed": "zonder naam",
@@ -2161,7 +2187,7 @@
     "consent": {
       "title": "Toestemming voor hartgegevens",
       "agree": "Akkoord",
-      "storage": "De slagenreeks blijft op het apparaat en wordt na de meting verwijderd. Alleen de twee resultaten worden opgeslagen. Met een account en synchronisatie staan ze ook in je account. Je kunt ze op elk moment verwijderen.",
+      "storage": "De slagenreeks blijft op het apparaat en wordt na de meting verwijderd. Alleen de twee resultaten worden opgeslagen; met synchronisatie staan ze ook in je account. Je kunt ze altijd verwijderen.",
       "body": "Hartslag en hartslagvariabiliteit zijn gezondheidsgegevens (art. 9 AVG). KYDON meet ze alleen als je hier toestemming geeft, en gebruikt ze alleen om ze je in het verloop en in de dagcontext te tonen."
     },
     "beats_other": "{{count}} slagen",
@@ -2240,6 +2266,9 @@
     "title": "Nieuw bij KYDON:",
     "close": "Begrepen",
     "items": {
+      "search": "Zoeken: het vergrootglas bovenaan vindt sporten, tests, trainingen, plannen en oefeningen, bijvoorbeeld „Norwegian 4×4”, „Cooper” of „Judo”. Of kies wat je wilt trainen: uithoudingsvermogen, VO2max, kracht, krachtuithoudingsvermogen, grijpkracht en meer. Een gevonden training start je direct.",
+      "sensitive": "Gezondheidsgerelateerde gegevens — slaap, stress, hartslag, vetpercentage, klachten — synchroniseert KYDON alleen nog met je uitdrukkelijke toestemming. Zonder blijven ze op het apparaat. Je beslist in je profiel onder ‘Gegevens’.",
+      "account": "Account en synchronisatie: KYDON synchroniseert nu vanzelf met je account. Je gegevens zijn geback-upt op servers in de EU en actueel op al je apparaten. Uitschakelen kan in je profiel — je ziet eerst wat dan niet meer werkt.",
       "design": "Nieuw ontwerp: matglazen kaarten met lagen, monocijfers voor meetwaarden en rustigere overgangen — licht en donker.",
       "tests": "Testbibliotheek volgens protocol 1.0: 126 tests in 29 gebieden, elk met doel, opstelling, stappen en beoordeling.",
       "images": "Foto’s van de testopstellingen in de beschrijvingen in plaats van schetsen.",
@@ -2258,6 +2287,115 @@
     "mealsLabel": "Voeding",
     "mealsLink": "Maaltijden, dagbehoefte en inname tijdens trainingen",
     "nutritionLink": "Regel voor jouw discipline, plan voor een training en wedstrijd, supplementen"
+  },
+  "gait": {
+    "eyebrow": "Training",
+    "title": "Loopanalyse",
+    "intro": "Pasfrequentie, grondcontact en voetlanding uit een video van opzij – geanalyseerd op dit apparaat.",
+    "privacy": "De video blijft op het apparaat en wordt nergens geüpload. Je kunt alleen de kengetallen opslaan (knop hieronder), nooit de video of beelden.",
+    "again": "Nieuwe video",
+    "cancel": "Annuleren",
+    "recordButton": "Video opnemen",
+    "chooseButton": "Video kiezen",
+    "fpsLabel": "beelden per seconde",
+    "entry": {
+      "title": "Loopanalyse via video",
+      "sub": "Pasfrequentie, grondcontact, voetlanding – op het apparaat"
+    },
+    "record": {
+      "title": "Zo lukt de opname",
+      "side": "Van opzij filmen, looprichting dwars door het beeld",
+      "hip": "Camera op heuphoogte, hele lichaam met voeten in beeld",
+      "tripod": "Telefoon vast (statief of neergelegd), maar één persoon in beeld",
+      "distance": "Loop hooguit ongeveer 4 m van de camera",
+      "length": "Minstens {{seconds}} s gelijkmatig lopen; hooguit {{max}} s wordt geanalyseerd",
+      "fps": "Zo mogelijk slow motion met 120 of 240 beelden/s",
+      "fpsWhy": "Contacttijd en voetlanding pas vanaf {{fps}} beelden/s; daaronder alleen de pasfrequentie."
+    },
+    "speed": {
+      "label": "Snelheid (optioneel)",
+      "why": "Van de loopband of het horloge (gps). Alleen daarmee is de paslengte te berekenen; zonder blijft die weg."
+    },
+    "progress": {
+      "model": "Herkenning wordt geladen …",
+      "reading": "Video wordt beeld voor beeld gelezen …",
+      "band": "Foutmarge wordt berekend …",
+      "onDevice": "Alles gebeurt op dit apparaat, ook offline zodra de herkenning eenmaal geladen is."
+    },
+    "error": {
+      "unreadable": "De video kon niet worden gelezen.",
+      "model": "De herkenning kon niet worden geladen.",
+      "no_person": "Geen persoon herkend in de video.",
+      "too_few_frames": "Te weinig beelden met een herkende persoon.",
+      "no_motion": "Geen loopbeweging herkend.",
+      "too_few_contacts": "Te weinig grondcontacten herkend.",
+      "hint": "Van opzij, op heuphoogte, hele lichaam in beeld en minstens 5 s lopen helpen het meest."
+    },
+    "result": {
+      "title": "Resultaat"
+    },
+    "cadence": {
+      "unit": "passen/min",
+      "title": "Pasfrequentie",
+      "sub": "Fout ±{{band}}/min (95 %), uit {{n}} landingen van beide benen"
+    },
+    "contact": {
+      "title": "Contacttijd",
+      "sub": "Gemiddelde van {{n}} contacten van het been dicht bij de camera, ruwe waarde"
+    },
+    "strike": {
+      "title": "Voetlandingshoek",
+      "sub": "per pas ±{{step}}°, {{n}} passen",
+      "between": "Grensgebied {{a}}/{{b}}",
+      "class": {
+        "forefoot": "Voorvoet",
+        "midfoot": "Middenvoet",
+        "rearfoot": "Hiel"
+      }
+    },
+    "step": {
+      "title": "Paslengte",
+      "sub": "uit snelheid en pasfrequentie; de fout van de snelheid komt erbij"
+    },
+    "omit": {
+      "frame_rate": "Niet getoond: vraagt minstens {{min}} beelden/s, deze video heeft {{fps}}.",
+      "seek_timing": "Niet getoond: deze browser levert geen tijdstempels van de beelden.",
+      "too_few_contacts": "Niet getoond: te weinig betrouwbaar herkende contacten.",
+      "no_speed": "Alleen met snelheid (loopband of gps) – hierboven invullen."
+    },
+    "how": {
+      "open": "Hoe gemeten",
+      "title": "Hoe er gemeten wordt",
+      "chain": "De herkenning vindt per beeld 33 lichaamspunten. De landingen komen uit de hiel ten opzichte van het bekken (Zeni 2008), de pasfrequentie uit beide benen. Grondcontact en afzet komen uit de hoogte van hiel en voetpunt boven de grond, tot tussen twee beelden nauwkeurig; de voetlandingshoek is de voetlijn bij de landing ten opzichte van dezelfde lijn bij platte stand (Altman & Davis 2012).",
+      "band": "De foutmarge komt uit een kunstmatige test: dezelfde berekening loopt op een kunstmatige loper met de beeldfrequentie en ruis van deze video, waarvan de echte waarden bekend zijn. Getoond wordt de afwijking waaronder 95 % blijft.",
+      "limits": "Dat is een ondergrens: de fout van de herkenning ten opzichte van een markersysteem komt erbij, en de keten is nog niet aan echte video's met referentiemeting getoetst. Alleen het zijaanzicht is meetbaar, alleen het been dicht bij de camera telt. Geen waarde hier is een oordeel; de klasse beschrijft de landing, ze zegt niet wat beter zou zijn.",
+      "sources": "Bronnen: Zeni JA et al. (2008) Gait Posture 27:710–714. Altman AR, Davis IS (2012) Gait Posture 35:298–300 (klassengrenzen −1,6° en 8,0°)."
+    },
+    "warn": {
+      "title": "Over de opname",
+      "short": "Korter dan 5 s: de waarden steunen op weinig passen.",
+      "oblique": "De camera staat schuin op de looprichting; hoeken worden te klein.",
+      "uncertain_legs": "Het been is in veel beelden onzeker herkend (licht, bedekking, afstand).",
+      "feet_swapped": "Links en rechts werden vaak verwisseld herkend en gecorrigeerd.",
+      "seek_timing": "Tijdstempels alleen geschat (zoekstappen, 30 per seconde).",
+      "dropped_frames": "Bij het lezen zijn beelden overgeslagen."
+    },
+    "video": {
+      "title": "Video",
+      "fps": "Beeldfrequentie",
+      "timingFrame": "uit de tijdstempels van de beelden",
+      "timingSeek": "geschat uit zoekstappen",
+      "duration": "Geanalyseerd",
+      "contacts": "Contacten gevonden / geteld",
+      "contactsSub": "geteld: been dicht bij de camera, betrouwbaar herkend",
+      "near": "Been dicht bij de camera",
+      "side": {
+        "L": "links",
+        "R": "rechts"
+      },
+      "band": "Kunstmatige test",
+      "bandText": "{{runs}} kunstmatige lopen met {{fps}} beelden/s en {{noise}} px ruis; {{found}} van {{expected}} landingen gevonden."
+    }
   },
   "runs": {
     "eyebrow": "Analyse",
@@ -2288,7 +2426,11 @@
     "source": {
       "strava": "Strava",
       "garmin": "Garmin Connect",
-      "other": "andere lijst"
+      "other": "andere lijst",
+      "fit": "FIT-bestand van het horloge",
+      "gpx": "GPX-bestand",
+      "tcx": "TCX-bestand",
+      "files": "horlogebestanden"
     },
     "sport": {
       "run": "Hardlopen",
@@ -2316,9 +2458,12 @@
     "import": {
       "title": "Activiteiten importeren",
       "why": "Het bestand wordt alleen op je apparaat gelezen. Er wordt niets bewaard tot je bevestigt.",
-      "choose": "CSV-bestand kiezen",
-      "formats": "Strava: activities.csv uit de data-export. Garmin Connect: activiteiten als CSV. Andere lijsten met datum, type, afstand en tijd werken ook.",
-      "unreadable": "Dit bestand kon niet worden gelezen: geen activiteiten met leesbare datum gevonden."
+      "choose": "Bestand kiezen",
+      "formats": "Horlogebestanden: FIT, GPX of TCX, ook meerdere tegelijk. Lijsten: Strava activities.csv uit de data-export, Garmin Connect als CSV of andere lijsten met datum, type, afstand en tijd.",
+      "unreadable": "Dit bestand kon niet worden gelezen: geen activiteiten met leesbare datum gevonden.",
+      "fileFailed": "{{name}}: {{reason}}",
+      "moreFailed_one": "… en nog {{count}} bestand",
+      "moreFailed_other": "… en nog {{count}} bestanden"
     },
     "added_one": "1 nieuwe training geïmporteerd.",
     "added_other": "{{count}} nieuwe trainingen geïmporteerd.",
@@ -2536,6 +2681,15 @@
         "title": "Schoen in gebruik",
         "text": "{{name}} heeft {{km}} km. Vanaf ongeveer 600 tot 800 km is het verstandig de staat te bekijken."
       }
+    },
+    "fileError": {
+      "too_large": "te groot (maximaal 15 MB)",
+      "unknown_format": "geen FIT-, GPX- of TCX-bestand",
+      "corrupt": "beschadigd of onvolledig",
+      "no_activity": "bevat geen activiteit",
+      "no_time": "zonder tijdstempels; de duur valt niet te bepalen",
+      "out_of_range": "onwaarschijnlijke starttijd (voor 2000 of in de toekomst)",
+      "unsafe_xml": "bevat declaraties die om veiligheidsredenen niet worden gelezen"
     }
   },
   "coachToday": {
@@ -2790,7 +2944,7 @@
     "saveNext": "Opslaan, volgende atleet",
     "backToList": "Terug naar lijst",
     "rule": "De beste geldige poging telt. Ongeldige pogingen blijven bewaard maar worden niet gescoord.",
-    "offline": "Werkt zonder netwerk. Alles blijft op dit apparaat."
+    "offline": "Werkt zonder netwerk. Er wordt eerst op dit apparaat opgeslagen en gesynchroniseerd zodra er weer netwerk is."
   },
   "ask": {
     "eyebrow": "Vragen",
@@ -2897,7 +3051,8 @@
       "not_entitled": "Herformuleren hoort bij Pro. Het vaste antwoord blijft.",
       "limit_reached": "De 30 herformuleringen van deze maand zijn op. Het vaste antwoord blijft.",
       "rejected": "De tekst haalde de cijfercontrole niet en wordt niet getoond. Het vaste antwoord blijft.",
-      "failed": "Dat is niet gelukt. Het vaste antwoord blijft."
+      "failed": "Dat is niet gelukt. Het vaste antwoord blijft.",
+      "no_consent": "Zonder je toestemming wordt niets naar het taalmodel gestuurd. Het vaste antwoord blijft."
     }
   },
   "weeklyReport": {
@@ -3022,7 +3177,7 @@
       "EXTRAPOLATED": "geëxtrapoleerd"
     },
     "review": {
-      "unreviewed": "Ongecontroleerd",
+      "unreviewed": "Nog niet vakinhoudelijk gecontroleerd",
       "reviewed": "Gecontroleerd door {{name}} op {{date}}"
     },
     "limits": "Grenzen van het bewijs",
@@ -3162,11 +3317,21 @@
     "allDone": "Alle stappen zijn gedaan.",
     "minutes": "Duur in minuten",
     "rpe": "Inspanning (RPE 1–10)",
-    "save": "Training vastleggen"
+    "save": "Training vastleggen",
+    "startTitle": "Training starten",
+    "startRunIntervals": "Intervallen starten: {{reps}} × {{m}} m",
+    "startClockIntervals": "Intervaltimer starten: {{rounds}} × {{s}} s",
+    "startRun": "Loop starten",
+    "startClock": "Rondetimer",
+    "fromWorkout": "Overgenomen: {{min}} min en je inspanning. Controleer en registreer hieronder.",
+    "fromWorkoutDist": "Overgenomen: {{min}} min, {{km}} km en je inspanning. Controleer en registreer hieronder.",
+    "startNote": "Daarna kom je hier terug; de training wordt hier geregistreerd, één keer.",
+    "goNext": "Verder: volgend blok",
+    "goOn": "Verder op volledig scherm"
   },
   "planHub": {
-    "eyebrow": "Training",
-    "title": "Plan",
+    "eyebrow": "Plan",
+    "title": "Training",
     "competition": "Doel: {{name}}",
     "competitionUnnamed": "je wedstrijd",
     "empty": {
@@ -3243,7 +3408,7 @@
       "event": "Wedstrijd"
     },
     "none": "Voor deze selectie is er geen sjabloon.",
-    "unreviewed": "Niet beoordeeld",
+    "unreviewed": "Nog niet vakinhoudelijk gecontroleerd",
     "weeksTotal": "{{n}} weken",
     "family": {
       "combat_grappling": "Vechtsport grappling",
@@ -3330,6 +3495,41 @@
       }
     }
   },
+  "calFeed": {
+    "title": "Agenda abonneren",
+    "intro": "Je trainingen als abonnement in de agenda van Apple, Google of Outlook. Eén richting: wijzigingen in KYDON komen vanzelf aan, wijzigingen in de agenda komen niet terug. De agenda laadt zelf om de paar uur opnieuw; Google kan tot 24 uur nodig hebben.",
+    "secret": "Wie het adres kent, ziet je trainingen. Deel het niet; «Adres vernieuwen» maakt het oude ongeldig.",
+    "needAccount": "Het abonnement heeft een account en verbinding nodig: je trainingen staan dan op onze server, zodat je agenda ze kan ophalen. Plan en meten op het apparaat werken gewoon offline.",
+    "offline": "Zonder verbinding kan het abonnement niet worden ingeschakeld of gewijzigd.",
+    "titles": "Titel in de agenda",
+    "titleNeutral": "Neutraal: «Training»",
+    "titleNamed": "Met de naam van de training",
+    "titlesNote": "In het abonnement staan alleen dag, tijd, duur en de titel — geen notities, geen waarden, geen gezondheidsgegevens.",
+    "neutralTitle": "Training",
+    "enable": "Abonnement inschakelen",
+    "active": "Abonnement ingeschakeld",
+    "address": "Adres van het abonnement",
+    "open": "Openen in agenda",
+    "copy": "Adres kopiëren",
+    "copied": "Adres gekopieerd.",
+    "copyFailed": "Kopiëren lukte niet — selecteer het adres hierboven en kopieer het.",
+    "googleHint": "Google Agenda: «Andere agenda's» → «Via URL» en plak het adres.",
+    "lost": "Het abonnement staat aan, maar dit apparaat kent het adres niet (ander apparaat of opslag gewist). «Adres vernieuwen» maakt een nieuw adres; het oude wordt ongeldig.",
+    "updated": "Laatst verstuurd: {{time}}",
+    "renew": "Adres vernieuwen",
+    "renewConfirm": "Nieuw adres maken? Het oude werkt meteen niet meer; je moet het abonnement opnieuw toevoegen in je agenda.",
+    "stop": "Abonnement beëindigen",
+    "stopConfirm": "Abonnement beëindigen? Je trainingen worden van de server verwijderd. Verwijder de geabonneerde agenda in je agenda-app.",
+    "cancel": "Annuleren",
+    "err": {
+      "unavailable": "Geen server ingesteld — het abonnement is hier niet beschikbaar.",
+      "offline": "Dit lukt nu niet zonder verbinding.",
+      "not_signed_in": "Log in, alsjeblieft.",
+      "too_large": "Het plan is te groot voor het abonnement (meer dan 512 KB).",
+      "missing": "Er is geen abonnement meer op de server. Schakel het opnieuw in.",
+      "failed": "Dat lukte niet. Probeer het later nog eens."
+    }
+  },
   "cal": {
     "title": "Plankalender",
     "intro": "Je sessies met datum. Tik of sleep en kies een dag — verplaats losse sessies vrij, ook over weken heen.",
@@ -3364,7 +3564,8 @@
       "past": "Niets kan naar het verleden verplaatst worden.",
       "out_of_range": "Hoogstens twee weken na het einde van het blok.",
       "two_key": "Er staat al een sleutelsessie op die dag — twee op één dag neemt de app niet aan.",
-      "unknown_occurrence": "Datum niet gevonden."
+      "unknown_occurrence": "Datum niet gevonden.",
+      "bad_time": "Deze tijd is ongeldig."
     },
     "link": "Kalender",
     "movedFrom": "verplaatst van {{date}}",
@@ -3393,6 +3594,49 @@
       "event_close": "Dicht bij de wedstrijd — zware sessies vlak ervoor kosten frisheid.",
       "crowded": "Op deze dag staan al twee sessies.",
       "outside_block": "De dag ligt buiten het blok; weekcontrole en verslag tellen de sessie toch mee."
+    },
+    "ev": {
+      "competition": "Wedstrijd",
+      "test_day": "Testdag",
+      "assessment": "Diagnostische afspraak",
+      "retest": "{{n}} hermeting gepland",
+      "retestOverdue": "{{n}} hermeting te laat"
+    },
+    "evNote": "Naast de trainingen: wedstrijd, testdagen, diagnostische afspraken en hermetingen die aan de beurt zijn.",
+    "time": {
+      "at": "{{time}} uur",
+      "none": "hele dag",
+      "clear": "Zonder tijd",
+      "occurrence": "Tijd van deze training",
+      "pickTarget": "{{intent}}: kies de doeldag of wijzig alleen de tijd."
+    },
+    "remind": {
+      "title": "Tijd en herinnering",
+      "blockTime": "Standaardtijd voor alle trainingen",
+      "sessionTime": "Tijd van deze training",
+      "inheritAt": "Standaard: {{time}} uur",
+      "toggle": "Herinner me op trainingsdagen",
+      "lead": "Van tevoren",
+      "lead0": "op het tijdstip",
+      "leadN": "{{n}} min van tevoren",
+      "dayAt": "Trainingen zonder tijd: herinneren om",
+      "viaPush": "Push staat aan: de herinnering komt ook als de app gesloten is. De server kent alleen de tijdstippen, niet de training of de inhoud.",
+      "viaLocal": "Push staat uit: herinneringen verschijnen alleen zolang KYDON open is. Zet push aan om ook bij een gesloten app herinnerd te worden.",
+      "denied": "Meldingen zijn in de browser geblokkeerd. Een herinnering werkt dan alleen via de agenda van het apparaat (export met alarm).",
+      "unsupported": "Dit apparaat kan geen meldingen tonen vanuit de browser. Gebruik de export naar de agenda met alarm.",
+      "askPermission": "Meldingen toestaan",
+      "pushLink": "Push instellen",
+      "icsNote": "“Naar agenda” neemt tijd en herinnering mee. De export is een momentopname: exporteer opnieuw na wijzigingen in KYDON. Wijzigingen in de agenda komen niet terug in KYDON.",
+      "notifyTitle": "Training vandaag",
+      "notifyBody": "Vandaag staat een training gepland.",
+      "notifyBodyAt": "Training om {{time}} uur."
+    },
+    "sync": {
+      "title": "Plan gewijzigd sinds de laatste export",
+      "note": "Je agenda toont nog de oude stand. ‘Agenda bijwerken’ downloadt een nieuw bestand – open het daarna (bijv. bij Downloads), anders verandert er niets in je agenda. Bestaande afspraken worden vervangen in plaats van verdubbeld; geschrapte verschijnen als geannuleerd.",
+      "update": "Agenda bijwerken",
+      "done": "Bestand gemaakt. Open het nu zodat je agenda de afspraken overneemt – bij een nieuwe export vervangt hij bestaande afspraken in plaats van ze te verdubbelen.",
+      "cancelled": "Als geannuleerd meegeleverd: {{count}}."
     }
   },
   "own": {
@@ -3428,7 +3672,9 @@
       "unknown_session": "Training niet gevonden.",
       "no_name": "Geef een naam op.",
       "too_many": "Een training bevat maximaal tien onderdelen.",
-      "bad_sets": "Sets of herhalingen liggen buiten het bereik."
+      "bad_sets": "Sets of herhalingen liggen buiten het bereik.",
+      "not_linkable": "Alleen oefeningen met sets kunnen worden gekoppeld.",
+      "no_letter": "Alle zes supersets (A–F) zijn in gebruik."
     },
     "ex": {
       "search": "Oefening zoeken of invoeren",
@@ -3437,7 +3683,13 @@
       "reps": "Herh.",
       "load": "Gewicht (tekst)",
       "add": "Oefening toevoegen"
-    }
+    },
+    "link": "Als superset met de oefening ervoor",
+    "unlink": "Superset opheffen",
+    "rotation": "Volgorde in plaats van weekdagen",
+    "rotationWhy": "Training A, B, C … na elkaar, op welke dag je ook traint. De volgende is altijd de volgende in de reeks.",
+    "slot": "Training {{letter}}",
+    "slotLabel": "Plaats in de reeks"
   },
   "gate": {
     "title": "Klaar voor een planvoorstel?",
@@ -3536,7 +3788,10 @@
     "unreadable": "Dit plan is niet te lezen. Het is niet geaccepteerd.",
     "sharesTitle": "Delen met je trainer",
     "sharesSub": "Wat de trainer van dit plan mag zien.",
-    "minor": "Je bent jonger dan 18. Accepteer het plan alleen als je ouders hebben ingestemd; je trainer regelt dat met hen. Je hartslag kun je niet delen."
+    "minor": "Je bent jonger dan 18. Accepteer het plan alleen als je ouders hebben ingestemd; je trainer regelt dat met hen. Je hartslag kun je niet delen.",
+    "shareDetails": "Verplaatsingen en sets: je trainer ziet wanneer je een training verplaatst (dag, tijd) en de sets die je per training vastlegt",
+    "detailsNote": "Standaard aan samen met “Gedaan”. Uitzetten stopt toekomstige meldingen en wist wat je trainer al kon zien.",
+    "detailsFailed": "Het plan is aangenomen, maar “Verplaatsingen en sets” kon niet worden uitgezet. Zet het uit bij het plan zodra je weer verbonden bent."
   },
   "assign": {
     "off": "Plan toewijzen",
@@ -3567,7 +3822,13 @@
       "declined": "Afgewezen",
       "withdrawn": "Ingetrokken"
     },
-    "consent": "Ik bevestig: de atleet is meerderjarig, of ik heb de toestemming van de wettelijke vertegenwoordigers (bevestigd in de app of schriftelijk verkregen)."
+    "consent": "Ik bevestig: de atleet is meerderjarig, of ik heb de toestemming van de wettelijke vertegenwoordigers (bevestigd in de app of schriftelijk verkregen).",
+    "sharesDetails": "Verplaatsingen en sets {{details}}.",
+    "plannedOn": "gepland {{date}}",
+    "setsOf": "{{name}}: {{sets}}",
+    "moves": "Verplaatste trainingen",
+    "noMoves": "Geen verplaatsingen.",
+    "moveLine": "{{from}} → {{to}}"
   },
   "lib": {
     "save": "Opslaan als sjabloon",
@@ -3594,7 +3855,6 @@
     "loading": "Bibliotheek wordt geladen …",
     "notFound": "Niet gevonden",
     "notFoundBody": "Dit item bestaat niet in de bibliotheek.",
-    "germanOnly": "De inhoud van de trainingsbibliotheek is voorlopig alleen in het Duits beschikbaar. Vertalingen volgen na de vakinhoudelijke controle.",
     "unreviewed": "Nog niet vakinhoudelijk gecontroleerd – testfase. Doseringen komen uit regels die nog geen review heeft goedgekeurd. Overleg bij twijfel met een trainer.",
     "filter": {
       "pattern": "Bewegingspatroon",
@@ -3967,12 +4227,923 @@
       "distanceM": "m"
     },
     "tick": "Set {{n}} gedaan",
-    "add": "Set toevoegen"
+    "add": "Set toevoegen",
+    "kind": {
+      "work": "Werkset",
+      "warmup": "Opwarming",
+      "drop": "Dropset"
+    },
+    "kindShort": {
+      "warmup": "O",
+      "drop": "D"
+    },
+    "kindLabel": "Settype",
+    "menu": "Set {{n}}: opties",
+    "copy": "Kopiëren",
+    "delete": "Verwijderen",
+    "deleted": "Set {{n}} verwijderd.",
+    "undo": "Ongedaan maken",
+    "plates": {
+      "perSide": "Per kant: {{plates}}",
+      "belowBar": "Lichter dan de stang",
+      "barOnly": "Alleen de stang",
+      "rest": "{{rest}} kg zonder passende schijf",
+      "bar": "Stang {{kg}} kg"
+    },
+    "progression": {
+      "title": "Voorbeeld · ongecontroleerd: tijd voor meer gewicht?",
+      "why": "In je laatste {{n}} trainingen zat je in de laatste set telkens minstens {{over}} herhalingen boven het doel ({{target}}): {{reps}}. Hoeveel je verhoogt, bepaal je zelf.",
+      "source": "2-voor-2-regel, NSCA (Haff & Triplett 2016). Nog niet inhoudelijk gecontroleerd."
+    },
+    "superset": "Superset {{letter}}",
+    "gear": "Wat heb je hier?",
+    "gearNone": "Niets gekozen: alle vervangende oefeningen.",
+    "gearAll": "Alle vervangers werken met je materiaal.",
+    "gearHidden_one": "{{count}} vervanger verborgen, materiaal ontbreekt.",
+    "gearHidden_other": "{{count}} vervangers verborgen, materiaal ontbreekt.",
+    "gearClear": "Selectie wissen"
   },
   "fit": {
     "match": "Past bij {{sport}}",
     "supports": "Ondersteunt {{sport}}",
     "other": "Ander accent",
     "filter": "Voor {{sport}}"
+  },
+  "look": {
+    "info": "Meer info",
+    "today": {
+      "label": "Vandaag in je plan",
+      "go": "Aan de slag",
+      "toPlan": "Naar het plan",
+      "missed": "gemist · inhalen?",
+      "percentile": "Percentiel {{score}}"
+    },
+    "hub": {
+      "catchUp": "inhalen",
+      "exercises": "Oefeningen",
+      "own": "Eigen plan"
+    },
+    "player": {
+      "close": "Training sluiten"
+    },
+    "tests": {
+      "measured": "{{measured}} van {{total}} gemeten"
+    }
+  },
+  "start": {
+    "button": "Training starten",
+    "title": "Training starten",
+    "today": "Vandaag",
+    "missed": "Gemist",
+    "upcoming": "Komende twee weken",
+    "allDone": "Geen open training in het plan — alles gedaan.",
+    "countsHint": "Je kunt elke training ook op een andere dag doen. Hij wordt dan afgevinkt voor de geplande datum.",
+    "none": "Je hebt geen lopend plan. Trainen kan toch — kies hieronder een manier.",
+    "free": "Zonder plan",
+    "log": "Iets invoeren",
+    "logSub": "Een training direct in het trainingslog zetten",
+    "catalog": "Uit de catalogus",
+    "catalogSub": "Een training uit een kant-en-klaar plan, zonder het plan over te nemen",
+    "build": "Zelf samenstellen",
+    "buildSub": "Oefeningen kiezen, sets vastleggen, beginnen",
+    "countsFor": "Gepland voor {{date}} – telt voor die datum.",
+    "doNow": "Nu doen"
+  },
+  "free": {
+    "eyebrow": "Vrije training",
+    "catalogTitle": "Training uit de catalogus",
+    "catalogIntro": "Kies een plan en daaruit een training. Het plan zelf wordt niet overgenomen.",
+    "pickSession": "Kies een training",
+    "week": "Week",
+    "items": "Onderdelen: {{n}}",
+    "otherPlan": "Ander plan kiezen",
+    "buildTitle": "Eigen training",
+    "buildIntro": "Voor vandaag, zonder plan. Hij wordt opgeslagen in het trainingslog.",
+    "name": "Naam van de training",
+    "search": "Oefening zoeken",
+    "exercises": "Oefeningen",
+    "empty": "Nog geen oefening. Zoek hierboven en tik er een aan.",
+    "sets": "Sets",
+    "setsN": "{{n}} ×",
+    "fewer": "Eén set minder",
+    "more": "Eén set meer",
+    "reps": "Herh./tijd",
+    "remove": "Oefening verwijderen",
+    "start": "Training starten",
+    "lost": "Hier is geen training gekozen. Kies er een onder ‘Training starten’.",
+    "noSlot": "Vrije training: telt als training, maar vinkt geen datum in het plan af.",
+    "save": "Opslaan in het trainingslog",
+    "defaultTitle": "Vrije krachttraining"
+  },
+  "aiConsent": {
+    "title": "Toestemming: teksten laten formuleren door een taalmodel",
+    "point": {
+      "what": "Wat wordt verstuurd: alleen de feiten van dit antwoord – vaste trefwoorden en getallen, zoals „verandering +3,2 %, drempel 2,8 %”. Het taalmodel formuleert er een tekst van. KYDON controleert elk getal en toont anders het vaste antwoord.",
+      "notSent": "Wat niet wordt verstuurd: je naam, je e-mailadres, notities, dagboek- en andere vrije tekst, gegevens uit de gezondheidslaag en kenmerken van je account.",
+      "who": "Ontvanger: Anthropic (taalmodel Claude) als verwerker. De verwerking kan in de Verenigde Staten plaatsvinden; de doorgifte berust op standaardcontractbepalingen. De aanbieder gebruikt de gegevens niet om zijn modellen te trainen. KYDON bewaart geen feiten en geen tekst – alleen hoe vaak je de functie deze maand gebruikte, en deze toestemming.",
+      "label": "Teksten van het taalmodel zijn als zodanig gemarkeerd. Het model herformuleert alleen: het beoordeelt niets, stelt geen diagnose en neemt geen trainingsbeslissing.",
+      "voluntary": "Vrijwillig: zonder toestemming werkt KYDON volledig – de antwoorden verschijnen dan als vaste teksten. De rechtsgrond is je toestemming (art. 6, lid 1, onder a AVG)."
+    },
+    "withdraw": "Je kunt je toestemming altijd intrekken in je profiel onder „Gegevens”, met werking voor de toekomst.",
+    "more": "Meer in de privacyverklaring",
+    "age": "Ik ben minstens 16 jaar oud.",
+    "accept": "Toestemming geven en formuleren",
+    "decline": "Niet nu",
+    "failed": "De toestemming kon niet worden opgeslagen. Daarvoor zijn een verbinding en een account nodig. Er is niets verstuurd.",
+    "settingTitle": "Teksten van het taalmodel",
+    "state": {
+      "granted": "Toestemming gegeven. Op verzoek worden feiten naar Anthropic gestuurd om te formuleren.",
+      "withdrawn": "Ingetrokken. Er wordt niets meer verstuurd.",
+      "unset": "Geen toestemming. Er wordt niets verstuurd."
+    },
+    "withdrawButton": "Toestemming intrekken",
+    "grantButton": "Toestemming geven …",
+    "withdrawnLocal": "Op dit apparaat geldt de intrekking meteen. De server ontvangt haar zodra er verbinding is."
+  },
+  "storage": {
+    "newerTitle": "Nieuwere KYDON-versie gevonden",
+    "reload": "App opnieuw laden",
+    "more_one": "… en nog één.",
+    "more_other": "… en nog {{count}}.",
+    "kept": "Al het overige is volledig overgenomen.",
+    "quarantined": "De onleesbare items worden op dit apparaat bewaard en zijn niet verwijderd.",
+    "backup": "Er staat een back-up op dit apparaat (stand {{date}}).",
+    "noBackup": "Er staat geen back-up op dit apparaat. Exporteer je gegevens regelmatig.",
+    "saveQuarantine": "Onleesbare items als bestand opslaan",
+    "kind": {
+      "results": "Resultaten",
+      "assessments": "Testafspraken",
+      "biometrics": "Lichaamswaarden",
+      "observations": "Observaties",
+      "diary": "Dagboek",
+      "diaryFields": "Dagboekvelden",
+      "activities": "Activiteiten",
+      "workouts": "Trainingslog",
+      "trainingBlocks": "Trainingsblokken",
+      "planTemplates": "Plansjablonen",
+      "customExercises": "Eigen oefeningen",
+      "decisions": "Beslissingen",
+      "meals": "Maaltijden",
+      "nutrition": "Voeding",
+      "health": "Gezondheid",
+      "peakWeeks": "Peak week",
+      "notes": "Notities",
+      "consent": "Toestemming",
+      "focuses": "Aandachtspunten",
+      "audit": "Wijzigingslog",
+      "testDays": "Testdagen",
+      "branding": "Branding",
+      "name": "Naam",
+      "athlete": "Atleet",
+      "store": "Gegevens",
+      "other": "Overig"
+    }
+  },
+  "sync": {
+    "title": "Synchronisatie met je account",
+    "hint": "Loopt vanzelf: je gegevens als back-up op servers in de EU en op elk apparaat waarop je bent ingelogd. Gezondheidsgegevens gaan nooit mee.",
+    "signedOut": "Je aanmelding is verlopen. Log opnieuw in, dan synchroniseert KYDON verder.",
+    "enable": "Synchronisatie weer inschakelen",
+    "disable": "Synchronisatie uitschakelen",
+    "now": "Nu synchroniseren",
+    "working": "Synchroniseren …",
+    "last": "Laatst gesynchroniseerd: {{date}}",
+    "never": "Nooit gesynchroniseerd.",
+    "result": "{{pushed}} geüpload, {{pulled}} opgehaald, {{series}} items gesynchroniseerd.",
+    "offline": "Geen verbinding. De synchronisatie haalt het in zodra je weer online bent.",
+    "conflictTitle": "Afwijkende toestand",
+    "conflictBody": "Deze atleet is op een ander apparaat gewijzigd. KYDON heeft niets overschreven — beide toestanden zijn intact. Sla eerst je export op, beslis dan.",
+    "conflictKeepLocal": "Dit dossier uploaden",
+    "replacedSaveServer": "{{name}}, server: als bestand opslaan ({{date}})",
+    "replacedSaveLocal": "{{name}}, dit apparaat: als bestand opslaan ({{date}})",
+    "replacedRemove": "Verwijderen",
+    "replacedRemoveYes": "Echt verwijderen",
+    "replacedLimit": "Er zijn al tien kopieën. Sla er een als bestand op en verwijder die, dan kun je verder. Er is niets vervangen.",
+    "replacedHint": "Een kopie van dit apparaat bevat ook de gezondheidsgegevens, in een team ook de niet overgenomen gegevens. Bij het inlezen vervangt het bestand alle gegevens op dit apparaat.",
+    "replacedFull": "De opslag van het apparaat is vol: de kopie kon niet worden gemaakt. Er is niets vervangen.",
+    "conflictExplain": "Uploaden vervangt de servertoestand, ophalen vervangt de stand op dit apparaat. De vervangen stand wordt eerst op dit apparaat bewaard en kun je hier als bestand opslaan. Bij het ophalen blijven de gezondheidsgegevens op dit apparaat; in een team staan ze daarna alleen nog in de kopie.",
+    "whatLeaves": "Gesynchroniseerd worden metingen, profielgegevens, notities, trainingsprioriteiten, plannen en daarnaast dagboek, trainingen, beslissingen en maaltijden. Niet inbegrepen: je wachtwoord, geïmporteerde activiteiten en gezondheidsgegevens — die hebben hun eigen versleutelde route. Gezondheidsgerelateerde gegevens (slaap, stress, hartslag, vetpercentage, klachten) alleen met je uitdrukkelijke toestemming.",
+    "auto": "KYDON synchroniseert vanzelf: na het starten, na elke wijziging en zodra er weer netwerk is.",
+    "paused": "De synchronisatie staat sinds {{date}} uit.",
+    "frozen": "De kopie in je account heeft de stand van {{date}}; wat daarna is toegevoegd, staat alleen op dit apparaat en in de export.",
+    "frozenNever": "In je account staat nog geen kopie; alles staat alleen op dit apparaat en in de export.",
+    "offDialog": {
+      "eyebrow": "Synchronisatie uitschakelen",
+      "title": "Wat dan niet meer werkt",
+      "backup": "Geen back-up meer. Raakt dit apparaat kwijt of wordt de browser gewist, dan is alles weg wat sinds het uitschakelen is toegevoegd — tenzij je het hebt geëxporteerd.",
+      "devices": "Je andere apparaten krijgen geen nieuwe waarden meer, en wijzigingen van daar komen hier niet aan.",
+      "coach": "Je trainer ziet alleen nog de laatst gesynchroniseerde stand. Nieuwe metingen, check-ins en trainingen bereiken hem niet.",
+      "plans": "Plannen en aanpassingen van je trainer komen niet meer op dit apparaat aan.",
+      "server": "De kopie in je account blijft zoals ze is — ze wordt niet verwijderd. Volledig verwijderen kan met ‘Account definitief verwijderen’.",
+      "local": "Meten werkt zoals altijd, ook zonder netwerk. Je kunt de synchronisatie op elk moment weer inschakelen; dan wordt ingehaald wat ontbreekt.",
+      "confirm": "Toch uitschakelen",
+      "keep": "Synchronisatie aanhouden"
+    }
+  },
+  "sensitiveConsent": {
+    "title": "Gezondheidsgerelateerde gegevens synchroniseren",
+    "intro": "Vrijwillig. Sommige gegevens kunnen gezondheidsgegevens zijn. Ze worden alleen met je uitdrukkelijke toestemming gesynchroniseerd:",
+    "introCoach": "Vrijwillig. Sommige gegevens van je atleten kunnen gezondheidsgegevens zijn. Ze worden alleen gesynchroniseerd als je bevestigt dat de atleten uitdrukkelijk toestemming hebben gegeven:",
+    "cat": {
+      "wellbeing": "Slaap, energie, stress en spierpijn (dagboek, testmoment)",
+      "heart": "Hartslagvariabiliteit, rusthartslag en de hartslag van trainingen",
+      "body": "Vetpercentage, vetvrije massa en ruststofwisseling",
+      "complaints": "Maag-darmklachten, de pijnmarkering van een training en de CK-waarde"
+    },
+    "without": "Zonder toestemming blijven precies deze gegevens op dit apparaat — al het andere wordt gesynchroniseerd. Een trainer ziet ze dan niet, en op een nieuw apparaat ontbreken ze.",
+    "healthLayer": "Labwaarden, symptomen, cyclus en medicatie horen hier niet bij: de gezondheidslaag heeft een eigen toestemming en is end-to-end versleuteld.",
+    "checkbox": {
+      "self": "Ja, ik geef uitdrukkelijk toestemming dat deze gegevens met mijn account op servers in de EU worden geback-upt en gesynchroniseerd (art. 9 lid 2 sub a AVG).",
+      "coach": "Ja, deze gegevens van mijn atleten moeten worden gesynchroniseerd. Ik bevestig dat ik de uitdrukkelijke toestemming van de atleten heb — bij minderjarigen die van de wettelijke vertegenwoordigers."
+    },
+    "age": "Ik ben minstens 16 jaar oud.",
+    "ageNeeded": "Bevestig je leeftijd of haal het vinkje weer weg.",
+    "withdraw": "Je kunt de toestemming altijd intrekken in je profiel onder ‘Gegevens’; de volgende synchronisatie verwijdert deze gegevens dan van de server.",
+    "state": {
+      "granted": "Toestemming gegeven — deze gegevens worden gesynchroniseerd.",
+      "withdrawn": "Ingetrokken — deze gegevens blijven op dit apparaat.",
+      "unset": "Geen toestemming — deze gegevens blijven op dit apparaat."
+    },
+    "pending": "Nog niet op de server aangekomen; de volgende synchronisatie haalt het in.",
+    "ask": "Toestemming geven",
+    "grant": "Uitdrukkelijk toestemming geven",
+    "grantCoach": "Bevestigen en synchroniseren",
+    "withdrawButton": "Toestemming intrekken",
+    "cancel": "Annuleren"
+  },
+  "workout": {
+    "running": "Loopt · {{time}}",
+    "start": "Starten",
+    "pause": "Pauze",
+    "paused": "Gepauzeerd",
+    "resume": "Verder",
+    "finish": "Beëindigen",
+    "save": "Opslaan",
+    "continue": "Verder trainen",
+    "discard": "Weggooien",
+    "discardConfirm": "Echt weggooien",
+    "close": "Sluiten",
+    "minimize": "Verlaten, training loopt door",
+    "voice": "Gesproken aanwijzingen",
+    "bar": {
+      "running": "Training loopt · {{time}}",
+      "paused": "Training gepauzeerd · {{time}}",
+      "rest": "Rust {{time}}",
+      "back": "Terug"
+    },
+    "conflict": {
+      "title": "Loopt al: {{title}}",
+      "body": "Ga daar verder — of gooi het weg en begin hier opnieuw.",
+      "continue": "Daar verdergaan",
+      "replace": "Weggooien en hier starten"
+    },
+    "focus": {
+      "exercise": "Oefening {{n}} van {{of}}",
+      "set": "Set {{n}} van {{of}}",
+      "target": "Doel {{target}}",
+      "last": "Vorige keer: {{value}}",
+      "less": "Minder {{field}}",
+      "more": "Meer {{field}}",
+      "done": "Set klaar",
+      "allDone": "Alle sets vastgelegd. Rond hieronder af.",
+      "adjust": "{{field}} met − en + wijzigen"
+    },
+    "rest": {
+      "title": "Rust",
+      "of": "van {{total}}",
+      "next": "Hierna",
+      "sound": "Geluid bij 3-2-1 en aan het eind · ook zonder netwerk",
+      "skip": "Rust overslaan"
+    },
+    "camera": {
+      "chip": "Camera telt",
+      "title": "Camera telt mee",
+      "close": "Camera sluiten",
+      "onDevice": "Alleen op het apparaat",
+      "loading": "Camera en herkenning worden geladen …",
+      "denied": "Geen toegang tot de camera.",
+      "unsupported": "De herkenning werkt niet op dit apparaat.",
+      "fallback": "Tel zelf zoals altijd en vul de herhalingen in.",
+      "back": "Terug naar de set",
+      "setupTitle": "Camera instellen",
+      "hint": {
+        "squat": "{{name}}: zijdelings neerzetten, hele lichaam in beeld.",
+        "hinge": "{{name}}: zijdelings neerzetten, hele lichaam in beeld.",
+        "push": "{{name}}: zijdelings neerzetten, schouder, elleboog en hand in beeld.",
+        "pull": "{{name}}: van voren of opzij, schouder, elleboog en hand in beeld."
+      },
+      "check": {
+        "body": "Lichaam zichtbaar",
+        "light": "Genoeg licht",
+        "still": "Telefoon staat stil",
+        "view": "Juiste kijkrichting"
+      },
+      "ok": "in orde",
+      "waiting": "nog niet",
+      "privacy": "De herkenning draait alleen op je apparaat. Geen beeld en geen video verlaat de telefoon of wordt opgeslagen — alleen de getallen worden opgeslagen.",
+      "ofTarget": "van {{target}} herh.",
+      "tempo": "Tempo per herhaling · relatief",
+      "estimate": "Schatting",
+      "loss": "Tempoverlies in de set tot nu toe −{{percent}} %. Een vergelijking met andere dagen komt pas als je meetfout bekend is.",
+      "lossNone": "Het tempo verschijnt vanaf de tweede herhaling.",
+      "startTitle": "Camera telt",
+      "startIntro": "Kies een oefening. Telefoon op de grond, doe je set — de camera telt de herhalingen.",
+      "pattern": {
+        "squat": "Squatpatroon",
+        "hinge": "Heupscharnier",
+        "push": "Duwen",
+        "pull": "Trekken"
+      },
+      "setupHint": {
+        "side": "{{name}}: ga zijwaarts naar de camera staan, hele lichaam in beeld.",
+        "front": "{{name}}: ga met je gezicht naar de camera staan, hele lichaam in beeld."
+      },
+      "missing": "Niet in beeld: {{parts}}",
+      "part": {
+        "nose": "Hoofd",
+        "shoulder": "Schouders",
+        "elbow": "Ellebogen",
+        "wrist": "Handen",
+        "hip": "Heupen",
+        "knee": "Knieën",
+        "ankle": "Voeten"
+      },
+      "viewWrong": {
+        "side": "De camera ziet je niet van opzij. Draai je zijwaarts naar de camera.",
+        "front": "De camera ziet je niet van voren. Draai je met je gezicht naar de camera."
+      },
+      "viewUnclear": "Kijkrichting nog niet herkend — schouders en heupen in beeld.",
+      "startAnyway": "Tellen zonder vinkjes",
+      "viewLabel": {
+        "side": "van opzij filmen",
+        "front": "van voren filmen"
+      },
+      "ex": {
+        "sit_up": "Sit-up",
+        "crunch": "Crunch",
+        "jumping_jack": "Jumping jack"
+      },
+      "rom": "Bewegingsuitslag {{deg}}°",
+      "phases": "excentrisch {{ecc}} s · concentrisch {{con}} s",
+      "phasesPlain": "heen {{a}} s · terug {{b}} s",
+      "lastRep": "Laatste herh.: {{text}}",
+      "tally": "{{feature}}: {{yes}} van {{of}} herh.",
+      "feature": {
+        "depthReached": "Heup lager dan knie",
+        "noseAboveWrists": "Neus boven de handen",
+        "wristsOverhead": "Handen boven het hoofd",
+        "flight": "Voeten van de grond"
+      },
+      "criterionTally": "{{criterion}}: gehaald in {{yes}} van {{of}} herh.",
+      "criterion": {
+        "ipf_squat_depth": "Diepte volgens IPF-wedstrijdregel"
+      },
+      "unreviewed": "Regel niet gecontroleerd · voorbeeld",
+      "say": {
+        "ready": "Klaar. Ik tel mee.",
+        "count": "{{count}}",
+        "target": "{{count}}. Doel gehaald.",
+        "criterion": {
+          "ipf_squat_depth": "{{count}}. Wedstrijddiepte niet gehaald."
+        }
+      }
+    },
+    "clock": {
+      "title": "Rondes en intervallen",
+      "intro": "Een klok voor vechtsportrondes, Tabata, EMOM, AMRAP en intervallen. Geluid, trilling en stem — het scherm blijft aan.",
+      "presets": "Sjablonen",
+      "preset": {
+        "boxing": "Boksen 12 × 3:00",
+        "mma": "MMA 3 × 5:00",
+        "grappling": "Grappling 5 × 6:00",
+        "tabata": "Tabata",
+        "emom": "EMOM",
+        "amrap": "AMRAP",
+        "intervals": "Intervallen"
+      },
+      "work": "Werk (sec)",
+      "total": "Totale tijd (sec)",
+      "rest": "Rust (sec)",
+      "rounds": "Rondes",
+      "warn": "Vooraankondiging (sec)",
+      "totalTime": "Totale duur: {{time}}",
+      "prep": "Zo gaan we beginnen",
+      "round": "Ronde {{n}}",
+      "restPhase": "Rust",
+      "amrapLabel": "Zoveel mogelijk rondes",
+      "amrapTap": "Ronde gehaald · {{n}}",
+      "done": "Gehaald",
+      "lastSeconds": "Laatste {{count}} seconden",
+      "elapsed": "Totaal {{time}}",
+      "skip": "Verder",
+      "say": {
+        "round": "Ronde {{n}}",
+        "go": "Start",
+        "rest": "Rust",
+        "warn": "Laatste {{count}} seconden",
+        "done": "Gehaald",
+        "lastRound": "Laatste ronde"
+      }
+    },
+    "punch": {
+      "enable": "Stoten tellen (microfoon, preview)",
+      "title": "Stoten (microfoon)",
+      "calibrate": "Proef: sla tien keer — {{n}} van 10",
+      "denied": "Geen toegang tot de microfoon.",
+      "estimate": "Schatting · preview, niet gevalideerd"
+    },
+    "run": {
+      "title": "Hardlopen",
+      "intro": "Tijd, afstand, tempo en hartslag. Vrij of als intervallen op afstand.",
+      "mode": "Soort loop",
+      "mode_free": "Vrij",
+      "mode_intervals": "Intervallen",
+      "reps": "Herhalingen",
+      "workM": "Afstand (m)",
+      "restS": "Dribbelpauze (sec)",
+      "privacy": "De locatie wordt alleen gebruikt zolang de app open is, en alleen op het apparaat. Opgeslagen worden afstand, tijd en rondes — geen route en geen plaats.",
+      "freeTitle": "Hardlopen",
+      "intervalsTitle": "Intervallen {{reps}} × {{m}} m",
+      "gps_wait": "Locatie …",
+      "gps_ok": "Locatie goed",
+      "gps_weak": "Locatie onnauwkeurig",
+      "gps_off": "Geen locatie",
+      "freeLabel": "Looptijd",
+      "workLabel": "Interval {{n}} van {{of}}",
+      "restLabel": "Dribbelpauze na {{n}}",
+      "doneLabel": "Alle intervallen gehaald",
+      "left": "nog {{m}} m",
+      "pace": "Tempo",
+      "distance": "Afstand",
+      "total": "Totaal",
+      "splitsN": "Rondes",
+      "lap": "Ronde",
+      "finishHint": "Eerst pauzeren om te beëindigen.",
+      "say": {
+        "work": "Interval {{n}}",
+        "rest": "Dribbelpauze",
+        "last100": "Nog honderd meter",
+        "done": "Alle intervallen gehaald"
+      },
+      "targetSeg": "Doel {{time}} per stuk",
+      "targetPace": "Doel {{pace}} /km",
+      "toGoDist": "nog {{km}} km",
+      "restKind": {
+        "jog": "Dribbelen",
+        "walk": "Wandelen",
+        "stand": "Stilstaan"
+      },
+      "subSwitch": "Wisselen tussen tempo en afstand",
+      "segDone": "Stuk klaar (zonder locatie)",
+      "segDoneShort": "Klaar"
+    },
+    "summary": {
+      "title": "Samenvatting",
+      "lost": "Hier is geen training. Opgeslagen trainingen vind je in het dagboek.",
+      "toTraining": "Naar training",
+      "saved": "Opgeslagen · {{date}}",
+      "duration": "Gemeten duur",
+      "sets": "Sets",
+      "distance": "Afstand",
+      "pace": "Tempo",
+      "rounds": "Rondes",
+      "hr": "Hartslag gem. / max",
+      "compare": "Ten opzichte van vorige keer",
+      "e1rm": "{{name}} · e1RM {{value}} kg",
+      "reps": "Herh.",
+      "first": "De eerste keer met deze oefening — vanaf nu is er een vergelijking.",
+      "unknown_one": "Vorige keer {{previous}}. Meetfout nog onbekend: nog {{count}} sessie tot een oordeel.",
+      "unknown_other": "Vorige keer {{previous}}. Meetfout nog onbekend: nog {{count}} sessies tot een oordeel.",
+      "v": {
+        "better": "Boven je meetfout (vanaf {{detectable}} %), beter.",
+        "worse": "Boven je meetfout (vanaf {{detectable}} %), slechter.",
+        "within_noise": "Binnen de ruis, geen aangetoond verschil (drempel {{detectable}} %)."
+      },
+      "estimate": "e1RM is een schatting.",
+      "note": "Vergeleken wordt met de laatste sessie van dezelfde oefening. ‘Beter’ pas als de verandering boven je eigen schommeling ligt — daarvoor zijn minstens vier sessies nodig.",
+      "splits": "Tussentijden",
+      "retest": "Volgende retest:",
+      "retestIn_one": "over {{count}} dag",
+      "retestIn_other": "over {{count}} dagen",
+      "view": "Bekijken",
+      "done": "Klaar"
+    },
+    "fromPlan": "Uit je plan: {{text}}",
+    "forgotten": {
+      "title": "Vergeten training opgeslagen: {{title}}",
+      "body": "Na 3 uur zonder invoer beëindigd en met {{min}} min (tot de laatste invoer) in het trainingslog opgeslagen, in het dagboek met „RPE niet ingevuld”. Vul de inspanning in het trainingslog aan, dan telt de training mee in de belasting.",
+      "open": "Naar het trainingslogboek",
+      "close": "Melding sluiten",
+      "note": "Automatisch opgeslagen: na 3 uur zonder invoer beëindigd, tijd tot de laatste invoer.",
+      "bodyPlanned": "Langer dan 3 uur gepland: pas na de geplande duur plus 1 uur zonder invoer beëindigd en met {{min}} min in het trainingslog opgeslagen – de tijd tot de geplande duur is aangenomen, controleer dit. De inspanning ontbreekt – vul die daar aan, dan telt de training mee in de belasting.",
+      "notePlanned": "Automatisch opgeslagen: gepland {{min}} min, na de geplande duur plus 1 uur zonder invoer beëindigd; tijd tot de geplande duur aangenomen – controleer dit."
+    },
+    "say": {
+      "restOver": "Pauze voorbij"
+    }
+  },
+  "search": {
+    "eyebrow": "Zoeken",
+    "title": "Vind wat je wilt trainen",
+    "intro": "Sport, test, training of trainingsdoel: één veld voor alles.",
+    "label": "Zoekterm",
+    "placeholder": "Zoek sport, test, training of doel",
+    "focusLabel": "Wat wil je trainen?",
+    "hint": "Typ een naam, bijvoorbeeld Norwegian 4×4, Cooper of Judo, of kies een doel.",
+    "none": "Niets gevonden. Probeer een andere term of een doel.",
+    "loadingSessions": "Trainingen worden geladen …",
+    "count": "Resultaten: {{count}}",
+    "showAll": "Alle {{count}} tonen",
+    "measure": "Meten",
+    "sessionSub": "{{plan}} · week {{week}}",
+    "sportSub": "Kerntests: {{count}}",
+    "kind": {
+      "session": "Trainingen",
+      "test": "Tests",
+      "sport": "Sporten",
+      "plan": "Plannen",
+      "exercise": "Oefeningen"
+    },
+    "focus": {
+      "endurance": "Uithoudingsvermogen",
+      "vo2max": "VO2max",
+      "threshold": "Drempel",
+      "max_strength": "Kracht",
+      "strength_endurance": "Krachtuithoudingsvermogen",
+      "power": "Explosieve kracht",
+      "speed": "Snelheid",
+      "agility": "Wendbaarheid",
+      "grip": "Grijpkracht",
+      "core": "Romp",
+      "hypertrophy": "Spieropbouw",
+      "mobility": "Mobiliteit",
+      "conditioning": "Conditie"
+    },
+    "fit": {
+      "goals": "Doel: {{list}}",
+      "core": "{{sport}} meet dit in een kerntest ({{list}})",
+      "optional": "{{sport}} meet dit in een aanvullende test ({{list}})",
+      "none": "{{sport}}: geen test hiervoor in het profiel"
+    }
+  },
+  "training": {
+    "import": {
+      "title": "Overnemen uit Strong of Hevy",
+      "why": "Je sets uit een andere app. Het bestand wordt alleen op je apparaat gelezen; er wordt pas iets bewaard als je het bevestigt.",
+      "choose": "CSV-export kiezen",
+      "formats": "Strong: Instellingen → Gegevens exporteren. Hevy: Profiel → Instellingen → Gegevens exporteren (workouts).",
+      "unreadable": "Dit bestand is geen export van Strong of Hevy, of het bevat geen sets met herhalingen.",
+      "source": {
+        "strong": "Strong",
+        "hevy": "Hevy"
+      },
+      "summary": "{{source}}: {{n}} trainingen met {{sets}} sets van {{from}} tot {{to}}",
+      "pounds": "Gewichten in pond, omgerekend naar kilogram.",
+      "matched_one": "{{count}} oefening gekoppeld aan een catalogusoefening",
+      "matched_other": "{{count}} oefeningen gekoppeld aan catalogusoefeningen",
+      "unmatched_one": "{{count}} oefening blijft vrij (naam niet eenduidig in de catalogus)",
+      "unmatched_other": "{{count}} oefeningen blijven vrij (naam niet eenduidig in de catalogus)",
+      "noReps_one": "{{count}} set zonder herhalingen, tijd of afstand niet overgenomen.",
+      "noReps_other": "{{count}} sets zonder herhalingen, tijd of afstand niet overgenomen.",
+      "invalid_one": "{{count}} regel zonder leesbare datum of met onmogelijke waarden overgeslagen.",
+      "invalid_other": "{{count}} regels zonder leesbare datum of met onmogelijke waarden overgeslagen.",
+      "trimmed_one": "{{count}} set of oefening boven de grens van 20 per training ingekort.",
+      "trimmed_other": "{{count}} sets of oefeningen boven de grens van 20 per training ingekort.",
+      "added_one": "{{count}} training overgenomen.",
+      "added_other": "{{count}} trainingen overgenomen.",
+      "addedNone": "Niets nieuws: alle trainingen waren er al."
+    },
+    "editor": {
+      "kind": "Set {{n}}: {{kind}} – settype wijzigen",
+      "modeLabel": "Soort set",
+      "mode": {
+        "reps": "Herh.",
+        "time": "Tijd",
+        "distance": "Afstand"
+      },
+      "seconds": "Seconden",
+      "meters": "Meter"
+    },
+    "map": {
+      "front": "Voorkant",
+      "back": "Achterkant",
+      "region_one": "{{name}}: {{count}} werkset deze week",
+      "region_other": "{{name}}: {{count}} werksets deze week",
+      "hint": "Tik op een vlak voor het aantal.",
+      "less": "weinig",
+      "more": "veel",
+      "relative": "Gemeten aan je meest belaste spier van deze week, geen streefwaarde."
+    }
+  },
+  "quickTimer": {
+    "title": "Timer",
+    "close": "Timer sluiten (loopt door)",
+    "countdown": "Aftellen",
+    "stopwatch": "Stopwatch",
+    "done": "Tijd om",
+    "pause": "Pauzeren",
+    "resume": "Verder",
+    "stop": "Timer stoppen",
+    "toClock": "Rondetimer: rondes, Tabata, EMOM, AMRAP, intervallen"
+  },
+  "stage": {
+    "locked": "Vergrendeld – vasthouden om te ontgrendelen",
+    "lock": "Scherm vergrendelen",
+    "holdToFinish": "Beëindigen – ingedrukt houden",
+    "thenRest": "daarna {{time}} rust",
+    "thenWork": "daarna {{time}} werk",
+    "left": "nog {{time}}",
+    "round": "Ronde",
+    "rounds": "Rondes",
+    "punches": "Stoten",
+    "total": "Totaal",
+    "plus10": "10 seconden meer",
+    "duration": "Duur",
+    "lastSplit": "Ronde {{n}} · {{m}} m · {{time}} · {{pace}} /km",
+    "splitsN": "{{n}} rondes",
+    "toCard": "Terug naar de kaart",
+    "fullscreen": "Volledig scherm",
+    "nextExercise": "Volgende: {{name}}",
+    "result": {
+      "title": "Resultaat invullen",
+      "eyebrow": "Klaar · {{title}}",
+      "rounds": "Rondes",
+      "repsPerRound": "Herh. per ronde",
+      "extraReps": "Extra herh.",
+      "distanceM": "Afstand",
+      "measured": "gemeten",
+      "optional": "optioneel",
+      "note": "Notitie – hoe ging het?",
+      "less": "{{field}} minder",
+      "more": "{{field}} meer"
+    }
+  },
+  "ownAdapt": {
+    "mark": "Eigen grenzen, geen gecontroleerde regel. De stappen ±10/20/30 zijn een wijzigingswens uit het productconcept, geen studieregel. Sessies uit een regel blijven binnen het bereik ervan; eigen sessies binnen de grenzen die jij vastlegt – anders hooguit ±30% rond de oorspronkelijk geplande waarde (begrenzing zonder regel).",
+    "manualNote": "Het percentage is een wens, geen vermenigvuldiger: ±10 verandert de herhalingen met één, ±20 één set, ±30 twee sets; intervallen veranderen de herhalingen, sessies met alleen duur de minuten. Alleen voor komende data.",
+    "boundsTitle": "Eigen grenzen per positie",
+    "boundsNote": "Leeg gelaten geldt de begrenzing zonder regel (±{{pct}}% rond de oorspronkelijke waarde). De grenzen worden met het plan opgeslagen.",
+    "min": "min.",
+    "max": "max.",
+    "none": "Geen wijziging mogelijk: {{n}} posities staan op hun grens, {{open}} hebben geen bereik in hun regel.",
+    "preview": "{{n}} wijzigingen; {{limit}} posities blijven, omdat ze op hun grens staan.",
+    "bound": {
+      "rule": "bereik van regel ‘{{rule}}’ {{min}}–{{max}}, niet gecontroleerd",
+      "own": "eigen grens {{min}}–{{max}}, geen gecontroleerde regel",
+      "cap": "begrenzing zonder regel {{min}}–{{max}}"
+    },
+    "noRuleRange": "{{n}} posities uit regels blijven, omdat hun regel er geen bereik voor noemt (geen dosis zonder regel)."
+  },
+  "coachRec": {
+    "title": "KYDON-coach: passend plan",
+    "subtitle": "Op basis van sport, doel en fase, grootste gemeten tekort, tijd en materiaal",
+    "testsTitle": "Verplichte tests van het profiel ({{n}})",
+    "test": {
+      "ok": "{{days}} dagen geleden (hooguit {{max}})",
+      "stale": "te oud: {{days}} dagen (hooguit {{max}})",
+      "missing": "niet gemeten"
+    },
+    "maxAgeNote": "Maximale leeftijd van een meting: {{days}} dagen, per test in te stellen – een productinstelling (zoals de beoordelingspoort), geen norm.",
+    "maxAgeOpen": "Maximale leeftijd instellen",
+    "meta": "{{weeks}} weken · {{n}} sessies per week · {{level}}",
+    "why": "Waarom dit plan",
+    "notFitting": "Wat niet past",
+    "reason": {
+      "fit_match": "Gebouwd voor jouw sport (toewijzing van de programmacatalogus).",
+      "fit_supports": "Traint een vermogen dat jouw sport sterk vraagt.",
+      "gap": "Richt zich op je grootste gemeten tekort: {{dimension}} (indeling, geen effectclaim).",
+      "phase_event": "Past bij de fase voor de wedstrijd (nog {{weeks}} weken).",
+      "phase_base": "Past bij een opbouw- of basisfase (geen wedstrijd in de komende 12 weken).",
+      "phase_other": "Bedoeld voor een andere fase dan je huidige.",
+      "too_long": "Duurt {{weeks}} weken; de wedstrijd is over {{left}}.",
+      "time_ok": "{{n}} sessies per week – je gaf {{have}} op.",
+      "time_over": "Vraagt {{n}} sessies per week; je gaf {{have}} op.",
+      "gear_ok": "Alle oefeningen kunnen met het materiaal dat je hier hebt opgegeven.",
+      "gear_missing": "Voor {{n}} oefeningen ontbreekt hier het materiaal (vervanging mogelijk tijdens de training).",
+      "level_beginner": "Beginnersplan – past bij minder dan een jaar trainingservaring.",
+      "level_high": "Voor gevorderden; je gaf minder dan een jaar trainingservaring op."
+    },
+    "reviewed": "Alle regels van het plan zijn vakkundig gecontroleerd.",
+    "unreviewed": "Nog niet gecontroleerd – testfase: {{n}} van {{total}} regels zijn nog niet gecontroleerd (alleen zichtbaar in voorbeeldmodus).",
+    "open": "Plan bekijken",
+    "alternatives": "Andere passende plannen",
+    "noAuto": "KYDON neemt niets vanzelf over: een plan wordt pas op de planpagina overgenomen, met jouw tik.",
+    "status": {
+      "gate_closed": "KYDON beveelt pas een plan aan als de beoordelingspoort gehaald is.",
+      "tests_missing": "Voor een aanbeveling heeft elke verplichte test een meting binnen zijn maximale leeftijd nodig.",
+      "no_plan": "De bibliotheek heeft nog geen passend plan voor jouw sport.",
+      "unreviewed_hidden": "Er zijn passende plannen, maar hun regels zijn nog niet gecontroleerd. Ze verschijnen na de controle."
+    }
+  },
+  "coachMaxAge": {
+    "title": "Maximale leeftijd van metingen",
+    "intro": "Hoe oud een meting maximaal mag zijn om door de coach gebruikt te worden. Dit is een productinstelling, geen norm. Toegestaan: {{min}} tot {{max}} dagen. De instelling geldt voor deze persoon en wordt met diens gegevens opgeslagen.",
+    "defaultTitle": "Standaard",
+    "allTests": "Alle tests",
+    "perTestTitle": "Per verplichte test",
+    "otherTitle": "Andere tests met een eigen waarde",
+    "days": "{{n}} dagen",
+    "ownDefault": "Eigen standaard (product: {{n}} dagen)",
+    "inputLabel": "Dagen ({{min}}–{{max}})",
+    "reset": "Terugzetten",
+    "resetAll": "Alles terugzetten naar {{n}} dagen",
+    "gateNote": "Geldt voor de aanbeveling van de coach. De beoordelingspoort controleert verder met {{gate}} dagen.",
+    "source": {
+      "test": "Eigen waarde voor deze test",
+      "product_test": "Voorgegeven voor deze test",
+      "default": "Jouw standaard voor alle tests",
+      "product": "Standaard van het product"
+    }
+  },
+  "reaction": {
+    "device": "Apparaat: {{device}}",
+    "sameDevice": "Alleen metingen op dit apparaat zijn vergelijkbaar: {{n}} van {{all}} tot nu toe.",
+    "start": "Test starten ({{p}} oefenen, {{n}} geteld)",
+    "again": "Opnieuw",
+    "measuring": "Verversingsfrequentie wordt gemeten …",
+    "practice": "Oefening {{n}} van {{of}}",
+    "trial": "Poging {{n}} van {{of}}",
+    "box": "Vak {{n}}",
+    "note": {
+      "early": "Te vroeg – valse start, de poging begint opnieuw.",
+      "wrong": "Verkeerd vak – telt als fout.",
+      "slow": "Niet getikt – poging overgeslagen."
+    },
+    "aborted": "Afgebroken na {{n}} valse starts op rij – geen resultaat.",
+    "result": "Mediaan {{median}} ms, spreiding {{sd}} ms ({{valid}} van {{of}} geldig). De waarden staan in het formulier; sla op zoals altijd.",
+    "tooFew": "Te weinig geldige pogingen ({{valid}} van {{of}}) – geen resultaat. Probeer het opnieuw.",
+    "discarded": "Verworpen: {{early}} valse starts, {{fast}} onder 100 ms, {{slow}} overgeslagen, {{wrong}} fout, {{out}} uitschieters.",
+    "noNorms": "Milliseconden op een scherm hangen af van het apparaat (verversingsfrequentie, touch). Daarom geen beoordeling tegen normen en geen vergelijking met andere apparaten; sneller of langzamer alleen boven je eigen meetfout."
+  },
+  "barPath": {
+    "eyebrow": "Training",
+    "title": "Stangbaan",
+    "intro": "Baan, herhalingen en tempo van de halter uit een video – geanalyseerd op je toestel. De halterschijf wordt gevolgd; haar diameter geeft de schaal.",
+    "exercise": "Oefening: {{name}}",
+    "setup": {
+      "title": "Zo film je",
+      "side": "Zijdelings opstellen, telefoon op stanghoogte en stil (statief of gesteund).",
+      "axis": "De stang wijst naar de camera – de schijf lijkt rond, niet ovaal.",
+      "plate": "De hele schijf blijft de hele set in beeld.",
+      "fps": "Film indien mogelijk met 60 beelden per seconde."
+    },
+    "privacy": "De video blijft op je apparaat en wordt niet geüpload of opgeslagen. Je kunt alleen de kengetallen opslaan (knop hierboven), nooit de video of de baan.",
+    "record": "Opnemen",
+    "choose": "Video kiezen",
+    "loading": "Video wordt geladen …",
+    "unreadable": "De browser kan deze video niet openen. Probeer een andere opname.",
+    "tapTitle": "Schijf aantikken (optioneel)",
+    "tapHint": "Tik op het midden van de halterschijf. Zonder tik zoekt KYDON de schijf die beweegt.",
+    "tapSet": "Schijf gemarkeerd.",
+    "tapClear": "Markering wissen",
+    "plate": "Schijfdiameter",
+    "plateNote": "Standaard 45 cm (wedstrijdschijf), toegestaan 20–60 cm. Hij geeft de schaal voor absolute waarden.",
+    "analyze": "Analyseren",
+    "analyzing": "Bezig met analyseren … {{percent}} %",
+    "cancel": "Annuleren",
+    "again": "Andere video",
+    "entry": "Stangbaan meten",
+    "entrySub": "Uit een zijdelings gefilmde video",
+    "result": {
+      "path": "Stangbaan",
+      "reps": "Herhalingen",
+      "lossLabel": "Snelheidsverlies in de set",
+      "tempo": "Tempo per herhaling",
+      "estimate": "relatief tot de snelste · schatting",
+      "rep": "Hh {{n}}",
+      "loss": "Snelheidsverlies in de set: −{{percent}} % (snelste tegenover laatste herhaling).",
+      "lossBand": "Meetfout ±{{band}} procentpunten.",
+      "lossNoise": "Het verschil valt binnen de meetfout (±{{band}} procentpunten) – er is geen snelheidsverlies te zien.",
+      "lossNone": "Het snelheidsverlies verschijnt vanaf twee herhalingen.",
+      "noCompare": "Een vergelijking met andere dagen komt pas als de methode met een meetapparaat is gecontroleerd."
+    },
+    "abs": {
+      "title": "Absolute waarden",
+      "unreviewed": "niet gecontroleerd",
+      "note": "Alleen in de preview. Niet gecontroleerd met een meetapparaat. De foutmarge (±) komt uit synthetische tests met gerenderde schijven en is een ondergrens voor echte video's.",
+      "rep": "Hh",
+      "mean": "Gem. m/s",
+      "peak": "Piek m/s",
+      "travel": "Weg cm",
+      "lateral": "Zijwaarts cm",
+      "meta": "{{fps}} beelden/s · schijf {{px}} px · schaal ±{{scale}} %"
+    },
+    "hint": {
+      "notFound": "Geen schijf gevonden. Tik de schijf aan in het eerste beeld of film van dichterbij.",
+      "fewDetections": "De schijf was in veel beelden niet te herkennen (bedekt, onscherp of buiten beeld).",
+      "tilted": "De schijf lijkt ovaal: de camera staat schuin ten opzichte van de stang. Lees de waarden voorzichtig en film de volgende keer precies van opzij.",
+      "lowFps": "Onder 50 beelden per seconde worden begin en einde van elke herhaling onnauwkeurig. Film indien mogelijk met 60 beelden per seconde.",
+      "smallPlate": "De schijf is klein in beeld. Dichterbij gaan maakt de meting nauwkeuriger.",
+      "edge": "De schijf raakt de beeldrand. De hele schijf moet in beeld blijven.",
+      "noReps": "Geen herhaling herkend (weg onder 15 cm of geen verticale beweging).",
+      "tapMissed": "Op de getikte plek lag geen schijf; KYDON heeft zelf gezocht.",
+      "dropped": "Bij het lezen zijn {{count}} beelden overgeslagen."
+    }
+  },
+  "startSheet": {
+    "eyebrow": "Voor de start",
+    "close": "Sluiten zonder te starten",
+    "onlyToday": "Geldt alleen voor deze training; het plan blijft zoals het is.",
+    "sets": "Sets",
+    "restS": "Pauze (sec)",
+    "restKind": "Soort pauze",
+    "target": "Doel",
+    "mode": {
+      "pace": "Doeltempo",
+      "seg": "Doeltijd per stuk",
+      "dur": "Doelduur",
+      "dist": "Doelafstand"
+    },
+    "field": {
+      "pace": "Doeltempo (min:s per km)",
+      "seg": "Doeltijd per stuk (min:s)",
+      "dur": "Doelduur (minuten)",
+      "dist": "Doelafstand (km)"
+    },
+    "fromPlan": "Plan: {{pace}} /km",
+    "fromLast": "Vorige keer: {{pace}} /km",
+    "fromTest": "Uit test: {{pace}} /km",
+    "testWhy": "Wedstrijdtempo over deze afstand, voorspeld uit {{test}} van {{day}}.",
+    "riegelGroup": "Exponent {{exp}} ({{group}}).",
+    "decimal": ",",
+    "riegel": {
+      "men": "mannen",
+      "women": "vrouwen",
+      "men_over_40": "mannen 40+",
+      "unknown": "geen geslacht opgegeven, benadering"
+    },
+    "unit": {
+      "watt": "Doelvermogen (watt)",
+      "split_500": "Doeltijd per 500 m (min:s)",
+      "split_100": "Doeltijd per 100 m (min:s)"
+    },
+    "sub": {
+      "watt": "Doel {{value}} W",
+      "split_500": "Doel {{value}} /500 m",
+      "split_100": "Doel {{value}} /100 m"
+    },
+    "go": "Start"
+  },
+  "motionLog": {
+    "title": "Opgeslagen analyses",
+    "save": "Samenvatting opslaan",
+    "saved": "Opgeslagen",
+    "saveNote": "Alleen de kengetallen worden opgeslagen, met datum – geen video, geen beeld, geen lichaams- of baanpunten. Elke invoer is gemarkeerd als „niet gevalideerd”; invoeren worden niet met elkaar vergeleken.",
+    "unvalidated": "niet gevalideerd",
+    "version": "Analyse {{version}}",
+    "delete": "Invoer verwijderen",
+    "fps": "{{fps}} beelden/s",
+    "gait": {
+      "cadence": "{{value}} ± {{band}} passen/min",
+      "contact": "Contact {{value}} ± {{band}} ms",
+      "strike": "Voetlanding {{value}} ± {{band}}°",
+      "step": "Pas {{value}} ± {{band}} m"
+    },
+    "bar": {
+      "reps": "Herhalingen: {{n}}",
+      "loss": "Snelheidsverlies −{{percent}} % (±{{band}})",
+      "lossNoise": "Snelheidsverlies binnen de meetfout (±{{band}})",
+      "velocity": "m/s, niet gecontroleerd: {{values}}"
+    }
+  },
+  "storeOwner": {
+    "title": "Deze gegevens worden niet overgedragen",
+    "unknown": "Op dit apparaat staan gegevens waarvan niet duidelijk is bij welk account ze horen. Er is niets overgedragen en de gegevens blijven hier. Zijn ze van jou: exporteer ze in je profiel en importeer het bestand daar opnieuw. Daarna kun je ze bevestigen.",
+    "claimable": "Deze gegevens zijn uit een bestand geïmporteerd, of na jou was hier een ander account ingelogd dat iets kan hebben toegevoegd. Er is niets overgedragen. Controleer de gegevens en bevestig alleen als alles van jou is of je ze mag beheren. De bevestiging zelf draagt nog niets over.",
+    "foreign": "De gegevens op dit apparaat horen bij een ander account. Ze blijven hier staan en gaan niet naar het jouwe. Alleen wie met het andere account inlogt, kan ze synchroniseren. Gebruik voor je eigen gegevens het liefst een ander apparaat. Maak dit pas leeg als de ander hier heeft ingelogd en de gegevens in het profiel heeft geëxporteerd: bij het leegmaken gaan ze hier verloren.",
+    "team": "Op dit apparaat staan nog de gegevens van een team waarin je nu niet werkt. Ze blijven hier staan en gaan niet naar jouw account.",
+    "names": "Hier staan: {{names}}",
+    "unnamed": "zonder naam",
+    "confirm": "Ja, dit zijn mijn gegevens",
+    "nothingSent": "Er is niets overgedragen."
+  },
+  "serverErase": {
+    "pending": "Nog niet op de server verwijderd: {{count}}.",
+    "locked": "Daarvoor heeft dit apparaat je zin nodig. Ontgrendel de tweede kopie, dan verwijdert KYDON vanzelf.",
+    "offline": "De server heeft het nog niet bevestigd. KYDON probeert het opnieuw als je dit onderdeel opent.",
+    "blocked": "Het staat niet vast dat de gegevens op dit apparaat bij je account horen. Op de server is niets verwijderd.",
+    "retry": "Opnieuw proberen",
+    "done": "Op de server verwijderd: {{count}}.",
+    "shares": "Kopieën van deze categorieën voor trainers zijn verwijderd. Wil je ze blijven delen, geef ze dan opnieuw vrij.",
+    "wipe": "Nog niet op de server verwijderd: {{count}}. Synchroniseer eerst, anders blijven deze gegevens daar.",
+    "person": "Met de volgende synchronisatie wordt deze persoon ook op de server verwijderd, met de gezondheidsgegevens. In een team kan alleen de eigenaar dat.",
+    "syncPending": "Met de volgende synchronisatie worden op de server verwijderd: {{count}}.",
+    "goneTitle": "Op een ander apparaat verwijderd",
+    "goneBody": "Deze persoon is op de server verwijderd, maar staat hier nog. KYDON heeft niets opnieuw geüpload.",
+    "goneLast": "Het is de enige persoon op dit apparaat. “Alle gegevens verwijderen” haalt die weg.",
+    "goneKeep": "Behouden en opnieuw uploaden",
+    "goneDelete": "Ook hier verwijderen",
+    "offKeeps": "Uitschakelen beëindigt de overdracht. Wat al op de server staat, blijft daar tot je het verwijdert.",
+    "drop": "Serverkopie verwijderen",
+    "dropConfirm": "Van de server verwijderd worden de profielen, metingen, het dagboek, sessies, beslissingen, gedeelde check-ins en maaltijden van je account. De synchronisatie wordt uitgeschakeld. Op dit apparaat blijft alles staan. De versleutelde tweede kopie van je gezondheidsgegevens verwijder je in het gezondheidsonderdeel.",
+    "dropYes": "Van de server verwijderen",
+    "dropDone": "De serverkopie is verwijderd.",
+    "dropTeam": "Dat kan niet zolang een team met deze gegevens werkt.",
+    "dropFailed": "Dat is niet gelukt. Probeer het opnieuw.",
+    "unsupported": "De server kan afzonderlijke gezondheidsgegevens nog niet verwijderen. Op de server is hiervan niets verwijderd. KYDON doet het zodra het kan.",
+    "refused": "Niet overgenomen: {{names}}. De server heeft de wijziging geweigerd. Daar blijft alles zoals het was; je wijziging blijft op dit apparaat.",
+    "unclear": "KYDON is gestopt: de server heeft onder dezelfde code misschien gezondheidsgegevens van iemand anders. Zolang dat niet duidelijk is, wordt voor deze persoon niets verzonden en niets verwijderd. Is het dezelfde persoon, vul dan op beide apparaten dezelfde naam in, synchroniseer in je profiel en beantwoord daar de vraag. Is het iemand anders, voeg de persoon hier dan toe als nieuwe atleet.",
+    "unsaved": "Gestopt: de gegevens op dit apparaat staan nog niet in je account, en de overstap naar het team zou ze vervangen. Verlaat het team, synchroniseer en word weer lid. Of exporteer je gegevens en verwijder ze daarna hier.",
+    "otherPerson": "Let op: onder deze code staat op de server misschien iemand anders. Upload alleen als het dezelfde persoon is: het profiel op de server wordt vervangen, dagboek en sessies van beide kanten komen samen. Is het iemand anders, upload dan niet en voeg de persoon hier toe als nieuwe atleet."
   }
 }

@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { TRAINING_RULES } from '@/data/trainingRules'
 import { INTENTS, type Phase } from '@/domain/trainingTypes'
 import { blocksFor, durationOf } from '@/domain/trainingPlan'
+import { INTENT_OF_TEMPLATE } from '@/domain/library'
 import { eligibleRules, specificityFor, type PlanMode } from '@/domain/trainingRules'
 import { createOwnBlock, mondayOnOrAfter } from '@/domain/trainingBlock'
 import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
@@ -21,7 +22,11 @@ import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/loca
 export const PLAN_FILE_FORMAT = 'kydon-plan'
 export const PLAN_FILE_VERSION = 1
 export const PLAN_FILE_MAX_BYTES = 200_000
+/** Mehr Einheiten als ein Bibliotheksplan über 16 Wochen mit fünf Einheiten je Woche hat. */
+export const PLAN_FILE_MAX_SESSIONS = 120
 
+/** Absichten der Regeln und der Bibliothekspläne; beide haben Übersetzungen und Anzeige. */
+const KNOWN_INTENTS: ReadonlySet<string> = new Set([...INTENTS, ...Object.values(INTENT_OF_TEMPLATE)])
 const phaseSchema = z.enum(['GPP', 'BUILD', 'SPECIFIC', 'TAPER', 'TRANSITION'])
 const fileSession = z.object({
   day: z.number().int().min(1).max(7),
@@ -33,7 +38,7 @@ const fileSession = z.object({
   minutes: z.number().int().min(1).max(600).nullable().default(null),
   ruleId: z.string().max(60).nullable().default(null),
   exercises: z
-    .array(z.object({ name: z.string().min(1).max(60), sets: z.number().int().min(1).max(20), reps: z.number().int().min(1).max(100).nullable().default(null), load: z.string().max(30).default('') }))
+    .array(z.object({ name: z.string().min(1).max(60), sets: z.number().int().min(1).max(20), reps: z.number().int().min(1).max(100).nullable().default(null), load: z.string().max(30).default(''), superset: z.enum(['A', 'B', 'C', 'D', 'E', 'F']).optional() }))
     .max(10)
     .default([]),
 })
@@ -43,7 +48,9 @@ const fileSchema = z.object({
   name: z.string().max(60).default(''),
   weeks: z.number().int().min(1).max(26),
   phase: phaseSchema.default('BUILD'),
-  sessions: z.array(fileSession).max(60),
+  /** Reihenfolge statt Wochentage (Schema 44). Fehlt in älteren Dateien. */
+  rotation: z.boolean().optional(),
+  sessions: z.array(fileSession).max(PLAN_FILE_MAX_SESSIONS),
 })
 
 export function exportPlan(block: StoredTrainingBlock): string {
@@ -53,6 +60,7 @@ export function exportPlan(block: StoredTrainingBlock): string {
     name: block.name,
     weeks: block.weeks,
     phase: block.phase,
+    ...(block.rotation ? { rotation: true } : {}),
     sessions: block.sessions
       .filter((s) => !s.removed)
       .map((s) => ({
@@ -61,10 +69,22 @@ export function exportPlan(block: StoredTrainingBlock): string {
         weekTo: s.weekTo,
         intent: s.primaryIntent,
         title: s.title,
-        note: s.note,
-        minutes: s.kind === 'own' ? s.plannedDurationMin : null,
+        // «reduced» ist bei Bibliotheksplänen ein Kennzeichen der Entlastungswoche, kein Text für den Empfänger.
+        note: s.kind === 'library' && s.note === 'reduced' ? '' : s.note,
+        minutes: s.kind === 'rule' ? null : s.plannedDurationMin,
         ruleId: s.kind === 'rule' ? s.ruleId : null,
-        exercises: s.blocks.flatMap((b) => (b.type === 'exercise' ? [{ name: b.name, sets: b.sets, reps: b.reps, load: b.load }] : [])),
+        // Übungen aus der Bibliothek gehen als gewöhnliche Übungen mit: Name, Sätze, Wiederholungen, Intensität.
+        // Regel, Evidenz und Prüfstatus bleiben beim Absender — beim Empfänger ist es eine eigene Einheit.
+        exercises: s.blocks
+          .flatMap((b) => {
+            if (b.type === 'exercise') return [{ name: b.name, sets: b.sets, reps: b.reps, load: b.load, ...(b.superset ? { superset: b.superset } : {}) }]
+            if (b.type === 'library_exercise') {
+              const reps = Number.parseInt(b.reps ?? '', 10)
+              return [{ name: b.name.slice(0, 60), sets: b.sets ?? 1, reps: Number.isFinite(reps) && reps >= 1 && reps <= 100 ? reps : null, load: (b.intensity ?? '').slice(0, 30), ...(b.superset ? { superset: b.superset } : {}) }]
+            }
+            return []
+          })
+          .slice(0, 10),
       })),
   }
   return JSON.stringify(file, null, 2)
@@ -111,6 +131,7 @@ export function importPlan(text: string, ctx: ImportContext): ImportResult {
   const f = parsed.data
   const block = createOwnBlock({ id: ctx.newId(), name: f.name || 'Import', family: ctx.family, disciplineId: ctx.disciplineId, phase: f.phase as Phase, weeks: f.weeks, startDay: ctx.startDay, now: ctx.now })
   block.startDay = mondayOnOrAfter(ctx.startDay)
+  if (f.rotation) block.rotation = true
   block.assignmentId = ctx.assignmentId ?? null
   const report: ImportReport = { fromRules: 0, own: 0, unknownRules: 0, skipped: 0 }
   const sessions: StoredPlannedSession[] = []
@@ -125,7 +146,7 @@ export function importPlan(text: string, ctx: ImportContext): ImportResult {
     const known = s.ruleId ? TRAINING_RULES.find((r) => r.id === s.ruleId) : null
     const usable = known && ctx.family && eligibleRules({ family: ctx.family, intent: known.intent, mode: ctx.mode, trainingAgeYears: ctx.trainingAgeYears }, TRAINING_RULES).some((r) => r.id === known.id)
     if (s.ruleId && !usable) report.unknownRules++
-    const intent = (INTENTS as readonly string[]).includes(s.intent) ? s.intent : null
+    const intent = KNOWN_INTENTS.has(s.intent) ? s.intent : null
     if (!usable && !intent) {
       report.skipped++
       continue
@@ -162,7 +183,7 @@ export function importPlan(text: string, ctx: ImportContext): ImportResult {
         evidenceSpecificity: null,
         plannedDurationMin: s.minutes,
         highIntensity: false,
-        blocks: s.exercises.map((e) => ({ type: 'exercise' as const, exerciseKey: null, name: e.name, sets: e.sets, reps: e.reps, load: e.load })),
+        blocks: s.exercises.map((e) => ({ type: 'exercise' as const, exerciseKey: null, name: e.name, sets: e.sets, reps: e.reps, load: e.load, ...(e.superset ? { superset: e.superset } : {}) })),
         retestMetric: '',
       }
     }

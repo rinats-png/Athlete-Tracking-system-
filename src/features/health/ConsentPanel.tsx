@@ -19,8 +19,10 @@ import { cn } from '@/lib/utils'
  *      Bildschirm dahinter erscheint gar nicht erst — eine gesperrte
  *      Eingabemaske wäre eine Einladung, die Einwilligung als Formalie zu
  *      behandeln.
- *   2. DER WIDERRUF LÖSCHT SOFORT. Er sagt vorher, wie viele Einträge
- *      verschwinden, und danach sind sie weg. Nicht ausgeblendet: weg.
+ *   2. DER WIDERRUF LÖSCHT HIER SOFORT, AUF DEM SERVER GLEICH DANACH. Er sagt
+ *      vorher, wie viele Einträge auf diesem Gerät verschwinden. Fehlt Netz
+ *      oder Phrase, steht darunter, dass der Server noch wartet (EraseStatus);
+ *      die Texte dürfen nie «gelöscht» sagen, bevor es so ist.
  *   3. DIE FASSUNG ZÄHLT MIT. Ändert sich der Text, gilt die alte Zustimmung
  *      nicht weiter — die App fragt erneut.
  */

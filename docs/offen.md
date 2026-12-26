@@ -1,0 +1,132 @@
+# Offen
+
+Die laufende Liste dessen, was noch zu tun ist oder auf eine Entscheidung wartet.
+Wird am Ende jeder Antwort in einer Zeile pro Punkt wiederholt und hier
+nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
+`docs/entscheidungen.md`.
+
+Stand: 28. Oktober 2026
+
+## Sofortkorrektur W1 (26.12.2026)
+
+- Behoben: Ein neues Gerät nach dem Einstieg ersetzt kein volles Dokument mehr, auch nicht auf «Diesen Bestand hochladen»; angeboten wird nur «Athleten vom Server holen».
+- Behoben: Wer am neuen Gerät schon etwas eingetragen hat, kann hochladen oder vom Server holen; der ersetzte Stand wird vorher gesichert (höchstens zehn Kopien) und lässt sich als Datei speichern. Ist der Speicher knapp, bleibt der alte Stand und die Frage offen. Bei zehn Kopien wird abgelehnt; «Person löschen» und Widerruf räumen die Kopien mit.
+- Offen: Die Kopie enthält vom Server nur das Dokument (Tagebuch, Einheiten und Mahlzeiten bleiben als Zeilen auf dem Server). Geräte mit der ausgelieferten App sind bis zur Auslieferung betroffen.
+
+## Beschlossen (eine Zeile: was und warum)
+
+- Ansagen mit fest eingebauter Frauen- und Männerstimme in 8 Sprachen (Auftraggeber, 28.10.; gebaut, `docs/stimmen.md`).
+- Bewegungsanalyse: Weg E1–E3 freigegeben (Auftraggeber, 28.10.); in Arbeit.
+
+- Farben: Dunkel = A «Lichtschein», Hell = D «hell, Sport dunkel» (Auftraggeber, 27.10.; umgesetzt).
+- Vollbild-Workout: Ansatz A + C mit Querformat und Sperre; Migration 46 für das Ergebnis; Sportfoto, wo eine Übung kein Foto hat (Auftraggeber, 27.10.).
+- Keine Dienst- oder Behördenstandards (Polizei, Militär): nicht wissenschaftlich hergeleitet (Auftraggeber, 27.10.).
+- Startpaket-Grenze 1500 KB: Puffer für den Ausbau (Auftraggeber, 27.10.).
+- Reaktionszeit nicht im Check-in: Millisekundenwerte hängen am Gerät, Check-in bleibt Selbsteinschätzung (Doktrin §4/§82).
+- Reaktionszeit als eigener Test (Einfach- und Wahlreaktion am Bildschirm), mit Geräteangabe, ohne Normen, Vergleich nur am selben Gerät (Auftraggeber, 27.10.; gebaut, `docs/reaktionszeit.md`).
+- Bereiche 9 (Anpassung eigener/berechneter Pläne) und 10 (KYDON-Coach) freigegeben und gebaut ohne Schemaänderung (Auftraggeber, 27.10.; `docs/trainingsbibliothek.md`).
+- Sprung per Kamera nur als Analyse einer Zeitlupenaufnahme: Live-Kamera mit 30 Bildern ist unbelegt, Flugzeit aus Zeitlupe ist gegen Kraftplatten geprüft.
+- Analysewerkzeug `bewegungsanalyse/` (vorher `laufanalyse/`) lebt außerhalb der App (Python, lokal): Modell- und Datenlizenzen sind für Produkt unklar.
+- Fußaufsatzwinkel: Rang «gemessen (markerlos, Fehler ±x°)», x aus der künstlichen Prüfung bei Bildrate und Rauschen des Videos, Klasse nur mit Unsicherheitsband (Auftraggeber, 27.10.; gebaut).
+- Ruhiges Design umgesetzt: Navigation vom alten Design, Titelfotos klein in der Zeile, Vollbild auch für Intervallblöcke; «Training starten» bei Lauf-/Intervalleinheiten öffnet direkt die Uhr (Auftraggeber, 27.10.).
+- Gesamtprüflauf 27.10.: 1906 grün; danach Palettenprüfung auf A/D umgestellt, Ausrüstungskennungen von 11 älteren Tests an ihren Text angeglichen (neue Kennung «Barren oder Dip-Station»), push.spec unter Last wackelig, einzeln 3× grün.
+- Pflichttests (Auftraggeber, 28.10.; erledigt): Profile unter 6 Kerntests mit den «Kern»-Nennungen der Mastertabelle v2 ergänzt (17 Profile, nur Feldtests, höchstens bis 6) — nichts erfunden; 32 Profile bleiben belegt unter 6, Liste in `docs/trainingsbibliothek.md` («KYDON-Coach»).
+- Höchstalter je Test (Auftraggeber, 28.10.; erledigt): unter der Coach-Empfehlung einstellbar (Standard und je Test, zurücksetzbar, 14–730 Tage), auf dem Gerät (`kydon.coachMaxAge.v1`), ohne Schemaänderung.
+- Kalenderdatei: TZID statt UTC (Auftraggeber, 28.10.; erledigt): Termine mit Uhrzeit als Wanduhrzeit mit `TZID` der Gerätezeitzone und `VTIMEZONE` (RFC 5545), ganztägig bleibt `DATE`.
+- Hantelweg über Detektor statt Marker; ohne frei lizenziertes Modell klassisch (Kreis/Ellipse + Kalman) plus Rezept zum Feinjustieren (Auftraggeber, 27.10.; gebaut, `bewegungsanalyse/README.md`).
+- Kamera E1 «Übungsregeln als Daten» (Auftraggeber, 28.10.; gebaut ohne Schemaänderung, `docs/kamera-zaehler.md`): 20 Regeln im Katalog, Merkmale je Wiederholung als Messwert, einziges Urteil Wettkampftiefe Kniebeuge (IPF, ungeprüft → nur Vorschau), Aufstellhilfe (Körper im Bild, Ansicht), Ansage der Wiederholungszahl.
+- Laufanalyse in der App (E2, Auftraggeber 28.10.; gebaut, `docs/laufanalyse-app.md`): Messkette Lauf auf MediaPipe «full», nur auf dem Gerät, nichts gespeichert (Schema bleibt 47); Kontaktzeit und Fußaufsatz erst ab 100 Bildern/s, Schrittlänge nur mit Geschwindigkeit; `bewegungsanalyse/` ist Prüfstand.
+- «Training starten» F1–F7 (Auftraggeber, 28.10.; gebaut ohne Schemaänderung, `docs/training-starten.md` → «Umsetzung»): ein Hauptknopf, Blatt je Art, Vollbild für alle Arten, Gesamtzeit oben mittig, Fehler Thruster-Bild/0 kg behoben, vergessene Sitzung nach 3 h ins Trainingslog gesichert (ohne RPE), «mit Karte starten» unter Profil → Training; Zielpace aus Test nur nach Riegel und nur in der Vorschau.
+- Hantelweg in der App (E3, Auftraggeber 28.10.; gebaut, `docs/hantelweg-app.md`): Kreis-Hough + Ellipse + Kalman/RTS in TypeScript auf dem Gerät; Bahn, Wiederholungen, relatives Tempo immer, m/s nur Vorschau und «ungeprüft»; nichts gespeichert, keine Schemaänderung.
+
+## Wartet auf dich
+
+| Was | Warum |
+|---|---|
+| Laufvideo (Seitenansicht, Hüfthöhe, ab 5 s, wenn möglich 120/240 fps) | Schritt 2 der Laufanalyse; ohne Clip keine echte Messung – auch die App-Laufanalyse (E2) ist nur künstlich geprüft |
+| Hantel-m/s gegen ein Messgerät prüfen (Linearwegaufnehmer, echte Sätze), dann `review` in `src/data/barPathValidation.ts` setzen; erst danach Kennzahlen am Satz speichern (Migration) | bis dahin m/s nur in der Vorschau, Fehlerband nur aus künstlicher Prüfung |
+| Hantelvideo (Seitenansicht, Achse zur Kamera) und gelabelte Bilder für den Detektor | klassischer Detektor nur an gerenderten Scheiben geprüft; Feintuning-Rezept wartet auf Daten |
+| Roboflow-Datensätze (CC BY 4.0 laut Suchergebnis) freigeben/prüfen | aus dieser Umgebung nicht erreichbar, Lizenz nicht am Original gelesen |
+| Pflichttests, Rest: 800 m/1500 m mit den «Kern»-Tests der Mastertabelle v2 ergänzen (Kernsatz heute aus Gesamtmaster v3)? «Zusatz»-Nennungen je Profil hochstufen? | 32 Profile bleiben belegt unter 6 (Liste in `docs/trainingsbibliothek.md`); ohne Entscheidung bleibt es dabei |
+| Pages/Actions bei privatem Repo prüfen | GitHub Pages braucht dafür einen bezahlten Plan; Actions-Minuten zählen |
+| Kamera: IPF-Tiefenregel am Volltext gegenlesen und prüfen lassen (Name, Datum); weitere Technikgrenzen nur mit Quelle (z. B. Klimmzug-Streckung, Bankdrücken) | bis dahin Tiefe nur im Vorschaubau, alles andere nur als Messwert (`src/data/cameraExercises.ts`) |
+| Kamera-Zähler an echten Aufnahmen prüfen (je Übung ein kurzes Video, seitlich/von vorn) | Zählung und Merkmale bisher nur an synthetischen Körperpunkten geprüft |
+| Zielpace aus Test fachlich prüfen (Riegel, `data/paceRules.ts`) und ggf. eine belegte Trainingstempo-Regel (Schwelle, CS-Anteil) liefern | bis dahin nur Vorschau, nur 1,5–42,2 km |
+
+## Wartet auf mich
+
+| Was | Stand |
+|---|---|
+| Bewegungsanalyse: Lauf, Hantel, Sprung in `bewegungsanalyse/` | Kern, Messketten, künstliche Prüfung und pytest gebaut (27.10.); offen: Abgleich an echtem Video (Schritt 4, zweite Hälfte), Halbautomatik der Fersen-/Zehenprüfung am Einzelbild |
+| Sprung per Kamera in KYDON | nur als Analyse einer Zeitlupenaufnahme, nach Prüfung gegen Kraftplatte/Sprungmatte |
+| Laufanalyse App (E2): Abgleich an echtem Video, Zeitlupe im Browser prüfen, Rechenzeit des Fehlerbands auf älteren Telefonen; Model Card «lite»/«full» am Original | `docs/laufanalyse-app.md`, Abschnitt «Offen» |
+| Lizenz des Posenmodells klären (Halpe, Body7) | vor jeder Nutzung in KYDON; MediaPipe (Apache 2.0) läuft dort bereits |
+| RepDB | Lizenz neu lesen, Repo ist jetzt privat |
+| Reaktionszeit: Messfehler je Gerät auch in Verlauf, Analyse, Jahresrückblick; Volltext Deary-Liewald gegenlesen; Bild im Stil | `docs/reaktionszeit.md`, Abschnitt «Offen» |
+
+## Aus `docs/trainingsbibliothek.md` («Offene Bereiche»)
+
+- Erledigt am 27.10.: 7, 8, 9, 10, 11, 12, 14, 18, 20.
+- Gebaut am 27.10. (Schema 47), Server noch nicht eingespielt: 17 (Verschiebungen und Sätze beim Trainer), 19 (Uhrzeit und Erinnerung).
+- Erledigt am 27.10. auch 4 (Inhalte der Bibliothek in 8 Sprachen; fachliches Gegenlesen durch Muttersprachler steht aus, Wall-Ball «Kurzhantel-Ball» → Seed-Autor). webcal-Abo: gebaut 28.10. (Abschnitt unten).
+- Nur bei Rechteklärung: 13 (Medien).
+- Befund an den Seed-Autor (Bereich 7): Entlastungswochen von HYROX Performance 12 W und Powerlifting Peak 8 W liegen außerhalb des Bandes ihrer Regel.
+
+## Nicht in meiner Hand
+
+| Was | Wer |
+|---|---|
+| Fachliche Prüfung der 2-für-2-Regel und der 37 Methodenregeln | Fachexperte |
+| USDA-/BLS-Daten | Netzfreigabe für `fdc.nal.usda.gov` und Lizenzfrage BLS |
+| Offene Bereiche 1, 3, 5, 6, 15, 16 (Fachprüfung, Messfehler, Redaktion, Seed-Inhalt) | Fachexperte bzw. Autor des Seeds; Einordnung siehe Antwort vom 27.10. |
+
+## Agent C, 28.10.: Kerntests 800/1500 m und Quellenprüfung online
+
+- Erledigt: 800 m (`run_3min_all_out`, `flying_sprint_20m`) und 1500 m (`critical_speed_run`, `run_5min_mas`) mit den «Kern»-Nennungen der Mastertabelle v2 auf je 6 Kerntests ergänzt; einen eigenen 800-/1500-m-Zeitlauf nennt die Tabelle nicht, keiner angelegt. Damit ist die Zeile «Pflichttests, Rest» oben für 800/1500 m erledigt; «Zusatz»-Hochstufung bleibt offen (30 Profile unter 6).
+- Quellenprüfung (Befunde: `docs/quellenpruefung.md`, letzter Abschnitt); Prüfstatus überall unverändert «ungeprüft».
+- Erledigt am 28.10.: Riegel-Exponent je Gruppe (Männer 1,077, Frauen 1,083, Männer ab 40 1,054; Frauen ab 40 → Frauen; ohne Geschlecht 1,06) in Zielpace und Läufe-Prognose (`domain/riegel.ts`, `tests/riegel.spec.ts`). Prüfstatus bleibt «ungeprüft»; Volltext 1981 nicht gelesen.
+- Erledigt: Laufanalyse-Aufnahmehinweis «höchstens etwa 4 m von der Kamera» (Model Card, 8 Sprachen).
+- Netzfreigabe nötig für Volltexte: powerlifting.sport (IPF-PDF), link.springer.com (Deary-Liewald, Abstand 1–3 s), jstor.org (Riegel).
+
+## Live eingespielt am 28.10.2026
+
+- Funktion `push` Version 3 (Aktion `training`) ausgeliefert.
+- Migrationen `20261027100000_plan_assignment_details.sql` und `20261027110000_push_training.sql` vom Auftraggeber im SQL-Editor eingespielt (vorher lokal gegen Postgres 16 geprüft; Fehler `time` in RETURNS TABLE behoben). Geprüft: Tabellen `plan_assignment_moves`, `push_training` mit RLS, Spalte `share_details`, vier neue Funktionen, Cron `push-training` (`3-59/10 * * * *`).
+- Sicherheitsberater danach: nichts Neues zu den neuen Tabellen; die Hinweise «security definer für angemeldete Nutzer» sind das gewollte Muster (Prüfung im Funktionsrumpf). Offen beim Auftraggeber: «Leaked Password Protection» in Supabase Auth einschalten (Dashboard → Authentication → Passwords).
+
+## Schema 48 (28.10.)
+
+Gebaut: Lauf- und Hantelanalyse speichern auf Wunsch die Zusammenfassung (nur
+Kennzahlen, fest «nicht validiert», mit Fassung der Auswertung, Liste ohne
+Vergleich); eigene Grenzen am Block und Höchstalter des Coachs je Athlet im
+Bestand (alte Gerätewerte `kydon.ownBounds.v1`/`kydon.coachMaxAge.v1` beim
+ersten Laden übernommen und entfernt); vergessene Einheit auch ins Tagebuch
+mit RPE «nicht erfasst» (null + Kennzeichen, keine Last). Damit erledigt:
+«Laufanalyse: Werte speichern?», «Vergessene Sitzung ohne RPE auch ins
+Tagebuch?», «Eigene Grenzen und Höchstalter ins Schema übernehmen» (oben
+gestrichen).
+
+| Was | Warum |
+|---|---|
+| Datenschutzerklärung: Satz zu gespeicherten Lauf-/Hantel-Kennzahlen (Abgleich wie übrige Athletendaten, keine Videos) | Rechtstext nur nach Rückfrage; `src/features/legal/texts.ts` liegt gerade bei einem anderen Strang |
+| Ältere App-Fassungen (Schema 47) im Abgleich verwerfen die neuen Felder beim Zurückschreiben des Athletendokuments | gilt für jede Schemaänderung; erst nach Update aller Geräte unkritisch |
+
+## Agent B, 28.10. (Kalender a, lange Einheit, Reaktionszeit-Messfehler, Datenschutz Kamera)
+
+- Erledigt: «Kalender aktualisieren» ohne Server (Variante a: feste UID, SEQUENCE/LAST-MODIFIED, Absagen als `STATUS:CANCELLED`, Hinweis im Plankalender; Merkzettel `kydon.calendar.export.v1` auf dem Gerät, `docs/kalender-erinnerung.md`) — damit ist die webcal-Zeile oben für Variante a entschieden; Push-Erinnerung (b) gab es schon.
+- Erledigt: Zeit-Vollbild über 3 h — Ausnahme bis geplante Dauer + 60 min (Puffer begründet in `src/domain/activeWorkout.ts`); gesicherte Zeit dann bis zur geplanten Dauer, als «angenommen» benannt (`docs/training-starten.md`).
+- Erledigt: Reaktionszeit-Messfehler je Gerät in Verlauf, Analyse, Jahresrückblick, Terminvergleich; Verlauf urteilt jetzt für alle Tests gegen den Messfehler.
+- Offen: belegter Messfehler (TEM/SWC) für Reaktionszeit am Touch-Bildschirm aus der Literatur — keiner hinterlegt, nichts erfunden; bis dahin «keine Aussage» unter vier Messungen auf demselben Gerät.
+- Offen: Trainernachweis (`coachProof.ts`), Hinweise (`insightEngine.ts`) und Fragen an KYDON nehmen bei Reaktionszeit den Messfehler jetzt vom jüngsten Gerät, vergleichen erste/letzte Messung aber noch nicht gerätegetrennt.
+- Offen (Rechtstext, Freigabe): Datenschutzerklärung de/en um «Kamera und Video (nur auf dem Gerät)» ergänzt (Stand 28.10.2026 belassen) — bitte gegenlesen (die übrigen Sprachen lesen die englische Fassung).
+
+## Kalender-Abo (webcal), gebaut 28.10.
+
+Entscheidung des Auftraggebers: echtes Abo (die Zeile «webcal-Abo: echtes Abo … oder kostenlos ohne Server» unter «Wartet auf dich» ist damit entschieden). Gebaut ohne Schemaänderung im Client; Einzelheiten `docs/kalender-erinnerung.md` → «Kalender-Abo (webcal), gebaut».
+
+| Was | Stand |
+|---|---|
+| Migration `supabase/migrations/20261028100000_calendar_feed.sql` einspielen | erledigt 28.10. (SQL-Editor; geprüft: RLS, 4 Richtlinien, Auslöser, anon ohne Zugriff) |
+| Edge Function `calendar-feed` ausliefern, danach Abruf prüfen (404 unbekannt, `text/calendar` bekannt) | ausgeliefert 28.10. (Version 1, ohne JWT); Abruf aus der Arbeitsumgebung gesperrt — mit dem ersten echten Abo prüfen |
+| Datenschutzerklärung, Abschnitt «Kalender-Abo» (de/en) freigeben | Text steht in `src/features/legal/texts.ts`, Freigabe des Auftraggebers |
+| An echten Kalendern prüfen (Apple, Google «Per URL», Outlook): Laden, Aktualisieren, neutrale Titel, Uhrzeit mit TZID | nach dem Ausliefern |

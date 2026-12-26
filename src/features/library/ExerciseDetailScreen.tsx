@@ -1,15 +1,17 @@
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { AlertTriangle, ExternalLink } from 'lucide-react'
+import { AlertTriangle, ExternalLink, Video } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { Row, RowThumb } from '@/components/ui/Row'
+import { barPathSuits } from '@/domain/barPath'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { resolveByName, substitutes } from '@/domain/library'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
 import { exerciseImageUrl } from '@/data/exerciseImages'
 import { useExerciseText, useLibrary } from './useLibrary'
-import { CoachPill, ComplexityDot, GermanOnlyNote } from './bits'
+import { CoachPill, ComplexityDot } from './bits'
 
 /**
  * Übungsdetail: der kanonische Datensatz der Übungsdatenbank. Ausführung als
@@ -40,8 +42,7 @@ export function ExerciseDetailScreen() {
 
   return (
     <div data-testid="exercise-detail">
-      <ScreenHeader eyebrow={t(`lib.cat.${e.category}`)} title={e.name} intro={e.section} />
-      <GermanOnlyNote />
+      <ScreenHeader eyebrow={t(`lib.cat.${e.category}`)} title={e.name} intro={e.section} image={img} />
       <div className="mb-4 flex flex-wrap items-center gap-2 text-[12px]">
         <span className="inline-flex items-center gap-1.5 rounded-pill border border-line px-3 py-1"><ComplexityDot level={e.complexity} />{t(`lib.complexity.${e.complexity}`)}</span>
         <CoachPill gate={e.coachGate} />
@@ -56,11 +57,15 @@ export function ExerciseDetailScreen() {
         </div>
       )}
 
+      {/* Langhantelübung mit senkrechtem Hantelweg: Messung aus einem Video (E3). */}
+      {barPathSuits(e) && (
+        <Row to={`/plan/hantelweg?ex=${encodeURIComponent(e.id)}`} testId="ex-bar-path" className="mb-4" lead={<RowThumb><Video aria-hidden /></RowThumb>} title={t('barPath.entry')} sub={t('barPath.entrySub')} />
+      )}
+
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel data-testid="ex-steps">
           <PanelHeader title={t('lib.execution')} />
           <div className="px-4 pb-4">
-            {img && <img src={img} alt="" width={320} height={200} loading="lazy" className="mb-3 h-40 w-full rounded object-cover" />}
             <ol className="space-y-2 text-[14px]">
               {x.steps.map((s, i) => (
                 <li key={i} className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-accent-quiet text-[12px] text-accent-text">{i + 1}</span><span>{s}</span></li>

@@ -26,6 +26,26 @@ Marke, Netzaufruf oder fremdes Design.
 | 3 | Anzeige: Form-Kurve, Wochenumfang, Ringe, Skyline, Rennprognose, ein Befund | ✅ |
 | 4 | Freiwilliges Rennwetter mit Einwilligung, Datenschutz anpassen (Rechtstext nur nach Freigabe) | ✅ gebaut, verborgen bis zur Freigabe |
 
+## Uhrdateien: FIT, GPX, TCX (27. Oktober 2026)
+
+Neben dem CSV-Export liest der Import einzelne Dateien der Uhr, auch viele auf
+einmal (`src/domain/activityFiles.ts`). Heraus kommt dieselbe Aktivität wie
+beim CSV; doppelte Einheiten (dieselbe Datei zweimal) zählen einmal.
+
+| Datei | Zeit | Strecke | Puls | Weiteres |
+|---|---|---|---|---|
+| FIT | Bewegungszeit (`total_timer_time`) und Gesamtzeit | vom Gerät | Mittel und Spitze vom Gerät | Anstieg, Kalorien, Kadenz vom Gerät; Trail über die Unter-Sportart |
+| TCX | Bewegungszeit aus den Runden, Gesamtzeit aus erstem und letztem Trackpunkt | Summe der Runden | Mittel nach Rundendauer gewichtet, Spitze | Kalorien, Kadenz |
+| GPX | nur Gesamtzeit (keine Bewegungszeit in GPX) | Grosskreis-Abstände der Punkte | aus der Garmin-Erweiterung | kein Anstieg: aus GPS-Höhen wäre er eine Schätzung |
+
+Sicherheit: FIT mit Grenzprüfung jedes Versatzes und Prüfsumme; GPX und TCX
+ohne XML-Parser, ohne Entitäten, DOCTYPE wird abgewiesen. Vorbild und
+FIT-Testdateien: GymCoach (MIT), siehe `docs/fremdquellen.md`.
+
+Damit ist die Entscheidung «kein FIT/GPX» aus `docs/gap-analysis.md` (§1, Nr. 2)
+für den Dateiimport aufgehoben (Auftrag vom 27.10.2026). Anbindungen an
+Garmin, Polar oder Strava über deren Schnittstellen bleiben weiter aussen vor.
+
 ## Stufe 1: was gebaut ist
 
 - `src/domain/activityImport.ts` (rein): Spalten über Namen in Deutsch und Englisch erkannt; bei doppelten Namen
@@ -54,7 +74,7 @@ Marke, Netzaufruf oder fremdes Design.
 `src/domain/runMetrics.ts` (rein, 23 Prüffälle mit handgerechneten Werten). Einstieg: `computeRunMetrics(aktivitäten, {restHr})`.
 
 - **Heute** = Tag der letzten Einheit; zwölf Monate = 365 Tage; Wochen Montag bis Sonntag (52 abgeschlossene plus laufende).
-- **Veröffentlicht:** VDOT (Daniels & Gilbert 1979; Daniels 2014), Riegel-Exponent 1,06, Fitness/Ermüdung/Form nach Banister et al. (1975).
+- **Veröffentlicht:** VDOT (Daniels & Gilbert 1979; Daniels 2014), Riegel mit Exponent je Gruppe nach Riegels Tabelle (Männer 1,07732, Frauen 1,08283, Männer ab 40 1,05352; Frauen ab 40 ohne eigene Gruppe → Wert der Frauen; ohne Geschlechtsangabe 1,06), Entscheidung des Auftraggebers vom 28.10.2026, Fitness/Ermüdung/Form nach Banister et al. (1975).
 - **Vorläufig (Formelregister):** Belastung aus quadriertem Pulsanteil und Faktoren ohne Puls (Schwimmen und Sonstiges 0,6 sind unsere Ergänzung, die Vorlage nannte sie nicht), Schwellenpuls und Zonen, Tempo bei gleichem Puls, die Namensregeln für lockere und harte Einheiten.
 - **Parameter:** Maximalpuls (zweite Bestätigung innerhalb 3 Schläge, nie über 215), Schwellenpuls aus dem stärksten Lauf zwischen 9,5 und 21,5 km (unter 15 km mal 0,98), Zonen bei 85/90/95/100 %. Ruhepuls fehlt: 50, als «angenommen» gekennzeichnet.
 - **Kennzahlen:** Form mit Wort (−25/−10/+5/+15), Rampe, akut zu chronisch (nur beschreibend), Monotonie, Sprung (jüngste Woche ab 30 km und über 30 %), abgeleitetes Wochenziel, Konstanz (Serien, Treffer der letzten sechs Wochen, aktive Tage), Rennen, Prognosespannen für 5 km, 10 km, Halbmarathon, Marathon, Lockerbereich (70 % und 62 % des VDOT), Taper-Projektion, Intensitätsverteilung, lockere und harte Läufe der letzten zwölf Wochen, Gewohnheit, Bestzeiten und Rekorde, Summen, Schuhe der letzten 90 Tage.

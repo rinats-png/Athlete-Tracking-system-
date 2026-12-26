@@ -30,13 +30,6 @@ export function UnreviewedBanner({ testId = 'lib-unreviewed' }: { testId?: strin
   )
 }
 
-/** Inhalte der Bibliothek liegen derzeit nur auf Deutsch vor (bewusste Ausnahme bis zur fachlichen Freigabe). */
-export function GermanOnlyNote() {
-  const { t, i18n } = useTranslation()
-  if (i18n.language.startsWith('de')) return null
-  return <p data-testid="lib-german-only" className="mb-3 text-[12px] text-ink-secondary">{t('lib.germanOnly')}</p>
-}
-
 /**
  * Kleines Schild «passt zu deiner Sportart» (`planFit`). Ohne gewählte
  * Sportart steht nichts da — dann gibt es nichts zu vergleichen.

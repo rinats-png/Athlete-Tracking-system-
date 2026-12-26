@@ -7,10 +7,13 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { TrendChart } from '@/components/charts/TrendChart'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { Thumb } from '@/components/ui/PhotoCard'
+import { testImageUrl } from '@/data/testImages'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
+import { comparableDevice, comparableResults, judgeChange, typicalErrorPercent } from '@/domain/change'
 import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
 import { formatDate, formatMeasurement, formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
@@ -24,9 +27,15 @@ const RANGE_DAYS: Record<Range, number | null> = { '1m': 31, '3m': 92, '6m': 183
  * Der Verlauf (Konzept §21): jeder Test über die Zeit, mit Zeitraum.
  *
  * «Verbessert» heisst: der letzte Wert im Zeitraum ist in Richtung des Tests
- * besser als der erste. Die Richtung kommt aus dem Test — eine schnellere
- * Zeit ist eine Verbesserung, obwohl die Zahl kleiner wird. Unter zwei
- * Messungen im Zeitraum gibt es keine Entwicklung, sondern den Satz dazu.
+ * besser als der erste — und zwar um mehr als den eigenen Messfehler
+ * (`judgeChange` in `domain/change.ts`, Regel 7). Die Richtung kommt aus dem
+ * Test — eine schnellere Zeit ist eine Verbesserung, obwohl die Zahl kleiner
+ * wird. Innerhalb des Messfehlers: «keine belegte Veränderung»; ist er noch
+ * unbekannt: «keine Aussage». Unter zwei Messungen im Zeitraum gibt es keine
+ * Entwicklung, sondern den Satz dazu.
+ *
+ * Gerätegebundene Tests (Reaktionszeit am Bildschirm): Kurve, Veränderung und
+ * Messfehler nur aus den Messungen auf dem Gerät der jüngsten Messung.
  */
 export function HistoryHome() {
   const { slug: routeSlug } = useParams()
@@ -51,15 +60,16 @@ export function HistoryHome() {
 
   const activeSlug = selected ?? measured[0]?.slug ?? null
   const test = activeSlug ? getTest(activeSlug) : null
+  const device = activeSlug ? comparableDevice(data.results, activeSlug) : null
   const points = useMemo(() => {
     if (!activeSlug) return []
     const days = RANGE_DAYS[range]
     const cutoff = days == null ? 0 : Date.now() - days * 86_400_000
-    return data.results
-      .filter((r) => r.testSlug === activeSlug && r.score != null && new Date(r.performedAt).getTime() >= cutoff)
-      .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+    return comparableResults(data.results, activeSlug, device)
+      .filter((r) => new Date(r.performedAt).getTime() >= cutoff)
       .map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
-  }, [data.results, activeSlug, range])
+  }, [data.results, activeSlug, range, device])
+  const error = activeSlug ? typicalErrorPercent(data.results, activeSlug, device) : null
 
   if (measured.length === 0) {
     return <EmptyState title={t('historyHome.emptyTitle')} body={t('historyHome.emptyBody')} />
@@ -69,8 +79,11 @@ export function HistoryHome() {
   const last = points[points.length - 1] ?? null
   const delta = first && last && points.length >= 2 ? last.value - first.value : null
   const deltaPercent = delta != null && first && first.value !== 0 ? (delta / Math.abs(first.value)) * 100 : null
+  // Richtungsbereinigt (positiv = besser), dann gegen den eigenen Messfehler.
+  const directed = deltaPercent == null || !test ? null : test.direction === 'lower_is_better' ? -deltaPercent : deltaPercent
+  const judged = directed == null ? null : judgeChange(directed, error)
   const improved =
-    delta == null || !test ? null : delta === 0 ? 'stable' : (test.direction === 'higher_is_better') === delta > 0 ? 'improved' : 'declined'
+    judged == null ? null : judged.verdict === 'better' ? 'improved' : judged.verdict === 'worse' ? 'declined' : judged.verdict === 'within_noise' ? 'withinNoise' : 'noVerdict'
   const fmt = (v: number) => {
     if (!test) return String(v)
     const m = formatMeasurement(v, test.primaryUnit, locale, data.profile.unitSystem)
@@ -85,9 +98,27 @@ export function HistoryHome() {
           passiert», die Kurve darunter «wie genau». */}
       {nodes.length >= 2 && (
         <Panel float className="rise mb-4">
-          <PanelHeader title={t('journey.title')} subtitle={t('journey.hint')} />
+          <PanelHeader title={t('journey.title')} note={t('journey.hint')} />
           <PerformanceJourney nodes={nodes} className="px-4 pt-4 pb-5" />
         </Panel>
+      )}
+
+      {/* Die gemessenen Tests als Bildreihe: antippen wählt die Kurve. */}
+      {measured.length > 1 && (
+        <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label={t('historyHome.chooseTest')} data-testid="history-thumbs">
+          {measured.slice(0, 12).map((m) => (
+            <button
+              key={m.slug}
+              type="button"
+              aria-pressed={m.slug === activeSlug}
+              onClick={() => setSelected(m.slug)}
+              className={cn('flex w-20 shrink-0 flex-col items-center gap-1 rounded-lg border p-1.5 text-center text-[11px] leading-tight', m.slug === activeSlug ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line text-ink-secondary')}
+            >
+              <Thumb src={testImageUrl(m.slug)} className="size-14" />
+              <span className="line-clamp-2">{pick(m.name, locale)}</span>
+            </button>
+          ))}
+        </div>
       )}
 
       <Panel ticked>
@@ -148,11 +179,23 @@ export function HistoryHome() {
               </div>
               <div>
                 <dt className="label-tag">{t('historyHome.development')}</dt>
-                <dd className={cn('mt-0.5 font-semibold', improved === 'improved' && 'text-delta-up', improved === 'declined' && 'text-delta-down')}>
+                <dd className={cn('mt-0.5 font-semibold', improved === 'improved' && 'text-delta-up', improved === 'declined' && 'text-delta-down')} data-testid="history-verdict" data-verdict={improved ?? 'insufficient'}>
                   {improved ? t(`historyHome.${improved}`) : t('historyHome.insufficient')}
                 </dd>
+                {improved && (
+                  <dd className="text-[11px] text-ink-muted" data-testid="history-error">
+                    {error == null || judged?.detectablePercent == null
+                      ? t('historyHome.errorUnknown')
+                      : t('historyHome.errorBasis', { error: formatNumber(error, locale, 1), detect: formatNumber(judged.detectablePercent, locale, 1) })}
+                  </dd>
+                )}
               </div>
             </dl>
+            {device && (
+              <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted" data-testid="history-device">
+                {t('historyHome.deviceOnly', { device })}
+              </p>
+            )}
           </>
         )}
       </Panel>

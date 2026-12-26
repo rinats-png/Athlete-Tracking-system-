@@ -101,6 +101,17 @@ export function ImprintScreen() {
           </li>
         </ul>
       </Panel>
+      {/* Fremdcode und Fremddaten mit Lizenztext (MIT verlangt den Hinweis in jeder Kopie): public/third-party-notices.txt, docs/fremdquellen.md. */}
+      <Panel className="mt-4" data-testid="imprint-opensource">
+        <PanelHeader title={t('legal.imprint.openSource')} subtitle={t('legal.imprint.openSourceIntro')} />
+        <p className="px-4 py-3 text-[13px] leading-relaxed">
+          <span className="text-ink-secondary">GymCoach (MIT) · MuscleMap (MIT) · free-exercise-db (Unlicense)</span>
+          <br />
+          <a href="/third-party-notices.txt" target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center text-[12px] underline underline-offset-2">
+            {t('legal.imprint.openSourceLink')}
+          </a>
+        </p>
+      </Panel>
       <p className="mt-4 text-[12px] leading-relaxed text-ink-muted">{t('legal.imprint.note')}</p>
     </Frame>
   )

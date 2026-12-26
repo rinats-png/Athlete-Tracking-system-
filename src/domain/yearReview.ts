@@ -1,5 +1,5 @@
 import { getTest } from '@/data/testCatalog'
-import { typicalErrorPercent, DETECTION_FACTOR } from '@/domain/change'
+import { comparableResults, typicalErrorPercent, DETECTION_FACTOR } from '@/domain/change'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /**
@@ -63,9 +63,15 @@ export function yearReview(
   }
 
   const changes: YearTestChange[] = []
-  for (const [testSlug, list] of bySlug) {
+  for (const [testSlug, all] of bySlug) {
     const test = getTest(testSlug)
-    if (!test || list.length < 2) continue
+    if (!test) continue
+    // Gerätegebundene Tests (Reaktionszeit am Bildschirm): erste und letzte
+    // Messung des Jahres nur auf dem Gerät, auf dem auch der Messfehler
+    // geschätzt wird (change.ts) — ein Gerätewechsel ist keine Entwicklung.
+    const comparable = new Set(comparableResults(results, testSlug).map((r) => r.id))
+    const list = all.filter((r) => comparable.has(r.id))
+    if (list.length < 2) continue
     const sorted = [...list].sort((a, b) => a.performedAt.localeCompare(b.performedAt))
     const first = sorted[0].score as number
     const last = sorted[sorted.length - 1].score as number

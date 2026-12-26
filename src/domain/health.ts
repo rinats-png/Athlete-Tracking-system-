@@ -48,7 +48,11 @@ export function allConsents(health: StoredHealth): CategoryConsent[] {
 
 export function grantConsent(health: StoredHealth, category: HealthCategory, at: string): StoredHealth {
   const rest = health.consents.filter((c) => c.category !== category)
-  return { ...health, consents: [...rest, { category, grantedAt: at, withdrawnAt: null, version: HEALTH_CONSENT_VERSION }] }
+  // Nie vor der letzten bekannten Handlung: Stammt der Widerruf von einem Gerät
+  // mit vorgehender Uhr, höbe er sonst jede neue Einwilligung wieder auf.
+  const last = Math.max(0, ...health.consents.filter((c) => c.category === category).map(actedAt))
+  const grantedAt = last >= time(at) && last > 0 ? new Date(last + 1).toISOString() : at
+  return { ...health, consents: [...rest, { category, grantedAt, withdrawnAt: null, version: HEALTH_CONSENT_VERSION }] }
 }
 
 /** Welche Liste zu welcher Kategorie gehört. Eine Stelle, damit der Widerruf nichts übersieht. */
@@ -59,6 +63,15 @@ const LIST_OF: Record<HealthCategory, keyof StoredHealth> = {
   selfImage: 'selfImage',
   meds: 'meds',
   photos: 'photos',
+}
+
+export function healthListOf(category: HealthCategory): string {
+  return LIST_OF[category]
+}
+
+/** Kategorien, deren Widerruf zwischen zwei Ständen dazugekommen ist. */
+export function newlyWithdrawn(before: StoredHealth, after: StoredHealth): HealthCategory[] {
+  return HEALTH_CATEGORIES.filter((c) => consentFor(after, c).state === 'withdrawn' && consentFor(before, c).state !== 'withdrawn')
 }
 
 /**
@@ -76,6 +89,40 @@ export function withdrawConsent(health: StoredHealth, category: HealthCategory, 
     consents: [...rest, { category, grantedAt: previous?.grantedAt ?? null, withdrawnAt: at, version: previous?.version ?? '' }],
     [LIST_OF[category]]: [],
   }
+}
+
+type ConsentRow = StoredHealth['consents'][number]
+const time = (iso: string | null) => (iso ? Date.parse(iso) || 0 : 0)
+/** Zeitpunkt der letzten Handlung einer Zeile. */
+const actedAt = (c: ConsentRow) => Math.max(time(c.grantedAt), time(c.withdrawnAt))
+
+/** Die gültige von zwei Zeilen derselben Kategorie. */
+function laterConsent(mine: ConsentRow, row: ConsentRow, now: number): ConsentRow {
+  if ((mine.withdrawnAt == null) === (row.withdrawnAt == null)) return actedAt(row) > actedAt(mine) ? row : mine
+  const [grant, end] = mine.withdrawnAt == null ? [mine, row] : [row, mine]
+  if (actedAt(end) >= actedAt(grant)) return end
+  // Eine Uhr darf um eine Minute abweichen. Eine Erteilung weiter in der Zukunft
+  // zählt nur als bewusste Antwort auf genau diesen Widerruf (grantConsent).
+  if (actedAt(grant) <= now + 60_000 || actedAt(grant) === actedAt(end) + 1) return grant
+  // Sonst gilt der Widerruf auch für sie, und zwar auf Dauer: Bei gleicher
+  // Erteilung gewinnt er überall, auch wenn die Zeit die falsche Uhr einholt.
+  return { ...end, grantedAt: grant.grantedAt, version: grant.version }
+}
+
+/**
+ * Zwei Einwilligungsstände zusammenführen, je Kategorie: Es gilt die jüngere
+ * Handlung, bei Gleichstand oder zweifelhafter Uhr der Widerruf. Gibt
+ * `current` selbst zurück, wenn `other` nichts Neueres enthält.
+ */
+export function mergeConsents(current: StoredHealth['consents'], other: StoredHealth['consents'], now = Date.now()): StoredHealth['consents'] {
+  let out = current
+  for (const row of other) {
+    if (!row || !HEALTH_CATEGORIES.includes(row.category)) continue
+    const mine = out.find((c) => c.category === row.category)
+    const valid = mine ? laterConsent(mine, row, now) : row
+    if (valid !== mine) out = mine ? out.map((c) => (c === mine ? valid : c)) : [...out, valid]
+  }
+  return out
 }
 
 /** Wie viele Einträge eine Kategorie trägt — für den Satz vor dem Widerruf. */

@@ -20,7 +20,9 @@ test.describe('Farbwelt bleibt', () => {
     // Mondlicht: Tinte, Jade, Moos, Nebelweiss — Mondstein: Nebel, tiefes Jade, kühle Tinte.
     // Angehoben am 16.09.2026: die frühere Silberfamilie war chromaarm und
     // las sich auf beiden Gründen als Grau. Hue gleich, Chroma höher.
-    for (const hex of ['#0B1014', '#7FE5B5', '#5E9B57', '#F2F7F8', '#EAF1F0', '#1E7D63', '#101A18']) {
+    // Ruhiges Design (27.10.2026, docs/design-ruhig.md «Helligkeit»): die
+    // Gründe sind jetzt dunkel A (#0E1513, Fläche #1C2622) und hell D (#F2F5F3).
+    for (const hex of ['#0E1513', '#1C2622', '#F2F5F3', '#7FE5B5', '#5E9B57', '#F2F7F8', '#1E7D63', '#101A18']) {
       expect(css, `${hex} fehlt`).toContain(hex)
     }
   })
@@ -251,25 +253,53 @@ test.describe('Action Orb', () => {
     // Beschriftet, nicht nur Symbol: ein Symbolfächer ist beim ersten Mal
     // ein Rätsel.
     await expect(page.getByRole('button', { name: 'Test durchführen' })).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Aus Tabelle übernehmen' })).toBeVisible()
+    await expect(page.getByTestId('orb-timer').filter({ visible: true })).toBeVisible()
 
     await page.keyboard.press('Escape')
     await expect(page.getByRole('button', { name: 'Test durchführen' })).toBeHidden()
   })
 
-  test('er verdeckt die Navigation nicht', async ({ page }) => {
+  test('er sitzt in der Leiste und verdeckt kein Dock-Symbol', async ({ page }) => {
     await openDemo(page)
     const nav = await floatingNav(page)
-    test.skip(nav == null, 'ab lg trägt die Kopfzeile die Navigation')
+    test.skip(nav == null, 'ab lg sitzt er in der Kopfzeile')
 
     const orbBox = await page.getByRole('button', { name: 'Schnellaktionen öffnen' }).boundingBox()
     const navBox = await nav!.boundingBox()
     expect(orbBox).toBeTruthy()
     expect(navBox).toBeTruthy()
-    expect(
-      orbBox!.y + orbBox!.height,
-      'der Orb sitzt über der Leiste, nicht darauf',
-    ).toBeLessThanOrEqual(navBox!.y + 2)
+    expect(orbBox!.y, 'der Orb liegt in der Leiste').toBeGreaterThanOrEqual(navBox!.y + navBox!.height - 90)
+    expect(orbBox!.y + orbBox!.height).toBeLessThanOrEqual(navBox!.y + navBox!.height)
+
+    // Was im Dock sichtbar ist, endet vor dem Orb: Symbole, die über den
+    // Rand des Docks hinausscrollen, werden dort abgeschnitten.
+    const dock = (await page.getByTestId('nav-dock').boundingBox())!
+    expect(dock.x + dock.width, 'das Dock endet vor dem Orb').toBeLessThanOrEqual(orbBox!.x)
+  })
+
+  test('er überdeckt keinen Inhalt der Seite, auch nicht beim Scrollen', async ({ page }) => {
+    await openDemo(page)
+    const nav = await floatingNav(page)
+    test.skip(nav == null, 'ab lg sitzt er in der Kopfzeile, ausserhalb des Inhalts')
+    await page.goto('/suche?q=kraft', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('search-screen')).toBeVisible()
+
+    // Unter dem Orb liegt die undurchsichtige Schiene, nie Inhalt: Was beim
+    // Scrollen darunter durchläuft, wird von der Schiene verdeckt, nicht vom Orb.
+    const rail = await nav!.locator('div[aria-hidden]').first().evaluate((e) => getComputedStyle(e).backgroundColor)
+    expect(rail, 'die Schiene ist nicht durchsichtig').not.toMatch(/rgba\(.*,\s*0\)|transparent/)
+    const orb = (await page.getByRole('button', { name: 'Schnellaktionen öffnen' }).boundingBox())!
+    const railBox = (await nav!.locator('div[aria-hidden]').first().boundingBox())!
+    expect(orb.y).toBeGreaterThanOrEqual(railBox.y)
+    expect(orb.y + orb.height).toBeLessThanOrEqual(railBox.y + railBox.height)
+
+    // Ganz unten bleibt Platz: kein Treffer liegt unter Schiene oder Orb.
+    await page.evaluate(() => window.scrollTo(0, 1e6))
+    const last = await page.evaluate(() => {
+      const items = [...document.querySelectorAll('main a, main button')].map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0)
+      return Math.max(...items.map((r) => r.bottom))
+    })
+    expect(last, 'letzter Inhalt endet über der Schiene').toBeLessThanOrEqual(railBox.y)
   })
 })
 

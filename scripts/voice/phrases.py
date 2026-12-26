@@ -1,0 +1,28 @@
+L=['de','en','fr','es','nl','da','sv','nb']
+P={
+'go':["Los!","Go!","C'est parti !","¡Vamos!","Start!","Kør!","Kör!","Kjør!"],
+'rest':["Pause.","Rest.","Repos.","Descanso.","Rust.","Pause.","Vila.","Pause."],
+'jogRest':["Trabpause.","Easy jog.","Récupération en trottinant.","Trote suave.","Dribbelpauze.","Rolig jog.","Lugn jogg.","Rolig jogg."],
+'done':["Geschafft!","Done!","Terminé !","¡Hecho!","Klaar!","Færdig!","Klart!","Ferdig!"],
+'allIntervals':["Alle Intervalle geschafft.","All intervals done.","Tous les intervalles sont faits.","Todos los intervalos completados.","Alle intervallen voltooid.","Alle intervaller klaret.","Alla intervall klara.","Alle intervaller fullført."],
+'last100':["Noch hundert Meter.","One hundred meters to go.","Plus que cent mètres.","Quedan cien metros.","Nog honderd meter.","Hundrede meter tilbage.","Hundra meter kvar.","Hundre meter igjen."],
+'lastRound':["Letzte Runde.","Last round.","Dernier tour.","Última ronda.","Laatste ronde.","Sidste runde.","Sista rundan.","Siste runde."],
+'halfway':["Halbzeit.","Halfway.","Mi-parcours.","Mitad.","Halverwege.","Halvvejs.","Halvvägs.","Halvveis."],
+'last3':["Letzte drei Sekunden.","Last three seconds.","Trois dernières secondes.","Últimos tres segundos.","Laatste drie seconden.","Sidste tre sekunder.","Sista tre sekunderna.","Siste tre sekunder."],
+'last5':["Letzte fünf Sekunden.","Last five seconds.","Cinq dernières secondes.","Últimos cinco segundos.","Laatste vijf seconden.","Sidste fem sekunder.","Sista fem sekunderna.","Siste fem sekunder."],
+'last10':["Letzte zehn Sekunden.","Last ten seconds.","Dix dernières secondes.","Últimos diez segundos.","Laatste tien seconden.","Sidste ti sekunder.","Sista tio sekunderna.","Siste ti sekunder."],
+'nextSet':["Nächster Satz.","Next set.","Série suivante.","Siguiente serie.","Volgende set.","Næste sæt.","Nästa set.","Neste sett."],
+'nextExercise':["Nächste Übung.","Next exercise.","Exercice suivant.","Siguiente ejercicio.","Volgende oefening.","Næste øvelse.","Nästa övning.","Neste øvelse."],
+'restOver':["Pause vorbei.","Rest is over.","Fin du repos.","Se acabó el descanso.","Pauze voorbij.","Pausen er slut.","Vilan är slut.","Pausen er over."],
+'start':["Training startet.","Workout starting.","L'entraînement commence.","Empieza el entrenamiento.","Training begint.","Træningen starter.","Träningen börjar.","Treningen starter."],
+'saved':["Training gespeichert.","Workout saved.","Entraînement enregistré.","Entrenamiento guardado.","Training opgeslagen.","Træningen er gemt.","Träningen är sparad.","Treningen er lagret."],
+'paused':["Pausiert.","Paused.","En pause.","En pausa.","Gepauzeerd.","Sat på pause.","Pausad.","Satt på pause."],
+'resumed':["Weiter geht's.","Back to it.","On reprend.","Seguimos.","We gaan verder.","Vi fortsætter.","Vi kör vidare.","Vi fortsetter."],
+'faster':["Etwas schneller.","A little faster.","Un peu plus vite.","Un poco más rápido.","Iets sneller.","Lidt hurtigere.","Lite snabbare.","Litt raskere."],
+'slower':["Etwas langsamer.","A little slower.","Un peu moins vite.","Un poco más despacio.","Iets rustiger.","Lidt langsommere.","Lite lugnare.","Litt roligere."],
+'onPace':["Im Zieltempo.","On target pace.","Allure cible.","Ritmo objetivo.","Op doeltempo.","I måltempo.","I måltempo.","I måltempo."],
+'wRound':["Runde","Round","Tour","Ronda","Ronde","Runde","Runda","Runde"],
+'wInterval':["Intervall","Interval","Intervalle","Intervalo","Interval","Interval","Intervall","Intervall"],
+'wKm':["Kilometer","Kilometer","Kilomètre","Kilómetro","Kilometer","Kilometer","Kilometer","Kilometer"],
+}
+NUMS=list(range(1,51))

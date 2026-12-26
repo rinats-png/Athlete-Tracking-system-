@@ -1,10 +1,12 @@
 import { OFF_NOTICE } from '@/lib/offNotice'
+import { mergeLegacySettings, readLegacySettings, removeLegacySettings } from './legacySettings'
 import {
   CURRENT_SCHEMA_VERSION,
   emptyData,
   parseStoredData,
   storedDataSchema,
   type LoadReport,
+  type QuarantineEntry,
   type AthleteView,
   type ValidatedAssessment,
   type ValidatedAthlete,
@@ -25,6 +27,8 @@ import {
   type ValidatedWorkoutSet,
   type ValidatedDecision,
   type ValidatedInsightState,
+  type ValidatedMotionEntry,
+  type ValidatedCoachMaxAge,
   type ValidatedCockpit,
   type ValidatedMeal,
   type ValidatedMealItem,
@@ -42,6 +46,9 @@ import {
   type ValidatedData,
   type ValidatedResult,
 } from './schema'
+import { clearQuarantine, flushQuarantine, setAsideEntries, snapshotQuarantine } from './quarantine'
+import { noteOpenWithdrawals } from './deletions'
+import { OWNER_KEY, forgetOwner, markImported, markTeamStore } from './teamOrigin'
 
 /**
  * Lokaler Speicher für den Gastmodus.
@@ -59,6 +66,21 @@ import {
  */
 
 const STORAGE_KEY = 'kydon.data.v1'
+
+/**
+ * Schreibsperre für einen Bestand aus einer neueren App-Fassung.
+ *
+ * Diese Fassung kennt dessen Felder nicht. Speicherte sie, ginge alles
+ * verloren, was sie nicht kennt — also wird gar nicht gespeichert, bis die
+ * App aktualisiert ist. Gesetzt beim Laden, gelöst nur durch einen Neustart
+ * mit einer passenden Fassung oder durch ausdrückliches Löschen.
+ */
+let writeLocked = false
+
+/** Ob der Bestand dieser Sitzung schreibgeschützt ist (neuere Fassung). */
+export function isWriteLocked(): boolean {
+  return writeLocked
+}
 
 export type StoredData = ValidatedData
 /**
@@ -88,6 +110,9 @@ export type StoredWorkoutExercise = ValidatedWorkoutExercise
 export type StoredWorkoutSet = ValidatedWorkoutSet
 export type StoredDecision = ValidatedDecision
 export type StoredInsightState = ValidatedInsightState
+/** Gespeicherte Lauf- oder Hantelanalyse: nur Kennzahlen, fest «nicht validiert» (ab Version 48). */
+export type StoredMotionEntry = ValidatedMotionEntry
+export type StoredCoachMaxAge = ValidatedCoachMaxAge
 export type StoredCockpit = ValidatedCockpit
 export type StoredMeal = ValidatedMeal
 export type StoredMealItem = ValidatedMealItem
@@ -115,6 +140,8 @@ export interface LoadResult {
    * dann darf die Zweitschrift einspringen.
    */
   absent: boolean
+  /** Der Bestand stammt aus einer neueren Fassung und wird nicht überschrieben. */
+  locked: boolean
 }
 
 /**
@@ -123,41 +150,101 @@ export interface LoadResult {
  * Bericht, nicht zu einer weissen Seite.
  */
 export function loadData(): LoadResult {
+  writeLocked = false
   let raw: string | null
   try {
     raw = localStorage.getItem(STORAGE_KEY)
   } catch {
-    return { data: emptyData(), report: emptyReport(), unavailable: true, absent: true }
+    return { data: emptyData(), report: emptyReport(), unavailable: true, absent: true, locked: false }
   }
 
-  if (!raw) return { data: emptyData(), report: emptyReport(), unavailable: false, absent: true }
+  if (!raw) return { data: emptyData(), report: emptyReport(), unavailable: false, absent: true, locked: false }
 
   let parsedJson: unknown
   try {
     parsedJson = JSON.parse(raw)
   } catch {
+    const entry: QuarantineEntry = { kind: 'file', id: '-', reason: 'Kein gültiges JSON', raw }
+    setAsideEntries([{ kind: entry.kind, id: entry.id, athleteId: null, path: '', reason: entry.reason, raw }])
     return {
       data: emptyData(),
-      report: { ...emptyReport(), rejected: [{ kind: 'file', id: '-', reason: 'Kein gültiges JSON' }] },
+      report: { ...emptyReport(), rejected: [{ kind: entry.kind, id: entry.id, reason: entry.reason }], quarantine: [entry] },
       unavailable: false,
       // Ein beschädigter Eintrag ist so gut wie keiner: die Zweitschrift ist
-      // die bessere Quelle.
+      // die bessere Quelle. Der Rohtext liegt vorher in der Quarantäne.
       absent: true,
+      locked: false,
     }
   }
 
-  const { data, report } = parseStoredData(parsedJson)
-  return { data: data ?? emptyData(), report, unavailable: false, absent: data == null }
+  const parsed = parseStoredData(parsedJson)
+  const report = parsed.report
+  let data = parsed.data
+  // Vor dem ersten Speichern aufbewahren; gelingt das nicht, sperrt saveData.
+  setAsideEntries(report.setAside)
+  if (data) noteOpenWithdrawals(data)
+  // Neuere Fassung: nicht «abwesend» — sonst spränge die (ältere)
+  // Zweitschrift ein und das nächste Speichern überschriebe den Bestand.
+  writeLocked = report.fromNewerVersion
+  if (data && !writeLocked) data = adoptLegacySettings(data)
+  return {
+    data: data ?? emptyData(),
+    report,
+    unavailable: false,
+    absent: data == null && !report.fromNewerVersion,
+    locked: writeLocked,
+  }
+}
+
+/**
+ * Eigene Grenzen und Höchstalter, die bis Schema 47 auf dem Gerät lagen, in
+ * den Bestand übernehmen (`legacySettings.ts`). Die alten Schlüssel fallen
+ * erst weg, wenn der Bestand mit ihnen gespeichert ist — scheitert das
+ * Speichern, bleiben sie für den nächsten Start liegen.
+ */
+function adoptLegacySettings(data: StoredData): StoredData {
+  const legacy = readLegacySettings()
+  if (!legacy) return data
+  const merged = mergeLegacySettings(data, legacy)
+  if (!merged.changed) {
+    removeLegacySettings()
+    return data
+  }
+  if (saveData(merged.data)) removeLegacySettings()
+  return merged.data
+}
+
+/** Bevor der gespeicherte Bestand verschwindet: Offene Widerrufe daraus gelten weiter. */
+function noteStoredWithdrawals(): void {
+  try {
+    const { data } = parseStoredData(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null'))
+    if (data) noteOpenWithdrawals(data)
+  } catch {
+    /* Kein lesbarer Bestand, kein Widerruf darin. */
+  }
 }
 
 function emptyReport(): LoadReport {
-  return { migratedFrom: null, fromNewerVersion: false, rejected: [] }
+  return { migratedFrom: null, fromNewerVersion: false, rejected: [], quarantine: [] }
 }
 
 export function saveData(data: StoredData): boolean {
+  // Ein Bestand aus einer neueren Fassung wird nicht überschrieben (s. o.).
+  if (writeLocked) return false
+  const next = JSON.stringify({ ...data, version: CURRENT_SCHEMA_VERSION })
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...data, version: CURRENT_SCHEMA_VERSION }))
-    return true
+    // Den Bestand erst überschreiben, wenn das Beiseitegelegte sicher liegt.
+    if (flushQuarantine()) {
+      localStorage.setItem(STORAGE_KEY, next)
+      return true
+    }
+    // Kein Platz für beides nebeneinander: Der gerettete Bestand ist kleiner
+    // und macht ihn frei. Reicht es trotzdem nicht, steht der alte wieder da.
+    const before = localStorage.getItem(STORAGE_KEY)
+    localStorage.setItem(STORAGE_KEY, next)
+    if (flushQuarantine()) return true
+    if (before != null) localStorage.setItem(STORAGE_KEY, before)
+    return false
   } catch {
     // Quota überschritten oder Speicher gesperrt. Der Aufrufer meldet das;
     // die laufende Sitzung bleibt benutzbar.
@@ -166,11 +253,27 @@ export function saveData(data: StoredData): boolean {
 }
 
 export function clearData(): void {
+  // Ausdrückliches Löschen hebt die Sperre auf: danach gibt es nichts mehr,
+  // das eine neuere Fassung geschrieben hätte.
+  writeLocked = false
+  noteStoredWithdrawals()
+  clearQuarantine()
+  markTeamStore(null)
+  markImported(null)
   try {
     localStorage.removeItem(STORAGE_KEY)
+    // Ohne Bestand gilt auch kein Abgleichstand mehr: Sonst käme beim nächsten
+    // Abgleich nur, was seither neu ist, und Eigenes gar nicht. Gegen welches
+    // Konto abgeglichen wurde, bleibt: Das belegt, wem das Neue gehört.
+    // Ausser es war seither ein anderes Konto angemeldet (Vermerk unbelegt).
+    const { pool } = JSON.parse(localStorage.getItem('kydon.sync.v1') ?? '{}')
+    for (const key of ['sync.v1', 'sync.known', 'health.sync.v1', 'health.purged', 'health.erased', 'health.who', 'device']) localStorage.removeItem(`kydon.${key}`)
+    const owner = JSON.parse(localStorage.getItem(OWNER_KEY) ?? 'null')
+    if (pool && owner?.proven !== false) localStorage.setItem('kydon.sync.v1', JSON.stringify({ pool }))
   } catch {
     /* Der Speicher war ohnehin nicht verfügbar. */
   }
+  forgetOwner()
 }
 
 /**
@@ -246,6 +349,10 @@ export function importData(json: string): ImportOutcome {
     return { ok: false, data: null, report: emptyReport(), error: 'unknown_format' }
   }
 
+  // Solange ein Bestand aus einer neueren Fassung auf dem Gerät liegt, würde
+  // ein Import ihn ersetzen — dieselbe Sperre wie beim Speichern.
+  if (writeLocked) return { ok: false, data: null, report: emptyReport(), error: 'newer_version' }
+
   const { data, report } = parseStoredData(candidate)
   if (!data) {
     return {
@@ -256,9 +363,17 @@ export function importData(json: string): ImportOutcome {
     }
   }
 
-  if (!saveData(data)) {
+  noteStoredWithdrawals()
+  const undo = snapshotQuarantine()
+  if (!setAsideEntries(report.setAside) || !saveData(data)) {
+    // Beiseitegelegtes einer abgelehnten Datei darf das Speichern nicht aufhalten.
+    undo()
     return { ok: false, data: null, report, error: 'storage_full' }
   }
+  // Eine Datei sagt nicht, zu welchem Konto ihr Inhalt gehört. Auch ein
+  // früherer Abgleich belegt nur den Bestand, den sie eben ersetzt hat.
+  forgetOwner()
+  markImported('1')
   return { ok: true, data, report, error: null }
 }
 

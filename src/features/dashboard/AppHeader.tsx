@@ -1,6 +1,9 @@
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
+import { Search } from 'lucide-react'
 import { AthleteSwitcher } from '@/features/coach/AthleteSwitcher'
 import { NAV_ITEMS, type NavItem, type NavKey } from './BottomNav'
+import { ActionOrb } from '@/components/signature/ActionOrb'
 import { cn } from '@/lib/utils'
 
 /**
@@ -20,8 +23,8 @@ export function AppHeader({
   onNavigate,
   items = NAV_ITEMS,
 }: {
-  /** 'guest' = lokale Daten ohne Konto, 'demo' = mitgelieferter Beispielsatz. */
-  mode: 'guest' | 'demo'
+  /** 'own' = eigener Bestand, mit dem Konto abgeglichen; 'demo' = mitgelieferter Beispielsatz. */
+  mode: 'own' | 'demo'
   active?: NavKey
   onNavigate?: (key: NavKey) => void
   items?: readonly NavItem[]
@@ -66,12 +69,24 @@ export function AppHeader({
           </nav>
         </div>
         <div className="ml-auto flex items-center gap-2">
+          {/* Suche: Sportart, Test, Training oder Ziel — von jedem Bildschirm aus. */}
+          <Link
+            to="/suche"
+            aria-label={t('search.open')}
+            title={t('search.open')}
+            data-testid="header-search"
+            className="inline-flex size-11 items-center justify-center rounded-pill text-ink-muted transition-colors hover:text-ink"
+          >
+            <Search size={20} aria-hidden />
+          </Link>
           <AthleteSwitcher />
+          {/* Ab lg die Schnellaktion der Kopfzeile; auf dem Telefon sitzt sie in der Leiste unten. */}
+          <ActionOrb placement="header" />
           <span
             className="hidden border border-line px-2 py-1 font-display text-[10px] font-semibold tracking-[0.14em] uppercase text-ink-muted sm:inline-block"
-            title={t(mode === 'demo' ? 'badges.demoHint' : 'badges.guestHint')}
+            title={t(mode === 'demo' ? 'badges.demoHint' : 'badges.ownHint')}
           >
-            {t(mode === 'demo' ? 'badges.demo' : 'badges.guest')}
+            {t(mode === 'demo' ? 'badges.demo' : 'badges.own')}
           </span>
         </div>
       </div>

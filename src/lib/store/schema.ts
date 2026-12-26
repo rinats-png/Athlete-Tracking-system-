@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { salvage, type SetAside } from './salvage'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
 
@@ -18,7 +19,7 @@ import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 42
+export const CURRENT_SCHEMA_VERSION = 48
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -36,6 +37,9 @@ const isoDate = z
 const dayString = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, 'Erwartet YYYY-MM-DD')
+
+/** Uhrzeit «HH:MM» (24 Stunden, Ortszeit des Geräts), ab Version 47 für Trainingstermine. */
+const timeString = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/)
 
 /**
  * Leistungsniveau. Grob und ehrlich gestuft: feinere Abstufungen liessen sich
@@ -206,7 +210,8 @@ const profileSchema = z.object({
  */
 const activitySchema = z.object({
   id: z.string().min(1).max(160),
-  source: z.enum(['strava', 'garmin', 'other']),
+  /** CSV-Export (strava, garmin, other) oder eine einzelne Uhrdatei (fit, gpx, tcx; ab Version 43). */
+  source: z.enum(['strava', 'garmin', 'other', 'fit', 'gpx', 'tcx']),
   startedAt: isoDate,
   day: dayString,
   hour: z.number().int().min(0).max(23),
@@ -570,8 +575,16 @@ const diarySessionSchema = z.object({
   id: z.string().min(1),
   kind: z.enum(['strength', 'endurance', 'sport', 'mobility', 'other']).default('other'),
   durationMin: z.number().int().min(1).max(600),
-  /** Session-RPE 1–10 (Borg CR-10). Ganze Zahlen — Zehntel wären Scheingenauigkeit. */
-  rpe: z.number().int().min(1).max(10),
+  /**
+   * Session-RPE 1–10 (Borg CR-10). Ganze Zahlen — Zehntel wären Scheingenauigkeit.
+   * Ab Version 48 null, wenn die Anstrengung ausdrücklich NICHT erfasst wurde
+   * (`rpeNotRecorded`, etwa eine vergessene Einheit, die nach 3 h gesichert
+   * wurde). Nie 0: eine fehlende Angabe ist keine leichte Einheit. Ohne RPE
+   * gibt es keine Session-Last (`domain/diary.ts`).
+   */
+  rpe: z.number().int().min(1).max(10).nullable(),
+  /** Kennzeichen «RPE nicht erfasst» (ab Version 48); nur zusammen mit `rpe: null`. */
+  rpeNotRecorded: z.literal(true).optional(),
   note: z.string().max(200).default(''),
   /**
    * Fueling während der Einheit (Schicht S4, Ausbau 26.09.2026). Alles
@@ -588,6 +601,14 @@ const diarySessionSchema = z.object({
   massAfterKg: finite.min(20).max(400).nullish(),
   /** Energie in der Einheit: 1 leer … 5 voll. Selbstauskunft (Fuel Stufe 2). */
   energyFeel: z.number().int().min(1).max(5).nullish(),
+  /**
+   * Ergebnis der Einheit (ab Version 46, `domain/workoutResult.ts`): Runden
+   * (Rundenuhr, AMRAP), Wiederholungen gesamt, Strecke in Metern. Gemessen
+   * vorausgefüllt, im Abschluss korrigierbar. Leer = nicht erfasst.
+   */
+  rounds: z.number().int().min(0).max(1000).nullish(),
+  reps: z.number().int().min(0).max(100000).nullish(),
+  distanceM: finite.min(0).max(1_000_000).nullish(),
 })
 
 /**
@@ -640,12 +661,34 @@ const diaryEntrySchema = z.object({
  * keine «geplanten» Werte: das Log hält fest, was war. Ein Plan ist etwas
  * anderes und steht nicht im Bestand (§81).
  */
+/**
+ * Satzart: Aufwärmsatz oder Drop-Satz. Fehlt das Feld, ist es ein Arbeitssatz —
+ * so bleiben alle Sätze vor Version 43 und alle Stellen, die Sätze bauen,
+ * gültig, ohne dass jede ein «work» mitschreiben muss.
+ */
+const setKindSchema = z.enum(['warmup', 'drop']).optional()
+
 const workoutSetSchema = z.object({
   id: z.string().min(1),
   weightKg: finite.min(0).max(1000),
-  reps: z.number().int().min(1).max(100),
+  /**
+   * Wiederholungen. Ab Version 45 null bei einem Satz auf Zeit oder Strecke
+   * (Plank 60 s, Farmers Walk 40 m) — dann trägt `durationS` oder `distanceM`
+   * den Satz. Ein Satz ohne alle drei entsteht nicht (`domain/setLog.ts`,
+   * Import, Editor).
+   */
+  reps: z.number().int().min(1).max(100).nullable(),
+  /** Dauer des Satzes in Sekunden (ab Version 45). */
+  durationS: z.number().int().min(1).max(36000).nullable().optional(),
+  /** Strecke des Satzes in Metern (ab Version 45). */
+  distanceM: finite.min(1).max(100000).nullable().optional(),
   /** Reps in Reserve, 0–5. Null: nicht eingeschätzt — dann rechnet der e1RM mit 0. */
   rir: z.number().int().min(0).max(5).nullable().default(null),
+  /**
+   * Satzart (ab Version 43). Aufwärmsätze zählen weder ins Volumen noch in den
+   * e1RM; ein Drop-Satz ist ein Arbeitssatz mit reduzierter Last direkt danach.
+   */
+  kind: setKindSchema,
 })
 
 const workoutExerciseSchema = z.object({
@@ -672,6 +715,8 @@ const workoutSchema = z.object({
   rpe: z.number().int().min(1).max(10).nullable().default(null),
   diarySessionId: z.string().nullable().default(null),
   note: z.string().max(500).default(''),
+  /** Woher die Einheit stammt: in der App erfasst oder aus Strong/Hevy übernommen (ab Version 43). */
+  origin: z.enum(['strong', 'hevy']).optional(),
   createdAt: isoDate,
   updatedAt: isoDate,
 })
@@ -689,13 +734,20 @@ const planIntensitySchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('percent_1rm'), min: finite, max: finite }),
   z.object({ type: z.literal('max_effort') }),
 ])
+/**
+ * Supersatz (ab Version 44): Übungen derselben Gruppe wechseln sich Satz um
+ * Satz ab, die Pause kommt erst nach der Runde. Fehlt das Feld, steht die
+ * Übung für sich.
+ */
+const supersetSchema = z.enum(['A', 'B', 'C', 'D', 'E', 'F']).optional()
+
 const planPartSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('interval'), modality: z.enum(['run', 'bike', 'row', 'ski', 'mixed']), repetitions: z.number().int().min(1).max(100), workSeconds: z.number().int().min(1).max(7200), recoverySeconds: z.number().int().min(0).max(7200), intensity: planIntensitySchema }),
   z.object({ type: z.literal('sprint_repeats'), sets: z.number().int().min(1).max(20), repetitions: z.number().int().min(1).max(50), distanceM: z.number().int().min(1).max(1000), maxRecoverySeconds: z.number().int().min(0).max(600) }),
   z.object({ type: z.literal('strength'), exerciseKey: z.string().nullable(), sets: z.number().int().min(1).max(20).nullable(), reps: z.number().int().min(1).max(100).nullable(), maxRepsPerSet: z.number().int().min(1).max(100).nullable(), loadTarget: planIntensitySchema }),
   z.object({ type: z.literal('jumps'), note: z.literal('plyometric') }),
   /** Eigene Übung einer eigenen Einheit: Name als Momentaufnahme, Last als Freitext des Menschen. */
-  z.object({ type: z.literal('exercise'), exerciseKey: z.string().max(60).nullable().default(null), name: z.string().min(1).max(60), sets: z.number().int().min(1).max(20), reps: z.number().int().min(1).max(100).nullable().default(null), load: z.string().max(30).default('') }),
+  z.object({ type: z.literal('exercise'), exerciseKey: z.string().max(60).nullable().default(null), name: z.string().min(1).max(60), sets: z.number().int().min(1).max(20), reps: z.number().int().min(1).max(100).nullable().default(null), load: z.string().max(30).default(''), superset: supersetSchema }),
   /**
    * Position eines Bibliotheksplans (Programm-Seed v4): Übung der
    * Übungsdatenbank mit Dosis als Momentaufnahme. `ruleId` ist die
@@ -715,6 +767,7 @@ const planPartSchema = z.discriminatedUnion('type', [
     role: z.enum(['primary', 'accessory']),
     ruleId: z.string().max(40).nullable(),
     note: z.string().max(200).default(''),
+    superset: supersetSchema,
   }),
   z.object({
     type: z.literal('library_conditioning'),
@@ -750,6 +803,8 @@ const plannedSessionSchema = z.object({
   coachModified: z.boolean().default(false),
   coachModificationReason: z.string().max(200).nullable().default(null),
   removed: z.boolean().default(false),
+  /** Uhrzeit der Einheit (ab Version 47), gilt für alle ihre Termine; fehlt = Standard des Blocks bzw. ganztägig. */
+  time: timeString.nullable().optional(),
 })
 /**
  * Ein erfasster Satz im Session Player. `part` ist die Position der Übung in
@@ -768,6 +823,7 @@ const planSetLogSchema = z.object({
   rpe: finite.min(1).max(10).nullable().default(null),
   durationS: z.number().int().min(0).max(36_000).nullable().default(null),
   distanceM: z.number().int().min(0).max(100_000).nullable().default(null),
+  kind: setKindSchema,
 })
 const planSwapSchema = z.object({
   part: z.number().int().min(0).max(11),
@@ -797,6 +853,14 @@ const planCompletionSchema = z.object({
   sets: z.array(planSetLogSchema).max(160).default([]),
   /** Übungen, die in dieser Einheit ersetzt wurden (nur heute). */
   swaps: z.array(planSwapSchema).max(12).default([]),
+  /**
+   * Ergebnis der Einheit (ab Version 47), gleiche Grenzen wie an der
+   * Tagebuch-Einheit (Version 46, `domain/workoutResult.ts`): Runden,
+   * Wiederholungen gesamt, Strecke in Metern. Leer = nicht erfasst.
+   */
+  rounds: z.number().int().min(0).max(1000).nullish(),
+  reps: z.number().int().min(0).max(100000).nullish(),
+  distanceM: finite.min(0).max(1_000_000).nullish(),
 })
 /**
  * Eine übernommene Anpassung eines Bibliotheksplans: was sich änderte, unter
@@ -840,6 +904,14 @@ const planTemplateSchema = z.object({
   weeks: z.number().int().min(1).max(26),
   versions: z.array(planTemplateVersionSchema).min(1).max(5),
 })
+/** [von, bis] einer eigenen Grenze; die fachliche Prüfung macht `cleanBounds`. */
+const ownRangeSchema = z.tuple([finite, finite])
+const ownBoundEntrySchema = z.object({
+  sets: ownRangeSchema.optional(),
+  reps: ownRangeSchema.optional(),
+  durationMin: ownRangeSchema.optional(),
+})
+
 const trainingBlockSchema = z.object({
   id: z.string().min(1),
   /** `null` bei eigenen Plänen einer Sportart ohne Pilotfamilie. */
@@ -868,9 +940,34 @@ const trainingBlockSchema = z.object({
    * Verschobene Termine einzelner Einheiten (Kalender): die Einheit, die am
    * geplanten Tag `from` stand, liegt jetzt auf `to`. Gilt nur für diesen einen
    * Termin; die Serie bleibt. Ohne Grund — der Athlet plant seine Woche selbst.
+   * Ab Version 47 kann ein Eintrag auch nur die Uhrzeit dieses Termins ändern
+   * (`to` = `from`, `time` gesetzt); `time: null` heißt «an diesem Tag ohne Uhrzeit».
    */
-  moves: z.array(z.object({ sessionId: z.string().min(1).max(80), from: dayString, to: dayString, at: isoDate })).max(400).default([]),
+  moves: z.array(z.object({ sessionId: z.string().min(1).max(80), from: dayString, to: dayString, at: isoDate, time: timeString.nullable().optional() })).max(400).default([]),
   status: z.enum(['active', 'closed']).default('active'),
+  /**
+   * Rotation statt Wochentage (ab Version 44): Die Einheiten folgen einander
+   * in ihrer Reihenfolge (`day` ist dann die Stelle in der Reihe), egal an
+   * welchem Wochentag trainiert wird. Fehlt das Feld, gelten die Wochentage.
+   */
+  rotation: z.boolean().optional(),
+  /** Standard-Uhrzeit aller Einheiten des Blocks (ab Version 47); fehlt = ganztägig. */
+  defaultTime: timeString.nullable().optional(),
+  /**
+   * Erinnerung am Trainingstag (ab Version 47): `leadMin` Minuten vor der
+   * Uhrzeit des Termins; Termine ohne Uhrzeit um `dayAt`. Fehlt = keine
+   * Erinnerung. Wie sie ankommt (Push oder nur bei offener App), steht in
+   * docs/kalender-erinnerung.md.
+   */
+  reminder: z.object({ leadMin: z.number().int().min(0).max(720), dayAt: timeString }).nullable().optional(),
+  /**
+   * Eigene Grenzen je Position für die Anpassung eigener Pläne (ab Version 48,
+   * `domain/ownAdaptation.ts`, bereinigt mit `cleanBounds`). Schlüssel
+   * «Einheit:Position», je Feld [von, bis]. Fehlt = Kappung ohne Regel.
+   * Bis Version 47 lag das auf dem Gerät (`kydon.ownBounds.v1`) und wird beim
+   * ersten Laden übernommen (`lib/store/legacySettings.ts`).
+   */
+  ownBounds: z.record(z.string().max(100), ownBoundEntrySchema).optional(),
   createdAt: isoDate,
   updatedAt: isoDate,
 })
@@ -1263,6 +1360,77 @@ const insightStateSchema = z.object({
   cooldownUntil: dayString.nullable().default(null),
 })
 
+/**
+ * Gespeicherte Zusammenfassung einer Bewegungsanalyse aus Video (ab Version 48):
+ * Laufanalyse (`domain/gait.ts`) oder Hantelweg (`domain/barPath.ts`).
+ *
+ * NUR KENNZAHLEN: kein Video, kein Bild, keine Körper- oder Bahnpunkte. Jeder
+ * Eintrag trägt fest `unvalidated: true` — die Verfahren sind nur künstlich
+ * geprüft, nicht gegen ein Messgerät — und die Fassung der Auswertung, damit
+ * ein Wert später seiner Rechnung zugeordnet werden kann. Gezeigt wird er nur
+ * mit Datum; es gibt keinen Vergleich zwischen Einträgen (Regel 7), solange
+ * kein Messfehler aus echten Videos vorliegt.
+ */
+const bandValue = z.object({ value: finite, band: finite.min(0) })
+const gaitSummarySchema = z.object({
+  frameRate: finite.min(0).max(2000),
+  durationS: finite.min(0).max(600),
+  /** Eingegebene Geschwindigkeit (Laufband, GPS), sonst null. */
+  speedKmh: finite.min(0).max(60).nullable().default(null),
+  cadence: bandValue.extend({ contacts: z.number().int().min(0).max(10000) }).nullable().default(null),
+  contactTimeMs: bandValue.extend({ n: z.number().int().min(0).max(10000) }).nullable().default(null),
+  footStrike: bandValue
+    .extend({
+      n: z.number().int().min(0).max(10000),
+      cls: z.enum(['forefoot', 'midfoot', 'rearfoot']).nullable().default(null),
+      between: z.tuple([z.enum(['forefoot', 'midfoot', 'rearfoot']), z.enum(['forefoot', 'midfoot', 'rearfoot'])]).nullable().default(null),
+    })
+    .nullable()
+    .default(null),
+  stepLengthM: bandValue.nullable().default(null),
+  warnings: z.array(z.string().max(40)).max(10).default([]),
+})
+const barPathSummarySchema = z.object({
+  /** Übung aus der Bibliothek, wenn der Bildschirm von einer Übung aus geöffnet wurde. */
+  exerciseId: z.string().max(60).nullable().default(null),
+  fps: finite.min(0).max(2000),
+  reps: z.number().int().min(0).max(100),
+  /** Tempo je Wiederholung relativ zur schnellsten (%), skalenfrei. */
+  relativePct: z.array(finite.min(0).max(1000)).max(100).default([]),
+  velocityLoss: z.object({ percent: finite, bandPct: finite.min(0), withinNoise: z.boolean() }).nullable().default(null),
+  /**
+   * Mittlere konzentrische Geschwindigkeit je Wiederholung (m/s) — nur, wenn
+   * absolute Werte überhaupt gezeigt werden durften (Vorschau oder geprüft),
+   * sonst leer. Ungeprüft wie der ganze Eintrag.
+   */
+  meanVelocity: z.array(finite.min(0).max(20)).max(100).default([]),
+  plateCm: finite.min(20).max(60).nullable().default(null),
+})
+const motionEntryBase = {
+  id: z.string().min(1),
+  /** Zeitpunkt der Auswertung. */
+  measuredAt: isoDate,
+  /** Fest: das Verfahren ist nicht gegen ein Messgerät geprüft. */
+  unvalidated: z.literal(true),
+  /** Fassung der Auswertung (`GAIT_ANALYSIS_VERSION`, `BAR_PATH_ANALYSIS_VERSION`). */
+  analysisVersion: z.string().min(1).max(20),
+  createdAt: isoDate,
+}
+const motionEntrySchema = z.discriminatedUnion('kind', [
+  z.object({ ...motionEntryBase, kind: z.literal('gait'), gait: gaitSummarySchema }),
+  z.object({ ...motionEntryBase, kind: z.literal('bar_path'), barPath: barPathSummarySchema }),
+])
+
+/**
+ * Höchstalter je Test für den KYDON-Coach (ab Version 48,
+ * `domain/testMaxAge.ts`, bereinigt mit `cleanMaxAgeSettings`). Bis Version 47
+ * auf dem Gerät (`kydon.coachMaxAge.v1`), beim ersten Laden übernommen.
+ */
+const coachMaxAgeSchema = z.object({
+  defaultDays: z.number().int().min(1).max(3650).nullable().default(null),
+  perTest: z.record(z.string().max(80), z.number().int().min(1).max(3650)).default({}),
+})
+
 const athleteSchema = z.object({
   id: z.string().min(1),
   name: z.string().max(120).default(''),
@@ -1344,6 +1512,10 @@ const athleteSchema = z.object({
   audit: z.array(auditSchema).default([]),
   /** Was mit den Hinweisen der Insight Engine geschehen ist (bestätigt, verworfen, Sperrfrist). */
   insightState: z.array(insightStateSchema).max(500).default([]),
+  /** Gespeicherte Zusammenfassungen von Lauf- und Hantelanalysen (ab Version 48), höchstens 200. */
+  motionEntries: z.array(motionEntrySchema).max(200).default([]),
+  /** Eingestelltes Höchstalter je Test für den KYDON-Coach (ab Version 48). */
+  coachMaxAge: coachMaxAgeSchema.default(() => ({ defaultDays: null, perTest: {} })),
   createdAt: isoDate,
 })
 
@@ -1393,6 +1565,8 @@ export type ValidatedWorkoutExercise = z.infer<typeof workoutExerciseSchema>
 export type ValidatedWorkoutSet = z.infer<typeof workoutSetSchema>
 export type ValidatedDecision = z.infer<typeof decisionSchema>
 export type ValidatedInsightState = z.infer<typeof insightStateSchema>
+export type ValidatedMotionEntry = z.infer<typeof motionEntrySchema>
+export type ValidatedCoachMaxAge = z.infer<typeof coachMaxAgeSchema>
 export type ValidatedCockpit = z.infer<typeof cockpitThresholdsSchema>
 export type ValidatedMeal = z.infer<typeof mealSchema>
 export type ValidatedMealItem = z.infer<typeof mealItemSchema>
@@ -2041,6 +2215,61 @@ export const MIGRATIONS: Migration[] = [
       })),
     }),
   },
+  {
+    from: 42,
+    to: 43,
+    describe: 'Satzart je Satz (Aufwärmen, Drop; fehlt = Arbeitssatz), Herkunft je Trainingseinheit (Strong, Hevy; fehlt = App), Uhrdateien (fit, gpx, tcx) als Aktivitätsquelle',
+    // Alle drei Felder sind neu und optional bzw. nur erweitert: Bestehende
+    // Einträge bleiben, was sie waren. Die Migration hebt nur den Stand an.
+    run: (data: any) => ({ ...data, version: 43 }),
+  },
+  {
+    from: 43,
+    to: 44,
+    describe: 'Supersatz je Übung einer Einheit (fehlt = für sich), Rotation statt Wochentage je Block (fehlt = Wochentage)',
+    // Beide Felder sind neu und optional; bestehende Pläne bleiben unverändert.
+    run: (data: any) => ({ ...data, version: 44 }),
+  },
+  {
+    from: 44,
+    to: 45,
+    describe: 'Sätze auf Zeit oder Strecke im Trainingslog: Wiederholungen dürfen fehlen, dafür Dauer (s) oder Strecke (m)',
+    // Bestehende Sätze haben alle Wiederholungen; die neuen Felder sind optional.
+    run: (data: any) => ({ ...data, version: 45 }),
+  },
+  {
+    from: 45,
+    to: 46,
+    describe: 'Ergebnis an der Tagebuch-Einheit: Runden, Wiederholungen, Strecke (Abschluss nach Uhr, Lauf, Kamera)',
+    // Bestehende Einheiten haben kein Ergebnis; die neuen Felder sind optional.
+    run: (data: any) => ({ ...data, version: 46 }),
+  },
+  {
+    from: 46,
+    to: 47,
+    describe: 'Uhrzeit je Block, Einheit und Termin, Erinnerung am Trainingstag; Ergebnis (Runden, Wiederholungen, Strecke) an der Plan-Erledigung',
+    // Alle Felder sind neu und optional: bestehende Termine bleiben ganztägig, ohne Erinnerung, ohne Ergebnis.
+    run: (data: any) => ({ ...data, version: 47 }),
+  },
+  {
+    from: 47,
+    to: 48,
+    describe: 'Gespeicherte Bewegungsanalysen (Lauf, Hantelweg; nur Kennzahlen, «nicht validiert»), eigene Grenzen am Block, Höchstalter des Coachs am Athleten, RPE «nicht erfasst» an der Tagebuch-Einheit',
+    // Neue Listen und Einstellungen beginnen leer; bestehende Tagebuch-Einheiten
+    // behalten ihre RPE. Die Werte, die bis Version 47 auf dem Gerät lagen
+    // (`kydon.ownBounds.v1`, `kydon.coachMaxAge.v1`), übernimmt der Ladeweg
+    // (`lib/store/legacySettings.ts`): eine Migration sieht nur den Bestand,
+    // nicht den übrigen Gerätespeicher, und eine Importdatei hat ihn nicht.
+    run: (data: any) => ({
+      ...data,
+      version: 48,
+      athletes: (data.athletes ?? []).map((athlete: any) => ({
+        ...athlete,
+        motionEntries: athlete.motionEntries ?? [],
+        coachMaxAge: athlete.coachMaxAge ?? { defaultDays: null, perTest: {} },
+      })),
+    }),
+  },
 ]
 
 export interface LoadReport {
@@ -2050,6 +2279,23 @@ export interface LoadReport {
   fromNewerVersion: boolean
   /** Abgewiesene Datensätze mit Begründung. */
   rejected: { kind: string; id: string; reason: string }[]
+  /**
+   * Dieselben Datensätze mit ihrem Rohwert. Der Ladeweg legt sie auf dem
+   * Gerät ab (`localStore.ts`), damit ein Fehler im Schema keine Daten
+   * kostet: nach einer Korrektur lassen sie sich wieder einlesen.
+   */
+  quarantine: QuarantineEntry[]
+  /** Unmögliche Zahlen, die geleert wurden, damit alles andere lesbar bleibt. */
+  repaired?: { where: string; field: string; value: number }[]
+  /** Ursprungswerte zum Aufbewahren (quarantine.ts) — nichts davon ist gelöscht. */
+  setAside?: SetAside[]
+}
+
+export interface QuarantineEntry {
+  kind: string
+  id: string
+  reason: string
+  raw: unknown
 }
 
 export interface ParseOutcome {
@@ -2057,7 +2303,7 @@ export interface ParseOutcome {
   report: LoadReport
 }
 
-const emptyReport = (): LoadReport => ({ migratedFrom: null, fromNewerVersion: false, rejected: [] })
+const emptyReport = (): LoadReport => ({ migratedFrom: null, fromNewerVersion: false, rejected: [], quarantine: [] })
 
 /**
  * Einen einzelnen Athleten aus fremder Quelle pruefen — etwa ein Dokument vom
@@ -2099,6 +2345,8 @@ export function emptyAthlete(id = 'athlete-1'): ValidatedAthlete {
     focuses: [],
     audit: [],
     insightState: [],
+    motionEntries: [],
+    coachMaxAge: { defaultDays: null, perTest: {} },
     createdAt: new Date().toISOString(),
   }
 }
@@ -2150,87 +2398,34 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   const whole = storedDataSchema.safeParse(working)
   if (whole.success) return { data: whole.data, report }
 
-  const branding = brandingSchema.safeParse(working.branding ?? {})
+  // Nur die beanstandete Stelle anfassen (salvage.ts); der Rest bleibt, wie er ist.
+  const saved = salvage<ValidatedData>(working, storedDataSchema, () => emptyAthlete())
+  if (!saved) return { data: null, report }
 
-  const collect = <T>(
-    kind: 'biometric' | 'assessment' | 'result',
-    list: unknown,
-    schema: z.ZodType<T>,
-    athleteId: string,
-  ): T[] => {
-    const target: T[] = []
-    if (!Array.isArray(list)) return target
-    for (const entry of list) {
-      const parsed = schema.safeParse(entry)
-      if (parsed.success) target.push(parsed.data)
-      else
-        report.rejected.push({
-          kind,
-          id: `${athleteId}/${String((entry as any)?.id ?? '?')}`,
-          reason: firstIssue(parsed.error),
-        })
-    }
-    return target
+  const data = saved.data
+  if (!data.athletes.some((a) => a.id === data.activeAthleteId)) data.activeAthleteId = data.athletes[0].id
+
+  const setAside = [...saved.removed, ...saved.emptied].map((e) => ({
+    ...e,
+    kind: kindOf(e.path),
+    id: `${e.athleteId ?? '-'}/${String((e.raw as { id?: unknown } | null)?.id ?? e.path.split('.').pop())}`,
+  }))
+  const named = setAside.map(({ kind, id, reason, raw }) => ({ kind, id, reason, raw }))
+  return {
+    data,
+    report: {
+      ...report,
+      repaired: saved.repaired,
+      rejected: named.slice(0, saved.removed.length).map(({ kind, id, reason }) => ({ kind, id, reason })),
+      quarantine: named,
+      setAside,
+    },
   }
-
-  // Athletenweise retten. Ein beschädigter Datensatz bei einem Kunden darf
-  // weder dessen übrige Historie noch die der anderen Kunden kosten.
-  const rawAthletes: unknown[] = Array.isArray(working.athletes) ? working.athletes : []
-  const athletes: ValidatedAthlete[] = []
-
-  for (const [index, raw] of rawAthletes.entries()) {
-    const entry = (raw ?? {}) as any
-    const id = typeof entry.id === 'string' && entry.id ? entry.id : `athlete-${index + 1}`
-    const profile = profileSchema.safeParse(entry.profile ?? {})
-    if (!profile.success) {
-      report.rejected.push({ kind: 'profile', id, reason: firstIssue(profile.error) })
-    }
-    // Über das Schema geparst statt zusammengesetzt: nur so greifen die
-    // Vorgabewerte der einzelnen Felder, und der Typ ist wirklich erfüllt.
-    athletes.push(
-      athleteSchema.parse({
-        id,
-        name: typeof entry.name === 'string' ? entry.name.slice(0, 120) : '',
-        profile: profile.success ? profile.data : profileSchema.parse({}),
-        biometrics: collect('biometric', entry.biometrics, biometricSchema, id),
-        assessments: collect('assessment', entry.assessments, assessmentSchema, id),
-        results: collect('result', entry.results, resultSchema, id),
-        archived: entry.archived === true,
-        createdAt:
-          typeof entry.createdAt === 'string' && !Number.isNaN(Date.parse(entry.createdAt))
-            ? entry.createdAt
-            : new Date().toISOString(),
-      }),
-    )
-  }
-
-  // Ein Bestand ohne Athleten wäre nicht darstellbar — lieber ein leerer
-  // Athlet als eine App, die auf einer weissen Seite stehen bleibt.
-  if (athletes.length === 0) athletes.push(emptyAthlete())
-
-  const activeId =
-    typeof working.activeAthleteId === 'string' &&
-    athletes.some((a) => a.id === working.activeAthleteId)
-      ? working.activeAthleteId
-      : athletes[0].id
-
-  const salvaged: ValidatedData = {
-    version: CURRENT_SCHEMA_VERSION,
-    testDays: [],
-    branding: branding.success ? branding.data : brandingSchema.parse({}),
-    lastExportAt:
-      typeof working.lastExportAt === 'string' && !Number.isNaN(Date.parse(working.lastExportAt))
-        ? working.lastExportAt
-        : null,
-    role: working.role === 'coach' ? 'coach' : 'solo',
-    athletes,
-    activeAthleteId: activeId,
-  }
-
-  return { data: salvaged, report }
 }
 
-function firstIssue(error: z.ZodError): string {
-  const issue = error.issues[0]
-  return issue ? `${issue.path.join('.') || '(Wurzel)'}: ${issue.message}` : 'unbekannt'
+/** Der Bereich eines beiseitegelegten Eintrags, etwa «diary» oder «health.labs». */
+function kindOf(path: string): string {
+  const steps = path.split('.')
+  const inAthlete = steps[0] === 'athletes' && steps.length > 2
+  return (inAthlete ? steps.slice(2) : steps).filter((s) => !/^\d+$/.test(s)).join('.') || 'store'
 }

@@ -12,8 +12,10 @@ import { CoachPlanPanel } from '@/features/billing/CoachPlanPanel'
 import { TeamPanel } from '@/features/coach/TeamPanel'
 import { AccountPanel } from '@/features/auth/AccountPanel'
 import { SyncPanel } from './SyncPanel'
+import { TrainingSettings } from './TrainingSettings'
 import { downloadFile } from '@/lib/export/csv'
 import { useTranslation } from 'react-i18next'
+import { countDeletions } from '@/lib/store/deletions'
 import { Download, ShieldCheck, Trash2, Upload } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
@@ -22,10 +24,17 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { LanguageToggle } from '@/components/ui/LanguageToggle'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { AnalyticsConsentSetting } from '@/features/shared/AnalyticsConsent'
+import { AiConsentSetting } from '@/features/shared/AiConsent'
+import { SensitiveConsentSetting } from '@/features/shared/SensitiveConsent'
 import { AdminLink } from '@/features/admin/AdminLink'
 import { CoachPushPanel } from '@/features/push/CoachPushPanel'
 import { provisionalFormulas } from '@/domain/formulaRegistry'
+import { noteCleared } from '@/lib/supabase/storeClaim'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { SportArt } from '@/components/signature/SportArt'
+import { disciplineById } from '@/data/sportProfiles'
+import { pick } from '@/i18n/pick'
 import { introEnabled, setIntroEnabled } from '@/features/intro/introPreference'
 import { ageFromBirthDate, formatDate } from '@/lib/format'
 import type { Sex } from '@/types/domain'
@@ -44,6 +53,7 @@ export function ProfileScreen() {
   const [intro, setIntro] = useState(() => introEnabled())
 
   const age = ageFromBirthDate(data.profile.birthDate)
+  const profileDiscipline = disciplineById(data.profile.disciplineId)
 
   const download = () => {
     downloadFile(
@@ -69,12 +79,11 @@ export function ProfileScreen() {
 
   return (
     <>
-      <header className="mb-4">
-        <span className="label-tag">{t('nav.profile')}</span>
-        <h1 className="mt-1 font-display text-[30px] leading-none font-bold sm:text-[38px]">
-          {t('profile.title')}
-        </h1>
-      </header>
+      <ScreenHeader
+        eyebrow={profileDiscipline ? `${t('nav.profile')} · ${pick(profileDiscipline.name, locale)}` : t('nav.profile')}
+        title={data.profile.firstName || t('profile.title')}
+        art={profileDiscipline && <SportArt disciplineId={profileDiscipline.id} categoryId={profileDiscipline.categoryId} className="float size-16 shrink-0 rounded-[var(--radius-md)]" />}
+      />
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel>
@@ -157,7 +166,7 @@ export function ProfileScreen() {
 
         <div className="space-y-4">
           <Panel>
-            <PanelHeader title={t('profile.bodyWeight')} subtitle={t('profile.bodyWeightHint')} />
+            <PanelHeader title={t('profile.bodyWeight')} note={t('profile.bodyWeightHint')} />
             <div className="space-y-3 px-4 py-4">
               <NumberField
                 label={t('dashboard.bodyWeight')}
@@ -202,7 +211,7 @@ export function ProfileScreen() {
           </Panel>
 
           <Panel data-testid="competition-settings">
-            <PanelHeader title={t('profile.competition.title')} subtitle={t('profile.competition.hint')} />
+            <PanelHeader title={t('profile.competition.title')} note={t('profile.competition.hint')} />
             <div className="grid gap-3 px-4 py-4 sm:grid-cols-2">
               <label className="block">
                 <span className="label-tag">{t('profile.competition.name')}</span>
@@ -245,7 +254,7 @@ export function ProfileScreen() {
           </Panel>
 
           <Panel data-testid="weekly-target-settings">
-            <PanelHeader title={t('profile.weeklyTarget.title')} subtitle={t('profile.weeklyTarget.hint')} />
+            <PanelHeader title={t('profile.weeklyTarget.title')} note={t('profile.weeklyTarget.hint')} />
             <div className="grid gap-3 px-4 py-4 sm:grid-cols-2">
               <NumberField
                 label={t('profile.weeklyTarget.sessions')}
@@ -300,10 +309,14 @@ export function ProfileScreen() {
             </div>
           </Panel>
 
+          <TrainingSettings />
+
           <Panel>
             <PanelHeader title={t('profile.data')} />
             <div className="space-y-3 px-4 py-4">
               <AnalyticsConsentSetting />
+              <AiConsentSetting />
+              <SensitiveConsentSetting />
               <p className="flex gap-2 text-[13px] leading-relaxed text-ink-secondary">
                 <ShieldCheck size={16} className="mt-px shrink-0 text-accent-text" aria-hidden />
                 <span>{t('profile.privacy')}</span>
@@ -407,7 +420,7 @@ export function ProfileScreen() {
                   </span>
                 </label>
 
-                {mode === 'guest' && data.results.length === 0 && (
+                {mode === 'own' && data.results.length === 0 && (
                   <Button variant="ghost" size="sm" onClick={loadDemo}>
                     {t('profile.loadDemo')}
                   </Button>
@@ -426,11 +439,13 @@ export function ProfileScreen() {
                     <span className="text-[13px] text-ink-secondary">
                       {t('profile.resetConfirm')}
                     </span>
+                    {countDeletions() > 0 && <span className="text-[12px] text-warning">{t('serverErase.wipe', { count: countDeletions() })}</span>}
                     <Button
                       variant="outline"
                       size="sm"
                       onClick={() => {
                         resetAll()
+                        void noteCleared().catch(() => {})
                         setConfirmReset(false)
                       }}
                     >
