@@ -29,7 +29,7 @@ import {
 import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, holdsDisputed, isOpen, isShared, learnedDocument, mergeDocuments, settleShared, sharedAsFarAsKnown, sharedDocument, sharedOf, standing, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
 import { KIND_OF, markPending, reconcileSeries, type ReadRow, type SeriesBase, type SeriesPush } from '@/domain/syncSeries'
 import { askHeld, heldArea, heldIsDone, heldKey, settledBy, keepDay, takeHeldDay, type HeldEntry } from '@/domain/heldEntries'
-import { answerDay, dayStamp, hiddenLists, reconcileDays, unsentDays, visibleQuestion, withHiddenLists } from '@/domain/syncDays'
+import { answerDay, dayStamp, hiddenLists, reconcileDays, stampDay, unsentDays, visibleQuestion, withHiddenLists } from '@/domain/syncDays'
 import { LISTS, disputed, isSensitiveKey, listsHash, listsOfRow, only, union, type DayLists } from '@/domain/syncDay'
 import { onlyHere, unsentKeys, unsentOnly } from '@/domain/unsent'
 import { nextActive, withIds } from '@/domain/goneAthletes'
@@ -573,7 +573,9 @@ function bornAnew(here: StoredAthlete, head: DocumentHead, there: DocumentRow | 
 }
 
 interface Leaving {
-  deleted: NonNullable<UnsentCopy['deleted']>
+  /** Eine ganze Person; sonst sind es einzelne Einträge (`print`). */
+  deleted?: UnsentCopy['deleted']
+  print?: string
   data: StoredData
   count: number
 }
@@ -846,14 +848,51 @@ class Run {
    * fragt, ehe es etwas davon wieder hochlädt (`askFirst.ts`).
    *
    * Der Stand der Löschungen (`stampNow`) allein genügt nicht: Ohne Migration B folgt der Vermerk erst NACH dem Löschen.
+   * Wer länger weg war, wird in `reconcile` je Person gefragt, oder ihr Stand wird vorher gesichert.
    */
-  private wiped(heads: ReadonlyMap<string, unknown>): boolean {
+  private wiped(heads: ReadonlyMap<string, DocumentHead>, rows: SeriesRow[] | null, purgedThrough: number, legacy: LegacyState | null): boolean {
     if (this.uid !== this.me) return false
-    const last = readSyncState().lastSyncedAt
+    const { lastSyncedAt: last } = readSyncState()
+    const { athletes } = this.target.read()
+    const there = new Set(rows?.flatMap((r) => [`${r.athlete_id}/${AREA_OF[r.kind]}/${r.entry_id}`, ...(r.kind === KIND_OF.diary ? [`${r.athlete_id}/${r.day}`] : [])]))
+    if (legacy) return last != null && purgedThrough > 0 && rows != null && athletes.some((a) => this.wipedBefore(a, legacy, heads, there, last))
     if (last != null && Date.now() - Date.parse(last) >= 80 * 86_400_000) return false
     // Nach ihr ist gefragt oder sie ist hier schon gelöscht: dann stand sie dort zuletzt als gelöscht.
     const settled = (id: string) => this.base.documents[id].skipped || this.base.conflicts.some((c) => c.area === 'person' && c.id === id)
-    return this.target.read().athletes.some(({ id }) => this.base.documents[id] !== undefined && !heads.has(id) && !settled(id))
+    return athletes.some((a) => this.base.documents[a.id] !== undefined && !settled(a.id) && (!heads.has(a.id) || (rows != null && this.purgedRows(a, rows, purgedThrough).length > 0)))
+  }
+
+  /**
+   * Dasselbe auf einem Gerät, das eben von der ausgelieferten App kommt. Sie vermerkte nur Personen, deren Dokument sie lesen
+   * konnte; Einheiten holte sie auch von anderen. Wer beim letzten Abgleich schon da war und in einem Konto fehlt, aus dem
+   * nachweislich etwas entfernt ist, gilt darum nicht als neu, ebenso wenig ein Eintrag ohne Zeile und ohne Grabstein.
+   */
+  private wipedBefore(athlete: StoredAthlete, legacy: LegacyState, heads: ReadonlyMap<string, DocumentHead>, there: ReadonlySet<string>, last: string): boolean {
+    const { id } = athlete
+    if (isBlankPlaceholder(athlete) || isDemoOnly(athlete)) return false
+    const head = heads.get(id)
+    // Vermerkt und dort fort, oder dort gelöscht: Danach fragt `reconcile` je Person.
+    if (!head) return legacy.seen[id] === undefined && athlete.createdAt <= last
+    if (head.deleted_at) return false
+    // Was während des letzten Laufs eingetragen wurde, kann er ausgelassen haben.
+    const until = new Date(Date.parse(last) - LEGACY_RUN_MS).toISOString()
+    const own = this.shape(athlete)
+    return SERIES_AREAS.some((area) => [...entriesOf(own, area)].some(([key, e]) => String(e.updatedAt ?? e.createdAt ?? '') <= until && !there.has(`${id}/${area}/${key}`) && !(area === 'diary' && there.has(`${id}/${String(e.day)}`))))
+  }
+
+  /** Einträge, die hier stehen und dort samt ihrem Grabstein fehlen: gelöscht vor über 90 Tagen, oder das Konto ist geleert. */
+  private purgedRows(athlete: StoredAthlete, rows: SeriesRow[], purgedThrough: number): { area: SeriesArea; entry: Entry }[] {
+    const there = new Set(rows.filter((r) => r.athlete_id === athlete.id).map((r) => `${AREA_OF[r.kind]}/${r.entry_id}`))
+    return Object.entries(this.base.series[athlete.id] ?? {}).flatMap(([key, [revision, shared]]) => {
+      if (shared === GONE || revision <= 0 || revision > purgedThrough || there.has(key)) return []
+      const area = key.slice(0, key.indexOf('/')) as SeriesArea
+      const id = key.slice(area.length + 1)
+      const day = area === 'diary' ? stampDay(shared) : null
+      const entry = day === null ? entriesOf(athlete, area).get(id) : listOf(athlete, area).find((e) => e.day === day)
+      // Danach ist schon gefragt: Dann stand er dort zuletzt als gelöscht, und er bleibt bis zur Antwort.
+      if (!entry || this.base.conflicts.some((c) => c.athleteId === athlete.id && c.area === area && (c.id === id || (day !== null && c.day === day)))) return []
+      return [{ area, entry }]
+    })
   }
 
   // --- Ein Durchgang -------------------------------------------------------------------
@@ -905,7 +944,7 @@ class Run {
     }
     // Ebenso nach einer Löschung der eigenen Daten auf einem anderen Gerät: erst der nächste Lauf vergleicht wieder.
     if (this.uid === this.me && (await this.stampNow()) !== this.stamp) throw new Interrupted()
-    if (this.wiped(heads)) {
+    if (this.wiped(heads, full ? delta : null, purgedThrough, legacy)) {
       // Zuerst die Frage: Ohne sie lüde der nächste Lauf alles wieder hoch.
       if (!askFirst(this.me, 'server')) throw new StorageFull()
       forgetSharedState()
@@ -947,14 +986,14 @@ class Run {
   private async keepLeaving(leaving: Leaving[]): Promise<boolean> {
     this.unsaved = false
     let saved = false
-    for (const { deleted, data, count } of leaving) {
+    for (const { deleted, print, data, count } of leaving) {
       this.check()
       // Die Zeit ist auch die Kennung der Sicherung: zwei im selben Augenblick wären eine.
       let at = Date.now()
       const copies = readUnsent(this.me)
       while (copies.some((c) => Date.parse(c.at) === at)) at++
       const copy = new Date(at).toISOString()
-      const kept = await keepUnsent({ at: copy, count, user: this.me, owner: printOf(this.uid), deleted }, data)
+      const kept = await keepUnsent({ at: copy, count, user: this.me, owner: printOf(this.uid), ...(deleted ? { deleted } : { print }) }, data)
       if (!holds(this.binding)) {
         // Währenddessen geleert oder abgemeldet: die Sicherung käme danach wieder auf das Gerät.
         await dropUnsent(copy)
@@ -967,6 +1006,7 @@ class Run {
       saved = true
       // Nur der eigene Anlauf davor: eine ältere Sicherung unter derselben Kennung hält anderes —
       // ein zurückgeholter Athlet, oder in einem anderen Bestand ein anderer Mensch.
+      if (!deleted) continue
       const before = this.kept.get(deleted.id)
       this.kept.set(deleted.id, copy)
       if (before) await dropUnsent(before)
@@ -1134,6 +1174,12 @@ class Run {
       documents.push({ id: athlete.id, document, expected, revive, items: sharedDocument(this.shape(athlete)), mine: fingerprint(document), ...(expected == null && athlete.uid ? { uid: athlete.uid } : {}) })
     }
 
+    const mineHere = this.uid === this.me
+    /** Lebt dort noch jemand, den dieses Gerät von dort kennt? Sonst ist das Konto wohl geleert, auch wenn schon jemand Neues darin steht. */
+    const survived = store.athletes.some((a) => {
+      const head = base.documents[a.id] && heads.get(a.id)
+      return head && !head.deleted_at && !(a.uid && head.person_uid && a.uid !== head.person_uid)
+    })
     const kept: StoredAthlete[] = []
     const yielding = new Map<string, StoredAthlete>()
 
@@ -1185,7 +1231,9 @@ class Run {
       // Personenkennung: Anlagezeitpunkte trennen dort auch zwei Geräte desselben Menschen.
       const another = athlete.uid !== undefined && head?.person_uid !== undefined && athlete.uid !== head.person_uid
       if (known && head && !goneThere && (another || (this.uid !== this.me && bornAnew(athlete, head, contents.get(id))))) {
-        const rest = unsentOnly({ ...store, athletes: [athlete], testDays: [] }, base)
+        // Ist ihre Zeile dort vielleicht ganz entfernt und nicht als gelöscht vermerkt, kann das eigene Konto geleert und neu
+        // begonnen sein: Dann steht auch das Abgeglichene nirgends mehr.
+        const rest = unsentOnly({ ...store, athletes: [athlete], testDays: [] }, mineHere && purgedThrough >= known.revision ? null : base)
         const print = rest ? fingerprint(athlete) : ''
         if (rest && !readUnsent(this.me).some((c) => c.deleted?.id === id && c.deleted.print === print)) {
           leaving.push({ deleted: { id, name: athlete.name || athlete.profile.firstName, print }, ...rest })
@@ -1223,12 +1271,13 @@ class Run {
               unsentDays(mine, base.series[id] ?? {}).length === 0 &&
               reconcileSeries(mine, [], base.series[id] ?? {}, [], { full: false, purgedThrough: 0 }).pushes.length === 0
             : legacy?.base[id] !== undefined && legacy.base[id] === this.legacyPrint(athlete) && !this.legacyChanged(athlete, legacy)
-        // Nach langer Abwesenheit ist das eigene Konto ganz leer: Gelöscht und geräumt sieht dann genauso aus wie eine halbe
-        // Kontolöschung oder ein Verlust auf dem Server (`wiped`). Das entscheidet ein Mensch, für jede Person bis zur Antwort.
-        const emptied = !head && this.uid === this.me && (heads.size === 0 || base.conflicts.some((c) => c.area === 'person' && c.id === id && !c.mineGone))
+        // Nach langer Abwesenheit ist im eigenen Konto niemand Bekanntes mehr: Gelöscht und geräumt sieht dann genauso aus wie
+        // eine halbe Kontolöschung oder ein Verlust auf dem Server (`wiped`). Das entscheidet ein Mensch, für jede Person bis zur Antwort.
+        const emptied = !head && mineHere && (!survived || base.conflicts.some((c) => c.area === 'person' && c.id === id && !c.mineGone))
         if (untouched && !unseen && !emptied) {
-          // Zurückgehaltenes und was das Gerät nie verlässt, stand dort nie: es geht nicht still mit.
-          const rest = onlyHere(store, athlete, mine)
+          // Zurückgehaltenes und was das Gerät nie verlässt, stand dort nie: es geht nicht still mit. Fehlt auch der Grabstein,
+          // sagt niemand, dass jemand sie gelöscht hat: Dann bleibt alles in der Sicherung.
+          const rest = !head && mineHere ? unsentOnly({ ...store, athletes: [athlete], testDays: [] }, null) : onlyHere(store, athlete, mine)
           const print = rest ? fingerprint(athlete) : ''
           if (rest && !readUnsent(this.me).some((c) => c.deleted?.id === id && c.deleted.print === print)) {
             leaving.push({ deleted: { id, name: athlete.name || athlete.profile.firstName, print }, ...rest })
@@ -1267,6 +1316,21 @@ class Run {
         conflicts.push(...previous.filter((c) => c.athleteId === id))
         kept.push(athlete)
         continue
+      }
+
+      // Einträge fehlen dort samt Grabstein: Ehe sie auch hier gehen, liegen sie in einer Sicherung.
+      const rows = rowsOf(id)
+      const purged = known && mineHere && rows.full ? this.purgedRows(athlete, rows.rows, purgedThrough) : []
+      if (purged.length > 0) {
+        const print = fingerprint([id, purged])
+        if (!readUnsent(this.me).some((c) => c.print === print)) {
+          const rest = SERIES_AREAS.reduce((a, area) => withList(a, area, purged.filter((p) => p.area === area).map((p) => p.entry)), { ...emptyAthlete(id), name: athlete.name, isSelf: athlete.isSelf, createdAt: athlete.createdAt })
+          leaving.push({ print, data: { ...store, athletes: [rest], testDays: [], deletions: [], activeAthleteId: id }, count: purged.length })
+          conflicts.push(...previous.filter((c) => c.athleteId === id))
+          kept.push(athlete)
+          partial = repeat = true
+          continue
+        }
       }
 
       // Das Zurückholen ist erledigt; eine spätere Löschung anderswo gilt wieder.

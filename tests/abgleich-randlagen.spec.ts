@@ -68,7 +68,11 @@ for (const [name, w] of Object.entries(BEREICHE)) {
       if (hier) b.edit('athlete-1', () => hier)
       a.edit('athlete-1', () => dort)
       await a.sync()
-      if (weg) entfernt(server)
+      // Endgültig entfernt wird erst nach 90 Tagen: So lange war das Gerät weg. Fehlt der Vermerk früher, ist das Konto geleert.
+      if (weg) {
+        entfernt(server)
+        b.lagAus(91)
+      }
       a.edit('athlete-1', () => ({ notes: 'inzwischen' }))
       await a.sync()
       return { server, a, b }

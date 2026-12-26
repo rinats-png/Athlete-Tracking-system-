@@ -154,6 +154,16 @@ if (an('A')) for (const weg of ['geraeumt', 'Zeilen geloescht']) {
   await ada.page.goto('/icon-192.png')
   if (weg === 'geraeumt') await ada.page.evaluate(() => { const s = JSON.parse(localStorage.getItem('kydon.sync.v1')); s.lastSyncedAt = new Date(Date.now() - 100 * 864e5).toISOString(); localStorage.setItem('kydon.sync.v1', JSON.stringify(s)) })
   await aendern(ada, (a) => { a.workouts.push(einheit('w-ada2', 'Adas neue Einheit')); a.results = []; a.biometrics = [{ id: 'k9', measuredOn: '2026-02-02', bodyWeightKg: 58, bodyFatPercent: null, restingHr: null, createdAt: jetzt() }] })
+  if (weg === 'Zeilen geloescht') {
+    // Kurz weg, und dort fehlen Zeilen samt Grabstein: Das Konto ist geleert. Es wird gefragt, statt Ada zu entfernen; auf «Ja» steht sie für sich.
+    await ada.page.goto('/profil#sync')
+    await ada.page.getByTestId('upload-yes').waitFor()
+    pruefe('A ' + weg + ': bis zur Antwort nichts von Ada im Konto, hier ist alles da', [/Ada/.test(sql(`select coalesce(string_agg(document::text, ''), '') from public.athlete_documents where owner_id='${k.id}'`)), (await leute(ada)).map((x) => x[3])], [false, [['Adas Lauf', 'Adas neue Einheit']]])
+    await ada.page.getByTestId('upload-yes').click(); await ada.page.waitForTimeout(4000)
+    await abgleichen(ada); await abgleichen(bea)
+    for (const g of [ada, bea]) pruefe('A ' + weg + ': nach «Ja» stehen beide für sich', (await leute(g)).map((x) => [x[1], x[3].sort()]).sort(), [['Ada', ['Adas Lauf', 'Adas neue Einheit']], ['Bea', ['Beas Rad']]])
+    continue
+  }
   await abgleichen(ada); await abgleichen(ada); await abgleichen(bea)
   console.log('   Gewicht bei Bea', JSON.stringify((await bestand(bea)).athletes.map((a) => [a.name, a.biometrics.map((b) => b.bodyWeightKg)])), 'Kennungen im Konto', sql(`select right(person_uid, 4), document->>'name' from public.athlete_documents where owner_id='${k.id}'`))
   console.log('   danach Ada-Geraet', JSON.stringify(await leute(ada)), JSON.stringify(await fragen(ada)), 'Bea-Geraet', JSON.stringify(await leute(bea)))
