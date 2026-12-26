@@ -54,3 +54,8 @@ Arbeitspakete abgeschlossen x/13 · Abnahmeszenarien bestanden x/39 (gegen die A
 verbessert / neu · Eingaben je Trainingssatz · Zeit bis zum ersten bestätigten Satz · Wiederaufnahme abgebrochener Trainings ·
 Datenverluste und Abgleichfehler · Ergebnisse der unabhängigen Nutzerprüfung · Integrations- und Auslieferungsstand · Restaufwand
 und Prognose. Nicht Gemessenes heisst «nicht gemessen».
+
+**Werkzeuge und Ressourcen** (seit 26.12.), in jedem Regelbericht kompakt: tatsächlich eingesetzte neue Werkzeuge und belegter Nutzen ·
+Tokenersparnis nur, soweit gemessen (Zahlen nur im Chat) · Entwicklungstempo · Prozessor, Arbeitsspeicher, Auslagerung · aktive Sitzungen und
+Arbeiter · behobene Fehler · fertige Funktionen · Folgen für die Prognose. Automatische Personaprüfungen und Prüfungen durch Menschen getrennt
+ausweisen. Ein neues Werkzeug wird nur bei Bedarf isoliert installiert, nach Prüfung von Lizenz, Abhängigkeiten und Datenabfluss.
