@@ -9,7 +9,8 @@ import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import type { AppLocale } from '@/i18n/locales'
 import { TestImage } from './TestImage'
-import { heatSensitive, needsEffortConfirmation } from './preparation'
+import { HEAT_SOURCE } from '@/domain/heatAdvice'
+import { heatKey, needsEffortConfirmation } from './preparation'
 
 /**
  * Die Durchführungsvorschrift zu einem Test.
@@ -74,7 +75,7 @@ export function SafetyNotice({ test, part, field = false, inGuide = false }: {
   const locale = useLocale()
   const { procedure, source } = procedureFor(test)
   const gated = needsEffortConfirmation(test)
-  const hot = heatSensitive(test)
+  const hot = heatKey(test)
   const frame = 'rounded-[14px] bg-[var(--k-tone-note)] px-[18px] py-3 text-[13px] leading-relaxed break-words hyphens-auto text-[color:var(--k-tone-note-ink)]'
   // Braucht der Versuch eine zweite Person, steht das offen da — nicht nur in
   // der zugeklappten Anleitung. Die Sätze sind die des Katalogs.
@@ -95,7 +96,7 @@ export function SafetyNotice({ test, part, field = false, inGuide = false }: {
       {spotter && <p className="font-semibold">{t('prep.spotter')}</p>}
       {spotting.map((item) => <p key={item.de} className="font-semibold">{pick(item, locale)}</p>)}
       {gated && <p className="font-semibold">{t('prep.warningSigns')}</p>}
-      {hot && <p className="mt-1.5">{t('prep.heat')}</p>}
+      {hot && <p className="mt-1.5">{t(hot)}</p>}
     </>
   )
 
@@ -118,6 +119,12 @@ export function SafetyNotice({ test, part, field = false, inGuide = false }: {
       )}
       {!part && (gated || hot || spotter || spotting.length > 0) && <div className="mt-2">{urgent}</div>}
       {notes.map((item) => <p key={item!.de} className="mt-2">{pick(item!, locale)}</p>)}
+      {hot && (
+        <p className="mt-2" data-testid="heat-why">
+          {t('prep.heatWhy')}{' '}
+          <a href={`https://doi.org/${HEAT_SOURCE.doi}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{HEAT_SOURCE.cite}</a>
+        </p>
+      )}
       <p className="mt-2">{t('prep.suitabilityNote')}</p>
     </>
   )
@@ -140,7 +147,7 @@ export function SafetyNotice({ test, part, field = false, inGuide = false }: {
         </dl>
       ) : (
         <>
-          {(procedure.abort.length > 0 || gated || hot) && <h2 className="text-[15px] leading-snug font-bold">{title}</h2>}
+          {(procedure.abort.length > 0 || gated || hot != null) && <h2 className="text-[15px] leading-snug font-bold">{title}</h2>}
           {body}
         </>
       )}

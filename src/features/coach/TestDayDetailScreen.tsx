@@ -38,7 +38,7 @@ import { consentStatus } from '@/domain/consent'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { useSportName } from './RosterFilter'
 import { kioskSupported, doneOnDay } from '@/domain/kiosk'
-import { heatSensitive, needsEffortConfirmation } from '@/features/tests/preparation'
+import { heatKey, needsEffortConfirmation } from '@/features/tests/preparation'
 import { procedureFor } from '@/data/testProcedure'
 import { formatDate } from '@/lib/format'
 import type { AppLocale } from '@/types/domain'
@@ -663,6 +663,7 @@ function StationSheet({
   const test = getTest(slug)
   if (!test) return null
   const { procedure } = procedureFor(test)
+  const heat = heatKey(test)
 
   return (
     <section className="break-after-page px-2 py-4" data-testid="station-sheet">
@@ -686,7 +687,7 @@ function StationSheet({
         <dt className="mt-1 font-semibold">{t('prep.abort')}</dt>
         <dd>{procedure.abort.map((a) => pick(a, locale)).join(' ')}</dd>
         {needsEffortConfirmation(test) && <dd className="mt-1 font-semibold">{t('prep.groupWarning')}</dd>}
-        {heatSensitive(test) && <dd className="font-semibold">{t('prep.heat')}</dd>}
+        {heat && <dd className="font-semibold">{t(heat)}</dd>}
       </dl>
       <p className="mt-1 text-[12px]">{t('procedure.houseRule')}</p>
 

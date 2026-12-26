@@ -18,7 +18,7 @@ import { CoverImage } from '@/components/ui/CoverImage'
 import { NEUTRAL_IMAGE } from '@/data/exerciseImages'
 import { localDay } from '@/domain/diary'
 import { Fold } from './Fold'
-import { heatSensitive, matchingReferences, needsEffortConfirmation } from './preparation'
+import { heatKey, matchingReferences, needsEffortConfirmation } from './preparation'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { GoalBlock } from '@/features/shared/GoalBlock'
@@ -109,7 +109,7 @@ export function TestDetailScreen() {
   const image = testImageUrl(test.slug)
   const hasImage = image != null && image !== NEUTRAL_IMAGE
 
-  const urgent = needsEffortConfirmation(test) || heatSensitive(test)
+  const urgent = needsEffortConfirmation(test) || heatKey(test) != null
   // Vor der ersten Messung steht die Anleitung offen. Wiederholt sie Sätze der
   // Schritte, bleiben diese in der Aufklappkarte: kein Satz zweimal.
   const steps = openSteps && !(latest == null && repeats(openSteps.map((s) => pick(s, locale)), pick(test.instructions, locale))) ? openSteps : null

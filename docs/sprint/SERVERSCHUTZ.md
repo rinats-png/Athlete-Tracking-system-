@@ -8,6 +8,8 @@ Die vierte Prüfung (`cloud/abnahme-serverschutz`, `01f0eb78`, Stand `3653db6f`)
 sind behoben, für E6 gibt es einen Weg. Die fünfte Prüfung (`d32099a0`, Stand `b6c4185a`) hat mit **Nein** geurteilt; F1 bis F6 und F8 sind
 danach bearbeitet und in der sechsten bestätigt. Neuester Stand: «Nach der siebten Prüfung».
 
+Die Grenze nach Fassung (`20261224100000_app_gate.sql`) steht in [EINSCHALTPLAN-ALTE-APPS.md](EINSCHALTPLAN-ALTE-APPS.md).
+
 Drei Regeln, die mehrere Befundklassen erledigen:
 
 1. **Nichts fällt still weg.** Sicheres wird geschrieben, Unsicheres gemeldet oder aufgehoben. Aus einem Datum folgt nie ein Verwerfen.
