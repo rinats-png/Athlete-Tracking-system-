@@ -1,13 +1,16 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, Plus, Trash2 } from 'lucide-react'
+import { ArrowLeft, ChevronLeft, ChevronRight, Plus, Trash2 } from 'lucide-react'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { disciplineById } from '@/data/sportProfiles'
+import { motivFuer } from '@/data/motive'
+import { pick } from '@/i18n/pick'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { TapScale } from '@/components/ui/TapScale'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { AREA_IMAGES } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { newId } from '@/lib/store/localStore'
@@ -51,6 +54,10 @@ function PeakWeeks() {
   const open = sorted.find((w) => w.id === openId) ?? null
   // Schutzregel (KYDON, nicht wissenschaftlich geprüft): Neues nur ab 18; Vorhandenes bleibt lesbar und löschbar.
   const adult = ageAllows(data.profile.birthDate)
+  const today = localDay()
+  // Der nächste Termin trägt die Bildkarte.
+  const next = [...peakWeeks].filter((w) => w.eventDate >= today).sort((a, b) => a.eventDate.localeCompare(b.eventDate))[0]
+  const daysToNext = next ? peakSummary(next).daysToEvent : null
 
   const create = (name: string, eventDate: string) => {
     const at = new Date().toISOString()
@@ -62,13 +69,22 @@ function PeakWeeks() {
 
   return (
     <>
-      <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
-        <Link to="/gesundheit">
-          <ArrowLeft size={14} aria-hidden />
-          {t('health.title')}
-        </Link>
-      </Button>
-      <ScreenHeader eyebrow={t('peak.eyebrow')} title={t('peak.title')} intro={t('peak.intro')} image={AREA_IMAGES.peak} />
+      <ScreenHeader eyebrow={t('v17.tb.compEyebrow')} title={t('v17.tb.compTitle')} intro={t('peak.intro')} />
+
+      <PhotoHero
+        className="mb-4"
+        testId="comp-hero"
+        motiv={motivFuer({ sport: data.profile.disciplineId ?? undefined, ansicht: 'held' })}
+        chip={pick(disciplineById(data.profile.disciplineId)?.name, locale) ?? undefined}
+        title={next ? next.name || t('peak.unnamed') : t('v17.tb.setDate')}
+        sub={next && daysToNext != null ? `${formatDate(next.eventDate, locale)} · ${t('peak.inDays', { count: daysToNext })}` : t('v17.tb.countDays')}
+        go={adult ? t('v17.tb.addEvent') : undefined}
+        onGo={() => {
+          setCreating(true)
+          requestAnimationFrame(() => document.querySelector('[data-testid="peak-form"]')?.scrollIntoView({ block: 'center' }))
+        }}
+        goTestId="comp-hero-add"
+      />
 
       {!adult && (
         <Panel className="mb-4" data-testid="peak-age">
@@ -81,7 +97,10 @@ function PeakWeeks() {
         </Panel>
       )}
 
-      <Panel className="mb-4">
+      <h2 className="section-title mt-4 mb-[11px]">{t('v17.tb.planning')}</h2>
+      <MonthView today={today} events={peakWeeks.map((w) => w.eventDate)} />
+
+      <Panel className="mt-4 mb-4">
         <PanelHeader
           title={t('peak.events')}
           subtitle={t('peak.eventsHint')}
@@ -129,7 +148,57 @@ function PeakWeeks() {
       </Panel>
 
       {open && <WeekDetail key={open.id} week={open} adult={adult} />}
+
+      <Button asChild variant="ghost" size="sm" className="mt-3 -ml-2">
+        <Link to="/gesundheit">
+          <ArrowLeft size={14} aria-hidden />
+          {t('health.title')}
+        </Link>
+      </Button>
     </>
+  )
+}
+
+/** Monatsblatt (Entwurf 078): heute gefüllt, Wettkampftage umrandet. Reine Anzeige. */
+function MonthView({ today, events }: { today: string; events: string[] }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const [offset, setOffset] = useState(0)
+  const first = new Date(Date.UTC(Number(today.slice(0, 4)), Number(today.slice(5, 7)) - 1 + offset, 1, 12))
+  const year = first.getUTCFullYear()
+  const month = first.getUTCMonth()
+  const lead = (first.getUTCDay() + 6) % 7
+  const length = new Date(Date.UTC(year, month + 1, 0)).getUTCDate()
+  const weekday = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', weekday: 'short' })
+  const full = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' })
+  return (
+    <Panel className="px-3 py-2" data-testid="peak-month">
+      <div className="flex items-center justify-between gap-2">
+        <Button type="button" variant="ghost" size="icon" aria-label={t('v17.tb.prevMonth')} onClick={() => setOffset(offset - 1)}>
+          <ChevronLeft size={18} aria-hidden />
+        </Button>
+        <p className="k-h3 text-center" aria-live="polite">{new Intl.DateTimeFormat(locale, { timeZone: 'UTC', month: 'long', year: 'numeric' }).format(first)}</p>
+        <Button type="button" variant="ghost" size="icon" aria-label={t('v17.tb.nextMonth')} onClick={() => setOffset(offset + 1)}>
+          <ChevronRight size={18} aria-hidden />
+        </Button>
+      </div>
+      <div className="grid grid-cols-7 text-center text-[12px] text-ink-secondary" aria-hidden>
+        {Array.from({ length: 7 }, (_, i) => <span key={i} className="py-1">{weekday.format(new Date(Date.UTC(2026, 0, 5 + i, 12))).replace('.', '')}</span>)}
+      </div>
+      <ol className="grid grid-cols-7 pb-2 text-center text-[13px] tabular-nums">
+        {Array.from({ length }, (_, i) => {
+          const date = new Date(Date.UTC(year, month, i + 1, 12))
+          const iso = date.toISOString().slice(0, 10)
+          const event = events.includes(iso)
+          return (
+            <li key={iso} className="grid min-h-10 place-items-center" style={i === 0 ? { gridColumnStart: lead + 1 } : undefined} aria-current={iso === today ? 'date' : undefined}>
+              <span aria-hidden className={cn('grid min-w-8 place-items-center rounded-pill py-1', iso === today && 'bg-[var(--k-deep)] font-bold text-white', event && 'border-2 border-accent font-bold')}>{i + 1}</span>
+              <span className="sr-only">{full.format(date)}{event ? `, ${t('v17.competition')}` : ''}</span>
+            </li>
+          )
+        })}
+      </ol>
+    </Panel>
   )
 }
 

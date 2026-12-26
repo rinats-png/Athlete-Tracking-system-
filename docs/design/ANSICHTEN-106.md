@@ -62,7 +62,7 @@ Prüfberichte: `PRUEFUNG-DESIGN-1.md` (001, 002, 007, 056) auf `cloud/s-design-p
 | 052 | Kamera & bewegung | Hantelweg | `/plan/hantelweg` | fehlt | offen |  |
 | 053 | Training | Zusammenfassung | `/plan/fertig` | fehlt | offen |  |
 | 054 | Ergebnisse | Deine Woche | `/woche` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten; Umschalter führt weiter «Hinweise» |
-| 055 | Tagebuch | Dein Check-in | `/checkin` | fehlt | offen |  |
+| 055 | Tagebuch | Dein Check-in | `/checkin` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Funktionen behalten; Antippen einer Skala öffnet das Frageblatt (einziger Speicherweg); das Blatt öffnet weiter von selbst |
 | 056 | Ergebnisse | Persönliches Leistungsprofil | /performance | gesehen | geprüft | nicht bestanden: «Erste Messung» trotz früherer; behoben, Nachprüfung läuft. Sonst übereinstimmend |
 | 057 | Start & profil | Athletenübersicht | `/uebersicht` | fehlt | offen |  |
 | 058 | Start & profil | Mehr | `/mehr` | fehlt | offen |  |
@@ -76,23 +76,23 @@ Prüfberichte: `PRUEFUNG-DESIGN-1.md` (001, 002, 007, 056) auf `cloud/s-design-p
 | 066 | Coach & team | Messabdeckung im Team | `/trainer/heatmap` | fehlt | offen |  |
 | 067 | Coach & team | Entwicklung im Team | `/trainer/nachweis` | fehlt | offen |  |
 | 068 | Ergebnisse | Bericht erstellen | `/bericht` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten; ohne Zeitraumwahl (neue Funktion) |
-| 069 | Tagebuch | HRV messen | `/hrv-messung` | fehlt | offen |  |
-| 070 | Tagebuch | Beobachtungswerte | `/beobachtung` | fehlt | offen |  |
-| 071 | Tagebuch | Tagebuch | `/tagebuch` | fehlt | offen |  |
+| 069 | Tagebuch | HRV messen | `/hrv-messung` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Funktionen behalten; Schritte ohne Pfeil (keine Ziele); Einwilligung, Gurtliste und Browserangaben darunter |
+| 070 | Tagebuch | Beobachtungswerte | `/beobachtung` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Funktionen behalten; Fotoplatz ohne Bild; Feldnamen wie bisher; Datum, Gerät, Notiz zugeklappt; Hintergrund und Verlauf darunter |
+| 071 | Tagebuch | Tagebuch | `/tagebuch` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Funktionen behalten; ohne Taste «Eintrag ändern» (Eingaben speichern sofort); Vor-/Folgetag neben dem Titel; Skalenenden und Feldgrenzen bleiben |
 | 072 | Training | Trainingsverlauf | `/training` | fehlt | offen |  |
 | 073 | Kamera & bewegung | Laufanalyse | `/training/laufanalyse` | fehlt | offen |  |
-| 074 | Tagebuch | Cockpit | `/cockpit` | fehlt | offen |  |
-| 075 | Tagebuch | Ernährung | `/ernaehrung` | fehlt | offen |  |
-| 076 | Tagebuch | Fuel | `/fuel` | fehlt | offen |  |
-| 077 | Tagebuch | Gesundheit | `/gesundheit` | fehlt | offen |  |
-| 078 | Tagebuch | Wettkampfwoche | `/peakweek` | fehlt | offen |  |
+| 074 | Tagebuch | Cockpit | `/cockpit` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Funktionen behalten; Kacheln mit bisherigem Wortlaut (Ø 7 Tage / 4 Wochen davor); Signale, Entscheidungen, Schwellen darunter |
+| 075 | Tagebuch | Ernährung | `/ernaehrung` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Funktionen behalten; Mahlzeiten aufklappbar; Vor-/Folgetag neben dem Titel; Bedarf, Referenz und Bereichsumschalter darunter |
+| 076 | Tagebuch | Fuel | `/fuel` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Funktionen behalten; Vorbehalt und Proteinregel mit bisherigem Wortlaut; Belege, Plan und Supplemente darunter |
+| 077 | Tagebuch | Gesundheit | `/gesundheit` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Funktionen behalten; Hinweis mit dem vollen bisherigen Wortlaut; Abschnitte darunter |
+| 078 | Tagebuch | Wettkampfwoche | `/peakweek` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Funktionen behalten; Fotoplatz ohne Bild; Wettkämpfe und Protokoll unter dem Monatsblatt; Weg zur Gesundheit unten |
 | 079 | Diagnostik | Deine Judowerte | `/sportmodul` | vorhanden (after) | umgesetzt, ungeprüft | Nach Entwurf; Fotos Platzhalter; Funktionen der bisherigen Ansicht behalten |
 | 080 | Konto & recht | Für mich freigegeben | `/freigaben` | fehlt | offen |  |
 | 081 | Konto & recht | Geschützter Bereich |  | fehlt | offen |  |
 | 082 | Ergebnisse | Leistung auf einer Seite | `/einseiter` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten; Druckblatt darunter |
 | 083 | Ergebnisse | Testtag im Überblick | `/bericht/:id` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten; Druckblatt darunter |
 | 084 | Ergebnisse | Sportanalyse | `/sportanalyse` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten |
-| 085 | Tagebuch | Trainingslast | `/belastung` | fehlt | offen |  |
+| 085 | Tagebuch | Trainingslast | `/belastung` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Funktionen behalten; Wertkarte mit Datenlage; 28/90 Tage, Wochen, Kennwerte darunter |
 | 086 | Ergebnisse | Deine Hinweise | `/hinweise` | fehlt | umgesetzt, ungeprüft | Nach Entwurf; Motive/Platzhalter statt Fotos; Funktionen behalten |
 | 087 | Start & profil | Persönliches Profil | `/profil` | fehlt | offen |  |
 | 088 | Coach & team | Team beitreten | `/team/beitreten` | fehlt | offen |  |

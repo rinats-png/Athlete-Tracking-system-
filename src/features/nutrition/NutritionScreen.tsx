@@ -1,32 +1,32 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, ChevronLeft, ChevronRight, Trash2 } from 'lucide-react'
+import { ArrowRight, Moon, Plus, Sun, Sunset, Trash2, Utensils } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { StatTile } from '@/components/ui/StatTile'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { DeepCard, MetricValue } from '@/components/ui/DeepCard'
+import { Disclosure, IconTile, RowGroup, Stat } from '@/components/ui/Row'
+import { dayLabel, DayArrows, WeekStrip } from '@/features/shared/DayStrip'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { isKnownAdult } from '@/domain/minor'
 import { ageAt } from '@/domain/age'
-import { entryOn, localDay, rollingMean, toDay } from '@/domain/diary'
+import { entryOn, localDay, rollingMean } from '@/domain/diary'
 import { bmrMifflin, dayMacros, itemMacros, mealMacros, meanIntake, microCoverage, OBSERVED_WINDOW_DAYS, observedTdee, observedTdeeMetric, PAL_LEVELS, tdeeFromBmr, type Pal } from '@/domain/nutrition'
 import { newId } from '@/lib/store/localStore'
 import type { StoredMeal, StoredMealItem } from '@/lib/store/localStore'
-import { ageFromBirthDate, formatDate, formatNumber } from '@/lib/format'
+import { ageFromBirthDate, formatNumber } from '@/lib/format'
 import { FoodSearch } from './FoodSearch'
-import { MacroRing, MACRO_COLORS } from './MacroBar'
 import { FuelingPanels } from './FuelingPanels'
 import { CoachSegments } from '@/features/insights/CoachSegments'
 import { MetricMeta } from '@/features/shared/MetricMeta'
 
 const SLOTS: StoredMeal['slot'][] = ['breakfast', 'lunch', 'dinner', 'snack', 'pre', 'intra', 'post']
 
-function shift(day: string, delta: number): string {
-  return toDay(new Date(Date.parse(`${day}T00:00:00Z`) + delta * 86_400_000))
-}
+const SLOT_ICONS = { breakfast: Sun, lunch: Utensils, dinner: Sunset, snack: Utensils, pre: Utensils, intra: Utensils, post: Moon }
 
 /**
  * Ernährung — Schicht S4 (docs/ausbau.md).
@@ -48,6 +48,9 @@ export function NutritionScreen() {
   const today = localDay()
   const [day, setDay] = useState(today)
   const [adding, setAdding] = useState<StoredMeal['slot'] | null>(null)
+  const [choosing, setChoosing] = useState(false)
+  // Die zuletzt ergänzte Mahlzeit bleibt aufgeklappt, damit man sieht, was dazukam.
+  const [added, setAdded] = useState<StoredMeal['slot'] | null>(null)
 
   const dayMeals = useMemo(() => meals.filter((m) => m.day === day).sort((a, b) => SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot)), [meals, day])
   const totals = useMemo(() => dayMacros(meals, day), [meals, day])
@@ -67,6 +70,7 @@ export function NutritionScreen() {
     const now = new Date().toISOString()
     saveMeal(existing ? { ...existing, items: [...existing.items, item], updatedAt: now } : { id: newId(), day, slot, items: [item], note: '', createdAt: now, updatedAt: now })
     setAdding(null)
+    setAdded(slot)
   }
   const removeItem = (meal: StoredMeal, itemId: string) => {
     const items = meal.items.filter((i) => i.id !== itemId)
@@ -76,84 +80,65 @@ export function NutritionScreen() {
 
   return (
     <div className="relative isolate">
-      <ScreenHeader eyebrow={t('nutrition.eyebrow')} title={t('nutrition.title')} intro={role === 'coach' ? t('nutrition.introCoach') : t('nutrition.intro')} />
-      {role !== 'coach' && <CoachSegments active="/ernaehrung" />}
+      <div className="flex flex-wrap items-end gap-x-2" data-testid="nutrition-date">
+        <ScreenHeader className="!mb-3 min-w-0 flex-[1_1_9rem]" eyebrow={dayLabel(day, locale, today)} title={t('nutrition.title')} intro={role === 'coach' ? t('nutrition.introCoach') : t('nutrition.intro')} />
+        <div className="mb-2 ml-auto"><DayArrows day={day} today={today} onChange={setDay} /></div>
+      </div>
+      <WeekStrip day={day} today={today} onChange={setDay} />
 
-      {/* --- Der Tag: Datum als Orientierung, dann Energiering links und Makros rechts (Muster «Ernährung» aus 63461). --- */}
-      <section className="panel mb-3 overflow-hidden" data-testid="nutrition-day">
-        <div className="flex items-center justify-between gap-2 px-2 pt-2">
-          <Button variant="ghost" size="icon" aria-label={t('diary.prevDay')} onClick={() => setDay(shift(day, -1))}>
-            <ChevronLeft size={18} aria-hidden />
-          </Button>
-          <div className="text-center">
-            <p className="text-[17px] font-semibold text-ink">{day === today ? t('diary.today') : day === shift(today, -1) ? t('diary.yesterday') : formatDate(`${day}T12:00:00Z`, locale)}</p>
-            {day !== today && (
-              <button type="button" onClick={() => setDay(today)} className="min-h-11 px-2 text-[13px] text-accent-text underline-offset-2 hover:underline">
-                {t('diary.backToToday')}
-              </button>
-            )}
-          </div>
-          <Button variant="ghost" size="icon" aria-label={t('diary.nextDay')} disabled={day >= today} onClick={() => setDay(shift(day, 1))}>
-            <ChevronRight size={18} aria-hidden />
-          </Button>
+      {/* --- Der Tag (Entwurf 075): eine Summe, darunter die drei Nährwerte. Kein Ziel. --- */}
+      <DeepCard className="mb-3" data-testid="nutrition-day">
+        <h2 className="eyebrow">{day === today ? t('v17.tb.loggedToday') : t('v17.tb.loggedDay')}</h2>
+        <MetricValue className="mt-2" size="giant" value={formatNumber(totals.kcal, locale, 0)} unit="kcal" />
+        <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
+          {(['protein', 'carbs', 'fat'] as const).map((key) => (
+            <li key={key} className="tabular-nums">{formatNumber(totals[key], locale, 0)} g {t(`nutrition.macros.${key}`)}</li>
+          ))}
+        </ul>
+      </DeepCard>
+      <Button variant="primary" size="lg" className="min-h-12 w-full" aria-expanded={choosing} onClick={() => setChoosing((v) => !v)}>
+        {t('v17.tb.addMeal')}
+        <Plus size={17} aria-hidden />
+      </Button>
+      {choosing && (
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t('nutrition.meal.newSlot')}>
+          {SLOTS.filter((slot) => !dayMeals.some((m) => m.slot === slot)).map((slot) => (
+            <Button key={slot} variant="outline" size="sm" onClick={() => { setAdding(slot); setChoosing(false) }}>
+              + {t(`nutrition.slots.${slot}`)}
+            </Button>
+          ))}
         </div>
-
-        {/* R7: asymmetrisch — der Ring führt, die Nährwerte stehen als ruhige
-            Zeilen daneben (Punkt, Name, Wert), ohne eigene Kästen in der Karte. */}
-        <div className="grid grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] items-center gap-3 px-4 pt-2 pb-4 sm:grid-cols-[220px_minmax(0,1fr)] sm:gap-6 sm:px-6">
-          <div className="relative isolate grid aspect-square w-full max-w-[220px] place-items-center justify-self-center">
-            <MacroRing macros={totals} />
-            <p className="text-center">
-              <span className="readout block text-[clamp(26px,9.2vw,36px)] leading-none font-bold tracking-[-0.03em] text-ink">{formatNumber(totals.kcal, locale, 0)}</span>
-              <span className="block text-[13px] text-ink-secondary">kcal</span>
-            </p>
-          </div>
-          <ul className="divide-y divide-line">
-            {(
-              [
-                ['protein', totals.protein, null],
-                ['carbs', totals.carbs, null],
-                ['fat', totals.fat, t('nutrition.day.fiber', { g: formatNumber(totals.fiber, locale, 0) })],
-              ] as const
-            ).map(([key, g, meta]) => (
-              <li key={key} className="py-2 first:pt-0 last:pb-0">
-                <p className="flex flex-wrap items-baseline justify-between gap-x-2">
-                  <span className="flex min-w-0 items-center gap-2 text-[13px] text-ink-secondary">
-                    <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: MACRO_COLORS[key] }} />
-                    <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{t(`nutrition.macros.${key}`)}</span>
-                  </span>
-                  <span className="readout ml-auto text-[17px] leading-tight font-semibold text-ink">
-                    {formatNumber(g, locale, 0)} <span className="text-[12px] font-normal text-ink-secondary">g</span>
-                  </span>
-                </p>
-                {meta && <p className="text-right text-[12px] text-ink-muted">{meta}</p>}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <p className="border-t border-line px-5 py-3 text-[12.5px] text-ink-secondary" data-testid="micro-coverage">
-          {coverage.total > 0 ? t('nutrition.day.coverage', { covered: coverage.covered, total: coverage.total }) : t('nutrition.day.empty')}
-        </p>
-      </section>
+      )}
 
       {/* --- Mahlzeiten ------------------------------------------------ */}
-      <div className="mb-4 space-y-3">
+      <h2 className="section-title mt-4 mb-[11px]">{t('v17.tb.meals')}</h2>
+      {dayMeals.length === 0 && adding == null && <p className="k-text mb-4">{t('nutrition.day.empty')}</p>}
+      {(dayMeals.length > 0 || adding != null) && (
+      <RowGroup className="mb-4">
         {SLOTS.map((slot) => {
           const meal = dayMeals.find((m) => m.slot === slot)
           if (!meal && adding !== slot) {
-            // Leere Slots als schmale Reihe von Knöpfen — nicht sieben leere Karten.
+            // Leere Slots stehen nicht als Zeilen da, sondern hinter «Mahlzeit eintragen».
             return null
           }
+          const Icon = SLOT_ICONS[slot]
           const m = meal ? mealMacros(meal) : null
           return (
-            <Panel key={slot} data-testid={`meal-${slot}`}>
-              <PanelHeader title={t(`nutrition.slots.${slot}`)} subtitle={m ? t('nutrition.meal.sum', { kcal: formatNumber(m.kcal, locale, 0), protein: formatNumber(m.protein, locale, 0), carbs: formatNumber(m.carbs, locale, 0), fat: formatNumber(m.fat, locale, 0) }) : undefined} />
+            <Disclosure
+              key={`${slot}-${day}-${meal ? (added === slot ? 'ergaenzt' : '') : 'neu'}`}
+              testId={`meal-${slot}`}
+              defaultOpen={!meal || added === slot}
+              lead={<IconTile><Icon aria-hidden /></IconTile>}
+              title={t(`nutrition.slots.${slot}`)}
+              value={m ? `${formatNumber(m.kcal, locale, 0)} kcal` : undefined}
+            >
+              {m && <p className="k-small mb-1">{t('nutrition.meal.sum', { kcal: formatNumber(m.kcal, locale, 0), protein: formatNumber(m.protein, locale, 0), carbs: formatNumber(m.carbs, locale, 0), fat: formatNumber(m.fat, locale, 0) })}</p>}
               {meal && (
                 <ul className="divide-y divide-line">
                   {meal.items.map((item) => {
                     const im = itemMacros(item)
                     return (
-                      <li key={item.id} className="flex items-center justify-between gap-3 px-4 py-2 [&>button]:shrink-0">
+                      <li key={item.id} className="flex items-center justify-between gap-3 py-2 [&>button]:shrink-0">
                         <div className="min-w-0">
                           <p className="text-[14px] leading-snug hyphens-auto [overflow-wrap:anywhere]">
                             {item.name}
@@ -171,7 +156,7 @@ export function NutritionScreen() {
                   })}
                 </ul>
               )}
-              <div className="px-4 py-3">
+              <div className="pt-3">
                 {adding === slot ? (
                   <>
                     <FoodSearch onAdd={(item) => addItem(slot, item)} />
@@ -185,17 +170,18 @@ export function NutritionScreen() {
                   </Button>
                 )}
               </div>
-            </Panel>
+            </Disclosure>
           )
         })}
-        <div className="flex flex-wrap gap-2" role="group" aria-label={t('nutrition.meal.newSlot')}>
-          {SLOTS.filter((s) => !dayMeals.some((m) => m.slot === s) && adding !== s).map((slot) => (
-            <Button key={slot} variant="outline" size="sm" onClick={() => setAdding(slot)}>
-              + {t(`nutrition.slots.${slot}`)}
-            </Button>
-          ))}
-        </div>
-      </div>
+      </RowGroup>
+      )}
+
+      <h2 className="section-title mb-[11px]">{t('v17.tb.nutrients')}</h2>
+      <Stat label={t('v17.tb.fiber')} value={formatNumber(totals.fiber, locale, 0)} unit="g" />
+      <p className="k-small mt-2 mb-4" data-testid="micro-coverage">
+        {coverage.total > 0 ? t('nutrition.day.coverage', { covered: coverage.covered, total: coverage.total }) : t('nutrition.day.empty')}
+      </p>
+      {role !== 'coach' && <CoachSegments active="/ernaehrung" />}
 
       {/* --- Bedarf, Verpflegung, Gewichtsband ---------------------------- */}
       <Panel lift className="mb-4">

@@ -54,6 +54,7 @@ test.describe('Im Bildschirm', () => {
 
     await page.getByLabel('Beobachtungswerte', { exact: true }).selectOption('hrv_rmssd_ms')
     await page.getByLabel('Wert', { exact: true }).fill('68')
+    await page.getByTestId('observation-more').locator('summary').click()
     await page.getByLabel('Gerät', { exact: true }).fill('Brustgurt H10')
     await page.getByRole('button', { name: 'Wert erfassen' }).click()
 

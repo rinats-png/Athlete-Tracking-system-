@@ -65,6 +65,7 @@ test('Beobachtungswert: Neuladen mitten in der Eingabe behält Auswahl und Wert'
   const key = await select.locator('option').nth(3).getAttribute('value')
   await select.selectOption(key!)
   await value.fill('12,5')
+  await page.getByTestId('observation-more').locator('summary').click()
   await page.getByLabel('Gerät', { exact: false }).first().fill('Kiste')
   await page.reload({ waitUntil: 'domcontentloaded' })
   await expect(select).toHaveValue(key!)

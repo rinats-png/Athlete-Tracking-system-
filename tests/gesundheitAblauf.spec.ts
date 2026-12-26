@@ -167,6 +167,7 @@ test.describe('Energieverfügbarkeit aus echten Eingaben (G07)', () => {
 
     // 500 g Haferflocken (zart, 372 kcal/100 g) = 1860 kcal an einem Tag.
     await page.goto('/ernaehrung', { waitUntil: 'domcontentloaded' })
+    await page.getByRole('button', { name: 'Mahlzeit eintragen' }).click()
     await page.getByRole('button', { name: '+ Frühstück' }).click()
     await page.getByLabel('Lebensmittel suchen').fill('hafer')
     await page.getByRole('option', { name: /Haferflocken \(zart\)/ }).click()

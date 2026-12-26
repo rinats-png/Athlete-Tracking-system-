@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Moon, Pencil, Scale } from 'lucide-react'
+import { ScaleCard } from '@/features/shared/ScaleCard'
+import { useLocale } from '@/features/shared/useLocale'
+import { formatNumber } from '@/lib/format'
 import { useTranslation } from 'react-i18next'
 import { Sheet } from '@/components/ui/Sheet'
 import { cn } from '@/lib/utils'
@@ -23,8 +27,9 @@ import { publishCheckins, withdrawCheckins, type ShareResult } from '@/lib/supab
  * Bau-Schalter an ist. Ausschalten löscht die geteilten Zeilen. Der Check-in
  * selbst funktioniert ohne Konto und ohne Netz.
  */
-export function CheckInPanel({ className, autoOpen = false }: { className?: string; autoOpen?: boolean }) {
+export function CheckInPanel({ className, autoOpen = false, screen = false }: { className?: string; autoOpen?: boolean; /** Eigener Bildschirm (Entwurf 055): Skalen offen, Antippen führt in dasselbe Blatt. */ screen?: boolean }) {
   const { t } = useTranslation()
+  const locale = useLocale()
   const { diary, saveDiaryEntry, shareCheckins, setShareCheckins, activeAthleteId } = useAppData()
   const day = localDay()
   const saved = entryOn(diary, day)
@@ -80,8 +85,41 @@ export function CheckInPanel({ className, autoOpen = false }: { className?: stri
   const last = step === CHECKIN_FIELDS.length - 1
   const summary = CHECKIN_FIELDS.filter((f) => saved?.[f] != null).map((f) => `${t(`checkin.field.${f}`)} ${saved?.[f]}`).join(' · ')
 
+  const openAt = (at: number, pick?: number) => {
+    const draft = readDraft()
+    if (pick != null) keep({ ...(draft?.values ?? stored), [CHECKIN_FIELDS[at]]: pick }, at)
+    else setStep(draft?.step ?? 0)
+    setDone(false)
+    setOpen(true)
+  }
+  const scale = (f: CheckinField) => <ScaleCard key={f} label={t(`checkin.field.${f}`)} value={saved?.[f] ?? null} onPick={(n) => openAt(CHECKIN_FIELDS.indexOf(f), n)} />
+  const tile = (label: string, value: number | null | undefined, unit: string, Icon: typeof Moon) => (
+    <Link to="/tagebuch" className="panel block min-w-0 px-4 py-3">
+      <span className="k-small block">{label}</span>
+      <span className="mt-1.5 flex items-center justify-between gap-2">
+        <span className="text-[16px] font-bold tabular-nums">{value == null ? '–' : `${formatNumber(value, locale, value % 1 === 0 ? 0 : 1)} ${unit}`}</span>
+        <Icon size={17} aria-hidden className="shrink-0" />
+      </span>
+    </Link>
+  )
+
   return (
     <>
+      {screen ? (
+        <div className={cn('space-y-3', className)} data-testid="checkin-row">
+          {scale('energy')}
+          <div className="grid grid-cols-2 gap-3">
+            {tile(t('diary.fields.sleepHours'), saved?.sleepHours, 'h', Moon)}
+            {tile(t('diary.fields.weightKg'), saved?.weightKg, 'kg', Scale)}
+          </div>
+          {scale('soreness')}
+          {scale('stress')}
+          <button type="button" onClick={() => openAt(0)} data-testid="checkin-open" className="k-action flex min-h-12 w-full items-center justify-center gap-2.5 rounded-pill px-4 text-[14px] font-bold">
+            {savedAny ? t('v17.tb.editEntry') : t('checkin.open')}
+            <Pencil size={17} aria-hidden />
+          </button>
+        </div>
+      ) : (
       <div className={cn('panel flex min-h-16 items-center gap-3 px-4 py-3', className)} data-testid="checkin-row">
         <span className="min-w-0 flex-1">
           <span className="block text-[17px] font-bold tracking-[-0.015em]">{t('checkin.screenTitle')}</span>
@@ -91,6 +129,7 @@ export function CheckInPanel({ className, autoOpen = false }: { className?: stri
           {savedAny ? t('checkin.edit') : t('checkin.open')}
         </button>
       </div>
+      )}
       <Sheet open={open} onClose={() => setOpen(false)} title={done ? t('checkin.saved') : undefined} label={t('checkin.screenTitle')} testId="checkin-panel">
         {!done ? (
           <div>
