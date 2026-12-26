@@ -6,6 +6,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Flag, Pause, Play, X } from 'lucide-react'
 import { advanceRun, finishSegmentByHand, formatPace, lapRun, normalizeIntervals, paceSPerKm, RUN_LIMITS, startRun, tickRun, type RunIntervalSpec, type RunState } from '@/domain/runTrack'
+import { PACE_MIN_M, paceHint, paceLimit, type PaceLimit } from '@/domain/paceGuide'
 import { segmentTargetS } from '@/domain/targetPace'
 import { measuredMinutes, workoutElapsedS } from '@/domain/activeWorkout'
 import { safeBack } from '@/domain/sessionStart'
@@ -15,7 +16,7 @@ import { formatClock } from '@/domain/workoutClock'
 import type { HrSummary } from '@/domain/liveHr'
 import { mergeHr, parseHrSummary } from '@/domain/workoutResume'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { announce, cueDone, cueRest, cueWarn, cueWork, setVoiceEnabled, unlockCues, voiceEnabled } from '@/lib/workoutCues'
+import { announce, cueDone, cueRest, cueWarn, cueWork, setVoiceEnabled, speak, unlockCues, voiceEnabled } from '@/lib/workoutCues'
 import { readActiveWorkout } from '@/lib/activeWorkout'
 import { formatNumber } from '@/lib/format'
 import { LiveHr } from '@/features/plan/LiveHr'
@@ -61,6 +62,8 @@ export interface RunTarget {
   durMin: number | null
   distM: number | null
   rest: 'jog' | 'walk' | 'stand' | null
+  /** Was die Pace bedeutet; fehlt bei Richtwert und älterem Stand: keine Richtungsansage. */
+  limit?: PaceLimit | null
 }
 
 const num = (v: string | null, lo: number, hi: number): number | null => {
@@ -78,7 +81,8 @@ function targetOf(params: URLSearchParams): RunTarget | null {
     distM: num(params.get('distM'), 100, 100000),
     rest: rest === 'jog' || rest === 'walk' || rest === 'stand' ? rest : null,
   }
-  return Object.values(x).some((v) => v != null) ? x : null
+  const limit = paceLimit(params.get('paceKind'), x.paceS, num(params.get('paceSlow'), 120, 1200))
+  return Object.values(x).some((v) => v != null) ? { ...x, limit } : null
 }
 
 export function RunScreen() {
@@ -148,6 +152,22 @@ export function RunScreen() {
     const next = tickRun(data.run, elapsed, data.intervals)
     if (next.phase !== data.run.phase) run.setData({ ...data, run: next }, { activity: false })
   })
+
+  // Richtungsansage zur eigenen Pace-Grenze: nur beim Laufen (nicht in der Pause), mit gutem Signal.
+  const hint = (() => {
+    const target = data?.target
+    if (!data || !target?.limit || paused || data.run.phase === 'rest') return null
+    const free = data.run.phase === 'free'
+    const meters = free ? data.run.distanceM : data.run.distanceM - data.run.segStartM
+    const seconds = free ? elapsed : elapsed - data.run.segStartT
+    return paceHint(target.limit, paceSPerKm(meters, seconds), gps === 'ok' && meters >= PACE_MIN_M)
+  })()
+  const saidAt = useRef(0)
+  useEffect(() => {
+    if (!hint || Date.now() - saidAt.current < 60_000) return
+    saidAt.current = Date.now()
+    speak(t(`workout.run.paceHint.say_${hint}`), locale)
+  }, [hint, locale, t])
 
   // Signale beim Wechsel von Arbeit, Pause und Ende; «noch 100 m».
   useEffect(() => {
@@ -346,6 +366,7 @@ export function RunScreen() {
               <span className="readout text-[30px] leading-none font-semibold tabular-nums text-ink" data-testid="run-distance">{gps === 'off' && r.distanceM === 0 ? '–' : km(r.distanceM)}<span className="ml-1 text-[14px] font-normal text-ink-secondary">km</span></span>
             )}
           </button>
+          {hint && target?.limit && <p className={cn('mt-2 text-[17px] font-semibold text-warning', LAND_HIDE)} data-testid="run-pace-hint">{t(`workout.run.paceHint.${hint}`, { pace: formatPace(hint === 'slower' || target.limit.kind === 'floor' ? target.limit.paceS : (target.limit.slowS ?? target.limit.paceS)) })}</p>}
           {(targetLine || toGo) && <p className={cn('mt-2 text-[14px] text-ink-secondary', LAND_HIDE)} data-testid="run-target">{[targetLine, toGo].filter(Boolean).join(' · ')}</p>}
           {r.splits.length > 0 && (() => {
             const x = r.splits[r.splits.length - 1]

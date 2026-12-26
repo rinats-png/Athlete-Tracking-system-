@@ -3808,7 +3808,9 @@
       "title": "Välj fokus",
       "hint": "Flera axlar finns att välja. KYDON väljer ingen, det bestämmer du.",
       "first": "Välj först ett fokus, så skapas förslaget."
-    }
+    },
+    "access": "Alla {{weeks}} veckor i denna plan kan användas utan köp.",
+    "accessPrices": "Se priser"
   },
   "block": {
     "eyebrow": "Block",
@@ -5283,7 +5285,8 @@
       "of": "av {{total}}",
       "next": "Härnäst",
       "sound": "Ljud vid 3-2-1 och i slutet · även utan nät",
-      "skip": "Hoppa över vilan"
+      "skip": "Hoppa över vilan",
+      "over": "Vilan är slut"
     },
     "camera": {
       "chip": "Kameran räknar",
@@ -5643,7 +5646,13 @@
       },
       "subSwitch": "Växla mellan tempo och distans",
       "segDone": "Intervall klart (utan position)",
-      "segDoneShort": "Klar"
+      "segDoneShort": "Klar",
+      "paceHint": {
+        "slower": "Saktare – gräns {{pace}} /km",
+        "faster": "Snabbare – gräns {{pace}} /km",
+        "say_slower": "Saktare",
+        "say_faster": "Snabbare"
+      }
     },
     "summary": {
       "title": "Sammanfattning",
@@ -5722,6 +5731,13 @@
       "body": "Avslutat och sparat i träningsloggen med {{min}} min, i dagboken som ”RPE ej angivet”. Lägg till ansträngningen i träningsloggen så räknas passet in i belastningen.",
       "bodyRated": "Avslutat och sparat i träningsloggen med {{min}} min, med din ansträngning.",
       "note": "Sparat och avslutat av dig."
+    },
+    "otherWindow": {
+      "title": "Träningen är öppen i ett annat fönster",
+      "body": "För att inget ska skrivas över skriver bara ett fönster i taget.",
+      "take": "Fortsätt här",
+      "ended": "Träningen avslutades i det andra fönstret",
+      "back": "Till träningen"
     }
   },
   "search": {
@@ -6336,7 +6352,16 @@
       "split_500": "Mål {{value}} /500 m",
       "split_100": "Mål {{value}} /100 m"
     },
-    "go": "Starta"
+    "go": "Starta",
+    "paceKind": {
+      "label": "Vad betyder tempot?",
+      "guide": "Riktvärde",
+      "cap": "Högst så snabbt",
+      "floor": "Minst så snabbt",
+      "range": "Intervall"
+    },
+    "paceSlow": "Långsammaste tempo (min/km)",
+    "paceRangeOpen": "Ett intervall behöver det snabba tempot ovan och en långsammare gräns."
   },
   "motionLog": {
     "title": "Sparade analyser",

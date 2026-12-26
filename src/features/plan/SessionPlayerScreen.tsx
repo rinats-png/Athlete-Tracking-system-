@@ -26,6 +26,7 @@ import { trainingPlanMode } from '@/features/plan/PlanPreviewScreen'
 import { focusUnreadable, UNREAD_SET } from '@/lib/focusUnreadable'
 import { cn } from '@/lib/utils'
 import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
+import { PACE_KINDS } from '@/domain/paceGuide'
 import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
 import { useWorkoutSession } from '@/features/workout/useWorkoutSession'
 import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
@@ -510,10 +511,14 @@ function SessionPlayer() {
     if (!sug || (sug.kind !== 'run_intervals' && sug.kind !== 'run_free')) return
     const v = r.values
     const modes = ['pace', 'seg', 'dur', 'dist'] as const
-    writeTargets(targetKey('run', sug.planText), { mode: modes.indexOf(v.mode), value: v.value, restS: v.restS, rest: v.rest ? (['jog', 'walk', 'stand'] as const).indexOf(v.rest) : null })
+    writeTargets(targetKey('run', sug.planText), { mode: modes.indexOf(v.mode), value: v.value, paceKind: v.paceKind ? PACE_KINDS.indexOf(v.paceKind) : null, paceSlow: v.paceSlow ?? null, restS: v.restS, rest: v.rest ? (['jog', 'walk', 'stand'] as const).indexOf(v.rest) : null })
     const extra: Record<string, string> = { go: '1' }
     if (v.rest) extra.rest = v.rest
     if (v.value != null) extra[v.mode === 'pace' ? 'pace' : v.mode === 'seg' ? 'segS' : v.mode === 'dur' ? 'durMin' : 'distM'] = String(v.value)
+    if (v.paceKind && v.value != null) {
+      extra.paceKind = v.paceKind
+      if (v.paceSlow != null) extra.paceSlow = String(v.paceSlow)
+    }
     const x = sug.kind === 'run_intervals' ? { ...sug, reps: v.reps ?? sug.reps, workM: v.workM ?? sug.workM, restS: v.restS ?? sug.restS } : sug
     leave()
     navigate(startHref(x, `/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrence.planned}`, extra), { replace: auto })

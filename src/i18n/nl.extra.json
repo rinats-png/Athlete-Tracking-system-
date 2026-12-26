@@ -3808,7 +3808,9 @@
       "title": "Kies een focus",
       "hint": "Meerdere assen staan ter keuze. KYDON kiest er geen, dat beslis jij.",
       "first": "Kies eerst een focus, dan wordt het voorstel gemaakt."
-    }
+    },
+    "access": "Alle {{weeks}} weken van dit plan zijn zonder aankoop te gebruiken.",
+    "accessPrices": "Prijzen bekijken"
   },
   "block": {
     "eyebrow": "Blok",
@@ -5283,7 +5285,8 @@
       "of": "van {{total}}",
       "next": "Hierna",
       "sound": "Geluid bij 3-2-1 en aan het eind · ook zonder netwerk",
-      "skip": "Rust overslaan"
+      "skip": "Rust overslaan",
+      "over": "Rust voorbij"
     },
     "camera": {
       "chip": "Camera telt",
@@ -5643,7 +5646,13 @@
       },
       "subSwitch": "Wisselen tussen tempo en afstand",
       "segDone": "Stuk klaar (zonder locatie)",
-      "segDoneShort": "Klaar"
+      "segDoneShort": "Klaar",
+      "paceHint": {
+        "slower": "Rustiger – grens {{pace}} /km",
+        "faster": "Sneller – grens {{pace}} /km",
+        "say_slower": "Rustiger",
+        "say_faster": "Sneller"
+      }
     },
     "summary": {
       "title": "Samenvatting",
@@ -5722,6 +5731,13 @@
       "body": "Beëindigd en met {{min}} min in het trainingslogboek opgeslagen, in het dagboek als ‘RPE niet vastgelegd’. Vul de inspanning in het trainingslogboek aan, dan telt de training mee in de belasting.",
       "bodyRated": "Beëindigd en met {{min}} min in het trainingslogboek opgeslagen, met jouw inspanning.",
       "note": "Door jou opgeslagen en beëindigd."
+    },
+    "otherWindow": {
+      "title": "De training is in een ander venster geopend",
+      "body": "Om niets te overschrijven, schrijft steeds maar één venster.",
+      "take": "Hier verdergaan",
+      "ended": "De training is in het andere venster beëindigd",
+      "back": "Naar training"
     }
   },
   "search": {
@@ -6336,7 +6352,16 @@
       "split_500": "Doel {{value}} /500 m",
       "split_100": "Doel {{value}} /100 m"
     },
-    "go": "Start"
+    "go": "Start",
+    "paceKind": {
+      "label": "Wat betekent het tempo?",
+      "guide": "Richtwaarde",
+      "cap": "Niet sneller dan dit",
+      "floor": "Minstens zo snel",
+      "range": "Bereik"
+    },
+    "paceSlow": "Langzaamste tempo (min/km)",
+    "paceRangeOpen": "Voor een bereik zijn het snelle tempo hierboven en een langzamere grens nodig."
   },
   "motionLog": {
     "title": "Opgeslagen analyses",

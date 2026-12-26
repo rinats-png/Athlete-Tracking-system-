@@ -880,7 +880,8 @@
     "current": "actuelle",
     "paymentFailed": "Ton dernier paiement a échoué. Vérifie ton moyen de paiement.",
     "paymentGraceUntil": "Ta formule reste disponible jusqu’au {{date}}.",
-    "paymentPaused": "La formule concernée est suspendue jusqu’à ce que le paiement aboutisse. Tes données sont conservées."
+    "paymentPaused": "La formule concernée est suspendue jusqu’à ce que le paiement aboutisse. Tes données sont conservées.",
+    "yourPlanUnknown": "Ton offre n’est pas encore confirmée sur cet appareil."
   },
   "sportModule": {
     "eyebrow": "Module sport",

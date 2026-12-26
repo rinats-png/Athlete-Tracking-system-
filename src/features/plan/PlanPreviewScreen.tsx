@@ -3,7 +3,7 @@ import { FocusChips } from '@/features/plan/FocusChips'
 import { ageAt } from '@/domain/age'
 import { SupervisionNote } from '@/features/plan/SupervisionNote'
 import { useMemo, useState } from 'react'
-import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -128,6 +128,10 @@ export function PlanPreviewScreen() {
   return (
     <div data-testid="plan-preview">
       <ScreenHeader eyebrow={t('plan.eyebrow')} title={t('plan.title')} intro={t('plan.intro')} />
+      {/* Ergänzungspaket K05: Zugang vor der Einrichtung nennen. Kein Planbildschirm steht hinter einer Schranke. */}
+      <p className="mb-4 text-[13px] text-ink-secondary" data-testid="plan-access">
+        {t('plan.access', { weeks: plan.weeks })} <Link to="/preise" className="text-accent-text underline underline-offset-2">{t('plan.accessPrices')}</Link>
+      </p>
       {mode === 'preview' && (
         <p className="mb-4 rounded-md border border-line bg-accent-quiet px-3 py-2 text-[13px]" data-testid="plan-preview-banner">
           {t('plan.preview')}

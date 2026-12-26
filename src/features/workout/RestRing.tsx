@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatClock } from '@/domain/workoutClock'
 import { cn } from '@/lib/utils'
@@ -24,7 +25,8 @@ export function RestRing({ leftS, totalS, next, nextImage = null, elapsedS = nul
   /** Laufzeit der Einheit, wenn bekannt. */
   elapsedS?: number | null
   onAdjust: (deltaS: number) => void
-  onSkip: () => void
+  /** Mit dem Ereignis: der zweite Tipp eines Doppeltipps landet hier und überspringt nichts. */
+  onSkip: (e: MouseEvent) => void
 }) {
   const { t } = useTranslation()
   const frac = totalS > 0 ? Math.min(1, Math.max(0, leftS / totalS)) : null

@@ -302,7 +302,7 @@ function BillingStatus() {
         </p>
       )}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <p className="readout">{name ? t('billing.yourPlan', { plan: name }) : t('billing.yourPlanFree')}</p>
+        <p className="readout">{name ? t('billing.yourPlan', { plan: name }) : t(state.checkedAt ? 'billing.yourPlanFree' : 'billing.yourPlanUnknown')}</p>
         <Button variant="ghost" size="sm" className="-ml-3" onClick={() => void billing.refresh()}>
           {t('billing.refresh')}
         </Button>

@@ -880,7 +880,8 @@
     "current": "nuvarande",
     "paymentFailed": "Din senaste betalning misslyckades. Kontrollera ditt betalningssätt.",
     "paymentGraceUntil": "Din nivå finns kvar till {{date}}.",
-    "paymentPaused": "Nivån är pausad tills betalningen går igenom. Dina uppgifter finns kvar."
+    "paymentPaused": "Nivån är pausad tills betalningen går igenom. Dina uppgifter finns kvar.",
+    "yourPlanUnknown": "Din plan är ännu inte bekräftad på den här enheten."
   },
   "sportModule": {
     "eyebrow": "Sportmodul",

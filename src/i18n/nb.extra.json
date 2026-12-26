@@ -3808,7 +3808,9 @@
       "title": "Velg fokus",
       "hint": "Flere akser står til valg. KYDON velger ingen av dem, det bestemmer du.",
       "first": "Velg først et fokus, så lages forslaget."
-    }
+    },
+    "access": "Alle {{weeks}} ukene i denne planen kan brukes uten kjøp.",
+    "accessPrices": "Se priser"
   },
   "block": {
     "eyebrow": "Blokk",
@@ -5283,7 +5285,8 @@
       "of": "av {{total}}",
       "next": "Neste",
       "sound": "Lyd ved 3-2-1 og på slutten · også uten nett",
-      "skip": "Hopp over pausen"
+      "skip": "Hopp over pausen",
+      "over": "Pausen er over"
     },
     "camera": {
       "chip": "Kameraet teller",
@@ -5643,7 +5646,13 @@
       },
       "subSwitch": "Bytt mellom tempo og distanse",
       "segDone": "Drag ferdig (uten posisjon)",
-      "segDoneShort": "Ferdig"
+      "segDoneShort": "Ferdig",
+      "paceHint": {
+        "slower": "Saktere – grense {{pace}} /km",
+        "faster": "Raskere – grense {{pace}} /km",
+        "say_slower": "Saktere",
+        "say_faster": "Raskere"
+      }
     },
     "summary": {
       "title": "Oppsummering",
@@ -5722,6 +5731,13 @@
       "body": "Avsluttet og lagret i treningsloggen med {{min}} min, i dagboken som «RPE ikke registrert». Legg til anstrengelsen i treningsloggen, så teller økten med i belastningen.",
       "bodyRated": "Avsluttet og lagret i treningsloggen med {{min}} min, med anstrengelsen din.",
       "note": "Lagret og avsluttet av deg."
+    },
+    "otherWindow": {
+      "title": "Økten er åpen i et annet vindu",
+      "body": "For at ingenting skal overskrives, skriver bare ett vindu om gangen.",
+      "take": "Fortsett her",
+      "ended": "Økten ble avsluttet i det andre vinduet",
+      "back": "Til trening"
     }
   },
   "search": {
@@ -6336,7 +6352,16 @@
       "split_500": "Mål {{value}} /500 m",
       "split_100": "Mål {{value}} /100 m"
     },
-    "go": "Start"
+    "go": "Start",
+    "paceKind": {
+      "label": "Hva betyr tempoet?",
+      "guide": "Veiledende",
+      "cap": "Ikke raskere enn dette",
+      "floor": "Minst så raskt",
+      "range": "Område"
+    },
+    "paceSlow": "Langsomste tempo (min/km)",
+    "paceRangeOpen": "Et område trenger det raske tempoet over og en saktere grense."
   },
   "motionLog": {
     "title": "Lagrede analyser",

@@ -3808,7 +3808,9 @@
       "title": "Elige una prioridad",
       "hint": "Hay varios ejes para elegir. KYDON no elige ninguno, eso lo decides tú.",
       "first": "Elige primero una prioridad y entonces se crea la propuesta."
-    }
+    },
+    "access": "Las {{weeks}} semanas de este plan se pueden usar sin comprar nada.",
+    "accessPrices": "Ver precios"
   },
   "block": {
     "eyebrow": "Bloque",
@@ -5283,7 +5285,8 @@
       "of": "de {{total}}",
       "next": "A continuación",
       "sound": "Sonido en 3-2-1 y al final · también sin conexión",
-      "skip": "Saltar descanso"
+      "skip": "Saltar descanso",
+      "over": "Descanso terminado"
     },
     "camera": {
       "chip": "La cámara cuenta",
@@ -5643,7 +5646,13 @@
       },
       "subSwitch": "Cambiar entre ritmo y distancia",
       "segDone": "Tramo terminado (sin ubicación)",
-      "segDoneShort": "Listo"
+      "segDoneShort": "Listo",
+      "paceHint": {
+        "slower": "Más despacio: límite {{pace}} /km",
+        "faster": "Más rápido: límite {{pace}} /km",
+        "say_slower": "Más despacio",
+        "say_faster": "Más rápido"
+      }
     },
     "summary": {
       "title": "Resumen",
@@ -5722,6 +5731,13 @@
       "body": "Terminada y guardada en el registro de entrenamiento con {{min}} min, en el diario como «RPE no registrado». Añade el esfuerzo en el registro para que la sesión cuente en la carga.",
       "bodyRated": "Terminada y guardada en el registro de entrenamiento con {{min}} min, con tu esfuerzo.",
       "note": "Guardada y terminada por ti."
+    },
+    "otherWindow": {
+      "title": "El entrenamiento está abierto en otra ventana",
+      "body": "Para no sobrescribir nada, solo una ventana escribe a la vez.",
+      "take": "Continuar aquí",
+      "ended": "El entrenamiento se ha terminado en la otra ventana",
+      "back": "Ir a entrenamiento"
     }
   },
   "search": {
@@ -6336,7 +6352,16 @@
       "split_500": "Objetivo {{value}} /500 m",
       "split_100": "Objetivo {{value}} /100 m"
     },
-    "go": "Empezar"
+    "go": "Empezar",
+    "paceKind": {
+      "label": "¿Qué significa el ritmo?",
+      "guide": "Orientativo",
+      "cap": "No más rápido",
+      "floor": "Al menos así de rápido",
+      "range": "Intervalo"
+    },
+    "paceSlow": "Ritmo más lento (min/km)",
+    "paceRangeOpen": "Un intervalo necesita el ritmo rápido arriba y un límite más lento."
   },
   "motionLog": {
     "title": "Análisis guardados",

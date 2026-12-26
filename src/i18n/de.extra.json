@@ -3808,7 +3808,9 @@
       "title": "Schwerpunkt wählen",
       "hint": "Mehrere Achsen stehen zur Wahl. KYDON wählt keine davon aus, das entscheidest du.",
       "first": "Wähle zuerst einen Schwerpunkt, dann entsteht der Vorschlag."
-    }
+    },
+    "access": "Alle {{weeks}} Wochen dieses Plans sind ohne Kauf nutzbar.",
+    "accessPrices": "Preise ansehen"
   },
   "block": {
     "eyebrow": "Block",
@@ -5283,7 +5285,8 @@
       "of": "von {{total}}",
       "next": "Als Nächstes",
       "sound": "Ton bei 3-2-1 und am Ende · auch ohne Netz",
-      "skip": "Pause überspringen"
+      "skip": "Pause überspringen",
+      "over": "Pause vorbei"
     },
     "camera": {
       "chip": "Kamera zählt",
@@ -5643,7 +5646,13 @@
       },
       "subSwitch": "Zwischen Pace und Strecke wechseln",
       "segDone": "Abschnitt fertig (ohne Standort)",
-      "segDoneShort": "Fertig"
+      "segDoneShort": "Fertig",
+      "paceHint": {
+        "slower": "Langsamer – Grenze {{pace}} /km",
+        "faster": "Schneller – Grenze {{pace}} /km",
+        "say_slower": "Langsamer",
+        "say_faster": "Schneller"
+      }
     },
     "summary": {
       "title": "Zusammenfassung",
@@ -5722,6 +5731,13 @@
       "body": "Beendet und mit {{min}} min ins Trainingslog gesichert, im Tagebuch mit «RPE nicht erfasst». Trag die Anstrengung im Trainingslog nach, dann zählt die Einheit in die Belastung.",
       "bodyRated": "Beendet und mit {{min}} min ins Trainingslog gesichert, mit deiner Anstrengung.",
       "note": "Von dir gesichert und beendet."
+    },
+    "otherWindow": {
+      "title": "Training läuft in einem anderen Fenster",
+      "body": "Damit nichts überschrieben wird, schreibt immer nur ein Fenster.",
+      "take": "Hier weitermachen",
+      "ended": "Das Training wurde im anderen Fenster beendet",
+      "back": "Zum Training"
     }
   },
   "search": {
@@ -6336,7 +6352,16 @@
       "split_500": "Ziel {{value}} /500 m",
       "split_100": "Ziel {{value}} /100 m"
     },
-    "go": "Start"
+    "go": "Start",
+    "paceKind": {
+      "label": "Was bedeutet die Pace?",
+      "guide": "Richtwert",
+      "cap": "Höchstens so schnell",
+      "floor": "Mindestens so schnell",
+      "range": "Bereich"
+    },
+    "paceSlow": "Langsamste Pace (min/km)",
+    "paceRangeOpen": "Für einen Bereich braucht es die schnelle Pace oben und eine langsamere Grenze."
   },
   "motionLog": {
     "title": "Gespeicherte Auswertungen",

@@ -3808,7 +3808,9 @@
       "title": "Choisir une priorité",
       "hint": "Plusieurs axes sont à choisir. KYDON n’en choisit aucun, c’est à toi de décider.",
       "first": "Choisis d’abord une priorité, la proposition sera ensuite établie."
-    }
+    },
+    "access": "Les {{weeks}} semaines de ce plan sont utilisables sans achat.",
+    "accessPrices": "Voir les tarifs"
   },
   "block": {
     "eyebrow": "Bloc",
@@ -5283,7 +5285,8 @@
       "of": "sur {{total}}",
       "next": "Ensuite",
       "sound": "Son à 3-2-1 et à la fin · même hors ligne",
-      "skip": "Passer la récupération"
+      "skip": "Passer la récupération",
+      "over": "Pause terminée"
     },
     "camera": {
       "chip": "La caméra compte",
@@ -5643,7 +5646,13 @@
       },
       "subSwitch": "Basculer entre allure et distance",
       "segDone": "Fraction terminée (sans position)",
-      "segDoneShort": "Fini"
+      "segDoneShort": "Fini",
+      "paceHint": {
+        "slower": "Ralentis – limite {{pace}} /km",
+        "faster": "Accélère – limite {{pace}} /km",
+        "say_slower": "Ralentis",
+        "say_faster": "Accélère"
+      }
     },
     "summary": {
       "title": "Résumé",
@@ -5722,6 +5731,13 @@
       "body": "Terminée et enregistrée dans le journal d’entraînement avec {{min}} min, dans l’agenda avec « RPE non saisi ». Ajoute l’effort dans le journal d’entraînement pour que la séance compte dans la charge.",
       "bodyRated": "Terminée et enregistrée dans le journal d’entraînement avec {{min}} min, avec ton effort.",
       "note": "Enregistrée et terminée par toi."
+    },
+    "otherWindow": {
+      "title": "L’entraînement est ouvert dans une autre fenêtre",
+      "body": "Pour ne rien écraser, une seule fenêtre écrit à la fois.",
+      "take": "Continuer ici",
+      "ended": "L’entraînement a été terminé dans l’autre fenêtre",
+      "back": "Vers l’entraînement"
     }
   },
   "search": {
@@ -6336,7 +6352,16 @@
       "split_500": "Objectif {{value}} /500 m",
       "split_100": "Objectif {{value}} /100 m"
     },
-    "go": "Démarrer"
+    "go": "Démarrer",
+    "paceKind": {
+      "label": "Que signifie l’allure ?",
+      "guide": "Repère",
+      "cap": "Pas plus vite",
+      "floor": "Au moins aussi vite",
+      "range": "Plage"
+    },
+    "paceSlow": "Allure la plus lente (min/km)",
+    "paceRangeOpen": "Une plage nécessite l’allure rapide ci-dessus et une limite plus lente."
   },
   "motionLog": {
     "title": "Analyses enregistrées",

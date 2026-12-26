@@ -1,6 +1,6 @@
-import { flushSync } from 'react-dom'
+import { createPortal, flushSync } from 'react-dom'
 import { defaultRestS } from '@/lib/workoutPrefs'
-import { lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Umbruch } from '@/components/ui/Umbruch'
 import { Camera, Check, Copy, Info, Maximize2, Minus, Pencil, Plus, Repeat2, Trash2 } from 'lucide-react'
@@ -42,6 +42,18 @@ import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 
 // Die Kameraerkennung (MediaPipe) wird erst geladen, wenn jemand sie öffnet.
 const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
+
+/** Zwei Berührungen so kurz hintereinander sind ein Doppeltipp (eigene Festlegung der Bedienung). */
+const DOUBLE_TAP_MS = 350
+
+/**
+ * Ist dieser Klick der zweite eines Doppeltipps auf «Satz fertig»? Die Maus
+ * zählt selbst mit (`detail`); bei Berührung (und Taste) zählt der Abstand.
+ */
+function isSecondTap(e: MouseEvent, confirmedAt: number): boolean {
+  if (e.detail > 1) return true
+  return (e.nativeEvent as Partial<PointerEvent>).pointerType !== 'mouse' && Date.now() - confirmedAt < DOUBLE_TAP_MS
+}
 
 /**
  * Satz-Log und Ersatz im Session Player.
@@ -252,6 +264,9 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   }
   const [restEnd, setRestEnd] = useState<number | null>(initial?.restEnd != null && initial.restEnd > Date.now() ? initial.restEnd : null)
   const [restTotal, setRestTotal] = useState(initial?.restTotal ?? 0)
+  // Pause abgelaufen (auch während das Fenster zu war): einmal sichtbar, ohne Ton-Nachholen.
+  const [restOver, setRestOver] = useState(() => initial?.restEnd != null && initial.restEnd <= Date.now())
+  const confirmedAt = useRef(0)
   const [now, setNow] = useState(() => Date.now())
   const [camera, setCamera] = useState(autoCamera)
   /** Der im Fokus bearbeitete Satz: bleibt dort, bis er abgeschlossen ist, auch wenn der Haken schon wieder steht. */
@@ -375,12 +390,19 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       if (n >= restEnd) {
         beeped.current = null
         setRestEnd(null)
+        setRestOver(true)
         cueDone()
         announce({ phrase: 'restOver' }, t('workout.say.restOver'), locale)
       }
     }, 200)
     return () => clearInterval(id)
   }, [restEnd])
+
+  useEffect(() => {
+    if (!restOver) return
+    const id = setTimeout(() => setRestOver(false), 8000)
+    return () => clearTimeout(id)
+  }, [restOver])
 
   // «Rückgängig» steht sechs Sekunden, dann ist der Satz endgültig weg.
   useEffect(() => {
@@ -486,6 +508,10 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       return
     }
     setPin(null)
+    if (startRest) {
+      confirmedAt.current = Date.now()
+      setRestOver(false)
+    }
     const next = { ...rows, [i]: rows[i].map((row, k) => (k === n ? { ...row, done: !was, lapsed: undefined } : row)) }
     // Erledigt: die offenen Folgesätze übernehmen Gewicht und Wdh dieses Satzes (A7).
     setRows((r) => {
@@ -760,7 +786,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       {focus && (
         // Unter der Leiste (z-40): sie bleibt bedienbar, auch wo die Taste nicht weiter nach oben kann.
         <div ref={done} className={cn('bottom-[calc(var(--bottom-nav-h,0px)+env(safe-area-inset-bottom)+0.75rem)] z-[35] mb-2 [@media(max-height:34em)]:static lg:static', klebt ? 'sticky' : 'static')}>
-          <button type="button" onClick={() => tick(focus.i, focus.n, focus.p, true)} data-testid="setlog-done-set" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold [@media(max-height:500px)]:min-h-12">
+          <button type="button" onClick={(e) => { if (!isSecondTap(e, confirmedAt.current)) tick(focus.i, focus.n, focus.p, true) }} data-testid="setlog-done-set" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold [@media(max-height:500px)]:min-h-12">
             <Check size={22} aria-hidden className="shrink-0" />
             <span>
               {t('setlog.confirm')}
@@ -831,12 +857,16 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
             nextImage={focus.nextImage}
             elapsedS={elapsedS}
             onValue={(f, v) => stepFocus(f, () => String(Math.min(SET_LIMITS[f].max, Math.max(SET_LIMITS[f].min, v))))}
-            onDone={() => tick(focus.i, focus.n, focus.p, true)}
+            onDone={(e) => { if (!isSecondTap(e, confirmedAt.current)) tick(focus.i, focus.n, focus.p, true) }}
             onClose={() => setStage(false)}
           />
         )
       })()}
-      {restEnd != null && <RestRing leftS={restLeft} totalS={restTotal} next={focus ? `${focus.name} · ${t('workout.focus.set', { n: focus.n + 1, of: focus.of })}${focus.summary ? ` · ${focus.summary}` : ''}` : null} nextImage={focus ? focus.image : null} elapsedS={elapsedS} onAdjust={(d) => setRestEnd((e) => (e == null ? e : Math.max(Date.now() + 1000, e + d * 1000)))} onSkip={() => setRestEnd(null)} />}
+      {restOver && restEnd == null && createPortal(
+        <p role="status" data-testid="setlog-rest-over" className="pointer-events-none fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-[75] mx-auto w-fit rounded-pill border border-accent bg-surface px-4 py-2 text-[15px] font-semibold text-ink shadow-lg">{t('workout.rest.over')}</p>,
+        document.body,
+      )}
+      {restEnd != null && <RestRing leftS={restLeft} totalS={restTotal} next={focus ? `${focus.name} · ${t('workout.focus.set', { n: focus.n + 1, of: focus.of })}${focus.summary ? ` · ${focus.summary}` : ''}` : null} nextImage={focus ? focus.image : null} elapsedS={elapsedS} onAdjust={(d) => setRestEnd((e) => (e == null ? e : Math.max(Date.now() + 1000, e + d * 1000)))} onSkip={(e) => { if (!isSecondTap(e, confirmedAt.current)) setRestEnd(null) }} />}
       {camera && focus && (
         <LoadablePart onDismiss={() => setCamera(false)}>
           <CameraCounter

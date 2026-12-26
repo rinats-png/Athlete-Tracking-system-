@@ -1,3 +1,4 @@
+import { PACE_KINDS } from '@/domain/paceGuide'
 import type { TFunction } from 'i18next'
 import { ageAt } from '@/domain/age'
 import type { LibraryExercise } from '@/domain/libraryTypes'
@@ -107,10 +108,12 @@ export function runDefaults(s: StartSuggestion & { kind: 'run_intervals' | 'run_
   const planPace = targetFromPlan('pace_km', s.planText)
   const mode = (['pace', 'seg', 'dur', 'dist'] as const)[last?.mode ?? -1] ?? (s.kind === 'run_free' && s.minutes != null ? 'dur' : 'pace')
   const value = mode === 'pace' ? (planPace ?? last?.value ?? null) : mode === 'dur' && s.kind === 'run_free' && s.minutes != null && last?.mode == null ? s.minutes : (last?.value ?? null)
+  // Zielart vom letzten Mal; ein älterer Merkzettel hat keine und bleibt Richtwert.
+  const limit = { paceKind: PACE_KINDS[last?.paceKind ?? -1] ?? null, paceSlow: last?.paceSlow ?? null }
   if (s.kind === 'run_intervals') {
-    return { reps: s.reps, workM: s.workM, restS: s.restS ?? last?.restS ?? null, rest: restKindFromPlan(s.planText) ?? (['jog', 'walk', 'stand'] as const)[last?.rest ?? -1] ?? null, mode, value }
+    return { reps: s.reps, workM: s.workM, restS: s.restS ?? last?.restS ?? null, rest: restKindFromPlan(s.planText) ?? (['jog', 'walk', 'stand'] as const)[last?.rest ?? -1] ?? null, mode, value, ...limit }
   }
-  return { reps: null, workM: null, restS: null, rest: null, mode, value }
+  return { reps: null, workM: null, restS: null, rest: null, mode, value, ...limit }
 }
 
 export function paceOffers(s: StartSuggestion & { kind: 'run_intervals' | 'run_free' }, results: StoredResult[], locale: AppLocale, today: string, profile?: { sex: string | null; birthDate: string | null }): PaceOffers {

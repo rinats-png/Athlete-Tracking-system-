@@ -880,7 +880,8 @@
     "current": "huidig",
     "paymentFailed": "Je laatste betaling is mislukt. Controleer je betaalmiddel.",
     "paymentGraceUntil": "Je abonnement blijft beschikbaar tot {{date}}.",
-    "paymentPaused": "Het betreffende abonnement is gepauzeerd tot de betaling lukt. Je gegevens blijven bewaard."
+    "paymentPaused": "Het betreffende abonnement is gepauzeerd tot de betaling lukt. Je gegevens blijven bewaard.",
+    "yourPlanUnknown": "Je abonnement is op dit apparaat nog niet bevestigd."
   },
   "sportModule": {
     "eyebrow": "Sportmodule",
