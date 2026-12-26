@@ -148,8 +148,8 @@ const privacyDe: LegalDocument = {
         'Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Erst nach deinem Ja legt die App eine zufällige Sitzungskennung im Speicher deines Browsers an.',
         'Gezählt wird, welche Bildschirme du öffnest und wie lange du dort bleibst, welche Funktionen du benutzt (etwa dass ein Test gespeichert wurde — welcher Test, aber nie der Messwert), an welche Bezahlschranken du stösst, ob du ein Konto anlegst und ob du die App installierst. Bist du angemeldet, wird das Ereignis deinem Konto zugeordnet; die Kennung dafür prüft der Server selbst.',
         'Nie gezählt werden: Messwerte, Tagebuch- und Trainingsinhalte, Ernährungsangaben, E-Mail-Adresse, Name — und nichts aus der Gesundheitsschicht, auch nicht, dass du sie öffnest. Die IP-Adresse und die Browserkennung werden nicht gespeichert; die Tabelle hat dafür keine Spalte.',
-        'Die Ereignisse liegen in unserer eigenen Datenbank bei Supabase (siehe «Empfänger») — es gibt keinen weiteren Empfänger. Einsehen kann sie nur der Betreiber.',
-        'Widerruf: «Nein» im Profil. Die Sitzungskennung wird sofort gelöscht, und es wird nichts mehr gezählt. Bereits erfasste Ereignisse löschen wir auf Wunsch.',
+        'Die Ereignisse liegen in unserer eigenen Datenbank bei Supabase (siehe «Empfänger») — es gibt keinen weiteren Empfänger. Einsehen kann sie nur der Betreiber. Nach 90 Tagen werden sie automatisch gelöscht.',
+        'Widerruf: «Nein» im Profil. Die Sitzungskennung wird sofort gelöscht, und es wird nichts mehr gezählt. Bereits erfasste Ereignisse laufen nach 90 Tagen ab; auf Wunsch löschen wir sie früher.',
       ],
     },
     {
@@ -350,8 +350,8 @@ const privacyEn: LegalDocument = {
         'The legal basis is your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG). Only after your yes does the app create a random session identifier in your browser storage.',
         'We count which screens you open and how long you stay, which features you use (for example that a test was saved — which test, but never the measured value), which paywalls you run into, whether you create an account and whether you install the app. If you are signed in, the event is linked to your account; the server determines that identifier itself.',
         'Never counted: measurements, diary and training content, nutrition entries, email address, name — and nothing from the health layer, not even that you open it. The IP address and browser identifier are not stored; the table has no column for them.',
-        'The events live in our own database at Supabase (see «Recipients») — there is no other recipient. Only the operator can view them.',
-        'Withdrawal: «No» in your profile. The session identifier is deleted immediately and nothing more is counted. We delete events already recorded on request.',
+        'The events live in our own database at Supabase (see «Recipients») — there is no other recipient. Only the operator can view them. They are deleted automatically after 90 days.',
+        'Withdrawal: «No» in your profile. The session identifier is deleted immediately and nothing more is counted. Events already recorded expire after 90 days; on request we delete them sooner.',
       ],
     },
     {
