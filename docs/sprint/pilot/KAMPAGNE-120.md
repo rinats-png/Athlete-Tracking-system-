@@ -4,6 +4,8 @@ Stand: 22.12.2026. **Startbereit vorbereitet, nicht gestartet.** Start erst nach
 
 80 Athleten, 40 Coaches, 8 Sprachen. Laufregeln, Befundformat und Schweregrade wie in [PILOT.md](PILOT.md).
 
+Davon getrennt: [SIMULATION-12-WOCHEN.md](SIMULATION-12-WOCHEN.md) rechnet dieselbe Matrix ohne Oberfläche durch die Fachlogik.
+
 ## Vor dem Start
 
 - Commit und Planschalter festhalten; Pilot (12 Rollen) ausgewertet, offene P1 behoben oder benannt.
