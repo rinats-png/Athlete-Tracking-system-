@@ -3,6 +3,7 @@ import type { TestDefinition } from '@/data/testCatalog'
 import { ageAt } from '@/domain/age'
 import { exclusionOf, metricKeysFor, selectReferences, type RatingContext, type RatingGap, type SubjectContext } from '@/domain/referenceSelection'
 import { startsWithoutConfirmation } from '@/domain/testEffort'
+import { HEAT_TEXT, heatContext, type HeatContext } from '@/domain/heatAdvice'
 
 /**
  * Vor dem Test: zwei reine Fragen an den Katalog, ohne React und Speicher.
@@ -16,35 +17,10 @@ export function needsEffortConfirmation(test: Pick<TestDefinition, 'slug'>): boo
   return !startsWithoutConfirmation(test.slug)
 }
 
-/**
- * Schwere Belastungen ausserhalb der Dimension Ausdauer, die im Freien oder
- * warm stattfinden können. KYDON-Regel, nicht wissenschaftlich geprüft.
- */
-const HOT_LOADS = new Set([
-  'murph',
-  'loaded_march',
-  'sled_push',
-  'sled_drag',
-  'sprint_drag_carry',
-  'casualty_drag_20m',
-  'obstacle_course_sim',
-  'hyrox_simulation',
-  'stair_climb',
-  'repeated_sprint_ability',
-  'repeated_sprint_bike',
-  'cindy_20min_amrap',
-  'assault_bike_10min_cal',
-  'combat_rounds',
-  'grappling_circuit_5min',
-  'sandbag_lunges_100m',
-  'burpee_broad_jump_80m',
-  'row_1000m',
-  'farmers_carry',
-])
-
-/** Zeigt die Vorbereitung den Hinweis zur Hitze? Keine Gradzahl. */
-export function heatSensitive(test: Pick<TestDefinition, 'slug' | 'dimension'>): boolean {
-  return test.dimension === 'endurance' || HOT_LOADS.has(test.slug)
+/** Der Hinweis zur Hitze, der zu diesem Test und seinem Ort passt (`domain/heatAdvice.ts`); `null`: keiner. */
+export function heatKey(test: Pick<TestDefinition, 'slug' | 'dimension'>): (typeof HEAT_TEXT)[HeatContext] | null {
+  const context = heatContext(test)
+  return context && HEAT_TEXT[context]
 }
 
 export type ReferencePerson = RatingContext

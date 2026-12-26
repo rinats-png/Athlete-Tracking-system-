@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { procedureFor } from '../src/data/testProcedure'
-import { heatSensitive, needsEffortConfirmation } from '../src/features/tests/preparation'
+import { heatKey, needsEffortConfirmation } from '../src/features/tests/preparation'
 import de from '../src/i18n/de.extra.json' with { type: 'json' }
 import { openDemo, openGuest } from './helpers'
 
@@ -11,7 +11,7 @@ import { openDemo, openGuest } from './helpers'
  */
 
 const WARNING = de.prep.warningSigns
-const HEAT = de.prep.heat
+const HEAT = [de.prep.heat, de.prep.heatOutdoor, de.prep.heatWater]
 
 /** Wechsel ohne Neuladen. */
 const visit = (page: Page, path: string) =>
@@ -41,7 +41,9 @@ for (const [name, path] of [['Durchführung', ''], ['Details', '/details']]) {
       const text = await shown(page)
       for (const stop of procedureFor(item).procedure.abort) expect(text, item.slug).toContain(stop.de)
       expect(text.includes(WARNING), `${item.slug} Warnzeichen`).toBe(needsEffortConfirmation(item))
-      expect(text.includes(HEAT), `${item.slug} Hitze`).toBe(heatSensitive(item))
+      const key = heatKey(item)
+      expect(HEAT.filter((h) => text.includes(h)), `${item.slug} Hitze`).toEqual(key ? [de.prep[key.slice(5) as 'heat']] : [])
+      expect(text.includes(de.prep.heatWhy), `${item.slug} Begründung`).toBe(key != null)
     }
   })
 }

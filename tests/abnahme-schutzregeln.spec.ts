@@ -10,7 +10,7 @@ import { importPlan } from '../src/domain/planFile'
 import { findFinding } from '../src/domain/runFinding'
 import type { RunMetrics } from '../src/domain/runMetrics'
 import { eligibleRules, needsSupervisionNote } from '../src/domain/trainingRules'
-import { heatSensitive, needsEffortConfirmation } from '../src/features/tests/preparation'
+import { heatKey, needsEffortConfirmation } from '../src/features/tests/preparation'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
 import { openDemo, openGuest, readDict } from './helpers'
 import { netz } from './ohneNetz'
@@ -57,10 +57,17 @@ test('S8: ohne Bestätigung laufen nur die fünf Tests, die nicht an die Grenze 
 test('S10: Hitzehinweis bei jedem Ausdauertest und bei langen Belastungen im Freien, ohne Gradzahl', () => {
   const ausdauer = TEST_CATALOG.filter((t) => t.dimension === 'endurance')
   expect(ausdauer.length).toBeGreaterThan(20)
-  for (const t of ausdauer) expect(heatSensitive(t), t.slug).toBe(true)
-  for (const slug of ['murph', 'loaded_march', 'sled_push', 'obstacle_course_sim', 'hyrox_simulation', 'repeated_sprint_ability'])
-    expect(heatSensitive(TEST_CATALOG.find((t) => t.slug === slug)!), slug).toBe(true)
-  for (const l of LANGS) expect(wort(l, 'prep.heat').replace('112', ''), l).not.toMatch(/\d/)
+  for (const t of ausdauer) expect(heatKey(t), t.slug).not.toBeNull()
+  for (const slug of ['murph', 'loaded_march', 'sled_push', 'obstacle_course_sim', 'hyrox_simulation', 'repeated_sprint_ability', 'wall_balls_75', 'fran', 'grace', 'burpee_test_3min'])
+    expect(heatKey(TEST_CATALOG.find((t) => t.slug === slug)!), slug).not.toBeNull()
+  for (const l of LANGS) for (const k of ['heat', 'heatOutdoor', 'heatWater', 'heatWhy']) expect(wort(l, `prep.${k}`).replace('112', ''), `${l} ${k}`).not.toMatch(/\d/)
+  // Der Hinweis passt zum Ort: Strecke, Wasser, Gerät oder Halle; Sprünge und Reaktion tragen keinen.
+  const orte = Object.fromEntries(['run_5k', 'loaded_march', 'swim_400m', 'row_2000m', 'fran', 'standing_broad_jump', 'reaction_simple_tap'].map((slug) => [slug, heatKey(TEST_CATALOG.find((t) => t.slug === slug)!)]))
+  expect(orte).toEqual({ run_5k: 'prep.heatOutdoor', loaded_march: 'prep.heatOutdoor', swim_400m: 'prep.heatWater', row_2000m: 'prep.heat', fran: 'prep.heat', standing_broad_jump: null, reaction_simple_tap: null })
+  // Jeder Eintrag der Ortsliste ist ein Test mit Hinweis: Ein Tippfehler im Namen fiele sonst nicht auf.
+  const orteListe = readFileSync('src/domain/heatAdvice.ts', 'utf-8').match(/(?<=^|[\s[])'[a-z0-9_]+'(?=,)/gm)!.map((s) => s.slice(1, -1))
+  expect(orteListe.length).toBeGreaterThan(40)
+  for (const slug of orteListe) expect(TEST_CATALOG.some((t) => t.slug === slug), slug).toBe(true)
 })
 
 test('S11: keine WBGT-Grenze von 28 °C, weder im Katalog noch in einer Übersetzung', () => {
@@ -178,7 +185,7 @@ test('S17: jeder neue Schutztext nennt sich eigene Regel und ungeprüft, in 8 Sp
     nb: /KYDON-regel, ikke vitenskapelig vurdert/, da: /KYDON-regel, ikke videnskabeligt efterprøvet/,
   }
   const texte = ['peak.age', 'fueling.supplements.minor', 'nutrition.reference.minor', 'fueling.weight.minor', 'fueling.weight.fastLoss', 'fueling.sessions.gainWarning',
-    'prep.warningSigns', 'prep.notToday', 'prep.groupWarning', 'prep.heat', 'plan.supervision', 'adapt.painUnknown',
+    'prep.warningSigns', 'prep.notToday', 'prep.groupWarning', 'prep.heat', 'prep.heatOutdoor', 'prep.heatWater', 'plan.supervision', 'adapt.painUnknown',
     'runs.dash.findingNote', 'runs.finding.volume_jump.text', 'runs.finding.overload.text', 'runs.finding.easy_too_hard.text', 'runs.finding.hard_too_hard.text']
   for (const l of LANGS) for (const k of texte) expect(wort(l, k), `${l} ${k}`).toMatch(marke[l])
 })

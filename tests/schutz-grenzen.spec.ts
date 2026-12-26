@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { FAST_LOSS_PCT_WEEK, latestSessionGain, recentFueling } from '../src/domain/fueling'
-import { heatSensitive } from '../src/features/tests/preparation'
+import { heatKey } from '../src/features/tests/preparation'
 import { getTest } from '../src/data/testCatalog'
 import type { StoredDiaryEntry } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
@@ -28,11 +28,11 @@ test.describe('Regel', () => {
   })
 
   test('Hitzezeile: Ausdauer und schwere Belastungen im Freien, nicht der Sprung', () => {
-    for (const slug of ['cooper_12min', 'run_5k', 'loaded_march', 'murph']) expect(heatSensitive(getTest(slug)!), slug).toBe(true)
+    for (const slug of ['cooper_12min', 'run_5k', 'loaded_march', 'murph']) expect(heatKey(getTest(slug)!), slug).not.toBeNull()
     // L10: alle Tests der Dimension Ausdauer, auch die submaximalen.
-    for (const slug of ['hr_drift_test', 'vt1_talk_test', 'submax_efficiency_bike']) expect(heatSensitive(getTest(slug)!), slug).toBe(true)
-    for (const slug of ['cindy_20min_amrap', 'assault_bike_10min_cal', 'combat_rounds', 'grappling_circuit_5min', 'sandbag_lunges_100m', 'burpee_broad_jump_80m', 'row_1000m', 'farmers_carry']) expect(heatSensitive(getTest(slug)!), slug).toBe(true)
-    expect(heatSensitive(getTest('standing_broad_jump')!)).toBe(false)
+    for (const slug of ['hr_drift_test', 'vt1_talk_test', 'submax_efficiency_bike']) expect(heatKey(getTest(slug)!), slug).not.toBeNull()
+    for (const slug of ['cindy_20min_amrap', 'assault_bike_10min_cal', 'combat_rounds', 'grappling_circuit_5min', 'sandbag_lunges_100m', 'burpee_broad_jump_80m', 'row_1000m', 'farmers_carry']) expect(heatKey(getTest(slug)!), slug).not.toBeNull()
+    expect(heatKey(getTest('standing_broad_jump')!)).toBeNull()
   })
 
   test('WBGT nennt keine Grenze von 28 °C mehr, in keiner Sprache', () => {
@@ -95,6 +95,6 @@ test.describe('Bildschirm', () => {
   test('Hitzehinweis vor dem Ausdauertest', async ({ page }) => {
     await openGuest(page)
     await page.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
-    await expect(page.locator('[data-field="abort"]')).toContainText('grosser Hitze')
+    await expect(page.locator('[data-field="abort"]')).toContainText('Hitze oder Schwüle')
   })
 })
