@@ -3,7 +3,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { clearBackup, recoverFromBackup, writeBackup } from './backup'
 import { healthListOf, newlyWithdrawn } from '@/domain/health'
 import { noteDeletions } from './deletions'
-import { dropReplaced } from './replacedCopy'
+import { adoptSaved } from './adopt'
+import { dropReplaced, dropReplacedHealth, dropReplacedPerson } from './replacedCopy'
 import { dropQuarantine, dropQuarantinedHealth, setAsideEntries } from './quarantine'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
@@ -972,7 +973,10 @@ export function AppDataProvider({ mode, seed, children }: { mode: AppMode; /** D
         const target = current.athletes.find((a) => a.id === current.activeAthleteId)
         if (!target) return
         const health = { ...fn(target.health), updatedAt: at }
-        for (const category of newlyWithdrawn(target.health, health)) dropQuarantinedHealth(target.id, healthListOf(category))
+        for (const category of newlyWithdrawn(target.health, health)) {
+          dropQuarantinedHealth(target.id, healthListOf(category))
+          dropReplacedHealth(target.id, healthListOf(category))
+        }
         commitStore({ ...current, athletes: current.athletes.map((a) => (a === target ? { ...a, health } : a)) })
       },
       peakWeeks: store.athletes.find((a) => a.id === store.activeAthleteId)?.peakWeeks ?? [],
@@ -992,6 +996,7 @@ export function AppDataProvider({ mode, seed, children }: { mode: AppMode; /** D
           if (a.id !== athleteId) return a
           const { athlete, changed } = mergeHealth(a, incoming)
           total += changed
+          for (const category of newlyWithdrawn(a.health, athlete.health)) dropReplacedHealth(a.id, healthListOf(category))
           return athlete
         })
         // Nur schreiben, wenn wirklich etwas anders ist: sonst entstuende bei
@@ -1065,6 +1070,7 @@ export function AppDataProvider({ mode, seed, children }: { mode: AppMode; /** D
         if (rest.length === 0) return
         // Für den Abgleich vermerkt es commitStore — sonst holte er den Athleten vom Server zurück.
         dropQuarantine(id)
+        dropReplacedPerson(id)
         commitStore({
           ...store,
           athletes: rest,
@@ -1318,7 +1324,11 @@ export function AppDataProvider({ mode, seed, children }: { mode: AppMode; /** D
       loadDemo: () => void import('@/data/demoSeed').then((m) => commitStore(m.buildDemoData(), true)),
       store,
       mergeAthletes: (incoming, adopt) => {
-        const { store: next, refused } = adopt(storeRef.current, incoming)
+        const { store: next, refused } = adoptSaved(storeRef.current, incoming, adopt, (n) => {
+          if (isWriteLocked() || saveData(n)) return true
+          setStorageBlocked(true)
+          return false
+        })
         if (next !== storeRef.current) commitStore(next, true)
         return refused
       },
@@ -1330,7 +1340,10 @@ export function AppDataProvider({ mode, seed, children }: { mode: AppMode; /** D
         // Ein Bestand ohne Athleten ist nicht darstellbar: dann ein leerer.
         const athletes = rest.length > 0 ? rest : [emptyAthlete()]
         const activeAthleteId = athletes.some((a) => a.id === current.activeAthleteId) ? current.activeAthleteId : athletes[0].id
-        for (const id of gone) dropQuarantine(id)
+        for (const id of gone) {
+          dropQuarantine(id)
+          dropReplacedPerson(id)
+        }
         // Kein Vermerk: Gelöscht hat das andere Gerät, der Server weiss es schon.
         commitStore({ ...current, athletes, activeAthleteId }, true)
       },

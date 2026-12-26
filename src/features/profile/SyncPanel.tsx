@@ -13,7 +13,7 @@ import { dropDocumentsOnServer, keepBeforeTake, keepGone, readSyncState, resolve
 import { onSyncPreferenceChange, setSyncEnabled, syncEnabled, syncPausedAt } from '@/lib/supabase/syncPreference'
 import { FIRST_ID, isHealthMark, openDeletions, readKnown } from '@/lib/store/deletions'
 import { teamOfStore } from '@/lib/store/teamOrigin'
-import { readReplaced, replacedFile } from '@/lib/store/replacedCopy'
+import { dropReplaced, readReplaced, REPLACED_LIMIT, replacedFile, type ReplacedCopy } from '@/lib/store/replacedCopy'
 import { readOwner } from '@/lib/store/storeOwner'
 import { downloadFile } from '@/lib/export/csv'
 
@@ -50,7 +50,9 @@ export function SyncPanel() {
   const [pausedAt, setPausedAt] = useState(syncPausedAt)
   const [signedIn, setSignedIn] = useState<boolean | null>(null)
   const [busy, setBusy] = useState(false)
-  const [full, setFull] = useState(false)
+  const [full, setFull] = useState<'sync.replacedFull' | 'sync.replacedLimit' | null>(null)
+  const [removing, setRemoving] = useState<string | null>(null)
+  const notKept = () => setFull(readReplaced().length >= REPLACED_LIMIT ? 'sync.replacedLimit' : 'sync.replacedFull')
   const [report, setReport] = useState<SyncReport | null>(null)
   const [state, setState] = useState(readSyncState)
   const [confirming, setConfirming] = useState(false)
@@ -109,16 +111,18 @@ export function SyncPanel() {
 
   const replaced = readReplaced().filter((c) => c.owner === readOwner()?.id && (c.pool === c.owner || c.pool === state.pool))
 
+  const copyName = (copy: ReplacedCopy) => (copy.athlete as { name?: string } | null)?.name || t('storeOwner.unnamed')
+
   /** Beide Wege ersetzen einen Stand; ohne Kopie davon geschieht nichts. */
   const takeServer = async (id: string) => {
     const mine = store.athletes.find((a) => a.id === id)
-    if (!mine || !keepBeforeTake(mine)) return setFull(true)
-    setFull(false)
+    if (!mine || !keepBeforeTake(mine)) return notKept()
+    setFull(null)
     await run(id)
   }
   const keepLocal = async (id: string) => {
-    if ((await resolveWithLocal(id)) === 'unsaved') return setFull(true)
-    setFull(false)
+    if ((await resolveWithLocal(id)) === 'unsaved') return notKept()
+    setFull(null)
     await run()
   }
 
@@ -259,7 +263,7 @@ export function SyncPanel() {
               </div>
             ))}
 
-            {full && <p role="alert" className="text-warning">{t('sync.replacedFull')}</p>}
+            {full && <p role="alert" className="text-warning">{t(full)}</p>}
 
             <div className="flex flex-wrap gap-2">
               <Button type="button" size="sm" variant="outline" disabled={busy || signedIn === false} onClick={() => run()}>
@@ -274,18 +278,35 @@ export function SyncPanel() {
           </>
         )}
 
-        {replaced.map((copy) => (
-          <Button
-            key={`${copy.at}-${copy.side}`}
-            type="button"
-            size="sm"
-            variant="outline"
-            data-testid="sync-replaced"
-            onClick={() => downloadFile(`kydon-export-${copy.at.slice(0, 19).replace(/:/g, '-')}.json`, replacedFile(copy), 'application/json')}
-          >
-            {t('sync.replacedSave', { date: formatDate(copy.at, locale) })}
-          </Button>
-        ))}
+        {replaced.map((copy) => {
+          const key = `${copy.at}-${copy.side}-${copyName(copy)}`
+          return (
+            <div key={key} className="flex flex-wrap items-center gap-2" data-testid="sync-replaced">
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => downloadFile(`kydon-export-${copy.at.slice(0, 19).replace(/:/g, '-')}.json`, replacedFile(copy), 'application/json')}
+              >
+                {t(copy.side === 'server' ? 'sync.replacedSaveServer' : 'sync.replacedSaveLocal', { name: copyName(copy), date: formatDate(copy.at, locale) })}
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                onClick={() => {
+                  if (removing !== key) return setRemoving(key)
+                  dropReplaced((c) => JSON.stringify(c) !== JSON.stringify(copy))
+                  setRemoving(null)
+                  setFull(null)
+                }}
+              >
+                {t(removing === key ? 'sync.replacedRemoveYes' : 'sync.replacedRemove')}
+              </Button>
+            </div>
+          )
+        })}
+        {replaced.length > 0 && <p className="text-[12px] text-ink-muted">{t('sync.replacedHint')}</p>}
 
         {drop}
       </div>

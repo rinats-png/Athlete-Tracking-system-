@@ -353,7 +353,15 @@ export async function syncOnce(
     pulled += 1
   }
   // Nicht Übernommenes gilt als ungesehen und wird unten zur Rückfrage.
-  if (incoming.length > 0) for (const id of onPull(incoming, (current, rows) => adoptAthletes(current, rows, take)) ?? []) delete seen[id]
+  const declined = new Set(incoming.length > 0 ? (onPull(incoming, (current, rows) => adoptAthletes(current, rows, take)) ?? []) : [])
+  // Abgelehntes wurde nicht übernommen: Hier gilt weiter der alte Stand, und die Frage bleibt offen.
+  for (const id of declined) {
+    delete seen[id]
+    apart.add(id)
+    again.delete(id)
+    if (store.athletes.some((a) => a.id === id)) conflicts.push(id)
+    pulled -= 1
+  }
   // Schon hier festhalten, solange noch keine Zeitreihen geholt sind: Bricht der Lauf jetzt ab, ist das Geholte beim nächsten Mal kein fremder Stand.
   if (incoming.length > 0 && state.seriesSyncedAt == null) writeSyncState({ ...state, seen, pool: uid })
   // Schon einmal hochgeladen und jetzt nicht mehr da: auf einem anderen Gerät gelöscht. Der Mensch entscheidet.
@@ -367,7 +375,7 @@ export async function syncOnce(
   // Ein leerer Athlet geht nur hinauf, wenn er dort noch trägt, was hier gelöscht wurde.
   const emptiedHere = (a: StoredAthlete) => seen[a.id] != null && a.createdAt === (remote.get(a.id)?.document as { createdAt?: unknown } | null | undefined)?.createdAt
   // Was gerade ersetzt wurde, zählt nur noch in der geholten Fassung: Sonst ginge das Geleerte über den eben gewählten Stand.
-  const athletesNow: StoredAthlete[] = [...store.athletes.filter((a) => !again.has(a.id)), ...incoming].filter((a) => !gone.includes(a.id) && !erasedHere.has(`${a.id}/${a.createdAt}/person`) && (!isBlankPlaceholder(a) || emptiedHere(a)))
+  const athletesNow: StoredAthlete[] = [...store.athletes.filter((a) => !again.has(a.id)), ...incoming].filter((a) => !declined.has(a.id) && !gone.includes(a.id) && !erasedHere.has(`${a.id}/${a.createdAt}/person`) && (!isBlankPlaceholder(a) || emptiedHere(a)))
 
   // --- 2. Zeitreihen holen ----------------------------------------------------
   //
@@ -501,7 +509,8 @@ export async function syncOnce(
     .order('updated_at', { ascending: false })
     .limit(1)
     .maybeSingle()
-  const seriesSyncedAt = newest?.updated_at ?? newestServerTime ?? state.seriesSyncedAt
+  // Nach Abgelehntem steht der Stand still, sonst kämen dessen Zeitreihen nie mehr.
+  const seriesSyncedAt = declined.size > 0 ? state.seriesSyncedAt : (newest?.updated_at ?? newestServerTime ?? state.seriesSyncedAt)
 
   writeSyncState({ seen, lastSyncedAt: new Date().toISOString(), seriesSyncedAt, seriesPushedAt: pushedThrough(begun, changedAt), conflicts, gone, kept: state.kept.filter((id) => refused.includes(id) || conflicts.includes(id)), pool: uid, deleted: pendingDeleted })
   writeSensitiveMode(sensitiveMode)

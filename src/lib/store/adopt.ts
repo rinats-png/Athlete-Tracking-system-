@@ -62,3 +62,13 @@ export function adoptAthletes(current: StoredData, incoming: StoredAthlete[], ta
   const activeAthleteId = active && !isBlankPlaceholder(active) ? active.id : fresh[0].id
   return { store: { ...current, athletes, activeAthleteId }, refused }
 }
+
+/**
+ * Geholtes gilt erst als übernommen, wenn es auf dem Gerät liegt. Passt es nicht
+ * in den Speicher, bleibt der alte Stand und alles gilt als abgelehnt: Sonst
+ * ginge nach dem Neustart der alte Stand ohne Rückfrage über den neuen.
+ */
+export function adoptSaved(current: StoredData, incoming: StoredAthlete[], adopt: typeof adoptAthletes, save: (next: StoredData) => boolean): { store: StoredData; refused: string[] } {
+  const result = adopt(current, incoming)
+  return result.store === current || save(result.store) ? result : { store: current, refused: incoming.map((a) => a.id) }
+}

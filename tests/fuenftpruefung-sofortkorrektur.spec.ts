@@ -345,5 +345,5 @@ test('der Speicher der App reicht Abgelehntes an den Abgleich weiter', async () 
   // Der frühere Quelltextvergleich sah den Provider an; der Verhaltenstest sieht nur `adoptAthletes`.
   const { readFileSync } = await import('node:fs')
   const code = readFileSync('src/lib/store/AppDataProvider.tsx', 'utf8')
-  expect(code).toMatch(/adopt\(storeRef\.current, incoming\)[\s\S]{0,120}return refused/)
+  expect(code).toMatch(/adoptSaved\(storeRef\.current, incoming, adopt,[\s\S]{0,300}return refused/)
 })

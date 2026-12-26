@@ -150,12 +150,14 @@ test.describe('Frisches Gerät', () => {
   /** Wie der Bildschirm: übernimmt, was `syncOnce` holt. */
   const dokumente = async (g: { d: any }, holen?: string) => {
     const uebernehmen = await adopt()
+    const ablegen = (await import('../src/lib/store/adopt')).adoptSaved
     const reihen = (zeilen: any[]) => {
       g.d = { ...g.d, athletes: g.d.athletes.map((a: any) => mergeSeries(a, zeilen).athlete) }
+      modul.saveData(g.d)
       return zeilen.length
     }
     const r = await modul.syncOnce(g.d, (rein: any[], adopt: any = uebernehmen) => {
-      const n = adopt(g.d, rein)
+      const n = ablegen(g.d, rein, adopt, modul.saveData)
       g.d = n.store
       return n.refused
     }, reihen, () => g.d, holen)
@@ -313,6 +315,57 @@ test.describe('Frisches Gerät', () => {
     s.pool = null
     await dokumente(g)
     expect(modul.readReplaced()).toEqual([])
+  })
+
+  /* Speicher knapp: Was nicht gespeichert ist, gilt nicht als gesehen – sonst ginge nach dem Neustart der alte Stand hinauf. */
+  for (const wahl of ['vom Server holen', 'erster Abgleich'] as const) {
+    test(`Speicher knapp bei «${wahl}»: alter Stand bleibt, die Frage bleibt offen, auch nach dem Neustart`, async () => {
+      const s = await vollesKonto()
+      const viele = Array.from({ length: 1200 }, (_, i) => ({ ...ergebnis, id: `e-${i}` }))
+      s.tabellen.athlete_documents[0].document.results = viele
+      s.tabellen.athlete_series.push({ owner_id: 'a', athlete_id: 'athlete-1', kind: 'diary', entry_id: 't1', day: '2026-12-01', payload: { id: 't1', day: '2026-12-01', energy: 3, createdAt: AT, updatedAt: AT }, device_id: 'alt', updated_at: AT, deleted_at: null })
+      const g = wahl === 'erster Abgleich' ? { d: emptyData() as any } : eingerichtet()
+      if (wahl === 'vom Server holen') g.d.athletes[0].results = [{ ...ergebnis, id: 'e-neu' }]
+      modul.saveData(g.d)
+      await dokumente(g)
+      if (wahl === 'vom Server holen') expect(modul.keepBeforeTake(g.d.athletes[0])).toBe(true)
+      else {
+        // Noch einmal wie der allererste Lauf, jetzt mit knappem Speicher.
+        neuesGeraet()
+        g.d = emptyData()
+        modul.saveData(g.d)
+      }
+      const laden = speicher.set.bind(speicher)
+      globalThis.localStorage.setItem = (k: string, v: string) => {
+        if (v.length > 100_000) throw new Error('voll')
+        laden(k, v)
+      }
+      await dokumente(g, wahl === 'vom Server holen' ? 'athlete-1' : undefined)
+      // Neustart: Es gilt, was auf dem Gerät liegt.
+      g.d = modul.loadData().data
+      const danach = await dokumente(g)
+      expect(dokument(s).results).toHaveLength(1200)
+      if (wahl === 'vom Server holen') {
+        expect(g.d.athletes[0].results.map((r: any) => r.id)).toEqual(['e-neu'])
+        expect(g.d.athletes[0].diary).toEqual([])
+        expect(danach.conflicts).toEqual(['athlete-1'])
+      }
+      // Ist wieder Platz, kommt alles, auch die Zeitreihe.
+      globalThis.localStorage.setItem = laden as never
+      if (wahl === 'vom Server holen') modul.keepBeforeTake(g.d.athletes[0])
+      await dokumente(g, wahl === 'vom Server holen' ? 'athlete-1' : undefined)
+      expect([g.d.athletes[0].results.length, g.d.athletes[0].diary.length]).toEqual([1200, 1])
+    })
+  }
+
+  test('zehn Kopien: Die elfte wird abgelehnt, keine wird verdrängt', async () => {
+    const { s, g } = await neuMit(EIGENES[0][1])
+    const alt = Array.from({ length: 10 }, (_, i) => ({ owner: 'a', pool: 'a', at: AT, side: 'local', athlete: { id: 'athlete-1', name: `alt ${i}` } }))
+    speicher.set(KOPIE, JSON.stringify(alt))
+    expect(await modul.resolveWithLocal('athlete-1')).toBe('unsaved')
+    expect(modul.keepBeforeTake(g.d.athletes[0])).toBe(false)
+    expect(modul.readReplaced()).toEqual(alt)
+    expect(dokument(s).results.map((r: any) => r.id)).toEqual(['e-1'])
   })
 
   test('die Kopie geht beim Kontowechsel und mit «Alle Daten löschen»', async () => {

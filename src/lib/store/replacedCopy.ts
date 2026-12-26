@@ -8,8 +8,8 @@ import { emptyData, parseAthlete } from './schema'
  * gemeinsamen Präfix, damit «Alle Daten löschen» die Kopien mitnimmt.
  */
 const KEY = `${STORAGE_PREFIX}sync.replaced.v1`
-/** Mehr Kopien sammelt kein Mensch an; der Speicher gehört zuerst den Messwerten. */
-const LIMIT = 10
+/** Der Speicher gehört zuerst den Messwerten. Ist die Zahl erreicht, wird abgelehnt, nie verdrängt. */
+export const REPLACED_LIMIT = 10
 
 export interface ReplacedCopy {
   /** Das angemeldete Konto. */
@@ -32,12 +32,19 @@ export function readReplaced(): ReplacedCopy[] {
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 
+const personOf = (c: ReplacedCopy) => (c.athlete as { id?: unknown } | null)?.id
+
 /** `false`: Die Kopie liegt nicht. Dann darf nichts ersetzt werden. */
 export function keepReplaced(copy: Omit<ReplacedCopy, 'at'>): boolean {
   const list = readReplaced()
   if (list.some((c) => c.owner === copy.owner && c.pool === copy.pool && c.side === copy.side && same(c.athlete, copy.athlete))) return true
+  return list.length < REPLACED_LIMIT && write([...list, { ...copy, at: new Date().toISOString() }])
+}
+
+function write(list: ReplacedCopy[]): boolean {
   try {
-    localStorage.setItem(KEY, JSON.stringify([...list, { ...copy, at: new Date().toISOString() }].slice(-LIMIT)))
+    if (list.length > 0) localStorage.setItem(KEY, JSON.stringify(list))
+    else localStorage.removeItem(KEY)
     return true
   } catch {
     return false
@@ -51,13 +58,22 @@ export const isKept = (athlete: StoredAthlete): boolean => readReplaced().some((
 export function dropReplaced(keep: (c: ReplacedCopy) => boolean = () => false): void {
   const list = readReplaced()
   const rest = list.filter(keep)
-  if (rest.length === list.length) return
-  try {
-    if (rest.length > 0) localStorage.setItem(KEY, JSON.stringify(rest))
-    else localStorage.removeItem(KEY)
-  } catch {
-    /* Ohne Speicher liegt auch keine Kopie. */
-  }
+  if (rest.length !== list.length) write(rest)
+}
+
+/** Die Person wird gelöscht: ihre Kopien mit. */
+export const dropReplacedPerson = (athleteId: string): void => dropReplaced((c) => personOf(c) !== athleteId)
+
+/** Widerruf: Die Liste ist auch in den Kopien leer. Lässt sich das nicht schreiben, gehen diese Kopien ganz. */
+export function dropReplacedHealth(athleteId: string, list: string): void {
+  let changed = false
+  const next = readReplaced().map((c) => {
+    const athlete = c.athlete as { health?: Record<string, unknown> } | null
+    if (personOf(c) !== athleteId || !athlete?.health || !(list in athlete.health)) return c
+    changed = true
+    return { ...c, athlete: { ...athlete, health: { ...athlete.health, [list]: [] } } }
+  })
+  if (changed && !write(next)) dropReplacedPerson(athleteId)
 }
 
 /** Die Kopie als Datei im Exportformat: lässt sich im Profil wieder einlesen. */
