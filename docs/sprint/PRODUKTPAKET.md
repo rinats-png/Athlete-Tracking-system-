@@ -58,6 +58,14 @@ Nicht abgenommen: die unabhängige Prüfung fehlt.
 Ohne eigenen Fall und noch offen: K06 Begründung, Zeit und Gerät an der Hauptaktion nur so weit wie bisher; K07 «Woche
 wiederholen»; K10 Soll-Zahl für den Trainer; K11 «letzter Erfolg»; K13 Meldung der Einheiten nur beim Öffnen der Seite.
 
+## Breiter Lauf nach K06–K13 (26.12., Telefonformat)
+
+Rund 80 betroffene Dateien: 1159 bestanden, 30 ausgelassen, 7 rot. Ein Fall war das Ausgangstor (neue Teamziel-Aufrufe,
+behoben). Sechs in `tests/uhrStartsperre.spec.ts` waren schon vor K06 rot: die Fenstersperre aus K02.3 sperrte auch
+Bildschirme, die die laufende Einheit gar nicht zeigen, und verdeckte dort die Schutzsperre. Jetzt sperrt sie nur den
+Bildschirm der laufenden Einheit; ein Prüffall zu K02.3 ist darauf angepasst (leere Uhr bleibt stehen, Start gesperrt).
+Die betroffenen Dateien sind nachgefahren und grün; die ganze Auswahl danach nicht noch einmal.
+
 ## Lese-Prüfung zu K01–K05
 
 Sieben Befunde behoben, je zuerst ein roter Prüffall: leeres Fenster hält keine Sperre mehr und rückt nach; die Ansage folgt
