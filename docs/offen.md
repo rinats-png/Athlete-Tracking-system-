@@ -64,7 +64,8 @@ Die verschlüsselte Zweitschrift der Gesundheitsangaben wird wie bisher im Gesun
 **Nach der unabhängigen Prüfung behoben** (26.12., Nachprüfung offen; `tests/sync-lange-weg.spec.ts`, zuerst rot):
 
 - Lange weg (geprüft 0 bis 400 Tage), Konto geleert und neu begonnen: Lebt dort niemand Bekanntes mehr, wird je Person gefragt. Geht sonst eine Person oder
-  ein Eintrag, dessen Löschvermerk schon geräumt ist, liegt vorher alles davon als Sicherung im Profil. Wer nach über 90 Tagen zurückkommt, sieht diese
+  ein Eintrag, dessen Löschvermerk schon geräumt ist, liegt vorher alles davon als Sicherung im Profil (Ausnahme: ein belegt gelöschter Tagebuchtag, siehe
+  unten). Wer nach über 90 Tagen zurückkommt, sieht diese
   Sicherung auch bei gewöhnlichen alten Löschungen: Unterscheiden lässt sich das dort nicht mehr.
 - Gerät mit der ausgelieferten App, das nur Einheiten geholt hatte: Nach dem Aktualisieren fragt es, ehe etwas ins geleerte Konto geht. Dazu muss es das
   Konto schon einmal abgeglichen haben und dort nachweislich etwas entfernt worden sein.
@@ -82,8 +83,12 @@ Die verschlüsselte Zweitschrift der Gesundheitsangaben wird wie bisher im Gesun
   keine andere Person. Kehrseite: Zwei Personen mit genau gleichem Anlagezeitpunkt und ohne eigene Kennung gelten als dieselbe. Der bisherige
   Prüffall dazu ist entfallen, er verlangte das Gegenteil.
 - Meldet der Server das Leeren (`my_data_deleted_at`), wird jetzt gleich getrennt, auch ohne Namen und auch, wenn jemand erst nach der Frage beginnt.
-- Weiterhin offen, schon vorher so: Fehlt die Spalte `person_uid`, können nach über 80 Tagen Angaben zweier Personen zusammenfliessen. Ein dort
-  gelöschter und nach über 90 Tagen geräumter Tagebucheintrag verschwindet hier ohne Sicherung.
+- **Unabhängige Nachprüfung von `8848533ad` bestanden** (26.12., nachgestellter Server und Prüfbau; echter Stapel und volle Reihe dabei nicht gefahren).
+  Auflage: `person_uid` vor der App einspielen. Ohne die Spalte geht nach 85 Tagen und mehr ein Körperwert ungefragt in die neue Person, und eine Notiz
+  verschwindet ohne Sicherung (schon vorher so).
+- Grenze, so gewollt: Ein dort gelöschter Tagebuchtag verschwindet auch hier, ohne Sicherung; die Löschung ist belegt. Hier Geändertes wird erfragt.
+- Grenze ohne Prüffall: Gleicher Anlagezeitpunkt und hier keine Personenkennung gilt als dieselbe Person (praktisch nur bei derselben eingespielten,
+  dann umbenannten Sicherung).
 - `settled()` in `tests/syncServer.ts` war auf der noch leeren Seite sofort erfüllt und wartet nun auf sichtbaren Inhalt. Keine Zusicherung geändert.
 - Nachweise, selbst gefahren: 2.000 Zufallsläufe ohne Fehler, 1.278 Kernfälle grün, am Prüfbau 265 Browserläufe grün (10 übersprungen: Fälle mit
   einer früheren Fassung, ohne deren Bau). Am echten lokalen Stapel alle fünf Skripte gegen `d951eec9` wie erwartet. Die volle Telefonreihe lief nicht.
