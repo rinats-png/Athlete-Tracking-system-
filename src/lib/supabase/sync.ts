@@ -14,7 +14,7 @@ import { checkStore } from './storeClaim'
 import { pushedThrough, markAthleteDeleted, readSyncState, clearSyncState, writeSyncState, writeSyncOwner, EMPTY, type SyncState } from './syncState'
 import { deviceId } from './device'
 import { adoptAthletes, carriesHealth, isReplaceable } from '@/lib/store/adopt'
-import { isBlankPlaceholder } from '@/lib/store/placeholder'
+import { holdsNoRecords, isBlankPlaceholder } from '@/lib/store/placeholder'
 import { planDeletions, type RemoteDocHead } from './deletions'
 import { resolveSensitiveConsent } from './sensitiveConsent'
 import { readSensitiveMode, writeSensitiveMode } from '@/lib/sensitiveConsent'
@@ -310,9 +310,12 @@ export async function syncOnce(
     // kein Stand, den es zu schützen gälte. In ein Team geht er nur ohne
     // eigene Gesundheitsangaben: Die gehören dort zu niemandem.
     const mine = local.get(id)
-    if (mine && !isBlankPlaceholder(mine)) {
+    if (mine && !isBlankPlaceholder(mine) && !(take === id && holdsNoRecords(mine))) {
       // Die erste Person heisst überall gleich. Solange der Mensch nicht gesagt hat, dass es dieselbe ist, mischt sich nichts.
       const other = id === FIRST_ID && mine.createdAt !== (row.document as { createdAt?: unknown } | null)?.createdAt
+      // Ein neues Gerät nach dem Einstieg ersetzt kein volles Dokument, auch nicht auf «hochladen»: Die Frage bleibt offen.
+      const doc = row.document as Partial<StoredAthlete>
+      if (other && known[id] !== mine.createdAt && holdsNoRecords(mine) && !holdsNoRecords(doc)) delete seen[id]
       if (other) (seen[id] === row.updated_at ? joined : apart).add(id)
       continue
     }

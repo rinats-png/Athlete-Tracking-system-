@@ -173,6 +173,74 @@ test.describe('Frisches Gerät', () => {
     return s
   }
 
+  /*
+   * W1 (docs/sync/WIEDERHERSTELLUNG.md, Abschnitt 6): Auf jedem neuen Gerät läuft zuerst der Einstieg. Er schreibt
+   * Profil und Körpergewicht, der Platzhalter ist danach nicht mehr leer – und «Diesen Bestand hochladen» ersetzte
+   * das volle Dokument im Konto durch ein leeres.
+   */
+  const ergebnis = { id: 'e-1', testSlug: 'cmj', performedAt: AT, createdAt: AT, values: { height: 40 }, metrics: {}, score: null }
+  const gewicht = (id: string, kg: number) => ({ id, measuredOn: '2026-12-01', bodyWeightKg: kg, bodyFatPercent: null, restingHr: null })
+  async function vollesKonto() {
+    const s = server('a')
+    stelle(s)
+    neuesGeraet()
+    const d = bestand()
+    d.athletes[0].createdAt = AT
+    d.athletes[0].results = [ergebnis] as never
+    await dokumente({ d })
+    expect(s.tabellen.athlete_documents[0].document.results).toHaveLength(1)
+    neuesGeraet()
+    return s
+  }
+  function eingerichtet() {
+    const g = { d: emptyData() as any }
+    Object.assign(g.d.athletes[0].profile, { onboardingCompletedAt: AT, heightCm: 180, sex: 'male' })
+    g.d.athletes[0].biometrics = [gewicht('g-neu', 80)]
+    return g
+  }
+  const dokument = (s: ReturnType<typeof server>) => s.tabellen.athlete_documents[0].document
+
+  test('neues Gerät nach dem Einstieg: «hochladen» ersetzt das volle Dokument nicht durch ein leeres', async () => {
+    const s = await vollesKonto()
+    const g = eingerichtet()
+    expect((await dokumente(g)).conflicts).toEqual(['athlete-1'])
+    // Wie der Knopf «Diesen Bestand hochladen», auch zweimal.
+    for (let i = 0; i < 2; i++) {
+      await modul.resolveWithLocal('athlete-1')
+      expect((await dokumente(g)).conflicts).toEqual(['athlete-1'])
+      expect([dokument(s).name, dokument(s).results.length]).toEqual(['Person A', 1])
+    }
+    // Wie der Knopf «Athleten vom Server holen».
+    expect((await dokumente(g, 'athlete-1')).conflicts).toEqual([])
+    expect(g.d.athletes.map((a: any) => [a.name, a.results.length])).toEqual([['Person A', 1]])
+    expect((await dokumente(g)).conflicts).toEqual([])
+    expect([dokument(s).name, dokument(s).results.length]).toEqual(['Person A', 1])
+  })
+
+  test('selbst geleert bleibt geleert: Auf dem abgeglichenen Gerät geht die Löschung hinauf', async () => {
+    const s = await vollesKonto()
+    const g = { d: emptyData() as any }
+    await dokumente(g)
+    g.d.athletes[0].results = []
+    g.d.athletes[0].notes = ''
+    expect((await dokumente(g)).conflicts).toEqual([])
+    expect(dokument(s).results).toEqual([])
+  })
+
+  test('ohne Netz und im fremden Konto ändert sich am Server nichts', async () => {
+    const s = await vollesKonto()
+    const g = eingerichtet()
+    await dokumente(g)
+    Object.assign(globalThis, { __server: null })
+    expect(await modul.resolveWithLocal('athlete-1')).toBe(false)
+    expect((await dokumente(g, 'athlete-1')).reason).toBe('offline')
+    stelle(s)
+    s.ich = 'b'
+    expect((await dokumente(g, 'athlete-1')).reason).toBe('foreign')
+    expect(dokument(s).results).toHaveLength(1)
+    expect(g.d.athletes[0].results).toEqual([])
+  })
+
   test('holt den ersten Athleten, obwohl der leere Platzhalter gleich heisst', async () => {
     const s = await aufDemServer()
     const g = { d: emptyData() as any }

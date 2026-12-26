@@ -1,5 +1,5 @@
 import type { StoredAthlete, StoredData } from './localStore'
-import { isBlankPlaceholder, noneIn } from './placeholder'
+import { holdsNoRecords, isBlankPlaceholder, noneIn } from './placeholder'
 import { emptyAthlete } from './schema'
 
 /**
@@ -45,7 +45,7 @@ export function adoptAthletes(current: StoredData, incoming: StoredAthlete[], ta
   for (const a of incoming) {
     const mine = current.athletes.find((x) => x.id === a.id)
     if (!mine) fresh.push(a)
-    else if (isReplaceable(mine, a) || (take === a.id && isBlankPlaceholder(mine))) fresh.push({ ...a, health: mine.health, peakWeeks: mine.peakWeeks })
+    else if (isReplaceable(mine, a) || (take === a.id && (isBlankPlaceholder(mine) || holdsNoRecords(mine)))) fresh.push({ ...a, health: mine.health, peakWeeks: mine.peakWeeks })
     else refused.push(a.id)
   }
   if (fresh.length === 0) return { store: current, refused }

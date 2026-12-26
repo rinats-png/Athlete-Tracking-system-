@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { StoreOwnerNotice } from '@/features/shared/StoreOwnerNotice'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
-import { isBlankPlaceholder } from '@/lib/store/placeholder'
+import { holdsNoRecords, isBlankPlaceholder } from '@/lib/store/placeholder'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate } from '@/lib/format'
@@ -11,7 +11,7 @@ import { isSupabaseConfigured } from '@/lib/supabase/client'
 import { currentUser } from '@/lib/supabase/auth'
 import { dropDocumentsOnServer, keepGone, readSyncState, resolveWithLocal, settleGone, syncOnce, type SyncReport } from '@/lib/supabase/sync'
 import { onSyncPreferenceChange, setSyncEnabled, syncEnabled, syncPausedAt } from '@/lib/supabase/syncPreference'
-import { FIRST_ID, isHealthMark, openDeletions } from '@/lib/store/deletions'
+import { FIRST_ID, isHealthMark, openDeletions, readKnown } from '@/lib/store/deletions'
 import { teamOfStore } from '@/lib/store/teamOrigin'
 
 /**
@@ -99,6 +99,9 @@ export function SyncPanel() {
   const frozenAt = state.lastSyncedAt ? formatDate(state.lastSyncedAt, locale) : null
   // Namenlos: Hochladen ersetzte einen ganzen Athleten durch fast nichts.
   const isNameless = (id: string) => store.athletes.some((a) => a.id === id && isBlankPlaceholder(a))
+  // Auch nach dem Einstieg auf einem neuen Gerät: Hier gibt es nur den Weg zum Serverstand.
+  const onlyTake = (id: string) =>
+    isNameless(id) || store.athletes.some((a) => a.id === id && holdsNoRecords(a) && (state.pool ? readKnown(state.pool)[id] : undefined) !== a.createdAt)
 
   const drop = signedIn === true && (
     <div className="border-t border-line pt-2">
@@ -217,9 +220,9 @@ export function SyncPanel() {
                 <p className="font-medium">
                   {t('sync.conflictTitle')}{isNameless(id) ? '' : ` — ${nameOf(id)}`}
                 </p>
-                <p className="mt-1 text-[12px] leading-relaxed">{t(isNameless(id) ? 'sync.conflictNameless' : 'sync.conflictBody')}</p>
-                {!isNameless(id) && id === FIRST_ID && <p className="mt-1 text-[12px] font-medium leading-relaxed" data-testid="sync-other-person">{t('serverErase.otherPerson')}</p>}
-                {!isNameless(id) && (
+                <p className="mt-1 text-[12px] leading-relaxed">{t(onlyTake(id) ? 'sync.conflictNameless' : 'sync.conflictBody')}</p>
+                {!onlyTake(id) && id === FIRST_ID && <p className="mt-1 text-[12px] font-medium leading-relaxed" data-testid="sync-other-person">{t('serverErase.otherPerson')}</p>}
+                {!onlyTake(id) && (
                   <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
                     {t('sync.conflictExplain')}
                   </p>
@@ -230,12 +233,12 @@ export function SyncPanel() {
                   variant="outline"
                   className="mt-2"
                   onClick={async () => {
-                    if (isNameless(id)) return run(id)
+                    if (onlyTake(id)) return run(id)
                     await resolveWithLocal(id)
                     await run()
                   }}
                 >
-                  {t(isNameless(id) ? 'sync.conflictTakeServer' : 'sync.conflictKeepLocal')}
+                  {t(onlyTake(id) ? 'sync.conflictTakeServer' : 'sync.conflictKeepLocal')}
                 </Button>
               </div>
             ))}
