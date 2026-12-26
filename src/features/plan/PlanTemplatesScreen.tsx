@@ -27,6 +27,13 @@ import { FitTag, useMySport } from '@/features/library/bits'
 import { localDay } from '@/domain/diary'
 import { weekPlanMethods } from '@/domain/builtInMethods'
 import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
+import { ChevronRight, Dumbbell, Hand, Plus, SlidersHorizontal, Zap, Activity } from 'lucide-react'
+import { Button } from '@/components/ui/Button'
+import { IconTile, RowThumb } from '@/components/ui/Row'
+import { PhotoHero } from '@/components/ui/PhotoHero'
+import { Tabs } from '@/components/ui/SegmentedControl'
+import { motivFuer } from '@/data/motive'
+import { DraftNote } from './design17'
 
 /**
  * Planbibliothek, Plan-Detail und «Plan anpassen» (Trainingsbereich Etappe 2).
@@ -38,15 +45,13 @@ import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
  */
 const GOALS = ['all', 'base', 'strength', 'power', 'event'] as const
 const today = () => localDay()
+/** Wochentage als Kästchen wie in Ansicht 031; `DayChips` selbst bleibt unverändert. */
+const dayBoxes = '[&_.label-tag]:text-[15px]! [&_.label-tag]:font-bold! [&_.label-tag]:text-ink! [&_button]:rounded-[12px]! [&_button]:border-transparent! [&_button[aria-pressed=false]]:bg-[var(--k-second)]!'
 
 function Off() {
   const { t } = useTranslation()
   return <EmptyState title={t('plan.title')} body={t('plan.off')} />
 }
-
-const Chip = ({ children, tone = 'quiet' }: { children: React.ReactNode; tone?: 'quiet' | 'accent' }) => (
-  <span className={cn('inline-flex min-h-6 items-center rounded-pill border px-2.5 text-[12px]', tone === 'accent' ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line text-ink-secondary')}>{children}</span>
-)
 
 /** Wochenspanne einer Einheit als Text: «Woche 3–6» oder leer, wenn sie den ganzen Block gilt. */
 function WeeksText({ from, to, weeks }: { from: number; to: number | null; weeks: number }) {
@@ -67,58 +72,79 @@ export function PlanLibraryScreen() {
   const list = PLAN_TEMPLATES.filter((x) => goal === 'all' || x.goal === goal).sort((a, b) => Number(b.family === family) - Number(a.family === family))
   return (
     <div data-testid="plan-library">
-      <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('tpl.libraryTitle')} intro={t('tpl.libraryIntroAll')} />
+      <ScreenHeader eyebrow={t('tr17.planEyebrow')} title={t('tr17.planLibrary')} intro={t('tpl.libraryIntroAll')} />
+      <Tabs tabs={GOALS.map((g) => ({ value: g, label: t(`tpl.goal.${g}`) }))} value={goal} onChange={setGoal} label={t('tpl.goalLabel')} testId="tpl-goal">
+        {() => {
+          if (list.length === 0) return <p className="text-[14px] text-ink-secondary" data-testid="tpl-none">{t('tpl.none')}</p>
+          const [first, ...rest] = list
+          return (
+            <>
+              <PhotoHero short to={`/plan/vorlagen/${first.id}`} testId={`tpl-card-${first.id}`} motiv={motivFuer({ sport: discipline?.id ?? null, ansicht: 'held' })}
+                chip={[sport, t('tpl.weeksTotal', { n: first.weeks })].filter(Boolean).join(' · ')} title={t(`tpl.t.${first.id}.name`)} sub={t(`tpl.t.${first.id}.sum`)}>
+                <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <ReviewMark state="unreviewed" onImage />
+                  <FitTag fit={planFit(GOAL_OF_FAMILY[first.family], discipline)} sport={sport} testId={`tpl-fit-${first.id}`} />
+                </span>
+              </PhotoHero>
+              <DraftNote className="mt-3" />
+              {rest.length > 0 && (
+                <>
+                  <h2 className="section-title mt-5 mb-[11px]">{t('tr17.moreTemplates')}</h2>
+                  <ul className="panel divide-y divide-line px-[15px] py-[3px]">
+                    {rest.map((x) => (
+                      <li key={x.id}>
+                        <Link to={`/plan/vorlagen/${x.id}`} data-testid={`tpl-card-${x.id}`} className="flex min-h-16 items-center gap-[11px] py-[11px]">
+                          <RowThumb><Dumbbell aria-hidden /></RowThumb>
+                          <span className="min-w-0 flex-1">
+                            <span className="k-h3 block hyphens-auto [overflow-wrap:anywhere]">{t(`tpl.t.${x.id}.name`)}</span>
+                            <span className="k-small mt-[3px] block">{t('tpl.weeksTotal', { n: x.weeks })} · {t(`plan.phase.${x.phase}`)} · {t(`tpl.family.${x.family}`)}</span>
+                            <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                              <ReviewMark state="unreviewed" />
+                              <FitTag fit={planFit(GOAL_OF_FAMILY[x.family], discipline)} sport={sport} testId={`tpl-fit-${x.id}`} />
+                            </span>
+                          </span>
+                          <ChevronRight size={17} aria-hidden className="shrink-0 text-ink-muted" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </>
+          )
+        }}
+      </Tabs>
       <MyTemplates />
-      <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('tpl.goalLabel')}>
-        {GOALS.map((g) => (
-          <button key={g} type="button" aria-pressed={goal === g} data-testid={`tpl-goal-${g}`} onClick={() => setGoal(g)} className={cn('min-h-11 rounded-pill border px-4 text-[13px]', goal === g ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line bg-surface-raised')}>
-            {t(`tpl.goal.${g}`)}
-          </button>
-        ))}
-      </div>
-      {list.length === 0 ? (
-        <p className="text-[14px] text-ink-secondary" data-testid="tpl-none">{t('tpl.none')}</p>
-      ) : (
-        <ul className="space-y-3">
-          {list.map((x) => (
-            <li key={x.id}>
-              <Link to={`/plan/vorlagen/${x.id}`} data-testid={`tpl-card-${x.id}`} className="panel block p-4">
-                <p className="font-display text-[17px] font-semibold">{t(`tpl.t.${x.id}.name`)}</p>
-                <p className="mt-1 text-[13px] text-ink-secondary">{t(`tpl.t.${x.id}.sum`)}</p>
-                <FitTag fit={planFit(GOAL_OF_FAMILY[x.family], discipline)} sport={sport} testId={`tpl-fit-${x.id}`} />
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <ReviewMark state="unreviewed" />
-                  <Chip>{t('tpl.weeksTotal', { n: x.weeks })}</Chip>
-                  <Chip>{t(`plan.phase.${x.phase}`)}</Chip>
-                  <Chip>{t(`tpl.family.${x.family}`)}</Chip>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
+      <Button asChild variant="secondary" size="lg" className="mt-3 w-full">
+        <Link to="/plan/eigen">{t('tr17.ownPlanButton')}<Plus size={18} aria-hidden /></Link>
+      </Button>
       <p className="mt-4 text-[12px] text-ink-muted">{t('tpl.note')}</p>
     </div>
   )
 }
 
+/** Zeichen je Trainingsreiz (Ansicht 030). */
+const intentIcon = (intent: string) => (/GRIP/.test(intent) ? Hand : /SPRINT|POWER|PLYO|SPEED/.test(intent) ? Zap : /STRENGTH|HYPERTROPHY/.test(intent) ? Dumbbell : Activity)
+
 function SlotRow({ tpl, slot }: { tpl: PlanTemplate; slot: PlanTemplate['slots'][number] }) {
   const { t } = useTranslation()
   const rule = slot.ruleId ? TRAINING_RULES.find((r) => r.id === slot.ruleId) : null
+  const Icon = intentIcon(slot.intent)
   return (
-    <li className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`tpl-slot-${slot.key}`}>
-      <p className="font-display text-[15px] font-semibold">
-        {t(`plan.intent.${slot.intent}`)}
-        <span className="ml-2 text-[12px] font-normal text-ink-muted"><WeeksText from={slot.weekFrom} to={slot.weekTo} weeks={tpl.weeks} /></span>
-      </p>
-      {rule ? (
-        <p className="text-[12px] text-ink-secondary">
-          {t(`plan.rules.${rule.id}.title`)} · {t('plan.evidence.strength', { level: t(`plan.strength.${rule.evidence.strength}`) })}
+    <li className="flex items-start gap-[11px] py-[11px]" data-testid={`tpl-slot-${slot.key}`}>
+      <IconTile><Icon aria-hidden /></IconTile>
+      <div className="min-w-0 flex-1">
+        <p className="k-h3 hyphens-auto [overflow-wrap:anywhere]">
+          {t(`plan.intent.${slot.intent}`)}
+          <span className="ml-2 text-[12px] font-normal text-ink-muted"><WeeksText from={slot.weekFrom} to={slot.weekTo} weeks={tpl.weeks} /></span>
         </p>
-      ) : (
-        <p className="text-[12px] text-ink-secondary" data-testid={`tpl-open-${slot.key}`}>{t('tpl.openDose')}</p>
-      )}
-      <SupervisionNote ruleId={slot.ruleId} />
+        {rule ? (
+          <p className="k-small">{t(`plan.rules.${rule.id}.title`)} · {t('plan.evidence.strength', { level: t(`plan.strength.${rule.evidence.strength}`) })}</p>
+        ) : (
+          <p className="k-small" data-testid={`tpl-open-${slot.key}`}>{t('tpl.openDose')}</p>
+        )}
+        <SupervisionNote ruleId={slot.ruleId} />
+      </div>
     </li>
   )
 }
@@ -127,26 +153,23 @@ export function PlanTemplateDetailScreen() {
   const { t } = useTranslation()
   const { id } = useParams()
   const tpl = templateById(id)
+  const { discipline } = useMySport()
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <Off />
   if (!tpl) return <EmptyState title={t('tpl.libraryTitle')} body={t('tpl.unknown')} />
   return (
     <div data-testid="plan-template">
-      <ScreenHeader eyebrow={t('tpl.libraryTitle')} title={t(`tpl.t.${tpl.id}.name`)} intro={t(`tpl.t.${tpl.id}.sum`)} />
-      <div className="mb-4 flex flex-wrap gap-2">
-        <ReviewMark state="unreviewed" />
-        <Chip>{t('tpl.weeksTotal', { n: tpl.weeks })}</Chip>
-        <Chip>{t(`plan.phase.${tpl.phase}`)}</Chip>
-        <Chip>{t(`tpl.family.${tpl.family}`)}</Chip>
-      </div>
-      <Panel className="mb-4">
-        <PanelHeader title={t('tpl.structure')} />
-        <ul>{tpl.slots.map((s) => <SlotRow key={s.key} tpl={tpl} slot={s} />)}</ul>
-        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('tpl.structureNote')}</p>
-      </Panel>
-      <BuiltInMethodNotes ids={weekPlanMethods(tpl.slots.map((s) => s.intent), tpl)} testId="tpl-method" className="mb-4" />
-      <Link to={`/plan/vorlagen/${tpl.id}/anpassen`} data-testid="tpl-fit-link" className="k-action inline-flex min-h-11 items-center px-5 text-[13px] font-semibold">
-        {t('tpl.fit.cta')}
-      </Link>
+      <ScreenHeader eyebrow={t('tr17.planLibrary')} title={t(`tpl.t.${tpl.id}.name`)} intro={t(`tpl.t.${tpl.id}.sum`)} />
+      <PhotoHero short motiv={motivFuer({ sport: discipline?.id ?? null, ansicht: 'held' })} chip={t('tpl.weeksTotal', { n: tpl.weeks })} title={[...new Set(tpl.slots.map((x) => x.intent))].slice(0, 2).map((i) => t(`plan.intent.${i}`)).join(' · ')} titleAs="p" sub={`${t(`tpl.family.${tpl.family}`)} · ${t(`plan.phase.${tpl.phase}`)}`}>
+        <span className="mt-2 block"><ReviewMark state="unreviewed" onImage /></span>
+      </PhotoHero>
+      <DraftNote className="mt-3" />
+      <h2 className="section-title mt-5 mb-[11px]">{t('tr17.focus')}</h2>
+      <ul className="panel divide-y divide-line px-[15px] py-[3px]">{tpl.slots.map((s) => <SlotRow key={s.key} tpl={tpl} slot={s} />)}</ul>
+      <p className="mt-2 text-[12px] text-ink-muted">{t('tpl.structureNote')}</p>
+      <BuiltInMethodNotes ids={weekPlanMethods(tpl.slots.map((s) => s.intent), tpl)} testId="tpl-method" className="mt-3" />
+      <Button asChild variant="primary" size="lg" className="mt-4 w-full">
+        <Link to={`/plan/vorlagen/${tpl.id}/anpassen`} data-testid="tpl-fit-link">{t('tpl.fit.cta')}<SlidersHorizontal size={18} aria-hidden /></Link>
+      </Button>
     </div>
   )
 }
@@ -219,11 +242,18 @@ export function PlanTemplateFitScreen() {
 
   return (
     <div data-testid="plan-fit">
-      <ScreenHeader eyebrow={t(`tpl.t.${tpl.id}.name`)} title={t('tpl.fit.title')} intro={t('tpl.fit.intro')} />
+      <ScreenHeader eyebrow={t(`tpl.t.${tpl.id}.name`)} title={t('tr17.weekAdjust')} intro={t('tpl.fit.intro')} />
+      <Panel className={cn('mb-3 px-4 py-4', dayBoxes)}>
+        <DayChips label={t('tr17.extraSessions')} value={available} onChange={setAvailable} testId="fit-available" />
+      </Panel>
+      <Panel className={cn('mb-3 px-4 py-4', dayBoxes)}>
+        <DayChips label={t('tr17.hardRounds')} value={hard} onChange={setHard} testId="fit-hard" />
+        <p className="k-small mt-2">{t('tr17.hardSub')}</p>
+      </Panel>
+      <h2 className="section-title mt-5 mb-[11px]">{t('tr17.beforeAdopt')}</h2>
+      <DraftNote className="mb-3" />
       <Panel className="mb-4">
         <div className="space-y-4 px-4 py-4">
-          <DayChips label={t('plan.days.available')} value={available} onChange={setAvailable} testId="fit-available" />
-          <DayChips label={t('plan.days.hard')} value={hard} onChange={setHard} testId="fit-hard" />
           <div role="group" aria-label={t('tpl.fit.equipment')} data-testid="fit-equipment">
             <span className="label-tag">{t('tpl.fit.equipment')}</span>
             <div className="mt-1.5 flex flex-wrap gap-2">
