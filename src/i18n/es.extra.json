@@ -5199,6 +5199,7 @@
     "unsentStore": "Del {{date}}: datos de este dispositivo que no estaban asignados a ninguna cuenta, entradas: {{count}}. Guárdalos como archivo e importa en tu perfil lo que sea tuyo.",
     "unsentEntered": "Registrado el {{date}}, cuando este dispositivo no podía guardar nada porque los datos pertenecían a otra cuenta. Entradas: {{count}}. Solo están aquí: guárdalas como archivo e impórtalas en tus propios datos.",
     "unsentGone": "Registrado el {{date}} para una persona que ya no estaba en tus datos. Entradas: {{count}}. Solo están aquí: guárdalas como archivo e impórtalas en tu perfil si quieres conservarlas.",
+    "unsentMissing": "El {{date}} faltaban en la cuenta registros guardados aquí. Registros: {{count}}. Antes de que puedan quitarse de este dispositivo, se guardó aquí una copia: guárdala como archivo si quieres conservarlos.",
     "unsentHealth": "El {{date}} la sincronización detectó que dos dispositivos habían cambiado de forma distinta la misma entrada de salud. Día de la entrada: {{days}}. Ves la versión de este dispositivo; la otra solo está aquí. Compáralas, añade lo que falte y descarta después la copia.",
     "removalOpen": "En tu cuenta puede haber todavía datos relacionados con la salud. KYDON los elimina en la próxima sincronización y sigue intentándolo hasta que el servidor lo confirme.",
     "consentOverruled": "Tu consentimiento desde este dispositivo no es válido: mientras tanto se había retirado en tu cuenta. Los datos se quedan en este dispositivo. Si quieres consentir, hazlo aquí de nuevo.",
@@ -9507,7 +9508,7 @@
     "upload": {
       "title": "¿Volver a subir estos datos a tu cuenta?",
       "body": "Tus datos en la cuenta se han eliminado; este dispositivo aún guarda un estado anterior. La sincronización queda en pausa hasta que respondas: lo que registres aquí se queda solo en este dispositivo.",
-      "sure": "Se eliminará todo lo que hay en este dispositivo. Exporta antes lo que quieras conservar. Después, este dispositivo vuelve a sincronizarse con tu cuenta.",
+      "sure": "Se quitará todo lo que hay en este dispositivo. Antes se guarda una copia en este dispositivo: la encontrarás después aquí, en el perfil, y podrás guardarla como archivo o descartarla. Después, este dispositivo vuelve a sincronizarse con tu cuenta.",
       "yes": "Sí, volver a subir",
       "drop": "Eliminar también aquí",
       "dropYes": "Sí, eliminar aquí"

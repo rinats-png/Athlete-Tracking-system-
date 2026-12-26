@@ -5199,6 +5199,7 @@
     "unsentStore": "Från {{date}}: data på den här enheten som inte hörde till något konto, poster: {{count}}. Spara den som fil och importera det som är ditt i profilen.",
     "unsentEntered": "Inmatat den {{date}}, när enheten inte kunde spara något eftersom datan hörde till ett annat konto. Poster: {{count}}. De finns bara här: spara dem som fil och importera dem i din egen data.",
     "unsentGone": "Inmatat den {{date}} för en person som inte längre fanns i din data. Poster: {{count}}. De finns bara här: spara dem som fil och importera dem i profilen om du vill behålla dem.",
+    "unsentMissing": "Den {{date}} saknades poster som är sparade här i kontot. Poster: {{count}}. Innan de kan tas bort från den här enheten säkerhetskopierades de här: Spara dem som fil om du vill behålla dem.",
     "unsentHealth": "Den {{date}} visade synkroniseringen att två enheter hade ändrat samma hälsopost på olika sätt. Postens dag: {{days}}. Du ser den här enhetens version; den andra finns bara här. Jämför dem, lägg till det som saknas och kasta sedan kopian.",
     "removalOpen": "I ditt konto kan det fortfarande finnas hälsorelaterade uppgifter. KYDON tar bort dem vid nästa synkronisering och försöker igen tills servern bekräftar det.",
     "consentOverruled": "Ditt samtycke från den här enheten gäller inte: det hade under tiden återkallats i ditt konto. Uppgifterna stannar på den här enheten. Vill du samtycka, gör det här igen.",
@@ -9507,7 +9508,7 @@
     "upload": {
       "title": "Ladda upp de här uppgifterna till kontot igen?",
       "body": "Dina data i kontot är raderade; på den här enheten finns fortfarande en tidigare version. Synkroniseringen pausas tills du svarar: det du anger här stannar bara på den här enheten.",
-      "sure": "Allt på den här enheten raderas. Exportera först det du vill behålla. Därefter synkroniserar enheten med ditt konto igen.",
+      "sure": "Allt på den här enheten tas bort. Först läggs det i en säkerhetskopia på enheten: Du hittar den sedan här i profilen och kan spara den som fil eller kasta den. Därefter synkroniserar enheten med ditt konto igen.",
       "yes": "Ja, ladda upp igen",
       "drop": "Radera här också",
       "dropYes": "Ja, radera här"

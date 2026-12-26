@@ -5199,6 +5199,7 @@
     "unsentStore": "Fra {{date}}: data på denne enheten som ikke hørte til noen konto, oppføringer: {{count}}. Lagre dem som fil og importer det som er ditt, i profilen.",
     "unsentEntered": "Skrevet inn {{date}}, da enheten ikke kunne lagre noe fordi dataene tilhørte en annen konto. Oppføringer: {{count}}. De finnes bare her: Lagre dem som fil, og importer dem i dine egne data.",
     "unsentGone": "Skrevet inn {{date}} for en person som ikke lenger var i dataene dine. Oppføringer: {{count}}. De finnes bare her: Lagre dem som fil, og importer dem i profilen hvis du vil beholde dem.",
+    "unsentMissing": "Den {{date}} manglet oppføringer som er lagret her, i kontoen. Oppføringer: {{count}}. Før de kan fjernes fra denne enheten, ble de sikkerhetskopiert her: Lagre dem som fil hvis du vil beholde dem.",
     "unsentHealth": "{{date}} viste synkroniseringen at to enheter hadde endret den samme helseoppføringen ulikt. Oppføringens dag: {{days}}. Du ser versjonen på denne enheten; den andre finnes bare her. Sammenlign dem, legg til det som mangler, og forkast deretter kopien.",
     "removalOpen": "Det kan fortsatt ligge helserelaterte opplysninger i kontoen din. KYDON fjerner dem ved neste synkronisering og prøver igjen til serveren bekrefter det.",
     "consentOverruled": "Samtykket ditt fra denne enheten gjelder ikke: det var i mellomtiden trukket tilbake i kontoen din. Opplysningene blir på denne enheten. Vil du samtykke, gjør det på nytt her.",
@@ -9507,7 +9508,7 @@
     "upload": {
       "title": "Laste opp disse dataene til kontoen igjen?",
       "body": "Dataene dine i kontoen er slettet; på denne enheten ligger det fortsatt en tidligere versjon. Synkroniseringen er satt på pause til du svarer: Det du legger inn her, blir bare på denne enheten.",
-      "sure": "Alt på denne enheten blir slettet. Eksporter først det du vil beholde. Deretter synkroniserer enheten med kontoen din igjen.",
+      "sure": "Alt på denne enheten blir fjernet. Først legges det i en sikkerhetskopi på denne enheten: Du finner den etterpå her i profilen og kan lagre den som fil eller forkaste den. Deretter synkroniserer enheten med kontoen din igjen.",
       "yes": "Ja, last opp igjen",
       "drop": "Slett her også",
       "dropYes": "Ja, slett her"

@@ -85,14 +85,14 @@ import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { KioskResult } from '@/domain/kiosk'
 import { samePerson } from '@/domain/activeWorkout'
 import { continueBlock, isRecordedCompletion, planDayFor, putBlock } from '@/domain/blockDays'
-import { markDeletions } from '@/domain/syncRecords'
+import { LIST_AREAS, listOf, markDeletions } from '@/domain/syncRecords'
 import { trackDays } from '@/domain/trackDays'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restoreApply'
-import { answeredFirst, askFirst, askingFirst } from '@/lib/supabase/askFirst'
-import { adoptOwnership, claimStore, foreignHere, forgetQuarantine, forgetSharedState, hasSynced, leaveDeletions, markAthleteDeleted, noteDemo, onSyncStateChange, ownerPrint, readSyncOwner, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
+import { answeredFirst, askFirst, askingFirst, forgetApart } from '@/lib/supabase/askFirst'
+import { adoptOwnership, claimStore, foreignHere, forgetQuarantine, forgetSharedState, hasSynced, leaveDeletions, markAthleteDeleted, noteDemo, onSyncStateChange, ownerPrint, printOf, readSyncOwner, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
 import { olderEntries } from '@/lib/supabase/syncBase'
 import { storedUser } from '@/lib/supabase/session'
-import { copiesOfOthers, dropUnsent, forgetUnsent, readUnsent, setAside, slotsOf } from './unsent'
+import { copiesOfOthers, dropUnsent, forgetUnsent, keepUnsent, readUnsent, setAside, slotsOf } from './unsent'
 import { readActiveWorkout, workoutPerson, writeActiveWorkout } from '@/lib/activeWorkout'
 import { loadKeep, useForeignStore, type Foreign, type Refused } from './foreignStore'
 import { NOBODY, aimedStore, begunFor, decided, departed, handedBack, heirOf, ownValues, shownStore, splitGone, withIds, withPerson, type Gone } from '@/domain/goneAthletes'
@@ -419,7 +419,10 @@ export interface AppDataValue {
   importAthleteJson: (json: string) => Promise<HandoverOutcome>
   deleteTestDay: (id: string) => void
   deleteAssessment: (id: string) => void
-  resetAll: () => void
+  /** `keepCopies`: Was für dieses Konto schon gesichert ist (`unsent.ts`), bleibt im Profil. */
+  resetAll: (keepCopies?: boolean) => void
+  /** Alles hier entfernen, aber erst, wenn es in einer Sicherung im Profil liegt. `false`: Das ging nicht, es bleibt alles. */
+  removeHere: () => Promise<boolean>
   /** Der Bestand hier gehört einem anderen Konto: weder ansehen noch schreiben (`foreignStore.ts`). */
   foreign: Foreign
   /** Was aus der letzten abgewiesenen Eingabe wurde. */
@@ -2089,13 +2092,33 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
           entityId: id,
           label: data.assessments.find((a) => a.id === id)?.title ?? '',
         }),
-      resetAll: () => {
+      removeHere: async () => {
+        const user = storedUser()?.id
+        if (!user || foreignHere()) return false
+        // Was während des Sicherns dazukommt, muss mit hinein.
+        for (let before: string | null = null; ; ) {
+          const data = storeRef.current
+          const at = new Date().toISOString()
+          const kept = isUntouched(data) || (await keepUnsent({ at, count: data.athletes.reduce((n, a) => n + LIST_AREAS.reduce((m, area) => m + listOf(a, area).length, 0), data.testDays.length), user, owner: printOf(user), print: at }, data))
+          if (storedUser()?.id !== user || foreignHere()) {
+            if (kept) await dropUnsent(at)
+            return false
+          }
+          if (before) await dropUnsent(before)
+          if (!kept) return false
+          if (storeRef.current === data) break
+          before = at
+        }
+        value.resetAll(true)
+        return true
+      },
+      resetAll: (keepCopies = false) => {
         const here = foreignHere()
         if (here === 'window') return
         const user = storedUser()?.id ?? readSyncOwner()
         // Was hier für andere Konten wartet, bleibt: ihr Platz (`place.ts`) und ihre Sicherungen.
-        const others = slotsOf(copiesOfOthers(user))
         const mine = readUnsent(user)
+        const others = slotsOf([...copiesOfOthers(user), ...(keepCopies ? mine : [])])
         const before = storeRef.current.athletes
         const fresh = emptyData()
         setGone(NOBODY)
@@ -2117,6 +2140,8 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
             // gelöscht ist, war das hier die Antwort.
             if (askingFirst(owner) === 'server') answeredFirst(owner)
             else if (synced) askFirst(owner, 'device')
+            // Hier ist nun niemand mehr, der zu trennen wäre.
+            forgetApart(owner)
           }
           // Nur mit dem eigenen Bestand: Meldungen und angefangene Gruppentests eines anderen Kontos gehören ihm.
           forgetReports()
@@ -2126,7 +2151,7 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
           lastRawRef.current = null
           void clearBackup(user, others)
         }
-        forgetUnsent((copy) => copy.user !== user)
+        forgetUnsent((copy) => keepCopies || copy.user !== user)
         setStore(fresh)
         setStorageBlocked(false)
       },

@@ -553,8 +553,10 @@ export async function leaveAnyway(page: Page) {
 export async function settled(page: Page) {
   await expect.poll(async () => {
     const moving = await page.evaluate(() => localStorage.getItem('kydon.moving.v1'))
+    // Auf der noch leeren Seite fehlt beides auch: Erst muss etwas zu sehen sein.
+    const shown = await page.evaluate(() => (document.getElementById('root')?.innerText ?? '').trim() !== '')
     // Solange das Tor noch steht, hat der Wechsel nicht einmal begonnen.
-    return moving == null && (await page.getByLabel('Passwort').count()) === 0 && (await page.getByTestId('settling').count()) === 0
+    return shown && moving == null && (await page.getByLabel('Passwort').count()) === 0 && (await page.getByTestId('settling').count()) === 0
   }, { timeout: 20_000 }).toBe(true)
 }
 

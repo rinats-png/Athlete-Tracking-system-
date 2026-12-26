@@ -97,6 +97,8 @@ export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBa
   sent?: Record<string, Shared>
   /** Tage aus einem alten Dokument, die in keiner Zeile stehen. */
   embedded?: Entry[]
+  /** Einträge («diary/Kennung»), die dort ohne Grabstein fehlen: Ob ihr Tag gelöscht ist, entscheidet ein Mensch. */
+  absent?: ReadonlySet<string>
 }): DaysPlan {
   const { owner, now, newId, full, visible } = options
   const plan: DaysPlan = { diary: own.diary, tage: own.tage ?? {}, deletions: own.deletions, base: { ...base }, pushes: [], conflicts: [], pulled: 0, changed: own.tage === null, repeat: false, incomplete: false, unreadable: false, crowded: false }
@@ -219,6 +221,7 @@ export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBa
       // Hier gelöscht, bevor es Listen gab, und dort steht es noch.
       for (const r of there) if (marks.get(r.id)?.gone && (old.has(r.id) || options.unsure || options.sent?.[PREFIX + r.id] !== undefined) && !entries.some((e) => e.id === r.id)) lists = lift(new Map(), lists, known(r.id), newId())
     }
+    if (there.length === 0 && entries.some((e) => options.absent?.has(PREFIX + e.id))) for (const key of Object.keys(lists)) if (visible(key)) doubted.add(key)
     lists = union(lists, rescued)
     if (options.strip) for (const r of there) if (was || !marks.get(r.id)?.gone) lists = union(lists, only(r.lists, (key) => !visible(key)))
 

@@ -11,8 +11,8 @@ import { exportData } from '@/lib/store/localStore'
 import { dropUnsent, onUnsentChange, readUnsent, unsentData, type UnsentCopy } from '@/lib/store/unsent'
 
 /**
- * Einträge, die nur auf diesem Gerät standen, als der Bestand wechselte oder
- * ein anderes Gerät den Athleten löschte: als Datei speichern oder verwerfen.
+ * Einträge, die nur auf diesem Gerät standen, als der Bestand wechselte, ein anderes
+ * Gerät den Athleten löschte oder sie im Konto fehlten: als Datei speichern oder verwerfen.
  */
 export function UnsentCopies() {
   const { t } = useTranslation()
@@ -46,7 +46,7 @@ export function UnsentCopies() {
           ? t('sync.unsentDeleted', { count: c.count, date: formatDate(c.at, locale), name: c.deleted.name || t('coach.unnamed') })
           : isVersionCopy(c)
             ? t('sync.unsentHealth', { date: formatDate(c.at, locale), days: (days[c.at] ?? []).map((day) => formatDate(day, locale)).join(', ') || '–' })
-            : t(c.kind === 'store' ? 'sync.unsentStore' : c.kind === 'entered' ? 'sync.unsentEntered' : c.kind === 'gone' ? 'sync.unsentGone' : c.owner ? 'sync.unsent' : 'sync.unsentUnknown', { count: c.count, date: formatDate(c.at, locale) })}
+            : t(c.kind === 'store' ? 'sync.unsentStore' : c.kind === 'entered' ? 'sync.unsentEntered' : c.kind === 'gone' ? 'sync.unsentGone' : c.print ? 'sync.unsentMissing' : c.owner ? 'sync.unsent' : 'sync.unsentUnknown', { count: c.count, date: formatDate(c.at, locale) })}
       </p>
       {!c.deleted && c.who && (
         <p className="font-medium" data-testid="sync-unsent-who">

@@ -343,8 +343,9 @@ export function decide(
   if (mine) {
     // Stand der Eintrag schon gemeinsam da, ist die Löschung dort die jüngere Aussage; was die Zähler sagen, zählt
     // jedes Gerät für sich. Nur ohne gemeinsamen Stand sagen sie, ob er hier nach der Löschung zurückgeholt wurde.
+    // Ist offen, ob er dort gelöscht ist, bleibt es offen, bis jemand antwortet, auch ohne Marke.
     // War die Löschung selbst der gemeinsame Stand, steht der Eintrag hier, WEIL ihn danach jemand zurückgeholt hat.
-    const goneThere = (tm?.gone === true && (mm == null || mm.gone || (base !== undefined && base !== GONE) || tm.n > mm.n)) || (trustAbsence && base !== undefined)
+    const goneThere = (tm?.gone === true && (mm == null || mm.gone || (base !== undefined && base !== GONE) || tm.n > mm.n)) || (trustAbsence && base !== undefined) || base === OPEN
     if (!goneThere) return { local: mine, server: mine, conflict: null }
     // Hier geändert und zurückgestellt, bevor es jemand erfuhr: Es steht noch da, was der Löschende kannte.
     const asKnown = !isFieldArea(area) && typeof base === 'string' && sameButStamp(mine, base)
@@ -415,7 +416,12 @@ function joinAudit(a: Audit[], b: Audit[], keep: number): Audit[] {
  * Stand je Datensatz («Bereich/Kennung»); fehlt er ganz, kennt dieses Gerät
  * den Serverstand noch nicht.
  */
-export function mergeDocuments(own: StoredAthlete, remote: StoredAthlete, base: Record<string, Shared> | undefined, options: { trustAbsence?: boolean; auditKeep?: number } = {}): MergedDocument {
+export function mergeDocuments(own: StoredAthlete, remote: StoredAthlete, base: Record<string, Shared> | undefined, options: {
+  trustAbsence?: boolean
+  auditKeep?: number
+  /** Datensätze («Bereich/Kennung»), die dort ohne Marke fehlen: Ob sie gelöscht sind, entscheidet ein Mensch. */
+  absent?: ReadonlySet<string>
+} = {}): MergedDocument {
   let local = own
   let server: StoredAthlete = { ...remote, diary: own.diary, workouts: own.workouts, decisions: own.decisions, meals: own.meals, activities: own.activities, health: own.health, peakWeeks: own.peakWeeks }
   const nextBase: Record<string, Shared> = {}
@@ -462,7 +468,7 @@ export function mergeDocuments(own: StoredAthlete, remote: StoredAthlete, base: 
     for (const id of new Set([...m.keys(), ...t.keys()])) {
       const key = `${area}/${id}`
       const theirs = t.get(id)
-      const v = decide(area, m.get(id), theirs, base?.[key], mineMarks.get(key), theirMarks.get(key), trustAbsence)
+      const v = decide(area, m.get(id), theirs, !theirs && !trustAbsence && options.absent?.has(key) ? OPEN : base?.[key], mineMarks.get(key), theirMarks.get(key), trustAbsence)
       if (v.local) localOut.set(id, v.local)
       if (v.server) serverOut.set(id, v.server)
       if (!v.conflict) agree(key, v.local !== undefined)
