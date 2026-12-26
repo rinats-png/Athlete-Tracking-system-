@@ -4132,7 +4132,8 @@
       "out_of_range": "Højst to uger efter blokkens afslutning.",
       "two_key": "Der er allerede et nøglepas den dag — appen accepterer ikke to samme dag.",
       "unknown_occurrence": "Datoen blev ikke fundet.",
-      "bad_time": "Dette klokkeslæt er ugyldigt."
+      "bad_time": "Dette klokkeslæt er ugyldigt.",
+      "stacked": "Der ligger allerede et indhentet pas i dag. Vælg en anden dag, så intet hober sig op."
     },
     "link": "Kalender",
     "movedFrom": "flyttet fra {{date}}",
@@ -4160,7 +4161,8 @@
       "key_adjacent": "Dagen før eller efter ligger der allerede et hårdt pas — planlæg to hårde dage i træk bevidst.",
       "event_close": "Tæt på konkurrencen: planlæg dette pas bevidst.",
       "crowded": "Der ligger allerede to pas den dag.",
-      "outside_block": "Dagen ligger uden for blokken; ugetjek og rapport tæller stadig passet."
+      "outside_block": "Dagen ligger uden for blokken; ugetjek og rapport tæller stadig passet.",
+      "stacked": "Den dag har allerede et indhentet pas."
     },
     "ev": {
       "competition": "Konkurrence",
@@ -4201,7 +4203,21 @@
       "done": "Fil oprettet. Åbn den nu, så din kalender overtager aftalerne – ved en ny eksport erstatter den eksisterende aftaler i stedet for at fordoble dem.",
       "cancelled": "Medtaget som aflyst: {{count}}."
     },
-    "warnNote": "KYDON-regel, ikke videnskabeligt efterprøvet: disse henvisninger skal gøre dig opmærksom. De spærrer intet og frigiver intet."
+    "warnNote": "KYDON-regel, ikke videnskabeligt efterprøvet: disse henvisninger skal gøre dig opmærksom. De spærrer intet og frigiver intet.",
+    "spread": {
+      "open": "Fordel missede pas",
+      "apply_one": "Anvend ({{count}} dato)",
+      "apply_other": "Anvend ({{count}} datoer)",
+      "unplaced_one": "{{count}} pas har ingen ledig dag og bliver stående.",
+      "unplaced_other": "{{count}} pas har ingen ledig dag og bliver stående.",
+      "done": "Fordelt på ny.",
+      "undo": "Fortryd"
+    },
+    "conflict": {
+      "body": "Planen er i mellemtiden ændret et andet sted. Tjek igen, før du anvender.",
+      "now": "Denne aftale ligger nu d. {{date}}.",
+      "again": "Tjek den aktuelle plan"
+    }
   },
   "own": {
     "title": "Lav din egen plan",

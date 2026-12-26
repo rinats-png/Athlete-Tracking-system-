@@ -4132,7 +4132,8 @@
       "out_of_range": "At most two weeks after the block ends.",
       "two_key": "There is already a key session that day — the app does not accept two on one day.",
       "unknown_occurrence": "Date not found.",
-      "bad_time": "This time is not valid."
+      "bad_time": "This time is not valid.",
+      "stacked": "A caught-up session is already on today. Pick another day so nothing piles up."
     },
     "link": "Calendar",
     "movedFrom": "moved from {{date}}",
@@ -4160,7 +4161,8 @@
       "key_adjacent": "A hard session is already on the day before or after — plan back-to-back hard days on purpose.",
       "event_close": "Close to the competition: plan this session deliberately.",
       "crowded": "There are already two sessions on this day.",
-      "outside_block": "The day lies outside the block; weekly check and report still count the session."
+      "outside_block": "The day lies outside the block; weekly check and report still count the session.",
+      "stacked": "That day already holds a caught-up session."
     },
     "ev": {
       "competition": "Competition",
@@ -4201,7 +4203,21 @@
       "done": "File created. Open it now so your calendar takes over the events – on a later export it replaces existing events instead of duplicating them.",
       "cancelled": "Included as cancelled: {{count}}."
     },
-    "warnNote": "KYDON rule, not scientifically reviewed: these notes are meant to draw your attention. They block nothing and clear nothing."
+    "warnNote": "KYDON rule, not scientifically reviewed: these notes are meant to draw your attention. They block nothing and clear nothing.",
+    "spread": {
+      "open": "Spread missed sessions",
+      "apply_one": "Apply ({{count}} date)",
+      "apply_other": "Apply ({{count}} dates)",
+      "unplaced_one": "{{count}} session has no free day and stays where it is.",
+      "unplaced_other": "{{count}} sessions have no free day and stay where they are.",
+      "done": "Sessions redistributed.",
+      "undo": "Undo"
+    },
+    "conflict": {
+      "body": "The plan has been changed elsewhere in the meantime. Please check again before applying.",
+      "now": "This date is now {{date}}.",
+      "again": "Check the current plan"
+    }
   },
   "own": {
     "title": "Create your own plan",

@@ -4132,7 +4132,8 @@
       "out_of_range": "Como máximo dos semanas después del bloque.",
       "two_key": "Ese día ya hay una sesión clave; la app no acepta dos el mismo día.",
       "unknown_occurrence": "Fecha no encontrada.",
-      "bad_time": "Esta hora no es válida."
+      "bad_time": "Esta hora no es válida.",
+      "stacked": "Hoy ya hay una sesión recuperada. Elige otro día para que no se acumulen."
     },
     "link": "Calendario",
     "movedFrom": "movida del {{date}}",
@@ -4160,7 +4161,8 @@
       "key_adjacent": "Ya hay una sesión dura el día anterior o siguiente: planifica dos días duros seguidos a conciencia.",
       "event_close": "Cerca de la competición: planifica esta sesión con intención.",
       "crowded": "Ese día ya hay dos sesiones.",
-      "outside_block": "El día está fuera del bloque; la revisión semanal y el informe cuentan igualmente la sesión."
+      "outside_block": "El día está fuera del bloque; la revisión semanal y el informe cuentan igualmente la sesión.",
+      "stacked": "Ese día ya tiene una sesión recuperada."
     },
     "ev": {
       "competition": "Competición",
@@ -4201,7 +4203,21 @@
       "done": "Archivo creado. Ábrelo ahora para que tu calendario adopte las citas: en una nueva exportación sustituye las citas existentes en lugar de duplicarlas.",
       "cancelled": "Incluidas como canceladas: {{count}}."
     },
-    "warnNote": "Regla de KYDON, sin revisión científica: estos avisos solo quieren llamar tu atención. No bloquean ni autorizan nada."
+    "warnNote": "Regla de KYDON, sin revisión científica: estos avisos solo quieren llamar tu atención. No bloquean ni autorizan nada.",
+    "spread": {
+      "open": "Repartir las sesiones perdidas",
+      "apply_one": "Aplicar ({{count}} fecha)",
+      "apply_other": "Aplicar ({{count}} fechas)",
+      "unplaced_one": "{{count}} sesión no encuentra un día libre y se queda donde está.",
+      "unplaced_other": "{{count}} sesiones no encuentran un día libre y se quedan donde están.",
+      "done": "Sesiones repartidas.",
+      "undo": "Deshacer"
+    },
+    "conflict": {
+      "body": "El plan se ha modificado en otro sitio mientras tanto. Revísalo antes de aplicar.",
+      "now": "Esta sesión está ahora el {{date}}.",
+      "again": "Revisar el estado actual"
+    }
   },
   "own": {
     "title": "Crear tu propio plan",

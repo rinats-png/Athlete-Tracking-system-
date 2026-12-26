@@ -4132,7 +4132,8 @@
       "out_of_range": "Høyst to uker etter blokkslutt.",
       "two_key": "Det er allerede en nøkkeløkt den dagen — appen godtar ikke to samme dag.",
       "unknown_occurrence": "Fant ikke datoen.",
-      "bad_time": "Dette klokkeslettet er ugyldig."
+      "bad_time": "Dette klokkeslettet er ugyldig.",
+      "stacked": "Det ligger allerede en tatt igjen økt i dag. Velg en annen dag, så ingenting hoper seg opp."
     },
     "link": "Kalender",
     "movedFrom": "flyttet fra {{date}}",
@@ -4160,7 +4161,8 @@
       "key_adjacent": "Dagen før eller etter er det allerede en hard økt — planlegg to harde dager på rad bevisst.",
       "event_close": "Nær konkurransen: planlegg denne økten bevisst.",
       "crowded": "Det er allerede to økter denne dagen.",
-      "outside_block": "Dagen ligger utenfor blokken; ukesjekk og rapport teller likevel økten."
+      "outside_block": "Dagen ligger utenfor blokken; ukesjekk og rapport teller likevel økten.",
+      "stacked": "Den dagen har allerede en tatt igjen økt."
     },
     "ev": {
       "competition": "Konkurranse",
@@ -4201,7 +4203,21 @@
       "done": "Filen er laget. Åpne den nå så kalenderen tar over avtalene – ved en ny eksport erstatter den eksisterende avtaler i stedet for å doble dem.",
       "cancelled": "Tatt med som avlyst: {{count}}."
     },
-    "warnNote": "KYDON-regel, ikke vitenskapelig vurdert: disse merknadene skal gjøre deg oppmerksom. De sperrer ingenting og godkjenner ingenting."
+    "warnNote": "KYDON-regel, ikke vitenskapelig vurdert: disse merknadene skal gjøre deg oppmerksom. De sperrer ingenting og godkjenner ingenting.",
+    "spread": {
+      "open": "Fordel tapte økter",
+      "apply_one": "Bruk ({{count}} dato)",
+      "apply_other": "Bruk ({{count}} datoer)",
+      "unplaced_one": "{{count}} økt har ingen ledig dag og blir stående.",
+      "unplaced_other": "{{count}} økter har ingen ledig dag og blir stående.",
+      "done": "Fordelt på nytt.",
+      "undo": "Angre"
+    },
+    "conflict": {
+      "body": "Planen er i mellomtiden endret et annet sted. Sjekk på nytt før du bruker den.",
+      "now": "Denne avtalen ligger nå {{date}}.",
+      "again": "Se gjeldende plan"
+    }
   },
   "own": {
     "title": "Lag din egen plan",

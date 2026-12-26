@@ -4132,7 +4132,8 @@
       "out_of_range": "Hoogstens twee weken na het einde van het blok.",
       "two_key": "Er staat al een sleutelsessie op die dag — twee op één dag neemt de app niet aan.",
       "unknown_occurrence": "Datum niet gevonden.",
-      "bad_time": "Deze tijd is ongeldig."
+      "bad_time": "Deze tijd is ongeldig.",
+      "stacked": "Vandaag staat er al een ingehaalde training. Kies een andere dag, zodat niets zich opstapelt."
     },
     "link": "Kalender",
     "movedFrom": "verplaatst van {{date}}",
@@ -4160,7 +4161,8 @@
       "key_adjacent": "Op de dag ervoor of erna staat al een zware sessie — plan twee zware dagen achter elkaar bewust.",
       "event_close": "Dicht bij de wedstrijd: plan deze training bewust.",
       "crowded": "Op deze dag staan al twee sessies.",
-      "outside_block": "De dag ligt buiten het blok; weekcontrole en verslag tellen de sessie toch mee."
+      "outside_block": "De dag ligt buiten het blok; weekcontrole en verslag tellen de sessie toch mee.",
+      "stacked": "Op die dag staat al een ingehaalde training."
     },
     "ev": {
       "competition": "Wedstrijd",
@@ -4201,7 +4203,21 @@
       "done": "Bestand gemaakt. Open het nu zodat je agenda de afspraken overneemt – bij een nieuwe export vervangt hij bestaande afspraken in plaats van ze te verdubbelen.",
       "cancelled": "Als geannuleerd meegeleverd: {{count}}."
     },
-    "warnNote": "KYDON-regel, niet wetenschappelijk getoetst: deze meldingen willen je alleen attent maken. Ze blokkeren niets en geven niets vrij."
+    "warnNote": "KYDON-regel, niet wetenschappelijk getoetst: deze meldingen willen je alleen attent maken. Ze blokkeren niets en geven niets vrij.",
+    "spread": {
+      "open": "Gemiste trainingen verdelen",
+      "apply_one": "Toepassen ({{count}} datum)",
+      "apply_other": "Toepassen ({{count}} data)",
+      "unplaced_one": "{{count}} training heeft geen vrije dag en blijft staan.",
+      "unplaced_other": "{{count}} trainingen hebben geen vrije dag en blijven staan.",
+      "done": "Opnieuw verdeeld.",
+      "undo": "Ongedaan maken"
+    },
+    "conflict": {
+      "body": "Het plan is intussen elders gewijzigd. Controleer opnieuw voordat je toepast.",
+      "now": "Deze afspraak staat nu op {{date}}.",
+      "again": "Huidige stand bekijken"
+    }
   },
   "own": {
     "title": "Eigen plan maken",

@@ -4132,7 +4132,8 @@
       "out_of_range": "Högst två veckor efter blockets slut.",
       "two_key": "Det finns redan ett nyckelpass den dagen — appen tar inte två samma dag.",
       "unknown_occurrence": "Datumet hittades inte.",
-      "bad_time": "Den här tiden är ogiltig."
+      "bad_time": "Den här tiden är ogiltig.",
+      "stacked": "Ett ikapptaget pass ligger redan i dag. Välj en annan dag så att inget hopar sig."
     },
     "link": "Kalender",
     "movedFrom": "flyttat från {{date}}",
@@ -4160,7 +4161,8 @@
       "key_adjacent": "Dagen före eller efter finns redan ett hårt pass — planera två hårda dagar i rad medvetet.",
       "event_close": "Nära tävlingen: planera det här passet medvetet.",
       "crowded": "Den dagen finns redan två pass.",
-      "outside_block": "Dagen ligger utanför blocket; veckokontroll och rapport räknar ändå passet."
+      "outside_block": "Dagen ligger utanför blocket; veckokontroll och rapport räknar ändå passet.",
+      "stacked": "Den dagen har redan ett ikapptaget pass."
     },
     "ev": {
       "competition": "Tävling",
@@ -4201,7 +4203,21 @@
       "done": "Filen är skapad. Öppna den nu så att kalendern tar över händelserna – vid en ny export ersätter den befintliga händelser i stället för att dubblera dem.",
       "cancelled": "Medskickade som inställda: {{count}}."
     },
-    "warnNote": "KYDON-regel, inte vetenskapligt granskad: de här påpekandena ska göra dig uppmärksam. De spärrar inget och godkänner inget."
+    "warnNote": "KYDON-regel, inte vetenskapligt granskad: de här påpekandena ska göra dig uppmärksam. De spärrar inget och godkänner inget.",
+    "spread": {
+      "open": "Fördela missade pass",
+      "apply_one": "Verkställ ({{count}} datum)",
+      "apply_other": "Verkställ ({{count}} datum)",
+      "unplaced_one": "{{count}} pass har ingen ledig dag och ligger kvar.",
+      "unplaced_other": "{{count}} pass har ingen ledig dag och ligger kvar.",
+      "done": "Omfördelat.",
+      "undo": "Ångra"
+    },
+    "conflict": {
+      "body": "Planen har ändrats på annat håll under tiden. Kontrollera igen innan du verkställer.",
+      "now": "Det här tillfället ligger nu den {{date}}.",
+      "again": "Kontrollera aktuellt läge"
+    }
   },
   "own": {
     "title": "Skapa en egen plan",

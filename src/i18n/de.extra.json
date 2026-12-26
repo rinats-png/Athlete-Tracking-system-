@@ -4132,7 +4132,8 @@
       "out_of_range": "Höchstens zwei Wochen nach Blockende.",
       "two_key": "An diesem Tag liegt schon eine Schlüsseleinheit — zwei an einem Tag nimmt die App nicht an.",
       "unknown_occurrence": "Termin nicht gefunden.",
-      "bad_time": "Diese Uhrzeit ist ungültig."
+      "bad_time": "Diese Uhrzeit ist ungültig.",
+      "stacked": "Heute liegt schon eine nachgeholte Einheit. Wähle einen anderen Tag, damit sich nichts staut."
     },
     "link": "Kalender",
     "movedFrom": "verschoben vom {{date}}",
@@ -4160,7 +4161,8 @@
       "key_adjacent": "Am Tag davor oder danach liegt schon eine harte Einheit — zwei harte Tage hintereinander bewusst planen.",
       "event_close": "Nah am Wettkampf: Diese Einheit bewusst planen.",
       "crowded": "An diesem Tag liegen schon zwei Einheiten.",
-      "outside_block": "Der Tag liegt außerhalb des Blocks; Wochenprüfung und Bericht zählen die Einheit trotzdem."
+      "outside_block": "Der Tag liegt außerhalb des Blocks; Wochenprüfung und Bericht zählen die Einheit trotzdem.",
+      "stacked": "Dort liegt schon eine nachgeholte Einheit."
     },
     "ev": {
       "competition": "Wettkampf",
@@ -4201,7 +4203,21 @@
       "done": "Datei erstellt. Öffne sie jetzt, damit dein Kalender die Termine übernimmt – bei einem erneuten Export ersetzt er bestehende Termine, statt sie zu verdoppeln.",
       "cancelled": "Als abgesagt mitgeliefert: {{count}}."
     },
-    "warnNote": "KYDON-Regel, nicht wissenschaftlich geprüft: Diese Hinweise sollen dich aufmerksam machen. Sie sperren nichts und geben nichts frei."
+    "warnNote": "KYDON-Regel, nicht wissenschaftlich geprüft: Diese Hinweise sollen dich aufmerksam machen. Sie sperren nichts und geben nichts frei.",
+    "spread": {
+      "open": "Verpasste neu verteilen",
+      "apply_one": "Übernehmen ({{count}} Termin)",
+      "apply_other": "Übernehmen ({{count}} Termine)",
+      "unplaced_one": "{{count}} Einheit findet keinen freien Tag und bleibt stehen.",
+      "unplaced_other": "{{count}} Einheiten finden keinen freien Tag und bleiben stehen.",
+      "done": "Neu verteilt.",
+      "undo": "Zurücknehmen"
+    },
+    "conflict": {
+      "body": "Der Plan wurde inzwischen an anderer Stelle geändert. Bitte neu prüfen, bevor du übernimmst.",
+      "now": "Dieser Termin liegt jetzt am {{date}}.",
+      "again": "Aktuellen Stand prüfen"
+    }
   },
   "own": {
     "title": "Plan selbst erstellen",
