@@ -1,6 +1,6 @@
 import type { StoredResult } from '@/lib/store/localStore'
 import { type ReminderSettings, type DueTest, dueTests } from './reminders'
-import { daysSince } from './diary'
+import { daysSince, resultDay } from './diary'
 
 /** Teil von `reminders.ts`, den der Start nicht braucht. Von dort weitergereicht. */
 
@@ -30,10 +30,9 @@ export const SUGGESTED_INTERVAL_BOUNDS: [number, number] = [14, 180]
  * Kalendertage, wie bei `dueTests`: eine Zeitumstellung verschiebt nichts.
  */
 export function suggestedIntervalDays(results: StoredResult[], slug: string): number | null {
-  const dates = results
-    .filter((r) => r.testSlug === slug && r.score != null)
-    .map((r) => r.performedAt)
-    .sort((a, b) => Date.parse(a) - Date.parse(b))
+  // Je Tag eine Messung: zweimal am selben Tag ist kein Abstand von null Tagen.
+  const perDay = new Map(results.filter((r) => r.testSlug === slug && r.score != null).map((r) => [resultDay(r.performedAt), r.performedAt]))
+  const dates = [...perDay.values()].sort((a, b) => Date.parse(a) - Date.parse(b))
   if (dates.length < MIN_RESULTS_FOR_SUGGESTION) return null
   const gaps = dates.slice(1).map((t, i) => daysSince(dates[i], new Date(t))).sort((a, b) => a - b)
   const middle = gaps.length / 2

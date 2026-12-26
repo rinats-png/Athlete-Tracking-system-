@@ -10,7 +10,7 @@ import { DirectionNote } from '@/features/shared/DirectionNote'
 import { heldText } from '@/features/shared/situationText'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate, formatMeasurement } from '@/lib/format'
-import { formatChange, formatDifference, formatLimit, isFineDistance } from '@/lib/resultView'
+import { formatChange, formatDifference, formatFine, formatLimit, isFineDistance } from '@/lib/resultView'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import type { StoredResult } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
@@ -44,16 +44,25 @@ export function ProgressPanel({ progress, test, coloured, context, latest, child
     const m = formatMeasurement(r.score as number, test.primaryUnit, locale, units, isFineDistance(slug))
     return `${m.value}${m.unit ? ` ${m.unit}` : ''}`
   }
-  const change = judged ? formatChange(slug, judged, locale, { units }) : null
+  const near = current.score as number
+  // Ein Betrag, der gerundet null ergäbe, obwohl er es nicht ist, bekommt mehr Stellen.
+  const unlessZero = (text: string, v: number, signed: boolean) => (/[1-9]/.test(text) ? text : (formatFine(slug, v, locale, { near, signed, units }) ?? text))
+  const difference = judged ? unlessZero(formatDifference(slug, judged.difference, locale, { near: baseline.score as number, units }), judged.difference, true) : null
+  const change = !judged ? null : judged.changePercent != null ? formatChange(slug, judged, locale, { units }) : difference
   const verdict = judged && ({ better: 'improved', worse: 'declined', within_noise: 'withinNoise', unknown_error: 'noVerdict' } as const)[judged.verdict]
   const tone = coloured && verdict === 'improved' ? 'text-delta-up' : coloured && verdict === 'declined' ? 'text-delta-down' : ''
   const held = judged ? heldChange(data.results, current) : null
-  const limit = judged && judged.detectable != null ? formatLimit(slug, judged, locale, units) : null
+  const limit = !judged || judged.detectable == null ? null
+    : judged.changePercent != null && judged.detectablePercent != null ? formatLimit(slug, judged, locale, units)
+    : unlessZero(formatLimit(slug, judged, locale, units), judged.detectable, false)
+  // Reichen auch drei Nachkommastellen nicht, stehen Tempo und Grenze über die ganze gemessene Spanne.
+  const tooSmall = (v: number | null) => v != null && Math.abs(v) > 1e-9 && formatFine(slug, v, locale, { near, units }) == null
+  const spanned = rate != null && (tooSmall(rate.amount) || tooSmall(rate.limit))
   // Gerundet auf null trägt das Tempo kein Vorzeichen.
-  const pace = (v: number, signed: boolean) => {
-    const text = formatDifference(slug, v, locale, { near: current.score as number, signed, units })
-    return /[1-9]/.test(text) ? text : formatDifference(slug, 0, locale, { near: current.score as number, units })
-  }
+  const pace = (v: number, signed: boolean) =>
+    formatFine(slug, spanned ? (v * rate!.spanDays) / rate!.perDays : v, locale, { near, signed, units }) ?? formatDifference(slug, 0, locale, { near, units })
+  // Das Tempo sagt nur, wohin die Zahl geht; «besser/schlechter» urteilt allein `change.ts`.
+  const rateState = rate && (rate.direction === 'better' || rate.direction === 'worse' ? (rate.amount > 0 ? 'up' : 'down') : rate.direction)
   const comparison = rating?.comparison ?? null
   const currentLabel = t(latest ? 'progress.current' : 'progress.latestInPeriod')
 
@@ -89,7 +98,7 @@ export function ProgressPanel({ progress, test, coloured, context, latest, child
         )}
         <div data-testid="progress-change">
           <dt className="label-tag">{t('historyHome.change')}</dt>
-          <dd className="readout mt-0.5">{judged ? formatDifference(slug, judged.difference, locale, { near: baseline.score as number, units }) : '—'}</dd>
+          <dd className="readout mt-0.5">{difference ?? '—'}</dd>
           {judged?.changePercent != null && <dd className="readout text-[12px] text-ink-muted">{change}</dd>}
         </div>
         <div data-testid="progress-count">
@@ -120,9 +129,9 @@ export function ProgressPanel({ progress, test, coloured, context, latest, child
             <dt className="label-tag">{t('progress.rate')}</dt>
             {rate ? (
               <>
-                <dd className="readout mt-0.5">{t(`progress.per${rate.perDays}`, { amount: pace(rate.amount, true) })}</dd>
+                <dd className="readout mt-0.5">{t(spanned ? 'progress.perSpan' : `progress.per${rate.perDays}`, { amount: pace(rate.amount, true), days: rate.spanDays })}</dd>
                 <dd className="text-[12px] leading-relaxed text-ink-muted">
-                  {t(`progress.rateState.${rate.direction}`, { limit: rate.limit == null ? '' : pace(rate.limit, false) })} {t('progress.rateNote', { count: rate.points })}
+                  {t(`progress.rateState.${rateState}`, { limit: rate.limit == null ? '' : pace(rate.limit, false) })} {t('progress.rateNote', { count: rate.points })}
                 </dd>
               </>
             ) : (
@@ -143,6 +152,7 @@ export function ProgressPanel({ progress, test, coloured, context, latest, child
             <dt className="label-tag">{t('progress.next')}</dt>
             <dd className="mt-0.5">{next.overdueDays >= 0 ? t('retest.due', { date: formatDate(next.dueOn, locale) }) : <span className="readout">{formatDate(next.dueOn, locale)}</span>}</dd>
             <dd className="text-[12px] leading-relaxed text-ink-muted">{t(`progress.basis.${next.basis}`, { count: next.intervalDays })}</dd>
+            {next.suggestion != null && <dd className="text-[12px] leading-relaxed text-ink-muted" data-testid="progress-suggestion">{t('reminders.suggest', { days: next.suggestion })}</dd>}
           </div>
         )}
       </dl>

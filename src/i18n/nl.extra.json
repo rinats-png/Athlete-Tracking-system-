@@ -7694,9 +7694,10 @@
     "rate": "Tempo van de meetreeks",
     "per7": "{{amount}} in 7 dagen",
     "per30": "{{amount}} in 30 dagen",
+    "perSpan": "{{amount}} in {{days}} dagen",
     "rateState": {
-      "better": "Duidelijk beter: meer dan de grens van {{limit}}.",
-      "worse": "Duidelijk slechter: meer dan de grens van {{limit}}.",
+      "up": "Stijgt duidelijker dan de variatie: meer dan de grens van {{limit}}.",
+      "down": "Daalt duidelijker dan de variatie: meer dan de grens van {{limit}}.",
       "unclear": "Geen duidelijke richting: pas meer dan {{limit}} zou meer zijn dan je variatie.",
       "provisional": "Voorlopig: pas na vijf metingen op verschillende dagen en onder dezelfde omstandigheden blijkt of dit meer is dan variatie."
     },
@@ -7706,8 +7707,6 @@
     "basis": {
       "own_one": "Je ingestelde interval: {{count}} dag.",
       "own_other": "Je ingestelde interval: {{count}} dagen.",
-      "history_one": "Voorstel op basis van je eerdere intervallen: {{count}} dag.",
-      "history_other": "Voorstel op basis van je eerdere intervallen: {{count}} dagen.",
       "preset_one": "KYDON-standaard: {{count}} dag, niet uit een studie.",
       "preset_other": "KYDON-standaard: {{count}} dagen, niet uit een studie."
     },

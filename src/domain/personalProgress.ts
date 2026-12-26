@@ -1,5 +1,5 @@
 import { testTrend } from '@/domain/analytics'
-import { comparableDevice, comparableResults, dailyResults, directionOf } from '@/domain/change'
+import { comparableDevice, comparableResults, directionOf } from '@/domain/change'
 import { resultDay, shiftDay } from '@/domain/diary'
 import { isUndefinedMeasure } from '@/domain/evaluation'
 import { judgedBetween } from '@/domain/performanceAssessment'
@@ -39,7 +39,8 @@ export interface ProgressWindow {
  */
 export function windowOf(range: ProgressRange, today: string, custom: { from: string; to: string } = { from: '', to: '' }): ProgressWindow | null {
   if (range === 'all') return { from: null, to: null }
-  if (range !== 'custom') return { from: shiftDay(today, 1 - Number(range)), to: null }
+  // Feste Zeiträume enden heute: eine vordatierte Messung liegt nicht in den «letzten n Tagen».
+  if (range !== 'custom') return { from: shiftDay(today, 1 - Number(range)), to: today }
   if (custom.from && custom.to && custom.from > custom.to) return null
   return { from: custom.from || null, to: custom.to || null }
 }
@@ -62,6 +63,8 @@ export interface ProgressRate {
   limit: number | null
   direction: 'better' | 'worse' | 'unclear' | 'provisional'
   points: number
+  /** So viele Kalendertage liegen zwischen erster und letzter Messung der Geraden. */
+  spanDays: number
 }
 
 export interface NextMeasurement {
@@ -69,8 +72,10 @@ export interface NextMeasurement {
   intervalDays: number
   /** 0 = heute fällig, positiv = seit so vielen Tagen. */
   overdueDays: number
-  /** Selbst gesetzt, aus den eigenen Abständen geschätzt oder Vorgabe der App. */
-  basis: 'own' | 'history' | 'preset'
+  /** Selbst gesetzt oder Vorgabe der App. */
+  basis: 'own' | 'preset'
+  /** Abstand aus dem eigenen Verlauf, nur als Vorschlag; null, wenn es keinen anderen gibt. */
+  suggestion: number | null
 }
 
 export interface PersonalProgress {
@@ -112,21 +117,27 @@ function rateOf(shown: StoredResult[], testSlug: string): ProgressRate | null {
     limit: trend.detectablePerDay == null ? null : trend.detectablePerDay * perDays,
     direction: ({ improving: 'better', declining: 'worse', stable: 'unclear', unclear: 'provisional', insufficient: 'provisional' } as const)[trend.label],
     points: trend.points,
+    spanDays: span,
   }
 }
 
 /**
- * Wann wieder messen? Der eigene Abstand geht vor, dann der übliche Abstand
- * der eigenen Messreihe (je Tag eine Messung), sonst die Vorgabe der App. Keiner davon stammt aus
- * einer Studie; die Oberfläche nennt die Herkunft.
+ * Wann wieder messen? Derselbe Termin wie in Erinnerungen, Kalender und Push
+ * (`dueTests` mit den echten Einstellungen). Der übliche Abstand der eigenen
+ * Messreihe ändert ihn nicht, er steht nur als Vorschlag daneben. Keine der
+ * Zahlen stammt aus einer Studie; die Oberfläche nennt die Herkunft.
  */
 export function nextMeasurement(results: StoredResult[], testSlug: string, settings: ReminderSettings, asOf: Date): NextMeasurement | null {
-  const own = settings.reminderIntervalDays[testSlug] ?? null
-  const history = own == null ? suggestedIntervalDays(dailyResults(comparableResults(results, testSlug)).filter((r) => incomparableReason(r) == null), testSlug) : null
-  const effective = history == null ? settings : { ...settings, reminderIntervalDays: { ...settings.reminderIntervalDays, [testSlug]: history } }
-  const due = dueTests(results.filter((r) => r.testSlug === testSlug), effective, asOf)[0]
+  const due = dueTests(results, settings, asOf).find((d) => d.slug === testSlug)
   if (!due) return null
-  return { dueOn: due.dueOn, intervalDays: due.intervalDays, overdueDays: due.overdueDays, basis: own != null ? 'own' : history != null ? 'history' : 'preset' }
+  const suggestion = suggestedIntervalDays(results, testSlug)
+  return {
+    dueOn: due.dueOn,
+    intervalDays: due.intervalDays,
+    overdueDays: due.overdueDays,
+    basis: settings.reminderIntervalDays[testSlug] != null ? 'own' : 'preset',
+    suggestion: suggestion === due.intervalDays ? null : suggestion,
+  }
 }
 
 export function personalProgress(

@@ -7694,9 +7694,10 @@
     "rate": "Tempo der Messreihe",
     "per7": "{{amount}} in 7 Tagen",
     "per30": "{{amount}} in 30 Tagen",
+    "perSpan": "{{amount}} in {{days}} Tagen",
     "rateState": {
-      "better": "Klar besser: mehr als die Grenze von {{limit}}.",
-      "worse": "Klar schlechter: mehr als die Grenze von {{limit}}.",
+      "up": "Steigt deutlicher als die Schwankung: mehr als die Grenze von {{limit}}.",
+      "down": "Fällt deutlicher als die Schwankung: mehr als die Grenze von {{limit}}.",
       "unclear": "Keine klare Richtung: Erst mehr als {{limit}} wäre mehr als deine Schwankung.",
       "provisional": "Vorläufig: Erst ab fünf Messungen an verschiedenen Tagen und unter gleichen Bedingungen zeigt sich, ob das mehr ist als Schwankung."
     },
@@ -7706,8 +7707,6 @@
     "basis": {
       "own_one": "Dein eingestellter Abstand: {{count}} Tag.",
       "own_other": "Dein eingestellter Abstand: {{count}} Tage.",
-      "history_one": "Vorschlag aus deinen bisherigen Abständen: {{count}} Tag.",
-      "history_other": "Vorschlag aus deinen bisherigen Abständen: {{count}} Tage.",
       "preset_one": "KYDON-Vorgabe: {{count}} Tag, nicht aus einer Studie.",
       "preset_other": "KYDON-Vorgabe: {{count}} Tage, nicht aus einer Studie."
     },

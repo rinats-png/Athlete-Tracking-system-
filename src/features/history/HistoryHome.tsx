@@ -218,7 +218,7 @@ export function HistoryHome() {
         </div>
         )}
         {test && points.length > 0 && (
-          <ProgressPanel progress={progress} test={test} coloured={coloured} context={context} latest={range !== 'custom' || progress.current === comparable.at(-1)}>
+          <ProgressPanel progress={progress} test={test} coloured={coloured} context={context} latest={progress.current === comparable.at(-1)}>
             <ExcludedNote results={onDevice} comparable={comparable} className="mt-3 border-t border-line pt-2 text-[12px] text-ink-muted" />
             {device && (
               <p className="mt-3 border-t border-line pt-2 text-[12px] text-ink-muted" data-testid="history-device">

@@ -7694,9 +7694,10 @@
     "rate": "Rate of change",
     "per7": "{{amount}} in 7 days",
     "per30": "{{amount}} in 30 days",
+    "perSpan": "{{amount}} in {{days}} days",
     "rateState": {
-      "better": "Clearly better: more than the limit of {{limit}}.",
-      "worse": "Clearly worse: more than the limit of {{limit}}.",
+      "up": "Rising more clearly than the variation: more than the limit of {{limit}}.",
+      "down": "Falling more clearly than the variation: more than the limit of {{limit}}.",
       "unclear": "No clear direction: only more than {{limit}} would be more than your variation.",
       "provisional": "Preliminary: it takes five measurements on different days under the same conditions to tell whether this is more than variation."
     },
@@ -7706,8 +7707,6 @@
     "basis": {
       "own_one": "Your chosen interval: {{count}} day.",
       "own_other": "Your chosen interval: {{count}} days.",
-      "history_one": "Suggestion from your previous intervals: {{count}} day.",
-      "history_other": "Suggestion from your previous intervals: {{count}} days.",
       "preset_one": "KYDON default: {{count}} day, not from a study.",
       "preset_other": "KYDON default: {{count}} days, not from a study."
     },

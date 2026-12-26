@@ -7694,9 +7694,10 @@
     "rate": "Mätseriens takt",
     "per7": "{{amount}} på 7 dagar",
     "per30": "{{amount}} på 30 dagar",
+    "perSpan": "{{amount}} på {{days}} dagar",
     "rateState": {
-      "better": "Tydligt bättre: mer än gränsen på {{limit}}.",
-      "worse": "Tydligt sämre: mer än gränsen på {{limit}}.",
+      "up": "Stiger tydligare än variationen: mer än gränsen på {{limit}}.",
+      "down": "Sjunker tydligare än variationen: mer än gränsen på {{limit}}.",
       "unclear": "Ingen tydlig riktning: först mer än {{limit}} vore mer än din variation.",
       "provisional": "Preliminärt: först efter fem mätningar på olika dagar och under samma förhållanden syns det om detta är mer än variation."
     },
@@ -7706,8 +7707,6 @@
     "basis": {
       "own_one": "Ditt valda intervall: {{count}} dag.",
       "own_other": "Ditt valda intervall: {{count}} dagar.",
-      "history_one": "Förslag från dina tidigare intervall: {{count}} dag.",
-      "history_other": "Förslag från dina tidigare intervall: {{count}} dagar.",
       "preset_one": "KYDON:s standardvärde: {{count}} dag, inte från en studie.",
       "preset_other": "KYDON:s standardvärde: {{count}} dagar, inte från en studie."
     },

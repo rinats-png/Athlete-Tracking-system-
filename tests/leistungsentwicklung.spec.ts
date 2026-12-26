@@ -2,6 +2,8 @@ import { expect, test } from '@playwright/test'
 import { emptyData } from '../src/lib/store/schema'
 import { nextMeasurement, personalProgress, windowOf, type ProgressWindow } from '../src/domain/personalProgress'
 import { testTrend } from '../src/domain/analytics'
+import { dueTests } from '../src/domain/reminders'
+import { formatFine } from '../src/lib/resultView'
 import { NO_PERSON } from '../src/domain/performanceAssessment'
 import { DEFAULT_RETEST_DAYS } from '../src/domain/nextTest'
 import type { StoredResult } from '../src/lib/store/localStore'
@@ -26,11 +28,16 @@ const lauf = (results: StoredResult[], window: ProgressWindow = ALLES, slug = 'c
 
 test.describe('Zeitraum', () => {
   test('n Kalendertage, heute eingeschlossen; Gesamt ist offen', () => {
-    expect(windowOf('30', HEUTE)).toEqual({ from: '2026-11-27', to: null })
-    expect(windowOf('90', HEUTE)).toEqual({ from: '2026-09-28', to: null })
-    expect(windowOf('180', HEUTE)).toEqual({ from: '2026-06-30', to: null })
-    expect(windowOf('365', HEUTE)).toEqual({ from: '2025-12-27', to: null })
+    expect(windowOf('30', HEUTE)).toEqual({ from: '2026-11-27', to: HEUTE })
+    expect(windowOf('90', HEUTE)).toEqual({ from: '2026-09-28', to: HEUTE })
+    expect(windowOf('180', HEUTE)).toEqual({ from: '2026-06-30', to: HEUTE })
+    expect(windowOf('365', HEUTE)).toEqual({ from: '2025-12-27', to: HEUTE })
     expect(windowOf('all', HEUTE)).toEqual(ALLES)
+  })
+  test('eine vordatierte Messung zählt in den festen Zeiträumen nicht, in «Gesamt» schon', () => {
+    const r = [mess(2500, '2026-12-01'), mess(2600, HEUTE), mess(9000, '2026-12-27')]
+    for (const range of ['30', '90', '180', '365'] as const) expect(lauf(r, windowOf(range, HEUTE)!).current?.score).toBe(2600)
+    expect(lauf(r).current?.score).toBe(9000)
   })
   test('eigener Zeitraum: leer ist offen, Anfang nach Ende gilt nicht', () => {
     expect(windowOf('custom', HEUTE, { from: '2026-03-01', to: '' })).toEqual({ from: '2026-03-01', to: null })
@@ -146,18 +153,31 @@ test.describe('Tempo', () => {
   })
 })
 
+test.describe('Kleine Beträge', () => {
+  const fein = (slug: string, v: number, near: number) => formatFine(slug, v, 'de', { near, signed: false })?.replace(/\u00a0/g, ' ') ?? null
+  test('Stellen nach Größenordnung, nie «0,0»; unter drei Nachkommastellen null', () => {
+    expect(fein('sprint_30m', 0.004, 4.5)).toBe('0,004 s')
+    expect(fein('sprint_30m', 0.153, 4.5)).toBe('0,15 s')
+    expect(fein('cooper_12min', 0.42, 2500)).toBe('0,42 m')
+    expect(fein('cooper_12min', 60, 2500)).toBe('60 m')
+    expect(fein('sprint_30m', 0.0001, 4.5)).toBeNull()
+  })
+})
+
 test.describe('Nächste Messung', () => {
   const drei = [mess(2500, '2026-08-01'), mess(2500, '2026-10-01'), mess(2500, '2026-11-30')]
   const naechste = (r: StoredResult[], own: Record<string, number> = {}) => nextMeasurement(r, 'cooper_12min', { remindersEnabled: false, reminderIntervalDays: own }, ASOF)
-  test('eigener Abstand vor bisherigem Abstand vor Vorgabe', () => {
-    expect(naechste(drei, { cooper_12min: 28 })).toEqual({ dueOn: '2026-12-28', intervalDays: 28, overdueDays: -2, basis: 'own' })
-    // Abstände 61 und 60 Tage: Median 60,5, gerundet 61.
-    expect(naechste(drei)).toMatchObject({ dueOn: '2027-01-30', intervalDays: 61, basis: 'history' })
-    expect(naechste(drei.slice(2))).toMatchObject({ intervalDays: DEFAULT_RETEST_DAYS, basis: 'preset' })
+  test('derselbe Termin wie die Erinnerungen; der eigene Rhythmus ist nur ein Vorschlag', () => {
+    expect(naechste(drei, { cooper_12min: 28 })).toEqual({ dueOn: '2026-12-28', intervalDays: 28, overdueDays: -2, basis: 'own', suggestion: 61 })
+    // Abstände 61 und 60 Tage: Median 60,5, gerundet 61. Der Termin bleibt die Vorgabe.
+    expect(naechste(drei)).toMatchObject({ intervalDays: DEFAULT_RETEST_DAYS, basis: 'preset', suggestion: 61 })
+    expect(naechste(drei)!.dueOn).toBe(dueTests(drei, KEINE, ASOF)[0].dueOn)
+    expect(naechste(drei.slice(2))).toMatchObject({ basis: 'preset', suggestion: null })
+    expect(naechste(drei, { cooper_12min: 61 })!.suggestion).toBeNull()
     expect(naechste([])).toBeNull()
   })
   test('mehrere Messungen an einem Tag sind kein kurzer Abstand', () => {
-    expect(naechste([mess(2400, '2026-08-01'), mess(2450, '2026-08-01'), ...drei])).toMatchObject({ intervalDays: 61, basis: 'history' })
+    expect(naechste([mess(2400, '2026-08-01'), mess(2450, '2026-08-01'), ...drei])!.suggestion).toBe(61)
   })
   test('hängt nicht am Zeitraum', () => {
     const p = (w: ProgressWindow) => lauf(drei, w).next
@@ -184,7 +204,9 @@ const REIHE = () => [mess(2500, '2026-05-10'), mess(2510, '2026-06-20'), mess(24
 test.describe('Bildschirm', () => {
   test('alle Angaben, Zeitraum wechseln, eigener Zeitraum mit Fehler', async ({ page }) => {
     await page.clock.setFixedTime(ASOF)
-    await openStore(page, bestand(REIHE()))
+    const stand = bestand(REIHE())
+    stand.athletes[0].profile.reminderIntervalDays = { cooper_12min: 28 }
+    await openStore(page, stand)
     await page.goto('/verlauf/test/cooper_12min', { waitUntil: 'domcontentloaded' })
     const karte = page.getByTestId('progress-panel')
     await expect(karte.getByRole('heading', { name: 'Leistungsentwicklung' })).toBeVisible()
@@ -192,7 +214,9 @@ test.describe('Bildschirm', () => {
     await expect(karte.getByTestId('progress-change')).toContainText('+8,0')
     await expect(karte.getByTestId('history-verdict')).toHaveAttribute('data-verdict', 'improved')
     await expect(karte.getByTestId('progress-rate')).toContainText('in 30 Tagen')
-    await expect(karte.getByTestId('progress-next')).toHaveAttribute('data-basis', 'history')
+    await expect(karte.getByTestId('progress-next')).toHaveAttribute('data-basis', 'own')
+    await expect(karte.getByTestId('progress-suggestion')).toContainText('Vorschlag aus deinem Verlauf')
+    await expect(karte.getByTestId('progress-rate')).not.toContainText('Klar')
     await expect(karte).toContainText('Aus einem einzelnen Wert folgt keine höhere Trainingslast')
 
     await page.getByRole('radio', { name: '30 Tage', exact: true }).click()
@@ -212,6 +236,26 @@ test.describe('Bildschirm', () => {
     await page.getByLabel('Von').fill('2026-03-01')
     await expect(page.getByText('In diesem Zeitraum liegt keine Messung.')).toBeVisible()
     await expect(page.getByTestId('progress-last-overall')).toBeVisible()
+  })
+
+  test('klares Tempo heisst «steigt/fällt», nicht «besser/schlechter»', async ({ page }) => {
+    await page.clock.setFixedTime(ASOF)
+    const sprint = [4.9, 4.8, 4.7, 4.6, 4.5].map((v, i) => mess(v, `2026-0${i + 1}-10`, 'sprint_30m'))
+    await openStore(page, bestand(sprint))
+    await page.goto('/verlauf/test/sprint_30m', { waitUntil: 'domcontentloaded' })
+    const tempo = page.getByTestId('progress-panel').getByTestId('progress-rate')
+    await expect(tempo).toContainText('Fällt deutlicher als die Schwankung')
+    await expect(tempo).not.toContainText('Klar')
+  })
+
+  test('winziges Tempo steht über die gemessene Spanne, nicht als null', async ({ page }) => {
+    await page.clock.setFixedTime(ASOF)
+    const sprint = [4.51, 4.5, 4.5, 4.5, 4.5, 4.5].map((v, i) => mess(v, `${2024 + Math.floor(i / 2)}-0${i % 2 ? 7 : 1}-10`, 'sprint_30m'))
+    await openStore(page, bestand(sprint))
+    await page.goto('/verlauf/test/sprint_30m', { waitUntil: 'domcontentloaded' })
+    const tempo = page.getByTestId('progress-panel').getByTestId('progress-rate')
+    await expect(tempo).toContainText('in 912 Tagen')
+    await expect(tempo).not.toContainText(/(^|\s)0(,0+)?\s?s\b/)
   })
 
   for (const lang of ['de', 'en', 'fr', 'es', 'nl', 'sv', 'nb', 'da'])

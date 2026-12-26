@@ -7694,9 +7694,10 @@
     "rate": "Ritmo de cambio",
     "per7": "{{amount}} en 7 días",
     "per30": "{{amount}} en 30 días",
+    "perSpan": "{{amount}} en {{days}} días",
     "rateState": {
-      "better": "Claramente mejor: más que el límite de {{limit}}.",
-      "worse": "Claramente peor: más que el límite de {{limit}}.",
+      "up": "Sube con más claridad que la variación: más que el límite de {{limit}}.",
+      "down": "Baja con más claridad que la variación: más que el límite de {{limit}}.",
       "unclear": "Sin dirección clara: solo más de {{limit}} superaría tu variación.",
       "provisional": "Provisional: hacen falta cinco mediciones en días distintos y en las mismas condiciones para saber si es más que variación."
     },
@@ -7706,8 +7707,6 @@
     "basis": {
       "own_one": "Tu intervalo elegido: {{count}} día.",
       "own_other": "Tu intervalo elegido: {{count}} días.",
-      "history_one": "Sugerencia según tus intervalos anteriores: {{count}} día.",
-      "history_other": "Sugerencia según tus intervalos anteriores: {{count}} días.",
       "preset_one": "Valor predeterminado de KYDON: {{count}} día, no procede de un estudio.",
       "preset_other": "Valor predeterminado de KYDON: {{count}} días, no procede de un estudio."
     },
