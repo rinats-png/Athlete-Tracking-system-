@@ -5738,6 +5738,12 @@
       "take": "Continue here",
       "ended": "The workout was ended in the other window",
       "back": "To training"
+    },
+    "receipt": {
+      "local": "Saved on this device",
+      "confirmed": "Confirmed in your account",
+      "last": "Last confirmation: {{date}}",
+      "open": "View sync"
     }
   },
   "search": {

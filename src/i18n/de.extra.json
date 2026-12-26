@@ -5738,6 +5738,12 @@
       "take": "Hier weitermachen",
       "ended": "Das Training wurde im anderen Fenster beendet",
       "back": "Zum Training"
+    },
+    "receipt": {
+      "local": "Auf diesem Gerät gespeichert",
+      "confirmed": "Im Konto bestätigt",
+      "last": "Letzte Bestätigung: {{date}}",
+      "open": "Abgleich ansehen"
     }
   },
   "search": {

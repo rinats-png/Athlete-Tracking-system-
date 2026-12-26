@@ -5738,6 +5738,12 @@
       "take": "Fortsett her",
       "ended": "Økten ble avsluttet i det andre vinduet",
       "back": "Til trening"
+    },
+    "receipt": {
+      "local": "Lagret på denne enheten",
+      "confirmed": "Bekreftet på kontoen din",
+      "last": "Siste bekreftelse: {{date}}",
+      "open": "Se synkronisering"
     }
   },
   "search": {

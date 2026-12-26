@@ -5738,6 +5738,12 @@
       "take": "Hier verdergaan",
       "ended": "De training is in het andere venster beëindigd",
       "back": "Naar training"
+    },
+    "receipt": {
+      "local": "Op dit apparaat opgeslagen",
+      "confirmed": "In je account bevestigd",
+      "last": "Laatste bevestiging: {{date}}",
+      "open": "Synchronisatie bekijken"
     }
   },
   "search": {

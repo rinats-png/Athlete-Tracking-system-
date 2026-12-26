@@ -5738,6 +5738,12 @@
       "take": "Continuer ici",
       "ended": "L’entraînement a été terminé dans l’autre fenêtre",
       "back": "Vers l’entraînement"
+    },
+    "receipt": {
+      "local": "Enregistré sur cet appareil",
+      "confirmed": "Confirmé dans ton compte",
+      "last": "Dernière confirmation : {{date}}",
+      "open": "Voir la synchronisation"
     }
   },
   "search": {

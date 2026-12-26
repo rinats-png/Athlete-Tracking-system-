@@ -16,6 +16,8 @@ import { cn } from '@/lib/utils'
 import { daysToRetest } from '@/domain/trainingBlock'
 import { localDay } from '@/domain/diary'
 
+import { SaveReceipt } from './SaveReceipt'
+
 /**
  * Nach dem Speichern (Mockup «Was hat sich wirklich verändert?»).
  *
@@ -66,6 +68,7 @@ export function WorkoutSummaryScreen() {
   const day = new Date().toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short' })
   return (
     <div data-testid="workout-summary" className="pb-24">
+      {!storageBlocked && <SaveReceipt />}
       {/* Blickfang: gespeicherte Einheit als dunkle Wertkarte; die Werte stehen auf einer Achse. */}
       <div className="deep-card mt-2 p-[22px]">
         <p className="eyebrow">{/* Bei vollem Speicher steht oben «nicht sicher gespeichert»; hier dann nur der Tag. */}
