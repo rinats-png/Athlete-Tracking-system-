@@ -1083,7 +1083,12 @@
       "baselineConditions": "Valor de partida en estas condiciones"
     },
     "dataTitle": "Tus mediciones hasta ahora",
-    "coverageIn": "Tests principales · {{sport}}"
+    "coverageIn": "Tests principales · {{sport}}",
+    "running": {
+      "chip": "En curso",
+      "sub": "Tu sesión no está terminada.",
+      "alt": "También pendiente: repetir este test"
+    }
   },
   "performance": {
     "confidence": "Base de datos: {{line}}",

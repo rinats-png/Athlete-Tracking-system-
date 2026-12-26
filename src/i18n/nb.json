@@ -1083,7 +1083,12 @@
       "baselineConditions": "Utgangsverdi under disse forholdene"
     },
     "dataTitle": "Målingene dine hittil",
-    "coverageIn": "Kjernetester · {{sport}}"
+    "coverageIn": "Kjernetester · {{sport}}",
+    "running": {
+      "chip": "Pågår",
+      "sub": "Økten din er ikke avsluttet.",
+      "alt": "Også forfalt: gjenta testen"
+    }
   },
   "performance": {
     "confidence": "Datagrunnlag: {{line}}",

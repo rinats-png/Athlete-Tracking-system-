@@ -1083,7 +1083,12 @@
       "baselineConditions": "Baseline under these conditions"
     },
     "dataTitle": "Your measurements so far",
-    "coverageIn": "Core tests · {{sport}}"
+    "coverageIn": "Core tests · {{sport}}",
+    "running": {
+      "chip": "In progress",
+      "sub": "Your session is not finished.",
+      "alt": "Also due: repeat this test"
+    }
   },
   "performance": {
     "confidence": "Data basis: {{line}}",

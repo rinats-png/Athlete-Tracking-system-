@@ -1083,7 +1083,12 @@
       "baselineConditions": "Ausgangswert unter diesen Bedingungen"
     },
     "dataTitle": "Deine bisherigen Messungen",
-    "coverageIn": "Kerntests · {{sport}}"
+    "coverageIn": "Kerntests · {{sport}}",
+    "running": {
+      "chip": "Läuft gerade",
+      "sub": "Deine Einheit ist nicht abgeschlossen.",
+      "alt": "Auch fällig: Test wiederholen"
+    }
   },
   "performance": {
     "confidence": "Datenlage: {{line}}",

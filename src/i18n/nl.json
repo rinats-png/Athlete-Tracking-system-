@@ -1083,7 +1083,12 @@
       "baselineConditions": "Uitgangswaarde onder deze omstandigheden"
     },
     "dataTitle": "Je metingen tot nu toe",
-    "coverageIn": "Kerntests · {{sport}}"
+    "coverageIn": "Kerntests · {{sport}}",
+    "running": {
+      "chip": "Bezig",
+      "sub": "Je training is nog niet afgerond.",
+      "alt": "Ook aan de beurt: test herhalen"
+    }
   },
   "performance": {
     "confidence": "Databasis: {{line}}",

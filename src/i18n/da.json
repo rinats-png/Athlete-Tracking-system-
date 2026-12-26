@@ -1083,7 +1083,12 @@
       "baselineConditions": "Udgangsværdi under disse forhold"
     },
     "dataTitle": "Dine målinger indtil nu",
-    "coverageIn": "Kernetests · {{sport}}"
+    "coverageIn": "Kernetests · {{sport}}",
+    "running": {
+      "chip": "I gang",
+      "sub": "Dit pas er ikke afsluttet.",
+      "alt": "Også forfalden: gentag testen"
+    }
   },
   "performance": {
     "confidence": "Datagrundlag: {{line}}",

@@ -1083,7 +1083,12 @@
       "baselineConditions": "Utgångsvärde under dessa förhållanden"
     },
     "dataTitle": "Dina mätningar hittills",
-    "coverageIn": "Kärntester · {{sport}}"
+    "coverageIn": "Kärntester · {{sport}}",
+    "running": {
+      "chip": "Pågår",
+      "sub": "Ditt pass är inte avslutat.",
+      "alt": "Också dags: upprepa testet"
+    }
   },
   "performance": {
     "confidence": "Dataunderlag: {{line}}",
