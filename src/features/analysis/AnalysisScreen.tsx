@@ -21,7 +21,7 @@ import {
 import { coverageByDimension } from '@/domain/benchmark'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { flagsFor, largestRegression } from '@/domain/flags'
-import { useStaerken } from '@/features/shared/StaerkenListe'
+import { useStaerken } from '@/features/shared/useStaerken'
 import { buildInsights } from '@/domain/insights'
 import { adviceMode } from '@/lib/adviceMode'
 import { radarProfile } from '@/lib/scoring'

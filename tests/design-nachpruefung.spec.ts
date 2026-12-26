@@ -75,7 +75,9 @@ test('Kein Literaturwert ohne erfasste Ausführung: am Ergebnis und überall son
   await page.goto('/verlauf')
   const history = page.getByTestId('history-trend')
   await expect(history.getByTestId('history-verdict')).toHaveAttribute('data-verdict', 'noVerdict')
-  await expect(history).not.toContainText(/Literaturwert|Studie/)
+  // «Nächste Messung» sagt «KYDON-Vorgabe …, nicht aus einer Studie»: das ist keine Literaturangabe zur Schwankung.
+  await expect(history).not.toContainText(/Literaturwert|stammt aus einer Studie/)
+  await expect(history.getByTestId('history-error')).not.toContainText('Studie')
   for (const url of ['/', '/hinweise', '/fragen', '/einseiter', '/bericht', '/analyse/vergleich']) {
     await page.goto(url)
     await expect(page.locator('h1').first()).toBeVisible()

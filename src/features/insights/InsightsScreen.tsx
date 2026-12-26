@@ -9,6 +9,7 @@ import { TestValueRow } from '@/features/shared/TestRows'
 import { useLocale } from '@/features/shared/useLocale'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { dueTests } from '@/domain/reminders'
+import { resultMark } from '@/domain/resultCaveats'
 import { getTest } from '@/data/testCatalog'
 import { motivFuer } from '@/data/motive'
 import { formatResultValue } from '@/lib/resultView'
@@ -43,6 +44,7 @@ export function InsightsScreen() {
   const top = overdue[0] ?? null
   const latestOf = (slug: string) => data.results.filter((r) => r.testSlug === slug).reduce<(typeof data.results)[number] | null>((a, r) => (a == null || r.performedAt > a.performedAt ? r : a), null)
   const topResult = top ? latestOf(top.slug) : null
+  const topMark = topResult ? resultMark(topResult) : null
 
   // Einmal je Aufruf: alles, was neu angezeigt wird, gilt als gesehen.
   const marked = useRef(false)
@@ -64,7 +66,7 @@ export function InsightsScreen() {
       <ScreenHeader eyebrow={t('v17.reminders')} title={t('v17.hints')} />
 
       {top && (
-        <PhotoHero className="mb-3" motiv={motivFuer({ bewegung: top.slug, ansicht: 'held' })} chip={t('v17.dueSince', { count: top.overdueDays })} title={pick(getTest(top.slug)?.name, locale) ?? top.slug} sub={topResult ? t('v17.lastValue', { value: formatResultValue(topResult, locale, data.profile.unitSystem) }) : undefined} to={`/verlauf/erinnerungen?test=${top.slug}`} go={t('v17.planRepeat')} />
+        <PhotoHero className="mb-3" motiv={motivFuer({ bewegung: top.slug, ansicht: 'held' })} chip={t('v17.dueSince', { count: top.overdueDays })} title={pick(getTest(top.slug)?.name, locale) ?? top.slug} sub={topResult ? [t('v17.lastValue', { value: formatResultValue(topResult, locale, data.profile.unitSystem) }), topMark && t(topMark)].filter(Boolean).join(' · ') : undefined} to={`/verlauf/erinnerungen?test=${top.slug}`} go={t('v17.planRepeat')} />
       )}
       {overdue.length > 1 && (
         <RowGroup className="mb-3" title={t('v17.moreTests')}>

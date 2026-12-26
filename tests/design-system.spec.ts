@@ -389,7 +389,8 @@ test.describe('Aktionsfläche', () => {
       if ((await step.getAttribute('aria-checked')) !== 'true') await step.click()
       await expect(step).toHaveAttribute('aria-checked', 'true')
       // Wartet den Farbübergang ab.
-      await expect(step).toHaveCSS('background-color', scheme === 'light' ? 'rgb(17, 102, 64)' : 'rgb(186, 251, 135)')
+      // Entwurf 071: hell tiefgrün; dunkel der Akzent, Tiefgrün ginge dort in der Fläche unter.
+      await expect(step).toHaveCSS('background-color', scheme === 'light' ? 'rgb(16, 57, 44)' : 'rgb(186, 251, 135)')
     })
   }
 })

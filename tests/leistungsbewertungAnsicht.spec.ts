@@ -106,10 +106,11 @@ test('Kurve bei 320 px: Die Daten unter der Achse überlappen sich nicht, erstes
   await page.setViewportSize({ width: 320, height: 720 })
   await open(page, series(JUMP, [40, 41, 40, 41, 42, 41, 43, 44]))
   const dates = await page.getByTestId('development-chart').locator('svg text').evaluateAll((els) =>
-    els.filter((e) => /20\d\d/.test(e.textContent ?? '')).map((e) => ({ text: e.textContent, left: e.getBoundingClientRect().left, right: e.getBoundingClientRect().right })))
+    els.filter((e) => /^\p{L}+\.? \d\d$/u.test((e.textContent ?? '').trim())).map((e) => ({ text: e.textContent, left: e.getBoundingClientRect().left, right: e.getBoundingClientRect().right })))
   expect(dates.length).toBeGreaterThanOrEqual(2)
-  expect(dates[0].text).toBe('01. Juni 2026')
-  expect(dates.at(-1)!.text).toBe('28. Dez. 2026')
+  // Entwurf 007: Monat und Jahr statt des vollen Datums.
+  expect(dates[0].text).toBe('Juni 26')
+  expect(dates.at(-1)!.text).toBe('Dez. 26')
   for (let i = 1; i < dates.length; i++) expect(dates[i].left, dates[i].text!).toBeGreaterThan(dates[i - 1].right)
 })
 

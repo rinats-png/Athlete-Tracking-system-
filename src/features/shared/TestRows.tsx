@@ -11,6 +11,7 @@ import { OutdatedMark } from './OutdatedMark'
 import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { pick } from '@/i18n/pick'
+import { useAppData } from '@/lib/store/AppDataProvider'
 import type { StoredResult } from '@/lib/store/localStore'
 import { NEUTRAL_IMAGE } from '@/data/exerciseImages'
 import { testThumbImage } from '@/data/testImages'
@@ -43,6 +44,7 @@ export function TestThumb({ slug, category }: { slug: string; category: TestCate
 export function TestValueRow({ slug, result, to, detail, testId }: { slug: string; result?: StoredResult | null; to?: string; detail?: ReactNode; testId?: string }) {
   const locale = useLocale()
   const { t } = useTranslation()
+  const { data } = useAppData()
   const test = getTest(slug)
   if (!test) return null
   const image = testThumbImage(slug)
@@ -52,7 +54,7 @@ export function TestValueRow({ slug, result, to, detail, testId }: { slug: strin
       to={to ?? (result ? `/ergebnis/${result.id}` : `/tests/${slug}`)}
       name={pick(test.name, locale)}
       detail={<>{detail ?? (result ? formatDate(result.performedAt, locale) : t('testCard.noValue'))}{result && <OutdatedMark result={result} />}</>}
-      value={result ? <span className="readout">{formatResultValue(result, locale)}</span> : null}
+      value={result ? <span className="readout">{formatResultValue(result, locale, data.profile.unitSystem)}</span> : null}
       image={image === NEUTRAL_IMAGE ? null : image}
       icon={<Icon aria-hidden />}
       testId={testId}

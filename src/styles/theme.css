@@ -53,6 +53,9 @@
 
   /* Dunkelgrüne Wertkarte: in beiden Themes dunkel, eigene Schriftrollen. */
   --k-deep: #10392C;
+  /* Gewählte Stufe, gewählter Tag: hell tiefgrün; dunkel Akzent, weil Tiefgrün dort nicht von der Fläche zu unterscheiden ist. */
+  --k-pick: #10392C;
+  --k-pick-ink: #FFFFFF;
   --k-deep-ink: #FFFFFF;
   --k-deep-soft: #D7E6DB;
   --k-deep-accent: #BAFB87;
@@ -256,6 +259,8 @@
     --k-tone-stop: #4A2526;
     --k-tone-stop-ink: #FFD3CC;
     --k-deep: #10392C;
+    --k-pick: #BAFB87;
+    --k-pick-ink: #123827;
     --k-graphite: #0E1915;
     --k-green: #22C55E;
     --plane: var(--k-graphite);
@@ -370,6 +375,8 @@
   --k-tone-stop: #4A2526;
   --k-tone-stop-ink: #FFD3CC;
   --k-deep: #10392C;
+  --k-pick: #BAFB87;
+  --k-pick-ink: #123827;
   --k-graphite: #0E1915;
   --k-green: #22C55E;
   --plane: var(--k-graphite);

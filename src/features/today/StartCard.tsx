@@ -18,7 +18,7 @@ import { resultMark } from '@/domain/resultCaveats'
 import { incomparableReason, latestStand } from '@/domain/protocolMatch'
 import { pick } from '@/i18n/pick'
 import { BigValue } from '@/features/shared/TestHead'
-import { ruhtText } from '@/features/shared/StaerkenListe'
+import { ruhtText } from '@/features/shared/useStaerken'
 
 type Props = {
   focus: Exclude<StartFocus, { kind: 'first' | 'training' }>

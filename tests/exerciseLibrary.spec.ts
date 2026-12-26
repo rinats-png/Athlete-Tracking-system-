@@ -57,7 +57,7 @@ test.describe('Übungsbibliothek: Bildschirm', () => {
       localStorage.setItem('kydon.data.v1', JSON.stringify(d))
     })
     await page.goto('/plan/uebungen', { waitUntil: 'domcontentloaded' })
-    await page.getByRole('radio', { name: /Weitere/ }).click()
+    await page.getByRole('radio', { name: 'Eigene' }).click()
     // Zugeordnete alte Einträge stehen nur noch in der Datenbank, nicht doppelt.
     await expect(page.getByTestId('exlib-item-back_squat')).toHaveCount(0)
     await expect(page.getByTestId('exlib-item-hack_squat')).toBeVisible()
@@ -78,7 +78,7 @@ test.describe('Übungsbibliothek: Bildschirm', () => {
     await page.getByTestId('own-ex-add-s1').click()
     await expect(page.getByTestId('own-ex-s1')).toContainText('Zughaltung Ringe: 3')
     await page.goto('/plan/uebungen', { waitUntil: 'domcontentloaded' })
-    await page.getByRole('radio', { name: /Weitere/ }).click()
+    await page.getByRole('radio', { name: 'Eigene' }).click()
     await page.locator('[data-testid^="exlib-remove-"]').click()
     await expect(page.locator('[data-testid^="exlib-custom-"]')).toHaveCount(0)
   })

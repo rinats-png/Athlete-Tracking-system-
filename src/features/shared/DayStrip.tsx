@@ -33,7 +33,7 @@ export function WeekStrip({ day, today, onChange }: { day: string; today: string
           onClick={() => onChange(d)}
           className={cn(
             'min-h-11 min-w-11 flex-1 rounded-[14px] text-[13px] font-bold disabled:opacity-45',
-            d === day ? 'bg-[var(--k-deep)] text-white forced-colors:border-2' : 'bg-[var(--k-faint)] text-ink',
+            d === day ? 'bg-[var(--k-pick)] text-[var(--k-pick-ink)] forced-colors:border-2' : 'bg-[var(--k-faint)] text-ink',
           )}
         >
           {short.format(new Date(`${d}T12:00:00Z`)).replace('.', '')}

@@ -64,7 +64,7 @@ async function goneElsewhere(page: Page, server: FakeServer, id = 'bea') {
 async function choose(page: Page, name: string) {
   const open = page.locator('header button[aria-haspopup=listbox]')
   await open.click()
-  await page.locator('header').getByRole('option', { name: new RegExp(name) }).click()
+  await page.getByTestId('athlete-sheet').getByRole('option', { name: new RegExp(name) }).click()
   await expect(open).toContainText(name)
 }
 

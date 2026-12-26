@@ -123,7 +123,7 @@ test.describe(`Abnahme 1: neues Konto bis Bericht (Trainingsplan ${MODE})`, () =
     await expect(page.getByTestId('report-retests')).toContainText(deDate(day(42)))
     await expect(page.locator('a[href="/preise"]')).toHaveCount(0)
     await page.evaluate(() => { const w = window as unknown as { printed: number }; w.printed = 0; window.print = () => { w.printed++ } })
-    await page.getByRole('button', { name: DE.report.print }).click()
+    await page.getByRole('button', { name: new RegExp(DE.v17.pdf) }).click()
     expect(await page.evaluate(() => (window as unknown as { printed: number }).printed)).toBe(1)
     await page.emulateMedia({ media: 'print' })
     const pdf = await page.pdf({ path: info.outputPath('bericht.pdf') })

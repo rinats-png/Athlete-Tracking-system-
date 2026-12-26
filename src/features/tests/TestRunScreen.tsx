@@ -434,7 +434,8 @@ function TestRun({ onLeave }: { onLeave: () => void }) {
         testId="test-run-hero"
         motiv={motivFuer({ bewegung: test.slug, ansicht: 'held' })}
         motivName={pick(test.name, locale)}
-        chip={time?.total ? timeSummary(time, t) : undefined}
+        // Kurz: was ohne Zeitangabe dazukommt, steht ausgeschrieben gleich darunter.
+        chip={time?.total ? timeSummary({ ...time, own: null, extra: [] }, t) + (time.own || time.extra.length > 0 ? ' + …' : '') : undefined}
         // Ohne Geräteangabe in Klammern: sie steht in der Kennung und im Titel.
         title={t('messen.measureTitle', { test: pick(test.name, locale)?.replace(/\s*\([^)]*\)$/, '') })}
       />

@@ -293,7 +293,7 @@ for (const [name, zeile] of Object.entries(SCHREIBWEISEN)) {
 test('T9 Zweite Suche über den Syntaxbaum: heute geht kein weiterer Schreibaufruf am Tor vorbei', () => {
   const root = path.resolve(import.meta.dirname, '../src')
   const SCHREIBT = new Set(['insert', 'upsert', 'update', 'delete'])
-  const LIEST = ['my_coaches', 'envelope_public_of', 'coach_shared_checkins', 'coach_plan_moves', 'coach_plan_progress', 'push_my_athletes', 'my_coach_plan_grant', 'my_coach_status', 'is_analytics_admin', 'my_pool_owner', 'my_account_deletion', 'my_data_deleted_at']
+  const LIEST = ['my_coaches', 'envelope_public_of', 'coach_shared_checkins', 'coach_plan_moves', 'coach_plan_progress', 'push_my_athletes', 'my_coach_plan_grant', 'my_coach_status', 'is_analytics_admin', 'my_pool_owner', 'my_account_deletion', 'my_data_deleted_at', 'linked_to_coach', 'team_goal_board']
   const vorbei: string[] = []
   for (const datei of readdirSync(root, { recursive: true }).map(String).filter((f) => /\.tsx?$/.test(f))) {
     const quelle = ts.createSourceFile(datei, readFileSync(path.join(root, datei), 'utf-8'), ts.ScriptTarget.Latest, true)

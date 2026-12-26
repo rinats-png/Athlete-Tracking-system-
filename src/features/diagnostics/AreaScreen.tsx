@@ -15,6 +15,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf, reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { disciplineById } from '@/data/sportProfiles'
+import { resultMark } from '@/domain/resultCaveats'
 import { AREAS, testsForArea, type Area } from '@/domain/areas'
 import { pick } from '@/i18n/pick'
 
@@ -47,6 +48,7 @@ export function AreaScreen() {
   )
   // Hauptkarte: der zuletzt gemessene Test dieses Bereichs, sonst der erste der eigenen Sportart.
   const latest = data.results.filter((r) => all.some((test) => test.slug === r.testSlug)).sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
+  const mark = latest ? resultMark(latest) : null
   const featured = all.find((test) => test.slug === latest?.testSlug) ?? own[0] ?? all[0]
   const showOwn = scope === 'own' && own.length > 0
   const sportName = main ? pick(main.name, locale) : ''
@@ -71,7 +73,7 @@ export function AreaScreen() {
             motivName={pick(featured.name, locale)}
             chip={t(`categories.${featured.category}`)}
             title={pick(featured.name, locale)}
-            sub={latest ? `${t('testCard.lastValue')} · ${formatResultValue(latest, locale)}` : undefined}
+            sub={latest ? [t('testCard.lastValue'), formatResultValue(latest, locale, data.profile.unitSystem), mark && t(mark)].filter(Boolean).join(' · ') : undefined}
             to={`/tests/${featured.slug}/details`}
           />
         )}

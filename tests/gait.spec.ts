@@ -218,7 +218,7 @@ test.describe('Laufanalyse: Bildschirm', () => {
     })
     await openDemo(page)
     await page.goto('/training', { waitUntil: 'domcontentloaded' })
-    await page.getByTestId('training-gait-link').getByRole('link').click()
+    await page.getByTestId('training-gait-link').getByRole('link', { name: /Laufanalyse/ }).click()
     await expect(page.getByTestId('run-analysis')).toBeVisible()
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Laufanalyse')
     await expect(page.getByTestId('gait-hints')).toContainText('Hüfthöhe')

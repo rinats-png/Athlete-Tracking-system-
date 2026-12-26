@@ -214,10 +214,9 @@ test('Bildschirm: der Vorbehalt steht auf jeder Seite, die den Wert zeigt', asyn
     await expect(main).toBeVisible()
     await page.waitForLoadState('networkidle')
     const text = await main.innerText()
-    // Die Analyse zeigt den Wert gar nicht erst; die Leistung zeigt ihn in der eigenen Entwicklung, mit Vorbehalt.
-    const shown = path !== '/analyse'
-    expect.soft(/36,1/.test(text), `${path}: Wert sichtbar`).toBe(shown)
-    expect.soft(text.includes('Mit Vorbehalt, kein Vergleich'), `${path}: Vorbehalt`).toBe(shown)
+    // Seit dem Entwurf 012 nennt auch die Analyse den letzten Wert einer fälligen Messung, ebenfalls mit Vorbehalt.
+    expect.soft(/36,1/.test(text), `${path}: Wert sichtbar`).toBe(true)
+    expect.soft(text.includes('Mit Vorbehalt, kein Vergleich'), `${path}: Vorbehalt`).toBe(true)
     expect.soft(text, path).not.toContain('704')
   }
 })

@@ -114,7 +114,7 @@ test.describe('Fremder Bestand: Nebenwege am Abgleich vorbei', () => {
     await page.goto('/plan/kalender', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('foreign-store')).toBeVisible()
     // Seit der Bestand von A B nicht mehr gezeigt wird, sieht B hier auch den Plan nicht.
-    await expect(page.locator('main')).toContainText('Es gibt keinen aktiven Block')
+    await expect(page.getByTestId('cal-empty')).toContainText('Noch kein aktiver Plan')
     await page.waitForTimeout(19_000)
     expect((await storeOf(page)).athletes[0].trainingBlocks.length, 'A hat einen Plan').toBe(1)
     expect(sent.filter((s) => s.table === 'calendar_feeds').map((s) => `${s.method} ${s.query} ${s.body.includes('BEGIN:VEVENT') ? 'mit Terminen von A' : ''}`)).toEqual([])

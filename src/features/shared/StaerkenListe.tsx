@@ -1,4 +1,3 @@
-import { useMemo } from 'react'
 import type { TFunction } from 'i18next'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -7,20 +6,12 @@ import { axisLabel } from '@/data/profileAxes'
 import { centerLine, DeviationNote, standingText } from '@/features/shared/standing'
 import { heldText } from '@/features/shared/situationText'
 import { useLocale } from '@/features/shared/useLocale'
-import { staerkenProfil, type Aussage, type RuhtGrund, type StaerkenProfil } from '@/domain/staerken'
+import type { Aussage, StaerkenProfil } from '@/domain/staerken'
+import { ruhtText } from '@/features/shared/useStaerken'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { formatDate } from '@/lib/format'
 import { formatGoalValue } from '@/lib/resultView'
 import { pick } from '@/i18n/pick'
-
-export function useStaerken(): StaerkenProfil {
-  const { data, coachMaxAge } = useAppData()
-  return useMemo(() => staerkenProfil(data, new Date(), coachMaxAge), [data, coachMaxAge])
-}
-
-/** Warum etwas ruht, immer mit dem Datum der Messung. */
-export const ruhtText = (grund: RuhtGrund, performedAt: string, t: TFunction, locale: ReturnType<typeof useLocale>) =>
-  t(`profilBezug.focus.ruht_${grund}`, { date: formatDate(performedAt, locale) })
 
 /** Eine Zeile je ruhendem Hinweis: Test, was offen war, Grund und Datum. */
 export function RuhendZeile({ eintrag }: { eintrag: StaerkenProfil['ruhend'][number] }) {

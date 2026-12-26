@@ -76,7 +76,7 @@ export function CalendarScreen() {
                 aria-label={`${formatDate(d.date, locale)}: ${d.results.length} ${t('calendar.results')}, ${d.due.length} ${t('calendar.due')}`}
                 className={cn('flex min-h-11 flex-col items-center justify-center gap-0.5 text-[13px]', !d.inMonth && 'invisible', d.date === todayKey && 'font-bold')}
               >
-                <span className={cn('readout grid min-h-7 min-w-7 place-items-center rounded-pill px-1', selectedDay === d.date && 'bg-[var(--k-deep)] text-white forced-colors:border')}>{Number(d.date.slice(8))}</span>
+                <span className={cn('readout grid min-h-7 min-w-7 place-items-center rounded-pill px-1', selectedDay === d.date && 'bg-[var(--k-pick)] text-[var(--k-pick-ink)] forced-colors:border')}>{Number(d.date.slice(8))}</span>
                 <span className="flex h-1.5 gap-0.5">
                   {d.results.length > 0 && <span className="size-1.5 rounded-full bg-[var(--series-1)]" aria-hidden />}
                   {d.due.length > 0 && <span className="size-1.5 rounded-full bg-warning" aria-hidden />}

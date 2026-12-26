@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -38,7 +39,7 @@ export function TeamGoalsScreen() {
   const [boards, setBoards] = useState<Record<string, BoardRow[]>>({})
   const [failed, setFailed] = useState(false)
   const [name, setName] = useState('')
-  const [target, setTarget] = useState(3)
+  const [target, setTarget] = useState<number | null>(3)
   const [names, setNames] = useState<Record<string, string>>({})
   /** Das Ziel, dessen Löschen gerade bestätigt werden soll. */
   const [deleting, setDeleting] = useState<string | null>(null)
@@ -159,10 +160,10 @@ export function TeamGoalsScreen() {
       {role === 'coach' && (
         <Panel data-testid="team-goal-new">
           <PanelHeader title={t('teamGoals.new')} />
-          <form className="space-y-3 px-4 pb-4" onSubmit={(e) => { e.preventDefault(); if (name.trim()) void act(createTeamGoal(name.trim(), target)).then(() => setName('')) }}>
+          <form className="space-y-3 px-4 pb-4" onSubmit={(e) => { e.preventDefault(); if (name.trim() && target != null) void act(createTeamGoal(name.trim(), target)).then(() => setName('')) }}>
             <label className="block text-[13px]">{t('teamGoals.name')}<input className={inputClass} maxLength={60} value={name} onChange={(e) => setName(e.target.value)} data-testid="team-goal-new-name" /></label>
-            <label className="block text-[13px]">{t('teamGoals.perWeek')}<input className={inputClass} type="number" min={1} max={14} value={target} onChange={(e) => setTarget(Math.min(14, Math.max(1, Math.round(Number(e.target.value) || 1))))} data-testid="team-goal-new-target" /></label>
-            <Button type="submit" variant="primary" size="sm" disabled={!name.trim()} data-testid="team-goal-create">{t('teamGoals.create')}</Button>
+            <label className="block text-[13px]">{t('teamGoals.perWeek')}<CheckedNumberInput className={inputClass} whole strict required min={1} max={14} value={target} onValue={setTarget} data-testid="team-goal-new-target" /></label>
+            <Button type="submit" variant="primary" size="sm" disabled={!name.trim() || target == null} data-testid="team-goal-create">{t('teamGoals.create')}</Button>
           </form>
         </Panel>
       )}

@@ -84,7 +84,7 @@ test.describe('Ermüdungsresistenz aus Tests (E13)', () => {
     await expect(page.getByTestId('durability')).toContainText('Die Zahl kommt aus Tests')
     // Der Hinweis führt in den Test.
     await page.getByTestId('durability').getByRole('link', { name: 'Ermüdungszirkel 4 × 30 s' }).click()
-    await expect(page.getByRole('heading', { name: 'Ermüdungszirkel 4 × 30 s' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'Ermüdungszirkel 4 × 30 s' })).toBeVisible()
     // Pflichtfelder: ohne Satz 4 geht nichts durch.
     await page.getByLabel(/Satz 1/).fill('30')
     await expect(page.getByRole('button', { name: 'Ergebnis speichern' })).toBeDisabled()

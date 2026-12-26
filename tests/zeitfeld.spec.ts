@@ -191,6 +191,7 @@ test.describe('S-12 Unlesbares wird am Feld gemeldet, nicht verworfen', () => {
 test('Gramm in der Lebensmittelsuche: 37,5 bleibt 37,5 und wird nicht 375', async ({ page }) => {
   await openGuest(page)
   await page.goto('/ernaehrung', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Mahlzeit eintragen' }).click()
   await page.getByRole('button', { name: '+ Frühstück' }).click()
   await page.getByLabel('Lebensmittel suchen').fill('hafer')
   await page.getByRole('option', { name: /Haferflocken \(zart\)/ }).click()

@@ -44,7 +44,8 @@ export function MotivImage({ motiv, name, className, lazy = true, decorative = f
   if (motiv.art === 'platzhalter') return null
   const cutout = motiv.art === 'freisteller'
   // Der Freisteller nennt die Übung; ohne Namen bliebe ein leerer Satz, dann ist er Schmuck.
-  const alt = decorative || !motiv.altKey || (motiv.altKey === 'motiv.uebung' && !name) ? '' : t(motiv.altKey, { name })
+  // Die Texte stehen im Zusatzteil des Wörterbuchs: bis er da ist, gilt der Name, nie der Schlüssel.
+  const alt = decorative || !motiv.altKey || (motiv.altKey === 'motiv.uebung' && !name) ? '' : t(motiv.altKey, { name, defaultValue: name ?? '' })
   return (
     <img
       src={motiv.src}

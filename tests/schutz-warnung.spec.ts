@@ -161,7 +161,7 @@ test('Blockansicht: Hinweis und Schild je Übung', async ({ page }) => {
 test('Meine Übungen: Schild an alten Katalogeinträgen', async ({ page }) => {
   await openGuest(page)
   await page.goto('/plan/uebungen', { waitUntil: 'domcontentloaded' })
-  await page.getByText('Weitere & eigene', { exact: true }).click()
+  await page.getByRole('radio', { name: 'Eigene' }).click()
   await expect(page.getByTestId('exlib-item-treadmill')).toContainText('Sturzgefahr')
   await expect(page.getByTestId('exlib-item-glute_bridge')).toContainText('Schwangerschaft')
   await expect(page.getByTestId('exlib-list').getByTestId('safety-note')).toContainText('Bei Schwangerschaft')

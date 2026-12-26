@@ -7,7 +7,7 @@ import { openPlan } from '@/domain/selfMadePlan'
 import { empfohlenerTest, startFocus } from '@/domain/startFocus'
 import { catchUpOccurrences, occurrences, openOccurrencesOn } from '@/domain/blockDays'
 import { ratingContextOf, reminderSettingsOf } from '@/features/shared/profileContext'
-import { useStaerken } from '@/features/shared/StaerkenListe'
+import { useStaerken } from '@/features/shared/useStaerken'
 import { useAppData } from '@/lib/store/AppDataProvider'
 
 /**

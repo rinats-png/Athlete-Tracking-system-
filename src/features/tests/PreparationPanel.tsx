@@ -162,12 +162,12 @@ export function PreparationPanel({ test, measuredOn, part, inGuide = false, rows
 }
 
 /** «Etwa 10–15 min + deine Zeit über die Strecke», darunter die Teile der Summe. */
-function TimeLines({ time }: { time: TimeNeeded }) {
+function TimeLines({ time, sumShown = false }: { time: TimeNeeded; /** Die Summe steht schon daneben. */ sumShown?: boolean }) {
   const { t } = useTranslation()
   const parts = time.parts.map(({ key, span }) => t(`prep.time.part.${key}`, { time: showSpan(span, t) }))
   return (
     <>
-      <span className="block">{timeSummary(time, t)}</span>
+      {!sumShown && <span className="block">{timeSummary(time, t)}</span>}
       {time.noWarmup && <span className="block">{t('prep.time.noWarmup')}</span>}
       {parts.length > 0 && <span className="block text-[12px]">{parts.join(' · ')}</span>}
       <span className="block text-[12px] text-ink-muted">{t('prep.time.note')}</span>
@@ -186,7 +186,7 @@ function TimeFold({ time }: { time: TimeNeeded }) {
         <ChevronRight size={18} aria-hidden className="absolute top-1/2 right-0 -translate-y-1/2 text-ink-muted group-open:top-5 group-open:rotate-90" />
       </summary>
       <div className="mt-1.5">
-        <TimeLines time={time} />
+        <TimeLines time={time} sumShown={kurz.length === 0} />
       </div>
     </details>
   )

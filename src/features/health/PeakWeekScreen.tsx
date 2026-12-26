@@ -199,7 +199,7 @@ function MonthView({ today, events }: { today: string; events: string[] }) {
           const event = events.includes(iso)
           return (
             <li key={iso} className="grid min-h-10 place-items-center" style={i === 0 ? { gridColumnStart: lead + 1 } : undefined} aria-current={iso === today ? 'date' : undefined}>
-              <span aria-hidden className={cn('grid min-w-8 place-items-center rounded-pill py-1', iso === today && 'bg-[var(--k-deep)] font-bold text-white', event && 'border-2 border-accent font-bold')}>{i + 1}</span>
+              <span aria-hidden className={cn('grid min-w-8 place-items-center rounded-pill py-1', iso === today && 'bg-[var(--k-pick)] font-bold text-[var(--k-pick-ink)]', event && 'border-2 border-accent font-bold')}>{i + 1}</span>
               <span className="sr-only">{full.format(date)}{event ? `, ${t('v17.competition')}` : ''}</span>
             </li>
           )

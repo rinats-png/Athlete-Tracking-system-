@@ -35,17 +35,17 @@ test.describe('Sportmodul (E14)', () => {
     await page.getByRole('link', { name: /Die Zahlen deiner Sportart/ }).click()
     const panel = page.getByTestId('sport-module')
     await expect(panel).toBeVisible()
-    await expect(panel).toContainText(/(?<![0-9])0 von \d+ gemessen/)
+    await expect(panel.getByText(/^0 von \d+ gemessen$/)).toBeVisible()
     expect(await panel.innerText()).not.toMatch(/avg_power_w|watts_per_kg|_w\b/)
     await expect(page.getByTestId('sport-module-scope')).toContainText('sagt diese App nicht')
 
     await messen(page, 'cooper_12min', [3000])
     await ueberMehr(page, 'Analyse')
     await page.getByRole('link', { name: /Die Zahlen deiner Sportart/ }).click()
-    await expect(page.getByTestId('sport-module')).not.toContainText(/(?<![0-9])0 von \d+ gemessen/)
+    await expect(page.getByTestId('sport-module').getByText(/^[1-9]\d* von \d+ gemessen$/)).toBeVisible()
 
     await page.reload({ waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('sport-module')).not.toContainText(/(?<![0-9])0 von \d+ gemessen/)
+    await expect(page.getByTestId('sport-module').getByText(/^[1-9]\d* von \d+ gemessen$/)).toBeVisible()
   })
 })
 
@@ -112,12 +112,14 @@ test.describe('Energiebedarf und Mahlzeiten (N03)', () => {
     expect((await bestand(page)).athletes[0].nutrition.pal).toBe(1.725)
 
     // Abbruch: das Auswahlfenster schliessen legt nichts an.
+    await page.getByRole('button', { name: 'Mahlzeit eintragen' }).click()
     await page.getByRole('button', { name: '+ Frühstück' }).click()
     await page.getByRole('button', { name: 'Schliessen' }).click()
     await expect(page.getByTestId('meal-breakfast')).toHaveCount(0)
     expect((await bestand(page)).athletes[0].meals ?? []).toHaveLength(0)
 
     // Ungültige Menge: 0 g wird nicht übernommen.
+    await page.getByRole('button', { name: 'Mahlzeit eintragen' }).click()
     await page.getByRole('button', { name: '+ Frühstück' }).click()
     await page.getByLabel('Lebensmittel suchen').fill('hafer')
     await page.getByRole('option', { name: /Haferflocken \(zart\)/ }).click()
@@ -130,6 +132,7 @@ test.describe('Energiebedarf und Mahlzeiten (N03)', () => {
     await page.getByRole('button', { name: 'Übernehmen' }).click()
     await expect(page.getByTestId('meal-breakfast')).toContainText('80 g · 298 kcal')
     await page.reload({ waitUntil: 'domcontentloaded' })
+    await page.getByTestId('meal-breakfast-toggle').click()
     await expect(page.getByTestId('meal-breakfast')).toContainText('Haferflocken (zart)')
     await page.getByRole('button', { name: /Entfernen: Haferflocken/ }).click()
     await expect(page.getByTestId('meal-breakfast')).toHaveCount(0)

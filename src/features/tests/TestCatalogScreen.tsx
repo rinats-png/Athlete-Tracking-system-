@@ -10,6 +10,7 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { TEST_CATALOG, getTest, type TestDefinition } from '@/data/testCatalog'
 import { disciplineById, coreSlugs, optionalSlugs } from '@/data/sportProfiles'
 import { formatResultValue } from '@/lib/resultView'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { useRationale } from '@/features/shared/useRationale'
 import { provenanceOf } from '@/data/documentCoverage'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -219,6 +220,7 @@ export function TestCatalogScreen() {
             <span className={`mt-0.5 block text-[12px] leading-snug ${last ? 'font-semibold text-accent-text' : 'text-ink-muted'}`}>
               {last ? t('tests.lastRun', { date: formatDate(last, locale) }) : t('tests.neverRun')}
             </span>
+            {stand && <OutdatedMark result={stand} />}
             {missing.length > 0 && (
               <span className="mt-0.5 block text-[12px] text-ink-muted">
                 {t('tests.equipmentMissing', {
@@ -231,7 +233,7 @@ export function TestCatalogScreen() {
               </span>
             )}
           </span>
-          {stand && <span className="readout max-w-[40%] shrink-0 text-right text-[14px] font-[690] text-ink">{formatResultValue(stand, locale)}</span>}
+          {stand && <span className="readout max-w-[40%] shrink-0 text-right text-[14px] font-[690] text-ink">{formatResultValue(stand, locale, data.profile.unitSystem)}</span>}
         </Link>
         {/* Der Weg zur Detailseite liegt neben dem Weg zur Messung und nicht
             dahinter: wer wissen will, wie ein Test geht, will ihn nicht schon

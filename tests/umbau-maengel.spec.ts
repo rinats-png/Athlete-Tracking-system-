@@ -56,6 +56,7 @@ test.describe('M2: leeres Messdatum', () => {
     await openGuest(page)
     for (const path of ['/beobachtung', '/diagnostik/neu']) {
       await page.goto(path, { waitUntil: 'domcontentloaded' })
+      if (path === '/beobachtung') await page.getByText('Datum · Gerät · Notiz').click()
       await page.locator('input[type="date"]').first().fill('')
       await expect(page.getByText('Bitte ein gültiges Datum eintragen'), path).toBeVisible()
     }

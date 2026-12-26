@@ -9,7 +9,6 @@ import { sessionName } from '@/features/plan/planText'
 import { planMode } from '@/domain/planMode'
 import { occurrences, shownBlock } from '@/domain/blockDays'
 import { lockedPlan } from '@/domain/selfMadePlan'
-import { PlanLockedNotice } from '@/features/plan/PlanLockedNotice'
 import { sessionThumbImage } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -20,10 +19,9 @@ import { StartCard } from './StartCard'
 import { openGoal, type StartFocus } from '@/domain/startFocus'
 import { useStartFocus } from './useEmpfohlen'
 import type { StoredResult } from '@/lib/store/localStore'
-import { CheckInPanel } from './CheckInPanel'
 import { useActiveWorkout } from '@/lib/activeWorkout'
 import { athleteToday, recentChanges } from '@/domain/performanceView'
-import { ruhtText, useStaerken } from '@/features/shared/StaerkenListe'
+import { ruhtText, useStaerken } from '@/features/shared/useStaerken'
 import { basisGaps } from '@/features/shared/basisLine'
 import { axisLabel } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
@@ -38,7 +36,10 @@ import { TodayFocus, TodayWeek } from './TodayHero'
 // Das Kennzeichen «fachlich noch nicht geprüft» samt Regelregister wird
 // nachgeladen — «Heute» liegt im Startpaket (Grenze 1100 KB).
 const ReviewChip = lazy(() => import('@/features/plan/ReviewMark').then((m) => ({ default: m.ReviewChip })))
-// Die vier Schnellstarts ebenso; der Platzhalter hält ihre Höhe, damit nichts springt.
+// Nur für einen gesperrten Plan nötig.
+const PlanLockedNotice = lazy(() => import('@/features/plan/PlanLockedNotice').then((m) => ({ default: m.PlanLockedNotice })))
+// Check-in und die vier Schnellstarts ebenso; die Platzhalter halten ihre Höhe, damit nichts springt.
+const CheckInPanel = lazy(() => import('./CheckInPanel').then((m) => ({ default: m.CheckInPanel })))
 const QuickStarts = lazy(() => import('./QuickStarts'))
 // Der erste Besuch braucht Anleitungsangaben (Zeitbedarf): nachgeladen; deren Texte folgen, sobald da.
 const FirstVisit = lazy(() => import('./FirstVisit'))
@@ -162,7 +163,7 @@ function TodayWithData({ today, focus, plan, block, locked, day, running }: {
           {running ?? (trainingIsHero ? (
             <div data-testid="today-measure" data-state="training">
               <div data-testid="today-session">
-                {locked && <PlanLockedNotice block={locked} />}
+                {locked && <Suspense fallback={null}><PlanLockedNotice block={locked} /></Suspense>}
                 <SportHero
                   testId="today-start"
                   goTestId="today-go"
@@ -211,7 +212,7 @@ function TodayWithData({ today, focus, plan, block, locked, day, running }: {
 
           {!running && !trainingIsHero && (
             <div data-testid="today-session">
-              {locked && <PlanLockedNotice block={locked} />}
+              {locked && <Suspense fallback={null}><PlanLockedNotice block={locked} /></Suspense>}
               {open ? (
                 <TodayFocus
                   testId="today-start"
@@ -317,7 +318,7 @@ function TodayWithData({ today, focus, plan, block, locked, day, running }: {
             </Disclosure>
           </RowGroup>
 
-          <CheckInPanel />
+          <Suspense fallback={<div className="h-[72px]" aria-hidden />}><CheckInPanel /></Suspense>
 
           <Suspense fallback={quickFallback('')}>
             <QuickStarts />

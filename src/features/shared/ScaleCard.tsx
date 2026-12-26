@@ -38,7 +38,7 @@ export function ScaleCard({ label, value, onChange, onPick, lowLabel, highLabel,
               aria-pressed={onPick ? on : undefined}
               aria-label={`${label}: ${step}`}
               onClick={() => (onPick ? onPick(step) : onChange?.(on ? null : step))}
-              className={cn('min-h-11 rounded-[13px] text-[13px] font-bold tabular-nums', on ? 'bg-[var(--k-deep)] text-white forced-colors:border-2' : 'bg-[var(--k-faint)] text-ink')}
+              className={cn('min-h-11 rounded-[13px] text-[13px] font-bold tabular-nums', on ? 'bg-[var(--k-pick)] text-[var(--k-pick-ink)] forced-colors:border-2' : 'bg-[var(--k-faint)] text-ink')}
             >
               {step}
             </button>

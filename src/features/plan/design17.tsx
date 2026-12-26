@@ -129,9 +129,9 @@ export function NoBlockCalendar() {
       <ScreenHeader eyebrow={t('tr17.train')} title={t('cal.title')} />
       <Panel className="px-3 pt-2 pb-4">
         <div className="flex items-center justify-between">
-          <button type="button" className={arrow} onClick={() => shift(-1)} aria-label={t('tr17.fewer')}><ChevronLeft size={18} aria-hidden /></button>
+          <button type="button" className={arrow} onClick={() => shift(-1)} aria-label={t('cal.prevMonth')}><ChevronLeft size={18} aria-hidden /></button>
           <h2 className="k-h3">{first.toLocaleDateString(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' })}</h2>
-          <button type="button" className={arrow} onClick={() => shift(1)} aria-label={t('tr17.more')}><ChevronRight size={18} aria-hidden /></button>
+          <button type="button" className={arrow} onClick={() => shift(1)} aria-label={t('cal.nextMonth')}><ChevronRight size={18} aria-hidden /></button>
         </div>
         <ol className="grid grid-cols-7 gap-y-1.5 text-center text-[13px]">
           {[1, 2, 3, 4, 5, 6, 7].map((d) => <li key={d} className="k-small" aria-hidden>{t(`plan.day.${d}`)}</li>)}

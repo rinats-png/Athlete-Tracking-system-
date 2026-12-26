@@ -62,7 +62,7 @@ for (const wo of ['im selben', 'in einem zweiten'] as const) {
     if (at !== page) {
       const pick = page.locator('header button[aria-haspopup=listbox]')
       await pick.click()
-      await page.locator('header').getByRole('option', { name: /Bea/ }).click()
+      await page.getByTestId('athlete-sheet').getByRole('option', { name: /Bea/ }).click()
       await expect(pick).toContainText('Bea')
     }
     await rename()

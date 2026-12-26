@@ -205,7 +205,7 @@ export function TrainingScreen() {
               <>
               <label className="flex items-center gap-3 px-4 py-2 text-[13px] text-ink-secondary">
                 {t('training.best.reps')}
-                <select value={reps} onChange={(e) => setReps(Number(e.target.value))} data-testid="best-reps" className="min-h-11 rounded-[10px] border border-line bg-surface px-3 text-[16px] text-ink">
+                <select value={reps} onChange={(e) => setReps(Number(e.target.value))} data-testid="best-reps" className="min-h-11 min-w-0 rounded-[10px] border border-line bg-surface px-3 text-[16px] text-ink">
                   {[1, 2, 3, 4, 5, 6, 8, 10, 12, 15].map((n) => <option key={n} value={n}>{n}</option>)}
                 </select>
               </label>

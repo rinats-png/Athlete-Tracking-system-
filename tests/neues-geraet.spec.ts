@@ -27,7 +27,7 @@ const save = (page: Page) => page.getByRole('button', { name: 'Ergebnis speicher
 const chosen = (page: Page) => page.locator('header button[aria-haspopup=listbox]')
 async function choose(page: Page, name: string) {
   await chosen(page).click()
-  await page.locator('header').getByRole('option', { name: new RegExp(name) }).click()
+  await page.getByTestId('athlete-sheet').getByRole('option', { name: new RegExp(name) }).click()
   await expect(chosen(page)).toContainText(name)
 }
 

@@ -19,6 +19,9 @@ Die Zeilen zu «Einspielen» und «Freigabe der Sofortkorrektur» weiter unten s
 - Wissenschaft 2.2, Etappe 1 erledigt (`cloud/wissen22`, `docs/forschung/INTEGRATION-22.md`): zwei Fehler behoben (Grund bei «Divers»; Startvorschlag ohne Alter). Offen beim Betreiber: Zeittakt der SWFT-Anleitung (Puppenstudie, App verlangt Partner), Cindy-Hauptwert ohne Teilrunde, Serverdefinition `lactate_ramp`.
 - Wissenschaft 2.2, Etappe 2 umgesetzt (`cloud/wissen22`): Leistungsentwicklung im Verlauf mit Zeitraum, Tempo und nächster Messung. Befunde behoben und nachgeprüft (854c9649a). Nicht abgenommen; Durchsicht der Übersetzungen offen.
 - Design 17B Gruppen 1–4 in `cloud/integration` eingeführt (`cloud/design-17b-gesamt`, 9c149d04b), Funktionen der Integration behalten. **Nicht abgenommen.** Die Vermerke «Stand 25.12. — Design 17B» unten gelten weiter (Fotos, Designabnahme, Zeitraumwahl). Stand je Ansicht: [design/ANSICHTEN-106.md](design/ANSICHTEN-106.md).
+- Bei der Zusammenführung behobene Produktfehler: Bildtexte zeigten bis zum Nachladen der Sprachdatei den Schlüssel; Hinweis «frühere Anleitung» fehlte an Werten auf «Messen» und in den Bildkarten der Analyse; gewählte Stufe und gewählter Tag waren im dunklen Modus nicht zu erkennen (Farbe dort aus dem Akzent abgeleitet, der Entwurf zeigt nur hell); Monatstasten im leeren Plankalender hiessen «Weniger»/«Mehr»; Gesamtdauer stand auf der Testseite doppelt; Teamziel-Feld liess «2,5» still verschwinden.
+- Startpaket: 1493 von 1500 KB. Check-in, Planhinweis und Listen kommen auf «Heute» nachgeladen; für weiteren Ausbau ist kaum Luft. Grenze anheben oder weiter auslagern: Betreiber.
+- Übungsbibliothek: Der Reiter heisst nach Entwurf «Eigene», enthält aber auch die weiteren alten Katalogübungen (vorher «Weitere & eigene»). Benennung: Betreiber.
 
 
 Bericht: [sprint/berichte/2026-12-25_1900.md](sprint/berichte/2026-12-25_1900.md).
@@ -144,7 +147,7 @@ Bericht: [sprint/berichte/2026-12-25_1300.md](sprint/berichte/2026-12-25_1300.md
 - Hitzehinweis: auf dem ausgelieferten Stand fehlt der allgemeine Hinweis für hitzeempfindliche Tests ganz (Betreiber).
 - Erste Funktionsgruppe «Testtermine» (004, 009, 010) nach Entwurf gebaut. a11y-axe lief dafür nicht (Laufzeit). Nächste: 003, 005, 006, 008, 011, 012, 079; der Rohbau `cloud/design-diagnostik-2` weicht vom Entwurf ab und ist nicht übernommen.
 - 003: Der Entwurf zeigt schlanke Zeilen; bestehende Prüffälle verlangen Testkarten mit Status und Startknopf. Vor dem Umbau zu entscheiden.
-- Zwei Prüffälle scheitern schon am Stand davor: `leistungsbewertungAnsicht` (Kurve bei 320 px), `playerTools` (2-für-2-Hinweis).
+- Die zwei am Designzweig gescheiterten Prüffälle sind geklärt: `playerTools` hing am Wochentag des Prüftags (Prüffall, in der Integration schon behoben), `leistungsbewertungAnsicht` suchte volle Daten statt Monat und Jahr (Entwurf 007).
 
 ## Stand 24.12., 19:00
 

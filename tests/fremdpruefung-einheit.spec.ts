@@ -51,7 +51,7 @@ async function goneElsewhere(page: Page, server: FakeServer) {
 async function choose(page: Page, name: string) {
   const open = page.locator('header button[aria-haspopup=listbox]')
   await open.click()
-  await page.locator('header').getByRole('option', { name: new RegExp(name) }).click()
+  await page.getByTestId('athlete-sheet').getByRole('option', { name: new RegExp(name) }).click()
   await expect(open).toContainText(name)
 }
 async function clock(page: Page) {
@@ -170,7 +170,7 @@ test('B7 eine Datei ist auf dem frischen Gerät gewählt, Bea kommt an, dann wir
   await expect.poll(() => ids(page), { timeout: 20_000 }).toEqual(['bea'])
   void server
   await page.locator('header button[aria-haspopup=listbox]').click()
-  await page.locator('header').getByRole('button', { name: /Athlet.*(anlegen|hinzu)|hinzufügen/i }).click()
+  await page.getByTestId('athlete-sheet').getByRole('button', { name: /Athlet.*(anlegen|hinzu)|hinzufügen/i }).click()
   await expect.poll(async () => (await ids(page)).length).toBe(2)
   await page.waitForTimeout(500)
   await page.evaluate(() => (window as unknown as { weiter: () => void }).weiter())
