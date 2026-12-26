@@ -3037,7 +3037,10 @@
       "period": "{{n}} séances du {{from}} au {{to}}",
       "noHr": "{{n}} séances sans fréquence cardiaque — ce qui manque reste manquant, rien n'est complété.",
       "skipped": "{{n}} lignes sans date lisible ignorées.",
-      "apply": "Importer"
+      "apply": "Importer",
+      "similar_one": "{{count}} séance ressemble à une séance existante. Décoche-la si c'est un doublon ; rien n'est supprimé.",
+      "similar_other": "{{count}} séances ressemblent à des séances existantes. Décoche les doublons ; rien n'est supprimé.",
+      "similarLine": "{{day}} : {{name}} – proche de {{other}}"
     },
     "addedNone": "Rien de nouveau : toutes les séances étaient déjà là.",
     "stored": {
@@ -3090,7 +3093,8 @@
       "unreadable": "Ce fichier n'a pas pu être lu : aucune activité avec une date lisible.",
       "fileFailed": "{{name}} : {{reason}}",
       "moreFailed_one": "… et {{count}} autre fichier",
-      "moreFailed_other": "… et {{count}} autres fichiers"
+      "moreFailed_other": "… et {{count}} autres fichiers",
+      "retry": "Choisir à nouveau le fichier"
     },
     "added_one": "1 nouvelle séance importée.",
     "added_other": "{{count}} nouvelles séances importées.",

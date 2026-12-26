@@ -3037,7 +3037,10 @@
       "period": "{{n}} træninger fra {{from}} til {{to}}",
       "noHr": "{{n}} træninger uden puls — det, der mangler, forbliver manglende, intet udfyldes.",
       "skipped": "{{n}} rækker uden læsbar dato sprunget over.",
-      "apply": "Importer"
+      "apply": "Importer",
+      "similar_one": "{{count}} pas ligner et, du allerede har. Fjern fluebenet, hvis det er en dublet; intet slettes.",
+      "similar_other": "{{count}} pas ligner nogle, du allerede har. Fjern fluebenet ved dubletter; intet slettes.",
+      "similarLine": "{{day}}: {{name}} – ligner {{other}}"
     },
     "addedNone": "Intet nyt: alle træninger var der allerede.",
     "stored": {
@@ -3090,7 +3093,8 @@
       "unreadable": "Filen kunne ikke læses: fandt ingen aktiviteter med læsbar dato.",
       "fileFailed": "{{name}}: {{reason}}",
       "moreFailed_one": "… og {{count}} fil mere",
-      "moreFailed_other": "… og {{count}} filer mere"
+      "moreFailed_other": "… og {{count}} filer mere",
+      "retry": "Vælg filen igen"
     },
     "added_one": "1 ny træning importeret.",
     "added_other": "{{count}} nye træninger importeret.",

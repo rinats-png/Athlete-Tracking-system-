@@ -3037,7 +3037,10 @@
       "period": "{{n}} sessions from {{from}} to {{to}}",
       "noHr": "{{n}} sessions without heart rate — missing stays missing, nothing is filled in.",
       "skipped": "{{n}} rows without a readable date skipped.",
-      "apply": "Import"
+      "apply": "Import",
+      "similar_one": "{{count}} session looks like one you already have. Untick it if it is a duplicate; nothing gets deleted.",
+      "similar_other": "{{count}} sessions look like ones you already have. Untick duplicates; nothing gets deleted.",
+      "similarLine": "{{day}}: {{name}} – similar to {{other}}"
     },
     "addedNone": "Nothing new: all sessions were already there.",
     "stored": {
@@ -3090,7 +3093,8 @@
       "unreadable": "This file could not be read: no activities with a readable date found.",
       "fileFailed": "{{name}}: {{reason}}",
       "moreFailed_one": "… and {{count}} more file",
-      "moreFailed_other": "… and {{count}} more files"
+      "moreFailed_other": "… and {{count}} more files",
+      "retry": "Choose the file again"
     },
     "added_one": "1 new session imported.",
     "added_other": "{{count}} new sessions imported.",

@@ -3037,7 +3037,10 @@
       "period": "{{n}} økter fra {{from}} til {{to}}",
       "noHr": "{{n}} økter uten puls — det som mangler forblir manglende, ingenting fylles inn.",
       "skipped": "{{n}} rader uten lesbar dato hoppet over.",
-      "apply": "Importer"
+      "apply": "Importer",
+      "similar_one": "{{count}} økt ligner en du allerede har. Fjern haken hvis den er en kopi; ingenting slettes.",
+      "similar_other": "{{count}} økter ligner noen du allerede har. Fjern haken for kopier; ingenting slettes.",
+      "similarLine": "{{day}}: {{name}} – ligner {{other}}"
     },
     "addedNone": "Ingenting nytt: alle øktene fantes fra før.",
     "stored": {
@@ -3090,7 +3093,8 @@
       "unreadable": "Filen kunne ikke leses: fant ingen aktiviteter med lesbar dato.",
       "fileFailed": "{{name}}: {{reason}}",
       "moreFailed_one": "… og {{count}} fil til",
-      "moreFailed_other": "… og {{count}} filer til"
+      "moreFailed_other": "… og {{count}} filer til",
+      "retry": "Velg filen på nytt"
     },
     "added_one": "1 ny økt importert.",
     "added_other": "{{count}} nye økter importert.",

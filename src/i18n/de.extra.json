@@ -3037,7 +3037,10 @@
       "period": "{{n}} Einheiten vom {{from}} bis {{to}}",
       "noHr": "{{n}} Einheiten ohne Puls — fehlend heißt fehlend, es wird nichts ergänzt.",
       "skipped": "{{n}} Zeilen ohne lesbares Datum übersprungen.",
-      "apply": "Übernehmen"
+      "apply": "Übernehmen",
+      "similar_one": "{{count}} Einheit sieht wie eine bereits vorhandene aus. Haken weg, wenn sie doppelt ist; gelöscht wird nichts.",
+      "similar_other": "{{count}} Einheiten sehen wie bereits vorhandene aus. Haken weg, wenn sie doppelt sind; gelöscht wird nichts.",
+      "similarLine": "{{day}}: {{name}} – ähnlich wie {{other}}"
     },
     "addedNone": "Nichts Neues: alle Einheiten waren schon da.",
     "stored": {
@@ -3090,7 +3093,8 @@
       "unreadable": "Diese Datei ließ sich nicht lesen: keine Aktivitäten mit lesbarem Datum gefunden.",
       "fileFailed": "{{name}}: {{reason}}",
       "moreFailed_one": "… und {{count}} weitere Datei",
-      "moreFailed_other": "… und {{count}} weitere Dateien"
+      "moreFailed_other": "… und {{count}} weitere Dateien",
+      "retry": "Datei neu wählen"
     },
     "added_one": "1 neue Einheit übernommen.",
     "added_other": "{{count}} neue Einheiten übernommen.",

@@ -327,3 +327,50 @@ test.describe('K10: Trainerübersicht', () => {
     })
   }
 })
+
+const gpxFile = (file: string, track: string, points: [number, number, string][]) => ({
+  name: file,
+  mimeType: 'application/gpx+xml',
+  buffer: Buffer.from(`<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="test" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${track}</name><type>running</type><trkseg>${points.map(([a, b, t]) => `<trkpt lat="${a}" lon="${b}"><time>2026-06-10T${t}Z</time></trkpt>`).join('')}</trkseg></trk></gpx>`),
+})
+const WATCH = gpxFile('uhr.gpx', 'Uhr', [[48.8566, 2.3522, '07:30:00'], [48.857, 2.3525, '07:31:00'], [48.858, 2.3531, '07:33:00']])
+const PHONE = gpxFile('telefon.gpx', 'Telefon', [[48.8566, 2.3522, '07:30:00'], [48.8572, 2.3527, '07:31:00'], [48.8583, 2.3534, '07:33:00']])
+const activitiesOf = async (page: Page) => (await store(page)).athletes[0].activities as { name: string }[]
+
+test.describe('K11: Import', () => {
+  test.beforeEach(async ({ page }) => {
+    await openDemo(page)
+    await mutate(page, (data) => { data.athletes[0].activities = [] })
+    await page.goto('/analyse/laeufe', { waitUntil: 'domcontentloaded' })
+  })
+  const importFiles = async (page: Page, files: ReturnType<typeof gpxFile>[]) => {
+    await page.getByTestId('runs-file').setInputFiles(files)
+    await page.getByTestId('runs-apply').click()
+  }
+
+  test('K11.1: dieselbe Datei zweimal ergibt eine Einheit', async ({ page }) => {
+    await importFiles(page, [WATCH])
+    await importFiles(page, [WATCH])
+    await expect(page.getByTestId('runs-added')).toBeVisible()
+    expect(await activitiesOf(page)).toHaveLength(1)
+  })
+
+  test('K11.2: zwei Geräte zur selben Uhrzeit: Vorschau, nichts wird still gelöscht', async ({ page }) => {
+    await importFiles(page, [WATCH])
+    await page.getByTestId('runs-file').setInputFiles([PHONE])
+    await expect(page.getByTestId('runs-similar')).toContainText('Telefon')
+    expect(await activitiesOf(page)).toHaveLength(1)
+    await page.getByTestId('runs-similar-0').uncheck()
+    await page.getByTestId('runs-apply').click()
+    expect((await activitiesOf(page)).map((a) => a.name)).toEqual(['Uhr'])
+  })
+
+  test('K11.3: bei Teilfehler lässt sich die betroffene Datei einzeln neu wählen', async ({ page }) => {
+    await page.getByTestId('runs-file').setInputFiles([WATCH, { name: 'kaputt.gpx', mimeType: 'application/gpx+xml', buffer: Buffer.from('<gpx') }])
+    await expect(page.getByTestId('runs-failed')).toContainText('kaputt.gpx')
+    await page.getByTestId('runs-retry-kaputt.gpx').setInputFiles(gpxFile('kaputt.gpx', 'Zweiter', [[48.9, 2.3, '18:00:00'], [48.901, 2.301, '18:03:00']]))
+    await expect(page.getByTestId('runs-failed')).toHaveCount(0)
+    await page.getByTestId('runs-apply').click()
+    expect((await activitiesOf(page)).map((a) => a.name).sort()).toEqual(['Uhr', 'Zweiter'])
+  })
+})

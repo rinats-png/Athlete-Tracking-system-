@@ -3037,7 +3037,10 @@
       "period": "{{n}} pass från {{from}} till {{to}}",
       "noHr": "{{n}} pass utan puls — det som saknas förblir saknat, inget fylls i.",
       "skipped": "{{n}} rader utan läsbart datum hoppades över.",
-      "apply": "Importera"
+      "apply": "Importera",
+      "similar_one": "{{count}} pass liknar ett du redan har. Avmarkera om det är en dubblett; inget tas bort.",
+      "similar_other": "{{count}} pass liknar sådana du redan har. Avmarkera dubbletter; inget tas bort.",
+      "similarLine": "{{day}}: {{name}} – liknar {{other}}"
     },
     "addedNone": "Inget nytt: alla pass fanns redan.",
     "stored": {
@@ -3090,7 +3093,8 @@
       "unreadable": "Filen gick inte att läsa: inga aktiviteter med läsbart datum hittades.",
       "fileFailed": "{{name}}: {{reason}}",
       "moreFailed_one": "… och {{count}} fil till",
-      "moreFailed_other": "… och {{count}} filer till"
+      "moreFailed_other": "… och {{count}} filer till",
+      "retry": "Välj filen igen"
     },
     "added_one": "1 nytt pass importerat.",
     "added_other": "{{count}} nya pass importerade.",

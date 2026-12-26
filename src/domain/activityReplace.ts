@@ -36,3 +36,31 @@ export function replacedActivities<T extends ParsedActivity>(stored: T[], incomi
   const fresh = group(incoming.filter((a) => !storedIds.has(a.id)))
   return [...group(stored.filter((a) => !incomingIds.has(a.id)))].flatMap(([key, old]) => (old.length === 1 && fresh.get(key)?.length === 1 && reread(old[0], fresh.get(key)![0]) ? old : []))
 }
+
+const sportKind = (a: ParsedActivity) => (a.sport === 'trail' ? 'run' : a.sport)
+
+/**
+ * Wahrscheinlich dieselbe Einheit, zweimal aufgezeichnet (K11): andere Kennung,
+ * aber Start höchstens zwei Minuten auseinander, gleiche Sportart und Dauer
+ * höchstens 10 % auseinander. Entschieden wird nichts: die Vorschau zeigt sie,
+ * gelöscht wird nie etwas.
+ */
+export function similarActivities(stored: ParsedActivity[], incoming: ParsedActivity[]): { activity: ParsedActivity; other: ParsedActivity }[] {
+  const known = new Set(stored.map((a) => a.id))
+  const replaced = new Set(replacedActivities(stored, incoming).map((a) => a.id))
+  const seen = stored.filter((a) => !replaced.has(a.id))
+  const same = (a: ParsedActivity, b: ParsedActivity) => {
+    if (sportKind(a) !== sportKind(b) || Math.abs(Date.parse(a.startedAt) - Date.parse(b.startedAt)) > 120_000) return false
+    const x = a.movingS ?? a.elapsedS
+    const y = b.movingS ?? b.elapsedS
+    return x == null || y == null || Math.abs(x - y) <= 0.1 * Math.max(x, y)
+  }
+  const out: { activity: ParsedActivity; other: ParsedActivity }[] = []
+  for (const a of incoming) {
+    if (known.has(a.id)) continue
+    const other = seen.find((b) => b.id !== a.id && same(a, b))
+    if (other) out.push({ activity: a, other })
+    seen.push(a)
+  }
+  return out
+}

@@ -3037,7 +3037,10 @@
       "period": "{{n}} trainingen van {{from}} tot {{to}}",
       "noHr": "{{n}} trainingen zonder hartslag — wat ontbreekt blijft ontbreken, er wordt niets aangevuld.",
       "skipped": "{{n}} regels zonder leesbare datum overgeslagen.",
-      "apply": "Importeren"
+      "apply": "Importeren",
+      "similar_one": "{{count}} training lijkt op een bestaande. Vink uit als het een dubbele is; er wordt niets verwijderd.",
+      "similar_other": "{{count}} trainingen lijken op bestaande. Vink dubbele uit; er wordt niets verwijderd.",
+      "similarLine": "{{day}}: {{name}} – lijkt op {{other}}"
     },
     "addedNone": "Niets nieuws: alle trainingen waren er al.",
     "stored": {
@@ -3090,7 +3093,8 @@
       "unreadable": "Dit bestand kon niet worden gelezen: geen activiteiten met leesbare datum gevonden.",
       "fileFailed": "{{name}}: {{reason}}",
       "moreFailed_one": "… en nog {{count}} bestand",
-      "moreFailed_other": "… en nog {{count}} bestanden"
+      "moreFailed_other": "… en nog {{count}} bestanden",
+      "retry": "Bestand opnieuw kiezen"
     },
     "added_one": "1 nieuwe training geïmporteerd.",
     "added_other": "{{count}} nieuwe trainingen geïmporteerd.",

@@ -3037,7 +3037,10 @@
       "period": "{{n}} sesiones del {{from}} al {{to}}",
       "noHr": "{{n}} sesiones sin frecuencia cardíaca — lo que falta sigue faltando, no se completa nada.",
       "skipped": "{{n}} filas sin fecha legible omitidas.",
-      "apply": "Importar"
+      "apply": "Importar",
+      "similar_one": "{{count}} sesión se parece a una que ya tienes. Desmárcala si está duplicada; no se borra nada.",
+      "similar_other": "{{count}} sesiones se parecen a otras que ya tienes. Desmarca las duplicadas; no se borra nada.",
+      "similarLine": "{{day}}: {{name}} – parecida a {{other}}"
     },
     "addedNone": "Nada nuevo: todas las sesiones ya estaban.",
     "stored": {
@@ -3090,7 +3093,8 @@
       "unreadable": "No se pudo leer este archivo: no se encontraron actividades con fecha legible.",
       "fileFailed": "{{name}}: {{reason}}",
       "moreFailed_one": "… y {{count}} archivo más",
-      "moreFailed_other": "… y {{count}} archivos más"
+      "moreFailed_other": "… y {{count}} archivos más",
+      "retry": "Elegir el archivo de nuevo"
     },
     "added_one": "1 sesión nueva importada.",
     "added_other": "{{count}} sesiones nuevas importadas.",
