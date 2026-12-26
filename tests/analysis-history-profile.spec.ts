@@ -34,16 +34,14 @@ test.describe('Verlauf', () => {
     await openDemo(page)
     await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
     await expect(page.getByRole('heading', { level: 1, name: 'Entwicklung' })).toBeVisible()
-    for (const label of ['1 Monat', '3 Monate', '6 Monate', '1 Jahr', 'Gesamt']) {
-      await expect(page.getByRole('radio', { name: label })).toBeVisible()
+    for (const label of ['30 Tage', '90 Tage', '180 Tage', '365 Tage', 'Gesamt', 'Eigener']) {
+      await expect(page.getByRole('radio', { name: label, exact: true })).toBeVisible()
     }
-    // Genau: die Journey darüber trägt einen Knoten «Erste Messung», und
-    // gemeint sind hier die Beschriftungen der Kennzahlen darunter.
-    await expect(page.getByText('Erste', { exact: true })).toBeVisible()
-    await expect(page.getByText('Letzte', { exact: true })).toBeVisible()
+    await expect(page.getByTestId('progress-baseline')).toContainText('Ausgangswert')
+    await expect(page.getByTestId('progress-current')).toContainText('Aktuell')
     await expect(page.getByText(/Verbessert|Verschlechtert|Innerhalb deiner Schwankung|Keine Aussage|Noch zu wenige/)).toBeVisible()
     // Ein enger Zeitraum ohne Messung sagt das, statt ein leeres Diagramm zu zeigen.
-    await page.getByRole('radio', { name: '1 Monat' }).click()
+    await page.getByRole('radio', { name: '30 Tage', exact: true }).click()
     await expect(page.getByText('In diesem Zeitraum liegt keine Messung.')).toBeVisible()
   })
 

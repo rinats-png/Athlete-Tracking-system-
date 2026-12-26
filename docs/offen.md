@@ -17,6 +17,7 @@ Stand: 25. Dezember 2026
 - Nutzungsstatistik: Die «Sitzungskennung» liegt dauerhaft im Gerätespeicher (`src/lib/analytics.ts`); «Sitzungen» zählt in der Verwaltung deshalb
   Browser statt Besuche. Vorschlag: Beschriftung berichtigen; eine Kennung je Besuch wäre eine Datenschutzänderung (Betreiber).
 - Wissenschaft 2.2, Etappe 1 erledigt (`cloud/wissen22`, `docs/forschung/INTEGRATION-22.md`): zwei Fehler behoben (Grund bei «Divers»; Startvorschlag ohne Alter). Offen beim Betreiber: Zeittakt der SWFT-Anleitung (Puppenstudie, App verlangt Partner), Cindy-Hauptwert ohne Teilrunde, Serverdefinition `lactate_ramp`.
+- Wissenschaft 2.2, Etappe 2 umgesetzt (`cloud/wissen22`): Leistungsentwicklung im Verlauf mit Zeitraum, Tempo und nächster Messung. Nicht abgenommen; unabhängige Prüfung und Durchsicht der Übersetzungen offen.
 
 ## Stand 25.12., 19:00
 

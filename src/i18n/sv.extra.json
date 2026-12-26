@@ -7670,24 +7670,58 @@
     "noSportTitle": "Välj din idrott",
     "noSportHint": "KYDON föreslår då exakt de tester som mäts för din disciplin."
   },
+  "progress": {
+    "title": "Prestationsutveckling",
+    "period": "Period",
+    "range": {
+      "30": "30 dagar",
+      "90": "90 dagar",
+      "180": "180 dagar",
+      "365": "365 dagar",
+      "all": "Alla",
+      "custom": "Egen"
+    },
+    "invalid": "Början ligger efter slutet. Kontrollera datumen.",
+    "lastOverall": "Senaste jämförbara mätning: {{date}}.",
+    "current": "Aktuellt",
+    "latestInPeriod": "Senaste i perioden",
+    "best": "Bästa värde i perioden",
+    "bestIsLast": "också den senaste mätningen",
+    "bestEver": "totalt {{value}} den {{date}}",
+    "count": "Mätningar",
+    "days_one": "på {{count}} dag",
+    "days_other": "på {{count}} dagar",
+    "rate": "Mätseriens takt",
+    "per7": "{{amount}} på 7 dagar",
+    "per30": "{{amount}} på 30 dagar",
+    "rateState": {
+      "better": "Tydligt bättre: mer än gränsen på {{limit}}.",
+      "worse": "Tydligt sämre: mer än gränsen på {{limit}}.",
+      "unclear": "Ingen tydlig riktning: först mer än {{limit}} vore mer än din variation.",
+      "provisional": "Preliminärt: först efter fem mätningar på olika dagar och under samma förhållanden syns det om detta är mer än variation."
+    },
+    "rateNote": "Beräknat som en rät linje genom {{count}} mätningar, ingen prognos.",
+    "rateNone": "Det kräver tre mätningar på olika dagar som tillsammans omfattar minst en vecka.",
+    "next": "Nästa mätning",
+    "basis": {
+      "own_one": "Ditt valda intervall: {{count}} dag.",
+      "own_other": "Ditt valda intervall: {{count}} dagar.",
+      "history_one": "Förslag från dina tidigare intervall: {{count}} dag.",
+      "history_other": "Förslag från dina tidigare intervall: {{count}} dagar.",
+      "preset_one": "KYDON:s standardvärde: {{count}} dag, inte från en studie.",
+      "preset_other": "KYDON:s standardvärde: {{count}} dagar, inte från en studie."
+    },
+    "noAdvice": "Siffrorna beskriver dina mätningar. Ett enda värde är inget skäl att öka träningsbelastningen."
+  },
   "historyHome": {
     "eyebrow": "Historik",
     "title": "Utveckling",
     "intro": "Varje test över tid — absolut och, där det är meningsfullt, i procent.",
-    "range": {
-      "1m": "1 månad",
-      "3m": "3 månader",
-      "6m": "6 månader",
-      "1y": "1 år",
-      "all": "Alla"
-    },
     "development": "Utveckling",
     "improved": "Förbättrad",
     "declined": "Försämrad",
     "stable": "Ingen tydlig förändring",
     "insufficient": "För få mätningar ännu",
-    "first": "Första",
-    "latest": "Senaste",
     "change": "Förändring",
     "noneInRange": "Ingen mätning i den här perioden.",
     "chooseTest": "Välj test",

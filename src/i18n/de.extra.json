@@ -7670,24 +7670,58 @@
     "noSportTitle": "Sportart wählen",
     "noSportHint": "Danach schlägt KYDON genau die Tests vor, die für deine Disziplin gemessen werden."
   },
+  "progress": {
+    "title": "Leistungsentwicklung",
+    "period": "Zeitraum",
+    "range": {
+      "30": "30 Tage",
+      "90": "90 Tage",
+      "180": "180 Tage",
+      "365": "365 Tage",
+      "all": "Gesamt",
+      "custom": "Eigener"
+    },
+    "invalid": "Der Anfang liegt nach dem Ende. Bitte die Tage prüfen.",
+    "lastOverall": "Letzte vergleichbare Messung: {{date}}.",
+    "current": "Aktuell",
+    "latestInPeriod": "Letzte im Zeitraum",
+    "best": "Bestwert im Zeitraum",
+    "bestIsLast": "zugleich die letzte Messung",
+    "bestEver": "insgesamt {{value}} am {{date}}",
+    "count": "Messungen",
+    "days_one": "an {{count}} Tag",
+    "days_other": "an {{count}} Tagen",
+    "rate": "Tempo der Messreihe",
+    "per7": "{{amount}} in 7 Tagen",
+    "per30": "{{amount}} in 30 Tagen",
+    "rateState": {
+      "better": "Klar besser: mehr als die Grenze von {{limit}}.",
+      "worse": "Klar schlechter: mehr als die Grenze von {{limit}}.",
+      "unclear": "Keine klare Richtung: Erst mehr als {{limit}} wäre mehr als deine Schwankung.",
+      "provisional": "Vorläufig: Erst ab fünf Messungen an verschiedenen Tagen und unter gleichen Bedingungen zeigt sich, ob das mehr ist als Schwankung."
+    },
+    "rateNote": "Gerechnet als Gerade durch {{count}} Messungen, keine Vorhersage.",
+    "rateNone": "Dafür braucht es drei Messungen an verschiedenen Tagen, die zusammen mindestens eine Woche umfassen.",
+    "next": "Nächste Messung",
+    "basis": {
+      "own_one": "Dein eingestellter Abstand: {{count}} Tag.",
+      "own_other": "Dein eingestellter Abstand: {{count}} Tage.",
+      "history_one": "Vorschlag aus deinen bisherigen Abständen: {{count}} Tag.",
+      "history_other": "Vorschlag aus deinen bisherigen Abständen: {{count}} Tage.",
+      "preset_one": "KYDON-Vorgabe: {{count}} Tag, nicht aus einer Studie.",
+      "preset_other": "KYDON-Vorgabe: {{count}} Tage, nicht aus einer Studie."
+    },
+    "noAdvice": "Die Zahlen beschreiben deine Messungen. Aus einem einzelnen Wert folgt keine höhere Trainingslast."
+  },
   "historyHome": {
     "eyebrow": "Verlauf",
     "title": "Entwicklung",
     "intro": "Jeder Test über die Zeit — absolut und, wo sinnvoll, in Prozent.",
-    "range": {
-      "1m": "1 Monat",
-      "3m": "3 Monate",
-      "6m": "6 Monate",
-      "1y": "1 Jahr",
-      "all": "Gesamt"
-    },
     "development": "Entwicklung",
     "improved": "Verbessert",
     "declined": "Verschlechtert",
     "stable": "Keine klare Veränderung",
     "insufficient": "Noch zu wenige Messungen",
-    "first": "Erste",
-    "latest": "Letzte",
     "change": "Veränderung",
     "noneInRange": "In diesem Zeitraum liegt keine Messung.",
     "chooseTest": "Test wählen",

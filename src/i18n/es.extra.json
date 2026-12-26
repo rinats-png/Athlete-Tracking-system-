@@ -7670,24 +7670,58 @@
     "noSportTitle": "Elige tu deporte",
     "noSportHint": "KYDON sugiere entonces exactamente los tests que se miden en tu disciplina."
   },
+  "progress": {
+    "title": "Evolución del rendimiento",
+    "period": "Periodo",
+    "range": {
+      "30": "30 días",
+      "90": "90 días",
+      "180": "180 días",
+      "365": "365 días",
+      "all": "Todo",
+      "custom": "Propio"
+    },
+    "invalid": "El inicio es posterior al final. Revisa las fechas.",
+    "lastOverall": "Última medición comparable: {{date}}.",
+    "current": "Actual",
+    "latestInPeriod": "Última del periodo",
+    "best": "Mejor valor del periodo",
+    "bestIsLast": "también la última medición",
+    "bestEver": "en total {{value}} el {{date}}",
+    "count": "Mediciones",
+    "days_one": "en {{count}} día",
+    "days_other": "en {{count}} días",
+    "rate": "Ritmo de cambio",
+    "per7": "{{amount}} en 7 días",
+    "per30": "{{amount}} en 30 días",
+    "rateState": {
+      "better": "Claramente mejor: más que el límite de {{limit}}.",
+      "worse": "Claramente peor: más que el límite de {{limit}}.",
+      "unclear": "Sin dirección clara: solo más de {{limit}} superaría tu variación.",
+      "provisional": "Provisional: hacen falta cinco mediciones en días distintos y en las mismas condiciones para saber si es más que variación."
+    },
+    "rateNote": "Calculado como una recta a través de {{count}} mediciones, no es una predicción.",
+    "rateNone": "Para eso hacen falta tres mediciones en días distintos que abarquen al menos una semana.",
+    "next": "Próxima medición",
+    "basis": {
+      "own_one": "Tu intervalo elegido: {{count}} día.",
+      "own_other": "Tu intervalo elegido: {{count}} días.",
+      "history_one": "Sugerencia según tus intervalos anteriores: {{count}} día.",
+      "history_other": "Sugerencia según tus intervalos anteriores: {{count}} días.",
+      "preset_one": "Valor predeterminado de KYDON: {{count}} día, no procede de un estudio.",
+      "preset_other": "Valor predeterminado de KYDON: {{count}} días, no procede de un estudio."
+    },
+    "noAdvice": "Los números describen tus mediciones. Un solo valor no justifica aumentar la carga de entrenamiento."
+  },
   "historyHome": {
     "eyebrow": "Historial",
     "title": "Evolución",
     "intro": "Cada test a lo largo del tiempo — en absoluto y, donde tiene sentido, en porcentaje.",
-    "range": {
-      "1m": "1 mes",
-      "3m": "3 meses",
-      "6m": "6 meses",
-      "1y": "1 año",
-      "all": "Todo"
-    },
     "development": "Evolución",
     "improved": "Mejorado",
     "declined": "Empeorado",
     "stable": "Sin cambio claro",
     "insufficient": "Aún pocas mediciones",
-    "first": "Primera",
-    "latest": "Última",
     "change": "Cambio",
     "noneInRange": "Sin medición en este periodo.",
     "chooseTest": "Elegir test",

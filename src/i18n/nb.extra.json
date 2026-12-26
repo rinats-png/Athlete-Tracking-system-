@@ -7670,24 +7670,58 @@
     "noSportTitle": "Velg idretten din",
     "noSportHint": "KYDON foreslår da nøyaktig de testene som måles for din disiplin."
   },
+  "progress": {
+    "title": "Prestasjonsutvikling",
+    "period": "Periode",
+    "range": {
+      "30": "30 dager",
+      "90": "90 dager",
+      "180": "180 dager",
+      "365": "365 dager",
+      "all": "Alle",
+      "custom": "Egen"
+    },
+    "invalid": "Starten er etter slutten. Kontroller datoene.",
+    "lastOverall": "Siste sammenlignbare måling: {{date}}.",
+    "current": "Nå",
+    "latestInPeriod": "Siste i perioden",
+    "best": "Beste verdi i perioden",
+    "bestIsLast": "også den siste målingen",
+    "bestEver": "totalt {{value}} den {{date}}",
+    "count": "Målinger",
+    "days_one": "på {{count}} dag",
+    "days_other": "på {{count}} dager",
+    "rate": "Måleseriens tempo",
+    "per7": "{{amount}} på 7 dager",
+    "per30": "{{amount}} på 30 dager",
+    "rateState": {
+      "better": "Tydelig bedre: mer enn grensen på {{limit}}.",
+      "worse": "Tydelig dårligere: mer enn grensen på {{limit}}.",
+      "unclear": "Ingen klar retning: først mer enn {{limit}} ville være mer enn variasjonen din.",
+      "provisional": "Foreløpig: først etter fem målinger på ulike dager og under samme forhold viser det seg om dette er mer enn variasjon."
+    },
+    "rateNote": "Beregnet som en rett linje gjennom {{count}} målinger, ingen prognose.",
+    "rateNone": "Det krever tre målinger på ulike dager som til sammen dekker minst en uke.",
+    "next": "Neste måling",
+    "basis": {
+      "own_one": "Intervallet du har valgt: {{count}} dag.",
+      "own_other": "Intervallet du har valgt: {{count}} dager.",
+      "history_one": "Forslag fra tidligere intervaller: {{count}} dag.",
+      "history_other": "Forslag fra tidligere intervaller: {{count}} dager.",
+      "preset_one": "KYDONs standardverdi: {{count}} dag, ikke fra en studie.",
+      "preset_other": "KYDONs standardverdi: {{count}} dager, ikke fra en studie."
+    },
+    "noAdvice": "Tallene beskriver målingene dine. Én enkelt verdi er ingen grunn til å øke treningsbelastningen."
+  },
   "historyHome": {
     "eyebrow": "Historikk",
     "title": "Utvikling",
     "intro": "Hver test over tid — absolutt og, der det gir mening, i prosent.",
-    "range": {
-      "1m": "1 måned",
-      "3m": "3 måneder",
-      "6m": "6 måneder",
-      "1y": "1 år",
-      "all": "Alle"
-    },
     "development": "Utvikling",
     "improved": "Framgang",
     "declined": "Tilbakegang",
     "stable": "Ingen klar endring",
     "insufficient": "For få målinger ennå",
-    "first": "Første",
-    "latest": "Siste",
     "change": "Endring",
     "noneInRange": "Ingen måling i denne perioden.",
     "chooseTest": "Velg test",

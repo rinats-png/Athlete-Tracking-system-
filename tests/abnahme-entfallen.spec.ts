@@ -55,7 +55,7 @@ test('Zeitraumfilter: gemischter Bestand, ausserhalb und innerhalb', async ({ pa
   const ganz = await text(page, '/verlauf')
   expect(ganz).toMatch(/1 Messung hat nach heutiger Regel keinen Wert/)
   expect(ganz).toMatch(/Eine Pflichtangabe fehlt/)
-  await page.getByRole('radio', { name: /^1 M/ }).or(page.getByRole('button', { name: /^1 M/ })).first().click()
+  await page.getByRole('radio', { name: /^30 / }).or(page.getByRole('button', { name: /^30 / })).first().click()
   const karte = page.getByTestId('history-trend')
   await expect(karte.locator('a[href="/ergebnis/a"]')).toBeVisible()
   await expect(karte.locator('a[href="/ergebnis/e"]')).toBeVisible()

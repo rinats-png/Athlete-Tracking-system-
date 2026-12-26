@@ -96,11 +96,7 @@ Migration und Oberfläche.
    Quelle, Lizenz, Prüfstatus), Anbindung nur über `data/referenceBase/`.
    Vorher klären: Braucht der Server diese Daten überhaupt, oder reicht die
    Referenzbasis im Paket?
-3. **Persönliche Entwicklung 30/90/180/365 Tage** (M): reine Logik in
-   `domain/development.ts` / `domain/change.ts` (erster und letzter gültiger
-   Tag, Bestwert, gerichtete Differenz, getrennte Reihen je Protokoll und Gerät),
-   Anzeige in `features/tests/TestDetailScreen.tsx` und `features/analysis/`,
-   Texte in 8 Sprachen. Die Fenster sind Ansichtsfilter, keine Wiederholempfehlung.
+3. **Persönliche Entwicklung 30/90/180/365 Tage**: umgesetzt als Etappe 2, siehe unten.
 4. **MDC/SEM** (M): `data/measurementError.ts`, `domain/change.ts`,
    `docs/forschung/messfehler/`. Nur je Messreihe mit Quelle und passendem
    Protokoll; ohne passende Schwelle bleibt es beim Verlauf. SEM, CV und ICC
@@ -108,3 +104,24 @@ Migration und Oberfläche.
 5. **Diagnostik-Assistent** (L): `domain/diagnosticProfile.ts`,
    `domain/nextTest.ts`, `domain/askKydon.ts`, `docs/ask-kydon.md`; Doktrin §50
    und Zahlenwächter gelten. Setzt 3 und 4 voraus.
+
+## Etappe 2: Persönliche Leistungsentwicklung (26.12.2026)
+
+Ort: Verlauf (`/verlauf`, `/verlauf/test/:slug`), kein neuer Bildschirm. Rechnung
+in `domain/personalProgress.ts`, Karte `features/history/ProgressPanel.tsx`.
+
+| Angabe | Regel |
+|---|---|
+| Zeitraum | Kalendertage, heute eingeschlossen; eigener Zeitraum mit offenen Enden. Nur Ansichtsfilter |
+| Reihe | nur vergleichbare Messungen (`comparableResults`): ein Protokoll, bei gerätegebundenen Tests ein Gerät |
+| Ausgangswert, aktuell, Bestwert | erste, letzte, beste Messung im Zeitraum; ein besserer Wert ausserhalb steht getrennt |
+| Veränderung | Differenz wie gemessen, Prozent in Testrichtung, nur mit Verhältnisskala |
+| Urteil und Unsicherheit | `judgedBetween`; Schwankung aus allen Messungen vor dem letzten Wert, nicht nur aus dem Zeitraum |
+| Tempo | Gerade aus `testTrend`, ab drei Tagen und einer Woche; je 30 Tage erst ab 30 Tagen Spanne, sonst je 7 Tage. Richtung erst ab fünf Messungen |
+| Vergleichsgruppe | `rateResult`; ohne belegte Referenz steht der Grund |
+| Nächste Messung | eigener Abstand, sonst Median der bisherigen Abstände (14–180 Tage), sonst KYDON-Vorgabe. Herkunft steht dabei, keine Studienempfehlung |
+
+Aus der Datei wurden keine Werte übernommen. Neue SEM/MDC95 gibt es nicht: Für den
+SJFT nennt sie selbst keine, die Sprintwerte (10 m, 20 m) widersprechen sich und bleiben
+gesperrt. Die Festlegungen «eine Woche», «30 Tage Spanne» und «14–180 Tage» sind
+KYDON-Regeln ohne wissenschaftliche Quelle. Prüffälle: `tests/leistungsentwicklung.spec.ts`.
