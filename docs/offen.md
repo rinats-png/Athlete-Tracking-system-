@@ -16,7 +16,8 @@ Die Zeilen zu «Einspielen» und «Freigabe der Sofortkorrektur» weiter unten s
 - Betreiber: Prüfung mit zwei eigenen Testkonten (Schritte im Bericht); beide Rückbau-Dateien sicher aufbewahren.
 - Mit Freigabe: Migrationsnummern abgleichen; Sicherungsschema nach der Abnahme entfernen; Korrekturdatei ins Repository.
 - Technisch offen: 90-Tage-Aufräumen, `push` 401/503, `npm audit` (Prüfung `gate` rot).
-
+- Wissenschaft 2.2, Etappe 1 erledigt (`cloud/wissen22`, `docs/forschung/INTEGRATION-22.md`): zwei Fehler behoben (Grund bei «Divers»; Startvorschlag ohne Alter). Offen beim Betreiber: Zeittakt der SWFT-Anleitung (Puppenstudie, App verlangt Partner), Cindy-Hauptwert ohne Teilrunde, Serverdefinition `lactate_ramp`.
+- Wissenschaft 2.2, Etappe 2 umgesetzt (`cloud/wissen22`): Leistungsentwicklung im Verlauf mit Zeitraum, Tempo und nächster Messung. Befunde behoben und nachgeprüft (854c9649a). Nicht abgenommen; Durchsicht der Übersetzungen offen.
 
 
 Bericht: [sprint/berichte/2026-12-25_1900.md](sprint/berichte/2026-12-25_1900.md).

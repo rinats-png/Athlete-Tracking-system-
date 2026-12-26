@@ -23,7 +23,7 @@ const entfallen = css('a', vorTagen(5), { time400S: 300, time200S: 160 }, 70)
 
 test('R3-4: im Zeitraum liegt nur eine nicht vergleichbare Messung: sie steht da, nicht «keine Messung»', async ({ page }) => {
   await mit(page, '/verlauf', [...gut, css('b', vorTagen(5), { time400S: 340 }, 70)])
-  await page.getByRole('button', { name: /^1 Monat|^1 M/ }).or(page.getByRole('radio', { name: /^1 M/ })).first().click()
+  await page.getByRole('button', { name: /^30 / }).or(page.getByRole('radio', { name: /^30 / })).first().click()
   const card = page.getByTestId('history-trend')
   await expect(card).not.toContainText('liegt keine Messung')
   await expect(card).toContainText('Pflichtangabe fehlt')
@@ -68,7 +68,7 @@ test('320 px: Zeitraumliste, Testseite und Zählung ohne Überlauf, in allen Spr
       await page.goto(path, { waitUntil: 'domcontentloaded' })
       await expect(page.locator('html')).toHaveAttribute('lang', new RegExp('^' + lang))
       await expect(page.locator('main h1, main h2').first()).toBeVisible()
-      if (path === '/verlauf') await page.getByRole('button', { name: /^1\s?(M|m)/ }).or(page.getByRole('radio', { name: /^1\s?(M|m)/ })).first().click()
+      if (path === '/verlauf') await page.getByRole('button', { name: /^30 / }).or(page.getByRole('radio', { name: /^30 / })).first().click()
       expect(await breit(), `${lang} ${path}`).toBeLessThanOrEqual(0)
     }
   }

@@ -69,7 +69,8 @@ function hasReferenceFor(slug: string, sex: Sex | null, age: number | null, disc
   return referencesForTest(test).some(
     (entry) =>
       (entry.sex === 'all' || entry.sex === sex) &&
-      (age == null || (age >= entry.ageMin && age <= entry.ageMax)) &&
+      // Ohne Alter zählt nur eine Referenz ohne Altersgrenze — nie ein Ersatzalter.
+      (age == null ? entry.ageMin <= 0 && entry.ageMax >= 120 : age >= entry.ageMin && age <= entry.ageMax) &&
       (!entry.disciplineIds || (disciplineId != null && entry.disciplineIds.includes(disciplineId))),
   )
 }

@@ -7760,24 +7760,57 @@
     "noSportTitle": "Kies je sport",
     "noSportHint": "KYDON stelt dan precies de tests voor die voor jouw discipline gemeten worden."
   },
+  "progress": {
+    "title": "Prestatieontwikkeling",
+    "period": "Periode",
+    "range": {
+      "30": "30 dagen",
+      "90": "90 dagen",
+      "180": "180 dagen",
+      "365": "365 dagen",
+      "all": "Alles",
+      "custom": "Eigen"
+    },
+    "invalid": "Het begin ligt na het einde. Controleer de datums.",
+    "lastOverall": "Laatste vergelijkbare meting: {{date}}.",
+    "current": "Actueel",
+    "latestInPeriod": "Laatste in deze periode",
+    "best": "Beste waarde in deze periode",
+    "bestIsLast": "tegelijk de laatste meting",
+    "bestEver": "in totaal {{value}} op {{date}}",
+    "count": "Metingen",
+    "days_one": "op {{count}} dag",
+    "days_other": "op {{count}} dagen",
+    "rate": "Tempo van de meetreeks",
+    "per7": "{{amount}} in 7 dagen",
+    "per30": "{{amount}} in 30 dagen",
+    "perSpan": "{{amount}} in {{days}} dagen",
+    "rateState": {
+      "up": "Stijgt duidelijker dan de variatie: meer dan de grens van {{limit}}.",
+      "down": "Daalt duidelijker dan de variatie: meer dan de grens van {{limit}}.",
+      "unclear": "Geen duidelijke richting: pas meer dan {{limit}} zou meer zijn dan je variatie.",
+      "provisional": "Voorlopig: pas na vijf metingen op verschillende dagen en onder dezelfde omstandigheden blijkt of dit meer is dan variatie."
+    },
+    "rateNote": "Berekend als een rechte lijn door {{count}} metingen, geen voorspelling.",
+    "rateNone": "Daarvoor zijn drie metingen op verschillende dagen nodig, verspreid over minstens een week.",
+    "next": "Volgende meting",
+    "basis": {
+      "own_one": "Je ingestelde interval: {{count}} dag.",
+      "own_other": "Je ingestelde interval: {{count}} dagen.",
+      "preset_one": "KYDON-standaard: {{count}} dag, niet uit een studie.",
+      "preset_other": "KYDON-standaard: {{count}} dagen, niet uit een studie."
+    },
+    "noAdvice": "De cijfers beschrijven je metingen. Eén waarde is geen reden om de trainingsbelasting te verhogen."
+  },
   "historyHome": {
     "eyebrow": "Historie",
     "title": "Ontwikkeling",
     "intro": "Elke test in de tijd — absoluut en, waar zinvol, in procenten.",
-    "range": {
-      "1m": "1 maand",
-      "3m": "3 maanden",
-      "6m": "6 maanden",
-      "1y": "1 jaar",
-      "all": "Alles"
-    },
     "development": "Ontwikkeling",
     "improved": "Verbeterd",
     "declined": "Verslechterd",
     "stable": "Geen duidelijke verandering",
     "insufficient": "Nog te weinig metingen",
-    "first": "Eerste",
-    "latest": "Laatste",
     "change": "Verandering",
     "noneInRange": "Geen meting in deze periode.",
     "chooseTest": "Test kiezen",

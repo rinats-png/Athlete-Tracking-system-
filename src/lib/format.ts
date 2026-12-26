@@ -1,7 +1,7 @@
 import { ageAt } from '@/domain/age'
 import type { AppLocale } from '@/types/domain'
 
-const KG_PER_LB = 0.45359237
+export const KG_PER_LB = 0.45359237
 const M_PER_MILE = 1609.344
 export const M_PER_FOOT = 0.3048
 

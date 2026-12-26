@@ -2,7 +2,7 @@ import { getTest, testOf } from '@/data/testCatalog'
 import { isApproachWatt } from '@/domain/metricContract'
 import { changeReport, readingStep } from '@/domain/change'
 import { isPersonalBest } from '@/lib/scoring'
-import { decimals, formatAmount, formatDuration, formatMeasurement, formatNumber, formatSigned, M_PER_FOOT, type UnitSystem } from '@/lib/format'
+import { decimals, formatAmount, formatDuration, formatMeasurement, formatNumber, formatSigned, KG_PER_LB, M_PER_FOOT, type UnitSystem } from '@/lib/format'
 import type { AppLocale, TestSummary } from '@/types/domain'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
@@ -177,6 +177,29 @@ export function formatDifference(slug: string, difference: number, locale: AppLo
     : { value: size < 10 && (readingStep(slug) ?? 0) < 0.1 ? formatAmount(size, locale) : trimmed(size), unit }
   const sign = !signed || size < 1e-9 ? '' : difference > 0 ? '+' : '−'
   return `${sign}${shown.value}${shown.unit ? `\u00a0${shown.unit}` : ''}`
+}
+
+/**
+ * Wie {@link formatDifference}, aber für kleine Beträge (Tempo, Grenze): unter
+ * zehn mit Stellen nach Größenordnung (zwei gültige, höchstens drei
+ * Nachkommastellen), damit nicht «0,0 s» dasteht. null, wenn auch das null ergäbe.
+ */
+export function formatFine(slug: string, value: number, locale: AppLocale, { near = 0, signed = true, units = 'metric' as UnitSystem } = {}): string | null {
+  const unit = getTest(slug)?.primaryUnit ?? ''
+  const metric = units === 'metric'
+  const [factor, shownUnit] =
+    unit === 'm' && near >= 10 ? (metric ? [1, 'm'] : [1 / M_PER_FOOT, 'ft'])
+    : unit === 'm' ? (metric ? [100, 'cm'] : [39.3701, 'in'])
+    : unit === 'kg' && !metric ? [1 / KG_PER_LB, 'lb']
+    : unit === 'cm' && !metric ? [1 / 2.54, 'in']
+    : unit === 'km' && !metric ? [1 / 1.609344, 'mi']
+    : [1, unit]
+  const x = Math.abs(value) * factor
+  if (x < 0.0005) return null
+  if (x >= 10) return formatDifference(slug, value, locale, { near, signed, units })
+  const digits = Math.min(3, 1 - Math.floor(Math.log10(x)))
+  const sign = !signed ? '' : value > 0 ? '+' : '−'
+  return `${sign}${formatNumber(x, locale, digits)}${shownUnit ? `\u00a0${shownUnit}` : ''}`
 }
 
 /**

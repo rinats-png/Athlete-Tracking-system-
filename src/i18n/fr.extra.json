@@ -7760,24 +7760,57 @@
     "noSportTitle": "Choisis ton sport",
     "noSportHint": "KYDON suggère alors exactement les tests mesurés pour ta discipline."
   },
+  "progress": {
+    "title": "Évolution de la performance",
+    "period": "Période",
+    "range": {
+      "30": "30 jours",
+      "90": "90 jours",
+      "180": "180 jours",
+      "365": "365 jours",
+      "all": "Tout",
+      "custom": "Libre"
+    },
+    "invalid": "Le début est après la fin. Vérifie les dates.",
+    "lastOverall": "Dernière mesure comparable : {{date}}.",
+    "current": "Actuel",
+    "latestInPeriod": "Dernière de la période",
+    "best": "Meilleure valeur de la période",
+    "bestIsLast": "aussi la dernière mesure",
+    "bestEver": "au total {{value}} le {{date}}",
+    "count": "Mesures",
+    "days_one": "sur {{count}} jour",
+    "days_other": "sur {{count}} jours",
+    "rate": "Vitesse d'évolution",
+    "per7": "{{amount}} en 7 jours",
+    "per30": "{{amount}} en 30 jours",
+    "perSpan": "{{amount}} en {{days}} jours",
+    "rateState": {
+      "up": "Augmente plus nettement que la variation : plus que la limite de {{limit}}.",
+      "down": "Diminue plus nettement que la variation : plus que la limite de {{limit}}.",
+      "unclear": "Pas de direction claire : seul un écart de plus de {{limit}} dépasserait ta variation.",
+      "provisional": "Provisoire : il faut cinq mesures à des jours différents et dans les mêmes conditions pour savoir si cela dépasse la variation."
+    },
+    "rateNote": "Calculé comme une droite à travers {{count}} mesures, sans prévision.",
+    "rateNone": "Il faut pour cela trois mesures à des jours différents, réparties sur au moins une semaine.",
+    "next": "Prochaine mesure",
+    "basis": {
+      "own_one": "Ton intervalle choisi : {{count}} jour.",
+      "own_other": "Ton intervalle choisi : {{count}} jours.",
+      "preset_one": "Réglage par défaut de KYDON : {{count}} jour, pas issu d'une étude.",
+      "preset_other": "Réglage par défaut de KYDON : {{count}} jours, pas issu d'une étude."
+    },
+    "noAdvice": "Les chiffres décrivent tes mesures. Une seule valeur ne justifie pas d'augmenter la charge d'entraînement."
+  },
   "historyHome": {
     "eyebrow": "Historique",
     "title": "Évolution",
     "intro": "Chaque test dans le temps — en absolu et, quand c'est pertinent, en pourcentage.",
-    "range": {
-      "1m": "1 mois",
-      "3m": "3 mois",
-      "6m": "6 mois",
-      "1y": "1 an",
-      "all": "Tout"
-    },
     "development": "Évolution",
     "improved": "En progression",
     "declined": "En recul",
     "stable": "Pas de changement net",
     "insufficient": "Encore trop peu de mesures",
-    "first": "Première",
-    "latest": "Dernière",
     "change": "Variation",
     "noneInRange": "Aucune mesure sur cette période.",
     "chooseTest": "Choisir un test",

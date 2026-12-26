@@ -545,6 +545,7 @@ ein zweiter gebaut.
 | Wie genau ein Platz in einer Gruppe dasteht (nur Marken oder gerechneter Rang mit Bereich) | `src/domain/rankDisplay.ts` → `shownRank()`; `BenchmarkRow.tsx` folgt nach der Entscheidung des Betreibers |
 | Hinweiszeile, wenn der Ablauf einer Quelle von der App abweicht | `src/domain/protocolDeviation.ts` → `protocolDeviationKey()`; Anzeige `DeviationNote` in `BenchmarkRow.tsx` |
 | Persönliche Entwicklung: Stufen, Aussagen, Vergleiche | `src/domain/performanceAssessment.ts` |
+| Persönliche Leistungsentwicklung im Zeitraum (30/90/180/365 Tage, alles, eigener): Ausgangswert, Bestwert, Tempo, nächste Messung | `src/domain/personalProgress.ts` (urteilt nicht selbst: Urteil `change.ts`, Gerade `analytics.ts`, Termin `reminders.ts`); Anzeige `src/features/history/ProgressPanel.tsx` |
 | Abgeleitete Kennzahlen | `src/lib/metrics/*` |
 | Texte der Oberfläche | `src/i18n/<lang>.json` / `.extra.json` |
 | Texte der Inhalte (Testnamen …) | `{ de, en }` im Datenmodul + `src/i18n/content/<lang>.json` |

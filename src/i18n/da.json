@@ -603,6 +603,7 @@
     "gap": {
       "no_value": "Dette resultat har ingen vurderbar værdi.",
       "no_sex": "Uden køn passer ingen referencegruppe.",
+      "sex_other": "Ingen referencegruppe passer til angivelsen „Andet”: kilderne opdeler i kvinder og mænd.",
       "no_age": "Uden fødselsdato passer ingen aldersklasse.",
       "no_reference": "Der findes ingen robust reference for denne test. Værdien forbliver sammenlignelig med dig selv.",
       "anchor_only": "Kilden angiver kun et enkelt ankerpunkt, ingen fordeling — det viser en afstand, ikke et niveau.",

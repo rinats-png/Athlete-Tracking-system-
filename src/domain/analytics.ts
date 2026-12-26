@@ -43,6 +43,10 @@ export interface Trend {
   percentPer30Days: number | null
   /** Veränderung über den Zeitraum entlang der Geraden, in der Einheit des Tests, wie gemessen. */
   changeOverSpan: number | null
+  /** Steigung der Geraden je Tag, in der Einheit des Tests, wie gemessen. */
+  changePerDay: number | null
+  /** Erst eine steilere Gerade gilt als Veränderung (dieselbe Schwelle wie `label`), je Tag; null ohne Urteil. */
+  detectablePerDay: number | null
   /** Bestimmtheitsmass der Regression, 0–1. Niedrig = stark streuend. */
   rSquared: number | null
   /** Veränderung entlang der Geraden über den ganzen Zeitraum, richtungsbereinigt. */
@@ -78,6 +82,8 @@ const emptyTrend = (points: number): Trend => ({
   tendency: null,
   percentPer30Days: null,
   changeOverSpan: null,
+  changePerDay: null,
+  detectablePerDay: null,
   rSquared: null,
   changeOverSpanPercent: null,
   typicalErrorPercent: null,
@@ -159,6 +165,8 @@ export function testTrend(results: StoredResult[], testSlug: string): Trend {
     tendency: tendencyOf(days, values, lower),
     percentPer30Days,
     changeOverSpan: change,
+    changePerDay: slopePerDay,
+    detectablePerDay: detectable == null ? null : detectable / spanDays,
     rSquared: Math.round(rSquared * 1000) / 1000,
     changeOverSpanPercent,
     typicalErrorPercent: residual == null || !relative ? null : Math.round(percent(residual) * 100) / 100,

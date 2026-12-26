@@ -603,6 +603,7 @@
     "gap": {
       "no_value": "Resultatet har inget värderbart värde.",
       "no_sex": "Utan kön passar ingen referensgrupp.",
+      "sex_other": "Ingen referensgrupp passar uppgiften ”Annat”: källorna delar upp i kvinnor och män.",
       "no_age": "Utan födelsedatum passar ingen åldersklass.",
       "no_reference": "Det finns ingen robust referens för det här testet. Värdet förblir jämförbart med dig själv.",
       "anchor_only": "Källan anger bara ett enda ankarvärde, ingen fördelning — det visar ett avstånd, inte en nivå.",

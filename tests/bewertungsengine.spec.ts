@@ -335,7 +335,8 @@ test('jeder Eintrag: Gruppenmitglied bekommt ihn, ohne Merkmal gibt es den Grund
       pruefeAuswahl(pruefe, slug, values, s, sel)
 
       const ohne: [string, SubjectContext, RatingGap][] = []
-      if (e.sex !== 'all') for (const sex of [null, 'other'] as const) ohne.push([`Geschlecht ${sex}`, { ...s, sex }, 'no_sex'])
+      // «Divers» ist eine Angabe: ein eigener Grund, nie «Geschlecht fehlt».
+      if (e.sex !== 'all') for (const sex of [null, 'other'] as const) ohne.push([`Geschlecht ${sex}`, { ...s, sex }, sex ? 'sex_other' : 'no_sex'])
       if (e.ageMin > 0 || e.ageMax < 120) ohne.push(['Alter', { ...s, ageYears: null }, 'no_age'])
       if (e.disciplineIds) ohne.push(['Sportart', { ...s, disciplineIds: [] }, 'no_reference'])
       for (const [was, person, grund] of ohne) {

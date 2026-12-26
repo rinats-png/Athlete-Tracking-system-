@@ -1,7 +1,7 @@
 import { testTrend } from '@/domain/analytics'
 import { incomparableReason } from '@/domain/protocolMatch'
 import { ratingContextOf } from '@/domain/referenceSelection'
-import { judgedBetween, judgedChange } from '@/domain/performanceAssessment'
+import { judgedChange } from '@/domain/performanceAssessment'
 import { useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -22,29 +22,26 @@ import { PlanRetest } from './PlanRetest'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest, testOf } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
-import { comparableDevice, comparableResults, heldChange } from '@/domain/change'
+import { comparableDevice, comparableResults } from '@/domain/change'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
-import { DirectionNote } from '@/features/shared/DirectionNote'
 import { sameDevice } from '@/domain/sameDevice'
 import { rateRenamed } from '@/domain/reactionTime'
 import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
 import { chartScale, formatDate, formatMeasurement } from '@/lib/format'
-import { heldText } from '@/features/shared/situationText'
-import { formatChange, formatDifference, formatLimit, isFineDistance } from '@/lib/resultView'
-import { cn } from '@/lib/utils'
+import { inWindow, personalProgress, PROGRESS_RANGES, windowOf, type ProgressRange } from '@/domain/personalProgress'
+import { localDay, shiftDay } from '@/domain/diary'
+import { reminderSettingsOf } from '@/features/shared/profileContext'
+import { ProgressPanel } from './ProgressPanel'
+import { isFineDistance } from '@/lib/resultView'
 import { pick } from '@/i18n/pick'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
-
-type Range = '1m' | '3m' | '6m' | '1y' | 'all'
-const RANGES: Range[] = ['1m', '3m', '6m', '1y', 'all']
-const RANGE_DAYS: Record<Range, number | null> = { '1m': 31, '3m': 92, '6m': 183, '1y': 366, all: null }
 
 /**
  * Der Verlauf (Konzept §21): jeder Test über die Zeit, mit Zeitraum.
  *
  * «Verbessert» heisst: der letzte Wert im Zeitraum ist in Richtung des Tests
  * besser als der erste — und zwar um mehr als den eigenen Messfehler
- * (`judgeChange` in `domain/change.ts`, Regel 7). Die Richtung kommt aus dem
+ * (`domain/change.ts`, Regel 7). Gerechnet wird in `domain/personalProgress.ts`. Die Richtung kommt aus dem
  * Test — eine schnellere Zeit ist eine Verbesserung, obwohl die Zahl kleiner
  * wird. Innerhalb des Messfehlers: «keine belegte Veränderung»; ist er noch
  * unbekannt: «keine Aussage». Unter zwei Messungen im Zeitraum gibt es keine
@@ -58,7 +55,8 @@ export function HistoryHome() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data } = useAppData()
-  const [range, setRange] = useState<Range>('all')
+  const [range, setRange] = useState<ProgressRange>('all')
+  const [custom, setCustom] = useState(() => ({ from: shiftDay(localDay(), -89), to: localDay() }))
   const [selected, setSelected] = useState<string | null>(routeSlug ?? null)
   const nodes = useMemo(
     () => journey(data.results, data.assessments),
@@ -76,12 +74,14 @@ export function HistoryHome() {
 
   const activeSlug = selected ?? measured[0]?.slug ?? null
   const device = activeSlug ? comparableDevice(data.results, activeSlug) : null
-  const shown = useMemo(() => {
-    if (!activeSlug) return []
-    const days = RANGE_DAYS[range]
-    const cutoff = days == null ? 0 : Date.now() - days * 86_400_000
-    return comparableResults(data.results, activeSlug, device).filter((r) => new Date(r.performedAt).getTime() >= cutoff)
-  }, [data.results, activeSlug, range, device])
+  const context = useMemo(() => ratingContextOf(data.profile), [data.profile])
+  const window = useMemo(() => windowOf(range, localDay(), custom), [range, custom])
+  const progress = useMemo(
+    // Ein Anfang nach dem Ende wählt nichts aus; der Hinweis steht bei den Feldern.
+    () => personalProgress(activeSlug && window ? data.results : [], activeSlug ?? '', window ?? { from: null, to: null }, { context, settings: reminderSettingsOf(data.profile), asOf: new Date() }),
+    [data.results, data.profile, activeSlug, window, context],
+  )
+  const { shown } = progress
   // Die Einheit der gezeigten Messungen; alte und neue Fassung stehen nie zusammen in einer Kurve.
   const test = activeSlug ? testOf(activeSlug, shown[0]?.values) : null
   const points = useMemo(() => shown.map((r) => ({ performedAt: r.performedAt, value: r.score as number, testSlug: r.testSlug, protocol: r.protocol, values: r.values })), [shown])
@@ -92,8 +92,10 @@ export function HistoryHome() {
   const rate = device ? rateRenamed(device, data.results.filter((r) => r.testSlug === activeSlug).map((r) => r.context?.equipment)) : null
   // «Keine Messung» nur, wenn im Zeitraum auch keine ohne Wert oder ohne Vergleich liegt.
   const unrankedInRange = data.results.filter(
-    (r) => r.testSlug === activeSlug && (r.score == null || incomparableReason(r) != null) && (RANGE_DAYS[range] == null || Date.parse(r.performedAt) >= Date.now() - RANGE_DAYS[range]! * 86_400_000),
+    (r) => r.testSlug === activeSlug && (r.score == null || incomparableReason(r) != null) && window != null && inWindow(r, window),
   )
+
+  const otherInRange = window == null ? 0 : data.results.filter((r) => r.testSlug === activeSlug && r.score != null && inWindow(r, window) && !comparable.includes(r)).length
 
   if (measured.length === 0) {
     // Ergebnisse ohne Wert sind trotzdem da: zeigen statt «Noch kein Verlauf».
@@ -113,9 +115,7 @@ export function HistoryHome() {
   const last = points[points.length - 1] ?? null
   const latestShown = shown[shown.length - 1] ?? null
   // Erste gegen letzte Messung im Zeitraum, geurteilt nach der einen Regel aus change.ts.
-  const context = ratingContextOf(data.profile)
-  const judged = shown.length >= 2 ? judgedBetween(data.results, latestShown!, [shown[0]], context) : null
-  const held = judged ? heldChange(data.results, latestShown!) : null
+  const judged = progress.change
   // Schwankung: dieselbe Quelle wie das Urteil über die jüngste Messung.
   const latestVerdict = latestShown ? judgedChange(data.results, latestShown, context).verdict : null
   const scatter = scatterOf(data.results, latestShown, context)
@@ -123,9 +123,6 @@ export function HistoryHome() {
   const scale = test ? chartScale(test.primaryUnit, data.profile.unitSystem, last?.value ?? 0, isFineDistance(test.slug)) : { factor: 1, unit: '' }
   // Farbe nur, wenn auch die belastbare Einordnung der jüngsten Messung ein Urteil hat.
   const coloured = shown.length >= 2 && (latestVerdict === 'better' || latestVerdict === 'worse' || latestVerdict === 'within_noise')
-  const change = judged && test ? formatChange(test.slug, judged, locale, { units: data.profile.unitSystem }) : null
-  const improved =
-    judged == null ? null : judged.verdict === 'better' ? 'improved' : judged.verdict === 'worse' ? 'declined' : judged.verdict === 'within_noise' ? 'withinNoise' : 'noVerdict'
   const fmt = (v: number) => {
     if (!test) return String(v)
     const m = formatMeasurement(v, test.primaryUnit, locale, data.profile.unitSystem, isFineDistance(test.slug))
@@ -155,14 +152,35 @@ export function HistoryHome() {
       )}
 
       <div tabIndex={0} className="mb-3 overflow-x-auto">
-        <SegmentedControl<Range>
-          label={t('historyHome.range.all')}
+        <SegmentedControl<ProgressRange>
+          label={t('progress.period')}
           value={range}
           onChange={setRange}
           className="[&>button]:px-2 [&>button]:text-[13px]"
-          options={RANGES.map((key) => ({ value: key, label: t(`historyHome.range.${key}`) }))}
+          options={PROGRESS_RANGES.map((key) => ({ value: key, label: t(`progress.range.${key}`) }))}
         />
       </div>
+
+      {range === 'custom' && (
+        <div className="mb-3" data-testid="progress-custom">
+          <div className="grid grid-cols-2 gap-3 sm:max-w-md">
+            {(['from', 'to'] as const).map((key) => (
+              <label key={key} className="min-w-0">
+                <span className="label-tag">{t(`history.${key}`)}</span>
+                <input
+                  type="date"
+                  value={custom[key]}
+                  aria-invalid={window == null}
+                  aria-describedby={window == null ? 'progress-invalid' : undefined}
+                  onChange={(e) => { const { value } = e.target; setCustom((c) => ({ ...c, [key]: value })) }}
+                  className="mt-1.5 h-11 w-full rounded-[var(--radius-md)] border border-line bg-surface-sunken px-2 text-[16px]"
+                />
+              </label>
+            ))}
+          </div>
+          {window == null && <p id="progress-invalid" role="alert" className="mt-2 text-[13px] text-critical">{t('progress.invalid')}</p>}
+        </div>
+      )}
 
       <div className="space-y-3" data-testid="history-trend">
         {/* Wertkarte: die jüngste Messung im Zeitraum mit ihrer Kurve. Liegt nur eine
@@ -175,7 +193,11 @@ export function HistoryHome() {
         <div className="deep-card min-w-0 p-5">
           <h2 className="eyebrow">{pick(test?.name, locale) ?? ''}</h2>
           {points.length === 0 ? (
-            <p className="mt-3 text-[14px] text-[var(--k-deep-soft)]">{t('historyHome.noneInRange')}</p>
+            <>
+              <p className="mt-3 text-[14px] text-[var(--k-deep-soft)]">{t('historyHome.noneInRange')}</p>
+              {comparable.length > 0 && <p className="mt-1 text-[13px] text-[var(--k-deep-soft)]" data-testid="progress-last-overall">{t('progress.lastOverall', { date: formatDate(comparable[comparable.length - 1].performedAt, locale) })}</p>}
+              {otherInRange > 0 && <p className="mt-1 text-[13px] text-[var(--k-deep-soft)]" data-testid="progress-other">{t('history.leftOut', { count: otherInRange })}</p>}
+            </>
           ) : (
             <>
               <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
@@ -195,47 +217,8 @@ export function HistoryHome() {
           )}
         </div>
         )}
-        {points.length > 0 && (
-          <Panel className="p-[18px]">
-            {/* Veränderung im gewählten Zeitraum; grün nur, wenn sie über dem
-                eigenen Messfehler liegt (Regel 7). */}
-            <p className="text-[14px] text-ink-secondary">{change ? t('historyHome.change') : t('historyHome.latest')}</p>
-            <p className={cn('readout mt-0.5 text-[34px] leading-none font-semibold tracking-[-0.02em] break-words text-ink', coloured && improved === 'improved' && 'text-delta-up', coloured && improved === 'declined' && 'text-delta-down')}>
-              {(change ?? (last ? fmt(last.value) : '—')).replace(/\u00a0/g, ' ')}
-            </p>
-            <p className="mt-1 text-[13px] text-ink-muted">{change && `${t('change.firstToLast')} · `}{t(`historyHome.range.${range}`)}</p>
-            {test && held && <p className="mt-1 text-[13px] text-ink-secondary" data-testid="history-held">{heldText(test.slug, held, t, locale)}</p>}
-            {test && <DirectionNote slug={test.slug} />}
-            <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line pt-3 text-[13px] sm:grid-cols-4 [&>div]:min-w-0 [&>div]:[overflow-wrap:anywhere]">
-              <div>
-                <dt className="label-tag">{t('historyHome.first')}</dt>
-                <dd className="readout mt-0.5">{first ? fmt(first.value) : '—'}</dd>
-                <dd className="text-[12px] text-ink-muted">{first ? formatDate(first.performedAt, locale) : ''}</dd>
-              </div>
-              <div>
-                <dt className="label-tag">{t('historyHome.latest')}</dt>
-                <dd className="readout mt-0.5">{last ? fmt(last.value) : '—'}</dd>
-                <dd className="text-[12px] text-ink-muted">{last ? formatDate(last.performedAt, locale) : ''}</dd>
-              </div>
-              <div>
-                <dt className="label-tag">{t('historyHome.change')}</dt>
-                <dd className="readout mt-0.5">
-                  {!judged || !test ? '—' : formatDifference(test.slug, judged.difference, locale, { near: first!.value, units: data.profile.unitSystem })}
-                  {judged?.changePercent != null && <span className="ml-1 text-ink-muted">({change})</span>}
-                </dd>
-              </div>
-              <div>
-                <dt className="label-tag">{t('historyHome.development')}</dt>
-                <dd className={cn('mt-0.5 font-semibold', coloured && improved === 'improved' && 'text-delta-up', coloured && improved === 'declined' && 'text-delta-down')} data-testid="history-verdict" data-verdict={improved ?? 'insufficient'}>
-                  {improved ? t(`historyHome.${improved}`) : t('historyHome.insufficient')}
-                </dd>
-                {improved && (
-                  <dd className="text-[12px] text-ink-muted" data-testid="history-error">
-                    {judged?.detectable == null || !test ? t(judged?.reason === 'too_few' ? 'historyHome.errorUnknown' : 'historyHome.noBasis') : t('historyHome.errorBasis', { limit: formatLimit(test.slug, judged, locale, data.profile.unitSystem) })}
-                  </dd>
-                )}
-              </div>
-            </dl>
+        {test && points.length > 0 && (
+          <ProgressPanel progress={progress} test={test} coloured={coloured} context={context} latest={progress.current === comparable.at(-1)}>
             <ExcludedNote results={onDevice} comparable={comparable} className="mt-3 border-t border-line pt-2 text-[12px] text-ink-muted" />
             {device && (
               <p className="mt-3 border-t border-line pt-2 text-[12px] text-ink-muted" data-testid="history-device">
@@ -247,7 +230,7 @@ export function HistoryHome() {
                 {t('historyHome.rateRenamed', rate)}
               </p>
             )}
-          </Panel>
+          </ProgressPanel>
         )}
       </div>
 

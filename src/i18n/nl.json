@@ -603,6 +603,7 @@
     "gap": {
       "no_value": "Dit resultaat heeft geen beoordeelbare waarde.",
       "no_sex": "Zonder geslacht past geen referentiegroep.",
+      "sex_other": "Geen referentiegroep past bij de opgave ‘Anders’: de bronnen maken onderscheid tussen vrouwen en mannen.",
       "no_age": "Zonder geboortedatum past geen leeftijdsklasse.",
       "no_reference": "Voor deze test bestaat geen robuuste referentie. De waarde blijft vergelijkbaar met jezelf.",
       "anchor_only": "De bron noemt slechts één ankerwaarde, geen verdeling — dat toont een afstand, geen niveau.",

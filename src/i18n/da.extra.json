@@ -7760,24 +7760,57 @@
     "noSportTitle": "Vælg din sport",
     "noSportHint": "KYDON foreslår derefter præcis de tests, der måles for din disciplin."
   },
+  "progress": {
+    "title": "Præstationsudvikling",
+    "period": "Periode",
+    "range": {
+      "30": "30 dage",
+      "90": "90 dage",
+      "180": "180 dage",
+      "365": "365 dage",
+      "all": "Alle",
+      "custom": "Egen"
+    },
+    "invalid": "Starten ligger efter slutningen. Kontrollér datoerne.",
+    "lastOverall": "Seneste sammenlignelige måling: {{date}}.",
+    "current": "Aktuelt",
+    "latestInPeriod": "Seneste i perioden",
+    "best": "Bedste værdi i perioden",
+    "bestIsLast": "også den seneste måling",
+    "bestEver": "i alt {{value}} den {{date}}",
+    "count": "Målinger",
+    "days_one": "på {{count}} dag",
+    "days_other": "på {{count}} dage",
+    "rate": "Måleseriens tempo",
+    "per7": "{{amount}} på 7 dage",
+    "per30": "{{amount}} på 30 dage",
+    "perSpan": "{{amount}} på {{days}} dage",
+    "rateState": {
+      "up": "Stiger tydeligere end variationen: mere end grænsen på {{limit}}.",
+      "down": "Falder tydeligere end variationen: mere end grænsen på {{limit}}.",
+      "unclear": "Ingen klar retning: først mere end {{limit}} ville være mere end din variation.",
+      "provisional": "Foreløbigt: først efter fem målinger på forskellige dage og under samme forhold viser det sig, om dette er mere end variation."
+    },
+    "rateNote": "Beregnet som en ret linje gennem {{count}} målinger, ingen forudsigelse.",
+    "rateNone": "Det kræver tre målinger på forskellige dage, som tilsammen dækker mindst en uge.",
+    "next": "Næste måling",
+    "basis": {
+      "own_one": "Dit valgte interval: {{count}} dag.",
+      "own_other": "Dit valgte interval: {{count}} dage.",
+      "preset_one": "KYDONs standardværdi: {{count}} dag, ikke fra en undersøgelse.",
+      "preset_other": "KYDONs standardværdi: {{count}} dage, ikke fra en undersøgelse."
+    },
+    "noAdvice": "Tallene beskriver dine målinger. En enkelt værdi er ingen grund til at øge træningsbelastningen."
+  },
   "historyHome": {
     "eyebrow": "Historik",
     "title": "Udvikling",
     "intro": "Hver test over tid — absolut og, hvor det giver mening, i procent.",
-    "range": {
-      "1m": "1 måned",
-      "3m": "3 måneder",
-      "6m": "6 måneder",
-      "1y": "1 år",
-      "all": "Alle"
-    },
     "development": "Udvikling",
     "improved": "Forbedret",
     "declined": "Forringet",
     "stable": "Ingen klar ændring",
     "insufficient": "For få målinger endnu",
-    "first": "Første",
-    "latest": "Seneste",
     "change": "Ændring",
     "noneInRange": "Ingen måling i denne periode.",
     "chooseTest": "Vælg test",

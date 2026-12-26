@@ -72,9 +72,9 @@ test.describe('Veränderung gegen den eigenen Messfehler, Verlauf und Analyse (E
     await expect(page.getByTestId('change-certainty')).toHaveText('Besser, mehr als die übliche Schwankung')
     await ueberMehr(page, 'Verlauf')
     await expect(page.getByTestId('history-verdict')).toHaveAttribute('data-verdict', 'improved')
-    // Zeitraum wechseln: «1 Monat» zeigt noch die letzte Messung, die erste (vor 90 Tagen) fällt heraus.
-    await page.getByRole('radio', { name: '1 Monat' }).click()
-    await expect(page.locator('main').getByText('Letzte', { exact: true }).locator('xpath=following-sibling::*[1]')).toContainText('52')
+    // Zeitraum wechseln: «30 Tage» zeigt noch die letzte Messung, die erste (vor 90 Tagen) fällt heraus.
+    await page.getByRole('radio', { name: '30 Tage', exact: true }).click()
+    await expect(page.getByTestId('progress-current')).toContainText('52')
 
     // Analyse: dieselbe Aussage gegen denselben Messfehler.
     await ueberMehr(page, 'Analyse')
