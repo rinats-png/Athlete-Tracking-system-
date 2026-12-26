@@ -4,7 +4,7 @@ Stand: Zweig `cloud/produktpaket`. Zustände: **V** vorhanden und nachgewiesen (
 **v** vorhanden laut Code, ohne eigenen Nachweis, **B** verbesserungsbedürftig,
 **T** teilweise, **A** in Arbeit (andere Sitzung), **F** fehlt, **X** fehlerhaft.
 Die Spalte «Zustand» zeigt den Stand VOR der Änderung; «Commit» nennt, was danach gilt.
-Reihenfolge der Umsetzung: K02, K03, K04, K05, K01 zuletzt. K06–K13 sind nur abgeglichen.
+Reihenfolge der Umsetzung: K02, K03, K04, K05, K01 zuletzt; danach K06–K13.
 Pfade ohne Präfix liegen unter `src/`.
 
 | Fall | Zustand | Lücke | Änderung | Test | Commit |
@@ -24,36 +24,39 @@ Pfade ohne Präfix liegen unter `src/`.
 | K05.1 Planvorschau: ab welcher Woche Kosten | F | Vorschau sagt nichts zu Kosten (`features/plan/PlanPreviewScreen.tsx`); Pläne sind heute ohne Kauf; Beleg eingeschränkt: geprüft wird Wortlaut und Verweis, nicht die Preisaussage selbst | eine Zeile: alle Wochen ohne Kauf, Verweis Preise | `tests/produktpaket.spec.ts` (ohne Änderung rot) | f68dc8d93 |
 | K05.2 offline unbekannter Tarif: keine Gratiszusage | X | ohne je gelesenen Stand steht der Gratis-Tarif da (`features/profile/PricingScreen.tsx`); Beleg eingeschränkt: ohne Zahlungsanbieter, gespeicherter Stand nachgestellt | «noch nicht bestätigt», solange nie gelesen | `tests/produktpaket.spec.ts` (ohne Änderung rot) | f68dc8d93, b6d1ed356 |
 | K05.3 nach Ablauf Verlauf und Export da | v | `FREE_CORE` enthält Verlauf und Export; kein Ablauf-Prüffall | Nachweis: war vorhanden | `tests/produktpaket.spec.ts`  | f68dc8d93 |
-| K06.1 Erststart: Einstieg ohne leere Liste | v | `domain/startFocus.ts` `first` → `features/today/FirstVisit.tsx` | — | `tests/athleteToday.spec.ts` (nicht neu gelaufen) | |
-| K06.2 laufendes Training zuerst, Retest Nebenaktion | T | «Heute» kennt die laufende Einheit nur über die Leiste (`features/workout/ActiveWorkoutBar.tsx`) | offen | — | |
-| K06.3 kein erfundener Bereitschaftswert | v | `domain/readiness.ts` | — | `tests/readiness.spec.ts` (nicht neu gelaufen) | |
-| K07.1 zwei Ausfälle: kein Stapeln | B | nichts stapelt von selbst; «heute nachholen» erlaubt zwei Ausfälle am selben Tag (`features/plan/PlanCalendarScreen.tsx`) | offen | — | |
-| K07.2 Abbrechen: Kalender und Export unverändert | v | Verschieben erst nach Bestätigen; Woche neu verteilen und gemeinsames Zurücknehmen fehlen | offen | `tests/planCalendar.spec.ts` (nicht neu gelaufen) | |
-| K07.3 Trainer ändert parallel: Konflikt zeigen | F | keine Vorabprüfung beim Verschieben gefunden | offen | — | |
-| K08.1 ohne Rack nur verfügbare Alternative | T | ein Gerätefilter (`features/plan/gear.ts`), keine Profile je Ort | offen | — | |
-| K08.2 kein Treffer: überspringen oder selbst wählen | T | Satz kann offen bleiben, freie Wahl ausserhalb der Ersatzliste fehlt | offen | — | |
-| K08.3 Ortswechsel ändert keine Messungen | v | Geräteliste liegt getrennt vom Verlauf | — | — | |
-| K09.1 exakt n / mindestens n Wiederholungen | F | nur e1RM und Testbestwerte (`domain/training.ts`, `domain/historyQuery.ts`) | offen | — | |
-| K09.2 Handzeit und Lichtschranke getrennt | v | Vergleichbarkeit nach Verfahren und Variante (`domain/historyQuery.ts`) | — | `tests/messverfahren.spec.ts` (nicht neu gelaufen) | |
-| K09.3 ohne Norm Delta statt Perzentil | v | Regel 6, Referenzen nur mit Quelle | — | `tests/referenceGaps.spec.ts` (nicht neu gelaufen) | |
-| K10.1 offline: ausstehend statt verpasst | T | «verpasst» allein nach Datum (`features/plan/BlockScreen.tsx`), für Trainer keine Quittung | offen | — | |
-| K10.2 Widerruf leert auch den Gerätecache | v | Widerruf serverseitig und Kopien geprüft; dieser Fall nicht einzeln nachvollzogen | offen | `tests/trainerfreigabe.spec.ts` (nicht neu gelaufen) | |
-| K10.3 251 und 1001 Profile vollständig | T | Grossbestände teils geprüft, nicht mit diesen Zahlen an der Übersicht | offen | — | |
-| K11.1 gleiche Datei zweimal: eine Einheit | v | Aktivitäten über Kennung, Tabellen über `domain/activityReplace.ts` | — | `tests/activityImport.spec.ts` (nicht neu gelaufen) | |
-| K11.2 ähnliche Fremdquellen: Vorschau | T | keine Entscheidung zwischen zwei Quellen mit gleicher Uhrzeit | offen | — | |
-| K11.3 Teilfehler einzeln erneut versuchen | T | Fehler je Datei genannt (`features/runs/RunsScreen.tsx`), erneut nur über neue Auswahl | offen | — | |
-| K12.1 reduzierte Bewegung: keine Feier | v | `styles/theme.css` `.k-feier` | — | — | |
-| K12.2 stumm: kein Ton, Zeit sichtbar | T | Schalter gilt der Sprachansage, Signaltöne bleiben (`lib/workoutCues.ts`) | offen | — | |
-| K12.3 offline ohne Video: Text und Protokoll | v | Satzprotokoll braucht kein Video, Bilder sind Zugabe | — | `tests/umbau-offline.spec.ts` (nicht neu gelaufen) | |
-| K13.1 Teamziele standardmässig privat | F | keine Teamziele | offen (Servertabelle mit RLS nötig) | — | |
-| K13.2 Austritt entfernt den Beitrag | F | s. o. | offen | — | |
-| K13.3 Erholungswoche ohne Druck | F | s. o. | offen | — | |
+| K06.1 Erststart: Einstieg ohne leere Liste | v | `domain/startFocus.ts` `first` → `features/today/FirstVisit.tsx` | — (nur nachgewiesen) | `tests/produktpaket-2.spec.ts` | 4752268f5 |
+| K06.2 laufendes Training zuerst, Retest Nebenaktion | T | «Heute» kennt die laufende Einheit nur über die Leiste (`features/workout/ActiveWorkoutBar.tsx`) | laufende Einheit ist die Hauptkarte, fällige Wiederholung als Nebenaktion (`features/today/RunningCard.tsx`) | `tests/produktpaket-2.spec.ts` | 4752268f5 |
+| K06.3 kein erfundener Bereitschaftswert | v | `domain/readiness.ts` | — (nur nachgewiesen) | `tests/produktpaket-2.spec.ts` | 4752268f5 |
+| K07.1 zwei Ausfälle: kein Stapeln | B | nichts stapelt von selbst; «heute nachholen» erlaubt zwei Ausfälle am selben Tag (`features/plan/PlanCalendarScreen.tsx`) | «nachholen» stapelt nicht mehr; «neu verteilen» mit Vorschau und Zurücknehmen. «Woche wiederholen» fehlt | `tests/produktpaket-2.spec.ts` | 8d0e81410 |
+| K07.2 Abbrechen: Kalender und Export unverändert | v | Verschieben erst nach Bestätigen; Woche neu verteilen und gemeinsames Zurücknehmen fehlen | — (nur nachgewiesen) | `tests/produktpaket-2.spec.ts` | 8d0e81410 |
+| K07.3 Trainer ändert parallel: Konflikt zeigen | F | keine Vorabprüfung beim Verschieben gefunden | Konflikt vor der Übernahme; belegt mit zweitem Fenster, nicht mit einem Trainergerät (dafür gibt es keinen Serverweg) | `tests/produktpaket-2.spec.ts` | 8d0e81410 |
+| K08.1 ohne Rack nur verfügbare Alternative | T | ein Gerätefilter (`features/plan/gear.ts`), keine Profile je Ort | Geräteliste je Ort (Studio, Zuhause, Unterwegs) | `tests/produktpaket-2.spec.ts` | 4003091af |
+| K08.2 kein Treffer: überspringen oder selbst wählen | T | Satz kann offen bleiben, freie Wahl ausserhalb der Ersatzliste fehlt | Übung überspringen oder aus der Datenbank selbst wählen (Trainerschranke gilt) | `tests/produktpaket-2.spec.ts` | 4003091af |
+| K08.3 Ortswechsel ändert keine Messungen | v | Geräteliste liegt getrennt vom Verlauf | — (nur nachgewiesen) | `tests/produktpaket-2.spec.ts` | 4003091af |
+| K09.1 exakt n / mindestens n Wiederholungen | F | nur e1RM und Testbestwerte (`domain/training.ts`, `domain/historyQuery.ts`) | Rekord genau/mindestens n mit antippbarem Datum, ohne Aufwärmsätze | `tests/produktpaket-2.spec.ts` | 1c9ccb1f5 |
+| K09.2 Handzeit und Lichtschranke getrennt | v | Vergleichbarkeit nach Verfahren und Variante (`domain/historyQuery.ts`) | — (nur nachgewiesen) | `tests/produktpaket-2.spec.ts` | 1c9ccb1f5 |
+| K09.3 ohne Norm Delta statt Perzentil | v | Regel 6, Referenzen nur mit Quelle | — (nur nachgewiesen) | `tests/produktpaket-2.spec.ts` | 1c9ccb1f5 |
+| K10.1 offline: ausstehend statt verpasst | T | «verpasst» allein nach Datum (`features/plan/BlockScreen.tsx`), für Trainer keine Quittung | Status als Text mit Zeichen, Filter nach Bedarf; Soll-Zahl für den Trainer gibt es nicht | `tests/produktpaket-2.spec.ts` (nachgebildeter Server) | 157fc9c2c |
+| K10.2 Widerruf leert auch den Gerätecache | v | Widerruf serverseitig und Kopien geprüft; dieser Fall nicht einzeln nachvollzogen | Ansicht lädt bei Rückkehr neu und leert widerrufene Werte; sie liegen nie im Gerätespeicher | `tests/produktpaket-2.spec.ts` (nachgebildeter Server) | 157fc9c2c |
+| K10.3 251 und 1001 Profile vollständig | T | Grossbestände teils geprüft, nicht mit diesen Zahlen an der Übersicht | Athletenliste in Seiten geholt (`lib/supabase/planAssign.ts`); Zuweisungsliste weiter auf 50 begrenzt | `tests/produktpaket-2.spec.ts` (nachgebildeter Server) | 157fc9c2c |
+| K11.1 gleiche Datei zweimal: eine Einheit | v | Aktivitäten über Kennung, Tabellen über `domain/activityReplace.ts` | — (nur nachgewiesen) | `tests/produktpaket-2.spec.ts` | c3db93e8d |
+| K11.2 ähnliche Fremdquellen: Vorschau | T | keine Entscheidung zwischen zwei Quellen mit gleicher Uhrzeit | ähnliche Einheiten in der Vorschau, abwählbar; gelöscht wird nichts | `tests/produktpaket-2.spec.ts` | c3db93e8d |
+| K11.3 Teilfehler einzeln erneut versuchen | T | Fehler je Datei genannt (`features/runs/RunsScreen.tsx`), erneut nur über neue Auswahl | fehlgeschlagene Datei einzeln neu wählen. «Letzter Erfolg» wird nicht gespeichert | `tests/produktpaket-2.spec.ts` | c3db93e8d |
+| K12.1 reduzierte Bewegung: keine Feier | v | `styles/theme.css` `.k-feier` | zusätzlich Schalter «Animationen» | `tests/produktpaket-2.spec.ts` | d771a89b8 |
+| K12.2 stumm: kein Ton, Zeit sichtbar | T | Schalter gilt der Sprachansage, Signaltöne bleiben (`lib/workoutCues.ts`) | Schalter «Signaltöne», getrennt von den Ansagen | `tests/produktpaket-2.spec.ts` | d771a89b8 |
+| K12.3 offline ohne Video: Text und Protokoll | v | Satzprotokoll braucht kein Video, Bilder sind Zugabe | — (nur nachgewiesen) | `tests/produktpaket-2.spec.ts` | d771a89b8 |
+| K13.1 Teamziele standardmässig privat | F | keine Teamziele | Teamziele neu (`features/team`, Migration 20261226100000), hinter `VITE_TEAM_GOALS`; nicht produktiv | `tests/produktpaket-2.spec.ts` (nachgebildeter Server), `tests/teamziele-db.spec.ts` (lokales Postgres) | 5e0ef59fc |
+| K13.2 Austritt entfernt den Beitrag | F | s. o. | s. o. | `tests/produktpaket-2.spec.ts`, `tests/teamziele-db.spec.ts` | 5e0ef59fc |
+| K13.3 Erholungswoche ohne Druck | F | s. o. | s. o.; Erholungswoche per Schalter oder Übergangsblock im Plan | `tests/produktpaket-2.spec.ts` | 5e0ef59fc |
 
 ## Zählung nach der Umsetzung
 
-8 V (in der Oberfläche belegt: K01.2, K01.3, K02.1, K03.1, K03.2, K03.3, K04.2, K05.3), 17 v (davon 7 aus K01–K05 nur
-eingeschränkt belegt, siehe Spalte «Lücke»: K01.1, K02.2, K02.3, K04.1, K04.3, K05.1, K05.2; die übrigen 10 laut Code),
-1 B, 8 T, 5 F. Zusammen 39.
+32 V (in der Oberfläche belegt: K01.2, K01.3, K02.1, K03.1, K03.2, K03.3, K04.2, K05.3 und alle 24 Fälle K06–K13), 7 v
+(nur eingeschränkt belegt, siehe Spalte «Lücke»: K01.1, K02.2, K02.3, K04.1, K04.3, K05.1, K05.2). Zusammen 39.
+Nicht abgenommen: die unabhängige Prüfung fehlt.
+
+Ohne eigenen Fall und noch offen: K06 Begründung, Zeit und Gerät an der Hauptaktion nur so weit wie bisher; K07 «Woche
+wiederholen»; K10 Soll-Zahl für den Trainer; K11 «letzter Erfolg»; K13 Meldung der Einheiten nur beim Öffnen der Seite.
 
 ## Lese-Prüfung zu K01–K05
 
@@ -71,7 +74,8 @@ der Ansagebereich steht vorab; «kostenlos» nur nach gelesenem Tarif ohne laufe
 
 - K05.1: Die neue Zeile in der Planvorschau ist eine Aussage zum Preis («ohne Kauf nutzbar»). Sie gibt den heutigen Stand wieder
   (keine Schranke vor Planbildschirmen). Bitte bestätigen. Probezeit und Verlängerung zeigt die Vorschau nicht, weil Pläne nichts kosten.
-- K13: Teamziele brauchen eine neue Servertabelle mit RLS; vor dem Bau Umfang und Sichtbarkeit festlegen.
+- K13: umgesetzt nach Entscheid vom 26.12. Vor dem Einschalten: Datenschutztext, Migration 20261226100000 einspielen,
+  `VITE_TEAM_GOALS=on`. Festgelegt wurde dabei: nur Sichtbare zählen in der Gruppe (auch keine anonyme Summe), Reihenfolge nach Namen.
 
 ## Nicht geprüft
 

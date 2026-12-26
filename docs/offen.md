@@ -9,9 +9,10 @@ Stand: 25. Dezember 2026
 
 ## Stand 26.12. — Ergänzungspaket Produktverbesserung (Zweig `cloud/produktpaket`)
 
-K01 bis K05 umgesetzt (mit dem Abgleichstand 4fbfe4f32), Stand je Fall in [sprint/PRODUKTPAKET.md](sprint/PRODUKTPAKET.md). Nicht in `cloud/integration` eingemergt.
-Offen: Nachprüfung der Abgleichbehebung, K01 gegen echten Server, K06–K13 nur abgeglichen, unabhängige Prüfung, Firefox/WebKit/echtes Gerät.
-Betreiber: Preisaussage in der Planvorschau bestätigen; Umfang der Teamziele (K13) festlegen.
+K01 bis K13 umgesetzt, Stand je Fall in [sprint/PRODUKTPAKET.md](sprint/PRODUKTPAKET.md). Nicht in `cloud/integration` eingemergt.
+Offen: unabhängige Prüfung, K01 gegen echten Server, Firefox/WebKit/echtes Gerät. Teamziele (K13) nur lokal erprobt, hinter
+`VITE_TEAM_GOALS`, Migration 20261226100000 nicht eingespielt.
+Betreiber: Preisaussage in der Planvorschau bestätigen; Datenschutztext für Teamziele vor dem Einschalten.
 
 ## Stand 26.12. — Sicherungsprüfung, Wissenschaft 2.2, Berechtigungskorrektur
 

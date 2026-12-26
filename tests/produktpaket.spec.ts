@@ -224,7 +224,9 @@ test.describe('K01 bis K05: Befunde der Lese-Prüfung', () => {
     await other.waitForTimeout(1500)
     await expect(other.getByTestId('other-window')).toHaveCount(0)
     await expect(other.getByTestId('run-active')).toBeVisible()
-    await expect(page.getByTestId('other-window')).toBeVisible()
+    // Die Uhr hier bleibt bedienbar (ihre Schutzsperren auch), überschreibt den Lauf dort aber nicht.
+    await expect(page.getByTestId('clock-start')).toBeDisabled()
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.workout.active.v1') ?? 'null')?.path)).toContain('/plan/lauf')
   })
 
   test('K02.3: schliesst das schreibende Fenster, geht es im anderen von selbst weiter', async ({ page, context }) => {

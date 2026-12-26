@@ -270,7 +270,7 @@ const AUSNAHMEN: Record<string, string> = {
   'lib/supabase/auth.ts': 'Konto löschen: fragt `mayLeave` selbst; Abmelden: meldet nur das eigene Gerät vom Push ab',
   'lib/analytics.ts': 'anonyme Zählung, ohne Konto und ohne Inhalte des Bestands',
 }
-const NUR_LESEN = ['my_coaches', 'envelope_public_of', 'coach_shared_checkins', 'coach_plan_moves', 'coach_plan_progress', 'push_my_athletes', 'my_coach_plan_grant', 'my_coach_status', 'is_analytics_admin', 'my_pool_owner', 'my_account_deletion', 'my_data_deleted_at']
+const NUR_LESEN = ['my_coaches', 'envelope_public_of', 'coach_shared_checkins', 'coach_plan_moves', 'coach_plan_progress', 'push_my_athletes', 'my_coach_plan_grant', 'my_coach_status', 'is_analytics_admin', 'my_pool_owner', 'my_account_deletion', 'my_data_deleted_at', 'team_goal_board']
 /** Auswertung der Betreiber: lesend, Name als Variable. */
 const LESENDE_DATEIEN = ['lib/supabase/analyticsAdmin.ts']
 

@@ -39,21 +39,22 @@ export async function fetchBoard(goalId: string, week: string): Promise<BoardRow
   return (data as { display_name: string; units: number | null }[]).map((r) => ({ name: r.display_name, units: r.units }))
 }
 
-type Client = NonNullable<Awaited<ReturnType<typeof getSupabase>>>
-async function write(carries: Carries, request: (supabase: Client, userId: string) => PromiseLike<{ error: unknown }>): Promise<boolean> {
+type Out = Extract<Awaited<ReturnType<typeof outgoing>>, { ok: true }>
+/** Vor jedem Aufruf das Tor; geschrieben wird nur über `send` (`outgoing.ts`). */
+async function write(carries: Carries, run: (out: Out) => Promise<{ error: unknown }>): Promise<boolean> {
   const out = await outgoing(carries)
-  if (!out.ok) return false
-  const { error } = await out.send((supabase) => request(supabase, out.userId))
-  return !error
+  return out.ok && !(await run(out)).error
 }
 
-export const createTeamGoal = (name: string, target: number) => write('new', (s, uid) => s.from('team_goals').insert({ coach_id: uid, name, target_units: target }))
-export const deleteTeamGoal = (id: string) => write('account', (s) => s.from('team_goals').delete().eq('id', id))
+export const createTeamGoal = (name: string, target: number) =>
+  write('new', (o) => o.send((s) => s.from('team_goals').insert({ coach_id: o.userId, name, target_units: target })))
+export const deleteTeamGoal = (id: string) => write('account', (o) => o.send((s) => s.from('team_goals').delete().eq('id', id)))
 /** Beitreten ist privat: sichtbar wird erst, wer das eigens einschaltet. */
-export const joinTeamGoal = (id: string) => write('new', (s, uid) => s.from('team_goal_members').insert({ goal_id: id, user_id: uid }))
-export const leaveTeamGoal = (id: string) => write('account', (s, uid) => s.from('team_goal_members').delete().eq('goal_id', id).eq('user_id', uid))
+export const joinTeamGoal = (id: string) => write('new', (o) => o.send((s) => s.from('team_goal_members').insert({ goal_id: id, user_id: o.userId })))
+export const leaveTeamGoal = (id: string) => write('account', (o) => o.send((s) => s.from('team_goal_members').delete().eq('goal_id', id).eq('user_id', o.userId)))
 export const setTeamVisibility = (id: string, visible: boolean, displayName: string) =>
-  write(visible ? 'new' : 'account', (s, uid) => s.from('team_goal_members').update({ visible, display_name: displayName.trim().slice(0, 40) }).eq('goal_id', id).eq('user_id', uid))
+  write(visible ? 'new' : 'account', (o) => o.send((s) => s.from('team_goal_members').update({ visible, display_name: displayName.trim().slice(0, 40) }).eq('goal_id', id).eq('user_id', o.userId)))
 export const publishTeamUnits = (id: string, week: string, units: number) =>
-  write('store', (s, uid) => s.from('team_goal_weeks').upsert({ goal_id: id, user_id: uid, week_start: week, units }, { onConflict: 'goal_id,user_id,week_start' }))
-export const withdrawTeamUnits = (id: string, week: string) => write('account', (s, uid) => s.from('team_goal_weeks').delete().eq('goal_id', id).eq('user_id', uid).eq('week_start', week))
+  write('store', (o) => o.send((s) => s.from('team_goal_weeks').upsert({ goal_id: id, user_id: o.userId, week_start: week, units }, { onConflict: 'goal_id,user_id,week_start' })))
+export const withdrawTeamUnits = (id: string, week: string) =>
+  write('account', (o) => o.send((s) => s.from('team_goal_weeks').delete().eq('goal_id', id).eq('user_id', o.userId).eq('week_start', week)))

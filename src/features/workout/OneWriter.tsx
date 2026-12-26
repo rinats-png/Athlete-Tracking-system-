@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useExtraReady } from '@/features/shared/useExtraReady'
+import type { ActiveWorkout } from '@/domain/activeWorkout'
 import { WORKOUT_KEY, readActiveWorkout, useActiveWorkout } from '@/lib/activeWorkout'
 
 const LOCK = 'kydon-workout-writer'
@@ -24,14 +25,20 @@ const GIVE_WAY_MS = 300
 export function OneWriter({ children }: { children: ReactNode }) {
   const { t } = useTranslation()
   const active = useActiveWorkout()
-  const running = active != null
+  // Nur der Bildschirm der laufenden Einheit schreibt an ihr: die Uhr im zweiten
+  // Fenster bleibt neben einem laufenden Plan bedienbar (und dort die Schutzsperre sichtbar).
+  const { pathname } = useLocation()
+  const here = (w?: { path: string } | null) => w != null && w.path.split('?')[0] === pathname
+  // Läuft eine Uhr aus einer Einheit heraus, gehört auch deren Bildschirm dazu.
+  const shows = (w: ActiveWorkout | null) => here(w) || here(w?.parent)
+  const running = shows(active)
   // `wait`: beim Öffnen läuft schon eine Einheit — erst zeigen, wenn die Sperre da ist.
-  const [state, setState] = useState<'idle' | 'wait' | 'mine' | 'other'>(() => (!navigator.locks ? 'mine' : readActiveWorkout() ? 'wait' : 'idle'))
+  const [state, setState] = useState<'idle' | 'wait' | 'mine' | 'other'>(() => (!navigator.locks ? 'mine' : shows(readActiveWorkout()) ? 'wait' : 'idle'))
   const [claim, setClaim] = useState(0)
   const texts = useExtraReady()
   // Verdrängt oder zu spät: sonst startete dieses Fenster nach dem Abschluss dort von selbst eine neue Einheit.
   const [held, setHeld] = useState(false)
-  if (state === 'other' && active && !held) setHeld(true)
+  if (state === 'other' && running && !held) setHeld(true)
   const steal = useRef(false)
   const elsewhere = useRef(false)
 
@@ -100,7 +107,7 @@ export function OneWriter({ children }: { children: ReactNode }) {
     }
   }, [claim, running])
 
-  if (!held && !(state === 'wait' && active)) return <>{children}</>
+  if (!held && !(state === 'wait' && running)) return <>{children}</>
   if (!held || !texts) return null
   return (
     <div role="status" className="panel mx-auto mt-6 max-w-md p-5 text-center" data-testid="other-window">
