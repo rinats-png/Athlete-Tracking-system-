@@ -753,6 +753,8 @@ test('Dialoge: Tastatur, Fokusfalle, Escape, Rückkehr, axe im offenen Zustand',
     d.vor?.(a.store)
     await openStore(page, a.store)
     await lade(page, d.route)
+    // Der Check-in kommt auf «Heute» nachgeladen: kurz auf den Auslöser warten.
+    await page.locator(d.opener).first().waitFor({ timeout: 10_000 }).catch(() => {})
     if ((await page.locator(d.opener).count()) === 0) {
       befunde.push({ wo: `${d.wo}: Auslöser nicht gefunden`, geoeffnet: false, fokusDrin: false, bleibtDrin: false, escSchliesst: false, fokusZurueck: false, axe: [] })
       continue
