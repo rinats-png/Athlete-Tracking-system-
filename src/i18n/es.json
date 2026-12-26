@@ -603,6 +603,7 @@
     "gap": {
       "no_value": "Este resultado no tiene un valor evaluable.",
       "no_sex": "Sin sexo no encaja ningún grupo de referencia.",
+      "sex_other": "Ningún grupo de referencia encaja con la indicación «Otro»: las fuentes separan mujeres y hombres.",
       "no_age": "Sin fecha de nacimiento no encaja ningún grupo de edad.",
       "no_reference": "No hay referencia robusta para este test. El valor sigue siendo comparable contigo mismo.",
       "anchor_only": "La fuente indica solo un ancla, sin distribución — eso muestra una distancia, no un nivel.",

@@ -340,7 +340,7 @@ function comparisonGap(kind: ComparisonKind, result: StoredResult, context: Rati
   const required = REQUIREMENT_GAPS.filter(([reason]) => excluded.has(reason))
   const open = required.find(([reason]) => reason.endsWith('_unknown'))
   if (open) return open[1]
-  if (excluded.has('sex_unknown')) return 'no_sex'
+  if (excluded.has('sex_unknown')) return subject.sex === 'other' ? 'sex_other' : 'no_sex'
   if (excluded.has('age_unknown')) return 'no_age'
   if (required.length) return required[0][1]
   if (excluded.size) return 'no_reference'

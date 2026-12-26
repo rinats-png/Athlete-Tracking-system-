@@ -603,6 +603,7 @@
     "gap": {
       "no_value": "Für dieses Ergebnis liegt kein auswertbarer Wert vor.",
       "no_sex": "Ohne Geschlecht passt keine Referenzgruppe.",
+      "sex_other": "Für die Angabe «Divers» passt keine Referenzgruppe: Die Quellen trennen nach Frauen und Männern.",
       "no_age": "Ohne Geburtsdatum passt keine Altersklasse.",
       "no_reference": "Für diesen Test liegt keine belastbare Referenz vor. Der Wert bleibt vergleichbar mit dir selbst.",
       "anchor_only": "Die Quelle nennt nur einen Bezugswert, keine Verteilung — daraus lässt sich ein Abstand zeigen, aber keine Stufe.",

@@ -145,6 +145,8 @@ export type ExclusionReason =
 /**
  * Warum es keine Stufe gibt.
  *
+ *   no_sex              zum Geschlecht fehlt die Angabe
+ *   sex_other           «Divers» ist angegeben; die Gruppen der Quellen sind nach Frauen und Männern getrennt
  *   orientation_only    nur ein Perzentil zur Orientierung (Protokoll oder Gruppe weicht ab)
  *   mean_only           die Quelle erlaubt nur den Abstand zum Gruppenmittel
  *   small_sample        30 bis 49 Personen: nur der Mittelpunkt der Gruppe (groupSize.ts)
@@ -171,7 +173,7 @@ export type ExclusionReason =
  *   other_group         die Norm gilt für ein anderes Niveau, eine andere Position oder Gewichtsklasse
  */
 export type RatingGap =
-  | 'no_value' | 'no_sex' | 'no_age' | 'no_reference' | 'anchor_only' | 'median_only' | 'mean_only'
+  | 'no_value' | 'no_sex' | 'sex_other' | 'no_age' | 'no_reference' | 'anchor_only' | 'median_only' | 'mean_only'
   | 'above_range' | 'below_range' | 'range_only' | 'implausible_value' | 'age_open'
   | 'source_band' | 'orientation_only' | 'small_sample' | 'field_only' | 'sample_unproven' | 'comparison_locked' | 'license_pending' | 'old_protocol' | 'reference_withdrawn' | 'data_doubt' | 'missing_condition'
   | 'no_level' | 'no_position' | 'no_weight_class' | 'no_method' | 'other_method' | 'other_group'
@@ -463,7 +465,7 @@ export function selectReferences(
     else if (!keys.length) gap = 'no_value'
     else if (missing?.[0].endsWith('_unknown')) gap = missing[1]
     // Fehlt nur Geschlecht oder Alter, passt sonst alles: das geht jeder Norm vor, die nicht passt oder gesperrt ist.
-    else if (excluded.sex_unknown) gap = 'no_sex'
+    else if (excluded.sex_unknown) gap = subject.sex === 'other' ? 'sex_other' : 'no_sex'
     else if (excluded.age_unknown) gap = 'no_age'
     else if (missing) gap = missing[1]
     else if (withheld) gap = WITHHELD_GAP[withheld.reason]

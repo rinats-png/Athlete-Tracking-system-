@@ -133,7 +133,7 @@ test.describe('Einordnung', () => {
       { sex: 'other', birthDate: '1998-01-01', disciplineIds: [] },
     )
     expect(rating.level).toBeNull()
-    expect(rating.gap).toBe('no_sex')
+    expect(rating.gap).toBe('sex_other')
   })
 
   test('das Alter zum Messzeitpunkt zählt, nicht das heutige', () => {
