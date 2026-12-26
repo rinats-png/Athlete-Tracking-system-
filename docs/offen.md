@@ -7,6 +7,12 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 25. Dezember 2026
 
+## Stand 26.12. — Sofortkorrektur nach der W1-Behebung (`78371e8c8`)
+
+- Nachprüfung: auslieferbar ja (nachgestellter Server). Reste, keine Hindernisse: Passt das Dokument, aber nicht die Zeitreihen in den Speicher, rückt
+  `seriesSyncedAt` trotzdem vor (Server unversehrt; Abhilfe: `mergeSeriesRows` meldet das Scheitern). Die Einwilligung steht in der Sicherungskopie
+  weiter als erteilt, ohne Einträge.
+
 ## Stand 26.12. — Sicherungsprüfung, Wissenschaft 2.2, Berechtigungskorrektur
 
 - Berechtigungskorrektur: Sicherung außerhalb der Datenbank erstellt, zehn Vorprüfungen ohne Befund. **Nicht eingespielt**: die Rückfrage des
