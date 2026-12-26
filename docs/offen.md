@@ -1537,3 +1537,7 @@ Kein Pmax, F0 und v0, wenn die schwerste Zusatzlast unter **50 % der Körpermass
 - Kein Oberflächentext nennt die Schwelle oder fordert zu einer Last auf. Die Testanleitung nennt weiter «z. B. 25 % und 50 % der Körpermasse».
 - **Frage an die Fachperson:** Sind 50 % (und das Beispiel in der Anleitung) für Jugendliche und Ungeübte vertretbar?
 - Gespeicherte Werte bleiben unverändert.
+
+## Stand 26.12. — Formelabgleich nachgeführt (Zweig `cloud/formeln-2612`)
+
+Offen aus dem externen Abgleich: Schlüssel 20, 26, 28, 56 ([sprint/EXTERNER-ABGLEICH.md](sprint/EXTERNER-ABGLEICH.md), letzter Abschnitt). Die 331 externen Proben sind auf dem heutigen Stand nicht nachgemessen (Paket liegt nicht im Repository). Keine Codeänderung, nicht abgenommen.
