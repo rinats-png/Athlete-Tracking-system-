@@ -5,6 +5,8 @@ Statuswerte, getrennt gehalten: **erledigt** (integriert und nachgewiesen), **te
 ([docs/masterauftraege/01-UMSETZUNGSAUFTRAG.md](docs/masterauftraege/01-UMSETZUNGSAUFTRAG.md), [MASTERORDER.md](docs/masterauftraege/MASTERORDER.md)).
 Belege: Quelltext und Prüffälle in diesem Repository, Prüfberichte in [docs/audit/](docs/audit/).
 
+Nachtrag 26.12.: Produktionsauslieferung technisch nachgeprüft ([Bericht](docs/sprint/berichte/2026-12-26_PRODUKTION.md)); keine Zeile dieser Matrix gilt dadurch als abgenommen.
+
 ## 1. Fachliche Integrität (Auftrag D)
 
 | ID | Anforderung | Status | Nachweis / Lücke | Abnahme |

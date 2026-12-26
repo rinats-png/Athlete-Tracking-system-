@@ -5,7 +5,17 @@ Wird am Ende jeder Antwort in einer Zeile pro Punkt wiederholt und hier
 nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 `docs/entscheidungen.md`.
 
-Stand: 25. Dezember 2026
+Stand: 26. Dezember 2026
+
+## Stand 26.12. — Produktion
+
+Berechtigungskorrektur und Sofortkorrektur sind eingespielt, App `e189058c8` ist live; unabhängig nachgeprüft, **nicht fachlich
+abgenommen** (alles hinter der Anmeldung ungeprüft). Bericht: [sprint/berichte/2026-12-26_PRODUKTION.md](sprint/berichte/2026-12-26_PRODUKTION.md).
+Die Zeilen zu «Einspielen» und «Freigabe der Sofortkorrektur» weiter unten sind damit erledigt.
+
+- Betreiber: Prüfung mit zwei eigenen Testkonten (Schritte im Bericht); beide Rückbau-Dateien sicher aufbewahren.
+- Mit Freigabe: Migrationsnummern abgleichen; Sicherungsschema nach der Abnahme entfernen; Korrekturdatei ins Repository.
+- Technisch offen: 90-Tage-Aufräumen, `push` 401/503, `npm audit` (Prüfung `gate` rot).
 
 
 

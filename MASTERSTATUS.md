@@ -3,6 +3,10 @@
 Quelle: lokaler Arbeitsstand, zusammengefasst und bereinigt. Alle Zahlen sind die zuletzt **gemessenen**; nichts wurde
 geschätzt, um besser auszusehen. Wo ein Wert veraltet sein kann, steht der Zeitpunkt dabei.
 
+## Nachtrag 26.12.2026: Produktion
+
+Datenbankkorrekturen eingespielt, App `e189058c8` live, nicht fachlich abgenommen. Siehe [Bericht](docs/sprint/berichte/2026-12-26_PRODUKTION.md).
+
 ## 0. Aktueller Stand (22.12.2026, 18:00) – geht allem Folgenden vor
 
 Die Abschnitte 1 bis 8 beschreiben den Stand der **Übergabe** vom Mittag und bleiben als Vergleich stehen. Laufende Zahlen stehen in den
