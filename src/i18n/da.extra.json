@@ -4435,7 +4435,7 @@
     "no": "nej",
     "progress": "Fremgang",
     "withdraw": "Træk tilbage",
-    "noProgress": "Intet rapporteret endnu.",
+    "noProgress": "Ingen melding endnu. Enheden kan være offline; intet tæller som misset.",
     "sessionN": "Session {{n}}",
     "link": "Tildel plan til atlet",
     "status": {
@@ -4451,7 +4451,19 @@
     "moves": "Flyttede træninger",
     "noMoves": "Ingen flytninger.",
     "moveLine": "{{from}} → {{to}}",
-    "ruleNote": "Planen indeholder regelbaserede pas. De ankommer kun, hvis personens profil har sportsgren og træningsår, og reglen gælder. Ellers kan personen ikke acceptere planen."
+    "ruleNote": "Planen indeholder regelbaserede pas. De ankommer kun, hvis personens profil har sportsgren og træningsår, og reglen gælder. Ellers kan personen ikke acceptere planen.",
+    "need": {
+      "filter": "Filtrér efter behov",
+      "all": "Alle",
+      "waiting": "Afventer svar",
+      "reporting": "Meldinger afventes",
+      "unknown": "Status ukendt"
+    },
+    "needLine": {
+      "waiting": "Venter på svar.",
+      "reporting": "Afventer: det, enheden ikke har meldt endnu, tæller ikke som misset.",
+      "unknown": "Ukendt: „gennemført“ er ikke delt."
+    }
   },
   "lib": {
     "save": "Gem som skabelon",

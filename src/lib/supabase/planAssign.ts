@@ -186,8 +186,18 @@ export async function fetchMoves(id: string): Promise<AssignResult<ReportedMove[
 export async function fetchLinkedAthletes(): Promise<AssignResult<LinkedAthlete[]>> {
   const r = await ready('account')
   if (!r.ok) return r
-  const { data, error } = await r.supabase.from('coach_athlete_links').select('athlete_id, athletes(first_name, last_name, user_id)').eq('status', 'active')
-  if (error || !Array.isArray(data)) return fail('failed')
+  // In Seiten (K10): ohne Bereich liefert der Server höchstens 1000 Zeilen und schneidet still ab.
+  // Ende, sobald eine Seite nichts Neues mehr bringt.
+  const byAthlete = new Map<string, unknown>()
+  for (let from = 0; ; ) {
+    const page = await r.supabase.from('coach_athlete_links').select('athlete_id, athletes(first_name, last_name, user_id)').eq('status', 'active').order('athlete_id').range(from, from + 499)
+    if (page.error || !Array.isArray(page.data)) return fail('failed')
+    const before = byAthlete.size
+    for (const row of page.data as unknown as { athlete_id: string }[]) byAthlete.set(row.athlete_id, row)
+    if (byAthlete.size === before) break
+    from += page.data.length
+  }
+  const data = [...byAthlete.values()]
   const list: LinkedAthlete[] = []
   for (const row of data as unknown as { athlete_id: string; athletes: { first_name: string | null; last_name: string | null; user_id: string | null } | { first_name: string | null; last_name: string | null; user_id: string | null }[] | null }[]) {
     const a = Array.isArray(row.athletes) ? row.athletes[0] : row.athletes

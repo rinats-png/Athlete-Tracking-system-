@@ -4435,7 +4435,7 @@
     "no": "nee",
     "progress": "Voortgang",
     "withdraw": "Intrekken",
-    "noProgress": "Nog niets gemeld.",
+    "noProgress": "Nog geen melding. Het toestel kan offline zijn; niets telt als gemist.",
     "sessionN": "Training {{n}}",
     "link": "Plan toewijzen aan atleet",
     "status": {
@@ -4451,7 +4451,19 @@
     "moves": "Verplaatste trainingen",
     "noMoves": "Geen verplaatsingen.",
     "moveLine": "{{from}} → {{to}}",
-    "ruleNote": "Dit plan bevat trainingen op basis van regels. Ze komen alleen aan als in het profiel van de persoon een sport en trainingsjaren staan en de regel van toepassing is. Anders kan die persoon het plan niet aannemen."
+    "ruleNote": "Dit plan bevat trainingen op basis van regels. Ze komen alleen aan als in het profiel van de persoon een sport en trainingsjaren staan en de regel van toepassing is. Anders kan die persoon het plan niet aannemen.",
+    "need": {
+      "filter": "Filteren op behoefte",
+      "all": "Alle",
+      "waiting": "Wacht op antwoord",
+      "reporting": "Meldingen volgen",
+      "unknown": "Status onbekend"
+    },
+    "needLine": {
+      "waiting": "Wacht op antwoord.",
+      "reporting": "In afwachting: wat het toestel nog niet heeft gemeld, telt niet als gemist.",
+      "unknown": "Onbekend: ‘gedaan’ is niet gedeeld."
+    }
   },
   "lib": {
     "save": "Opslaan als sjabloon",

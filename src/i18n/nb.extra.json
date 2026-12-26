@@ -4435,7 +4435,7 @@
     "no": "nei",
     "progress": "Fremgang",
     "withdraw": "Trekk tilbake",
-    "noProgress": "Ingenting rapportert ennå.",
+    "noProgress": "Ingen melding ennå. Enheten kan være frakoblet; ingenting regnes som tapt.",
     "sessionN": "Økt {{n}}",
     "link": "Tildel plan til utøver",
     "status": {
@@ -4451,7 +4451,19 @@
     "moves": "Flyttede økter",
     "noMoves": "Ingen flyttinger.",
     "moveLine": "{{from}} → {{to}}",
-    "ruleNote": "Planen inneholder regelbaserte økter. De kommer bare frem hvis personens profil har idrett og treningsår og regelen gjelder. Ellers kan personen ikke godta planen."
+    "ruleNote": "Planen inneholder regelbaserte økter. De kommer bare frem hvis personens profil har idrett og treningsår og regelen gjelder. Ellers kan personen ikke godta planen.",
+    "need": {
+      "filter": "Filtrer etter behov",
+      "all": "Alle",
+      "waiting": "Venter på svar",
+      "reporting": "Meldinger ventes",
+      "unknown": "Status ukjent"
+    },
+    "needLine": {
+      "waiting": "Venter på svar.",
+      "reporting": "Venter: det enheten ikke har meldt ennå, regnes ikke som tapt.",
+      "unknown": "Ukjent: «gjennomført» er ikke delt."
+    }
   },
   "lib": {
     "save": "Lagre som mal",

@@ -4435,7 +4435,7 @@
     "no": "nej",
     "progress": "Utveckling",
     "withdraw": "Återkalla",
-    "noProgress": "Inget rapporterat än.",
+    "noProgress": "Ingen rapport ännu. Enheten kan vara offline; inget räknas som missat.",
     "sessionN": "Pass {{n}}",
     "link": "Tilldela plan till idrottare",
     "status": {
@@ -4451,7 +4451,19 @@
     "moves": "Flyttade pass",
     "noMoves": "Inga flyttar.",
     "moveLine": "{{from}} → {{to}}",
-    "ruleNote": "Planen innehåller regelbaserade pass. De kommer bara fram om personens profil har idrott och träningsår och regeln gäller. Annars kan personen inte acceptera planen."
+    "ruleNote": "Planen innehåller regelbaserade pass. De kommer bara fram om personens profil har idrott och träningsår och regeln gäller. Annars kan personen inte acceptera planen.",
+    "need": {
+      "filter": "Filtrera efter behov",
+      "all": "Alla",
+      "waiting": "Väntar på svar",
+      "reporting": "Rapporter väntas",
+      "unknown": "Status okänd"
+    },
+    "needLine": {
+      "waiting": "Väntar på svar.",
+      "reporting": "Väntar: det enheten inte rapporterat ännu räknas inte som missat.",
+      "unknown": "Okänt: ”genomfört” är inte delat."
+    }
   },
   "lib": {
     "save": "Spara som mall",

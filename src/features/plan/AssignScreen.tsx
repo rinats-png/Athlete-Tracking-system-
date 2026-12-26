@@ -1,6 +1,7 @@
 import { PersonName } from '@/features/coach/PersonName'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Clock, HelpCircle, Hourglass } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -26,6 +27,11 @@ import { cn } from '@/lib/utils'
 const PAGE = 30
 const NO_PROFILE = {} as StoredAthlete['profile']
 
+/** Was der Trainer weiss (K10): wartet, meldet (ausstehend heisst nie ausgefallen) oder unbekannt. */
+type Need = 'waiting' | 'reporting' | 'unknown'
+const needOf = (a: Assignment): Need | null => (a.status === 'offered' ? 'waiting' : a.status !== 'accepted' ? null : a.shareDone ? 'reporting' : 'unknown')
+const NEED_ICON = { waiting: Hourglass, reporting: Clock, unknown: HelpCircle }
+
 /**
  * Plan zuweisen (Trainer, Trainingsbereich Etappe 10). Der Trainer schickt
  * seinen aktiven Plan an einen verbundenen Athleten mit Konto. Der Athlet
@@ -50,6 +56,7 @@ export function AssignScreen() {
   const [state, setState] = useState<'idle' | 'sent' | 'failed' | 'unavailable'>('idle')
   const [progress, setProgress] = useState<{ id: string; rows: ProgressRow[]; moves: ReportedMove[] } | null>(null)
 
+  const [need, setNeed] = useState<Need | null>(null)
   const [query, setQuery] = useState('')
   const [shown, setShown] = useState(PAGE)
   const [busy, setBusy] = useState(false)
@@ -72,11 +79,29 @@ export function AssignScreen() {
     setState('idle')
   }
 
-  const reload = () => void fetchCoachAssignments().then((r) => r.ok && setAssignments(r.value))
+  // Widerrufene Freigaben verschwinden beim Neuladen sofort: die gezeigten Werte liegen nur
+  // im Arbeitsspeicher und gehen mit, sobald die Zuweisung sie nicht mehr deckt (K10).
+  const reload = () =>
+    void fetchCoachAssignments().then((r) => {
+      if (!r.ok) return
+      setAssignments(r.value)
+      setProgress((p) => {
+        const a = p && r.value.find((x) => x.id === p.id)
+        if (!a || a.status !== 'accepted' || !a.shareDone) return null
+        return a.shareDetails ? p : { ...p, rows: p.rows.map((x) => ({ ...x, sets: [] })), moves: [] }
+      })
+    })
   useEffect(() => {
     if (!planAssignEnabled()) return
     void fetchLinkedAthletes().then((r) => (r.ok ? setAthletes(r.value) : setState('unavailable')))
     reload()
+    const back = () => document.visibilityState === 'visible' && reload()
+    window.addEventListener('focus', back)
+    document.addEventListener('visibilitychange', back)
+    return () => {
+      window.removeEventListener('focus', back)
+      document.removeEventListener('visibilitychange', back)
+    }
   }, [])
 
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off' || !planAssignEnabled()) return <EmptyState title={t('assign.off')} body={t('planOff.assignLocked')} />
@@ -162,11 +187,25 @@ export function AssignScreen() {
             {assignments.length === 0 ? (
               <p className="px-4 pb-4 text-[14px] text-ink-secondary">{t('assign.none')}</p>
             ) : (
+              <>
+              <div className="flex flex-wrap gap-2 px-4 pb-3" role="group" aria-label={t('assign.need.filter')}>
+                {([null, 'waiting', 'reporting', 'unknown'] as const).map((n) => (
+                  <button key={n ?? 'all'} type="button" aria-pressed={need === n} onClick={() => setNeed(n)} data-testid={`assign-need-${n ?? 'all'}`} className={cn('min-h-11 rounded-pill border px-3 text-[12px]', need === n ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>
+                    {t(`assign.need.${n ?? 'all'}`)}
+                  </button>
+                ))}
+              </div>
               <ul>
-                {assignments.map((a) => (
+                {assignments.filter((a) => need == null || needOf(a) === need).map((a) => (
                   <li key={a.id} className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`assignment-${a.id}`}>
                     <p className="font-display text-[15px] font-semibold">{a.name || t('offers.unnamed')} · <PersonName name={nameOf(a.athleteId)} /></p>
                     <p className="text-[12px] text-ink-secondary" data-testid={`assignment-status-${a.id}`}>{t(`assign.status.${a.status}`)}</p>
+                    {(() => {
+                      const n = needOf(a)
+                      if (!n) return null
+                      const Icon = NEED_ICON[n]
+                      return <p className="mt-1 flex items-start gap-1.5 text-[12px] text-ink-secondary" data-testid={`assignment-need-${a.id}`}><Icon size={14} aria-hidden className="mt-0.5 shrink-0" />{t(`assign.needLine.${n}`)}</p>
+                    })()}
                     {a.status === 'accepted' && (
                       <p className="mt-1 text-[12px] text-ink-secondary" data-testid={`assignment-shares-${a.id}`}>
                         {t('assign.shares', { done: t(a.shareDone ? 'assign.yes' : 'assign.no'), results: t(a.shareResults ? 'assign.yes' : 'assign.no'), hr: t(a.shareHr ? 'assign.yes' : 'assign.no') })}
@@ -216,6 +255,7 @@ export function AssignScreen() {
                   </li>
                 ))}
               </ul>
+              </>
             )}
           </Panel>
         </>

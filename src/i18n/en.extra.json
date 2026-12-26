@@ -4435,7 +4435,7 @@
     "no": "no",
     "progress": "Progress",
     "withdraw": "Withdraw",
-    "noProgress": "Nothing reported yet.",
+    "noProgress": "No report yet. The device may be offline; nothing counts as missed.",
     "sessionN": "Session {{n}}",
     "link": "Assign plan to athlete",
     "status": {
@@ -4451,7 +4451,19 @@
     "moves": "Moved sessions",
     "noMoves": "No moves.",
     "moveLine": "{{from}} → {{to}}",
-    "ruleNote": "This plan contains rule-based sessions. They only arrive if the person’s profile has a sport and training years and the rule applies to them. Otherwise they cannot accept the plan."
+    "ruleNote": "This plan contains rule-based sessions. They only arrive if the person’s profile has a sport and training years and the rule applies to them. Otherwise they cannot accept the plan.",
+    "need": {
+      "filter": "Filter by need",
+      "all": "All",
+      "waiting": "Awaiting reply",
+      "reporting": "Reports pending",
+      "unknown": "Status unknown"
+    },
+    "needLine": {
+      "waiting": "Waiting for a reply.",
+      "reporting": "Pending: whatever the device has not reported yet does not count as missed.",
+      "unknown": "Unknown: 'done' is not shared."
+    }
   },
   "lib": {
     "save": "Save as template",

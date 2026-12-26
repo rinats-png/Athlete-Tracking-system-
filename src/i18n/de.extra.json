@@ -4435,7 +4435,7 @@
     "no": "nein",
     "progress": "Fortschritt",
     "withdraw": "Zurückziehen",
-    "noProgress": "Noch nichts gemeldet.",
+    "noProgress": "Noch keine Meldung. Das Gerät kann offline sein; nichts gilt als ausgefallen.",
     "sessionN": "Einheit {{n}}",
     "link": "Plan an Athleten zuweisen",
     "status": {
@@ -4451,7 +4451,19 @@
     "moves": "Verschobene Termine",
     "noMoves": "Keine Verschiebungen.",
     "moveLine": "{{from}} → {{to}}",
-    "ruleNote": "Dieser Plan enthält Regel-Einheiten. Sie kommen nur an, wenn im Profil der Person Sportart und Trainingsjahre stehen und die Regel dafür gilt. Sonst kann sie den Plan nicht annehmen."
+    "ruleNote": "Dieser Plan enthält Regel-Einheiten. Sie kommen nur an, wenn im Profil der Person Sportart und Trainingsjahre stehen und die Regel dafür gilt. Sonst kann sie den Plan nicht annehmen.",
+    "need": {
+      "filter": "Nach Bedarf filtern",
+      "all": "Alle",
+      "waiting": "Wartet auf Antwort",
+      "reporting": "Meldungen ausstehend",
+      "unknown": "Status unbekannt"
+    },
+    "needLine": {
+      "waiting": "Wartet auf die Antwort.",
+      "reporting": "Ausstehend: Was das Gerät noch nicht gemeldet hat, gilt nicht als ausgefallen.",
+      "unknown": "Unbekannt: «Erledigt» ist nicht freigegeben."
+    }
   },
   "lib": {
     "save": "Als Vorlage speichern",

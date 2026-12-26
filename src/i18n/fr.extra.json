@@ -4435,7 +4435,7 @@
     "no": "non",
     "progress": "Progression",
     "withdraw": "Retirer",
-    "noProgress": "Rien de signalé pour l’instant.",
+    "noProgress": "Pas encore de retour. L'appareil peut être hors ligne ; rien n'est compté comme manqué.",
     "sessionN": "Séance {{n}}",
     "link": "Attribuer le plan à un athlète",
     "status": {
@@ -4451,7 +4451,19 @@
     "moves": "Séances déplacées",
     "noMoves": "Aucun déplacement.",
     "moveLine": "{{from}} → {{to}}",
-    "ruleNote": "Ce plan contient des séances issues de règles. Elles n’arrivent que si le profil de la personne indique un sport et des années d’entraînement et si la règle s’applique. Sinon, elle ne peut pas accepter le plan."
+    "ruleNote": "Ce plan contient des séances issues de règles. Elles n’arrivent que si le profil de la personne indique un sport et des années d’entraînement et si la règle s’applique. Sinon, elle ne peut pas accepter le plan.",
+    "need": {
+      "filter": "Filtrer par besoin",
+      "all": "Tous",
+      "waiting": "En attente de réponse",
+      "reporting": "Retours en attente",
+      "unknown": "Statut inconnu"
+    },
+    "needLine": {
+      "waiting": "En attente d'une réponse.",
+      "reporting": "En attente : ce que l'appareil n'a pas encore transmis ne compte pas comme manqué.",
+      "unknown": "Inconnu : « terminé » n'est pas partagé."
+    }
   },
   "lib": {
     "save": "Enregistrer comme modèle",

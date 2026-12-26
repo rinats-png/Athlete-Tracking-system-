@@ -4435,7 +4435,7 @@
     "no": "no",
     "progress": "Progreso",
     "withdraw": "Retirar",
-    "noProgress": "Aún no hay nada comunicado.",
+    "noProgress": "Aún no hay avisos. El dispositivo puede estar sin conexión; nada cuenta como perdido.",
     "sessionN": "Sesión {{n}}",
     "link": "Asignar plan al atleta",
     "status": {
@@ -4451,7 +4451,19 @@
     "moves": "Sesiones movidas",
     "noMoves": "Sin cambios.",
     "moveLine": "{{from}} → {{to}}",
-    "ruleNote": "Este plan contiene sesiones basadas en reglas. Solo llegan si el perfil de la persona indica deporte y años de entrenamiento y la regla se le aplica. Si no, no puede aceptar el plan."
+    "ruleNote": "Este plan contiene sesiones basadas en reglas. Solo llegan si el perfil de la persona indica deporte y años de entrenamiento y la regla se le aplica. Si no, no puede aceptar el plan.",
+    "need": {
+      "filter": "Filtrar por necesidad",
+      "all": "Todos",
+      "waiting": "Esperando respuesta",
+      "reporting": "Avisos pendientes",
+      "unknown": "Estado desconocido"
+    },
+    "needLine": {
+      "waiting": "Esperando una respuesta.",
+      "reporting": "Pendiente: lo que el dispositivo aún no ha enviado no cuenta como perdido.",
+      "unknown": "Desconocido: «hecho» no está compartido."
+    }
   },
   "lib": {
     "save": "Guardar como plantilla",

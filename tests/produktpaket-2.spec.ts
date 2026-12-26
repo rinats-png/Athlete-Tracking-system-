@@ -244,3 +244,86 @@ test.describe('K09: persönliche Rekorde', () => {
     await expect(page.locator('main')).not.toContainText(/Perzentil\s*\d|\d+\.\s*Perzentil/)
   })
 })
+
+const USER = { id: '99999999-2222-4333-8444-555555555555', email: 'pruef@baseline.test' }
+const signIn = (page: Page) =>
+  page.addInitScript((u) => {
+    localStorage.setItem('kydon.auth', JSON.stringify({ access_token: 'stub', token_type: 'bearer', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, refresh_token: 'stub', user: u }))
+  }, USER)
+
+/** Trainerseite gegen einen nachgebildeten Server: `links` Verbindungen (mit Seitengrenze wie dort), eine Zuweisung. */
+async function coachServer(page: Page, links: number, row: () => Record<string, unknown>) {
+  await signIn(page)
+  await page.route('**/*.supabase.co/**', async (route) => {
+    const url = new URL(route.request().url())
+    const json = (body: unknown) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
+    if (url.pathname.includes('/auth/v1/user')) return json(USER)
+    if (url.pathname.endsWith('/rpc/coach_plan_progress')) return json([{ session_key: 's-0', day: '2026-11-10', duration_min: 62, rpe: 7, avg_hr: null, max_hr: null, sets: [] }])
+    if (url.pathname.includes('/rest/v1/plan_assignments')) return json(url.search.includes('status=in.') ? [] : [row()])
+    if (url.pathname.includes('/rest/v1/coach_athlete_links')) {
+      const offset = Number(url.searchParams.get('offset') ?? 0)
+      const limit = Math.min(Number(url.searchParams.get('limit') ?? 1000), 1000)
+      return json(Array.from({ length: links }, (_, i) => ({ athlete_id: `ath-${String(i).padStart(4, '0')}`, athletes: { first_name: 'Profil', last_name: String(i), user_id: `u-${i}` } })).slice(offset, offset + limit))
+    }
+    return json([])
+  })
+}
+const row = (over: Record<string, unknown> = {}) => ({ id: '11111111-2222-4333-8444-555555555555', athlete_id: 'ath-0000', name: 'Aufbau', status: 'accepted', share_done: true, share_results: false, share_hr: false, share_details: false, share_details_confirmed_at: null, created_at: '2026-11-01T08:00:00Z', payload: { format: 'kydon-plan', version: 1, name: 'Aufbau', weeks: 4, phase: 'BUILD', sessions: [] }, ...over })
+
+async function assignScreen(page: Page) {
+  await openDemo(page)
+  await mutate(page, (data) => {
+    const now = new Date().toISOString()
+    data.athletes[0].trainingBlocks = [{ id: 'x', name: 'Aufbau', family: null, disciplineId: null, phase: 'BUILD', startDay: '2026-11-09', weeks: 4, retestMetrics: [], templateId: null, eventDay: null, sessions: [{ id: 's-0', day: 1, weekFrom: 1, weekTo: null, kind: 'open', ruleId: null, ruleVersion: null, primaryIntent: 'AEROBIC_BASE', evidenceStrength: null, evidenceSpecificity: null, plannedDurationMin: 40, highIntensity: false, blocks: [], retestMetric: '', coachModified: false, coachModificationReason: null, removed: false }], completions: [], status: 'active', createdAt: now, updatedAt: now }]
+  })
+  await page.goto('/plan/zuweisen', { waitUntil: 'domcontentloaded' })
+}
+
+test.describe('K10: Trainerübersicht', () => {
+  test.skip(!['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? ''), 'Trainingsbereich in diesem Bau aus')
+  const AID = '11111111-2222-4333-8444-555555555555'
+
+  test('K10.1: ohne Meldung steht «ausstehend», nicht «verpasst»; unbekannt ist getrennt', async ({ page }) => {
+    let shared = true
+    await coachServer(page, 1, () => row({ share_done: shared }))
+    await assignScreen(page)
+    await expect(page.getByTestId(`assignment-need-${AID}`)).toContainText('Ausstehend')
+    await expect(page.getByTestId(`assignment-need-${AID}`).locator('svg')).toHaveCount(1)
+    await expect(page.getByTestId('assign-list')).not.toContainText(/verpasst/i)
+    await page.getByTestId('assign-need-unknown').click()
+    await expect(page.getByTestId(`assignment-${AID}`)).toHaveCount(0)
+    shared = false
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId(`assignment-need-${AID}`)).toContainText('Unbekannt')
+  })
+
+  test('K10.2: nach dem Widerruf verschwinden die Werte, und im Gerätespeicher liegen keine', async ({ page }) => {
+    let shared = true
+    await coachServer(page, 1, () => row({ share_done: shared }))
+    await assignScreen(page)
+    await page.getByTestId(`assignment-progress-${AID}`).click()
+    await expect(page.getByTestId(`progress-${AID}`)).toContainText('62')
+    const stored = await page.evaluate(() => JSON.stringify({ ...localStorage }))
+    expect(stored).not.toContain('duration_min')
+    expect(stored).not.toContain('2026-11-10')
+    shared = false
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+    await expect(page.getByTestId(`progress-${AID}`)).toHaveCount(0)
+    await expect(page.getByTestId(`assignment-need-${AID}`)).toContainText('Unbekannt')
+  })
+
+  for (const n of [251, 1001]) {
+    test(`K10.3: ${n} Profile stehen vollständig und ohne Doppel in der Liste`, async ({ page }) => {
+      test.setTimeout(120_000)
+      await coachServer(page, n, () => row())
+      await assignScreen(page)
+      const chips = page.locator('[data-testid^="assign-athlete-ath-"]')
+      await expect(chips.first()).toBeVisible()
+      const more = page.getByTestId('assign-athletes').getByTestId('show-more')
+      while (await more.count()) await more.dispatchEvent('click')
+      await expect(chips).toHaveCount(n)
+      const ids = await chips.evaluateAll((l) => l.map((x) => x.getAttribute('data-testid')))
+      expect(new Set(ids).size).toBe(n)
+    })
+  }
+})
