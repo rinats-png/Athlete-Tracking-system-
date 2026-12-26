@@ -5197,6 +5197,7 @@
     "unsentStore": "From {{date}}: data on this device that was not assigned to any account, entries: {{count}}. Save it as a file and import whatever is yours in your profile.",
     "unsentEntered": "Entered on {{date}}, when this device could not save to the records because they belonged to another account. Entries: {{count}}. They exist only here: save them as a file and import them into your own records.",
     "unsentGone": "Entered on {{date}} for a person who was no longer in your records. Entries: {{count}}. They exist only here: save them as a file and import them in your profile if you want to keep them.",
+    "unsentMissing": "On {{date}}, entries stored here were missing from the account. Entries: {{count}}. Before they can be removed from this device, they were backed up here: save them as a file if you want to keep them.",
     "unsentHealth": "On {{date}} the sync found that two devices had changed the same health entry differently. Day of the entry: {{days}}. You see this device’s version; the other one exists only here. Compare them, add what is missing, then discard the saved copy.",
     "removalOpen": "Your account may still hold health-related data. KYDON removes it with the next sync and keeps trying until the server confirms it.",
     "consentOverruled": "Your consent from this device does not apply: it had since been withdrawn in your account. The data stays on this device. If you want to consent, please do so again here.",
@@ -9472,7 +9473,7 @@
     "upload": {
       "title": "Upload this data to your account again?",
       "body": "Your data in the account has been deleted; this device still holds an earlier copy. Syncing pauses until you answer: what you enter here stays on this device only.",
-      "sure": "Everything on this device will be deleted. First export what you want to keep. After that, this device syncs with your account again.",
+      "sure": "Everything on this device will be removed. It first goes into a backup on this device: you will find it here in your profile and can save it as a file or discard it. After that, this device syncs with your account again.",
       "yes": "Yes, upload again",
       "drop": "Delete it here too",
       "dropYes": "Yes, delete here"

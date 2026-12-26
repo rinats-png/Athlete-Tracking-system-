@@ -292,7 +292,8 @@ test('B2 mit einem Tagebucheintrag am Tag einer Einheit: auch er kommt nicht von
   const tag = { id: 'd-1', day: ada().workouts[0].day, weightKg: 77.7, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: '2026-01-01T08:00:00.000Z', updatedAt: '2026-01-01T08:00:00.000Z' }
   const b = await aktualisiert(server, [person('athlete-1', 'Ada', { workouts: ada().workouts, diary: [tag] as never })], { seen: { 'athlete-1': gesehen } })
   for (let i = 0; i < 2; i++) await b.sync()
-  expect(frage(b)).toBe('server')
+  // Ihre Einheit steht im Konto, nur dieser Tag fehlt: Gefragt wird nach ihm, nicht nach dem ganzen Konto.
+  expect([frage(b), b.conflicts.map((c) => `${c.area}/${c.day}`)]).toEqual([null, [`diary/${ada().workouts[0].day}`]])
   expect(oben(server)).not.toContain('77.7')
   expect(da(b)).toContain('77.7')
 })

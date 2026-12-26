@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs'
 import { expect, test, type Browser, type Page } from '@playwright/test'
-import { FakeServer, USER, device, filledStore, syncRun } from './syncServer'
+import { FakeServer, USER, blankStore, device, filledStore, syncRun } from './syncServer'
 
 /**
  * Betreiberentscheid 25.12.2026: Nach einer Löschung fragt ein Gerät, ehe es alte Daten wieder hochlädt, und Gelöschtes
@@ -97,6 +98,17 @@ test('das zweite Gerät löscht auf die Frage auch hier: Abbrechen lässt alles 
   await b.getByTestId('upload-drop').click()
   await b.getByTestId('upload-drop-yes').click()
   await expect.poll(() => ergebnisse(b)).toBe(0)
+  // Vorher kam alles in eine Sicherung, und sie sagt, was sie ist.
+  // Danach beginnt die App von vorn; hinter der Einrichtung liegt sie im Profil.
+  const leer = blankStore()
+  leer.athletes[0].profile.onboardingCompletedAt = new Date().toISOString()
+  await b.evaluate((d) => localStorage.setItem('kydon.data.v1', JSON.stringify(d)), leer)
+  await b.goto('about:blank')
+  await b.goto('/profil#sync', { waitUntil: 'domcontentloaded' })
+  await expect(b.getByTestId('sync-unsent')).toHaveCount(1)
+  await expect(b.getByTestId('sync-unsent')).toContainText('fehlten hier gespeicherte Einträge im Konto')
+  const [datei] = await Promise.all([b.waitForEvent('download'), b.getByTestId('sync-unsent-save').click()])
+  expect((JSON.parse(readFileSync(await datei.path(), 'utf8')) as { data: { athletes: { results: unknown[] }[] } }).data.athletes.reduce((n, x) => n + x.results.length, 0)).toBe(vorher)
   // Es war schon die Antwort: Danach wird nicht noch einmal gefragt.
   await b.waitForTimeout(6_000)
   await expect(b.getByTestId('restore-question')).toHaveCount(0)

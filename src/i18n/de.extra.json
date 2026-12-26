@@ -5197,6 +5197,7 @@
     "unsentStore": "Vom {{date}}: Daten, die auf diesem Gerät keinem Konto zugeordnet waren, Einträge: {{count}}. Speichere sie als Datei und importiere im Profil, was davon dir gehört.",
     "unsentEntered": "Am {{date}} eingetragen, als dieses Gerät nichts in den Bestand speichern konnte, weil er zu einem anderen Konto gehörte. Einträge: {{count}}. Sie liegen nur hier: Speichere sie als Datei und importiere sie in deinem Bestand.",
     "unsentGone": "Am {{date}} eingetragen für eine Person, die nicht mehr in deinem Bestand war. Einträge: {{count}}. Sie liegen nur hier: Speichere sie als Datei und importiere sie im Profil, wenn du sie behalten willst.",
+    "unsentMissing": "Am {{date}} fehlten hier gespeicherte Einträge im Konto. Einträge: {{count}}. Bevor sie von diesem Gerät entfernt werden können, wurden sie hier gesichert: Speichere sie als Datei, wenn du sie behalten willst.",
     "unsentHealth": "Am {{date}} zeigte der Abgleich, dass zwei Geräte denselben Gesundheitseintrag verschieden geändert hatten. Tag des Eintrags: {{days}}. Sichtbar ist die Fassung dieses Geräts, die andere liegt nur hier. Vergleiche sie, trage nach, was fehlt, und verwirf die Sicherung dann.",
     "removalOpen": "In deinem Konto können noch gesundheitsnahe Angaben liegen. KYDON entfernt sie beim nächsten Abgleich und versucht es weiter, bis der Server es bestätigt.",
     "consentOverruled": "Deine Zustimmung von diesem Gerät gilt nicht: In deinem Konto war inzwischen widerrufen. Die Angaben bleiben auf diesem Gerät. Willst du zustimmen, tu es hier noch einmal.",
@@ -9472,7 +9473,7 @@
     "upload": {
       "title": "Diese Daten wieder ins Konto hochladen?",
       "body": "Im Konto sind deine Daten gelöscht, auf diesem Gerät liegt noch ein Stand von vorher. Bis du antwortest, ruht der Abgleich: Was du hier einträgst, bleibt nur auf diesem Gerät.",
-      "sure": "Alles, was auf diesem Gerät liegt, wird gelöscht. Sichere vorher, was du behalten willst. Danach gleicht dieses Gerät wieder mit deinem Konto ab.",
+      "sure": "Alles, was auf diesem Gerät liegt, wird entfernt. Vorher kommt es in eine Sicherung auf diesem Gerät: Du findest sie danach hier im Profil und kannst sie als Datei speichern oder verwerfen. Danach gleicht dieses Gerät wieder mit deinem Konto ab.",
       "yes": "Ja, wieder hochladen",
       "drop": "Auch hier löschen",
       "dropYes": "Ja, hier löschen"

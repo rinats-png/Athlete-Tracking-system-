@@ -5197,6 +5197,7 @@
     "unsentStore": "Van {{date}}: gegevens op dit apparaat die bij geen enkel account hoorden, items: {{count}}. Sla ze op als bestand en importeer in je profiel wat van jou is.",
     "unsentEntered": "Ingevoerd op {{date}}, toen dit apparaat niets kon opslaan omdat de gegevens bij een ander account hoorden. Items: {{count}}. Ze staan alleen hier: sla ze op als bestand en importeer ze in je eigen gegevens.",
     "unsentGone": "Ingevoerd op {{date}} voor een persoon die niet meer in je gegevens stond. Items: {{count}}. Ze staan alleen hier: sla ze op als bestand en importeer ze in je profiel als je ze wilt bewaren.",
+    "unsentMissing": "Op {{date}} ontbraken in het account gegevens die hier waren opgeslagen. Aantal: {{count}}. Voordat ze van dit apparaat verwijderd kunnen worden, is hier een back-up gemaakt: sla die op als bestand als je ze wilt behouden.",
     "unsentHealth": "Op {{date}} bleek bij het synchroniseren dat twee apparaten hetzelfde gezondheidsitem verschillend hadden gewijzigd. Dag van het item: {{days}}. Je ziet de versie van dit apparaat; de andere staat alleen hier. Vergelijk ze, vul aan wat ontbreekt en verwijder daarna de kopie.",
     "removalOpen": "In je account kunnen nog gezondheidsgerelateerde gegevens staan. KYDON verwijdert ze bij de volgende synchronisatie en blijft het proberen tot de server het bevestigt.",
     "consentOverruled": "Je toestemming vanaf dit apparaat geldt niet: die was intussen in je account ingetrokken. De gegevens blijven op dit apparaat. Wil je toestemming geven, doe dat hier dan opnieuw.",
@@ -9472,7 +9473,7 @@
     "upload": {
       "title": "Deze gegevens weer naar je account uploaden?",
       "body": "Je gegevens in het account zijn verwijderd; op dit apparaat staat nog een eerdere stand. Tot je antwoordt, is de synchronisatie gepauzeerd: wat je hier invoert, blijft alleen op dit apparaat.",
-      "sure": "Alles op dit apparaat wordt verwijderd. Exporteer eerst wat je wilt bewaren. Daarna synchroniseert dit apparaat weer met je account.",
+      "sure": "Alles op dit apparaat wordt verwijderd. Eerst komt het in een back-up op dit apparaat: die vind je daarna hier in het profiel en kun je als bestand opslaan of verwijderen. Daarna synchroniseert dit apparaat weer met je account.",
       "yes": "Ja, weer uploaden",
       "drop": "Ook hier verwijderen",
       "dropYes": "Ja, hier verwijderen"

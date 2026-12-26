@@ -4,7 +4,7 @@
 //   ALT=<bau> NEU=<bau> LEER=<emptyData() der alten App als JSON> TLS=<ordner mit k.pem, c.pem> SSZ_AUTH=… SSZ_REST=… \
 //   CHROMIUM=<programm> [NUR=A,B] node tests/real/abgleich-abschluss.mjs
 // A gelöschte Person, Kennung neu vergeben · B widersprechende Antworten · C Aufgehobenes ohne Einwilligung
-// D F1 (80→77 kg) · E Rückweg auf die alte App · F Abgleichsperre
+// D F1 (80→77 kg) · E Rückweg auf die alte App · F Abgleichsperre · G aktualisiert, und im Konto fehlt etwas
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
@@ -265,6 +265,43 @@ if (an('F')) {
   await g.page.evaluate(() => window.dispatchEvent(new Event('online')))
   for (let i = 0; i < 30 && zahl() === '0'; i++) await g.page.waitForTimeout(3000)
   pruefe('F nach dem Schliessen kommt es ohne Neuladen an', zahl(), '1')
+}
+if (an('G')) {
+  // Von der ausgelieferten App aktualisiert, und im Konto fehlt etwas (Nachpruefung vom 26.12.2026).
+  const alt = new Date(Date.now() - 30 * 864e5).toISOString()
+  const frueher = (id, title) => ({ ...einheit(id, title), createdAt: alt, updatedAt: alt })
+  const frage = (g) => g.page.evaluate(() => Object.entries(localStorage).filter(([x]) => x.startsWith('kydon.sync.askFirst')).map(([, v]) => v).join())
+  const oben = (k) => sql(`select coalesce(string_agg(x, ' '), '') from (select document::text x from public.athlete_documents where owner_id='${k.id}' and deleted_at is null union all select payload::text from public.athlete_series where owner_id='${k.id}' and deleted_at is null) y`)
+  const sicherungen = (g) => g.page.evaluate(() => JSON.parse(localStorage.getItem('kydon.unsent.v1') ?? '[]').filter((c) => c.print).map((c) => c.count))
+  const adas = (a) => { a.name = 'Ada'; a.profile.firstName = 'Ada'; a.biometrics = [{ id: 'k1', measuredOn: '2026-01-01', bodyWeightKg: 58.3, bodyFatPercent: null, restingHr: null, createdAt: alt }] }
+  const gewicht = (a) => a.biometrics.map((x) => x.bodyWeightKg)
+  {
+    const k = await konto()
+    const a = await geraet(k, ALT); await aendern(a, adas); await abgleichen(a)
+    const b = a
+    pruefe('G1 altes Geraet hat Ada nur mit Koerperwert', [(await bestand(b)).athletes.map((x) => [x.name, gewicht(x)]), /58\.3/.test(oben(k))], [[['Ada', [58.3]]], true])
+    sql(`delete from public.athlete_series where owner_id='${k.id}'; delete from public.athlete_documents where owner_id='${k.id}'`)
+    const c = await geraet(k, NEU); await aendern(c, (x) => { x.name = 'Cem'; x.profile.firstName = 'Cem'; x.createdAt = jetzt(); x.workouts = [einheit('w-c', 'Rudern')] }); await abgleichen(c)
+    wurzel = NEU; await b.page.goto('/'); await b.page.waitForTimeout(9000)
+    pruefe('G1 aktualisiert: gefragt, nichts von Ada im Konto', [await frage(b), /Ada|58\.3/.test(oben(k))], ['server', false])
+    await b.page.goto('/profil#sync'); await b.page.getByTestId('upload-yes').click(); await b.page.waitForTimeout(4000); await abgleichen(b); await abgleichen(c)
+    for (const g of [b, c]) pruefe('G1 nach «Ja» steht der Koerperwert nur bei Ada', (await bestand(g)).athletes.map((x) => [x.name, gewicht(x)]).sort(), [['Ada', [58.3]], ['Cem', []]])
+  }
+  {
+    const k = await konto()
+    const a = await geraet(k, ALT); await aendern(a, (x) => { adas(x); x.workouts = [frueher('w1', 'Eins'), frueher('w2', 'Zwei'), frueher('wx', 'Weg')] }); await abgleichen(a)
+    await aendern(a, (x) => { x.workouts = x.workouts.filter((e) => e.id !== 'wx') }); await abgleichen(a)
+    sql(`update public.athlete_series set deleted_at = now() where owner_id='${k.id}' and entry_id='wx'; update public.athlete_series set deleted_at = now() - interval '91 days' where owner_id='${k.id}' and entry_id='wx'; select public.purge_expired()`)
+    const b = a
+    await aendern(b, (x) => { x.workouts.push(frueher('w-imp', 'Eingespielt')) }); await abgleichen(b)
+    console.log('   geraeumt bis', sql(`select purged_through from public.sync_revisions where owner_id='${k.id}'`), 'Zeilen', sql(`select string_agg(entry_id, ',') from public.athlete_series where owner_id='${k.id}'`))
+    wurzel = NEU; await b.page.goto('/'); await b.page.waitForTimeout(9000); await abgleichen(b)
+    pruefe('G2 ein eingespielter Eintrag: einzeln gefragt, nicht nach dem Konto, gesichert, nicht oben', [await frage(b), (await fragen(b)).map((x) => x[1]), await sicherungen(b), /Eingespielt/.test(oben(k))], ['', ['w-imp'], [1], false])
+    await b.page.getByTestId('sync-unsent').first().waitFor()
+    pruefe('G2 die Sicherung sagt, was sie ist', /fehlten hier gespeicherte Einträge im Konto/.test(await b.page.getByTestId('sync-unsent').first().innerText()), true)
+    await b.page.getByTestId('conflict-keep-local').click(); await b.page.waitForTimeout(3000); await abgleichen(b)
+    pruefe('G2 behalten: Er geht hinauf, die Frage ist weg', [/Eingespielt/.test(oben(k)), await fragen(b)], [true, []])
+  }
 }
 console.log(`${ergebnisse.filter(Boolean).length} von ${ergebnisse.length} erfüllt`)
 await browser.close()

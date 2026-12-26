@@ -5197,6 +5197,7 @@
     "unsentStore": "Fra {{date}}: data på denne enhed, der ikke hørte til nogen konto, poster: {{count}}. Gem dem som fil, og importer det, der er dit, i profilen.",
     "unsentEntered": "Indtastet den {{date}}, da enheden ikke kunne gemme noget, fordi dataene hørte til en anden konto. Poster: {{count}}. De findes kun her: Gem dem som fil, og importér dem i dine egne data.",
     "unsentGone": "Indtastet den {{date}} for en person, der ikke længere var i dine data. Poster: {{count}}. De findes kun her: Gem dem som fil, og importér dem i profilen, hvis du vil beholde dem.",
+    "unsentMissing": "Den {{date}} manglede poster, der er gemt her, i kontoen. Poster: {{count}}. Før de kan fjernes fra denne enhed, blev de sikkerhedskopieret her: Gem dem som fil, hvis du vil beholde dem.",
     "unsentHealth": "Den {{date}} viste synkroniseringen, at to enheder havde ændret den samme sundhedspost forskelligt. Postens dag: {{days}}. Du ser denne enheds version; den anden findes kun her. Sammenlign dem, tilføj det, der mangler, og kassér derefter kopien.",
     "removalOpen": "Der kan stadig ligge helbredsrelaterede oplysninger i din konto. KYDON fjerner dem ved næste synkronisering og prøver igen, indtil serveren bekræfter det.",
     "consentOverruled": "Dit samtykke fra denne enhed gælder ikke: det var i mellemtiden trukket tilbage i din konto. Oplysningerne bliver på denne enhed. Vil du give samtykke, så gør det igen her.",
@@ -9472,7 +9473,7 @@
     "upload": {
       "title": "Uploade disse data til kontoen igen?",
       "body": "Dine data i kontoen er slettet; på denne enhed ligger der stadig en tidligere version. Synkroniseringen er sat på pause, indtil du svarer: Det, du indtaster her, bliver kun på denne enhed.",
-      "sure": "Alt på denne enhed bliver slettet. Eksportér først det, du vil beholde. Derefter synkroniserer enheden med din konto igen.",
+      "sure": "Alt på denne enhed bliver fjernet. Først lægges det i en sikkerhedskopi på denne enhed: Du finder den bagefter her i profilen og kan gemme den som fil eller kassere den. Derefter synkroniserer enheden med din konto igen.",
       "yes": "Ja, upload igen",
       "drop": "Slet også her",
       "dropYes": "Ja, slet her"

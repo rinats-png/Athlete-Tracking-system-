@@ -10,16 +10,25 @@ import { answeredFirst } from '@/lib/supabase/askFirst'
  */
 export function UploadQuestion({ onUpload }: { onUpload: () => void }) {
   const { t } = useTranslation()
-  const { resetAll } = useAppData()
+  const { removeHere } = useAppData()
   const [sure, setSure] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState(false)
+  /** Erst die Sicherung, dann das Entfernen (`removeHere`): Die Frage kann irren, und hier liegt womöglich die einzige Kopie. */
+  const drop = async () => {
+    setBusy(true)
+    setFailed(!(await removeHere()))
+    setBusy(false)
+  }
   return (
     <div role="alert" data-testid="upload-question" className="space-y-2 rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2">
       <p className="font-semibold">{t('askFirst.upload.title')}</p>
       <p className="text-ink-secondary">{t(sure ? 'askFirst.upload.sure' : 'askFirst.upload.body')}</p>
+      {failed && <p role="alert" className="text-critical" data-testid="upload-drop-failed">{t('syncAttention.storageFull')}</p>}
       <div className="flex flex-wrap gap-2">
         {sure ? (
           <>
-            <Button type="button" size="sm" variant="outline" data-testid="upload-drop-yes" onClick={() => resetAll()}>
+            <Button type="button" size="sm" variant="outline" data-testid="upload-drop-yes" disabled={busy} onClick={() => void drop()}>
               {t('askFirst.upload.dropYes')}
             </Button>
             <Button autoFocus type="button" size="sm" variant="ghost" onClick={() => setSure(false)}>

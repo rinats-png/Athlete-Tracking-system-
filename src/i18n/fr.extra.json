@@ -5197,6 +5197,7 @@
     "unsentStore": "Du {{date}} : des données de cet appareil qui n’étaient associées à aucun compte, entrées : {{count}}. Enregistre-les dans un fichier et importe dans ton profil ce qui t’appartient.",
     "unsentEntered": "Saisi le {{date}}, alors que cet appareil ne pouvait rien enregistrer parce que ses données appartenaient à un autre compte. Entrées : {{count}}. Elles n’existent qu’ici : enregistre-les dans un fichier et importe-les dans tes propres données.",
     "unsentGone": "Saisi le {{date}} pour une personne qui ne faisait plus partie de tes données. Entrées : {{count}}. Elles n’existent qu’ici : enregistre-les dans un fichier et importe-les dans ton profil si tu veux les garder.",
+    "unsentMissing": "Le {{date}}, des entrées enregistrées ici manquaient dans le compte. Entrées : {{count}}. Avant de pouvoir être retirées de cet appareil, elles ont été sauvegardées ici : enregistre-les dans un fichier si tu veux les garder.",
     "unsentHealth": "Le {{date}}, la synchronisation a constaté que deux appareils avaient modifié différemment la même entrée de santé. Jour de l’entrée : {{days}}. Tu vois la version de cet appareil ; l’autre n’existe qu’ici. Compare-les, ajoute ce qui manque, puis supprime la copie.",
     "removalOpen": "Ton compte peut encore contenir des données liées à la santé. KYDON les supprime à la prochaine synchronisation et réessaie jusqu’à ce que le serveur le confirme.",
     "consentOverruled": "Ton accord donné sur cet appareil ne s’applique pas : il avait entre-temps été retiré dans ton compte. Les données restent sur cet appareil. Si tu veux donner ton accord, fais-le de nouveau ici.",
@@ -9472,7 +9473,7 @@
     "upload": {
       "title": "Renvoyer ces données vers ton compte ?",
       "body": "Tes données dans le compte sont supprimées ; cet appareil garde encore un état antérieur. La synchronisation est en pause jusqu’à ta réponse : ce que tu saisis ici reste uniquement sur cet appareil.",
-      "sure": "Tout ce qui se trouve sur cet appareil sera supprimé. Exporte d’abord ce que tu veux garder. Ensuite, cet appareil se synchronise à nouveau avec ton compte.",
+      "sure": "Tout ce qui se trouve sur cet appareil sera retiré. Une sauvegarde est d’abord créée sur cet appareil : tu la trouveras ensuite ici, dans le profil, et tu pourras l’enregistrer dans un fichier ou la supprimer. Ensuite, cet appareil se synchronise à nouveau avec ton compte.",
       "yes": "Oui, renvoyer",
       "drop": "Supprimer ici aussi",
       "dropYes": "Oui, supprimer ici"
