@@ -85,7 +85,7 @@ const privacyDe: LegalDocument = {
         'Zweck ist, dass deine Daten einen Geräteverlust überstehen und auf deinen weiteren Geräten erscheinen; arbeitest du als Trainer in einem Team, ist es der gemeinsame Bestand des Teams. Die Daten werden nicht für andere Zwecke ausgewertet, nicht aggregiert und nicht mit Daten anderer Nutzer zusammengeführt.',
         'Der Zugriff ist auf dein Konto beschränkt — in einem Team auf die Trainer dieses Teams; das setzen Zugriffsregeln in der Datenbank durch (Row Level Security), nicht nur die App. Ein Trainer, mit dem du verbunden bist, sieht nur, was du ihm ausdrücklich freigibst (siehe «Pläne vom Trainer»).',
         'Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO — der Abgleich ist Teil des Dienstes, den du mit deinem Konto nutzt. Für gesundheitsnahe Angaben gilt zusätzlich deine ausdrückliche Einwilligung (siehe «Keine medizinische Datenverarbeitung»); ohne sie filtert die App diese Angaben heraus, bevor sie etwas überträgt.',
-        'Du kannst den Abgleich im Profil jederzeit ausschalten; vorher zeigt die App, was dann nicht mehr geht. Ausgeschaltet überträgt die App nichts mehr. Die Kopie in deinem Konto bleibt auf dem letzten Stand, bis du den Abgleich wieder einschaltest, dein Konto löschst, den Serverstand löschst.',
+        'Du kannst den Abgleich im Profil jederzeit ausschalten; vorher zeigt die App, was dann nicht mehr geht. Ausgeschaltet gleicht die App diese Daten nicht mehr ab; Funktionen, die du getrennt einschaltest (etwa Push, Kalender-Abo oder Freigaben), übertragen weiterhin, was in ihren Abschnitten steht. Die Kopie in deinem Konto bleibt auf dem letzten Stand, bis du den Abgleich wieder einschaltest, den Serverstand löschst oder dein Konto löschst.',
         'Löschen: Im Profil löschst du beim Abgleich mit «Serverstand löschen» deine Datensätze auf dem Server; dein Gerät behält sie. Löschst du in der App einen einzelnen Eintrag oder eine Person, wird das mit dem nächsten Abgleich auch auf dem Server gelöscht. Solange ein Team mit deinem Bestand arbeitet, kannst du ihn nicht als Ganzes löschen. Personen löscht in einem Team nur der Inhaber.',
       ],
     },
@@ -112,7 +112,7 @@ const privacyDe: LegalDocument = {
       heading: 'Check-ins für deinen Trainer (freiwillig)',
       body: [
         'Nur wenn du es einschaltest, übertragen wir aus deinem Tagebuch je Tag drei Angaben von 1 bis 5: Energie, Muskelkater und Stress. Notizen und andere Einträge gehen nicht mit. Lesen kann sie nur ein Trainer, mit dem du verbunden bist.',
-        'Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), und soweit diese Angaben Gesundheitsdaten sind, deine ausdrückliche Einwilligung (Art. 9 Abs. 2 lit. a DSGVO). Schaltest du die Freigabe aus, werden alle geteilten Check-ins auf dem Server gelöscht.',
+        'Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), und soweit diese Angaben Gesundheitsdaten sind, deine ausdrückliche Einwilligung (Art. 9 Abs. 2 lit. a DSGVO). Schaltest du die Freigabe mit Verbindung aus, werden alle geteilten Check-ins auf dem Server gelöscht. Ohne Verbindung bleiben sie dort, bis du sie später mit Verbindung erneut ein- und ausschaltest, den Serverstand oder dein Konto löschst, höchstens 90 Tage.',
       ],
     },
     {
@@ -138,7 +138,7 @@ const privacyDe: LegalDocument = {
       body: [
         'Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Ausserdem kannst du dich bei einer Aufsichtsbehörde beschweren.',
         'Die Datenübertragbarkeit löst die App unmittelbar ein: der vollständige Export im Profil ist kostenlos, in jeder Stufe verfügbar und maschinenlesbar. Er steht nie hinter einer Bezahlschranke.',
-        'Löschen kannst du selbst: einzelne Einträge und Personen in der App, den Serverstand unter «Synchronisierung», das ganze Konto im Profil. Für Auskunft und Löschung genügt auch eine Nachricht an die im Impressum genannte Adresse.',
+        'Löschen kannst du selbst: einzelne Einträge und Personen in der App, den Serverstand unter «Abgleich mit dem Konto», das ganze Konto im Profil. Für Auskunft und Löschung genügt auch eine Nachricht an die im Impressum genannte Adresse.',
       ],
     },
     {
@@ -268,7 +268,7 @@ const privacyEn: LegalDocument = {
         'The purpose is that your data survives a lost device and appears on your other devices; if you work as a coach in a team, it is the team’s shared records. The data is not analysed for other purposes, not aggregated and not combined with other users’ data.',
         'Access is limited to your account — in a team, to that team’s coaches; this is enforced by database access rules (row level security), not only by the app. A coach you are connected with sees only what you explicitly share (see «Plans from your coach»).',
         'The legal basis is Art. 6(1)(b) GDPR — sync is part of the service you use with your account. Health-related details additionally require your explicit consent (see «No medical data processing»); without it the app filters these details out before transmitting anything.',
-        'You can turn sync off in your profile at any time; the app first shows what will stop working. Once off, the app transmits nothing. The copy in your account stays at its last state until you turn sync back on, delete the server copy or delete your account.',
+        'You can turn sync off in your profile at any time; the app first shows what will stop working. Once off, the app no longer syncs these records; features you switch on separately (such as push, calendar subscription or shares) still transmit what their sections describe. The copy in your account stays at its last state until you turn sync back on, delete the server copy or delete your account.',
         'Deleting: in your profile, “Delete server copy” in the sync section deletes your records on the server; your device keeps them. If you delete a single entry or a person in the app, the next sync also deletes it on the server. While a team works with your data, you cannot delete it as a whole. In a team only the owner deletes people.',
       ],
     },
@@ -308,7 +308,7 @@ const privacyEn: LegalDocument = {
       heading: 'Check-ins for your coach (optional)',
       body: [
         'Only if you switch it on do we transfer three values from 1 to 5 per day from your diary: energy, soreness and stress. Notes and other entries are not included. Only a coach you are connected with can read them.',
-        'The legal basis is your consent (Art. 6(1)(a) GDPR) and, where these values are health data, your explicit consent (Art. 9(2)(a) GDPR). If you switch sharing off, all shared check-ins on the server are deleted.',
+        'The legal basis is your consent (Art. 6(1)(a) GDPR) and, where these values are health data, your explicit consent (Art. 9(2)(a) GDPR). If you switch sharing off while connected, all shared check-ins on the server are deleted. Without a connection they stay there until you later switch it on and off again while connected, delete the server copy or delete your account, at most 90 days.',
       ],
     },
     {
@@ -328,7 +328,7 @@ const privacyEn: LegalDocument = {
       body: [
         'You have the right to access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction (Art. 18), data portability (Art. 20) and objection (Art. 21). You may also complain to a supervisory authority.',
         'The app fulfils portability directly: the complete export in your profile is free, available in every tier and machine-readable. It is never behind a paywall.',
-        'You can delete data yourself: single entries and people in the app, the server copy under “Sync”, the whole account in your profile. For access and erasure a message to the address in the imprint is also enough.',
+        'You can delete data yourself: single entries and people in the app, the server copy under “Sync with your account”, the whole account in your profile. For access and erasure a message to the address in the imprint is also enough.',
       ],
     },
     {
