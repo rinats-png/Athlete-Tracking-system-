@@ -9,8 +9,8 @@ Stand: 25. Dezember 2026
 
 ## Stand 26.12. — Ergänzungspaket Produktverbesserung (Zweig `cloud/produktpaket`)
 
-K02 bis K05 umgesetzt, Stand je Fall in [sprint/PRODUKTPAKET.md](sprint/PRODUKTPAKET.md). Nicht in `cloud/integration` eingemergt.
-Offen: K01 (wartet auf die laufende Arbeit am Abgleich), K06–K13 nur abgeglichen, unabhängige Prüfung, Firefox/WebKit/echtes Gerät.
+K01 bis K05 umgesetzt (mit dem Abgleichstand 4fbfe4f32), Stand je Fall in [sprint/PRODUKTPAKET.md](sprint/PRODUKTPAKET.md). Nicht in `cloud/integration` eingemergt.
+Offen: Nachprüfung der Abgleichbehebung, K01 gegen echten Server, K06–K13 nur abgeglichen, unabhängige Prüfung, Firefox/WebKit/echtes Gerät.
 Betreiber: Preisaussage in der Planvorschau bestätigen; Umfang der Teamziele (K13) festlegen.
 
 ## Stand 25.12., 19:00

@@ -9,9 +9,9 @@ Pfade ohne Präfix liegen unter `src/`.
 
 | Fall | Zustand | Lücke | Änderung | Test | Commit |
 |---|---|---|---|---|---|
-| K01.1 Offline schliessen, zweimal senden → eine Einheit | A | Abgleich wird gerade bearbeitet (`lib/supabase/sync.ts`) | zuletzt | — | |
-| K01.2 alte Revision bestätigt → neue bleibt offen | A | Quittung je Revision fehlt in der Oberfläche | zuletzt | — | |
-| K01.3 Kontowechsel: keine fremden Entwürfe | A/v | Kontobindung vorhanden (`lib/activeWorkout.ts`, `tests/kontobindung.spec.ts`), nicht gegen diesen Fall geprüft | zuletzt | — | |
+| K01.1 Offline schliessen, zweimal senden → eine Einheit | V | — | Nachweis: war vorhanden | `tests/produktpaket-quittung.spec.ts` | c35571489 |
+| K01.2 alte Revision bestätigt → neue bleibt offen | A | Quittung je Revision fehlt in der Oberfläche | Quittung am Abschlussschirm (`domain/receipt.ts`, `SaveReceipt.tsx`), nur lesend über dem Abgleich | `tests/produktpaket-quittung.spec.ts` (Quittung ist neu; das Verhalten des Abgleichs war vorhanden) | c35571489 |
+| K01.3 Kontowechsel: keine fremden Entwürfe | V | — | Nachweis: war vorhanden | `tests/kontobindung.spec.ts`, `tests/sync-abmelden.spec.ts` | c35571489 |
 | K02.1 90 s Pause, 40 s weg → etwa 50 s | v | `restEnd` absolut (`features/plan/SetLogger.tsx`), kein Prüffall | Nachweis: war vorhanden | `tests/produktpaket.spec.ts` (auch ohne Änderung grün) | f68dc8d93 |
 | K02.2 nach Ablauf keine Negativwerte, keine Signalserie | B | nach Rückkehr kein sichtbarer Hinweis «Pause vorbei» | Hinweis «Pause vorbei», einmalig | `tests/produktpaket.spec.ts` (ohne Änderung rot) | f68dc8d93 |
 | K02.3 zwei Tabs: ein Schreiber, ein Abschluss | X | beide Fenster schreiben denselben Zwischenstand (`lib/activeWorkout.ts`), Abschluss in beiden möglich | `features/workout/OneWriter.tsx`: Sperre je Fenster, Übernahme nur per Tipp | `tests/produktpaket.spec.ts` (ohne Änderung rot) | f68dc8d93 |
@@ -51,7 +51,7 @@ Pfade ohne Präfix liegen unter `src/`.
 
 ## Zählung nach der Umsetzung
 
-12 V (K02–K05), 10 v, 1 B, 8 T, 5 F, 3 A (K01). Zusammen 39.
+15 V (K01–K05), 10 v, 1 B, 8 T, 5 F. Zusammen 39.
 
 ## Messwerte (aus den Abläufen der Prüffälle gezählt, nicht gestoppt)
 
@@ -67,4 +67,5 @@ Pfade ohne Präfix liegen unter `src/`.
 ## Nicht geprüft
 
 Nur Chromium im Format «phone»; kein Firefox, kein WebKit, kein echtes Gerät, kein gedrosseltes Gerät. Ohne Web Locks im Browser
-gilt beim zweiten Fenster das bisherige Verhalten. Die neuen Texte sind nicht muttersprachlich gegengelesen. K01 ist nicht bearbeitet.
+gilt beim zweiten Fenster das bisherige Verhalten. Die neuen Texte sind nicht muttersprachlich gegengelesen. K01 gegen den nachgestellten Server, nicht gegen einen echten;
+die unabhängige Nachprüfung der Abgleichbehebung aus `cloud/integration` (4fbfe4f32) lief beim Übernehmen noch.
