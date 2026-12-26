@@ -13,7 +13,8 @@ Durchführung, im Gruppentest, im Kiosk und im gedruckten Testtag. Er passt zum 
 | Schwimmen | verschieben bei grosser Hitze oder ungewohnt warmem Wasser |
 | Gerät, Halle oder offen, wo | verschieben oder an einen kühlen, gut belüfteten Ort |
 
-Dazu überall: Bei Verwirrtheit, Taumeln oder Zusammenbruch abbrechen, Notruf wählen, den ganzen Körper mit kaltem Wasser kühlen.
+Dazu: Bei Verwirrtheit, Taumeln oder Zusammenbruch abbrechen, Notruf wählen, den ganzen Körper mit kaltem Wasser kühlen.
+Beim Schwimmen: bei Verwirrtheit, Kraftverlust oder Bewusstlosigkeit **zuerst aus dem Wasser holen**, dann dasselbe.
 Unter den Abbruchhinweisen steht die Begründung mit Quelle.
 
 ## Belegt und nicht belegt
@@ -25,7 +26,7 @@ Unter den Abbruchhinweisen steht die Begründung mit Quelle.
 | Verwirrtheit und schwere Gang- oder Standstörung sind Warnzeichen; Kühlen des ganzen Körpers vor dem Transport | IOC 2023, Volltext; ACSM 2021, Zusammenfassung |
 | Schatten, angepasste Zeiten, erste heisse Tage | Konsens 2015, Zusammenfassung |
 | Keine gemeinsame Grenze der Sportverbände | IOC 2023, Volltext |
-| **Welche Tests den Hinweis tragen, welcher Ort zu welchem Test gehört, «ungewohnt warmes Wasser»** | KYDON-Regel, nicht wissenschaftlich geprüft |
+| **Welche Tests den Hinweis tragen, welcher Ort zu welchem Test gehört, «ungewohnt warmes Wasser», «Kraftverlust» und «zuerst aus dem Wasser holen»** | KYDON-Regel, nicht wissenschaftlich geprüft |
 
 Keine Gradzahl, keine WBGT-Grenze: KYDON kennt weder Wetter noch Ort, und keine Grenze gilt für alle.
 

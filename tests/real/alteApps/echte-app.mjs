@@ -300,6 +300,66 @@ await abschnitt('6', 'Teamwechsel, während die alte App gesperrt ist: Sie räum
   await ga.context.close(); await gb.context.close(); freigeben()
 })
 
+/** Ein Team mit Inhaber, dazu «hinein» und «hinaus», wie es ein anderes Gerät täte. */
+async function team() {
+  const chef = await konto()
+  psql(`insert into public.entitlements (user_id, product, source) values ('${chef.id}', '${PRODUKT}', 'manual'); insert into public.teams (owner_id, name) values ('${chef.id}', 'T')`)
+  return {
+    chef,
+    hinein: (k) => psql(`insert into public.team_members (team_id, user_id, role) select id, '${k.id}', 'coach' from public.teams where owner_id='${chef.id}'`),
+    hinaus: (k) => psql(`delete from public.team_members where user_id='${k.id}'`),
+  }
+}
+/** Altes Gerät eines Trainers, das den Teambestand abgeglichen trägt. */
+async function altImTeam(k) {
+  const g = await geraet(ALT)
+  await anmelden(g, k)
+  await aendern(g, (p, s) => person('person-t', 'Teamperson')(p, s))
+  await abgleichen(g) // Wechsel in den Teambestand: hier räumt die alte App, wie immer.
+  await aendern(g, (p, s) => { person('person-t', 'Teamperson')(p, s); eintragen('t1', 'Im Team')(p) })
+  await abgleichen(g)
+  return g
+}
+
+await abschnitt('7', 'Teamwechsel VOR dem Heben, das alte Gerät hat danach nicht mehr abgeglichen', async () => {
+  const t = await team()
+  const a = await konto(); const ga = await altMitBestand(a)
+  const b = await konto(); t.hinein(b); const gb = await altImTeam(b)
+  t.hinein(a); t.hinaus(b)
+  sperren()
+  for (const n of [2, 3]) {
+    await aendern(ga, eintragen(`w${n}`, 'Ungesendet')); await abgleichen(ga)
+    await aendern(gb, eintragen(`t${n}`, 'Ungesendet')); await abgleichen(gb)
+  }
+  pruefe('beide Geräte behalten alles, auch nach mehreren Läufen', [await einheiten(ga), await einheiten(gb)], [['w1', 'w2', 'w3'], ['t1', 't2', 't3']])
+  await ga.context.close(); await gb.context.close(); freigeben()
+})
+
+await abschnitt('8', 'Rückfall nach einem Teamwechsel während der Sperre: Grenze 0 löscht nichts', async () => {
+  const t = await team()
+  const a = await konto(); const ga = await altMitBestand(a)
+  const b = await konto(); t.hinein(b); const gb = await altImTeam(b)
+  sperren()
+  t.hinein(a); t.hinaus(b)
+  await aendern(ga, eintragen('w2', 'Ungesendet')); await abgleichen(ga)
+  await aendern(gb, eintragen('t2', 'Ungesendet')); await abgleichen(gb)
+  freigeben()
+  for (const n of [3, 4]) {
+    await aendern(ga, eintragen(`w${n}`, 'Danach')); await abgleichen(ga)
+    await aendern(gb, eintragen(`t${n}`, 'Danach')); await abgleichen(gb)
+  }
+  pruefe('beide Geräte behalten alles', [await einheiten(ga), await einheiten(gb)], [['w1', 'w2', 'w3', 'w4'], ['t1', 't2', 't3', 't4']])
+  pruefe('a: alles liegt im eigenen Konto; b: im Team kam nichts mehr dazu', [dort(a), dort(t.chef)], ['w1,w2,w3,w4', 't1'])
+  gb.o.ausliefern()
+  await gb.page.evaluate(() => { window.alt = 1; window.dispatchEvent(new Event('online')) })
+  await bis(() => gb.page.evaluate(() => window.alt ?? 0).catch(() => 1), 0)
+  await gb.page.goto('/profil'); await warte(10_000)
+  const [datei] = await Promise.all([gb.page.waitForEvent('download'), gb.page.getByTestId('sync-unsent-save').first().click()])
+  const inhalt = readFileSync(await datei.path(), 'utf8')
+  pruefe('b: nach der Aktualisierung liegt das Ungesendete in der Sicherung', ['t2', 't3', 't4'].filter((x) => inhalt.includes(`"${x}"`)), ['t2', 't3', 't4'])
+  await ga.context.close(); await gb.context.close()
+})
+
 psql("select public.set_app_gate('documents', 0); select public.set_app_gate('health', 0)")
 psql("alter role authenticator reset pgrst.db_pre_request; notify pgrst, 'reload config'", 'supabase_admin')
 await browser.close()

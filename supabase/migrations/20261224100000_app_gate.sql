@@ -16,7 +16,9 @@
 -- NICHT FREI: `push_series`, auch für Löschvermerke. Bei einem Konflikt käme der Inhalt zurück, und Lesen ist gesperrt.
 --
 -- ZÄHLUNG JE SITZUNG, NICHT JE GERÄT: Die Kennung der Sitzung steht in jeder Anmeldung; eine Gerätekennung bekommt
--- der Server nicht und soll er nicht bekommen. Gespeichert: Sitzung, Nummer der Fassung, Tag. Nach 60 Tagen weg.
+-- der Server nicht und soll er nicht bekommen. Gespeichert: Nutzer, Sitzung, Nummer der Fassung, Tag. Ein täglicher
+-- Lauf löscht nach 60 Tagen. Für Trainer in einem Team dazu, in welchem Bestand die Sitzung arbeitet (`app_session_pools`),
+-- solange die Anmeldung besteht: Ohne diese Auskunft leerte sich ein abgewiesenes altes Gerät.
 --
 -- ZUGRIFF: alle Tabellen hier mit Zeilenschutz und ohne Regel; niemand liest oder schreibt sie direkt.
 -- Zweimal ausführbar.
@@ -61,21 +63,45 @@ comment on table public.app_sessions is
   'Mit welcher App-Fassung eine Sitzung zuletzt geschrieben hat. Nur zum Zählen alter Geräte, höchstens 60 Tage.';
 create index if not exists app_sessions_user_idx on public.app_sessions (user_id);
 
--- In welchem fremden Bestand jemand arbeitete, als die Grenze gehoben wurde (nur Trainer in einem Team). Siehe `my_pool_owner` unten.
-create table if not exists public.app_gate_pools (
-  user_id  uuid primary key references auth.users (id) on delete cascade,
-  owner_id uuid not null references auth.users (id) on delete cascade
+-- In welchem Bestand eine Sitzung zuletzt abgeglichen hat. Fehlt die Zeile, ist es der eigene: Nur wer in einem Team ist oder
+-- war, steht hier. `held`: Die Antwort weicht vom wirklichen Bestand ab und gilt auch nach der Rücknahme der Grenze weiter.
+-- `owner_id` ohne Verweis auf das Konto, mit Absicht: Löscht der Inhaber sein Konto, darf das Gerät des Trainers sich nicht leeren.
+create table if not exists public.app_session_pools (
+  session_id uuid primary key,
+  user_id    uuid not null references auth.users (id) on delete cascade,
+  owner_id   uuid not null,
+  held       boolean not null default false
 );
-comment on table public.app_gate_pools is
-  'Teambestand je Trainer beim Heben der Grenze. Besteht nur, solange Fassungen ohne Nummer abgewiesen werden.';
-create index if not exists app_gate_pools_owner_idx on public.app_gate_pools (owner_id);
+comment on table public.app_session_pools is
+  'Bestand, in dem eine Sitzung zuletzt abgeglichen hat (nur Trainer in Teams). Wird gelöscht, wenn die Anmeldung endet.';
+create index if not exists app_session_pools_user_idx on public.app_session_pools (user_id);
 
+-- Wer am Tag des Einspielens in einem Team arbeitete. Gilt nur für ältere Sitzungen, bis sie sich zum ersten Mal melden.
+do $$
+begin
+  if to_regclass('public.app_gate_pools') is null then
+    create table public.app_gate_pools (
+      user_id  uuid primary key references auth.users (id) on delete cascade,
+      owner_id uuid not null,
+      noted_at timestamptz not null default now()
+    );
+    comment on table public.app_gate_pools is 'Teambestand je Trainer beim Einspielen. Nur für Sitzungen, die älter sind und sich noch nicht gemeldet haben.';
+    insert into public.app_gate_pools (user_id, owner_id)
+    select m.user_id, t.owner_id
+      from public.team_members m join public.teams t on t.id = m.team_id
+     where m.role = 'coach' and m.user_id <> t.owner_id and public.coach_seats(public.coach_product_of(t.owner_id)) >= 2
+    on conflict (user_id) do nothing;
+  end if;
+end;
+$$;
+
+alter table public.app_session_pools enable row level security;
 alter table public.app_gate_pools enable row level security;
 alter table public.app_gates    enable row level security;
 alter table public.app_gate_log enable row level security;
 alter table public.app_releases enable row level security;
 alter table public.app_sessions enable row level security;
-revoke all on table public.app_gate_pools, public.app_gates, public.app_gate_log, public.app_releases, public.app_sessions from public, anon, authenticated;
+revoke all on table public.app_session_pools, public.app_gate_pools, public.app_gates, public.app_gate_log, public.app_releases, public.app_sessions from public, anon, authenticated;
 
 -- --- Die Prüfung vor jeder Anfrage ------------------------------------------------
 --
@@ -110,7 +136,6 @@ begin
         insert into public.app_sessions as s (session_id, user_id, schema_version)
         values (v_session, (v_claims ->> 'sub')::uuid, v_schema)
         on conflict (session_id) do update set schema_version = excluded.schema_version, last_seen = excluded.last_seen;
-        delete from public.app_sessions s where s.user_id = (v_claims ->> 'sub')::uuid and s.last_seen < current_date - 60;
       end if;
     end if;
 
@@ -185,11 +210,13 @@ grant execute on function public.note_app_version() to authenticated;
 -- --- Ein abgewiesenes Gerät darf sich nicht selbst leeren --------------------------------
 --
 -- Die ausgelieferte App fragt bei JEDEM Abgleich zuerst `my_pool_owner`. Ist der Bestand ein anderer als beim letzten GELUNGENEN
--- Abgleich, räumt sie das Gerät, ehe sie liest. Abgewiesen gelingt keiner mehr: Nach einem Wechsel (Team beigetreten am neuen
--- Gerät, aus dem Team entfernt) räumte sie bei jedem Lauf wieder, samt allem, was seither eingetragen wurde (am Stapel gemessen).
--- Darum bekommt eine App ohne Nummer, solange die Grenze steht, die Antwort vom Tag des Hebens. Zu lesen oder zu schreiben gibt
--- es für sie dort nichts. Alle anderen, auch Aufrufe innerhalb der Datenbank, bekommen den wirklichen Bestand.
-create or replace function public.my_pool_owner()
+-- Abgleich, räumt sie das Gerät, ehe sie liest. Abgewiesen gelingt keiner mehr: Nach einem Wechsel räumte sie bei jedem Lauf
+-- wieder, samt allem, was seither eingetragen wurde (am Stapel gemessen). Darum merkt sich die Datenbank je Sitzung ab dem
+-- EINSPIELEN dieser Datei, welche Antwort sie zuletzt gab, und gibt einer App ohne Nummer dieselbe, solange die Grenze steht.
+-- Hat sie einmal etwas anderes geantwortet als den wirklichen Bestand (`held`), bleibt sie dabei, auch nach Grenze 0: Sonst
+-- räumte das Gerät dann. Es endet, sobald sich die Sitzung mit einer Fassung meldet; die neue App sichert vor dem Räumen.
+-- NICHT gedeckt (docs/sprint/EINSCHALTPLAN-ALTE-APPS.md, «Restfälle»): Der Server sieht seine Antwort, nicht das Gelingen danach.
+create or replace function public.current_pool_owner()
 returns uuid
 language sql
 stable
@@ -197,12 +224,6 @@ security definer
 set search_path = public, pg_temp
 as $$
   select coalesce(
-    case
-      when current_setting('request.path', true) ~ '^/rpc/my_pool_owner/?$'
-       and coalesce(nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-client-info', '') !~ '^kydon-schema/[0-9]{1,3}$'
-       and exists (select 1 from public.app_gates g where g.area = 'documents' and g.min_schema > 0)
-      then coalesce((select p.owner_id from public.app_gate_pools p where p.user_id = (select auth.uid())), (select auth.uid()))
-    end,
     (
       select t.owner_id
       from public.team_members m
@@ -214,8 +235,96 @@ as $$
     (select auth.uid())
   );
 $$;
+revoke execute on function public.current_pool_owner() from public, anon, authenticated;
+
+-- VOLATILE, weil sie merkt. Aufrufe innerhalb der Datenbank bekommen immer den wirklichen Bestand.
+create or replace function public.my_pool_owner()
+returns uuid
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_me      uuid := auth.uid();
+  v_real    uuid := public.current_pool_owner();
+  v_answer  uuid := v_real;
+  v_known   uuid;
+  v_held    boolean := false;
+  v_found   boolean;
+  v_session uuid;
+begin
+  if v_me is null or coalesce(current_setting('request.path', true), '') !~ '^/rpc/my_pool_owner/?$' then return v_real; end if;
+  begin
+    v_session := (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'session_id')::uuid;
+    if v_session is null then return v_real; end if;
+    select p.owner_id, p.held into v_known, v_held from public.app_session_pools p where p.session_id = v_session and p.user_id = v_me;
+    v_found := found;
+    if not v_found then
+      -- Wer sich abmeldet, beginnt ohne Bestand: Eine jüngere Sitzung ohne Vermerk arbeitet im eigenen.
+      select g.owner_id into v_known from public.app_gate_pools g join auth.sessions s on s.id = v_session and s.created_at < g.noted_at
+       where g.user_id = v_me;
+      v_known := coalesce(v_known, v_me);
+      v_held := false;
+    end if;
+    if coalesce(nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-client-info', '') ~ '^kydon-schema/[0-9]{1,3}$' then
+      v_held := false;
+    elsif v_held or exists (select 1 from public.app_gates g where g.area = 'documents' and g.min_schema > 0) then
+      v_answer := v_known;
+      v_held := v_known is distinct from v_real;
+    end if;
+    if current_setting('transaction_read_only') = 'off' then
+      if v_found then
+        update public.app_session_pools p set owner_id = v_answer, held = v_held
+         where p.session_id = v_session and p.user_id = v_me and (p.owner_id, p.held) is distinct from (v_answer, v_held);
+      elsif v_answer <> v_me or v_held or v_known <> v_me then
+        insert into public.app_session_pools (session_id, user_id, owner_id, held) values (v_session, v_me, v_answer, v_held)
+        on conflict (session_id) do nothing;
+      end if;
+    end if;
+  exception when others then
+    raise warning 'my_pool_owner: %', sqlerrm;
+  end;
+  return v_answer;
+end;
+$$;
 revoke execute on function public.my_pool_owner() from public, anon;
 grant execute on function public.my_pool_owner() to authenticated;
+
+-- Wie in 20261223200000, nur mit `current_pool_owner`: Eine VOLATILE Funktion würde hier je Zeile gerufen und nähme den Index weg.
+create or replace function public.lock_my_pools()
+returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  if auth.uid() is not null and coalesce(current_setting('request.path', true), '') !~ '^/rpc/' then
+    perform 1 from public.sync_revisions s where s.owner_id in (auth.uid(), public.current_pool_owner()) order by s.owner_id for update;
+  elsif auth.uid() is null and tg_op = 'DELETE' and pg_trigger_depth() = 1 and to_regprocedure('public.tombstone_days()') is null then
+    -- `purge_expired`, bis 20261224150000 es selbst tut (danach wartet keine Kontolöschung mehr auf fremde Bestände): gleich alle Bestände beider Tabellen, sonst kämen sie nacheinander in wechselnder Folge.
+    perform 1 from public.sync_revisions s where s.owner_id in (
+      select r.owner_id from public.athlete_series r where r.deleted_at < now() - interval '90 days'
+      union select d.owner_id from public.athlete_documents d where d.deleted_at < now() - interval '90 days') order by s.owner_id for update;
+  end if;
+  return null;
+end;
+$$;
+revoke execute on function public.lock_my_pools() from public, anon, authenticated;
+
+-- --- Aufräumen, täglich und für alle -----------------------------------------------------
+--
+-- Die Zählung nach 60 Tagen. Der Bestand je Sitzung geht mit der Anmeldung, nicht nach einer Frist: Ein Gerät, das nach
+-- Monaten wiederkommt, räumte sonst doch.
+create or replace function public.purge_app_sessions()
+returns void
+language sql volatile security definer set search_path = ''
+as $$
+  delete from public.app_sessions s where s.last_seen < current_date - 60;
+  delete from public.app_session_pools p where not exists (select 1 from auth.sessions s where s.id = p.session_id);
+  delete from public.app_gate_pools g where not exists (select 1 from auth.sessions s where s.user_id = g.user_id and s.created_at < g.noted_at);
+$$;
+revoke execute on function public.purge_app_sessions() from public, anon, authenticated;
+grant execute on function public.purge_app_sessions() to service_role;
+select cron.schedule('app-sessions-purge-daily', '47 3 * * *', $$select public.purge_app_sessions()$$);
 
 -- --- Wie viele Geräte sind noch alt? -------------------------------------------------
 --
@@ -286,16 +395,6 @@ begin
       end if;
     end if;
   end if;
-  -- Nur beim ersten Heben: Danach zählt weiter der Tag, an dem die Geräte ohne Nummer zuletzt abgleichen konnten.
-  if p_area = 'documents' and p_min_schema = 0 then
-    delete from public.app_gate_pools;
-  elsif p_area = 'documents' and v_old = 0 then
-    insert into public.app_gate_pools (user_id, owner_id)
-    select distinct on (m.user_id) m.user_id, t.owner_id
-      from public.team_members m join public.teams t on t.id = m.team_id
-     where m.role = 'coach' and m.user_id <> t.owner_id and public.coach_seats(public.coach_product_of(t.owner_id)) >= 2
-    on conflict (user_id) do update set owner_id = excluded.owner_id;
-  end if;
   update public.app_gates g set min_schema = p_min_schema, changed_at = now() where g.area = p_area;
   insert into public.app_gate_log (area, min_schema, old_share, danger) values (p_area, p_min_schema, v_share, nullif(btrim(p_danger), ''));
 end;
@@ -305,7 +404,7 @@ grant execute on function public.set_app_gate(text, integer, text) to service_ro
 
 -- EINSCHALTEN (eigener Schritt, eigene Freigabe):
 --   alter role authenticator set pgrst.db_pre_request = 'public.check_app_version'; notify pgrst, 'reload config';
--- RÜCKNAHME, ohne Datenverlust:
+-- RÜCKNAHME. Alte Geräte, deren Bestand während der Sperre gewechselt hat, bekommen weiter die alte Antwort und löschen nichts:
 --   select public.set_app_gate('documents', 0); select public.set_app_gate('health', 0);      -- weist niemanden mehr ab
 --   alter role authenticator reset pgrst.db_pre_request; notify pgrst, 'reload config';        -- Prüfung ganz aus
 -- RÜCKBAU, erst nach der Rücknahme (und, falls eingespielt, nach dem Rückbau der Einwilligungsregel 20261224110000):
@@ -313,5 +412,9 @@ grant execute on function public.set_app_gate(text, integer, text) to service_ro
 --   drop trigger a0_delete_only on public.health_entries;     drop function public.refuse_unless_deletion();
 --   drop function public.set_app_gate(text, integer, text), public.app_gate_connected(), public.app_version_share(integer),
 --                 public.note_app_version(), public.check_app_version();
---   `my_pool_owner` in der Fassung aus 20260925110000_teams.sql wieder anlegen, erst danach:
---   drop table public.app_gate_pools, public.app_sessions, public.app_releases, public.app_gate_log, public.app_gates;
+--   select cron.unschedule('app-sessions-purge-daily');  drop function public.purge_app_sessions();
+--   `lock_my_pools` aus 20261223200000 und `my_pool_owner` aus 20260925110000 wieder anlegen, erst danach:
+--   drop function public.current_pool_owner();
+--   ACHTUNG, DATENVERLUST: Danach räumt jedes noch alte Gerät, dessen Zeile in `app_session_pools` auf `held` steht, beim
+--   nächsten Abgleich seinen Bestand samt Ungesendetem. Vorher zählen: select count(*) from public.app_session_pools where held;
+--   drop table public.app_session_pools, public.app_gate_pools, public.app_sessions, public.app_releases, public.app_gate_log, public.app_gates;

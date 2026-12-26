@@ -61,6 +61,9 @@ test('S10: Hitzehinweis bei jedem Ausdauertest und bei langen Belastungen im Fre
   for (const slug of ['murph', 'loaded_march', 'sled_push', 'obstacle_course_sim', 'hyrox_simulation', 'repeated_sprint_ability', 'wall_balls_75', 'fran', 'grace', 'burpee_test_3min'])
     expect(heatKey(TEST_CATALOG.find((t) => t.slug === slug)!), slug).not.toBeNull()
   for (const l of LANGS) for (const k of ['heat', 'heatOutdoor', 'heatWater', 'heatWhy']) expect(wort(l, `prep.${k}`).replace('112', ''), `${l} ${k}`).not.toMatch(/\d/)
+  // Im Wasser zuerst heraus: Kühlen und Notruf kommen danach.
+  const wasser = { de: 'zuerst aus dem Wasser holen', en: 'get them out of the water first', fr: 'd’abord sortir la personne de l’eau', es: 'primero sacar a la persona del agua', nl: 'eerst uit het water halen', da: 'først have personen op af vandet', sv: 'först få upp personen ur vattnet', nb: 'først få personen opp av vannet' }
+  for (const l of LANGS) expect(wort(l, 'prep.heatWater').toLowerCase(), l).toContain(wasser[l].toLowerCase())
   // Der Hinweis passt zum Ort: Strecke, Wasser, Gerät oder Halle; Sprünge und Reaktion tragen keinen.
   const orte = Object.fromEntries(['run_5k', 'loaded_march', 'swim_400m', 'row_2000m', 'fran', 'standing_broad_jump', 'reaction_simple_tap'].map((slug) => [slug, heatKey(TEST_CATALOG.find((t) => t.slug === slug)!)]))
   expect(orte).toEqual({ run_5k: 'prep.heatOutdoor', loaded_march: 'prep.heatOutdoor', swim_400m: 'prep.heatWater', row_2000m: 'prep.heat', fran: 'prep.heat', standing_broad_jump: null, reaction_simple_tap: null })

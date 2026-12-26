@@ -96,3 +96,58 @@ test('4 Rückfall: Grenze 0 wirkt sofort, die alte App gleicht wieder ab', async
   assert.equal((await checkin(k, ALT)).status, 201)
   assert.match(psql("select string_agg(area || min_schema, ',' order by id) from public.app_gate_log"), /documents58,health58,documents0/)
 })
+
+test('5 Zählung: ein täglicher Lauf löscht nach 60 Tagen, auch bei Konten, die nie wiederkommen', async () => {
+  const k = await konto()
+  psql(`insert into public.app_sessions (session_id, user_id, schema_version, last_seen) values
+    ('${randomUUID()}', '${k.id}', 58, current_date - 61), ('${randomUUID()}', '${k.id}', 58, current_date - 60)`)
+  const lauf = psql("select command from cron.job where jobname = 'app-sessions-purge-daily' and active and schedule ~ '^[0-9]+ [0-9]+ [*] [*] [*]$'")
+  assert.notEqual(lauf, '', 'kein täglicher Löschlauf')
+  psql(lauf)
+  assert.equal(psql(`select count(*) from public.app_sessions where user_id='${k.id}'`), '1')
+})
+
+test('6 Bestandsantwort je Sitzung: gilt vom letzten Abgleich an, nicht vom Tag des Hebens', async () => {
+  const chef = await konto(), k = await konto()
+  psql(`insert into public.entitlements (user_id, product, source) values ('${chef.id}', 'coach_club', 'manual'); insert into public.teams (owner_id, name) values ('${chef.id}', 'T')`)
+  const hinein = (x) => psql(`insert into public.team_members (team_id, user_id, role) select id, '${x.id}', 'coach' from public.teams where owner_id='${chef.id}'`)
+  const pool = async (x, app) => { const r = await ruf(x, 'POST', '/rpc/my_pool_owner', {}, app); assert.equal(r.status, 200, JSON.stringify(r)); return r.body }
+  psql("alter role authenticator set pgrst.db_pre_request = 'public.check_app_version'; notify pgrst, 'reload config'", 'supabase_admin'); await warte(1500)
+  assert.equal(await pool(k, ALT), k.id)
+  const team = await konto(); hinein(team)
+  assert.equal(await pool(team, ALT), chef.id)
+  hinein(k) // am anderen Gerät, vor dem Heben
+  psql(`delete from public.team_members where user_id='${team.id}'`)
+  grenze('documents', 58)
+  for (let i = 0; i < 2; i++) assert.deepEqual([await pool(k, ALT), await pool(team, ALT)], [k.id, chef.id], 'gesperrt: wie beim letzten Abgleich')
+  psql("select public.set_app_gate('documents', 0)")
+  assert.deepEqual([await pool(k, ALT), await pool(team, ALT)], [k.id, chef.id], 'nach dem Rückfall ebenso')
+  assert.deepEqual([await pool(k, NEU), await pool(team, NEU)], [chef.id, team.id], 'die neue App bekommt den wirklichen Bestand')
+  assert.deepEqual([await pool(k, ALT), await pool(team, ALT)], [chef.id, team.id], 'danach gilt er auch für dieses Gerät')
+  // Ohne Sperre ändert sich nichts: Ein Wechsel kommt beim nächsten Abgleich an.
+  psql(`delete from public.team_members where user_id='${k.id}'`)
+  assert.equal(await pool(k, ALT), k.id)
+  // Der gelöschte Inhaber darf das Gerät nicht leeren.
+  hinein(k); assert.equal(await pool(k, ALT), chef.id)
+  grenze('documents', 58)
+  psql(`delete from auth.users where id='${chef.id}'`, 'supabase_admin')
+  assert.equal(await pool(k, ALT), chef.id)
+  aus(); await warte(1500)
+})
+
+test('7 Sitzung ohne Vermerk: ältere arbeiten im Bestand vom Tag des Einspielens, jüngere im eigenen', async () => {
+  const alt = await konto(), chef = randomUUID()
+  psql(`insert into public.app_gate_pools (user_id, owner_id) values ('${alt.id}', '${chef}')`)
+  psql("alter role authenticator set pgrst.db_pre_request = 'public.check_app_version'; notify pgrst, 'reload config'", 'supabase_admin'); await warte(1500)
+  grenze('documents', 58)
+  const pool = async () => (await ruf(alt, 'POST', '/rpc/my_pool_owner', {}, ALT)).body
+  assert.equal(await pool(), chef)
+  psql(`delete from public.app_session_pools where user_id='${alt.id}'; update public.app_gate_pools set noted_at = now() - interval '1 day' where user_id='${alt.id}'`)
+  assert.equal(await pool(), alt.id)
+  // Der Vermerk geht mit der Anmeldung, nicht nach einer Frist.
+  psql(`insert into public.app_session_pools (session_id, user_id, owner_id) values ('${randomUUID()}', '${alt.id}', '${chef}')`)
+  psql(`insert into public.app_session_pools (session_id, user_id, owner_id) select id, user_id, '${chef}' from auth.sessions where user_id='${alt.id}' on conflict (session_id) do nothing`)
+  psql('select public.purge_app_sessions()')
+  assert.equal(psql(`select count(*) from public.app_session_pools where user_id='${alt.id}'`), '1')
+  aus(); await warte(1500)
+})
